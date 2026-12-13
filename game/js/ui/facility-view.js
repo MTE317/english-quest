@@ -84,21 +84,48 @@ function recipePagination(page, goto) {
 }
 
 function alchemyV2View(data,g,act,selection){
-  const deck=el('section'), recipes=availableAlchemyRecipes(data,g);
+  const recipes=availableAlchemyRecipes(data,g);
   const categories=ALCHEMY_CATEGORIES;
   if(!categories.some(([id])=>id===selection.alchemyCategory))selection.alchemyCategory='buff';
-  function draw(){
-    const rows=recipes.filter(r=>alchemyCategory(data.items.get(r.result))===selection.alchemyCategory);
+
+  // Keep native selects mounted while their change event is dispatched. Replacing
+  // and focusing the select can reopen the picker on mobile.
+  const categorySelect=el('select',{class:'select',onchange:e=>{
+    selection.alchemyCategory=e.target.value;
+    refreshStars();
+    refreshList();
+  }},categories.map(([id,name])=>el('option',{value:id,selected:id===selection.alchemyCategory},name)));
+  const starSelect=el('select',{class:'select',onchange:e=>{
+    selection.alchemyStar=Number(e.target.value);
+    refreshList();
+  }});
+  const controls=el('div',{class:'row'},
+    el('label',{class:'small brew-kind'},'分類 ',categorySelect),
+    el('label',{class:'small brew-star'},'★ ',starSelect));
+  const grid=el('div',{class:'shop-grid workshop-grid',role:'group','aria-label':'選択する一覧'});
+  const detail=el('section',{class:'shop-detail workshop-detail','aria-label':'選択した内容の詳細'});
+  const deck=el('section',{},controls,el('div',{class:'shop-layout workshop-layout'},grid,detail));
+  let rows=[],tiles=new Map();
+
+  function refreshStars(){
+    rows=recipes.filter(r=>alchemyCategory(data.items.get(r.result))===selection.alchemyCategory);
     const stars=[...new Set(rows.map(r=>data.items.get(r.result).alchemyV2.star))].sort((a,b)=>a-b);
     if(!stars.includes(selection.alchemyStar))selection.alchemyStar=stars[0];
-    const filtered=rows.filter(r=>data.items.get(r.result).alchemyV2.star===selection.alchemyStar);
-    const recipe=filtered.find(r=>r.id===selection.brew)??filtered[0];
+    render(starSelect,stars.map(s=>el('option',{value:String(s),selected:s===selection.alchemyStar},'★'+s)));
+    starSelect.disabled=stars.length===0;
+  }
+
+  function showRecipe(recipe){
     selection.brew=recipe?.id;
+    for(const [id,tile] of tiles)tile.setAttribute('aria-pressed',String(id===selection.brew));
     const item=recipe&&data.items.get(recipe.result);
-    const controls=el('div',{class:'row'},
-      select('分類 ',categories,v=>{selection.alchemyCategory=v;draw();deck.querySelector('.brew-kind select')?.focus({preventScroll:true});},selection.alchemyCategory,'brew-kind'),
-      select('★ ',stars.map(s=>[String(s),'★'+s]),v=>{selection.alchemyStar=Number(v);draw();deck.querySelector('.brew-star select')?.focus({preventScroll:true});},String(selection.alchemyStar),'brew-star'));
-    render(deck,controls,workshopCatalog(filtered.map(r=>({id:r.id,name:data.items.get(r.result).name,caption:'所持 '+(g.items[r.result]??0)+'個',icon:()=>itemIcon(data.items.get(r.result))})),recipe?.id,id=>{selection.brew=id;draw();focusSelectedRecipe(deck);},item?[
+    if(!item){
+      render(detail,el('p',{class:'muted'},'作れるレシピがありません。'));
+      return;
+    }
+    // Only the details change on an item click. The grid, its scrollTop and
+    // the clicked/focused button stay intact, including on narrow screens.
+    render(detail,
       el('header',{},itemIcon(item),heading(item.name)),
       el('p',{class:'shop-description'},item.description),
       item.effect==='alchemy_attack'?el('p',{class:'small muted'},'基礎威力（暫定）：'+item.value):null,
@@ -108,10 +135,27 @@ function alchemyV2View(data,g,act,selection){
       }),
       el('p',{class:'small'},'調合費：'+recipe.gold.toLocaleString()+' G（所持 '+g.gold.toLocaleString()+' G）'),
       el('p',{class:'small'},'完成 '+recipe.qty+'個 ／ 所持 '+(g.items[item.id]??0)+'個'),
-      btn('調合する',()=>act(game=>brew(data,game,recipe)),!canBrew(data,g,recipe))
-    ]:[],'作れるレシピがありません。'));
+      btn('調合する',()=>act(game=>brew(data,game,recipe)),!canBrew(data,g,recipe)));
   }
-  draw();return deck;
+
+  function refreshList(){
+    const filtered=rows.filter(r=>data.items.get(r.result).alchemyV2.star===selection.alchemyStar);
+    const recipe=filtered.find(r=>r.id===selection.brew)??filtered[0];
+    tiles=new Map(filtered.map(r=>{
+      const item=data.items.get(r.result),caption='所持 '+(g.items[r.result]??0)+'個';
+      return [r.id,el('button',{type:'button',class:'shop-slot','data-workshop-item':r.id,
+        'aria-pressed':String(r.id===recipe?.id),'aria-label':item.name+'、'+caption,
+        onclick:()=>showRecipe(r)},
+        el('span',{class:'shop-item-icon','aria-hidden':'true'},itemIcon(item)),
+        el('span',{class:'shop-slot-name'},item.name),
+        el('span',{class:'shop-slot-count'},caption))];
+    }));
+    render(grid,[...tiles.values()]);
+    showRecipe(recipe);
+  }
+  refreshStars();
+  refreshList();
+  return deck;
 }
 
 function alchemyView(data, g, act, selection) {
