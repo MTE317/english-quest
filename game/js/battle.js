@@ -1,3 +1,4 @@
+import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js';
 import {
   arcanaCureStatus, curedBy, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
 } from './skill-cure-targets.js';
@@ -376,16 +377,16 @@ export function battleStats(data, game, b, i) {
   const st = computeStats(data, m, battleCombatGeneration(data, b));
   const a = b.allies[i];
   const down = Boolean(a.statuses.statdown);
-  for (const k of playerAbilityKeys(data, b)) {
-    const buff = bval(b.partyBuffs, k) + bval(a.buffs, k) + masterBuff(data, game, b, i, k)
+  for (const k of [...playerAbilityKeys(data, b), ...(a.alchemyEffects?.luk ? ['luk'] : [])]) {
+    const buff = alchemyEffect(a,k) + bval(b.partyBuffs, k) + bval(a.buffs, k) + masterBuff(data, game, b, i, k)
       + (k==='mag'?a.legendForm?.mag??0:0)
       + (k === 'res' && b.round <= 3 ? partyPassive(data, game, b, 'start_res') : 0);
     const debuff = bval(a.buffs, 'down:' + k) + masterBuff(data, game, b, i, 'down:' + k) + (down ? OLD_DOWN_RATE : 0)
       + (k === 'str' && has(a, 'dot_strdown', data) ? OLD_DOWN_RATE : 0);
     st[k] *= statModifier(data, buff, debuff);
   }
-  st.crit = Math.min(f(data, 'crit_cap'), st.crit + bval(a.buffs, 'crt') + masterBuff(data, game, b, i, 'crt') + masterCritBonus(data, game, b, i));
-  st.evasion = Math.min(f(data, 'evasion_cap'), st.evasion + bval(b.partyBuffs, 'eva') + bval(a.buffs, 'eva') + masterBuff(data, game, b, i, 'eva') + masterEvasionBonus(data, game, b, i) + natureEvasion(data,game,b,i));
+  st.crit = Math.min(f(data, 'crit_cap'), st.crit + alchemyEffect(a,'crt') + bval(a.buffs, 'crt') + masterBuff(data, game, b, i, 'crt') + masterCritBonus(data, game, b, i));
+  st.evasion = Math.min(f(data, 'evasion_cap'), st.evasion + alchemyEffect(a,'eva') + bval(b.partyBuffs, 'eva') + bval(a.buffs, 'eva') + masterBuff(data, game, b, i, 'eva') + masterEvasionBonus(data, game, b, i) + natureEvasion(data,game,b,i));
   return st;
 }
 
@@ -416,7 +417,7 @@ export function elementMul(data, enemy, el) {
 
 // ---------------- 行動順 ----------------
 const enemyStatDebuff = (data, enemy, key) => Math.min(enemy.boss ? 0.3 : f(data, 'debuff_cap'),
-  bval(enemy.debuffs, key) + Object.values(enemy.masterDebuffs ?? {}).filter(e => e.stat === key).reduce((sum, e) => sum + e.value, 0)
+  alchemyEffect(enemy,key) + bval(enemy.debuffs, key) + Object.values(enemy.masterDebuffs ?? {}).filter(e => e.stat === key).reduce((sum, e) => sum + e.value, 0)
     + (enemy.statuses.statdown ? OLD_DOWN_RATE : 0));
 
 function startRound(data, game, b) {
@@ -455,6 +456,7 @@ function endRound(data, game, b, onEnemyAction) {
     if (m.hp > 0 && expireDoom(data, b, b.allies[i], m.name)) koAlly(game, b, i);
     // 石化などで行動列から外れた場合も一巡を一機会として期限を進める。
     if (b.allies[i].lastOpportunityRound !== b.round) {
+      tickAlchemyEffects(b.allies[i]);
       finishMasterOpportunity(data, game, b, i, masterContext(data, game, b), null, false);
       finishTrioOpportunity(b,i);
       finishCivicOpportunity(data,game,b,i);
@@ -556,6 +558,7 @@ export function nextTurn(data, game, b, { onEnemyAction } = {}) {
       forcedAllyAttack(data, game, b, u.i, forced.kind === 'charm');
     }
     tickStatuses(data, b, a, m.name);
+    tickAlchemyEffects(b.allies[u.i]);
     finishMasterOpportunity(data, game, b, u.i, masterContext(data, game, b), null, false);
     finishTrioOpportunity(b,u.i);
     finishCivicOpportunity(data,game,b,u.i);
@@ -649,6 +652,7 @@ export function prepareQuizAction(data, game, b) {
     return true;
   }
   tickStatuses(data, b, b.allies[i], game.party[i].name);
+  tickAlchemyEffects(b.allies[i]);
   finishMasterOpportunity(data, game, b, i, masterContext(data, game, b), null, false);
   finishTrioOpportunity(b,i);
   finishCivicOpportunity(data,game,b,i);
@@ -1222,7 +1226,7 @@ function skillBlock(data, game, b, i, s) {
 }
 
 const BATTLE_ITEM_EFFECTS = ['heal_hp', 'heal_hp_pct', 'heal_hp_all', 'heal_hp_all_pct', 'heal_mp', 'heal_mp_pct', 'revive_pct', 'cure_status',
-  'receive_heal', 'buff_str', 'buff_mag', 'buff_def', 'buff_res', 'buff_spd', 'buff_crt', 'escape', 'inspect_weakness'];
+  'receive_heal', 'buff_str', 'buff_mag', 'buff_def', 'buff_res', 'buff_spd', 'buff_crt', 'escape', 'inspect_weakness', 'alchemy_buff', 'alchemy_debuff', 'alchemy_attack'];
 // 香（属性よけ・状態異常よけ）は戦闘の外で使い、数戦のあいだ効く（dungeon.js の useIncense）。
 export const INCENSE_EFFECTS = Object.freeze(['resist_elem_all', 'resist_status_all']);
 
@@ -1358,6 +1362,7 @@ export function targetKind(data, action, member = null, battle = null) {
     const it = data.items.get(action.itemId);
     if (it.effect === 'revive_pct') return 'ko_ally';
     if (it.effect === 'inspect_weakness') return 'enemy';
+    if (it.effect === 'alchemy_attack' || it.effect === 'alchemy_debuff') return it.target === 'enemies' ? 'enemies' : 'enemy';
     return it.target === 'ally' ? 'ally' : 'allies';
   }
   const s = member ? effectiveSkill(data, member, data.skills.get(action.skillId)) : data.skills.get(action.skillId);
@@ -1494,6 +1499,7 @@ export function resolvePending(data, game, b, correct) {
   // 旧セーブや問題画面を経由しない呼び出しでは、ここで一度だけ出血を処理する。
   if (!bleedProcessed && !allyBleed(data, game, b, i)) {
     tickStatuses(data, b, a, m.name);
+    tickAlchemyEffects(b.allies[i]);
     finishMasterOpportunity(data, game, b, i, masterContext(data, game, b), null, false);
     finishTrioOpportunity(b,i);
     finishCivicOpportunity(data,game,b,i);
@@ -1596,6 +1602,7 @@ export function resolvePending(data, game, b, correct) {
   if(a.seaNextAttack?.clock!==b.actionClock && a.advancedAction?.seaDirectAttack)delete a.seaNextAttack;
   if(a.advancedAction?.seaPowerSpent && a.seaOwnKillClock!==b.actionClock)delete a.seaOwnKillClock;
   tickStatuses(data, b, a, m.name);
+  tickAlchemyEffects(b.allies[i]);
   finishMasterOpportunity(data, game, b, i, masterContext(data, game, b), chosenSkill ?? (act.type === 'attack' ? null : { kind: 'utility', effect: {} }));
   finishTrioOpportunity(b,i);
   finishCivicOpportunity(data,game,b,i);
@@ -2049,7 +2056,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   };
   const critBase = st.crit + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
-  const accuracy = (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
+  const accuracy = alchemyEffect(a,'hit') + (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
     + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{selectedNormal,reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
@@ -4161,6 +4168,7 @@ function doItem(data, game, b, i, it, target, cm) {
   const m = game.party[i];
   if (it?.effect === 'escape' && (b.allies[i].beast || fleeRate(data, game, b, i) <= 0)) { log(b, 'この戦闘からは逃げられない'); return; }
   if (it?.effect === 'inspect_weakness' && !enemyCanAct(b.enemies[target] ?? { hp: 0 })) { log(b, '調べられる敵がいない'); return; }
+  if (it.alchemyV2 && it.target === 'enemy' && !enemyCanAct(b.enemies[target] ?? {hp:0})) { log(b,'対象がいない'); return; }
   if (!game.items[it.id]) { log(b, `${it.name}を持っていない`); return; }
   const preserve = partyPassive(data, game, b, 'save');
   if (!(preserve > 0 && chance(b, preserve))) game.items[it.id] -= 1;
@@ -4172,6 +4180,28 @@ function doItem(data, game, b, i, it, target, cm) {
   const [elOrGroup, num] = String(it.valueText ?? '').split(':');
   const turns = (it.turns ?? 1) + 1;
   switch (it.effect) {
+    case 'alchemy_buff': {
+      for (const j of alive) putAlchemyEffect(b.allies[j],it.alchemyV2.key,it.value/100*cm,4,j===i);
+      log(b,it.name+'の強化効果');break;
+    }
+    case 'alchemy_debuff': {
+      const enemy=b.enemies[target];
+      if(chance(b,enemyStatusChance(data,enemy,b.round,'statdown',1))) {
+        putAlchemyEffect(enemy,it.alchemyV2.key,it.value/100*cm,4);
+        log(b,enemy.name+'の'+it.alchemyV2.key.toUpperCase()+'が低下した');
+      } else log(b,'しかし効果がなかった');
+      break;
+    }
+    case 'alchemy_attack': {
+      const el=it.alchemyV2.key, key=isPhysicalElement(el)?'def':'res';
+      for(const e of it.target==='enemies'?livingEnemies(b):[target]){
+        const enemy=b.enemies[e], em=elementMul(data,enemy,el);
+        const df=enemy[key]*statModifier(data,bval(enemy.buffs??{},key),enemyStatDebuff(data,enemy,key),enemy.boss);
+        const damage=Math.max(0,Math.round(it.value*cm*em*defenseFactor(df)*between(b,f(data,'ally_rand'))));
+        hitEnemy(data,game,b,i,e,damage,{em,elements:[el],landed:true,allowKillEffects:false});
+      }
+      break;
+    }
     case 'inspect_weakness': {
       const enemy = b.enemies[target];
       learnMonsterHp(game, enemy);
@@ -4294,6 +4324,7 @@ export function enemyIntent(data, enemy, round) {
 }
 
 function finishEnemyTurn(enemy, data, b) {
+  tickAlchemyEffects(enemy);
   tickStatuses(data, b, enemy, enemy.name);
   tick(enemy.debuffs);
   if (enemy.buffs) tick(enemy.buffs);

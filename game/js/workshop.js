@@ -50,7 +50,7 @@ export function canBrew(data, game, recipe) {
   const item = data.items.get(recipe?.result);
   const qty = Number(recipe?.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0 ||
-      (game.items[item.id] ?? 0) + qty > 10 || game.gold < Number(recipe.gold)) return false;
+      (item.effect !== 'return_town' || !item.alchemyV2) && (game.items[item.id] ?? 0) + qty > 10 || game.gold < Number(recipe.gold)) return false;
   try {
     typeMaterials(data, game, parseMaterialNeed(data, recipe.materials));
     return true;
@@ -105,7 +105,7 @@ export function brew(data, game, recipe) {
   const item = data.items.get(recipe.result);
   const qty = Number(recipe.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0) throw new Error('調合レシピを使用できません。');
-  if ((game.items[item.id] ?? 0) + qty > 10) throw new Error('持てる道具は1種類10個までです。');
+  if ((item.effect !== 'return_town' || !item.alchemyV2) && (game.items[item.id] ?? 0) + qty > 10) throw new Error('持てる道具は1種類10個までです。');
   pay(game, Number(recipe.gold), typeMaterials(data, game, parseMaterialNeed(data, recipe.materials)));
   game.items[item.id] = (game.items[item.id] ?? 0) + qty;
   return `${item.name}を ${qty} 個作った。`;
