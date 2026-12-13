@@ -1,0 +1,52 @@
+name: Difficulty STEP6 ★1 holdout
+on:
+  push:
+    branches: ['review/difficulty-step6-star1']
+    paths: ['.github/workflows/difficulty-step6-star1-refine.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [map1_grassland, map1_woods]
+        kind: [isolated, expedition, bounty-expedition]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ${{ github.repository }}
+          run-id: 49121039597
+          github-token: ${{ github.token }}
+          name: step5-reference-corpus
+          path: corpus
+      - name: Matched independent replay
+        env:
+          SITE: ${{ matrix.site }}
+          KIND: ${{ matrix.kind }}
+        run: |
+          extra=()
+          if [[ "$KIND" == isolated ]]; then
+            extra=(--seed-count 32)
+          elif [[ "$KIND" == expedition ]]; then
+            extra=(--seed-count 0 --route-seeds 8)
+          else
+            extra=(--seed-count 0 --route-seeds 20 --challenge-target-bounty)
+          fi
+          node game/verification/difficulty-step6/compare.mjs corpus/replay.jsonl.gz game/verification/difficulty-step6/star1-refine.json --stars 1 --sites "$SITE" --stages S0,S1,S2 --roles bounty --salt 63801 --max-parties 3 "${extra[@]}" --out "$SITE-$KIND.jsonl"
+          node game/verification/difficulty-step6/compare-summary.mjs "$SITE-$KIND.jsonl" > "$SITE-$KIND.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: star1-holdout-${{ matrix.site }}-${{ matrix.kind }}
+          path: |
+            map1_*.json
+            map1_*.jsonl
+          if-no-files-found: error

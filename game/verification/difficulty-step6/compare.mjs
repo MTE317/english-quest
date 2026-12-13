@@ -11,6 +11,7 @@ import {activeWorldEnemyCombatRules} from '../../js/dungeon.js';
 import {applyCandidates,liveStats} from './profiles.mjs';
 
 const options=Object.fromEntries(['stars','sites','roles','stages','profiles','compositions','accuracy','seed-count','route-seeds','salt','max-parties','shard-index','shard-count','out'].map(x=>[x,{type:'string'}]));
+options['challenge-target-bounty']={type:'boolean',default:false};
 const {positionals,values:v}=parseArgs({allowPositionals:true,options});
 assert(positionals.length===2&&v.out,'Pass snapshots.jsonl.gz arms.json --out trials.jsonl');
 const [snapshotPath,armsPath]=positionals;
@@ -60,7 +61,7 @@ for(const node of nodes){
   for(let i=0;i<routeSeeds&&route;i++){
    const seed=seedFor('step6-route',salt,node.id,i), key=[node.id,p.id??p.partySeed,p.stage,'route',seed].join(':');
    for(const a of arms){
-    const x=expedition(a.live,p,node,seed,accuracy,{route});
+    const x=expedition(a.live,p,node,seed,accuracy,{route,challengeTargetBounty:v['challenge-target-bounty']});
     if(!x.unobserved){await write({arm:a.name,pair:key,...x});rows++;}
    }
   }
