@@ -2,8 +2,8 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=status-after-mnd-1';
 import { worldNode } from '../world-journey.js?v=expedition-days-1';
 import { enemySpriteUrl } from './enemy-sprite.js?v=step7-enemy-art-1';
-import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=status-after-mnd-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=catalog-unlocks-5-1';
+import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=catalog-detail-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=catalog-detail-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
 
@@ -67,7 +67,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
     render(panel, heading,
       el('p', {class:'habitat-summary'}, el('strong', {}, `全${floors}階`),
         dropInfo ? null : el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
-      showSiteDropRates(dropInfo),
+      showSiteDropRates(dropInfo,data),
       el('p', {class:'small muted'}, '購入済み。対象季節でも出現を保証するものではありません。'),
       grid, details);
   };

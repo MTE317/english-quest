@@ -533,6 +533,13 @@ export function startNextBattle(data, session) {
     battle.encounterInstanceId=run.bountyEncounter.instanceId;
     run.bounty.state=run.bountyEncounter.state='fighting';
   }
+  // Record the actual site/floor once a battle starts; old saves may lack this detail.
+  const encounteredSites = (session.game.catalog.encounterSites ??= {});
+  if (data.worldRoutes?.nodes?.some(n=>n.id===run.dungeonId)) for(const enemy of enemies) {
+    const sites=(encounteredSites[enemy.monsterId]??={});
+    const floors=(sites[run.dungeonId]??=[]);
+    if(!floors.includes(run.floor)) floors.push(run.floor);
+  }
   battle.incense = Object.values(run.incense ?? {}).filter((x) => x.battles > 0).map((x) => ({ ...x }));
   battle.incenseBuffs = incenseBuffs(run);
   session.setBattle(battle);

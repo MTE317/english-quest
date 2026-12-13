@@ -4,7 +4,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { loadGameData } from '../gamedata.js?v=starter-gear-schema-3';
 import { GameSession } from '../save.js?v=battle-settlement-1';
 import { normalizeSessionGame } from '../game-state.js?v=starter-gear-schema-3';
-import { seededRng } from '../dungeon.js?v=wipe-materials-1';
+import { seededRng } from '../dungeon.js?v=catalog-detail-1';
 import {
   calendarOf,
 } from '../town.js?v=late-boss-scope-1';
@@ -14,13 +14,13 @@ import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facilit
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=catalog-unlocks-5-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=catalog-detail-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=status-after-mnd-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=catalog-unlocks-5-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=catalog-detail-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=status-after-mnd-1';
+import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=catalog-detail-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=late-boss-scope-1';
 import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';

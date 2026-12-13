@@ -95,9 +95,15 @@ export function dropRefreshCollectionView(data, game) {
   ];
 }
 
-export function showSiteDropRates(info) {
+export function showSiteDropRates(info, data) {
   if (!info) return null;
-  return el('p', {class:'small muted'}, `入手装備：★${info.star} ／ 共通装備の内訳（探索香なし）：`,
-    info.categories.map(({label,rate})=>label+fmtRate(rate)).join('・'),
-    info.ordinaryRange?.length ? ` ／ 通常戦：${info.ordinaryRange[0]}〜${info.ordinaryRange.at(-1)}点` : null);
+  const powder=data&&essenceRefreshActive(data)?data.balance.loot_refresh.essenceRefresh.powder:null;
+  const cfg=data&&(rarityFirstActive(data)?data.balance.loot_refresh.rarityFirst:data.balance.loot_refresh);
+  return el('div',{class:'small muted'},
+    el('p',{},`入手装備：★${info.star} ／ 共通装備の内訳（探索香なし）：`,
+      info.categories.map(({label,rate})=>label+fmtRate(rate)).join('・'),
+      info.ordinaryRange?.length?` ／ 通常戦：${info.ordinaryRange[0]}〜${info.ordinaryRange.at(-1)}点`:null),
+    cfg&&info.ordinaryRange?.length?el('p',{},'ボス等の取り巻き：通常敵 '+fmtRate(cfg.equipmentChance.normal)+'・強敵 '+fmtRate(cfg.equipmentChance.strong)+'（敵別抽選）'):null,
+    cfg&&data&&rarityFirstActive(data)?el('p',{},'中ボス：固有抽選外れで共通装備。ボス・賞金首：共通装備に固有装備を追加抽選。'):null,
+    powder?el('p',{},'エンチャント粉（戦闘単位・最上位分類1回）：通常 '+powder.normal+'／強敵 '+powder.strong+'／中ボス '+powder.midboss+'／ボス '+powder.boss+'／賞金首 '+powder.bounty):null);
 }
