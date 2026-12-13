@@ -1,0 +1,45 @@
+name: Difficulty STEP6 native screen
+on:
+  push:
+    branches: ['review/difficulty-step6-star1']
+    paths: ['.github/workflows/difficulty-step6-screen.yml', 'game/verification/difficulty-step6/star1-screen.json']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  focus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [map1_grassland, map1_woods, map1_hill, map1_field]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify archived STEP5 corpus source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/49121039597" --jq .head_sha)" == "3a096d5d49a91f01f78c280f3471ec9c1fb0d724" ]]
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ${{ github.repository }}
+          run-id: 49121039597
+          github-token: ${{ github.token }}
+          name: step5-reference-corpus
+          path: corpus
+      - run: node --test game/verification/difficulty-step6/*.test.mjs
+      - name: Same-state same-seed bounty screening
+        env:
+          SITE: ${{ matrix.site }}
+        run: |
+          node game/verification/difficulty-step6/compare.mjs corpus/replay.jsonl.gz game/verification/difficulty-step6/star1-screen.json --stars 1 --sites "$SITE" --stages S0,S1,S2 --roles bounty --seed-count 8 --route-seeds 3 --max-parties 3 --out "star1-${SITE}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step6-initial-${{ matrix.site }}
+          path: star1-*.jsonl
+          if-no-files-found: error

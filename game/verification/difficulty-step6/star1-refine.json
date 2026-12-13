@@ -1,0 +1,6 @@
+{
+  "almiraj-str-80": {"1":{"map1_bounty_almiraj":{"str":80}}},
+  "almiraj-str-100": {"1":{"map1_bounty_almiraj":{"str":100}}},
+  "almiraj-def-29": {"1":{"map1_bounty_almiraj":{"def":29}}},
+  "almiraj-str-80-spd-36": {"1":{"map1_bounty_almiraj":{"str":80,"spd":36}}}
+}

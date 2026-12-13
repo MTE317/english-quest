@@ -100,7 +100,7 @@ export function legalRoute(data,g,target) {
   return null;
 }
 
-export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route=undefined}={}){
+export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route=undefined,challengeTargetBounty=false,diagnostic=null}={}){
   const g=structuredClone(snapshot.game);
   g.gold=snapshot.goldSpendable??g.gold; // unsettled expedition payout is not spendable in town
   const path=route===undefined?legalRoute(data,g,node):route;
@@ -108,12 +108,14 @@ export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route
   const fee=data.worldRoutes.expeditionFee;
   if(g.gold<fee)return {unobserved:true,reason:'native expedition fee exceeds saved gold'};
   const session=new GameSession({storage:new MemoryStorage(),now:()=>seed});
+  diagnostic?.prepareTown?.(g,fee);
   assert.equal(session.startNew(g),true,'native save could not initialize from snapshot');
   startRun(data,session,{dungeonId:path.path[0].node.id,worldStoneId:path.stone,stoneId:'00',quizState:{asked:0},seed});
   const cost=emptyCost(),profile=snapshot.profile??'standard';
   let encounters=0,rounds=0,questions=0,correct=0,outcome=null,siteReached=false,bossReached=false,bossWon=false,bossEntry=null,
       initialDamagePct=null,at=0,ending=remaining(data,session.game),targetBattles=0,midbossReached=false,midbossWon=false;
   const seen=new Set(),enemyIds=new Set();
+  let bountyOffers=0,bountyAttempts=0,bountyWins=0;
   const fixed=data.dungeonFloors.filter(r=>r.dungeonId===node.id&&r.lastBattleIsBoss).map(r=>r.worldFixedEncounter?.boss??node.bossId).filter(Boolean);
   const bossPresent=fixed.some(monsterId=>dropRefreshRole(data,{monsterId,boss:true})==='boss');
   const midbossPresent=fixed.some(monsterId=>dropRefreshRole(data,{monsterId,boss:true})==='midboss');
@@ -148,9 +150,13 @@ export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route
     }
     startNextBattle(data,session);
     const opt=session.run.bountyEncounter;
-    if(session.run.state==='bounty_choice')chooseWorldBounty(data,session,'skip',opt.instanceId);
+    if(session.run.state==='bounty_choice'){
+      if(here)bountyOffers++;
+      chooseWorldBounty(data,session,here&&challengeTargetBounty?'challenge':'skip',opt.instanceId);
+    }
     const battle=session.run.battle, role=strongestRole(data,battle.enemies), runData=worldDataForRun(data,session.run);
-    const targetBoss=here&&role==='boss';
+    const targetBoss=here&&role==='boss', targetBounty=here&&role==='bounty';
+    if(targetBounty)bountyAttempts++;
     if(here){
       targetBattles++;
       seen.add(role);
@@ -158,12 +164,17 @@ export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route
       if(role==='midboss')midbossReached=true;
       if(targetBoss){bossReached=true;bossEntry??=remaining(runData,session.game,battle);}
     }
-    const obs=runBattle(runData,session.game,battle,seedFor(seed,encounters,current),accuracy/100,profile);
+    const battleAnswerSeed=seedFor(seed,encounters,current);
+    const context=diagnostic?{data:runData,game:session.game,battle,run:session.run,here,role,encounters,battleAnswerSeed}:null;
+    const battleOptions=diagnostic?.before?.(context);
+    const obs=runBattle(runData,session.game,battle,battleAnswerSeed,accuracy/100,profile,battleOptions);
+    diagnostic?.after?.(context,obs);
     encounters++;questions+=obs.questions;correct+=obs.correct;rounds+=obs.rounds;
     combinedCost(cost,obs);
     ending={hp:obs.hpAfter,mp:obs.mpAfter,hpMax:obs.hpMax,mpMax:obs.mpMax,down:obs.endingKnockouts};
     if(here)initialDamagePct??=obs.initialDamagePct;
     if(targetBoss&&obs.outcome==='win')bossWon=true;
+    if(targetBounty&&obs.outcome==='win')bountyWins++;
     if(here&&role==='midboss'&&obs.outcome==='win')midbossWon=true;
     if(obs.outcome==='timeout'){outcome='timeout';break;}
     session.run.quiz.asked=questions;
@@ -177,7 +188,7 @@ export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route
   }
   if(!outcome&&session.run?.state==='cleared'&&session.run.dungeonId===node.id){returnToTown(data,session);outcome='clear';}
   return {...meta(snapshot,node,seed,accuracy),mode:'expedition',enemyClass:null,enemyIds:[...enemyIds],classes:[...seen],
-    season,siteReached,bossPresent,bossReached,bossWon,midbossPresent,midbossReached,midbossWon,
+    season,siteReached,bossPresent,bossReached,bossWon,midbossPresent,midbossReached,midbossWon,bountyOffers,bountyAttempts,bountyWins,
     traversed:outcome==='clear',wiped:outcome==='wipe',returned:outcome==='return'||outcome==='clear',
     bossEntryHp:bossEntry?.hp??null,bossEntryMp:bossEntry?.mp??null,
     outcome:outcome??'timeout',path:path.path.map(x=>x.node.id),battles:encounters,targetBattles,rounds,questions,correct,

@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {loadLiveData} from '../difficulty-design/live-data.mjs';
+import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
+import {worldNode} from '../../js/world-journey.js';
+import {expedition} from '../difficulty-step5/replay.mjs';
+test('native offered bounty is opt-in; skippers share the same approach and do not fight it',async()=>{
+ const data=await loadLiveData(), node=worldNode(data,'map1_grassland');
+ const state={star:1,stage:'S0',profile:'standard',partySeed:1,composition:'balanced',diary:false,game:createNewGame(data,defaultPartySpecs(data))};
+ const seed=1261193997;
+ const skip=expedition(data,state,node,seed,80);
+ const fight=expedition(data,state,node,seed,80,{challengeTargetBounty:true});
+ assert.equal(skip.bountyOffers,1);
+ assert.equal(skip.bountyAttempts,0);
+ assert.equal(fight.bountyOffers,1);
+ assert.equal(fight.bountyAttempts,1);
+ assert.equal(skip.enemyIds.includes('map1_bounty_almiraj'),false);
+ assert.equal(fight.enemyIds.includes('map1_bounty_almiraj'),true);
+ assert.deepEqual(fight.path,skip.path);
+});

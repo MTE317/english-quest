@@ -24,7 +24,7 @@ const active=worldDataForRun(trial,pinned);
 const dataFloor=id=>live.dungeonFloors.find(row=>row.dungeonId===id);
 
 test('production pins the reviewed revisions only to new expeditions',()=>{
-  const versions={1:1,2:1,3:3,4:1,5:2,6:2,7:2};
+  const versions={1:2,2:1,3:3,4:1,5:2,6:2,7:2};
   assert.deepEqual(live.encounterStatPreview.active,versions);
   const before={...live,encounterStatPreview:undefined};
   for(const star of stars){
@@ -51,6 +51,20 @@ test('production pins the reviewed revisions only to new expeditions',()=>{
   assert.equal(worldDataForRun(trial,{worldLayout:'map1'}).encounterStatsByStar,undefined);
   assert.equal(worldDataForRun(trial,undefined).encounterStatsByStar,undefined);
   assert.throws(()=>worldDataForRun(before,pinned),/再開するには/);
+});
+
+test('★1 road boss shortcut applies only to newly pinned expeditions',()=>{
+  const fresh={worldLayout:'map1',worldEncounterRevision:live.worldRoutes.encounterRevision};
+  const old={...fresh,enemyStatRevisions:{...live.encounterStatPreview.active,1:1}};
+  pinEnemyStatPreview(live,fresh);
+  const id='map1_old_road_knight',opts={dungeonId:'map1_old_road',boss:true};
+  const before=makeEnemy(worldDataForRun(live,JSON.parse(JSON.stringify(old))),id,opts);
+  const after=makeEnemy(worldDataForRun(live,fresh),id,opts);
+  assert.equal(before.maxHp,2400);
+  assert.equal(after.maxHp,2100);
+  assert.equal(after.lv,before.lv);
+  for(const k of ['str','mag','def','res','spd','mp','statusAffinity','skillProfile','weak','resist','rewardProfile'])assert.deepEqual(after[k],before[k],k);
+  assert.deepEqual(worldDataForRun(live,old).encounterStatsByStar.get(2),worldDataForRun(live,fresh).encounterStatsByStar.get(2));
 });
 
 for(const star of stars) test(`★${star}: all four seasons, formations, fixed escorts and bounty escorts have exact validated rows`,()=>{
