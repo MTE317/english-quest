@@ -8,6 +8,7 @@ export const OPTIONAL_SITES=Object.freeze({
   2:'map2_old_catacombs',3:'map2_windward_trail',4:'map3_moontide_altar',
   5:'map4_starfall_spring',6:'map4_primeval_dragon_den',
 });
+export const OPTIONAL_ALTERNATES=Object.freeze({5:'map5_abandoned_foundry',6:'map5_central_elevator'});
 
 export function canTargetGuard(data, game, battle, base) {
   const index=battle.turn.i;
@@ -44,7 +45,8 @@ export function branchAction(data, game, battle, options, base, variant, tallySt
   const guard=canTargetGuard(data,game,battle,base);
   if(guard)tally(tallyState,'guardWindows');
   const selected=variant.guard&&guard?{type:'redesignGuard'}:base;
-  if(!variant.alchemy||selected!==base||base.type!=='attack')return selected;
+  const damaging=base.type==='attack'||base.type==='skill'&&['attack','fixed_damage'].includes(data.skills.get(base.skillId)?.kind);
+  if(!variant.alchemy||selected!==base||!damaging)return selected;
   const boss=battle.enemies.findIndex(e=>e.hp>0&&e.boss&&!e.bounty);
   if(boss<0||battle.round>2||(tallyState.alchemyUsed??0)>0)return selected;
   const candidate=options.items.filter(row=>!row.reason&&row.item.alchemyV2&&

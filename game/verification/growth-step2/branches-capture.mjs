@@ -5,13 +5,15 @@ import { mkdir, readFile, writeFile, rename, unlink } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { OPTIONAL_SITES } from './branches-policy.mjs';
+import { OPTIONAL_SITES, OPTIONAL_ALTERNATES } from './branches-policy.mjs';
 
 const [outDir, stars='2,3,4,5,6', samples='3', horizon='150', seedStart='1']=process.argv.slice(2);
 assert(outDir&&[samples,horizon,seedStart].every(x=>Number.isSafeInteger(Number(x))&&Number(x)>0),
   'Usage: branches-capture.mjs outDir [stars=2,3,4,5,6] [samples=3] [horizon=150] [seedStart=1]');
 const coverage=stars.split(',').map(Number);
-assert(coverage.length&&new Set(coverage).size===coverage.length&&coverage.every(n=>OPTIONAL_SITES[n]));
+const alternate=process.env.OPTIONAL_ALTERNATE==='1';
+const routes=alternate?OPTIONAL_ALTERNATES:OPTIONAL_SITES;
+assert(coverage.length&&new Set(coverage).size===coverage.length&&coverage.every(n=>routes[n]));
 await mkdir(outDir,{recursive:true});
 const source=new URL('../difficulty-design/campaign-play.mjs',import.meta.url);
 const temporary=new URL('.branch-capture-'+randomUUID()+'.mjs',source);
@@ -21,9 +23,9 @@ function insert(before,after) {
   body=body.replace(before,after);
 }
 insert('const routeGoals=branchAudit?', `const requestedOptional=String(get('optional-target',''));
-assert(branchAudit&&Object.values(OPTIONAL_SITES).includes(requestedOptional),'optional target must be a known verified side route');
+assert(branchAudit&&[...Object.values(OPTIONAL_SITES),...Object.values(OPTIONAL_ALTERNATES)].includes(requestedOptional),'optional target must be a known verified side route');
 const routeGoals=requestedOptional?['map1_well',requestedOptional]:branchAudit?`);
-body="import { OPTIONAL_SITES, prepareBranchAlchemy } from '../growth-step2/branches-policy.mjs';\n"+body;
+body="import { OPTIONAL_SITES, OPTIONAL_ALTERNATES, prepareBranchAlchemy } from '../growth-step2/branches-policy.mjs';\n"+body;
 insert("  let p=plan(g,currentGoal);",`  if(currentGoal===requestedOptional&&byId.get(requestedOptional)){
     const ledger=a.optionalPreparation??={};
     prepareBranchAlchemy(data,g,byId.get(requestedOptional).rank,ledger,track);
@@ -32,7 +34,7 @@ insert("  let p=plan(g,currentGoal);",`  if(currentGoal===requestedOptional&&byI
 try {
   await writeFile(temporary,body,{flag:'wx'});
   for (const star of coverage) {
-    const site=OPTIONAL_SITES[star];
+    const site=routes[star];
     const child=spawn(process.execPath,[fileURLToPath(temporary), '--public-audit','--public-branches','--case=expert',
       '--optional-target='+site,'--snapshot-sites='+site,'--samples='+samples,'--battles='+horizon,'--seed-start='+seedStart],
       {stdio:['ignore','pipe','inherit']});
@@ -48,7 +50,7 @@ try {
       firstClear:r.milestones[2]?.battle??null,
       summaries:r.publicAudit.bosses.filter(b=>b.site===site).map(b=>({id:b.id,outcome:b.outcome??b.result,battle:b.battle,floor:b.floor})),
       states:r.bossStates}));
-    const output=join(outDir,'star'+star+'.json');
+    const output=join(outDir,'star'+star+(alternate?'-alternate':'')+'.json');
     await writeFile(output+'.tmp',JSON.stringify({site,star,samples:Number(samples),horizon:Number(horizon),runs})+'\n');
     await rename(output+'.tmp',output);
     console.error(JSON.stringify({star,site,runs:runs.map(r=>[r.seed,r.states.length,r.firstClear,r.halt])}));

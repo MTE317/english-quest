@@ -31,7 +31,7 @@ const summary=output.map(({site,star,samples,horizon,runs})=>{
   const preparations=runs.flatMap(r=>r.preparation?.brews??[]);
   const bossGroups=Object.fromEntries([...new Set(arrivals.map(r=>r.boss))].map(id=>[id,grouped(arrivals.filter(r=>r.boss===id))]));
   return {site,star,samples,horizon,arrivals:arrivals.length,clears:runs.filter(r=>r.firstClear).length,
-    preparations:{n:preparations.length,gold:sumBy(preparations,'gold'),stockMissing:runs.filter(r=>r.preparation?.notAffordable).length,
+    preparations:{n:preparations.length,gold:sumBy(preparations,'gold'),hadUnaffordablePreparation:runs.filter(r=>r.preparation?.notAffordable).length,
       materialTotals:Object.fromEntries([...new Set(preparations.flatMap(p=>Object.keys(p.materials)))].sort().map(id=>[id,group(preparations.map(r=>r.materials[id]??0))]))},
     arrivalsDetail:arrivals.map(({seed,battleNumber,floor,level,boss,rows})=>{
       const {entryHp,entryMp,items}=rows[0].arms[0];
