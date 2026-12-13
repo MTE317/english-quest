@@ -4,9 +4,21 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=guild-points-1';
 import { dropRefreshMonsterDropText, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=status-after-mnd-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
+import { monsterSpriteUrl } from './enemy-sprite.js?v=step7-enemy-art-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 const row = (label, value) => el('div', { class: 'monster-catalog-row' }, el('dt', {}, label), el('dd', {}, value));
+
+function catalogPortrait(monster, size = 48) {
+  const portrait = el('span', { class: 'shop-item-icon monster-catalog-icon', 'aria-hidden': 'true' });
+  const src = monster ? monsterSpriteUrl(monster.id) : undefined;
+  if (!src) portrait.textContent = '？';
+  else portrait.append(el('img', {
+    src, alt: '', width: size, height: size, decoding: 'async', loading: 'lazy',
+    onerror: () => { portrait.textContent = '？'; },
+  }));
+  return portrait;
+}
 
 function revealedEssenceDrops(data,game,monster,loot=null) {
   if (!game.catalog?.monsters?.includes(monster.id) ||
@@ -61,7 +73,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
   const reward = publicMonsterReward(data, monster);
   const xp = reward ? `公開ダンジョンの基礎経験値 ${reward.exp}・AP ${reward.ap}（冠・仲間のレベルなどで変動）` : sample ? `基礎経験値の目安 ${Math.round((6 + 3.2 * sample.lv) * (monster.isBoss ? 5 : 1))}（仲間のレベルなどで変動）` : '';
   return [
-    el('header', {}, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, monster.icon), el('h2', {}, monster.name)),
+    el('header', {}, catalogPortrait(monster, 64), el('h2', {}, monster.name)),
     el('p', { class: 'shop-description' }, `討伐 ${count}体${showKind && monster.isBoss ? '・ボス' : ''}`),
     el('dl', { class: 'monster-catalog-facts' },
       row('最大HP', unlock('hp', sample ? `${sample.hp}（${monster.fixedStats ? '通常個体・固定Lv' : '記録したLv'} ${sample.lv}）` : '戦闘での記録なし')),
@@ -104,7 +116,7 @@ export function monsterCatalogView(data, game, state) {
       'aria-pressed': String(selected?.id === monster.id),
       'aria-label': seen ? `${monster.name}・討伐${game.catalog?.defeats?.[monster.id] ?? 0}体` : '未発見のモンスター',
       onclick: () => select(monster),
-    }, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, seen ? monster.icon : '？'),
+    }, catalogPortrait(seen ? monster : null),
     el('span', { class: 'shop-slot-name' }, seen ? monster.name : '未発見'));
     buttons.set(monster.id, button);
     return button;
