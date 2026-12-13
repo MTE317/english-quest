@@ -1,3 +1,4 @@
+import { alchemyCatalog } from '../js/alchemy-v2.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -487,3 +488,51 @@ test('工房の強化・エンチャント・分解タブは操作を分離し�
   assert.equal(selection.gear,gear.uid);
   assert.deepEqual(game,before);
 }));
+
+test('新調合：分類と★の選択欄を再生成せず、アイテム選択時は一覧とスクロール位置を保持する', () => {
+  const {items,recipes}=alchemyCatalog(3);
+  const materials=new Map(data.materials);
+  for(const r of recipes)for(const part of r.materials.split('|')){
+    const id=part.split(':')[0];
+    if(!materials.has(id))materials.set(id,{id,name:id});
+  }
+  const modern={...data,items:new Map([...data.items,...items.map(i=>[i.id,i])]),
+    alchemyRecipes:recipes,materials,balance:{...data.balance,alchemy_v2:{enabled:true}}};
+  fixture(({shop})=>{
+    const state={mode:'alchemy'};
+    const root=shop(state);
+    const getSelect=kind=>nodes(root).find(n=>n.tag==='label'&&n.attrs.class==='small '+kind).children.find(n=>n.tag==='select');
+    const getGrid=()=>nodes(root).find(n=>n.attrs.class==='shop-grid workshop-grid');
+    const getDetail=()=>nodes(root).find(n=>n.attrs.class==='shop-detail workshop-detail');
+    const category=getSelect('brew-kind'),star=getSelect('brew-star'),grid=getGrid(),detail=getDetail();
+    assert.equal(grid.children.length,11);
+    star.events.change({target:{value:'2'}});
+    assert.equal(state.alchemyStar,2);
+    assert.equal(getSelect('brew-star'),star);
+    assert.equal(getSelect('brew-kind'),category);
+    assert.equal(getGrid(),grid);
+    assert.ok(grid.children.every(n=>n.attrs['data-workshop-item'].endsWith('_2')));
+    category.events.change({target:{value:'single'}});
+    assert.equal(state.alchemyCategory,'single');
+    assert.equal(getSelect('brew-kind'),category);
+    assert.equal(getSelect('brew-star'),star);
+    assert.equal(getGrid(),grid);
+    assert.equal(grid.children.length,12);
+    const buttons=[...grid.children],last=buttons.at(-1);
+    grid.scrollTop=117;
+    last.click();
+    assert.equal(getGrid(),grid);
+    assert.equal(getDetail(),detail);
+    assert.equal(grid.scrollTop,117);
+    assert.deepEqual(grid.children,buttons);
+    assert.equal(state.brew,last.attrs['data-workshop-item']);
+    assert.equal(last.attrs['aria-pressed'],'true');
+    assert.equal(buttons[0].attrs['aria-pressed'],'false');
+    assert.match(detail.textContent,/魔力の結晶 ★2/);
+    buttons[0].click();
+    assert.equal(grid.scrollTop,117);
+    assert.equal(buttons[0].attrs['aria-pressed'],'true');
+    assert.equal(last.attrs['aria-pressed'],'false');
+    assert.match(detail.textContent,/刃の結晶 ★2/);
+  },modern);
+});
