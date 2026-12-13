@@ -65,28 +65,21 @@ test('草原・井戸の採取は戦闘単位、1枠1個。既存遠征と範囲
   assert.equal(reloaded.run,null);
 });
 
-test('新規だけ刀・鞭はE+。未所持・未制作の旧Eセーブと通知・支払いに同じ条件を適用', () => {
+test('刀・鞭の旧ランク制限はなく、新規も旧セーブも解放済み', () => {
   const game=fresh(), legacy=createNewGame(oldData,defaultPartySpecs(oldData));
+  normalizeGame(data,legacy);
   for(const id of ['katana_t2','whip_t2']){
     const def=data.equipment.get(id);
     game.storage.materials={slime_mat:2,[source]:1};
-    assert.equal(isRecipeUnlocked(data,game,id),false);
-    assert.equal(canCraft(data,game,def),false);
-    assert.throws(()=>craft(data,game,def,()=>0),/未解放/);
-    normalizeGame(data,legacy);
-    assert.equal(legacy.rank,'E');
-    assert.equal(legacy.storage.gear.some(x=>x.id===id),false);
+    assert.equal(isRecipeUnlocked(data,game,id),true);
+    assert.equal(canCraft(data,game,def),true);
     assert.equal(isRecipeUnlocked(data,legacy,id),true);
+    assert.equal(game.storage.gear.some(x=>x.id===id),false);
   }
   const before=structuredClone(game);
   game.rank='E+';
   queueRecipeUnlockNotice(data,game,before);
-  for(const id of ['katana_t2','whip_t2']){
-    const def=data.equipment.get(id);
-    assert.ok(game.pendingRecipeUnlocks.includes(id));
-    assert.equal(canCraft(data,game,def),true);
-    assert.equal(game.storage.gear.some(x=>x.id===id),false);
-  }
+  assert.ok(!(game.pendingRecipeUnlocks??[]).some(id=>['katana_t2','whip_t2'].includes(id)));
 });
 
 test('★1の初期武器から更新でき、★1鉄剣は素材・Gを一度消費し基礎21を保存する', () => {

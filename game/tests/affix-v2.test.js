@@ -123,8 +123,8 @@ test('affixes retain raw values across enhancement levels and still receive elig
   epsilon(affixSum(member,'STR',data),10);
   assert.equal(gearEffects({...gear,effectSchema:undefined},def,data,member).STR,10);
   game.facilities.workshop=11;game.gold=999999;game.storage.materials.enchant_powder=100;
-  assert.equal(facilityValueMul(data,game),1.3);
-  assert.notEqual(facilityValueMul(data,game,0),1.3);
+  assert.equal(facilityValueMul(data,game),1);
+  assert.equal(facilityValueMul(data,game,0),1);
   assert.match(rerollBlockReason(data,def,gear,'BOUNTY_CHANCE'),/できません/);
   reroll(data,game,gear,'STR',()=>0);
   assert.notEqual(gear.affixes.STR,10);

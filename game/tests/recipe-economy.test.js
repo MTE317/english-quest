@@ -27,7 +27,7 @@ test('既存II薬・香は対応する段階2エッセンス2個。Iの完成数
   assert.match(recipe('rc_incense_grand_batch').materials,/★10以上のまれな素材/);
 });
 
-test('IIの通常・まとめ調合は調合所Lv・10個上限・所持G・素材段階を同じ実行判定で検査', () => {
+test('IIの通常・まとめ調合は10個上限・所持G・素材段階を同じ実行判定で検査', () => {
   const cases = ['rc_buff_str_2','rc_resist_fire_2','rc_sres_dot_2','rc_buff_str_2_batch'];
   for (const id of cases) {
     const recipe = data.alchemyRecipes.find(r => r.id === id);
@@ -47,8 +47,7 @@ test('IIの通常・まとめ調合は調合所Lv・10個上限・所持G・素�
       assert.throws(() => brew(data, game, recipe), error);
       assert.deepEqual(game, saved, id);
     };
-    failure(/調合所Lv/);
-    game.facilities.alchemy++;
+    assert.ok(canBrew(data, game, recipe), id);
     game.items[target]++;
     failure(/10個/);
     game.items[target]--;

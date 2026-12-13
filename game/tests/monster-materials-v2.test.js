@@ -29,12 +29,12 @@ for (const id of data.introCrafting.sites.keys()) for (const material of rollInt
   obtainable.add(material.id);
 const draws=(...list)=>()=>{ assert.ok(list.length,'more draws than expected');return list.shift(); };
 
-test('公開662件に解放条件があり、E+の刀・鞭は新規開始時に未解放',()=>{
+test('公開662件に解放条件があり、刀・鞭のランク制限はない',()=>{
   const game=newGame();
   const rules=[...data.recipeUnlocks.requirements];
   assert.equal(rules.length,662);
   assert.equal(rules.filter(([,rule])=>rule.monster).length,373);
-  assert.equal(rules.filter(([id])=>isRecipeUnlocked(data,game,id)).length,41);
+  assert.equal(rules.filter(([id])=>isRecipeUnlocked(data,game,id)).length,43);
   assert.equal(isRecipeUnlocked(data,game,'w5_sword_ward_ice'),false);
   assert.deepEqual(data.recipeUnlocks.requirements.get('u_oathblade'),{monster:'map1_castle_mordred'});
   assert.deepEqual(data.recipeUnlocks.requirements.get('sword_t14'),{star:7});
