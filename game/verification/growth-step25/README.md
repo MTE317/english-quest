@@ -17,4 +17,6 @@ bash game/verification/growth-step2/run.sh P standard prepared-feather 1 2 300 /
 node game/verification/growth-step25/report.mjs <今回の計測SHA> /tmp/全アームの生データ/*.json > /tmp/step25-report.json
 ```
 
+![現行・C・C'の必要経験値曲線](xp-curve-lv1-24.svg)
+
 [Lv1〜99の必要・累計EXP](xp-ledger.csv)。累計はLv1からそのLvに達するまで。Lv99は上限のため次Lvの列が空欄。戦闘不能者やレベル差の既存処理を変えない。保存済みのキャラLv／EXPはロード時に変換しない。
