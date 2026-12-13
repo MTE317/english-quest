@@ -257,8 +257,12 @@ const spriteAliases = new Map([
   ['map1_hill_crown_florula', 'map1_florula'],
 ]);
 
+export function monsterSpriteUrl(monsterId) {
+  return sprites.get(spriteAliases.get(monsterId) ?? monsterId);
+}
+
 export function enemySpriteUrl(dungeonId, monsterId) {
-  if (/^map[1-5]_/.test(dungeonId ?? '')) return sprites.get(spriteAliases.get(monsterId) ?? monsterId);
+  if (/^map[1-5]_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 

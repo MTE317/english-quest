@@ -65,6 +65,19 @@
 }
 .monster-catalog-grid .shop-slot:disabled,
 .workshop-grid .shop-slot:disabled { opacity: .6; cursor: default; }
+.monster-catalog-icon img {
+  display: block;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.monster-catalog-grid .monster-catalog-icon {
+  inline-size: 48px;
+  block-size: 48px;
+}
+.shop-detail .monster-catalog-icon {
+  inline-size: 64px;
+  block-size: 64px;
+}
 .monster-catalog-facts { margin: 0; }
 .monster-catalog-row { padding: 9px 0; border-top: 1px solid var(--line); }
 .monster-catalog-row dt { color: var(--muted); font-size: .8rem; }
