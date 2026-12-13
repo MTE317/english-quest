@@ -1,0 +1,45 @@
+diff --git a/game/verification/difficulty-design/campaign-play.mjs b/game/verification/difficulty-design/campaign-play.mjs
+index 6c99eb6..581a746 100644
+--- a/game/verification/difficulty-design/campaign-play.mjs
++++ b/game/verification/difficulty-design/campaign-play.mjs
+@@ -99,6 +99,7 @@ const laterScope={...caelothTwo,orthezBasicTargets:2};
+ const laterCommon={...laterScope,commonPassives:true};
+ const finalPrep={...laterCommon,azravelPrep:true};
+ const cases={
++ public80CurrentSkillUpgrades:{...base,supply:true,currentSkillUpgrades:true},
+  public65:{...base,supply:true,rate:.65}, public80:{...base,supply:true}, public95:{...base,supply:true,rate:.95},
+  base, rate60:{...base,rate:.6}, rate100:{...base,rate:1},
+  journal1:{...base,hours:1}, journal2:{...base,hours:2},
+@@ -178,7 +179,7 @@ if(['current','lineup'].includes(rules)&&data.affixV2?.randomMnd)
+   data.affixV2.randomMnd.enabled=false;
+ const selected=String(get('case',['base','journal1','journal2'].join(','))).split(',');
+ assert.ok(selected.every(x=>x in cases));
+-if(publicAudit)assert.ok(selected.every(x=>['public65','public80','public95'].includes(x)), 'choose explicit public cases');
++if(publicAudit)assert.ok(selected.every(x=>['public65','public80','public95','public80CurrentSkillUpgrades'].includes(x)), 'choose explicit public cases');
+ const categories={mana:/^mana_star_/,stone:/^enhancement_stone_(?:star_)?\d+$/,fragment:/^enhancement_stone_fragment_/,powder:/^enchant_powder$/,essence:/^essence_/};
+ const add=(m,k,x)=>{if(x)m[k]=(m[k]??0)+x;};
+ function stock(g) { return Object.fromEntries(Object.entries(categories).map(([k,re])=>[k,Object.entries(g.storage.materials).filter(([id])=>re.test(id)).reduce((n,[,x])=>n+x,0)])) }
+@@ -409,6 +410,23 @@ function campaign(opts, seed) {
+    // This is a town policy: the legitimate free recovery includes the new HP cap.
+    recoverTownParty(data,g,s.run);
+   }
++  if(opts.currentSkillUpgrades && g.worldJourney.stones.includes('map_stone_5')){
++   const rec=a.economy.currentSkillUpgrades??={};
++   for(const m of g.party){
++    const before=m.ap;
++    for(const id of [...m.loadout.actions,...m.loadout.passives]){
++     const skill=data.skills.get(id);
++     if(!skill||skill.job!==m.job)continue;
++     for(let n=0;n<4&&!upgradeSkillBlock(data,m,skill);n++){
++      const previous=learnedSkillLevel(m,skill);
++      upgradeSkill(data,m,id);
++      assert(learnedSkillLevel(m,skill)>previous);
++      add(rec,'count',1);
++     }
++    }
++    add(rec,'ap',before-m.ap);
++   }
++  }
+   if(opts.map3RoleAp&&g.worldJourney.stones.includes('map_stone_3'))spendRoleAp(data,g);
+   for(const item of activeSlots()) {
+    if(found.has(item.uid)&&!kept.has(item.uid)){
