@@ -1,4 +1,6 @@
 import { armorDefinitionActive, gearArmorOptions, individualDefinition } from './individual-equipment.js?v=status-after-mnd-1';
+import { introTrialRow, INTRO_EQUIPMENT_V1 } from './intro-equipment-trial.js';
+import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ordinary-rarity-ap-1';
 import { activeHandsGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 // 初期装備の配布と、武器・防具屋の廃止に伴う一度限りの引継ぎ。
 import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=status-after-mnd-1';
@@ -13,25 +15,12 @@ export function installStartingEquipment(data) {
   const startingEquipment = new Map();
   for (const job of data.jobs.filter(job => job.tier === 'base')) {
     const weapon = individualDefinition(data, config.weapons[job.id]);
-    const body = data.armorEquipment.definitions.get(`${job.startArmorWeight}_body_t1`);
-    const bodyStats = config.body_stats[job.startArmorWeight];
-    if (weapon?.individualStatus !== 'starter_only' || weapon.slot !== 'weapon' ||
-        body?.armorStatus !== 'starter_only' || !bodyStats) {
-      throw new Error(`${job.id} の★0初期装備の設定が不正です。`);
+    const body = data.armorEquipment.definitions.get(`${job.startArmorWeight}_body_t2`);
+    if (weapon?.individualStatus !== 'public' || weapon.slot !== 'weapon' || weapon.star !== 1 ||
+        body?.armorStatus !== 'public' || body.star !== 1) {
+      throw new Error(`${job.id} の★1初期装備の設定が不正です。`);
     }
-    const weaponId = `${weapon.kind}_starter`;
-    const bodyId = `${body.armorWeight}_body_starter`;
-    const weaponDef = { ...weapon, id: weaponId, star: 0, itemLv: 1, source: null,
-      recipeDescription: '冒険者に支給される武器。' };
-    data.equipment.set(weaponId, weaponDef);
-    data.individualEquipment.definitions.set(weaponId, weaponDef);
-    if (!data.equipment.has(bodyId)) {
-      const bodyDef = { ...body, id: bodyId, star: 0, itemLv: 1, source: null,
-        armorBaseStatsV1: bodyStats, recipeDescription: '冒険者に支給される胴装備。' };
-      data.equipment.set(bodyId, bodyDef);
-      data.armorEquipment.definitions.set(bodyId, bodyDef);
-    }
-    startingEquipment.set(job.id, { weapon: weaponId, body: bodyId });
+    startingEquipment.set(job.id, { weapon: weapon.id, body: body.id });
   }
   data.startingEquipment = startingEquipment;
 }
@@ -60,13 +49,21 @@ export function issueStartingEquipment(data, game) {
     const starter = data.startingEquipment?.get(member.job);
     const overrides = starter ?? startingEquipment?.[member.job];
     const slots = starter ? Object.keys(starter) : overrides?.offhand ? [...SLOTS, 'offhand'] : SLOTS;
-    const star = starter ? 0 : rule(data).starter_star;
+    const star = rule(data).starter_star;
     for (const slot of slots) {
       const def = overrides?.[slot] ? data.equipment.get(overrides[slot]) : preferredGear(data, member, slot);
       if (!def || def.star !== star || def.unique || def.recipeId || !canEquip(data, member, slot, def).ok) {
         throw new Error(`${member.job} の初期装備（${slot}）がデータにありません`);
       }
       const gear = makeGear(game, def.id, { ...options, ...gearArmorOptions(data, def.id, game.armorRulesGeneration) });
+      // 現行★1の個体と同じ性能世代。エンチャントは抽選せず0枠で配布する。
+      if (starter && game.introEquipmentTrial === INTRO_EQUIPMENT_V1 && introTrialRow(data, def.id)) {
+        gear.introEquipmentTrial = INTRO_EQUIPMENT_V1;
+        if (rarityFirstActive(data)) {
+          gear.dropRarityGeneration = RARITY_FIRST;
+          gear.affixPositions = {};
+        }
+      }
       if (starter || data.introCrafting) gear.starterIssued = true;
       member.equip[slot] = gear;
     }

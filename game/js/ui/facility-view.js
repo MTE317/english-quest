@@ -23,7 +23,7 @@ import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew
 import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=town-recovery-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=status-after-mnd-1';
-import { availableStones, starStonePlan, starStoneActive, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=difficulty-equipment-1';
+import { availableStones, starStonePlan, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=difficulty-equipment-1';
 import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=status-after-mnd-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
@@ -559,7 +559,7 @@ export function workshopView(data, g, act, rng, selection) {
         !upgrade?.unlocked || g.gold < upgrade.price || availableStones(g, upgrade.stone) < upgrade.stone.count
         || Boolean(basic && !basicPayment)),
       ] : []),
-      selection.tab === 'dismantle' ? (inStorage && starStoneActive(data) && definition.star===0 ? el('p',{class:'small muted'},'★0の初期装備は分解できません。') : inStorage && item.locked ? el('p',{class:'small muted'},'保護中の装備は分解できません。パーティーの所持品で保護を解除できます。')
+      selection.tab === 'dismantle' ? (inStorage && item.locked ? el('p',{class:'small muted'},'保護中の装備は分解できません。パーティーの所持品で保護を解除できます。')
         : inStorage ? btn(`分解する（${salvage}）`, () => {
         if (confirm(`${definition.name}を分解しますか？ ${salvage}を得ます。`))
           act((game) => dismantle(data, game, currentGear(game, item.uid)));
@@ -583,8 +583,7 @@ export function workshopView(data, g, act, rng, selection) {
   }
 
   function enchantForm(item, def) {
-    if (def.star === 0) return panel('① 全再付与', el('p', { class: 'small muted' }, '★0の初期装備は全再付与できません。'));
-    const ranked=rarityFirstGear(item);
+      const ranked=rarityFirstGear(item);
     const craftSlots = ranked ? RARITY_FIRST_IDS.indexOf(item.rarity) : item.craftRating ? Object.keys(item.affixes ?? {}).length : undefined;
     if (craftSlots === 0) return panel('① 全再付与', el('p', { class: 'small muted' }, 'エンチャントが0枠のため、全再付与できません。'));
     const modern=usesAffixV2(data);

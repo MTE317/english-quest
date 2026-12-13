@@ -89,10 +89,11 @@ test('新規だけ刀・鞭はE+。未所持・未制作の旧Eセーブと通�
   }
 });
 
-test('★0の武器から更新でき、★1鉄剣は素材・Gを一度消費し基礎21を保存する', () => {
+test('★1の初期武器から更新でき、★1鉄剣は素材・Gを一度消費し基礎21を保存する', () => {
   const game=fresh(), m=game.party[0], beforeGold=game.gold;
   assert.equal(m.equip.weapon.starterIssued,true);
-  assert.equal(gearDef(data, m.equip.weapon).star, 0);
+  assert.equal(gearDef(data, m.equip.weapon).star, 1);
+  assert.deepEqual(m.equip.weapon.affixes, {});
   assert.equal(game.party[1].equip.offhand,null);
   const def=data.equipment.get('sword_t2');
   assert.equal(craftAccess(data,def).recipe.weaponBase,21);

@@ -9,7 +9,7 @@ import { goldScale } from '../js/gold.js';
 import { GameSession } from '../js/save.js';
 import { actionOptions, createBattle, makeEnemy, nextTurn, setPending } from '../js/battle.js';
 import { returnAfterDefeat, returnToTown, startRun } from '../js/dungeon.js';
-import { craftAccess, enchant, enhanceQuote } from '../js/workshop.js';
+import { enchant, enhanceQuote } from '../js/workshop.js';
 import { gearDropPool } from '../js/gear-drop-rules.js';
 
 const data = realGameData({ world: 'map2' });
@@ -78,10 +78,10 @@ test('新規は読み込み・転職・全滅復元後も追給なし。元の�
   assertUnique(resumed.game);
 });
 
-test('公開ルールの基本8職は★0の武器と胴だけで開始し、保存・再開できる', () => {
+test('公開ルールの基本8職は既存★1の武器と胴・0枠で開始し、保存・再開できる', () => {
   const live = loadData({ worldLayout: 'map5' });
   for (const [job, [oldWeapon, weight]] of Object.entries(expected)) {
-    const weaponId = job === 'knight' ? 'spear_starter' : oldWeapon.replace('_t1', '_starter');
+    const weaponId = job === 'knight' ? 'spear_t2' : oldWeapon.replace('_t1', '_t2');
     const game = createNewGame(live, defaultPartySpecs(live).map(spec => ({ ...spec, job })));
     const storage = new MemoryStorage();
     new GameSession({ storage }).startNew(game);
@@ -91,22 +91,28 @@ test('公開ルールの基本8職は★0の武器と胴だけで開始し、保
     assert.equal(resumed.game.storage.gear.length, 0);
     assertUnique(resumed.game);
     for (const member of resumed.game.party) {
-      assert.deepEqual(pieces(member).map(gear => gear.id), [weaponId, `${weight}_body_starter`]);
+      assert.deepEqual(pieces(member).map(gear => gear.id), [weaponId, `${weight}_body_t2`]);
       for (const gear of pieces(member)) {
         const def = gearDef(live, gear);
-        assert.equal(def.star, 0);
+        assert.equal(def.star, 1);
         assert.match(def.name, /初期装備/);
         assert.equal(gear.rarity, 'common');
         assert.equal(gear.enh, 0);
         assert.deepEqual(gear.affixes, {});
-        assert.equal(craftAccess(live, def), null);
-        assert.equal(enhanceQuote(live, resumed.game, gear).unlocked, false);
-        assert.throws(() => enchant(live, resumed.game, gear), /★0/);
+        assert.deepEqual(gear.affixOrigins, {});
+        assert.equal(gear.introEquipmentTrial, 1);
+        assert.equal(gear.dropRarityGeneration, 1);
+        assert.deepEqual(gear.affixPositions, {});
+        assert.equal(live.equipment.get(gear.id).star, 1);
+        assert.equal(enhanceQuote(live, resumed.game, gear).unlocked, true);
+        assert.throws(() => enchant(live, resumed.game, gear), /0枠/);
       }
       assert.equal(member.hp, maxHp(live, member));
       assert.equal(member.mp, maxMp(live, member));
     }
   }
+  assert.ok([...live.equipment.values()].every(def => def.star >= 1));
+  assert.equal(live.equipmentTiers.has(0), false);
   assert.ok(Object.values(gearDropPool(live, 0, 2, 1)).every(items => items.length === 0));
 });
 
@@ -115,7 +121,7 @@ test('新規騎士は槍で開始し、盾を入手すると盾打ちを使え�
   const game = createNewGame(live, defaultPartySpecs(live));
   const knightIndex = game.party.findIndex(m => m.job === 'knight');
   const knight = game.party[knightIndex];
-  assert.equal(knight.equip.weapon.id, 'spear_starter');
+  assert.equal(knight.equip.weapon.id, 'spear_t2');
   assert.equal(knight.equip.offhand, null);
 
   assert.equal(knight.ap, 20);
