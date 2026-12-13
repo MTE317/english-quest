@@ -146,8 +146,8 @@
 @media(max-width:680px) { .monster-catalog .shop-layout { grid-template-columns:minmax(0,1fr); } .monster-catalog-grid { max-height:18rem; } }
 
 /* 道具屋は施設タブと取引切替を別の階層として表示する。 */
-.item-shop-services > .section-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:12px; }
-.item-shop-services > .section-tabs button { min-width:0; padding-inline:4px; }
+.quest-ui .item-shop-services > .section-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:12px; }
+.quest-ui .item-shop-services > .section-tabs button { min-width:0; padding-inline:4px; }
 .item-shop-service-content { min-width:0; }
 .item-shop-service-content > .shop-view > div > .shop-tabs:first-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:360px; gap:6px; margin:0 0 12px; }
 .item-shop-service-content > .shop-view > div > .shop-tabs:first-child button { font-size:.9rem; }
