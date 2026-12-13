@@ -1,0 +1,23 @@
+{
+  "zalk-hp-3850": {
+    "4": {
+      "map3_city_zalk": {
+        "hp": 3850
+      }
+    }
+  },
+  "neris-hp-6050": {
+    "4": {
+      "map3_city_neris": {
+        "hp": 6050
+      }
+    }
+  },
+  "neris-res-46": {
+    "4": {
+      "map3_city_neris": {
+        "res": 46
+      }
+    }
+  }
+}

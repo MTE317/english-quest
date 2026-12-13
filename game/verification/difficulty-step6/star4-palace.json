@@ -1,0 +1,30 @@
+{
+  "triton-str-490": {
+    "4": {
+      "map3_palace_triton": {
+        "str": 490
+      }
+    }
+  },
+  "neptos-str-550": {
+    "4": {
+      "map3_palace_neptos": {
+        "str": 550
+      }
+    }
+  },
+  "neptos-mag-530": {
+    "4": {
+      "map3_palace_neptos": {
+        "mag": 530
+      }
+    }
+  },
+  "neptos-spd-52": {
+    "4": {
+      "map3_palace_neptos": {
+        "spd": 52
+      }
+    }
+  }
+}
