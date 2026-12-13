@@ -20,13 +20,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - shard: 21
+          - shard: 28
             cohort: core
-          - shard: 21
+          - shard: 28
             cohort: accuracy
-          - shard: 21
+          - shard: 28
             cohort: profiles
-          - shard: 21
+          - shard: 28
             cohort: compositions
     steps:
       - uses: actions/checkout@v4
