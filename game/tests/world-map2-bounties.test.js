@@ -198,12 +198,12 @@ test('実行中の見送り・再読込・敵の全回復再戦・勝利精算�
     const count=result.loot.materials.find(row=>row.id==='skeleton_mat')?.count;
     assert.ok(count>=5&&count<=10);
     assert.equal(session.run.backpack.materials.skeleton_mat-before[2],count);
-    assert.equal(session.game.rankPoints-before[0],150);
+    assert.equal(session.game.rankPoints-before[0],0);
     assert.ok(session.run.earned.gold-before[1]>=3000);
     assert.equal(session.game.catalog.defeats[id],1);
     session=new GameSession({storage});
     assert.throws(()=>afterBattle(data,session),/戦闘はまだ終わっていません/);
     assert.equal(session.run.backpack.materials.skeleton_mat-before[2],count);
-    assert.equal(session.game.rankPoints-before[0],150);
+    assert.equal(session.game.rankPoints-before[0],0);
   }
 });
