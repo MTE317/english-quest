@@ -760,7 +760,7 @@
     "hp": "70 + g*30 + (Lv-1)*g*9",
     "other_stats": "8 + g*6 + (Lv-1)*g*1.6",
     "mp": "12 + gMAG*6 + (Lv-1)*2",
-    "xp_to_next": "37.5 * Lv^1.5"
+    "xp_to_next": "round(37.5 * Lv^1.5) * (1 - min(1, max(0, Lv - 9))) + max(round(37.5 * Lv^1.5) * 0.5, 1013 + 25 * (Lv - 9)) * min(1, max(0, Lv - 9))"
   },
   "rewards": {
     "fixed_monster_dungeons": [

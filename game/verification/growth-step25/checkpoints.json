@@ -1,0 +1,309 @@
+{
+  "beginner/A": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 257,
+    "earlyOrdinaryFights": 260,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 12,
+      "median": 12,
+      "p90": 12
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 12,
+      "median": 12,
+      "p90": 12
+    },
+    "medianStar7Equip": null,
+    "hasStar7AtHorizon": 0,
+    "paidFeathers": 0,
+    "totalFights": 3600
+  },
+  "beginner/C": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 257,
+    "earlyOrdinaryFights": 260,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 12,
+      "median": 12,
+      "p90": 12
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 12,
+      "median": 12,
+      "p90": 12
+    },
+    "medianStar7Equip": {
+      "n": 1,
+      "p10": 263,
+      "median": 263,
+      "p90": 263
+    },
+    "hasStar7AtHorizon": 1,
+    "paidFeathers": 0,
+    "totalFights": 3600
+  },
+  "beginner/P": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 257,
+    "earlyOrdinaryFights": 260,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 12,
+      "median": 12,
+      "p90": 12
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 12,
+      "median": 12,
+      "p90": 12
+    },
+    "medianStar7Equip": {
+      "n": 1,
+      "p10": 264,
+      "median": 264,
+      "p90": 264
+    },
+    "hasStar7AtHorizon": 1,
+    "paidFeathers": 0,
+    "totalFights": 3600
+  },
+  "beginner/P-prepared-feather": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 257,
+    "earlyOrdinaryFights": 260,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 12,
+      "median": 12,
+      "p90": 12
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 12,
+      "median": 12,
+      "p90": 12
+    },
+    "medianStar7Equip": {
+      "n": 4,
+      "p10": 159.3,
+      "median": 169,
+      "p90": 198.3
+    },
+    "hasStar7AtHorizon": 4,
+    "paidFeathers": 12,
+    "totalFights": 3600
+  },
+  "standard/A": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 261,
+    "earlyOrdinaryFights": 261,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 47,
+      "median": 47,
+      "p90": 47
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 128,
+      "median": 128,
+      "p90": 128
+    },
+    "medianStar7Equip": {
+      "n": 5,
+      "p10": 185.8,
+      "median": 237,
+      "p90": 264.4
+    },
+    "hasStar7AtHorizon": 5,
+    "paidFeathers": 0,
+    "totalFights": 3570
+  },
+  "standard/C": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 261,
+    "earlyOrdinaryFights": 261,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 47,
+      "median": 47,
+      "p90": 47
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 128,
+      "median": 128,
+      "p90": 128
+    },
+    "medianStar7Equip": {
+      "n": 8,
+      "p10": 152.1,
+      "median": 237,
+      "p90": 273.8
+    },
+    "hasStar7AtHorizon": 8,
+    "paidFeathers": 0,
+    "totalFights": 3218
+  },
+  "standard/P": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 261,
+    "earlyOrdinaryFights": 261,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 47,
+      "median": 47,
+      "p90": 47
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 128,
+      "median": 128,
+      "p90": 128
+    },
+    "medianStar7Equip": {
+      "n": 9,
+      "p10": 146.4,
+      "median": 218,
+      "p90": 279.8
+    },
+    "hasStar7AtHorizon": 9,
+    "paidFeathers": 0,
+    "totalFights": 3299
+  },
+  "standard/P-prepared-feather": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 261,
+    "earlyOrdinaryFights": 261,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 47,
+      "median": 47,
+      "p90": 47
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 128,
+      "median": 128,
+      "p90": 128
+    },
+    "medianStar7Equip": {
+      "n": 12,
+      "p10": 109.1,
+      "median": 124,
+      "p90": 240.3
+    },
+    "hasStar7AtHorizon": 12,
+    "paidFeathers": 12,
+    "totalFights": 3339
+  },
+  "expert/A": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 261,
+    "earlyOrdinaryFights": 261,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 83,
+      "median": 83,
+      "p90": 84
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 276,
+      "median": 276,
+      "p90": 277
+    },
+    "medianStar7Equip": {
+      "n": 7,
+      "p10": 148.8,
+      "median": 237,
+      "p90": 277.6
+    },
+    "hasStar7AtHorizon": 7,
+    "paidFeathers": 0,
+    "totalFights": 3463
+  },
+  "expert/C": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 261,
+    "earlyOrdinaryFights": 261,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 83,
+      "median": 83,
+      "p90": 84
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 276,
+      "median": 276,
+      "p90": 277
+    },
+    "medianStar7Equip": {
+      "n": 10,
+      "p10": 129.8,
+      "median": 229.5,
+      "p90": 275.59999999999997
+    },
+    "hasStar7AtHorizon": 10,
+    "paidFeathers": 0,
+    "totalFights": 3172
+  },
+  "expert/P": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 261,
+    "earlyOrdinaryFights": 261,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 83,
+      "median": 83,
+      "p90": 84
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 276,
+      "median": 276,
+      "p90": 277
+    },
+    "medianStar7Equip": {
+      "n": 8,
+      "p10": 175.10000000000002,
+      "median": 230,
+      "p90": 291.7
+    },
+    "hasStar7AtHorizon": 8,
+    "paidFeathers": 0,
+    "totalFights": 3243
+  },
+  "expert/P-prepared-feather": {
+    "sameOpening": 12,
+    "earlyOrdinaryWins": 261,
+    "earlyOrdinaryFights": 261,
+    "skillsLearned": {
+      "n": 12,
+      "p10": 83,
+      "median": 83,
+      "p90": 84
+    },
+    "skillUpgrades": {
+      "n": 12,
+      "p10": 276,
+      "median": 276,
+      "p90": 277
+    },
+    "medianStar7Equip": {
+      "n": 12,
+      "p10": 109,
+      "median": 110.5,
+      "p90": 125.9
+    },
+    "hasStar7AtHorizon": 12,
+    "paidFeathers": 12,
+    "totalFights": 3348
+  }
+}

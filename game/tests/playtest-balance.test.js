@@ -36,9 +36,9 @@ test('地域1の通常種とボスを強化し、同じ種のLvは維持する',
  assert.equal([...data.monsters.values()].filter(m=>m.statsReview==='region1').length,39);
 });
 
-test('必要XPは約1.5倍、既存Lv・保持XPは維持し、同じ獲得量で成長を遅くする',()=>{
+test('序盤の必要XPと既存Lv・保持XPを維持する',()=>{
  const old=structuredClone(data);old.balance.player.xp_to_next='25 * Lv^1.5';
- for(const lv of [1,2,5,10,50,98])assert.ok(Math.abs(xpToNext(data,lv)-xpToNext(old,lv)*1.5)<=1);
+ for(const lv of [1,2,5,9])assert.ok(Math.abs(xpToNext(data,lv)-xpToNext(old,lv)*1.5)<=1);
  const g=fresh(),before=structuredClone(g);gainXp(data,g.party[0],500);gainXp(old,before.party[0],500);
  assert.ok(g.party[0].lv<before.party[0].lv);
  g.party[0].lv=9;g.party[0].xp=150;normalizeGame(data,g);
@@ -53,7 +53,7 @@ test('鍛錬の下限報酬を必要XP増加で膨らませず、APを維持す�
   const input={kind:'word',id:String(i),day:1,passed:true};
   applyTrainingAnswer(data,g,input);applyTrainingAnswer(old,previous,input);
  }
- assert.ok(Math.abs(g.party[0].xp-previous.party[0].xp)<=1);
+ assert.ok(g.party[0].xp<=previous.party[0].xp+1);
  assert.equal(g.party[0].ap,previous.party[0].ap);
 });
 
