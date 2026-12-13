@@ -47,3 +47,15 @@ test('公開遠征と同じ敵戦術・通常攻撃対象を検証用の敵に�
   }
   assert(compared>0,'published battle-specific actions must actually change the fixture');
 });
+
+test('★1 S0の補給感度は編成を固定し、初期資金から道具代を差し引く',async()=>{
+  const live=await loadLiveData(), p=profiles.find(x=>x.star===1&&x.stage===0);
+  const stock=fixture(live,p), fresh=fixture(live,p,{supplies:'starter'}), paid=fixture(live,p,{supplies:'starter-budget'});
+  assert.deepEqual(fresh.snapshot,stock.snapshot);
+  assert.deepEqual(paid.snapshot,stock.snapshot);
+  assert.deepEqual(fresh.items,{return_feather:1});
+  assert.equal(paid.items.return_feather,1);
+  assert(paid.items.potion>0&&paid.items.ether>0&&paid.items.revive_salts>0);
+  assert(paid.goldSpent>0&&paid.game.gold>=0);
+  assert.equal(paid.game.gold+paid.goldSpent,fresh.game.gold);
+});
