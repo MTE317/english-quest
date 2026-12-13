@@ -256,7 +256,7 @@ function expedition(d,setup,node,seed,patch,rules){
   assert(result,'empty route '+node.id);
   return {...result,b:undefined,rounds,questions,blocked,medicine:usedItems(initial,g.items),battles,bossReached,bossEntry};
 }
-export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=false,patch=null,salt=0,overrides=null,stages=[0,1,2,3,4],supplies="shop"}={}){
+export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=false,patch=null,salt=0,overrides=null,stages=[0,1,2,3,4],supplies="shop",roles=roleOrder}={}){
   const live=await loadLiveData(),pin={};pinEnemyStatPreview(live,pin);
   const d=encounterStatsForRun(live,pin);
   if(overrides) {
@@ -278,7 +278,7 @@ export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=fal
       const pools=formations(d,node,n,salt);
       for(const setup of setups){
         const stage=setup.profile.stage;
-        for(const role of roleOrder){
+        for(const role of roles){
           const samples=pools[role].map(({foes,seed,floor})=>{
             const g=structuredClone(setup.game),r=battle(d,g,adjusted(foes,patch,role),seed,true,{...rules,dungeonId:node.id,floor});
             return {...r,b:undefined,medicine:usedItems(setup.game.items,g.items)};
