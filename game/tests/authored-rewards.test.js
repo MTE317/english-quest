@@ -138,7 +138,7 @@ test('賞金首・同行敵を別々に計算し、勝利時の報酬は逃走�
   assert.ok(result.loot.gold>=1000 && result.loot.gold<5000);
   assert.ok(s.run.backpack.materials[prize.common.id]>=5 && s.run.backpack.materials[prize.common.id]<50);
   assert.equal(s.run.backpack.materials[b.material] ?? 0,0);
-  assert.equal(s.game.rankPoints,50);
+  assert.equal(s.game.rankPoints,0);
   s = new GameSession({storage});
   assert.throws(()=>afterBattle(data,s),/戦闘はまだ終わっていません/);
 });

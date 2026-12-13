@@ -59,13 +59,13 @@ test('AからBへ分岐、実入場でのみワープ解放、再読込しても
   assert.equal(resumed.game.cleared.region1_b, 1);
 });
 
-test('Aを踏破してBで全滅：今回の金を失い、素材の半分と、日付・踏破・名声・到達は残る', () => {
+test('Aを踏破してBで全滅：今回の金を失い、素材の半分と、日付・踏破・到達は残る', () => {
   const { session } = fixture();
   const { day, gold } = session.game;
   start(session, 'A');
   clear(session);
   const points = session.game.rankPoints;
-  assert.ok(points > 0);
+  assert.equal(points, 0);
   exit(session, 'left');
   startNextBattle(data, session);
   session.game.gold += 4321;
@@ -80,7 +80,7 @@ test('Aを踏破してBで全滅：今回の金を失い、素材の半分と、
   assert.equal(session.game.cleared.region1_a, 1);
   assert.equal(session.game.cleared.region1_b, undefined);
   assert.equal(session.game.rankPoints, points);
-  assert.ok(session.game.guildRecords.clears.includes('region1_a'));
+  assert.ok(!session.game.guildRecords?.clears?.includes('region1_a'));
   assert.deepEqual(entrances(session), ['A','B']);
 });
 

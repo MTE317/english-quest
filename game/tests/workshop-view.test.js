@@ -109,10 +109,10 @@ test('全再付与ボタンは一生成器でエピックの個数範囲を満�
   assert.deepEqual(reload(game).storage.gear[0],gear);
 }));
 
-test('数値再抽選ボタンは選択した数値だけを有限値へ変更し保存する', () => fixture(({game,gear,view,button,calls}) => {
+test('数値再抽選ボタンは選択した数値だけを再抽選し保存する（同値も許容）', () => fixture(({game,gear,view,button,calls}) => {
   const old=structuredClone(gear),gold=game.gold;
   button(view({tab:'enchant',gear:gear.uid}), /の数値を引き直す$/).click();
-  assert.equal(calls(),1);finite(gear);assert.notEqual(gear.affixes.STR,old.affixes.STR);
+  assert.equal(calls(),1);finite(gear);assert.equal(gear.affixes.STR,5);
   assert.deepEqual(Object.keys(gear.affixes),Object.keys(old.affixes));assert.equal(gear.affixes.MAG,old.affixes.MAG);assert.deepEqual(gear.affixOrigins,old.affixOrigins);
   assert.equal(game.gold,gold-enchantCost(data,data.equipment.get(gear.id),'value'));assert.equal(game.storage.materials.enchant_powder,39);
   assert.deepEqual(reload(game).storage.gear[0],gear);
@@ -255,7 +255,7 @@ test('旧制作プロファイルでは解放した装備を工房Lv1で素材�
     game.storage.materials.nut_squirrel_mat = 5;
     const root = view({ recipe: 'cr1_bow' });
     const mystery = nodes(root).filter(node => node.attrs['aria-label'] === '未解放のレシピ');
-    assert.equal(mystery.length, 7);
+    assert.equal(mystery.length, 5);
     for (const tile of mystery) {
       assert.equal(tile.textContent, '？');
       assert.deepEqual(tile.attrs, { type: 'button', class: 'shop-slot', disabled: '', 'aria-label': '未解放のレシピ' });

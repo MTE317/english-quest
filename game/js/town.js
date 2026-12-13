@@ -1,5 +1,5 @@
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
-// 町の基本：暦・冒険者ランク・各施設。
+// 町の基本：暦・各施設・取引。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { gearDef } from './character.js?v=status-after-mnd-1';
@@ -30,7 +30,7 @@ export function feeTier(data, game) {
   const ranks = Object.keys(game.cleared ?? {}).map((id) => data.dungeons.get(id)?.rank ?? 1);
   return Math.max(1, ...ranks);
 }
-/** 次のランクに必要なのは累積名声ポイントだけ。旧試験・納品記録は参照しない。 */
+/** 廃止済みランクAPI。旧検証からの呼び出しを受けても進行に影響しない。 */
 export function nextRankStatus() { return null; }
 
 // 旧呼び出し元との互換用。昇格・通知は発生しない。
@@ -44,7 +44,7 @@ export function queueRankUpNotice(data, game) {
 export const discount = () => 0;
 const priceWith = (data, game, p) => roundGold(data, p * (1 - discount(data, game)));
 
-/** 道具屋の品ぞろえ（items.csv の shop_rank が道具屋のランク以下で、店で売るもの） */
+/** 道具屋の品ぞろえ：販売元が店の全商品。現行の帰還の羽は調合限定。 */
 export function itemShopStock(data, game) {
   return [...data.items.values()].filter((it) => it.source === '店' && it.price > 0
     && (data.worldRoutes?.version !== 2 || it.effect !== 'return_town'))

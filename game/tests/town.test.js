@@ -122,27 +122,26 @@ test('調合レシピの素材条件は全件読め、属性と状態異常の�
   assert.equal(matchesNeed(data, 'slime_mat', poison), false);
 });
 
-test('ランク：旧依頼報告後も名声だけで昇格し、Dの追加条件はない', () => {
+test('旧依頼報告後も昇格せず次のランクはない', () => {
   const g = fresh();
   g.rankPoints = 190;
   g.storage.materials.slime_mat = 1;
   g.quests.push({ uid: 5, questId: 'q1_hunt', type: 'hunt', rank: 1, target: 'slime', count: 1, progress: 1 });
   reportQuest(data, g, 5, rng());
-  assert.equal(g.rank, 'E+');
+  assert.equal(g.rank, 'E');
   g.rankPoints = 1200;
   const st = nextRankStatus(data, g);
-  assert.equal(st.next.id, 'D');
-  assert.deepEqual(st.needs, []);
+  assert.equal(st, null);
 });
 
-test('道具屋：ランク1の品ぞろえ・割引・10個まで', () => {
+test('道具屋：全商品陳列・定価・10個まで', () => {
   const g = fresh();
   g.gold = 10000;
   const stock = itemShopStock(data, g);
-  assert.ok(stock.every((x) => x.item.shopRank <= 1 && x.item.source === '店'));
+  assert.ok(stock.every((x) => x.item.source === '店'));
   const potion = stock.find((x) => x.item.id === 'potion');
-  const disc = Number(readCsv('adventurer_ranks.csv').rows[0].shop_discount);
-  assert.equal(potion.price, roundGold(data, data.items.get('potion').price * (1 - disc)));
+  assert.ok(stock.some(({item}) => item.id === 'hi_potion'));
+  assert.equal(potion.price, roundGold(data, data.items.get('potion').price));
   assert.equal(buyItem(data, g, 'potion', 15), 10);
 });
 

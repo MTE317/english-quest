@@ -19,7 +19,7 @@ export function migrateRankFacilities(data, game) {
   game.facilities ??= {};
   if (game.rankFacilityVersion === 2) return;
   const legacy = LEGACY_RANKS.find(([id]) => id === game.rank);
-  if (game.rankFacilityVersion !== 1 && legacy) {
+  if (game.rankFacilityVersion !== 1 && legacy && data.ranks?.length) {
     const [, rankId, oldThreshold] = legacy;
     const rank = data.ranks.find(r => r.id === rankId);
     const next = data.ranks[data.ranks.indexOf(rank) + 1];
@@ -34,6 +34,12 @@ export function migrateRankFacilities(data, game) {
     game.facilities.alchemy = Math.max(game.facilities.alchemy ?? 1, game.facilities.item_shop ?? 1);
     game.notices ??= [];
     game.notices.push(`冒険者ランクを${rank.title}に移行しました。利用可能な施設と獲得済みの特典を引き継ぎました。`);
+  }
+  if (!data.ranks?.length) {
+    // 旧工房の保存値は装備店補償・既存ジョブの移行用としてのみ保持する。
+    const previousWorkshop = ['weapon_workshop','armor_workshop','accessory_workshop'];
+    game.facilities.workshop = Math.max(game.facilities.workshop ?? 1, ...previousWorkshop.map(id => game.facilities[id] ?? 1));
+    game.facilities.alchemy = Math.max(game.facilities.alchemy ?? 1, game.facilities.item_shop ?? 1);
   }
   for (const key of ['weapon_workshop','armor_workshop','accessory_workshop']) delete game.facilities[key];
   // 旧Lv12は新Lv11に統合。Lv11で★11と★12の両方を扱う。

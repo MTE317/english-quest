@@ -26,29 +26,20 @@ test('依頼ポイントは★と種別に従い、ランクが上がっても�
   assert.equal(questRankPoints(data, game, q), 30);
 });
 
-test('累積名声で複数段階を昇格すると4施設が自動解放され、所持金を消費しない', () => {
+test('初期から強化・道具購入・調合が可能で名声は取引に影響しない', () => {
   const game = fresh();
   const recipe = data.alchemyRecipes.find(row => row.id === 'rc_resist_fire_1');
-  game.gold = 1000;
-  game.storage.materials = { essence_fire_1: 1 };
-  assert.equal(workshopEnhanceCap(data, game), 3);
+  game.gold = 1000; game.storage.materials = { essence_fire_1: 1 };
+  assert.equal(workshopEnhanceCap(data, game), 10);
   assert.equal(availableJobs(data, game).length, 8);
-  assert.ok(!itemShopStock(data, game).some(({ item }) => item.id === 'hi_potion'));
-  assert.equal(canBrew(data, game, recipe), false);
-  assert.throws(() => brew(data, game, recipe), /調合所Lv/);
-
-  game.rankPoints = data.ranks.find(row => row.id === 'D').pointsRequired;
-  assert.equal(checkRankUp(data, game).length, 2);
-  assert.equal(game.rank, 'D');
-  assert.equal(game.gold, 1000);
-  assert.equal(workshopEnhanceCap(data, game), 7);
-  assert.equal(availableJobs(data, game).length, 20);
-  assert.equal(jobChangeFee(data, game.party[0], 'dragoon'), 7800);
-  assert.ok(availableAlchemyRecipes(data, game).includes(recipe));
-  assert.equal(canBrew(data, game, recipe), true);
   const potion = itemShopStock(data, game).find(({ item }) => item.id === 'hi_potion');
-  buyItem(data, game, potion.item.id, 1);
-  brew(data, game, recipe);
+  assert.ok(potion); assert.ok(availableAlchemyRecipes(data, game).includes(recipe));
+  assert.equal(canBrew(data, game, recipe), true);
+  game.rankPoints = 200000;
+  assert.deepEqual(checkRankUp(data, game), []);
+  assert.equal(nextRankStatus(data, game), null);
+  assert.equal(game.gold, 1000);
+  buyItem(data, game, potion.item.id, 1); brew(data, game, recipe);
   assert.equal(game.gold, 1000 - potion.price - Number(recipe.gold));
 });
 
@@ -73,18 +64,16 @@ test('旧セーブのランク・累積点・工房投資と合格済みの試�
   assert.deepEqual(game.facilities, snapshot);
 });
 
-test('全ランクで工房の強化上限と現行エンチャント倍率が解放される', () => {
+test('旧ランク・旧工房Lvによらず強化上限+10・付与倍率1.00', () => {
   const modern = { ...data, equipmentRules: readJson('equipment_rules.json') };
   const game = fresh();
-  assert.deepEqual(data.ranks.map(row => row.facilityCap), [1,2,3,4,5,6,7,8,9,10,11]);
-  assert.deepEqual(data.ranks.map(({ id }) => {
+  for (const {id} of data.ranks) {
     game.rank = id;
-    return [workshopEnhanceCap(modern, game), facilityValueMul(modern, game)];
-  }), [[3,1],[5,1.03],[7,1.06],[9,1.09],[10,1.12],[10,1.15],[10,1.18],
-    [10,1.21],[10,1.24],[10,1.27],[10,1.3]]);
-  game.rank = 'E';
-  game.facilities.workshop = 4;
-  assert.equal(workshopEnhanceCap(modern, game), 9, '旧セーブの利用可能な段階を保持');
+    assert.equal(workshopEnhanceCap(modern, game), 10);
+    assert.equal(facilityValueMul(modern, game), 1);
+  }
+  game.rank = 'E'; game.facilities.workshop = 4;
+  assert.equal(workshopEnhanceCap(modern, game), 10);
 });
 
 test('神殿Lv7で追加職を解放し、旧Lv12と所持装備は失われない', () => {
@@ -119,11 +108,11 @@ test('新規は基本8職、昇格で実装済み職が増え、既存セーブ�
   normalizeGame(data, legacy);
   assert.equal(availableJobs(data, legacy).length, count);
 });
-test('調合のまとめレシピは設定されたランクで解放される', () => {
+test('調合のまとめレシピも初期から陳列される', () => {
   const game = fresh();
   const batch = data.alchemyRecipes.find(row => row.id === 'rc_incense_grand_batch');
   game.rank = 'A';
-  assert.ok(!availableAlchemyRecipes(data, game).includes(batch));
+  assert.ok(availableAlchemyRecipes(data, game).includes(batch));
   game.rank = 'A+';
   assert.ok(availableAlchemyRecipes(data, game).includes(batch));
 });

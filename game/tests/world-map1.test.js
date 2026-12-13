@@ -125,25 +125,21 @@ test('はずれは即帰還・一度だけ精算。再読込後、再訪は1戦�
   assert.equal(s.run.floor,1);
 });
 
-test('遠征中の昇格は次の戦闘を挟んでも帰還時の通知に残り、確認後は再表示しない', () => {
+test('遠征・帰還・再読込で名声加算や昇格通知は発生しない', () => {
   const { session:s, storage } = fixture();
   const initialRank = s.game.rank;
-  const next = data.ranks[data.ranks.findIndex(rank => rank.id === initialRank) + 1];
-  s.game.rankPoints = next.pointsRequired - 1;
-  start(s);
-  clear(s);
-  assert.notEqual(s.game.rank, initialRank);
+  s.game.rankPoints = 999999;
+  start(s); clear(s);
+  assert.equal(s.game.rank, initialRank);
+  assert.equal(s.game.rankPoints, 999999);
   assert.equal(s.game.pendingRankUp, undefined);
-  step(s, 'forward');
-  clear(s);
-  const promoted = s.game.rank;
+  step(s, 'forward'); clear(s);
   returnToTown(data, s);
-
   const returned = new GameSession({ storage });
-  assert.equal(returned.game.pendingRankUp, promoted);
-  assert.equal(returned.game.pendingRankUpFrom, initialRank);
-  returned.transactTown(game => { delete game.pendingRankUp; delete game.pendingRankUpFrom; });
-  assert.equal(new GameSession({ storage }).game.pendingRankUp, undefined);
+  assert.equal(returned.game.rank, initialRank);
+  assert.equal(returned.game.rankPoints, 999999);
+  assert.equal(returned.game.pendingRankUp, undefined);
+  assert.equal(returned.game.pendingRankUpFrom, undefined);
 });
 
 test('行き先は遠征の設定日数だけを表示し、未公開の場所は日数を伏せる', () => {
@@ -201,7 +197,7 @@ test('旧7地点の進行中遠征は旧経路で再開し、帰還後にMAP1へ
   normalizeGame(data,s.game);
   assert.deepEqual(worldEntries(data,s.game).map(n=>n.key),['01']);
   assert.ok(s.game.worldJourney.previous.visited.includes('B'));
-  assert.ok(s.game.guildRecords.clears.includes('map1_grassland'));
+  assert.ok(!s.game.guildRecords?.clears?.includes('map1_grassland'));
 });
 
 test('見送って発見した道は、別の地点で全滅しても記録される', () => {

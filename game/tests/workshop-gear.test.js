@@ -220,7 +220,7 @@ test('欠片3個を石1個として使用。石を優先し、不足なら状態
   assert.equal(game.storage.materials[stoneFragmentId(1)], 3);
   enhance(data, game, gear, () => 0);
   const snapshot = structuredClone(game);
-  assert.throws(() => enhance(data, game, gear, () => 0), /強化上限/);
+  assert.throws(() => enhance(data, game, gear, () => 0), /強化石・欠片が足りません/);
   assert.deepEqual(game, snapshot);
   assert.deepEqual(gear.enhancePaidFragments, {1:9});
 });

@@ -7,7 +7,7 @@ import { recordStudy, journalStatus, deleteStudy, drawStudyReward, studyBuckets,
 const data = realGameData();
 const config = readJson('study_rewards.json');
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
-const add = (game, minutes = 60, date = '2026-12-06', extra = {}) => recordStudy(game, config, { date, minutes, category: '英会話', ...extra }, '2026-12-06');
+const add = (game, minutes = 60, date = '2026-12-06', extra = {}) => recordStudy(game, config, { date, minutes, category: '英会話', ...extra }, '2026-12-06', data);
 
 test('15分刻み・日付・分類・日合計の検証は変更前に行う', () => {
  const game = fresh();
@@ -18,32 +18,32 @@ test('15分刻み・日付・分類・日合計の検証は変更前に行う', 
  add(game,1440); assert.throws(() => add(game,15));
  assert.equal(journalStatus(game,config).total,1440);
 });
-test('日をまたぐ端数、記録時ランク固定、編集削除後の二重受取防止', () => {
+test('日をまたぐ端数、記録時最高踏破★固定、編集削除後の二重受取防止', () => {
  const game=fresh();
- add(game,45,'2026-12-05'); game.rank='D'; const row=add(game,30);
+ add(game,45,'2026-12-05'); game.cleared.test2=1; data.dungeons.set('test2',{rank:2}); const row=add(game,30);
  assert.equal(journalStatus(game,config).available,1);
- game.rank='S';
- const prize=drawStudyReward(game,data,config,'stone',()=>0);
- assert.equal(prize.rank,'D'); assert.equal(prize.count,1);
+ game.cleared.test7=1; data.dungeons.set('test7',{rank:7});
+  const prize=drawStudyReward(game,data,config,'stone',()=>0);
+ assert.equal(prize.rank,'star2'); assert.equal(prize.count,1);
  assert.equal(journalStatus(game,config).total,75);
  deleteStudy(game,row.id);
  assert.equal(journalStatus(game,config).debt,1);
  add(game,30); assert.equal(journalStatus(game,config).available,0);
  assert.throws(()=>drawStudyReward(game,data,config,'stone'));
  add(game,45); assert.equal(journalStatus(game,config).available,1);
- assert.equal(journalStatus(game,config).rank,'S');
+ assert.equal(journalStatus(game,config,data).rank,'star7');
 });
 test('未使用チケットを削除・再登録してもランクを引き直せない',()=>{
- const game=fresh(); const row=add(game); deleteStudy(game,row.id); game.rank='S';add(game);
- assert.equal(journalStatus(game,config).rank,'E');
+ const game=fresh(); const row=add(game); deleteStudy(game,row.id); game.cleared.test7=1;add(game);
+ assert.equal(journalStatus(game,config,data).rank,'star1');
 });
-test('全11ランクの全報酬が実在し、端の乱数も正常、確率は100%',()=>{
- assert.equal(Object.keys(config.ranks).length,11);
+test('旧チケット・最高踏破★の全報酬が実在し、端の乱数も正常、確率は100%',()=>{
+ assert.equal(Object.keys(config.ranks).filter(key=>key.startsWith('star')).length,12);
  for(const [rank,table] of Object.entries(config.ranks)) {
   assert.equal(table.stoneWeights.reduce((a,b)=>a+b),100);
   assert.equal(table.essenceWeights.reduce((a,b)=>a+b),100);
   for(const kind of ['stone','powder','essence']) for(const value of [0,.6,.9,.99,.999999]) {
-   const game=fresh(); game.rank=rank; add(game);
+   const game=fresh(); add(game); game.studyJournal.ticketRanks[0]=rank;
    const result=drawStudyReward(game,data,config,kind,()=>value);
    assert.ok(data.materials.has(result.id)); assert.ok(result.count>0);
    assert.equal(game.storage.materials[result.id],result.count);

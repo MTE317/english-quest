@@ -9,28 +9,18 @@ import { startRun, startNextBattle, afterBattle, resolveLoot, returnToTown } fro
 const data = realGameData({ world: true });
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 
-test('E+からSまで閾値未満では止まり、到達時は学習・素材・試験なしで昇格する', () => {
-  const thresholds = [0, 200, 1200, 2500, 8000, 18000, 32000, 50000, 80000, 125000, 200000];
-  assert.deepEqual(data.ranks.map(r => r.pointsRequired), thresholds);
-  for (let i = 1; i < data.ranks.length; i++) {
-    const g = fresh(), target = data.ranks[i];
-    g.rank = data.ranks[i - 1].id;
-    g.storage.materials = {};
-    g.chants = { records: {} };
-    delete g.examsPassed;
-    delete g.promotionOfferings;
-    g.rankPoints = thresholds[i] - 1;
-    assert.equal(checkRankUp(data, g).length, 0, target.id);
-    assert.equal(nextRankStatus(data, g).needs.length, 1);
-    g.rankPoints++;
+test('旧名声の大小に関わらず昇格処理は無効', () => {
+  const g = fresh();
+  for (const points of [0, 200, 1200, 200000, 999999]) {
+    g.rankPoints = points;
     const before = structuredClone(g);
-    assert.equal(checkRankUp(data, g).length, 1, target.id);
-    assert.deepEqual(g, { ...before, rank: target.id }, '昇格はランクだけを変更する');
-    assert.deepEqual(checkRankUp(data, g), [], '再判定で二重昇格しない');
+    assert.deepEqual(checkRankUp(data, g), []);
+    assert.equal(nextRankStatus(data, g), null);
+    assert.deepEqual(g, before);
   }
 });
 
-test('試験待ちの旧セーブは名声に応じて複数段階上がり、再読込で素材・学習記録・施設を保持する', () => {
+test('旧検証の保存データは昇格せず、再読込で素材・学習記録・施設を保持する', () => {
   const g = fresh();
   g.rank = 'E+'; g.rankPoints = 80000;
   g.storage.materials = { fort_bandit_mat: 2, slime_mat: 9 };
@@ -40,16 +30,16 @@ test('試験待ちの旧セーブは名声に応じて複数段階上がり、�
   s.startNew(g);
   normalizeGame(data, s.game);
   const before = structuredClone(s.game);
-  assert.equal(checkRankUp(data, s.game).length, 7);
-  assert.deepEqual(s.game, { ...before, rank: 'A' });
+  assert.deepEqual(checkRankUp(data, s.game), []);
+  assert.deepEqual(s.game, before);
   s.save();
   const resumed = new GameSession({ storage });
   normalizeGame(data, resumed.game);
   assert.deepEqual(checkRankUp(data, resumed.game), []);
   assert.deepEqual(resumed.game, s.game);
   resumed.game.rankPoints = 200000;
-  assert.equal(checkRankUp(data, resumed.game).length, 2);
-  assert.equal(resumed.game.rank, 'S');
+  assert.deepEqual(checkRankUp(data, resumed.game), []);
+  assert.equal(resumed.game.rank, 'E+');
   assert.equal(nextRankStatus(data, resumed.game), null);
   assert.equal(resumed.game.rankPoints, 200000);
 });
@@ -65,7 +55,7 @@ test('昇格素材の列を廃止しても融資の基準★を保持する', ()
   assert.deepEqual(data.ranks.map(r => r.maxDungeonRank), [1, 1, 2, 3, 4, 5, 7, 8, 10, 11, 12]);
 });
 
-test('初踏破でDに昇格し、安全な帰還では保持、全滅では遠征前の名声とランクに戻る', () => {
+test('初踏破と帰還・全滅では名声・ランクを更新しない', () => {
   for (const wipe of [false, true]) {
     const s = new GameSession({ storage: new MemoryStorage() });
     const g = fresh(); g.rank = 'E+'; g.rankPoints = 1150;
@@ -77,11 +67,11 @@ test('初踏破でDに昇格し、安全な帰還では保持、全滅では遠�
       s.run.battle.result = 'win'; afterBattle(data, s);
       while (s.run.state === 'loot') resolveLoot(data, s, null);
     }
-    assert.equal(s.game.rank, 'D');
-    assert.equal(s.game.rankPoints, 1200);
+    assert.equal(s.game.rank, 'E+');
+    assert.equal(s.game.rankPoints, 1150);
     if (wipe) s.wipe(); else returnToTown(data, s, 'return_feather');
-    assert.equal(s.game.rank, wipe ? 'E+' : 'D');
-    assert.equal(s.game.rankPoints, wipe ? 1150 : 1200);
+    assert.equal(s.game.rank, 'E+');
+    assert.equal(s.game.rankPoints, 1150);
     const resumed = new GameSession({ storage: s.store.storage });
     assert.equal(resumed.game.rank, s.game.rank);
   }
