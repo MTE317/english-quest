@@ -1,0 +1,89 @@
+name: Economy STEP4 complete after multijob fix
+on:
+  push:
+    branches: ['review/economy-step4']
+    paths:
+      - '.github/workflows/economy-step4-multi.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  ORIGIN_RUN: '49105049310'
+  ORIGIN_SHA: '43eeb133112ae04465fa9434ccdb1d89c3e889b1'
+jobs:
+  multijob:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [1, 3, 5, 7, 9, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run repaired legal ultimate/multijob policy
+        env:
+          START: ${{ matrix.start }}
+        run: |
+          mkdir -p repaired
+          EQ_CAMPAIGN_COMMIT="$GITHUB_SHA" node game/verification/economy-step4/run.mjs A expert "$START" 2 300 multi > "repaired/multi-$START.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repaired-multi-${{ matrix.start }}
+          path: repaired/*.json
+          if-no-files-found: error
+  report:
+    needs: multijob
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Await the primary workflow's unchanged cases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 100); do
+            state="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ORIGIN_RUN" --jq .status)"
+            if [[ "$state" == completed ]]; then exit 0; fi
+            sleep 25
+          done
+          echo 'Prior measurements did not finish in time.' >&2
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ env.ORIGIN_RUN }}
+          pattern: economy-*
+          path: measurements
+          merge-multiple: true
+      - run: rm -f measurements/multi-*.json
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: repaired-multi-*
+          path: measurements
+          merge-multiple: true
+      - name: Validate exact corpus and generate reviewed outputs
+        run: |
+          export EQ_STEP4_GROUPS="$(
+            { for p in beginner standard expert; do
+              for a in A B C D E F G-income G-fees Mix; do echo "$a/main/$p"; done
+            done
+            echo A/diary/expert
+            echo A/multi/expert
+            for s in map2_old_catacombs map2_windward_trail map3_moontide_altar map4_starfall_spring map4_primeval_dragon_den; do echo "A/optional:$s/expert"; done; } | paste -sd, -
+          )"
+          mkdir -p result
+          EQ_STEP4_MULTI_SHA="$GITHUB_SHA" node --max-old-space-size=4096 game/verification/economy-step4/campaign-report.mjs "$ORIGIN_SHA" result measurements/*.json > result/digest.json
+          node --test game/verification/economy-step4/*.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step4-complete-report
+          path: result
+          if-no-files-found: error
