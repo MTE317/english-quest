@@ -1,0 +1,533 @@
+{
+  "repeat": 6,
+  "accuracy": 0.8,
+  "summary": [
+    {
+      "site": "map2_old_catacombs",
+      "star": 2,
+      "samples": 3,
+      "horizon": 150,
+      "arrivals": 3,
+      "clears": 3,
+      "preparations": {
+        "n": 3,
+        "gold": 600,
+        "hadUnaffordablePreparation": 0,
+        "materialTotals": {
+          "essence_v2_machine_1": 3,
+          "mana_star_1": 9
+        }
+      },
+      "arrivalsDetail": [
+        {
+          "seed": 1,
+          "battleNumber": 26,
+          "floor": 6,
+          "level": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "boss": "map2_catacombs_nox",
+          "entryHp": [
+            "115/416",
+            "103/453",
+            "101/234",
+            "167/228",
+            "103/306",
+            "56/223"
+          ],
+          "entryMp": [
+            "6/37",
+            "12/78",
+            "4/47",
+            "18/48",
+            "11/34",
+            "1/48"
+          ],
+          "alchemyItemStock": {
+            "buff_def_1": 2
+          }
+        },
+        {
+          "seed": 2,
+          "battleNumber": 34,
+          "floor": 6,
+          "level": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "boss": "map2_catacombs_nox",
+          "entryHp": [
+            "391/391",
+            "487/487",
+            "252/252",
+            "244/244",
+            "332/332",
+            "254/254"
+          ],
+          "entryMp": [
+            "8/55",
+            "7/58",
+            "13/96",
+            "30/87",
+            "8/38",
+            "2/52"
+          ],
+          "alchemyItemStock": {
+            "buff_def_1": 2
+          }
+        },
+        {
+          "seed": 3,
+          "battleNumber": 34,
+          "floor": 6,
+          "level": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "boss": "map2_catacombs_nox",
+          "entryHp": [
+            "449/449",
+            "438/444",
+            "251/251",
+            "302/302",
+            "239/308",
+            "230/230"
+          ],
+          "entryMp": [
+            "36/69",
+            "37/58",
+            "15/55",
+            "19/49",
+            "5/47",
+            "13/48"
+          ],
+          "alchemyItemStock": {
+            "buff_def_1": 2
+          }
+        }
+      ],
+      "notReached": [],
+      "bossGroups": {
+        "map2_catacombs_nox": {
+          "variants": {
+            "control": {
+              "n": 18,
+              "wins": 0,
+              "censored": 0,
+              "questions": 36.5,
+              "rounds": 10.22,
+              "hpDamage": 3199.56,
+              "ko": 6,
+              "guardWindows": 62,
+              "guarded": 0,
+              "guardedDamageEvents": 0,
+              "alchemyAttempts": 0,
+              "alchemyUsed": 0,
+              "alchemyApplied": 0,
+              "noStockAttackWindows": 0
+            },
+            "guard": {
+              "n": 18,
+              "wins": 1,
+              "censored": 0,
+              "questions": 37.78,
+              "rounds": 10.17,
+              "hpDamage": 2987.78,
+              "ko": 5.83,
+              "guardWindows": 48,
+              "guarded": 48,
+              "guardedDamageEvents": 33,
+              "alchemyAttempts": 0,
+              "alchemyUsed": 0,
+              "alchemyApplied": 0,
+              "noStockAttackWindows": 0
+            },
+            "alchemy": {
+              "n": 18,
+              "wins": 2,
+              "censored": 0,
+              "questions": 33.89,
+              "rounds": 8.44,
+              "hpDamage": 2740.22,
+              "ko": 5.39,
+              "guardWindows": 54,
+              "guarded": 0,
+              "guardedDamageEvents": 0,
+              "alchemyAttempts": 18,
+              "alchemyUsed": 18,
+              "alchemyApplied": 18,
+              "noStockAttackWindows": 0
+            },
+            "both": {
+              "n": 18,
+              "wins": 0,
+              "censored": 0,
+              "questions": 37.78,
+              "rounds": 9.56,
+              "hpDamage": 2932.22,
+              "ko": 6,
+              "guardWindows": 44,
+              "guarded": 44,
+              "guardedDamageEvents": 30,
+              "alchemyAttempts": 18,
+              "alchemyUsed": 18,
+              "alchemyApplied": 18,
+              "noStockAttackWindows": 0
+            }
+          },
+          "paired": {
+            "guard": {
+              "salvaged": 1,
+              "regressed": 0,
+              "questionsDeltaOnBothWin": null
+            },
+            "alchemy": {
+              "salvaged": 2,
+              "regressed": 0,
+              "questionsDeltaOnBothWin": null
+            },
+            "both": {
+              "salvaged": 0,
+              "regressed": 0,
+              "questionsDeltaOnBothWin": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "site": "map2_windward_trail",
+      "star": 3,
+      "samples": 1,
+      "horizon": 70,
+      "arrivals": 1,
+      "clears": 1,
+      "preparations": {
+        "n": 1,
+        "gold": 200,
+        "hadUnaffordablePreparation": 0,
+        "materialTotals": {
+          "essence_v2_machine_1": 1,
+          "mana_star_1": 3
+        }
+      },
+      "arrivalsDetail": [
+        {
+          "seed": 1,
+          "battleNumber": 43,
+          "floor": 4,
+          "level": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "boss": "map2_trail_valstorm",
+          "entryHp": [
+            "450/450",
+            "399/516",
+            "252/252",
+            "232/250",
+            "329/329",
+            "277/277"
+          ],
+          "entryMp": [
+            "24/41",
+            "63/70",
+            "51/70",
+            "42/62",
+            "15/36",
+            "48/56"
+          ],
+          "alchemyItemStock": {
+            "buff_def_1": 2
+          }
+        }
+      ],
+      "notReached": [],
+      "bossGroups": {
+        "map2_trail_valstorm": {
+          "variants": {
+            "control": {
+              "n": 6,
+              "wins": 2,
+              "censored": 0,
+              "questions": 32.17,
+              "rounds": 8.17,
+              "hpDamage": 4420,
+              "ko": 4.17,
+              "guardWindows": 0,
+              "guarded": 0,
+              "guardedDamageEvents": 0,
+              "alchemyAttempts": 0,
+              "alchemyUsed": 0,
+              "alchemyApplied": 0,
+              "noStockAttackWindows": 0
+            },
+            "guard": {
+              "n": 6,
+              "wins": 2,
+              "censored": 0,
+              "questions": 32.17,
+              "rounds": 8.17,
+              "hpDamage": 4420,
+              "ko": 4.17,
+              "guardWindows": 0,
+              "guarded": 0,
+              "guardedDamageEvents": 0,
+              "alchemyAttempts": 0,
+              "alchemyUsed": 0,
+              "alchemyApplied": 0,
+              "noStockAttackWindows": 0
+            },
+            "alchemy": {
+              "n": 6,
+              "wins": 4,
+              "censored": 0,
+              "questions": 32,
+              "rounds": 7.33,
+              "hpDamage": 3855.17,
+              "ko": 3.33,
+              "guardWindows": 0,
+              "guarded": 0,
+              "guardedDamageEvents": 0,
+              "alchemyAttempts": 6,
+              "alchemyUsed": 6,
+              "alchemyApplied": 6,
+              "noStockAttackWindows": 0
+            },
+            "both": {
+              "n": 6,
+              "wins": 4,
+              "censored": 0,
+              "questions": 32,
+              "rounds": 7.33,
+              "hpDamage": 3855.17,
+              "ko": 3.33,
+              "guardWindows": 0,
+              "guarded": 0,
+              "guardedDamageEvents": 0,
+              "alchemyAttempts": 6,
+              "alchemyUsed": 6,
+              "alchemyApplied": 6,
+              "noStockAttackWindows": 0
+            }
+          },
+          "paired": {
+            "guard": {
+              "salvaged": 0,
+              "regressed": 0,
+              "questionsDeltaOnBothWin": 0
+            },
+            "alchemy": {
+              "salvaged": 2,
+              "regressed": 0,
+              "questionsDeltaOnBothWin": -9.5
+            },
+            "both": {
+              "salvaged": 2,
+              "regressed": 0,
+              "questionsDeltaOnBothWin": -9.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "site": "map3_moontide_altar",
+      "star": 4,
+      "samples": 1,
+      "horizon": 80,
+      "arrivals": 1,
+      "clears": 0,
+      "preparations": {
+        "n": 0,
+        "gold": 0,
+        "hadUnaffordablePreparation": 1,
+        "materialTotals": {}
+      },
+      "arrivalsDetail": [
+        {
+          "seed": 1,
+          "battleNumber": 46,
+          "floor": 4,
+          "level": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "boss": "map3_altar_selene",
+          "entryHp": [
+            "158/527",
+            "274/619",
+            "172/295",
+            "226/327",
+            "57/380",
+            "87/262"
+          ],
+          "entryMp": [
+            "10/87",
+            "5/42",
+            "11/87",
+            "5/68",
+            "14/44",
+            "0/54"
+          ],
+          "alchemyItemStock": {}
+        }
+      ],
+      "notReached": [],
+      "bossGroups": {
+        "map3_altar_selene": {
+          "variants": {
+            "control": {
+              "n": 6,
+              "wins": 0,
+              "censored": 0,
+              "questions": 14.67,
+              "rounds": 5,
+              "hpDamage": 3354.33,
+              "ko": 6,
+              "guardWindows": 0,
+              "guarded": 0,
+              "guardedDamageEvents": 0,
+              "alchemyAttempts": 0,
+              "alchemyUsed": 0,
+              "alchemyApplied": 0,
+              "noStockAttackWindows": 0
+            },
+            "guard": {
+              "n": 6,
+              "wins": 0,
+              "censored": 0,
+              "questions": 14.67,
+              "rounds": 5,
+              "hpDamage": 3354.33,
+              "ko": 6,
+              "guardWindows": 0,
+              "guarded": 0,
+              "guardedDamageEvents": 0,
+              "alchemyAttempts": 0,
+              "alchemyUsed": 0,
+              "alchemyApplied": 0,
+              "noStockAttackWindows": 0
+            },
+            "alchemy": {
+              "n": 6,
+              "wins": 0,
+              "censored": 0,
+              "questions": 14.67,
+              "rounds": 5,
+              "hpDamage": 3354.33,
+              "ko": 6,
+              "guardWindows": 0,
+              "guarded": 0,
+              "guardedDamageEvents": 0,
+              "alchemyAttempts": 0,
+              "alchemyUsed": 0,
+              "alchemyApplied": 0,
+              "noStockAttackWindows": 43
+            },
+            "both": {
+              "n": 6,
+              "wins": 0,
+              "censored": 0,
+              "questions": 14.67,
+              "rounds": 5,
+              "hpDamage": 3354.33,
+              "ko": 6,
+              "guardWindows": 0,
+              "guarded": 0,
+              "guardedDamageEvents": 0,
+              "alchemyAttempts": 0,
+              "alchemyUsed": 0,
+              "alchemyApplied": 0,
+              "noStockAttackWindows": 43
+            }
+          },
+          "paired": {
+            "guard": {
+              "salvaged": 0,
+              "regressed": 0,
+              "questionsDeltaOnBothWin": null
+            },
+            "alchemy": {
+              "salvaged": 0,
+              "regressed": 0,
+              "questionsDeltaOnBothWin": null
+            },
+            "both": {
+              "salvaged": 0,
+              "regressed": 0,
+              "questionsDeltaOnBothWin": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "site": "map4_starfall_spring",
+      "star": 5,
+      "samples": 1,
+      "horizon": 80,
+      "arrivals": 0,
+      "clears": 0,
+      "preparations": {
+        "n": 0,
+        "gold": 0,
+        "hadUnaffordablePreparation": 1,
+        "materialTotals": {}
+      },
+      "arrivalsDetail": [],
+      "notReached": [
+        {
+          "seed": 1,
+          "battleHorizon": 80,
+          "halt": "battle horizon"
+        }
+      ],
+      "bossGroups": {}
+    },
+    {
+      "site": "map4_primeval_dragon_den",
+      "star": 6,
+      "samples": 1,
+      "horizon": 100,
+      "arrivals": 0,
+      "clears": 0,
+      "preparations": {
+        "n": 0,
+        "gold": 0,
+        "hadUnaffordablePreparation": 1,
+        "materialTotals": {}
+      },
+      "arrivalsDetail": [],
+      "notReached": [
+        {
+          "seed": 1,
+          "battleHorizon": 100,
+          "halt": "battle horizon"
+        }
+      ],
+      "bossGroups": {}
+    }
+  ]
+}

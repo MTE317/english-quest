@@ -1,0 +1,6 @@
+{
+  "xp": "C",
+  "gear": "prepared-feather",
+  "scope": "Verification only; preserve released equipment, enemies, rewards, and wipe behavior.",
+  "rationale": "Across 12 standard seeds, XP C moved Azravel clears 2→7 and the paid current-recipe feather moved preparations worn at first boss 2/11→10/12. The latter did not improve clears alone. Check interaction, question and expedition burden, and the Lv10 XP discontinuity before recommending any production change."
+}

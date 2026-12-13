@@ -1,0 +1,37 @@
+name: Growth STEP2 late optional bosses
+on:
+  push:
+    branches: ['review/growth-step2']
+    paths:
+      - '.github/workflows/growth-step2-optional.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        star: [5, 6]
+        seed: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reach late optional boss with native supplies and replay
+        env:
+          STAR: ${{ matrix.star }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          mkdir -p report
+          OPTIONAL_ALTERNATE=1 node game/verification/growth-step2/branches-capture.mjs report "$STAR" 1 220 "$SEED"
+          REPLAYS=12 node game/verification/growth-step2/branches-replay.mjs report/star*.json > report/replays.json
+          node game/verification/growth-step2/branches-summary.mjs report/replays.json > report/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step2-optional-${{ matrix.star }}-${{ matrix.seed }}
+          path: report/*.json
+          if-no-files-found: error

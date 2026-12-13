@@ -1,0 +1,213 @@
+{
+  "constructed": true,
+  "site": "map1_well",
+  "enemy": "map1_well_keeper",
+  "action": "map1_well_keeper_strike",
+  "answers": "correct",
+  "rows": [
+    {
+      "seed": 2654435761,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 75,
+        "recordedDamage": 151
+      },
+      "guard": {
+        "hpLoss": 91,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 91
+      }
+    },
+    {
+      "seed": 1013904226,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 76,
+        "recordedDamage": 154
+      },
+      "guard": {
+        "hpLoss": 92,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 92
+      }
+    },
+    {
+      "seed": 3668339987,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 75,
+        "recordedDamage": 150
+      },
+      "guard": {
+        "hpLoss": 90,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 90
+      }
+    },
+    {
+      "seed": 2027808452,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 77,
+        "recordedDamage": 160
+      },
+      "guard": {
+        "hpLoss": 96,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 96
+      }
+    },
+    {
+      "seed": 387276917,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 78,
+        "recordedDamage": 164
+      },
+      "guard": {
+        "hpLoss": 99,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 99
+      }
+    },
+    {
+      "seed": 3041712678,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 75,
+        "recordedDamage": 150
+      },
+      "guard": {
+        "hpLoss": 90,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 90
+      }
+    },
+    {
+      "seed": 1401181143,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 72,
+        "recordedDamage": 138
+      },
+      "guard": {
+        "hpLoss": 83,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 83
+      }
+    },
+    {
+      "seed": 4055616904,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 73,
+        "recordedDamage": 142
+      },
+      "guard": {
+        "hpLoss": 85,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 85
+      }
+    },
+    {
+      "seed": 2415085369,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 77,
+        "recordedDamage": 160
+      },
+      "guard": {
+        "hpLoss": 96,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 96
+      }
+    },
+    {
+      "seed": 774553834,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 73,
+        "recordedDamage": 142
+      },
+      "guard": {
+        "hpLoss": 85,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 85
+      }
+    },
+    {
+      "seed": 3428989595,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 73,
+        "recordedDamage": 144
+      },
+      "guard": {
+        "hpLoss": 86,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 86
+      }
+    },
+    {
+      "seed": 1788458060,
+      "attack": {
+        "hpLoss": 109,
+        "survived": false,
+        "mpDelta": 3,
+        "bossHpLoss": 74,
+        "recordedDamage": 146
+      },
+      "guard": {
+        "hpLoss": 88,
+        "survived": true,
+        "mpDelta": 0,
+        "bossHpLoss": 0,
+        "recordedDamage": 88
+      }
+    }
+  ]
+}
