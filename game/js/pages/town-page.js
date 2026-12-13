@@ -8,7 +8,7 @@ import { seededRng } from '../dungeon.js?v=wipe-materials-1';
 import {
   calendarOf,
 } from '../town.js?v=late-boss-scope-1';
-import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=status-after-mnd-1';
+import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=job-change-auto-equipment-2';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=late-boss-scope-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';

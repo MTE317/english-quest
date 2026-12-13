@@ -19,7 +19,16 @@
       <a href="debug.html">開発用メニュー</a>
     </footer>
   </main>
-  <script type="module" src="js/pages/town-page.js?v=job-change-auto-equipment-1"></script>
+  <script type="module">
+    import('./js/pages/town-page.js?v=job-change-auto-equipment-2').catch(error => {
+      const message = document.createElement('p');
+      message.className = 'error';
+      message.setAttribute('role', 'alert');
+      message.textContent = '町の読み込みに失敗しました。ページを再読み込みしてください。詳細：' + (error?.message ?? String(error));
+      document.getElementById('view').replaceChildren(message);
+      console.error(error);
+    });
+  </script>
 </body>
 </html>
 

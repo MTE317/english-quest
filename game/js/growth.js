@@ -7,7 +7,7 @@ import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skil
 import { refreshSkillAvailable, skillRefreshVersion } from './skill-refresh.js';
 // 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
-import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, SLOTS } from './character.js?v=status-after-mnd-1';
+import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, SLOTS } from './character.js?v=job-change-auto-equipment-2';
 
 export const GROWTH_FORMULAS = Object.freeze({
   action_capacity: 10, // 通常スキルの枠（スキルの cost の合計。sim の cap_a）
