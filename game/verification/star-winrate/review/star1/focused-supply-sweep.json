@@ -1,0 +1,1422 @@
+{
+  "setup": {
+    "n_per_site": 12,
+    "stages": [
+      0,
+      2,
+      4
+    ],
+    "hp_and_other_stats": "unchanged",
+    "supplies": "starter-budget"
+  },
+  "enemies": {
+    "map1_bounty_almiraj": {
+      "id": "map1_bounty_almiraj",
+      "name": "アルミラージ",
+      "role": "bounty",
+      "before": {
+        "level": 8,
+        "hp": 819,
+        "str": 49,
+        "mag": 25,
+        "def": 17,
+        "res": 12,
+        "spd": 24,
+        "mp": 14
+      },
+      "sites": [
+        "map1_grassland",
+        "map1_woods"
+      ]
+    },
+    "map1_hill_crown_florula": {
+      "id": "map1_hill_crown_florula",
+      "name": "花冠のフロルラ",
+      "role": "strong",
+      "before": {
+        "level": 10,
+        "hp": 480,
+        "mp": 12,
+        "str": 31,
+        "mag": 80,
+        "def": 18,
+        "res": 23,
+        "spd": 27
+      },
+      "sites": [
+        "map1_hill"
+      ]
+    },
+    "map1_bounty_oberon": {
+      "id": "map1_bounty_oberon",
+      "name": "オベロン",
+      "role": "bounty",
+      "before": {
+        "level": 10,
+        "hp": 1160,
+        "str": 58,
+        "mag": 104,
+        "def": 26,
+        "res": 32,
+        "spd": 37,
+        "mp": 22
+      },
+      "sites": [
+        "map1_hill",
+        "map1_field"
+      ]
+    },
+    "map1_highway_fang_goblin": {
+      "id": "map1_highway_fang_goblin",
+      "name": "荒牙のゴブリン",
+      "role": "strong",
+      "before": {
+        "level": 8,
+        "hp": 420,
+        "mp": 8,
+        "str": 82,
+        "mag": 35,
+        "def": 19,
+        "res": 14,
+        "spd": 26
+      },
+      "sites": [
+        "map1_highway"
+      ]
+    },
+    "map1_field_great_mantis": {
+      "id": "map1_field_great_mantis",
+      "name": "大鎌のカマバネ",
+      "role": "strong",
+      "before": {
+        "level": 9,
+        "hp": 450,
+        "mp": 8,
+        "str": 84,
+        "mag": 30,
+        "def": 17,
+        "res": 15,
+        "spd": 38
+      },
+      "sites": [
+        "map1_field"
+      ]
+    }
+  },
+  "candidates": {
+    "1": {
+      "map1_bounty_almiraj": {
+        "level": 8,
+        "hp": 819,
+        "str": 49,
+        "mag": 25,
+        "def": 17,
+        "res": 12,
+        "spd": 24,
+        "mp": 14
+      },
+      "map1_hill_crown_florula": {
+        "level": 10,
+        "hp": 480,
+        "mp": 12,
+        "str": 31,
+        "mag": 80,
+        "def": 18,
+        "res": 23,
+        "spd": 27
+      },
+      "map1_bounty_oberon": {
+        "level": 10,
+        "hp": 1160,
+        "str": 58,
+        "mag": 104,
+        "def": 26,
+        "res": 32,
+        "spd": 37,
+        "mp": 22
+      },
+      "map1_highway_fang_goblin": {
+        "level": 8,
+        "hp": 420,
+        "mp": 8,
+        "str": 82,
+        "mag": 35,
+        "def": 19,
+        "res": 14,
+        "spd": 26
+      },
+      "map1_field_great_mantis": {
+        "level": 9,
+        "hp": 450,
+        "mp": 8,
+        "str": 84,
+        "mag": 30,
+        "def": 17,
+        "res": 15,
+        "spd": 38
+      }
+    },
+    "1.35": {
+      "map1_bounty_almiraj": {
+        "level": 8,
+        "hp": 819,
+        "str": 66,
+        "mag": 34,
+        "def": 17,
+        "res": 12,
+        "spd": 24,
+        "mp": 14
+      },
+      "map1_hill_crown_florula": {
+        "level": 10,
+        "hp": 480,
+        "mp": 12,
+        "str": 42,
+        "mag": 108,
+        "def": 18,
+        "res": 23,
+        "spd": 27
+      },
+      "map1_bounty_oberon": {
+        "level": 10,
+        "hp": 1160,
+        "str": 78,
+        "mag": 140,
+        "def": 26,
+        "res": 32,
+        "spd": 37,
+        "mp": 22
+      },
+      "map1_highway_fang_goblin": {
+        "level": 8,
+        "hp": 420,
+        "mp": 8,
+        "str": 111,
+        "mag": 47,
+        "def": 19,
+        "res": 14,
+        "spd": 26
+      },
+      "map1_field_great_mantis": {
+        "level": 9,
+        "hp": 450,
+        "mp": 8,
+        "str": 113,
+        "mag": 41,
+        "def": 17,
+        "res": 15,
+        "spd": 38
+      }
+    },
+    "1.7": {
+      "map1_bounty_almiraj": {
+        "level": 8,
+        "hp": 819,
+        "str": 83,
+        "mag": 43,
+        "def": 17,
+        "res": 12,
+        "spd": 24,
+        "mp": 14
+      },
+      "map1_hill_crown_florula": {
+        "level": 10,
+        "hp": 480,
+        "mp": 12,
+        "str": 53,
+        "mag": 136,
+        "def": 18,
+        "res": 23,
+        "spd": 27
+      },
+      "map1_bounty_oberon": {
+        "level": 10,
+        "hp": 1160,
+        "str": 99,
+        "mag": 177,
+        "def": 26,
+        "res": 32,
+        "spd": 37,
+        "mp": 22
+      },
+      "map1_highway_fang_goblin": {
+        "level": 8,
+        "hp": 420,
+        "mp": 8,
+        "str": 139,
+        "mag": 60,
+        "def": 19,
+        "res": 14,
+        "spd": 26
+      },
+      "map1_field_great_mantis": {
+        "level": 9,
+        "hp": 450,
+        "mp": 8,
+        "str": 143,
+        "mag": 51,
+        "def": 17,
+        "res": 15,
+        "spd": 38
+      }
+    },
+    "2.1": {
+      "map1_bounty_almiraj": {
+        "level": 8,
+        "hp": 819,
+        "str": 103,
+        "mag": 53,
+        "def": 17,
+        "res": 12,
+        "spd": 24,
+        "mp": 14
+      },
+      "map1_hill_crown_florula": {
+        "level": 10,
+        "hp": 480,
+        "mp": 12,
+        "str": 65,
+        "mag": 168,
+        "def": 18,
+        "res": 23,
+        "spd": 27
+      },
+      "map1_bounty_oberon": {
+        "level": 10,
+        "hp": 1160,
+        "str": 122,
+        "mag": 218,
+        "def": 26,
+        "res": 32,
+        "spd": 37,
+        "mp": 22
+      },
+      "map1_highway_fang_goblin": {
+        "level": 8,
+        "hp": 420,
+        "mp": 8,
+        "str": 172,
+        "mag": 74,
+        "def": 19,
+        "res": 14,
+        "spd": 26
+      },
+      "map1_field_great_mantis": {
+        "level": 9,
+        "hp": 450,
+        "mp": 8,
+        "str": 176,
+        "mag": 63,
+        "def": 17,
+        "res": 15,
+        "spd": 38
+      }
+    }
+  },
+  "strongCoverageTotal": {
+    "0": [
+      10,
+      32
+    ],
+    "2718": [
+      10,
+      38
+    ]
+  },
+  "initiativeCheck": {
+    "scale": 1.7,
+    "spdFactor": 1.25,
+    "salt": 2718,
+    "rows": {
+      "map1_bounty_almiraj": {
+        "level": 8,
+        "hp": 819,
+        "str": 83,
+        "mag": 43,
+        "def": 17,
+        "res": 12,
+        "spd": 30,
+        "mp": 14
+      },
+      "map1_hill_crown_florula": {
+        "level": 10,
+        "hp": 480,
+        "mp": 12,
+        "str": 53,
+        "mag": 136,
+        "def": 18,
+        "res": 23,
+        "spd": 34
+      },
+      "map1_bounty_oberon": {
+        "level": 10,
+        "hp": 1160,
+        "str": 99,
+        "mag": 177,
+        "def": 26,
+        "res": 32,
+        "spd": 46,
+        "mp": 22
+      },
+      "map1_highway_fang_goblin": {
+        "level": 8,
+        "hp": 420,
+        "mp": 8,
+        "str": 139,
+        "mag": 60,
+        "def": 19,
+        "res": 14,
+        "spd": 33
+      },
+      "map1_field_great_mantis": {
+        "level": 9,
+        "hp": 450,
+        "mp": 8,
+        "str": 143,
+        "mag": 51,
+        "def": 17,
+        "res": 15,
+        "spd": 48
+      }
+    },
+    "summary": [
+      {
+        "star": 1,
+        "stage": 0,
+        "role": "strong",
+        "n": 38,
+        "wins": 38,
+        "winPct": 100,
+        "target": 50,
+        "delta": 50,
+        "ci95": [
+          90.818706741616,
+          99.99999999999999
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 3.1052631578947367,
+        "winRounds": 3.1052631578947367,
+        "questions": 16.18421052631579,
+        "hp": 0.8914966753071113,
+        "mp": 0.7451603145795523,
+        "ko": 0,
+        "medicine": 1.8421052631578947
+      },
+      {
+        "star": 1,
+        "stage": 0,
+        "role": "bounty",
+        "n": 48,
+        "wins": 38,
+        "winPct": 79.16666666666666,
+        "target": 3,
+        "delta": 76.16666666666666,
+        "ci95": [
+          65.74082647864651,
+          88.26985220411018
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 5.729166666666667,
+        "winRounds": 4.657894736842105,
+        "questions": 25.104166666666668,
+        "hp": 0.6068879371877233,
+        "mp": 0.7003113026819922,
+        "ko": 2.0625,
+        "medicine": 4.229166666666667
+      },
+      {
+        "star": 1,
+        "stage": 2,
+        "role": "strong",
+        "n": 38,
+        "wins": 38,
+        "winPct": 100,
+        "target": 90,
+        "delta": 10,
+        "ci95": [
+          90.818706741616,
+          99.99999999999999
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.6578947368421053,
+        "winRounds": 1.6578947368421053,
+        "questions": 7.131578947368421,
+        "hp": 0.9731460821630136,
+        "mp": 0.835389661096361,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "stage": 2,
+        "role": "bounty",
+        "n": 48,
+        "wins": 48,
+        "winPct": 100,
+        "target": 35,
+        "delta": 65,
+        "ci95": [
+          92.58973488472576,
+          99.99999999999999
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 2.1875,
+        "winRounds": 2.1875,
+        "questions": 10.958333333333334,
+        "hp": 0.9452306733167083,
+        "mp": 0.7962413452027698,
+        "ko": 0,
+        "medicine": 0.020833333333333332
+      },
+      {
+        "star": 1,
+        "stage": 4,
+        "role": "strong",
+        "n": 38,
+        "wins": 38,
+        "winPct": 100,
+        "target": 99,
+        "delta": 1,
+        "ci95": [
+          90.818706741616,
+          99.99999999999999
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.0526315789473684,
+        "winRounds": 1.0526315789473684,
+        "questions": 3.3684210526315788,
+        "hp": 0.9998547693737654,
+        "mp": 0.9396769585759804,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "stage": 4,
+        "role": "bounty",
+        "n": 48,
+        "wins": 48,
+        "winPct": 100,
+        "target": 95,
+        "delta": 5,
+        "ci95": [
+          92.58973488472576,
+          99.99999999999999
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.4375,
+        "winRounds": 1.4375,
+        "questions": 5.020833333333333,
+        "hp": 0.9847141740250183,
+        "mp": 0.9261482254697286,
+        "ko": 0,
+        "medicine": 0
+      }
+    ],
+    "sites": [
+      {
+        "star": 1,
+        "site": "map1_grassland",
+        "stage": 0,
+        "role": "strong",
+        "n": 6,
+        "wins": 6,
+        "winPct": 100,
+        "target": 50,
+        "delta": 50,
+        "ci95": [
+          60.96569663469354,
+          99.99999999999999
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 2.8333333333333335,
+        "winRounds": 2.8333333333333335,
+        "questions": 14.5,
+        "hp": 0.8809778729478944,
+        "mp": 0.7758620689655172,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_grassland",
+        "stage": 0,
+        "role": "bounty",
+        "n": 12,
+        "wins": 12,
+        "winPct": 100,
+        "target": 3,
+        "delta": 97,
+        "ci95": [
+          75.74992425007574,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 2.5833333333333335,
+        "winRounds": 2.5833333333333335,
+        "questions": 13.25,
+        "hp": 0.9606531049250536,
+        "mp": 0.7744252873563219,
+        "ko": 0,
+        "medicine": 2
+      },
+      {
+        "star": 1,
+        "site": "map1_grassland",
+        "stage": 2,
+        "role": "strong",
+        "n": 6,
+        "wins": 6,
+        "winPct": 100,
+        "target": 90,
+        "delta": 10,
+        "ci95": [
+          60.96569663469354,
+          99.99999999999999
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.8333333333333333,
+        "winRounds": 1.8333333333333333,
+        "questions": 8.833333333333334,
+        "hp": 0.9832917705735661,
+        "mp": 0.8016815034619188,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_grassland",
+        "stage": 2,
+        "role": "bounty",
+        "n": 12,
+        "wins": 12,
+        "winPct": 100,
+        "target": 35,
+        "delta": 65,
+        "ci95": [
+          75.74992425007574,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.4166666666666667,
+        "winRounds": 1.4166666666666667,
+        "questions": 6.083333333333333,
+        "hp": 0.987448046550291,
+        "mp": 0.869188921859545,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_grassland",
+        "stage": 4,
+        "role": "strong",
+        "n": 6,
+        "wins": 6,
+        "winPct": 100,
+        "target": 99,
+        "delta": 1,
+        "ci95": [
+          60.96569663469354,
+          99.99999999999999
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.1666666666666667,
+        "winRounds": 1.1666666666666667,
+        "questions": 4.333333333333333,
+        "hp": 0.9990802060338484,
+        "mp": 0.9234516353514266,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_grassland",
+        "stage": 4,
+        "role": "bounty",
+        "n": 12,
+        "wins": 12,
+        "winPct": 100,
+        "target": 95,
+        "delta": 5,
+        "ci95": [
+          75.74992425007574,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1,
+        "winRounds": 1,
+        "questions": 2.8333333333333335,
+        "hp": 0.9980684326710817,
+        "mp": 0.9664231036882395,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_well",
+        "stage": 0,
+        "role": "strong",
+        "n": 7,
+        "wins": 7,
+        "winPct": 100,
+        "target": 50,
+        "delta": 50,
+        "ci95": [
+          64.56611570247934,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 2.7142857142857144,
+        "winRounds": 2.7142857142857144,
+        "questions": 15,
+        "hp": 0.8904863872743958,
+        "mp": 0.7635467980295567,
+        "ko": 0,
+        "medicine": 0.8571428571428571
+      },
+      {
+        "star": 1,
+        "site": "map1_well",
+        "stage": 0,
+        "role": "bounty",
+        "n": 0,
+        "wins": null,
+        "winPct": null,
+        "target": 3,
+        "delta": null
+      },
+      {
+        "star": 1,
+        "site": "map1_well",
+        "stage": 2,
+        "role": "strong",
+        "n": 7,
+        "wins": 7,
+        "winPct": 100,
+        "target": 90,
+        "delta": 10,
+        "ci95": [
+          64.56611570247934,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.7142857142857142,
+        "winRounds": 1.7142857142857142,
+        "questions": 7.285714285714286,
+        "hp": 0.9812611328820805,
+        "mp": 0.8283170835099618,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_well",
+        "stage": 2,
+        "role": "bounty",
+        "n": 0,
+        "wins": null,
+        "winPct": null,
+        "target": 35,
+        "delta": null
+      },
+      {
+        "star": 1,
+        "site": "map1_well",
+        "stage": 4,
+        "role": "strong",
+        "n": 7,
+        "wins": 7,
+        "winPct": 100,
+        "target": 99,
+        "delta": 1,
+        "ci95": [
+          64.56611570247934,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1,
+        "winRounds": 1,
+        "questions": 3.4285714285714284,
+        "hp": 1,
+        "mp": 0.9376677602147332,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_well",
+        "stage": 4,
+        "role": "bounty",
+        "n": 0,
+        "wins": null,
+        "winPct": null,
+        "target": 95,
+        "delta": null
+      },
+      {
+        "star": 1,
+        "site": "map1_woods",
+        "stage": 0,
+        "role": "strong",
+        "n": 3,
+        "wins": 3,
+        "winPct": 100,
+        "target": 50,
+        "delta": 50,
+        "ci95": [
+          43.84939195509823,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 3.6666666666666665,
+        "winRounds": 3.6666666666666665,
+        "questions": 19.333333333333332,
+        "hp": 0.8443968593861527,
+        "mp": 0.6666666666666666,
+        "ko": 0,
+        "medicine": 0.3333333333333333
+      },
+      {
+        "star": 1,
+        "site": "map1_woods",
+        "stage": 0,
+        "role": "bounty",
+        "n": 12,
+        "wins": 12,
+        "winPct": 100,
+        "target": 3,
+        "delta": 97,
+        "ci95": [
+          75.74992425007574,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 2.5,
+        "winRounds": 2.5,
+        "questions": 12.5,
+        "hp": 0.9602962169878658,
+        "mp": 0.7576628352490422,
+        "ko": 0,
+        "medicine": 1.3333333333333333
+      },
+      {
+        "star": 1,
+        "site": "map1_woods",
+        "stage": 2,
+        "role": "strong",
+        "n": 3,
+        "wins": 3,
+        "winPct": 100,
+        "target": 90,
+        "delta": 10,
+        "ci95": [
+          43.84939195509823,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 2,
+        "winRounds": 2,
+        "questions": 10,
+        "hp": 0.9567747298420616,
+        "mp": 0.7932739861523244,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_woods",
+        "stage": 2,
+        "role": "bounty",
+        "n": 12,
+        "wins": 12,
+        "winPct": 100,
+        "target": 35,
+        "delta": 65,
+        "ci95": [
+          75.74992425007574,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.1666666666666667,
+        "winRounds": 1.1666666666666667,
+        "questions": 5.333333333333333,
+        "hp": 0.9815461346633415,
+        "mp": 0.8921859545004948,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_woods",
+        "stage": 4,
+        "role": "strong",
+        "n": 3,
+        "wins": 3,
+        "winPct": 100,
+        "target": 99,
+        "delta": 1,
+        "ci95": [
+          43.84939195509823,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1,
+        "winRounds": 1,
+        "questions": 4,
+        "hp": 1,
+        "mp": 0.9081419624217119,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_woods",
+        "stage": 4,
+        "role": "bounty",
+        "n": 12,
+        "wins": 12,
+        "winPct": 100,
+        "target": 95,
+        "delta": 5,
+        "ci95": [
+          75.74992425007574,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1,
+        "winRounds": 1,
+        "questions": 2.3333333333333335,
+        "hp": 1,
+        "mp": 0.9768615170494086,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_old_road",
+        "stage": 0,
+        "role": "strong",
+        "n": 10,
+        "wins": 10,
+        "winPct": 100,
+        "target": 50,
+        "delta": 50,
+        "ci95": [
+          72.24598312333835,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 3.9,
+        "winRounds": 3.9,
+        "questions": 20.2,
+        "hp": 0.8414346895074948,
+        "mp": 0.7028735632183909,
+        "ko": 0,
+        "medicine": 2.9
+      },
+      {
+        "star": 1,
+        "site": "map1_old_road",
+        "stage": 0,
+        "role": "bounty",
+        "n": 0,
+        "wins": null,
+        "winPct": null,
+        "target": 3,
+        "delta": null
+      },
+      {
+        "star": 1,
+        "site": "map1_old_road",
+        "stage": 2,
+        "role": "strong",
+        "n": 10,
+        "wins": 10,
+        "winPct": 100,
+        "target": 90,
+        "delta": 10,
+        "ci95": [
+          72.24598312333835,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.9,
+        "winRounds": 1.9,
+        "questions": 7.9,
+        "hp": 0.9576059850374066,
+        "mp": 0.8195845697329377,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_old_road",
+        "stage": 2,
+        "role": "bounty",
+        "n": 0,
+        "wins": null,
+        "winPct": null,
+        "target": 35,
+        "delta": null
+      },
+      {
+        "star": 1,
+        "site": "map1_old_road",
+        "stage": 4,
+        "role": "strong",
+        "n": 10,
+        "wins": 10,
+        "winPct": 100,
+        "target": 99,
+        "delta": 1,
+        "ci95": [
+          72.24598312333835,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1,
+        "winRounds": 1,
+        "questions": 3.8,
+        "hp": 1,
+        "mp": 0.9279749478079333,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_old_road",
+        "stage": 4,
+        "role": "bounty",
+        "n": 0,
+        "wins": null,
+        "winPct": null,
+        "target": 95,
+        "delta": null
+      },
+      {
+        "star": 1,
+        "site": "map1_hill",
+        "stage": 0,
+        "role": "strong",
+        "n": 3,
+        "wins": 3,
+        "winPct": 100,
+        "target": 50,
+        "delta": 50,
+        "ci95": [
+          43.84939195509823,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 2.6666666666666665,
+        "winRounds": 2.6666666666666665,
+        "questions": 13,
+        "hp": 0.9568165596002854,
+        "mp": 0.8122605363984673,
+        "ko": 0,
+        "medicine": 4
+      },
+      {
+        "star": 1,
+        "site": "map1_hill",
+        "stage": 0,
+        "role": "bounty",
+        "n": 12,
+        "wins": 8,
+        "winPct": 66.66666666666666,
+        "target": 3,
+        "delta": 63.66666666666666,
+        "ci95": [
+          39.06175873976139,
+          86.18821601026386
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 9,
+        "winRounds": 8.25,
+        "questions": 39.916666666666664,
+        "hp": 0.3383297644539615,
+        "mp": 0.6077586206896552,
+        "ko": 3.5833333333333335,
+        "medicine": 7.083333333333333
+      },
+      {
+        "star": 1,
+        "site": "map1_hill",
+        "stage": 2,
+        "role": "strong",
+        "n": 3,
+        "wins": 3,
+        "winPct": 100,
+        "target": 90,
+        "delta": 10,
+        "ci95": [
+          43.84939195509823,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1,
+        "winRounds": 1,
+        "questions": 4,
+        "hp": 1,
+        "mp": 0.8951533135509396,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_hill",
+        "stage": 2,
+        "role": "bounty",
+        "n": 12,
+        "wins": 12,
+        "winPct": 100,
+        "target": 35,
+        "delta": 65,
+        "ci95": [
+          75.74992425007574,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 3.1666666666666665,
+        "winRounds": 3.1666666666666665,
+        "questions": 16.666666666666668,
+        "hp": 0.9215710723192019,
+        "mp": 0.7025222551928784,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_hill",
+        "stage": 4,
+        "role": "strong",
+        "n": 3,
+        "wins": 3,
+        "winPct": 100,
+        "target": 99,
+        "delta": 1,
+        "ci95": [
+          43.84939195509823,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1,
+        "winRounds": 1,
+        "questions": 2.3333333333333335,
+        "hp": 1,
+        "mp": 0.9721642310368824,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_hill",
+        "stage": 4,
+        "role": "bounty",
+        "n": 12,
+        "wins": 12,
+        "winPct": 100,
+        "target": 95,
+        "delta": 5,
+        "ci95": [
+          75.74992425007574,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.9166666666666667,
+        "winRounds": 1.9166666666666667,
+        "questions": 7.583333333333333,
+        "hp": 0.9697387785136128,
+        "mp": 0.8890048712595685,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_highway",
+        "stage": 0,
+        "role": "strong",
+        "n": 6,
+        "wins": 6,
+        "winPct": 100,
+        "target": 50,
+        "delta": 50,
+        "ci95": [
+          60.96569663469354,
+          99.99999999999999
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 2.8333333333333335,
+        "winRounds": 2.8333333333333335,
+        "questions": 14.666666666666666,
+        "hp": 0.9421841541755889,
+        "mp": 0.7289272030651341,
+        "ko": 0,
+        "medicine": 1.8333333333333333
+      },
+      {
+        "star": 1,
+        "site": "map1_highway",
+        "stage": 0,
+        "role": "bounty",
+        "n": 0,
+        "wins": null,
+        "winPct": null,
+        "target": 3,
+        "delta": null
+      },
+      {
+        "star": 1,
+        "site": "map1_highway",
+        "stage": 2,
+        "role": "strong",
+        "n": 6,
+        "wins": 6,
+        "winPct": 100,
+        "target": 90,
+        "delta": 10,
+        "ci95": [
+          60.96569663469354,
+          99.99999999999999
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.5,
+        "winRounds": 1.5,
+        "questions": 5.5,
+        "hp": 0.9764754779717372,
+        "mp": 0.863996043521266,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_highway",
+        "stage": 2,
+        "role": "bounty",
+        "n": 0,
+        "wins": null,
+        "winPct": null,
+        "target": 35,
+        "delta": null
+      },
+      {
+        "star": 1,
+        "site": "map1_highway",
+        "stage": 4,
+        "role": "strong",
+        "n": 6,
+        "wins": 6,
+        "winPct": 100,
+        "target": 99,
+        "delta": 1,
+        "ci95": [
+          60.96569663469354,
+          99.99999999999999
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.1666666666666667,
+        "winRounds": 1.1666666666666667,
+        "questions": 2.6666666666666665,
+        "hp": 1,
+        "mp": 0.9568545581071678,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_highway",
+        "stage": 4,
+        "role": "bounty",
+        "n": 0,
+        "wins": null,
+        "winPct": null,
+        "target": 95,
+        "delta": null
+      },
+      {
+        "star": 1,
+        "site": "map1_field",
+        "stage": 0,
+        "role": "strong",
+        "n": 3,
+        "wins": 3,
+        "winPct": 100,
+        "target": 50,
+        "delta": 50,
+        "ci95": [
+          43.84939195509823,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 2.3333333333333335,
+        "winRounds": 2.3333333333333335,
+        "questions": 12,
+        "hp": 0.9621698786581013,
+        "mp": 0.8256704980842912,
+        "ko": 0,
+        "medicine": 3.6666666666666665
+      },
+      {
+        "star": 1,
+        "site": "map1_field",
+        "stage": 0,
+        "role": "bounty",
+        "n": 12,
+        "wins": 6,
+        "winPct": 50,
+        "target": 3,
+        "delta": 47,
+        "ci95": [
+          25.377817039342222,
+          74.62218296065778
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 8.833333333333334,
+        "winRounds": 8.333333333333334,
+        "questions": 34.75,
+        "hp": 0.16827266238401142,
+        "mp": 0.6613984674329502,
+        "ko": 4.666666666666667,
+        "medicine": 6.5
+      },
+      {
+        "star": 1,
+        "site": "map1_field",
+        "stage": 2,
+        "role": "strong",
+        "n": 3,
+        "wins": 3,
+        "winPct": 100,
+        "target": 90,
+        "delta": 10,
+        "ci95": [
+          43.84939195509823,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1,
+        "winRounds": 1,
+        "questions": 4.333333333333333,
+        "hp": 0.9685785536159601,
+        "mp": 0.897131552917903,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_field",
+        "stage": 2,
+        "role": "bounty",
+        "n": 12,
+        "wins": 12,
+        "winPct": 100,
+        "target": 35,
+        "delta": 65,
+        "ci95": [
+          75.74992425007574,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 3,
+        "winRounds": 3,
+        "questions": 15.75,
+        "hp": 0.8903574397339984,
+        "mp": 0.7210682492581603,
+        "ko": 0,
+        "medicine": 0.08333333333333333
+      },
+      {
+        "star": 1,
+        "site": "map1_field",
+        "stage": 4,
+        "role": "strong",
+        "n": 3,
+        "wins": 3,
+        "winPct": 100,
+        "target": 99,
+        "delta": 1,
+        "ci95": [
+          43.84939195509823,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1,
+        "winRounds": 1,
+        "questions": 1.6666666666666667,
+        "hp": 1,
+        "mp": 0.9805149617258176,
+        "ko": 0,
+        "medicine": 0
+      },
+      {
+        "star": 1,
+        "site": "map1_field",
+        "stage": 4,
+        "role": "bounty",
+        "n": 12,
+        "wins": 12,
+        "winPct": 100,
+        "target": 95,
+        "delta": 5,
+        "ci95": [
+          75.74992425007574,
+          100
+        ],
+        "timeouts": 0,
+        "blocked": 0,
+        "rounds": 1.8333333333333333,
+        "winRounds": 1.8333333333333333,
+        "questions": 7.333333333333333,
+        "hp": 0.9710494849153789,
+        "mp": 0.8723034098816981,
+        "ko": 0,
+        "medicine": 0
+      }
+    ]
+  },
+  "tables": {
+    "1": "focused-supply-1.json",
+    "1.35": "focused-supply-1.35.json",
+    "1.7": "focused-supply-1.7.json",
+    "2.1": "focused-supply-2.1.json"
+  }
+}
