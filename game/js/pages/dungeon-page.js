@@ -17,7 +17,7 @@ import {
 } from '../dungeon.js?v=catalog-detail-1';
 import { backpackSummary, addItem } from '../loot.js?v=status-after-mnd-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=status-after-mnd-1';
-import { createBattleView } from '../ui/battle-view.js?v=catalog-unlocks-5-1';
+import { createBattleView } from '../ui/battle-view.js?v=enemy-detail-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=late-boss-scope-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
