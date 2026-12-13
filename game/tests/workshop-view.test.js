@@ -79,7 +79,7 @@ test('道具屋の主タブは3つ、買う・売るは道具屋内だけで、�
   const root = shop(state);
   const mainTabs = () => nodes(root).filter(n=>n.attrs.role==='tab').map(n=>n.textContent);
   const tradeTabs = () => nodes(root).filter(n=>n.tag==='button' && ['buy','sell'].includes(n.attrs['data-shop-option']));
-  assert.deepEqual(mainTabs(), ['道具屋','調合台','素材変換']);
+  assert.deepEqual(mainTabs(), ['道具屋','調合台','エッセンス交換']);
   assert.deepEqual(tradeTabs().map(n=>n.textContent), ['買う','売る']);
   button(root,'売る').click();
   assert.equal(state.trade.mode,'sell');
@@ -89,6 +89,8 @@ test('道具屋の主タブは3つ、買う・売るは道具屋内だけで、�
   button(root,'道具屋').click();
   assert.equal(tradeTabs()[1].attrs['aria-pressed'],'true');
   assert.deepEqual(game,before);
+  const redrawn = shop(state);
+  assert.ok(nodes(redrawn).some(n=>n.attrs['data-shop-option']==='sell' && n.attrs['aria-pressed']==='true'));
   const direct = shop({mode:'sell'});
   assert.ok(nodes(direct).some(n=>n.attrs['data-shop-option']==='sell' && n.attrs['aria-pressed']==='true'));
 }));
