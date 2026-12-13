@@ -1,3 +1,4 @@
+import { alchemySearchTargets } from '../alchemy-v2.js';
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { dropIncenseChoices, dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
@@ -57,8 +58,32 @@ function dropIncenseField(game, selection) {
 }
 
 function dropIncenseStatus(run) {
-  const label = dropIncenseLabel(run);
-  return label ? el('p', { class: 'muted small incense-status', role: 'status' }, label) : null;
+  const label=dropIncenseLabel(run);
+  const labels=[label, ...[run?.alchemyReward,run?.alchemyEncounter].filter(x=>x&&x.id!==run?.dropIncense?.id).map(x=>(data.items.get(x.id)?.name??x.id)+(x.used?'（使用済み）':''))].filter(Boolean);
+  return labels.length?el('p',{class:'muted small incense-status',role:'status'},labels.join(' ／ ')):null;
+}
+function alchemyDepartureFields(game,state,node){
+ const deck=el('div');const choice=state.alchemySelection??={};
+ const owned=Object.keys(game.items).map(id=>data.items.get(id)).filter(item=>item?.alchemyV2&&game.items[item.id]>0);
+ function draw(){
+  const reward=owned.filter(i=>i.alchemyV2.slot==='reward');
+  const encounter=owned.filter(i=>i.alchemyV2.slot==='encounter'&&(i.alchemyV2.key!=='bounty'||(i.alchemyV2.star===node.rank&&canUseWorldBountyLure(node))));
+  if(!reward.some(i=>i.id===choice.rewardId)){choice.rewardId='';delete choice.searchTarget;}
+  if(!encounter.some(i=>i.id===choice.encounterId))choice.encounterId='';
+  const selected=data.items.get(choice.rewardId);
+  const targets=selected?.effect==='alchemy_search'?alchemySearchTargets(data,selected.alchemyV2.family==='search_precise'):[];
+  const targetKey=t=>t[0]+':'+(t[1]??'');
+  if(targets.length&&!targets.some(t=>t[0]===choice.searchTarget?.category&&t[1]===choice.searchTarget?.kind)){
+   const [category,kind]=targets[0];choice.searchTarget={category,kind};
+  }
+  if(!targets.length)delete choice.searchTarget;
+  const field=(label,items,key)=>el('label',{},label,el('select',{class:'select',onchange:e=>{choice[key]=e.target.value;if(key==='rewardId')delete choice.searchTarget;draw();}},el('option',{value:''},'使わない'),items.map(i=>el('option',{value:i.id,selected:i.id===choice[key]},i.name+'（所持 '+game.items[i.id]+'）'))));
+  render(deck,field('探索・報酬の香（1枠）',reward,'rewardId'),
+    targets.length?el('label',{},'探索対象',el('select',{class:'select',onchange:e=>{const [category,kind]=targets.find(t=>targetKey(t)===e.target.value);choice.searchTarget={category,kind};}},targets.map(t=>el('option',{value:targetKey(t),selected:t[0]===choice.searchTarget.category&&t[1]===choice.searchTarget.kind},t[2])))):null,
+    selected?el('p',{class:'small muted'},selected.description+' ／ 対象★のみ'):null,
+    field('遭遇調整の香（1枠）',encounter,'encounterId'));
+ }
+ draw();return deck;
 }
 
 const gearName = (g) => `${gearDef(data,g).name}${g.rarity && g.rarity !== 'common' ? `（${data.rarityTable.find((r) => r.id === g.rarity)?.name ?? '固有'}）` : ''}`;
@@ -221,7 +246,8 @@ function showJourneyDeparture(message) {
         const picker = new QuestionPicker({ lex, store, scheduler, stoneId: state.lessonId, nowMs: now() });
         startRun(data, session, { dungeonId: state.dungeonId, worldStoneId: state.stoneId, stoneId: state.lessonId,
           quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0,
-          bountyLure: Boolean(state.bountyLure), dropIncenseId: state.dropIncenseId });
+          ...(data.balance?.alchemy_v2?.enabled?{alchemySelection:state.alchemySelection}:{bountyLure: Boolean(state.bountyLure), dropIncenseId: state.dropIncenseId}) });
+        state.alchemySelection={};
         state.bountyLure = false;
         state.dropIncenseId = '';
         for (const id of Object.values(state.incense ?? {})) if (id && session.game.items[id] > 0) useIncense(data, session, id);
@@ -241,7 +267,7 @@ function showJourneyDeparture(message) {
       onStone: id => { state.stoneId = id; state.dungeonId = null; showJourneyDeparture(); },
       onDungeon: id => { state.dungeonId = id; showJourneyDeparture(); } }),
     node ? el('div', { class: 'panel departure-plan' },
-      el('label', {}, '学習する教材', lessonSelect), ...incenseFields, lureField, dropIncenseField(game, state)) : null,
+      el('label', {}, '学習する教材', lessonSelect), ...incenseFields, data.balance?.alchemy_v2?.enabled?alchemyDepartureFields(game,state,node):lureField, data.balance?.alchemy_v2?.enabled?null:dropIncenseField(game, state)) : null,
     el('details', { class: 'panel' }, el('summary', {}, '仲間の状態'), partyPanel()),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null);
   session.save();

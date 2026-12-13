@@ -1,3 +1,6 @@
+import { jobSpecialtyView } from './job-specialties-view.js?v=job-specialties-1';
+import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js';
+import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=ordinary-rarity-ap-1';
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
 import { availableJobs } from '../growth.js?v=status-after-mnd-1';
@@ -81,7 +84,83 @@ function recipePagination(page, goto) {
     button('last', '⇥', '最後のページへ', page.pages - 1, atEnd));
 }
 
+function alchemyV2View(data,g,act,selection){
+  const recipes=availableAlchemyRecipes(data,g);
+  const categories=ALCHEMY_CATEGORIES;
+  if(!categories.some(([id])=>id===selection.alchemyCategory))selection.alchemyCategory='buff';
+
+  // Keep native selects mounted while their change event is dispatched. Replacing
+  // and focusing the select can reopen the picker on mobile.
+  const categorySelect=el('select',{class:'select',onchange:e=>{
+    selection.alchemyCategory=e.target.value;
+    refreshStars();
+    refreshList();
+  }},categories.map(([id,name])=>el('option',{value:id,selected:id===selection.alchemyCategory},name)));
+  const starSelect=el('select',{class:'select',onchange:e=>{
+    selection.alchemyStar=Number(e.target.value);
+    refreshList();
+  }});
+  const controls=el('div',{class:'row'},
+    el('label',{class:'small brew-kind'},'分類 ',categorySelect),
+    el('label',{class:'small brew-star'},'★ ',starSelect));
+  const grid=el('div',{class:'shop-grid workshop-grid',role:'group','aria-label':'選択する一覧'});
+  const detail=el('section',{class:'shop-detail workshop-detail','aria-label':'選択した内容の詳細'});
+  const deck=el('section',{},controls,el('div',{class:'shop-layout workshop-layout'},grid,detail));
+  let rows=[],tiles=new Map();
+
+  function refreshStars(){
+    rows=recipes.filter(r=>alchemyCategory(data.items.get(r.result))===selection.alchemyCategory);
+    const stars=[...new Set(rows.map(r=>data.items.get(r.result).alchemyV2.star))].sort((a,b)=>a-b);
+    if(!stars.includes(selection.alchemyStar))selection.alchemyStar=stars[0];
+    render(starSelect,stars.map(s=>el('option',{value:String(s),selected:s===selection.alchemyStar},'★'+s)));
+    starSelect.disabled=stars.length===0;
+  }
+
+  function showRecipe(recipe){
+    selection.brew=recipe?.id;
+    for(const [id,tile] of tiles)tile.setAttribute('aria-pressed',String(id===selection.brew));
+    const item=recipe&&data.items.get(recipe.result);
+    if(!item){
+      render(detail,el('p',{class:'muted'},'作れるレシピがありません。'));
+      return;
+    }
+    // Only the details change on an item click. The grid, its scrollTop and
+    // the clicked/focused button stay intact, including on narrow screens.
+    render(detail,
+      el('header',{},itemIcon(item),heading(item.name)),
+      el('p',{class:'shop-description'},item.description),
+      item.effect==='alchemy_attack'?el('p',{class:'small muted'},'基礎威力（暫定）：'+item.value):null,
+      ...parseMaterialNeed(data,recipe.materials).map(need=>{
+        const stock=Object.entries(g.storage.materials).filter(([id])=>matchesNeed(data,id,need)).reduce((n,[,count])=>n+count,0);
+        return el('p',{class:'small '+(stock<need.count?'error':'')},need.text+' ×'+need.count+'（所持 '+stock+'）');
+      }),
+      el('p',{class:'small'},'調合費：'+recipe.gold.toLocaleString()+' G（所持 '+g.gold.toLocaleString()+' G）'),
+      el('p',{class:'small'},'完成 '+recipe.qty+'個 ／ 所持 '+(g.items[item.id]??0)+'個'),
+      btn('調合する',()=>act(game=>brew(data,game,recipe)),!canBrew(data,g,recipe)));
+  }
+
+  function refreshList(){
+    const filtered=rows.filter(r=>data.items.get(r.result).alchemyV2.star===selection.alchemyStar);
+    const recipe=filtered.find(r=>r.id===selection.brew)??filtered[0];
+    tiles=new Map(filtered.map(r=>{
+      const item=data.items.get(r.result),caption='所持 '+(g.items[r.result]??0)+'個';
+      return [r.id,el('button',{type:'button',class:'shop-slot','data-workshop-item':r.id,
+        'aria-pressed':String(r.id===recipe?.id),'aria-label':item.name+'、'+caption,
+        onclick:()=>showRecipe(r)},
+        el('span',{class:'shop-item-icon','aria-hidden':'true'},itemIcon(item)),
+        el('span',{class:'shop-slot-name'},item.name),
+        el('span',{class:'shop-slot-count'},caption))];
+    }));
+    render(grid,[...tiles.values()]);
+    showRecipe(recipe);
+  }
+  refreshStars();
+  refreshList();
+  return deck;
+}
+
 function alchemyView(data, g, act, selection) {
+  if(data.balance?.alchemy_v2?.enabled)return alchemyV2View(data,g,act,selection);
   const allRecipes = availableAlchemyRecipes(data, g);
   const dropRefresh = data.balance?.loot_refresh?.active === true;
   const deck = el('section');
@@ -143,12 +222,30 @@ function materialConversionView(data, g, act) {
       el('ul', {}, reserved.map(source => el('li', {}, source.name + ' ×' + source.reserved)))) : null,
     btn('一括変換', () => act(game => convertMaterials(data, game, {})), !groups.some(row => row.output)),
     !groups.length ? el('p', { class: 'muted' }, '変換できる通常素材をまだ持っていません。冒険で素材を持ち帰ってください。') : null),
+    data.balance?.alchemy_v2?.enabled ? mixedEssenceView(data,g,act,essences) : null,
     essences.length && data.essences.exchangeCost ? essenceExchangeView(data, g, act, essences, owned) : null,
     heading('エッセンスの所持数'),
     ...owned.map(m => el('p', { class: 'small' }, m.name + ' ×' + g.storage.materials[m.id])),
     !owned.length ? el('p', { class: 'muted' }, 'まだエッセンスを持っていません。') : null);
 }
 
+function mixedEssenceView(data,g,act,essences){
+  const deck=el('section',{class:'panel'});
+  const available=essences.filter(m=>m.essenceGradeVersion===2);
+  let grade=1,target='',payment={};
+  function draw(){
+    const candidates=available.filter(m=>m.essenceStage===grade);
+    const sources=candidates.filter(m=>m.id!==target&&(g.storage.materials[m.id]??0)>0);
+    const total=Object.values(payment).reduce((n,v)=>n+v,0);
+    render(deck,heading('同等級の混合交換'),
+      select('等級 ',[1,2,3,4,5].map(n=>[String(n),['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'][n-1]]),v=>{grade=Number(v);target='';payment={};draw();},String(grade)),
+      select('交換先 ',[['','選択'],...candidates.map(m=>[m.id,m.name])],v=>{target=v;payment={};draw();},target),
+      target?el('div',{},sources.map(m=>el('div',{class:'row'},el('span',{},m.name+'（所持 '+g.storage.materials[m.id]+'）'),btn('−',()=>{payment[m.id]--;draw();},!(payment[m.id]>0)),el('span',{},String(payment[m.id]??0)),btn('+',()=>{payment[m.id]=(payment[m.id]??0)+1;draw();},total>=3||(payment[m.id]??0)>=g.storage.materials[m.id])))):null,
+      el('p',{class:'small','aria-live':'polite'},'消費 '+total+' / 3 個'),
+      btn('1個交換する',()=>act(game=>exchangeMixedEssences(data,game,{targetId:target,sources:Object.entries(payment).filter(([,count])=>count>0).map(([id,count])=>({id,count}))})),!target||total!==3));
+  }
+  draw();return deck;
+}
 function essenceExchangeView(data, g, act, essences, owned) {
   const cost = essenceExchangeCost(data);
   const sources = owned.filter(m => essenceExchangeLimit(data, g, m.id) > 0);
@@ -669,6 +766,7 @@ export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIco
       const label = fee.toLocaleString('ja-JP') + ' G';
       render(detail, el('header', {}, jobIcon(job), heading(job.name)),
         el('p', { class: 'shop-description' }, job.role),
+        jobSpecialtyView(data, job),
         el('p', {}, job.tier === 'legendary' ? '伝説職' : '追加職'),
         opened.has(job.id) ? el('p', {}, '解放済み') :
           btn('解放する（' + label + '）', () => act(game => unlockJob(data, game, job.id)), g.gold < fee),
@@ -749,6 +847,7 @@ export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIco
     render(detail,
       el('header', {}, jobIcon(job), heading(job.name)),
       el('p', { class: 'shop-description' }, job.role),
+        jobSpecialtyView(data, job),
       renderUnlock(rule));
   }
   const grid = el('div', { class: 'shop-grid temple-job-grid', role: 'group', 'aria-label': '解放する追加ジョブ' },

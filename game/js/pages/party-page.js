@@ -1,3 +1,4 @@
+import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=job-specialties-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js';
 import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
 import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=status-after-mnd-1';
@@ -118,8 +119,8 @@ function showCreate() {
     const spec = specs[i];
     const currentJob = () => baseJobs.find((j) => j.id === spec.job);
     members.forEach(({ button }, n) => button.setAttribute('aria-pressed', String(n === i)));
-    const jobNote = el('p', { class: 'job-note' });
-    const describe = () => { const j = currentJob(); jobNote.textContent = [j.role, j.weakness].filter(Boolean).join(' ／ '); };
+    const jobNote = el('div', { class: 'job-note' });
+    const describe = () => { const j = currentJob(); render(jobNote, el('p',{},[j.role, j.weakness].filter(Boolean).join(' ／ ')), jobSpecialtyView(data,j)); };
     const selectedLabel = el('p', { class: 'portrait-selected-label', 'aria-live': 'polite' }, `見た目：${portraitLabel(spec.icon)}`);
     const appearanceIds = new Set(data.icons.map(({ id }) => id));
     const choices = [];

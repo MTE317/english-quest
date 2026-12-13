@@ -1,3 +1,4 @@
+import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=job-specialties-1';
 import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
@@ -10,7 +11,7 @@ import {
 } from '../town.js?v=late-boss-scope-1';
 import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=job-change-auto-equipment-2';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=item-shop-services-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=job-specialties-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -225,6 +226,7 @@ function temple() {
   const detail = selected ? el('section', { class: 'shop-detail temple-job-detail', 'aria-label': '選んだジョブ' },
     el('header', {}, templeJobIcon(selected), el('h2', {}, selected.name)),
     el('p', { class: 'shop-description' }, selected.role),
+    jobSpecialtyView(data, selected),
     selected.weakness ? el('p', { class: 'small muted' }, `苦手：${selected.weakness}`) : null,
     el('p', {}, `${member.name}：${data.jobsById.get(member.job).name} → ${selected.name}`),
     el('p', { class: 'small' }, `残りAP（全ジョブ共通）：${availableAp(data, member)}`),
