@@ -721,7 +721,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const empty = isItem ? '道具を持っていません。' : isUltimate ? '奥義を装備していません。' : '使えるスキルがありません。';
       showPanel(isItem ? '道具' : isUltimate ? '奥義' : 'スキル', [
         notice,
-        isItem&&data.balance?.alchemy_v2?.enabled?el('div',{class:'row'},[['all','すべて'],['heal','回復'],['buff','強化'],['attack','攻撃'],['debuff','弱体'],['other','その他']].map(([id,label])=>el('button',{type:'button','aria-pressed':String(selectedItemCategory===id),onclick:()=>{selectedItemCategory=id;showCommand('item');}},label))):null,
+        ...(isItem&&data.balance?.alchemy_v2?.enabled?[el('div',{class:'row'},[['all','すべて'],['heal','回復'],['buff','強化'],['attack','攻撃'],['debuff','弱体'],['other','その他']].map(([id,label])=>el('button',{type:'button','aria-pressed':String(selectedItemCategory===id),onclick:()=>{selectedItemCategory=id;showCommand('item');}},label)))]:[]),
         choices.length
           ? el('div', { class: 'battle-action-list' }, choices)
           : el('p', { class: 'battle-notice' }, empty),

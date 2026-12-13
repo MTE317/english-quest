@@ -59,7 +59,7 @@ function dropIncenseField(game, selection) {
 
 function dropIncenseStatus(run) {
   const label=dropIncenseLabel(run);
-  const labels=[label, ...[run.alchemyReward,run.alchemyEncounter].filter(x=>x&&x.id!==run.dropIncense?.id).map(x=>(data.items.get(x.id)?.name??x.id)+(x.used?'（使用済み）':''))].filter(Boolean);
+  const labels=[label, ...[run?.alchemyReward,run?.alchemyEncounter].filter(x=>x&&x.id!==run?.dropIncense?.id).map(x=>(data.items.get(x.id)?.name??x.id)+(x.used?'（使用済み）':''))].filter(Boolean);
   return labels.length?el('p',{class:'muted small incense-status',role:'status'},labels.join(' ／ ')):null;
 }
 function alchemyDepartureFields(game,state,node){
