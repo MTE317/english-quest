@@ -1,0 +1,5 @@
+{
+  "strength-plus-30pct": {"1":{"map1_bounty_almiraj":{"str":64},"map1_bounty_oberon":{"str":75}}},
+  "magic-plus-30pct": {"1":{"map1_bounty_almiraj":{"mag":33},"map1_bounty_oberon":{"mag":135}}},
+  "speed-plus-35pct": {"1":{"map1_bounty_almiraj":{"spd":32},"map1_bounty_oberon":{"spd":50}}}
+}
