@@ -1,10 +1,10 @@
-import { loadGameData } from '../gamedata.js?v=status-after-mnd-1';
+import { loadGameData } from '../gamedata.js?v=starter-gear-schema-3';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, loadSettings } from '../storage.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=battle-settlement-1';
-import { normalizeGame } from '../game-state.js?v=status-after-mnd-1';
+import { normalizeGame } from '../game-state.js?v=starter-gear-schema-3';
 import { allowedDungeons } from '../dungeon.js?v=battle-settlement-1';
 import { createBattleView } from '../ui/battle-view.js?v=enemy-tactics-map5-1';
 import { createStatusDebugSession } from '../debug-status.js?v=late-boss-scope-1';
