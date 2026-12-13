@@ -1,0 +1,50 @@
+{
+  "bounty-str-test": {
+    "3": {
+      "map1_bounty_grimgar": {
+        "str": 224
+      },
+      "map2_bounty_aerok": {
+        "str": 261
+      },
+      "map3_bounty_barl": {
+        "str": 226
+      },
+      "map3_bounty_caelum": {
+        "str": 254
+      }
+    }
+  },
+  "bounty-mag-test": {
+    "3": {
+      "map1_bounty_grimgar": {
+        "mag": 186
+      },
+      "map2_bounty_aerok": {
+        "mag": 220
+      },
+      "map3_bounty_barl": {
+        "mag": 205
+      },
+      "map3_bounty_caelum": {
+        "mag": 218
+      }
+    }
+  },
+  "bounty-spd-test": {
+    "3": {
+      "map1_bounty_grimgar": {
+        "spd": 55
+      },
+      "map2_bounty_aerok": {
+        "spd": 86
+      },
+      "map3_bounty_barl": {
+        "spd": 63
+      },
+      "map3_bounty_caelum": {
+        "spd": 95
+      }
+    }
+  }
+}

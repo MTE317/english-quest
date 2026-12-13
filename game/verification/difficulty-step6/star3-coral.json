@@ -1,0 +1,23 @@
+{
+  "shelka-def-44": {
+    "3": {
+      "map3_coral_shelka": {
+        "def": 44
+      }
+    }
+  },
+  "shelka-res-30": {
+    "3": {
+      "map3_coral_shelka": {
+        "res": 30
+      }
+    }
+  },
+  "shelka-str-412": {
+    "3": {
+      "map3_coral_shelka": {
+        "str": 412
+      }
+    }
+  }
+}

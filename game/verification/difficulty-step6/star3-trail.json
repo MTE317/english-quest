@@ -1,0 +1,23 @@
+{
+  "valstorm-hp-3280": {
+    "3": {
+      "map2_trail_valstorm": {
+        "hp": 3280
+      }
+    }
+  },
+  "valstorm-str-530": {
+    "3": {
+      "map2_trail_valstorm": {
+        "str": 530
+      }
+    }
+  },
+  "valstorm-mag-430": {
+    "3": {
+      "map2_trail_valstorm": {
+        "mag": 430
+      }
+    }
+  }
+}

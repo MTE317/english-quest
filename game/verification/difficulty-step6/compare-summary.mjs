@@ -10,6 +10,11 @@ const quantile=(v,p)=>{
 const stats=v=>({median:quantile(v,.5),p90:quantile(v,.9)});
 const won=r=>r.outcome==='win'||r.outcome==='clear';
 const valid=r=>['win','loss','wipe','clear','return','fled'].includes(r.outcome);
+// Supplemental states can share a campaign seed, stage, and source label.
+export function snapshotPairKey(site,snapshot,ordinal,role,seed){
+ assert(Number.isSafeInteger(ordinal)&&ordinal>=0,'Missing stable source ordinal');
+ return JSON.stringify([site,snapshot.partySeed,snapshot.stage,ordinal,role,seed]);
+}
 export function summarize(rows){
  const groups=new Map(),pairs=new Map();
  for(const r of rows){

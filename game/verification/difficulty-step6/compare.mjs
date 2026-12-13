@@ -8,6 +8,7 @@ import {readSnapshots,standalone,expedition,legalRoute} from '../difficulty-step
 import {seedFor} from '../difficulty-step5/replay-combat.mjs';
 import {formations} from '../star-winrate/measure.mjs';
 import {activeWorldEnemyCombatRules} from '../../js/dungeon.js';
+import {snapshotPairKey} from './compare-summary.mjs';
 import {applyCandidates,liveStats} from './profiles.mjs';
 
 const options=Object.fromEntries(['stars','sites','roles','stages','profiles','compositions','accuracy','seed-count','route-seeds','salt','max-parties','shard-index','shard-count','out'].map(x=>[x,{type:'string'}]));
@@ -28,7 +29,7 @@ assert([60,80,100].includes(accuracy)&&shard<shards&&(seedCount||routeSeeds));
 const live=await loadLiveData(),rules=activeWorldEnemyCombatRules(live);
 const definitions=[{name:'baseline',live},...Object.entries(cfg).map(([name,patch])=>({name,live:applyCandidates(live,patch).data}))];
 const selected=readSnapshots(snapshotPath).filter(s=>stars.has(String(s.star))&&stages.has(s.stage)&&profiles.has(s.profile)&&compositions.has(s.composition)&&!s.diary);
-const counts=new Map();
+const counts=new Map(),ordinal=new Map(selected.map((p,i)=>[p,i]));
 const snapshots=selected.filter(s=>{
  const key=[s.star,s.stage,s.profile,s.composition].join(':'); const n=counts.get(key)??0;
  if(n>=maxParties)return false;
@@ -52,14 +53,14 @@ for(const node of nodes){
  for(const p of snapshots.filter(s=>s.star===node.rank)){
   if(index++%shards!==shard)continue;
   for(const role of roles)for(const [i,f] of (waves[0][role]??[]).entries()){
-   const seed=seedFor('step6',salt,node.id,role,i), key=[node.id,p.id??p.partySeed,p.stage,role,seed].join(':');
+   const seed=seedFor('step6',salt,node.id,role,i), key=snapshotPairKey(node.id,p,ordinal.get(p),role,seed);
    for(const [j,a] of arms.entries()){
     await write({arm:a.name,pair:key,...standalone(a.data,p,node,waves[j][role][i],role,seed,accuracy,rules)});rows++;
    }
   }
   const route=routeSeeds?legalRoute(live,p.game,node):null;
   for(let i=0;i<routeSeeds&&route;i++){
-   const seed=seedFor('step6-route',salt,node.id,i), key=[node.id,p.id??p.partySeed,p.stage,'route',seed].join(':');
+   const seed=seedFor('step6-route',salt,node.id,i), key=snapshotPairKey(node.id,p,ordinal.get(p),'route',seed);
    for(const a of arms){
     const x=expedition(a.live,p,node,seed,accuracy,{route,challengeTargetBounty:v['challenge-target-bounty']});
     if(!x.unobserved){await write({arm:a.name,pair:key,...x});rows++;}

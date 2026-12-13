@@ -1,0 +1,33 @@
+{
+  "bulk-hp-3000": {
+    "3": {
+      "map2_gate_bulk": {
+        "hp": 3000
+      }
+    }
+  },
+  "sylvan-hp-4750": {
+    "3": {
+      "map2_gate_sylvan": {
+        "hp": 4750
+      }
+    }
+  },
+  "sylvan-mag-350": {
+    "3": {
+      "map2_gate_sylvan": {
+        "mag": 350
+      }
+    }
+  },
+  "bulk-hp-3000-sylvan-hp-4750": {
+    "3": {
+      "map2_gate_bulk": {
+        "hp": 3000
+      },
+      "map2_gate_sylvan": {
+        "hp": 4750
+      }
+    }
+  }
+}
