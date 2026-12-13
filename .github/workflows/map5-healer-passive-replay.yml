@@ -1,0 +1,30 @@
+name: MAP5 healer passive replay
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/map5-healer-passive-replay.yml', 'game/verification/star-winrate/map5-healer-passive-replay.mjs']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Capture the original party and replay the same boss
+        run: |
+          node --check game/verification/star-winrate/map5-healer-passive-replay.mjs
+          mkdir -p passive-result
+          node game/verification/difficulty-design/campaign-play.mjs --public-audit --public-branches --trace-entry --battles=150 --samples=2 --case=public80 --snapshot-sites=map5_sector_zero --progress > passive-result/campaign.json
+          node game/verification/star-winrate/map5-healer-passive-replay.mjs passive-result/campaign.json > passive-result/replay.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: map5-healer-passive-replay
+          path: passive-result/
+          if-no-files-found: error
