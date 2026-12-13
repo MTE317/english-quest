@@ -4,7 +4,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { loadGameData } from '../gamedata.js?v=starter-gear-schema-3';
 import { GameSession } from '../save.js?v=battle-settlement-1';
 import { normalizeSessionGame } from '../game-state.js?v=starter-gear-schema-3';
-import { currentRank, seededRng } from '../dungeon.js?v=battle-settlement-1';
+import { currentRank, seededRng } from '../dungeon.js?v=wipe-materials-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice,
 } from '../town.js?v=late-boss-scope-1';

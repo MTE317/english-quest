@@ -59,7 +59,7 @@ test('AからBへ分岐、実入場でのみワープ解放、再読込しても
   assert.equal(resumed.game.cleared.region1_b, 1);
 });
 
-test('Aを踏破してBで全滅：今回の金・戦利品だけ失い、日付・踏破・名声・到達は残る', () => {
+test('Aを踏破してBで全滅：今回の金を失い、素材の半分と、日付・踏破・名声・到達は残る', () => {
   const { session } = fixture();
   const { day, gold } = session.game;
   start(session, 'A');
@@ -69,13 +69,13 @@ test('Aを踏破してBで全滅：今回の金・戦利品だけ失い、日付
   exit(session, 'left');
   startNextBattle(data, session);
   session.game.gold += 4321;
-  session.run.backpack.materials.slime_mat = 5;
+  session.run.backpack.materials.slime_mat = 6;
   session.run.battle.allies.forEach(ally => { ally.hp = 0; });
   session.game.party.forEach(member => { member.hp = 0; });
   session.run.battle.result = 'lose';
   assert.equal(afterBattle(data, session).wiped, true);
   assert.equal(session.game.gold, gold);
-  assert.equal(session.game.storage.materials.slime_mat, undefined);
+  assert.equal(session.game.storage.materials.slime_mat, 3);
   assert.equal(session.game.day, day + 1);
   assert.equal(session.game.cleared.region1_a, 1);
   assert.equal(session.game.cleared.region1_b, undefined);

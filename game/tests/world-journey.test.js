@@ -118,14 +118,19 @@ test('帰還の羽で途中帰還し、途中までの戦利品と完了済み�
   assert.equal(session.game.cleared.world_a,1);assert.equal(session.game.cleared.world_b,undefined);
 });
 
-test('全滅時は遠征全体の戦利品を失い、育成・地図・消費済み道具を維持', () => {
+test('全滅時は遠征全体の素材を半分持ち帰り、育成・地図・道具の消費を維持', () => {
   const {session,storage}=fixture();start(session);clear(session);exit(session,'left');win(session);
   const map=structuredClone(session.game.worldJourney), xp=session.game.party[0].xp;
   session.game.items.return_feather--;
+  const materials = structuredClone(session.run.backpack.materials);
   startNextBattle(data,session);session.game.party.forEach(m=>{m.hp=0;});session.run.battle.result='lose';
   afterBattle(data,session);
   assert.equal(session.run,null);assert.equal(session.game.gold,1000);
-  assert.deepEqual(session.game.storage.gear,[]);assert.deepEqual(session.game.storage.materials,{});
+  assert.deepEqual(session.game.storage.gear, []);
+  for (const [id, count] of Object.entries(materials)) {
+    const kept = session.game.storage.materials[id] ?? 0;
+    assert.ok(kept >= Math.floor(count / 2) && kept <= Math.ceil(count / 2), id);
+  }
   assert.deepEqual(session.game.worldJourney,map);assert.equal(session.game.items.return_feather,3);
   assert.equal(session.game.party[0].xp,xp);assert.ok(session.game.party.every(m=>m.hp===recoveredMaxHp(data,m)));
   assert.equal(session.game.cleared.world_a,undefined);
