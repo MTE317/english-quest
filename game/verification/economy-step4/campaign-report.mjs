@@ -67,12 +67,13 @@ const spend=r=>evidence(r).events??[];
 const hasFinal=(r,won=false)=>bosses(r).some(b=>b.id===FINAL&&(!won||b.outcome==='win'));
 const stage=(r,s,k)=>evidence(r).checkpoints?.[s]?.[k];
 const apBalance=x=>x?.ap==null?null:sumValues(x.ap);
+const skillPayments=r=>spend(r).flatMap(e=>(e.skillCost??[]).flat());
 const slots=x=>(x.members??[]).flatMap(m=>Array.isArray(m.equipped)?m.equipped:Object.keys(m.equipped??{}));
 const score=x=>({
  battles:x.battles,questions:x.asked,wipes:x.wipes,trips:x.trips,gold:end(x).gold,
  ap:apBalance(end(x)),jobs:end(x).members?.length?sum(end(x).members.map(m=>m.jobs?.length??0)):null,
- learned:x.policy?.skillsLearned,upgrades:x.policy?.skillUpgrades,
- slotted:uniq(slots(end(x))),fired:uniq(Object.values(evidence(x).activatedByStar??{}).flatMap(y=>Object.keys(y))),
+ learned:sum(skillPayments(x).map(s=>s.learn)),upgrades:sum(skillPayments(x).map(s=>s.upgrades)),
+ slotted:uniq(slots(end(x))),fired:uniq(Object.values(evidence(x).activatedByStar??{}).flatMap(y=>Object.keys(y).filter(k=>!k.startsWith('__')))),
  goldIn:sum(spend(x).map(e=>Math.max(0,e.gold??0))),
  goldOut:sum(spend(x).filter(e=>e.kind!=='wipe').map(e=>Math.max(0,-(e.gold??0)))),
  goldLost:sum(spend(x).filter(e=>e.kind==='wipe').map(e=>Math.max(0,-(e.gold??0)))),
@@ -103,7 +104,7 @@ export function summarize(groups){
   for(const r of rows){
    for(const star of STARS){
     for(const [id,n] of Object.entries(evidence(r).activatedByStar?.[star]??{})){
-     skillEvidence.push({...group,seed:r.seedIndex,star,skillId:id,observedActivations:n});
+     if(!id.startsWith('__'))skillEvidence.push({...group,seed:r.seedIndex,star,skillId:id,observedActivations:n});
     }
     for(const stageName of ['entry','clear']){
      const x=stage(r,star,stageName);

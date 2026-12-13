@@ -18,6 +18,9 @@ export function armData(data,arm){
   assert(arms.includes(arm));
   // Guard against accidentally simulating the historical, inverted curve.
   assert.deepEqual([9,10,16].map(lv=>xpToNext(data,lv)),[1013,1038,1200],'STEP4 needs production C-prime');
+  // loadGameData caches the parsed object. Separate test inputs must not
+  // share formulas or upgrade rows even in the same Node process.
+  data={...data,balance:{...data.balance,loot:{...data.balance.loot}},skills:new Map(data.skills)};
   if(incomeArm(arm)){
     assert.equal(data.balance.loot.battle_gold_multiplier,1.2);
     data.balance.loot.battle_gold_multiplier=1.08;
