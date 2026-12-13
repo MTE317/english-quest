@@ -9,7 +9,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
-  studyBuckets, bucketStart } from '../study-journal.js?v=difficulty-equipment-1';
+  studyBuckets, bucketStart, studyRewardLabel } from '../study-journal.js?v=difficulty-equipment-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -50,7 +50,7 @@ function inputPanel(editing = false) {
     el('h2', {}, current.id ? '学習記録を編集' : '今日の学びを記録'),
     el('form', { onsubmit: event => {
       event.preventDefault();
-      act(game => { recordStudy(game, config, current); return '学習を記録しました。'; },
+      act(game => { recordStudy(game, config, current, localDate(), data); return '学習を記録しました。'; },
         () => { if (editing) editForm = null; else form = { date: localDate(), category: current.category, minutes: 30 }; });
     } },
     el('div', { class: 'study-fields' },
@@ -97,11 +97,11 @@ function chartPanel(entries) {
 }
 function rewardPanel(status) {
   const kinds = [['stone', '強化石'], ['powder', 'エンチャント粉'], ['essence', 'エッセンス']];
-  const rank = status.available ? status.rank : session.game.rank;
+  const rank = status.rank;
   const table = config.ranks[rank];
   return el('section', { class: 'panel study-card' }, el('h2', {}, `素材ガチャ：${status.available}回`),
     el('p', {}, `次の1回まで ${time(status.next)}。60分ごとに1回、素材を選んで引けます。`),
-    el('p', { class: 'muted small' }, `次の報酬基準：冒険者ランク ${rank}。回数を獲得した時点のランクで固定されます。`),
+    el('p', { class: 'muted small' }, `次の報酬基準：${studyRewardLabel(rank)}。獲得時点の最高踏破★で固定されます。`),
     status.debt ? el('p', { class: 'small' }, '学習時間の修正分を調整中です。受取済みの素材は回収せず、追加の学習時間で調整します。') : null,
     el('div', { class: 'study-gacha-grid' }, kinds.map(([kind, label]) => el('button', {
       class: 'study-gacha', id: `study-gacha-${kind}`, disabled: !status.available,
@@ -120,7 +120,7 @@ function rewardPanel(status) {
       el('p', {}, `エッセンスの系統は全${data.essences.families.length}種類から均等に抽選します。等級と数量は別々に抽選します。`)),
     journalOf(session.game).draws.length ? el('details', {}, el('summary', {}, '最近の獲得素材'),
       journalOf(session.game).draws.slice(-10).reverse().map(row => el('p', { class: 'small' },
-        `${new Date(row.at).toLocaleString('ja-JP')} ／ ${row.name} ×${row.count}（${row.rank}・${row.tier}）`))) : null);
+        `${new Date(row.at).toLocaleString('ja-JP')} ／ ${row.name} ×${row.count}（${studyRewardLabel(row.rank)}・${row.tier}）`))) : null);
 }
 function historyPanel(entries) {
   return el('section', { class: 'panel study-card' }, el('h2', {}, '学習履歴'),
@@ -175,7 +175,7 @@ function showReward(reward) {
     el('div', { class: 'study-reward-symbol', 'aria-hidden': 'true' }, spriteIcon(reward.kind)),
     el('p', { class: 'study-reward-name', id: 'study-reward-description' }, reward.name),
     el('strong', { class: 'study-reward-count' }, `×${reward.count}`),
-    el('p', { class: 'muted small' }, `冒険者ランク ${reward.rank} の報酬`),
+    el('p', { class: 'muted small' }, `${studyRewardLabel(reward.rank)} の報酬`),
     el('p', { class: 'small' }, '所持品に追加しました。'),
     el('button', { type: 'button', class: 'primary', autofocus: true, onclick: close }, '閉じる'));
   document.body.append(dialog);
@@ -185,7 +185,7 @@ function draw() {
   if (!session.game?.party) { render(view, el('p', {}, '先にパーティーを作成してください。'), el('a', { href: 'party.html', class: 'btn' }, 'パーティーを作る')); return; }
   if (session.inDungeon || session.readOnly) { render(view, el('p', {}, session.inDungeon ? '町に帰ってから学習を記録できます。' : 'このセーブは読み取り専用です。'), el('a', { href: session.inDungeon ? 'dungeon.html' : 'index.html', class: 'btn' }, '戻る')); return; }
   const entries = journalOf(session.game).entries;
-  const status = journalStatus(session.game, config);
+  const status = journalStatus(session.game, config, data);
   const cards = [['累計', status.total], ['今日', studyBuckets(entries, 'day', localDate(), 1)[0].minutes],
     ['今週', studyBuckets(entries, 'week', localDate(), 1)[0].minutes], ['今月', studyBuckets(entries, 'month', localDate(), 1)[0].minutes]];
   render(view, el('div', { class: 'study-journal' },

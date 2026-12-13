@@ -613,7 +613,7 @@ export function workshopView(data, g, act, rng, selection) {
       const direction=guide?.priority?'最初の有効枠だけ65%で優先。残りは通常抽選'
         : `抽選重み${guide?.weight??essenceWeight(data, def, material)}倍・確定ではありません`;
       render(preview,
-        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${facilityLevel(data, g, 'workshop')}（数値倍率${facilityValueMul(data, g)}倍）。${ranked ? `現在の${craftSlots}枠を引き直します。装備レアリティは変わりません。` : item.craftRating ? `現在の${craftSlots}枠の効果をすべて引き直し、レアリティを再判定します。`
+        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。${ranked ? `現在の${craftSlots}枠を引き直します。装備レアリティは変わりません。` : item.craftRating ? `現在の${craftSlots}枠の効果をすべて引き直し、レアリティを再判定します。`
           : (modern ? '固定相性を除いた抽選効果' : '現在の効果') + 'は消え、個数も引き直します。'}`,
         material ? el('span', {}, ` ${material.name}で出やすい効果：${preferredDisplay.slice(0, 5)
           .map((id) => effectLabel(data, id)).join('、')}${preferred.length > 5 ? ` ほか${preferred.length - 5}種` : ''}（${direction}）`) : null,

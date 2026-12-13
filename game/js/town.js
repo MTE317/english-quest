@@ -1,11 +1,9 @@
-import { facilityLevel } from './facilities.js';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 // 町の基本：暦・冒険者ランク・各施設。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { gearDef } from './character.js?v=status-after-mnd-1';
 import { addItem } from './loot.js?v=status-after-mnd-1';
-import { currentRank } from './dungeon.js?v=wipe-materials-1';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う
@@ -33,42 +31,22 @@ export function feeTier(data, game) {
   return Math.max(1, ...ranks);
 }
 /** 次のランクに必要なのは累積名声ポイントだけ。旧試験・納品記録は参照しない。 */
-export function nextRankStatus(data, game) {
-  const idx = data.ranks.findIndex((r) => r.id === game.rank);
-  const next = data.ranks[idx + 1];
-  if (!next) return null;
-  const needs = [];
-  if ((game.rankPoints ?? 0) < next.pointsRequired) needs.push(`名声ポイント ${game.rankPoints ?? 0} / ${next.pointsRequired}`);
-  return { next, needs };
-}
+export function nextRankStatus() { return null; }
 
-/** 名声が足りるランクまで自動昇格。ポイントは消費せず、町の施設は新しいランクに従って解放される。 */
-export function checkRankUp(data, game) {
-  const lines = [];
-  for (let st = nextRankStatus(data, game); st && st.needs.length === 0; st = nextRankStatus(data, game)) {
-    game.rank = st.next.id;
-    lines.push(`冒険者ランクが「${st.next.title}」に上がった！`);
-  }
-  return lines;
-}
-
-/** 遠征開始時よりランクが上がっていれば、町で未確認の通知として保存する。 */
-export function queueRankUpNotice(data, game, previousRank) {
-  const previous = data.ranks.findIndex(rank => rank.id === previousRank);
-  const current = data.ranks.findIndex(rank => rank.id === game.rank);
-  if (previous < 0 || current <= previous) return;
-  if (!game.pendingRankUp || !game.pendingRankUpFrom) game.pendingRankUpFrom = previousRank;
-  game.pendingRankUp = game.rank;
+// 旧呼び出し元との互換用。昇格・通知は発生しない。
+export function checkRankUp() { return []; }
+export function queueRankUpNotice(data, game) {
+  delete game.pendingRankUp;
+  delete game.pendingRankUpFrom;
 }
 
 // ---------------- 店 ----------------
-export const discount = (data, game) => currentRank(data, game).shopDiscount;
+export const discount = () => 0;
 const priceWith = (data, game, p) => roundGold(data, p * (1 - discount(data, game)));
 
 /** 道具屋の品ぞろえ（items.csv の shop_rank が道具屋のランク以下で、店で売るもの） */
 export function itemShopStock(data, game) {
-  const rank = facilityLevel(data, game, 'item_shop');
-  return [...data.items.values()].filter((it) => it.source === '店' && it.price > 0 && it.shopRank <= rank
+  return [...data.items.values()].filter((it) => it.source === '店' && it.price > 0
     && (data.worldRoutes?.version !== 2 || it.effect !== 'return_town'))
     .map((it) => ({ item: it, price: priceWith(data, game, it.price) }));
 }

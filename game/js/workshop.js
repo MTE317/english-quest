@@ -10,7 +10,7 @@ import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=status-after-mnd-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=status-after-mnd-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=late-boss-scope-1';
-import { facilityLevel, workshopEnhanceCap } from './facilities.js';
+import { workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';
 import { describeEffect } from './equipment-effects.js?v=rarity-release-1';
@@ -50,7 +50,6 @@ export function canBrew(data, game, recipe) {
   const item = data.items.get(recipe?.result);
   const qty = Number(recipe?.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0 ||
-      facilityLevel(data, game, 'alchemy') < Number(recipe.workshop_rank) ||
       (game.items[item.id] ?? 0) + qty > 10 || game.gold < Number(recipe.gold)) return false;
   try {
     typeMaterials(data, game, parseMaterialNeed(data, recipe.materials));
@@ -98,8 +97,7 @@ export function canCraft(data, game, def, options) {
 }
 
 export function availableAlchemyRecipes(data, game) {
-  const level = facilityLevel(data, game, 'alchemy');
-  return data.alchemyRecipes.filter(recipe => Number(recipe.workshop_rank) <= level);
+  return [...data.alchemyRecipes];
 }
 
 export function brew(data, game, recipe) {
@@ -107,7 +105,6 @@ export function brew(data, game, recipe) {
   const item = data.items.get(recipe.result);
   const qty = Number(recipe.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0) throw new Error('調合レシピを使用できません。');
-  if (facilityLevel(data, game, 'alchemy') < Number(recipe.workshop_rank)) throw new Error('調合所Lvが足りません。');
   if ((game.items[item.id] ?? 0) + qty > 10) throw new Error('持てる道具は1種類10個までです。');
   pay(game, Number(recipe.gold), typeMaterials(data, game, parseMaterialNeed(data, recipe.materials)));
   game.items[item.id] = (game.items[item.id] ?? 0) + qty;

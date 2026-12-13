@@ -13,16 +13,26 @@ function parseDate(value) {
 export function journalOf(game) {
   return game.studyJournal ?? { version: 1, entries: [], ticketRanks: [], draws: [], nextId: 1 };
 }
-export function journalStatus(game, config) {
+// 新規チケットは踏破済みダンジョンの最高★で固定する。旧チケットのキーはそのまま使用可能。
+export function studyRewardKey(data, game, config) {
+  const stars = Object.entries(game.cleared ?? {}).filter(([, count]) => count > 0).map(([id]) =>
+    data?.worldRoutes?.nodes?.find(node => node.id === id)?.rank ?? data?.dungeons?.get(id)?.rank ?? 1);
+  const star = Math.min(12, Math.max(1, ...stars));
+  return config.ranks['star' + star] ? 'star' + star : Object.keys(config.ranks)[0];
+}
+export function studyRewardLabel(key) {
+  return /^star\d+$/.test(key) ? '★' + key.slice(4) : '旧報酬';
+}
+export function journalStatus(game, config, data) {
   const journal = journalOf(game);
   const total = journal.entries.reduce((sum, row) => sum + row.minutes, 0);
   const earned = Math.floor(total / config.minutesPerDraw);
   return { total, earned, available: Math.max(0, earned - journal.draws.length),
     debt: Math.max(0, journal.draws.length - earned),
     next: (Math.max(earned, journal.draws.length) + 1) * config.minutesPerDraw - total,
-    rank: journal.ticketRanks[journal.draws.length] ?? game.rank };
+    rank: journal.ticketRanks[journal.draws.length] ?? studyRewardKey(data, game, config) };
 }
-export function recordStudy(game, config, input, today = localDate()) {
+export function recordStudy(game, config, input, today = localDate(), data) {
   parseDate(input.date);
   if (input.date > today) throw new Error('未来の日付には記録できません。');
   if (!config.categories.includes(input.category)) throw new Error('学習内容を選択してください。');
@@ -32,14 +42,14 @@ export function recordStudy(game, config, input, today = localDate()) {
   if (input.id != null && !old.entries.some(row => row.id === input.id)) throw new Error('記録が見つかりません。');
   const daily = old.entries.filter(row => row.date === input.date && row.id !== input.id).reduce((sum, row) => sum + row.minutes, 0);
   if (daily + input.minutes > 1440) throw new Error('1日の合計は24時間以内にしてください。');
-  if (!config.ranks[game.rank]) throw new Error('冒険者ランクを確認できません。');
+  const key = studyRewardKey(data, game, config);
   const journal = game.studyJournal ??= old;
   const row = { id: input.id ?? journal.nextId++, date: input.date, category: input.category, minutes: input.minutes };
   const index = journal.entries.findIndex(item => item.id === row.id);
   if (index < 0) journal.entries.push(row); else journal.entries[index] = row;
   // 編集・削除で獲得済みチケットのランクを更新しない。使用済み回数も減らさない。
-  const { earned } = journalStatus(game, config);
-  while (journal.ticketRanks.length < earned) journal.ticketRanks.push(game.rank);
+  const { earned } = journalStatus(game, config, data);
+  while (journal.ticketRanks.length < earned) journal.ticketRanks.push(key);
   return row;
 }
 export function deleteStudy(game, id) {
@@ -57,7 +67,7 @@ function weighted(weights, rng) {
 }
 export function drawStudyReward(game, data, config, kind, rng = Math.random) {
   if (!['stone', 'powder', 'essence'].includes(kind)) throw new Error('ガチャを選択してください。');
-  const status = journalStatus(game, config);
+  const status = journalStatus(game, config, data);
   if (!status.available) throw new Error('ガチャ回数がありません。');
   const table = config.ranks[status.rank];
   if (!table) throw new Error('報酬ランクを確認できません。');

@@ -4,9 +4,9 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { loadGameData } from '../gamedata.js?v=starter-gear-schema-3';
 import { GameSession } from '../save.js?v=battle-settlement-1';
 import { normalizeSessionGame } from '../game-state.js?v=starter-gear-schema-3';
-import { currentRank, seededRng } from '../dungeon.js?v=wipe-materials-1';
+import { seededRng } from '../dungeon.js?v=wipe-materials-1';
 import {
-  calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice,
+  calendarOf,
 } from '../town.js?v=late-boss-scope-1';
 import { gearDef } from '../character.js?v=status-after-mnd-1';
 import { availableJobs, changeJob, jobChangeFee, jobWeightPlan } from '../growth.js?v=status-after-mnd-1';
@@ -22,7 +22,7 @@ import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=status-after-mnd-1';
-import { rankFacilityUnlockList, showReturnNotices } from '../ui/return-notices.js?v=late-boss-scope-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=late-boss-scope-1';
 import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
@@ -50,16 +50,16 @@ if (facilityParam === 'items' && pageParams.get('tab') === 'sell') itemShopSelec
 const initialTempleTab = pageParams.get('tab');
 let templeTab = facilityParam === 'temple' && ['jobs','unlock'].includes(initialTempleTab)
   ? initialTempleTab : 'jobs';
-const legacyGuildTab = facilityParam === 'inn' ? 'habitat' : facilityParam === 'manage' ? 'fame' : guildAliases.has(facilityParam) ? facilityParam : null;
+const legacyGuildTab = facilityParam === 'inn' ? 'habitat' : facilityParam === 'manage' ? 'habitat' : guildAliases.has(facilityParam) ? facilityParam : null;
 const requestedFacility = legacyGuildTab ? 'guild' : facilityParam;
-const guildTabs = [['habitat', 'ダンジョンの生息情報'], ['fame', '名声ポイント'],
+const guildTabs = [['habitat', 'ダンジョンの生息情報'],
   ['catalog', '図鑑'], ['achievements', '実績・称号']];
 let guildTab = legacyGuildTab ?? (guildTabs.some(([id]) => id === pageParams.get('tab')) ? pageParams.get('tab') : 'habitat');
 const rng = () => seededRng({ rng: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0 });
 
 const facilityGroups = [
   { title: '冒険の準備', cards: [
-    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '生息情報・名声・図鑑・実績', show: guild },
+    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '生息情報・図鑑・実績', show: guild },
     { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
     { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ・解放', show: temple },
   ] },
@@ -93,7 +93,6 @@ function statusBar(g) {
   const cal = calendarOf(data, g.day);
   return el('dl', { class: 'town-status' },
     el('div', {}, el('dt', {}, '所持金'), el('dd', {}, `${g.gold.toLocaleString('ja-JP')} G`)),
-    el('div', {}, el('dt', {}, '冒険者ランク'), el('dd', {}, currentRank(data, g).title)),
     el('div', {}, el('dt', {}, '日付'), el('dd', {}, `${cal.season?.name ?? ''} ${cal.dayOfMonth}日`)));
 }
 
@@ -112,8 +111,8 @@ function townNotices(g) {
 }
 
 const townStops = [
-  { scene: 'tavern', title: 'ギルド酒場', task: 'ランクを確かめる', href: facilityLink('guild'),
-    guide: '遠征で初めての場所を踏破したり、ボスや賞金首を倒したりすると名声ポイントが入る。ランクが上がると施設で使える機能が増える。' },
+  { scene: 'tavern', title: 'ギルド酒場', task: '生息情報を調べる', href: facilityLink('guild'),
+    guide: '発見済みのダンジョンの生息情報や図鑑、実績を確認できます。' },
   { scene: 'wilds', title: '学習日誌', task: '学習時間の記録・素材ガチャ', href: 'study.html',
     guide: '外部で学習した時間を記録し、学習チケットで素材ガチャを引けます。単語の4択は冒険で取り組めます。' },
 ];
@@ -166,7 +165,7 @@ function guild() {
     document.getElementById(`guild-tab-${id}`)?.focus({ preventScroll: true });
   };
   const content = {
-    fame: guildFame, catalog, achievements,
+    catalog, achievements,
     habitat: () => guildHabitatView(data, session.game, calendarOf(data, session.game.day).season?.id, habitatSelection,
       id => act(game => buyGuildHabitat(data, game, id) ? '生息情報を購入しました。' : 'すでに購入済みです。')),
   }[guildTab];
@@ -176,33 +175,6 @@ function guild() {
       content())];
 }
 
-function guildFame() {
-  const g = session.game;
-  const st = nextRankStatus(data, g);
-  const rec = g.guildRecords ?? {};
-  const nextUnlocks = st && rankFacilityUnlockList(data, g, g.rank, st.next.id);
-  const ways = [
-    ['地点を初めて踏破する', '1か所につき1回'],
-    ['図鑑の項目を完成させる（ドロップまで判明）', '1種類につき1回'],
-    ['ボスを初めて倒す', 'ボスごとに1回'],
-    ['ボスを倒す（2回目から）', '何度でも'],
-    ['賞金首を倒す', '何度でも'],
-  ];
-  return [
-    el('h2', {}, '冒険者ランク'),
-    el('div', { class: 'panel small' },
-      el('div', {}, `${g.rank}・${currentRank(data, g).title}（累積名声ポイント ${g.rankPoints}）`),
-      st ? el('div', { class: 'muted' }, `次は「${st.next.title}」：${st.needs.length ? st.needs.join('・') : '上がれる'}`) : el('div', {}, '最高のランク')),
-    nextUnlocks ? el('section', { class: 'panel small' },
-      el('h3', {}, `ランク${st.next.id}で解放`), nextUnlocks) : null,
-    el('section', { class: 'panel small', 'aria-labelledby': 'guild-points-title' },
-      el('h3', { id: 'guild-points-title' }, '名声ポイントの入り方'),
-      el('p', { class: 'small muted' }, '遠征で次のことをすると、その場で名声ポイントが入ります。'),
-      el('ul', {}, ways.map(([label, note]) => el('li', {}, `${label}（${note}）`))),
-      el('p', { class: 'small' }, `これまで：初踏破 ${rec.clears?.length ?? 0}か所・図鑑の完成 ${rec.bestiary?.length ?? 0}種・討伐したボス ${rec.bosses?.length ?? 0}体`)),
-    el('a', { class: 'btn', href: 'study.html' }, 'ギルドの学び舎'),
-  ];
-}
 function items() {
   const g = session.game;
   return [itemShopWithWorkbench(data, g, itemShopSelection, act)];
@@ -342,9 +314,8 @@ function refresh() {
   if (session.game && !session.readOnly) {
     normalizeSessionGame(data, session);
     if (session.game.party && !session.inDungeon) {
-      const previous = session.game.rank;
-      checkRankUp(data, session.game);
-      queueRankUpNotice(data, session.game, previous);
+      delete session.game.pendingRankUp;
+      delete session.game.pendingRankUpFrom;
     }
     if (session.inDungeon || session.store.isCurrent()) session.save();
   }
