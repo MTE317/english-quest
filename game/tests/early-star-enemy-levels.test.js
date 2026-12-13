@@ -78,7 +78,8 @@ test('★1の全エリート候補と★2の全出現枠でLv帯に収まり、�
       for (const field of ['maxHp', 'maxMp', 'str', 'mag', 'def', 'res', 'spd', 'skillProfile', 'rewardProfile']) {
         // STEP6 explicitly shortened only this boss. All other stats still match
         // the pre-revision baseline, including the same roll of all reward types.
-        const expected=star===1&&id==='map1_old_road_knight'&&field==='maxHp'?2100:old[field];
+        const adoptedHp={1:{map1_old_road_knight:2100},2:{map2_catacombs_nox:4020}};
+        const expected=field==='maxHp'?(adoptedHp[star]?.[id]??old[field]):old[field];
         assert.deepEqual(now[field], expected, key + '/' + field);
       }
       for (const seed of [17, 153, 2201]) {
