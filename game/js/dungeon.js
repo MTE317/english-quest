@@ -46,7 +46,7 @@ export function seededRng(obj, key = 'rng') {
 }
 
 export function currentRank(data, game) {
-  return data.ranks.find((r) => r.id === game.rank) ?? data.ranks[0];
+  return data.ranks?.find((r) => r.id === game.rank) ?? data.ranks?.[0]; // 旧検証用
 }
 
 /** 公開対象の地域だけを公開。ランクではなく踏破によって新しい冒険先を発見する。 */
@@ -616,7 +616,7 @@ export function returnAfterDefeat(data, session, updateTown) {
   }
   session.wipe(town => {
     if (worldVersion === 2) {
-      for (const key of ['day', 'cleared', 'rank', 'rankPoints', 'guildRecords']) {
+      for (const key of ['day', 'cleared']) {
         if (Object.hasOwn(game, key)) town[key] = structuredClone(game[key]);
       }
     }
@@ -657,8 +657,8 @@ export function afterBattle(data, session, updateTown) {
     migrateRecipeProgress(recipeData, g);
     finishBattle(data, g, b);
     spendIncense(run);
-    run.guildPoints = [];
-    run.rankUps = [];
+    delete run.guildPoints;
+    delete run.rankUps;
     if (b.result === 'win') {
       recordMonsterDefeats(g, b.enemies);
       if (run.worldVersion === 2 && run.worldLayout === recipeData.recipeUnlocks?.layout && !run.training)

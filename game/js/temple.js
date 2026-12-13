@@ -53,7 +53,15 @@ export function migrateRankJobOfferings(data, game) {
     for (const id of visited) if (goldJobUnlockFee(data, id) != null) jobs.add(id);
     // Only pre-offering saves received rank jobs for free; never grant newly visible jobs.
     if (game.rankJobOfferingVersion !== JOB_OFFERING_VERSION) {
-      for (const job of legacyRankJobCandidates(data, game)) if (goldJobUnlockFee(data, job.id) != null) jobs.add(job.id);
+      // 公開版は旧ランクマスターを読まない。旧セーブの既得権だけを判定する。
+      const legacyIds = ['E','E+','D','D+','C','C+','B','B+','A','A+','S'];
+      const old = /^R(\d+)/.exec(game.rank ?? '');
+      const level = old ? Math.min(7, Number(old[1]) + (game.rank.endsWith('+') ? 1 : 0)) : Math.max(1, legacyIds.indexOf(game.rank) + 1);
+      const prior = data.ranks?.length ? legacyRankJobCandidates(data, game) : data.jobs.filter(job => {
+        const rule = data.jobUnlocks?.get(job.id);
+        return rule?.method === '初期' && Number(rule.temple_level) <= Math.min(7, Math.max(level, Number(game.facilities?.temple ?? 1)));
+      });
+      for (const job of prior) if (goldJobUnlockFee(data, job.id) != null) jobs.add(job.id);
     }
     game.unlockedJobs = [...jobs];
     game.rankJobOfferingVersion = JOB_OFFERING_VERSION;

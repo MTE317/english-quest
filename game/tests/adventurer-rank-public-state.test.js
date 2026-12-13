@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { realGameData } from './helpers.js';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
+import { workshopEnhanceCap } from '../js/facilities.js';
+import { availableAlchemyRecipes } from '../js/workshop.js';
+import { itemShopStock } from '../js/town.js';
+test('公開データは旧ランク表なしで初期化・保存整理・全陳列できる', () => {
+  const data = {...realGameData({world:true}), ranks: []};
+  const game = createNewGame(data, defaultPartySpecs(data));
+  for (const key of ['rank','rankPoints','guildRecords','pendingRankUp','pendingRankUpFrom']) assert.equal(Object.hasOwn(game,key),false,key);
+  assert.equal(workshopEnhanceCap(data,game),10);
+  assert.equal(availableAlchemyRecipes(data,game).length,data.alchemyRecipes.length);
+  assert.ok(itemShopStock(data,game).some(({item})=>item.id==='hi_potion'));
+  game.rank='S';game.rankPoints=200000;game.guildRecords={version:1};game.pendingRankUp='S';
+  const gold=game.gold, gear=structuredClone(game.storage.gear);
+  normalizeGame(data,game);
+  for (const key of ['rank','rankPoints','guildRecords','pendingRankUp','pendingRankUpFrom']) assert.equal(Object.hasOwn(game,key),false,key);
+  assert.equal(game.gold,gold);
+  assert.deepEqual(game.storage.gear,gear);
+});

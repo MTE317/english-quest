@@ -21,7 +21,7 @@ export function retireLegacyQuestChains(data, game) {
       // 受付会話は除外し、探索・討伐などの達成段階を比例精算する。
       const ratio = Math.max(0, (completed - 1) / (stages - 1));
       gold = Math.floor(Math.max(0, Number(data.economy?.get(rank)?.run_income) || 0) / goldScale(data) * incomeMultiplier(rank) * ratio) * goldScale(data);
-      points = Math.floor((rank + 4) * ratio);
+      points = data.ranks?.length ? Math.floor((rank + 4) * ratio) : 0;
       const rare = [...(data.materials?.values() ?? [])].filter(x => x.rank === rank && x.kind === 'rare' && !x.season)
         .sort((a, b) => a.id.localeCompare(b.id))[0];
       const quantity = Math.floor(3 * ratio);
@@ -30,7 +30,7 @@ export function retireLegacyQuestChains(data, game) {
         game.storage.materials[rare.id] = (game.storage.materials[rare.id] ?? 0) + quantity;
       }
       game.gold += gold;
-      game.rankPoints = (game.rankPoints ?? 0) + points;
+      if (data.ranks?.length) game.rankPoints = (game.rankPoints ?? 0) + points;
       totalGold += gold; totalPoints += points; totalMaterials += materialCount;
     }
     game.retiredQuestChains[id] = {
@@ -41,7 +41,7 @@ export function retireLegacyQuestChains(data, game) {
   delete game.chains;
   if (totalGold || totalPoints || totalMaterials) {
     game.notices ??= [];
-    game.notices.push(`旧連続クエストの進行分を精算：+${totalGold} G・ポイント +${totalPoints}${totalMaterials ? `・素材 ×${totalMaterials}` : ''}。受領済みの報酬は保持しています。`);
+    game.notices.push(`旧連続クエストの進行分を精算：+${totalGold} G${totalPoints ? `・旧ポイント +${totalPoints}` : ''}${totalMaterials ? `・素材 ×${totalMaterials}` : ''}。受領済みの報酬は保持しています。`);
   }
 }
 
@@ -57,8 +57,8 @@ export function retireGuildQuests(data, game) {
   for (const key of ['specialQuest', 'questBoardByArea', 'questBoardUsed', 'questBoardArea', 'explorationStories']) delete game[key];
   if (active) {
     game.notices ??= [];
-    game.notices.push(`ギルドの依頼は終了しました。受けていた依頼${active}件を取り消し${refund > 0 ? `、預かっていた保証金 ${refund} G を返しました` : 'ました'}。名声ポイントは、遠征での初踏破・図鑑の完成・ボスと賞金首の討伐で入ります。`);
+    game.notices.push(`ギルドの依頼は終了しました。受けていた依頼${active}件を取り消し${refund > 0 ? `、預かっていた保証金 ${refund} G を返しました` : 'ました'}。`);
   }
-  ensureGuildRecords(data, game);
+  if (data.ranks?.length) ensureGuildRecords(data, game); // 旧検証のみ
   game.questRetirementVersion = 1;
 }

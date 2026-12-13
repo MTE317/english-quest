@@ -88,8 +88,11 @@ export function stoneRequirement(data, enhancement, star) {
 }
 
 export function availableStoneStages(data, game) {
-  const cap = Number(data.ranks?.find((rank) => rank.id === game.rank)?.facilityCap ?? 1);
-  return (starStoneActive(data) ? STAR_STONES.slice(0,5) : STONE_STAGES).filter((stage) => stage.minFacility <= cap);
+  // 旧英作文の検証経路。公開版に冒険者ランク制限はない。
+  const stages = starStoneActive(data) ? STAR_STONES.slice(0,5) : STONE_STAGES;
+  if (!data.ranks?.length) return [...stages];
+  const cap = Number(data.ranks.find(rank => rank.id === game.rank)?.facilityCap ?? 1);
+  return stages.filter(stage => stage.minFacility <= cap);
 }
 
 // セットを最後まで英作文で完了した場合だけ、自己評価によらず石は問題数に応じて1～3個、粉は1個付与。

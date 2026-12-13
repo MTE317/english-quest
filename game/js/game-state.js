@@ -58,7 +58,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     items: { ...(start.items ?? {}) },
     introRouteVersion: 1,
     contentUpdates: { build36: true, dualWield: true },
-    rank: data.ranks?.[0]?.id ?? null, // 冒険者ランク（adventurer_ranks.csv の最初）
+    ...(data.ranks?.length ? { rank: data.ranks[0].id } : {}), // 旧検証のみ
     backpackTier: data.backpackTiers?.[0]?.tier ?? 1,
     templeUnlockVersion: 1,
     ...(data.introCrafting ? { introRecipeGeneration: 1 } : {}),
@@ -143,8 +143,10 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     game.templeUnlockVersion = 1;
   }
   migrateRankFacilities(data, game);
-  game.rank = game.rank ?? data.ranks?.[0]?.id ?? null;
-  game.rankPoints = game.rankPoints ?? 0;
+  if (data.ranks?.length) {
+    game.rank = game.rank ?? data.ranks[0].id;
+    game.rankPoints = game.rankPoints ?? 0;
+  }
   game.backpackTier = game.backpackTier ?? data.backpackTiers?.[0]?.tier ?? 1;
   game.facilities = game.facilities ?? {};
   for (const f of data.facilities ?? []) game.facilities[f.id] = game.facilities[f.id] ?? 1;
@@ -167,6 +169,11 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   for (const member of game.party ?? []) archiveManaAfterglow(data, member);
   const masterChanged = migrateJobMaster(data, game, run);
   migrateRankJobOfferings(data, game);
+  // 公開版では旧ランクをジョブの既得権確認に使った後、保存状態から除去する。
+  if (!data.ranks?.length) {
+    for (const key of ['rank', 'rankPoints', 'guildRecords', 'pendingRankUp', 'pendingRankUpFrom']) delete game[key];
+    if (run) for (const key of ['guildPoints', 'rankUps']) delete run[key];
+  }
   for (const member of game.party ?? []) migrateInitialSkills(data, member);
   preservePreDualWieldMasters(data, game);
   preserveMasteredJobs(data, game);

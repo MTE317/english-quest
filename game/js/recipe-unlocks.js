@@ -15,7 +15,6 @@ export function installRecipeUnlocks(data, config) {
     }
   }
 
-  const introRank = new Map(data.introCrafting ? Object.entries(config.introRanks ?? {}) : []);
   const introVisit = new Map(data.introCrafting ? Object.entries(config.introVisits ?? {}) : []);
   const primaryMaterials = new Map(Object.entries(config.primaryMaterials ?? {}));
   const bossRecipes = new Map(Object.entries(config.bossRecipes ?? {}));
@@ -37,12 +36,6 @@ export function installRecipeUnlocks(data, config) {
       || (boss && (monster || !bosses.has(boss))) || (!monster && !boss && !stars.has(def.star)))
       throw new Error(`製作レシピの解放条件が不正：${def.id}`);
     const rule = monster || boss ? { monster: monster ?? boss } : { star: def.star };
-    const rank = introRank.get(def.id);
-    if (rank) {
-      rule.rankIndex = data.ranks.findIndex(r=>r.id===rank);
-      if (rule.rankIndex<1 || rule.star!==1) throw Error('序盤レシピのランク条件が不正：'+def.id);
-      introRank.delete(def.id);
-    }
     const visit = introVisit.get(def.id);
     if (visit) {
       const node = publicNodes.get(visit);
@@ -60,9 +53,9 @@ export function installRecipeUnlocks(data, config) {
     primaryMaterials.delete(def.id);
     bossRecipes.delete(def.id);
   }
-  if (primaryMaterials.size || bossRecipes.size || introRank.size || introVisit.size) throw new Error('解放設定に未公開の製作レシピがあります。');
+  if (primaryMaterials.size || bossRecipes.size || introVisit.size) throw new Error('解放設定に未公開の製作レシピがあります。');
   const sourceMonsters = new Set([...requirements.values()].flatMap(rule => [rule.monster,rule.legacyMonster]).filter(Boolean));
-  data.recipeUnlocks = { requirements, sites, sourceMonsters, ranks:data.ranks.map(r=>r.id), layout: data.worldRoutes.layout };
+  data.recipeUnlocks = { requirements, sites, sourceMonsters, layout: data.worldRoutes.layout };
   return data;
 }
 
