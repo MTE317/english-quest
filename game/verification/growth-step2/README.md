@@ -2,7 +2,7 @@
 
 基準 main `a9f7f2cdb328414777cb2a4dbde3ac385bfe42ac`（#632）。検証ランナーと設定・資料のみ。本番の敵能力・技・Lv・属性、EXP/AP/G、装備抽選、全滅・解放・公開設定は変更しない。製作品や旧装備適性を想定せず、現行の完成品ドロップから出発。
 
-[個別比較の結論](isolated-results.md) · [実測台帳](isolated-measurements.md) · [装備性能](gear-matrix-results.md) · [任意ボス](branches.md)
+[統合結果・採用判断](combined-results.md) · [個別比較の結論](isolated-results.md) · [実測台帳](isolated-measurements.md) · [装備性能](gear-matrix-results.md) · [任意ボス](branches.md)
 
 ## 比較順序
 
