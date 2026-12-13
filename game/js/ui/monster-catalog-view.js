@@ -74,14 +74,14 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
     monster.isBoss&&(data.balance.battle_formulas?.boss_status_immune??[]).includes(s.id)?'×':monster.statusAffinity?.[s.id]??'〇'}));
   const reward=publicMonsterReward(data,monster);
   function draw(site) {
-    const profiles=count>=1&&site?catalogEnemyProfiles(data,monster,site):[];
+    const profiles=(count>=1||known.hp)&&site?catalogEnemyProfiles(data,monster,site):[];
     const enemy=profiles[0]?.enemy;
     const sample=enemy?{lv:enemy.lv,hp:enemy.maxHp,mp:enemy.maxMp,str:enemy.str,mag:enemy.mag,def:enemy.def,res:enemy.res,spd:enemy.spd}:fallback;
     const baseSkill=profiles[0]?.skills??monster.skillProfile?.skills??[];
     const normal=baseSkill.filter(s=>s.basic);
-    const fallbackAction={name:'通常攻撃',kind:'attack',basic:true,magic:false,element:monster.attackElement,targets:1,status:monster.status};
+    const fallbackAction={name:'通常攻撃',kind:'attack',basic:true,magic:false,legacyMagicRate:monster.magicRate,element:monster.attackElement,targets:1,status:monster.status};
     // No authored profile: show only the known base attribute, not invented skill names.
-    const actions=profiles.length?profiles:[{skills:baseSkill.length?baseSkill:[fallbackAction],floors:[]}];
+    const actions=profiles.some(p=>p.skills.length)?profiles.map(p=>({...p,skills:p.skills.length?p.skills:[fallbackAction]})):[{skills:baseSkill.length?baseSkill:[fallbackAction],floors:[]}];
     const stat=(key,label)=>[label,known.stats?(Number.isFinite(sample?.[key])?Math.round(sample[key]):'—'):waiting(count,threshold.stats)];
     const basic=pairs([['HP',known.hp?(sample?.hp??'—'):waiting(count,threshold.hp)],
       ...[['mp','MP'],['str','攻撃'],['mag','魔力'],['def','防御'],['res','魔防'],['spd','素早さ']].map(([key,label])=>stat(key,label))]);
@@ -97,14 +97,14 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
     render(body,
       section('基本情報',pairs([['★・Lv',count>=1?(site?'★'+site.star+' ／ ': '')+'Lv '+(sample?.lv??'—'):waiting(count,1)],
         ['種族',known.types?monster.types.map(id=>data.monsterTypes.get(id)?.name??id).join('・'):waiting(count,threshold.types)]]),
-        site&&!site.observed?note('発見済み地点の参考情報（この地点の遭遇記録なし）'):null,
+        site&&count>=1?note(site.name+(site.observed?'':'（参考情報・この地点の遭遇記録なし）')):null,
         !site?note('地点記録なし・基礎値の参考表示'):null),
       section('基礎能力',basic,note('通常個体の基礎値。強敵補正・戦闘中の変化を除く。')),
-      section('攻撃・使用する技',count<1?note(waiting(count,1)):actions.map(p=>el('div',{},
-        actions.length>1?note(p.floors.join('・')+'階'):null,
+      section('攻撃・使用する技',count<1?note(waiting(count,1)):actions.map((p,i)=>el('div',{},
+        actions.length>1?note('行動パターン '+(i+1)):null,
         actionRows(data,p.skills.filter(s=>count>=2||s.basic)))),
         count===1?note('その他の技：'+waiting(count,2)):null,
-        count>=1&&!normal.length&&!profiles.length?note('旧行動データの通常攻撃属性を表示。'):null),
+        count>=1&&!normal.length?note('旧行動データの通常攻撃属性を表示。'):null),
       section('属性耐性',known.elements?affinityView(elements):
         [seenElements.length?note('判明済み：'+seenElements.join('・')):null,locked('elements')]),
       section('状態異常耐性',known.statuses?affinityView(statuses):locked('statuses')),
