@@ -1707,19 +1707,14 @@
     },
     "starting_equipment_v2": {
       "weapons": {
-        "warrior": "sword_t1",
-        "knight": "spear_t1",
-        "monk": "fist_t1",
-        "thief": "dagger_t1",
-        "hunter": "bow_t1",
-        "black_mage": "tome_t1",
-        "white_mage": "staff_t1",
-        "bard": "instrument_t1"
-      },
-      "body_stats": {
-        "heavy": { "DEF": 7, "RES": 4, "HP": 6 },
-        "medium": { "DEF": 5, "RES": 5, "DEX": 1 },
-        "light": { "DEF": 3, "RES": 6, "MAG": 1, "MP": 1 }
+        "warrior": "sword_t2",
+        "knight": "spear_t2",
+        "monk": "fist_t2",
+        "thief": "dagger_t2",
+        "hunter": "bow_t2",
+        "black_mage": "tome_t2",
+        "white_mage": "staff_t2",
+        "bard": "instrument_t2"
       }
     },
     "party_names": [

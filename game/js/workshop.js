@@ -174,7 +174,6 @@ function enhanceBasicMaterials(data, game, def, target) {
 export function enhanceQuote(data, game, gear) {
   const def = definitionForInstance(data, gear);
   if (!def) return null;
-  if (def.star === 0) return { def, unlocked: false, reason: '★0の初期装備は強化できません。' };
   if (!equipmentPerformance(data, game, gear, undefined, { def, includeAptitude: false }).canEnhance) {
     return { def, unlocked: false, reason: '強化で上がる性能がありません。' };
   }
@@ -255,7 +254,7 @@ function disposeGear(data, game, gears) {
   const retained = [];
   for (const gear of storage) {
     if (!uids.has(gear.uid)) { retained.push(gear); continue; }
-    if (!selected.delete(gear) || equipped.has(gear.uid) || gear.locked || !data.equipment.has(gear.id) || (starStoneActive(data) && data.equipment.get(gear.id).star === 0)) {
+    if (!selected.delete(gear) || equipped.has(gear.uid) || gear.locked || !data.equipment.has(gear.id)) {
       throw new Error('分解できる装備を所持品に入れてください。');
     }
     found++;
@@ -292,7 +291,7 @@ export function bulkDismantleTargets(data, game, { stars = [], rarities = [], in
   return (game.storage?.gear ?? []).filter((gear) => {
     const def = data.equipment.get(gear.id);
     if (gear.locked || equipped.has(gear.uid)) return false;
-    if (!def || (starStoneActive(data) && def.star === 0) || !starSet.has(Number(def.star ?? 1))) return false;
+    if (!def || !starSet.has(Number(def.star ?? 1))) return false;
     if (!raritySet.has(gearRarity(gear))) return false;
     return includeEnhanced || !(gear.enh > 0);
   });
@@ -374,7 +373,7 @@ function clampEquippedVitals(data, game, gear) {
 
 export function reroll(data, game, gear, stat, rng) {
   const def = definitionForInstance(data,gear);
-  if (!def || def.star === 0 || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
+  if (!def || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
   const mul=facilityValueMul(data,game,gear.affixGeneration??0);
   let position;
   const ranked = rarityFirstGear(gear);
@@ -483,7 +482,6 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
   const def = enchantDefinition(data, gear);
   const material = materialId ? data.materials.get(materialId) : null;
   if (!def) throw new Error('装備がありません。');
-  if (def.star === 0) throw new Error('★0の初期装備は全再付与できません。');
   if (!gear.dropRefresh && def.affixV2Unavailable) throw new Error('旧装備の固有候補を保持するため全再付与できません。');
   if (materialId && (!material || !enchantFamilies(data, def, material).length)) throw new Error('この素材では候補を絞れません。');
   const quality = gear.craftRating && data.map1Crafting?.affixQuality;
