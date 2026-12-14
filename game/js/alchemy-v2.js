@@ -1,7 +1,8 @@
-// 調合刷新 v2（STEP5）。価格は表示G。攻撃威力のみ難易度調整後に再査定。
+// 調合 v2。公開★1〜7の攻撃基礎威力は単体・全体を別々に設定。
 export const ALCHEMY_GOLD = Object.freeze([600,1200,2400,3600,6000,7500,10500,15000,21000,30000]);
 export const ALCHEMY_SUPPORT_GOLD = Object.freeze(ALCHEMY_GOLD.map(gold=>gold/2));
-export const ALCHEMY_POWER = Object.freeze([100,200,350,550,850,1200,1600,2100,2700,3500]);
+export const ALCHEMY_POWER = Object.freeze([125,200,300,325,475,875,1200,2100,2700,3500]);
+export const ALCHEMY_AREA_POWER = Object.freeze([50,75,100,150,210,300,400,1050,1350,1750]);
 const stats = [
  ['str','力の薬','STR','beast_dragon'],['dex','技巧の薬','DEX','machine'],['mag','叡智の薬','MAG','spirit'],
  ['mnd','慈愛の薬','MND','life'],['def','守りの薬','DEF','machine'],['res','魔除けの薬','RES','soul'],
@@ -53,8 +54,8 @@ export function alchemyCatalog(maxStar=10) {
   }
   for(const [el,label,guard,crystal,essence] of elements){
    add(star,'eres_'+el,guard+'の香','resist_elem_all','allies',resist,label+'耐性+'+resist+'pt（3戦）',{essence,battles:3,slot:'element',valueText:el+':'+resist});
-   for(const [kind,suffix,target,power] of [['single','の結晶','enemy',ALCHEMY_POWER[star-1]],['aoe','の爆晶','enemies',ALCHEMY_POWER[star-1]/2]])
-    add(star,'attack_'+kind+'_'+el,crystal+suffix,'alchemy_attack',target,power,'敵'+(kind==='single'?'単体':'全体')+'に'+label+'属性ダメージ',{essence,qty:3,key:el});
+   for(const [kind,suffix,target,power] of [['single','の結晶','enemy',ALCHEMY_POWER[star-1]],['aoe','の爆晶','enemies',ALCHEMY_AREA_POWER[star-1]]])
+    add(star,'attack_'+kind+'_'+el,crystal+suffix,'alchemy_attack',target,power,'敵'+(kind==='single'?'単体':'全体')+'に'+label+'属性ダメージ（'+(kind==='single'?'基礎威力':'1体あたり基礎威力')+power+'）',{essence,qty:3,key:el});
   }
   for(const [key,name,group,,essence,label] of statuses)
    add(star,'sres_'+key,name,'resist_status_all','allies',resist,label+'への耐性+'+resist+'pt（3戦）',{essence,battles:3,slot:'status',valueText:group+':'+resist});

@@ -1,0 +1,35 @@
+name: STEP7 paid supplies on six focus routes
+on:
+  push:
+    branches: [review/difficulty-step7]
+    paths: ['.github/workflows/difficulty-step7-focus.yml']
+permissions:
+  contents: read
+jobs:
+  paid-routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [A, B, D]
+        site: [map3_ocean_palace, map5_sealed_corridor, map5_abandoned_foundry, map5_central_elevator, map5_ancient_city_heart, map5_sector_zero]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Start fresh and unlock the target by legal play
+        env:
+          ARM: ${{ matrix.arm }}
+          SITE: ${{ matrix.site }}
+        run: |
+          mkdir observations
+          profile=standard
+          if [[ "$SITE" == map5_sector_zero ]]; then profile=beginner; fi
+          node game/verification/difficulty-step7/campaign-run.mjs "$profile" 21 3 300 80 0 balanced "$ARM" - "$SITE" > "observations/focus-$ARM-$SITE.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq7-focus-${{ matrix.arm }}-${{ matrix.site }}
+          path: observations/
+          if-no-files-found: error

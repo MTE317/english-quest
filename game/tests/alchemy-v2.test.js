@@ -19,7 +19,7 @@ test('新調合マスター：全651件、公開候補456件、重複なし、�
   }
  }
  const {items,recipes}=alchemyCatalog();
- assert.equal(items.find(i=>i.id==='attack_aoe_fire_7').value,800);
+ assert.equal(items.find(i=>i.id==='attack_aoe_fire_7').value,400);
  assert.equal(items.find(i=>i.id==='reward_mana_1').value,50);
  assert.equal(recipes.find(r=>r.result==='search_precise_6').materials,'mana_star_6:5|essence_v2_any_3:1');
  assert.equal(recipes.find(r=>r.result==='buff_mnd_7').gold,10500);

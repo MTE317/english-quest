@@ -1,0 +1,65 @@
+name: STEP7 candidate alchemy natural and focal comparison
+on:
+  push:
+    branches: [review/difficulty-step7]
+    paths: ['.github/workflows/difficulty-step7-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          work=[]
+          def add(arm,profile,start,count,rate=80,comp='balanced',site=''):
+            work.append(dict(arm=arm,profile=profile,start=start,count=count,rate=rate,comp=comp,site=site))
+          for profile in ('beginner','standard','expert'):
+            for start in (1,4,7,10):
+              add('C',profile,start,3)
+          for arm in ('A','C'):
+            for rate in (60,100):
+              for start in (1,4):
+                add(arm,'standard',start,3,rate)
+            for c in ('physical','magic','defense','control'):
+              add(arm,'standard',1,4,80,c)
+          for site in ('map3_ocean_palace','map5_sealed_corridor','map5_abandoned_foundry','map5_central_elevator','map5_ancient_city_heart','map5_sector_zero'):
+            add('C','beginner' if site=='map5_sector_zero' else 'standard',21,3,site=site)
+          assert len(work)==34
+          print('matrix='+json.dumps(dict(include=work),separators=(',',':')))
+          PY
+  native:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run exact paired gameplay conditions
+        env:
+          ARM: ${{ matrix.arm }}
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+          COUNT: ${{ matrix.count }}
+          RATE: ${{ matrix.rate }}
+          COMPOSITION: ${{ matrix.comp }}
+          SITE: ${{ matrix.site }}
+        run: |
+          mkdir observations
+          candidate=-
+          if [[ "$ARM" == C ]]; then candidate=game/verification/difficulty-step7/attack-candidate.json; fi
+          node game/verification/difficulty-step7/campaign-run.mjs "$PROFILE" "$START" "$COUNT" 300 "$RATE" 0 "$COMPOSITION" "$ARM" "$candidate" ${SITE:+"$SITE"} > "observations/measure-$ARM-$PROFILE-$RATE-$COMPOSITION-$START-${SITE:-main}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq7-candidate-${{ strategy.job-index }}
+          path: observations/
+          if-no-files-found: error

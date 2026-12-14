@@ -1,0 +1,80 @@
+name: STEP7 repair unaffordable workshop cases on current shop prices
+on:
+  push:
+    branches: [review/difficulty-step7]
+    paths: ['.github/workflows/difficulty-step7-current-shop-repair.yml']
+permissions:
+  contents: read
+env:
+  PUBLIC_REF: 118fc3c5087e5196c170b8e376949c4cb601638f
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          work=[
+            dict(arm='A',profile='standard',start=21,count=3,rate=80,comp='balanced',site=site,shard=shard)
+            for shard,site in ((15,'map5_central_elevator'),(16,'map5_ancient_city_heart'))
+          ]
+          print('matrix='+json.dumps(dict(include=work),separators=(',',':')))
+          PY
+  native:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PUBLIC_REF }}
+          path: live
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Add verification tools only to the exact public checkout
+        run: |
+          set -eu
+          test "$(git -C live rev-parse HEAD)" = "$PUBLIC_REF"
+          test "$(git -C live hash-object data/items.csv)" = 3759ee8e1be9e35c7fc7cbf7226e4c50b9a296c9
+          path=game/verification/difficulty-step7
+          test ! -e "live/$path"
+          cp -r "review/$path" "live/$path"
+          test -z "$(git -C live status --porcelain --untracked-files=no)"
+          mkdir observations
+          {
+            echo "engine_data_commit=$PUBLIC_REF"
+            echo "verification_tools_commit=$(git -C review rev-parse HEAD)"
+            echo "item_price_blob=$(git -C live hash-object data/items.csv)"
+            sha256sum "live/$path/attack-candidate.json"
+          } > observations/provenance.txt
+      - name: Run matched native battles and purchases
+        working-directory: live
+        env:
+          ARM: ${{ matrix.arm }}
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+          COUNT: ${{ matrix.count }}
+          SITE: ${{ matrix.site }}
+          RATE: ${{ matrix.rate }}
+          COMP: ${{ matrix.comp }}
+        run: |
+          set -eu
+          node --test game/verification/difficulty-step7/{campaign-policy,workshop-budget}.test.mjs
+          candidate=-
+          if [[ "$ARM" == C ]]; then candidate=game/verification/difficulty-step7/attack-candidate.json; fi
+          node game/verification/difficulty-step7/campaign-run.mjs "$PROFILE" "$START" "$COUNT" 300 "$RATE" 0 "$COMP" "$ARM" "$candidate" "$SITE" > "../observations/current-$ARM-$PROFILE-$START-$RATE-$COMP-${SITE:-main}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq7-current-shop-${{ matrix.shard }}
+          path: observations/
+          if-no-files-found: error
