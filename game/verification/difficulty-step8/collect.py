@@ -46,6 +46,16 @@ for f in sorted(args.raw.glob('*.json')):
             assert ident not in seen,(f,ident)
             seen.add(ident)
             events=economy['events']
+            # Native wallet and resource transactions must explain observed state.
+            costs=sum(e.get('gold',0) for e in events)
+            assert economy['initial']['gold']+costs==economy['final']['gold']==trial['final']['gold'], (f,ident,'wallet reconciliation')
+            for key in ('materials','items'):
+                counts=sum_maps([economy['initial'][key],*(e.get(key,{}) for e in events)])
+                assert counts==sum_maps([economy['final'][key]]), (f,ident,key,'inventory reconciliation')
+            gross=sum(e['loot']['battleGold']+e['loot']['bountyGold'] for e in events if e['kind']=='battleRewards')
+            settlement=[e['loot'] for e in events if 'bankedGold' in e.get('loot',{})]
+            realized=sum(e['bankedGold']+e['lostGold'] for e in settlement)
+            assert gross==realized+economy['final']['pending']['gold'], (f,ident,'expedition reward reconciliation')
             recovery.extend(dict(commit=raw['commit'],policy=ident[0],accuracy=ident[1],seed=ident[2],
                                  **event) for event in episodes(trial))
             for star in (*range(1,8),'all'):
