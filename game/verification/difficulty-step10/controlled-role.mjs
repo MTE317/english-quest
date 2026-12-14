@@ -11,6 +11,12 @@ assert.equal(src.split(old).length,2,'review job harness seam');
 src=src.replace(old,"assert.equal(data.worldRoutes.encounterRevision,'world-enemy-v3');");
 assert.equal(src.split('report={profile,').length,2);
 src=src.replace('report={profile,','report={runtime:process.env.EQ10_RUNTIME,scope:"controlled fixtures, not earned progression",profile,');
+const seed=process.env.EQ10_SEED_BASE;
+if(seed!==undefined){
+ assert(/^[1-9]\d{0,8}$/.test(seed),'invalid independent seed base');
+ assert.equal(src.split('seedBase=198416').length,2,'seed seam changed');
+ src=src.replace('seedBase=198416','seedBase='+seed);
+}
 const runtime=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 try {
  await writeFile(temp,src,{flag:'wx'});
