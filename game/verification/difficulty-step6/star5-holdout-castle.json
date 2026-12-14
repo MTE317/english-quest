@@ -1,0 +1,24 @@
+{
+  "mordred-hp-3500": {
+    "5": {
+      "map1_castle_mordred": {
+        "hp": 3500
+      }
+    }
+  },
+  "mordred-hp-3500-str-770": {
+    "5": {
+      "map1_castle_mordred": {
+        "hp": 3500,
+        "str": 770
+      }
+    }
+  },
+  "lord-str-875": {
+    "5": {
+      "map1_castle_lord": {
+        "str": 875
+      }
+    }
+  }
+}

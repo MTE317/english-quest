@@ -1,0 +1,65 @@
+name: Difficulty STEP6 ★5 priority screening
+on:
+  push:
+    branches: ['review/difficulty-step6-star5']
+    paths: ['.github/workflows/difficulty-step6-star5.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {site: map5_sealed_corridor, cohort: sealed, roles: 'midboss', stage: S2, profile: standard}
+          - {site: map5_sealed_corridor, cohort: sealed, roles: 'midboss', stage: S3, profile: expert}
+          - {site: map5_sealed_corridor, cohort: sealed, roles: 'midboss', stage: S0, profile: standard}
+          - {site: map1_castle, cohort: castle, roles: 'midboss,boss', stage: S2, profile: standard}
+          - {site: map1_castle, cohort: castle, roles: 'midboss,boss', stage: S3, profile: expert}
+          - {site: map1_castle, cohort: castle, roles: 'midboss,boss', stage: S0, profile: standard}
+          - {site: map5_abandoned_foundry, cohort: foundry, roles: 'boss', stage: S2, profile: standard}
+          - {site: map5_abandoned_foundry, cohort: foundry, roles: 'boss', stage: S3, profile: expert}
+          - {site: map4_starfall_spring, cohort: spring, roles: 'boss', stage: S2, profile: standard}
+          - {site: map4_starfall_spring, cohort: spring, roles: 'boss', stage: S3, profile: expert}
+          - {site: map4_thundercrest, cohort: thunder, roles: 'boss', stage: S2, profile: standard}
+          - {site: map4_thundercrest, cohort: thunder, roles: 'boss', stage: S3, profile: expert}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/49121039597" --jq .head_sha)" == "3a096d5d49a91f01f78c280f3471ec9c1fb0d724" ]]
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ${{ github.repository }}
+          run-id: 49121039597
+          github-token: ${{ github.token }}
+          name: step5-reference-corpus
+          path: corpus
+      - name: Separate matched solo and legal expedition
+        env:
+          SITE: ${{ matrix.site }}
+          COHORT: ${{ matrix.cohort }}
+          ROLES: ${{ matrix.roles }}
+          STAGE: ${{ matrix.stage }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          prefix="star5-$SITE-$STAGE"
+          route=(--route-seeds 4)
+          node game/verification/difficulty-step6/compare.mjs corpus/replay.jsonl.gz "game/verification/difficulty-step6/star5-$COHORT.json" --stars 5 --sites "$SITE" --stages "$STAGE" --profiles "$PROFILE" --roles "$ROLES" --seed-count 10 --max-parties 3 --salt 64201 "${route[@]}" --out "$prefix.jsonl"
+          node game/verification/difficulty-step6/compare-summary.mjs "$prefix.jsonl" > "$prefix.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step6-star5-${{ matrix.site }}-${{ matrix.stage }}
+          path: |
+            star5-*.json
+            star5-*.jsonl
+          if-no-files-found: error

@@ -1,0 +1,16 @@
+{
+  "bastion-str-970": {
+    "5": {
+      "map5_foundry_bastion": {
+        "str": 970
+      }
+    }
+  },
+  "bastion-hp-7400": {
+    "5": {
+      "map5_foundry_bastion": {
+        "hp": 7400
+      }
+    }
+  }
+}
