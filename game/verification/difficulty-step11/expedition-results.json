@@ -1,0 +1,52 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "mobile": true,
+    "checks": [
+      {
+        "name": "new-game",
+        "ok": true
+      },
+      {
+        "name": "guild-once-reload",
+        "ok": true
+      },
+      {
+        "name": "shop-alchemy-selection",
+        "ok": true
+      },
+      {
+        "name": "shop-purchase-modal",
+        "ok": true
+      },
+      {
+        "name": "workshop-no-gear-crafting",
+        "ok": true
+      },
+      {
+        "name": "temple-and-party",
+        "ok": true
+      },
+      {
+        "name": "records-and-journal",
+        "ok": true
+      },
+      {
+        "name": "quiz-and-save-reload",
+        "ok": true
+      },
+      {
+        "name": "battle-reward-and-feather-return",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "failedResponses": [],
+    "expedition": {
+      "answered": 19,
+      "gearBanked": 4,
+      "gold": 550
+    }
+  }
+]

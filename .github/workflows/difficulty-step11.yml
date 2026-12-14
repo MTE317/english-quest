@@ -1,0 +1,41 @@
+name: Difficulty STEP11 browser
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'game/verification/difficulty-step11/**'
+      - '.github/workflows/difficulty-step11.yml'
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      matrix:
+        width: [1280, 390, 320]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test dependencies
+        run: npm install --prefix "$RUNNER_TEMP/eq11" --no-audit --no-fund playwright-core@1.65.2 @sparticuz/chromium@158.0.0
+      - name: Run browser in a fresh context
+        env:
+          TEST_WIDTH: ${{ matrix.width }}
+        run: |
+          python3 -m http.server 8778 --bind 127.0.0.1 > "$RUNNER_TEMP/eq11-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8778/game/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/eq11/node_modules" node game/verification/difficulty-step11/browser-smoke.cjs | tee "$RUNNER_TEMP/eq11-browser.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eq11-browser-${{ matrix.width }}
+          path: |
+            ${{ runner.temp }}/eq11-browser.json
+            ${{ runner.temp }}/eq11-http.log
