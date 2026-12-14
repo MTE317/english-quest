@@ -1,0 +1,2 @@
+commit,policy,accuracy,seed,target,starAtWipe,targetStar,firstWipe,clearBattle,repeatedWipes,lostGold,status,fightsToEnd,questionsToEnd,lowerThanWipe,lowerThanTarget
+d688564602596b29b72a3090915454101c3ca628,beginner,0.8,77,map2_sluice_ruins,2,2,19,27,1,2440,cleared,8,160,3,3
