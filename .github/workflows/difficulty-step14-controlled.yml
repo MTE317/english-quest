@@ -2,6 +2,7 @@ name: Difficulty STEP14 controlled equipment
 on:
   workflow_dispatch:
   pull_request:
+    types: [opened, reopened]
     paths:
       - 'game/verification/difficulty-step14/controlled-gear.mjs'
       - 'game/verification/difficulty-step14/controlled-snapshots.jsonl.gz'
