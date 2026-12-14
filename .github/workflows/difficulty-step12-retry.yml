@@ -1,0 +1,77 @@
+name: Difficulty STEP12 stone economy missing shards
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/difficulty-step12-retry.yml'
+permissions:
+  contents: read
+env:
+  RUNTIME_REF: d72ae12bc53898cf1679ff156062facdf89f3cbd
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arm: G
+            start: 1
+            profile: beginner
+          - arm: G
+            start: 1
+            profile: standard
+          - arm: G
+            start: 1
+            profile: expert
+          - arm: D
+            start: 1
+            profile: beginner
+          - arm: D
+            start: 1
+            profile: standard
+          - arm: D
+            start: 1
+            profile: expert
+          - arm: E
+            start: 401
+            profile: beginner
+          - arm: E
+            start: 401
+            profile: standard
+          - arm: E
+            start: 401
+            profile: expert
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RUNTIME_REF }}
+          path: live
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Paired native campaigns, public drop and gold rules
+        working-directory: live
+        env:
+          ARM: ${{ matrix.arm }}
+          START: ${{ matrix.start }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RUNTIME_REF"
+          cp -r ../review/game/verification/difficulty-step12 game/verification/
+          git diff --exit-code -- game/js data
+          q=game/verification/difficulty-step12
+          node --test "$q/stone-model.test.mjs"
+          mkdir -p ../evidence
+          node "$q/run.mjs" "$ARM" "$PROFILE" "$START" 3 300 80 |
+            gzip -c > "../evidence/$PROFILE.json.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq12-${{ matrix.arm }}-${{ matrix.start }}-${{ matrix.profile }}
+          path: evidence/
+          if-no-files-found: error
