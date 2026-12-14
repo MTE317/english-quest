@@ -131,13 +131,13 @@ export function step7Policy(data,game,arm,candidate={}){
   return {id,actor:b.pending.actor,count:g.items[id]??0,mp:g.party[b.pending.actor].mp,hp:b.enemies.map(e=>e.hp)};
  }
  function observe(c,g,b,which,used,meta){
-  if(!c||c.count<=(g.items[c.id]??0))return;
+  if(!c||b.step7ResolvedItem!==c.id)return;
   const it=data.items.get(c.id), key=it.alchemyV2.key;
   used[key]=true;used.total++;
   const effect=it.effect==='alchemy_buff'?b.allies:it.effect==='alchemy_debuff'?b.enemies:[];
   const values=effect.map(x=>x.alchemyEffects?.[key]?.value??0);
   if(values.some(value=>value!==0))ledger.applications.push({...meta,id:c.id,values});
-  ledger.actions.push({...meta,id:c.id,correct:which,
+  ledger.actions.push({...meta,id:c.id,correct:which,preserved:c.count===(g.items[c.id]??0),
     hpRemoved:sum(c.hp.map((hp,i)=>Math.max(0,hp-b.enemies[i].hp))),
     mpDelta:g.party[c.actor].mp-c.mp,values});
  }

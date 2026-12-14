@@ -23,13 +23,18 @@ const tmp=new URL('.step6-native-'+randomUUID()+'.mjs',source);
 let body=await readFile(source,'utf8');
 const battleHook="edit(\"    resolvePending(data,s.game,b,correct);\",";
 assert.equal(body.split(battleHook).length,2);
-body=body.replace('    const observation=ledger.actionBefore(s.game,b);','    const step7Action=qa7.capture(s.game,b);\n    const observation=ledger.actionBefore(s.game,b);').replace('    const resolved=resolvePending(data,s.game,b,correct);','    const resolved=resolvePending(data,s.game,b,correct);\n    qa7.observe(step7Action,s.game,b,correct,qa7Used,{site:node.id,star,battle:a.battles+1,trip:a.trips});');
+body=body.replace('    const observation=ledger.actionBefore(s.game,b);','    const step7Action=qa7.capture(s.game,b);\n    const observation=ledger.actionBefore(s.game,b);').replace('    const resolved=resolvePending(data,s.game,b,correct);','    const resolved=resolvePending(data,s.game,b,correct);\n    qa7.observe(step7Action,s.game,b,correct,qa7Used,{site:node.id,star,battle:a.battles+1,trip:a.trips});\n    delete b.step7ResolvedItem;');
 const oldPrep="  if (econSite && currentGoal===econSite) prepareBranchAlchemy(data,g,byId.get(econSite).rank,a.branchPrep??={},track);";
 const oldUse="    if(node.id===econSite) action=branchAction(data,s.game,b,options,action,{guard:true,alchemy:true},branchMetrics);";
 for(const seam of [oldPrep,oldUse]){assert.equal(body.split(seam).length,2);body=body.replace(seam,'');}
 const focal="optionalTargets.includes(econSite)";
 assert.equal(body.split(focal).length,2);
 body=body.replace(focal,'Object.hasOwn(focus,econSite)');
+const itemMarker="const nativeReturn=";
+assert.equal(body.split(itemMarker).length,2);
+const activeItem="  const preserve = partyPassive(data, game, b, 'save');";
+const markerCode="assert.equal(battleBody.split("+JSON.stringify(activeItem)+").length,2);\nbattleBody=battleBody.replace("+JSON.stringify(activeItem)+","+JSON.stringify("  b.step7ResolvedItem=it.id;\n"+activeItem)+");\n";
+body=body.replace(itemMarker,markerCode+itemMarker);
 const anchor='try {\n  await writeFile(battleTemporary,battleBody';
 assert.equal(body.split(anchor).length,2,'STEP4 runner seam changed');
 const hooks=[

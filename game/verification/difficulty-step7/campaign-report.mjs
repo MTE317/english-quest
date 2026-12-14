@@ -35,7 +35,7 @@ for(const shard of readdirSync(dir).filter(f=>f.endsWith('.json')).sort()){
    const all=site==='all', fs=n.fights.filter(f=>all||f.site===site);
    const trips=new Set(fs.map(f=>f.trip));
    const clears=new Set(n.clears.filter(f=>all||f.site===site).map(f=>f.trip));
-   const bas=r.route.filter(x=>trips.has(x.trip)&&x.result==='wipe').length;
+   const bas=r.route.filter(x=>trips.has(x.trip)&&x.result==='wipe'&&(all||n.fights.findLast(f=>f.trip===x.trip)?.site===site)).length;
    const bs=fs.filter(x=>x.role==='boss'||x.role==='midboss');
    const gs=n.gearUpdates.filter(g=>g.type==='equip'&&!g.starter&&(all||fs.some(f=>f.star===g.star&&f.trip===g.trip)));
    const actions=info.actions.filter(x=>all||x.site===site);
