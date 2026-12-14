@@ -3,11 +3,13 @@ import argparse
 from collections import defaultdict
 import csv
 import json
-import statistics
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('ledger')
 p.add_argument('out')
+p.add_argument('--materials-out',help='Optional material-by-star cohort CSV')
+p.add_argument('--recovery',help='Optional paired collector recovery-episodes CSV')
+p.add_argument('--recovery-out',help='Optional recovery-goal cohort CSV')
 p.add_argument('--partial',action='store_true',help='Use only for smoke/debug, no completeness claim')
 o=p.parse_args()
 with open(o.ledger,newline='') as f:
@@ -73,3 +75,46 @@ for (policy,rate,cohort,star),rows in sorted(sections.items()):
 with open(o.out,'w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=res[0]);w.writeheader();w.writerows(res)
 print(f'{len(data)} ledger rows, {len(res)} cohort rows; '+('PARTIAL' if o.partial else 'complete'))
+
+if o.materials_out:
+    rows=[]
+    mats=('materialGross','materialSpent','materialWipeLoss')
+    for (policy,rate,cohort,star),group in sorted(sections.items()):
+        samples=[r for r in group if is_true(r['reached'])]
+        decoded=[{field:json.loads(r[field]) for field in mats} for r in samples]
+        ids=sorted({id for runs in decoded for field in mats for id in runs[field]})
+        for id in ids:
+            row=dict(policy=policy,accuracy=rate,cohort=cohort,star=star,id=id,observed=len(decoded))
+            for field in mats:
+                v=[runs[field].get(id,0) for runs in decoded]
+                row[field+'Total']=sum(v);row[field+'P50']=pct(v,.5);row[field+'P90']=pct(v,.9)
+            rows.append(row)
+    with open(o.materials_out,'w',newline='') as f:
+        names=['policy','accuracy','cohort','star','id','observed',*(f+k for f in mats for k in ('Total','P50','P90'))]
+        w=csv.DictWriter(f,fieldnames=names);w.writeheader();w.writerows(rows)
+
+if o.recovery or o.recovery_out:
+    assert o.recovery and o.recovery_out,'provide both recovery flags'
+    groups=defaultdict(list)
+    with open(o.recovery,newline='') as f:
+        for r in csv.DictReader(f):
+            rate,seed=int(round(float(r['accuracy'])*100)),int(r['seed'])
+            assert (r['policy'],rate,seed,'all') in lookup,'recovery refers to an unknown trial'
+            assert r['commit']==data[0]['commit'],'mixed recovery game commit'
+            cohort='holdout' if seed>=101 else 'primary' if rate==80 else 'sensitivity'
+            groups[r['policy'],rate,cohort,r['target']].append(r)
+    fields=('fightsToEnd','questionsToEnd','lowerThanWipe','lowerThanTarget','lostGold')
+    names=['policy','accuracy','cohort','target','episodes','cleared','censored','targetNotRecorded','wipesPerEpisodeP50',
+           *(f+k for f in fields for k in ('ClearedP50','CensoredP50'))]
+    with open(o.recovery_out,'w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=names);w.writeheader()
+        for key,group in sorted(groups.items()):
+            complete=[r for r in group if r['status']=='cleared']
+            unfinished=[r for r in group if r['status']=='censored']
+            row=dict(zip(names[:4],key));row.update(episodes=len(group),cleared=len(complete),censored=len(unfinished),
+                      targetNotRecorded=len(group)-len(complete)-len(unfinished),
+                      wipesPerEpisodeP50=pct([int(r['repeatedWipes']) for r in group],.5))
+            for label,samples in [('Cleared',complete),('Censored',unfinished)]:
+                for field in fields:
+                    row[field+label+'P50']=pct([int(r[field]) for r in samples if r[field]!=''],.5)
+            w.writerow(row)

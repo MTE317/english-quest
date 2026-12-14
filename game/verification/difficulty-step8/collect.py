@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 import json
 from pathlib import Path
+from recovery import episodes
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('raw',type=Path)
@@ -13,6 +14,7 @@ args=p.parse_args()
 supply_kinds={'buyItems','step7Buy'}
 craft_kinds={'step7Brew','brew'}
 rows=[]
+recovery=[]
 seen=set()
 
 def sum_maps(data):
@@ -44,6 +46,8 @@ for f in sorted(args.raw.glob('*.json')):
             assert ident not in seen,(f,ident)
             seen.add(ident)
             events=economy['events']
+            recovery.extend(dict(commit=raw['commit'],policy=ident[0],accuracy=ident[1],seed=ident[2],
+                                 **event) for event in episodes(trial))
             for star in (*range(1,8),'all'):
                 select=lambda row:star=='all' or row['star']==star
                 fights=[f for f in n['fights'] if select(f)]
@@ -88,4 +92,9 @@ assert rows,'No valid runs'
 args.out.parent.mkdir(parents=True,exist_ok=True)
 with args.out.open('w',newline='') as out:
     w=csv.DictWriter(out,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
-print(f'{len(seen)} trials, {len(rows)} policy/★ rows')
+recovery_path=args.out.with_name(args.out.stem+'-recovery.csv')
+recovery_fields=['commit','policy','accuracy','seed','target','starAtWipe','targetStar','firstWipe','clearBattle',
+                 'repeatedWipes','lostGold','status','fightsToEnd','questionsToEnd','lowerThanWipe','lowerThanTarget']
+with recovery_path.open('w',newline='') as out:
+    w=csv.DictWriter(out,fieldnames=recovery_fields);w.writeheader();w.writerows(recovery)
+print(f'{len(seen)} trials, {len(rows)} policy/★ rows, {len(recovery)} recovery episodes')
