@@ -24,3 +24,5 @@ node "$q/fresh-snapshot-run.mjs" standard 101 1 300 80 > campaign.json
 ```
 
 [新価格での追加ワークフロー](../../../.github/workflows/difficulty-step9.yml)は旧観測と別母集団。スナップショット追加以外の24戦の出力が元のSTEP8と完全一致することをローカルで確認。
+
+[正式追加12系列と工房・分解の査定](RESULTS.md) を参照。

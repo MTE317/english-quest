@@ -11,8 +11,12 @@ import {stonePayment,ENCHANT_POWDER_ID,enchantPowderCost} from '../../js/worksho
 import {equipmentWeight} from '../../js/equipment-weight.js';
 import {rngFor} from '../../../sim/balance.mjs';
 import {seedFor} from '../difficulty-step5/replay-combat.mjs';
+import {standalone} from '../difficulty-step5/replay.mjs';
+import {formations} from '../star-winrate/measure.mjs';
+import {encounterStatsForRun,pinEnemyStatPreview} from '../../js/encounter-stat-preview.js';
 const [source,out]=process.argv.slice(2);assert(source&&out,'usage: paid-workshop.mjs SNAPSHOTS.jsonl.gz OUT.json');
-const data=await loadLiveData(), lines=createInterface({input:createReadStream(source).pipe(createGunzip())});
+const live=await loadLiveData(), pin={};pinEnemyStatPreview(live,pin);
+const data=encounterStatsForRun(live,pin), lines=createInterface({input:createReadStream(source).pipe(createGunzip())});
 const stats=m=>{
  const s=computeStats(data,m),a=equipmentAttackPreview(data,m,s);
  return Object.fromEntries(['hp','mp','str','dex','mag','mnd','def','res','spd','luk','normal','subNormal','spell','heal']
@@ -21,7 +25,7 @@ const stats=m=>{
 function resources(a,b){
  return Object.fromEntries(Object.entries(a).flatMap(([id,n])=>n>(b[id]??0)?[[id,n-(b[id]??0)]]:[]));
 }
-const seen=new Set(),rows=[],bySlot=new Map();
+const seen=new Set(),rows=[],bySlot=new Map(),pools=new Map(),tested=new Set();
 for await(const l of lines){
  const p=JSON.parse(l);
  if(p.diary||p.composition!=='balanced'||!['S1','S2','S3','S4'].includes(p.stage)||p.source?.kind==='supplemental-town')continue;
@@ -75,7 +79,27 @@ for await(const l of lines){
    const changes=Object.fromEntries(Object.keys(before).flatMap(k=>before[k]!=null&&after[k]!=null&&before[k]!==after[k]
      ?[[k,Number((after[k]-before[k]).toFixed(5))]]:[]));
    const nextKeys=Object.keys(item.affixes??{}).sort();
-   rows.push({star:p.star,stage:p.stage,partySeed:p.partySeed,member,uid:old.uid,job:m.job,slot:def.slot,id:old.id,name:def.name,rarity:old.rarity,
+   const combat=[];
+   const testKey=p.star+'|'+mode;
+   if(process.env.EQ9_PAID_BATTLE==='1'&&!why&&def.slot==='weapon'&&!tested.has(testKey)){
+    const node=data.worldRoutes.nodes.find(n=>n.id===p.siteId&&n.rank===p.star&&!n.pending);
+    if(node){
+     if(!pools.has(node.id))pools.set(node.id,formations(data,node,1,0));
+     const fs=pools.get(node.id);
+     for(const role of ['normal','boss']){
+      const f=fs[role][0]; if(!f)continue;
+      for(let i=0;i<2;i++){
+       const seed=seedFor('paid-battle',p.partySeed,mode,node.id,role,i);
+       const before=standalone(data,p,node,f,role,seed,80), after=standalone(data,{...p,game},node,f,role,seed,80);
+       assert.deepEqual(before.enemyIds,after.enemyIds);
+       const obs=r=>Object.fromEntries(['outcome','questions','rounds','hpSpent','mpSpent','knockouts','incapacitations'].map(k=>[k,r[k]]));
+       combat.push({role,seed,enemies:before.enemyIds,before:obs(before),after:obs(after)});
+      }
+     }
+     if(combat.length)tested.add(testKey);
+    }
+   }
+   rows.push({star:p.star,stage:p.stage,partySeed:p.partySeed,member,uid:old.uid,job:m.job,slot:def.slot,id:old.id,name:def.name,rarity:old.rarity,combat,
     mode,why,price:quote,wallet,spent,materials:mats,oldEnh:old.enh,newEnh:item.enh,desired,onTarget:mode==='essence'&&desired?
       nextKeys.some(k=>desired.split('|').includes(k)):null,before,after,changes,oldAffixes:old.affixes??{},newAffixes:item.affixes??{},message:used});
   }

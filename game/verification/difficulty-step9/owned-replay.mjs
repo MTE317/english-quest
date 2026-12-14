@@ -15,6 +15,10 @@ assert(path&&out&&/^\d+$/.test(cap)&&Number(cap)>0&&Number(seeds)>0,
   'usage: owned-replay.mjs SNAPSHOTS.jsonl.gz OUTPUT.json [per-group parties] [combat seeds]');
 const live=await loadLiveData(), pin={};pinEnemyStatPreview(live,pin);
 const data=encounterStatsForRun(live,pin);
+const contrast=process.env.EQ9_CONTRAST??'star';
+assert(['star','rarity','named'].includes(contrast));
+const ordered=['common','uncommon','rare','epic','legendary','artifact','origin'];
+const hasNamed=(item,d)=>Boolean(item.dropLineupName||d.unique);
 const tiers={common:'common',uncommon:'uncommon',rare:'rare',epic:'epic',legendary:'legendary',artifact:'artifact-origin',origin:'artifact-origin'};
 const input=createInterface({input:createReadStream(path).pipe(createGunzip())});
 const rows=[], seen=new Map(), emitted=new Set(), cached=new Map(), dropped=new Map();let checked=0, parties=0;
@@ -26,7 +30,7 @@ const stats=(m)=>{
 };
 function describe(m,slot){
  const x=m.equip[slot],d=gearDef(data,x);
- return {id:x.id,name:d.name,kind:d.kind,uid:x.uid,star:d.star,tier:x.rarity,enh:x.enh??0,affixes:x.affixes??{},enchants:x.enchants??[],fixed:d.intrinsicEffects??d.fixedAffixes??{},stats:stats(m)};
+ return {id:x.id,name:d.name,named:hasNamed(x,d),kind:d.kind,uid:x.uid,star:d.star,tier:x.rarity,enh:x.enh??0,affixes:x.affixes??{},enchants:x.enchants??[],fixed:d.intrinsicEffects??d.fixedAffixes??{},stats:stats(m)};
 }
 scan: for await(const line of input){
  const p=JSON.parse(line); checked++;
@@ -41,15 +45,20 @@ scan: for await(const line of input){
  for(const [i,m] of p.game.party.entries())for(const [slot,old] of Object.entries(m.equip)){
   if(!old)continue;
   const def=gearDef(data,old);
-  if(p.star>1&&def.star!==p.star-1||p.star===1&&def.star!==1)continue;
-  const oldBand=p.star===1?(old.starterIssued?'initial':'same-star'):(old.enh??0)>=3?'prior-plus3+':'prior-plus0-2';
+  if(contrast==='star'&&(p.star>1&&def.star!==p.star-1||p.star===1&&def.star!==1))continue;
+  if(contrast!=='star'&&(def.star!==p.star||(old.enh??0)!==0||old.starterIssued))continue;
+  if(contrast==='named'&&hasNamed(old,def))continue;
+  const oldBand=contrast!=='star'?contrast:p.star===1?(old.starterIssued?'initial':'same-star'):(old.enh??0)>=3?'prior-plus3+':'prior-plus0-2';
   if(process.env.EQ9_OLD_BAND&&oldBand!==process.env.EQ9_OLD_BAND)continue;
   for(const t of new Set(Object.values(tiers))){
    if(process.env.EQ9_QUALITY&&!process.env.EQ9_QUALITY.split(',').includes(t))continue;
    const key=[p.star,p.stage,def.slot,oldBand,t].join('/');
    if((seen.get(key)??0)>=Number(cap))continue;
    const candidate=current.filter(x=>x.def.slot===def.slot&&(def.slot!=='weapon'||x.def.kind===def.kind)
-      &&tiers[x.gear.rarity]===t&&(x.gear.id!==old.id||x.gear.rarity!==old.rarity||(old.enh??0)>0||old.starterIssued)&&slotAcceptsGear(slot,x.def))
+      &&tiers[x.gear.rarity]===t&&slotAcceptsGear(slot,x.def)
+      && (contrast==='rarity'?x.gear.id===old.id&&ordered.indexOf(x.gear.rarity)>ordered.indexOf(old.rarity)
+       :contrast==='named'?hasNamed(x.gear,x.def)&&x.gear.rarity===old.rarity
+       :x.gear.id!==old.id||x.gear.rarity!==old.rarity||(old.enh??0)>0||old.starterIssued))
      .sort((a,b)=>a.gear.uid-b.gear.uid).find(x=>canEquip(data,m,slot,x.gear).ok);
    if(!candidate)continue;
    const id=[key,p.partySeed].join(':');
@@ -78,6 +87,6 @@ scan: for await(const line of input){
  }
 }
 const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-assert(rows.length>0);
+assert(checked>0,'no readable party snapshots');
 writeFileSync(out,JSON.stringify({commit,checked,parties,dropped:Object.fromEntries(dropped),rows},null,2)+'\n');
 console.log({commit,checked,parties,battlePairs:rows.reduce((n,r)=>n+r.combat.length,0),stars:[...new Set(rows.map(r=>r.star))]});
