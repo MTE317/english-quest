@@ -1,0 +1,125 @@
+[
+  {
+    "width": 1280,
+    "height": 900,
+    "mobile": false,
+    "checks": [
+      {
+        "name": "new-game",
+        "ok": true
+      },
+      {
+        "name": "guild-once-reload",
+        "ok": true
+      },
+      {
+        "name": "shop-alchemy-selection",
+        "ok": true
+      },
+      {
+        "name": "shop-purchase-modal",
+        "ok": true
+      },
+      {
+        "name": "workshop-no-gear-crafting",
+        "ok": true
+      },
+      {
+        "name": "temple-and-party",
+        "ok": true
+      },
+      {
+        "name": "records-and-journal",
+        "ok": true
+      },
+      {
+        "name": "quiz-and-save-reload",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "failedResponses": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mobile": true,
+    "checks": [
+      {
+        "name": "new-game",
+        "ok": true
+      },
+      {
+        "name": "guild-once-reload",
+        "ok": true
+      },
+      {
+        "name": "shop-alchemy-selection",
+        "ok": true
+      },
+      {
+        "name": "shop-purchase-modal",
+        "ok": true
+      },
+      {
+        "name": "workshop-no-gear-crafting",
+        "ok": true
+      },
+      {
+        "name": "temple-and-party",
+        "ok": true
+      },
+      {
+        "name": "records-and-journal",
+        "ok": true
+      },
+      {
+        "name": "quiz-and-save-reload",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "failedResponses": []
+  },
+  {
+    "width": 320,
+    "height": 800,
+    "mobile": true,
+    "checks": [
+      {
+        "name": "new-game",
+        "ok": true
+      },
+      {
+        "name": "guild-once-reload",
+        "ok": true
+      },
+      {
+        "name": "shop-alchemy-selection",
+        "ok": true
+      },
+      {
+        "name": "shop-purchase-modal",
+        "ok": true
+      },
+      {
+        "name": "workshop-no-gear-crafting",
+        "ok": true
+      },
+      {
+        "name": "temple-and-party",
+        "ok": true
+      },
+      {
+        "name": "records-and-journal",
+        "ok": true
+      },
+      {
+        "name": "quiz-and-save-reload",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "failedResponses": []
+  }
+]
