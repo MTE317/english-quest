@@ -1,0 +1,38 @@
+name: STEP7 beginner targeted preparation
+on:
+  push:
+    branches: [review/difficulty-step7]
+    paths: ['.github/workflows/difficulty-step7-beginner.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [1, 3]
+        policy: [attack, support, ward, hp, mp, retreat]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Repeat beginner seeds with one extra preparation option
+        env:
+          POLICY: ${{ matrix.policy }}
+          START: ${{ matrix.start }}
+        run: |
+          case "$POLICY" in
+            attack|support|ward) arm=C; candidate=game/verification/difficulty-step7/attack-candidate.json ;;
+            hp|mp) arm=D; candidate=- ;;
+            retreat) arm=A; candidate=- ;;
+          esac
+          mkdir observations
+          node game/verification/difficulty-step7/campaign-run.mjs beginner "$START" 2 300 80 0 balanced "$arm" "$candidate" '' "$POLICY" > "observations/beginner-$POLICY-$START.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq7-beginner-${{ matrix.policy }}-${{ matrix.start }}
+          path: observations/
+          if-no-files-found: error

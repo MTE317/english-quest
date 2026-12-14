@@ -6,13 +6,14 @@ import { readFile, writeFile, unlink } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const [profile='standard',start='1',count='1',limit='300',accuracy='80',diary='0',composition='balanced',arm='A',candidate,focusSite] = process.argv.slice(2);
+const [profile='standard',start='1',count='1',limit='300',accuracy='80',diary='0',composition='balanced',arm='A',candidate,focusSite,mode='all'] = process.argv.slice(2);
 assert(['standard','beginner','expert'].includes(profile));
 assert(['60','80','100'].includes(accuracy)&&['0','1'].includes(diary));
 assert(['balanced','physical','magic','defense','control'].includes(composition));
 assert([start,count,limit].every(n=>/^[1-9]\d*$/.test(n)));
 assert(['A','B','C','D'].includes(arm));
 assert.equal(Boolean(candidate&&candidate!=='-'),arm==='C','provide candidate item-value JSON only for C');
+assert((mode==='all'||arm==='C'&&['attack','ward','support'].includes(mode)||arm==='D'&&['hp','mp'].includes(mode)||arm==='A'&&mode==='retreat'));
 assert(!focusSite||/^map[3-5]_[a-z_]+$/.test(focusSite));
 const values=arm==='C'?JSON.stringify(JSON.parse(await readFile(candidate,'utf8'))):'{}';
 const ref=execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(new URL('../../../',import.meta.url)),encoding:'utf8'}).trim();
@@ -35,6 +36,9 @@ assert.equal(body.split(itemMarker).length,2);
 const activeItem="  const preserve = partyPassive(data, game, b, 'save');";
 const markerCode="assert.equal(battleBody.split("+JSON.stringify(activeItem)+").length,2);\nbattleBody=battleBody.replace("+JSON.stringify(activeItem)+","+JSON.stringify("  b.step7ResolvedItem=it.id;\n"+activeItem)+");\n";
 body=body.replace(itemMarker,markerCode+itemMarker);
+const nativeFlag="'--trace-entry','--progress'";
+assert.equal(body.split(nativeFlag).length,2);
+if(mode==='retreat')body=body.replace(nativeFlag,nativeFlag+",'--step2-gear-flow=early-feather'");
 const anchor='try {\n  await writeFile(battleTemporary,battleBody';
 assert.equal(body.split(anchor).length,2,'STEP4 runner seam changed');
 const hooks=[
@@ -53,7 +57,7 @@ const hooks=[
   "    const here=byId.get(r.dungeonId); nat6.clear(a,here,r);\n    ledger.clear("],
  [" a.economyStep4=ledger.finish(at(),s.game,s.run);",
   " a.economyStep4=ledger.finish(at(),s.game,s.run); a.naturalAcceptance={...nat6.complete(a.economyStep4.events),composition:process.env.EQ6_COMPOSITION};"],
- ["function campaign(opts, seed) {","function campaign(opts, seed, baseData=data) {\n const qa7=step7Policy(baseData,null,process.env.EQ7_ARM,JSON.parse(process.env.EQ7_VALUES)),data=qa7.data;"],
+ ["function campaign(opts, seed) {","function campaign(opts, seed, baseData=data) {\n const qa7=step7Policy(baseData,null,process.env.EQ7_ARM,JSON.parse(process.env.EQ7_VALUES),process.env.EQ7_MODE),data=qa7.data;"],
  ["  let p=plan(g,currentGoal);","  qa7.prepare(g,currentGoal,byId.get(currentGoal)?.rank??1,a.battles,a.trips,track);\n  let p=plan(g,currentGoal);"],
  ["   startNextBattle(data,s);","   qa7.beforeBattle(s,r.dungeonId,a.battles+1,a.trips,track);\n   startNextBattle(data,s);"],
  ["   let asked=0,ticks=0;","   const qa7Used={total:0};\n   let asked=0,ticks=0;"],
@@ -68,7 +72,7 @@ body=body.replace(anchor,[
 try {
  await writeFile(tmp,body,{flag:'wx'});
  const child=spawn(process.execPath,[fileURLToPath(tmp),'A',profile,start,count,limit,diary==='1'?'diary':focusSite?'optional':'main',...(focusSite?[focusSite]:[])],
-  {stdio:'inherit',env:{...process.env,EQ7_ARM:arm,EQ7_VALUES:values,EQ6_RATE:accuracy,EQ6_COMPOSITION:composition,EQ_CAMPAIGN_COMMIT:ref}});
+  {stdio:'inherit',env:{...process.env,EQ7_ARM:arm,EQ7_VALUES:values,EQ7_MODE:mode,EQ6_RATE:accuracy,EQ6_COMPOSITION:composition,EQ_CAMPAIGN_COMMIT:ref}});
  const code=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve)});
  assert.equal(code,0,'native campaign failed');
 } finally { await unlink(tmp).catch(e=>{if(e.code!=='ENOENT')throw e;}); }

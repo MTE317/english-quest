@@ -20,8 +20,8 @@ const shopIds=['hi_ether','hi_potion','revive_salts','ether','potion'];
 const fallbackActions=new Set(['attack','skill']);
 const damageKinds=new Set(['attack','damage','fixed_damage']);
 const sum=(xs)=>xs.reduce((a,b)=>a+b,0);
-export function step7Policy(data,game,arm,candidate={}){
- const prep=arm==='B'||arm==='C', ledger={arm,spend:[],applications:[],actions:[],unaffordable:0};
+export function step7Policy(data,game,arm,candidate={},mode="all"){
+ const prep=arm==='B'||arm==='C', ledger={arm,mode,spend:[],applications:[],actions:[],unaffordable:0};
  if(arm==='C'){
   data={...data,items:new Map(data.items)};
   for(const [id,value] of Object.entries(candidate)){
@@ -38,11 +38,13 @@ export function step7Policy(data,game,arm,candidate={}){
   if(f==='sres')return key&&item.valueText?.startsWith(key+':')?9:-1;
   return {'attack_single':5,'attack_aoe':6,'debuff_mag':8,'debuff_str':7,'buff_def':5,'buff_res':6}[f]??-1;
  };
+ const selects=family=>mode==='attack'?family?.startsWith('attack_'):mode==='ward'?family==='eres'||family==='sres':
+  mode==='support'?family?.startsWith('buff_')||family?.startsWith('debuff_'):true;
  function prepare(g,goal,star,battle,trip,track){
   if(!prep&&arm!=='D')return;
   const recipes=availableAlchemyRecipes(data,g).filter(r=>{
    const it=data.items.get(r.result);
-   return (it?.alchemyV2?.star??Infinity)<=star&&rank(it,goal)>=0;
+   return (it?.alchemyV2?.star??Infinity)<=star&&rank(it,goal)>=0&&selects(familyOf(it.id));
   }).sort((a,b)=>{
    const ia=data.items.get(a.result),ib=data.items.get(b.result);
    return rank(ib,goal)-rank(ia,goal)||ib.alchemyV2.star-ia.alchemyV2.star||a.result.localeCompare(b.result);
@@ -61,7 +63,7 @@ export function step7Policy(data,game,arm,candidate={}){
    // Same per-departure G ceiling as a craftable recipe; do not assume
    // that this alternative also consumes the alchemy ingredients.
    let remaining=Number(r.gold);
-   for(const id of shopIds){
+   for(const id of shopIds.filter(id=>mode==='mp'?id.includes('ether'):mode==='hp'?!id.includes('ether'):true)){
     const row=itemShopStock(data,g).find(x=>x.item.id===id);
     if(!row)continue;
     const n=Math.max(0,Math.min(3,10-(g.items[id]??0),Math.floor(remaining/row.price)));
@@ -89,7 +91,7 @@ export function step7Policy(data,game,arm,candidate={}){
    }
   }
   if(arm==='D')for(const [i,m] of g.party.entries())if(m.hp>0){
-   for(const [id,v] of [['hi_ether',m.mp/maxMp(data,m)],['hi_potion',m.hp/maxHp(data,m)]])if(g.items[id]&&v<.55){
+   for(const [id,v] of [['hi_ether',m.mp/maxMp(data,m)],['hi_potion',m.hp/maxHp(data,m)]])if(g.items[id]&&v<.55&&(mode==='all'||mode==='mp'&&id==='hi_ether'||mode==='hp'&&id==='hi_potion')){
     track('step7Field',()=>useItemOutsideBattle(data,g,id,i));
     ledger.applications.push({site,battle,trip,id,target:i});
    }

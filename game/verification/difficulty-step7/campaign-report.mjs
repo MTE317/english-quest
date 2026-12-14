@@ -8,7 +8,7 @@ const [dir,out,commits]=process.argv.slice(2);
 assert(dir&&out&&commits,'usage: campaign-report.mjs RAW_DIR OUT_DIR COMMIT[,COMMIT]');
 const refs=new Set(commits.split(','));
 for(const ref of refs)assert.match(ref,/^[a-f0-9]{40}$/);
-const cols=['shard','commit','arm','policy','composition','accuracy','target','seed','limit','site','star','started',
+const cols=['shard','commit','arm','mode','policy','composition','accuracy','target','seed','limit','site','star','started',
  'finalReached','finalKilled','fights','questions','rounds','wipes','expeditions','expeditionsCleared','bossAttempts','bossWins',
  'startHpPct','startMpPct','endHpPct','endMpPct','gearUpdates','applied','successfulEffects','goldSpent','materials','itemsProduced',
  'itemsActivated','itemDamage','skillActivations','ended'];
@@ -29,7 +29,8 @@ for(const shard of readdirSync(dir).filter(f=>f.endsWith('.json')).sort()){
   assert(arm!=='A'||info.spend.length===0&&info.actions.length===0&&info.applications.length===0);
   assert(arm!=='D'||info.spend.every(s=>Object.keys(s.materials).length===0)&&info.actions.length===0);
   const target=raw.economyStep4.optional??'main', composition=n.composition, accuracy=data.rate, seed=r.seedIndex;
-  const key=JSON.stringify([arm,policy,target,composition,accuracy,seed,raw.limit]);
+  const mode=info.mode??'all';
+  const key=JSON.stringify([arm,mode,policy,target,composition,accuracy,seed,raw.limit]);
   assert(!found.has(key),shard+': duplicate comparison key '+key);found.add(key);
   for(const site of ['all',...Object.keys(focus)]){
    const all=site==='all', fs=n.fights.filter(f=>all||f.site===site);
@@ -42,7 +43,7 @@ for(const shard of readdirSync(dir).filter(f=>f.endsWith('.json')).sort()){
    const applications=info.applications.filter(x=>all||x.site===site);
    const spend=info.spend.filter(x=>all||x.goal===site);
    const skill=all?amt(Object.values(r.economyStep4.activatedByStar),v=>amt(Object.values(v))):null;
-   rows.push({shard,commit:raw.commit,arm,policy,composition,accuracy,target,seed,limit:raw.limit,site,star:all?null:fs[0]?.star,
+   rows.push({shard,commit:raw.commit,arm,mode,policy,composition,accuracy,target,seed,limit:raw.limit,site,star:all?null:fs[0]?.star,
     started:fs.length>0,finalReached:fs.some(f=>f.finalBoss),finalKilled:fs.some(f=>f.finalBoss&&f.result==='win'),
     fights:fs.length,questions:amt(fs,x=>x.questions),rounds:amt(fs,x=>x.rounds),wipes:all?r.wipes:bas,
     expeditions:trips.size,expeditionsCleared:clears.size,bossAttempts:bs.length,bossWins:bs.filter(f=>f.result==='win').length,
