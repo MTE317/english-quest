@@ -14,7 +14,7 @@ const all=[...data.skills.values()].filter(s=>s.skillRefreshVersion);
 assert.equal(all.length,849);
 const only=process.argv[2]?.split(',')??[];
 const extra=process.env.EQ13_PASSIVE_CONTEXTS;
-const supplemental=['1','2','3'].includes(extra);
+const supplemental=['1','2','3','4'].includes(extra);
 const onlyIds=new Set(process.env.EQ13_SKILL_IDS?.split(',').filter(Boolean)??[]);
 const base=()=>createNewGame(data,defaultPartySpecs(data));
 const actor=0;
@@ -142,6 +142,16 @@ function preparePriority(f){
     m.mp=maxMp(data,m);
   }
   if(f.passiveId==='V2-cook-P04'&&/^A0[345789]$/.test(suffix))nativeSetup('A01');
+  if(extra==='4'&&suffix!=='A01'){
+    if(skill.job==='ninja'&&f.passiveId==='V2-ninja-P01')nativeSetup('A01');
+    if(skill.job==='bounty_hunter'&&/^V2-bounty_hunter-P0[134]$/.test(f.passiveId??''))nativeSetup('A01');
+    if(skill.job==='gladiator'&&/^V2-gladiator-P0[14]$/.test(f.passiveId??''))nativeSetup('A01');
+    if(skill.job==='alchemist'&&f.passiveId==='V2-alchemist-P03')nativeSetup('A01');
+    if(skill.job==='spellblade'&&f.passiveId==='V2-spellblade-P06')nativeSetup('A01');
+    if(skill.job==='beastmaster'&&/^V2-beastmaster-P0[467]$/.test(f.passiveId??''))nativeSetup('A01');
+  }
+  if(extra==='4'&&skill.job==='druid'&&f.passiveId==='V2-druid-P05'&&suffix!=='A07')nativeSetup('A07');
+
   // Controlled target states; the audited action still must pass native gates.
   if(key==='beastmaster-A06'&&b.allies[actor].companion)b.allies[actor].companion.hp=1;
   if(key==='jester-A07'&&b.allies[actor].decoy)b.allies[actor].decoy.hp=1;
@@ -164,7 +174,7 @@ function active(f,prep=true){
   if(!entry||entry.reason)return {result:'not-tested',reason:entry?.reason||'not offered'};
   const action={type:'skill',skillId:skill.id};
   if(entry.elements?.length)action.element=entry.elements[0];
-  if(['2','3'].includes(extra)&&f.passiveId==='V2-black_mage-P01')action.boost=Boolean(entry.boost);
+  if(['2','3','4'].includes(extra)&&f.passiveId==='V2-black_mage-P01')action.boost=Boolean(entry.boost);
   const resource=entry.natureChoices?.[0];
   if(resource)action.resourceIndex=resource.index;
   const enemyReasons={...entry.targetReasons,...resource?.targetReasons};
@@ -185,6 +195,7 @@ function active(f,prep=true){
 // Only behavior after a real action (or a real equip transaction) is evidence.
 function conditionContext(p,kind){
   const rules=p.auditedPassive.effect.rules??{};
+  const id=p.auditedPassive.id;
   const a=p.b.allies[actor],e=p.b.enemies[0];
   const targetStatus=id=>{e.statuses[id]={turns:3,n:1,actor};};
   if(kind==='context'){
@@ -202,6 +213,11 @@ function conditionContext(p,kind){
     if(rules.cure_heal_frac)p.b.allies[1].statuses.poison={turns:3,n:1};
     if(rules.mp_boost||rules.normal_weak_mp||rules.sovereign_passive?.magicWeaponMp)
       p.m.mp=Math.floor(maxMp(data,p.m)*.65);
+  }
+  if(extra==='4'&&kind==='context'){
+    if(id==='V2-executioner-P06')targetStatus('bleed');
+    if(id==='V2-astrologer-P06')e.redesignCharge={round:p.b.round+1,targets:[actor],skill:{targets:1,kind:'attack',magic:true,element:'light'}};
+    if(id==='V2-spellblade-P07'&&p.m.equip.weapon)p.m.equip.weapon.dropLineupElement='fire';
   }
   if(kind==='weak') {
     // Ice, pierce and flexible elements all use the same real weak-point path.
@@ -253,11 +269,16 @@ function passive(f){
     if(special==='V2-dark_knight-P04')p.m.hp=Math.floor(maxHp(data,p.m)*.25);
     if(special==='V2-dark_knight-P08')p.b.enemies[0].statuses.fear={turns:3,n:1};
   }
-  if(['2','3'].includes(extra)){
+  if(['2','3','4'].includes(extra)){
     const rules=f.skill.effect.rules??{};
     const cover=rules.cover||rules.on_cover||rules.cover_damage_cut||rules.legendFirst?.coverStrike;
     const last=rules.endure||rules.sovereign_passive?.selfWard;
-    const incoming=cover||last||rules.condition_cut||rules.legendFirst?.magicCut||rules.legendFirst?.darkFireResist
+    const newChains=extra==='4'&&({
+      'V2-ninja-P04':['A01'],'V2-witch-P04':['A02'],'V2-gladiator-P03':['A09'],'V2-gladiator-P04':['A01'],
+      'V2-gladiator-P06':['A09'],'V2-druid-P03':['A07'],'V2-bounty_hunter-P04':['A01'],'V2-beastmaster-P04':['A01','A05'],
+      'V2-sage-P04':['A01'],'V2-samurai-P04':['A02'],'V2-hero-P03':['A02'],
+    }[special]);
+    const incoming=cover||last||newChains||extra==='4'&&rules.hit_weapon_next||rules.condition_cut||rules.legendFirst?.magicCut||rules.legendFirst?.darkFireResist
       ||rules.sea_resist||rules.arcana_resist||rules.soul_dark_resist||rules.type_source_cut||rules.status_resist;
     if(incoming){
       const modes=cover?['cover']:last?['lethal']:['magic','physical'];
@@ -266,13 +287,34 @@ function passive(f){
         const attack=p=>{
           const e=p.b.enemies[0], a=p.b.allies[actor];
           e.skillProfile=undefined;e.tactics=undefined;e.boss=false;e.sureHit=true;
-          e.status=rules.status_resist?'poison':null;e.statusRate=rules.status_resist ? .4 : 0;
+          e.status=rules.status_resist?(extra==='4'?'blind':'poison'):null;e.statusRate=rules.status_resist ? (extra==='4' ? .55 : .4) : 0;
           e.magicRate=mode==='magic'?1:0;e.mp=100;
           e.attackElement=rules.legendFirst?.darkFireResist||rules.soul_dark_resist?'dark':rules.sea_resist?.elements[0]??rules.arcana_resist?.elements[0]??(mode==='magic'?'fire':'slash');
           e.str=e.mag=mode==='lethal'?5000:125;
           if(rules.type_source_cut)e.types=[rules.type_source_cut.type];
           p.g.party.forEach((m,i)=>{m.hp=i===actor?maxHp(data,m):0;});
           p.m.mp=maxMp(data,p.m);
+          if(newChains){
+            if(['V2-beastmaster-P04','V2-hero-P03'].includes(special)){
+              p.g.party[1].hp=Math.floor(maxHp(data,p.g.party[1])*.55);
+              e.statuses.taunt={actor:1,turns:3,n:1};
+            }
+            if(special==='V2-sage-P04'&&mode==='magic')e.attackElement='fire';
+            for(const suffix of newChains){
+              const skill=data.skills.get('V2-'+f.skill.job+'-'+suffix);
+              p.m.loadout.actions=[];
+              if(!skill||equipBlock(data,p.m,skill))return null;
+              equipSkill(data,p.m,skill.id);p.skill=skill;
+              const result=active(p,false);
+              if(!result.effect||result.effect.blocked)return null;
+            }
+            p.b.turn=null;
+            if(special==='V2-gladiator-P04'&&p.b.enemies[1]) {
+              [p.b.enemies[0],p.b.enemies[1]]=[p.b.enemies[1],p.b.enemies[0]];
+              p.b.enemies[0].skillProfile=undefined;p.b.enemies[0].sureHit=true;
+              p.b.enemies[0].str=125;
+            }
+          }
           if(rules.condition_cut?.some(x=>x.when==='self_status'))a.statuses.poison={turns:3,n:1};
           if(special==='V2-knight-P06'){
             const d=[...data.equipment.values()].find(x=>x.slot==='shield'&&x.kind==='great_shield');
@@ -294,7 +336,7 @@ function passive(f){
           p.b.queue=[{side:'enemy',i:0},{side:'ally',i:actor}];
           const hits=collectBattleHits(p.b,()=>nextTurn(data,p.g,p.b),{recoveries:true});
           return {hits,hp:p.g.party.map(m=>m.hp),def:a.masterEffects[special],effects:a.statuses,endured:a.endured,
-            detail:rules.legendFirst?.coverStrike&&p.m.hp>0?WeaponAttack(p)?.events:undefined};
+            detail:(rules.legendFirst?.coverStrike||extra==='4'&&rules.hit_weapon_next)&&p.m.hp>0?WeaponAttack(p)?.events:undefined};
         };
         const a=attack(L),b=attack(R);
         if(a&&b&&a.hits.length&&b.hits.length&&!equal(a,b))return {
@@ -303,7 +345,7 @@ function passive(f){
       }
     }
   }
-  if(extra==='3'){
+  if(['3','4'].includes(extra)){
     const rules=f.skill.effect.rules??{};
     const firstSpeed=rules.first_spd??rules.tactics_first_speed;
     if(firstSpeed){
@@ -406,7 +448,7 @@ function passive(f){
     }
     if(supplemental)for(const p of [withPassive,withoutPassive]){
       p.auditedPassive=f.skill;
-      if(extra==='3'&&['heal','heal_all','revive'].includes(action.kind)){
+      if(['3','4'].includes(extra)&&['heal','heal_all','revive'].includes(action.kind)){
         for(let i=1;i<p.g.party.length;i++){
           const m=p.g.party[i];m.lv=35;m.hp=Math.max(1,Math.floor(maxHp(data,m)*.12));m.mp=Math.floor(maxMp(data,m)*.4);
         }
@@ -432,7 +474,7 @@ for(const skill of all.filter(s=>(!only.length||only.includes(s.job))&&(!onlyIds
   const max=skillMaxLevel(skill), levels=[];
   for(const level of new Set([1,max])){
     const attempts=[];
-    for(const seed of supplemental?[41,2027,930217,206139,606507,15281]:[41,2027,930217]){
+    for(const seed of extra==='4'?[41,2027,930217,206139,606507,15281,...Array.from({length:12},(_,i)=>10009+i*710713)]:supplemental?[41,2027,930217,206139,606507,15281]:[41,2027,930217]){
       const row=setup(skill,level,{seed});
       const evidence=row.error?{result:'not-tested',reason:row.error}:skill.kind==='passive'?passive(row):active(row);
       attempts.push({seed,...evidence});

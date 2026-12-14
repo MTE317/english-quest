@@ -2,6 +2,7 @@ name: Difficulty STEP13 conditional passives
 on:
   workflow_dispatch:
   pull_request:
+    types: [opened, reopened]
     paths:
       - 'game/verification/difficulty-step13/skill-probe.mjs'
       - 'game/verification/difficulty-step13/supplemental-ledger.py'
