@@ -1,0 +1,59 @@
+name: STEP9 paid equipment snapshot rehearsal
+on:
+  push:
+    branches: [review/difficulty-step9]
+    paths: ['.github/workflows/difficulty-step9.yml']
+permissions:
+  contents: read
+env:
+  RUNTIME_REF: ce2b2493bf59e4a4c0a4c3a9162abd0101e364ae
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [beginner, standard, expert]
+        start: [1, 101]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RUNTIME_REF }}
+          path: live
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Track owned gear without changing campaign behavior
+        working-directory: live
+        env:
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$RUNTIME_REF"
+          cp -r ../review/game/verification/difficulty-step9 game/verification/
+          git diff --exit-code -- game/js data
+          mkdir -p ../evidence
+          q=game/verification/difficulty-step9
+          node "$q/fresh-snapshot-run.mjs" "$PROFILE" "$START" 2 300 80 > ../evidence/campaign.json
+          python3 - <<'PY'
+          import gzip,json,os
+          from pathlib import Path
+          out=Path('../evidence')
+          source=json.loads((out/'campaign.json').read_text())
+          assert source['commit']==os.environ['RUNTIME_REF']
+          snap=[s for p in source['results'].values() for r in p['runs'] for s in r['step9Snapshots']]
+          assert len(snap)>0 and all(s['source']['campaignCommit']==source['commit'] for s in snap)
+          with gzip.open(out/'snapshots.jsonl.gz','wt',encoding='utf8') as f:
+              for s in snap: print(json.dumps(s,ensure_ascii=False,separators=(',',':')),file=f)
+          PY
+          node "$q/paid-workshop.mjs" ../evidence/snapshots.jsonl.gz ../evidence/paid.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq9-native-${{ matrix.profile }}-${{ matrix.start }}
+          path: evidence/
+          if-no-files-found: error
