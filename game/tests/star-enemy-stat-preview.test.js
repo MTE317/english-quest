@@ -23,8 +23,31 @@ const active=worldDataForRun(trial,pinned);
 
 const dataFloor=id=>live.dungeonFloors.find(row=>row.dungeonId===id);
 
+test('★7 tuned stats retain prior expedition revision, tactics and rewards',()=>{
+  const fresh={worldLayout:'map1',worldEncounterRevision:live.worldRoutes.encounterRevision};
+  const old={...fresh,enemyStatRevisions:{...live.encounterStatPreview.active,7:2}};
+  pinEnemyStatPreview(live,fresh);
+  const previous=worldDataForRun(live,JSON.parse(JSON.stringify(old)));
+  const current=worldDataForRun(live,fresh);
+  for(const [id,site,expected] of [
+    ["map5_null_azravel","map5_sector_zero",{"maxHp":[17626,15100],"mag":[2060,1450]}],
+  ]){
+    const opts={dungeonId:site,boss:true};
+    const before=makeEnemy(previous,id,opts),after=makeEnemy(current,id,opts);
+    for(const [k,[oldValue,newValue]] of Object.entries(expected)){
+      assert.equal(before[k],oldValue);assert.equal(after[k],newValue);
+    }
+    for(const k of ['lv','maxHp','str','mag','def','res','spd','mp','statusAffinity','skillProfile','weak','resist','rewardProfile']){
+      if(!Object.hasOwn(expected,k))assert.deepEqual(after[k],before[k],k);
+    }
+  }
+  const midboss={dungeonId:"map5_sector_zero",boss:true};
+  assert.deepEqual(makeEnemy(current,"map5_null_orthez",midboss),makeEnemy(previous,"map5_null_orthez",midboss));
+  for(const star of [1,2,3,4,5,6])assert.deepEqual(previous.encounterStatsByStar.get(star),current.encounterStatsByStar.get(star));
+});
+
 test('production pins the reviewed revisions only to new expeditions',()=>{
-  const versions={1:2,2:2,3:4,4:2,5:3,6:3,7:2};
+  const versions={1:2,2:2,3:4,4:2,5:3,6:3,7:3};
   assert.deepEqual(live.encounterStatPreview.active,versions);
   const before={...live,encounterStatPreview:undefined};
   test('★6 tuned stats retain prior expedition revision, tactics and rewards',()=>{
