@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { loadLiveData } from '../difficulty-design/live-data.mjs';
 import { actionOptions,battleStats,collectBattleHits,createBattle,makeEnemy,nextTurn,prepareQuizAction,resolvePending,setPending,targetKind } from '../../js/battle.js';
-import { canEquip,makeGear,maxHp,maxMp } from '../../js/character.js';
+import { canEquip,equipFromStorage,makeGear,maxHp,maxMp } from '../../js/character.js';
 import { horizonAllowance } from '../../js/horizon-skill-refresh.js';
 import { createNewGame,defaultPartySpecs } from '../../js/game-state.js';
 import { changeJob,equipBlock,equipSkill,jobSkills,learnBlock,learnSkill,learnedSkillLevel,memberMods,skillMaxLevel,upgradeSkill,upgradeSkillBlock } from '../../js/growth.js';
@@ -13,6 +13,8 @@ const data=await loadLiveData();
 const all=[...data.skills.values()].filter(s=>s.skillRefreshVersion);
 assert.equal(all.length,849);
 const only=process.argv[2]?.split(',')??[];
+const supplemental=process.env.EQ13_PASSIVE_CONTEXTS==='1';
+const onlyIds=new Set(process.env.EQ13_SKILL_IDS?.split(',').filter(Boolean)??[]);
 const base=()=>createNewGame(data,defaultPartySpecs(data));
 const actor=0;
 function setup(skill,level,{boss=false,seed=41}={}){
@@ -177,6 +179,34 @@ function active(f,prep=true){
   const effect=probe(f,action);
   return {result:effect.blocked?'needs-target-check':effect.events.length||effect.changed.some(k=>!['party','allies'].includes(k))?'effect-observed':'resolver-only',targetKind:t,effect};
 }
+// A supplementary fixture sets both twins to an explicitly listed combat state.
+// Only behavior after a real action (or a real equip transaction) is evidence.
+function conditionContext(p,kind){
+  const rules=p.auditedPassive.effect.rules??{};
+  const a=p.b.allies[actor],e=p.b.enemies[0];
+  const targetStatus=id=>{e.statuses[id]={turns:3,n:1,actor};};
+  if(kind==='context'){
+    for(const r of [...rules.condition_damage??[],...rules.condition_target_crit??[]]){
+      if(r.when==='target_def_down')e.debuffs.def=[.25,3];
+      if(r.when==='target_def_buff')e.buffs.def=[.25,3];
+      if(r.when==='target_hp_below')e.hp=Math.max(300,Math.floor(e.maxHp*r.threshold*.75));
+      if(['target_status','any_enemy_status'].includes(r.when))targetStatus(r.statuses?.[0]??'poison');
+      if(r.when==='hp_below')p.m.hp=Math.max(1,Math.floor(maxHp(data,p.m)*r.threshold*.7));
+      if(r.when==='self_status')a.statuses[r.statuses?.[0]??'poison']={turns:3,n:1};
+    }
+    if(rules.legendFirst?.whenKo||rules.sovereign_passive?.healDown)p.g.party[2].hp=0;
+    if(rules.legendFirst?.whenLow||rules.low_hp_healing||rules.arcana_low_target_healing||rules.sovereign_passive?.healLow)
+      p.g.party[1].hp=Math.floor(maxHp(data,p.g.party[1])*.1);
+    if(rules.cure_heal_frac)p.b.allies[1].statuses.poison={turns:3,n:1};
+    if(rules.mp_boost||rules.normal_weak_mp||rules.sovereign_passive?.magicWeaponMp)
+      p.m.mp=Math.floor(maxMp(data,p.m)*.65);
+  }
+  if(kind==='weak') {
+    // Ice, pierce and flexible elements all use the same real weak-point path.
+    e.weak=[...data.elements.keys()].filter(el=>el!=='none'); e.immune=[]; e.resist=[];
+    p.m.mp=Math.floor(maxMp(data,p.m)*.45);
+  }
+}
 function passive(f){
   const twin=g=>{
     const m=g.party[actor],b=createBattle(data,g,{enemies:structuredClone(f.enemies),seed:f.seed,firstBattle:true,horizonMpBudget:horizonAllowance(data,g)});
@@ -188,6 +218,35 @@ function passive(f){
   const left=twin(subject),right=twin(control);
   const stat=p=>({stats:battleStats(data,p.g,p.b,actor),mod:memberMods(data,p.m)});
   const special=f.skill.id;
+  if(supplemental){
+    const types=f.skill.effect.dual_wield_types??[];
+    if(types.length){
+      const candidates=[...data.equipment.values()].filter(d=>d.slot==='weapon'&&types.includes(d.kind)&&d.star<=3);
+      for(const def of candidates){
+        const pair=[left,right].map(p=>({...p,g:structuredClone(p.g)}));
+        for(const p of pair){
+          p.m=p.g.party[actor];p.m.equip.offhand=null;
+          p.m.equip.weapon=makeGear(p.g,def.id,{rarity:'common'});
+          p.g.storage.gear=[makeGear(p.g,def.id,{rarity:'common'})];
+          p.b=createBattle(data,p.g,{enemies:structuredClone(f.enemies),seed:f.seed,firstBattle:true,horizonMpBudget:horizonAllowance(data,p.g)});
+        }
+        const [L,R]=pair, [a,b]=pair.map(p=>canEquip(data,p.m,'offhand',p.g.storage.gear[0]));
+        if(!a.ok||b.ok)continue;
+        equipFromStorage(data,L.g,L.m,'offhand',L.g.storage.gear[0].uid);
+        const X=WeaponAttack(L),Y=WeaponAttack(R);
+        if(X&&Y&&X.events.filter(x=>x.damage>0).length>Y.events.filter(x=>x.damage>0).length)
+          return {result:'effect-observed',triggerAction:'equip transaction and native offhand damage',entryEvidence:[],normalAttackEvidence:true,impact:{with:X.events,without:Y.events}};
+      }
+    }
+    for(const kind of ['context','weak']){
+      const L=twin(structuredClone(subject)),R=twin(structuredClone(control));
+      for(const p of [L,R]){p.auditedPassive=f.skill;conditionContext(p,kind);}
+      const X=WeaponAttack(L),Y=WeaponAttack(R);
+      const effect=(p,v)=>v&&{events:v.events,mp:v.mp,enemy:p.b.enemies.map(e=>e.statuses),hp:p.g.party[actor].hp};
+      if(X&&Y&&!equal(effect(L,X),effect(R,Y)))
+        return {result:'effect-observed',triggerAction:'matched normal attack under '+kind,entryEvidence:[],normalAttackEvidence:true,impact:{with:effect(L,X),without:effect(R,Y)}};
+    }
+  }
   for(const p of [left,right]){
     if(special==='V2-dark_knight-P04')p.m.hp=Math.floor(maxHp(data,p.m)*.25);
     if(special==='V2-dark_knight-P08')p.b.enemies[0].statuses.fear={turns:3,n:1};
@@ -230,6 +289,7 @@ function passive(f){
       if(special==='V2-dark_knight-P03'&&action.id.endsWith('-A02'))p.b.enemies[0].def=2250;
       if(special==='V2-merchant-P04')p.m.mp=Math.floor(maxMp(data,p.m)*.3);
     }
+    if(supplemental)for(const p of [withPassive,withoutPassive]){p.auditedPassive=f.skill;conditionContext(p,'context');}
     const a=active(withPassive), b=active(withoutPassive);
     if(!a.effect||!b.effect||a.effect.blocked||b.effect.blocked)continue;
     const L=read(withPassive), R=read(withoutPassive);
@@ -244,11 +304,11 @@ function WeaponAttack(f){
   return open(f)?probe(f,{type:'attack',target:0}):null;
 }
 const out=[];
-for(const skill of all.filter(s=>!only.length||only.includes(s.job))){
+for(const skill of all.filter(s=>(!only.length||only.includes(s.job))&&(!onlyIds.size||onlyIds.has(s.id)))){
   const max=skillMaxLevel(skill), levels=[];
   for(const level of new Set([1,max])){
     const attempts=[];
-    for(const seed of [41,2027,930217]){
+    for(const seed of supplemental?[41,2027,930217,206139,606507,15281]:[41,2027,930217]){
       const row=setup(skill,level,{seed});
       const evidence=row.error?{result:'not-tested',reason:row.error}:skill.kind==='passive'?passive(row):active(row);
       attempts.push({seed,...evidence});

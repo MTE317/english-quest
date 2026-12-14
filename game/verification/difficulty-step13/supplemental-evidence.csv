@@ -1,0 +1,13 @@
+id,job,name,level,baseline,matched_result,matched_trigger,seed
+V2-berserker-P06,berserker,二刀流（斧）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
+V2-gladiator-P07,gladiator,二刀流（剣）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
+V2-gunner-P06,gunner,二刀流（銃）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
+V2-monk-P07,monk,二刀流（鎚）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
+V2-samurai-P06,samurai,二刀流（刀）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
+V2-thief-P07,thief,二刀流（短剣）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
+V2-warrior-P03,warrior,手堅い攻め,1,not-tested,effect-observed,matched normal attack under context,41
+V2-warrior-P03,warrior,手堅い攻め,5,not-tested,effect-observed,matched normal attack under context,41
+V2-warrior-P04,warrior,突破の心得,1,not-tested,effect-observed,matched normal attack under context,41
+V2-warrior-P04,warrior,突破の心得,5,not-tested,effect-observed,matched normal attack under context,41
+V2-warrior-P06,warrior,裂傷の刃,1,not-tested,effect-observed,matched normal attack under context,606507
+V2-warrior-P06,warrior,裂傷の刃,5,not-tested,effect-observed,matched normal attack under context,606507
