@@ -1,0 +1,95 @@
+name: STEP7 acceptance with agreed shop, workshop, guild and alchemy prices
+on:
+  push:
+    branches: [review/difficulty-step7]
+    paths: ['.github/workflows/difficulty-step7-agreed-prices.yml']
+permissions:
+  contents: read
+env:
+  RULESET_REF: 23f5d79a45e2138ee195a4639af49620d8bb66cb
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          work=[]
+          def add(arm,profile,start,count=3,rate=80,comp='balanced',site=''):
+            work.append(dict(arm=arm,profile=profile,start=start,count=count,rate=rate,comp=comp,site=site))
+          for arm in 'ABCD':
+            for profile in ('beginner','standard','expert'):
+              for start in (1,4,7,10):
+                add(arm,profile,start)
+            for site in ('map3_ocean_palace','map5_sealed_corridor','map5_abandoned_foundry','map5_central_elevator','map5_ancient_city_heart','map5_sector_zero'):
+              add(arm,'beginner' if site=='map5_sector_zero' else 'standard',21,site=site)
+          for arm in 'AC':
+            for rate in (60,100):
+              for start in (1,4):
+                add(arm,'standard',start,rate=rate)
+            for comp in ('physical','magic','defense','control'):
+              add(arm,'standard',1,4,comp=comp)
+          print('matrix='+json.dumps(dict(include=work),separators=(',',':')))
+          PY
+  native:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RULESET_REF }}
+          path: live
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Add verification tools only to the pinned agreed-price checkout
+        run: |
+          set -eu
+          test "$(git -C live rev-parse HEAD)" = "$RULESET_REF"
+          test "$(git -C live hash-object data/items.csv)" = 3759ee8e1be9e35c7fc7cbf7226e4c50b9a296c9
+          test "$(git -C live hash-object data/balance.json)" = f6e502e7578b439aaaabb1c386e68ea3b3a3b98e
+          test "$(git -C live hash-object game/js/alchemy-v2.js)" = c4ea4c7e9079b5757dfa2b33fb666bfe3e9f2c23
+          path=game/verification/difficulty-step7
+          test ! -e "live/$path"
+          cp -r "review/$path" "live/$path"
+          test -z "$(git -C live status --porcelain --untracked-files=no)"
+          mkdir observations
+          {
+            echo "engine_data_commit=$RULESET_REF"
+            echo "verification_tools_commit=$(git -C review rev-parse HEAD)"
+            echo "item_price_blob=$(git -C live hash-object data/items.csv)"
+            echo "balance_blob=$(git -C live hash-object data/balance.json)"
+            echo "alchemy_master_blob=$(git -C live hash-object game/js/alchemy-v2.js)"
+            sha256sum "live/$path/attack-candidate.json"
+          } > observations/provenance.txt
+      - name: Run matched native battles and purchases
+        working-directory: live
+        env:
+          ARM: ${{ matrix.arm }}
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+          COUNT: ${{ matrix.count }}
+          SITE: ${{ matrix.site }}
+          RATE: ${{ matrix.rate }}
+          COMP: ${{ matrix.comp }}
+        run: |
+          set -eu
+          node --test game/verification/difficulty-step7/{campaign-policy,workshop-budget}.test.mjs
+          candidate=-
+          if [[ "$ARM" == C ]]; then candidate=game/verification/difficulty-step7/attack-candidate.json; fi
+          node game/verification/difficulty-step7/campaign-run.mjs "$PROFILE" "$START" "$COUNT" 300 "$RATE" 0 "$COMP" "$ARM" "$candidate" "$SITE" > "../observations/current-$ARM-$PROFILE-$START-$RATE-$COMP-${SITE:-main}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq7-agreed-prices-${{ strategy.job-index }}
+          path: observations/
+          if-no-files-found: error
