@@ -1,0 +1,61 @@
+name: Difficulty STEP13 skill activation
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened]
+    paths:
+      - 'game/verification/difficulty-step13/**'
+      - '.github/workflows/difficulty-step13.yml'
+permissions:
+  contents: read
+jobs:
+  effects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Focused effects and full skill census
+        run: |
+          set -eu
+          mkdir -p results
+          node --test game/tests/{archaeologist-scan-log,conditional-passive-copy,cook-duration-copy,dark-knight-voluntary-passive,priority-passive-triggers}.test.js
+          node game/verification/difficulty-step13/skill-probe.mjs >results/native.json
+          python3 game/verification/difficulty-step13/evidence-ledger.py results/native.json results/skill-evidence.csv --focused-green
+          diff -u game/verification/difficulty-step13/skill-evidence.csv results/skill-evidence.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq13-native-activation
+          path: results/
+          if-no-files-found: error
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        context: [group, boss]
+        kit: [current, lower]
+        inherited: [none, bard]
+        seed: [715989, 867157]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare priority jobs and same-seed references
+        env:
+          CONTEXT: ${{ matrix.context }}
+          KIT: ${{ matrix.kit }}
+          INHERITED: ${{ matrix.inherited }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          node game/verification/difficulty-step13/priority-battles.mjs "$CONTEXT" "$KIT" "$INHERITED" "$SEED" 6 > role.json
+          node -e 'const a=require("./role.json"); if(a.fixture.length!==6||a.seeds!==6)throw Error("not all six by six runs were observed")'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq13-${{ matrix.context }}-${{ matrix.kit }}-${{ matrix.inherited }}-${{ matrix.seed }}
+          path: role.json
+          if-no-files-found: error

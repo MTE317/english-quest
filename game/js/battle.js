@@ -1919,7 +1919,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     : base==='mag' && kind==='mag' && !skill.effect.rules?.nature_beast ? 'MAGIC_DMG' : null) : null;
   const tactics=tacticsOffense(b,i,e,skill,wt?.id,key=>ruleNumber(data,m,key),{reaction:triggered});
   const soul=soulOutgoingBonus(b,i,e,skill,els,key=>ruleNumber(data,m,key));
-  const masterBonus=masterDamageBonus(data,game,b,i,e,skill,els);
+  const masterBonus=masterDamageBonus(data,game,b,i,e,skill,els,null,{reaction});
   pm += masterBonus+tactics.damage+soul.bonus+industry.bonus+industryPartyDamage(b,i,e);
   if(b.horizonActionActor===i||skill?.effect?.rules?.horizon_pet_strike)pm+=horizonAttackBonus(data,game,b,i,e,skill,base);
   if(seaDirect){
@@ -1979,7 +1979,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   }
   if (base === 'weapon' && traits.vs_status && enemy.statuses[traits.vs_status.id]) pm += (traits.vs_status.mul ?? 1) - 1;
   if (!skill) pm += mods.normal_damage ?? 0;
-  if (usesSkillRefresh(data,m) && b.turn?.side==='ally' && b.turn.i===i && !reaction && (selectedNormal||weaponSkill(skill))) {
+  // The quiz resolver releases b.turn before calculating damage. Only the
+  // acting player's own attack may claim these bonuses, never a reaction.
+  if (usesSkillRefresh(data,m) && b.voluntaryActor===i && a.advancedAction?.executed && !reaction && (selectedNormal||weaponSkill(skill))) {
     if (a.hitWeaponNext>0) pm+=a.hitWeaponNext;
     if (!offhand && (!skill||!['all','random'].includes(skill.effect.tgt)) && hits.length===1 &&
         wdef && weaponHands(data,wdef,m.equipmentRulesGeneration)===2) pm+=ruleNumber(data,m,'two_handed_single');
@@ -2057,7 +2059,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const critBase = st.crit + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
   const accuracy = alchemyEffect(a,'hit') + (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
-    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{selectedNormal,reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
+    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
   let total = 0;
@@ -2081,10 +2083,10 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
         + (selectedNormal&&!reaction ? ruleNumber(data,m,'selected_normal_crit') : 0)
         + stagecraftValue(stagecraftBuild,'criticalDamage')) : 1-stagecraftValue(stagecraftBuild,'nonCriticalCut');
     const variance = between(b, f(data, 'ally_rand'));
-    const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore)
+    const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore,{reaction})
       + (!split ? els.reduce((sum,el)=>sum+arcanaElementPart(data,m,skill,el),0)/Math.max(1,els.length):0);
     total += h * (split ? splitDamage(attackBase * criticalFactor * variance, els, (el, physical) =>
-      (pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore)
+      (pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore,{reaction})
         +(el==='dark'&&base==='mag'&&skill?.kind==='attack'?legendValue(data,m,'darkMagic'):0)
         +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el)) * equipmentElementFactor(el) * partFactor(el, physical) * finalDamageMultiplier(data,game,b,i,skill,physical ? 'phys' : 'mag'), elementShares)
       : evaluate(f(data, 'ally_damage'), {atk:attackBase*perHitPm, em, df, crit:criticalFactor, r:variance}));
@@ -2202,7 +2204,9 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     mpRoom -= recovery;
     log(b, `${prefix}${m.name}のMPが${recovery}回復`);
   };
-  if (a.advancedAction?.executed && b.turn?.side==='ally' && b.turn.i===i
+  // resolvePending clears b.turn before dispatch. The voluntary-action marker
+  // distinguishes an actual player attack from forced/reaction attacks.
+  if (a.advancedAction?.executed && b.voluntaryActor===i
     && (!skill || !skill.isFinal && skill.effect.base==='weapon' && !skill.effect.jump_landing)
     && !a.advancedAction.disciplineHpPaid) {
     const pact=passiveRules(data,m).find(rule=>rule.voluntary_weapon_hp_power)?.voluntary_weapon_hp_power;
@@ -3204,11 +3208,12 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
         break;
       }
       const ts = e.tgt === 'all' ? livingEnemies(b).sort((a,c)=>Number(c===target)-Number(a===target)).slice(0,e.target_limit??8) : attackTargets(b, 'enemy', target);
+      const changes = Object.entries(e.deb ?? {});
       for (const t of ts) {
-        for (const [k, v] of Object.entries(e.deb ?? {})) putBuff(b.enemies[t].debuffs, k,
+        for (const [k, v] of changes) putBuff(b.enemies[t].debuffs, k,
           Math.min(f(data, 'debuff_cap'), v * cm), (e.turns ?? 1) + 1);
       }
-      log(b, '敵の力が弱まった');
+      if (changes.length && ts.length) log(b, '敵の力が弱まった');
       break;
     }
     case 'status': {
@@ -4407,9 +4412,11 @@ function industryScan(data,game,b,index,mode) {
   }
 }
 function erodeIndustry(data,b,index,element,rate,base,turns,source) {
-  const enemy=b.enemies[index];if(!(enemy?.hp>0)||enemy.immune?.includes(element))return;
-  if(chance(b,enemyStatusChance(data,enemy,b.round,'statdown',base)))
-    (enemy.industryResists??={})[element+':'+source]={element,rate,remaining:turns};
+  const enemy=b.enemies[index];
+  if(!(enemy?.hp>0)||enemy.immune?.includes(element)
+    ||!chance(b,enemyStatusChance(data,enemy,b.round,'statdown',base)))return false;
+  (enemy.industryResists??={})[element+':'+source]={element,rate,remaining:turns};
+  return true;
 }
 function runIndustry(data,game,b,i,s,target,cm,action,allies,spentMp,afterPaidMp) {
   const r=industryRule(s);if(!r)return;
@@ -4419,7 +4426,11 @@ function runIndustry(data,game,b,i,s,target,cm,action,allies,spentMp,afterPaidMp
     read,allies:()=>allies().filter(t=>!isPetrified(b,t)),
     enemies:()=>livingEnemies(b),analyzed:t=>industryAnalyzed(data,game,b.enemies[t]),
     scan:(t,mode)=>industryScan(data,game,b,t,mode),maxHp:()=>maxHp(data,m),
-    erode:(t,el,rate,base,turns)=>erodeIndustry(data,b,t,el,rate,base,turns,i),
+    erode:(t,el,rate,base,turns)=>{
+      const applied=erodeIndustry(data,b,t,el,rate,base,turns,i);
+      const label=data.elements.get(el)?.name ?? el;
+      if(b.enemies[t])log(b,`${b.enemies[t].name}の${label}耐性が${applied?'下がった':'下がらなかった'}`);
+    },
     grant:(t,effect)=>grantMasterEffect(b,t,s.id,{...effect,source:i,skillId:s.id}),
     repair:power=>Math.floor(modernHealingStrength(data,game,b,i,s)*power),
     shield:(t,power,element,turns)=>{

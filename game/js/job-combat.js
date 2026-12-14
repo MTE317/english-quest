@@ -88,7 +88,7 @@ export function scopeMatches(skill, scope) {
   if (scope === 'magic') return skill?.effect?.base === 'mag' && skill.kind === 'attack';
   return masterTags(skill).includes(scope);
 }
-export function masterDamageBonus(data, game, b, actor, target, skill, elements = skill?.elements ?? [], targetHp = null) {
+export function masterDamageBonus(data, game, b, actor, target, skill, elements = skill?.elements ?? [], targetHp = null, { reaction = false } = {}) {
   const member = game.party[actor], a = b.allies[actor];
   let rate = 0;
   if (skill?.effect.rules?.combo_finish && a.previousWeaponSkill)
@@ -153,7 +153,7 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   if (skill?.effect?.base === 'mag' && a.advancedAction?.executed && !reactionSkill(skill)) rate += a.advancedAction.cloneFocus ?? 0;
   if (skill?.effect?.rules?.covered_attack_bonus && a.lastCoverClock != null && a.lastCoverClock >= (a.previousActionClock ?? -1)) rate += skill.effect.rules.covered_attack_bonus / (skill.effect.m || 1);
   for (const effect of Object.values(a.masterEffects ?? {})) {
-    if (effect.nextDamage && (!effect.nextDamage.nextDirect||b.turn?.side==='ally'&&b.turn.i===actor) && nextDamageMatches(skill, effect.nextDamage)) rate += effect.nextDamage.rate;
+    if (effect.nextDamage && (!effect.nextDamage.nextDirect || !reaction && b.voluntaryActor===actor) && nextDamageMatches(skill, effect.nextDamage)) rate += effect.nextDamage.rate;
     if (masterTags(skill).includes('qigong')) rate += effect.qigongDamage ?? 0;
     if (skill?.effect?.base === 'mag' && effect.magicDamage && (!effect.magicDamage.normalOnly || directMagic(skill))
       && effect.magicDamage.elements.some(element => elements.includes(element))) rate += effect.magicDamage.rate;
@@ -1042,9 +1042,9 @@ export function cloneDefense(b, actor, {single=true,sureHit=false}={}) {
   }
   return result;
 }
-export function specialistAccuracy(b, actor, skill, {selectedNormal=false,reaction=false}={}) {
+export function specialistAccuracy(b, actor, skill, {reaction=false}={}) {
   return Object.values(b.allies[actor].masterEffects??{}).reduce((sum,effect)=>sum+
-    (effect.nextAccuracy&&(effect.nextAccuracy.nextDirect?!reaction&&(selectedNormal||b.turn?.side==='ally'&&b.turn.i===actor&&Boolean(skill))&&nextDamageMatches(skill,effect.nextAccuracy):weaponSkill(skill))?effect.nextAccuracy.rate:0)
+    (effect.nextAccuracy&&(effect.nextAccuracy.nextDirect?!reaction&&b.voluntaryActor===actor&&nextDamageMatches(skill,effect.nextAccuracy):weaponSkill(skill))?effect.nextAccuracy.rate:0)
     +(weaponSkill(skill)&&masterTags(skill).includes('gunshot')?(effect.gunAccuracy??0):0),0);
 }
 export function specialistCrit(b, actor, target, skill, targetHp = null) {
