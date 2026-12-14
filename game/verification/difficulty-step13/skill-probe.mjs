@@ -1,0 +1,262 @@
+// Dedicated isolated fixtures, not natural progression and not player saves.
+// Probe native menu legality and resolver, then require observed effect evidence.
+import assert from 'node:assert/strict';
+import { isDeepStrictEqual as equal } from 'node:util';
+import { loadLiveData } from '../difficulty-design/live-data.mjs';
+import { actionOptions,battleStats,collectBattleHits,createBattle,makeEnemy,nextTurn,prepareQuizAction,resolvePending,setPending,targetKind } from '../../js/battle.js';
+import { canEquip,makeGear,maxHp,maxMp } from '../../js/character.js';
+import { horizonAllowance } from '../../js/horizon-skill-refresh.js';
+import { createNewGame,defaultPartySpecs } from '../../js/game-state.js';
+import { changeJob,equipBlock,equipSkill,jobSkills,learnBlock,learnSkill,learnedSkillLevel,memberMods,skillMaxLevel,upgradeSkill,upgradeSkillBlock } from '../../js/growth.js';
+
+const data=await loadLiveData();
+const all=[...data.skills.values()].filter(s=>s.skillRefreshVersion);
+assert.equal(all.length,849);
+const only=process.argv[2]?.split(',')??[];
+const base=()=>createNewGame(data,defaultPartySpecs(data));
+const actor=0;
+function setup(skill,level,{boss=false,seed=41}={}){
+  const g=base(),m=g.party[actor];
+  g.unlockedJobs=data.jobs.map(j=>j.id);
+  g.gold=100000;
+  if(m.job!==skill.job){
+    for(const k of Object.keys(m.equip))m.equip[k]=null;
+    changeJob(data,g,actor,skill.job);
+  }
+  m.lv=35;m.ap=12000;
+  const job=data.jobsById.get(skill.job);
+  const need=skill.id==='V2-gladiator-A09'?'sword':skill.effect.weapons?.[0]??job.startWeapon;
+  delete m.equip.offhand; m.equip.weapon=null;
+  const own=def=>makeGear(g,def.id,{rarity:'common'});
+  for(const def of data.equipment.values()){
+    if(def.slot!=='weapon'||def.kind!==need||def.star!==3)continue;
+    const item=own(def); if(canEquip(data,m,'weapon',item).ok){m.equip.weapon=item;break;}
+  }
+  if(!m.equip.weapon&&need!=='unarmed') for(const def of data.equipment.values()){
+    if(def.slot!=='weapon'||def.kind!==need)continue;
+    const item=own(def); if(canEquip(data,m,'weapon',item).ok){m.equip.weapon=item;break;}
+  }
+  for(const def of data.equipment.values()){
+    if(def.slot!=='shield'||def.kind==='great_shield')continue;
+    const item=own(def); if(canEquip(data,m,'offhand',item).ok){m.equip.offhand=item;break;}
+  }
+  const ownSkills=jobSkills(data,m.job,m).filter(s=>!s.isFinal);
+  for(let pass=0;pass<10;pass++) for(const s of ownSkills){
+    if(!learnBlock(data,m,s))learnSkill(data,m,s.id);
+    if(s.id!==skill.id&&!upgradeSkillBlock(data,m,s))upgradeSkill(data,m,s.id);
+  }
+  if(!learnBlock(data,m,skill))learnSkill(data,m,skill.id);
+  for(let i=1;i<level;i++)if(!upgradeSkillBlock(data,m,skill))upgradeSkill(data,m,skill.id);
+  if(learnedSkillLevel(m,skill)!==level)return {error:'fixture could not reach the selected skill level'};
+  m.loadout={actions:[],passives:[],ultimate:null};
+  const equip=equipBlock(data,m,skill);
+  if(equip)return {error:equip};
+  equipSkill(data,m,skill.id);
+  g.party.forEach((a,i)=>{a.hp=Math.max(1,Math.floor(maxHp(data,a)*.55));a.mp=i===actor?maxMp(data,a):Math.floor(maxMp(data,a)*.45);});
+  const kinds=skill.effect.rules?.condition_damage?.flatMap(c=>c.types??[])??[];
+  const match=kinds.length?[...data.monsters.values()].find(x=>x.types?.some(t=>kinds.includes(t))):null;
+  const archetypes=[match?.id??'slime','slime','slime'];
+  g.items={potion:3,ether:3,revive_salts:3};
+  const enemies=archetypes.map((id,i)=>({...makeEnemy(data,id),hp:4000-i*500,maxHp:6500,evasion:0,boss:boss&&i===0}));
+  const create = (g,enemies)=>createBattle(data,g,{horizonMpBudget:horizonAllowance(data,g),firstBattle:true,enemies,seed});
+  const b=create(g,structuredClone(enemies));
+  b.round=1;
+  m.ultimateGauge=100;
+  m.mp=maxMp(data,m);
+  if(skill.kind==='revive'||skill.effect.rules?.revive||skill.effect.rules?.sovereign?.revive)g.party[2].hp=0;
+  return {g,m,b,skill,enemies,seed};
+}
+function open(f){
+  f.b.turn=null;
+  f.b.queue=[{side:'ally',i:actor}];
+  assert.deepEqual(nextTurn(data,f.g,f.b),{side:'ally',i:actor});
+  return prepareQuizAction(data,f.g,f.b);
+}
+function read(f){
+  const {g,b}=f;
+  return {party:g.party.map(m=>[m.hp,m.mp]),gold:g.gold,items:g.items,materials:g.storage.materials,
+    enemies:b.enemies.map(({hp,mp,statuses,buffs,debuffs,masterEffects,curseMarks,civicMarks,industryResists,masterDebuffs,gardenMarks,weak,stolen})=>
+      ({hp,mp,statuses,buffs,debuffs,masterEffects,curseMarks,civicMarks,industryResists,masterDebuffs,gardenMarks,weak,stolen})),
+    allies:b.allies.map(({advancedAction,masterOpportunity,normalSkillReady,lastMasterAttack,...gameplay})=>gameplay),
+    mechanics:b.allies.map(a=>Object.fromEntries(Object.entries(a).filter(([k])=>
+      /^(masterEffects|buffs|statuses|puppet|machine|companion|clones|supply|industryPrep|industryReplace|weaponEnchant|loaded|imbue|stance|cover|ward|focus|markedPartyDamage|prayer|reagents|dish|relic|jump|song|dance|rhythm|anger|soul|tacticsShieldCounter|tacticsTarget|duel|decoy|familiar|strategistOrder)$/.test(k)))),
+    targets:g.party.map((m,i)=>i===actor?[m.hp]:[m.hp,m.mp]),
+    shared:{field:b.field,partyBuffs:b.partyBuffs,delayed:b.delayed,meal:b.gardenMealQueue,forecast:b.natureForecasts,horizon:b.horizonForecasts,partySong:b.partySong,budget:b.horizonMpBudget},
+    knowledge:g.catalog?.affinities};
+}
+function probe(f, action){
+  const {g,m,b,skill}=f;
+  const before=structuredClone(read(f)), mp=m.mp, ex=m.ultimateGauge;
+  let r;
+  const events=collectBattleHits(b,()=>{
+    setPending(b,action,{answerIndex:0,wordId:'step13-probe'});
+    r=resolvePending(data,g,b,true);
+  },{recoveries:true});
+  return {blocked:r?.blocked??null,events,mp:mp-m.mp,ex:ex-m.ultimateGauge,
+    changed:Object.keys(before).filter(k=>!equal(before[k],read(f)[k])),log:b.log.slice(-5)};
+}
+function preparePriority(f){
+  const {skill,g,m,b}=f, suffix=skill.id.slice(-3);
+  const nativeSetup=(kind, options={})=>{
+    const id='V2-'+skill.job+'-'+kind;
+    const prep=data.skills.get(id);
+    if(!prep||equipBlock(data,m,prep))return false;
+    equipSkill(data,m,id);
+    try{
+      if(!open(f))return false;
+      const entry=actionOptions(data,g,b,actor).skills.find(x=>x.skill.id===id);
+      if(!entry||entry.reason)return false;
+      const a={type:'skill',skillId:id,target:0,...(entry.elements?.length?{element:entry.elements[0]}:{}),...options};
+      return !probe({...f,skill:prep},a).blocked;
+    }finally{
+      m.loadout.actions=m.loadout.actions.filter(x=>x!==id);
+      m.mp=maxMp(data,m);m.ultimateGauge=100;
+    }
+  };
+  if(skill.job==='puppeteer'&&['A02','A03','A04','A05','A06','A08','A09'].includes(suffix)){
+    if(nativeSetup('A01')&&suffix==='A05'&&b.allies[actor].puppet)b.allies[actor].puppet.hp=1;
+  }
+  if(skill.job==='machinist'&&['A02','A03','A04','A06','A07','A08','A09'].includes(suffix)){
+    if(nativeSetup('A01')&&suffix==='A07'&&b.allies[actor].machine)b.allies[actor].machine.hp=1;
+  }
+  if(skill.job==='archaeologist'&&['A05','A08','A09'].includes(suffix))nativeSetup('A01');
+  const matrix={
+    'bard-A09':'A01','paladin-A05':'A02','berserker-A04':'A03','berserker-A05':'A03',
+    'elementalist-A07':'A01','elementalist-A08':'A01','ninja-A02':'A01',
+    'dancer-A06':'A01','dancer-A09':'A01','witch-A05':'A02','witch-A07':'A02','witch-A09':'A02',
+    'gladiator-A07':'A01','spellblade-A06':'A01','spellblade-A07':'A01','druid-A04':'A01',
+    'bounty_hunter-A07':'A01','necromancer-A02':'A01','necromancer-A09':'A01',
+    'astrologer-A06':'A01','astrologer-A07':'A01','beastmaster-A03':'A01','beastmaster-A04':'A01',
+    'beastmaster-A05':'A01','beastmaster-A06':'A01','beastmaster-A09':'A01',
+    'jester-A03':'A01','jester-A07':'A01','jester-A08':'A01','jester-A09':'A01','cook-A06':'A03',
+  };
+  const key=skill.job+'-'+suffix, method=matrix[key];
+  if(method)nativeSetup(method);
+  if(key==='berserker-A04'){
+    const rage=data.skills.get('V2-berserker-P01');
+    if(!equipBlock(data,m,rage))equipSkill(data,m,rage.id);
+    WeaponAttack(f);
+    m.mp=maxMp(data,m);
+  }
+  if(f.passiveId==='V2-cook-P04'&&/^A0[345789]$/.test(suffix))nativeSetup('A01');
+  // Controlled target states; the audited action still must pass native gates.
+  if(key==='beastmaster-A06'&&b.allies[actor].companion)b.allies[actor].companion.hp=1;
+  if(key==='jester-A07'&&b.allies[actor].decoy)b.allies[actor].decoy.hp=1;
+  if(key==='apothecary-A10')b.enemies[0].statuses.poison={turns:3,n:1};
+  const toCure={
+    'apothecary-A02':'poison','apothecary-A03':'blind','shrine_maiden-A06':'poison',
+    'shrine_maiden-A12':'doom','saint-A04':'poison',
+  }[key];
+  if(toCure)b.allies[1].statuses[toCure]={turns:3,n:1};
+  if(['gambler-A03','dragoon-A06'].includes(key)){
+    const id='V2-'+skill.job+'-A02';
+    if(!equipBlock(data,m,data.skills.get(id)))equipSkill(data,m,id);
+  }
+}
+function active(f,prep=true){
+  const {g,m,b,skill}=f;
+  if(prep)preparePriority(f);
+  if(!open(f))return {result:'not-tested',reason:'actor cannot act'};
+  const a=actionOptions(data,g,b,actor),entry=skill.isFinal?a.ultimate:a.skills.find(x=>x.skill.id===skill.id);
+  if(!entry||entry.reason)return {result:'not-tested',reason:entry?.reason||'not offered'};
+  const action={type:'skill',skillId:skill.id};
+  if(entry.elements?.length)action.element=entry.elements[0];
+  const resource=entry.natureChoices?.[0];
+  if(resource)action.resourceIndex=resource.index;
+  const enemyReasons={...entry.targetReasons,...resource?.targetReasons};
+  if([...entry.itemChoices,...entry.civicItems].length)action.itemId=[...entry.itemChoices,...entry.civicItems][0].id;
+  const r=skill.effect.rules??{}, t=targetKind(data,action,m,b);
+  if(r.proxy_attack||r.civic_transfer||r.move_blessing)action.sourceTarget=1;
+  if(t==='ally'||t==='allies')action.target=[1,2,3,4,5,actor].find(i=>g.party[i].hp>0&&!entry.allyTargetReasons?.[i]&&i!==action.sourceTarget)??-1;
+  else if(t==='ko_ally')action.target=2;
+  else if(t==='self')action.target=actor;
+  else action.target=b.enemies.findIndex((x,i)=>x.hp>0&&!enemyReasons[i]);
+  if(r.proxy_attack)action.secondaryTarget=action.target;
+  if(action.target<0)return {result:'not-tested',reason:'no eligible fixture target',targetKind:t};
+  if(skill.effect.select_targets)action.targets=b.enemies.flatMap((x,i)=>x.hp>0&&!entry.targetReasons?.[i]?[i]:[]).slice(0,skill.effect.target_limit??3);
+  const effect=probe(f,action);
+  return {result:effect.blocked?'needs-target-check':effect.events.length||effect.changed.some(k=>!['party','allies'].includes(k))?'effect-observed':'resolver-only',targetKind:t,effect};
+}
+function passive(f){
+  const twin=g=>{
+    const m=g.party[actor],b=createBattle(data,g,{enemies:structuredClone(f.enemies),seed:f.seed,firstBattle:true,horizonMpBudget:horizonAllowance(data,g)});
+    b.round=1;
+    return {...f,g,m,b};
+  };
+  const subject=structuredClone(f.g), control=structuredClone(f.g);
+  control.party[actor].loadout.passives=[];
+  const left=twin(subject),right=twin(control);
+  const stat=p=>({stats:battleStats(data,p.g,p.b,actor),mod:memberMods(data,p.m)});
+  const special=f.skill.id;
+  for(const p of [left,right]){
+    if(special==='V2-dark_knight-P04')p.m.hp=Math.floor(maxHp(data,p.m)*.25);
+    if(special==='V2-dark_knight-P08')p.b.enemies[0].statuses.fear={turns:3,n:1};
+  }
+  const wearing=stat(left), ctrl=stat(right);
+  const diffs=Object.keys(wearing.stats).filter(k=>!equal(wearing.stats[k],ctrl.stats[k]));
+  const ruleMods=Object.keys(wearing.mod).filter(k=>!equal(wearing.mod[k],ctrl.mod[k]));
+  const beforeLeft=structuredClone(read(left)), beforeRight=structuredClone(read(right));
+  const visible=(a,b)=>!equal(a.events,b.events) || a.mp!==b.mp;
+  const keys=['mechanics','shared','targets','enemies'];
+  const entryEvidence=keys.filter(k=>!equal(beforeLeft[k],beforeRight[k]));
+  const a=WeaponAttack(left), b=WeaponAttack(right);
+  const delta=a&&b&&visible(a,b);
+  const measurable={statKeys:diffs,modKeys:ruleMods,entryEvidence,normalAttackEvidence:delta};
+  if(diffs.length||delta||entryEvidence.length)return {result:'effect-observed',...measurable};
+  for(const frac of [.2,.8]){
+    const L=twin(structuredClone(subject)),R=twin(structuredClone(control));
+    const incoming=p=>{
+      p.g.party.forEach((m,i)=>{m.hp=i===actor?Math.ceil(maxHp(data,m)*frac):0;});
+      p.m.mp=Math.floor(maxMp(data,p.m)*frac);
+      p.b.queue=[{side:'enemy',i:0},{side:'ally',i:actor}];
+      return collectBattleHits(p.b,()=>nextTurn(data,p.g,p.b),{recoveries:true});
+    };
+    const a=incoming(L),b=incoming(R);
+    if(!equal(a,b))return {result:'effect-observed',...measurable,triggerAction:'enemy attack against the bearer',hpAndMpFraction:frac,impact:{with:a,without:b}};
+  }
+  const firstOrder=p=>{
+    p.b.round=0;
+    p.b.queue=[];
+    const turn=nextTurn(data,p.g,p.b);
+    return [turn,...p.b.queue].map(({side,i})=>[side,i]);
+  };
+  const one=firstOrder(twin(structuredClone(subject))), other=firstOrder(twin(structuredClone(control)));
+  if(!equal(one,other))return {result:'effect-observed',...measurable,triggerAction:'real opening turn ordering',impact:{with:one,without:other}};
+  for(const action of jobSkills(data,f.m.job,f.m).filter(x=>!x.isFinal&&x.kind!=='passive')){
+    const withPassive=twin(structuredClone(f.g)), withoutPassive=twin(structuredClone(control));
+    if([withPassive,withoutPassive].some(p=>equipBlock(data,p.m,action)))continue;
+    for(const p of [withPassive,withoutPassive]){
+      p.skill=action;p.passiveId=special;equipSkill(data,p.m,action.id);
+      if(special==='V2-dark_knight-P03'&&action.id.endsWith('-A02'))p.b.enemies[0].def=2250;
+      if(special==='V2-merchant-P04')p.m.mp=Math.floor(maxMp(data,p.m)*.3);
+    }
+    const a=active(withPassive), b=active(withoutPassive);
+    if(!a.effect||!b.effect||a.effect.blocked||b.effect.blocked)continue;
+    const L=read(withPassive), R=read(withoutPassive);
+    const changed=keys.filter(k=>!equal(L[k],R[k]));
+    if(visible(a.effect,b.effect)||changed.length)
+      return {result:'effect-observed',...measurable,triggerAction:action.id,changed,
+        mpDelta:a.effect.mp-b.effect.mp,impact:{with:a.effect.events,without:b.effect.events}};
+  }
+  return {result:'not-tested',...measurable,reason:'needs dedicated passive trigger (aggregated modifier alone not proof)'};
+}
+function WeaponAttack(f){
+  return open(f)?probe(f,{type:'attack',target:0}):null;
+}
+const out=[];
+for(const skill of all.filter(s=>!only.length||only.includes(s.job))){
+  const max=skillMaxLevel(skill), levels=[];
+  for(const level of new Set([1,max])){
+    const attempts=[];
+    for(const seed of [41,2027,930217]){
+      const row=setup(skill,level,{seed});
+      const evidence=row.error?{result:'not-tested',reason:row.error}:skill.kind==='passive'?passive(row):active(row);
+      attempts.push({seed,...evidence});
+      if(evidence.result==='effect-observed'||row.error)break;
+      if(evidence.result==='not-tested'&&skill.kind!=='passive')break;
+    }
+    levels.push({level,...attempts.at(-1),attempts:attempts.map(({seed,result,reason})=>({seed,result,reason}))});
+  }
+  out.push({id:skill.id,job:skill.job,name:skill.name,kind:skill.isFinal?'ultimate':skill.kind,levels});
+}
+console.log(JSON.stringify(out));
