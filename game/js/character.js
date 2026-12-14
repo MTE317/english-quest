@@ -649,7 +649,7 @@ function stagedRecommendationOffense(data, member, stats, skills, jobChangeProfi
     if (base === 'def') reference = stats.def;
     else if (rules.no_weapon_power || ['str', 'dex', 'spd', 'luk'].includes(base))
       reference = stats[base] ?? stats.str;
-    else if (base === 'weapon') reference = preview.ref(rules.hybrid_mag_rate ?? 0);
+    else if (base === 'weapon') reference = preview.ref(member.equip.weapon, rules.hybrid_mag_rate ?? 0);
     else if (base === 'mag') reference = preview.spell + (rules.scythe_spell ? scytheSpellPower(data, member) : 0);
     else if (base === 'phys') reference = (effect.beststat ? Math.max(stats.str, stats.mag) : stats.str) + stats.attack * 0.8;
     else continue;

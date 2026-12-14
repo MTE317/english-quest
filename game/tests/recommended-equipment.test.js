@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
-import { makeGear, equipRecommended, canEquip, SLOTS, computeStats } from '../js/character.js';
+import { makeGear, equipRecommended, canEquip, SLOTS, computeStats, equipmentAttackPreview } from '../js/character.js';
 import { changeJob, learnAndEquipSkill, skillWeaponBlock } from '../js/growth.js';
 import { equipmentWeight } from '../js/equipment-weight.js';
 import { unlockJob } from '../js/temple.js';
@@ -189,21 +189,51 @@ for (const locked of [false,true]) test(`重量制の精霊術士：合法な胴
   const intact = structuredClone(other);
   equipRecommended(preview, game, member);
   assert.equal(member.equip.weapon?.uid, 69);
-  assert.equal(member.equip.arm?.uid, 52);
   const weight = equipmentWeight(preview, member);
   assert.equal(weight.ok, true);
   assert.equal(weight.cap, 12);
   if (!locked) {
     assert.equal(member.equip.body?.uid, 56);
+    assert.equal(member.equip.arm?.uid, 52);
     assert.equal(weight.total, 12);
     const {def,res,hp,mp} = computeStats(preview, member);
     assert.deepEqual({def,res,hp,mp}, {def:55,res:75,hp:247,mp:70});
   } else {
     assert.equal(member.equip.body, null);
+    // Correctly evaluating the equipped bow favors the legal helmet/arm pair
+    // here instead of buying extra MAG/MP with the heavier arm item alone.
+    assert.equal(member.equip.head?.uid, 15);
+    assert.equal(member.equip.arm?.uid, 16);
+    assert.equal(weight.total, 11);
+    const {def,res,hp,mp} = computeStats(preview, member);
+    assert.deepEqual({def,res,hp,mp}, {def:46,res:67,hp:242,mp:59});
     assert.ok(storage.gear.some(g => g.uid === 56), '固定された空欄に胴防具を追加しない');
   }
   assert.ok(protectedSkills.every(skill => !skillWeaponBlock(preview, member, skill)));
   assert.deepEqual(owned(), existingUids);
   assert.deepEqual(game.party[1], intact);
   assert.equal(equipRecommended(preview, game, member), 0);
+});
+
+test('公開戦士の装備推薦は素手のSTRだけでなく装備中の武技力を比べる', async () => {
+  const live = await loadLiveData();
+  const game = createNewGame(live,defaultPartySpecs(live));
+  const member = game.party.find(row=>row.job==='warrior');
+  member.ap = 100;
+  const id = 'V2-warrior-A01';
+  learnAndEquipSkill(live,member,id);
+  const main = makeGear(game,'cr1_sword',{effectSchema:2,affixGeneration:2});
+  const misleading = makeGear(game,'sword_t1',{affixes:{STR:2},effectSchema:2,affixGeneration:2});
+  // The only choice is the primary sword; no other slot can affect the score.
+  member.equip.weapon = main;
+  member.equipmentLocks = Object.fromEntries(SLOTS.filter(slot=>slot!=='weapon').map(slot=>[slot,true]));
+  game.storage.gear = [misleading];
+  const alternative = {...member,equip:{...member.equip,weapon:misleading}};
+  assert.equal(skillWeaponBlock(live,member,live.skills.get(id)),'');
+  assert.equal(skillWeaponBlock(live,alternative,live.skills.get(id)),'');
+  assert.ok(computeStats(live,alternative).str>computeStats(live,member).str);
+  assert.ok(equipmentAttackPreview(live,member).weaponBase>equipmentAttackPreview(live,alternative).weaponBase);
+  assert.ok(equipmentAttackPreview(live,member).normal>equipmentAttackPreview(live,alternative).normal);
+  equipRecommended(live,game,member);
+  assert.equal(member.equip.weapon.uid,main.uid);
 });

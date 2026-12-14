@@ -1,0 +1,5 @@
+id,status,before,after,test
+V2-berserker-P03,問題あり・修正済み,両手武器で単発攻撃してもダメージ差なし,自発の両手武器単発なら強化・片手武器には不適用,game/tests/berserker-voluntary-passives.test.js
+V2-berserker-P04,問題あり・修正済み,被弾フラグを消費しても次の自発攻撃にダメージ差なし,実際の被弾後の1回だけ通常攻撃または武器技を強化,game/tests/berserker-voluntary-passives.test.js
+V2-samurai-P01,問題あり・修正済み,構え切替で付与マークは発生するが次の攻撃にダメージ差なし,切替後の次の自発直接攻撃だけ増加,game/tests/samurai-voluntary-stance.test.js
+V2-samurai-A07,問題あり・修正済み,踏み込み後の武器技能に命中補正が適用されない,同じ動作・乱数の比較で次の武器技能の命中が増える,game/tests/samurai-voluntary-stance.test.js

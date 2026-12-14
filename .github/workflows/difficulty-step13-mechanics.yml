@@ -1,0 +1,48 @@
+name: Difficulty STEP13 remaining passive mechanics
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened]
+    paths:
+      - '.github/workflows/difficulty-step13-mechanics.yml'
+permissions:
+  contents: read
+jobs:
+  native-conditions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - shell: bash
+        env:
+          EQ13_PASSIVE_CONTEXTS: '4'
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          q=game/verification/difficulty-step13
+          mkdir -p evidence
+          ids=$(python - "$q" "$SHARD" <<'PY'
+          import csv, sys
+          q,shard=sys.argv[1],int(sys.argv[2])
+          with open(q+'/skill-evidence.csv') as f:
+              ids={x['id'] for x in csv.DictReader(f) if x['kind']=='passive' and not x['focusedLv1'] and x['Lv1']!='effect-observed'}
+          with open(q+'/initial-supplemental-evidence.csv') as f:
+              ids-={x['id'] for x in csv.DictReader(f) if x['level']=='1' and x['matched_result']=='effect-observed'}
+          print(','.join(x for i,x in enumerate(sorted(ids)) if i%6==shard))
+          PY
+          )
+          test -n "$ids"
+          EQ13_SKILL_IDS="$ids" node "$q/skill-probe.mjs" > "evidence/mechanics-$SHARD.json"
+          python "$q/supplemental-ledger.py" "$q/skill-evidence.csv" "evidence/mechanics-$SHARD.json" > "evidence/mechanics-$SHARD.csv"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq13-mechanics-${{ matrix.shard }}
+          path: evidence/
+          if-no-files-found: error

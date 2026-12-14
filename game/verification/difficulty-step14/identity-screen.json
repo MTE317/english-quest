@@ -1,0 +1,119 @@
+{
+  "scope": "public refreshed-route common pool +0 only; same category, weight, hands, attribute and fixed-effect types; fixed effects compared only where monotonic or identical; not proof at all rolls",
+  "version": 2,
+  "report": [
+    {
+      "star": 1,
+      "brands": 106,
+      "eligible": 106,
+      "skipped": [],
+      "orderedEqualProfiles": 0,
+      "numericCandidates": []
+    },
+    {
+      "star": 2,
+      "brands": 138,
+      "eligible": 138,
+      "skipped": [],
+      "orderedEqualProfiles": 2,
+      "numericCandidates": []
+    },
+    {
+      "star": 3,
+      "brands": 106,
+      "eligible": 106,
+      "skipped": [],
+      "orderedEqualProfiles": 4,
+      "numericCandidates": [
+        {
+          "kind": "staff",
+          "a": "w3_staff_heal",
+          "b": "cr3_staff",
+          "aName": "泉脈の杖",
+          "bName": "古文の癒し杖",
+          "delta": {
+            "spell": 0,
+            "weapon": 0
+          },
+          "fixedDelta": {
+            "HEAL_POWER": 1,
+            "MND": 0
+          },
+          "equalAccessWeight": true,
+          "profile": [
+            "weapon",
+            "staff",
+            3,
+            1,
+            null,
+            [
+              "HEAL_POWER",
+              "MND"
+            ]
+          ]
+        },
+        {
+          "kind": "medium:arm",
+          "a": "cr_map3_coral_armguard",
+          "b": "affinity_cr_map3_coral_armguard",
+          "aName": "珊瑚の腕甲",
+          "bName": "珊瑚の腕甲",
+          "delta": {
+            "def": 0,
+            "hp": 0,
+            "mp": 0,
+            "res": 0
+          },
+          "fixedDelta": {
+            "ELEM_RES:thunder": 0,
+            "ELEM_RES:water": 1
+          },
+          "equalAccessWeight": true,
+          "profile": [
+            "arm",
+            null,
+            2,
+            null,
+            null,
+            [
+              "ELEM_RES:thunder",
+              "ELEM_RES:water"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "star": 4,
+      "brands": 97,
+      "eligible": 97,
+      "skipped": [],
+      "orderedEqualProfiles": 0,
+      "numericCandidates": []
+    },
+    {
+      "star": 5,
+      "brands": 83,
+      "eligible": 83,
+      "skipped": [],
+      "orderedEqualProfiles": 0,
+      "numericCandidates": []
+    },
+    {
+      "star": 6,
+      "brands": 81,
+      "eligible": 81,
+      "skipped": [],
+      "orderedEqualProfiles": 0,
+      "numericCandidates": []
+    },
+    {
+      "star": 7,
+      "brands": 78,
+      "eligible": 78,
+      "skipped": [],
+      "orderedEqualProfiles": 0,
+      "numericCandidates": []
+    }
+  ]
+}

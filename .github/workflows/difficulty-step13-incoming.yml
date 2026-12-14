@@ -1,0 +1,33 @@
+name: Difficulty STEP13 matched incoming effects
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened]
+    paths:
+      - '.github/workflows/difficulty-step13-incoming.yml'
+permissions:
+  contents: read
+jobs:
+  incoming:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - shell: bash
+        env:
+          EQ13_PASSIVE_CONTEXTS: '2'
+          EQ13_SKILL_IDS: 'V2-black_mage-P01,V2-knight-P01,V2-knight-P03,V2-knight-P04,V2-knight-P05,V2-knight-P06,V2-hero-P04,V2-black_mage-P04,V2-pirate-P04,V2-paladin-P03,V2-paladin-P05,V2-hexer-P05,V2-ascetic-P03,V2-dragoon-P03,V2-saint-P04,V2-necromancer-P03,V2-demon_lord-P03,V2-demon_lord-P05,V2-onmyoji-P05'
+        run: |
+          set -euo pipefail
+          q=game/verification/difficulty-step13
+          mkdir -p evidence
+          node "$q/skill-probe.mjs" > evidence/incoming.json
+          python "$q/supplemental-ledger.py" "$q/skill-evidence.csv" evidence/incoming.json > evidence/incoming.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq13-incoming
+          path: evidence/
+          if-no-files-found: error
