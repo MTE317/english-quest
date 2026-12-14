@@ -189,17 +189,24 @@ for (const locked of [false,true]) test(`重量制の精霊術士：合法な胴
   const intact = structuredClone(other);
   equipRecommended(preview, game, member);
   assert.equal(member.equip.weapon?.uid, 69);
-  assert.equal(member.equip.arm?.uid, 52);
   const weight = equipmentWeight(preview, member);
   assert.equal(weight.ok, true);
   assert.equal(weight.cap, 12);
   if (!locked) {
     assert.equal(member.equip.body?.uid, 56);
+    assert.equal(member.equip.arm?.uid, 52);
     assert.equal(weight.total, 12);
     const {def,res,hp,mp} = computeStats(preview, member);
     assert.deepEqual({def,res,hp,mp}, {def:55,res:75,hp:247,mp:70});
   } else {
     assert.equal(member.equip.body, null);
+    // Correctly evaluating the equipped bow favors the legal helmet/arm pair
+    // here instead of buying extra MAG/MP with the heavier arm item alone.
+    assert.equal(member.equip.head?.uid, 15);
+    assert.equal(member.equip.arm?.uid, 16);
+    assert.equal(weight.total, 11);
+    const {def,res,hp,mp} = computeStats(preview, member);
+    assert.deepEqual({def,res,hp,mp}, {def:46,res:67,hp:242,mp:59});
     assert.ok(storage.gear.some(g => g.uid === 56), '固定された空欄に胴防具を追加しない');
   }
   assert.ok(protectedSkills.every(skill => !skillWeaponBlock(preview, member, skill)));
