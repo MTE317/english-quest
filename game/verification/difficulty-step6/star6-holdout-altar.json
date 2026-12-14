@@ -1,0 +1,16 @@
+{
+  "orion-hp-7500": {
+    "6": {
+      "map4_canopy_orion": {
+        "hp": 7500
+      }
+    }
+  },
+  "caeloth-mag-1130": {
+    "6": {
+      "map4_canopy_caeloth": {
+        "mag": 1130
+      }
+    }
+  }
+}
