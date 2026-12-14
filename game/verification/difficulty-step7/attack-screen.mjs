@@ -1,7 +1,7 @@
 // Paired native, paid single-action screen with the verified STEP5 reference corpus.
-// Usage: node attack-screen.mjs replay.jsonl.gz attack-results.json [samplesPerStage=2]
+// Usage: node attack-screen.mjs replay.jsonl.gz attack-results.json [samplesPerStage=2] [direct|exchange] [candidate.json]
 import assert from 'node:assert/strict';
-import {writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
 import {actionOptions,collectBattleHits,createBattle,elementMul,resolvePending,setPending,targetKind} from '../../js/battle.js';
 import {maxHp,maxMp} from '../../js/character.js';
 import {exchangeEssences,exchangeMixedEssences} from '../../js/essence-exchange.js';
@@ -12,15 +12,25 @@ import {seedFor} from '../difficulty-step5/replay-combat.mjs';
 import {liveStats} from '../difficulty-step6/profiles.mjs';
 import {formations} from '../star-winrate/measure.mjs';
 
-const [input,out,maxStates='2',sourcing='direct']=process.argv.slice(2);
+const [input,out,maxStates='2',sourcing='direct',candidatePath]=process.argv.slice(2);
 assert(['direct','exchange'].includes(sourcing));
 assert(input&&out&&Number(maxStates)>=1);
 const data=liveStats(await loadLiveData());
 const historical=readSnapshots(input).filter(s=>!s.diary);
-const items=[...data.items.values()].filter(x=>x.effect==='alchemy_attack');
+const subset=(key,allowed)=>{
+ const chosen=process.env[key]?.split(',').filter(Boolean)??allowed;
+ assert(chosen.length&&chosen.every(x=>allowed.includes(x)),key);return new Set(chosen);
+};
+const selectedStars=subset('EQ7_ATTACK_STARS',['1','2','3','4','5','6','7']);
+const items=[...data.items.values()].filter(x=>x.effect==='alchemy_attack'&&selectedStars.has(String(x.alchemyV2.star)));
 const recipesByItem=new Map(data.alchemyRecipes.map(r=>[r.result,r]));
-const multipliers=[.5,.75,1,1.25,1.5];
-const stages=['S0','S1','S2','S3','S4'];
+const candidate=candidatePath?JSON.parse(readFileSync(candidatePath,'utf8')):null;
+const exactPower=i=>candidate?.[i.id]??candidate?.[i.target==='enemies'?'area':'single']?.[i.alchemyV2.star-1];
+if(candidate)assert(items.every(i=>Number.isSafeInteger(exactPower(i))&&exactPower(i)>0),'C candidate must cover every screened ID');
+const multipliers=candidate?[.5,.75,1,1.25,1.5,'C']:[.5,.75,1,1.25,1.5];
+const stages=subset('EQ7_ATTACK_STAGES',['S0','S1','S2','S3','S4']);
+const pack=process.env.EQ7_ATTACK_PACK??'typical';
+assert(['typical','largest'].includes(pack));
 function sourcingPlan(s,recipe){
   if(s.game.items[recipe.result]>0)return {kind:'owned'};
   const g={...s.game,gold:s.goldSpendable??s.game.gold};
@@ -110,8 +120,9 @@ function benchmarks(g,b,target,seeds){
 
 const catalog=[];
 for(let star=1;star<=7;star++){
+  if(!selectedStars.has(String(star)))continue;
   for(const node of data.worldRoutes.nodes.filter(n=>n.rank===star&&!n.pending)){
-    const pools=formations(data,node,6,7);
+    const pools=formations(data,node,pack==='largest'?32:6,7);
     for(const [role,rows] of Object.entries(pools))for(const row of rows){
       catalog.push({star,node:node.id,role,...row});
     }
@@ -121,6 +132,10 @@ const cases=[],coverage=[];
 for(const item of items){
   const {star,key:el}=item.alchemyV2, recipe=recipesByItem.get(item.id);
   assert(recipe);
+  const arms=multipliers.map(m=>{
+    const power=m==='C'?exactPower(item):Math.round(item.value*m);
+    return {...data,items:new Map(data.items).set(item.id,{...item,value:power})};
+  });
   const available=catalog.filter(r=>r.star===star);
   const examples=[];
   for(const affinity of ['weak','neutral','resist','immune']){
@@ -130,7 +145,7 @@ for(const item of items){
         const matched=f.foes.map((e,i)=>[elementMul(data,e,el),i]).filter(([n])=>byAffinity(n));
         return matched.length?[{...f,focus:matched[0][1]}]:[];
       });
-      const chosen=choices.sort((a,b)=>a.role.localeCompare(b.role)|| (role==='normal'?Math.abs(a.foes.length-4)-Math.abs(b.foes.length-4):a.foes.length-b.foes.length))[0];
+      const chosen=choices.sort((a,b)=>a.role.localeCompare(b.role)|| (role==='normal'?(pack==='largest'?b.foes.length-a.foes.length:Math.abs(a.foes.length-4)-Math.abs(b.foes.length-4)):a.foes.length-b.foes.length))[0];
       if(chosen)examples.push({...chosen,affinity});
     }
   }
@@ -152,7 +167,6 @@ for(const item of items){
         const seeds=Array.from({length:5},(_,i)=>({rng:seedFor('step7',star,s.partySeed,f.node,f.seed,i),correct:i!==4}));
         const b=createBattle(data,g,{enemies:structuredClone(f.foes),seed:seeds[0].rng,firstBattle:true});
         const refs=benchmarks(g,b,f.focus,seeds);
-        const arms=multipliers.map(m=>({...data,items:new Map(data.items).set(item.id,{...item,value:Math.round(item.value*m)})}));
         for(const [j,seed] of seeds.entries()){
           const state={...b,rng:seed.rng};
           // Item power is actor-independent; actor 0 provides a consistent native action slot.
@@ -169,5 +183,5 @@ for(const item of items){
     }
   }
 }
-writeFileSync(out,JSON.stringify({multipliers,sourcing,coverage,cases},null,0)+'\n');
+writeFileSync(out,JSON.stringify({multipliers,candidate,sourcing,pack,coverage,cases},null,0)+'\n');
 console.log(JSON.stringify({attackItems:items.length,coverage:coverage.length,cases:cases.length,itemActions:cases.length*multipliers.length}));

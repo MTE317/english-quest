@@ -26,6 +26,7 @@ const snapshots=readSnapshots(process.argv[2]);
 const rows=[];
 const sites=process.env.EQ7_SUPPORT_SITES?.split(',')??focus;
 const extraProfiles=process.env.EQ7_SUPPORT_EXPERT==='1'?['expert']:[];
+const questionCap=Number(process.env.EQ7_SUPPORT_QCAP??180);
 const maxParties=Number(process.env.EQ7_SUPPORT_PARTIES??6), combatSeeds=Number(process.env.EQ7_SUPPORT_SEEDS??4);
 function prep(snapshot,id){
   const g=structuredClone(snapshot.game);
@@ -60,7 +61,7 @@ function run(base,node,formation,seed,id,arm){
  const b=createBattle(data,g,{enemies,seed,firstBattle:true,canFlee:false});
  const answers=rngFor(seed^0x5f3759df),ignore=new Set();
  let mark=null,questions=0,turns=0,hpLoss=0,mpSpend=0,uses=0,skills=0;
- while(!b.result&&questions<180&&turns++<1200){
+ while(!b.result&&questions<questionCap&&turns++<1200){
    const hp=g.party.map(m=>m.hp),mp=g.party.map(m=>m.mp);
    if(!nextTurn(data,g,b))break;
    if(!prepareQuizAction(data,g,b))continue;
