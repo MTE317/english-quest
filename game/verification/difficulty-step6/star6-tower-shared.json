@@ -1,0 +1,24 @@
+{
+  "arkon-mag-1270": {
+    "6": {
+      "map5_tower_arkon": {
+        "mag": 1270
+      }
+    }
+  },
+  "arkon-hp-11900": {
+    "6": {
+      "map5_tower_arkon": {
+        "hp": 11900
+      }
+    }
+  },
+  "arkon-mag-1270-hp-12500": {
+    "6": {
+      "map5_tower_arkon": {
+        "mag": 1270,
+        "hp": 12500
+      }
+    }
+  }
+}
