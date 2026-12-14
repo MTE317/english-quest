@@ -1,0 +1,3 @@
+id,status,before,after,test
+V2-berserker-P03,問題あり・修正済み,両手武器で単発攻撃してもダメージ差なし,自発の両手武器単発なら強化・片手武器には不適用,game/tests/berserker-voluntary-passives.test.js
+V2-berserker-P04,問題あり・修正済み,被弾フラグを消費しても次の自発攻撃にダメージ差なし,実際の被弾後の1回だけ通常攻撃または武器技を強化,game/tests/berserker-voluntary-passives.test.js

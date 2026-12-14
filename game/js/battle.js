@@ -1979,7 +1979,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   }
   if (base === 'weapon' && traits.vs_status && enemy.statuses[traits.vs_status.id]) pm += (traits.vs_status.mul ?? 1) - 1;
   if (!skill) pm += mods.normal_damage ?? 0;
-  if (usesSkillRefresh(data,m) && b.turn?.side==='ally' && b.turn.i===i && !reaction && (selectedNormal||weaponSkill(skill))) {
+  // The quiz resolver releases b.turn before calculating damage. Only the
+  // acting player's own attack may claim these bonuses, never a reaction.
+  if (usesSkillRefresh(data,m) && b.voluntaryActor===i && a.advancedAction?.executed && !reaction && (selectedNormal||weaponSkill(skill))) {
     if (a.hitWeaponNext>0) pm+=a.hitWeaponNext;
     if (!offhand && (!skill||!['all','random'].includes(skill.effect.tgt)) && hits.length===1 &&
         wdef && weaponHands(data,wdef,m.equipmentRulesGeneration)===2) pm+=ruleNumber(data,m,'two_handed_single');
