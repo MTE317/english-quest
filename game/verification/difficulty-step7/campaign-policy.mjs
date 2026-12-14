@@ -10,18 +10,19 @@ export const focus=Object.freeze({
  map5_abandoned_foundry:['fire','dot'],
  map5_central_elevator:['thunder','lock'],
  map5_ancient_city_heart:['dark','limit'],
- map5_sector_zero:['dark','dot'],
+ map5_sector_zero:['dark','weak'],
 });
 // These are strategy inputs, not edits to enemy affinities.
 const families=['attack_single','attack_aoe','debuff_mag','debuff_str','buff_res','buff_def','eres','sres'];
 const familyOf=id=>families.find(k=>id.startsWith(k+'_'));
 const alive=(b)=>b.enemies.flatMap((e,i)=>e.hp>0?[{e,i}]:[]);
+export const resistanceRecipeFits=(item,group)=>Boolean(group&&item?.effect==='resist_status_all'&&item.alchemyV2?.family==='sres_'+group);
 const shopIds=['hi_ether','hi_potion','revive_salts','ether','potion'];
 const fallbackActions=new Set(['attack','skill']);
 const damageKinds=new Set(['attack','damage','fixed_damage']);
 const sum=(xs)=>xs.reduce((a,b)=>a+b,0);
 export function step7Policy(data,game,arm,candidate={},mode="all"){
- const prep=arm==='B'||arm==='C', ledger={arm,mode,spend:[],applications:[],actions:[],unaffordable:0};
+ const prep=arm==='B'||arm==='C', ledger={arm,mode,spend:[],applications:[],wardEncounters:[],wardExposures:[],actions:[],unaffordable:0};
  if(arm==='C'){
   data={...data,items:new Map(data.items)};
   for(const [id,value] of Object.entries(candidate)){
@@ -35,7 +36,7 @@ export function step7Policy(data,game,arm,candidate={},mode="all"){
   const hint=focus[goal], f=familyOf(item.id);
   const [el,key]=hint??[];
   if(f==='eres')return el===item.alchemyV2.key||item.valueText?.startsWith(el+':')?10:-1;
-  if(f==='sres')return key&&item.valueText?.startsWith(key+':')?9:-1;
+  if(f==='sres')return resistanceRecipeFits(item,key)?9:-1;
   return {'attack_single':5,'attack_aoe':6,'debuff_mag':8,'debuff_str':7,'buff_def':5,'buff_res':6}[f]??-1;
  };
  const selects=family=>['attack','spam'].includes(mode)?family?.startsWith('attack_'):mode==='ward'?family==='eres'||family==='sres':
@@ -102,6 +103,25 @@ export function step7Policy(data,game,arm,candidate={},mode="all"){
    }
   }
  }
+ function recordEntry(run,b,meta){
+  if(!focus[meta.site]||!b.enemies.some(e=>e.boss&&!e.bounty))return;
+  const wards=Object.fromEntries(Object.entries(run.incense??{}).filter(([,v])=>v.battles>0).map(([k,v])=>[k,{id:v.itemId,battles:v.battles}]));
+  ledger.wardEncounters.push({...meta,foes:b.enemies.map(e=>e.monsterId),wards});
+ }
+ function recordEnemyAction(run,b,i,name,meta){
+  if(!focus[meta.site]||!b.enemies.some(e=>e.boss&&!e.bounty))return;
+  const e=b.enemies[i], skill=e.skillProfile?.skills?.find(x=>x.name===name);
+  const ailments=skill?.ailments?.map(e=>e.id)??[];
+  const item=data.items.get(run.incense?.status?.itemId);
+  const group=item?.alchemyV2?.family?.slice(5);
+  const match=ailments.filter(id=>({
+   dot:['poison','deadly_poison','burn','bleed'],
+   lock:['sleep','paralyze','freeze','stun','petrify','bind'],
+   limit:['fear','silence','seal','blind','confuse','charm','taunt'],
+   weak:['curse','mp_leak','doom'],
+  }[group]??[]).includes(id));
+  if(ailments.length)ledger.wardExposures.push({...meta,foe:e.monsterId,name,ailments,ward:item?.id??null,match});
+ }
  function choose(g,b,options,base,used){
   if(!prep||!fallbackActions.has(base.type)||base.type==='skill'&&!damageKinds.has(data.skills.get(base.skillId)?.kind))return base;
   const enemies=alive(b), boss=enemies.find(({e})=>e.boss||e.eliteId);
@@ -148,5 +168,5 @@ export function step7Policy(data,game,arm,candidate={},mode="all"){
     hpRemoved:sum(c.hp.map((hp,i)=>Math.max(0,hp-b.enemies[i].hp))),
     mpDelta:g.party[c.actor].mp-c.mp,values});
  }
- return {data,prepare,beforeBattle,choose,capture,observe,ledger};
+ return {data,prepare,beforeBattle,recordEntry,recordEnemyAction,choose,capture,observe,ledger};
 }

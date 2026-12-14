@@ -42,6 +42,8 @@ if(mode==='retreat')body=body.replace(nativeFlag,nativeFlag+",'--step2-gear-flow
 const anchor='try {\n  await writeFile(battleTemporary,battleBody';
 assert.equal(body.split(anchor).length,2,'STEP4 runner seam changed');
 const hooks=[
+ ["   let b=s.run.battle;","   let b=s.run.battle;\n   qa7.recordEntry(s.run,b,{site:r.dungeonId,battle:a.battles+1,trip:a.trips});"],
+ ["    if(!nextTurn(data,s.game,b,observedEnemyAction?{onEnemyAction:observedEnemyAction}:undefined))break;","    if(!nextTurn(data,s.game,b,{onEnemyAction:(i,name)=>{observedEnemyAction?.(i,name);qa7.recordEnemyAction(r,b,i,name,{site:r.dungeonId,battle:a.battles+1,trip:a.trips});}}))break;"],
  [" ...growthCases,"," ...Object.fromEntries(Object.entries(growthCases).map(([k,v])=>[k,{...v,rate:Number(process.env.EQ6_RATE)/100}])), "],
  [" s.startNew(createNewGame(data,defaultPartySpecs(data)));", 
   " s.startNew(createNewGame(data,compositionSpecs(data,process.env.EQ6_COMPOSITION)));"],

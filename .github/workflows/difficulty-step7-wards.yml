@@ -1,0 +1,61 @@
+name: STEP7 resistance wards with correct recipe selection
+on:
+  push:
+    branches: [review/difficulty-step7]
+    paths: ['.github/workflows/difficulty-step7-wards.yml']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          work=[]
+          def add(arm,profile,start,count=3,site='',mode='all'):
+            work.append(dict(arm=arm,profile=profile,start=start,count=count,site=site,mode=mode))
+          for arm in ('B','C'):
+            for profile in ('beginner','standard','expert'):
+              for start in (1,4,7,10):
+                add(arm,profile,start)
+            for site in ('map3_ocean_palace','map5_sealed_corridor','map5_abandoned_foundry','map5_central_elevator','map5_ancient_city_heart','map5_sector_zero'):
+              add(arm,'beginner' if site=='map5_sector_zero' else 'standard',21,site=site)
+          for start,count in ((1,2),(3,2),(6,1),(11,1)):
+            add('C','beginner',start,count,mode='ward')
+          print('matrix='+json.dumps(dict(include=work),separators=(',',':')))
+          PY
+  native:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test game/verification/difficulty-step7/campaign-policy.test.mjs
+      - name: Record matched ward before and during boss turns
+        env:
+          ARM: ${{ matrix.arm }}
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+          COUNT: ${{ matrix.count }}
+          SITE: ${{ matrix.site }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          mkdir observations
+          candidate=-
+          if [[ "$ARM" == C ]]; then candidate=game/verification/difficulty-step7/attack-candidate.json; fi
+          node game/verification/difficulty-step7/campaign-run.mjs "$PROFILE" "$START" "$COUNT" 300 80 0 balanced "$ARM" "$candidate" "$SITE" "$MODE" > "observations/ward-$ARM-$PROFILE-$START-${SITE:-main}-$MODE.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq7-ward-${{ strategy.job-index }}
+          path: observations/
+          if-no-files-found: error
