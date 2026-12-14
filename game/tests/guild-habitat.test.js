@@ -19,9 +19,9 @@ const create = () => {
 
 test('初期状態では草原だけ販売。贈与・購入済み権はなく、所持金不足や未発見では無変更', () => {
   const {data,game}=create();
-  assert.deepEqual(guildHabitatOffers(data,game), [{id:GRASSLAND,name:'川沿いの草原',price:150,purchased:false}]);
+  assert.deepEqual(guildHabitatOffers(data,game), [{id:GRASSLAND,name:'川沿いの草原',price:600,purchased:false}]);
   assert.throws(()=>buyGuildHabitat(data,game,CASTLE),/未発見|まだ発見/);
-  game.gold=149;
+  game.gold=599;
   const before=structuredClone(game);
   assert.throws(()=>buyGuildHabitat(data,game,GRASSLAND),/所持金/);
   assert.deepEqual(game,before);
@@ -121,7 +121,7 @@ test('MAP1の価格は発見すると固定IDで出る。未設定の将来IDを
   const {data,game}=create();
   game.worldJourney.seen=data.worldRoutes.nodes.map(n=>n.key);
   const fees=Object.fromEntries(guildHabitatOffers(data,game).map(o=>[o.id,o.price]));
-  assert.deepEqual(fees,{map1_grassland:150,map1_well:300,map1_woods:225,map1_old_road:225,map1_hill:300,map1_highway:225,map1_field:225,map1_valley:1200,map1_castle:3450});
+  assert.deepEqual(fees,{map1_grassland:600,map1_well:1200,map1_woods:900,map1_old_road:900,map1_hill:1200,map1_highway:900,map1_field:900,map1_valley:4800,map1_castle:13800});
   delete data.balance.guild_habitat.fees[CASTLE];
   assert.throws(()=>buyGuildHabitat(data,game,CASTLE),/準備中/);
 });
@@ -134,10 +134,11 @@ test('MAP2〜5全36地点は発見後だけ承認済みの固定額で買え、�
   session.startNew(game);
   const nodes=data.worldRoutes.nodes.filter(n=>n.region>=2);
   const fees=data.balance.guild_habitat.fees;
-  assert.equal(fees.map2_sluice_ruins,375);
-  assert.equal(fees.map5_sector_zero,9750);
+  assert.equal(fees.map2_sluice_ruins,1500);
+  assert.equal(fees.map5_sector_zero,39000);
   assert.equal(nodes.length,36);
   assert.equal(Object.keys(data.balance.guild_habitat.fees).length,45);
+  assert.equal(Object.values(fees).reduce((sum,fee)=>sum+fee,0),321600);
   assert.deepEqual(guildHabitatOffers(data,session.game).map(o=>o.id),[GRASSLAND]);
   assert.throws(()=>buyGuildHabitat(data,session.game,nodes[0].id),/未発見|まだ発見/);
   for(const n of nodes){
