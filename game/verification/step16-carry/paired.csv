@@ -1,0 +1,7 @@
+seed,sha,profile,policy,battles,questions,wipes,finalBossWon,rolled,banked,wiped,rolledButUnsettled,updates,ownedForFirstFinal,firstUsefulFight,noLegalFeatherFight,featherUsedFight,preparedGold,preparedMana,upperSalvageIfAllNeverEquippedBanked
+1,"ea891e742371cb57a795eb161eadcbf564c4d22f","standard","early-feather",172,2111,5,true,83,25,58,0,11,0,108,108,,,,15
+401,"ea891e742371cb57a795eb161eadcbf564c4d22f","standard","early-feather",250,3292,9,true,181,28,153,0,9,0,101,101,,,,24
+1,"ea891e742371cb57a795eb161eadcbf564c4d22f","standard","observe",172,2111,5,true,83,25,58,0,11,0,108,108,,,,15
+401,"ea891e742371cb57a795eb161eadcbf564c4d22f","standard","observe",250,3292,9,true,181,28,153,0,9,0,101,101,,,,24
+1,"ea891e742371cb57a795eb161eadcbf564c4d22f","standard","prepared-feather",201,2377,6,true,104,25,79,0,8,0,107,107,,10000,5,19
+401,"ea891e742371cb57a795eb161eadcbf564c4d22f","standard","prepared-feather",176,2474,5,true,96,29,67,0,11,0,101,,101,10000,5,20
