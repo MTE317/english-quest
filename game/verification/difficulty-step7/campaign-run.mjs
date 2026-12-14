@@ -6,14 +6,15 @@ import { readFile, writeFile, unlink } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const [profile='standard',start='1',count='1',limit='300',accuracy='80',diary='0',composition='balanced',arm='A',candidate] = process.argv.slice(2);
+const [profile='standard',start='1',count='1',limit='300',accuracy='80',diary='0',composition='balanced',arm='A',candidate,focusSite] = process.argv.slice(2);
 assert(['standard','beginner','expert'].includes(profile));
 assert(['60','80','100'].includes(accuracy)&&['0','1'].includes(diary));
 assert(['balanced','physical','magic','defense','control'].includes(composition));
 assert([start,count,limit].every(n=>/^[1-9]\d*$/.test(n)));
 assert(['A','B','C','D'].includes(arm));
-assert.equal(Boolean(candidate),arm==='C','provide candidate item-value JSON only for C');
-const values=candidate?JSON.stringify(JSON.parse(await readFile(candidate,'utf8'))):'{}';
+assert.equal(Boolean(candidate&&candidate!=='-'),arm==='C','provide candidate item-value JSON only for C');
+assert(!focusSite||/^map[3-5]_[a-z_]+$/.test(focusSite));
+const values=arm==='C'?JSON.stringify(JSON.parse(await readFile(candidate,'utf8'))):'{}';
 const ref=execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(new URL('../../../',import.meta.url)),encoding:'utf8'}).trim();
 assert.match(ref,/^[0-9a-f]{40}$/);
 if(process.env.EQ_CAMPAIGN_COMMIT)assert.equal(process.env.EQ_CAMPAIGN_COMMIT,ref,'label must match the checked-out engine/data');
@@ -23,6 +24,12 @@ let body=await readFile(source,'utf8');
 const battleHook="edit(\"    resolvePending(data,s.game,b,correct);\",";
 assert.equal(body.split(battleHook).length,2);
 body=body.replace('    const observation=ledger.actionBefore(s.game,b);','    const step7Action=qa7.capture(s.game,b);\n    const observation=ledger.actionBefore(s.game,b);').replace('    const resolved=resolvePending(data,s.game,b,correct);','    const resolved=resolvePending(data,s.game,b,correct);\n    qa7.observe(step7Action,s.game,b,correct,qa7Used,{site:node.id,star,battle:a.battles+1,trip:a.trips});');
+const oldPrep="  if (econSite && currentGoal===econSite) prepareBranchAlchemy(data,g,byId.get(econSite).rank,a.branchPrep??={},track);";
+const oldUse="    if(node.id===econSite) action=branchAction(data,s.game,b,options,action,{guard:true,alchemy:true},branchMetrics);";
+for(const seam of [oldPrep,oldUse]){assert.equal(body.split(seam).length,2);body=body.replace(seam,'');}
+const focal="optionalTargets.includes(econSite)";
+assert.equal(body.split(focal).length,2);
+body=body.replace(focal,'Object.hasOwn(focus,econSite)');
 const anchor='try {\n  await writeFile(battleTemporary,battleBody';
 assert.equal(body.split(anchor).length,2,'STEP4 runner seam changed');
 const hooks=[
@@ -49,13 +56,13 @@ const hooks=[
  [" a.censor=a.halt"," a.step7=qa7.ledger;\n a.censor=a.halt"],
 ];
 body=body.replace(anchor,[
- 'body='+JSON.stringify("import { createAcceptance } from '../difficulty-step6-acceptance/natural-observe.mjs';\nimport { step7Policy } from '../difficulty-step7/campaign-policy.mjs';\nimport { compositionSpecs } from '../difficulty-step5/snapshot-catalog.mjs';\n")+'+body;',
+ 'body='+JSON.stringify("import { createAcceptance } from '../difficulty-step6-acceptance/natural-observe.mjs';\nimport { step7Policy, focus } from '../difficulty-step7/campaign-policy.mjs';\nimport { compositionSpecs } from '../difficulty-step5/snapshot-catalog.mjs';\n")+'+body;',
  ...hooks.map(([a,b])=>"edit("+JSON.stringify(a)+","+JSON.stringify(b)+");"),
  anchor
 ].join('\n'));
 try {
  await writeFile(tmp,body,{flag:'wx'});
- const child=spawn(process.execPath,[fileURLToPath(tmp),'A',profile,start,count,limit,diary==='1'?'diary':'main'],
+ const child=spawn(process.execPath,[fileURLToPath(tmp),'A',profile,start,count,limit,diary==='1'?'diary':focusSite?'optional':'main',...(focusSite?[focusSite]:[])],
   {stdio:'inherit',env:{...process.env,EQ7_ARM:arm,EQ7_VALUES:values,EQ6_RATE:accuracy,EQ6_COMPOSITION:composition,EQ_CAMPAIGN_COMMIT:ref}});
  const code=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve)});
  assert.equal(code,0,'native campaign failed');
