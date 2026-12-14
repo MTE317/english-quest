@@ -24,10 +24,32 @@ const active=worldDataForRun(trial,pinned);
 const dataFloor=id=>live.dungeonFloors.find(row=>row.dungeonId===id);
 
 test('production pins the reviewed revisions only to new expeditions',()=>{
-  const versions={1:2,2:2,3:4,4:2,5:3,6:2,7:2};
+  const versions={1:2,2:2,3:4,4:2,5:3,6:3,7:2};
   assert.deepEqual(live.encounterStatPreview.active,versions);
   const before={...live,encounterStatPreview:undefined};
-  for(const star of stars){
+  test('★6 tuned stats retain prior expedition revision, tactics and rewards',()=>{
+  const fresh={worldLayout:'map1',worldEncounterRevision:live.worldRoutes.encounterRevision};
+  const old={...fresh,enemyStatRevisions:{...live.encounterStatPreview.active,6:2}};
+  pinEnemyStatPreview(live,fresh);
+  const previous=worldDataForRun(live,JSON.parse(JSON.stringify(old)));
+  const current=worldDataForRun(live,fresh);
+  for(const [id,site,expected] of [
+    ["map5_tower_arkon","map5_central_elevator",{"maxHp":[13031,11900]}],
+    ["map4_canopy_orion","map4_firmament_altar",{"maxHp":[8296,7500]}],
+  ]){
+    const opts={dungeonId:site,boss:true};
+    const before=makeEnemy(previous,id,opts),after=makeEnemy(current,id,opts);
+    for(const [k,[oldValue,newValue]] of Object.entries(expected)){
+      assert.equal(before[k],oldValue);assert.equal(after[k],newValue);
+    }
+    for(const k of ['lv','maxHp','str','mag','def','res','spd','mp','statusAffinity','skillProfile','weak','resist','rewardProfile']){
+      if(!Object.hasOwn(expected,k))assert.deepEqual(after[k],before[k],k);
+    }
+  }
+  for(const star of [1,2,3,4,5,7])assert.deepEqual(previous.encounterStatsByStar.get(star),current.encounterStatsByStar.get(star));
+});
+
+for(const star of stars){
     const revision=versions[star];
     const reviewed=readEnemyStatPreview(star);
     const step6Path=new URL(`../verification/difficulty-step6/star${star}-adopted.json`,import.meta.url);

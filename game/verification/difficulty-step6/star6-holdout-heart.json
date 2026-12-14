@@ -1,0 +1,34 @@
+{
+  "lumegis-mag-1300": {
+    "6": {
+      "map5_core_lumegis": {
+        "mag": 1300
+      }
+    }
+  },
+  "arkon-mag-1060": {
+    "6": {
+      "map5_tower_arkon": {
+        "mag": 1060
+      }
+    }
+  },
+  "arkon-mag-1131-hp-11900": {
+    "6": {
+      "map5_tower_arkon": {
+        "mag": 1131,
+        "hp": 11900
+      }
+    }
+  },
+  "arkon-mag-1060-lumegis-mag-1300": {
+    "6": {
+      "map5_tower_arkon": {
+        "mag": 1060
+      },
+      "map5_core_lumegis": {
+        "mag": 1300
+      }
+    }
+  }
+}

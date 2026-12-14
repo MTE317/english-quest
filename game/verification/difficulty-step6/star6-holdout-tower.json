@@ -1,0 +1,17 @@
+{
+  "arkon-mag-1060": {
+    "6": {
+      "map5_tower_arkon": {
+        "mag": 1060
+      }
+    }
+  },
+  "arkon-mag-1131-hp-11900": {
+    "6": {
+      "map5_tower_arkon": {
+        "mag": 1131,
+        "hp": 11900
+      }
+    }
+  }
+}

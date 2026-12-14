@@ -1,0 +1,23 @@
+{
+  "vertig-str-1250": {
+    "6": {
+      "map5_core_vertig": {
+        "str": 1250
+      }
+    }
+  },
+  "lumegis-mag-1300": {
+    "6": {
+      "map5_core_lumegis": {
+        "mag": 1300
+      }
+    }
+  },
+  "approach-arkon-mag-1060": {
+    "6": {
+      "map5_tower_arkon": {
+        "mag": 1060
+      }
+    }
+  }
+}
