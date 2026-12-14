@@ -1,0 +1,16 @@
+{
+  "selene-hp-6060": {
+    "4": {
+      "map3_altar_selene": {
+        "hp": 6060
+      }
+    }
+  },
+  "selene-mag-490": {
+    "4": {
+      "map3_altar_selene": {
+        "mag": 490
+      }
+    }
+  }
+}

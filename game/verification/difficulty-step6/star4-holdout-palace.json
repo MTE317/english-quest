@@ -1,0 +1,33 @@
+{
+  "approach-neris-hp-6050": {
+    "4": {
+      "map3_city_neris": {
+        "hp": 6050
+      }
+    }
+  },
+  "triton-str-490": {
+    "4": {
+      "map3_palace_triton": {
+        "str": 490
+      }
+    }
+  },
+  "neptos-str-550": {
+    "4": {
+      "map3_palace_neptos": {
+        "str": 550
+      }
+    }
+  },
+  "approach-plus-triton": {
+    "4": {
+      "map3_city_neris": {
+        "hp": 6050
+      },
+      "map3_palace_triton": {
+        "str": 490
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "neris-only": {
+    "4": {
+      "map3_city_neris": {
+        "hp": 6050
+      }
+    }
+  },
+  "neptos-only": {
+    "4": {
+      "map3_palace_neptos": {
+        "str": 550
+      }
+    }
+  },
+  "neris-neptos": {
+    "4": {
+      "map3_city_neris": {
+        "hp": 6050
+      },
+      "map3_palace_neptos": {
+        "str": 550
+      }
+    }
+  }
+}
