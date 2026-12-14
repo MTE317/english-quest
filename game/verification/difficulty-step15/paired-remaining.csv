@@ -1,0 +1,17 @@
+salt,role,arm,trials,wins,gained,lost,paired_q_p50
+15051,boss,control,4,2,0,0,0.0
+15051,boss,HP-only,4,2,0,0,5.5
+15051,boss,MP-only,4,3,1,0,4.5
+15051,boss,HP-and-MP,4,3,1,0,10.0
+15051,midboss,control,4,4,0,0,0.0
+15051,midboss,HP-only,4,4,0,0,0.0
+15051,midboss,MP-only,4,3,0,1,0.0
+15051,midboss,HP-and-MP,4,3,0,1,0.0
+56471,boss,control,2,2,0,0,0.0
+56471,boss,HP-only,2,2,0,0,-0.5
+56471,boss,MP-only,2,2,0,0,-9.0
+56471,boss,HP-and-MP,2,2,0,0,-9.5
+56471,midboss,control,4,2,0,0,0.0
+56471,midboss,HP-only,4,2,0,0,-1.5
+56471,midboss,MP-only,4,2,0,0,0.0
+56471,midboss,HP-and-MP,4,2,0,0,-1.5

@@ -2,6 +2,7 @@ name: Difficulty STEP15 paired recovery
 on:
   workflow_dispatch:
   pull_request:
+    types: [opened, reopened]
     paths:
       - 'game/verification/difficulty-step15/recovery-paired.mjs'
       - 'game/verification/difficulty-step15/recovery-snapshots.jsonl.gz'
