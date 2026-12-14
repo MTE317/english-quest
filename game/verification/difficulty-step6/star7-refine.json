@@ -1,0 +1,33 @@
+{
+  "azravel-mag-1545-hp-15700": {
+    "7": {
+      "map5_null_azravel": {
+        "mag": 1545,
+        "hp": 15700
+      }
+    }
+  },
+  "azravel-mag-1340": {
+    "7": {
+      "map5_null_azravel": {
+        "mag": 1340
+      }
+    }
+  },
+  "azravel-mag-1450-hp-15100": {
+    "7": {
+      "map5_null_azravel": {
+        "mag": 1450,
+        "hp": 15100
+      }
+    }
+  },
+  "azravel-mag-1340-hp-15700": {
+    "7": {
+      "map5_null_azravel": {
+        "mag": 1340,
+        "hp": 15700
+      }
+    }
+  }
+}
