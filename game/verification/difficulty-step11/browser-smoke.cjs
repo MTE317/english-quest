@@ -191,6 +191,7 @@ const key = 'englishQuest.save.v4';
           if (ids.length) {
             await panel.getByText('遠征中に拾った装備を見る', { exact:true }).click();
             const gear = panel.getByRole('list', {name:'獲得装備一覧'});
+            await gear.getByRole('button').first().waitFor();
             assert.equal(await gear.getByRole('button').count(), ids.length);
             await gear.getByRole('button').first().click();
             assert.equal(await gear.getByRole('button').first().getAttribute('aria-pressed'), 'true');

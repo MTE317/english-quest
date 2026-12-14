@@ -4,6 +4,12 @@ on:
   pull_request:
     paths:
       - '.github/workflows/step16-carry-browser.yml'
+      - 'game/js/ui/expedition-carry.js'
+      - 'game/js/ui/victory-view.js'
+      - 'game/js/pages/dungeon-page.js'
+      - 'game/dungeon.html'
+      - 'game/css/victory.css'
+      - 'game/verification/difficulty-step11/browser-smoke.cjs'
 
 jobs:
   browser:
@@ -20,6 +26,7 @@ jobs:
       - name: Install Chromium test dependencies
         run: npm install --prefix "$RUNNER_TEMP/eq16-carry" --no-audit --no-fund playwright-core@1.65.2 @sparticuz/chromium@158.0.0
       - name: Run browser in a fresh context
+        shell: bash
         env:
           TEST_WIDTH: ${{ matrix.width }}
           TEST_EXPEDITION: "1"
