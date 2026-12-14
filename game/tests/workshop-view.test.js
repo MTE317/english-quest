@@ -153,7 +153,7 @@ test('不足時はボタン無効・表示後の残高不足でも支払いや�
 }));
 
 test('強化は従来どおり一生成器、分解は確認後に一度だけ還元する', () => fixture(({game,gear,view,button,calls}) => {
-  const gold=game.gold;button(view({tab:'gear',gear:gear.uid}),'強化する').click();assert.equal(calls(),1);assert.equal(gear.enh,1);assert.equal(game.gold,gold-40);assert.equal(game.storage.materials.enhancement_stone_1??0,2);
+  const gold=game.gold;button(view({tab:'gear',gear:gear.uid}),'強化する').click();assert.equal(calls(),1);assert.equal(gear.enh,1);assert.equal(game.gold,gold-150);assert.equal(game.storage.materials.enhancement_stone_1??0,2);
   let root=view({tab:'dismantle',gear:gear.uid});globalThis.confirm=()=>false;const before=structuredClone(game);button(root,/^分解する/).click();assert.deepEqual(game,before);
   const dismantleButton = button(root, /^分解する/);
   assert.doesNotMatch(dismantleButton.textContent, /エンチャント粉/);
