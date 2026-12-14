@@ -31,6 +31,17 @@ for(const seam of [oldPrep,oldUse]){assert.equal(body.split(seam).length,2);body
 const focal="optionalTargets.includes(econSite)";
 assert.equal(body.split(focal).length,2);
 body=body.replace(focal,'Object.hasOwn(focus,econSite)');
+// The STEP4 optional-boss short route jumps from the well to the focal map.
+// Keep the published natural progression prefix so the party earns intervening gear.
+const shortcut="econSite?['map1_well',econSite]:branchAudit?";
+assert.equal(body.split(shortcut).length,2);
+const progression = ['map1_well','map2_sluice_ruins','map2_white_quarry','map3_wave_shore',
+ 'map3_seabreeze_cliffs','map4_ash_foothills','map5_transport','map5_autonomous_district','map5_corrosion_lab'];
+const insertAt={map3_ocean_palace:5,map5_sealed_corridor:7,map5_abandoned_foundry:7,
+ map5_central_elevator:8,map5_ancient_city_heart:9,map5_sector_zero:9};
+const focalGoals=Object.fromEntries(Object.entries(insertAt).map(([site,n])=>[site,[...progression.slice(0,n),site]]));
+body=body.replace(shortcut,'econSite?('+JSON.stringify(focalGoals)+')[econSite]:branchAudit?');
+
 const itemMarker="const nativeReturn=";
 assert.equal(body.split(itemMarker).length,2);
 const activeItem="  const preserve = partyPassive(data, game, b, 'save');";

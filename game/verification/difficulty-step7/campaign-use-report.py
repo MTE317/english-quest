@@ -15,7 +15,7 @@ refs = set(args.refs.split(','))
 assert all(re.fullmatch(r'[a-f0-9]{40}', x) for x in refs)
 basis = ['arm', 'mode', 'policy', 'rate', 'composition', 'target']
 item_columns = ['paidBatches', 'paidUnits', 'gold', 'engineResolved', 'correct', 'inventoryTracked', 'inventoryKept',
-                'coveredTargets', 'hpRemoved', 'consumed', 'wardsAtBoss', 'matchedStatusCast']
+                'buffDebuffCoveredTargets', 'hpRemoved', 'combatConsumed', 'fieldConsumed', 'wardsAtBoss', 'matchedStatusCast']
 items = defaultdict(Counter)
 materials = defaultdict(Counter)
 goals = defaultdict(Counter)
@@ -55,7 +55,8 @@ for path in sorted(args.directory.glob('*.json')):
                     totals['correct'] += row['correct']
                     totals['inventoryTracked'] += 'preserved' in row
                     totals['inventoryKept'] += row.get('preserved', False)
-                    totals['coveredTargets'] += sum(v != 0 for v in row['values'])
+                    totals['combatConsumed'] += 'preserved' in row and not row['preserved']
+                    totals['buffDebuffCoveredTargets'] += sum(v != 0 for v in row['values'])
                     totals['hpRemoved'] += row['hpRemoved']
             gold_by_kind = Counter()
             steps_by_kind = Counter()
@@ -73,7 +74,7 @@ for path in sorted(args.directory.glob('*.json')):
                 for item, diff in event['items'].items():
                     if diff < 0:
                         for totals in item_rows({'id': item}, event.get('site')):
-                            totals['consumed'] -= diff
+                            totals['fieldConsumed'] -= diff
             for row in ledger.get('wardEncounters', []):
                 for ward in row['wards'].values():
                     for totals in item_rows(ward, row['site']):

@@ -108,7 +108,7 @@ for key, arms in sorted(groups.items()):
 assert result
 out.parent.mkdir(parents=True,exist_ok=True)
 with out.open('w',newline='') as f:
-    w=csv.DictWriter(f,fieldnames=result[0].keys())
+    w=csv.DictWriter(f,fieldnames=result[0].keys(), lineterminator="\n")
     w.writeheader()
     w.writerows(result)
 if args.public_ref:
