@@ -1,0 +1,50 @@
+name: STEP10 matched job-role controls
+on:
+  push:
+    branches: [review/difficulty-step10]
+    paths: ['.github/workflows/difficulty-step10.yml']
+permissions:
+  contents: read
+env:
+  RUNTIME_REF: 75b0948c58420c79e141b255c66ec1fda4198fb1
+jobs:
+  role:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+        context: [group, boss]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RUNTIME_REF }}
+          path: live
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare role-matched legal test loadouts
+        working-directory: live
+        env:
+          SHARD: ${{ matrix.shard }}
+          CONTEXT: ${{ matrix.context }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$RUNTIME_REF"
+          cp -r ../review/game/verification/difficulty-step10 game/verification/
+          git diff --exit-code -- game/js data
+          mkdir -p ../role-result
+          q=game/verification/difficulty-step10
+          node "$q/public-inventory.mjs" ../role-result/inventory.json
+          jobs=$(node -e 'const j=require("../role-result/inventory.json").jobs,n=Number(process.env.SHARD);process.stdout.write(j.slice(n*10,n*10+10).map(t=>t.id).join(","))')
+          node "$q/controlled-role.mjs" --profile=released --seeds=3 --jobs="$jobs" --context="$CONTEXT" > ../role-result/role.json
+          node -e 'const d=require("../role-result/role.json");if(d.runtime!==process.env.RUNTIME_REF||d.fixture.length!==10||d.seeds!==3)process.exit(1)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq10-role-${{ matrix.context }}-${{ matrix.shard }}
+          path: role-result/
+          if-no-files-found: error
