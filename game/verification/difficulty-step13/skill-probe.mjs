@@ -28,7 +28,7 @@ function setup(skill,level,{boss=false,seed=41}={}){
   }
   m.lv=35;m.ap=12000;
   const job=data.jobsById.get(skill.job);
-  const need=skill.id==='V2-gladiator-A09'?'sword':skill.effect.weapons?.[0]??job.startWeapon;
+  const need=(skill.id==='V2-gladiator-A09'||extra==='6'&&['V2-gladiator-P03','V2-gladiator-P06'].includes(skill.id))?'sword':skill.effect.weapons?.[0]??job.startWeapon;
   delete m.equip.offhand; m.equip.weapon=null;
   const own=def=>makeGear(g,def.id,{rarity:'common'});
   for(const def of data.equipment.values()){
@@ -43,6 +43,27 @@ function setup(skill,level,{boss=false,seed=41}={}){
     if(def.slot!=='shield'||def.kind==='great_shield')continue;
     const item=own(def); if(canEquip(data,m,'offhand',item).ok){m.equip.offhand=item;break;}
   }
+  if(extra==='6'){
+    const inherited={
+      'V2-onmyoji-P03':'V2-summoner-A03',
+      'V2-beastmaster-P07':'V2-overlord-A06',
+      'V2-sword_saint-P06':'V2-gladiator-P07',
+    }[skill.id];
+    if(inherited){
+      const learn=data.skills.get(inherited), equip=structuredClone(m.equip);
+      changeJob(data,g,actor,learn.job);
+      if(!learnBlock(data,m,learn))learnSkill(data,m,learn.id);
+      if(!m.learned.includes(learn.id))return {error:'could not learn legally inherited fixture skill'};
+      changeJob(data,g,actor,skill.job);m.equip=equip;
+    }
+    if(skill.id==='V2-spellblade-P06'){
+      const def=[...data.equipment.values()].find(d=>d.slot==='weapon'&&d.kind==='sword'&&['fire','ice','thunder'].includes(d.addedElement));
+      if(!def)return {error:'no elemental sword in the master'};
+      const gear=own(def);
+      if(!canEquip(data,m,'weapon',gear).ok)return {error:'elemental sword not equippable'};
+      m.equip.weapon=gear;
+    }
+  }
   const ownSkills=jobSkills(data,m.job,m).filter(s=>!s.isFinal);
   for(let pass=0;pass<10;pass++) for(const s of ownSkills){
     if(!learnBlock(data,m,s))learnSkill(data,m,s.id);
@@ -55,6 +76,18 @@ function setup(skill,level,{boss=false,seed=41}={}){
   const equip=equipBlock(data,m,skill);
   if(equip)return {error:equip};
   equipSkill(data,m,skill.id);
+  if(extra==='6'&&skill.id==='V2-sword_saint-P06'){
+    const id='V2-gladiator-P07';
+    if(equipBlock(data,m,data.skills.get(id)))return {error:'sword dual-wield passive not equippable'};
+    equipSkill(data,m,id);
+    const def=[...data.equipment.values()].find(d=>d.slot==='weapon'&&d.kind==='sword'&&d.star===3);
+    m.equip.offhand=null;
+    m.equip.weapon=own(def);
+    const other=own(def);
+    g.storage.gear.push(other);
+    if(!canEquip(data,m,'offhand',other).ok)return {error:'offhand not valid'};
+    equipFromStorage(data,g,m,'offhand',other.uid);
+  }
   g.party.forEach((a,i)=>{a.hp=Math.max(1,Math.floor(maxHp(data,a)*.55));a.mp=i===actor?maxMp(data,a):Math.floor(maxMp(data,a)*.45);});
   const kinds=skill.effect.rules?.condition_damage?.flatMap(c=>c.types??[])??[];
   const match=kinds.length?[...data.monsters.values()].find(x=>x.types?.some(t=>kinds.includes(t))):null;
@@ -82,7 +115,7 @@ function read(f){
       ({hp,mp,statuses,buffs,debuffs,masterEffects,curseMarks,civicMarks,industryResists,masterDebuffs,gardenMarks,weak,stolen})),
     allies:b.allies.map(({advancedAction,masterOpportunity,normalSkillReady,lastMasterAttack,...gameplay})=>gameplay),
     mechanics:b.allies.map(a=>Object.fromEntries(Object.entries(a).filter(([k])=>
-      /^(masterEffects|buffs|statuses|puppet|machine|companion|clones|supply|industryPrep|industryReplace|weaponEnchant|loaded|imbue|stance|cover|ward|focus|markedPartyDamage|prayer|reagents|dish|relic|jump|song|dance|rhythm|anger|soul|tacticsShieldCounter|tacticsTarget|duel|decoy|familiar|strategistOrder)$/.test(k)))),
+      /^(masterEffects|buffs|statuses|puppet|machine|companion|clones|supply|industryPrep|industryReplace|weaponEnchant|loaded|imbue|stance|cover|ward|focus|markedPartyDamage|prayer|reagents|dish|relic|jump|song|dance|rhythm|anger|soul|tacticsShieldCounter|tacticsTarget|duel|decoy|familiar|strategistOrder|shield|barrier|magicShield)$/.test(k)))),
     targets:g.party.map((m,i)=>i===actor?[m.hp]:[m.hp,m.mp]),
     shared:{field:b.field,partyBuffs:b.partyBuffs,delayed:b.delayed,meal:b.gardenMealQueue,forecast:b.natureForecasts,horizon:b.horizonForecasts,partySong:b.partySong,budget:b.horizonMpBudget},
     knowledge:g.catalog?.affinities};
@@ -237,7 +270,7 @@ function passive(f){
     return {...f,g,m,b};
   };
   const subject=structuredClone(f.g), control=structuredClone(f.g);
-  control.party[actor].loadout.passives=[];
+  control.party[actor].loadout.passives=control.party[actor].loadout.passives.filter(id=>id!==f.skill.id);
   const left=twin(subject),right=twin(control);
   const stat=p=>({stats:battleStats(data,p.g,p.b,actor),mod:memberMods(data,p.m)});
   const special=f.skill.id;
@@ -276,13 +309,13 @@ function passive(f){
   }
   if(['2','3','4','5','6'].includes(extra)){
     const rules=f.skill.effect.rules??{};
-    const cover=rules.cover||rules.on_cover||rules.cover_damage_cut||rules.legendFirst?.coverStrike;
+    const cover=rules.cover||rules.on_cover||rules.cover_damage_cut||rules.legendFirst?.coverStrike&&special!=='V2-hero-P03';
     const last=rules.endure||rules.sovereign_passive?.selfWard;
     const newChains=['4','6'].includes(extra)&&({
       'V2-ninja-P04':['A01'],'V2-witch-P04':['A02'],'V2-gladiator-P03':['A09'],'V2-gladiator-P04':['A01'],
       'V2-gladiator-P06':['A09'],'V2-druid-P03':['A07'],'V2-bounty_hunter-P04':['A01'],'V2-beastmaster-P04':['A01','A05'],
       'V2-sage-P04':['A01'],'V2-samurai-P04':['A02'],'V2-hero-P03':['A02'],
-      'V2-astrologer-P05':['A01'],'V2-gladiator-P05':['A03'],
+      'V2-astrologer-P05':['A01'],'V2-gladiator-P05':extra==='6'?[]:['A03'],
     }[special]);
     const incoming=cover||last||newChains||['4','6'].includes(extra)&&rules.hit_weapon_next||rules.condition_cut||rules.legendFirst?.magicCut||rules.legendFirst?.darkFireResist
       ||rules.sea_resist||rules.arcana_resist||rules.soul_dark_resist||rules.type_source_cut||rules.status_resist;
@@ -317,6 +350,9 @@ function passive(f){
               const result=active(p,false);
               if(!result.effect||result.effect.blocked)return null;
             }
+            if(special==='V2-hero-P03'&&a.masterCover?.targetIndex!==undefined){
+              e.statuses.taunt={actor:a.masterCover.targetIndex,turns:3,n:1};
+            }
             p.b.turn=null;
             if(special==='V2-gladiator-P04'&&p.b.enemies[1]) {
               incomingIndex=1;
@@ -344,6 +380,7 @@ function passive(f){
           p.b.queue=[{side:'enemy',i:incomingIndex},{side:'ally',i:actor}];
           const hits=collectBattleHits(p.b,()=>nextTurn(data,p.g,p.b),{recoveries:true});
           return {hits,hp:p.g.party.map(m=>m.hp),def:a.masterEffects[special],effects:a.statuses,endured:a.endured,
+            coverTicket:special==='V2-hero-P03'?a.legendCoverTicket:undefined,
             companionHp:special==='V2-beastmaster-P04'?a.companion?.hp??0:undefined,
             detail:(rules.legendFirst?.coverStrike||['4','6'].includes(extra)&&rules.hit_weapon_next)&&p.m.hp>0?WeaponAttack(p)?.events:undefined};
         };
@@ -395,14 +432,15 @@ function passive(f){
         'V2-ascetic-P01':[['A02','A03','A02'],['A01','A02','A01']],
         'V2-necromancer-P04':[['A01','A02','A03']],
         'V2-beastmaster-P06':[['A01','attack']],
-        'V2-beastmaster-P07':[['A01','A07'],['A01','attack']],
+        'V2-beastmaster-P07':extra==='6'?[['V2-overlord-A06']]:[['A01','A07'],['A01','attack']],
         'V2-gambler-P05':[['A02','A01'],['A06','A01']],
         'V2-sage-P01':[['A01:ice','A04:fire'],['A03:ice','A08:fire']],
         'V2-overlord-P02':[['other','A01']],
         'V2-overlord-P05':[['other','other']],
         'V2-pirate-P05':[['other-kill','A01']],
         'V2-warrior_monk-P05':[['A01','attack'],['A05','attack'],['A05','A08']],
-        'V2-spellblade-P06':[['A01','A05'],['A01','A07']],
+        'V2-spellblade-P06':extra==='6'?[['A09']]:[['A01','A05'],['A01','A07']],
+        ...extra==='6'?{'V2-onmyoji-P03':[['V2-summoner-A03']]}:{},
       }:{},
       'V2-monk-P01':[['A01','A02','A01'],['A03','A05','A03']],
       'V2-bard-P02':[['A01','A02'],['A04','A03'],['A03','A04']],
@@ -439,7 +477,7 @@ function passive(f){
             outputs.push({events:hit.events,mp:hit.mp,mechanics:read(p).mechanics,health:p.g.party.map(m=>m.hp)});
             continue;
           }
-          const s=data.skills.get('V2-'+f.skill.job+'-'+suffix);
+          const s=data.skills.get(suffix.startsWith('V2-')?suffix:'V2-'+f.skill.job+'-'+suffix);
           p.m.loadout.actions=[];
           if(!s||equipBlock(data,p.m,s))return null;
           equipSkill(data,p.m,s.id);

@@ -18,12 +18,13 @@ jobs:
       - shell: bash
         env:
           EQ13_PASSIVE_CONTEXTS: '6'
-          EQ13_SKILL_IDS: 'V2-dancer-P04,V2-warrior_monk-P05,V2-gladiator-P03,V2-gladiator-P04,V2-gladiator-P05,V2-gladiator-P06,V2-spellblade-P06,V2-astrologer-P05,V2-beastmaster-P04,V2-alchemist-P05,V2-hero-P03'
+          EQ13_SKILL_IDS: 'V2-dancer-P04,V2-warrior_monk-P05,V2-gladiator-P03,V2-gladiator-P04,V2-gladiator-P05,V2-gladiator-P06,V2-spellblade-P06,V2-astrologer-P05,V2-beastmaster-P04,V2-alchemist-P05,V2-hero-P03,V2-onmyoji-P03,V2-beastmaster-P07,V2-sword_saint-P06'
         run: |
           set -euo pipefail
           q=game/verification/difficulty-step13
           mkdir -p evidence
           node "$q/skill-probe.mjs" > evidence/final-targets.json
+          python -c 'import json; d=json.load(open("evidence/final-targets.json")); assert len(d)==14 and all(all(x["result"]=="effect-observed" for x in r["levels"]) for r in d), [(r["id"], [x["result"] for x in r["levels"]]) for r in d]'
           python "$q/supplemental-ledger.py" "$q/skill-evidence.csv" evidence/final-targets.json > evidence/final-targets.csv
       - uses: actions/upload-artifact@v4
         with:

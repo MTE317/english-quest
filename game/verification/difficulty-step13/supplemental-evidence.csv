@@ -1,7 +1,7 @@
 id,job,name,level,baseline,matched_result,matched_trigger,seed
 V2-alchemist-P03,alchemist,反応増幅,1,not-tested,effect-observed,V2-alchemist-A02,41
 V2-alchemist-P03,alchemist,反応増幅,5,not-tested,effect-observed,V2-alchemist-A02,41
-V2-alchemist-P05,alchemist,精密調合,1,not-tested,not-tested,,7827852
+V2-alchemist-P05,alchemist,精密調合,1,not-tested,effect-observed,V2-alchemist-A05,1362896
 V2-alchemist-P05,alchemist,精密調合,5,not-tested,effect-observed,V2-alchemist-A05,10009
 V2-apothecary-P03,apothecary,応急判断,1,not-tested,effect-observed,V2-apothecary-A01,41
 V2-apothecary-P03,apothecary,応急判断,5,not-tested,effect-observed,V2-apothecary-A01,41
@@ -25,20 +25,20 @@ V2-assassin-P06,assassin,毒術の心得,1,not-tested,effect-observed,matched no
 V2-assassin-P06,assassin,毒術の心得,5,not-tested,effect-observed,matched normal attack under context,41
 V2-astrologer-P01,astrologer,先見,1,not-tested,effect-observed,actual first-round speed order near breakpoint,41
 V2-astrologer-P01,astrologer,先見,5,not-tested,effect-observed,actual first-round speed order near breakpoint,41
-V2-astrologer-P05,astrologer,見切り,1,not-tested,not-tested,,7827852
-V2-astrologer-P05,astrologer,見切り,5,not-tested,not-tested,,7827852
+V2-astrologer-P05,astrologer,見切り,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-astrologer-P05,astrologer,見切り,5,not-tested,effect-observed,matched actual enemy hit: magic,41
 V2-astrologer-P06,astrologer,未来視,1,not-tested,effect-observed,matched normal attack under context,41
 V2-astrologer-P06,astrologer,未来視,5,not-tested,effect-observed,matched normal attack under context,41
 V2-bard-P02,bard,合唱の心得,1,not-tested,effect-observed,native skill sequence A01/A02,41
 V2-bard-P02,bard,合唱の心得,5,not-tested,effect-observed,native skill sequence A01/A02,41
 V2-bard-P04,bard,支える声,1,not-tested,effect-observed,native skill sequence A04/attack,41
 V2-bard-P04,bard,支える声,5,not-tested,effect-observed,native skill sequence A04/attack,41
-V2-beastmaster-P04,beastmaster,庇護の訓練,1,not-tested,not-tested,,7827852
-V2-beastmaster-P04,beastmaster,庇護の訓練,5,not-tested,not-tested,,7827852
+V2-beastmaster-P04,beastmaster,庇護の訓練,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-beastmaster-P04,beastmaster,庇護の訓練,5,not-tested,effect-observed,matched actual enemy hit: magic,41
 V2-beastmaster-P06,beastmaster,共闘の心得,1,not-tested,effect-observed,native skill sequence A01/attack,41
 V2-beastmaster-P06,beastmaster,共闘の心得,5,not-tested,effect-observed,native skill sequence A01/attack,41
-V2-beastmaster-P07,beastmaster,鞭術の心得,1,not-tested,not-tested,,7827852
-V2-beastmaster-P07,beastmaster,鞭術の心得,5,not-tested,not-tested,,7827852
+V2-beastmaster-P07,beastmaster,鞭術の心得,1,not-tested,effect-observed,native skill sequence V2-overlord-A06,41
+V2-beastmaster-P07,beastmaster,鞭術の心得,5,not-tested,effect-observed,native skill sequence V2-overlord-A06,41
 V2-berserker-P03,berserker,両手武器の心得,1,not-tested,not-tested,,7827852
 V2-berserker-P03,berserker,両手武器の心得,5,not-tested,not-tested,,7827852
 V2-berserker-P04,berserker,傷を恐れぬ者,1,not-tested,effect-observed,matched actual enemy hit: magic,41
@@ -58,7 +58,7 @@ V2-bounty_hunter-P03,bounty_hunter,追跡の精度,1,not-tested,effect-observed,
 V2-bounty_hunter-P03,bounty_hunter,追跡の精度,5,not-tested,effect-observed,V2-bounty_hunter-A02,41
 V2-bounty_hunter-P04,bounty_hunter,追う者の警戒,1,not-tested,effect-observed,matched actual enemy hit: magic,41
 V2-bounty_hunter-P04,bounty_hunter,追う者の警戒,5,not-tested,effect-observed,matched actual enemy hit: magic,41
-V2-dancer-P04,dancer,魅惑の所作,1,not-tested,not-tested,,7827852
+V2-dancer-P04,dancer,魅惑の所作,1,not-tested,effect-observed,V2-dancer-A03,1362896
 V2-dancer-P04,dancer,魅惑の所作,5,not-tested,effect-observed,V2-dancer-A03,10009
 V2-demon_lord-P03,demon_lord,魔王の皮膚,1,not-tested,effect-observed,matched actual enemy hit: magic,41
 V2-demon_lord-P03,demon_lord,魔王の皮膚,5,not-tested,effect-observed,matched actual enemy hit: magic,41
@@ -86,20 +86,20 @@ V2-gambler-P05,gambler,勝ちの勢い,1,not-tested,effect-observed,native skill
 V2-gambler-P05,gambler,勝ちの勢い,5,not-tested,effect-observed,native skill sequence A02/A01,930217
 V2-gladiator-P01,gladiator,一対の心得,1,not-tested,effect-observed,V2-gladiator-A02,41
 V2-gladiator-P01,gladiator,一対の心得,5,not-tested,effect-observed,V2-gladiator-A02,41
-V2-gladiator-P03,gladiator,反撃の手並み,1,not-tested,not-tested,,7827852
-V2-gladiator-P03,gladiator,反撃の手並み,5,not-tested,not-tested,,7827852
-V2-gladiator-P04,gladiator,外敵への警戒,1,not-tested,not-tested,,7827852
-V2-gladiator-P04,gladiator,外敵への警戒,5,not-tested,not-tested,,7827852
-V2-gladiator-P05,gladiator,身かわし返し,1,not-tested,not-tested,,7827852
-V2-gladiator-P05,gladiator,身かわし返し,5,not-tested,not-tested,,7827852
-V2-gladiator-P06,gladiator,反撃への執着,1,not-tested,not-tested,,7827852
-V2-gladiator-P06,gladiator,反撃への執着,5,not-tested,not-tested,,7827852
+V2-gladiator-P03,gladiator,反撃の手並み,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-gladiator-P03,gladiator,反撃の手並み,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-gladiator-P04,gladiator,外敵への警戒,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-gladiator-P04,gladiator,外敵への警戒,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-gladiator-P05,gladiator,身かわし返し,1,not-tested,effect-observed,matched actual enemy hit: magic,2027
+V2-gladiator-P05,gladiator,身かわし返し,5,not-tested,effect-observed,matched actual enemy hit: magic,2027
+V2-gladiator-P06,gladiator,反撃への執着,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-gladiator-P06,gladiator,反撃への執着,5,not-tested,effect-observed,matched actual enemy hit: magic,41
 V2-gladiator-P07,gladiator,二刀流（剣）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
 V2-gunner-P06,gunner,二刀流（銃）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
 V2-gunner-P07,gunner,痺れ弾の心得,1,not-tested,effect-observed,matched normal attack under context,3563574
 V2-gunner-P07,gunner,痺れ弾の心得,5,not-tested,effect-observed,matched normal attack under context,10009
-V2-hero-P03,hero,守る覚悟,1,not-tested,not-tested,,7827852
-V2-hero-P03,hero,守る覚悟,5,not-tested,not-tested,,7827852
+V2-hero-P03,hero,守る覚悟,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-hero-P03,hero,守る覚悟,5,not-tested,effect-observed,matched actual enemy hit: magic,41
 V2-hero-P04,hero,不屈の灯,1,not-tested,effect-observed,matched actual enemy hit: lethal,41
 V2-hero-P04,hero,不屈の灯,5,not-tested,effect-observed,matched actual enemy hit: lethal,41
 V2-hero-P05,hero,希望の継承,1,not-tested,effect-observed,matched normal attack under context,41
@@ -145,8 +145,8 @@ V2-ninja-P06,ninja,影返し,1,not-tested,effect-observed,enemy attack against t
 V2-ninja-P06,ninja,影返し,5,not-tested,effect-observed,enemy attack against the bearer,4274287
 V2-onmyoji-P01,onmyoji,陰陽連環,1,not-tested,effect-observed,native skill sequence A01/A02/A01,41
 V2-onmyoji-P01,onmyoji,陰陽連環,5,not-tested,effect-observed,native skill sequence A01/A02/A01,41
-V2-onmyoji-P03,onmyoji,結界熟達,1,not-tested,not-tested,,7827852
-V2-onmyoji-P03,onmyoji,結界熟達,5,not-tested,not-tested,,7827852
+V2-onmyoji-P03,onmyoji,結界熟達,1,not-tested,effect-observed,native skill sequence V2-summoner-A03,41
+V2-onmyoji-P03,onmyoji,結界熟達,5,not-tested,effect-observed,native skill sequence V2-summoner-A03,41
 V2-onmyoji-P05,onmyoji,両儀の守り,1,not-tested,effect-observed,matched actual enemy hit: magic,41
 V2-onmyoji-P05,onmyoji,両儀の守り,5,not-tested,effect-observed,matched actual enemy hit: magic,41
 V2-overlord-P02,overlord,統率の眼,1,not-tested,effect-observed,native skill sequence other/A01,41
@@ -183,15 +183,15 @@ V2-saint-P04,saint,祈りの灯火,1,not-tested,effect-observed,matched actual e
 V2-saint-P04,saint,祈りの灯火,5,not-tested,effect-observed,matched actual enemy hit: lethal,41
 V2-saint-P06,saint,救済の奇跡,1,not-tested,effect-observed,V2-saint-A01,41
 V2-saint-P06,saint,救済の奇跡,5,not-tested,effect-observed,V2-saint-A01,41
-V2-samurai-P01,samurai,構えの転機,1,not-tested,not-tested,,7827852
-V2-samurai-P01,samurai,構えの転機,5,not-tested,not-tested,,7827852
+V2-samurai-P01,samurai,構えの転機,1,not-tested,effect-observed,native skill sequence A01/A02/A08,41
+V2-samurai-P01,samurai,構えの転機,5,not-tested,effect-observed,native skill sequence A01/A02/A08,41
 V2-samurai-P04,samurai,受けの呼吸,1,not-tested,effect-observed,matched actual enemy hit: magic,41
 V2-samurai-P04,samurai,受けの呼吸,5,not-tested,effect-observed,matched actual enemy hit: magic,41
 V2-samurai-P06,samurai,二刀流（刀）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
 V2-samurai-P07,samurai,無念の一太刀,1,not-tested,effect-observed,matched normal attack under context,15281
 V2-samurai-P07,samurai,無念の一太刀,5,not-tested,effect-observed,matched normal attack under context,15281
-V2-spellblade-P06,spellblade,属性同調,1,not-tested,not-tested,,7827852
-V2-spellblade-P06,spellblade,属性同調,5,not-tested,not-tested,,7827852
+V2-spellblade-P06,spellblade,属性同調,1,not-tested,effect-observed,native skill sequence A09,41
+V2-spellblade-P06,spellblade,属性同調,5,not-tested,effect-observed,native skill sequence A09,41
 V2-spellblade-P07,spellblade,多彩な刃,1,not-tested,effect-observed,matched normal attack under context,41
 V2-spellblade-P07,spellblade,多彩な刃,5,not-tested,effect-observed,matched normal attack under context,41
 V2-strategist-P05,strategist,指揮官の備え,1,not-tested,effect-observed,actual first-round speed order near breakpoint,41
@@ -202,8 +202,8 @@ V2-sword_saint-P03,sword_saint,省力の型,1,not-tested,effect-observed,native 
 V2-sword_saint-P03,sword_saint,省力の型,5,not-tested,effect-observed,native skill sequence A01/A01/A01,41
 V2-sword_saint-P05,sword_saint,備えの残心,1,not-tested,effect-observed,native skill sequence A01/A01/A01,41
 V2-sword_saint-P05,sword_saint,備えの残心,5,not-tested,effect-observed,native skill sequence A01/A01/A01,41
-V2-sword_saint-P06,sword_saint,二刀流マスター,1,not-tested,not-tested,,7827852
-V2-sword_saint-P06,sword_saint,二刀流マスター,5,not-tested,not-tested,,7827852
+V2-sword_saint-P06,sword_saint,二刀流マスター,1,not-tested,effect-observed,matched normal attack under context,41
+V2-sword_saint-P06,sword_saint,二刀流マスター,5,not-tested,effect-observed,matched normal attack under context,41
 V2-thief-P01,thief,機先,1,not-tested,effect-observed,actual first-round speed order near breakpoint,41
 V2-thief-P01,thief,機先,5,not-tested,effect-observed,actual first-round speed order near breakpoint,41
 V2-thief-P03,thief,薄闇の利,1,not-tested,effect-observed,V2-thief-A07,930217
@@ -219,8 +219,8 @@ V2-warrior-P06,warrior,裂傷の刃,1,not-tested,effect-observed,matched normal 
 V2-warrior-P06,warrior,裂傷の刃,5,not-tested,effect-observed,matched normal attack under context,606507
 V2-warrior_monk-P01,warrior_monk,祈りの往還,1,not-tested,effect-observed,native skill sequence A01/A02/A01,41
 V2-warrior_monk-P01,warrior_monk,祈りの往還,5,not-tested,effect-observed,native skill sequence A01/A02/A01,41
-V2-warrior_monk-P05,warrior_monk,祈念の余光,1,not-tested,not-tested,,7827852
-V2-warrior_monk-P05,warrior_monk,祈念の余光,5,not-tested,not-tested,,7827852
+V2-warrior_monk-P05,warrior_monk,祈念の余光,1,not-tested,effect-observed,native skill sequence A01/attack,41
+V2-warrior_monk-P05,warrior_monk,祈念の余光,5,not-tested,effect-observed,native skill sequence A01/attack,41
 V2-white_mage-P02,white_mage,清めの心得,1,not-tested,effect-observed,V2-white_mage-A03,41
 V2-white_mage-P02,white_mage,清めの心得,5,not-tested,effect-observed,V2-white_mage-A03,41
 V2-white_mage-P03,white_mage,救護の決意,1,not-tested,effect-observed,V2-white_mage-A01,41
