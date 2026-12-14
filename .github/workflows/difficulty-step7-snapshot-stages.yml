@@ -1,0 +1,67 @@
+name: STEP7 attack items across saved development stages
+on:
+  push:
+    branches: [review/difficulty-step7]
+    paths: ['.github/workflows/difficulty-step7-snapshot-stages.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        star: [1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify STEP5 snapshot provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/49121039597" --jq .head_sha)" == "3a096d5d49a91f01f78c280f3471ec9c1fb0d724" ]]
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ${{ github.repository }}
+          run-id: 49121039597
+          github-token: ${{ github.token }}
+          name: step5-reference-corpus
+          path: corpus
+      - name: Compare only legally purchasable items from real saves
+        env:
+          STAR: ${{ matrix.star }}
+        run: |
+          test -s corpus/replay.jsonl.gz
+          mkdir stage
+          p=game/verification/difficulty-step7
+          EQ7_ATTACK_STARS="$STAR" node "$p/attack-screen.mjs" corpus/replay.jsonl.gz "stage/raw-$STAR.json" 1 exchange "$p/attack-candidate.json"
+          node "$p/attack-summary.mjs" "stage/raw-$STAR.json" > "stage/summary-$STAR.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq7-stages-${{ matrix.star }}
+          path: stage/
+          if-no-files-found: error
+  total:
+    needs: attack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: eq7-stages-*
+          path: stage
+          merge-multiple: true
+      - name: Summarize seven separately tested tiers
+        run: |
+          mkdir output
+          python3 game/verification/difficulty-step7/summarize-attack-stages.py stage output/attack-stage-results.csv
+          cp stage/summary-*.json output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq7-all-stage-ledger
+          path: output/
+          if-no-files-found: error
