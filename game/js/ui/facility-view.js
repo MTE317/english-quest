@@ -129,7 +129,7 @@ function alchemyV2View(data,g,act,selection){
     render(detail,
       el('header',{},itemIcon(item),heading(item.name)),
       el('p',{class:'shop-description'},item.description),
-      item.effect==='alchemy_attack'?el('p',{class:'small muted'},'基礎威力（暫定）：'+item.value):null,
+      item.effect==='alchemy_attack'?el('p',{class:'small muted'},'基礎威力：'+item.value):null,
       ...parseMaterialNeed(data,recipe.materials).map(need=>{
         const stock=Object.entries(g.storage.materials).filter(([id])=>matchesNeed(data,id,need)).reduce((n,[,count])=>n+count,0);
         return el('p',{class:'small '+(stock<need.count?'error':'')},need.text+' ×'+need.count+'（所持 '+stock+'）');
