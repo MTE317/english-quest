@@ -1,0 +1,86 @@
+[
+  {
+    "width": 1280,
+    "checks": [
+      {
+        "name": "setup independent save and test-only equipment fixture",
+        "ok": true
+      },
+      {
+        "name": "paid strengthening",
+        "ok": true
+      },
+      {
+        "name": "paid enchantment",
+        "ok": true
+      },
+      {
+        "name": "dismantle gains materials",
+        "ok": true
+      },
+      {
+        "name": "return feather brew",
+        "ok": true
+      },
+      {
+        "name": "compare and equip test-only weapon",
+        "ok": true
+      },
+      {
+        "name": "paid job unlock and first transfer",
+        "ok": true
+      },
+      {
+        "name": "learn, unequip and equip a skill",
+        "ok": true
+      },
+      {
+        "name": "actual wipe settlement and fresh retry in an isolated save",
+        "ok": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "checks": [
+      {
+        "name": "setup independent save and test-only equipment fixture",
+        "ok": true
+      },
+      {
+        "name": "paid strengthening",
+        "ok": true
+      },
+      {
+        "name": "paid enchantment",
+        "ok": true
+      },
+      {
+        "name": "dismantle gains materials",
+        "ok": true
+      },
+      {
+        "name": "return feather brew",
+        "ok": true
+      },
+      {
+        "name": "compare and equip test-only weapon",
+        "ok": true
+      },
+      {
+        "name": "paid job unlock and first transfer",
+        "ok": true
+      },
+      {
+        "name": "learn, unequip and equip a skill",
+        "ok": true
+      },
+      {
+        "name": "actual wipe settlement and fresh retry in an isolated save",
+        "ok": true
+      }
+    ],
+    "errors": []
+  }
+]
