@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {actionOptions,collectBattleHits,createBattle,elementMul,resolvePending,setPending,targetKind} from '../../js/battle.js';
 import {maxHp,maxMp} from '../../js/character.js';
-import {exchangeMixedEssences} from '../../js/essence-exchange.js';
+import {exchangeEssences,exchangeMixedEssences} from '../../js/essence-exchange.js';
 import {brew,canBrew} from '../../js/workshop.js';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {readSnapshots} from '../difficulty-step5/replay.mjs';
@@ -32,6 +32,9 @@ function sourcingPlan(s,recipe){
   const manaReq=recipe.materials.split('|').find(p=>p.startsWith('mana_star_')).split(':');
   const materials=g.storage.materials;
   if(materials[targetId]>0||(materials[manaReq[0]]??0)<Number(manaReq[1]))return null;
+  const sourceId=[...data.essenceDefs.values()].find(x=>x.essenceGradeVersion===2&&
+    x.essenceFamily===target.essenceFamily&&x.essenceStage===target.essenceStage-1)?.id;
+  if(sourceId&&(materials[sourceId]??0)>=3)return {kind:'upgrade',sourceId,targetId,count:1};
   let left=3;
   const sources=[];
   for(const [id,have] of Object.entries(materials)){
@@ -134,14 +137,15 @@ for(const item of items){
   for(const stage of stages){
     const states=historical.filter(s=>s.star===star&&s.stage===stage);
     const saved=states.map(s=>[s,sourcingPlan(s,recipe)]).filter(([,plan])=>plan)
-      .sort(([a,pa],[b,pb])=>(pa.kind==='exchange')-(pb.kind==='exchange')||
+      .sort(([a,pa],[b,pb])=>(['exchange','upgrade'].includes(pa.kind))-(['exchange','upgrade'].includes(pb.kind))||
         (a.profile!=='standard')-(b.profile!=='standard')||a.partySeed-b.partySeed);
     const sampled=saved.slice(0,Number(maxStates));
     coverage.push({id:item.id,star,stage,saved:states.length,affordable:saved.length,measured:sampled.length,
-      exchangeOnly:saved.filter(([,p])=>p.kind==='exchange').length,conditions:examples.map(f=>[f.role,f.affinity])});
+      exchangeOnly:saved.filter(([,p])=>p.kind==='exchange').length,upgradeOnly:saved.filter(([,p])=>p.kind==='upgrade').length,conditions:examples.map(f=>[f.role,f.affinity])});
     for(const [s,plan] of sampled){
       const g=party(s);
       if(plan.kind==='exchange')exchangeMixedEssences(data,g,plan);
+      if(plan.kind==='upgrade')exchangeEssences(data,g,plan);
       if(plan.kind!=='owned'){assert(canBrew(data,g,recipe));brew(data,g,recipe);}
       assert(g.items[item.id]>0,'candidate item was not legally obtained');
       for(const f of examples){
