@@ -42,6 +42,10 @@ if(mode==='retreat')body=body.replace(nativeFlag,nativeFlag+",'--step2-gear-flow
 const anchor='try {\n  await writeFile(battleTemporary,battleBody';
 assert.equal(body.split(anchor).length,2,'STEP4 runner seam changed');
 const hooks=[
+ ["    if(a.trips%3===0)track('enchant',()=>enchant(data,g,first,null,workshopRng));",
+  "    if(a.trips%3===0){ if(affordableWorkshopRoll(data,g,enchantDefinition(data,first),'full'))track('enchant',()=>enchant(data,g,first,null,workshopRng)); }"],
+ ["    else if(valid)track('reroll',()=>reroll(data,g,first,valid,workshopRng));",
+  "    else if(valid&&affordableWorkshopRoll(data,g,definitionForInstance(data,first),'value'))track('reroll',()=>reroll(data,g,first,valid,workshopRng));"],
  ["   let b=s.run.battle;","   let b=s.run.battle;\n   qa7.recordEntry(s.run,b,{site:r.dungeonId,battle:a.battles+1,trip:a.trips});"],
  ["    if(!nextTurn(data,s.game,b,observedEnemyAction?{onEnemyAction:observedEnemyAction}:undefined))break;","    if(!nextTurn(data,s.game,b,{onEnemyAction:(i,name)=>{observedEnemyAction?.(i,name);qa7.recordEnemyAction(r,b,i,name,{site:r.dungeonId,battle:a.battles+1,trip:a.trips});}}))break;"],
  [" ...growthCases,"," ...Object.fromEntries(Object.entries(growthCases).map(([k,v])=>[k,{...v,rate:Number(process.env.EQ6_RATE)/100}])), "],
@@ -67,7 +71,7 @@ const hooks=[
  [" a.censor=a.halt"," a.step7=qa7.ledger;\n a.censor=a.halt"],
 ];
 body=body.replace(anchor,[
- 'body='+JSON.stringify("import { createAcceptance } from '../difficulty-step6-acceptance/natural-observe.mjs';\nimport { step7Policy, focus } from '../difficulty-step7/campaign-policy.mjs';\nimport { compositionSpecs } from '../difficulty-step5/snapshot-catalog.mjs';\n")+'+body;',
+ 'body='+JSON.stringify("import { createAcceptance } from '../difficulty-step6-acceptance/natural-observe.mjs';\nimport { step7Policy, focus } from '../difficulty-step7/campaign-policy.mjs';\nimport { compositionSpecs } from '../difficulty-step5/snapshot-catalog.mjs';\nimport { affordableWorkshopRoll } from '../difficulty-step7/workshop-budget.mjs';\nimport { enchantDefinition } from '../../js/workshop.js';\nimport { definitionForInstance } from '../../js/individual-equipment.js';\n")+'+body;',
  ...hooks.map(([a,b])=>"edit("+JSON.stringify(a)+","+JSON.stringify(b)+");"),
  anchor
 ].join('\n'));
