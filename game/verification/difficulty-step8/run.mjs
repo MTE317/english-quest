@@ -27,14 +27,15 @@ single("const hooks=[\n",`const hooks=[
   "    if(budget8.workshop&&q?.unlocked&&item.enh<(target>=2?5:3)&&g.gold-q.price>=budget8.floor&&wanted>=1&&availableStones(g,q.stone)>=q.stone.count"],
  ["   if(first){", "   if(first&&budget8.roll!=='skip'){"],
 `);
-single("const nat6=createAcceptance(data,s.game);", "const nat6=createAcceptance(data,s.game); const budget8=policies[process.env.EQ8_POLICY]; const misses8=[];");
+single("const nat6=createAcceptance(data,s.game);", "const nat6=createAcceptance(data,s.game); const budget8=policies[process.env.EQ8_POLICY]; const misses8=[]; const wallet8={};");
 // Existing STEP7 rewrites this native roll line, so change the guarded replacement,
 // not the anchor in the older campaign source.
 single("if(a.trips%3===0){ if(affordableWorkshopRoll(data,g,enchantDefinition(data,first),'full'))",
  "if(a.trips%3===0||budget8.roll==='prioritize'&&a.trips%2===0){ if(affordableWorkshopRoll(data,{...g,gold:Math.max(0,g.gold-budget8.floor)},enchantDefinition(data,first),'full'))");
 single("else if(valid&&affordableWorkshopRoll(data,g,definitionForInstance(data,first),'value'))",
  "else if(valid&&affordableWorkshopRoll(data,{...g,gold:Math.max(0,g.gold-budget8.floor)},definitionForInstance(data,first),'value'))");
-single("a.step7=qa7.ledger;\\n a.censor=a.halt","a.step7=qa7.ledger; a.step8={policy:process.env.EQ8_POLICY,misses:misses8};\\n a.censor=a.halt");
+single("nat6.town(s.game,a); return true;", "nat6.town(s.game,a); wallet8[ledger.star]=s.game.gold; return true;");
+single("a.step7=qa7.ledger;\\n a.censor=a.halt","a.step7=qa7.ledger; a.step8={policy:process.env.EQ8_POLICY,misses:misses8,walletByStar:wallet8};\\n a.censor=a.halt");
 single("import { affordableWorkshopRoll } from '../difficulty-step7/workshop-budget.mjs';\\n", "import { affordableWorkshopRoll } from '../difficulty-step7/workshop-budget.mjs';\\nimport { policies,buyMapInfo,stockDecision } from '../difficulty-step8/budget-policy.mjs';\\n");
 try {
  await writeFile(temporary,text,{flag:'wx'});

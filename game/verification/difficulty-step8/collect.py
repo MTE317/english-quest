@@ -26,8 +26,13 @@ def clipped_sum(events, names):
 
 def recoveries(events,fights):
     # Gameplay recovery, not a claimed wallet restoration: next win within 10 fights.
-    return sum(any(0<f['battle']-e['battle']<=10 and f['result']=='win' for f in fights)
-               for e in events if e['kind']=='wipe')
+    result=[]; end=max((f['battle'] for f in fights),default=0)
+    for e in events:
+        if e['kind']!='wipe':
+            continue
+        did_win=any(0<f['battle']-e['battle']<=10 and f['result']=='win' for f in fights)
+        result.append((did_win, did_win or end-e['battle']>=10))
+    return (sum(row[0] for row in result),sum(row[1] for row in result))
 
 for f in sorted(args.raw.glob('*.json')):
     raw=json.loads(f.read_text())
@@ -55,22 +60,24 @@ for f in sorted(args.raw.glob('*.json')):
                            if e['kind'] in craft_kinds or e['kind'].startswith('brew'))
                 lost=sum(e['loot']['lostGold'] for e in losses)
                 assert lost>=0
+                recovered,eligible=recoveries(by,n['fights'])
                 misses={(x['trip'],x['id']) for x in s['misses'] if select(x)}
                 jsonc=lambda m:json.dumps(m,ensure_ascii=False,separators=(',',':'),sort_keys=True)
                 rows.append(dict(commit=raw['commit'],policy=ident[0],accuracy=ident[1],seed=ident[2],star=star,
                     reached=bool(fights),battleGold=sum(x['battleGold'] for x in earned),
                     bountyGold=sum(x['bountyGold'] for x in earned),bankedGold=sum(x['bankedGold'] for x in settled),
                     startGold=economy['initial']['gold'] if star=='all' else cp.get('entry',{}).get('gold'),
-                    bossClearGold=cp.get('lastBossClear',{}).get('gold'),finalGold=trial['final']['gold'] if star=='all' else None,
+                    bossClearGold=cp.get('lastBossClear',{}).get('gold'),
+                    lastTownGold=s.get('walletByStar',{}).get(str(star)),finalGold=trial['final']['gold'] if star=='all' else None,
                     shopGold=bought,alchemyGold=brewed,enhanceGold=clipped_sum(by,{'enhance'}),
                     enchantGold=clipped_sum(by,{'enchant'}),rerollGold=clipped_sum(by,{'reroll'}),
                     guildGold=clipped_sum(by,{'guildInfo'}),guildPurchases=sum(e['kind']=='guildInfo' for e in by),
                     saleGold=sum(max(0,e.get('gold',0)) for e in by if e['kind']=='sellGear'),
-                    wipeLostGold=lost,wipes=len(losses),wipesWithWinWithin10=recoveries(by,n['fights']),
+                    wipeLostGold=lost,wipes=len(losses),wipesWithWinWithin10=recovered,wipesObserved10=eligible,
                     fights=len(fights),questions=sum(f['questions'] for f in fights),clears=len(clear),
                     bossAttempts=len(k_boss),bossWins=sum(f['result']=='win' for f in k_boss),
                     finalAttempts=len(k_final),finalKills=sum(f['result']=='win' for f in k_final),
-                    gearUpdates=sum(x['type']=='equip' and not x['starter'] and (star=='all' or x['star']==star)
+                    gearUpdates=sum(x['type']=='equip' and not x['starter'] and (star=='all' or x['visitedMaxStar']==star)
                                     for x in n['gearUpdates']),
                     essentialPurchaseMisses=len(misses),tripsWithEssentialMisses=len({t for t,_ in misses}),
                     materialGross=jsonc(sum_maps(x.get('materials',{}) for x in earned)),

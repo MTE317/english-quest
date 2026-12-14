@@ -22,3 +22,5 @@
     python3 game/verification/difficulty-step8/collect.py /tmp/step8-observations /tmp/step8-ledger.csv "$(git rev-parse HEAD)"
 
 この段階の結果は実行経路・集計の確認に限る。★1〜7の結論は指定方策・複数シードの結果を別途追記する。
+
+固定計測セットは matrix.py で生成する。7方策すべてに80%の共通12本と独立検証6本、基本3方策に60/65/95%で各6本。合計180系列。summarize.py はスター行の欠落・重複・価格世代の混在を拒否し、標準方策との同じシードだけを差分に使う。部分集計は --partial と明記し、完了報告に使わない。
