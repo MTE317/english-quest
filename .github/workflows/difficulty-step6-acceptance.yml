@@ -1,0 +1,99 @@
+name: Difficulty STEP6 integrated native campaigns
+on:
+  workflow_dispatch:
+  push:
+    branches: ['review/difficulty-step6-acceptance']
+    paths:
+      - '.github/workflows/difficulty-step6-acceptance.yml'
+permissions:
+  contents: read
+env:
+  AFTER: 803b28e4d4e2b7160fd966ee8d274d942c552e4e
+  BASELINE: a1b8e28c6a222470b67cd7bdc37784a0ae168417
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          arms = ['before', 'after']
+          work = []
+          for arm in arms:
+              for profile in ['beginner','standard','expert']:
+                  for start in [1,4,7,10]:
+                      work.append(dict(arm=arm, profile=profile, start=start, count=3, rate=80, diary=0, composition='balanced'))
+              for rate, diary in [(60, 0),(100, 0),(80, 1)]:
+                  for start in [1,4]:
+                      work.append(dict(arm=arm,profile='standard',start=start,count=3,rate=rate,diary=diary,composition='balanced'))
+              for comp in ['physical','magic','defense','control']:
+                  work.append(dict(arm=arm,profile='standard',start=1,count=4,rate=80,diary=0,composition=comp))
+          print('matrix='+json.dumps(dict(include=work),separators=(',',':')))
+          PY
+  native:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: driver
+      - uses: actions/checkout@v4
+        with:
+          path: engine
+          ref: ${{ matrix.arm == 'before' && env.BASELINE || env.AFTER }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run real new-game campaigns
+        shell: bash
+        env:
+          ARM: ${{ matrix.arm }}
+          PROFILE: ${{ matrix.profile }}
+          RATE: ${{ matrix.rate }}
+          DIARY: ${{ matrix.diary }}
+          COMP: ${{ matrix.composition }}
+          START: ${{ matrix.start }}
+          COUNT: ${{ matrix.count }}
+        run: |
+          set -euo pipefail
+          target=game/verification/difficulty-step6-acceptance
+          mkdir -p "engine/$target" raw
+          cp -r "driver/$target/." "engine/$target/"
+          name="$ARM-$PROFILE-$RATE-$DIARY-$COMP-$START"
+          cd engine
+          node "$target/natural-run.mjs" "$PROFILE" "$START" "$COUNT" 300 "$RATE" "$DIARY" "$COMP" > "../raw/$name.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq6-raw-${{ strategy.job-index }}
+          path: raw/*.json
+          if-no-files-found: error
+  report:
+    needs: native
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: eq6-raw-*
+          path: raw
+          merge-multiple: true
+      - name: Reject missing and mismatched native cases, then compare
+        run: |
+          node --test game/verification/difficulty-step6-acceptance/*.test.mjs
+          node game/verification/difficulty-step6-acceptance/natural-report.mjs raw report "$AFTER" --workflow
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq6-integrated-acceptance
+          path: report/
+          if-no-files-found: error
