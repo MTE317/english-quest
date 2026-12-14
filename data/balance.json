@@ -2202,7 +2202,7 @@
     "starStones": { "enabled": true, "lowerRatio": 3, "costs": [2,3,4,4,5,5,6,7,8,10], "salvage": {"common":1,"uncommon":1,"rare":2,"epic":2,"legendary":3,"artifact":3,"origin":5,"unique":2} },
     "workshopIncomeByStar": [1500, 3500, 6300, 12100, 19600, 22900, 31000, 45000, 60000, 80000, 105000, 135000],
     "enhance": {
-      "goldIncomeRatios": [0.025, 0.035, 0.04, 0.055, 0.075, 0.085, 0.1, 0.125, 0.15, 0.18],
+      "goldIncomeRatios": [0.1, 0.14, 0.16, 0.22, 0.3, 0.34, 0.4, 0.5, 0.6, 0.72],
       "weaponBasicMaterialsByTarget": { "5": 1, "7": 2, "10": 3 },
       "pityPerFailure": 0.05,
       "nonWeaponGoldMultiplier": 0.5
@@ -2210,11 +2210,11 @@
     "enchant": {
       "full": {
         "powder": 3,
-        "goldIncomeRatio": 0.045
+        "goldIncomeRatio": 0.45
       },
       "value": {
         "powder": 1,
-        "goldIncomeRatio": 0.015
+        "goldIncomeRatio": 0.15
       }
     },
     "dismantle_refund_fraction": 0.5,
