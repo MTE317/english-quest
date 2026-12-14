@@ -1,0 +1,23 @@
+{
+  "str-970": {
+    "5": {
+      "map5_foundry_bastion": {
+        "str": 970
+      }
+    }
+  },
+  "mag-955": {
+    "5": {
+      "map5_foundry_bastion": {
+        "mag": 955
+      }
+    }
+  },
+  "hp-7400": {
+    "5": {
+      "map5_foundry_bastion": {
+        "hp": 7400
+      }
+    }
+  }
+}
