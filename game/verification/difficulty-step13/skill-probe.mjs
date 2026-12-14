@@ -14,7 +14,7 @@ const all=[...data.skills.values()].filter(s=>s.skillRefreshVersion);
 assert.equal(all.length,849);
 const only=process.argv[2]?.split(',')??[];
 const extra=process.env.EQ13_PASSIVE_CONTEXTS;
-const supplemental=['1','2','3','4'].includes(extra);
+const supplemental=['1','2','3','4','5'].includes(extra);
 const onlyIds=new Set(process.env.EQ13_SKILL_IDS?.split(',').filter(Boolean)??[]);
 const base=()=>createNewGame(data,defaultPartySpecs(data));
 const actor=0;
@@ -173,8 +173,9 @@ function active(f,prep=true){
   const a=actionOptions(data,g,b,actor),entry=skill.isFinal?a.ultimate:a.skills.find(x=>x.skill.id===skill.id);
   if(!entry||entry.reason)return {result:'not-tested',reason:entry?.reason||'not offered'};
   const action={type:'skill',skillId:skill.id};
-  if(entry.elements?.length)action.element=entry.elements[0];
-  if(['2','3','4'].includes(extra)&&f.passiveId==='V2-black_mage-P01')action.boost=Boolean(entry.boost);
+  if(entry.elements?.length)action.element=f.probeElement&&entry.elements.includes(f.probeElement)?f.probeElement:entry.elements[0];
+  if(extra==='5'&&f.passiveId==='V2-ninja-P01'&&entry.optionalClone)action.consumeClone=true;
+  if(['2','3','4','5'].includes(extra)&&f.passiveId==='V2-black_mage-P01')action.boost=Boolean(entry.boost);
   const resource=entry.natureChoices?.[0];
   if(resource)action.resourceIndex=resource.index;
   const enemyReasons={...entry.targetReasons,...resource?.targetReasons};
@@ -269,7 +270,7 @@ function passive(f){
     if(special==='V2-dark_knight-P04')p.m.hp=Math.floor(maxHp(data,p.m)*.25);
     if(special==='V2-dark_knight-P08')p.b.enemies[0].statuses.fear={turns:3,n:1};
   }
-  if(['2','3','4'].includes(extra)){
+  if(['2','3','4','5'].includes(extra)){
     const rules=f.skill.effect.rules??{};
     const cover=rules.cover||rules.on_cover||rules.cover_damage_cut||rules.legendFirst?.coverStrike;
     const last=rules.endure||rules.sovereign_passive?.selfWard;
@@ -345,7 +346,7 @@ function passive(f){
       }
     }
   }
-  if(['3','4'].includes(extra)){
+  if(['3','4','5'].includes(extra)){
     const rules=f.skill.effect.rules??{};
     const firstSpeed=rules.first_spd??rules.tactics_first_speed;
     if(firstSpeed){
@@ -377,9 +378,25 @@ function passive(f){
       if(X&&Y&&!equal(X,Y)) return {result:'effect-observed',triggerAction:'native finishing blow and following action',entryEvidence:[],impact:{with:X,without:Y}};
     }
     const sequences={
+      ...extra==='5'?{
+        'V2-bard-P04':[['A04','attack']],
+        'V2-samurai-P01':[['A01','A02','A08'],['A02','A01','A03']],
+        'V2-ninja-P01':[['A01','A08']],
+        'V2-dragoon-P01':[['A02','attack']],
+        'V2-dragoon-P05':[['A02','attack']],
+        'V2-ascetic-P01':[['A02','A03','A02'],['A01','A02','A01']],
+        'V2-necromancer-P04':[['A01','A02','A03']],
+        'V2-beastmaster-P06':[['A01','attack']],
+        'V2-beastmaster-P07':[['A01','A07'],['A01','attack']],
+        'V2-gambler-P05':[['A02','A01'],['A06','A01']],
+        'V2-sage-P01':[['A01:ice','A04:fire'],['A03:ice','A08:fire']],
+        'V2-overlord-P02':[['other','A01']],
+        'V2-overlord-P05':[['other','other']],
+        'V2-pirate-P05':[['other-kill','A01']],
+      }:{},
       'V2-monk-P01':[['A01','A02','A01'],['A03','A05','A03']],
       'V2-bard-P02':[['A01','A02'],['A04','A03'],['A03','A04']],
-      'V2-samurai-P01':[['A01','A02','A03'],['A02','A01','A03']],
+      ...extra==='5'?{}:{'V2-samurai-P01':[['A01','A02','A03'],['A02','A01','A03']]},
       'V2-warrior_monk-P01':[['A01','A02','A01'],['A02','A04','A02']],
       'V2-warrior_monk-P05':[['A02','A01'],['A04','A02']],
       'V2-onmyoji-P01':[['A01','A02','A01'],['A02','A01','A02']],
@@ -392,7 +409,26 @@ function passive(f){
     for(const sequence of sequences[special]??[]){
       const execute=g=>{
         const p=twin(structuredClone(g)), outputs=[];
-        for(const suffix of sequence){
+        p.passiveId=special;
+        if(extra==='5'&&['V2-bard-P04','V2-dragoon-P01'].includes(special)){
+          p.m.hp=Math.floor(maxHp(data,p.m)*.18);
+        }
+        for(const entry of sequence){
+          const [suffix,element]=entry.split(':');p.probeElement=element;
+          if(suffix==='attack'){
+            const hit=WeaponAttack(p);if(!hit||hit.blocked)return null;
+            outputs.push({events:hit.events,mp:hit.mp,mechanics:read(p).mechanics,health:p.g.party.map(m=>m.hp)});
+            continue;
+          }
+          if(suffix==='other'||suffix==='other-kill'){
+            if(suffix==='other-kill')p.b.enemies[0].hp=1;
+            p.b.turn=null;p.b.queue=[{side:'ally',i:1}];
+            if(nextTurn(data,p.g,p.b)?.i!==1||!prepareQuizAction(data,p.g,p.b))return null;
+            const hit=probe(p,{type:'attack',target:0});
+            if(hit.blocked)return null;
+            outputs.push({events:hit.events,mp:hit.mp,mechanics:read(p).mechanics,health:p.g.party.map(m=>m.hp)});
+            continue;
+          }
           const s=data.skills.get('V2-'+f.skill.job+'-'+suffix);
           p.m.loadout.actions=[];
           if(!s||equipBlock(data,p.m,s))return null;
@@ -400,7 +436,7 @@ function passive(f){
           p.skill=s;
           const r=active(p,false);
           if(!r.effect||r.effect.blocked)return null;
-          outputs.push({events:r.effect.events,mp:r.effect.mp,mechanics:read(p).mechanics});
+          outputs.push({events:r.effect.events,mp:r.effect.mp,mechanics:read(p).mechanics,health:extra==='5'?p.g.party.map(m=>m.hp):undefined});
         }
         return outputs;
       };
@@ -448,7 +484,7 @@ function passive(f){
     }
     if(supplemental)for(const p of [withPassive,withoutPassive]){
       p.auditedPassive=f.skill;
-      if(['3','4'].includes(extra)&&['heal','heal_all','revive'].includes(action.kind)){
+      if(['3','4','5'].includes(extra)&&['heal','heal_all','revive'].includes(action.kind)){
         for(let i=1;i<p.g.party.length;i++){
           const m=p.g.party[i];m.lv=35;m.hp=Math.max(1,Math.floor(maxHp(data,m)*.12));m.mp=Math.floor(maxMp(data,m)*.4);
         }
@@ -474,7 +510,7 @@ for(const skill of all.filter(s=>(!only.length||only.includes(s.job))&&(!onlyIds
   const max=skillMaxLevel(skill), levels=[];
   for(const level of new Set([1,max])){
     const attempts=[];
-    for(const seed of extra==='4'?[41,2027,930217,206139,606507,15281,...Array.from({length:12},(_,i)=>10009+i*710713)]:supplemental?[41,2027,930217,206139,606507,15281]:[41,2027,930217]){
+    for(const seed of ['4','5'].includes(extra)?[41,2027,930217,206139,606507,15281,...Array.from({length:12},(_,i)=>10009+i*710713)]:supplemental?[41,2027,930217,206139,606507,15281]:[41,2027,930217]){
       const row=setup(skill,level,{seed});
       const evidence=row.error?{result:'not-tested',reason:row.error}:skill.kind==='passive'?passive(row):active(row);
       attempts.push({seed,...evidence});

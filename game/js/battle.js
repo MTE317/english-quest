@@ -1919,7 +1919,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     : base==='mag' && kind==='mag' && !skill.effect.rules?.nature_beast ? 'MAGIC_DMG' : null) : null;
   const tactics=tacticsOffense(b,i,e,skill,wt?.id,key=>ruleNumber(data,m,key),{reaction:triggered});
   const soul=soulOutgoingBonus(b,i,e,skill,els,key=>ruleNumber(data,m,key));
-  const masterBonus=masterDamageBonus(data,game,b,i,e,skill,els);
+  const masterBonus=masterDamageBonus(data,game,b,i,e,skill,els,null,{reaction});
   pm += masterBonus+tactics.damage+soul.bonus+industry.bonus+industryPartyDamage(b,i,e);
   if(b.horizonActionActor===i||skill?.effect?.rules?.horizon_pet_strike)pm+=horizonAttackBonus(data,game,b,i,e,skill,base);
   if(seaDirect){
@@ -2059,7 +2059,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const critBase = st.crit + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
   const accuracy = alchemyEffect(a,'hit') + (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
-    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{selectedNormal,reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
+    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
   let total = 0;
@@ -2083,10 +2083,10 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
         + (selectedNormal&&!reaction ? ruleNumber(data,m,'selected_normal_crit') : 0)
         + stagecraftValue(stagecraftBuild,'criticalDamage')) : 1-stagecraftValue(stagecraftBuild,'nonCriticalCut');
     const variance = between(b, f(data, 'ally_rand'));
-    const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore)
+    const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore,{reaction})
       + (!split ? els.reduce((sum,el)=>sum+arcanaElementPart(data,m,skill,el),0)/Math.max(1,els.length):0);
     total += h * (split ? splitDamage(attackBase * criticalFactor * variance, els, (el, physical) =>
-      (pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore)
+      (pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore,{reaction})
         +(el==='dark'&&base==='mag'&&skill?.kind==='attack'?legendValue(data,m,'darkMagic'):0)
         +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el)) * equipmentElementFactor(el) * partFactor(el, physical) * finalDamageMultiplier(data,game,b,i,skill,physical ? 'phys' : 'mag'), elementShares)
       : evaluate(f(data, 'ally_damage'), {atk:attackBase*perHitPm, em, df, crit:criticalFactor, r:variance}));
