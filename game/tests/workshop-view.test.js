@@ -534,5 +534,7 @@ test('新調合：分類と★の選択欄を再生成せず、アイテム選�
     assert.equal(buttons[0].attrs['aria-pressed'],'true');
     assert.equal(last.attrs['aria-pressed'],'false');
     assert.match(detail.textContent,/刃の結晶 ★2/);
+    assert.match(detail.textContent,/基礎威力：200/);
+    assert.doesNotMatch(detail.textContent,/暫定/);
   },modern);
 });
