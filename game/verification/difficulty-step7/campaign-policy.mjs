@@ -38,7 +38,7 @@ export function step7Policy(data,game,arm,candidate={},mode="all"){
   if(f==='sres')return key&&item.valueText?.startsWith(key+':')?9:-1;
   return {'attack_single':5,'attack_aoe':6,'debuff_mag':8,'debuff_str':7,'buff_def':5,'buff_res':6}[f]??-1;
  };
- const selects=family=>mode==='attack'?family?.startsWith('attack_'):mode==='ward'?family==='eres'||family==='sres':
+ const selects=family=>['attack','spam'].includes(mode)?family?.startsWith('attack_'):mode==='ward'?family==='eres'||family==='sres':
   mode==='support'?family?.startsWith('buff_')||family?.startsWith('debuff_'):true;
  function prepare(g,goal,star,battle,trip,track){
   if(!prep&&arm!=='D')return;
@@ -51,14 +51,19 @@ export function step7Policy(data,game,arm,candidate={},mode="all"){
   });
   // Stop stocking an effect family once one recipe batch is still carried.
   const owned=new Set(Object.entries(g.items).filter(([id,n])=>n>0).map(([id])=>familyOf(id)).filter(Boolean));
-  const cap=Math.max(0,Math.min(g.gold-500,Math.floor(g.gold*.25)));
+  const cap=Math.max(0,Math.min(g.gold-500,Math.floor(g.gold*(mode==='spam'?0.5:0.25))));
   const r=recipes.find(r=>!owned.has(familyOf(r.result))&&Number(r.gold)<=cap&&canBrew(data,g,r));
   if(!r){ledger.unaffordable++;return;}
   if(prep){
-   const before=snapshot(g,r.result);
-   track('step7Brew',()=>brew(data,g,r));
-   const materials=Object.fromEntries(Object.entries(before.materials).map(([id,n])=>[id,n-(g.storage.materials[id]??0)]).filter(([,n])=>n>0));
-   ledger.spend.push({goal,star,battle,trip,id:r.result,produced:(g.items[r.result]??0)-before.n,cost:before.gold-g.gold,materials});
+   let remaining=cap;
+   for(let batch=0;batch<(mode==='spam'?3:1)&&Number(r.gold)<=remaining&&canBrew(data,g,r);batch++){
+    const before=snapshot(g,r.result);
+    track('step7Brew',()=>brew(data,g,r));
+    const materials=Object.fromEntries(Object.entries(before.materials).map(([id,n])=>[id,n-(g.storage.materials[id]??0)]).filter(([,n])=>n>0));
+    const cost=before.gold-g.gold;
+    remaining-=cost;
+    ledger.spend.push({goal,star,battle,trip,id:r.result,produced:(g.items[r.result]??0)-before.n,cost,materials});
+   }
   }else{
    // Same per-departure G ceiling as a craftable recipe; do not assume
    // that this alternative also consumes the alchemy ingredients.
@@ -100,8 +105,8 @@ export function step7Policy(data,game,arm,candidate={},mode="all"){
  function choose(g,b,options,base,used){
   if(!prep||!fallbackActions.has(base.type)||base.type==='skill'&&!damageKinds.has(data.skills.get(base.skillId)?.kind))return base;
   const enemies=alive(b), boss=enemies.find(({e})=>e.boss||e.eliteId);
-  if(!enemies.length||used.total>=2)return base;
-  const ready=options.items.filter(x=>!x.reason&&x.item.alchemyV2&&!used[x.item.alchemyV2.key]).map(x=>x.item);
+  if(!enemies.length||mode!=='spam'&&used.total>=2)return base;
+  const ready=options.items.filter(x=>!x.reason&&x.item.alchemyV2&&(mode==='spam'||!used[x.item.alchemyV2.key])).map(x=>x.item);
   const actor=g.party[b.turn.i];
   let chosen, target;
   if(boss&&b.round<=2&&used.total===0&&boss.e.hp/boss.e.maxHp>.45){
@@ -122,7 +127,7 @@ export function step7Policy(data,game,arm,candidate={},mode="all"){
    const rows=ready.filter(it=>it.effect==='alchemy_attack').flatMap(it=>it.target==='enemies'?
      [{it,score:sum(enemies.map(({e})=>Math.min(e.hp,estimate(it,e)))),ok:enemies.length>=3&&base.type==='attack'}]:
      enemies.map(({e,i})=>({it,target:i,score:Math.min(e.hp,estimate(it,e)),ok:base.type==='attack'&&(actor.mp<maxMp(data,actor)*.3||estimate(it,e)>=e.hp&&e.hp>it.value*.25)})));
-   const row=rows.filter(x=>x.ok&&x.score>0).sort((a,b)=>b.score-a.score)[0];
+   const row=rows.filter(x=>(mode==='spam'||x.ok)&&x.score>0).sort((a,b)=>b.score-a.score)[0];
    if(row){chosen=row.it;target=row.target;}
   }
   return chosen?{type:'item',itemId:chosen.id,...(target===undefined?{}:{target})}:base;
