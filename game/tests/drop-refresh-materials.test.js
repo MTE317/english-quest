@@ -97,10 +97,17 @@ test('新強化は同★の石と下位★の代用だけで確定成功、魔�
   const gear=makeGear(game,'sword_t4',{enh:4});
   const quote=enhanceQuote(data,game,gear);
   assert.equal(quote.stone.count,5);
+  assert.equal(quote.price,1050);
   assert.equal(quote.price,enhanceQuote(old,game,gear).price);
   assert.equal(quote.basicMaterials,null);
   assert.equal(quote.odds,1);
+  const poor=structuredClone(game); poor.gold=quote.price-1;
+  const poorGear=structuredClone(gear), beforePoor=structuredClone(poor), beforeGear=structuredClone(poorGear);
+  assert.throws(()=>enhance(data,poor,poorGear,()=>0),/お金/);
+  assert.deepEqual(poor,beforePoor);
+  assert.deepEqual(poorGear,beforeGear);
   enhance(data,game,gear,()=>{throw Error('確定成功は抽選しない');});
+  assert.equal(game.gold,8950);
   assert.equal(gear.enh,5);
   assert.deepEqual(game.storage.materials,{mana_star_2:4});
   assert.deepEqual(gear.enhancePaidStarStones,{enhancement_stone_star_2:2,enhancement_stone_star_1:9});
