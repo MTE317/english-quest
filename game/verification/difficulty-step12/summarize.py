@@ -81,6 +81,12 @@ def report(runs):
             out=dict(arm=arm,profile=profile,cohort=start,seed=seed,star=star,reached=k in st['entries'])
             out.update({f:raw.get(f,0) for f in SCALARS})
             out.update({f:json.dumps(raw.get(f,{}),ensure_ascii=False,sort_keys=True,separators=(',',':')) for f in INPUT})
+            promotions=[g for g in trial['naturalAcceptance']['gearUpdates']
+                        if g['type']=='equip' and g['star']==star and not g.get('starter')]
+            upgraded=[g for g in promotions if g.get('former') and g['former']['star']<star]
+            out.update(equipEvents=len(promotions),switchFromLower=len(upgraded),
+                switchFromEnhancedLower=sum(g['former']['enh']>0 for g in upgraded),
+                firstOwnedEquip=min((g['battle'] for g in promotions),default=None))
             higher=st['firstHigher'].get(k)
             weapons=[g['enh'] for g in (higher or {}).get('weapons',[]) if g]
             old=[g['enh'] for g in (higher or {}).get('weapons',[]) if g and g['star']==star]
@@ -108,6 +114,9 @@ def aggregate(rows):
             for r in group:
                 counter.update(json.loads(r[f]))
             d[f]=json.dumps(counter,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+        for f in ('equipEvents','switchFromLower','switchFromEnhancedLower'):
+            d[f+'Total']=sum(r[f] for r in group)
+        d['firstOwnedEquipP50']=pct([r['firstOwnedEquip'] for r in group if r['firstOwnedEquip'] is not None],.5)
         d['nextAllWeaponsP50']=pct([r['nextAllWeaponsP50'] for r in group if r['nextAllWeaponsP50'] is not None],.5)
         for f in ('nextPriorStarWeapons','nextPriorStarWeaponsPlus3','nextPriorStarWeaponsPlus10'):
             d[f+'Total']=sum(r[f] for r in group if r[f] is not None)
