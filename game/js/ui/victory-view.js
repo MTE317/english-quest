@@ -118,7 +118,7 @@ export function createLootIcons(data, loot, gearName, game) {
  * 勝利画面。次の行動（次の戦闘へ・道具を使う・おまかせ回復）は報酬より上に置き、
  * 探索の知らせや地図など補足は最後に置く。
  */
-export function createVictoryView({ data, game, dungeon, party, result, backpack, totalGold, gearName, floorLabel, actions, primaryActions = [], extras = [] }) {
+export function createVictoryView({ data, game, dungeon, party, result, backpack, totalGold, gearName, floorLabel, actions, primaryActions = [], carry = null, extras = [] }) {
   const { loot, growth } = result;
 
 
@@ -126,6 +126,7 @@ export function createVictoryView({ data, game, dungeon, party, result, backpack
     el('header', { class: 'victory-header' },
       el('p', {}, dungeon.name, floorLabel ? `　${floorLabel}` : null),
       el('h2', { tabindex: '-1' }, '勝利！')),
+    carry,
     primaryActions.length ? el('div', { class: 'victory-primary-actions' }, primaryActions) : null,
     el('div', { class: 'victory-actions' }, actions),
     el('section', { class: 'victory-rewards', 'aria-labelledby': 'victory-rewards-title' },
