@@ -10,7 +10,7 @@ const refs=new Set(commits.split(','));
 for(const ref of refs)assert.match(ref,/^[a-f0-9]{40}$/);
 const cols=['shard','commit','arm','mode','policy','composition','accuracy','target','seed','limit','site','star','started',
  'finalReached','finalKilled','fights','questions','rounds','wipes','expeditions','expeditionsCleared','bossAttempts','bossWins',
- 'startHpPct','startMpPct','endHpPct','endMpPct','gearUpdates','applied','successfulEffects','goldSpent','materials','itemsProduced',
+ 'firstBattle','firstArrivalLevel','startHpPct','startMpPct','endHpPct','endMpPct','gearUpdates','applied','successfulEffects','goldSpent','materials','itemsProduced',
  'itemsActivated','itemDamage','skillActivations','ended'];
 const amt=(xs,f=x=>x)=>xs.reduce((sum,row)=>sum+f(row),0);
 const sumObj=(xs)=>{const m={};for(const row of xs)for(const [k,n] of Object.entries(row??{}))m[k]=(m[k]??0)+n;return m;};
@@ -32,22 +32,28 @@ for(const shard of readdirSync(dir).filter(f=>f.endsWith('.json')).sort()){
   const mode=info.mode??'all';
   const key=JSON.stringify([arm,mode,policy,target,composition,accuracy,seed,raw.limit]);
   assert(!found.has(key),shard+': duplicate comparison key '+key);found.add(key);
-  for(const site of ['all',...Object.keys(focus)]){
-   const all=site==='all', fs=n.fights.filter(f=>all||f.site===site);
+  const atStar=Array.from({length:7},(_,i)=>'star_'+(i+1));
+  for(const site of ['all',...atStar,...Object.keys(focus)]){
+   const all=site==='all', star=site.startsWith('star_')?Number(site.slice(5)):null;
+   const under=f=>all||(star?f.star===star:f.site===site);
+   const fs=n.fights.filter(under);
    const trips=new Set(fs.map(f=>f.trip));
-   const clears=new Set(n.clears.filter(f=>all||f.site===site).map(f=>f.trip));
-   const bas=r.route.filter(x=>trips.has(x.trip)&&x.result==='wipe'&&(all||n.fights.findLast(f=>f.trip===x.trip)?.site===site)).length;
+   const clears=new Set(n.clears.filter(under).map(f=>f.trip));
+   const bas=r.route.filter(x=>trips.has(x.trip)&&x.result==='wipe'&&(all||under(n.fights.findLast(f=>f.trip===x.trip)??{}))).length;
    const bs=fs.filter(x=>x.role==='boss'||x.role==='midboss');
    const gs=n.gearUpdates.filter(g=>g.type==='equip'&&!g.starter&&(all||fs.some(f=>f.star===g.star&&f.trip===g.trip)));
-   const actions=info.actions.filter(x=>all||x.site===site);
-   const applications=info.applications.filter(x=>all||x.site===site);
-   const spend=info.spend.filter(x=>all||x.goal===site);
-   const skill=all?amt(Object.values(r.economyStep4.activatedByStar),v=>amt(Object.values(v))):null;
-   rows.push({shard,commit:raw.commit,arm,mode,policy,composition,accuracy,target,seed,limit:raw.limit,site,star:all?null:fs[0]?.star,
+   const actions=info.actions.filter(under);
+   const applications=info.applications.filter(under);
+   const spend=info.spend.filter(x=>all||(star?x.star===star:x.goal===site));
+   const skills=r.economyStep4.activatedByStar;
+   const skill=all?amt(Object.values(skills),v=>amt(Object.values(v))):star?amt(Object.values(skills[star]??{})):null;
+   const arrival=star?n.arrival[star]:null;
+   const firstArrivalLevel=arrival?.levels?.length?amt(arrival.levels)/arrival.levels.length:null;
+   rows.push({shard,commit:raw.commit,arm,mode,policy,composition,accuracy,target,seed,limit:raw.limit,site,star:star??(all?null:fs[0]?.star),
     started:fs.length>0,finalReached:fs.some(f=>f.finalBoss),finalKilled:fs.some(f=>f.finalBoss&&f.result==='win'),
     fights:fs.length,questions:amt(fs,x=>x.questions),rounds:amt(fs,x=>x.rounds),wipes:all?r.wipes:bas,
     expeditions:trips.size,expeditionsCleared:clears.size,bossAttempts:bs.length,bossWins:bs.filter(f=>f.result==='win').length,
-    startHpPct:fs.length?pct(fs[0].before,0):null,startMpPct:fs.length?pct(fs[0].before,1):null,
+    firstBattle:arrival?.battle??fs[0]?.battle??null,firstArrivalLevel,startHpPct:fs.length?pct(fs[0].before,0):null,startMpPct:fs.length?pct(fs[0].before,1):null,
     endHpPct:fs.length?pct(fs.at(-1).after,0):null,endMpPct:fs.length?pct(fs.at(-1).after,1):null,
     gearUpdates:gs.length,applied:applications.length,successfulEffects:actions.filter(x=>x.hpRemoved>0||x.values.some(Boolean)).length,
     goldSpent:amt(spend,x=>x.cost),materials:sumObj(spend.map(x=>x.materials)),
