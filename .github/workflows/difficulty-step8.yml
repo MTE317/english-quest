@@ -1,0 +1,87 @@
+# Copy to .github/workflows/difficulty-step8.yml only after selecting and recording
+# the accepted STEP7 runtime. Replace every bound reference and runtime blob.
+name: STEP8 full native economy audit
+on:
+  push:
+    branches: [review/difficulty-step8]
+    paths: ['.github/workflows/difficulty-step8.yml']
+permissions:
+  contents: read
+env:
+  RUNTIME_REF: 43f0d6c90149dfe37159502b7b36957f2b295aa8
+  STEP7_REF: fb925680c113356dfd5964141062d1dd35e249ac
+  ALCHEMY_BLOB: 607dc3d650bb4cf2695f2a9719a18e6357a0e8ca
+  BALANCE_BLOB: f6e502e7578b439aaaabb1c386e68ea3b3a3b98e
+  ITEMS_BLOB: 3759ee8e1be9e35c7fc7cbf7226e4c50b9a296c9
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: echo "matrix=$(python3 game/verification/difficulty-step8/matrix.py)" >> "$GITHUB_OUTPUT"
+  native:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.STEP7_REF }}
+          path: step7
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RUNTIME_REF }}
+          path: live
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact public game and copy only selected test programs
+        run: |
+          set -eu
+          test "$(git -C live rev-parse HEAD)" = "$RUNTIME_REF"
+          test "$(git -C step7 rev-parse HEAD)" = "$STEP7_REF"
+          test "$(git -C live hash-object game/js/alchemy-v2.js)" = "$ALCHEMY_BLOB"
+          test "$(git -C live hash-object data/balance.json)" = "$BALANCE_BLOB"
+          test "$(git -C live hash-object data/items.csv)" = "$ITEMS_BLOB"
+          mkdir -p live/game/verification/difficulty-step7 live/game/verification/difficulty-step8 observations
+          for f in campaign-run.mjs campaign-policy.mjs workshop-budget.mjs; do
+            cp "step7/game/verification/difficulty-step7/$f" "live/game/verification/difficulty-step7/$f"
+          done
+          cp review/game/verification/difficulty-step8/*.mjs live/game/verification/difficulty-step8/
+          git -C live diff --exit-code -- game/js data
+          {
+            echo "runtime=$RUNTIME_REF"
+            echo "step7_tools=$STEP7_REF"
+            echo "step8_tools=$(git -C review rev-parse HEAD)"
+            echo "alchemy_blob=$ALCHEMY_BLOB"
+            echo "balance_blob=$BALANCE_BLOB"
+            echo "items_blob=$ITEMS_BLOB"
+          } > observations/provenance.txt
+      - name: Run the selected economy policy
+        working-directory: live
+        env:
+          POLICY: ${{ matrix.policy }}
+          START: ${{ matrix.start }}
+          COUNT: ${{ matrix.count }}
+          LIMIT: ${{ matrix.limit }}
+          RATE: ${{ matrix.rate }}
+        run: |
+          set -eu
+          qa=game/verification/difficulty-step8
+          node --test "$qa/budget-policy.test.mjs"
+          node "$qa/check-prices.mjs" game/verification/difficulty-step7/attack-candidate.json
+          node "$qa/run.mjs" "$POLICY" "$START" "$COUNT" "$LIMIT" "$RATE" > "../observations/$POLICY-$RATE-$START.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq8-native-${{ matrix.policy }}-${{ matrix.rate }}-${{ matrix.start }}
+          path: observations/
+          if-no-files-found: error
