@@ -48,12 +48,13 @@ test('店売りは効果0で、通常ドロップと全再付与はレアリテ�
   const drop = rollGearDrop(data, game, dungeon.id, 1, () => 0.4);
   assert.ok(Object.keys(drop.affixes).length >= 0 && Object.keys(drop.affixes).length <= 7);
   const gear = makeGear(game, 'sword_t2', { rarity: 'rare', affixes: { STR: 3 } });
-  const price = 70;
-  game.gold = price + 25;
+  const price = 675;
+  const rerollPrice = 225;
+  game.gold = price + rerollPrice;
   game.storage.materials.enchant_powder = 20;
   enchant(data, game, gear, null, () => 0.6);
   assert.ok(Object.keys(gear.affixes).length >= 2 && Object.keys(gear.affixes).length <= 4);
-  assert.equal(game.gold, 25);
+  assert.equal(game.gold, rerollPrice);
   assert.equal(game.storage.materials.enchant_powder, 17);
   const key = Object.keys(gear.affixes).find(name => !name.startsWith('ELEMENT:'));
   if (key) {
