@@ -1,0 +1,6 @@
+profile,seed,direct_decisions,planned_detours_skipped,first_skip_after_battle,control_battles,control_questions,control_wipes,control_final_boss_reached,control_final_boss_kill,control_wipes_in_target,control_first_target_wipe,control_first_azravel_after_wipe,control_lower_star_fights_after_wipe,control_status,direct_battles,direct_questions,direct_wipes,direct_final_boss_reached,direct_final_boss_kill,direct_wipes_in_target,direct_first_target_wipe,direct_first_azravel_after_wipe,direct_lower_star_fights_after_wipe,direct_status
+beginner,1,27,50,148,300,4734,15,True,False,10,148,101,90,censored,300,5603,32,True,False,27,148,125,10,censored
+beginner,2,32,62,137,300,5118,14,True,False,11,137,103,96,censored,300,6801,36,False,False,33,137,,0,censored
+beginner,402,29,56,156,300,4877,15,True,False,10,156,100,88,censored,300,5812,34,False,False,29,156,,0,censored
+standard,1,14,23,109,149,1969,4,True,True,3,109,40,20,clear,219,3301,15,True,True,14,109,40,15,clear
+standard,402,14,23,125,172,2321,5,True,True,3,125,27,20,clear,230,3099,16,True,True,14,125,75,15,clear
