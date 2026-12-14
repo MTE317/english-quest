@@ -1,8 +1,8 @@
-wipe_star,target,rows,series,wins_or_target_clears,min_supply_fights_observed,min_supply_fights_p50,min_supply_fights_p90,next_departure_fights_observed,next_departure_fights_p50,next_departure_fights_p90,target_retry_fights_observed,target_retry_fights_p50,target_retry_fights_p90,target_boss_arrive_fights_observed,target_boss_arrive_fights_p50,target_boss_arrive_fights_p90,target_clear_fights_observed,target_clear_fights_p50,target_clear_fights_p90,target_clear_questions_observed,target_clear_questions_p50,target_clear_questions_p90,observed_followup_fights_observed,observed_followup_fights_p50,observed_followup_fights_p90,repeated_wipes_observed,repeated_wipes_p50,repeated_wipes_p90
-2,map2_sluice_ruins,2,2,2,2,0.0,0,2,0.0,0,2,3.0,3,0,,,2,10.5,13,2,183.5,197,2,10.5,13,2,1.0,1
-4,map4_ash_foothills,4,4,3,4,0.0,0,4,0.0,0,3,8,8,0,,,3,12,24,3,157,341,4,18.0,228,4,1.0,2
-5,map5_autonomous_district,8,8,8,8,0.0,0,8,0.0,0,8,4.0,4,0,,,8,9.0,18,8,202.0,443,8,9.0,18,8,1.0,2
-5,map5_corrosion_lab,11,11,11,11,0,0,11,0,0,11,16,44,0,,,11,21,49,11,360,697,11,21,49,11,2,4
-5,map5_transport,2,2,2,2,0.0,0,2,0.0,0,2,8.0,12,0,,,2,26.5,27,2,608.0,731,2,26.5,27,2,2.0,3
-6,map5_corrosion_lab,3,3,3,3,0,0,3,0,0,3,4,4,0,,,3,9,9,3,145,156,3,9,9,3,1,1
-7,map5_sector_zero,18,18,13,18,0.0,0,18,0.0,0,18,5.0,5,18,9.0,9,13,90,120,13,1327,1748,18,107.5,156,18,7.0,10
+wipe_star,target,rows,series,wins_or_target_clears,min_supply_fights_observed,min_supply_fights_p50,min_supply_fights_p90,next_departure_fights_observed,next_departure_fights_p50,next_departure_fights_p90,target_retry_fights_observed,target_retry_fights_p50,target_retry_fights_p90,target_boss_arrive_fights_observed,target_boss_arrive_fights_p50,target_boss_arrive_fights_p90,target_final_arrive_fights_observed,target_final_arrive_fights_p50,target_final_arrive_fights_p90,target_final_arrive_questions_observed,target_final_arrive_questions_p50,target_final_arrive_questions_p90,target_clear_fights_observed,target_clear_fights_p50,target_clear_fights_p90,target_clear_questions_observed,target_clear_questions_p50,target_clear_questions_p90,observed_followup_fights_observed,observed_followup_fights_p50,observed_followup_fights_p90,repeated_wipes_observed,repeated_wipes_p50,repeated_wipes_p90
+2,map2_sluice_ruins,2,2,2,2,0.0,0,2,0.0,0,2,3.0,3,0,,,0,,,0,,,2,10.5,13,2,183.5,197,2,10.5,13,2,1.0,1
+4,map4_ash_foothills,4,4,3,4,0.0,0,4,0.0,0,3,8,8,0,,,0,,,0,,,3,12,24,3,157,341,4,18.0,228,4,1.0,2
+5,map5_autonomous_district,8,8,8,8,0.0,0,8,0.0,0,8,4.0,4,0,,,0,,,0,,,8,9.0,18,8,202.0,443,8,9.0,18,8,1.0,2
+5,map5_corrosion_lab,11,11,11,11,0,0,11,0,0,11,16,44,0,,,0,,,0,,,11,21,49,11,360,697,11,21,49,11,2,4
+5,map5_transport,2,2,2,2,0.0,0,2,0.0,0,2,8.0,12,0,,,0,,,0,,,2,26.5,27,2,608.0,731,2,26.5,27,2,2.0,3
+6,map5_corrosion_lab,3,3,3,3,0,0,3,0,0,3,4,4,0,,,0,,,0,,,3,9,9,3,145,156,3,9,9,3,1,1
+7,map5_sector_zero,18,18,13,18,0.0,0,18,0.0,0,18,5.0,5,18,9.0,9,18,57.0,102,18,762.5,1583,13,90,120,13,1327,1748,18,107.5,156,18,7.0,10

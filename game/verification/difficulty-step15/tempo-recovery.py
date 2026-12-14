@@ -60,6 +60,7 @@ def burden(trial, policy, seed, prices):
         first_depart=next((f for f in fights if f['battle']>first and f['trip']>orig['trip']),None)
         try_again=next((f for f in fights if target and f['site']==target and f['battle']>first and f['trip']>orig['trip']),None)
         boss_try=next((f for f in fights if target and f['site']==target and f['battle']>first and f['role'] in ('midboss','boss')),None)
+        final_try=next((f for f in fights if target and f['site']==target and f['battle']>first and f['finalBoss']),None)
         q=lambda until:None if until is None else sum(f['questions'] for f in fights if first<f['battle']<=until)
         since=lambda until:None if until is None else until-first
         def prev(f):
@@ -80,7 +81,7 @@ def burden(trial, policy, seed, prices):
             hp_mp_full_next_departure=None if not restore else all(h==mh and m==mm for h,m,mh,mm in restore['before']),
             min_supply_fights=since(ready),min_supply_questions=q(ready),ether_buy_fights=since(actual),ether_buy_questions=q(actual),
             next_departure_fights=since(starter),next_departure_questions=q(starter),target_retry_fights=since(retry),
-            target_retry_questions=q(retry),target_boss_arrive_fights=since(boss),target_boss_arrive_questions=q(boss),
+            target_retry_questions=q(retry),target_boss_arrive_fights=since(boss),target_boss_arrive_questions=q(boss), target_final_arrive_fights=since(prev(final_try)),target_final_arrive_questions=q(prev(final_try)),
             target_clear_fights=episode['fightsToEnd'] if completed else None,target_clear_questions=episode['questionsToEnd'] if completed else None,
             observed_followup_fights=episode['fightsToEnd'],observed_followup_questions=episode['questionsToEnd'],
             lower_star_fights=episode['lowerThanWipe'],repeated_wipes=episode['repeatedWipes'],
@@ -137,9 +138,9 @@ def main():
       ('expedition-tempo',expeditions,('star','result'),('n','questions')),
       ('star-burden',stars,('star','policy'),('fights','questions','trips','wipes')),
       ('recovery-by-star',results,('wipe_star','policy'),('min_supply_fights','min_supply_questions','next_departure_fights',
-        'target_retry_fights','target_retry_questions','target_boss_arrive_fights','target_boss_arrive_questions','target_clear_fights',
+        'target_retry_fights','target_retry_questions','target_boss_arrive_fights','target_boss_arrive_questions','target_final_arrive_fights','target_final_arrive_questions','target_clear_fights',
         'target_clear_questions','observed_followup_fights','loss_g','loss_material_units','loss_gear','banked_after','ether_after','repeated_wipes')),
-      ('recovery-by-site',results,('wipe_star','target'),('min_supply_fights','next_departure_fights','target_retry_fights','target_boss_arrive_fights',
+      ('recovery-by-site',results,('wipe_star','target'),('min_supply_fights','next_departure_fights','target_retry_fights','target_boss_arrive_fights','target_final_arrive_fights','target_final_arrive_questions',
          'target_clear_fights','target_clear_questions','observed_followup_fights','repeated_wipes'))]:
         groups=collections.defaultdict(list)
         for row in data:groups[tuple(row[k] for k in keys)].append(row)
