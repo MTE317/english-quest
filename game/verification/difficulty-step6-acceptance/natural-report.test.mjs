@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compare, parseFile } from './natural-report.mjs';
+import { compare, parseFile, percentile } from './natural-report.mjs';
 const zero={arrival:{},gearUpdates:[],clears:[],supplies:[],consumption:[],composition:'balanced'};
 const refs={before:'1'.repeat(40),after:'2'.repeat(40)};
 const f={trip:1,star:7,result:'win',role:'boss',finalBoss:true,questions:2,rounds:1,lowerStarRevisit:false,
@@ -25,4 +25,16 @@ test('paired changes count final completion gains, not censored rows as fights',
 test('a SHA or missing paired seed cannot be reported as an equivalent cohort',()=>{
  assert.throws(()=>compare(one('before',[f])),/unpaired/);
  assert.throws(()=>parseFile('before-standard-80-0-balanced-1.json',raw('after',[f]),refs),/wrong native SHA/);
+});
+test('P90 is interpolated over observed battles and retains empty groups as null',()=>{
+ assert.equal(percentile([null,NaN],.9),null);
+ assert(Math.abs(percentile([1,2,3,10],.9)-7.9)<1e-10);
+ const t=compare([...one('before',[]),...one('after',[f])]);
+ assert.equal(t.cohorts[0].questionsBeforeP90,0);
+ assert.equal(t.cohorts[0].questionsAfterP90,2);
+ assert.equal(t.cohorts[0].qaDeltaP90,2);
+ const boss=t.classes.find(r=>r.star===7&&r.arm==='after'&&r.role==='boss');
+ assert.equal(boss.questionsP90,2);
+ assert.equal(boss.roundsP90,1);
+ assert.equal(t.classes.find(r=>r.star===7&&r.arm==='before'&&r.role==='boss').questionsP90,null);
 });

@@ -3,7 +3,14 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const median=xs=>{const y=xs.filter(Number.isFinite).sort((a,b)=>a-b);return y.length?(y[(y.length-1)>>1]+y[y.length>>1])/2:null};
+export function percentile(samples,q){
+ const xs=samples.filter(Number.isFinite).sort((a,b)=>a-b);
+ if(!xs.length)return null;
+ const at=(xs.length-1)*q, lo=Math.floor(at), hi=Math.ceil(at);
+ return xs[lo]+(xs[hi]-xs[lo])*(at-lo);
+}
+const median=xs=>percentile(xs,0.5);
+const p90=xs=>percentile(xs,0.9);
 const pct=([r,d])=>d>0?r/d:null;
 const sum=xs=>xs.reduce((a,b)=>a+b,0);
 const ratio=(vitals,k)=>pct([sum(vitals.map(x=>x[k])),sum(vitals.map(x=>x[k+2]))]);
@@ -58,7 +65,8 @@ export function compare(rows) {
   cohorts.push({...meta,finalBossReachedBefore:reaches(before),finalBossReachedAfter:reaches(after),finalKillsBefore:wins(before),
    finalKillsAfter:wins(after),gainedFinalKills:after.filter((a,i)=>a.gotFinal&&!before[i].gotFinal).length,
    lostFinalKills:after.filter((a,i)=>!a.gotFinal&&before[i].gotFinal).length,
-   qaDeltaP50:delta(x=>x.r.asked),fightsDeltaP50:delta(x=>x.r.battles),wipesDeltaP50:delta(x=>x.r.wipes),tripsDeltaP50:delta(x=>x.r.trips),
+   questionsBeforeP90:p90(before.map(x=>x.r.asked)),questionsAfterP90:p90(after.map(x=>x.r.asked)),
+   qaDeltaP50:delta(x=>x.r.asked),qaDeltaP90:p90(after.map((x,i)=>x.r.asked-before[i].r.asked)),fightsDeltaP50:delta(x=>x.r.battles),wipesDeltaP50:delta(x=>x.r.wipes),tripsDeltaP50:delta(x=>x.r.trips),
    revisitDeltaP50:delta(x=>x.r.naturalAcceptance.fights.filter(f=>f.lowerStarRevisit).length)});
   for(const arm of ['before','after']){
    const xs=arm==='before'?before:after;
@@ -103,7 +111,8 @@ export function compare(rows) {
     for(const role of roleNames){
      const fs=allFights.filter(f=>f.role===role);
      classes.push({...meta,arm,star,role,attempts:fs.length,wins:fs.filter(win).length,losses:fs.filter(f=>f.result==='lose').length,
-       winRate:pct([fs.filter(win).length,fs.length]),questionsP50:median(fs.map(f=>f.questions)),roundsP50:median(fs.map(f=>f.rounds)),
+       winRate:pct([fs.filter(win).length,fs.length]),questionsP50:median(fs.map(f=>f.questions)),questionsP90:p90(fs.map(f=>f.questions)),
+       roundsP50:median(fs.map(f=>f.rounds)),roundsP90:p90(fs.map(f=>f.rounds)),
        endHpP50:median(fs.map(f=>ratio(f.after,0))),endMpP50:median(fs.map(f=>ratio(f.after,1)))});
     }
    }
