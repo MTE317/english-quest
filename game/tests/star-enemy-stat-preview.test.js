@@ -24,7 +24,7 @@ const active=worldDataForRun(trial,pinned);
 const dataFloor=id=>live.dungeonFloors.find(row=>row.dungeonId===id);
 
 test('production pins the reviewed revisions only to new expeditions',()=>{
-  const versions={1:2,2:2,3:4,4:1,5:2,6:2,7:2};
+  const versions={1:2,2:2,3:4,4:2,5:2,6:2,7:2};
   assert.deepEqual(live.encounterStatPreview.active,versions);
   const before={...live,encounterStatPreview:undefined};
   for(const star of stars){
@@ -101,6 +101,26 @@ test('★3 shorter Bulk and Valstorm do not alter archived expeditions, tactics 
     for(const k of ['lv','str','mag','def','res','spd','mp','statusAffinity','skillProfile','weak','resist','rewardProfile'])assert.deepEqual(after[k],before[k],k);
   }
   for(const star of [1,2,4,5,6,7])
+    assert.deepEqual(previous.encounterStatsByStar.get(star),current.encounterStatsByStar.get(star));
+});
+
+test('★4 Neris, Selene and Neptos do not alter archived expeditions, tactics or rewards',()=>{
+  const fresh={worldLayout:'map1',worldEncounterRevision:live.worldRoutes.encounterRevision};
+  const old={...fresh,enemyStatRevisions:{...live.encounterStatPreview.active,4:1}};
+  pinEnemyStatPreview(live,fresh);
+  const previous=worldDataForRun(live,JSON.parse(JSON.stringify(old)));
+  const current=worldDataForRun(live,fresh);
+  for(const [id,site,field,oldValue,newValue] of [
+    ['map3_city_neris','map3_drowned_quarter','maxHp',6829,6050],
+    ['map3_altar_selene','map3_moontide_altar','maxHp',6721,6060],
+    ['map3_palace_neptos','map3_ocean_palace','str',633,550],
+  ]){
+    const opts={dungeonId:site,boss:true};
+    const before=makeEnemy(previous,id,opts),after=makeEnemy(current,id,opts);
+    assert.equal(before[field],oldValue);assert.equal(after[field],newValue);
+    for(const k of ['lv','maxHp','str','mag','def','res','spd','mp','statusAffinity','skillProfile','weak','resist','rewardProfile'])if(k!==field)assert.deepEqual(after[k],before[k],k);
+  }
+  for(const star of [1,2,3,5,6,7])
     assert.deepEqual(previous.encounterStatsByStar.get(star),current.encounterStatsByStar.get(star));
 });
 
