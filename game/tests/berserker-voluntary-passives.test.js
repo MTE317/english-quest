@@ -3,11 +3,11 @@ import test from 'node:test';
 import { actionOptions, createBattle, makeEnemy, nextTurn, resolvePending, setPending } from '../js/battle.js';
 import { canEquip, makeGear, maxHp, maxMp } from '../js/character.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
-import { changeJob, equipSkill, learnSkill } from '../js/growth.js';
+import { changeJob, equipSkill, learnSkill, learnedSkillLevel, skillMaxLevel, upgradeSkill } from '../js/growth.js';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 
 const data=await loadLiveData();
-function fixture({id,weapon='greatsword',hit=false,skill=false}={}){
+function fixture({id,weapon='greatsword',hit=false,skill=false,maximum=false}={}){
  const game=createNewGame(data,defaultPartySpecs(data)),m=game.party[0];
  game.unlockedJobs.push('berserker');game.gold=30000;m.equip={};
  changeJob(data,game,0,'berserker');m.lv=35;m.ap=500;
@@ -16,7 +16,12 @@ function fixture({id,weapon='greatsword',hit=false,skill=false}={}){
  assert.ok(gear);
  m.equip.weapon=gear;
  m.loadout={actions:[],passives:[],ultimate:null};
- if(id){learnSkill(data,m,id);equipSkill(data,m,id);}
+ if(id){
+  learnSkill(data,m,id);equipSkill(data,m,id);
+  const skill=data.skills.get(id),level=maximum?skillMaxLevel(skill):1;
+  for(let n=1;n<level;n++)upgradeSkill(data,m,id);
+  assert.equal(learnedSkillLevel(m,skill),level);
+ }
  const attackSkill='V2-berserker-A01';
  if(skill){learnSkill(data,m,attackSkill);equipSkill(data,m,attackSkill);}
  m.hp=maxHp(data,m);m.mp=maxMp(data,m);
@@ -40,7 +45,9 @@ test('両手武器の心得が自発の単発攻撃に適用され、片手武�
  const one=fixture({weapon:'dagger'}), onePassive=fixture({weapon:'dagger',id:'V2-berserker-P03'});
  const hit=two.selected();
  assert.ok(hit>0);
- assert.ok(twoPassive.selected()>hit);
+ const boosted=twoPassive.selected();
+ assert.ok(boosted>hit);
+ assert.ok(fixture({id:'V2-berserker-P03',maximum:true}).selected()>boosted);
  assert.equal(onePassive.selected(),one.selected());
 });
 

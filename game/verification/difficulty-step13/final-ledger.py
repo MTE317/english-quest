@@ -13,6 +13,11 @@ def rows(name):
 baseline = rows('skill-evidence.csv')
 supplemental = {(r['id'], r['level']): r for r in rows('supplemental-evidence.csv')}
 fixes = {r['id']: r for r in rows('verified-fixes.csv')}
+max_regression = {
+    'V2-berserker-P03': 'game/tests/berserker-voluntary-passives.test.js',
+    **dict.fromkeys(('V2-puppeteer-P03','V2-machinist-P04','V2-archaeologist-P03','V2-archaeologist-P04'),
+                    'game/tests/priority-passive-triggers.test.js'),
+}
 assert len({r['id'] for r in baseline}) == len(baseline) == 849
 assert len({r['job'] for r in baseline}) == 50
 out = csv.writer(sys.stdout, lineterminator='\n')
@@ -34,6 +39,7 @@ for r in baseline:
         return ''
     first = evidence('1', 'Lv1')
     maximum = first if r['maxLv'] == '1' else evidence(r['maxLv'], 'maxLevelResult')
+    maximum = maximum or max_regression.get(id, "")
     totals[(r['kind'] == 'passive', 'Lv1')] += bool(first)
     totals[(r['kind'] == 'passive', 'max')] += bool(maximum)
     issue = fixes.get(id, {}).get('before') or r['issue']
@@ -45,5 +51,6 @@ for r in baseline:
     out.writerow((id,r['job'],r['name'],r['kind'],'検証済み' if first else '未検証',r['maxLv'],
                   '検証済み' if maximum else '未検証',first,maximum,
                   f'問題あり・修正済み: {issue}' if issue else '',qualification))
-assert totals[True, 'Lv1'] == 338 and totals[False, 'Lv1'] == 511, totals
+assert totals[True, 'Lv1'] == totals[True, 'max'] == 338, totals
+assert totals[False, 'Lv1'] == totals[False, 'max'] == 511, totals
 print(dict(totals), file=sys.stderr)
