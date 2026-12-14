@@ -1,5 +1,6 @@
 // 調合刷新 v2（STEP5）。価格は表示G。攻撃威力のみ難易度調整後に再査定。
-export const ALCHEMY_GOLD = Object.freeze([200,400,800,1200,2000,2500,3500,5000,7000,10000]);
+export const ALCHEMY_GOLD = Object.freeze([600,1200,2400,3600,6000,7500,10500,15000,21000,30000]);
+export const ALCHEMY_SUPPORT_GOLD = Object.freeze(ALCHEMY_GOLD.map(gold=>gold/2));
 export const ALCHEMY_POWER = Object.freeze([100,200,350,550,850,1200,1600,2100,2700,3500]);
 const stats = [
  ['str','力の薬','STR','beast_dragon'],['dex','技巧の薬','DEX','machine'],['mag','叡智の薬','MAG','spirit'],
@@ -59,12 +60,12 @@ export function alchemyCatalog(maxStar=10) {
    add(star,'sres_'+key,name,'resist_status_all','allies',resist,label+'への耐性+'+resist+'pt（3戦）',{essence,battles:3,slot:'status',valueText:group+':'+resist});
   for(const [key,name,label,essence] of debuffs)
    add(star,'debuff_'+key,name,'alchemy_debuff','enemy',7+star*3,'敵単体の'+label+'-'+(7+star*3)+'%（4行動）',{essence,turns:4,key});
-  add(star,'search','探索香','alchemy_search','self',0,'出発時に装備カテゴリを選択',{mana:3,qty:1,gold:0,slot:'reward'});
-  add(star,'search_precise','精密探索香','alchemy_search','self',0,'出発時に個別装備種を選択',{mana:5,essence:'any',qty:1,gold:0,slot:'reward'});
+  add(star,'search','探索香','alchemy_search','self',0,'出発時に装備カテゴリを選択',{mana:3,qty:1,gold:ALCHEMY_SUPPORT_GOLD[star-1],slot:'reward'});
+  add(star,'search_precise','精密探索香','alchemy_search','self',0,'出発時に個別装備種を選択',{mana:5,essence:'any',qty:1,gold:ALCHEMY_SUPPORT_GOLD[star-1],slot:'reward'});
   for(const [key,name,value,mana,desc] of reward)
-   add(star,'reward_'+key,name,'alchemy_reward','self',value,desc,{mana,qty:1,gold:0,key,slot:'reward'});
-  add(star,'bounty_lure','賞金首のおびき寄せ香','alchemy_encounter','self',15,'対象地点の賞金首遭遇率+15pt',{essence:'humanoid_demon',mana:5,qty:1,gold:0,key:'bounty',slot:'encounter'});
-  add(star,'monster_lure','魔物寄せの香','alchemy_encounter','self',5,'未討伐敵5倍・図鑑未完成敵3倍',{mana:2,qty:1,gold:0,key:'monster',slot:'encounter'});
+   add(star,'reward_'+key,name,'alchemy_reward','self',value,desc,{mana,qty:1,gold:ALCHEMY_SUPPORT_GOLD[star-1],key,slot:'reward'});
+  add(star,'bounty_lure','賞金首のおびき寄せ香','alchemy_encounter','self',15,'対象地点の賞金首遭遇率+15pt',{essence:'humanoid_demon',mana:5,qty:1,gold:ALCHEMY_SUPPORT_GOLD[star-1],key:'bounty',slot:'encounter'});
+  add(star,'monster_lure','魔物寄せの香','alchemy_encounter','self',5,'未討伐敵5倍・図鑑未完成敵3倍',{mana:2,qty:1,gold:ALCHEMY_SUPPORT_GOLD[star-1],key:'monster',slot:'encounter'});
  }
  add(1,'return_feather','帰還の羽','return_town','party',null,'戦利品を持ち帰って町に戻る',{mana:5,qty:1,gold:10000,fixedId:'return_feather'});
  return {items,recipes};
