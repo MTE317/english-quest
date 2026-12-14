@@ -1,0 +1,30 @@
+{
+  "baruk-str-1240": {
+    "6": {
+      "map4_den_baruk": {
+        "str": 1240
+      }
+    }
+  },
+  "baruk-mag-1220": {
+    "6": {
+      "map4_den_baruk": {
+        "mag": 1220
+      }
+    }
+  },
+  "ryuzan-str-1320": {
+    "6": {
+      "map4_den_ryuzan": {
+        "str": 1320
+      }
+    }
+  },
+  "ryuzan-mag-1290": {
+    "6": {
+      "map4_den_ryuzan": {
+        "mag": 1290
+      }
+    }
+  }
+}
