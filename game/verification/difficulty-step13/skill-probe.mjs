@@ -14,7 +14,7 @@ const all=[...data.skills.values()].filter(s=>s.skillRefreshVersion);
 assert.equal(all.length,849);
 const only=process.argv[2]?.split(',')??[];
 const extra=process.env.EQ13_PASSIVE_CONTEXTS;
-const supplemental=['1','2','3','4','5'].includes(extra);
+const supplemental=['1','2','3','4','5','6'].includes(extra);
 const onlyIds=new Set(process.env.EQ13_SKILL_IDS?.split(',').filter(Boolean)??[]);
 const base=()=>createNewGame(data,defaultPartySpecs(data));
 const actor=0;
@@ -175,7 +175,7 @@ function active(f,prep=true){
   const action={type:'skill',skillId:skill.id};
   if(entry.elements?.length)action.element=f.probeElement&&entry.elements.includes(f.probeElement)?f.probeElement:entry.elements[0];
   if(extra==='5'&&f.passiveId==='V2-ninja-P01'&&entry.optionalClone)action.consumeClone=true;
-  if(['2','3','4','5'].includes(extra)&&f.passiveId==='V2-black_mage-P01')action.boost=Boolean(entry.boost);
+  if(['2','3','4','5','6'].includes(extra)&&f.passiveId==='V2-black_mage-P01')action.boost=Boolean(entry.boost);
   const resource=entry.natureChoices?.[0];
   if(resource)action.resourceIndex=resource.index;
   const enemyReasons={...entry.targetReasons,...resource?.targetReasons};
@@ -215,8 +215,12 @@ function conditionContext(p,kind){
     if(rules.mp_boost||rules.normal_weak_mp||rules.sovereign_passive?.magicWeaponMp)
       p.m.mp=Math.floor(maxMp(data,p.m)*.65);
   }
-  if(extra==='4'&&kind==='context'){
+  if(['4','6'].includes(extra)&&kind==='context'){
     if(id==='V2-executioner-P06')targetStatus('bleed');
+    if(extra==='6'&&['V2-dancer-P04','V2-alchemist-P05'].includes(id)){
+      for(const e of p.b.enemies){e.statusAffinity={...e.statusAffinity,charm:'〇',petrify:'〇'};e.boss=false;}
+      if(id==='V2-alchemist-P05')p.m.mp=maxMp(data,p.m);
+    }
     if(id==='V2-astrologer-P06')e.redesignCharge={round:p.b.round+1,targets:[actor],skill:{targets:1,kind:'attack',magic:true,element:'light'}};
     if(id==='V2-spellblade-P07'&&p.m.equip.weapon)p.m.equip.weapon.dropLineupElement='fire';
   }
@@ -270,16 +274,17 @@ function passive(f){
     if(special==='V2-dark_knight-P04')p.m.hp=Math.floor(maxHp(data,p.m)*.25);
     if(special==='V2-dark_knight-P08')p.b.enemies[0].statuses.fear={turns:3,n:1};
   }
-  if(['2','3','4','5'].includes(extra)){
+  if(['2','3','4','5','6'].includes(extra)){
     const rules=f.skill.effect.rules??{};
     const cover=rules.cover||rules.on_cover||rules.cover_damage_cut||rules.legendFirst?.coverStrike;
     const last=rules.endure||rules.sovereign_passive?.selfWard;
-    const newChains=extra==='4'&&({
+    const newChains=['4','6'].includes(extra)&&({
       'V2-ninja-P04':['A01'],'V2-witch-P04':['A02'],'V2-gladiator-P03':['A09'],'V2-gladiator-P04':['A01'],
       'V2-gladiator-P06':['A09'],'V2-druid-P03':['A07'],'V2-bounty_hunter-P04':['A01'],'V2-beastmaster-P04':['A01','A05'],
       'V2-sage-P04':['A01'],'V2-samurai-P04':['A02'],'V2-hero-P03':['A02'],
+      'V2-astrologer-P05':['A01'],'V2-gladiator-P05':['A03'],
     }[special]);
-    const incoming=cover||last||newChains||extra==='4'&&rules.hit_weapon_next||rules.condition_cut||rules.legendFirst?.magicCut||rules.legendFirst?.darkFireResist
+    const incoming=cover||last||newChains||['4','6'].includes(extra)&&rules.hit_weapon_next||rules.condition_cut||rules.legendFirst?.magicCut||rules.legendFirst?.darkFireResist
       ||rules.sea_resist||rules.arcana_resist||rules.soul_dark_resist||rules.type_source_cut||rules.status_resist;
     if(incoming){
       const modes=cover?['cover']:last?['lethal']:['magic','physical'];
@@ -287,7 +292,10 @@ function passive(f){
         const L=twin(structuredClone(subject)),R=twin(structuredClone(control));
         const attack=p=>{
           const e=p.b.enemies[0], a=p.b.allies[actor];
-          e.skillProfile=undefined;e.tactics=undefined;e.boss=false;e.sureHit=true;
+          let incomingIndex=0;
+          e.skillProfile=undefined;e.tactics=undefined;e.boss=false;
+          e.sureHit=!(extra==='6'&&special==='V2-gladiator-P05');
+          if(extra==='6'&&special==='V2-gladiator-P05')a.buffs.eva=[.55,2];
           e.status=rules.status_resist?(extra==='4'?'blind':'poison'):null;e.statusRate=rules.status_resist ? (extra==='4' ? .55 : .4) : 0;
           e.magicRate=mode==='magic'?1:0;e.mp=100;
           e.attackElement=rules.legendFirst?.darkFireResist||rules.soul_dark_resist?'dark':rules.sea_resist?.elements[0]??rules.arcana_resist?.elements[0]??(mode==='magic'?'fire':'slash');
@@ -311,9 +319,8 @@ function passive(f){
             }
             p.b.turn=null;
             if(special==='V2-gladiator-P04'&&p.b.enemies[1]) {
-              [p.b.enemies[0],p.b.enemies[1]]=[p.b.enemies[1],p.b.enemies[0]];
-              p.b.enemies[0].skillProfile=undefined;p.b.enemies[0].sureHit=true;
-              p.b.enemies[0].str=125;
+              incomingIndex=1;
+              Object.assign(p.b.enemies[1],{skillProfile:undefined,tactics:undefined,boss:false,sureHit:true,magicRate:e.magicRate,mp:e.mp,attackElement:e.attackElement,str:e.str,mag:e.mag});
             }
           }
           if(rules.condition_cut?.some(x=>x.when==='self_status'))a.statuses.poison={turns:3,n:1};
@@ -334,19 +341,20 @@ function passive(f){
               equipSkill(data,p.m,id);
             }
           }
-          p.b.queue=[{side:'enemy',i:0},{side:'ally',i:actor}];
+          p.b.queue=[{side:'enemy',i:incomingIndex},{side:'ally',i:actor}];
           const hits=collectBattleHits(p.b,()=>nextTurn(data,p.g,p.b),{recoveries:true});
           return {hits,hp:p.g.party.map(m=>m.hp),def:a.masterEffects[special],effects:a.statuses,endured:a.endured,
-            detail:(rules.legendFirst?.coverStrike||extra==='4'&&rules.hit_weapon_next)&&p.m.hp>0?WeaponAttack(p)?.events:undefined};
+            companionHp:special==='V2-beastmaster-P04'?a.companion?.hp??0:undefined,
+            detail:(rules.legendFirst?.coverStrike||['4','6'].includes(extra)&&rules.hit_weapon_next)&&p.m.hp>0?WeaponAttack(p)?.events:undefined};
         };
         const a=attack(L),b=attack(R);
-        if(a&&b&&a.hits.length&&b.hits.length&&!equal(a,b))return {
+        if(a&&b&&(a.hits.length||b.hits.length||special==='V2-beastmaster-P04'&&a.companionHp!==b.companionHp)&&!equal(a,b))return {
           result:'effect-observed',triggerAction:'matched actual enemy hit: '+mode,
           entryEvidence:[],impact:{with:a,without:b}};
       }
     }
   }
-  if(['3','4','5'].includes(extra)){
+  if(['3','4','5','6'].includes(extra)){
     const rules=f.skill.effect.rules??{};
     const firstSpeed=rules.first_spd??rules.tactics_first_speed;
     if(firstSpeed){
@@ -378,7 +386,7 @@ function passive(f){
       if(X&&Y&&!equal(X,Y)) return {result:'effect-observed',triggerAction:'native finishing blow and following action',entryEvidence:[],impact:{with:X,without:Y}};
     }
     const sequences={
-      ...extra==='5'?{
+      ...['5','6'].includes(extra)?{
         'V2-bard-P04':[['A04','attack']],
         'V2-samurai-P01':[['A01','A02','A08'],['A02','A01','A03']],
         'V2-ninja-P01':[['A01','A08']],
@@ -393,12 +401,14 @@ function passive(f){
         'V2-overlord-P02':[['other','A01']],
         'V2-overlord-P05':[['other','other']],
         'V2-pirate-P05':[['other-kill','A01']],
+        'V2-warrior_monk-P05':[['A01','attack'],['A05','attack'],['A05','A08']],
+        'V2-spellblade-P06':[['A01','A05'],['A01','A07']],
       }:{},
       'V2-monk-P01':[['A01','A02','A01'],['A03','A05','A03']],
       'V2-bard-P02':[['A01','A02'],['A04','A03'],['A03','A04']],
-      ...extra==='5'?{}:{'V2-samurai-P01':[['A01','A02','A03'],['A02','A01','A03']]},
+      ...['5','6'].includes(extra)?{}:{'V2-samurai-P01':[['A01','A02','A03'],['A02','A01','A03']]},
       'V2-warrior_monk-P01':[['A01','A02','A01'],['A02','A04','A02']],
-      'V2-warrior_monk-P05':[['A02','A01'],['A04','A02']],
+      ...extra==='6'?{}:{'V2-warrior_monk-P05':[['A02','A01'],['A04','A02']]},
       'V2-onmyoji-P01':[['A01','A02','A01'],['A02','A01','A02']],
       'V2-sword_saint-P01':[['A01','A01','A01']],
       'V2-sword_saint-P03':[['A01','A01','A01']],
@@ -484,7 +494,7 @@ function passive(f){
     }
     if(supplemental)for(const p of [withPassive,withoutPassive]){
       p.auditedPassive=f.skill;
-      if(['3','4','5'].includes(extra)&&['heal','heal_all','revive'].includes(action.kind)){
+      if(['3','4','5','6'].includes(extra)&&['heal','heal_all','revive'].includes(action.kind)){
         for(let i=1;i<p.g.party.length;i++){
           const m=p.g.party[i];m.lv=35;m.hp=Math.max(1,Math.floor(maxHp(data,m)*.12));m.mp=Math.floor(maxMp(data,m)*.4);
         }
@@ -510,7 +520,7 @@ for(const skill of all.filter(s=>(!only.length||only.includes(s.job))&&(!onlyIds
   const max=skillMaxLevel(skill), levels=[];
   for(const level of new Set([1,max])){
     const attempts=[];
-    for(const seed of ['4','5'].includes(extra)?[41,2027,930217,206139,606507,15281,...Array.from({length:12},(_,i)=>10009+i*710713)]:supplemental?[41,2027,930217,206139,606507,15281]:[41,2027,930217]){
+    for(const seed of extra==='6'&&['V2-dancer-P04','V2-alchemist-P05'].includes(skill.id)?Array.from({length:72},(_,i)=>3109+i*123617):['4','5','6'].includes(extra)?[41,2027,930217,206139,606507,15281,...Array.from({length:12},(_,i)=>10009+i*710713)]:supplemental?[41,2027,930217,206139,606507,15281]:[41,2027,930217]){
       const row=setup(skill,level,{seed});
       const evidence=row.error?{result:'not-tested',reason:row.error}:skill.kind==='passive'?passive(row):active(row);
       attempts.push({seed,...evidence});
