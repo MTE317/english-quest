@@ -24,7 +24,7 @@ const active=worldDataForRun(trial,pinned);
 const dataFloor=id=>live.dungeonFloors.find(row=>row.dungeonId===id);
 
 test('production pins the reviewed revisions only to new expeditions',()=>{
-  const versions={1:2,2:2,3:4,4:2,5:2,6:2,7:2};
+  const versions={1:2,2:2,3:4,4:2,5:3,6:2,7:2};
   assert.deepEqual(live.encounterStatPreview.active,versions);
   const before={...live,encounterStatPreview:undefined};
   for(const star of stars){
@@ -121,6 +121,25 @@ test('★4 Neris, Selene and Neptos do not alter archived expeditions, tactics o
     for(const k of ['lv','maxHp','str','mag','def','res','spd','mp','statusAffinity','skillProfile','weak','resist','rewardProfile'])if(k!==field)assert.deepEqual(after[k],before[k],k);
   }
   for(const star of [1,2,3,5,6,7])
+    assert.deepEqual(previous.encounterStatsByStar.get(star),current.encounterStatsByStar.get(star));
+});
+
+test('★5 shorter Gramus and Bastion do not alter archived expeditions, tactics or rewards',()=>{
+  const fresh={worldLayout:'map1',worldEncounterRevision:live.worldRoutes.encounterRevision};
+  const old={...fresh,enemyStatRevisions:{...live.encounterStatPreview.active,5:2}};
+  pinEnemyStatPreview(live,fresh);
+  const previous=worldDataForRun(live,JSON.parse(JSON.stringify(old)));
+  const current=worldDataForRun(live,fresh);
+  for(const [id,site,oldHp,newHp] of [
+    ['map5_seal_gramus','map5_sealed_corridor',5664,5100],
+    ['map5_foundry_bastion','map5_abandoned_foundry',8155,7400],
+  ]){
+    const opts={dungeonId:site,boss:true};
+    const before=makeEnemy(previous,id,opts),after=makeEnemy(current,id,opts);
+    assert.equal(before.maxHp,oldHp);assert.equal(after.maxHp,newHp);
+    for(const k of ['lv','str','mag','def','res','spd','mp','statusAffinity','skillProfile','weak','resist','rewardProfile'])assert.deepEqual(after[k],before[k],k);
+  }
+  for(const star of [1,2,3,4,6,7])
     assert.deepEqual(previous.encounterStatsByStar.get(star),current.encounterStatsByStar.get(star));
 });
 
