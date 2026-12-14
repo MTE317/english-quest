@@ -28,3 +28,11 @@
 再集計: `python3 game/verification/difficulty-step14/summarize-drops.py drops-1401.json drops-81427.json`、
 `python3 game/verification/difficulty-step14/natural-acquisition.py STEP12_ARTIFACTS`、
 `python3 game/verification/difficulty-step14/summarize-swaps.py REPLAY_RESULTS OUT`。
+
+### 高レア・固有の性能だけを切り分けた比較
+
+[★1～7の対照試験](https://github.com/MTE317/english-quest/actions/runs/49411139993)。同じ編成・敵・戦闘シードでコモンと他等級／固有を1部位ずつ差し替え、255構成・510対戦ペア。比較品は実際の抽選処理で生成したが編成に挿入するのは性能試験だけで、自然進行には配布しない（S4の所持資源、入手手順、全身構成は未確認）。コモンと同じ銘柄は58組、他197組は同カテゴリの別銘柄なので等級だけの効果と混同しない。固有は17組。
+
+★6のボスでは良い方に転じた9組と悪い方に転じた5組があり、同じ段階の高レア品でも個体差・装備の使い分けが残る。例えば「雷鼓の鎚」同銘柄のアンコモンでは通常攻撃の基準値が+17、魔防+44。対して★7アーティファクトの「竜骨の大剣」はコモン「竜鱗の大剣」より通常攻撃の基準値+206でも、この1例のボス戦は勝利から敗北へ転じた。1つの対戦結果だけで武器全体の優劣を決めない。固定効果とスロットの比較は[個体別CSV](gear-swaps.csv)。再現は `controlled-gear.mjs CONTROLLED-SNAPSHOTS OUT.json STAR 14051`。
+
+同じ武器種・部位でも属性や異常耐性、回復・MPを含むため、基礎値だけの順位を完全下位互換としない。限定1部位比較で一択と断定できるものはなく、全銘柄・全状態で一択がないことを証明する結果でもない。

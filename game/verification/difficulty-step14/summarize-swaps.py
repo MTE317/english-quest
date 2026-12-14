@@ -29,9 +29,9 @@ for file in sorted([*source.glob('owned-*.json'), *source.glob('controlled-*.jso
         a,b=r['old'],r['new']
         base=dict(mode=mode,contrast=kind,star=int(star),stage=r['stage'],party_seed=r['partySeed'],job=r['job'],slot=r['slot'],
                 old_id=a['id'],old_name=a['name'],old_star=a['star'],old_quality=a.get('quality',a.get('tier')),
-                old_enh=a['enh'],old_fixed=json.dumps(a['fixed'],ensure_ascii=False),old_affixes=json.dumps(a['affixes'],ensure_ascii=False),
+                old_enh=a['enh'],old_element=a.get('element'),old_fixed=json.dumps(a['fixed'],ensure_ascii=False),old_affixes=json.dumps(a['affixes'],ensure_ascii=False),
                 new_id=b['id'],new_name=b['name'],new_star=b['star'],new_quality=b.get('quality',b.get('tier')),
-                new_enh=b['enh'],new_fixed=json.dumps(b['fixed'],ensure_ascii=False),new_affixes=json.dumps(b['affixes'],ensure_ascii=False),
+                new_enh=b['enh'],new_element=b.get('element'),new_fixed=json.dumps(b['fixed'],ensure_ascii=False),new_affixes=json.dumps(b['affixes'],ensure_ascii=False),
                 quality_group=quality)
         for x in numbers:
             a1=stat('old',x);b1=stat('new',x)
