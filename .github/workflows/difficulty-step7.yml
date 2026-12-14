@@ -1,0 +1,51 @@
+name: STEP7 native alchemy acquisition and use
+on:
+  push:
+    branches: [review/difficulty-step7]
+    paths: ['.github/workflows/difficulty-step7.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          work=[]
+          for arm in ('A','B','D'):
+            for profile in ('beginner','standard','expert'):
+              for start in (1,4,7,10):
+                work.append(dict(arm=arm,profile=profile,start=start,count=3))
+          print('matrix='+json.dumps(dict(include=work),separators=(',',':')))
+          PY
+  native:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce real new-save paths
+        env:
+          ARM: ${{ matrix.arm }}
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+          COUNT: ${{ matrix.count }}
+        run: |
+          mkdir observations
+          node game/verification/difficulty-step7/campaign-run.mjs "$PROFILE" "$START" "$COUNT" 300 80 0 balanced "$ARM" > "observations/$ARM-$PROFILE-$START.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq7-${{ matrix.arm }}-${{ matrix.profile }}-${{ matrix.start }}
+          path: observations/
+          if-no-files-found: error

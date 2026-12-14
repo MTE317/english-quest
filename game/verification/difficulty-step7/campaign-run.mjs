@@ -1,0 +1,62 @@
+// Reuse #636's native campaign, changing only selected QA policy inputs.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { readFile, writeFile, unlink } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const [profile='standard',start='1',count='1',limit='300',accuracy='80',diary='0',composition='balanced',arm='A',candidate] = process.argv.slice(2);
+assert(['standard','beginner','expert'].includes(profile));
+assert(['60','80','100'].includes(accuracy)&&['0','1'].includes(diary));
+assert(['balanced','physical','magic','defense','control'].includes(composition));
+assert([start,count,limit].every(n=>/^[1-9]\d*$/.test(n)));
+assert(['A','B','C','D'].includes(arm));
+assert.equal(Boolean(candidate),arm==='C','provide candidate item-value JSON only for C');
+const values=candidate?JSON.stringify(JSON.parse(await readFile(candidate,'utf8'))):'{}';
+const ref=execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(new URL('../../../',import.meta.url)),encoding:'utf8'}).trim();
+assert.match(ref,/^[0-9a-f]{40}$/);
+if(process.env.EQ_CAMPAIGN_COMMIT)assert.equal(process.env.EQ_CAMPAIGN_COMMIT,ref,'label must match the checked-out engine/data');
+const source=new URL('../economy-step4/run.mjs',import.meta.url);
+const tmp=new URL('.step6-native-'+randomUUID()+'.mjs',source);
+let body=await readFile(source,'utf8');
+const battleHook="edit(\"    resolvePending(data,s.game,b,correct);\",";
+assert.equal(body.split(battleHook).length,2);
+body=body.replace('    const observation=ledger.actionBefore(s.game,b);','    const step7Action=qa7.capture(s.game,b);\n    const observation=ledger.actionBefore(s.game,b);').replace('    const resolved=resolvePending(data,s.game,b,correct);','    const resolved=resolvePending(data,s.game,b,correct);\n    qa7.observe(step7Action,s.game,b,correct,qa7Used,{site:node.id,star,battle:a.battles+1,trip:a.trips});');
+const anchor='try {\n  await writeFile(battleTemporary,battleBody';
+assert.equal(body.split(anchor).length,2,'STEP4 runner seam changed');
+const hooks=[
+ [" ...growthCases,"," ...Object.fromEntries(Object.entries(growthCases).map(([k,v])=>[k,{...v,rate:Number(process.env.EQ6_RATE)/100}])), "],
+ [" s.startNew(createNewGame(data,defaultPartySpecs(data)));", 
+  " s.startNew(createNewGame(data,compositionSpecs(data,process.env.EQ6_COMPOSITION)));"],
+ [" const ledger=createEconomy(data,s.game,econArm);", 
+  " const ledger=createEconomy(data,s.game,econArm); const nat6=createAcceptance(data,s.game);"],
+ ["  gearFlow?.equipped(s.game,{battle:a.battles,trip:a.trips,at:'town'});\n  return true;",
+  "  gearFlow?.equipped(s.game,{battle:a.battles,trip:a.trips,at:'town'});\n  nat6.town(s.game,a); return true;"],
+ ["   ledger.arrive({battle:a.battles+1,trip:a.trips,site:node.id,star},s.game,r);",
+  "   ledger.arrive({battle:a.battles+1,trip:a.trips,site:node.id,star},s.game,r); nat6.entry(a,node,s.game,r,b);"],
+ ["   const before=ledger.before(s.game);\n   const bounty=",
+  "   nat6.finishFight(a,s.game,b,asked); const before=ledger.before(s.game);\n   const bounty="],
+ ["    const here=byId.get(r.dungeonId);\n    ledger.clear(", 
+  "    const here=byId.get(r.dungeonId); nat6.clear(a,here,r);\n    ledger.clear("],
+ [" a.economyStep4=ledger.finish(at(),s.game,s.run);",
+  " a.economyStep4=ledger.finish(at(),s.game,s.run); a.naturalAcceptance={...nat6.complete(a.economyStep4.events),composition:process.env.EQ6_COMPOSITION};"],
+ ["function campaign(opts, seed) {","function campaign(opts, seed, baseData=data) {\n const qa7=step7Policy(baseData,null,process.env.EQ7_ARM,JSON.parse(process.env.EQ7_VALUES)),data=qa7.data;"],
+ ["  let p=plan(g,currentGoal);","  qa7.prepare(g,currentGoal,byId.get(currentGoal)?.rank??1,a.battles,a.trips,track);\n  let p=plan(g,currentGoal);"],
+ ["   startNextBattle(data,s);","   qa7.beforeBattle(s,r.dungeonId,a.battles+1,a.trips,track);\n   startNextBattle(data,s);"],
+ ["   let asked=0,ticks=0;","   const qa7Used={total:0};\n   let asked=0,ticks=0;"],
+ ["    if(pairedEntry)add(pairedEntry.commands,","    action=qa7.choose(s.game,b,options,action,qa7Used);\n    if(pairedEntry)add(pairedEntry.commands,"],
+ [" a.censor=a.halt"," a.step7=qa7.ledger;\n a.censor=a.halt"],
+];
+body=body.replace(anchor,[
+ 'body='+JSON.stringify("import { createAcceptance } from '../difficulty-step6-acceptance/natural-observe.mjs';\nimport { step7Policy } from '../difficulty-step7/campaign-policy.mjs';\nimport { compositionSpecs } from '../difficulty-step5/snapshot-catalog.mjs';\n")+'+body;',
+ ...hooks.map(([a,b])=>"edit("+JSON.stringify(a)+","+JSON.stringify(b)+");"),
+ anchor
+].join('\n'));
+try {
+ await writeFile(tmp,body,{flag:'wx'});
+ const child=spawn(process.execPath,[fileURLToPath(tmp),'A',profile,start,count,limit,diary==='1'?'diary':'main'],
+  {stdio:'inherit',env:{...process.env,EQ7_ARM:arm,EQ7_VALUES:values,EQ6_RATE:accuracy,EQ6_COMPOSITION:composition,EQ_CAMPAIGN_COMMIT:ref}});
+ const code=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve)});
+ assert.equal(code,0,'native campaign failed');
+} finally { await unlink(tmp).catch(e=>{if(e.code!=='ENOENT')throw e;}); }
