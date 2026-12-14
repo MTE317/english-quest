@@ -1,6 +1,6 @@
 // Verification only. All changes to inventory use the same APIs as the game.
 import { itemShopStock,buyItem } from '../../js/town.js';
-import { useIncense,useItemOutsideBattle } from '../../js/dungeon.js';
+import { isBossBattle,useIncense,useItemOutsideBattle } from '../../js/dungeon.js';
 import { brew,canBrew,availableAlchemyRecipes } from '../../js/workshop.js';
 import { maxHp,maxMp } from '../../js/character.js';
 
@@ -39,7 +39,7 @@ export function step7Policy(data,game,arm,candidate={},mode="all"){
   if(f==='sres')return resistanceRecipeFits(item,key)?9:-1;
   return {'attack_single':5,'attack_aoe':6,'debuff_mag':8,'debuff_str':7,'buff_def':5,'buff_res':6}[f]??-1;
  };
- const selects=family=>['attack','spam'].includes(mode)?family?.startsWith('attack_'):mode==='ward'?family==='eres'||family==='sres':
+ const selects=family=>['attack','spam'].includes(mode)?family?.startsWith('attack_'):['ward','ward-boss'].includes(mode)?family==='eres'||family==='sres':
   mode==='support'?family?.startsWith('buff_')||family?.startsWith('debuff_'):true;
  function prepare(g,goal,star,battle,trip,track){
   if(!prep&&arm!=='D')return;
@@ -85,7 +85,9 @@ export function step7Policy(data,game,arm,candidate={},mode="all"){
  function beforeBattle(session,site,battle,trip,track){
   const r=session.run, g=session.game, hint=focus[site]; if(!hint||r.battle)return;
   const last=Math.max(...r.route.map(x=>x.floor));
-  if(r.floor<last-2||r.floor===last-2&&r.battleIndex>0)return;
+  if(mode==='ward-boss'){
+   if(!isBossBattle(data,r))return;
+  }else if(r.floor<last-2||r.floor===last-2&&r.battleIndex>0)return;
   if(prep)for(const [j,prefix] of ['eres','sres'].entries()){
    const slot=j===0?'element':'status';
    if(r.incense?.[slot]?.battles>0)continue;
@@ -112,7 +114,7 @@ export function step7Policy(data,game,arm,candidate={},mode="all"){
   if(!focus[meta.site]||!b.enemies.some(e=>e.boss&&!e.bounty))return;
   const e=b.enemies[i], skill=e.skillProfile?.skills?.find(x=>x.name===name);
   const ailments=skill?.ailments?.map(e=>e.id)??[];
-  const item=data.items.get(run.incense?.status?.itemId);
+  const item=data.items.get(run.incense?.status?.battles>0?run.incense.status.itemId:null);
   const group=item?.alchemyV2?.family?.slice(5);
   const match=ailments.filter(id=>({
    dot:['poison','deadly_poison','burn','bleed'],

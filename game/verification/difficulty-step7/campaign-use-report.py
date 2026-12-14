@@ -19,6 +19,7 @@ item_columns = ['paidBatches', 'paidUnits', 'gold', 'engineResolved', 'correct',
 items = defaultdict(Counter)
 materials = defaultdict(Counter)
 goals = defaultdict(Counter)
+spend = []
 seen = set()
 focus_sites = ('map3_ocean_palace', 'map5_sealed_corridor', 'map5_abandoned_foundry',
                'map5_central_elevator', 'map5_ancient_city_heart', 'map5_sector_zero')
@@ -56,7 +57,13 @@ for path in sorted(args.directory.glob('*.json')):
                     totals['inventoryKept'] += row.get('preserved', False)
                     totals['coveredTargets'] += sum(v != 0 for v in row['values'])
                     totals['hpRemoved'] += row['hpRemoved']
+            gold_by_kind = Counter()
+            steps_by_kind = Counter()
             for event in run['economyStep4']['events']:
+                if event['kind'] in ('buyItems','step7Buy','enhance','enchant','reroll','step7Brew'):
+                    charge = -min(0,event.get('gold', 0))
+                    gold_by_kind[event['kind']] += charge
+                    steps_by_kind[event['kind']] += bool(charge)
                 if event['kind'] in ('battleRewards', 'dismantle', 'develop', 'wipe', 'step7Brew', 'step7Buy'):
                     for material, diff in event.get('materials', {}).items():
                         for scope in ('all', 'star_' + str(event.get('star') or 0), event.get('site')):
@@ -75,6 +82,9 @@ for path in sorted(args.directory.glob('*.json')):
                 if row['ward'] and row['match']:
                     for totals in item_rows(row, row['site'], 'ward'):
                         totals['matchedStatusCast'] += 1
+            spend.append(cohort + (run['seedIndex'], data['commit'], run['final']['gold'],
+                *[gold_by_kind[k] for k in ('buyItems','step7Buy','enhance','enchant','reroll','step7Brew')],
+                *[steps_by_kind[k] for k in ('enhance','enchant','reroll')]))
             for site in focus_sites:
                 trials = [f for f in native['fights'] if f['site'] == site]
                 if not trials:
@@ -110,3 +120,11 @@ print(f'{len(seen)} campaigns; {len(items)} item rows; {len(goals)} focal cohort
 
 write(args.output / 'campaign-material-use.csv', [*basis, 'site', 'material'], materials,
       ['spentOnExtraAlchemy', 'battleRewards', 'dismantle', 'develop', 'wipe', 'step7Brew', 'step7Buy'])
+
+# Extra shop spend is not regular stock replenishment; report both on every arm.
+with (args.output / 'campaign-gold-use.csv').open('w', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerow([*basis, 'seed', 'commit', 'finalGold', 'routineShopGold', 'extraShopGold',
+                     'enhanceGold', 'enchantGold', 'rerollGold', 'extraAlchemyGold',
+                     'enhancePaidActions', 'enchantPaidActions', 'rerollPaidActions'])
+    writer.writerows(sorted(spend))

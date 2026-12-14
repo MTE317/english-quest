@@ -13,7 +13,7 @@ assert(['balanced','physical','magic','defense','control'].includes(composition)
 assert([start,count,limit].every(n=>/^[1-9]\d*$/.test(n)));
 assert(['A','B','C','D'].includes(arm));
 assert.equal(Boolean(candidate&&candidate!=='-'),arm==='C','provide candidate item-value JSON only for C');
-assert((mode==='all'||arm==='C'&&['attack','ward','support','spam'].includes(mode)||arm==='D'&&['hp','mp'].includes(mode)||arm==='A'&&mode==='retreat'));
+assert((mode==='all'||arm==='C'&&['attack','ward','ward-boss','support','spam'].includes(mode)||arm==='D'&&['hp','mp'].includes(mode)||arm==='A'&&mode==='retreat'));
 assert(!focusSite||/^map[3-5]_[a-z_]+$/.test(focusSite));
 const values=arm==='C'?JSON.stringify(JSON.parse(await readFile(candidate,'utf8'))):'{}';
 const ref=execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLToPath(new URL('../../../',import.meta.url)),encoding:'utf8'}).trim();
