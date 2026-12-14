@@ -20,10 +20,12 @@ export function stockDecision(policy,balance,unit,stock,target,cap,critical=fals
  const quantity=critical&&stock===0&&!reserveLimited?affordableQuantity(balance,unit,stock,1,cap,0):reserveLimited;
  return {quantity,wanted,unaffordable:critical&&stock===0&&balance<unit};
 }
-export function buyMapInfo(data,game,id,policy,track) {
+export function buyMapInfo(data,game,ids,policy,track) {
  if(policy.guild===null)return false;
- const offer=guildHabitatOffers(data,game).find(x=>x.id===id&&!x.purchased&&x.price>0);
- if(!offer||game.gold-offer.price<policy.guild)return false;
- track('guildInfo',()=>buyGuildHabitat(data,game,id));
+ const offers=new Map(guildHabitatOffers(data,game).filter(x=>!x.purchased&&x.price>0).map(x=>[x.id,x]));
+ const offer=ids.filter(Boolean).map(id=>offers.get(id))
+   .find(x=>x&&!game.cleared?.[x.id]&&game.gold-x.price>=policy.guild);
+ if(!offer)return false;
+ track('guildInfo',()=>buyGuildHabitat(data,game,offer.id));
  return true;
 }

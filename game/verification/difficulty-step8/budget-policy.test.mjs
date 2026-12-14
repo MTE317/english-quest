@@ -12,3 +12,19 @@ test('a voluntary reserve is not counted as critical inability to afford basic s
  assert.equal(stockDecision(policies.saving,600,600,1,5,10,true).unaffordable,false);
  assert.equal(stockDecision(policies.saving,599,600,0,5,10,false).unaffordable,false);
 });
+
+test('guild info uses live discovery, fees and one-time purchase; a goal not discovered is not bought',async ()=>{
+ const {loadLiveData}=await import('../difficulty-design/live-data.mjs');
+ const {createNewGame,defaultPartySpecs}=await import('../../js/game-state.js');
+ const {buyMapInfo}=await import('./budget-policy.mjs');
+ const data=await loadLiveData(),g=createNewGame(data,defaultPartySpecs(data));
+ const fees=data.balance.guild_habitat.fees;
+ const before=g.gold;const spends=[];
+ const track=(kind,f)=>{const gold=g.gold;f();spends.push({kind,spent:gold-g.gold});};
+ assert(!buyMapInfo(data,g,['map5_sector_zero'],policies.standard,track));
+ assert(!buyMapInfo(data,g,['map1_grassland'],policies.saving,track));
+ assert(buyMapInfo(data,g,['map5_sector_zero','map1_grassland'],policies.standard,track));
+ assert.equal(g.gold,before-fees.map1_grassland);
+ assert.deepEqual(spends,[{kind:'guildInfo',spent:fees.map1_grassland}]);
+ assert(!buyMapInfo(data,g,['map1_grassland'],policies.standard,track));
+});

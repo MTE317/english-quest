@@ -22,7 +22,7 @@ single("const hooks=[\n",`const hooks=[
  ["  line.push({trip:a.trips,target:currentGoal,depart:destination.id});",
   "  line.push({trip:a.trips,target:currentGoal,targetStar:byId.get(currentGoal)?.rank??null,depart:destination.id});"],
  ["  const info=guildHabitatOffers(data,g).find(x=>x.id===goalIds[target]&&!x.purchased&&x.price&&g.gold>=5000+x.price);\\n  if(info)track('guildInfo',()=>buyGuildHabitat(data,g,info.id));",
-  "  buyMapInfo(data,g,goalIds[target],budget8,track);"],
+  "  buyMapInfo(data,g,[goalIds[target],lastFail,'map1_grassland'],budget8,track);"],
  ["    const n=Math.min(Math.min(goal,LOOT_FORMULAS.item_max)-(g.items[id]??0),Math.floor((g.gold-500)/price));",
   "    const choice8=stockDecision(budget8,g.gold,price,g.items[id]??0,goal,LOOT_FORMULAS.item_max,['potion','ether'].includes(id));\\n    const n=choice8.quantity;\\n    if(choice8.unaffordable) misses8.push({trip:a.trips,battle:a.battles,star:ledger.star,id,gold:g.gold,price});"],
  ["    if(q?.unlocked&&item.enh<(target>=2?5:3)&&g.gold-q.price>=500&&wanted>=1&&availableStones(g,q.stone)>=q.stone.count",
