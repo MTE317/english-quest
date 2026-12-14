@@ -12,14 +12,17 @@ test('新調合マスター：全651件、公開候補456件、重複なし、�
    const i=by.get(r.result);assert.ok(i);
    assert.match(r.materials,new RegExp('^mana_star_'+i.alchemyV2.star+':'));
    if(r.materials.includes('essence'))assert.match(r.materials,new RegExp('_'+alchemyGrade(i.alchemyV2.star)+':1$'));
-   assert.ok(Number(r.qty)>0);assert.ok(r.gold>=0);
+   assert.ok(Number(r.qty)>0);
+   const combatPrices=[600,1200,2400,3600,6000,7500,10500,15000,21000,30000];
+   const support=['alchemy_search','alchemy_reward','alchemy_encounter'].includes(i.effect);
+   assert.equal(r.gold,i.id==='return_feather'?10000:combatPrices[i.alchemyV2.star-1]/(support?2:1),i.id);
   }
  }
  const {items,recipes}=alchemyCatalog();
  assert.equal(items.find(i=>i.id==='attack_aoe_fire_7').value,800);
  assert.equal(items.find(i=>i.id==='reward_mana_1').value,50);
  assert.equal(recipes.find(r=>r.result==='search_precise_6').materials,'mana_star_6:5|essence_v2_any_3:1');
- assert.equal(recipes.find(r=>r.result==='buff_mnd_7').gold,3500);
+ assert.equal(recipes.find(r=>r.result==='buff_mnd_7').gold,10500);
  assert.equal(items.filter(i=>i.effect==='resist_elem_all').length,120);
  assert.ok(items.filter(i=>i.effect==='resist_status_all').every(i=>i.value<100));
 });
@@ -71,11 +74,16 @@ test('旧素材上書きの回避と調合実行・任意等級・帰還上限',
  const game={items:{return_feather:10},gold:20000,storage:{materials:{mana_star_1:10,essence_fire_1:1}}};
  assert.equal(canBrew(data,game,r),false);
  game.storage.materials.essence_v2_fire_1=1;
+ const poor={...structuredClone(game),gold:299};const beforePoor=structuredClone(poor);
+ assert.equal(canBrew(data,poor,r),false);
+ assert.throws(()=>brew(data,poor,r),/お金|ゴールド|不足/);
+ assert.deepEqual(poor,beforePoor);
  assert.equal(canBrew(data,game,r),true);brew(data,game,r);
+ assert.equal(game.gold,19700);
  assert.equal(game.items.search_precise_1,1);assert.equal(game.storage.materials.mana_star_1,5);
  const feather=data.alchemyRecipes.find(r=>r.result==='return_feather');
  assert.equal(canBrew(data,game,feather),true);brew(data,game,feather);
- assert.equal(game.items.return_feather,11);assert.equal(game.gold,10000);
+ assert.equal(game.items.return_feather,11);assert.equal(game.gold,9700);
 });
 test('混合交換：同等級3個を1個へ、異等級は拒否',async()=>{
  const {exchangeMixedEssences}=await import('../js/essence-exchange.js');
@@ -119,6 +127,7 @@ test('公開相当の全MAPデータで調合・戦闘・遠征報酬・帰還�
  game.storage.materials.essence_v2_beast_dragon_1=1;
  game.storage.materials.essence_v2_fire_1=1;
  for(const id of ['buff_str_1','attack_single_fire_1','reward_stone_1'])brew(data,game,data.alchemyRecipes.find(r=>r.result===id));
+ assert.equal(game.gold,98500);
  const session=new GameSession({storage:new MemoryStorage()});session.startNew(game);
  startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:18005,quizState:{asked:0},alchemySelection:{rewardId:'reward_stone_1'}});
  assert.equal(session.run.alchemyReward.key,'stone');
