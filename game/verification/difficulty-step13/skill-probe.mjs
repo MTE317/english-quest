@@ -13,7 +13,8 @@ const data=await loadLiveData();
 const all=[...data.skills.values()].filter(s=>s.skillRefreshVersion);
 assert.equal(all.length,849);
 const only=process.argv[2]?.split(',')??[];
-const supplemental=process.env.EQ13_PASSIVE_CONTEXTS==='1';
+const extra=process.env.EQ13_PASSIVE_CONTEXTS;
+const supplemental=['1','2'].includes(extra);
 const onlyIds=new Set(process.env.EQ13_SKILL_IDS?.split(',').filter(Boolean)??[]);
 const base=()=>createNewGame(data,defaultPartySpecs(data));
 const actor=0;
@@ -163,6 +164,7 @@ function active(f,prep=true){
   if(!entry||entry.reason)return {result:'not-tested',reason:entry?.reason||'not offered'};
   const action={type:'skill',skillId:skill.id};
   if(entry.elements?.length)action.element=entry.elements[0];
+  if(extra==='2'&&f.passiveId==='V2-black_mage-P01')action.boost=Boolean(entry.boost);
   const resource=entry.natureChoices?.[0];
   if(resource)action.resourceIndex=resource.index;
   const enemyReasons={...entry.targetReasons,...resource?.targetReasons};
@@ -250,6 +252,56 @@ function passive(f){
   for(const p of [left,right]){
     if(special==='V2-dark_knight-P04')p.m.hp=Math.floor(maxHp(data,p.m)*.25);
     if(special==='V2-dark_knight-P08')p.b.enemies[0].statuses.fear={turns:3,n:1};
+  }
+  if(extra==='2'){
+    const rules=f.skill.effect.rules??{};
+    const cover=rules.cover||rules.on_cover||rules.cover_damage_cut||rules.legendFirst?.coverStrike;
+    const last=rules.endure||rules.sovereign_passive?.selfWard;
+    const incoming=cover||last||rules.condition_cut||rules.legendFirst?.magicCut||rules.legendFirst?.darkFireResist
+      ||rules.sea_resist||rules.arcana_resist||rules.soul_dark_resist||rules.type_source_cut||rules.status_resist;
+    if(incoming){
+      const modes=cover?['cover']:last?['lethal']:['magic','physical'];
+      for(const mode of modes){
+        const L=twin(structuredClone(subject)),R=twin(structuredClone(control));
+        const attack=p=>{
+          const e=p.b.enemies[0], a=p.b.allies[actor];
+          e.skillProfile=undefined;e.tactics=undefined;e.boss=false;e.sureHit=true;
+          e.status=rules.status_resist?'poison':null;e.statusRate=rules.status_resist ? .4 : 0;
+          e.magicRate=mode==='magic'?1:0;e.mp=100;
+          e.attackElement=rules.legendFirst?.darkFireResist||rules.soul_dark_resist?'dark':rules.sea_resist?.elements[0]??rules.arcana_resist?.elements[0]??(mode==='magic'?'fire':'slash');
+          e.str=e.mag=mode==='lethal'?5000:125;
+          if(rules.type_source_cut)e.types=[rules.type_source_cut.type];
+          p.g.party.forEach((m,i)=>{m.hp=i===actor?maxHp(data,m):0;});
+          p.m.mp=maxMp(data,p.m);
+          if(rules.condition_cut?.some(x=>x.when==='self_status'))a.statuses.poison={turns:3,n:1};
+          if(special==='V2-knight-P06'){
+            const d=[...data.equipment.values()].find(x=>x.slot==='shield'&&x.kind==='great_shield');
+            p.m.equip.offhand=null;
+            const shield=makeGear(p.g,d.id,{rarity:'common'});
+            if(!canEquip(data,p.m,'offhand',shield).ok)return null;
+            p.m.equip.offhand=shield;
+          }
+          if(mode==='cover'){
+            const ally=p.g.party[1];ally.hp=Math.floor(maxHp(data,ally)*.2);
+            e.statuses.taunt={actor:1,turns:3,n:1};
+            if(special!=='V2-knight-P01'){
+              const id='V2-knight-P01';
+              const help=data.skills.get(id);
+              if(!help||equipBlock(data,p.m,help))return null;
+              equipSkill(data,p.m,id);
+            }
+          }
+          p.b.queue=[{side:'enemy',i:0},{side:'ally',i:actor}];
+          const hits=collectBattleHits(p.b,()=>nextTurn(data,p.g,p.b),{recoveries:true});
+          return {hits,hp:p.g.party.map(m=>m.hp),def:a.masterEffects[special],effects:a.statuses,endured:a.endured,
+            detail:rules.legendFirst?.coverStrike&&p.m.hp>0?WeaponAttack(p)?.events:undefined};
+        };
+        const a=attack(L),b=attack(R);
+        if(a&&b&&a.hits.length&&b.hits.length&&!equal(a,b))return {
+          result:'effect-observed',triggerAction:'matched actual enemy hit: '+mode,
+          entryEvidence:[],impact:{with:a,without:b}};
+      }
+    }
   }
   const wearing=stat(left), ctrl=stat(right);
   const diffs=Object.keys(wearing.stats).filter(k=>!equal(wearing.stats[k],ctrl.stats[k]));

@@ -1,9 +1,215 @@
 id,job,name,level,baseline,matched_result,matched_trigger,seed
+V2-alchemist-P03,alchemist,反応増幅,1,not-tested,not-tested,,15281
+V2-alchemist-P03,alchemist,反応増幅,5,not-tested,not-tested,,15281
+V2-alchemist-P05,alchemist,精密調合,1,not-tested,not-tested,,15281
+V2-alchemist-P05,alchemist,精密調合,5,not-tested,not-tested,,15281
+V2-apothecary-P03,apothecary,応急判断,1,not-tested,not-tested,,15281
+V2-apothecary-P03,apothecary,応急判断,5,not-tested,not-tested,,15281
+V2-ascetic-P01,ascetic,息と気の巡り,1,not-tested,not-tested,,15281
+V2-ascetic-P01,ascetic,息と気の巡り,5,not-tested,not-tested,,15281
+V2-ascetic-P03,ascetic,耐苦,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-ascetic-P03,ascetic,耐苦,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-ascetic-P05,ascetic,静かな闘志,1,not-tested,effect-observed,V2-ascetic-A02,41
+V2-ascetic-P05,ascetic,静かな闘志,5,not-tested,effect-observed,V2-ascetic-A02,41
+V2-ascetic-P08,ascetic,苦行の極意,1,not-tested,effect-observed,V2-ascetic-A02,41
+V2-ascetic-P08,ascetic,苦行の極意,5,not-tested,effect-observed,V2-ascetic-A02,41
+V2-assassin-P01,assassin,隙の読み,1,not-tested,effect-observed,matched normal attack under context,41
+V2-assassin-P01,assassin,隙の読み,5,not-tested,effect-observed,matched normal attack under context,41
+V2-assassin-P03,assassin,不意を突く,1,not-tested,not-tested,,15281
+V2-assassin-P03,assassin,不意を突く,5,not-tested,not-tested,,15281
+V2-assassin-P04,assassin,傷痕の見識,1,not-tested,effect-observed,matched normal attack under context,41
+V2-assassin-P04,assassin,傷痕の見識,5,not-tested,effect-observed,matched normal attack under context,41
+V2-assassin-P05,assassin,異常の心得,1,not-tested,not-tested,,15281
+V2-assassin-P05,assassin,異常の心得,5,not-tested,not-tested,,15281
+V2-assassin-P06,assassin,毒術の心得,1,not-tested,effect-observed,matched normal attack under context,41
+V2-assassin-P06,assassin,毒術の心得,5,not-tested,effect-observed,matched normal attack under context,41
+V2-astrologer-P01,astrologer,先見,1,not-tested,not-tested,,15281
+V2-astrologer-P01,astrologer,先見,5,not-tested,not-tested,,15281
+V2-astrologer-P05,astrologer,見切り,1,not-tested,not-tested,,15281
+V2-astrologer-P05,astrologer,見切り,5,not-tested,not-tested,,15281
+V2-astrologer-P06,astrologer,未来視,1,not-tested,not-tested,,15281
+V2-astrologer-P06,astrologer,未来視,5,not-tested,not-tested,,15281
+V2-bard-P02,bard,合唱の心得,1,not-tested,not-tested,,15281
+V2-bard-P02,bard,合唱の心得,5,not-tested,not-tested,,15281
+V2-bard-P04,bard,支える声,1,not-tested,not-tested,,15281
+V2-bard-P04,bard,支える声,5,not-tested,not-tested,,15281
+V2-beastmaster-P04,beastmaster,庇護の訓練,1,not-tested,not-tested,,15281
+V2-beastmaster-P04,beastmaster,庇護の訓練,5,not-tested,not-tested,,15281
+V2-beastmaster-P06,beastmaster,共闘の心得,1,not-tested,not-tested,,15281
+V2-beastmaster-P06,beastmaster,共闘の心得,5,not-tested,not-tested,,15281
+V2-beastmaster-P07,beastmaster,鞭術の心得,1,not-tested,not-tested,,15281
+V2-beastmaster-P07,beastmaster,鞭術の心得,5,not-tested,not-tested,,15281
+V2-berserker-P03,berserker,両手武器の心得,1,not-tested,not-tested,,15281
+V2-berserker-P03,berserker,両手武器の心得,5,not-tested,not-tested,,15281
+V2-berserker-P04,berserker,傷を恐れぬ者,1,not-tested,not-tested,,15281
+V2-berserker-P04,berserker,傷を恐れぬ者,5,not-tested,not-tested,,15281
 V2-berserker-P06,berserker,二刀流（斧）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
+V2-black_mage-P01,black_mage,魔力集中,1,not-tested,effect-observed,V2-black_mage-A01,41
+V2-black_mage-P01,black_mage,魔力集中,5,not-tested,effect-observed,V2-black_mage-A01,41
+V2-black_mage-P03,black_mage,災禍との共鳴,1,not-tested,effect-observed,V2-black_mage-A01,41
+V2-black_mage-P03,black_mage,災禍との共鳴,5,not-tested,effect-observed,V2-black_mage-A01,41
+V2-black_mage-P04,black_mage,魔法障壁の心得,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-black_mage-P04,black_mage,魔法障壁の心得,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-black_mage-P05,black_mage,逆境の魔力,1,not-tested,effect-observed,V2-black_mage-A01,41
+V2-black_mage-P05,black_mage,逆境の魔力,5,not-tested,effect-observed,V2-black_mage-A01,41
+V2-bounty_hunter-P01,bounty_hunter,追い手の勘,1,not-tested,not-tested,,15281
+V2-bounty_hunter-P01,bounty_hunter,追い手の勘,5,not-tested,not-tested,,15281
+V2-bounty_hunter-P03,bounty_hunter,追跡の精度,1,not-tested,not-tested,,15281
+V2-bounty_hunter-P03,bounty_hunter,追跡の精度,5,not-tested,not-tested,,15281
+V2-bounty_hunter-P04,bounty_hunter,追う者の警戒,1,not-tested,not-tested,,15281
+V2-bounty_hunter-P04,bounty_hunter,追う者の警戒,5,not-tested,not-tested,,15281
+V2-dancer-P04,dancer,魅惑の所作,1,not-tested,not-tested,,15281
+V2-dancer-P04,dancer,魅惑の所作,5,not-tested,not-tested,,15281
+V2-demon_lord-P03,demon_lord,魔王の皮膚,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-demon_lord-P03,demon_lord,魔王の皮膚,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-demon_lord-P05,demon_lord,闇炎の耐性,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-demon_lord-P05,demon_lord,闇炎の耐性,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-dragoon-P01,dragoon,着地の息,1,not-tested,not-tested,,15281
+V2-dragoon-P01,dragoon,着地の息,5,not-tested,not-tested,,15281
+V2-dragoon-P03,dragoon,竜への備え,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-dragoon-P03,dragoon,竜への備え,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-dragoon-P05,dragoon,追風の槍術,1,not-tested,not-tested,,15281
+V2-dragoon-P05,dragoon,追風の槍術,5,not-tested,not-tested,,15281
+V2-druid-P03,druid,獣皮,1,not-tested,not-tested,,15281
+V2-druid-P03,druid,獣皮,5,not-tested,not-tested,,15281
+V2-druid-P05,druid,野生の一撃,1,not-tested,not-tested,,15281
+V2-druid-P05,druid,野生の一撃,5,not-tested,not-tested,,15281
+V2-executioner-P01,executioner,終末の嗅覚,1,not-tested,effect-observed,matched normal attack under context,41
+V2-executioner-P01,executioner,終末の嗅覚,5,not-tested,effect-observed,matched normal attack under context,41
+V2-executioner-P03,executioner,血痕を追う,1,not-tested,effect-observed,matched normal attack under context,41
+V2-executioner-P03,executioner,血痕を追う,5,not-tested,effect-observed,matched normal attack under context,41
+V2-executioner-P04,executioner,仕留めの余熱,1,not-tested,not-tested,,15281
+V2-executioner-P04,executioner,仕留めの余熱,5,not-tested,not-tested,,15281
+V2-executioner-P06,executioner,血の追撃,1,not-tested,not-tested,,15281
+V2-executioner-P06,executioner,血の追撃,5,not-tested,not-tested,,15281
+V2-gambler-P05,gambler,勝ちの勢い,1,not-tested,not-tested,,15281
+V2-gambler-P05,gambler,勝ちの勢い,5,not-tested,not-tested,,15281
+V2-gladiator-P01,gladiator,一対の心得,1,not-tested,not-tested,,15281
+V2-gladiator-P01,gladiator,一対の心得,5,not-tested,not-tested,,15281
+V2-gladiator-P03,gladiator,反撃の手並み,1,not-tested,not-tested,,15281
+V2-gladiator-P03,gladiator,反撃の手並み,5,not-tested,not-tested,,15281
+V2-gladiator-P04,gladiator,外敵への警戒,1,not-tested,not-tested,,15281
+V2-gladiator-P04,gladiator,外敵への警戒,5,not-tested,not-tested,,15281
+V2-gladiator-P05,gladiator,身かわし返し,1,not-tested,not-tested,,15281
+V2-gladiator-P05,gladiator,身かわし返し,5,not-tested,not-tested,,15281
+V2-gladiator-P06,gladiator,反撃への執着,1,not-tested,not-tested,,15281
+V2-gladiator-P06,gladiator,反撃への執着,5,not-tested,not-tested,,15281
 V2-gladiator-P07,gladiator,二刀流（剣）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
 V2-gunner-P06,gunner,二刀流（銃）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
+V2-gunner-P07,gunner,痺れ弾の心得,1,not-tested,not-tested,,15281
+V2-gunner-P07,gunner,痺れ弾の心得,5,not-tested,not-tested,,15281
+V2-hero-P03,hero,守る覚悟,1,not-tested,not-tested,,15281
+V2-hero-P03,hero,守る覚悟,5,not-tested,not-tested,,15281
+V2-hero-P04,hero,不屈の灯,1,not-tested,effect-observed,matched actual enemy hit: lethal,41
+V2-hero-P04,hero,不屈の灯,5,not-tested,effect-observed,matched actual enemy hit: lethal,41
+V2-hero-P05,hero,希望の継承,1,not-tested,effect-observed,matched normal attack under context,41
+V2-hero-P05,hero,希望の継承,5,not-tested,effect-observed,matched normal attack under context,41
+V2-hero-P06,hero,逆境の英雄,1,not-tested,effect-observed,matched normal attack under context,41
+V2-hero-P06,hero,逆境の英雄,5,not-tested,effect-observed,matched normal attack under context,41
+V2-hexer-P05,hexer,厄除けの薄衣,1,not-tested,not-tested,,15281
+V2-hexer-P05,hexer,厄除けの薄衣,5,not-tested,not-tested,,15281
+V2-hunter-P03,hunter,罠の追い打ち,1,not-tested,effect-observed,matched normal attack under context,41
+V2-hunter-P03,hunter,罠の追い打ち,5,not-tested,effect-observed,matched normal attack under context,41
+V2-hunter-P05,hunter,狩猟の呼吸,1,not-tested,effect-observed,matched normal attack under context,41
+V2-hunter-P05,hunter,狩猟の呼吸,5,not-tested,effect-observed,matched normal attack under context,41
+V2-jester-P03,jester,愚弄の妙技,1,not-tested,effect-observed,V2-jester-A08,206139
+V2-jester-P03,jester,愚弄の妙技,5,effect-observed,effect-observed,V2-jester-A08,930217
+V2-jester-P04,jester,誘導の心得,1,not-tested,not-tested,,15281
+V2-jester-P04,jester,誘導の心得,5,not-tested,not-tested,,15281
+V2-knight-P01,knight,守護者,1,not-tested,effect-observed,matched actual enemy hit: cover,41
+V2-knight-P03,knight,守勢,1,not-tested,effect-observed,matched actual enemy hit: cover,41
+V2-knight-P03,knight,守勢,5,not-tested,effect-observed,matched actual enemy hit: cover,41
+V2-knight-P04,knight,救援の決意,1,not-tested,effect-observed,matched actual enemy hit: cover,41
+V2-knight-P04,knight,救援の決意,5,not-tested,effect-observed,matched actual enemy hit: cover,41
+V2-knight-P05,knight,不屈,1,not-tested,effect-observed,matched actual enemy hit: lethal,41
+V2-knight-P05,knight,不屈,5,not-tested,effect-observed,matched actual enemy hit: lethal,41
+V2-knight-P06,knight,大盾の心得,1,not-tested,effect-observed,matched actual enemy hit: physical,41
+V2-knight-P06,knight,大盾の心得,5,not-tested,effect-observed,matched actual enemy hit: physical,41
+V2-monk-P01,monk,連携,1,not-tested,not-tested,,15281
+V2-monk-P01,monk,連携,5,not-tested,not-tested,,15281
+V2-monk-P03,monk,逆境の闘気,1,not-tested,effect-observed,matched normal attack under context,41
+V2-monk-P03,monk,逆境の闘気,5,not-tested,effect-observed,matched normal attack under context,41
 V2-monk-P07,monk,二刀流（鎚）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
+V2-necromancer-P01,necromancer,魂の還流,1,not-tested,not-tested,,15281
+V2-necromancer-P03,necromancer,幽体の守り,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-necromancer-P03,necromancer,幽体の守り,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-necromancer-P04,necromancer,霊の采配,1,not-tested,not-tested,,15281
+V2-necromancer-P04,necromancer,霊の采配,5,not-tested,not-tested,,15281
+V2-necromancer-P06,necromancer,命の収奪,1,not-tested,not-tested,,15281
+V2-necromancer-P06,necromancer,命の収奪,5,not-tested,not-tested,,15281
+V2-ninja-P01,ninja,分身の使い手,1,not-tested,not-tested,,15281
+V2-ninja-P01,ninja,分身の使い手,5,not-tested,not-tested,,15281
+V2-ninja-P04,ninja,影の守り,1,not-tested,not-tested,,15281
+V2-ninja-P04,ninja,影の守り,5,not-tested,not-tested,,15281
+V2-ninja-P06,ninja,影返し,1,not-tested,not-tested,,15281
+V2-ninja-P06,ninja,影返し,5,not-tested,not-tested,,15281
+V2-onmyoji-P01,onmyoji,陰陽連環,1,not-tested,not-tested,,15281
+V2-onmyoji-P01,onmyoji,陰陽連環,5,not-tested,not-tested,,15281
+V2-onmyoji-P03,onmyoji,結界熟達,1,not-tested,not-tested,,15281
+V2-onmyoji-P03,onmyoji,結界熟達,5,not-tested,not-tested,,15281
+V2-onmyoji-P05,onmyoji,両儀の守り,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-onmyoji-P05,onmyoji,両儀の守り,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-overlord-P02,overlord,統率の眼,1,not-tested,not-tested,,15281
+V2-overlord-P02,overlord,統率の眼,5,not-tested,not-tested,,15281
+V2-overlord-P04,overlord,凱旋の息吹,1,not-tested,not-tested,,15281
+V2-overlord-P04,overlord,凱旋の息吹,5,not-tested,not-tested,,15281
+V2-overlord-P05,overlord,進軍の余勢,1,not-tested,not-tested,,15281
+V2-overlord-P05,overlord,進軍の余勢,5,not-tested,not-tested,,15281
+V2-paladin-P03,paladin,邪気払い,1,not-tested,not-tested,,15281
+V2-paladin-P03,paladin,邪気払い,5,not-tested,not-tested,,15281
+V2-paladin-P05,paladin,聖盾の心得,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-paladin-P05,paladin,聖盾の心得,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-pirate-P01,pirate,勝鬨の余勢,1,not-tested,not-tested,,15281
+V2-pirate-P01,pirate,勝鬨の余勢,5,not-tested,not-tested,,15281
+V2-pirate-P04,pirate,海風の備え,1,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-pirate-P04,pirate,海風の備え,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-pirate-P05,pirate,押せ押せの心得,1,not-tested,not-tested,,15281
+V2-pirate-P05,pirate,押せ押せの心得,5,not-tested,not-tested,,15281
+V2-sage-P01,sage,複合の定理,1,not-tested,not-tested,,15281
+V2-sage-P01,sage,複合の定理,5,not-tested,not-tested,,15281
+V2-sage-P04,sage,記憶の耐性,1,not-tested,not-tested,,15281
+V2-sage-P04,sage,記憶の耐性,5,not-tested,not-tested,,15281
+V2-sage-P05,sage,術式還元,1,not-tested,not-tested,,15281
+V2-sage-P05,sage,術式還元,5,not-tested,not-tested,,15281
+V2-sage-P06,sage,万象の学理,1,not-tested,not-tested,,15281
+V2-sage-P06,sage,万象の学理,5,not-tested,not-tested,,15281
+V2-sage-P07,sage,魔力回収,1,not-tested,effect-observed,matched normal attack under context,41
+V2-sage-P07,sage,魔力回収,5,not-tested,effect-observed,matched normal attack under context,41
+V2-saint-P01,saint,手当ての心得,1,not-tested,not-tested,,15281
+V2-saint-P01,saint,手当ての心得,5,not-tested,not-tested,,15281
+V2-saint-P03,saint,絶望への備え,1,not-tested,not-tested,,15281
+V2-saint-P03,saint,絶望への備え,5,not-tested,not-tested,,15281
+V2-saint-P04,saint,祈りの灯火,1,not-tested,effect-observed,matched actual enemy hit: lethal,41
+V2-saint-P04,saint,祈りの灯火,5,not-tested,effect-observed,matched actual enemy hit: lethal,41
+V2-saint-P06,saint,救済の奇跡,1,not-tested,not-tested,,15281
+V2-saint-P06,saint,救済の奇跡,5,not-tested,not-tested,,15281
+V2-samurai-P01,samurai,構えの転機,1,not-tested,not-tested,,15281
+V2-samurai-P01,samurai,構えの転機,5,not-tested,not-tested,,15281
+V2-samurai-P04,samurai,受けの呼吸,1,not-tested,not-tested,,15281
+V2-samurai-P04,samurai,受けの呼吸,5,not-tested,not-tested,,15281
 V2-samurai-P06,samurai,二刀流（刀）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
+V2-samurai-P07,samurai,無念の一太刀,1,not-tested,effect-observed,matched normal attack under context,15281
+V2-samurai-P07,samurai,無念の一太刀,5,not-tested,effect-observed,matched normal attack under context,15281
+V2-spellblade-P06,spellblade,属性同調,1,not-tested,not-tested,,15281
+V2-spellblade-P06,spellblade,属性同調,5,not-tested,not-tested,,15281
+V2-spellblade-P07,spellblade,多彩な刃,1,not-tested,not-tested,,15281
+V2-spellblade-P07,spellblade,多彩な刃,5,not-tested,not-tested,,15281
+V2-strategist-P05,strategist,指揮官の備え,1,not-tested,not-tested,,15281
+V2-strategist-P05,strategist,指揮官の備え,5,not-tested,not-tested,,15281
+V2-sword_saint-P01,sword_saint,継続の刃,1,not-tested,not-tested,,15281
+V2-sword_saint-P01,sword_saint,継続の刃,5,not-tested,not-tested,,15281
+V2-sword_saint-P03,sword_saint,省力の型,1,not-tested,not-tested,,15281
+V2-sword_saint-P03,sword_saint,省力の型,5,not-tested,not-tested,,15281
+V2-sword_saint-P05,sword_saint,備えの残心,1,not-tested,not-tested,,15281
+V2-sword_saint-P05,sword_saint,備えの残心,5,not-tested,not-tested,,15281
+V2-sword_saint-P06,sword_saint,二刀流マスター,1,not-tested,not-tested,,15281
+V2-sword_saint-P06,sword_saint,二刀流マスター,5,not-tested,not-tested,,15281
+V2-thief-P01,thief,機先,1,not-tested,not-tested,,15281
+V2-thief-P01,thief,機先,5,not-tested,not-tested,,15281
+V2-thief-P03,thief,薄闇の利,1,not-tested,effect-observed,V2-thief-A07,930217
+V2-thief-P03,thief,薄闇の利,5,not-tested,effect-observed,V2-thief-A07,930217
+V2-thief-P06,thief,毒の刃,1,not-tested,effect-observed,matched normal attack under context,606507
+V2-thief-P06,thief,毒の刃,5,not-tested,effect-observed,matched normal attack under context,606507
 V2-thief-P07,thief,二刀流（短剣）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
 V2-warrior-P03,warrior,手堅い攻め,1,not-tested,effect-observed,matched normal attack under context,41
 V2-warrior-P03,warrior,手堅い攻め,5,not-tested,effect-observed,matched normal attack under context,41
@@ -11,3 +217,15 @@ V2-warrior-P04,warrior,突破の心得,1,not-tested,effect-observed,matched norm
 V2-warrior-P04,warrior,突破の心得,5,not-tested,effect-observed,matched normal attack under context,41
 V2-warrior-P06,warrior,裂傷の刃,1,not-tested,effect-observed,matched normal attack under context,606507
 V2-warrior-P06,warrior,裂傷の刃,5,not-tested,effect-observed,matched normal attack under context,606507
+V2-warrior_monk-P01,warrior_monk,祈りの往還,1,not-tested,not-tested,,15281
+V2-warrior_monk-P01,warrior_monk,祈りの往還,5,not-tested,not-tested,,15281
+V2-warrior_monk-P05,warrior_monk,祈念の余光,1,not-tested,not-tested,,15281
+V2-warrior_monk-P05,warrior_monk,祈念の余光,5,not-tested,not-tested,,15281
+V2-white_mage-P02,white_mage,清めの心得,1,not-tested,effect-observed,V2-white_mage-A03,41
+V2-white_mage-P02,white_mage,清めの心得,5,not-tested,effect-observed,V2-white_mage-A03,41
+V2-white_mage-P03,white_mage,救護の決意,1,not-tested,not-tested,,15281
+V2-white_mage-P03,white_mage,救護の決意,5,not-tested,not-tested,,15281
+V2-witch-P04,witch,契約の幕,1,not-tested,not-tested,,15281
+V2-witch-P04,witch,契約の幕,5,not-tested,not-tested,,15281
+V2-witch-P06,witch,呪毒の学理,1,not-tested,not-tested,,15281
+V2-witch-P06,witch,呪毒の学理,5,effect-observed,effect-observed,V2-witch-A05,41
