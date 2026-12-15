@@ -332,7 +332,7 @@ export function bulkDismantleYield(data, gears) {
 }
 
 export function bulkDismantleText({ fragments, powder, craftRefund, stones }, data) {
-  return [...STAR_STONES.filter(({id})=>stones?.[id]).map(({id,name})=>`${name}${stones[id]}個`), ...STONE_STAGES.filter(({name}) => fragments[name]).map(({name}) => `${name}の欠片${fragments[name]}個`),
+  return [...STAR_STONES.filter(({id})=>stones?.[id]).map(({id,name})=>`${name}を${stones[id]}個`), ...STONE_STAGES.filter(({name}) => fragments[name]).map(({name}) => `${name}の欠片${fragments[name]}個`),
     powder ? `エンチャント粉${powder}個` : null,
     ...Object.entries(craftRefund ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + qty + '個')]
     .filter(Boolean).join('・');

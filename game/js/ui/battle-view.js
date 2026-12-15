@@ -11,7 +11,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyChargeTargetLabel, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-tactics-map5-1';
+import { battleMaxHp, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-tactics-map5-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=job-change-auto-equipment-2';
 import { maxHp, maxMp } from '../character.js?v=job-change-auto-equipment-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -292,6 +292,7 @@ export function enemyDisplayOrders(enemies) {
 // 保存中の戦闘ログに残っている旧形式の予告も短い描写で表示する。
 function battleLogText(line) {
   return line
+    .replace(/(は(?:力をためている|魔力を集めている|地中に潜った))（対象：[^）]*）$/, '$1')
     .replace(/^(.+?)は地中からの噛み砕きをため始めた（次の巡の終わり）$/, '$1は地中に潜った')
     .replace(/^(.+?)は.+をため始めた（次の巡の終わり）$/, '$1は力をためている')
     .replace(/^(.+?)が力をためている！ 次の巡に.+$/, '$1は力をためている')
@@ -576,9 +577,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const intent = enemyIntent(data, enemy, b.round);
       const pendingEnemyTurn = b.queue?.some(turn => turn.side === 'enemy' && turn.i === index)
         || (b.turn?.side === 'enemy' && b.turn.i === index);
-      const targetLabel = enemyChargeTargetLabel(enemy,g.party);
       const intentCue = enemy.hp > 0 && (intent.warning || (intent.sweep && pendingEnemyTurn))
-        ? intent.cue + (targetLabel ? `（対象：${targetLabel}）` : '') : '';
+        ? intent.cue : '';
       const affinity = affinities.get(index);
       const affinityLabel = affinityLabelFor(b, affinity);
       const art = battleEnemyArt(run.dungeonId, enemy);
@@ -810,6 +810,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const skill = action.type === 'skill' ? effectiveSkill(data, member, data.skills.get(action.skillId)) : null;
     const defaultKind = targetKind(data, action, member, b);
     const enemyIndices = b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []);
+    const displayOrders = enemyDisplayOrders(b.enemies);
+    const inDisplayOrder = indices => [...indices].sort((a, b) => displayOrders[a] - displayOrders[b]);
     const selectTargets = skill?.effect.select_targets;
     const magicPrimary=skill && !skill.isFinal && skill.kind==='attack' && skill.effect.base==='mag'
       && Object.values(b.allies[b.turn.i].masterEffects??{}).some(effect=>effect.nextMagicEcho)
@@ -868,7 +870,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const drawSelection=()=>{
         drawField(b.turn.i,{kind:'enemy',indices,select,previewAction:action});
         showPanel(skill.name,[el('p',{class:'battle-target-prompt'},`敵を最大${limit}体選ぶ（${selected.size}/${limit}）`),
-          el('div',{class:'battle-targets'},indices.map(index=>el('button',{'aria-pressed':String(selected.has(index)),
+          el('div',{class:'battle-targets'},inDisplayOrder(indices).map(index=>el('button',{'aria-pressed':String(selected.has(index)),
             disabled:!selected.has(index)&&selected.size>=limit,onclick:()=>select(index)},`${selected.has(index)?'✓ ':''}${b.enemies[index].name}`))),
           el('button',{disabled:!selected.size,onclick:()=>ask({...action,targets:[...selected]})},'この対象で攻撃する'),
         ],{back:()=>showCommand(sub)});
@@ -918,7 +920,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       drawField(b.turn.i,{kind:'enemy',indices:others,select:pickSecondary});
       showPanel(skill.name,[
         el('p',{class:'battle-target-prompt'},'とどめを刺した後の追撃先を選ぶ'),
-        el('div',{class:'battle-targets'},others.map(index=>el('button',{onclick:()=>pickSecondary(index)},b.enemies[index].name))),
+        el('div',{class:'battle-targets'},inDisplayOrder(others).map(index=>el('button',{onclick:()=>pickSecondary(index)},b.enemies[index].name))),
       ],{back:()=>chooseTarget(action,sub,targetReasons)});
     };
     if (!indices.length && kind === 'ko_ally' && action.type === 'skill'
@@ -927,7 +929,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (indices.length === 1 && kind !== 'enemy') return select(indices[0]);
 
     const affinities = drawField(b.turn.i, { kind, indices, select, previewAction: kind === 'enemy' ? action : null });
-    const enemyTargets = kind === 'enemy' ? el('div', { class: 'battle-targets' }, enemyIndices.map(index => {
+    const enemyTargets = kind === 'enemy' ? el('div', { class: 'battle-targets' }, inDisplayOrder(enemyIndices).map(index => {
       const enemy = b.enemies[index];
       const reason = targetReasons[index];
       const affinity = affinityLabelFor(b, affinities.get(index));

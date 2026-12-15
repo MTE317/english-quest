@@ -4281,12 +4281,6 @@ const ENEMY_CHARGE_CUES = new Map([
   ['iron_worm_strike', '地中に潜った'],
 ]);
 
-export function enemyChargeTargetLabel(enemy, party) {
-  const charge=enemy.redesignCharge;
-  if (!charge?.skill.showTarget) return '';
-  return charge.skill.targets==='all' ? '全体' : charge.targets.map(i=>party[i]?.name).filter(Boolean).join('・');
-}
-
 function enemyChargeCue(skill) {
   return ENEMY_CHARGE_CUES.get(skill?.id) ?? (skill?.magic ? '魔力を集めている' : '力をためている');
 }
@@ -4693,8 +4687,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     enemy.redesignCharge = { round: b.round + 1, skill, targets };
     const cue = enemyChargeCue(skill);
     announce(cue);
-    const targetLabel=enemyChargeTargetLabel(enemy,game.party);
-    log(b, `${enemy.name}は${cue}${targetLabel ? `（対象：${targetLabel}）` : ''}`);
+    log(b, `${enemy.name}は${cue}`);
     finish();
     return;
   }

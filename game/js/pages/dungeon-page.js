@@ -44,7 +44,6 @@ installGameShell('dungeon', session);
 session.installAutoSave(window);
 let data; let lex; let scheduler; let store; let srs;
 let advancing = false;
-let carryView = {run:null, detailsOpen:false};
 let recoveryReport = null; // 直前の「おまかせ回復」の結果。画面を描き直しても続けて表示する。
 const journeySelection = { stoneId: null, dungeonId: null, lessonId: loadSettings().lessonId ?? '00' };
 
@@ -499,10 +498,8 @@ function showRun(result = null, { recovered = false } = {}) {
   const dg = data.dungeons.get(run.dungeonId);
   const g = session.game;
   const backpack = backpackSummary(run.backpack);
-  if (carryView.run !== run) carryView = {run, detailsOpen:false};
   const carry = createExpeditionCarry(data, g, run, {
-    readOnly:session.readOnly, gearName, detailsOpen:carryView.detailsOpen,
-    onDetails:open => { if (carryView.run === run) carryView.detailsOpen = open; },
+    readOnly:session.readOnly,
     onReturn:id => {
       if (advancing || session.readOnly || session.run !== run || !returnItems(data,g,run).includes(id)) return;
       if (confirm(`${data.items.get(id).name}で町に帰りますか？`)) settleFromButton(run,id);

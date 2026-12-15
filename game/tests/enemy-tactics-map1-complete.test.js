@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
-import {makeEnemy,createBattle,nextTurn,setPending,resolvePending,finishBattle,enemyChargeTargetLabel} from '../js/battle.js';
+import {makeEnemy,createBattle,nextTurn,setPending,resolvePending,finishBattle} from '../js/battle.js';
 import {redesignChoices} from '../js/enemy-actions-v2.js';
 import {maxHp} from '../js/character.js';
 import {GameSession} from '../js/save.js';
@@ -99,7 +99,7 @@ test('モルドレッドの全体予告・MP・実発動は新規遠征の戦闘
   b.enemies.forEach((x,i)=>{if(i!==index)x.hp=0;});
   e.skillProfile.skills=e.skillProfile.skills.filter(x=>x.kind==='charge');e.str=4;b.round=2;
   const mp=e.mp;assert.deepEqual(enemyAct(b,s.game,index),['力をためている']);
-  assert.equal(enemyChargeTargetLabel(e,s.game.party),'全体');
+  assert.ok(b.log.includes(`${e.name}は力をためている`));
   s.save();
   const resumed=new GameSession({storage}), rb=resumed.run.battle, foe=rb.enemies[index];
   assert.equal(foe.mp,mp-5);
