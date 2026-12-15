@@ -16,9 +16,9 @@
 
 ```sh
 node game/verification/enemy-action-count-audit.mjs
-for i in $(seq 0 7); do
-  node game/verification/enemy-action-count-calibration.mjs "$i" 8 8 screen replay.jsonl.gz > "screen-$i.jsonl"
-  node game/verification/enemy-action-count-calibration.mjs "$i" 8 8 holdout replay.jsonl.gz > "holdout-$i.jsonl"
+for i in $(seq 0 10); do
+  node game/verification/enemy-action-count-calibration.mjs "$i" 11 8 screen replay.jsonl.gz > "screen-$i.jsonl"
+  node game/verification/enemy-action-count-calibration.mjs "$i" 11 8 holdout replay.jsonl.gz > "holdout-$i.jsonl"
 done
 cat screen-*.jsonl > screen.jsonl
 cat holdout-*.jsonl > holdout.jsonl
@@ -27,4 +27,21 @@ node game/verification/enemy-action-count-report.mjs decision.json screen.jsonl 
 
 [遠征と闘技場](../../../game/verification/enemy-multi-action/README.md) は合法な経路・資料・資源に限定する。個別候補を指定した連戦の後に最終判定を行う。
 
-**現時点では検証中。設定の変更は未適用。**
+## 確認済みの結果
+
+[元の44候補を比較した実行](https://github.com/MTE317/english-quest/actions/runs/49544782653)。以下の件数は同一条件で比較したペア数。複数の正答率・seedで同じ到達保存を使うため、ペア数は独立したパーティー数ではない。
+
+| 正答率 | 遠征ペア | 踏破 1回 → 一次案 | 全滅 1回 → 一次案 | 闘技場の勝利・初回解放 1回 → 一次案 |
+| --- | ---: | ---: | ---: | ---: |
+| 65% | 1,416 | 498 → 332 | 801 → 977 | 35 → 3 / 600 |
+| 80% | 1,416 | 621 → 391 | 691 → 910 | 45 → 5 / 600 |
+| 95% | 1,416 | 735 → 484 | 626 → 852 | 50 → 9 / 600 |
+| 合計 | 4,248 | 1,854 → 1,207 | 2,118 → 2,739 | 130 → 17 / 1,800 |
+
+- 遠征は合法な13地点で、候補に遭遇した3,219ペアに限定しても、踏破は1,220→573、全滅は1,847→2,468、平均道具使用は13.08→13.24。全条件のボス到達は2,123→1,861、到達後の勝利数は1,220→573。平均出題が148.83→131.46に減ったのは、早期終了する敗北が増えたため短縮の利点として扱わない。
+- 闘技場では元の案による新規勝利はなく、113件が勝利から敗北に変わった。両条件で成功が観測されない層は難度差未確定。闘技場への追加行動は採用しない。
+- [単戦を通過した重点候補の単独遠征](https://github.com/MTE317/english-quest/actions/runs/49568298831)でも、360ペアで踏破274→212、全滅63→125、ボス到達は319→319、平均道具使用11.00→11.77。単戦で許容できても、連戦消耗がある状態では不採用となる。
+- 分散行動、状態異常とため、行動順、保存・再開は基盤PR #678 で確認。出発時の行動回数設定を遠征中は固定し、旧保存では1回扱い。PC幅とスマートフォン幅の Chromium で、検証設定の2回行動を含む戦闘の予定順と出題待ちが再読み込み後も一致した。
+- 個別候補を合算しただけでは安全とは判断せず、[さらに狭くした個別遠征](https://github.com/MTE317/english-quest/actions/runs/49574831945)で実際の遭遇・消耗も確認する。未遭遇の種は合格扱いにしない。通常敵は1回、4回は検証・採用対象なし。
+
+**一次案は不採用。個別再検証中で、現時点で公開設定は一切変更していない。**
