@@ -1,7 +1,28 @@
 .journey-stones { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
 .journey-departure .atlas-destinations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .journey-departure .atlas-destination { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:8px; min-height:100px; padding:12px; }
-.journey-departure .atlas-destination span { display:block; font-size:.85rem; }
+.journey-departure .atlas-destination > span { font-size:.85rem; }
+.journey-departure .atlas-destination > .journey-paths {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:4px;
+  width:100%;
+  max-width:12rem;
+  font-size:.72rem;
+}
+.journey-path {
+  padding:2px 0;
+  border:1px dashed #65748c;
+  border-radius:4px;
+  color:#bec9d9;
+  text-align:center;
+  white-space:nowrap;
+}
+.journey-path.is-chosen {
+  border:1px solid #e7bd6c;
+  background:#413522;
+  color:#ffe2a2;
+}
 @media (min-width:700px) { .journey-departure .atlas-destinations { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 .journey-stones button[aria-pressed=true], .journey-departure button[aria-pressed=true] { border-color:#e7bd6c; box-shadow:inset 0 0 0 1px #e7bd6c; }
 .journey-map-scroll { overflow:auto; max-width:100%; border:1px solid var(--line); border-radius:8px; background:#0d1724; }
