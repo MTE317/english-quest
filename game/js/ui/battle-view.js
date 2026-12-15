@@ -5,7 +5,7 @@ import { usesMap1Loot } from '../map1-crafting.js?v=status-after-mnd-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt, enemySpriteUrl } from './enemy-sprite.js?v=job-arena-2';
+import { battleEnemyArt } from './enemy-sprite.js?v=job-arena-2';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
@@ -597,16 +597,9 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     renderCards(upcomingList, actors.map(({ side, i }) => {
       const isAlly = side === 'ally';
       const unit = (isAlly ? g.party : b.enemies)[i];
-      const icon = isAlly ? portraitIcon(unit.icon, { className: 'battle-upcoming-icon' })
-        : el('span', { class: 'battle-upcoming-icon', 'aria-hidden': 'true' });
-      if (!isAlly) {
-        const src = enemySpriteUrl(run.dungeonId, unit.monsterId);
-        if (src) icon.append(el('img', { src, alt: '', onerror: () => { icon.textContent = unit.icon ?? ''; } }));
-        else icon.textContent = unit.icon ?? '';
-      }
       return el('li', { class: 'battle-upcoming-actor', 'data-side': side,
         'aria-label': `${isAlly ? '味方' : '敵'}、${unit.name}`, title: unit.name },
-        icon, el('span', { class: 'battle-upcoming-name' }, unit.name));
+        el('span', { class: 'battle-upcoming-name' }, unit.name));
     }));
   }
 

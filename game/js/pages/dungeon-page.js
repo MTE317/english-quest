@@ -18,7 +18,7 @@ import {
 } from '../dungeon.js?v=enemy-multi-action-1';
 import { backpackSummary, addItem } from '../loot.js?v=status-after-mnd-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=job-change-auto-equipment-2';
-import { createBattleView } from '../ui/battle-view.js?v=enemy-multi-action-1';
+import { createBattleView } from '../ui/battle-view.js?v=upcoming-names-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=expedition-carry-1';
 import { createExpeditionCarry } from '../ui/expedition-carry.js?v=enemy-multi-action-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=status-after-mnd-1';
