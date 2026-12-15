@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { worldGraph, worldEntries, worldDestinationInfo, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=expedition-days-1';
+import { worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=expedition-days-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -78,12 +78,31 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
   const shardEntries = selectedStone === data.worldRoutes.startStone ? warpShardEntries(data, game, { includeOutOfSeason: true }) : [];
   const usable = new Set(entries.map(node => node.key));
   const destinations = [...entries, ...shardEntries.filter(node => !usable.has(node.key))];
+  const selectedPaths = new Set(game.worldJourney.paths ?? []);
+  const discoveredExits = new Set(game.worldJourney.exits ?? []);
+  const directions = [['left', '左'], ['forward', '中央'], ['right', '右']];
   const destinationButtons = () => el('div', { class: 'atlas-destinations', role: 'group', 'aria-label': '地域の入口' }, destinations.map(node => {
     const season = warpShardSeasonLabel(data, node);
     const closed = !usable.has(node.key);
+    const paths = directions.map(([direction, label]) => {
+      const key = `${node.key}:${direction}`;
+      // 旧仕様で町に戻った道は、通過記録ではなく調査記録だけが残る。
+      const returnedToTown = data.worldRoutes.layout === 'map1' && discoveredExits.has(key)
+        && !node.exits.some(exit => exit.direction === direction && exit.to !== null);
+      return { label, chosen: selectedPaths.has(key) || returnedToTown };
+    });
+    const pathStatusId = `journey-path-status-${node.key}`;
     return el('button', {
-      type: 'button', class: 'atlas-destination', disabled: closed, 'aria-pressed': String(selectedDungeon === node.id), onclick: () => onDungeon(node.id),
-    }, el('strong', {}, node.name), el('span', {}, worldDestinationInfo(data, node)), season || closed ? el('span', {}, `${season}${closed ? '（季節外）' : ''}`) : null);
+      type: 'button', class: 'atlas-destination', disabled: closed, 'aria-pressed': String(selectedDungeon === node.id),
+      'aria-describedby': pathStatusId,
+      onclick: () => onDungeon(node.id),
+    }, el('strong', {}, node.name),
+    el('span', { class: 'journey-paths', 'aria-hidden': 'true' },
+      paths.map(({ label, chosen }) => el('span', { class: `journey-path${chosen ? ' is-chosen' : ''}` },
+        chosen ? `✓${label}` : label))),
+    el('span', { id: pathStatusId, hidden: true },
+      paths.map(({ label, chosen }) => `${label}の道は${chosen ? '選択済み' : '未選択'}`).join('、')),
+    season || closed ? el('span', {}, `${season}${closed ? '（季節外）' : ''}`) : null);
   }));
   return el('section', { class: 'journey-departure' },
     el('h2', { class: 'chapter-title' }, region ? `ワールドマップ ${region}` : 'ワールドマップ'),

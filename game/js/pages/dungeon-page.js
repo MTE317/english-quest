@@ -9,8 +9,8 @@ import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
-import { BattleSettlementSaveError, GameSession } from '../save.js?v=job-arena-1';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=job-arena-1';
+import { BattleSettlementSaveError, GameSession } from '../save.js?v=job-arena-2';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=job-arena-2';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
@@ -36,7 +36,7 @@ import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=late-boss-scope-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
 import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=catalog-detail-1';
-import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-cards-1';
+import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=journey-path-status-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
