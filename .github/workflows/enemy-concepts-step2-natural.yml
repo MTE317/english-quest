@@ -39,7 +39,7 @@ jobs:
         run: |
           export EQ683_PRE_BALANCE="$RUNNER_TEMP/eq683-pre-balance.json"
           mkdir -p results
-          for arm in current pre-concepts hp mp mnd combo; do
+          for arm in current pre-concepts hp mp mnd combo equipment enhance affix alchemy gear-drop materials; do
             node game/verification/enemy-concepts-step2/natural-run.mjs "$arm" "$PROFILE" "$START" 1 25 "$RATE" | gzip -c > "results/$arm.json.gz"
             python3 -c 'import gzip,json,sys; d=json.load(gzip.open(sys.argv[1])); assert len(d["results"][sys.argv[2]]["runs"])==int(sys.argv[3]); assert all(r["eq683"]["arm"]==sys.argv[4] for r in d["results"][sys.argv[2]]["runs"])' "results/$arm.json.gz" "$PROFILE" 1 "$arm"
           done
@@ -125,5 +125,34 @@ jobs:
         if: always()
         with:
           name: natural-player-${{ matrix.profile }}-${{ matrix.rate }}-${{ matrix.seed }}
+          path: results/*.json.gz
+          if-no-files-found: error
+  player-equipment-and-economy:
+    needs: pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [equipment, enhance, affix, alchemy, gear-drop, materials]
+        seed: [1, 401]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare one process-local lever with the paid baseline
+        shell: bash
+        env:
+          ARM: ${{ matrix.arm }}
+          START: ${{ matrix.seed }}
+        run: |
+          mkdir -p results
+          node game/verification/enemy-concepts-step2/natural-run.mjs "$ARM" standard "$START" 3 300 80 | gzip -c > "results/$ARM.json.gz"
+          python3 -c 'import gzip,json,sys; d=json.load(gzip.open(sys.argv[1])); assert len(d["results"]["standard"]["runs"])==3; assert all(r["eq683"]["arm"]==sys.argv[2] for r in d["results"]["standard"]["runs"])' "results/$ARM.json.gz" "$ARM"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: natural-sensitivity-${{ matrix.arm }}-${{ matrix.seed }}
           path: results/*.json.gz
           if-no-files-found: error
