@@ -1,0 +1,26 @@
+name: Enemy concepts STEP2 verification checks
+on:
+  push:
+    branches: [codex/enemy-concepts-step2-validation]
+  pull_request:
+    paths:
+      - 'game/verification/enemy-concepts-step2/**'
+      - 'docs/design/enemy-concepts-step2/**'
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check baseline and active public progression
+        run: node game/verification/enemy-concepts-step2/baseline.mjs
+      - name: Guard against changes to live game files
+        run: |
+          git diff --name-only ce83623c714f50b9753e4612d52a9a26f5b64a04 HEAD \
+            | awk '/^(data\/|game\/|sim\/)/ && !/^game\/verification\// && !/^game\/tests\// {print; bad=1} END {exit bad}'
