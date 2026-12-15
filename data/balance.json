@@ -1,5 +1,7 @@
 ﻿{
-  "enemy_action_counts": {},
+  "enemy_action_counts": {
+    "map1_highway_fang_goblin": 2
+  },
   "alchemy_v2": {"enabled": false, "publish": true, "maxStar": 7},
   "encounter_stat_preview": [
     {
