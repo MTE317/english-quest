@@ -1,0 +1,7 @@
+source,accuracy,pairs,old_wins,live_wins,old_first_unlocks,live_first_unlocks,old_mean_questions,live_mean_questions,win_to_loss,loss_to_win
+native-open,65,224,78,12,78,12,64.78,31.01,66,0
+native-open,80,224,93,20,93,20,61.13,30.27,73,0
+native-open,95,224,95,25,95,25,58.37,29.75,70,0
+prior-clear-conditioned,65,880,0,0,0,0,51.32,19.00,0,0
+prior-clear-conditioned,80,880,5,0,5,0,53.00,19.25,5,0
+prior-clear-conditioned,95,880,6,0,6,0,54.36,19.36,6,0
