@@ -45,6 +45,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Finish and independently checkpoint the compact screen
+        run: |
+          mkdir -p screen
+          node game/verification/combat-rev694/tactics.mjs "${{ matrix.axis }}" "${{ matrix.shard }}" "${{ matrix.count }}" 2 6942401 screen > "screen/${{ matrix.axis }}-${{ matrix.shard }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq694-screen-${{ matrix.axis }}-${{ matrix.shard }}
+          path: screen/
       - name: Run native engine and checkpoint raw rows
         run: |
           mkdir -p reports
