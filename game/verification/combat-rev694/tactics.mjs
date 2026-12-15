@@ -8,6 +8,7 @@ import { activeWorldEnemyCombatRules } from '../../js/dungeon.js';
 import { activeOnHitStacking } from '../../js/on-hit-status.js';
 import { horizonAllowance } from '../../js/horizon-skill-refresh.js';
 import { JOB_ARENA_TIERS, grantArenaJobs } from '../../js/arena-jobs.js';
+import { brew, canBrew } from '../../js/workshop.js';
 import { equipmentWeight } from '../../js/equipment-weight.js';
 import { introTrialRow, INTRO_EQUIPMENT_V1 } from '../../js/intro-equipment-trial.js';
 import { craftAccess } from '../../js/craft-access.js';
@@ -16,7 +17,7 @@ import { dropRefreshPool } from '../../js/drop-refresh.js';
 import { canEquip, makeGear, maxHp, maxMp, SLOTS } from '../../js/character.js';
 import { availableJobs, changeJob, equipBlock, equipSkill, isLearned, jobChangeFee, jobSkills, learnBlock, learnSkill, learnedSkillLevel, skillWeaponBlock, upgradeSkillBlock, upgradeSkill, unequipSkill } from '../../js/growth.js';
 
-const [axis='smoke', indexArg='0', nshardArg='1', samplesArg='2', saltArg='6942401']=process.argv.slice(2);
+const [axis='smoke', indexArg='0', nshardArg='1', samplesArg='2', saltArg='6942401', breadth='full']=process.argv.slice(2);
 const [idx,nShard,samples,salt]=[indexArg,nshardArg,samplesArg,saltArg].map(Number);
 assert(['smoke','tactics','jobs'].includes(axis)&&Number.isInteger(idx)&&idx>=0&&idx<nShard&&samples>=1&&Number.isInteger(samples));
 const d=await loadLiveData(), rules=activeWorldEnemyCombatRules(d);
@@ -164,6 +165,20 @@ function fresh(p){
  assert.equal(availableJobs(d,game).length,50);
  return game;
 }
+function financeAlchemy(g,star){
+ // Explicit conditional two-recipe material allocation, never included in natural-progress data.
+ const purchases=[];
+ for(const family of ['attack','buff']){
+   const recipe=d.alchemyRecipes.find(r=>{const item=d.items.get(r.result);return item?.alchemyV2?.star===star&&item.alchemyV2.family.startsWith(family+'_');});
+   if(!recipe)continue;
+   const materials=Object.fromEntries(recipe.materials.split('|').map(v=>{const [id,n]=v.split(':');return [id,Number(n)]}));
+   for(const [id,n] of Object.entries(materials))g.materials[id]=(g.materials[id]??0)+n;
+   g.gold+=Number(recipe.gold);
+   if(!canBrew(d,g,recipe))continue;
+   brew(d,g,recipe);purchases.push({item:recipe.result,gold:Number(recipe.gold),materials});
+ }
+ return purchases;
+}
 const magicIDs=new Set(['fire','water','thunder','ice','earth','wind','light','dark']);
 function policy(id,rx){
  return (d,g,b,o,action)=>{
@@ -172,7 +187,7 @@ function policy(id,rx){
   const live=b.enemies.flatMap((e,j)=>e.hp>0?[j]:[]);
   if(id==='ultimate'&&o.ultimate&&!o.ultimate.reason) return {type:'skill',skillId:o.ultimate.skill.id,target:live[0]};
   if(id==='alchemy'&&b.round<=3){
-   const potion=o.items.find(x=>!x.reason&&x.item.alchemyV2&&/atk|str|mag|buff|damage|element/i.test(x.item.effect));
+   const potion=o.items.find(x=>!x.reason&&x.item.alchemyV2?.family?.startsWith('attack_'));
    if(potion)return {type:'item',itemId:potion.item.id,target:live[0]};
   }
   for(const x of o.skills){
@@ -196,21 +211,22 @@ const cases=axis==='jobs'?sortedJobs.map(j=>({job:j.id,key:j.id})):
  specs.slice(0,axis==='smoke'?2:undefined).map(s=>({spec:s,key:s[0]}));
 for(const [i,c] of cases.entries()){
  if(i%nShard!==idx)continue;
- const stars=axis==='smoke'?[1]:axis==='jobs'?[1,4,7]:[1,2,3,4,5,6,7];
+ const stars=axis==='smoke'?[1]:breadth==='screen'?[4]:axis==='jobs'?[1,4,7]:[1,2,3,4,5,6,7];
  const rx=c.spec?.at(-1)??/cover|ward|combat|attack|heal|counter|buff|status|companion/i;
  const preparedJobs=c.spec?jobsFor(c.spec):null;
  for(const star of stars){
   const nodes=d.worldRoutes.nodes.filter(n=>n.rank===star&&!n.pending);
   const roleList=['normal','boss'];
-  const ps=axis==='smoke'?[2]:[2,4];
+  const ps=axis==='smoke'||breadth==='screen'?[2]:[2,4];
   const modes=axis==='jobs'?['own','inherit']:['own'];
-  const rates=axis==='smoke'?[.8]:[.65,.8,.95,1];
+  const rates=axis==='smoke'||breadth==='screen'?[.8]:[.65,.8,.95,1];
   for(const stage of ps){
    const p=profiles.find(x=>x.star===star&&x.stage===stage);
    assert(p,'missing standardized reference');
    for(const mode of modes){
     const start=fresh(p);
     const role=preparedJobs??[c.job], loadouts=role.map((j,slot)=>rekit(start,slot,j,p,rx,mode));
+    const conditionedRecipes=c.key==='alchemy'?financeAlchemy(start,star):[];
     for(const kind of roleList){
      let pick=null;
      for(const node of nodes){
@@ -229,7 +245,7 @@ for(const [i,c] of cases.entries()){
        const {skillUses,...summary}=stats;
        const matching=unique(loadouts.flatMap(x=>x.matching)), inherited=unique(loadouts.flatMap(x=>x.inherited));
        console.log(JSON.stringify({kind:'battle',scope:axis,fixture:'conditional-arena-clear/non-natural',key:c.key,party:g.party.map(m=>m.job),star,stage,mode,accuracy,enemyRole:kind,site:pick.node.id,floor:f.floor,salt,seed,agent,
-        loadouts,skillUses,matchingUses:matching.reduce((n,id)=>n+(skillUses[id]??0),0),inheritedUses:inherited.reduce((n,id)=>n+(skillUses[id]??0),0),...summary}));
+        loadouts,conditionedRecipes,skillUses,matchingUses:matching.reduce((n,id)=>n+(skillUses[id]??0),0),inheritedUses:inherited.reduce((n,id)=>n+(skillUses[id]??0),0),...summary}));
       }
      }
     }
