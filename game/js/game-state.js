@@ -1,4 +1,4 @@
-import { arenaJobsActive, migrateArenaJobs } from './arena-jobs.js';
+import { arenaJobsActive, migrateArenaJobs } from './arena-jobs.js?v=job-arena-2';
 import {introTrialActive,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
 import { skillRefreshVersion, usesSkillRefresh } from './skill-refresh.js';
 import { archiveManaAfterglow, retireManaAfterglow } from './mana-afterglow-retirement.js';

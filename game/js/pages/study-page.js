@@ -1,7 +1,7 @@
 import {essenceRefreshActive,essenceGradeNames,studyEssenceWeights} from '../essence-grades.js?v=essence-refresh-1';
 import {starStoneActive} from '../workshop-materials.js?v=difficulty-equipment-1';
 import { spriteIcon } from '../ui/item-icons.js?v=item-pixel-1';
-import { loadGameData } from '../gamedata.js?v=job-arena-1';
+import { loadGameData } from '../gamedata.js?v=job-arena-2';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=job-arena-1';
 import { normalizeSessionGame } from '../game-state.js?v=job-arena-1';

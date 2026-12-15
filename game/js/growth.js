@@ -1,6 +1,6 @@
 import { equipmentWeight, usesEquipmentWeight } from './equipment-weight.js';
 import { rankForFacilityLevel } from './facilities.js';
-import { arenaJobsActive } from './arena-jobs.js';
+import { arenaJobsActive } from './arena-jobs.js?v=job-arena-2';
 import { goldJobUnlockActive, rankJobCandidates, rankJobOffering } from './temple.js?v=town-recovery-1';
 import { retuneSkill } from './skill-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';

@@ -1,9 +1,9 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=status-after-mnd-1';
 import { worldNode } from '../world-journey.js?v=expedition-days-1';
-import { enemySpriteUrl } from './enemy-sprite.js?v=job-arena-1';
+import { enemySpriteUrl } from './enemy-sprite.js?v=job-arena-2';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=catalog-detail-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=job-arena-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=job-arena-2';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
 
