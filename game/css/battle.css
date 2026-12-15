@@ -914,3 +914,13 @@ body:has(.battle-screen) { background: #10171e; }
 .enemy-detail-section > .enemy-detail-locked { display:block; margin-top:4px; }
 .battle-enemy-dialog .enemy-detail-close { width:100%; min-height:42px; margin:0; }
 @media(max-width:360px) { .enemy-detail-body { padding:10px; gap:8px; } .enemy-detail-affinity-row { gap:4px; } }
+
+/* MAP1 の強敵・賞金首。敵枠の幅と戦闘上のボス判定はそのまま。 */
+.battle-screen .battle-enemies.single-row .battle-enemy:has(.battle-enemy-sprite[data-map1-size="64"]) {
+  --enemy-art-size: 64px;
+  --enemy-question-size: 40px;
+}
+.battle-screen .battle-enemies.single-row .battle-enemy:has(.battle-enemy-sprite[data-map1-size="72"]) {
+  --enemy-art-size: 72px;
+  --enemy-question-size: 45px;
+}

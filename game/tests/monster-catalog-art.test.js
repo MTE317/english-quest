@@ -18,7 +18,7 @@ test('公開図鑑のすべての敵に戦闘と共通の画像がある', () =>
       assert.equal(src, enemySpriteUrl(site.id, monster.id), site.id + '/' + monster.id);
     }
   }
-  assert.equal(monsterSpriteUrl('map1_old_road_knight'), monsterSpriteUrl('map1_castle_knight'));
+  assert.notEqual(monsterSpriteUrl('map1_old_road_knight'), monsterSpriteUrl('map1_castle_knight'));
 });
 
 test('発見済みの画像を一覧と詳細に表示し、未発見の画像は読み込まない', t => {
