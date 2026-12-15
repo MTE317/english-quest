@@ -37,7 +37,9 @@ export function studyData(input,arm) {
   if(arm==='equipment'){
    // Strengthen only the public type-level equipment contribution, not jobs or loot.
    data.weaponTypes=new Map([...data.weaponTypes].map(([id,w])=>[id,{...w,powerMul:w.powerMul*1.08}]));
-   data.equipmentTiers=new Map([...data.equipmentTiers].map(([star,t])=>[star,{...t,spellLevelBase:t.spellLevelBase*1.08,armorBase:t.armorBase*1.08}]));
+   const w=data.combatRulebook.weaponBalance, scale=m=>new Map([...m].map(([id,t])=>[id,{...t,power:t.power*1.08,spell:t.spell*1.08}]));
+   data.combatRulebook={...data.combatRulebook,weaponBalance:{...w,types:scale(w.types),baseTypes:scale(w.baseTypes)}};
+   data.equipmentTiers=new Map([...data.equipmentTiers].map(([star,t])=>[star,{...t,armorBase:t.armorBase*1.08}]));
    // Affected rules include staged weapon power and individual armor by design only where they consume these bases.
    const armor=data.armorEquipment;
    if(armor?.definitions)data.armorEquipment={...armor,definitions:new Map([...armor.definitions].map(([id,d])=>[id,d.armorBaseStatsV1?{...d,armorBaseStatsV1:Object.fromEntries(Object.entries(d.armorBaseStatsV1).map(([k,v])=>[k,/^(def|res)$/i.test(k)?v*1.08:v]))}:d]))};
