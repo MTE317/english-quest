@@ -1,0 +1,22 @@
+name: Combat revision 694 verification guard
+on:
+  pull_request:
+    paths: ['game/verification/combat-rev694/**', 'docs/design/combat-rev694/**', '.github/workflows/combat-rev694-guard.yml']
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit all public target counts and new battle rules
+        run: node game/verification/combat-rev694/baseline.mjs
+      - name: Block production changes in the validation branch
+        run: |
+          git diff --name-only "${{ github.event.pull_request.base.sha }}...HEAD" |
+            awk '/^(data\/|game\/|sim\/)/ && !/^game\/verification\// && !/^game\/tests\// {print; bad=1} END {exit bad}'
