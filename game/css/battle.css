@@ -660,15 +660,85 @@ body:has(.battle-screen) { background: #10171e; }
   border-radius: 10px;
   background: linear-gradient(#091b2a38, #0a15277a), var(--scene, url('../art/wilds.webp')) center / cover;
 }
+.battle-stage-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(64%, 248px);
+  align-items: start;
+  gap: 7px;
+  padding: 6px 8px 2px;
+}
 .battle-stage .battle-location {
-  display: flex;
-  align-items: baseline;
-  padding: 7px 9px 2px;
+  min-width: 0;
+  padding: 3px 0 0;
   gap: 3px 8px;
   text-shadow: 0 1px 3px #000, 0 0 5px #000;
 }
 .battle-stage .battle-location h2 { font-size: .8rem; min-width: 0; max-width: 100%; }
 .battle-stage .battle-floor { font-size: .75rem; white-space: nowrap; }
+.battle-upcoming {
+  min-width: 0;
+  color: var(--battle-ink);
+  text-align: right;
+}
+.battle-upcoming-label,
+.battle-upcoming-empty {
+  font-size: .7rem;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px #000, 0 0 5px #000;
+}
+.battle-upcoming-list:not([hidden]) {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 3px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.battle-upcoming-actor {
+  flex: 0 1 calc((100% - 8px) / 3);
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 3px;
+  border: 1px solid #83c2ed;
+  border-radius: 5px;
+  background: #142b3ce8;
+}
+.battle-upcoming-actor[data-side="enemy"] {
+  border-color: #e6a785;
+  background: #39252be8;
+}
+.battle-upcoming-icon {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1;
+}
+.battle-upcoming-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.battle-upcoming-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .7rem;
+  line-height: 1.2;
+}
+@media (max-width: 420px) {
+  .battle-upcoming-actor {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .battle-upcoming-name { max-width: 100%; }
+}
 .battle-screen .battle-stage .battle-enemies {
   background: none;
   border: 0;

@@ -5,13 +5,13 @@ import { usesMap1Loot } from '../map1-crafting.js?v=status-after-mnd-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt } from './enemy-sprite.js?v=job-arena-2';
+import { battleEnemyArt, enemySpriteUrl } from './enemy-sprite.js?v=job-arena-2';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-tactics-map5-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-tactics-map5-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=job-arena-1';
 import { maxHp, maxMp } from '../character.js?v=job-change-auto-equipment-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -27,6 +27,7 @@ import { skillIcon } from './skill-icons.js?v=status-after-mnd-1';
 import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=ordinary-rarity-ap-1';
 import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=status-after-mnd-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
+import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-tactics-map5-1';
 
 const TARGET_PROMPT = {
   enemy: null,
@@ -289,6 +290,23 @@ export function enemyDisplayOrders(enemies) {
   return enemies.map((_, i) => order.indexOf(i));
 }
 
+export function upcomingBattleActors(data, game, battle) {
+  if (battle.result) return [];
+  const blocked = (unit) => Object.keys(unit.statuses ?? {}).some((id) =>
+    ['skip_until_hit', 'skip_once', 'petrify'].includes(data.statusEffects.get(id)?.kind));
+  // 次の巡の順番には乱数が入るため、現在の行動列とこの巡の終わりに動く敵だけを表示する。
+  const upcoming = battle.queue.filter(({ side, i }) => side === 'ally'
+    ? canAct(game, battle, i) && !blocked(battle.allies[i])
+    : enemyCanAct(battle.enemies[i]) && !battle.enemies[i].redesignCharge && !blocked(battle.enemies[i]));
+  for (const [i, enemy] of battle.enemies.entries()) {
+    const charge = enemy.redesignCharge;
+    if (charge && charge.round <= battle.round && enemyCanAct(enemy) && !blocked(enemy) && !chargeForbidden(enemy, charge.skill)) {
+      upcoming.push({ side: 'enemy', i });
+    }
+  }
+  return upcoming.slice(0, 3);
+}
+
 // 保存中の戦闘ログに残っている旧形式の予告も短い描写で表示する。
 function battleLogText(line) {
   return line
@@ -327,12 +345,18 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   encyclopedia.addEventListener('click', (event) => { if (event.target === encyclopedia) encyclopedia.close(); });
   const allyDialog = el('dialog', { class: 'battle-encyclopedia battle-ally-dialog', 'aria-labelledby': 'battle-ally-state-title' });
   allyDialog.addEventListener('click', event => { if (event.target === allyDialog) allyDialog.close(); });
+  const upcomingList = el('ol', { class: 'battle-upcoming-list', 'aria-label': '次の行動' });
+  const upcomingEmpty = el('span', { class: 'battle-upcoming-empty' }, '次の巡で更新');
+  const upcoming = el('div', { class: 'battle-upcoming' },
+    el('div', { class: 'battle-upcoming-label', 'aria-hidden': 'true' }, '次の行動'), upcomingList, upcomingEmpty);
   const progressLabel = run.challenge ? `${(run.battlesDone ?? 0) + 1}戦目` : floorLabel;
   const screen = el('div', { class: `battle-screen scene-${expeditionBattleScene(run.dungeonId, run.challenge)}` },
     el('section', { class: 'battle-stage', 'aria-label': '戦場' },
-      el('div', { class: 'battle-location' },
-        el('h2', {}, run.label ?? data.dungeons.get(run.dungeonId).name),
-        progressLabel ? el('span', { class: 'battle-floor' }, progressLabel) : null),
+      el('div', { class: 'battle-stage-header' },
+        el('div', { class: 'battle-location' },
+          el('h2', {}, run.label ?? data.dungeons.get(run.dungeonId).name),
+          progressLabel ? el('span', { class: 'battle-floor' }, progressLabel) : null),
+        upcoming),
       enemies),
     log,
     run.dropIncense ? el('div', { class: 'muted small incense-status', role: 'status' }, dropIncenseLabel(run)) : null,
@@ -555,8 +579,30 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     while (root.children.length > cards.length) root.lastElementChild.remove();
   }
 
+  function drawUpcoming() {
+    const actors = upcomingBattleActors(data, g, b);
+    upcoming.hidden = Boolean(b.result);
+    upcomingList.hidden = actors.length === 0;
+    upcomingEmpty.hidden = actors.length !== 0;
+    renderCards(upcomingList, actors.map(({ side, i }) => {
+      const isAlly = side === 'ally';
+      const unit = (isAlly ? g.party : b.enemies)[i];
+      const icon = isAlly ? portraitIcon(unit.icon, { className: 'battle-upcoming-icon' })
+        : el('span', { class: 'battle-upcoming-icon', 'aria-hidden': 'true' });
+      if (!isAlly) {
+        const src = enemySpriteUrl(run.dungeonId, unit.monsterId);
+        if (src) icon.append(el('img', { src, alt: '', onerror: () => { icon.textContent = unit.icon ?? ''; } }));
+        else icon.textContent = unit.icon ?? '';
+      }
+      return el('li', { class: 'battle-upcoming-actor', 'data-side': side,
+        'aria-label': `${isAlly ? '味方' : '敵'}、${unit.name}`, title: unit.name },
+        icon, el('span', { class: 'battle-upcoming-name' }, unit.name));
+    }));
+  }
+
   function drawField(actor, { kind, indices = [], select, previewAction } = {}, action = null) {
     if (encyclopedia.open) encyclopedia.close();
+    drawUpcoming();
     const selectedKind = action ? targetKind(data, action, g.party[actor], b) : null;
     const previewIndices = !action ? indices : action.targets
       ?? (selectedKind === 'enemies' ? b.enemies.map((_, index) => index)
