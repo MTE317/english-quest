@@ -172,7 +172,7 @@ function financeAlchemy(g,star){
    const recipe=d.alchemyRecipes.find(r=>{const item=d.items.get(r.result);return item?.alchemyV2?.star===star&&item.alchemyV2.family.startsWith(family+'_');});
    if(!recipe)continue;
    const materials=Object.fromEntries(recipe.materials.split('|').map(v=>{const [id,n]=v.split(':');return [id,Number(n)]}));
-   for(const [id,n] of Object.entries(materials))g.materials[id]=(g.materials[id]??0)+n;
+   for(const [id,n] of Object.entries(materials))g.storage.materials[id]=(g.storage.materials[id]??0)+n;
    g.gold+=Number(recipe.gold);
    if(!canBrew(d,g,recipe))continue;
    brew(d,g,recipe);purchases.push({item:recipe.result,gold:Number(recipe.gold),materials});
