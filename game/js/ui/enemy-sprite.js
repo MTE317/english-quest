@@ -272,6 +272,7 @@ export function enemySpriteUrl(dungeonId, monsterId) {
 const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72, job_trial_v2_4: 72, job_trial_v2_5: 72,
   map1_well_keeper: 64, map1_castle_mordred: 64, map1_castle_lord: 72,
   map2_catacombs_nox: 72, map2_catacombs_verm: 64, map2_gate_bulk: 64, map2_gate_sylvan: 72, map2_pass_grondel: 72, map2_trail_valstorm: 72,
+  map2_bounty_morvan: 72, map2_bounty_gald: 72, map2_bounty_naglas: 72, map2_bounty_aerok: 72,
   map3_coral_shelka: 72,
   map3_city_zalk: 64,
   map3_city_neris: 72,
