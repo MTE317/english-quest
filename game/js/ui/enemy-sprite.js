@@ -3,6 +3,7 @@ import { el } from '../dom.js?v=skill-growth-2';
 // 専用画像がある敵だけ登録する。対象外・素材のない敵は今までの絵文字表示を保つ。
 const sprites = new Map([
   ...Array.from({length:5},(_,i)=>['job_trial_'+(i+1),new URL('../../assets/enemies/job_trial_'+(i+1)+'.png',import.meta.url).href]),
+  ...Array.from({length:5},(_,i)=>['job_trial_v2_'+(i+1),new URL('../../assets/enemies/job_trial_v2_'+(i+1)+'.png',import.meta.url).href]),
   ['slime', new URL('../../assets/enemies/slime.png?v=style-b-1', import.meta.url).href],
   ['nut_squirrel', new URL('../../assets/enemies/nut_squirrel.png?v=style-b-1', import.meta.url).href],
   ['pollen_bug', new URL('../../assets/enemies/pollen_bug.png?v=style-b-1', import.meta.url).href],
@@ -263,12 +264,13 @@ export function monsterSpriteUrl(monsterId) {
 }
 
 export function enemySpriteUrl(dungeonId, monsterId) {
-  if (/^job_trial_[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
+  if (/^job_trial_(?:v2_)?[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
   if (/^map[1-5]_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 
-const nativeSize = { map1_well_keeper: 64, map1_castle_mordred: 64, map1_castle_lord: 72,
+const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72, job_trial_v2_4: 72, job_trial_v2_5: 72,
+  map1_well_keeper: 64, map1_castle_mordred: 64, map1_castle_lord: 72,
   map2_catacombs_nox: 72, map2_catacombs_verm: 64, map2_gate_bulk: 64, map2_gate_sylvan: 72, map2_pass_grondel: 72, map2_trail_valstorm: 72,
   map3_coral_shelka: 72,
   map3_city_zalk: 64,
