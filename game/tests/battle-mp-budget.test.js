@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
-import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
+import { defaultPartySpecs } from '../js/game-state.js';
+import { createCombatFixtureGame } from './combat-fixtures.js';
 import { maxHp,maxMp } from '../js/character.js';
 import { actionOptions,createBattle,makeEnemy,resolvePending,setPending,skillMp } from '../js/battle.js';
 import { bindBattleMpBudget,closeBattleMpBudget,createBattleMpBudget,deliverBattleMp } from '../js/battle-mp-budget.js';
@@ -9,7 +10,7 @@ import { bindBattleMpBudget,closeBattleMpBudget,createBattleMpBudget,deliverBatt
 const data=await loadLiveData();
 function fixture(job='merchant') {
   const specs=defaultPartySpecs(data); specs[0].job=job;
-  const game=createNewGame({...data,skillRefresh:undefined},specs);
+  const game=createCombatFixtureGame({...data,skillRefresh:undefined},specs);
   for (const m of game.party) {
     m.lv=25;m.combatRulesGeneration=1;m.hp=maxHp(data,m);m.mp=maxMp(data,m);
   }
@@ -138,3 +139,4 @@ test('Merchant U01 remains a healing and barrier skill at zero generation budget
   assert.equal(c.target.mp,0);assert(c.target.hp>injured);
   assert(c.b.allies[1].masterEffects[id].shield>0);
 });
+

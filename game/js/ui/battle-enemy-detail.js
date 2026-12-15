@@ -1,4 +1,4 @@
-import { monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=catalog-unlocks-5-1';
+import { monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 import { knownMonsterAffinities } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 
 // Same 1/2 defeat gates as the town bestiary. A scan can reveal affinities

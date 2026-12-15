@@ -1,5 +1,5 @@
 // 闘技場の解放順と精算。敵の詳細は表示用の階級データから分離する。
-import { installMonsterSkills } from './monster-skills.js';
+import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 
 export const JOB_ARENA_VERSION = 1;
 const groups = [

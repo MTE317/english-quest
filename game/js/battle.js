@@ -50,8 +50,8 @@ import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpport
   civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=status-after-mnd-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=job-change-auto-equipment-2';
-import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=job-change-auto-equipment-2';
-import { monsterUnlocks } from './monster-catalog.js?v=catalog-unlocks-5-1';
+import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=job-arena-1';
+import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
   applySongFinale, scopeMatches, masterCondition, grantProtection, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,

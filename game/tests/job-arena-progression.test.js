@@ -20,6 +20,8 @@ test('公開版は初期8職、闘技場の順番以外では解放できない'
  assert.equal(arenaCanChallenge(g,JOB_ARENA_TIERS[1].id),false);
  assert.throws(()=>grantArenaJobs(data,g,JOB_ARENA_TIERS[1].id));
  const locked=JOB_ARENA_TIERS[0].jobs[0];
+ const invalidSpecs=defaultPartySpecs(data);invalidSpecs[0].job=locked;
+ assert.throws(()=>createNewGame(data,invalidSpecs),/初期ジョブのみ/);
  assert.throws(()=>unlockJob(data,g,locked));
  assert.throws(()=>changeJob(data,g,0,locked));
  discoverJobs(data,g,'any',()=>0);

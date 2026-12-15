@@ -12,11 +12,11 @@ import {normalizeSessionGame} from '../game-state.js?v=job-arena-1';
 import {createBattle,makeEnemy,finishBattle} from '../battle.js?v=enemy-tactics-map5-1';
 import {partyCanAct} from '../character.js?v=job-change-auto-equipment-2';
 import {arenaReviewWords} from '../study.js?v=renown-only-1';
-import {createBattleView} from '../ui/battle-view.js?v=enemy-detail-1';
+import {createBattleView} from '../ui/battle-view.js?v=job-arena-1';
 import {el,render} from '../dom.js?v=skill-growth-2';
 import {setSceneMusic} from '../battle-music.js?v=total-test-1';
 import {installGameShell} from '../ui/game-shell.js?v=study-journal-1';
-import {recordMonsterDefeats} from '../monster-knowledge.js';
+import {recordMonsterDefeats} from '../monster-knowledge.js?v=battle-affinity-preview-1';
 import {JOB_ARENA_VERSION,JOB_ARENA_TIERS,arenaCanChallenge,arenaCleared,arenaTier,grantArenaJobs} from '../arena-jobs.js';
 
 const view=document.getElementById('view');
