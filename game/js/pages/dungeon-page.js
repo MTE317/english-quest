@@ -36,7 +36,7 @@ import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=late-boss-scope-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
 import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=catalog-detail-1';
-import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-cards-1';
+import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=journey-path-status-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
