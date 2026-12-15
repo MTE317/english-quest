@@ -11,6 +11,8 @@ import { pinEnemyStatPreview, encounterStatsForRun } from '../js/encounter-stat-
 const live=await loadLiveData(), pin={};
 pinEnemyStatPreview(live,pin);
 const data=encounterStatsForRun(live,pin);
+// This reproduces the historical one-action baseline, not the proposed runtime map.
+const historical={...data,balance:{...data.balance,enemy_action_counts:{}}};
 const sites=new Map(), encounters=new Map(), grades=new Map();
 const source=data.worldEnemyRedesign;
 const currentRules=activeWorldEnemyCombatRules(data);
@@ -108,7 +110,7 @@ for(const [id,stars] of sites){
   }
   // For the next phase, use a real maximum-size formation rather than a made-up solo opponent.
   const representative=contexts.filter(c=>!c.poolOnly).sort((a,b)=>b.ids.length-a.ids.length)[0]??contexts[0];
-  const current=makeEnemy(data,id,{dungeonId:representative.dungeonId,boss:representative.bossId===id}).actionCount;
+  const current=makeEnemy(historical,id,{dungeonId:representative.dungeonId,boss:representative.bossId===id}).actionCount;
   rows.push({id,name:m.name,grade,stars:[...stars].sort((a,b)=>a-b),role,minFormation,maxFormation,current,candidate,reason,risk,representative,
     verification:candidate>1?'要：同一編成・同一seedで1回対候補の勝率/消耗比較':'維持候補'});
 }
@@ -120,6 +122,6 @@ for(const {grade,candidate} of rows){
 }
 const result={status:'design-only / spoiler-containing / not applied',worldRevision:data.worldRoutes.encounterRevision,
   total:rows.length,summary,rows};
-assert(rows.every(r=>r.current===1),'production must remain one action for this phase');
+assert(rows.every(r=>r.current===1),'historical baseline must use one action');
 if(process.argv.includes('--write'))writeFileSync(new URL('../../docs/design/enemy-action-counts-20261215/review.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify({total:result.total,summary},null,2));
