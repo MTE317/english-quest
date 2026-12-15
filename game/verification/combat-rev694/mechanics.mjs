@@ -98,3 +98,13 @@ for(const [job,id] of [['bard','V2-bard-A01'],['knight','V2-knight-A05'],['hexer
  for(let i=0;i<6;i++){round(f);remainingByRound.push(get().length);}
  console.log(JSON.stringify({check:'duration-sample',id,afterCast,afterThreeAllyActions,remainingByRound}));
 }
+
+for(const id of [...readFileSync(new URL('../../../data/status_effects.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1).map(l=>l.split(',')[0]),'statdown']){
+ const chances=[];
+ for(const answer of [null,true,false]){
+  const f=fixture('warrior');
+  if(answer!==null)action(f,0,{type:'redesignGuard'},answer);
+  chances.push({answer,chance:allyStatusChance(data,f.game,f.b,0,id,.6)});
+ }
+ console.log(JSON.stringify({check:'ally-status-engine-probability-not-observed-infliction',id,rawRate:.6,chances}));
+}
