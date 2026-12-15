@@ -3,7 +3,7 @@ import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=job-specialtie
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js';
 import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
 import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=status-after-mnd-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=status-after-mnd-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=recommendation-result-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 import { setStoredGearProtection } from '../storage-list.js?v=status-after-mnd-1';
 import { storageView } from '../ui/storage-view.js?v=status-after-mnd-1';

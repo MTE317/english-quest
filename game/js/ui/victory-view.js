@@ -10,7 +10,7 @@ import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=status-after-mnd-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=status-after-mnd-1';
+import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=recommendation-result-1';
 import { equipmentDetails } from './town-shops.js?v=late-boss-scope-1';
 
 function resource(label, value, max) {

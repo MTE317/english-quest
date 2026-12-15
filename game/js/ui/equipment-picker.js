@@ -6,7 +6,7 @@ import { weaponCategoryFeature } from '../individual-equipment.js?v=status-after
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
-  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=status-after-mnd-1';
+  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=recommendation-result-1';
 
 const title = (data,gear) => gear ? gearDef(data,gear).name+(gear.enh ? ` +${gear.enh}`:'') : '未装備';
 const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear), data) ?? uiIcon('gear') : uiIcon('gear');
