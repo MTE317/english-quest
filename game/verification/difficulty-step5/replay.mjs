@@ -111,6 +111,13 @@ export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route
   diagnostic?.prepareTown?.(g,fee);
   assert.equal(session.startNew(g),true,'native save could not initialize from snapshot');
   startRun(data,session,{dungeonId:path.path[0].node.id,worldStoneId:path.stone,stoneId:'00',quizState:{asked:0},seed});
+  const reportTown=(reason)=>diagnostic?.settled?.({reason, game:session.game, run:session.run});
+  const returnMeasured=(...args)=>{
+    diagnostic?.beforeSettlement?.({reason:'return',game:session.game,run:session.run});
+    const result=returnToTown(...args);
+    reportTown('return');
+    return result;
+  };
   const cost=emptyCost(),profile=snapshot.profile??'standard';
   let encounters=0,rounds=0,questions=0,correct=0,outcome=null,siteReached=false,bossReached=false,bossWon=false,bossEntry=null,
       initialDamagePct=null,at=0,ending=remaining(data,session.game),targetBattles=0,midbossReached=false,midbossWon=false;
@@ -126,12 +133,12 @@ export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route
     if(run.state==='loot'){flushPendingLoot(data,session);continue;}
     if(run.state==='return_point'){continueRun(session);continue;}
     if(run.state==='cleared'){
-      if(here){returnToTown(data,session);outcome='clear';break;}
+      if(here){returnMeasured(data,session);outcome='clear';break;}
       const next=path.path[++at];
       assert(next,'legal approach path ended before target');
       const options=exitChoices(data,session.game,run,season);
       if(!options.some(e=>e.open&&e.direction===next.direction)){
-        returnToTown(data,session);outcome='return';break;
+        returnMeasured(data,session);outcome='return';break;
       }
       travelWorldExit(data,session,next.direction,run.worldVisit);
       if(next.frontier)enterWorldFrontier(data,session,next.node.id,session.run.worldVisit);
@@ -144,7 +151,7 @@ export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route
       const feather=returnItems(data,session.game,run)[0];
       const down=session.game.party.filter(m=>m.hp<=0||m.persist?.includes('petrify')).length;
       if(feather&&down>=3&&run.backpack.gear.length>=3){
-        const before={...session.game.items};returnToTown(data,session,feather);
+        const before={...session.game.items};returnMeasured(data,session,feather);
         consumeCost(data,cost,before,session.game.items);outcome='return';break;
       }
     }
@@ -178,15 +185,18 @@ export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route
     if(here&&role==='midboss'&&obs.outcome==='win')midbossWon=true;
     if(obs.outcome==='timeout'){outcome='timeout';break;}
     session.run.quiz.asked=questions;
+    if(obs.outcome==='lose')diagnostic?.beforeSettlement?.({reason:'wipe',game:session.game,run:session.run});
     const done=afterBattle(data,session);
+    diagnostic?.settledBattle?.({game:session.game,run:session.run,result:done,context});
+    if(done.result==='lose')reportTown('wipe');
     if(done.result==='lose'){outcome='wipe';break;}
     if(done.result==='fled'){
       const feather=returnItems(data,session.game,session.run)[0];
-      if(feather){const before={...session.game.items};returnToTown(data,session,feather);consumeCost(data,cost,before,session.game.items);}
+      if(feather){const before={...session.game.items};returnMeasured(data,session,feather);consumeCost(data,cost,before,session.game.items);}
       outcome='return';break;
     }
   }
-  if(!outcome&&session.run?.state==='cleared'&&session.run.dungeonId===node.id){returnToTown(data,session);outcome='clear';}
+  if(!outcome&&session.run?.state==='cleared'&&session.run.dungeonId===node.id){returnMeasured(data,session);outcome='clear';}
   return {...meta(snapshot,node,seed,accuracy),mode:'expedition',enemyClass:null,enemyIds:[...enemyIds],classes:[...seen],
     season,siteReached,bossPresent,bossReached,bossWon,midbossPresent,midbossReached,midbossWon,bountyOffers,bountyAttempts,bountyWins,
     traversed:outcome==='clear',wiped:outcome==='wipe',returned:outcome==='return'||outcome==='clear',
