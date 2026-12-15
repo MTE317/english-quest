@@ -6,7 +6,7 @@ import { GameSession } from '../js/save.js';
 import { MemoryStorage } from './helpers.js';
 import { afterBattle, chooseWorldBounty, flushPendingLoot, startNextBattle, startRun, travelWorldExit } from '../js/dungeon.js';
 import { floorRow, makeEncounter, makeWorldBountyOffer } from '../js/encounter.js';
-import { enemyChargeTargetLabel, nextTurn, resolvePending, setPending } from '../js/battle.js';
+import { nextTurn, resolvePending, setPending } from '../js/battle.js';
 import { equipmentPerformance, gearDef, maxHp } from '../js/character.js';
 import { dropRefreshRole } from '../js/drop-refresh.js';
 import { definitionWeight } from '../js/equipment-weight.js';
@@ -166,7 +166,7 @@ test('朽門の騎士は同じ対象へ門砕きを1回。再開後も予告を�
   const beforeMp = enemy.mp;
   assert.deepEqual(enemyTurn(session.game, battle, 2), ['力をためている']);
   assert.deepEqual(enemy.redesignCharge.targets, [target]);
-  assert.equal(enemyChargeTargetLabel(enemy, session.game.party), session.game.party[target].name);
+  assert.ok(battle.log.includes(`${enemy.name}は力をためている`));
   assert.equal(enemy.mp, beforeMp - 4);
   session.save();
   const unguarded = new GameSession({ storage });

@@ -5,7 +5,7 @@ import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle,chooseWorldBounty} from '../js/dungeon.js';
-import {createBattle,makeEnemy,nextTurn,enemyChargeTargetLabel,enemyIntent,setPending,resolvePending} from '../js/battle.js';
+import {createBattle,makeEnemy,nextTurn,enemyIntent,setPending,resolvePending} from '../js/battle.js';
 import {applyEnemyTacticsForRun,currentEnemyTacticsRevision,enemyTacticsSitesV1,enemyTacticsActionsV1} from '../js/enemy-tactics-rollout.js';
 
 const data=await loadLiveData(), well='map1_well', meadow='map1_grassland', gram='map1_well_keeper';
@@ -90,7 +90,7 @@ test('グラムの優先全体予告は2巡・HP70%以下、保存再開し解�
   assert.deepEqual(enemyThenAlly(session.game,b),['魔力を集めている']);
   assert.equal(boss.mp,before-4);
   assert.equal(boss.skillUses[boss.redesignCharge.skill.id],1);
-  assert.equal(enemyChargeTargetLabel(boss,session.game.party),'全体');
+  assert.ok(b.log.includes(`${boss.name}は魔力を集めている`));
   session.save();
   const resumed=new GameSession({storage}), rb=resumed.run.battle, foe=rb.enemies[0];
   assert.deepEqual(foe.redesignCharge,boss.redesignCharge);
@@ -112,7 +112,7 @@ test('グラムの単体予告はHP割合が最低の1人で固定し、同巡�
   const b=createBattle(data,game,{enemies:[boss],seed:75});
   b.round=2;assert.deepEqual(enemyThenAlly(game,b),['力をためている']);
   assert.deepEqual(boss.redesignCharge.targets,[2]);
-  assert.equal(enemyChargeTargetLabel(boss,game.party),game.party[2].name);
+  assert.ok(b.log.includes(`${boss.name}は力をためている`));
   game.party[3].hp=1;
   const before=game.party.map(m=>m.hp);
   setPending(b,{type:'redesignGuard'},{});resolvePending(data,game,b,true);

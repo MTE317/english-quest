@@ -266,8 +266,5 @@ body:has(.victory-screen) { background: #10171e; }
   gap: 0.35rem;
   overflow-wrap: anywhere;
 }
-.expedition-carry p { margin: 0; }
-.expedition-carry details > p:not(:first-child) { margin-block-start: 0.3rem; }
-.expedition-carry summary { cursor: pointer; }
 .carry-return { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; }
 .carry-return button { margin: 0; min-height: 44px; }

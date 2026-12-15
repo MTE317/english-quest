@@ -4,22 +4,17 @@ import { expeditionCarry } from '../js/ui/expedition-carry.js';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 
 const data = await loadLiveData();
-const a = [...data.equipment.values()].find(x => !x.unique && x.slot === 'weapon');
-const named = [...data.equipment.values()].find(x => x.unique);
 const fixture = () => ({
-  game:{items:{return_feather:1},gold:90,storage:{gear:[{id:a.id}],materials:{x:9}}},
-  run:{worldVersion:2,worldLayout:'map1',state:'ready',pendingLoot:[],
-    backpack:{gear:[{id:a.id,uid:'1',rarity:'common'},{id:a.id,uid:'2',rarity:'legendary'},
-      {id:named.id,uid:'3',rarity:'rare'}],materials:{x:3,y:2}},earned:{gold:33}},
+  game: {items:{return_feather:1}},
+  run: {worldVersion:2,worldLayout:'map1',state:'ready',pendingLoot:[]},
 });
 
-test('累積戦利品だけを数え、高レアと固有を別扱いする。セーブには書き込まない',()=>{
+test('使用できる帰還の羽の残数と操作を返し、セーブには書き込まない',()=>{
   const {game,run}=fixture();
   const copy=structuredClone({game,run});
-  const s=expeditionCarry(data,game,run);
-  assert.deepEqual([s.gear.length,s.materials,s.gold,s.feather],[3,5,33,1]);
-  assert.deepEqual(s.highlights.map(r=>[r.rarity,r.unique]),[['legendary',false],['rare',true]]);
-  assert.deepEqual(s.returnIds,['return_feather']);
+  assert.deepEqual(expeditionCarry(data,game,run), {
+    feather:1, returnIds:['return_feather'], featherStatus:'使用できます',
+  });
   assert.deepEqual({game,run},copy);
 });
 

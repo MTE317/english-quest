@@ -262,3 +262,8 @@ test('まとめて分解：★とレアリティのチップで対象を選び�
   assert.equal(game.party[0].equip.weapon, worn);
   assert.equal(game.storage.materials.enhancement_stone_fragment_1, 2);
 });
+
+test('分解報酬では強化石の★と個数を「を」で区切る', () => {
+  assert.equal(bulkDismantleText({ fragments: {}, stones: { enhancement_stone_star_1: 13 } }),
+    '強化石 ★1を13個');
+});
