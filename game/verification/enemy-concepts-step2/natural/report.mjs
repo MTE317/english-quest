@@ -52,7 +52,7 @@ for(const profile of ['beginner','standard','expert']) for(const rate of [.65,.8
   questionDelta:summary(paired.map(([a,p])=>a.run.asked-p.run.asked)),
   wipeDelta:summary(paired.map(([a,p])=>a.run.wipes-p.run.wipes)),
   maxStarDelta:summary(paired.map(([a,p])=>Math.max(...Object.keys(a.obs.arrival).map(Number))-Math.max(...Object.keys(p.obs.arrival).map(Number))))});
- for(const arm of ['current','pre-concepts','hp','mp','mnd','combo']){
+ for(const arm of ['current','pre-concepts','hp','mp','mnd','combo','equipment','enhance','affix','alchemy','gear-drop','materials']){
   const a=sel(r=>r.profile===profile&&r.rate===rate&&r.arm===arm);
   if(!a.length)continue;
   const arenas=a.flatMap(x=>x.obs.arena);
@@ -63,7 +63,9 @@ for(const profile of ['beginner','standard','expert']) for(const rate of [.65,.8
    learned:summary(a.map(x=>sum(x.obs.final.learned)/6)),unlocked:summary(a.map(x=>x.obs.final.unlocked)),
    equipmentUpdates:summary(a.map(x=>x.run.naturalAcceptance.gearUpdates.filter(y=>y.type==='equip').length)),
    gearRaises:summary(a.map(x=>x.run.naturalAcceptance.gearUpdates.filter(y=>y.type==='enhance').length)),
-   affordableAlchemy:summary(a.map(x=>x.run.naturalAcceptance.supplies.filter(y=>y.alchemyIds.length>0).length))});
+   affordableAlchemy:summary(a.map(x=>x.run.naturalAcceptance.supplies.filter(y=>y.alchemyIds.length>0).length)),
+   equippedEnhanced:summary(a.map(x=>x.obs.final.enhancedGear??0)),equippedStatusAffixRows:summary(a.map(x=>x.obs.final.statusAffixRows??0)),
+   equippedStatusAffixRaw:summary(a.map(x=>x.obs.final.statusAffixRaw??0))});
   for(const tier of [1,2,3,4,5]){
    const rr=arenas.filter(r=>r.tier===tier);const won=rr.filter(r=>r.outcome==='win');
    arenaRows.push({profile,rate,arm,tier,attempts:rr.length,wins:won.length,newJobs:sum(won.map(r=>r.newJobs)),outcomes:count(rr,r=>r.outcome),
@@ -104,7 +106,7 @@ for(const profile of ['beginner','standard','expert']) for(const rate of [.65,.8
       endedDown:summary(ff.map(x=>x.after.filter(y=>y[0]<=0).length))});
    }
   }
-  if(['hp','mp','mnd','combo'].includes(arm)){
+  if(['hp','mp','mnd','combo','equipment','enhance','affix','alchemy','gear-drop','materials'].includes(arm)){
    const p=getPair(a,baseline);
    candidate.push({profile,rate,arm,pairs:p.length,baseWins:p.filter(([,b])=>isFinal(b)).length,trialWins:p.filter(([r])=>isFinal(r)).length,
      negative:p.filter(([r,b])=>!isFinal(r)&&isFinal(b)).length,positive:p.filter(([r,b])=>isFinal(r)&&!isFinal(b)).length,
