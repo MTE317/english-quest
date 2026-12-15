@@ -1,3 +1,4 @@
+import {applyEnemyConcepts} from './enemy-concepts.js';
 import { enemyTacticsSitesV7, enemyTacticsActionsV7 } from './enemy-tactics-map5.js?v=1';
 import { enemyTacticsSitesV6, enemyTacticsActionsV6 } from './enemy-tactics-map4.js?v=1';
 import { enemyTacticsSitesV5, enemyTacticsActionsV5 } from './enemy-tactics-map3.js?v=1';
@@ -108,4 +109,5 @@ export function applyEnemyTacticsForRun(run, enemies) {
     const phases=skills.find(s=>s.basic)?.phaseThresholds;
     enemy.skillProfile={...enemy.skillProfile,skills,...(phases ? {redesignPhaseThresholds:phases} : {})};
   }
+  applyEnemyConcepts(run,enemies);
 }

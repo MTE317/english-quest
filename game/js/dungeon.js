@@ -1,3 +1,4 @@
+import {activeEnemyConceptRevision} from './enemy-concepts.js';
 import { pinEnemyActionCounts } from './enemy-action-order.js';
 import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun } from './alchemy-v2.js';
 import { starStoneId } from './workshop-materials.js?v=difficulty-equipment-1';
@@ -30,7 +31,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=enemy-multi-action-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=status-after-mnd-1';
-import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=7';
+import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=concept-1';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=enemy-multi-action-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=status-after-mnd-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=job-change-auto-equipment-2';
@@ -249,6 +250,7 @@ function snapshotLateBossBasicScopes(data) {
 export function activeWorldEnemyCombatRules(data) {
   return {
     ...(['world-enemy-v2', STAR1_ENCOUNTER_REVISION].includes(data.worldRoutes.encounterRevision) ? {enemyTacticsRevision:currentEnemyTacticsRevision} : {}),
+    enemyConceptRevision: activeEnemyConceptRevision(data),
     ...snapshotForestGateApproach(data), ...snapshotThundercrestBasicScope(data),
     ...snapshotOrionBasicScope(data), ...snapshotLateBossBasicScopes(data),
   };

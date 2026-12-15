@@ -5,7 +5,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { loadGameData } from '../gamedata.js?v=enemy-multi-action-1';
 import { GameSession } from '../save.js?v=job-arena-1';
 import { normalizeSessionGame } from '../game-state.js?v=job-arena-1';
-import { seededRng } from '../dungeon.js?v=enemy-multi-action-1';
+import { seededRng } from '../dungeon.js?v=enemy-concept-1';
 import {
   calendarOf,
 } from '../town.js?v=late-boss-scope-1';
@@ -15,7 +15,7 @@ import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facilit
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=enemy-multi-action-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=enemy-concept-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=status-after-mnd-1';
 import { guildHabitatView } from '../ui/guild-habitat-view.js?v=enemy-multi-action-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';

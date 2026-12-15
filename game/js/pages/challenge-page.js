@@ -1,3 +1,5 @@
+import {activeEnemyConceptRevision,applyEnemyConcepts} from '../enemy-concepts.js';
+import {pinEnemyActionCounts,enemyActionDataForRun} from '../enemy-action-order.js';
 import {horizonAllowance} from '../horizon-skill-refresh.js';
 import {assertExpeditionWeight} from '../equipment-weight.js';
 import {activeOnHitStacking} from '../on-hit-status.js?v=status-after-mnd-1';
@@ -42,13 +44,17 @@ function start(tier){
   const horizonMpBudget=horizonAllowance(data,session.game);
   session.enterDungeon({challenge:'arena',jobArenaVersion:JOB_ARENA_VERSION,jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,arenaTier:tier.id,label:tier.name,
     questionPool:shuffle(pool),stoneId:lex.wordsById.get(pool[0]).stoneId,
-    onHitStackingGeneration:activeOnHitStacking(data),...(horizonMpBudget&&{horizonMpBudget})});
+    onHitStackingGeneration:activeOnHitStacking(data),...(horizonMpBudget&&{horizonMpBudget})}, run=>{
+    pinEnemyActionCounts(data,run);
+    run.enemyConceptRevision=activeEnemyConceptRevision(data);
+  });
   startBattle();
 }
 function startBattle(){
   const run=session.run,tier=arenaTier(run.arenaTier);
   if(!tier||run.jobArenaBossVersion!==JOB_ARENA_BOSS_VERSION||run.battlesDone!==0||run.battle)throw Error('挑戦データを確認してください。');
-  const enemies=[makeEnemy(data,tier.enemyId,{lv:tier.recommendedLevel,boss:true})];
+  const enemies=[makeEnemy(enemyActionDataForRun(data,run),tier.enemyId,{lv:tier.recommendedLevel,boss:true})];
+  applyEnemyConcepts(run,enemies);
   session.setBattle(createBattle(data,session.game,{enemies,canFlee:false,
     healingRulesGeneration:run.healingRulesGeneration??0,onHitStackingGeneration:run.onHitStackingGeneration??0,
     horizonMpBudget:run.horizonMpBudget??null}));
