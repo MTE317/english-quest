@@ -609,3 +609,31 @@
 .ability-effect-group ul { margin: 0; padding-left: 1.1em; font-size: .85rem; }
 .ability-effect-group li { margin: 2px 0; overflow-wrap: anywhere; }
 @media (min-width: 640px) { .ability-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* おまかせ装備：確認と実際の結果を同じダイアログ内で表示する。 */
+.recommendation-dialog { width: min(560px, calc(100vw - 20px)); }
+.recommendation-body h3 { margin: 16px 0 8px; }
+.recommendation-member { display: flex; gap: 10px; align-items: baseline; margin: 0 0 10px; font-weight: 700; color: #ffe2a0; overflow-wrap: anywhere; }
+.recommendation-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: .82rem; }
+.recommendation-overview > span { padding: 8px 3px; border: 1px solid #41516a; border-radius: 4px; background: #1a2c45; }
+.recommendation-overview strong { display: block; margin-top: 3px; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.recommendation-stats { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.quest-ui .recommendation-stats th, .quest-ui .recommendation-stats td { padding: 8px 5px; border-bottom: 1px solid #41516a; white-space: normal; overflow-wrap: anywhere; text-align: right; }
+.recommendation-stats thead { background: #24344d; }
+.quest-ui .recommendation-stats th:first-child { width: 36%; text-align: left; }
+.recommendation-stats tbody th { font-weight: 500; }
+.recommendation-stats tbody td:nth-child(2) { color: #a6b7cd; }
+.recommendation-stats tbody td:last-child { font-weight: 700; }
+.recommendation-weight { margin: 12px 0 0; padding: 9px 8px; background: #1a2c45; font-size: .84rem; }
+.recommendation-gear-list { list-style: none; margin: 0; padding: 0; font-size: .84rem; }
+.recommendation-gear-list li { padding: 8px 0; border-bottom: 1px solid #41516a; }
+.recommendation-gear-list li > strong { display: block; margin-bottom: 4px; color: #ffe2a0; }
+.recommendation-gear-list li > div { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: center; overflow-wrap: anywhere; }
+.recommendation-arrow { color: #a6b7cd; }
+.recommendation-dialog .equipment-warning { margin-top: 12px; }
+.recommendation-dialog .equipment-warning ul { margin: 5px 0 0; padding-left: 1.1em; }
+@media (max-width: 480px) {
+  .recommendation-stats { font-size: .78rem; }
+  .quest-ui .recommendation-stats th, .quest-ui .recommendation-stats td { padding: 7px 3px; }
+  .recommendation-gear-list { font-size: .8rem; }
+}

@@ -82,25 +82,32 @@ export function equipmentMetadata(data, member, gear) {
     def.slot === 'weapon' ? (weaponHands(data,def,member.equipmentRulesGeneration)===2?'両手':'片手') : '', grade?`適性 ${grade}`:usesEquipmentWeight(member)?`重量 ${definitionWeight(data,def)}`:''].filter(Boolean).join(' ／ ');
 }
 const attackRows = [['normal','攻撃力'],['subNormal','サブ攻撃力'],['weaponBase','武技力'],['spell','魔力'],['heal','回復力']];
-export function equipmentProjection(data, member, slot, gear) {
-  // プレビューは所持品も仲間も複製し、セーブや装備中の個体を変更しない。
-  const beforeMember = structuredClone(member), afterMember = structuredClone(member);
-  equipFromStorage(data,{storage:{gear:[structuredClone(gear)]}},afterMember,slot,gear.uid);
+// 一枠の装備比較と、おまかせ装備の全枠比較で同じ能力計算を使う。
+export function equipmentStatChanges(data, beforeMember, afterMember, { roundAttack = false } = {}) {
+  // 呼び出し元は、能力計算時のセット技能正規化が実データに及ばないよう複製を渡す。
   const before = computeStats(data,beforeMember), after = computeStats(data,afterMember);
-  const modern = memberCombatGeneration(data,member) === DEX_COMBAT;
+  const modern = memberCombatGeneration(data,beforeMember) === DEX_COMBAT;
   if (modern) {
     Object.assign(before,equipmentAttackPreview(data,beforeMember,before));
     Object.assign(after,equipmentAttackPreview(data,afterMember,after));
   }
   const keys = [...(modern?attackRows:[['attack','攻撃力'],['offhandAttack','サブ攻撃力']]),
-    ...playerStatKeys(memberCombatGeneration(data,member), Boolean(activeHealingGeneration(data)))
+    ...playerStatKeys(memberCombatGeneration(data,beforeMember), Boolean(activeHealingGeneration(data)))
       .map(key=>[key,key==='hp'?'最大HP':key==='mp'?'最大MP':STAT_LABEL[key]]),
     ['crit','会心率'],['evasion','回避率'],['statusResist','状態異常耐性']];
-  const rows = keys.map(([id,label])=>{
+  return keys.map(([id,label])=>{
     const percent = ['crit','evasion','statusResist'].includes(id);
-    const display = value => percent ? equipmentPercentDisplay(value * 100) : round(value);
+    const display = value => percent ? equipmentPercentDisplay(value * 100)
+      : roundAttack && modern && attackRows.some(([key]) => key === id) ? Math.round(value) : round(value);
     return {id,label,from:display(before[id]),to:display(after[id]),unit:percent?'%':''};
   }).filter(row=>row.from!==row.to);
+}
+
+export function equipmentProjection(data, member, slot, gear) {
+  // プレビューは所持品も仲間も複製し、セーブや装備中の個体を変更しない。
+  const beforeMember = structuredClone(member), afterMember = structuredClone(member);
+  equipFromStorage(data,{storage:{gear:[structuredClone(gear)]}},afterMember,slot,gear.uid);
+  const rows = equipmentStatChanges(data, beforeMember, afterMember);
   const beforeShield = equippedShieldType(data, beforeMember);
   const afterShield = equippedShieldType(data, afterMember);
   const skills = [...new Set([...(member.loadout?.actions??[]),...(member.loadout?.passives??[]),member.loadout?.ultimate].filter(Boolean))]
