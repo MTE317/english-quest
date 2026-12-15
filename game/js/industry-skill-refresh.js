@@ -120,5 +120,5 @@ export function industryAffinity(enemy,element,raw){
  return raw>0?Math.min(2,raw+max):0;
 }
 export function finishIndustryEnemy(enemy){
- for(const [k,r] of Object.entries(enemy.industryResists??{}))if(--r.remaining<=0)delete enemy.industryResists[k];
+ for(const [k,r] of Object.entries(enemy.industryResists??{}))if(!Number.isInteger(r.roundThrough)&&--r.remaining<=0)delete enemy.industryResists[k];
 }

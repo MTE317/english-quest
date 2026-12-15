@@ -1,3 +1,4 @@
+import { putMasterDebuff } from './player-support-rules.js?v=player-support-1';
 // Plain serializable fields integrate with the shared action/round clocks.
 export const gardenRule=skill=>skill?.effect?.rules?.garden;
 export const gardenValue=(passives,key)=>passives.reduce((sum,p)=>sum+(p.garden_passive?.[key]??0),0);
@@ -62,10 +63,9 @@ export function applyGardenSkill(game,b,actor,skill,target,action,cm,ctx){
     if(r.debuff&&ctx.roll(t,r.debuff.rate)){
       const enemy=b.enemies[t];enemy.masterDebuffs??={};
       for(const [stat,rate] of Object.entries(r.debuff.values)){
-        const key=skill.id+':'+stat,old=enemy.masterDebuffs[key];
+        const key=skill.id+':'+stat;
         const amount=rate*cm*(1+value('debuffPower')),turns=r.debuff.turns+value('debuffTurns');
-        if(!old||old.value<amount)enemy.masterDebuffs[key]={stat,value:amount,turns};
-        else if(old.value===amount)old.turns=Math.max(old.turns,turns);
+        putMasterDebuff(b,enemy,skill.id,key,stat,amount,turns);
       }
     }
     if(r.mark){

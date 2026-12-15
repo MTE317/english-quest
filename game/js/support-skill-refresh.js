@@ -1,6 +1,7 @@
+import { playerSupport } from './player-support-rules.js?v=player-support-1';
 import { playerReactions } from './player-reaction-rules.js';
 import { supportCureIds } from './skill-cure-targets.js';
-import { activeField, grantMasterEffect, passiveRules } from './job-combat.js?v=player-reactions-1';
+import { activeField, grantMasterEffect, passiveRules } from './job-combat.js?v=player-support-1';
 
 export const supportRule=skill=>skill?.effect?.rules?.support_refresh;
 const passives=(data,m)=>m.skillRefreshVersion>=4?passiveRules(data,m).filter(p=>p.support_refresh):[];
@@ -140,6 +141,11 @@ export function applySupportSkill(data,game,b,i,skill,target,cm,action,ctx){
     if(r.barrier){effect.shield=ctx.shield(t,r.barrier.m*cm);effect.shieldScope={scope:r.barrier.scope,element};effect.remaining=r.barrier.turns;}
     if(effect.values||effect.statusResist||effect.regen||effect.nextDamage||effect.supportPrevention||effect.shield>0){
       if(r.kagura)for(const [key,e] of Object.entries(b.allies[t].masterEffects))if(e.supportKagura)delete b.allies[t].masterEffects[key];
+      // The ultimate's resistance lasts longer; its heals keep their original count.
+      if(playerSupport(b)&&skill.id==='V2-shrine_maiden-U01'&&effect.statusResist&&effect.regen){
+        grantMasterEffect(b,t,skill.id+':resist',{source:i,skillId:skill.id,remaining:effect.remaining,statusResist:effect.statusResist});
+        delete effect.statusResist;
+      }
       grantMasterEffect(b,t,skill.id,{...effect,...(r.kagura?{supportKagura:true}:{})});
     }
   }

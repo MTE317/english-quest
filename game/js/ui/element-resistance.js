@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { allyElementResistances, ELEMENT_RESISTANCE } from '../element-resistance.js?v=enemy-multi-action-1';
+import { allyElementResistances, ELEMENT_RESISTANCE } from '../element-resistance.js?v=player-support-1';
 
 export function elementResistancePanel(data, game, index) {
   const rows = allyElementResistances(data, game, index);

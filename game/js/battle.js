@@ -1,22 +1,23 @@
+import { playerSupportSnapshot, playerSupport, guardForAnswer, activeCommandGuard, skillRoundThrough, roundState, putMasterDebuff, putRoundArray, expireRoundEntries, expireRoundArrays } from './player-support-rules.js?v=player-support-1';
 import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPlayerCover, recordPlayerCover, canPlayerCounter, recordPlayerCounter, prepareReactionRound } from './player-reaction-rules.js';
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
-import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js';
+import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js?v=player-support-1';
 import {
   arcanaCureStatus, curedBy, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
 } from './skill-cure-targets.js';
 import {legendFirst,legendValue,legendTarget,legendTargetBlock,legendBlock,firstLegendMpSave,firstLegendMpCost,
-  legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js';
-import {industryRule,industryMachine,repairable,industryGuardActive,industryTargetBlock,transformIndustry,industryDamage,industryPart,industryPartyDamage,industryPartyAccuracy,resolveIndustrySupport,industryAffinity,finishIndustryEnemy} from './industry-skill-refresh.js?v=player-reactions-1';
+  legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js?v=player-support-1';
+import {industryRule,industryMachine,repairable,industryGuardActive,industryTargetBlock,transformIndustry,industryDamage,industryPart,industryPartyDamage,industryPartyAccuracy,resolveIndustrySupport,industryAffinity,finishIndustryEnemy} from './industry-skill-refresh.js?v=player-support-1';
 import {soulCondition,soulSkillMultiplier,soulOutgoingBonus,beginSoulAction,finishSoulEnemy,grantSoul,canGhostStrike} from './soul-skill-refresh.js';
 import {horizonRule,horizonChoices,horizonTarget,horizonBlock,horizonTargetBlock,horizonAtRound,horizonAtAlly,
-  horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js';
+  horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js?v=player-support-1';
 import {tacticsOffense,tacticsCut,tacticsEvasion,tacticsEvadeCounter,consumeTacticsGuard,tacticsAttackSpent,consumeTacticsHeal,finishTacticsEnemy} from './tactics-skill-refresh.js';
 import { applySupportSkill, supportElementAffinity, supportElementPart, supportEntry, supportFieldResist,
   supportMpRate, supportPrevented, supportRule, supportSkillBlock, supportSkillPower, supportStatusRate,
-  supportTargetBlock } from './support-skill-refresh.js?v=player-reactions-1';
+  supportTargetBlock } from './support-skill-refresh.js?v=player-support-1';
 import { battleMpBudgetActive, deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
-import { applyGardenSkill, gardenBeast, gardenBlock, gardenMaxHp, gardenRule, gardenTargetKind, gardenValue, usefulGardenTarget } from './garden-skill-refresh.js';
+import { applyGardenSkill, gardenBeast, gardenBlock, gardenMaxHp, gardenRule, gardenTargetKind, gardenValue, usefulGardenTarget } from './garden-skill-refresh.js?v=player-support-1';
 import { applySovereignSupport, sovereignRule, sovereignTarget, sovereignValue, sovereignMax, sovereignEffects, sovereignSupportBlock, sovereignMagicAction, sovereignMagic, sovereignWeapon } from './sovereign-skill-refresh.js';
 import { activeDevice, applyStagecraft, directStagecraftAttack, stagecraftBlock, stagecraftRoll, stagecraftRule, stagecraftTarget, stagecraftTargetBlock, stagecraftValue } from './stagecraft-skill-refresh.js?v=player-reactions-1';
 import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
@@ -40,16 +41,16 @@ import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill,
 //
 // 式・効果の上限は data/balance.json から読む。BATTLE_FORMULAS は旧データ向けの既定値。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=status-after-mnd-1';
+import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=player-support-1';
 import { natureResources, natureBlock, natureTargetBlock, natureMpSave, natureEvasion, natureIncomingCut,
-  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=status-after-mnd-1';
+  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=player-support-1';
 import { legendaryTarget, legendaryBlock, legendaryTargetBlock, legendaryMpSave, legendaryAttackBonus, legendaryAccuracy,
  legendaryAttackUsed, legendaryIncomingCut, legendaryElementCut, legendaryAfterDamage, legendaryOnCover, legendaryOnHit,
- clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=status-after-mnd-1';
+ clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=player-support-1';
 import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplier,finalIncomingCut,finalBeforeFatal,
- finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=status-after-mnd-1';
+ finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=player-support-1';
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
-  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=status-after-mnd-1';
+  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=player-support-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=job-change-auto-equipment-2';
 import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=job-arena-1';
@@ -57,7 +58,7 @@ import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
   applySongFinale, scopeMatches, masterCondition, grantProtection, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
-  masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity,
+  masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity, finishMasterRoundEffects,
   masterCoverTarget, onMasterCover, hpPayment, spendHpPayment, ownedBlessing, advancedSkillBlock, advancedTargetBlock, payAdvancedCosts,
   masterShieldRoom, grantBlessing, absorbMasterShields, resolveBrokenBlessings,
   activeDuel, tacticalDefIgnore, prepareDuelAttack, targetedEvasion, readGuardCut, finishReadGuards,
@@ -66,7 +67,7 @@ import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiv
   notePrimaryKill, recordSelfSupport, applySpecialistRules,
   activeMark, preparePursuitAttack, pursuitAccuracy, conditionalTargetCrit, pursuitDefIgnore, pursuitStatusBonus,
   recordPrimaryHits, preparationSnapshot, recordPreparation, applyPursuitJumpRules, isAirborne, landingAction,
-  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=player-reactions-1';
+  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=player-support-1';
 
 /** balance.json にまだ式がないもの（sim と同じ） */
 export const BATTLE_FORMULAS = Object.freeze({
@@ -173,7 +174,8 @@ export function allyStatusChance(data, game, b, i, id, rate, stats = battleStats
   const shrine = mysticPassive(data, game.party[i], 'shrine_maiden_P04');
   const extra = shrine && b.allies[i].masterEffects?.kagura ? 1 - shrine.rate : 1;
   return clamp(rate * (1 - resist) * masterStatusMultiplier(data, game, b, i, id) * extra
-    * (1 - clamp(bval(b.partyBuffs, 'immune'), 0, 1)), 0, 1);
+    * (1 - clamp(bval(b.partyBuffs, 'immune'), 0, 1)), 0, 1)
+    * (1 - (activeCommandGuard(b,i)?.statusCut??0));
 }
 
 /** 敵側の状態異常・能力弱体の共通付与率。 */
@@ -289,6 +291,7 @@ export function createBattle(data, game, { enemies, seed = Date.now(), canFlee =
   encounterMonsters(game, enemies);
   const b = {
     ...playerReactionSnapshot(data,game),
+    ...playerSupportSnapshot(data,game),
     ...(usesSkillRefresh(data,game)&&game.skillRefreshVersion>=11&&horizonMpBudget?{horizonMpBudget:structuredClone(horizonMpBudget)}:{}),
     ...(usesSkillRefresh(data, game)
       ? { combatFormula: { mode: 'split', equipmentElements: 'C50' } } : {}),
@@ -483,6 +486,18 @@ function endRound(data, game, b, onEnemyAction) {
   }
   tick(b.partyBuffs);
   for (const a of b.allies) tick(a.buffs);
+  // Only the round-based effects owned by the player use the new clock.
+  if(playerSupport(b)) {
+    finishMasterRoundEffects(data,game,b,masterContext(data,game,b));
+    for (const a of b.allies) expireRoundEntries(b,a.alchemyEffects,'turns');
+    for (const e of b.enemies) {
+      expireRoundEntries(b,e.masterDebuffs,'turns');
+      expireRoundArrays(b,e.debuffs);
+      expireRoundEntries(b,e.alchemyEffects,'turns');
+      expireRoundEntries(b,e.industryResists);
+    }
+    for(const a of b.allies)if(a.redesignGuard?.through<=b.round)delete a.redesignGuard;
+  }
 }
 
 function expireDoom(data, b, unit, name) {
@@ -495,6 +510,7 @@ function expireDoom(data, b, unit, name) {
 
 function tick(buffs) {
   for (const k of Object.keys(buffs)) {
+    if(Number.isInteger(buffs[k][2])) continue;
     buffs[k][1] -= 1;
     if (buffs[k][1] <= 0) delete buffs[k];
   }
@@ -738,6 +754,7 @@ function koAlly(game, b, i) {
   m.persist = [];
   delete m.persistState;
   b.allies[i].buffs = {};
+  if (playerSupport(b)) delete b.allies[i].redesignGuard;
   b.allies[i].masterEffects = {};
   delete b.allies[i].familiar;
   delete b.allies[i].companion;
@@ -1527,7 +1544,7 @@ export function resolvePending(data, game, b, correct) {
   b.voluntaryActor=i;
   if(horizonActor)b.horizonActionActor=i;
   if (act.type === 'redesignGuard') {
-    a.redesignGuard={through:b.round+1,cut:.4*cm};a.advancedAction.executed=true;log(b,m.name+'は防御した');
+    a.redesignGuard=guardForAnswer(b,correct,cm);a.advancedAction.executed=true;log(b,m.name+'は防御した');
   } else if (act.type === 'attack') {
     a.advancedAction.selectedNormal=true;
     const beast=a.beast?{id:'druid_beast_attack',kind:'attack',elements:['blunt'],effect:{master:true,base:'phys',element:'blunt',m:.75,rules:{nature_beast:true,nature_normal_attack:true}}}:null;
@@ -1574,8 +1591,13 @@ export function resolvePending(data, game, b, correct) {
     if(rally||r?.ultimateRally)for(let j=0;j<game.party.length;j++){
       if(!canAct(game,b,j))continue;
       if(rally)grantMasterEffect(b,j,'V2-overlord-P04',{sovereignWeaponDamage:rally,remaining:1,source:i,grantedClock:b.actionClock});
-      if(r?.ultimateRally)grantMasterEffect(b,j,chosenSkill.id,{sovereignWeaponDamage:r.ultimateRally*cm,
-        sovereignNextPen:r.ultimatePen*cm,remaining:3,source:i,grantedClock:b.actionClock});
+      if(r?.ultimateRally) {
+        if(playerSupport(b)){
+          grantMasterEffect(b,j,chosenSkill.id,{sovereignWeaponDamage:r.ultimateRally*cm,remaining:3,source:i,skillId:chosenSkill.id});
+          grantMasterEffect(b,j,chosenSkill.id+':pen',{sovereignNextPen:r.ultimatePen*cm,remaining:3,source:i,skillId:chosenSkill.id});
+        } else grantMasterEffect(b,j,chosenSkill.id,{sovereignWeaponDamage:r.ultimateRally*cm,
+          sovereignNextPen:r.ultimatePen*cm,remaining:3,source:i,grantedClock:b.actionClock});
+      }
     }
   }
   const soCast=a.advancedAction?.sovereignCast;
@@ -3269,7 +3291,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   if (supportRule(s)) applySupportSkill(data,game,b,i,s,target,cm,action,{
     maxHp:t=>maxHp(data,game.party[t]), chance:rate=>chance(b,rate),
     roll:(t,id,rate)=>chance(b,enemyStatusChance(data,b.enemies[t],b.round,id,rate)),
-    log:message=>log(b,message),buff:putBuff,
+    log:message=>log(b,message),buff:(buffs,key,value,turns)=>putRoundArray(b,buffs,key,value,turns,skillRoundThrough(b,s.id,'debuff',turns)),
     cure:(t,ids,limit,rate)=>cureAlly(data,game,b,t,st=>ids.includes(st.id)&&chance(b,rate),limit),
     rawHeal:(t,amount)=>healAlly(data,game,b,t,amount),
     healing:power=>modernHealingStrength(data,game,b,i,s)*power,
@@ -3498,9 +3520,7 @@ function applyMasterAttackAfter(data, game, b, actor, target, skill, cm, result)
     for (const [key, value] of Object.entries(after.debuff ?? {})) {
       // 技能ごとに保持して異なる防御崩しは共通上限内で合算する。
       enemy.masterDebuffs ??= {};
-      const old = enemy.masterDebuffs[`${skill.id}:${key}`];
-      if (!old || value > old.value) enemy.masterDebuffs[`${skill.id}:${key}`] = { stat: key, value, turns: after.turns };
-      else if (value === old.value) old.turns = Math.max(old.turns, after.turns);
+      putMasterDebuff(b,enemy,skill.id,`${skill.id}:${key}`,key,value,after.turns);
     }
     log(b, `${enemy.name}の能力を崩した`);
   }
@@ -3596,7 +3616,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
   const attackSelf = rules.attack_self_buff;
   if (attackSelf && skill.kind === 'attack' && member.hp > 0 && !isPetrified(b, actor)) {
     const entries = Object.entries(attackSelf.values ?? {});
-    const supported = playerAbilityKeys(data, b);
+    const supported = [...playerAbilityKeys(data, b), ...(playerSupport(b)?['eva','crt','hit']:[])];
     if (entries.length && entries.every(([key, value]) => supported.includes(key)
         && Number.isFinite(value) && value > 0)
         && Number.isSafeInteger(attackSelf.turns) && attackSelf.turns > 0) {
@@ -4191,13 +4211,13 @@ function doItem(data, game, b, i, it, target, cm) {
   const turns = (it.turns ?? 1) + 1;
   switch (it.effect) {
     case 'alchemy_buff': {
-      for (const j of alive) putAlchemyEffect(b.allies[j],it.alchemyV2.key,it.value/100*cm,4,j===i);
+      for (const j of alive) putAlchemyEffect(b.allies[j],it.alchemyV2.key,it.value/100*cm,4,j===i,b);
       log(b,it.name+'の強化効果');break;
     }
     case 'alchemy_debuff': {
       const enemy=b.enemies[target];
       if(chance(b,enemyStatusChance(data,enemy,b.round,'statdown',1))) {
-        putAlchemyEffect(enemy,it.alchemyV2.key,it.value/100*cm,4);
+        putAlchemyEffect(enemy,it.alchemyV2.key,it.value/100*cm,4,false,b);
         log(b,enemy.name+'の'+it.alchemyV2.key.toUpperCase()+'が低下した');
       } else log(b,'しかし効果がなかった');
       break;
@@ -4333,7 +4353,7 @@ function finishEnemyTurn(enemy, data, b) {
   tick(enemy.debuffs);
   if (enemy.buffs) tick(enemy.buffs);
   for (const collection of ['masterDebuffs', 'masterMarks']) for (const [key, state] of Object.entries(enemy[collection] ?? {})) {
-    if (--state.turns <= 0) delete enemy[collection][key];
+    if (!Number.isInteger(state.roundThrough) && --state.turns <= 0) delete enemy[collection][key];
   }
   if (enemy.baseMaxHp && !Object.keys(enemy.statuses).some((id) => data.statusEffects.get(id)?.kind === 'maxhp_down')) {
     enemy.maxHp = enemy.baseMaxHp;
@@ -4410,11 +4430,21 @@ function industryScan(data,game,b,index,mode) {
     log(b,`${enemy.name}の異常耐性：${labels}`);
   }
 }
-function erodeIndustry(data,b,index,element,rate,base,turns,source) {
+function erodeIndustry(data,b,index,element,rate,base,turns,source,skillId) {
   const enemy=b.enemies[index];
   if(!(enemy?.hp>0)||enemy.immune?.includes(element)
     ||!chance(b,enemyStatusChance(data,enemy,b.round,'statdown',base)))return false;
-  (enemy.industryResists??={})[element+':'+source]={element,rate,remaining:turns};
+  const states=enemy.industryResists??={},key=element+':'+source;
+  const through=skillRoundThrough(b,skillId,'debuff',turns);
+  if(through===null)states[key]={element,rate,remaining:turns};
+  else {
+    const old=states[key];
+    if(!old||rate>old.rate)states[key]={element,rate,...roundState(b,through)};
+    else if(rate===old.rate){
+      old.roundThrough=Math.max(old.roundThrough??-1,through);
+      old.remaining=Math.max(old.remaining,through-b.round+1);
+    }
+  }
   return true;
 }
 function runIndustry(data,game,b,i,s,target,cm,action,allies,spentMp,afterPaidMp) {
@@ -4426,7 +4456,7 @@ function runIndustry(data,game,b,i,s,target,cm,action,allies,spentMp,afterPaidMp
     enemies:()=>livingEnemies(b),analyzed:t=>industryAnalyzed(data,game,b.enemies[t]),
     scan:(t,mode)=>industryScan(data,game,b,t,mode),maxHp:()=>maxHp(data,m),
     erode:(t,el,rate,base,turns)=>{
-      const applied=erodeIndustry(data,b,t,el,rate,base,turns,i);
+      const applied=erodeIndustry(data,b,t,el,rate,base,turns,i,s.id);
       const label=data.elements.get(el)?.name ?? el;
       if(b.enemies[t])log(b,`${b.enemies[t].name}の${label}耐性が${applied?'下がった':'下がらなかった'}`);
     },
@@ -4443,7 +4473,7 @@ function runIndustry(data,game,b,i,s,target,cm,action,allies,spentMp,afterPaidMp
     if(machine)machine.hp=Math.min(machine.maxHp,machine.hp+Math.floor(machine.maxHp*r.repairHit*cm*(1+read('industry_repair_bonus'))));
   }
   if(r.erosion&&s.kind==='attack')for(const t of a.advancedAction?.primaryHitTargets??[])
-    for(const el of r.elements)erodeIndustry(data,b,t,el,r.erosion*cm,r.rate*cm,r.turns,i);
+    for(const el of r.elements)erodeIndustry(data,b,t,el,r.erosion*cm,r.rate*cm,r.turns,i,s.id);
   if (a.advancedAction?.actualDamage>0&&s.effect.base==='mag'&&r.elements?.length>1&&spentMp>0) {
     const maximum=maxMp(data,m), limit=Math.ceil(maximum*read('industry_refund'));
     const gained=Math.min(maximum-m.mp, limit, Math.max(0,spentMp-Math.max(0,m.mp-afterPaidMp)));
@@ -4924,7 +4954,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         + (masterCover && t !== original ? (masterCover.cover.cut ?? 0) + ruleNumber(data, game.party[t], 'cover_damage_cut') : 0)+orderCut+civicIncomingCut(data,game,b,t,e)+natureIncomingCut(data,game,b,t)
         +(splitIncoming ? legendCut+legendaryElementCut(data,target,elements[0]) : legendaryIncomingCut(data,game,b,t,elements[0]))+finalIncomingCut(data,game,b,t,elements);
     };
-    const guardCut = ta.redesignGuard?.through >= b.round ? ta.redesignGuard.cut : 0;
+    const guardCut = activeCommandGuard(b,t)?.cut ?? 0;
     const ratio = (cut, resist) => Math.max(f(data,'minimum_damage_share'),
       cover * (1 - Math.min(f(data,'damage_cut_cap'), cut)) * resist);
     const fieldFactor = elements => activeField(game,b) && elements.includes(b.field.element) ? 1+b.field.rate : 1;

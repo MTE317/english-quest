@@ -1,5 +1,5 @@
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
-import { passiveRules } from './job-combat.js?v=player-reactions-1';
+import { passiveRules } from './job-combat.js?v=player-support-1';
 import { maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
 
 const passive=(data,m,id)=>passiveRules(data,m).find(x=>x.skill.id===id)?.nature??null;

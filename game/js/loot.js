@@ -1,4 +1,4 @@
-import { rewardForAlchemyRun, stochasticExtra } from './alchemy-v2.js';
+import { rewardForAlchemyRun, stochasticExtra } from './alchemy-v2.js?v=player-support-1';
 import {introTrialRoute} from './intro-equipment-trial.js';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=status-after-mnd-1';
 import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=status-after-mnd-1';

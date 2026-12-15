@@ -1,4 +1,5 @@
-import { battleItemCategory } from '../alchemy-v2.js';
+import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
+import { battleItemCategory } from '../alchemy-v2.js?v=player-support-1';
 import { readCombatFormula } from '../combat-formula.js';
 import { dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
 import { usesMap1Loot } from '../map1-crafting.js?v=status-after-mnd-1';
@@ -11,7 +12,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=player-reactions-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=player-support-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=job-arena-1';
 import { maxHp, maxMp } from '../character.js?v=job-change-auto-equipment-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -24,8 +25,8 @@ import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { ultimateGauge } from './skill-presentation.js?v=skill-growth-2';
 import { skillIcon } from './skill-icons.js?v=status-after-mnd-1';
-import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=ordinary-rarity-ap-1';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=player-reactions-1';
+import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=player-support-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=player-support-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-tactics-map5-1';
 
@@ -42,12 +43,19 @@ function affinityLabelFor(battle, tag) {
 }
 
 /** 状態異常に加え、残っている障壁と次の行動に有効な準備を表示する。 */
-export function battleConditionLabels(data, unit) {
+export function battleConditionLabels(data, unit, battle = null) {
   const names = Object.keys(unit.statuses ?? {}).map((id) => data.statusEffects.get(id)?.name ?? id);
   for(const mark of Object.values(unit.curseMarks??{}))if(mark.remaining>0&&mark.uses>0)
     names.push(`${data.skills.get(mark.skillId)?.name??'呪印'} ${mark.uses}回・残り${mark.remaining}行動`);
   if (unit.hp != null && unit.hp <= 0) return names;
-  if(unit.hp!=null)for(const [key,e] of Object.entries(unit.alchemyEffects??{}))names.push(buffText(data,'down:'+key,e.value)+'（残り'+e.turns+'行動）');
+  if(battle && unit.redesignGuard?.through>=battle.round)names.push('防御中');
+  if(battle)for(const e of Object.values(unit.masterDebuffs??{}))if(Number.isInteger(e.roundThrough))
+    names.push(buffText(data,'down:'+e.stat,e.value)+'（'+roundDurationLabel(e.roundThrough,battle.round)+'）');
+  if(battle)for(const [key,state] of Object.entries(unit.debuffs??{}))if(Number.isInteger(state[2])&&key.startsWith('support:eres:'))
+    names.push(buffText(data,'down:'+key.slice('support:'.length),state[0])+'（'+roundDurationLabel(state[2],battle.round)+'）');
+  if(battle)for(const e of Object.values(unit.industryResists??{}))if(Number.isInteger(e.roundThrough))
+    names.push(buffText(data,'down:eres:'+e.element,e.rate)+'（'+roundDurationLabel(e.roundThrough,battle.round)+'）');
+  if(unit.hp!=null)for(const [key,e] of Object.entries(unit.alchemyEffects??{}))names.push(buffText(data,'down:'+key,e.value)+'（'+(battle&&Number.isInteger(e.roundThrough)?roundDurationLabel(e.roundThrough,battle.round):'残り'+e.turns+'行動')+'）');
   const [barrier, turns] = unit.buffs?.barrier ?? [];
   if (Number.isFinite(barrier) && barrier > 0 && turns > 0) names.push(`障壁 ${barrier} HP`);
   for(const [key,e] of Object.entries(unit.masterEffects??{}))if(key.startsWith('enemy:')&&e.label&&e.remaining>0)
@@ -104,6 +112,7 @@ export function allyEffectEntries(data, game, battle, index) {
   const member = game.party[index], ally = battle.allies[index];
   const entry = (label, icon = JOB_EFFECT_ICON) => ({ label, icon });
   const duration = value => Number.isFinite(value) ? `（残り${value}）` : '';
+  const effectDuration=effect=>Number.isInteger(effect.roundThrough)?'（'+roundDurationLabel(effect.roundThrough,battle.round)+'）':`（残り${effect.remaining}行動）`;
   const timedBuffs = (buffs, commonIcon = false) => Object.entries(buffs ?? {}).flatMap(([key, state]) => {
     if (!Array.isArray(state) || !(state[1] > 0) || !state[0]) return [];
     return [entry(buffText(data, key, state[0]) + duration(state[1]), commonIcon ? JOB_EFFECT_ICON : buffIconId(key, state[0]))];
@@ -113,6 +122,9 @@ export function allyEffectEntries(data, game, battle, index) {
   if (member.hp <= 0) statuses.unshift(entry('戦闘不能', null));
 
   const party = timedBuffs(battle.partyBuffs, true), ongoing = [], special = [];
+  const guard=ally.redesignGuard;
+  if(member.hp>0 && guard?.through>=battle.round)
+    special.push(entry(`防御：被害-${Math.round(guard.cut*100)}%${guard.statusCut?'・異常／弱体付与率-'+Math.round(guard.statusCut*100)+'%':''}（${roundDurationLabel(guard.through,battle.round)}）`,buffIconId('cut',guard.cut)));
   if (member.hp > 0) for (const x of battle.incense ?? []) party.push(entry(
     `${data.items.get(x.itemId)?.name ?? x.itemId}：${buffText(data, x.key, x.value)}（残り${x.battles}戦）`));
   if(member.hp>0 && battle.field?.remaining>0 && game.party[battle.field.source]?.hp>0)
@@ -156,10 +168,18 @@ export function allyEffectEntries(data, game, battle, index) {
     if (effect.switchMp) values.push(`次の付与対応技MP -${Math.round(effect.switchMp.rate*100)}%`);
     if (effect.enchantWeaponDamage) values.push(`付与対応技ダメージ +${Math.round(effect.enchantWeaponDamage*100)}%`);
     if (effect.fieldGuard) values.push(`${data.elements.get(effect.fieldGuard.element)?.name??effect.fieldGuard.element}の被害 -${Math.round(effect.fieldGuard.rate*100)}%`);
+    if(effect.industryWeak)values.push(`判明した弱点への攻撃 +${Math.round(effect.industryWeak*100)}%`);
+    if(effect.industrySpecies)values.push(`分析対象への攻撃 +${Math.round(effect.industrySpecies.rate*100)}%`);
+    if(effect.industryAccuracy)values.push(`分析対象への命中 +${Math.round(effect.industryAccuracy.rate*100)}pt`);
+    if(effect.sovereignWeaponDamage)values.push(`武器ダメージ +${Math.round(effect.sovereignWeaponDamage*100)}%`);
+    if(effect.sovereignMagicMp)values.push(`魔法MP消費 -${Math.round(effect.sovereignMagicMp*100)}%`);
+    if(effect.sovereignHealReceived)values.push(`受ける回復量 +${Math.round(effect.sovereignHealReceived*100)}%`);
+    if(effect.sovereignPhysicalCut)values.push(`物理被害 -${Math.round(effect.sovereignPhysicalCut*100)}%`);
+    if(effect.sovereignNextPen)values.push(`次の武器攻撃のDEF貫通 +${Math.round(effect.sovereignNextPen*100)}pt`);
     if (effect.conditionalMagic) values.push(`次の${effect.conditionalMagic.elements.map(id=>data.elements.get(id)?.name??id).join('・')}魔法 +${Math.round(effect.conditionalMagic.rate*100)}%`);
     const coverRule = passives.find(rule => rule.skill.id === id)?.on_cover;
     if (coverRule && ally.coverStages > 0) values.push(`守勢 ${Math.min(coverRule.max, ally.coverStages)}/${coverRule.max}段階`);
-    groups[jobEffectSection(skill, effect)].push(entry(`${name}${duration(effect.remaining)}${values.length ? '：' + values.join('・') : ''}`));
+    groups[jobEffectSection(skill, effect)].push(entry(`${name}${effectDuration(effect)}${values.length ? '：' + values.join('・') : ''}`));
   }
 
   const anger = passives.find(rule => rule.anger)?.anger;
@@ -267,7 +287,7 @@ export function allyEffectEntries(data, game, battle, index) {
     }
   });
   return [
-    ['状態異常', statuses], ['自身の強化・弱化', [...timedBuffs(Object.fromEntries(Object.entries(ally.buffs ?? {}).filter(([key]) => key !== 'barrier'))),...Object.entries(ally.alchemyEffects??{}).map(([key,e])=>entry(buffText(data,key,e.value)+'（残り'+e.turns+'行動）',buffIconId(key,e.value)))]],
+    ['状態異常', statuses], ['自身の強化・弱化', [...timedBuffs(Object.fromEntries(Object.entries(ally.buffs ?? {}).filter(([key]) => key !== 'barrier'))),...Object.entries(ally.alchemyEffects??{}).map(([key,e])=>entry(buffText(data,key,e.value)+'（'+(Number.isInteger(e.roundThrough)?roundDurationLabel(e.roundThrough,battle.round):'残り'+e.turns+'行動')+'）',buffIconId(key,e.value)))]],
     [JOB_EFFECT_SECTIONS.party, party], [JOB_EFFECT_SECTIONS.ongoing, ongoing], [JOB_EFFECT_SECTIONS.special, special],
   ];
 }
@@ -648,7 +668,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         visible.mp && enemy.maxMp != null ? resource('MP', enemy.mp, enemy.maxMp, 'mp') : null,
         enemy.tactics ? el('span', { class: 'battle-intent' }, ENEMY_TACTIC_NAMES[enemy.tactics]) : null,
         intentCue ? el('span', { class: 'battle-intent' }, intentCue) : null,
-        conditions(battleConditionLabels(data, enemy)),
+        conditions(battleConditionLabels(data, enemy, b)),
         known.weak.length ? el('span', { class: 'battle-known-weak' }, '弱点 ' + known.weak.join('・')) : null);
     }));
     renderCards(party, g.party.map((member, index) => {
@@ -657,7 +677,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const targetable = (kind === 'ally' || kind === 'ko_ally') && indices.includes(index);
       const chosen = (selectedKind === 'ally' || selectedKind === 'ko_ally') && action.target === index;
       const classes = `battle-ally${index === actor ? ' active' : ''}${member.hp <= 0 ? ' down' : ''}`;
-      const conditionNames = battleConditionLabels(data, { ...b.allies[index], hp: member.hp });
+      const conditionNames = battleConditionLabels(data, { ...b.allies[index], hp: member.hp }, b);
       const gauge = ultimateGauge(data, member);
       const status = member.hp <= 0 ? '戦闘不能' : `HP ${member.hp}/${hp}、MP ${member.mp}/${mp}、EX ${gauge.value}/${gauge.max}`;
       const label = [member.name, index === actor ? '行動中' : '', status, ...conditionNames, targetable ? '対象に選ぶ' : '状態を見る'].filter(Boolean).join('、');
@@ -729,7 +749,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
   function command(icon, label, onclick, { detail, disabled = false, showLabel = false } = {}) {
     const title = disabled && detail ? `${label}：${detail}` : label;
-    return el('button', { type: 'button', class: 'battle-command', 'aria-label': title, title, onclick, disabled },
+    return el('button', { type: 'button', class: 'battle-command', 'aria-label': title, title: detail ? `${label}：${detail}` : title, onclick, disabled },
       el('span', { class: 'battle-command-icon', 'data-command-icon': icon, 'aria-hidden': 'true' }),
       showLabel ? el('span', { class: 'battle-command-copy' }, label, detail ? el('small', {}, detail) : null) : null);
   }
@@ -758,14 +778,14 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const isUltimate = sub === 'ultimate';
       const skillEntries = isUltimate ? [opts.ultimate].filter(Boolean) : opts.skills;
       const choices = isItem
-        ? opts.items.filter(({item,reason})=>!data.balance?.alchemy_v2?.enabled||(!reason&&(selectedItemCategory==='all'||battleItemCategory(item)===selectedItemCategory))).map(({ item, count, reason }) => listChoice(item.name, `×${count}`, reason || item.description,
+        ? opts.items.filter(({item,reason})=>!data.balance?.alchemy_v2?.enabled||(!reason&&(selectedItemCategory==='all'||battleItemCategory(item)===selectedItemCategory))).map(({ item, count, reason }) => listChoice(item.name, `×${count}`, reason || (item.alchemyV2&&['alchemy_buff','alchemy_debuff'].includes(item.effect)&&!playerSupport(b)?item.description.replace(/付与巡＋\d+巡/,'4行動'):item.description),
           () => choose({ type: 'item', itemId: item.id }), reason, itemIcon(item)))
         : skillEntries.map(entry => {
           const skill = effectiveSkill(data, member, entry.skill);
           const level = skillMaxLevel(entry.skill) > 1 ? ` Lv${learnedSkillLevel(member, entry.skill)}` : '';
           const costs = [isUltimate ? `EX ${entry.gauge}/${entry.max}` : '', `消費MP ${battleMp(entry.skill)}`,
             entry.hpCost ? `HP ${entry.hpCost}` : ''].filter(Boolean).join('・');
-          const detail = [describeSkillForUI(data, skill), healingSkillReference(data, skill, b), entry.reason].filter(Boolean).join(' ／ ');
+          const detail = [describeSkillForUI(data, skill, skill.level, b), healingSkillReference(data, skill, b), entry.reason].filter(Boolean).join(' ／ ');
           return listChoice(skill.name + level, costs, detail, () => chooseSkill(entry), entry.reason, skillIcon(data, skill, member));
         });
       const empty = isItem ? '道具を持っていません。' : isUltimate ? '奥義を装備していません。' : '使えるスキルがありません。';
@@ -781,7 +801,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
     showPanel(`${member.name}の番`, [notice, el('div', { class: 'battle-commands' },
       command('attack', '攻撃', () => choose({ type: 'attack' })),
-      command('guard', '防御', () => choose({ type: 'redesignGuard' })),
+      command('guard', '防御', () => choose({ type: 'redesignGuard' }), {detail:playerSupport(b)?'次巡終了まで、正解：被害60%・異常／弱体付与率50%軽減、不正解：被害30%・付与率25%軽減':'次巡終了まで直接被害を軽減'}),
       command('skill', 'スキル', () => showCommand('skill')),
       command('ultimate', '奥義', () => showCommand('ultimate')),
       command('item', '道具', () => showCommand('item')),
@@ -834,7 +854,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const baseMp = battleMp(skill);
       const extraMp = entry.boost.mp;
       showPanel(`${skill.name}のMP投入`, [
-        el('p', { class: 'battle-notice' }, [describeSkillForUI(data, skill), healingSkillReference(data, skill, b)].filter(Boolean).join(' ／ ')),
+        el('p', { class: 'battle-notice' }, [describeSkillForUI(data, skill, skill.level, b), healingSkillReference(data, skill, b)].filter(Boolean).join(' ／ ')),
         el('div', { class: 'battle-action-list' },
           listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, sub, reasons)),
           listChoice('追加MPを投入', `MP ${baseMp + extraMp}`, '威力が上がる',
@@ -848,7 +868,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     };
     if (!elements.length) return chooseResource(action);
     showPanel(`${skill.name}の${skill.effect.rules?.gamble?'勝負':skill.effect.rules?.puppet_quick_stance?'構え':'属性'}`, [
-      el('p', { class: 'battle-notice' }, [describeSkillForUI(data, skill), healingSkillReference(data, skill, b)].filter(Boolean).join(' ／ ')),
+      el('p', { class: 'battle-notice' }, [describeSkillForUI(data, skill, skill.level, b), healingSkillReference(data, skill, b)].filter(Boolean).join(' ／ ')),
       el('div', { class: 'battle-action-list' }, elements.map(element => listChoice(
          ({pursuit:'追撃型',mischief:'悪戯型',attack:'攻撃型',durability:'耐久型',guard:'防御型',safe:'堅実',risk:'大勝負',meat:'肉料理',vegetable:'野菜料理',soup:'スープ'}[element] ?? data.elements.get(element)?.name ?? element), `MP ${battleMp(skill)}`, null,
         () => chooseResource({ ...action, element })))),

@@ -3,7 +3,7 @@ import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-grow
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { gearDef } from './character.js?v=job-change-auto-equipment-2';
-import { addItem } from './loot.js?v=status-after-mnd-1';
+import { addItem } from './loot.js?v=player-support-1';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う

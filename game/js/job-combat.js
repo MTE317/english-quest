@@ -1,9 +1,10 @@
+import { masterRoundThrough, roundState, expireRoundEntries } from './player-support-rules.js?v=player-support-1';
 import { playerReactions, canPlayerCover, canPlayerCounter, recordPlayerCounter, finishDeviceGuardOpportunity } from './player-reaction-rules.js';
-import {industryBlock,finishIndustryOpportunity} from './industry-skill-refresh.js?v=player-reactions-1';
+import {industryBlock,finishIndustryOpportunity} from './industry-skill-refresh.js?v=player-support-1';
 import {soulCondition,finishSoulAction} from './soul-skill-refresh.js';
 import {tacticsCondition, tacticsHealBonus, finishTacticsOpportunity} from './tactics-skill-refresh.js';
-import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js?v=player-reactions-1';
-import { gardenBeast, gardenMaxHp, gardenRule, gardenValue } from './garden-skill-refresh.js';
+import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js?v=player-support-1';
+import { gardenBeast, gardenMaxHp, gardenRule, gardenValue } from './garden-skill-refresh.js?v=player-support-1';
 import { directStagecraftAttack, stagecraftRule, stagecraftValue, tickStagecraft } from './stagecraft-skill-refresh.js?v=player-reactions-1';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 import { generatedShieldAmount } from './affix-combat-v2.js?v=status-after-mnd-1';
@@ -273,6 +274,8 @@ export function grantMasterEffect(b, target, key, effect) {
   const effects = (b.allies[target].masterEffects ??= {});
   const old = effects[key];
   const next = { grantedClock: b.actionClock ?? 0, ...effect, remaining: Number.isFinite(effect.remaining) ? Math.max(1, effect.remaining) : 1 };
+  const through=masterRoundThrough(b,key,next);
+  if(through!==null)Object.assign(next,roundState(b,through));
   if (old) {
     // 同名の弱い効果で強い値や長い期間を延長しない。
     const strength = e => Object.values(e.values ?? {}).reduce((sum, value) => sum + Math.abs(value), 0) + (e.regen?.amount ?? 0) + (e.shield ?? 0)
@@ -280,8 +283,17 @@ export function grantMasterEffect(b, target, key, effect) {
       + (e.nextAccuracy?.rate ?? 0) + (e.targetCrit?.rate ?? 0) + (e.nextMagicEcho?.m ?? 0) + (e.qigongDamage ?? 0)
       + (e.magicDamage?.rate ?? 0) + (e.cloneEvasion ?? 0)
       + (e.nextTargetDamage?.rate ?? 0) + (e.nextMarkedIgnore?.rate ?? 0) + (e.nextJumpDamage?.rate ?? 0) + (e.markedPartyDamage?.rate ?? 0);
-    if (strength(old) > strength(next)) return old;
-    if (strength(old) === strength(next)) next.remaining = Math.max(old.remaining, next.remaining);
+    // Some ordinary supports use dedicated keys, not the generic stat map.
+    const roundStrength=e=>strength(e)+(e.mpSave??[]).reduce((sum,v)=>sum+(v.rate??0),0)
+      +(e.enchantGuard?.rate??0)+(e.fieldGuard?.rate??0)+(e.industryWeak??0)
+      +(e.industrySpecies?.rate??0)+(e.industryAccuracy?.rate??0)
+      + ['sovereignWeaponDamage','sovereignMagicMp','sovereignHealReceived','sovereignPhysicalCut'].reduce((sum,k)=>sum+(e[k]??0),0);
+    const score=through===null?strength:roundStrength;
+    if (score(old) > score(next)) return old;
+    if (score(old) === score(next)) {
+      next.remaining = Math.max(old.remaining, next.remaining);
+      if(through!==null)next.roundThrough=Math.max(old.roundThrough??-1,through);
+    }
   }
   effects[key] = next;
   return next;
@@ -412,6 +424,15 @@ export function applySongFinale(data, game, battle, source, heal) {
     if (target.hp > 0 && !battle.allies[index].statuses?.petrify) heal(index, maxHp(data, target) * rate);
   }
 }
+export function finishMasterRoundEffects(data,game,b,ctx) {
+  for(const a of b.allies) expireRoundEntries(b,a.masterEffects,'remaining',effect=>{
+    if(effect.song && !b.allies.some(unit=>Object.values(unit.masterEffects??{}).some(other=>
+      other.song && other.source===effect.source && other.skillId===effect.skillId))) {
+      applySongFinale(data,game,b,effect.source,ctx.heal);
+    }
+  });
+}
+
 export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null, voluntary = true) {
   const a = b.allies[actor], member = game.party[actor];
   const performed = a.advancedAction?.executed ?? true;
@@ -450,7 +471,7 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
     delete a.masterEffects.gunner_A07;
   }
   for (const [key, effect] of Object.entries(a.masterEffects ?? {})) {
-    if (effect.grantedClock === b.actionClock && voluntary) continue;
+    if (Number.isInteger(effect.roundThrough) || (effect.grantedClock === b.actionClock && voluntary)) continue;
     if(effect.regen?.trigger==='end' && member.hp>0 && !a.statuses.petrify) {
       const regen=effect.regen,seed=regen.seed,caster=game.party[effect.source];
       const rules=caster?passiveRules(data,caster):[];

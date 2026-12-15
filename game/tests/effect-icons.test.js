@@ -49,7 +49,7 @@ test('キャラ詳細は残り時間・重複数・効果量を保持し、ジ�
   const job = sections.slice(2).flatMap(([, entries]) => entries);
   assert.ok(job.length >= 5);
   assert.ok(job.every(e => e.icon === JOB_EFFECT_ICON));
-  assert.ok(job.some(e => e.label.includes('守護の祈り（残り2）') && e.label.includes('DEF +30%') && e.label.includes('防護 40 HP')));
+  assert.ok(job.some(e => e.label.includes('守護の祈り（残り2行動）') && e.label.includes('DEF +30%') && e.label.includes('防護 40 HP')));
   assert.ok(job.some(e => e.label.includes('怒気 2/3')));
   assert.deepEqual(allyEffectSections(data, game, battle, 0), sections.map(([title, entries]) => [title, entries.map(e => e.label)]));
   assert.deepEqual({ game, battle }, before);

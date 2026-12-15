@@ -10,7 +10,7 @@ import { storageView } from '../ui/storage-view.js?v=status-after-mnd-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=enemy-multi-action-1';
+import { loadGameData } from '../gamedata.js?v=player-support-1';
 import { GameSession } from '../save.js?v=job-arena-1';
 import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=job-arena-1';
 import {
@@ -22,11 +22,11 @@ import {
   commonApCost, commonBlock, isCommonRetired, learnCommon, visibleCommonPassives, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=job-arena-1';
-import { skillMp } from '../battle.js?v=player-reactions-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=enemy-multi-action-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=enemy-multi-action-1';
+import { skillMp } from '../battle.js?v=player-support-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=player-support-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=player-support-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=ordinary-rarity-ap-1';
+import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=player-support-1';
 import { describeCommonSkillForUI, commonLootNoteForUI } from '../skill-ui-copy.js?v=ordinary-rarity-ap-1';
 import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=skill-growth-2';
 

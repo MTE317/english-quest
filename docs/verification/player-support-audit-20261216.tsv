@@ -1,0 +1,1163 @@
+category	id	job_or_family	kind	decision	description_or_reason
+skill	V2-alchemist-A01	alchemist	self_buff	keep_authored_effect	自身。次複合属性魔法の固有威力×1.8。
+skill	V2-alchemist-A02	alchemist	attack	keep_authored_effect	敵単体。選択：炎・氷・雷（100%）。係数1.2。
+skill	V2-alchemist-A03	alchemist	attack	keep_authored_effect	敵単体。炎・氷100%。係数1.6。
+skill	V2-alchemist-A04	alchemist	attack	keep_authored_effect	敵最大4体。雷・土100%。係数1.1。
+skill	V2-alchemist-A05	alchemist	status	keep_authored_effect	敵単体。石化（基礎付与率30%）。解除まで持続（現行99表現に対応）、ボス完全無効。
+skill	V2-alchemist-A06	alchemist	ally_buff	keep_authored_effect	味方単体。係数1。指定属性専用（3対象行動）。
+skill	V2-alchemist-A07	alchemist	self_buff	keep_authored_effect	自身。次の複合魔法の属性1つを炎氷雷土から選択。
+skill	V2-alchemist-A08	alchemist	attack	keep_authored_effect	敵全体。炎・氷・雷100%。係数1.45。
+skill	V2-alchemist-A09	alchemist	debuff	debuff:standard	敵単体。DEF・RES各低下20%（基礎付与率85%）（3対象行動）。
+skill	V2-alchemist-P01	alchemist	passive	keep_passive	自身・効果対象。複合属性魔法+20%。
+skill	V2-alchemist-P02	alchemist	passive	keep_passive	自身・効果対象。魔法命中+10pt。
+skill	V2-alchemist-P03	alchemist	passive	keep_passive	自身・効果対象。魔法ダメージ+30%。
+skill	V2-alchemist-P04	alchemist	passive	keep_passive	自身・効果対象。最大MP2%回復（支払MP以内）。
+skill	V2-alchemist-P05	alchemist	passive	keep_passive	自身・効果対象。魔法異常付与率+15%。
+skill	V2-alchemist-P06	alchemist	passive	keep_passive	自身・効果対象。不定形特効+25%。
+skill	V2-alchemist-U01	alchemist	attack	debuff:ultimate	敵全体。M×2.6炎水雷、使用属性耐性各20pt低下・基礎85%・3行動。
+skill	V2-apothecary-A01	apothecary	heal	keep_authored_effect	味方単体。係数1。
+skill	V2-apothecary-A02	apothecary	cure	keep_authored_effect	味方単体。毒・猛毒治療。
+skill	V2-apothecary-A03	apothecary	cure	keep_authored_effect	味方単体。行動制限系異常1種治療。
+skill	V2-apothecary-A04	apothecary	ally_buff	buff:standard	味方単体。全異常耐性+20pt（3対象行動）。
+skill	V2-apothecary-A05	apothecary	attack	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数1。毒（基礎付与率40%）（3対象行動）。
+skill	V2-apothecary-A06	apothecary	status	keep_authored_effect	敵単体。猛毒（基礎付与率60%）（3対象行動）。
+skill	V2-apothecary-A07	apothecary	ally_buff	keep_recovery_count	味方単体。係数0.4。（3対象行動）。
+skill	V2-apothecary-A08	apothecary	heal	keep_authored_effect	味方単体。係数1.6。対象HP30%以下で回復1.25倍。
+skill	V2-apothecary-A09	apothecary	self_buff	keep_authored_effect	自身。次の回復量+50%・治療可能数+1（特殊異常への適用範囲は元技能に従う）。
+skill	V2-apothecary-A10	apothecary	debuff	keep_authored_effect	敵単体。付与済み毒・猛毒ダメージ+30%（同一付与中1回まで）。
+skill	V2-apothecary-P01	apothecary	passive	keep_passive	自身・効果対象。試遊では治療成功後、次の行動までSPDに反映（行動順は遡及しない）。治療スキル実行時の行動順補正+20%。
+skill	V2-apothecary-P02	apothecary	passive	keep_passive	自身・効果対象。毒・猛毒継続ダメージ+30%。
+skill	V2-apothecary-P03	apothecary	passive	keep_passive	自身・効果対象。回復量+30%。
+skill	V2-apothecary-P04	apothecary	passive	keep_passive	自身・効果対象。処方MP-20%。
+skill	V2-apothecary-P05	apothecary	passive	keep_passive	自身・効果対象。異常予防効果+25%。
+skill	V2-apothecary-P06	apothecary	passive	keep_passive	自身・効果対象。毒・猛毒付与率+50%。
+skill	V2-apothecary-P07	apothecary	passive	keep_passive	自身・効果対象。虫特効+25%。
+skill	V2-apothecary-U01	apothecary	heal_all	buff:ultimate	味方全体。H×2.2回復、一般異常全治療、異常耐性+40pt・3行動。
+skill	V2-archaeologist-A01	archaeologist	debuff	keep_authored_effect	敵単体。属性弱点・耐性開示。
+skill	V2-archaeologist-A02	archaeologist	debuff	keep_authored_effect	個別対象単体。異常耐性開示。
+skill	V2-archaeologist-A03	archaeologist	attack	keep_authored_effect	敵単体。光100%。係数1.2。
+skill	V2-archaeologist-A04	archaeologist	ally_buff	keep_authored_effect	味方単体。係数1。指定属性専用（3対象行動）。
+skill	V2-archaeologist-A05	archaeologist	debuff	buff:standard	個別対象単体。分析対象への味方種族特効+20%（3対象行動）。
+skill	V2-archaeologist-A06	archaeologist	attack	keep_authored_effect	敵単体。武器50%＋固定土50%。係数1.2。
+skill	V2-archaeologist-A07	archaeologist	party_buff	buff:standard	味方全体。弱点属性部分+20%（3対象行動）。
+skill	V2-archaeologist-A08	archaeologist	debuff	debuff:standard	敵単体。指定属性耐性低下20pt（基礎付与率85%）（3対象行動）。
+skill	V2-archaeologist-A09	archaeologist	party_buff	buff:standard	味方全体。分析対象への命中+10pt（3対象行動）。
+skill	V2-archaeologist-P01	archaeologist	passive	keep_passive	自身・効果対象。分析支援効果+15%。
+skill	V2-archaeologist-P02	archaeologist	passive	keep_passive	自身・効果対象。ゴーレム・巨人・異形特効+25%。
+skill	V2-archaeologist-P03	archaeologist	passive	keep_passive	自身・効果対象。弱点属性部分+25%。
+skill	V2-archaeologist-P04	archaeologist	passive	keep_passive	自身・効果対象。分析対象からの直接被害-15%。
+skill	V2-archaeologist-P05	archaeologist	passive	keep_passive	自身・効果対象。攻撃・支援効果+20%。
+skill	V2-archaeologist-U01	archaeologist	party_buff	buff:ultimate	敵・味方全体。敵情報開示、味方全体弱点属性部分+40%、種族特効+30%・3行動。
+skill	V2-ascetic-A01	ascetic	heal	keep_authored_effect	自身。係数0.08。自己HP割合回復。回復阻害・最大HP上限を適用。MND基礎回復用の補正は適用しない。
+skill	V2-ascetic-A02	ascetic	attack	keep_authored_effect	敵単体。打撃100%。係数1.2。
+skill	V2-ascetic-A03	ascetic	attack	keep_authored_effect	敵単体。無100%。係数1.2。
+skill	V2-ascetic-A04	ascetic	self_buff	buff:cut	自身。直接被害-20%（3対象行動）。
+skill	V2-ascetic-A05	ascetic	cure	keep_authored_effect	自身。一般異常すべて治療。
+skill	V2-ascetic-A06	ascetic	attack	keep_authored_effect	敵単体。土100%。係数1.6。
+skill	V2-ascetic-A07	ascetic	self_buff	buff:standard	自身。全異常耐性+30pt（3対象行動）。
+skill	V2-ascetic-A08	ascetic	attack	keep_authored_effect	敵単体。無100%。係数1.6。直前自己回復なら威力1.5倍。
+skill	V2-ascetic-A09	ascetic	self_buff	buff:standard	自身。自己毒100%（耐性無視・治療可）。気功ダメージ+40%（3対象行動）。
+skill	V2-ascetic-P01	ascetic	passive	keep_passive	自身・効果対象。気功・自己回復量+25%。
+skill	V2-ascetic-P02	ascetic	passive	keep_passive	自身・効果対象。最大HP・RES各+10%。
+skill	V2-ascetic-P03	ascetic	passive	keep_passive	自身・効果対象。直接被害-20%。
+skill	V2-ascetic-P04	ascetic	passive	keep_passive	自身・効果対象。自己回復量+25%。
+skill	V2-ascetic-P05	ascetic	passive	keep_passive	自身・効果対象。気功ダメージ+30%。
+skill	V2-ascetic-P06	ascetic	passive	keep_passive	自身・効果対象。気功ダメージ+20%。
+skill	V2-ascetic-P07	ascetic	passive	keep_passive	自身・効果対象。無部分。無属性部分+20%。
+skill	V2-ascetic-P08	ascetic	passive	keep_passive	自身・効果対象。気功ダメージ+30%。
+skill	V2-ascetic-U01	ascetic	heal	buff:ultimate	自身。最大HP60%回復、一般異常全治療、気功ダメージ+80%・3行動。
+skill	V2-assassin-A01	assassin	attack	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数1.2。
+skill	V2-assassin-A02	assassin	attack	keep_authored_effect	敵単体。武器100%。係数1。毒（基礎付与率40%）（3対象行動）。
+skill	V2-assassin-A03	assassin	self_buff	keep_authored_effect	自身。次の異常中敵への会心+20pt。
+skill	V2-assassin-A04	assassin	attack	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数1。出血（基礎付与率40%）（3対象行動）。
+skill	V2-assassin-A05	assassin	attack	keep_authored_effect	敵単体。武器50%＋固定闇50%。係数1.2。
+skill	V2-assassin-A06	assassin	attack	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数1.4。DEF貫通20%。
+skill	V2-assassin-A07	assassin	self_buff	buff:standard	自身。回避+10pt（3対象行動）。
+skill	V2-assassin-A08	assassin	attack	keep_authored_effect	敵単体。武器100%。係数1.6。異常中の敵へ威力1.4倍。
+skill	V2-assassin-P01	assassin	passive	keep_passive	自身・効果対象。ダメージ+25%。
+skill	V2-assassin-P02	assassin	passive	keep_passive	自身・効果対象。DEX・SPD各+10%。
+skill	V2-assassin-P03	assassin	passive	keep_passive	自身・効果対象。会心+10pt。
+skill	V2-assassin-P04	assassin	passive	keep_passive	自身・効果対象。ダメージ+30%。
+skill	V2-assassin-P05	assassin	passive	keep_passive	自身・効果対象。全異常付与率+15%。
+skill	V2-assassin-P06	assassin	passive	keep_passive	自身・効果対象。ダメージ+30%。
+skill	V2-assassin-U01	assassin	attack	keep_authored_effect	敵単体。W×3.0、敵が異常または能力低下中なら×1.7。
+skill	V2-astrologer-A01	astrologer	utility	keep_authored_effect	敵単体。無100%。係数2.4。次巡開始時に発動。同一使用者・同一技能の未発動予約は1件まで。
+skill	V2-astrologer-A02	astrologer	ally_buff	keep_authored_effect	味方単体。係数1.5。対象次行動開始時に障壁付与（3対象行動）。同一術者・同一技能・対象の予約は1件まで。
+skill	V2-astrologer-A03	astrologer	attack	keep_authored_effect	敵単体。無100%。係数1.2。
+skill	V2-astrologer-A04	astrologer	ally_buff	keep_authored_effect	味方単体。係数1.6。対象次行動開始時に発動。同一術者・同一技能・対象の予約は1件まで。
+skill	V2-astrologer-A05	astrologer	attack	keep_authored_effect	敵単体。光100%。係数1.2。
+skill	V2-astrologer-A06	astrologer	ally_buff	keep_authored_effect	個別対象単体。対象の未発動予約1件を即時発動し、元の予約を消費。
+skill	V2-astrologer-A07	astrologer	ally_buff	keep_authored_effect	個別対象単体。予約の対象を変更。
+skill	V2-astrologer-A08	astrologer	ally_buff	keep_authored_effect	味方単体。次行動の攻撃・回復効果+30%。
+skill	V2-astrologer-A09	astrologer	ally_buff	keep_authored_effect	敵全体。無100%。係数2。次巡開始時に発動。同一使用者・同一技能の未発動予約は1件まで。
+skill	V2-astrologer-P01	astrologer	passive	keep_passive	自身・効果対象。初回行動順SPD+45%。
+skill	V2-astrologer-P02	astrologer	passive	keep_passive	自身・効果対象。MAG+20%。
+skill	V2-astrologer-P03	astrologer	passive	keep_passive	自身・効果対象。予約攻撃+25%。
+skill	V2-astrologer-P04	astrologer	passive	keep_passive	自身・効果対象。予約支援効果+25%。
+skill	V2-astrologer-P05	astrologer	passive	keep_passive	自身・効果対象。直接被害-15%。
+skill	V2-astrologer-P06	astrologer	passive	keep_passive	自身・効果対象。ダメージ+25%。
+skill	V2-astrologer-U01	astrologer	self_buff	keep_authored_effect	敵・味方全体。自身の予約済み効果各1件即時発動、次巡自身の行動機会開始時M×2.0無全体攻撃＋全体H×1.0回復。
+skill	V2-bard-A01	bard	party_buff	buff:standard	歌で味方全員のDEF・RESを3行動上げる。
+skill	V2-bard-A02	bard	party_buff	buff:standard	歌で味方全員のSTRを3行動上げる。
+skill	V2-bard-A03	bard	party_buff	buff:standard	歌で味方全員のSPDを3行動上げる。
+skill	V2-bard-A04	bard	party_buff	keep_recovery_count	歌で味方全員に3行動の継続回復を付与する。
+skill	V2-bard-A05	bard	ally_buff	keep_authored_effect	味方1人の恐怖を治し、次の直接攻撃を強化する。
+skill	V2-bard-A06	bard	status	keep_authored_effect	敵を最大4体選び、睡眠を狙う。
+skill	V2-bard-A07	bard	debuff	debuff:standard	敵全体のMAG・RES低下を狙う。
+skill	V2-bard-A08	bard	attack	keep_authored_effect	敵1体に光魔法。
+skill	V2-bard-A09	bard	party_buff	keep_authored_effect	自身が維持する歌を1曲終え、味方全員を回復する。
+skill	V2-bard-A10	bard	party_buff	buff:standard	歌で味方全員のMAGを3行動上げる。
+skill	V2-bard-A11	bard	party_buff	buff:standard	歌で味方全員の技能消費MPを3行動減らす。
+skill	V2-bard-A12	bard	party_buff	buff:standard	歌で味方全員のDEXを3行動上げる。
+skill	V2-bard-P01	bard	passive	keep_passive	自身の歌の持続を延ばす。
+skill	V2-bard-P02	bard	passive	keep_passive	別の歌を維持中、次の歌の効果を上げる。
+skill	V2-bard-P03	bard	passive	keep_passive	歌の効果が上がり、自身のDEFとRESが下がる。
+skill	V2-bard-P04	bard	passive	keep_passive	自身が付与する継続回復の回復量を増やす。
+skill	V2-bard-P05	bard	passive	keep_passive	楽器を装備中、歌の効果を上げる。
+skill	V2-bard-P06	bard	passive	keep_passive	歌が終わると味方全員のHPを回復する。自分の1行動につき一度。
+skill	V2-bard-U01	bard	party_buff	buff:ultimate	味方全員のSTR・MAG・DEF・RESを3行動上げる。
+skill	V2-beastmaster-A01	beastmaster	self_buff	keep_authored_effect	自身。相棒1体展開（耐久=使用者最大HP50%）（3対象行動）。
+skill	V2-beastmaster-A02	beastmaster	attack	keep_authored_effect	敵単体。武器50%＋固定打撃50%。係数1.2。
+skill	V2-beastmaster-A03	beastmaster	attack	keep_authored_effect	敵単体。打撃100%。係数1.4。相棒攻撃。
+skill	V2-beastmaster-A04	beastmaster	attack	keep_authored_effect	敵単体。風100%。係数1.4。相棒攻撃。
+skill	V2-beastmaster-A05	beastmaster	ally_buff	keep_authored_effect	味方単体。相棒が指定味方の単体直接被害を肩代わり（3対象行動、敵1行動につき1回）。
+skill	V2-beastmaster-A06	beastmaster	ally_buff	keep_authored_effect	随伴物単体。係数1。随伴物を回復。
+skill	V2-beastmaster-A07	beastmaster	attack	keep_authored_effect	敵単体。武器100%。係数1.4。相棒ありならSTR×0.5追加攻撃。
+skill	V2-beastmaster-A08	beastmaster	status	keep_authored_effect	敵最大4体。恐怖（基礎付与率80%）（3対象行動）。
+skill	V2-beastmaster-A09	beastmaster	attack	keep_authored_effect	敵単体。打撃100%。係数2.2。相棒攻撃。
+skill	V2-beastmaster-P01	beastmaster	passive	keep_passive	自身・効果対象。相棒攻撃+25%。
+skill	V2-beastmaster-P02	beastmaster	passive	keep_passive	自身・効果対象。STR+20%。
+skill	V2-beastmaster-P03	beastmaster	passive	keep_passive	自身・効果対象。相棒最大耐久+25%。
+skill	V2-beastmaster-P04	beastmaster	passive	keep_passive	自身・効果対象。随伴護衛時の被害-20%。
+skill	V2-beastmaster-P05	beastmaster	passive	keep_passive	自身・効果対象。相棒攻撃で恐怖（基礎付与率20%）（3対象行動）。
+skill	V2-beastmaster-P06	beastmaster	passive	keep_passive	自身・効果対象。相棒0.5倍追撃。
+skill	V2-beastmaster-P07	beastmaster	passive	keep_passive	自身・効果対象。複数対象攻撃+20%。
+skill	V2-beastmaster-U01	beastmaster	attack	keep_authored_effect	敵単体。W×3.0、相棒がいれば相棒HP全回復＋STR×2.0追加攻撃。
+skill	V2-berserker-A01	berserker	attack	keep_authored_effect	敵単体。武器100%。威力1.6倍。
+skill	V2-berserker-A02	berserker	attack	keep_authored_effect	敵全体。武器100%。威力1.45倍。
+skill	V2-berserker-A03	berserker	self_buff	buff:standard	自身。DEF-30%（同期間）。STR+40%（3対象行動）。
+skill	V2-berserker-A04	berserker	attack	keep_authored_effect	敵単体。武器100%。威力1.6倍。怒気1重ごと威力+20%（最大3重を消費）。
+skill	V2-berserker-A05	berserker	self_buff	keep_authored_effect	自身。自己の怒気・解除可能なリスク型戦闘効果を解除。
+skill	V2-berserker-A06	berserker	attack	keep_authored_effect	敵単体。武器50%＋固定炎50%。威力1.2倍。火傷（基礎付与率40%）（3対象行動）。
+skill	V2-berserker-A07	berserker	attack	keep_authored_effect	敵単体。武器100%。威力1.4倍。DEF貫通25%。
+skill	V2-berserker-A08	berserker	attack	keep_authored_effect	敵最大4体。武器50%＋固定土50%。威力1.1倍。
+skill	V2-berserker-P01	berserker	passive	keep_passive	自身・効果対象。自発武器攻撃ごと与ダメージ+10%（3重、非攻撃で解除）。
+skill	V2-berserker-P02	berserker	passive	keep_passive	自身・効果対象。STR+20%。
+skill	V2-berserker-P03	berserker	passive	keep_passive	自身・効果対象。単発武器攻撃+20%。
+skill	V2-berserker-P04	berserker	passive	keep_passive	自身・効果対象。次の武器攻撃+25%。
+skill	V2-berserker-P05	berserker	passive	keep_passive	自身・効果対象。DEF-30%。STR+40%。
+skill	V2-berserker-P06	berserker	passive	keep_passive	自身・効果対象。斧二刀流解放。
+skill	V2-berserker-U01	berserker	self_buff	buff:ultimate	自身。武器ダメージ+80%、STR+25%、被ダメージ+20%・3行動。
+skill	V2-black_mage-A01	black_mage	attack	keep_authored_effect	敵1体に炎魔法。
+skill	V2-black_mage-A02	black_mage	attack	keep_authored_effect	敵1体に氷魔法。
+skill	V2-black_mage-A03	black_mage	attack	keep_authored_effect	敵1体に雷魔法。
+skill	V2-black_mage-A04	black_mage	attack	keep_authored_effect	敵全体に炎魔法。火傷を狙う。
+skill	V2-black_mage-A05	black_mage	attack	keep_authored_effect	敵全体に氷魔法。凍結を狙う。
+skill	V2-black_mage-A06	black_mage	attack	keep_authored_effect	敵全体に雷魔法。麻痺を狙う。
+skill	V2-black_mage-A07	black_mage	attack	keep_authored_effect	敵1体に炎魔法。火傷を狙う。
+skill	V2-black_mage-A08	black_mage	attack	keep_authored_effect	敵1体に氷魔法。凍結を狙う。
+skill	V2-black_mage-A09	black_mage	attack	keep_authored_effect	敵1体への雷魔法。麻痺中の敵には威力が上がる。
+skill	V2-black_mage-A10	black_mage	self_buff	buff:standard	自身のMAGを3行動上げる。
+skill	V2-black_mage-P01	black_mage	passive	keep_passive	追加MPを払うと、奥義以外の攻撃魔法を強化できる。
+skill	V2-black_mage-P02	black_mage	passive	keep_passive	炎・氷・雷魔法の該当属性部分のダメージを増やす。
+skill	V2-black_mage-P03	black_mage	passive	keep_passive	火傷・凍結・麻痺中の敵への魔法ダメージを増やす。
+skill	V2-black_mage-P04	black_mage	passive	keep_passive	自身のMPが75%以上の間、魔法被害を減らす。
+skill	V2-black_mage-P05	black_mage	passive	keep_passive	自身が継続ダメージの異常にかかると魔法ダメージを増やす。
+skill	V2-black_mage-P06	black_mage	passive	keep_passive	炎属性部分のダメージを増やす。火傷の付与率も上がる。
+skill	V2-black_mage-P07	black_mage	passive	keep_passive	氷属性部分のダメージを増やす。
+skill	V2-black_mage-P08	black_mage	passive	keep_passive	雷属性部分のダメージを増やす。麻痺の付与率も上がる。
+skill	V2-black_mage-P09	black_mage	passive	keep_passive	魔導書を装備中、攻撃魔法を強化する。
+skill	V2-black_mage-U01	black_mage	attack	keep_authored_effect	選んだ炎・氷・雷の魔法を敵全体へ放つ。
+skill	V2-bounty_hunter-A01	bounty_hunter	debuff	keep_authored_effect	敵単体。標的指定（3対象行動）。
+skill	V2-bounty_hunter-A02	bounty_hunter	attack	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数1.2。指定敵への威力1.3倍。
+skill	V2-bounty_hunter-A03	bounty_hunter	attack	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数1。束縛（基礎付与率50%）（2対象行動）。
+skill	V2-bounty_hunter-A04	bounty_hunter	attack	keep_authored_effect	敵単体。武器50%＋固定氷50%。係数0.9。凍結（基礎付与率30%）（2対象行動）。
+skill	V2-bounty_hunter-A05	bounty_hunter	self_buff	keep_authored_effect	自身。次射撃の固有威力×1.8。
+skill	V2-bounty_hunter-A06	bounty_hunter	status	keep_authored_effect	敵最大4体。束縛（基礎付与率90%）（2対象行動）。
+skill	V2-bounty_hunter-A07	bounty_hunter	party_buff	keep_authored_effect	支援対象／敵全体。指定敵への命中+10pt（3対象行動）。
+skill	V2-bounty_hunter-A08	bounty_hunter	attack	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数1.6。標的または束縛中で威力1.5倍。
+skill	V2-bounty_hunter-P01	bounty_hunter	passive	keep_passive	自身・効果対象。命中+10pt。
+skill	V2-bounty_hunter-P02	bounty_hunter	passive	keep_passive	自身・効果対象。DEX+20%。
+skill	V2-bounty_hunter-P03	bounty_hunter	passive	keep_passive	自身・効果対象。ダメージ+30%。
+skill	V2-bounty_hunter-P04	bounty_hunter	passive	keep_passive	自身・効果対象。直接被害-15%。
+skill	V2-bounty_hunter-P05	bounty_hunter	passive	keep_passive	自身・効果対象。束縛付与率+50%・束縛中ダメージ+15%。
+skill	V2-bounty_hunter-U01	bounty_hunter	attack	keep_authored_effect	敵単体。W×3.2、武器50%＋氷50%、束縛90%・2行動、指定標的×1.4。
+skill	V2-cook-A01	cook	self_buff	keep_authored_effect	自身。次の料理支援効果+40%。
+skill	V2-cook-A02	cook	heal	keep_meal_extension	味方単体。係数1。
+skill	V2-cook-A03	cook	party_buff	keep_meal_extension	味方全体。STR+20%（5対象行動）。
+skill	V2-cook-A04	cook	party_buff	keep_meal_extension	味方全体。DEF・RES各+20%（5対象行動）。
+skill	V2-cook-A05	cook	party_buff	keep_meal_extension	味方全体。係数0.35。（5対象行動）。
+skill	V2-cook-A06	cook	party_buff	keep_meal_extension	自分がかけた料理効果を通常2行動延長する。下ごしらえで延長が伸びる（上限あり）。
+skill	V2-cook-A07	cook	party_buff	keep_meal_extension	味方全体。全異常耐性+20pt（5対象行動）。
+skill	V2-cook-A08	cook	party_buff	keep_meal_extension	味方全体。最大HP+20%（5対象行動）。
+skill	V2-cook-A09	cook	party_buff	keep_meal_extension	味方全体。係数1.35。次巡開始に全体回復。同一使用者・同一技能の未発動予約は1件まで。
+skill	V2-cook-P01	cook	passive	keep_passive	自身・効果対象。最大HP強化効果+15%。
+skill	V2-cook-P02	cook	passive	keep_passive	自身・効果対象。最大HP+25%。
+skill	V2-cook-P03	cook	passive	keep_passive	自身・効果対象。料理バフ持続+1行動。
+skill	V2-cook-P04	cook	passive	keep_passive	自身・効果対象。料理支援効果+25%。
+skill	V2-cook-P05	cook	passive	keep_passive	自身・効果対象。直接被害-15%。
+skill	V2-cook-P06	cook	passive	keep_passive	初巡の行動順SPD-30%。料理効果は単独で2行動延長する。
+skill	V2-cook-U01	cook	heal_all	keep_meal_extension	味方全体。H×2.0回復、STR/DEF/RES各+25%・5行動。
+skill	V2-dancer-A01	dancer	attack	keep_authored_effect	敵単体。風100%。倍率1.2。
+skill	V2-dancer-A02	dancer	ally_buff	keep_authored_effect	味方単体。次の攻撃+30%。
+skill	V2-dancer-A03	dancer	status	keep_authored_effect	敵単体。魅了（基礎付与率30%）（2対象行動）。
+skill	V2-dancer-A04	dancer	heal	keep_authored_effect	味方単体。倍率1。追加効果なし。
+skill	V2-dancer-A05	dancer	party_buff	keep_authored_effect	味方全体。SPD+30%（2対象行動）。
+skill	V2-dancer-A06	dancer	ally_buff	keep_authored_effect	味方単体。次の攻撃+40%。
+skill	V2-dancer-A07	dancer	party_buff	keep_authored_effect	味方全体。回避+10pt（2対象行動）。
+skill	V2-dancer-A08	dancer	attack	keep_authored_effect	敵単体。水100%。倍率1.2。
+skill	V2-dancer-A09	dancer	party_buff	keep_authored_effect	個別対象全体。直前舞の系統を参照しSTR・SPD・回避のいずれか+20%（回避10pt）（2対象行動）。
+skill	V2-dancer-P01	dancer	passive	keep_passive	自身・効果対象。舞の支援効果+15%。
+skill	V2-dancer-P02	dancer	passive	keep_passive	自身・効果対象。SPD+20%。
+skill	V2-dancer-P03	dancer	passive	keep_passive	自身・効果対象。舞効果+25%。
+skill	V2-dancer-P04	dancer	passive	keep_passive	自身・効果対象。魅了付与率+15%。
+skill	V2-dancer-P05	dancer	passive	keep_passive	自身・効果対象。舞MP-20%。
+skill	V2-dancer-P06	dancer	passive	keep_passive	自身・効果対象。SPD+10%・回避+5pt。
+skill	V2-dancer-U01	dancer	party_buff	buff:ultimate	味方全体。SPD+50%、回避+20pt、与ダメージ+25%・3行動。
+skill	V2-dark_knight-A01	dark_knight	attack	keep_authored_effect	敵単体。武器100%。最大HP10%消費。係数1.8。
+skill	V2-dark_knight-A02	dark_knight	attack	keep_authored_effect	敵単体。武器100%。係数1.2。実HPダメージ20%吸収。
+skill	V2-dark_knight-A03	dark_knight	attack	keep_authored_effect	敵単体。武器50%＋固定闇50%。係数1。恐怖（基礎付与率40%）（3対象行動）。
+skill	V2-dark_knight-A04	dark_knight	self_buff	buff:cut	自身。最大HP8%消費。直接被害-30%（3対象行動）。
+skill	V2-dark_knight-A05	dark_knight	attack	keep_authored_effect	敵単体。武器100%。係数1.2。自身HP50%以下で威力1.5倍。
+skill	V2-dark_knight-A06	dark_knight	heal	keep_authored_effect	自身。係数0.1。自己HP割合回復。回復阻害・最大HP上限を適用。MND基礎回復用の補正は適用しない。
+skill	V2-dark_knight-A07	dark_knight	attack	debuff:standard	敵単体。武器100%。係数1。STR低下20%（基礎付与率85%）（3対象行動）。
+skill	V2-dark_knight-A08	dark_knight	attack	keep_authored_effect	敵単体。武器50%＋固定闇50%。最大HP20%消費。係数2.5。
+skill	V2-dark_knight-P01	dark_knight	passive	keep_passive	自身・効果対象。HP消費技ダメージ+25%。
+skill	V2-dark_knight-P02	dark_knight	passive	keep_passive	自身・効果対象。最大HP+25%。
+skill	V2-dark_knight-P03	dark_knight	passive	keep_passive	自身・効果対象。HP吸収量+25%。
+skill	V2-dark_knight-P04	dark_knight	passive	keep_passive	自分のHPが最大値の30%以下のとき、与ダメージ+35%。
+skill	V2-dark_knight-P05	dark_knight	passive	keep_passive	自身・効果対象。闇属性武器部分+20%。
+skill	V2-dark_knight-P06	dark_knight	passive	keep_passive	自身・効果対象。最大HP5%消費。武器ダメージ+35%。
+skill	V2-dark_knight-P07	dark_knight	passive	keep_passive	自身・効果対象。通常攻撃の実HPダメージ10%吸収。
+skill	V2-dark_knight-P08	dark_knight	passive	keep_passive	恐怖状態の敵へのダメージ+30%。
+skill	V2-dark_knight-U01	dark_knight	attack	keep_authored_effect	敵単体。W×4.0、武器50%＋闇50%、実HPダメージ40%吸収（最大HP50%まで）。
+skill	V2-demon_lord-A01	demon_lord	attack	keep_authored_effect	敵単体。炎・闇100%。なし（有効な対象が必要）。係数1.6。
+skill	V2-demon_lord-A02	demon_lord	attack	keep_authored_effect	敵単体。武器50%＋固定闇50%。なし（有効な対象が必要）。係数1.2。
+skill	V2-demon_lord-A03	demon_lord	party_buff	keep_authored_effect	味方全体。なし（有効な対象が必要）。係数0.85。魔法専用障壁（3対象行動）。
+skill	V2-demon_lord-A04	demon_lord	attack	keep_authored_effect	敵単体。闇100%。なし（有効な対象が必要）。係数2.2。
+skill	V2-demon_lord-A05	demon_lord	attack	keep_authored_effect	敵単体。闇100%。なし（有効な対象が必要）。係数1.6。実HPダメージ20%吸収。
+skill	V2-demon_lord-A06	demon_lord	utility	keep_authored_effect	敵単体。なし（有効な対象が必要）。恐怖（基礎付与率80%）（3対象行動）・死の宣告（別判定 基礎15%・3行動）。
+skill	V2-demon_lord-A07	demon_lord	self_buff	keep_authored_effect	自身。なし（有効な対象が必要）。魔法MP+30%（同期間）。魔法ダメージ+40%（3対象行動）。
+skill	V2-demon_lord-A08	demon_lord	attack	keep_authored_effect	敵全体。炎・闇100%。なし（有効な対象が必要）。係数1.45。
+skill	V2-demon_lord-A09	demon_lord	attack	keep_authored_effect	敵単体。闇100%。なし（有効な対象が必要）。係数3.2。
+skill	V2-demon_lord-P01	demon_lord	passive	keep_passive	自身・効果対象。なし（有効な対象が必要）。闇魔法部分+25%。
+skill	V2-demon_lord-P02	demon_lord	passive	keep_passive	自身・効果対象。なし（有効な対象が必要）。最大MP+25%。
+skill	V2-demon_lord-P03	demon_lord	passive	keep_passive	自身・効果対象。なし（有効な対象が必要）。魔法被害-20%。
+skill	V2-demon_lord-P04	demon_lord	passive	keep_passive	自身・効果対象。基礎MP18以上。攻撃魔法+25%。
+skill	V2-demon_lord-P05	demon_lord	passive	keep_passive	自身・効果対象。なし（有効な対象が必要）。闇・炎耐性各+20pt。
+skill	V2-demon_lord-P06	demon_lord	passive	keep_passive	自身・効果対象。MPを実際に払う通常攻撃魔法のみ。軽減後の対象魔法MP+30%（追加分は軽減不可）。攻撃魔法+30%。
+skill	V2-demon_lord-U01	demon_lord	self_buff	keep_authored_effect	自身。魔王化、魔法ダメージ+80%、MAG+25%、魔法MP消費+40%・3行動。
+skill	V2-dragoon-A01	dragoon	attack	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数1.2。
+skill	V2-dragoon-A02	dragoon	jump	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数2.4。次の自発行動機会に落下攻撃。
+skill	V2-dragoon-A03	dragoon	attack	keep_authored_effect	敵単体。武器50%＋固定雷50%。係数1.2。
+skill	V2-dragoon-A04	dragoon	attack	keep_authored_effect	敵最大4体。武器50%＋固定風50%。係数1.1。
+skill	V2-dragoon-A05	dragoon	attack	keep_authored_effect	敵単体。武器100%。係数1.4。竜特効+30%・DEF貫通20%。
+skill	V2-dragoon-A06	dragoon	self_buff	keep_authored_effect	自身。次の跳躍攻撃の固有威力×1.6。
+skill	V2-dragoon-A07	dragoon	self_buff	buff:cut	自身。物理被害-30%（3対象行動）。
+skill	V2-dragoon-A08	dragoon	attack	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数1。竜特効+30%・封印（基礎付与率40%）（3対象行動）。
+skill	V2-dragoon-A09	dragoon	attack	keep_authored_effect	敵単体。武器50%＋固定雷50%。係数1.6。
+skill	V2-dragoon-P01	dragoon	passive	keep_passive	自身・効果対象。自己最大HP5%回復。
+skill	V2-dragoon-P02	dragoon	passive	keep_passive	自身・効果対象。槍攻撃+15%。
+skill	V2-dragoon-P03	dragoon	passive	keep_passive	自身・効果対象。直接被害-20%。
+skill	V2-dragoon-P04	dragoon	passive	keep_passive	自身・効果対象。跳躍MP-20%。
+skill	V2-dragoon-P05	dragoon	passive	keep_passive	自身・効果対象。跳躍攻撃+25%。
+skill	V2-dragoon-P06	dragoon	passive	keep_passive	自身・効果対象。竜特効+25%。
+skill	V2-dragoon-U01	dragoon	jump	buff:ultimate_cut	敵単体。跳躍し次の行動機会にW×6.0、武器50%＋雷50%、着地後直接被害30%軽減・3行動。
+skill	V2-druid-A01	druid	ally_buff	keep_recovery_count	味方単体。係数0.3。経過した有効回復1回ごと回復倍率+0.15H（加算は最大3回）。継続回復の回数延長は共有上限内。
+skill	V2-druid-A02	druid	attack	keep_authored_effect	敵単体。土100%。係数1.2。
+skill	V2-druid-A03	druid	attack	keep_authored_effect	敵単体。水100%。係数1.2。
+skill	V2-druid-A04	druid	ally_buff	keep_authored_effect	味方単体。対象の既存継続回復量+30%（3対象行動、再付与は持続延長のみ）。
+skill	V2-druid-A05	druid	status	keep_authored_effect	敵最大4体。束縛（基礎付与率90%）（2対象行動）。
+skill	V2-druid-A06	druid	ally_buff	keep_recovery_count	味方単体。係数0.4。（3対象行動）。
+skill	V2-druid-A07	druid	self_buff	keep_authored_effect	自身。獣化モード・DEF+20%（3対象行動）。
+skill	V2-druid-A08	druid	attack	keep_authored_effect	敵単体。打撃100%。係数1.6。獣化時威力1.3倍。
+skill	V2-druid-A09	druid	attack	keep_authored_effect	敵全体。打撃100%。係数1.1。獣化時恐怖（基礎付与率40%）（3対象行動）。
+skill	V2-druid-A10	druid	party_buff	keep_recovery_count	味方全体。係数0.5。（3対象行動）。
+skill	V2-druid-P01	druid	passive	keep_passive	自身・効果対象。継続回復量+25%。
+skill	V2-druid-P02	druid	passive	keep_passive	自身・効果対象。土・水魔法部分+15%。
+skill	V2-druid-P03	druid	passive	keep_passive	自身・効果対象。直接被害-20%。
+skill	V2-druid-P04	druid	passive	keep_passive	自身・効果対象。継続回復回数+1回。
+skill	V2-druid-P05	druid	passive	keep_passive	自身・効果対象。獣化攻撃+25%。
+skill	V2-druid-P06	druid	passive	keep_passive	自身・効果対象。対象直接被害-10%（1対象行動）。
+skill	V2-druid-P07	druid	passive	keep_passive	自身・効果対象。即時回復量-30%。継続回復量+50%。
+skill	V2-druid-P08	druid	passive	keep_passive	自身・効果対象。植物特効+25%。
+skill	V2-druid-U01	druid	party_buff	keep_recovery_count	敵・味方全体。全体H×1.1継続4回、敵全体束縛90%・2行動。
+skill	V2-elementalist-A01	elementalist	self_buff	keep_authored_effect	自身。戦場の風属性ダメージ+20%・味方風耐性+15pt（3対象行動）。
+skill	V2-elementalist-A02	elementalist	self_buff	keep_authored_effect	自身。戦場の土属性ダメージ+20%・味方土耐性+15pt（3対象行動）。
+skill	V2-elementalist-A03	elementalist	self_buff	keep_authored_effect	自身。戦場の水属性ダメージ+20%・味方水耐性+15pt（3対象行動）。
+skill	V2-elementalist-A04	elementalist	attack	keep_authored_effect	敵単体。風100%。倍率1.2。
+skill	V2-elementalist-A05	elementalist	attack	keep_authored_effect	敵単体。土100%。倍率1.2。
+skill	V2-elementalist-A06	elementalist	attack	keep_authored_effect	敵単体。水100%。倍率1.2。
+skill	V2-elementalist-A07	elementalist	party_buff	buff:standard	味方全体。場の属性耐性+30pt（3対象行動）。
+skill	V2-elementalist-A08	elementalist	attack	keep_authored_effect	敵全体。場の属性100%。倍率2。場を消費。
+skill	V2-elementalist-A09	elementalist	attack	keep_authored_effect	敵全体。風・土・水100%。倍率1.1。
+skill	V2-elementalist-A10	elementalist	debuff	debuff:standard	敵単体。指定属性耐性低下20pt（基礎付与率85%）（3対象行動）。
+skill	V2-elementalist-A11	elementalist	attack	keep_authored_effect	敵全体。水100%。倍率1.45。
+skill	V2-elementalist-A12	elementalist	party_buff	keep_authored_effect	味方全体。倍率0.85。指定属性専用（3対象行動）。
+skill	V2-elementalist-P01	elementalist	passive	keep_passive	自身・効果対象。場と同じ属性部分+20%。
+skill	V2-elementalist-P02	elementalist	passive	keep_passive	自身・効果対象。風・土・水の魔法部分+15%。
+skill	V2-elementalist-P03	elementalist	passive	keep_passive	自身・効果対象。場の持続+1行動。
+skill	V2-elementalist-P04	elementalist	passive	keep_passive	自身・効果対象。属性魔法MP-15%。
+skill	V2-elementalist-P05	elementalist	passive	keep_passive	自身・効果対象。風部分。風属性部分+20%。
+skill	V2-elementalist-P06	elementalist	passive	keep_passive	自身・効果対象。土部分。土属性部分+20%。
+skill	V2-elementalist-P07	elementalist	passive	keep_passive	自身・効果対象。水部分。水属性部分+20%。
+skill	V2-elementalist-P08	elementalist	passive	keep_passive	自身・効果対象。精霊特効+25%。
+skill	V2-elementalist-U01	elementalist	attack	buff:ultimate	敵全体。M×2.8、風土水から選択、場と同属性×1.25、全体該当属性耐性+40pt・3行動。
+skill	V2-executioner-A01	executioner	attack	keep_authored_effect	敵単体。武器100%。係数1.2。
+skill	V2-executioner-A02	executioner	attack	keep_authored_effect	敵単体。武器50%＋固定斬撃50%。係数1。出血（基礎付与率40%）（3対象行動）。
+skill	V2-executioner-A03	executioner	self_buff	keep_authored_effect	自身。次の武器攻撃会心+20pt・次の同攻撃の固有威力×1.5。
+skill	V2-executioner-A04	executioner	attack	keep_authored_effect	敵最大4体。武器100%。係数1.1。
+skill	V2-executioner-A05	executioner	attack	keep_authored_effect	敵単体。武器50%＋固定闇50%。係数1.2。
+skill	V2-executioner-A06	executioner	status	keep_authored_effect	敵単体。恐怖（基礎付与率80%）（3対象行動）。
+skill	V2-executioner-A07	executioner	attack	keep_authored_effect	敵単体。武器50%＋固定斬撃50%。係数1.6。敵HP50%以下威力1.25倍・30%以下1.5倍。
+skill	V2-executioner-A08	executioner	attack	keep_authored_effect	敵単体。武器100%。係数1.4。撃破時別敵へ0.8倍追撃。
+skill	V2-executioner-P01	executioner	passive	keep_passive	自身・効果対象。ダメージ+30%。
+skill	V2-executioner-P02	executioner	passive	keep_passive	自身・効果対象。単発武器攻撃+20%。
+skill	V2-executioner-P03	executioner	passive	keep_passive	自身・効果対象。ダメージ+30%。
+skill	V2-executioner-P04	executioner	passive	keep_passive	自身・効果対象。次攻撃ダメージ+25%。
+skill	V2-executioner-P05	executioner	passive	keep_passive	自身・効果対象。出血付与率+50%。
+skill	V2-executioner-P06	executioner	passive	keep_passive	自身・効果対象。0.4倍追撃。
+skill	V2-executioner-P07	executioner	passive	keep_passive	自身・効果対象。巨人特効+25%。
+skill	V2-executioner-U01	executioner	attack	keep_authored_effect	敵単体。W×3.0、敵HP30%以下×1.8。
+skill	V2-gambler-A01	gambler	attack	keep_authored_effect	敵単体。武器100%。係数1.2。命中+10pt。
+skill	V2-gambler-A02	gambler	attack	keep_authored_effect	敵単体。武器100%。係数1.2。成功基礎50%で威力2倍、失敗0.5倍。成功率補正込みの上限65%を比較。
+skill	V2-gambler-A03	gambler	self_buff	keep_authored_effect	自身。次の賭け失敗時の最低威力（基礎倍率に対する割合）80%。
+skill	V2-gambler-A04	gambler	attack	keep_authored_effect	敵単体。武器50%＋固定雷50%。係数1.2。成功基礎50%で威力2倍、失敗0.5倍。成功率補正込みの上限65%を比較。
+skill	V2-gambler-A05	gambler	self_buff	buff:cut	自身。直接被害-20%（3対象行動）。
+skill	V2-gambler-A06	gambler	attack	keep_authored_effect	敵単体。武器100%。係数1.2。成功基礎30%で威力3.5倍、失敗0.4倍。成功率補正込みの上限65%を比較。
+skill	V2-gambler-A07	gambler	attack	keep_authored_effect	敵単体。武器100%。係数1.2。直前の賭け失敗時威力1.5倍。
+skill	V2-gambler-A08	gambler	attack	keep_authored_effect	敵単体。武器100%。係数1.2。会心+20pt。
+skill	V2-gambler-A09	gambler	ally_buff	buff:standard	味方単体。LUK+30%（3対象行動）。
+skill	V2-gambler-P01	gambler	passive	keep_passive	自身・効果対象。賭け成功率+10pt。
+skill	V2-gambler-P02	gambler	passive	keep_passive	自身・効果対象。LUK+20%。
+skill	V2-gambler-P03	gambler	passive	keep_passive	自身・効果対象。最大MP2%回復。
+skill	V2-gambler-P04	gambler	passive	keep_passive	自身・効果対象。失敗時威力+20%。
+skill	V2-gambler-P05	gambler	passive	keep_passive	自身・効果対象。次攻撃+25%。
+skill	V2-gambler-P06	gambler	passive	keep_passive	自身・効果対象。非会心ダメージ-25%。会心ダメージ+40%。
+skill	V2-gambler-U01	gambler	attack	keep_authored_effect	敵単体。W×3.0、成功×2.2（6.6倍）、失敗×0.7（2.1倍）、基礎成功40%・LUK補正最大65%。
+skill	V2-gladiator-A01	gladiator	debuff	keep_authored_effect	敵単体。標的指定・挑発（基礎付与率90%）（2対象行動）。
+skill	V2-gladiator-A02	gladiator	attack	keep_authored_effect	敵単体。武器100%。係数1.2。
+skill	V2-gladiator-A03	gladiator	self_buff	keep_authored_effect	自身。回避+10pt・回避時0.7倍反撃（3対象行動、敵1行動につき1回）。
+skill	V2-gladiator-A04	gladiator	attack	keep_authored_effect	敵単体。武器100%。係数1.4。DEF貫通25%。
+skill	V2-gladiator-A05	gladiator	attack	keep_authored_effect	敵単体。武器50%＋固定打撃50%。係数0.9。スタン（基礎付与率30%）（1対象行動）。
+skill	V2-gladiator-A06	gladiator	self_buff	buff:cut	自身。直接被害-20%（3対象行動）。
+skill	V2-gladiator-A07	gladiator	self_buff	keep_authored_effect	自身。標的への命中・回避各+10pt（3対象行動）。
+skill	V2-gladiator-A08	gladiator	attack	keep_authored_effect	敵単体。武器100%。係数1.6。標的威力1.4倍。
+skill	V2-gladiator-A09	gladiator	self_buff	keep_authored_effect	自身。次の被弾時0.8倍反撃。
+skill	V2-gladiator-P01	gladiator	passive	keep_passive	自身・効果対象。標的への与ダメージ+20%・被害-10%。
+skill	V2-gladiator-P02	gladiator	passive	keep_passive	自身・効果対象。HP・DEF各+10%。
+skill	V2-gladiator-P03	gladiator	passive	keep_passive	自身・効果対象。反撃ダメージ+25%。
+skill	V2-gladiator-P04	gladiator	passive	keep_passive	自身・効果対象。直接被害-15%。
+skill	V2-gladiator-P05	gladiator	passive	keep_passive	攻撃回避時、0.7倍反撃（自動反撃は1巡3回まで）。
+skill	V2-gladiator-P06	gladiator	passive	keep_passive	自身・効果対象。反撃ダメージ+40%。
+skill	V2-gladiator-P07	gladiator	passive	keep_passive	自身・効果対象。剣二刀流解放。
+skill	V2-gladiator-P08	gladiator	passive	keep_passive	自身・効果対象。人型特効+25%。
+skill	V2-gladiator-U01	gladiator	attack	keep_authored_effect	敵単体。W×3.2、指定敵への与ダメージ+45%、同敵からの直接被害-30%・3行動。
+skill	V2-gunner-A01	gunner	attack	keep_authored_effect	敵単体。武器100%。係数1.2。命中+15pt。
+skill	V2-gunner-A02	gunner	attack	keep_authored_effect	敵単体。武器50%＋固定炎50%。係数1。火傷（基礎付与率40%）（3対象行動）。
+skill	V2-gunner-A03	gunner	attack	keep_authored_effect	敵単体。武器50%＋固定雷50%。係数1。麻痺（基礎付与率30%）（3対象行動）。
+skill	V2-gunner-A04	gunner	attack	debuff:standard	敵単体。武器100%。係数1。STR低下20%（基礎付与率85%）（3対象行動）。
+skill	V2-gunner-A05	gunner	attack	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数1.4。DEF貫通25%。
+skill	V2-gunner-A06	gunner	self_buff	keep_authored_effect	自身。次射撃の命中・会心各+15pt。
+skill	V2-gunner-A07	gunner	attack	keep_authored_effect	敵全体。武器100%。係数1.1。
+skill	V2-gunner-A08	gunner	attack	keep_authored_effect	敵単体。武器100%。係数1.6。3ヒット（合計）。
+skill	V2-gunner-A09	gunner	attack	keep_authored_effect	敵単体。武器100%。係数1.2。未行動敵へ威力1.3倍。
+skill	V2-gunner-P01	gunner	passive	keep_passive	自身・効果対象。命中+10pt。
+skill	V2-gunner-P02	gunner	passive	keep_passive	自身・効果対象。DEX+20%。
+skill	V2-gunner-P03	gunner	passive	keep_passive	自身・効果対象。射撃MP-20%。
+skill	V2-gunner-P04	gunner	passive	keep_passive	自身・効果対象。DEF貫通+10pt。
+skill	V2-gunner-P05	gunner	passive	keep_passive	自身・効果対象。射撃ダメージ+25%。
+skill	V2-gunner-P06	gunner	passive	keep_passive	自身・効果対象。銃二刀流解放。
+skill	V2-gunner-P07	gunner	passive	keep_passive	自身・効果対象。通常攻撃で麻痺（基礎付与率10%）（3対象行動）。
+skill	V2-gunner-U01	gunner	attack	keep_authored_effect	敵単体。W×3.8合計4ヒット、武器50%＋雷50%、DEF貫通30%、麻痺40%。
+skill	V2-hero-A01	hero	attack	keep_authored_effect	敵単体。武器50%＋固定光50%。なし（有効な対象が必要）。係数1.2。
+skill	V2-hero-A02	hero	ally_buff	keep_authored_effect	味方単体。なし（有効な対象が必要）。指定味方を護衛（3対象行動、敵1行動につき1回）。
+skill	V2-hero-A03	hero	heal	keep_authored_effect	味方単体。なし（有効な対象が必要）。係数1。追加効果なし。
+skill	V2-hero-A04	hero	attack	keep_authored_effect	敵単体。武器100%。通常時は基礎威力で使用可。条件成立時のみ追加倍率：2ヒット・瀕死味方ありで威力補正。係数1.6。2ヒット・瀕死味方ありで威力1.4倍。
+skill	V2-hero-A05	hero	party_buff	keep_authored_effect	味方全体。なし（有効な対象が必要）。係数0.85。（3対象行動）。
+skill	V2-hero-A06	hero	attack	keep_authored_effect	敵最大4体。武器50%＋固定雷50%。なし（有効な対象が必要）。係数1.1。
+skill	V2-hero-A07	hero	revive	keep_authored_effect	味方単体。なし（有効な対象が必要）。HP60%で蘇生。
+skill	V2-hero-A08	hero	attack	keep_authored_effect	敵単体。武器100%。通常時は基礎威力で使用可。条件成立時のみ追加倍率：味方HP30%以下または戦闘不能ありで威力補正。係数1.6。味方HP30%以下または戦闘不能ありで威力1.5倍。
+skill	V2-hero-A09	hero	ally_buff	keep_authored_effect	味方単体。なし（有効な対象が必要）。係数1.5。対象HP30%以下で防護量1.3倍（3対象行動）。
+skill	V2-hero-P01	hero	passive	keep_passive	自身・効果対象。初巡。与ダメージ+20%。
+skill	V2-hero-P02	hero	passive	keep_passive	自身・効果対象。なし（有効な対象が必要）。STR・HP各+10%。
+skill	V2-hero-P03	hero	passive	keep_passive	自身・効果対象。護衛成功後。次の武器攻撃+30%。
+skill	V2-hero-P04	hero	passive	keep_passive	自身・効果対象。なし（有効な対象が必要）。致命傷をHP10%で耐える（1戦1回）。
+skill	V2-hero-P05	hero	passive	keep_passive	自身・効果対象。味方戦闘不能あり。与ダメージ+30%。
+skill	V2-hero-P06	hero	passive	keep_passive	自身・効果対象。味方HP30%以下あり。与ダメージ+25%。
+skill	V2-hero-U01	hero	attack	keep_authored_effect	敵単体・味方全体。W×3.5、武器50%＋光50%、全体H×1.5回復、味方瀕死または戦闘不能時攻撃×1.4。
+skill	V2-hexer-A01	hexer	utility	keep_authored_effect	個別対象単体。対象の次3行動終了時に闇MAG×0.4ダメージ（3対象行動）。
+skill	V2-hexer-A02	hexer	attack	keep_authored_effect	敵単体。闇・土100%。係数1.2。
+skill	V2-hexer-A03	hexer	debuff	debuff:standard	敵単体。STR低下20%（基礎付与率85%）（3対象行動）。
+skill	V2-hexer-A04	hexer	debuff	debuff:standard	敵単体。MAG低下20%（基礎付与率85%）（3対象行動）。
+skill	V2-hexer-A05	hexer	debuff	debuff:standard	敵単体。SPD低下20%（基礎付与率85%）（3対象行動）。
+skill	V2-hexer-A06	hexer	status	keep_authored_effect	敵単体。沈黙（基礎付与率80%）（3対象行動）。
+skill	V2-hexer-A07	hexer	debuff	debuff:standard	敵単体。DEF・RES各低下20%（基礎付与率85%）（3対象行動）。
+skill	V2-hexer-A08	hexer	debuff	debuff:standard	敵全体。STR・MAG各低下20%（基礎付与率85%）（3対象行動）。
+skill	V2-hexer-A09	hexer	status	keep_authored_effect	敵単体。呪い（基礎付与率60%）（3対象行動）。
+skill	V2-hexer-P01	hexer	passive	keep_passive	自身・効果対象。呪印ダメージ+25%。
+skill	V2-hexer-P02	hexer	passive	keep_passive	自身・効果対象。デバフ効果量+15%。
+skill	V2-hexer-P03	hexer	passive	keep_passive	自身・効果対象。継続ダメージ+30%。
+skill	V2-hexer-P04	hexer	passive	keep_passive	自身・効果対象。デバフ持続+1行動。
+skill	V2-hexer-P05	hexer	passive	keep_passive	自身・効果対象。全異常耐性+15pt。
+skill	V2-hexer-P06	hexer	passive	keep_passive	自身・効果対象。直接攻撃-25%。デバフ効果量+30%。
+skill	V2-hexer-U01	hexer	utility	debuff:ultimate	敵全体。STR/MAG/DEF/RES各30%低下・基礎85%、呪印M×0.5闇ダメージを対象行動終了時・3行動。
+skill	V2-hunter-A01	hunter	attack	keep_authored_effect	命中しやすい武器攻撃。
+skill	V2-hunter-A02	hunter	utility	keep_authored_effect	敵1体の弱点と耐性を調べる。
+skill	V2-hunter-A03	hunter	attack	keep_authored_effect	武器・刺突の複合攻撃。束縛を狙う。
+skill	V2-hunter-A04	hunter	attack	keep_authored_effect	武器・刺突の複合攻撃。睡眠を狙う。
+skill	V2-hunter-A05	hunter	attack	keep_authored_effect	武器・風の複合属性で敵1体を攻撃。
+skill	V2-hunter-A06	hunter	attack	keep_authored_effect	敵を最大4体選び、弓で攻撃。
+skill	V2-hunter-A07	hunter	attack	keep_authored_effect	DEXを使った罠で敵1体を打撃し、束縛を狙う。
+skill	V2-hunter-A08	hunter	attack	keep_authored_effect	獣・鳥に強い武器攻撃。
+skill	V2-hunter-A09	hunter	attack	keep_authored_effect	弓で最大4体を攻撃し、DEFの一部を無視する。
+skill	V2-hunter-A10	hunter	attack	debuff:standard	敵1体への武器攻撃。SPD低下を狙う。
+skill	V2-hunter-P01	hunter	passive	keep_passive	獣・鳥へのダメージを増やす。
+skill	V2-hunter-P02	hunter	passive	keep_passive	弱点を突いた属性部分のダメージを増やす。
+skill	V2-hunter-P03	hunter	passive	keep_passive	束縛された敵へのダメージを増やす。
+skill	V2-hunter-P04	hunter	passive	keep_passive	罠のダメージを増やす。
+skill	V2-hunter-P05	hunter	passive	keep_passive	通常攻撃で弱点を突くと、自身のMPを追加回復する。
+skill	V2-hunter-P06	hunter	passive	keep_passive	弓の命中率を上げる。
+skill	V2-hunter-P07	hunter	passive	keep_passive	刺突属性部分のダメージを増やす。
+skill	V2-hunter-P08	hunter	passive	keep_passive	通常攻撃で弱点を突くと、一回追撃する。
+skill	V2-hunter-U01	hunter	utility	keep_authored_effect	敵1体を標的にし、味方の対標的ダメージを3行動上げる。弱点・耐性も調べる。
+skill	V2-jester-A01	jester	self_buff	keep_authored_effect	自身。囮1体展開（耐久=使用者最大HP40%）（3対象行動）。
+skill	V2-jester-A02	jester	attack	keep_authored_effect	敵単体。風100%。係数1.2。
+skill	V2-jester-A03	jester	ally_buff	keep_authored_effect	味方単体。囮の護衛対象変更。
+skill	V2-jester-A04	jester	status	keep_authored_effect	敵単体。暗闇（基礎付与率90%）（3対象行動）。
+skill	V2-jester-A05	jester	status	keep_authored_effect	敵単体。混乱（基礎付与率60%）（2対象行動）。
+skill	V2-jester-A06	jester	status	keep_authored_effect	敵全体。暗闇（基礎付与率90%）（3対象行動）。
+skill	V2-jester-A07	jester	self_buff	keep_authored_effect	随伴物単体。係数1。随伴物の耐久回復。試遊では自分の展開中の囮を修復。
+skill	V2-jester-A08	jester	attack	keep_authored_effect	敵全体。闇100%。囮を消費。係数1.1。混乱（基礎付与率30%）（2対象行動）。
+skill	V2-jester-A09	jester	utility	keep_authored_effect	敵単体。挑発（基礎付与率90%）（2対象行動）。
+skill	V2-jester-P01	jester	passive	keep_passive	自身・効果対象。囮耐久+25%。
+skill	V2-jester-P02	jester	passive	keep_passive	自身・効果対象。SPD+10%・回避+5pt。
+skill	V2-jester-P03	jester	passive	keep_passive	自身・効果対象。暗闇・混乱付与率+25%。
+skill	V2-jester-P04	jester	passive	keep_passive	自身・効果対象。挑発付与率+50%。
+skill	V2-jester-P05	jester	passive	keep_passive	自身・効果対象。自身回避+10pt（1対象行動）。
+skill	V2-jester-U01	jester	party_buff	keep_authored_effect	敵・味方全体。敵全体暗闇90%・混乱50%・2行動、味方全体B×1.0障壁。
+skill	V2-knight-A01	knight	ally_buff	keep_special_clock	指定した味方への単体直接攻撃を3対象行動の間、敵1行動につき1回引き受ける。
+skill	V2-knight-A02	knight	party_buff	buff:standard	味方全員のDEFを3行動上げる。
+skill	V2-knight-A03	knight	attack	keep_authored_effect	盾で敵1体を打撃し、スタンを狙う。
+skill	V2-knight-A04	knight	self_buff	keep_special_clock	3行動の間、直接物理攻撃を受けると敵1行動につき1回反撃する。
+skill	V2-knight-A05	knight	self_buff	buff:cut	自身の直接被害を3行動軽減する。
+skill	V2-knight-A06	knight	status	keep_authored_effect	敵1体を2行動挑発し、単体攻撃を自身へ向ける。
+skill	V2-knight-A07	knight	attack	debuff:standard	敵1体を攻撃し、SPD低下を狙う。
+skill	V2-knight-A08	knight	attack	keep_authored_effect	敵1体を攻撃。直前に味方をかばっていると威力が上がる。
+skill	V2-knight-A09	knight	self_buff	buff:standard	自身のDEF・RESを3行動上げる。
+skill	V2-knight-P01	knight	passive	keep_passive	HP30%以下の味方への単体直接攻撃を1巡2回までかばう。
+skill	V2-knight-P02	knight	passive	keep_passive	自身のDEFと最大HPを上げる。
+skill	V2-knight-P03	knight	passive	keep_passive	味方をかばうたび自身のDEFを上げる。3段階まで。
+skill	V2-knight-P04	knight	passive	keep_passive	味方をかばう時に受ける直接ダメージを減らす。
+skill	V2-knight-P05	knight	passive	keep_passive	一戦に一度、致命的な直接攻撃を受けても耐える。
+skill	V2-knight-P06	knight	passive	keep_passive	大盾を装備中、直接物理ダメージを減らす。
+skill	V2-knight-U01	knight	party_buff	buff:ultimate_cut	味方全員の直接被害を3行動軽減し、単体直接攻撃を敵1行動につき1回かばう。
+skill	V2-machinist-A01	machinist	self_buff	keep_authored_effect	自身。機械1体展開（耐久=使用者最大HP50%・毎巡STR×0.4攻撃）（3対象行動）。
+skill	V2-machinist-A02	machinist	attack	keep_authored_effect	敵単体。打撃100%。係数1.4。機械攻撃。
+skill	V2-machinist-A03	machinist	ally_buff	keep_authored_effect	味方単体。機械が指定味方の単体直接被害を肩代わり（3対象行動、敵1行動につき1回）。
+skill	V2-machinist-A04	machinist	self_buff	keep_authored_effect	自身。機械攻撃または耐久+30%（3対象行動）。
+skill	V2-machinist-A05	machinist	attack	keep_authored_effect	敵単体。武器50%＋固定打撃50%。係数1。機械耐久20%回復・スタン（基礎付与率15%）（1対象行動）。
+skill	V2-machinist-A06	machinist	attack	keep_authored_effect	敵全体。炎100%。係数1.1。機械攻撃。
+skill	V2-machinist-A07	machinist	ally_buff	keep_authored_effect	随伴物単体。係数1。随伴物耐久回復。
+skill	V2-machinist-A08	machinist	self_buff	keep_authored_effect	自身。機械最大耐久20%消費。機械攻撃+40%（2対象行動）。
+skill	V2-machinist-A09	machinist	attack	keep_authored_effect	敵全体。炎100%。係数2。機械を消費。
+skill	V2-machinist-P01	machinist	passive	keep_passive	自身・効果対象。随伴修復量+25%。
+skill	V2-machinist-P02	machinist	passive	keep_passive	自身・効果対象。スタン付与率+50%。
+skill	V2-machinist-P03	machinist	passive	keep_passive	自身・効果対象。機械MP-20%。
+skill	V2-machinist-P04	machinist	passive	keep_passive	自身・効果対象。機械追撃ダメージ+25%。
+skill	V2-machinist-P05	machinist	passive	keep_passive	自身・効果対象。機械の弱点属性部分+20%。
+skill	V2-machinist-P06	machinist	passive	keep_passive	自身・効果対象。機械耐久消費-20%。
+skill	V2-machinist-P07	machinist	passive	keep_passive	自身・効果対象。機械・ゴーレム特効+25%。
+skill	V2-machinist-U01	machinist	attack	keep_authored_effect	敵全体。（STR50%＋DEX50%＋適格共通装備補助50%）×2.5打撃雷、強化機械展開または全修復、機械攻撃+40%・3行動。
+skill	V2-merchant-A01	merchant	ally_buff	keep_authored_effect	味方単体。対象最大MP15%生成（遠征生成予算の範囲内）。
+skill	V2-merchant-A02	merchant	ally_buff	keep_authored_effect	味方単体。実譲渡MPを使用者が負担（軽減不可）。対象最大MP20%譲渡（使用者が実譲渡分を負担）。
+skill	V2-merchant-A03	merchant	ally_buff	buff:standard	味方単体。MP消費-20%（3対象行動）。
+skill	V2-merchant-A04	merchant	party_buff	buff:standard	味方全体。MP消費-20%（3対象行動）。
+skill	V2-merchant-A05	merchant	ally_buff	keep_authored_effect	味方単体。対象の次回MP消費-50%（共通上限、正の消費は最低1、実譲渡・固有追加MPは軽減対象外）。
+skill	V2-merchant-A06	merchant	attack	keep_authored_effect	敵単体。武器100%。係数1.2。
+skill	V2-merchant-A07	merchant	party_buff	keep_authored_effect	味方全体。全体最大MP8%生成（遠征生成予算の範囲内）。
+skill	V2-merchant-P01	merchant	passive	keep_passive	自身・効果対象。MP補給効果+15%（譲渡量は実費）。
+skill	V2-merchant-P02	merchant	passive	keep_passive	自身・効果対象。最大MP+25%。
+skill	V2-merchant-P03	merchant	passive	keep_passive	自身・効果対象。補給基本MP-20%。
+skill	V2-merchant-P04	merchant	passive	keep_passive	自分のMPが最大値の30%以下のとき、消費MP-20%。
+skill	V2-merchant-P05	merchant	passive	keep_passive	味方全体／条件。味方全体MP消費-5%（同効果最大値）。
+skill	V2-merchant-P06	merchant	passive	keep_passive	自身・効果対象。攻撃・回復・支援効果-20%。MP消費-30%。
+skill	V2-merchant-U01	merchant	party_buff	keep_authored_effect	味方全体。最大MP35%回復、遠征MP生成予算を消費。
+skill	V2-monk-A01	monk	attack	keep_authored_effect	敵1体に武器・打撃の複合属性で攻撃。
+skill	V2-monk-A02	monk	attack	keep_authored_effect	敵1体へ2連撃。
+skill	V2-monk-A03	monk	attack	keep_authored_effect	STRを使い、敵1体に無属性の気功攻撃。
+skill	V2-monk-A04	monk	self_buff	keep_authored_effect	次の武器技・気功を強化する。他の行動で効果が切れる。
+skill	V2-monk-A05	monk	self_buff	buff:standard	自身の回避を3行動上げる。
+skill	V2-monk-A06	monk	attack	debuff:standard	武器と打撃の複合攻撃。DEF低下を狙う。
+skill	V2-monk-A07	monk	attack	keep_authored_effect	武器と打撃の複合攻撃。封印を狙う。
+skill	V2-monk-A08	monk	cure	keep_authored_effect	自身の恐怖や混乱などの精神系異常を治す。
+skill	V2-monk-A09	monk	attack	keep_authored_effect	敵1体へ武器・打撃の複合攻撃。直前に別の武器技を使うと強くなる。
+skill	V2-monk-P01	monk	passive	keep_passive	異なる武器技を連続で使うと攻撃を強化する。最大3段階。
+skill	V2-monk-P02	monk	passive	keep_passive	拳・素手の武器攻撃ダメージを増やす。
+skill	V2-monk-P03	monk	passive	keep_passive	自身が状態異常の時、武器技・気功が強くなる。
+skill	V2-monk-P04	monk	passive	keep_passive	気功技の消費MPを減らす。
+skill	V2-monk-P05	monk	passive	keep_passive	自身の最大HPを上げる。
+skill	V2-monk-P06	monk	passive	keep_passive	多段攻撃のダメージを増やす。
+skill	V2-monk-P07	monk	passive	keep_passive	片手の鎚を二刀流に使えるようにする。
+skill	V2-monk-P08	monk	passive	keep_passive	打撃属性部分のダメージを増やす。
+skill	V2-monk-P09	monk	passive	keep_passive	通常攻撃命中後、1回だけ追撃する。
+skill	V2-monk-P10	monk	passive	keep_passive	気功・多段技が強くなる。使うと最大HPの5%を消費する。
+skill	V2-monk-U01	monk	attack	keep_authored_effect	敵1体に4連撃。武器技の連携で威力が上がる。
+skill	V2-necromancer-A01	necromancer	attack	keep_authored_effect	敵単体。闇100%。係数1.2。魂1獲得（最大3）。
+skill	V2-necromancer-A02	necromancer	self_buff	keep_authored_effect	自身。亡霊召喚、魂1消費で攻撃+30%（3対象行動）。
+skill	V2-necromancer-A03	necromancer	attack	keep_authored_effect	敵単体。闇100%。係数1.2。実HPダメージ20%吸収。
+skill	V2-necromancer-A04	necromancer	attack	keep_authored_effect	敵全体。闇100%。係数1.1。
+skill	V2-necromancer-A05	necromancer	attack	keep_authored_effect	敵単体。闇100%。係数1.6。魂1消費可能なら威力1.5倍。
+skill	V2-necromancer-A06	necromancer	status	keep_authored_effect	敵単体。束縛（基礎付与率90%）（2対象行動）。
+skill	V2-necromancer-A07	necromancer	status	keep_authored_effect	敵単体。呪い（基礎付与率60%）（3対象行動）。
+skill	V2-necromancer-A08	necromancer	self_buff	buff:cut	自身。直接被害-20%（3対象行動）。
+skill	V2-necromancer-A09	necromancer	attack	keep_authored_effect	敵全体。闇100%。係数1.45。魂1～3消費、1個につき威力+20%。
+skill	V2-necromancer-A10	necromancer	status	keep_authored_effect	敵単体。死の宣告（基礎付与率30%）（3対象行動）、ボス完全無効。
+skill	V2-necromancer-P01	necromancer	passive	keep_passive	自身・効果対象。魂1獲得（最大3、1自発行動1回）。
+skill	V2-necromancer-P02	necromancer	passive	keep_passive	自身・効果対象。MAG+20%。
+skill	V2-necromancer-P03	necromancer	passive	keep_passive	自身・効果対象。闇耐性+20pt・異常耐性15pt。
+skill	V2-necromancer-P04	necromancer	passive	keep_passive	自身・効果対象。亡霊攻撃+25%。
+skill	V2-necromancer-P05	necromancer	passive	keep_passive	自身・効果対象。魂消費技ダメージ+20%。
+skill	V2-necromancer-P06	necromancer	passive	keep_passive	自身・効果対象。最大MP3%回復。
+skill	V2-necromancer-U01	necromancer	attack	keep_authored_effect	敵全体。M×2.4闇、魂1個につき威力+20%（最大3個消費で3.84倍）、亡霊召喚。
+skill	V2-ninja-A01	ninja	self_buff	keep_authored_effect	自身。分身1回付与（3対象行動）。
+skill	V2-ninja-A02	ninja	self_buff	keep_authored_effect	自身。次の直接被害を分身1回消費で回避。
+skill	V2-ninja-A03	ninja	attack	keep_authored_effect	敵単体。武器50%＋固定斬撃50%。係数1.2。未行動敵へ威力1.3倍。
+skill	V2-ninja-A04	ninja	attack	keep_authored_effect	敵単体。風100%。係数1.2。
+skill	V2-ninja-A05	ninja	attack	keep_authored_effect	敵単体。闇100%。係数1。暗闇（基礎付与率50%）（3対象行動）。
+skill	V2-ninja-A06	ninja	attack	debuff:standard	敵最大4体。刺突100%。係数0.85。SPD低下10%（基礎付与率85%）（3対象行動）。
+skill	V2-ninja-A07	ninja	self_buff	buff:standard	自身。SPD+20%（3対象行動）。
+skill	V2-ninja-A08	ninja	attack	keep_authored_effect	敵単体。武器100%。係数1.6。分身1回消費で0.7倍追撃。
+skill	V2-ninja-P01	ninja	passive	keep_passive	自身・効果対象。分身消費時の追加攻撃+20%。
+skill	V2-ninja-P02	ninja	passive	keep_passive	自身・効果対象。SPD+10%・回避+5pt。
+skill	V2-ninja-P03	ninja	passive	keep_passive	自身・効果対象。忍術ダメージ+20%。
+skill	V2-ninja-P04	ninja	passive	keep_passive	自身・効果対象。直接被害-15%。
+skill	V2-ninja-P05	ninja	passive	keep_passive	自身・効果対象。0.5倍追撃。
+skill	V2-ninja-P06	ninja	passive	keep_passive	攻撃回避時、0.7倍反撃（自動反撃は1巡3回まで）。
+skill	V2-ninja-U01	ninja	attack	keep_authored_effect	敵単体。W×3.2合計4ヒット、武器50%＋闇50%、分身2回・3行動。
+skill	V2-onmyoji-A01	onmyoji	attack	keep_authored_effect	敵単体。光100%。係数1.2。
+skill	V2-onmyoji-A02	onmyoji	attack	keep_authored_effect	敵単体。闇100%。係数1.2。
+skill	V2-onmyoji-A03	onmyoji	ally_buff	buff:standard	味方単体。RES+20%（3対象行動）。
+skill	V2-onmyoji-A04	onmyoji	attack	keep_authored_effect	敵単体。光100%。係数1。敵バフ1個解除。
+skill	V2-onmyoji-A05	onmyoji	status	keep_authored_effect	敵単体。封印（基礎付与率80%）（3対象行動）。
+skill	V2-onmyoji-A06	onmyoji	attack	keep_authored_effect	敵単体。光・闇100%。係数1.6。
+skill	V2-onmyoji-A07	onmyoji	attack	keep_authored_effect	敵単体。選択：光・闇（100%）。係数1.2。直前と反対属性なら威力1.4倍。
+skill	V2-onmyoji-A08	onmyoji	status	keep_authored_effect	敵単体。沈黙（基礎付与率80%）（3対象行動）。
+skill	V2-onmyoji-A09	onmyoji	attack	keep_authored_effect	敵全体。光・闇100%。係数1.1。
+skill	V2-onmyoji-A10	onmyoji	status	keep_authored_effect	敵単体。魔力漏出（基礎付与率80%）（3対象行動）。
+skill	V2-onmyoji-P01	onmyoji	passive	keep_passive	自身・効果対象。光・闇魔法ダメージ+25%。
+skill	V2-onmyoji-P02	onmyoji	passive	keep_passive	自身・効果対象。光・闇魔法部分+15%。
+skill	V2-onmyoji-P03	onmyoji	passive	keep_passive	自身・効果対象。魔法防護量+25%。
+skill	V2-onmyoji-P04	onmyoji	passive	keep_passive	自身・効果対象。符術MP-20%。
+skill	V2-onmyoji-P05	onmyoji	passive	keep_passive	自身・効果対象。光・闇耐性各+20pt。
+skill	V2-onmyoji-P06	onmyoji	passive	keep_passive	自身・効果対象。沈黙・封印付与率+25%。
+skill	V2-onmyoji-P07	onmyoji	passive	keep_passive	自身・効果対象。光部分。光属性部分+20%。
+skill	V2-onmyoji-P08	onmyoji	passive	keep_passive	自身・効果対象。幽霊特効+25%。
+skill	V2-onmyoji-U01	onmyoji	attack	keep_authored_effect	敵・味方全体。M×2.5光闇、敵の解除可能強化と味方能力低下を各1個解除。
+skill	V2-overlord-A01	overlord	attack	keep_authored_effect	敵単体。武器100%。係数1.6。
+skill	V2-overlord-A02	overlord	party_buff	buff:standard	味方全体。武器ダメージ+20%（3対象行動）。
+skill	V2-overlord-A03	overlord	attack	keep_authored_effect	敵単体。武器100%。係数1.6。直前に味方が攻撃した場合威力1.4倍。
+skill	V2-overlord-A04	overlord	self_buff	buff:cut	自身。直接被害-20%（3対象行動）。
+skill	V2-overlord-A05	overlord	ally_buff	keep_authored_effect	味方単体。次の武器攻撃+40%。
+skill	V2-overlord-A06	overlord	attack	keep_authored_effect	敵最大4体。武器50%＋固定炎50%。係数1.1。
+skill	V2-overlord-A07	overlord	attack	keep_authored_effect	敵全体。武器50%＋固定土50%。係数1.45。
+skill	V2-overlord-A08	overlord	party_buff	buff:cut	味方全体。物理被害-20%（3対象行動）。
+skill	V2-overlord-A09	overlord	attack	keep_authored_effect	敵単体。武器100%。係数2.2。自身前回行動から味方攻撃数に応じ威力+10%（最大5回）。
+skill	V2-overlord-P01	overlord	passive	keep_passive	自身・効果対象。STR・HP各+10%。
+skill	V2-overlord-P02	overlord	passive	keep_passive	自身・効果対象。次武器攻撃+25%。
+skill	V2-overlord-P03	overlord	passive	keep_passive	味方全体／条件。味方全体物理被害-5%（同効果最大値）。
+skill	V2-overlord-P04	overlord	passive	keep_passive	味方全体／条件。味方全体武器ダメージ+10%（1対象行動）。
+skill	V2-overlord-P05	overlord	passive	keep_passive	自身・効果対象。0.4倍追撃。
+skill	V2-overlord-P06	overlord	passive	keep_passive	味方全体／条件。味方全体武器ダメージ+10%（同効果最大値）。
+skill	V2-overlord-U01	overlord	attack	buff:ultimate	敵・味方全体。W×2.6全体攻撃、味方全体武器ダメージ+35%、次の武器攻撃のみDEF貫通+20pt・3行動以内。
+skill	V2-paladin-A01	paladin	attack	keep_authored_effect	敵単体。武器50%＋固定光50%。威力1.2倍。
+skill	V2-paladin-A02	paladin	ally_buff	keep_authored_effect	味方単体。（3対象行動）。
+skill	V2-paladin-A03	paladin	ally_buff	keep_authored_effect	味方単体。被弾で障壁が消失した時に0.4倍反撃（3対象行動、同一敵行動につき1回）。
+skill	V2-paladin-A04	paladin	attack	keep_authored_effect	敵単体。武器50%＋固定打撃50%。威力1倍。敵バフ1個解除。
+skill	V2-paladin-A05	paladin	ally_buff	keep_authored_effect	味方単体。対象の既存障壁を更新（3対象行動）。同種残量と今回量の大きい方を採用し、加算しない。
+skill	V2-paladin-A06	paladin	party_buff	buff:standard	味方全体。全異常耐性+20pt（3対象行動）。
+skill	V2-paladin-A07	paladin	party_buff	keep_authored_effect	味方全体。（3対象行動）。
+skill	V2-paladin-A08	paladin	heal	buff:cut	味方単体。威力0.8倍。直接被害-10%（3対象行動）。
+skill	V2-paladin-A09	paladin	attack	keep_authored_effect	敵単体。武器50%＋固定光50%。威力1.2倍。加護中威力1.4倍。
+skill	V2-paladin-P01	paladin	passive	keep_passive	自身の加護が被弾で破壊されるたび、対象最大HP5%回復。
+skill	V2-paladin-P02	paladin	passive	keep_passive	自身・効果対象。防護量+25%。
+skill	V2-paladin-P03	paladin	passive	keep_passive	自身・効果対象。全異常耐性+15pt。
+skill	V2-paladin-P04	paladin	passive	keep_passive	自身・効果対象。自身最大HP10%障壁（3対象行動）。
+skill	V2-paladin-P05	paladin	passive	keep_passive	自身・効果対象。魔法被害-10%。
+skill	V2-paladin-P06	paladin	passive	keep_passive	自身・効果対象。アンデッド特効+25%。
+skill	V2-paladin-U01	paladin	party_buff	keep_authored_effect	味方全体。B×2.0障壁・3行動、各対象の障壁が被弾で消滅するたび対象最大HP15%回復。
+skill	V2-pirate-A01	pirate	attack	keep_authored_effect	敵単体。武器100%。係数1.2。初巡威力1.4倍。
+skill	V2-pirate-A02	pirate	party_buff	keep_authored_effect	味方全体。武器ダメージ+20%（1対象行動）。
+skill	V2-pirate-A03	pirate	attack	keep_authored_effect	敵単体。武器50%＋固定水50%。係数1.2。
+skill	V2-pirate-A04	pirate	status	keep_authored_effect	敵最大4体。恐怖（基礎付与率80%）（3対象行動）。
+skill	V2-pirate-A05	pirate	attack	debuff:standard	敵単体。武器100%。係数1。DEF低下20%（基礎付与率85%）（3対象行動）。
+skill	V2-pirate-A06	pirate	self_buff	buff:standard	自身。SPD+20%（3対象行動）。
+skill	V2-pirate-A07	pirate	attack	keep_authored_effect	敵単体。武器100%。係数1。敵バフ1個解除。
+skill	V2-pirate-A08	pirate	attack	keep_authored_effect	敵全体。武器50%＋固定水50%。係数1.1。敵撃破後威力1.3倍。
+skill	V2-pirate-A09	pirate	attack	debuff:standard	敵単体。武器50%＋固定氷50%。係数1.2。SPD低下20%（基礎付与率85%）（3対象行動）。
+skill	V2-pirate-P01	pirate	passive	keep_passive	自身・効果対象。STR+20%（3対象行動）。
+skill	V2-pirate-P02	pirate	passive	keep_passive	自身・効果対象。STR・HP各+10%。
+skill	V2-pirate-P03	pirate	passive	keep_passive	自身・効果対象。与ダメージ+30%。
+skill	V2-pirate-P04	pirate	passive	keep_passive	自身・効果対象。水・風耐性各+20pt。
+skill	V2-pirate-P05	pirate	passive	keep_passive	自身・効果対象。次攻撃+20%。
+skill	V2-pirate-P06	pirate	passive	keep_passive	自身・効果対象。水棲特効+25%。
+skill	V2-pirate-U01	pirate	attack	buff:ultimate	敵全体。W×2.5、武器50%＋水50%、味方全体武器ダメージ+25%・3行動。
+skill	V2-puppeteer-A01	puppeteer	self_buff	keep_authored_effect	自身。人形1体展開（最大耐久=使用者最大HP50%）（3対象行動）。
+skill	V2-puppeteer-A02	puppeteer	attack	keep_authored_effect	敵単体。無100%。係数1.4。人形攻撃。
+skill	V2-puppeteer-A03	puppeteer	self_buff	keep_authored_effect	自身。人形被害-30%・攻撃-30%（3対象行動）。
+skill	V2-puppeteer-A04	puppeteer	ally_buff	keep_authored_effect	味方単体。人形が指定味方の単体直接被害を肩代わり（3対象行動、敵1行動につき1回）。
+skill	V2-puppeteer-A05	puppeteer	self_buff	keep_authored_effect	随伴物単体。係数1。随伴物を修復。試遊では自分の展開中の人形を修復。
+skill	V2-puppeteer-A06	puppeteer	attack	keep_authored_effect	敵最大4体。打撃100%。係数1.1。人形攻撃。
+skill	V2-puppeteer-A07	puppeteer	status	keep_authored_effect	敵単体。束縛（基礎付与率90%）（2対象行動）。
+skill	V2-puppeteer-A08	puppeteer	party_buff	keep_authored_effect	味方全体。係数0.85。人形による防護（3対象行動）。
+skill	V2-puppeteer-A09	puppeteer	self_buff	keep_authored_effect	自身。攻撃型／防御型を切り替え。
+skill	V2-puppeteer-P01	puppeteer	passive	keep_passive	自身・効果対象。随伴物最大耐久+25%。
+skill	V2-puppeteer-P02	puppeteer	passive	keep_passive	自身・効果対象。MAG+20%。
+skill	V2-puppeteer-P03	puppeteer	passive	keep_passive	自身・効果対象。人形物理被害-20%。
+skill	V2-puppeteer-P04	puppeteer	passive	keep_passive	自身・効果対象。人形攻撃+25%。
+skill	V2-puppeteer-P05	puppeteer	passive	keep_passive	自身・効果対象。随伴修復量+25%。
+skill	V2-puppeteer-P06	puppeteer	passive	keep_passive	自身・効果対象。人形が瀕死味方の被害を肩代わり（1巡2回まで）。
+skill	V2-puppeteer-U01	puppeteer	self_buff	keep_authored_effect	自身。強化人形展開または全修復、人形攻撃+60%、護衛時直接被害-40%・3行動。
+skill	V2-sage-A01	sage	attack	keep_authored_effect	敵単体。選択：炎・氷・風・土・雷・水（100%）。係数1.2。
+skill	V2-sage-A02	sage	attack	keep_authored_effect	敵単体。無100%。係数1.2。
+skill	V2-sage-A03	sage	attack	keep_authored_effect	敵単体。選択：炎・氷・風・土・雷・水（100%）。係数1.2。直前と異属性なら威力1.4倍。
+skill	V2-sage-A04	sage	attack	keep_authored_effect	敵単体。履歴＋選択属性（均等）100%。係数1.6。前回自発魔法属性と今回選択属性を合成。
+skill	V2-sage-A05	sage	ally_buff	keep_authored_effect	味方単体。係数1。指定属性専用（3対象行動）。
+skill	V2-sage-A06	sage	self_buff	buff:standard	自身。攻撃魔法MP-20%（3対象行動）。
+skill	V2-sage-A07	sage	self_buff	keep_authored_effect	自身。次魔法の属性を指定（選択範囲要検証）。試遊では次の自発攻撃魔法を選択した六元素に上書き。
+skill	V2-sage-A08	sage	attack	keep_authored_effect	敵全体。履歴＋選択属性（均等）100%。係数1.45。
+skill	V2-sage-A09	sage	attack	keep_authored_effect	敵単体。履歴＋選択属性（均等）100%。係数2.2。
+skill	V2-sage-P01	sage	passive	keep_passive	自身・効果対象。複合属性魔法+20%。
+skill	V2-sage-P02	sage	passive	keep_passive	自身・効果対象。MAG・最大MP各+10%。
+skill	V2-sage-P03	sage	passive	keep_passive	自身・効果対象。攻撃魔法MP-15%。
+skill	V2-sage-P04	sage	passive	keep_passive	自身・効果対象。直前自発魔法属性耐性+20pt。
+skill	V2-sage-P05	sage	passive	keep_passive	自身・効果対象。最大MP2%回復（支払MP以内）。
+skill	V2-sage-P06	sage	passive	keep_passive	自身・効果対象。魔法ダメージ+25%。
+skill	V2-sage-P07	sage	passive	keep_passive	自身・効果対象。最大MP2%追加回復。
+skill	V2-sage-P08	sage	passive	keep_passive	自身・効果対象。単一属性魔法-30%。複合属性魔法+25%。
+skill	V2-sage-U01	sage	attack	keep_authored_effect	敵全体。M×3.0、選択属性と直前魔法属性合成、異なる属性なら×1.2。
+skill	V2-saint-A01	saint	heal	keep_authored_effect	味方単体。係数2.2。
+skill	V2-saint-A02	saint	ally_buff	keep_authored_effect	味方単体。係数1.5。（3対象行動）。
+skill	V2-saint-A03	saint	attack	keep_authored_effect	敵単体。光100%。係数1.2。
+skill	V2-saint-A04	saint	ally_buff	keep_authored_effect	味方単体。特殊含む完全治療。
+skill	V2-saint-A05	saint	heal_all	keep_authored_effect	味方全体。係数1.35。
+skill	V2-saint-A06	saint	revive	keep_authored_effect	味方単体。HP60%で蘇生。
+skill	V2-saint-A07	saint	ally_buff	keep_authored_effect	味方単体。致命傷時HP10%で耐える（1戦共有枠）（3対象行動）。
+skill	V2-saint-A08	saint	party_buff	buff:standard	味方全体。HP30%以下の味方への回復量+30%（3対象行動）。
+skill	V2-saint-A09	saint	party_buff	keep_authored_effect	味方全体。HP35%で全体蘇生。
+skill	V2-saint-P01	saint	passive	keep_passive	自身・効果対象。回復量+15%。
+skill	V2-saint-P02	saint	passive	keep_passive	自身・効果対象。MND・RES各+10%。
+skill	V2-saint-P03	saint	passive	keep_passive	自身・効果対象。回復量+30%。
+skill	V2-saint-P04	saint	passive	keep_passive	自身・効果対象。自身の致命傷時HP10%で耐える（1戦1回）。
+skill	V2-saint-P05	saint	passive	keep_passive	自身・効果対象。護符の生存HP+10pt。
+skill	V2-saint-P06	saint	passive	keep_passive	自身・効果対象。蘇生HP+10pt・瀕死味方への回復量+20%。
+skill	V2-saint-U01	saint	party_buff	keep_authored_effect	味方全体。戦闘不能者HP50%蘇生、生存者H×1.8回復、全体致命傷耐えHP1・1回・3行動。
+skill	V2-samurai-A01	samurai	self_buff	keep_special_clock	自身。武器ダメージ+20%・会心+10pt（3対象行動）。
+skill	V2-samurai-A02	samurai	self_buff	keep_special_clock	自身。直接被害-20%・反撃0.4倍（3対象行動、敵1行動につき反撃1回）。
+skill	V2-samurai-A03	samurai	attack	keep_authored_effect	敵単体。武器50%＋固定斬撃50%。威力1.4倍。会心+15pt・出血（基礎付与率20%）（3対象行動）。
+skill	V2-samurai-A04	samurai	attack	keep_authored_effect	敵単体。武器50%＋固定雷50%。威力1.2倍。
+skill	V2-samurai-A05	samurai	self_buff	keep_special_clock	自身。次の直接被弾時1倍反撃。
+skill	V2-samurai-A06	samurai	attack	keep_authored_effect	敵2体。武器50%＋固定斬撃50%。威力1.15倍。
+skill	V2-samurai-A07	samurai	self_buff	keep_authored_effect	自身。次攻撃命中+15pt。
+skill	V2-samurai-A08	samurai	attack	keep_authored_effect	敵単体。武器50%＋固定斬撃50%。威力1.6倍。構え中威力1.3倍。
+skill	V2-samurai-P01	samurai	passive	keep_passive	自身・効果対象。次の攻撃+25%。
+skill	V2-samurai-P02	samurai	passive	keep_passive	自身・効果対象。会心+10pt。
+skill	V2-samurai-P03	samurai	passive	keep_passive	自身・効果対象。雷部分。雷属性部分+20%。
+skill	V2-samurai-P04	samurai	passive	keep_passive	自身・効果対象。反撃+25%。
+skill	V2-samurai-P05	samurai	passive	keep_passive	自身・効果対象。命中-10pt。会心ダメージ+50%。
+skill	V2-samurai-P06	samurai	passive	keep_passive	自身・効果対象。刀二刀流解放。
+skill	V2-samurai-P07	samurai	passive	keep_passive	自身・効果対象。通常攻撃会心ダメージ+30%。
+skill	V2-samurai-U01	samurai	attack	buff:ultimate_cut	敵単体。威力3.5倍。W×3.5、攻め構え中×1.5、受け構え中は直接被害40%軽減・3行動。
+skill	V2-shrine_maiden-A01	shrine_maiden	party_buff	buff:standard	味方全体。全異常耐性+20pt（3対象行動）。
+skill	V2-shrine_maiden-A02	shrine_maiden	ally_buff	buff:standard	味方単体。一般異常1種治療・水耐性+20pt（3対象行動）。
+skill	V2-shrine_maiden-A03	shrine_maiden	attack	keep_authored_effect	敵単体。光100%。倍率1.2。
+skill	V2-shrine_maiden-A04	shrine_maiden	party_buff	keep_recovery_count	味方全体。倍率0.34。（3対象行動）。
+skill	V2-shrine_maiden-A05	shrine_maiden	party_buff	buff:standard	味方全体。RES+20%（3対象行動）。
+skill	V2-shrine_maiden-A06	shrine_maiden	party_buff	keep_authored_effect	味方全体。一般異常1種治療。
+skill	V2-shrine_maiden-A07	shrine_maiden	party_buff	keep_authored_effect	味方全体。倍率0.85。魔法専用障壁（3対象行動）。
+skill	V2-shrine_maiden-A08	shrine_maiden	attack	keep_authored_effect	敵単体。光100%。倍率1。沈黙（基礎付与率40%）（3対象行動）。
+skill	V2-shrine_maiden-A09	shrine_maiden	revive	keep_authored_effect	味方単体。HP35%で蘇生。
+skill	V2-shrine_maiden-A10	shrine_maiden	ally_buff	keep_authored_effect	味方単体。次の異常を2回まで無効（3対象行動）。
+skill	V2-shrine_maiden-A11	shrine_maiden	ally_buff	buff:standard	味方単体。MND+30%（3対象行動）。
+skill	V2-shrine_maiden-A12	shrine_maiden	ally_buff	keep_authored_effect	味方単体。死の宣告解除。
+skill	V2-shrine_maiden-P01	shrine_maiden	passive	keep_passive	自身・効果対象。対象最大HP5%回復。
+skill	V2-shrine_maiden-P02	shrine_maiden	passive	keep_passive	自身・効果対象。MND・RES各+10%。
+skill	V2-shrine_maiden-P03	shrine_maiden	passive	keep_passive	自身・効果対象。異常予防・治療支援効果+15%。
+skill	V2-shrine_maiden-P04	shrine_maiden	passive	keep_passive	自身・効果対象。自身全異常耐性+30pt（3対象行動）。
+skill	V2-shrine_maiden-P05	shrine_maiden	passive	keep_passive	自身・効果対象。異常耐性バフ持続+1行動。
+skill	V2-shrine_maiden-P06	shrine_maiden	passive	keep_passive	自身が付与した状態異常予防で異常を防ぐたび、対象最大HP5%回復。
+skill	V2-shrine_maiden-U01	shrine_maiden	party_buff	buff:ultimate	味方全体。一般異常・石化・死の宣告解除、異常耐性+60pt、H×0.5継続3回。
+skill	V2-spellblade-A01	spellblade	self_buff	keep_authored_effect	自身。武器炎属性付与（3対象行動）。
+skill	V2-spellblade-A02	spellblade	self_buff	keep_authored_effect	自身。武器氷属性付与（3対象行動）。
+skill	V2-spellblade-A03	spellblade	self_buff	keep_authored_effect	自身。武器雷属性付与（3対象行動）。
+skill	V2-spellblade-A04	spellblade	attack	keep_authored_effect	敵単体。属性付与専用ルール。係数1.2。付与属性使用。
+skill	V2-spellblade-A05	spellblade	attack	keep_authored_effect	敵単体。属性付与専用ルール。係数1.6。弱点属性部分+20%。
+skill	V2-spellblade-A06	spellblade	self_buff	buff:standard	自身。付与属性耐性+30pt（3対象行動）。
+skill	V2-spellblade-A07	spellblade	attack	keep_authored_effect	敵単体。属性付与専用ルール。係数2.4。武器属性付与を消費。
+skill	V2-spellblade-A08	spellblade	attack	keep_authored_effect	敵単体。属性付与専用ルール。係数1.6。2ヒット。
+skill	V2-spellblade-A09	spellblade	attack	keep_authored_effect	敵最大4体。武器50%＋固定炎・氷・雷50%。係数1.1。
+skill	V2-spellblade-A10	spellblade	self_buff	keep_authored_effect	自身。武器水属性付与（3対象行動）。
+skill	V2-spellblade-P01	spellblade	passive	keep_passive	自身・効果対象。武器ダメージ+20%。
+skill	V2-spellblade-P02	spellblade	passive	keep_passive	自身・効果対象。魔法剣ダメージ+20%。
+skill	V2-spellblade-P03	spellblade	passive	keep_passive	自身・効果対象。STR・MAG各+10%。
+skill	V2-spellblade-P04	spellblade	passive	keep_passive	自身・効果対象。属性付与MP-20%。
+skill	V2-spellblade-P05	spellblade	passive	keep_passive	自身・効果対象。属性付与持続+1行動。
+skill	V2-spellblade-P06	spellblade	passive	keep_passive	自身・効果対象。一致した属性部分+20%。
+skill	V2-spellblade-P07	spellblade	passive	keep_passive	自身・効果対象。複合属性武器攻撃+20%。
+skill	V2-spellblade-U01	spellblade	attack	keep_authored_effect	敵単体。（武器参照能力50%＋MAG50%＋実武器威力）×3.6、属性付与中×1.4、属性置換専用規則。
+skill	V2-strategist-A01	strategist	ally_buff	keep_authored_effect	味方単体。次攻撃ダメージ+30%。
+skill	V2-strategist-A02	strategist	ally_buff	keep_authored_effect	味方単体。次の直接被害-30%。
+skill	V2-strategist-A03	strategist	ally_buff	keep_authored_effect	味方単体。次巡行動順SPD+50%。
+skill	V2-strategist-A04	strategist	attack	keep_authored_effect	味方単体指定／敵単体。指定味方による0.8倍武器攻撃（追加英語なし）。
+skill	V2-strategist-A05	strategist	ally_buff	keep_authored_effect	味方単体。次の弱体中敵への攻撃+40%。
+skill	V2-strategist-A06	strategist	party_buff	buff:standard	味方全体。全体与ダメージ+10%（3対象行動）。
+skill	V2-strategist-A07	strategist	party_buff	keep_authored_effect	味方全体。直接被害-10%（3対象行動）。
+skill	V2-strategist-A08	strategist	debuff	debuff:standard	敵単体。DEF・RES各低下20%（基礎付与率85%）（3対象行動）。
+skill	V2-strategist-A09	strategist	ally_buff	keep_authored_effect	味方単体。次の攻撃・回復効果+60%。
+skill	V2-strategist-A10	strategist	ally_buff	buff:standard	味方単体。DEX+30%（3対象行動）。
+skill	V2-strategist-P01	strategist	passive	keep_passive	自身・効果対象。号令効果+15%。
+skill	V2-strategist-P02	strategist	passive	keep_passive	自身・効果対象。最大MP+25%。
+skill	V2-strategist-P03	strategist	passive	keep_passive	自身・効果対象。防御支援効果+25%。
+skill	V2-strategist-P04	strategist	passive	keep_passive	自身・効果対象。号令MP-20%。
+skill	V2-strategist-P05	strategist	passive	keep_passive	自身・効果対象。初回行動順SPD+45%。
+skill	V2-strategist-P06	strategist	passive	keep_passive	自身・効果対象。支援効果+25%。
+skill	V2-strategist-U01	strategist	party_buff	keep_authored_effect	味方全体。次巡行動順SPD+100%、次の自発行動の攻撃・回復+60%。
+skill	V2-summoner-A01	summoner	attack	keep_authored_effect	敵単体。選択：炎・土・水（100%）。係数1.2。
+skill	V2-summoner-A02	summoner	attack	keep_authored_effect	敵単体。炎100%。係数2.2。
+skill	V2-summoner-A03	summoner	attack	keep_authored_effect	敵全体。土100%。係数1.1。全体障壁0.4B（3対象行動）。
+skill	V2-summoner-A04	summoner	heal_all	keep_authored_effect	味方全体。係数1.35。
+skill	V2-summoner-A05	summoner	party_buff	keep_authored_effect	味方全体。係数1.3。（3対象行動）。
+skill	V2-summoner-A06	summoner	self_buff	keep_authored_effect	自身。次の召喚の直接攻撃威力・回復基礎量・障壁基礎量×1.5。
+skill	V2-summoner-A07	summoner	attack	keep_authored_effect	敵全体。選択：炎・土・水（100%）。係数2。
+skill	V2-summoner-A08	summoner	attack	keep_authored_effect	敵全体。風100%。係数1.45。
+skill	V2-summoner-A09	summoner	attack	debuff:standard	敵全体。水100%。係数1.1。SPD低下10%（基礎付与率85%）（3対象行動）。
+skill	V2-summoner-P01	summoner	passive	keep_passive	自身・効果対象。召喚効果+20%。
+skill	V2-summoner-P02	summoner	passive	keep_passive	自身・効果対象。MAG・最大MP各+10%。
+skill	V2-summoner-P03	summoner	passive	keep_passive	自身・効果対象。召喚MP-20%。
+skill	V2-summoner-P04	summoner	passive	keep_passive	自身・効果対象。自己直接被害-15%（1対象行動）。
+skill	V2-summoner-P05	summoner	passive	keep_passive	自身・効果対象。召喚ダメージ+25%。
+skill	V2-summoner-P06	summoner	passive	keep_passive	自身・効果対象。軽減後の召喚MP+40%（追加分は軽減不可）。召喚威力・効果+40%。
+skill	V2-summoner-P07	summoner	passive	keep_passive	自身・効果対象。神獣特効+25%。
+skill	V2-summoner-U01	summoner	attack	keep_authored_effect	選択式。炎＝敵全体攻撃、土＝味方全体障壁、水＝味方全体回復。全体M×2.8属性攻撃／全体B×1.8障壁／全体H×2.5回復から1つ選択。
+skill	V2-sword_saint-A01	sword_saint	attack	keep_authored_effect	敵単体。武器50%＋固定斬撃50%。なし（有効な対象が必要）。係数1.2。
+skill	V2-sword_saint-A02	sword_saint	self_buff	keep_authored_effect	自身。効果欄の条件を満たす。次の直接被弾時1倍反撃。
+skill	V2-sword_saint-A03	sword_saint	attack	keep_authored_effect	敵単体。武器100%。通常時は基礎威力で使用可。条件成立時のみ追加倍率：未行動敵に威力補正。係数1.2。未行動敵に威力1.3倍。
+skill	V2-sword_saint-A04	sword_saint	self_buff	keep_authored_effect	自身。次の対応する自発行動1回のみ（奥義除外）。別行動で失効。次武器攻撃の固有威力×1.8。
+skill	V2-sword_saint-A05	sword_saint	attack	keep_authored_effect	敵単体。武器100%。なし（有効な対象が必要）。係数1.4。DEF貫通30%。
+skill	V2-sword_saint-A06	sword_saint	self_buff	buff:standard	自身。なし（有効な対象が必要）。命中・会心各+15pt（3対象行動）。
+skill	V2-sword_saint-A07	sword_saint	attack	keep_authored_effect	敵単体。武器100%。なし（有効な対象が必要）。係数1.6。2ヒット。
+skill	V2-sword_saint-A08	sword_saint	self_buff	buff:cut	自身。なし（有効な対象が必要）。直接被害-20%（3対象行動）。
+skill	V2-sword_saint-A09	sword_saint	attack	keep_authored_effect	敵単体。武器50%＋固定斬撃50%。効果欄の条件を満たす。係数1.6。直前まで同一武器技連続1回につき+15%（最大3重）。
+skill	V2-sword_saint-P01	sword_saint	passive	keep_passive	自身・効果対象。自発行動履歴。同一武器技連続1回につきダメージ+10%（3重）。
+skill	V2-sword_saint-P02	sword_saint	passive	keep_passive	自身・効果対象。なし（有効な対象が必要）。剣・刀攻撃+15%。
+skill	V2-sword_saint-P03	sword_saint	passive	keep_passive	自身・効果対象。効果欄の条件を満たす。同一武器技連続時MP-20%。
+skill	V2-sword_saint-P04	sword_saint	passive	keep_passive	自身・効果対象。なし（有効な対象が必要）。命中・会心各+5pt。
+skill	V2-sword_saint-P05	sword_saint	passive	keep_passive	自身・効果対象。同一武器技連続。直接被害-15%（1対象行動）。
+skill	V2-sword_saint-P06	sword_saint	passive	keep_passive	自身・効果対象。なし（有効な対象が必要）。解放済み二刀流武器攻撃+20%。
+skill	V2-sword_saint-P07	sword_saint	passive	keep_passive	自身・効果対象。なし（有効な対象が必要）。武器アクティブ威力-40%。通常攻撃ダメージ+40%。
+skill	V2-sword_saint-U01	sword_saint	attack	keep_authored_effect	敵単体。W×3.5、直前同一武器技連続回数ごと+25%、最大3回で6.125倍。
+skill	V2-thief-A01	thief	attack	keep_authored_effect	敵1体を攻撃。まだ行動していない敵には威力が上がる。
+skill	V2-thief-A02	thief	attack	keep_authored_effect	敵1体に攻撃し、解除可能な強化を1つ消す。
+skill	V2-thief-A03	thief	status	keep_authored_effect	敵を最大4体選び、暗闇を狙う。
+skill	V2-thief-A04	thief	attack	keep_authored_effect	敵1体を攻撃し、毒を狙う。
+skill	V2-thief-A05	thief	attack	keep_authored_effect	敵1体を攻撃し、束縛を狙う。
+skill	V2-thief-A06	thief	status	keep_authored_effect	敵1体を眠らせる。
+skill	V2-thief-A07	thief	attack	keep_authored_effect	敵1体への会心が出やすい攻撃。
+skill	V2-thief-A08	thief	self_buff	buff:standard	自身の回避を3行動上げる。
+skill	V2-thief-A09	thief	attack	keep_authored_effect	敵1体を攻撃し、解除可能な強化を残り時間ごと奪う。
+skill	V2-thief-P01	thief	passive	keep_passive	最初の行動順が早くなる。
+skill	V2-thief-P02	thief	passive	keep_passive	未行動の敵への武器ダメージを増やす。
+skill	V2-thief-P03	thief	passive	keep_passive	暗闇中の敵への会心率を上げる。
+skill	V2-thief-P04	thief	passive	keep_passive	自身のSPDが上がり、DEFが下がる。
+skill	V2-thief-P05	thief	passive	keep_passive	自身の回避率を上げる。
+skill	V2-thief-P06	thief	passive	keep_passive	通常攻撃の命中時に毒を狙う。
+skill	V2-thief-P07	thief	passive	keep_passive	片手の短剣を二刀流に使えるようにする。
+skill	V2-thief-P08	thief	passive	keep_passive	小盾を装備中、回避が上がり物理被害が減る。
+skill	V2-thief-P09	thief	passive	keep_passive	短剣で未行動の敵を攻撃すると、武器ダメージを増やす。
+skill	V2-thief-U01	thief	attack	buff:ultimate	敵全体を攻撃して強化を各1つ解除し、自身の回避を上げる。
+skill	V2-warrior_monk-A01	warrior_monk	heal	keep_authored_effect	自身。係数1。
+skill	V2-warrior_monk-A02	warrior_monk	attack	keep_authored_effect	敵単体。武器50%＋固定刺突50%。係数1.2。
+skill	V2-warrior_monk-A03	warrior_monk	attack	keep_authored_effect	敵単体。武器50%＋固定光50%。係数1.2。
+skill	V2-warrior_monk-A04	warrior_monk	attack	keep_authored_effect	敵単体。土100%。係数1.2。
+skill	V2-warrior_monk-A05	warrior_monk	ally_buff	buff:cut	味方単体。魔法被害-20%（3対象行動）。
+skill	V2-warrior_monk-A06	warrior_monk	attack	keep_authored_effect	敵単体。武器50%＋固定光50%。係数1。敵バフ1個解除。
+skill	V2-warrior_monk-A07	warrior_monk	heal	keep_authored_effect	味方単体。係数1。
+skill	V2-warrior_monk-A08	warrior_monk	attack	keep_authored_effect	敵単体。武器100%。係数1.6。直前支援行動時威力1.5倍。
+skill	V2-warrior_monk-A09	warrior_monk	attack	keep_authored_effect	敵単体。武器50%＋固定光50%。係数1.2。試遊では、回復可能な味方のうち残りHP割合が最も低い1人（同率は並び順）を回復。味方単体H×0.6回復。
+skill	V2-warrior_monk-P01	warrior_monk	passive	keep_passive	自身・効果対象。攻撃・回復量+25%。
+skill	V2-warrior_monk-P02	warrior_monk	passive	keep_passive	自身・効果対象。STR・MND各+10%。
+skill	V2-warrior_monk-P03	warrior_monk	passive	keep_passive	自身・効果対象。自身直接被害-10%（1対象行動）。
+skill	V2-warrior_monk-P04	warrior_monk	passive	keep_passive	自身・効果対象。支援MP-20%。
+skill	V2-warrior_monk-P05	warrior_monk	passive	keep_passive	自身・効果対象。武器ダメージ+30%。
+skill	V2-warrior_monk-P06	warrior_monk	passive	keep_passive	自身・効果対象。悪魔特効+25%。
+skill	V2-warrior_monk-U01	warrior_monk	attack	keep_authored_effect	敵単体・味方全体。W×3.2、武器50%＋光50%、全体B×1.0障壁・3行動。
+skill	V2-warrior-A01	warrior	attack	keep_authored_effect	敵1体に武器攻撃。
+skill	V2-warrior-A02	warrior	attack	keep_authored_effect	選んだ敵を最大4体まで武器で攻撃。
+skill	V2-warrior-A03	warrior	attack	debuff:standard	敵1体に武器攻撃。命中すると一定確率で対象のDEFを3行動下げる。
+skill	V2-warrior-A04	warrior	attack	debuff:standard	敵1体に武器攻撃。命中すると一定確率で対象のSTRを3行動下げる。
+skill	V2-warrior-A05	warrior	attack	keep_authored_effect	敵1体に武器攻撃。命中すると一定確率で対象を3行動の出血にする。
+skill	V2-warrior-A06	warrior	self_buff	buff:standard	自身の次の3行動のSTRを上げる。
+skill	V2-warrior-A07	warrior	attack	keep_authored_effect	敵1体に武器と打撃の複合属性で攻撃。対象のDEFの一部を無視する。
+skill	V2-warrior-A08	warrior	attack	buff:standard	敵1体に武器攻撃し、次の3行動まで自身のDEFを上げる。
+skill	V2-warrior-P01	warrior	passive	keep_passive	武器攻撃技能の消費MPを減らす。
+skill	V2-warrior-P02	warrior	passive	keep_passive	自身のSTRと最大HPを上げる。
+skill	V2-warrior-P03	warrior	passive	keep_passive	DEFが下がった敵への武器ダメージを増やす。
+skill	V2-warrior-P04	warrior	passive	keep_passive	防御が強化された敵への武器ダメージを増やす。
+skill	V2-warrior-P05	warrior	passive	keep_passive	剣での武器ダメージを増やす。
+skill	V2-warrior-P06	warrior	passive	keep_passive	通常攻撃が命中すると一定確率で対象を3行動の出血にする。
+skill	V2-warrior-P07	warrior	passive	keep_passive	攻撃の斬撃属性部分のダメージを増やす。
+skill	V2-warrior-P08	warrior	passive	keep_passive	通常攻撃のダメージを増やす。
+skill	V2-warrior-U01	warrior	attack	debuff:ultimate	敵全体に武器攻撃。命中すると一定確率で対象のDEFを3行動下げる。
+skill	V2-white_mage-A01	white_mage	heal	keep_authored_effect	味方1人のHPを回復する。
+skill	V2-white_mage-A02	white_mage	heal_all	keep_authored_effect	味方全員のHPを回復する。
+skill	V2-white_mage-A03	white_mage	cure	keep_authored_effect	味方1人の一般状態異常を1種類治す。
+skill	V2-white_mage-A04	white_mage	revive	keep_authored_effect	倒れた味方1人を蘇生する。
+skill	V2-white_mage-A05	white_mage	ally_buff	keep_recovery_count	味方1人に3行動の継続回復を付与する。
+skill	V2-white_mage-A06	white_mage	ally_buff	buff:cut	味方1人の直接被害を3行動軽減する。
+skill	V2-white_mage-A07	white_mage	attack	keep_authored_effect	敵1体へ光魔法。
+skill	V2-white_mage-A08	white_mage	attack	keep_authored_effect	アンデッド・悪魔に強い光魔法。
+skill	V2-white_mage-A09	white_mage	heal	keep_authored_effect	味方1人のHPを大きく回復する。
+skill	V2-white_mage-A10	white_mage	cure	keep_authored_effect	味方1人の呪いなどの解呪対象を治す。
+skill	V2-white_mage-A11	white_mage	cure_all	keep_authored_effect	味方全員の一般状態異常をそれぞれ1種類治す。
+skill	V2-white_mage-A12	white_mage	self_buff	buff:standard	自身のMNDを3行動上げる。
+skill	V2-white_mage-A13	white_mage	cure	keep_authored_effect	味方1人の石化を解除する。
+skill	V2-white_mage-P01	white_mage	passive	keep_passive	HP回復量を増やす。
+skill	V2-white_mage-P02	white_mage	passive	keep_passive	状態異常の治療に成功した味方のHPを回復する。
+skill	V2-white_mage-P03	white_mage	passive	keep_passive	HP30%以下の味方への回復量を増やす。
+skill	V2-white_mage-P04	white_mage	passive	keep_passive	HPが回復した味方の直接被害を次の1行動軽減する。
+skill	V2-white_mage-P05	white_mage	passive	keep_passive	回復技能の消費MPを減らす。
+skill	V2-white_mage-P06	white_mage	passive	keep_passive	自身のMNDを上げる。
+skill	V2-white_mage-P07	white_mage	passive	keep_passive	回復量が増え、与ダメージが下がる。
+skill	V2-white_mage-P08	white_mage	passive	keep_passive	杖を装備中、回復量を増やす。
+skill	V2-white_mage-U01	white_mage	heal_all	keep_recovery_count	味方全員を回復し、継続回復を3回付与する。
+skill	V2-witch-A01	witch	attack	keep_authored_effect	敵単体。氷100%。係数1.2。
+skill	V2-witch-A02	witch	self_buff	keep_authored_effect	自身。使い魔1体召喚・魔法攻撃後0.3倍追撃（3対象行動）。
+skill	V2-witch-A03	witch	attack	keep_authored_effect	敵単体。闇100%。係数1。暗闇（基礎付与率50%）（3対象行動）。
+skill	V2-witch-A04	witch	status	keep_authored_effect	敵単体。凍結（基礎付与率60%）（2対象行動、被弾で解除）。
+skill	V2-witch-A05	witch	attack	keep_authored_effect	敵単体。使い魔の反応枠と残回数を1回消費。使い魔が0.8倍MAG攻撃＋毒（基礎付与率40%）（3対象行動）。
+skill	V2-witch-A06	witch	attack	keep_authored_effect	敵単体。闇100%。係数0.9。猛毒（基礎付与率30%）（3対象行動）。
+skill	V2-witch-A07	witch	ally_buff	keep_authored_effect	味方単体。係数1。使い魔の力による防護（3対象行動）。
+skill	V2-witch-A08	witch	attack	keep_authored_effect	敵全体。氷・闇100%。係数1.1。
+skill	V2-witch-A09	witch	attack	keep_authored_effect	敵全体。闇100%。係数2.2。使い魔を消費。
+skill	V2-witch-P01	witch	passive	keep_passive	自身・効果対象。使い魔攻撃+25%。
+skill	V2-witch-P02	witch	passive	keep_passive	自身・効果対象。MAG+20%。
+skill	V2-witch-P03	witch	passive	keep_passive	自身・効果対象。闇部分。闇属性部分+20%。
+skill	V2-witch-P04	witch	passive	keep_passive	自身・効果対象。自身直接被害-15%。
+skill	V2-witch-P05	witch	passive	keep_passive	自身・効果対象。魔法異常付与率+25%。
+skill	V2-witch-P06	witch	passive	keep_passive	自身・効果対象。魔法の毒・猛毒付与率+40%。
+skill	V2-witch-P07	witch	passive	keep_passive	自身・効果対象。直接魔法ダメージ-25%。異常付与率+40%。
+skill	V2-witch-P08	witch	passive	keep_passive	自身・効果対象。妖精特効+25%。
+skill	V2-witch-U01	witch	self_buff	keep_authored_effect	自身。強化使い魔召喚、魔法ダメージ+40%、異常付与率+50%、魔法攻撃後M×0.6氷闇追撃・3行動。
+equipment-effect	ALL_STATUS_RES	ALL_STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ATTACK_HEAL	ATTACK_HEAL	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	BOUNTY_CHANCE	BOUNTY_CHANCE	toggle	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	COUNTER	COUNTER	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	CRIT_DMG	CRIT_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	CRIT_MP	CRIT_MP	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	CRT	CRT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	DEF	DEF	flat	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	DEF_PIERCE	DEF_PIERCE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	DEX	DEX	flat	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	DOT_POWER	DOT_POWER	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	DOT_POWER:bleed	DOT_POWER	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	DOT_POWER:burn	DOT_POWER	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	DOT_POWER:poison	DOT_POWER	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	DOT_POWER:toxic	DOT_POWER	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	DROP	DROP	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT:blunt	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT:dark	ELEMENT	flag	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT:earth	ELEMENT	flag	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT:fire	ELEMENT	flag	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT:ice	ELEMENT	flag	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT:light	ELEMENT	flag	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT:pierce	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT:slash	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT:thunder	ELEMENT	flag	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT:water	ELEMENT	flag	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEMENT:wind	ELEMENT	flag	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_DMG:blunt	ELEM_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_DMG:dark	ELEM_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_DMG:earth	ELEM_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_DMG:fire	ELEM_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_DMG:ice	ELEM_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_DMG:light	ELEM_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_DMG:pierce	ELEM_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_DMG:slash	ELEM_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_DMG:thunder	ELEM_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_DMG:water	ELEM_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_DMG:wind	ELEM_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:blunt	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:dark	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:earth	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:fire	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:ice	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:light	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:none	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:pierce	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:slash	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:thunder	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:water	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ELEM_RES:wind	ELEM_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	ENDURE	ENDURE	flag	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	EVA	EVA	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	EVA_COUNTER	EVA_COUNTER	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	EXP	EXP	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	EXTRA_HIT	EXTRA_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	FIRST_HIT	FIRST_HIT	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	FIRST_SPD	FIRST_SPD	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	FLEE	FLEE	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	HEAL_POWER	HEAL_POWER	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	HEAL_RECEIVED	HEAL_RECEIVED	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	HIT	HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	HP	HP	flat	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	LIFESTEAL	LIFESTEAL	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	LUK	LUK	flat	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	MAG	MAG	flat	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	MAGIC_CUT	MAGIC_CUT	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	MAGIC_DMG	MAGIC_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	MND	MND	flat	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	MP	MP	flat	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	MP_ON_HIT	MP_ON_HIT	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	MP_SAVE	MP_SAVE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	NORMAL_ALL	NORMAL_ALL	fixed_coefficient	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	NORMAL_DMG	NORMAL_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	NORMAL_SKILL	NORMAL_SKILL	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	OVERHEAL_SHIELD	OVERHEAL_SHIELD	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	PARTY_BUFF_POWER	PARTY_BUFF_POWER	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	PHYS_CUT	PHYS_CUT	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	REGEN	REGEN	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	RES	RES	flat	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	RES_PIERCE	RES_PIERCE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	SHIELD_POWER	SHIELD_POWER	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	SPD	SPD	flat	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:bind	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:bleed	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:blind	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:burn	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:charm	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:confusion	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:curse	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:doom	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:fear	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:freeze	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:paralysis	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:petrify	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:poison	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:seal	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:silence	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:sleep	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:stun	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:taunt	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:toxic	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_ON_HIT:weaken	STATUS_ON_HIT	pp	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:bind	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:bleed	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:blind	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:burn	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:charm	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:confusion	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:curse	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:doom	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:fear	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:freeze	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:paralysis	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:petrify	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:poison	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:seal	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:silence	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:sleep	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:stun	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:taunt	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:toxic	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RATE:weaken	STATUS_RATE	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:bind	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:bleed	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:blind	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:burn	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:charm	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:confusion	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:curse	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:doom	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:fear	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:freeze	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:paralysis	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:petrify	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:poison	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:seal	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:silence	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:sleep	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:stun	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:taunt	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:toxic	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STATUS_RES:weaken	STATUS_RES	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	STR	STR	flat	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:aberration	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:amorphous	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:aquatic	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:beast	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:bird	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:demon	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:divine_beast	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:dragon	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:fairy	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:ghost	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:giant	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:golem	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:humanoid	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:insect	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:machine	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:plant	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:spirit	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	TYPE_BONUS:undead	TYPE_BONUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_DEBUFFED	VS_DEBUFFED	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:bind	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:bleed	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:blind	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:burn	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:charm	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:confusion	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:curse	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:doom	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:fear	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:freeze	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:paralysis	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:petrify	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:poison	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:seal	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:silence	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:sleep	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:statdown	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:stun	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:taunt	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:toxic	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	VS_STATUS:weaken	VS_STATUS	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	WEAK_DMG	WEAK_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	WEAPON_SKILL_DMG	WEAPON_SKILL_DMG	percent	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	特効:aquatic	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	特効:beast	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	特効:demon	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	特効:divine_beast	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	特効:dragon	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	特効:ghost	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	特効:golem	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	特効:plant	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	特効:spirit	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+equipment-effect	特効:undead	legacy	legacy	keep_equipment	Equipment applies via existing constant, condition, reaction, on-hit or special-duration rule; no new round-based grant.
+alchemy	buff_acc_1	buff_acc	alchemy_buff	standard_rounds	味方全員の命中率+5pt（付与巡＋4巡）
+alchemy	buff_acc_2	buff_acc	alchemy_buff	standard_rounds	味方全員の命中率+7pt（付与巡＋4巡）
+alchemy	buff_acc_3	buff_acc	alchemy_buff	standard_rounds	味方全員の命中率+9pt（付与巡＋4巡）
+alchemy	buff_acc_4	buff_acc	alchemy_buff	standard_rounds	味方全員の命中率+11pt（付与巡＋4巡）
+alchemy	buff_acc_5	buff_acc	alchemy_buff	standard_rounds	味方全員の命中率+13pt（付与巡＋4巡）
+alchemy	buff_acc_6	buff_acc	alchemy_buff	standard_rounds	味方全員の命中率+15pt（付与巡＋4巡）
+alchemy	buff_acc_7	buff_acc	alchemy_buff	standard_rounds	味方全員の命中率+17pt（付与巡＋4巡）
+alchemy	buff_crt_1	buff_crt	alchemy_buff	standard_rounds	味方全員の会心率+3pt（付与巡＋4巡）
+alchemy	buff_crt_2	buff_crt	alchemy_buff	standard_rounds	味方全員の会心率+5pt（付与巡＋4巡）
+alchemy	buff_crt_3	buff_crt	alchemy_buff	standard_rounds	味方全員の会心率+7pt（付与巡＋4巡）
+alchemy	buff_crt_4	buff_crt	alchemy_buff	standard_rounds	味方全員の会心率+9pt（付与巡＋4巡）
+alchemy	buff_crt_5	buff_crt	alchemy_buff	standard_rounds	味方全員の会心率+11pt（付与巡＋4巡）
+alchemy	buff_crt_6	buff_crt	alchemy_buff	standard_rounds	味方全員の会心率+13pt（付与巡＋4巡）
+alchemy	buff_crt_7	buff_crt	alchemy_buff	standard_rounds	味方全員の会心率+15pt（付与巡＋4巡）
+alchemy	buff_def_1	buff_def	alchemy_buff	standard_rounds	味方全員のDEF+10%（付与巡＋4巡）
+alchemy	buff_def_2	buff_def	alchemy_buff	standard_rounds	味方全員のDEF+15%（付与巡＋4巡）
+alchemy	buff_def_3	buff_def	alchemy_buff	standard_rounds	味方全員のDEF+20%（付与巡＋4巡）
+alchemy	buff_def_4	buff_def	alchemy_buff	standard_rounds	味方全員のDEF+25%（付与巡＋4巡）
+alchemy	buff_def_5	buff_def	alchemy_buff	standard_rounds	味方全員のDEF+30%（付与巡＋4巡）
+alchemy	buff_def_6	buff_def	alchemy_buff	standard_rounds	味方全員のDEF+35%（付与巡＋4巡）
+alchemy	buff_def_7	buff_def	alchemy_buff	standard_rounds	味方全員のDEF+40%（付与巡＋4巡）
+alchemy	buff_dex_1	buff_dex	alchemy_buff	standard_rounds	味方全員のDEX+10%（付与巡＋4巡）
+alchemy	buff_dex_2	buff_dex	alchemy_buff	standard_rounds	味方全員のDEX+15%（付与巡＋4巡）
+alchemy	buff_dex_3	buff_dex	alchemy_buff	standard_rounds	味方全員のDEX+20%（付与巡＋4巡）
+alchemy	buff_dex_4	buff_dex	alchemy_buff	standard_rounds	味方全員のDEX+25%（付与巡＋4巡）
+alchemy	buff_dex_5	buff_dex	alchemy_buff	standard_rounds	味方全員のDEX+30%（付与巡＋4巡）
+alchemy	buff_dex_6	buff_dex	alchemy_buff	standard_rounds	味方全員のDEX+35%（付与巡＋4巡）
+alchemy	buff_dex_7	buff_dex	alchemy_buff	standard_rounds	味方全員のDEX+40%（付与巡＋4巡）
+alchemy	buff_eva_1	buff_eva	alchemy_buff	standard_rounds	味方全員の回避率+3pt（付与巡＋4巡）
+alchemy	buff_eva_2	buff_eva	alchemy_buff	standard_rounds	味方全員の回避率+5pt（付与巡＋4巡）
+alchemy	buff_eva_3	buff_eva	alchemy_buff	standard_rounds	味方全員の回避率+7pt（付与巡＋4巡）
+alchemy	buff_eva_4	buff_eva	alchemy_buff	standard_rounds	味方全員の回避率+9pt（付与巡＋4巡）
+alchemy	buff_eva_5	buff_eva	alchemy_buff	standard_rounds	味方全員の回避率+11pt（付与巡＋4巡）
+alchemy	buff_eva_6	buff_eva	alchemy_buff	standard_rounds	味方全員の回避率+13pt（付与巡＋4巡）
+alchemy	buff_eva_7	buff_eva	alchemy_buff	standard_rounds	味方全員の回避率+15pt（付与巡＋4巡）
+alchemy	buff_luk_1	buff_luk	alchemy_buff	standard_rounds	味方全員のLUK+10%（付与巡＋4巡）
+alchemy	buff_luk_2	buff_luk	alchemy_buff	standard_rounds	味方全員のLUK+15%（付与巡＋4巡）
+alchemy	buff_luk_3	buff_luk	alchemy_buff	standard_rounds	味方全員のLUK+20%（付与巡＋4巡）
+alchemy	buff_luk_4	buff_luk	alchemy_buff	standard_rounds	味方全員のLUK+25%（付与巡＋4巡）
+alchemy	buff_luk_5	buff_luk	alchemy_buff	standard_rounds	味方全員のLUK+30%（付与巡＋4巡）
+alchemy	buff_luk_6	buff_luk	alchemy_buff	standard_rounds	味方全員のLUK+35%（付与巡＋4巡）
+alchemy	buff_luk_7	buff_luk	alchemy_buff	standard_rounds	味方全員のLUK+40%（付与巡＋4巡）
+alchemy	buff_mag_1	buff_mag	alchemy_buff	standard_rounds	味方全員のMAG+10%（付与巡＋4巡）
+alchemy	buff_mag_2	buff_mag	alchemy_buff	standard_rounds	味方全員のMAG+15%（付与巡＋4巡）
+alchemy	buff_mag_3	buff_mag	alchemy_buff	standard_rounds	味方全員のMAG+20%（付与巡＋4巡）
+alchemy	buff_mag_4	buff_mag	alchemy_buff	standard_rounds	味方全員のMAG+25%（付与巡＋4巡）
+alchemy	buff_mag_5	buff_mag	alchemy_buff	standard_rounds	味方全員のMAG+30%（付与巡＋4巡）
+alchemy	buff_mag_6	buff_mag	alchemy_buff	standard_rounds	味方全員のMAG+35%（付与巡＋4巡）
+alchemy	buff_mag_7	buff_mag	alchemy_buff	standard_rounds	味方全員のMAG+40%（付与巡＋4巡）
+alchemy	buff_mnd_1	buff_mnd	alchemy_buff	standard_rounds	味方全員のMND+10%（付与巡＋4巡）
+alchemy	buff_mnd_2	buff_mnd	alchemy_buff	standard_rounds	味方全員のMND+15%（付与巡＋4巡）
+alchemy	buff_mnd_3	buff_mnd	alchemy_buff	standard_rounds	味方全員のMND+20%（付与巡＋4巡）
+alchemy	buff_mnd_4	buff_mnd	alchemy_buff	standard_rounds	味方全員のMND+25%（付与巡＋4巡）
+alchemy	buff_mnd_5	buff_mnd	alchemy_buff	standard_rounds	味方全員のMND+30%（付与巡＋4巡）
+alchemy	buff_mnd_6	buff_mnd	alchemy_buff	standard_rounds	味方全員のMND+35%（付与巡＋4巡）
+alchemy	buff_mnd_7	buff_mnd	alchemy_buff	standard_rounds	味方全員のMND+40%（付与巡＋4巡）
+alchemy	buff_res_1	buff_res	alchemy_buff	standard_rounds	味方全員のRES+10%（付与巡＋4巡）
+alchemy	buff_res_2	buff_res	alchemy_buff	standard_rounds	味方全員のRES+15%（付与巡＋4巡）
+alchemy	buff_res_3	buff_res	alchemy_buff	standard_rounds	味方全員のRES+20%（付与巡＋4巡）
+alchemy	buff_res_4	buff_res	alchemy_buff	standard_rounds	味方全員のRES+25%（付与巡＋4巡）
+alchemy	buff_res_5	buff_res	alchemy_buff	standard_rounds	味方全員のRES+30%（付与巡＋4巡）
+alchemy	buff_res_6	buff_res	alchemy_buff	standard_rounds	味方全員のRES+35%（付与巡＋4巡）
+alchemy	buff_res_7	buff_res	alchemy_buff	standard_rounds	味方全員のRES+40%（付与巡＋4巡）
+alchemy	buff_spd_1	buff_spd	alchemy_buff	standard_rounds	味方全員のSPD+10%（付与巡＋4巡）
+alchemy	buff_spd_2	buff_spd	alchemy_buff	standard_rounds	味方全員のSPD+15%（付与巡＋4巡）
+alchemy	buff_spd_3	buff_spd	alchemy_buff	standard_rounds	味方全員のSPD+20%（付与巡＋4巡）
+alchemy	buff_spd_4	buff_spd	alchemy_buff	standard_rounds	味方全員のSPD+25%（付与巡＋4巡）
+alchemy	buff_spd_5	buff_spd	alchemy_buff	standard_rounds	味方全員のSPD+30%（付与巡＋4巡）
+alchemy	buff_spd_6	buff_spd	alchemy_buff	standard_rounds	味方全員のSPD+35%（付与巡＋4巡）
+alchemy	buff_spd_7	buff_spd	alchemy_buff	standard_rounds	味方全員のSPD+40%（付与巡＋4巡）
+alchemy	buff_str_1	buff_str	alchemy_buff	standard_rounds	味方全員のSTR+10%（付与巡＋4巡）
+alchemy	buff_str_2	buff_str	alchemy_buff	standard_rounds	味方全員のSTR+15%（付与巡＋4巡）
+alchemy	buff_str_3	buff_str	alchemy_buff	standard_rounds	味方全員のSTR+20%（付与巡＋4巡）
+alchemy	buff_str_4	buff_str	alchemy_buff	standard_rounds	味方全員のSTR+25%（付与巡＋4巡）
+alchemy	buff_str_5	buff_str	alchemy_buff	standard_rounds	味方全員のSTR+30%（付与巡＋4巡）
+alchemy	buff_str_6	buff_str	alchemy_buff	standard_rounds	味方全員のSTR+35%（付与巡＋4巡）
+alchemy	buff_str_7	buff_str	alchemy_buff	standard_rounds	味方全員のSTR+40%（付与巡＋4巡）
+alchemy	debuff_def_1	debuff_def	alchemy_debuff	standard_rounds	敵単体のDEF-10%（付与巡＋4巡）
+alchemy	debuff_def_2	debuff_def	alchemy_debuff	standard_rounds	敵単体のDEF-13%（付与巡＋4巡）
+alchemy	debuff_def_3	debuff_def	alchemy_debuff	standard_rounds	敵単体のDEF-16%（付与巡＋4巡）
+alchemy	debuff_def_4	debuff_def	alchemy_debuff	standard_rounds	敵単体のDEF-19%（付与巡＋4巡）
+alchemy	debuff_def_5	debuff_def	alchemy_debuff	standard_rounds	敵単体のDEF-22%（付与巡＋4巡）
+alchemy	debuff_def_6	debuff_def	alchemy_debuff	standard_rounds	敵単体のDEF-25%（付与巡＋4巡）
+alchemy	debuff_def_7	debuff_def	alchemy_debuff	standard_rounds	敵単体のDEF-28%（付与巡＋4巡）
+alchemy	debuff_mag_1	debuff_mag	alchemy_debuff	standard_rounds	敵単体のMAG-10%（付与巡＋4巡）
+alchemy	debuff_mag_2	debuff_mag	alchemy_debuff	standard_rounds	敵単体のMAG-13%（付与巡＋4巡）
+alchemy	debuff_mag_3	debuff_mag	alchemy_debuff	standard_rounds	敵単体のMAG-16%（付与巡＋4巡）
+alchemy	debuff_mag_4	debuff_mag	alchemy_debuff	standard_rounds	敵単体のMAG-19%（付与巡＋4巡）
+alchemy	debuff_mag_5	debuff_mag	alchemy_debuff	standard_rounds	敵単体のMAG-22%（付与巡＋4巡）
+alchemy	debuff_mag_6	debuff_mag	alchemy_debuff	standard_rounds	敵単体のMAG-25%（付与巡＋4巡）
+alchemy	debuff_mag_7	debuff_mag	alchemy_debuff	standard_rounds	敵単体のMAG-28%（付与巡＋4巡）
+alchemy	debuff_res_1	debuff_res	alchemy_debuff	standard_rounds	敵単体のRES-10%（付与巡＋4巡）
+alchemy	debuff_res_2	debuff_res	alchemy_debuff	standard_rounds	敵単体のRES-13%（付与巡＋4巡）
+alchemy	debuff_res_3	debuff_res	alchemy_debuff	standard_rounds	敵単体のRES-16%（付与巡＋4巡）
+alchemy	debuff_res_4	debuff_res	alchemy_debuff	standard_rounds	敵単体のRES-19%（付与巡＋4巡）
+alchemy	debuff_res_5	debuff_res	alchemy_debuff	standard_rounds	敵単体のRES-22%（付与巡＋4巡）
+alchemy	debuff_res_6	debuff_res	alchemy_debuff	standard_rounds	敵単体のRES-25%（付与巡＋4巡）
+alchemy	debuff_res_7	debuff_res	alchemy_debuff	standard_rounds	敵単体のRES-28%（付与巡＋4巡）
+alchemy	debuff_spd_1	debuff_spd	alchemy_debuff	standard_rounds	敵単体のSPD-10%（付与巡＋4巡）
+alchemy	debuff_spd_2	debuff_spd	alchemy_debuff	standard_rounds	敵単体のSPD-13%（付与巡＋4巡）
+alchemy	debuff_spd_3	debuff_spd	alchemy_debuff	standard_rounds	敵単体のSPD-16%（付与巡＋4巡）
+alchemy	debuff_spd_4	debuff_spd	alchemy_debuff	standard_rounds	敵単体のSPD-19%（付与巡＋4巡）
+alchemy	debuff_spd_5	debuff_spd	alchemy_debuff	standard_rounds	敵単体のSPD-22%（付与巡＋4巡）
+alchemy	debuff_spd_6	debuff_spd	alchemy_debuff	standard_rounds	敵単体のSPD-25%（付与巡＋4巡）
+alchemy	debuff_spd_7	debuff_spd	alchemy_debuff	standard_rounds	敵単体のSPD-28%（付与巡＋4巡）
+alchemy	debuff_str_1	debuff_str	alchemy_debuff	standard_rounds	敵単体のSTR-10%（付与巡＋4巡）
+alchemy	debuff_str_2	debuff_str	alchemy_debuff	standard_rounds	敵単体のSTR-13%（付与巡＋4巡）
+alchemy	debuff_str_3	debuff_str	alchemy_debuff	standard_rounds	敵単体のSTR-16%（付与巡＋4巡）
+alchemy	debuff_str_4	debuff_str	alchemy_debuff	standard_rounds	敵単体のSTR-19%（付与巡＋4巡）
+alchemy	debuff_str_5	debuff_str	alchemy_debuff	standard_rounds	敵単体のSTR-22%（付与巡＋4巡）
+alchemy	debuff_str_6	debuff_str	alchemy_debuff	standard_rounds	敵単体のSTR-25%（付与巡＋4巡）
+alchemy	debuff_str_7	debuff_str	alchemy_debuff	standard_rounds	敵単体のSTR-28%（付与巡＋4巡）
