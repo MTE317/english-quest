@@ -1,0 +1,52 @@
+name: Enemy multi-action isolated strong-enemy pilots
+on:
+  push:
+    branches: [codex/enemy-multi-action-calibration]
+    paths: [".github/workflows/enemy-multi-action-isolated-pilots.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  isolate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        accuracy: [65, 80, 95]
+        salt: [6790801, 6790802]
+        group: [early-a, early-b, later]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover exact calibration corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16882578890/zip" > corpus.zip
+          unzip -q corpus.zip natural.jsonl.gz
+      - name: Isolate one change per encounter
+        env:
+          ACCURACY: ${{ matrix.accuracy }}
+          SALT: ${{ matrix.salt }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          case "$GROUP" in
+            early-a) printf '%s\n' '{"map1_highway_fang_goblin":2}' > counts.json ;;
+            early-b) printf '%s\n' '{"map1_hill_crown_florula":2}' > counts.json ;;
+            later) printf '%s\n' '{"map4_den_ohrun":2}' > counts.json ;;
+            *) exit 2 ;;
+          esac
+          node game/verification/enemy-multi-action/route.mjs natural.jsonl.gz --counts counts.json --focus --mode route --accuracy "$ACCURACY" --salt "$SALT" --seeds 4 --limit 2 > pairs.jsonl
+          node game/verification/enemy-multi-action/route-report.mjs pairs.jsonl > aggregate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: enemy-isolated-${{ matrix.group }}-${{ matrix.accuracy }}-${{ matrix.salt }}
+          path: |
+            counts.json
+            pairs.jsonl
+            aggregate.json
+          if-no-files-found: error
