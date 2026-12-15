@@ -2,6 +2,7 @@ import { el } from '../dom.js?v=skill-growth-2';
 
 // 専用画像がある敵だけ登録する。対象外・素材のない敵は今までの絵文字表示を保つ。
 const sprites = new Map([
+  ...Array.from({length:5},(_,i)=>['job_trial_'+(i+1),new URL('../../assets/enemies/job_trial_'+(i+1)+'.png',import.meta.url).href]),
   ['slime', new URL('../../assets/enemies/slime.png?v=style-b-1', import.meta.url).href],
   ['nut_squirrel', new URL('../../assets/enemies/nut_squirrel.png?v=style-b-1', import.meta.url).href],
   ['pollen_bug', new URL('../../assets/enemies/pollen_bug.png?v=style-b-1', import.meta.url).href],
@@ -262,6 +263,7 @@ export function monsterSpriteUrl(monsterId) {
 }
 
 export function enemySpriteUrl(dungeonId, monsterId) {
+  if (/^job_trial_[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
   if (/^map[1-5]_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }

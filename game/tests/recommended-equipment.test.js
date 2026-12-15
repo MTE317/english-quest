@@ -5,7 +5,7 @@ import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear, equipRecommended, canEquip, SLOTS, computeStats, equipmentAttackPreview } from '../js/character.js';
 import { changeJob, learnAndEquipSkill, skillWeaponBlock } from '../js/growth.js';
 import { equipmentWeight } from '../js/equipment-weight.js';
-import { unlockJob } from '../js/temple.js';
+import { grantArenaJobs, JOB_ARENA_TIERS } from '../js/arena-jobs.js';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { realGameData } from './helpers.js';
 
@@ -69,7 +69,10 @@ test('転職後に現職スキルを優先すると所持済みの対応武器�
   const thief = live.skills.get('V2-thief-A04');
   const bounty = live.skills.get('V2-bounty_hunter-A02');
   learnAndEquipSkill(live, member, thief.id);
-  unlockJob(live, game, 'bounty_hunter');
+  for (const tier of JOB_ARENA_TIERS) {
+    grantArenaJobs(live, game, tier.id);
+    if (tier.jobs.includes('bounty_hunter')) break;
+  }
   changeJob(live, game, 0, 'bounty_hunter');
   learnAndEquipSkill(live, member, bounty.id);
   const dagger = member.equip.weapon;
@@ -237,3 +240,4 @@ test('公開戦士の装備推薦は素手のSTRだけでなく装備中の武�
   equipRecommended(live,game,member);
   assert.equal(member.equip.weapon.uid,main.uid);
 });
+

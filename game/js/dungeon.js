@@ -35,7 +35,7 @@ import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from 
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=job-change-auto-equipment-2';
 import { calendarOf } from './town.js?v=late-boss-scope-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
-import { memberMods } from './growth.js?v=job-change-auto-equipment-2';
+import { memberMods } from './growth.js?v=job-arena-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=forest-approach-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 

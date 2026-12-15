@@ -302,7 +302,7 @@ export class GameSession {
   /** いまの状態を保存する（いつも上書き） */
   save() {
     // 旧遠征では pagehide や初期化時も開始時の保存を維持する。
-    if (this.inBattle && !this.run.battle.result && this.run.worldVersion !== 2) return false;
+    if (this.inBattle && !this.run.battle.result && this.run.worldVersion !== 2 && this.run.jobArenaVersion !== 1) return false;
     return this.#persist();
   }
 
@@ -422,7 +422,7 @@ export class GameSession {
   endBattle(fn) {
     this.#needRun();
     const current = this.state;
-    const transactional = current.run.worldVersion === 2 && !current.run.challenge;
+    const transactional = (current.run.worldVersion === 2 && !current.run.challenge) || current.run.jobArenaVersion === 1;
     const next = transactional ? {
       ...current, game: clone(current.game), run: clone(current.run), savedAt: this.now(),
     } : current;
@@ -509,7 +509,7 @@ export class GameSession {
   }
 
   #settleDefeat(game, lastWipe) {
-    if(this.run.worldVersion !== 2) {
+    if(this.run.worldVersion !== 2 && this.run.jobArenaVersion !== 1) {
       Object.assign(this.state, {game, run:null, lastWipe});
       this.save();
       return;

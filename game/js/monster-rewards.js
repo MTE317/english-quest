@@ -72,6 +72,7 @@ export function activeRewardProfile(enemy) {
 
 /** 盗めるのは従来どおり一個。追加の粉・石・確定戦利品は勝利専用。 */
 export function monsterStealIds(data, monster, profile) {
+  if (monster?.arenaOnly) return [];
   if (!monster || profile?.role === 'bounty') return [];
   const rare = profile?.role === 'normal'
     ? (profile.rare?.type === 'material' && profile.rare.chance > 0 ? profile.rare.id : null)

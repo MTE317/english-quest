@@ -5,19 +5,19 @@ import { usesMap1Loot } from '../map1-crafting.js?v=status-after-mnd-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt } from './enemy-sprite.js?v=step7-enemy-art-1';
+import { battleEnemyArt } from './enemy-sprite.js?v=job-arena-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
 import { battleMaxHp, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-tactics-map5-1';
-import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=job-change-auto-equipment-2';
+import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=job-arena-1';
 import { maxHp, maxMp } from '../character.js?v=job-change-auto-equipment-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionBattleScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
-import { monsterBattleVisibility } from '../monster-catalog.js?v=catalog-unlocks-5-1';
+import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
 import { battleEnemyDetail } from './battle-enemy-detail.js?v=enemy-detail-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
@@ -349,14 +349,14 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   let defeatSaved = false;
   function saveProgress() {
     if (!b.result) {
-      if (run.worldVersion === 2) session.save();
+      if ((run.worldVersion === 2 || run.jobArenaVersion === 1)) session.save();
       return true;
     }
     if (b.result === 'lose' && onDefeat) {
       if (!defeatSaved) {
         try {
           // Keep the completed defeat authoritative across reloads before attempting settlement.
-          if (run.worldVersion === 2 && !session.save()) throw new Error('敗北を保存できなかったため、遠征を終了していません。');
+          if ((run.worldVersion === 2 || run.jobArenaVersion === 1) && !session.save()) throw new Error('敗北を保存できなかったため、遠征を終了していません。');
           onDefeat();
           defeatSaved = true;
         } catch (error) {
@@ -974,7 +974,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     setPending(b, action, question);
     delete b.reservedQuestion;
     run.quiz = picker.toState();
-    if (run.worldVersion === 2) session.save();
+    if ((run.worldVersion === 2 || run.jobArenaVersion === 1)) session.save();
     showQuestion();
     playHits(hits);
   }
@@ -1030,7 +1030,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       if (!active || b.pending?.question !== q || !panel.isConnected) return;
       if (q.deadline && Date.now() >= q.deadline) return answer(-1);
       if (!cancelBattleQuestion(b)) return;
-      if (run.worldVersion === 2) session.save();
+      if ((run.worldVersion === 2 || run.jobArenaVersion === 1)) session.save();
       active = false;
       clearTimeout(timeout);
       stopSpeech();

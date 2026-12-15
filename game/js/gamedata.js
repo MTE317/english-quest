@@ -1,3 +1,4 @@
+import { installArenaJobs } from './arena-jobs.js';
 import { installAlchemyV2 } from './alchemy-v2.js';
 import {installEncounterStatPreview} from './encounter-stat-preview.js';
 import { installStar1Encounters } from './world-star1-encounters.js';
@@ -549,7 +550,8 @@ export function loadGameData({ publishEquipment = true } = {}) {
         if (raw.basicJobRules?.version && retiredJobTables.has(key)) continue;
         if (Array.isArray(expansion?.[key])) raw[key] = [...(raw[key] ?? []), ...expansion[key]];
       }
-      return buildGameData(raw);
+      const arena = await loadJson('arena_job_bosses.json');
+      return installArenaJobs(buildGameData(raw), arena.data);
     })();
     cached.set(publishEquipment, loading);
     loading.catch(() => cached.delete(publishEquipment));

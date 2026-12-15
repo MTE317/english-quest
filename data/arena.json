@@ -1,5 +1,6 @@
 {
-  "_note": "闘技場の対戦相手・初回報酬・メダル交換は data/arena_tiers.csv・arena_battles.csv・arena_shop.csv に登録。5戦目は13体の専用チャンピオン。",
+  "_legacy": true,
+  "_note": "旧連戦仕様（現行ブラウザの闘技場は arena_job_bosses.json と game/js/arena-jobs.js を参照）。闘技場の対戦相手・初回報酬・メダル交換は data/arena_tiers.csv・arena_battles.csv・arena_shop.csv に登録。5戦目は13体の専用チャンピオン。",
   "place": "町の闘技場",
   "tiers": 13,
   "tier_unlock": "★1〜★12級は冒険者ランクがその★に届いたら挑める。13番目（最上位）はSランクのあと",

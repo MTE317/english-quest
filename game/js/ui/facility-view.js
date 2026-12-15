@@ -3,7 +3,7 @@ import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=ordinary-rarity-ap-1';
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
-import { availableJobs } from '../growth.js?v=job-change-auto-equipment-2';
+import { availableJobs } from '../growth.js?v=job-arena-1';
 import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?v=rarity-release-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=status-after-mnd-1';
@@ -753,6 +753,11 @@ export function workshopView(data, g, act, rng, selection) {
 }
 
 export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIcon('temple')) {
+  if (data.arenaJobProgression) return [
+    heading('解放済み ' + availableJobs(data,g).length + ' / ' + data.jobs.filter(job=>job.skillsReady!==false).length),
+    el('p',{class:'small muted'},'新しいジョブは闘技場の初回勝利で解放されます。'),
+    el('a',{href:'challenge.html',class:'btn'},'闘技場へ'),
+  ];
   if (goldJobUnlockActive(data)) {
     const opened = new Set(availableJobs(data, g).map(job => job.id));
     const jobs = goldJobCandidates(data);

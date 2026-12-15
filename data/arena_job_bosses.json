@@ -1,0 +1,384 @@
+{
+  "version": 1,
+  "bosses": [
+    {
+      "id": "job_trial_1",
+      "name": "鉄誓の闘士",
+      "types": [
+        "humanoid"
+      ],
+      "weak": [
+        "pierce"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "statusAffinity": {},
+      "attackElement": "slash",
+      "stats": {
+        "hp": 7088,
+        "mp": 19,
+        "str": 137,
+        "mag": 65,
+        "def": 25,
+        "res": 20,
+        "spd": 27,
+        "level": 5
+      },
+      "profile": {
+        "skills": [
+          {
+            "id": "basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "magic": false,
+            "weight": 3,
+            "mp": 0,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true,
+            "element": "slash"
+          },
+          {
+            "id": "special",
+            "name": "破陣斬",
+            "kind": "attack",
+            "magic": false,
+            "weight": 4,
+            "mp": 2,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "slash"
+          },
+          {
+            "id": "charge",
+            "name": "鉄陣の衝撃",
+            "kind": "attack",
+            "magic": false,
+            "weight": 1,
+            "mp": 3,
+            "cooldown": 0,
+            "power": 0.65,
+            "element": "slash",
+            "sweep": true
+          },
+          {
+            "id": "stance",
+            "name": "闘気",
+            "kind": "buff",
+            "magic": false,
+            "weight": 2,
+            "mp": 2,
+            "cooldown": 3,
+            "stat": "str",
+            "rate": 0.2,
+            "maxUses": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "job_trial_2",
+      "name": "鏡紋の貴公",
+      "types": [
+        "golem"
+      ],
+      "weak": [
+        "thunder"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "statusAffinity": {},
+      "attackElement": "blunt",
+      "stats": {
+        "hp": 13162,
+        "mp": 46,
+        "str": 315,
+        "mag": 502,
+        "def": 34,
+        "res": 33,
+        "spd": 29,
+        "level": 15
+      },
+      "profile": {
+        "skills": [
+          {
+            "id": "basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "magic": false,
+            "weight": 3,
+            "mp": 0,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true,
+            "element": "blunt"
+          },
+          {
+            "id": "special",
+            "name": "反響撃",
+            "kind": "attack",
+            "magic": true,
+            "weight": 4,
+            "mp": 2,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "blunt"
+          },
+          {
+            "id": "charge",
+            "name": "鏡界の共鳴",
+            "kind": "attack",
+            "magic": true,
+            "weight": 1,
+            "mp": 3,
+            "cooldown": 0,
+            "power": 0.65,
+            "element": "blunt",
+            "sweep": true
+          },
+          {
+            "id": "stance",
+            "name": "障壁",
+            "kind": "buff",
+            "magic": true,
+            "weight": 2,
+            "mp": 2,
+            "cooldown": 3,
+            "stat": "res",
+            "rate": 0.2,
+            "maxUses": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "job_trial_3",
+      "name": "天嵐の衛士",
+      "types": [
+        "bird"
+      ],
+      "weak": [
+        "ice"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "statusAffinity": {},
+      "attackElement": "pierce",
+      "stats": {
+        "hp": 18934,
+        "mp": 26,
+        "str": 1166,
+        "mag": 992,
+        "def": 35,
+        "res": 36,
+        "spd": 44,
+        "level": 25
+      },
+      "profile": {
+        "skills": [
+          {
+            "id": "basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "magic": false,
+            "weight": 3,
+            "mp": 0,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true,
+            "element": "pierce"
+          },
+          {
+            "id": "special",
+            "name": "疾風槍",
+            "kind": "attack",
+            "magic": false,
+            "weight": 4,
+            "mp": 2,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "pierce"
+          },
+          {
+            "id": "charge",
+            "name": "旋風の波",
+            "kind": "attack",
+            "magic": false,
+            "weight": 1,
+            "mp": 3,
+            "cooldown": 0,
+            "power": 0.65,
+            "element": "pierce",
+            "sweep": true
+          },
+          {
+            "id": "stance",
+            "name": "闘気",
+            "kind": "buff",
+            "magic": false,
+            "weight": 2,
+            "mp": 2,
+            "cooldown": 3,
+            "stat": "str",
+            "rate": 0.2,
+            "maxUses": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "job_trial_4",
+      "name": "幽煌の執行者",
+      "types": [
+        "undead"
+      ],
+      "weak": [
+        "light"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "statusAffinity": {},
+      "attackElement": "dark",
+      "stats": {
+        "hp": 40869,
+        "mp": 53,
+        "str": 1336,
+        "mag": 2150,
+        "def": 45,
+        "res": 48,
+        "spd": 49,
+        "level": 35
+      },
+      "profile": {
+        "skills": [
+          {
+            "id": "basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "magic": false,
+            "weight": 3,
+            "mp": 0,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true,
+            "element": "dark"
+          },
+          {
+            "id": "special",
+            "name": "冥光",
+            "kind": "attack",
+            "magic": true,
+            "weight": 4,
+            "mp": 2,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "dark"
+          },
+          {
+            "id": "charge",
+            "name": "幽界の波動",
+            "kind": "attack",
+            "magic": true,
+            "weight": 1,
+            "mp": 3,
+            "cooldown": 0,
+            "power": 0.65,
+            "element": "dark",
+            "sweep": true
+          },
+          {
+            "id": "renew",
+            "name": "再生",
+            "kind": "heal",
+            "magic": true,
+            "weight": 2,
+            "mp": 4,
+            "cooldown": 4,
+            "rate": 0.15,
+            "maxUses": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "job_trial_5",
+      "name": "王冠の守護像",
+      "types": [
+        "machine"
+      ],
+      "weak": [
+        "earth"
+      ],
+      "resist": [
+        "thunder"
+      ],
+      "statusAffinity": {},
+      "attackElement": "light",
+      "stats": {
+        "hp": 57648,
+        "mp": 64,
+        "str": 2416,
+        "mag": 4136,
+        "def": 66,
+        "res": 55,
+        "spd": 54,
+        "level": 45
+      },
+      "profile": {
+        "skills": [
+          {
+            "id": "basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "magic": false,
+            "weight": 3,
+            "mp": 0,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true,
+            "element": "light"
+          },
+          {
+            "id": "special",
+            "name": "天罰",
+            "kind": "attack",
+            "magic": true,
+            "weight": 4,
+            "mp": 2,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "light"
+          },
+          {
+            "id": "charge",
+            "name": "王冠の裁き",
+            "kind": "attack",
+            "magic": true,
+            "weight": 1,
+            "mp": 3,
+            "cooldown": 0,
+            "power": 0.65,
+            "element": "light",
+            "sweep": true
+          },
+          {
+            "id": "stance",
+            "name": "障壁",
+            "kind": "buff",
+            "magic": true,
+            "weight": 2,
+            "mp": 2,
+            "cooldown": 3,
+            "stat": "res",
+            "rate": 0.2,
+            "maxUses": 2
+          }
+        ]
+      }
+    }
+  ]
+}

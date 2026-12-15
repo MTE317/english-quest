@@ -3,14 +3,14 @@ import { itemIcon, materialIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { dropIncenseChoices, dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=starter-gear-schema-3';
+import { loadGameData } from '../gamedata.js?v=job-arena-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
-import { BattleSettlementSaveError, GameSession } from '../save.js?v=battle-settlement-1';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=starter-gear-schema-3';
+import { BattleSettlementSaveError, GameSession } from '../save.js?v=job-arena-1';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=job-arena-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
@@ -18,7 +18,7 @@ import {
 } from '../dungeon.js?v=catalog-detail-1';
 import { backpackSummary, addItem } from '../loot.js?v=status-after-mnd-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=job-change-auto-equipment-2';
-import { createBattleView } from '../ui/battle-view.js?v=enemy-detail-1';
+import { createBattleView } from '../ui/battle-view.js?v=job-arena-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=expedition-carry-1';
 import { createExpeditionCarry } from '../ui/expedition-carry.js?v=1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=status-after-mnd-1';
