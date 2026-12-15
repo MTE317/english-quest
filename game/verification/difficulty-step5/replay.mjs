@@ -185,7 +185,7 @@ export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route
     if(here&&role==='midboss'&&obs.outcome==='win')midbossWon=true;
     if(obs.outcome==='timeout'){outcome='timeout';break;}
     session.run.quiz.asked=questions;
-    if(obs.outcome==='lose')diagnostic?.beforeSettlement?.({reason:'wipe',game:session.game,run:session.run});
+    if(battle.result==='lose')diagnostic?.beforeSettlement?.({reason:'wipe',game:session.game,run:session.run});
     const done=afterBattle(data,session);
     diagnostic?.settledBattle?.({game:session.game,run:session.run,result:done,context});
     if(done.result==='lose')reportTown('wipe');
