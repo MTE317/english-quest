@@ -14,7 +14,7 @@ import { horizonAllowance } from '../../js/horizon-skill-refresh.js';
 import { arenaReviewWords } from '../../js/study.js';
 import { runBattle,seedFor } from '../difficulty-step5/replay-combat.mjs';
 
-export const arms=['current','pre-concepts','hp','mp','mnd','combo'];
+export const arms=['current','pre-concepts','hp','mp','mnd','combo','equipment','enhance','affix','alchemy','gear-drop','materials'];
 export function studyData(input,arm) {
  assert(arms.includes(arm));
  assert(arenaJobsActive(input)&&!goldJobUnlockActive(input),'public arena progression must disable the old job purchase');
@@ -34,6 +34,32 @@ export function studyData(input,arm) {
    const h=data.combatRulebook.healing;
    data.combatRulebook={...data.combatRulebook,healing:{...h,base:h.base*1.12,gradeBase:h.gradeBase*1.12,gradePerLevel:h.gradePerLevel*1.12}};
  }
+  if(arm==='equipment'){
+   // Strengthen only the public type-level equipment contribution, not jobs or loot.
+   data.weaponTypes=new Map([...data.weaponTypes].map(([id,w])=>[id,{...w,powerMul:w.powerMul*1.08}]));
+   data.equipmentTiers=new Map([...data.equipmentTiers].map(([star,t])=>[star,{...t,spellLevelBase:t.spellLevelBase*1.08,armorBase:t.armorBase*1.08}]));
+   // Affected rules include staged weapon power and individual armor by design only where they consume these bases.
+   const armor=data.armorEquipment;
+   if(armor?.definitions)data.armorEquipment={...armor,definitions:new Map([...armor.definitions].map(([id,d])=>[id,d.armorBaseStatsV1?{...d,armorBaseStatsV1:Object.fromEntries(Object.entries(d.armorBaseStatsV1).map(([k,v])=>[k,/^(def|res)$/i.test(k)?v*1.08:v]))}:d]))};
+ }
+ if(arm==='enhance'){
+   const loot=data.balance.loot_refresh;
+   data.balance.loot_refresh={...loot,rarityFirst:{...loot.rarityFirst,enhanceGapPerLevel:.10}};
+   data.balance.enhance_value_per_level=.15;
+ }
+ if(arm==='affix'){
+   const affix=data.affixV2;
+   data.affixV2={...affix,registry:new Map([...affix.registry].map(([id,x])=>[id,/^(STATUS_RES|ALL_STATUS_RES)(:|$)/.test(id)&&x.common?{...x,min:x.min*1.25,max:x.max*1.25}:x]))};
+ }
+ if(arm==='alchemy'){
+   const affected=new Set(['resist_status_all','resist_elem_all','alchemy_buff','alchemy_debuff']);
+   data.alchemyRecipes=data.alchemyRecipes.map(r=>r.alchemyV2&&affected.has(data.items.get(r.result)?.effect)?{...r,gold:Math.max(1,Math.round(Number(r.gold)*.8))}:r);
+ }
+ if(arm==='gear-drop'){
+   const loot=data.balance.loot_refresh;
+   data.balance.loot_refresh={...loot,rarityFirst:{...loot.rarityFirst,normalBattleWeights:[20,45,35]}};
+ }
+ if(arm==='materials')data.dropRefreshMaterialCounts={...data.dropRefreshMaterialCounts,normal:data.dropRefreshMaterialCounts.normal+1,strong:data.dropRefreshMaterialCounts.strong+1};
  return data;
 }
 export function arenaSample(data,session,campaign,{lex,studyStore,profile,rate,seed}) {
