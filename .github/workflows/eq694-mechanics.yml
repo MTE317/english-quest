@@ -32,6 +32,7 @@ jobs:
           cp game/verification/combat-rev694/mechanics.mjs "$RUNNER_TEMP/runtime/game/verification/combat-rev694/"
           cd "$RUNNER_TEMP/runtime"
           node game/verification/combat-rev694/mechanics.mjs > "$GITHUB_WORKSPACE/results/native.jsonl"
+          node --test game/tests/player-reactions.test.js > "$GITHUB_WORKSPACE/results/reactions.tap"
           node --test game/tests/enemy-multi-action.test.js > "$GITHUB_WORKSPACE/results/multi-action.tap"
           if test -f game/tests/player-support.test.js; then
             node --test game/tests/player-support.test.js > "$GITHUB_WORKSPACE/results/player-support.tap"
