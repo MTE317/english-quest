@@ -111,6 +111,7 @@ test('世代6の新行動も、公開済みのオリオン・ザイグ・カエ�
     s.updateRun(r=>{
       Object.assign(r,{dungeonId:site,floor,battleIndex:0,state:'ready',route:structuredClone(d.dungeonFloors.filter(f=>f.dungeonId===site))});
       delete r.bounty;
+      r.enemyConceptRevision=0;
     });
     startNextBattle(d,s);
     const e=new GameSession({storage}).run.battle.enemies.find(e=>e.monsterId===id);
