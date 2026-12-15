@@ -12,6 +12,8 @@ const revisions=new Map([
 const dirs=process.argv.slice(2);
 assert(dirs.length,'supply directories containing decompressed Actions artifact folders');
 const labels=['concepts','reactions','support'];
+const optIn=JSON.parse(fs.readFileSync(new URL('../../../data/basic_job_rules.json',import.meta.url),'utf8').replace(/^\uFEFF/,'')).player_support.skills;
+const commandCount=(r,selector)=>sum(Object.values(r.economyStep4.activatedByStar).flatMap(m=>Object.entries(m).filter(([id])=>selector(id)).map(([,n])=>n)));
 const qa=(n,v)=>n.length?[...n].sort((a,b)=>a-b)[Math.ceil(n.length*v)-1]:null;
 const sum=xs=>xs.reduce((a,b)=>a+b,0), average=xs=>xs.length?Math.round(100*sum(xs)/xs.length)/100:null;
 const desc=xs=>({n:xs.length,mean:average(xs),p50:qa(xs,.5),p90:qa(xs,.9)});
@@ -61,7 +63,8 @@ for(const profile of ['beginner','standard','expert'])for(const rate of [.65,.8,
     terminalProblems:rr.filter(x=>x.halt&&/no legitimate|invalid|blocked|travel/i.test(x.halt)).length,
     battles:cut(rr,x=>x.battles),worldQuestions:cut(rr,x=>x.asked),trips:cut(rr,x=>x.trips),
     arenaQuestions:cut(rr,x=>sum(x.eq683.arena.map(e=>e.questions))),wipes:cut(rr,x=>x.wipes),
-    actualGuardCommands:cut(rr,x=>x.policy?.defends??0),questsPaidAlchemy:cut(rr,x=>x.naturalAcceptance.supplies.filter(z=>z.alchemyIds?.length).length)});
+    actualGuardCommands:cut(rr,x=>commandCount(x,id=>id==='__guard')),
+    selectedGuardCommands:cut(rr,x=>x.policy?.defends??0),observedOptInSkillExecutions:cut(rr,x=>commandCount(x,id=>Object.hasOwn(optIn,id))),questsPaidAlchemy:cut(rr,x=>x.naturalAcceptance.supplies.filter(z=>z.alchemyIds?.length).length)});
   for(let tier=1;tier<=5;tier++){
    const events=rr.flatMap(z=>z.eq683.arena.filter(e=>e.tier===tier));
    arena.push({revision,profile,rate,tier,attempts:events.length,wins:events.filter(e=>e.outcome==='win').length,jobs:sum(events.map(e=>e.newJobs)),
