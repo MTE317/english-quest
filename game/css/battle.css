@@ -695,49 +695,27 @@ body:has(.battle-screen) { background: #10171e; }
   list-style: none;
 }
 .battle-upcoming-actor {
-  flex: 0 1 calc((100% - 8px) / 3);
+  flex: 0 1 auto;
   min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
-  gap: 3px;
-  padding: 2px 3px;
+  justify-content: center;
+  padding: 3px 6px;
   border: 1px solid #83c2ed;
-  border-radius: 5px;
+  border-radius: 4px;
   background: #142b3ce8;
 }
 .battle-upcoming-actor[data-side="enemy"] {
   border-color: #e6a785;
   background: #39252be8;
 }
-.battle-upcoming-icon {
-  flex: 0 0 15px;
-  width: 15px;
-  height: 15px;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  line-height: 1;
-}
-.battle-upcoming-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
 .battle-upcoming-name {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: .7rem;
-  line-height: 1.2;
-}
-@media (max-width: 420px) {
-  .battle-upcoming-actor {
-    flex-direction: column;
-    gap: 2px;
-  }
-  .battle-upcoming-name { max-width: 100%; }
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: .8rem;
+  line-height: 1.25;
 }
 .battle-screen .battle-stage .battle-enemies {
   background: none;
