@@ -38,6 +38,15 @@ for(const file of sources){
     else if(record.rows)for(const s of record.rows)ingest(s);
   }
 }
+function auditTarget(arena, star, stage, role) {
+  if (arena) return null;
+  if (star <= 3 && role === 'boss') {
+    if (stage === 'S1') return 0.30;
+    if (stage === 'S2') return 0.70;
+  }
+  return target(star, stage, role);
+}
+
 function parties(star,stage,arena){
   const key=[star,stage].join(':');
   const legal=game=>game.party.every(m=>availableJobs(d,game).some(j=>j.id===m.job));
@@ -87,7 +96,7 @@ for(const [position,row] of selected.entries()){
         for(const [id,count] of Object.entries(a.itemCounts??{}))t.itemCounts[id]=(t.itemCounts[id]??0)+count;
       }
       t.ci95=wilson(t.wins,t.n);
-      console.log(JSON.stringify({id:row.id,formation:c.ids,dungeonId:c.dungeonId,floor:c.floor,profile:party.profile,star,grade:row.grade,role,stage,accuracy,party:p,composition:party.composition??'balanced',partySeed:party.partySeed,fixture:Boolean(party.fixture),target:c.arena?null:target(star,stage,role),...t}));
+      console.log(JSON.stringify({id:row.id,formation:c.ids,dungeonId:c.dungeonId,floor:c.floor,profile:party.profile,star,grade:row.grade,role,stage,accuracy,party:p,composition:party.composition??'balanced',partySeed:party.partySeed,fixture:Boolean(party.fixture),target:auditTarget(c.arena,star,stage,role),...t}));
     }
   }
 }
