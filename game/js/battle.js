@@ -1,3 +1,4 @@
+import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
 import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js';
 import {
   arcanaCureStatus, curedBy, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
@@ -246,6 +247,7 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
   const maxMp = enemyMpCapacity(lv, boss);
   const enemy = {
     mp: maxMp, maxMp,
+    actionCount: enemyActionCount({ monsterId, actionCount: data.pinnedEnemyActionCounts ? (Object.hasOwn(data.pinnedEnemyActionCounts, monsterId) ? data.pinnedEnemyActionCounts[monsterId] : 1) : (data.balance.enemy_action_counts?.[monsterId] ?? m.actionCount) }),
     monsterId, name: elite ? `${elite.prefix}${m.name}` : m.name, icon: m.icon, lv, boss, eliteId,
     statusAffinity: m.statusAffinity, tactics: m.tactics, buffs: {},
     skillProfile: m.skillProfile ? structuredClone(m.skillProfile) : undefined,
@@ -440,7 +442,7 @@ function startRound(data, game, b) {
   });
   for (const u of units) u.spd *= between(b, f(data, 'turn_rand'));
   units.sort((x, y) => y.spd - x.spd);
-  b.queue = units.map(({ side, i, spd }) => ({ side, i, spd }));
+  b.queue = distributeEnemyActions(units, b.enemies).map(({ side, i, spd }) => ({ side, i, spd }));
 }
 
 function endRound(data, game, b, onEnemyAction) {
@@ -4299,7 +4301,7 @@ export function enemyIntent(data, enemy, round) {
     const enabled = rule.enabled !== false && (enemy.boss || enemy.bounty) && skill && enemySkillAllowed(enemy,skill,round);
     const enraged = enemy.enragedSweep;
     const interval = current => current >= (enraged?.round ?? Infinity) ? enraged.every ?? every : every;
-    const sweep = Boolean(enabled && round > 0 && round % interval(round) === 0);
+    const sweep = Boolean(enabled && round > 0 && round % interval(round) === 0 && enemy.sweepUsedRound !== round);
     const warning = Boolean(!sweep && enabled && round > 0 && (round + 1) % interval(round + 1) === 0);
     const strengthened = sweep && enraged && round >= enraged.round;
     return {
@@ -4313,7 +4315,7 @@ export function enemyIntent(data, enemy, round) {
   const sweepMp = Number(rule.sweep_mp ?? 4);
   const enabled = rule.enabled !== false && enemy.boss && (enemy.mp ?? Infinity) >= sweepMp;
   const locked = enemy.statuses?.fear || (enemy.magicRate >= 0.5 ? enemy.statuses?.silence : enemy.statuses?.seal);
-  const sweep = Boolean(enabled && !locked && round > 0 && round % every === 0);
+  const sweep = Boolean(enabled && !locked && round > 0 && round % every === 0 && enemy.sweepUsedRound !== round);
   const warning = Boolean(enabled && !locked && round > 0 && (round + 1) % every === 0);
   const element = enemy.attackElement;
   const elementName = element ? data.elements.get(element)?.name ?? element : '';
@@ -4336,11 +4338,11 @@ function finishEnemyTurn(enemy, data, b) {
   }
 }
 
-function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physical=false,physicalAttack=false}={}){
+function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physical=false,physicalAttack=false}={},tickRound=true){
   const enemy=b.enemies[index];
   let room=enemy.gardenDotRoom??Math.max(1,Math.round(enemy.maxHp*f(data,'dot_tick_cap')));
-  delete enemy.gardenDotRoom;
-  for(const [source,mark] of Object.entries(enemy.gardenMarks??{})) {
+  if(tickRound) delete enemy.gardenDotRoom;
+  if(tickRound) for(const [source,mark] of Object.entries(enemy.gardenMarks??{})) {
     const actor=Number(source);
     if(enemy.hp>0 && game.party[actor]?.hp>0) {
       const res=enemy.res*statModifier(data,bval(enemy.buffs??{},'res'),enemyStatDebuff(data,enemy,'res'),enemy.boss);
@@ -4378,9 +4380,9 @@ function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physic
         }
       }
     }
-    if(--mark.remaining<=0||mark.uses<=0||enemy.hp<=0)delete enemy.curseMarks[owner];
+    if((tickRound&&--mark.remaining<=0)||mark.uses<=0||enemy.hp<=0)delete enemy.curseMarks[owner];
   }
-  finishEnemyTurn(enemy,data,b);
+  if(tickRound) finishEnemyTurn(enemy,data,b);
 }
 function industryAnalyzed(data,game,enemy) {
   if(!enemy)return false;
@@ -4532,12 +4534,24 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   if (usesSkillRefresh(data, game)) enemy.lastOpportunityRound = b.round;
   const announce = name => onEnemyAction?.(e, name);
   if(enemy.redesignCharge&&!charge)return;
-  delete enemy.redesignCover;
+  const multi = enemyActionCount(enemy) > 1;
+  const first = !multi || enemy.multiActionEffects?.round !== b.round;
+  if (multi && first) enemy.multiActionEffects = { round: b.round };
+  const roundEffects = multi ? enemy.multiActionEffects : {};
+  if (first) delete enemy.redesignCover;
   const redesigned=enemy.skillProfile?.version===2;
   const cancelCharge=()=>{if(charge)log(b, `${enemy.name}の構えが崩れた`);};
   const trapBlocked = ['sleep','freeze','stun','petrify'].some(id=>enemy.statuses[id]);
   b.enemyActionClock = (b.enemyActionClock ?? 0) + 1;
-  const finish=(intent={})=>{finishCompanionEnemyAction(b);finishArcaneEnemy(data,game,b,e,intent);finishCivicEnemy(b,e);finishTacticsEnemy(b,e);finishSoulEnemy(b,e);finishIndustryEnemy(enemy);
+  const finish=(intent={})=>{
+    // 次の枠まで持続効果を保つ。ため開始・解放時はその巡の最後の有効枠。
+    const tickRound = !multi || Boolean(charge || enemy.redesignCharge)
+      || !b.queue.some(unit => unit.side === 'enemy' && unit.i === e);
+    finishCompanionEnemyAction(b);
+    if (multi && tickRound) enemy.gardenDotRoom = roundEffects.dotRoom ?? 0;
+    finishArcaneEnemy(data,game,b,e,intent,tickRound);
+    if (!tickRound) return;
+    finishCivicEnemy(b,e);finishTacticsEnemy(b,e);finishSoulEnemy(b,e);finishIndustryEnemy(enemy);
     const doom=enemy.statuses.doom;
     if (enemy.hp>0&&doom?.soulTargetCountdown&&--doom.turns<=0) {
       delete enemy.statuses.doom;
@@ -4558,12 +4572,13 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   enemy.maxMp ??= enemyMpCapacity(enemy.lv, enemy.boss);
   enemy.mp ??= enemy.maxMp;
   // 複数の継続ダメージを合わせた上限。特化は強いが割合ダメージだけの即殺を防ぐ。
-  let dotRoom = Math.max(1, Math.round(enemy.maxHp * f(data, 'dot_tick_cap')));
+  let dotRoom = roundEffects.dotRoom ?? Math.max(1, Math.round(enemy.maxHp * f(data, 'dot_tick_cap')));
   const gardenMarkPresent=Object.keys(enemy.gardenMarks??{}).length>0;
   if(gardenMarkPresent) enemy.gardenDotRoom=dotRoom;
   for (const [id, state] of Object.entries(enemy.statuses)) {
     const st = data.statusEffects.get(id);
-    if (START_DOT.has(st?.kind)) {
+    if (START_DOT.has(st?.kind) && !roundEffects.startDots?.includes(id)) {
+      (roundEffects.startDots ??= []).push(id);
       const desired = Math.round(enemy.maxHp * st.value * (enemy.boss ? f(data, 'boss_dot_mul') : 1)
         * (state.n ?? 1) * (state.potency ?? 1) * (1 + (game.party[state.actor]?.skillRefreshVersion>=9 ? gardenValue(passiveRules(data,game.party[state.actor]),'dotPower') : 0)));
       const dealt = Math.min(enemy.hp, dotRoom, desired);
@@ -4583,8 +4598,9 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       }
     }
   }
-  updateMp(data, enemy.statuses, enemy, enemy.maxMp, enemy.mpRegen ?? 0);
-  if (enemy.regen && enemy.hp > 0 && !enemy.statuses.petrify && !has(enemy, 'noheal', data)) {
+  roundEffects.dotRoom = dotRoom;
+  if (first) updateMp(data, enemy.statuses, enemy, enemy.maxMp, enemy.mpRegen ?? 0);
+  if (first && enemy.regen && enemy.hp > 0 && !enemy.statuses.petrify && !has(enemy, 'noheal', data)) {
     const before = enemy.hp;
     enemy.hp = Math.min(enemy.maxHp, Math.round(enemy.hp + enemy.maxHp * enemy.regen));
     recordRecovery(b, 'enemy', b.enemies.indexOf(enemy), enemy.hp - before);
@@ -4598,6 +4614,14 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     }
     if (skip && enemy.boss) enemy.controlGuardUntil = b.round + 1;
     log(b, skip ? enemy.name + 'は' + skip.name + 'で動けない' : enemy.name + 'を倒した！');
+    // スタンなど「1行動だけ」の効果は追加枠まで拘束しない。
+    if (multi && skip) for (const id of Object.keys(enemy.statuses)) {
+      const st = data.statusEffects.get(id);
+      if (st?.kind === 'skip_once') {
+        delete enemy.statuses[id];
+        log(b, enemy.name + 'の' + st.name + 'が治った');
+      }
+    }
     finish();
     return;
   }
@@ -4613,7 +4637,8 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     return;
   }
   const bleed = data.statusEffects.get(statusOfKind(enemy, 'dot_on_action', data));
-  if (bleed) {
+  if (bleed && !roundEffects.bleed) {
+    roundEffects.bleed = true;
     const state = enemy.statuses[bleed.id];
     const damage = Math.min(enemy.hp, dotRoom, Math.max(1, Math.round(enemy.maxHp * bleed.value * (state.potency ?? 1)
       * (enemy.boss ? f(data, 'boss_dot_mul') : 1))));
@@ -4622,6 +4647,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       recordHit(b, 'enemy', e, damage);
       log(b, `${enemy.name}は出血で ${damage}のダメージ`);
     }
+    roundEffects.dotRoom = dotRoom-damage;
     if(gardenMarkPresent) enemy.gardenDotRoom=dotRoom-damage;
     const owner = game.party[state.actor];
     if (enemy.hp === 0 && owner) {
@@ -4653,6 +4679,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   const alive = game.party.map((x, j) => j).filter((j) => game.party[j].hp > 0);
   if (!alive.length) { finish(); return; }
   const intent = redesigned ? {sweep:false,power:1} : enemyIntent(data, enemy, b.round);
+  if (multi && intent.sweep) enemy.sweepUsedRound = b.round;
   const eligibleV2=alive.filter(i=>(enemy.sureHit||!isAirborne(b,i))&&!b.allies[i].statuses?.petrify);
   if (redesigned && advanceRedesignPhase(enemy)) log(b,`${enemy.name}の戦い方が変わった`);
   const options=redesigned&&!charge?redesignChoices(data,game,b,e,eligibleV2,maxHp):[];

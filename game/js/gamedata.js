@@ -1,3 +1,4 @@
+import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
 import { installAlchemyV2 } from './alchemy-v2.js';
 import {installEncounterStatPreview} from './encounter-stat-preview.js';
@@ -21,7 +22,7 @@ import { installMaterialCraftRecipes } from './craft-access.js?v=status-after-mn
 import { installRecipeUnlocks } from './recipe-unlocks.js?v=status-after-mnd-1';
 import { installMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
 import { installEssenceData } from './essences.js?v=status-after-mnd-1';
-import { installWorldData } from './world-journey.js?v=expedition-days-1';
+import { installWorldData } from './world-journey.js?v=enemy-multi-action-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=status-after-mnd-1';
@@ -553,7 +554,7 @@ export function loadGameData({ publishEquipment = true } = {}) {
       // 旧ブラウザのキャッシュが残っていても互換性のないマスターを返さない。
       // 新しい敵データはファイル名で世代を固定する。
       const arena = await loadJson('arena_job_bosses_v2.json');
-      return installArenaJobs(buildGameData(raw), arena.data);
+      return validateEnemyActionCounts(installArenaJobs(buildGameData(raw), arena.data));
     })();
     cached.set(publishEquipment, loading);
     loading.catch(() => cached.delete(publishEquipment));

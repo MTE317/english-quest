@@ -2,10 +2,10 @@ import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=job-specialtie
 import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=job-arena-2-cachefix-1';
+import { loadGameData } from '../gamedata.js?v=enemy-multi-action-1';
 import { GameSession } from '../save.js?v=job-arena-1';
 import { normalizeSessionGame } from '../game-state.js?v=job-arena-1';
-import { seededRng } from '../dungeon.js?v=catalog-detail-1';
+import { seededRng } from '../dungeon.js?v=enemy-multi-action-1';
 import {
   calendarOf,
 } from '../town.js?v=late-boss-scope-1';
@@ -15,9 +15,9 @@ import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facilit
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=job-arena-2';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=enemy-multi-action-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=status-after-mnd-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=catalog-detail-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=enemy-multi-action-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';

@@ -1,5 +1,5 @@
-import { makeEnemy } from './battle.js?v=enemy-tactics-map5-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=catalog-detail-1';
+import { makeEnemy } from './battle.js?v=enemy-multi-action-1';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=enemy-multi-action-1';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=7';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js';
 
