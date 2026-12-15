@@ -23,7 +23,7 @@ function once(kind,from,to){
  assert.equal(text.split(from).length,2,'unexpected seam in '+kind+': '+from.slice(0,140));
  src[kind]=text.replace(from,to);
 }
-once('twelve',"'../difficulty-step7/campaign-run.mjs'",JSON.stringify(file('seven')));
+once('twelve',"const step7=new URL('../difficulty-step7/campaign-run.mjs',dir);",'const step7=new URL('+JSON.stringify(file('seven'))+',dir);');
 once('twelve','step7Policy(withStones(baseData,process.env.EQ12_ARM),null,','step7Policy(studyData(withStones(baseData,process.env.EQ12_ARM),process.env.EQ683_ARM),null,');
 once('seven',"'../economy-step4/run.mjs'",JSON.stringify(file('four')));
 once('four',"'../difficulty-design/campaign-play.mjs'",JSON.stringify(file('base')));
