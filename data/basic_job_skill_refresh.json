@@ -18,7 +18,7 @@
       "cost": 2,
       "apToLearn": 10,
       "mp": 6,
-      "description": "選んだ味方への単体直接攻撃を3行動まで引き受ける。",
+      "description": "指定した味方への単体直接攻撃を3対象行動の間、敵1行動につき1回引き受ける。",
       "effect": {"tags": ["active"], "rules": {"cover": {"target": "selected", "rate": 1, "turns": 3, "limit": 1, "cut": 0, "physical_only": false}}},
       "levels": []
     },
@@ -64,7 +64,7 @@
       "cost": 4,
       "apToLearn": 15,
       "mp": 6,
-      "description": "3行動の間、直接物理攻撃を受けると反撃する。",
+      "description": "3行動の間、直接物理攻撃を受けると敵1行動につき1回反撃する。",
       "effect": {"tags": ["active"], "rules": {"counter": {"m": 0.4, "turns": 3, "limit": 1}}},
       "levels": [
         {"ap": 10, "effect": {"rules": {"counter": {"m": 0.44, "turns": 3, "limit": 1}}}},
@@ -161,7 +161,7 @@
       "cost": 4,
       "apToLearn": 10,
       "mp": 0,
-      "description": "HP30%以下の味方を1巡に1回かばう。",
+      "description": "HP30%以下の味方への単体直接攻撃を1巡2回までかばう。",
       "effect": {"tags": ["passive"], "rules": {"cover": {"target": "all_low_hp", "rate": 1, "hp_threshold": 0.3, "limit": 1, "physical_only": false}}},
       "levels": []
     },
@@ -258,7 +258,7 @@
       "cost": 0,
       "apToLearn": 60,
       "mp": 0,
-      "description": "味方全員の直接被害を3行動軽減し、発動者が味方をかばう。",
+      "description": "味方全員の直接被害を3行動軽減し、単体直接攻撃を敵1行動につき1回かばう。",
       "effect": {"tags": ["ultimate"], "buff": {"cut": 0.35}, "turns": 3, "rules": {"cover": {"target": "all", "rate": 1, "turns": 3, "limit": 1, "physical_only": false}}},
       "levels": []
     },

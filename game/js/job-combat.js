@@ -1,9 +1,10 @@
-import {industryBlock,finishIndustryOpportunity} from './industry-skill-refresh.js';
+import { playerReactions, canPlayerCover, canPlayerCounter, recordPlayerCounter, finishDeviceGuardOpportunity } from './player-reaction-rules.js';
+import {industryBlock,finishIndustryOpportunity} from './industry-skill-refresh.js?v=player-reactions-1';
 import {soulCondition,finishSoulAction} from './soul-skill-refresh.js';
 import {tacticsCondition, tacticsHealBonus, finishTacticsOpportunity} from './tactics-skill-refresh.js';
-import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js';
+import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js?v=player-reactions-1';
 import { gardenBeast, gardenMaxHp, gardenRule, gardenValue } from './garden-skill-refresh.js';
-import { directStagecraftAttack, stagecraftRule, stagecraftValue, tickStagecraft } from './stagecraft-skill-refresh.js';
+import { directStagecraftAttack, stagecraftRule, stagecraftValue, tickStagecraft } from './stagecraft-skill-refresh.js?v=player-reactions-1';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 import { generatedShieldAmount } from './affix-combat-v2.js?v=status-after-mnd-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
@@ -426,7 +427,7 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
   if (a.puppet && a.puppet.grantedClock!==b.actionClock && --a.puppet.remaining<=0) delete a.puppet;
   if (a.puppetQuick && a.puppetQuick.grantedClock!==b.actionClock && --a.puppetQuick.remaining<=0) delete a.puppetQuick;
   if (member.skillRefreshVersion>=12) {
-    tickStagecraft(a,b.actionClock,voluntary&&performed);
+    tickStagecraft(a,b.actionClock,voluntary&&performed,Boolean(playerReactions(b)));
     a.stagecraftLastLoss=Boolean(voluntary&&performed&&a.advancedAction?.stagecraftOutcome&&!a.advancedAction.stagecraftOutcome.won);
     if(!(member.hp>0)){delete a.stagecraftInsurance;delete a.stagecraftMomentum;delete a.stagecraftLastLoss;}
   }
@@ -483,6 +484,7 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
     const rule=passiveRules(data,member).find(p=>p.kill_momentum)?.kill_momentum;
     if (rule) { a.momentumRound=b.round;grantMasterEffect(b,actor,'pirate_P01',{skillId:'pirate_P01',momentum:{rate:rule.rate},remaining:rule.turns}); }
   }
+  finishDeviceGuardOpportunity(b,actor,voluntary);
   for (const [index, covering] of b.allies.entries()) {
     const cover = covering.masterCover;
     if(index===actor && covering.masterUltimateCover && (covering.masterUltimateCover.grantedClock!==b.actionClock || !voluntary) && --covering.masterUltimateCover.remaining<=0)delete covering.masterUltimateCover;
@@ -824,7 +826,9 @@ export function resolveBrokenBlessings(data, game, b, ctx) {
   for (const {target,effect,enemy} of records) {
     const actor=effect.source, source=b.allies[actor];
     if (!(game.party[actor]?.hp>0) || !(game.party[target]?.hp>0)) continue;
-    if (effect.breakHeal>0) {
+    if (effect.breakHeal>0 && playerReactions(b)) {
+      ctx.heal(target,Math.floor(maxHp(data,game.party[target])*effect.breakHeal));
+    } else if (effect.breakHeal>0) {
       if (source.blessingHealRound!==b.round) {source.blessingHealRound=b.round;source.blessingHealCount=0;source.blessingNormalHealCount=0;source.blessingHealLimit=1;}
       source.blessingHealLimit=Math.max(source.blessingHealLimit,effect.healLimit);
       if (source.blessingHealCount<source.blessingHealLimit && (effect.healLimit>1 || source.blessingNormalHealCount<1)) {
@@ -834,6 +838,13 @@ export function resolveBrokenBlessings(data, game, b, ctx) {
       }
     }
     if (effect.counter && b.enemies[enemy]?.hp>0 && ctx.canReact(actor)) {
+      if (playerReactions(b)) {
+        if (canPlayerCounter(b,actor,false)) {
+          recordPlayerCounter(b,actor,false);
+          ctx.react(actor,enemy,effect.counter);
+        }
+        continue;
+      }
       if (source.counterRound!==b.round) {source.counterRound=b.round;source.counterCount=0;}
       if (source.counterCount<(data.basicJobRules?.caps?.counter_per_round??1)) {
         source.counterCount++;
@@ -844,6 +855,7 @@ export function resolveBrokenBlessings(data, game, b, ctx) {
 }
 
 export function masterCoverTarget(data, game, b, original, magic) {
+  const reactions=playerReactions(b), candidates=[];
   for (let actor = 0; actor < game.party.length; actor++) {
     if (actor === original || game.party[actor].hp <= 0) continue;
     const a = b.allies[actor];
@@ -853,6 +865,11 @@ export function masterCoverTarget(data, game, b, original, magic) {
       if (magic && cover.physical_only !== false) continue;
       if (cover.target === 'selected' && cover.targetIndex !== original) continue;
       if (cover.target === 'all_low_hp' && game.party[original].hp > maxHp(data, game.party[original]) * (cover.hp_threshold ?? .3)) continue;
+      if (reactions) {
+        const automatic=cover.sourceSkill!=null;
+        if(canPlayerCover(b,actor,automatic)) candidates.push({actor,cover,rate:cover.rate??1,automatic});
+        continue;
+      }
       if (a.coverRound !== b.round) { a.coverRound = b.round; a.coverCount = 0; a.normalCoverCount=0; }
       const limit=a.masterUltimateCover?.limit??1;
       if(a.coverCount>=limit || (cover.target!=='all' && (a.normalCoverCount??0)>=1))continue;
@@ -860,11 +877,13 @@ export function masterCoverTarget(data, game, b, original, magic) {
       return { actor, cover, rate: cover.rate ?? 1 };
     }
   }
-  return null;
+  // Paid targeted/ultimate cover is chosen ahead of passive emergency cover.
+  return candidates.sort((x,y)=>Number(x.automatic)-Number(y.automatic))[0]??null;
 }
 
 export function onMasterCover(data, game, b, actor, received = false) {
   const a = b.allies[actor];
+  if (!received && playerReactions(b)) return;
   if (!received) { a.coverCount = (a.coverCount ?? 0) + 1; if(a.selectedCoverNormal)a.normalCoverCount=(a.normalCoverCount??0)+1; return; }
   a.lastCoverRound = b.round;
   a.lastCoverClock = b.actionClock ?? 0;

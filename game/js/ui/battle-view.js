@@ -11,7 +11,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-multi-action-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=player-reactions-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=job-arena-1';
 import { maxHp, maxMp } from '../character.js?v=job-change-auto-equipment-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -25,7 +25,7 @@ import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { ultimateGauge } from './skill-presentation.js?v=skill-growth-2';
 import { skillIcon } from './skill-icons.js?v=status-after-mnd-1';
 import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=ordinary-rarity-ap-1';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=status-after-mnd-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=player-reactions-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-tactics-map5-1';
 
@@ -78,7 +78,7 @@ export const JOB_EFFECT_SECTIONS = Object.freeze({
 
 // 付与元の職名ではなく、実際に保持している効果の性質で分類する。
 function jobEffectSection(skill, effect) {
-  if (effect.statusResist?.uses > 0) return JOB_EFFECT_SECTIONS.special;
+  if (effect.statusResist?.uses > 0||effect.supportPrevention?.charges>0) return JOB_EFFECT_SECTIONS.special;
   const continuous = Object.values(effect.values ?? {}).some(value => value !== 0)
     || effect.shield > 0 || effect.regen || effect.statusResist || effect.lifesteal || effect.weaponDamage || effect.mpSave?.length
     || effect.qigongDamage || effect.magicDamage || effect.cloneEvasion;
@@ -131,6 +131,7 @@ export function allyEffectEntries(data, game, battle, index) {
     if (effect.regen) values.push(`HP継続回復 ${Math.round(effect.regen.amount ?? 0)}`);
     if (effect.statusResist) values.push(`状態異常耐性：${(effect.statusResist.statuses ?? []).map(id => data.statusEffects.get(id)?.name ?? id).join('・') || '対象状態異常'} ${Math.round(effect.statusResist.rate * 100)}%`);
     if (effect.statusResist?.uses > 0) values.push(`残り${effect.statusResist.uses}判定`);
+    if (effect.supportPrevention?.charges>0) values.push(`状態異常予防：残り${effect.supportPrevention.charges}回`);
     if (effect.preventCharges) values.push(`次の新規状態異常を${effect.preventCharges}回防ぐ`);
     if (effect.nextDamage) values.push(`次の攻撃ダメージ +${Math.round(effect.nextDamage.rate * 100)}%`);
     if (effect.nextMpSave) values.push(`次のスキル消費MP -${Math.round(effect.nextMpSave.rate * 100)}%・残り${effect.nextMpSave.uses ?? 1}回`);

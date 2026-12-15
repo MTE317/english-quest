@@ -1,6 +1,6 @@
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
 import { GameSession } from './save.js?v=job-arena-1';
-import { createBattle, makeEnemy } from './battle.js?v=enemy-multi-action-1';
+import { createBattle, makeEnemy } from './battle.js?v=player-reactions-1';
 import { floorRow, makeEncounter } from './encounter.js?v=enemy-multi-action-1';
 import { seededRng } from './dungeon.js?v=enemy-concept-1';
 import { maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';

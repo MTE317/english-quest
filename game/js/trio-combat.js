@@ -1,6 +1,6 @@
 import { medicineCureIds } from './skill-cure-targets.js';
 // 追加31〜33職の戦闘内資源。技能実行は battle.js の共通命中・回復処理を使う。
-import { passiveRules, grantMasterEffect, masterShieldRoom } from './job-combat.js?v=status-after-mnd-1';
+import { passiveRules, grantMasterEffect, masterShieldRoom } from './job-combat.js?v=player-reactions-1';
 import { maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 
