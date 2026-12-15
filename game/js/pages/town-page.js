@@ -2,20 +2,20 @@ import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=job-specialtie
 import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=starter-gear-schema-3';
-import { GameSession } from '../save.js?v=battle-settlement-1';
-import { normalizeSessionGame } from '../game-state.js?v=starter-gear-schema-3';
+import { loadGameData } from '../gamedata.js?v=job-arena-1';
+import { GameSession } from '../save.js?v=job-arena-1';
+import { normalizeSessionGame } from '../game-state.js?v=job-arena-1';
 import { seededRng } from '../dungeon.js?v=catalog-detail-1';
 import {
   calendarOf,
 } from '../town.js?v=late-boss-scope-1';
-import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=job-change-auto-equipment-2';
+import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=job-arena-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=alchemy-final-power-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=job-arena-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=catalog-detail-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=job-arena-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=status-after-mnd-1';
 import { guildHabitatView } from '../ui/guild-habitat-view.js?v=catalog-detail-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
@@ -70,7 +70,7 @@ const facilityGroups = [
     { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
   ] },
   { title: '挑戦', cards: [
-    { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝ち抜き戦とメダル交換' },
+    { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: 'ボスに挑戦してジョブ解放' },
   ] },
 ];
 const facility = facilityGroups.flatMap(({ cards }) => cards)

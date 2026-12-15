@@ -1,3 +1,4 @@
+import { arenaJobsActive, migrateArenaJobs } from './arena-jobs.js';
 import {introTrialActive,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
 import { skillRefreshVersion, usesSkillRefresh } from './skill-refresh.js';
 import { archiveManaAfterglow, retireManaAfterglow } from './mana-afterglow-retirement.js';
@@ -44,6 +45,7 @@ export function defaultPartySpecs(data) {
  */
 export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {}) {
   if (!Array.isArray(partySpecs) || partySpecs.length !== partySize) throw new Error(`パーティーは${partySize}人`);
+  if (arenaJobsActive(data) && partySpecs.some(s=>data.jobsById.get(s.job)?.tier!=='base')) throw Error('初期ジョブのみ選択できます。');
   const start = data.balance.new_game ?? {};
   const game = {
     day: start.day ?? 1,
@@ -137,7 +139,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   recordStoredMaterials(game);
   game.items = game.items ?? {};
   // 旧セーブは以前の初期解放ジョブを維持する。新規セーブは神殿Lvで開く。
-  if (game.templeUnlockVersion !== 1) {
+  if (!arenaJobsActive(data) && game.templeUnlockVersion !== 1) {
     game.unlockedJobs ??= [];
     for (const job of data.jobs ?? []) if (job.skillsReady && data.jobUnlocks?.get(job.id)?.method === '初期'
       && !game.unlockedJobs.includes(job.id)) game.unlockedJobs.push(job.id);
@@ -170,6 +172,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   for (const member of game.party ?? []) archiveManaAfterglow(data, member);
   const masterChanged = migrateJobMaster(data, game, run);
   migrateRankJobOfferings(data, game);
+  migrateArenaJobs(data, game);
   // 公開版では旧ランクをジョブの既得権確認に使った後、保存状態から除去する。
   if (!data.ranks?.length) {
     for (const key of ['rank', 'rankPoints', 'guildRecords', 'pendingRankUp', 'pendingRankUpFrom']) delete game[key];

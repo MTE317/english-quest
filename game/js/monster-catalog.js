@@ -3,10 +3,10 @@ import { TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 export function catalogMonsters(data) {
   if (data.worldRoutes) {
     const ids = new Set(data.worldRoutes.nodes.flatMap(node => node.habitat?.map(entry=>entry.id) ?? [...node.pool,node.bossId]).filter(Boolean));
-    return [...data.monsters.values()].filter(monster => ids.has(monster.id));
+    return [...data.monsters.values()].filter(monster => ids.has(monster.id) || monster.arenaOnly);
   }
   const current = new Set(TRIAL_DUNGEON_IDS);
-  return [...data.monsters.values()].filter(monster => monster.dungeons.some(id => current.has(id)));
+  return [...data.monsters.values()].filter(monster => monster.arenaOnly || monster.dungeons.some(id => current.has(id)));
 }
 
 /** 戦闘画面と詳細ダイアログも図鑑と同じ討伐記録を参照する。 */

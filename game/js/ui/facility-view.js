@@ -753,6 +753,11 @@ export function workshopView(data, g, act, rng, selection) {
 }
 
 export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIcon('temple')) {
+  if (data.arenaJobProgression) return [
+    heading('解放済み ' + availableJobs(data,g).length + ' / ' + data.jobs.filter(job=>job.skillsReady!==false).length),
+    el('p',{class:'small muted'},'新しいジョブは闘技場の初回勝利で解放されます。'),
+    el('a',{href:'challenge.html',class:'btn'},'闘技場へ'),
+  ];
   if (goldJobUnlockActive(data)) {
     const opened = new Set(availableJobs(data, g).map(job => job.id));
     const jobs = goldJobCandidates(data);

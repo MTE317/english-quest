@@ -1,9 +1,10 @@
+import { arenaJobsActive } from './arena-jobs.js';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { facilityLevel } from './facilities.js';
 
 export const JOB_OFFERING_VERSION = 1;
-export const goldJobUnlockActive = data => data.balance?.job_change?.gold_unlock?.active === true;
+export const goldJobUnlockActive = data => !arenaJobsActive(data) && data.balance?.job_change?.gold_unlock?.active === true;
 export function goldJobUnlockFee(data, jobId) {
   if (!goldJobUnlockActive(data)) return null;
   const job = data.jobsById.get(jobId);
@@ -17,6 +18,7 @@ export function goldJobCandidates(data) {
 
 
 export function rankJobCandidates(data, game) {
+  if (arenaJobsActive(data)) return [];
   if (goldJobUnlockActive(data)) return goldJobCandidates(data);
   return legacyRankJobCandidates(data, game);
 }
@@ -29,6 +31,7 @@ function legacyRankJobCandidates(data, game) {
 }
 
 export function rankJobOffering(data, jobId) {
+  if (arenaJobsActive(data)) return null;
   if (goldJobUnlockActive(data)) return null;
   return legacyRankJobOffering(data, jobId);
 }
@@ -47,6 +50,7 @@ export function rankJobOfferingQuote(data, game, jobId) {
 }
 
 export function migrateRankJobOfferings(data, game) {
+  if (arenaJobsActive(data)) return;
   if (goldJobUnlockActive(data)) {
     const jobs = new Set(game.unlockedJobs ?? []);
     const visited = (game.party ?? []).flatMap(member => [member.job, ...(member.visitedJobs ?? [])]);
@@ -103,6 +107,7 @@ export function consumeMaterials(game, requirements) {
 }
 
 export function unlockJob(data, game, jobId) {
+  if (arenaJobsActive(data)) throw new Error('闘技場の初回勝利で解放できます。');
   const job = data.jobsById.get(jobId);
   if (!job || job.skillsReady === false) throw new Error('このジョブはまだ解放できません。');
   const rule = data.jobUnlocks.get(jobId);
@@ -144,7 +149,7 @@ export function jobDiscoveryProgress(data, game, jobId) {
 }
 
 export function discoverJobs(data, game, dungeonId, rng = Math.random) {
-  if (goldJobUnlockActive(data)) return;
+  if (arenaJobsActive(data) || goldJobUnlockActive(data)) return;
   game.unlockedJobs ??= [];
   game.notices ??= [];
   for (const rule of data.jobUnlocks.values()) {

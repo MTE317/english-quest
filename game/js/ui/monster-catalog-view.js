@@ -1,11 +1,11 @@
 import { essenceConversionTarget } from '../essences.js?v=status-after-mnd-1';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=catalog-unlocks-5-1';
+import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=catalog-detail-1';
 import { catalogSites, catalogEnemyProfiles, catalogAction, catalogAffinityGroups } from '../monster-catalog-details.js?v=catalog-detail-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
-import { monsterSpriteUrl } from './enemy-sprite.js?v=step7-enemy-art-1';
+import { monsterSpriteUrl } from './enemy-sprite.js?v=job-arena-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 
@@ -21,7 +21,7 @@ function catalogPortrait(monster, size = 48) {
 }
 
 function revealedEssenceDrops(data,game,monster,loot=null) {
-  if (!game.catalog?.monsters?.includes(monster.id) ||
+  if (monster.arenaOnly || !game.catalog?.monsters?.includes(monster.id) ||
       !monsterUnlocks(monster,game.catalog?.defeats?.[monster.id]??0,game.catalog?.affinities?.[monster.id]).drops) return [];
   const materials=data.balance?.loot_refresh?.active===true
     ? catalogSites(data,game,monster).flatMap(site=>dropRefreshMonsterInfo(data,game,monster,site.id)?.rewards.flatMap(r=>r.materials)??[])
@@ -98,7 +98,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
       section('基本情報',pairs([['★・Lv',count>=1?(site?'★'+site.star+' ／ ': '')+'Lv '+(sample?.lv??'—'):waiting(count,1)],
         ['種族',known.types?monster.types.map(id=>data.monsterTypes.get(id)?.name??id).join('・'):waiting(count,threshold.types)]]),
         site&&count>=1?note(site.name+(site.observed?'':'（参考情報・この地点の遭遇記録なし）')):null,
-        !site?note('地点記録なし・基礎値の参考表示'):null),
+        !site?note(monster.arenaOnly?'闘技場':'地点記録なし・基礎値の参考表示'):null),
       section('基礎能力',basic,note('通常個体の基礎値。強敵補正・戦闘中の変化を除く。')),
       section('攻撃・使用する技',count<1?note(waiting(count,1)):actions.map((p,i)=>el('div',{},
         actions.length>1?note('行動パターン '+(i+1)):null,
@@ -108,11 +108,11 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
       section('属性耐性',known.elements?affinityView(elements):
         [seenElements.length?note('判明済み：'+seenElements.join('・')):null,locked('elements')]),
       section('状態異常耐性',known.statuses?affinityView(statuses):locked('statuses')),
-      section('討伐報酬',known.stats?(reward?pairs([['基礎経験値',reward.exp],['基礎AP',reward.ap]]):note('基礎報酬の記録なし')):locked('stats'),
+      monster.arenaOnly?section('討伐報酬',note('初回勝利によるジョブ解放のみ')):section('討伐報酬',known.stats?(reward?pairs([['基礎経験値',reward.exp],['基礎AP',reward.ap]]):note('基礎報酬の記録なし')):locked('stats'),
         known.stats&&reward?note('実際の獲得量は戦闘条件により変動。'):null),
-      section('ドロップアイテム',!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
+      section('ドロップアイテム',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
         known.drops&&rr?note('敵1体あたりの基礎ドロップ率。'):null),
-      section('固有装備',!known.drops?locked('drops'):rewardMissing?note('地点別の固有装備は未確認です。'):dropRows(namedRows)),
+      section('固有装備',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別の固有装備は未確認です。'):dropRows(namedRows)),
       known.drops&&!refresh&&loot?section('通常素材の変換先',revealedEssenceDrops(data,game,monster,loot).filter(r=>r.material).map(({material,essence})=>note(material.name+' → '+essence.name))):null
     );
   }

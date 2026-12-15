@@ -1,0 +1,183 @@
+{
+  "accuracy": 0.8,
+  "fixture": "star-winrate S0-S4 original six basic jobs, shop supplies",
+  "runs": 300,
+  "rows": [
+    {
+      "star": 1,
+      "stage": "S0",
+      "n": 12,
+      "wins": 0,
+      "timeout": 0
+    },
+    {
+      "star": 1,
+      "stage": "S1",
+      "n": 12,
+      "wins": 2,
+      "timeout": 0
+    },
+    {
+      "star": 1,
+      "stage": "S2",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    },
+    {
+      "star": 1,
+      "stage": "S3",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    },
+    {
+      "star": 1,
+      "stage": "S4",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    },
+    {
+      "star": 2,
+      "stage": "S0",
+      "n": 12,
+      "wins": 0,
+      "timeout": 0
+    },
+    {
+      "star": 2,
+      "stage": "S1",
+      "n": 12,
+      "wins": 6,
+      "timeout": 0
+    },
+    {
+      "star": 2,
+      "stage": "S2",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    },
+    {
+      "star": 2,
+      "stage": "S3",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    },
+    {
+      "star": 2,
+      "stage": "S4",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    },
+    {
+      "star": 3,
+      "stage": "S0",
+      "n": 12,
+      "wins": 0,
+      "timeout": 0
+    },
+    {
+      "star": 3,
+      "stage": "S1",
+      "n": 12,
+      "wins": 0,
+      "timeout": 0
+    },
+    {
+      "star": 3,
+      "stage": "S2",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    },
+    {
+      "star": 3,
+      "stage": "S3",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    },
+    {
+      "star": 3,
+      "stage": "S4",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    },
+    {
+      "star": 4,
+      "stage": "S0",
+      "n": 12,
+      "wins": 0,
+      "timeout": 0
+    },
+    {
+      "star": 4,
+      "stage": "S1",
+      "n": 12,
+      "wins": 0,
+      "timeout": 0
+    },
+    {
+      "star": 4,
+      "stage": "S2",
+      "n": 12,
+      "wins": 1,
+      "timeout": 0
+    },
+    {
+      "star": 4,
+      "stage": "S3",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    },
+    {
+      "star": 4,
+      "stage": "S4",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    },
+    {
+      "star": 5,
+      "stage": "S0",
+      "n": 12,
+      "wins": 0,
+      "timeout": 0
+    },
+    {
+      "star": 5,
+      "stage": "S1",
+      "n": 12,
+      "wins": 0,
+      "timeout": 0
+    },
+    {
+      "star": 5,
+      "stage": "S2",
+      "n": 12,
+      "wins": 1,
+      "timeout": 0
+    },
+    {
+      "star": 5,
+      "stage": "S3",
+      "n": 12,
+      "wins": 11,
+      "timeout": 0
+    },
+    {
+      "star": 5,
+      "stage": "S4",
+      "n": 12,
+      "wins": 12,
+      "timeout": 0
+    }
+  ],
+  "qualification": "Pilot only. No enemy identity or moves included."
+}
