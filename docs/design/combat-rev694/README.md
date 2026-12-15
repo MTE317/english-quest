@@ -32,6 +32,10 @@ node game/verification/combat-rev694/baseline.mjs
 (cd game && node --test --test-concurrency=2 tests/battle-mp-budget.test.js tests/player-reactions.test.js tests/player-support.test.js tests/enemy-multi-action.test.js tests/status-susceptibility.test.js)
 ```
 
+### 防御のみの反復：小規模な先行試験
+
+実在する編成とエンジンを使用した60ペア（★1/4/7、S2/S4、正答80%/100%、各セル1seed、120問上限）。自然進行の装備ではなく、所有可能な装備を付けた検証用6人、双方道具なし。通常の試験AIは60/60勝。防御のみは0勝・6敗・54打ち切り。打ち切り54件でも敵のHPは減らず、味方のHPは終盤の観測区間で減り続けた。**「長く生存できる」と「攻略できる」は別**で、これだけでは回復・反撃・EXを組み合わせた持久構成を排除できない。全★・2seed・180問の [追加試験](https://github.com/MTE317/english-quest/actions/runs/49673206449) は別集計とする。
+
 ## 進行
 
 1. 4時点比較と全個体の代表編成。#688は改訂直後の補助資料とし、更新後の結果と混同しない。
