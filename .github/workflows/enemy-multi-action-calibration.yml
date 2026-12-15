@@ -1,0 +1,128 @@
+name: Enemy multi-action paired calibration
+on:
+  push:
+    branches: [codex/enemy-multi-action-calibration]
+    paths:
+      - '.github/workflows/enemy-multi-action-calibration.yml'
+      - 'game/verification/enemy-action-count-calibration.mjs'
+      - 'game/verification/enemy-multi-action/**'
+  workflow_dispatch:
+concurrency:
+  group: enemy-multi-action-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover STEP5 recorded party states
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p corpus raw
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16679724480/zip" > raw/step5.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16680955214/zip" > raw/s4.zip
+          unzip -j raw/step5.zip '*replay.jsonl.gz' '*replay.jsonl.gz.compositions.gz' -d raw
+          unzip -j raw/s4.zip '*paid-s4.jsonl.gz' -d raw
+          python3 game/verification/enemy-multi-action/select-corpus.py corpus/natural.jsonl.gz raw/replay.jsonl.gz raw/replay.jsonl.gz.compositions.gz raw/paid-s4.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: enemy-calibration-corpus
+          path: corpus/natural.jsonl.gz
+          if-no-files-found: error
+  battle:
+    needs: corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [screen, holdout]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: enemy-calibration-corpus
+          path: corpus
+      - name: Drive the real battle engine with paired seeds
+        env:
+          PHASE: ${{ matrix.phase }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir results
+          node game/verification/enemy-action-count-calibration.mjs "$SHARD" 11 8 "$PHASE" corpus/natural.jsonl.gz | tee "results/$PHASE-$SHARD.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: enemy-calibration-${{ matrix.phase }}-${{ matrix.shard }}
+          path: results/*.jsonl
+          if-no-files-found: error
+  decision:
+    needs: battle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: enemy-calibration-*
+          path: results
+          merge-multiple: true
+      - name: Combine and adjudicate standalone evidence
+        run: |
+          cat results/screen-*.jsonl > screen.jsonl
+          cat results/holdout-*.jsonl > holdout.jsonl
+          test "$(wc -l < screen.jsonl)" -eq 44
+          test "$(wc -l < holdout.jsonl)" -eq 44
+          node game/verification/enemy-action-count-report.mjs decision.json screen.jsonl holdout.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: enemy-calibration-decision
+          path: |
+            decision.json
+            screen.jsonl
+            holdout.jsonl
+          if-no-files-found: error
+  expeditions-and-arena:
+    needs: corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        accuracy: [65, 80, 95]
+        salt: [6780601, 6780602]
+        mode: [route, arena]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: enemy-calibration-corpus
+          path: corpus
+      - name: Replay legal expeditions or job-unlock battles
+        env:
+          ACCURACY: ${{ matrix.accuracy }}
+          SALT: ${{ matrix.salt }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          node game/verification/enemy-multi-action/route.mjs corpus/natural.jsonl.gz --focus --mode "$MODE" --accuracy "$ACCURACY" --salt "$SALT" --seeds 3 --limit 1 > pairs.jsonl
+          node game/verification/enemy-multi-action/route-report.mjs pairs.jsonl > aggregate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: enemy-routes-${{ matrix.mode }}-${{ matrix.accuracy }}-${{ matrix.salt }}
+          path: |
+            pairs.jsonl
+            aggregate.json
+          if-no-files-found: error
