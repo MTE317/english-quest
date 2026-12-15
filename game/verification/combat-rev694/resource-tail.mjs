@@ -40,7 +40,7 @@ for(const star of stars){
   for(const [role,{node,f}] of located){
     for(const stage of ['S2','S4']){
       const p=profiles.find(r=>r.star===star&&r.id===stage);
-      const g0=fixture(d,p,{supplies:'none'}).game;
+      const g0=fixture(d,p,{supplies:'starter'}).game;
       g0.items={}; // identical in both arms; expose sustainability without consumption or skill items.
       assertExpeditionWeight(d,g0,null);
       for(const accuracy of [.8,1])for(let i=0;i<n;i++){
