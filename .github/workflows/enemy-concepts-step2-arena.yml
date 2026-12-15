@@ -1,0 +1,43 @@
+name: STEP2 post-concept arena replay
+on:
+  push:
+    branches: [codex/enemy-concepts-step2-routes]
+    paths: ['.github/workflows/enemy-concepts-step2-arena.yml', 'game/verification/enemy-concepts-step2/arena.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  arena:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        accuracy: [65, 80, 95]
+        salt: [6832501, 6832502]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover recorded STEP5 party states
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16882578890/zip" > corpus.zip
+          unzip -q corpus.zip natural.jsonl.gz
+      - name: Check arena flee settlement and jobs
+        run: |
+          cd game
+          node --test tests/job-arena-v2-combat.test.js
+      - name: Measure first eligible unlocks
+        env:
+          ACCURACY: ${{ matrix.accuracy }}
+          SALT: ${{ matrix.salt }}
+        run: node game/verification/enemy-concepts-step2/arena.mjs natural.jsonl.gz "$ACCURACY" "$SALT" 4 > arena.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eq683-arena-${{ matrix.accuracy }}-${{ matrix.salt }}
+          path: arena.jsonl
+          if-no-files-found: error
