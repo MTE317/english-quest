@@ -244,3 +244,14 @@ test('遠征再開後の次戦は出発時の行動回数を使い、旧遠征�
   pinEnemyActionCounts(updated,next);
   assert.equal(makeEnemy(worldDataForRun(updated,next),'goblin').actionCount,3);
 });
+
+test('校正済みの単独候補だけが実マスターで2枠になる',()=>{
+  assert.deepEqual(data.balance.enemy_action_counts,{map1_highway_fang_goblin:2});
+  const enemy=makeEnemy(data,'map1_highway_fang_goblin',{dungeonId:'map1_highway',lv:6});
+  assert.equal(enemy.actionCount,2);
+  const queue=distributeEnemyActions([...Array.from({length:6},(_,i)=>({...ally(i),spd:60-i*10})),{...foe(0),spd:1}],[enemy]);
+  const slots=queue.flatMap((u,i)=>u.side==='enemy'?[i]:[]);
+  assert.equal(slots.length,2);
+  assert.ok(slots[1]-slots[0]>1);
+  assert.equal(makeEnemy(data,'goblin',{lv:1}).actionCount,1);
+});
