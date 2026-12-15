@@ -9,9 +9,12 @@ import { activeOnHitStacking } from '../../js/on-hit-status.js';
 import { horizonAllowance } from '../../js/horizon-skill-refresh.js';
 import { JOB_ARENA_TIERS, grantArenaJobs } from '../../js/arena-jobs.js';
 import { equipmentWeight } from '../../js/equipment-weight.js';
+import { introTrialRow, INTRO_EQUIPMENT_V1 } from '../../js/intro-equipment-trial.js';
+import { craftAccess } from '../../js/craft-access.js';
+import { RARITY_FIRST } from '../../js/rarity-first.js';
 import { dropRefreshPool } from '../../js/drop-refresh.js';
 import { canEquip, makeGear, maxHp, maxMp, SLOTS } from '../../js/character.js';
-import { availableJobs, changeJob, equipBlock, equipSkill, isLearned, jobSkills, learnBlock, learnSkill, learnedSkillLevel, skillWeaponBlock, upgradeSkillBlock, upgradeSkill, unequipSkill } from '../../js/growth.js';
+import { availableJobs, changeJob, equipBlock, equipSkill, isLearned, jobChangeFee, jobSkills, learnBlock, learnSkill, learnedSkillLevel, skillWeaponBlock, upgradeSkillBlock, upgradeSkill, unequipSkill } from '../../js/growth.js';
 
 const [axis='smoke', indexArg='0', nshardArg='1', samplesArg='2', saltArg='6942401']=process.argv.slice(2);
 const [idx,nShard,samples,salt]=[indexArg,nshardArg,samplesArg,saltArg].map(Number);
@@ -77,7 +80,20 @@ function equipKit(g,m,p){
    const preference=x=>type==='weapon'? Number(x.kind===job.startWeapon)*10 : Number(x.armorWeight===job.startArmorWeight);
    choices.sort((a,b)=>preference(b)-preference(a)||a.id.localeCompare(b.id));
    for(const def of choices){
-     const gear=makeGear(g,def.id,{enh:p.stage===4?3:0,rarity:p.stage===4?'rare':'common',armorRulesGeneration:g.armorRulesGeneration});
+     const r=p.stage===4?2:0, config=d.balance.loot_refresh.rarityFirst;
+     const gear=makeGear(g,def.id,{enh:p.enh[0],rarity:r?'rare':'common',armorRulesGeneration:def.armorStatus?1:undefined});
+     const trial=introTrialRow(d,def.id), gen=d.dropRefreshRoleIdentityVersion;
+     const recipe=craftAccess(d,def)?.recipe, identity=d.dropRefreshFixedIdentity?.get(def.id), role=d.dropRefreshLineups?.get(gen)?.get(def.id);
+     Object.assign(gear,{dropRefresh:true,dropRarityGeneration:RARITY_FIRST,dropRarityFill:config.gapFill[r],dropRarityEnhance:config.enhanceGapPerLevel,dropRarityStarOneBase:config.starOneWeaponBase});
+     if(trial)gear.introEquipmentTrial=INTRO_EQUIPMENT_V1;
+     else{
+       gear.craftFixedEffects={...identity,...recipe?.fixedEffects,...role?.fixed};
+       if(recipe?.weaponBase!=null)gear.craftWeaponBase=recipe.weaponBase;
+       const mul=(def.dropBaseMultiplier??1)*(role?.baseMultiplier??1);
+       if(mul!==1)gear.dropBaseMultiplier=mul;
+       if(role?.name)gear.dropLineupName=role.name;
+       if(role?.element)gear.dropLineupElement=role.element;
+     }
      if(canEquip(d,m,slot,gear).ok){m.equip[slot]=gear;break;}
    }
  }
@@ -105,18 +121,25 @@ function priority(list,rx){
 }
 function rekit(g,i,to,p,rx,mode){
  let m=g.party[i];const original=m.job;
+ let fees=0, funded=0;
+ const switchTo=(target)=>{
+   if(m.job===target)return;
+   const fee=jobChangeFee(d,m,target);
+   const topUp=Math.max(0,fee-g.gold);
+   g.gold+=topUp;funded+=topUp;
+   fees+=changeJob(d,g,i,target);
+   m=g.party[i];
+ };
  m.equip=Object.fromEntries(SLOTS.map(s=>[s,null]));
  m.learned=[];m.skillLevels={};m.common=[];m.masteredJobs=[];m.visitedJobs=[original];m.loadout={actions:[],passives:[],ultimate:null};
  const donor= to==='white_mage'?'bard':to==='knight'?'white_mage':'knight';
  if(mode==='inherit'){
-   if(m.job!==donor)changeJob(d,g,i,donor);
-   m=g.party[i];m.ap=Math.floor(p.ap*.28);
+   switchTo(donor);m.ap=Math.floor(p.ap*.28);
    const candidates=priority(jobSkills(d,donor,m).filter(s=>!s.isFinal),/cover|ward|heal|barrier|counter|buff/i);
    for(const skill of candidates.slice(0,5))learnChain(m,skill);
  }
  const beforeAP=mode==='inherit'?m.ap:0;
- if(m.job!==to)changeJob(d,g,i,to);
- m=g.party[i];m.ap=mode==='inherit'?p.ap-Math.floor(p.ap*.28)+beforeAP:p.ap;
+ switchTo(to);m.ap=mode==='inherit'?p.ap-Math.floor(p.ap*.28)+beforeAP:p.ap;
  equipKit(g,m,p);
  const list=priority(jobSkills(d,to,m).filter(s=>!s.isFinal),rx);
  // Legal AP and prerequisite checks gate learning, including an ultimate after prerequisite AP spend.
@@ -130,7 +153,7 @@ function rekit(g,i,to,p,rx,mode){
  const ids=[...m.loadout.actions,...m.loadout.passives,...(m.loadout.ultimate?[m.loadout.ultimate]:[])];
  const equipped=ids.map(id=>d.skills.get(id));
  m.hp=maxHp(d,m);m.mp=maxMp(d,m);
- return {apLeft:m.ap,learned:m.learned.length,actions:m.loadout.actions.length,passives:m.loadout.passives.length,
+ return {fees,funded,apLeft:m.ap,learned:m.learned.length,actions:m.loadout.actions.length,passives:m.loadout.passives.length,
   ultimateEquipped:Boolean(m.loadout.ultimate),matching:equipped.filter(s=>matches(s,rx)).map(s=>s.id),
   inherited:equipped.filter(s=>s.job!==to).map(s=>s.id),weight:equipmentWeight(d,m)?.total??null,weapon:m.equip.weapon?.id??null};
 }
