@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モンスター画像・レビュー用比較</title>
+<style>
+body{font:15px system-ui;margin:1.2rem;background:#161923;color:#f2f4f8}a{color:#8de0fe}
+fieldset,section{border:1px solid #606b83;padding:1rem;margin-block:1rem}
+.rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.65rem}
+article{background:#252b3d;padding:.55rem}.pair,.formation{display:flex;align-items:end;justify-content:center;gap:.3rem;flex-wrap:wrap}
+figure{margin:.25rem;text-align:center}img{display:block;image-rendering:pixelated;object-fit:contain;margin:auto;background:transparent}
+.light img{background:#e7dec7}.dark img{background:#282f46}label{display:inline-block;margin:.3rem}
+output{white-space:pre-wrap}.bad{color:#ffb6ad}
+</style>
+<h1>モンスター画像・レビュー用比較</h1>
+<p>素材の入替はしません。IDや戦闘情報は表示しません。ただし、過去に未遭遇の外観を含む試作を開く際はご注意ください。</p>
+<fieldset>
+<label>表示 <select id="size"><option value="detail">輪郭比較（2倍）</option><option value="battle">通常戦闘</option><option value="question">出題中</option><option value="catalog">図鑑一覧（48px）</option><option value="catalogDetail">図鑑詳細（64px）</option><option value="target">敵詳細（64px内）</option></select></label>
+<label>背景 <select id="background"><option value="dark">暗色</option><option value="light">明色</option></select></label>
+</fieldset>
+<output id="status"></output>
+<details id="bossOpt"><summary>中ボス・ボス・賞金首の試作も表示（未遭遇の外観に注意）</summary></details>
+<section><h2>既存・試作</h2><div id="rack" class="rack"></div></section>
+<section><h2>混成時の比較（表示だけの合成）</h2><div id="formation"></div></section>
+<details id="opt"><summary>闘技場の参考原画を表示（未遭遇の外観を含むため注意）</summary><div id="refs" class="pair"></div></details>
+<script type="module">
+const el=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
+const repo=new URL('../../../',location.href), dims={normal:[48,30],strong:[64,40],boss:[72,45]};
+function src(p){const url=new URL(p,repo);if(url.origin!==repo.origin||!url.pathname.startsWith(repo.pathname))throw new Error('画像パスはリポジトリ相対');return url.href;}
+function image(p,c,n){const f=make('figure'),im=make('img');im.src=src(p);im.alt=c;im.width=im.height=n;f.append(im,make('figcaption',c));return f;}
+function px(r){const [n,q]=dims[r.display??(r.tier==='boss'?'boss':'normal')],v=el('size').value;return ({detail:dims[r.tier][0]*2,battle:n,question:q,catalog:48,catalogDetail:64,target:64})[v];}
+try{
+ const query=new URL(location.href).searchParams;
+ const response=await fetch(src(query.get('manifest')??'docs/design/monster-sprite-refresh/pilot.json'));
+ if(!response.ok)throw new Error('manifest HTTP '+response.status);
+ const m=await response.json(),rows=Array.isArray(m)?m:m.sprites;
+ if(!Array.isArray(rows)||rows.some(r=>!/^[A-Z][0-9]{2}$/.test(r.id)||!dims[r.tier]||(r.display&&!dims[r.display])))throw new Error('manifest を確認');
+ const render=()=>{
+  document.body.className=el('background').value;
+  const rack=el('rack');rack.replaceChildren();
+  const visible=rows.filter(r=>!r.spoiler||el("bossOpt").open);
+  for(const r of visible){const card=make('article'),pair=make('div');pair.className='pair';pair.append(image(r.before,'既存',px(r)),image(r.after,'試作',px(r)));card.append(make('b',r.id),pair);rack.append(card);}
+  const mixed=el('formation');mixed.replaceChildren();
+  for(const kind of ['before','after']){const lane=make('div');lane.className='formation';for(const r of visible.slice(0,8))lane.append(image(r[kind],r.id,el('size').value==='question'?30:48));mixed.append(make('p',kind==='before'?'既存':'試作'),lane);}
+  const refs=el('refs');refs.replaceChildren();
+  if(el('opt').open&&!Array.isArray(m)&&Array.isArray(m.arenaReferences)){
+   for(const [i,p] of m.arenaReferences.entries())refs.append(image(p,'参考 '+(i+1),72));
+   for(const r of visible)refs.append(image(r.after,'試作 '+r.id,72));
+  }
+ };
+ for(const id of ['size','background'])el(id).addEventListener('change',render);
+ for(const id of ['opt','bossOpt'])el(id).addEventListener('toggle',render);render();
+}catch(error){el('status').textContent=error.message+'。リポジトリ直下を HTTP で開いてください。';el('status').className='bad';}
+</script>
+</html>

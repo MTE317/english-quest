@@ -1,0 +1,96 @@
+{
+  "base": "1ae5507449fb94c03e8874329a482c477b266ff6",
+  "sprites": [
+    {
+      "id": "A01",
+      "class": "通常",
+      "tier": "normal",
+      "display": "normal",
+      "before": "game/assets/enemies/slime.png",
+      "after": "docs/design/monster-sprite-refresh/pilot/A01.png"
+    },
+    {
+      "id": "A02",
+      "class": "通常",
+      "tier": "normal",
+      "display": "normal",
+      "before": "game/assets/enemies/wolf_pup.png",
+      "after": "docs/design/monster-sprite-refresh/pilot/A02.png"
+    },
+    {
+      "id": "A03",
+      "class": "通常",
+      "tier": "normal",
+      "display": "normal",
+      "before": "game/assets/enemies/pollen_bug.png",
+      "after": "docs/design/monster-sprite-refresh/pilot/A03.png"
+    },
+    {
+      "id": "A04",
+      "class": "通常",
+      "tier": "normal",
+      "display": "normal",
+      "before": "game/assets/enemies/skeleton.png",
+      "after": "docs/design/monster-sprite-refresh/pilot/A04.png"
+    },
+    {
+      "id": "A05",
+      "class": "強敵",
+      "tier": "strong",
+      "display": "normal",
+      "before": "game/assets/enemies/map4_flame_ignel.png",
+      "after": "docs/design/monster-sprite-refresh/pilot/A05.png"
+    },
+    {
+      "id": "A06",
+      "class": "強敵",
+      "tier": "strong",
+      "display": "normal",
+      "before": "game/assets/enemies/map4_den_ohrun.png",
+      "after": "docs/design/monster-sprite-refresh/pilot/A06.png"
+    },
+    {
+      "id": "A07",
+      "class": "中ボス",
+      "tier": "strong",
+      "display": "strong",
+      "spoiler": true,
+      "before": "game/assets/enemies/map1_well_keeper.png",
+      "after": "docs/design/monster-sprite-refresh/pilot/A07.png"
+    },
+    {
+      "id": "A08",
+      "class": "中ボス",
+      "tier": "strong",
+      "display": "strong",
+      "spoiler": true,
+      "before": "game/assets/enemies/map3_city_zalk.png",
+      "after": "docs/design/monster-sprite-refresh/pilot/A08.png"
+    },
+    {
+      "id": "A09",
+      "class": "地域ボス",
+      "tier": "boss",
+      "display": "boss",
+      "spoiler": true,
+      "before": "game/assets/enemies/map1_castle_lord.png",
+      "after": "docs/design/monster-sprite-refresh/pilot/A09.png"
+    },
+    {
+      "id": "A10",
+      "class": "賞金首",
+      "tier": "boss",
+      "display": "normal",
+      "spoiler": true,
+      "before": "game/assets/enemies/map1_bounty_grimgar.png",
+      "after": "docs/design/monster-sprite-refresh/pilot/A10.png"
+    }
+  ],
+  "arenaReferences": [
+    "game/assets/enemies/job_trial_v2_1.png",
+    "game/assets/enemies/job_trial_v2_2.png",
+    "game/assets/enemies/job_trial_v2_3.png",
+    "game/assets/enemies/job_trial_v2_4.png",
+    "game/assets/enemies/job_trial_v2_5.png"
+  ]
+}

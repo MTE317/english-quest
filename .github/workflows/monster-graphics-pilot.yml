@@ -1,0 +1,33 @@
+name: Monster graphic pilot checks
+on:
+  pull_request:
+    paths: ['docs/design/monster-sprite-refresh/**', '.github/workflows/monster-graphics-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assert review-only paths
+        run: |
+          git diff --name-only "${{ github.event.pull_request.base.sha }}...HEAD" |
+            awk '!/^docs\/design\/monster-sprite-refresh\// && !/^\.github\/workflows\/monster-graphics-pilot.yml$/ {print; bad=1} END {exit bad}'
+      - run: pip install Pillow
+      - run: python docs/design/monster-sprite-refresh/validate.py docs/design/monster-sprite-refresh/pilot.json
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify desktop and smartphone preview and spoiler toggles
+        run: |
+          python -m http.server 8768 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          sleep 1
+          node docs/design/monster-sprite-refresh/browser-test.cjs
