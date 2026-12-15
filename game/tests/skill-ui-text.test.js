@@ -151,7 +151,7 @@ test('刷新版の奥義はEX消費の前置きを省き、治療スキルは実
   const describe = (id, level = 1) => describeSkillForUI(data,
     effectiveSkill(data, { learned: [id] }, data.skills.get(id), { level }));
 
-  assert.equal(describe('V2-warrior-U01'), '敵全体に武器攻撃。命中すると一定確率で対象のDEFを3行動下げる。');
+  assert.equal(describe('V2-warrior-U01'), '敵全体に武器攻撃。命中すると一定確率で対象のDEFを付与巡＋5巡の間下げる。');
   for (const skill of data.skills.values()) {
     if (skill.isFinal) assert.doesNotMatch(describeSkillForUI(data, skill), /EX\s*100(?:を消費して|で)/, skill.id);
   }

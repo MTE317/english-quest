@@ -1,3 +1,4 @@
+import { playerSupport, skillFullRounds } from './player-support-rules.js?v=player-support-1';
 import { activeHealingGeneration, usesMndHealing } from './combat-rulebook.js?v=mnd-healing-1';
 import { revisedSkillCopy } from './skill-ui-copy.js?v=ordinary-rarity-ap-1';
 import { skillCureStatuses } from './skill-cure-targets.js';
@@ -175,9 +176,25 @@ export function healingSkillReference(data, skill, battle = null) {
 }
 
 /** ゲーム画面用の簡素説明。 */
-export function describeSkillForUI(data, skill, level = skill.level ?? 1) {
+export function describeSkillForUI(data, skill, level = skill.level ?? 1, battle = null) {
   const current = Math.max(1, Math.floor(Number(level) || 1));
-  const description = revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
+  let description = revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
+  const policy=battle?playerSupport(battle):data.basicJobRules?.player_support;
+  const channel=policy?.skills?.[skill.id]?.buff?'buff':'debuff';
+  const full=skillFullRounds(policy,skill.id,channel,3);
+  if(full!==null){
+    const label=`付与巡＋${full}巡`;
+    // These hybrids have a distinct short-lived mark/recovery/cover/penetration.
+    const separate={
+      'V2-hexer-U01': '能力弱体',
+      'V2-overlord-U01': '武器ダメージ強化',
+      'V2-shrine_maiden-U01': '状態異常耐性強化',
+    }[skill.id];
+    if(separate)description+=` ${separate}：${label}。`;
+    else if(/(?:次の)?3(?:対象|自身)?行動(?:まで)?/.test(description))
+      description=description.replace(/(?:次の)?3(?:対象|自身)?行動(?:まで)?/,`${label}の間`);
+    else description+=` ${channel==='buff'?'強化':'弱体'}：${label}。`;
+  }
   const targets = skillCureStatuses(data, skill).map(status => status.name);
   if (!targets.length) return description;
   const text = description.replace(/一般状態異常|一般異常/g, '状態異常');

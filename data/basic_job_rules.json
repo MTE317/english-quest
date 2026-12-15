@@ -92,5 +92,300 @@
     "base": 10,
     "per_level": 0.5,
     "stat_scale": 1
+  },
+  "player_support": {
+    "version": 1,
+    "minimum_skill_refresh": 15,
+    "guard": {
+      "correct_cut": 0.6,
+      "incorrect_cut": 0.3,
+      "correct_status_cut": 0.5,
+      "incorrect_status_cut": 0.25
+    },
+    "full_round_bonus": {
+      "standard": 1,
+      "cut": 0,
+      "ultimate": 2,
+      "ultimate_cut": 1
+    },
+    "alchemy_full_rounds": 4,
+    "skills": {
+      "V2-alchemist-A09": {
+        "debuff": "standard"
+      },
+      "V2-alchemist-U01": {
+        "debuff": "ultimate"
+      },
+      "V2-apothecary-A04": {
+        "buff": "standard"
+      },
+      "V2-apothecary-U01": {
+        "buff": "ultimate"
+      },
+      "V2-archaeologist-A05": {
+        "buff": "standard"
+      },
+      "V2-archaeologist-A07": {
+        "buff": "standard"
+      },
+      "V2-archaeologist-A08": {
+        "debuff": "standard"
+      },
+      "V2-archaeologist-A09": {
+        "buff": "standard"
+      },
+      "V2-archaeologist-U01": {
+        "buff": "ultimate"
+      },
+      "V2-ascetic-A04": {
+        "buff": "cut"
+      },
+      "V2-ascetic-A07": {
+        "buff": "standard"
+      },
+      "V2-ascetic-A09": {
+        "buff": "standard"
+      },
+      "V2-ascetic-U01": {
+        "buff": "ultimate"
+      },
+      "V2-assassin-A07": {
+        "buff": "standard"
+      },
+      "V2-bard-A01": {
+        "buff": "standard"
+      },
+      "V2-bard-A02": {
+        "buff": "standard"
+      },
+      "V2-bard-A03": {
+        "buff": "standard"
+      },
+      "V2-bard-A07": {
+        "debuff": "standard"
+      },
+      "V2-bard-A10": {
+        "buff": "standard"
+      },
+      "V2-bard-A11": {
+        "buff": "standard"
+      },
+      "V2-bard-A12": {
+        "buff": "standard"
+      },
+      "V2-bard-U01": {
+        "buff": "ultimate"
+      },
+      "V2-berserker-A03": {
+        "buff": "standard"
+      },
+      "V2-berserker-U01": {
+        "buff": "ultimate"
+      },
+      "V2-black_mage-A10": {
+        "buff": "standard"
+      },
+      "V2-dancer-U01": {
+        "buff": "ultimate"
+      },
+      "V2-dark_knight-A04": {
+        "buff": "cut"
+      },
+      "V2-dark_knight-A07": {
+        "debuff": "standard"
+      },
+      "V2-dragoon-A07": {
+        "buff": "cut"
+      },
+      "V2-dragoon-U01": {
+        "buff": "ultimate_cut"
+      },
+      "V2-elementalist-A07": {
+        "buff": "standard"
+      },
+      "V2-elementalist-A10": {
+        "debuff": "standard"
+      },
+      "V2-elementalist-U01": {
+        "buff": "ultimate"
+      },
+      "V2-gambler-A05": {
+        "buff": "cut"
+      },
+      "V2-gambler-A09": {
+        "buff": "standard"
+      },
+      "V2-gladiator-A06": {
+        "buff": "cut"
+      },
+      "V2-gunner-A04": {
+        "debuff": "standard"
+      },
+      "V2-hexer-A03": {
+        "debuff": "standard"
+      },
+      "V2-hexer-A04": {
+        "debuff": "standard"
+      },
+      "V2-hexer-A05": {
+        "debuff": "standard"
+      },
+      "V2-hexer-A07": {
+        "debuff": "standard"
+      },
+      "V2-hexer-A08": {
+        "debuff": "standard"
+      },
+      "V2-hexer-U01": {
+        "debuff": "ultimate"
+      },
+      "V2-hunter-A10": {
+        "debuff": "standard"
+      },
+      "V2-knight-A02": {
+        "buff": "standard"
+      },
+      "V2-knight-A05": {
+        "buff": "cut"
+      },
+      "V2-knight-A07": {
+        "debuff": "standard"
+      },
+      "V2-knight-A09": {
+        "buff": "standard"
+      },
+      "V2-knight-U01": {
+        "buff": "ultimate_cut"
+      },
+      "V2-merchant-A03": {
+        "buff": "standard"
+      },
+      "V2-merchant-A04": {
+        "buff": "standard"
+      },
+      "V2-monk-A05": {
+        "buff": "standard"
+      },
+      "V2-monk-A06": {
+        "debuff": "standard"
+      },
+      "V2-necromancer-A08": {
+        "buff": "cut"
+      },
+      "V2-ninja-A06": {
+        "debuff": "standard"
+      },
+      "V2-ninja-A07": {
+        "buff": "standard"
+      },
+      "V2-onmyoji-A03": {
+        "buff": "standard"
+      },
+      "V2-overlord-A02": {
+        "buff": "standard"
+      },
+      "V2-overlord-A04": {
+        "buff": "cut"
+      },
+      "V2-overlord-A08": {
+        "buff": "cut"
+      },
+      "V2-overlord-U01": {
+        "buff": "ultimate"
+      },
+      "V2-paladin-A06": {
+        "buff": "standard"
+      },
+      "V2-paladin-A08": {
+        "buff": "cut"
+      },
+      "V2-pirate-A05": {
+        "debuff": "standard"
+      },
+      "V2-pirate-A06": {
+        "buff": "standard"
+      },
+      "V2-pirate-A09": {
+        "debuff": "standard"
+      },
+      "V2-pirate-U01": {
+        "buff": "ultimate"
+      },
+      "V2-sage-A06": {
+        "buff": "standard"
+      },
+      "V2-saint-A08": {
+        "buff": "standard"
+      },
+      "V2-samurai-U01": {
+        "buff": "ultimate_cut"
+      },
+      "V2-shrine_maiden-A01": {
+        "buff": "standard"
+      },
+      "V2-shrine_maiden-A02": {
+        "buff": "standard"
+      },
+      "V2-shrine_maiden-A05": {
+        "buff": "standard"
+      },
+      "V2-shrine_maiden-A11": {
+        "buff": "standard"
+      },
+      "V2-shrine_maiden-U01": {
+        "buff": "ultimate"
+      },
+      "V2-spellblade-A06": {
+        "buff": "standard"
+      },
+      "V2-strategist-A06": {
+        "buff": "standard"
+      },
+      "V2-strategist-A08": {
+        "debuff": "standard"
+      },
+      "V2-strategist-A10": {
+        "buff": "standard"
+      },
+      "V2-summoner-A09": {
+        "debuff": "standard"
+      },
+      "V2-sword_saint-A06": {
+        "buff": "standard"
+      },
+      "V2-sword_saint-A08": {
+        "buff": "cut"
+      },
+      "V2-thief-A08": {
+        "buff": "standard"
+      },
+      "V2-thief-U01": {
+        "buff": "ultimate"
+      },
+      "V2-warrior-A03": {
+        "debuff": "standard"
+      },
+      "V2-warrior-A04": {
+        "debuff": "standard"
+      },
+      "V2-warrior-A06": {
+        "buff": "standard"
+      },
+      "V2-warrior-A08": {
+        "buff": "standard"
+      },
+      "V2-warrior-U01": {
+        "debuff": "ultimate"
+      },
+      "V2-warrior_monk-A05": {
+        "buff": "cut"
+      },
+      "V2-white_mage-A06": {
+        "buff": "cut"
+      },
+      "V2-white_mage-A12": {
+        "buff": "standard"
+      }
+    }
   }
 }

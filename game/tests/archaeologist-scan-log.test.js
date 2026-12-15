@@ -40,7 +40,7 @@ test('耐性の解明は実際の付与結果と同じ表示を返す',()=>{
   const applied=enemy.industryResists?.['slash:0'];
   assert(b.log.some(line=>line.includes(applied?'斬撃耐性が下がった':'斬撃耐性が下がらなかった')));
   if(applied){
-   assert.deepEqual(applied,{element:'slash',rate:.2,remaining:3});
+   assert.deepEqual(applied,{element:'slash',rate:.2,remaining:5,roundThrough:b.round+4});
    succeeded=true;
   }
  }

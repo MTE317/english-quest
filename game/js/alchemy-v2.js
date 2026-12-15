@@ -1,3 +1,4 @@
+import { playerSupport, roundState } from './player-support-rules.js?v=player-support-1';
 // 調合 v2。公開★1〜7の攻撃基礎威力は単体・全体を別々に設定。
 export const ALCHEMY_GOLD = Object.freeze([600,1200,2400,3600,6000,7500,10500,15000,21000,30000]);
 export const ALCHEMY_SUPPORT_GOLD = Object.freeze(ALCHEMY_GOLD.map(gold=>gold/2));
@@ -83,22 +84,33 @@ export function installAlchemyV2(data){
  }
  for(const old of data.alchemyRecipes??[])if(old.result!=='return_feather')data.items.delete(old.result);
  data.items.delete('bounty_lure');
- for(const item of items)data.items.set(item.id,item);
+ for(const item of items){
+   if(data.basicJobRules?.player_support?.version===1&&['alchemy_buff','alchemy_debuff'].includes(item.effect))
+     item.description=item.description.replace('4行動',`付与巡＋${data.basicJobRules.player_support.alchemy_full_rounds}巡`);
+   data.items.set(item.id,item);
+ }
  data.alchemyRecipes=recipes;
  data.materialAlchemyRecipes={};
  return data;
 }
 export const alchemyEffect = (unit,key) => unit.alchemyEffects?.[key]?.value??0;
 // 同じ系統は最大値。同値は延長、下位は延長不可。
-export function putAlchemyEffect(unit,key,value,turns=4,skipCurrent=false){
+export function putAlchemyEffect(unit,key,value,turns=4,skipCurrent=false,b=null){
  if(!(value>0))return;
  const effects=unit.alchemyEffects??={};
- const old=effects[key];
- if(!old||value>old.value)effects[key]={value,turns,skipCurrent};
- else if(value===old.value){old.turns=Math.max(old.turns,turns);old.skipCurrent=old.skipCurrent||skipCurrent;}
+ const old=effects[key],full=playerSupport(b)?.alchemy_full_rounds;
+ const through=full==null?null:b.round+Math.max(turns,full);
+ const next=through===null?{value,turns,skipCurrent}:{value,...roundState(b,through,'turns')};
+ if(!old||value>old.value)effects[key]=next;
+ else if(value===old.value){
+   old.turns=Math.max(old.turns,next.turns);
+   if(through!==null)old.roundThrough=Math.max(old.roundThrough??-1,through);
+   else old.skipCurrent=old.skipCurrent||skipCurrent;
+ }
 }
 export function tickAlchemyEffects(unit){
  for(const [key,e] of Object.entries(unit.alchemyEffects??{})){
+  if(Number.isInteger(e.roundThrough))continue;
   if(e.skipCurrent){e.skipCurrent=false;continue;}
   if(--e.turns<=0)delete unit.alchemyEffects[key];
  }

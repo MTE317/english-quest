@@ -1,3 +1,4 @@
+import { playerSupport } from '../js/player-support-rules.js';
 import { battleItemCategory } from '../js/alchemy-v2.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,7 +35,7 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     const start = source.indexOf('  function command('), end = source.indexOf('  function chooseTarget(', start);
     const code = source.slice(start, end).replace(/^  const battleMp = .*;$/m, '');
     const context = vm.createContext({
-      battleItemCategory, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, describeSkillForUI, healingSkillReference, describeSkillEffect: () => '', skillIcon, itemIcon,
+      playerSupport, battleItemCategory, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, describeSkillForUI, healingSkillReference, describeSkillEffect: () => '', skillIcon, itemIcon,
       data: { skills: new Map([first, second, ultimate].map(skill => [skill.id, skill])), elements: new Map() },
       g: { party: [member] }, b: { turn: { i: 0 }, enemies: [{ hp: 1 }] }, actionOptions: () => opts,
       drawField() {}, battleMp: skill => skill.mp,

@@ -1,6 +1,6 @@
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
-import { installAlchemyV2 } from './alchemy-v2.js';
+import { installAlchemyV2 } from './alchemy-v2.js?v=player-support-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js';
 import { installStar1Encounters } from './world-star1-encounters.js';
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
