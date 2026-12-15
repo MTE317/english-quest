@@ -15,7 +15,7 @@ import { availableJobs } from '../../js/growth.js';
 const { values: args, positionals } = parseArgs({
   allowPositionals: true,
   options: { counts:{type:'string'}, seeds:{type:'string',default:'8'}, salt:{type:'string',default:'6780601'},
-    accuracy:{type:'string',default:'80'}, limit:{type:'string',default:'3'}, mode:{type:'string',default:'both'} },
+    accuracy:{type:'string',default:'80'}, limit:{type:'string',default:'3'}, mode:{type:'string',default:'both'}, focus:{type:'boolean',default:false} },
 });
 assert(positionals.length, 'Pass STEP5 snapshot JSONL/GZ files');
 const num=(s,label)=>{const n=Number(s);assert(Number.isSafeInteger(n)&&n>=1,label);return n;};
@@ -24,10 +24,10 @@ const accuracies=args.accuracy.split(',').map(x=>num(x,'accuracy'));
 assert(accuracies.every(x=>x<=100));
 assert(['both','arena','route'].includes(args.mode));
 const live=await loadLiveData();
+const review=JSON.parse(readFileSync(new URL('../../../docs/design/enemy-action-counts-20261215/review.json',import.meta.url)));
 let counts;
 if(args.counts)counts=JSON.parse(readFileSync(args.counts,'utf8'));
 else {
-  const review=JSON.parse(readFileSync(new URL('../../../docs/design/enemy-action-counts-20261215/review.json',import.meta.url)));
   counts=Object.fromEntries(review.rows.filter(r=>r.candidate>1).map(r=>[r.id,r.candidate]));
 }
 assert(counts&&!Array.isArray(counts)&&typeof counts==='object');
@@ -43,6 +43,7 @@ for(const p of source){
   if(group.length<limit&&!group.some(q=>q.partySeed===p.partySeed))group.push(p);
 }
 const snapshots=[...groups.values()].flat();
+const focused=new Set(review.rows.filter(r=>(counts[r.id]??1)>1).map(r=>r.representative?.dungeonId).filter(Boolean));
 const sites=live.worldRoutes.nodes.filter(s=>!s.pending&&live.dungeonFloors.some(f=>f.dungeonId===s.id));
 function arena(data,p,tier,seed,accuracy){
   const g=structuredClone(p.game);
@@ -70,7 +71,7 @@ function compact(o){
   return Object.fromEntries(keys.filter(key=>key in o).map(key=>[key,o[key]]));
 }
 for(const [index,p] of snapshots.entries()){
-  const same=sites.filter(s=>s.rank===p.star);
+  const same=sites.filter(s=>s.rank===p.star&&(!args.focus||focused.has(s.id)));
   const best=same.find(s=>s.id===p.siteId);
   const fallback=args.mode==='arena'?null:same.find(s=>s.id!==p.siteId&&s.bossId&&legalRoute(live,p.game,s));
   const reachable=args.mode==='arena'?[]:[...new Set([best,fallback,...same.filter(s=>s.bossId)])].filter(s=>s&&legalRoute(live,p.game,s)).slice(0,2);

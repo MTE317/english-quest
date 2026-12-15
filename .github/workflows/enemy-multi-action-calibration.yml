@@ -7,6 +7,9 @@ on:
       - 'game/verification/enemy-action-count-calibration.mjs'
       - 'game/verification/enemy-multi-action/**'
   workflow_dispatch:
+concurrency:
+  group: enemy-multi-action-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
@@ -87,4 +90,39 @@ jobs:
             decision.json
             screen.jsonl
             holdout.jsonl
+          if-no-files-found: error
+  expeditions-and-arena:
+    needs: corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        accuracy: [65, 80, 95]
+        salt: [6780601, 6780602]
+        mode: [route, arena]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: enemy-calibration-corpus
+          path: corpus
+      - name: Replay legal expeditions or job-unlock battles
+        env:
+          ACCURACY: ${{ matrix.accuracy }}
+          SALT: ${{ matrix.salt }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          node game/verification/enemy-multi-action/route.mjs corpus/natural.jsonl.gz --focus --mode "$MODE" --accuracy "$ACCURACY" --salt "$SALT" --seeds 3 --limit 1 > pairs.jsonl
+          node game/verification/enemy-multi-action/route-report.mjs pairs.jsonl > aggregate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: enemy-routes-${{ matrix.mode }}-${{ matrix.accuracy }}-${{ matrix.salt }}
+          path: |
+            pairs.jsonl
+            aggregate.json
           if-no-files-found: error

@@ -11,10 +11,10 @@ with gzip.open(out, 'wt', encoding='utf8') as target:
         with gzip.open(name, 'rt', encoding='utf8') as src:
             for line in src:
                 row = json.loads(line)
-                if row.get('diary') or row.get('profile') != 'standard' or not row.get('game'):
+                if row.get('diary') or row.get('profile') not in ('standard', 'expert') or not row.get('game'):
                     continue
                 comp = row.get('composition') or 'balanced'
-                key = row['star'], row['stage'], comp
+                key = row['star'], row['stage'], comp, row['profile']
                 seed = row['partySeed']
                 if seed in seen[key] or len(seen[key]) >= (2 if comp == 'balanced' else 1):
                     continue
