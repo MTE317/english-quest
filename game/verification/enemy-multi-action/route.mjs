@@ -15,7 +15,7 @@ import { availableJobs } from '../../js/growth.js';
 const { values: args, positionals } = parseArgs({
   allowPositionals: true,
   options: { counts:{type:'string'}, seeds:{type:'string',default:'8'}, salt:{type:'string',default:'6780601'},
-    accuracy:{type:'string',default:'80'}, limit:{type:'string',default:'3'}, mode:{type:'string',default:'both'}, focus:{type:'boolean',default:false} },
+    accuracy:{type:'string',default:'80'}, limit:{type:'string',default:'3'}, mode:{type:'string',default:'both'}, focus:{type:'boolean',default:false}, 'include-focused-optional':{type:'boolean',default:false} },
 });
 assert(positionals.length, 'Pass STEP5 snapshot JSONL/GZ files');
 const num=(s,label)=>{const n=Number(s);assert(Number.isSafeInteger(n)&&n>=1,label);return n;};
@@ -74,7 +74,7 @@ for(const [index,p] of snapshots.entries()){
   const same=sites.filter(s=>s.rank===p.star&&(!args.focus||focused.has(s.id)));
   const best=same.find(s=>s.id===p.siteId);
   const fallback=args.mode==='arena'?null:same.find(s=>s.id!==p.siteId&&s.bossId&&legalRoute(live,p.game,s));
-  const reachable=args.mode==='arena'?[]:[...new Set([best,fallback,...same.filter(s=>s.bossId)])].filter(s=>s&&legalRoute(live,p.game,s)).slice(0,2);
+  const reachable=args.mode==='arena'?[]:[...new Set([best,fallback,...same.filter(s=>s.bossId||(args.focus&&args['include-focused-optional']))])].filter(s=>s&&legalRoute(live,p.game,s)).slice(0,2);
   for(const accuracy of accuracies) for(let k=0;k<n;k++){
     const seed=seedFor(salt,p.star,p.stage,p.partySeed,index,k);
     const core={star:p.star,stage:p.stage,partySeed:p.partySeed,profile:p.profile,composition:p.composition??'balanced',accuracy,seed};
