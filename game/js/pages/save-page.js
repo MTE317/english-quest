@@ -4,7 +4,7 @@ import { normalizeSessionGame } from '../game-state.js?v=job-arena-1';
 // 戦闘とダンジョンはまだないので、報酬（お金・素材・装備・経験値）は「仮」の値を足すだけ
 import { GameSession } from '../save.js?v=job-arena-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
-import { loadGameData } from '../gamedata.js?v=job-arena-1';
+import { loadGameData } from '../gamedata.js?v=job-arena-2';
 import { gainXp, makeGear, partyCanAct } from '../character.js?v=job-change-auto-equipment-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 

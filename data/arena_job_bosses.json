@@ -1,382 +1,727 @@
 {
-  "version": 1,
+  "version": 2,
   "bosses": [
     {
-      "id": "job_trial_1",
-      "name": "鉄誓の闘士",
+      "id": "job_trial_v2_1",
+      "name": "誓剣のアレディオ",
       "types": [
         "humanoid"
       ],
       "weak": [
-        "pierce"
+        "pierce",
+        "ice"
       ],
       "resist": [
         "slash"
       ],
-      "statusAffinity": {},
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "×",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "〇",
+        "weaken": "×",
+        "doom": "×"
+      },
       "attackElement": "slash",
       "stats": {
-        "hp": 7088,
-        "mp": 19,
-        "str": 137,
-        "mag": 65,
-        "def": 25,
+        "hp": 6380,
+        "mp": 32,
+        "str": 240,
+        "mag": 109,
+        "def": 28,
         "res": 20,
         "spd": 27,
         "level": 5
       },
       "profile": {
+        "version": 2,
+        "level": 5,
+        "role": "boss",
         "skills": [
           {
-            "id": "basic",
+            "id": "job_trial_v2_1_basic",
             "name": "通常攻撃",
             "kind": "attack",
+            "type": "physical",
             "magic": false,
             "weight": 3,
             "mp": 0,
             "cooldown": 0,
+            "showTarget": false,
+            "element": "slash",
             "power": 1,
-            "basic": true,
-            "element": "slash"
+            "targets": 1,
+            "basic": true
           },
           {
-            "id": "special",
-            "name": "破陣斬",
+            "id": "job_trial_v2_1_oath_slash",
+            "name": "誓剣斬",
             "kind": "attack",
+            "type": "physical",
             "magic": false,
-            "weight": 4,
-            "mp": 2,
+            "weight": 5,
+            "mp": 3,
             "cooldown": 1,
-            "power": 1.2,
-            "element": "slash"
+            "showTarget": false,
+            "element": "slash",
+            "power": 1.28,
+            "targets": 1
           },
           {
-            "id": "charge",
-            "name": "鉄陣の衝撃",
-            "kind": "attack",
+            "id": "job_trial_v2_1_ward",
+            "name": "堅陣の構え",
+            "kind": "buff",
+            "type": "physical",
             "magic": false,
             "weight": 1,
             "mp": 3,
-            "cooldown": 0,
-            "power": 0.65,
-            "element": "slash",
-            "sweep": true
+            "cooldown": 4,
+            "showTarget": false,
+            "targets": "self",
+            "stat": "def",
+            "rate": 0.3,
+            "turns": 2,
+            "priority": 1,
+            "when": {
+              "fromRound": 2,
+              "unbuffedStat": "def"
+            },
+            "excludeBuff": "str"
           },
           {
-            "id": "stance",
-            "name": "闘気",
+            "id": "job_trial_v2_1_assault",
+            "name": "攻勢の構え",
             "kind": "buff",
+            "type": "physical",
             "magic": false,
-            "weight": 2,
-            "mp": 2,
-            "cooldown": 3,
+            "weight": 1,
+            "mp": 3,
+            "cooldown": 4,
+            "showTarget": false,
+            "targets": "self",
             "stat": "str",
-            "rate": 0.2,
-            "maxUses": 2
+            "rate": 0.25,
+            "turns": 2,
+            "priority": 2,
+            "when": {
+              "fromRound": 4,
+              "unbuffedStat": "str"
+            },
+            "excludeBuff": "def"
           }
         ]
       }
     },
     {
-      "id": "job_trial_2",
-      "name": "鏡紋の貴公",
+      "id": "job_trial_v2_2",
+      "name": "裂牙のグラヴィス",
       "types": [
-        "golem"
+        "beast"
       ],
       "weak": [
-        "thunder"
+        "blunt",
+        "earth"
       ],
       "resist": [
-        "slash"
+        "wind",
+        "pierce"
       ],
-      "statusAffinity": {},
-      "attackElement": "blunt",
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "〇",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "×",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "◎",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "〇",
+        "silence": "×",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "〇",
+        "weaken": "×",
+        "doom": "×"
+      },
+      "attackElement": "pierce",
       "stats": {
-        "hp": 13162,
-        "mp": 46,
-        "str": 315,
-        "mag": 502,
-        "def": 34,
-        "res": 33,
-        "spd": 29,
+        "hp": 11200,
+        "mp": 52,
+        "str": 779,
+        "mag": 489,
+        "def": 31,
+        "res": 30,
+        "spd": 34,
         "level": 15
       },
       "profile": {
+        "version": 2,
+        "level": 15,
+        "role": "boss",
         "skills": [
           {
-            "id": "basic",
+            "id": "job_trial_v2_2_basic",
             "name": "通常攻撃",
             "kind": "attack",
+            "type": "physical",
             "magic": false,
             "weight": 3,
             "mp": 0,
             "cooldown": 0,
+            "showTarget": false,
+            "element": "pierce",
             "power": 1,
-            "basic": true,
-            "element": "blunt"
+            "targets": 1,
+            "basic": true
           },
           {
-            "id": "special",
-            "name": "反響撃",
+            "id": "job_trial_v2_2_rending",
+            "name": "双牙裂き",
             "kind": "attack",
-            "magic": true,
+            "type": "physical",
+            "magic": false,
             "weight": 4,
-            "mp": 2,
-            "cooldown": 1,
-            "power": 1.2,
-            "element": "blunt"
-          },
-          {
-            "id": "charge",
-            "name": "鏡界の共鳴",
-            "kind": "attack",
-            "magic": true,
-            "weight": 1,
             "mp": 3,
-            "cooldown": 0,
-            "power": 0.65,
-            "element": "blunt",
-            "sweep": true
+            "cooldown": 1,
+            "showTarget": false,
+            "element": "slash",
+            "power": 0.85,
+            "targets": 2,
+            "ailments": [
+              {
+                "id": "bleed",
+                "rate": 0.25
+              }
+            ]
           },
           {
-            "id": "stance",
-            "name": "障壁",
-            "kind": "buff",
-            "magic": true,
-            "weight": 2,
-            "mp": 2,
+            "id": "job_trial_v2_2_fang",
+            "name": "牙の猛襲",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 4,
+            "mp": 3,
+            "cooldown": 1,
+            "showTarget": false,
+            "element": "pierce",
+            "power": 1.35,
+            "targets": 1
+          },
+          {
+            "id": "job_trial_v2_2_stomp",
+            "name": "獣王の踏破",
+            "kind": "charge",
+            "type": "physical",
+            "magic": false,
+            "weight": 1,
+            "mp": 6,
             "cooldown": 3,
-            "stat": "res",
-            "rate": 0.2,
-            "maxUses": 2
+            "showTarget": false,
+            "element": "blunt",
+            "power": 0.82,
+            "targets": 3,
+            "release": "endOfNextRound",
+            "chargeGroup": "charge",
+            "maxUses": 3,
+            "priority": 1,
+            "when": {
+              "fromRound": 2
+            }
           }
         ]
       }
     },
     {
-      "id": "job_trial_3",
-      "name": "天嵐の衛士",
+      "id": "job_trial_v2_3",
+      "name": "幻翅のミレシア",
       "types": [
-        "bird"
+        "insect"
       ],
       "weak": [
-        "ice"
+        "slash",
+        "fire"
       ],
       "resist": [
+        "earth",
         "wind"
       ],
-      "statusAffinity": {},
-      "attackElement": "pierce",
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "◎",
+        "bleed": "×",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "〇",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "〇",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "〇",
+        "doom": "×"
+      },
+      "attackElement": "slash",
       "stats": {
-        "hp": 18934,
-        "mp": 26,
-        "str": 1166,
-        "mag": 992,
-        "def": 35,
-        "res": 36,
+        "hp": 26235,
+        "mp": 54,
+        "str": 1430,
+        "mag": 2420,
+        "def": 30,
+        "res": 38,
         "spd": 44,
         "level": 25
       },
       "profile": {
+        "version": 2,
+        "level": 25,
+        "role": "boss",
         "skills": [
           {
-            "id": "basic",
+            "id": "job_trial_v2_3_basic",
             "name": "通常攻撃",
             "kind": "attack",
+            "type": "physical",
             "magic": false,
             "weight": 3,
             "mp": 0,
             "cooldown": 0,
+            "showTarget": false,
+            "element": "slash",
             "power": 1,
-            "basic": true,
-            "element": "pierce"
+            "targets": 1,
+            "basic": true
           },
           {
-            "id": "special",
-            "name": "疾風槍",
+            "id": "job_trial_v2_3_dust",
+            "name": "幻燐の粉",
             "kind": "attack",
-            "magic": false,
+            "type": "magic",
+            "magic": true,
             "weight": 4,
+            "mp": 4,
+            "cooldown": 1,
+            "showTarget": false,
+            "element": "wind",
+            "power": 0.65,
+            "targets": 2,
+            "ailments": [
+              {
+                "id": "blind",
+                "rate": 0.35
+              }
+            ]
+          },
+          {
+            "id": "job_trial_v2_3_wing",
+            "name": "静寂の翅",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 4,
+            "mp": 3,
+            "cooldown": 1,
+            "showTarget": false,
+            "element": "none",
+            "power": 0.85,
+            "targets": 1,
+            "ailments": [
+              {
+                "id": "silence",
+                "rate": 0.45
+              }
+            ]
+          },
+          {
+            "id": "job_trial_v2_3_pursuit",
+            "name": "幻翅の追撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 6,
+            "mp": 4,
+            "cooldown": 2,
+            "showTarget": false,
+            "element": "wind",
+            "power": 1.18,
+            "targets": 1,
+            "when": {
+              "targetHasAny": [
+                "blind",
+                "silence"
+              ],
+              "afterPlayerCommandSinceAilment": true
+            },
+            "effect": {
+              "powerIfHitTargetHasAny": {
+                "ailments": [
+                  "blind",
+                  "silence"
+                ],
+                "multiplier": 1.18
+              }
+            }
+          },
+          {
+            "id": "job_trial_v2_3_gale",
+            "name": "翅刃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 3,
             "mp": 2,
             "cooldown": 1,
-            "power": 1.2,
-            "element": "pierce"
-          },
-          {
-            "id": "charge",
-            "name": "旋風の波",
-            "kind": "attack",
-            "magic": false,
-            "weight": 1,
-            "mp": 3,
-            "cooldown": 0,
-            "power": 0.65,
-            "element": "pierce",
-            "sweep": true
-          },
-          {
-            "id": "stance",
-            "name": "闘気",
-            "kind": "buff",
-            "magic": false,
-            "weight": 2,
-            "mp": 2,
-            "cooldown": 3,
-            "stat": "str",
-            "rate": 0.2,
-            "maxUses": 2
+            "showTarget": false,
+            "element": "slash",
+            "power": 1.15,
+            "targets": 1
           }
         ]
       }
     },
     {
-      "id": "job_trial_4",
-      "name": "幽煌の執行者",
+      "id": "job_trial_v2_4",
+      "name": "黒冠のヴァルゼム",
       "types": [
-        "undead"
+        "demon"
       ],
       "weak": [
         "light"
       ],
       "resist": [
-        "dark"
+        "dark",
+        "fire"
       ],
-      "statusAffinity": {},
-      "attackElement": "dark",
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "×",
+        "curse": "◎",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "〇",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "〇",
+        "doom": "×"
+      },
+      "attackElement": "blunt",
       "stats": {
-        "hp": 40869,
-        "mp": 53,
-        "str": 1336,
-        "mag": 2150,
-        "def": 45,
-        "res": 48,
-        "spd": 49,
+        "hp": 34505,
+        "mp": 60,
+        "str": 1375,
+        "mag": 2223,
+        "def": 47,
+        "res": 50,
+        "spd": 47,
         "level": 35
       },
       "profile": {
+        "version": 2,
+        "level": 35,
+        "role": "boss",
         "skills": [
           {
-            "id": "basic",
+            "id": "job_trial_v2_4_basic",
             "name": "通常攻撃",
             "kind": "attack",
+            "type": "physical",
             "magic": false,
             "weight": 3,
             "mp": 0,
             "cooldown": 0,
+            "showTarget": false,
+            "element": "blunt",
             "power": 1,
-            "basic": true,
-            "element": "dark"
+            "targets": 1,
+            "basic": true
           },
           {
-            "id": "special",
-            "name": "冥光",
+            "id": "job_trial_v2_4_edict",
+            "name": "黒冠の勅命",
             "kind": "attack",
+            "type": "magic",
             "magic": true,
-            "weight": 4,
-            "mp": 2,
+            "weight": 5,
+            "mp": 4,
             "cooldown": 1,
-            "power": 1.2,
-            "element": "dark"
+            "showTarget": false,
+            "element": "dark",
+            "power": 1.18,
+            "targets": 1
           },
           {
-            "id": "charge",
-            "name": "幽界の波動",
+            "id": "job_trial_v2_4_siphon",
+            "name": "深淵の波",
             "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 3,
+            "mp": 5,
+            "cooldown": 2,
+            "showTarget": false,
+            "element": "dark",
+            "power": 0.72,
+            "targets": 2,
+            "ailments": [
+              {
+                "id": "weaken",
+                "rate": 0.35
+              }
+            ]
+          },
+          {
+            "id": "job_trial_v2_4_renew",
+            "name": "王の再生",
+            "kind": "heal",
+            "type": "magic",
             "magic": true,
             "weight": 1,
-            "mp": 3,
+            "mp": 10,
             "cooldown": 0,
-            "power": 0.65,
-            "element": "dark",
-            "sweep": true
+            "showTarget": false,
+            "targets": "self",
+            "rate": 0.15,
+            "maxUses": 1,
+            "priority": 1,
+            "when": {
+              "targetHpAtMost": 45
+            }
           },
           {
-            "id": "renew",
-            "name": "再生",
-            "kind": "heal",
+            "id": "job_trial_v2_4_aegis",
+            "name": "黒冠の障壁",
+            "kind": "barrier",
+            "type": "magic",
             "magic": true,
             "weight": 2,
-            "mp": 4,
+            "mp": 6,
             "cooldown": 4,
-            "rate": 0.15,
-            "maxUses": 1
+            "showTarget": false,
+            "targets": "self",
+            "rate": 0.08,
+            "turns": 2,
+            "maxUses": 2,
+            "priority": 2,
+            "when": {
+              "selfHpAtMost": 70,
+              "unbuffedStat": "barrier"
+            }
           }
         ]
       }
     },
     {
-      "id": "job_trial_5",
-      "name": "王冠の守護像",
+      "id": "job_trial_v2_5",
+      "name": "星辰のレグナード",
       "types": [
-        "machine"
+        "divine_beast"
       ],
       "weak": [
-        "earth"
+        "dark",
+        "water"
       ],
       "resist": [
-        "thunder"
+        "light",
+        "thunder",
+        "fire"
       ],
-      "statusAffinity": {},
-      "attackElement": "light",
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "◎",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "×",
+        "stun": "〇",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "×",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "〇",
+        "doom": "×"
+      },
+      "attackElement": "blunt",
       "stats": {
-        "hp": 57648,
-        "mp": 64,
-        "str": 2416,
-        "mag": 4136,
+        "hp": 51900,
+        "mp": 72,
+        "str": 2710,
+        "mag": 3890,
         "def": 66,
         "res": 55,
         "spd": 54,
         "level": 45
       },
       "profile": {
+        "version": 2,
+        "level": 45,
+        "role": "boss",
         "skills": [
           {
-            "id": "basic",
+            "id": "job_trial_v2_5_basic",
             "name": "通常攻撃",
             "kind": "attack",
+            "type": "physical",
             "magic": false,
             "weight": 3,
             "mp": 0,
             "cooldown": 0,
+            "showTarget": false,
+            "element": "blunt",
             "power": 1,
-            "basic": true,
-            "element": "light"
+            "targets": 1,
+            "basic": true
           },
           {
-            "id": "special",
-            "name": "天罰",
+            "id": "job_trial_v2_5_claw",
+            "name": "天獣の爪",
             "kind": "attack",
-            "magic": true,
-            "weight": 4,
-            "mp": 2,
+            "type": "physical",
+            "magic": false,
+            "weight": 6,
+            "mp": 3,
             "cooldown": 1,
-            "power": 1.2,
-            "element": "light"
+            "showTarget": false,
+            "element": "slash",
+            "power": 1.28,
+            "targets": 1,
+            "when": {
+              "maxPhase": 0
+            }
           },
           {
-            "id": "charge",
-            "name": "王冠の裁き",
+            "id": "job_trial_v2_5_starfall",
+            "name": "星群",
             "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 6,
+            "mp": 4,
+            "cooldown": 1,
+            "showTarget": false,
+            "element": "light",
+            "power": 0.78,
+            "targets": 2,
+            "when": {
+              "minPhase": 1,
+              "maxPhase": 1
+            }
+          },
+          {
+            "id": "job_trial_v2_5_veil",
+            "name": "星辰の護り",
+            "kind": "barrier",
+            "type": "magic",
             "magic": true,
             "weight": 1,
-            "mp": 3,
+            "mp": 7,
             "cooldown": 0,
-            "power": 0.65,
-            "element": "light",
-            "sweep": true
+            "showTarget": false,
+            "targets": "self",
+            "rate": 0.1,
+            "turns": 2,
+            "maxUses": 1,
+            "priority": 1,
+            "when": {
+              "minPhase": 1,
+              "maxPhase": 1
+            }
           },
           {
-            "id": "stance",
-            "name": "障壁",
-            "kind": "buff",
+            "id": "job_trial_v2_5_eclipse",
+            "name": "終星",
+            "kind": "attack",
+            "type": "magic",
             "magic": true,
-            "weight": 2,
-            "mp": 2,
+            "weight": 5,
+            "mp": 4,
+            "cooldown": 1,
+            "showTarget": false,
+            "element": "none",
+            "power": 1.24,
+            "targets": 1,
+            "when": {
+              "minPhase": 2
+            }
+          },
+          {
+            "id": "job_trial_v2_5_judgment",
+            "name": "星界の審判",
+            "kind": "charge",
+            "type": "magic",
+            "magic": true,
+            "weight": 1,
+            "mp": 8,
             "cooldown": 3,
-            "stat": "res",
-            "rate": 0.2,
-            "maxUses": 2
+            "showTarget": false,
+            "element": "light",
+            "power": 0.6,
+            "targets": "all",
+            "release": "endOfNextRound",
+            "chargeGroup": "charge",
+            "maxUses": 2,
+            "priority": 1,
+            "when": {
+              "minPhase": 2,
+              "fromRound": 2
+            }
           }
+        ],
+        "redesignPhaseThresholds": [
+          70,
+          35
         ]
       }
     }

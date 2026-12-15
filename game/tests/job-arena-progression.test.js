@@ -4,7 +4,7 @@ import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js';
 import {availableJobs,changeJob,jobChangeFee} from '../js/growth.js';
 import {unlockJob,discoverJobs} from '../js/temple.js';
-import {JOB_ARENA_TIERS,arenaCanChallenge,grantArenaJobs,arenaCleared,JOB_ARENA_VERSION} from '../js/arena-jobs.js';
+import {JOB_ARENA_TIERS,arenaCanChallenge,grantArenaJobs,arenaCleared,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,arenaBossRunAction} from '../js/arena-jobs.js';
 import {makeEnemy,createBattle,finishBattle} from '../js/battle.js';
 import {recordMonsterDefeats} from '../js/monster-knowledge.js';
 import {catalogMonsters} from '../js/monster-catalog.js';
@@ -55,11 +55,11 @@ test('途中保存・勝利後再開・初回報酬のみの精算と敗北ロ�
  const storage=new MemoryStorage();let s=new GameSession({storage});s.startNew(fresh());
  const old=structuredClone(s.game),t=JOB_ARENA_TIERS[0];
  const start=()=>{
-  s.enterDungeon({challenge:'arena',jobArenaVersion:JOB_ARENA_VERSION,arenaTier:t.id,questionPool:['x']});
+  s.enterDungeon({challenge:'arena',jobArenaVersion:JOB_ARENA_VERSION,jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,arenaTier:t.id,questionPool:['x']});
   s.setBattle(createBattle(data,s.game,{enemies:[makeEnemy(data,t.enemyId,{boss:true,lv:t.recommendedLevel})],canFlee:false,seed:1}));
  };
  start();s.game.gold=0;s.game.items={};s.run.battle.round=2;assert.equal(s.save(),true);
- s=new GameSession({storage});assert.equal(s.run.battle.round,2);
+ s=new GameSession({storage});assert.equal(s.run.battle.round,2);assert.equal(arenaBossRunAction(s.run),'keep');
  s.rollbackRun(g=>recoverTownParty(data,g));
  assert.equal(s.game.gold,old.gold);assert.deepEqual(s.game.items,old.items);assert.equal(availableJobs(data,s.game).length,8);
  start();s.run.battle.enemies[0].hp=0;s.run.battle.result='win';

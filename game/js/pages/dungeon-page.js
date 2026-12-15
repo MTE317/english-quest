@@ -3,7 +3,7 @@ import { itemIcon, materialIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { dropIncenseChoices, dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=job-arena-1';
+import { loadGameData } from '../gamedata.js?v=job-arena-2';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
@@ -18,7 +18,7 @@ import {
 } from '../dungeon.js?v=catalog-detail-1';
 import { backpackSummary, addItem } from '../loot.js?v=status-after-mnd-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=job-change-auto-equipment-2';
-import { createBattleView } from '../ui/battle-view.js?v=job-arena-1';
+import { createBattleView } from '../ui/battle-view.js?v=job-arena-2';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=expedition-carry-1';
 import { createExpeditionCarry } from '../ui/expedition-carry.js?v=1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=status-after-mnd-1';

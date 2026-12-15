@@ -5,7 +5,7 @@ import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../m
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=catalog-detail-1';
 import { catalogSites, catalogEnemyProfiles, catalogAction, catalogAffinityGroups } from '../monster-catalog-details.js?v=catalog-detail-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
-import { monsterSpriteUrl } from './enemy-sprite.js?v=job-arena-1';
+import { monsterSpriteUrl } from './enemy-sprite.js?v=job-arena-2';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 

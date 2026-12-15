@@ -1,7 +1,7 @@
 // 闘技場の解放順と精算。敵の詳細は表示用の階級データから分離する。
-import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
-
+// 保存・報酬のプロトコルとは独立した敵データの改訂番号。
 export const JOB_ARENA_VERSION = 1;
+export const JOB_ARENA_BOSS_VERSION = 2;
 const groups = [
   ['paladin','berserker','samurai','gladiator','warrior_monk','elementalist','shrine_maiden','dancer','apothecary'],
   ['dark_knight','ninja','assassin','dragoon','gunner','spellblade','witch','strategist','cook'],
@@ -11,7 +11,7 @@ const groups = [
 ];
 export const JOB_ARENA_TIERS = Object.freeze(groups.map((jobs,i)=>Object.freeze({
   id: 'job_arena_'+(i+1), rank:i+1, name:'★'+(i+1)+'級',
-  recommendedLevel:5+10*i, jobs:Object.freeze(jobs), enemyId:'job_trial_'+(i+1),
+  recommendedLevel:5+10*i, jobs:Object.freeze(jobs), enemyId:'job_trial_v2_'+(i+1),
 })));
 export function arenaJobsActive(data) { return data.arenaJobProgression === true; }
 export function arenaTier(id) { return JOB_ARENA_TIERS.find(t=>t.id===id); }
@@ -41,28 +41,106 @@ export function migrateArenaJobs(data,game) {
   game.unlockedJobs=[...opened].filter(id=>data.jobsById.has(id));
   game.jobArenaClears??={};
 }
+// 旧ボスの途中戦闘は通常の中止精算へ。すでに確定した勝利・解放権利は維持する。
+export function arenaBossRunAction(run) {
+  if(!run?.challenge)return 'keep';
+  if(run.challenge!=='arena'||run.jobArenaVersion!==JOB_ARENA_VERSION)return 'rollback';
+  if(run.jobArenaBossVersion===JOB_ARENA_BOSS_VERSION)return 'keep';
+  if(run.jobArenaBossVersion!=null&&run.jobArenaBossVersion!==1)return 'rollback';
+  const tier=arenaTier(run.arenaTier);
+  if(!tier)return 'rollback';
+  if(run.battlesDone===1&&!run.battle)return 'settle';
+  if(run.battlesDone===0&&run.battle?.result==='win'&&run.battle.enemies?.length===1
+    &&run.battle.enemies[0].monsterId==='job_trial_'+tier.rank&&run.battle.enemies[0].hp<=0)return 'settle-battle';
+  return 'rollback';
+}
+
+const int=(n,min=0,max=Infinity)=>Number.isInteger(n)&&n>=min&&n<=max;
+const num=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+const knownList=(values,master)=>Array.isArray(values)&&new Set(values).size===values.length&&values.every(id=>master.has(id));
+const statNames=new Set(['str','mag','def','res','spd']);
+const conditionKeys=new Set(['fromRound','minPhase','maxPhase','selfHpAtMost','targetHpAtMost','unbuffedStat','targetHasAny','afterPlayerCommandSinceAilment']);
+function validateArenaSkill(data,skill,phases,enemyId){
+  const fail=()=>{throw Error('闘技場のボス行動設定が不正です。');};
+  if(!skill||typeof skill.id!=='string'||!skill.id.startsWith(enemyId+'_')||!skill.name||
+    !['attack','charge','buff','heal','barrier'].includes(skill.kind)||
+    !['physical','magic'].includes(skill.type)||skill.magic!==(skill.type==='magic')||
+    !num(skill.weight,0.001,100)||!int(skill.mp)||!int(skill.cooldown)||skill.showTarget!==false||
+    (skill.maxUses!=null&&!int(skill.maxUses,1))||(skill.priority!=null&&!int(skill.priority,1)))fail();
+  const when=skill.when??{};
+  if(Object.keys(when).some(key=>!conditionKeys.has(key))
+    ||(when.fromRound!=null&&!int(when.fromRound,1))
+    ||(when.minPhase!=null&&!int(when.minPhase,0,phases))
+    ||(when.maxPhase!=null&&!int(when.maxPhase,0,phases))
+    ||(when.minPhase??0)>(when.maxPhase??phases)
+    ||['selfHpAtMost','targetHpAtMost'].some(key=>when[key]!=null&&!num(when[key],0,100))
+    ||(when.unbuffedStat!=null&&!statNames.has(when.unbuffedStat)&&when.unbuffedStat!=='barrier')
+    ||(when.targetHasAny!=null&&(!knownList(when.targetHasAny,data.statusEffects)||!when.targetHasAny.length))
+    ||(when.afterPlayerCommandSinceAilment!=null&&(when.afterPlayerCommandSinceAilment!==true||!when.targetHasAny?.length)))fail();
+  if(['attack','charge'].includes(skill.kind)){
+    if(!data.elements.has(skill.element)||!num(skill.power,.01,2)
+      ||!(skill.targets==='all'||int(skill.targets,1,6))
+      ||(skill.ailments!=null&&(!Array.isArray(skill.ailments)||skill.ailments.length>3
+        ||new Set(skill.ailments.map(x=>x.id)).size!==skill.ailments.length
+        ||skill.ailments.some(x=>!data.statusEffects.has(x.id)||!num(x.rate,0,1)))))fail();
+    if(skill.kind==='charge'&&(skill.release!=='endOfNextRound'||skill.chargeGroup!=='charge'||skill.cooldown<1))fail();
+    if(skill.effect!=null){
+      const effect=skill.effect.powerIfHitTargetHasAny;
+      if(!effect||Object.keys(skill.effect).length!==1||!knownList(effect.ailments,data.statusEffects)||!effect.ailments.length
+        ||!num(effect.multiplier,1,2))fail();
+    }
+  }else{
+    if(skill.targets!=='self'||!num(skill.rate,.01,.5))fail();
+    if(skill.kind==='buff'&&(!statNames.has(skill.stat)||!int(skill.turns,1,10)
+      ||(skill.excludeBuff!=null&&(!statNames.has(skill.excludeBuff)||skill.excludeBuff===skill.stat))))fail();
+    if(skill.kind==='barrier'&&!int(skill.turns,1,10))fail();
+    if(['heal','barrier'].includes(skill.kind)&&!int(skill.maxUses,1,10))fail();
+  }
+  if(skill.basic&&(skill.kind!=='attack'||skill.magic||skill.mp!==0||skill.cooldown!==0||skill.targets!==1
+      ||skill.maxUses!=null||Object.keys(when).length||skill.priority!=null))fail();
+}
+function validateArenaBoss(data,row,tier){
+  const fail=()=>{throw Error('闘技場のボス設定が不正です。');};
+  if(!row||data.monsters.has(row.id)||!row.name||row.stats?.level!==tier.recommendedLevel
+    ||['hp','mp','str','mag','def','res','spd'].some(k=>!int(row.stats[k],1))
+    ||!knownList(row.types,data.monsterTypes)||row.types.length!==1||!data.elements.has(row.attackElement))fail();
+  const affinities=['weak','resist','strongWeak','immune'];
+  if(affinities.some(key=>!knownList(row[key],data.elements))||row.weak.length<1||row.weak.length>2
+    ||row.weak.includes('none')||row.strongWeak.length
+    ||new Set(affinities.flatMap(key=>row[key])).size!==affinities.reduce((n,key)=>n+row[key].length,0))fail();
+  const statuses=row.statusAffinity;
+  if(!statuses||Object.keys(statuses).length!==data.statusEffects.size
+    ||[...data.statusEffects.keys()].some(id=>!['〇','◎','×'].includes(statuses[id])))fail();
+  const usable=Object.values(statuses).filter(x=>x!=='×').length;
+  if(usable<3||usable>5||(data.balance.battle_formulas?.boss_status_immune??['petrify','doom']).some(id=>statuses[id]!=='×'))fail();
+  const profile=row.profile,thresholds=profile?.redesignPhaseThresholds??[];
+  if(profile?.version!==2||profile.level!==row.stats.level||profile.role!=='boss'
+    ||!Array.isArray(thresholds)||thresholds.some((n,i)=>!num(n,1,99)||(i>0&&n>=thresholds[i-1]))
+    ||!Array.isArray(profile.skills)||profile.skills.length<4||profile.skills.length>6
+    ||profile.skills.filter(s=>s.basic===true).length!==1
+    ||new Set(profile.skills.map(s=>s.id)).size!==profile.skills.length)fail();
+  for(const skill of profile.skills)validateArenaSkill(data,skill,thresholds.length,row.id);
+}
+
 export function installArenaJobs(data, config) {
   const ids=JOB_ARENA_TIERS.flatMap(t=>t.jobs);
   const additional=data.jobs.filter(j=>j.tier!=='base'&&j.skillsReady!==false).map(j=>j.id);
   if(ids.length!==42||new Set(ids).size!==42||additional.length!==42||additional.some(id=>!ids.includes(id)))
     throw Error('闘技場ジョブ報酬の登録数が不正です。');
-  if(config?.version!==JOB_ARENA_VERSION||config.bosses?.length!==5)throw Error('闘技場の敵設定が不正です。');
-  const profiles={};
-  for(const tier of JOB_ARENA_TIERS){
-    const row=config.bosses.find(x=>x.id===tier.enemyId);
-    if(!row||data.monsters.has(row.id)||!row.name||row.stats.level!==tier.recommendedLevel||
-      ['hp','mp','str','mag','def','res','spd'].some(k=>!Number.isFinite(row.stats[k])||row.stats[k]<=0))
-      throw Error('闘技場のボス設定が不正です。');
-    data.monsters.set(row.id,{id:row.id,name:row.name,icon:'⚔',rank:tier.rank,dungeons:[],types:row.types,
-      weak:row.weak,resist:row.resist,strongWeak:[],immune:[],statusAffinity:row.statusAffinity,
+  if(config?.version!==JOB_ARENA_BOSS_VERSION||!Array.isArray(config.bosses)||config.bosses.length!==5
+    ||new Set(config.bosses.map(x=>x.id)).size!==5)throw Error('闘技場の敵設定が不正です。');
+  const rows=JOB_ARENA_TIERS.map(tier=>config.bosses.find(x=>x.id===tier.enemyId));
+  for(const [i,row] of rows.entries())validateArenaBoss(data,row,JOB_ARENA_TIERS[i]);
+  if(new Set(rows.flatMap(row=>row.types)).size!==5)throw Error('闘技場のボス種族が重複しています。');
+  for(const [i,row] of rows.entries()){
+    const tier=JOB_ARENA_TIERS[i];
+    data.monsters.set(row.id,{id:row.id,name:row.name,icon:'⚔',rank:tier.rank,dungeons:[],types:[...row.types],
+      weak:[...row.weak],resist:[...row.resist],strongWeak:[...row.strongWeak],immune:[...row.immune],statusAffinity:{...row.statusAffinity},
       tactics:null,hpMul:1,atkMul:1,defMul:1,resMul:1,spdMul:1,magicRate:0,status:null,statusRate:0,
       attackElement:row.attackElement,season:'',replaces:null,isBoss:true,role:'boss',arenaOnly:true,
-      fixedStats:{...row.stats},baseExp:0,baseAp:0,eliteEligible:false});
-    profiles[row.id]={...row.profile,level:row.stats.level,role:'boss'};
+      fixedStats:{...row.stats},skillProfile:structuredClone(row.profile),baseExp:0,baseAp:0,eliteEligible:false});
   }
-  const original=data.monsterSkills;
-  installMonsterSkills(data,{monsters:profiles});
-  data.monsterSkills=original;
   data.arenaJobProgression=true;
+  data.arenaBossVersion=JOB_ARENA_BOSS_VERSION;
   return data;
 }

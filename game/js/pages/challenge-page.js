@@ -2,7 +2,7 @@ import {horizonAllowance} from '../horizon-skill-refresh.js';
 import {assertExpeditionWeight} from '../equipment-weight.js';
 import {activeOnHitStacking} from '../on-hit-status.js?v=status-after-mnd-1';
 import {recoverTownParty} from '../town-recovery.js?v=status-after-mnd-1';
-import {loadGameData} from '../gamedata.js?v=job-arena-1';
+import {loadGameData} from '../gamedata.js?v=job-arena-2';
 import {loadJson} from '../data.js?v=skill-growth-2';
 import {loadLearningCatalog} from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import {Scheduler} from '../srs.js?v=adventure-learning-1';
@@ -12,12 +12,12 @@ import {normalizeSessionGame} from '../game-state.js?v=job-arena-1';
 import {createBattle,makeEnemy,finishBattle} from '../battle.js?v=enemy-tactics-map5-1';
 import {partyCanAct} from '../character.js?v=job-change-auto-equipment-2';
 import {arenaReviewWords} from '../study.js?v=renown-only-1';
-import {createBattleView} from '../ui/battle-view.js?v=job-arena-1';
+import {createBattleView} from '../ui/battle-view.js?v=job-arena-2';
 import {el,render} from '../dom.js?v=skill-growth-2';
 import {setSceneMusic} from '../battle-music.js?v=total-test-1';
 import {installGameShell} from '../ui/game-shell.js?v=study-journal-1';
 import {recordMonsterDefeats} from '../monster-knowledge.js?v=battle-affinity-preview-1';
-import {JOB_ARENA_VERSION,JOB_ARENA_TIERS,arenaCanChallenge,arenaCleared,arenaTier,grantArenaJobs} from '../arena-jobs.js';
+import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_TIERS,arenaBossRunAction,arenaCanChallenge,arenaCleared,arenaTier,grantArenaJobs} from '../arena-jobs.js?v=job-arena-2';
 
 const view=document.getElementById('view');
 const session=new GameSession();
@@ -40,14 +40,14 @@ function start(tier){
   recoverTownParty(data,session.game);
   if(!partyCanAct(session.game))throw Error('出発できる仲間がいません。');
   const horizonMpBudget=horizonAllowance(data,session.game);
-  session.enterDungeon({challenge:'arena',jobArenaVersion:JOB_ARENA_VERSION,arenaTier:tier.id,label:tier.name,
+  session.enterDungeon({challenge:'arena',jobArenaVersion:JOB_ARENA_VERSION,jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,arenaTier:tier.id,label:tier.name,
     questionPool:shuffle(pool),stoneId:lex.wordsById.get(pool[0]).stoneId,
     onHitStackingGeneration:activeOnHitStacking(data),...(horizonMpBudget&&{horizonMpBudget})});
   startBattle();
 }
 function startBattle(){
   const run=session.run,tier=arenaTier(run.arenaTier);
-  if(!tier||run.battlesDone!==0||run.battle)throw Error('挑戦データを確認してください。');
+  if(!tier||run.jobArenaBossVersion!==JOB_ARENA_BOSS_VERSION||run.battlesDone!==0||run.battle)throw Error('挑戦データを確認してください。');
   const enemies=[makeEnemy(data,tier.enemyId,{lv:tier.recommendedLevel,boss:true})];
   session.setBattle(createBattle(data,session.game,{enemies,canFlee:false,
     healingRulesGeneration:run.healingRulesGeneration??0,onHitStackingGeneration:run.onHitStackingGeneration??0,
@@ -108,8 +108,15 @@ function draw(){
   const [gd,learning,srs]=await Promise.all([loadGameData(),loadLearningCatalog(),loadJson('srs.json')]);
   data=gd;lex=learning.lexicon;scheduler=new Scheduler(srs.data);
   if(session.game&&!session.readOnly){
-    if(session.run?.challenge&&session.run.jobArenaVersion!==JOB_ARENA_VERSION){
+    const migration=arenaBossRunAction(session.run);
+    if(migration==='rollback'){
       session.rollbackRun(game=>recoverTownParty(data,game));message='闘技場のリニューアルに伴い、挑戦前の状態に戻りました。';
+    }else if(migration==='settle-battle'){
+      // 保存済みの旧ボス勝利は破棄しない。新ボス図鑑とは別の旧IDで記録し、通常どおり解放を精算する。
+      session.endBattle((game,run)=>{
+        finishBattle(data,game,run.battle);
+        recordMonsterDefeats(game,run.battle.enemies);
+      });
     }
     normalizeSessionGame(data,session);session.save();
   }

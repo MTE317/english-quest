@@ -1,4 +1,4 @@
-import { installArenaJobs } from './arena-jobs.js';
+import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
 import { installAlchemyV2 } from './alchemy-v2.js';
 import {installEncounterStatPreview} from './encounter-stat-preview.js';
 import { installStar1Encounters } from './world-star1-encounters.js';
