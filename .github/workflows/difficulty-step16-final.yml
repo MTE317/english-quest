@@ -1,0 +1,38 @@
+name: STEP16 paired natural progression
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/difficulty-step16-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [beginner, standard, expert]
+        start: [1, 401]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fc5e9dd5f29bacc65aa9369ff232a0d69879c368
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay matched STEP12 A condition
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+        run: |
+          node game/verification/difficulty-step12/run.mjs A "$PROFILE" "$START" 1 300 80 |
+            gzip -c > "$PROFILE-$START.json.gz"
+          python3 -c 'import gzip,json,sys; d=json.load(gzip.open(sys.argv[1])); assert sum(len(x["runs"]) for x in d["results"].values())==1' "$PROFILE-$START.json.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step16-final-${{ matrix.profile }}-${{ matrix.start }}
+          path: ${{ matrix.profile }}-${{ matrix.start }}.json.gz
+          if-no-files-found: error
