@@ -111,7 +111,9 @@ export function arenaSample(data,session,campaign,{lex,studyStore,profile,rate,s
   enemyActions:outcome.enemyActions,hpSpent:outcome.hpSpent,mpSpent:outcome.mpSpent,newJobs:unlocked.length});
 }
 export function snapshot(data,g){
- return {gold:g.gold,ap:g.party.map(m=>m.ap),lv:g.party.map(m=>m.lv),jobs:g.party.map(m=>m.job),
+ const equipped=g.party.flatMap(m=>Object.values(m.equip??{}).filter(Boolean));
+ const resistance=equipped.flatMap(x=>Object.entries(x.affixes??{}).filter(([id])=>/^(STATUS_RES|ALL_STATUS_RES)(:|$)/.test(id)).map(([,v])=>v));
+ return {enhancedGear:equipped.filter(x=>(x.enh??0)>0).length,statusAffixRows:resistance.length,statusAffixRaw:resistance.reduce((a,b)=>a+b,0),gold:g.gold,ap:g.party.map(m=>m.ap),lv:g.party.map(m=>m.lv),jobs:g.party.map(m=>m.job),
    learned:g.party.map(m=>m.learned.length),unlocked:(g.unlockedJobs??[]).length,
    hpMax:g.party.map(m=>maxHp(data,m)),mpMax:g.party.map(m=>maxMp(data,m)),
    materials:{...g.storage.materials},items:{...g.items}};
