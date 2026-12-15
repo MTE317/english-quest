@@ -76,7 +76,8 @@ test('設計#257の全9地点・49種の出現候補に、規定サイズの画�
     assert.ok(url,`${n.id}: ${id} に画像がない`);
     checked.add(id);
     const png = readFileSync(new URL(url));
-    const size = id==='map1_castle_lord' ? 72 : (['map1_well_keeper','map1_castle_mordred'].includes(id) ? 64 : 48);
+    const size = id === 'map1_castle_lord' || id.startsWith('map1_bounty_') ? 72
+      : ['map1_well_keeper','map1_castle_mordred','map1_valley_ironboar'].includes(id) ? 64 : 48;
     assert.equal(png.readUInt32BE(16),size,id);
     assert.equal(png.readUInt32BE(20),size,id);
     assert.equal(png.subarray(1,4).toString(),'PNG');
