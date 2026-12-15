@@ -19,7 +19,8 @@ import {
 import { backpackSummary, addItem } from '../loot.js?v=status-after-mnd-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=job-change-auto-equipment-2';
 import { createBattleView } from '../ui/battle-view.js?v=enemy-detail-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=late-boss-scope-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=expedition-carry-1';
+import { createExpeditionCarry } from '../ui/expedition-carry.js?v=1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
@@ -43,6 +44,7 @@ installGameShell('dungeon', session);
 session.installAutoSave(window);
 let data; let lex; let scheduler; let store; let srs;
 let advancing = false;
+let carryView = {run:null, detailsOpen:false};
 let recoveryReport = null; // 直前の「おまかせ回復」の結果。画面を描き直しても続けて表示する。
 const journeySelection = { stoneId: null, dungeonId: null, lessonId: loadSettings().lessonId ?? '00' };
 
@@ -373,11 +375,7 @@ function journeyExitActions(run, result) {
         if (advancing || session.run !== run) return;
         settleFromButton(run);
       } }, '町に帰る（拾った物は持ち帰る）')) : null,
-    el('div', { class: 'journey-utilities' }, recoveryButtons(result),
-      ...returnItems(data, session.game, run).map(id => el('button', { onclick: () => {
-        if (!confirm(`${data.items.get(id).name}で町に帰りますか？`)) return;
-        settleFromButton(run, id);
-      } }, `${data.items.get(id).name}で帰る`))),
+    el('div', { class: 'journey-utilities' }, recoveryButtons(result)),
     recoveryPanel()];
 }
 
@@ -501,6 +499,15 @@ function showRun(result = null, { recovered = false } = {}) {
   const dg = data.dungeons.get(run.dungeonId);
   const g = session.game;
   const backpack = backpackSummary(run.backpack);
+  if (carryView.run !== run) carryView = {run, detailsOpen:false};
+  const carry = createExpeditionCarry(data, g, run, {
+    readOnly:session.readOnly, gearName, detailsOpen:carryView.detailsOpen,
+    onDetails:open => { if (carryView.run === run) carryView.detailsOpen = open; },
+    onReturn:id => {
+      if (advancing || session.readOnly || session.run !== run || !returnItems(data,g,run).includes(id)) return;
+      if (confirm(`${data.items.get(id).name}で町に帰りますか？`)) settleFromButton(run,id);
+    },
+  });
   const frontier = run.worldFrontier && worldDataForRun(data,run).worldRoutes.stones.find(stone=>stone.id===run.worldFrontier);
   const floorLabel = dungeonFloorLabel(run);
   const head = [
@@ -516,12 +523,7 @@ function showRun(result = null, { recovered = false } = {}) {
       el('button', { class: 'primary', onclick: moveToNextBattle }, result?.result === 'fled' ? '再挑戦する' : '先へ進む'),
       recoveryButtons(result),
       recoveryPanel(),
-      ...returnItems(data, g, run).map((id) => el('button', {
-        onclick: () => {
-          if (session.run !== run || !confirm(`${data.items.get(id).name}で町に帰りますか？`)) return;
-          settleFromButton(run, id);
-        },
-      }, `${data.items.get(id).name}で帰る（×${g.items[id]}）`)),
+
     ];
   } else if (run.state === 'return_point') {
     actions = [
@@ -548,12 +550,12 @@ function showRun(result = null, { recovered = false } = {}) {
   if (result?.result === 'win') {
     render(view, createVictoryView({
       data, game: g, dungeon: dg, party: g.party, result, backpack,
-      totalGold: run.earned.gold, gearName, floorLabel, primaryActions, actions, extras: [notices, map],
+      totalGold: run.earned.gold, gearName, floorLabel, primaryActions, actions, carry, extras: [notices, map],
     }));
     if (!recovered) view.querySelector('h2').focus({ preventScroll: true });
   } else {
     const escaped = result?.result === 'fled' ? el('div', { class: 'panel small' }, '逃げ切った。同じ戦闘から再挑戦します。') : null;
-    render(view, head, primaryActions, escaped, actions, notices, partyPanel(), map);
+    render(view, head, carry, primaryActions, escaped, actions, notices, partyPanel(), map);
   }
   if (recovered) {
     // 押したボタンの近くに結果を出し、画面の先頭へは戻さない。

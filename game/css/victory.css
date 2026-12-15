@@ -258,3 +258,16 @@ body:has(.victory-screen) { background: #10171e; }
 .victory-loot-detail .shop-member { margin: .5rem 0; }
 .victory-loot-detail .shop-member-heading .portrait-icon { vertical-align: middle; }
 .victory-loot-detail .shop-stat-block { font-size: .8rem; }
+
+.expedition-carry {
+  margin-block: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  display: grid;
+  gap: 0.35rem;
+  overflow-wrap: anywhere;
+}
+.expedition-carry p { margin: 0; }
+.expedition-carry details > p:not(:first-child) { margin-block-start: 0.3rem; }
+.expedition-carry summary { cursor: pointer; }
+.carry-return { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; }
+.carry-return button { margin: 0; min-height: 44px; }

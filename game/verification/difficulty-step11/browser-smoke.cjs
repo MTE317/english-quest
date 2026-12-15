@@ -182,6 +182,29 @@ const key = 'englishQuest.save.v4';
         const win = await state();
         assert.ok(win.run.battlesDone >= 1);
         const ids = win.run.backpack.gear.map(g => g.uid);
+        if (process.env.TEST_CARRY_PANEL === '1') {
+          const panel = page.getByRole('region', { name: '未持ち帰りの戦利品' });
+          assert.match(await panel.innerText(), new RegExp(`未持ち帰り：装備 ${ids.length}個`));
+          assert.match(await panel.innerText(), /帰還の羽 1個（使用できます）/);
+          assert.equal(await closeout.count(), 1);
+          const before = await state();
+          if (ids.length) {
+            await panel.getByText('遠征中に拾った装備を見る', { exact:true }).click();
+            const gear = panel.getByRole('list', {name:'獲得装備一覧'});
+            await gear.getByRole('button').first().waitFor();
+            assert.equal(await gear.getByRole('button').count(), ids.length);
+            await gear.getByRole('button').first().click();
+            assert.equal(await gear.getByRole('button').first().getAttribute('aria-pressed'), 'true');
+          }
+          await panel.getByText('全滅時に失うもの', { exact:true }).click();
+          assert.match(await panel.innerText(), /素材は約半分を持ち帰れます/);
+          assert.deepEqual((await state()).run.backpack, before.run.backpack);
+          await overflow();
+          await page.reload();
+          await closeout.waitFor();
+          assert.match(await panel.innerText(), new RegExp(`未持ち帰り：装備 ${ids.length}個`));
+          result.carry = { listed:ids.length, checkedAfterReload:true };
+        }
         page.once('dialog', d => d.accept());
         await closeout.click();
         await page.waitForFunction(k => !JSON.parse(localStorage.getItem(k)).run, key);
