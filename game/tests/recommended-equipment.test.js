@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear, equipRecommended, canEquip, SLOTS, computeStats, equipmentAttackPreview } from '../js/character.js';
 import { changeJob, learnAndEquipSkill, skillWeaponBlock } from '../js/growth.js';
+import { equipmentStatChanges } from '../js/equipment-picker-model.js';
 import { equipmentWeight } from '../js/equipment-weight.js';
 import { grantArenaJobs, JOB_ARENA_TIERS } from '../js/arena-jobs.js';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
@@ -90,6 +91,7 @@ test('転職後に現職スキルを優先すると所持済みの対応武器�
   assert.equal(equipRecommended(live, game, member, { prioritizeJobSkills: true }), 0);
   assert.equal(member.equip.weapon.uid, dagger.uid);
   member.equipmentLocks = {};
+  const beforeRecommendation = structuredClone(member);
 
   assert.ok(equipRecommended(live, game, member, { prioritizeJobSkills: true }) > 0);
   assert.equal(member.equip.weapon.uid, gun.uid);
@@ -99,6 +101,19 @@ test('転職後に現職スキルを優先すると所持済みの対応武器�
   assert.equal(equipmentWeight(live, member).ok, true);
   assert.ok(game.storage.gear.some(gear => gear.uid === dagger.uid));
   assert.ok(!game.storage.gear.some(gear => gear.uid === gun.uid));
+  // 全枠の比較は、実際におすすめ装備を適用した仲間の能力値と一致する。
+  const beforeStats = computeStats(live, structuredClone(beforeRecommendation));
+  const afterStats = computeStats(live, structuredClone(member));
+  const beforeAttack = equipmentAttackPreview(live, structuredClone(beforeRecommendation), beforeStats);
+  const afterAttack = equipmentAttackPreview(live, structuredClone(member), afterStats);
+  const rows = equipmentStatChanges(live, structuredClone(beforeRecommendation), structuredClone(member), { roundAttack: true });
+  assert.ok(rows.length > 0);
+  for (const row of rows) {
+    const displayed = (stats, attack) => row.unit === '%' ? Math.round(stats[row.id] * 1000) / 10
+      : Object.hasOwn(attack, row.id) ? Math.round(attack[row.id]) : Math.round(stats[row.id] * 100) / 100;
+    assert.equal(row.from, displayed(beforeStats, beforeAttack), row.id);
+    assert.equal(row.to, displayed(afterStats, afterAttack), row.id);
+  }
   assert.equal(equipRecommended(live, game, member, { prioritizeJobSkills: true }), 0);
 });
 

@@ -1,3 +1,4 @@
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=recommendation-result-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=job-specialties-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js';
 import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
@@ -389,8 +390,11 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
   const skillAvailability = tab === 'equipment' && weighted ? skillStatuses(m) : [];
   const blockedJobSkills = skillAvailability.filter(({ skill, reason }) =>
     reason && skill.job === m.job && skill.kind !== 'passive');
-  function recommendEquipment(prioritizeJobSkills = false) {
+  function recommendEquipment(prioritizeJobSkills = false, source) {
+    recommendationError.textContent = '';
+    const focusAfter = () => view.querySelector('[data-recommend-equipment]');
     try {
+      const before = structuredClone(m);
       if (weighted) {
         const after = structuredClone(session.game);
         const candidate = after.party[index];
@@ -408,34 +412,38 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
             : '現在の構成から変更はありません。';
           return;
         }
-        const names = changes.map(slot => `${SLOT_LABEL[slot]}：${m.equip[slot] ? gearDef(data, m.equip[slot]).name : 'なし'} → ${candidate.equip[slot] ? gearDef(data, candidate.equip[slot]).name : 'なし'}`);
         const blocked = changedSkills.filter(({ reason }) => reason).map(({ skill, reason }) => `${skill.name}（${reason}）`);
-        const summary = [...names, `変更後の装備重量：${weightLabel(equipmentWeight(data, candidate))}`];
-        if (enabled.length) summary.push(`使えるようになる技能：${enabled.join('、')}`);
-        if (blocked.length) summary.push(`使えなくなる技能：${blocked.join('、')}`);
-        if (!confirm(summary.join('\n'))) return;
+        openRecommendedEquipmentDialog({ data, before, after: candidate, enabled, blocked, source, focusAfter,
+          onApply: () => {
+            updateParty(game => {
+              game.party[index] = candidate;
+              game.storage.gear = after.storage.gear;
+            });
+            return session.game.party[index];
+          }, onApplied: () => showMember(index, 'equipment', null, { scroll: false }) });
+      } else {
+        // 旧セーブの即時適用は従来どおり。確定した能力値で結果を表示する。
         updateParty(game => {
-          game.party[index] = candidate;
-          game.storage.gear = after.storage.gear;
+          const member = game.party[index];
+          delete member.equipmentLocks;
+          equipRecommended(data, game, member);
         });
-      } else updateParty(game => {
-        const member = game.party[index];
-        delete member.equipmentLocks;
-        equipRecommended(data, game, member);
-      });
-      showMember(index, 'equipment', null, { scroll: false });
+        showMember(index, 'equipment', null, { scroll: false });
+        openRecommendedEquipmentDialog({ data, before, after: session.game.party[index], source, focusAfter });
+      }
     } catch(e) { recommendationError.textContent = e.message; }
   }
   render(view,
     memberNavigation(index, tab, tab === 'equipment' ? undefined : next =>
       showMember(next, tab, null, { abilityMode })),
     tab === 'equipment' ? [
-    el('button', { type: 'button', class: 'primary', disabled: session.inDungeon,
-      onclick: () => recommendEquipment() }, 'おまかせ装備'),
+    el('button', { type: 'button', class: 'primary', disabled: session.inDungeon || session.readOnly,
+      'aria-haspopup': 'dialog', 'data-recommend-equipment': 'true',
+      onclick: event => recommendEquipment(false, event.currentTarget) }, 'おまかせ装備'),
     blockedJobSkills.length ? el('p', { class: 'equipment-warning small' },
       `現在の装備で使えない現職の技能：${blockedJobSkills.map(({ skill, reason }) => `${skill.name}（${reason}）`).join('、')}`) : null,
-    blockedJobSkills.length ? el('button', { type: 'button', disabled: session.inDungeon,
-      onclick: () => recommendEquipment(true) }, '現職のスキルを優先して装備') : null,
+    blockedJobSkills.length ? el('button', { type: 'button', disabled: session.inDungeon || session.readOnly,
+      'aria-haspopup': 'dialog', onclick: event => recommendEquipment(true, event.currentTarget) }, '現職のスキルを優先して装備') : null,
     recommendationError,
     el('h2', {}, '装備'),
     weighted ? el('p',{class:equipmentWeight(data,m).ok?'small':'equipment-warning'},
