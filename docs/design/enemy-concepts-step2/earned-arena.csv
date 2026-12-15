@@ -1,0 +1,4 @@
+accuracy,eligible_start_snapshots_per_salt,salts,first_attempts,first_wins,paired_followups,kept_job_wins,changed_job_wins,job_change_gold_each,learned_skills_total,control_median_questions,changed_median_questions
+65,28,2,168,6,12,0,0,500,0,21,18
+80,28,2,168,9,18,0,0,500,0,19.5,18
+95,28,2,168,17,34,0,0,500,0,18.5,20
