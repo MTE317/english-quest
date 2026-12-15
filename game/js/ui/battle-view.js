@@ -11,7 +11,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-tactics-map5-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-multi-action-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=job-arena-1';
 import { maxHp, maxMp } from '../character.js?v=job-change-auto-equipment-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -295,9 +295,19 @@ export function upcomingBattleActors(data, game, battle) {
   const blocked = (unit) => Object.keys(unit.statuses ?? {}).some((id) =>
     ['skip_until_hit', 'skip_once', 'petrify'].includes(data.statusEffects.get(id)?.kind));
   // 次の巡の順番には乱数が入るため、現在の行動列とこの巡の終わりに動く敵だけを表示する。
-  const upcoming = battle.queue.filter(({ side, i }) => side === 'ally'
-    ? canAct(game, battle, i) && !blocked(battle.allies[i])
-    : enemyCanAct(battle.enemies[i]) && !battle.enemies[i].redesignCharge && !blocked(battle.enemies[i]));
+  const stunned = new Set();
+  const upcoming = battle.queue.filter(({ side, i }) => {
+    if (side === 'ally') return canAct(game, battle, i) && !blocked(battle.allies[i]);
+    const enemy = battle.enemies[i];
+    if (!enemyCanAct(enemy) || enemy.redesignCharge) return false;
+    const kinds = Object.keys(enemy.statuses ?? {}).map(id => data.statusEffects.get(id)?.kind);
+    if (kinds.includes('skip_until_hit') || kinds.includes('petrify')) return false;
+    if (kinds.includes('skip_once') && !stunned.has(i)) {
+      stunned.add(i); // 1行動だけ消費し、同じ敵の追加枠は残す。
+      return false;
+    }
+    return true;
+  });
   for (const [i, enemy] of battle.enemies.entries()) {
     const charge = enemy.redesignCharge;
     if (charge && charge.round <= battle.round && enemyCanAct(enemy) && !blocked(enemy) && !chargeForbidden(enemy, charge.skill)) {

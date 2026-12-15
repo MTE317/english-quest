@@ -1,0 +1,8302 @@
+{
+  "status": "design-only / spoiler-containing / not applied",
+  "worldRevision": "world-enemy-v3",
+  "total": 245,
+  "summary": {
+    "arena": {
+      "1": 0,
+      "2": 4,
+      "3": 1,
+      "4": 0,
+      "total": 5
+    },
+    "bounty": {
+      "1": 6,
+      "2": 13,
+      "3": 0,
+      "4": 0,
+      "total": 19
+    },
+    "midboss": {
+      "1": 8,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "total": 11
+    },
+    "normal": {
+      "1": 168,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "total": 168
+    },
+    "regionalBoss": {
+      "1": 0,
+      "2": 15,
+      "3": 0,
+      "4": 0,
+      "total": 15
+    },
+    "seasonal": {
+      "1": 10,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "total": 10
+    },
+    "strong": {
+      "1": 8,
+      "2": 6,
+      "3": 0,
+      "4": 0,
+      "total": 14
+    },
+    "optionalBoss": {
+      "1": 1,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "total": 3
+    }
+  },
+  "rows": [
+    {
+      "id": "job_trial_v2_1",
+      "name": "誓剣のアレディオ",
+      "grade": "arena",
+      "stars": [
+        1
+      ],
+      "role": "boss",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": null,
+        "floor": null,
+        "ids": [
+          "job_trial_v2_1"
+        ],
+        "bossId": "job_trial_v2_1",
+        "bountyId": null,
+        "arena": true
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map1_bounty_almiraj",
+      "name": "アルミラージ",
+      "grade": "bounty",
+      "stars": [
+        1
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 1,
+      "reason": "重い一撃・補助の個性を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_grassland",
+        "floor": 2,
+        "ids": [
+          "map1_bounty_almiraj"
+        ],
+        "bossId": null,
+        "bountyId": "map1_bounty_almiraj",
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_bounty_oberon",
+      "name": "オベロン",
+      "grade": "bounty",
+      "stars": [
+        1
+      ],
+      "role": "回復",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "取り巻きを含めた行動数が多いので維持",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_hill",
+        "floor": 2,
+        "ids": [
+          "map1_bounty_oberon",
+          "nut_squirrel",
+          "nut_squirrel",
+          "poison_cap"
+        ],
+        "bossId": null,
+        "bountyId": "map1_bounty_oberon",
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_well_keeper",
+      "name": "井守のグラム",
+      "grade": "midboss",
+      "stars": [
+        1
+      ],
+      "role": "特殊",
+      "minFormation": 3,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "取り巻きを含めた行動数が多いので維持",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_well",
+        "floor": 3,
+        "ids": [
+          "map1_well_keeper",
+          "slime",
+          "cave_bat"
+        ],
+        "bossId": "map1_well_keeper",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "cave_bat",
+      "name": "ヴェスパー",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "回復",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_well",
+        "floor": 1,
+        "ids": [
+          "slime",
+          "map1_carabus",
+          "cave_bat",
+          "eq3_lamp_bug"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "cave_rat",
+      "name": "ラットル",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "狙撃",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_field",
+        "floor": 1,
+        "ids": [
+          "cave_rat",
+          "map1_carabus",
+          "eq3_bloom",
+          "eq3_bloom"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_bloom",
+      "name": "ヒナバナ",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "群体",
+      "minFormation": 2,
+      "maxFormation": 8,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_field",
+        "floor": 1,
+        "ids": [
+          "map1_carabus",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_stingbee",
+          "eq3_stingbee"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_ember_imp",
+      "name": "コルツ",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "魔法",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_highway",
+        "floor": 1,
+        "ids": [
+          "map1_rascal",
+          "map1_kobold",
+          "eq3_road_wisp",
+          "eq3_ember_imp"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_lamp_bug",
+      "name": "アカホタル",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "群体",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_well",
+        "floor": 1,
+        "ids": [
+          "slime",
+          "map1_carabus",
+          "cave_bat",
+          "eq3_lamp_bug"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_lantern_fairy",
+      "name": "ルーチェ",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_woods",
+        "floor": 1,
+        "ids": [
+          "nut_squirrel",
+          "map1_phalena",
+          "eq3_lantern_fairy",
+          "slime"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_mantis",
+      "name": "カマバネ",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "強襲",
+      "minFormation": 2,
+      "maxFormation": 6,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_field",
+        "floor": 1,
+        "ids": [
+          "eq3_mantis",
+          "eq3_stingbee",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_road_wisp",
+      "name": "ヨルビ",
+      "grade": "normal",
+      "stars": [
+        1,
+        2
+      ],
+      "role": "妨害",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_highway",
+        "floor": 1,
+        "ids": [
+          "map1_rascal",
+          "map1_kobold",
+          "eq3_road_wisp",
+          "eq3_ember_imp"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_shadow_scout",
+      "name": "ノクスル",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "狙撃",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_old_road",
+        "floor": 2,
+        "ids": [
+          "eq3_shadow_scout",
+          "goblin",
+          "wolf_pup"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_stingbee",
+      "name": "ハリベル",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "状態異常",
+      "minFormation": 2,
+      "maxFormation": 8,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_field",
+        "floor": 1,
+        "ids": [
+          "map1_carabus",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_stingbee",
+          "eq3_stingbee"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_sun_bloom",
+      "name": "ソレイユ",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "回復",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_hill",
+        "floor": 1,
+        "ids": [
+          "poison_cap",
+          "map1_florula",
+          "eq3_sun_bloom"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "goblin",
+      "name": "ゴブリン",
+      "grade": "normal",
+      "stars": [
+        1,
+        2
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_old_road",
+        "floor": 2,
+        "ids": [
+          "eq3_shadow_scout",
+          "goblin",
+          "wolf_pup"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "m01_001",
+      "name": "アラネア",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "連携",
+      "minFormation": 3,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_well",
+        "floor": 1,
+        "ids": [
+          "m01_001",
+          "slime",
+          "eq3_lamp_bug"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "m01_002",
+      "name": "アルブレイド",
+      "grade": "normal",
+      "stars": [
+        1,
+        2
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_old_road",
+        "floor": 1,
+        "ids": [
+          "m01_002",
+          "wolf_pup"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "m01_006",
+      "name": "リュネット",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "回復",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_hill",
+        "floor": 3,
+        "ids": [
+          "m01_006",
+          "map1_florula"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_aper",
+      "name": "アペル",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "物理範囲",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_field",
+        "floor": 2,
+        "ids": [
+          "map1_bounty_oberon",
+          "nut_squirrel",
+          "nut_squirrel",
+          "map1_aper"
+        ],
+        "bossId": null,
+        "bountyId": "map1_bounty_oberon",
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_carabus",
+      "name": "カラブス",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "護衛",
+      "minFormation": 2,
+      "maxFormation": 8,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_field",
+        "floor": 1,
+        "ids": [
+          "map1_carabus",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_stingbee",
+          "eq3_stingbee"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_florula",
+      "name": "フロルラ",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "魔法",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_hill",
+        "floor": 1,
+        "ids": [
+          "poison_cap",
+          "map1_florula",
+          "map1_lepus",
+          "nut_squirrel"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_kobold",
+      "name": "コボルト",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "連携",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_highway",
+        "floor": 1,
+        "ids": [
+          "map1_rascal",
+          "map1_kobold",
+          "eq3_road_wisp",
+          "eq3_ember_imp"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_lepus",
+      "name": "レプス",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "群体",
+      "minFormation": 2,
+      "maxFormation": 5,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_field",
+        "floor": 1,
+        "ids": [
+          "map1_lepus",
+          "eq3_stingbee",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_malgin",
+      "name": "マルジン",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_highway",
+        "floor": 1,
+        "ids": [
+          "goblin",
+          "map1_malgin",
+          "map1_kobold"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_phalena",
+      "name": "ファレナ",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "魔法",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_woods",
+        "floor": 1,
+        "ids": [
+          "nut_squirrel",
+          "map1_phalena",
+          "eq3_lantern_fairy",
+          "slime"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_rascal",
+      "name": "ラスカル",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "物理範囲",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_highway",
+        "floor": 1,
+        "ids": [
+          "map1_rascal",
+          "map1_kobold",
+          "eq3_road_wisp",
+          "eq3_ember_imp"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "nut_squirrel",
+      "name": "スクル",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "群体",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_woods",
+        "floor": 1,
+        "ids": [
+          "nut_squirrel",
+          "map1_phalena",
+          "eq3_lantern_fairy",
+          "slime"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "poison_cap",
+      "name": "モルキノ",
+      "grade": "normal",
+      "stars": [
+        1,
+        2
+      ],
+      "role": "状態異常",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_hill",
+        "floor": 1,
+        "ids": [
+          "poison_cap",
+          "map1_florula",
+          "map1_lepus",
+          "nut_squirrel"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "prank_pixie",
+      "name": "ピクシー",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "妨害",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map1_hill",
+        "floor": 2,
+        "ids": [
+          "map1_bounty_oberon",
+          "nut_squirrel",
+          "nut_squirrel",
+          "prank_pixie"
+        ],
+        "bossId": null,
+        "bountyId": "map1_bounty_oberon",
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "slime",
+      "name": "スライム",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "標準",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_well",
+        "floor": 1,
+        "ids": [
+          "slime",
+          "map1_carabus",
+          "cave_bat",
+          "eq3_lamp_bug"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "wolf_pup",
+      "name": "ワーグ",
+      "grade": "normal",
+      "stars": [
+        1
+      ],
+      "role": "強襲",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_field",
+        "floor": 3,
+        "ids": [
+          "cave_rat",
+          "wolf_pup",
+          "eq3_bloom",
+          "eq3_bloom"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_old_road_knight",
+      "name": "朽門の騎士",
+      "grade": "regionalBoss",
+      "stars": [
+        1
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_old_road",
+        "floor": 3,
+        "ids": [
+          "map1_old_road_knight"
+        ],
+        "bossId": "map1_old_road_knight",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "glowmoss_sprite",
+      "name": "リュミエル",
+      "grade": "seasonal",
+      "stars": [
+        1
+      ],
+      "role": "回復",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_woods",
+        "floor": 1,
+        "ids": [
+          "glowmoss_sprite",
+          "map1_phalena",
+          "eq3_lantern_fairy",
+          "slime"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "mushroom_soldier",
+      "name": "マイコニド",
+      "grade": "seasonal",
+      "stars": [
+        1
+      ],
+      "role": "妨害",
+      "minFormation": 2,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map1_woods",
+        "floor": 1,
+        "ids": [
+          "mushroom_soldier",
+          "map1_phalena",
+          "eq3_lantern_fairy",
+          "slime"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "pollen_bug",
+      "name": "ポルニル",
+      "grade": "seasonal",
+      "stars": [
+        1
+      ],
+      "role": "妨害",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map1_grassland",
+        "floor": 1,
+        "ids": [
+          "pollen_bug",
+          "nut_squirrel",
+          "map1_carabus"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "snow_hare",
+      "name": "ネヴェル",
+      "grade": "seasonal",
+      "stars": [
+        1
+      ],
+      "role": "魔法",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_grassland",
+        "floor": 1,
+        "ids": [
+          "slime",
+          "snow_hare",
+          "map1_carabus"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_field_great_mantis",
+      "name": "大鎌のカマバネ",
+      "grade": "strong",
+      "stars": [
+        1
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "少人数の特別戦：手数型の候補",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_field",
+        "floor": 4,
+        "ids": [
+          "map1_field_great_mantis"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map1_highway_fang_goblin",
+      "name": "荒牙のゴブリン",
+      "grade": "strong",
+      "stars": [
+        1
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "少人数の特別戦：手数型の候補",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_highway",
+        "floor": 3,
+        "ids": [
+          "map1_highway_fang_goblin"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map1_hill_crown_florula",
+      "name": "花冠のフロルラ",
+      "grade": "strong",
+      "stars": [
+        1
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "少人数の特別戦：手数型の候補",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_hill",
+        "floor": 3,
+        "ids": [
+          "map1_hill_crown_florula"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "job_trial_v2_2",
+      "name": "裂牙のグラヴィス",
+      "grade": "arena",
+      "stars": [
+        2
+      ],
+      "role": "boss",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": null,
+        "floor": null,
+        "ids": [
+          "job_trial_v2_2"
+        ],
+        "bossId": "job_trial_v2_2",
+        "bountyId": null,
+        "arena": true
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map2_bounty_gald",
+      "name": "晶殻のガルド",
+      "grade": "bounty",
+      "stars": [
+        2
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "重い一撃・補助の個性を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_white_quarry",
+        "floor": 2,
+        "ids": [
+          "map2_bounty_gald",
+          "goblin"
+        ],
+        "bossId": null,
+        "bountyId": "map2_bounty_gald",
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map2_bounty_morvan",
+      "name": "墓灯のモルヴァン",
+      "grade": "bounty",
+      "stars": [
+        2
+      ],
+      "role": "連携",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_old_catacombs",
+        "floor": 2,
+        "ids": [
+          "map2_bounty_morvan"
+        ],
+        "bossId": null,
+        "bountyId": "map2_bounty_morvan",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map2_catacombs_verm",
+      "name": "骨鐘のヴェルム",
+      "grade": "midboss",
+      "stars": [
+        2
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 1,
+      "reason": "重い一撃・補助の個性を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_old_catacombs",
+        "floor": 3,
+        "ids": [
+          "map2_catacombs_verm"
+        ],
+        "bossId": "map2_catacombs_verm",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "bog_zombie",
+      "name": "モルグ",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_old_catacombs",
+        "floor": 4,
+        "ids": [
+          "bog_zombie",
+          "skeleton"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_crystal_fae",
+      "name": "イリシア",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_blue_crystal_cave",
+        "floor": 4,
+        "ids": [
+          "rogue_mage",
+          "eq3_crystal_fae",
+          "paper_golem"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_spark_golem",
+      "name": "スパル",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map2_white_quarry",
+        "floor": 1,
+        "ids": [
+          "m01_002",
+          "eq3_spark_golem"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_stone_young",
+      "name": "バルド",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_stoneguard_pass",
+        "floor": 1,
+        "ids": [
+          "skeleton",
+          "eq3_stone_young"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "fort_bandit",
+      "name": "ブリガンド",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "狙撃",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_stoneguard_pass",
+        "floor": 1,
+        "ids": [
+          "fort_bandit",
+          "stone_statue"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "living_tome",
+      "name": "グリモワール",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_blue_crystal_cave",
+        "floor": 3,
+        "ids": [
+          "living_tome",
+          "eq3_crystal_fae"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "m02_001",
+      "name": "水の大クラゲ",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map2_misty_marsh",
+        "floor": 3,
+        "ids": [
+          "m02_001",
+          "poison_spider",
+          "marsh_frog"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "marsh_frog",
+      "name": "グルヌ",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "標準",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_sluice_ruins",
+        "floor": 1,
+        "ids": [
+          "marsh_frog",
+          "marsh_frog",
+          "wisp_dragonfly"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "mud_slime",
+      "name": "ボグル",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_misty_marsh",
+        "floor": 1,
+        "ids": [
+          "mud_slime",
+          "wisp_dragonfly",
+          "poison_cap"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "paper_golem",
+      "name": "パピリオン",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_blue_crystal_cave",
+        "floor": 4,
+        "ids": [
+          "rogue_mage",
+          "eq3_crystal_fae",
+          "paper_golem"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "poison_spider",
+      "name": "ヴェノクス",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_old_catacombs",
+        "floor": 4,
+        "ids": [
+          "skeleton",
+          "poison_spider",
+          "eq3_road_wisp"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "rogue_mage",
+      "name": "アプレンティス",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_blue_crystal_cave",
+        "floor": 4,
+        "ids": [
+          "rogue_mage",
+          "eq3_crystal_fae",
+          "paper_golem"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "skeleton",
+      "name": "スケルトン",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "標準",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_old_catacombs",
+        "floor": 1,
+        "ids": [
+          "skeleton",
+          "skeleton",
+          "eq3_road_wisp"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "stone_statue",
+      "name": "ガーディアン",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_sluice_ruins",
+        "floor": 3,
+        "ids": [
+          "wisp_dragonfly",
+          "stone_statue",
+          "marsh_frog"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "wind_spirit",
+      "name": "シルフ",
+      "grade": "normal",
+      "stars": [
+        2,
+        3
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_seabreeze_cliffs",
+        "floor": 3,
+        "ids": [
+          "map3_glint_lira",
+          "wind_spirit",
+          "harpy"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "wisp_dragonfly",
+      "name": "ウィスピル",
+      "grade": "normal",
+      "stars": [
+        2
+      ],
+      "role": "群体",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_sluice_ruins",
+        "floor": 1,
+        "ids": [
+          "marsh_frog",
+          "marsh_frog",
+          "wisp_dragonfly"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map2_catacombs_nox",
+      "name": "冥燭のノクス",
+      "grade": "regionalBoss",
+      "stars": [
+        2
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_old_catacombs",
+        "floor": 6,
+        "ids": [
+          "map2_catacombs_nox"
+        ],
+        "bossId": "map2_catacombs_nox",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map2_pass_grondel",
+      "name": "グランドル",
+      "grade": "regionalBoss",
+      "stars": [
+        2
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_stoneguard_pass",
+        "floor": 4,
+        "ids": [
+          "map2_pass_grondel"
+        ],
+        "bossId": "map2_pass_grondel",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "dark_crow",
+      "name": "ノクレイヴ",
+      "grade": "seasonal",
+      "stars": [
+        2
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_old_catacombs",
+        "floor": 4,
+        "ids": [
+          "skeleton",
+          "dark_crow",
+          "eq3_road_wisp"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "fire_lizard",
+      "name": "サラマンダー",
+      "grade": "seasonal",
+      "stars": [
+        2
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_old_catacombs",
+        "floor": 4,
+        "ids": [
+          "skeleton",
+          "fire_lizard",
+          "eq3_road_wisp"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "ice_ghost",
+      "name": "フリジア",
+      "grade": "seasonal",
+      "stars": [
+        2
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map2_old_catacombs",
+        "floor": 4,
+        "ids": [
+          "skeleton",
+          "ice_ghost",
+          "eq3_road_wisp"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "wandering_armor",
+      "name": "レヴナント",
+      "grade": "seasonal",
+      "stars": [
+        2
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_old_catacombs",
+        "floor": 4,
+        "ids": [
+          "wandering_armor",
+          "poison_spider",
+          "eq3_road_wisp"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "job_trial_v2_3",
+      "name": "幻翅のミレシア",
+      "grade": "arena",
+      "stars": [
+        3
+      ],
+      "role": "boss",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": null,
+        "floor": null,
+        "ids": [
+          "job_trial_v2_3"
+        ],
+        "bossId": "job_trial_v2_3",
+        "bountyId": null,
+        "arena": true
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map1_bounty_grimgar",
+      "name": "グリムガル",
+      "grade": "bounty",
+      "stars": [
+        3
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "取り巻きを含めた行動数が多いので維持",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 4,
+        "ids": [
+          "map1_bounty_grimgar",
+          "map1_valley_frog",
+          "map1_valley_frog"
+        ],
+        "bossId": null,
+        "bountyId": "map1_bounty_grimgar",
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map2_bounty_aerok",
+      "name": "裂風のアエロク",
+      "grade": "bounty",
+      "stars": [
+        3
+      ],
+      "role": "狙撃",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_windward_trail",
+        "floor": 1,
+        "ids": [
+          "map2_bounty_aerok",
+          "canyon_wolf"
+        ],
+        "bossId": null,
+        "bountyId": "map2_bounty_aerok",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map3_bounty_barl",
+      "name": "潮牙のバルル",
+      "grade": "bounty",
+      "stars": [
+        3
+      ],
+      "role": "連携",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_wave_shore",
+        "floor": 2,
+        "ids": [
+          "map3_bounty_barl",
+          "map3_coral_momu"
+        ],
+        "bossId": null,
+        "bountyId": "map3_bounty_barl",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map3_bounty_caelum",
+      "name": "潮翼のカエルム",
+      "grade": "bounty",
+      "stars": [
+        3
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_seabreeze_cliffs",
+        "floor": 2,
+        "ids": [
+          "map3_bounty_caelum",
+          "harpy"
+        ],
+        "bossId": null,
+        "bountyId": "map3_bounty_caelum",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map2_gate_bulk",
+      "name": "樹門のバルク",
+      "grade": "midboss",
+      "stars": [
+        3
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 1,
+      "reason": "重い一撃・補助の個性を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_forest_king_gate",
+        "floor": 3,
+        "ids": [
+          "map2_gate_bulk"
+        ],
+        "bossId": "map2_gate_bulk",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "canyon_wolf",
+      "name": "フェルガル",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_windward_trail",
+        "floor": 1,
+        "ids": [
+          "canyon_wolf",
+          "harpy"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_tide_ghost",
+      "name": "ナミレイ",
+      "grade": "normal",
+      "stars": [
+        3,
+        4
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map3_surfsong_cave",
+        "floor": 1,
+        "ids": [
+          "wind_spirit",
+          "eq3_tide_ghost"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "harpy",
+      "name": "ハーピー",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_wave_shore",
+        "floor": 1,
+        "ids": [
+          "map3_coral_momu",
+          "map3_coral_momu",
+          "harpy"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_burrower",
+      "name": "土潜りのネブラ",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "群体",
+      "minFormation": 3,
+      "maxFormation": 5,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 1,
+        "ids": [
+          "map1_valley_frog",
+          "map1_valley_burrower",
+          "map1_valley_burrower",
+          "map1_valley_needlewing",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_frog",
+      "name": "谷跳びのグルネ",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "標準",
+      "minFormation": 3,
+      "maxFormation": 5,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 1,
+        "ids": [
+          "map1_valley_frog",
+          "map1_valley_burrower",
+          "map1_valley_burrower",
+          "map1_valley_needlewing",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_greymane",
+      "name": "灰牙のヴォルク",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "連携",
+      "minFormation": 3,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 4,
+        "ids": [
+          "map1_valley_greymane",
+          "map1_valley_weaver",
+          "map1_valley_burrower",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_hawk",
+      "name": "谷風のルクス",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "特殊",
+      "minFormation": 3,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 4,
+        "ids": [
+          "map1_valley_hawk",
+          "map1_valley_burrower",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_hornbeetle",
+      "name": "角殻のカルド",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "護衛",
+      "minFormation": 3,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 7,
+        "ids": [
+          "map1_valley_hornbeetle",
+          "map1_valley_ridgecat",
+          "map1_valley_burrower",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_mossstag",
+      "name": "苔角のフェルン",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "護衛",
+      "minFormation": 3,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 1,
+        "ids": [
+          "map1_valley_mossstag",
+          "map1_valley_wisp",
+          "map1_valley_burrower",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_needlewing",
+      "name": "針翅のノクシア",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "群体",
+      "minFormation": 3,
+      "maxFormation": 5,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 1,
+        "ids": [
+          "map1_valley_frog",
+          "map1_valley_burrower",
+          "map1_valley_burrower",
+          "map1_valley_needlewing",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_ridgecat",
+      "name": "崖駆けのラズカ",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "強襲",
+      "minFormation": 3,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 7,
+        "ids": [
+          "map1_valley_hornbeetle",
+          "map1_valley_ridgecat",
+          "map1_valley_burrower",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_rockscorpion",
+      "name": "岩針のグラニス",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "状態異常",
+      "minFormation": 3,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 7,
+        "ids": [
+          "map1_valley_rockscorpion",
+          "map1_valley_burrower",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_weaver",
+      "name": "裂糸のヴェノラ",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "状態異常",
+      "minFormation": 3,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 4,
+        "ids": [
+          "map1_valley_greymane",
+          "map1_valley_weaver",
+          "map1_valley_burrower",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_wisp",
+      "name": "谷翅のウィスパ",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "回復",
+      "minFormation": 3,
+      "maxFormation": 5,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 4,
+        "ids": [
+          "map1_valley_wisp",
+          "map1_valley_burrower",
+          "map1_valley_burrower",
+          "map1_valley_needlewing",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_coral_cerula",
+      "name": "セルラ",
+      "grade": "normal",
+      "stars": [
+        3,
+        4
+      ],
+      "role": "護衛",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_coral_shoals",
+        "floor": 1,
+        "ids": [
+          "map3_coral_momu",
+          "map3_coral_cerula"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_coral_momu",
+      "name": "モム",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "群体",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_wave_shore",
+        "floor": 1,
+        "ids": [
+          "map3_coral_momu",
+          "map3_coral_momu",
+          "harpy"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_glint_lira",
+      "name": "リラ",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_seabreeze_cliffs",
+        "floor": 3,
+        "ids": [
+          "map3_glint_lira",
+          "wind_spirit",
+          "harpy"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_pearl_lamella",
+      "name": "ラメラ",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_pearl_cove",
+        "floor": 1,
+        "ids": [
+          "map3_pearl_klav",
+          "map3_shore_kail",
+          "map3_pearl_lamella"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_pearl_niad",
+      "name": "ニアド",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "回復",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_pearl_cove",
+        "floor": 3,
+        "ids": [
+          "map3_pearl_lamella",
+          "map3_pearl_niad",
+          "map3_shore_kail"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_rime_syl",
+      "name": "シル・リム",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map3_surfsong_cave",
+        "floor": 3,
+        "ids": [
+          "map3_rime_syl",
+          "map3_tide_nera",
+          "map3_shore_kail"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_shore_kail",
+      "name": "カイル",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "標準",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_coral_shoals",
+        "floor": 1,
+        "ids": [
+          "map3_coral_momu",
+          "map3_coral_momu",
+          "map3_shore_kail"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_tide_nera",
+      "name": "ネーラ",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_surfsong_cave",
+        "floor": 3,
+        "ids": [
+          "map3_rime_syl",
+          "map3_tide_nera",
+          "map3_shore_kail"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "owl_sage",
+      "name": "ストリクス",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "回復",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_windward_trail",
+        "floor": 3,
+        "ids": [
+          "owl_sage",
+          "harpy"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "rock_troll",
+      "name": "トロール",
+      "grade": "normal",
+      "stars": [
+        3
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_forest_king_gate",
+        "floor": 1,
+        "ids": [
+          "canyon_wolf",
+          "rock_troll"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map2_gate_sylvan",
+      "name": "森王シルヴァン",
+      "grade": "regionalBoss",
+      "stars": [
+        3
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_forest_king_gate",
+        "floor": 6,
+        "ids": [
+          "map2_gate_sylvan"
+        ],
+        "bossId": "map2_gate_sylvan",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map2_trail_valstorm",
+      "name": "ヴァルストーム",
+      "grade": "regionalBoss",
+      "stars": [
+        3
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_windward_trail",
+        "floor": 4,
+        "ids": [
+          "map2_trail_valstorm"
+        ],
+        "bossId": "map2_trail_valstorm",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map3_coral_shelka",
+      "name": "珊瑚甲のシェルカ",
+      "grade": "regionalBoss",
+      "stars": [
+        3
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_coral_shoals",
+        "floor": 3,
+        "ids": [
+          "map3_coral_shelka"
+        ],
+        "bossId": "map3_coral_shelka",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "kamaitachi",
+      "name": "カマイタチ",
+      "grade": "seasonal",
+      "stars": [
+        3
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_forest_king_gate",
+        "floor": 4,
+        "ids": [
+          "kamaitachi",
+          "wind_spirit"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "thunderbird",
+      "name": "サンダーバード",
+      "grade": "seasonal",
+      "stars": [
+        3
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map2_forest_king_gate",
+        "floor": 4,
+        "ids": [
+          "thunderbird",
+          "wind_spirit"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_valley_ironboar",
+      "name": "鉄牙のボルガ",
+      "grade": "strong",
+      "stars": [
+        3
+      ],
+      "role": "物理範囲",
+      "minFormation": 3,
+      "maxFormation": 5,
+      "current": 1,
+      "candidate": 1,
+      "reason": "強敵：重い一撃・範囲技・複数体編成の圧力を優先",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_valley",
+        "floor": 7,
+        "ids": [
+          "map1_valley_ironboar",
+          "map1_valley_burrower",
+          "map1_valley_burrower",
+          "map1_valley_needlewing",
+          "map1_valley_needlewing"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_pearl_klav",
+      "name": "クラーヴ",
+      "grade": "strong",
+      "stars": [
+        3
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "強敵：重い一撃・範囲技・複数体編成の圧力を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_pearl_cove",
+        "floor": 1,
+        "ids": [
+          "map3_pearl_klav",
+          "map3_shore_kail",
+          "map3_pearl_lamella"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "job_trial_v2_4",
+      "name": "黒冠のヴァルゼム",
+      "grade": "arena",
+      "stars": [
+        4
+      ],
+      "role": "boss",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": null,
+        "floor": null,
+        "ids": [
+          "job_trial_v2_4"
+        ],
+        "bossId": "job_trial_v2_4",
+        "bountyId": null,
+        "arena": true
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map2_bounty_naglas",
+      "name": "底渦のナグラス",
+      "grade": "bounty",
+      "stars": [
+        4
+      ],
+      "role": "物理範囲",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_sealed_reservoir",
+        "floor": 5,
+        "ids": [
+          "map2_bounty_naglas"
+        ],
+        "bossId": null,
+        "bountyId": "map2_bounty_naglas",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map3_bounty_delgis",
+      "name": "沈鐘のデルギス",
+      "grade": "bounty",
+      "stars": [
+        4
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map3_drowned_quarter",
+        "floor": 2,
+        "ids": [
+          "map3_bounty_delgis",
+          "map3_coral_cerula"
+        ],
+        "bossId": null,
+        "bountyId": "map3_bounty_delgis",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map4_bounty_ashkarn",
+      "name": "灰翼のアシュカン",
+      "grade": "bounty",
+      "stars": [
+        4,
+        5
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_ash_foothills",
+        "floor": 2,
+        "ids": [
+          "map4_bounty_ashkarn",
+          "map4_ash_drake"
+        ],
+        "bossId": null,
+        "bountyId": "map4_bounty_ashkarn",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map4_bounty_obsidurn",
+      "name": "黒晶のオブシルン",
+      "grade": "bounty",
+      "stars": [
+        4,
+        5
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "重い一撃・補助の個性を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_obsidian_crags",
+        "floor": 2,
+        "ids": [
+          "map4_bounty_obsidurn",
+          "iron_worm"
+        ],
+        "bossId": null,
+        "bountyId": "map4_bounty_obsidurn",
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_city_zalk",
+      "name": "沈門のザルク",
+      "grade": "midboss",
+      "stars": [
+        4
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 1,
+      "reason": "重い一撃・補助の個性を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_drowned_quarter",
+        "floor": 3,
+        "ids": [
+          "map3_city_zalk"
+        ],
+        "bossId": "map3_city_zalk",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_palace_triton",
+      "name": "潮門のトリトン",
+      "grade": "midboss",
+      "stars": [
+        4
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 1,
+      "reason": "重い一撃・補助の個性を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_ocean_palace",
+        "floor": 3,
+        "ids": [
+          "map3_palace_triton"
+        ],
+        "bossId": "map3_palace_triton",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "cursed_idol",
+      "name": "呪いの像",
+      "grade": "normal",
+      "stars": [
+        4,
+        5
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 5,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_castle",
+        "floor": 9,
+        "ids": [
+          "map1_castle_lord",
+          "m04_007",
+          "cursed_idol",
+          "map1_nycter",
+          "map1_vesti"
+        ],
+        "bossId": "map1_castle_lord",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_ash_beetle",
+      "name": "カンバル",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "状態異常",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_ash_foothills",
+        "floor": 1,
+        "ids": [
+          "map4_ash_hound",
+          "eq3_ash_beetle"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_drowned_marshal",
+      "name": "沈衛のラグナ",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_drowned_quarter",
+        "floor": 1,
+        "ids": [
+          "eq3_drowned_marshal",
+          "eq3_tide_ghost"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_moon_guard",
+      "name": "セラフィ",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_moontide_altar",
+        "floor": 1,
+        "ids": [
+          "map3_moon_zephyr",
+          "map3_moon_selun",
+          "eq3_moon_guard"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_reservoir_jelly",
+      "name": "ミズクラ",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "群体",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_sealed_reservoir",
+        "floor": 4,
+        "ids": [
+          "map2_reservoir_varnaga",
+          "eq3_reservoir_jelly",
+          "exp_moonlit_lake_2"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "exp_moonlit_lake_2",
+      "name": "月影海月",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map2_sealed_reservoir",
+        "floor": 4,
+        "ids": [
+          "map2_reservoir_varnaga",
+          "eq3_reservoir_jelly",
+          "exp_moonlit_lake_2"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "iron_worm",
+      "name": "鉄喰いワーム",
+      "grade": "normal",
+      "stars": [
+        4,
+        5
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_castle",
+        "floor": 1,
+        "ids": [
+          "map1_nycter",
+          "iron_worm"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "m03_001",
+      "name": "風の亡霊",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_sealed_reservoir",
+        "floor": 1,
+        "ids": [
+          "m03_001",
+          "eq3_reservoir_jelly"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "m03_002",
+      "name": "荒ぶる鉄塊兵",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_sealed_reservoir",
+        "floor": 1,
+        "ids": [
+          "m03_002",
+          "eq3_reservoir_jelly"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "m03_006",
+      "name": "水の大海蛇",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "物理範囲",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_drowned_quarter",
+        "floor": 4,
+        "ids": [
+          "m03_006",
+          "map3_drowned_velis"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map2_reservoir_aquaguard",
+      "name": "アクアガード",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_sealed_reservoir",
+        "floor": 4,
+        "ids": [
+          "map2_reservoir_aquaguard",
+          "eq3_reservoir_jelly"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map2_reservoir_mirage_wraith",
+      "name": "ミラージュレイス",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map2_sealed_reservoir",
+        "floor": 6,
+        "ids": [
+          "map2_reservoir_mirage_wraith",
+          "map2_reservoir_varnaga",
+          "eq3_reservoir_jelly"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map2_reservoir_varnaga",
+      "name": "ヴェルナガ",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "連携",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map2_sealed_reservoir",
+        "floor": 4,
+        "ids": [
+          "map2_reservoir_varnaga",
+          "eq3_reservoir_jelly",
+          "exp_moonlit_lake_2"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_drowned_krall",
+      "name": "クラル",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "状態異常",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_drowned_quarter",
+        "floor": 4,
+        "ids": [
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_drowned_ossia"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_drowned_neval",
+      "name": "ネヴァル",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "狙撃",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_drowned_quarter",
+        "floor": 4,
+        "ids": [
+          "map3_drowned_ossia",
+          "map3_drowned_neval"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_drowned_ossia",
+      "name": "オッシア",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_drowned_quarter",
+        "floor": 4,
+        "ids": [
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_drowned_ossia"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_drowned_serag",
+      "name": "セラグ",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "連携",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_drowned_quarter",
+        "floor": 4,
+        "ids": [
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_drowned_ossia"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_drowned_velis",
+      "name": "ヴェリス",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_drowned_quarter",
+        "floor": 1,
+        "ids": [
+          "map3_coral_cerula",
+          "map3_drowned_velis"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_moon_aurea",
+      "name": "アウレア",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "回復",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_moontide_altar",
+        "floor": 1,
+        "ids": [
+          "map3_moon_aurea",
+          "map3_moon_zephyr"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_moon_nimbis",
+      "name": "ニンビス",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map3_moontide_altar",
+        "floor": 3,
+        "ids": [
+          "map3_moon_nimbis",
+          "map3_moon_wisp",
+          "map3_moon_zephyr"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_moon_selun",
+      "name": "セルーン",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_moontide_altar",
+        "floor": 1,
+        "ids": [
+          "map3_moon_zephyr",
+          "map3_moon_selun",
+          "eq3_moon_guard"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_moon_wisp",
+      "name": "オルファ",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_moontide_altar",
+        "floor": 3,
+        "ids": [
+          "map3_moon_nimbis",
+          "map3_moon_wisp",
+          "map3_moon_zephyr"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_moon_zephyr",
+      "name": "ゼフィール",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_moontide_altar",
+        "floor": 1,
+        "ids": [
+          "map3_moon_zephyr",
+          "map3_moon_selun",
+          "eq3_moon_guard"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_palace_brass",
+      "name": "ブラス",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_ocean_palace",
+        "floor": 4,
+        "ids": [
+          "map3_palace_brass",
+          "map2_reservoir_varnaga"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_palace_glacien",
+      "name": "グラシエン",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_ocean_palace",
+        "floor": 1,
+        "ids": [
+          "map3_palace_glacien",
+          "map3_palace_pyra",
+          "map3_palace_vespa"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_palace_pyra",
+      "name": "ピュラ",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "魔法",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_ocean_palace",
+        "floor": 1,
+        "ids": [
+          "map3_palace_glacien",
+          "map3_palace_pyra",
+          "map3_palace_vespa"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_palace_silex",
+      "name": "シレクス",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_ocean_palace",
+        "floor": 4,
+        "ids": [
+          "map3_palace_vespa",
+          "map2_reservoir_varnaga",
+          "map3_palace_silex"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_palace_vespa",
+      "name": "ヴェスパ",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "狙撃",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_ocean_palace",
+        "floor": 1,
+        "ids": [
+          "map3_palace_glacien",
+          "map3_palace_pyra",
+          "map3_palace_vespa"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_ash_drake",
+      "name": "アッシュル",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_ash_foothills",
+        "floor": 3,
+        "ids": [
+          "map4_ash_mont",
+          "map4_ash_ignis",
+          "map4_ash_drake"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_ash_hound",
+      "name": "ヴォルネ",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "連携",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_ash_foothills",
+        "floor": 1,
+        "ids": [
+          "map4_ash_drake",
+          "map4_ash_hound"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_ash_ignis",
+      "name": "イグニス",
+      "grade": "normal",
+      "stars": [
+        4,
+        5
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_ash_foothills",
+        "floor": 3,
+        "ids": [
+          "map4_ash_mont",
+          "map4_ash_ignis",
+          "map4_ash_drake"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_ash_mont",
+      "name": "灰渡りモント",
+      "grade": "normal",
+      "stars": [
+        4
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_ash_foothills",
+        "floor": 3,
+        "ids": [
+          "map4_ash_mont",
+          "map4_ash_ignis",
+          "map4_ash_drake"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_obsid_quarn",
+      "name": "クァーン",
+      "grade": "normal",
+      "stars": [
+        4,
+        5
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_obsidian_crags",
+        "floor": 1,
+        "ids": [
+          "iron_worm",
+          "map4_obsid_quarn"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_altar_selene",
+      "name": "月潮のセレーネ",
+      "grade": "regionalBoss",
+      "stars": [
+        4
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map3_moontide_altar",
+        "floor": 4,
+        "ids": [
+          "map3_altar_selene"
+        ],
+        "bossId": "map3_altar_selene",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map3_city_neris",
+      "name": "沈都のネリス",
+      "grade": "regionalBoss",
+      "stars": [
+        4
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_drowned_quarter",
+        "floor": 6,
+        "ids": [
+          "map3_city_neris"
+        ],
+        "bossId": "map3_city_neris",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map3_palace_neptos",
+      "name": "海王ネプトス",
+      "grade": "regionalBoss",
+      "stars": [
+        4
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_ocean_palace",
+        "floor": 6,
+        "ids": [
+          "map3_palace_neptos"
+        ],
+        "bossId": "map3_palace_neptos",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map4_obsid_sord",
+      "name": "ソルド",
+      "grade": "strong",
+      "stars": [
+        4
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "強敵：重い一撃・範囲技・複数体編成の圧力を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_obsidian_crags",
+        "floor": 1,
+        "ids": [
+          "map4_obsid_sord",
+          "cursed_idol"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "job_trial_v2_5",
+      "name": "星辰のレグナード",
+      "grade": "arena",
+      "stars": [
+        5
+      ],
+      "role": "boss",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 3,
+      "reason": "終盤の単独決戦：3枠まで比較測定",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": null,
+        "floor": null,
+        "ids": [
+          "job_trial_v2_5"
+        ],
+        "bossId": "job_trial_v2_5",
+        "bountyId": null,
+        "arena": true
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map3_bounty_morla",
+      "name": "深淵のモルラ",
+      "grade": "bounty",
+      "stars": [
+        5
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_abyssal_trench",
+        "floor": 5,
+        "ids": [
+          "map3_bounty_morla"
+        ],
+        "bossId": null,
+        "bountyId": "map3_bounty_morla",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map4_bounty_stellar",
+      "name": "星爪のステラヴ",
+      "grade": "bounty",
+      "stars": [
+        5
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_cloudcrest_ridge",
+        "floor": 2,
+        "ids": [
+          "map4_bounty_stellar",
+          "map4_cloud_nival"
+        ],
+        "bossId": null,
+        "bountyId": "map4_bounty_stellar",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map5_bounty_asmod",
+      "name": "侵蝕のアスモド",
+      "grade": "bounty",
+      "stars": [
+        5,
+        6
+      ],
+      "role": "連携",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sealed_corridor",
+        "floor": 2,
+        "ids": [
+          "map5_bounty_asmod",
+          "map1_castle_knight"
+        ],
+        "bossId": null,
+        "bountyId": "map5_bounty_asmod",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map5_bounty_gearwulf",
+      "name": "歯輪獣ギアヴルフ",
+      "grade": "bounty",
+      "stars": [
+        5
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_transport",
+        "floor": 2,
+        "ids": [
+          "map5_bounty_gearwulf",
+          "map4_obsid_quarn"
+        ],
+        "bossId": null,
+        "bountyId": "map5_bounty_gearwulf",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map5_bounty_voldrant",
+      "name": "自律王ヴォルドラント",
+      "grade": "bounty",
+      "stars": [
+        5,
+        6
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map5_autonomous_district",
+        "floor": 2,
+        "ids": [
+          "map5_bounty_voldrant",
+          "map5_auto_trixel"
+        ],
+        "bossId": null,
+        "bountyId": "map5_bounty_voldrant",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map1_castle_mordred",
+      "name": "モルドレッド",
+      "grade": "midboss",
+      "stars": [
+        5
+      ],
+      "role": "特殊",
+      "minFormation": 3,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "取り巻きを含めた行動数が多いので維持",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_castle",
+        "floor": 5,
+        "ids": [
+          "map1_castle_mordred",
+          "map1_nycter",
+          "map1_vesti"
+        ],
+        "bossId": "map1_castle_mordred",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_seal_gramus",
+      "name": "封門のグラムス",
+      "grade": "midboss",
+      "stars": [
+        5
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sealed_corridor",
+        "floor": 4,
+        "ids": [
+          "map5_seal_gramus"
+        ],
+        "bossId": "map5_seal_gramus",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "eq3_auto_ranger",
+      "name": "機構猟兵レクト",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "狙撃",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_autonomous_district",
+        "floor": 3,
+        "ids": [
+          "map5_auto_veklon",
+          "map5_trans_voltis",
+          "eq3_auto_ranger"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_coolant_slime",
+      "name": "クリュム",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map4_meltcrystal_cavern",
+        "floor": 1,
+        "ids": [
+          "map4_melt_kryot",
+          "eq3_coolant_slime"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_fan_giant",
+      "name": "送風巨兵ダン",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "物理範囲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_transport",
+        "floor": 1,
+        "ids": [
+          "map5_trans_orx",
+          "eq3_fan_giant"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_flame_demon",
+      "name": "フラム",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "魔法",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_scorching_ascent",
+        "floor": 1,
+        "ids": [
+          "map4_flame_flit",
+          "eq3_flame_demon"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_frost_bird",
+      "name": "シロハネ",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_cloudcrest_ridge",
+        "floor": 3,
+        "ids": [
+          "map4_cloud_zeon",
+          "map4_cloud_nival",
+          "eq3_frost_bird"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_seal_ghost",
+      "name": "封灯のエルム",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sealed_corridor",
+        "floor": 1,
+        "ids": [
+          "map1_castle_knight",
+          "eq3_seal_ghost"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_star_fairy",
+      "name": "ステリア",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "回復",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_starfall_spring",
+        "floor": 1,
+        "ids": [
+          "map3_trench_reference_mola",
+          "eq3_star_fairy"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "m04_007",
+      "name": "骨の騎士",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 5,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_castle",
+        "floor": 9,
+        "ids": [
+          "map1_castle_lord",
+          "m04_007",
+          "cursed_idol",
+          "map1_nycter",
+          "map1_vesti"
+        ],
+        "bossId": "map1_castle_lord",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_castle_knight",
+      "name": "荊冠の黒騎士",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_castle",
+        "floor": 7,
+        "ids": [
+          "map1_nycter",
+          "map1_vesti",
+          "map1_castle_knight"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_castle_weaver",
+      "name": "荊糸のヴェルナ",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_castle",
+        "floor": 1,
+        "ids": [
+          "map1_nycter",
+          "map1_vesti",
+          "map1_castle_weaver"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_castle_wraith",
+      "name": "嘆きのレイス",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 4,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_castle",
+        "floor": 7,
+        "ids": [
+          "map1_nycter",
+          "map1_vesti",
+          "m04_007",
+          "map1_castle_wraith"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_nycter",
+      "name": "ニクテル",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "群体",
+      "minFormation": 2,
+      "maxFormation": 5,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_castle",
+        "floor": 9,
+        "ids": [
+          "map1_castle_lord",
+          "m04_007",
+          "cursed_idol",
+          "map1_nycter",
+          "map1_vesti"
+        ],
+        "bossId": "map1_castle_lord",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_vesti",
+      "name": "ヴェスティ",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "魔法",
+      "minFormation": 2,
+      "maxFormation": 5,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_castle",
+        "floor": 9,
+        "ids": [
+          "map1_castle_lord",
+          "m04_007",
+          "cursed_idol",
+          "map1_nycter",
+          "map1_vesti"
+        ],
+        "bossId": "map1_castle_lord",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_trench_meruk",
+      "name": "メルク",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_abyssal_trench",
+        "floor": 1,
+        "ids": [
+          "map3_trench_meruk",
+          "map3_trench_moray"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_trench_moray",
+      "name": "モレイ",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "連携",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_abyssal_trench",
+        "floor": 1,
+        "ids": [
+          "map3_trench_meruk",
+          "map3_trench_moray"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_trench_nevra",
+      "name": "ネブラ",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map3_abyssal_trench",
+        "floor": 1,
+        "ids": [
+          "map3_trench_moray",
+          "map3_trench_nevra"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map3_trench_reference_mola",
+      "name": "星泉晶モーラ",
+      "grade": "normal",
+      "stars": [
+        5,
+        6
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_starfall_spring",
+        "floor": 1,
+        "ids": [
+          "map3_trench_reference_mola",
+          "eq3_star_fairy"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_cloud_lumiel",
+      "name": "ルミエル",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "回復",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_cloudcrest_ridge",
+        "floor": 1,
+        "ids": [
+          "map4_cloud_nival",
+          "map4_cloud_lumiel"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_cloud_nival",
+      "name": "ニヴァル",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map4_cloudcrest_ridge",
+        "floor": 3,
+        "ids": [
+          "map4_cloud_zeon",
+          "map4_cloud_nival",
+          "eq3_frost_bird"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_cloud_safir",
+      "name": "サフィール",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_cloudcrest_ridge",
+        "floor": 3,
+        "ids": [
+          "map4_cloud_safir",
+          "map4_cloud_zeon"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_cloud_zeon",
+      "name": "ゼオン",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "狙撃",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_cloudcrest_ridge",
+        "floor": 3,
+        "ids": [
+          "map4_cloud_zeon",
+          "map4_cloud_nival",
+          "eq3_frost_bird"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_flame_flit",
+      "name": "フリット",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "群体",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_scorching_ascent",
+        "floor": 1,
+        "ids": [
+          "map4_flame_flit",
+          "map4_flame_kardra"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_flame_kardra",
+      "name": "カルドラ",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "物理範囲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_scorching_ascent",
+        "floor": 1,
+        "ids": [
+          "map4_flame_flit",
+          "map4_flame_kardra"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_melt_kryot",
+      "name": "クリオット",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_meltcrystal_cavern",
+        "floor": 1,
+        "ids": [
+          "map4_melt_kryot",
+          "map1_castle_weaver"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_melt_shara",
+      "name": "シャーラ",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_meltcrystal_cavern",
+        "floor": 3,
+        "ids": [
+          "map4_melt_shara",
+          "eq3_coolant_slime"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_ridge_olarn",
+      "name": "オラーン",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_thundercrest",
+        "floor": 1,
+        "ids": [
+          "map4_ridge_ravok",
+          "map4_ridge_olarn"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_ridge_ravok",
+      "name": "ラヴォク",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_thundercrest",
+        "floor": 1,
+        "ids": [
+          "map4_ridge_volten",
+          "map4_ridge_ravok"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_ridge_volten",
+      "name": "ヴォルテン",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map4_thundercrest",
+        "floor": 1,
+        "ids": [
+          "map4_ridge_volten",
+          "map4_ridge_ravok"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_spring_lumi",
+      "name": "ルミナリ",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "回復",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_starfall_spring",
+        "floor": 1,
+        "ids": [
+          "map4_spring_lumi",
+          "map4_cloud_zeon"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_alloy_jargo",
+      "name": "ジャルゴ",
+      "grade": "normal",
+      "stars": [
+        5,
+        6
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_alloy_vault",
+        "floor": 3,
+        "ids": [
+          "map5_alloy_jargo",
+          "eq3_fan_giant"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_auto_plating",
+      "name": "プラティン",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_autonomous_district",
+        "floor": 1,
+        "ids": [
+          "map5_auto_trixel",
+          "map5_auto_plating"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_auto_trixel",
+      "name": "トリクセル",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "狙撃",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_autonomous_district",
+        "floor": 1,
+        "ids": [
+          "map5_auto_trixel",
+          "map5_auto_plating"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_auto_veklon",
+      "name": "ヴェクロン",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_autonomous_district",
+        "floor": 3,
+        "ids": [
+          "map5_auto_veklon",
+          "map5_trans_voltis",
+          "eq3_auto_ranger"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_foundry_castor",
+      "name": "カストル",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_abandoned_foundry",
+        "floor": 3,
+        "ids": [
+          "map5_foundry_castor",
+          "map5_foundry_riol"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_foundry_riol",
+      "name": "リオール",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_abandoned_foundry",
+        "floor": 1,
+        "ids": [
+          "map5_foundry_vulk",
+          "map5_foundry_riol"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_foundry_vulk",
+      "name": "ヴルク",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "物理範囲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_abandoned_foundry",
+        "floor": 1,
+        "ids": [
+          "map5_foundry_vulk",
+          "map4_melt_shara"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_seal_malvora",
+      "name": "マルヴォラ",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sealed_corridor",
+        "floor": 3,
+        "ids": [
+          "map5_seal_malvora",
+          "map1_castle_knight"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_seal_shivra",
+      "name": "シヴラ",
+      "grade": "normal",
+      "stars": [
+        5,
+        6
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sealed_corridor",
+        "floor": 2,
+        "ids": [
+          "map5_bounty_asmod",
+          "map5_seal_shivra"
+        ],
+        "bossId": null,
+        "bountyId": "map5_bounty_asmod",
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_seal_velgra",
+      "name": "ヴェルグラ",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sealed_corridor",
+        "floor": 1,
+        "ids": [
+          "map1_castle_knight",
+          "map5_seal_velgra"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_trans_mill",
+      "name": "ミルガ",
+      "grade": "normal",
+      "stars": [
+        5
+      ],
+      "role": "物理範囲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_transport",
+        "floor": 1,
+        "ids": [
+          "map4_obsid_quarn",
+          "map5_trans_mill"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_trans_voltis",
+      "name": "ヴォルティス",
+      "grade": "normal",
+      "stars": [
+        5,
+        6
+      ],
+      "role": "狙撃",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_autonomous_district",
+        "floor": 3,
+        "ids": [
+          "map5_auto_veklon",
+          "map5_trans_voltis",
+          "eq3_auto_ranger"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map1_castle_lord",
+      "name": "荊冠王",
+      "grade": "optionalBoss",
+      "stars": [
+        5
+      ],
+      "role": "特殊",
+      "minFormation": 5,
+      "maxFormation": 5,
+      "current": 1,
+      "candidate": 1,
+      "reason": "取り巻きを含めた行動数が多いので維持",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map1_castle",
+        "floor": 9,
+        "ids": [
+          "map1_castle_lord",
+          "m04_007",
+          "cursed_idol",
+          "map1_nycter",
+          "map1_vesti"
+        ],
+        "bossId": "map1_castle_lord",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_ridge_zaig",
+      "name": "雷角のザイグ",
+      "grade": "regionalBoss",
+      "stars": [
+        5
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map4_thundercrest",
+        "floor": 4,
+        "ids": [
+          "map4_ridge_zaig"
+        ],
+        "bossId": "map4_ridge_zaig",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map4_spring_aster",
+      "name": "星泉のアステル",
+      "grade": "regionalBoss",
+      "stars": [
+        5
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_starfall_spring",
+        "floor": 3,
+        "ids": [
+          "map4_spring_aster"
+        ],
+        "bossId": "map4_spring_aster",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map5_foundry_bastion",
+      "name": "炉心機バスティオン",
+      "grade": "regionalBoss",
+      "stars": [
+        5
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_abandoned_foundry",
+        "floor": 4,
+        "ids": [
+          "map5_foundry_bastion"
+        ],
+        "bossId": "map5_foundry_bastion",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map4_flame_ignel",
+      "name": "イグネル",
+      "grade": "strong",
+      "stars": [
+        5
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 2,
+      "reason": "少人数の特別戦：手数型の候補",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_scorching_ascent",
+        "floor": 3,
+        "ids": [
+          "map4_flame_ignel",
+          "map4_flame_flit"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map4_melt_volk",
+      "name": "ヴォルク",
+      "grade": "strong",
+      "stars": [
+        5
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "強敵：重い一撃・範囲技・複数体編成の圧力を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map4_meltcrystal_cavern",
+        "floor": 3,
+        "ids": [
+          "map4_melt_volk",
+          "eq3_coolant_slime"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_ridge_throm",
+      "name": "スロム",
+      "grade": "strong",
+      "stars": [
+        5
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "強敵：重い一撃・範囲技・複数体編成の圧力を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_thundercrest",
+        "floor": 3,
+        "ids": [
+          "map4_ridge_throm",
+          "map4_ridge_olarn"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_alloy_bruk",
+      "name": "ブルク",
+      "grade": "strong",
+      "stars": [
+        5
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "強敵：重い一撃・範囲技・複数体編成の圧力を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_alloy_vault",
+        "floor": 1,
+        "ids": [
+          "map5_alloy_bruk",
+          "eq3_fan_giant"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_trans_orx",
+      "name": "オルクス",
+      "grade": "strong",
+      "stars": [
+        5
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "強敵：重い一撃・範囲技・複数体編成の圧力を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_transport",
+        "floor": 1,
+        "ids": [
+          "map5_trans_orx",
+          "eq3_fan_giant"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_bounty_kaized",
+      "name": "炉喰いのカイゼド",
+      "grade": "bounty",
+      "stars": [
+        6
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 1,
+      "reason": "重い一撃・補助の個性を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_primeval_dragon_den",
+        "floor": 7,
+        "ids": [
+          "map4_bounty_kaized"
+        ],
+        "bossId": null,
+        "bountyId": "map4_bounty_kaized",
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_canopy_orion",
+      "name": "星門のオリオン",
+      "grade": "midboss",
+      "stars": [
+        6
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 1,
+      "reason": "重い一撃・補助の個性を優先",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_firmament_altar",
+        "floor": 3,
+        "ids": [
+          "map4_canopy_orion"
+        ],
+        "bossId": "map4_canopy_orion",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_den_baruk",
+      "name": "灰竜バルーク",
+      "grade": "midboss",
+      "stars": [
+        6
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_primeval_dragon_den",
+        "floor": 5,
+        "ids": [
+          "map4_den_baruk"
+        ],
+        "bossId": "map4_den_baruk",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map5_core_vertig",
+      "name": "城核のヴェルティグ",
+      "grade": "midboss",
+      "stars": [
+        6
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 1,
+      "reason": "重い一撃・補助の個性を優先",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_ancient_city_heart",
+        "floor": 3,
+        "ids": [
+          "map5_core_vertig"
+        ],
+        "bossId": "map5_core_vertig",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_core_spirit",
+      "name": "機核霊アニマ",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_ancient_city_heart",
+        "floor": 1,
+        "ids": [
+          "map5_alloy_jargo",
+          "eq3_core_spirit"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_frost_dragon",
+      "name": "白霜竜フリュー",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_primeval_dragon_den",
+        "floor": 1,
+        "ids": [
+          "map4_den_rhodra",
+          "eq3_frost_dragon"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_lab_moth",
+      "name": "実験翅モルファ",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "妨害",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_corrosion_lab",
+        "floor": 1,
+        "ids": [
+          "eq3_lab_vine",
+          "eq3_lab_moth"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_lab_vine",
+      "name": "侵蝕蔓ヴェルド",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "状態異常",
+      "minFormation": 2,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_corrosion_lab",
+        "floor": 1,
+        "ids": [
+          "map5_lab_noedra",
+          "eq3_lab_vine"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_tower_falcon",
+      "name": "塔翔のフェル",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_central_elevator",
+        "floor": 1,
+        "ids": [
+          "map5_tower_taldor",
+          "eq3_tower_falcon"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_den_rugath",
+      "name": "ルガス",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "物理範囲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_primeval_dragon_den",
+        "floor": 6,
+        "ids": [
+          "map4_den_ohrun",
+          "map4_den_rugath"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_sky_aurion",
+      "name": "アウリオン",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "支援",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_firmament_altar",
+        "floor": 4,
+        "ids": [
+          "map4_sky_draen",
+          "map4_sky_solfer",
+          "map4_sky_aurion"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_sky_draen",
+      "name": "ドライエン",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_firmament_altar",
+        "floor": 4,
+        "ids": [
+          "map4_sky_draen",
+          "map4_sky_solfer",
+          "map4_sky_aurion"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_sky_solfer",
+      "name": "ソルフェ",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "狙撃",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_firmament_altar",
+        "floor": 4,
+        "ids": [
+          "map4_sky_draen",
+          "map4_sky_solfer",
+          "map4_sky_aurion"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_core_naxel",
+      "name": "ナクセル",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "回復",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_ancient_city_heart",
+        "floor": 4,
+        "ids": [
+          "map5_core_vohld",
+          "map5_core_zenith",
+          "map5_core_naxel"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_core_vohld",
+      "name": "ヴォルド",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_ancient_city_heart",
+        "floor": 4,
+        "ids": [
+          "map5_core_vohld",
+          "map5_core_zenith",
+          "map5_core_naxel"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_core_zenith",
+      "name": "ゼニス",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "支援",
+      "minFormation": 2,
+      "maxFormation": 3,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_ancient_city_heart",
+        "floor": 4,
+        "ids": [
+          "map5_core_vohld",
+          "map5_core_zenith",
+          "map5_core_naxel"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_lab_frith",
+      "name": "フリス",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map5_corrosion_lab",
+        "floor": 1,
+        "ids": [
+          "map5_lab_frith",
+          "eq3_lab_moth"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_lab_noedra",
+      "name": "ノエドラ",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_corrosion_lab",
+        "floor": 1,
+        "ids": [
+          "map5_lab_noedra",
+          "eq3_lab_vine"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_lab_zemorg",
+      "name": "ゼモルグ",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "連携",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_corrosion_lab",
+        "floor": 4,
+        "ids": [
+          "map5_lab_zemorg",
+          "eq3_lab_vine"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_tower_taldor",
+      "name": "タルドール",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_central_elevator",
+        "floor": 1,
+        "ids": [
+          "map5_trans_voltis",
+          "map5_tower_taldor"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_tower_volkrax",
+      "name": "ヴォルクラクス",
+      "grade": "normal",
+      "stars": [
+        6
+      ],
+      "role": "狙撃",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_central_elevator",
+        "floor": 3,
+        "ids": [
+          "map5_tower_volkrax",
+          "eq3_tower_falcon"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map4_den_ryuzan",
+      "name": "原竜リュザン",
+      "grade": "optionalBoss",
+      "stars": [
+        6
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_primeval_dragon_den",
+        "floor": 9,
+        "ids": [
+          "map4_den_ryuzan"
+        ],
+        "bossId": "map4_den_ryuzan",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map4_canopy_caeloth",
+      "name": "天蓋主カエロス",
+      "grade": "regionalBoss",
+      "stars": [
+        6
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_firmament_altar",
+        "floor": 6,
+        "ids": [
+          "map4_canopy_caeloth"
+        ],
+        "bossId": "map4_canopy_caeloth",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map5_core_lumegis",
+      "name": "都心核ルメギス",
+      "grade": "regionalBoss",
+      "stars": [
+        6
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_ancient_city_heart",
+        "floor": 7,
+        "ids": [
+          "map5_core_lumegis"
+        ],
+        "bossId": "map5_core_lumegis",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map5_tower_arkon",
+      "name": "昇降機アーコン",
+      "grade": "regionalBoss",
+      "stars": [
+        6
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_central_elevator",
+        "floor": 4,
+        "ids": [
+          "map5_tower_arkon"
+        ],
+        "bossId": "map5_tower_arkon",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map4_den_ohrun",
+      "name": "オールン",
+      "grade": "strong",
+      "stars": [
+        6
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 2,
+      "reason": "少人数の特別戦：手数型の候補",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_primeval_dragon_den",
+        "floor": 1,
+        "ids": [
+          "map4_den_ohrun",
+          "eq3_frost_dragon"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map4_den_rhodra",
+      "name": "ロドラ",
+      "grade": "strong",
+      "stars": [
+        6
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "強敵：重い一撃・範囲技・複数体編成の圧力を優先",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map4_primeval_dragon_den",
+        "floor": 1,
+        "ids": [
+          "map4_den_rhodra",
+          "eq3_frost_dragon"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_bounty_nullox",
+      "name": "零界のヌロクス",
+      "grade": "bounty",
+      "stars": [
+        7
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 8,
+        "ids": [
+          "map5_bounty_nullox"
+        ],
+        "bossId": null,
+        "bountyId": "map5_bounty_nullox",
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map5_null_orthez",
+      "name": "封骸オルテス",
+      "grade": "midboss",
+      "stars": [
+        7
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 5,
+        "ids": [
+          "map5_null_orthez"
+        ],
+        "bossId": "map5_null_orthez",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "eq3_sealed_dragon",
+      "name": "封竜ヴァルザ",
+      "grade": "normal",
+      "stars": [
+        7
+      ],
+      "role": "重戦士",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 1,
+        "ids": [
+          "eq3_sealed_dragon",
+          "eq3_sealed_golem"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_sealed_golem",
+      "name": "禁衛ゴルヴァ",
+      "grade": "normal",
+      "stars": [
+        7
+      ],
+      "role": "護衛",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 1,
+        "ids": [
+          "map5_null_eyris",
+          "eq3_sealed_golem"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_sealed_moth",
+      "name": "禁翅ヴェルム",
+      "grade": "normal",
+      "stars": [
+        7
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": true
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 6,
+        "ids": [
+          "map5_null_zenrak",
+          "eq3_sealed_moth"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_sealed_spirit",
+      "name": "封霊ルクシア",
+      "grade": "normal",
+      "stars": [
+        7
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 1,
+        "ids": [
+          "map5_null_rheza",
+          "eq3_sealed_spirit"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "eq3_sealed_tree",
+      "name": "封樹アルラ",
+      "grade": "normal",
+      "stars": [
+        7
+      ],
+      "role": "回復",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": true,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 6,
+        "ids": [
+          "map5_null_lyssa",
+          "eq3_sealed_tree"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_null_eyris",
+      "name": "エイリス",
+      "grade": "normal",
+      "stars": [
+        7
+      ],
+      "role": "妨害",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 1,
+        "ids": [
+          "map5_null_eyris",
+          "eq3_sealed_golem"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_null_lyssa",
+      "name": "リュッサ",
+      "grade": "normal",
+      "stars": [
+        7
+      ],
+      "role": "状態異常",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 6,
+        "ids": [
+          "map5_null_lyssa",
+          "eq3_sealed_tree"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_null_rheza",
+      "name": "レーザ",
+      "grade": "normal",
+      "stars": [
+        7
+      ],
+      "role": "強襲",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 1,
+        "ids": [
+          "map5_null_rheza",
+          "eq3_sealed_spirit"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_null_zenrak",
+      "name": "ゼンラク",
+      "grade": "normal",
+      "stars": [
+        7
+      ],
+      "role": "狙撃",
+      "minFormation": 1,
+      "maxFormation": 2,
+      "current": 1,
+      "candidate": 1,
+      "reason": "通常・季節敵：複数体で手数を確保",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": false,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 6,
+        "ids": [
+          "map5_null_zenrak",
+          "eq3_sealed_moth"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "維持候補"
+    },
+    {
+      "id": "map5_null_azravel",
+      "name": "零号アズラヴェル",
+      "grade": "optionalBoss",
+      "stars": [
+        7
+      ],
+      "role": "特殊",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "単独または少数の決戦：2枠で味方の対応機会を確保",
+      "risk": {
+        "wideBasic": true,
+        "repeatableWide": true,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 10,
+        "ids": [
+          "map5_null_azravel"
+        ],
+        "bossId": "map5_null_azravel",
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    },
+    {
+      "id": "map4_future_berio",
+      "name": "熱喰いのベリオ",
+      "grade": "strong",
+      "stars": [
+        7
+      ],
+      "role": "魔法",
+      "minFormation": 1,
+      "maxFormation": 1,
+      "current": 1,
+      "candidate": 2,
+      "reason": "少人数の特別戦：手数型の候補",
+      "risk": {
+        "wideBasic": false,
+        "repeatableWide": false,
+        "charge": true,
+        "heal": false,
+        "control": false
+      },
+      "representative": {
+        "dungeonId": "map5_sector_zero",
+        "floor": 1,
+        "ids": [
+          "map4_future_berio"
+        ],
+        "bossId": null,
+        "bountyId": null,
+        "arena": false
+      },
+      "verification": "要：同一編成・同一seedで1回対候補の勝率/消耗比較"
+    }
+  ]
+}

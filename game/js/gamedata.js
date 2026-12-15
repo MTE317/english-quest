@@ -1,3 +1,4 @@
+import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
 import { installAlchemyV2 } from './alchemy-v2.js';
 import {installEncounterStatPreview} from './encounter-stat-preview.js';
@@ -553,7 +554,7 @@ export function loadGameData({ publishEquipment = true } = {}) {
       // 旧ブラウザのキャッシュが残っていても互換性のないマスターを返さない。
       // 新しい敵データはファイル名で世代を固定する。
       const arena = await loadJson('arena_job_bosses_v2.json');
-      return installArenaJobs(buildGameData(raw), arena.data);
+      return validateEnemyActionCounts(installArenaJobs(buildGameData(raw), arena.data));
     })();
     cached.set(publishEquipment, loading);
     loading.catch(() => cached.delete(publishEquipment));
