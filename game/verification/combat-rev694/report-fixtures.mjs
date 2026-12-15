@@ -4,7 +4,7 @@ import { createInterface } from 'node:readline';
 const group=new Map(), pairs=new Map(), all=new Map();
 const inputs=process.argv.slice(2);
 const counts={battle:0,coverage:0};
-const nfields=['rounds','questions','dealt','taken','hpRecovered','mpRecovered','focusDealt','focusMp','ko','exCasts','matchingUses','inheritedUses'];
+const nfields=['rounds','questions','dealt','taken','healHP','healMP','focusDamage','focusMP','knockouts','ultimates','alchemyUsed','guards','incapacitations','matchingUses','inheritedUses'];
 const pack=(xs)=>xs.join('|');
 for(const path of inputs)for await(const line of createInterface({input:createReadStream(path),crlfDelay:Infinity})){
  if(!line.trim())continue;
