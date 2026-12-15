@@ -102,14 +102,6 @@ function townCard({ href, id, name, icon }) {
     el('span', {}, el('strong', {}, name)));
 }
 
-function townNotices(g) {
-  if (!g.notices?.length) return null;
-  return el('details', { class: 'panel small' },
-    el('summary', {}, `お知らせ（${g.notices.length}件）`),
-    el('ul', {}, g.notices.slice().reverse().map((notice) => el('li', {}, notice))),
-    el('button', { class: 'ghost', onclick: () => act((gg) => { gg.notices = []; }) }, 'お知らせを消す'));
-}
-
 function heroAction(href, label) {
   return el('a', { class: 'btn primary hero-action', href },
     el('span', { 'aria-hidden': 'true' }, '✦'), label);
@@ -133,7 +125,7 @@ function showHome(g) {
     action: el('div', { class: 'town-hero-actions' },
       heroAction('dungeon.html', '冒険先を選ぶ'),
       heroAction('party.html', 'パーティー')), status: statusBar(g),
-  }), townNotices(g), facilityDirectory());
+  }), facilityDirectory());
 }
 
 function guild() {
