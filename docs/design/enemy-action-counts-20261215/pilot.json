@@ -1,0 +1,2281 @@
+{
+  "status": "exploratory only / not applied",
+  "summary": {
+    "nPerStageArm": 4,
+    "candidates": 44,
+    "simulations": 704,
+    "accuracy": 0.8,
+    "stages": {
+      "S0": {
+        "baseline": {
+          "wins": 156,
+          "n": 176,
+          "timeouts": 0
+        },
+        "candidate": {
+          "wins": 152,
+          "n": 176,
+          "timeouts": 0
+        }
+      },
+      "S2": {
+        "baseline": {
+          "wins": 165,
+          "n": 176,
+          "timeouts": 0
+        },
+        "candidate": {
+          "wins": 158,
+          "n": 176,
+          "timeouts": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "job_trial_v2_1",
+      "grade": "arena",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 15.25,
+            "questions": 62.5,
+            "enemyActions": 15.25,
+            "ko": 6
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 6,
+            "questions": 22,
+            "enemyActions": 11.25,
+            "ko": 6
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 12.25,
+            "questions": 69.25,
+            "enemyActions": 11.25,
+            "ko": 0.5
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 13.25,
+            "questions": 52.75,
+            "enemyActions": 25.75,
+            "ko": 6
+          },
+          "winToLoss": 4,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map1_old_road_knight",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 11.25,
+            "questions": 63,
+            "enemyActions": 11,
+            "ko": 0.5
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 11.5,
+            "questions": 49.5,
+            "enemyActions": 21.25,
+            "ko": 6
+          },
+          "winToLoss": 4,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4.75,
+            "questions": 25.25,
+            "enemyActions": 3.75,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4.75,
+            "questions": 25.75,
+            "enemyActions": 6.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map1_field_great_mantis",
+      "grade": "strong",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 10,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 10,
+            "enemyActions": 3.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 4,
+            "enemyActions": 0.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 3.75,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map1_highway_fang_goblin",
+      "grade": "strong",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8,
+            "enemyActions": 2.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 2.75,
+            "enemyActions": 0,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 2.75,
+            "enemyActions": 0.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map1_hill_crown_florula",
+      "grade": "strong",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 10.25,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 9.75,
+            "enemyActions": 3.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.25,
+            "questions": 4.75,
+            "enemyActions": 0.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.25,
+            "questions": 5,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "job_trial_v2_2",
+      "grade": "arena",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 14,
+            "questions": 43.75,
+            "enemyActions": 14,
+            "ko": 6
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 9.75,
+            "questions": 36.75,
+            "enemyActions": 13.75,
+            "ko": 6
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 2,
+            "timeouts": 0,
+            "rounds": 16.25,
+            "questions": 70,
+            "enemyActions": 15.75,
+            "ko": 4
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 1,
+            "timeouts": 0,
+            "rounds": 15,
+            "questions": 58.5,
+            "enemyActions": 23,
+            "ko": 5.5
+          },
+          "winToLoss": 1,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map2_bounty_morvan",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 11,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 10.5,
+            "enemyActions": 3.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 3.75,
+            "enemyActions": 0,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 4.75,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map2_catacombs_nox",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 7,
+            "questions": 39,
+            "enemyActions": 6,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 9.5,
+            "questions": 52.75,
+            "enemyActions": 16,
+            "ko": 0.25
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.5,
+            "questions": 18.75,
+            "enemyActions": 2.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4.25,
+            "questions": 22.5,
+            "enemyActions": 6.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map2_pass_grondel",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 5,
+            "questions": 26.25,
+            "enemyActions": 4,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 5.5,
+            "questions": 29.25,
+            "enemyActions": 8,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3,
+            "questions": 16.25,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.25,
+            "questions": 17,
+            "enemyActions": 4.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "job_trial_v2_3",
+      "grade": "arena",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 12.5,
+            "questions": 45.25,
+            "enemyActions": 12.5,
+            "ko": 6
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 7,
+            "questions": 22.5,
+            "enemyActions": 13.25,
+            "ko": 6
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 1,
+            "timeouts": 0,
+            "rounds": 16.75,
+            "questions": 58,
+            "enemyActions": 16.5,
+            "ko": 5.75
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 7.75,
+            "questions": 25.75,
+            "enemyActions": 15,
+            "ko": 6
+          },
+          "winToLoss": 1,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map2_bounty_aerok",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 7.75,
+            "enemyActions": 2.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.75,
+            "questions": 7,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.75,
+            "questions": 7,
+            "enemyActions": 2.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map3_bounty_barl",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 7,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.75,
+            "questions": 6.75,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.25,
+            "questions": 5,
+            "enemyActions": 0.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.25,
+            "questions": 5,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map3_bounty_caelum",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 7.75,
+            "enemyActions": 1.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 7.5,
+            "enemyActions": 2.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.25,
+            "questions": 5.75,
+            "enemyActions": 0.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.25,
+            "questions": 5.5,
+            "enemyActions": 1.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map2_gate_sylvan",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3,
+            "questions": 14.5,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.25,
+            "questions": 17.75,
+            "enemyActions": 5.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.5,
+            "questions": 12.75,
+            "enemyActions": 1.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3,
+            "questions": 14.25,
+            "enemyActions": 4,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map2_trail_valstorm",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 10.5,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.5,
+            "questions": 12.75,
+            "enemyActions": 4,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 9,
+            "enemyActions": 2.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map3_coral_shelka",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4,
+            "questions": 21.75,
+            "enemyActions": 3,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4,
+            "questions": 21.5,
+            "enemyActions": 6,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.75,
+            "questions": 12.75,
+            "enemyActions": 1.75,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.75,
+            "questions": 13.25,
+            "enemyActions": 3.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "job_trial_v2_4",
+      "grade": "arena",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 21,
+            "questions": 82.5,
+            "enemyActions": 21,
+            "ko": 6
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 10.5,
+            "questions": 42.25,
+            "enemyActions": 20.75,
+            "ko": 6
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 2,
+            "timeouts": 0,
+            "rounds": 25,
+            "questions": 92.75,
+            "enemyActions": 24.5,
+            "ko": 4
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 1,
+            "timeouts": 0,
+            "rounds": 15.25,
+            "questions": 68,
+            "enemyActions": 30,
+            "ko": 5.25
+          },
+          "winToLoss": 1,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map2_bounty_naglas",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 7.75,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 7.25,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 5,
+            "enemyActions": 0.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 5.25,
+            "enemyActions": 1.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map3_bounty_delgis",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 9.5,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 9.5,
+            "enemyActions": 3.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8.25,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 7.75,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map4_bounty_ashkarn",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.75,
+            "questions": 13.75,
+            "enemyActions": 3.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3,
+            "questions": 13.5,
+            "enemyActions": 5.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8.5,
+            "enemyActions": 1.75,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8.25,
+            "enemyActions": 2.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map3_altar_selene",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.5,
+            "questions": 12,
+            "enemyActions": 1.75,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3,
+            "questions": 13.75,
+            "enemyActions": 4.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 7.75,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map3_city_neris",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.5,
+            "questions": 17.75,
+            "enemyActions": 2.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.5,
+            "questions": 18.5,
+            "enemyActions": 5.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 10,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 10,
+            "enemyActions": 3,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map3_palace_neptos",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4.5,
+            "questions": 24.5,
+            "enemyActions": 3.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 5,
+            "questions": 26.75,
+            "enemyActions": 6.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4,
+            "questions": 19.25,
+            "enemyActions": 3,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4,
+            "questions": 19.25,
+            "enemyActions": 4,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "job_trial_v2_5",
+      "grade": "arena",
+      "candidate": 3,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 20.25,
+            "questions": 79.25,
+            "enemyActions": 20.25,
+            "ko": 6
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 8.5,
+            "questions": 32.75,
+            "enemyActions": 25.25,
+            "ko": 6
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 21,
+            "questions": 70.5,
+            "enemyActions": 21,
+            "ko": 6
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 0,
+            "timeouts": 0,
+            "rounds": 9.5,
+            "questions": 35,
+            "enemyActions": 27.75,
+            "ko": 6
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map3_bounty_morla",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.75,
+            "questions": 7.25,
+            "enemyActions": 0.75,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.75,
+            "questions": 7.25,
+            "enemyActions": 1.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.75,
+            "questions": 6.75,
+            "enemyActions": 0.75,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.75,
+            "questions": 6.75,
+            "enemyActions": 1.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map4_bounty_stellar",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8.25,
+            "enemyActions": 1.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8.5,
+            "enemyActions": 2.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8,
+            "enemyActions": 2.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map5_bounty_asmod",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.75,
+            "questions": 14.25,
+            "enemyActions": 3.75,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.5,
+            "questions": 12.5,
+            "enemyActions": 4.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 9.5,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 10,
+            "enemyActions": 3,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map5_bounty_gearwulf",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 10.25,
+            "enemyActions": 2.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 10.75,
+            "enemyActions": 4.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 9.25,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8.75,
+            "enemyActions": 3.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map5_bounty_voldrant",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.75,
+            "questions": 12.25,
+            "enemyActions": 2.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.5,
+            "questions": 12,
+            "enemyActions": 3.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 10.25,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 10.5,
+            "enemyActions": 3,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map5_seal_gramus",
+      "grade": "midboss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 10.75,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 11.25,
+            "enemyActions": 3.25,
+            "ko": 0.25
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 10,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 10.25,
+            "enemyActions": 2.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map4_ridge_zaig",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.75,
+            "questions": 13.25,
+            "enemyActions": 1.75,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3,
+            "questions": 14.5,
+            "enemyActions": 4.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.5,
+            "questions": 12,
+            "enemyActions": 1.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3,
+            "questions": 14.5,
+            "enemyActions": 4.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map4_spring_aster",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 11.75,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3,
+            "questions": 13.75,
+            "enemyActions": 4,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.5,
+            "questions": 11.75,
+            "enemyActions": 1.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.5,
+            "questions": 11.75,
+            "enemyActions": 3.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map5_foundry_bastion",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.75,
+            "questions": 13.75,
+            "enemyActions": 1.75,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.5,
+            "questions": 17,
+            "enemyActions": 4.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.5,
+            "questions": 12.25,
+            "enemyActions": 1.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 10.75,
+            "enemyActions": 3,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map4_flame_ignel",
+      "grade": "strong",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.75,
+            "questions": 6.5,
+            "enemyActions": 1.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.5,
+            "questions": 6.75,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.25,
+            "questions": 6,
+            "enemyActions": 0.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.25,
+            "questions": 6,
+            "enemyActions": 0.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map4_den_baruk",
+      "grade": "midboss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 10.5,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 9.5,
+            "enemyActions": 2.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 8.75,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 9,
+            "enemyActions": 2.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map4_den_ryuzan",
+      "grade": "optionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4.25,
+            "questions": 22.75,
+            "enemyActions": 3.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4.5,
+            "questions": 24,
+            "enemyActions": 5.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4,
+            "questions": 19,
+            "enemyActions": 3,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.5,
+            "questions": 17.5,
+            "enemyActions": 3.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map4_canopy_caeloth",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.5,
+            "questions": 18.25,
+            "enemyActions": 2.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.75,
+            "questions": 18.75,
+            "enemyActions": 4,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 10,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 11.5,
+            "enemyActions": 3,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map5_core_lumegis",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 5.5,
+            "questions": 30,
+            "enemyActions": 4.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 6,
+            "questions": 33,
+            "enemyActions": 9.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4.25,
+            "questions": 22.75,
+            "enemyActions": 3.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 5,
+            "questions": 27.5,
+            "enemyActions": 7.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map5_tower_arkon",
+      "grade": "regionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.5,
+            "questions": 19.5,
+            "enemyActions": 2.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.5,
+            "questions": 19.5,
+            "enemyActions": 5.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.75,
+            "questions": 13,
+            "enemyActions": 1.75,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3,
+            "questions": 14.5,
+            "enemyActions": 3.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map4_den_ohrun",
+      "grade": "strong",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.75,
+            "questions": 7,
+            "enemyActions": 1,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.75,
+            "questions": 7,
+            "enemyActions": 2,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.5,
+            "questions": 5.5,
+            "enemyActions": 0.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.5,
+            "questions": 5.5,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map5_bounty_nullox",
+      "grade": "bounty",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.25,
+            "questions": 6.25,
+            "enemyActions": 0.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.5,
+            "questions": 6.75,
+            "enemyActions": 1.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.5,
+            "questions": 6,
+            "enemyActions": 0.5,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1.75,
+            "questions": 6.75,
+            "enemyActions": 1.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map5_null_orthez",
+      "grade": "midboss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 10.75,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2,
+            "questions": 9.25,
+            "enemyActions": 2.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 10.25,
+            "enemyActions": 1.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 2.25,
+            "questions": 10.25,
+            "enemyActions": 2.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map5_null_azravel",
+      "grade": "optionalBoss",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4.25,
+            "questions": 22.25,
+            "enemyActions": 3.25,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 4,
+            "questions": 20.5,
+            "enemyActions": 4.75,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.75,
+            "questions": 18.75,
+            "enemyActions": 2.75,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 3.75,
+            "questions": 19,
+            "enemyActions": 4.25,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    },
+    {
+      "id": "map4_future_berio",
+      "grade": "strong",
+      "candidate": 2,
+      "stages": {
+        "S0": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 3,
+            "enemyActions": 0,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 3,
+            "enemyActions": 0,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        },
+        "S2": {
+          "baseline": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 3,
+            "enemyActions": 0,
+            "ko": 0
+          },
+          "candidate": {
+            "n": 4,
+            "wins": 4,
+            "timeouts": 0,
+            "rounds": 1,
+            "questions": 3,
+            "enemyActions": 0.5,
+            "ko": 0
+          },
+          "winToLoss": 0,
+          "lossToWin": 0
+        }
+      }
+    }
+  ]
+}
