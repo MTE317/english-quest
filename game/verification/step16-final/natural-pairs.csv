@@ -1,0 +1,7 @@
+profile,seed,commit_before,commit_after,first_divergent_fight,final_before,final_after,stars_before,stars_after,fighters_before,fighters_after,battles_before,battles_after,battles_delta,asked_before,asked_after,asked_delta,wipes_before,wipes_after,wipes_delta,gold_before,gold_after,ap_before,ap_after,gear_updates_before,gear_updates_after
+beginner,1,d72ae12bc53898cf1679ff156062facdf89f3cbd,fc5e9dd5f29bacc65aa9369ff232a0d69879c368,21,False,False,1;2;3;4;5;6;7,1;2;3;4;5;6;7,6,6,300,300,0,4734,4630,-104,15,16,1,634600,818510,62590,59884,315,333
+beginner,401,d72ae12bc53898cf1679ff156062facdf89f3cbd,fc5e9dd5f29bacc65aa9369ff232a0d69879c368,16,True,False,1;2;3;4;5;6;7,1;2;3;4;5;6;7,6,6,272,300,28,4647,4910,263,13,16,3,695535,871885,60362,67990,374,353
+expert,1,d72ae12bc53898cf1679ff156062facdf89f3cbd,fc5e9dd5f29bacc65aa9369ff232a0d69879c368,30,True,True,1;2;3;4;5;6;7,1;2;3;4;5;6;7,6,6,156,227,71,2103,3169,1066,3,8,5,154305,173455,21827,42655,266,307
+expert,401,d72ae12bc53898cf1679ff156062facdf89f3cbd,fc5e9dd5f29bacc65aa9369ff232a0d69879c368,17,True,True,1;2;3;4;5;6;7,1;2;3;4;5;6;7,6,6,199,219,20,2877,2925,48,6,7,1,184685,227335,37356,41706,290,299
+standard,1,d72ae12bc53898cf1679ff156062facdf89f3cbd,fc5e9dd5f29bacc65aa9369ff232a0d69879c368,30,True,True,1;2;3;4;5;6;7,1;2;3;4;5;6;7,6,6,149,174,25,1969,2301,332,4,6,2,148570,163915,25128,31951,251,267
+standard,401,d72ae12bc53898cf1679ff156062facdf89f3cbd,fc5e9dd5f29bacc65aa9369ff232a0d69879c368,16,True,True,1;2;3;4;5;6;7,1;2;3;4;5;6;7,6,6,173,205,32,2576,2884,308,5,8,3,130925,175100,33174,42490,298,309
