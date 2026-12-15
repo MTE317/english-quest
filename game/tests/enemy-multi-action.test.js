@@ -6,6 +6,7 @@ import { upcomingBattleActors } from '../js/ui/battle-view.js';
 import { equippedGame } from './combat-fixtures.js';
 import { MemoryStorage, realGameData } from './helpers.js';
 import { GameSession } from '../js/save.js';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 
 const ally = i => ({ side:'ally', i });
 const foe = i => ({ side:'enemy', i });
@@ -245,7 +246,8 @@ test('遠征再開後の次戦は出発時の行動回数を使い、旧遠征�
   assert.equal(makeEnemy(worldDataForRun(updated,next),'goblin').actionCount,3);
 });
 
-test('校正済みの単独候補だけが実マスターで2枠になる',()=>{
+test('校正済みの単独候補だけが実マスターで2枠になる',async()=>{
+  const data=await loadLiveData();
   assert.deepEqual(data.balance.enemy_action_counts,{map1_highway_fang_goblin:2});
   const enemy=makeEnemy(data,'map1_highway_fang_goblin',{dungeonId:'map1_highway',lv:6});
   assert.equal(enemy.actionCount,2);
