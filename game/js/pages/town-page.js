@@ -110,25 +110,6 @@ function townNotices(g) {
     el('button', { class: 'ghost', onclick: () => act((gg) => { gg.notices = []; }) }, 'お知らせを消す'));
 }
 
-const townStops = [
-  { scene: 'tavern', title: 'ギルド酒場', task: '生息情報を調べる', href: facilityLink('guild'),
-    guide: '発見済みのダンジョンの生息情報や図鑑、実績を確認できます。' },
-  { scene: 'wilds', title: '学習日誌', task: '学習時間の記録・素材ガチャ', href: 'study.html',
-    guide: '外部で学習した時間を記録し、学習チケットで素材ガチャを引けます。単語の4択は冒険で取り組めます。' },
-];
-
-function stopCards() {
-  return el('section', { class: 'town-stops' },
-    el('h2', { class: 'chapter-title' }, 'はじめての冒険ガイド'),
-    el('div', { class: 'stop-grid' }, townStops.map(({ scene, title, task, guide }) => {
-      const face = [
-        el('span', { class: `stop-art scene-${scene}`, 'aria-hidden': 'true' }),
-        el('span', { class: 'stop-label' }, el('small', {}, title), el('strong', {}, task)),
-      ];
-      return el('details', { class: 'stop-card' }, el('summary', {}, face), el('p', {}, guide));
-    })));
-}
-
 function heroAction(href, label) {
   return el('a', { class: 'btn primary hero-action', href },
     el('span', { 'aria-hidden': 'true' }, '✦'), label);
@@ -300,7 +281,7 @@ function draw() {
       action: heroAction('party.html', 'パーティーを作る'),
     }), session.loadStatus === 'broken'
       ? el('p', { class: 'panel error', role: 'alert' }, 'セーブを読み込めませんでした。元のデータは自動で上書きしていません。')
-      : null, stopCards());
+      : null);
     return;
   }
   if (!facility || session.inDungeon) return showHome(g);
