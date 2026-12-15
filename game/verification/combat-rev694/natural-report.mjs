@@ -11,7 +11,7 @@ const revisions=new Map([
 ]);
 const dirs=process.argv.slice(2);
 assert(dirs.length,'supply directories containing decompressed Actions artifact folders');
-const labels=['concepts','reactions','support'];
+const labels=['concepts','reactions','support','guard-aware'];
 const optIn=JSON.parse(fs.readFileSync(new URL('../../../data/basic_job_rules.json',import.meta.url),'utf8').replace(/^\uFEFF/,'')).player_support.skills;
 const commandCount=(r,selector)=>sum(Object.values(r.economyStep4.activatedByStar).flatMap(m=>Object.entries(m).filter(([id])=>selector(id)).map(([,n])=>n)));
 const qa=(n,v)=>n.length?[...n].sort((a,b)=>a-b)[Math.ceil(n.length*v)-1]:null;
@@ -32,8 +32,9 @@ const runs=new Map(), smoke=[];
 for(const folder of dirs)for(const fn of discover(folder)){
  let d;
  try{d=JSON.parse(gunzipSync(fs.readFileSync(fn)));}catch(e){missing.push({file:path.basename(fn),reason:e.code??e.name});continue;}
- const revision=revisions.get(d.commit);
- assert(revision,'artifact revision is not recognized: '+d.commit);
+ const recorded=revisions.get(d.commit);
+ assert(recorded,'artifact revision is not recognized: '+d.commit);
+ const revision=d.eq694Policy==='observable-warning'&&recorded==='support'?'guard-aware':recorded;
  for(const [profile,{rate,runs:rr}] of Object.entries(d.results))for(const row of rr){
   assert(row.eq683?.arm==='current'&&row.naturalAcceptance&&row.economyStep4);
   assert([.65,.8,.95].includes(rate));
@@ -98,7 +99,7 @@ for(const profile of ['beginner','standard','expert'])for(const rate of [.65,.8,
      usage:rr.flatMap(x=>x.naturalAcceptance.consumption.filter(e=>e.star===star&&e.alchemyIds?.length)).length});
   }
  }
- for(const [from,to] of [['concepts','reactions'],['reactions','support'],['concepts','support']]){
+ for(const [from,to] of [['concepts','reactions'],['reactions','support'],['concepts','support'],['support','guard-aware']]){
   const pairs=group.filter(x=>x[from]&&x[to]);
   if(!pairs.length)continue;
   paired.push({profile,rate,from,to,pairs:pairs.length,
