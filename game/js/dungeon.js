@@ -1,3 +1,4 @@
+import { pinEnemyActionCounts } from './enemy-action-order.js';
 import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun } from './alchemy-v2.js';
 import { starStoneId } from './workshop-materials.js?v=difficulty-equipment-1';
 import {pinEnemyStatPreview} from './encounter-stat-preview.js';
@@ -16,7 +17,7 @@ import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficul
 import { usesMap1Loot } from './map1-crafting.js?v=status-after-mnd-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=status-after-mnd-1';
 import { activeRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=expedition-days-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=enemy-multi-action-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -100,6 +101,7 @@ export function startRun(data, session, { dungeonId, stoneId, quizState, seed, b
   if (bountyLure && !(session.game.items.bounty_lure > 0)) throw new Error('おびき寄せ香を持っていません。');
   if (dropIncenseId || alchemySelection) throw new Error('この遠征では探索香を使用できません。');
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
+    pinEnemyActionCounts(data,run);
     const horizonBudget=horizonAllowance(data,game); if(horizonBudget)run.horizonMpBudget=horizonBudget;
     game.gold -= fee; // 全滅時は支払い前のスナップショットに戻る。
     run.expeditionFee = fee;
@@ -290,6 +292,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   const dropIncense = selectDropIncense(data, session.game, dropIncenseId);
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     pinEnemyStatPreview(data,run);
+    pinEnemyActionCounts(data,run);
     const horizonBudget=horizonAllowance(data,game); if(horizonBudget)run.horizonMpBudget=horizonBudget;
     applyDropIncense(game, run, dropIncense);
     applyAlchemyExpedition(game,run,alchemy);

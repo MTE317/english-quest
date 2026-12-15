@@ -227,3 +227,20 @@ test('追加枠もMP・クールダウン・回数上限を共用する',()=>{
   assert.equal(enemy.skillUses.special,1);
   assert.equal(enemy.skillReadyRound.special,3);
 });
+
+test('遠征再開後の次戦は出発時の行動回数を使い、旧遠征は1回', async () => {
+  const {pinEnemyActionCounts} = await import('../js/enemy-action-order.js');
+  const {worldDataForRun} = await import('../js/world-journey.js');
+  const config = count => ({...data,balance:{...data.balance,enemy_action_counts:{goblin:count}}});
+  const oldRun={};
+  const run={};
+  pinEnemyActionCounts(config(2),run);
+  const saved=JSON.parse(JSON.stringify(run));
+  const updated=config(3);
+  assert.equal(makeEnemy(worldDataForRun(updated,saved),'goblin').actionCount,2);
+  assert.equal(makeEnemy(worldDataForRun(updated,oldRun),'goblin').actionCount,1);
+  assert.equal(makeEnemy(updated,'goblin').actionCount,3);
+  const next={};
+  pinEnemyActionCounts(updated,next);
+  assert.equal(makeEnemy(worldDataForRun(updated,next),'goblin').actionCount,3);
+});

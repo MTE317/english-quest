@@ -210,3 +210,17 @@ test('移行できない旧依頼は保証金を一度だけ返し、記録を�
   assert.equal(game.quests.length,2);assert.equal(game.quests.find(q=>q.uid===3).dungeonId,'world_b');
   normalizeGame(data,game);assert.equal(game.gold,1080);
 });
+
+test('出発時の行動回数はセーブ後と配信更新後も次戦で変わらない', () => {
+  const {session, storage}=fixture();
+  const counts=Object.fromEntries([...data.monsters.keys()].map(id=>[id,2]));
+  const departure={...data,balance:{...data.balance,enemy_action_counts:counts}};
+  startRun(departure,session,{dungeonId:worldNode(data,'A').id,stoneId:'00',quizState:{asked:0},seed:37});
+  assert.deepEqual(session.run.enemyActionCounts,counts);
+  const resumed=new GameSession({storage});
+  counts.goblin=3;
+  const updated={...data,balance:{...data.balance,enemy_action_counts:{}}};
+  startNextBattle(updated,resumed);
+  assert.ok(resumed.run.battle.enemies.length > 0);
+  assert.ok(resumed.run.battle.enemies.every(enemy=>enemy.actionCount===2));
+});

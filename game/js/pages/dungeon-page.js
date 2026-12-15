@@ -34,7 +34,7 @@ import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=late-boss-scope-1';
-import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
+import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=enemy-multi-action-1';
 import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=enemy-multi-action-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=journey-path-status-1';
 

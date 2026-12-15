@@ -247,7 +247,7 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
   const maxMp = enemyMpCapacity(lv, boss);
   const enemy = {
     mp: maxMp, maxMp,
-    actionCount: enemyActionCount({ monsterId, actionCount: data.balance.enemy_action_counts?.[monsterId] ?? m.actionCount }),
+    actionCount: enemyActionCount({ monsterId, actionCount: data.pinnedEnemyActionCounts ? (Object.hasOwn(data.pinnedEnemyActionCounts, monsterId) ? data.pinnedEnemyActionCounts[monsterId] : 1) : (data.balance.enemy_action_counts?.[monsterId] ?? m.actionCount) }),
     monsterId, name: elite ? `${elite.prefix}${m.name}` : m.name, icon: m.icon, lv, boss, eliteId,
     statusAffinity: m.statusAffinity, tactics: m.tactics, buffs: {},
     skillProfile: m.skillProfile ? structuredClone(m.skillProfile) : undefined,

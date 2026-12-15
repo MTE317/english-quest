@@ -43,3 +43,13 @@ export function distributeEnemyActions(units, enemies) {
   }
   return slots.sort((a, b) => a.position - b.position).map(slot => slot.unit);
 }
+
+/** Pin the configured counts at departure; an older run without this field stays at one. */
+export function pinEnemyActionCounts(data, run) {
+  run.enemyActionCounts = { ...data.balance.enemy_action_counts };
+}
+
+export function enemyActionDataForRun(data, run) {
+  if (!run) return data;
+  return { ...data, pinnedEnemyActionCounts: run.enemyActionCounts ?? {} };
+}
