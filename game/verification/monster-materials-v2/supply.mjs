@@ -54,7 +54,7 @@ export function measureSupply(data) {
       add(bountyFoes,b.id,probability);
       for (const floor of b.floors) for (const [size,w] of Object.entries(b.escortCounts)) {
         if (!w) continue;
-        const options=data.worldEnemyRedesign.bountyEscorts[[node.key,b.id,floor,season,size].join('|')];
+        const options=data.worldEnemyRedesign.bountyEscorts[[node.key,b.id,floor,data.seasonCalendarRetired?'all':season,size].join('|')];
         const denom=total(options.map(x=>x[1]));
         for (const [ids,weight] of options) if (weight>0) for (const id of ids) {
           add(bountyFoes,id,probability/b.floors.length*w/sum(b.escortCounts)*weight/denom);

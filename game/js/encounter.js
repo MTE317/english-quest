@@ -149,12 +149,12 @@ export function makeWorldBountyOffer(data, dungeonId, row, option, season, rng) 
   const size=Number(drawWeighted(Object.entries(option.escortCounts),rng,([,weight])=>weight)[0]);
   if(data.worldEnemyRedesign){
     const key=data.worldRoutes.nodes.find(n=>n.id===dungeonId)?.key;
-    const candidates=data.worldEnemyRedesign.bountyEscorts[[key,option.id,row.floor,season,size].join('|')];
+    const candidates=data.worldEnemyRedesign.bountyEscorts[[key,option.id,row.floor,data.seasonCalendarRetired?'all':season,size].join('|')];
     if(!candidates?.length)throw Error('賞金首の御供編成がありません: '+key);
     const escorts=[...drawWeighted(candidates,rng,x=>x[1])[0]];
     const main={...makeEnemy(data,option.id,{dungeonId}),bounty:true,boss:false,bountyUniqueMaterial:option.material};
     const displayOrder=escorts.map((_,i)=>i+1);displayOrder.splice(Math.floor(escorts.length/2),0,0);
-    return {escortCount:escorts.length,escortMonsterIds:escorts,displayOrder,season,escortRuleVersion:'world-enemy-v2',enemies:distinguishNames([main,...escorts.map(id=>makeEnemy(data,id,{dungeonId}))])};
+    return {escortCount:escorts.length,escortMonsterIds:escorts,displayOrder,...(data.seasonCalendarRetired?{}:{season}),escortRuleVersion:'world-enemy-v2',enemies:distinguishNames([main,...escorts.map(id=>makeEnemy(data,id,{dungeonId}))])};
   }
   const strong=new Set(authored?.strong);
   const low=new Set(authored?.lowSupport ?? profile.pool);
@@ -205,7 +205,7 @@ function authoredEncounter(data,dungeonId,formation,rng,{season,elites,maxElites
   const count=Number(drawWeighted(Object.entries(formation.counts),rng,([,weight])=>weight)[0]);
   const chosen=drawWeighted(formation.patterns.filter(p=>p.count===count),rng,p=>p.weight*(monsterLure?monsterLurePatternWeight(data,monsterLure,p):1));
   const ids=[...chosen.enemies];
-  const variant=chosen.seasonal_variants[season];
+  const variant=data.seasonCalendarRetired ? null : chosen.seasonal_variants[season];
   const seasonalVariant=variant && rng()<variant.chance ? variant.to : null;
   if (seasonalVariant) ids[variant.slot]=seasonalVariant;
   const strong=new Set(formation.strong), low=new Set(formation.lowSupport);

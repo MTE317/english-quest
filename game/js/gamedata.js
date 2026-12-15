@@ -2,7 +2,8 @@ import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
 import { installAlchemyV2 } from './alchemy-v2.js?v=player-support-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js';
-import { installStar1Encounters } from './world-star1-encounters.js';
+import { retireSeasonCalendar } from './season-calendar-retirement.js?v=season-calendar-1';
+import { installStar1Encounters } from './world-star1-encounters.js?v=season-calendar-1';
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
 import { validateWeightRules } from './equipment-weight.js';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=status-after-mnd-1';
@@ -22,7 +23,7 @@ import { installMaterialCraftRecipes } from './craft-access.js?v=status-after-mn
 import { installRecipeUnlocks } from './recipe-unlocks.js?v=status-after-mnd-1';
 import { installMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
 import { installEssenceData } from './essences.js?v=status-after-mnd-1';
-import { installWorldData } from './world-journey.js?v=enemy-multi-action-1';
+import { installWorldData } from './world-journey.js?v=season-calendar-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=status-after-mnd-1';
@@ -128,7 +129,7 @@ const FILES = {
 };
 
 import { installMap1Crafting } from './map1-crafting.js?v=status-after-mnd-1';
-import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=enemy-redesign-step6';
+import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=season-calendar-1';
 
 const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));
 
@@ -306,8 +307,10 @@ export function buildGameData(raw) {
   const finalWorld=raw.worldStar1Encounters ? installStar1Encounters(world, raw.worldStar1Encounters) : world;
   // Dungeon-star revisions only apply to the complete world with public enemy roles.
   // Historical/partial world fixtures do not contain these monsters.
-  return fullWorld && finalWorld.monsterMaterialDrops
+  const live = fullWorld && finalWorld.monsterMaterialDrops
     ? installEncounterStatPreview(finalWorld,raw.balance.encounter_stat_preview) : finalWorld;
+  return raw.balance.season_calendar_retired === true && fullWorld && live.worldRoutes?.encounterRevision === 'world-enemy-v3'
+    ? retireSeasonCalendar(live) : live;
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */

@@ -27,7 +27,7 @@ test('全750品の現行銘柄と実抽選・基礎／固定、97更新・19追�
   assert.deepEqual(starCounts(1),old);
   assert.deepEqual(starCounts(999),old);
   assert.deepEqual(starCounts(2),[106,138,106,97,83,81,78]);
-  const {rows}=evaluate(data.previousEnemyRedesignWorld);
+  const {rows}=evaluate(data.previousEnemyRedesignWorld.previousEnemyRedesignWorld);
   assert.equal(rows.length,750);
   assert.equal(rows.filter(r=>r.pool==='named').length,61);
   assert.equal(rows.filter(r=>r.before_name && (r.before_base!==r.after_base||r.before_fixed!==r.after_fixed||r.before_element!==r.after_element)).length,97);

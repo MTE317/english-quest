@@ -1,4 +1,4 @@
-import { installWorldData } from './world-journey.js?v=enemy-multi-action-1';
+import { installWorldData } from './world-journey.js?v=season-calendar-1';
 
 export const STAR1_ENCOUNTER_REVISION = 'world-enemy-v3';
 

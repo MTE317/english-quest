@@ -8,7 +8,7 @@ import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, reg
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 import { DEX_COMBAT, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
-import { ensureWorldJourney } from './world-journey.js?v=enemy-multi-action-1';
+import { ensureWorldJourney } from './world-journey.js?v=season-calendar-1';
 import { migrateRecipeProgress } from './recipe-unlocks.js?v=status-after-mnd-1';
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
@@ -17,7 +17,7 @@ import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } f
 import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=job-arena-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=town-recovery-1';
-import { retireGuildQuests, retireLegacyQuestChains } from './retired-quests.js?v=status-after-mnd-1';
+import { retireGuildQuests, retireLegacyQuestChains } from './retired-quests.js?v=season-calendar-1';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
 import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=starter-gear-schema-3';
@@ -48,7 +48,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
   if (arenaJobsActive(data) && partySpecs.some(s=>data.jobsById.get(s.job)?.tier!=='base')) throw Error('初期ジョブのみ選択できます。');
   const start = data.balance.new_game ?? {};
   const game = {
-    day: start.day ?? 1,
+    ...(!data.seasonCalendarRetired ? {day: start.day ?? 1} : {}),
     gold: start.gold ?? 0,
     goldVersion: goldVersion(data),
     nextUid: 1,
@@ -97,6 +97,7 @@ function needsPublicEquipment(game, data) {
 
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
+  if (data.seasonCalendarRetired && !run && worldMigration) delete game.day;
   if(game.introEquipmentTrial===INTRO_EQUIPMENT_V1&&(!introTrialActive(data)||(game.introEquipmentTrialMaxStar??1)>(data.introEquipmentTrial.maxStar??1)))throw Error('このセーブを開くには序盤装備の試遊設定が必要です');
   if(game.cloakAccessoryTrial===INTRO_EQUIPMENT_V1&&!data.introEquipmentTrial?.decor)throw Error('このセーブを開くには装飾装備の試遊設定が必要です');
   if (skillRefreshVersion(game) && !usesSkillRefresh(data, game)) {

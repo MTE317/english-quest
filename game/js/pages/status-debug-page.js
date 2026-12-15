@@ -1,13 +1,13 @@
-import { loadGameData } from '../gamedata.js?v=player-support-1';
+import { loadGameData } from '../gamedata.js?v=season-calendar-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, loadSettings } from '../storage.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=job-arena-1';
-import { normalizeGame } from '../game-state.js?v=job-arena-1';
-import { allowedDungeons } from '../dungeon.js?v=player-support-1';
+import { normalizeGame } from '../game-state.js?v=season-calendar-1';
+import { allowedDungeons } from '../dungeon.js?v=season-calendar-1';
 import { createBattleView } from '../ui/battle-view.js?v=player-support-1';
-import { createStatusDebugSession } from '../debug-status.js?v=player-support-1';
+import { createStatusDebugSession } from '../debug-status.js?v=season-calendar-1';
 import { stopSpeech } from '../speech.js?v=total-test-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
