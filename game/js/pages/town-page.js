@@ -2,7 +2,7 @@ import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=job-specialtie
 import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=job-arena-2';
+import { loadGameData } from '../gamedata.js?v=job-arena-2-cachefix-1';
 import { GameSession } from '../save.js?v=job-arena-1';
 import { normalizeSessionGame } from '../game-state.js?v=job-arena-1';
 import { seededRng } from '../dungeon.js?v=catalog-detail-1';

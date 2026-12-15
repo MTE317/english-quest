@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {JOB_ARENA_TIERS,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,installArenaJobs,arenaBossRunAction,grantArenaJobs,arenaCleared} from '../js/arena-jobs.js';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
@@ -14,7 +15,7 @@ import {recoverTownParty} from '../js/town-recovery.js';
 import {MemoryStorage} from './helpers.js';
 
 const data=await loadLiveData();
-const config=JSON.parse(readFileSync(new URL('../../data/arena_job_bosses.json',import.meta.url),'utf8'));
+const config=JSON.parse(readFileSync(new URL('../../data/arena_job_bosses_v2.json',import.meta.url),'utf8'));
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const freshEnemy=t=>makeEnemy(data,t.enemyId,{lv:t.recommendedLevel,boss:true});
 
@@ -161,4 +162,19 @@ test('段階変化はHPに応じて一方向に進み、回復で巻き戻らな
     assert.equal(advanceRedesignPhase(e),false);
     assert.equal(e.redesignPhase,i+1);
   }
+});
+
+
+test('旧版キャッシュと現行版の敵マスターを別URLで提供し、検証済みの戦闘設定を保持する',()=>{
+  const legacy=readFileSync(new URL('../../data/arena_job_bosses.json',import.meta.url));
+  const archived=readFileSync(new URL('../verification/job-arena/legacy-v1.json',import.meta.url));
+  const current=readFileSync(new URL('../../data/arena_job_bosses_v2.json',import.meta.url));
+  const results=JSON.parse(readFileSync(new URL('../verification/job-arena/v2-results.json',import.meta.url),'utf8'));
+  assert.deepEqual(legacy,archived);
+  assert.equal(JSON.parse(legacy).version,1);
+  assert.equal(JSON.parse(current).version,JOB_ARENA_BOSS_VERSION);
+  assert.equal(createHash('sha256').update(current).digest('hex'),results.dataSha256);
+  // loadLiveData はブラウザと同一のロード処理を実行するため、共有旧URLを誤参照するとここまで読み込めない。
+  assert.equal(data.arenaBossVersion,JOB_ARENA_BOSS_VERSION);
+  assert.ok(JOB_ARENA_TIERS.every(t=>data.monsters.has(t.enemyId)));
 });

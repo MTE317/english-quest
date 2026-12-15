@@ -550,7 +550,9 @@ export function loadGameData({ publishEquipment = true } = {}) {
         if (raw.basicJobRules?.version && retiredJobTables.has(key)) continue;
         if (Array.isArray(expansion?.[key])) raw[key] = [...(raw[key] ?? []), ...expansion[key]];
       }
-      const arena = await loadJson('arena_job_bosses.json');
+      // 旧ブラウザのキャッシュが残っていても互換性のないマスターを返さない。
+      // 新しい敵データはファイル名で世代を固定する。
+      const arena = await loadJson('arena_job_bosses_v2.json');
       return installArenaJobs(buildGameData(raw), arena.data);
     })();
     cached.set(publishEquipment, loading);
