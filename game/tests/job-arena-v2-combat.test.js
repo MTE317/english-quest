@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {JOB_ARENA_TIERS,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,installArenaJobs,arenaBossRunAction,grantArenaJobs,arenaCleared} from '../js/arena-jobs.js';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
-import {makeEnemy,createBattle,nextTurn,enemyStatusChance,elementMul,finishBattle} from '../js/battle.js';
+import {makeEnemy,createBattle,nextTurn,enemyStatusChance,elementMul,finishBattle,actionOptions,setPending,resolvePending} from '../js/battle.js';
 import {redesignChoices,advanceRedesignPhase} from '../js/enemy-actions-v2.js';
 import {maxHp} from '../js/character.js';
 import {catalogMonsters,monsterUnlocks} from '../js/monster-catalog.js';
@@ -13,6 +13,7 @@ import {recordMonsterDefeats} from '../js/monster-knowledge.js';
 import {GameSession} from '../js/save.js';
 import {recoverTownParty} from '../js/town-recovery.js';
 import {MemoryStorage} from './helpers.js';
+import {enableArenaFlee,settleArenaFlee} from '../js/arena-retreat.js';
 
 const data=await loadLiveData();
 const config=JSON.parse(readFileSync(new URL('../../data/arena_job_bosses_v2.json',import.meta.url),'utf8'));
@@ -177,4 +178,46 @@ test('旧版キャッシュと現行版の敵マスターを別URLで提供し�
   // loadLiveData はブラウザと同一のロード処理を実行するため、共有旧URLを誤参照するとここまで読み込めない。
   assert.equal(data.arenaBossVersion,JOB_ARENA_BOSS_VERSION);
   assert.ok(JOB_ARENA_TIERS.every(t=>data.monsters.has(t.enemyId)));
+});
+
+test('闘技場で逃亡の実行・失敗・保存再開と無報酬帰還ができる',()=>{
+  const t=JOB_ARENA_TIERS[0],storage=new MemoryStorage();
+  let s=new GameSession({storage});s.startNew(fresh());
+  const before=structuredClone(s.game);
+  s.enterDungeon({challenge:'arena',jobArenaVersion:JOB_ARENA_VERSION,jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,arenaTier:t.id,questionPool:['x']});
+  s.setBattle(createBattle(data,s.game,{enemies:[freshEnemy(t)],canFlee:false,seed:1}));
+  s=new GameSession({storage});
+  assert.equal(s.run.battle.canFlee,false);
+  enableArenaFlee(s.run);
+  assert.equal(s.run.battle.canFlee,true);
+  assert.equal(actionOptions(data,s.game,s.run.battle,0).flee.reason,'');
+  assert.throws(()=>settleArenaFlee(s,g=>recoverTownParty(data,g)),/逃亡が確定/);
+  const initial=structuredClone(s.run.battle),game=structuredClone(s.game);
+  let escaped=null,failed=false;
+  for(let i=1;i<=100&&(!escaped||!failed);i++){
+    const b=structuredClone(initial),g=structuredClone(game);
+    b.rng=Math.imul(i,2654435761)>>>0;
+    b.turn={side:'ally',i:0};
+    setPending(b,{type:'flee'},{});
+    resolvePending(data,g,b,true);
+    if(b.result==='fled')escaped=b;
+    if(!b.result)failed=true;
+  }
+  assert.ok(escaped,'成功すると逃亡結果になる');
+  assert.ok(failed,'失敗すると戦闘が継続する');
+  s.setBattle(escaped);s.game.gold=0;s.game.items={};s.game.party[0].hp=1;s.save();
+  s=new GameSession({storage});
+  assert.equal(s.run.battle.result,'fled');
+  settleArenaFlee(s,g=>recoverTownParty(data,g));
+  s=new GameSession({storage});
+  assert.equal(s.run,null);
+  assert.equal(s.game.gold,before.gold);
+  assert.deepEqual(s.game.items,before.items);
+  assert.deepEqual(s.game.unlockedJobs,before.unlockedJobs);
+  assert.ok(!arenaCleared(s.game,t.id));
+  assert.equal(s.game.catalog?.defeats?.[t.enemyId],before.catalog?.defeats?.[t.enemyId]);
+  for(const m of s.game.party)assert.equal(m.hp,maxHp(data,m));
+  const unrelated={battle:{canFlee:false}};
+  enableArenaFlee(unrelated);
+  assert.equal(unrelated.battle.canFlee,false);
 });

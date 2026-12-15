@@ -19,6 +19,8 @@ import {installGameShell} from '../ui/game-shell.js?v=study-journal-1';
 import {recordMonsterDefeats} from '../monster-knowledge.js?v=battle-affinity-preview-1';
 import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_TIERS,arenaBossRunAction,arenaCanChallenge,arenaCleared,arenaTier,grantArenaJobs} from '../arena-jobs.js?v=job-arena-2';
 
+import {enableArenaFlee,settleArenaFlee} from '../arena-retreat.js';
+
 const view=document.getElementById('view');
 const session=new GameSession();
 installGameShell('challenge',session);
@@ -49,7 +51,7 @@ function startBattle(){
   const run=session.run,tier=arenaTier(run.arenaTier);
   if(!tier||run.jobArenaBossVersion!==JOB_ARENA_BOSS_VERSION||run.battlesDone!==0||run.battle)throw Error('挑戦データを確認してください。');
   const enemies=[makeEnemy(data,tier.enemyId,{lv:tier.recommendedLevel,boss:true})];
-  session.setBattle(createBattle(data,session.game,{enemies,canFlee:false,
+  session.setBattle(createBattle(data,session.game,{enemies,canFlee:true,
     healingRulesGeneration:run.healingRulesGeneration??0,onHitStackingGeneration:run.onHitStackingGeneration??0,
     horizonMpBudget:run.horizonMpBudget??null}));
   draw();
@@ -70,6 +72,16 @@ function settleDefeat(){
   message='敗退。挑戦前の状態に戻りました。';
 }
 function endBattle(result){
+  if(result==='fled'){
+    try{
+      settleArenaFlee(session,game=>recoverTownParty(data,game));
+    }catch(error){
+      render(view,el('p',{role:'alert'},error.message),button('帰還を再試行',()=>endBattle('fled')));
+      return;
+    }
+    message='逃亡しました。挑戦前の状態に戻りました。';
+    draw();return;
+  }
   if(result!=='win'){draw();return;}
   if(session.run.battle?.result!=='win')throw Error('戦闘はまだ終わっていません。');
   session.endBattle((game,run)=>{
@@ -94,7 +106,7 @@ function draw(){
     render(view,banner,el('h2',{},run.label),button('戦闘開始',startBattle),
       button('挑戦を中止',()=>{session.rollbackRun(game=>recoverTownParty(data,game));message='挑戦を中止しました。';draw();}));return;
   }
-  render(view,banner,el('p',{class:'muted small'},'初回勝利で新しいジョブを解放します。敗北しても所持品は失いません。'),
+  render(view,banner,el('p',{class:'muted small'},'初回勝利で新しいジョブを解放します。敗北・逃亡しても所持品は失いません。'),
     JOB_ARENA_TIERS.map(tier=>{
       const cleared=arenaCleared(game,tier.id),locked=!arenaCanChallenge(game,tier.id);
       return el('section',{class:'panel'},el('h2',{},tier.name),
@@ -118,6 +130,7 @@ function draw(){
         recordMonsterDefeats(game,run.battle.enemies);
       });
     }
+    enableArenaFlee(session.run);
     normalizeSessionGame(data,session);session.save();
   }
   draw();
