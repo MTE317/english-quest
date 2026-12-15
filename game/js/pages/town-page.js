@@ -5,7 +5,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { loadGameData } from '../gamedata.js?v=enemy-multi-action-1';
 import { GameSession } from '../save.js?v=job-arena-1';
 import { normalizeSessionGame } from '../game-state.js?v=job-arena-1';
-import { seededRng } from '../dungeon.js?v=enemy-concept-1';
+import { seededRng } from '../dungeon.js?v=player-reactions-1';
 import {
   calendarOf,
 } from '../town.js?v=late-boss-scope-1';

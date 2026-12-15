@@ -63,6 +63,13 @@
     "cover_per_round": 1,
     "ultimate_cover_per_round": 2
   },
+  "player_reactions": {
+    "version": 1,
+    "minimum_skill_refresh": 15,
+    "passive_cover_per_round": 2,
+    "passive_counter_per_round": 3,
+    "prevention_charges": 2
+  },
   "rounding": {
     "mp": "ceil",
     "minimum_mp": 1,

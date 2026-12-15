@@ -22,7 +22,7 @@ import {
   commonApCost, commonBlock, isCommonRetired, learnCommon, visibleCommonPassives, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=job-arena-1';
-import { skillMp } from '../battle.js?v=enemy-multi-action-1';
+import { skillMp } from '../battle.js?v=player-reactions-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=enemy-multi-action-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=enemy-multi-action-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';

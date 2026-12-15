@@ -1,5 +1,6 @@
+import { playerReactions } from './player-reaction-rules.js';
 import { supportCureIds } from './skill-cure-targets.js';
-import { activeField, grantMasterEffect, passiveRules } from './job-combat.js?v=status-after-mnd-1';
+import { activeField, grantMasterEffect, passiveRules } from './job-combat.js?v=player-reactions-1';
 
 export const supportRule=skill=>skill?.effect?.rules?.support_refresh;
 const passives=(data,m)=>m.skillRefreshVersion>=4?passiveRules(data,m).filter(p=>p.support_refresh):[];
@@ -89,7 +90,7 @@ export function supportPrevented(data,game,b,target,status,heal,log){
   if(!first)return false;
   const [key,e]=first, a=b.allies[e.source], m=game.party[e.source];
   if(--e.supportPrevention.charges<=0)delete b.allies[target].masterEffects[key];
-  if(a&&m?.hp>0&&a.supportPreventionHealRound!==b.round&&e.supportPrevention.heal>0){
+  if(a&&m?.hp>0&&(playerReactions(b)||a.supportPreventionHealRound!==b.round)&&e.supportPrevention.heal>0){
     a.supportPreventionHealRound=b.round;heal(target,e.supportPrevention.heal);
   }
   log(`${game.party[target].name}は状態異常を防いだ`);return true;
@@ -135,7 +136,7 @@ export function applySupportSkill(data,game,b,i,skill,target,cm,action,ctx){
     }
     if(r.regen)effect.regen={trigger:'end',amount:ctx.healing(r.regen)*cm};
     if(r.nextDamage){effect.untilDirect=true;effect.nextDamage={direct:true,rate:r.nextDamage*bonus};}
-    if(r.prevent&&ctx.chance(Math.min(1,cm*shrine)))effect.supportPrevention={charges:1,heal:total(data,m,'preventHeal')};
+    if(r.prevent&&ctx.chance(Math.min(1,cm*shrine)))effect.supportPrevention={charges:playerReactions(b)?.prevention_charges??1,heal:total(data,m,'preventHeal')};
     if(r.barrier){effect.shield=ctx.shield(t,r.barrier.m*cm);effect.shieldScope={scope:r.barrier.scope,element};effect.remaining=r.barrier.turns;}
     if(effect.values||effect.statusResist||effect.regen||effect.nextDamage||effect.supportPrevention||effect.shield>0){
       if(r.kagura)for(const [key,e] of Object.entries(b.allies[t].masterEffects))if(e.supportKagura)delete b.allies[t].masterEffects[key];

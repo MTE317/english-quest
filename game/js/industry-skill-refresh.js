@@ -1,3 +1,4 @@
+import { playerReactions } from './player-reaction-rules.js';
 // Gen 13 owns these optional payloads; none are in released catalogs.
 export const industryRule=skill=>skill?.effect?.rules?.industry;
 const valid=unit=>Boolean(unit?.hp>0&&unit?.remaining>0);
@@ -111,7 +112,7 @@ export function finishIndustryOpportunity(b,actor){
     machine.mode='attack';machine.modeBonus=0;machine.maxHp=machine.base;
     machine.hp=Math.min(machine.hp,machine.maxHp);delete machine.modeUntil;
   }
-  if(machine?.guard?.turns&&machine.guard.placedClock!==b.actionClock&&--machine.guard.turns<=0)delete machine.guard;
+  if(!playerReactions(b)&&machine?.guard?.turns&&machine.guard.placedClock!==b.actionClock&&--machine.guard.turns<=0)delete machine.guard;
 }
 export function industryAffinity(enemy,element,raw){
  if(!enemy?.industryResists)return raw;

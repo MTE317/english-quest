@@ -56,13 +56,13 @@ export function applyStagecraft(b,actor,skill,target,cm,ctx){
   const shield=r.puppetShield??r.shield;
   if(shield)for(const i of ctx.allies)ctx.shield(i,shield,r.shieldTurns);
 }
-export function tickStagecraft(a,clock,voluntary){
+export function tickStagecraft(a,clock,voluntary,targetGuardDuration=false){
   const step=e=>e&&(e.grantedClock!==clock||!voluntary)&&--e.remaining<=0;
   if(a.decoy?.stagecraft&&step(a.decoy))delete a.decoy;
   const p=a.puppet;
   if(p?.stagecraft){
     if(step(p.stagecraftStance)){p.stance='attack';delete p.stagecraftStance;}
-    if(step(p.stagecraftGuard))delete p.stagecraftGuard;
+    if(!targetGuardDuration&&step(p.stagecraftGuard))delete p.stagecraftGuard;
     if(step(p.stagecraftEmpower))delete p.stagecraftEmpower;
   }
 }

@@ -1,3 +1,4 @@
+import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPlayerCover, recordPlayerCover, canPlayerCounter, recordPlayerCounter, prepareReactionRound } from './player-reaction-rules.js';
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
 import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js';
 import {
@@ -5,19 +6,19 @@ import {
 } from './skill-cure-targets.js';
 import {legendFirst,legendValue,legendTarget,legendTargetBlock,legendBlock,firstLegendMpSave,firstLegendMpCost,
   legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js';
-import {industryRule,industryMachine,repairable,industryGuardActive,industryTargetBlock,transformIndustry,industryDamage,industryPart,industryPartyDamage,industryPartyAccuracy,resolveIndustrySupport,industryAffinity,finishIndustryEnemy} from './industry-skill-refresh.js';
+import {industryRule,industryMachine,repairable,industryGuardActive,industryTargetBlock,transformIndustry,industryDamage,industryPart,industryPartyDamage,industryPartyAccuracy,resolveIndustrySupport,industryAffinity,finishIndustryEnemy} from './industry-skill-refresh.js?v=player-reactions-1';
 import {soulCondition,soulSkillMultiplier,soulOutgoingBonus,beginSoulAction,finishSoulEnemy,grantSoul,canGhostStrike} from './soul-skill-refresh.js';
 import {horizonRule,horizonChoices,horizonTarget,horizonBlock,horizonTargetBlock,horizonAtRound,horizonAtAlly,
   horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js';
 import {tacticsOffense,tacticsCut,tacticsEvasion,tacticsEvadeCounter,consumeTacticsGuard,tacticsAttackSpent,consumeTacticsHeal,finishTacticsEnemy} from './tactics-skill-refresh.js';
 import { applySupportSkill, supportElementAffinity, supportElementPart, supportEntry, supportFieldResist,
   supportMpRate, supportPrevented, supportRule, supportSkillBlock, supportSkillPower, supportStatusRate,
-  supportTargetBlock } from './support-skill-refresh.js';
+  supportTargetBlock } from './support-skill-refresh.js?v=player-reactions-1';
 import { battleMpBudgetActive, deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
 import { applyGardenSkill, gardenBeast, gardenBlock, gardenMaxHp, gardenRule, gardenTargetKind, gardenValue, usefulGardenTarget } from './garden-skill-refresh.js';
 import { applySovereignSupport, sovereignRule, sovereignTarget, sovereignValue, sovereignMax, sovereignEffects, sovereignSupportBlock, sovereignMagicAction, sovereignMagic, sovereignWeapon } from './sovereign-skill-refresh.js';
-import { activeDevice, applyStagecraft, directStagecraftAttack, stagecraftBlock, stagecraftRoll, stagecraftRule, stagecraftTarget, stagecraftTargetBlock, stagecraftValue } from './stagecraft-skill-refresh.js';
+import { activeDevice, applyStagecraft, directStagecraftAttack, stagecraftBlock, stagecraftRoll, stagecraftRule, stagecraftTarget, stagecraftTargetBlock, stagecraftValue } from './stagecraft-skill-refresh.js?v=player-reactions-1';
 import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=status-after-mnd-1';
@@ -65,7 +66,7 @@ import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiv
   notePrimaryKill, recordSelfSupport, applySpecialistRules,
   activeMark, preparePursuitAttack, pursuitAccuracy, conditionalTargetCrit, pursuitDefIgnore, pursuitStatusBonus,
   recordPrimaryHits, preparationSnapshot, recordPreparation, applyPursuitJumpRules, isAirborne, landingAction,
-  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=status-after-mnd-1';
+  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=player-reactions-1';
 
 /** balance.json にまだ式がないもの（sim と同じ） */
 export const BATTLE_FORMULAS = Object.freeze({
@@ -287,6 +288,7 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
 export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration, onHitStackingGeneration = activeOnHitStacking(data), horizonMpBudget = null } = {}) {
   encounterMonsters(game, enemies);
   const b = {
+    ...playerReactionSnapshot(data,game),
     ...(usesSkillRefresh(data,game)&&game.skillRefreshVersion>=11&&horizonMpBudget?{horizonMpBudget:structuredClone(horizonMpBudget)}:{}),
     ...(usesSkillRefresh(data, game)
       ? { combatFormula: { mode: 'split', equipmentElements: 'C50' } } : {}),
@@ -760,6 +762,7 @@ function koAlly(game, b, i) {
   resetTacticalState(b.allies[i]);
   delete b.allies[i].advancedAction;
   delete b.allies[i].masterCover;
+  if(playerReactions(b))delete b.allies[i].masterUltimateCover;
   delete b.allies[i].masterCounter;
   b.allies[i].normalSkillReady = false;
   log(b, `${m.name}は倒れた`);
@@ -2099,7 +2102,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   return { damage: Math.round(total * outgoingPenalty * (split ? 1 : finalDamageMultiplier(data,game,b,i,skill,kind))), crits, misses, landed: misses < hits.length, em, elements: els, ...(split ? { effectiveness: splitAffinityLabel(em) } : {}) };
 }
 
-function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, allowKillEffects = true, effectiveness } = {}) {
+function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, allowKillEffects = true, effectiveness, playerReaction = false } = {}) {
   const enemy = b.enemies[e];
   if (!landed || enemy.hp <= 0) return;
   const wasAlive = enemy.hp > 0;
@@ -2126,7 +2129,7 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
   enemy.hp = Math.max(0, enemy.hp - damage);
   if(advanceRedesignPhase(enemy))log(b,`${enemy.name}の戦い方が変わった`);
   if(i!=null&&game.party[i])finalOnHit(data,game,b,i,damage,primaryAction);
-  if(i!=null&&game.party[i])legendaryOnHit(data,game,b,i,e,{landed,em:effectiveness && !['weak','strongWeak'].includes(effectiveness) ? 1 : em},b.allies[i]?.advancedAction?.skillId ? data.skills.get(b.allies[i].advancedAction.skillId) : null,damage);
+  if(!playerReaction&&i!=null&&game.party[i])legendaryOnHit(data,game,b,i,e,{landed,em:effectiveness && !['weak','strongWeak'].includes(effectiveness) ? 1 : em},b.allies[i]?.advancedAction?.skillId ? data.skills.get(b.allies[i].advancedAction.skillId) : null,damage);
   if(i!=null&&game.party[i])civicOnHit(data,game,b,i,e,primaryAction);
   if (wasAlive && enemy.hp <= 0 && game.party[i]) {
     const m = game.party[i];
@@ -4460,35 +4463,40 @@ function industryMachineRound(data,game,b){
   }
 }
 function absorbCompanionGuard(data,game,b,target,damage,{magic=false}={}){
-  const options=[];
+  const reactions=playerReactions(b), options=[];
+  if(reactions&&(!(damage>0)||b.playerCoverActionClock===(b.enemyActionClock??0)))return damage;
   for(let owner=0;owner<game.party.length;owner++){
-    if(game.party[owner].hp<=0)continue;
+    if(game.party[owner].hp<=0||reactions&&(!reactionActorAvailable(game,b,owner)||isAirborne(b,owner)))continue;
     for(const kind of ['companion','puppet','machine']){
       const unit=b.allies[owner][kind],ownerState=b.allies[owner];
-      let guard=unit?.guard;
+      let guard=unit?.guard, automatic=false;
       if(kind==='puppet'&&unit?.stagecraft&&activeDevice(unit)) {
-        const mayGuard=ownerState.coverRound!==b.round||!(ownerState.normalCoverCount>0);
         const authored=unit.stagecraftGuard;
         const rescue=stagecraftValue(passiveRules(data,game.party[owner]),'rescue');
-        if(mayGuard && (authored?.target===target && authored.remaining>0 || rescue>0 && game.party[target].hp<=battleMaxHp(data,game,b,target)*rescue))
+        const selected=authored?.target===target&&authored.remaining>0;
+        automatic=!selected;
+        const mayGuard=reactions?canPlayerCover(b,owner,automatic):ownerState.coverRound!==b.round||!(ownerState.normalCoverCount>0);
+        if(mayGuard && (selected || rescue>0 && game.party[target].hp<=battleMaxHp(data,game,b,target)*rescue))
           guard={target,remaining:1,placedClock:authored?.placedClock??unit.placedClock};
       }
       if(!unit?.hp||!guard?.remaining||guard.target!==target||guard.usedClock===b.enemyActionClock
-        ||unit.horizon&&b.allies[owner].horizonCoverRound===b.round)continue;
-      options.push({owner,kind,unit,guard});
+        ||!reactions&&unit.horizon&&b.allies[owner].horizonCoverRound===b.round
+        ||reactions&&!canPlayerCover(b,owner,automatic))continue;
+      options.push({owner,kind,unit,guard,automatic});
     }
     const decoy=b.allies[owner].decoy;
     if(decoy?.hp>0&&decoy.remaining>0&&decoy.uses>0&&decoy.target===target&&decoy.usedClock!==b.enemyActionClock)
-      options.push({owner,kind:'decoy',unit:decoy,guard:{placedClock:decoy.placedClock}});
+      options.push({owner,kind:'decoy',unit:decoy,guard:{placedClock:decoy.placedClock},automatic:false});
   }
-  if(!options.length||industryGuardActive(b)&&b.industryGuardRound===b.round)return damage;
-  if(industryGuardActive(b))b.industryGuardRound=b.round;
-  const chosen=options.sort((a,c)=>c.guard.placedClock-a.guard.placedClock||c.owner-a.owner)[0];
+  if(!options.length||!reactions&&industryGuardActive(b)&&b.industryGuardRound===b.round)return damage;
+  if(!reactions&&industryGuardActive(b))b.industryGuardRound=b.round;
+  const chosen=options.sort((a,c)=>(reactions?Number(a.automatic)-Number(c.automatic):0)||c.guard.placedClock-a.guard.placedClock||c.owner-a.owner)[0];
+  if(reactions)recordPlayerCover(b,chosen.owner,chosen.automatic);
   if(chosen.unit.horizon){
     const reduction=Math.min(.70,ruleNumber(data,game.party[chosen.owner],'horizon_pet_guard_cut'));
     const covered=Math.min(damage,Math.floor(chosen.unit.hp/(1-reduction)));
     chosen.unit.hp-=Math.max(1,Math.round(covered*(1-reduction)));
-    b.allies[chosen.owner].horizonCoverRound=b.round;
+    if(!reactions)b.allies[chosen.owner].horizonCoverRound=b.round;
     log(b,`${game.party[chosen.owner].name}の相棒が${covered}ダメージを引き受けた`);
     if(chosen.unit.hp<=0)delete b.allies[chosen.owner].companion;
     return damage-covered;
@@ -4511,12 +4519,12 @@ function absorbCompanionGuard(data,game,b,target,damage,{magic=false}={}){
         owner.mp=Math.min(maxMp(data,owner),owner.mp+recovered);
       }
     }
-  }else if(staged){
+  }else if(staged&&!reactions){
     const ownerState=b.allies[chosen.owner];
     if(ownerState.coverRound!==b.round){ownerState.coverRound=b.round;ownerState.normalCoverCount=0;ownerState.coverCount=0;}
     ownerState.coverCount=(ownerState.coverCount??0)+1;
     ownerState.normalCoverCount=(ownerState.normalCoverCount??0)+1;
-  }else chosen.guard.usedClock=b.enemyActionClock;
+  }else if(!staged) chosen.guard.usedClock=b.enemyActionClock;
   log(b,`${game.party[chosen.owner].name}の${chosen.kind==='companion'?'相棒':chosen.kind==='puppet'?'人形':chosen.kind==='machine'?'装置':'囮'}が${game.party[target].name}への${absorbed}ダメージを引き受けた`);
   if(chosen.unit.hp<=0)delete b.allies[chosen.owner][chosen.kind];
   if(chosen.kind==='decoy'&&chosen.unit.uses<=0)delete b.allies[chosen.owner].decoy;
@@ -4524,8 +4532,9 @@ function absorbCompanionGuard(data,game,b,target,damage,{magic=false}={}){
 }
 function finishCompanionEnemyAction(b){
   for(const ally of b.allies)for(const kind of ['companion','puppet','machine']){
-    const guard=ally[kind]?.guard;
-    if(guard&&--guard.remaining<=0)delete ally[kind].guard;
+    const unit=ally[kind],guard=unit?.guard;
+    if(playerReactions(b)&&(unit?.horizon||unit?.industry))continue;
+    if(guard&&--guard.remaining<=0)delete unit.guard;
   }
   for(const ally of b.allies)if(ally.decoy&&!ally.decoy.stagecraft&&--ally.decoy.remaining<=0)delete ally.decoy;
 }
@@ -4812,36 +4821,45 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   announce(namedAttack ?? magicName ?? '通常攻撃');
   const attackStatuses=redesigned?(skill.ailments??[]):[{id:skill?skill.status:enemy.status,rate:skill?skill.statusRate:enemy.statusRate}].filter(x=>x.id);
   const stanceReactions = [], gearReactions = [];
+  const reactions=playerReactions(b);
+  const coverEligible=!intent.sweep&&(!reactions||targets.length===1);
   for (const original of targets) {
     if (!enemy.sureHit && isAirborne(b,original)) {log(b,`${game.party[original].name}は空中で攻撃を避けた`);continue;}
     let t = original;
     let cover = 1;
     const bt = data.balance.battle;
     const magic = actionMagic;
-    const industryGuardSlot=!industryGuardActive(b)||b.industryGuardRound!==b.round;
-    const masterCover = !intent.sweep && industryGuardSlot ? masterCoverTarget(data, game, b, original, magic) : null;
-    if (masterCover && b.allies[masterCover.actor].horizonCoverRound!==b.round && chance(b, masterCover.rate)) {
+    const industryGuardSlot=reactions||!industryGuardActive(b)||b.industryGuardRound!==b.round;
+    const masterCover = coverEligible && industryGuardSlot ? masterCoverTarget(data, game, b, original, magic) : null;
+    if (masterCover && (reactions||b.allies[masterCover.actor].horizonCoverRound!==b.round) && chance(b, masterCover.rate)) {
       t = masterCover.actor;
-      if(industryGuardActive(b))b.industryGuardRound=b.round;
-      if(b.horizonMpBudget)b.allies[t].horizonCoverRound=b.round;
-        onMasterCover(data, game, b, t);
-        finalOnCover(b,t);
+      if(reactions)recordPlayerCover(b,t,masterCover.automatic);
+      else {
+        if(industryGuardActive(b))b.industryGuardRound=b.round;
+        if(b.horizonMpBudget)b.allies[t].horizonCoverRound=b.round;
+      }
+      onMasterCover(data, game, b, t);
+      finalOnCover(b,t);
       log(b, `${game.party[t].name}が${game.party[original].name}をかばった！`);
     }
     const coverRate = (j) => Math.min(0.9, Math.max(!data.basicJobRules && game.party[j].job === 'knight' ? bt.knight_cover_rate : 0, memberMods(data, game.party[j]).cover ?? 0));
-    const knight = !intent.sweep && industryGuardSlot && alive.find((j) => b.allies[j].horizonCoverRound!==b.round && j !== t && !isAirborne(b,j) && coverRate(j) > 0 && canAct(game, b, j)
+    const knight = coverEligible && industryGuardSlot && alive.find((j) => (reactions?canPlayerCover(b,j,true)&&reactionActorAvailable(game,b,j):b.allies[j].horizonCoverRound!==b.round) && j !== t && !isAirborne(b,j) && coverRate(j) > 0 && canAct(game, b, j)
       && !has(b.allies[j], 'skip_until_hit', data) && !has(b.allies[j], 'skip_once', data));
     if (!masterCover && knight !== false && knight != null && chance(b, coverRate(knight))) {
       t = knight; cover = 1 - bt.knight_cover_cut;
-      if(industryGuardActive(b))b.industryGuardRound=b.round;
-      if(b.horizonMpBudget)b.allies[t].horizonCoverRound=b.round;
+      if(reactions)recordPlayerCover(b,t,true);
+      else {
+        if(industryGuardActive(b))b.industryGuardRound=b.round;
+        if(b.horizonMpBudget)b.allies[t].horizonCoverRound=b.round;
+      }
       log(b, `${game.party[t].name}がかばった！`);
     }
     const target = game.party[t];
     if (target.hp <= 0) continue;
     const ta = b.allies[t];
     const ts = battleStats(data, game, b, t);
-    if (ta.counterRound !== b.round) { ta.counterRound = b.round; ta.counterCount = 0; }
+    if(reactions)prepareReactionRound(b,ta);
+    else if (ta.counterRound !== b.round) { ta.counterRound = b.round; ta.counterCount = 0; }
     const sharedCounterCap = data.basicJobRules?.caps?.counter_per_round ?? Infinity;
     const sureHit=Boolean(enemy.sureHit);
     const shadow=cloneDefense(b,t,{single:!intent.sweep,sureHit});
@@ -4850,17 +4868,23 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     if (!sureHit && !has(ta, 'noevade_noflee', data) && chance(b, Math.min(f(data, 'evasion_cap'), ts.evasion + targetedEvasion(b, t, e) + shadow.evasion + tacticsEvasion(b,t,e)))) {
       log(b, `${target.name}はひらりとかわした`);
       const retaliation = Math.min(f(data, 'evade_counter_cap'), battleAffix(data,target, 'EVA_COUNTER') / 100);
-      const skillCounter=Math.max(ruleNumber(data,target,'evasion_counter'),tacticsEvadeCounter(b,t));
-      gearReactions.push(() => {
-      if (enemy.hp > 0 && canAct(game, b, t) && ta.evadeCounterRound !== b.round
-        && ta.counterCount < sharedCounterCap && (skillCounter>0 || !magic && retaliation > 0 && chance(b, retaliation))) {
-        ta.evadeCounterRound = b.round;
-        ta.counterCount += 1;
-        ta.counteredEnemyClock=b.enemyActionClock;
-        // 回避反撃は一巡一回。初撃・技能準備・追撃・吸収・MP回復を呼び出さない。
+      const activeEvadeCounter=tacticsEvadeCounter(b,t);
+      const skillCounter=Math.max(ruleNumber(data,target,'evasion_counter'),activeEvadeCounter);
+      (reactions&&activeEvadeCounter>0?stanceReactions:gearReactions).push(() => {
+      if (enemy.hp > 0 && canAct(game, b, t) &&
+        (reactions ? reactionActorAvailable(game,b,t)&&!isAirborne(b,t)&&canPlayerCounter(b,t,!(activeEvadeCounter>0))
+          : ta.evadeCounterRound !== b.round && ta.counterCount < sharedCounterCap)
+        && (skillCounter>0 || !magic && retaliation > 0 && chance(b, retaliation))) {
+        if(reactions)recordPlayerCounter(b,t,!(activeEvadeCounter>0));
+        else {
+          ta.evadeCounterRound = b.round;
+          ta.counterCount += 1;
+          ta.counteredEnemyClock=b.enemyActionClock;
+        }
+        // 回避反撃は敵の行動ごとの反応。初撃・技能準備・追撃・吸収・MP回復を呼び出さない。
         const r = attackDamage(data, game, b, t, e, null,
           (skillCounter || f(data, 'evade_counter_power')) * (1 + (memberMods(data, target).counter_power ?? 0)),{reaction:true});
-        hitEnemy(data, game, b, t, e, r.damage, { ...r, prefix: `${target.name}の回避反撃！${describeHit(r)}` });
+        hitEnemy(data, game, b, t, e, r.damage, { ...r, prefix: `${target.name}の回避反撃！${describeHit(r)}`, ...(reactions?{allowKillEffects:false,playerReaction:true}:{}) });
       }
       });
       if (enemy.hp <= 0) break;
@@ -4932,7 +4956,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     }
     if(orderCut>0){if(ta.strategistOrder?.type==='guard')delete ta.strategistOrder;
       if(ta.strategistUltimate)delete ta.strategistUltimate.guard;}
-    const remaining=!intent.sweep&&t===original ? absorbCompanionGuard(data,game,b,t,dmg,{magic}) : dmg;
+    const remaining=coverEligible&&t===original ? absorbCompanionGuard(data,game,b,t,dmg,{magic}) : dmg;
     if(remaining>0){
       let parts;
       if(shieldParts?.length){
@@ -5002,26 +5026,35 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     stanceReactions.push(() => {
     if (enemy.hp > 0 && counterStance && (!counterStance.direct||target.hp<beforeHp) && canAct(game, b, t)
       && !['sleep', 'freeze', 'stun', 'petrify', 'paralysis', 'confusion', 'charm'].some(id => ta.statuses[id])) {
-      if (ta.counterRound !== b.round) { ta.counterRound = b.round; ta.counterCount = 0; }
-      if ((ta.counterCount ?? 0) < Math.min(sharedCounterCap, counterStance.limit ?? 1)) {
-        ta.counterCount = (ta.counterCount ?? 0) + 1;
-        ta.counteredEnemyClock=b.enemyActionClock;
+      if (reactions ? canPlayerCounter(b,t,false)
+        : (ta.counterCount ?? 0) < Math.min(sharedCounterCap, counterStance.limit ?? 1)) {
+        if(reactions)recordPlayerCounter(b,t,false);
+        else {
+          if (ta.counterRound !== b.round) { ta.counterRound = b.round; ta.counterCount = 0; }
+          ta.counterCount = (ta.counterCount ?? 0) + 1;
+          ta.counteredEnemyClock=b.enemyActionClock;
+        }
         const bonus=ta.stance?.mode==='guard'?ruleNumber(data,target,'guard_counter_bonus'):0;
         const skill = { id: 'reaction', kind: 'attack', elements: counterStance.element ? [counterStance.element] : [],
           effect: { master: true, base: 'weapon', m: counterStance.m*(1+bonus), element: counterStance.element, hits: [1], tags: ['reaction'] } };
-        const result = attackDamage(data, game, b, t, e, skill, 1);
-        hitEnemy(data, game, b, t, e, result.damage, { ...result, prefix: `${target.name}の反撃！` });
+        const result = attackDamage(data, game, b, t, e, skill, 1,{reaction:Boolean(reactions)});
+        hitEnemy(data, game, b, t, e, result.damage, { ...result, prefix: `${target.name}の反撃！`, ...(reactions?{allowKillEffects:false,playerReaction:true}:{}) });
+        if(reactions&&counterStance.once) { ta.masterCounterUsed = true; delete ta.masterCounter; }
       }
     }
-    if (counterStance?.once && (!counterStance.direct||target.hp<beforeHp)) { ta.masterCounterUsed = true; delete ta.masterCounter; }
+    if (!reactions&&counterStance?.once && (!counterStance.direct||target.hp<beforeHp)) { ta.masterCounterUsed = true; delete ta.masterCounter; }
     });
     gearReactions.push(() => {
-    if (!magic && !isAirborne(b,t) && enemy.hp > 0 && canAct(game,b,t) && ta.counterCount < sharedCounterCap
-      && (!counterStance || ta.counterCount < (counterStance.limit ?? 1)) && chance(b, counter)) {
-      ta.counterCount += 1;
-      ta.counteredEnemyClock=b.enemyActionClock;
+    if (!magic && !isAirborne(b,t) && enemy.hp > 0 && canAct(game,b,t)
+      && (reactions?reactionActorAvailable(game,b,t)&&canPlayerCounter(b,t,true)
+          : ta.counterCount < sharedCounterCap && (!counterStance || ta.counterCount < (counterStance.limit ?? 1))) && chance(b, counter)) {
+      if(reactions)recordPlayerCounter(b,t,true);
+      else {
+        ta.counterCount += 1;
+        ta.counteredEnemyClock=b.enemyActionClock;
+      }
       const r = attackDamage(data, game, b, t, e, null, f(data, 'counter_power') * (1 + (memberMods(data, target).counter_power ?? 0)),{reaction:true});
-      hitEnemy(data, game, b, t, e, r.damage, { ...r, prefix: `${target.name}の反撃！${describeHit(r)}` });
+      hitEnemy(data, game, b, t, e, r.damage, { ...r, prefix: `${target.name}の反撃！${describeHit(r)}`, ...(reactions?{allowKillEffects:false,playerReaction:true}:{}) });
     }
     });
     if (enemy.hp <= 0) break;
@@ -5034,8 +5067,8 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     react:(actor,target,counter)=>{
       const skill={id:'blessing_reaction',kind:'attack',elements:[counter.element],effect:{master:true,base:counter.base,m:counter.m,
         element:counter.element,tags:['reaction','qigong'],rules:{no_weapon_power:true},hits:[1]}};
-      const result=attackDamage(data,game,b,actor,target,skill,1);
-      hitEnemy(data,game,b,actor,target,result.damage,{...result,prefix:`${game.party[actor].name}の加護が反照した！`});
+      const result=attackDamage(data,game,b,actor,target,skill,1,{reaction:Boolean(reactions)});
+      hitEnemy(data,game,b,actor,target,result.damage,{...result,prefix:`${game.party[actor].name}の加護が反照した！`,...(reactions?{allowKillEffects:false,playerReaction:true}:{})});
     },
   });
   for (const react of gearReactions) react();
