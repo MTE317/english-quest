@@ -835,6 +835,14 @@ body:has(.battle-screen) { background: #10171e; }
   --enemy-art-size: 64px;
   --enemy-question-size: 40px;
 }
+.battle-screen .battle-enemies.single-row .battle-enemy:has(.battle-enemy-sprite[src*="/map3_bounty_"]) {
+  --enemy-art-size: 72px;
+  --enemy-question-size: 45px;
+}
+.battle-screen .battle-enemies.single-row .battle-enemy:has(.battle-enemy-sprite[src*="/map3_pearl_klav.png"]) {
+  --enemy-art-size: 64px;
+  --enemy-question-size: 40px;
+}
 .battle-screen .battle-enemies.single-row .battle-enemy-icon {
   min-height: 76px;
 }
