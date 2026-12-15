@@ -1,0 +1,49 @@
+name: Post-694 matched route and arena pilot
+on:
+  push:
+    branches: [codex/eq694-routes]
+    paths: ['.github/workflows/post694-routes.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        star: [1, 2, 3, 4, 5, 6, 7, arena]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover pinned natural snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16882578890/zip" > corpus.zip
+          unzip -q corpus.zip natural.jsonl.gz
+      - name: Replay current rules at 80% first
+        env:
+          STAR: ${{ matrix.star }}
+        run: |
+          if [ "$STAR" = arena ]; then
+            (cd game && node --test tests/job-arena-v2-combat.test.js)
+            for salt in 6832501 6832502; do
+              node game/verification/post694/arena.mjs natural.jsonl.gz 80 "$salt" 4 > "arena-80-$salt.jsonl"
+            done
+          else
+            for salt in 6832301 6832302; do
+              node game/verification/post694/route.mjs natural.jsonl.gz "$STAR" 80 "$salt" 1 > "route-80-$salt.jsonl"
+              node game/verification/post694/route.mjs natural.jsonl.gz "$STAR" 80 "$salt" 1 guard-opening > "guard-80-$salt.jsonl"
+            done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: post694-pilot-${{ matrix.star }}
+          path: '*.jsonl'
+          if-no-files-found: error
