@@ -1,0 +1,129 @@
+name: STEP2 enemy concepts natural progression
+on:
+  push:
+    branches: [codex/eq683-step2-natural, codex/eq683-step2]
+    paths:
+      - '.github/workflows/enemy-concepts-step2-natural.yml'
+      - 'game/verification/enemy-concepts-step2/natural*'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: eq683-natural-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [standard]
+        rate: [80]
+        seed: [1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover pre-concepts configuration only
+        run: |
+          git fetch --no-tags --depth=1 origin 6d469baf0b0d1abb989cef34e02a0b3732c83564
+          git show FETCH_HEAD:data/balance.json > "$RUNNER_TEMP/eq683-pre-balance.json"
+      - name: Replay native public campaign
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+          RATE: ${{ matrix.rate }}
+          START: ${{ matrix.seed }}
+        run: |
+          export EQ683_PRE_BALANCE="$RUNNER_TEMP/eq683-pre-balance.json"
+          mkdir -p results
+          for arm in current pre-concepts hp mp mnd combo; do
+            node game/verification/enemy-concepts-step2/natural-run.mjs "$arm" "$PROFILE" "$START" 1 25 "$RATE" | gzip -c > "results/$arm.json.gz"
+            python3 -c 'import gzip,json,sys; d=json.load(gzip.open(sys.argv[1])); assert len(d["results"][sys.argv[2]]["runs"])==int(sys.argv[3]); assert all(r["eq683"]["arm"]==sys.argv[4] for r in d["results"][sys.argv[2]]["runs"])' "results/$arm.json.gz" "$PROFILE" 1 "$arm"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: natural-smoke
+          path: results/*.json.gz
+          if-no-files-found: error
+  baseline:
+    needs: pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [beginner, standard, expert]
+        rate: [65, 80, 95]
+        seed: [1, 401, 701, 1001]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover pre-concepts configuration only
+        run: |
+          git fetch --no-tags --depth=1 origin 6d469baf0b0d1abb989cef34e02a0b3732c83564
+          git show FETCH_HEAD:data/balance.json > "$RUNNER_TEMP/eq683-pre-balance.json"
+      - name: Replay native public campaign
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+          RATE: ${{ matrix.rate }}
+          START: ${{ matrix.seed }}
+        run: |
+          export EQ683_PRE_BALANCE="$RUNNER_TEMP/eq683-pre-balance.json"
+          mkdir -p results
+          for arm in current pre-concepts; do
+            node game/verification/enemy-concepts-step2/natural-run.mjs "$arm" "$PROFILE" "$START" 3 300 "$RATE" | gzip -c > "results/$arm.json.gz"
+            python3 -c 'import gzip,json,sys; d=json.load(gzip.open(sys.argv[1])); assert len(d["results"][sys.argv[2]]["runs"])==int(sys.argv[3]); assert all(r["eq683"]["arm"]==sys.argv[4] for r in d["results"][sys.argv[2]]["runs"])' "results/$arm.json.gz" "$PROFILE" 3 "$arm"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: natural-base-${{ matrix.profile }}-${{ matrix.rate }}-${{ matrix.seed }}
+          path: results/*.json.gz
+          if-no-files-found: error
+  player-side:
+    needs: pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [standard, expert]
+        rate: [80]
+        seed: [1, 401, 701, 1001]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover pre-concepts configuration only
+        run: |
+          git fetch --no-tags --depth=1 origin 6d469baf0b0d1abb989cef34e02a0b3732c83564
+          git show FETCH_HEAD:data/balance.json > "$RUNNER_TEMP/eq683-pre-balance.json"
+      - name: Replay native public campaign
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+          RATE: ${{ matrix.rate }}
+          START: ${{ matrix.seed }}
+        run: |
+          export EQ683_PRE_BALANCE="$RUNNER_TEMP/eq683-pre-balance.json"
+          mkdir -p results
+          for arm in hp mp mnd combo; do
+            node game/verification/enemy-concepts-step2/natural-run.mjs "$arm" "$PROFILE" "$START" 3 300 "$RATE" | gzip -c > "results/$arm.json.gz"
+            python3 -c 'import gzip,json,sys; d=json.load(gzip.open(sys.argv[1])); assert len(d["results"][sys.argv[2]]["runs"])==int(sys.argv[3]); assert all(r["eq683"]["arm"]==sys.argv[4] for r in d["results"][sys.argv[2]]["runs"])' "results/$arm.json.gz" "$PROFILE" 3 "$arm"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: natural-player-${{ matrix.profile }}-${{ matrix.rate }}-${{ matrix.seed }}
+          path: results/*.json.gz
+          if-no-files-found: error
