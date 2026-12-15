@@ -16,8 +16,8 @@
 ## 比較手順（STEP3）
 
 1. リポジトリ直下で `python -m http.server 8000` を実行し、`http://localhost:8000/docs/design/monster-sprite-refresh/compare.html` を開く。
-2. 既定は同階層の `pilot.json`。差し替えるときは `?manifest=docs/design/monster-sprite-refresh/…json`。manifest は `{"sprites":[{"id":"A01","tier":"normal","before":"game/…","after":"docs/…"}],"arenaReferences":["game/…"]}`。画像パスはrepo相対。名前や弱点を載せない。闘技場参照は折りたたみを開いたときだけ読み込む。
-3. 暗色・明色とPC・スマートフォン幅の両方で確認。通常の戦闘グリッドは48px、出題中30pxが上限。単列では48/64/72px、出題中30/40/45pxの上限がある。敵詳細は最大76×64px、図鑑一覧は48px・詳細64px。いずれも `image-rendering: pixelated`。敵詳細のビューワーは正方形画像を高さ64pxに合わせた近似。
+2. 既定は同階層の `pilot.json`。差し替えるときは `?manifest=docs/design/monster-sprite-refresh/…json`。manifest は `{"sprites":[{"id":"A01","tier":"normal","before":"game/…","after":"docs/…"}],"arenaReferences":["game/…"]}`。画像パスはrepo相対。表示上の例外は `display` で `normal` / `strong`（中ボス表示）/ `boss` を指定。通常敵だけでなく強敵も中ボス扱いでなければ通常サイズ。名前や弱点を載せない。闘技場参照は折りたたみを開いたときだけ読み込む。
+3. 暗色・明色とPC・スマートフォン幅の両方で確認。通常の戦闘グリッドは48px、出題中30pxが上限。単列では通常48px・中ボス64px・ボス72px、出題中は順に30/40/45pxの上限がある。敵詳細は最大76×64px、図鑑一覧は48px・詳細64px。いずれも `image-rendering: pixelated`。敵詳細のビューワーは正方形画像を高さ64pxに合わせた近似。
 4. 2倍の比較で輪郭や階調、小表示でキャラクター判別、混成表示で群の中の見分けやすさを確認する。混成表示はUIの密度確認のみで、実際の出現編成を示さない。画像の評価はケースごとに採用・修正・保留へ分ける。見た目の承認後にMAP単位の差し替えへ進む。
 
 `python docs/design/monster-sprite-refresh/validate.py docs/design/monster-sprite-refresh/pilot.json`（Pillowが必要）でデコード、サイズ、RGBA、二値透過、余白、重複コードを確認する。光源・色・シルエット・視認性は目視の判定を別途付ける。
