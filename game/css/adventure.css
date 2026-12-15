@@ -74,7 +74,7 @@
 .quest-ui .hero-action { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: auto; min-width: 190px; margin: 22px 0 0; padding-inline: 23px; }
 .hero-action span { font-size: 1.15rem; }
 .quest-ui .town-status {
-  align-self: stretch; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0;
+  align-self: stretch; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0;
   margin: 22px 0 0; width: min(100%, 460px); padding: 9px 0; background: #0b172bdc; border: 1px solid #9b865b8c; border-radius: 5px;
 }
 .town-status > div { padding-inline: 14px; }
