@@ -12,11 +12,11 @@ import { availableJobs } from '../../js/growth.js';
 import { equipmentWeight } from '../../js/equipment-weight.js';
 import { maxHp,maxMp } from '../../js/character.js';
 
-const [path,samplesArg='2',perCellArg='2']=process.argv.slice(2);
+const [path,samplesArg='2',perCellArg='2',scope='full']=process.argv.slice(2);
 const samples=Number(samplesArg),perCell=Number(perCellArg);
 assert(path&&samples>0&&perCell>0);
 const data=await loadLiveData();
-const input=readSnapshots(path).filter(s=>s.profile==='standard'&&!s.diary);
+const input=readSnapshots(path).filter(s=>s.profile==='standard'&&!s.diary&&(scope!=='screen'||s.composition==='balanced'&&[1,4,7].includes(s.star)&&['S0','S2'].includes(s.stage)));
 const rules=activeWorldEnemyCombatRules(data);
 const seen=new Set(), quotas=new Map();
 for(const s of input){
@@ -44,7 +44,7 @@ for(const s of input){
   }
   if(!chosen){console.log(JSON.stringify({kind:'coverage',coverage:'no-legal-formation',key:k,partySeed:s.partySeed,enemyRole}));continue;}
   const {f,node}=chosen;
-  for(const accuracy of [.65,.8,.95,1])for(let i=0;i<samples;i++){
+  for(const accuracy of (scope==='screen'?[.8]:[.65,.8,.95,1]))for(let i=0;i<samples;i++){
    const seed=seedFor('694-natural-tactic',identity,enemyRole,i);
    for(const agent of ['basic','tactical']){
     const live=structuredClone(g);
