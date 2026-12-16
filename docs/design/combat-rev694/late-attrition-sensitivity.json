@@ -1,0 +1,158 @@
+{
+  "65": {
+    "accuracy": 65,
+    "expeditions": 32,
+    "traversed": 1,
+    "wiped": 31,
+    "bossReached": 2,
+    "midbossReached": 32,
+    "bossWon": 1,
+    "midbossWon": 3,
+    "fixed": {
+      "boss": {
+        "sample": 2,
+        "hpPctAtStart": 80.0,
+        "mpPctAtStart": 24.62,
+        "actual": {
+          "win": 1,
+          "loss": 1,
+          "timeout": 0,
+          "openingDamagePct": 23.18,
+          "questionsMean": 33
+        },
+        "hp": {
+          "win": 0,
+          "loss": 2,
+          "timeout": 0,
+          "openingDamagePct": 24.57,
+          "questionsMean": 25.5
+        },
+        "mp": {
+          "win": 1,
+          "loss": 1,
+          "timeout": 0,
+          "openingDamagePct": 22.71,
+          "questionsMean": 35.5
+        },
+        "all": {
+          "win": 1,
+          "loss": 1,
+          "timeout": 0,
+          "openingDamagePct": 24.36,
+          "questionsMean": 38.5
+        }
+      },
+      "midboss": {
+        "sample": 32,
+        "hpPctAtStart": 89.88,
+        "mpPctAtStart": 50.55,
+        "actual": {
+          "win": 3,
+          "loss": 29,
+          "timeout": 0,
+          "openingDamagePct": 46.45,
+          "questionsMean": 19.44
+        },
+        "hp": {
+          "win": 4,
+          "loss": 28,
+          "timeout": 0,
+          "openingDamagePct": 47.58,
+          "questionsMean": 20.88
+        },
+        "mp": {
+          "win": 4,
+          "loss": 28,
+          "timeout": 0,
+          "openingDamagePct": 47.28,
+          "questionsMean": 19.09
+        },
+        "all": {
+          "win": 4,
+          "loss": 28,
+          "timeout": 0,
+          "openingDamagePct": 47.77,
+          "questionsMean": 19.62
+        }
+      }
+    }
+  },
+  "95": {
+    "accuracy": 95,
+    "expeditions": 32,
+    "traversed": 4,
+    "wiped": 28,
+    "bossReached": 10,
+    "midbossReached": 32,
+    "bossWon": 4,
+    "midbossWon": 11,
+    "fixed": {
+      "boss": {
+        "sample": 10,
+        "hpPctAtStart": 73.0,
+        "mpPctAtStart": 35.87,
+        "actual": {
+          "win": 4,
+          "loss": 6,
+          "timeout": 0,
+          "openingDamagePct": 15.56,
+          "questionsMean": 26.6
+        },
+        "hp": {
+          "win": 6,
+          "loss": 4,
+          "timeout": 0,
+          "openingDamagePct": 19.73,
+          "questionsMean": 34.8
+        },
+        "mp": {
+          "win": 6,
+          "loss": 4,
+          "timeout": 0,
+          "openingDamagePct": 15.78,
+          "questionsMean": 27.6
+        },
+        "all": {
+          "win": 10,
+          "loss": 0,
+          "timeout": 0,
+          "openingDamagePct": 17.19,
+          "questionsMean": 34.9
+        }
+      },
+      "midboss": {
+        "sample": 32,
+        "hpPctAtStart": 91.31,
+        "mpPctAtStart": 59.5,
+        "actual": {
+          "win": 11,
+          "loss": 21,
+          "timeout": 0,
+          "openingDamagePct": 42.39,
+          "questionsMean": 19.47
+        },
+        "hp": {
+          "win": 8,
+          "loss": 24,
+          "timeout": 0,
+          "openingDamagePct": 44.5,
+          "questionsMean": 19.41
+        },
+        "mp": {
+          "win": 12,
+          "loss": 20,
+          "timeout": 0,
+          "openingDamagePct": 41.56,
+          "questionsMean": 18.97
+        },
+        "all": {
+          "win": 9,
+          "loss": 23,
+          "timeout": 0,
+          "openingDamagePct": 44.05,
+          "questionsMean": 18.88
+        }
+      }
+    }
+  }
+}

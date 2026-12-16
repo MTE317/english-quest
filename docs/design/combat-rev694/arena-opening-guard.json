@@ -1,0 +1,106 @@
+{
+  "totals": {
+    "opening-observe": {
+      "n": 224,
+      "loss": 207,
+      "win": 17,
+      "guards": 0,
+      "questions": 30.27232,
+      "beforeFirstInputHpLostPct": 0.81753,
+      "beforeFirstInputKnockouts": 0.04911,
+      "enemiesBeforeFirstAlly": 0.05804,
+      "initialDamagePct": 27.61964,
+      "endingKnockouts": 5.67857,
+      "itemsUsed": 5.46875,
+      "hpSpent": 1836.25,
+      "mpSpent": 121.99554
+    },
+    "guard-opening": {
+      "n": 224,
+      "loss": 205,
+      "win": 19,
+      "guards": 2.53571,
+      "questions": 32.63839,
+      "beforeFirstInputHpLostPct": 0.81753,
+      "beforeFirstInputKnockouts": 0.04911,
+      "enemiesBeforeFirstAlly": 0.05804,
+      "initialDamagePct": 24.91842,
+      "endingKnockouts": 5.64286,
+      "itemsUsed": 5.58482,
+      "hpSpent": 1849.18304,
+      "mpSpent": 125.74554
+    },
+    "winToLoss": 4,
+    "lossToWin": 6
+  },
+  "bySalt": {
+    "6832501": {
+      "opening-observe": {
+        "n": 112,
+        "loss": 104,
+        "win": 8,
+        "guards": 0,
+        "questions": 29.9375,
+        "beforeFirstInputHpLostPct": 1.09086,
+        "beforeFirstInputKnockouts": 0.0625,
+        "enemiesBeforeFirstAlly": 0.0625,
+        "initialDamagePct": 27.96325,
+        "endingKnockouts": 5.6875,
+        "itemsUsed": 5.50893,
+        "hpSpent": 1835.88393,
+        "mpSpent": 120.4375
+      },
+      "guard-opening": {
+        "n": 112,
+        "loss": 103,
+        "win": 9,
+        "guards": 2.5,
+        "questions": 32.33036,
+        "beforeFirstInputHpLostPct": 1.09086,
+        "beforeFirstInputKnockouts": 0.0625,
+        "enemiesBeforeFirstAlly": 0.0625,
+        "initialDamagePct": 24.86366,
+        "endingKnockouts": 5.67857,
+        "itemsUsed": 5.50893,
+        "hpSpent": 1849.76786,
+        "mpSpent": 125.27679
+      },
+      "winToLoss": 2,
+      "lossToWin": 3
+    },
+    "6832502": {
+      "opening-observe": {
+        "n": 112,
+        "loss": 103,
+        "win": 9,
+        "guards": 0,
+        "questions": 30.60714,
+        "beforeFirstInputHpLostPct": 0.5442,
+        "beforeFirstInputKnockouts": 0.03571,
+        "enemiesBeforeFirstAlly": 0.05357,
+        "initialDamagePct": 27.27603,
+        "endingKnockouts": 5.66964,
+        "itemsUsed": 5.42857,
+        "hpSpent": 1836.61607,
+        "mpSpent": 123.55357
+      },
+      "guard-opening": {
+        "n": 112,
+        "loss": 102,
+        "win": 10,
+        "guards": 2.57143,
+        "questions": 32.94643,
+        "beforeFirstInputHpLostPct": 0.5442,
+        "beforeFirstInputKnockouts": 0.03571,
+        "enemiesBeforeFirstAlly": 0.05357,
+        "initialDamagePct": 24.97318,
+        "endingKnockouts": 5.60714,
+        "itemsUsed": 5.66071,
+        "hpSpent": 1848.59821,
+        "mpSpent": 126.21429
+      },
+      "winToLoss": 2,
+      "lossToWin": 3
+    }
+  }
+}

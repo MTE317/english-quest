@@ -1,0 +1,137 @@
+{
+  "actualRoute": {
+    "n": 32,
+    "traversed": 1,
+    "wiped": 31,
+    "bossReached": 5,
+    "midbossReached": 32,
+    "bossWon": 1,
+    "midbossWon": 5
+  },
+  "fixedBattles": {
+    "boss": {
+      "entry": {
+        "avgHpPct": 80.793,
+        "avgMpPct": 34.688,
+        "avgKnockouts": 0,
+        "avgPriorBattles": 9
+      },
+      "arms": {
+        "actual": {
+          "n": 5,
+          "wins": 1,
+          "losses": 4,
+          "timeouts": 0,
+          "lossToWin": 0,
+          "initialDamagePct": 22.718,
+          "questions": 28.2,
+          "hpSpent": 7817.4,
+          "mpSpent": 194,
+          "endingKnockouts": 5,
+          "itemsUsed": 2.8
+        },
+        "hp": {
+          "n": 5,
+          "wins": 3,
+          "losses": 2,
+          "timeouts": 0,
+          "lossToWin": 2,
+          "initialDamagePct": 18.839,
+          "questions": 43.2,
+          "hpSpent": 11305.6,
+          "mpSpent": 299,
+          "endingKnockouts": 3.6,
+          "itemsUsed": 2.8
+        },
+        "mp": {
+          "n": 5,
+          "wins": 3,
+          "losses": 2,
+          "timeouts": 0,
+          "lossToWin": 2,
+          "initialDamagePct": 24.867,
+          "questions": 32.2,
+          "hpSpent": 7878.8,
+          "mpSpent": 291.4,
+          "endingKnockouts": 3.4,
+          "itemsUsed": 0.4
+        },
+        "all": {
+          "n": 5,
+          "wins": 4,
+          "losses": 1,
+          "timeouts": 0,
+          "lossToWin": 3,
+          "initialDamagePct": 22.028,
+          "questions": 40,
+          "hpSpent": 10180,
+          "mpSpent": 372.8,
+          "endingKnockouts": 2.4,
+          "itemsUsed": 0.8
+        }
+      }
+    },
+    "midboss": {
+      "entry": {
+        "avgHpPct": 91.606,
+        "avgMpPct": 55.315,
+        "avgKnockouts": 0,
+        "avgPriorBattles": 4
+      },
+      "arms": {
+        "actual": {
+          "n": 32,
+          "wins": 5,
+          "losses": 27,
+          "timeouts": 0,
+          "lossToWin": 0,
+          "initialDamagePct": 45.042,
+          "questions": 19.969,
+          "hpSpent": 7508.719,
+          "mpSpent": 141.562,
+          "endingKnockouts": 5.156,
+          "itemsUsed": 5.75
+        },
+        "hp": {
+          "n": 32,
+          "wins": 7,
+          "losses": 25,
+          "timeouts": 0,
+          "lossToWin": 2,
+          "initialDamagePct": 44.942,
+          "questions": 20.406,
+          "hpSpent": 7908.594,
+          "mpSpent": 145.625,
+          "endingKnockouts": 4.938,
+          "itemsUsed": 5.844
+        },
+        "mp": {
+          "n": 32,
+          "wins": 6,
+          "losses": 26,
+          "timeouts": 0,
+          "lossToWin": 1,
+          "initialDamagePct": 42.328,
+          "questions": 19.625,
+          "hpSpent": 7425.094,
+          "mpSpent": 153.531,
+          "endingKnockouts": 4.969,
+          "itemsUsed": 5.688
+        },
+        "all": {
+          "n": 32,
+          "wins": 7,
+          "losses": 25,
+          "timeouts": 0,
+          "lossToWin": 2,
+          "initialDamagePct": 42.835,
+          "questions": 20.281,
+          "hpSpent": 7971.625,
+          "mpSpent": 164.156,
+          "endingKnockouts": 4.812,
+          "itemsUsed": 5.688
+        }
+      }
+    }
+  }
+}

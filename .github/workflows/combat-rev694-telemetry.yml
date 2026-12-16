@@ -1,0 +1,61 @@
+name: STEP2 four-revision native telemetry sample
+on:
+  push:
+    branches: [codex/eq694-four-stages]
+    paths: ['.github/workflows/combat-rev694-telemetry.yml']
+  workflow_dispatch:
+permissions: {contents: read, actions: read}
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16882578890/zip" > corpus.zip
+          unzip -q corpus.zip natural.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with: {name: rev694-snapshot-corpus, path: natural.jsonl.gz, if-no-files-found: error}
+  run:
+    needs: corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 3, 6, 9, 12, 15, 18, 21]
+        engine:
+          - {id: pre, sha: 'd6cd19ff568b7fb7e9aece8e9c12a91415752ab8'}
+          - {id: concept, sha: '58306440e4b590da00fbba8351681fb1b4f6a98a'}
+          - {id: fix, sha: '63d2dead7d8f3ef5998a0e58d81cff6d65549598'}
+          - {id: live, sha: '335c096d2c8042a4ac9e0800690fe3409f5b3bae'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: harness}
+      - uses: actions/checkout@v4
+        with:
+          path: engine
+          ref: ${{ matrix.engine.sha }}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/download-artifact@v4
+        with: {name: rev694-snapshot-corpus, path: engine}
+      - name: Replay pinned engine and role-appropriate representative formation
+        env:
+          SHARD: ${{ matrix.shard }}
+          STAGE: ${{ matrix.engine.id }}
+        run: |
+          mkdir -p engine/game/verification/combat-rev694 engine/docs/design/enemy-action-counts-20261215
+          cp harness/game/verification/combat-rev694/stages-run.mjs engine/game/verification/combat-rev694/
+          cp harness/docs/design/enemy-action-counts-20261215/review.json engine/docs/design/enemy-action-counts-20261215/
+          cd engine
+          python3 ../harness/game/verification/combat-rev694/stages-instrument.py
+          node game/verification/combat-rev694/stages-run.mjs "$SHARD" 24 2 seedA natural.jsonl.gz > "stage-$STAGE-seedA-$SHARD.jsonl"
+          node game/verification/combat-rev694/stages-run.mjs "$SHARD" 24 2 seedB natural.jsonl.gz > "stage-$STAGE-seedB-$SHARD.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rev694-telemetry-${{ matrix.engine.id }}-${{ matrix.shard }}
+          path: engine/stage-*.jsonl
+          if-no-files-found: error

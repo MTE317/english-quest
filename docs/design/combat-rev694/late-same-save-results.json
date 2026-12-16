@@ -1,0 +1,365 @@
+{
+  "accuracy": 80,
+  "noStudyDiary": true,
+  "engine": "335c096d2c8042a4ac9e0800690fe3409f5b3bae",
+  "workflow": 49777236724,
+  "fullCoverage": true,
+  "artifacts": {
+    "5-6832301": "16989898189",
+    "5-6832302": "16988163261",
+    "7-6832301": "16988666039",
+    "7-6832302": "16987588341"
+  },
+  "strata": {
+    "5": {
+      "expeditions": 480,
+      "clear": 176,
+      "wipe": 270,
+      "byRole": {
+        "boss": {
+          "n": 89,
+          "avgOpeningHPpct": 80.061,
+          "avgOpeningMPpct": 25.131,
+          "arms": {
+            "actual": {
+              "wins": 8,
+              "losses": 81,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 12.011,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "hp": {
+              "wins": 6,
+              "losses": 83,
+              "unresolved": 0,
+              "lossToWin": 1,
+              "winToLoss": 3,
+              "questionsMean": 12.798,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "mp": {
+              "wins": 7,
+              "losses": 82,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 1,
+              "questionsMean": 12.461,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "all": {
+              "wins": 6,
+              "losses": 83,
+              "unresolved": 0,
+              "lossToWin": 2,
+              "winToLoss": 4,
+              "questionsMean": 13.337,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "focus": {
+              "wins": 8,
+              "losses": 81,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 11.944,
+              "openingPreInputHPpctMean": 0,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "defend": {
+              "wins": 8,
+              "losses": 81,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 12.056,
+              "openingPreInputHPpctMean": 0,
+              "casesGuardPolicyChanged": 1,
+              "guardPolicyReplacementActions": 1
+            },
+            "combined": {
+              "wins": 8,
+              "losses": 81,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 11.989,
+              "openingPreInputHPpctMean": 0,
+              "casesGuardPolicyChanged": 1,
+              "guardPolicyReplacementActions": 1
+            }
+          }
+        },
+        "midboss": {
+          "n": 67,
+          "avgOpeningHPpct": 86.701,
+          "avgOpeningMPpct": 35.955,
+          "arms": {
+            "actual": {
+              "wins": 7,
+              "losses": 60,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 18.403,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "hp": {
+              "wins": 7,
+              "losses": 60,
+              "unresolved": 0,
+              "lossToWin": 2,
+              "winToLoss": 2,
+              "questionsMean": 18.94,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "mp": {
+              "wins": 8,
+              "losses": 59,
+              "unresolved": 0,
+              "lossToWin": 2,
+              "winToLoss": 1,
+              "questionsMean": 19.104,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "all": {
+              "wins": 10,
+              "losses": 57,
+              "unresolved": 0,
+              "lossToWin": 5,
+              "winToLoss": 2,
+              "questionsMean": 19.761,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "focus": {
+              "wins": 8,
+              "losses": 59,
+              "unresolved": 0,
+              "lossToWin": 2,
+              "winToLoss": 1,
+              "questionsMean": 18.358,
+              "openingPreInputHPpctMean": 0.045,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "defend": {
+              "wins": 8,
+              "losses": 59,
+              "unresolved": 0,
+              "lossToWin": 1,
+              "winToLoss": 0,
+              "questionsMean": 18.493,
+              "openingPreInputHPpctMean": 0.045,
+              "casesGuardPolicyChanged": 3,
+              "guardPolicyReplacementActions": 3
+            },
+            "combined": {
+              "wins": 8,
+              "losses": 59,
+              "unresolved": 0,
+              "lossToWin": 2,
+              "winToLoss": 1,
+              "questionsMean": 18.463,
+              "openingPreInputHPpctMean": 0.045,
+              "casesGuardPolicyChanged": 4,
+              "guardPolicyReplacementActions": 5
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "expeditions": 32,
+      "clear": 1,
+      "wipe": 31,
+      "byRole": {
+        "boss": {
+          "n": 5,
+          "avgOpeningHPpct": 80.793,
+          "avgOpeningMPpct": 34.688,
+          "arms": {
+            "actual": {
+              "wins": 1,
+              "losses": 4,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 28.2,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "hp": {
+              "wins": 3,
+              "losses": 2,
+              "unresolved": 0,
+              "lossToWin": 2,
+              "winToLoss": 0,
+              "questionsMean": 43.2,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "mp": {
+              "wins": 3,
+              "losses": 2,
+              "unresolved": 0,
+              "lossToWin": 2,
+              "winToLoss": 0,
+              "questionsMean": 32.2,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "all": {
+              "wins": 4,
+              "losses": 1,
+              "unresolved": 0,
+              "lossToWin": 3,
+              "winToLoss": 0,
+              "questionsMean": 40,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "focus": {
+              "wins": 1,
+              "losses": 4,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 28.2,
+              "openingPreInputHPpctMean": 0,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "defend": {
+              "wins": 1,
+              "losses": 4,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 28.2,
+              "openingPreInputHPpctMean": 0,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "combined": {
+              "wins": 1,
+              "losses": 4,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 28.2,
+              "openingPreInputHPpctMean": 0,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            }
+          }
+        },
+        "midboss": {
+          "n": 32,
+          "avgOpeningHPpct": 91.606,
+          "avgOpeningMPpct": 55.315,
+          "arms": {
+            "actual": {
+              "wins": 5,
+              "losses": 27,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 19.969,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "hp": {
+              "wins": 7,
+              "losses": 25,
+              "unresolved": 0,
+              "lossToWin": 2,
+              "winToLoss": 0,
+              "questionsMean": 20.406,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "mp": {
+              "wins": 6,
+              "losses": 26,
+              "unresolved": 0,
+              "lossToWin": 1,
+              "winToLoss": 0,
+              "questionsMean": 19.625,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "all": {
+              "wins": 7,
+              "losses": 25,
+              "unresolved": 0,
+              "lossToWin": 2,
+              "winToLoss": 0,
+              "questionsMean": 20.281,
+              "openingPreInputHPpctMean": null,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "focus": {
+              "wins": 5,
+              "losses": 27,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 19.969,
+              "openingPreInputHPpctMean": 0.028,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "defend": {
+              "wins": 5,
+              "losses": 27,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 19.969,
+              "openingPreInputHPpctMean": 0.028,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            },
+            "combined": {
+              "wins": 5,
+              "losses": 27,
+              "unresolved": 0,
+              "lossToWin": 0,
+              "winToLoss": 0,
+              "questionsMean": 19.969,
+              "openingPreInputHPpctMean": 0.028,
+              "casesGuardPolicyChanged": 0,
+              "guardPolicyReplacementActions": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

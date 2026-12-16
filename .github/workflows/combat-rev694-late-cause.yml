@@ -1,0 +1,45 @@
+name: Combat revision 694 same-save late battle probes
+on:
+  push:
+    branches: [codex/combat-rev694-balance-audit]
+    paths: ['.github/workflows/combat-rev694-late-cause.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        star: [5, 7]
+        salt: [6832301, 6832302]
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: harness}
+      - uses: actions/checkout@v4
+        with:
+          path: engine
+          ref: 335c096d2c8042a4ac9e0800690fe3409f5b3bae
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          STAR: ${{ matrix.star }}
+          SALT: ${{ matrix.salt }}
+        run: |
+          set -euo pipefail
+          cd engine
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16882578890/zip" > corpus.zip
+          unzip -q corpus.zip natural.jsonl.gz
+          mkdir -p game/verification/post694
+          cp ../harness/game/verification/post694/route.mjs game/verification/post694/
+          for file in replay.mjs replay-combat.mjs; do
+            cp "../harness/game/verification/difficulty-step5/$file" "game/verification/difficulty-step5/$file"
+          done
+          node game/verification/post694/route.mjs natural.jsonl.gz "$STAR" 80 "$SALT" 1 late-cause > late-probe.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rev694-late-cause-${{ matrix.star }}-${{ matrix.salt }}
+          path: engine/late-probe.jsonl
+          if-no-files-found: error

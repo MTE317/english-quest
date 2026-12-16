@@ -1,0 +1,184 @@
+name: Post-694 three-revision natural progression
+on:
+  push:
+    branches: [codex/eq694-natural, codex/eq694-review]
+    paths:
+      - '.github/workflows/combat-rev694-natural.yml'
+      - 'game/verification/combat-rev694/natural-campaign-*.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: eq694-natural-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [standard]
+        rate: [80]
+        seed: [1]
+        revision: [concepts, reactions, support]
+        include:
+          - revision: concepts
+            commit: 'ce83623c714f50b9753e4612d52a9a26f5b64a04'
+          - revision: reactions
+            commit: '63d2dead7d8f3ef5998a0e58d81cff6d65549598'
+          - revision: support
+            commit: '335c096d2c8042a4ac9e0800690fe3409f5b3bae'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.commit }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned verification harness only
+        shell: bash
+        env:
+          EXPECTED: ${{ matrix.commit }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          audit=502a2d1c7378f014354ff620b394ee8e38bd1643
+          git fetch --no-tags --depth=1 origin "$audit"
+          mkdir -p game/verification/enemy-concepts-step2
+          for artifact in natural-run.mjs natural-policy.mjs; do
+            git show "$audit:game/verification/enemy-concepts-step2/$artifact" > "game/verification/enemy-concepts-step2/$artifact"
+          done
+          test "$(git diff --name-only)" = ""
+      - name: Native fresh-save campaign
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+          RATE: ${{ matrix.rate }}
+          START: ${{ matrix.seed }}
+          EXPECTED: ${{ matrix.commit }}
+          REVISION: ${{ matrix.revision }}
+        run: |
+          mkdir -p results
+          node game/verification/enemy-concepts-step2/natural-run.mjs current "$PROFILE" "$START" 1 25 "$RATE" |
+            gzip -c > "results/$REVISION-$PROFILE-$RATE-$START.json.gz"
+          python3 -c 'import gzip,json,sys; d=json.load(gzip.open(sys.argv[1])); assert d["commit"]==sys.argv[2]; assert d["limit"]==25; assert len(d["results"][sys.argv[3]]["runs"])==1; assert all(r["eq683"]["arm"]=="current" for r in d["results"][sys.argv[3]]["runs"])' "results/$REVISION-$PROFILE-$RATE-$START.json.gz" "$EXPECTED" "$PROFILE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: natural-694-smoke-${{ matrix.revision }}-${{ matrix.profile }}-${{ matrix.rate }}-${{ matrix.seed }}
+          path: results/*.json.gz
+          if-no-files-found: error
+  broad:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [beginner, standard, expert]
+        rate: [65, 80, 95]
+        seed: [1, 401]
+        revision: [concepts, reactions, support]
+        include:
+          - revision: concepts
+            commit: 'ce83623c714f50b9753e4612d52a9a26f5b64a04'
+          - revision: reactions
+            commit: '63d2dead7d8f3ef5998a0e58d81cff6d65549598'
+          - revision: support
+            commit: '335c096d2c8042a4ac9e0800690fe3409f5b3bae'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.commit }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned verification harness only
+        shell: bash
+        env:
+          EXPECTED: ${{ matrix.commit }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          audit=502a2d1c7378f014354ff620b394ee8e38bd1643
+          git fetch --no-tags --depth=1 origin "$audit"
+          mkdir -p game/verification/enemy-concepts-step2
+          for artifact in natural-run.mjs natural-policy.mjs; do
+            git show "$audit:game/verification/enemy-concepts-step2/$artifact" > "game/verification/enemy-concepts-step2/$artifact"
+          done
+          test "$(git diff --name-only)" = ""
+      - name: Native fresh-save campaign
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+          RATE: ${{ matrix.rate }}
+          START: ${{ matrix.seed }}
+          EXPECTED: ${{ matrix.commit }}
+          REVISION: ${{ matrix.revision }}
+        run: |
+          mkdir -p results
+          node game/verification/enemy-concepts-step2/natural-run.mjs current "$PROFILE" "$START" 3 300 "$RATE" |
+            gzip -c > "results/$REVISION-$PROFILE-$RATE-$START.json.gz"
+          python3 -c 'import gzip,json,sys; d=json.load(gzip.open(sys.argv[1])); assert d["commit"]==sys.argv[2]; assert d["limit"]==300; assert len(d["results"][sys.argv[3]]["runs"])==3; assert all(r["eq683"]["arm"]=="current" for r in d["results"][sys.argv[3]]["runs"])' "results/$REVISION-$PROFILE-$RATE-$START.json.gz" "$EXPECTED" "$PROFILE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: natural-694-broad-${{ matrix.revision }}-${{ matrix.profile }}-${{ matrix.rate }}-${{ matrix.seed }}
+          path: results/*.json.gz
+          if-no-files-found: error
+  central-repeat:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [beginner, standard, expert]
+        rate: [80]
+        seed: [701, 1001]
+        revision: [concepts, reactions, support]
+        include:
+          - revision: concepts
+            commit: 'ce83623c714f50b9753e4612d52a9a26f5b64a04'
+          - revision: reactions
+            commit: '63d2dead7d8f3ef5998a0e58d81cff6d65549598'
+          - revision: support
+            commit: '335c096d2c8042a4ac9e0800690fe3409f5b3bae'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.commit }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned verification harness only
+        shell: bash
+        env:
+          EXPECTED: ${{ matrix.commit }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          audit=502a2d1c7378f014354ff620b394ee8e38bd1643
+          git fetch --no-tags --depth=1 origin "$audit"
+          mkdir -p game/verification/enemy-concepts-step2
+          for artifact in natural-run.mjs natural-policy.mjs; do
+            git show "$audit:game/verification/enemy-concepts-step2/$artifact" > "game/verification/enemy-concepts-step2/$artifact"
+          done
+          test "$(git diff --name-only)" = ""
+      - name: Native fresh-save campaign
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+          RATE: ${{ matrix.rate }}
+          START: ${{ matrix.seed }}
+          EXPECTED: ${{ matrix.commit }}
+          REVISION: ${{ matrix.revision }}
+        run: |
+          mkdir -p results
+          node game/verification/enemy-concepts-step2/natural-run.mjs current "$PROFILE" "$START" 3 300 "$RATE" |
+            gzip -c > "results/$REVISION-$PROFILE-$RATE-$START.json.gz"
+          python3 -c 'import gzip,json,sys; d=json.load(gzip.open(sys.argv[1])); assert d["commit"]==sys.argv[2]; assert d["limit"]==300; assert len(d["results"][sys.argv[3]]["runs"])==3; assert all(r["eq683"]["arm"]=="current" for r in d["results"][sys.argv[3]]["runs"])' "results/$REVISION-$PROFILE-$RATE-$START.json.gz" "$EXPECTED" "$PROFILE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: natural-694-central-repeat-${{ matrix.revision }}-${{ matrix.profile }}-${{ matrix.rate }}-${{ matrix.seed }}
+          path: results/*.json.gz
+          if-no-files-found: error

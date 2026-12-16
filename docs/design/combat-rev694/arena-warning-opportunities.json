@@ -1,0 +1,52 @@
+{
+  "totals": {
+    "n": 224,
+    "loss": 207,
+    "win": 17,
+    "guards": 0,
+    "questions": 30.27232,
+    "initialDamagePct": 27.61964,
+    "beforeFirstInputHpLostPct": 0.81753,
+    "endingKnockouts": 5.67857,
+    "itemsUsed": 5.46875,
+    "hpSpent": 1836.25,
+    "mpSpent": 121.99554,
+    "cohortsWithVisibleWarning": 0,
+    "visibleWarningInputs": 0,
+    "warningGuardReplacements": 0
+  },
+  "bySalt": {
+    "6832501": {
+      "n": 112,
+      "loss": 104,
+      "win": 8,
+      "guards": 0,
+      "questions": 29.9375,
+      "initialDamagePct": 27.96325,
+      "beforeFirstInputHpLostPct": 1.09086,
+      "endingKnockouts": 5.6875,
+      "itemsUsed": 5.50893,
+      "hpSpent": 1835.88393,
+      "mpSpent": 120.4375,
+      "cohortsWithVisibleWarning": 0,
+      "visibleWarningInputs": 0,
+      "warningGuardReplacements": 0
+    },
+    "6832502": {
+      "n": 112,
+      "loss": 103,
+      "win": 9,
+      "guards": 0,
+      "questions": 30.60714,
+      "initialDamagePct": 27.27603,
+      "beforeFirstInputHpLostPct": 0.5442,
+      "endingKnockouts": 5.66964,
+      "itemsUsed": 5.42857,
+      "hpSpent": 1836.61607,
+      "mpSpent": 123.55357,
+      "cohortsWithVisibleWarning": 0,
+      "visibleWarningInputs": 0,
+      "warningGuardReplacements": 0
+    }
+  }
+}

@@ -1,0 +1,26 @@
+name: Combat revision 694 bounded sustain and guard
+on:
+  push:
+    branches: [codex/combat-rev694-balance-audit]
+    paths: ['.github/workflows/combat-rev694-sustain.yml','game/verification/combat-rev694/resource-tail.mjs']
+permissions:
+  contents: read
+jobs:
+  stress:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        star: [1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node game/verification/combat-rev694/resource-tail.mjs ${{ matrix.star }} 2 180 > trials.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rev694-sustain-${{ matrix.star }}
+          path: trials.jsonl
+          if-no-files-found: error

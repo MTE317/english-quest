@@ -1,0 +1,36 @@
+name: Combat revision 694 verification guard
+on:
+  pull_request:
+    paths: ['game/verification/combat-rev694/**', 'docs/design/combat-rev694/**', '.github/workflows/combat-rev694-guard.yml']
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit target counts and battle rules at the pinned revision
+        run: |
+          set -euo pipefail
+          baseline=335c096d2c8042a4ac9e0800690fe3409f5b3bae
+          git merge-base --is-ancestor "$baseline" HEAD
+          pinned=$(mktemp -d "$RUNNER_TEMP/eq694-pinned.XXXXXXXX")
+          git worktree add --detach "$pinned" "$baseline"
+          trap 'git worktree remove --force "$pinned"' EXIT
+          mkdir -p "$pinned/game/verification/combat-rev694"
+          cp game/verification/combat-rev694/baseline.mjs "$pinned/game/verification/combat-rev694/"
+          (cd "$pinned" && node game/verification/combat-rev694/baseline.mjs)
+      - name: Block production changes in the actual PR delta
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test -n "$PR_HEAD"
+          test "$(git rev-parse HEAD^2)" = "$PR_HEAD"
+          git diff --name-only HEAD^1 HEAD |
+            awk '/^(data\/|game\/|sim\/)/ && !/^game\/verification\// && !/^game\/tests\// {print; bad=1} END {exit bad}'
