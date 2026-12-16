@@ -11,6 +11,7 @@ import { equipmentPerformance, gearDef, maxHp } from '../js/character.js';
 import { dropRefreshRole } from '../js/drop-refresh.js';
 import { definitionWeight } from '../js/equipment-weight.js';
 import { rollBattleLoot } from '../js/loot.js';
+import { RARITY_CRYSTAL_IDS, isRarityCrystal } from '../js/rarity-items.js';
 import { worldDataForRun } from '../js/world-journey.js';
 
 const data = (await loadLiveData()).previousEnemyRedesignWorld;
@@ -205,15 +206,19 @@ test('新ボスの素材と共通装備は★1。固有盾は65%で別枠抽選�
     return rollBattleLoot(data, session.game, road, 3, foes, () => numbers.shift() ?? roll, { ruleSnapshot: session.run });
   };
   const success = loot(0);
-  assert.deepEqual(success.materials, [
+  assert.deepEqual(success.materials.filter(item => !isRarityCrystal(item.id)), [
     { id: 'mana_star_1', count: 5 }, { id: 'essence_v2_machine_1', count: 3 }, { id: 'enchant_powder', count: 5 },
   ]);
+  assert.deepEqual(success.materials.filter(item => isRarityCrystal(item.id)),
+    RARITY_CRYSTAL_IDS.map(id => ({ id, count: 1 })));
   const [gear, common] = success.gear;
   assert.equal(gear.id, shield);
   assert.equal(gear.rarity, 'rare');
   assert.equal(gearDef(data, common).star, 1);
   assert.equal(gearDef(data, common).unique, false);
-  assert.equal(loot(.65).gear.length, 1);
+  const missed = loot(.65);
+  assert.equal(missed.gear.length, 1);
+  assert.equal(missed.materials.some(item => isRarityCrystal(item.id)), false);
   const def = gearDef(data, gear);
   assert.equal(definitionWeight(data, def), 3);
   assert.deepEqual(equipmentPerformance(data, null, { ...gear, rarity: 'common', dropRarityFill: 0 }), {

@@ -72,6 +72,13 @@ test('治療・回復・蘇生・専用条件は有効な対象と回数を保�
   assert.match(ui('V2-assassin-P04'), /毒・出血中の敵/);
   assert.match(ui('V2-knight-A01'), /敵1行動につき1回/);
 });
+test('残量条件とLv別の節約率、料理の延長段階を明示する', () => {
+  assert.match(ui('V2-dark_knight-P04'), /HPが最大値の30%以下/);
+  assert.match(ui('V2-merchant-P04'), /MPが最大値の30%以下.*奥義以外の消費MPが20%減る/);
+  assert.match(ui('V2-merchant-P04', 5), /奥義以外の消費MPが25%減る/);
+  assert.match(ui('V2-cook-P06', 4), /単独で2行動.*合算後に端数を切り捨てる/);
+  assert.match(ui('V2-cook-P06', 5), /単独で3行動/);
+});
 test('持続時間は現行の巡制と旧戦闘の行動制を区別する', () => {
   assert.match(ui('V2-warrior-U01'), /防御力を発動した巡とその後の5巡の間下げる/);
   assert.match(ui('V2-warrior-U01',1,{}), /防御力を3行動の間下げる/);

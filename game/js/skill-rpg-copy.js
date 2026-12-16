@@ -387,7 +387,7 @@ const PASSIVE_COPY = {
   'witch-P07':'直接魔法攻撃の威力が下がる代わりに、状態異常を付与しやすくなる。',
   'paladin-P01':'自分の加護が敵の攻撃で壊されるたび、守っていた味方のHPを回復する。',
   'merchant-P03':'MP補給技能の消費MPが減る。',
-  'merchant-P04':'自分のMPが3割以下の間、消費MPが減る。',
+  'merchant-P04':e=>`自分のMPが最大値の30%以下のとき、奥義以外の消費MPが${pct(e.rules.horizon_low_mp_save)}減る。`,
   'merchant-P05':'味方全員の消費MPが減る（同じ効果は最大値のみ有効）。',
   'merchant-P06':'攻撃・回復・支援の効果が下がる代わりに消費MPが減る。',
   'overlord-P03':'味方全員への物理ダメージを減らす（同じ効果は最大値のみ有効）。',
@@ -396,7 +396,10 @@ const PASSIVE_COPY = {
   'puppeteer-P03':'人形が受ける物理ダメージを減らす。',
   'demon_lord-P03':'自分への魔法ダメージを減らす。',
   'strategist-P05':'戦闘の最初の行動順が早くなる。',
-  'cook-P06':'最初の巡の行動順が遅くなる代わりに、料理効果が2行動長く続く。',
+  'cook-P06':e=>{
+    const { mealTurns, openingSpeed } = e.rules.garden_passive;
+    return `最初の巡の行動順を決める素早さが${pct(-openingSpeed)}下がる代わりに、料理効果が単独で${Math.floor(mealTurns)}行動長く続く。延長補正は合算後に端数を切り捨てる。`;
+  },
   'saint-P03':'戦闘不能の味方がいる間、回復量が増える。',
   'overlord-P02':'直前に味方が攻撃していると、次の武器攻撃が強くなる。',
   'overlord-P05':'味方の通常攻撃・武器技に合わせて追撃する（1巡に1回まで）。',
@@ -466,7 +469,6 @@ export function rpgPlainText(raw) {
     .replace(/個別対象単体/g, '指定した対象1体').replace(/個別対象全体/g, '対象全体')
     .replace(/敵単体/g, '敵1体').replace(/味方単体/g, '味方1人')
     .replace(/敵最大(\d+)体/g, '敵$1体まで').replace(/味方全体/g, '味方全員')
-    .replace(/自分のHPが最大値の/g, '自分のHPが').replace(/自分のMPが最大値の/g, '自分のMPが')
     .replace(/自身/g, '自分').replace(/直接被害/g, '受ける直接攻撃のダメージ')
     .replace(/物理被害/g, '受ける物理ダメージ').replace(/魔法被害/g, '受ける魔法ダメージ')
     .replace(/被害/g, 'ダメージ').replace(/全異常/g, '全状態異常')
