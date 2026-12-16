@@ -1,6 +1,6 @@
 import { makeEnemy } from './battle.js?v=player-support-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=player-support-1';
-import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=concept-1';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=season-calendar-1';
+import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js';
 
 // Existing saves only know monster IDs, not the site of each encounter.

@@ -5,8 +5,8 @@ import { weaponCategoryFeature } from '../individual-equipment.js?v=status-after
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=job-change-auto-equipment-2';
 import { LOOT_FORMULAS } from '../loot.js?v=player-support-1';
-import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=player-support-1';
-import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=player-support-1';
+import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=season-calendar-1';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=season-calendar-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=facility-investment-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { goldText, shopView } from './shop-view.js?v=status-after-mnd-1';
@@ -144,7 +144,7 @@ function sellingCatalog(data, game, act, state) {
     });
     const sellingStacks = stackSellStock(data, game).map(({ kind, id, count: owned, def, price }) => {
       const material = kind === 'material';
-      const materialKind = { common: '通常素材', rare: 'まれな素材', season_rare: '季節限定レア素材', boss: 'ボス素材', essence: 'エッセンス' }[def.kind] ?? '素材';
+      const materialKind = { common: '通常素材', rare: 'まれな素材', season_rare: 'まれな素材', boss: 'ボス素材', essence: 'エッセンス' }[def.kind] ?? '素材';
       return {
         id: `${kind}:${id}`, name: def.name, owned, price,
         category: material ? 'materials' : 'items',

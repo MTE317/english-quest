@@ -9,6 +9,7 @@ const sourceIndexes = new WeakMap();
 function materialSources(data) {
   if (sourceIndexes.has(data)) return sourceIndexes.get(data);
   const byMaterial = new Map();
+  const seasons=data.seasonCalendarRetired?[{id:"all"}]:data.seasons;
   for (const node of data.worldRoutes?.nodes ?? []) {
     const encounters = new Map();
     const offer = (id, role) => {
@@ -18,7 +19,7 @@ function materialSources(data) {
       const patterns = section.formation?.patterns;
       if (patterns) {
         for (const row of patterns.filter(x => x.weight > 0 && section.formation.counts[x.count] > 0)) {
-          for (const { id: season } of data.seasons) {
+          for (const { id: season } of seasons) {
             const variant = row.seasonal_variants?.[season];
             for (const [slot, id] of row.enemies.entries()) {
               if (variant?.slot !== slot || variant.chance < 1) offer(id, 'normal');
@@ -39,7 +40,7 @@ function materialSources(data) {
       offer(bounty.id, 'bounty');
       const escorts = data.worldEnemyRedesign?.bountyEscorts;
       if (!escorts) continue;
-      for (const floor of bounty.floors) for (const { id: season } of data.seasons) {
+      for (const floor of bounty.floors) for (const { id: season } of seasons) {
         for (const [size, chance] of Object.entries(bounty.escortCounts)) {
           if (chance <= 0) continue;
           const key = [node.key, bounty.id, floor, season, size].join('|');

@@ -100,6 +100,8 @@ export function applyEnemyTacticsForRun(run, enemies) {
   const ids=row[0][id];
   for (const enemy of enemies) {
     if (!ids.includes(enemy.monsterId) || enemy.skillProfile?.version !== 2) continue;
+    // Newly promoted bounties have their own authored v4 profile.
+    if (run.worldEncounterRevision === 'world-enemy-v4' && enemy.bounty && ['wandering_armor','thunderbird'].includes(enemy.monsterId)) continue;
     const skills=(row[1][enemy.monsterId] ?? enemyTacticsActionsV1[enemy.monsterId] ?? enemyTacticsActionsV2[enemy.monsterId]).map((action, i) => {
       const a = structuredClone(action);
       return {...a, id: enemy.monsterId + '_' + a.id, basic: i === 0, magic: a.type === 'magic',

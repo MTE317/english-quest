@@ -13,7 +13,7 @@ import { definitionWeight } from '../js/equipment-weight.js';
 import { rollBattleLoot } from '../js/loot.js';
 import { worldDataForRun } from '../js/world-journey.js';
 
-const data = await loadLiveData();
+const data = (await loadLiveData()).previousEnemyRedesignWorld;
 const meadow = 'map1_grassland', road = 'map1_old_road', well = 'map1_well';
 const knight = 'map1_old_road_knight', shield = 'u_old_road_knight_shield';
 const fresh = () => createNewGame(data, defaultPartySpecs(data));

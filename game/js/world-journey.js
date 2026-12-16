@@ -81,7 +81,7 @@ export function installWorldData(data, config) {
       if (!encounter.pool.length || new Set(encounter.pool).size !== encounter.pool.length
         || encounter.pool.some(id => !data.monsters.has(id) || data.monsters.get(id).isBoss)
         || !Array.isArray(encounter.counts) || encounter.counts.length !== 2
-        || encounter.counts.some(n => !Number.isInteger(n) || n < 1 || n > (encounter.formation && ['world-enemy-v2','world-enemy-v3'].includes(config.encounterRevision)?8:5))
+        || encounter.counts.some(n => !Number.isInteger(n) || n < 1 || n > (encounter.formation && ['world-enemy-v2','world-enemy-v3','world-enemy-v4'].includes(config.encounterRevision)?8:5))
         || encounter.counts[0] > encounter.counts[1]
         || (encounter.maxCountLevel != null && (!Number.isInteger(encounter.maxCountLevel) || encounter.maxCountLevel < 1))
         || (encounter.weights && (Object.keys(encounter.weights).length !== encounter.pool.length
@@ -91,7 +91,7 @@ export function installWorldData(data, config) {
         throw new Error(`世界地図の出現設定が不正です：${node.key}`);
       }
     }
-    data.dungeons.set(node.id, { ...source, id: node.id, name: node.name, rank: node.rank, days: config.expeditionDays,
+    data.dungeons.set(node.id, { ...source, id: node.id, name: node.name, rank: node.rank, ...(data.seasonCalendarRetired ? {} : {days: config.expeditionDays}),
       floors: node.battles, returnPointFloor: 0, bossId: node.bossId, worldKey: node.key, character: '',
       enemyMul: source.enemyMul, incomeMul: source.incomeMul });
     data.dropTables.set(node.id, { ...data.dropTables.get(node.source), dungeonId: node.id });
@@ -242,7 +242,7 @@ export function ensureWorldJourney(data, game) {
 
 export function worldEntries(data, game, stoneId = data.worldRoutes?.startStone) {
   if (!game.worldJourney?.stones.includes(stoneId)) return [];
-  const season = data.worldRoutes.version === 2
+  const season = !data.seasonCalendarRetired && data.worldRoutes.version === 2
     ? currentSeasonId(data, { day: (game.day ?? 1) + data.worldRoutes.expeditionDays }) : null;
   const entries = (data.worldRoutes.stones.find(s => s.id === stoneId)?.entries ?? []).map(key => worldNode(data, key))
     .filter(n => n && !n.pending && (data.worldRoutes.version !== 2 || !n.seasons?.length || n.seasons.includes(season)));
@@ -252,6 +252,7 @@ export function worldEntries(data, game, stoneId = data.worldRoutes?.startStone)
 
 /** 今日の季節（town.js の calendarOf と同じ計算。循環 import を避けるためここで持つ）。 */
 export function currentSeasonId(data, game) {
+  if (data.seasonCalendarRetired) return undefined;
   const dpm = data.balance?.calendar?.days_per_month ?? 30;
   const seasons = data.seasons ?? [];
   return seasons.length ? seasons[Math.floor(((game.day ?? 1) - 1) / dpm) % seasons.length]?.id : undefined;
@@ -292,7 +293,7 @@ export function knownWorldDungeons(data, game) {
 }
 
 export function worldDestinationInfo(data, node) {
-  return node.pending ? '未公開' : `${data.worldRoutes.expeditionDays}日`;
+  return node.pending ? '未公開' : data.seasonCalendarRetired ? '' : `${data.worldRoutes.expeditionDays}日`;
 }
 
 export function exitChoices(data, game, run, season) {

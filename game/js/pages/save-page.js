@@ -1,10 +1,10 @@
 import { goldScale } from '../gold.js?v=skill-growth-2';
-import { normalizeSessionGame } from '../game-state.js?v=job-arena-1';
+import { normalizeSessionGame } from '../game-state.js?v=season-calendar-1';
 // 動作確認用：自動保存・ダンジョンの途中からの再開・全滅状態での帰還を試す画面
 // 戦闘とダンジョンはまだないので、報酬（お金・素材・装備・経験値）は「仮」の値を足すだけ
 import { GameSession } from '../save.js?v=job-arena-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
-import { loadGameData } from '../gamedata.js?v=player-support-1';
+import { loadGameData } from '../gamedata.js?v=season-calendar-1';
 import { gainXp, makeGear, partyCanAct } from '../character.js?v=job-change-auto-equipment-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
@@ -21,7 +21,7 @@ function summary() {
   const g = session.game;
   const mats = Object.entries(g.storage.materials).map(([id, n]) => `${id}×${n}`).join('、') || 'なし';
   return el('div', { class: 'panel small' },
-    el('div', {}, `日数：${g.day}日目　お金：${g.gold}`),
+    el('div', {}, `お金：${g.gold}`),
     el('div', {}, `素材：${mats}`),
     el('div', {}, `所持品の装備：${g.storage.gear.length}個`),
     el('div', {}, `レベル：${g.party.map((m) => `${m.name} Lv${m.lv}`).join('、')}`),
@@ -33,7 +33,7 @@ function runPanel() {
   return el('div', { class: 'panel small' },
     el('div', {}, `ダンジョンの中：${r.dungeonId}（${r.floor}階・戦闘 ${r.battlesDone}回）`),
     el('div', {}, r.battle ? `戦闘の途中：${r.battle.turn}ターン目・敵のHP ${r.battle.enemyHp}` : '戦闘はしていない'),
-    el('div', { class: 'muted' }, `入る前の状態：${r.snapshot.day}日目・お金 ${r.snapshot.gold}・${r.snapshot.party.map((m) => `Lv${m.lv}`).join(' ')}`),
+    el('div', { class: 'muted' }, `入る前の状態：お金 ${r.snapshot.gold}・${r.snapshot.party.map((m) => `Lv${m.lv}`).join(' ')}`),
   );
 }
 
@@ -64,7 +64,6 @@ function draw() {
   if (!session.inDungeon) {
     parts.push(
       el('h2', {}, '町'),
-      el('button', { onclick: () => { session.update((g) => { g.day += 1; }); draw(); } }, '1日すごす（日数+1）'),
       el('button', { class: 'primary', disabled: !partyCanAct(session.game),
         onclick: () => { session.enterDungeon({ dungeonId: 'trial_dungeon', stoneId: null }); draw(); } }, 'ダンジョンに入る（仮）'),
     );
@@ -74,7 +73,7 @@ function draw() {
     if (!r.battle) {
       parts.push(
         el('button', { class: 'primary', onclick: () => { session.setBattle({ turn: 1, enemyHp: 30 }); draw(); } }, '戦闘を始める（仮）'),
-        el('button', { onclick: () => { session.updateRun((run, g) => { run.floor += 1; g.day += 1; }); draw(); } }, '次の階へ（日数+1）'),
+        el('button', { onclick: () => { session.updateRun((run, g) => { run.floor += 1; }); draw(); } }, '次の階へ'),
         el('button', { onclick: () => { session.leaveDungeon(); draw(); } }, '町に帰る（手に入れた物は残る）'),
       );
     } else {

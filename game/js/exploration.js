@@ -3,7 +3,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 import { maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
 import { usesMap1Loot } from './map1-crafting.js?v=status-after-mnd-1';
-import { monsterPool } from './encounter.js?v=player-support-1';
+import { monsterPool } from './encounter.js?v=season-calendar-1';
 import { addItem, rollGearDrop } from './loot.js?v=player-support-1';
 
 export function planExploration(config, dungeonId, route, rng) {
