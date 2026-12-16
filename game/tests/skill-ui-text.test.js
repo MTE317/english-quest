@@ -151,7 +151,7 @@ test('刷新版の奥義はEX消費の前置きを省き、治療スキルは実
   const describe = (id, level = 1) => describeSkillForUI(data,
     effectiveSkill(data, { learned: [id] }, data.skills.get(id), { level }));
 
-  assert.equal(describe('V2-warrior-U01'), '敵全体に武器攻撃。命中すると一定確率で対象のDEFを付与巡＋5巡の間下げる。');
+  assert.equal(describe('V2-warrior-U01'), '敵全体に極大威力の物理攻撃（武器属性）。命中すると一定確率で対象の防御力を発動した巡とその後の5巡の間下げる。');
   for (const skill of data.skills.values()) {
     if (skill.isFinal) assert.doesNotMatch(describeSkillForUI(data, skill), /EX\s*100(?:を消費して|で)/, skill.id);
   }
@@ -166,3 +166,4 @@ test('刷新版の奥義はEX消費の前置きを省き、治療スキルは実
   assert.match(describe('V2-shrine_maiden-U01').split('治療対象：')[1], /石化.*死の宣告/);
   assert.match(describe('V2-apothecary-A03'), /治療対象：睡眠・麻痺・凍結・スタン/);
 });
+

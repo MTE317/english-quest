@@ -3,6 +3,7 @@ import { activeHealingGeneration, usesMndHealing } from './combat-rulebook.js?v=
 import { revisedSkillCopy } from './skill-ui-copy.js?v=ordinary-rarity-ap-1';
 import { skillCureStatuses } from './skill-cure-targets.js';
 import { skillUIMessage } from './skill-ui-text.js?v=tactical-jobs-1';
+import { describeRefreshedSkill } from './skill-rpg-copy.js?v=rpg-copy-1';
 
 // スキル詳細用の説明。技能データの効果・属性・対象を共通の日本語へ変換する。
 const pct = (value) => `${Math.round(Number(value) * 1000) / 10}%`;
@@ -178,12 +179,12 @@ export function healingSkillReference(data, skill, battle = null) {
 /** ゲーム画面用の簡素説明。 */
 export function describeSkillForUI(data, skill, level = skill.level ?? 1, battle = null) {
   const current = Math.max(1, Math.floor(Number(level) || 1));
-  let description = revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
+  let description = describeRefreshedSkill(data, skill, current) ?? revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
   const policy=battle?playerSupport(battle):data.basicJobRules?.player_support;
   const channel=policy?.skills?.[skill.id]?.buff?'buff':'debuff';
   const full=skillFullRounds(policy,skill.id,channel,3);
   if(full!==null){
-    const label=`付与巡＋${full}巡`;
+    const label=skill.skillRefreshVersion || skill.id?.startsWith('V2-') ? `発動した巡とその後の${full}巡` : `付与巡＋${full}巡`;
     // These hybrids have a distinct short-lived mark/recovery/cover/penetration.
     const separate={
       'V2-hexer-U01': '能力弱体',
@@ -191,8 +192,8 @@ export function describeSkillForUI(data, skill, level = skill.level ?? 1, battle
       'V2-shrine_maiden-U01': '状態異常耐性強化',
     }[skill.id];
     if(separate)description+=` ${separate}：${label}。`;
-    else if(/(?:次の)?3(?:対象|自身)?行動(?:まで)?/.test(description))
-      description=description.replace(/(?:次の)?3(?:対象|自身)?行動(?:まで)?/,`${label}の間`);
+    else if(/(?:次の)?3(?:対象|自身)?行動(?:の間|まで)?/.test(description))
+      description=description.replace(/(?:次の)?3(?:対象|自身)?行動(?:の間|まで)?/,`${label}の間`);
     else description+=` ${channel==='buff'?'強化':'弱体'}：${label}。`;
   }
   const targets = skillCureStatuses(data, skill).map(status => status.name);
@@ -202,3 +203,4 @@ export function describeSkillForUI(data, skill, level = skill.level ?? 1, battle
   if (text.includes(list) || (targets.length === 2 && text.includes(targets.join('か')))) return text;
   return `${text} 治療対象：${list}。`;
 }
+
