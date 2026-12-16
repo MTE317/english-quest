@@ -12,9 +12,10 @@ import { availableJobs } from '../../js/growth.js';
 import { applyEnemyConcepts } from '../../js/enemy-concepts.js';
 import { activeOnHitStacking } from '../../js/on-hit-status.js';
 
-const [filename,acc,saltArg,nArg='3']=process.argv.slice(2);
+const [filename,acc,saltArg,nArg='3',scope='all']=process.argv.slice(2);
 const accuracy=Number(acc),salt=Number(saltArg),n=Number(nArg);
 assert([65,80,95,100].includes(accuracy)&&Number.isInteger(n)&&n>=1);
+assert(['all','native-open'].includes(scope));
 const data=await loadLiveData();
 assert.equal(data.balance.enemy_concept_revision,1);
 const corpus=readSnapshots(filename).filter(p=>!p.diary&&p.game.party.length===6);
@@ -22,6 +23,7 @@ function trial(p,tier,seed,revision){
   const g=structuredClone(p.game);
   const naturallyOpen=arenaCanChallenge(g,tier.id);
   if(g.jobArenaClears?.[tier.id])return null;
+  if(!naturallyOpen && scope==='native-open')return null;
   if(!naturallyOpen){
     for(const prior of JOB_ARENA_TIERS.slice(0,tier.rank-1))grantArenaJobs(data,g,prior.id);
   }
@@ -37,7 +39,7 @@ function trial(p,tier,seed,revision){
   let unlocked=0;
   if(r.outcome==='win'){unlocked=grantArenaJobs(data,g,tier.id).length;assert.deepEqual(grantArenaJobs(data,g,tier.id),[]);}
   else assert(!g.jobArenaClears?.[tier.id]);
-  return {source:naturallyOpen?'native-open':'prior-clear-conditioned',unlocked,...r};
+  return {supportActive:battle.playerSupportRules?.version===1,source:naturallyOpen?'native-open':'prior-clear-conditioned',unlocked,...r};
 }
 for(const tier of JOB_ARENA_TIERS){
   const allowed=new Map();
