@@ -1,7 +1,7 @@
 name: Recover timed-out post-694 stage slices
 on:
   push:
-    branches: [codex/eq694-stage-recovery]
+    branches: [codex/eq694-stage-fix-recovery]
     paths: ['.github/workflows/rev694-stage-recovery.yml']
   workflow_dispatch:
 permissions: {contents: read, actions: read}
@@ -14,7 +14,7 @@ jobs:
       matrix:
         salt: [seedA, seedB]
         slice:
-          - {shard: 0, era: live, sha: '335c096d2c8042a4ac9e0800690fe3409f5b3bae'}
+          - {shard: 0, era: fix, sha: '63d2dead7d8f3ef5998a0e58d81cff6d65549598'}
     steps:
       - uses: actions/checkout@v4
         with: {path: harness}
