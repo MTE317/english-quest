@@ -26,7 +26,7 @@ import { skillMp } from '../battle.js?v=player-support-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=player-support-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=player-support-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=player-support-1';
+import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=rpg-copy-1';
 import { describeCommonSkillForUI, commonLootNoteForUI } from '../skill-ui-copy.js?v=ordinary-rarity-ap-1';
 import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=skill-growth-2';
 

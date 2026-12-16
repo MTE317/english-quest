@@ -161,7 +161,7 @@ test('old saved battle retains the old guard, countdowns and UI descriptions',()
   assert.equal(f.b.allies[1].masterEffects[id].roundThrough,undefined);
   action(f,1,{type:'redesignGuard'});assert.equal(f.b.allies[1].masterEffects[id].remaining,2);
   assert.match(describeSkillForUI(data,data.skills.get(id),1,f.b),/3行動/);
-  assert.match(describeSkillForUI(data,data.skills.get(id)),/付与巡＋4巡/);
+  assert.match(describeSkillForUI(data,data.skills.get(id)),/発動した巡とその後の4巡/);
 });
 test('all explicitly selected skill policies reference live active/ultimate skills, not passive or enemy IDs',()=>{
   const cfg=data.basicJobRules.player_support;
@@ -172,3 +172,4 @@ test('all explicitly selected skill policies reference live active/ultimate skil
   }
   assert.equal(roundDurationLabel(5,5),'今巡終了まで');
 });
+
