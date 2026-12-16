@@ -125,7 +125,7 @@ test('MAP2全9地点・37種の候補に画像があり、通常敵は48pxを維
   assert.equal(seen.size,37);
 });
 
-test('MAP2の賞金首4種が全5地点で別々の48px透過スプライトに解決される', t => {
+test('MAP2の賞金首4種が全5地点で別々の72px透過スプライトに解決される', t => {
   const data = realGameData({world:'map2'});
   const createElement = tag => ({
     tag, attrs: {}, children: [],
@@ -149,8 +149,8 @@ test('MAP2の賞金首4種が全5地点で別々の48px透過スプライトに�
     const png = readFileSync(new URL(sprite));
     assert.ok(new URL(sprite).pathname.endsWith('/' + id + '.png'), id);
     assert.equal(png.subarray(1,4).toString(),'PNG');
-    assert.equal(png.readUInt32BE(16),48,id);
-    assert.equal(png.readUInt32BE(20),48,id);
+    assert.equal(png.readUInt32BE(16),72,id);
+    assert.equal(png.readUInt32BE(20),72,id);
     assert.equal(png[25], 6, id + ' should use RGBA');
     if (sprites.has(id)) assert.equal(sprite, sprites.get(id), id);
     sprites.set(id, sprite);
@@ -158,6 +158,7 @@ test('MAP2の賞金首4種が全5地点で別々の48px透過スプライトに�
     assert.equal(img.tag,'img');
     assert.equal(img.attrs.alt,'');
     assert.equal(img.attrs.src,sprite);
+    assert.equal(img.attrs.width,72);
   }
   assert.equal(placements,5);
   assert.equal(new Set(sprites.values()).size,4);

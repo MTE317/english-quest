@@ -823,6 +823,10 @@ body:has(.battle-screen) { background: #10171e; }
   --enemy-art-size: 48px;
   --enemy-question-size: 30px;
 }
+.battle-screen .battle-enemies.single-row .battle-enemy:has(.battle-enemy-sprite[src*="/map2_bounty_"]) {
+  --enemy-art-size: 72px;
+  --enemy-question-size: 45px;
+}
 .battle-screen .battle-enemies.single-row .battle-enemy.boss {
   flex-grow: 1.5;
   max-width: 144px;
