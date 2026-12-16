@@ -1,4 +1,93 @@
 {
+  "historicalChange": {
+    "common": 338,
+    "leftOnly": 0,
+    "rightOnly": 302,
+    "strata": [
+      {
+        "starOrTier": 3,
+        "accuracy": 80,
+        "policy": "challenge",
+        "baseline": {
+          "n": 18,
+          "clear": 16,
+          "wipe": 1,
+          "return": 1,
+          "timeout": 0,
+          "hpSpent": 3245.277777777778,
+          "mpSpent": 487.3888888888889,
+          "itemsUsed": 8,
+          "questions": 123.38888888888889,
+          "enemyActions": null,
+          "guards": 0,
+          "endingKnockouts": 1,
+          "unlocked": null,
+          "bountyOffers": 1,
+          "bountyAttempts": 1,
+          "optionalStrong": 0.2777777777777778
+        },
+        "candidate": {
+          "n": 18,
+          "clear": 16,
+          "wipe": 1,
+          "return": 1,
+          "timeout": 0,
+          "hpSpent": 3187,
+          "mpSpent": 485.72222222222223,
+          "itemsUsed": 8,
+          "questions": 122.27777777777777,
+          "enemyActions": null,
+          "guards": 0,
+          "endingKnockouts": 0.7777777777777778,
+          "unlocked": null,
+          "bountyOffers": 1,
+          "bountyAttempts": 1,
+          "optionalStrong": 0.2777777777777778
+        }
+      },
+      {
+        "starOrTier": 3,
+        "accuracy": 80,
+        "policy": "normal",
+        "baseline": {
+          "n": 320,
+          "clear": 252,
+          "wipe": 55,
+          "return": 13,
+          "timeout": 0,
+          "hpSpent": 2982.190625,
+          "mpSpent": 485.959375,
+          "itemsUsed": 8.003125,
+          "questions": 117.971875,
+          "enemyActions": null,
+          "guards": 0.084375,
+          "endingKnockouts": 1.384375,
+          "unlocked": null,
+          "bountyOffers": 0.05625,
+          "bountyAttempts": 0,
+          "optionalStrong": 0.365625
+        },
+        "candidate": {
+          "n": 320,
+          "clear": 254,
+          "wipe": 58,
+          "return": 8,
+          "timeout": 0,
+          "hpSpent": 3000.64375,
+          "mpSpent": 485.675,
+          "itemsUsed": 7.996875,
+          "questions": 118.15,
+          "enemyActions": null,
+          "guards": 0.078125,
+          "endingKnockouts": 1.39375,
+          "unlocked": null,
+          "bountyOffers": 0.05625,
+          "bountyAttempts": 0,
+          "optionalStrong": 0.365625
+        }
+      }
+    ]
+  },
   "guardPolicy": {
     "common": 320,
     "leftOnly": 320,
