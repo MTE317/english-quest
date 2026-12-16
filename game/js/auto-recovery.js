@@ -17,8 +17,8 @@
 //   効き目の半分以上が無駄になる時は使わない（宝箱などで得た上位品は温存する）。
 import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, actionOptions, targetKind } from './battle.js?v=player-support-1';
 import { maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
-import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=season-calendar-1';
-import { itemShopStock } from './town.js?v=season-calendar-1';
+import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=mana-drop-rate-1';
+import { itemShopStock } from './town.js?v=mana-drop-rate-1';
 
 export const AUTO_RECOVERY_MAX_STEPS = 200;
 export const PHASES = ['revive', 'cure', 'hp', 'mp'];

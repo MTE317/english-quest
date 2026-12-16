@@ -926,6 +926,7 @@
     "categoryWeights": { "weapon": 40, "armor": 30, "shield": 5, "cloak": 10, "accessory": 15 },
     "affixMultiplier": 1,
     "materialCounts": { "normal": 1, "strong": 2, "midboss": 3, "boss": 5, "bounty": 5 },
+    "materialChance": { "normal": 0.4, "strong": 0.5, "midboss": 0.6, "boss": 0.7, "bounty": 0.7 },
     "incense": {
       "stars": 10,
       "rules": {

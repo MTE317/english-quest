@@ -2,7 +2,7 @@
 import { GameSession } from './save.js?v=job-arena-1';
 import { createBattle, makeEnemy } from './battle.js?v=player-support-1';
 import { floorRow, makeEncounter } from './encounter.js?v=season-calendar-1';
-import { seededRng } from './dungeon.js?v=season-calendar-1';
+import { seededRng } from './dungeon.js?v=mana-drop-rate-1';
 import { maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
 import { createNewGame, defaultPartySpecs } from './game-state.js?v=season-calendar-1';
 import { learnAndEquipSkill, upgradeSkill } from './growth.js?v=job-arena-1';

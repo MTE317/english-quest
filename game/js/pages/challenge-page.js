@@ -4,7 +4,7 @@ import {horizonAllowance} from '../horizon-skill-refresh.js?v=player-support-1';
 import {assertExpeditionWeight} from '../equipment-weight.js';
 import {activeOnHitStacking} from '../on-hit-status.js?v=status-after-mnd-1';
 import {recoverTownParty} from '../town-recovery.js?v=status-after-mnd-1';
-import {loadGameData} from '../gamedata.js?v=season-calendar-1';
+import {loadGameData} from '../gamedata.js?v=mana-drop-rate-1';
 import {loadJson} from '../data.js?v=skill-growth-2';
 import {loadLearningCatalog} from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import {Scheduler} from '../srs.js?v=adventure-learning-1';

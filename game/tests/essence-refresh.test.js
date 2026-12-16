@@ -27,9 +27,15 @@ test('敵ごとの系統・地点等級・役割別確率、補正後90%上限',
     const enemy={monsterId:'nut_squirrel'};
     const row=dropRefreshMaterialCandidates(data,enemy.monsterId,5,role)[1];
     assert.deepEqual(row,{id:id(3),chance,min:count,max:count});
-    assert.equal(rollDropRefreshMaterials(data,enemy,5,role,()=>chance).length,1);
-    assert.deepEqual(rollDropRefreshMaterials(data,enemy,5,role,()=>chance-.001)[1],{id:id(3),count});
-    assert.equal(rollDropRefreshMaterials(data,enemy,5,role,()=>.9,100).length,1);
+    const essenceRoll = (mana, essence, bonus=0) => {
+      const rolls=[mana,essence];
+      return rollDropRefreshMaterials(data,enemy,5,role,()=>rolls.shift(),bonus)
+        .filter(row=>row.id.startsWith('essence_'));
+    };
+    assert.deepEqual(essenceRoll(0,chance),[]);
+    assert.deepEqual(essenceRoll(0,chance-.001),[{id:id(3),count}]);
+    assert.deepEqual(essenceRoll(.999,chance-.001),[{id:id(3),count}]);
+    assert.deepEqual(essenceRoll(.999,.9,100),[]);
   }
   assert.equal(refreshBattlePowder(data,['normal','normal','strong']),2);
   assert.equal(refreshBattlePowder(data,['boss','bounty','normal']),5);
