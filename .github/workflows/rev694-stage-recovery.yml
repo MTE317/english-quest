@@ -1,0 +1,49 @@
+name: Recover timed-out post-694 stage slices
+on:
+  push:
+    branches: [codex/eq694-stage-recovery]
+    paths: ['.github/workflows/rev694-stage-recovery.yml']
+  workflow_dispatch:
+permissions: {contents: read, actions: read}
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        salt: [seedA, seedB]
+        slice:
+          - {shard: 0, era: live, sha: '335c096d2c8042a4ac9e0800690fe3409f5b3bae'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: harness}
+      - uses: actions/checkout@v4
+        with:
+          path: engine
+          ref: ${{ matrix.slice.sha }}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Replay one failed shard seed-group without changing benchmark conditions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ matrix.slice.sha }}
+          ERA: ${{ matrix.slice.era }}
+          SHARD: ${{ matrix.slice.shard }}
+          SALT: ${{ matrix.salt }}
+        run: |
+          set -euo pipefail
+          mkdir -p engine/game/verification/combat-rev694 engine/docs/design/enemy-action-counts-20261215
+          cp harness/game/verification/combat-rev694/stages-run.mjs engine/game/verification/combat-rev694/
+          cp harness/docs/design/enemy-action-counts-20261215/review.json engine/docs/design/enemy-action-counts-20261215/
+          cd engine
+          test "$(git rev-parse HEAD)" = "$SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16882578890/zip" > corpus.zip
+          unzip -q corpus.zip natural.jsonl.gz
+          node game/verification/combat-rev694/stages-run.mjs "$SHARD" 24 4 "$SALT" natural.jsonl.gz > "stage-$ERA-$SALT-$SHARD.jsonl"
+          test -s "stage-$ERA-$SALT-$SHARD.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rev694-stage-recovery-${{ matrix.slice.era }}-${{ matrix.salt }}-${{ matrix.slice.shard }}
+          path: engine/stage-*.jsonl
+          if-no-files-found: error
