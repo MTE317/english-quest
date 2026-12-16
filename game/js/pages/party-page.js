@@ -185,7 +185,7 @@ function showParty() {
   const g = session.game;
   render(view,
     session.inDungeon ? el('div', { class: 'panel small error' }, 'ダンジョンの中では装備を変えられません。') : null,
-    el('div', { class: 'muted small' }, `${g.day}日目・お金 ${g.gold}・所持品の装備 ${g.storage.gear.length}個`),
+    el('div', { class: 'muted small' }, `お金 ${g.gold}・所持品の装備 ${g.storage.gear.length}個`),
     el('h2', { class: 'chapter-title' }, `冒険中の仲間（${g.party.length}人）`),
     el('p', { class: 'muted small' }, '仲間を選ぶと、装備・能力・スキルを確認できます。'),
     el('ul', { class: 'choice-list party-roster' },

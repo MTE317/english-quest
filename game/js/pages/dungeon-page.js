@@ -303,9 +303,10 @@ function map1ExitChoices(routes, run) {
     el('div', { class: 'journey-exits', role: 'group', 'aria-label': 'クリア後の行き先' },
     choices.map(exit => {
       const known = map.exits.includes(`${key}:${exit.direction}`);
+      const detail = (!exit.target?.pending || known ? exit.reason : '') || (known && exit.target?.key ? worldDestinationInfo(routes, exit.target) : '');
       return el('button', { type: 'button', disabled: !exit.open || session.readOnly, onclick: () => act(exit) },
         el('strong', {}, exit.label), el('span', {}, known ? label(exit) : '未調査'),
-        el('small', {}, (!exit.target?.pending || known ? exit.reason : '') || (known && exit.target?.key ? worldDestinationInfo(routes, exit.target) : '')));
+        detail ? el('small', {}, detail) : null);
     })));
 }
 
@@ -331,8 +332,9 @@ function journeyExitActions(run, result) {
   }));
   const frontier = routes.worldRoutes.stones.find(stone => stone.id === run.worldFrontier);
   const entries = frontier ? worldEntries(routes, session.game, frontier.id) : [];
-  const entryActions = entries.length ? el('section', { class: 'panel', 'aria-label': '次の地域へ入場' }, entries.map(node =>
-    el('div', {}, el('h3', {}, `${node.key} ${node.name}`), el('p', {}, worldDestinationInfo(routes, node)),
+  const entryActions = entries.length ? el('section', { class: 'panel', 'aria-label': '次の地域へ入場' }, entries.map(node => {
+    const detail = worldDestinationInfo(routes, node);
+    return el('div', {}, el('h3', {}, `${node.key} ${node.name}`), detail ? el('p', {}, detail) : null,
       el('button', { type: 'button', class: 'primary', disabled: session.readOnly, onclick: async () => {
         if (advancing || session.run !== run) return;
         advancing = true;
@@ -343,7 +345,8 @@ function journeyExitActions(run, result) {
           alert(error.message);
           showRun();
         } finally { advancing = false; }
-      } }, entries.length === 1 ? '先に進む' : `${node.name}へ進む`)))) : null;
+      } }, entries.length === 1 ? '先に進む' : `${node.name}へ進む`));
+    })) : null;
   const message = run.worldEntryNotice ?? (frontier ? `${frontier.name}に到着した。${frontier.region ? `MAP${frontier.region}を発見した。${entries.length ? '安全な地点に到着しました。' : '内部は準備中です。'}` : '次の地域は準備中です。'}`
     : choices.length || routes.worldRoutes.layout ? 'ダンジョンを踏破した。次の道を選ぼう。' : 'ダンジョンを踏破した。');
   return [el('div', { class: 'panel', role: 'status' }, el('p', {}, message),
