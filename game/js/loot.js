@@ -4,6 +4,7 @@ import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=status-after-mn
 import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 import {essenceRefreshActive} from './essence-grades.js?v=essence-refresh-1';
 import { rarityFirstForRun } from './rarity-first.js?v=ordinary-rarity-ap-1';
+import { rollRarityCrystals } from './rarity-items.js?v=rarity-items-1';
 import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=mana-drop-rate-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-release-1';
 import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollExtraNamedGear } from './drop-refresh.js?v=status-after-mnd-1';
@@ -288,6 +289,8 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       const named=rollExtraNamedGear(data,game,enemy,star,rng,generations);
       if (named) gear.push(named);
     }
+    if (ranked) for (const id of rollRarityCrystals(ruleSnapshot, enemies.map(e=>dropRefreshRole(data,e)),rng))
+      mats[id] = (mats[id] ?? 0) + 1;
     return {gold,materials:Object.entries(mats).map(([id,count])=>({id,count})),gear};
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId) || usesMap1Loot(data, ruleSnapshot, dungeonId) || usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) {

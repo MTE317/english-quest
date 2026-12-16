@@ -1,4 +1,5 @@
-import { materialIcon } from './item-icons.js?v=item-pixel-1';
+import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, isRarityCrystal } from '../rarity-items.js?v=rarity-items-1';
+import { materialIcon } from './item-icons.js?v=rarity-items-1';
 import { definitionForInstance } from '../individual-equipment.js?v=status-after-mnd-1';
 import { gearAffixValue, maxHp, maxMp } from '../character.js?v=job-change-auto-equipment-2';
 import { expeditionScene } from './scenery.js?v=map5-battle-backgrounds-1';
@@ -11,7 +12,7 @@ import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=ra
 import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=status-after-mnd-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=recommendation-result-1';
-import { equipmentDetails } from './town-shops.js?v=mana-drop-rate-1';
+import { equipmentDetails } from './town-shops.js?v=rarity-items-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
@@ -108,8 +109,9 @@ export function createLootIcons(data, loot, gearName, game) {
     gear.length ? el('p', { class: 'victory-loot-total' }, `装備 ${gear.length}個（レアリティが高い順）`) : null,
     el('div', { class: 'victory-loot-box' },
       gear.length ? el('ul', { class: 'result-icon-grid', 'aria-label': '獲得装備一覧' }, gearTiles) : null,
-      materials.length ? iconGrid(materials.map(({ id, count }) => ({
+      materials.length ? iconGrid([...materials].sort((a,b)=>Number(isRarityCrystal(b.id))-Number(isRarityCrystal(a.id))).map(({ id, count }) => ({
         name: data.materials.get(id)?.name ?? id, count, icon: () => materialIcon(data.materials.get(id), id),
+        rarity: id === PROMOTION_CRYSTAL_ID ? 'origin' : QUALITY_CRYSTALS[id],
       })), '獲得素材一覧') : null),
     gear.length ? detail : null);
 }

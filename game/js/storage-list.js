@@ -27,7 +27,7 @@ export function storageEntries(data, game, mode) {
   return Object.entries(stock ?? {}).filter(([,n])=>n>0).map(([id,owned],index) => {
     const def = catalog.get(id), name = def?.name ?? id;
     return { id, name, search: normalize(name), owned, index, rank: mode === 'materials' ? Number(def?.rank ?? 0) : 0,
-      def, description: mode === 'materials' ? '★'+(def?.rank ?? 1) : def?.description ?? '' };
+      def, description: mode === 'materials' ? (def?.kind === 'rarity_crystal' ? '★共通・工房で使用する希少素材（売却不可）' : '★'+(def?.rank ?? 1)) : def?.description ?? '' };
   });
 }
 export function filterStorage(entries, filter = {}) {

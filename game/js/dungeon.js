@@ -11,6 +11,7 @@ import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=status-after-mn
 import { recoverTownParty } from './town-recovery.js?v=status-after-mnd-1';
 import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ordinary-rarity-ap-1';
+import { crystalDropSnapshot } from './rarity-items.js?v=rarity-items-1';
 import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=mana-drop-rate-1';
 import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=status-after-mnd-1';
@@ -33,7 +34,7 @@ import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-p
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=status-after-mnd-1';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=season-calendar-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=mana-drop-rate-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=rarity-items-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=job-change-auto-equipment-2';
 import { calendarOf } from './town.js?v=mana-drop-rate-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
@@ -308,7 +309,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       worldEncounterRevision: data.worldRoutes.encounterRevision,
       worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...activeWorldEnemyCombatRules(data),
-      ...(rarityFirstActive(data) ? {dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
+      ...(rarityFirstActive(data) ? {rarityCrystalDrops:crystalDropSnapshot(data),dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
         mndAffixGeneration:randomMndActive(data)?MND_AFFIX_GENERATION:0,
         onHitAffixGeneration:randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0,
