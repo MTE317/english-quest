@@ -1,0 +1,4 @@
+revision,commit,seedIndex,campaignSeed,battles,wins,trips,wipes,questions,goalsCleared,star7FirstBattle,partyLevelLast,gold,apSpent,brewed,defends,arenaAttempts,arenaWins,unlockedJobs
+concepts,ce83623c714f50b9753e4612d52a9a26f5b64a04,1,2654435761,300,284,59,16,3312,False,135,33,316440,2795,0,0,6,1,9
+reactions,63d2dead7d8f3ef5998a0e58d81cff6d65549598,1,2654435761,300,283,60,17,3251,False,195,31,194890,2795,0,0,6,1,9
+support,335c096d2c8042a4ac9e0800690fe3409f5b3bae,1,2654435761,272,259,52,13,3270,True,163,31,197535,2795,0,0,5,1,9
