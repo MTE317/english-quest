@@ -44,20 +44,49 @@ function shuffle(arr, rng) {
   return a;
 }
 
+const GLOSS_ALIASES = new Map([
+  ['おおよそ', '約'], ['およそ', '約'], ['大体', '約'], ['だいたい', '約'],
+  ['制約', '制限'],
+]);
+
+function japaneseGlosses(ja) {
+  // 「約・おおよそ」のような訳は、語義ごとに照合する。
+  return ja.normalize('NFKC').split(/[・/]/u).map((gloss) => {
+    const term = gloss.trim().replace(/(\p{Script=Han})(?:を)?する$/u, '$1');
+    return GLOSS_ALIASES.get(term) ?? term;
+  }).filter(Boolean);
+}
+
+function distinctChoices(word, shown) {
+  const englishKey = (w) => w.en.normalize('NFKC').trim().toLowerCase().replace(/\s+/gu, ' ');
+  const usedText = new Set([shown(word)]);
+  const usedEnglish = new Set([englishKey(word)]);
+  const usedGlosses = new Set(japaneseGlosses(word.ja));
+  return (candidate) => {
+    const text = shown(candidate);
+    if (!text || candidate.id === word.id) return false;
+    const english = englishKey(candidate);
+    const glosses = japaneseGlosses(candidate.ja);
+    if (usedText.has(text) || usedEnglish.has(english) || glosses.some((gloss) => usedGlosses.has(gloss))) return false;
+    usedText.add(text);
+    usedEnglish.add(english);
+    for (const gloss of glosses) usedGlosses.add(gloss);
+    return true;
+  };
+}
+
 /**
  * 誤答の選択肢にする単語を選ぶ。
  * @returns {{ words: object[], source: 'other_stones'|'same_stone' }}
  */
 export function pickDistractors(word, lex, { familiar, direction, rng = Math.random, count = CHOICES - 1 }) {
   const shown = (w) => (direction === DIRECTION.EN_JA ? w.ja : w.en);
-  const used = new Set([shown(word)]);
+  const accept = distinctChoices(word, shown);
   const result = [];
   const take = (cands) => {
     for (const w of cands) {
       if (result.length >= count) break;
-      if (w.id === word.id || used.has(shown(w))) continue; // 同じ表示の選択肢は出さない
-      used.add(shown(w));
-      result.push(w);
+      if (accept(w)) result.push(w);
     }
   };
 
@@ -121,14 +150,13 @@ export function makePracticeQuestion(word, lex, options) {
     if (index < 0 || !fragment) return fallback();
     prompt += '\n' + word.exampleEn.slice(0, index) + CLOZE_BLANK + word.exampleEn.slice(index + fragment.length);
   }
-  const used = new Set([text(word)]);
-  const alternatives = shuffle(lex.words.filter((w) => w.kind !== 'word' && w.id !== word.id && w.exampleJa !== word.exampleJa), rng)
-    .filter((w) => {
-      const value = text(w);
-      if (!value || used.has(value)) return false;
-      used.add(value);
-      return true;
-    }).slice(0, 3);
+  const accept = distinctChoices(word, text);
+  const alternatives = [];
+  const pool = lex.words.filter((w) => w.kind !== 'word' && w.exampleJa !== word.exampleJa);
+  for (const candidate of shuffle(pool, rng)) {
+    if (accept(candidate)) alternatives.push(candidate);
+    if (alternatives.length === CHOICES - 1) break;
+  }
   if (alternatives.length < 3) return fallback();
   const choices = shuffle([word, ...alternatives], rng).map((w) => ({ id: w.id, text: text(w) }));
   return { word, format: mode, prompt, direction: DIRECTION.JA_EN, choices, answerIndex: choices.findIndex((c) => c.id === word.id) };
