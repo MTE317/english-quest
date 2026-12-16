@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { weaponIcon } from './weapon-icons.js?v=item-pixel-1';
+import { weaponIcon } from './weapon-icons.js?v=ultimate-rarity-2';
 import { jobSpecialties } from '../job-specialties.js?v=job-specialties-1';
 const physical = new Set(['slash','pierce','blunt']);
 const row = (label, values) => el('div', {style:'display:grid;grid-template-columns:5em minmax(0,1fr);gap:.4em;align-items:start'},

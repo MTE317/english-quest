@@ -1,4 +1,4 @@
-import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-slots-1';
+import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { playerSupportSnapshot, playerSupport, guardForAnswer, activeCommandGuard, skillRoundThrough, roundState, putMasterDebuff, putRoundArray, expireRoundEntries, expireRoundArrays } from './player-support-rules.js?v=player-support-1';
 import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPlayerCover, recordPlayerCover, canPlayerCounter, recordPlayerCounter, prepareReactionRound } from './player-reaction-rules.js';
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
@@ -7,15 +7,15 @@ import {
   arcanaCureStatus, curedBy, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
 } from './skill-cure-targets.js';
 import {legendFirst,legendValue,legendTarget,legendTargetBlock,legendBlock,firstLegendMpSave,firstLegendMpCost,
-  legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js?v=ultimate-slots-1';
+  legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js?v=ultimate-rarity-2';
 import {industryRule,industryMachine,repairable,industryGuardActive,industryTargetBlock,transformIndustry,industryDamage,industryPart,industryPartyDamage,industryPartyAccuracy,resolveIndustrySupport,industryAffinity,finishIndustryEnemy} from './industry-skill-refresh.js?v=player-support-1';
 import {soulCondition,soulSkillMultiplier,soulOutgoingBonus,beginSoulAction,finishSoulEnemy,grantSoul,canGhostStrike} from './soul-skill-refresh.js';
 import {horizonRule,horizonChoices,horizonTarget,horizonBlock,horizonTargetBlock,horizonAtRound,horizonAtAlly,
-  horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js?v=ultimate-slots-1';
+  horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js?v=ultimate-rarity-2';
 import {tacticsOffense,tacticsCut,tacticsEvasion,tacticsEvadeCounter,consumeTacticsGuard,tacticsAttackSpent,consumeTacticsHeal,finishTacticsEnemy} from './tactics-skill-refresh.js';
 import { applySupportSkill, supportElementAffinity, supportElementPart, supportEntry, supportFieldResist,
   supportMpRate, supportPrevented, supportRule, supportSkillBlock, supportSkillPower, supportStatusRate,
-  supportTargetBlock } from './support-skill-refresh.js?v=ultimate-slots-1';
+  supportTargetBlock } from './support-skill-refresh.js?v=ultimate-rarity-2';
 import { battleMpBudgetActive, deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
 import { applyGardenSkill, gardenBeast, gardenBlock, gardenMaxHp, gardenRule, gardenTargetKind, gardenValue, usefulGardenTarget } from './garden-skill-refresh.js?v=player-support-1';
@@ -23,13 +23,13 @@ import { applySovereignSupport, sovereignRule, sovereignTarget, sovereignValue, 
 import { activeDevice, applyStagecraft, directStagecraftAttack, stagecraftBlock, stagecraftRoll, stagecraftRule, stagecraftTarget, stagecraftTargetBlock, stagecraftValue } from './stagecraft-skill-refresh.js?v=player-reactions-1';
 import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
-import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=status-after-mnd-1';
-import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=ultimate-slots-1';
-import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=status-after-mnd-1';
+import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=ultimate-rarity-2';
+import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=ultimate-rarity-2';
+import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
-import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
+import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=ultimate-rarity-2';
 import { redesignChoices, redesignCoverFor, chargeForbidden, conditionalPower, advanceRedesignPhase } from './enemy-actions-v2.js?v=enemy-tactics-map5-1';
 import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';
 // 戦闘：行動順・通常攻撃とスキル・1行動ごとに1問・属性・状態異常・道具・逃げる。
@@ -42,19 +42,19 @@ import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill,
 //
 // 式・効果の上限は data/balance.json から読む。BATTLE_FORMULAS は旧データ向けの既定値。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=ultimate-slots-1';
+import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=ultimate-rarity-2';
 import { natureResources, natureBlock, natureTargetBlock, natureMpSave, natureEvasion, natureIncomingCut,
-  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=ultimate-slots-1';
+  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=ultimate-rarity-2';
 import { legendaryTarget, legendaryBlock, legendaryTargetBlock, legendaryMpSave, legendaryAttackBonus, legendaryAccuracy,
  legendaryAttackUsed, legendaryIncomingCut, legendaryElementCut, legendaryAfterDamage, legendaryOnCover, legendaryOnHit,
- clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=ultimate-slots-1';
+ clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=ultimate-rarity-2';
 import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplier,finalIncomingCut,finalBeforeFatal,
- finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=ultimate-slots-1';
+ finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=ultimate-rarity-2';
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
-  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=ultimate-slots-1';
+  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=ultimate-rarity-2';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=ultimate-slots-1';
-import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=ultimate-slots-1';
+import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=ultimate-rarity-2';
+import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=ultimate-rarity-2';
 import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
@@ -68,7 +68,7 @@ import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiv
   notePrimaryKill, recordSelfSupport, applySpecialistRules,
   activeMark, preparePursuitAttack, pursuitAccuracy, conditionalTargetCrit, pursuitDefIgnore, pursuitStatusBonus,
   recordPrimaryHits, preparationSnapshot, recordPreparation, applyPursuitJumpRules, isAirborne, landingAction,
-  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=ultimate-slots-1';
+  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=ultimate-rarity-2';
 
 /** balance.json にまだ式がないもの（sim と同じ） */
 export const BATTLE_FORMULAS = Object.freeze({

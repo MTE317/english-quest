@@ -1,12 +1,12 @@
-import { itemIcon, materialIcon } from './item-icons.js?v=item-pixel-1';
+import { itemIcon, materialIcon } from './item-icons.js?v=ultimate-rarity-2';
 import { gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
+import { equipmentIcon } from './equipment-icons.js?v=ultimate-rarity-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { effectDisplay } from '../equipment-effects.js?v=rarity-release-1';
-import { gearAffixValue } from '../character.js?v=ultimate-slots-1';
-import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=ultimate-slots-1';
-import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=status-after-mnd-1';
+import { gearAffixValue } from '../character.js?v=ultimate-rarity-2';
+import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=ultimate-rarity-2';
+import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=ultimate-rarity-2';
 
 // 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。
 export function storageView(data, game, state, { onProtect } = {}) {
@@ -82,7 +82,7 @@ export function storageView(data, game, state, { onProtect } = {}) {
           'aria-pressed':'false','aria-label':entry.name+'、'+entry.description+'、所持'+entry.owned+'個',
           onclick:()=>select(entry)},icon(entry),el('span',{class:'shop-slot-name'},entry.name),
           el('span',{class:entry.gear?'shop-slot-count rarity-star':'shop-slot-count'},entry.gear ? '★'+entry.rank+(entry.gear.locked?'・保護中':'')
-            : mode==='materials'?'★'+entry.rank:''),
+            : mode==='materials'?(entry.def?.kind==='rarity_crystal'?'★共通':'★'+entry.rank):''),
           entry.gear?null:el('span',{class:'shop-slot-count'},'×'+entry.owned));
         buttons.set(entry.id,button);return button;
       }));

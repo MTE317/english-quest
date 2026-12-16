@@ -1,5 +1,5 @@
 // 専用のテスト戦闘だけで使う。保存先はメモリ内に限定する。
-import { createDebugBattleSession } from './debug-battle.js?v=ultimate-slots-1';
+import { createDebugBattleSession } from './debug-battle.js?v=ultimate-rarity-2';
 
 export function applyPartyDebugStatus(data, game, battle, statusId) {
   const status = statusId ? data.statusEffects.get(statusId) : null;

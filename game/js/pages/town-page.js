@@ -1,30 +1,30 @@
-import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-slots-1';
-import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=job-specialties-1';
+import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
+import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=ultimate-rarity-2';
 import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=ultimate-slots-1';
+import { loadGameData } from '../gamedata.js?v=ultimate-rarity-2';
 import { GameSession } from '../save.js?v=job-arena-1';
-import { normalizeSessionGame } from '../game-state.js?v=ultimate-slots-1';
-import { seededRng } from '../dungeon.js?v=ultimate-slots-1';
+import { normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
+import { seededRng } from '../dungeon.js?v=ultimate-rarity-2';
 import {
   calendarOf,
-} from '../town.js?v=ultimate-slots-1';
-import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=ultimate-slots-1';
+} from '../town.js?v=ultimate-rarity-2';
+import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=ultimate-slots-1';
-import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
-import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=ultimate-rarity-2';
+import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=ultimate-rarity-2';
+import { equipmentIcon } from '../ui/equipment-icons.js?v=ultimate-rarity-2';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=ultimate-slots-1';
-import { buyGuildHabitat } from '../guild-habitat.js?v=season-calendar-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=ultimate-slots-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=ultimate-rarity-2';
+import { buyGuildHabitat } from '../guild-habitat.js?v=ultimate-rarity-2';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=ultimate-rarity-2';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=ultimate-slots-1';
-import { showReturnNotices } from '../ui/return-notices.js?v=late-boss-scope-1';
-import { recoverTownParty } from '../town-recovery.js?v=ultimate-slots-1';
+import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=ultimate-rarity-2';
+import { showReturnNotices } from '../ui/return-notices.js?v=ultimate-rarity-2';
+import { recoverTownParty } from '../town-recovery.js?v=ultimate-rarity-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';

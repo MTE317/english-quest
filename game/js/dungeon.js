@@ -4,20 +4,21 @@ import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun } 
 import { starStoneId } from './workshop-materials.js?v=difficulty-equipment-1';
 import {pinEnemyStatPreview} from './encounter-stat-preview.js';
 import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=season-calendar-1';
-import {horizonAllowance} from './horizon-skill-refresh.js?v=ultimate-slots-1';
+import {horizonAllowance} from './horizon-skill-refresh.js?v=ultimate-rarity-2';
 import { assertExpeditionWeight } from './equipment-weight.js';
 import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
-import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=status-after-mnd-1';
-import { recoverTownParty } from './town-recovery.js?v=ultimate-slots-1';
-import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=status-after-mnd-1';
-import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ordinary-rarity-ap-1';
+import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=ultimate-rarity-2';
+import { recoverTownParty } from './town-recovery.js?v=ultimate-rarity-2';
+import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
+import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
+import { crystalDropSnapshot } from './rarity-items.js?v=ultimate-rarity-2';
 import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=mana-drop-rate-1';
-import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=ultimate-slots-1';
+import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=ultimate-rarity-2';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
-import { usesMap1Loot } from './map1-crafting.js?v=status-after-mnd-1';
-import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=status-after-mnd-1';
-import { activeRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
+import { usesMap1Loot } from './map1-crafting.js?v=ultimate-rarity-2';
+import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=ultimate-rarity-2';
+import { activeRewardProfile } from './monster-rewards.js?v=ultimate-rarity-2';
 import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=season-calendar-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
@@ -28,17 +29,17 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=ultimate-slots-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=ultimate-rarity-2';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
-import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=status-after-mnd-1';
+import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=ultimate-rarity-2';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=ultimate-slots-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=ultimate-slots-1';
-import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=ultimate-slots-1';
-import { calendarOf } from './town.js?v=ultimate-slots-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=ultimate-rarity-2';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=ultimate-rarity-2';
+import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=ultimate-rarity-2';
+import { calendarOf } from './town.js?v=ultimate-rarity-2';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
-import { memberMods } from './growth.js?v=ultimate-slots-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=ultimate-slots-1';
+import { memberMods } from './growth.js?v=ultimate-rarity-2';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=ultimate-rarity-2';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -308,7 +309,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       worldEncounterRevision: data.worldRoutes.encounterRevision,
       worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...activeWorldEnemyCombatRules(data),
-      ...(rarityFirstActive(data) ? {dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
+      ...(rarityFirstActive(data) ? {rarityCrystalDrops:crystalDropSnapshot(data),dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
         mndAffixGeneration:randomMndActive(data)?MND_AFFIX_GENERATION:0,
         onHitAffixGeneration:randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0,

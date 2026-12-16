@@ -1,11 +1,11 @@
 import { goldScale } from '../gold.js?v=skill-growth-2';
-import { normalizeSessionGame } from '../game-state.js?v=ultimate-slots-1';
+import { normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
 // 動作確認用：自動保存・ダンジョンの途中からの再開・全滅状態での帰還を試す画面
 // 戦闘とダンジョンはまだないので、報酬（お金・素材・装備・経験値）は「仮」の値を足すだけ
 import { GameSession } from '../save.js?v=job-arena-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
-import { loadGameData } from '../gamedata.js?v=ultimate-slots-1';
-import { gainXp, makeGear, partyCanAct } from '../character.js?v=ultimate-slots-1';
+import { loadGameData } from '../gamedata.js?v=ultimate-rarity-2';
+import { gainXp, makeGear, partyCanAct } from '../character.js?v=ultimate-rarity-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const view = document.getElementById('view');

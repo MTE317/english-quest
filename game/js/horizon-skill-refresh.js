@@ -1,6 +1,6 @@
 import {createBattleMpBudget,bindBattleMpBudget,deliverBattleMp,generationBudgetBlock} from './battle-mp-budget.js';
-import {maxHp,maxMp} from './character.js?v=ultimate-slots-1';
-import {grantMasterEffect,passiveRules,ruleNumber} from './job-combat.js?v=ultimate-slots-1';
+import {maxHp,maxMp} from './character.js?v=ultimate-rarity-2';
+import {grantMasterEffect,passiveRules,ruleNumber} from './job-combat.js?v=ultimate-rarity-2';
 import {usesSkillRefresh,skillRefreshVersion} from './skill-refresh.js';
 
 export const horizonRule=s=>s?.effect?.rules?.horizon;

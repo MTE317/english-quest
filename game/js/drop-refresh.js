@@ -1,14 +1,14 @@
 import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
-import { dropMintDefinition } from './drop-refresh-lineup.js?v=status-after-mnd-1';
-import { NAMED_DROP_GENERATION, namedDropRate } from './drop-refresh-named.js?v=status-after-mnd-1';
-import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ordinary-rarity-ap-1';
+import { dropMintDefinition } from './drop-refresh-lineup.js?v=ultimate-rarity-2';
+import { NAMED_DROP_GENERATION, namedDropRate } from './drop-refresh-named.js?v=ultimate-rarity-2';
+import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ultimate-rarity-2';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
-import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=status-after-mnd-1';
-import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=status-after-mnd-1';
-import { craftAccess } from './craft-access.js?v=status-after-mnd-1';
-import { makeGear } from './character.js?v=ultimate-slots-1';
-import { rollSet } from './enchantment-roll.js?v=status-after-mnd-1';
-import { pickWeighted } from './gear-drop-rules.js?v=status-after-mnd-1';
+import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=ultimate-rarity-2';
+import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
+import { craftAccess } from './craft-access.js?v=ultimate-rarity-2';
+import { makeGear } from './character.js?v=ultimate-rarity-2';
+import { rollSet } from './enchantment-roll.js?v=ultimate-rarity-2';
+import { pickWeighted } from './gear-drop-rules.js?v=ultimate-rarity-2';
 
 const bodySlots = new Set(['head','body','arm']);
 const categories = ['weapon','armor','shield','cloak','accessory'];

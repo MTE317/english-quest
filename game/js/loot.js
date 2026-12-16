@@ -1,27 +1,28 @@
 import { rewardForAlchemyRun, stochasticExtra } from './alchemy-v2.js?v=player-support-1';
 import {introTrialRoute} from './intro-equipment-trial.js';
-import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=status-after-mnd-1';
-import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=status-after-mnd-1';
+import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=ultimate-rarity-2';
+import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import {essenceRefreshActive} from './essence-grades.js?v=essence-refresh-1';
-import { rarityFirstForRun } from './rarity-first.js?v=ordinary-rarity-ap-1';
+import { rarityFirstForRun } from './rarity-first.js?v=ultimate-rarity-2';
+import { rollRarityCrystals } from './rarity-items.js?v=ultimate-rarity-2';
 import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=mana-drop-rate-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-release-1';
-import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollExtraNamedGear } from './drop-refresh.js?v=ultimate-slots-1';
+import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollExtraNamedGear } from './drop-refresh.js?v=ultimate-rarity-2';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
-import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=status-after-mnd-1';
+import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=ultimate-rarity-2';
 import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
-import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=status-after-mnd-1';
-import { regionalCraftMaterial, usesRegionalCraftingLoot, regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=status-after-mnd-1';
-import { activeRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
+import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=ultimate-rarity-2';
+import { regionalCraftMaterial, usesRegionalCraftingLoot, regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=ultimate-rarity-2';
+import { activeRewardProfile } from './monster-rewards.js?v=ultimate-rarity-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear, offhandWeapon } from './character.js?v=ultimate-slots-1';
-import { rollSet } from './enchantment-roll.js?v=status-after-mnd-1';
+import { makeGear, offhandWeapon } from './character.js?v=ultimate-rarity-2';
+import { rollSet } from './enchantment-roll.js?v=ultimate-rarity-2';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
 import { splitList } from './csv.js?v=skill-growth-2';
-import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=status-after-mnd-1';
+import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=ultimate-rarity-2';
 
 export const LOOT_FORMULAS = Object.freeze({
   gold_per_enemy: 'run_income * income_mul * gold_share / reward_budget', // 実際の遠征経路へ一周の基準収入を分配
@@ -288,6 +289,8 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       const named=rollExtraNamedGear(data,game,enemy,star,rng,generations);
       if (named) gear.push(named);
     }
+    if (ranked) for (const id of rollRarityCrystals(ruleSnapshot, enemies.map(e=>dropRefreshRole(data,e)),rng))
+      mats[id] = (mats[id] ?? 0) + 1;
     return {gold,materials:Object.entries(mats).map(([id,count])=>({id,count})),gear};
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId) || usesMap1Loot(data, ruleSnapshot, dungeonId) || usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) {

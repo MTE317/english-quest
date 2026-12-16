@@ -335,6 +335,21 @@ export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,mat
       ...(def.mndAffixGeneration===MND_AFFIX_GENERATION?{mndAffixGeneration:MND_AFFIX_GENERATION}:{})}};
 }
 
+export function additionalAffixV2Candidates(data, def, existingIds) {
+  const families = new Set(existingIds.map(effectFamily));
+  return commonAffixV2Candidates(data, def, existingIds).filter(row => !families.has(row.family));
+}
+
+export function rollAdditionalAffixV2(data, def, existingIds, rng, mul = 1) {
+  const pool = additionalAffixV2Candidates(data, def, existingIds);
+  if (!pool.length) throw Error('追加できるエンチャント候補がありません。');
+  const row = select(pool, rng, { preferred: new Set(), weight: 1 });
+  const basis = row.numeric ? affixV2CommonBasis(data,def,row,'common') : null;
+  const position = row.numeric ? rng() : undefined;
+  return { id: row.id, value: row.numeric ? affixV2Sample(basis,()=>position,mul) : row.min,
+    ...(basis && basis.max > basis.min ? { position } : {}) };
+}
+
 export function derivedAffixV2Value(data, def, member, id, raw) {
   const row=randomOnHitCandidate(data,def,id) ?? data.affixV2?.registry.get(id);
   if(!row?.numeric) return raw;

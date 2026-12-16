@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { spriteIcon } from './item-icons.js?v=item-pixel-1';
+import { spriteIcon } from './item-icons.js?v=ultimate-rarity-2';
 
 const types = new Set(['sword','greatsword','katana','dagger','axe','spear','bow','hammer',
   'fist','staff','tome','instrument','gun','whip','scythe','fan']);

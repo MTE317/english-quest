@@ -2,8 +2,8 @@ import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-grow
 // 町の基本：暦・各施設・取引。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { gearDef } from './character.js?v=ultimate-slots-1';
-import { addItem } from './loot.js?v=ultimate-slots-1';
+import { gearDef } from './character.js?v=ultimate-rarity-2';
+import { addItem } from './loot.js?v=ultimate-rarity-2';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う
@@ -138,7 +138,7 @@ export function matchesNeed(data, matId, need) {
   if (need.exactBasicStar) return Boolean(mat?.monsterMaterialV2 && mat.kind === 'common' && mat.rank === need.exactBasicStar);
   if (need.exactGradeV2) return Boolean(mat?.kind === 'essence' && mat.essenceGradeVersion === 2 && mat.essenceStage === need.exactGradeV2);
   if (need.exactStage) return Boolean(mat?.kind === 'essence' && mat.essenceStage === need.exactStage);
-  if (!mat || mat.kind === 'essence' || mat.rank < need.minRank || (need.kind && mat.kind !== need.kind && !(need.kind === 'rare' && mat.kind === 'season_rare'))) return false;
+  if (!mat || mat.kind === 'essence' || mat.kind === 'rarity_crystal' || mat.rank < need.minRank || (need.kind && mat.kind !== need.kind && !(need.kind === 'rare' && mat.kind === 'season_rare'))) return false;
   if (need.element) return mat.element?.split('|').includes(need.element) ?? false;
   if (need.statusGroup) {
     const monster = data.monsters.get(mat.sourceMonster);

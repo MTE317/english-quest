@@ -12,6 +12,12 @@ export function rarityFirstForRun(data, snapshot) {
 export const rarityFirstQuality = position => Number.isFinite(position) && position >= 0 && position <= 1
   ? RARITY_FIRST_IDS[QUALITY_CUTOFFS.filter(x=>position>=x).length] : undefined;
 
+export function rarityFirstQualityRange(id) {
+  const index = RARITY_FIRST_IDS.indexOf(id);
+  if (index < 0) throw Error('エンチャント品質が不正です。');
+  return [[0, ...QUALITY_CUTOFFS][index], [...QUALITY_CUTOFFS, 1][index]];
+}
+
 export function rarityFirstTier(rule,rng,minimum) {
   let upper=0;
   const roll=rng();
