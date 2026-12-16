@@ -3,7 +3,7 @@ import { activeHealingGeneration, usesMndHealing } from './combat-rulebook.js?v=
 import { revisedSkillCopy } from './skill-ui-copy.js?v=ordinary-rarity-ap-1';
 import { skillCureStatuses } from './skill-cure-targets.js';
 import { skillUIMessage } from './skill-ui-text.js?v=tactical-jobs-1';
-import { describeRefreshedSkill } from './skill-rpg-copy.js?v=rpg-copy-1';
+import { describeRefreshedSkill } from './skill-rpg-copy.js?v=rpg-copy-conditions-2';
 
 // スキル詳細用の説明。技能データの効果・属性・対象を共通の日本語へ変換する。
 const pct = (value) => `${Math.round(Number(value) * 1000) / 10}%`;
