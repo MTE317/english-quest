@@ -4,7 +4,7 @@ import { buildLexicon } from '../js/lexicon.js';
 import { Scheduler } from '../js/srs.js';
 import { LearningStore } from '../js/storage.js';
 import { QuestionPicker, REASON } from '../js/picker.js';
-import { makeQuestion, questionSpeech, DIRECTION, editDistance } from '../js/quiz.js';
+import { makePracticeQuestion, makeQuestion, questionSpeech, DIRECTION, editDistance } from '../js/quiz.js';
 import { readJson, realLexicon, MemoryStorage, seededRng, DAY, T0 } from './helpers.js';
 
 const lex = realLexicon();
@@ -43,6 +43,50 @@ test('4択：選択肢は4つ、正解は1つ、同じ表示はない', () => {
       }
     }
   }
+});
+
+test('戦闘の意味問題で roughly と approximately を同時に出さない', () => {
+  const roughly = lex.wordsById.get('EQ00-B-W030');
+  const approximately = lex.wordsById.get('EQ00-B-W031');
+  for (const [word, excluded] of [[approximately, roughly], [roughly, approximately]]) {
+    for (const direction of Object.values(DIRECTION)) {
+      const question = makePracticeQuestion(word, lex, { direction, format: 'meaning', familiar: true, rng: seededRng(7) });
+      assert.equal(question.choices.length, 4);
+      assert.equal(question.choices[question.answerIndex].id, word.id);
+      assert.ok(question.choices.every((choice) => choice.id !== excluded.id));
+    }
+  }
+});
+
+test('候補の補充でも「制限」と「制限する」を同じ問題に並べない', () => {
+  const rows = [
+    ['restriction', '制限'], ['restrict', '制限する'], ['limit', '制限をする'],
+    ['constraint', '制約'], ['permission', '許可'], ['clarification', '明確化'],
+    ['agreement', '合意'],
+  ];
+  const fixture = buildLexicon(rows.map(([id]) => ({ id })), rows.map(([en, ja]) =>
+    ({ id: en, stone_id: en, kind: 'word', en, ja })));
+  for (const direction of Object.values(DIRECTION)) {
+    for (const familiar of [false, true]) {
+      const question = makeQuestion(fixture.words[0], fixture, { direction, familiar, rng: seededRng(9) });
+      assert.deepEqual(new Set(question.choices.map(({ id }) => id)),
+        new Set(['restriction', 'permission', 'clarification', 'agreement']));
+    }
+  }
+});
+
+test('誤答候補同士でも共通する訳語を並べない', () => {
+  const rows = [
+    ['adjustment', '調整'], ['inspection', '点検・検査'], ['check', '点検する'],
+    ['approval', '承認'], ['explanation', '説明'],
+  ];
+  const fixture = buildLexicon([{ id: 'test' }], rows.map(([en, ja]) =>
+    ({ id: en, stone_id: 'test', kind: 'word', en, ja })));
+  const question = makeQuestion(fixture.words[0], fixture, {
+    direction: DIRECTION.EN_JA, familiar: true, rng: seededRng(2),
+  });
+  assert.equal(question.choices.length, 4);
+  assert.equal(question.choices.filter(({ id }) => id === 'inspection' || id === 'check').length, 1);
 });
 
 test('慣れないうちは別の石から、慣れたら同じ石から', () => {
