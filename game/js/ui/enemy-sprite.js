@@ -294,6 +294,8 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
   map5_core_lumegis: 72,
   map5_null_orthez: 64,
   map5_null_azravel: 72,
+  map5_trans_orx: 64, map5_alloy_bruk: 64, map4_future_berio: 64,
+  map5_bounty_gearwulf: 72, map5_bounty_voldrant: 72, map5_bounty_asmod: 72, map5_bounty_nullox: 72,
 };
 
 export function battleEnemyArt(dungeonId, enemy) {
@@ -303,7 +305,7 @@ export function battleEnemyArt(dungeonId, enemy) {
   const size = nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', 'data-art-size': /^map[14]_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
+    class: 'battle-enemy-sprite', 'data-art-size': /^map[145]_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;
