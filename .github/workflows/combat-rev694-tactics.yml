@@ -1,0 +1,64 @@
+name: EQ 694 tactics and job fixture measurement
+on:
+  push:
+    branches: ["codex/eq694-tactics"]
+    paths: ["game/verification/combat-rev694/tactics*", ".github/workflows/combat-rev694-tactics.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: eq694-tactics-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --check game/verification/combat-rev694/tactics.mjs
+          node --check game/verification/combat-rev694/tactics-combat.mjs
+          node game/verification/combat-rev694/tactics.mjs smoke 0 1 1 > smoke.jsonl
+          test -s smoke.jsonl
+  primary:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {axis: tactics, shard: 0, count: 4}
+          - {axis: tactics, shard: 1, count: 4}
+          - {axis: tactics, shard: 2, count: 4}
+          - {axis: tactics, shard: 3, count: 4}
+          - {axis: jobs, shard: 0, count: 5}
+          - {axis: jobs, shard: 1, count: 5}
+          - {axis: jobs, shard: 2, count: 5}
+          - {axis: jobs, shard: 3, count: 5}
+          - {axis: jobs, shard: 4, count: 5}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Finish and independently checkpoint the compact screen
+        run: |
+          mkdir -p screen
+          node game/verification/combat-rev694/tactics.mjs "${{ matrix.axis }}" "${{ matrix.shard }}" "${{ matrix.count }}" 2 6942401 screen > "screen/${{ matrix.axis }}-${{ matrix.shard }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eq694-screen-${{ matrix.axis }}-${{ matrix.shard }}
+          path: screen/
+      - name: Run native engine and checkpoint raw rows
+        run: |
+          mkdir -p reports
+          node game/verification/combat-rev694/tactics.mjs "${{ matrix.axis }}" "${{ matrix.shard }}" "${{ matrix.count }}" 2 > "reports/${{ matrix.axis }}-${{ matrix.shard }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eq694-tactic-${{ matrix.axis }}-${{ matrix.shard }}
+          path: reports/
