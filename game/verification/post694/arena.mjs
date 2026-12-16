@@ -12,10 +12,11 @@ import { availableJobs } from '../../js/growth.js';
 import { applyEnemyConcepts } from '../../js/enemy-concepts.js';
 import { activeOnHitStacking } from '../../js/on-hit-status.js';
 
-const [filename,acc,saltArg,nArg='3',scope='all']=process.argv.slice(2);
+const [filename,acc,saltArg,nArg='3',scope='all',policy='ordinary']=process.argv.slice(2);
 const accuracy=Number(acc),salt=Number(saltArg),n=Number(nArg);
 assert([65,80,95,100].includes(accuracy)&&Number.isInteger(n)&&n>=1);
 assert(['all','native-open'].includes(scope));
+assert(['ordinary','opening-observe','guard-opening'].includes(policy));
 const data=await loadLiveData();
 assert.equal(data.balance.enemy_concept_revision,1);
 const corpus=readSnapshots(filename).filter(p=>!p.diary&&p.game.party.length===6);
@@ -35,7 +36,8 @@ function trial(p,tier,seed,revision){
   const enemy=makeEnemy(data,tier.enemyId,{lv:tier.recommendedLevel,boss:true});
   applyEnemyConcepts({enemyConceptRevision:revision},[enemy]);
   const battle=createBattle(data,g,{enemies:[enemy],seed,canFlee:true,horizonMpBudget:horizonAllowance(data,g),onHitStackingGeneration:activeOnHitStacking(data)});
-  const r=runBattle(data,g,battle,seed,accuracy/100,p.profile);
+  const diagnostic=policy==='ordinary'?{}:{priorityDiagnostic:{guardOpening:policy==='guard-opening'}};
+  const {openingOrder:_,...r}=runBattle(data,g,battle,seed,accuracy/100,p.profile,diagnostic);
   let unlocked=0;
   if(r.outcome==='win'){unlocked=grantArenaJobs(data,g,tier.id).length;assert.deepEqual(grantArenaJobs(data,g,tier.id),[]);}
   else assert(!g.jobArenaClears?.[tier.id]);
@@ -52,6 +54,6 @@ for(const tier of JOB_ARENA_TIERS){
     const current=trial(p,tier,seed,1);
     if(!current)continue;
     console.log(JSON.stringify({tier:tier.rank,stage:p.stage,profile:p.profile,partySeed:p.partySeed,
-      composition:p.composition??'balanced',accuracy,salt,seed,level:p.game.party.reduce((s,g)=>s+g.lv,0)/6,current}));
+      composition:p.composition??'balanced',accuracy,salt,seed,policy,level:p.game.party.reduce((s,g)=>s+g.lv,0)/6,current}));
   }
 }
