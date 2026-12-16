@@ -1,5 +1,5 @@
-import { makeEnemy } from './battle.js?v=player-support-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=mana-drop-rate-1';
+import { makeEnemy } from './battle.js?v=ultimate-slots-1';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=ultimate-slots-1';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js';
 

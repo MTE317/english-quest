@@ -1,29 +1,30 @@
+import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-slots-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=job-specialties-1';
 import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=mana-drop-rate-1';
+import { loadGameData } from '../gamedata.js?v=ultimate-slots-1';
 import { GameSession } from '../save.js?v=job-arena-1';
-import { normalizeSessionGame } from '../game-state.js?v=season-calendar-1';
-import { seededRng } from '../dungeon.js?v=mana-drop-rate-1';
+import { normalizeSessionGame } from '../game-state.js?v=ultimate-slots-1';
+import { seededRng } from '../dungeon.js?v=ultimate-slots-1';
 import {
   calendarOf,
-} from '../town.js?v=mana-drop-rate-1';
-import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=job-arena-1';
+} from '../town.js?v=ultimate-slots-1';
+import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=ultimate-slots-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=mana-drop-rate-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=ultimate-slots-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=mana-drop-rate-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=ultimate-slots-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=season-calendar-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=mana-drop-rate-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=ultimate-slots-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=mana-drop-rate-1';
+import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=ultimate-slots-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=late-boss-scope-1';
-import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
+import { recoverTownParty } from '../town-recovery.js?v=ultimate-slots-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';
@@ -211,7 +212,7 @@ function temple() {
         const paid = changeJobAndRecommend(data, gg, index, selected.id);
         const changed = gg.party[index];
         const weight = equipmentWeight(data, changed);
-        const ids = [...(changed.loadout?.actions ?? []), ...(changed.loadout?.passives ?? []), changed.loadout?.ultimate].filter(Boolean);
+        const ids = [...(changed.loadout?.actions ?? []), ...(changed.loadout?.passives ?? []), ...equippedUltimateIds(changed)].filter(Boolean);
         const blocked = [...new Set(ids)].map(id => data.skills.get(id)).filter(skill => skill && skillWeaponBlock(data, changed, skill)).map(skill => skill.name);
         return [`${member.name}は${selected.name}になった${paid ? `（-${paid} G）` : ''}。装備を自動で変更しました。`,
           weight ? `装備重量：${weightLabel(weight)}` : '', blocked.length ? `装備条件を満たさない技能：${blocked.join('、')}` : ''].filter(Boolean);

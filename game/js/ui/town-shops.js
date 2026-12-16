@@ -3,10 +3,10 @@ import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixe
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=status-after-mnd-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=job-change-auto-equipment-2';
-import { LOOT_FORMULAS } from '../loot.js?v=mana-drop-rate-1';
-import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=mana-drop-rate-1';
-import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=mana-drop-rate-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=ultimate-slots-1';
+import { LOOT_FORMULAS } from '../loot.js?v=ultimate-slots-1';
+import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=ultimate-slots-1';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=ultimate-slots-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=facility-investment-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { goldText, shopView } from './shop-view.js?v=status-after-mnd-1';
@@ -20,7 +20,7 @@ const itemCategories = [
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
-import { equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=status-after-mnd-1';
+import { equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=ultimate-slots-1';
 import { equipmentPercentDisplay } from '../equipment-effects.js?v=rarity-release-1';
 
 const statLabels = {

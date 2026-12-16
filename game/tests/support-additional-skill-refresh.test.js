@@ -78,7 +78,7 @@ test('fresh gen4 through ordinary temple, all 56 rows/every AP rank/loadout, and
       const one=candidate(job);
       if(row.isFinal)unlockUltimate(one);
       equip(one,row.id.slice(-3),row.effect.levels.length+1);
-      assert((row.isFinal?[one.member.loadout.ultimate]:row.kind==='passive'?one.member.loadout.passives:one.member.loadout.actions).includes(row.id));
+      assert((row.isFinal?one.member.loadout.ultimate:row.kind==='passive'?one.member.loadout.passives:one.member.loadout.actions).includes(row.id));
     }
   }
 });

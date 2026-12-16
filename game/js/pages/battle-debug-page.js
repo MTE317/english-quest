@@ -1,11 +1,11 @@
 import { COMBAT_FORMULA_MODES } from '../combat-formula.js';
-import { loadGameData } from '../gamedata.js?v=mana-drop-rate-1';
+import { loadGameData } from '../gamedata.js?v=ultimate-slots-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, loadSettings } from '../storage.js?v=adventure-learning-1';
-import { createBattleView } from '../ui/battle-view.js?v=player-support-1';
-import { createEnemyCountDebugSession } from '../debug-battle.js?v=mana-drop-rate-1';
+import { createBattleView } from '../ui/battle-view.js?v=ultimate-slots-1';
+import { createEnemyCountDebugSession } from '../debug-battle.js?v=ultimate-slots-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const view = document.getElementById('view');

@@ -31,7 +31,7 @@ test('旧形式の混在枠を通常・パッシブ・奥義の枠へ分離し�
   member.learned = [active.id, passive.id, ultimate.id];
   member.loadout = { actions: [passive.id, active.id, ultimate.id], passives: [active.id, passive.id, ultimate.id] };
   ensureLoadout(data, member);
-  assert.deepEqual(member.loadout, { actions: [active.id], passives: [passive.id], ultimate: ultimate.id });
+  assert.deepEqual(member.loadout, { actions: [active.id], passives: [passive.id], ultimate: [ultimate.id] });
 });
 
 test('同じ職業の仲間でも修得・装着状態を共有せず、修得だけで装着しない', () => {
@@ -64,7 +64,7 @@ test('AP不足と前提Lvを区別し、装備したパッシブだけ能力値�
   assert.match(learnBlock(data, member, data.skills.get('warrior_A02')), /Lv2/);
 });
 
-test('覚えた他職技能と奥義を持ち出せ、通常容量と奥義1枠は別に管理する', () => {
+test('覚えた他職技能と奥義を持ち出せ、通常容量と奥義枠は別に管理する', () => {
   const game = fresh(), member = game.party[0];
   const fire = data.skills.get('black_mage_A01');
   assert.equal(equipBlock(data, member, fire), '覚えていない');

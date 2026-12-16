@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { equippedSkillIds } from '../js/ui/skill-presentation.js';
+import { ultimateSlotLimit } from '../js/ultimate-slots.js';
 
 const source = readFileSync(new URL('../js/pages/party-page.js', import.meta.url), 'utf8');
 const start = source.indexOf('function switchMemberTab(');
@@ -95,7 +97,7 @@ for (const kind of ['actions', 'passives', 'ultimate']) {
       window.scrollX = options.left; window.scrollY = options.top;
     } };
     let rendered;
-    const context = vm.createContext({ window, kind, index: 2,
+    const context = vm.createContext({ window, kind, index: 2, data: {}, equippedSkillIds, ultimateSlotLimit,
       el: (tag, attrs, ...children) => ({ tag, attrs, children: children.flat(Infinity) }),
       used: { actions: 0, passives: 0 }, cap: { actions: 10, passives: 10 },
       member: { loadout: { actions: [], passives: ['passive'], ultimate: null } },

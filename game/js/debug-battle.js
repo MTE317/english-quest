@@ -1,11 +1,11 @@
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
 import { GameSession } from './save.js?v=job-arena-1';
-import { createBattle, makeEnemy } from './battle.js?v=player-support-1';
-import { floorRow, makeEncounter } from './encounter.js?v=season-calendar-1';
-import { seededRng } from './dungeon.js?v=mana-drop-rate-1';
-import { maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
-import { createNewGame, defaultPartySpecs } from './game-state.js?v=season-calendar-1';
-import { learnAndEquipSkill, upgradeSkill } from './growth.js?v=job-arena-1';
+import { createBattle, makeEnemy } from './battle.js?v=ultimate-slots-1';
+import { floorRow, makeEncounter } from './encounter.js?v=ultimate-slots-1';
+import { seededRng } from './dungeon.js?v=ultimate-slots-1';
+import { maxHp, maxMp } from './character.js?v=ultimate-slots-1';
+import { createNewGame, defaultPartySpecs } from './game-state.js?v=ultimate-slots-1';
+import { learnAndEquipSkill, upgradeSkill } from './growth.js?v=ultimate-slots-1';
 import { learnMonsterElements } from './monster-knowledge.js?v=battle-affinity-preview-1';
 
 export function createDebugBattleSession(data, sourceGame, { dungeonId, stoneId, seed = 317, enemies }) {

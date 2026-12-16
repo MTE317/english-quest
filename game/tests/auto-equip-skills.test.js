@@ -21,7 +21,7 @@ for (const [id, key] of [['warrior_A01', 'actions'], ['warrior_P02', 'passives']
     assert.match(message, /自動でセットしました/);
     assert.ok(member.learned.includes(id));
     assert.equal(member.ap, 10000 - skill.apToLearn);
-    assert.ok(key === 'ultimate' ? member.loadout[key] === id : member.loadout[key].includes(id));
+    assert.ok(member.loadout[key].includes(id));
     assert.deepEqual(game.party.slice(1), peers);
     const storage = new MemoryStorage();
     const session = new GameSession({ storage });
@@ -56,11 +56,12 @@ for (const [id, key] of [['warrior_A01', 'actions'], ['warrior_P02', 'passives']
 test('奥義枠が埋まっている場合も習得し、既存奥義を維持して通知する', () => {
   const member = fresh().party[0];
   member.ap = 10000;
-  member.learned = [...jobSkills(data, 'warrior').filter(s => !s.isFinal).map(s => s.id), 'knight_U01'];
-  member.loadout.ultimate = 'knight_U01';
-  assert.match(learnAndEquipSkill(data, member, 'warrior_U01'), /自動セットできませんでした：奥義は1つまで/);
+  const full = ['knight_U01', 'black_mage_U01', 'white_mage_U01'];
+  member.learned = [...jobSkills(data, 'warrior').filter(s => !s.isFinal).map(s => s.id), ...full];
+  member.loadout.ultimate = [...full];
+  assert.match(learnAndEquipSkill(data, member, 'warrior_U01'), /自動セットできませんでした：奥義は3つまで/);
   assert.ok(member.learned.includes('warrior_U01'));
-  assert.equal(member.loadout.ultimate, 'knight_U01');
+  assert.deepEqual(member.loadout.ultimate, full);
 });
 
 test('習得不可の場合はAP・習得・セットを変更しない', () => {

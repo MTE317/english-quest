@@ -1,3 +1,4 @@
+import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-slots-1';
 import {introArmor} from './intro-equipment-trial.js';
 import { skillRefreshJobGrades, skillRefreshVersion } from './skill-refresh.js';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight } from './equipment-weight.js';
@@ -12,7 +13,7 @@ import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { accessoryEnhancementProfile, ceilEquipmentValue, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
   equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=rarity-release-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock, jobSkills } from './growth.js?v=job-arena-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock, jobSkills } from './growth.js?v=ultimate-slots-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;
@@ -715,8 +716,8 @@ function otherEffectTotal(data, member) {
 
 /** セット中の技能と、現在の装備で発動できない理由。 */
 function equipmentSkillAvailability(data, member) {
-  const { actions = [], passives = [], ultimate } = member.loadout ?? {};
-  return [...new Set([...actions, ...passives, ultimate].filter(Boolean))]
+  const { actions = [], passives = [] } = member.loadout ?? {};
+  return [...new Set([...actions, ...passives, ...equippedUltimateIds(member)].filter(Boolean))]
     .map(id => data.skills.get(id)).filter(Boolean)
     .map(skill => ({ skill, reason: skillWeaponBlock(data, member, skill) }));
 }

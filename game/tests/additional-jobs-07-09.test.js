@@ -82,7 +82,7 @@ test('APで手動修得・強化し、固定技能のLv表記を増やさず、�
     const ultimate=data.skills.get(job.id+'_U01');assert.match(learnBlock(data,c.member,ultimate),/10/);
     for(const s of job.skills.filter(s=>s.type!=='ultimate'))if(!c.member.learned.includes(s.id))c.member.learned.push(s.id);
     assert.equal(learnBlock(data,c.member,ultimate),'');learnSkill(data,c.member,ultimate.id);equipSkill(data,c.member,ultimate.id);
-    changeJob(data,c.game,0,'warrior');assert.equal(c.member.loadout.ultimate,ultimate.id);
+    changeJob(data,c.game,0,'warrior');assert.deepEqual(c.member.loadout.ultimate, [ultimate.id]);
     assert.ok(actionOptions(data,c.game,c.b,0).skills.some(x=>x.skill.id===first.id));}
 });
 

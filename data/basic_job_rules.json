@@ -8,6 +8,7 @@
     "passives": 10
   },
   "ultimate": {
+    "equip_slots": 3,
     "gauge_max": 100,
     "gain_correct": 20,
     "gain_hit": 5,
