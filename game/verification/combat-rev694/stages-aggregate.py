@@ -14,13 +14,40 @@ def audit_target(row):
  return row['target']
 
 metrics='n wins losses timeouts other questions rounds hpSpent mpSpent itemsUsed knockouts endingKnockouts incapacitations enemyActions'.split()
-with (output/'cells.jsonl').open('w') as dump:
- for f in source.glob('stage-*.jsonl'):
-  rev, salt=f.name.split('-')[1:3]
-  for line in f.open():
-   r=json.loads(line); r['target']=audit_target(r); r['salt']=salt; coverage[rev].add(r['id']); rows[tuple(r[k] for k in keys)][rev]=r
-   dump.write(json.dumps(dict(revision=rev,**r),separators=(',',':'))+'\n')
 revs=['pre','concept','fix','live']
+salts=('seedA','seedB')
+indexed={}
+for f in sorted(source.rglob('stage-*.jsonl')):
+ _,rev,salt,shard=f.stem.split('-')
+ key=(rev,salt,int(shard))
+ if key in indexed:
+  raise ValueError(f'duplicate artifact {key}')
+ indexed[key]=f
+expected={(rev,salt,shard) for rev in revs for salt in salts for shard in range(24)}
+if indexed.keys()!=expected:
+ raise ValueError(f'missing slices: {sorted(expected-indexed.keys())}; unexpected: {sorted(indexed.keys()-expected)}')
+identities=collections.defaultdict(set)
+with (output/'cells.jsonl').open('w') as dump:
+ for (rev,salt,shard),f in indexed.items():
+  with f.open() as stream:
+   for line in stream:
+    r=json.loads(line)
+    r['target']=audit_target(r)
+    r['salt']=salt
+    if r['n']!=sum(r[m] for m in ('wins','losses','timeouts','other')):
+     raise ValueError(f'{f} contains an inconsistent battle count')
+    by_rev=rows[tuple(r[k] for k in keys)]
+    if rev in by_rev:
+     raise ValueError(f'{f} repeats a condition: {r["id"]}')
+    by_rev[rev]=r
+    coverage[rev].add(r['id'])
+    identities[rev,salt,shard].add(r['id'])
+    dump.write(json.dumps(dict(revision=rev,**r),separators=(',',':'))+'\n')
+for shard in range(24):
+ reference=identities['live','seedA',shard]
+ if not reference or any(identities[rev,salt,shard]!=reference for rev in revs for salt in salts):
+  raise ValueError(f'shard {shard} lacks an equal set of enemy identities across all slices')
+
 assert set(coverage)==set(revs) and all(len(v)==245 for v in coverage.values()), {k:len(v) for k,v in coverage.items()}
 assert all(coverage[r]==coverage['live'] for r in revs)
 groups=collections.defaultdict(collections.Counter)
@@ -34,6 +61,6 @@ for key, arms in rows.items():
 with (output/'comparison.csv').open('w') as f:
  w=csv.writer(f);w.writerow(['cohort','revision','star','grade','stage','accuracy','composition','fixture',*metrics])
  for key,t in sorted(groups.items()):w.writerow([*key,*[t[m] for m in metrics]])
-meta={'enemies':{k:len(v) for k,v in coverage.items()},'distinctCells':len(rows),'commonNaturalCells':sum(is_common_natural(k,a) for k,a in rows.items()),'countedBattleArms':sum(r['n'] for a in rows.values() for r in a.values())}
+meta={'completeSlices':len(indexed),'enemies':{k:len(v) for k,v in coverage.items()},'distinctCells':len(rows),'commonNaturalCells':sum(is_common_natural(k,a) for k,a in rows.items()),'countedBattleArms':sum(r['n'] for a in rows.values() for r in a.values())}
 (output/'coverage.json').write_text(json.dumps(meta,indent=2)+'\n')
 print(json.dumps(meta))
