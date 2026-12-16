@@ -49,5 +49,12 @@ jobs:
           else
             base=$(git merge-base origin/main HEAD)
           fi
-          git diff --name-only "$base" HEAD \
+          # A shared replay change still runs the historical smoke check above.
+          # The whole-PR allowlist applies only to changes touching this audit.
+          changed=$(git diff --name-only "$base" HEAD)
+          if ! grep -Eq '^(\.github/workflows/enemy-concepts-step2-[^/]+\.yml$|docs/design/enemy-concepts-step2/|game/verification/enemy-concepts-step2/)' <<< "$changed"; then
+            echo "Shared replay change: historical smoke check applied; no audit-owned files changed."
+            exit 0
+          fi
+          printf '%s\n' "$changed" \
             | awk '!/^\.github\/workflows\/enemy-concepts-step2-[^\/]+\.yml$/ && !/^docs\/design\/enemy-concepts-step2\// && !/^game\/verification\/enemy-concepts-step2\// && $0 != "game/verification/difficulty-step5/replay.mjs" {print; bad=1} END {exit bad}'
