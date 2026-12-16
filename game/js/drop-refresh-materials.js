@@ -40,10 +40,13 @@ export function installDropRefreshMaterials(data) {
   const config = data.balance?.loot_refresh;
   if (config?.active !== true) return data;
   const counts = { ...DEFAULT_COUNTS, ...config.materialCounts };
+  const chances = Object.fromEntries(Object.keys(DEFAULT_COUNTS).map(role => [role, config.materialChance?.[role] ?? 1]));
   for (const role of Object.keys(DEFAULT_COUNTS)) {
     if (!Number.isSafeInteger(counts[role]) || counts[role] < 1) throw new Error('魔素の獲得個数が不正：' + role);
+    if (!Number.isFinite(chances[role]) || chances[role] < 0 || chances[role] > 1) throw new Error('魔素のドロップ率が不正：' + role);
   }
   data.dropRefreshMaterialCounts = counts;
+  data.dropRefreshMaterialChance = chances;
   if (starStoneActive(data)) {
     const rule=data.balance.equipment_economy.starStones;
     if (rule.lowerRatio!==3 || rule.costs.length!==10 || rule.costs.some(n=>!Number.isSafeInteger(n)||n<1)
@@ -70,11 +73,11 @@ export function installDropRefreshMaterials(data) {
   return data;
 }
 
-function guaranteedMana(data, star, role) {
+function manaCandidate(data, star, role) {
   const id = manaMaterialId(star);
   const count = data.dropRefreshMaterialCounts?.[role] ?? DEFAULT_COUNTS[role];
   if (!data.materials.has(id) || !count) throw new Error(`魔素の報酬が未定義：★${star} ${role}`);
-  return { id, count };
+  return { id, chance: data.dropRefreshMaterialChance?.[role] ?? 1, min: count, max: count };
 }
 
 export function refreshEssenceRow(data,monsterId,star,role) {
@@ -90,25 +93,27 @@ export function refreshBattlePowder(data,roles) {
 }
 
 export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0, essenceBonus=0) {
+  const mana = manaCandidate(data, star, role);
+  const manaDrops = mana.chance === 1 || (mana.chance > 0 && rng() < mana.chance)
+    ? [{ id: mana.id, count: mana.min }] : [];
   if(essenceRefreshActive(data)){
-    const mana=guaranteedMana(data,star,role);
     const row=refreshEssenceRow(data,enemy.monsterId,star,role);
     const cap=data.balance.loot_refresh.essenceRefresh.maxChance;
-    return [mana,...(row&&rng()<Math.min(cap,row.chance*Math.max(0,1+bonus)+essenceBonus)?[{id:row.id,count:row.min}]:[])];
+    return [...manaDrops,...(row&&rng()<Math.min(cap,row.chance*Math.max(0,1+bonus)+essenceBonus)?[{id:row.id,count:row.min}]:[])];
   }
   return [
-    guaranteedMana(data, star, role),
+    ...manaDrops,
     ...rollMonsterMaterials(data, enemy, rng, bonus, false, { workshopOnly: true, noStone: starStoneActive(data) }),
   ];
 }
 
 /** 図鑑に示す候補は実際の抽選と同じ（装備などによるエッセンス補正を含まない基礎率）。 */
 export function dropRefreshMaterialCandidates(data, monsterId, star, role) {
-  const { id, count } = guaranteedMana(data, star, role);
+  const mana = manaCandidate(data, star, role);
   if(essenceRefreshActive(data)){
     const row=refreshEssenceRow(data,monsterId,star,role);
-    return [{id,chance:1,min:count,max:count},...(row?[row]:[])];
+    return [mana,...(row?[row]:[])];
   }
-  return [{ id, chance: 1, min: count, max: count },
+  return [mana,
     ...materialCandidates(data, monsterId, false, { workshopOnly: true, noStone: starStoneActive(data) })];
 }

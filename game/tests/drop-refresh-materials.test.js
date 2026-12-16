@@ -18,13 +18,19 @@ function dataForRefresh(active = true) {
   return data.dropRefreshMaterialCounts ? data : installDropRefreshMaterials(data);
 }
 
-test('魔素は地点の★と実際の敵分類に従い、敵固有素材が出ない', () => {
+test('魔素は地点の★と敵分類に従い、役割別の確率で独立抽選する', () => {
   const data = dataForRefresh();
-  for (const [role, count] of Object.entries({ normal: 1, strong: 2, midboss: 3, boss: 5, bounty: 5 })) {
-    const rows = rollDropRefreshMaterials(data, { monsterId: 'nut_squirrel' }, 3, role, () => .999);
-    assert.deepEqual(rows, [{ id: 'mana_star_3', count }]);
-    assert.deepEqual(dropRefreshMaterialCandidates(data, 'nut_squirrel', 3, role)[0],
-      { id: 'mana_star_3', chance: 1, min: count, max: count });
+  for (const [role, chance, count] of [['normal', .4, 1], ['strong', .5, 2], ['midboss', .6, 3], ['boss', .7, 5], ['bounty', .7, 5]]) {
+    const enemy = { monsterId: 'nut_squirrel' };
+    const roll = manaRoll => {
+      const rolls = [manaRoll, .999];
+      return rollDropRefreshMaterials(data, enemy, 3, role, () => rolls.shift());
+    };
+    assert.deepEqual(roll(chance - .001), [{ id: 'mana_star_3', count }]);
+    assert.deepEqual(roll(chance), []);
+    assert.deepEqual(roll(.999), []);
+    assert.deepEqual(dropRefreshMaterialCandidates(data, enemy.monsterId, 3, role)[0],
+      { id: 'mana_star_3', chance, min: count, max: count });
   }
   assert.strictEqual(data.materials.get('mana_star_10').name, '魔素 ★10');
   assert.throws(() => rollDropRefreshMaterials(data, {}, 11, 'normal', () => 0), /報酬が未定義/);

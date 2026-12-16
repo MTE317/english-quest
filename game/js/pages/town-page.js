@@ -2,26 +2,26 @@ import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=job-specialtie
 import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=season-calendar-1';
+import { loadGameData } from '../gamedata.js?v=mana-drop-rate-1';
 import { GameSession } from '../save.js?v=job-arena-1';
 import { normalizeSessionGame } from '../game-state.js?v=season-calendar-1';
-import { seededRng } from '../dungeon.js?v=season-calendar-1';
+import { seededRng } from '../dungeon.js?v=mana-drop-rate-1';
 import {
   calendarOf,
-} from '../town.js?v=season-calendar-1';
+} from '../town.js?v=mana-drop-rate-1';
 import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=job-arena-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=season-calendar-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=mana-drop-rate-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=season-calendar-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=mana-drop-rate-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=season-calendar-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=season-calendar-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=mana-drop-rate-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=catalog-detail-1';
+import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=mana-drop-rate-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=late-boss-scope-1';
 import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';

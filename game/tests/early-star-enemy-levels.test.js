@@ -86,7 +86,8 @@ test('★1の全エリート候補と★2の全出現枠でLv帯に収まり、�
         const roll = (data, enemy) => rollBattleLoot(data, structuredClone(game), site, 1, [enemy], seededRng(seed), { ruleSnapshot: run });
         const loot = roll(fresh, now);
         assert.deepEqual(loot, roll(previous, old), key);
-        assert.ok(loot.materials.some(m => m.id === `mana_star_${star}`), key);
+        // 魔素は確率抽選。落ちた場合の地点★が従来通りであることを確認する。
+        assert.ok(loot.materials.filter(m => m.id.startsWith('mana_star_')).every(m => m.id === `mana_star_${star}`), key);
         assert.ok(loot.gear.every(gear => fresh.equipment.get(gear.id)?.star === star), key);
       }
     }
