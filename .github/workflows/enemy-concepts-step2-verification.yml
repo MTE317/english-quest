@@ -37,9 +37,17 @@ jobs:
           (cd "$pinned" && node game/verification/enemy-concepts-step2/baseline.mjs)
       - name: Guard the PR changes against deviations from verification-only scope
         env:
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          base=${PR_BASE:-$(git merge-base origin/main HEAD)}
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            # Checkout is the synthetic merge, whose first parent is the main
+            # revision actually tested. The event's persisted base SHA can lag.
+            test -n "$PR_HEAD"
+            test "$(git rev-parse HEAD^2)" = "$PR_HEAD"
+            base=$(git rev-parse HEAD^1)
+          else
+            base=$(git merge-base origin/main HEAD)
+          fi
           git diff --name-only "$base" HEAD \
             | awk '!/^\.github\/workflows\/enemy-concepts-step2-[^\/]+\.yml$/ && !/^docs\/design\/enemy-concepts-step2\// && !/^game\/verification\/enemy-concepts-step2\// && $0 != "game/verification/difficulty-step5/replay.mjs" {print; bad=1} END {exit bad}'
