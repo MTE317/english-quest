@@ -1,0 +1,51 @@
+{
+  "guardPolicy": {
+    "common": 320,
+    "leftOnly": 320,
+    "rightOnly": 0,
+    "strata": [
+      {
+        "starOrTier": 3,
+        "accuracy": 80,
+        "policy": "normal",
+        "baseline": {
+          "n": 320,
+          "clear": 254,
+          "wipe": 58,
+          "return": 8,
+          "timeout": 0,
+          "hpSpent": 3000.64375,
+          "mpSpent": 485.675,
+          "itemsUsed": 7.996875,
+          "questions": 118.15,
+          "enemyActions": null,
+          "guards": 0.078125,
+          "endingKnockouts": 1.39375,
+          "unlocked": null,
+          "bountyOffers": 0.05625,
+          "bountyAttempts": 0,
+          "optionalStrong": 0.365625
+        },
+        "candidate": {
+          "n": 320,
+          "clear": 254,
+          "wipe": 53,
+          "return": 13,
+          "timeout": 0,
+          "hpSpent": 3040.55,
+          "mpSpent": 490.084375,
+          "itemsUsed": 7.771875,
+          "questions": 122.128125,
+          "enemyActions": null,
+          "guards": 3.703125,
+          "endingKnockouts": 1.265625,
+          "unlocked": null,
+          "bountyOffers": 0.05625,
+          "bountyAttempts": 0,
+          "optionalStrong": 0.3625
+        }
+      }
+    ]
+  },
+  "currentObservedSites": 8
+}
