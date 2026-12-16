@@ -10,9 +10,9 @@ import { storageView } from '../ui/storage-view.js?v=status-after-mnd-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=player-support-1';
+import { loadGameData } from '../gamedata.js?v=season-calendar-1';
 import { GameSession } from '../save.js?v=job-arena-1';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=job-arena-1';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=season-calendar-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
@@ -185,7 +185,7 @@ function showParty() {
   const g = session.game;
   render(view,
     session.inDungeon ? el('div', { class: 'panel small error' }, 'ダンジョンの中では装備を変えられません。') : null,
-    el('div', { class: 'muted small' }, `${g.day}日目・お金 ${g.gold}・所持品の装備 ${g.storage.gear.length}個`),
+    el('div', { class: 'muted small' }, `お金 ${g.gold}・所持品の装備 ${g.storage.gear.length}個`),
     el('h2', { class: 'chapter-title' }, `冒険中の仲間（${g.party.length}人）`),
     el('p', { class: 'muted small' }, '仲間を選ぶと、装備・能力・スキルを確認できます。'),
     el('ul', { class: 'choice-list party-roster' },

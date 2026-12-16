@@ -1,9 +1,9 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=status-after-mnd-1';
-import { worldNode } from '../world-journey.js?v=enemy-multi-action-1';
+import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=season-calendar-1';
+import { worldNode } from '../world-journey.js?v=season-calendar-1';
 import { enemySpriteUrl } from './enemy-sprite.js?v=job-arena-2';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=catalog-detail-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=player-support-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=season-calendar-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
 
@@ -47,7 +47,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
     const { floors, recipes, slots } = guildHabitatInfo(data,game,id,currentSeason);
     const details = el('section', {class:'shop-detail', hidden:true, 'aria-label':'モンスター図鑑の詳細'});
     const grid = el('ul', {class:'habitat-slots', 'aria-label':'生息モンスター一覧'}, slots.map(slot=>{
-      const season = el('small', {}, `${slot.seasonNames}・${slot.inSeason ? '対象季節' : '対象季節外'}`);
+      const season = data.seasonCalendarRetired ? null : el('small', {}, `${slot.seasonNames}・${slot.inSeason ? '対象季節' : '対象季節外'}`);
       const recipe = !dropInfo && slot.hasLockedRecipe ? el('small', {class:'habitat-recipe'}, 'レシピあり') : null;
       if (!slot.encounteredId) return el('li', {}, el('div', {class:'habitat-slot'},
         el('span', {'aria-hidden':'true',class:'habitat-icon'}, '？'), el('strong', {}, '？？？'), season, recipe));
@@ -68,7 +68,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
       el('p', {class:'habitat-summary'}, el('strong', {}, `全${floors}階`),
         dropInfo ? null : el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
       showSiteDropRates(dropInfo,data),
-      el('p', {class:'small muted'}, '購入済み。対象季節でも出現を保証するものではありません。'),
+      el('p', {class:'small muted'}, data.seasonCalendarRetired ? '購入済み。出現を保証するものではありません。' : '購入済み。対象季節でも出現を保証するものではありません。'),
       grid, details);
   };
   if (offers.length) fillDungeons();

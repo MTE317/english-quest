@@ -12,18 +12,18 @@ import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=status-afte
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=status-after-mnd-1';
 import { essenceExchangeLimit, exchangeEssences, essenceExchangeCost, canExchangeEssence } from '../essence-exchange.js?v=essence-refresh-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=player-support-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=season-calendar-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { sectionTabs } from './section-tabs.js?v=facility-tabs-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { knownCraftMaterialSources } from '../craft-material-sources.js?v=player-support-1';
+import { knownCraftMaterialSources } from '../craft-material-sources.js?v=season-calendar-1';
 import { isRecipeUnlocked } from '../recipe-unlocks.js?v=status-after-mnd-1';
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=recommendation-result-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=job-change-auto-equipment-2';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=player-support-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=season-calendar-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=player-support-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=season-calendar-1';
 import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=town-recovery-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=status-after-mnd-1';
@@ -216,7 +216,7 @@ function materialConversionView(data, g, act) {
     data.monsterMaterialDrops ? null : el('section', {},
     heading('通常素材をエッセンスに変換'),
     el('p', { class: 'small' }, '同じ種類・段階に変わる通常素材を合算し、5個で1個に変換します。無料。端数は素材のまま残ります。'),
-    el('p', { class: 'small muted' }, '季節限定の敵の通常素材も変換できます。レア・季節限定レア・ボス素材は変換しません。'),
+    el('p', { class: 'small muted' }, '通常素材を変換できます。レア・ボス素材は変換しません。'),
     reserved.length ? el('details', { class: 'small' },
       el('summary', {}, '装備の制作に使う素材を取り置きします'),
       el('ul', {}, reserved.map(source => el('li', {}, source.name + ' ×' + source.reserved)))) : null,
@@ -742,7 +742,7 @@ export function workshopView(data, g, act, rng, selection) {
     materialSelect.addEventListener('change', showPreview);
     showPreview();
     return panel('① 全再付与',
-      el('label', {}, dropRefresh ? '追加エッセンス（任意・1個）' : '追加エッセンス／季節限定レア・ボス素材（任意・1個）', materialSelect),
+      el('label', {}, dropRefresh ? '追加エッセンス（任意・1個）' : '追加エッセンス／レア・ボス素材（任意・1個）', materialSelect),
       preview,
       btn('すべて再抽選する', () => act(game => enchant(data, game, currentGear(game, item.uid), materialSelect.value, rng())),
         g.gold < price || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < powder));

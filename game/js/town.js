@@ -16,6 +16,7 @@ export function daysPerMonth(data) {
 }
 /** 今の季節（seasons.csv）と、何か月目か */
 export function calendarOf(data, day) {
+  if (data.seasonCalendarRetired) return {season:null};
   const dpm = daysPerMonth(data);
   const monthIndex = Math.floor((day - 1) / dpm);
   const seasons = data.seasons ?? [];

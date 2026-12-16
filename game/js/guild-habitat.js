@@ -1,4 +1,4 @@
-import { knownWorldDungeons, worldNode } from './world-journey.js?v=enemy-multi-action-1';
+import { knownWorldDungeons, worldNode } from './world-journey.js?v=season-calendar-1';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=status-after-mnd-1';
 
 const discovery = game => Array.isArray(game.habitatPurchases) ? game.habitatPurchases : [];

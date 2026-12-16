@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { loadData } from '../../sim/balance.mjs';
 import { battleEnemyArt, enemySpriteUrl } from '../js/ui/enemy-sprite.js';
 
-test('MAP3の賞金首4体を各7配置箇所で別々の48pxの透過画像に解決する', t => {
+test('MAP3の賞金首4体を各7配置箇所で別々の72pxの透過画像に解決する', t => {
   const data=loadData({worldLayout:'map5'});
   const spriteIds=new Set(['barl','caelum','delgis','morla'].map(x=>'map3_bounty_'+x));
   const old=globalThis.document;
@@ -22,8 +22,8 @@ test('MAP3の賞金首4体を各7配置箇所で別々の48pxの透過画像に�
     assert.equal(enemySpriteUrl('world_a',id),undefined);
     const png=readFileSync(new URL(source));
     assert.equal(png.subarray(1,4).toString(),'PNG');
-    assert.equal(png.readUInt32BE(16),48);
-    assert.equal(png.readUInt32BE(20),48);
+    assert.equal(png.readUInt32BE(16),72);
+    assert.equal(png.readUInt32BE(20),72);
     assert.equal(png[25],6,'RGBA PNG');
     if (files.has(id)) assert.equal(source,files.get(id));
     files.set(id,source);
@@ -32,7 +32,7 @@ test('MAP3の賞金首4体を各7配置箇所で別々の48pxの透過画像に�
     const [img]=wrapper.children;
     assert.equal(img.tag,'img');
     assert.equal(img.attrs.src,source);
-    assert.equal(img.attrs.width,48);
+    assert.equal(img.attrs.width,72);
     img.events.error();
     assert.equal(wrapper.textContent,icon);
   }

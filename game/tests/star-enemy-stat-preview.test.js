@@ -14,7 +14,7 @@ import {startRun,startNextBattle} from '../js/dungeon.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage,seededRng} from './helpers.js';
 
-const live=await loadLiveData();
+const live=(await loadLiveData()).previousEnemyRedesignWorld;
 const stars=[3,4,5,6,7].filter(s=>existsSync(new URL(`../verification/star-enemy-stats/star${s}.json`,import.meta.url)));
 const trial=withEnemyStatPreview(live,stars);
 const supply=measureSupply(live);

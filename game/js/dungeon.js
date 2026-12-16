@@ -3,7 +3,7 @@ import { pinEnemyActionCounts } from './enemy-action-order.js';
 import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun } from './alchemy-v2.js?v=player-support-1';
 import { starStoneId } from './workshop-materials.js?v=difficulty-equipment-1';
 import {pinEnemyStatPreview} from './encounter-stat-preview.js';
-import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js';
+import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=season-calendar-1';
 import {horizonAllowance} from './horizon-skill-refresh.js?v=player-support-1';
 import { assertExpeditionWeight } from './equipment-weight.js';
 import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
@@ -18,7 +18,7 @@ import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficul
 import { usesMap1Loot } from './map1-crafting.js?v=status-after-mnd-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=status-after-mnd-1';
 import { activeRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=enemy-multi-action-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=season-calendar-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -31,14 +31,14 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=player-support-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=status-after-mnd-1';
-import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=concept-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=player-support-1';
+import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=season-calendar-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=player-support-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=job-change-auto-equipment-2';
-import { calendarOf } from './town.js?v=player-support-1';
+import { calendarOf } from './town.js?v=season-calendar-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=job-arena-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=player-support-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=season-calendar-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -249,7 +249,8 @@ function snapshotLateBossBasicScopes(data) {
 // The benchmark uses the same departure rules and boss overrides as live battles.
 export function activeWorldEnemyCombatRules(data) {
   return {
-    ...(['world-enemy-v2', STAR1_ENCOUNTER_REVISION].includes(data.worldRoutes.encounterRevision) ? {enemyTacticsRevision:currentEnemyTacticsRevision} : {}),
+    ...(['world-enemy-v2', STAR1_ENCOUNTER_REVISION, 'world-enemy-v4'].includes(data.worldRoutes.encounterRevision) ? {enemyTacticsRevision:currentEnemyTacticsRevision} : {}),
+    ...(data.seasonCalendarRetired ? {worldEncounterRevision:data.worldRoutes.encounterRevision} : {}),
     enemyConceptRevision: activeEnemyConceptRevision(data),
     ...snapshotForestGateApproach(data), ...snapshotThundercrestBasicScope(data),
     ...snapshotOrionBasicScope(data), ...snapshotLateBossBasicScopes(data),
@@ -318,8 +319,11 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       ...(data.regionalCrafting ? { regionalCraftingVersion: data.regionalCrafting.version, regionalEssenceVersion: data.regionalCrafting.essenceVersion } : {}),
       layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
       earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0, elitesSeen: 0 });
-    game.day += data.worldRoutes.expeditionDays;
-    run.worldSeason = calendarOf(data, game.day).season?.id;
+    if (data.seasonCalendarRetired) delete game.day;
+    else {
+      game.day += data.worldRoutes.expeditionDays;
+      run.worldSeason = calendarOf(data, game.day).season?.id;
+    }
     const edge = `${worldStoneId}:${node.key}`;
     if (!map.paths.includes(edge)) map.paths.push(edge);
     enterWorldNode(data, game, run, node, {bountyLure});
@@ -637,6 +641,7 @@ export function returnAfterDefeat(data, session, updateTown) {
   const battle = worldVersion === 2 ? structuredClone(session.run.battle) : session.run.battle;
   const battleData = worldDataForRun(data, session.run);
   const finalizeTown = town => {
+    if (data.seasonCalendarRetired) delete town.day;
     updateTown?.(town);
     queueRecipeUnlockNotice(data, town, snapshot);
     recoverTownParty(data, town);
@@ -826,6 +831,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
   if (useItem && !returnItems(data, session.game, run).includes(useItem)) throw new Error('ここでは帰還の道具を使えません');
   if (!useItem && !['return_point', 'cleared'].includes(run.state)) throw new Error('ここからは帰れない（帰還ポイントか帰還の道具が必要）');
   session.leaveDungeon((game, run) => {
+    if (data.seasonCalendarRetired) delete game.day;
     beforeSettlement?.(game);
     if (useItem) {
       game.items[useItem] -= 1;

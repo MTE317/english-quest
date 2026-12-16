@@ -49,7 +49,7 @@ for(const node of data.worldRoutes.nodes){
   }
   for(const b of node.bounties??[]){
     grades.set(b.id,'bounty');
-    for(const floor of b.floors)for(const season of ['spring','summer','autumn','winter']){
+    for(const floor of b.floors)for(const season of (data.seasonCalendarRetired?['all']:['spring','summer','autumn','winter'])){
       for(const [size,weight] of Object.entries(b.escortCounts)){
         if(!(weight>0))continue;
         const candidates=source.bountyEscorts[[node.key,b.id,floor,season,size].join('|')];

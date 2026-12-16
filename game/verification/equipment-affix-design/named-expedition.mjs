@@ -22,7 +22,7 @@ function spawnDistribution(row,id,season,bounty) {
     if (bounty.role==='bounty' && bounty.id===id) return new Map([[1,1]]);
     for (const [size,w] of Object.entries(bounty.escortCounts)) {
       if (!w) continue;
-      const opts=data.worldEnemyRedesign.bountyEscorts[[bounty.nodeKey,bounty.id,row.floor,season,size].join('|')];
+      const opts=data.worldEnemyRedesign.bountyEscorts[[bounty.nodeKey,bounty.id,row.floor,data.seasonCalendarRetired?"all":season,size].join('|')];
       for (const [ids,v] of opts) if (v>0)
         add(ids.filter(x=>x===id).length,w/sum(Object.values(bounty.escortCounts))*v/sum(opts.map(x=>x[1])));
     }
@@ -56,7 +56,7 @@ for(const node of data.worldRoutes.nodes.filter(n=>!n.pending)) {
     const extra=data.extraNamedDrops.get(enemy+':'+star);
     const options=extra ? [{def:extra.def,weight:1}] : dropRefreshNamed(data,enemy,star);
     if(!options.length || !extra&&!['midboss','boss','bounty'].includes(role))continue;
-    for(const {id:season} of data.seasons) {
+    for(const {id:season} of (data.seasonCalendarRetired?[{id:"all"}]:data.seasons)) {
       const odds=(rate,frequency)=>{
         const hit=plan=>1-floors.reduce((p,row)=>p*(1-chanceOfHit(spawnDistribution(row,enemy,season,plan),rate)),1);
         return (1-frequency)*hit(null)+frequency*sum(bountyPlans.map(plan=>plan.share*hit(plan)));
