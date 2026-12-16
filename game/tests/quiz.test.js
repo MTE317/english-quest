@@ -58,6 +58,18 @@ test('戦闘の意味問題で roughly と approximately を同時に出さな�
   }
 });
 
+test('戦闘の意味問題で「曖昧な」と「曖昧さ」を同時に出さない', () => {
+  const ids = ['EQ00-B-W042', 'EQ00-B-W043'];
+  for (const id of ids) {
+    const word = lex.wordsById.get(id);
+    for (const direction of Object.values(DIRECTION)) {
+      const question = makePracticeQuestion(word, lex, { direction, format: 'meaning', familiar: true, rng: seededRng(7) });
+      assert.equal(question.choices.length, 4);
+      assert.deepEqual(question.choices.filter((choice) => ids.includes(choice.id)).map((choice) => choice.id), [id]);
+    }
+  }
+});
+
 test('候補の補充でも「制限」と「制限する」を同じ問題に並べない', () => {
   const rows = [
     ['restriction', '制限'], ['restrict', '制限する'], ['limit', '制限をする'],

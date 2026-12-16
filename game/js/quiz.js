@@ -52,7 +52,8 @@ const GLOSS_ALIASES = new Map([
 function japaneseGlosses(ja) {
   // 「約・おおよそ」のような訳は、語義ごとに照合する。
   return ja.normalize('NFKC').split(/[・/]/u).map((gloss) => {
-    const term = gloss.trim().replace(/(\p{Script=Han})(?:を)?する$/u, '$1');
+    // 「制限する」や「曖昧な／曖昧さ」は語幹をそろえて比較する。
+    const term = gloss.trim().replace(/(\p{Script=Han})(?:(?:を)?する|な|さ)$/u, '$1');
     return GLOSS_ALIASES.get(term) ?? term;
   }).filter(Boolean);
 }
