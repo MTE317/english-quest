@@ -14,7 +14,7 @@ jobs:
       matrix:
         salt: [seedA, seedB]
         slice:
-          - {shard: 0, era: live, sha: '335c096d2c8042a4ac9e0800690fe3409f5b3bae'}
+          - {shard: 6, era: live, sha: '335c096d2c8042a4ac9e0800690fe3409f5b3bae'}
     steps:
       - uses: actions/checkout@v4
         with: {path: harness}
