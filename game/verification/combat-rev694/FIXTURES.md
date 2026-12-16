@@ -47,3 +47,7 @@ node game/verification/combat-rev694/report-fixtures.mjs natural-policy.jsonl > 
 ```
 
 生データは #694 部分測定ワークフロー [49673612883](https://github.com/MTE317/english-quest/actions/runs/49673612883) または上記ローカル手順で生成する。全★・全条件の拡張は実測の完了を別途確認する。戦術の優劣を決める前に、特に勝敗が割れる編成を追加し、専用効果の適用・継持、パッシブ発火までもイベント単位で確認する。
+
+## 大規模測定との関係
+
+このPRは一次スクリーニングの実行コード・条件付き測定の詳細を保存する。広域測定と集計は [#695](https://github.com/MTE317/english-quest/pull/695) を参照。同じ実行から得た件数は重ねて数えない。全職の自然進行での強弱や、未発動効果を検証済みとはしない。
