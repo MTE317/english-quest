@@ -99,7 +99,7 @@ test('実際のAP習得・成長・奥義10種類条件・他職継承を利用�
     assert.equal(learnBlock(data,c.member,ultimate),'');learnSkill(data,c.member,ultimate.id);equipSkill(data,c.member,ultimate.id);
     equipSkill(data,c.member,job+'_P02');
     const before=c.member.ap;changeJob(data,c.game,0,'warrior');
-    assert.equal(c.member.ap,before);assert.equal(c.member.loadout.ultimate,ultimate.id);
+    assert.equal(c.member.ap,before);assert.deepEqual(c.member.loadout.ultimate, [ultimate.id]);
     assert.ok(c.member.loadout.passives.includes(job+'_P02'));
   }
 });

@@ -84,7 +84,7 @@ test('3職は最初から選べ、既存セーブでもAPで手動修得し、�
     const ultimate=data.skills.get(job.id+'_U01');assert.match(learnBlock(data,c.member,ultimate),/10/);
     for(const skill of job.skills.filter(s=>s.type!=='ultimate'))if(!c.member.learned.includes(skill.id))c.member.learned.push(skill.id);
     assert.equal(learnBlock(data,c.member,ultimate),'');learnSkill(data,c.member,ultimate.id);equipSkill(data,c.member,ultimate.id);
-    changeJob(data,c.game,0,'warrior');assert.equal(c.member.loadout.ultimate,ultimate.id);
+    changeJob(data,c.game,0,'warrior');assert.deepEqual(c.member.loadout.ultimate, [ultimate.id]);
   }
   assert.equal(data.jobs.filter(job=>!job.skillsReady).length,0);
 });

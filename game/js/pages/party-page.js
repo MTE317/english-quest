@@ -1,42 +1,43 @@
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=recommendation-result-1';
-import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=job-specialties-1';
+import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=ultimate-rarity-2';
+import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=ultimate-rarity-2';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js';
-import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=status-after-mnd-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=recommendation-result-1';
+import { recoverTownParty } from '../town-recovery.js?v=ultimate-rarity-2';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=ultimate-rarity-2';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=ultimate-rarity-2';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
-import { setStoredGearProtection } from '../storage-list.js?v=rarity-items-1';
-import { storageView } from '../ui/storage-view.js?v=rarity-items-1';
+import { setStoredGearProtection } from '../storage-list.js?v=ultimate-rarity-2';
+import { storageView } from '../ui/storage-view.js?v=ultimate-rarity-2';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=mana-drop-rate-1';
+import { loadGameData } from '../gamedata.js?v=ultimate-rarity-2';
 import { GameSession } from '../save.js?v=job-arena-1';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=season-calendar-1';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=job-change-auto-equipment-2';
+} from '../character.js?v=ultimate-rarity-2';
 import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   commonApCost, commonBlock, isCommonRetired, learnCommon, visibleCommonPassives, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
-} from '../growth.js?v=job-arena-1';
-import { skillMp } from '../battle.js?v=player-support-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=player-support-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=player-support-1';
+} from '../growth.js?v=ultimate-rarity-2';
+import { skillMp } from '../battle.js?v=ultimate-rarity-2';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=ultimate-rarity-2';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ultimate-rarity-2';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=rpg-copy-1';
 import { describeCommonSkillForUI, commonLootNoteForUI } from '../skill-ui-copy.js?v=ordinary-rarity-ap-1';
-import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=skill-growth-2';
+import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=ultimate-rarity-2';
 
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
-import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
+import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=ultimate-rarity-2';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';
-import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=status-after-mnd-1';
+import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=ultimate-rarity-2';
 import { skillRefreshJobGrades } from '../skill-refresh.js';
 
 const view = document.getElementById('view');
@@ -522,10 +523,7 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
           const sub = target.equip.offhand;
           if (unequipSkill(data, game, target, skill.id)) message = `${data.equipment.get(sub.id).name}を所持品に戻しました（二刀流の条件を満たさなくなったため）。`;
         }
-        else {
-          if (skill.isFinal && target.loadout?.ultimate) unequipSkill(data, game, target, target.loadout.ultimate);
-          equipSkill(data, target, skill.id);
-        }
+        else equipSkill(data, target, skill.id);
       });
       return message;
     }, skill.id);
@@ -554,9 +552,7 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
     selected = base;
     for (const [id, node] of nodes) node.setAttribute('aria-pressed', String(id === skill.id));
     const equipped = equippedIds.includes(skill.id);
-    const replacingUltimate = skill.isFinal && member.loadout?.ultimate && !equipped;
-    const target = replacingUltimate ? { ...member, loadout: { ...member.loadout, ultimate: null } } : member;
-    const blocked = !equipped ? equipBlock(data, target, skill) : '';
+    const blocked = !equipped ? equipBlock(data, member, skill) : '';
     const weaponReason = skillWeaponBlock(data, member, skill);
     const level = learnedSkillLevel(member, base);
     render(detail,
@@ -571,12 +567,12 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
         el('div', {}, el('dt', {}, '装備条件'), el('dd', {}, skillWeaponText(data, skill))),
         !isPassiveKind ? el('div', {}, el('dt', {}, '消費MP'), el('dd', {}, String(skillMp(data, member, skill)))) : null,
         el('div', {}, el('dt', {}, '発動Lv'), el('dd', {}, skillMaxLevel(skill)>1?`Lv${level}（習得済みの最高Lv）`:"修得済み"))),
-      skill.isFinal ? el('p', { class: 'small muted' }, 'ゲージ満タンで使用できます。転職後も装備でき、奥義は1つだけ装備します。') : null,
+      skill.isFinal ? el('p', { class: 'small muted' }, `ゲージ満タンで使用できます。転職後も装備でき、奥義は最大${ultimateSlotLimit(data)}つまで装備できます。`) : null,
       weaponReason ? el('p', { class: 'small muted' }, `現在の装備では使用・発動できません：${weaponReason}`) : null,
       blocked ? el('p', { class: 'small muted' }, blocked) : null,
       el('div', { class: 'shop-actions' },
         el('button', { type: 'button', class: equipped ? 'ghost' : 'primary', disabled: session.inDungeon || !!blocked,
-          onclick: () => changeSkill(base, equipped) }, equipped ? '取り外す' : replacingUltimate ? 'この奥義に替える' : '装着する')));
+          onclick: () => changeSkill(base, equipped) }, equipped ? '取り外す' : '装着する')));
   }
 
   render(grid, skills.map(skill => {
@@ -595,7 +591,7 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
   const tabs = [
     ['actions', `アクティブ（${used.actions}/${cap.actions}）`],
     ['passives', `パッシブ（${used.passives}/${cap.passives}）`],
-    ['ultimate', `奥義（${member.loadout?.ultimate ? 1 : 0}/1）`],
+    ['ultimate', `奥義（${equippedSkillIds(member, 'ultimate').length}/${ultimateSlotLimit(data)}）`],
   ];
   render(view,
     memberNavigation(index, 'skills', next => showLoadout(next, kind), {

@@ -17,7 +17,7 @@ test('全職の新キャラに無料技能はなく、APを持っているだけ
   for (const job of data.jobs) {
     const member = createMember(data, game, { job: job.id, name: job.id, icon: 'x' }, 99);
     assert.deepEqual(member.learned, []);
-    assert.deepEqual(member.loadout, { actions: [], passives: [], ultimate: null });
+    assert.deepEqual(member.loadout, { actions: [], passives: [], ultimate: [] });
     assert.equal(member.ap, data.basicJobRules.starting_ap);
     assert.ok([...data.skills.values()].every((skill) => !isLearned(member, skill)));
     assert.equal(isLearned(member, { id: 'test-zero', job: job.id, apToLearn: 0 }), false);

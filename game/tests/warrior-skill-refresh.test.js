@@ -92,7 +92,7 @@ test('ordinary AP purchases train the warrior ultimate and it remains equipped a
   equipSkill(preview, member, ultimate.id);
   game.gold = 100000;
   changeJob(preview, game, actor, 'knight');
-  assert.equal(member.loadout.ultimate, ultimate.id);
+  assert.deepEqual(member.loadout.ultimate, [ultimate.id]);
   member.ultimateGauge = 100;
   member.mp = maxMp(preview, member);
   const enemies = Array.from({ length: 2 }, () => ({ ...makeEnemy(preview, 'slime'), hp: 5000, maxHp: 5000, evasion: 0 }));

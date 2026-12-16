@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { isRecipeUnlocked } from '../recipe-unlocks.js?v=status-after-mnd-1';
+import { isRecipeUnlocked } from '../recipe-unlocks.js?v=ultimate-rarity-2';
 
 export function showReturnNotices(view, data, session) {
   if (session.inDungeon || session.readOnly || view.querySelector('.return-notice-dialog[open]')) return;

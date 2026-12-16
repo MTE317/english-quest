@@ -63,6 +63,6 @@ test('少ないAPの比較編成も無償技能を捏造せず残高内で組み
     const spent = member.learned.reduce((sum, id) => sum + data.skills.get(id).apToLearn, 0);
     assert.equal(member.ap, 30 - spent);
     assert.ok(spent <= 30);
-    assert.equal(member.loadout.ultimate, null);
+    assert.deepEqual(member.loadout.ultimate, []);
   }
 });

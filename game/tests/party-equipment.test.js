@@ -1,3 +1,4 @@
+import { ultimateSlotLimit } from '../js/ultimate-slots.js';
 import * as weight from '../js/equipment-weight.js';
 import { recoverTownParty } from '../js/town-recovery.js';
 import { equipmentEffectContent, equipmentPicker } from '../js/ui/equipment-picker.js';
@@ -227,7 +228,7 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     const source=readFileSync(new URL('../js/pages/party-page.js',import.meta.url),'utf8');
     const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
     const context=vm.createContext({
-      recoverTownParty, ...weight, ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
+      recoverTownParty, ultimateSlotLimit, ...weight, ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
       describeSkillForUI,healingSkillReference,data,session,view,structuredClone,equipmentPicker,
       equipmentSelection:new Map([[`${member.id}:offhand`,{showUnavailable:true}]]),
       window:{scrollTo(){}},memberNavigation:()=>[],skillIcon:()=>el('span'),jobName:id=>data.jobsById.get(id)?.name,

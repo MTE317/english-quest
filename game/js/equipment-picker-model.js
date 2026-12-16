@@ -1,13 +1,14 @@
+import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { definitionWeight, usesEquipmentWeight } from './equipment-weight.js';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, equipmentAttackPreview, equipmentPerformance,
-  gearAffixValue, gearDef, gearFixedEffects, legacyEnchantTotals, slotAcceptsGear, STAT_LABEL } from './character.js?v=job-change-auto-equipment-2';
+  gearAffixValue, gearDef, gearFixedEffects, legacyEnchantTotals, slotAcceptsGear, STAT_LABEL } from './character.js?v=ultimate-rarity-2';
 import { equippedShieldType } from './skill-equipment.js?v=shield-skills-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { effectiveSkill, skillWeaponBlock } from './growth.js?v=job-arena-1';
+import { effectiveSkill, skillWeaponBlock } from './growth.js?v=ultimate-rarity-2';
 import { activeHealingGeneration, DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=mnd-healing-1';
 import { equipmentEffectValue, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=rarity-release-1';
 import { effectDisplay, equipmentPercentDisplay } from './equipment-effects.js?v=rarity-release-1';
-import { affixDisplayRating } from './affix-display-rating.js?v=status-after-mnd-1';
+import { affixDisplayRating } from './affix-display-rating.js?v=ultimate-rarity-2';
 
 export const EQUIPMENT_PAGE_SIZE = 24;
 const rarityOrder = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'origin'];
@@ -110,7 +111,7 @@ export function equipmentProjection(data, member, slot, gear) {
   const rows = equipmentStatChanges(data, beforeMember, afterMember);
   const beforeShield = equippedShieldType(data, beforeMember);
   const afterShield = equippedShieldType(data, afterMember);
-  const skills = [...new Set([...(member.loadout?.actions??[]),...(member.loadout?.passives??[]),member.loadout?.ultimate].filter(Boolean))]
+  const skills = [...new Set([...(member.loadout?.actions??[]),...(member.loadout?.passives??[]),...equippedUltimateIds(member)].filter(Boolean))]
     .flatMap(id=>{
       const base=data.skills.get(id); if(!base) return [];
       const beforeSkill=effectiveSkill(data,beforeMember,base), afterSkill=effectiveSkill(data,afterMember,base);

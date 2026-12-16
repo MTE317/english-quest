@@ -25,9 +25,11 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     const first = { id: 'warrior_A01', name: '剛断ち', mp: 3, kind: 'attack', effect: { base: 'weapon' } };
     const second = { id: 'warrior_A02', name: '旋風斬', mp: 6, effect: { levels: [{ mp: 6, effect: {} }, { mp: 6, effect: {} }] } };
     const ultimate = { id: 'warrior_U01', name: '天裂き', mp: 12, isFinal: true, effect: {} };
+    const secondUltimate = { ...ultimate, id: 'knight_U01', name: '守護の誓い' };
+    const thirdUltimate = { ...ultimate, id: 'white_mage_U01', name: '聖なる祈り' };
     const member = { name: 'A', mp: 3, learned: [first.id, second.id], skillLevels: { [second.id]: 2 } };
     const entries = [{ skill: first, reason: '' }, { skill: second, reason: 'MPが足りない' }];
-    const opts = { skills: entries, ultimate: { skill: ultimate, reason: 'EXが足りない', gauge: 20, max: 100, elements: ['fire'] },
+    const opts = { skills: entries, ultimates: [ultimate, secondUltimate, thirdUltimate].map(skill => ({ skill, reason: 'EXが足りない', gauge: 20, max: 100, elements: ['fire'] })),
       flee: { reason: '', rate: .4 },
       items: [{ item: { id: 'potion', name: '回復薬', effect: 'heal_hp:50', description: 'HPを回復する。' }, count: 2, reason: '' }] };
     let panel, selection;
@@ -36,7 +38,7 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     const code = source.slice(start, end).replace(/^  const battleMp = .*;$/m, '');
     const context = vm.createContext({
       playerSupport, battleItemCategory, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, describeSkillForUI, healingSkillReference, describeSkillEffect: () => '', skillIcon, itemIcon,
-      data: { skills: new Map([first, second, ultimate].map(skill => [skill.id, skill])), elements: new Map() },
+      data: { skills: new Map([first, second, ultimate, secondUltimate, thirdUltimate].map(skill => [skill.id, skill])), elements: new Map() },
       g: { party: [member] }, b: { turn: { i: 0 }, enemies: [{ hp: 1 }] }, actionOptions: () => opts,
       drawField() {}, battleMp: skill => skill.mp,
       chooseTarget: (action, sub) => { selection = { ...action, sub }; },
@@ -70,14 +72,13 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     controls[3].events.click();
     assert.equal(panel.title, '奥義');
     const [finalChoice] = actionList();
-    assert.equal(actionList().length, 1);
+    assert.equal(actionList().length, 3);
     assert.equal(finalChoice.children[0].textContent, '天裂き');
     assert.equal(finalChoice.children[1].textContent, 'EX 20/100・消費MP 12');
     assert.match(finalChoice.children[2].textContent, /EXが足りない/);
     assert.ok('disabled' in finalChoice.attrs);
     assert.equal(iconOf(finalChoice).attrs['data-skill-icon'], 'ultimate');
-    opts.ultimate.reason = '';
-    opts.ultimate.gauge = 100;
+    for (const entry of opts.ultimates) { entry.reason = ''; entry.gauge = 100; }
     controls[3].events.click();
     actionList()[0].events.click();
     assert.equal(panel.title, '天裂きの属性');
@@ -86,7 +87,12 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     actionList()[0].events.click();
     actionList()[0].events.click();
     assert.deepEqual(selection, { type: 'skill', skillId: ultimate.id, element: 'fire', sub: 'ultimate' });
-    opts.ultimate = null;
+    controls[3].events.click();
+    actionList()[2].events.click();
+    assert.equal(panel.title, '聖なる祈りの属性');
+    actionList()[0].events.click();
+    assert.deepEqual(selection, { type: 'skill', skillId: thirdUltimate.id, element: 'fire', sub: 'ultimate' });
+    opts.ultimates = [];
     controls[3].events.click();
     assert.equal(panel.contents[1].textContent, '奥義を装備していません。');
     controls[4].events.click();

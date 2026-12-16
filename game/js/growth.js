@@ -1,3 +1,4 @@
+import { equippedUltimateIds, ultimateSlotLimit } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { equipmentWeight, usesEquipmentWeight } from './equipment-weight.js';
 import { rankForFacilityLevel } from './facilities.js';
 import { arenaJobsActive } from './arena-jobs.js?v=job-arena-2';
@@ -8,7 +9,7 @@ import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skil
 import { refreshSkillAvailable, skillRefreshVersion } from './skill-refresh.js';
 // 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
-import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, SLOTS } from './character.js?v=job-change-auto-equipment-2';
+import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, SLOTS } from './character.js?v=ultimate-rarity-2';
 
 export const GROWTH_FORMULAS = Object.freeze({
   action_capacity: 10, // 通常スキルの枠（スキルの cost の合計。sim の cap_a）
@@ -218,16 +219,19 @@ export function skillWeaponBlock(data, member, skill) {
 function normalizeLoadout(data, member) {
   const current = member.loadout ?? { actions: [], passives: [] };
   // 新しい専用枠の選択を、旧形式の通常枠に混ざった奥義より優先する。
-  const ids = [current.ultimate, ...(current.actions ?? []), ...(current.passives ?? [])].filter(Boolean);
+  const ids = [...equippedUltimateIds(member), ...(current.actions ?? []), ...(current.passives ?? [])].filter(Boolean);
   const actions = [];
   const passives = [];
-  let ultimate = null;
+  const ultimate = [];
   const cap = capacity(data, member);
   const used = { actions: 0, passives: 0 };
   for (const id of ids) {
     const skill = data.skills.get(id);
     if (!isLearned(member, skill) || !refreshSkillAvailable(data, member, skill)) continue;
-    if (skill.isFinal) { ultimate ??= id; continue; }
+    if (skill.isFinal) {
+      if (!ultimate.includes(id) && ultimate.length < ultimateSlotLimit(data)) ultimate.push(id);
+      continue;
+    }
     const key = isPassive(skill) ? 'passives' : 'actions';
     const list = key === 'passives' ? passives : actions;
     if (!list.includes(id) && used[key] + skill.cost <= cap[key]) {
@@ -242,7 +246,7 @@ function normalizeLoadout(data, member) {
 export function ensureLoadout(data, member) {
   if (member.loadout) return normalizeLoadout(data, member);
   // はじめて：今のジョブの覚えているスキルを入るだけつける
-  member.loadout = { actions: [], passives: [], ultimate: null };
+  member.loadout = { actions: [], passives: [], ultimate: [] };
   for (const s of jobSkills(data, member.job, member)) if (isLearned(member, s) && !equipBlock(data, member, s)) equipSkill(data, member, s.id);
   return member.loadout;
 }
@@ -264,9 +268,9 @@ export function equipBlock(data, member, skill) {
   if (!skill || !refreshSkillAvailable(data, member, skill)) return 'そのスキルはない';
   const lo = normalizeLoadout(data, member);
   if (skill.isFinal) {
-    if (lo.ultimate === skill.id) return 'つけている';
+    if (lo.ultimate.includes(skill.id)) return 'つけている';
     if (!isLearned(member, skill)) return '覚えていない';
-    return lo.ultimate ? '奥義は1つまで装備できます' : '';
+    return lo.ultimate.length >= ultimateSlotLimit(data) ? `奥義は${ultimateSlotLimit(data)}つまで装備できます` : '';
   }
   const list = isPassive(skill) ? lo.passives : lo.actions;
   if (list.includes(skill.id)) return 'つけている';
@@ -279,21 +283,21 @@ export function equipBlock(data, member, skill) {
 }
 export function equipSkill(data, member, skillId) {
   const s = data.skills.get(skillId);
-  member.loadout = member.loadout ?? { actions: [], passives: [], ultimate: null };
+  member.loadout = member.loadout ?? { actions: [], passives: [], ultimate: [] };
   const block = equipBlock(data, member, s);
   if (block) throw new Error(block);
-  if (s.isFinal) member.loadout.ultimate = s.id;
+  if (s.isFinal) member.loadout.ultimate.push(s.id);
   else (isPassive(s) ? member.loadout.passives : member.loadout.actions).push(s.id);
 }
 export function unequipSkill(data, game, member, skillId) {
   if (!member.loadout) return;
   member.loadout.actions = (member.loadout.actions ?? []).filter((x) => x !== skillId);
   member.loadout.passives = (member.loadout.passives ?? []).filter((x) => x !== skillId);
-  if (member.loadout.ultimate === skillId) member.loadout.ultimate = null;
+  member.loadout.ultimate = equippedUltimateIds(member).filter(id => id !== skillId);
   return reconcileOffhand(data, game, member);
 }
 export function unequipAllSkills(data, game, member) {
-  member.loadout = { actions: [], passives: [], ultimate: null };
+  member.loadout = { actions: [], passives: [], ultimate: [] };
   return reconcileOffhand(data, game, member);
 }
 
@@ -303,11 +307,15 @@ export function actionSkills(data, member) {
   return lo.actions.map((id) => data.skills.get(id)).filter(Boolean).map((skill) => effectiveSkill(data, member, skill));
 }
 
-/** 奥義は通常アクティブ容量とは別の1枠。継承後も同じLvで使える。 */
-export function ultimateSkill(data, member) {
+/** 奥義は通常アクティブ容量とは別枠。継承後も同じLvで使える。 */
+export function ultimateSkills(data, member) {
   const lo = ensureLoadout(data, member);
-  const skill = data.skills.get(lo.ultimate);
-  return skill ? effectiveSkill(data, member, skill) : null;
+  return lo.ultimate.map(id => data.skills.get(id)).filter(Boolean).map(skill => effectiveSkill(data, member, skill));
+}
+
+/** 旧呼出元向け。複数選択が必要な処理は ultimateSkills を使う。 */
+export function ultimateSkill(data, member) {
+  return ultimateSkills(data, member)[0] ?? null;
 }
 
 // ---------------- 共通ツリー ----------------
@@ -410,7 +418,7 @@ export function jobWeightPlan(data, m, jobId) {
   if (!target) return null;
   if (target.ok) return { before, target, after: target, removed: [], blocked: [] };
   const slots = ['weapon','offhand','head','body','arm'].filter(slot => m.equip[slot]);
-  const ids = [...(m.loadout?.actions ?? []), ...(m.loadout?.passives ?? []), m.loadout?.ultimate].filter(Boolean);
+  const ids = [...(m.loadout?.actions ?? []), ...(m.loadout?.passives ?? []), ...equippedUltimateIds(m)].filter(Boolean);
   const skills = [...new Set(ids)].map(id=>data.skills.get(id)).filter(Boolean)
     .filter(s=>!skillWeaponBlock(data,m,s));
   const options = [];

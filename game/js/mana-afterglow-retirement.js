@@ -27,7 +27,8 @@ export function retireManaAfterglow(data,member) {
     for(const key of ['actions','passives']) {
       if(Array.isArray(member.loadout?.[key]))member.loadout[key]=member.loadout[key].filter(id=>id!==RETIRED_AFTERGLOW_SKILL);
     }
-    if(member.loadout?.ultimate===RETIRED_AFTERGLOW_SKILL)member.loadout.ultimate=null;
+    if(Array.isArray(member.loadout?.ultimate))member.loadout.ultimate=member.loadout.ultimate.filter(id=>id!==RETIRED_AFTERGLOW_SKILL);
+    else if(member.loadout?.ultimate===RETIRED_AFTERGLOW_SKILL)member.loadout.ultimate=null;
   }
   if(treeIsRetired(data) && Array.isArray(member.common))member.common=member.common.filter(id=>id!==RETIRED_AFTERGLOW_TREE);
 }

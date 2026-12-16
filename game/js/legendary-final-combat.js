@@ -1,8 +1,8 @@
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 import { skillRestRecovery } from './skill-rulebook.js?v=mnd-healing-1';
 // Remaining legendary jobs: battle-only memory, miracles and command resources.
-import {passiveRules,grantMasterEffect,masterShieldRoom} from './job-combat.js?v=player-support-1';
-import {maxHp,maxMp} from './character.js?v=job-change-auto-equipment-2';
+import {passiveRules,grantMasterEffect,masterShieldRoom} from './job-combat.js?v=ultimate-rarity-2';
+import {maxHp,maxMp} from './character.js?v=ultimate-rarity-2';
 
 const rank=(data,m,id)=>passiveRules(data,m).find(x=>x.skill.id===id)?.legendary_final?.level??0;
 const at=(v,l)=>v[Math.min(v.length-1,Math.max(0,l-1))];

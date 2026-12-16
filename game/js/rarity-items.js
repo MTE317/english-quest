@@ -1,4 +1,4 @@
-import { RARITY_FIRST_IDS, rarityFirstQualityRange } from './rarity-first.js?v=rarity-items-1';
+import { RARITY_FIRST_IDS, rarityFirstQualityRange } from './rarity-first.js?v=ultimate-rarity-2';
 
 export const PROMOTION_CRYSTAL_ID = 'rarity_promotion_crystal';
 export const QUALITY_CRYSTALS = Object.freeze({

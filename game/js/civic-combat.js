@@ -2,8 +2,8 @@ import { vegetableDishCureIds } from './skill-cure-targets.js';
 import { deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 // 追加34〜36職の一時資源。保存対象は battle の JSON だけに置く。
-import { passiveRules, grantMasterEffect } from './job-combat.js?v=player-support-1';
-import { maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
+import { passiveRules, grantMasterEffect } from './job-combat.js?v=ultimate-rarity-2';
+import { maxHp, maxMp } from './character.js?v=ultimate-rarity-2';
 
 const at=(values,level)=>values[Math.min(values.length-1,Math.max(0,level-1))];
 const passive=(data,member,id)=>passiveRules(data,member).find(x=>x.skill.id===id)?.civic?.level??0;

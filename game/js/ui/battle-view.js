@@ -2,8 +2,8 @@ import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=
 import { battleItemCategory } from '../alchemy-v2.js?v=player-support-1';
 import { readCombatFormula } from '../combat-formula.js';
 import { dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
-import { usesMap1Loot } from '../map1-crafting.js?v=status-after-mnd-1';
-import { itemIcon } from './item-icons.js?v=item-pixel-1';
+import { usesMap1Loot } from '../map1-crafting.js?v=ultimate-rarity-2';
+import { itemIcon } from './item-icons.js?v=ultimate-rarity-2';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
 import { battleEnemyArt } from './enemy-sprite.js?v=job-arena-2';
@@ -12,9 +12,9 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=player-support-1';
-import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=job-arena-1';
-import { maxHp, maxMp } from '../character.js?v=job-change-auto-equipment-2';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=ultimate-rarity-2';
+import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=ultimate-rarity-2';
+import { maxHp, maxMp } from '../character.js?v=ultimate-rarity-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionBattleScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
@@ -23,10 +23,10 @@ import { battleEnemyDetail } from './battle-enemy-detail.js?v=enemy-detail-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
-import { ultimateGauge } from './skill-presentation.js?v=skill-growth-2';
-import { skillIcon } from './skill-icons.js?v=status-after-mnd-1';
+import { ultimateGauge } from './skill-presentation.js?v=ultimate-rarity-2';
+import { skillIcon } from './skill-icons.js?v=ultimate-rarity-2';
 import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=rpg-copy-1';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=player-support-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=ultimate-rarity-2';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-tactics-map5-1';
 
@@ -776,7 +776,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (sub === 'skill' || sub === 'ultimate' || sub === 'item') {
       const isItem = sub === 'item';
       const isUltimate = sub === 'ultimate';
-      const skillEntries = isUltimate ? [opts.ultimate].filter(Boolean) : opts.skills;
+      const skillEntries = isUltimate ? opts.ultimates : opts.skills;
       const choices = isItem
         ? opts.items.filter(({item,reason})=>!data.balance?.alchemy_v2?.enabled||(!reason&&(selectedItemCategory==='all'||battleItemCategory(item)===selectedItemCategory))).map(({ item, count, reason }) => listChoice(item.name, `×${count}`, reason || (item.alchemyV2&&['alchemy_buff','alchemy_debuff'].includes(item.effect)&&!playerSupport(b)?item.description.replace(/付与巡＋\d+巡/,'4行動'):item.description),
           () => choose({ type: 'item', itemId: item.id }), reason, itemIcon(item)))

@@ -70,7 +70,7 @@ test('パッシブも強化したLvを使い、マスター記録だけでは常
   assert.equal(memberMods(data, member).str ?? 0, 0);
 });
 
-test('奥義は非奥義10種類で解禁し、別枠1つを他職へ継承できる', () => {
+test('奥義は非奥義10種類で解禁し、別枠を他職へ継承できる', () => {
   const game = fresh();
   const member = game.party[0];
   const skills = jobSkills(data, 'warrior').filter((skill) => !skill.isFinal && !skill.effect.optional_mastery);
@@ -91,9 +91,10 @@ test('奥義は非奥義10種類で解禁し、別枠1つを他職へ継承で�
   assert.ok(!actionSkills(data, member).some((skill) => skill.isFinal));
   const other = data.skills.get('knight_U01');
   member.learned.push(other.id);
-  assert.match(equipBlock(data, member, other), /1つ/);
+  assert.equal(equipBlock(data, member, other), '');
+  equipSkill(data, member, other.id);
   changeJob(data, game, 0, 'knight');
-  assert.equal(member.loadout.ultimate, ultimate.id);
+  assert.deepEqual(member.loadout.ultimate, [ultimate.id, other.id]);
   assert.equal(ultimateSkill(data, member).id, ultimate.id);
   assert.ok(usedCapacity(data, member).actions <= capacity(data, member).actions);
 });
@@ -123,6 +124,7 @@ test('保存した専用奥義枠の選択は、旧形式の通常枠に混ざ�
   member.learned = ['warrior_U01', 'knight_U01'];
   member.loadout = { actions: ['warrior_U01'], passives: [], ultimate: 'knight_U01' };
   assert.equal(ultimateSkill(data, member).id, 'knight_U01');
+  assert.deepEqual(member.loadout.ultimate, ['knight_U01', 'warrior_U01']);
   assert.deepEqual(member.loadout.actions, []);
 });
 

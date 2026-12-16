@@ -1,6 +1,7 @@
+import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { usesEquipmentWeight } from '../equipment-weight.js';
 import { shieldConditionText, SHIELD_NAMES } from '../skill-equipment.js?v=shield-skills-1';
-import { refreshUltimateTraining } from '../growth.js?v=job-arena-1';
+import { refreshUltimateTraining } from '../growth.js?v=ultimate-rarity-2';
 // 習得・装備・戦闘の画面で共通に使う、技能の分類と表示。
 export const SKILL_CATEGORIES = ['攻撃', '回復・治療', '防御・支援', '妨害・調査', 'パッシブ', '奥義'];
 
@@ -18,7 +19,7 @@ export function skillLoadoutKind(skill) {
 }
 
 export function equippedSkillIds(member, kind) {
-  return kind === 'ultimate' ? [member.loadout?.ultimate].filter(Boolean) : member.loadout?.[kind] ?? [];
+  return kind === 'ultimate' ? equippedUltimateIds(member) : member.loadout?.[kind] ?? [];
 }
 
 export function isSkillEquipped(member, skill) {

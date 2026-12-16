@@ -6,27 +6,27 @@ import { retireSeasonCalendar } from './season-calendar-retirement.js?v=season-c
 import { installStar1Encounters } from './world-star1-encounters.js?v=season-calendar-1';
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
 import { validateWeightRules } from './equipment-weight.js';
-import { installExtraNamedDrops } from './drop-refresh-named.js?v=status-after-mnd-1';
-import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=status-after-mnd-1';
-import { validateDropRefresh } from './drop-refresh.js?v=status-after-mnd-1';
+import { installExtraNamedDrops } from './drop-refresh-named.js?v=ultimate-rarity-2';
+import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=ultimate-rarity-2';
+import { validateDropRefresh } from './drop-refresh.js?v=ultimate-rarity-2';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=mana-drop-rate-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=rarity-release-1';
-import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=status-after-mnd-1';
-import { installStartingEquipment } from './starter-equipment.js?v=starter-gear-schema-3';
-import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=status-after-mnd-1';
+import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=ultimate-rarity-2';
+import { installStartingEquipment } from './starter-equipment.js?v=ultimate-rarity-2';
+import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installSkillRefresh } from './skill-refresh.js';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';
 import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
-import { installMaterialCraftRecipes } from './craft-access.js?v=status-after-mnd-1';
-import { installRecipeUnlocks } from './recipe-unlocks.js?v=status-after-mnd-1';
+import { installMaterialCraftRecipes } from './craft-access.js?v=ultimate-rarity-2';
+import { installRecipeUnlocks } from './recipe-unlocks.js?v=ultimate-rarity-2';
 import { installMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
-import { installEssenceData } from './essences.js?v=status-after-mnd-1';
+import { installEssenceData } from './essences.js?v=ultimate-rarity-2';
 import { installWorldData } from './world-journey.js?v=season-calendar-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
-import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=status-after-mnd-1';
+import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=ultimate-rarity-2';
 import { denominateGoldData } from './gold.js?v=skill-growth-2';
 // ゲームで使う data/ のファイルをまとめて読み、ID で引ける形にする。
 import { loadCsv, loadJson, loadOptional } from './data.js?v=skill-growth-2';
@@ -128,7 +128,7 @@ const FILES = {
   kokuinSlots: 'kokuin_slots.csv', // 旧セーブの刻印枠費用を返還するためだけに読む。
 };
 
-import { installMap1Crafting } from './map1-crafting.js?v=status-after-mnd-1';
+import { installMap1Crafting } from './map1-crafting.js?v=ultimate-rarity-2';
 import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=season-calendar-1';
 
 const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));

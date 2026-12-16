@@ -1,9 +1,9 @@
-import { essenceConversionTarget } from '../essences.js?v=status-after-mnd-1';
-import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=status-after-mnd-1';
+import { essenceConversionTarget } from '../essences.js?v=ultimate-rarity-2';
+import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=ultimate-rarity-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
-import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=mana-drop-rate-1';
-import { catalogSites, catalogEnemyProfiles, catalogAction, catalogAffinityGroups } from '../monster-catalog-details.js?v=mana-drop-rate-1';
+import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=ultimate-rarity-2';
+import { catalogSites, catalogEnemyProfiles, catalogAction, catalogAffinityGroups } from '../monster-catalog-details.js?v=ultimate-rarity-2';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=job-arena-2';
 

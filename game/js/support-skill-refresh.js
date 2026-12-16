@@ -1,7 +1,7 @@
 import { playerSupport } from './player-support-rules.js?v=player-support-1';
 import { playerReactions } from './player-reaction-rules.js';
 import { supportCureIds } from './skill-cure-targets.js';
-import { activeField, grantMasterEffect, passiveRules } from './job-combat.js?v=player-support-1';
+import { activeField, grantMasterEffect, passiveRules } from './job-combat.js?v=ultimate-rarity-2';
 
 export const supportRule=skill=>skill?.effect?.rules?.support_refresh;
 const passives=(data,m)=>m.skillRefreshVersion>=4?passiveRules(data,m).filter(p=>p.support_refresh):[];

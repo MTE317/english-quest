@@ -16,7 +16,7 @@ const master = 'sword_saint_P06';
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 function setSkills(m, ids) {
   m.learned = [...new Set([...m.learned, ...ids])];
-  m.loadout = { actions: [], passives: [...ids], ultimate: null };
+  m.loadout = { actions: [], passives: [...ids], ultimate: [] };
 }
 function give(g, m, slot, kind) {
   const gear = makeGear(g, kind + '_t1');
@@ -133,7 +133,7 @@ test('スキルを一括解除して保存しても習得と副武器を保持�
 
   assert.equal(session.transactTown(g => unequipAllSkills(data, g, g.party[0])), true);
   const reloaded = new GameSession({ storage }).game;
-  assert.deepEqual(reloaded.party[0].loadout, { actions: [], passives: [], ultimate: null });
+  assert.deepEqual(reloaded.party[0].loadout, { actions: [], passives: [], ultimate: [] });
   assert.deepEqual(reloaded.party[0].learned, learned);
   assert.deepEqual(reloaded.party[1].loadout, peerLoadout);
   assert.equal(reloaded.party[0].equip.offhand, null);

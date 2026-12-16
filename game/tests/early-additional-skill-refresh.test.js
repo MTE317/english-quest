@@ -136,7 +136,7 @@ test('all 47 skills can be bought and equipped through ordinary AP gates at ever
       for(let i=0;i<4;i++)upgradeSkill(preview,f.member,id(job,'A01'));
     }
     equip(f,suffix,row.levels.length+1);
-    assert((suffix.startsWith('U')?[f.member.loadout.ultimate]:
+    assert((suffix.startsWith('U')?f.member.loadout.ultimate:
       suffix.startsWith('P')?f.member.loadout.passives:f.member.loadout.actions).includes(row.id));
   }
 });
