@@ -1,0 +1,53 @@
+name: Enemy concepts STEP2 verification checks
+on:
+  push:
+    branches: [codex/enemy-concepts-step2-validation]
+    paths:
+      - '.github/workflows/enemy-concepts-step2-verification.yml'
+      - 'game/verification/enemy-concepts-step2/**'
+  pull_request:
+    paths:
+      - '.github/workflows/enemy-concepts-step2-verification.yml'
+      - '.github/workflows/enemy-concepts-step2-*.yml'
+      - 'game/verification/enemy-concepts-step2/**'
+      - 'game/verification/difficulty-step5/replay.mjs'
+      - 'docs/design/enemy-concepts-step2/**'
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the pinned historical engine, not the current main merge
+        run: |
+          set -euo pipefail
+          baseline=ce83623c714f50b9753e4612d52a9a26f5b64a04
+          git merge-base --is-ancestor "$baseline" HEAD
+          pinned=$(mktemp -d "$RUNNER_TEMP/eq683-pinned.XXXXXXXX")
+          git worktree add --detach "$pinned" "$baseline"
+          trap 'git worktree remove --force "$pinned"' EXIT
+          mkdir -p "$pinned/game/verification/enemy-concepts-step2"
+          cp game/verification/enemy-concepts-step2/baseline.mjs "$pinned/game/verification/enemy-concepts-step2/"
+          (cd "$pinned" && node game/verification/enemy-concepts-step2/baseline.mjs)
+      - name: Guard the PR changes against deviations from verification-only scope
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            # Checkout is the synthetic merge, whose first parent is the main
+            # revision actually tested. The event's persisted base SHA can lag.
+            test -n "$PR_HEAD"
+            test "$(git rev-parse HEAD^2)" = "$PR_HEAD"
+            base=$(git rev-parse HEAD^1)
+          else
+            base=$(git merge-base origin/main HEAD)
+          fi
+          git diff --name-only "$base" HEAD \
+            | awk '!/^\.github\/workflows\/enemy-concepts-step2-[^\/]+\.yml$/ && !/^docs\/design\/enemy-concepts-step2\// && !/^game\/verification\/enemy-concepts-step2\// && $0 != "game/verification/difficulty-step5/replay.mjs" {print; bad=1} END {exit bad}'

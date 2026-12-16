@@ -1,0 +1,68 @@
+name: Enemy concepts STEP2 single battles
+on:
+  push:
+    branches: [codex/enemy-concepts-step2-single]
+    paths: ['.github/workflows/enemy-concepts-step2-single.yml']
+  workflow_dispatch:
+concurrency:
+  group: enemy-concepts-single-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover STEP5 recorded party states
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p corpus raw
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16679724480/zip" > raw/step5.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16680955214/zip" > raw/s4.zip
+          unzip -j raw/step5.zip '*replay.jsonl.gz' '*replay.jsonl.gz.compositions.gz' -d raw
+          unzip -j raw/s4.zip '*paid-s4.jsonl.gz' -d raw
+          python3 game/verification/enemy-multi-action/select-corpus.py corpus/natural.jsonl.gz raw/replay.jsonl.gz raw/replay.jsonl.gz.compositions.gz raw/paid-s4.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: enemy-calibration-corpus
+          path: corpus/natural.jsonl.gz
+          if-no-files-found: error
+  battle:
+    needs: corpus
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [screen, holdout]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/download-artifact@v4
+        with: {name: enemy-calibration-corpus, path: corpus}
+      - name: Measure current native single battles
+        env:
+          PHASE: ${{ matrix.phase }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          node game/verification/enemy-concepts-step2/single.mjs "$SHARD" 32 4 "$PHASE" corpus/natural.jsonl.gz > "single-$PHASE-$SHARD.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: enemy-step2-single-${{ matrix.phase }}-${{ matrix.shard }}
+          path: single-*.jsonl
+          if-no-files-found: error
+  aggregate:
+    needs: battle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'enemy-step2-single-*', merge-multiple: true, path: input}
+      - run: python3 game/verification/enemy-concepts-step2/single-aggregate.py input output
+      - uses: actions/upload-artifact@v4
+        with: {name: enemy-step2-single-summary, path: output}

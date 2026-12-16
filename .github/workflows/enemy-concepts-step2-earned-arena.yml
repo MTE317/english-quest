@@ -1,0 +1,39 @@
+name: Enemy concepts STEP2 earned arena jobs
+on:
+  push:
+    branches: [codex/enemy-concepts-step2-validation]
+    paths:
+      - .github/workflows/enemy-concepts-step2-earned-arena.yml
+      - game/verification/enemy-concepts-step2/arena-after-unlock.mjs
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        accuracy: [65, 80, 95]
+        cohort: [1, 2]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Load audited STEP5 corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16882578890/zip" > corpus.zip
+          unzip -q corpus.zip natural.jsonl.gz
+      - name: Compare continuation after genuine first clears
+        env:
+          ACCURACY: ${{ matrix.accuracy }}
+          COHORT: ${{ matrix.cohort }}
+        run: node game/verification/enemy-concepts-step2/arena-after-unlock.mjs natural.jsonl.gz "$ACCURACY" "$COHORT" 3 > earned.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: earned-arena-${{ matrix.accuracy }}-${{ matrix.cohort }}
+          path: earned.jsonl
+          if-no-files-found: error

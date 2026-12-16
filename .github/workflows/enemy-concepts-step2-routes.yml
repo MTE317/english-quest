@@ -1,0 +1,46 @@
+name: STEP2 post-concept dungeon replay
+on:
+  push:
+    branches: [codex/enemy-concepts-step2-routes]
+    paths:
+      - '.github/workflows/enemy-concepts-step2-routes.yml'
+      - 'game/verification/enemy-concepts-step2/route.mjs'
+      - 'game/verification/difficulty-step5/replay.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      matrix:
+        star: [1, 2, 3, 4, 5, 6, 7]
+        accuracy: [65, 80, 95]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover recorded STEP5 party states
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16882578890/zip" > corpus.zip
+          unzip -q corpus.zip natural.jsonl.gz
+      - name: Run matched native expeditions
+        env:
+          STAR: ${{ matrix.star }}
+          ACCURACY: ${{ matrix.accuracy }}
+        run: |
+          node game/verification/enemy-concepts-step2/route.mjs natural.jsonl.gz "$STAR" "$ACCURACY" 6832301 1 > screen.jsonl
+          node game/verification/enemy-concepts-step2/route.mjs natural.jsonl.gz "$STAR" "$ACCURACY" 6832302 1 > holdout.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eq683-route-${{ matrix.star }}-${{ matrix.accuracy }}
+          path: |
+            screen.jsonl
+            holdout.jsonl
+          if-no-files-found: error
