@@ -9,8 +9,8 @@ import { remaining, runBattle, seedFor } from '../difficulty-step5/replay-combat
 const [file,starArg,accArg,saltArg,nArg='2',lane='historical-policy']=process.argv.slice(2);
 const [star,accuracy,salt,n]=[starArg,accArg,saltArg,nArg].map(Number);
 assert(file&&star>=1&&star<=7&&[65,80,95,100].includes(accuracy)&&Number.isInteger(salt)&&n>=1&&Number.isInteger(n));
-assert(['historical-policy','guard-opening','attrition-probe'].includes(lane));
-const summarizeFight=r=>Object.fromEntries(['outcome','initialDamagePct','endingKnockouts','questions','hpSpent','mpSpent','itemsUsed'].map(k=>[k,r[k]]));
+assert(['historical-policy','guard-opening','attrition-probe','late-cause'].includes(lane));
+const summarizeFight=r=>Object.fromEntries(['outcome','initialDamagePct','endingKnockouts','questions','hpSpent','mpSpent','itemsUsed','guards','beforeFirstInputHpLostPct','visibleWarningInputs','warningGuardReplacements'].map(k=>[k,r[k]]));
 const live=await loadLiveData();
 assert.equal(live.balance.enemy_concept_revision,1,'current master must have concept revision 1');
 const corpus=readSnapshots(file).filter(p=>p.star===star&&!p.diary&&p.game.party.length===6);
@@ -28,7 +28,7 @@ function trial(data,p,site,path,seed,challenge){
     before(ctx){
       if(ctx.role==='elite')optionalStrong++;
       if(lane==='guard-opening')return {priorityDiagnostic:{guardOpening:true}};
-      if(lane!=='attrition-probe'||!ctx.here||!['midboss','boss'].includes(ctx.role))return;
+      if(!['attrition-probe','late-cause'].includes(lane)||!ctx.here||!['midboss','boss'].includes(ctx.role))return;
       const {data,game,battle,battleAnswerSeed}=ctx;
       const entry=remaining(data,game,battle);
       // Clone only the fight. These HP/MP resets never affect the expedition,
@@ -45,6 +45,18 @@ function trial(data,p,site,path,seed,challenge){
         if(mode!=='hp')assert.equal(start.mp,start.mpMax);
         const r=runBattle(data,g,b,battleAnswerSeed,accuracy/100,p.profile);
         comparisons[mode]=summarizeFight(r);
+      }
+      if(lane==='late-cause'){
+        // Change target selection or the timing of guard, not the initial resources.
+        // A guard arm with no observed replacement is not evidence about guard efficacy.
+        for(const [mode,priorityDiagnostic] of Object.entries({
+          focus:{prioritizeBoss:true},
+          defend:{guardOnVisibleWarning:true},
+          combined:{prioritizeBoss:true,guardOnVisibleWarning:true},
+        })){
+          const g=structuredClone(game), b=structuredClone(battle);
+          comparisons[mode]=summarizeFight(runBattle(data,g,b,battleAnswerSeed,accuracy/100,p.profile,{priorityDiagnostic}));
+        }
       }
       probe={role:ctx.role,encountersBefore:ctx.encounters,entry,comparisons};
     },
@@ -75,7 +87,7 @@ function trial(data,p,site,path,seed,challenge){
       gold:Math.max(0,beforeSettle.gold-(start.gold-live.worldRoutes.expeditionFee))};
   }
   const {enemyIds,openingOrder,...summary}=outcome;
-  return {...summary,optionalStrong,resources,retained,lost,...(lane==='attrition-probe'?{attrition}:{}),departureFee:data.worldRoutes.expeditionFee,
+  return {...summary,optionalStrong,resources,retained,lost,...(['attrition-probe','late-cause'].includes(lane)?{attrition}:{}),departureFee:data.worldRoutes.expeditionFee,
     settlement:beforeSettle&&{dungeon:beforeSettle.dungeon,floor:beforeSettle.floor,state:beforeSettle.state}};
 }
 for(const site of sites){
