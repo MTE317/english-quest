@@ -1,5 +1,5 @@
 // STEP5 verification only. No player or enemy values are created or tuned here.
-import { actionOptions, battleMaxHp, collectBattleHits, nextTurn, prepareQuizAction, resolvePending, setPending, targetKind } from '../../js/battle.js';
+import { actionOptions, battleMaxHp, collectBattleHits, enemyIntent, nextTurn, prepareQuizAction, resolvePending, setPending, targetKind } from '../../js/battle.js';
 import { maxMp } from '../../js/character.js';
 import { useItemOutsideBattle } from '../../js/dungeon.js';
 import { chooseAction, rngFor } from '../../../sim/balance.mjs';
@@ -61,6 +61,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
   const cost=emptyCost(), advanced=profile!=='beginner', expert=profile==='expert';
   const entry=remaining(data,g,b);
   const extra={guardWindows:0,alchemyAttempts:0,alchemyUsed:0};
+  let visibleWarningInputs=0, warningGuardReplacements=0;
   let questions=0,correct=0,initialHpLost=0,enemyActions=0,firstQuestion=false,ticks=0;
   const blacklisted=new Set(), openingOrder=priorityDiagnostic?[]:null;
   let enemiesBeforeFirstAlly=0, beforeFirstInputHpLost=0, beforeFirstInputKnockouts=0, firstInputStarted=false;
@@ -113,6 +114,16 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
       const skill=action.skillId&&data.skills.get(action.skillId);
       if(!skill||['attack','fixed_damage','delayed'].includes(skill.kind))action={type:'redesignGuard'};
     }
+    if(priorityDiagnostic?.guardOnVisibleWarning && b.enemies.some(e=>e.hp>0&&enemyIntent(data,e,b.round).warning)){
+      visibleWarningInputs++;
+      const skill=action.skillId&&data.skills.get(action.skillId);
+      const existingGuard=b.allies[i].redesignGuard;
+      if(['attack','skill'].includes(action.type)&&(!skill||['attack','fixed_damage','delayed'].includes(skill.kind))
+          &&g.party[i].hp/battleMaxHp(data,g,b,i)<.70&&!(existingGuard?.through>=b.round)){
+        action={type:'redesignGuard'};
+        warningGuardReplacements++;
+      }
+    }
     if(priorityDiagnostic?.prioritizeBoss&&['attack','skill'].includes(action.type)){
       const skill=action.skillId&&data.skills.get(action.skillId);
       const boss=b.enemies.findIndex(e=>e.hp>0&&e.boss&&!e.bounty);
@@ -137,7 +148,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
     extra.alchemyUsed+=cost.alchemyUsed-alchemyBefore;
   }
   const ending=remaining(data,g,b);
-  return {...cost,enemyActions,...(priorityDiagnostic?{enemiesBeforeFirstAlly,openingOrder,beforeFirstInputHpLost,beforeFirstInputKnockouts,beforeFirstInputHpLostPct:entry.hpMax?100*beforeFirstInputHpLost/entry.hpMax:null}:{}),rounds:b.round,questions,correct,
+  return {...cost,enemyActions,...(priorityDiagnostic?{enemiesBeforeFirstAlly,openingOrder,beforeFirstInputHpLost,beforeFirstInputKnockouts,beforeFirstInputHpLostPct:entry.hpMax?100*beforeFirstInputHpLost/entry.hpMax:null,visibleWarningInputs,warningGuardReplacements}:{}),rounds:b.round,questions,correct,
     outcome:b.result==='win'?'win':b.result==='lose'?'loss':b.result==='fled'?'fled':'timeout',
     initialDamagePct:entry.hpMax?100*initialHpLost/entry.hpMax:null,initialHpLost,
     hpBefore:entry.hp,hpAfter:ending.hp,hpMax:ending.hpMax,mpBefore:entry.mp,mpAfter:ending.mp,mpMax:ending.mpMax,
