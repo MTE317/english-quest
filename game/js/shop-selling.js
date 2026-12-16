@@ -15,6 +15,7 @@ export function stackSellPrice(data, kind, id) {
   if (kind !== 'material') throw new Error('売却できない種類');
   const material = data.materials.get(id);
   if (!material) throw new Error('素材が見つからない');
+  if (material.kind === 'rarity_crystal') throw Error('魔晶石・創世の結晶は売却できません。');
   const sale = data.balance?.equipment_economy?.sale;
   const rates = sale?.workshopResale;
   if (rates && material.kind === 'workshop') {
@@ -52,7 +53,7 @@ export function stackSellStock(data, game) {
   return [
     ...Object.entries(game.storage.materials ?? {}).map(([id, count]) => ({ kind: 'material', id, count, def: data.materials.get(id) })),
     ...Object.entries(game.items ?? {}).map(([id, count]) => ({ kind: 'item', id, count, def: data.items.get(id) })),
-  ].filter(entry => entry.count > 0 && entry.def).map(entry => ({
+  ].filter(entry => entry.count > 0 && entry.def && entry.def.kind !== 'rarity_crystal').map(entry => ({
     ...entry, price: stackSellPrice(data, entry.kind, entry.id),
   }));
 }

@@ -138,7 +138,7 @@ export function matchesNeed(data, matId, need) {
   if (need.exactBasicStar) return Boolean(mat?.monsterMaterialV2 && mat.kind === 'common' && mat.rank === need.exactBasicStar);
   if (need.exactGradeV2) return Boolean(mat?.kind === 'essence' && mat.essenceGradeVersion === 2 && mat.essenceStage === need.exactGradeV2);
   if (need.exactStage) return Boolean(mat?.kind === 'essence' && mat.essenceStage === need.exactStage);
-  if (!mat || mat.kind === 'essence' || mat.rank < need.minRank || (need.kind && mat.kind !== need.kind && !(need.kind === 'rare' && mat.kind === 'season_rare'))) return false;
+  if (!mat || mat.kind === 'essence' || mat.kind === 'rarity_crystal' || mat.rank < need.minRank || (need.kind && mat.kind !== need.kind && !(need.kind === 'rare' && mat.kind === 'season_rare'))) return false;
   if (need.element) return mat.element?.split('|').includes(need.element) ?? false;
   if (need.statusGroup) {
     const monster = data.monsters.get(mat.sourceMonster);

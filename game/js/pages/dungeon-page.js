@@ -1,5 +1,5 @@
 import { alchemySearchTargets } from '../alchemy-v2.js?v=player-support-1';
-import { itemIcon, materialIcon } from '../ui/item-icons.js?v=item-pixel-1';
+import { itemIcon, materialIcon } from '../ui/item-icons.js?v=rarity-items-1';
 import { dropIncenseChoices, dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
@@ -15,11 +15,11 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=mana-drop-rate-1';
-import { backpackSummary, addItem } from '../loot.js?v=mana-drop-rate-1';
+} from '../dungeon.js?v=rarity-items-1';
+import { backpackSummary, addItem } from '../loot.js?v=rarity-items-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=job-change-auto-equipment-2';
 import { createBattleView } from '../ui/battle-view.js?v=player-support-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=mana-drop-rate-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=rarity-items-1';
 import { createExpeditionCarry } from '../ui/expedition-carry.js?v=mana-drop-rate-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=season-calendar-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -35,7 +35,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=mana-drop-rate-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=season-calendar-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=mana-drop-rate-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=rarity-items-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=season-calendar-1';
 
 const view = document.getElementById('view');

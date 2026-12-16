@@ -36,6 +36,7 @@ export const itemIcon = item => spriteIcon(itemIconKey(item));
 export function materialIconKey(material, fallbackId = '') {
   const id = typeof material === 'string' ? material : material?.id ?? fallbackId;
   if (id === 'enchant_powder') return 'powder';
+  if (id.startsWith('rarity_crystal_') || id === 'rarity_promotion_crystal') return 'stone';
   if (id.startsWith('enhancement_stone_')) return 'stone';
   if (material?.kind === 'essence' || id.startsWith('essence_')) return 'essence';
   return 'material';

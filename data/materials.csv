@@ -1155,3 +1155,8 @@ map3_moon_nimbis_rare,雷雲の導片,4,rare,map3_moon_nimbis,,thunder
 map3_palace_brass_rare,青銅の機心,4,rare,map3_palace_brass,,
 map4_obsid_sord_rare,黒晶の鍛片,5,rare,map4_obsid_sord,,earth
 map5_tower_volkrax_rare,中枢雷の蓄片,6,rare,map5_tower_volkrax,,thunder
+rarity_crystal_epic,紫紺の魔晶石,0,rarity_crystal,,,
+rarity_crystal_legendary,黄金の魔晶石,0,rarity_crystal,,,
+rarity_crystal_artifact,深紅の魔晶石,0,rarity_crystal,,,
+rarity_crystal_origin,虹彩の魔晶石,0,rarity_crystal,,,
+rarity_promotion_crystal,創世の結晶,0,rarity_crystal,,,

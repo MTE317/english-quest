@@ -2,6 +2,7 @@ import { jobSpecialtyView } from './job-specialties-view.js?v=job-specialties-1'
 import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js?v=player-support-1';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=ordinary-rarity-ap-1';
+import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID } from '../rarity-items.js?v=rarity-items-1';
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
 import { availableJobs } from '../growth.js?v=job-arena-1';
 import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?v=rarity-release-1';
@@ -21,9 +22,9 @@ import { isRecipeUnlocked } from '../recipe-unlocks.js?v=status-after-mnd-1';
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=recommendation-result-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=job-change-auto-equipment-2';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=mana-drop-rate-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=rarity-items-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=mana-drop-rate-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes, qualityCrystalBlockReason, promotionQuote, promoteGearRarity } from '../workshop.js?v=rarity-items-1';
 import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=town-recovery-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=status-after-mnd-1';
@@ -698,7 +699,45 @@ export function workshopView(data, g, act, rng, selection) {
               () => act(game => reroll(data, game, currentGear(game, item.uid), key, rng())), !affordable || Boolean(reason)),
             reason ? el('p', { class: 'small muted' }, reason) : null);
         })) : null,
+      rarityFirstGear(item) ? rarityCrystalForms(item, definition, stats.filter(([key])=>hasNumber(key)), effectValue, price, powder, affordable) : null,
       ] : []),
+    ];
+  }
+
+  function rarityCrystalForms(item, definition, stats, effectValue, price, powder, affordable) {
+    const choices = Object.entries(QUALITY_CRYSTALS).filter(([id])=>data.materials.has(id));
+    if (!choices.length || !data.materials.has(PROMOTION_CRYSTAL_ID)) return null;
+    const eligible = stats.filter(([key])=>!qualityCrystalBlockReason(data,item,key));
+    const qualitySelect = el('select',{class:'select','aria-label':'使用する魔晶石'},
+      choices.map(([id,rarity])=>el('option',{value:id,selected:id===(choices.find(([id])=>g.storage.materials[id]>0)?.[0]??choices[0][0])},
+        `${data.materials.get(id).name}（${gearRarityLabel(data,rarity)}・所持${g.storage.materials[id]??0}個）`)));
+    const effectSelect = el('select',{class:'select','aria-label':'品質を指定する効果'},
+      eligible.map(([key,value])=>option(describeEffect(data,key,effectValue(key,value)),key)));
+    const use = btn('指定品質で再抽選する',()=>{
+      const id=qualitySelect.value, key=effectSelect.value;
+      if (!confirm(`${data.materials.get(id).name}を1個消費し、${effectLabel(data,key)}の数値を${gearRarityLabel(data,QUALITY_CRYSTALS[id])}の範囲で引き直しますか？`)) return;
+      act(game=>reroll(data,game,currentGear(game,item.uid),key,rng(),id));
+    });
+    const refresh = () => { use.disabled = !affordable || !eligible.length || !(g.storage.materials[qualitySelect.value]>0); };
+    qualitySelect.addEventListener('change',refresh);
+    refresh();
+    const quote=promotionQuote(data,item), stock=g.storage.materials[PROMOTION_CRYSTAL_ID]??0;
+    const current=gearRarityLabel(data,item.rarity), next=quote.rarity ? gearRarityLabel(data,quote.rarity) : '';
+    const preview=quote.rarity ? `${current} → ${next} ／ エンチャント ${quote.previousSlots} → ${quote.slots}枠` : '';
+    return [
+      panel('③ エンチャント品質指定',
+        el('p',{class:'small muted'},`魔晶石1個・${price} G・粉${powder}個。選択した1枠の数値のみを指定品質で再抽選します。`),
+        eligible.length ? el('label',{},'対象効果',effectSelect) : el('p',{class:'small muted'},'品質指定できる数値効果がありません。'),
+        el('label',{},'使用する魔晶石',qualitySelect), use),
+      panel('④ 装備レアリティ昇格',
+        el('p',{class:'small'},`創世の結晶 所持${stock}個（1個消費・成功率100%）`),
+        quote.reason ? el('p',{class:'small muted'},quote.reason) : el('p',{},preview),
+        el('p',{class:'small muted'},'強化値・★・既存効果はそのまま。新たに1枠追加し基礎性能が上昇します。'),
+        btn('レアリティを1段階上げる',()=>{
+          if (!confirm(`創世の結晶を1個消費して${definition.name}を昇格しますか？
+${preview}`)) return;
+          act(game=>promoteGearRarity(data,game,currentGear(game,item.uid),rng()));
+        },Boolean(quote.reason)||stock<1)),
     ];
   }
 

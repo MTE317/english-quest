@@ -1,6 +1,7 @@
 import { rarityFirstGear, RARITY_FIRST_IDS } from './rarity-first.js?v=ordinary-rarity-ap-1';
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=status-after-mnd-1';
-import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=status-after-mnd-1';
+import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots, additionalAffixV2Candidates, rollAdditionalAffixV2 } from './affix-rulebook-v2.js?v=rarity-items-1';
+import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, crystalQualityPosition, nextGearRarity } from './rarity-items.js?v=rarity-items-1';
 import { craftAccess } from './craft-access.js?v=status-after-mnd-1';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=status-after-mnd-1';
 export { craftAccess };
@@ -8,8 +9,8 @@ import { genericCraftNeed, essenceWeight } from './essences.js?v=status-after-mn
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
-import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=status-after-mnd-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=mana-drop-rate-1';
+import { rollSet, rerollValue, rerollBlockReason, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=status-after-mnd-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=rarity-items-1';
 import { workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';
@@ -368,25 +369,78 @@ function clampEquippedVitals(data, game, gear) {
   }
 }
 
-export function reroll(data, game, gear, stat, rng) {
+export function qualityCrystalBlockReason(data, gear, stat) {
+  if (!rarityFirstGear(gear) || gear.effectSchema !== AFFIX_V2) return '新方式のドロップ装備のみ使用できます。';
+  if (gear.rarity === 'common' || gear.affixOrigins?.[stat] !== 'common') return 'この効果の数値は再抽選できません。';
+  const def = definitionForInstance(data,gear);
+  return def ? rerollBlockReason(data,def,gear,stat) : '装備がありません。';
+}
+
+export function reroll(data, game, gear, stat, rng, crystalId) {
   const def = definitionForInstance(data,gear);
   if (!def || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
   const mul=facilityValueMul(data,game,gear.affixGeneration??0);
   let position;
   const ranked = rarityFirstGear(gear);
   if(ranked && (gear.rarity==='common'||gear.affixOrigins?.[stat]!=='common'))throw Error('この効果の数値は再抽選できません。');
-  const value = rerollValue(data, def, gear, stat, ranked ? ()=>{position=rng();return position;} : rng, mul);
+  if (crystalId != null) {
+    if (!Object.hasOwn(QUALITY_CRYSTALS, crystalId) || !data.materials.has(crystalId)) throw Error('指定できない魔晶石です。');
+    const reason = qualityCrystalBlockReason(data,gear,stat);
+    if (reason) throw Error(reason);
+  }
+  const value = rerollValue(data, def, gear, stat, ranked ? ()=>{
+    position=crystalId == null ? rng() : crystalQualityPosition(crystalId,rng);return position;
+  } : rng, mul);
   const valueContext = { source: 'reroll', workshopMultiplier: mul };
   const rating = gear.craftRating && affixV2CraftRating(data, def, { ...gear.affixes, [stat]: value },
     gear.affixContext?.workshopMultiplier ?? 1, { ...gear.affixValueContext, [stat]: valueContext });
-  pay(game, enchantCost(data, def, 'value'), { [ENCHANT_POWDER_ID]: enchantPowderCost(data, 'value') });
+  pay(game, enchantCost(data, def, 'value'), { [ENCHANT_POWDER_ID]: enchantPowderCost(data, 'value'),
+    ...(crystalId == null ? {} : { [crystalId]: 1 }) });
   gear.affixes[stat] = value;
   if (ranked) (gear.affixPositions ??= {})[stat]=position;
   if (gear.effectSchema === AFFIX_V2) (gear.affixValueContext ??= {})[stat] = valueContext;
   if (rating) gear.craftRating = rating;
   clampEquippedVitals(data, game, gear);
   const owner = game.party?.find(member => Object.values(member.equip ?? {}).includes(gear));
-  return `${describeEffect(data, stat, gearAffixValue(data, gear, def, owner ?? game, stat, value))} に変わった。`;
+  return `${describeEffect(data, stat, gearAffixValue(data, gear, def, owner ?? game, stat, value))} に変わった。`
+    + (crystalId == null ? '' : `（${data.materials.get(crystalId).name}を1個使用）`);
+}
+
+export function promotionQuote(data, gear) {
+  if (!rarityFirstGear(gear) || gear.effectSchema !== AFFIX_V2 || !gear.dropRefresh)
+    return { reason:'新方式のドロップ装備のみ昇格できます。' };
+  const def = definitionForInstance(data,gear);
+  if (!def || def.star < 1 || gear.starterIssued) return { reason:'初期装備は昇格できません。' };
+  const rarity = nextGearRarity(gear);
+  if (!rarity) return { reason:'これ以上レアリティを上げられません。' };
+  const previousSlots = RARITY_FIRST_IDS.indexOf(gear.rarity);
+  const ids = Object.keys(gear.affixes ?? {});
+  if (ids.length !== previousSlots || ids.some(id=>gear.affixOrigins?.[id]!=='common'))
+    return { reason:'エンチャント枠数または付与元が不正です。' };
+  const fill = data.balance?.loot_refresh?.rarityFirst?.gapFill?.[previousSlots + 1];
+  if (!Number.isFinite(fill) || !Number.isFinite(gear.dropRarityFill) || fill < gear.dropRarityFill || !data.materials.has(PROMOTION_CRYSTAL_ID))
+    return { reason:'装備昇格の設定が不正です。' };
+  if (!additionalAffixV2Candidates(data,def,ids).length)
+    return { reason:'追加できるエンチャント候補がありません。' };
+  return { rarity, fill, previousSlots, slots:previousSlots + 1 };
+}
+
+export function promoteGearRarity(data, game, gear, rng = Math.random) {
+  const quote = promotionQuote(data,gear);
+  if (quote.reason) throw Error(quote.reason);
+  if ((game.storage.materials[PROMOTION_CRYSTAL_ID] ?? 0) < 1) throw Error('創世の結晶が足りません。');
+  const def = definitionForInstance(data,gear);
+  const mul = facilityValueMul(data,game,gear.affixGeneration);
+  const added = rollAdditionalAffixV2(data,def,Object.keys(gear.affixes ?? {}),rng,mul);
+  pay(game,0,{[PROMOTION_CRYSTAL_ID]:1});
+  gear.rarity = quote.rarity;
+  gear.dropRarityFill = quote.fill;
+  (gear.affixes ??= {})[added.id] = added.value;
+  (gear.affixOrigins ??= {})[added.id] = 'common';
+  if (added.position !== undefined) (gear.affixPositions ??= {})[added.id] = added.position;
+  (gear.affixValueContext ??= {})[added.id] = {source:'reroll',workshopMultiplier:mul};
+  clampEquippedVitals(data,game,gear);
+  return `創世の結晶を1個使用し、${def.name}が${data.rarityTable.find(row=>row.id===quote.rarity)?.name ?? quote.rarity}に昇格した。`;
 }
 
 // ドロップ品のランダム効果は維持し、工房の候補と数値だけを個別化する。
