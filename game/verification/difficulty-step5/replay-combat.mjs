@@ -63,7 +63,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
   const extra={guardWindows:0,alchemyAttempts:0,alchemyUsed:0};
   let questions=0,correct=0,initialHpLost=0,enemyActions=0,firstQuestion=false,ticks=0;
   const blacklisted=new Set(), openingOrder=priorityDiagnostic?[]:null;
-  let enemiesBeforeFirstAlly=0;
+  let enemiesBeforeFirstAlly=0, beforeFirstInputHpLost=0, beforeFirstInputKnockouts=0, firstInputStarted=false;
   function observe(fn,hasItem=false) {
     const round=b.round, hp=g.party.map(m=>m.hp),mp=g.party.map(m=>m.mp), items=hasItem?{...g.items}:null;
     const prior=b.log.slice();
@@ -80,6 +80,10 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
       const lost=Math.max(0,hp[i]-m.hp);
       cost.hpSpent+=lost;cost.mpSpent+=Math.max(0,mp[i]-m.mp);
       if(!firstQuestion||round<=1)initialHpLost+=lost;
+      if(priorityDiagnostic&&!firstInputStarted){
+        beforeFirstInputHpLost+=lost;
+        if(hp[i]>0&&m.hp<=0)beforeFirstInputKnockouts++;
+      }
       if(hp[i]>0&&m.hp<=0)cost.knockouts++;
     }
     if(items)consumeCost(data,cost,items,g.items);
@@ -116,6 +120,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
         action=ensureAction(data,g,b,options,{...action,target:boss})??action;
     }
     if(openingOrder&&b.round===1)openingOrder.push({side:'ally',slot:i,action:action.type});
+    firstInputStarted=true;
     setPending(b,action,{wordId:'step5-verification-only'});
     const ok=answers()<accuracy;
     const alchemyBefore=cost.alchemyUsed;
@@ -132,7 +137,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
     extra.alchemyUsed+=cost.alchemyUsed-alchemyBefore;
   }
   const ending=remaining(data,g,b);
-  return {...cost,enemyActions,...(priorityDiagnostic?{enemiesBeforeFirstAlly,openingOrder}:{}),rounds:b.round,questions,correct,
+  return {...cost,enemyActions,...(priorityDiagnostic?{enemiesBeforeFirstAlly,openingOrder,beforeFirstInputHpLost,beforeFirstInputKnockouts,beforeFirstInputHpLostPct:entry.hpMax?100*beforeFirstInputHpLost/entry.hpMax:null}:{}),rounds:b.round,questions,correct,
     outcome:b.result==='win'?'win':b.result==='lose'?'loss':b.result==='fled'?'fled':'timeout',
     initialDamagePct:entry.hpMax?100*initialHpLost/entry.hpMax:null,initialHpLost,
     hpBefore:entry.hp,hpAfter:ending.hp,hpMax:ending.hpMax,mpBefore:entry.mp,mpAfter:ending.mp,mpMax:ending.mpMax,
