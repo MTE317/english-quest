@@ -67,6 +67,12 @@ node game/verification/combat-rev694/resource-tail.mjs 1,2,3,4,5,6,7 2 180 > gua
 
 検証ブランチのローカル全体テスト **2,015件成功、失敗・スキップなし**（Node v24.24.0、`cd game && node --test --test-concurrency=3 tests/*.test.js`、`191e2d4`）。後続は集計資料の追加のみ。GitHub ActionsのNode 22環境は別途確認する。
 
+### 戦闘の4時点比較：先行1分割
+
+[同一状態での344条件×4時点](native-four-era-smoke.csv)。固定SHAの実エンジン4版と実到達保存を使い、装備・編成・正答率・seed・地点／階層を一致させた。1分割に含まれる4種（★2/4/5/6）のみ、S0–S4、65/80/95/100%、各セル1戦。理想装備の補完は0件。全1,376戦の勝数は267→267→267→268、合計出題数8,039→8,094→8,143→8,184、敵実行行動4,259→4,334→4,347→4,371。4時点ともタイムアウトなし。対象が少なく、指標・勝率の1勝差を全体の傾向とは判断しない。
+
+再現時は4つの固定SHAそれぞれに `stages-run.mjs` と検証台帳 `review.json` を配置し、[保存データの成果物](https://github.com/MTE317/english-quest/actions/runs/49672290401)の `natural.jsonl.gz` を使う。先行分の引数は `5 64 1 native-smoke natural.jsonl.gz`。Hostedの24分割・増量試験とは異なる。
+
 ## 進行
 
 1. 4時点比較と全個体の代表編成。#688は改訂直後の補助資料とし、更新後の結果と混同しない。
