@@ -1,0 +1,166 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
+import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
+import { GameSession } from '../js/save.js';
+import { habitatRewardState, claimHabitatReward } from '../js/guild-habitat-rewards.js';
+import { guildHabitatView } from '../js/ui/guild-habitat-view.js';
+
+const data = await loadLiveData();
+const nodes = data.worldRoutes.nodes.filter(n => !n.pending);
+const epic = 'rarity_crystal_epic', gold = 'rarity_crystal_legendary';
+const makeGame = () => createNewGame(data, defaultPartySpecs(data));
+const fullGame = () => {
+  const g = makeGame();
+  g.worldJourney.seen = nodes.map(n => n.key);
+  g.habitatPurchases = nodes.map(n => n.id);
+  g.catalog = { monsters: [...data.monsters.keys()],
+    defeats: Object.fromEntries([...data.monsters.keys()].map(id => [id, 5])) };
+  g.cleared = Object.fromEntries(nodes.map(n => [n.id, 1]));
+  return g;
+};
+const rowsFor = (g, id) => habitatRewardState(data, g).sites.get(id);
+const find = (rows, kind) => rows.find(r => r.key.endsWith(':' + kind));
+const bossNode = nodes.find(n => n.fixedBattles?.[n.battles]?.boss);
+const noBoss = nodes.find(n => !n.fixedBattles?.[n.battles]?.boss);
+
+test('購入済みの現行出現候補だけを観測・5体討伐の対象にし、未購入の報酬は請求できない', () => {
+  const g = fullGame();
+  const id = noBoss.id;
+  const node = nodes.find(n => n.id === id);
+  const monster = node.habitat[0].id;
+  g.habitatPurchases = [id];
+  g.catalog.defeats[monster] = 4;
+  let rows = rowsFor(g, id);
+  assert.equal(find(rows, 'observe').complete, true);
+  assert.equal(find(rows, 'complete').complete, false);
+  assert.equal(find(rows, 'complete').current, find(rows, 'complete').total - 1);
+  assert.equal(find(rows, 'boss'), undefined);
+  assert.throws(() => claimHabitatReward(data, g, find(rows, 'complete').key), /達成/);
+  assert.throws(() => claimHabitatReward(data, g, 'site:' + bossNode.id + ':observe'), /受け取れる/);
+  g.catalog.monsters = g.catalog.monsters.filter(key => key !== monster);
+  rows = rowsFor(g, id);
+  assert.equal(find(rows, 'observe').complete, false);
+  assert.equal(find(rows, 'observe').current, find(rows, 'observe').total - 1);
+  assert.equal(habitatRewardState(data, g).world.current, 0);
+  assert.equal(g.habitatRewardClaims, undefined);
+});
+
+test('ボス報酬は現地点の最終戦勝利が必要で、別地点の図鑑討伐数では代用されない', () => {
+  const g = fullGame();
+  delete g.cleared[bossNode.id];
+  assert.equal(find(rowsFor(g, bossNode.id), 'boss').complete, false);
+  g.cleared[bossNode.id] = 1;
+  assert.equal(find(rowsFor(g, bossNode.id), 'boss').complete, true);
+  assert.equal(find(rowsFor(g, noBoss.id), 'boss'), undefined);
+});
+
+test('全45地点・5 MAPの固定報酬は希少素材のみ。全件の合計・重複請求禁止を検証', () => {
+  const g = fullGame();
+  const state = habitatRewardState(data, g);
+  assert.equal(state.sites.size, 45);
+  assert.equal(state.regions.size, 5);
+  assert.equal(state.world.complete, true);
+  assert.equal(state.rows.length, 126);
+  const initialGold = g.gold;
+  const initial = { ...g.storage.materials };
+  const expected = { rarity_crystal_epic: 166, rarity_crystal_legendary: 139,
+    rarity_crystal_artifact: 34, rarity_crystal_origin: 8,
+    rarity_transfer_crystal: 63, rarity_promotion_crystal: 1 };
+  for (const r of state.rows) {
+    assert.equal(r.complete, true, r.key);
+    claimHabitatReward(data, g, r.key);
+    assert.throws(() => claimHabitatReward(data, g, r.key), /受取済/);
+  }
+  for (const [id, n] of Object.entries(expected))
+    assert.equal(g.storage.materials[id], (initial[id] ?? 0) + n, id);
+  assert.equal(g.gold, initialGold);
+  assert.deepEqual(Object.keys(g.storage.materials).filter(id => !Object.hasOwn(initial, id)).sort(), Object.keys(expected).sort());
+  assert.equal(g.habitatRewardClaims.length, state.rows.length);
+  assert.ok(habitatRewardState(data, g).rows.every(r => r.claimed));
+});
+
+test('未購入の地点を残したMAPや全MAPの完成報酬は獲得できない', () => {
+  const g = fullGame();
+  const node = nodes[0];
+  const region = Number(node.region ?? 1);
+  g.habitatPurchases = g.habitatPurchases.filter(id => id !== node.id);
+  const s = habitatRewardState(data, g);
+  const book = find(s.regions.get(region), 'complete');
+  assert.equal(book.current, book.total - 1);
+  assert.equal(s.world.complete, false);
+  assert.throws(() => claimHabitatReward(data, g, book.key), /達成/);
+  assert.throws(() => claimHabitatReward(data, g, s.world.key), /達成/);
+});
+
+class Storage {
+  constructor() { this.map = new Map(); this.fail = false; }
+  getItem(k) { return this.map.get(k) ?? null; }
+  setItem(k, v) { if (this.fail) throw new Error('容量不足'); this.map.set(k, String(v)); }
+  removeItem(k) { this.map.delete(k); }
+}
+test('町の取引・セーブ再読込・保存失敗時の取り消しを検証', () => {
+  const storage = new Storage();
+  const s = new GameSession({ storage });
+  assert.equal(s.startNew(fullGame()), true);
+  const key = 'site:' + noBoss.id + ':observe';
+  const before = s.game.storage.materials[epic] ?? 0;
+  storage.fail = true;
+  assert.throws(() => s.transactTown(g => claimHabitatReward(data, g, key)), /保存/);
+  assert.equal(s.game.storage.materials[epic] ?? 0, before);
+  assert.equal(s.game.habitatRewardClaims, undefined);
+  storage.fail = false;
+  s.transactTown(g => claimHabitatReward(data, g, key));
+  const restored = new GameSession({ storage });
+  restored.load();
+  assert.equal(restored.game.storage.materials[epic], before + 2);
+  assert.ok(restored.game.habitatRewardClaims.includes(key));
+  assert.throws(() => restored.transactTown(g => claimHabitatReward(data, g, key)), /受取済/);
+});
+
+test('現行生息画面で未達成・受取可能・受取済を表示し、MAP選択を保ちながら請求する', t => {
+  class TestNode {
+    constructor(tag, text = '') { this.tag = tag; this.textContent = text; this.children = []; this.attrs = {}; this.events = {}; }
+    append(...children) { this.children.push(...children); }
+    setAttribute(key, value) { this.attrs[key] = value; }
+    addEventListener(name, fn) { this.events[name] = fn; }
+    replaceChildren(...children) { this.children = children; }
+    get text() { return this.textContent + this.children.map(c => c.text).join(''); }
+    all() { return [this, ...this.children.flatMap(c => c.all())]; }
+  }
+  const oldDoc = globalThis.document, oldNode = globalThis.Node;
+  globalThis.Node = TestNode;
+  globalThis.document = { createElement: tag => new TestNode(tag),
+    createElementNS: (_ns, tag) => new TestNode(tag), createTextNode: text => new TestNode('', String(text)) };
+  t.after(() => { globalThis.document = oldDoc; globalThis.Node = oldNode; });
+  const g = fullGame();
+  g.catalog.defeats[noBoss.habitat[0].id] = 4;
+  const selection = { dungeon: noBoss.id, region: String(noBoss.region ?? 1) };
+  let called = null;
+  const render = () => guildHabitatView(data, g, undefined, selection, () => {}, key => {
+    called = key; claimHabitatReward(data, g, key);
+  });
+  const rendered = render();
+  assert.match(rendered.text, /ダンジョンの調査報酬/);
+  assert.match(rendered.text, /MAP.*調査報酬/);
+  assert.match(rendered.text, /図鑑 4\/5/);
+  assert.match(rendered.text, /未達成/);
+  const button = rendered.all().find(n => n.tag === 'button' && n.attrs['aria-label'] === '全モンスター観測の報酬を受け取る');
+  assert.ok(button);
+  button.events.click();
+  assert.equal(called, 'site:' + noBoss.id + ':observe');
+  assert.match(render().text, /受取済/);
+  assert.equal(selection.dungeon, noBoss.id);
+});
+
+test('不正な所持数や受取記録では素材も記録も変更しない', () => {
+  const g = fullGame();
+  const key = 'site:' + noBoss.id + ':observe';
+  g.storage.materials[epic] = Number.MAX_SAFE_INTEGER;
+  const before = JSON.stringify(g.storage.materials);
+  assert.throws(() => claimHabitatReward(data, g, key), /不正/);
+  assert.equal(JSON.stringify(g.storage.materials), before);
+  assert.equal(g.habitatRewardClaims, undefined);
+  g.habitatRewardClaims = {};
+  assert.throws(() => claimHabitatReward(data, g, key), /受取記録/);
+});
