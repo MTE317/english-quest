@@ -20,10 +20,12 @@ async function cases() {
     const storage=new MemoryStorage(),session=new GameSession({storage});
     const game=createNewGame(data,defaultPartySpecs(data));
     game.worldJourney.stones.push('map_stone_'+region);
+    const worldStoneId=data.worldRoutes.stones.find(s=>s.region===(node.region??1)).id;
+    if(!game.worldJourney.stones.includes(worldStoneId))game.worldJourney.stones.push(worldStoneId);
     game.worldJourney.visited.push(node.key);
     game.party.forEach(m=>{m.lv=30;m.hp=maxHp(data,m);m.mp=maxMp(data,m);});
     session.startNew(game);
-    startRun(data,session,{dungeonId:node.id,stoneId:'00',seed:8758,quizState:null});
+    startRun(data,session,{dungeonId:node.id,worldStoneId, stoneId:'00',seed:8758,quizState:null});
     // 地点固有の通常敵とボスを使い、1体と最大5体の見え方を比べる表示専用編成。
     const normal=[...new Set(node.sections.flatMap(s=>s.pool))];
     const boss=Object.values(node.fixedBattles??{}).flatMap(b=>b.enemies).at(-1);

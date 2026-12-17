@@ -115,7 +115,8 @@ test('来訪ルート：MAP1から到達、20/25/26の出口、23と27の任意�
       assert.ok(exitChoices(data,s.game,s.run,s.run.worldSeason).every(e=>e.town));
       returnToTown(data,s);
       assert.equal(s.run,null);
-      assert.ok(worldEntries(data,s.game,'map_stone_origin').some(n=>n.id===node(target).id));
+      assert.ok(!worldEntries(data,s.game,'map_stone_origin').some(n=>n.id===node(target).id));
+      assert.ok(worldEntries(data,s.game,'map_stone_3').some(n=>n.id===node(target).id));
     }
   }
 });
@@ -124,7 +125,7 @@ test('24/26の中ボスで出口は開かず、固定ボスから逃げても同
   for(const key of ['24','26']){
     let {storage,s}=fixture();
     s.game.worldJourney.visited.push(key);
-    go(s,key,'map_stone_origin');
+    go(s,key,'map_stone_3');
     win(s);win(s);
     assert.equal(s.run.floor,3);
     startNextBattle(data,s);

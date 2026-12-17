@@ -289,7 +289,8 @@ test('新規遠征はMAP2でも通常装備を落とさず、旧遠征は従来�
   session.startNew(newGame());
   const dungeonId = 'map2_white_quarry';
   session.game.worldJourney.visited.push(data.worldRoutes.nodes.find(node => node.id === dungeonId).key);
-  startRun(data, session, { dungeonId, stoneId: '00', seed: 1980 });
+  session.game.worldJourney.stones.push('map_stone_2');
+  startRun(data, session, { dungeonId, worldStoneId: 'map_stone_2', stoneId: '00', seed: 1980 });
   const resumed = new GameSession({ storage });
   assert.equal(resumed.load(), 'ok');
   assert.equal(resumed.run.regionalCraftingVersion, data.regionalCrafting.version);

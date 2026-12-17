@@ -65,6 +65,11 @@ test('ストーン2に到達しても自動入場せず、再読込・入場で�
   const before=snapshot();
   s=new GameSession({storage});
   assert.throws(()=>enterWorldFrontier(d,s,node('05').id,s.run.worldVisit),/公開された入口/);
+  // 訪問済みの場合も遠征を継続するときに地域内ワープはできない。
+  s.game.worldJourney.visited.push('05');
+  assert.ok(worldEntries(d,s.game,stone2).some(n=>n.key==='05'));
+  assert.throws(()=>enterWorldFrontier(d,s,node('05').id,s.run.worldVisit),/公開された入口/);
+  s.game.worldJourney.visited.pop();
   enter10(s);
   assert.deepEqual(snapshot(),before);
   assert.ok(worldGraph(d,s.game,s.run.worldSeason).edges.some(e=>e.from===stone2&&e.to==='10'&&e.passed));
@@ -83,8 +88,10 @@ test('ストーン2に到達しても自動入場せず、再読込・入場で�
   assert.ok(knownWorldDungeons(d,s.game).some(n=>n.worldKey==='16'));
   assert.ok(!worldEntries(d,s.game,origin).some(n=>n.key==='16'));
   returnToTown(d,s);
-  assert.ok(worldEntries(d,s.game,origin).some(n=>n.key==='10'));
-  departure(s,'10');
+  assert.ok(!worldEntries(d,s.game,origin).some(n=>n.key==='10'));
+  assert.ok(worldEntries(d,s.game,stone2).some(n=>n.key==='10'));
+  assert.throws(()=>departure(s,'10'),/出発できる入口/);
+  departure(s,'10',stone2);
   assert.equal(s.run.floor,1);
 });
 
@@ -201,7 +208,7 @@ for(const upstream of ['05','16']) test(`${upstream}から青晶の洞窟へ進�
  });
  assert.ok(exitChoices(d,s.game,s.run,s.run.worldSeason).every(e=>e.town));
  returnToTown(d,s);
- departure(s,'17');
+ departure(s,'17',stone2);
  assert.equal(s.run.floor,1);
 });
 
@@ -261,7 +268,7 @@ test('封じられた貯水殿は湿原からだけ入り、Lv16〜17からLv18�
  assert.equal(s.run.bossDefeated,false);
  assert.ok(exitChoices(d,s.game,s.run,s.run.worldSeason).every(e=>e.town));
  returnToTown(d,s);
- departure(s,'18');
+ departure(s,'18',stone2);
  assert.equal(s.run.floor,1);
  assert.equal(fortress.habitat.find(x=>x.id==='exp_moonlit_lake_2').season,'all');
  for(const [id,lv,role,weak,xp] of [

@@ -11,8 +11,9 @@ async function makeSave(upstream) {
   const d=realGameData({world:'map2'}), storage=new MemoryStorage(), s=new GameSession({storage});
   const game=createNewGame(d,defaultPartySpecs(d));
   game.worldJourney.visited.push(upstream);
+  game.worldJourney.stones.push('map_stone_2');
   s.startNew(game);
-  startRun(d,s,{dungeonId:worldNode(d,upstream).id,stoneId:'00',seed:172903,quizState:null});
+  startRun(d,s,{dungeonId:worldNode(d,upstream).id,worldStoneId:'map_stone_2',stoneId:'00',seed:172903,quizState:null});
   while(s.run.state==='ready'){
     startNextBattle(d,s);
     s.run.battle.enemies.forEach(enemy=>{enemy.hp=0;});

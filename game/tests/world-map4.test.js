@@ -116,7 +116,8 @@ test('MAP1の13右からのみストーン4に入り、MAP2/3未踏でも3出口
       assert.ok(exitChoices(data,s.game,s.run,s.run.worldSeason).every(e=>e.town));
       returnToTown(data,s);
       assert.equal(s.run,null);
-      assert.ok(worldEntries(data,s.game,'map_stone_origin').some(n=>n.id===node(target).id));
+      assert.ok(!worldEntries(data,s.game,'map_stone_origin').some(n=>n.id===node(target).id));
+      assert.ok(worldEntries(data,s.game,'map_stone_4').some(n=>n.id===node(target).id));
     }
   }
 });
@@ -125,7 +126,7 @@ test('35/36の中ボスや最終ボスで逃げても階を飛ばさず、再読
   for(const [key,mid,final] of [['35',3,6],['36',5,9]]){
     let {storage,s}=fixture();
     s.game.worldJourney.visited.push(key);
-    go(s,key,'map_stone_origin');
+    go(s,key,'map_stone_4');
     for(const target of [mid,final]){
       while(s.run.floor<target) win(s);
       startNextBattle(data,s);

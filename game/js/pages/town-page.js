@@ -6,7 +6,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { loadGameData } from '../gamedata.js?v=ultimate-rarity-2';
 import { GameSession } from '../save.js?v=job-arena-1';
 import { normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
-import { seededRng } from '../dungeon.js?v=affix-transfer-1';
+import { seededRng } from '../dungeon.js?v=region-warps-1';
 import {
   calendarOf,
 } from '../town.js?v=affix-transfer-1';

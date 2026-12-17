@@ -39,9 +39,11 @@ async function fixtures(){
     assert.ok(picked,id);
     const storage=new MemoryStorage(), session=new GameSession({storage});
     const game=createNewGame(data,defaultPartySpecs(data));
+    const worldStoneId=data.worldRoutes.stones.find(s=>s.region===(node.region??1)).id;
+    if(!game.worldJourney.stones.includes(worldStoneId))game.worldJourney.stones.push(worldStoneId);
     game.worldJourney.visited.push(node.key);
     session.startNew(game);
-    startRun(data,session,{dungeonId:node.id,stoneId:'00',seed:picked.seed,quizState:null});
+    startRun(data,session,{dungeonId:node.id,worldStoneId, stoneId:'00',seed:picked.seed,quizState:null});
     Object.assign(session.run,{floor:picked.row.floor,battleIndex:0,battlesDone:picked.row.floor-1,worldSeason:picked.season,rng:picked.seed});
     delete session.run.bounty;
     startNextBattle(data,session);

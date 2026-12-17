@@ -240,14 +240,14 @@ export function ensureWorldJourney(data, game) {
   return map;
 }
 
-export function worldEntries(data, game, stoneId = data.worldRoutes?.startStone) {
+export function worldEntries(data, game, stoneId = data.worldRoutes?.startStone, { includeWarps = true } = {}) {
   if (!game.worldJourney?.stones.includes(stoneId)) return [];
   const season = !data.seasonCalendarRetired && data.worldRoutes.version === 2
     ? currentSeasonId(data, { day: (game.day ?? 1) + data.worldRoutes.expeditionDays }) : null;
   const entries = (data.worldRoutes.stones.find(s => s.id === stoneId)?.entries ?? []).map(key => worldNode(data, key))
     .filter(n => n && !n.pending && (data.worldRoutes.version !== 2 || !n.seasons?.length || n.seasons.includes(season)));
-  if (stoneId !== data.worldRoutes.startStone) return entries;
-  return [...entries, ...warpShardEntries(data, game).filter(n => !entries.includes(n))];
+  if (!includeWarps) return entries;
+  return [...entries, ...warpShardEntries(data, game, { stoneId }).filter(n => !entries.includes(n))];
 }
 
 /** 今日の季節（town.js の calendarOf と同じ計算。循環 import を避けるためここで持つ）。 */
@@ -258,16 +258,21 @@ export function currentSeasonId(data, game) {
   return seasons.length ? seasons[Math.floor(((game.day ?? 1) - 1) / dpm) % seasons.length]?.id : undefined;
 }
 
-/** 踏破して手に入れたワープストーンの欠片。始まりのストーンから直接出発できる。
- *  季節限定の欠片（warpShardSeasons）は、その季節のあいだだけ使える。 */
-export function warpShardEntries(data, game, { includeOutOfSeason = false } = {}) {
-  const redesigned = data.worldRoutes.version === 2;
-  const startEntries = new Set(data.worldRoutes.stones.find(stone => stone.id === data.worldRoutes.startStone)?.entries ?? []);
+/** 現行地図では実入場済みの地点へ、その地域の解放済みストーンから直接出発できる。
+ *  旧地図の欠片と季節制限は従来の始まりのストーンで扱う。 */
+export function warpShardEntries(data, game, { includeOutOfSeason = false, stoneId = data.worldRoutes.startStone } = {}) {
+  const routes = data.worldRoutes;
+  const redesigned = routes.version === 2;
+  const stone = routes.stones.find(s => s.id === stoneId);
+  const regional = routes.layout === 'map1';
+  if (!stone || !game.worldJourney?.stones.includes(stoneId) || (!regional && stoneId !== routes.startStone)) return [];
+  const entryKeys = new Set(stone.entries);
   const shards = (redesigned ? game.worldJourney?.visited : game.worldJourney?.shards) ?? [];
   const season = currentSeasonId(data, redesigned
     ? { day: (game.day ?? 1) + data.worldRoutes.expeditionDays } : game);
   const restrictions = n => redesigned ? n.seasons : n.warpShardSeasons;
-  return data.worldRoutes.nodes.filter(n => !n.pending && (redesigned ? !startEntries.has(n.key) : n.warpShard) && shards.includes(n.key)
+  return routes.nodes.filter(n => !n.pending && (!regional || (n.region ?? 1) === (stone.region ?? 1))
+    && (redesigned ? !entryKeys.has(n.key) : n.warpShard) && shards.includes(n.key)
     && (includeOutOfSeason || !restrictions(n)?.length || restrictions(n).includes(season)));
 }
 
@@ -332,14 +337,18 @@ export function worldGraph(data, game, season) {
   const map = ensureWorldJourney(data, game);
   const visibleStones = new Set(map.stones);
   const edges = [];
-  for (const stone of data.worldRoutes.stones.filter(s => map.stones.includes(s.id))) {
-    for (const key of stone.entries) edges.push({ id: `${stone.id}:${key}`, from: stone.id, to: key, open: true, passed: map.paths.includes(`${stone.id}:${key}`), label: '入口' });
-  }
   const start = data.worldRoutes.startStone;
-  const availableWarps = new Set(warpShardEntries(data, game).map(n => n.key));
-  for (const node of warpShardEntries(data, game, { includeOutOfSeason: true })) {
-    if (edges.some(edge => edge.id === `${start}:${node.key}`)) continue;
-    edges.push({ id: `${start}:${node.key}`, reason: !availableWarps.has(node.key) ? '季節外' : '', from: start, to: node.key, open: availableWarps.has(node.key), passed: map.paths.includes(`${start}:${node.key}`), label: data.worldRoutes.version === 2 ? '到達ワープ' : 'ワープストーンの欠片', shard: true });
+  // 旧セーブでは別地域への到達ワープも始まりのストーンからの通過として記録されていた。
+  const passedFromStone = (stoneId, key) => map.paths.includes(`${stoneId}:${key}`)
+    || (data.worldRoutes.layout === 'map1' && map.paths.includes(`${start}:${key}`));
+  for (const stone of data.worldRoutes.stones.filter(s => map.stones.includes(s.id))) {
+    for (const key of stone.entries) edges.push({ id: `${stone.id}:${key}`, from: stone.id, to: key, open: true, passed: passedFromStone(stone.id, key), label: '入口' });
+    const availableWarps = new Set(warpShardEntries(data, game, { stoneId: stone.id }).map(n => n.key));
+    for (const node of warpShardEntries(data, game, { stoneId: stone.id, includeOutOfSeason: true })) {
+      const id = `${stone.id}:${node.key}`;
+      if (edges.some(edge => edge.id === id)) continue;
+      edges.push({ id, reason: !availableWarps.has(node.key) ? '季節外' : '', from: stone.id, to: node.key, open: availableWarps.has(node.key), passed: passedFromStone(stone.id, node.key), label: data.worldRoutes.version === 2 ? '到達ワープ' : 'ワープストーンの欠片', shard: true });
+    }
   }
   for (const node of data.worldRoutes.nodes) {
     for (const exit of exitChoices(data, game, { dungeonId: node.id, bossDefeated: (game.cleared?.[node.id] ?? 0) > 0 }, season)) {

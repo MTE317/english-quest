@@ -28,9 +28,11 @@ async function fixtures(){
     if (bounty) {
       const storage=new MemoryStorage(), session=new GameSession({storage});
       const game=createNewGame(data,defaultPartySpecs(data));
+      const worldStoneId=data.worldRoutes.stones.find(s=>s.region===(node.region??1)).id;
+      if(!game.worldJourney.stones.includes(worldStoneId))game.worldJourney.stones.push(worldStoneId);
       game.worldJourney.visited.push(node.key);
       session.startNew(game);
-      startRun(data,session,{dungeonId:node.id,stoneId:'00',seed:30081,quizState:null});
+      startRun(data,session,{dungeonId:node.id,worldStoneId, stoneId:'00',seed:30081,quizState:null});
       const floor=bounty.floors[0];
       Object.assign(session.run,{floor,battleIndex:0,battlesDone:floor-1,
         worldSeason:'spring',bounty:{...bounty,monsterId:id,floor,battle:0,optional:true}});
@@ -52,9 +54,11 @@ async function fixtures(){
     assert.ok(picked,id);
     const storage=new MemoryStorage(), session=new GameSession({storage});
     const game=createNewGame(data,defaultPartySpecs(data));
+    const worldStoneId=data.worldRoutes.stones.find(s=>s.region===(node.region??1)).id;
+    if(!game.worldJourney.stones.includes(worldStoneId))game.worldJourney.stones.push(worldStoneId);
     game.worldJourney.visited.push(node.key);
     session.startNew(game);
-    startRun(data,session,{dungeonId:node.id,stoneId:'00',seed:picked,quizState:null});
+    startRun(data,session,{dungeonId:node.id,worldStoneId, stoneId:'00',seed:picked,quizState:null});
     Object.assign(session.run,{floor:row.floor,battleIndex:0,battlesDone:row.floor-1,worldSeason:'spring',rng:picked});
     delete session.run.bounty;
     startNextBattle(data,session);

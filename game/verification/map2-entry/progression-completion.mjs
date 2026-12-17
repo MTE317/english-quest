@@ -117,6 +117,7 @@ function actual({season,seed,tries=3,profile=null}){
  if(profile){
    // Fixture only: exact entrance warp and fixed target floors, Lv granted but existing ★1 kit, base AP, and original money.
    g.worldJourney.visited.push(profile.full?'16':profile.key);
+   g.worldJourney.stones.push(stone2);
    for(const m of g.party){m.lv=profile.lv;m.hp=maxHp(d,m);m.mp=maxMp(d,m);}
  }
  s.startNew(g);

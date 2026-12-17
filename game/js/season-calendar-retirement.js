@@ -1,6 +1,6 @@
 // Public world v4. Archive v3 unchanged so already-started expeditions can end
 // under their original rules. Real-world learning dates are not game-calendar dates.
-import { installWorldData } from './world-journey.js?v=season-calendar-1';
+import { installWorldData } from './world-journey.js?v=region-warps-1';
 
 export const SEASON_CALENDAR_REVISION = 'world-enemy-v4';
 export const FORMER_SEASONAL_NORMALS = Object.freeze([

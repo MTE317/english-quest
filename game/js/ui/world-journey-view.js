@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=season-calendar-1';
+import { worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=region-warps-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -75,7 +75,7 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
   const stones = data.worldRoutes.stones.filter(stone => game.worldJourney.stones.includes(stone.id));
   const entries = worldEntries(data, game, selectedStone);
   const region = stones.find(stone => stone.id === selectedStone)?.region;
-  const shardEntries = selectedStone === data.worldRoutes.startStone ? warpShardEntries(data, game, { includeOutOfSeason: true }) : [];
+  const shardEntries = warpShardEntries(data, game, { stoneId: selectedStone, includeOutOfSeason: true });
   const usable = new Set(entries.map(node => node.key));
   const destinations = [...entries, ...shardEntries.filter(node => !usable.has(node.key))];
   const selectedPaths = new Set(game.worldJourney.paths ?? []);

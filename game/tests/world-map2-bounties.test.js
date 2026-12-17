@@ -121,7 +121,8 @@ test('全5地点の実遠征で賞金首を提示し、現地の御供のEXP・A
     const session=new GameSession({storage:new MemoryStorage()});
     session.startNew(createNewGame(data,defaultPartySpecs(data)));
     session.game.worldJourney.visited.push(key);
-    startRun(data,session,{dungeonId:node.id,stoneId:'00',seed:1980});
+    session.game.worldJourney.stones.push('map_stone_2');
+    startRun(data,session,{dungeonId:node.id,worldStoneId:'map_stone_2',stoneId:'00',seed:1980});
     assert.equal(session.run.bounty?.id,p.id,key);
     while(session.run.floor<session.run.bounty.floor){
       startNextBattle(data,session);
@@ -159,7 +160,8 @@ test('実行中の見送り・再読込・敵の全回復再戦・勝利精算�
     session.startNew(createNewGame(data,defaultPartySpecs(data)));
     const node=worldNode(data,'05');
     session.game.worldJourney.visited.push(node.key); // 到達済みの町セーブから再遠征
-    startRun(data,session,{dungeonId:node.id,stoneId:'00',seed:1980});
+    session.game.worldJourney.stones.push('map_stone_2');
+    startRun(data,session,{dungeonId:node.id,worldStoneId:'map_stone_2',stoneId:'00',seed:1980});
     assert.ok(session.run.bounty.optional);
     const {id,floor}=session.run.bounty;
     while(session.run.floor<floor){

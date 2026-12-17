@@ -15,7 +15,7 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=affix-transfer-1';
+} from '../dungeon.js?v=region-warps-1';
 import { backpackSummary, addItem } from '../loot.js?v=affix-transfer-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=ultimate-rarity-2';
 import { createBattleView } from '../ui/battle-view.js?v=affix-transfer-1';
@@ -34,9 +34,9 @@ import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=affix-transfer-1';
-import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=season-calendar-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=affix-transfer-1';
-import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=season-calendar-1';
+import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=region-warps-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=region-warps-1';
+import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=region-warps-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -331,7 +331,7 @@ function journeyExitActions(run, result) {
       || session.game.worldJourney.visited.includes(exit.to) || session.game.worldJourney.stones.includes(exit.to),
   }));
   const frontier = routes.worldRoutes.stones.find(stone => stone.id === run.worldFrontier);
-  const entries = frontier ? worldEntries(routes, session.game, frontier.id) : [];
+  const entries = frontier ? worldEntries(routes, session.game, frontier.id, { includeWarps: routes.worldRoutes.layout !== 'map1' }) : [];
   const entryActions = entries.length ? el('section', { class: 'panel', 'aria-label': '次の地域へ入場' }, entries.map(node => {
     const detail = worldDestinationInfo(routes, node);
     return el('div', {}, el('h3', {}, `${node.key} ${node.name}`), detail ? el('p', {}, detail) : null,
