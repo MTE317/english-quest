@@ -497,6 +497,8 @@ body:has(.battle-screen) { background: #10171e; }
 }
 .battle-action-list {
   display: grid;
+  /* スクロール領域の中でも、各ボタンには説明の全文が入る高さを確保する。 */
+  grid-auto-rows: max-content;
   align-content: start;
   gap: 6px;
   max-height: 128px;
