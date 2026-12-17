@@ -3,7 +3,7 @@ import { battleItemCategory } from '../alchemy-v2.js?v=player-support-1';
 import { readCombatFormula } from '../combat-formula.js';
 import { dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
 import { usesMap1Loot } from '../map1-crafting.js?v=ultimate-rarity-2';
-import { itemIcon } from './item-icons.js?v=ultimate-rarity-2';
+import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
 import { battleEnemyArt } from './enemy-sprite.js?v=job-arena-2';

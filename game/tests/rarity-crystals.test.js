@@ -12,7 +12,7 @@ import { affixDisplayRating } from '../js/affix-display-rating.js';
 import { enchantCost } from '../js/enchantment-roll.js';
 import { enchantPowderCost } from '../js/workshop-materials.js';
 import { rarityFirstQuality, RARITY_FIRST_IDS } from '../js/rarity-first.js';
-import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, RARITY_CRYSTAL_IDS, crystalDropSnapshot, crystalQualityPosition, rollRarityCrystals } from '../js/rarity-items.js';
+import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, RARITY_CRYSTAL_IDS, crystalDropSnapshot, crystalQualityPosition, rollRarityCrystals } from '../js/rarity-items.js';
 import { reroll, enchant, promoteGearRarity, promotionQuote, qualityCrystalBlockReason } from '../js/workshop.js';
 import { stackSellStock, sellStack } from '../js/shop-selling.js';
 import { workshopView } from '../js/ui/facility-view.js';
@@ -133,7 +133,7 @@ test('装備中の昇格と品質指定を町の取引で保存し、全再付�
 
 test('新規遠征だけに戦闘単位で希少素材を抽選、各確率境界と旧遠征を確認',()=>{
   const g=gameForTest(), rates=crystalDropSnapshot(data);
-  assert.deepEqual(Object.values(rates),[[.02,.1],[.005,.05],[.001,.01],[.0003,.003],[.0001,.001]]);
+  assert.deepEqual(Object.values(rates),[[.02,.1],[.005,.05],[.001,.01],[.0003,.003],[.0001,.001],[.005,.05]]);
   for(const role of ['normal','strong','midboss','boss','bounty']){
     const column=['midboss','boss','bounty'].includes(role)?1:0;
     for(const id of RARITY_CRYSTAL_IDS){
@@ -145,6 +145,13 @@ test('新規遠征だけに戦闘単位で希少素材を抽選、各確率境�
   }
   assert.deepEqual(rollRarityCrystals({rarityCrystalDrops:rates},[],()=>0),[]);
   assert.deepEqual(rollRarityCrystals({},['boss'],()=>0),[]);
+  const originalRates={...rates}; delete originalRates[TRANSFER_CRYSTAL_ID];
+  let draws=0;
+  assert.deepEqual(rollRarityCrystals({rarityCrystalDrops:originalRates},['boss'],()=>{draws++;return 0;}),
+    RARITY_CRYSTAL_IDS.filter(id=>id!==TRANSFER_CRYSTAL_ID));
+  assert.equal(draws,5);
+  const bad={...rates,[TRANSFER_CRYSTAL_ID]:[2,.05]};
+  assert.deepEqual(rollRarityCrystals({rarityCrystalDrops:bad},['boss'],()=>0),[]);
   const storage=new MemoryStorage(),sess=new GameSession({storage});sess.startNew(g);
   startRun(data,sess,{dungeonId:'map1_grassland',stoneId:'00',seed:41});
   assert.deepEqual(sess.run.rarityCrystalDrops,rates);

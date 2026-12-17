@@ -1,5 +1,6 @@
 import { ultimateSlotLimit } from '../js/ultimate-slots.js';
 import * as weight from '../js/equipment-weight.js';
+import { gearRarity, gearRarityLabel } from '../js/equipment-scaling.js';
 import { recoverTownParty } from '../js/town-recovery.js';
 import { equipmentEffectContent, equipmentPicker } from '../js/ui/equipment-picker.js';
 import { equipmentEffectRows } from '../js/equipment-picker-model.js';
@@ -75,7 +76,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
       section('const attackPreviewLabels', '// ---------------- 動作確認用'),
     ].join('\n');
     const context = vm.createContext({
-      recoverTownParty, ...weight, ...character, ...combat, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
+      recoverTownParty, ...weight, ...character, ...combat, gearRarity, gearRarityLabel, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
       data, session, view, window, structuredClone, equipmentPicker, equipmentEffectContent, equipmentEffectRows, equipmentSelection: new Map(),
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),

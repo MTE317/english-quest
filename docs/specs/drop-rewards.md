@@ -24,8 +24,9 @@
 | 深紅の魔晶石 | 0.1% | 1% |
 | 虹彩の魔晶石 | 0.03% | 0.3% |
 | 創世の結晶 | 0.01% | 0.1% |
+| 継承の結晶 | 0.5% | 5% |
 
-遠征開始時に抽選率を保存し、旧遠征は追加抽選なし。素材として通常のバックパック・帰還・全滅処理に従う。すべて★共通・売却不可。使い方は[装備と工房](equipment-crafting.md#希少素材によるエンチャント品質指定装備昇格)。率の正本は `balance.json` の `loot_refresh.rarityCrystalDrops`。
+遠征開始時に抽選率を保存し、新規遠征のみ継承の結晶を追加抽選する。継承の結晶追加前の遠征は従来5素材の抽選を維持し、希少素材追加前の遠征は追加抽選なし。素材として通常のバックパック・帰還・全滅処理に従う。すべて★共通・売却不可。使い方は[装備と工房](equipment-crafting.md#希少素材によるエンチャント品質指定装備昇格)。継承の結晶は[エンチャント移植](equipment-crafting.md#エンチャント移植)に使用。率の正本は `balance.json` の `loot_refresh.rarityCrystalDrops`。
 
 [ラインナップと旧解放コストの棚卸し](../design/drop-refresh-inventory.md) · [序盤の再現試算](../../game/verification/drop-refresh/README.md)
 

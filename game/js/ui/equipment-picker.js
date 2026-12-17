@@ -3,7 +3,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentEffectLine, equipmentJobList } from './equipment-effect-display.js?v=ultimate-rarity-2';
 import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=ultimate-rarity-2';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=ultimate-rarity-2';
-import { equipmentIcon } from './equipment-icons.js?v=ultimate-rarity-2';
+import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
   equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=ultimate-rarity-2';
