@@ -15,7 +15,7 @@ export function stackSellPrice(data, kind, id) {
   if (kind !== 'material') throw new Error('売却できない種類');
   const material = data.materials.get(id);
   if (!material) throw new Error('素材が見つからない');
-  if (material.kind === 'rarity_crystal') throw Error('魔晶石・創世の結晶は売却できません。');
+  if (material.kind === 'rarity_crystal') throw Error('魔晶石・創世の結晶・継承の結晶は売却できません。');
   const sale = data.balance?.equipment_economy?.sale;
   const rates = sale?.workshopResale;
   if (rates && material.kind === 'workshop') {

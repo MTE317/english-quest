@@ -1,36 +1,36 @@
-import { jobSpecialtyView } from './job-specialties-view.js?v=ultimate-rarity-2';
+import { jobSpecialtyView } from './job-specialties-view.js?v=affix-transfer-1';
 import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js?v=player-support-1';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=ultimate-rarity-2';
-import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID } from '../rarity-items.js?v=ultimate-rarity-2';
+import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, AFFIX_TRANSFER_GOLD } from '../rarity-items.js?v=affix-transfer-1';
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
 import { availableJobs } from '../growth.js?v=ultimate-rarity-2';
 import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?v=rarity-release-1';
-import { itemIcon } from './item-icons.js?v=ultimate-rarity-2';
+import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=ultimate-rarity-2';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=ultimate-rarity-2';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=ultimate-rarity-2';
 import { essenceExchangeLimit, exchangeEssences, essenceExchangeCost, canExchangeEssence } from '../essence-exchange.js?v=essence-refresh-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=ultimate-rarity-2';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=affix-transfer-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { sectionTabs } from './section-tabs.js?v=facility-tabs-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { knownCraftMaterialSources } from '../craft-material-sources.js?v=ultimate-rarity-2';
+import { knownCraftMaterialSources } from '../craft-material-sources.js?v=affix-transfer-1';
 import { isRecipeUnlocked } from '../recipe-unlocks.js?v=ultimate-rarity-2';
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=ultimate-rarity-2';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=ultimate-rarity-2';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=ultimate-rarity-2';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=affix-transfer-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes, qualityCrystalBlockReason, promotionQuote, promoteGearRarity } from '../workshop.js?v=ultimate-rarity-2';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes, qualityCrystalBlockReason, promotionQuote, promoteGearRarity, transferSourceBlockReason, transferableAffixKeys, affixTransferOptions, affixTransferQuote, transferAffix } from '../workshop.js?v=affix-transfer-1';
 import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=town-recovery-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=ultimate-rarity-2';
 import { availableStones, starStonePlan, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=difficulty-equipment-1';
 import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=ultimate-rarity-2';
-import { equipmentIcon } from './equipment-icons.js?v=ultimate-rarity-2';
+import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 const heading = (text) => el('h2', {}, text);
@@ -700,6 +700,7 @@ export function workshopView(data, g, act, rng, selection) {
             reason ? el('p', { class: 'small muted' }, reason) : null);
         })) : null,
       rarityFirstGear(item) ? rarityCrystalForms(item, definition, stats.filter(([key])=>hasNumber(key)), effectValue, price, powder, affordable) : null,
+      rarityFirstGear(item) && data.materials.has(TRANSFER_CRYSTAL_ID) ? affixTransferForm(item, definition) : null,
       ] : []),
     ];
   }
@@ -739,6 +740,88 @@ ${preview}`)) return;
           act(game=>promoteGearRarity(data,game,currentGear(game,item.uid),rng()));
         },Boolean(quote.reason)||stock<1)),
     ];
+  }
+
+  function affixTransferForm(source, sourceDef) {
+    const stock = g.storage.materials[TRANSFER_CRYSTAL_ID] ?? 0;
+    const gold = AFFIX_TRANSFER_GOLD.toLocaleString('ja-JP');
+    const reason = transferSourceBlockReason(data, g, source);
+    const keys = reason ? [] : transferableAffixKeys(data, source);
+    const cost = el('p', {class:'small'}, `継承の結晶 1個（所持${stock}個）・${gold} G（成功率100%）`);
+    const warning = el('p', {class:'small error'}, 'この装備が消滅します。選択した効果以外は失われ、強化石などの還元はありません。');
+    if (!keys.length) return panel('⑤ エンチャント移植', cost,
+      el('p', {class:'small muted'}, reason || '移植できる共通エンチャントがありません。'));
+    const entries = gearEntries().filter(({item})=>item.uid !== source.uid);
+    const ownerOf = gear => g.party.find(member => Object.values(member.equip ?? {}).includes(gear)) ?? g;
+    const effectText = (gear, def, key, raw = gear.affixes[key]) => {
+      const effect = effectDisplay(data, key, gearAffixValue(data, gear, def, ownerOf(gear), key, raw));
+      return [effect.label, effect.amount].filter(Boolean).join(' ');
+    };
+    const sourceSelect = el('select', {class:'select','aria-label':'移植するエンチャント'},
+      option('効果を選択', ''), keys.map(key=>{
+        const quality = equipmentAffixRating(data, sourceDef, source, key);
+        return option(effectText(source, sourceDef, key) + (quality ? `（${quality.label}）` : ''),key);
+      }));
+    const targetSelect = el('select', {class:'select','aria-label':'移植先の装備'});
+    const slotSelect = el('select', {class:'select','aria-label':'上書きするエンチャント'});
+    const preview = el('p', {class:'small','aria-live':'polite'});
+    const use = btn('移植する', ()=>{
+      const target = targetEntry()?.item;
+      const quote = target && affixTransferQuote(data,g,source.uid,sourceSelect.value,target.uid,slotSelect.value);
+      if (!quote || quote.reason) return;
+      const targetDef = definitionForInstance(data,target);
+      const before = effectText(target,targetDef,slotSelect.value);
+      const after = effectText(target,targetDef,sourceSelect.value,quote.value);
+      if (!confirm(`★${sourceDef.star} ${sourceDef.name} +${source.enh} は消滅します。\n★${targetDef.star} ${targetDef.name}：${before} → ${after}\n継承の結晶1個・${gold} Gを消費します。移植しますか？`)) return;
+      act(game=>transferAffix(data,game,source.uid,sourceSelect.value,target.uid,slotSelect.value,quote));
+    });
+    let eligible = [];
+    const targetEntry = () => eligible.find(({item})=>String(item.uid)===targetSelect.value);
+    function updatePreview() {
+      const target = targetEntry()?.item;
+      const quote = target && slotSelect.value ? affixTransferQuote(data,g,source.uid,sourceSelect.value,target.uid,slotSelect.value) : null;
+      const valid = quote && !quote.reason;
+      use.disabled = !valid || stock < 1 || g.gold < AFFIX_TRANSFER_GOLD;
+      let message = quote?.reason ?? '移植先と上書きする効果を選択してください。';
+      if (valid) {
+        const def = definitionForInstance(data,target);
+        message = `${effectText(target,def,slotSelect.value)} → ${effectText(target,def,sourceSelect.value,quote.value)}`;
+        if (quote.position !== undefined) message += '（品質維持）';
+      }
+      if (stock < 1 || g.gold < AFFIX_TRANSFER_GOLD) message += ' ／ 継承の結晶またはGが不足しています。';
+      render(preview, document.createTextNode(message));
+    }
+    function updateSlots() {
+      const entry = targetEntry();
+      const target = entry?.item;
+      const def = target && definitionForInstance(data,target);
+      render(slotSelect, option('上書きする効果を選択', ''), ...(entry?.options ?? [])
+        .map(({replaced})=>option(effectText(target,def,replaced),replaced)));
+      slotSelect.disabled = !entry;
+      updatePreview();
+    }
+    function updateTargets() {
+      const key = sourceSelect.value;
+      eligible = key ? entries.flatMap(entry=>{
+        const options = affixTransferOptions(data,g,source,key,entry.item);
+        return options.length ? [{...entry,options}] : [];
+      }) : [];
+      render(targetSelect, option(eligible.length ? '移植先を選択' : key ? '移植できる装備がありません' : '先に効果を選択', ''), ...eligible.map(({item,location})=>{
+        const def = definitionForInstance(data,item);
+        return option(`★${def.star} ${def.name}${item.enh ? ' +'+item.enh : ''} ／ ${gearRarityLabel(data,item.rarity)} ／ ${location} (#${item.uid})`,String(item.uid));
+      }));
+      targetSelect.disabled = !eligible.length;
+      updateSlots();
+    }
+    sourceSelect.addEventListener('change',updateTargets);
+    targetSelect.addEventListener('change',updateSlots);
+    slotSelect.addEventListener('change',updatePreview);
+    updateTargets();
+    return panel('⑤ エンチャント移植', cost, warning,
+      el('label',{class:'small'},'移植する効果',sourceSelect),
+      el('label',{class:'small'},'移植先の装備',targetSelect),
+      el('label',{class:'small'},'上書きする効果',slotSelect),
+      preview, use);
   }
 
   function enchantForm(item, def) {

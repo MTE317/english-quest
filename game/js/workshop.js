@@ -1,7 +1,7 @@
-import { rarityFirstGear, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
+import { rarityFirstGear, rarityFirstQuality, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=ultimate-rarity-2';
-import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots, additionalAffixV2Candidates, rollAdditionalAffixV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
-import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, crystalQualityPosition, nextGearRarity } from './rarity-items.js?v=ultimate-rarity-2';
+import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots, additionalAffixV2Candidates, rollAdditionalAffixV2, effectFamily, affixV2CommonBasis, affixV2Sample } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
+import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, AFFIX_TRANSFER_GOLD, crystalQualityPosition, nextGearRarity } from './rarity-items.js?v=affix-transfer-1';
 import { craftAccess } from './craft-access.js?v=ultimate-rarity-2';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=ultimate-rarity-2';
 export { craftAccess };
@@ -10,7 +10,7 @@ import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-grow
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=ultimate-rarity-2';
 import { rollSet, rerollValue, rerollBlockReason, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=ultimate-rarity-2';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=ultimate-rarity-2';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=affix-transfer-1';
 import { workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';
@@ -441,6 +441,102 @@ export function promoteGearRarity(data, game, gear, rng = Math.random) {
   (gear.affixValueContext ??= {})[added.id] = {source:'reroll',workshopMultiplier:mul};
   clampEquippedVitals(data,game,gear);
   return `創世の結晶を1個使用し、${def.name}が${data.rarityTable.find(row=>row.id===quote.rarity)?.name ?? quote.rarity}に昇格した。`;
+}
+
+// 移植は新方式の共通枠だけ。固定効果・装備の等級・取得世代は変更しない。
+function transferGearDefinition(data, gear) {
+  if (!rarityFirstGear(gear) || gear.effectSchema !== AFFIX_V2 || !gear.dropRefresh || gear.starterIssued) return;
+  const count = RARITY_FIRST_IDS.indexOf(gear.rarity), ids = Object.keys(gear.affixes ?? {});
+  if (count <= 0 || count !== ids.length || new Set(ids.map(effectFamily)).size !== count
+      || ids.some(id => gear.affixOrigins?.[id] !== 'common' || !Number.isFinite(gear.affixes[id]))) return;
+  const def = definitionForInstance(data, gear);
+  return def?.star >= 1 ? def : undefined;
+}
+
+export function transferSourceBlockReason(data, game, source) {
+  if (!source || !game.storage.gear.includes(source) || equippedGearUids(game).has(source.uid))
+    return '移植元は装備を外し、所持品に入れてください。';
+  if (source.locked) return '保護中の装備は移植元にできません。';
+  if (!transferGearDefinition(data, source)) return '共通エンチャントのある新方式のドロップ装備が対象です。';
+  return '';
+}
+
+function transferSourceEffect(data, source, key) {
+  const def = transferGearDefinition(data, source);
+  if (!def || !Object.hasOwn(source.affixes, key)) return;
+  const row = commonAffixV2Candidates(data, def).find(row => row.id === key);
+  if (!row) return;
+  const hasPosition = row.numeric && row.max > row.min;
+  const position = hasPosition ? source.affixPositions?.[key] : undefined;
+  if (hasPosition && !rarityFirstQuality(position)) return;
+  return { key, position };
+}
+
+export function transferableAffixKeys(data, source) {
+  return Object.keys(source?.affixes ?? {}).filter(key => transferSourceEffect(data, source, key));
+}
+
+// 同じ抽選位置を移植先の★・部位の元幅に適用。乱数を新たに引かない。
+export function affixTransferOptions(data, game, source, key, target) {
+  if (!target || source?.uid === target.uid) return [];
+  const effect = transferSourceEffect(data, source, key);
+  const def = transferGearDefinition(data, target);
+  if (!effect || !def) return [];
+  const row = commonAffixV2Candidates(data, def).find(row => row.id === key);
+  if (!row) return [];
+  const basis = row.numeric ? affixV2CommonBasis(data, def, row, 'common') : null;
+  const hasPosition = Boolean(basis && basis.max > basis.min);
+  if (hasPosition !== (effect.position !== undefined)) return [];
+  const mul = facilityValueMul(data, game, target.affixGeneration);
+  const value = basis ? affixV2Sample(basis, () => effect.position ?? 0, mul) : row.min;
+  if (!Number.isFinite(value)) return [];
+  const ids = Object.keys(target.affixes);
+  return ids.filter(replaced => !ids.some(id => id !== replaced && effectFamily(id) === row.family))
+    .map(replaced => ({ replaced, key, value, position: effect.position, mul }));
+}
+
+function transferOwnedGear(game, uid) {
+  if (uid == null) return;
+  const all = [...game.storage.gear, ...(game.party ?? []).flatMap(member =>
+    Object.values(member.equip ?? {}).filter(Boolean))];
+  const matches = all.filter(gear => gear.uid === uid);
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
+export function affixTransferQuote(data, game, sourceUid, key, targetUid, replaced) {
+  const source = transferOwnedGear(game, sourceUid), target = transferOwnedGear(game, targetUid);
+  const reason = transferSourceBlockReason(data, game, source);
+  if (reason) return { reason };
+  const option = affixTransferOptions(data, game, source, key, target).find(x => x.replaced === replaced);
+  if (!option) return { reason:'そのエンチャントは移植先の指定枠に付与できません。' };
+  if (!data.materials.has(TRANSFER_CRYSTAL_ID)) return { reason:'移植素材の設定がありません。' };
+  return { ...option, gold: AFFIX_TRANSFER_GOLD, material: TRANSFER_CRYSTAL_ID,
+    // 確認画面が古い場合、別個体の消滅・上書きを防ぐ。
+    sourceSnapshot: JSON.stringify(source), targetSnapshot: JSON.stringify(target) };
+}
+
+export function transferAffix(data, game, sourceUid, key, targetUid, replaced, expected) {
+  const quote = affixTransferQuote(data, game, sourceUid, key, targetUid, replaced);
+  if (quote.reason) throw Error(quote.reason);
+  if (expected && JSON.stringify(quote) !== JSON.stringify(expected))
+    throw Error('移植する装備か効果が変わりました。もう一度確認してください。');
+  const source = transferOwnedGear(game, sourceUid), target = transferOwnedGear(game, targetUid);
+  const def = definitionForInstance(data, target);
+  // 先に全検証と支払い。素材・G不足では装備の消滅も書換えも発生しない。
+  if ((game.storage.materials[TRANSFER_CRYSTAL_ID] ?? 0) < 1) throw Error('継承の結晶が足りません。');
+  pay(game, quote.gold, { [quote.material]: 1 });
+  delete target.affixes[replaced];
+  delete target.affixOrigins[replaced];
+  delete target.affixPositions?.[replaced];
+  delete target.affixValueContext?.[replaced];
+  target.affixes[key] = quote.value;
+  target.affixOrigins[key] = 'common';
+  if (quote.position !== undefined) (target.affixPositions ??= {})[key] = quote.position;
+  (target.affixValueContext ??= {})[key] = { source:'reroll', workshopMultiplier:quote.mul };
+  game.storage.gear = game.storage.gear.filter(gear => gear !== source);
+  clampEquippedVitals(data, game, target);
+  const owner = game.party?.find(member => Object.values(member.equip ?? {}).includes(target));
+  return `${def.name}に${describeEffect(data, key, gearAffixValue(data, target, def, owner ?? game, key, quote.value))}を移植した。`;
 }
 
 // ドロップ品のランダム効果は維持し、工房の候補と数値だけを個別化する。

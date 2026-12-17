@@ -4,7 +4,7 @@ import { maxHp, maxMp } from './character.js?v=ultimate-rarity-2';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
 import { usesMap1Loot } from './map1-crafting.js?v=ultimate-rarity-2';
 import { monsterPool } from './encounter.js?v=ultimate-rarity-2';
-import { addItem, rollGearDrop } from './loot.js?v=ultimate-rarity-2';
+import { addItem, rollGearDrop } from './loot.js?v=affix-transfer-1';
 
 export function planExploration(config, dungeonId, route, rng) {
   if (!config) return [];

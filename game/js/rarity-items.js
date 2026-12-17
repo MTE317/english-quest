@@ -1,24 +1,29 @@
 import { RARITY_FIRST_IDS, rarityFirstQualityRange } from './rarity-first.js?v=ultimate-rarity-2';
 
 export const PROMOTION_CRYSTAL_ID = 'rarity_promotion_crystal';
+export const TRANSFER_CRYSTAL_ID = 'rarity_transfer_crystal';
+export const AFFIX_TRANSFER_GOLD = 10000;
 export const QUALITY_CRYSTALS = Object.freeze({
   rarity_crystal_epic: 'epic',
   rarity_crystal_legendary: 'legendary',
   rarity_crystal_artifact: 'artifact',
   rarity_crystal_origin: 'origin',
 });
-export const RARITY_CRYSTAL_IDS = Object.freeze([...Object.keys(QUALITY_CRYSTALS), PROMOTION_CRYSTAL_ID]);
+const ORIGINAL_CRYSTAL_IDS = Object.freeze([...Object.keys(QUALITY_CRYSTALS), PROMOTION_CRYSTAL_ID]);
+export const RARITY_CRYSTAL_IDS = Object.freeze([...ORIGINAL_CRYSTAL_IDS, TRANSFER_CRYSTAL_ID]);
 export const isRarityCrystal = id => RARITY_CRYSTAL_IDS.includes(id);
 
 export function validCrystalDropRates(rates) {
-  return rates && RARITY_CRYSTAL_IDS.every(id => Array.isArray(rates[id]) && rates[id].length === 2
-    && rates[id].every(value => Number.isFinite(value) && value >= 0 && value <= 1));
+  const valid = id => Array.isArray(rates[id]) && rates[id].length === 2
+    && rates[id].every(value => Number.isFinite(value) && value >= 0 && value <= 1);
+  return rates && ORIGINAL_CRYSTAL_IDS.every(valid)
+    && (!Object.hasOwn(rates, TRANSFER_CRYSTAL_ID) || valid(TRANSFER_CRYSTAL_ID));
 }
 
 export function crystalDropSnapshot(data) {
   const rates = data.balance?.loot_refresh?.rarityCrystalDrops;
   if (!rates) return undefined;
-  if (!validCrystalDropRates(rates) || RARITY_CRYSTAL_IDS.some(id => !data.materials.has(id)))
+  if (!validCrystalDropRates(rates) || !Object.hasOwn(rates, TRANSFER_CRYSTAL_ID) || RARITY_CRYSTAL_IDS.some(id => !data.materials.has(id)))
     throw Error('魔晶石の戦利品設定が不正です。');
   return Object.fromEntries(RARITY_CRYSTAL_IDS.map(id => [id, [...rates[id]]]));
 }
@@ -27,7 +32,9 @@ export function crystalDropSnapshot(data) {
 export function rollRarityCrystals(snapshot, roles, rng) {
   if (!roles.length || !validCrystalDropRates(snapshot?.rarityCrystalDrops)) return [];
   const boss = roles.some(role => ['midboss', 'boss', 'bounty'].includes(role));
-  return RARITY_CRYSTAL_IDS.filter(id => rng() < snapshot.rarityCrystalDrops[id][boss ? 1 : 0]);
+  // Snapshots taken before transfer was introduced still roll the original five, in the original order.
+  return RARITY_CRYSTAL_IDS.filter(id => Object.hasOwn(snapshot.rarityCrystalDrops, id)
+    && rng() < snapshot.rarityCrystalDrops[id][boss ? 1 : 0]);
 }
 
 export function crystalQualityPosition(id, rng) {

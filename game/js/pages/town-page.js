@@ -1,24 +1,24 @@
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
-import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=ultimate-rarity-2';
+import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
 import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=ultimate-rarity-2';
 import { GameSession } from '../save.js?v=job-arena-1';
 import { normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
-import { seededRng } from '../dungeon.js?v=ultimate-rarity-2';
+import { seededRng } from '../dungeon.js?v=affix-transfer-1';
 import {
   calendarOf,
-} from '../town.js?v=ultimate-rarity-2';
+} from '../town.js?v=affix-transfer-1';
 import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=ultimate-rarity-2';
-import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=ultimate-rarity-2';
-import { equipmentIcon } from '../ui/equipment-icons.js?v=ultimate-rarity-2';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=affix-transfer-1';
+import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
+import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=ultimate-rarity-2';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=affix-transfer-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=ultimate-rarity-2';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=ultimate-rarity-2';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=affix-transfer-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';

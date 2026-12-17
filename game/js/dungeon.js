@@ -11,7 +11,7 @@ import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=ultimate-rarity
 import { recoverTownParty } from './town-recovery.js?v=ultimate-rarity-2';
 import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
-import { crystalDropSnapshot } from './rarity-items.js?v=ultimate-rarity-2';
+import { crystalDropSnapshot } from './rarity-items.js?v=affix-transfer-1';
 import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=mana-drop-rate-1';
 import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=ultimate-rarity-2';
@@ -34,12 +34,12 @@ import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-p
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=ultimate-rarity-2';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=ultimate-rarity-2';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=ultimate-rarity-2';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=affix-transfer-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=ultimate-rarity-2';
-import { calendarOf } from './town.js?v=ultimate-rarity-2';
+import { calendarOf } from './town.js?v=affix-transfer-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=ultimate-rarity-2';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=ultimate-rarity-2';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=affix-transfer-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */

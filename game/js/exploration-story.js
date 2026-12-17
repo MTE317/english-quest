@@ -1,4 +1,4 @@
-import { allowedDungeons } from './dungeon.js?v=ultimate-rarity-2';
+import { allowedDungeons } from './dungeon.js?v=affix-transfer-1';
 
 function availableStories(data, game) {
   if (game.worldJourney) return (data.balance.exploration_stories ?? []).filter(story => {

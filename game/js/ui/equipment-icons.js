@@ -1,5 +1,5 @@
-import { weaponIcon, weaponIconKey } from './weapon-icons.js?v=ultimate-rarity-2';
-import { spriteIcon } from './item-icons.js?v=ultimate-rarity-2';
+import { weaponIcon, weaponIconKey } from './weapon-icons.js?v=affix-transfer-1';
+import { spriteIcon } from './item-icons.js?v=affix-transfer-1';
 import { weaponHandsForGeneration } from '../equipment-rulebook.js?v=equipment-generation-1';
 
 const shieldKinds = new Set(['small_shield','shield','great_shield']);

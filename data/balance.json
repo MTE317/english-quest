@@ -916,7 +916,8 @@
       "rarity_crystal_legendary": [0.005, 0.05],
       "rarity_crystal_artifact": [0.001, 0.01],
       "rarity_crystal_origin": [0.0003, 0.003],
-      "rarity_promotion_crystal": [0.0001, 0.001]
+      "rarity_promotion_crystal": [0.0001, 0.001],
+      "rarity_transfer_crystal": [0.005, 0.05]
     },
     "rarityFirst": {
       "enabled": true,

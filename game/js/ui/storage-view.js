@@ -1,7 +1,7 @@
-import { itemIcon, materialIcon } from './item-icons.js?v=ultimate-rarity-2';
+import { itemIcon, materialIcon } from './item-icons.js?v=affix-transfer-1';
 import { gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentIcon } from './equipment-icons.js?v=ultimate-rarity-2';
+import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { effectDisplay } from '../equipment-effects.js?v=rarity-release-1';
 import { gearAffixValue } from '../character.js?v=ultimate-rarity-2';
