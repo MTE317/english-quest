@@ -78,10 +78,12 @@ test('a released ★7 ready run can truly consume one feather and bank an actual
   const site=data.worldRoutes.nodes.find(n=>n.id===at.site);
   assert.equal(site.rank,7);
   game.worldJourney.visited.push(site.key); // fixture for a previously reached map; no gameplay unlock bypass in runner
+  const worldStoneId=data.worldRoutes.stones.find(s=>s.region===(site.region??1)).id;
+  game.worldJourney.stones.push(worldStoneId);
   game.items.return_feather=1;
   const session=new GameSession({storage:new MemoryStorage()});
   session.startNew(game);
-  startRun(data,session,{dungeonId:site.id,worldStoneId:data.worldRoutes.startStone,stoneId:'00',seed:1,quizState:{asked:0}});
+  startRun(data,session,{dungeonId:site.id,worldStoneId,stoneId:'00',seed:1,quizState:{asked:0}});
   session.updateRun(run=>{run.backpack.gear.push(gear);});
   const trace=createGearFlow(data,'early-feather'), bag=[...session.run.backpack.gear];
   const selected=trace.chooseFeather(session.game,session.run,at);

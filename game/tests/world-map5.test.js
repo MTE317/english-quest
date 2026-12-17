@@ -128,7 +128,8 @@ test('38/44の地域出口、41/45の町帰還・再訪、旧43→44合流は使
       assert.ok(exitChoices(data,s.game,s.run,s.run.worldSeason).every(e=>e.town));
       returnToTown(data,s);
       assert.equal(s.run,null);
-      assert.ok(worldEntries(data,s.game,'map_stone_origin').some(n=>n.id===node(target).id));
+      assert.ok(!worldEntries(data,s.game,'map_stone_origin').some(n=>n.id===node(target).id));
+      assert.ok(worldEntries(data,s.game,'map_stone_5').some(n=>n.id===node(target).id));
     }
   }
   const {s}=fixture();
@@ -161,7 +162,7 @@ test('40/44/45固定ボスから逃げても戦闘を飛ばせない。公開遠
   for(const [key,targets] of [['40',[4]],['44',[3,7]],['45',[5,10]]]){
     let {storage,s}=fixture();
     s.game.worldJourney.visited.push(key);
-    go(s,key,'map_stone_origin');
+    go(s,key,'map_stone_5');
     for(const floor of targets){
       while(s.run.floor<floor) win(s);
       startNextBattle(data,s);

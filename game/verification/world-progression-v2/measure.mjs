@@ -514,6 +514,8 @@ function normalized(season,seed,accuracy,node){
  // Synthetic comparison only: shared level/AP/gear/bag and direct-entry access are stipulated up front.
  // The real encounter, rewards and town settlement are still used; this does not model earning the kit.
  g.worldJourney.visited.push(node.key);
+ const stone=data.worldRoutes.stones.find(s=>s.region===(node.region??1));
+ if(stone&&!g.worldJourney.stones.includes(stone.id))g.worldJourney.stones.push(stone.id);
  Object.assign(g.items,stocks);
  const s=new GameSession({storage:new MemoryStorage()});s.startNew(g);
  const result=traverse(s,node.key,'standard',rngFor(seed^0x819aff6f),rngFor(seed^0xaff69eca),accuracy);

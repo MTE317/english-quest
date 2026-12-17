@@ -77,14 +77,16 @@ for(const id of bounties)test(id+'：抽選・遭遇・再読込・逃走・再�
   const site=data.worldRoutes.nodes.find(n=>n.bounties.some(b=>b.id===id));
   const storage=new MemoryStorage(),session=new GameSession({storage});
   const g=fresh(data); g.gold=1000000;g.worldJourney.visited.push(site.key);
+  const stone=data.worldRoutes.stones.find(s=>s.region===(site.region??1)).id;
+  if(!g.worldJourney.stones.includes(stone))g.worldJourney.stones.push(stone);
   session.startNew(g);
-  assert.ok(worldEntries(data,g).some(n=>n.id===site.id));
+  assert.ok(worldEntries(data,g,stone).some(n=>n.id===site.id));
   let seed=1;
   for(;seed<100000;seed++){
     if(planWorldBounty(data,g,site,rng(seed))?.id===id)break;
   }
   assert.ok(seed<100000);
-  startRun(data,session,{dungeonId:site.id,stoneId:'00',seed});
+  startRun(data,session,{dungeonId:site.id,worldStoneId:stone,stoneId:'00',seed});
   assert.equal(session.run.bounty.id,id);
   assert.equal(session.game.day,undefined);
   assert.equal(session.run.worldSeason,undefined);

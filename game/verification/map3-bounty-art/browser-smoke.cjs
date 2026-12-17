@@ -21,9 +21,11 @@ async function fixtures(){
     const storage=new MemoryStorage();
     const session=new GameSession({storage});
     const game=createNewGame(data,defaultPartySpecs(data));
+    const worldStoneId=data.worldRoutes.stones.find(s=>s.region===(node.region??1)).id;
+    if(!game.worldJourney.stones.includes(worldStoneId))game.worldJourney.stones.push(worldStoneId);
     game.worldJourney.visited.push(node.key);
     session.startNew(game);
-    startRun(data,session,{dungeonId:node.id,stoneId:'00',seed:30081,quizState:null});
+    startRun(data,session,{dungeonId:node.id,worldStoneId, stoneId:'00',seed:30081,quizState:null});
     const floor=option.floors[0];
     Object.assign(session.run,{floor,battleIndex:0,battlesDone:floor-1,
       worldSeason:'spring',bounty:{...option,monsterId:option.id,floor,battle:0,optional:true}});

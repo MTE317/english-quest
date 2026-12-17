@@ -76,9 +76,10 @@ test('固定対象外と全個体未設定を含む旧式の戦闘は従来通�
 test('湿原の勝利前セーブを再開しても、本番の精算でAP20だけを一度受け取る', () => {
   const storage=new MemoryStorage(), game=fresh();
   game.worldJourney.visited.push('16');
+  game.worldJourney.stones.push('map_stone_2');
   const starter=new GameSession({storage});
   starter.startNew(game);
-  startRun(live,starter,{dungeonId:cave,stoneId:'00',seed:1,quizState:{asked:0}});
+  startRun(live,starter,{dungeonId:cave,worldStoneId:'map_stone_2',stoneId:'00',seed:1,quizState:{asked:0}});
   starter.updateRun(r=>{r.floor=3;r.battlesDone=2;});
   startNextBattle(live,starter);
   starter.updateRun(r=>{

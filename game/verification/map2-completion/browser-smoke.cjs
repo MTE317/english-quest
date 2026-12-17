@@ -41,10 +41,12 @@ async function fixtures() {
       const storage=new MemoryStorage(),session=new GameSession({storage});
       const game=createNewGame(data,defaultPartySpecs(data));
       game.worldJourney.stones.push('map_stone_2');
+      const worldStoneId=data.worldRoutes.stones.find(s=>s.region===(node.region??1)).id;
+      if(!game.worldJourney.stones.includes(worldStoneId))game.worldJourney.stones.push(worldStoneId);
       game.worldJourney.visited.push(node.key);
       game.party.forEach(m=>{m.lv=30;m.hp=maxHp(data,m);m.mp=maxMp(data,m);});
       session.startNew(game);
-      startRun(data,session,{dungeonId:node.id,stoneId:'00',seed,quizState:null});
+      startRun(data,session,{dungeonId:node.id,worldStoneId, stoneId:'00',seed,quizState:null});
       Object.assign(session.run,{floor:row.floor,battleIndex:0,worldSeason:season,rng:seed,battlesDone:row.floor-1});
       // テストは抽選時刻を固定するが、候補編成・戦闘・戦闘UIには実装本体を使う。
       if (bounty) session.run.bounty={...bounty,monsterId:id,floor:row.floor,battle:0,optional:true};

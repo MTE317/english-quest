@@ -14,10 +14,12 @@ async function fixtures() {
     const storage=new MemoryStorage(),session=new GameSession({storage});
     const game=createNewGame(data,defaultPartySpecs(data));
     game.worldJourney.stones.push('map_stone_2');
+    const worldStoneId=data.worldRoutes.stones.find(s=>s.region===(node.region??1)).id;
+    if(!game.worldJourney.stones.includes(worldStoneId))game.worldJourney.stones.push(worldStoneId);
     game.worldJourney.visited.push(node.key);
     game.party.forEach(m=>{m.lv=25;m.hp=maxHp(data,m);m.mp=maxMp(data,m);});
     session.startNew(game);
-    startRun(data,session,{dungeonId:node.id,stoneId:'00',seed:48391,quizState:null});
+    startRun(data,session,{dungeonId:node.id,worldStoneId, stoneId:'00',seed:48391,quizState:null});
     Object.assign(session.run,{floor:Number(floor),battleIndex:0,battlesDone:Number(floor)-1});
     startNextBattle(data,session);
     assert.deepEqual(session.run.battle.enemies.map(e=>e.monsterId),[B.boss]);
