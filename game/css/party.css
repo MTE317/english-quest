@@ -637,3 +637,69 @@
   .quest-ui .recommendation-stats th, .quest-ui .recommendation-stats td { padding: 7px 3px; }
   .recommendation-gear-list { font-size: .8rem; }
 }
+
+/* 習得詳細だけをコンパクト化。装備・戦闘・ショップの詳細は従来どおり。 */
+.quest-ui .skill-learning-detail {
+  display: grid;
+  gap: 6px;
+  min-height: 0;
+  padding: 10px 12px;
+}
+.quest-ui .skill-learning-detail .skill-learning-detail-header {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.skill-learning-detail-header h2 { flex: 1 1 8em; min-width: 0; overflow-wrap: anywhere; }
+.skill-learning-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 8px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+.skill-learning-meta > span { white-space: nowrap; }
+.quest-ui .skill-learning-detail p { margin: 0; line-height: 1.5; }
+.quest-ui .skill-learning-detail .skill-shop-effect {
+  padding: 0;
+  border: 0;
+}
+.skill-learning-upgrade {
+  display: grid;
+  gap: 4px;
+  padding: 6px 0 0;
+  border-top: 1px solid var(--line);
+}
+.skill-learning-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 10px;
+}
+.skill-learning-cost {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+.quest-ui .skill-learning-detail .skill-learning-action {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+  min-width: 96px;
+  min-height: 48px;
+  margin: 0;
+  padding: 5px 14px;
+  border-radius: 4px;
+  font-size: .9rem;
+}
+.skill-learning-state {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.skill-learning-state.learned { color: var(--good); }

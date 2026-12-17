@@ -637,7 +637,7 @@ function showSkills(index, jobId, skillId, message = '') {
 
   const skills = paths.flatMap(([, branch]) => branch);
   let selected = skills.find((skill) => skill.id === skillId) ?? skills[0];
-  const detail = el('section', { class: 'shop-detail skill-shop-detail', 'aria-label': '選んだスキル' });
+  const detail = el('section', { class: 'shop-detail skill-shop-detail skill-learning-detail', 'aria-label': '選んだスキル' });
   const nodes = new Map();
 
   function updateSkill(fn) {
@@ -650,6 +650,20 @@ function showSkills(index, jobId, skillId, message = '') {
     }
   }
 
+  // 習得・強化の操作を詳細カード右下の小さなフッターに集約する。
+  function learningFooter({ ap, costLabel = '習得', label = '覚える', reason = '', status, onAction }) {
+    const blocked = session.inDungeon ? '遠征中は習得・強化できません。' : reason;
+    const state = status || (blocked ? (session.inDungeon ? '遠征中' : /^AP/.test(blocked) ? 'AP不足' : '条件未達') : '');
+    return [
+      !status && blocked ? el('p', { class: 'small muted skill-learning-note' }, blocked) : null,
+      el('div', { class: 'skill-learning-footer' },
+        ap != null ? el('span', { class: 'small muted skill-learning-cost' }, `${costLabel} AP ${ap}`) : null,
+        state ? el('span', { class: `skill-learning-state${status ? ' learned' : ''}` }, state)
+          : el('button', { type: 'button', class: 'primary skill-learning-action',
+            'aria-label': `${label}（AP ${ap}）`, onclick: onAction }, label)),
+    ];
+  }
+
   function selectSkill(skill) {
     selected = skill;
     for (const [id, node] of nodes) node.setAttribute('aria-pressed', String(id === skill.id));
@@ -660,22 +674,30 @@ function showSkills(index, jobId, skillId, message = '') {
     const next = skill.effect.levels?.[level - 1];
     const effective = effectiveSkill(data, member, skill);
     const nextSkill = next && effectiveSkill(data, member, skill, { level: level + 1 });
-    render(detail, el('header', {}, skillIcon(skill, member), el('h2', {}, `${skill.name}${learned && skillMaxLevel(skill)>1 ? ` Lv${level}` : ''}`)),
+    const prerequisite = prerequisiteText(data, member, skill);
+    const equipment = skillWeaponText(data, effective);
+    const healingReference = healingSkillReference(data, effective);
+    const mp = skill.kind === 'passive' ? null : skillMp(data, member, skill);
+    const meta = [skill.kind === 'passive' ? 'パッシブ' : skill.isFinal && mp === 0 ? null : `MP ${mp}`,
+      skillCostLabel(skill), skill.isFinal ? 'ゲージ満タンで使用' : null].filter(Boolean);
+    const hasLevels = learned && skillMaxLevel(skill) > 1;
+    render(detail,
+      el('header', { class: 'skill-learning-detail-header' }, skillIcon(skill, member),
+        el('h2', {}, `${skill.name}${hasLevels ? ` Lv${level}` : ''}`),
+        el('div', { class: 'skill-learning-meta' }, meta.map(value => el('span', {}, value)))),
       el('p', { class: 'skill-shop-effect' }, describeSkillForUI(data, effective, level)),
-      healingSkillReference(data, effective) ? el('p', { class: 'small muted' }, healingSkillReference(data, effective)) : null,
-      el('p', { class: 'muted small' }, [skill.path, skill.kind === 'passive' ? 'パッシブ' : `MP ${skillMp(data, member, skill)}`,
-        skillCostLabel(skill), skill.isFinal && 'ゲージ満タンで使用'].filter(Boolean).join('・')),
-      el('p', { class: 'small muted' }, `習得AP ${skill.apToLearn}・前提：${prerequisiteText(data, member, skill)}`),
-      el('p', { class: 'small muted' }, `装備条件：${skillWeaponText(data, effective)}`),
-      learned && skillMaxLevel(skill) > 1 ? el('section', {},
-        el('p', {}, `習得Lv ${level}/${skillMaxLevel(skill)}（習得済みの最高Lvで発動）`),
-        next ? el('p', {}, `次のLv: MP ${nextSkill.mp}・${describeSkillForUI(data, nextSkill, level + 1)}`) : null,
-        next ? el('button', { disabled: session.inDungeon || !!upgradeReason, onclick: () => updateSkill((m) => upgradeSkill(data, m, skill.id)) },
-          upgradeReason || `Lv${level + 1}へ強化（AP ${next.ap}）`) : el('p', { class: 'small muted' }, '最大Lvです。')) : null,
-      !learned
-        ? el('button', { class: 'primary', disabled: session.inDungeon || !!learnReason,
-          onclick: () => updateSkill((m) => learnAndEquipSkill(data, m, skill.id)) }, learnReason || `覚える（AP ${skill.apToLearn}）`)
-        : el('p', { class: 'small muted' }, '習得済み。装着・取り外しはスキル装備画面で行えます。'));
+      healingReference ? el('p', { class: 'small muted skill-learning-note' }, healingReference) : null,
+      prerequisite !== 'なし' ? el('p', { class: 'small muted skill-learning-note' }, `前提：${prerequisite}`) : null,
+      equipment !== '条件なし' ? el('p', { class: 'small muted skill-learning-note' }, `装備条件：${equipment}`) : null,
+      hasLevels ? el('section', { class: 'skill-learning-upgrade' },
+        el('p', { class: 'small muted' }, `習得Lv ${level}/${skillMaxLevel(skill)}（習得済みの最高Lvで発動）`),
+        next ? el('p', {}, `次のLv: MP ${nextSkill.mp}・${describeSkillForUI(data, nextSkill, level + 1)}`)
+          : el('p', { class: 'small muted' }, '最大Lvです。')) : null,
+      !learned ? learningFooter({ ap: skill.apToLearn, reason: learnReason,
+        onAction: () => updateSkill((m) => learnAndEquipSkill(data, m, skill.id)) })
+        : next ? learningFooter({ ap: next.ap, costLabel: '強化', label: `Lv${level + 1}へ強化`, reason: upgradeReason,
+          onAction: () => updateSkill((m) => upgradeSkill(data, m, skill.id)) })
+          : learningFooter({ status: '習得済み' }));
   }
 
   const commonNodes = visibleCommonPassives(data, member);
@@ -688,17 +710,16 @@ function showSkills(index, jobId, skillId, message = '') {
     const retired = isCommonRetired(node);
     const lootNote = commonLootNoteForUI(node);
     render(detail,
-      el('header', {}, skillIcon({ kind: 'passive' }, member), el('h2', {}, node.name)),
-      el('p', { class: 'shop-description' }, '共通パッシブ'),
-      el('p', {}, describeCommonSkillForUI(node)),
-      lootNote ? el('p', { class: 'small muted' }, lootNote) : null,
-      retired ? null : el('p', { class: 'small muted' }, `必要Lv ${node.level}・習得AP ${commonApCost(node)}`),
-      retired ? null : el('p', { class: 'small muted' }, '習得後は装着不要。どのジョブでも効果の条件を満たせば発動します。'),
-      retired ? el('p', { class: 'skill-shop-equipped' }, '習得記録あり・習得受付終了')
-        : learned ? el('p', { class: 'skill-shop-equipped' }, '習得済み') : el('button', {
-        class: 'primary', disabled: session.inDungeon || !!reason,
-        onclick: () => updateSkill(target => learnCommon(data, target, node.id)),
-      }, reason || `覚える（AP ${commonApCost(node)}）`));
+      el('header', { class: 'skill-learning-detail-header' }, skillIcon({ kind: 'passive' }, member), el('h2', {}, node.name),
+        el('div', { class: 'skill-learning-meta' }, el('span', {}, '共通パッシブ'),
+          retired ? null : el('span', {}, `必要Lv ${node.level}`))),
+      el('p', { class: 'skill-shop-effect' }, describeCommonSkillForUI(node)),
+      lootNote ? el('p', { class: 'small muted skill-learning-note' }, lootNote) : null,
+      retired ? null : el('p', { class: 'small muted skill-learning-note' }, '習得後は装着不要。どのジョブでも効果の条件を満たせば発動します。'),
+      retired ? learningFooter({ status: '習得記録あり・習得受付終了' })
+        : learned ? learningFooter({ status: '習得済み' })
+          : learningFooter({ ap: commonApCost(node), reason,
+            onAction: () => updateSkill(target => learnCommon(data, target, node.id)) }));
   }
 
   const commonKey = `${index}:common`;
