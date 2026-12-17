@@ -703,3 +703,25 @@
   border-radius: 4px;
 }
 .skill-learning-state.learned { color: var(--good); }
+
+/* 装着中の装備も、所持品・戦利品と共通のレアリティパレットで表示する。 */
+.quest-ui .equipment-slots button[data-rarity] {
+  border-color: var(--gear-rarity-color, var(--line));
+  background: color-mix(in srgb, var(--gear-rarity-color, var(--line)) 13%, var(--panel-2));
+}
+.quest-ui .equipment-slots button[data-rarity] .equipment-slot-name {
+  color: color-mix(in srgb, var(--gear-rarity-color, var(--text)) 75%, var(--text));
+}
+.quest-ui .equipment-slots button[data-rarity]:hover,
+.quest-ui .equipment-slots button[data-rarity][aria-pressed="true"] {
+  border-color: var(--gear-rarity-color, var(--line));
+}
+.quest-ui .equipment-slots button[data-rarity][aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--gear-rarity-color, var(--line));
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.quest-ui .equipment-slots button[data-rarity]:focus-visible {
+  outline: 3px solid #ffe0a0;
+  outline-offset: 2px;
+}
