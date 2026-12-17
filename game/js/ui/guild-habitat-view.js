@@ -4,12 +4,52 @@ import { worldNode } from '../world-journey.js?v=season-calendar-1';
 import { enemySpriteUrl } from './enemy-sprite.js?v=job-arena-2';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=ultimate-rarity-2';
 import { monsterCatalogDetail } from './monster-catalog-view.js?v=affix-transfer-1';
+import { habitatRewardState } from '../guild-habitat-rewards.js?v=habitat-rewards-1';
+import { MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
 
-export function guildHabitatView(data, game, currentSeason, state, onBuy) {
+function rewardRow(data, reward, onClaim, unit) {
+  const ready = reward.complete && !reward.claimed;
+  const status = reward.claimed ? '受取済' : ready ? '受け取る' : '未達成';
+  return el('li', { class: 'habitat-reward-row' + (ready ? ' reward-ready' : '') + (reward.claimed ? ' reward-received' : '') },
+    el('div', { class: 'habitat-reward-main' },
+      el('div', { class: 'habitat-reward-heading' },
+        el('strong', {}, reward.label),
+        el('small', {}, reward.current + '/' + reward.total + (reward.label === 'ボス初討伐' ? '' : unit))),
+      el('progress', { max: reward.total, value: reward.current, 'aria-label': reward.label + 'の進捗' }),
+      el('div', { class: 'habitat-reward-items' }, Object.entries(reward.materials).map(([id, count]) =>
+        el('span', {}, (data.materials.get(id)?.name ?? id) + ' ×' + count)))),
+    ready && onClaim
+      ? el('button', { type: 'button', class: 'primary habitat-claim', 'aria-label': reward.label + 'の報酬を受け取る',
+        onclick: () => onClaim(reward.key) }, status)
+      : el('span', { class: 'habitat-reward-status' }, status));
+}
+
+function rewardGroup(data, rows, onClaim, title, unit = '地点') {
+  return el('section', { class: 'habitat-reward-group', 'aria-label': title },
+    el('h5', {}, title), el('ul', { class: 'habitat-reward-list' }, rows.map(r => rewardRow(data, r, onClaim, unit))));
+}
+
+export function guildHabitatView(data, game, currentSeason, state, onBuy, onClaim) {
   const offers = guildHabitatOffers(data,game);
   const panel = el('div', {class:'guild-habitat-panel'});
+  const rewardState = habitatRewardState(data, game);
+  const regionPanel = el('div', {class:'habitat-region-rewards'});
+  function drawRegionRewards() {
+    const rows = rewardState.regions.get(Number(state.region));
+    if (!rows) { render(regionPanel); return; }
+    const region = state.region;
+    const ready = [...rows, ...(rewardState.world ? [rewardState.world] : [])].filter(r => r.complete && !r.claimed).length;
+    const open = state.rewardMapOpen?.[region] ?? ready > 0;
+    render(regionPanel, el('details', { class: 'habitat-reward-details', open,
+      ontoggle: event => { (state.rewardMapOpen ??= {})[region] = event.currentTarget.open; } },
+      el('summary', {}, el('strong', {}, 'MAP' + region + '・全体の調査報酬'),
+        ready ? el('span', { class: 'habitat-reward-badge' }, '受取可能 ' + ready + '件') : null),
+      el('p', { class: 'small muted' }, '購入済みの生息情報で達成した地点が集計対象です。'),
+      rewardGroup(data, rows, onClaim, 'MAP' + region + ' 達成報酬'),
+      rewardState.world ? rewardGroup(data, [rewardState.world], onClaim, '全MAP 達成報酬', 'MAP') : null));
+  }
   const regionOf = offer => String(worldNode(data, offer.id)?.region ?? 1);
   const regions = [...new Set(offers.map(regionOf))].sort((a, b) => Number(a) - Number(b));
   const selected = offers.find(offer => offer.id === state.dungeon);
@@ -31,6 +71,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
   }
   const select = id => {
     state.dungeon = id;
+    drawRegionRewards();
     dungeonSelect.value = id ?? '';
     const offer = offers.find(o=>o.id===id);
     if (!offer) return;
@@ -45,6 +86,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
       return;
     }
     const { floors, recipes, slots } = guildHabitatInfo(data,game,id,currentSeason);
+    const siteRewards = rewardState.sites.get(id);
     const details = el('section', {class:'shop-detail', hidden:true, 'aria-label':'モンスター図鑑の詳細'});
     const grid = el('ul', {class:'habitat-slots', 'aria-label':'生息モンスター一覧'}, slots.map(slot=>{
       const season = data.seasonCalendarRetired ? null : el('small', {}, `${slot.seasonNames}・${slot.inSeason ? '対象季節' : '対象季節外'}`);
@@ -62,13 +104,20 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
           details.hidden=false;
           details.setAttribute('tabindex','-1');
           details.focus();
-        }}, icon, el('strong', {}, monster.name), season, recipe));
+        }}, icon, el('strong', {}, monster.name), season, recipe,
+        siteRewards ? (() => {
+          const max = MONSTER_UNLOCK_THRESHOLDS.drops;
+          const count = Math.min(max, game.catalog?.defeats?.[monster.id] ?? 0);
+          return el('small', { class: count >= max ? 'habitat-book-complete' : 'habitat-book-progress' },
+            count >= max ? '図鑑完成' : '図鑑 ' + count + '/' + max);
+        })() : null));
     }));
     render(panel, heading,
       el('p', {class:'habitat-summary'}, el('strong', {}, `全${floors}階`),
         dropInfo ? null : el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
       showSiteDropRates(dropInfo,data),
       el('p', {class:'small muted'}, data.seasonCalendarRetired ? '購入済み。出現を保証するものではありません。' : '購入済み。対象季節でも出現を保証するものではありません。'),
+      siteRewards ? rewardGroup(data, siteRewards, onClaim, 'ダンジョンの調査報酬', '種') : null,
       grid, details);
   };
   if (offers.length) fillDungeons();
@@ -76,5 +125,5 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
     el('h3', {id:'guild-habitat-title'}, 'ダンジョンの生息情報'),
     el('p', {class:'small muted'}, '発見したダンジョンの生息情報を購入できます。出会った敵は、場所を問わず一覧に反映されます。'),
     offers.length ? [el('div', { class: 'guild-habitat-selectors' },
-      el('label', {}, 'ワールドマップ', regionSelect), el('label', {}, 'ダンジョン', dungeonSelect)), panel] : el('p',{},'購入できるダンジョンはまだありません。'));
+      el('label', {}, 'ワールドマップ', regionSelect), el('label', {}, 'ダンジョン', dungeonSelect)), regionPanel, panel] : el('p',{},'購入できるダンジョンはまだありません。'));
 }
