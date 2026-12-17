@@ -5,6 +5,7 @@ import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } f
 import { recoverTownParty } from '../town-recovery.js?v=ultimate-rarity-2';
 import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=ultimate-rarity-2';
 import { equipmentEffectRows } from '../equipment-picker-model.js?v=ultimate-rarity-2';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 import { setStoredGearProtection } from '../storage-list.js?v=ultimate-rarity-2';
 import { storageView } from '../ui/storage-view.js?v=ultimate-rarity-2';
@@ -453,13 +454,18 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
       SLOTS.map((slot) => {
         const gear = m.equip[slot];
         const def = gear ? gearDef(data, gear) : null;
+        const rarity = gear ? gearRarity(gear) : null;
+        const rarityName = gear ? gearRarityLabel(data, rarity) : null;
+        const name = gear ? gearLabel(gear, m) : '未装備';
         const icon = equipmentIcon(def, data) ?? armorIcon(slot);
         const button = el('button', { type: 'button',
+          'data-rarity': rarity, title: rarityName,
+          'aria-label': gear ? `${SLOT_LABEL[slot]}、${name}、${rarityName}` : null,
           'aria-pressed': 'false', 'aria-controls': equipmentPanel.id, onclick: () => selectSlot(slot) },
           el('span', { class: 'equipment-slot-label' },
             icon ?? el('span', { 'aria-hidden': 'true' }, slotIcons[slot]),
             SLOT_LABEL[slot]),
-          el('span', { class: 'equipment-slot-name' }, gear ? gearLabel(gear, m) : '未装備'));
+          el('span', { class: 'equipment-slot-name' }, name));
         slotButtons.set(slot, button);
         return el('li', {}, button);
       })),
