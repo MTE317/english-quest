@@ -21,26 +21,26 @@ const party = source => createNewGame(source, defaultPartySpecs(source));
 const xpFields = ({ lv, xp }) => ({ lv, xp });
 const expedition = { dungeonId: 'map1_grassland', stoneId: '00', seed: 192 };
 
-test('C\' preserves Lv1–9, matches every rounded threshold up to the cap, and never reverses', () => {
+test('published D curve or historical C-prime matches every rounded threshold up to the cap', () => {
   assert.equal(levelCap(data), 99);
   const old = lv => Math.round(37.5 * lv ** 1.5);
   for (let lv = 1; lv <= levelCap(data); lv++) {
-    const expected = lv < 10 ? old(lv) : Math.max(Math.round(old(lv) / 2), old(9) + 25 * (lv - 9));
+    const expected = release ? Math.round(45 + 10 * (lv - 1) + .12 * (lv - 1) ** 2) : lv < 10 ? old(lv) : Math.max(Math.round(old(lv) / 2), old(9) + 25 * (lv - 9));
     assert.equal(xpToNext(data, lv), expected, 'level ' + lv);
     if (lv > 1) assert(xpToNext(data, lv) > xpToNext(data, lv - 1), 'level ' + lv);
   }
-  assert.deepEqual(Array.from({ length: 8 }, (_, i) => xpToNext(data, 9 + i)), [1013, 1038, 1063, 1088, 1113, 1138, 1163, 1200]);
+  if (!release) assert.deepEqual(Array.from({ length: 8 }, (_, i) => xpToNext(data, 9 + i)), [1013, 1038, 1063, 1088, 1113, 1138, 1163, 1200]);
 });
 
 test('one award can level multiple times; preserves HP/MP deficits and does not revive', () => {
   const alive = party(data).party[0];
   alive.lv = 9;
-  alive.xp = 1000;
+  alive.xp = xpToNext(data, 9) - 13;
   alive.hp = maxHp(data, alive) - 12;
   alive.mp = maxMp(data, alive) - 7;
   const dead = structuredClone(alive);
   dead.hp = 0;
-  const awarded = 13 + 1038 + 1063 + 5;
+  const awarded = 13 + xpToNext(data, 10) + xpToNext(data, 11) + 5;
   for (const m of [alive, dead]) {
     assert.equal(gainXp(data, m, awarded), 3);
     assert.deepEqual(xpFields(m), { lv: 12, xp: 5 });
@@ -124,8 +124,10 @@ test('a real positive EXP award consumes a legacy remainder through normal settl
   const report = afterBattle(data,session);
   assert.equal(report.result, 'win');
   assert(report.growth[0].xp > 0);
-  assert.equal(report.growth[0].levels, 1);
-  assert.deepEqual(xpFields(session.game.party[0]), { lv: 11, xp: 62 + report.growth[0].xp });
+  let expectedLv = 10, expectedXp = 1100 + report.growth[0].xp;
+  while (expectedXp >= xpToNext(data, expectedLv)) expectedXp -= xpToNext(data, expectedLv++);
+  assert.equal(report.growth[0].levels, expectedLv - 10);
+  assert.deepEqual(xpFields(session.game.party[0]), { lv: expectedLv, xp: expectedXp });
   assert.equal(session.game.party[0].hp, 0);
 });
 

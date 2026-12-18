@@ -32,7 +32,7 @@ test('公開経路のフォールバック：片方に固定値がなくても�
   assert.deepEqual(rewardsOf(mixed),[null,{exp:35,ap:10}]);
   assert.equal(run(full).ap[0],20);
   assert.equal(run(mixed).ap[0],10+ordinary);
-  assert.equal(run(mixed).xp[0],67);
+  assert.equal(run(mixed).xp[0],Math.round((35+31.6)*4.6));
 });
 
 test('未設定の取り巻きに旧APを一度だけ加え、別の固定ボスを旧ボス倍率へ数えない', () => {
@@ -41,11 +41,11 @@ test('未設定の取り巻きに旧APを一度だけ加え、別の固定ボス
   assert.deepEqual(rewardsOf([fixedBoss,...ordinaryLegacy]),[{exp:35,ap:10},null,null]);
   let r=run([fixedBoss,...ordinaryLegacy]);
   assert.equal(r.ap[0],10+ordinary);
-  assert.equal(r.xp[0],98);
+  assert.equal(r.xp[0],Math.round((35+31.6*2)*4.6));
   const legacyBoss = {...unknown(),boss:true};
   r=run([fixedBoss,legacyBoss,unknown()]);
   assert.equal(r.ap[0],10+boss);
-  assert.equal(r.xp[0],225);
+  assert.equal(r.xp[0],Math.round((35+31.6*6)*4.6));
 });
 
 test('賞金首自身は保存済みの固定値、同伴個体だけ旧式。賞金首のボス・冠フラグで重ねない', () => {
@@ -54,10 +54,10 @@ test('賞金首自身は保存済みの固定値、同伴個体だけ旧式。�
   const mixed=[bounty,unknown()];
   assert.deepEqual(rewardsOf(mixed),[{exp:90,ap:18},null]);
   assert.equal(run(mixed).ap[0],18+ordinary);
-  assert.equal(run(mixed).xp[0],122);
+  assert.equal(run(mixed).xp[0],Math.round((90+31.6)*4.6));
   const legacyBounty={...unknown(),bounty:true,boss:true};
   assert.equal(run([legacyBounty,known()]).ap[0],10+ordinary);
-  assert.equal(run([legacyBounty,known()]).xp[0],67);
+  assert.equal(run([legacyBounty,known()]).xp[0],Math.round((35+31.6)*4.6));
 });
 
 test('固定対象外と全個体未設定を含む旧式の戦闘は従来通り', () => {
@@ -65,12 +65,12 @@ test('固定対象外と全個体未設定を含む旧式の戦闘は従来通�
     const group=[known(),{...unknown(),boss:true}];
     assert.equal(fixedBattleRewards(data,group,outside),null);
     assert.equal(run(group,outside).ap[0],boss);
-    assert.equal(run(group,outside).xp[0],183);
+    assert.equal(run(group,outside).xp[0],outside==='sand_tomb'?1063:183);
   }
   const allLegacy=[unknown(),{...unknown(),boss:true}];
   assert.equal(rewardsOf(allLegacy),null);
   assert.equal(run(allLegacy).ap[0],boss);
-  assert.equal(run(allLegacy).xp[0],190);
+  assert.equal(run(allLegacy).xp[0],Math.round(31.6*6*4.6));
 });
 
 test('湿原の勝利前セーブを再開しても、本番の精算でAP20だけを一度受け取る', () => {
@@ -90,7 +90,7 @@ test('湿原の勝利前セーブを再開しても、本番の精算でAP20だ�
   const resume=new GameSession({storage});
   const before=resume.game.party.map(m=>m.ap);
   const settlement=afterBattle(live,resume);
-  assert.ok(settlement.growth.every(({xp,ap})=>xp===67&&ap===20));
+  assert.ok(settlement.growth.every(({xp,ap})=>xp===Math.round(67*4.6)&&ap===20));
   const resumedAgain=new GameSession({storage});
   assert.deepEqual(resumedAgain.game.party.map(m=>m.ap),before.map(n=>n+20));
   assert.throws(()=>afterBattle(live,resumedAgain),/戦闘はまだ終わっていません/);

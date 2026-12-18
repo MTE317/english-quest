@@ -50,7 +50,7 @@ test('4地点の新遠征でのみ固定EXPが増え、AP・基礎値・旧戦�
  assert.deepEqual(bumped.ap,normal.ap);
  const fixed=fixedBattleRewards(data,b.enemies,site);
  assert.deepEqual(fixed,fixedBattleRewards(data,prior.enemies,site));
- assert.equal(bumped.xp[0],fixed.reduce((sum,x)=>sum+Math.round(x.exp*1.5),0));
+ assert.equal(bumped.xp[0],Math.round(fixed.reduce((sum,x)=>sum+Math.round(x.exp*1.5),0)*4.6));
 });
 test('同じ対象内でも賞金首と未設定報酬は別扱い',()=>{
  const g=newGame(), foe=makeEnemy(data,'slime',{dungeonId:site});

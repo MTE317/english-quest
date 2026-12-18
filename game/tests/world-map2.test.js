@@ -247,8 +247,9 @@ test('霧深い湿原は通常Lv6〜8・2〜3体、同時に複数の妨害役�
  const enemies=makeEncounter(d,id,3,()=>0,{season:d.seasons[0].id});
  assert.ok(enemies.some(e=>e.monsterId==='m02_001'));
  assert.deepEqual(fixedBattleRewards(d,enemies,id),[{exp:32,ap:10},{exp:35,ap:10}]);
- const result=battleRewards(d,s.game,createBattle(d,s.game,{enemies,seed:12}),{dungeonId:id});
- assert.ok(result.xp.every(x=>x===67));
+ const reference=fixture().s.game; // Isolate the reward contract from the earlier route's level-ups.
+ const result=battleRewards(d,reference,createBattle(d,reference,{enemies,seed:12}),{dungeonId:id});
+ assert.ok(result.xp.every(x=>x===Math.round(67*4.6)));
  assert.ok(result.ap.every(x=>x===20));
 });
 
@@ -282,7 +283,8 @@ test('封じられた貯水殿は湿原からだけ入り、Lv16〜17からLv18�
  }
  const early=makeEncounter(d,fortress.id,1,()=>0,{season:'spring'});
  assert.deepEqual(fixedBattleRewards(d,early,fortress.id),[{exp:57,ap:10}]);
- const earlyRewards=battleRewards(d,s.game,createBattle(d,s.game,{enemies:early,seed:12}),{dungeonId:fortress.id});
+ const reference=fixture().s.game;
+ const earlyRewards=battleRewards(d,reference,createBattle(d,reference,{enemies:early,seed:12}),{dungeonId:fortress.id});
  assert.ok(earlyRewards.xp.every(x=>x>0));
  assert.ok(earlyRewards.ap.every(x=>x===10));
 });
