@@ -31,7 +31,7 @@ const mean=(a,n)=>+(a/n).toFixed(4);
 function setup(t,star,{starter=false,style='previous',quality:gearQuality=quality}={}){
   const p=profiles.find(x=>x.star===t.rank&&x.id===(starter?'S0':'S2'));
   const {game}=fixture(data,{...p,lv:t.recommendedLevel,offset:star-t.rank,
-    ...(starter?{}:gearQuality==='prepared'?{rarities:[[0,100]],enh:[3],useful:0}:{rarities:[[0,100]],enh:[0],useful:0})
+    ...(starter?{}:gearQuality==='ready'?{rarities:[[2,100]],enh:[5],useful:.5}:gearQuality==='prepared'?{rarities:[[0,100]],enh:[3],useful:0}:{rarities:[[0,100]],enh:[0],useful:0})
   },{supplies:'starter-budget'});
   for(const prior of JOB_ARENA_TIERS.slice(0,t.rank-1)) grantArenaJobs(data,game,prior.id);
   assert(arenaCanChallenge(game,t.id));
