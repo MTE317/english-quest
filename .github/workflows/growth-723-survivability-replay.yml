@@ -1,0 +1,41 @@
+name: Growth earned party combat replay
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/growth-723-survivability-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [standard-65, standard-80, tactical-80]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: survivors-${{ matrix.scenario }}-control
+          path: snapshots
+          run-id: 50408212952
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Replay the same earned gear and combat stats
+        run: |
+          mkdir -p output
+          node game/verification/growth-723/survivability-replay.mjs snapshots/*.json > output/replay.jsonl
+          test -s output/replay.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: earned-survivors-${{ matrix.scenario }}
+          path: output/replay.jsonl
+          if-no-files-found: error
