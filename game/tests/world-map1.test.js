@@ -11,6 +11,7 @@ import { enemyDisplayOrders } from '../js/ui/battle-view.js';
 import { enemyIntent, stealableIds } from '../js/battle.js';
 import { enemySkillAllowed, spendEnemySkill } from '../js/monster-skills.js';
 import { buyGuildHabitat, guildHabitatInfo } from '../js/guild-habitat.js';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 
 const data = realGameData({ world: 'map1' });
 function fixture(gameData = data) {
@@ -37,6 +38,36 @@ function clear(s, d = data) {
 const survey = (s, dir) => surveyWorldExit(data,s,dir,s.run.worldVisit);
 const enter = (s, dir) => chooseWorldExit(data,s,dir,s.run.worldVisit);
 const step = (s,dir) => { assert.equal(survey(s,dir),null); return enter(s,dir); };
+
+test('★1のボス戦を保存再開すると、出発時の超過Lv補正で一度だけ精算する', async () => {
+  const live = await loadLiveData();
+  const {session, storage} = fixture(live);
+  start(session, '01', live);
+  clear(session, live);
+  surveyWorldExit(live, session, 'left', session.run.worldVisit);
+  chooseWorldExit(live, session, 'left', session.run.worldVisit);
+  win(session, live);
+  win(session, live);
+  startNextBattle(live, session);
+  assert.ok(session.run.battle.enemies.some(e => e.boss && e.lv === 7));
+  session.game.party[0].lv = 11;
+  session.run.battle.enemies.forEach(e => { e.hp = 0; });
+  session.run.battle.result = 'win';
+  session.save();
+
+  const legacyStorage = new MemoryStorage();
+  legacyStorage.m = new Map(storage.m);
+  const legacy = new GameSession({storage:legacyStorage});
+  legacy.updateRun(run => { delete run.overlevelDungeonXpRates; });
+  const previous = afterBattle(live, legacy).growth[0];
+  assert.ok(previous.xp > 0);
+
+  const resumed = new GameSession({storage});
+  const current = afterBattle(live, resumed).growth[0];
+  assert.ok(Math.abs(current.xp - previous.xp / 2) <= 0.5);
+  assert.equal(current.ap, previous.ap);
+  assert.equal(new GameSession({storage}).run.battle, null);
+});
 
 test('9地点で循環なし、最長4段。ストーンへの全方向と古城の専用入口は設計どおり', () => {
   const links = Object.fromEntries(data.worldRoutes.nodes.map(n => [n.key,Object.fromEntries(n.exits.map(e => [e.direction,e.to]))]));

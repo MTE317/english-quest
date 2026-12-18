@@ -48,6 +48,19 @@ test('新エリートのEXP・APは通常と同じ、レベル差はEXPだけ、
  g.party[1].hp=0;b.allies[2].statuses.petrify={turns:2};
  for(const i of [1,2]){assert.ok(reward(g,b).xp[i]>0);assert.equal(reward(g,b).ap[i],0);}
 });
+test('★帯超過はキャラごとのEXPだけにかかり、敵Lv補正と重なる', () => {
+  const g = fresh();
+  g.party.forEach((member, i) => { member.lv = 10 + i; });
+  const foes = [enemy('slime'), enemy('goblin_boss', {boss:true})];
+  foes.forEach(e => { e.lv = 10; });
+  const b = battle(g, foes);
+  const previous = battleRewards(data, g, b, {dungeonId:'windward_plain', dungeonXpRates:null});
+  const current = reward(g, b);
+  assert.deepEqual(previous.xp, [121, 121, 91, 61, 30, 0]);
+  assert.deepEqual(current.xp, [121, 61, 23, 6, 0, 0]);
+  assert.deepEqual(current.ap, previous.ap);
+});
+
 test('勝利前/勝利済み保存再開、出題補正、既存AP・XP保持、二重払いなし',()=>{
  const s=enter();s.game.party[0].ap=73;s.game.party[0].xp=3;
  s.run.battle.learningRewards={answers:2,total:1};s.run.battle.enemies[0].hp=0;s.run.battle.result='win';s.save();
