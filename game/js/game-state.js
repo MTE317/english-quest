@@ -25,14 +25,15 @@ import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './works
 
 export const PARTY_SIZE = 6;
 
-/** 新規作成と旧セーブへの加入で使う、データに沿った初期メンバー。 */
+/** 新規作成の初期メンバー。 */
 export function defaultPartySpecs(data) {
-  const names = data.balance.new_game?.party_names ?? ['アルス', 'ミーナ', 'セシリア', 'バルト', 'エルシア', 'オーウェン'];
-  const portraits = data.balance.new_game?.party_icons ?? ['human_01', 'human_02', 'human_04', 'human_07', 'human_06', 'human_03'];
+  const names = data.balance.new_game?.party_names ?? ['アルス', 'リタ', 'バルト', 'コレット', 'オーウェン', 'シェラ'];
+  const portraits = data.balance.new_game?.party_icons ?? ['human_01', 'human_02', 'human_07', 'human_04', 'human_03', 'human_06'];
+  const jobIds = data.balance.new_game?.party_jobs ?? ['warrior', 'knight', 'thief', 'white_mage', 'bard', 'black_mage'];
   const jobs = data.jobs.filter((job) => job.tier === 'base');
   return Array.from({ length: PARTY_SIZE }, (_, i) => ({
     name: names[i],
-    job: jobs.find((job) => job.id === data.balance.new_game?.party_jobs?.[i])?.id ?? jobs[i % jobs.length].id,
+    job: jobs.find((job) => job.id === jobIds[i])?.id ?? jobs[i % jobs.length].id,
     icon: data.icons.find(icon => icon.id === portraits[i])?.id ?? data.icons[i % data.icons.length]?.id ?? '',
   }));
 }
@@ -273,13 +274,16 @@ function expandLegacyParty(data, game) {
   const gear = [...(game.storage.gear ?? []), ...game.party.flatMap((member) => Object.values(member.equip ?? {}))];
   game.nextUid = Math.max(1, Number(game.nextUid) || 1,
     ...gear.map((item) => Number.isSafeInteger(item?.uid) ? item.uid + 1 : 1));
-  const specs = defaultPartySpecs(data);
+  const recruits = {
+    4: { name: 'エルシア', job: 'hunter', icon: 'human_06' },
+    5: { name: 'オーウェン', job: 'black_mage', icon: 'human_03' },
+  };
   const ids = new Set(game.party.map((member) => member.id));
   const canAct = partyCanAct(game);
   const added = [];
   while (game.party.length < PARTY_SIZE) {
     const index = game.party.length;
-    const member = createMember(data, game, specs[index], index);
+    const member = createMember(data, game, recruits[index], index);
     let idIndex = index + 1;
     while (ids.has(`m${idIndex}`)) idIndex += 1;
     member.id = `m${idIndex}`;
