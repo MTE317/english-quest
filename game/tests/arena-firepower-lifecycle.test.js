@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {availableJobs} from '../js/growth.js';
-import {JOB_ARENA_TIERS,JOB_ARENA_BOSS_VERSION,JOB_ARENA_VERSION,arenaCanChallenge,grantArenaJobs} from '../js/arena-jobs.js';
+import {JOB_ARENA_TIERS,JOB_ARENA_BOSS_VERSION,JOB_ARENA_VERSION,arenaBossRunAction,arenaCanChallenge,grantArenaJobs} from '../js/arena-jobs.js';
 import {makeEnemy,createBattle,nextTurn,prepareQuizAction,resolvePending,setPending,finishBattle} from '../js/battle.js';
 import {applyEnemyConcepts,activeEnemyConceptRevision} from '../js/enemy-concepts.js';
 import {enemyActionDataForRun,pinEnemyActionCounts} from '../js/enemy-action-order.js';
@@ -69,4 +70,23 @@ test('闘技場5階級：現在マスターから出現し、保存後もSTR・M
     assert.equal(s.game.catalog.defeats[t.enemyId],1);
   }
   assert.equal(availableJobs(data,s.game).length,50);
+});
+
+test('調整前に開始済みの闘技場戦闘は敵火力を保存し、新しい挑戦だけに調整値を使う',()=>{
+  const file=new URL('../verification/enemy-firepower/arena-adopted.json',import.meta.url);
+  const {changes}=JSON.parse(readFileSync(file,'utf8'));
+  for(const {id,stat,before,after} of changes){
+    const t=JOB_ARENA_TIERS.find(x=>x.enemyId===id);
+    const storage=new MemoryStorage();let s=new GameSession({storage});
+    s.startNew(createNewGame(data,defaultPartySpecs(data)));
+    for(const p of JOB_ARENA_TIERS.slice(0,t.rank-1))grantArenaJobs(data,s.game,p.id);
+    const b=begin(s,t,41);
+    assert.equal(b.enemies[0][stat],after);
+    b.enemies[0][stat]=before;
+    assert(s.save());s=new GameSession({storage});
+    assert.equal(s.run.battle.enemies[0][stat],before);
+    assert.equal(arenaBossRunAction(s.run),'keep');
+    s.rollbackRun(g=>recoverTownParty(data,g));
+    assert.equal(begin(s,t,41).enemies[0][stat],after);
+  }
 });

@@ -174,7 +174,21 @@ test('旧版キャッシュと現行版の敵マスターを別URLで提供し�
   assert.deepEqual(legacy,archived);
   assert.equal(JSON.parse(legacy).version,1);
   assert.equal(JSON.parse(current).version,JOB_ARENA_BOSS_VERSION);
-  assert.equal(createHash('sha256').update(current).digest('hex'),results.dataSha256);
+  const release=JSON.parse(readFileSync(new URL('../verification/enemy-firepower/arena-adopted.json',import.meta.url),'utf8'));
+  assert.equal(createHash('sha256').update(current).digest('hex'),release.dataSha256);
+  assert.equal(release.baseSha256,results.dataSha256,'旧測定の基準は上書きしない');
+  const restored=JSON.parse(current);
+  const seen=new Set();
+  for(const {id,stat,before,after} of release.changes){
+    assert.ok(['str','mag'].includes(stat)&&!seen.has(id+':'+stat));
+    seen.add(id+':'+stat);
+    const e=restored.bosses.find(b=>b.id===id);
+    assert.equal(e.stats[stat],after);
+    assert.equal(freshEnemy(JOB_ARENA_TIERS.find(t=>t.enemyId===id))[stat],after);
+    e.stats[stat]=before;
+  }
+  assert.equal(createHash('sha256').update(JSON.stringify(restored,null,2)+'\n').digest('hex'),results.dataSha256,
+    '調整台帳に記載されたSTR・MAG以外は同一');
   // loadLiveData はブラウザと同一のロード処理を実行するため、共有旧URLを誤参照するとここまで読み込めない。
   assert.equal(data.arenaBossVersion,JOB_ARENA_BOSS_VERSION);
   assert.ok(JOB_ARENA_TIERS.every(t=>data.monsters.has(t.enemyId)));

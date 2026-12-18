@@ -1,0 +1,13 @@
+{
+  "baseCommit": "f04ce897fd2a660a4685da8e611ea49bc8d990e4",
+  "baseSha256": "7305c51f017f1e27c6c858c182f429bffc1c8e9412bd049fe0f6e72f2eb88122",
+  "dataSha256": "07eb6a06ddc8622d5d2705110260d8d03212d18e61acda01c05cb326d007ad49",
+  "changes": [
+    {
+      "id": "job_trial_v2_1",
+      "stat": "str",
+      "before": 240,
+      "after": 180
+    }
+  ]
+}

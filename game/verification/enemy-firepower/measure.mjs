@@ -12,13 +12,15 @@ import { gearDef, maxHp, maxMp } from '../../js/character.js';
 import { equipmentWeight } from '../../js/equipment-weight.js';
 import { runBattle, seedFor } from '../difficulty-step5/replay-combat.mjs';
 
-const { values:v }=parseArgs({options:Object.fromEntries(['star','n','salt','scale','site','mode','lvs','rates','gaps','patch','focus','roles','stat','only-focus'].map(k=>[k,{type:'string'}]))});
+const { values:v }=parseArgs({options:Object.fromEntries(['star','n','salt','scale','site','mode','lvs','rates','gaps','patch','focus','roles','stat','only-focus','probe-kind'].map(k=>[k,{type:'string'}]))});
 const star=Number(v.star??5), n=Number(v.n??6), salt=Number(v.salt??0), mode=v.mode??'full';
 const acceptedRoles=v.roles?.split(',');
 const targetStat=v.stat??'both';
 assert(['both','str','mag'].includes(targetStat));
 const focused=v.focus?.split(',')??[];
 const changeOnlyFocus=v['only-focus']==='true';
+const probeKind=v['probe-kind']??'opening';
+assert(['opening','main','peak'].includes(probeKind));
 assert(!changeOnlyFocus||focused.length>0);
 const scale=(v.scale??'1,1.5,2,3,5,8').split(',').map(Number);
 const lvs=(v.lvs??'floor,ceiling').split(',').map(s=>s==='floor'?Math.max(1,(star-1)*10+1):s==='ceiling'?star*10:Number(s));
@@ -60,9 +62,10 @@ function enemies(node,f,k){
   return foe;
  });
 }
-function attackProbe(g,node,f,seed,k,enemyIndex,guard){
+function attackProbe(g,node,f,seed,k,enemyIndex,guard,isolate=null){
  const b=createBattle(data,g,{enemies:enemies(node,f,k),seed,firstBattle:true,canFlee:false});
- b.round=1;
+ b.round=isolate?2:1;
+ const enemy=b.enemies[enemyIndex];
  function queue(side,i){return {side,i,action:0};}
  if(guard){
   b.queue=g.party.map((_,i)=>queue('ally',i));
@@ -75,6 +78,15 @@ function attackProbe(g,node,f,seed,k,enemyIndex,guard){
  // Native damage & targeting; isolate a single enemy opportunity at full HP.
  // Queue editing is intentionally limited to this controlled diagnostic.
  b.queue=[queue('enemy',enemyIndex),...g.party.map((_,i)=>queue('ally',i))];
+ if(isolate){
+  const actual=enemy.skillProfile.skills.find(skill=>skill.id===isolate.id);
+  assert(actual,'isolated attack is missing from the actual profile');
+  const selected={...actual,when:{},priority:99};
+  if(selected.kind==='charge'){
+   enemy.redesignCharge={round:b.round,targets:g.party.map((_,i)=>i),skill:selected};
+   b.queue=[];
+  }else enemy.skillProfile={...enemy.skillProfile,skills:[selected]};
+ }
  const hp=g.party.map((_,i)=>battleMaxHp(data,g,b,i));let action=null;
  const hits=collectBattleHits(b,()=>nextTurn(data,g,b,{onEnemyAction:(i,n)=>{if(i===enemyIndex)action=n;}}));
  const results=new Map();
@@ -125,8 +137,14 @@ for(const node of nodes){
    if(mode==='probe'){
     for(const lv of lvs)for(const gap of gaps)for(const k of scale)for(const guard of [false,true])for(const [e] of f.foes.entries()){
      if(focused.length&&!focused.includes(foes[e]))continue;
-     const r=attackProbe(setup(lv,gap,true),node,f,seed,k,e,guard);
-     console.log(JSON.stringify({star,site:node.id,floor:f.floor,role,foes,lv,gap,k,seed,...r}));
+     const opponent=enemies(node,f,k)[e];
+     const options=probeKind==='opening'?[null]:[false,true].map(useMagic=>(opponent.skillProfile?.skills??[])
+       .filter(s=>['attack','charge'].includes(s.kind)&&Boolean(s.magic)===useMagic)
+       .sort((a,z)=>probeKind==='peak'?z.power-a.power:z.weight-a.weight||z.power-a.power)[0]).filter(Boolean);
+     for(const isolated of options){
+      const r=attackProbe(setup(lv,gap,true),node,f,seed,k,e,guard,isolated);
+      console.log(JSON.stringify({star,site:node.id,floor:f.floor,role,foes,lv,gap,k,seed,probeKind,attackId:isolated?.id??null,...r}));
+     }
     }
     continue;
    }

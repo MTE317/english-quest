@@ -1,0 +1,768 @@
+{
+  "before": [
+    {
+      "profile": "standard",
+      "seed": 701,
+      "battleLimit": 74,
+      "byTier": {
+        "1": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 15,
+            "normalDungeonFights": 10,
+            "trips": 3,
+            "minLevel": 4,
+            "weaponStars": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "gearStars": {
+              "1": 24
+            },
+            "enhanced": 1,
+            "questions": 28,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 240,
+              "mag": 109
+            }
+          },
+          {
+            "attempt": 2,
+            "win": true,
+            "allDungeonFights": 29,
+            "normalDungeonFights": 24,
+            "trips": 5,
+            "minLevel": 6,
+            "weaponStars": [
+              1,
+              2,
+              2,
+              1,
+              1,
+              1
+            ],
+            "gearStars": {
+              "1": 25,
+              "2": 14
+            },
+            "enhanced": 3,
+            "questions": 36,
+            "newJobs": 9,
+            "attackStats": {
+              "str": 240,
+              "mag": 109
+            }
+          }
+        ],
+        "2": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 44,
+            "normalDungeonFights": 39,
+            "trips": 6,
+            "minLevel": 7,
+            "weaponStars": [
+              2,
+              2,
+              2,
+              2,
+              1,
+              2
+            ],
+            "gearStars": {
+              "1": 13,
+              "2": 29
+            },
+            "enhanced": 4,
+            "questions": 40,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          },
+          {
+            "attempt": 2,
+            "win": false,
+            "allDungeonFights": 62,
+            "normalDungeonFights": 57,
+            "trips": 10,
+            "minLevel": 9,
+            "weaponStars": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              3
+            ],
+            "gearStars": {
+              "1": 6,
+              "2": 12,
+              "3": 25
+            },
+            "enhanced": 6,
+            "questions": 22,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          }
+        ],
+        "3": [],
+        "4": [],
+        "5": []
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 702,
+      "battleLimit": 74,
+      "byTier": {
+        "1": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 15,
+            "normalDungeonFights": 9,
+            "trips": 3,
+            "minLevel": 4,
+            "weaponStars": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "gearStars": {
+              "1": 23
+            },
+            "enhanced": 1,
+            "questions": 24,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 240,
+              "mag": 109
+            }
+          },
+          {
+            "attempt": 2,
+            "win": false,
+            "allDungeonFights": 29,
+            "normalDungeonFights": 23,
+            "trips": 5,
+            "minLevel": 6,
+            "weaponStars": [
+              2,
+              1,
+              2,
+              2,
+              2,
+              2
+            ],
+            "gearStars": {
+              "1": 22,
+              "2": 16
+            },
+            "enhanced": 0,
+            "questions": 26,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 240,
+              "mag": 109
+            }
+          },
+          {
+            "attempt": 3,
+            "win": true,
+            "allDungeonFights": 47,
+            "normalDungeonFights": 41,
+            "trips": 7,
+            "minLevel": 8,
+            "weaponStars": [
+              3,
+              2,
+              2,
+              3,
+              2,
+              3
+            ],
+            "gearStars": {
+              "1": 11,
+              "2": 19,
+              "3": 15
+            },
+            "enhanced": 5,
+            "questions": 43,
+            "newJobs": 9,
+            "attackStats": {
+              "str": 240,
+              "mag": 109
+            }
+          }
+        ],
+        "2": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 54,
+            "normalDungeonFights": 47,
+            "trips": 8,
+            "minLevel": 8,
+            "weaponStars": [
+              3,
+              2,
+              2,
+              3,
+              2,
+              3
+            ],
+            "gearStars": {
+              "1": 7,
+              "2": 18,
+              "3": 19
+            },
+            "enhanced": 5,
+            "questions": 21,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          },
+          {
+            "attempt": 2,
+            "win": false,
+            "allDungeonFights": 69,
+            "normalDungeonFights": 61,
+            "trips": 12,
+            "minLevel": 10,
+            "weaponStars": [
+              4,
+              2,
+              4,
+              4,
+              4,
+              4
+            ],
+            "gearStars": {
+              "1": 5,
+              "2": 11,
+              "3": 21,
+              "4": 9
+            },
+            "enhanced": 1,
+            "questions": 33,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          }
+        ],
+        "3": [],
+        "4": [],
+        "5": []
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 703,
+      "battleLimit": 74,
+      "byTier": {
+        "1": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 15,
+            "normalDungeonFights": 10,
+            "trips": 3,
+            "minLevel": 4,
+            "weaponStars": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "gearStars": {
+              "1": 24
+            },
+            "enhanced": 1,
+            "questions": 27,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 240,
+              "mag": 109
+            }
+          },
+          {
+            "attempt": 2,
+            "win": true,
+            "allDungeonFights": 29,
+            "normalDungeonFights": 24,
+            "trips": 5,
+            "minLevel": 6,
+            "weaponStars": [
+              2,
+              2,
+              1,
+              1,
+              1,
+              2
+            ],
+            "gearStars": {
+              "1": 24,
+              "2": 15
+            },
+            "enhanced": 3,
+            "questions": 43,
+            "newJobs": 9,
+            "attackStats": {
+              "str": 240,
+              "mag": 109
+            }
+          }
+        ],
+        "2": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 44,
+            "normalDungeonFights": 39,
+            "trips": 6,
+            "minLevel": 7,
+            "weaponStars": [
+              2,
+              2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "gearStars": {
+              "1": 18,
+              "2": 26
+            },
+            "enhanced": 5,
+            "questions": 25,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          },
+          {
+            "attempt": 2,
+            "win": false,
+            "allDungeonFights": 62,
+            "normalDungeonFights": 57,
+            "trips": 10,
+            "minLevel": 9,
+            "weaponStars": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "gearStars": {
+              "1": 8,
+              "2": 11,
+              "3": 24
+            },
+            "enhanced": 6,
+            "questions": 39,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          }
+        ],
+        "3": [],
+        "4": [],
+        "5": []
+      }
+    }
+  ],
+  "after": [
+    {
+      "profile": "standard",
+      "seed": 701,
+      "battleLimit": 74,
+      "byTier": {
+        "1": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 15,
+            "normalDungeonFights": 10,
+            "trips": 3,
+            "minLevel": 4,
+            "weaponStars": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "gearStars": {
+              "1": 24
+            },
+            "enhanced": 1,
+            "questions": 33,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 180,
+              "mag": 109
+            }
+          },
+          {
+            "attempt": 2,
+            "win": true,
+            "allDungeonFights": 29,
+            "normalDungeonFights": 24,
+            "trips": 5,
+            "minLevel": 6,
+            "weaponStars": [
+              1,
+              2,
+              2,
+              1,
+              1,
+              1
+            ],
+            "gearStars": {
+              "1": 25,
+              "2": 14
+            },
+            "enhanced": 3,
+            "questions": 38,
+            "newJobs": 9,
+            "attackStats": {
+              "str": 180,
+              "mag": 109
+            }
+          }
+        ],
+        "2": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 44,
+            "normalDungeonFights": 39,
+            "trips": 6,
+            "minLevel": 7,
+            "weaponStars": [
+              2,
+              2,
+              2,
+              2,
+              1,
+              2
+            ],
+            "gearStars": {
+              "1": 13,
+              "2": 29
+            },
+            "enhanced": 4,
+            "questions": 40,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          },
+          {
+            "attempt": 2,
+            "win": false,
+            "allDungeonFights": 62,
+            "normalDungeonFights": 57,
+            "trips": 10,
+            "minLevel": 9,
+            "weaponStars": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              3
+            ],
+            "gearStars": {
+              "1": 6,
+              "2": 12,
+              "3": 25
+            },
+            "enhanced": 6,
+            "questions": 22,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          }
+        ],
+        "3": [],
+        "4": [],
+        "5": []
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 702,
+      "battleLimit": 74,
+      "byTier": {
+        "1": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 15,
+            "normalDungeonFights": 9,
+            "trips": 3,
+            "minLevel": 4,
+            "weaponStars": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "gearStars": {
+              "1": 23
+            },
+            "enhanced": 1,
+            "questions": 33,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 180,
+              "mag": 109
+            }
+          },
+          {
+            "attempt": 2,
+            "win": true,
+            "allDungeonFights": 29,
+            "normalDungeonFights": 23,
+            "trips": 5,
+            "minLevel": 6,
+            "weaponStars": [
+              2,
+              1,
+              2,
+              2,
+              2,
+              2
+            ],
+            "gearStars": {
+              "1": 22,
+              "2": 16
+            },
+            "enhanced": 0,
+            "questions": 31,
+            "newJobs": 9,
+            "attackStats": {
+              "str": 180,
+              "mag": 109
+            }
+          }
+        ],
+        "2": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 44,
+            "normalDungeonFights": 38,
+            "trips": 6,
+            "minLevel": 7,
+            "weaponStars": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "gearStars": {
+              "1": 17,
+              "2": 27
+            },
+            "enhanced": 3,
+            "questions": 21,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          },
+          {
+            "attempt": 2,
+            "win": false,
+            "allDungeonFights": 62,
+            "normalDungeonFights": 55,
+            "trips": 10,
+            "minLevel": 9,
+            "weaponStars": [
+              3,
+              2,
+              3,
+              3,
+              3,
+              3
+            ],
+            "gearStars": {
+              "1": 5,
+              "2": 12,
+              "3": 27
+            },
+            "enhanced": 4,
+            "questions": 33,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          }
+        ],
+        "3": [],
+        "4": [],
+        "5": []
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 703,
+      "battleLimit": 74,
+      "byTier": {
+        "1": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 15,
+            "normalDungeonFights": 10,
+            "trips": 3,
+            "minLevel": 4,
+            "weaponStars": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "gearStars": {
+              "1": 24
+            },
+            "enhanced": 1,
+            "questions": 44,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 180,
+              "mag": 109
+            }
+          },
+          {
+            "attempt": 2,
+            "win": true,
+            "allDungeonFights": 29,
+            "normalDungeonFights": 24,
+            "trips": 5,
+            "minLevel": 6,
+            "weaponStars": [
+              2,
+              2,
+              1,
+              1,
+              1,
+              2
+            ],
+            "gearStars": {
+              "1": 24,
+              "2": 15
+            },
+            "enhanced": 3,
+            "questions": 48,
+            "newJobs": 9,
+            "attackStats": {
+              "str": 180,
+              "mag": 109
+            }
+          }
+        ],
+        "2": [
+          {
+            "attempt": 1,
+            "win": false,
+            "allDungeonFights": 44,
+            "normalDungeonFights": 39,
+            "trips": 6,
+            "minLevel": 7,
+            "weaponStars": [
+              2,
+              2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "gearStars": {
+              "1": 18,
+              "2": 26
+            },
+            "enhanced": 5,
+            "questions": 25,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          },
+          {
+            "attempt": 2,
+            "win": false,
+            "allDungeonFights": 62,
+            "normalDungeonFights": 57,
+            "trips": 10,
+            "minLevel": 9,
+            "weaponStars": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "gearStars": {
+              "1": 8,
+              "2": 11,
+              "3": 24
+            },
+            "enhanced": 6,
+            "questions": 39,
+            "newJobs": 0,
+            "attackStats": {
+              "str": 779,
+              "mag": 489
+            }
+          }
+        ],
+        "3": [],
+        "4": [],
+        "5": []
+      }
+    }
+  ]
+}

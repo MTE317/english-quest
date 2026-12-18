@@ -22,3 +22,13 @@ node --test game/tests/enemy-firepower-verification.test.js
 
 ## 最初の再現
 Lv17・★2装備・通常攻撃のみで、★5の通常戦は正答80%で35/36、95%で33/36勝（12地点の抽選例）。同条件で本ボスはいずれも0/12勝。これは報告された遊び方の再現であり、プレイ中の個別セーブやボス撃破を再現したものではない。敵が行動するまでに倒せるケースは、STR/MAGだけでは勝率への影響がない。以下の測定で、物理/魔法それぞれの撃破と防具更新の境界を切り分ける。
+
+## 再現：闘技場の実採用
+実測の概要・基準・保留箇所は [結果](RESULTS.md) に分離した。候補比較を再実行するときは、闘技場マスターを基準コミットのファイルに揃えてから、次の条件で実行する（採用後マスターに倍率を重ねない）。
+```sh
+TIERS=1 QUALITY=ready N=24 TACTICS=tactics ACCURACY=.8,.95 MULTIPLIERS=1,.75 AXIS=str SEED=4920000 \
+  node game/verification/enemy-firepower/arena.mjs > arena-holdout.json
+node game/verification/enemy-firepower/natural-run.mjs current standard 701 3 74 80 > arena-natural.json
+node game/verification/enemy-firepower/arena-natural-brief.mjs arena-before.json arena-after.json
+```
+自然進行の before/after は別々のマスターで同じ seed701–703。初回挑戦では基本8職の範囲、装備・技能・G・所持品は実際の進行から得たものだけ。開発者向けのワークフロー構成と生データは [測定時の固定ブランチ履歴](https://github.com/MTE317/english-quest/tree/532fad2b249cdbde3eb6cb08fea263689ccc9348/.github/workflows) と各 Actions アーティファクトに残した。レビュー後の普段のPRで実験を再実行しないよう、夜間専用トリガーは最終差分に含めない。

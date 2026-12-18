@@ -43,6 +43,7 @@ def battle(rows):
         yield {**dict(zip(keys,group)), 'trials':n,'wins':won,'winPct':round(won*100/n,3),
                'ci95Low':round(lo,3),'ci95High':round(hi,3),
                'unresolved':sum(x.get('outcome')=='timeout' for x in trials),
+               'zeroEnemyActWins':sum(x.get('outcome')=='win' and x.get('enemyActions')==0 for x in trials),
                'wipes':sum(x.get('outcome')=='wipe' for x in trials),
                'bossReached':sum(bool(x.get('bossReached')) for x in trials), **cells}
 
