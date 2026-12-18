@@ -602,7 +602,7 @@ function campaign(opts, seed) {
      &&(g.storage.materials.enchant_powder??0)>=enchantPowderCost(data,mode));
    if(first){
     const valid=Object.keys(first.affixes).find(key=>!rerollBlockReason(data,gearDef(data,first),first,key));
-    if(mode==='full')track('enchant',()=>enchant(data,g,first,null,workshopRng));
+    if(a.trips%3===0)track('enchant',()=>enchant(data,g,first,null,workshopRng));
     else if(valid)track('reroll',()=>reroll(data,g,first,valid,workshopRng));
    }
   }
