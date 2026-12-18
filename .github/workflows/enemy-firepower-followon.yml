@@ -90,7 +90,7 @@ jobs:
           SEED: ${{ matrix.seed }}
           EQ_ARENA_GEAR_TRACE: '1'
         run: |
-          node --max-old-space-size=3072 game/verification/enemy-concepts-step2/natural-run.mjs current "$PROFILE" "$SEED" 1 150 80 > out/arena-natural.json
+          node --max-old-space-size=3072 game/verification/enemy-firepower/natural-run.mjs current "$PROFILE" "$SEED" 1 150 80 > out/arena-natural.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

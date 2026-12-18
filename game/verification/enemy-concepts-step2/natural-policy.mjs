@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { withFirepower } from '../enemy-firepower/candidate.mjs';
 import { activeEnemyConceptRevision,applyEnemyConcepts } from '../../js/enemy-concepts.js';
 import { pinEnemyActionCounts,enemyActionDataForRun } from '../../js/enemy-action-order.js';
 import { goldJobUnlockActive } from '../../js/temple.js';
 import { arenaJobsActive,JOB_ARENA_TIERS,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,arenaCanChallenge,arenaCleared,grantArenaJobs } from '../../js/arena-jobs.js';
 import { assertExpeditionWeight } from '../../js/equipment-weight.js';
 import { createBattle,finishBattle,makeEnemy } from '../../js/battle.js';
-import { gearDef,maxHp,maxMp } from '../../js/character.js';
+import { maxHp,maxMp } from '../../js/character.js';
 import { recoverTownParty } from '../../js/town-recovery.js';
 import { recordMonsterDefeats } from '../../js/monster-knowledge.js';
 import { activeOnHitStacking } from '../../js/on-hit-status.js';
@@ -21,23 +20,7 @@ export function studyData(input,arm) {
  assert(arenaJobsActive(input)&&!goldJobUnlockActive(input),'public arena progression must disable the old job purchase');
  assert(input.balance.loot_refresh?.active===true,'drop-only workshop requires public loot');
  assert.equal(activeEnemyConceptRevision(input),1,'baseline must include the approved concepts');
- const dungeonOverlay=process.env.EQ_CAMPAIGN_DUNGEON_OVERLAY;
- if(dungeonOverlay)input=withFirepower(input,JSON.parse(readFileSync(dungeonOverlay,'utf8'))).data;
  const data={...input,balance:{...input.balance,player:{...input.balance.player}}};
- // Optional replay overlay for the released firepower comparison only.
- // Ratios are never silently added to a normal campaign.
- const overlay=process.env.EQ_CAMPAIGN_MASTER_OVERLAY;
- if(overlay){
-   const rows=JSON.parse(readFileSync(overlay,'utf8'));
-   data.monsters=new Map(input.monsters);
-   for(const row of rows){
-     const m=data.monsters.get(row.id);
-     assert(m?.arenaOnly&&Object.keys(row).every(k=>['id','str','mag'].includes(k)));
-     const fixedStats={...m.fixedStats};
-     for(const k of ['str','mag'])if(row[k]!=null){assert(Number.isInteger(row[k])&&row[k]>0);fixedStats[k]=row[k];}
-     data.monsters.set(row.id,{...m,fixedStats});
-   }
- }
  if(arm==='pre-concepts'){
    const old=JSON.parse(readFileSync(process.env.EQ683_PRE_BALANCE,'utf8').replace(/^\uFEFF/,''));
    data.balance.enemy_action_counts=old.enemy_action_counts??{};
@@ -99,7 +82,6 @@ export function arenaSample(data,session,campaign,{lex,studyStore,profile,rate,s
  if(!pool.length)return;
  assertExpeditionWeight(data,g,session.run);
  recoverTownParty(data,g);
- const beforeGear=process.env.EQ_ARENA_GEAR_TRACE==='1'?g.party.map(m=>Object.fromEntries(Object.entries(m.equip??{}).filter(([,x])=>x).map(([k,x])=>[k,{id:x.id,star:gearDef(data,x).star,rarity:x.rarity,enh:x.enh}]))):null;
  const before=[g.gold,Object.values(g.items).reduce((s,n)=>s+n,0),g.party.reduce((s,m)=>s+m.ap,0)];
  const entropy=seedFor('eq683-arena',seed,tier.rank,prev.length);
  const horizonMpBudget=horizonAllowance(data,g);
@@ -126,7 +108,7 @@ export function arenaSample(data,session,campaign,{lex,studyStore,profile,rate,s
  if(outcome.outcome!=='win')assert.equal(Object.values(session.game.items).reduce((s,n)=>s+n,0),before[1],'loss must roll back items');
  records.push({tier:tier.rank,battle:campaign.battles,trip:campaign.trips,lv,pool:pool.length,
   outcome:outcome.outcome,questions:outcome.questions,rounds:outcome.rounds,itemsUsed:outcome.itemsUsed,
-  enemyActions:outcome.enemyActions,...(beforeGear&&{gear:beforeGear,attackStats:{str:enemies[0].str,mag:enemies[0].mag}}),hpSpent:outcome.hpSpent,mpSpent:outcome.mpSpent,newJobs:unlocked.length});
+  enemyActions:outcome.enemyActions,hpSpent:outcome.hpSpent,mpSpent:outcome.mpSpent,newJobs:unlocked.length});
 }
 export function snapshot(data,g){
  const equipped=g.party.flatMap(m=>Object.values(m.equip??{}).filter(Boolean));

@@ -106,7 +106,7 @@ function run(g,node,f,seed,accuracy,k,normalOnly){
   if(h.damage>=h.maxHp&&h.down)group.oneHitKo++;
  }
  const {outcome,rounds,questions,hpSpent,mpSpent,hpRemainingPct,mpRemainingPct,guards,knockouts,openingKnockouts,enemyActions,blocked}=res;
- return {outcome,rounds,questions,hpSpent,mpSpent,hpRemainingPct,mpRemainingPct,guards,knockouts,openingKnockouts,hits:byType,
+ return {outcome,rounds,questions,hpSpent,mpSpent,hpRemainingPct,mpRemainingPct,guards,knockouts,openingKnockouts,enemyActions,blocked,hits:byType,
    weapons:g.party.map(m=>gearDef(data,m.equip.weapon).star)};
 }
 for(const node of nodes){
