@@ -1,0 +1,31 @@
+name: Growth synthetic upper tier lab
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-future-tier-lab.yml','game/verification/future-tier-lab/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-combat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        star: [8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir artifacts
+          node game/verification/future-tier-lab/run.mjs 8 ${{ matrix.star }} > artifacts/battles.jsonl
+          test "$(wc -l < artifacts/battles.jsonl)" -eq 225
+          gzip artifacts/battles.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: future-lab-star-${{ matrix.star }}
+          path: artifacts/
