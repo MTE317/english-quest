@@ -1,7 +1,7 @@
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { definitionWeight, usesEquipmentWeight } from './equipment-weight.js';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, equipmentAttackPreview, equipmentPerformance,
-  gearAffixValue, gearDef, gearFixedEffects, legacyEnchantTotals, slotAcceptsGear, STAT_LABEL } from './character.js?v=ultimate-rarity-2';
+  gearAffixValue, gearDef, equipmentRequiredLevel, gearFixedEffects, legacyEnchantTotals, slotAcceptsGear, STAT_LABEL } from './character.js?v=ultimate-rarity-2';
 import { equippedShieldType } from './skill-equipment.js?v=shield-skills-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { effectiveSkill, skillWeaponBlock } from './growth.js?v=ultimate-rarity-2';
@@ -79,7 +79,8 @@ export function equipmentEffectRows(data, member, gear) {
 export function equipmentMetadata(data, member, gear) {
   if (!gear) return '未装備';
   const def = gearDef(data,gear), grade = usesEquipmentWeight(member) ? null : aptitudeGrade(data,member.job,def);
-  return [rarityLabel(data,rarityOf(gear)),`★${def.star}`,`強化 +${gear.enh || 0}`,equipmentType(data,def),
+  const required = equipmentRequiredLevel(def, data);
+  return [rarityLabel(data,rarityOf(gear)),`★${def.star}`,required > 1 ? `必要Lv${required}` : '',`強化 +${gear.enh || 0}`,equipmentType(data,def),
     def.slot === 'weapon' ? (weaponHands(data,def,member.equipmentRulesGeneration)===2?'両手':'片手') : '', grade?`適性 ${grade}`:usesEquipmentWeight(member)?`重量 ${definitionWeight(data,def)}`:''].filter(Boolean).join(' ／ ');
 }
 const attackRows = [['normal','攻撃力'],['subNormal','サブ攻撃力'],['weaponBase','武技力'],['spell','魔力'],['heal','回復力']];

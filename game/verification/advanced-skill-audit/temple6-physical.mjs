@@ -17,6 +17,7 @@ const N=48;
 function fixture(job,{lv=28,star=5,count=1,enhance=0,resist=false,weak=false,low=false,recipient,legacy=false,dragon=false,highDef=false,lowOwn=false,shield=false,enemyId,weapon,dual=false,exactHp=false}={}){
   const specs=defaultPartySpecs(data);specs[0].job=recipient??job;
   const game=createNewGame(data,specs);const member=game.party[0];
+  member.lv=Math.max(lv,star*10-11); // Set up legal gear before restoring the measured combat Lv.
   const elig=[...data.equipment.values()].filter(x=>x.slot==='weapon'&&x.kind===(weapon??jobWeapon[job])&&!x.unique&&x.star===star);
   const item=elig.find(x=>canEquip(data,member,'weapon',makeGear(game,x.id)).ok);
   if(!item)return null;
