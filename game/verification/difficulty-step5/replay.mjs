@@ -11,6 +11,7 @@ import { MemoryStorage } from '../../tests/helpers.js';
 import { GameSession } from '../../js/save.js';
 import { maxHp, maxMp } from '../../js/character.js';
 import { createBattle } from '../../js/battle.js';
+import { horizonAllowance } from '../../js/horizon-skill-refresh.js';
 import { afterBattle, activeWorldEnemyCombatRules, chooseWorldBounty, continueRun, enterWorldFrontier, flushPendingLoot, returnItems,
   returnToTown, startNextBattle, startRun, travelWorldExit } from '../../js/dungeon.js';
 import { pinEnemyStatPreview, encounterStatsForRun } from '../../js/encounter-stat-preview.js';
@@ -51,10 +52,11 @@ function meta(snapshot,node,seed,accuracy) {
     seed,accuracy,siteId:node.id,siteName:node.name};
 }
 
-export function standalone(data,snapshot,node,formation,role,seed,accuracy,combat=activeWorldEnemyCombatRules(data)){
+export function standalone(data,snapshot,node,formation,role,seed,accuracy,combat=activeWorldEnemyCombatRules(data),{publishedNewBattle=false}={}){
   const g=fullParty(data,structuredClone(snapshot.game));
   const foes=prepareBenchmarkEnemies(formation.foes,{...combat,dungeonId:node.id,floor:formation.floor});
-  const b=createBattle(data,g,{enemies:foes,seed,firstBattle:true,canFlee:false});
+  const b=createBattle(data,g,{enemies:foes,seed,firstBattle:true,canFlee:false,
+    ...(publishedNewBattle?{horizonMpBudget:horizonAllowance(data,g)??null}:{})});
   const obs=runBattle(data,g,b,seed,accuracy/100,snapshot.profile);
   return {...meta(snapshot,node,seed,accuracy),mode:'battle',enemyClass:matchClasses[role],classSource:role,
     enemyIds:foes.map(e=>e.monsterId),eliteIds:foes.map(e=>e.eliteId??null),floor:formation.floor,
@@ -216,7 +218,7 @@ async function main() {
     profiles:{type:'string'}, compositions:{type:'string'}, diary:{type:'string',default:'both'},
     accuracy:{type:'string',default:'80'},mode:{type:'string',default:'both'},
     seeds:{type:'string',default:'12'}, 'route-seeds':{type:'string'}, 'shard-index':{type:'string',default:'0'},
-    'shard-count':{type:'string',default:'1'}, 'max-route-battles':{type:'string',default:'80'}
+    'shard-count':{type:'string',default:'1'}, 'max-route-battles':{type:'string',default:'80'},'published-new-battle':{type:'boolean',default:false}
   }});
   assert.equal(positionals.length,1,'Pass one .jsonl/.jsonl.gz snapshot file');
   assert(v.out,'Supply --out <rows.jsonl>');
@@ -227,7 +229,7 @@ async function main() {
   const shard=Number(v['shard-index']), shards=Number(v['shard-count']);
   assert(valid(seedCount)&&valid(routeCount)&&valid(maxBattles)&&valid(shards)&&Number.isInteger(shard)&&shard>=0&&shard<shards);
   const stars=numeric(v.stars), accuracies=numeric(v.accuracy);
-  assert(stars.length&&stars.every(capStar)&&accuracies.length&&accuracies.every(x=>[60,80,100].includes(x)));
+  assert(stars.length&&stars.every(capStar)&&accuracies.length&&accuracies.every(x=>[60,65,80,95,100].includes(x)));
   const include=(group,name)=>!group||group.split(',').includes(name);
   const snapshots=readSnapshots(positionals[0]).filter(s=>stars.includes(s.star)&&include(v.stages,s.stage)&&
     include(v.profiles,s.profile)&&include(v.compositions,s.composition)&&
@@ -263,7 +265,7 @@ async function main() {
       if (pools)for(const role of roles)for(const [i,formation] of pools[role].entries()){
         // Battle seeds are paired across accuracy/S-stage and compositions, without reusing the encounter RNG stream.
         const seed=seedFor(site.id,'single',role,i);
-        await write(output,standalone(data,p,site,formation,role,seed,accuracy,rules));rows++;
+        await write(output,standalone(data,p,site,formation,role,seed,accuracy,rules,{publishedNewBattle:v['published-new-battle']}));rows++;
       }
       if(route&&spendable>=live.worldRoutes.expeditionFee)for(let i=0;i<routeCount;i++){
         const seed=seedFor(site.id,'route',i);
