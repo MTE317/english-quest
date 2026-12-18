@@ -1,0 +1,43 @@
+name: Growth baseline after PR 723
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/growth-723-baseline.yml'
+      - 'game/verification/growth-723/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        policy: [beginner, fast, standard, collector, normal-only, tactical]
+        rate: [65, 80, 95]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run two independent native campaigns
+        env:
+          POLICY: ${{ matrix.policy }}
+          RATE: ${{ matrix.rate }}
+        run: |
+          set +e
+          status=0
+          for seed in 1501 1502; do
+            bash game/verification/growth-723/run.sh "$POLICY" "$RATE" "$seed" 1 220 "artifacts/$seed.json" || status=1
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: growth723-${{ matrix.policy }}-${{ matrix.rate }}
+          path: artifacts/*.json
+          if-no-files-found: error

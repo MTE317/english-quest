@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { targetKind } from '../../js/battle.js';
-import { gearDef, xpToNext } from '../../js/character.js';
+import { baseStat, computeStats, gearDef, xpToNext } from '../../js/character.js';
 import { availableJobs, changeJobAndRecommend, equipBlock, equipSkill, jobChangeFee, jobSkills,
   learnBlock, learnSkill, learnedSkillLevel } from '../../js/growth.js';
 import { goldJobUnlockFee, unlockJob } from '../../js/temple.js';
@@ -17,7 +17,11 @@ const tally=(map,key,count=1)=>{if(count)map[key]=(map[key]??0)+count;};
 export function armData(data,arm){
   assert(arms.includes(arm));
   // Guard against accidentally simulating the historical, inverted curve.
-  assert.deepEqual([9,10,16].map(lv=>xpToNext(data,lv)),[1013,1038,1200],'STEP4 needs production C-prime');
+  const progression = process.env.EQ_GROWTH_BASELINE === '723';
+  if (progression) assert.equal(arm, 'A', 'the #723 baseline does not apply historical economy variants');
+  assert.deepEqual([9,10,16].map(lv=>xpToNext(data,lv)),
+    progression ? [133,145,222] : [1013,1038,1200],
+    progression ? 'baseline requires the #723 thresholds' : 'historical STEP4 requires C-prime');
   // loadGameData caches the parsed object. Separate test inputs must not
   // share formulas or upgrade rows even in the same Node process.
   data={...data,balance:{...data.balance,loot:{...data.balance.loot}},skills:new Map(data.skills)};
@@ -50,7 +54,7 @@ const keys=(x)=>Object.keys(x).length>0;
 function state(data,g){
   return {gold:g.gold,ap:g.party.map(m=>m.ap),items:{...g.items},materials:{...g.storage.materials},
     jobs:[...new Set(g.party.flatMap(m=>[m.job,...(m.visitedJobs??[])]))],
-    members:g.party.map(m=>({job:m.job,jobs:[...(m.visitedJobs??[])],skills:knowledge(data,m),
+    members:g.party.map(m=>({job:m.job,...(process.env.EQ_GROWTH_BASELINE==='723' ? {base:Object.fromEntries(['hp','mp','str','dex','mag','mnd','def','res','spd','luk'].map(k=>[k,baseStat(data,m,k)])), stats:computeStats(data,m), hp:m.hp, mp:m.mp} : {}),jobs:[...(m.visitedJobs??[])],skills:knowledge(data,m),
       equipped:equipped(m),gear:Object.fromEntries(Object.entries(m.equip).flatMap(([slot,x])=>
         x?[[slot,{id:x.id,uid:x.uid,star:gearDef(data,x).star,enh:x.enh,rarity:x.rarity}]]:[]))})),
     levels:g.party.map(m=>m.lv)};
@@ -138,7 +142,7 @@ export function createEconomy(data,game,arm){
         gear=res.loot.gear.length, items=sparseDiff(old.items,g.items);
       pending.battleGold+=gold-bounty;pending.bountyGold+=bounty;pending.gear+=gear;
       for(const [id,count] of Object.entries(materials))tally(pending.materials,id,count);
-      write(at,'battleRewards',{gold,ap:res.growth.map(x=>x.ap),items,
+      write(at,'battleRewards',{gold,ap:res.growth.map(x=>x.ap),...(process.env.EQ_GROWTH_BASELINE==='723'?{xp:res.growth.map(x=>x.xp)}:{}),items,
         loot:{battleGold:gold-bounty,bountyGold:bounty,materials,gear},outcome:res.result,role});
     },
     finish(at,g,r){
