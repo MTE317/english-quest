@@ -1,0 +1,93 @@
+name: Enemy firepower arena and natural replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/enemy-firepower-followon.yml'
+      - 'game/verification/enemy-firepower/arena*.mjs'
+      - 'game/verification/enemy-firepower/adopted.json'
+      - 'data/arena_job_bosses_v2.json'
+permissions:
+  contents: read
+jobs:
+  arena:
+    if: github.head_ref == 'codex/dec18-enemy-firepower'
+    strategy:
+      fail-fast: false
+      matrix:
+        tier: [1, 2, 3, 4, 5]
+        quality: [common, prepared]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Repeat current arena and axis candidates
+        env:
+          TIERS: ${{ matrix.tier }}
+          QUALITY: ${{ matrix.quality }}
+          ACCURACY: .8,.95
+          TACTICS: normal,tactics
+        run: |
+          mkdir -p out
+          git rev-parse HEAD > out/revision.txt
+          export N=16 SEED=1259000
+          if [ "$TIERS" = 4 ]; then
+            export MULTIPLIERS=1,1.15,1.25 AXIS=str
+          elif [ "$TIERS" -le 2 ]; then
+            export MULTIPLIERS=1
+          else
+            export MULTIPLIERS=1,1.2
+          fi
+          PROBE=1 OUT=out/arena.json node game/verification/enemy-firepower/arena.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arena-firepower-${{ matrix.tier }}-${{ matrix.quality }}
+          path: out/
+  snapshot:
+    if: github.head_ref == 'codex/dec18-enemy-firepower'
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [standard, expert]
+        seed: [13, 29]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Current legal snapshots and expeditions
+        env:
+          PROFILE: ${{ matrix.profile }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          mkdir -p out
+          git rev-parse HEAD > out/revision.txt
+          EQ5_PREP=1 EQ_CAMPAIGN_COMMIT="$(git rev-parse HEAD)" \
+            node --max-old-space-size=3072 game/verification/difficulty-step5/snapshot-run.mjs "$PROFILE" "$SEED" 1 180 balanced main > out/snapshots.json
+          params=()
+          if [ -f game/verification/enemy-firepower/adopted.json ]; then params=(--patch game/verification/enemy-firepower/adopted.json); fi
+          node --max-old-space-size=3072 game/verification/enemy-firepower/stages.mjs \
+            out/snapshots.json --n 2 --route 2 --salt 923 --rate 80 "${params[@]}" > out/stages.jsonl
+          python game/verification/enemy-firepower/report.py battle out/stages.jsonl --out out/stages.csv
+      - name: Arena win from new game, no supplied resources
+        env:
+          PROFILE: ${{ matrix.profile }}
+          SEED: ${{ matrix.seed }}
+          EQ_ARENA_GEAR_TRACE: '1'
+        run: |
+          node --max-old-space-size=3072 game/verification/enemy-concepts-step2/natural-run.mjs current "$PROFILE" "$SEED" 1 150 80 > out/arena-natural.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firepower-natural-${{ matrix.profile }}-${{ matrix.seed }}
+          path: out/

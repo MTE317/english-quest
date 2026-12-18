@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: enemy-firepower-${{ github.event.pull_request.number }}
+  group: enemy-firepower-${{ github.event.pull_request.head.sha }}
   cancel-in-progress: true
 jobs:
   measure:
