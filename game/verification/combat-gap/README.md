@@ -1,0 +1,14 @@
+# 装備★差、行動順、防具の検証
+開始時のmainは `f04ce897fd2a660a4685da8e611ea49bc8d990e4`。#719は当時未マージ（比較の再利用のみ、闘技場の提案値は基準に含めない）。
+
+比較用スクリプト。通常の遠征には読み込まれない。障害は (1) 敵が行動する前に終了、(2) 行動後に同程度の防具で倒れる、(3) 状態異常で対応不能、に分ける。STR/MAG、早い非ボス1体のSPD、対象防具DEF・RESは検証プロセス内に限り変更。試験で敵HPと本来の行動回数を変えない。個体を固定した一撃のプローブだけは初期キューを用意するので、自然な発動頻度とは別資料。
+
+```sh
+for row in 'current 1 1' 'speed 2 1' 'armor 1 1.5' 'both 2 1.5'; do
+  read -r arm speed armor <<<"$row"
+  node game/verification/combat-gap/measure.mjs --star 5 --site map5_sealed_corridor,map5_abandoned_foundry --roles normal,boss --n 7 --lvs 41,50 --gaps 3,2,1,0 --rates 80,95 --scale 1 --salt 482 --speed "$speed" --armor-step "$armor" > "$arm.jsonl"
+done
+python game/verification/combat-gap/summarize.py current.jsonl speed.jsonl armor.jsonl both.jsonl
+```
+
+防具は頭・体・腕の公開DEF/RESに対して装備★3を据置き、上の★1刻みを `armor-step` 倍（既存の装備個体に書き戻さない）。軽・中・重の着用ルールを保持。試験上のSPDは最速のスロット1つに限るため、同名が複数いる場合に敵マスター全体を変える案とは区別する。負傷・回復はネイティブ処理に任せ、有効な回復が観測された技能・道具の行動を数える。役割の入力到達数は初巡の戦士・騎士・白魔道士への入力機会の数。合成固定装備と実取得状態は分離し、固定装備をS0〜S3と読み替えない。

@@ -56,13 +56,14 @@ function ensureAction(data,g,b,options,action) {
   return action;
 }
 
-export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null}={}) {
+export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null, normalOnly=false, observeDirectHit=null}={}) {
   const answers=rngFor(seed^0x5f3759df);
   const cost=emptyCost(), advanced=profile!=='beginner', expert=profile==='expert';
   const entry=remaining(data,g,b);
   const extra={guardWindows:0,alchemyAttempts:0,alchemyUsed:0};
-  let visibleWarningInputs=0, warningGuardReplacements=0;
+  let visibleWarningInputs=0, warningGuardReplacements=0, openingSupportTurns=0, heals=0;
   let questions=0,correct=0,initialHpLost=0,enemyActions=0,firstQuestion=false,ticks=0;
+  let openingKnockouts=0;
   const blacklisted=new Set(), openingOrder=priorityDiagnostic?[]:null;
   let enemiesBeforeFirstAlly=0, beforeFirstInputHpLost=0, beforeFirstInputKnockouts=0, firstInputStarted=false;
   function observe(fn,hasItem=false) {
@@ -70,6 +71,10 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
     const prior=b.log.slice();
     let result;
     for (const hit of collectBattleHits(b,()=>{result=fn();})) {
+      if(hit.target.side==='ally'&&hit.source?.direct&&hit.source.side==='enemy'&&observeDirectHit){
+        observeDirectHit(hit,{round,fullHp:hp[hit.target.i]===battleMaxHp(data,g,b,hit.target.i),
+          maxHp:battleMaxHp(data,g,b,hit.target.i),down:g.party[hit.target.i].hp===0});
+      }
       if (hit.target.side!=='enemy'||hit.source?.side!=='ally')continue;
       if (['weak','strongWeak'].includes(hit.effectiveness))cost.weaknessHits++;
       if (['resist','immune'].includes(hit.effectiveness))cost.resistedHits++;
@@ -85,7 +90,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
         beforeFirstInputHpLost+=lost;
         if(hp[i]>0&&m.hp<=0)beforeFirstInputKnockouts++;
       }
-      if(hp[i]>0&&m.hp<=0)cost.knockouts++;
+      if(hp[i]>0&&m.hp<=0){cost.knockouts++;if(round<=1&&b.round<=1)openingKnockouts++;}
     }
     if(items)consumeCost(data,cost,items,g.items);
     return result;
@@ -99,43 +104,50 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
     if(!turn)break;
     if(!observe(()=>prepareQuizAction(data,g,b)))continue;
     const i=b.turn.i, raw=actionOptions(data,g,b,i), key=id=>[i,id].join(':');
+    if(b.round===1&&g.party[i].job&&['warrior','knight','white_mage'].includes(g.party[i].job))openingSupportTurns++;
     const options={...raw,skills:raw.skills.filter(x=>!blacklisted.has(key(x.skill.id))&&!inputNeedsSelection(x))};
-    let action=chooseAction(data,g,b,options,{supportAware:advanced});
-    action=branchAction(data,g,b,options,action,{guard:advanced,alchemy:expert},extra);
-    if(advanced&&options.ultimate&&!options.ultimate.reason&&!blacklisted.has(key(options.ultimate.skill.id))
-      && options.ultimate.skill.kind==='attack' && ['attack','skill'].includes(action.type)&&
-      (action.type==='attack'||data.skills.get(action.skillId)?.kind==='attack')&&b.enemies.some(e=>e.hp>0&&e.boss)) {
-      const ultimate=ensureAction(data,g,b,options,{type:'skill',skillId:options.ultimate.skill.id,target:b.enemies.findIndex(e=>e.hp>0&&e.boss)});
-      if(ultimate)action=ultimate;
-    }
-    action=ensureAction(data,g,b,options,action)??{type:'attack',target:firstLive(b)};
-    // Opt-in STEP6 controlled policy tests. Ordinary STEP5 calls use the unchanged action above.
-    if(priorityDiagnostic?.guardOpening&&b.round===1&&b.enemies.some(e=>e.boss&&!e.bounty)&&['attack','skill'].includes(action.type)){
-      const skill=action.skillId&&data.skills.get(action.skillId);
-      if(!skill||['attack','fixed_damage','delayed'].includes(skill.kind))action={type:'redesignGuard'};
-    }
-    if(priorityDiagnostic?.guardOnVisibleWarning && b.enemies.some(e=>e.hp>0&&enemyIntent(data,e,b.round).warning)){
-      visibleWarningInputs++;
-      const skill=action.skillId&&data.skills.get(action.skillId);
-      const existingGuard=b.allies[i].redesignGuard;
-      if(['attack','skill'].includes(action.type)&&(!skill||['attack','fixed_damage','delayed'].includes(skill.kind))
-          &&g.party[i].hp/battleMaxHp(data,g,b,i)<.70&&!(existingGuard?.through>=b.round)){
-        action={type:'redesignGuard'};
-        warningGuardReplacements++;
+    let action;
+    if(normalOnly)action={type:'attack',target:firstLive(b)};
+    else {
+      action=chooseAction(data,g,b,options,{supportAware:advanced});
+      action=branchAction(data,g,b,options,action,{guard:advanced,alchemy:expert},extra);
+      if(advanced&&options.ultimate&&!options.ultimate.reason&&!blacklisted.has(key(options.ultimate.skill.id))
+        && options.ultimate.skill.kind==='attack' && ['attack','skill'].includes(action.type)&&
+        (action.type==='attack'||data.skills.get(action.skillId)?.kind==='attack')&&b.enemies.some(e=>e.hp>0&&e.boss)) {
+        const ultimate=ensureAction(data,g,b,options,{type:'skill',skillId:options.ultimate.skill.id,target:b.enemies.findIndex(e=>e.hp>0&&e.boss)});
+        if(ultimate)action=ultimate;
       }
-    }
-    if(priorityDiagnostic?.prioritizeBoss&&['attack','skill'].includes(action.type)){
-      const skill=action.skillId&&data.skills.get(action.skillId);
-      const boss=b.enemies.findIndex(e=>e.hp>0&&e.boss&&!e.bounty);
-      if(boss>=0&&(!skill||['attack','fixed_damage','delayed'].includes(skill.kind)))
-        action=ensureAction(data,g,b,options,{...action,target:boss})??action;
+      action=ensureAction(data,g,b,options,action)??{type:'attack',target:firstLive(b)};
+      // Opt-in STEP6 controlled policy tests. Ordinary STEP5 calls use the unchanged action above.
+      if(priorityDiagnostic?.guardOpening&&b.round===1&&b.enemies.some(e=>e.boss&&!e.bounty)&&['attack','skill'].includes(action.type)){
+        const skill=action.skillId&&data.skills.get(action.skillId);
+        if(!skill||['attack','fixed_damage','delayed'].includes(skill.kind))action={type:'redesignGuard'};
+      }
+      if(priorityDiagnostic?.guardOnVisibleWarning && b.enemies.some(e=>e.hp>0&&enemyIntent(data,e,b.round).warning)){
+        visibleWarningInputs++;
+        const skill=action.skillId&&data.skills.get(action.skillId);
+        const existingGuard=b.allies[i].redesignGuard;
+        if(['attack','skill'].includes(action.type)&&(!skill||['attack','fixed_damage','delayed'].includes(skill.kind))
+            &&g.party[i].hp/battleMaxHp(data,g,b,i)<.70&&!(existingGuard?.through>=b.round)){
+          action={type:'redesignGuard'};
+          warningGuardReplacements++;
+        }
+      }
+      if(priorityDiagnostic?.prioritizeBoss&&['attack','skill'].includes(action.type)){
+        const skill=action.skillId&&data.skills.get(action.skillId);
+        const boss=b.enemies.findIndex(e=>e.hp>0&&e.boss&&!e.bounty);
+        if(boss>=0&&(!skill||['attack','fixed_damage','delayed'].includes(skill.kind)))
+          action=ensureAction(data,g,b,options,{...action,target:boss})??action;
+      }
     }
     if(openingOrder&&b.round===1)openingOrder.push({side:'ally',slot:i,action:action.type});
     firstInputStarted=true;
     setPending(b,action,{wordId:'step5-verification-only'});
     const ok=answers()<accuracy;
     const alchemyBefore=cost.alchemyUsed;
+    const hpAtChoice=g.party.map(m=>m.hp);
     const result=observe(()=>resolvePending(data,g,b,ok),action.type==='item'||action.type==='skill');
+    if((action.type==='item'||action.type==='skill')&&!result?.blocked&&g.party.some((m,j)=>m.hp>hpAtChoice[j]))heals++;
     if(result?.blocked){
       cost.blocked++;
       if(action.type!=='skill')throw Error('Blocked non-skill: '+result.blocked);
@@ -148,7 +160,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
     extra.alchemyUsed+=cost.alchemyUsed-alchemyBefore;
   }
   const ending=remaining(data,g,b);
-  return {...cost,enemyActions,...(priorityDiagnostic?{enemiesBeforeFirstAlly,openingOrder,beforeFirstInputHpLost,beforeFirstInputKnockouts,beforeFirstInputHpLostPct:entry.hpMax?100*beforeFirstInputHpLost/entry.hpMax:null,visibleWarningInputs,warningGuardReplacements}:{}),rounds:b.round,questions,correct,
+  return {...cost,enemyActions,openingKnockouts,openingSupportTurns,heals,...(priorityDiagnostic?{enemiesBeforeFirstAlly,openingOrder,beforeFirstInputHpLost,beforeFirstInputKnockouts,beforeFirstInputHpLostPct:entry.hpMax?100*beforeFirstInputHpLost/entry.hpMax:null,visibleWarningInputs,warningGuardReplacements}:{}),rounds:b.round,questions,correct,
     outcome:b.result==='win'?'win':b.result==='lose'?'loss':b.result==='fled'?'fled':'timeout',
     initialDamagePct:entry.hpMax?100*initialHpLost/entry.hpMax:null,initialHpLost,
     hpBefore:entry.hp,hpAfter:ending.hp,hpMax:ending.hpMax,mpBefore:entry.mp,mpAfter:ending.mp,mpMax:ending.mpMax,
