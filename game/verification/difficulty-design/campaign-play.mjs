@@ -21,7 +21,7 @@ import { aptitudeGrade, canEquip, computeStats, equipRecommended, gearDef, maxHp
 import { availableJobs, jobSkills, changeJob, commonBlock, learnCommon, equipBlock, equipSkill, jobChangeFee, learnAndEquipSkill, learnBlock, learnedSkillLevel, usedSkillLevel, unequipSkill, upgradeSkill, upgradeSkillBlock } from '../../js/growth.js';
 import { goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';
 import { availableAlchemyRecipes, brew, canBrew, dismantle, enhance, enhanceQuote, enchant, reroll } from '../../js/workshop.js';
-import { availableStones } from '../../js/workshop-materials.js';
+import { availableStones, enchantPowderCost } from '../../js/workshop-materials.js';
 import { buyItem, itemShopStock, sellGear, sellPrice } from '../../js/town.js';
 import { drawStudyReward, journalStatus, recordStudy } from '../../js/study-journal.js';
 import { chooseAction } from '../../../sim/balance.mjs';
@@ -30,7 +30,7 @@ import { publicMonsterReward } from '../../js/monster-rewards.js';
 import { facilityLevel, workshopEnhanceCap } from '../../js/facilities.js';
 import { guildPointBase } from '../../js/guild-points.js';
 import { recoverTownParty } from '../../js/town-recovery.js';
-import { rerollBlockReason } from '../../js/enchantment-roll.js';
+import { enchantCost, rerollBlockReason } from '../../js/enchantment-roll.js';
 import { LOOT_FORMULAS } from '../../js/loot.js';
 import { installIntroEquipmentTrial } from '../../js/intro-equipment-trial.js';
 import { equipmentWeight } from '../../js/equipment-weight.js';
@@ -596,10 +596,13 @@ function campaign(opts, seed) {
     if(q?.unlocked&&item.enh<(target>=2?5:3)&&g.gold-q.price>=500&&wanted>=1&&availableStones(g,q.stone)>=q.stone.count
        &&(!q.basicMaterials||q.basicMaterials.options.length))track('enhance',()=>enhance(data,g,item,workshopRng));
    }
-   const first=chosen.find(item=>Object.keys(item.affixes??{}).length&&item.dropRarityGeneration&&g.gold>=650&&g.storage.materials.enchant_powder>=3);
+   const mode=a.trips%3===0?'full':'value';
+   const first=chosen.find(item=>Object.keys(item.affixes??{}).length&&item.dropRarityGeneration
+     &&g.gold>=enchantCost(data,gearDef(data,item),mode)
+     &&(g.storage.materials.enchant_powder??0)>=enchantPowderCost(data,mode));
    if(first){
     const valid=Object.keys(first.affixes).find(key=>!rerollBlockReason(data,gearDef(data,first),first,key));
-    if(a.trips%3===0)track('enchant',()=>enchant(data,g,first,null,workshopRng));
+    if(mode==='full')track('enchant',()=>enchant(data,g,first,null,workshopRng));
     else if(valid)track('reroll',()=>reroll(data,g,first,valid,workshopRng));
    }
   }
