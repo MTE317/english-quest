@@ -5,6 +5,7 @@ import { readFile,writeFile,unlink } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { arms } from '../enemy-concepts-step2/natural-policy.mjs';
+import { arms as survivabilityArms } from './survivability.mjs';
 const [arm='current',profile='standard',start='1',count='1',cap='300',rate='80']=process.argv.slice(2);
 assert(arms.includes(arm)&&['beginner','standard','expert'].includes(profile));
 assert([start,count,cap].every(x=>/^[1-9]\d*$/.test(x))&&['65','80','95'].includes(rate));
@@ -63,6 +64,15 @@ if (process.env.EQ_GROWTH_BASELINE==='723') {
  }
 }
 once('base',' const kept=new Set(), known=new Set(), prestigious=new Map(), found=new Set();',' a.eq683={arm:process.env.EQ683_ARM,arena:[],arrival:{},initial:snapshot(data,s.game)};\n const kept=new Set(), known=new Set(), prestigious=new Map(), found=new Set();');
+if (process.env.EQ_GROWTH_SURVIVABILITY) {
+ assert(survivabilityArms.includes(process.env.EQ_GROWTH_SURVIVABILITY));
+ assert.equal(process.env.EQ_GROWTH_BASELINE,'723');
+ once('twelve','studyData(withStones(baseData,process.env.EQ12_ARM),process.env.EQ683_ARM)',
+  'survivabilityData(studyData(withStones(baseData,process.env.EQ12_ARM),process.env.EQ683_ARM),process.env.EQ_GROWTH_SURVIVABILITY)');
+ src.base="import {survivabilityData} from '../growth-723/survivability.mjs';\n"+src.base;
+ once('four',"'--trace-entry','--progress'", "'--trace-entry','--progress','--star-entry-snapshots=1,2,3,4,5,6,7'");
+ once('base','a.eq683={arm:process.env.EQ683_ARM,', 'a.eq683={arm:process.env.EQ683_ARM,survivability:process.env.EQ_GROWTH_SURVIVABILITY,');
+}
 once('base',' function town() {\n  const g=s.game;',' function town() {\n  arenaSample(data,s,a,{lex,studyStore,profile:opts.profile,rate:opts.rate,seed});\n  const g=s.game;');
 once('base','   const node=byId.get(r.dungeonId), star=node.rank;','   const node=byId.get(r.dungeonId), star=node.rank;\n   a.eq683.arrival[star]??=snapshot(data,s.game);');
 once('base',' return a;\n}'," a.eq683.final=snapshot(data,s.game);\n assert(!a.policy?.crafted&&!a.policy?.jobUnlock,'legacy craft or job purchase occurred');\n return a;\n}");
