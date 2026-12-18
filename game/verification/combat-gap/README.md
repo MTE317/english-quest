@@ -17,3 +17,19 @@ python game/verification/combat-gap/summarize.py current.jsonl speed.jsonl armor
 - 追試の行動順：上記と同じ2地点、`--roles normal --n 4 --lvs 41 --gaps 2,0 --rates 80 --scale 1,2 --mode skills --salt 701`、SPD係数を1、2、4で対照。
 - 一撃：`--star 5 --n 2 --mode probe --probe-kind main --gaps 2,1,0 --scale 1,2,3,4 --roles boss`。防具の基礎値は `--armor-linear 0`／`0.25`／`0.5`／`1`（★3を据え置く線形補正）で比較。試行の装備重量区分を個別出力し、武器・外套・装飾とLvを固定。一撃の比較は同じ敵・技・対象枠・乱数で命中した対を集計する。
 - ★2装備での★5再現：`--star 5 --roles normal,boss --n 3 --lvs 17 --gaps 3 --rates 80,95 --scale 1 --mode repro`。
+
+## 闘技場
+闘技場の合成比較は現行数字を読み込む基準mainにこの診断を置いて実行する。先行する階級の解放で取得可能な職と、該当階級の初勝利前に購入できる範囲の道具を使用。固定装備はその時期に6人分を自然入手した状態とは別に扱う。
+
+```sh
+for grade in common prepared ready; do
+  N=24 QUALITY=$grade MULTIPLIERS=1 OUT="baseline-$grade.json" \
+    node game/verification/combat-gap/arena.mjs
+done
+for axis in spd def res; do
+  N=12 QUALITY=ready AXIS=$axis MULTIPLIERS=.75,1,1.25 OUT="axes-$axis.json" \
+    node game/verification/combat-gap/arena.mjs
+done
+```
+
+乱数の起点901000を共通化する。初期装備・同★コモン・コモン+3・レア+5の結果を混ぜない。0/12・0/24は勝率0〜5%の確証ではない。初勝利前の実取得の追試は本体の自然進行ラッパーを使い、闘技場再挑戦上限3に達したケースは打ち切りと区別。
