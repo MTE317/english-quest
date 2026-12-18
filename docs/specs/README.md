@@ -30,7 +30,8 @@
 
 - **旧設計**：[ジョブの解放時期に応じた★1〜7の装備再設計案](../design/job-equipment-lineup-proposal.md)
 - [戦闘報酬・採取・装備制作の再設計案](../design/reward-gathering-crafting-redesign-20261210.md) · [MAP1序盤の統合レシピ・6人収支試算（設計）](../design/map1-equipment-economy-proposal.md)
-- **未実装・要判断**：MAP6以降の内部、装備ラインナップの追加、旧素材の換算・補償など。確認が必要な点は[未解決事項](OPEN-ISSUES.md)にまとめる。
+- **新規の設計案（未実装）**：[MAP6〜20ワールドマップ拡張・基本設計案（2026-12-19）](../design/world-map6-20-proposal-20261219.md) — 全20MAP・123地点、★1〜12、地域間接続とボス配置。MAP6以降の内部方向・通常敵候補には再構成した暫定案を含み、実装前に照合する。
+- **未実装・要判断**：MAP6以降の詳細・装備ラインナップの追加、旧素材の換算・補償など。確認が必要な点は[未解決事項](OPEN-ISSUES.md)にまとめる。
 - **段階的に採用した設計**：#301の防具等の設計は、[#334](https://github.com/MTE317/english-quest/pull/334)・[#340](https://github.com/MTE317/english-quest/pull/340)を経て[#349](https://github.com/MTE317/english-quest/pull/349)で防具世代1を有効化。#411は設計、[#412](https://github.com/MTE317/english-quest/pull/412)が素材・制作の実装。元の設計表は当時の判断根拠で、すべての提案値が採用されたわけではない。
 - **地域・配置の履歴**：[MAP1〜5導入台帳](equipment-and-world-progression-20261206.md)、[MAP1初版](world-map1-implementation.md)、[MAP2〜5の設計](world-map-regions-2-5.md)、[地図と接続の再設計](world-map-expansion.md)、[先行の7地点](world-region1.md)、[旧ワールドストーン](world-journey.md)。現在の敵編成は [STEP6の反映記録](../design/world-enemy-redesign-step6-20261207/README.md) と [実装データ](../../data/world_enemy_redesign.json) を優先。
 - **旧システム**：[全体概要](../game-overview.md)、[旧チェックリスト](../checklist.md)、[戦闘・職の旧設計](game-system.md)、[学習施設](learning-rank.md)、[依頼と経済](quests-economy.md)、[エンドゲーム](endgame.md)。旧冒険者ランク・名声、JP、月会費、訓練、昇格試験、依頼掲示板、旧武器熟練度は新規プレイの根拠にしない。
