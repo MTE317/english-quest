@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
+import {profiles,fixture} from '../verification/star-winrate/measure.mjs';
+import {makeGear,canEquip,affixSum} from '../js/character.js';
+import {dropRefreshPool} from '../js/drop-refresh.js';
+import {introTrialRow} from '../js/intro-equipment-trial.js';
+import {createBattle,allyStatusChance} from '../js/battle.js';
+
+test('earned-pool fixed status resistance applies to its own status and stacks with earned rolls',async()=>{
+ const d=await loadLiveData(),p=profiles.find(x=>x.star===5&&x.stage===1);
+ const g=fixture(d,{...p,lv:41,offset:-1,rarities:[[0,100]],enh:[0],useful:0}).game;
+ const m=g.party[0], b=createBattle(d,g,{enemies:[],seed:1});
+ m.equip.accessory1=null;
+ const chance=(id,stats)=>allyStatusChance(d,g,b,0,id,.60,stats);
+ const before=chance('seal'), other=chance('sleep');
+ const f=dropRefreshPool(d,5).flatMap(x=>x.defs).find(f=>f.id==='resist_s5_status_res_seal');
+ assert(f,'real published drop pool should contain this item');
+ const item=makeGear(g,f.id,{armorRulesGeneration:f.armorStatus?1:undefined});
+ if(introTrialRow(d,f.id))item.introEquipmentTrial=1;
+ assert(canEquip(d,m,'accessory1',item).ok);
+ m.equip.accessory1=item;
+ assert.equal(affixSum(m,'STATUS_RES:seal',d),27);
+ assert(Math.abs(before-chance('seal')-.60*.27)<1e-8);
+ assert.equal(chance('sleep'),other);
+ const gReload=JSON.parse(JSON.stringify(g));
+ assert.equal(allyStatusChance(d,gReload,JSON.parse(JSON.stringify(b)),0,'seal',.60),chance('seal'));
+ item.affixes['STATUS_RES:seal']=5;
+ assert.equal(affixSum(m,'STATUS_RES:seal',d),32);
+ assert(Math.abs(before-chance('seal')-.60*.32)<1e-8);
+ const saturated=chance('seal',{statusResist:1});
+ item.affixes['STATUS_RES:seal']=50;
+ assert.equal(chance('seal',{statusResist:1}),saturated);
+});
