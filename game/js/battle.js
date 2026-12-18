@@ -2,6 +2,7 @@ import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { playerSupportSnapshot, playerSupport, guardForAnswer, activeCommandGuard, skillRoundThrough, roundState, putMasterDebuff, putRoundArray, expireRoundEntries, expireRoundArrays } from './player-support-rules.js?v=player-support-1';
 import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPlayerCover, recordPlayerCover, canPlayerCounter, recordPlayerCounter, prepareReactionRound } from './player-reaction-rules.js';
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
+import { levelBand } from './encounter-stat-preview.js';
 import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js?v=player-support-1';
 import {
   arcanaCureStatus, curedBy, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
@@ -5156,9 +5157,11 @@ export function finishBattle(data, game, b) {
 }
 
 /** 勝ったときの経験値（戦闘不能者も含む1人あたり）と AP */
-export function battleRewards(data, game, b, { dungeonId } = {}) {
+export function battleRewards(data, game, b, { dungeonId, dungeonXpRates = data.balance.rewards.overlevel_dungeon_xp } = {}) {
   const fixed = fixedBattleRewards(data, b.enemies, dungeonId);
   const R = data.balance.rewards;
+  const dungeonRank = data.dungeons?.get(dungeonId)?.rank;
+  const dungeonMaxLevel = dungeonRank > 0 && dungeonXpRates?.length ? levelBand(dungeonRank, 'boss')[1] : null;
   // 旧APに個体値はないため、混成戦では未設定の敵の分だけ旧APを一度加算する。
   // 固定値を持つボス・賞金首は、未設定の取り巻きの旧ボス加算に含めない。
   const legacy = fixed ? b.enemies.filter((_, i) => !fixed[i]) : b.enemies;
@@ -5181,7 +5184,10 @@ export function battleRewards(data, game, b, { dungeonId } = {}) {
     }
     const boost=equipmentRate(data,m,'EXP')+equipmentRate(data,m,'経験値');
     const cap=data.affixV2?.registry.get('EXP')?.cap/100;
-    return Math.round(sum*(1+(memberMods(data,m).xp??0)+(affixBattleV2(data,b)?Math.min(cap,boost):boost)));
+    const levelsOverDungeon = dungeonMaxLevel === null ? 0 : m.lv - dungeonMaxLevel;
+    const dungeonRate = levelsOverDungeon > 0
+      ? dungeonXpRates[Math.min(levelsOverDungeon, dungeonXpRates.length) - 1] : 1;
+    return Math.round(sum * dungeonRate * (1+(memberMods(data,m).xp??0)+(affixBattleV2(data,b)?Math.min(cap,boost):boost)));
   });
   return { xp, ap: game.party.map((m, i) => (canAct(game, b, i) ? ap : 0)) };
 }

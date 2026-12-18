@@ -1097,6 +1097,7 @@
     "xp_per_enemy": "6 + 3.2*enemyLv (boss x5)",
     "overlevel_penalty_per_level": "経験値 × max(0, 1 - 0.25 × max(0, (自分のLv - 敵のLv) - 1))。敵より2レベル高いと減り始め、5レベル高いと0",
     "overlevel_min": 0,
+    "overlevel_dungeon_xp": [0.5, 0.25, 0.1, 0],
     "gold_per_enemy": "run_income * income_mul * gold_share / reward_budget (boss x boss_gold_mul)。経路の全遭遇の重みから一周予算を分配",
     "ap_per_battle": 2,
     "ap_per_boss_battle": 4,

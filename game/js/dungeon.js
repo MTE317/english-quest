@@ -104,6 +104,7 @@ export function startRun(data, session, { dungeonId, stoneId, quizState, seed, b
   if (dropIncenseId || alchemySelection) throw new Error('この遠征では探索香を使用できません。');
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     pinEnemyActionCounts(data,run);
+    run.overlevelDungeonXpRates = data.balance.rewards.overlevel_dungeon_xp?.slice();
     const horizonBudget=horizonAllowance(data,game); if(horizonBudget)run.horizonMpBudget=horizonBudget;
     game.gold -= fee; // 全滅時は支払い前のスナップショットに戻る。
     run.expeditionFee = fee;
@@ -297,6 +298,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     pinEnemyStatPreview(data,run);
     pinEnemyActionCounts(data,run);
+    run.overlevelDungeonXpRates = data.balance.rewards.overlevel_dungeon_xp?.slice();
     const horizonBudget=horizonAllowance(data,game); if(horizonBudget)run.horizonMpBudget=horizonBudget;
     applyDropIncense(game, run, dropIncense);
     applyAlchemyExpedition(game,run,alchemy);
@@ -701,7 +703,10 @@ export function afterBattle(data, session, updateTown) {
       recordMonsterDefeats(g, b.enemies);
       if (run.worldVersion === 2 && run.worldLayout === recipeData.recipeUnlocks?.layout && !run.training)
         recordRecipeVictory(recipeData, g, b.enemies);
-      const r = battleRewards(data, g, b, { dungeonId: run.training || (run.dungeonId === 'howling_canyon' && !run.canyonRouteVersion) ? undefined : run.dungeonId });
+      const r = battleRewards(data, g, b, {
+        dungeonId: run.training || (run.dungeonId === 'howling_canyon' && !run.canyonRouteVersion) ? undefined : run.dungeonId,
+        dungeonXpRates: run.overlevelDungeonXpRates ?? null,
+      });
       const practice = b.learningRewards;
       if (practice?.answers) {
         const scale = practice.total / practice.answers;
