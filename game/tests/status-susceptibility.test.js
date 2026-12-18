@@ -37,7 +37,6 @@ test('毒無効のパッシブは毒・猛毒だけを完全ガードにする',
 
 test('初期6人と全基本職は支給装備のまま全状態異常が○になる', () => {
   const game = fresh();
-  assert.equal(game.party[3].job, 'thief');
   for (const [index, member] of game.party.entries()) {
     for (const row of allyStatusSusceptibilities(data, game, index))
       assert.equal(row.symbol, '○', `${member.job}: ${row.id}`);
@@ -49,7 +48,7 @@ test('初期6人と全基本職は支給装備のまま全状態異常が○に�
     for (const row of allyStatusSusceptibilities(data, trial, 3))
       assert.equal(row.symbol, '○', `${job.id}: ${row.id}`);
   }
-  const thief = computeStats(data, game.party[3]);
+  const thief = computeStats(data, game.party.find(member => member.job === 'thief'));
   assert.ok(thief.statusResist < .25);
 });
 test('LUK基礎耐性は係数0.10、上限20%でレベルを問わず◎にならない', () => {
