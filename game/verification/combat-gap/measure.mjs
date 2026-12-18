@@ -10,7 +10,7 @@ import { gearDef, maxHp, maxMp } from '../../js/character.js';
 import { equipmentWeight } from '../../js/equipment-weight.js';
 import { runBattle, seedFor } from '../difficulty-step5/replay-combat.mjs';
 
-const { values:v }=parseArgs({options:Object.fromEntries(['star','n','salt','scale','site','mode','lvs','rates','gaps','focus','roles','stat','only-focus','probe-kind','speed','armor-step','armor-start'].map(k=>[k,{type:'string'}]))});
+const { values:v }=parseArgs({options:Object.fromEntries(['star','n','salt','scale','site','mode','lvs','rates','gaps','focus','roles','stat','only-focus','probe-kind','speed','armor-step','armor-start','armor-linear'].map(k=>[k,{type:'string'}]))});
 const star=Number(v.star??5), n=Number(v.n??6), salt=Number(v.salt??0), mode=v.mode??'full';
 const acceptedRoles=v.roles?.split(',');
 const targetStat=v.stat??'both';
@@ -25,22 +25,26 @@ const lvs=(v.lvs??'floor,ceiling').split(',').map(s=>s==='floor'?Math.max(1,(sta
 const rates=(v.rates??'80,95').split(',').map(Number);
 const gaps=(v.gaps??(star===5?'3,2,1,0':'2,1,0')).split(',').map(Number).filter(gap=>star-gap>=1);
 const speed=Number(v.speed??1), armorStep=Number(v['armor-step']??1), armorStart=Number(v['armor-start']??3);
+const armorLinear=v['armor-linear']==null?null:Number(v['armor-linear']);
+assert(armorLinear===null||Number.isFinite(armorLinear)&&armorLinear>=0);
+const armorFactor=star=>armorLinear===null?armorStep**Math.max(0,star-armorStart):1+armorLinear*Math.max(0,star-armorStart);
+const scaleBase=(n,factor)=>armorLinear===null?Math.round(n*factor):n*factor;
 assert(speed>=1&&armorStep>=1&&armorStart>=1);
 const live=await loadLiveData(), base=liveStats(live);
 const rows=base.armorEquipment?.definitions;
 assert(rows instanceof Map);
 const definitions=new Map([...rows].map(([id,d])=>{
- const factor=armorStep**Math.max(0,d.star-armorStart);
+ const factor=armorFactor(d.star);
  if(factor===1||!['head','body','arm'].includes(d.slot)||!d.armorBaseStatsV1)return [id,d];
- return [id,{...d,armorBaseStatsV1:Object.fromEntries(Object.entries(d.armorBaseStatsV1).map(([k,n])=>[k,/^(def|res)$/i.test(k)?Math.round(n*factor):n]))}];
+ return [id,{...d,armorBaseStatsV1:Object.fromEntries(Object.entries(d.armorBaseStatsV1).map(([k,n])=>[k,/^(def|res)$/i.test(k)?scaleBase(n,factor):n]))}];
 }));
 const intro=base.introEquipmentTrial;
 assert(intro?.rows instanceof Map);
 const trialRows=new Map([...intro.rows].map(([id,d])=>{
  const def=definitions.get(id)??base.equipment.get(id);
- const factor=armorStep**Math.max(0,(def?.star??0)-armorStart);
+ const factor=armorFactor(d.star??def?.star??0);
  if(factor===1||!['head','body','arm'].includes(def?.slot)||!d.base)return [id,d];
- return [id,{...d,base:Object.fromEntries(Object.entries(d.base).map(([k,n])=>[k,/^(def|res)$/i.test(k)?Math.round(n*factor):n]))}];
+ return [id,{...d,base:Object.fromEntries(Object.entries(d.base).map(([k,n])=>[k,/^(def|res)$/i.test(k)?scaleBase(n,factor):n]))}];
 }));
 const data={...base,armorEquipment:{...base.armorEquipment,definitions},introEquipmentTrial:{...intro,rows:trialRows}}, rules=activeWorldEnemyCombatRules(live);
 const nodes=data.worldRoutes.nodes.filter(n=>!n.pending&&n.rank===star&&(!v.site||v.site.split(',').includes(n.id)));
@@ -113,7 +117,7 @@ function attackProbe(g,node,f,seed,k,enemyIndex,guard,isolate=null){
   previous.damage+=h.damage;
   results.set(slot,previous);
  }
- return {action,enemyIndex,enemy:b.enemies[enemyIndex].monsterId,guard,hits:[...results.values()].map(h=>({...h,hp:hp[h.slot],damagePct:100*h.damage/hp[h.slot],ko:g.party[h.slot].hp===0}))};
+ return {action,enemyIndex,enemy:b.enemies[enemyIndex].monsterId,guard,hits:[...results.values()].map(h=>({...h,armorWeight:gearDef(data,g.party[h.slot].equip.body).armorWeight,hp:hp[h.slot],damagePct:100*h.damage/hp[h.slot],ko:g.party[h.slot].hp===0}))};
 }
 function run(g,node,f,seed,accuracy,k,normalOnly){
  const foes=enemies(node,f,k);
@@ -156,7 +160,7 @@ for(const node of nodes){
        .sort((a,z)=>probeKind==='peak'?z.power-a.power:z.weight-a.weight||z.power-a.power)[0]).filter(Boolean);
      for(const isolated of options){
       const r=attackProbe(setup(lv,gap,true),node,f,seed,k,e,guard,isolated);
-      console.log(JSON.stringify({star,site:node.id,floor:f.floor,role,foes,lv,gap,k,seed,probeKind,attackId:isolated?.id??null,...r}));
+      console.log(JSON.stringify({star,speed,armorStep,armorLinear,armorStart,site:node.id,floor:f.floor,role,foes,lv,gap,k,seed,probeKind,attackId:isolated?.id??null,...r}));
      }
     }
     continue;

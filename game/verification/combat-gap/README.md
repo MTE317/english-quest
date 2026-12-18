@@ -12,3 +12,8 @@ python game/verification/combat-gap/summarize.py current.jsonl speed.jsonl armor
 ```
 
 防具は頭・体・腕の公開DEF/RESに対して装備★3を据置き、上の★1刻みを `armor-step` 倍（既存の装備個体に書き戻さない）。軽・中・重の着用ルールを保持。試験上のSPDは最速のスロット1つに限るため、同名が複数いる場合に敵マスター全体を変える案とは区別する。負傷・回復はネイティブ処理に任せ、有効な回復が観測された技能・道具の行動を数える。役割の入力到達数は初巡の戦士・騎士・白魔道士への入力機会の数。合成固定装備と実取得状態は分離し、固定装備をS0〜S3と読み替えない。
+
+## 追加プローブ
+- 追試の行動順：上記と同じ2地点、`--roles normal --n 4 --lvs 41 --gaps 2,0 --rates 80 --scale 1,2 --mode skills --salt 701`、SPD係数を1、2、4で対照。
+- 一撃：`--star 5 --n 2 --mode probe --probe-kind main --gaps 2,1,0 --scale 1,2,3,4 --roles boss`。防具の基礎値は `--armor-linear 0`／`0.25`／`0.5`／`1`（★3を据え置く線形補正）で比較。試行の装備重量区分を個別出力し、武器・外套・装飾とLvを固定。一撃の比較は同じ敵・技・対象枠・乱数で命中した対を集計する。
+- ★2装備での★5再現：`--star 5 --roles normal,boss --n 3 --lvs 17 --gaps 3 --rates 80,95 --scale 1 --mode repro`。

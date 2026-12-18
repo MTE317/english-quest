@@ -5,7 +5,10 @@ import {profiles,fixture} from '../verification/star-winrate/measure.mjs';
 import {makeGear,canEquip,affixSum} from '../js/character.js';
 import {dropRefreshPool} from '../js/drop-refresh.js';
 import {introTrialRow} from '../js/intro-equipment-trial.js';
-import {createBattle,allyStatusChance} from '../js/battle.js';
+import {GameSession} from '../js/save.js';
+import {JOB_ARENA_TIERS,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION} from '../js/arena-jobs.js';
+import {MemoryStorage} from './helpers.js';
+import {makeEnemy,createBattle,allyStatusChance} from '../js/battle.js';
 
 test('earned-pool fixed status resistance applies to its own status and stacks with earned rolls',async()=>{
  const d=await loadLiveData(),p=profiles.find(x=>x.star===5&&x.stage===1);
@@ -23,8 +26,28 @@ test('earned-pool fixed status resistance applies to its own status and stacks w
  assert.equal(affixSum(m,'STATUS_RES:seal',d),27);
  assert(Math.abs(before-chance('seal')-.60*.27)<1e-8);
  assert.equal(chance('sleep'),other);
- const gReload=JSON.parse(JSON.stringify(g));
- assert.equal(allyStatusChance(d,gReload,JSON.parse(JSON.stringify(b)),0,'seal',.60),chance('seal'));
+ const storage=new MemoryStorage(),session=new GameSession({storage});
+ assert(session.startNew(g));
+ const tier=JOB_ARENA_TIERS[0];
+ session.enterDungeon({challenge:'arena',jobArenaVersion:JOB_ARENA_VERSION,jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,
+   arenaTier:tier.id,questionPool:['EQ00-B-W042']});
+ const foe=makeEnemy(d,tier.enemyId,{lv:tier.recommendedLevel,boss:true});
+ session.setBattle(createBattle(d,session.game,{enemies:[foe],seed:123}));
+ assert(session.save());
+ const prior=allyStatusChance(d,session.game,session.run.battle,0,'seal',.60);
+ const resumed=new GameSession({storage});
+ assert(resumed.inBattle);
+ assert.equal(resumed.game.party[0].equip.accessory1.id,item.id);
+ assert.equal(resumed.run.battle.enemies[0].monsterId,tier.enemyId);
+ assert.equal(allyStatusChance(d,resumed.game,resumed.run.battle,0,'seal',.60),prior);
+ resumed.rollbackRun();
+ assert(!resumed.inDungeon);
+ resumed.enterDungeon({worldVersion:2,dungeonId:'map1_grassland',questionPool:['EQ00-B-W042']});
+ resumed.setBattle(createBattle(d,resumed.game,{enemies:[makeEnemy(d,'slime',{lv:1})],seed:456}));
+ assert(resumed.save());
+ const field=new GameSession({storage});
+ assert(field.inBattle);
+ assert.equal(allyStatusChance(d,field.game,field.run.battle,0,'seal',.60),prior);
  item.affixes['STATUS_RES:seal']=5;
  assert.equal(affixSum(m,'STATUS_RES:seal',d),32);
  assert(Math.abs(before-chance('seal')-.60*.32)<1e-8);
