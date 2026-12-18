@@ -149,6 +149,7 @@ test('重装防具・マント・アクセサリーが個別スロットへ制�
     craft(data, g, def, seededRng(167));
   }
   const w = g.party[0];
+  w.lv = 9;
   const slots = ['body', 'cloak', 'accessory1'];
   const before = computeStats(data, w);
   for (let i = 0; i < slots.length; i++) {

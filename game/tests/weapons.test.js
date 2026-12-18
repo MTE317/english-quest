@@ -79,8 +79,10 @@ test('鎌と扇は工房・ドロップの通常武器リストに含まれる',
 
 test('ジョブ適性・両手武器・扇の二刀流禁止を維持', () => {
   const hexer = fresh('hexer').party[0];
+  hexer.lv=109; // Synthetic last-tier compatibility fixture.
   assert.equal(canEquip(data, hexer, 'weapon', makeGear({ nextUid: 0 }, 'scythe_t24')).ok, true);
   const dancer = fresh('dancer').party[0];
+  dancer.lv=109;
   assert.equal(canEquip(data, dancer, 'weapon', makeGear({ nextUid: 0 }, 'fan_t24')).ok, true);
   assert.equal(canEquip(data, dancer, 'offhand', makeGear({ nextUid: 0 }, 'fan_t1')).ok, false);
   assert.equal(canEquip(data, fresh('knight').party[0], 'weapon', makeGear({ nextUid: 0 }, 'scythe_t1')).ok, true);
