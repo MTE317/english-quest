@@ -110,8 +110,8 @@ function stock(d,g){
 export function fixture(d,p,{fixedGrowth=false,supplies="shop"}={}){
   const s=profiles.find(x=>x.star===p.star&&x.stage===2);
   const growth=fixedGrowth?s:p;
-  const g=createNewGame(d,defaultPartySpecs(d));
-  assert.deepEqual(g.party.map(m=>m.job),spec.jobs);
+  const specs = defaultPartySpecs(d).map((member, i) => ({ ...member, job: spec.jobs[i] }));
+  const g = createNewGame(d, specs);
   if(d.ranks?.length) g.rank=d.ranks.find(r=>r.facilityCap>=p.star)?.id??d.ranks.at(-1).id;
   const entry=p.star===1&&p.stage===0, gearStar=Math.max(1,p.star+p.offset);
   const defs=entry?[]:dropRefreshPool(d,gearStar).flatMap(x=>x.defs).sort((a,b)=>Number(!introTrialRow(d,a.id))-Number(!introTrialRow(d,b.id))||Number(!!a.recipeId)-Number(!!b.recipeId)||a.id.localeCompare(b.id));

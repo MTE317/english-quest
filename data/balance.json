@@ -2052,27 +2052,27 @@
     },
     "party_names": [
       "アルス",
-      "ミーナ",
-      "セシリア",
+      "リタ",
       "バルト",
-      "エルシア",
-      "オーウェン"
+      "コレット",
+      "オーウェン",
+      "シェラ"
     ],
     "party_jobs": [
       "warrior",
       "knight",
-      "white_mage",
       "thief",
-      "hunter",
+      "white_mage",
+      "bard",
       "black_mage"
     ],
     "party_icons": [
       "human_01",
       "human_02",
-      "human_04",
       "human_07",
-      "human_06",
-      "human_03"
+      "human_04",
+      "human_03",
+      "human_06"
     ],
     "items": {
       "return_feather": 1
