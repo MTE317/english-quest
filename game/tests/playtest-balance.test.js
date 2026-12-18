@@ -36,11 +36,11 @@ test('地域1の通常種とボスを強化し、同じ種のLvは維持する',
  assert.equal([...data.monsters.values()].filter(m=>m.statsReview==='region1').length,39);
 });
 
-test('序盤の必要XPと既存Lv・保持XPを維持する',()=>{
+test('適正★帯へ成長を速め、既存Lv・保持XPは維持する',()=>{
  const old=structuredClone(data);old.balance.player.xp_to_next='25 * Lv^1.5';
- for(const lv of [1,2,5,9])assert.ok(Math.abs(xpToNext(data,lv)-xpToNext(old,lv)*1.5)<=1);
+ for(const lv of [1,2,5,9,40,70])assert.equal(xpToNext(data,lv),Math.round(45+10*(lv-1)+.12*(lv-1)**2));
  const g=fresh(),before=structuredClone(g);gainXp(data,g.party[0],500);gainXp(old,before.party[0],500);
- assert.ok(g.party[0].lv<before.party[0].lv);
+ assert.ok(g.party[0].lv>before.party[0].lv);
  g.party[0].lv=9;g.party[0].xp=150;normalizeGame(data,g);
  assert.equal(g.party[0].lv,9);assert.equal(g.party[0].xp,150);
 });

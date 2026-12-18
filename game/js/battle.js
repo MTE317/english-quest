@@ -5160,7 +5160,15 @@ export function finishBattle(data, game, b) {
 export function battleRewards(data, game, b, { dungeonId, dungeonXpRates = data.balance.rewards.overlevel_dungeon_xp } = {}) {
   const fixed = fixedBattleRewards(data, b.enemies, dungeonId);
   const R = data.balance.rewards;
-  const dungeonRank = data.dungeons?.get(dungeonId)?.rank;
+  const dungeon = data.dungeons?.get(dungeonId);
+  const dungeonRank = dungeon?.rank;
+  // Only an encounter containing this dungeon's actual boss uses the boss rate.
+  // Midbosses, elites and bounties keep the ordinary rate; training and arena
+  // rewards without a dungeonId keep their existing rules.
+  const isDungeonBoss = Boolean(dungeon?.bossId && b.enemies.some(e =>
+    e.boss && !e.bounty && e.monsterId === dungeon.bossId));
+  const rates = R.dungeon_xp_multipliers?.[dungeonRank];
+  const dungeonXpMultiplier = (isDungeonBoss ? rates?.boss : undefined) ?? rates?.normal ?? 1;
   const dungeonMaxLevel = dungeonRank > 0 && dungeonXpRates?.length ? levelBand(dungeonRank, 'boss')[1] : null;
   // 旧APに個体値はないため、混成戦では未設定の敵の分だけ旧APを一度加算する。
   // 固定値を持つボス・賞金首は、未設定の取り巻きの旧ボス加算に含めない。
@@ -5187,7 +5195,7 @@ export function battleRewards(data, game, b, { dungeonId, dungeonXpRates = data.
     const levelsOverDungeon = dungeonMaxLevel === null ? 0 : m.lv - dungeonMaxLevel;
     const dungeonRate = levelsOverDungeon > 0
       ? dungeonXpRates[Math.min(levelsOverDungeon, dungeonXpRates.length) - 1] : 1;
-    return Math.round(sum * dungeonRate * (1+(memberMods(data,m).xp??0)+(affixBattleV2(data,b)?Math.min(cap,boost):boost)));
+    return Math.round(sum * dungeonRate * dungeonXpMultiplier * (1+(memberMods(data,m).xp??0)+(affixBattleV2(data,b)?Math.min(cap,boost):boost)));
   });
   return { xp, ap: game.party.map((m, i) => (canAct(game, b, i) ? ap : 0)) };
 }

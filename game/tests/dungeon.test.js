@@ -565,6 +565,7 @@ test('休憩は生存者だけを部分回復し、上限を超えない', () =>
   fallen.hp = 0;
   survivor.hp = 1;
   survivor.mp = 0;
+  const hpBeforeLevelUp=maxHp(local,survivor), mpBeforeLevelUp=maxMp(local,survivor);
   finishWithoutTurns(local, session, 'fled');
   assert.deepEqual(session.run.explorationNotices, []);
   assert.equal(survivor.hp, 1);
@@ -574,7 +575,9 @@ test('休憩は生存者だけを部分回復し、上限を超えない', () =>
   assert.equal(notice.type, 'rest');
   assert.equal(session.game.party[0].hp, 0);
   const member = session.game.party[1];
-  assert.equal(member.hp, 1 + Math.floor(maxHp(local, member) * 0.10));
-  assert.equal(member.mp, Math.floor(maxMp(local, member) * 0.05));
+  // Victory can also increase max HP/MP; the rest itself still adds only its fixed fraction.
+  const afterHp=maxHp(local,member), afterMp=maxMp(local,member);
+  assert.equal(member.hp,Math.min(afterHp,1+afterHp-hpBeforeLevelUp+Math.floor(afterHp*0.10)));
+  assert.equal(member.mp,Math.min(afterMp,afterMp-mpBeforeLevelUp+Math.floor(afterMp*0.05)));
 });
 

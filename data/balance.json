@@ -1082,7 +1082,7 @@
     "hp": "70 + g*30 + (Lv-1)*g*9",
     "other_stats": "8 + g*6 + (Lv-1)*g*1.6",
     "mp": "12 + gMAG*6 + (Lv-1)*2",
-    "xp_to_next": "round(37.5 * Lv^1.5) * (1 - min(1, max(0, Lv - 9))) + max(round(37.5 * Lv^1.5) * 0.5, 1013 + 25 * (Lv - 9)) * min(1, max(0, Lv - 9))"
+    "xp_to_next": "round(45 + 10 * (Lv - 1) + 0.12 * (Lv - 1)^2)"
   },
   "rewards": {
     "fixed_monster_dungeons": [
@@ -1098,6 +1098,15 @@
     "overlevel_penalty_per_level": "経験値 × max(0, 1 - 0.25 × max(0, (自分のLv - 敵のLv) - 1))。敵より2レベル高いと減り始め、5レベル高いと0",
     "overlevel_min": 0,
     "overlevel_dungeon_xp": [0.5, 0.25, 0.1, 0],
+    "dungeon_xp_multipliers": {
+      "1": { "normal": 3.2, "boss": 3.2 },
+      "2": { "normal": 4.6, "boss": 4.6 },
+      "3": { "normal": 4.6, "boss": 4.6 },
+      "4": { "normal": 11, "boss": 5.5 },
+      "5": { "normal": 3.7, "boss": 3.7 },
+      "6": { "normal": 5.8, "boss": 5.8 },
+      "7": { "normal": 4.8, "boss": 2.8 }
+    },
     "gold_per_enemy": "run_income * income_mul * gold_share / reward_budget (boss x boss_gold_mul)。経路の全遭遇の重みから一周予算を分配",
     "ap_per_battle": 2,
     "ap_per_boss_battle": 4,
