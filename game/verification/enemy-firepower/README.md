@@ -32,3 +32,11 @@ node game/verification/enemy-firepower/natural-run.mjs current standard 701 3 74
 node game/verification/enemy-firepower/arena-natural-brief.mjs arena-before.json arena-after.json
 ```
 自然進行の before/after は別々のマスターで同じ seed701–703。初回挑戦では基本8職の範囲、装備・技能・G・所持品は実際の進行から得たものだけ。開発者向けのワークフロー構成と生データは [測定時の固定ブランチ履歴](https://github.com/MTE317/english-quest/tree/532fad2b249cdbde3eb6cb08fea263689ccc9348/.github/workflows) と各 Actions アーティファクトに残した。レビュー後の普段のPRで実験を再実行しないよう、夜間専用トリガーは最終差分に含めない。
+
+闘技場だけの対照を同じチェックアウトで試す場合は、以下の検証専用オーバーレイも使用できる。
+```sh
+printf '[{"id":"job_trial_v2_1","str":240}]' > /tmp/eq-arena-before.json
+printf '[{"id":"job_trial_v2_1","str":180}]' > /tmp/eq-arena-after.json
+EQ_CAMPAIGN_MASTER_OVERLAY=/tmp/eq-arena-before.json node game/verification/enemy-firepower/natural-run.mjs current standard 701 3 74 80 > arena-before.json
+EQ_CAMPAIGN_MASTER_OVERLAY=/tmp/eq-arena-after.json node game/verification/enemy-firepower/natural-run.mjs current standard 701 3 74 80 > arena-after.json
+```
