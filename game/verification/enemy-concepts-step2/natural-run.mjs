@@ -47,21 +47,6 @@ once('base',baseBody.slice(jobA,jobB),'');
 once('base',"import { goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';",'');
 once('base','const wanted=data.ranks.find(r=>r.id===g.rank)?.facilityCap??1;','const wanted=1; // production enhanceQuote decides availability, not retired rank');
 src.base="import {studyData,arenaSample,snapshot} from '../enemy-concepts-step2/natural-policy.mjs';\n"+src.base;
-if (process.env.EQ_GROWTH_BASELINE==='723') {
- const policy=process.env.EQ_GROWTH_POLICY??'standard';
- assert(['fast','standard','collector','normal-only','tactical'].includes(policy));
- if(policy==='fast'){
-   once('base',"'map2_sluice_ruins','map2_white_quarry','map3_wave_shore'", "'map2_sluice_ruins','map3_wave_shore'");
- }
- if(policy==='collector'){
-   once('base',"'map3_seabreeze_cliffs','map4_ash_foothills','map5_transport'", "'map3_seabreeze_cliffs','map3_ocean_palace','map4_ash_foothills','map4_thundercrest','map5_transport'");
-   once('base',"'map5_corrosion_lab','map5_sector_zero']:goalIds", "'map5_corrosion_lab','map5_central_elevator','map5_sector_zero']:goalIds");
- }
- if(policy==='normal-only'){
-   once('base','    setPending(b,action,question??{wordId});',
-    "    action={type:'attack',target:b.enemies.findIndex(e=>e.hp>0)};\n    setPending(b,action,question??{wordId});");
- }
-}
 once('base',' const kept=new Set(), known=new Set(), prestigious=new Map(), found=new Set();',' a.eq683={arm:process.env.EQ683_ARM,arena:[],arrival:{},initial:snapshot(data,s.game)};\n const kept=new Set(), known=new Set(), prestigious=new Map(), found=new Set();');
 once('base',' function town() {\n  const g=s.game;',' function town() {\n  arenaSample(data,s,a,{lex,studyStore,profile:opts.profile,rate:opts.rate,seed});\n  const g=s.game;');
 once('base','   const node=byId.get(r.dungeonId), star=node.rank;','   const node=byId.get(r.dungeonId), star=node.rank;\n   a.eq683.arrival[star]??=snapshot(data,s.game);');

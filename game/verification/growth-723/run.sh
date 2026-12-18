@@ -12,5 +12,5 @@ esac
 mode="$policy"; [[ "$mode" != beginner ]] || mode=standard
 mkdir -p "$(dirname "$out")"
 EQ_GROWTH_BASELINE=723 EQ_GROWTH_POLICY="$mode" EQ_CAMPAIGN_COMMIT="$(git rev-parse HEAD)" \
-  node game/verification/enemy-concepts-step2/natural-run.mjs current "$profile" "$seed" "$count" "$limit" "$rate" >"$out.tmp"
+  node game/verification/growth-723/native-run.mjs current "$profile" "$seed" "$count" "$limit" "$rate" >"$out.tmp"
 mv "$out.tmp" "$out"
