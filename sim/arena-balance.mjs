@@ -289,7 +289,7 @@ async function main() {
     sourceSha256: sourceBefore, sourceUnchangedAtCompletion: sourceBefore === arenaFingerprint(), override: patch,
     sampling: { seed, stride: 7919, runsPerScenario: runs, detailCount: details },
     assumptions: {
-      party: '推奨Lvのある★1級はLv5、★2級はLv10。それ以降の★3〜12は同★標準ダンジョンの平均敵Lv。13級はLv99・★12装備・第5段スキル。両条件の装備段階は同じ。明示的なlevel/stage指定があれば優先。',
+      party: '推奨Lvのある★1級はLv5、★2級はLv10。それ以降の★3〜12は同★標準ダンジョンの平均敵Lv。13級はプレイヤー上限Lv・★12装備・第5段スキル。両条件の装備段階は同じ。明示的なlevel/stage指定があれば優先。',
       preparation: 'preparedは各階級の最終チャンピオンに耐性・属性を合わせる。装備・技能の合法性は共通preparePartyに従う。',
       battle: 'CSVの既存65戦。makeEnemyにdungeonIdを渡さず、冠付きなし、firstBattle=false、逃走なし。乱数を先読みしない共通fight方策。',
       attrition: 'HP・MP・持続異常・残り道具を持越し。勝利後はfinishBattleのみ。自然回復・EXP/AP・レベルアップ・ドロップなし。',

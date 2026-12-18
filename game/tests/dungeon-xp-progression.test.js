@@ -7,7 +7,7 @@ import { MemoryStorage } from './helpers.js';
 import { battleRewards, createBattle, makeEnemy } from '../js/battle.js';
 import { fixedBattleRewards } from '../js/monster-rewards.js';
 import { startRun, startNextBattle, afterBattle } from '../js/dungeon.js';
-import { xpToNext } from '../js/character.js';
+import { levelCap, xpToNext } from '../js/character.js';
 
 const data=await loadLiveData();
 const noScale={...data,balance:{...data.balance,rewards:{...data.balance.rewards,dungeon_xp_multipliers:undefined}}};
@@ -28,7 +28,7 @@ function rewardFixture(node,enemies,levels=[1,1,1,1,1,1]){
 
 test('公開経験値曲線、★1–7の通常戦/正式ボス戦倍率を固定',()=>{
  assert.equal(xpToNext(data,1),45);
- for(let lv=1;lv<=99;lv++)assert.equal(xpToNext(data,lv),Math.round(45+10*(lv-1)+.12*(lv-1)**2));
+ for(let lv=1;lv<levelCap(data);lv++)assert.equal(xpToNext(data,lv),Math.round(45+10*(lv-1)+.12*(lv-1)**2));
  assert.deepEqual(Object.values(data.balance.rewards.dungeon_xp_multipliers).map(r=>[r.normal,r.boss]),expectedRates);
  for(let star=1;star<=7;star++){
   const node=data.worldRoutes.nodes.find(n=>n.rank===star);
