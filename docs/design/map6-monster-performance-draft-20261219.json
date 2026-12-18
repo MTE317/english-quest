@@ -1,0 +1,2452 @@
+{
+  "version": "map6-individual-performance-draft-v1",
+  "designOnly": true,
+  "source": {
+    "encountersPR": 722,
+    "encountersCommit": "09d57031abac3af51937a0992c99bcca91aa9d67",
+    "masterBlob": "fd38d1f79ba1b8c4281cc9f31fd19056272f0972",
+    "balanceBlob": "2c3732d3e17ecb4b6a078cc1c55c1c2634fcb916",
+    "engineActionsBlob": "d9aabc9da4e42417d7f644565cb4f099193b948e"
+  },
+  "note": "Design keys, not runtime IDs. All numbers are initial hypotheses, not balance-certified. Existing enemies are not modified. ★8–10 depend on progression and equipment validation.",
+  "enemies": {
+    "N6a": {
+      "name": "霜牙のルーナク",
+      "grade": "normal",
+      "types": [
+        "beast"
+      ],
+      "role": "強襲",
+      "locations": [
+        46
+      ],
+      "attackElements": [
+        "ice",
+        "pierce"
+      ],
+      "weak": [
+        "fire",
+        "slash"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "◎",
+        "freeze": "△"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "4": {
+          "level": 32,
+          "hp": 1450,
+          "str": 245,
+          "mag": 155,
+          "def": 40,
+          "res": 39,
+          "spd": 70,
+          "mp": 15
+        }
+      },
+      "designIntent": "速い単体物理。先行して噛みつくが重装には止められる。",
+      "appearance": "氷原の白狼、素早い噛みつき",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "霜牙の噛みつき",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 62,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "quick",
+          "name": "雪原の急襲",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.23,
+          "weight": 26,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "highestHpRatio"
+        },
+        {
+          "id": "ice",
+          "name": "霜の息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.74,
+          "weight": 12,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ]
+    },
+    "N6b": {
+      "name": "氷羽のセラウ",
+      "grade": "normal",
+      "types": [
+        "bird"
+      ],
+      "role": "魔法",
+      "locations": [
+        46,
+        47
+      ],
+      "attackElements": [
+        "ice",
+        "pierce"
+      ],
+      "weak": [
+        "fire",
+        "thunder"
+      ],
+      "resist": [
+        "ice",
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "△",
+        "silence": "◎"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "4": {
+          "level": 34,
+          "hp": 1380,
+          "str": 155,
+          "mag": 248,
+          "def": 31,
+          "res": 56,
+          "spd": 62,
+          "mp": 22
+        },
+        "6": {
+          "level": 53,
+          "hp": 2490,
+          "str": 245,
+          "mag": 414,
+          "def": 43,
+          "res": 82,
+          "spd": 80,
+          "mp": 35
+        }
+      },
+      "designIntent": "氷魔法による単体凍結。通常攻撃に凍結なし、突きは沈黙時の選択肢。",
+      "appearance": "霜を撒く猛禽",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷羽弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 52,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "freeze",
+          "name": "凍羽の息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.7,
+          "weight": 32,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.3
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "peck",
+          "name": "氷嘴突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.05,
+          "weight": 16,
+          "mp": 1,
+          "cooldown": 1
+        }
+      ]
+    },
+    "N6c": {
+      "name": "霜甲のグレード",
+      "grade": "normal",
+      "types": [
+        "golem"
+      ],
+      "role": "護衛",
+      "locations": [
+        47
+      ],
+      "attackElements": [
+        "blunt",
+        "ice"
+      ],
+      "weak": [
+        "fire",
+        "earth"
+      ],
+      "resist": [
+        "slash",
+        "pierce",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎",
+        "freeze": "△"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "6": {
+          "level": 55,
+          "hp": 4100,
+          "str": 302,
+          "mag": 258,
+          "def": 101,
+          "res": 68,
+          "spd": 49,
+          "mp": 28
+        }
+      },
+      "designIntent": "魔法役をかばう。盾持ち同士は新規かばいの対象外。",
+      "appearance": "氷晶の盾を持つ",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "霜盾打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.98,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "guard",
+          "name": "晶盾の護り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "effect": {
+            "intercepts": 1
+          },
+          "when": {
+            "excludeEnemyIds": [
+              "N6c",
+              "N6f",
+              "N6k",
+              "N48a",
+              "eq3_sealed_golem"
+            ],
+            "uncoveredTarget": true
+          }
+        },
+        {
+          "id": "ice",
+          "name": "氷晶の散弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.53,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ]
+    },
+    "N6d": {
+      "name": "氷葬のエルヴィ",
+      "grade": "normal",
+      "types": [
+        "spirit"
+      ],
+      "role": "妨害",
+      "locations": [
+        47
+      ],
+      "attackElements": [
+        "ice"
+      ],
+      "weak": [
+        "fire",
+        "light"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "△",
+        "silence": "◎",
+        "weaken": "◎"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "6": {
+          "level": 54,
+          "hp": 2690,
+          "str": 190,
+          "mag": 365,
+          "def": 43,
+          "res": 84,
+          "spd": 75,
+          "mp": 38
+        }
+      },
+      "designIntent": "凍結を担当する小精霊。妨害技の火力は低めで通常技は単体。",
+      "appearance": "凍気を放つ小精霊",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "凍気弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.91,
+          "weight": 49,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "freeze",
+          "name": "氷葬の鎖",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.55,
+          "weight": 36,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.42
+            }
+          ],
+          "maxUses": 3,
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "scatter",
+          "name": "白霜の飛礫",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.56,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ]
+    },
+    "N6e": {
+      "name": "氷鎧のヴァルグ",
+      "grade": "normal",
+      "types": [
+        "giant"
+      ],
+      "role": "重戦士",
+      "locations": [
+        48,
+        49
+      ],
+      "attackElements": [
+        "blunt",
+        "ice"
+      ],
+      "weak": [
+        "fire",
+        "thunder"
+      ],
+      "resist": [
+        "slash",
+        "pierce",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "freeze": "△"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "7": {
+          "level": 64,
+          "hp": 5700,
+          "str": 485,
+          "mag": 315,
+          "def": 128,
+          "res": 70,
+          "spd": 51,
+          "mp": 30
+        },
+        "8": {
+          "level": 74,
+          "hp": 7100,
+          "str": 620,
+          "mag": 405,
+          "def": 151,
+          "res": 83,
+          "spd": 56,
+          "mp": 34
+        }
+      },
+      "designIntent": "高物理防御と自己防御強化。魔法で突破可能。",
+      "appearance": "氷壁のような装甲",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷鎧の拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.03,
+          "weight": 53,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "氷壁砕き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.35,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "fortify",
+          "name": "氷鎧の結晶化",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "weight": 12,
+          "mp": 2,
+          "cooldown": 3,
+          "stat": "def",
+          "rate": 0.2,
+          "turns": 3,
+          "when": {
+            "targetNotBuffed": "def"
+          }
+        },
+        {
+          "id": "ice",
+          "name": "氷気の放射",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.84,
+          "weight": 10,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ]
+    },
+    "N6f": {
+      "name": "氷核のリューム",
+      "grade": "normal",
+      "types": [
+        "golem"
+      ],
+      "role": "護衛",
+      "locations": [
+        48
+      ],
+      "attackElements": [
+        "blunt",
+        "ice"
+      ],
+      "weak": [
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "slash",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "7": {
+          "level": 65,
+          "hp": 5350,
+          "str": 420,
+          "mag": 355,
+          "def": 124,
+          "res": 76,
+          "spd": 52,
+          "mp": 34
+        }
+      },
+      "designIntent": "結晶体の盾。高DEF、自己強化より味方を守る役。",
+      "appearance": "硬質な結晶体",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷核打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.93,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "guard",
+          "name": "氷核の護り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 32,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "effect": {
+            "intercepts": 1
+          },
+          "when": {
+            "excludeEnemyIds": [
+              "N6c",
+              "N6f",
+              "N6k",
+              "N48a",
+              "eq3_sealed_golem"
+            ],
+            "uncoveredTarget": true
+          }
+        },
+        {
+          "id": "ice",
+          "name": "氷片投射",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.9,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ]
+    },
+    "N6g": {
+      "name": "雪踏みのバルホ",
+      "grade": "normal",
+      "types": [
+        "beast"
+      ],
+      "role": "物理範囲",
+      "locations": [
+        49
+      ],
+      "attackElements": [
+        "blunt",
+        "ice"
+      ],
+      "weak": [
+        "pierce",
+        "fire"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "◎",
+        "freeze": "△"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "8": {
+          "level": 76,
+          "hp": 5350,
+          "str": 650,
+          "mag": 390,
+          "def": 88,
+          "res": 91,
+          "spd": 74,
+          "mp": 40
+        }
+      },
+      "designIntent": "二人までの範囲打撃。単体に対する火力も十分。",
+      "appearance": "巨大な雪原の角獣",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雪踏み",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "trample",
+          "name": "双角の地響き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.76,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        },
+        {
+          "id": "ice",
+          "name": "凍土の冷気",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.85,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ]
+    },
+    "N6h": {
+      "name": "白嶽のゴラド",
+      "grade": "normal",
+      "types": [
+        "giant"
+      ],
+      "role": "重戦士",
+      "locations": [
+        49,
+        51
+      ],
+      "attackElements": [
+        "blunt"
+      ],
+      "weak": [
+        "thunder",
+        "wind"
+      ],
+      "resist": [
+        "ice",
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "◎",
+        "freeze": "△"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "8": {
+          "level": 77,
+          "hp": 6750,
+          "str": 720,
+          "mag": 360,
+          "def": 110,
+          "res": 95,
+          "spd": 62,
+          "mp": 30
+        },
+        "10": {
+          "level": 96,
+          "hp": 10350,
+          "str": 1120,
+          "mag": 600,
+          "def": 154,
+          "res": 132,
+          "spd": 75,
+          "mp": 40
+        }
+      },
+      "designIntent": "巨斧の柄による打撃、重い単体攻撃。打撃に耐える敵だが魔法に弱点あり。",
+      "appearance": "氷斧を携えた巨人",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷斧の柄打ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.08,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "白嶽の大振り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.41,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "wide",
+          "name": "長柄の横薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.68,
+          "weight": 10,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ]
+    },
+    "N6i": {
+      "name": "雪翔のフレイカ",
+      "grade": "normal",
+      "types": [
+        "bird"
+      ],
+      "role": "強襲",
+      "locations": [
+        49
+      ],
+      "attackElements": [
+        "ice",
+        "wind"
+      ],
+      "weak": [
+        "thunder",
+        "fire"
+      ],
+      "resist": [
+        "ice",
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "◎",
+        "paralysis": "◎"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "8": {
+          "level": 75,
+          "hp": 4100,
+          "str": 410,
+          "mag": 820,
+          "def": 67,
+          "res": 110,
+          "spd": 105,
+          "mp": 48
+        }
+      },
+      "designIntent": "高速魔法の強襲。氷と風を使い分ける。凍結なし。",
+      "appearance": "吹雪を割く大型鳥",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "風切羽",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.98,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "ice",
+          "name": "氷羽の急降下",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 1.18,
+          "weight": 27,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "highestHpRatio"
+        },
+        {
+          "id": "wide",
+          "name": "氷風の羽弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 18,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ]
+    },
+    "N6j": {
+      "name": "砕岩のダルゴ",
+      "grade": "normal",
+      "types": [
+        "giant"
+      ],
+      "role": "重戦士",
+      "locations": [
+        51
+      ],
+      "attackElements": [
+        "blunt"
+      ],
+      "weak": [
+        "wind",
+        "thunder"
+      ],
+      "resist": [
+        "blunt",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "◎",
+        "burn": "◎"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "10": {
+          "level": 95,
+          "hp": 9700,
+          "str": 1220,
+          "mag": 630,
+          "def": 145,
+          "res": 130,
+          "spd": 76,
+          "mp": 40
+        }
+      },
+      "designIntent": "鎚で強い単体攻撃。自分を強化しないため火力の時間差がない。",
+      "appearance": "巨鎚で戦う",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "岩鎚打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.1,
+          "weight": 64,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "断岩の重鎚",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.4,
+          "weight": 26,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "wide",
+          "name": "岩鎚の返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.65,
+          "weight": 10,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ]
+    },
+    "N6k": {
+      "name": "結氷のルグナ",
+      "grade": "normal",
+      "types": [
+        "golem"
+      ],
+      "role": "護衛",
+      "locations": [
+        51
+      ],
+      "attackElements": [
+        "blunt"
+      ],
+      "weak": [
+        "fire",
+        "earth"
+      ],
+      "resist": [
+        "slash",
+        "blunt",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "10": {
+          "level": 94,
+          "hp": 10300,
+          "str": 860,
+          "mag": 620,
+          "def": 175,
+          "res": 137,
+          "spd": 69,
+          "mp": 48
+        }
+      },
+      "designIntent": "硬い氷岩の護衛。打撃特化階で物理突破だけに依存させない。",
+      "appearance": "砕けぬ氷岩の兵",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "結氷殴打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.95,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "guard",
+          "name": "氷岩の防壁",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 30,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "effect": {
+            "intercepts": 1
+          },
+          "when": {
+            "excludeEnemyIds": [
+              "N6c",
+              "N6f",
+              "N6k",
+              "N48a",
+              "eq3_sealed_golem"
+            ],
+            "uncoveredTarget": true
+          }
+        },
+        {
+          "id": "counter",
+          "name": "盾縁の一撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ]
+    },
+    "N6l": {
+      "name": "氷晶のシュレイ",
+      "grade": "normal",
+      "types": [
+        "spirit"
+      ],
+      "role": "魔法",
+      "locations": [
+        48
+      ],
+      "attackElements": [
+        "ice"
+      ],
+      "weak": [
+        "fire",
+        "blunt"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "weaken": "◎",
+        "freeze": "△"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "7": {
+          "level": 66,
+          "hp": 3160,
+          "str": 245,
+          "mag": 665,
+          "def": 49,
+          "res": 112,
+          "spd": 76,
+          "mp": 45
+        }
+      },
+      "designIntent": "高DEFの味方を魔法火力で支える脆い個体。凍結なし。",
+      "appearance": "氷柱を形成する魔力",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷晶弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 1.02,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "lance",
+          "name": "氷柱の穿光",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 1.31,
+          "weight": 22,
+          "mp": 4,
+          "cooldown": 2
+        },
+        {
+          "id": "fan",
+          "name": "晶霜の散射",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.68,
+          "weight": 18,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ]
+    },
+    "N46a": {
+      "name": "霜耳のフェンリ",
+      "grade": "normal",
+      "types": [
+        "beast"
+      ],
+      "role": "群体",
+      "locations": [
+        46,
+        47
+      ],
+      "attackElements": [
+        "blunt",
+        "ice"
+      ],
+      "weak": [
+        "fire",
+        "pierce"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "◎",
+        "freeze": "△"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "4": {
+          "level": 31,
+          "hp": 1040,
+          "str": 176,
+          "mag": 165,
+          "def": 32,
+          "res": 33,
+          "spd": 66,
+          "mp": 14
+        },
+        "6": {
+          "level": 51,
+          "hp": 1880,
+          "str": 275,
+          "mag": 250,
+          "def": 46,
+          "res": 50,
+          "spd": 82,
+          "mp": 24
+        }
+      },
+      "designIntent": "小型高速。少数でも出現するが低耐久・低火力で群体の基準役。",
+      "appearance": "白毛の雪兎。小さく群れで雪煙を蹴り上げる",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雪兎の蹴り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.91,
+          "weight": 74,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "snow",
+          "name": "雪煙の氷粒",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.43,
+          "weight": 26,
+          "mp": 2,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ]
+    },
+    "N46b": {
+      "name": "雪嘴のピルラ",
+      "grade": "normal",
+      "types": [
+        "bird"
+      ],
+      "role": "狙撃",
+      "locations": [
+        46
+      ],
+      "attackElements": [
+        "ice",
+        "pierce"
+      ],
+      "weak": [
+        "thunder",
+        "slash"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "◎",
+        "freeze": "△"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "4": {
+          "level": 35,
+          "hp": 1320,
+          "str": 240,
+          "mag": 175,
+          "def": 36,
+          "res": 42,
+          "spd": 59,
+          "mp": 16
+        }
+      },
+      "designIntent": "長い嘴で狙う単体刺突。前衛を崩す高倍率技。",
+      "appearance": "地表を走る雷鳥。長い嘴で狙い撃つ",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雪嘴突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.02,
+          "weight": 62,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "aim",
+          "name": "嘴針の狙い撃ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.38,
+          "weight": 26,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "highestHpRatio"
+        },
+        {
+          "id": "ice",
+          "name": "霜粒の吐息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.84,
+          "weight": 12,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ]
+    },
+    "N47a": {
+      "name": "氷角のトゥリム",
+      "grade": "normal",
+      "types": [
+        "beast"
+      ],
+      "role": "重戦士",
+      "locations": [
+        47
+      ],
+      "attackElements": [
+        "blunt",
+        "ice"
+      ],
+      "weak": [
+        "fire",
+        "slash"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "freeze": "△"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "6": {
+          "level": 56,
+          "hp": 3950,
+          "str": 424,
+          "mag": 296,
+          "def": 74,
+          "res": 61,
+          "spd": 58,
+          "mp": 26
+        }
+      },
+      "designIntent": "角の打撃が主。重い突進と冷気の二択。",
+      "appearance": "氷柱状の角を持つ雄鹿。突進と冷気を使う",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷角打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.07,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "氷角の突進",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.3,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "ice",
+          "name": "冷気の吐息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.95,
+          "weight": 17,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ]
+    },
+    "N48a": {
+      "name": "凍盤のアルドック",
+      "grade": "normal",
+      "types": [
+        "beast"
+      ],
+      "role": "護衛",
+      "locations": [
+        48,
+        49
+      ],
+      "attackElements": [
+        "blunt",
+        "ice"
+      ],
+      "weak": [
+        "fire",
+        "pierce"
+      ],
+      "resist": [
+        "slash",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "◎",
+        "freeze": "△"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "7": {
+          "level": 62,
+          "hp": 4800,
+          "str": 390,
+          "mag": 295,
+          "def": 112,
+          "res": 64,
+          "spd": 58,
+          "mp": 29
+        },
+        "8": {
+          "level": 72,
+          "hp": 6000,
+          "str": 500,
+          "mag": 380,
+          "def": 132,
+          "res": 76,
+          "spd": 64,
+          "mp": 33
+        }
+      },
+      "designIntent": "氷甲で軽減、傷ついた仲間を選択的に守る。",
+      "appearance": "板状の氷甲を持つ穿穴獣。硬い背で防ぐ",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "凍盤の頭突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.95,
+          "weight": 58,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "guard",
+          "name": "凍盤の庇い",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 24,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "effect": {
+            "intercepts": 1
+          },
+          "when": {
+            "excludeEnemyIds": [
+              "N6c",
+              "N6f",
+              "N6k",
+              "N48a",
+              "eq3_sealed_golem"
+            ],
+            "uncoveredTarget": true,
+            "targetHpAtMost": 75
+          }
+        },
+        {
+          "id": "ice",
+          "name": "凍石の破片",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.93,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ]
+    },
+    "N49a": {
+      "name": "雪洞のベルガル",
+      "grade": "normal",
+      "types": [
+        "beast"
+      ],
+      "role": "重戦士",
+      "locations": [
+        49,
+        51
+      ],
+      "attackElements": [
+        "blunt",
+        "ice"
+      ],
+      "weak": [
+        "fire",
+        "slash"
+      ],
+      "resist": [
+        "ice",
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "bleed": "◎"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "8": {
+          "level": 78,
+          "hp": 6500,
+          "str": 760,
+          "mag": 405,
+          "def": 105,
+          "res": 88,
+          "spd": 63,
+          "mp": 32
+        },
+        "10": {
+          "level": 97,
+          "hp": 10150,
+          "str": 1190,
+          "mag": 670,
+          "def": 147,
+          "res": 123,
+          "spd": 76,
+          "mp": 43
+        }
+      },
+      "designIntent": "白熊。氷と重打撃、自己STR強化。強化前に攻めるとよい。",
+      "appearance": "洞窟に棲む白熊。巨爪で雪岩を砕く",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雪洞の腕打ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.03,
+          "weight": 52,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "岩砕きの掌打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.34,
+          "weight": 24,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "howl",
+          "name": "雪洞の咆哮",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "weight": 12,
+          "mp": 3,
+          "cooldown": 3,
+          "stat": "str",
+          "rate": 0.18,
+          "turns": 3,
+          "maxUses": 1,
+          "when": {
+            "targetNotBuffed": "str",
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "ice",
+          "name": "白熊の冷気",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.86,
+          "weight": 12,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ]
+    },
+    "N51a": {
+      "name": "拳岩のゴルガス",
+      "grade": "normal",
+      "types": [
+        "golem"
+      ],
+      "role": "物理範囲",
+      "locations": [
+        51
+      ],
+      "attackElements": [
+        "blunt"
+      ],
+      "weak": [
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "slash",
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "10": {
+          "level": 93,
+          "hp": 8400,
+          "str": 1050,
+          "mag": 550,
+          "def": 138,
+          "res": 119,
+          "spd": 85,
+          "mp": 46
+        }
+      },
+      "designIntent": "二〜三人への範囲打撃。硬いがRES側にも突破手段あり。",
+      "appearance": "球状の石拳を連結する岩像。横薙ぎ",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "石拳打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 52,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "wide",
+          "name": "連拳の横薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.77,
+          "weight": 32,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        },
+        {
+          "id": "triple",
+          "name": "岩拳の大薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.55,
+          "weight": 16,
+          "mp": 5,
+          "cooldown": 3,
+          "when": {
+            "minPlayerTargets": 3
+          }
+        }
+      ]
+    },
+    "N51b": {
+      "name": "砧のオルグン",
+      "grade": "normal",
+      "types": [
+        "giant"
+      ],
+      "role": "支援",
+      "locations": [
+        51
+      ],
+      "attackElements": [
+        "blunt"
+      ],
+      "weak": [
+        "wind",
+        "fire"
+      ],
+      "resist": [
+        "blunt",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "〇",
+        "bleed": "◎"
+      },
+      "actionCount": 1,
+      "placementProfiles": {
+        "10": {
+          "level": 91,
+          "hp": 7250,
+          "str": 810,
+          "mag": 650,
+          "def": 105,
+          "res": 133,
+          "spd": 96,
+          "mp": 56
+        }
+      },
+      "designIntent": "岩鼓で仲間のSTRを強化。単独なら自分の打撃を使う。",
+      "appearance": "岩鼓を携えた小巨人。打撃の号令で仲間を助ける",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "岩鼓打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "beat",
+          "name": "打鼓の号令",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 40,
+          "mp": 4,
+          "cooldown": 2,
+          "stat": "str",
+          "rate": 0.2,
+          "turns": 3,
+          "maxUses": 2,
+          "when": {
+            "targetNotBuffed": "str"
+          }
+        }
+      ]
+    },
+    "Q46-1": {
+      "name": "氷牙のヴァルロ",
+      "grade": "bounty",
+      "types": [
+        "beast"
+      ],
+      "role": "強襲",
+      "locations": [
+        46
+      ],
+      "attackElements": [
+        "ice",
+        "pierce"
+      ],
+      "weak": [
+        "fire",
+        "slash"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "△",
+        "bind": "◎",
+        "burn": "◎",
+        "petrify": "×",
+        "doom": "×"
+      },
+      "actionCount": 2,
+      "placementProfiles": {
+        "4": {
+          "level": 39,
+          "hp": 3720,
+          "str": 320,
+          "mag": 270,
+          "def": 60,
+          "res": 55,
+          "spd": 74,
+          "mp": 30
+        }
+      },
+      "designIntent": "賞金首。単体の物理と氷による妨害、取り巻きと同時でも行動封じは1種に制限。",
+      "appearance": null,
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷牙の噛みつき",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.95,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "frost",
+          "name": "凍牙の吐息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.68,
+          "weight": 24,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.32
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "charge",
+          "name": "氷原の猛襲",
+          "kind": "charge",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.55,
+          "weight": 18,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "fast",
+          "name": "白狼の追撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.16,
+          "weight": 10,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ]
+    },
+    "B47-1": {
+      "name": "氷竜グラシル",
+      "grade": "finalBoss",
+      "types": [
+        "dragon"
+      ],
+      "role": "属性魔法",
+      "locations": [
+        47
+      ],
+      "attackElements": [
+        "ice"
+      ],
+      "weak": [
+        "fire",
+        "thunder"
+      ],
+      "resist": [
+        "ice",
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "△",
+        "silence": "〇",
+        "bleed": "◎",
+        "burn": "◎",
+        "petrify": "×",
+        "doom": "×"
+      },
+      "actionCount": 2,
+      "placementProfiles": {
+        "6": {
+          "level": 60,
+          "hp": 13700,
+          "str": 500,
+          "mag": 1270,
+          "def": 91,
+          "res": 87,
+          "spd": 66,
+          "mp": 68
+        }
+      },
+      "designIntent": "最終ボス。氷魔法の専門型。長い溜めを見て防御・解除、範囲凍結は使わない。",
+      "appearance": null,
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷竜の氷弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.75,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "freeze",
+          "name": "竜息の氷縛",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.6,
+          "weight": 16,
+          "mp": 5,
+          "cooldown": 3,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.34
+            }
+          ],
+          "maxUses": 3,
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "charge",
+          "name": "蒼氷の大咆哮",
+          "kind": "charge",
+          "type": "magic",
+          "element": "ice",
+          "targets": "all",
+          "power": 0.9,
+          "weight": 24,
+          "mp": 8,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 3,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "蒼氷の散弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.8,
+          "weight": 12,
+          "mp": 5,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ]
+    },
+    "Q49-1": {
+      "name": "白嶽王グルド",
+      "grade": "bounty",
+      "types": [
+        "giant"
+      ],
+      "role": "重戦士",
+      "locations": [
+        49
+      ],
+      "attackElements": [
+        "blunt",
+        "ice"
+      ],
+      "weak": [
+        "fire",
+        "wind"
+      ],
+      "resist": [
+        "slash",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "bleed": "◎",
+        "freeze": "△",
+        "petrify": "×",
+        "doom": "×"
+      },
+      "actionCount": 2,
+      "placementProfiles": {
+        "8": {
+          "level": 79,
+          "hp": 9700,
+          "str": 1020,
+          "mag": 720,
+          "def": 146,
+          "res": 104,
+          "spd": 72,
+          "mp": 53
+        }
+      },
+      "designIntent": "賞金首。重い単体と範囲打撃を使い分ける。物理耐性の価値を示す。",
+      "appearance": null,
+      "actions": [
+        {
+          "id": "basic",
+          "name": "白嶽の大拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "氷岩落とし",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.36,
+          "weight": 22,
+          "mp": 4,
+          "cooldown": 2
+        },
+        {
+          "id": "charge",
+          "name": "白嶽の地鳴り",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.65,
+          "weight": 20,
+          "mp": 6,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "ice",
+          "name": "凍嶺の風息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 10,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ]
+    },
+    "M50-1": {
+      "name": "吹雪霊セイラン",
+      "grade": "midBoss",
+      "types": [
+        "spirit"
+      ],
+      "role": "魔法",
+      "locations": [
+        50
+      ],
+      "attackElements": [
+        "ice"
+      ],
+      "weak": [
+        "fire",
+        "light"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "△",
+        "silence": "◎",
+        "weaken": "◎",
+        "petrify": "×",
+        "doom": "×"
+      },
+      "actionCount": 2,
+      "placementProfiles": {
+        "9": {
+          "level": 88,
+          "hp": 12200,
+          "str": 560,
+          "mag": 1300,
+          "def": 92,
+          "res": 150,
+          "spd": 92,
+          "mp": 70
+        }
+      },
+      "designIntent": "連戦前半。凍結単体と範囲氷魔法を持つ。後半への消耗を考慮し最大使用回数を制限。",
+      "appearance": null,
+      "actions": [
+        {
+          "id": "basic",
+          "name": "吹雪の氷弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 49,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "freeze",
+          "name": "氷霊の縛鎖",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.57,
+          "weight": 22,
+          "mp": 4,
+          "cooldown": 3,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.32
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "charge",
+          "name": "吹雪の広がり",
+          "kind": "charge",
+          "type": "magic",
+          "element": "ice",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 19,
+          "mp": 6,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 1,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "fan",
+          "name": "雪霊の散弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 10,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ]
+    },
+    "B50-1": {
+      "name": "氷冠鳥リヴェル",
+      "grade": "finalBoss",
+      "types": [
+        "bird"
+      ],
+      "role": "強襲",
+      "locations": [
+        50
+      ],
+      "attackElements": [
+        "ice",
+        "pierce"
+      ],
+      "weak": [
+        "thunder",
+        "fire"
+      ],
+      "resist": [
+        "ice",
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "◎",
+        "paralysis": "◎",
+        "freeze": "△",
+        "petrify": "×",
+        "doom": "×"
+      },
+      "actionCount": 2,
+      "placementProfiles": {
+        "9": {
+          "level": 90,
+          "hp": 15700,
+          "str": 1460,
+          "mag": 1010,
+          "def": 108,
+          "res": 125,
+          "spd": 110,
+          "mp": 68
+        }
+      },
+      "designIntent": "連戦後半。行動速度と単体刺突が軸。前半と同じ凍結を使わない。",
+      "appearance": null,
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷冠鳥の嘴撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.98,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "dive",
+          "name": "氷冠の急襲",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "highestHpRatio"
+        },
+        {
+          "id": "charge",
+          "name": "氷冠の大旋回",
+          "kind": "charge",
+          "type": "magic",
+          "element": "ice",
+          "targets": "all",
+          "power": 0.78,
+          "weight": 20,
+          "mp": 7,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "fan",
+          "name": "氷冠の羽弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.68,
+          "weight": 10,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ]
+    },
+    "B51-1": {
+      "name": "打撃武王ドルガン",
+      "grade": "finalBoss",
+      "types": [
+        "giant"
+      ],
+      "role": "重戦士",
+      "locations": [
+        51
+      ],
+      "attackElements": [
+        "blunt"
+      ],
+      "weak": [
+        "wind",
+        "thunder"
+      ],
+      "resist": [
+        "blunt",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "◎",
+        "burn": "◎",
+        "bind": "〇",
+        "petrify": "×",
+        "doom": "×"
+      },
+      "actionCount": 2,
+      "placementProfiles": {
+        "10": {
+          "level": 99,
+          "hp": 23500,
+          "str": 2000,
+          "mag": 920,
+          "def": 178,
+          "res": 150,
+          "spd": 100,
+          "mp": 78
+        }
+      },
+      "designIntent": "打撃武王。打撃専業、範囲か重い単体攻撃で防御・回復の使い分けを要求。",
+      "appearance": null,
+      "actions": [
+        {
+          "id": "basic",
+          "name": "武王の鉄拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.02,
+          "weight": 46,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "砕山の拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.32,
+          "weight": 18,
+          "mp": 4,
+          "cooldown": 2
+        },
+        {
+          "id": "charge",
+          "name": "砕氷の震天撃",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.84,
+          "weight": 24,
+          "mp": 8,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 3,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "武王の旋回打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.76,
+          "weight": 12,
+          "mp": 5,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ]
+    }
+  },
+  "existingReuse": {
+    "map3_palace_glacien": {
+      "name": "グラシエン",
+      "star": 4,
+      "location": 46,
+      "placementProfile": {
+        "level": 32,
+        "hp": 1266,
+        "str": 99,
+        "mag": 238,
+        "def": 29,
+        "res": 59,
+        "spd": 47,
+        "mp": 18
+      },
+      "keepExistingActionsAffinitiesRewards": true,
+      "actionCount": 1
+    },
+    "map3_trench_reference_mola": {
+      "name": "星泉晶モーラ",
+      "star": 6,
+      "location": 47,
+      "placementProfile": {
+        "level": 52,
+        "hp": 2564,
+        "str": 280,
+        "mag": 351,
+        "def": 59,
+        "res": 73,
+        "spd": 70,
+        "mp": 31
+      },
+      "keepExistingActionsAffinitiesRewards": true,
+      "actionCount": 1
+    },
+    "eq3_sealed_golem": {
+      "name": "禁衛ゴルヴァ",
+      "star": 7,
+      "location": 48,
+      "placementProfile": {
+        "level": 63,
+        "hp": 6106,
+        "str": 395,
+        "mag": 315,
+        "def": 138,
+        "res": 102,
+        "spd": 51,
+        "mp": 32
+      },
+      "keepExistingActionsAffinitiesRewards": true,
+      "actionCount": 1
+    }
+  }
+}
