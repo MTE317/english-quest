@@ -1,0 +1,117 @@
+diff --git a/game/verification/enemy-concepts-step2/natural-policy.mjs b/game/verification/enemy-concepts-step2/natural-policy.mjs
+index 81c486f..ed0ee06 100644
+--- a/game/verification/enemy-concepts-step2/natural-policy.mjs
++++ b/game/verification/enemy-concepts-step2/natural-policy.mjs
+@@ -75,13 +75,14 @@ export function arenaSample(data,session,campaign,{lex,studyStore,profile,rate,s
+  // Not a game gate. Model a cautious town detour using actual earned state, a
+  // first attempt after a few expeditions, then at most two level-gated retries.
+  const completedStar=Math.max(1,...Object.keys(campaign.byStar??{}).map(Number));
+- if(campaign.battles<Math.max(10,(tier.rank-1)*32)||prev.length>=3||
++ if(campaign.battles<Math.max(10,(tier.rank-1)*32)||prev.length >= (process.env.EQ_ARENA_760_CAPTURE==='yes'?8:3)||
+    (prev.length&&lv<prev.at(-1).lv+2)||
+    (tier.rank>1&&completedStar<tier.rank))return;
+  const pool=arenaReviewWords(lex,studyStore).map(w=>w.id);
+  if(!pool.length)return;
+  assertExpeditionWeight(data,g,session.run);
+  recoverTownParty(data,g);
++ const preArena=process.env.EQ_ARENA_760_CAPTURE==='yes' ? structuredClone(g) : undefined;
+  const before=[g.gold,Object.values(g.items).reduce((s,n)=>s+n,0),g.party.reduce((s,m)=>s+m.ap,0)];
+  const entropy=seedFor('eq683-arena',seed,tier.rank,prev.length);
+  const horizonMpBudget=horizonAllowance(data,g);
+@@ -93,6 +94,14 @@ export function arenaSample(data,session,campaign,{lex,studyStore,profile,rate,s
+  const run=session.run;
+  const enemies=[makeEnemy(enemyActionDataForRun(data,run),tier.enemyId,{lv:tier.recommendedLevel,boss:true})];
+  applyEnemyConcepts(run,enemies);
++ const arenaCandidate=process.env.EQ_ARENA_760_STR;
++ const strBefore=enemies[0].str;
++ if(arenaCandidate && tier.rank===1){
++  assert.equal(Number(arenaCandidate),180);
++  assert.equal(strBefore,240);
++  enemies[0].str=180;
++  if(Number.isFinite(enemies[0].baseStats?.str)) enemies[0].baseStats.str=180;
++ }
+  session.setBattle(createBattle(data,session.game,{enemies,seed:entropy,canFlee:true,
+    healingRulesGeneration:run.healingRulesGeneration??0,onHitStackingGeneration:run.onHitStackingGeneration??0,
+    horizonMpBudget:run.horizonMpBudget??null}));
+@@ -107,7 +116,7 @@ export function arenaSample(data,session,campaign,{lex,studyStore,profile,rate,s
+  assert.deepEqual([session.game.gold,session.game.party.reduce((s,m)=>s+m.ap,0)],[before[0],before[2]],'arena does not give AP/G');
+  if(outcome.outcome!=='win')assert.equal(Object.values(session.game.items).reduce((s,n)=>s+n,0),before[1],'loss must roll back items');
+  records.push({tier:tier.rank,battle:campaign.battles,trip:campaign.trips,lv,pool:pool.length,
+-  outcome:outcome.outcome,questions:outcome.questions,rounds:outcome.rounds,itemsUsed:outcome.itemsUsed,
++  preArena,strBefore,strUsed:enemies[0].str,entropy,outcome:outcome.outcome,questions:outcome.questions,rounds:outcome.rounds,itemsUsed:outcome.itemsUsed,
+   enemyActions:outcome.enemyActions,hpSpent:outcome.hpSpent,mpSpent:outcome.mpSpent,newJobs:unlocked.length});
+ }
+ export function snapshot(data,g){
+diff --git a/game/verification/growth-744/arena-replay.mjs b/game/verification/growth-744/arena-replay.mjs
+index 1dee2a6..7d9307c 100644
+--- a/game/verification/growth-744/arena-replay.mjs
++++ b/game/verification/growth-744/arena-replay.mjs
+@@ -1,6 +1,7 @@
+ // Verification only: seed and instrument the same engine/settlement flow as challenge-page.js.
+ import assert from 'node:assert/strict';
+ import {readFileSync,writeFileSync} from 'node:fs';
++import {basename} from 'node:path';
+ import {gunzipSync} from 'node:zlib';
+ import {loadLiveData} from '../difficulty-design/live-data.mjs';
+ import {runBattle,seedFor} from '../difficulty-step5/replay-combat.mjs';
+@@ -84,6 +85,11 @@ function encounter(data,p,t,seed,arm,{reload=false}={}){
+  applyEnemyConcepts(run,[enemy]);
+  const tune=(field)=>{enemy[field]=Math.round(enemy[field]*.88);
+   if(Number.isFinite(enemy.baseStats?.[field]))enemy.baseStats[field]=Math.round(enemy.baseStats[field]*.88);};
++ if(arm==='str180'){
++  assert.equal(t.rank,1); assert.equal(enemy.str,240);
++  enemy.str=180;
++  if(Number.isFinite(enemy.baseStats?.str))enemy.baseStats.str=180;
++ }
+  if(arm==='hp-12'){tune('hp');tune('maxHp');}
+  if(arm==='power-12'){tune('str');tune('mag');}
+  session.setBattle(createBattle(data,session.game,{enemies:[enemy],seed,canFlee:true,healingRulesGeneration:run.healingRulesGeneration??0,
+@@ -97,14 +103,14 @@ function encounter(data,p,t,seed,arm,{reload=false}={}){
+  }
+  return {session,resistance};
+ }
+-function replay(data,p,t,seed,accuracy,arm,{reload=false,maxQuestions=220,instrument=true}={}){
++function replay(data,p,t,seed,accuracy,arm,{reload=false,maxQuestions=220,instrument=true,profile='standard'}={}){
+  const prepared=encounter(data,p,t,seed,arm,{reload});
+  if(prepared.coverage)return prepared;
+  const {session,resistance}=prepared,b=session.run.battle;
+  const pre=structuredClone(rewardState(session.game)), resources=goldAp(session.game);
+  const actions={},executed={},skillUses={},skillKinds={},skillExecutions={},statusEntries={ally:{},enemy:{}};
+  const inc=(x,k)=>x[k]=(x[k]??0)+1;
+- const stats=runBattle(data,session.game,b,seed,accuracy/100,arm==='expert'?'expert':'standard',{
++ const stats=runBattle(data,session.game,b,seed,accuracy/100,arm==='expert'?'expert':profile,{
+   maxQuestions,priorityDiagnostic:arm==='warning-guard'?{guardOnVisibleWarning:true}:null,
+   onAction:instrument?x=>{
+    inc(actions,x.type);
+@@ -173,6 +179,31 @@ if(process.argv[2]==='collect'){
+  const all=collect(head,paths);
+  writeFileSync(out,JSON.stringify(all)+'\n');
+  write({campaigns:all.campaigns.length,states:all.snapshots.length,arenaAttempts:all.attempts.length});
++}else if(process.argv[2]==='audit760'){
++ const [rateStr,...paths]=process.argv.slice(3), rate=Number(rateStr);
++ const data=await loadLiveData(),t=JOB_ARENA_TIERS[0], starter=literalFixture(data);
++ assert([65,80,95].includes(rate));
++ const subjects=[];
++ for(const path of paths){
++  const j=read(path);
++  for(const row of Object.values(j.results))for(const run of row.runs){
++   const attempts=(run.eq683.arena??[]).filter(a=>a.preArena);
++   for(const t of JOB_ARENA_TIERS){
++     const forTier=attempts.filter(a=>a.tier===t.rank), n=forTier.length;
++     if(!n)continue;
++     for(const [phase,a] of (n===1 ? [['first',forTier[0]]] : [['first',forTier[0]],['last',forTier.at(-1)]])){
++       subjects.push({key:basename(path)+':'+run.seedIndex,t,phase,profile:row.profile,p:{game:a.preArena,goldSpendable:a.preArena.gold}, originBattle:a.battle, originResult:a.outcome});
++     }
++   }
++  }
++ }
++ subjects.push({key:'literal',t,phase:'starter',p:starter});
++ for(const s of subjects)for(let i=0;i<(s.phase==='starter'?60:12);i++){
++  const seed=seedFor('arena760-independent',s.key,s.t.rank,i);
++  const results={control:replay(data,s.p,s.t,seed,rate,'control',{instrument:false,profile:s.profile})};
++  if(s.t.rank===1) results.str180=replay(data,s.p,s.t,seed,rate,'str180',{instrument:false,profile:s.profile});
++  write({key:s.key,phase:s.phase,tier:s.t.rank,level:lv(s.p),originBattle:s.originBattle,accuracy:rate,seed,results});
++ }
+ }else if(process.argv[2]==='smoke'){
+  const data=await loadLiveData(), p=literalFixture(data),t=JOB_ARENA_TIERS[0];
+  assert(!eligible(p.game,JOB_ARENA_TIERS[1]));
