@@ -1,0 +1,46 @@
+name: Night 1–3 live boss pacing interpolation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/night13-pressure.yml'
+      - 'game/verification/night13-fixed/pressure-loader.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    name: ${{ matrix.arm }} (★${{ matrix.star }}, ${{ matrix.policy }}, ${{ matrix.salt }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {star: 3, salt: 88127, policy: expert, reps: 12, arm: pacing}
+          - {star: 3, salt: 69113, policy: standard, reps: 12, arm: pacing}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Isolate one target and vary one statistic class
+        env:
+          NIGHT13_FOCUSED: '1'
+          NIGHT13_BOSS_ARM: ${{ matrix.arm }}
+          STAR: ${{ matrix.star }}
+          SALT: ${{ matrix.salt }}
+          POLICY: ${{ matrix.policy }}
+          REPS: ${{ matrix.reps }}
+        run: |
+          mkdir output
+          node --import ./game/verification/night13-fixed/pressure-loader.mjs game/verification/night13-fixed/measure.mjs "$STAR" "$SALT" "$REPS" "$POLICY" > output/raw.jsonl 2> >(tee output/aggregate.jsonl >&2)
+          gzip output/raw.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: night13-${{ matrix.arm }}-${{ matrix.star }}-${{ matrix.policy }}-${{ matrix.salt }}
+          path: output/
+          if-no-files-found: error
