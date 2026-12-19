@@ -6,7 +6,7 @@ import { maxHp,maxMp } from '../../js/character.js';
 import { actionOptions,createBattle,makeEnemy,setPending,resolvePending,skillMp } from '../../js/battle.js';
 import { beginBattleTelemetry,finishBattleTelemetry,measureRouteCommand } from './route-mp-telemetry.mjs';
 
-const data=await loadLiveData();
+const data=await loadLiveData({legacySkillFixtures:true});
 const id='black_mage_A01';
 function fixture(mp){
   const game=createNewGame(data,defaultPartySpecs(data).map((s,i)=>i===0?{...s,job:'black_mage'}:s));

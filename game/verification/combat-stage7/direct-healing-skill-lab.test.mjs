@@ -12,7 +12,7 @@ import { createHealingLab, resolveHealingLab, HEAL_DESIGN_ID, HEAL_LAB_ID } from
 const master = JSON.parse(execFileSync('python3', [
   fileURLToPath(new URL('./master.py', import.meta.url)),
 ], {encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
-const base = await loadLiveData();
+const base = await loadLiveData({legacySkillFixtures:true});
 const fresh = () => createNewGame(base, defaultPartySpecs(base));
 
 function fixture(level = 1) {

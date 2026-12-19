@@ -6,7 +6,7 @@ import { maxHp,maxMp } from '../../js/character.js';
 import * as live from '../../js/battle.js';
 import { createEngineMpBudget, loadMpBudgetEngine } from './mp-engine-bridge.mjs';
 
-const data=await loadLiveData(), trial=await loadMpBudgetEngine();
+const data=await loadLiveData({legacySkillFixtures:true}), trial=await loadMpBudgetEngine();
 const shrine='shrine_maiden_A09', bard='bard_A05';
 const sum = game => game.party.reduce((total,m)=>total+m.mp,0);
 

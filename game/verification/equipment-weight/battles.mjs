@@ -10,7 +10,7 @@ import {equipSkill,memberMods} from '../../js/growth.js';
 import {weaponHands} from '../../js/dual-wield.js';
 import {rngFor} from '../../../sim/balance.mjs';
 
-const base=await loadLiveData();
+const base=await loadLiveData({legacySkillFixtures:true});
 const n=Number(process.env.N??12), accuracy=Number(process.env.ACC??.8);
 assert(Number.isSafeInteger(n)&&n>0&&accuracy>=0&&accuracy<=1);
 const modes=process.env.MODES??'ABCDE';

@@ -41,7 +41,7 @@ const equipmentAudit=process.argv.find(x=>x.startsWith('--equipment-audit='))?.s
 // A/B arms reproduce their declared controls after the equipment launch as well.
 const star2StatsPilot=process.argv.includes('--star2-stat-pilot');
 assert(!star2StatsPilot||publicAudit&&!equipmentAudit,'★2 stats pilot uses live equipment and campaign rules');
-const liveData=await loadLiveData({publishEquipment:!equipmentAudit});
+const liveData=await loadLiveData({publishEquipment:!equipmentAudit,legacySkillFixtures:!publicAudit});
 if(process.argv.includes('--legacy-enemy-stats')) delete liveData.encounterStatPreview;
 const step2Xp=process.argv.find(x=>x.startsWith('--step2-xp='))?.split('=')[1];
 assert(!step2Xp||publicAudit&&!equipmentAudit&&!star2StatsPilot,'STEP2 uses public rules without other balance pilots');

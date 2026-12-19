@@ -8,7 +8,7 @@ import {dropRefreshPool} from '../../js/drop-refresh.js';
 import {learnAndEquipSkill} from '../../js/growth.js';
 import {actionOptions,collectBattleHits,createBattle,makeEnemy,resolvePending,setPending} from '../../js/battle.js';
 
-const live=await loadLiveData();
+const live=await loadLiveData({legacySkillFixtures:true});
 assert.equal(live.balance.equipment_weight.enabled,false);
 const candidate={...live,balance:{...live.balance,equipment_weight:{...live.balance.equipment_weight,enabled:true}}};
 const normal=['legacy','weight-only'];

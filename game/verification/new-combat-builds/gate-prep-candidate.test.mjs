@@ -6,7 +6,7 @@ import { learnedSkillLevel } from '../../js/growth.js';
 import { createStage7 } from '../combat-stage7/runtime.mjs';
 import { buyGatePrep } from './gate-prep-candidate.mjs';
 
-const data=await loadLiveData(),source=createNewGame(data,defaultPartySpecs(data));
+const data=await loadLiveData({legacySkillFixtures:true}),source=createNewGame(data,defaultPartySpecs(data));
 test('gate preparation waits for clear, spends AP, and avoids repurchase',()=>{
   const s=createStage7(data,source,{verification:true}),log=[];
   const point={battle:41,trip:8,questions:530};

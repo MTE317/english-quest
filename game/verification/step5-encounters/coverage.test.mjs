@@ -6,7 +6,7 @@ import {maxMp} from '../../js/character.js';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {draw,step5Data,verifyGrid} from './coverage.mjs';
 
-const live=await loadLiveData();
+const live=await loadLiveData({legacySkillFixtures:true});
 test('all authored floors, seasonal branches, fixed groups and bounty sizes instantiate via the real encounter engine',()=>{
   assert.deepEqual(verifyGrid(live),{sites:45,sections:86,floors:186,basePatterns:521,ordinary:4600,
     seasonal:204,fixed:28,bounty:484,affinityMonsters:236,distinctNewPatterns:3,bountyIds:19});

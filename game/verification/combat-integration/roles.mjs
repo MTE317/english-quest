@@ -30,7 +30,7 @@ const definitions=[
  ['mp','MP支援特化',5,{mp:5,transfer:true}],
  ['control','状態異常拘束特化',2,{normal:.2,proc:'stun'}],
 ];
-const data=await loadLiveData();
+const data=await loadLiveData({legacySkillFixtures:true});
 const jobs=['warrior','knight','thief','hunter','black_mage','white_mage'];
 const output=[];
 for(let star=1;star<=7;star++){

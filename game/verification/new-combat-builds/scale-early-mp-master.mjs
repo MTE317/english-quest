@@ -11,7 +11,7 @@ assert(path&&scaleArg!=null&&Number.isFinite(scale)&&scale>=0&&scale<=1,'usage: 
 const master=JSON.parse(readFileSync(path,'utf8'));
 assert.equal(master.schemaVersion,1);
 assert.equal(master.publicEnabled,false);
-const data=await loadLiveData(),g=createNewGame(data,defaultPartySpecs(data));
+const data=await loadLiveData({legacySkillFixtures:true}),g=createNewGame(data,defaultPartySpecs(data));
 for(const id of ['warrior_A01','hunter_A01','black_mage_A01','white_mage_A01']){
   const s=data.skills.get(id),m=g.party.find(x=>x.job===s.job);
   const r=master.skills.find(row=>row.legacyEvidence.runtimeId===id&&row.legacyEvidence.mapping==='same_id_name');
