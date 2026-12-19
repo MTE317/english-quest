@@ -1,0 +1,39 @@
+name: Growth early normal battle tempo pilot
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-723-early-tempo.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        accuracy: [65, 80]
+        cohort: [screen, holdout]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read exact provenance corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17278872157/zip" > corpus.zip
+          unzip -q corpus.zip parties.jsonl.gz
+      - name: Compare duration and losses in paired states
+        run: |
+          mkdir -p out
+          node game/verification/growth-723/early-tempo-pilot.mjs parties.jsonl.gz ${{ matrix.cohort }} ${{ matrix.accuracy }} 8 > out/tempo.jsonl
+          gzip out/tempo.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tempo-${{ matrix.accuracy }}-${{ matrix.cohort }}
+          path: out/
