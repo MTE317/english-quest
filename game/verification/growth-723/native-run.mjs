@@ -89,27 +89,6 @@ if(process.env.EQ_GROWTH_RESOURCE){
  if(resourceArm==='feather') once('four',"'--trace-entry','--progress'","'--trace-entry','--progress','--step2-gear-flow=prepared-feather'");
  if(resourceArm==='spend-ap') once('seven',"diary==='1'?'diary':focusSite?'optional':'main'","diary==='1'?'diary':focusSite?'optional':'multi'");
 }
-if (process.env.EQ_GROWTH_XP_AUDIT === '1') {
- src.base="import {xpToNext as auditXpToNext} from '../../js/character.js';\n"
-  +"import {applyTrainingAnswer as auditTraining} from '../../js/training.js';\n"+src.base;
- once('base','   const res=afterBattle(appliedRewards,s);', `   const xpAudit = a.xpAudit ??= { fights: [], returns: [] };
-   const beforeLevels = s.game.party.map(member => member.lv);
-   const foeLevels = b.enemies.map(enemy => enemy.lv);
-   const res=afterBattle(appliedRewards,s);
-   xpAudit.fights.push({ battle:a.battles, star, site:node.id, floor:rewardFloor, beforeLevels, foeLevels,
-      levels:s.game.party.map(member => member.lv), xp:res.growth.map(row => row.xp), outcome:res.result });`);
- once('base','  returnToTown(data,s,item);', `  returnToTown(data,s,item);
-  if (a.xpAudit) {
-   const copy = structuredClone(s.game);
-   const member = copy.party[0];
-   const before = { lv:member.lv, xp:member.xp, ap:member.ap, next:auditXpToNext(data,member.lv) };
-   let gained = 0;
-   for (let id = 0; id < 100; id++) gained += auditTraining(data,copy,
-     {kind:'word', id:'xp-audit-'+id, day:999999}).xp;
-   a.xpAudit.returns.push({battle:a.battles, xpPerQuestion:s.game.xpPerQuestion,
-     before, after:{lv:member.lv, xp:member.xp, ap:member.ap}, gained});
-  }`);
-}
 once('base',' function town() {\n  const g=s.game;',' function town() {\n  arenaSample(data,s,a,{lex,studyStore,profile:opts.profile,rate:opts.rate,seed});\n  const g=s.game;');
 once('base','   const node=byId.get(r.dungeonId), star=node.rank;','   const node=byId.get(r.dungeonId), star=node.rank;\n   a.eq683.arrival[star]??=snapshot(data,s.game);');
 once('base',' return a;\n}'," a.eq683.final=snapshot(data,s.game);\n assert(!a.policy?.crafted&&!a.policy?.jobUnlock,'legacy craft or job purchase occurred');\n return a;\n}");
