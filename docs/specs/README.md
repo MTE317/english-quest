@@ -22,11 +22,14 @@
 | ギルド、道具屋、所持品のたどり方 | [町・パーティーの導線](facility-navigation.md) |
 | 現実の学習記録・素材ガチャ | [学習日誌](study-journal.md) |
 | 冒険の4択・日次上限・忘却曲線 | [冒険の単語学習](adventure-learning.md) · [教材](../../data/learning/v1/README.md) |
-| セーブ・旧遠征と個体の互換 | [保存と旧処理の棚卸し履歴](current-rules-save-audit.md) · [統合装備の移行記録](integrated-rules-release.md) |
+| 現行v5保存契約 | [旧ゲーム進行の非互換化・学習履歴の維持](../design/legacy-cleanup-save-v5-20261219.md) |
+| セーブ・旧遠征と個体の互換（履歴） | [保存と旧処理の棚卸し履歴](current-rules-save-audit.md) · [統合装備の移行記録](integrated-rules-release.md) |
 
 画面や金額が変わるPRでは該当する主ページを更新する。数値表はリンクした `data/`、その数値を実際に使う処理は `game/js/`、実行例は `game/tests/` と `game/verification/` を確認する。CSVには旧版・移行用の列が残る場合があるので、参照元だけで現行仕様とは判定しない。
 
 ## 設計案と履歴
+
+- [旧実装整理台帳](../design/legacy-retirement-audit-20261219.md) · [第4弾：旧容量・仕様書整理](../design/legacy-cleanup-backpack-20261219.md)
 
 - **旧設計**：[ジョブの解放時期に応じた★1〜7の装備再設計案](../design/job-equipment-lineup-proposal.md)
 - [戦闘報酬・採取・装備制作の再設計案](../design/reward-gathering-crafting-redesign-20261210.md) · [MAP1序盤の統合レシピ・6人収支試算（設計）](../design/map1-equipment-economy-proposal.md)

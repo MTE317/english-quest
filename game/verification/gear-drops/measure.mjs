@@ -1,10 +1,11 @@
+import { backpackUsed } from '../legacy-town/backpack-capacity.mjs';
 // 装備ドロップの変更前（1戦1回の抽選）と変更後（敵ごとの抽選）を、実際の敵の出現処理と報酬処理で比べる。
 //   node game/verification/gear-drops/measure.mjs --battles=20000
 import { readFileSync } from 'node:fs';
 import { realGameData, seededRng, readCsv } from '../../tests/helpers.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { makeEncounter } from '../../js/encounter.js';
-import { rollBattleLoot, addToBackpack, backpackUsed } from '../../js/loot.js';
+import { rollBattleLoot, addToBackpack } from '../../js/loot.js';
 import { ensureWorldJourney } from '../../js/world-journey.js';
 
 const args = new Map(process.argv.slice(2).map(a => { const [k, v = 'true'] = a.replace(/^--/, '').split('='); return [k, v]; }));

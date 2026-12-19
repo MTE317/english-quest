@@ -62,7 +62,6 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     introRouteVersion: 1,
     contentUpdates: { build36: true, dualWield: true },
     ...(data.ranks?.length ? { rank: data.ranks[0].id } : {}), // 旧検証のみ
-    backpackTier: data.backpackTiers?.[0]?.tier ?? 1,
     templeUnlockVersion: 1,
     ...(data.introCrafting ? { introRecipeGeneration: 1 } : {}),
     ...(data.monsterMaterialDrops ? { rankJobOfferingVersion: JOB_OFFERING_VERSION } : {}),
@@ -159,7 +158,9 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     game.rank = game.rank ?? data.ranks[0].id;
     game.rankPoints = game.rankPoints ?? 0;
   }
-  game.backpackTier = game.backpackTier ?? data.backpackTiers?.[0]?.tier ?? 1;
+  // 容量・拡張は廃止。旧テスト用に明示されたマスターだけ段階を保持。
+  if (data.backpackTiers?.length) game.backpackTier ??= data.backpackTiers[0].tier;
+  else delete game.backpackTier;
   game.facilities = game.facilities ?? {};
   for (const f of data.facilities ?? []) game.facilities[f.id] = game.facilities[f.id] ?? 1;
   game.cleared = game.cleared ?? {};

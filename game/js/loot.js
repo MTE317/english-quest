@@ -29,7 +29,6 @@ export const LOOT_FORMULAS = Object.freeze({
   gold_rand: [0.8, 1.2],
   boss_common_materials: [1, 2], // ボスはふだんの素材を1〜2個
   boss_rare_rate: 0.3,
-  stack_max: 99, // 素材は1種類で1枠、99個まで（docs/checklist.md 3章）
   item_max: 10, // 道具は種類ごとに10個まで
 });
 
@@ -315,27 +314,10 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
 }
 
 // ---------------- バックパック ----------------
-export function backpackSlots(data, game) {
-  return data.backpackTiers.find((t) => t.tier === game.backpackTier)?.slots ?? data.backpackTiers[0].slots;
-}
-
-/** 使っている枠の数（装備1個で1枠、素材は1種類で1枠＝99個ごと） */
-export function backpackUsed(pack) {
-  const mats = Object.values(pack.materials).reduce((a, n) => a + Math.ceil(n / LOOT_FORMULAS.stack_max), 0);
-  return pack.gear.length + mats;
-}
-
-/** 入れるのにもう1枠いるか */
-function needsSlot(pack, entry) {
-  if (entry.type === 'gear') return true;
-  const cur = pack.materials[entry.id] ?? 0;
-  return Math.ceil((cur + entry.count) / LOOT_FORMULAS.stack_max) > Math.ceil(cur / LOOT_FORMULAS.stack_max);
-}
-
 /**
- * バックパックに入れる。入りきらないものは返す（入れ替えるかあきらめるかをプレイヤーが選ぶ）
+ * 遠征戦利品を容量制限なく格納する。
  * @param entries [{ type: 'gear', gear } | { type: 'material', id, count }]
- * @returns 入らなかったもの
+ * @returns 空配列（既存遠征の呼び出し契約を維持）
  */
 export function addToBackpack(data, game, pack, entries) {
   // バックパックの枠は廃止した。拾った物はすべて収納し、帰還時に精算する。

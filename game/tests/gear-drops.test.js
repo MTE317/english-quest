@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { realGameData, seededRng, readCsv } from './helpers.js';
+import { realGameData, seededRng } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeEnemy } from '../js/battle.js';
-import { rollBattleLoot, backpackSlots } from '../js/loot.js';
+import { rollBattleLoot } from '../js/loot.js';
 
 const data = realGameData({ world: true });
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
@@ -50,10 +50,4 @@ test('通常敵の御供と各種強敵を区別し、固有装備を汎用品�
       assert.equal(new Set(gear.map(g => g.uid)).size, gear.length);
     }
   }
-});
-
-test('バックパックの枚数は backpack.csv の値を使う（最初の段階は増やした値）', () => {
-  const game = fresh();
-  assert.equal(backpackSlots(data, game), Number(readCsv('backpack.csv').rows[0].slots));
-  assert.ok(backpackSlots(data, game) >= 24);
 });
