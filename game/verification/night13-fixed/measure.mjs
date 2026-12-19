@@ -26,6 +26,7 @@ for(let tier=1;tier<=4;tier++)formationsByStar.set(tier,d.worldRoutes.nodes.filt
 const award=(node,foes,seed)=>battleRewards(d,initial,createBattle(d,structuredClone(initial),{enemies:structuredClone(foes),seed}),{dungeonId:node.id,levelBasedXp:true,campaignXpBalance:true}).ap[0];
 const medianAP=[1,2,3].map(tier=>median(formationsByStar.get(tier).filter(x=>x.role==='normal').map(x=>award(x.node,x.row.foes,x.row.seed))));
 const budget=lv=>Math.round(initial.party[0].ap+medianAP.reduce((a,ap,i)=>a+ap*(i===0?65:130)*Math.max(0,Math.min(1,(lv-(i===0?1:i*10))/(i===0?9:10))),0));
+const focus=process.env.NIGHT13_FOCUSED==='1';
 const pool=formationsByStar.get(star);
 const targets=[];
 for(const role of roles){
@@ -34,7 +35,7 @@ for(const role of roles){
     .toSorted((a,b)=>a.level-b.level||a.node.id.localeCompare(b.node.id));
   for(const i of [...new Set([0,Math.floor(unique.length/2),unique.length-1])])if(unique[i])targets.push(unique[i]);
 }
-if(star===3)for(const row of pool.filter(x=>x.role==='boss'&&x.node.id==='map3_pearl_cove').slice(0,1)){
+if(star===3)for(const row of pool.filter(x=>x.role==='boss'&&x.node.id==='map2_forest_king_gate').slice(0,1)){
   if(!targets.some(x=>x.node.id===row.node.id&&x.role==='boss'))targets.push({...row,level:Math.max(...row.row.foes.map(e=>e.lv))});
 }
 if(star<=3){
@@ -67,25 +68,33 @@ const targetBands={same:[[95,99],[75,90],[55,75],[30,50],[25,40],[20,35]],up5:[[
 const fam=['normal','strong','midboss','boss','bounty','arena'];
 function armConfig(role,id) {
  const arms=[['current',{}]];
+ if(focus&&star===1&&role==='boss'&&id==='map1_old_road')arms.push(['pressure140',{str:1.40,mag:1.40}],['speed170',{spd:1.70}]);
  if(star===2&&role==='normal')arms.push(['entry-pressure90',{str:.90,mag:.90}]);
- if(star===3&&role==='boss'&&id==='map3_pearl_cove')arms.push(['final-defense90',{def:.90,res:.90}],['final-pressure90',{str:.90,mag:.90}]);
- if(star===2&&role==='arena')arms.push(['arena-pressure90',{str:.90,mag:.90}],['arena-pressure82',{str:.82,mag:.82}]);
+ if(star===3&&role==='boss'&&id==='map2_forest_king_gate')arms.push(['final-defense90',{def:.90,res:.90}],['final-pressure90',{str:.90,mag:.90}]);
+ if(star===2&&role==='arena'){
+  if(focus)arms.push(['arena-str95',{str:.95}],['arena-both95',{str:.95,mag:.95}],['arena-str90',{str:.90}],['arena-hp92',{hp:.92}],['arena-hp85',{hp:.85}]);
+  else arms.push(['arena-pressure90',{str:.90,mag:.90}],['arena-pressure82',{str:.82,mag:.82}]);
+ }
  return arms;
 }
 const patch=(foes,factors,key)=>{for(const e of foes)if(key!=='boss'||e.boss){
  for(const [stat,f] of Object.entries(factors)){
-  assert(stat!=='hp'&&Number.isFinite(e[stat]));
+  assert((stat!=='hp'||focus&&star===2&&key==='arena')&&Number.isFinite(e[stat]));
   e[stat]=Math.max(1,Math.round(e[stat]*f));
+  if(stat==='hp')e.maxHp=e.hp;
   if(e.baseStats&&Number.isFinite(e.baseStats[stat]))e.baseStats[stat]=Math.max(1,Math.round(e.baseStats[stat]*f));
  }
 }};
 for(const [idx,b] of targets.entries()){
-  const {node,role,row,level}=b,cases=[['same',level,star],['up5',Math.max(1,level-5),star],['down5',level+5,star]];
+  const {node,role,row,level}=b;
+  if(focus&&!(star===1&&role==='boss'&&node.id==='map1_old_road'||star===2&&role==='arena'||star===3&&role==='boss'&&node.id==='map2_forest_king_gate'))continue;
+  const cases=[['same',level,star],['up5',Math.max(1,level-5),star],['down5',level+5,star]];
   if(star>=2)cases.push(['gear1',level,star-1]);
   if(star>=3)cases.push(['gear2',level,star-2],['weapon2',level,star,['weapon']],['armor2',level,star,['body','head','arm','offhand']]);
   const variants=armConfig(role,node.id);
   const qualities=policy==='expert'?['rare3']:['common'];
   for(const [tag,lv,tier,swap] of cases)for(const quality of qualities){
+    if(focus&&star===2&&!['same','gear1'].includes(tag))continue;
     if(lv<equipmentRequiredLevel({star:tier},d)||tag==='up5'&&level<6){
       console.log(JSON.stringify({kind:'ineligible',star,role,site:node.id,idx,tag,lv,tier,quality})); continue;
     }
