@@ -1,0 +1,55 @@
+name: Post-760 earned gear gate sensitivity
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GAME_BASE: b99eade1c20dd2aff9f20362ba7b5ed94a986522
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        rate: ['65','80','95']
+        arm: [conservative, earned]
+        policy: [standard]
+        include:
+          - {rate: '80', arm: conservative, policy: tactical}
+          - {rate: '80', arm: earned, policy: tactical}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          path: engine
+          ref: b99eade1c20dd2aff9f20362ba7b5ed94a986522
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Change equip gate only in disposable native game
+        working-directory: engine
+        env:
+          ARM: ${{ matrix.arm }}
+          EQ_DISPOSABLE_GATE_CHECKOUT: '1'
+        run: node ../harness/game/verification/balance-760-gates/apply-test-gates.mjs "$ARM" "$GAME_BASE"
+      - name: Same matched earned progression seeds as #764 (standard or tactical)
+        working-directory: engine
+        env:
+          RATE: ${{ matrix.rate }}
+          POLICY: ${{ matrix.policy }}
+          EQ_GROWTH_XP_MODEL: campaign-130
+          EQ_GROWTH_STAGES: '1'
+        run: |
+          for seed in 7801 7901; do
+            bash game/verification/growth-723/run.sh "$POLICY" "$RATE" "$seed" 2 450 "../output/$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: post760-gate-${{ matrix.arm }}-${{ matrix.rate }}-${{ matrix.policy }}
+          path: output/*.json
+          if-no-files-found: warn
