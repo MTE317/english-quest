@@ -1,4 +1,5 @@
 import { canEquip, gearDef, SLOTS } from '../../js/character.js';
+import { rarityFirstGear, RARITY_FIRST_IDS } from '../../js/rarity-first.js';
 import { enchantCost } from '../../js/enchantment-roll.js';
 import { availableAlchemyRecipes, canBrew, enchantDefinition, enhanceQuote } from '../../js/workshop.js';
 import { availableStones, ENCHANT_POWDER_ID, enchantPowderCost } from '../../js/workshop-materials.js';
@@ -20,7 +21,9 @@ export function captureTownChoices(data,g,at) {
       upgrade.available+=Number(gold&&stones); upgrade.goldBlocked+=Number(!gold);upgrade.stoneBlocked+=Number(!stones);
     }
     const def=enchantDefinition(data,item);
-    if(!def)rolls.notApplicable++;
+    const slots=rarityFirstGear(item)?RARITY_FIRST_IDS.indexOf(item.rarity)
+      : item.craftRating?Object.keys(item.affixes??{}).length:null;
+    if(!def||(!item.dropRefresh&&def.affixV2Unavailable)||(slots!==null&&slots<=0))rolls.notApplicable++;
     else{
       const gold=g.gold>=enchantCost(data,def,'full');
       const powders=n(stock[ENCHANT_POWDER_ID])>=enchantPowderCost(data,'full');
