@@ -17,7 +17,7 @@ import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } f
 import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=ultimate-rarity-2';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=town-recovery-1';
-import { retireGuildQuests, retireLegacyQuestChains } from './retired-quests.js?v=ultimate-rarity-2';
+import { ensureGuildRecords } from './guild-points.js?v=ultimate-rarity-2';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
 import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=ultimate-rarity-2';
@@ -114,6 +114,13 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   if (hasArmorV1 || game.armorRulesGeneration === ARMOR_DEFINITION_V1 || run?.armorRulesGeneration === ARMOR_DEFINITION_V1)
     registerArmorAdditions(data);
   const equipmentMigrated = syncEquipmentGeneration(data, game, run, { town: !run && worldMigration });
+  // セーブ初期化を前提に、廃止済みの依頼・融資は精算せず保存状態から除く。
+  // 旧ランクを明示して読み込む検証 fixture の依頼データだけは引き続き利用できる。
+  for (const key of ['chains', 'retiredQuestChains', 'questRetirementVersion', 'loan', 'overdue']) delete game[key];
+  if (!data.ranks?.length) {
+    for (const key of ['quests', 'board', 'specialQuest', 'questBoardByArea', 'questBoardUsed', 'questBoardArea', 'explorationStories']) delete game[key];
+    if (game.worldJourney) delete game.worldJourney.archivedQuests;
+  }
   migrateGold(data, game, run);
   // 更新前は全員が森・洞窟・石切り場へ進めた。既得の行き先だけを保持する。
   if (!game.introRouteVersion) {
@@ -155,16 +162,14 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   game.backpackTier = game.backpackTier ?? data.backpackTiers?.[0]?.tier ?? 1;
   game.facilities = game.facilities ?? {};
   for (const f of data.facilities ?? []) game.facilities[f.id] = game.facilities[f.id] ?? 1;
-  game.quests = game.quests ?? [];
-  game.board = game.board ?? null;
   game.cleared = game.cleared ?? {};
   game.notices ??= [];
-  // 銀行の廃止に伴い、既存の融資残高は所持金から引かずに解消する。
-  if (game.loan > 0) game.notices.push('銀行の廃止により、融資の返済は不要になりました。');
-  delete game.loan;
-  delete game.overdue;
-  retireLegacyQuestChains(data, game);
-  retireGuildQuests(data, game);
+  if (data.ranks?.length) {
+    // 公開データには旧ランクがない。旧契約の比較用 fixture の初期値。
+    game.quests ??= [];
+    game.board ??= null;
+    ensureGuildRecords(data, game);
+  }
   // 転職でのJP消費は廃止済み。旧セーブにある残高は保持する。
   game.titles ??= [];
   game.unlockedJobs = game.unlockedJobs ?? [];
