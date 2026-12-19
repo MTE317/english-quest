@@ -14,7 +14,7 @@ export const FALLBACK = Object.freeze({
   desired_retention: 0.9,
   maximum_interval_days: 36500,
   learned_stability_days: 30,
-  // 誤答の選択肢を「同じ石の似た単語」にし始める連続正解数（それまでは別の石から）
+  // 旧出題ロジックの互換用。現行の誤答候補選択では使わない。
   familiar_streak: 1,
   // 1回の遠征の中で、間違えた単語をもう一度出すまでにはさむ問題数
   retry_gap: 3,
