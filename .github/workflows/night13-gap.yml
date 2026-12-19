@@ -1,0 +1,44 @@
+name: Night ★1–3 gap formula screen (100%)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/night13-gap.yml
+      - game/verification/gap-760/night13-gap.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        star: [1, 2, 3]
+        cohort: [baseline, defense-shape]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Measure same states and seeds on the current production engine
+        env:
+          STAR: ${{ matrix.star }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          set -euo pipefail
+          mkdir output
+          if [[ "$COHORT" == "baseline" ]]; then
+            export GAP_ARGS="{\"stars\":[$STAR],\"rates\":[100],\"arms\":[\"base\",\"tempo125\",\"level\",\"star\",\"combined\"],\"pols\":[\"standard\"],\"forms\":1,\"repeat\":6,\"levels\":[-5,0,5],\"salt\":312191,\"raw\":true}"
+          else
+            export GAP_ARGS="{\"stars\":[$STAR],\"rates\":[100],\"roles\":[\"normal\",\"boss\"],\"arms\":[\"base\",\"weaponOnly\",\"armorOnly\",\"star\"],\"pols\":[\"standard\"],\"forms\":2,\"repeat\":8,\"levels\":[0],\"salt\":312193,\"raw\":true}"
+          fi
+          node game/verification/gap-760/night13-gap.mjs | gzip > output/replay.log.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: night13-gap-${{ matrix.star }}-${{ matrix.cohort }}
+          path: output/
+          if-no-files-found: error
