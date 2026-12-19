@@ -1,0 +1,62 @@
+name: Level-based EXP independent holdout
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-758-holdout.yml', 'game/verification/growth-723/check-saved-expedition-758.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        rate: [65, 80, 95]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          ref: 8b786e916af293621289eb7c527d8b017b02b065
+          path: control
+      - uses: actions/checkout@v4
+        with:
+          ref: cf4821c557f1d54c8c7200f91190cc546aab2429
+          path: candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check concurrent-dataset save transition
+        if: matrix.rate == 80
+        working-directory: candidate
+        run: |
+          cp ../harness/game/verification/growth-723/check-saved-expedition-758.mjs game/tests/.check-saved-expedition-758.mjs
+          node --test game/tests/.check-saved-expedition-758.mjs
+      - name: Replay actual earned parties without training rewards
+        env:
+          RATE: ${{ matrix.rate }}
+        run: |
+          set -euo pipefail
+          for arm in control candidate; do
+            (
+              cd "$arm"
+              if [ "$arm" = candidate ]; then export EQ_GROWTH_XP_MODEL=level-based; fi
+              for seed in 5501 5701; do
+                bash game/verification/growth-723/run.sh standard "$RATE" "$seed" 2 210 "../output/$arm-$seed.json"
+              done
+            ) &
+            if [ "$arm" = control ]; then control_pid=$!; else candidate_pid=$!; fi
+          done
+          status=0
+          wait "$control_pid" || status=1
+          wait "$candidate_pid" || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: growth758-holdout-${{ matrix.rate }}
+          path: output/*.json
+          if-no-files-found: error
