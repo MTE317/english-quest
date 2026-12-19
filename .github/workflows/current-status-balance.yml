@@ -1,0 +1,67 @@
+name: Current status balance diagnostics
+on:
+  pull_request:
+    paths: ['.github/workflows/current-status-balance.yml', 'game/verification/status-redesign/run-live.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  landing-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Show the pre-fix test failing and the fixed test passing
+        run: |
+          head="$(git rev-parse HEAD)"
+          git fetch --depth=1 origin 167dc6e39ec2513ee2d7fc97bb70a918494bd9c3
+          git checkout FETCH_HEAD -- game/js/job-combat.js
+          if node --test --test-name-pattern '挑発中の着地' game/tests/status-balance.test.js > before.log 2>&1; then
+            cat before.log
+            exit 1
+          fi
+          cat before.log
+          grep '0 !== 1' before.log
+          git checkout "$head" -- game/js/job-combat.js
+          node --test --test-name-pattern '挑発中の着地' game/tests/status-balance.test.js
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {mode: earlyCure, accuracy: 65, seeds: 6}
+          - {mode: earlyCure, accuracy: 80, seeds: 6}
+          - {mode: earlyCure, accuracy: 95, seeds: 6}
+          - {mode: bossstress, accuracy: 80, seeds: 6}
+          - {mode: stress, accuracy: 80, seeds: 2}
+          - {mode: allSites, accuracy: 80, seeds: 2}
+          - {mode: rates, accuracy: 80, seeds: 1}
+          - {mode: jobs, accuracy: 80, seeds: 3}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Measure the production engine with independent seeds
+        env:
+          STATUS_ACCURACY: ${{ matrix.accuracy }}
+          MODE: ${{ matrix.mode }}
+          SEEDS: ${{ matrix.seeds }}
+        run: |
+          mkdir results
+          git rev-parse HEAD > results/commit.txt
+          node game/verification/status-redesign/run-live.mjs "$MODE" results/detailed.json 0 1 "$SEEDS"
+          gzip results/detailed.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: status-${{ matrix.mode }}-${{ matrix.accuracy }}
+          path: results/

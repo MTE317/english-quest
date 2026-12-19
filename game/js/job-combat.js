@@ -1,3 +1,4 @@
+import { tauntTarget } from './status-balance.js';
 import { masterRoundThrough, roundState, expireRoundEntries } from './player-support-rules.js?v=player-support-1';
 import { playerReactions, canPlayerCover, canPlayerCounter, recordPlayerCounter, finishDeviceGuardOpportunity } from './player-reaction-rules.js';
 import {industryBlock,finishIndustryOpportunity} from './industry-skill-refresh.js?v=player-support-1';
@@ -1295,9 +1296,11 @@ export function applyPursuitJumpRules(data, game, b, actor, skill, target, cm) {
 }
 export const isAirborne=(b,actor)=>Boolean(b.allies[actor]?.jump);
 export function landingAction(b, actor) {
-  const jump=b.allies[actor].landingReady;
+  const ally=b.allies[actor],jump=ally.landingReady;
   if (!jump) return null;
-  const target=b.enemies[jump.target]?.hp>0?jump.target:b.enemies.findIndex(enemy=>enemy.hp>0);
+  // 着地は単体攻撃。選択画面と再開後の実行で同じ挑発先を使う。
+  const forced=ally.statuses.taunt ? tauntTarget(b,ally.statuses.taunt) : null;
+  const target=forced ?? (b.enemies[jump.target]?.hp>0?jump.target:b.enemies.findIndex(enemy=>enemy.hp>0));
   return target<0?null:{type:'landing',skillId:jump.skill.id,target};
 }
 function finishPursuitJumpOpportunity(data, game, b, actor, skill, performed) {

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {realGameData} from './helpers.js';
 import {equippedGame} from './combat-fixtures.js';
-import {createBattle,makeEnemy,nextTurn,setPending,resolvePending,enemyStatusChance,forcedTauntTarget,battleStats} from '../js/battle.js';
+import {actionOptions,createBattle,makeEnemy,nextTurn,setPending,resolvePending,enemyStatusChance,forcedTauntTarget,battleStats} from '../js/battle.js';
 import {statusValueFor,statusBaseRateFor,statusRateCap,enemyStatusDuration,reassessEnemyProfile,playerAuthoredRate} from '../js/status-balance.js';
 import {maxHp} from '../js/character.js';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
@@ -68,4 +68,25 @@ test('解除手段は初期僧侶・後続専用解除に分ける',()=>{
   assert.ok(labels('V2-white_mage-A10').includes('doom'));
   assert.ok(!labels('V2-white_mage-A03').includes('petrify'));
  }
+});
+
+test('挑発中の着地は行動表示と保存再開後の実攻撃で同じ敵を選ぶ',()=>{
+ const g=game(),es=[makeEnemy(data,'goblin'),makeEnemy(data,'goblin')],b=createBattle(data,g,{enemies:es,seed:7});
+ es.forEach(e=>{e.hp=e.maxHp=100000;e.evasion=0;});
+ b.round=1;b.turn={side:'ally',i:0};
+ // 飛行中に挑発された予約攻撃を再現。予約先は0のまま保持する。
+ b.allies[0].landingReady={target:0,cm:1,boost:0,skill:{
+  id:'landing-fixture',name:'着地回帰',kind:'attack',mp:0,elements:['blunt'],
+  effect:{base:'weapon',m:1,element:'blunt',tgt:'single',jump_landing:true,tags:['active','physical','weapon'],rules:{}},
+ }};
+ b.allies[0].statuses.taunt={turns:2,actor:1};
+ assert.equal(actionOptions(data,g,b,0).landing.target,1);
+ setPending(b,{type:'landing',skillId:'landing-fixture',target:0},{wordId:'test'});
+ const resumed=JSON.parse(JSON.stringify(b));
+ const outcome=resolvePending(data,g,resumed,true);
+ assert.equal(outcome?.blocked,undefined);
+ assert.equal(resumed.enemies[0].hp,100000);
+ assert.ok(resumed.enemies[1].hp<100000);
+ b.enemies[1].hp=0;
+ assert.equal(actionOptions(data,g,b,0).landing.target,0);
 });
