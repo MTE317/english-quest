@@ -1,0 +1,51 @@
+name: Growth tactical route preparation control
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-744-tactical-control.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  natural-direct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {composition: physical, rate: 80, seed: 4501}
+          - {composition: magic, rate: 80, seed: 4501}
+          - {composition: defense, rate: 80, seed: 4501}
+          - {composition: control, rate: 65, seed: 4501}
+          - {composition: control, rate: 95, seed: 4501}
+          - {composition: physical, rate: 80, seed: 4701}
+          - {composition: magic, rate: 80, seed: 4701}
+          - {composition: defense, rate: 80, seed: 4701}
+          - {composition: control, rate: 65, seed: 4701}
+          - {composition: control, rate: 95, seed: 4701}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 167dc6e39ec2513ee2d7fc97bb70a918494bd9c3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Earn resources on the same route without preset preparation tours
+        env:
+          EQ_GROWTH_STAGES: '1'
+          EQ5_COMPOSITION: ${{ matrix.composition }}
+          EQ5_PREP: '0'
+          EQ5_DEEP_PREP: '0'
+          EQ5_POLICY: main
+          RATE: ${{ matrix.rate }}
+          START: ${{ matrix.seed }}
+        run: |
+          for seed in "$START" "$((START+1))" "$((START+2))"; do
+            bash game/verification/growth-723/run.sh tactical "$RATE" "$seed" 1 300 "control/$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tactical-direct-${{ matrix.composition }}-${{ matrix.rate }}-${{ matrix.seed }}
+          path: control/*.json
+          if-no-files-found: error
