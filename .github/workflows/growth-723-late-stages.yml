@@ -1,0 +1,52 @@
+name: Growth targeted late paid progression
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-723-late-stages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {rate: 80, composition: balanced, focus: 6}
+          - {rate: 80, composition: balanced, focus: 7}
+          - {rate: 95, composition: balanced, focus: 7}
+          - {rate: 80, composition: defense, focus: 7}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Capture natural arrival and supplemental legal preparation
+        env:
+          EQ_GROWTH_STAGES: '1'
+          EQ_GROWTH_LATE_FOCUS: '1'
+          EQ5_COMPOSITION: ${{ matrix.composition }}
+          EQ5_PREP: '1'
+          EQ5_DEEP_PREP: '1'
+          EQ5_FOCUS_STAR: ${{ matrix.focus }}
+          EQ5_POLICY: main
+          RATE: ${{ matrix.rate }}
+        run: |
+          dir="stages-tactical-$RATE-$EQ5_COMPOSITION-focus$EQ5_FOCUS_STAR"
+          for seed in 4701 4702 4703; do
+            bash game/verification/growth-723/run.sh tactical "$RATE" "$seed" 1 240 "$dir/$seed.json"
+          done
+          node game/verification/growth-723/assemble-stages.mjs "$(git rev-parse HEAD)" parties.jsonl "$dir"/*.json
+          gzip parties.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: late-${{ matrix.rate }}-${{ matrix.composition }}-${{ matrix.focus }}
+          path: |
+            stages-*/*.json
+            parties.jsonl.gz
+            parties.jsonl.audit.json
+          if-no-files-found: error
