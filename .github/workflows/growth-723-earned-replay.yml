@@ -1,0 +1,79 @@
+name: Growth earned difficulty and arena baseline
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-723-earned-replay.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  SOURCE_RUN: 50412685653
+  SOURCE_SHA: 91df84c72b18c82dc2991c0e7f044a0dbe9da7ed
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for the exact source run and verify provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh run view "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)" = "$SOURCE_SHA"
+          timeout 42m gh run watch "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --exit-status --interval 45
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'stages-*' --dir captures
+          test "$(find captures -name '*.json' | wc -l)" -eq 24
+          mkdir out
+          node game/verification/growth-723/assemble-stages.mjs "$SOURCE_SHA" out/parties.jsonl captures/*/*.json
+          gzip out/parties.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: earned-reference-corpus
+          path: out/
+  replay:
+    needs: corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        star: [1, 2, 3, 4, 5, 6, 7]
+        accuracy: [65, 80, 95]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: earned-reference-corpus
+          path: corpus
+      - name: Measure each star and accuracy in a separate job
+        env:
+          STAR: ${{ matrix.star }}
+          ACCURACY: ${{ matrix.accuracy }}
+        run: |
+          mkdir out
+          if [[ "$ACCURACY" == 80 ]]; then
+            node game/verification/difficulty-step5/replay.mjs corpus/parties.jsonl.gz \
+              --out out/baseline.jsonl --stars "$STAR" --seeds 4 --route-seeds 2 \
+              --accuracy "$ACCURACY" --published-new-battle
+          else
+            node game/verification/difficulty-step5/replay.mjs corpus/parties.jsonl.gz \
+              --out out/sensitivity.jsonl --stars "$STAR" --seeds 2 --accuracy "$ACCURACY" \
+              --mode battle --published-new-battle
+          fi
+          gzip out/*.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: earned-results-star-${{ matrix.star }}-accuracy-${{ matrix.accuracy }}
+          path: out/
+          if-no-files-found: warn
