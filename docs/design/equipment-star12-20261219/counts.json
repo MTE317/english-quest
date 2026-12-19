@@ -1,0 +1,146 @@
+{
+  "master": 1480,
+  "allPublicCohort": 758,
+  "currentCounts": [
+    {
+      "star": 1,
+      "weapon": 52,
+      "armor": 27,
+      "shield": 6,
+      "cloak": 3,
+      "accessory": 18
+    },
+    {
+      "star": 2,
+      "weapon": 66,
+      "armor": 30,
+      "shield": 6,
+      "cloak": 4,
+      "accessory": 32
+    },
+    {
+      "star": 3,
+      "weapon": 60,
+      "armor": 27,
+      "shield": 4,
+      "cloak": 2,
+      "accessory": 13
+    },
+    {
+      "star": 4,
+      "weapon": 61,
+      "armor": 13,
+      "shield": 7,
+      "cloak": 2,
+      "accessory": 14
+    },
+    {
+      "star": 5,
+      "weapon": 53,
+      "armor": 11,
+      "shield": 8,
+      "cloak": 2,
+      "accessory": 9
+    },
+    {
+      "star": 6,
+      "weapon": 43,
+      "armor": 15,
+      "shield": 7,
+      "cloak": 4,
+      "accessory": 12
+    },
+    {
+      "star": 7,
+      "weapon": 33,
+      "armor": 27,
+      "shield": 6,
+      "cloak": 3,
+      "accessory": 9
+    },
+    {
+      "star": 8,
+      "weapon": 0,
+      "armor": 0,
+      "shield": 0,
+      "cloak": 0,
+      "accessory": 0
+    },
+    {
+      "star": 9,
+      "weapon": 0,
+      "armor": 0,
+      "shield": 0,
+      "cloak": 0,
+      "accessory": 0
+    },
+    {
+      "star": 10,
+      "weapon": 0,
+      "armor": 0,
+      "shield": 0,
+      "cloak": 0,
+      "accessory": 0
+    },
+    {
+      "star": 11,
+      "weapon": 0,
+      "armor": 0,
+      "shield": 0,
+      "cloak": 0,
+      "accessory": 0
+    },
+    {
+      "star": 12,
+      "weapon": 0,
+      "armor": 0,
+      "shield": 0,
+      "cloak": 0,
+      "accessory": 0
+    }
+  ],
+  "draftCounts": [
+    {
+      "star": 8,
+      "weapon": 32,
+      "armor": 27,
+      "shield": 6,
+      "cloak": 3,
+      "accessory": 16
+    },
+    {
+      "star": 9,
+      "weapon": 32,
+      "armor": 27,
+      "shield": 6,
+      "cloak": 3,
+      "accessory": 16
+    },
+    {
+      "star": 10,
+      "weapon": 32,
+      "armor": 27,
+      "shield": 6,
+      "cloak": 3,
+      "accessory": 16
+    },
+    {
+      "star": 11,
+      "weapon": 32,
+      "armor": 27,
+      "shield": 6,
+      "cloak": 3,
+      "accessory": 16
+    },
+    {
+      "star": 12,
+      "weapon": 32,
+      "armor": 27,
+      "shield": 6,
+      "cloak": 3,
+      "accessory": 16
+    }
+  ],
+  "existingIds": 315,
+  "newIds": 105
+}

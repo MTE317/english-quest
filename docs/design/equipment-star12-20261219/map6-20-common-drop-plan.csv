@@ -1,0 +1,79 @@
+map,site,star,name,totalBattles,normalBattles,midboss,boss,optionalBounty,theme,pool,normalGearMean,commonFullClearLow,commonFullClearHigh,categoryWeights,incense,source,note
+6,46,4,氷河の獣道,4,4,0,0,True,混成（氷原の獣・鳥）。,common_s4,12,12.0,12,40|30|5|10|15,mana_star_4,#750 + #722,
+6,47,6,蒼氷の竜洞,5,4,0,1,False,属性（氷）／副：凍結。,common_s6,12,13.0,13,40|30|5|10|15,mana_star_6,#750 + #722,
+6,48,7,霜晶の鉱窟,4,4,0,0,False,防御（高物理防御）。,common_s7,12,12.0,12,40|30|5|10|15,mana_star_7,#750 + #722,
+6,49,8,白嶽の渓谷,5,5,0,0,True,混成（寒冷地の大型生物・巨人）。,common_s8,15,15.0,15,40|30|5|10|15,mana_star_8,#750 + #722,
+6,50,9,吹雪の双関,2,0,1,1,False,ボスラッシュ（中ボス・最終ボス連戦）／副：氷。,common_s9,0,1.55,2,40|30|5|10|15,mana_star_9,#750 + #722,
+6,51,10,砕氷の闘殿,5,4,0,1,False,属性（打撃）。,common_s10,12,13.0,13,40|30|5|10|15,mana_star_10,#750 + #722,
+7,52,4,胞茸の森,4,4,0,0,True,混成（菌類・虫の生息地）。,common_s4,12,12.0,12,40|30|5|10|15,mana_star_4,#722 draft,
+7,53,5,風胞の広場,4,3,0,1,False,属性（風）。,common_s5,9,10.0,10,40|30|5|10|15,mana_star_5,#722 draft,
+7,54,7,夢胞子の花園,4,4,0,0,True,"状態異常（睡眠,混乱）。",common_s7,12,12.0,12,40|30|5|10|15,mana_star_7,#722 draft,
+7,55,7,千蟲の巣窟,6,5,0,1,False,種族（虫のみ）／副：刺突。,common_s7,15,16.0,16,40|30|5|10|15,mana_star_7,#722 draft,
+7,56,8,粘菌の大空洞,4,3,0,1,False,種族（不定形のみ）。,common_s8,9,10.0,10,40|30|5|10|15,mana_star_8,#722 draft,
+7,57,10,菌糸の大迷宮,8,6,1,1,False,"状態異常（毒,猛毒）。",common_s10,18,19.55,20,40|30|5|10|15,mana_star_10,#722 draft,
+8,58,2,白塩の平原,3,3,0,0,False,混成（塩原の生物・遺骸）。,common_s2,9,9.0,9,40|30|5|10|15,mana_star_2,#722 draft,
+8,59,3,亡霊の宿場,4,4,0,0,True,種族（幽霊のみ）。,common_s3,12,12.0,12,40|30|5|10|15,mana_star_3,#722 draft,
+8,60,4,呪塩の霊廟,5,4,0,1,False,"状態異常（呪い,暗闇）。",common_s4,12,13.0,13,40|30|5|10|15,mana_star_4,#722 draft,
+8,61,8,塩晶の地層宮,8,6,1,1,False,混成（地層に埋もれた古代遺構）／副：石化。,common_s8,18,19.55,20,40|30|5|10|15,mana_star_8,#722 draft,
+9,62,3,漂着の砂浜,3,3,0,0,True,混成（島の獣・鳥）。,common_s3,9,9.0,9,40|30|5|10|15,mana_star_3,#722 draft,
+9,63,4,潮紋の水路,4,3,0,1,False,種族（水棲のみ）／副：水。,common_s4,9,10.0,10,40|30|5|10|15,mana_star_4,#722 draft,
+9,64,6,翼群の浮島,5,5,0,0,False,種族（鳥のみ）／副：風。,common_s6,15,15.0,15,40|30|5|10|15,mana_star_6,#722 draft,
+9,65,7,潮賊の隠れ港,4,4,0,0,True,混成（漂流者・海賊の根城）。,common_s7,12,12.0,12,40|30|5|10|15,mana_star_7,#722 draft,
+9,66,8,潮流の竜礁,7,5,1,1,False,属性（水）。,common_s8,15,16.55,17,40|30|5|10|15,mana_star_8,#722 draft,
+9,67,10,穿潮の闘殿,5,4,0,1,False,属性（刺突）。,common_s10,12,13.0,13,40|30|5|10|15,mana_star_10,#722 draft,
+10,68,5,幻影の回廊,4,4,0,0,True,"状態異常（混乱,魅了）。",common_s5,12,12.0,12,40|30|5|10|15,mana_star_5,#722 draft,
+10,69,6,氷鏡の湖,4,3,0,1,False,属性（氷）。,common_s6,9,10.0,10,40|30|5|10|15,mana_star_6,#722 draft,
+10,70,7,黒鏡の礼拝堂,5,4,0,1,False,属性（闇）。,common_s7,12,13.0,13,40|30|5|10|15,mana_star_7,#722 draft,
+10,71,8,双鏡の神殿,5,4,0,1,False,種族（精霊のみ）。,common_s8,12,13.0,13,40|30|5|10|15,mana_star_8,#722 draft,
+10,72,9,光鏡の妖精郷,6,5,0,1,False,種族（妖精のみ）／副：光。,common_s9,15,16.0,16,40|30|5|10|15,mana_star_9,#722 draft,
+10,73,10,裂鏡の剣殿,7,5,1,1,False,属性（斬撃）。,common_s10,15,16.55,17,40|30|5|10|15,mana_star_10,#722 draft,
+11,74,5,脈動の外殻,4,4,0,0,True,混成（生体迷宮の外層）。,common_s5,12,12.0,12,40|30|5|10|15,mana_star_5,#722 draft,
+11,75,6,血脈の回廊,5,5,0,0,False,"状態異常（出血,束縛）。",common_s6,15,15.0,15,40|30|5|10|15,mana_star_6,#722 draft,
+11,76,7,脈水の洞道,4,3,0,1,False,混成（生体内部の水路）。,common_s7,9,10.0,10,40|30|5|10|15,mana_star_7,#722 draft,
+11,77,8,捕食の温室,4,4,0,0,True,種族（植物のみ）。,common_s8,12,12.0,12,40|30|5|10|15,mana_star_8,#722 draft,
+11,78,9,拒魔の隔壁,5,5,0,0,False,防御（高魔法防御）。,common_s9,15,15.0,15,40|30|5|10|15,mana_star_9,#722 draft,
+11,79,10,生命の培養殿,9,7,1,1,False,混成（複数の生物が融合した領域）。,common_s10,21,22.55,23,40|30|5|10|15,mana_star_10,#722 draft,
+12,80,6,風蝕の岩門,4,4,0,0,True,防御（高物理防御）／副：土。,common_s6,12,12.0,12,40|30|5|10|15,mana_star_6,#722 draft,
+12,81,7,稲光の峡路,6,4,1,1,False,属性（雷）。,common_s7,12,13.55,14,40|30|5|10|15,mana_star_7,#722 draft,
+12,82,8,風穴の断崖,4,4,0,0,True,混成（断崖に生息する鳥・獣）。,common_s8,12,12.0,12,40|30|5|10|15,mana_star_8,#722 draft,
+12,83,9,古巨人の集落,5,4,0,1,False,種族（巨人のみ）。,common_s9,12,13.0,13,40|30|5|10|15,mana_star_9,#722 draft,
+12,84,10,天風の竜峰,6,5,0,1,False,属性（風）。,common_s10,15,16.0,16,40|30|5|10|15,mana_star_10,#722 draft,
+13,85,6,失時の廃墟,4,4,0,0,True,混成（異なる時代の残骸）。,common_s6,12,12.0,12,40|30|5|10|15,mana_star_6,#722 draft,
+13,86,7,止刻の回廊,4,3,0,1,False,"状態異常（麻痺,スタン）。",common_s7,9,10.0,10,40|30|5|10|15,mana_star_7,#722 draft,
+13,87,8,双刻の時計塔,5,4,0,1,False,混成（時間を管理する守護者）。,common_s8,12,13.0,13,40|30|5|10|15,mana_star_8,#722 draft,
+13,88,9,断時の関門,3,1,1,1,False,ボスラッシュ（強敵通常戦＋中・終連戦）。,common_s9,3,4.55,5,40|30|5|10|15,mana_star_9,#722 draft,
+13,89,10,永遠の狭間,4,4,0,0,True,混成（時間の狭間の生物・周回）。,common_s10,12,12.0,12,40|30|5|10|15,mana_star_10,#722 draft,
+14,90,7,万象の前庭,4,4,0,0,True,混成（書庫の守護者）。,common_s7,12,12.0,12,40|30|5|10|15,mana_star_7,#722 draft,
+14,91,8,禁言の書架,4,4,0,0,False,"状態異常（沈黙,封印）。",common_s8,12,12.0,12,40|30|5|10|15,mana_star_8,#722 draft,
+14,92,8,結界の閲覧室,4,4,0,0,True,防御（高魔法防御）。,common_s8,12,12.0,12,40|30|5|10|15,mana_star_8,#722 draft,
+14,93,9,光文の聖廊,5,4,0,1,False,属性（光）。,common_s9,12,13.0,13,40|30|5|10|15,mana_star_9,#722 draft,
+14,94,9,三環の記録殿,5,4,0,1,False,混成（複数属性の守護者）。,common_s9,12,13.0,13,40|30|5|10|15,mana_star_9,#722 draft,
+14,95,10,禁書の深庫,7,5,1,1,False,混成（古代の禁書庫）／副：光。,common_s10,15,16.55,17,40|30|5|10|15,mana_star_10,#722 draft,
+15,96,7,変生の荒地,4,3,0,1,False,混成（変異した生物）。,common_s7,9,10.0,10,40|30|5|10|15,mana_star_7,#722 draft,
+15,97,8,錬成の地炉,5,4,0,1,False,属性（土）。,common_s8,12,13.0,13,40|30|5|10|15,mana_star_8,#722 draft,
+15,98,9,焦蝕の実験場,5,5,0,0,True,"状態異常（火傷,魔力漏出）。",common_s9,15,15.0,15,40|30|5|10|15,mana_star_9,#722 draft,
+15,99,9,自律兵器工房,6,5,0,1,False,種族（機械のみ）／副：雷。,common_s9,15,16.0,16,40|30|5|10|15,mana_star_9,#722 draft,
+15,100,10,紅蓮の錬窯,8,6,1,1,False,属性（炎）。,common_s10,18,19.55,20,40|30|5|10|15,mana_star_10,#722 draft,
+16,101,7,逆さ岩原,4,4,0,0,True,混成（地底竜・巨人）。,common_s7,12,12.0,12,40|30|5|10|15,mana_star_7,#722 draft,
+16,102,8,岩機の門,5,4,0,1,False,種族（ゴーレムのみ）／副：高物理防御。,common_s8,12,13.0,13,40|30|5|10|15,mana_star_8,#722 draft,
+16,103,9,落界の石段,5,4,0,1,False,属性（打撃）。,common_s9,12,13.0,13,40|30|5|10|15,mana_star_9,#722 draft,
+16,104,9,逆影の竜底,6,5,0,1,False,属性（闇）。,common_s9,15,16.0,16,40|30|5|10|15,mana_star_9,#722 draft,
+16,105,10,地殻の反転門,3,1,1,1,False,ボスラッシュ（強敵通常戦＋中・終連戦）。,common_s10,3,4.55,5,40|30|5|10|15,mana_star_10,#722 draft,
+17,106,11,神獣の苑,4,4,0,0,True,種族（神獣のみ）。,common_s11,12,12.0,12,40|30|5|10|15,mana_star_11,#722 draft,★11–12 requires supply/installer extension first
+17,107,11,万獣の原,6,5,0,1,False,種族（獣のみ）。,common_s11,15,16.0,16,40|30|5|10|15,mana_star_11,#722 draft,★11–12 requires supply/installer extension first
+17,108,11,原始の樹海,5,5,0,0,False,混成（原始の生態系）。,common_s11,15,15.0,15,40|30|5|10|15,mana_star_11,#722 draft,★11–12 requires supply/installer extension first
+17,109,12,永霜の原野,4,4,0,0,True,属性（氷）。,common_s12,12,12.0,12,40|30|5|10|15,mana_star_12,#722 draft,★11–12 requires supply/installer extension first
+17,110,12,生命の根源樹,10,8,1,1,False,混成（生命の根源）。,common_s12,24,25.55,26,40|30|5|10|15,mana_star_12,#722 draft,★11–12 requires supply/installer extension first
+18,111,11,死者の荒野,4,4,0,0,True,混成（死者と亡霊の領域）。,common_s11,12,12.0,12,40|30|5|10|15,mana_star_11,#722 draft,★11–12 requires supply/installer extension first
+18,112,11,亡骸の軍墓,6,5,0,1,False,種族（アンデッドのみ）／副：闇。,common_s11,15,16.0,16,40|30|5|10|15,mana_star_11,#722 draft,★11–12 requires supply/installer extension first
+18,113,11,終刻の墓標,4,4,0,0,False,"状態異常（呪い,死の宣告）。",common_s11,12,12.0,12,40|30|5|10|15,mana_star_11,#722 draft,★11–12 requires supply/installer extension first
+18,114,12,魔族の城郭,4,4,0,0,True,種族（悪魔のみ）。,common_s12,12,12.0,12,40|30|5|10|15,mana_star_12,#722 draft,★11–12 requires supply/installer extension first
+18,115,12,終焉の祭殿,10,8,1,1,False,混成（終焉の具現化）。,common_s12,24,25.55,26,40|30|5|10|15,mana_star_12,#722 draft,★11–12 requires supply/installer extension first
+19,116,11,鉄火の戦野,4,4,0,0,False,混成（永遠の戦場）。,common_s11,12,12.0,12,40|30|5|10|15,mana_star_11,#722 draft,★11–12 requires supply/installer extension first
+19,117,12,不滅兵の陣地,4,4,0,0,True,種族（人型のみ）。,common_s12,12,12.0,12,40|30|5|10|15,mana_star_12,#722 draft,★11–12 requires supply/installer extension first
+19,118,12,四刃の戦砦,6,5,0,1,False,属性（斬撃）。,common_s12,15,16.0,16,40|30|5|10|15,mana_star_12,#722 draft,★11–12 requires supply/installer extension first
+19,119,12,永劫の決戦場,2,0,1,1,False,ボスラッシュ（中ボス・最終ボス連戦）。,common_s12,0,1.55,2,40|30|5|10|15,mana_star_12,#722 draft,★11–12 requires supply/installer extension first
+20,120,11,星屑の漂域,4,4,0,0,False,混成（異界の生命体）。,common_s11,12,12.0,12,40|30|5|10|15,mana_star_11,#722 draft,★11–12 requires supply/installer extension first
+20,121,11,異形の星巣,4,4,0,0,True,種族（異形のみ）。,common_s11,12,12.0,12,40|30|5|10|15,mana_star_11,#722 draft,★11–12 requires supply/installer extension first
+20,122,12,虚星の深奥,9,7,1,1,False,"状態異常（恐怖,混乱,魔力漏出）。",common_s12,21,22.55,23,40|30|5|10|15,mana_star_12,#722 draft,★11–12 requires supply/installer extension first
+20,123,12,無涯の竜域,8,7,0,1,False,種族（竜のみ）／副：無。,common_s12,21,22.0,22,40|30|5|10|15,mana_star_12,#722 draft,★11–12 requires supply/installer extension first
