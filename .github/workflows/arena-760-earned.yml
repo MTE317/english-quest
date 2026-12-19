@@ -1,4 +1,4 @@
-name: Arena #760 earned progression and rank 1 comparison
+name: 'Arena #760 earned progression and rank 1 comparison'
 on:
   pull_request:
     paths: ['.github/workflows/arena-760-earned.yml']
@@ -25,6 +25,8 @@ jobs:
       - name: Preserve the arena save and settlement contracts
         run: |
           git diff --exit-code b99eade1c20dd2aff9f20362ba7b5ed94a986522 HEAD -- data game/js
+          git apply --check game/verification/arena-760/measure.patch
+          git apply game/verification/arena-760/measure.patch
           node --test game/tests/job-arena*.test.js
           node game/verification/growth-744/arena-replay.mjs smoke
       - name: Compare same-seed natural play at the current value and alternate
