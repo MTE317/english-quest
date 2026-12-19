@@ -29,7 +29,7 @@
 
 ## 設計案と履歴
 
-- [旧実装整理台帳](../design/legacy-retirement-audit-20261219.md) · [第4弾：旧容量・仕様書整理](../design/legacy-cleanup-backpack-20261219.md)
+- [旧実装整理台帳](../design/legacy-retirement-audit-20261219.md) · [第4弾：旧容量・仕様書整理](../design/legacy-cleanup-backpack-20261219.md) · [第5弾：公開・旧比較マスターの分離](../design/legacy-cleanup-masters-20261219.md)
 
 - **旧設計**：[ジョブの解放時期に応じた★1〜7の装備再設計案](../design/job-equipment-lineup-proposal.md)
 - [戦闘報酬・採取・装備制作の再設計案](../design/reward-gathering-crafting-redesign-20261210.md) · [MAP1序盤の統合レシピ・6人収支試算（設計）](../design/map1-equipment-economy-proposal.md)
