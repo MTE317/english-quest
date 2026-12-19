@@ -1,0 +1,39 @@
+name: Growth earned arena first-challenge comparisons
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-723-earned-arena.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [1, 2, 3, 4, 5]
+        accuracy: [65, 80, 95]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read exact earned reference corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17278872157/zip" > corpus.zip
+          unzip -q corpus.zip parties.jsonl.gz
+      - name: Replay legitimately available first challenges
+        run: |
+          mkdir out
+          node game/verification/growth-723/earned-arena-replay.mjs parties.jsonl.gz 6 ${{ matrix.rank }} ${{ matrix.accuracy }} > out/arena.jsonl
+          gzip out/arena.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arena-rank-${{ matrix.rank }}-acc-${{ matrix.accuracy }}
+          path: out/
