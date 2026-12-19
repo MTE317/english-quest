@@ -1,0 +1,69 @@
+name: Growth ★1 tempo and offense interaction
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-744-tempo-offense.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  CAPTURE_RUN: 50426143628
+  CAPTURE_SHA: 9d0c177d964df40e2093c31e048889208ecbb483
+  ENGINE_SHA: 593f2d0daa367f52b7f4898e9464faf9225bc210
+jobs:
+  pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        accuracy: [65, 80]
+        group: [screen, holdout]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: verification
+      - uses: actions/checkout@v4
+        with:
+          ref: 593f2d0daa367f52b7f4898e9464faf9225bc210
+          path: runtime
+      - uses: actions/checkout@v4
+        with:
+          ref: bfe5b091bf34272cd05ad3bd097e732e0d3f77b6
+          path: stronger
+      - uses: actions/checkout@v4
+        with:
+          ref: 03d2cdcb11e6e9579d029be3dee39257fb6b55c7
+          path: tempo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare actual earned parties across paired expeditions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RATE: ${{ matrix.accuracy }}
+          GROUP: ${{ matrix.group }}
+        working-directory: runtime
+        run: |
+          test "$(git rev-parse HEAD)" = "$ENGINE_SHA"
+          test "$(gh run view "$CAPTURE_RUN" --json headSha --jq .headSha)" = "$CAPTURE_SHA"
+          gh run download "$CAPTURE_RUN" --pattern "stages-standard-$RATE-balanced-*" --dir captures
+          test "$(find captures -name '*.json' | wc -l)" -eq 6
+          cp ../tempo/game/verification/growth-723/assemble-latest-stages.mjs game/verification/growth-723/
+          node game/verification/growth-723/assemble-latest-stages.mjs "$CAPTURE_SHA" parties.jsonl captures/*/*.json
+          mkdir output
+          printf 'engine=%s\noffense=%s\ncaptures=%s\n' "$ENGINE_SHA" "$(git -C ../stronger rev-parse HEAD)" "$CAPTURE_SHA" > output/provenance.txt
+          for checkout in . ../stronger; do
+            cp ../verification/game/verification/growth-723/tempo-offense-replay.mjs "$checkout/game/verification/growth-723/"
+          done
+          node game/verification/growth-723/tempo-offense-replay.mjs parties.jsonl "$GROUP" "$RATE" 4 0 current > output/current.jsonl
+          node ../stronger/game/verification/growth-723/tempo-offense-replay.mjs parties.jsonl "$GROUP" "$RATE" 4 0 pr753 > output/stronger.jsonl
+          node ../verification/game/verification/growth-723/join-tempo-offense.mjs output/current.jsonl output/stronger.jsonl output/pairs.jsonl
+          gzip output/*.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: latest-tempo-offense-${{ matrix.accuracy }}-${{ matrix.group }}
+          path: runtime/output/
+          if-no-files-found: error
