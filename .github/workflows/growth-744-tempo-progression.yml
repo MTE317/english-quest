@@ -1,0 +1,54 @@
+name: Growth early tempo natural progression
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-744-tempo-progression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matched-natural-routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        rate: [65, 80, 95]
+        seed: [5101, 5301]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          ref: 593f2d0daa367f52b7f4898e9464faf9225bc210
+          path: engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run matched campaigns on the published game engine
+        working-directory: engine
+        env:
+          RATE: ${{ matrix.rate }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          set -euo pipefail
+          cp ../harness/game/verification/growth-723/native-run.mjs game/verification/growth-723/
+          mkdir -p ../results
+          { git rev-parse HEAD; git -C ../harness rev-parse HEAD; } > ../results/provenance.txt
+          bash game/verification/growth-723/run.sh standard "$RATE" "$SEED" 3 160 ../results/current.json
+          EQ_GROWTH_TEMPO_751=1 bash game/verification/growth-723/run.sh standard "$RATE" "$SEED" 3 160 ../results/candidate.json
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const load=id=>Object.values(JSON.parse(readFileSync('../results/'+id+'.json','utf8')).results).flatMap(p=>p.runs);
+          const current=load('current'),candidate=load('candidate');
+          assert.equal(current.length,3);
+          assert.deepEqual(current.map(r=>r.seedIndex),candidate.map(r=>r.seedIndex));
+          assert(current.every(r=>!r.tempoFights));
+          assert(candidate.every(r=>r.tempoFights>0));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latest-tempo-natural-${{ matrix.rate }}-${{ matrix.seed }}
+          path: results/
