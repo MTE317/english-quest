@@ -10,6 +10,7 @@ export function worldNode(data, id) {
 /** 旧地図の進行を誤って現行地図に変換せず、正本に手を加える前に拒否する。 */
 export function assertCurrentWorldProgress(data, game, run) {
   if (!data.currentWorldOnly) return;
+  if (run?.training) throw Error('この育成遠征は廃止された旧戦闘仕様です。');
   for (const map of [game?.worldJourney, run?.snapshot?.worldJourney]) {
     if (map && (map.version !== data.worldRoutes.version || map.layout !== data.worldRoutes.layout)) {
       throw Error('この地図記録は現行ワールドマップに対応していません。');

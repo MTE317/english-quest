@@ -1,16 +1,12 @@
-import { goldScale } from '../gold.js?v=skill-growth-2';
-import { normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
-// 動作確認用：自動保存・ダンジョンの途中からの再開・全滅状態での帰還を試す画面
-// 戦闘とダンジョンはまだないので、報酬（お金・素材・装備・経験値）は「仮」の値を足すだけ
-import { GameSession } from '../save.js?v=save-v5-1';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
+// セーブの確認と通常画面への移動。仮戦闘・仮の報酬付与は廃止。
+import { GameSession, isRetiredTrialRun } from '../save.js?v=save-v5-2';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
 import { loadGameData } from '../gamedata.js?v=ultimate-rarity-2';
-import { gainXp, makeGear, partyCanAct } from '../character.js?v=ultimate-rarity-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const view = document.getElementById('view');
 const session = new GameSession();
-session.installAutoSave(window);
 const learning = new LearningStore();
 
 let data;
@@ -25,15 +21,6 @@ function summary() {
     el('div', {}, `素材：${mats}`),
     el('div', {}, `所持品の装備：${g.storage.gear.length}個`),
     el('div', {}, `レベル：${g.party.map((m) => `${m.name} Lv${m.lv}`).join('、')}`),
-  );
-}
-
-function runPanel() {
-  const r = session.run;
-  return el('div', { class: 'panel small' },
-    el('div', {}, `ダンジョンの中：${r.dungeonId}（${r.floor}階・戦闘 ${r.battlesDone}回）`),
-    el('div', {}, r.battle ? `戦闘の途中：${r.battle.turn}ターン目・敵のHP ${r.battle.enemyHp}` : '戦闘はしていない'),
-    el('div', { class: 'muted' }, `入る前の状態：お金 ${r.snapshot.gold}・${r.snapshot.party.map((m) => `Lv${m.lv}`).join(' ')}`),
   );
 }
 
@@ -65,42 +52,22 @@ function draw() {
   }
 
   if (!session.inDungeon) {
+    parts.push(el('a', { class: 'btn primary', href: 'index.html' }, '町へ'));
+  } else if (isRetiredTrialRun(session.run)) {
+    const error = el('p', { class: 'error small', role: 'alert', hidden: true });
     parts.push(
-      el('h2', {}, '町'),
-      el('button', { class: 'primary', disabled: !partyCanAct(session.game),
-        onclick: () => { session.enterDungeon({ dungeonId: 'trial_dungeon', stoneId: null }); draw(); } }, 'ダンジョンに入る（仮）'),
+      el('p', {}, '廃止された仮戦闘が残っています。取り消すと開始直前のゲーム進行に戻り、学習記録は維持されます。'),
+      el('button', { class: 'primary', disabled: session.readOnly, onclick: () => {
+        if (!confirm('仮戦闘を取り消して、開始直前の状態に戻りますか？')) return;
+        try {
+          session.rollbackRun(town => normalizeGame(data, town));
+          draw();
+        } catch (e) { error.textContent = e.message; error.hidden = false; }
+      } }, '仮戦闘を取り消す'),
+      error,
     );
-  } else if (session.run.dungeonId === 'trial_dungeon') {
-    parts.push(el('h2', {}, 'ダンジョン'), runPanel());
-    const r = session.run;
-    if (!r.battle) {
-      parts.push(
-        el('button', { class: 'primary', onclick: () => { session.setBattle({ turn: 1, enemyHp: 30 }); draw(); } }, '戦闘を始める（仮）'),
-        el('button', { onclick: () => { session.updateRun((run, g) => { run.floor += 1; }); draw(); } }, '次の階へ'),
-        el('button', { onclick: () => { session.leaveDungeon(); draw(); } }, '町に帰る（手に入れた物は残る）'),
-      );
-    } else {
-      parts.push(
-        el('button', { onclick: () => { session.setBattle({ turn: r.battle.turn + 1, enemyHp: Math.max(0, r.battle.enemyHp - 10) }); draw(); } }, '1行動する（戦闘終了時に保存）'),
-        el('button', {
-          class: 'primary',
-          onclick: () => {
-            session.endBattle((g) => {
-              g.gold += 10 * goldScale(data);
-              g.storage.materials.trial_mat = (g.storage.materials.trial_mat ?? 0) + 1;
-              g.storage.gear.push(makeGear(g, [...data.equipment.keys()][0]));
-              for (const m of g.party) gainXp(data, m, 30);
-            });
-            draw();
-          },
-        }, `戦闘に勝つ（お金+${10 * goldScale(data)}・素材+1・装備+1・経験値+30 の仮の報酬）`),
-      );
-    }
-    parts.push(el('button', { class: 'ghost error', onclick: () => {
-      for (const member of session.game.party) member.hp = 0;
-      session.wipe();
-      draw();
-    } }, '全滅する（全員のHPが0のまま町へ）'));
+  } else if (session.run.training || (!session.run.challenge && !session.run.backpack)) {
+    parts.push(el('p', {class:'error'}, 'この旧遠征は再開できません。セーブの中身を確認し、必要なら学習記録を残してセーブを消してください。'));
   } else {
     parts.push(el('a', { class: 'btn', href: session.run.challenge ? 'challenge.html' : 'dungeon.html' }, '冒険を再開'));
   }
@@ -125,7 +92,11 @@ function draw() {
 (async () => {
   try {
     data = await loadGameData();
-    if (session.game && !session.readOnly) { normalizeSessionGame(data, session); session.save(); }
+    // 廃止・無効遠征は確認するだけで書き換えない。削除や取消は明示操作で保存する。
+    const run = session.run;
+    if (session.game && !session.readOnly && (!run || (run.challenge || run.backpack) && !run.training && !isRetiredTrialRun(run))) {
+      normalizeSessionGame(data, session); session.save();
+    }
     draw();
   } catch (e) {
     render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`));

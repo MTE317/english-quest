@@ -100,6 +100,11 @@ function needsPublicEquipment(game, data) {
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
   assertCurrentWorldProgress(data, game, run);
+  if (data.currentWorldOnly) {
+    // 廃止した訓練場の報酬用記録。実際の学習日誌・SRS・詠唱や取得済みEXP/APとは別。
+    for (const key of ['xpPerQuestion','trainingRewardDay','trainingRewardIds']) delete game[key];
+    for (const member of game.party ?? []) delete member.trainingCredit;
+  }
   if (data.seasonCalendarRetired) {
     // v4以降の遠征と闘技場では日数を保持しない。旧敵世代は帰還まで固定する。
     if (!run && worldMigration) delete game.day;

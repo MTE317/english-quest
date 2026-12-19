@@ -14,7 +14,8 @@ const settings=JSON.stringify({sound:false});
       const context=await browser.newContext({viewport:{width,height:844},isMobile:width<500,hasTouch:width<500});
       const page=await context.newPage(),errors=[];
       page.on('pageerror',e=>errors.push(e.message));
-      page.on('dialog',d=>d.accept());
+      let acceptDialogs=true;
+      page.on('dialog',d=>acceptDialogs?d.accept():d.dismiss());
       await page.goto(base+'/game/index.html');
       await page.evaluate(({old,legacy,studyJournal,chants,learning,settings})=>{
         localStorage.setItem(old,JSON.stringify({version:4,game:{gold:999999,studyJournal,chants},run:null}));
@@ -40,10 +41,40 @@ const settings=JSON.stringify({sound:false});
       await page.goto(base+'/game/study.html');
       await page.getByRole('heading',{name:'学習日誌',exact:true}).waitFor();
       saved=await state();assert.deepEqual(saved.game.studyJournal,studyJournal);
+      // The old save viewer must no longer create a real-save mock expedition.
+      await page.goto(base+'/game/save.html');
+      await page.getByRole('link',{name:'町へ',exact:true}).waitFor();
+      assert.equal(await page.getByRole('button',{name:/ダンジョンに入る（仮）|戦闘を始める（仮）/}).count(),0);
+      const town=await state();
+      await page.evaluate(async()=>{
+        const {GameSession}=await import(new URL('js/save.js?v=save-v5-2',location.href).href);
+        const s=new GameSession();
+        s.enterDungeon({dungeonId:'trial_dungeon',stoneId:null});
+        s.game.gold+=1000;s.game.party[0].xp+=30;s.game.storage.materials.trial_mat=1;
+        s.setBattle({turn:1,enemyHp:30});s.save();
+      });
+      const mock=await state();
+      await page.goto(base+'/game/dungeon.html');
+      await page.waitForURL('**/game/save.html');
+      const cancel=page.getByRole('button',{name:'仮戦闘を取り消す'});
+      await cancel.waitFor();
+      assert.deepEqual(await state(),mock);
+      acceptDialogs=false;
+      await cancel.click();
+      assert.deepEqual(await state(),mock);
+      acceptDialogs=true;
+      await cancel.click();
+      await page.getByRole('link',{name:'町へ',exact:true}).waitFor();
+      const restored=await state();
+      assert.equal(restored.run,null);assert.equal(restored.game.gold,town.game.gold);
+      assert.deepEqual(restored.game.party,town.game.party);
+      assert.deepEqual(restored.game.storage,town.game.storage);
+      assert.deepEqual(restored.game.studyJournal,studyJournal);assert.deepEqual(restored.game.chants,chants);
+      assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),learning);
       await page.goto(base+'/game/index.html');
       await page.reload();assert.equal((await state()).game.party.length,6);
       assert.deepEqual(errors,[]);
-      console.log(JSON.stringify({width,cutover:'pass',learning:'preserved',journal:'preserved',errors}));
+      console.log(JSON.stringify({width,cutover:'pass',learning:'preserved',journal:'preserved',retiredMockCombat:'pass',errors}));
       await context.close();
     }
   } finally {await browser.close();}
