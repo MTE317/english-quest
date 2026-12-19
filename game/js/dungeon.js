@@ -858,8 +858,11 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
     recordStoredMaterials(game);
     commitExploration(game, run.explorationRecords);
     recoverTownParty(data, game);
-    const asked = run.quiz?.asked ?? 0;
-    if (asked > 0 && run.earned.xp > 0) game.xpPerQuestion = run.earned.xp / asked; // 鍛錬の経験値の目安（sim と同じ考え方）
+    // EXP/問は廃止した訓練場の報酬基準。現行遠征は保存しない。
+    if (!data.currentWorldOnly) {
+      const asked = run.quiz?.asked ?? 0;
+      if (asked > 0 && run.earned.xp > 0) game.xpPerQuestion = run.earned.xp / asked;
+    } else delete game.xpPerQuestion;
     // Completed saves from before bossDefeated was introduced already used the boss route.
     if (run.worldVersion === 1) {
       game.cleared ??= {};

@@ -21,6 +21,8 @@ import { SAVE_KEY, SAVE_VERSION } from './save-format.js?v=save-v5-1';
 import { hasLegacyGame, readLegacyLearning, retireLegacySlots, learningCarry } from './legacy-learning-carry.js?v=save-v5-1';
 
 export { SAVE_VERSION };
+// 旧セーブ確認画面で作られた仮戦闘は実遠征ではない。取り消し以外の操作は提供しない。
+export const isRetiredTrialRun = run => run?.dungeonId === 'trial_dungeon' && !run.worldVersion && !run.challenge;
 
 const clone = (x) => (x == null ? x : structuredClone(x));
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -414,7 +416,7 @@ export class GameSession {
   }
 
   #settleDefeat(game, lastWipe) {
-    if(this.run.worldVersion !== 2 && this.run.jobArenaVersion !== 1) {
+    if(this.run.worldVersion !== 2 && this.run.jobArenaVersion !== 1 && !isRetiredTrialRun(this.run)) {
       Object.assign(this.state, {game, run:null, lastWipe});
       this.save();
       return;

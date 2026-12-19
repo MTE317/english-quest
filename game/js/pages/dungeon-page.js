@@ -9,7 +9,7 @@ import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
-import { BattleSettlementSaveError, GameSession } from '../save.js?v=save-v5-1';
+import { BattleSettlementSaveError, GameSession, isRetiredTrialRun } from '../save.js?v=save-v5-2';
 import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
@@ -41,7 +41,7 @@ import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-vi
 const view = document.getElementById('view');
 const session = new GameSession();
 installGameShell('dungeon', session);
-session.installAutoSave(window);
+if (!session.run || (session.run.backpack && !session.run.training && !isRetiredTrialRun(session.run))) session.installAutoSave(window);
 let data; let lex; let scheduler; let store; let srs;
 let advancing = false;
 let recoveryReport = null; // 直前の「おまかせ回復」の結果。画面を描き直しても続けて表示する。
@@ -712,6 +712,9 @@ function battleView() {
 (async () => {
   try {
     if (session.run?.challenge) { location.replace('challenge.html'); return; }
+    if (isRetiredTrialRun(session.run) || session.run?.training || (session.inDungeon && !session.run.backpack)) {
+      location.replace('save.html'); return;
+    }
     const [gd, srsFile, catalog] = await Promise.all([
       loadGameData(), loadJson('srs.json'), loadLearningCatalog(),
     ]);
@@ -722,8 +725,7 @@ function battleView() {
     store = new LearningStore();
     if (session.game && !session.readOnly) { normalizeSessionGame(data, session);
       session.save(); }
-    if (session.inDungeon && session.run.backpack) showRun();
-    else if (session.inDungeon) { session.leaveDungeon(); showDeparture(); } // 古い形の遠征（セーブの確認画面で始めたもの）は終わらせる
+    if (session.inDungeon) showRun();
     else {
       showDeparture();
       showReturnNotices(view, data, session);
