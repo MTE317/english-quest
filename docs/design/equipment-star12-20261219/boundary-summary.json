@@ -1,0 +1,169 @@
+{
+  "checks": 234,
+  "changed": 54,
+  "allStandardStatComparisons": 204,
+  "ties": 57,
+  "higher": 20,
+  "higherExamples": [
+    {
+      "id": "medium_arm_t16",
+      "star": 8,
+      "stat": "mp",
+      "origin10": 4,
+      "twoStarsAbove": 3,
+      "comparison": 1
+    },
+    {
+      "id": "light_head_t16",
+      "star": 8,
+      "stat": "def",
+      "origin10": 25,
+      "twoStarsAbove": 24,
+      "comparison": 1
+    },
+    {
+      "id": "light_body_t16",
+      "star": 8,
+      "stat": "hp",
+      "origin10": 24,
+      "twoStarsAbove": 23,
+      "comparison": 1
+    },
+    {
+      "id": "light_arm_t16",
+      "star": 8,
+      "stat": "def",
+      "origin10": 24,
+      "twoStarsAbove": 23,
+      "comparison": 1
+    },
+    {
+      "id": "great_shield_t8",
+      "star": 8,
+      "stat": "res",
+      "origin10": 12,
+      "twoStarsAbove": 11,
+      "comparison": 1
+    },
+    {
+      "id": "medium_head_t18",
+      "star": 9,
+      "stat": "res",
+      "origin10": 43,
+      "twoStarsAbove": 42,
+      "comparison": 1
+    },
+    {
+      "id": "medium_body_t18",
+      "star": 9,
+      "stat": "mp",
+      "origin10": 7,
+      "twoStarsAbove": 6,
+      "comparison": 1
+    },
+    {
+      "id": "medium_arm_t18",
+      "star": 9,
+      "stat": "res",
+      "origin10": 43,
+      "twoStarsAbove": 42,
+      "comparison": 1
+    },
+    {
+      "id": "small_shield_t9",
+      "star": 9,
+      "stat": "res",
+      "origin10": 10,
+      "twoStarsAbove": 9,
+      "comparison": 1
+    },
+    {
+      "id": "cloak_t18",
+      "star": 9,
+      "stat": "spd",
+      "origin10": 5,
+      "twoStarsAbove": 4,
+      "comparison": 1
+    },
+    {
+      "id": "heavy_head_t20",
+      "star": 10,
+      "stat": "res",
+      "origin10": 39,
+      "twoStarsAbove": 38,
+      "comparison": 1
+    },
+    {
+      "id": "heavy_arm_t20",
+      "star": 10,
+      "stat": "res",
+      "origin10": 39,
+      "twoStarsAbove": 38,
+      "comparison": 1
+    },
+    {
+      "id": "medium_head_t20",
+      "star": 10,
+      "stat": "hp",
+      "origin10": 27,
+      "twoStarsAbove": 26,
+      "comparison": 1
+    },
+    {
+      "id": "medium_arm_t20",
+      "star": 10,
+      "stat": "hp",
+      "origin10": 27,
+      "twoStarsAbove": 26,
+      "comparison": 1
+    },
+    {
+      "id": "light_head_t20",
+      "star": 10,
+      "stat": "def",
+      "origin10": 30,
+      "twoStarsAbove": 29,
+      "comparison": 1
+    },
+    {
+      "id": "light_head_t20",
+      "star": 10,
+      "stat": "hp",
+      "origin10": 15,
+      "twoStarsAbove": 14,
+      "comparison": 1
+    },
+    {
+      "id": "light_head_t20",
+      "star": 10,
+      "stat": "mp",
+      "origin10": 27,
+      "twoStarsAbove": 26,
+      "comparison": 1
+    },
+    {
+      "id": "light_arm_t20",
+      "star": 10,
+      "stat": "hp",
+      "origin10": 15,
+      "twoStarsAbove": 14,
+      "comparison": 1
+    },
+    {
+      "id": "small_shield_t10",
+      "star": 10,
+      "stat": "res",
+      "origin10": 11,
+      "twoStarsAbove": 10,
+      "comparison": 1
+    },
+    {
+      "id": "cloak_t20",
+      "star": 10,
+      "stat": "spd",
+      "origin10": 5,
+      "twoStarsAbove": 4,
+      "comparison": 1
+    }
+  ]
+}

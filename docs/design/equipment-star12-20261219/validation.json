@@ -1,0 +1,120 @@
+{
+  "engineCases": 9408,
+  "virtualCases": 2352,
+  "capDiffs": 2268,
+  "ceilingFlat": 84,
+  "rollChecks": 11760,
+  "availableFamiliesMin": 38,
+  "poolChecks": [
+    {
+      "star": 8,
+      "battles": 10000,
+      "drops": 30012,
+      "mean": 3.0012,
+      "categoryTotals": {
+        "accessory": 4507,
+        "armor": 8900,
+        "weapon": 12153,
+        "shield": 1491,
+        "cloak": 2961
+      }
+    },
+    {
+      "star": 9,
+      "battles": 10000,
+      "drops": 30062,
+      "mean": 3.0062,
+      "categoryTotals": {
+        "accessory": 4604,
+        "cloak": 3037,
+        "weapon": 12063,
+        "armor": 8904,
+        "shield": 1454
+      }
+    },
+    {
+      "star": 10,
+      "battles": 10000,
+      "drops": 30007,
+      "mean": 3.0007,
+      "categoryTotals": {
+        "weapon": 11946,
+        "accessory": 4407,
+        "cloak": 3016,
+        "armor": 9132,
+        "shield": 1506
+      }
+    },
+    {
+      "star": 11,
+      "battles": 10000,
+      "drops": 29997,
+      "mean": 2.9997,
+      "categoryTotals": {
+        "weapon": 11959,
+        "cloak": 2958,
+        "armor": 9033,
+        "accessory": 4597,
+        "shield": 1450
+      }
+    },
+    {
+      "star": 12,
+      "battles": 10000,
+      "drops": 30156,
+      "mean": 3.0156,
+      "categoryTotals": {
+        "weapon": 12135,
+        "cloak": 2997,
+        "armor": 8998,
+        "accessory": 4514,
+        "shield": 1512
+      }
+    }
+  ],
+  "jobWeightChecks": 250,
+  "overlapChecks": 39,
+  "overlapViolations": [
+    {
+      "kind": "light:body",
+      "star": 9,
+      "primary": "res",
+      "common": 71,
+      "origin10": 86,
+      "twoStarsAbove": 86,
+      "exceedsTwoAbove": true
+    },
+    {
+      "kind": "great_shield",
+      "star": 10,
+      "primary": "def",
+      "common": 89,
+      "origin10": 106,
+      "twoStarsAbove": 106,
+      "exceedsTwoAbove": true
+    },
+    {
+      "kind": "cloak",
+      "star": 9,
+      "primary": "res",
+      "common": 30,
+      "origin10": 36,
+      "twoStarsAbove": 36,
+      "exceedsTwoAbove": true
+    },
+    {
+      "kind": "cloak",
+      "star": 10,
+      "primary": "res",
+      "common": 33,
+      "origin10": 39,
+      "twoStarsAbove": 39,
+      "exceedsTwoAbove": true
+    }
+  ],
+  "notes": [
+    "★12 projected values are analytical, a virtual ceiling reference does not yet exist in production",
+    "Coverage checks use an in-memory fixture registering future draft rows, not a merged or browser-released build",
+    "No MAP6–20 enemies are implemented; no actual combat win-rate or wipe-return claims"
+  ]
+}
