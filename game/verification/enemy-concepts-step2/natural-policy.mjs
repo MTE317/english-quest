@@ -75,13 +75,14 @@ export function arenaSample(data,session,campaign,{lex,studyStore,profile,rate,s
  // Not a game gate. Model a cautious town detour using actual earned state, a
  // first attempt after a few expeditions, then at most two level-gated retries.
  const completedStar=Math.max(1,...Object.keys(campaign.byStar??{}).map(Number));
- if(campaign.battles<Math.max(10,(tier.rank-1)*32)||prev.length>=3||
+ if(campaign.battles<Math.max(10,(tier.rank-1)*32)||prev.length >= (process.env.EQ_ARENA_760_CAPTURE==='yes'?8:3)||
    (prev.length&&lv<prev.at(-1).lv+2)||
    (tier.rank>1&&completedStar<tier.rank))return;
  const pool=arenaReviewWords(lex,studyStore).map(w=>w.id);
  if(!pool.length)return;
  assertExpeditionWeight(data,g,session.run);
  recoverTownParty(data,g);
+ const preArena=process.env.EQ_ARENA_760_CAPTURE==='yes' ? structuredClone(g) : undefined;
  const before=[g.gold,Object.values(g.items).reduce((s,n)=>s+n,0),g.party.reduce((s,m)=>s+m.ap,0)];
  const entropy=seedFor('eq683-arena',seed,tier.rank,prev.length);
  const horizonMpBudget=horizonAllowance(data,g);
@@ -93,6 +94,14 @@ export function arenaSample(data,session,campaign,{lex,studyStore,profile,rate,s
  const run=session.run;
  const enemies=[makeEnemy(enemyActionDataForRun(data,run),tier.enemyId,{lv:tier.recommendedLevel,boss:true})];
  applyEnemyConcepts(run,enemies);
+ const arenaCandidate=process.env.EQ_ARENA_760_STR;
+ const strBefore=enemies[0].str;
+ if(arenaCandidate && tier.rank===1){
+  assert.equal(Number(arenaCandidate),180);
+  assert.equal(strBefore,240);
+  enemies[0].str=180;
+  if(Number.isFinite(enemies[0].baseStats?.str)) enemies[0].baseStats.str=180;
+ }
  session.setBattle(createBattle(data,session.game,{enemies,seed:entropy,canFlee:true,
    healingRulesGeneration:run.healingRulesGeneration??0,onHitStackingGeneration:run.onHitStackingGeneration??0,
    horizonMpBudget:run.horizonMpBudget??null}));
@@ -107,7 +116,7 @@ export function arenaSample(data,session,campaign,{lex,studyStore,profile,rate,s
  assert.deepEqual([session.game.gold,session.game.party.reduce((s,m)=>s+m.ap,0)],[before[0],before[2]],'arena does not give AP/G');
  if(outcome.outcome!=='win')assert.equal(Object.values(session.game.items).reduce((s,n)=>s+n,0),before[1],'loss must roll back items');
  records.push({tier:tier.rank,battle:campaign.battles,trip:campaign.trips,lv,pool:pool.length,
-  outcome:outcome.outcome,questions:outcome.questions,rounds:outcome.rounds,itemsUsed:outcome.itemsUsed,
+  preArena,strBefore,strUsed:enemies[0].str,entropy,outcome:outcome.outcome,questions:outcome.questions,rounds:outcome.rounds,itemsUsed:outcome.itemsUsed,
   enemyActions:outcome.enemyActions,hpSpent:outcome.hpSpent,mpSpent:outcome.mpSpent,newJobs:unlocked.length});
 }
 export function snapshot(data,g){

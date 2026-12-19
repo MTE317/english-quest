@@ -1,6 +1,7 @@
 // Verification only: seed and instrument the same engine/settlement flow as challenge-page.js.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
+import {basename} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {runBattle,seedFor} from '../difficulty-step5/replay-combat.mjs';
@@ -84,6 +85,11 @@ function encounter(data,p,t,seed,arm,{reload=false}={}){
  applyEnemyConcepts(run,[enemy]);
  const tune=(field)=>{enemy[field]=Math.round(enemy[field]*.88);
   if(Number.isFinite(enemy.baseStats?.[field]))enemy.baseStats[field]=Math.round(enemy.baseStats[field]*.88);};
+ if(arm==='str180'){
+  assert.equal(t.rank,1); assert.equal(enemy.str,240);
+  enemy.str=180;
+  if(Number.isFinite(enemy.baseStats?.str))enemy.baseStats.str=180;
+ }
  if(arm==='hp-12'){tune('hp');tune('maxHp');}
  if(arm==='power-12'){tune('str');tune('mag');}
  session.setBattle(createBattle(data,session.game,{enemies:[enemy],seed,canFlee:true,healingRulesGeneration:run.healingRulesGeneration??0,
@@ -97,14 +103,14 @@ function encounter(data,p,t,seed,arm,{reload=false}={}){
  }
  return {session,resistance};
 }
-function replay(data,p,t,seed,accuracy,arm,{reload=false,maxQuestions=220,instrument=true}={}){
+function replay(data,p,t,seed,accuracy,arm,{reload=false,maxQuestions=220,instrument=true,profile='standard'}={}){
  const prepared=encounter(data,p,t,seed,arm,{reload});
  if(prepared.coverage)return prepared;
  const {session,resistance}=prepared,b=session.run.battle;
  const pre=structuredClone(rewardState(session.game)), resources=goldAp(session.game);
  const actions={},executed={},skillUses={},skillKinds={},skillExecutions={},statusEntries={ally:{},enemy:{}};
  const inc=(x,k)=>x[k]=(x[k]??0)+1;
- const stats=runBattle(data,session.game,b,seed,accuracy/100,arm==='expert'?'expert':'standard',{
+ const stats=runBattle(data,session.game,b,seed,accuracy/100,arm==='expert'?'expert':profile,{
   maxQuestions,priorityDiagnostic:arm==='warning-guard'?{guardOnVisibleWarning:true}:null,
   onAction:instrument?x=>{
    inc(actions,x.type);
@@ -173,6 +179,31 @@ if(process.argv[2]==='collect'){
  const all=collect(head,paths);
  writeFileSync(out,JSON.stringify(all)+'\n');
  write({campaigns:all.campaigns.length,states:all.snapshots.length,arenaAttempts:all.attempts.length});
+}else if(process.argv[2]==='audit760'){
+ const [rateStr,...paths]=process.argv.slice(3), rate=Number(rateStr);
+ const data=await loadLiveData(),t=JOB_ARENA_TIERS[0], starter=literalFixture(data);
+ assert([65,80,95].includes(rate));
+ const subjects=[];
+ for(const path of paths){
+  const j=read(path);
+  for(const row of Object.values(j.results))for(const run of row.runs){
+   const attempts=(run.eq683.arena??[]).filter(a=>a.preArena);
+   for(const t of JOB_ARENA_TIERS){
+     const forTier=attempts.filter(a=>a.tier===t.rank), n=forTier.length;
+     if(!n)continue;
+     for(const [phase,a] of (n===1 ? [['first',forTier[0]]] : [['first',forTier[0]],['last',forTier.at(-1)]])){
+       subjects.push({key:basename(path)+':'+run.seedIndex,t,phase,profile:row.profile,p:{game:a.preArena,goldSpendable:a.preArena.gold}, originBattle:a.battle, originResult:a.outcome});
+     }
+   }
+  }
+ }
+ subjects.push({key:'literal',t,phase:'starter',p:starter});
+ for(const s of subjects)for(let i=0;i<(s.phase==='starter'?60:12);i++){
+  const seed=seedFor('arena760-independent',s.key,s.t.rank,i);
+  const results={control:replay(data,s.p,s.t,seed,rate,'control',{instrument:false,profile:s.profile})};
+  if(s.t.rank===1) results.str180=replay(data,s.p,s.t,seed,rate,'str180',{instrument:false,profile:s.profile});
+  write({key:s.key,phase:s.phase,tier:s.t.rank,level:lv(s.p),originBattle:s.originBattle,accuracy:rate,seed,results});
+ }
 }else if(process.argv[2]==='smoke'){
  const data=await loadLiveData(), p=literalFixture(data),t=JOB_ARENA_TIERS[0];
  assert(!eligible(p.game,JOB_ARENA_TIERS[1]));

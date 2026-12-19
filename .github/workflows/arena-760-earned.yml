@@ -1,0 +1,48 @@
+name: Arena #760 earned progression and rank 1 comparison
+on:
+  pull_request:
+    paths: ['.github/workflows/arena-760-earned.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measured:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        accuracy: [65, 80, 95]
+        policy: [standard, tactical]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve the arena save and settlement contracts
+        run: |
+          git diff --exit-code b99eade1c20dd2aff9f20362ba7b5ed94a986522 HEAD -- data game/js
+          node --test game/tests/job-arena*.test.js
+          node game/verification/growth-744/arena-replay.mjs smoke
+      - name: Compare same-seed natural play at the current value and alternate
+        env:
+          RATE: ${{ matrix.accuracy }}
+          POLICY: ${{ matrix.policy }}
+          SEED: ${{ matrix.policy == 'standard' && 6601 || 6801 }}
+          EQ_ARENA_760_CAPTURE: 'yes'
+          EQ_GROWTH_XP_MODEL: campaign-130
+        run: |
+          mkdir -p out
+          bash game/verification/growth-723/run.sh "$POLICY" "$RATE" "$SEED" 2 225 out/control.json
+          EQ_ARENA_760_STR=180 bash game/verification/growth-723/run.sh "$POLICY" "$RATE" "$SEED" 2 225 out/str180.json
+          node game/verification/growth-744/arena-replay.mjs audit760 "$RATE" out/control.json out/str180.json > out/replay.jsonl
+          gzip out/*.json out/*.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arena760-${{ matrix.policy }}-${{ matrix.accuracy }}
+          path: out/
+          if-no-files-found: error
