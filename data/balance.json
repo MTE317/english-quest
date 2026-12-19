@@ -1078,7 +1078,7 @@
       "C": 2,
       "D": 1
     },
-    "level_cap": 99,
+    "level_cap": 120,
     "hp": "70 + g*30 + (Lv-1)*g*9",
     "other_stats": "8 + g*6 + (Lv-1)*g*1.6",
     "mp": "12 + gMAG*6 + (Lv-1)*2",
