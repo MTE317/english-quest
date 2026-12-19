@@ -1,0 +1,60 @@
+// ★1〜3 V10b。季節廃止後の配置版を継承し、出発済みの遠征には旧版を残す。
+const stats = ['hp', 'str', 'mag', 'def', 'res', 'spd'];
+
+export function installEarlyEncounterBalance(data) {
+  const config = data.balance.early_encounter_balance;
+  if (!config || !data.encounterStatPreview) return data;
+  const { revisions, active } = data.encounterStatPreview;
+  const next = new Map(revisions);
+  const enabled = { ...active };
+  const combat = new Map();
+  for (const { star, baseRevision, revision, profiles, elites } of config) {
+    const key = star + ':' + revision;
+    if (![1, 2, 3].includes(star) || enabled[star] !== baseRevision ||
+        !Number.isSafeInteger(revision) || revision <= baseRevision || next.has(key)) {
+      throw Error('序盤の敵能力版が不正です：' + key);
+    }
+    const rows = new Map(next.get(star + ':' + baseRevision));
+    const actions = new Map(), eliteStats = new Map();
+    for (const [elite, entries] of [[false, profiles], [true, elites]]) {
+      for (const [id, profile] of Object.entries(entries)) {
+        const { actionCount, ...values } = profile;
+        if (!rows.has(id) || (elite && !data.monsters.get(id)?.eliteEligible) ||
+            !Number.isInteger(actionCount) || actionCount < 1 || actionCount > 4 ||
+            Object.keys(values).length !== stats.length ||
+            stats.some(k => !Number.isSafeInteger(values[k]) || values[k] < 1)) {
+          throw Error('序盤の敵能力が不正です：' + key + ' ' + id);
+        }
+        // エリートは倍率適用後の実効値。通常個体の能力・行動数とは独立。
+        if (elite) eliteStats.set(id, Object.freeze({ ...profile }));
+        else {
+          rows.set(id, Object.freeze({ ...rows.get(id), ...values }));
+          actions.set(id, actionCount);
+        }
+      }
+    }
+    next.set(key, rows);
+    enabled[star] = revision;
+    combat.set(key, { actions, eliteStats });
+  }
+  data.encounterStatPreview = { revisions: next, active: Object.freeze(enabled), combat };
+  return data;
+}
+
+// 装備不足だけを数える。強い部位で別の部位の不足は相殺できない。
+function deficit(star, gearStar = 1) {
+  return Math.max(0, Math.min(2, star - gearStar));
+}
+
+export function weaponStarFactor(star, weaponStar) {
+  if (star !== 2 && star !== 3) return 1;
+  return [1, 0.96, 0.12][deficit(star, weaponStar)];
+}
+
+export function armorStarFactor(star, body, head, arm) {
+  if (star !== 2 && star !== 3) return 1;
+  const gap = (3 * deficit(star, body) + deficit(star, head) + deficit(star, arm)) / 5;
+  // 胴60%、頭と腕各20%。端数は両隣の倍率を幾何補間する。
+  if (gap === 2) return 3;
+  return gap <= 1 ? 1.05 ** gap : 1.05 * (3 / 1.05) ** (gap - 1);
+}

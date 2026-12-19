@@ -1,3 +1,4 @@
+import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
 import { installAlchemyV2 } from './alchemy-v2.js?v=player-support-1';
@@ -318,7 +319,7 @@ export function buildGameData(raw) {
   const live = fullWorld && finalWorld.monsterMaterialDrops
     ? installEncounterStatPreview(finalWorld,raw.balance.encounter_stat_preview) : finalWorld;
   return raw.balance.season_calendar_retired === true && fullWorld && live.worldRoutes?.encounterRevision === 'world-enemy-v3'
-    ? retireSeasonCalendar(live) : live;
+    ? installEarlyEncounterBalance(retireSeasonCalendar(live)) : live;
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */

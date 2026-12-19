@@ -118,7 +118,7 @@ test('★1 revision 2 preserves the road boss HP shortcut in archived expedition
   assert.deepEqual(worldDataForRun(live,old).encounterStatsByStar.get(2),worldDataForRun(live,revised).encounterStatsByStar.get(2));
 });
 
-test('★1の新規遠征は全出現敵のSTR・MAGのみを引き上げ、旧遠征は旧版で再開する', () => {
+test('★1の保存済み能力版3は全出現敵のSTR・MAGのみを引き上げ、旧遠征は旧版で再開する', () => {
   const begin = revision => {
     const storage = new MemoryStorage();
     const session = new GameSession({ storage });
@@ -129,7 +129,7 @@ test('★1の新規遠征は全出現敵のSTR・MAGのみを引き上げ、旧�
     if (revision) session.updateRun(run => { run.enemyStatRevisions[1] = revision; });
     return new GameSession({ storage });
   };
-  const fresh = begin();
+  const fresh = begin(3);
   const archived = begin(2);
   assert.equal(fresh.run.enemyStatRevisions[1], 3);
   assert.equal(archived.run.enemyStatRevisions[1], 2);

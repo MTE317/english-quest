@@ -1,3 +1,4 @@
+import { weaponStarFactor, armorStarFactor } from './early-encounter-balance.js';
 import { statusValueFor, statusBaseRateFor, statusRateCap, enemyStatusDuration, BURN_STR_DOWN, BIND_SPD_DOWN, tauntTarget, reassessEnemyProfile, playerAuthoredRate, STATUS_URGENCY } from './status-balance.js';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { playerSupportSnapshot, playerSupport, guardForAnswer, activeCommandGuard, skillRoundThrough, roundState, putMasterDebuff, putRoundArray, expireRoundEntries, expireRoundArrays } from './player-support-rules.js?v=player-support-1';
@@ -277,8 +278,25 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
     enemy.baseStats = { ...fixed, level: lv };
     if (placement) {
       enemy.star = star;
+      const rules = data.encounterCombatByStar?.get(star);
+      if (rules) {
+        if (star > 1) enemy.gearGapStar = star;
+        if (eliteId) {
+          const eliteStats = rules.eliteStats.get(monsterId);
+          if (eliteStats) {
+            Object.assign(enemy, eliteStats);
+            enemy.maxHp = enemy.hp;
+          }
+        } else if (rules.actions.has(monsterId)) {
+          enemy.actionCount = rules.actions.get(monsterId);
+        }
+      }
       if (enemy.skillProfile && !data.encounterStatPreview) enemy.skillProfile.level = lv; // keep the authored tactics unchanged in the versioned preview
     }
+  }
+  // 闘技場は配置テーブルを通らず、試練の階級で装備不足を判定する。
+  if (data.encounterStatPreview?.combat && /^job_trial_v2_[23]$/.test(monsterId)) {
+    enemy.gearGapStar = Number(monsterId.at(-1));
   }
   if (dungeonId && data.worldRoutes?.version === 2 && !data.worldRoutes.legacyMap1Encounter
     && data.worldRoutes.nodes.some(node=>node.id === dungeonId)) {
@@ -2059,7 +2077,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     pm+=party+sovereignEffects(a,'sovereignWeaponDamage')+sovereignEffects(a,'sovereignNextWeapon')+(prior?sovereignValue(own,'preceding'):0);
   }
   pm+=freshLegend.bonus;
-  const attackBase = reference * mult * cm * dm * imb * freshLegend.scale
+  const attackBase = weaponStarFactor(enemy.gearGapStar, wdef?.star) * reference * mult * cm * dm * imb * freshLegend.scale
     * (tacticalSovereign&&soRules?.preceding&&b.sovereignPreviousAttack!=null&&b.sovereignPreviousAttack!==i?soRules.preceding:1)
     * (tacticalSovereign&&soRules?.formation?1+soRules.formation*Math.min(soRules.limit,a.sovereignFormation??0):1);
   const pierce = (split || kind === 'phys')
@@ -4951,7 +4969,10 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       continue;
     }
     const burn = !magic && enemy.statuses.burn ? 1 - (BURN_STR_DOWN.enemy) : 1;
-    const atk = (magic ? enemy.mag : enemy.str) * intent.power * (redesigned?conditionalPower(skill,ta):1)
+    const armorStar = slot => target.equip?.[slot] ? gearDef(data, target.equip[slot])?.star : 1;
+    const armorFactor = enemy.gearGapStar
+      ? armorStarFactor(enemy.gearGapStar, armorStar('body'), armorStar('head'), armorStar('arm')) : 1;
+    const atk = armorFactor * (magic ? enemy.mag : enemy.str) * intent.power * (redesigned?conditionalPower(skill,ta):1)
       * statModifier(data, bval(enemy.buffs ?? {}, magic ? 'mag' : 'str'),
         enemyStatDebuff(data, enemy, magic ? 'mag' : 'str') + (1 - burn), enemy.boss)
       * (enemy.statuses.fear ? 0.8 : 1);
