@@ -4,6 +4,7 @@ import { playerSupportSnapshot, playerSupport, guardForAnswer, activeCommandGuar
 import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPlayerCover, recordPlayerCover, canPlayerCounter, recordPlayerCounter, prepareReactionRound } from './player-reaction-rules.js';
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
 import { levelBand } from './encounter-stat-preview.js';
+import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from './expedition-experience.js';
 import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js?v=player-support-1';
 import {
   arcanaCureStatus, curedBy, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
@@ -5187,7 +5188,10 @@ export function finishBattle(data, game, b) {
 }
 
 /** 勝ったときの経験値（戦闘不能者も含む1人あたり）と AP */
-export function battleRewards(data, game, b, { dungeonId, dungeonXpRates = data.balance.rewards.overlevel_dungeon_xp } = {}) {
+export function battleRewards(data, game, b, {
+  dungeonId, dungeonXpRates = data.balance.rewards.overlevel_dungeon_xp,
+  levelBasedXp = usesLevelBasedExpeditionXp(data, dungeonId),
+} = {}) {
   const fixed = fixedBattleRewards(data, b.enemies, dungeonId);
   const R = data.balance.rewards;
   const dungeon = data.dungeons?.get(dungeonId);
@@ -5198,17 +5202,25 @@ export function battleRewards(data, game, b, { dungeonId, dungeonXpRates = data.
   const isDungeonBoss = Boolean(dungeon?.bossId && b.enemies.some(e =>
     e.boss && !e.bounty && e.monsterId === dungeon.bossId));
   const rates = R.dungeon_xp_multipliers?.[dungeonRank];
-  const dungeonXpMultiplier = (isDungeonBoss ? rates?.boss : undefined) ?? rates?.normal ?? 1;
-  const dungeonMaxLevel = dungeonRank > 0 && dungeonXpRates?.length ? levelBand(dungeonRank, 'boss')[1] : null;
+  const dungeonXpMultiplier = levelBasedXp ? 1 : (isDungeonBoss ? rates?.boss : undefined) ?? rates?.normal ?? 1;
+  const dungeonMaxLevel = !levelBasedXp && dungeonRank > 0 && dungeonXpRates?.length ? levelBand(dungeonRank, 'boss')[1] : null;
   // 旧APに個体値はないため、混成戦では未設定の敵の分だけ旧APを一度加算する。
   // 固定値を持つボス・賞金首は、未設定の取り巻きの旧ボス加算に含めない。
   const legacy = fixed ? b.enemies.filter((_, i) => !fixed[i]) : b.enemies;
   const isLegacyBoss = e => e.boss && (!fixed || !e.bounty);
   const legacyAp = !legacy.length ? 0 : legacy.some(isLegacyBoss) ? R.ap_per_boss_battle : R.ap_per_battle;
   const ap = (fixed?.reduce((sum, r) => sum + (r?.ap ?? 0), 0) ?? 0) + legacyAp;
+  const enemyXp = levelBasedXp ? b.enemies.map(enemy => levelBasedEnemyXp(data, enemy, dungeonId)) : null;
   const xp = game.party.map((m, i) => {
     let sum = 0;
     for (const [index, e] of b.enemies.entries()) {
+      const overlevel = evaluate(f(data, 'overlevel'), { Lv: m.lv, enemyLv: e.lv });
+      if (enemyXp) {
+        const { underlevel_step, underlevel_cap } = R.level_based_xp;
+        const higherLevelBonus = Math.min(underlevel_cap, underlevel_step * Math.max(0, e.lv - m.lv));
+        sum += enemyXp[index] * overlevel * (1 + higherLevelBonus);
+        continue;
+      }
       let x = fixed?.[index]?.exp ?? evaluate(f(data, 'xp_per_enemy'), { enemyLv: e.lv }) * (isLegacyBoss(e) ? f(data, 'boss_xp_mul') : 1);
       // Only fixed, non-bounty XP on an eligible encounter. The multiplier
       // was saved at encounter start, so old mid-battle saves stay unchanged.
@@ -5217,8 +5229,7 @@ export function battleRewards(data, game, b, { dungeonId, dungeonXpRates = data.
       if (e.eliteId && !(e.bounty && fixed?.[index] && activeRewardProfile(e))) {
         x *= data.elitePrefixes.find((p) => p.id === e.eliteId)?.rewardMul ?? 1;
       }
-      x *= evaluate(f(data, 'overlevel'), { Lv: m.lv, enemyLv: e.lv });
-      sum += x;
+      sum += x * overlevel;
     }
     const boost=equipmentRate(data,m,'EXP')+equipmentRate(data,m,'経験値');
     const cap=data.affixV2?.registry.get('EXP')?.cap/100;

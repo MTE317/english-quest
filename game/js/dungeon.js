@@ -41,6 +41,7 @@ import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery
 import { memberMods } from './growth.js?v=ultimate-rarity-2';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=affix-transfer-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
+import { usesLevelBasedExpeditionXp } from './expedition-experience.js';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
 export function seededRng(obj, key = 'rng') {
@@ -298,6 +299,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     pinEnemyStatPreview(data,run);
     pinEnemyActionCounts(data,run);
+    run.levelBasedXp = usesLevelBasedExpeditionXp(data, dungeonId);
     run.overlevelDungeonXpRates = data.balance.rewards.overlevel_dungeon_xp?.slice();
     const horizonBudget=horizonAllowance(data,game); if(horizonBudget)run.horizonMpBudget=horizonBudget;
     applyDropIncense(game, run, dropIncense);
@@ -547,7 +549,7 @@ export function startNextBattle(data, session) {
     } else delete run.bossEncounter;
   }
   const battle = createBattle(data, session.game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0, horizonMpBudget:run.horizonMpBudget??null });
-  if (approach?.experienceSites?.includes(run.dungeonId)&&
+  if (!run.levelBasedXp&&approach?.experienceSites?.includes(run.dungeonId)&&
      Number.isFinite(approach.experienceMultiplier)&&approach.experienceMultiplier>1&&approach.experienceMultiplier<=2)
     battle.forestGateExperienceMultiplier=approach.experienceMultiplier;
   if (bountyFight) {
@@ -706,6 +708,7 @@ export function afterBattle(data, session, updateTown) {
       const r = battleRewards(data, g, b, {
         dungeonId: run.training || (run.dungeonId === 'howling_canyon' && !run.canyonRouteVersion) ? undefined : run.dungeonId,
         dungeonXpRates: run.overlevelDungeonXpRates ?? null,
+        levelBasedXp: !run.training && run.levelBasedXp === true,
       });
       const practice = b.learningRewards;
       if (practice?.answers) {

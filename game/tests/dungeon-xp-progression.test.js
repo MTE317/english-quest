@@ -10,7 +10,7 @@ import { startRun, startNextBattle, afterBattle } from '../js/dungeon.js';
 import { levelCap, xpToNext } from '../js/character.js';
 
 const data=await loadLiveData();
-const noScale={...data,balance:{...data.balance,rewards:{...data.balance.rewards,dungeon_xp_multipliers:undefined}}};
+const legacy={...data,balance:{...data.balance,rewards:{...data.balance.rewards,level_based_xp:undefined}}};
 const expectedRates=[[3.2,3.2],[4.6,4.6],[4.6,4.6],[11,5.5],[3.7,3.7],[5.8,5.8],[4.8,2.8]];
 const party=()=>createNewGame(data,defaultPartySpecs(data));
 function normalAt(node){
@@ -26,14 +26,22 @@ function rewardFixture(node,enemies,levels=[1,1,1,1,1,1]){
  return {g,b,raw:base.reduce((sum,r)=>sum+r.exp,0),ap:base.reduce((sum,r)=>sum+r.ap,0)};
 }
 
-test('公開経験値曲線、★1–7の通常戦/正式ボス戦倍率を固定',()=>{
- assert.equal(xpToNext(data,1),45);
- for(let lv=1;lv<levelCap(data);lv++)assert.equal(xpToNext(data,lv),Math.round(45+10*(lv-1)+.12*(lv-1)**2));
+test('公開経験値曲線は適正敵6〜14体でLv2〜10、Lv119では20体',()=>{
+ let total=0;
+ for(let lv=1;lv<levelCap(data);lv++){
+  const count=lv<=10?lv+5:15+Math.floor((lv-11)/20);
+  assert.equal(xpToNext(data,lv),(10+2*lv)*count);
+  if(lv<10)total+=count;
+ }
+ assert.equal(total,90);
+});
+
+test('旧遠征の★1–7の通常戦/正式ボス戦倍率を固定',()=>{
  assert.deepEqual(Object.values(data.balance.rewards.dungeon_xp_multipliers).map(r=>[r.normal,r.boss]),expectedRates);
  for(let star=1;star<=7;star++){
   const node=data.worldRoutes.nodes.find(n=>n.rank===star);
   const f=rewardFixture(node,[normalAt(node)]);
-  const r=battleRewards(data,f.g,f.b,{dungeonId:node.id});
+  const r=battleRewards(legacy,f.g,f.b,{dungeonId:node.id});
   assert.ok(r.xp.every(x=>x===Math.round(f.raw*expectedRates[star-1][0])),`★${star}`);
   assert.ok(r.ap.every(x=>x===f.ap));
  }
@@ -51,9 +59,9 @@ for(const id of ['map3_ocean_palace','map5_sector_zero']){
    [[{...leader,boss:false},escort],ordinary]
   ]){
    const f=rewardFixture(node,group);
-   const r=battleRewards(data,f.g,f.b,{dungeonId:id});
+   const r=battleRewards(legacy,f.g,f.b,{dungeonId:id});
    assert.ok(r.xp.every(x=>x===Math.round(f.raw*rate)));
-   assert.deepEqual(r.ap,battleRewards(noScale,f.g,f.b,{dungeonId:id}).ap);
+   assert.deepEqual(r.ap,battleRewards(data,f.g,f.b,{dungeonId:id}).ap);
   }
  });
 }
@@ -63,11 +71,23 @@ test('個別敵Lv・ダンジョン適正上限の減衰を乗算し、戦闘不
  const boss=makeEnemy(data,node.bossId,{dungeonId:node.id,boss:true});
  const f=rewardFixture(node,[{...boss,lv:70}],[70,71,72,73,74,75]);
  f.g.party[0].hp=0;
- const r=battleRewards(data,f.g,f.b,{dungeonId:node.id});
+ const r=battleRewards(legacy,f.g,f.b,{dungeonId:node.id});
  assert.deepEqual(r.xp,[1,.5,.75*.25,.5*.1,0,0].map(rate=>Math.round(f.raw*2.8*rate)));
  assert.equal(r.ap[0],0);assert.ok(r.ap.slice(1).every(x=>x===f.ap));
- assert.deepEqual(battleRewards(data,f.g,f.b),battleRewards(noScale,f.g,f.b));
- assert.deepEqual(battleRewards(data,f.g,f.b,{dungeonId:'unknown'}),battleRewards(noScale,f.g,f.b,{dungeonId:'unknown'}));
+ assert.deepEqual(battleRewards(data,f.g,f.b),battleRewards(legacy,f.g,f.b));
+ assert.deepEqual(battleRewards(data,f.g,f.b,{dungeonId:'unknown'}),battleRewards(legacy,f.g,f.b,{dungeonId:'unknown'}));
+});
+
+test('新遠征のLv差、同種の実際のLv、種別差と賞金首の取り巻き',()=>{
+ const node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
+ const normal=makeEnemy(data,'slime',{dungeonId:node.id});
+ const slime={...normal,lv:5};
+ const f=rewardFixture(node,[slime],[3,5,6,7,8,10]);
+ const xp=(enemies,id=node.id)=>battleRewards(data,f.g,{...f.b,enemies},{dungeonId:id}).xp;
+ assert.deepEqual(xp([slime]),[25,20,20,15,10,0]);
+ assert.deepEqual(xp([{...slime,lv:7}]),[36,30,27,24,24,12]);
+ assert.ok(xp([{...slime,monsterId:'map1_carabus'}])[1]>xp([slime])[1]);
+ assert.equal(xp([{...slime,bounty:true,eliteId:'elite',boss:true},slime])[1],80);
 });
 
 test('実際の勝利精算でXPだけ変更し、AP・戦利品・所持金は同一、セーブ再開で二重払いしない',()=>{
@@ -83,8 +103,9 @@ test('実際の勝利精算でXPだけ変更し、AP・戦利品・所持金は�
   assert.throws(()=>afterBattle(d,saved),/戦闘はまだ終わっていません/);
   return {report,game:resumed.game,run:resumed.run};
  }
- const a=play(data),b=play(noScale);
- assert.ok(a.report.growth.every((row,i)=>row.xp>b.report.growth[i].xp&&row.ap===b.report.growth[i].ap));
+ const a=play(data),b=play(legacy);
+ assert.ok(a.report.growth.every((row,i)=>row.xp<b.report.growth[i].xp&&row.ap===b.report.growth[i].ap));
+ assert.ok(a.game.party.every(member=>member.lv===1));
  assert.deepEqual(a.report.loot,b.report.loot);
  assert.equal(a.game.gold,b.game.gold);
  assert.deepEqual(a.run.backpack,b.run.backpack);

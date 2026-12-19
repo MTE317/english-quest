@@ -21,11 +21,12 @@ const party = source => createNewGame(source, defaultPartySpecs(source));
 const xpFields = ({ lv, xp }) => ({ lv, xp });
 const expedition = { dungeonId: 'map1_grassland', stoneId: '00', seed: 192 };
 
-test('published D curve or historical C-prime matches every rounded threshold up to the cap', () => {
+test('published level-based curve or historical C-prime matches every rounded threshold up to the cap', () => {
   assert.equal(levelCap(data), release ? 120 : 99);
   const old = lv => Math.round(37.5 * lv ** 1.5);
   for (let lv = 1; lv <= levelCap(data); lv++) {
-    const expected = release ? Math.round(45 + 10 * (lv - 1) + .12 * (lv - 1) ** 2) : lv < 10 ? old(lv) : Math.max(Math.round(old(lv) / 2), old(9) + 25 * (lv - 9));
+    const expected = release ? (10 + 2 * lv) * (lv <= 10 ? lv + 5 : 15 + Math.floor((lv - 11) / 20))
+      : lv < 10 ? old(lv) : Math.max(Math.round(old(lv) / 2), old(9) + 25 * (lv - 9));
     assert.equal(xpToNext(data, lv), expected, 'level ' + lv);
     if (lv > 1) assert(xpToNext(data, lv) > xpToNext(data, lv - 1), 'level ' + lv);
   }
