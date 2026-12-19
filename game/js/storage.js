@@ -1,11 +1,10 @@
 // ブラウザへの保存（localStorage）。
 // 学習記録とゲームの進み具合は別のキーに保存する。全滅でゲームの進み具合を戻しても、学習記録はそのまま残すため。
 //   学習記録   … LEARNING_KEY（単語ごとの状態・次の復習日・連続正解数・正誤の数、日ごとの合計）
-//   進み具合   … save.js が現行と旧版の保存先を管理する（有効な自動保存は1つだけ）
+//   進み具合   … save.js の単一の現行保存先
 
 export const LEARNING_KEY = 'englishQuest.learning.v2';
-export const SAVE_KEY = 'englishQuest.save.v2';
-export const SAVE_V4_KEY = 'englishQuest.save.v4';
+export { SAVE_KEY } from './save-format.js?v=save-v5-1';
 const DEBUG_DAY_OFFSET_KEY = 'englishQuest.debug.dayOffset';
 
 // 1語ぶんの記録は配列で保存して小さくする（15,000語で1MB未満にするため）

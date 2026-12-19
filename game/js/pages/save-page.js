@@ -2,7 +2,7 @@ import { goldScale } from '../gold.js?v=skill-growth-2';
 import { normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
 // 動作確認用：自動保存・ダンジョンの途中からの再開・全滅状態での帰還を試す画面
 // 戦闘とダンジョンはまだないので、報酬（お金・素材・装備・経験値）は「仮」の値を足すだけ
-import { GameSession } from '../save.js?v=job-arena-1';
+import { GameSession } from '../save.js?v=save-v5-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
 import { loadGameData } from '../gamedata.js?v=ultimate-rarity-2';
 import { gainXp, makeGear, partyCanAct } from '../character.js?v=ultimate-rarity-2';
@@ -41,6 +41,9 @@ function draw() {
   const parts = [];
   if (session.loadStatus === 'broken') {
     parts.push(el('div', { class: 'panel error small' }, `セーブが壊れていたので読めなかった（${session.loadError}）。中身は別の場所に残してある。`));
+  }
+  if (session.loadStatus === 'retired') {
+    parts.push(el('div', {class:'panel small'}, '保存形式更新のため、新規ゲームから始めてください。学習記録・学習日誌・設定は引き継ぎます。'));
   }
   if (session.loadStatus === 'newer') {
     parts.push(el('div', { class: 'panel error small' }, '新しい版のゲームで保存されたセーブなので、上書きしない。'));
@@ -112,7 +115,7 @@ function draw() {
       el('div', { class: 'muted small' }, `大きさ：${session.store.byteSize()}文字`),
       el('button', {
         class: 'ghost error',
-        onclick: () => { if (confirm('セーブを消します（学習記録は消えません）。よろしいですか？')) { session.deleteSave(); draw(); } },
+        onclick: () => { if (confirm('セーブを消します（学習記録は消えません）。よろしいですか？')) { if (!session.deleteSave()) alert('セーブを消せませんでした。学習記録と元のセーブを保持しています。'); draw(); } },
       }, 'セーブを消す'),
     ),
   );

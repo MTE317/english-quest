@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
   const { loadLiveData } = await import('../difficulty-design/live-data.mjs');
   const { createNewGame, defaultPartySpecs } = await import('../../js/game-state.js');
   const { GameSession } = await import('../../js/save.js');
-  const { SAVE_V4_KEY } = await import('../../js/storage.js');
+  const { SAVE_KEY } = await import('../../js/storage.js');
   const { levelCap } = await import('../../js/character.js');
   const { MemoryStorage } = await import('../../tests/helpers.js');
   const data = await loadLiveData();
@@ -15,7 +15,7 @@ const assert = require('node:assert/strict');
   const game = createNewGame(data, defaultPartySpecs(data));
   Object.assign(game.party[0], { lv: 99, xp: 0 });
   new GameSession({ storage }).startNew(game);
-  const key = SAVE_V4_KEY, raw = storage.getItem(key);
+  const key = SAVE_KEY, raw = storage.getItem(key);
   assert.ok(raw);
   const base = process.env.BASE_URL ?? 'http://127.0.0.1:8767';
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium',

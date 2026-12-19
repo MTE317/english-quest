@@ -1,3 +1,4 @@
+import { SAVE_KEY } from '../js/storage.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
@@ -6,7 +7,7 @@ import {canEquip, computeStats, equipFromStorage, equipRecommended, makeGear, of
 import {equipmentProjection} from '../js/equipment-picker-model.js';
 import {equipmentWeight, usesEquipmentWeight, validateWeightRules} from '../js/equipment-weight.js';
 import {changeJob, jobWeightPlan} from '../js/growth.js';
-import {GameSession, WEIGHT_MIGRATION_BACKUP_KEY} from '../js/save.js';
+import {GameSession} from '../js/save.js';
 import {assertExpeditionWeight} from '../js/equipment-weight.js';
 import {MemoryStorage} from './helpers.js';
 
@@ -82,7 +83,7 @@ test('超過したまま再開しても装備効果を無効化せず、旧遠�
   assert(offhandWeapon(data,m));
   assert.throws(()=>assertExpeditionWeight(data,session.game),/出発|仲間画面/);
   assert.deepEqual(Object.values(m.equip).filter(Boolean).map(x=>x.uid).sort(),originalUids);
-  assert(storage.getItem(WEIGHT_MIGRATION_BACKUP_KEY));
+  assert.equal(storage.getItem(SAVE_KEY+'.beforeEquipmentWeight'),null);
   session=new GameSession({storage});
   assert.deepEqual(Object.values(session.game.party[0].equip).filter(Boolean).map(x=>x.uid).sort(),originalUids);
   assert.equal(session.game.equipmentWeightGeneration,1);
@@ -116,14 +117,14 @@ test('おまかせは装備全体を重量内に収め、固定枠・全UID・�
   assert.deepEqual(g.party.slice(1),other);
 });
 
-test('v4互換：移行バックアップ保存が失敗しても原本・画面の装備世代を変更しない', () => {
+test('現行保存が失敗しても原本・画面の装備世代を変更しない', () => {
   const storage=new MemoryStorage();
   const session=new GameSession({storage});
   assert(session.startNew(fresh(current)));
   const before=structuredClone(session.game);
   const set=storage.setItem.bind(storage);
   storage.setItem=(key,value) => {
-    if (key===WEIGHT_MIGRATION_BACKUP_KEY) throw new Error('quota');
+    if (key===SAVE_KEY) throw new Error('quota');
     return set(key,value);
   };
   assert.throws(()=>normalizeSessionGame(data,session),/保存できなかった/);

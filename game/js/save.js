@@ -16,21 +16,11 @@
 // - 戦闘開始時に setBattle() で保存する。公開地図では戦闘中のチェックポイントも保存する
 // - 終了が確定したら保存する。学習記録は別系統で回答ごとに保存する
 // - 全員倒れたら、画面に出す前に wipe() を呼ぶ（その場で保存される）
-import { SAVE_KEY, SAVE_V4_KEY, safeStorage, writeStorage, reportStorageError } from './storage.js?v=adventure-learning-1';
+import { safeStorage, writeStorage, reportStorageError } from './storage.js?v=adventure-learning-1';
+import { SAVE_KEY, SAVE_VERSION } from './save-format.js?v=save-v5-1';
+import { hasLegacyGame, readLegacyLearning, retireLegacySlots, learningCarry } from './legacy-learning-carry.js?v=save-v5-1';
 
-export const SAVE_VERSION = 4;
-export const LEGACY_SAVE_VERSION = 3;
-// v4 is the compatibility barrier for the integrated individual gear + affix schema.
-// Partial previews (hands or combat alone) still use the legacy envelope.
-const requiresV4 = (game) => (game?.affixRulesGeneration ?? 0) >= 2 || game?.armorRulesGeneration === 1 || game?.equipmentWeightGeneration === 1;
-const CHANT_BACKUP_KEY = 'englishQuest.chantBackup.v2';
-export const WEIGHT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeEquipmentWeight`;
-const COMBAT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeCombatGeneration`;
-const EQUIPMENT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeEquipmentGeneration`;
-const V4_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeV4`;
-// Older already-loaded scripts only know SAVE_KEY. That slot can no
-// longer be authoritative once v4 has been written successfully.
-const LEGACY_READ_ONLY_MARKER=JSON.stringify({version:SAVE_VERSION,savedAt:0,game:{},run:null,retiredSaveSlot:true});
+export { SAVE_VERSION };
 
 const clone = (x) => (x == null ? x : structuredClone(x));
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -60,11 +50,11 @@ function storageGearByUid(items){
   return index;
 }
 
-function serializeSave(data,version){
+function serializeSave(data){
   const run=data.run, storage=run?.snapshot?.storage, original=storage?.gear;
-  if(version!==SAVE_VERSION||!Array.isArray(original)||!original.length)return JSON.stringify({...data,version});
+  if(!Array.isArray(original)||!original.length)return JSON.stringify(data);
   const current=storageGearByUid(data.game?.storage?.gear);
-  if(!current)return JSON.stringify({...data,version});
+  if(!current)return JSON.stringify(data);
   let referenced=0;
   const compact=original.map((item)=>{
     const itemNow=current.get(item?.uid);
@@ -74,8 +64,8 @@ function serializeSave(data,version){
     }
     return item;
   });
-  if(!referenced)return JSON.stringify({...data,version});
-  return JSON.stringify({...data,version,run:{...run,snapshotGearEncoding:SNAPSHOT_GEAR_ENCODING,
+  if(!referenced)return JSON.stringify(data);
+  return JSON.stringify({...data,run:{...run,snapshotGearEncoding:SNAPSHOT_GEAR_ENCODING,
     snapshot:{...run.snapshot,storage:{...storage,gear:compact}}}});
 }
 
@@ -101,161 +91,76 @@ export class SaveStore {
   constructor(storage) {
     this.storage = safeStorage(storage);
     this.lastRaw = null;
-    this.lastKey = SAVE_KEY;
     this.lastVersion = 0;
-    this.lastEquipmentGeneration = 0;
-    this.lastCombatGeneration = 0;
-    this.lastWeightGeneration = 0;
+    this.carry = {};
   }
 
-  #active() {
-    const migrated=this.storage?.getItem(SAVE_V4_KEY);
-    return migrated!=null ? [SAVE_V4_KEY,migrated] : [SAVE_KEY,this.storage?.getItem(SAVE_KEY)??null];
-  }
-
-  #markLegacySlot() {
-    try {
-      if(this.storage.getItem(SAVE_KEY)!==LEGACY_READ_ONLY_MARKER)
-        writeStorage(this.storage,SAVE_KEY,LEGACY_READ_ONLY_MARKER,'save-legacy-marker');
-    } catch(e){reportStorageError('save-legacy-marker',e);}
-  }
-
-  /**
-   * → { status: 'none' } / { status: 'ok', data } / { status: 'broken', error } / { status: 'newer', data }
-   * 壊れていたら、中身を BROKEN_KEY に写して残す（上書きで失わないように）
-   */
   read() {
-    let key,raw;
-    try { [key,raw]=this.#active(); } catch (e) { reportStorageError('save-read', e); return { status: 'none' }; }
-    this.lastKey=key;
+    let raw;
+    try { raw=this.storage?.getItem(SAVE_KEY)??null; }
+    catch(e) { reportStorageError('save-read',e); return {status:'broken',error:e.message}; }
     this.lastRaw=raw;
-    this.lastVersion = 0;
-    this.lastEquipmentGeneration = 0;
-    this.lastCombatGeneration = 0;
-    this.lastWeightGeneration = 0;
-    if (raw===null) return { status: 'none' };
-    let data;
+    this.lastVersion=0;
+    this.carry={};
+    if(raw===null) {
+      try { return {status: hasLegacyGame(this.storage)?'retired':'none'}; }
+      catch(e) { reportStorageError('save-read',e); return {status:'broken',error:e.message}; }
+    }
     try {
-      data = JSON.parse(raw);
-      if (!isRecord(data) || !Number.isSafeInteger(data.version) || data.version < 1 || !data.game) {
-        throw new Error('セーブの形がおかしい');
+      const data=JSON.parse(raw);
+      if(!isRecord(data)||!Number.isSafeInteger(data.version)) throw new Error('セーブの形がおかしい');
+      if(data.version>SAVE_VERSION) {
+        this.lastVersion=data.version;
+        return {status:'newer',data};
       }
-      if(key===SAVE_V4_KEY && data.version<SAVE_VERSION) throw new Error('新しい保存先のセーブ形式が不正です。');
-      if (data.version <= SAVE_VERSION) {
-        if (!hasGameShape(data.game) || (data.run != null && (!isRecord(data.run)
-          || (data.run.snapshot != null && !hasGameShape(data.run.snapshot))))) {
-          throw new Error('セーブの進み具合または遠征の形式が不正です。');
-        }
-        restorePackedSnapshot(data);
+      if(data.version!==SAVE_VERSION) throw new Error('現行の保存形式ではありません。');
+      // ゲーム進行のみを消した場合は同一保存先に学習情報だけ残す。
+      // これ以後、旧タブが書いたv2/v4から学習もゲームも再読込しない。
+      if(data.game===null&&data.run===null&&isRecord(data.learningCarry)) {
+        this.carry=learningCarry(data.learningCarry);
+        this.lastVersion=SAVE_VERSION;
+        return {status:'none'};
       }
-      if(data.retiredSaveSlot){
-        this.lastVersion=SAVE_VERSION+1; // Do not silently start over using a migration marker.
-        return {status:'broken',error:'新しい保存先のセーブが見つかりません。移行前の控えを保持しています。'};
-      }
-    } catch (e) {
-      writeStorage(this.storage, `${key}.broken`, raw, 'save-broken');
-      return { status: 'broken', error: e.message };
+      if(!hasGameShape(data.game)||(data.run!=null&&(!isRecord(data.run)||
+        (data.run.snapshot!=null&&!hasGameShape(data.run.snapshot)))))
+        throw new Error('セーブの進み具合または遠征の形式が不正です。');
+      restorePackedSnapshot(data);
+      this.lastVersion=SAVE_VERSION;
+      return {status:'ok',data};
+    } catch(e) {
+      writeStorage(this.storage, SAVE_KEY+'.broken',raw,'save-broken');
+      return {status:'broken',error:e.message};
     }
-    this.lastVersion = data.version;
-    this.lastEquipmentGeneration = data.game.equipmentRulesGeneration ?? 0;
-    this.lastCombatGeneration = data.game.combatRulesGeneration ?? 0;
-    this.lastWeightGeneration = data.game.equipmentWeightGeneration ?? 0;
-    if (data.version > SAVE_VERSION) return { status: 'newer', data };
-    // v1・v2 の外枠は v3 と同じ。内容の補完は正式なデータを読んでから行う。
-    if (data.version < LEGACY_SAVE_VERSION) data.version = LEGACY_SAVE_VERSION;
-    const run = data.run;
-    if (run && !run.acquiredItems) {
-      // 旧セーブで確定できる取得は、直近の探索結果に記録された分のみ。
-      run.acquiredItems = {};
-      const notices = Array.isArray(run.explorationNotices) ? run.explorationNotices : [];
-      for (const notice of notices) {
-        const item = notice?.item;
-        if (typeof item === 'string' && item) run.acquiredItems[item] = (run.acquiredItems[item] ?? 0) + 1;
-      }
-    }
-    return { status: 'ok', data };
   }
 
-  /** 容量不足などで書けなくても例外で画面を止めない（失敗時は false）。 */
+  // 現行形式の書込みに旧世代の判定や移行控えは不要。
   write(data) {
-    if (!this.isCurrent() || this.lastVersion > SAVE_VERSION || data.version > SAVE_VERSION) return false;
-    const version = Math.max(LEGACY_SAVE_VERSION, this.lastVersion, data.version ?? 0,
-      this.lastKey===SAVE_V4_KEY || (!data.run && requiresV4(data.game)) ? SAVE_VERSION : 0);
-    const raw = serializeSave(data,version);
-    const generation = data.game?.equipmentRulesGeneration ?? 0;
-    const combatGeneration = data.game?.combatRulesGeneration ?? 0;
-    const weightGeneration = data.game?.equipmentWeightGeneration ?? 0;
-    if (!data.run && this.lastRaw && weightGeneration > this.lastWeightGeneration
-      && !writeStorage(this.storage, WEIGHT_MIGRATION_BACKUP_KEY, this.lastRaw, 'equipment-weight-backup')) return false;
-    if (this.lastRaw && version === SAVE_VERSION && this.lastVersion < SAVE_VERSION) {
-      // One exact original covers all simultaneous generation changes. Older
-      // backups are left intact; a failed live write can reuse this checkpoint.
-      try {
-        if (this.storage.getItem(V4_MIGRATION_BACKUP_KEY) !== this.lastRaw
-          && !writeStorage(this.storage, V4_MIGRATION_BACKUP_KEY, this.lastRaw, 'save-v4-backup')) return false;
-      } catch (e) { reportStorageError('save-v4-backup', e); return false; }
-    } else if (this.lastRaw && version < SAVE_VERSION) {
-      if (combatGeneration > this.lastCombatGeneration &&
-        !writeStorage(this.storage, COMBAT_MIGRATION_BACKUP_KEY, this.lastRaw, 'combat-migration-backup')) return false;
-      if (generation > this.lastEquipmentGeneration &&
-        !writeStorage(this.storage, EQUIPMENT_MIGRATION_BACKUP_KEY, this.lastRaw, 'equipment-migration-backup')) return false;
-    }
-    const key=version===SAVE_VERSION?SAVE_V4_KEY:SAVE_KEY;
-    // A stale v3 write may have consumed quota. Defer retiring it until
-    // there is a committed v4, then reclaim its space before subsequent saves.
-    const alreadyMigrated=this.lastKey===SAVE_V4_KEY;
-    if(alreadyMigrated && this.isCurrent())this.#markLegacySlot();
-    if (!this.isCurrent() || !writeStorage(this.storage, key, raw, 'save')) return false;
-    // The marker is a warning for old clients, not the canonical state.
-    // A marker write failure cannot undo a successful v4 commit.
-    if(key===SAVE_V4_KEY && !alreadyMigrated)this.#markLegacySlot();
-    data.version = version;
-    this.lastKey=key;
-    this.lastRaw = raw;
-    this.lastVersion = version;
-    this.lastEquipmentGeneration = generation;
-    this.lastCombatGeneration = combatGeneration;
-    this.lastWeightGeneration = weightGeneration;
+    if(data.version!==SAVE_VERSION||!this.isCurrent()||this.lastVersion>SAVE_VERSION) return false;
+    const raw=serializeSave(data);
+    if(!writeStorage(this.storage,SAVE_KEY,raw,'save')) return false;
+    this.lastRaw=raw;
+    this.lastVersion=SAVE_VERSION;
+    this.carry={};
     return true;
   }
 
-  /** プレイヤーが見ている状態からセーブが変わったか。過去のセーブ形は書き換えない。 */
   isCurrent() {
-    try {
-      const [key,raw]=this.#active();
-      return !!this.storage && key===this.lastKey && raw===this.lastRaw;
-    }
+    try { return !!this.storage&&(this.storage.getItem(SAVE_KEY)??null)===this.lastRaw; }
     catch { return false; }
   }
 
-  clear() {
-    if (!this.isCurrent() || this.lastVersion > SAVE_VERSION) return false;
-    try {
-      // Retire stale legacy contents first. If removing v4 fails, it remains
-      // authoritative; never expose an outdated v3 save after a partial clear.
-      this.storage.removeItem(SAVE_KEY);
-      if(this.lastKey===SAVE_V4_KEY)this.storage.removeItem(SAVE_V4_KEY);
-    }
-    catch (e) { reportStorageError('save-clear', e); return false; }
-    this.lastRaw = null;
-    this.lastKey=SAVE_KEY;
-    this.lastVersion = this.lastEquipmentGeneration = this.lastCombatGeneration = this.lastWeightGeneration = 0;
+  clear(carry) {
+    if(!this.isCurrent()||this.lastVersion>SAVE_VERSION) return false;
+    const raw=JSON.stringify({version:SAVE_VERSION,game:null,run:null,learningCarry:carry});
+    if(!writeStorage(this.storage,SAVE_KEY,raw,'save-clear')) return false;
+    this.lastRaw=raw;
+    this.lastVersion=SAVE_VERSION;
+    this.carry=clone(carry);
     return true;
   }
 
-  readChantBackup() {
-    try { return JSON.parse(this.storage?.getItem(CHANT_BACKUP_KEY) ?? 'null'); }
-    catch { return null; }
-  }
-
-  updateChantBackup(chants) {
-    if (chants) writeStorage(this.storage, CHANT_BACKUP_KEY, JSON.stringify(chants), 'chant-backup');
-    else try { this.storage?.removeItem(CHANT_BACKUP_KEY); } catch (e) { reportStorageError('chant-backup', e); }
-  }
-
-  /** 保存している文字数（容量の目安） */
   byteSize() {
-    try { return this.#active()[1]?.length ?? 0; } catch { return 0; }
+    try { return this.storage?.getItem(SAVE_KEY)?.length??0; } catch { return 0; }
   }
 }
 
@@ -315,19 +220,29 @@ export class GameSession {
   /** はじめから（いまのセーブは上書きされる。学習記録は消えない） */
   startNew(game) {
     if (this.readOnly || !this.store.isCurrent()) return false;
-    const previous = this.state;
-    const previousChants = this.game?.chants ?? this.store.readChantBackup();
-    const previousJournal = this.game?.studyJournal;
-    this.state = { version: LEGACY_SAVE_VERSION, savedAt: this.now(), game: clone(game), run: null, lastWipe: null };
-    if (previousChants) this.state.game.chants = clone(previousChants);
-    // 現実の学習記録と使用済み報酬は「はじめから」でも維持する。
-    if (previousJournal) this.state.game.studyJournal = clone(previousJournal);
-    if (!this.save()) {
-      // Keep a first-time legacy session playable in memory, as before.
-      if (previous || requiresV4(game)) this.state = previous;
+    const previous=this.state;
+    let legacy=null, carry;
+    try {
+      // 破損した正本から学習を確実に保護できない場合は上書きしない。
+      if(this.loadStatus==='broken') throw new Error('学習記録を確認できないため、元のセーブを上書きしません。');
+      legacy=this.store.lastRaw===null ? readLegacyLearning(this.store.storage) : null;
+      carry=previous?.game ? learningCarry(previous.game) : legacy?.carry??this.store.carry;
+      if(legacy && [...legacy.slots].some(([key,raw])=>(this.store.storage?.getItem(key)??null)!==raw))
+        throw new Error('別の画面で旧セーブが変更されました。古い画面を閉じて再読み込みしてください。');
+    } catch(error) {
+      this.loadError=error.message;
+      reportStorageError('learning-carry',error);
       return false;
     }
-    this.store.updateChantBackup(null);
+    this.state={version:SAVE_VERSION,savedAt:this.now(),game:{...clone(game),...clone(carry)},run:null,lastWipe:null};
+    if(!this.save()) {
+      this.state=previous;
+      this.loadError='新しいセーブを保存できませんでした。旧データと学習記録は保持しています。';
+      return false;
+    }
+    if(legacy) retireLegacySlots(this.store.storage,legacy.slots);
+    this.loadStatus='ok';
+    this.loadError=null;
     return true;
   }
 
@@ -362,9 +277,7 @@ export class GameSession {
   enterDungeon({ dungeonId, stoneId, ...rest } = {}, initialize) {
     this.#need();
     if (this.state.run) throw new Error('すでにダンジョンの中にいる');
-    if (requiresV4(this.game) && (this.state.version < SAVE_VERSION || !this.store.isCurrent()) && !this.save()) {
-      throw new Error('新しい装備データを保存できなかったため出発できません。保存容量を確認してください。');
-    }
+    if (!this.store.isCurrent()) throw new Error('別の画面で更新されました。再読み込みしてから出発してください。');
     const savedAt = this.state.savedAt;
     this.state.run = {
       dungeonId,
@@ -389,7 +302,7 @@ export class GameSession {
       battle: null,
     };
     initialize?.(this.state.run, this.state.game);
-    if (!this.save() && this.state.version === SAVE_VERSION) {
+    if (!this.save()) {
       // The initial expedition checkpoint includes a full town snapshot. If
       // it will not fit, do not charge supplies or leave an unsaved expedition.
       this.state.game = this.state.run.snapshot;
@@ -443,14 +356,6 @@ export class GameSession {
   leaveDungeon(fn) {
     this.#needRun();
     if (this.state.run.battle) throw new Error('戦闘の途中では帰れない');
-    // Keep legacy in-memory behaviour. Current saves must not present an
-    // unsaved settlement after a stale-tab conflict or a quota error.
-    if (this.state.version < SAVE_VERSION) {
-      fn?.(this.state.game, this.state.run);
-      this.state.run = null;
-      this.save();
-      return;
-    }
     if (!this.store.isCurrent()) throw new Error('別の画面で更新されました。再読み込みしてから帰還してください。');
     const settled = { ...this.state, game: clone(this.game), run: null, savedAt: this.now() };
     fn?.(settled.game, { ...this.run, backpack: clone(this.run.backpack) });
@@ -463,7 +368,7 @@ export class GameSession {
     this.#needRun();
     const { run } = this.state;
     const town = clone(run.snapshot);
-    for (const key of ['chants', 'jp', 'catalog', 'worldJourney']) {
+    for (const key of ['chants', 'studyJournal', 'jp', 'catalog', 'worldJourney']) {
       if (game[key] != null) town[key] = clone(game[key]);
     }
     // 同じ道具は持ち込んだ分から消費したものとして精算する。
@@ -497,7 +402,7 @@ export class GameSession {
     this.#needRun();
     const { run } = this.state;
     const town = clone(run.snapshot);
-    if (game.chants != null) town.chants = game.chants;
+    Object.assign(town,learningCarry(game));
     if (game.catalog) town.catalog = {
       ...town.catalog,
       monsters: game.catalog.monsters ?? [], affinities: game.catalog.affinities ?? {},
@@ -520,12 +425,14 @@ export class GameSession {
   }
 
   /** セーブを消す（学習記録は消さない） */
-  deleteSave({ includeLearning = false } = {}) {
-    if (this.readOnly || !this.store.clear()) return false;
-    if (includeLearning) this.store.updateChantBackup(null);
-    else if (this.game?.chants) this.store.updateChantBackup(this.game.chants);
-    this.state = null;
-    this.readOnly = false;
+  deleteSave() {
+    if(this.readOnly||!this.state||!this.store.isCurrent()) return false;
+    let carry;
+    try { carry=learningCarry(this.game); } catch(error) { reportStorageError('learning-carry',error); return false; }
+    if(!this.store.clear(carry)) return false;
+    this.state=null;
+    this.loadStatus='none';
+    this.loadError=null;
     return true;
   }
 

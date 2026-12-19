@@ -65,17 +65,17 @@ test('安全な町で片手→両手のサブを同一物として戻し、両�
  assert.equal(canEquip(d,s.game.party[1],'offhand',shield).ok,true);
  assert.equal(m.hp,maxHp(d,m));assert.equal(m.mp,computeStats(d,m).mp);
  assert.equal(itemCount(s.game),count);
- assert.ok(s.save());assert.equal(storage.getItem(backup),previous);
+ assert.ok(s.save());assert.equal(storage.getItem(backup),null);
  const reopened=watch(storage);normalizeGame(d,reopened.game);
  assert.deepEqual(reopened.game,s.game);
  assert.equal(storage.getItem(LEARNING_KEY),'keep-learning');
 });
 
-test('移行用の原本を保存できないと移行前セーブを上書きしない',()=>{
+test('現行保存に失敗しても変更前のセーブを上書きしない',()=>{
  const d=one(), {g}=equippedOld(), storage=new MemoryStorage(), s=watch(storage);
  s.startNew(g);
  const old=storage.getItem(SAVE_KEY), write=storage.setItem.bind(storage);
- storage.setItem=(k,v)=>{if(k===backup)throw Error('QuotaExceededError');write(k,v);};
+ storage.setItem=(k,v)=>{if(k===SAVE_KEY)throw Error('QuotaExceededError');write(k,v);};
  normalizeGame(d,s.game);
  assert.equal(s.save(),false);
  assert.equal(storage.getItem(SAVE_KEY),old);

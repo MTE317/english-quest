@@ -5,7 +5,7 @@ import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
 import { MemoryStorage, readJson } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
-import { SAVE_V4_KEY, LEARNING_KEY } from '../js/storage.js';
+import { SAVE_KEY, LEARNING_KEY } from '../js/storage.js';
 import { makeGear, equipmentPerformance } from '../js/character.js';
 import { startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown } from '../js/dungeon.js';
 import { bulkSellTargets } from '../js/bulk-gear-selling.js';
@@ -31,7 +31,7 @@ function cleared(storage=new MemoryStorage()) {
   game.unlockedJobs.push('samurai');
   const s=new GameSession({storage});
   s.startNew(game);
-  assert.ok(storage.getItem(SAVE_V4_KEY));
+  assert.ok(storage.getItem(SAVE_KEY));
   startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',seed:18005,quizState:{asked:0}});
   for(let i=0;i<3;i++){
     startNextBattle(data,s);
@@ -64,15 +64,15 @@ test('2タブから新旧装備を含むv4遠征を同時に帰還させても�
 
 test('v4帰還を保存できなければバッグ・倉庫を変更せず、保存復帰後に精算できる',()=>{
   class BlockingStorage extends MemoryStorage {
-    setItem(k,v){ if(this.blocked&&k===SAVE_V4_KEY)throw Error('quota'); super.setItem(k,v); }
+    setItem(k,v){ if(this.blocked&&k===SAVE_KEY)throw Error('quota'); super.setItem(k,v); }
   }
   const {s,storage}=cleared(new BlockingStorage()), game=structuredClone(s.game), run=structuredClone(s.run);
-  const saved=storage.getItem(SAVE_V4_KEY);
+  const saved=storage.getItem(SAVE_KEY);
   storage.blocked=true;
   assert.throws(()=>returnToTown(data,s),/帰還を取り消し/);
   assert.deepEqual(s.game,game);
   assert.deepEqual(s.run,run);
-  assert.equal(storage.getItem(SAVE_V4_KEY),saved);
+  assert.equal(storage.getItem(SAVE_KEY),saved);
   storage.blocked=false;
   returnToTown(data,s);
   assert.equal(s.run,null);

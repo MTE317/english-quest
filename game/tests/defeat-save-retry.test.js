@@ -3,7 +3,7 @@ import test from 'node:test';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { MemoryStorage } from './helpers.js';
 import { GameSession } from '../js/save.js';
-import { SAVE_V4_KEY } from '../js/storage.js';
+import { SAVE_KEY } from '../js/storage.js';
 import { afterBattle, startNextBattle, startRun } from '../js/dungeon.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { maxHp, maxMp } from '../js/character.js';
@@ -13,7 +13,7 @@ for (const wipe of [true,false]) test(`公開版の${wipe?'全滅':'規定巡数
   class OneBlockedSettlement extends MemoryStorage {
     fail=false;
     setItem(key, value) {
-      if(this.fail&&key===SAVE_V4_KEY&&!JSON.parse(value).run) throw Error('QuotaExceededError');
+      if(this.fail&&key===SAVE_KEY&&!JSON.parse(value).run) throw Error('QuotaExceededError');
       super.setItem(key,value);
     }
   }
@@ -28,12 +28,12 @@ for (const wipe of [true,false]) test(`公開版の${wipe?'全滅':'規定巡数
   if(wipe)for(const m of session.game.party)m.hp=0;
   session.run.earned.gold=321;
   assert.ok(session.save());
-  const snapshot=structuredClone(session.state), persisted=storage.getItem(SAVE_V4_KEY);
+  const snapshot=structuredClone(session.state), persisted=storage.getItem(SAVE_KEY);
   const before=session.game.catalog.defeats?.[defeated.monsterId]??0;
   storage.fail=true;
   assert.throws(()=>afterBattle(data,session),/保存できなかった/);
   assert.deepEqual(session.state,snapshot);
-  assert.equal(storage.getItem(SAVE_V4_KEY),persisted);
+  assert.equal(storage.getItem(SAVE_KEY),persisted);
   assert.equal(new GameSession({storage}).run.battle.result,'lose');
   storage.fail=false;
   assert.equal(afterBattle(data,session).wiped,wipe);

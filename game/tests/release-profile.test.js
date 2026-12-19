@@ -6,8 +6,8 @@ import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js
 import {memberCombatGeneration} from '../js/combat-rulebook.js';
 import {makeGear,computeStats} from '../js/character.js';
 import {craftAccess,canBrew} from '../js/workshop.js';
-import {GameSession} from '../js/save.js';
-import {SAVE_KEY,SAVE_V4_KEY,LEARNING_KEY} from '../js/storage.js';
+import {GameSession,SAVE_VERSION} from '../js/save.js';
+import {SAVE_KEY,LEARNING_KEY} from '../js/storage.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown} from '../js/dungeon.js';
 
 const configured=loadData({worldLayout:'map5'});
@@ -30,7 +30,7 @@ test('release file values activate DEX, equipment and recipes together in the ac
  assert.equal(canBrew(legacy,game,legacy.alchemyRecipes.find(r=>r.id===recipe.id)),false);
 });
 
-test('a configured release finishes an earlier v3 expedition before activating new rules and preserving the warehouse',()=>{
+test('a configured release finishes an earlier-rule expedition before activating new rules and preserving the warehouse',()=>{
  const storage=new MemoryStorage(),oldSession=new GameSession({storage});
  storage.setItem(LEARNING_KEY,'{"v":2,"words":{}}');
  const original=party(legacy);
@@ -41,9 +41,9 @@ test('a configured release finishes an earlier v3 expedition before activating n
  startNextBattle(legacy,oldSession);
  let session=new GameSession({storage});
  normalizeGame(configured,session.game,session.run);
- assert.equal(session.state.version,3);
+ assert.equal(session.state.version,SAVE_VERSION);
  assert.equal(session.run.battle.combatRulesGeneration,undefined);
- assert.equal(storage.getItem(SAVE_V4_KEY),null);
+ assert.ok(storage.getItem(SAVE_KEY));
  for(let i=0;i<3;i++){
    if(!session.run.battle)startNextBattle(configured,session);
    const battle=session.run.battle;
@@ -55,9 +55,9 @@ test('a configured release finishes an earlier v3 expedition before activating n
  const before=storage.getItem(SAVE_KEY),oldTown=JSON.parse(before);
  normalizeGame(configured,session.game);
  assert.equal(session.save(),true);
- assert.equal(storage.getItem(SAVE_KEY+'.beforeV4'),before);
+ assert.equal(storage.getItem(SAVE_KEY+'.beforeV4'),null);
  const next=new GameSession({storage});
- assert.equal(next.state.version,4);assert.equal(next.run,null);
+ assert.equal(next.state.version,SAVE_VERSION);assert.equal(next.run,null);
  assert.equal(next.game.gold,oldTown.game.gold);
  assert.equal(next.game.storage.gear.filter(e=>e.uid===keep.uid).length,1);
  assert.deepEqual(next.game.storage.gear.find(e=>e.uid===keep.uid),keep);

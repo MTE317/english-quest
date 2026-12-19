@@ -39,7 +39,7 @@ for(const integrated of [false,true])test(`MAP1 legal opening: escape, reload an
  assert.deepEqual(position(),before);assert.deepEqual(session.run.backpack,poolSnapshot);
  assert.equal(session.game.gold,gold);assert.deepEqual(session.game.party.map(m=>[m.xp,m.ap]),growth);
  session=new GameSession({storage});normalizeGame(data,session.game,session.run);
- assert.equal(session.state.version,integrated?4:3);assert.deepEqual(position(),before);
+ assert.equal(session.state.version,5);assert.deepEqual(position(),before);
  const previousRng=session.run.rng;
  startNextBattle(data,session);
  battle=session.run.battle;

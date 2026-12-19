@@ -1,5 +1,5 @@
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
-import { GameSession } from './save.js?v=job-arena-1';
+import { GameSession } from './save.js?v=save-v5-1';
 import { createBattle, makeEnemy } from './battle.js?v=ultimate-rarity-2';
 import { floorRow, makeEncounter } from './encounter.js?v=ultimate-rarity-2';
 import { seededRng } from './dungeon.js?v=region-warps-1';
