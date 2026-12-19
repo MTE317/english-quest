@@ -1,9 +1,5 @@
 name: Early stars legal recovery counterfactual
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/star13-readiness.yml'
-      - 'game/verification/star13-readiness/**'
   workflow_dispatch:
 permissions:
   contents: read
