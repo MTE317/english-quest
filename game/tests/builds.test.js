@@ -144,7 +144,7 @@ test('毒特化は付与者の強化を継続ダメージに反映し、ボス�
   ctx.enemy.statuses.poison = { turns: 3, n: 1, potency: 1.75, actor: 0 };
   const before = ctx.enemy.hp;
   enemyAct(ctx);
-  assert.equal(before - ctx.enemy.hp, Math.round(100000 * .05 * (data.balance.battle_formulas?.boss_dot_mul ?? .65) * 1.75));
+  assert.equal(before - ctx.enemy.hp, Math.round(100000 * .08 * (data.balance.battle_formulas?.boss_dot_mul ?? .65) * 1.75));
 });
 
 test('個別の毒付与率と継続ダメージは毒だけに働く', () => {

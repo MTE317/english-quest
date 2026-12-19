@@ -1,3 +1,4 @@
+import {reassessEnemyProfile} from '../js/status-balance.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
@@ -67,6 +68,7 @@ test('世代2だけが第2弾の編成で新行動を使い、敵Lv・順序を�
     for(const unit of now.enemies){
       const reference=makeEnemy(data,unit.monsterId);
       applyEnemyTacticsForRun({dungeonId:site,enemyTacticsRevision:2},[reference]);
+      reassessEnemyProfile(reference,data.monsters.get(unit.monsterId).rank);
       assert.deepEqual(unit.skillProfile,reference.skillProfile);
     }
     assert.deepEqual(new GameSession({storage}).run.battle.enemies,now.enemies);

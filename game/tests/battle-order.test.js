@@ -74,7 +74,7 @@ test('B1 毒、MP減少、自動再生を行動不能より先に処理し、HP0
   battle.allies[1].statuses = { poison: status(2), sleep: status(1), mana_leak: status(2), bleed: status(2) };
   assert.equal(nextTurn(data, game, battle).i, 2);
   assert.equal(first.hp, 0);
-  assert.equal(second.hp, Math.min(hp, Math.round(50 - Math.max(1, Math.round(hp * 0.05)) + hp * 0.10)));
+  assert.equal(second.hp, Math.min(hp, Math.round(50 - Math.max(1, Math.round(hp * 0.12)) + hp * 0.10)));
   assert.equal(second.mp, Math.round(mp * 0.25));
   assert.equal(battle.allies[1].statuses.bleed.turns, 1);
   assert.equal(battle.allies[1].statuses.sleep, undefined);
@@ -168,7 +168,7 @@ test('B1 出血処理済みの問題を再開してもHPを二重に減らさな
   battle.allies[0].statuses.bleed = status(1);
   assert.equal(nextTurn(data, game, battle).i, 0);
   assert.equal(prepareQuizAction(data, game, battle), true);
-  assert.equal(member.hp, before - Math.round(maxHp(data, member) * 0.07));
+  assert.equal(member.hp, before - Math.round(maxHp(data, member) * 0.15));
   setPending(battle, { type: 'attack', target: 0 }, { wordId: 'test' });
   const mem = new MemoryStorage();
   const session = new GameSession({ storage: mem });

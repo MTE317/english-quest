@@ -6,7 +6,7 @@ import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {canEquip,gearDef,makeGear,maxHp,maxMp,computeStats,gainXp} from '../../js/character.js';
 import {equipmentWeight} from '../../js/equipment-weight.js';
-import {jobSkills,learnBlock,learnAndEquipSkill,upgradeSkillBlock,upgradeSkill,learnedSkillLevel,skillMaxLevel,commonBlock,learnCommon,capacity,usedCapacity} from '../../js/growth.js';
+import {jobSkills,learnBlock,learnAndEquipSkill,upgradeSkillBlock,upgradeSkill,learnedSkillLevel,skillMaxLevel,commonBlock,learnCommon,capacity,usedCapacity,changeJob} from '../../js/growth.js';
 import {gainAp} from '../../js/ap.js';
 import {itemShopStock,buyItem} from '../../js/town.js';
 import {workshopEnhanceCap} from '../../js/facilities.js';
@@ -22,6 +22,7 @@ import {makeEncounter,makeWorldBountyOffer} from '../../js/encounter.js';
 import {createBattle,nextTurn,prepareQuizAction,actionOptions,setPending,resolvePending,finishBattle,battleRewards,targetKind} from '../../js/battle.js';
 import {applyEnemyTacticsForRun} from '../../js/enemy-tactics-rollout.js';
 import {activeWorldEnemyCombatRules,applyScopedBossBasicAttacks,recoverAfterBattle} from '../../js/dungeon.js';
+import {JOB_ARENA_TIERS,grantArenaJobs} from '../../js/arena-jobs.js';
 import {chooseAction,prepareNextBattle,rngFor} from '../../../sim/balance.mjs';
 
 export const spec=JSON.parse(readFileSync(new URL('spec.json',import.meta.url),'utf8'));
@@ -31,11 +32,11 @@ const hash=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,216
 const seedFor=(...v)=>hash(v.join(':'));
 const seasons=['spring','summer','autumn','winter'];
 const order=['weapon','body','offhand','head','arm','cloak','accessory1','accessory2'];
-const preferredKinds={warrior:['attack','self_buff','passive'],knight:['ally_buff','party_buff','attack','passive'],white_mage:['heal','heal_all','cure','cure_all','revive','passive'],thief:['attack','status','debuff','passive'],hunter:['attack','debuff','status','passive'],black_mage:['attack','passive','debuff']};
-const useful={warrior:['STR','CRT','HP','DEF','SPD'],knight:['DEF','HP','RES','STR','ALL_STATUS_RES'],white_mage:['MND','HEAL_POWER','MP','MP_SAVE','RES','HP'],thief:['DEX','SPD','CRT','LUK','HP'],hunter:['DEX','STR','CRT','SPD','HP'],black_mage:['MAG','MP','MP_SAVE','CRT','RES','HP']};
+const preferredKinds={bard:['party_buff','ally_buff','cure','attack','passive'],warrior:['attack','self_buff','passive'],knight:['ally_buff','party_buff','attack','passive'],white_mage:['heal','heal_all','cure','cure_all','revive','passive'],thief:['attack','status','debuff','passive'],hunter:['attack','debuff','status','passive'],black_mage:['attack','passive','debuff']};
+const useful={bard:['SPD','MP','MP_SAVE','ALL_STATUS_RES','HP'],warrior:['STR','CRT','HP','DEF','SPD'],knight:['DEF','HP','RES','STR','ALL_STATUS_RES'],white_mage:['MND','HEAL_POWER','MP','MP_SAVE','RES','HP'],thief:['DEX','SPD','CRT','LUK','HP'],hunter:['DEX','STR','CRT','SPD','HP'],black_mage:['MAG','MP','MP_SAVE','CRT','RES','HP']};
 function learnSkills(d,m,budget){
   m.ap=budget;
-  const pref=preferredKinds[m.job];
+  const pref=preferredKinds[m.job]??['attack','heal','heal_all','status','cure','cure_all','party_buff','passive'];
   const priority=s=>s.isFinal?100:(pref.includes(s.kind)?pref.indexOf(s.kind)*5:30)+Math.min(4,s.stage??0);
   const skills=jobSkills(d,m.job,m).sort((a,b)=>priority(a)-priority(b)||a.apToLearn-b.apToLearn||a.id.localeCompare(b.id));
   // Learn available skills, then buy upgrades (also unlocking prerequisites), then common passives.
@@ -57,7 +58,7 @@ function rarityAt(p,index,count){
   const q=((index+.5)/Math.max(count,1))*100;
   let n=0;return p.rarities.find(x=>q<(n+=x[1]))?.[0]??p.rarities.at(-1)[0];
 }
-function makeFixtureGear(d,g,m,def,r,enh,p,seed){
+export function makeFixtureGear(d,g,m,def,r,enh,p,seed){
   const config=d.balance.loot_refresh.rarityFirst, gen=d.dropRefreshRoleIdentityVersion;
   const recipe=craftAccess(d,def)?.recipe, identity=d.dropRefreshFixedIdentity?.get(def.id),role=d.dropRefreshLineups?.get(gen)?.get(def.id);
   const fixed={...identity,...recipe?.fixedEffects,...role?.fixed};
@@ -69,7 +70,7 @@ function makeFixtureGear(d,g,m,def,r,enh,p,seed){
   const affixes={},origins={},positions={};
   let pool=commonAffixV2Candidates(d,selected);
   const rng=rngFor(seed), wanted=Math.round(r*p.useful);
-  const good=x=>useful[m.job].includes(x.id);
+  const good=x=>(useful[m.job]??['HP','MP','STR','MAG','DEX','MND','RES','DEF','SPD','ALL_STATUS_RES','STATUS_RATE']).includes(x.id);
   if(new Set(pool.map(x=>x.family)).size<r)return null;
   for(let i=0;i<r;i++){
     const candidates=pool.filter(x=>i<wanted?good(x):!good(x));
@@ -111,7 +112,14 @@ export function fixture(d,p,{fixedGrowth=false,supplies="shop"}={}){
   const s=profiles.find(x=>x.star===p.star&&x.stage===2);
   const growth=fixedGrowth?s:p;
   const specs = defaultPartySpecs(d).map((member, i) => ({ ...member, job: spec.jobs[i] }));
-  const g = createNewGame(d, specs);
+  const g = createNewGame(d, specs.map((m,i)=>d.jobsById.get(m.job)?.tier==='base'?m:defaultPartySpecs(d)[i]));
+  if(specs.some((s,i)=>s.job!==g.party[i].job)){
+    for(const tier of JOB_ARENA_TIERS)grantArenaJobs(d,g,tier.id);
+    for(const [i,s] of specs.entries())if(s.job!==g.party[i].job){
+      g.party[i].equip=Object.fromEntries(Object.keys(g.party[i].equip).map(slot=>[slot,null]));
+      g.gold=1e9;changeJob(d,g,i,s.job);
+    }
+  }
   if(d.ranks?.length) g.rank=d.ranks.find(r=>r.facilityCap>=p.star)?.id??d.ranks.at(-1).id;
   const entry=p.star===1&&p.stage===0, gearStar=Math.max(1,p.star+p.offset);
   const defs=entry?[]:dropRefreshPool(d,gearStar).flatMap(x=>x.defs).sort((a,b)=>Number(!introTrialRow(d,a.id))-Number(!introTrialRow(d,b.id))||Number(!!a.recipeId)-Number(!!b.recipeId)||a.id.localeCompare(b.id));
@@ -119,7 +127,7 @@ export function fixture(d,p,{fixedGrowth=false,supplies="shop"}={}){
   for(const m of g.party){
     m.lv=growth.lv;m.xp=0;learnSkills(d,m,growth.ap);
     if(!entry){
-      const weaponKind=gearDef(d,m.equip.weapon).kind;
+      const weaponKind=m.equip.weapon?gearDef(d,m.equip.weapon).kind:d.jobsById.get(m.job).startWeapon;
       const armorWeight=d.jobsById.get(m.job).startArmorWeight;
       for(const slot of order)m.equip[slot]=null;
       for(const slot of order){

@@ -17,18 +17,18 @@ export function arcanaCureStatus(status, rule) {
 
 export function supportCureIds(data, mode) {
   if (mode === 'doom') return ['doom'];
-  const excluded = mode === 'all' ? ['taunt', 'statdown'] : ['taunt', 'statdown', 'petrify', 'doom'];
+  const excluded = mode === 'all' ? ['statdown'] : ['statdown', 'petrify', 'doom'];
   return [...data.statusEffects.keys()].filter(id => !excluded.includes(id));
 }
 
 export const danceCureIds = Object.freeze([
-  'poison', 'toxic', 'burn', 'bleed', 'curse', 'bind', 'fear', 'silence', 'blind', 'confusion', 'charm', 'weaken',
+  'poison', 'toxic', 'burn', 'bleed', 'curse', 'bind', 'fear', 'silence', 'blind', 'confusion', 'charm', 'weaken', 'taunt', 'seal', 'stun',
 ]);
-export const encourageCureIds = Object.freeze(['fear']);
+export const encourageCureIds = Object.freeze(['fear', 'confusion', 'charm', 'taunt']);
 export const vegetableDishCureIds = Object.freeze(['poison', 'toxic']);
 
 const medicineDots = Object.freeze(['poison', 'toxic', 'burn', 'bleed']);
-const medicineControl = Object.freeze(['sleep', 'paralysis', 'freeze', 'fear', 'silence', 'seal', 'blind', 'confusion']);
+const medicineControl = Object.freeze(['sleep', 'paralysis', 'freeze', 'fear', 'silence', 'seal', 'blind', 'confusion', 'stun', 'charm', 'taunt', 'weaken']);
 const medicineCombined = Object.freeze([...medicineDots, ...medicineControl]);
 const medicineCures = new Map([
   ['apothecary_A02', medicineDots], ['apothecary_A03', medicineControl],

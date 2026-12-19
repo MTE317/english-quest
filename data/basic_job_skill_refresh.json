@@ -1581,7 +1581,7 @@
       "apToLearn": 15,
       "mp": 4,
       "description": "味方1人の一般状態異常を1種類治す。",
-      "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["poison", "toxic", "burn", "bleed", "sleep", "blind", "paralysis", "freeze", "bind", "fear", "confusion", "silence", "seal"], "cure_limit": 1}},
+      "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["poison", "toxic", "burn", "bleed", "sleep", "blind", "paralysis", "freeze", "bind", "fear", "confusion", "silence", "seal", "stun", "charm", "taunt"], "cure_limit": 1}},
       "levels": [
         {"ap": 10, "effect": {}},
         {"ap": 15, "effect": {}}
@@ -1698,7 +1698,7 @@
       "apToLearn": 15,
       "mp": 4,
       "description": "味方1人の呪いなどの解呪対象を治す。",
-      "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["curse", "noheal", "weaken"]}},
+      "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["curse", "weaken", "doom"]}},
       "levels": []
     },
     {
@@ -1710,7 +1710,7 @@
       "apToLearn": 25,
       "mp": 15,
       "description": "味方全員の一般状態異常をそれぞれ1種類治す。",
-      "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["poison", "toxic", "burn", "bleed", "sleep", "blind", "paralysis", "freeze", "bind", "fear", "confusion", "silence", "seal"], "cure_limit": 1}},
+      "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["poison", "toxic", "burn", "bleed", "sleep", "blind", "paralysis", "freeze", "bind", "fear", "confusion", "silence", "seal", "stun", "charm", "taunt"], "cure_limit": 1}},
       "levels": [
         {"ap": 10, "effect": {}},
         {"ap": 15, "effect": {}}
@@ -1969,7 +1969,7 @@
       "cost": 2,
       "apToLearn": 15,
       "mp": 5,
-      "description": "味方1人の恐怖を治し、次の直接攻撃を強化する。",
+      "description": "味方1人の恐怖・混乱・魅了・挑発を治し、次の直接攻撃を強化する。",
       "effect": {"tags": ["active"], "rules": {"encourage": {"rate": 0.2, "turns": 1}}},
       "levels": [
         {"ap": 10, "effect": {"rules": {"encourage": {"rate": 0.22, "turns": 1}}}},
