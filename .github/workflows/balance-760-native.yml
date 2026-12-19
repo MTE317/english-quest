@@ -1,0 +1,117 @@
+name: Balance after #760 (natural and earned-state replay)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/balance-760-native.yml
+      - game/verification/balance-760/**
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GAME_BASE: b99eade1c20dd2aff9f20362ba7b5ed94a986522
+jobs:
+  natural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        rate: ['65', '80', '95']
+        policy: [normal-only, standard, tactical]
+        composition: [balanced]
+        include:
+          - {rate: '80', policy: tactical, composition: physical}
+          - {rate: '80', policy: tactical, composition: magic}
+          - {rate: '80', policy: tactical, composition: defense}
+          - {rate: '80', policy: tactical, composition: control}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b99eade1c20dd2aff9f20362ba7b5ed94a986522
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual new-game campaigns with no diary bonus
+        env:
+          POLICY: ${{ matrix.policy }}
+          RATE: ${{ matrix.rate }}
+          EQ5_COMPOSITION: ${{ matrix.composition }}
+          EQ_GROWTH_STAGES: '1'
+          EQ_GROWTH_XP_MODEL: campaign-130
+        run: |
+          test "$(git rev-parse HEAD)" = "$GAME_BASE"
+          for seed in 7801 7901; do
+            bash game/verification/growth-723/run.sh "$POLICY" "$RATE" "$seed" 2 450 "campaign/$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: natural-${{ matrix.policy }}-${{ matrix.rate }}-${{ matrix.composition }}
+          path: campaign/*.json
+          if-no-files-found: warn
+  corpus:
+    needs: natural
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: natural-*
+          path: records
+      - name: Verify evidence and preserve missing-state counts
+        run: |
+          test "$(find records -name '*.json' | wc -l)" -eq 26
+          mkdir out
+          node game/verification/balance-760/summarize.mjs "$GAME_BASE" out/campaign records/*/*.json | tee summary.json
+          gzip out/campaign.parties.jsonl
+          cp summary.json out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: post760-corpus
+          path: out/
+  replay:
+    needs: corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 135
+    strategy:
+      max-parallel: 14
+      fail-fast: false
+      matrix:
+        star: [1, 2, 3, 4, 5, 6, 7]
+        mode: [battle, expedition]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b99eade1c20dd2aff9f20362ba7b5ed94a986522
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: post760-corpus
+          path: corpus
+      - name: Separate full-HP single encounters and legal attrition routes
+        env:
+          STAR: ${{ matrix.star }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          mkdir out
+          if ! node -e 'const c=require("./corpus/summary.json").coverage; process.exit(c[process.argv[1]+"/S0"]?0:1)' "$STAR"; then
+            printf 'No earned S0 for star %s; do not fabricate an eligible party.\n' "$STAR" > out/unobserved.txt
+            exit 0
+          fi
+          node game/verification/difficulty-step5/replay.mjs corpus/campaign.parties.jsonl.gz \
+            --out out/replay.jsonl --mode "$MODE" --stars "$STAR" --accuracy 65,80,95 \
+            --seeds 2 --route-seeds 2 --diary false --published-new-battle
+          gzip out/*.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: post760-replay-star${{ matrix.star }}-${{ matrix.mode }}
+          path: out/
+          if-no-files-found: warn
