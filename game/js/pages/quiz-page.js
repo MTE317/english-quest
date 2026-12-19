@@ -4,7 +4,7 @@ import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-
 import { Scheduler, STAGE_LABEL, dayToString } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, loadSettings, now, getDebugDayOffset, setDebugDayOffset } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
-import { makeQuestion, questionSpeech, DIRECTION, DIRECTION_LABEL } from '../quiz.js?v=skill-growth-2';
+import { makeQuestion, questionSpeech, DIRECTION, DIRECTION_LABEL } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
@@ -121,7 +121,7 @@ function startTest() {
       ? (Math.random() < 0.5 ? DIRECTION.EN_JA : DIRECTION.JA_EN)
       : direction;
     const rec = store.get(next.word.id);
-    const q = makeQuestion(next.word, lex, { direction: dir, familiar: scheduler.isFamiliar(rec) });
+    const q = makeQuestion(next.word, lex, { direction: dir });
     showQuestion(q, next.reason, results.length + 1, (correct) => {
       const newRec = scheduler.review(rec, correct, now());
       store.recordAnswer(next.word.id, newRec, scheduler.dayOf(now()), correct);

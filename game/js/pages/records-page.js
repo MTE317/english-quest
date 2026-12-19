@@ -5,7 +5,7 @@ import { learningStatistics } from '../learning-stats.js?v=adventure-learning-1'
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { dayToString } from '../srs.js?v=adventure-learning-1';
-import { DIRECTION } from '../quiz.js?v=skill-growth-2';
+import { DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
