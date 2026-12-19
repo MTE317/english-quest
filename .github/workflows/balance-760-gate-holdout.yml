@@ -40,6 +40,9 @@ jobs:
           ARM: ${{ matrix.arm }}
           EQ_DISPOSABLE_GATE_CHECKOUT: '1'
         run: node ../harness/game/verification/balance-760-holdout/apply-holdout-gates.mjs "$ARM" "$GAME_BASE"
+      - name: Align the QA-only hook with retired-skill isolation on main
+        working-directory: engine
+        run: node ../harness/game/verification/balance-760-holdout/align-public-campaign.mjs
       - name: Independent preassigned natural seeds
         working-directory: engine
         env:

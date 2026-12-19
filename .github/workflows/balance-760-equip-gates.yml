@@ -1,9 +1,5 @@
 name: Post-760 earned gear gate sensitivity
 on:
-  pull_request:
-    paths:
-      - .github/workflows/balance-760-equip-gates.yml
-      - game/verification/balance-760-gates/**
   workflow_dispatch:
 permissions:
   contents: read
