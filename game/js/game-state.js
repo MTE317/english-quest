@@ -8,7 +8,7 @@ import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, reg
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { DEX_COMBAT, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
-import { ensureWorldJourney } from './world-journey.js?v=region-warps-1';
+import { assertCurrentWorldProgress, ensureWorldJourney } from './world-journey.js?v=region-warps-1';
 import { migrateRecipeProgress } from './recipe-unlocks.js?v=ultimate-rarity-2';
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
@@ -99,6 +99,7 @@ function needsPublicEquipment(game, data) {
 
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
+  assertCurrentWorldProgress(data, game, run);
   if (data.seasonCalendarRetired && !run && worldMigration) delete game.day;
   if(game.introEquipmentTrial===INTRO_EQUIPMENT_V1&&(!introTrialActive(data)||(game.introEquipmentTrialMaxStar??1)>(data.introEquipmentTrial.maxStar??1)))throw Error('このセーブを開くには序盤装備の試遊設定が必要です');
   if(game.cloakAccessoryTrial===INTRO_EQUIPMENT_V1&&!data.introEquipmentTrial?.decor)throw Error('このセーブを開くには装飾装備の試遊設定が必要です');
@@ -130,8 +131,16 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     if (game.worldJourney) delete game.worldJourney.archivedQuests;
   }
   migrateGold(data, game, run);
-  // 更新前は全員が森・洞窟・石切り場へ進めた。既得の行き先だけを保持する。
-  if (!game.introRouteVersion) {
+  // 現行版は始まりのストーンから発見を記録し、旧試遊の既得権を作らない。
+  if (data.currentWorldOnly) {
+    delete game.legacyRouteAccess;
+    delete game.introRouteVersion;
+    delete game.returnFeatherRetired;
+    if (game.worldJourney) {
+      delete game.worldJourney.previous;
+      delete game.worldJourney.legacy;
+    }
+  } else if (!game.introRouteVersion) {
     game.legacyRouteAccess = [...new Set([...(game.legacyRouteAccess ?? []), 'mossy_cave', 'sunlit_forest', 'goblin_quarry',
       ...(game.worldMapSeen ?? []), ...(run?.dungeonId ? [run.dungeonId] : [])])];
     game.introRouteVersion = 1;

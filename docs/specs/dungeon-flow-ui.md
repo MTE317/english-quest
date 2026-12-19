@@ -15,6 +15,8 @@
 
 地点の★は内部の難度・報酬計算用で、教材の★とは別。冒険者ランクによる入場制限はない。敵のLv・能力も地点★で一律に変わらない。[ギルドで生息情報を購入した地点](guild-habitat-information.md)では、遠征中に現在階／全階数を表示する。表示は遠征の保存済みルートに従う。接続・季節・敵編成の正本は [MAP1の接続](../../data/world_map1.json)、[各MAPの定義](../../data/)、[現在の敵編成](../../data/world_enemy_redesign.json)。[MAP1〜5導入時の台帳](equipment-and-world-progression-20261206.md)に過去の配置と検証を残す。
 
+旧13地点・先行7地点のマスターは公開ロードから分離済み。現行地図の発見・踏破と戦闘世代を保持し、廃止した地図の進行は現行へ変換しない。詳細は[旧地図整理](../design/legacy-cleanup-world-20261219.md)。
+
 ## 出発・分岐・帰還
 
 - 町の「冒険先を選ぶ」で発見済みワールドストーンを選び、入口を一覧から選択する。各ストーンの一覧には、所属するMAPの公開済み入口と実入場済みダンジョンだけを同列に並べる。「到達ワープ」の別枠はない。他のMAPの到達先を重複表示しない。遠征中に地域のストーンへ到着した場合は従来どおり公開済み入口にのみ進める。
@@ -28,4 +30,4 @@
 
 勝利画面では次の戦闘・道具・おまかせ回復、踏破時は方向選択を戦闘報酬より上に表示。持ち帰る装備がある場合は1ボックスにレアリティ順で並べ、折りたたまない。アイコンを選ぶと当該個体と仲間の能力差を表示する。旧 `unique` の表示は[「未評価」](equipment-crafting.md)で、元の所持配列は並べ替えない。
 
-**実装**：[出発・到着画面](../../game/js/pages/dungeon-page.js) · [冒険先の一覧](../../game/js/ui/world-journey-view.js) · [移動・帰還](../../game/js/dungeon.js) · [戦利品UI](../../game/js/ui/victory-view.js)。[方向確定・再開の回帰テスト](../../game/tests/dungeon-flow.test.js)。旧地図・旧遠征の処理は[互換記録](world-journey.md)を参照。
+**実装**：[出発・到着画面](../../game/js/pages/dungeon-page.js) · [冒険先の一覧](../../game/js/ui/world-journey-view.js) · [移動・帰還](../../game/js/dungeon.js) · [戦利品UI](../../game/js/ui/victory-view.js)。[方向確定・再開の回帰テスト](../../game/tests/dungeon-flow.test.js)。旧地図・旧遠征は[過去の比較記録](world-journey.md)を参照。

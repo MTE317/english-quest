@@ -45,12 +45,11 @@ const EQUIPMENT_TRIAL_FILES = {
 
 // 旧技能は比較用のマスター。全職刷新済みの公開版では取得しない。
 const LEGACY_SKILL_FILES = Object.freeze({ skills: 'skills.csv', skillMigration: 'skill_migration.json', skillRetuning: 'skill_retuning.json' });
+const LEGACY_WORLD_FILES = Object.freeze({ worldRoutes: 'world_routes.json', worldRegion1: 'world_region1.json' });
 
 const FILES = {
   balance: 'balance.json',
   essences: 'essences.json',
-  worldRoutes: 'world_routes.json',
-  worldRegion1: 'world_region1.json',
   worldMap1: 'world_map1.json',
   worldMap2: 'world_map2.json',
   worldMap3: 'world_map3.json',
@@ -257,7 +256,7 @@ export function buildGameData(raw) {
     facilityRanks: raw.facilityRanks ?? [],
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
-  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, laterMaps), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
+  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, laterMaps, raw.currentWorldOnly), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
   installEquipmentRulebook(data, raw.equipmentRules);
   installCombatRulebook(data, raw.combatRules);
   data.legacyEquipmentAffixes = raw.legacyEquipmentAffixes;
@@ -470,14 +469,19 @@ function buildBattleData(raw) {
 }
 
 /** 両方のダンジョン定義を登録し、旧遠征の再開時だけ旧接続を参照できるようにする。 */
-function installWorldMaps(data, current, redesigned, map1, laterMaps) {
-  installWorldData(data, current);
-  if (redesigned) {
+function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWorldOnly = false) {
+  if (currentWorldOnly) {
+    if (!map1 || laterMaps.length !== 4) throw Error('現行ワールドマップのデータが揃っていません');
+    data.currentWorldOnly = true;
+  } else {
+    installWorldData(data, current);
+  }
+  if (!currentWorldOnly && redesigned) {
     data.legacyWorldRoutes = data.worldRoutes;
     installWorldData(data, redesigned);
   }
   if (map1) {
-    data.previousWorldRoutes = data.worldRoutes;
+    if (!currentWorldOnly) data.previousWorldRoutes = data.worldRoutes;
     if (map1.previousEncounterNodes) {
       // 同じダンジョンIDを引き継ぐため、旧遠征の表だけ別の辞書に保存する。
       const old = { ...data, dungeons: new Map(data.dungeons), dropTables: new Map(data.dropTables),
@@ -505,8 +509,8 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps) {
 
 const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData({ publishEquipment = true, legacySkillFixtures = false } = {}) {
-  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures]);
+export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false } = {}) {
+  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
       // Cohorts are deliberately absent from the public boot path. The local
@@ -538,6 +542,10 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       if (raw.currentSkillCatalogOnly) raw.skills = [];
       else Object.assign(raw, Object.fromEntries(await Promise.all(
         Object.entries(LEGACY_SKILL_FILES).map(readMaster))));
+      // 公開版はMAP1〜5を直接合成する。旧地図の比較は明示的なfixtureのみ。
+      raw.currentWorldOnly = !legacyWorldFixtures;
+      if (legacyWorldFixtures) Object.assign(raw, Object.fromEntries(await Promise.all(
+        Object.entries(LEGACY_WORLD_FILES).map(readMaster))));
       if (raw.introEquipmentTrial.publicRelease) {
         raw.balance = {...raw.balance, equipment_weight: {...raw.balance.equipment_weight, enabled:true}};
       }
@@ -575,6 +583,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
 // テストや旧版比較は、実ゲームで取得しなくなったマスターも明示的に読める。
 export const LEGACY_COMPARISON_FILES = Object.freeze({
   ...LEGACY_SKILL_FILES,
+  ...LEGACY_WORLD_FILES,
   backpack: 'backpack.csv',
   ranks: 'adventurer_ranks.csv',
   enchantGrades: 'enchant_grades.csv',

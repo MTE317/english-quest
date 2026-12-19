@@ -58,6 +58,7 @@ export function currentRank(data, game) {
 /** 公開対象の地域だけを公開。ランクではなく踏破によって新しい冒険先を発見する。 */
 export function allowedDungeons(data, game) {
   if (data.worldRoutes && game.worldJourney) return knownWorldDungeons(data, game);
+  if (data.currentWorldOnly) return []; // 旧試遊ダンジョンを公開しない。
   return [...data.dungeons.values()]
     .filter((dungeon) => isTrialDungeonUnlocked(game, dungeon.id)
       && explorationEntryAllowed(data.balance.dungeon?.exploration, game, dungeon.id))
