@@ -47,6 +47,9 @@ const EQUIPMENT_TRIAL_FILES = {
 const LEGACY_SKILL_FILES = Object.freeze({ skills: 'skills.csv', skillMigration: 'skill_migration.json', skillRetuning: 'skill_retuning.json' });
 const LEGACY_WORLD_FILES = Object.freeze({ worldRoutes: 'world_routes.json', worldRegion1: 'world_region1.json' });
 const LEGACY_CALENDAR_FILES = Object.freeze({ seasons: 'seasons.csv' });
+const LEGACY_EQUIPMENT_FILES = Object.freeze({ kokuinSlots: 'kokuin_slots.csv' });
+// 全地域の旧制作を比較する場合のみ。部分地図のGAME_FILES契約には追加しない。
+export const LEGACY_OPTIONAL_EQUIPMENT_FILES = Object.freeze({ recipeUnlocks: 'recipe_unlocks.json' });
 
 const FILES = {
   balance: 'balance.json',
@@ -123,7 +126,6 @@ const FILES = {
   enchantOverrides: 'enchant_overrides.csv',
   enchantSources: 'enchant_sources.csv',
   facilityRanks: 'facility_ranks.csv',
-  kokuinSlots: 'kokuin_slots.csv', // 旧セーブの刻印枠費用を返還するためだけに読む。
 };
 
 import { installMap1Crafting } from './map1-crafting.js?v=ultimate-rarity-2';
@@ -260,6 +262,7 @@ export function buildGameData(raw) {
   installEquipmentRulebook(data, raw.equipmentRules);
   installCombatRulebook(data, raw.combatRules);
   data.legacyEquipmentAffixes = raw.legacyEquipmentAffixes;
+  if (raw.currentEquipmentOnly) data.currentEquipmentOnly = true;
   const profiles = raw.rewardProfiles && raw.worldMap1 ? {
     ...raw.rewardProfiles.map1,
     ...Object.assign({}, ...laterMaps.map(map => raw.rewardProfiles['map' + map.entryStone.match(/\d+$/)?.[0]])),
@@ -509,8 +512,8 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWor
 
 const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false } = {}) {
-  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures]);
+export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false } = {}) {
+  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
       // Cohorts are deliberately absent from the public boot path. The local
@@ -562,7 +565,6 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
           raw.map1Crafting = (await loadJson('map1_crafting.json')).data;
           raw.monsterMaterialDrops = (await loadJson('monster_material_drops_v2.json')).data;
           raw.materialCraftRecipes = (await loadJson('material_craft_recipes_v2.json')).data;
-          raw.recipeUnlocks = (await loadJson('recipe_unlocks.json')).data;
         }
       }
       // The browser selects the release profile. Direct buildGameData callers can replay
@@ -574,6 +576,15 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         raw.balance.loot_refresh = { ...raw.balance.loot_refresh, active: true };
       }
       if(raw.balance.alchemy_v2?.publish===true&&raw.balance.loot_refresh?.active===true)raw.balance.alchemy_v2={...raw.balance.alchemy_v2,enabled:true};
+      // v5の現行ドロップ装備には旧刻印・装備店補償・製作解放が不要。
+      // 旧設定での比較は従来の補償・レシピ解放契約を維持する。
+      raw.currentEquipmentOnly = !legacyEquipmentFixtures && raw.introEquipmentTrial.publicRelease === true
+        && raw.balance.loot_refresh?.active === true && raw.equipmentRules?.activeAffixGeneration === 2;
+      if (!raw.currentEquipmentOnly) {
+        Object.assign(raw, Object.fromEntries(await Promise.all(Object.entries(LEGACY_EQUIPMENT_FILES).map(readMaster))));
+        if (raw.worldEnemyRedesign) Object.assign(raw, Object.fromEntries(await Promise.all(
+          Object.entries(LEGACY_OPTIONAL_EQUIPMENT_FILES).map(readMaster))));
+      }
       // 旧ブラウザのキャッシュが残っていても互換性のないマスターを返さない。
       // 新しい敵データはファイル名で世代を固定する。
       const arena = await loadJson('arena_job_bosses_v2.json');
@@ -594,6 +605,7 @@ export const LEGACY_COMPARISON_FILES = Object.freeze({
   ...LEGACY_SKILL_FILES,
   ...LEGACY_WORLD_FILES,
   ...LEGACY_CALENDAR_FILES,
+  ...LEGACY_EQUIPMENT_FILES,
   backpack: 'backpack.csv',
   ranks: 'adventurer_ranks.csv',
   enchantGrades: 'enchant_grades.csv',

@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { GAME_FILES, LEGACY_COMPARISON_FILES, PUBLIC_CORE_FILES } from '../js/gamedata.js';
+import { GAME_FILES, LEGACY_COMPARISON_FILES, LEGACY_OPTIONAL_EQUIPMENT_FILES, PUBLIC_CORE_FILES } from '../js/gamedata.js';
 
 const root = new URL('../../data/', import.meta.url);
 const legacyOnly = [
   ...Object.values(LEGACY_COMPARISON_FILES),
+  ...Object.values(LEGACY_OPTIONAL_EQUIPMENT_FILES),
   'arena.json', 'arena_battles.csv', 'arena_tiers.csv', 'arena_shop.csv',
   'arena_job_bosses.json', 'inn_rooms.csv', 'quest_chains.csv', 'extra_game_data.json',
 ];
@@ -21,8 +22,7 @@ test('廃止済みマスターを公開閲覧・起動の一覧から分離し�
     assert.equal(GAME_FILES[key], file);
   }
   // 旧名でも現行マスターの組立に必要なデータは保持する。
-  for (const file of ['economy_by_rank.csv', 'facility_ranks.csv',
-    'kokuin_slots.csv']) {
+  for (const file of ['economy_by_rank.csv', 'facility_ranks.csv', 'equipment_affix_legacy.json', 'enchant_sources.csv', 'enchant_overrides.csv']) {
     assert.ok(Object.values(PUBLIC_CORE_FILES).includes(file), file);
   }
 });
@@ -53,4 +53,7 @@ test('旧ファイルが存在しない公開環境でも現行ゲームを構�
   assert.equal(data.worldRoutes.nodes.length, 45);
   assert.equal(data.seasonCalendarRetired, true);
   assert.ok(data.facilities.length > 0);
+  assert.equal(data.currentEquipmentOnly,true);
+  assert.equal(data.kokuinSlots.length,0);
+  assert.equal(data.recipeUnlocks,undefined);
 });

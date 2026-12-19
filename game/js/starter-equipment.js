@@ -75,7 +75,7 @@ export function issueStartingEquipment(data, game) {
     member.hp = maxHp(data, member);
     member.mp = maxMp(data, member);
   }
-  game.equipmentTransition = { version: VERSION, shopLevel: 1, restoredGold: 0 };
+  if (!data.currentEquipmentOnly) game.equipmentTransition = { version: VERSION, shopLevel: 1, restoredGold: 0 };
 }
 
 function canFill(data, member, slot, gear) {

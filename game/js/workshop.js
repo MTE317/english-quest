@@ -233,6 +233,7 @@ export function enhance(data, game, gear, rng, { lowerBasicCount, expectedStoneP
   return `${def.name}を +${gear.enh} に強化した。`;
 }
 
+// 過去の比較スクリプト向けの契約。現行分解処理からは呼ばない。
 export const dismantlePowder = () => 0;
 
 function equippedGearUids(game) {
@@ -265,7 +266,6 @@ function disposeGear(data, game, gears) {
     if (qty) add(stoneFragmentId(i + 1), qty);
   }
   for (const [id,qty] of Object.entries(quote.stones ?? {})) add(id,qty);
-  if (quote.powder) add(ENCHANT_POWDER_ID, quote.powder);
   for (const [id, qty] of Object.entries(quote.craftRefund ?? {})) add(id, qty);
   game.storage.gear = retained;
   game.storage.materials = updated;
@@ -300,7 +300,6 @@ export function bulkDismantleYield(data, gears) {
   const fragments = {};
   const stones = {};
   const craftRefund = {};
-  let powder = 0;
   for (const gear of gears) {
     const star=Number(data.equipment.get(gear.id)?.star ?? 0);
     if (starStoneForGear(data,star)) {
@@ -311,7 +310,6 @@ export function bulkDismantleYield(data, gears) {
       const stage = dismantleFragment(data, gear);
       fragments[stage.name] = (fragments[stage.name] ?? 0) + dismantleFragmentCount(data, gear);
     }
-    powder += dismantlePowder(gear);
     const fraction = data.balance?.equipment_economy?.dismantle_refund_fraction;
     if (fraction) for (const [i, stage] of STONE_STAGES.entries()) {
       const paid = gear.enhancePaidFragments?.[i + 1];
@@ -329,7 +327,7 @@ export function bulkDismantleYield(data, gears) {
       craftRefund[id] = (craftRefund[id] ?? 0) + Math.floor(paid / 2);
     }
   }
-  return { count: gears.length, fragments, powder, ...(Object.keys(stones).length ? {stones} : {}), ...(Object.keys(craftRefund).length ? { craftRefund } : {}) };
+  return { count: gears.length, fragments, powder: 0, ...(Object.keys(stones).length ? {stones} : {}), ...(Object.keys(craftRefund).length ? { craftRefund } : {}) };
 }
 
 export function bulkDismantleText({ fragments, powder, craftRefund, stones }, data) {

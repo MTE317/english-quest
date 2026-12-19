@@ -63,7 +63,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     ...(!data.currentSkillCatalogOnly ? { contentUpdates: { build36: true, dualWield: true } } : {}),
     ...(data.ranks?.length ? { rank: data.ranks[0].id } : {}), // 旧検証のみ
     templeUnlockVersion: 1,
-    ...(data.introCrafting ? { introRecipeGeneration: 1 } : {}),
+    ...(data.introCrafting && !data.currentEquipmentOnly ? { introRecipeGeneration: 1 } : {}),
     ...(data.monsterMaterialDrops ? { rankJobOfferingVersion: JOB_OFFERING_VERSION } : {}),
   };
   if(data.balance?.alchemy_v2?.enabled)game.items.return_feather=1;
@@ -231,7 +231,10 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     preservePreDualWieldMasters(data, game);
     preserveMasteredJobs(data, game);
   }
-  const retiredMembers = retireRuneBonuses(data, game);
+  // v5で開始し直す公開版に旧刻印・装備店・製作の返還や既得権は持ち込まない。
+  // 実際に所有する装備、素材、強化履歴・付与値は変更しない。
+  const retiredMembers = data.currentEquipmentOnly
+    ? cleanRetiredEquipmentFields(game) : retireRuneBonuses(data, game);
   for (const m of game.party ?? []) {
     m.persist = m.persist ?? []; normalizeAp(data, m);
     m.learned = m.learned ?? []; m.common = m.common ?? [];
@@ -240,7 +243,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     // 廃止した武器熟練度は初期化・加算しない。旧セーブの mastery は未参照のまま保持する。
     m.masteredJobs ??= [];
     if (data.skills) { normalizeSkillLevels(data, m); ensureLoadout(data, m); }
-    for (const gear of Object.values(m.equip ?? {})) alignCraftedEffects(data, gear);
+    if (!data.currentEquipmentOnly) for (const gear of Object.values(m.equip ?? {})) alignCraftedEffects(data, gear);
     m.ultimateGauge = Math.max(0, Math.min(data.basicJobRules?.ultimate?.gauge_max ?? 100, Number(m.ultimateGauge) || 0));
     if (equipmentMigrated || retiredMembers.has(m) || (masterChanged && masterChangedMembers.has(m))) {
       // 現在値は回復させず、新上限だけを適用する。戦闘不能の HP 0 も維持する。
@@ -248,11 +251,11 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
       if (Number.isFinite(m.mp)) m.mp = Math.min(m.mp, maxMp(data, m));
     }
   }
-  for (const gear of game.storage.gear ?? []) alignCraftedEffects(data, gear);
+  if (!data.currentEquipmentOnly) for (const gear of game.storage.gear ?? []) alignCraftedEffects(data, gear);
   // 旧4人の遠征は最後まで同じ人数で続ける。戦闘の配列や行動順、全滅前の写しを変えない。
   if (expandParty && !run) expandLegacyParty(data, game);
   // 稼いだ装備や負傷・全滅の反映後、一つの町セーブにだけ廃止補償を適用する。
-  if (!run && worldMigration) migrateRetiredGearShop(data, game);
+  if (!run && worldMigration && !data.currentEquipmentOnly) migrateRetiredGearShop(data, game);
   const handsMode = activeHandsGeneration(data);
   if (handsMode && !run && worldMigration) syncEquipmentGeneration(data, game, null, { town: true }); // 新しく加わった仲間にも適用
   for (const member of game.party ?? []) {
@@ -298,7 +301,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     game.cloakAccessoryTrial = INTRO_EQUIPMENT_V1;
   }
   syncWeightGeneration(data, game, run, { town: !run && weightMigration });
-  migrateRecipeProgress(data, game);
+  if (!data.currentEquipmentOnly) migrateRecipeProgress(data, game);
   // 遠征の復元用スナップショットは町の現在値ではない。
   if (worldMigration) recoverTownParty(data, game, run);
   return game;
@@ -399,6 +402,21 @@ function preserveMasteredJobs(data, game) {
   }
   game.contentUpdates ??= {};
   game.contentUpdates.build36 = true;
+}
+
+/** 廃止済みの記録だけを除去する。スナップショットにも同じ処理を適用。 */
+function cleanRetiredEquipmentFields(game) {
+  for (const key of ['runeEffects','runeRetirement','equipmentTransition','introRecipeGeneration','pendingRecipeUnlocks']) delete game[key];
+  if (game.facilities) delete game.facilities.equipment_shop;
+  if (game.catalog) delete game.catalog.recipeProgress;
+  const members = new Set();
+  for (const member of game.party ?? []) {
+    for (const key of ['runes','runeSlots','runeMods']) {
+      if (Object.hasOwn(member,key)) members.add(member);
+      delete member[key];
+    }
+  }
+  return members;
 }
 
 /**
