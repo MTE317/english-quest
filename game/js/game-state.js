@@ -100,7 +100,15 @@ function needsPublicEquipment(game, data) {
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
   assertCurrentWorldProgress(data, game, run);
-  if (data.seasonCalendarRetired && !run && worldMigration) delete game.day;
+  if (data.seasonCalendarRetired) {
+    // v4以降の遠征と闘技場では日数を保持しない。旧敵世代は帰還まで固定する。
+    if (!run && worldMigration) delete game.day;
+    if (run && (run.worldEncounterRevision === data.worldRoutes?.encounterRevision || run.challenge === 'arena')) {
+      delete game.day;
+      delete run.worldSeason;
+      if (run.snapshot) delete run.snapshot.day;
+    }
+  }
   if(game.introEquipmentTrial===INTRO_EQUIPMENT_V1&&(!introTrialActive(data)||(game.introEquipmentTrialMaxStar??1)>(data.introEquipmentTrial.maxStar??1)))throw Error('このセーブを開くには序盤装備の試遊設定が必要です');
   if(game.cloakAccessoryTrial===INTRO_EQUIPMENT_V1&&!data.introEquipmentTrial?.decor)throw Error('このセーブを開くには装飾装備の試遊設定が必要です');
   if (skillRefreshVersion(game) && !usesSkillRefresh(data, game)) {

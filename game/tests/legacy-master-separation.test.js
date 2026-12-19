@@ -21,7 +21,7 @@ test('廃止済みマスターを公開閲覧・起動の一覧から分離し�
     assert.equal(GAME_FILES[key], file);
   }
   // 旧名でも現行マスターの組立に必要なデータは保持する。
-  for (const file of ['seasons.csv', 'economy_by_rank.csv', 'facility_ranks.csv',
+  for (const file of ['economy_by_rank.csv', 'facility_ranks.csv',
     'kokuin_slots.csv']) {
     assert.ok(Object.values(PUBLIC_CORE_FILES).includes(file), file);
   }
@@ -51,4 +51,6 @@ test('旧ファイルが存在しない公開環境でも現行ゲームを構�
   assert.equal(data.ranks.length, 0);
   assert.equal(data.backpackTiers.length, 0);
   assert.equal(data.worldRoutes.nodes.length, 45);
+  assert.equal(data.seasonCalendarRetired, true);
+  assert.ok(data.facilities.length > 0);
 });

@@ -2,7 +2,7 @@ import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
 import { installAlchemyV2 } from './alchemy-v2.js?v=player-support-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js';
-import { retireSeasonCalendar } from './season-calendar-retirement.js?v=season-calendar-1';
+import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=season-calendar-2';
 import { installStar1Encounters } from './world-star1-encounters.js?v=season-calendar-1';
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
 import { validateWeightRules } from './equipment-weight.js';
@@ -46,6 +46,7 @@ const EQUIPMENT_TRIAL_FILES = {
 // 旧技能は比較用のマスター。全職刷新済みの公開版では取得しない。
 const LEGACY_SKILL_FILES = Object.freeze({ skills: 'skills.csv', skillMigration: 'skill_migration.json', skillRetuning: 'skill_retuning.json' });
 const LEGACY_WORLD_FILES = Object.freeze({ worldRoutes: 'world_routes.json', worldRegion1: 'world_region1.json' });
+const LEGACY_CALENDAR_FILES = Object.freeze({ seasons: 'seasons.csv' });
 
 const FILES = {
   balance: 'balance.json',
@@ -112,7 +113,6 @@ const FILES = {
   materials: 'materials.csv',
   affixes: 'affixes.csv',
   uniques: 'uniques.csv',
-  seasons: 'seasons.csv',
   facilities: 'facilities.csv',
   commonTree: 'common_tree.csv',
   jobMastery: 'job_mastery.csv',
@@ -442,10 +442,10 @@ function buildBattleData(raw) {
     })),
     questTypes: raw.questTypes.map((r) => ({ id: r.id, name: r.name })),
   } : {};
-  const town = raw.seasons && raw.facilities ? {
-    seasons: raw.seasons.map((r) => ({ id: r.id, name: r.name, monthInYear: toNumber(r.month_in_year, 1) })).sort((a, b) => a.monthInYear - b.monthInYear),
-    facilities: raw.facilities.map((r) => ({ id: r.id, name: r.name, role: r.role, maxRank: toNumber(r.max_rank, Infinity) })),
-  } : {};
+  const town = {
+    ...(raw.seasons ? {seasons: raw.seasons.map((r) => ({ id: r.id, name: r.name, monthInYear: toNumber(r.month_in_year, 1) })).sort((a, b) => a.monthInYear - b.monthInYear)} : {}),
+    ...(raw.facilities ? {facilities: raw.facilities.map((r) => ({ id: r.id, name: r.name, role: r.role, maxRank: toNumber(r.max_rank, Infinity) }))} : {}),
+  };
   const growth = raw.commonTree ? {
     commonTree: raw.commonTree.map((r) => ({ id: r.id, name: r.name, level: toNumber(r.level, 1), points: toNumber(r.points, 1), apToLearn: toNumber(r.ap_to_learn, toNumber(r.points, 1) * 10), kind: r.kind, effect: r.effect })),
     jobMastery: raw.jobMastery.map((r) => ({ job: r.job, condition: r.condition, bonus: r.bonus_all_jobs })),
@@ -509,8 +509,8 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWor
 
 const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false } = {}) {
-  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures]);
+export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false } = {}) {
+  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
       // Cohorts are deliberately absent from the public boot path. The local
@@ -546,6 +546,11 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       raw.currentWorldOnly = !legacyWorldFixtures;
       if (legacyWorldFixtures) Object.assign(raw, Object.fromEntries(await Promise.all(
         Object.entries(LEGACY_WORLD_FILES).map(readMaster))));
+      // 現行の季節名は旧遠征の再開・比較用の固定ラベルのみ。旧CSVは明示比較で読む。
+      const calendarRetired = raw.balance.season_calendar_retired === true;
+      if (calendarRetired && !legacyCalendarFixtures && !legacyWorldFixtures) raw.seasons = ARCHIVED_SEASON_ROWS;
+      else Object.assign(raw, Object.fromEntries(await Promise.all(
+        Object.entries(LEGACY_CALENDAR_FILES).map(readMaster))));
       if (raw.introEquipmentTrial.publicRelease) {
         raw.balance = {...raw.balance, equipment_weight: {...raw.balance.equipment_weight, enabled:true}};
       }
@@ -572,7 +577,11 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       // 旧ブラウザのキャッシュが残っていても互換性のないマスターを返さない。
       // 新しい敵データはファイル名で世代を固定する。
       const arena = await loadJson('arena_job_bosses_v2.json');
-      return validateEnemyActionCounts(installArenaJobs(buildGameData(raw), arena.data));
+      const data = buildGameData(raw);
+      if (calendarRetired && !legacyWorldFixtures && !legacyCalendarFixtures && !data.seasonCalendarRetired) {
+        throw Error('季節廃止後の現行ワールドを構成できません');
+      }
+      return validateEnemyActionCounts(installArenaJobs(data, arena.data));
     })();
     cached.set(cacheKey, loading);
     loading.catch(() => cached.delete(cacheKey));
@@ -584,6 +593,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
 export const LEGACY_COMPARISON_FILES = Object.freeze({
   ...LEGACY_SKILL_FILES,
   ...LEGACY_WORLD_FILES,
+  ...LEGACY_CALENDAR_FILES,
   backpack: 'backpack.csv',
   ranks: 'adventurer_ranks.csv',
   enchantGrades: 'enchant_grades.csv',
