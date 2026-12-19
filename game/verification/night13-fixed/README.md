@@ -12,3 +12,7 @@ Matches same-Lv same★, enemy ±5Lv, gear one/two tiers lower, and independent 
 `node game/verification/night13-fixed/measure.mjs 2 69113 12 standard > raw.jsonl 2> aggregate.jsonl`
 
 Start revision `57f4c2bcc697c1c479ccbf032fc54bf89efd22b4`. The linked independent campaign must confirm any proposed production adoption.
+
+## Additional formula arms (transient loader only)
+
+The existing C11 level factor is `1.025 ** clamp(attackerLv-defenderLv,-15,15)`. The new equipment-only trial uses weapon-relative `0.88 ** gap**1.5` on outgoing and armor-relative `1.17 ** gap**1.5` on incoming damage, gap clamped 0–2. Armor is .6 torso + .2 head + .2 arm (missing head or arm inherits torso for this diagnostic); not jewelry or a repeated modifier for each piece. The combined trial caps the final factor between .58 and 1.75. All test modifiers are local to the program and ★1–3; ★4 full rows must match exactly apart from arm label. No modifier acts on status application or recovery. Telemetry distinguishes actual per-round resolved HP damage and healing, plus normal attack HP shares and post-defense/shield direct incoming HP shares; a full-HP direct hit ≥100% is a damage threshold, not declared actual KO through survival passives.

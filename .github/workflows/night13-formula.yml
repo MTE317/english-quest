@@ -1,0 +1,54 @@
+name: Night 1–3 formula hypotheses
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/night13-formula.yml'
+      - 'game/verification/night13-fixed/formula-loader.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    name: formula (★${{ matrix.star }}, ${{ matrix.policy }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {star: 1, salt: 69113, policy: standard}
+          - {star: 2, salt: 69113, policy: standard}
+          - {star: 3, salt: 69113, policy: standard}
+          - {star: 4, salt: 69113, policy: standard}
+          - {star: 3, salt: 88127, policy: expert}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native paired arithmetic on public scope, no published patch
+        env:
+          STAR: ${{ matrix.star }}
+          POLICY: ${{ matrix.policy }}
+          SALT: ${{ matrix.salt }}
+        run: |
+          mkdir output
+          for arm in current level equipment combined; do
+            if [ "$STAR" = 4 ] && [ "$arm" != current ] && [ "$arm" != combined ]; then continue; fi
+            NIGHT13_FORMULA="$arm" node --import ./game/verification/night13-fixed/formula-loader.mjs \
+              game/verification/night13-fixed/measure.mjs "$STAR" "$SALT" 12 "$POLICY" \
+              > "output/${arm}.jsonl" 2> "output/${arm}.summary.jsonl"
+            gzip "output/${arm}.jsonl"
+          done
+          if [ "$STAR" = 4 ]; then
+            diff -u <(gzip -dc output/current.jsonl.gz | sed 's/"formula":"current"/"formula":"combined"/g') <(gzip -dc output/combined.jsonl.gz)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: night13-formula-${{ matrix.star }}-${{ matrix.policy }}-${{ matrix.salt }}
+          path: output/
+          if-no-files-found: error

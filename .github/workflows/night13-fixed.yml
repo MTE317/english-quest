@@ -10,12 +10,12 @@ permissions:
   contents: read
 jobs:
   paired:
+    name: fixed (★${{ matrix.star }}, ${{ matrix.policy }}, ${{ matrix.salt }})
     runs-on: ubuntu-latest
     timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
-        star: [1,2,3,4]
         include:
           - {star: 1, salt: 69113, policy: standard}
           - {star: 2, salt: 69113, policy: standard}
