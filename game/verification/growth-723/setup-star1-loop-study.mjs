@@ -24,8 +24,8 @@ once('  let p=plan(g,currentGoal);',`  currentGoal=studySites.find(id=>{
    return (study.cleared[id]??0)<3&&p?.path.every(key=>nodes.get(key)?.rank===1);
   });
   if(!currentGoal){a.halt='no remaining legal star-one route';break;}
-  const p=plan(g,currentGoal);
-  study.targets.push({trip:a.trips,currentGoal,fights:a.battles});`);
+  study.targets.push({trip:a.trips,currentGoal,fights:a.battles});
+  let p=plan(g,currentGoal);`);
 once("   if(r.state==='cleared'){\n    const here=byId.get(r.dungeonId);",`   if(a.battles>=study.budget&&r.state!=='cleared')break;
    if(r.state==='cleared'){
     const here=byId.get(r.dungeonId);
