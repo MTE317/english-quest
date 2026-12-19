@@ -101,7 +101,7 @@ for(const id of bounties)test(id+'：抽選・遭遇・再読込・逃走・再�
   assert.deepEqual(resumed.run.bountyEncounter,offer);
   chooseWorldBounty(data,resumed,'challenge',instance);
   const first=resumed.run.battle.enemies.find(e=>e.monsterId===id);
-  assert.equal(first.actionCount,2);
+  assert.equal(first.actionCount,3);
   assert.equal(dropRefreshRole(data,first),'bounty');
   assert.ok(first.lv>=site.rank*10-2&&first.lv<=site.rank*10);
   assert.equal(first.skillProfile.skills.length,3);

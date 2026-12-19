@@ -41,12 +41,14 @@ export function pinEnemyStatPreview(data,run) {
 }
 
 export function encounterStatsForRun(data, run) {
-  if (!run?.enemyStatRevisions) return data.encounterStatPreview ? {...data,encounterStatsByStar:undefined} : data;
-  const tables=new Map();
+  if (!run?.enemyStatRevisions) return data.encounterStatPreview ? {...data,encounterStatsByStar:undefined, encounterCombatByStar:undefined} : data;
+  const tables=new Map(), combat=new Map();
   for(const [star,rev] of Object.entries(run.enemyStatRevisions)) {
     const rows=data.encounterStatPreview?.revisions.get(star+':'+rev);
     if (!rows) throw Error(`この遠征を再開するには★${star}の敵能力試遊版${rev}が必要です`);
     tables.set(Number(star),rows);
+    const rules=data.encounterStatPreview.combat?.get(star+':'+rev);
+    if (rules) combat.set(Number(star),rules);
   }
-  return {...data, encounterStatsByStar:tables};
+  return {...data, encounterStatsByStar:tables, encounterCombatByStar:combat};
 }
