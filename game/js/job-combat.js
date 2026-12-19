@@ -1299,7 +1299,8 @@ export function landingAction(b, actor) {
   const ally=b.allies[actor],jump=ally.landingReady;
   if (!jump) return null;
   // 着地は単体攻撃。選択画面と再開後の実行で同じ挑発先を使う。
-  const forced=ally.statuses.taunt ? tauntTarget(b,ally.statuses.taunt) : null;
+  const taunt=ally.statuses?.taunt;
+  const forced=taunt ? tauntTarget(b,taunt) : null;
   const target=forced ?? (b.enemies[jump.target]?.hp>0?jump.target:b.enemies.findIndex(enemy=>enemy.hp>0));
   return target<0?null:{type:'landing',skillId:jump.skill.id,target};
 }

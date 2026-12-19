@@ -4,6 +4,7 @@ import {realGameData} from './helpers.js';
 import {equippedGame} from './combat-fixtures.js';
 import {actionOptions,createBattle,makeEnemy,nextTurn,setPending,resolvePending,enemyStatusChance,forcedTauntTarget,battleStats} from '../js/battle.js';
 import {statusValueFor,statusBaseRateFor,statusRateCap,enemyStatusDuration,reassessEnemyProfile,playerAuthoredRate} from '../js/status-balance.js';
+import {landingAction} from '../js/job-combat.js';
 import {maxHp} from '../js/character.js';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {skillCureStatuses} from '../js/skill-cure-targets.js';
@@ -87,6 +88,9 @@ test('挑発中の着地は行動表示と保存再開後の実攻撃で同じ�
  assert.equal(outcome?.blocked,undefined);
  assert.equal(resumed.enemies[0].hp,100000);
  assert.ok(resumed.enemies[1].hp<100000);
+ const legacy=structuredClone(b);
+ delete legacy.allies[0].statuses;
+ assert.equal(landingAction(legacy,0).target,0);
  b.enemies[1].hp=0;
  assert.equal(actionOptions(data,g,b,0).landing.target,0);
 });
