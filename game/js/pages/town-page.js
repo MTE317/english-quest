@@ -10,7 +10,7 @@ import { seededRng } from '../dungeon.js?v=region-warps-1';
 import {
   calendarOf,
 } from '../town.js?v=affix-transfer-1';
-import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=equipment-level-job-change-1';
+import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=affix-transfer-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
