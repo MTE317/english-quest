@@ -1,0 +1,130 @@
+name: Night ★1–3 arena (all answers correct)
+on:
+  pull_request:
+    paths:
+      - .github/workflows/night13-arena.yml
+      - game/verification/growth-744/night13-arena.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  BASE: 57f4c2bcc697c1c479ccbf032fc54bf89efd22b4
+jobs:
+  earned:
+    strategy:
+      fail-fast: false
+      matrix:
+        case:
+          - {policy: standard, seed: '21701'}
+          - {policy: tactical, seed: '22701'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 57f4c2bcc697c1c479ccbf032fc54bf89efd22b4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Enable verification capture, keeping live data and rules unchanged
+        run: |
+          test "$(git rev-parse HEAD)" = "$BASE"
+          git apply game/verification/arena-760/measure.patch
+          python - <<'PY'
+          from pathlib import Path
+          for path, source, dest, count in [
+            ('growth-723/native-run.mjs', "['65','80','95']", "['65','80','95','100']", 1),
+            ('difficulty-step8/run.mjs', "['60','65','80','95'].includes(rate)", "['60','65','80','95','100'].includes(rate)", 1),
+            ('economy-step4/run.mjs', "{publishEquipment:!equipmentAudit}", "{publishEquipment:!equipmentAudit,legacySkillFixtures:!publicAudit}", 2),
+          ]:
+            p=Path('game/verification')/path
+            s=p.read_text()
+            assert s.count(source)==count, (path,source)
+            p.write_text(s.replace(source,dest))
+          PY
+          test -z "$(git diff --name-only -- data game/js)"
+          node --test game/tests/job-arena*.test.js
+      - name: Collect only legal pre-unlock arena attempts from current new games
+        env:
+          POLICY: ${{ matrix.case.policy }}
+          SEED: ${{ matrix.case.seed }}
+          EQ_ARENA_760_CAPTURE: 'yes'
+          EQ_GROWTH_XP_MODEL: campaign-130
+        run: |
+          set -o pipefail
+          mkdir -p output
+          bash game/verification/growth-723/run.sh "$POLICY" 100 "$SEED" 2 220 output/current.json
+          gzip output/current.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: earned-night-arena-${{ matrix.case.policy }}
+          path: output/
+          if-no-files-found: error
+  historical-states:
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [1, 2, 3]
+        cohort: [screen, holdout]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 50461480520
+          pattern: arena760-*-80
+          path: prior
+          github-token: ${{ github.token }}
+      - name: Re-run the current engine with archived earned pre-unlock parties
+        env:
+          RANK: ${{ matrix.rank }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          set -o pipefail
+          mkdir -p output
+          test "$(find prior -name control.json.gz | wc -l)" -eq 2
+          node game/verification/growth-744/night13-arena.mjs "$RANK" "$COHORT" 16 prior/*/control.json.gz | gzip > output/replay.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: night-arena-${{ matrix.rank }}-${{ matrix.cohort }}
+          path: output/
+          if-no-files-found: error
+  fresh-states:
+    needs: earned
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: earned-night-arena-*
+          path: fresh
+      - name: Replay independent RNG on today's earned parties
+        env:
+          RANK: ${{ matrix.rank }}
+        run: |
+          set -o pipefail
+          mkdir -p output
+          test "$(find fresh -name current.json.gz | wc -l)" -eq 2
+          node game/verification/growth-744/night13-arena.mjs "$RANK" holdout 24 fresh/*/current.json.gz | gzip > output/replay.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fresh-night-arena-${{ matrix.rank }}
+          path: output/
+          if-no-files-found: error
