@@ -23,6 +23,8 @@ for(const file of files){
  assert.equal(j.commit,head);
  assert.equal(j.publicAudit,true);
  assert.equal(j.economyStep4.arm,'A');
+ const finalGoal=j.goalIds?.at(-1);
+ assert(finalGoal,'recorded final campaign objective required');
  for(const p of Object.values(j.results))for(const r of p.runs){
   const key=label+':'+r.seedIndex;
   assert(!profiles.has(key),'duplicate campaign '+key);profiles.add(key);
@@ -31,7 +33,7 @@ for(const file of files){
   const wins=r.eq683.arena?.filter(a=>a.outcome==='win')??[];
   campaignRows.push({key,policy,rate:Number(rate),composition,seedGroup:Number(seedGroup),battles:r.battles,questions:r.asked,
     wins:r.wins,wipes:r.wipes,trips:r.trips,halt:r.halt,finalLevel:final?.lv,finalGold:final?.gold,finalAp:final?.ap,
-    arenaWins:wins.length,finalGoalCleared:r.halt==='all bosses defeated'});
+    arenaWins:wins.length,finalGoalCleared:r.naturalAcceptance.clears.some(c=>c.site===finalGoal&&c.star===7&&c.bossDefeated===true)});
   for(const s of r.step5Snapshots){
    assert.equal(s.source.campaignCommit,head);
    assert.equal(s.diary,false);
