@@ -542,7 +542,10 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
 // ---------------- レベル ----------------
 
 export function levelCap(data) { return data.balance.player.level_cap; }
-export function xpToNext(data, lv) { return Math.round(evaluate(data.balance.player.xp_to_next, { Lv: lv })); }
+export function xpToNext(data, lv) {
+  const {xp_to_next: formula, xp_to_next_overrides: overrides} = data.balance.player;
+  return overrides?.values[lv - overrides.first_level] ?? Math.round(evaluate(formula, { Lv: lv }));
+}
 
 /**
  * 経験値を足す（レベルが上がれば、上がった分だけ HP・MP も増える）

@@ -248,7 +248,7 @@ test('霧深い湿原は通常Lv6〜8・2〜3体、同時に複数の妨害役�
  assert.ok(enemies.some(e=>e.monsterId==='m02_001'));
  assert.deepEqual(fixedBattleRewards(d,enemies,id),[{exp:32,ap:10},{exp:35,ap:10}]);
  const reference=fixture().s.game; // Isolate the reward contract from the earlier route's level-ups.
- const result=battleRewards(d,reference,createBattle(d,reference,{enemies,seed:12}),{dungeonId:id});
+ const result=battleRewards(d,reference,createBattle(d,reference,{enemies,seed:12}),{dungeonId:id,levelBasedXp:false});
  assert.ok(result.xp.every(x=>x===Math.round(67*4.6)));
  assert.ok(result.ap.every(x=>x===20));
 });
