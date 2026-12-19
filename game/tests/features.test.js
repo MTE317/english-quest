@@ -57,9 +57,9 @@ test('英作文の○△×はSRSを更新し、転職JPは発生せず、全滅�
   const newSession = new GameSession({ storage: mem });
   newSession.startNew(game());
   assert.ok(newSession.game.chants.records.a);
-  newSession.deleteSave({ includeLearning: true });
+  newSession.deleteSave();
   newSession.startNew(game());
-  assert.equal(newSession.game.chants, undefined);
+  assert.ok(newSession.game.chants.records.a);
   const gold = loaded.gold;
   changeJob(data, loaded, 0, 'black_mage');
   assert.equal(loaded.gold, gold - 500);

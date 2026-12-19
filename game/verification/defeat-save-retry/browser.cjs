@@ -9,7 +9,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8855';
   await page.addInitScript(()=>{
    const original=Storage.prototype.setItem;
    Storage.prototype.setItem=function(key,value){
-    if(this===localStorage&&sessionStorage.getItem('block-town-write')==='1'&&key==='englishQuest.save.v4'&&!JSON.parse(value).run)throw new DOMException('fixture quota failure','QuotaExceededError');
+    if(this===localStorage&&sessionStorage.getItem('block-town-write')==='1'&&key==='englishQuest.save.v5'&&!JSON.parse(value).run)throw new DOMException('fixture quota failure','QuotaExceededError');
     return original.call(this,key,value);
    };
   });
@@ -34,13 +34,13 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8855';
   await page.reload({waitUntil:'domcontentloaded'});
   const retry=page.getByRole('button',{name:'帰還を再試行',exact:true});
   await retry.waitFor();
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('englishQuest.save.v4')).run.battle.result),'lose');
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('englishQuest.save.v5')).run.battle.result),'lose');
   await page.reload({waitUntil:'domcontentloaded'});
   await retry.waitFor();
   await page.evaluate(()=>sessionStorage.removeItem('block-town-write'));
   await retry.click();
   await page.getByRole('heading',{name:'パーティーは全滅した…',exact:true}).waitFor();
-  const result=await page.evaluate(id=>{const s=JSON.parse(localStorage.getItem('englishQuest.save.v4'));return {run:s.run,gold:s.game.gold,defeats:s.game.catalog.defeats[id]};},stored.id);
+  const result=await page.evaluate(id=>{const s=JSON.parse(localStorage.getItem('englishQuest.save.v5'));return {run:s.run,gold:s.game.gold,defeats:s.game.catalog.defeats[id]};},stored.id);
   assert.equal(result.run,null);assert.equal(result.gold,stored.gold);assert.equal(result.defeats,stored.before+1);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({base,viewport:390,defeatRetained:true,reload:true,settledOnce:true,errors}));

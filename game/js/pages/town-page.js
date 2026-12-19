@@ -4,7 +4,7 @@ import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=ultimate-rarity-2';
-import { GameSession } from '../save.js?v=job-arena-1';
+import { GameSession } from '../save.js?v=save-v5-1';
 import { normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
 import { seededRng } from '../dungeon.js?v=region-warps-1';
 import {
@@ -280,7 +280,7 @@ function draw() {
       action: heroAction('party.html', 'パーティーを作る'),
     }), session.loadStatus === 'broken'
       ? el('p', { class: 'panel error', role: 'alert' }, 'セーブを読み込めませんでした。元のデータは自動で上書きしていません。')
-      : null);
+      : session.loadStatus === 'retired' ? el('p', { class: 'panel small' }, '保存形式更新のため、ゲームは新規開始してください。学習記録・学習日誌・設定は引き継ぎます。古いゲーム画面は閉じてください。') : null);
     return;
   }
   if (!facility || session.inDungeon) return showHome(g);

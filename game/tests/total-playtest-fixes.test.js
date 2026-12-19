@@ -152,9 +152,10 @@ test('読めない学習記録は別の場所に写して残し、新しい記�
 });
 
 test('ゲームのセーブも容量不足で例外を投げず、戦闘の処理を止めない', () => {
-  const storage = { m: new Map(), getItem(k) { return this.m.get(k) ?? null; }, setItem() { throw new Error('QuotaExceededError'); }, removeItem(k) { this.m.delete(k); } };
+  const storage = { m: new Map(), full: false, getItem(k) { return this.m.get(k) ?? null; }, setItem(k, v) { if (this.full) throw new Error('QuotaExceededError'); this.m.set(k, v); }, removeItem(k) { this.m.delete(k); } };
   const session = new GameSession({ storage, now: () => T0 });
-  assert.doesNotThrow(() => session.startNew({ day: 1, gold: 0 }));
+  assert.equal(session.startNew({ day: 1, gold: 0 }), true);
+  storage.full = true;
   assert.equal(session.save(), false);
   assert.doesNotThrow(() => session.update(g => { g.gold += 1; }));
   assert.equal(session.game.gold, 1);

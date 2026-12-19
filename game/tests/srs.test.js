@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Scheduler, STAGE, dayIndex } from '../js/srs.js';
-import { LearningStore, LEARNING_KEY, SAVE_KEY, SAVE_V4_KEY } from '../js/storage.js';
+import { LearningStore, LEARNING_KEY, SAVE_KEY } from '../js/storage.js';
 import { GameSession } from '../js/save.js';
 import { readJson, MemoryStorage, DAY, T0 } from './helpers.js';
 
@@ -113,10 +113,9 @@ test('学習記録とゲームの進み具合は別のキー。進み具合を�
   store.set('lx_r1_001', rec);
   const session = new GameSession({ storage: mem });
   assert.equal(session.startNew({ gold: 100, affixRulesGeneration: 2 }), true);
-  assert.ok(mem.getItem(SAVE_V4_KEY));
+  assert.ok(mem.getItem(SAVE_KEY));
   assert.equal(session.deleteSave(), true);
-  assert.equal(mem.getItem(SAVE_V4_KEY), null);
-  assert.equal(mem.getItem(SAVE_KEY), null);
+  assert.equal(JSON.parse(mem.getItem(SAVE_KEY)).game, null);
   const again = new LearningStore(mem);
   assert.deepEqual(again.get('lx_r1_001'), rec);
   assert.ok(mem.getItem(LEARNING_KEY));

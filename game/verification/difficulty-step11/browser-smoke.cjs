@@ -3,7 +3,7 @@ const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:8778';
 const profiles = [[1280, 900, false], [390, 844, true], [320, 800, true]]
   .filter(([width]) => !process.env.TEST_WIDTH || Number(process.env.TEST_WIDTH) === width);
-const key = 'englishQuest.save.v4';
+const key = 'englishQuest.save.v5';
 
 (async () => {
   const packaged = process.env.CHROMIUM_PATH ? null : require('@sparticuz/chromium').default;

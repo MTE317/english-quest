@@ -6,7 +6,7 @@ import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { computeStats, maxHp, maxMp } from '../js/character.js';
 import { memberMods } from '../js/growth.js';
 import { battleStats, battleRewards, createBattle, makeEnemy } from '../js/battle.js';
-import { GameSession, LEGACY_SAVE_VERSION } from '../js/save.js';
+import { GameSession, SAVE_VERSION } from '../js/save.js';
 import { LEARNING_KEY, SAVE_KEY } from '../js/storage.js';
 import { MemoryStorage, readCsv, readJson } from './helpers.js';
 
@@ -123,7 +123,7 @@ test('遠征中のセーブと入場時の写しを移行し、再読込・全�
 
   // 先の戦闘の戦果・負傷を持ち越した、旧版の次の戦闘開始時点を実データとして読み込む。
   const payload = JSON.parse(storage.getItem(SAVE_KEY));
-  payload.version = 2;
+  payload.version = SAVE_VERSION;
   payload.game.gold += 300;
   payload.game.party[0].hp = 0;
   payload.run.floor = 2;
@@ -134,7 +134,7 @@ test('遠征中のセーブと入場時の写しを移行し、再読込・全�
   const battleBefore = JSON.parse(raw).run.battle;
 
   const session = new GameSession({ storage });
-  assert.equal(session.state.version, LEGACY_SAVE_VERSION);
+  assert.equal(session.state.version, SAVE_VERSION);
   assert.equal(session.game.gold, initial.gold + 300);
   assert.equal(session.run.snapshot.gold, initial.gold);
   normalizeGame(data, session.game, session.run);

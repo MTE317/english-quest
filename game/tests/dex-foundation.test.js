@@ -174,7 +174,7 @@ test('same-gear bow recommendation prefers equal DEX over STR and magic/heal bas
   assert.equal(changed.normal, baseline.normal);
 });
 
-test('town migration fully recovers, stores one pre-change save, preserves items and learning on reload', () => {
+test('town migration fully recovers, does not create migration backups, preserves items and learning on reload', () => {
   const data = stage(), storage = new MemoryStorage(), session = new GameSession({ storage, now: () => 7 });
   const game = fresh();
   game.party[0].hp = 0;
@@ -191,12 +191,12 @@ test('town migration fully recovers, stores one pre-change save, preserves items
   assert.deepEqual(session.game.party.map(m => [m.xp, m.ap]), game.party.map(m => [m.xp, m.ap]));
   assert.ok(session.save());
   const migrationKey = SAVE_KEY + '.beforeCombatGeneration';
-  assert.equal(storage.getItem(migrationKey), oldRaw);
+  assert.equal(storage.getItem(migrationKey), null);
   const reload = new GameSession({ storage, now: () => 7 });
   normalizeGame(data, reload.game);
   assert.deepEqual(reload.game, session.game);
   assert.ok(reload.save());
-  assert.equal(storage.getItem(migrationKey), oldRaw);
+  assert.equal(storage.getItem(migrationKey), null);
   assert.equal(storage.getItem(LEARNING_KEY), 'untouched');
   const newGame = createNewGame(data, defaultPartySpecs(data));
   assert.ok(newGame.party.every(m => m.combatRulesGeneration === DEX_COMBAT && m.hp === maxHp(data, m) && m.mp === maxMp(data, m)));
@@ -239,7 +239,7 @@ test('a refused migration backup leaves original save, UID and learning untouche
   storage.setItem(LEARNING_KEY, 'untouched');
   const write = storage.setItem.bind(storage);
   storage.setItem = (key, value) => {
-    if (key.endsWith('.beforeCombatGeneration')) throw Error('QuotaExceededError');
+    if (key===SAVE_KEY) throw Error('QuotaExceededError');
     write(key, value);
   };
   normalizeGame(data, session.game);

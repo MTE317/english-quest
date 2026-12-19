@@ -5,7 +5,7 @@ import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
 import { MemoryStorage,readJson } from './helpers.js';
 import { createNewGame,defaultPartySpecs,normalizeGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
-import { LEARNING_KEY, SAVE_V4_KEY } from '../js/storage.js';
+import { LEARNING_KEY, SAVE_KEY } from '../js/storage.js';
 import { makeGear } from '../js/character.js';
 import { startRun,startNextBattle } from '../js/dungeon.js';
 
@@ -54,7 +54,7 @@ test('MND追加前のv4遠征：旧装備店の補償は帰還時に一度だけ
   normalizeGame(data,after.game);
   assert.equal(after.game.gold,originalGold+3000);
   assert.equal(storage.getItem(LEARNING_KEY),learning);
-  assert.ok(storage.getItem(SAVE_V4_KEY));
+  assert.ok(storage.getItem(SAVE_KEY));
 });
 
 test('現行v4は新式を保存し、旧補償を再支給しない',()=>{
