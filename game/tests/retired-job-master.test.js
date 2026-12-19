@@ -38,7 +38,7 @@ test('旧212技能の修得・強化費用を返還用カタログへ保持す�
   assert.deepEqual([oldFirst.ap,...oldFirst.levels.map(l=>l.ap)],[10,10,20]);
 });
 
-test('旧extra_game_dataに廃止職と技能が残っていても読込時に復活しない',async()=>{
+test('旧extra_game_dataを取得せず廃止職・技能や旧拡張ダンジョンを混入させない',async()=>{
   const previousFetch=globalThis.fetch;
   const injected={
     jobsAdvanced:[{id:'stormcaster',name:'旧雷術士'}],
@@ -47,15 +47,22 @@ test('旧extra_game_dataに廃止職と技能が残っていても読込時に�
     jobWeaponApt:[{job_id:'stormcaster',sword:'S'}],
     jobArmorApt:[{job_id:'stormcaster',light:'S'}],
     jobUnlocks:[{job_id:'stormcaster',condition:'free'}],
+    dungeons:[{id:'legacy-injected-dungeon',name:'旧ダンジョン'}],
+    monsters:[{id:'legacy-injected-enemy',name:'旧モンスター'}],
   };
+  let extraReads=0;
   globalThis.fetch=async url=>{
+    if(String(url).endsWith('/extra_game_data.json')) extraReads++;
     const content=String(url).endsWith('/extra_game_data.json')?JSON.stringify(injected):readFileSync(fileURLToPath(url),'utf8');
     return {ok:true,status:200,text:async()=>content};
   };
   try{
     const {loadGameData}=await import('../js/gamedata.js?retired-master-injection');
     const loaded=await loadGameData();
+    assert.equal(extraReads,0);
     assert.equal(loaded.jobs.length,50);
+    assert.ok(!loaded.dungeons.has('legacy-injected-dungeon'));
+    assert.ok(!loaded.monsters.has('legacy-injected-enemy'));
     assert.ok(!loaded.jobsById.has('stormcaster'));
     assert.ok(!loaded.skills.has('legacy-injected-skill'));
     assert.ok(!loaded.jobWeaponApt.has('stormcaster'));

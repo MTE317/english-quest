@@ -526,7 +526,6 @@ export function loadGameData({ publishEquipment = true } = {}) {
       if (raw.introEquipmentTrial.publicRelease) {
         raw.balance = {...raw.balance, equipment_weight: {...raw.balance.equipment_weight, enabled:true}};
       }
-      const expansion = (await loadOptional('extra_game_data.json'))?.data;
       if (raw.worldMap5) {
         const world = await loadOptional('world_enemy_redesign.json');
         if (world) {
@@ -547,12 +546,6 @@ export function loadGameData({ publishEquipment = true } = {}) {
         raw.balance.loot_refresh = { ...raw.balance.loot_refresh, active: true };
       }
       if(raw.balance.alchemy_v2?.publish===true&&raw.balance.loot_refresh?.active===true)raw.balance.alchemy_v2={...raw.balance.alchemy_v2,enabled:true};
-      const retiredJobTables = new Set(['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'jobMastery']);
-      for (const key of ['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'uniques', 'monsters', 'dungeons', 'dungeonFloors', 'dropTables', 'materials', 'jobMastery']) {
-        // 今回の職業マスターへ旧拡張ファイルの職・技能を再混入させない。
-        if (raw.basicJobRules?.version && retiredJobTables.has(key)) continue;
-        if (Array.isArray(expansion?.[key])) raw[key] = [...(raw[key] ?? []), ...expansion[key]];
-      }
       // 旧ブラウザのキャッシュが残っていても互換性のないマスターを返さない。
       // 新しい敵データはファイル名で世代を固定する。
       const arena = await loadJson('arena_job_bosses_v2.json');
@@ -565,7 +558,17 @@ export function loadGameData({ publishEquipment = true } = {}) {
 }
 
 // テストや旧版比較は、実ゲームで取得しなくなったマスターも明示的に読める。
-export const GAME_FILES = { ...FILES, ...EQUIPMENT_TRIAL_FILES, backpack: 'backpack.csv', ranks: 'adventurer_ranks.csv', enchantGrades: 'enchant_grades.csv', quests: 'quests.csv', questTypes: 'quest_types.csv' };
+export const LEGACY_COMPARISON_FILES = Object.freeze({
+  backpack: 'backpack.csv',
+  ranks: 'adventurer_ranks.csv',
+  enchantGrades: 'enchant_grades.csv',
+  quests: 'quests.csv',
+  questTypes: 'quest_types.csv',
+});
+// 公開ロードの必須表と、検証用に追加する旧表を区別する。
+// GAME_FILES は既存比較・生成スクリプトの入力契約として維持する。
+export const PUBLIC_CORE_FILES = Object.freeze({ ...FILES });
+export const GAME_FILES = { ...FILES, ...EQUIPMENT_TRIAL_FILES, ...LEGACY_COMPARISON_FILES };
 
 
 
