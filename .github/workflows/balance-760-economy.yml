@@ -1,0 +1,46 @@
+name: Balance after #760 (journal and habitat sensitivity)
+on:
+  pull_request:
+    paths: ['.github/workflows/balance-760-economy.yml', 'game/verification/balance-760-economy/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [control, diary, habitat, both]
+        rate: ['65', '80']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b99eade1c20dd2aff9f20362ba7b5ed94a986522
+          path: engine
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: overlay
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run paired campaigns with native economy and real claims
+        env:
+          ARM: ${{ matrix.arm }}
+          RATE: ${{ matrix.rate }}
+        working-directory: engine
+        run: |
+          out=../evidence
+          mkdir -p "$out"
+          export EQ_ECON_760_PIN="$(git rev-parse HEAD)"
+          cp -r ../overlay/game/verification/balance-760-economy game/verification/
+          node game/verification/balance-760-economy/run.mjs "$ARM" "$RATE" 7701 2 100 >"$out/records.json"
+          node game/verification/balance-760-economy/summarize.mjs "$out/records.json" >"$out/summary.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: economy760-${{ matrix.rate }}-${{ matrix.arm }}
+          path: evidence/
+          if-no-files-found: warn
