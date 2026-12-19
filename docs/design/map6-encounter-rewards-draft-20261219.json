@@ -1,0 +1,2909 @@
+{
+  "version": "map6-encounter-reward-draft-v1",
+  "designOnly": true,
+  "source": {
+    "worldPR": 721,
+    "encounterPR": 722,
+    "encounterCommit": "09d57031abac3af51937a0992c99bcca91aa9d67",
+    "performancePR": 724,
+    "performanceCommit": "c821d47860917488ddc1e8139cc88b893ddcf974",
+    "balanceBlob": "7930d9656f0bea0f502cb6b723883cb0124e02b2",
+    "blobHashes": {
+      "world": "19401311890d9c35b1f9043b538e652fefbf410b",
+      "journey": "999f659977ef8ff895cb4d8e5c893c0b28da471b",
+      "encCode": "b9232061d59b093175ec08ebe231ac00f1d27331",
+      "reward": "a459747b7a29c397dbf51f861894b76f9e9d7164",
+      "btl": "870d65f8c9a7ced2c884481a6ca02a49f1b727f5",
+      "matlogic": "41e7394cef70288d44dd231e8a263e1d5c7da04a",
+      "refreshmat": "f0ad41e9701c9e11486ae746b3c840e627274823",
+      "essgrade": "5caa8451d23ee53ef625849c5e16c5d328617792",
+      "droprefresh": "3a811ea6825df8d4f07fbfa372a73d160a6b7888",
+      "loot": "c034b5591976815c87ab0415c236d5b825086161",
+      "gold": "853f329ca1cece97f2dd5390897ff0c1bebcc5ca",
+      "econ": "5dea9c5475efe20cf8409bcc68eaca8dbb2fc4cb",
+      "equip": "28b98828e720d0e80b6343bb689e68ac7592a18f",
+      "armor": "84ca2da4d9ad22a981011373f9d9c69a330a01ab",
+      "affix": "e26273a211115d73efd5a2a28954bc9a7d60906f"
+    }
+  },
+  "rules": {
+    "normalMana": [
+      0.4,
+      1
+    ],
+    "midbossMana": [
+      0.6,
+      3
+    ],
+    "bossBountyMana": [
+      0.7,
+      5
+    ],
+    "normalEssence": [
+      0.3,
+      1
+    ],
+    "midbossEssence": [
+      0.6,
+      2
+    ],
+    "bossBountyEssence": [
+      0.7,
+      3
+    ],
+    "powderPerBattle": "max role (normal1/midboss3/boss or bounty5)",
+    "normalBattleGearWeights": [
+      25,
+      50,
+      25
+    ],
+    "normalBattleGearCounts": [
+      2,
+      3,
+      4
+    ],
+    "essenceGrade": "ceil(star/2), capped 5",
+    "noNewSolidMaterials": true,
+    "baseline": "ranked refresh, all defeated, no bonuses, no retreat/loss, no elite, no level decay; 8–10 exp multiplier provisional",
+    "strongMana": [
+      0.5,
+      2
+    ],
+    "strongEssence": [
+      0.5,
+      1
+    ],
+    "categoryWeights": {
+      "weapon": 40,
+      "armor": 30,
+      "shield": 5,
+      "cloak": 10,
+      "accessory": 15
+    },
+    "ordinaryRarityWeights": [
+      37,
+      30.5,
+      18,
+      11,
+      2,
+      1.2,
+      0.3
+    ],
+    "bossClassRarityWeights": [
+      35,
+      28,
+      18,
+      11,
+      5,
+      2.5,
+      0.5
+    ],
+    "rarityCrystalDrops": {
+      "rarity_crystal_epic": [
+        0.02,
+        0.1
+      ],
+      "rarity_crystal_legendary": [
+        0.005,
+        0.05
+      ],
+      "rarity_crystal_artifact": [
+        0.001,
+        0.01
+      ],
+      "rarity_crystal_origin": [
+        0.0003,
+        0.003
+      ],
+      "rarity_promotion_crystal": [
+        0.0001,
+        0.001
+      ],
+      "rarity_transfer_crystal": [
+        0.005,
+        0.05
+      ]
+    }
+  },
+  "enemies": {
+    "N6a": {
+      "name": "霜牙のルーナク",
+      "role": "normal",
+      "types": [
+        "beast"
+      ],
+      "stars": [
+        4
+      ],
+      "baseExp": 66,
+      "baseAP": 14,
+      "essenceFamily": "beast_dragon",
+      "eliteEligible": false,
+      "materialByStar": {
+        "4": {
+          "manaId": "mana_star_4",
+          "essenceId": "essence_v2_beast_dragon_2"
+        }
+      }
+    },
+    "N6b": {
+      "name": "氷羽のセラウ",
+      "role": "normal",
+      "types": [
+        "bird"
+      ],
+      "stars": [
+        4,
+        6
+      ],
+      "baseExp": 64,
+      "baseAP": 13,
+      "essenceFamily": "ice",
+      "eliteEligible": false,
+      "materialByStar": {
+        "4": {
+          "manaId": "mana_star_4",
+          "essenceId": "essence_v2_ice_2"
+        },
+        "6": {
+          "manaId": "mana_star_6",
+          "essenceId": "essence_v2_ice_3"
+        }
+      }
+    },
+    "N6c": {
+      "name": "霜甲のグレード",
+      "role": "normal",
+      "types": [
+        "golem"
+      ],
+      "stars": [
+        6
+      ],
+      "baseExp": 132,
+      "baseAP": 32,
+      "essenceFamily": "machine",
+      "eliteEligible": false,
+      "materialByStar": {
+        "6": {
+          "manaId": "mana_star_6",
+          "essenceId": "essence_v2_machine_3"
+        }
+      }
+    },
+    "N6d": {
+      "name": "氷葬のエルヴィ",
+      "role": "normal",
+      "types": [
+        "spirit"
+      ],
+      "stars": [
+        6
+      ],
+      "baseExp": 115,
+      "baseAP": 28,
+      "essenceFamily": "spirit",
+      "eliteEligible": false,
+      "materialByStar": {
+        "6": {
+          "manaId": "mana_star_6",
+          "essenceId": "essence_v2_spirit_3"
+        }
+      }
+    },
+    "N6e": {
+      "name": "氷鎧のヴァルグ",
+      "role": "normal",
+      "types": [
+        "giant"
+      ],
+      "stars": [
+        7,
+        8
+      ],
+      "baseExp": 175,
+      "baseAP": 42,
+      "essenceFamily": "earth",
+      "eliteEligible": false,
+      "materialByStar": {
+        "7": {
+          "manaId": "mana_star_7",
+          "essenceId": "essence_v2_earth_4"
+        },
+        "8": {
+          "manaId": "mana_star_8",
+          "essenceId": "essence_v2_earth_4"
+        }
+      }
+    },
+    "N6f": {
+      "name": "氷核のリューム",
+      "role": "normal",
+      "types": [
+        "golem"
+      ],
+      "stars": [
+        7
+      ],
+      "baseExp": 168,
+      "baseAP": 42,
+      "essenceFamily": "machine",
+      "eliteEligible": false,
+      "materialByStar": {
+        "7": {
+          "manaId": "mana_star_7",
+          "essenceId": "essence_v2_machine_4"
+        }
+      }
+    },
+    "N6g": {
+      "name": "雪踏みのバルホ",
+      "role": "normal",
+      "types": [
+        "beast"
+      ],
+      "stars": [
+        8
+      ],
+      "baseExp": 205,
+      "baseAP": 48,
+      "essenceFamily": "beast_dragon",
+      "eliteEligible": false,
+      "materialByStar": {
+        "8": {
+          "manaId": "mana_star_8",
+          "essenceId": "essence_v2_beast_dragon_4"
+        }
+      }
+    },
+    "N6h": {
+      "name": "白嶽のゴラド",
+      "role": "normal",
+      "types": [
+        "giant"
+      ],
+      "stars": [
+        8,
+        10
+      ],
+      "baseExp": 218,
+      "baseAP": 50,
+      "essenceFamily": "machine",
+      "eliteEligible": false,
+      "materialByStar": {
+        "8": {
+          "manaId": "mana_star_8",
+          "essenceId": "essence_v2_machine_4"
+        },
+        "10": {
+          "manaId": "mana_star_10",
+          "essenceId": "essence_v2_machine_5"
+        }
+      }
+    },
+    "N6i": {
+      "name": "雪翔のフレイカ",
+      "role": "normal",
+      "types": [
+        "bird"
+      ],
+      "stars": [
+        8
+      ],
+      "baseExp": 198,
+      "baseAP": 46,
+      "essenceFamily": "wind",
+      "eliteEligible": false,
+      "materialByStar": {
+        "8": {
+          "manaId": "mana_star_8",
+          "essenceId": "essence_v2_wind_4"
+        }
+      }
+    },
+    "N6j": {
+      "name": "砕岩のダルゴ",
+      "role": "normal",
+      "types": [
+        "giant"
+      ],
+      "stars": [
+        10
+      ],
+      "baseExp": 320,
+      "baseAP": 64,
+      "essenceFamily": "machine",
+      "eliteEligible": false,
+      "materialByStar": {
+        "10": {
+          "manaId": "mana_star_10",
+          "essenceId": "essence_v2_machine_5"
+        }
+      }
+    },
+    "N6k": {
+      "name": "結氷のルグナ",
+      "role": "normal",
+      "types": [
+        "golem"
+      ],
+      "stars": [
+        10
+      ],
+      "baseExp": 315,
+      "baseAP": 66,
+      "essenceFamily": "machine",
+      "eliteEligible": false,
+      "materialByStar": {
+        "10": {
+          "manaId": "mana_star_10",
+          "essenceId": "essence_v2_machine_5"
+        }
+      }
+    },
+    "N6l": {
+      "name": "氷晶のシュレイ",
+      "role": "normal",
+      "types": [
+        "spirit"
+      ],
+      "stars": [
+        7
+      ],
+      "baseExp": 158,
+      "baseAP": 39,
+      "essenceFamily": "ice",
+      "eliteEligible": false,
+      "materialByStar": {
+        "7": {
+          "manaId": "mana_star_7",
+          "essenceId": "essence_v2_ice_4"
+        }
+      }
+    },
+    "N46a": {
+      "name": "霜耳のフェンリ",
+      "role": "normal",
+      "types": [
+        "beast"
+      ],
+      "stars": [
+        4,
+        6
+      ],
+      "baseExp": 49,
+      "baseAP": 10,
+      "essenceFamily": "beast_dragon",
+      "eliteEligible": false,
+      "materialByStar": {
+        "4": {
+          "manaId": "mana_star_4",
+          "essenceId": "essence_v2_beast_dragon_2"
+        },
+        "6": {
+          "manaId": "mana_star_6",
+          "essenceId": "essence_v2_beast_dragon_3"
+        }
+      }
+    },
+    "N46b": {
+      "name": "雪嘴のピルラ",
+      "role": "normal",
+      "types": [
+        "bird"
+      ],
+      "stars": [
+        4
+      ],
+      "baseExp": 60,
+      "baseAP": 12,
+      "essenceFamily": "wing_bug",
+      "eliteEligible": false,
+      "materialByStar": {
+        "4": {
+          "manaId": "mana_star_4",
+          "essenceId": "essence_v2_wing_bug_2"
+        }
+      }
+    },
+    "N47a": {
+      "name": "氷角のトゥリム",
+      "role": "normal",
+      "types": [
+        "beast"
+      ],
+      "stars": [
+        6
+      ],
+      "baseExp": 140,
+      "baseAP": 33,
+      "essenceFamily": "beast_dragon",
+      "eliteEligible": false,
+      "materialByStar": {
+        "6": {
+          "manaId": "mana_star_6",
+          "essenceId": "essence_v2_beast_dragon_3"
+        }
+      }
+    },
+    "N48a": {
+      "name": "凍盤のアルドック",
+      "role": "normal",
+      "types": [
+        "beast"
+      ],
+      "stars": [
+        7,
+        8
+      ],
+      "baseExp": 148,
+      "baseAP": 36,
+      "essenceFamily": "beast_dragon",
+      "eliteEligible": false,
+      "materialByStar": {
+        "7": {
+          "manaId": "mana_star_7",
+          "essenceId": "essence_v2_beast_dragon_4"
+        },
+        "8": {
+          "manaId": "mana_star_8",
+          "essenceId": "essence_v2_beast_dragon_4"
+        }
+      }
+    },
+    "N49a": {
+      "name": "雪洞のベルガル",
+      "role": "normal",
+      "types": [
+        "beast"
+      ],
+      "stars": [
+        8,
+        10
+      ],
+      "baseExp": 215,
+      "baseAP": 50,
+      "essenceFamily": "ice",
+      "eliteEligible": false,
+      "materialByStar": {
+        "8": {
+          "manaId": "mana_star_8",
+          "essenceId": "essence_v2_ice_4"
+        },
+        "10": {
+          "manaId": "mana_star_10",
+          "essenceId": "essence_v2_ice_5"
+        }
+      }
+    },
+    "N51a": {
+      "name": "拳岩のゴルガス",
+      "role": "normal",
+      "types": [
+        "golem"
+      ],
+      "stars": [
+        10
+      ],
+      "baseExp": 305,
+      "baseAP": 64,
+      "essenceFamily": "earth",
+      "eliteEligible": false,
+      "materialByStar": {
+        "10": {
+          "manaId": "mana_star_10",
+          "essenceId": "essence_v2_earth_5"
+        }
+      }
+    },
+    "N51b": {
+      "name": "砧のオルグン",
+      "role": "normal",
+      "types": [
+        "giant"
+      ],
+      "stars": [
+        10
+      ],
+      "baseExp": 275,
+      "baseAP": 60,
+      "essenceFamily": "machine",
+      "eliteEligible": false,
+      "materialByStar": {
+        "10": {
+          "manaId": "mana_star_10",
+          "essenceId": "essence_v2_machine_5"
+        }
+      }
+    },
+    "Q46-1": {
+      "name": "氷牙のヴァルロ",
+      "role": "bounty",
+      "types": [
+        "beast"
+      ],
+      "stars": [
+        4
+      ],
+      "baseExp": 198,
+      "baseAP": 42,
+      "essenceFamily": "beast_dragon",
+      "eliteEligible": false,
+      "materialByStar": {
+        "4": {
+          "manaId": "mana_star_4",
+          "essenceId": "essence_v2_beast_dragon_2"
+        }
+      }
+    },
+    "B47-1": {
+      "name": "氷竜グラシル",
+      "role": "boss",
+      "types": [
+        "dragon"
+      ],
+      "stars": [
+        6
+      ],
+      "baseExp": 710,
+      "baseAP": 65,
+      "essenceFamily": "ice",
+      "eliteEligible": false,
+      "materialByStar": {
+        "6": {
+          "manaId": "mana_star_6",
+          "essenceId": "essence_v2_ice_3"
+        }
+      }
+    },
+    "Q49-1": {
+      "name": "白嶽王グルド",
+      "role": "bounty",
+      "types": [
+        "giant"
+      ],
+      "stars": [
+        8
+      ],
+      "baseExp": 654,
+      "baseAP": 150,
+      "essenceFamily": "machine",
+      "eliteEligible": false,
+      "materialByStar": {
+        "8": {
+          "manaId": "mana_star_8",
+          "essenceId": "essence_v2_machine_4"
+        }
+      }
+    },
+    "M50-1": {
+      "name": "吹雪霊セイラン",
+      "role": "midboss",
+      "types": [
+        "spirit"
+      ],
+      "stars": [
+        9
+      ],
+      "baseExp": 400,
+      "baseAP": 60,
+      "essenceFamily": "spirit",
+      "eliteEligible": false,
+      "materialByStar": {
+        "9": {
+          "manaId": "mana_star_9",
+          "essenceId": "essence_v2_spirit_5"
+        }
+      }
+    },
+    "B50-1": {
+      "name": "氷冠鳥リヴェル",
+      "role": "boss",
+      "types": [
+        "bird"
+      ],
+      "stars": [
+        9
+      ],
+      "baseExp": 1500,
+      "baseAP": 110,
+      "essenceFamily": "wing_bug",
+      "eliteEligible": false,
+      "materialByStar": {
+        "9": {
+          "manaId": "mana_star_9",
+          "essenceId": "essence_v2_wing_bug_5"
+        }
+      }
+    },
+    "B51-1": {
+      "name": "打撃武王ドルガン",
+      "role": "boss",
+      "types": [
+        "giant"
+      ],
+      "stars": [
+        10
+      ],
+      "baseExp": 1900,
+      "baseAP": 135,
+      "essenceFamily": "machine",
+      "eliteEligible": false,
+      "materialByStar": {
+        "10": {
+          "manaId": "mana_star_10",
+          "essenceId": "essence_v2_machine_5"
+        }
+      }
+    },
+    "map3_palace_glacien": {
+      "name": "グラシエン",
+      "role": "normal",
+      "stars": [
+        4
+      ],
+      "baseExp": 53,
+      "baseAP": 12,
+      "essenceFamily": "ice",
+      "reuse": true,
+      "keepExistingRewards": true,
+      "materialByStar": {
+        "4": {
+          "manaId": "mana_star_4",
+          "essenceId": "essence_v2_ice_2"
+        }
+      }
+    },
+    "map3_trench_reference_mola": {
+      "name": "星泉晶モーラ",
+      "role": "normal",
+      "stars": [
+        6
+      ],
+      "baseExp": 104,
+      "baseAP": 25,
+      "essenceFamily": "spirit",
+      "reuse": true,
+      "keepExistingRewards": true,
+      "materialByStar": {
+        "6": {
+          "manaId": "mana_star_6",
+          "essenceId": "essence_v2_spirit_3"
+        }
+      }
+    },
+    "eq3_sealed_golem": {
+      "name": "禁衛ゴルヴァ",
+      "role": "normal",
+      "stars": [
+        7
+      ],
+      "baseExp": 162,
+      "baseAP": 40,
+      "essenceFamily": "machine",
+      "reuse": true,
+      "keepExistingRewards": true,
+      "materialByStar": {
+        "7": {
+          "manaId": "mana_star_7",
+          "essenceId": "essence_v2_machine_4"
+        }
+      }
+    }
+  },
+  "namedItems": [
+    {
+      "enemy": "N46b",
+      "star": 4,
+      "template": "bow_t8",
+      "templateStatus": "public",
+      "slot": "weapon",
+      "designId": "map6_named_pilra_bow",
+      "name": "雪嘴の照準弓",
+      "intrinsicEffects": {
+        "HIT": 6
+      },
+      "dropBaseMultiplier": 0.94,
+      "minimumRarity": "rare",
+      "chance": 0.05
+    },
+    {
+      "enemy": "N6d",
+      "star": 6,
+      "template": "charm_t12",
+      "templateStatus": "public",
+      "slot": "accessory",
+      "designId": "map6_named_elvi_charm",
+      "name": "氷葬の霊紋",
+      "intrinsicEffects": {
+        "VS_STATUS:freeze": 10
+      },
+      "dropBaseMultiplier": 0.94,
+      "minimumRarity": "rare",
+      "chance": 0.05
+    },
+    {
+      "enemy": "N6f",
+      "star": 7,
+      "template": "shield_t7",
+      "templateStatus": "public",
+      "slot": "shield",
+      "designId": "map6_named_ryum_shield",
+      "name": "氷核の守盾",
+      "intrinsicEffects": {
+        "PHYS_CUT": 4
+      },
+      "dropBaseMultiplier": 0.94,
+      "minimumRarity": "rare",
+      "chance": 0.05
+    },
+    {
+      "enemy": "N6i",
+      "star": 8,
+      "template": "bracelet_t16",
+      "templateStatus": "deferred",
+      "slot": "accessory",
+      "designId": "map6_named_freika_bracelet",
+      "name": "雪翔の腕輪",
+      "intrinsicEffects": {
+        "FIRST_SPD": 12
+      },
+      "dropBaseMultiplier": 0.94,
+      "minimumRarity": "rare",
+      "chance": 0.05
+    },
+    {
+      "enemy": "Q46-1",
+      "star": 4,
+      "template": "necklace_t8",
+      "templateStatus": "public",
+      "slot": "accessory",
+      "designId": "map6_named_valro_fang",
+      "name": "氷牙の首飾り",
+      "intrinsicEffects": {
+        "ELEM_RES:ice": 10
+      },
+      "dropBaseMultiplier": 0.94,
+      "minimumRarity": "rare",
+      "chance": 1
+    },
+    {
+      "enemy": "B47-1",
+      "star": 6,
+      "template": "staff_t12",
+      "templateStatus": "public",
+      "slot": "weapon",
+      "designId": "map6_named_gracil_staff",
+      "name": "蒼氷竜杖",
+      "intrinsicEffects": {
+        "ELEM_RES:ice": 12
+      },
+      "dropBaseMultiplier": 0.94,
+      "minimumRarity": "rare",
+      "chance": 0.65
+    },
+    {
+      "enemy": "Q49-1",
+      "star": 8,
+      "template": "heavy_body_t16",
+      "templateStatus": "deferred",
+      "slot": "body",
+      "designId": "map6_named_guld_armor",
+      "name": "白嶽王の鎧",
+      "intrinsicEffects": {
+        "PHYS_CUT": 5
+      },
+      "dropBaseMultiplier": 0.94,
+      "minimumRarity": "rare",
+      "chance": 1
+    },
+    {
+      "enemy": "M50-1",
+      "star": 9,
+      "template": "charm_t18",
+      "templateStatus": "deferred",
+      "slot": "accessory",
+      "designId": "map6_named_seiran_charm",
+      "name": "吹雪霊の護符",
+      "intrinsicEffects": {
+        "VS_STATUS:freeze": 12
+      },
+      "dropBaseMultiplier": 0.94,
+      "minimumRarity": "rare",
+      "chance": 0.45
+    },
+    {
+      "enemy": "B50-1",
+      "star": 9,
+      "template": "bow_t18",
+      "templateStatus": "unreleased",
+      "slot": "weapon",
+      "designId": "map6_named_rivel_bow",
+      "name": "氷冠鳥の翼弓",
+      "intrinsicEffects": {
+        "FIRST_SPD": 15
+      },
+      "dropBaseMultiplier": 0.94,
+      "minimumRarity": "rare",
+      "chance": 0.65
+    },
+    {
+      "enemy": "B51-1",
+      "star": 10,
+      "template": "hammer_t20",
+      "templateStatus": "unreleased",
+      "slot": "weapon",
+      "designId": "map6_named_dorgan_hammer",
+      "name": "打撃武王の戦鎚",
+      "intrinsicEffects": {
+        "TYPE_BONUS:giant": 12
+      },
+      "dropBaseMultiplier": 0.94,
+      "minimumRarity": "rare",
+      "chance": 0.65
+    }
+  ],
+  "sites": [
+    {
+      "key": "46",
+      "star": 4,
+      "name": "氷河の獣道",
+      "battles": 4,
+      "letterMap": {
+        "A": "N6a",
+        "B": "N6b",
+        "C": "map3_palace_glacien",
+        "D": "N46a",
+        "E": "N46b"
+      },
+      "sections": [
+        {
+          "id": "46a",
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "N6a",
+            "N6b",
+            "N46a",
+            "N46b"
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 65
+            },
+            "patterns": [
+              {
+                "id": "46a-1",
+                "label": "A",
+                "count": 1,
+                "weight": 10,
+                "enemies": [
+                  "N6a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46a-2",
+                "label": "B",
+                "count": 1,
+                "weight": 8,
+                "enemies": [
+                  "N6b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46a-3",
+                "label": "D",
+                "count": 1,
+                "weight": 8,
+                "enemies": [
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46a-4",
+                "label": "E",
+                "count": 1,
+                "weight": 9,
+                "enemies": [
+                  "N46b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46a-5",
+                "label": "A+D",
+                "count": 2,
+                "weight": 14,
+                "enemies": [
+                  "N6a",
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46a-6",
+                "label": "B+D",
+                "count": 2,
+                "weight": 10,
+                "enemies": [
+                  "N6b",
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46a-7",
+                "label": "A+E",
+                "count": 2,
+                "weight": 12,
+                "enemies": [
+                  "N6a",
+                  "N46b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46a-8",
+                "label": "B+E",
+                "count": 2,
+                "weight": 9,
+                "enemies": [
+                  "N6b",
+                  "N46b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46a-9",
+                "label": "D+E",
+                "count": 2,
+                "weight": 12,
+                "enemies": [
+                  "N46a",
+                  "N46b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46a-10",
+                "label": "A+B",
+                "count": 2,
+                "weight": 8,
+                "enemies": [
+                  "N6a",
+                  "N6b"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": []
+          },
+          "appearancePercent": {
+            "N6a": 44,
+            "N6b": 35,
+            "N46a": 44,
+            "N46b": 42
+          },
+          "battles": 2,
+          "counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "46b",
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "N6b",
+            "map3_palace_glacien",
+            "N46a",
+            "N46b"
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 65
+            },
+            "patterns": [
+              {
+                "id": "46b-1",
+                "label": "B",
+                "count": 1,
+                "weight": 8,
+                "enemies": [
+                  "N6b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46b-2",
+                "label": "C",
+                "count": 1,
+                "weight": 10,
+                "enemies": [
+                  "map3_palace_glacien"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46b-3",
+                "label": "D",
+                "count": 1,
+                "weight": 8,
+                "enemies": [
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46b-4",
+                "label": "E",
+                "count": 1,
+                "weight": 9,
+                "enemies": [
+                  "N46b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46b-5",
+                "label": "B+D",
+                "count": 2,
+                "weight": 11,
+                "enemies": [
+                  "N6b",
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46b-6",
+                "label": "C+D",
+                "count": 2,
+                "weight": 14,
+                "enemies": [
+                  "map3_palace_glacien",
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46b-7",
+                "label": "B+E",
+                "count": 2,
+                "weight": 10,
+                "enemies": [
+                  "N6b",
+                  "N46b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46b-8",
+                "label": "C+E",
+                "count": 2,
+                "weight": 12,
+                "enemies": [
+                  "map3_palace_glacien",
+                  "N46b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46b-9",
+                "label": "D+E",
+                "count": 2,
+                "weight": 10,
+                "enemies": [
+                  "N46a",
+                  "N46b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "46b-10",
+                "label": "B+C",
+                "count": 2,
+                "weight": 8,
+                "enemies": [
+                  "N6b",
+                  "map3_palace_glacien"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": []
+          },
+          "appearancePercent": {
+            "N6b": 37,
+            "map3_palace_glacien": 44,
+            "N46a": 43,
+            "N46b": 41
+          },
+          "battles": 2,
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "fixedBattles": {},
+      "bounty": {
+        "id": "Q46-1",
+        "floorChance": {
+          "2": 0.5,
+          "4": 0.5
+        },
+        "escortCounts": {
+          "0": 75,
+          "1": 25
+        },
+        "escortsByFloor": {
+          "2": [
+            {
+              "enemies": [],
+              "weight": 100,
+              "count": 0
+            },
+            {
+              "enemies": [
+                "N6a"
+              ],
+              "weight": 100,
+              "count": 1
+            }
+          ],
+          "4": [
+            {
+              "enemies": [],
+              "weight": 100,
+              "count": 0
+            },
+            {
+              "enemies": [
+                "map3_palace_glacien"
+              ],
+              "weight": 100,
+              "count": 1
+            }
+          ]
+        },
+        "rewardGold": 12000,
+        "reference": "N6a",
+        "offerBaseChance": 0.08,
+        "offerWithLureChance": 0.23,
+        "expectedDeltaPerAcceptedAndWonOffer": {
+          "bodies": -0.4,
+          "baseExp": 117.44,
+          "baseAP": 25.52,
+          "eligibleExp": 1291.84,
+          "mana": 2.94,
+          "essence": 1.68,
+          "powder": 4,
+          "gear": -0.896,
+          "namedGear": 0.979,
+          "grossGold": 11360
+        },
+        "expectedNamedPerVisitBase": 0.08,
+        "expectedNamedPerVisitLure": 0.23,
+        "floors": [
+          2,
+          4
+        ],
+        "bountyEscorts": {
+          "46|Q46-1|2|all|0": [
+            [
+              [],
+              100
+            ]
+          ],
+          "46|Q46-1|2|all|1": [
+            [
+              [
+                "N6a"
+              ],
+              100
+            ]
+          ],
+          "46|Q46-1|4|all|0": [
+            [
+              [],
+              100
+            ]
+          ],
+          "46|Q46-1|4|all|1": [
+            [
+              [
+                "map3_palace_glacien"
+              ],
+              100
+            ]
+          ]
+        },
+        "expectedDeltaPerVisitBase": {
+          "bodies": -0.032,
+          "baseExp": 9.395,
+          "baseAP": 2.042,
+          "eligibleExp": 103.347,
+          "mana": 0.235,
+          "essence": 0.134,
+          "powder": 0.32,
+          "gear": -0.072,
+          "namedGear": 0.078,
+          "grossGold": 908.8
+        },
+        "expectedDeltaPerVisitLure": {
+          "bodies": -0.092,
+          "baseExp": 27.011,
+          "baseAP": 5.87,
+          "eligibleExp": 297.123,
+          "mana": 0.676,
+          "essence": 0.386,
+          "powder": 0.92,
+          "gear": -0.206,
+          "namedGear": 0.225,
+          "grossGold": 2612.8
+        }
+      },
+      "gold": {
+        "rawRunIncome": 880,
+        "incomeMul": 1,
+        "goldShare": 1,
+        "bossGoldMul": 4,
+        "goldScale": 10,
+        "battleGoldMultiplier": 1.2
+      },
+      "xpMultiplier": {
+        "normal": 11,
+        "boss": 5.5
+      },
+      "expectedFullClearNoBounty": {
+        "bodies": 6.6,
+        "normalBattles": 4,
+        "bossClassBattles": 0,
+        "baseExp": 381.74,
+        "baseAP": 78.92,
+        "eligibleExp": 4199.14,
+        "mana": 2.64,
+        "essence": 1.98,
+        "powder": 4,
+        "gear": 12.083,
+        "namedGear": 0.083,
+        "goldBudget": 6.6,
+        "essenceByFamily": {
+          "beast_dragon": 0.786,
+          "ice": 0.696,
+          "wing_bug": 0.498
+        },
+        "encountered": {
+          "N6a": 0.88,
+          "N6b": 1.44,
+          "N46a": 1.74,
+          "N46b": 1.66,
+          "map3_palace_glacien": 0.88
+        },
+        "grossGoldBeforeRounding": 10560,
+        "normalGoldPerEnemy": 1600,
+        "fixedBossGoldPerEnemy": 6400,
+        "expAtCurrentUnconfiguredHighStar": null
+      },
+      "fixedBattleRuntimeCandidates": {}
+    },
+    {
+      "key": "47",
+      "star": 6,
+      "name": "蒼氷の竜洞",
+      "battles": 5,
+      "letterMap": {
+        "A": "N6b",
+        "B": "N6c",
+        "C": "N6d",
+        "D": "map3_trench_reference_mola",
+        "E": "N47a",
+        "F": "N46a"
+      },
+      "sections": [
+        {
+          "id": "47a",
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "N6b",
+            "N6c",
+            "N47a",
+            "N46a"
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 65
+            },
+            "patterns": [
+              {
+                "id": "47a-1",
+                "label": "A",
+                "count": 1,
+                "weight": 12,
+                "enemies": [
+                  "N6b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47a-2",
+                "label": "B",
+                "count": 1,
+                "weight": 8,
+                "enemies": [
+                  "N6c"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47a-3",
+                "label": "E",
+                "count": 1,
+                "weight": 11,
+                "enemies": [
+                  "N47a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47a-4",
+                "label": "F",
+                "count": 1,
+                "weight": 4,
+                "enemies": [
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47a-5",
+                "label": "A+B",
+                "count": 2,
+                "weight": 13,
+                "enemies": [
+                  "N6b",
+                  "N6c"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47a-6",
+                "label": "B+E",
+                "count": 2,
+                "weight": 9,
+                "enemies": [
+                  "N6c",
+                  "N47a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47a-7",
+                "label": "B+F",
+                "count": 2,
+                "weight": 9,
+                "enemies": [
+                  "N6c",
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47a-8",
+                "label": "A+E",
+                "count": 2,
+                "weight": 14,
+                "enemies": [
+                  "N6b",
+                  "N47a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47a-9",
+                "label": "A+F",
+                "count": 2,
+                "weight": 14,
+                "enemies": [
+                  "N6b",
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47a-10",
+                "label": "E+F",
+                "count": 2,
+                "weight": 6,
+                "enemies": [
+                  "N47a",
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": []
+          },
+          "appearancePercent": {
+            "N6b": 53,
+            "N6c": 39,
+            "N47a": 40,
+            "N46a": 33
+          },
+          "battles": 2,
+          "counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "47b",
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "N6c",
+            "N6d",
+            "map3_trench_reference_mola",
+            "N46a"
+          ],
+          "formation": {
+            "counts": {
+              "1": 30,
+              "2": 70
+            },
+            "patterns": [
+              {
+                "id": "47b-1",
+                "label": "B",
+                "count": 1,
+                "weight": 8,
+                "enemies": [
+                  "N6c"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47b-2",
+                "label": "C",
+                "count": 1,
+                "weight": 17,
+                "enemies": [
+                  "N6d"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47b-3",
+                "label": "F",
+                "count": 1,
+                "weight": 5,
+                "enemies": [
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47b-4",
+                "label": "B+D",
+                "count": 2,
+                "weight": 8,
+                "enemies": [
+                  "N6c",
+                  "map3_trench_reference_mola"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47b-5",
+                "label": "C+D",
+                "count": 2,
+                "weight": 15,
+                "enemies": [
+                  "N6d",
+                  "map3_trench_reference_mola"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47b-6",
+                "label": "D+F",
+                "count": 2,
+                "weight": 7,
+                "enemies": [
+                  "map3_trench_reference_mola",
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47b-7",
+                "label": "B+F",
+                "count": 2,
+                "weight": 9,
+                "enemies": [
+                  "N6c",
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47b-8",
+                "label": "B+C",
+                "count": 2,
+                "weight": 15,
+                "enemies": [
+                  "N6c",
+                  "N6d"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "47b-9",
+                "label": "C+F",
+                "count": 2,
+                "weight": 16,
+                "enemies": [
+                  "N6d",
+                  "N46a"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": []
+          },
+          "appearancePercent": {
+            "N6c": 40,
+            "N6d": 63,
+            "map3_trench_reference_mola": 30,
+            "N46a": 37
+          },
+          "battles": 2,
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "fixedBattles": {
+        "5": [
+          "B47-1"
+        ]
+      },
+      "bounty": null,
+      "gold": {
+        "rawRunIncome": 2480,
+        "incomeMul": 1,
+        "goldShare": 1,
+        "bossGoldMul": 4,
+        "goldScale": 10,
+        "battleGoldMultiplier": 1.2
+      },
+      "xpMultiplier": {
+        "normal": 5.8,
+        "boss": 5.8
+      },
+      "expectedFullClearNoBounty": {
+        "bodies": 7.7,
+        "normalBattles": 4,
+        "bossClassBattles": 1,
+        "baseExp": 1374.3,
+        "baseAP": 220.02,
+        "eligibleExp": 7970.94,
+        "mana": 6.18,
+        "essence": 4.11,
+        "powder": 9,
+        "gear": 13.713,
+        "namedGear": 0.713,
+        "goldBudget": 10.7,
+        "essenceByFamily": {
+          "ice": 2.418,
+          "machine": 0.474,
+          "beast_dragon": 0.66,
+          "spirit": 0.558
+        },
+        "encountered": {
+          "N6b": 1.06,
+          "N6c": 1.58,
+          "N47a": 0.8,
+          "N46a": 1.4,
+          "N6d": 1.26,
+          "map3_trench_reference_mola": 0.6,
+          "B47-1": 1
+        },
+        "grossGoldBeforeRounding": 29760,
+        "normalGoldPerEnemy": 2781.308,
+        "fixedBossGoldPerEnemy": 11125.234,
+        "expAtCurrentUnconfiguredHighStar": null
+      },
+      "fixedBattleRuntimeCandidates": {
+        "5": {
+          "boss": "B47-1",
+          "enemies": [
+            "B47-1"
+          ],
+          "displayOrder": [
+            "B47-1"
+          ]
+        }
+      }
+    },
+    {
+      "key": "48",
+      "star": 7,
+      "name": "霜晶の鉱窟",
+      "battles": 4,
+      "letterMap": {
+        "A": "N6e",
+        "B": "N6f",
+        "C": "N6l",
+        "D": "eq3_sealed_golem",
+        "E": "N48a"
+      },
+      "sections": [
+        {
+          "id": "48a",
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "N6e",
+            "N6f",
+            "N6l",
+            "N48a"
+          ],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "patterns": [
+              {
+                "id": "48a-1",
+                "label": "A",
+                "count": 1,
+                "weight": 12,
+                "enemies": [
+                  "N6e"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48a-2",
+                "label": "B",
+                "count": 1,
+                "weight": 12,
+                "enemies": [
+                  "N6f"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48a-3",
+                "label": "C",
+                "count": 1,
+                "weight": 15,
+                "enemies": [
+                  "N6l"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48a-4",
+                "label": "E",
+                "count": 1,
+                "weight": 11,
+                "enemies": [
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48a-5",
+                "label": "A+E",
+                "count": 2,
+                "weight": 4,
+                "enemies": [
+                  "N6e",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48a-6",
+                "label": "A+B",
+                "count": 2,
+                "weight": 4,
+                "enemies": [
+                  "N6e",
+                  "N6f"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48a-7",
+                "label": "C+E",
+                "count": 2,
+                "weight": 13,
+                "enemies": [
+                  "N6l",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48a-8",
+                "label": "B+C",
+                "count": 2,
+                "weight": 13,
+                "enemies": [
+                  "N6f",
+                  "N6l"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48a-9",
+                "label": "B+E",
+                "count": 2,
+                "weight": 3,
+                "enemies": [
+                  "N6f",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48a-10",
+                "label": "A+C",
+                "count": 2,
+                "weight": 13,
+                "enemies": [
+                  "N6e",
+                  "N6l"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": []
+          },
+          "appearancePercent": {
+            "N6e": 33,
+            "N6f": 32,
+            "N6l": 54,
+            "N48a": 31
+          },
+          "battles": 2,
+          "counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "48b",
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "N6f",
+            "N6l",
+            "eq3_sealed_golem",
+            "N48a"
+          ],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "patterns": [
+              {
+                "id": "48b-1",
+                "label": "B",
+                "count": 1,
+                "weight": 13,
+                "enemies": [
+                  "N6f"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48b-2",
+                "label": "C",
+                "count": 1,
+                "weight": 13,
+                "enemies": [
+                  "N6l"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48b-3",
+                "label": "D",
+                "count": 1,
+                "weight": 13,
+                "enemies": [
+                  "eq3_sealed_golem"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48b-4",
+                "label": "E",
+                "count": 1,
+                "weight": 11,
+                "enemies": [
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48b-5",
+                "label": "B+C",
+                "count": 2,
+                "weight": 13,
+                "enemies": [
+                  "N6f",
+                  "N6l"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48b-6",
+                "label": "C+D",
+                "count": 2,
+                "weight": 15,
+                "enemies": [
+                  "N6l",
+                  "eq3_sealed_golem"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48b-7",
+                "label": "C+E",
+                "count": 2,
+                "weight": 12,
+                "enemies": [
+                  "N6l",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48b-8",
+                "label": "B+E",
+                "count": 2,
+                "weight": 4,
+                "enemies": [
+                  "N6f",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48b-9",
+                "label": "D+E",
+                "count": 2,
+                "weight": 3,
+                "enemies": [
+                  "eq3_sealed_golem",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "48b-10",
+                "label": "B+D",
+                "count": 2,
+                "weight": 3,
+                "enemies": [
+                  "N6f",
+                  "eq3_sealed_golem"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": []
+          },
+          "appearancePercent": {
+            "N6f": 33,
+            "N6l": 53,
+            "eq3_sealed_golem": 34,
+            "N48a": 30
+          },
+          "battles": 2,
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "fixedBattles": {},
+      "bounty": null,
+      "gold": {
+        "rawRunIncome": 3840,
+        "incomeMul": 1,
+        "goldShare": 1,
+        "bossGoldMul": 4,
+        "goldScale": 10,
+        "battleGoldMultiplier": 1.2
+      },
+      "xpMultiplier": {
+        "normal": 4.8,
+        "boss": 2.8
+      },
+      "expectedFullClearNoBounty": {
+        "bodies": 6,
+        "normalBattles": 4,
+        "bossClassBattles": 0,
+        "baseExp": 962.74,
+        "baseAP": 236.9,
+        "eligibleExp": 4621.152,
+        "mana": 2.4,
+        "essence": 1.8,
+        "powder": 4,
+        "gear": 12.065,
+        "namedGear": 0.065,
+        "goldBudget": 6,
+        "essenceByFamily": {
+          "earth": 0.198,
+          "machine": 0.594,
+          "ice": 0.642,
+          "beast_dragon": 0.366
+        },
+        "encountered": {
+          "N6e": 0.66,
+          "N6f": 1.3,
+          "N6l": 2.14,
+          "N48a": 1.22,
+          "eq3_sealed_golem": 0.68
+        },
+        "grossGoldBeforeRounding": 46080,
+        "normalGoldPerEnemy": 7680,
+        "fixedBossGoldPerEnemy": 30720,
+        "expAtCurrentUnconfiguredHighStar": null
+      },
+      "fixedBattleRuntimeCandidates": {}
+    },
+    {
+      "key": "49",
+      "star": 8,
+      "name": "白嶽の渓谷",
+      "battles": 5,
+      "letterMap": {
+        "A": "N6g",
+        "B": "N6h",
+        "C": "N6i",
+        "D": "N6e",
+        "E": "N49a",
+        "F": "N48a"
+      },
+      "sections": [
+        {
+          "id": "49a",
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "pool": [
+            "N6g",
+            "N6h",
+            "N49a",
+            "N48a"
+          ],
+          "formation": {
+            "counts": {
+              "1": 45,
+              "2": 55
+            },
+            "patterns": [
+              {
+                "id": "49a-1",
+                "label": "A",
+                "count": 1,
+                "weight": 13,
+                "enemies": [
+                  "N6g"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49a-2",
+                "label": "B",
+                "count": 1,
+                "weight": 12,
+                "enemies": [
+                  "N6h"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49a-3",
+                "label": "E",
+                "count": 1,
+                "weight": 12,
+                "enemies": [
+                  "N49a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49a-4",
+                "label": "F",
+                "count": 1,
+                "weight": 8,
+                "enemies": [
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49a-5",
+                "label": "A+F",
+                "count": 2,
+                "weight": 12,
+                "enemies": [
+                  "N6g",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49a-6",
+                "label": "B+F",
+                "count": 2,
+                "weight": 8,
+                "enemies": [
+                  "N6h",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49a-7",
+                "label": "E+F",
+                "count": 2,
+                "weight": 8,
+                "enemies": [
+                  "N49a",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49a-8",
+                "label": "A+E",
+                "count": 2,
+                "weight": 11,
+                "enemies": [
+                  "N6g",
+                  "N49a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49a-9",
+                "label": "A+B",
+                "count": 2,
+                "weight": 9,
+                "enemies": [
+                  "N6g",
+                  "N6h"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49a-10",
+                "label": "B+E",
+                "count": 2,
+                "weight": 7,
+                "enemies": [
+                  "N6h",
+                  "N49a"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": []
+          },
+          "appearancePercent": {
+            "N6g": 45,
+            "N6h": 36,
+            "N49a": 38,
+            "N48a": 36
+          },
+          "battles": 3,
+          "counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "49b",
+          "floorNumbers": [
+            4,
+            5
+          ],
+          "pool": [
+            "N6h",
+            "N6i",
+            "N6e",
+            "N48a"
+          ],
+          "formation": {
+            "counts": {
+              "1": 45,
+              "2": 55
+            },
+            "patterns": [
+              {
+                "id": "49b-1",
+                "label": "B",
+                "count": 1,
+                "weight": 13,
+                "enemies": [
+                  "N6h"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49b-2",
+                "label": "C",
+                "count": 1,
+                "weight": 15,
+                "enemies": [
+                  "N6i"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49b-3",
+                "label": "D",
+                "count": 1,
+                "weight": 10,
+                "enemies": [
+                  "N6e"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49b-4",
+                "label": "F",
+                "count": 1,
+                "weight": 7,
+                "enemies": [
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49b-5",
+                "label": "B+F",
+                "count": 2,
+                "weight": 7,
+                "enemies": [
+                  "N6h",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49b-6",
+                "label": "C+F",
+                "count": 2,
+                "weight": 13,
+                "enemies": [
+                  "N6i",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49b-7",
+                "label": "D+F",
+                "count": 2,
+                "weight": 5,
+                "enemies": [
+                  "N6e",
+                  "N48a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49b-8",
+                "label": "B+C",
+                "count": 2,
+                "weight": 12,
+                "enemies": [
+                  "N6h",
+                  "N6i"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49b-9",
+                "label": "C+D",
+                "count": 2,
+                "weight": 12,
+                "enemies": [
+                  "N6i",
+                  "N6e"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "49b-10",
+                "label": "B+D",
+                "count": 2,
+                "weight": 6,
+                "enemies": [
+                  "N6h",
+                  "N6e"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": []
+          },
+          "appearancePercent": {
+            "N6h": 38,
+            "N6i": 52,
+            "N6e": 33,
+            "N48a": 32
+          },
+          "battles": 2,
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "fixedBattles": {},
+      "bounty": {
+        "id": "Q49-1",
+        "floorChance": {
+          "3": 0.5,
+          "5": 0.5
+        },
+        "escortCounts": {
+          "0": 70,
+          "1": 30
+        },
+        "escortsByFloor": {
+          "3": [
+            {
+              "enemies": [],
+              "weight": 100,
+              "count": 0
+            },
+            {
+              "enemies": [
+                "N6g"
+              ],
+              "weight": 50,
+              "count": 1
+            },
+            {
+              "enemies": [
+                "N6h"
+              ],
+              "weight": 50,
+              "count": 1
+            }
+          ],
+          "5": [
+            {
+              "enemies": [],
+              "weight": 100,
+              "count": 0
+            },
+            {
+              "enemies": [
+                "N6h"
+              ],
+              "weight": 100,
+              "count": 1
+            }
+          ]
+        },
+        "rewardGold": 50000,
+        "reference": "N6h",
+        "offerBaseChance": 0.08,
+        "offerWithLureChance": 0.23,
+        "expectedDeltaPerAcceptedAndWonOffer": {
+          "bodies": -0.25,
+          "baseExp": 420.115,
+          "baseAP": 94.92,
+          "eligibleExp": 2016.552,
+          "mana": 3,
+          "essence": 1.725,
+          "powder": 4,
+          "gear": -0.863,
+          "namedGear": 0.987,
+          "grossGold": 47692.903
+        },
+        "expectedNamedPerVisitBase": 0.08,
+        "expectedNamedPerVisitLure": 0.23,
+        "floors": [
+          3,
+          5
+        ],
+        "bountyEscorts": {
+          "49|Q49-1|3|all|0": [
+            [
+              [],
+              100
+            ]
+          ],
+          "49|Q49-1|3|all|1": [
+            [
+              [
+                "N6g"
+              ],
+              50
+            ],
+            [
+              [
+                "N6h"
+              ],
+              50
+            ]
+          ],
+          "49|Q49-1|5|all|0": [
+            [
+              [],
+              100
+            ]
+          ],
+          "49|Q49-1|5|all|1": [
+            [
+              [
+                "N6h"
+              ],
+              100
+            ]
+          ]
+        },
+        "expectedDeltaPerVisitBase": {
+          "bodies": -0.02,
+          "baseExp": 33.609,
+          "baseAP": 7.594,
+          "eligibleExp": 161.324,
+          "mana": 0.24,
+          "essence": 0.138,
+          "powder": 0.32,
+          "gear": -0.069,
+          "namedGear": 0.079,
+          "grossGold": 3815.432
+        },
+        "expectedDeltaPerVisitLure": {
+          "bodies": -0.057,
+          "baseExp": 96.626,
+          "baseAP": 21.832,
+          "eligibleExp": 463.807,
+          "mana": 0.69,
+          "essence": 0.397,
+          "powder": 0.92,
+          "gear": -0.198,
+          "namedGear": 0.227,
+          "grossGold": 10969.368
+        }
+      },
+      "gold": {
+        "rawRunIncome": 5960,
+        "incomeMul": 1,
+        "goldShare": 1,
+        "bossGoldMul": 4,
+        "goldScale": 10,
+        "battleGoldMultiplier": 1.2
+      },
+      "xpMultiplier": {
+        "normal": 4.8,
+        "boss": 2.8,
+        "provisional": true
+      },
+      "expectedFullClearNoBounty": {
+        "bodies": 7.75,
+        "normalBattles": 5,
+        "bossClassBattles": 0,
+        "baseExp": 1498.95,
+        "baseAP": 351.28,
+        "eligibleExp": 7194.96,
+        "mana": 3.1,
+        "essence": 2.325,
+        "powder": 5,
+        "gear": 15.052,
+        "namedGear": 0.052,
+        "goldBudget": 7.75,
+        "essenceByFamily": {
+          "beast_dragon": 0.921,
+          "machine": 0.552,
+          "ice": 0.342,
+          "wind": 0.312,
+          "earth": 0.198
+        },
+        "encountered": {
+          "N6g": 1.35,
+          "N6h": 1.84,
+          "N49a": 1.14,
+          "N48a": 1.72,
+          "N6i": 1.04,
+          "N6e": 0.66
+        },
+        "grossGoldBeforeRounding": 71520,
+        "normalGoldPerEnemy": 9228.387,
+        "fixedBossGoldPerEnemy": 36913.548,
+        "expAtCurrentUnconfiguredHighStar": 1498.95
+      },
+      "fixedBattleRuntimeCandidates": {}
+    },
+    {
+      "key": "50",
+      "star": 9,
+      "name": "吹雪の双関",
+      "battles": 2,
+      "letterMap": {},
+      "sections": [],
+      "fixedBattles": {
+        "1": [
+          "M50-1"
+        ],
+        "2": [
+          "B50-1"
+        ]
+      },
+      "bounty": null,
+      "gold": {
+        "rawRunIncome": 9240,
+        "incomeMul": 0.65,
+        "goldShare": 1,
+        "bossGoldMul": 4,
+        "goldScale": 10,
+        "battleGoldMultiplier": 1.2
+      },
+      "xpMultiplier": {
+        "normal": 4.8,
+        "boss": 2.8,
+        "provisional": true
+      },
+      "expectedFullClearNoBounty": {
+        "bodies": 2,
+        "normalBattles": 0,
+        "bossClassBattles": 2,
+        "baseExp": 1900,
+        "baseAP": 170,
+        "eligibleExp": 6120,
+        "mana": 5.3,
+        "essence": 3.3,
+        "powder": 8,
+        "gear": 2.65,
+        "namedGear": 1.1,
+        "goldBudget": 8,
+        "essenceByFamily": {
+          "spirit": 1.2,
+          "wing_bug": 2.1
+        },
+        "encountered": {
+          "M50-1": 1,
+          "B50-1": 1
+        },
+        "grossGoldBeforeRounding": 72072,
+        "normalGoldPerEnemy": 9009,
+        "fixedBossGoldPerEnemy": 36036,
+        "expAtCurrentUnconfiguredHighStar": 1900
+      },
+      "fixedBattleRuntimeCandidates": {
+        "1": {
+          "boss": "M50-1",
+          "enemies": [
+            "M50-1"
+          ],
+          "displayOrder": [
+            "M50-1"
+          ]
+        },
+        "2": {
+          "boss": "B50-1",
+          "enemies": [
+            "B50-1"
+          ],
+          "displayOrder": [
+            "B50-1"
+          ]
+        }
+      }
+    },
+    {
+      "key": "51",
+      "star": 10,
+      "name": "砕氷の闘殿",
+      "battles": 5,
+      "letterMap": {
+        "A": "N6h",
+        "B": "N6j",
+        "C": "N6k",
+        "D": "N51a",
+        "E": "N51b",
+        "F": "N49a"
+      },
+      "sections": [
+        {
+          "id": "51a",
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "N6h",
+            "N6j",
+            "N51a",
+            "N51b"
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 65
+            },
+            "patterns": [
+              {
+                "id": "51a-1",
+                "label": "A",
+                "count": 1,
+                "weight": 11,
+                "enemies": [
+                  "N6h"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51a-2",
+                "label": "B",
+                "count": 1,
+                "weight": 10,
+                "enemies": [
+                  "N6j"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51a-3",
+                "label": "D",
+                "count": 1,
+                "weight": 14,
+                "enemies": [
+                  "N51a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51a-4",
+                "label": "A+E",
+                "count": 2,
+                "weight": 12,
+                "enemies": [
+                  "N6h",
+                  "N51b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51a-5",
+                "label": "B+E",
+                "count": 2,
+                "weight": 12,
+                "enemies": [
+                  "N6j",
+                  "N51b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51a-6",
+                "label": "D+E",
+                "count": 2,
+                "weight": 16,
+                "enemies": [
+                  "N51a",
+                  "N51b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51a-7",
+                "label": "A+D",
+                "count": 2,
+                "weight": 9,
+                "enemies": [
+                  "N6h",
+                  "N51a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51a-8",
+                "label": "B+D",
+                "count": 2,
+                "weight": 10,
+                "enemies": [
+                  "N6j",
+                  "N51a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51a-9",
+                "label": "A+B",
+                "count": 2,
+                "weight": 6,
+                "enemies": [
+                  "N6h",
+                  "N6j"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": []
+          },
+          "appearancePercent": {
+            "N6h": 38,
+            "N6j": 38,
+            "N51a": 49,
+            "N51b": 40
+          },
+          "battles": 2,
+          "counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "51b",
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "N6j",
+            "N6k",
+            "N51b",
+            "N49a"
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 65
+            },
+            "patterns": [
+              {
+                "id": "51b-1",
+                "label": "B",
+                "count": 1,
+                "weight": 12,
+                "enemies": [
+                  "N6j"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51b-2",
+                "label": "C",
+                "count": 1,
+                "weight": 12,
+                "enemies": [
+                  "N6k"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51b-3",
+                "label": "F",
+                "count": 1,
+                "weight": 11,
+                "enemies": [
+                  "N49a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51b-4",
+                "label": "B+E",
+                "count": 2,
+                "weight": 12,
+                "enemies": [
+                  "N6j",
+                  "N51b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51b-5",
+                "label": "C+E",
+                "count": 2,
+                "weight": 10,
+                "enemies": [
+                  "N6k",
+                  "N51b"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51b-6",
+                "label": "E+F",
+                "count": 2,
+                "weight": 14,
+                "enemies": [
+                  "N51b",
+                  "N49a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51b-7",
+                "label": "C+F",
+                "count": 2,
+                "weight": 11,
+                "enemies": [
+                  "N6k",
+                  "N49a"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51b-8",
+                "label": "B+C",
+                "count": 2,
+                "weight": 10,
+                "enemies": [
+                  "N6j",
+                  "N6k"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "51b-9",
+                "label": "B+F",
+                "count": 2,
+                "weight": 8,
+                "enemies": [
+                  "N6j",
+                  "N49a"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": []
+          },
+          "appearancePercent": {
+            "N6j": 42,
+            "N6k": 43,
+            "N51b": 36,
+            "N49a": 44
+          },
+          "battles": 2,
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "fixedBattles": {
+        "5": [
+          "B51-1"
+        ]
+      },
+      "bounty": null,
+      "gold": {
+        "rawRunIncome": 14310,
+        "incomeMul": 1,
+        "goldShare": 1,
+        "bossGoldMul": 4,
+        "goldScale": 10,
+        "battleGoldMultiplier": 1.2
+      },
+      "xpMultiplier": {
+        "normal": 4.8,
+        "boss": 2.8,
+        "provisional": true
+      },
+      "expectedFullClearNoBounty": {
+        "bodies": 7.6,
+        "normalBattles": 4,
+        "bossClassBattles": 1,
+        "baseExp": 3754.68,
+        "baseAP": 530.08,
+        "eligibleExp": 14222.464,
+        "mana": 6.14,
+        "essence": 4.08,
+        "powder": 9,
+        "gear": 13.65,
+        "namedGear": 0.65,
+        "goldBudget": 10.6,
+        "essenceByFamily": {
+          "machine": 3.522,
+          "earth": 0.294,
+          "ice": 0.264
+        },
+        "encountered": {
+          "N6h": 0.76,
+          "N6j": 1.6,
+          "N51a": 0.98,
+          "N51b": 1.52,
+          "N6k": 0.86,
+          "N49a": 0.88,
+          "B51-1": 1
+        },
+        "grossGoldBeforeRounding": 171720,
+        "normalGoldPerEnemy": 16200,
+        "fixedBossGoldPerEnemy": 64800,
+        "expAtCurrentUnconfiguredHighStar": 3754.68
+      },
+      "fixedBattleRuntimeCandidates": {
+        "5": {
+          "boss": "B51-1",
+          "enemies": [
+            "B51-1"
+          ],
+          "displayOrder": [
+            "B51-1"
+          ]
+        }
+      }
+    }
+  ],
+  "validation": {
+    "siteCount": 6,
+    "battleCount": 25,
+    "newCount": 25,
+    "reuseCount": 3,
+    "normalPatternCount": 97
+  }
+}
