@@ -1,0 +1,45 @@
+name: Growth gear-level requirements pilot
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/growth-723-gate-pilot.yml'
+      - 'game/verification/growth-723/gate-pilot.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        policy: [standard, tactical]
+        rate: [80, 65]
+        gate: [off, band, band-minus-2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay paired natural growth with the current roster
+        env:
+          POLICY: ${{ matrix.policy }}
+          RATE: ${{ matrix.rate }}
+          GATE: ${{ matrix.gate }}
+          EQ_DISPOSABLE_CHECKOUT: '1'
+        run: |
+          mkdir -p artifacts
+          for seed in 1501 1502; do
+            node game/verification/growth-723/gate-pilot.mjs "$POLICY" "$RATE" "$GATE" "$seed" "artifacts/$seed.json"
+            git diff --exit-code -- game/js/character.js
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: growth723-gate-${{ matrix.policy }}-${{ matrix.rate }}-${{ matrix.gate }}
+          path: artifacts/*.json
+          if-no-files-found: error

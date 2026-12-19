@@ -1,0 +1,8 @@
+case,accuracy,seed,star,entry_battle,entry_levels,boss_clear_battle,boss_clear_levels,total_battles,dungeon_questions,wins,wipes,arena_first_lv,arena_first_win_dungeon_battles
+standard,0.8,91501,1,1,1;1;1;1;1;1,9,8;8;8;8;8;8,24,241,24,0,12,15
+standard,0.8,91501,2,16,12;12;12;12;12;12,,,24,241,24,0,12,15
+standard,0.8,91501,3,,,,,24,241,24,0,12,15
+standard,0.8,91501,4,,,,,24,241,24,0,12,15
+standard,0.8,91501,5,,,,,24,241,24,0,12,15
+standard,0.8,91501,6,,,,,24,241,24,0,12,15
+standard,0.8,91501,7,,,,,24,241,24,0,12,15
