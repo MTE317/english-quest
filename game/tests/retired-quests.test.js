@@ -1,126 +1,95 @@
-import { readLegacyRulesJson } from './helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { loadCsv } from '../js/data.js';
-import { buildGameData, GAME_FILES } from '../js/gamedata.js';
+import { GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
-import { GameSession, LEGACY_SAVE_VERSION } from '../js/save.js';
-import { SAVE_KEY } from '../js/storage.js';
-import { createBattle, makeEnemy } from '../js/battle.js';
-import { MemoryStorage, readCsv, readJson } from './helpers.js';
+import { GameSession } from '../js/save.js';
+import { LEARNING_KEY } from '../js/storage.js';
+import { startRun, startNextBattle } from '../js/dungeon.js';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
+import { MemoryStorage } from './helpers.js';
 
-const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
-  [key, name.endsWith('.json') ? readLegacyRulesJson(name) : readCsv(name).rows])));
+const data = await loadLiveData();
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
-const rewards = game => structuredClone({ gold: game.gold, points: game.rankPoints,
-  materials: game.storage.materials, retired: game.retiredQuestChains });
+const retired = {
+  chains: { chain_01_1: { step: 3 }, chain_02_1: { step: 2, claimed: true } },
+  retiredQuestChains: { chain_03_1: { settlement: { gold: 5000 } } },
+  questRetirementVersion: 1,
+  quests: [{ type: 'hunt', depositPaid: 1000 }],
+  board: [{ rewardGold: 10000 }], specialQuest: { depositPaid: 500 },
+  questBoardByArea: { old: [] }, questBoardUsed: [], questBoardArea: 'old',
+  explorationStories: { old: { claimed: false } }, loan: 111, overdue: 200,
+};
+function inject(game) {
+  Object.assign(game, structuredClone(retired));
+  game.worldJourney.archivedQuests = [{ depositPaid: 500 }];
+}
+function assertClean(game) {
+  for (const key of Object.keys(retired)) assert.equal(Object.hasOwn(game, key), false, key);
+  assert.equal(Object.hasOwn(game.worldJourney, 'archivedQuests'), false);
+}
+const rewards = game => structuredClone({gold: game.gold, materials: game.storage.materials,
+  gear: game.storage.gear, items: game.items, notices: game.notices});
 
-test('旧ローダーが必須CSVを取得しても空の一覧として読み込める', async t => {
-  t.mock.method(globalThis, 'fetch', async url => {
-    try { return new Response(await readFile(new URL(url)), { status: 200 }); }
-    catch (error) {
-      if (error.code === 'ENOENT') return new Response('', { status: 404 });
-      throw error;
-    }
-  });
+test('旧ブラウザー用の空CSVは維持するが、現在のゲームローダーとマスターは依頼を持たない', async t => {
+  t.mock.method(globalThis, 'fetch', async url => new Response(await readFile(new URL(url)), { status: 200 }));
   const result = await loadCsv('quest_chains.csv');
   assert.deepEqual(result.header, ['id', 'star', 'title', 'steps', 'reward']);
   assert.deepEqual(result.rows, []);
   assert.deepEqual(result.errors, []);
   assert.equal(GAME_FILES.questChains, undefined);
   assert.equal(data.questChains, undefined);
+  assert.equal(data.ranks.length, 0);
 });
 
-test('新規ゲームの再読込では旧依頼の報酬や履歴を追加しない', () => {
+test('公開データの新規・旧依頼の混入時の町セーブ：補償なし、再読込後も廃止データを生成しない', () => {
   const storage = new MemoryStorage();
   const session = new GameSession({ storage });
-  session.startNew(fresh());
+  assert.ok(session.startNew(fresh()));
+  assertClean(session.game);
   const before = rewards(session.game);
+  inject(session.game);
+  assert.ok(session.save());
   for (let i = 0; i < 3; i++) {
     session.load();
     normalizeGame(data, session.game, session.run);
-    session.save();
+    assertClean(session.game);
     assert.deepEqual(rewards(session.game), before);
+    assert.ok(session.save());
   }
 });
 
-test('旧24依頼の未受領・受領済み・途中進行は保存と再読込をまたいで一度だけ精算する', () => {
-  for (const claimed of [false, true]) for (const completed of [false, true]) {
-    const storage = new MemoryStorage();
-    const session = new GameSession({ storage });
-    const game = fresh();
-    game.chains = Object.fromEntries(Array.from({ length: 24 }, (_, i) => {
-      const rank = Math.floor(i / 2) + 1;
-      return [`chain_${String(rank).padStart(2, '0')}_${i % 2 + 1}`,
-        { step: completed ? (rank <= 4 ? 3 : rank <= 8 ? 4 : 5) : 2, claimed, progress: 0 }];
-    }));
-    session.startNew(game);
-    normalizeGame(data, session.game);
-    session.save();
-    const settled = rewards(session.game);
-    assert.equal(Object.keys(settled.retired).length, 24);
-    assert.equal(session.game.chains, undefined);
-    assert.equal(settled.gold > game.gold, !claimed);
-    for (let i = 0; i < 3; i++) {
-      session.load();
-      normalizeGame(data, session.game);
-      session.save();
-      assert.deepEqual(rewards(session.game), settled);
-    }
-  }
-});
-
-test('旧遠征の現在値と復元元を精算し、全滅では遠征中の進行分だけを巻き戻す', () => {
+test('公開データの戦闘中・復元元の廃止データを除去しても戦闘再開と学習履歴を保護する', () => {
   const storage = new MemoryStorage();
+  const learning = JSON.stringify({v: 2, words: {word1: [1,2,3,4,1,0,1,1,1]}});
+  storage.setItem(LEARNING_KEY, learning);
   const setup = new GameSession({ storage });
-  const game = fresh();
-  game.chains = { chain_01_1: { step: 2, progress: 0 } };
-  setup.startNew(game);
-  setup.enterDungeon({ dungeonId: 'mossy_cave' });
-
-  // 前の戦闘で進んだ依頼と、次の戦闘開始時点を含む、旧版の保存済みチェックポイント。
-  const payload = JSON.parse(storage.getItem(SAVE_KEY));
-  payload.version = 2;
-  payload.game.chains.chain_01_1.step = 3;
-  payload.run.floor = 2;
-  payload.run.battlesDone = 1;
-  payload.run.battle = createBattle(data, payload.game, { enemies: [makeEnemy(data, 'slime')], seed: 42 });
-  const raw = JSON.stringify(payload);
-  storage.setItem(SAVE_KEY, raw);
-  const battle = JSON.parse(raw).run.battle;
-
-  const session = new GameSession({ storage });
-  assert.equal(session.state.version, LEGACY_SAVE_VERSION);
-  assert.equal(session.game.chains.chain_01_1.step, 3);
-  assert.equal(session.run.snapshot.chains.chain_01_1.step, 2);
-  normalizeGame(data, session.game, session.run);
-  assert.deepEqual(session.run.battle, battle);
-  assert.equal(session.game.chains, undefined);
-  assert.equal(session.run.snapshot.chains, undefined);
-  const current = rewards(session.game), snapshot = rewards(session.run.snapshot);
-  assert.ok(current.gold > snapshot.gold);
-  assert.ok(current.points > snapshot.points);
-  assert.equal(current.retired.chain_01_1.step, 3);
-  assert.equal(snapshot.retired.chain_01_1.step, 2);
-
-  // 旧戦闘中の通常保存は拒否される。再読込時は同じ精算額になり、二重受領しない。
-  assert.equal(session.save(), false);
-  assert.equal(storage.getItem(SAVE_KEY), raw);
+  assert.ok(setup.startNew(fresh()));
+  startRun(data, setup, { dungeonId: 'map1_grassland', stoneId: '00', seed: 192 });
+  startNextBattle(data, setup);
+  assert.ok(setup.run.battle);
+  const battle = structuredClone(setup.run.battle);
+  const current = rewards(setup.game), snapshot = rewards(setup.run.snapshot);
+  inject(setup.game);
+  inject(setup.run.snapshot);
+  assert.ok(setup.save());
+  const s = new GameSession({ storage });
+  normalizeGame(data, s.game, s.run);
+  assertClean(s.game);
+  assertClean(s.run.snapshot);
+  assert.deepEqual(rewards(s.game), current);
+  assert.deepEqual(rewards(s.run.snapshot), snapshot);
+  assert.deepEqual(s.run.battle, battle);
+  assert.ok(s.save());
   const resumed = new GameSession({ storage });
   normalizeGame(data, resumed.game, resumed.run);
-  assert.deepEqual(resumed.run.battle, battle);
-  assert.deepEqual(rewards(resumed.game), current);
-  assert.deepEqual(rewards(resumed.run.snapshot), snapshot);
-  resumed.endBattle(); // 戦闘を終えたチェックポイントでは、適用済みの精算を保存する。
-  const finished = new GameSession({ storage });
-  normalizeGame(data, finished.game, finished.run);
-  assert.deepEqual(rewards(finished.game), current);
-  assert.deepEqual(rewards(finished.run.snapshot), snapshot);
-
-  finished.wipe();
+  assertClean(resumed.game);
+  assertClean(resumed.run.snapshot);
+  resumed.wipe(town => normalizeGame(data, town));
+  assert.equal(resumed.run, null);
   const town = new GameSession({ storage });
   normalizeGame(data, town.game);
-  assert.equal(town.run, null);
-  assert.deepEqual(rewards(town.game), snapshot);
+  assertClean(town.game);
+  assert.equal(storage.getItem(LEARNING_KEY), learning);
 });

@@ -198,38 +198,41 @@ export function ensureWorldJourney(data, game) {
   if (data.worldRoutes.version === 2) migrateRegion1(data, game);
   if (!game.worldJourney) {
     game.worldJourney = { version: data.worldRoutes.version, ...(layout ? { layout } : {}), stones: [data.worldRoutes.startStone], seen: [], visited: [], exits: [], paths: [] };
-    // 旧地域の依頼は行き先ごとに新しい候補へ対応付け、受注料と進捗を維持する。
-    const archived = [];
-    for (const quest of game.quests ?? []) {
-      const old = quest.dungeonId;
-      if (worldNode(data, old) || (!old && quest.type === 'gather')) continue;
-      // 達成済みの契約は旧行き先のまま報告できる。
-      if (quest.type !== 'gather' && quest.progress >= quest.count) continue;
-      const matches = n => quest.targetMode === 'dungeon' ? n.source === old
-        : quest.type === 'boss' ? n.bossId === quest.target
-        : quest.type === 'bounty' ? false
-        : quest.type === 'gather' ? n.pool.some(id => quest.materialIds?.includes(data.monsters.get(id)?.materialCommon))
-        : n.pool.includes(quest.target);
-      const published = data.worldRoutes.nodes.filter(n => !n.pending);
-      const node = published.find(n => n.source === old && matches(n)) ?? published.find(matches);
-      if (node) {
-        quest.dungeonId = node.id;
-        quest.destinationIds = [node.id];
-        if (quest.targetMode === 'dungeon') { quest.target = node.id; quest.targetIds = [...node.pool]; }
-      } else {
-        archived.push(quest);
-        game.gold += Math.max(0, Number(quest.depositPaid) || 0);
+    // 旧ランクを使用する比較用 fixture に限る。公開版では依頼・掲示を生成しない。
+    if (data.ranks?.length) {
+      // 旧地域の依頼は行き先ごとに新しい候補へ対応付け、受注料と進捗を維持する。
+      const archived = [];
+      for (const quest of game.quests ?? []) {
+        const old = quest.dungeonId;
+        if (worldNode(data, old) || (!old && quest.type === 'gather')) continue;
+        // 達成済みの契約は旧行き先のまま報告できる。
+        if (quest.type !== 'gather' && quest.progress >= quest.count) continue;
+        const matches = n => quest.targetMode === 'dungeon' ? n.source === old
+          : quest.type === 'boss' ? n.bossId === quest.target
+          : quest.type === 'bounty' ? false
+          : quest.type === 'gather' ? n.pool.some(id => quest.materialIds?.includes(data.monsters.get(id)?.materialCommon))
+          : n.pool.includes(quest.target);
+        const published = data.worldRoutes.nodes.filter(n => !n.pending);
+        const node = published.find(n => n.source === old && matches(n)) ?? published.find(matches);
+        if (node) {
+          quest.dungeonId = node.id;
+          quest.destinationIds = [node.id];
+          if (quest.targetMode === 'dungeon') { quest.target = node.id; quest.targetIds = [...node.pool]; }
+        } else {
+          archived.push(quest);
+          game.gold += Math.max(0, Number(quest.depositPaid) || 0);
+        }
       }
+      if (archived.length) {
+        game.worldJourney.archivedQuests = structuredClone(archived);
+        game.quests = game.quests.filter(q => !archived.includes(q));
+        game.notices ??= [];
+        game.notices.push(`地図の更新に伴い、行き先を移せない依頼${archived.length}件を終了しました。預かり済みの保証金は全額返還し、契約記録は保存しました。`);
+      }
+      // 未受注の旧掲示を更新する。
+      game.board = null;
+      delete game.specialQuest;
     }
-    if (archived.length) {
-      game.worldJourney.archivedQuests = structuredClone(archived);
-      game.quests = game.quests.filter(q => !archived.includes(q));
-      game.notices ??= [];
-      game.notices.push(`地図の更新に伴い、行き先を移せない依頼${archived.length}件を終了しました。預かり済みの保証金は全額返還し、契約記録は保存しました。`);
-    }
-    // 未受注の旧掲示を更新する。
-    game.board = null;
-    delete game.specialQuest;
   }
   const map = game.worldJourney;
   for (const key of ['stones', 'seen', 'visited', 'exits', 'paths', 'shards']) map[key] = [...new Set(map[key] ?? [])];

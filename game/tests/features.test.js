@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
-import { createNewGame, normalizeGame } from '../js/game-state.js';
+import { createNewGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { makeEnemy, createBattle, setPending, resolvePending, skillMp } from '../js/battle.js';
 import { makeGear } from '../js/character.js';
@@ -108,28 +108,6 @@ test('季節の敵と賞金首は連続クエスト廃止後も出現する', ()
   const eliteEnemies = makeEncounter(realGameData({ world: true }), 'world_a', 1, () => 0, { elites: true });
   assert.equal(eliteEnemies.filter(e => e.eliteId).length, 1);
   assert.equal(data.questChains, undefined);
-});
-
-test('旧連続クエストの達成履歴と未受領の進行分は一度だけ精算する', () => {
-  const g = game(), gold = g.gold, points = g.rankPoints;
-  g.chains = {
-    chain_01_1: { step: 3, progress: 0 },
-    chain_02_1: { step: 2, progress: 0, awaitingAcceptance: true },
-    chain_03_1: { step: 3, claimed: true },
-    chain_04_1: { step: 1 },
-  };
-  normalizeGame(data, g);
-  assert.equal(g.chains, undefined);
-  assert.equal(Object.keys(g.retiredQuestChains).length, 4);
-  assert.equal(g.retiredQuestChains.chain_03_1.settlement.gold, 0);
-  assert.equal(g.retiredQuestChains.chain_04_1.settlement.gold, 0);
-  assert.equal(g.gold, gold + data.economy.get(1).run_income * 2 + data.economy.get(2).run_income);
-  assert.equal(g.rankPoints, points + 5 + 3);
-  const materialCount = Object.values(g.storage.materials).reduce((sum, amount) => sum + amount, 0);
-  assert.ok(materialCount >= 4);
-  const snapshot = structuredClone({ gold: g.gold, rankPoints: g.rankPoints, materials: g.storage.materials, retired: g.retiredQuestChains });
-  normalizeGame(data, g);
-  assert.deepEqual({ gold: g.gold, rankPoints: g.rankPoints, materials: g.storage.materials, retired: g.retiredQuestChains }, snapshot);
 });
 
 test('場面の4択と空欄の4択は正解を一つだけ含む', () => {

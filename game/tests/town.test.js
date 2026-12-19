@@ -16,7 +16,7 @@ const party = ['warrior', 'knight', 'black_mage', 'white_mage', 'thief', 'bard']
 const fresh = () => { const game = createNewGame(data, party); game.cleared = { windward_plain: 1, sunlit_forest: 1 }; return game; };
 const rng = () => seededRng({ rng: 9 });
 
-test('銀行廃止で旧融資と会費滞納を所持金から引かずに清算する', () => {
+test('廃止済みの銀行・会費滞納の記録を所持金に影響させず除去する', () => {
   const g = fresh();
   g.gold = 5;
   g.overdue = 300;
@@ -26,7 +26,7 @@ test('銀行廃止で旧融資と会費滞納を所持金から引かずに清�
   assert.equal(g.loan, undefined);
   assert.equal(g.gold, 5);
   normalizeGame(data, g);
-  assert.equal(g.notices.filter(note => note.includes('銀行の廃止')).length, 1);
+  assert.equal(g.notices.filter(note => note.includes('銀行の廃止')).length, 0);
   assert.equal(calendarOf(data, 31).month, 2);
   assert.equal(calendarOf(data, 1).season.id, 'spring');
 });

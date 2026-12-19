@@ -53,7 +53,6 @@ export function migrateGold(data, game, run = null) {
       for (const key of ['rewardGold','depositGold','depositPaid']) field(q,key);
     }
     field(game.runeRetirement,'gold');
-    for (const record of Object.values(game.retiredQuestChains ?? {})) field(record.settlement,'gold');
     game.goldVersion = version;
     game.notices ??= [];
     game.notices.push(`ゴールドの単位を変更し、所持金・保存済みの契約額を${scale}倍に換算しました。過去のお知らせの金額は変更前の単位です。`);

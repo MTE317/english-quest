@@ -16,7 +16,7 @@ test('Gの丸めは小額10・5桁100・6桁1000単位、正の見積は0にな�
  assert.equal(a.items.get('potion').price,150);assert.equal(data.monsters.size,1032+readCsv('map1_monsters.csv').rows.length);assert.equal(loadData({worldLayout:'region1'}).monsters.size,1032);
 });
 
-test('旧所持金・全契約・返還マーカーを正確に10倍、旧借入を解消し再正規化で不変',()=>{
+test('旧所持金・比較用契約・刻印返還マーカーを正確に10倍、旧借入の記録を除き再正規化で不変',()=>{
  const g=fresh();delete g.goldVersion;g.gold=12345;g.loan=111;
  const q={uid:77,rewardGold:12345,depositGold:53,depositPaid:53};
  g.board=[{...q}];g.quests=[{...q}];g.specialQuest={...q};g.questBoardByArea={old:[{...q}]};
@@ -26,7 +26,7 @@ test('旧所持金・全契約・返還マーカーを正確に10倍、旧借入
  for(const q of [g.board[0],g.quests[0],g.specialQuest,g.questBoardByArea.old[0]]){
   assert.equal(q.rewardGold,123450);assert.equal(q.depositPaid,530);assert.equal(q.goldLegacyContract,true);
  }
- assert.equal(g.runeRetirement.gold,70000);assert.equal(g.retiredQuestChains.old.settlement.gold,170);
+ assert.equal(g.runeRetirement.gold,70000);assert.equal(g.retiredQuestChains,undefined);
  assert.deepEqual(g.party,party);const once=structuredClone(g);normalizeGame(data,g);assert.deepEqual(g,once);
 });
 
@@ -38,7 +38,7 @@ test('遠征中の現在・復元元・獲得額を独立換算し、保存・�
  const s=new GameSession({storage:mem});normalizeGame(data,s.game,s.run);
  assert.equal(s.game.gold,10370);assert.equal(s.game.loan,undefined);assert.equal(s.run.snapshot.loan,undefined);assert.equal(s.run.snapshot.gold,10000);assert.deepEqual(s.run.earned,{gold:370,xp:80});assert.equal(s.run.expeditionFee,120);assert.equal(s.run.explorationNotices[0].gold,230);
  s.wipe();normalizeGame(data,s.game);assert.equal(s.game.gold,10000);assert.equal(s.game.loan,undefined);
- assert.equal(s.game.notices.filter(note => note.includes('銀行の廃止')).length, 1);
+ assert.equal(s.game.notices.filter(note => note.includes('銀行の廃止')).length, 0);
  const modern=new GameSession({storage:new MemoryStorage()});modern.startNew(fresh());modern.enterDungeon({dungeonId:'mossy_cave'},r=>r.earned={gold:370,xp:8});normalizeGame(data,modern.game,modern.run);assert.equal(modern.run.earned.gold,370);
 });
 

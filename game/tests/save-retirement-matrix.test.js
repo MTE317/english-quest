@@ -13,7 +13,7 @@ const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_c
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const site=data.worldRoutes.nodes[0].id;
 const reopen=storage=>new GameSession({storage});
-test('MND追加前のv4遠征：旧依頼と旧装備店は別々の時点で一度だけ精算する',()=>{
+test('MND追加前のv4遠征：旧装備店の補償は帰還時に一度だけ行う',()=>{
   const storage=new MemoryStorage();
   const learning=JSON.stringify({v:2,words:{word1:[1,2,3,4,1,0,1,1,1]}});
   storage.setItem(LEARNING_KEY,learning);
@@ -26,17 +26,15 @@ test('MND追加前のv4遠征：旧依頼と旧装備店は別々の時点で一
   g.rank='E+';
   delete g.rankJobOfferingVersion;
   delete g.healingRulesGeneration;
-  delete g.questRetirementVersion;
   delete g.equipmentTransition;
-  g.quests=[{type:'hunt',depositPaid:100}];
   g.facilities.equipment_shop=2;
   setup.startNew(g);
   startRun(data,setup,{dungeonId:site,stoneId:'00',seed:11});
   startNextBattle(data,setup);
   const s=reopen(storage);
   normalizeGame(data,s.game,s.run);
-  assert.equal(s.game.gold,originalGold+100);
-  assert.equal(s.run.snapshot.gold,originalGold+100);
+  assert.equal(s.game.gold,originalGold);
+  assert.equal(s.run.snapshot.gold,originalGold);
   assert.equal(s.game.equipmentTransition,undefined);
   assert.equal(s.run.snapshot.equipmentTransition,undefined);
   assert.equal(s.run.battle.healingRulesGeneration,undefined);
@@ -46,15 +44,15 @@ test('MND追加前のv4遠征：旧依頼と旧装備店は別々の時点で一
   assert.equal(s.save(),true);
   const resumed=reopen(storage);
   normalizeGame(data,resumed.game,resumed.run);
-  assert.equal(resumed.game.gold,originalGold+100);
+  assert.equal(resumed.game.gold,originalGold);
   resumed.wipe(town=>normalizeGame(data,town));
   const after=reopen(storage);
-  assert.equal(after.game.gold,originalGold+100+3000);
+  assert.equal(after.game.gold,originalGold+3000);
   assert.equal(after.game.healingRulesGeneration,1);
   assert.ok(after.game.unlockedJobs.includes('samurai'));
   assert.deepEqual(after.game.storage.gear.find(x=>x.uid===legacyGear.uid),legacyGear);
   normalizeGame(data,after.game);
-  assert.equal(after.game.gold,originalGold+3100);
+  assert.equal(after.game.gold,originalGold+3000);
   assert.equal(storage.getItem(LEARNING_KEY),learning);
   assert.ok(storage.getItem(SAVE_V4_KEY));
 });
@@ -66,6 +64,6 @@ test('現行v4は新式を保存し、旧補償を再支給しない',()=>{
   normalizeGame(data,loaded.game,loaded.run);
   assert.equal(loaded.run.battle.healingRulesGeneration,1);
   assert.equal(loaded.game.gold,g.gold);
-  assert.equal(loaded.game.questRetirementVersion,1);
-  assert.equal(loaded.run.snapshot.questRetirementVersion,1);
+  assert.equal(loaded.game.questRetirementVersion,undefined);
+  assert.equal(loaded.run.snapshot.questRetirementVersion,undefined);
 });
