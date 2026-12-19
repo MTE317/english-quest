@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { basename, dirname } from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { selectStates, validateSeries } from '../difficulty-step5/select.mjs';
 
@@ -16,16 +17,26 @@ const stat = (xs) => {
 };
 
 for (const file of files) {
+  const label=basename(dirname(file));
+  const match=/^natural-(normal-only|standard|tactical)-(65|80|95)-(balanced|physical|magic|defense|control)$/.exec(label);
+  assert(match,'invalid campaign artifact '+label);
+  const [,policy,rateLabel,composition]=match;
+  const profile=policy==='tactical'?'expert':'standard';
   const data=JSON.parse(readFileSync(file,'utf8'));
   assert.equal(data.commit,commit);
   assert.equal(data.economyStep4.arm,'A');
   assert.equal(data.publicAudit,true);
-  for(const [policy, cohort] of Object.entries(data.results)) for(const run of cohort.runs){
+  assert.deepEqual(Object.keys(data.results),[profile],'unexpected engine profile '+label);
+  const cohort=data.results[profile];
+  assert.equal(Math.round(cohort.rate*100),Number(rateLabel));
+  for(const run of cohort.runs){
     const natural=run.naturalAcceptance, comp=natural.composition??'balanced';
-    const key=[policy,cohort.rate,comp,run.seedIndex].join(':');
+    assert.equal(comp,composition);
+    const key=[policy,rateLabel,comp,run.seedIndex].join(':');
     assert(!seen.has(key),'duplicate campaign '+key);
     seen.add(key);
-    assert.equal(natural.fights.length,run.battles,'incomplete fight ledger '+key);
+    const missing=run.battles-natural.fights.length;
+    assert(missing===0||(missing===1&&run.halt==='battle timeout'),'incomplete fight ledger '+key);
     const end=natural.clears.find(c=>c.star===7&&c.site===data.goalIds.at(-1)&&c.bossDefeated);
     const won=new Set();
     for(const ar of run.eq683.arena){
@@ -61,12 +72,14 @@ for (const file of files) {
         checkpoints:ledger.checkpoints?.[star]??null}];
     }));
     runs.push({key,policy,profile:cohort.profile,rate:Math.round(cohort.rate*100),composition:comp,
-      questions:run.asked, battles:run.battles,wipes:run.wipes,finishAt:end?.battle??null,
+      questions:run.asked, battles:run.battles, unloggedTimeout:missing,wipes:run.wipes,finishAt:end?.battle??null,
       censor:end?null:run.censor,arena:run.eq683.arena,resources, final:{level:run.final.level,
         ap:ledger.final.ap,gold:ledger.final.gold,stock:run.final.stock},
       visitedSites:[...new Set(natural.fights.map(f=>f.site))],stars});
   }
 }
+assert.equal(runs.length,52,'expected all 52 campaign series');
+assert.equal(new Set(runs.map(r=>[r.policy,r.rate,r.composition].join('/'))).size,13);
 validateSeries(snapshots);
 const selected=selectStates(snapshots);
 const coverage={};

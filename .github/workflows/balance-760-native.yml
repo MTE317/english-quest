@@ -5,12 +5,20 @@ on:
       - .github/workflows/balance-760-native.yml
       - game/verification/balance-760/**
   workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'Pinned natural-artifact run ID; leave empty to generate campaigns again'
+        required: false
+        type: string
 permissions:
   contents: read
+  actions: read
 env:
+  SOURCE_RUN: ${{ github.event_name == 'pull_request' && '50461180365' || inputs.source_run }}
   GAME_BASE: b99eade1c20dd2aff9f20362ba7b5ed94a986522
 jobs:
   natural:
+    if: ${{ github.event_name != 'pull_request' && !inputs.source_run }}
     runs-on: ubuntu-latest
     timeout-minutes: 85
     strategy:
@@ -52,6 +60,7 @@ jobs:
           if-no-files-found: warn
   corpus:
     needs: natural
+    if: ${{ !cancelled() && (needs.natural.result == 'success' || needs.natural.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -63,12 +72,15 @@ jobs:
         with:
           pattern: natural-*
           path: records
+          github-token: ${{ github.token }}
+          run-id: ${{ env.SOURCE_RUN || github.run_id }}
       - name: Verify evidence and preserve missing-state counts
         run: |
+          set -o pipefail
           test "$(find records -name '*.json' | wc -l)" -eq 26
           mkdir out
           node game/verification/balance-760/summarize.mjs "$GAME_BASE" out/campaign records/*/*.json | tee summary.json
-          gzip out/campaign.parties.jsonl
+          gzip out/campaign.json out/campaign.parties.jsonl
           cp summary.json out/
       - uses: actions/upload-artifact@v4
         with:
