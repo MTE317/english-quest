@@ -1,10 +1,11 @@
+import { backpackUsed } from '../legacy-town/backpack-capacity.mjs';
 import { writeFileSync } from 'node:fs';
 import { buildGameData } from '../../js/gamedata.js';
 import { canCraft,craft,craftAccess,craftNeeds } from '../../js/workshop.js?v=regional-craft-quality-1';
 import { createNewGame,defaultPartySpecs } from '../../js/game-state.js';
 import { equipFromStorage,gearDef,maxHp,maxMp } from '../../js/character.js?v=individual-weapon-rules-1';
 import { makeEncounter,makeWorldBountyOffer,planWorldBounty } from '../../js/encounter.js?v=comprehensive-audit-1';
-import { addToBackpack,backpackUsed,rollBattleLoot,unloadBackpack } from '../../js/loot.js?v=individual-weapon-rules-1';
+import { addToBackpack,rollBattleLoot,unloadBackpack } from '../../js/loot.js?v=individual-weapon-rules-1';
 import { GameSession } from '../../js/save.js';
 import { afterBattle,chooseWorldBounty,returnToTown,startNextBattle,startRun } from '../../js/dungeon.js?v=return-rank-1';
 import { actionOptions,nextTurn,prepareQuizAction,resolvePending,setPending } from '../../js/battle.js?v=battle-commands-1';

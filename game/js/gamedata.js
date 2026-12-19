@@ -113,7 +113,6 @@ const FILES = {
   materials: 'materials.csv',
   affixes: 'affixes.csv',
   uniques: 'uniques.csv',
-  backpack: 'backpack.csv',
   seasons: 'seasons.csv',
   facilities: 'facilities.csv',
   commonTree: 'common_tree.csv',
@@ -409,7 +408,7 @@ function buildBattleData(raw) {
       slot: r.slot, stat: r.stat, min: toNumber(r.min, 0), max: toNumber(r.max, 0), scales: r.scales_with_item_lv === '1', weight: toNumber(r.weight, 1),
     })),
     rarityTable: raw.rarities.map((r) => ({ id: r.id, name: r.name, weight: toNumber(r.drop_weight_pct, 0), effects: toNumber(r.random_effects, 0), baseMul: toNumber(r.base_mul, 1), effectMul: toNumber(r.effect_mul, 1) })),
-    backpackTiers: raw.backpack.map((r) => ({ tier: toNumber(r.tier, 1), slots: toNumber(r.slots, 12), gold: toNumber(r.gold, 0), materials: r.materials, shopRank: toNumber(r.shop_rank, 1) })),
+    backpackTiers: (raw.backpack ?? []).map((r) => ({ tier: toNumber(r.tier, 1), slots: toNumber(r.slots, 12), gold: toNumber(r.gold, 0), materials: r.materials, shopRank: toNumber(r.shop_rank, 1) })),
     // 旧検証が明示的に渡した場合だけ旧ランクを構築する。
     ranks: (raw.ranks ?? []).map((r) => ({
       id: r.id, title: r.title, pointsRequired: toNumber(r.points_required, 0),
@@ -566,7 +565,7 @@ export function loadGameData({ publishEquipment = true } = {}) {
 }
 
 // テストや旧版比較は、実ゲームで取得しなくなったマスターも明示的に読める。
-export const GAME_FILES = { ...FILES, ...EQUIPMENT_TRIAL_FILES, ranks: 'adventurer_ranks.csv', enchantGrades: 'enchant_grades.csv', quests: 'quests.csv', questTypes: 'quest_types.csv' };
+export const GAME_FILES = { ...FILES, ...EQUIPMENT_TRIAL_FILES, backpack: 'backpack.csv', ranks: 'adventurer_ranks.csv', enchantGrades: 'enchant_grades.csv', quests: 'quests.csv', questTypes: 'quest_types.csv' };
 
 
 
