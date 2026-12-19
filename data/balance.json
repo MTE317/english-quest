@@ -1115,7 +1115,7 @@
     }
   },
   "player": {
-    "_note": "レベルの上限は99（2026-11-22 決定）。ランクごとの上限はなし。育ちすぎは経験値の減り方で防ぐ",
+    "_note": "レベルの上限は120。次Lv必要EXPは同Lvの通常敵の標準EXPと目標討伐数の積",
     "grade_points": {
       "A": 4,
       "B": 3,
@@ -1126,7 +1126,17 @@
     "hp": "70 + g*30 + (Lv-1)*g*9",
     "other_stats": "8 + g*6 + (Lv-1)*g*1.6",
     "mp": "12 + gMAG*6 + (Lv-1)*2",
-    "xp_to_next": "round(45 + 10 * (Lv - 1) + 0.12 * (Lv - 1)^2)"
+    "xp_to_next": "(10 + 2 * Lv) * (min(Lv + 5, 15) + max(0, floor((Lv - 11) / 20)))",
+    "xp_to_next_overrides": {
+      "first_level": 10,
+      "values": [
+        540, 576, 612, 648, 684, 720, 756, 792, 828, 864,
+        1013, 1053, 1094, 1134, 1175, 1215, 1256, 1296, 1316, 1318,
+        1320, 1359, 1397, 1435, 1473, 1510, 1548, 1586, 1624, 1633,
+        1635, 1641, 1677, 1713, 1748, 1784, 1820, 1855, 1891, 1927,
+        2605, 2693, 2695, 2697, 2699, 2701, 2703, 2705, 2707, 2709
+      ]
+    }
   },
   "rewards": {
     "fixed_monster_dungeons": [
@@ -1141,6 +1151,21 @@
     "xp_per_enemy": "6 + 3.2*enemyLv (boss x5)",
     "overlevel_penalty_per_level": "経験値 × max(0, 1 - 0.25 × max(0, (自分のLv - 敵のLv) - 1))。敵より2レベル高いと減り始め、5レベル高いと0",
     "overlevel_min": 0,
+    "level_based_xp": {
+      "standard_enemy": "10 + 2 * Lv",
+      "underlevel_step": 0.12,
+      "underlevel_cap": 0.6,
+      "role_multipliers": { "strong": 1.5, "elite": 1.8, "midboss": 2.5, "boss": 4, "bounty": 3 },
+      "species_role_multipliers": {
+        "群体": 0.95, "護衛": 1.08, "妨害": 1.05, "回復": 1.05, "状態異常": 1.05,
+        "重戦士": 1.05, "強襲": 1.05, "物理範囲": 1.05
+      },
+      "species_multipliers": { "map1_lepus": 1 },
+      "campaign_balance": {
+        "star1": { "normal_levels": [5, 7], "normal": 1.85, "strong": 1.5, "boss": { "map1_old_road_knight": 1.65 } },
+        "boss_replay": { "first_star": 2, "last_star": 6, "midboss": 0.55, "boss": 0.42 }
+      }
+    },
     "overlevel_dungeon_xp": [0.5, 0.25, 0.1, 0],
     "dungeon_xp_multipliers": {
       "1": { "normal": 3.2, "boss": 3.2 },
@@ -1154,7 +1179,7 @@
     "gold_per_enemy": "run_income * income_mul * gold_share / reward_budget (boss x boss_gold_mul)。経路の全遭遇の重みから一周予算を分配",
     "ap_per_battle": 2,
     "ap_per_boss_battle": 4,
-    "training_xp": "鍛錬の経験値も、今のランクの★のいちばん強い敵のレベルと比べて同じように減る"
+    "training_xp": "直近の安全帰還時のEXP/問を基準に、各人の次Lv必要EXPに応じた上下限を適用"
   },
   "battle": {
     "wrong_answer_mult": [
@@ -1903,7 +1928,8 @@
     ],
     "efficiency_vs_dungeon": 0.8,
     "xp_min_level_fraction": 0.0006666666666666666,
-    "xp_min_level_fraction_note": "1問・1人XPはmax(直近安全帰還のパーティ合計XP/問×0.10,次Lv必要XP×(0.001/1.5))。必要XP増加に合わせて下限比率を補正し、鍛錬の最低獲得量は従来とほぼ同じに保つ。期限到来の初回正答×1.20、小数繰越、同項目1日1回、APは維持。",
+    "xp_max_level_fraction": 0.01,
+    "xp_level_fraction_note": "1問・1人XPは直近安全帰還のパーティ合計XP/問×0.10を基準に、次Lv必要XPの0.0667%〜1%の範囲に収める。期限到来の初回正答×1.20、小数繰越、同項目1日1回。",
     "days": 0
   },
   "accuracy_drop_per_rank": 0.03,

@@ -18,10 +18,13 @@ export function armData(data,arm){
   assert(arms.includes(arm));
   // Guard against accidentally simulating the historical, inverted curve.
   const progression = process.env.EQ_GROWTH_BASELINE === '723';
+  const levelBased = progression && process.env.EQ_GROWTH_XP_MODEL === 'level-based';
+  const campaignXp = progression && process.env.EQ_GROWTH_XP_MODEL === 'campaign-130';
   if (progression) assert.equal(arm, 'A', 'the #723 baseline does not apply historical economy variants');
   assert.deepEqual([9,10,16].map(lv=>xpToNext(data,lv)),
-    progression ? [133,145,222] : [1013,1038,1200],
-    progression ? 'baseline requires the #723 thresholds' : 'historical STEP4 requires C-prime');
+    campaignXp ? [392,540,756] : levelBased ? [392,450,630] : progression ? [133,145,222] : [1013,1038,1200],
+    campaignXp ? 'campaign-130 requires the adjusted thresholds' : levelBased ? 'level-based campaign requires the C thresholds' : progression
+      ? 'baseline requires the #723 thresholds' : 'historical STEP4 requires C-prime');
   // loadGameData caches the parsed object. Separate test inputs must not
   // share formulas or upgrade rows even in the same Node process.
   data={...data,balance:{...data.balance,loot:{...data.balance.loot}},skills:new Map(data.skills)};

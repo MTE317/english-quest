@@ -189,11 +189,12 @@ export function rewardTrainingAnswer(data, game,
     normalizeAp(data, member);
     member.trainingCredit ??= { xp: 0, ap: 0 };
     const storedXp = member.trainingCredit.xp ?? 0;
-    // 直近遠征の合計XPをさらにLv倍しない。各人の次Lv必要量を使う下限だけ補う。
-    const progressFloor = member.lv < levelCap(data)
-      ? xpToNext(data, member.lv) * (data.balance.training.xp_min_level_fraction ?? 0) * multiplier
-      : 0;
-    const totalXp = storedXp + Math.max(baseXp, progressFloor);
+    // A large expedition payout or an old save's reference should not dominate training.
+    const nextXp = member.lv < levelCap(data) ? xpToNext(data, member.lv) : null;
+    const progressFloor = (nextXp ?? 0) * (data.balance.training.xp_min_level_fraction ?? 0) * multiplier;
+    const maxFraction = data.balance.training.xp_max_level_fraction;
+    const progressCap = nextXp != null && maxFraction != null ? nextXp * maxFraction * multiplier : Infinity;
+    const totalXp = storedXp + Math.min(progressCap, Math.max(baseXp, progressFloor));
     const xp = Math.floor(totalXp + 1e-9);
     member.trainingCredit.xp = Math.round((totalXp - xp) * 1e6) / 1e6;
     const storedAp = member.trainingCredit.ap ?? 0;
