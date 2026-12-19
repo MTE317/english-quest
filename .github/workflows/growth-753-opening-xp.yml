@@ -1,0 +1,45 @@
+name: Growth opening XP sensitivity
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-753-opening-xp.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        rate: [65, 80, 95]
+        seed: [4501, 4701]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          ref: e1b595911f5910ae32496c70098d4f36788a8684
+          path: engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare native XP settlement and playability
+        working-directory: engine
+        env:
+          RATE: ${{ matrix.rate }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          set -euo pipefail
+          node ../harness/game/verification/growth-723/setup-opening-xp-test.mjs
+          node --check game/js/dungeon.js
+          for arm in control cap ramp; do
+            EQ_OPENING_XP_TEST="$arm" bash game/verification/growth-723/run.sh standard "$RATE" "$SEED" 2 180 "../output/$arm.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opening-xp-${{ matrix.rate }}-${{ matrix.seed }}
+          path: output/*.json
+          if-no-files-found: error
