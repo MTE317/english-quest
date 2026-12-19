@@ -1,0 +1,71 @@
+name: Early stars native overnight validation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/star13-overnight.yml'
+      - 'game/verification/star13-overnight/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  BASE: 57f4c2bcc697c1c479ccbf032fc54bf89efd22b4
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {arm: main, route: archive, seeds: '2'}
+          - {arm: c8, route: archive, seeds: '2'}
+          - {arm: c11, route: archive, seeds: '2'}
+          - {arm: main, route: primary, seeds: '4101 4102'}
+          - {arm: c11, route: primary, seeds: '4101 4102'}
+          - {arm: c11-entry85, route: primary, seeds: '4101 4102'}
+          - {arm: c11-late85, route: primary, seeds: '4101 4102'}
+          - {arm: c11-no-level, route: primary, seeds: '4101 4102'}
+          - {arm: main, route: alternate, seeds: '4201 4202'}
+          - {arm: c11, route: alternate, seeds: '4201 4202'}
+          - {arm: c11-entry85, route: alternate, seeds: '4201 4202'}
+          - {arm: c11-late85, route: alternate, seeds: '4201 4202'}
+          - {arm: c11-no-level, route: alternate, seeds: '4201 4202'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: verification
+      - uses: actions/checkout@v4
+        with:
+          ref: 57f4c2bcc697c1c479ccbf032fc54bf89efd22b4
+          path: engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild exact archived experimental rules in disposable copy
+        env:
+          EQ_ARM: ${{ matrix.arm }}
+        run: |
+          set -euo pipefail
+          test "$(git -C engine rev-parse HEAD)" = "$BASE"
+          python verification/game/verification/star13-overnight/prepare.py "$PWD/verification/game/verification/star13-overnight" "$PWD/engine" "$RUNNER_TEMP/armed" "$EQ_ARM"
+          mkdir out
+      - name: Native new game, earned six-member party, 100 percent answers
+        env:
+          EQ_ARM: ${{ matrix.arm }}
+          EQ_ROUTE: ${{ matrix.route }}
+          SEEDS: ${{ matrix.seeds }}
+        run: |
+          set -euo pipefail
+          dest="$PWD/out"
+          cd "$RUNNER_TEMP/armed"
+          for seed in $SEEDS; do
+            export EQ_RESULT="$dest/horizon-$seed.json"
+            node --max-old-space-size=3000 campaign-adaptive.mjs "$seed" 480 | tee "$dest/result-$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: star13-${{ matrix.arm }}-${{ matrix.route }}
+          path: out/
+          if-no-files-found: warn
