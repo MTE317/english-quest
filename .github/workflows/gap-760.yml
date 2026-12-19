@@ -1,0 +1,36 @@
+name: Equipment star gap after EXP #760
+on:
+  pull_request:
+    paths:
+      - 'game/verification/gap-760/**'
+      - '.github/workflows/gap-760.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        star: [1, 2, 3, 4, 5, 6, 7]
+        salt: [7601, 62017]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native unchanged-data single battles and isolated guard probe
+        run: |
+          mkdir output
+          git rev-parse HEAD > output/commit
+          GAP_ARGS='{"stars":[${{ matrix.star }}],"rates":[65,80,95],"forms":2,"salt":${{ matrix.salt }},"perSite":true}' node game/verification/gap-760/measure.mjs > output/battles.jsonl
+          GAP_ARGS='{"mode":"probe","stars":[${{ matrix.star }}],"forms":2,"roles":["normal","boss"],"salt":${{ matrix.salt }}}' node game/verification/gap-760/measure.mjs > output/probes.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eq760-gap-${{ matrix.star }}-${{ matrix.salt }}
+          path: output/
