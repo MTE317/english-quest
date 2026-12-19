@@ -153,7 +153,7 @@ test('世代0の数値再抽選は元の候補表、世代1は新候補。固定
 
 test('同カテゴリーの別個体は個別の片手・両手で判定し、旧二刀流の習得を消さない',()=>{
  const d=one(),g=fresh(),m=g.party[0];
- m.lv=19; m.equip.weapon=makeGear(g,'axe_t1');const sub=makeGear(g,'cr3_axe',{enh:4,affixes:{STR:9}});
+ m.lv=20; m.equip.weapon=makeGear(g,'axe_t1');const sub=makeGear(g,'cr3_axe',{enh:4,affixes:{STR:9}});
  m.learned=['berserker_P06'];m.loadout={actions:[],passives:['berserker_P06'],ultimate:null};
  m.equipmentRulesGeneration=0;
  assert.equal(canEquip(d,m,'offhand',sub).ok,true);

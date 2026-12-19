@@ -113,7 +113,7 @@ test('全技能修得はマスター判定になるが、枠外の常時能力�
 test('武器熟練度は装備条件にせず、旧討伐数があっても威力に影響しない', () => {
   const game = fresh();
   const member = game.party[0];
-  member.lv = 109; // Synthetic late-game fixture; verify mastery is not a second condition.
+  member.lv = 110; // Synthetic late-game fixture; verify mastery is not a second condition.
   const top = makeGear(game, 'sword_t24');
   assert.equal(member.mastery, undefined);
   assert.equal(canEquip(data, member, 'weapon', top).ok, true);

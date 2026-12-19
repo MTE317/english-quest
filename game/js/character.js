@@ -92,9 +92,9 @@ export function slotAcceptsGear(slot, def) {
   return SLOT_KIND[slot] === def.slot || (slot === 'offhand' && def.slot === 'shield');
 }
 
-/** That tier's entry level, with a two-level buffer for natural arrivals. */
+/** Required equipment level: ★1 starts at Lv1; higher tiers unlock at multiples of ten. */
 export function equipmentRequiredLevel(def, data) {
-  return data?.balance?.equipment_level_requirements === false ? 1 : Math.max(1, (def.star - 1) * 10 - 1);
+  return data?.balance?.equipment_level_requirements === false ? 1 : Math.max(1, (def.star - 1) * 10);
 }
 
 /** 適性と主・サブの手の占有を含む装備判定。 */
