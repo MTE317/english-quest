@@ -25,7 +25,7 @@
     <section class="panel">
       <h2>パーティーの育成（開発用）</h2>
       <p class="small muted">町にいるときだけ使えます。確認後、現在のセーブに反映します。</p>
-      <button id="debug-party-max" type="button" disabled>全員をLv99・AP999に設定</button>
+      <button id="debug-party-max" type="button" disabled>全員を上限Lv・AP999に設定</button>
       <p id="debug-party-status" class="small" role="status"></p>
     </section>
     <details class="panel">
@@ -40,7 +40,7 @@
     import { GameSession } from './js/save.js?v=job-arena-1';
     import { LearningStore, safeStorage, setDebugDayOffset } from './js/storage.js?v=adventure-learning-1';
     import { loadGameData } from './js/gamedata.js?v=ultimate-rarity-2';
-    import { canDebugParty, confirmDebugParty } from './js/debug-party.js?v=ultimate-rarity-2';
+    import { canDebugParty, confirmDebugParty, debugPartyLabel } from './js/debug-party.js?v=ultimate-rarity-2';
     const boost = document.getElementById('debug-party-max');
     const boostStatus = document.getElementById('debug-party-status');
     let data;
@@ -51,6 +51,7 @@
     const resetStatus = document.getElementById('reset-status');
 
     function showSaveStatus() {
+      if (data) boost.textContent = debugPartyLabel(data);
       boost.disabled = !storage || !canDebugParty(data, s);
       line.textContent = s.hasSave
         ? `セーブ：あり（${s.inDungeon ? 'ダンジョンの途中' : '町'}・最後に保存 ${new Date(s.state.savedAt).toLocaleString('ja-JP')}）`

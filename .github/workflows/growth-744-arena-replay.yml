@@ -1,0 +1,92 @@
+name: Latest legal arena balance replay
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/growth-744-arena-replay.yml'
+      - 'game/verification/growth-744/arena-replay.mjs'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+env:
+  GAME_BASE: 167dc6e39ec2513ee2d7fc97bb70a918494bd9c3
+  SOURCE_RUN: 50426143628
+  SOURCE_HEAD: 9d0c177d964df40e2093c31e048889208ecbb483
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git merge-base --is-ancestor "$GAME_BASE" HEAD
+          git diff --exit-code "$GAME_BASE" HEAD -- game/js data
+          node game/verification/growth-744/arena-replay.mjs smoke
+  corpus:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Load exact banked-state campaign captures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh run view "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)" = "$SOURCE_HEAD"
+          timeout 105m gh run watch "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --interval 30
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'stages-*' --dir captures
+          mkdir out
+          node game/verification/growth-744/arena-replay.mjs collect "$SOURCE_HEAD" out/arena-input.json captures/*/*.json
+          gzip out/arena-input.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latest-arena-input
+          path: out/
+  replay:
+    needs: corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 105
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        rank: [1, 2, 3, 4, 5]
+        accuracy: [65, 80, 95]
+        cohort: [screen, holdout]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: latest-arena-input
+          path: corpus
+      - name: Benchmark paired legality-tested arena attempts
+        env:
+          RANK: ${{ matrix.rank }}
+          ACCURACY: ${{ matrix.accuracy }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          mkdir out
+          trap 'gzip -f out/arena.jsonl' EXIT
+          node game/verification/growth-744/arena-replay.mjs corpus/arena-input.json.gz "$RANK" "$ACCURACY" "$COHORT" 4 > out/arena.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: latest-arena-rank-${{ matrix.rank }}-${{ matrix.accuracy }}-${{ matrix.cohort }}
+          path: out/
+          if-no-files-found: warn

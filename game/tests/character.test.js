@@ -41,6 +41,7 @@ test('おまかせ装備は両手武器に替えた場合サブ武器を倉庫�
   member.equip.weapon = makeGear(game, 'sword_t1');
   member.equip.offhand = makeGear(game, 'sword_t2');
   const offhand = member.equip.offhand;
+  member.lv = 10;
   const greatsword = makeGear(game, 'greatsword_t3');
   game.storage.gear.push(greatsword);
   equipRecommended(data, game, member);
@@ -138,7 +139,7 @@ test('レベル：xp_to_next で上がり、HP も増える。上限は level_ca
   const w = g.party[0];
   const hp1 = maxHp(data, w);
   const need = xpToNext(data, 1);
-  assert.equal(need, 45);
+  assert.equal(need, 72);
   assert.equal(gainXp(data, w, need - 1), 0);
   assert.equal(gainXp(data, w, 1), 1);
   assert.equal(w.lv, 2);

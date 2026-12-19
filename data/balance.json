@@ -522,7 +522,7 @@
       }
     },
     {
-      "star": 1, "revision": 2, "enabled": true,
+      "star": 1, "revision": 2, "enabled": false,
       "profiles": {
         "goblin": {"level":5,"hp":629,"str":80,"mag":50,"def":25,"res":19,"spd":22,"mp":8},
         "map1_old_road_knight": {"level":10,"hp":2100,"mp":16,"str":106,"mag":50,"def":30,"res":24,"spd":31},
@@ -778,6 +778,50 @@
         "map5_null_orthez": {"level":68,"hp":9180,"str":1932,"mag":642,"def":84,"res":93,"spd":54,"mp":69},
         "map5_null_rheza": {"level":61,"hp":3618,"str":595,"mag":394,"def":63,"res":69,"spd":83,"mp":25},
         "map5_null_zenrak": {"level":67,"hp":4012,"str":607,"mag":448,"def":68,"res":85,"spd":74,"mp":32}
+      }
+    },
+    {
+      "star": 1, "revision": 3, "enabled": true,
+      "profiles": {
+        "cave_bat": {"level":1,"hp":283,"str":27,"mag":39,"def":9,"res":11,"spd":22,"mp":10},
+        "cave_rat": {"level":3,"hp":305,"str":61,"mag":42,"def":12,"res":12,"spd":32,"mp":8},
+        "eq3_bloom": {"level":2,"hp":156,"str":17,"mag":21,"def":8,"res":8,"spd":26,"mp":4},
+        "eq3_ember_imp": {"level":4,"hp":286,"str":35,"mag":85,"def":10,"res":21,"spd":26,"mp":12},
+        "eq3_lamp_bug": {"level":2,"hp":156,"str":17,"mag":21,"def":8,"res":8,"spd":26,"mp":4},
+        "eq3_lantern_fairy": {"level":3,"hp":306,"str":34,"mag":46,"def":11,"res":14,"spd":35,"mp":11},
+        "eq3_mantis": {"level":3,"hp":255,"str":64,"mag":30,"def":9,"res":9,"spd":41,"mp":6},
+        "eq3_road_wisp": {"level":3,"hp":272,"str":36,"mag":51,"def":10,"res":14,"spd":36,"mp":9},
+        "eq3_shadow_scout": {"level":7,"hp":345,"str":94,"mag":42,"def":12,"res":13,"spd":31,"mp":9},
+        "eq3_stingbee": {"level":2,"hp":234,"str":21,"mag":29,"def":10,"res":11,"spd":26,"mp":8},
+        "eq3_sun_bloom": {"level":3,"hp":289,"str":27,"mag":51,"def":9,"res":16,"spd":31,"mp":11},
+        "glowmoss_sprite": {"level":4,"hp":339,"str":48,"mag":66,"def":14,"res":22,"spd":27,"mp":11},
+        "goblin": {"level":5,"hp":629,"str":104,"mag":65,"def":25,"res":19,"spd":22,"mp":8},
+        "m01_001": {"level":4,"hp":432,"str":74,"mag":69,"def":16,"res":15,"spd":30,"mp":9},
+        "m01_002": {"level":5,"hp":423,"str":82,"mag":98,"def":17,"res":23,"spd":35,"mp":11},
+        "m01_006": {"level":6,"hp":434,"str":69,"mag":95,"def":15,"res":28,"spd":32,"mp":12},
+        "map1_aper": {"level":3,"hp":370,"str":48,"mag":26,"def":12,"res":10,"spd":21,"mp":7},
+        "map1_bounty_almiraj": {"level":8,"hp":819,"str":64,"mag":33,"def":17,"res":12,"spd":24,"mp":14},
+        "map1_bounty_oberon": {"level":10,"hp":1160,"str":75,"mag":135,"def":26,"res":32,"spd":37,"mp":22},
+        "map1_carabus": {"level":1,"hp":413,"str":27,"mag":21,"def":17,"res":10,"spd":15,"mp":7},
+        "map1_field_great_mantis": {"level":9,"hp":450,"mp":8,"str":109,"mag":39,"def":17,"res":15,"spd":38},
+        "map1_florula": {"level":2,"hp":226,"str":14,"mag":39,"def":7,"res":14,"spd":20,"mp":10},
+        "map1_highway_fang_goblin": {"level":8,"hp":420,"mp":8,"str":107,"mag":46,"def":19,"res":14,"spd":26},
+        "map1_hill_crown_florula": {"level":10,"hp":480,"mp":12,"str":40,"mag":104,"def":18,"res":23,"spd":27},
+        "map1_kobold": {"level":3,"hp":319,"str":46,"mag":38,"def":11,"res":10,"spd":28,"mp":8},
+        "map1_lepus": {"level":2,"hp":203,"str":20,"mag":21,"def":8,"res":8,"spd":27,"mp":5},
+        "map1_malgin": {"level":4,"hp":338,"str":36,"mag":55,"def":12,"res":16,"spd":27,"mp":12},
+        "map1_old_road_knight": {"level":10,"hp":2100,"mp":16,"str":138,"mag":65,"def":30,"res":24,"spd":31},
+        "map1_phalena": {"level":2,"hp":219,"str":16,"mag":39,"def":7,"res":13,"spd":23,"mp":10},
+        "map1_rascal": {"level":2,"hp":290,"str":27,"mag":20,"def":10,"res":9,"spd":21,"mp":7},
+        "map1_well_keeper": {"level":7,"hp":1450,"str":104,"mag":156,"def":21,"res":19,"spd":25,"mp":22},
+        "mushroom_soldier": {"level":2,"hp":304,"str":29,"mag":38,"def":10,"res":12,"spd":25,"mp":8},
+        "nut_squirrel": {"level":2,"hp":226,"str":27,"mag":30,"def":9,"res":9,"spd":27,"mp":5},
+        "poison_cap": {"level":3,"hp":404,"str":48,"mag":49,"def":13,"res":14,"spd":26,"mp":8},
+        "pollen_bug": {"level":1,"hp":318,"str":33,"mag":39,"def":9,"res":10,"spd":22,"mp":8},
+        "prank_pixie": {"level":3,"hp":318,"str":47,"mag":56,"def":11,"res":16,"spd":34,"mp":9},
+        "slime": {"level":1,"hp":324,"str":31,"mag":31,"def":11,"res":8,"spd":16,"mp":7},
+        "snow_hare": {"level":2,"hp":268,"str":26,"mag":46,"def":9,"res":14,"spd":24,"mp":9},
+        "wolf_pup": {"level":6,"hp":380,"str":86,"mag":51,"def":14,"res":14,"spd":35,"mp":7}
       }
     }
   ],
@@ -1071,18 +1115,28 @@
     }
   },
   "player": {
-    "_note": "レベルの上限は99（2026-11-22 決定）。ランクごとの上限はなし。育ちすぎは経験値の減り方で防ぐ",
+    "_note": "レベルの上限は120。次Lv必要EXPは同Lvの通常敵の標準EXPと目標討伐数の積",
     "grade_points": {
       "A": 4,
       "B": 3,
       "C": 2,
       "D": 1
     },
-    "level_cap": 99,
+    "level_cap": 120,
     "hp": "70 + g*30 + (Lv-1)*g*9",
     "other_stats": "8 + g*6 + (Lv-1)*g*1.6",
     "mp": "12 + gMAG*6 + (Lv-1)*2",
-    "xp_to_next": "round(45 + 10 * (Lv - 1) + 0.12 * (Lv - 1)^2)"
+    "xp_to_next": "(10 + 2 * Lv) * (min(Lv + 5, 15) + max(0, floor((Lv - 11) / 20)))",
+    "xp_to_next_overrides": {
+      "first_level": 10,
+      "values": [
+        540, 576, 612, 648, 684, 720, 756, 792, 828, 864,
+        1013, 1053, 1094, 1134, 1175, 1215, 1256, 1296, 1316, 1318,
+        1320, 1359, 1397, 1435, 1473, 1510, 1548, 1586, 1624, 1633,
+        1635, 1641, 1677, 1713, 1748, 1784, 1820, 1855, 1891, 1927,
+        2605, 2693, 2695, 2697, 2699, 2701, 2703, 2705, 2707, 2709
+      ]
+    }
   },
   "rewards": {
     "fixed_monster_dungeons": [
@@ -1097,6 +1151,21 @@
     "xp_per_enemy": "6 + 3.2*enemyLv (boss x5)",
     "overlevel_penalty_per_level": "経験値 × max(0, 1 - 0.25 × max(0, (自分のLv - 敵のLv) - 1))。敵より2レベル高いと減り始め、5レベル高いと0",
     "overlevel_min": 0,
+    "level_based_xp": {
+      "standard_enemy": "10 + 2 * Lv",
+      "underlevel_step": 0.12,
+      "underlevel_cap": 0.6,
+      "role_multipliers": { "strong": 1.5, "elite": 1.8, "midboss": 2.5, "boss": 4, "bounty": 3 },
+      "species_role_multipliers": {
+        "群体": 0.95, "護衛": 1.08, "妨害": 1.05, "回復": 1.05, "状態異常": 1.05,
+        "重戦士": 1.05, "強襲": 1.05, "物理範囲": 1.05
+      },
+      "species_multipliers": { "map1_lepus": 1 },
+      "campaign_balance": {
+        "star1": { "normal_levels": [5, 7], "normal": 1.85, "strong": 1.5, "boss": { "map1_old_road_knight": 1.65 } },
+        "boss_replay": { "first_star": 2, "last_star": 6, "midboss": 0.55, "boss": 0.42 }
+      }
+    },
     "overlevel_dungeon_xp": [0.5, 0.25, 0.1, 0],
     "dungeon_xp_multipliers": {
       "1": { "normal": 3.2, "boss": 3.2 },
@@ -1110,7 +1179,7 @@
     "gold_per_enemy": "run_income * income_mul * gold_share / reward_budget (boss x boss_gold_mul)。経路の全遭遇の重みから一周予算を分配",
     "ap_per_battle": 2,
     "ap_per_boss_battle": 4,
-    "training_xp": "鍛錬の経験値も、今のランクの★のいちばん強い敵のレベルと比べて同じように減る"
+    "training_xp": "直近の安全帰還時のEXP/問を基準に、各人の次Lv必要EXPに応じた上下限を適用"
   },
   "battle": {
     "wrong_answer_mult": [
@@ -1859,7 +1928,8 @@
     ],
     "efficiency_vs_dungeon": 0.8,
     "xp_min_level_fraction": 0.0006666666666666666,
-    "xp_min_level_fraction_note": "1問・1人XPはmax(直近安全帰還のパーティ合計XP/問×0.10,次Lv必要XP×(0.001/1.5))。必要XP増加に合わせて下限比率を補正し、鍛錬の最低獲得量は従来とほぼ同じに保つ。期限到来の初回正答×1.20、小数繰越、同項目1日1回、APは維持。",
+    "xp_max_level_fraction": 0.01,
+    "xp_level_fraction_note": "1問・1人XPは直近安全帰還のパーティ合計XP/問×0.10を基準に、次Lv必要XPの0.0667%〜1%の範囲に収める。期限到来の初回正答×1.20、小数繰越、同項目1日1回。",
     "days": 0
   },
   "accuracy_drop_per_rank": 0.03,

@@ -156,13 +156,13 @@ test('刷新版の奥義はEX消費の前置きを省き、治療スキルは実
     if (skill.isFinal) assert.doesNotMatch(describeSkillForUI(data, skill), /EX\s*100(?:を消費して|で)/, skill.id);
   }
 
-  const general = '毒・猛毒・火傷・出血・睡眠・暗闇・麻痺・凍結・束縛・恐怖・混乱・沈黙・封印';
+  const general = '毒・猛毒・火傷・出血・睡眠・暗闇・麻痺・凍結・束縛・恐怖・混乱・沈黙・封印・スタン・魅了・挑発';
   assert.equal(describe('V2-white_mage-A03'), `味方1人の状態異常を1種類治す。 治療対象：${general}。`);
   assert.equal(describe('V2-white_mage-A11'), `味方全員の状態異常をそれぞれ1種類治す。 治療対象：${general}。`);
   assert.equal(describe('V2-white_mage-A13'), '味方1人の石化を解除する。');
   assert.doesNotMatch(describe('white_mage_A03', 1), /火傷|出血/);
   assert.match(describe('white_mage_A03', 2), /火傷・出血/);
-  assert.doesNotMatch(describe('V2-shrine_maiden-A02'), /石化|死の宣告|挑発/);
+  assert.doesNotMatch(describe('V2-shrine_maiden-A02'), /石化|死の宣告/);
   assert.match(describe('V2-shrine_maiden-U01').split('治療対象：')[1], /石化.*死の宣告/);
   assert.match(describe('V2-apothecary-A03'), /治療対象：睡眠・麻痺・凍結・スタン/);
 });

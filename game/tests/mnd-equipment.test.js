@@ -97,7 +97,8 @@ test('回復杖12本の＋0・＋5・＋10で装備比較と戦闘が一致し�
     ['mnd_staff_s7',7,[[566,163],[588,185],[610,207]]],
   ];
   assert.deepEqual([...data.healingStaffMnd.keys()].sort(),expectations.map(([id])=>id).sort());
-  const measured={...data,balance:{...data.balance,battle_formulas:{...data.balance.battle_formulas,ally_rand:[1,1]}}};
+  // Preserve this historical low-Lv/high-star healing measurement, not a playable loadout.
+  const measured={...data,balance:{...data.balance,equipment_level_requirements:false,battle_formulas:{...data.balance.battle_formulas,ally_rand:[1,1]}}};
   const skill=data.skills.get('white_mage_A01');
   for(const [id,star,stages] of expectations){
     for(const [index,enh] of [0,5,10].entries()){

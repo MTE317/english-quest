@@ -14,7 +14,8 @@ import {startRun,startNextBattle} from '../js/dungeon.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage,seededRng} from './helpers.js';
 
-const live=(await loadLiveData()).previousEnemyRedesignWorld;
+const published=await loadLiveData();
+const live=published.previousEnemyRedesignWorld;
 const stars=[3,4,5,6,7].filter(s=>existsSync(new URL(`../verification/star-enemy-stats/star${s}.json`,import.meta.url)));
 const trial=withEnemyStatPreview(live,stars);
 const supply=measureSupply(live);
@@ -47,7 +48,7 @@ test('★7 tuned stats retain prior expedition revision, tactics and rewards',()
 });
 
 test('production pins the reviewed revisions only to new expeditions',()=>{
-  const versions={1:2,2:2,3:4,4:2,5:3,6:3,7:3};
+  const versions={1:3,2:2,3:4,4:2,5:3,6:3,7:3};
   assert.deepEqual(live.encounterStatPreview.active,versions);
   const before={...live,encounterStatPreview:undefined};
   test('★6 tuned stats retain prior expedition revision, tactics and rewards',()=>{
@@ -103,18 +104,62 @@ for(const star of stars){
   assert.throws(()=>worldDataForRun(before,pinned),/再開するには/);
 });
 
-test('★1 road boss shortcut applies only to newly pinned expeditions',()=>{
-  const fresh={worldLayout:'map1',worldEncounterRevision:live.worldRoutes.encounterRevision};
-  const old={...fresh,enemyStatRevisions:{...live.encounterStatPreview.active,1:1}};
-  pinEnemyStatPreview(live,fresh);
+test('★1 revision 2 preserves the road boss HP shortcut in archived expeditions',()=>{
+  const revised={worldLayout:'map1',worldEncounterRevision:live.worldRoutes.encounterRevision,
+    enemyStatRevisions:{...live.encounterStatPreview.active,1:2}};
+  const old={...revised,enemyStatRevisions:{...revised.enemyStatRevisions,1:1}};
   const id='map1_old_road_knight',opts={dungeonId:'map1_old_road',boss:true};
   const before=makeEnemy(worldDataForRun(live,JSON.parse(JSON.stringify(old))),id,opts);
-  const after=makeEnemy(worldDataForRun(live,fresh),id,opts);
+  const after=makeEnemy(worldDataForRun(live,revised),id,opts);
   assert.equal(before.maxHp,2400);
   assert.equal(after.maxHp,2100);
   assert.equal(after.lv,before.lv);
   for(const k of ['str','mag','def','res','spd','mp','statusAffinity','skillProfile','weak','resist','rewardProfile'])assert.deepEqual(after[k],before[k],k);
-  assert.deepEqual(worldDataForRun(live,old).encounterStatsByStar.get(2),worldDataForRun(live,fresh).encounterStatsByStar.get(2));
+  assert.deepEqual(worldDataForRun(live,old).encounterStatsByStar.get(2),worldDataForRun(live,revised).encounterStatsByStar.get(2));
+});
+
+test('★1の新規遠征は全出現敵のSTR・MAGのみを引き上げ、旧遠征は旧版で再開する', () => {
+  const begin = revision => {
+    const storage = new MemoryStorage();
+    const session = new GameSession({ storage });
+    session.startNew(createNewGame(published, defaultPartySpecs(published)));
+    startRun(published, session, {
+      dungeonId: 'map1_grassland', stoneId: '00', worldStoneId: 'map_stone_origin', seed: 201,
+    });
+    if (revision) session.updateRun(run => { run.enemyStatRevisions[1] = revision; });
+    return new GameSession({ storage });
+  };
+  const fresh = begin();
+  const archived = begin(2);
+  assert.equal(fresh.run.enemyStatRevisions[1], 3);
+  assert.equal(archived.run.enemyStatRevisions[1], 2);
+  const current = worldDataForRun(published, fresh.run);
+  const previous = worldDataForRun(published, archived.run);
+  const roster = new Set();
+  for (const { id: dungeonId, star, foes, bountyFoes } of measureSupply(published)) {
+    if (star !== 1) continue;
+    for (const [id, weight] of [...Object.entries(foes), ...Object.entries(bountyFoes)]) {
+      if (weight <= 0) continue;
+      roster.add(id);
+      const options = { dungeonId };
+      const { str: oldStr, mag: oldMag, ...base } = makeEnemy(previous, id, options).baseStats;
+      const { str, mag, ...other } = makeEnemy(current, id, options).baseStats;
+      assert.equal(str, Math.round(oldStr * 1.3), id);
+      assert.equal(mag, Math.round(oldMag * 1.3), id);
+      assert.deepEqual(other, base, id);
+    }
+  }
+  assert.deepEqual(roster, new Set(current.encounterStatsByStar.get(1).keys()));
+  for (const star of [2, 3, 4, 5, 6, 7]) {
+    assert.deepEqual(current.encounterStatsByStar.get(star), previous.encounterStatsByStar.get(star));
+  }
+
+  const before = startNextBattle(published, archived).enemies;
+  const after = startNextBattle(published, fresh).enemies;
+  assert.deepEqual(after.map(enemy => enemy.monsterId), before.map(enemy => enemy.monsterId));
+  for (const [i, enemy] of after.entries()) {
+    assert.ok(enemy.str > before[i].str && enemy.mag > before[i].mag);
+  }
 });
 
 test('★2 Nox HP revision is isolated from already-departed saves and other stars',()=>{

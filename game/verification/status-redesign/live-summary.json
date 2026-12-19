@@ -1,0 +1,578 @@
+{
+  "audit": {
+    "jobs": 50,
+    "masterSkills": 1612,
+    "activeSkills": 849,
+    "skillLevels": 6202,
+    "activeSkillLevels": 3697,
+    "statusSources": 340,
+    "activeStatusSources": 196,
+    "modifierRows": 434,
+    "activeModifierRows": 357,
+    "monsterDefinitions": 1233,
+    "profiledMonsters": 248,
+    "encounterProfileRows": 214,
+    "enemyAilmentRows": 671,
+    "changedEnemyRows": 30,
+    "sites": 50,
+    "statuses": [
+      {
+        "id": "poison",
+        "items": [
+          [
+            "antidote",
+            1
+          ],
+          [
+            "purify_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 20
+      },
+      {
+        "id": "toxic",
+        "items": [
+          [
+            "antidote",
+            1
+          ],
+          [
+            "purify_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 20
+      },
+      {
+        "id": "burn",
+        "items": [
+          [
+            "blood_salve",
+            1
+          ],
+          [
+            "purify_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 19
+      },
+      {
+        "id": "bleed",
+        "items": [
+          [
+            "blood_salve",
+            1
+          ],
+          [
+            "purify_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 19
+      },
+      {
+        "id": "curse",
+        "items": [
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 13
+      },
+      {
+        "id": "sleep",
+        "items": [
+          [
+            "wake_herb",
+            2
+          ],
+          [
+            "awaken_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 23
+      },
+      {
+        "id": "paralysis",
+        "items": [
+          [
+            "numb_remedy",
+            1
+          ],
+          [
+            "awaken_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 22
+      },
+      {
+        "id": "freeze",
+        "items": [
+          [
+            "wake_herb",
+            2
+          ],
+          [
+            "awaken_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 22
+      },
+      {
+        "id": "stun",
+        "items": [
+          [
+            "numb_remedy",
+            1
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 22
+      },
+      {
+        "id": "petrify",
+        "items": [
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 3
+      },
+      {
+        "id": "bind",
+        "items": [
+          [
+            "numb_remedy",
+            1
+          ],
+          [
+            "awaken_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 22
+      },
+      {
+        "id": "fear",
+        "items": [
+          [
+            "courage_nut",
+            2
+          ],
+          [
+            "clarity_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 28
+      },
+      {
+        "id": "silence",
+        "items": [
+          [
+            "throat_drop",
+            2
+          ],
+          [
+            "clarity_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 22
+      },
+      {
+        "id": "seal",
+        "items": [
+          [
+            "throat_drop",
+            2
+          ],
+          [
+            "clarity_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 22
+      },
+      {
+        "id": "blind",
+        "items": [
+          [
+            "eye_drops",
+            1
+          ],
+          [
+            "clarity_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 22
+      },
+      {
+        "id": "confusion",
+        "items": [
+          [
+            "eye_drops",
+            1
+          ],
+          [
+            "clarity_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 28
+      },
+      {
+        "id": "charm",
+        "items": [
+          [
+            "courage_nut",
+            2
+          ],
+          [
+            "clarity_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 24
+      },
+      {
+        "id": "taunt",
+        "items": [
+          [
+            "courage_nut",
+            2
+          ],
+          [
+            "clarity_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 25
+      },
+      {
+        "id": "weaken",
+        "items": [
+          [
+            "clarity_draught",
+            3
+          ],
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 17
+      },
+      {
+        "id": "doom",
+        "items": [
+          [
+            "panacea",
+            5
+          ]
+        ],
+        "activeSkillLevels": 4
+      }
+    ]
+  },
+  "battleB": {
+    "rows": 114,
+    "outcomes": {
+      "win": 100,
+      "loss": 14
+    },
+    "meanHpLoss": 65.77214270905145,
+    "groups": {
+      "role": {
+        "normal": {
+          "n": 42,
+          "wins": 42,
+          "meanHpLoss": 1.7909601056761493,
+          "meanCures": 0.09523809523809523,
+          "meanKo": 0
+        },
+        "arena": {
+          "n": 30,
+          "wins": 16,
+          "meanHpLoss": 204.3263688847028,
+          "meanCures": 0.7333333333333333,
+          "meanKo": 5
+        },
+        "boss": {
+          "n": 42,
+          "wins": 42,
+          "meanHpLoss": 30.786020901247234,
+          "meanCures": 0.8333333333333334,
+          "meanKo": 0.047619047619047616
+        }
+      },
+      "kit": {
+        "stun": {
+          "n": 38,
+          "wins": 34,
+          "meanHpLoss": 64.01491603766577,
+          "meanCures": 0.5526315789473685,
+          "meanKo": 1.236842105263158
+        },
+        "resist": {
+          "n": 38,
+          "wins": 32,
+          "meanHpLoss": 71.24078438803265,
+          "meanCures": 0.5,
+          "meanKo": 1.5789473684210527
+        },
+        "standard": {
+          "n": 38,
+          "wins": 34,
+          "meanHpLoss": 62.06072770145594,
+          "meanCures": 0.5526315789473685,
+          "meanKo": 1.1842105263157894
+        }
+      }
+    }
+  },
+  "allSites": {
+    "rows": 272,
+    "outcomes": {
+      "win": 266,
+      "loss": 6
+    },
+    "meanHpLoss": 21.83856346759976,
+    "groups": {
+      "role": {
+        "normal": {
+          "n": 180,
+          "wins": 180,
+          "meanHpLoss": 1.414442221200657,
+          "meanCures": 0.016666666666666666,
+          "meanKo": 0
+        },
+        "boss": {
+          "n": 72,
+          "wins": 72,
+          "meanHpLoss": 27.548912678643916,
+          "meanCures": 0.4722222222222222,
+          "meanKo": 0.05555555555555555
+        },
+        "arena": {
+          "n": 20,
+          "wins": 14,
+          "meanHpLoss": 185.0983975254327,
+          "meanCures": 0.65,
+          "meanKo": 3.9
+        }
+      },
+      "kit": {
+        "resist": {
+          "n": 136,
+          "wins": 132,
+          "meanHpLoss": 22.48509929090728,
+          "meanCures": 0.16176470588235295,
+          "meanKo": 0.36764705882352944
+        },
+        "standard": {
+          "n": 136,
+          "wins": 134,
+          "meanHpLoss": 21.192027644292235,
+          "meanCures": 0.20588235294117646,
+          "meanKo": 0.23529411764705882
+        }
+      }
+    }
+  },
+  "stress": {
+    "rows": 160,
+    "outcomes": {
+      "win": 160
+    },
+    "meanHpLoss": 0.8960176991150443,
+    "groups": {
+      "cure": {
+        "False": {
+          "n": 80,
+          "wins": 80,
+          "meanHpLoss": 1.2324451712197,
+          "meanCures": 0,
+          "meanKo": 0
+        },
+        "True": {
+          "n": 80,
+          "wins": 80,
+          "meanHpLoss": 0.5595902270103886,
+          "meanCures": 0.5,
+          "meanKo": 0
+        }
+      },
+      "side": {
+        "ally": {
+          "n": 80,
+          "wins": 80,
+          "meanHpLoss": 1.4096767987687573,
+          "meanCures": 0.5,
+          "meanKo": 0
+        },
+        "enemy": {
+          "n": 80,
+          "wins": 80,
+          "meanHpLoss": 0.3823585994613313,
+          "meanCures": 0,
+          "meanKo": 0
+        }
+      }
+    }
+  },
+  "bossstress": {
+    "rows": 80,
+    "outcomes": {
+      "win": 80
+    },
+    "meanHpLoss": 32.320844555598306,
+    "groups": {
+      "cure": {
+        "False": {
+          "n": 40,
+          "wins": 40,
+          "meanHpLoss": 37.9131396691035,
+          "meanCures": 0,
+          "meanKo": 0.1
+        },
+        "True": {
+          "n": 40,
+          "wins": 40,
+          "meanHpLoss": 26.72854944209311,
+          "meanCures": 2.125,
+          "meanKo": 0
+        }
+      },
+      "side": {
+        "ally": {
+          "n": 80,
+          "wins": 80,
+          "meanHpLoss": 32.320844555598306,
+          "meanCures": 1.0625,
+          "meanKo": 0.05
+        }
+      }
+    }
+  },
+  "jobs": {
+    "rows": 50,
+    "outcomes": {
+      "win": 50
+    },
+    "meanHpLoss": 8.192314295380193,
+    "groups": {}
+  },
+  "rates": {
+    "rows": 480,
+    "groups": {
+      "allResist": {
+        "n": 40,
+        "meanAlly": 0.35906157342657347,
+        "meanEnemy": 0.40573000000000004,
+        "changed": 0
+      },
+      "fixedOnly": {
+        "n": 40,
+        "meanAlly": 0.2918015734265734,
+        "meanEnemy": 0.40573000000000004,
+        "changed": 40
+      },
+      "standard": {
+        "n": 40,
+        "meanAlly": 0.35906157342657347,
+        "meanEnemy": 0.40573000000000004,
+        "changed": 0
+      },
+      "enchantOnly": {
+        "n": 40,
+        "meanAlly": 0.15956157342657343,
+        "meanEnemy": 0.40573000000000004,
+        "changed": 40
+      },
+      "resist": {
+        "n": 40,
+        "meanAlly": 0.09234965034965036,
+        "meanEnemy": 0.40573000000000004,
+        "changed": 40
+      },
+      "inflict": {
+        "n": 40,
+        "meanAlly": 0.36028157342657346,
+        "meanEnemy": 0.5608299999999999,
+        "changed": 40
+      }
+    }
+  }
+}

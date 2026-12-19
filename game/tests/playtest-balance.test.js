@@ -36,17 +36,17 @@ test('地域1の通常種とボスを強化し、同じ種のLvは維持する',
  assert.equal([...data.monsters.values()].filter(m=>m.statsReview==='region1').length,39);
 });
 
-test('適正★帯へ成長を速め、既存Lv・保持XPは維持する',()=>{
- const old=structuredClone(data);old.balance.player.xp_to_next='25 * Lv^1.5';
- for(const lv of [1,2,5,9,40,70])assert.equal(xpToNext(data,lv),Math.round(45+10*(lv-1)+.12*(lv-1)**2));
- const g=fresh(),before=structuredClone(g);gainXp(data,g.party[0],500);gainXp(old,before.party[0],500);
- assert.ok(g.party[0].lv>before.party[0].lv);
+test('適正敵6体の72EXPでLv2、既存Lv・保持XPは維持する',()=>{
+ const g=fresh();
+ assert.equal(gainXp(data,g.party[0],71),0);
+ assert.equal(gainXp(data,g.party[0],1),1);
  g.party[0].lv=9;g.party[0].xp=150;normalizeGame(data,g);
  assert.equal(g.party[0].lv,9);assert.equal(g.party[0].xp,150);
 });
 
 test('鍛錬の下限報酬を必要XP増加で膨らませず、APを維持する',()=>{
  const old=structuredClone(data);old.balance.player.xp_to_next='25 * Lv^1.5';old.balance.training.xp_min_level_fraction=.001;
+ delete old.balance.player.xp_to_next_overrides;
  const g=fresh(),previous=fresh();g.xpPerQuestion=previous.xpPerQuestion=1;
  for(const game of [g,previous])for(const m of game.party){m.lv=50;m.xp=0;}
  for(let i=0;i<100;i++){

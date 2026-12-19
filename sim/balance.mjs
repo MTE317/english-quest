@@ -7,6 +7,7 @@ export { PROFILES, prepareParty };
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildGameData, GAME_FILES } from '../game/js/gamedata.js';
 import { parseCsv } from '../game/js/csv.js';
+import { statusValueFor } from '../game/js/status-balance.js';
 import { maxHp, maxMp, gainXp, gearDef, gearEffects, affixSum } from '../game/js/character.js';
 import { memberMods } from '../game/js/growth.js';
 import { createBattle, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, finishBattle, battleRewards, skillMp, battleStats, curedBy, enemyIntent, elementMul, canAct } from '../game/js/battle.js';
@@ -139,6 +140,13 @@ function fragileControlValue(data, game, b, status, enemyIndex) {
 }
 
 /** 未来の乱数を読まない固定ルールの方策。人間の最適操作を表すものではない。 */
+// Measurements only: keep the existing heuristics, but value DoT on the side receiving it.
+export function estimateEnemyDot(data, enemy, status, rate, dotBonus = 0) {
+  const bossStatus = enemy.boss ? .75 : 1;
+  return enemy.maxHp * statusValueFor(data, status.id, 'enemy', status.value) * 2.4 * rate * bossStatus
+    * (enemy.boss ? .65 : 1) * (1 + dotBonus);
+}
+
 export function chooseAction(data, game, b, options = actionOptions(data, game, b, b.turn.i), {supportAware=false} = {}) {
   const i = b.turn.i, member = game.party[i];
   const skills = options.skills.filter(x => !x.reason).map(x => x.skill);
@@ -296,8 +304,8 @@ export function chooseAction(data, game, b, options = actionOptions(data, game, 
           continue;
         }
         const bossMul = target.e.boss ? .75 : 1;
-        if (status.kind.startsWith('dot')) score += target.e.maxHp * status.value * 2.4 * s.effect.st[1] * bossMul
-          * (target.e.boss ? .65 : 1) * (1 + (affixSum(member, 'DOT_POWER') + affixSum(member, `DOT_POWER:${status.id}`)) / 100);
+        if (status.kind.startsWith('dot')) score += estimateEnemyDot(data, target.e, status, s.effect.st[1],
+          (affixSum(member, 'DOT_POWER') + affixSum(member, `DOT_POWER:${status.id}`)) / 100);
         else if (target.e.hp > attackEstimate(data, game, b, i, null, target.j) * 2) score += (target.e.str + target.e.mag) * .15 * s.effect.st[1] * bossMul;
         if (catalog) {
           const beneficiary = game.party.map((m, index) => ({ m, index, rate: affixSum(m, `VS_STATUS:${status.id}`) / 100 }))

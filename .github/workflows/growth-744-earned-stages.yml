@@ -1,0 +1,76 @@
+name: Growth latest legal earned-party corpus
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-744-earned-stages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GAME_BASE: 167dc6e39ec2513ee2d7fc97bb70a918494bd9c3
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {policy: standard, rate: 65, composition: balanced, prep: 0, start: 4501}
+          - {policy: standard, rate: 65, composition: balanced, prep: 0, start: 4701}
+          - {policy: standard, rate: 80, composition: balanced, prep: 0, start: 4501}
+          - {policy: standard, rate: 80, composition: balanced, prep: 0, start: 4701}
+          - {policy: standard, rate: 95, composition: balanced, prep: 0, start: 4501}
+          - {policy: standard, rate: 95, composition: balanced, prep: 0, start: 4701}
+          - {policy: normal-only, rate: 65, composition: balanced, prep: 0, start: 4501}
+          - {policy: normal-only, rate: 65, composition: balanced, prep: 0, start: 4701}
+          - {policy: normal-only, rate: 80, composition: balanced, prep: 0, start: 4501}
+          - {policy: normal-only, rate: 80, composition: balanced, prep: 0, start: 4701}
+          - {policy: normal-only, rate: 95, composition: balanced, prep: 0, start: 4501}
+          - {policy: normal-only, rate: 95, composition: balanced, prep: 0, start: 4701}
+          - {policy: beginner, rate: 65, composition: balanced, prep: 0, start: 4501}
+          - {policy: beginner, rate: 65, composition: balanced, prep: 0, start: 4701}
+          - {policy: tactical, rate: 65, composition: control, prep: 1, start: 4501}
+          - {policy: tactical, rate: 65, composition: control, prep: 1, start: 4701}
+          - {policy: tactical, rate: 80, composition: defense, prep: 1, start: 4501}
+          - {policy: tactical, rate: 80, composition: defense, prep: 1, start: 4701}
+          - {policy: tactical, rate: 80, composition: physical, prep: 1, start: 4501}
+          - {policy: tactical, rate: 80, composition: physical, prep: 1, start: 4701}
+          - {policy: tactical, rate: 80, composition: magic, prep: 1, start: 4501}
+          - {policy: tactical, rate: 80, composition: magic, prep: 1, start: 4701}
+          - {policy: tactical, rate: 95, composition: control, prep: 1, start: 4501}
+          - {policy: tactical, rate: 95, composition: control, prep: 1, start: 4701}
+          - {policy: collector, rate: 80, composition: balanced, prep: 1, start: 4501}
+          - {policy: collector, rate: 80, composition: balanced, prep: 1, start: 4701}
+          - {policy: tactical, rate: 80, composition: balanced, prep: 1, start: 4501}
+          - {policy: tactical, rate: 80, composition: balanced, prep: 1, start: 4701}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and capture legal earned states
+        env:
+          EQ_GROWTH_STAGES: '1'
+          EQ5_COMPOSITION: ${{ matrix.composition }}
+          EQ5_PREP: ${{ matrix.prep }}
+          EQ5_DEEP_PREP: ${{ matrix.prep }}
+          EQ5_POLICY: main
+          PROFILE: ${{ matrix.policy }}
+          RATE: ${{ matrix.rate }}
+          SEED_START: ${{ matrix.start }}
+        run: |
+          git merge-base --is-ancestor "$GAME_BASE" HEAD
+          git diff --exit-code "$GAME_BASE" HEAD -- game/js data
+          for seed in "$SEED_START" "$((SEED_START + 1))" "$((SEED_START + 2))"; do
+            bash game/verification/growth-723/run.sh "$PROFILE" "$RATE" "$seed" 1 300 "captures/$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stages-${{ matrix.policy }}-${{ matrix.rate }}-${{ matrix.composition }}-${{ matrix.start }}
+          path: captures/*.json
+          if-no-files-found: error

@@ -91,6 +91,7 @@ test('片手→鞭→扇で盾を維持。転職・両手・ロードでUIDと�
 test('盾は通常攻撃を増やさず、二刀流の通常攻撃は維持。DEFとSPDだけに基礎倍率適用', () => {
   const use=id=>{
     const g=fresh(),m=g.party[0];
+    m.lv=10; // Same eligible level for all three matched comparisons.
     equip(g,m,'weapon','sword_t1');
     m.learned.push('sword_saint_P06'); m.loadout.passives.push('sword_saint_P06');
     const before=computeStats(data,m);
@@ -119,6 +120,7 @@ test('盾は通常攻撃を増やさず、二刀流の通常攻撃は維持。DE
 
 test('専用小盾は戦闘で80/115/110/95/20。強化・再付与・ロード後も固定相性の値は不変', () => {
   const g=fresh(),m=g.party[0],def=data.equipment.get('cr_shield_coral');
+  m.lv=Math.max(1, (def.star-1)*10);
   g.storage.materials={map3_coral_shelka_core:3,essence_life_1:1,enchant_powder:100,enhancement_stone_1:15};
   assert.ok(canCraft(data,g,def));
   craft(data,g,def,()=>0);

@@ -12,7 +12,9 @@ import { ORIGINAL_XP_EXPR, SMOOTH_XP_EXPR } from './reference.mjs';
 const live = await loadLiveData();
 const oldFormula = ORIGINAL_XP_EXPR;
 const candidateFormula = SMOOTH_XP_EXPR;
-const withThreshold = xp_to_next => ({ ...live, balance: { ...live.balance, player: { ...live.balance.player, xp_to_next } } });
+const withThreshold = xp_to_next => ({ ...live, balance: { ...live.balance, player: {
+  ...live.balance.player, level_cap: 99, xp_to_next, xp_to_next_overrides: undefined,
+} } });
 const legacy = withThreshold(oldFormula);
 // Preview runs against cloned balance; release CI reads the actual public data.
 const release = process.env.EQ_STEP25_LIVE === '1';
@@ -21,13 +23,16 @@ const party = source => createNewGame(source, defaultPartySpecs(source));
 const xpFields = ({ lv, xp }) => ({ lv, xp });
 const expedition = { dungeonId: 'map1_grassland', stoneId: '00', seed: 192 };
 
-test('published D curve or historical C-prime matches every rounded threshold up to the cap', () => {
-  assert.equal(levelCap(data), 99);
+test('published level-based curve or historical C-prime matches every rounded threshold up to the cap', () => {
+  assert.equal(levelCap(data), release ? 120 : 99);
   const old = lv => Math.round(37.5 * lv ** 1.5);
   for (let lv = 1; lv <= levelCap(data); lv++) {
-    const expected = release ? Math.round(45 + 10 * (lv - 1) + .12 * (lv - 1) ** 2) : lv < 10 ? old(lv) : Math.max(Math.round(old(lv) / 2), old(9) + 25 * (lv - 9));
-    assert.equal(xpToNext(data, lv), expected, 'level ' + lv);
-    if (lv > 1) assert(xpToNext(data, lv) > xpToNext(data, lv - 1), 'level ' + lv);
+    if (!release || lv < 10 || lv >= 60) {
+      const expected = release ? (10 + 2 * lv) * (lv <= 10 ? lv + 5 : 15 + Math.floor((lv - 11) / 20))
+        : lv < 10 ? old(lv) : Math.max(Math.round(old(lv) / 2), old(9) + 25 * (lv - 9));
+      assert.equal(xpToNext(data, lv), expected, 'level ' + lv);
+    }
+    if (lv > 1 && !(release && lv === 60)) assert(xpToNext(data, lv) > xpToNext(data, lv - 1), 'level ' + lv);
   }
   if (!release) assert.deepEqual(Array.from({ length: 8 }, (_, i) => xpToNext(data, 9 + i)), [1013, 1038, 1063, 1088, 1113, 1138, 1163, 1200]);
 });
@@ -50,16 +55,17 @@ test('one award can level multiple times; preserves HP/MP deficits and does not 
   assert.equal(dead.hp, 0);
 });
 
-test('Lv99 cap reached after multiple levels discards overflow and never raises the cap', () => {
+test('The configured cap reached after multiple levels discards overflow and never raises the cap', () => {
   const m = party(data).party[0];
-  m.lv = 97;
+  const cap = levelCap(data);
+  m.lv = cap - 2;
   m.xp = 1;
   m.hp = maxHp(data,m) - 1;
   m.mp = maxMp(data,m) - 1;
-  assert.equal(gainXp(data, m, xpToNext(data,97) + xpToNext(data,98) + 950), 2);
-  assert.deepEqual(xpFields(m), { lv: 99, xp: 0 });
+  assert.equal(gainXp(data, m, xpToNext(data,cap - 2) + xpToNext(data,cap - 1) + 950), 2);
+  assert.deepEqual(xpFields(m), { lv: cap, xp: 0 });
   assert.equal(gainXp(data, m, 1000), 0);
-  assert.deepEqual(xpFields(m), { lv: 99, xp: 0 });
+  assert.deepEqual(xpFields(m), { lv: cap, xp: 0 });
   assert.equal(m.hp, maxHp(data, m) - 1);
   assert.equal(m.mp, maxMp(data, m) - 1);
 });

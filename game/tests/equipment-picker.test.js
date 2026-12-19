@@ -41,6 +41,7 @@ test('サブ候補の盾3種類と二刀流不可の武器を分け、装備不�
 });
 test('並び替えはレアリティ・★・入手順を区別する',()=>{
   const {data,game,member,add}=fixture();
+  member.lv=10;
   const rare=add('sword_t1',{rarity:'rare'}), star=add('sword_t3'), last=add('bow_t1');
   const entries=equipmentEntries(data,game,member,'weapon');
   assert.equal(equipmentPage(entries,{sort:'rarity'}).entries[0].gear.uid,rare.uid);

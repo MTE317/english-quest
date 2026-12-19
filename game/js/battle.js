@@ -1,8 +1,10 @@
+import { statusValueFor, statusBaseRateFor, statusRateCap, enemyStatusDuration, BURN_STR_DOWN, BIND_SPD_DOWN, tauntTarget, reassessEnemyProfile, playerAuthoredRate, STATUS_URGENCY } from './status-balance.js';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { playerSupportSnapshot, playerSupport, guardForAnswer, activeCommandGuard, skillRoundThrough, roundState, putMasterDebuff, putRoundArray, expireRoundEntries, expireRoundArrays } from './player-support-rules.js?v=player-support-1';
 import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPlayerCover, recordPlayerCover, canPlayerCounter, recordPlayerCounter, prepareReactionRound } from './player-reaction-rules.js';
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
 import { levelBand } from './encounter-stat-preview.js';
+import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from './expedition-experience.js';
 import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js?v=player-support-1';
 import {
   arcanaCureStatus, curedBy, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
@@ -162,13 +164,15 @@ export function rand(b) {
 const between = (b, [lo, hi]) => lo + (hi - lo) * rand(b);
 const chance = (b, p) => rand(b) < p;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+// Side-specific status strength and shared final rate policy (candidate B).
+export { statusValueFor, statusBaseRateFor } from './status-balance.js';
 const STATUS_TIERS = Object.freeze({ '★': 2, '◎': 1.5, '〇': 1, '△': 0.5, '×': 0 });
 
 /** 全状態異常・弱体の味方側付与率。耐性100%は完全無効。 */
 export function allyStatusChance(data, game, b, i, id, rate, stats = battleStats(data, game, b, i)) {
   const st = data.statusEffects.get(id);
   const group = st?.group ?? '弱体化';
-  const resist = clamp(stats.statusResist + battleAffix(data,game.party[i], `STATUS_RES:${id}`) / 100
+  const resist = clamp(stats.statusResist + battleAffix(data,game.party[i], `STATUS_RES:${id}`, data) / 100
     + bval(b.partyBuffs, 'sres:すべて') + bval(b.incenseBuffs ?? {}, 'sres:すべて')
     + bval(b.partyBuffs, 'sres:' + group) + bval(b.incenseBuffs ?? {}, 'sres:' + group) + partyPassive(data, game, b, 'party_sres')
     + masterStatusResist(data, game, b, i, id), 0, f(data, 'status_resist_cap'));
@@ -190,7 +194,7 @@ export function enemyStatusChance(data, enemy, round, id, rate, control = false)
       p *= f(data, 'boss_control_mul') * 0.5 ** (enemy.statusHits?.[id] ?? 0);
     } else p *= f(data, 'boss_status_mul');
   }
-  return clamp(p, 0, f(data, 'status_rate_cap'));
+  return clamp(p, 0, Math.min(f(data, 'status_rate_cap'), statusRateCap(id, enemy.boss)));
 }
 
 /** 強化と弱体は別々に上限を適用してから差し引く。 */
@@ -290,6 +294,7 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
  * @param seed 乱数の種（整数）
  */
 export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration, onHitStackingGeneration = activeOnHitStacking(data), horizonMpBudget = null } = {}) {
+  for (const enemy of enemies) reassessEnemyProfile(enemy, data.monsters.get(enemy.monsterId)?.rank);
   encounterMonsters(game, enemies);
   const b = {
     ...playerReactionSnapshot(data,game),
@@ -391,7 +396,8 @@ export function battleStats(data, game, b, i) {
       + (k==='mag'?a.legendForm?.mag??0:0)
       + (k === 'res' && b.round <= 3 ? partyPassive(data, game, b, 'start_res') : 0);
     const debuff = bval(a.buffs, 'down:' + k) + masterBuff(data, game, b, i, 'down:' + k) + (down ? OLD_DOWN_RATE : 0)
-      + (k === 'str' && has(a, 'dot_strdown', data) ? OLD_DOWN_RATE : 0);
+      + (k === 'str' && has(a, 'dot_strdown', data) ? BURN_STR_DOWN.ally : 0)
+      + (k==='spd' && a.statuses.bind ? BIND_SPD_DOWN.ally : 0);
     st[k] *= statModifier(data, buff, debuff);
   }
   st.crit = Math.min(f(data, 'crit_cap'), st.crit + alchemyEffect(a,'crt') + bval(a.buffs, 'crt') + masterBuff(data, game, b, i, 'crt') + masterCritBonus(data, game, b, i));
@@ -427,7 +433,7 @@ export function elementMul(data, enemy, el) {
 // ---------------- 行動順 ----------------
 const enemyStatDebuff = (data, enemy, key) => Math.min(enemy.boss ? 0.3 : f(data, 'debuff_cap'),
   alchemyEffect(enemy,key) + bval(enemy.debuffs, key) + Object.values(enemy.masterDebuffs ?? {}).filter(e => e.stat === key).reduce((sum, e) => sum + e.value, 0)
-    + (enemy.statuses.statdown ? OLD_DOWN_RATE : 0));
+    + (enemy.statuses.statdown ? OLD_DOWN_RATE : 0) + (key==='spd' && enemy.statuses.bind ? BIND_SPD_DOWN.enemy : 0));
 
 function startRound(data, game, b) {
   b.round += 1;
@@ -605,12 +611,13 @@ function tickStatuses(data, b, unit, name) {
 }
 
 function blockedAction(data, b, unit) {
+  const side=b.enemies.includes(unit)?'enemy':'ally';
   let skip = null;
   for (const id of Object.keys(unit.statuses)) {
     const st = data.statusEffects.get(id);
     if (!st) continue;
     if (['skip_until_hit', 'skip_once', 'petrify'].includes(st.kind)) skip = st;
-    if (st.kind === 'skip_chance' && chance(b, st.value)) skip = st;
+    if (st.kind === 'skip_chance' && chance(b, statusValueFor(data,id,side))) skip = st;
   }
   return skip;
 }
@@ -619,13 +626,13 @@ function forcedAction(data, b, unit) {
   const charm = statusOfKind(unit, 'charm', data);
   if (charm) return data.statusEffects.get(charm);
   const confusion = data.statusEffects.get(statusOfKind(unit, 'random_target', data));
-  return confusion && chance(b, confusion.value) ? confusion : null;
+  return confusion && chance(b, statusValueFor(data,confusion.id,b.enemies.includes(unit)?'enemy':'ally')) ? confusion : null;
 }
 
-function updateMp(data, statuses, resources, maximum, regen) {
+function updateMp(data, statuses, resources, maximum, regen, side) {
   if (!Number.isFinite(resources.mp) || !Number.isFinite(maximum)) return;
   const leak = data.statusEffects.get(statusOfKind({ statuses }, 'mp_drain', data));
-  if (leak) resources.mp = Math.max(0, resources.mp - Math.max(1, Math.round(maximum * leak.value)));
+  if (leak) resources.mp = Math.max(0, resources.mp - Math.max(1, Math.round(maximum * statusValueFor(data,leak.id,side,leak.value))));
   if (resources.hp > 0 && !statuses.petrify && regen > 0) {
     resources.mp = Math.min(maximum, resources.mp + Math.round(maximum * regen));
   }
@@ -636,18 +643,20 @@ function allyTurnStart(data, game, b, i) {
   const a = b.allies[i];
   const mx = maxHp(data, m);
   const statuses = a.statuses;
+  if(statuses.taunt && tauntTarget(b,statuses.taunt)==null)delete statuses.taunt;
+  if(statuses.toxic)delete statuses.poison;
   if(b.horizonForecasts?.length)horizonAtAlly(data,game,b,i,horizonContext(data,game,b));
   horizonPartyMpSave(data,game,b);
   startMasterOpportunity(data, game, b, i, masterContext(data, game, b));
   for (const [id, state] of Object.entries(statuses)) {
     const st = data.statusEffects.get(id);
     if (!START_DOT.has(st?.kind)) continue;
-    damageAlly(data, game, b, i, mx * st.value * (state.n ?? 1), m.name + 'は' + st.name + 'で');
-    if (st.kind === 'dot_rising') state.n = (state.n ?? 1) + 1;
+    damageAlly(data, game, b, i, mx * statusValueFor(data,id,'ally') * (id==='toxic' ? Math.min(3,state.n??1) : 1), m.name + 'は' + st.name + 'で');
+    if (st.kind === 'dot_rising') state.n = Math.min(3,(state.n ?? 1)+1);
     if (m.hp <= 0) break;
   }
   const mods = memberMods(data, m);
-  updateMp(data, statuses, m, maxMp(data, m), bval(a.buffs, 'mp_regen') + bval(b.partyBuffs, 'mp_regen'));
+  updateMp(data, statuses, m, maxMp(data, m), bval(a.buffs, 'mp_regen') + bval(b.partyBuffs, 'mp_regen'), 'ally');
   if (m.hp <= 0) return false;
   const regenLimit=affixBattleV2(data,b) ? equipmentRate(data,m,'REGEN')-cappedEquipmentRate(data,m,'REGEN'):0;
   const regen = bval(a.buffs, 'regen') + bval(b.partyBuffs, 'regen') + (mods.regen ?? 0) - regenLimit;
@@ -660,7 +669,7 @@ function allyTurnStart(data, game, b, i) {
 function allyBleed(data, game, b, i) {
   const m = game.party[i];
   const bleed = data.statusEffects.get(statusOfKind(b.allies[i], 'dot_on_action', data));
-  if (bleed) damageAlly(data, game, b, i, maxHp(data, m) * bleed.value, m.name + 'は出血で');
+  if (bleed) damageAlly(data, game, b, i, maxHp(data, m) * statusValueFor(data,bleed.id,'ally'), m.name + 'は出血で');
   return m.hp > 0;
 }
 
@@ -1419,6 +1428,18 @@ export function targetKind(data, action, member = null, battle = null) {
   }
 }
 
+/** 味方の挑発は敵単体への攻撃・妨害のみを誘導。回復・全体攻撃・調査は自由。 */
+export function forcedTauntTarget(data,b,actor,action,member) {
+  const state=b.allies[actor]?.statuses.taunt;
+  if (!state) return null;
+  const target=tauntTarget(b,state);
+  if (target == null) { delete b.allies[actor].statuses.taunt; return null; }
+  if (!['attack','skill','item','landing'].includes(action.type)) return null;
+  if (action.type==='item' && data.items.get(action.itemId)?.effect==='inspect_weakness') return null;
+  if (action.type==='skill' && (!data.skills.has(action.skillId) || data.skills.get(action.skillId).kind==='utility')) return null;
+  return targetKind(data,action,member,b)==='enemy' ? target : null;
+}
+
 /**
  * 行動と問題を保存する（答える前に閉じても、同じ問題・同じ行動で再開する）
  * @param action { type: 'attack'|'redesignGuard'|'skill'|'item'|'flee'|'landing', skillId?, itemId?, target?: number }
@@ -1476,6 +1497,8 @@ export function resolvePending(data, game, b, correct) {
   const i = p.actor;
   const m = game.party[i];
   const a = b.allies[i];
+  const forcedTarget = forcedTauntTarget(data,b,i,p.action,m);
+  if (forcedTarget != null) p.action = {...p.action,target:forcedTarget};
   if (p.action.type === 'skill') {
     const authored = data.skills.get(p.action.skillId);
     if (!authored) { b.pending = null; return { blocked: 'このスキルは使えない' }; }
@@ -2098,9 +2121,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const hpBefore=Math.max(0,enemy.hp-Math.round(total));
     if (hpBefore<=0) break;
     const hit = accuracy+analyzed > 0 || refreshPenalty>0
-      ? chance(b, Math.min(1, (1-(kind==='phys'&&blind?data.statusEffects.get(blind).value*(traits.blind_miss_mul??1):0))
+      ? chance(b, Math.min(1, (1-(kind==='phys'&&blind?statusValueFor(data,blind,'ally')*(traits.blind_miss_mul??1):0))
         *(1-(enemy.statuses.bind?0:enemy.evasion??0))+accuracy+analyzed-refreshPenalty))
-      : !(kind === 'phys' && blind && chance(b, data.statusEffects.get(blind).value * (traits.blind_miss_mul ?? 1)))
+      : !(kind === 'phys' && blind && chance(b, statusValueFor(data,blind,'ally') * (traits.blind_miss_mul ?? 1)))
         && !(!enemy.statuses.bind && enemy.evasion > 0 && chance(b, enemy.evasion));
     if (!hit) { misses += 1; continue; }
     const crit = chance(b, Math.min(f(data,'crit_cap'),critBase+tactics.crit+specialistCrit(b,i,e,skill,hpBefore)+conditionalTargetCrit(data,game,b,i,e,skill)
@@ -2431,7 +2454,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     if (selectedNormal && e === primaryTarget && dealt > 0 && b.enemies[e].hp > 0 && usesSkillRefresh(data, m)) {
       for (const { normal_hit_status: status } of passiveRules(data, m)) {
         if (status && inflictByActor(data, game, b, i, e, [status.id, status.rate], cm, false)) {
-          b.enemies[e].statuses[status.id].turns = Math.max(b.enemies[e].statuses[status.id].turns, status.turns);
+          b.enemies[e].statuses[status.id].turns = status.id==='fear'?enemyStatusDuration('fear',b.enemies[e].boss,false,Math.max(b.enemies[e].statuses[status.id].turns,status.turns)):Math.max(b.enemies[e].statuses[status.id].turns, status.turns);
         }
       }
     }
@@ -2655,7 +2678,7 @@ function applyAttackStatuses(data, game, b, actor, target, effect, cm) {
     const id = data.statusByName.get(status[0])?.id ?? status[0];
     if (success && effect.status_turns && b.enemies[target].statuses[id]) {
       const control = CONTROL_KINDS.has(data.statusEffects.get(id)?.kind);
-      b.enemies[target].statuses[id].turns = b.enemies[target].boss && control ? Math.min(1, effect.status_turns) : effect.status_turns;
+      b.enemies[target].statuses[id].turns = enemyStatusDuration(id,b.enemies[target].boss,control,effect.status_turns);
     }
   };
   if (effect.st) apply(effect.st);
@@ -2663,7 +2686,7 @@ function applyAttackStatuses(data, game, b, actor, target, effect, cm) {
   const typed=effect.rules?.type_status;
   if (typed && b.enemies[target].types?.includes(typed.type)) {
     const success=inflictByActor(data,game,b,actor,target,[typed.id,typed.rate],cm);
-    if (success && b.enemies[target].statuses[typed.id]) b.enemies[target].statuses[typed.id].turns=typed.turns;
+    if (success && b.enemies[target].statuses[typed.id]) b.enemies[target].statuses[typed.id].turns=enemyStatusDuration(typed.id,b.enemies[target].boss,CONTROL_KINDS.has(data.statusEffects.get(typed.id)?.kind),typed.turns);
   }
 }
 
@@ -2672,7 +2695,8 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const mods = memberMods(data, member);
   const id = data.statusByName.get(status[0])?.id ?? data.statusEffects.get(status[0])?.id ?? status[0];
   const targetId = data.statusEffects.has(id) ? id : 'statdown';
-  const base = [status[0], status[1] + (allowPursuit ? pursuitStatusBonus(data, game, b, actor, target, id) : 0)];
+  const sourceSkill=data.skills.get(b.allies[actor]?.advancedAction?.skillId);
+  const base = [status[0], playerAuthoredRate(id,status[1],sourceSkill) + (allowPursuit ? pursuitStatusBonus(data, game, b, actor, target, id) : 0)];
   const danceCharm=base?.[0]==='charm' && b.allies[actor]?.advancedAction?.skillId==='dancer_A03'
     ? ruleNumber(data,member,'charm_bonus') : 0;
   const actionSkill=data.skills.get(b.allies[actor]?.advancedAction?.skillId);
@@ -2724,7 +2748,8 @@ function inflictEnemy(data, b, e, [name, rate], cm, statRate = 0, source = {}) {
   if (!st && !alias) return false;
   const key = st?.id ?? 'statdown';
   const control = Boolean(st && CONTROL_KINDS.has(st.kind));
-  const p = enemyStatusChance(data, enemy, b.round, key, rate * cm * (1 + statRate), control);
+  if (key === 'poison' && enemy.statuses.toxic) return false;
+  const p = enemyStatusChance(data, enemy, b.round, key, statusBaseRateFor(data,key,rate) * cm * (1 + statRate), control);
   if (!chance(b, p)) { log(b, `${enemy.name}には効かなかった`); return false; }
   enemy.statusHits[key] = (enemy.statusHits[key] ?? 0) + 1;
   if (alias) {
@@ -2732,8 +2757,9 @@ function inflictEnemy(data, b, e, [name, rate], cm, statRate = 0, source = {}) {
     if (name === '能力ダウン') putBuff(enemy.debuffs, 'abilityDown', 1, alias.turns);
     log(b, enemy.name + (name === '能力ダウン' ? 'の能力が下がった' : 'の守りが下がった'));
   } else if (st) {
+    if(st.id==='toxic')delete enemy.statuses.poison;
     const current = enemy.statuses[st.id];
-    enemy.statuses[st.id] = { turns: enemy.boss && control ? 1 : st.turns,
+    enemy.statuses[st.id] = { turns: enemyStatusDuration(st.id, enemy.boss, control, st.turns),
       n: current?.n ?? 1, actor: source.actor,
       potency: Math.max(current?.potency ?? 1, source.potency ?? 1),
       ...(current?.arcanaAmplified && {arcanaAmplified:true}) };
@@ -2797,7 +2823,7 @@ function horizonPetFear(data,game,b,i,t,cm){
   if(b.enemies[t]?.hp<=0)return;
   const chance=ruleNumber(data,game.party[i],'horizon_pet_fear');
   if(chance>0&&inflictByActor(data,game,b,i,t,['fear',chance],cm,false))
-    b.enemies[t].statuses.fear.turns=3;
+    b.enemies[t].statuses.fear.turns=enemyStatusDuration('fear',b.enemies[t].boss,false,3);
 }
 function horizonContext(data,game,b){
   return {
@@ -2850,7 +2876,7 @@ function natureContext(data,game,b,i,cm=1,skill=null){
     statusResist:(target,rate,key)=>grantMasterEffect(b,target,key,{statusResist:{multiplicative:true,statuses:[...data.statusEffects.keys()],rate},remaining:2,source:i,skillId:key,grantedClock:b.actionClock}),
     inflict:(target,status,rate,multiplier,turns)=>{
       const applied=inflictEnemy(data,b,target,[status,rate],multiplier,0,{actor:i});
-      if(applied&&b.enemies[target].statuses[status])b.enemies[target].statuses[status].turns=b.enemies[target].boss?1:turns;
+      if(applied&&b.enemies[target].statuses[status])b.enemies[target].statuses[status].turns=enemyStatusDuration(status,b.enemies[target].boss,true,turns);
       return applied;
     },
     attack:(target,power,element,base,id,snapshot=null,status=null)=>{
@@ -2860,7 +2886,7 @@ function natureContext(data,game,b,i,cm=1,skill=null){
       const result=attackDamage(data,game,b,i,target,proxy,cm);
       hitEnemy(data,game,b,i,target,result.damage,{...result,primaryAction:!snapshot});
       if(result.landed&&result.damage>0&&status){const applied=inflictEnemy(data,b,target,[status.id,status.rate],cm,0,{actor:i});
-        if(applied)b.enemies[target].statuses[status.id].turns=b.enemies[target].boss?1:status.turns;}
+        if(applied)b.enemies[target].statuses[status.id].turns=enemyStatusDuration(status.id,b.enemies[target].boss,true,status.turns);}
       return result;
     },
   };
@@ -3012,7 +3038,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       const amount=Math.floor(Math.min(masterShieldRoom(data,game,b,t,s.id),generatedShieldAmount(data,b,m,raw),maxHp(data,game.party[t])*.5));
       if(amount>0)grantMasterEffect(b,t,s.id,{shield:amount,...(magic&&{shieldScope:{scope:'magic'}}),remaining:3,source:i,skillId:s.id});},
     status:(t,id,rate)=>{if(!inflictByActor(data,game,b,i,t,[id,rate],cm))return;
-      b.enemies[t].statuses[id].turns=3;
+      b.enemies[t].statuses[id].turns=enemyStatusDuration(id,b.enemies[t].boss,false,3);
       if(id==='doom')b.enemies[t].statuses[id].soulTargetCountdown=true;},
   });}
   else if(applySovereignSupport(game,b,i,s,target,action.element,cm,{
@@ -3256,7 +3282,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
           if (e.rules?.soul_doom) b.enemies[t].statuses[id].soulTargetCountdown=true;
           if (s.id==='V2-necromancer-A07') b.enemies[t].statuses[id].soulExpiry=true;
           const control = CONTROL_KINDS.has(data.statusEffects.get(id)?.kind);
-          b.enemies[t].statuses[id].turns = b.enemies[t].boss && control ? Math.min(1, e.status_turns) : e.status_turns;
+          b.enemies[t].statuses[id].turns = enemyStatusDuration(id,b.enemies[t].boss,control,e.status_turns);
         }
       }
       break;
@@ -3311,7 +3337,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     shield:(j,power,turns)=>grantProtection(data,game,b,i,j,s,{stat:'res',m:power,turns},battleStats(data,game,b,i),cm),
     status:(j,id,rate,turns)=>{
       const success=inflictByActor(data,game,b,i,j,[id,rate],cm);
-      if(success&&b.enemies[j].statuses[id])b.enemies[j].statuses[id].turns=b.enemies[j].boss&&CONTROL_KINDS.has(data.statusEffects.get(id)?.kind)?1:turns;
+      if(success&&b.enemies[j].statuses[id])b.enemies[j].statuses[id].turns=enemyStatusDuration(id,b.enemies[j].boss,CONTROL_KINDS.has(data.statusEffects.get(id)?.kind),turns);
       return success;
     },
   });
@@ -3535,7 +3561,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     for (const t of living) grantMasterEffect(b,t,skill.id,{source:actor,soulAccuracy:{target:ally.soulMark.target,
       rate:rules.soul_bounty_party_accuracy.rate*cm},remaining:rules.soul_bounty_party_accuracy.turns});
   if (rules.soul_aim) ally.soulAim=1+(rules.soul_aim-1)*cm;
-  if (rules.soul_self_poison) {
+  if (rules.soul_self_poison && !ally.statuses.toxic) {
     const old=ally.statuses.poison;
     ally.statuses.poison={turns:Math.max(4,old?.turns??0),n:1,potency:1,actor};
     log(b,member.name+'は苦行で自ら毒を受けた');
@@ -4183,7 +4209,7 @@ export { curedBy };
 function cureAlly(data, game, b, j, pred, limit = Infinity) {
   const a = b.allies[j];
   let cured = 0;
-  for (const id of Object.keys(a.statuses)) {
+  for (const id of Object.keys(a.statuses).sort((x,y)=>(STATUS_URGENCY[y]??0)-(STATUS_URGENCY[x]??0))) {
     if (cured >= limit) break;
     const st = data.statusEffects.get(id);
     if (st && pred(st)) { delete a.statuses[id]; cured += 1; }
@@ -4349,6 +4375,7 @@ export function enemyIntent(data, enemy, round) {
 }
 
 function finishEnemyTurn(enemy, data, b) {
+  if(enemy.statuses.fear)enemy.statuses.fear.turns=enemyStatusDuration('fear',enemy.boss,false,enemy.statuses.fear.turns);
   tickAlchemyEffects(enemy);
   tickStatuses(data, b, enemy, enemy.name);
   tick(enemy.debuffs);
@@ -4394,6 +4421,7 @@ function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physic
           enemy.statuses[id].turns=enemy.boss&&CONTROL_KINDS.has(data.statusEffects.get(id)?.kind)
             ?Math.min(1,mark.status.turns):mark.status.turns;
         if(applied&&mark.statusCountFutureActions&&enemy.statuses[id])enemy.statuses[id].turns++;
+        if(id==='fear'&&enemy.statuses[id])enemy.statuses[id].turns=enemyStatusDuration(id,enemy.boss,false,enemy.statuses[id].turns);
         effective=applied&&!existed;
       }
       if(effective && b.allies[actor].curseBuffRound!==b.round){
@@ -4572,6 +4600,7 @@ function finishCompanionEnemyAction(b){
 function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   const enemy = b.enemies[e];
   if (usesSkillRefresh(data, game)) enemy.lastOpportunityRound = b.round;
+  if (enemy.statuses.fear) enemy.statuses.fear.turns = enemyStatusDuration('fear',enemy.boss,false,enemy.statuses.fear.turns);
   const announce = name => onEnemyAction?.(e, name);
   if(enemy.redesignCharge&&!charge)return;
   const multi = enemyActionCount(enemy) > 1;
@@ -4619,8 +4648,8 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     const st = data.statusEffects.get(id);
     if (START_DOT.has(st?.kind) && !roundEffects.startDots?.includes(id)) {
       (roundEffects.startDots ??= []).push(id);
-      const desired = Math.round(enemy.maxHp * st.value * (enemy.boss ? f(data, 'boss_dot_mul') : 1)
-        * (state.n ?? 1) * (state.potency ?? 1) * (1 + (game.party[state.actor]?.skillRefreshVersion>=9 ? gardenValue(passiveRules(data,game.party[state.actor]),'dotPower') : 0)));
+      const desired = Math.round(enemy.maxHp * statusValueFor(data,id,'enemy') * (enemy.boss ? f(data, 'boss_dot_mul') : 1)
+        * (id==='toxic' ? Math.min(3,state.n??1) : 1) * (state.potency ?? 1) * (1 + (game.party[state.actor]?.skillRefreshVersion>=9 ? gardenValue(passiveRules(data,game.party[state.actor]),'dotPower') : 0)));
       const dealt = Math.min(enemy.hp, dotRoom, desired);
       if (dealt > 0) recordHit(b, 'enemy', e, dealt, state.actor == null ? undefined : { side: 'ally', i: state.actor });
       enemy.hp = Math.max(0, enemy.hp - dealt);
@@ -4639,7 +4668,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     }
   }
   roundEffects.dotRoom = dotRoom;
-  if (first) updateMp(data, enemy.statuses, enemy, enemy.maxMp, enemy.mpRegen ?? 0);
+  if (first) updateMp(data, enemy.statuses, enemy, enemy.maxMp, enemy.mpRegen ?? 0, 'enemy');
   if (first && enemy.regen && enemy.hp > 0 && !enemy.statuses.petrify && !has(enemy, 'noheal', data)) {
     const before = enemy.hp;
     enemy.hp = Math.min(enemy.maxHp, Math.round(enemy.hp + enemy.maxHp * enemy.regen));
@@ -4680,7 +4709,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   if (bleed && !roundEffects.bleed) {
     roundEffects.bleed = true;
     const state = enemy.statuses[bleed.id];
-    const damage = Math.min(enemy.hp, dotRoom, Math.max(1, Math.round(enemy.maxHp * bleed.value * (state.potency ?? 1)
+    const damage = Math.min(enemy.hp, dotRoom, Math.max(1, Math.round(enemy.maxHp * statusValueFor(data,bleed.id,'enemy') * (state.potency ?? 1)
       * (enemy.boss ? f(data, 'boss_dot_mul') : 1))));
     if (damage > 0) {
       enemy.hp -= damage;
@@ -4895,7 +4924,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     const sureHit=Boolean(enemy.sureHit);
     const shadow=cloneDefense(b,t,{single:!intent.sweep,sureHit});
     if (shadow.substitute) {log(b,`${target.name}は影替わりで攻撃を防いだ`);continue;}
-    if (!sureHit && !magic && enemy.statuses.blind && chance(b, data.statusEffects.get('blind').value)) { log(b, `${enemy.name}の攻撃ははずれた`); continue; }
+    if (!sureHit && !magic && enemy.statuses.blind && chance(b, statusValueFor(data,'blind','enemy'))) { log(b, `${enemy.name}の攻撃ははずれた`); continue; }
     if (!sureHit && !has(ta, 'noevade_noflee', data) && chance(b, Math.min(f(data, 'evasion_cap'), ts.evasion + targetedEvasion(b, t, e) + shadow.evasion + tacticsEvasion(b,t,e)))) {
       log(b, `${target.name}はひらりとかわした`);
       const retaliation = Math.min(f(data, 'evade_counter_cap'), battleAffix(data,target, 'EVA_COUNTER') / 100);
@@ -4921,7 +4950,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       if (enemy.hp <= 0) break;
       continue;
     }
-    const burn = !magic && enemy.statuses.burn ? 1 - OLD_DOWN_RATE : 1;
+    const burn = !magic && enemy.statuses.burn ? 1 - (BURN_STR_DOWN.enemy) : 1;
     const atk = (magic ? enemy.mag : enemy.str) * intent.power * (redesigned?conditionalPower(skill,ta):1)
       * statModifier(data, bval(enemy.buffs ?? {}, magic ? 'mag' : 'str'),
         enemyStatDebuff(data, enemy, magic ? 'mag' : 'str') + (1 - burn), enemy.boss)
@@ -5024,19 +5053,21 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         log(b, target.name + 'の能力が下がった');
       }
       if (st) {
-        const inflicted = chance(b, allyStatusChance(data, game, b, t, st.id, attackStatusRate, ts))
+        if(st.id==='poison'&&ta.statuses.toxic)continue;
+        const inflicted = chance(b, allyStatusChance(data, game, b, t, st.id, statusBaseRateFor(data,st.id,attackStatusRate), ts))
           && !supportPrevented(data,game,b,t,st.id,(j,rate)=>healAlly(data,game,b,j,maxHp(data,game.party[j])*rate),msg=>log(b,msg));
         consumeStatusPreparation(b, t, st.id);
          if (inflicted && !ta.statuses[st.id] && ta.masterEffects?.shrine_maiden_U01?.preventCharges && st.id !== 'petrify') {
            delete ta.masterEffects.shrine_maiden_U01;
            log(b, `${target.name}の予防札が${st.name}を防いだ`);
          } else if (inflicted) {
+          if(st.id==='toxic')delete ta.statuses.poison;
           const cur = ta.statuses[st.id];
           const duration=Number.isInteger(turns)&&turns>0 ? turns : st.turns;
           const battleOnly=st.persists&&duration!==st.turns;
-          if (cur && st.kind === 'dot') { cur.n = Math.min(3, cur.n + 1); cur.turns = duration; }
+          if (cur && st.kind === 'dot') { cur.n = 1; cur.turns = duration; }
           // A short authored effect must not downgrade an existing persistent instance.
-          else if (!(battleOnly && cur && !cur.battleOnly)) ta.statuses[st.id] = { turns: duration, n: 1, ...(battleOnly ? {battleOnly:true} : {}) };
+          else if (!(battleOnly && cur && !cur.battleOnly)) ta.statuses[st.id] = { turns: duration, n: st.id==='toxic' ? Math.min(3,cur?.n??1) : 1, ...(st.id==='taunt'?{actor:e}:{}), ...(battleOnly ? {battleOnly:true} : {}) };
           if(redesigned)(ta.redesignStatusClock??={})[st.id]=b.redesignPlayerActions??0;
           if (st.persists && !battleOnly && !target.persist.includes(st.id)) {
             target.persist.push(st.id);
@@ -5157,7 +5188,11 @@ export function finishBattle(data, game, b) {
 }
 
 /** 勝ったときの経験値（戦闘不能者も含む1人あたり）と AP */
-export function battleRewards(data, game, b, { dungeonId, dungeonXpRates = data.balance.rewards.overlevel_dungeon_xp } = {}) {
+export function battleRewards(data, game, b, {
+  dungeonId, dungeonXpRates = data.balance.rewards.overlevel_dungeon_xp,
+  levelBasedXp = usesLevelBasedExpeditionXp(data, dungeonId),
+  campaignXpBalance = true,
+} = {}) {
   const fixed = fixedBattleRewards(data, b.enemies, dungeonId);
   const R = data.balance.rewards;
   const dungeon = data.dungeons?.get(dungeonId);
@@ -5168,17 +5203,26 @@ export function battleRewards(data, game, b, { dungeonId, dungeonXpRates = data.
   const isDungeonBoss = Boolean(dungeon?.bossId && b.enemies.some(e =>
     e.boss && !e.bounty && e.monsterId === dungeon.bossId));
   const rates = R.dungeon_xp_multipliers?.[dungeonRank];
-  const dungeonXpMultiplier = (isDungeonBoss ? rates?.boss : undefined) ?? rates?.normal ?? 1;
-  const dungeonMaxLevel = dungeonRank > 0 && dungeonXpRates?.length ? levelBand(dungeonRank, 'boss')[1] : null;
+  const dungeonXpMultiplier = levelBasedXp ? 1 : (isDungeonBoss ? rates?.boss : undefined) ?? rates?.normal ?? 1;
+  const dungeonMaxLevel = !levelBasedXp && dungeonRank > 0 && dungeonXpRates?.length ? levelBand(dungeonRank, 'boss')[1] : null;
   // 旧APに個体値はないため、混成戦では未設定の敵の分だけ旧APを一度加算する。
   // 固定値を持つボス・賞金首は、未設定の取り巻きの旧ボス加算に含めない。
   const legacy = fixed ? b.enemies.filter((_, i) => !fixed[i]) : b.enemies;
   const isLegacyBoss = e => e.boss && (!fixed || !e.bounty);
   const legacyAp = !legacy.length ? 0 : legacy.some(isLegacyBoss) ? R.ap_per_boss_battle : R.ap_per_battle;
   const ap = (fixed?.reduce((sum, r) => sum + (r?.ap ?? 0), 0) ?? 0) + legacyAp;
+  const enemyXp = levelBasedXp
+    ? b.enemies.map(enemy => levelBasedEnemyXp(data, enemy, dungeonId, {game, campaignBalance:campaignXpBalance})) : null;
   const xp = game.party.map((m, i) => {
     let sum = 0;
     for (const [index, e] of b.enemies.entries()) {
+      const overlevel = evaluate(f(data, 'overlevel'), { Lv: m.lv, enemyLv: e.lv });
+      if (enemyXp) {
+        const { underlevel_step, underlevel_cap } = R.level_based_xp;
+        const higherLevelBonus = Math.min(underlevel_cap, underlevel_step * Math.max(0, e.lv - m.lv));
+        sum += enemyXp[index] * overlevel * (1 + higherLevelBonus);
+        continue;
+      }
       let x = fixed?.[index]?.exp ?? evaluate(f(data, 'xp_per_enemy'), { enemyLv: e.lv }) * (isLegacyBoss(e) ? f(data, 'boss_xp_mul') : 1);
       // Only fixed, non-bounty XP on an eligible encounter. The multiplier
       // was saved at encounter start, so old mid-battle saves stay unchanged.
@@ -5187,8 +5231,7 @@ export function battleRewards(data, game, b, { dungeonId, dungeonXpRates = data.
       if (e.eliteId && !(e.bounty && fixed?.[index] && activeRewardProfile(e))) {
         x *= data.elitePrefixes.find((p) => p.id === e.eliteId)?.rewardMul ?? 1;
       }
-      x *= evaluate(f(data, 'overlevel'), { Lv: m.lv, enemyLv: e.lv });
-      sum += x;
+      sum += x * overlevel;
     }
     const boost=equipmentRate(data,m,'EXP')+equipmentRate(data,m,'経験値');
     const cap=data.affixV2?.registry.get('EXP')?.cap/100;

@@ -20,7 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Pinned historical growth rules; do not replay old EXP on current main.
+          ref: 4f892670408a50f75b25d971a56ffe4e665c4e59
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

@@ -1,0 +1,39 @@
+name: Growth carry, stones and AP comparison
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/growth-723-resources.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        scenario: [standard-65, standard-80, tactical-80]
+        arm: [control, feather, salvage, spend-ap]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay resource choices with earned inventory
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+          EQ_GROWTH_RESOURCE: ${{ matrix.arm }}
+        run: |
+          for seed in 3501 3502; do
+            bash game/verification/growth-723/run.sh "${SCENARIO%-*}" "${SCENARIO#*-}" "$seed" 1 220 "artifacts/$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resources-${{ matrix.scenario }}-${{ matrix.arm }}
+          path: artifacts/*.json
+          if-no-files-found: error

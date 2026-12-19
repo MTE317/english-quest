@@ -1,0 +1,92 @@
+name: Growth latest legal difficulty replay
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-744-difficulty-replay.yml']
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Validated natural capture Actions run
+        required: true
+        default: '50426143628'
+      source_sha:
+        description: Exact verification head for that capture
+        required: true
+        default: '9d0c177d964df40e2093c31e048889208ecbb483'
+permissions:
+  contents: read
+  actions: read
+env:
+  SOURCE_RUN: ${{ inputs.source_run || '50426143628' }}
+  SOURCE_SHA: ${{ inputs.source_sha || '9d0c177d964df40e2093c31e048889208ecbb483' }}
+  GAME_BASE: 167dc6e39ec2513ee2d7fc97bb70a918494bd9c3
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify identical game and assemble complete earned captures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ && "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test "$(gh run view "$SOURCE_RUN" --json headSha --jq .headSha)" = "$SOURCE_SHA"
+          git diff --exit-code "$GAME_BASE" HEAD -- game/js data
+          git fetch --no-tags --depth=1 origin "$SOURCE_SHA"
+          git diff --exit-code "$GAME_BASE" "$SOURCE_SHA" -- game/js data
+          timeout 150m gh run watch "$SOURCE_RUN" --exit-status --interval 60
+          gh run download "$SOURCE_RUN" --pattern 'stages-*' --dir captures
+          test "$(find captures -name '*.json' | wc -l)" -eq 84
+          mkdir out
+          node game/verification/growth-723/assemble-latest-stages.mjs "$SOURCE_SHA" out/parties.jsonl captures/*/*.json
+          gzip out/parties.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: growth-744-replay-corpus
+          path: out/
+          if-no-files-found: error
+  replay:
+    needs: corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        star: [1, 2, 3]
+        accuracy: [80, 65, 95]
+        mode: [battle, expedition]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: growth-744-replay-corpus
+          path: corpus
+      - name: Replay only earned parties and legal expedition routes
+        env:
+          STAR: ${{ matrix.star }}
+          ACCURACY: ${{ matrix.accuracy }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          mkdir out
+          node game/verification/difficulty-step5/replay.mjs corpus/parties.jsonl.gz \
+            --out out/current.jsonl --stars "$STAR" --seeds 4 --route-seeds 2 \
+            --accuracy "$ACCURACY" --mode "$MODE" --diary false --published-new-battle
+          gzip out/*.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: latest-replay-star-${{ matrix.star }}-accuracy-${{ matrix.accuracy }}-${{ matrix.mode }}
+          path: out/
+          if-no-files-found: error

@@ -1,0 +1,38 @@
+name: Growth current natural progression after enemy offense
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-753-live-natural.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  current:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        rate: [65, 80, 95]
+        seed: [4501, 4502, 4701, 4702]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e1b595911f5910ae32496c70098d4f36788a8684
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Capture matched natural routes and legitimate earned loadouts
+        env:
+          EQ_GROWTH_STAGES: '1'
+          EQ5_COMPOSITION: balanced
+          EQ5_PREP: '0'
+          EQ5_DEEP_PREP: '0'
+          EQ5_POLICY: main
+          ACCURACY: ${{ matrix.rate }}
+          START: ${{ matrix.seed }}
+        run: bash game/verification/growth-723/run.sh standard "$ACCURACY" "$START" 1 300 "captures/$START.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live753-${{ matrix.rate }}-${{ matrix.seed }}
+          path: captures/*.json
+          if-no-files-found: error

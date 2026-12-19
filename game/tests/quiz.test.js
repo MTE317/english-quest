@@ -4,7 +4,8 @@ import { buildLexicon } from '../js/lexicon.js';
 import { Scheduler } from '../js/srs.js';
 import { LearningStore } from '../js/storage.js';
 import { QuestionPicker, REASON } from '../js/picker.js';
-import { makePracticeQuestion, makeQuestion, questionSpeech, DIRECTION, editDistance } from '../js/quiz.js';
+import { makePracticeQuestion, makeQuestion, questionSpeech, DIRECTION, choiceConflict, quizPartOfSpeech } from '../js/quiz.js';
+import { QUIZ_POS_BY_ID, QUIZ_EXCLUSION_GROUPS } from '../js/quiz-choice-data.js';
 import { readJson, realLexicon, MemoryStorage, seededRng, DAY, T0 } from './helpers.js';
 
 const lex = realLexicon();
@@ -101,27 +102,97 @@ test('誤答候補同士でも共通する訳語を並べない', () => {
   assert.equal(question.choices.filter(({ id }) => id === 'inspection' || id === 'check').length, 1);
 });
 
-test('慣れないうちは別の石から、慣れたら同じ石から', () => {
-  const w = lex.wordsByStone.get('00-02')[0];
-  const rng = seededRng(3);
-  const early = makeQuestion(w, lex, { direction: DIRECTION.EN_JA, familiar: false, rng });
-  const late = makeQuestion(w, lex, { direction: DIRECTION.EN_JA, familiar: true, rng });
-  const stoneOf = (id) => lex.wordsById.get(id).stoneId;
-  assert.ok(early.choices.filter((c) => c.id !== w.id).every((c) => stoneOf(c.id) !== w.stoneId));
-  assert.ok(late.choices.every((c) => stoneOf(c.id) === w.stoneId));
+test('viabilityとfeasibility・possibility・probabilityは英日両方向で同時に出ない', () => {
+  const group = lex.words.filter(w => ['viability', 'feasibility', 'possibility', 'probability'].includes(w.en));
+  assert.equal(group.length, 4);
+  for (const w of group) {
+    for (const direction of Object.values(DIRECTION)) {
+      for (const familiar of [false, true]) {
+        const rng = seededRng(317);
+        const combinations = new Set();
+        for (let i = 0; i < 100; i++) {
+          const q = makeQuestion(w, lex, { direction, familiar, rng });
+          assert.equal(q.choices.length, 4);
+          assert.equal(q.choices[q.answerIndex].id, w.id);
+          assert.deepEqual(q.choices.filter(c => group.some(other => other.id === c.id)).map(c => c.id), [w.id]);
+          combinations.add(q.choices.map(c => c.id).sort().join('|'));
+        }
+        assert.ok(combinations.size >= 95, w.en + ': ' + combinations.size);
+      }
+    }
+  }
 });
 
-test('慣れたら、つづりの似た単語が選ばれやすい', () => {
-  const fixture = buildLexicon([{ id: 'spelling', star: '1' }], ['resign', 'design', 'resigned', 'resigning', 'elephant', 'mountain', 'galaxy'].map((en, i) =>
-    ({ id: String(i), stone_id: 'spelling', kind: 'word', en, ja: String(i), star: '1' })));
-  const w = fixture.words[0];
-  const q = makeQuestion(w, fixture, { direction: DIRECTION.JA_EN, familiar: true, rng: seededRng(1) });
-  // 同じ石の word の中でつづりの近いもの（design / resigned など）が入る
-  const avg = q.choices.filter((c) => c.id !== w.id)
-    .reduce((a, c) => a + editDistance(w.en, c.text), 0) / 3;
-  const all = fixture.wordsByStone.get(w.stoneId).filter((x) => x.id !== w.id);
-  const avgAll = all.reduce((a, x) => a + editDistance(w.en, x.en), 0) / all.length;
-  assert.ok(avg < avgAll, `${avg} < ${avgAll}`);
+test('除外マスターの語・IDは実教材に存在し、全1,600語の品詞を判定できる', () => {
+  const names = new Set(lex.words.map(w => w.en.toLowerCase()));
+  for (const group of QUIZ_EXCLUSION_GROUPS) {
+    assert.ok(group.length > 1);
+    for (const name of group) assert.ok(names.has(name.toLowerCase()), name);
+    for (const a of lex.words.filter(w => group.includes(w.en))) {
+      for (const b of lex.words.filter(w => group.includes(w.en))) assert.ok(choiceConflict(a, b));
+    }
+  }
+  for (const id of QUIZ_POS_BY_ID.keys()) assert.ok(lex.wordsById.has(id), id);
+  for (const w of lex.words) assert.ok(quizPartOfSpeech(w), w.en);
+});
+
+test('石・習熟度に依存せず、同じ品詞を優先して全教材から抽選する', () => {
+  const w = lex.words.find(w => w.en === 'viability');
+  const first = makeQuestion(w, lex, { direction: DIRECTION.EN_JA, familiar: false, rng: seededRng(7) });
+  const later = makeQuestion(w, lex, { direction: DIRECTION.EN_JA, familiar: true, rng: seededRng(7) });
+  assert.deepEqual(first, later);
+  const rng = seededRng(19);
+  const stones = new Set(), alternatives = new Set();
+  for (let i = 0; i < 50; i++) {
+    const q = makeQuestion(w, lex, { direction: DIRECTION.EN_JA, rng });
+    assert.equal(q.distractorSource, 'global');
+    for (const c of q.choices) {
+      const candidate = lex.wordsById.get(c.id);
+      assert.equal(quizPartOfSpeech(candidate), 'noun');
+      assert.equal(candidate.star, w.star);
+      if (c.id !== w.id) {
+        stones.add(candidate.stoneId);
+        alternatives.add(c.id);
+      }
+    }
+  }
+  assert.ok(stones.size >= 10);
+  assert.ok(alternatives.size >= 50);
+});
+
+test('全文・括弧注記・派生語・同形英語を双方の方向で除外する', () => {
+  const a = { id: 'a', en: 'inspection', ja: '点検（作業）・検査' };
+  const b = { id: 'b', en: 'check', ja: '点検する' };
+  const c = { id: 'c', en: 'INSPECTION', ja: '確認作業' };
+  const d = { id: 'd', en: 'restriction', ja: '制限' };
+  const e = { id: 'e', en: 'constraint', ja: '制約' };
+  const f = { id: 'f', en: 'approval', ja: '承認' };
+  assert.ok(choiceConflict(a, b));
+  assert.ok(choiceConflict(a, c));
+  assert.ok(choiceConflict(d, e));
+  assert.ok(!choiceConflict(a, f));
+});
+
+test('全教材を複数回出題して4択・全6組の非重複・組み合わせの多様性を確認する', () => {
+  const rng = seededRng(20261219);
+  for (const w of lex.words) {
+    for (const direction of Object.values(DIRECTION)) {
+      const combinations = new Set();
+      for (let i = 0; i < 8; i++) {
+        const q = makeQuestion(w, lex, { direction, familiar: i % 2 === 0, rng });
+        assert.equal(q.choices.length, 4, w.en);
+        assert.equal(new Set(q.choices.map(c => c.text)).size, 4, w.en);
+        assert.equal(q.choices[q.answerIndex].id, w.id);
+        for (let a = 0; a < 4; a++) {
+          for (let b = a + 1; b < 4; b++) {
+            assert.ok(!choiceConflict(lex.wordsById.get(q.choices[a].id), lex.wordsById.get(q.choices[b].id)), w.en);
+          }
+        }
+        combinations.add(q.choices.map(c => c.id).sort().join('|'));
+      }
+      assert.ok(combinations.size >= 6, w.en + ': ' + combinations.size);
+    }
+  }
 });
 
 test('初回から新規と反復を混ぜ、1日の上限後は練習を続ける', () => {

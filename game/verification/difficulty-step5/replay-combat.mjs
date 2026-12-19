@@ -56,7 +56,7 @@ function ensureAction(data,g,b,options,action) {
   return action;
 }
 
-export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null}={}) {
+export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null,onAction=null,onStatusEnter=null}={}) {
   const answers=rngFor(seed^0x5f3759df);
   const cost=emptyCost(), advanced=profile!=='beginner', expert=profile==='expert';
   const entry=remaining(data,g,b);
@@ -68,12 +68,15 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
   function observe(fn,hasItem=false) {
     const round=b.round, hp=g.party.map(m=>m.hp),mp=g.party.map(m=>m.mp), items=hasItem?{...g.items}:null;
     const prior=b.log.slice();
+    const statuses=onStatusEnter?[b.allies,b.enemies].map(side=>side.map(unit=>new Set(Object.keys(unit.statuses??{})))):null;
     let result;
     for (const hit of collectBattleHits(b,()=>{result=fn();})) {
       if (hit.target.side!=='enemy'||hit.source?.side!=='ally')continue;
       if (['weak','strongWeak'].includes(hit.effectiveness))cost.weaknessHits++;
       if (['resist','immune'].includes(hit.effectiveness))cost.resistedHits++;
     }
+    if(statuses)for(const [side,units] of [b.allies,b.enemies].entries())for(const [slot,unit] of units.entries())
+      for(const id of Object.keys(unit.statuses??{}))if(!statuses[side][slot]?.has(id))onStatusEnter({side:side?'enemy':'ally',slot,id});
     let overlap=Math.min(prior.length,b.log.length);
     while (overlap>0&&!prior.slice(-overlap).every((line,i)=>line===b.log[i]))overlap--;
     for(const line of b.log.slice(overlap))if(/で動けない|で攻撃が乱れた！/.test(line))cost.incapacitations++;
@@ -134,7 +137,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
     firstInputStarted=true;
     setPending(b,action,{wordId:'step5-verification-only'});
     const ok=answers()<accuracy;
-    const alchemyBefore=cost.alchemyUsed;
+    const alchemyBefore=cost.alchemyUsed, priorAction=onAction?b.allies[i].advancedAction:null;
     const result=observe(()=>resolvePending(data,g,b,ok),action.type==='item'||action.type==='skill');
     if(result?.blocked){
       cost.blocked++;
@@ -143,6 +146,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
       // Selection-time validation does not represent a completed player turn.
       // The seeded answer is still counted because the rejection is discovered after submission.
     }
+    if(onAction)onAction({type:action.type,skillId:action.skillId,itemId:action.itemId,correct:ok,blocked:Boolean(result?.blocked),verifiedExecution:b.allies[i].advancedAction!==priorAction&&Boolean(b.allies[i].advancedAction?.executed),slot:i});
     questions++;correct+=Number(ok);firstQuestion=true;
     if(action.type==='redesignGuard')cost.guards++;
     extra.alchemyUsed+=cost.alchemyUsed-alchemyBefore;

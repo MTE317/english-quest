@@ -4,6 +4,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=ultimate-rarity-2';
 import { catalogSites, catalogEnemyProfiles, catalogAction, catalogAffinityGroups } from '../monster-catalog-details.js?v=affix-transfer-1';
+import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=job-arena-2';
 
@@ -72,10 +73,12 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
       monster.weak?.includes(e.id)?'◎':monster.resist?.includes(e.id)?'△':'〇'}));
   const statuses=[...data.statusEffects.values()].map(s=>({name:s.name,symbol:
     monster.isBoss&&(data.balance.battle_formulas?.boss_status_immune??[]).includes(s.id)?'×':monster.statusAffinity?.[s.id]??'〇'}));
-  const reward=publicMonsterReward(data,monster);
   function draw(site) {
     const profiles=(count>=1||known.hp)&&site?catalogEnemyProfiles(data,monster,site):[];
     const enemy=profiles[0]?.enemy;
+    const reward=publicMonsterReward(data,monster);
+    const exp=enemy&&usesLevelBasedExpeditionXp(data,site.id)
+      ? Math.round(levelBasedEnemyXp(data,enemy,site.id,{game})) : reward?.exp;
     const sample=enemy?{lv:enemy.lv,hp:enemy.maxHp,mp:enemy.maxMp,str:enemy.str,mag:enemy.mag,def:enemy.def,res:enemy.res,spd:enemy.spd}:fallback;
     const baseSkill=profiles[0]?.skills??monster.skillProfile?.skills??[];
     const normal=baseSkill.filter(s=>s.basic);
@@ -108,8 +111,8 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
       section('属性耐性',known.elements?affinityView(elements):
         [seenElements.length?note('判明済み：'+seenElements.join('・')):null,locked('elements')]),
       section('状態異常耐性',known.statuses?affinityView(statuses):locked('statuses')),
-      monster.arenaOnly?section('討伐報酬',note('初回勝利によるジョブ解放のみ')):section('討伐報酬',known.stats?(reward?pairs([['基礎経験値',reward.exp],['基礎AP',reward.ap]]):note('基礎報酬の記録なし')):locked('stats'),
-        known.stats&&reward?note('実際の獲得量は戦闘条件により変動。'):null),
+      monster.arenaOnly?section('討伐報酬',note('初回勝利によるジョブ解放のみ')):section('討伐報酬',known.stats?(exp!=null||reward?pairs([['基礎経験値',exp??'—'],['基礎AP',reward?.ap??'—']]):note('基礎報酬の記録なし')):locked('stats'),
+        known.stats&&(exp!=null||reward)?note('実際の獲得量は戦闘条件により変動。'):null),
       section('ドロップアイテム',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
         known.drops&&rr?note('敵1体あたりの基礎ドロップ率。'):null),
       section('固有装備',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別の固有装備は未確認です。'):dropRows(namedRows)),
