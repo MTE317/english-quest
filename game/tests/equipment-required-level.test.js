@@ -4,7 +4,7 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { canEquip, equipFromStorage, equipRecommended, equipmentRequiredLevel, gearDef, makeGear } from '../js/character.js';
 import { equipmentEntries } from '../js/equipment-picker-model.js';
 import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../js/game-state.js';
-import { changeJobAndRecommend } from '../js/growth.js';
+import { changeJobAndRecommend, jobChangeEquipmentLevelWarnings } from '../js/growth.js';
 import { GameSession } from '../js/save.js';
 import { MemoryStorage } from './helpers.js';
 
@@ -65,4 +65,28 @@ test('existing saved high-star loadout is unchanged on load and is not transfera
   assert.equal(canEquip(data,m,'accessory1',gear).ok,true);
   assert.match(canEquip(data,m,'accessory2',gear).reason,/必要Lv59/);
   assert.match(canEquip(data,session.game.party[1],'accessory1',gear).reason,/必要Lv59/);
+});
+
+
+test('loaded under-level gear is listed before changing jobs and returned only on commit', () => {
+  const original=fresh(), storage=new MemoryStorage(), member=original.party[0];
+  const def=[...data.equipment.values()].find(d=>d.slot==='accessory'&&d.star===7);
+  member.lv=58;
+  const gear=makeGear(original,def.id);
+  member.equip.accessory1=gear;
+  new GameSession({storage}).startNew(original);
+  const session=new GameSession({storage});
+  normalizeSessionGame(data,session);
+  const game=session.game, m=game.party[0], before=structuredClone(game);
+  assert.deepEqual(jobChangeEquipmentLevelWarnings(data,m),[
+    {slot:'accessory1',uid:gear.uid,name:gearDef(data,gear).name,required:59},
+  ]);
+  assert.deepEqual(jobChangeEquipmentLevelWarnings(data,{...m,lv:59}),[]);
+  assert.deepEqual(jobChangeEquipmentLevelWarnings({...data,balance:{...data.balance,equipment_level_requirements:false}},m),[]);
+  assert.deepEqual(game,before);
+  assert.equal(canEquip(data,m,'accessory1',m.equip.accessory1).ok,true);
+  changeJobAndRecommend(data,game,0,'knight');
+  assert.ok(game.party[0].equip.weapon,'remaining legal weapon stays available');
+  assert.equal(game.storage.gear.filter(g=>g.uid===gear.uid).length,1);
+  assert.equal(canEquip(data,game.party[0],'accessory1',gear).ok,false);
 });

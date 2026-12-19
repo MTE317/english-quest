@@ -10,7 +10,7 @@ import { seededRng } from '../dungeon.js?v=region-warps-1';
 import {
   calendarOf,
 } from '../town.js?v=affix-transfer-1';
-import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
+import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=equipment-level-job-change-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=affix-transfer-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
@@ -200,6 +200,8 @@ function temple() {
       },
     }, templeJobIcon(job), el('span', { class: 'shop-slot-name' }, job.name),
     job.id === member.job ? el('span', { class: 'shop-slot-count' }, '現在のジョブ') : null)));
+  const levelWarnings = !current && selected ? jobChangeEquipmentLevelWarnings(data, member) : [];
+  const levelWarning = levelWarnings.length ? `必要Lvに達していないため、転職後は次の装備を付け直せません：${levelWarnings.map(({name,required})=>`${name}（Lv${required}）`).join('、')}` : '';
   const detail = selected ? el('section', { class: 'shop-detail temple-job-detail', 'aria-label': '選んだジョブ' },
     el('header', {}, templeJobIcon(selected), el('h2', {}, selected.name)),
     el('p', { class: 'shop-description' }, selected.role),
@@ -208,9 +210,10 @@ function temple() {
     el('p', {}, `${member.name}：${data.jobsById.get(member.job).name} → ${selected.name}`),
     el('p', { class: 'small' }, `残りAP（全ジョブ共通）：${availableAp(data, member)}`),
     !current ? el('p', { class: 'small muted' }, '転職時にすべての装備を外し、装備枠の固定を解除して、新しいジョブに適した装備へ自動で変更します。') : null,
+    levelWarning ? el('p', { class: 'small' }, levelWarning) : null,
     el('button', { class: 'primary', disabled: current || g.gold < fee, onclick: () => {
       const index = templeMember;
-      if (!confirm(`${member.name}を${selected.name}に転職しますか？（${feeLabel}）\n全装備を外して固定枠を解除し、新しいジョブのおまかせ装備を実行します。`)) return;
+      if (!confirm(`${member.name}を${selected.name}に転職しますか？（${feeLabel}）\n全装備を外して固定枠を解除し、新しいジョブのおまかせ装備を実行します。${levelWarning ? '\n'+levelWarning : ''}`)) return;
       act(gg => {
         const paid = changeJobAndRecommend(data, gg, index, selected.id);
         const changed = gg.party[index];
