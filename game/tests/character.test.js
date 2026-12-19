@@ -41,7 +41,7 @@ test('おまかせ装備は両手武器に替えた場合サブ武器を倉庫�
   member.equip.weapon = makeGear(game, 'sword_t1');
   member.equip.offhand = makeGear(game, 'sword_t2');
   const offhand = member.equip.offhand;
-  member.lv = 9;
+  member.lv = 10;
   const greatsword = makeGear(game, 'greatsword_t3');
   game.storage.gear.push(greatsword);
   equipRecommended(data, game, member);

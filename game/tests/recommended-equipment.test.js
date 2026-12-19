@@ -40,7 +40,7 @@ test('適性込みの性能で防具を選ぶ', () => {
 
 test('低い★でも強化後の実性能が勝れば選ぶ', () => {
   const { game, member, add } = setup();
-  member.lv = 9;
+  member.lv = 10;
   const enhanced = add('sword_t3', { enh: 10 });
   add('sword_t4');
   equipRecommended(data, game, member);

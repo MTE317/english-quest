@@ -16,7 +16,7 @@ function gameFor(job,lv=12,star=2,n=1,kind=null,enemy={},enh=0,generation=1){
  const m=g.party[0];m.combatRulesGeneration=generation;
  kind??={beastmaster:'whip',merchant:'dagger',white_mage:'staff'}[job];
  if(kind){
-  const d=[...data.equipment.values()].find(x=>x.slot==='weapon'&&x.kind===kind&&x.star===star&&!x.unique&&!x.crafted&&canEquip(data,{...m,lv:Math.max(lv,star*10-11)},'weapon',{id:x.id}).ok);
+  const d=[...data.equipment.values()].find(x=>x.slot==='weapon'&&x.kind===kind&&x.star===star&&!x.unique&&!x.crafted&&canEquip(data,{...m,lv:Math.max(lv,(star-1)*10)},'weapon',{id:x.id}).ok);
   m.equip.weapon=makeGear(g,d.id);m.equip.weapon.enh=enh;
  }
  for(const a of g.party){a.lv=lv;a.hp=maxHp(data,a);a.mp=maxMp(data,a);}

@@ -13,7 +13,7 @@ const fresh = () => createNewGame(data, defaultPartySpecs(data));
 
 test('equipment levels follow star, not quality, enhancement or slot', () => {
   assert.deepEqual(Array.from({length:12}, (_, i) => equipmentRequiredLevel({star:i+1})),
-    [1,9,19,29,39,49,59,69,79,89,99,109]);
+    [1,10,20,30,40,50,60,70,80,90,100,110]);
   const game = fresh(), member = game.party[0];
   assert.ok(game.party.every(m => Object.values(m.equip).filter(Boolean).every(g => gearDef(data,g).star === 1)));
   for (const [slot, kind] of [['weapon','weapon'],['head','head'],['body','body'],['arm','arm'],
@@ -22,19 +22,33 @@ test('equipment levels follow star, not quality, enhancement or slot', () => {
     assert.ok(def, slot);
     const gear = makeGear(game, def.id, { rarity:'legendary', enh:5 });
     game.storage.gear = [gear];
-    member.lv = 58;
+    member.lv = 59;
     const before = structuredClone(game);
     assert.equal(canEquip(data,member,slot,gear).ok,false,slot);
-    assert.match(equipmentEntries(data,game,member,slot)[0].check.reason,/必要Lv59/);
-    assert.throws(() => equipFromStorage(data,game,member,slot,gear.uid),/必要Lv59/);
+    assert.match(equipmentEntries(data,game,member,slot)[0].check.reason,/必要Lv60/);
+    assert.throws(() => equipFromStorage(data,game,member,slot,gear.uid),/必要Lv60/);
     assert.deepEqual(game,before);
   }
   const accessory = [...data.equipment.values()].find(d=>d.slot==='accessory' && d.star===7);
   const gear = makeGear(game,accessory.id);
   game.storage.gear = [gear];
-  member.lv = 59;
+  member.lv = 60;
   equipFromStorage(data,game,member,'accessory1',gear.uid);
   assert.equal(member.equip.accessory1.uid,gear.uid);
+});
+
+test('all higher-star accessories unlock exactly at the new ten-level boundaries', () => {
+  const game = fresh(), member = game.party[0];
+  for (let star = 2; star <= 12; star++) {
+    const def = [...data.equipment.values()].find(d => d.slot === 'accessory' && d.star === star);
+    assert.ok(def, `★${star}`);
+    const gear = makeGear(game, def.id);
+    const required = (star - 1) * 10;
+    member.lv = required - 1;
+    assert.equal(canEquip(data, member, 'accessory1', gear).ok, false, `★${star} Lv${member.lv}`);
+    member.lv = required;
+    assert.equal(canEquip(data, member, 'accessory1', gear).ok, true, `★${star} Lv${member.lv}`);
+  }
 });
 
 test('recommendation and job change do not silently equip gear below its requirement', () => {
@@ -63,15 +77,15 @@ test('existing saved high-star loadout is unchanged on load and is not transfera
   assert.equal(m.lv,1);
   assert.equal(gear.uid,uid);
   assert.equal(canEquip(data,m,'accessory1',gear).ok,true);
-  assert.match(canEquip(data,m,'accessory2',gear).reason,/必要Lv59/);
-  assert.match(canEquip(data,session.game.party[1],'accessory1',gear).reason,/必要Lv59/);
+  assert.match(canEquip(data,m,'accessory2',gear).reason,/必要Lv60/);
+  assert.match(canEquip(data,session.game.party[1],'accessory1',gear).reason,/必要Lv60/);
 });
 
 
 test('loaded under-level gear is listed before changing jobs and returned only on commit', () => {
   const original=fresh(), storage=new MemoryStorage(), member=original.party[0];
   const def=[...data.equipment.values()].find(d=>d.slot==='accessory'&&d.star===7);
-  member.lv=58;
+  member.lv=59;
   const gear=makeGear(original,def.id);
   member.equip.accessory1=gear;
   new GameSession({storage}).startNew(original);
@@ -79,9 +93,9 @@ test('loaded under-level gear is listed before changing jobs and returned only o
   normalizeSessionGame(data,session);
   const game=session.game, m=game.party[0], before=structuredClone(game);
   assert.deepEqual(jobChangeEquipmentLevelWarnings(data,m),[
-    {slot:'accessory1',uid:gear.uid,name:gearDef(data,gear).name,required:59},
+    {slot:'accessory1',uid:gear.uid,name:gearDef(data,gear).name,required:60},
   ]);
-  assert.deepEqual(jobChangeEquipmentLevelWarnings(data,{...m,lv:59}),[]);
+  assert.deepEqual(jobChangeEquipmentLevelWarnings(data,{...m,lv:60}),[]);
   assert.deepEqual(jobChangeEquipmentLevelWarnings({...data,balance:{...data.balance,equipment_level_requirements:false}},m),[]);
   assert.deepEqual(game,before);
   assert.equal(canEquip(data,m,'accessory1',m.equip.accessory1).ok,true);
