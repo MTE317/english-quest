@@ -17,7 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Captures were made under the original growth rules.
+          ref: 3f3f9606f97d0561434ab30277172bea54477295
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

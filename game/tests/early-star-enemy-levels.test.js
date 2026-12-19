@@ -21,6 +21,7 @@ function begin() {
   const session = new GameSession({ storage });
   session.startNew(createNewGame(live, defaultPartySpecs(live)));
   startRun(live, session, { dungeonId: grassland, stoneId: '00', worldStoneId: 'map_stone_origin', seed: eliteSeed });
+  session.updateRun(run => { run.enemyStatRevisions[1] = 2; });
   return { session, storage };
 }
 

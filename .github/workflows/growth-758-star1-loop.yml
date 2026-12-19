@@ -1,0 +1,47 @@
+name: Star-one 66-fight native pacing study
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-758-star1-loop.yml', 'game/verification/growth-723/setup-star1-loop-study.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        order: [hard-early, hard-late]
+        rate: [65, 80]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          ref: cf4821c557f1d54c8c7200f91190cc546aab2429
+          path: engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Measure native fights with live offense, no training or granted gear
+        working-directory: engine
+        env:
+          ROUTE: ${{ matrix.order }}
+          RATE: ${{ matrix.rate }}
+          EQ_GROWTH_XP_MODEL: level-based
+        run: |
+          set -euo pipefail
+          node "../harness/game/verification/growth-723/setup-star1-loop-study.mjs" "$ROUTE"
+          node --check game/verification/difficulty-design/campaign-play.mjs
+          for seed in 5501 5701; do
+            bash game/verification/growth-723/run.sh standard "$RATE" "$seed" 2 67 "../output/$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xp66-${{ matrix.order }}-${{ matrix.rate }}
+          path: output/*.json
+          if-no-files-found: error

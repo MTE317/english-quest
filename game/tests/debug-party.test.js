@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { canDebugParty, confirmDebugParty } from '../js/debug-party.js';
 import { createNewGame } from '../js/game-state.js';
-import { maxHp, maxMp } from '../js/character.js';
+import { levelCap, maxHp, maxMp } from '../js/character.js';
 import { GameSession } from '../js/save.js';
 import { SAVE_KEY } from '../js/storage.js';
 import { realGameData, MemoryStorage } from './helpers.js';
@@ -17,7 +17,7 @@ test('開発設定は6人の共通APを999にし通常のHP/MP増加とXP規則�
  const {storage,session}=fixture(),before=structuredClone(session.game);assert(canDebugParty(data,session));
  assert.match(confirmDebugParty(data,session,()=>true),/保存しました/);
  const expected=structuredClone(before);
- expected.party.forEach((m,i)=>{const old=before.party[i],oh=maxHp(data,old),om=maxMp(data,old);m.lv=99;m.xp=0;m.ap=999;m.hp=old.hp>0?old.hp+maxHp(data,m)-oh:0;m.mp=old.mp+maxMp(data,m)-om;});
+ expected.party.forEach((m,i)=>{const old=before.party[i],oh=maxHp(data,old),om=maxMp(data,old);m.lv=levelCap(data);m.xp=0;m.ap=999;m.hp=old.hp>0?old.hp+maxHp(data,m)-oh:0;m.mp=old.mp+maxMp(data,m)-om;});
  assert.deepEqual(session.game,expected);assert.deepEqual(new GameSession({storage}).game,expected);
  confirmDebugParty(data,session,()=>true);assert.deepEqual(session.game,expected);
 });

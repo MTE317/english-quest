@@ -11,10 +11,10 @@ const curesOf = it => [...data.statusEffects.values()].filter(st => curedBy(st, 
 
 test('状態異常の道具は、決めた組み合わせだけを治し、道具屋Lvで段階的に増える', () => {
   const expect = {
-    antidote: [1, 'poison|toxic'], blood_salve: [1, 'bleed|burn'], numb_remedy: [1, 'bind|paralysis'], eye_drops: [1, 'blind|confusion'],
-    wake_herb: [2, 'freeze|sleep'], throat_drop: [2, 'seal|silence'], courage_nut: [2, 'fear'],
+    antidote: [1, 'poison|toxic'], blood_salve: [1, 'bleed|burn'], numb_remedy: [1, 'bind|paralysis|stun'], eye_drops: [1, 'blind|confusion'],
+    wake_herb: [2, 'freeze|sleep'], throat_drop: [2, 'seal|silence'], courage_nut: [2, 'charm|fear|taunt'],
     purify_draught: [3, 'bleed|burn|poison|toxic'], awaken_draught: [3, 'bind|freeze|paralysis|sleep'],
-    clarity_draught: [3, 'blind|confusion|fear|seal|silence'],
+    clarity_draught: [3, 'blind|charm|confusion|fear|seal|silence|taunt|weaken'],
   };
   for (const [id, [rank, ids]] of Object.entries(expect)) {
     const it = data.items.get(id);
@@ -27,7 +27,7 @@ test('状態異常の道具は、決めた組み合わせだけを治し、道�
   // 道具屋Lv3までで、戦闘中に残る状態異常（自然に治る・正解で治るもの以外、持ち越す重いもの以外）は道具で治せる
   const byLv3 = cureItems.filter(it => it.shopRank <= 3);
   for (const st of data.statusEffects.values()) {
-    if (['stun', 'taunt', 'charm', 'curse', 'petrify', 'weaken', 'doom'].includes(st.id)) continue;
+    if (['curse', 'petrify', 'doom'].includes(st.id)) continue;
     assert.ok(byLv3.some(it => curedBy(st, it.name)), st.id);
   }
 });

@@ -9,7 +9,7 @@ import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skil
 import { refreshSkillAvailable, skillRefreshVersion } from './skill-refresh.js';
 // 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
-import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, SLOTS } from './character.js?v=ultimate-rarity-2';
+import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, equipmentRequiredLevel, SLOTS } from './character.js?v=ultimate-rarity-2';
 
 export const GROWTH_FORMULAS = Object.freeze({
   action_capacity: 10, // 通常スキルの枠（スキルの cost の合計。sim の cap_a）
@@ -468,6 +468,16 @@ export function changeJob(data, game, index, jobId, {removeUids = []} = {}) {
   m.mp = Math.min(m.mp, maxMp(data, m));
   if (fee > 0) game.gold -= fee;
   return fee;
+}
+
+/** 現在の装備は保存互換で使えても、転職後の再装備には必要Lvがかかる。 */
+export function jobChangeEquipmentLevelWarnings(data, member) {
+  return SLOTS.flatMap(slot => {
+    const gear = member.equip?.[slot];
+    if (!gear) return [];
+    const def = gearDef(data, gear), required = equipmentRequiredLevel(def, data);
+    return member.lv < required ? [{ slot, uid: gear.uid, name: def.name, required }] : [];
+  });
 }
 
 /** 町の転職：全8枠を返却し、新職用のおまかせ装備と料金を一体で確定する。 */

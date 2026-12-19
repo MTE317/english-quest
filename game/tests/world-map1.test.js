@@ -50,6 +50,7 @@ test('★1のボス戦を保存再開すると、出発時の超過Lv補正で�
   win(session, live);
   startNextBattle(live, session);
   assert.ok(session.run.battle.enemies.some(e => e.boss && e.lv === 7));
+  delete session.run.levelBasedXp; // A save created before the new EXP model.
   session.game.party[0].lv = 11;
   session.run.battle.enemies.forEach(e => { e.hp = 0; });
   session.run.battle.result = 'win';

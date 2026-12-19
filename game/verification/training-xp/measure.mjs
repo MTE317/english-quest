@@ -15,7 +15,7 @@ const beforeSource=execFileSync('git',['show',baselineSha+':game/js/training.js'
 const beforeModule=await import('data:text/javascript;base64,'+Buffer.from(beforeSource.replace("'./character.js?v=basic-skill-levels-1'",JSON.stringify(new URL('../../js/character.js?v=basic-skill-levels-1',import.meta.url).href))).toString('base64'));
 const trainingHash=()=>createHash('sha256').update(readFileSync(new URL('../../js/training.js',import.meta.url))).digest('hex');
 const data=loadData(),fingerprint=sourceFingerprint(),trainingSha256=trainingHash();
-const catalog=realLearningCatalog(),levels=[1,5,10,25,50,75,98,99],jobs=['warrior','knight','black_mage','white_mage','thief','bard'];
+const catalog=realLearningCatalog(),cap=data.balance.player.level_cap,levels=[...new Set([1,5,10,25,50,75,98,99,100,cap-1,cap])].filter(lv=>lv<=cap),jobs=['warrior','knight','black_mage','white_mage','thief','bard'];
 const fresh=lv=>{const g=createNewGame(data,jobs.map(job=>({job,name:job,icon:'human_01'})));g.party.forEach(m=>{m.lv=lv;m.hp=maxHp(data,m);m.mp=maxMp(data,m);});return g;};
 const chunk=[...catalog.phrasesByChunk.values()].sort((a,b)=>b.length-a.length)[0];assert.ok(chunk.length>=5);
 const entries={words:catalog.words.slice(0,100).map(x=>({kind:'word',id:x.id})),phrases:catalog.phrases.slice(0,100).map(x=>({kind:'phrase',id:x.id})),chunks:chunk.slice(0,5).map(x=>({kind:'phrase',id:x.id})),review:[...catalog.words.slice(0,3).map(x=>({kind:'word',id:x.id})),...catalog.phrases.slice(0,2).map(x=>({kind:'phrase',id:x.id}))]};
@@ -26,7 +26,7 @@ for(const lv of levels)for(const reference of [5,30])for(const [mode,list]of Obj
  for(const [variant,apply]of [['before',beforeModule.applyTrainingAnswer],['after',applyTrainingAnswer]]){
   const g=fresh(lv);g.xpPerQuestion=reference;let displayedXp=0;
   for(let i=0;i<100;i++)displayedXp+=apply(data,g,{...list[i%list.length],day:1+Math.floor(i/5),due,passed:i%5!==0}).xp;
-  const m=g.party[0];pair[variant]={lv:m.lv,xp:m.xp,credit:m.trainingCredit.xp,ap:m.ap,displayedPartyXp:displayedXp,progressTowardStartingLevel:lv===99?0:(m.xp+levelsSpent(lv,m.lv))/xpToNext(data,lv)};
+  const m=g.party[0];pair[variant]={lv:m.lv,xp:m.xp,credit:m.trainingCredit.xp,ap:m.ap,displayedPartyXp:displayedXp,progressTowardStartingLevel:lv===cap?0:(m.xp+levelsSpent(lv,m.lv))/xpToNext(data,lv)};
  }
  training.push({startLv:lv,nextLevelXp:xpToNext(data,lv),reference,mode,due,questions:100,correct:80,...pair});
 }
@@ -49,10 +49,10 @@ for(const lv of levels)for(const id of ['mossy_cave','ruined_fort'])for(const bo
  }
  const totalQ=trials.reduce((s,t)=>s+t.questions,0),totalXp=trials.reduce((s,t)=>s+t.xp.reduce((a,b)=>a+b,0),0),partyXpPerQuestion=totalXp/totalQ;
  const reference=partyXpPerQuestion || 5; // XP0の帰還は参照を更新しない。旧値未設定の初期値で比較。
- combat.push({lv,id,boss,runs,referenceAssumption:partyXpPerQuestion?'aggregate estimate':'unchanged default 5',wins:trials.filter(t=>t.win).length,meanQuestions:totalQ/runs,perCharacterXpPerQuestion:partyXpPerQuestion/6,trainingBeforeAtThisReference:reference*.1,trainingAfterAtThisReference:Math.max(reference*.1,lv<99?xpToNext(data,lv)*.001:0),gear:lv>=6?'R02 ilvl13 quality1':'starter ilvl3 quality1',trials});
+ combat.push({lv,id,boss,runs,referenceAssumption:partyXpPerQuestion?'aggregate estimate':'unchanged default 5',wins:trials.filter(t=>t.win).length,meanQuestions:totalQ/runs,perCharacterXpPerQuestion:partyXpPerQuestion/6,trainingBeforeAtThisReference:reference*.1,trainingAfterAtThisReference:Math.max(reference*.1,lv<cap?xpToNext(data,lv)*.001:0),gear:lv>=6?'R02 ilvl13 quality1':'starter ilvl3 quality1',trials});
 }
 // 適正Lv敵からの報酬単価だけのプローブ。未公開の地域を遊べるとは仮定しない。
-const equalLevelRewardProbe=levels.filter(lv=>lv<99).map(lv=>{
+const equalLevelRewardProbe=levels.filter(lv=>lv<cap).map(lv=>{
  const g=fresh(lv),enemies=makeEncounter(data,'mossy_cave',1,rngFor(seed),{season:'spring',elites:false});
  enemies.forEach(e=>e.lv=lv);const b=createBattle(data,g,{enemies,seed});
  const xp=battleRewards(data,g,b).xp[0];return {lv,enemies:enemies.length,xpPerCharacter:xp,trainingFloor:xpToNext(data,lv)*.001,breakEvenQuestions:xp/(xpToNext(data,lv)*.001)};

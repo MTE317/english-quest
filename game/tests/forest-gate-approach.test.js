@@ -20,6 +20,7 @@ function approachFixture(dungeonId,floor,{legacy=false}={}){
   run.dungeonId=dungeonId;run.floor=floor;run.battleIndex=0;run.state='ready';
   run.route=structuredClone(data.dungeonFloors.filter(f=>f.dungeonId===dungeonId));
   delete run.bounty;
+  delete run.levelBasedXp;
   if(legacy)delete run.forestGateApproach;
  });
  return {session,storage};
@@ -36,7 +37,7 @@ test('新遠征のブルク通常のみ単体化。旧遠征・旧戦闘・特�
  assert.equal(bulk(new GameSession({storage:b.storage}).run.battle).skillProfile.skills.find(x=>x.basic).targets,'all');
  assert.equal(bulk(a.session.run.bossEncounter).skillProfile.skills.find(x=>x.basic).targets,1);
 });
-test('4地点の新遠征でのみ固定EXPが増え、AP・基礎値・旧戦闘と再読込を保持',()=>{
+test('旧EXP方式の対象4地点でのみ固定EXPが増え、AP・基礎値と再読込を保持',()=>{
  const a=approachFixture(site,1), old=approachFixture(site,1,{legacy:true}), other=approachFixture(entry,1);
  const b=startNextBattle(data,a.session), prior=startNextBattle(data,old.session), otherwise=startNextBattle(data,other.session);
  assert.equal(b.forestGateExperienceMultiplier,1.5);
@@ -44,7 +45,7 @@ test('4地点の新遠征でのみ固定EXPが増え、AP・基礎値・旧戦�
  assert.equal(otherwise.forestGateExperienceMultiplier,undefined);
  assert.equal(new GameSession({storage:a.storage}).run.battle.forestGateExperienceMultiplier,1.5);
  assert.deepEqual(b.enemies.map(e=>e.monsterId),prior.enemies.map(e=>e.monsterId));
- const rewards=(s,x)=>battleRewards(data,s.game,x,{dungeonId:site});
+ const rewards=(s,x)=>battleRewards(data,s.game,x,{dungeonId:site,levelBasedXp:false});
  const bumped=rewards(a.session,b), normal=rewards(old.session,prior);
  assert.ok(bumped.xp[0]>normal.xp[0]);
  assert.deepEqual(bumped.ap,normal.ap);

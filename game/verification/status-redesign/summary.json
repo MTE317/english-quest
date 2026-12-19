@@ -1,0 +1,473 @@
+{
+  "base": "979ab73",
+  "counts": {
+    "probe": 1040,
+    "verify": 376,
+    "battle": 912,
+    "battleB": 228,
+    "stress": 640,
+    "bossstress": 160
+  },
+  "native": {
+    "battle": {
+      "paired": 456,
+      "scenarios": 19,
+      "byRole": {
+        "arena": {
+          "candidate": {
+            "trials": 120,
+            "wins": 74,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 200.79,
+            "KOEvents": 562,
+            "cureActions": 105,
+            "allyApplications": 107,
+            "enemyApplications": 36
+          },
+          "fixed": {
+            "trials": 120,
+            "wins": 70,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 203.75,
+            "KOEvents": 576,
+            "cureActions": 109,
+            "allyApplications": 114,
+            "enemyApplications": 34
+          }
+        },
+        "boss": {
+          "candidate": {
+            "trials": 168,
+            "wins": 168,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 30.7,
+            "KOEvents": 5,
+            "cureActions": 131,
+            "allyApplications": 129,
+            "enemyApplications": 102
+          },
+          "fixed": {
+            "trials": 168,
+            "wins": 168,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 30.81,
+            "KOEvents": 5,
+            "cureActions": 138,
+            "allyApplications": 135,
+            "enemyApplications": 105
+          }
+        },
+        "normal": {
+          "candidate": {
+            "trials": 168,
+            "wins": 168,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 1.65,
+            "KOEvents": 0,
+            "cureActions": 13,
+            "allyApplications": 13,
+            "enemyApplications": 36
+          },
+          "fixed": {
+            "trials": 168,
+            "wins": 168,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 1.65,
+            "KOEvents": 0,
+            "cureActions": 13,
+            "allyApplications": 13,
+            "enemyApplications": 36
+          }
+        }
+      },
+      "byKit": {
+        "inflict": {
+          "candidate": {
+            "trials": 152,
+            "wins": 133,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 67.33,
+            "KOEvents": 205,
+            "cureActions": 99,
+            "allyApplications": 100,
+            "enemyApplications": 59
+          },
+          "fixed": {
+            "trials": 152,
+            "wins": 135,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 67.39,
+            "KOEvents": 199,
+            "cureActions": 102,
+            "allyApplications": 103,
+            "enemyApplications": 61
+          }
+        },
+        "resist": {
+          "candidate": {
+            "trials": 152,
+            "wins": 136,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 65.49,
+            "KOEvents": 201,
+            "cureActions": 64,
+            "allyApplications": 64,
+            "enemyApplications": 58
+          },
+          "fixed": {
+            "trials": 152,
+            "wins": 133,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 66.51,
+            "KOEvents": 209,
+            "cureActions": 66,
+            "allyApplications": 66,
+            "enemyApplications": 58
+          }
+        },
+        "standard": {
+          "candidate": {
+            "trials": 152,
+            "wins": 141,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 61.44,
+            "KOEvents": 161,
+            "cureActions": 86,
+            "allyApplications": 85,
+            "enemyApplications": 57
+          },
+          "fixed": {
+            "trials": 152,
+            "wins": 138,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 62.83,
+            "KOEvents": 173,
+            "cureActions": 92,
+            "allyApplications": 93,
+            "enemyApplications": 56
+          }
+        }
+      }
+    },
+    "battleB": {
+      "paired": 114,
+      "scenarios": 19,
+      "byRole": {
+        "arena": {
+          "candidateB": {
+            "trials": 30,
+            "wins": 16,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 204.33,
+            "KOEvents": 150,
+            "cureActions": 22,
+            "allyApplications": 22,
+            "enemyApplications": 4
+          },
+          "fixed": {
+            "trials": 30,
+            "wins": 17,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 202.83,
+            "KOEvents": 148,
+            "cureActions": 23,
+            "allyApplications": 23,
+            "enemyApplications": 6
+          }
+        },
+        "boss": {
+          "candidateB": {
+            "trials": 42,
+            "wins": 42,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 30.76,
+            "KOEvents": 2,
+            "cureActions": 36,
+            "allyApplications": 33,
+            "enemyApplications": 33
+          },
+          "fixed": {
+            "trials": 42,
+            "wins": 42,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 30.59,
+            "KOEvents": 2,
+            "cureActions": 36,
+            "allyApplications": 33,
+            "enemyApplications": 34
+          }
+        },
+        "normal": {
+          "candidateB": {
+            "trials": 42,
+            "wins": 42,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 1.79,
+            "KOEvents": 0,
+            "cureActions": 4,
+            "allyApplications": 4,
+            "enemyApplications": 6
+          },
+          "fixed": {
+            "trials": 42,
+            "wins": 42,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 1.8,
+            "KOEvents": 0,
+            "cureActions": 4,
+            "allyApplications": 4,
+            "enemyApplications": 6
+          }
+        }
+      },
+      "byKit": {
+        "resist": {
+          "candidateB": {
+            "trials": 38,
+            "wins": 32,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 71.24,
+            "KOEvents": 60,
+            "cureActions": 19,
+            "allyApplications": 18,
+            "enemyApplications": 13
+          },
+          "fixed": {
+            "trials": 38,
+            "wins": 32,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 71.49,
+            "KOEvents": 60,
+            "cureActions": 20,
+            "allyApplications": 19,
+            "enemyApplications": 15
+          }
+        },
+        "standard": {
+          "candidateB": {
+            "trials": 38,
+            "wins": 34,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 62.03,
+            "KOEvents": 45,
+            "cureActions": 22,
+            "allyApplications": 21,
+            "enemyApplications": 14
+          },
+          "fixed": {
+            "trials": 38,
+            "wins": 34,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 61.86,
+            "KOEvents": 45,
+            "cureActions": 23,
+            "allyApplications": 22,
+            "enemyApplications": 15
+          }
+        },
+        "stun": {
+          "candidateB": {
+            "trials": 38,
+            "wins": 34,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 64.01,
+            "KOEvents": 47,
+            "cureActions": 21,
+            "allyApplications": 20,
+            "enemyApplications": 16
+          },
+          "fixed": {
+            "trials": 38,
+            "wins": 35,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 62.57,
+            "KOEvents": 45,
+            "cureActions": 20,
+            "allyApplications": 19,
+            "enemyApplications": 16
+          }
+        }
+      }
+    }
+  },
+  "stress": {
+    "stress": {
+      "ally": {
+        "True": {
+          "candidate": {
+            "trials": 80,
+            "wins": 80,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 0.81,
+            "KOEvents": 0,
+            "cureActions": 80,
+            "allyApplications": 0,
+            "enemyApplications": 151
+          },
+          "fixed": {
+            "trials": 80,
+            "wins": 80,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 0.84,
+            "KOEvents": 0,
+            "cureActions": 80,
+            "allyApplications": 0,
+            "enemyApplications": 151
+          }
+        },
+        "False": {
+          "candidate": {
+            "trials": 80,
+            "wins": 80,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 1.98,
+            "KOEvents": 0,
+            "cureActions": 0,
+            "allyApplications": 0,
+            "enemyApplications": 75
+          },
+          "fixed": {
+            "trials": 80,
+            "wins": 80,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 1.61,
+            "KOEvents": 0,
+            "cureActions": 0,
+            "allyApplications": 0,
+            "enemyApplications": 73
+          }
+        }
+      },
+      "enemy": {
+        "True": {
+          "candidate": {
+            "trials": 80,
+            "wins": 80,
+            "timeouts": 0,
+            "blocked": 30,
+            "meanHpLossPct": 0.36,
+            "KOEvents": 0,
+            "cureActions": 0,
+            "allyApplications": 0,
+            "enemyApplications": 95
+          },
+          "fixed": {
+            "trials": 80,
+            "wins": 80,
+            "timeouts": 0,
+            "blocked": 30,
+            "meanHpLossPct": 0.39,
+            "KOEvents": 0,
+            "cureActions": 0,
+            "allyApplications": 0,
+            "enemyApplications": 95
+          }
+        },
+        "False": {
+          "candidate": {
+            "trials": 80,
+            "wins": 80,
+            "timeouts": 0,
+            "blocked": 30,
+            "meanHpLossPct": 0.36,
+            "KOEvents": 0,
+            "cureActions": 0,
+            "allyApplications": 0,
+            "enemyApplications": 95
+          },
+          "fixed": {
+            "trials": 80,
+            "wins": 80,
+            "timeouts": 0,
+            "blocked": 30,
+            "meanHpLossPct": 0.39,
+            "KOEvents": 0,
+            "cureActions": 0,
+            "allyApplications": 0,
+            "enemyApplications": 95
+          }
+        }
+      }
+    },
+    "bossstress": {
+      "ally": {
+        "True": {
+          "candidateB": {
+            "trials": 40,
+            "wins": 40,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 26.73,
+            "KOEvents": 0,
+            "cureActions": 85,
+            "allyApplications": 45,
+            "enemyApplications": 0
+          },
+          "fixed": {
+            "trials": 40,
+            "wins": 40,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 26.46,
+            "KOEvents": 0,
+            "cureActions": 85,
+            "allyApplications": 45,
+            "enemyApplications": 0
+          }
+        },
+        "False": {
+          "candidateB": {
+            "trials": 40,
+            "wins": 40,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 37.91,
+            "KOEvents": 4,
+            "cureActions": 0,
+            "allyApplications": 42,
+            "enemyApplications": 12
+          },
+          "fixed": {
+            "trials": 40,
+            "wins": 40,
+            "timeouts": 0,
+            "blocked": 0,
+            "meanHpLossPct": 36.99,
+            "KOEvents": 6,
+            "cureActions": 0,
+            "allyApplications": 46,
+            "enemyApplications": 12
+          }
+        }
+      }
+    }
+  }
+}

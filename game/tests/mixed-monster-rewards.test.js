@@ -18,7 +18,7 @@ const boss = data.balance.rewards.ap_per_boss_battle;
 const fresh = () => createNewGame(data,defaultPartySpecs(data));
 const run = (foes,id = cave) => {
   const game=fresh();
-  return battleRewards(data,game,createBattle(data,game,{enemies:foes,seed:12}),{dungeonId:id});
+  return battleRewards(data,game,createBattle(data,game,{enemies:foes,seed:12}),{dungeonId:id,levelBasedXp:false});
 };
 const known = () => makeEnemy(data,'wisp_dragonfly',{dungeonId:cave});
 const unknown = () => makeEnemy(data,'m02_001',{dungeonId:cave,lv:8});
@@ -89,8 +89,9 @@ test('湿原の勝利前セーブを再開しても、本番の精算でAP20だ�
   });
   const resume=new GameSession({storage});
   const before=resume.game.party.map(m=>m.ap);
+  const expected=battleRewards(live,resume.game,resume.run.battle,{dungeonId:cave});
   const settlement=afterBattle(live,resume);
-  assert.ok(settlement.growth.every(({xp,ap})=>xp===Math.round(67*4.6)&&ap===20));
+  assert.ok(settlement.growth.every(({xp,ap},i)=>xp===expected.xp[i]&&ap===20));
   const resumedAgain=new GameSession({storage});
   assert.deepEqual(resumedAgain.game.party.map(m=>m.ap),before.map(n=>n+20));
   assert.throws(()=>afterBattle(live,resumedAgain),/戦闘はまだ終わっていません/);

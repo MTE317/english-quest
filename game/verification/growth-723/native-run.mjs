@@ -80,8 +80,29 @@ if(process.env.EQ_GROWTH_STAGES==='1'){
  once('seven',' anchor\n].join'," ...growthStageEdits(),\n anchor\n].join");
  once('eight',"rate,'0','balanced',policy.alchemy","rate,'0',process.env.EQ5_COMPOSITION??'balanced',policy.alchemy");
 }
+assert(!(process.env.EQ_GROWTH_RESOURCE && process.env.EQ_GROWTH_SURVIVABILITY), 'choose one controlled campaign arm');
+const resourceArm=process.env.EQ_GROWTH_RESOURCE??'control';
+assert(['control','feather','salvage','spend-ap'].includes(resourceArm));
+if(process.env.EQ_GROWTH_RESOURCE){
+ assert.equal(process.env.EQ_GROWTH_BASELINE,'723');
+ once('base','a.eq683={arm:process.env.EQ683_ARM,','a.eq683={arm:process.env.EQ683_ARM,resource:process.env.EQ_GROWTH_RESOURCE,');
+ if(resourceArm==='feather') once('four',"'--trace-entry','--progress'","'--trace-entry','--progress','--step2-gear-flow=prepared-feather'");
+ if(resourceArm==='spend-ap') once('seven',"diary==='1'?'diary':focusSite?'optional':'main'","diary==='1'?'diary':focusSite?'optional':'multi'");
+}
+if(process.env.EQ_GROWTH_TEMPO_751==='1'){
+ assert.equal(process.env.EQ_GROWTH_BASELINE,'723');
+ assert(!process.env.EQ_GROWTH_SURVIVABILITY&&!process.env.EQ_GROWTH_RESOURCE,'keep other balance candidates disabled');
+ src.base="import {dropRefreshRole} from '../../js/drop-refresh.js';\n"+src.base;
+ const seam='   const node=byId.get(r.dungeonId), star=node.rank;';
+ once('base',seam,seam+`
+   if(star===1&&['map1_grassland','map1_field','map1_well'].includes(node.id)&&b.enemies.every(e=>dropRefreshRole(data,e)==='normal')){
+    a.tempoFights=(a.tempoFights??0)+1;
+    for(const enemy of b.enemies){assert.equal(enemy.hp,enemy.maxHp);enemy.hp=enemy.maxHp=Math.max(1,Math.round(enemy.maxHp*.88));}
+   }`);
+}
 if(process.env.EQ_GROWTH_LATE_FOCUS==='1'){
  assert.equal(process.env.EQ_GROWTH_STAGES,'1');
+ assert(!process.env.EQ_GROWTH_RESOURCE&&!process.env.EQ_GROWTH_SURVIVABILITY&&!process.env.EQ_GROWTH_TEMPO_751,'keep other balance candidates disabled');
  assert(['6','7'].includes(process.env.EQ5_FOCUS_STAR));
  once('four',"'--trace-entry','--progress'", "'--trace-entry','--progress','--step2-gear-flow=prepared-feather'");
  // Extra *paid* departures only after an actual clear, and only in the
@@ -94,7 +115,7 @@ once('base','   const node=byId.get(r.dungeonId), star=node.rank;','   const nod
 once('base',' return a;\n}'," a.eq683.final=snapshot(data,s.game);\n assert(!a.policy?.crafted&&!a.policy?.jobUnlock,'legacy craft or job purchase occurred');\n return a;\n}");
 try {
  for(const [k,[,path]] of Object.entries(files))await writeFile(path,src[k],{flag:'wx'});
- const child=spawn(process.execPath,[fileURLToPath(files.twelve[1]),'A',profile,start,count,cap,rate],
+ const child=spawn(process.execPath,[fileURLToPath(files.twelve[1]),resourceArm==='salvage'?'B':'A',profile,start,count,cap,rate],
   {stdio:'inherit',env:{...process.env,EQ683_ARM:arm}});
  const code=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve);});
  assert.equal(code,0,'public natural campaign failed');

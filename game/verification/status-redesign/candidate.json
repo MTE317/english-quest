@@ -1,0 +1,24 @@
+{
+  "description": "検証専用。ゲーム本体へ非適用。数値は付与された側。",
+  "values": {
+    "poison": {"ally":0.12,"enemy":0.08},
+    "toxic": {"ally":0.12,"enemy":0.08},
+    "burn": {"ally":0.08,"enemy":0.06},
+    "bleed": {"ally":0.15,"enemy":0.08},
+    "paralysis": {"ally":0.7,"enemy":0.7},
+    "blind": {"ally":0.8,"enemy":0.5},
+    "confusion": {"ally":0.7,"enemy":0.5},
+    "weaken": {"ally":0.2,"enemy":0.12}
+  },
+  "burnStrDown":{"ally":0.5,"enemy":0.3},
+  "bindSpdDown":{"ally":0.3,"enemy":0.2},
+  "fearRateMultiplier":0.7,
+  "fearEnemyFinalCap":{"normal":0.6,"boss":0.35},
+  "stunRateMultiplier":1.5,
+  "stunBoostCap":0.6,
+  "enemyFearTurns":2,
+  "enemyBossFearTurns":1,
+  "extraCures":{"charm":["勇気の実","澄心の薬"],"weaken":["澄心の薬"],"stun":["しびれ取り"],"taunt":["勇気の実","澄心の薬"]},
+  "poisonToxicExclusive":true,
+  "variantB":{"stunEnemyFinalCap":{"normal":0.75,"boss":0.4}}
+}

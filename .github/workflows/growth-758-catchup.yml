@@ -1,0 +1,47 @@
+name: Level-based EXP higher-level reward sensitivity
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-758-catchup.yml', 'game/verification/growth-723/setup-higher-level-bonus-study.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  natural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        rate: [65, 80]
+        arm: [moderate, strong]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          ref: cf4821c557f1d54c8c7200f91190cc546aab2429
+          path: engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare using the same native campaigns as the holdout
+        working-directory: engine
+        env:
+          RATE: ${{ matrix.rate }}
+          ARM: ${{ matrix.arm }}
+          EQ_GROWTH_XP_MODEL: level-based
+        run: |
+          set -euo pipefail
+          node "../harness/game/verification/growth-723/setup-higher-level-bonus-study.mjs" "$ARM"
+          node --check game/js/battle.js
+          for seed in 5501 5701; do
+            bash game/verification/growth-723/run.sh standard "$RATE" "$seed" 2 210 "../output/$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xp-higher-level-${{ matrix.arm }}-${{ matrix.rate }}
+          path: output/*.json
+          if-no-files-found: error
