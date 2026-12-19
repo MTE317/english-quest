@@ -80,12 +80,21 @@ if(process.env.EQ_GROWTH_STAGES==='1'){
  once('seven',' anchor\n].join'," ...growthStageEdits(),\n anchor\n].join");
  once('eight',"rate,'0','balanced',policy.alchemy","rate,'0',process.env.EQ5_COMPOSITION??'balanced',policy.alchemy");
 }
+assert(!(process.env.EQ_GROWTH_RESOURCE && process.env.EQ_GROWTH_SURVIVABILITY), 'choose one controlled campaign arm');
+const resourceArm=process.env.EQ_GROWTH_RESOURCE??'control';
+assert(['control','feather','salvage','spend-ap'].includes(resourceArm));
+if(process.env.EQ_GROWTH_RESOURCE){
+ assert.equal(process.env.EQ_GROWTH_BASELINE,'723');
+ once('base','a.eq683={arm:process.env.EQ683_ARM,','a.eq683={arm:process.env.EQ683_ARM,resource:process.env.EQ_GROWTH_RESOURCE,');
+ if(resourceArm==='feather') once('four',"'--trace-entry','--progress'","'--trace-entry','--progress','--step2-gear-flow=prepared-feather'");
+ if(resourceArm==='spend-ap') once('seven',"diary==='1'?'diary':focusSite?'optional':'main'","diary==='1'?'diary':focusSite?'optional':'multi'");
+}
 once('base',' function town() {\n  const g=s.game;',' function town() {\n  arenaSample(data,s,a,{lex,studyStore,profile:opts.profile,rate:opts.rate,seed});\n  const g=s.game;');
 once('base','   const node=byId.get(r.dungeonId), star=node.rank;','   const node=byId.get(r.dungeonId), star=node.rank;\n   a.eq683.arrival[star]??=snapshot(data,s.game);');
 once('base',' return a;\n}'," a.eq683.final=snapshot(data,s.game);\n assert(!a.policy?.crafted&&!a.policy?.jobUnlock,'legacy craft or job purchase occurred');\n return a;\n}");
 try {
  for(const [k,[,path]] of Object.entries(files))await writeFile(path,src[k],{flag:'wx'});
- const child=spawn(process.execPath,[fileURLToPath(files.twelve[1]),'A',profile,start,count,cap,rate],
+ const child=spawn(process.execPath,[fileURLToPath(files.twelve[1]),resourceArm==='salvage'?'B':'A',profile,start,count,cap,rate],
   {stdio:'inherit',env:{...process.env,EQ683_ARM:arm}});
  const code=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve);});
  assert.equal(code,0,'public natural campaign failed');
