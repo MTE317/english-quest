@@ -121,7 +121,7 @@ node --test tests/*.test.js  # recipes.test.js（171件・制作・戦闘の回�
 
 旧拡張形式の `data/extra_game_data.json` は公開ローダーからの読み込みを廃止した。ファイルは空のまま旧比較・旧クライアント用に残す。追加コンテンツは現行の地域・装備・技能ごとのマスターと検査処理へ登録し、この旧ファイルに追加しない。教材は `data/learning/v1/` が正本。
 
-旧ランク・旧依頼・宿屋・旧闘技場・旧付与等の表は過去の比較用であり、データ閲覧の `data/manifest.json` には登録しない。 `game/js/gamedata.js` の `PUBLIC_CORE_FILES` は通常起動時の基本マスター、`LEGACY_COMPARISON_FILES` は旧式の比較入力、`GAME_FILES` は従来の検証互換一覧（試遊装備の表も含む）。条件付きで取得する現行追加ファイルは `loadGameData` を参照する。[旧マスター整理](../docs/design/legacy-cleanup-masters-20261219.md)。
+旧ランク・旧依頼・宿屋・旧闘技場・旧付与等の表は過去の比較用であり、データ閲覧の `data/manifest.json` には登録しない。 `game/js/gamedata.js` の `PUBLIC_CORE_FILES` は通常起動時の基本マスター、`LEGACY_COMPARISON_FILES` は旧式の比較入力、`GAME_FILES` は従来の検証互換一覧（試遊装備の表も含む）。条件付きで取得する現行追加ファイルは `loadGameData` を参照する。[旧マスター整理](../docs/design/legacy-cleanup-masters-20261219.md)。公開版の全50職刷新後は旧技能マスター・返還表・調整表も取得しない。旧比較のみに `loadGameData({legacySkillFixtures:true})` を指定する。[旧技能整理](../docs/design/legacy-cleanup-skills-20261219.md)。
 
 
 ## 戦闘中の保存

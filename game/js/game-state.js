@@ -60,7 +60,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     storage: { gear: [], materials: {} },
     items: { ...(start.items ?? {}) },
     introRouteVersion: 1,
-    contentUpdates: { build36: true, dualWield: true },
+    ...(!data.currentSkillCatalogOnly ? { contentUpdates: { build36: true, dualWield: true } } : {}),
     ...(data.ranks?.length ? { rank: data.ranks[0].id } : {}), // 旧検証のみ
     templeUnlockVersion: 1,
     ...(data.introCrafting ? { introRecipeGeneration: 1 } : {}),
@@ -71,11 +71,13 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
   game.party = partySpecs.map((spec, i) => createMember(data, game, spec, i));
   if (data.basicJobRules) {
     for (const member of game.party) {
-      member.jobMasterVersion = JOB_MASTER_VERSION;
-      member.skillGrowthVersion=2;
+      if (!data.currentSkillCatalogOnly) {
+        member.jobMasterVersion = JOB_MASTER_VERSION;
+        member.skillGrowthVersion=2;
+      }
       member.ultimateGauge = 0;
     }
-    game.jobMasterVersion = JOB_MASTER_VERSION;
+    if (!data.currentSkillCatalogOnly) game.jobMasterVersion = JOB_MASTER_VERSION;
     game.notices = ['初期装備を身につけています。技能画面でAPを使って技能を修得し、装備を新しくしたいときは鍛冶を利用しましょう。'];
   }
   issueStartingEquipment(data, game);
@@ -102,6 +104,13 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   if(game.cloakAccessoryTrial===INTRO_EQUIPMENT_V1&&!data.introEquipmentTrial?.decor)throw Error('このセーブを開くには装飾装備の試遊設定が必要です');
   if (skillRefreshVersion(game) && !usesSkillRefresh(data, game)) {
     throw new Error('このセーブを開くには刷新技能の試遊設定が必要です');
+  }
+  if (data.currentSkillCatalogOnly) {
+    // v5の現行セーブを維持する。刷新前の進行を旧技能なしで変換・補償はしない。
+    if (game.skillRefreshVersion !== data.skillRefresh.version || (game.party ?? []).some(member =>
+      member.skillRefreshVersion !== data.skillRefresh.version || !data.jobsById.has(member.job))) {
+      throw Error('この進行データは現行の刷新技能に対応していません。初期化して開始してください。');
+    }
   }
   registerActiveIndividualAdditions(data);
   if (!run && worldMigration) {
@@ -175,10 +184,24 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   game.titles ??= [];
   game.unlockedJobs = game.unlockedJobs ?? [];
   game.examsPassed = game.examsPassed ?? [];
-  const masterChangedMembers = new Set((game.party ?? []).filter((member) => member.jobMasterVersion !== JOB_MASTER_VERSION));
-  // Capture exact history before the older job-master migration can drop a retired ID.
-  for (const member of game.party ?? []) archiveManaAfterglow(data, member);
-  const masterChanged = migrateJobMaster(data, game, run);
+  let masterChanged = false;
+  const masterChangedMembers = new Set();
+  if (data.currentSkillCatalogOnly) {
+    delete game.jobMasterVersion;
+    delete game.legacyUnlockedJobs;
+    if (game.contentUpdates) {
+      delete game.contentUpdates.build36;
+      delete game.contentUpdates.dualWield;
+      if (!Object.keys(game.contentUpdates).length) delete game.contentUpdates;
+    }
+    game.unlockedJobs = game.unlockedJobs.filter(id => data.jobsById.has(id));
+  } else {
+    for (const member of game.party ?? []) {
+      if (member.jobMasterVersion !== JOB_MASTER_VERSION) masterChangedMembers.add(member);
+      archiveManaAfterglow(data, member);
+    }
+    masterChanged = migrateJobMaster(data, game, run);
+  }
   migrateRankJobOfferings(data, game);
   migrateArenaJobs(data, game);
   // 公開版では旧ランクをジョブの既得権確認に使った後、保存状態から除去する。
@@ -186,14 +209,17 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     for (const key of ['rank', 'rankPoints', 'guildRecords', 'pendingRankUp', 'pendingRankUpFrom']) delete game[key];
     if (run) for (const key of ['guildPoints', 'rankUps']) delete run[key];
   }
-  for (const member of game.party ?? []) migrateInitialSkills(data, member);
-  preservePreDualWieldMasters(data, game);
-  preserveMasteredJobs(data, game);
+  if (!data.currentSkillCatalogOnly) {
+    for (const member of game.party ?? []) migrateInitialSkills(data, member);
+    preservePreDualWieldMasters(data, game);
+    preserveMasteredJobs(data, game);
+  }
   const retiredMembers = retireRuneBonuses(data, game);
   for (const m of game.party ?? []) {
     m.persist = m.persist ?? []; normalizeAp(data, m);
     m.learned = m.learned ?? []; m.common = m.common ?? [];
-    retireManaAfterglow(data, m);
+    if (data.currentSkillCatalogOnly) cleanRetiredJobSkillFields(data, m);
+    else retireManaAfterglow(data, m);
     // 廃止した武器熟練度は初期化・加算しない。旧セーブの mastery は未参照のまま保持する。
     m.masteredJobs ??= [];
     if (data.skills) { normalizeSkillLevels(data, m); ensureLoadout(data, m); }
@@ -297,10 +323,13 @@ function expandLegacyParty(data, game) {
     member.lv = level;
     member.room = null;
     if (data.basicJobRules) {
-      member.jobMasterVersion = JOB_MASTER_VERSION;
-      member.skillGrowthVersion=2;
+      if (!data.currentSkillCatalogOnly) {
+        member.jobMasterVersion = JOB_MASTER_VERSION;
+        member.skillGrowthVersion=2;
+      }
       member.ultimateGauge = 0;
     }
+    if (data.currentSkillCatalogOnly) cleanRetiredJobSkillFields(data, member);
     member.hp = canAct ? maxHp(data, member) : 0;
     member.mp = maxMp(data, member);
     member.masteredJobs = [];
@@ -308,6 +337,17 @@ function expandLegacyParty(data, game) {
     added.push(member.name);
   }
   game.notices.push(`${added.join('・')}が加入し、パーティーが${PARTY_SIZE}人になりました。加入時のレベルは仲間の最低レベル（Lv${level}）です。`);
+}
+
+// 旧世代専用の記録・IDだけを除く。現行の習得・AP・共通技能・熟練実績は維持する。
+function cleanRetiredJobSkillFields(data, member) {
+  for (const key of ['legacyJobHistory', 'jobMasterMigration', 'jobMasterVersion', 'skillGrowthVersion',
+    'skillGrowthRefund', 'skillAcquisitionVersion', 'retiredManaAfterglow', 'warriorSkillVersion']) delete member[key];
+  member.learned = (member.learned ?? []).filter(id => data.skills.has(id));
+  member.common = (member.common ?? []).filter(id => id !== 'mana_afterglow');
+  for (const key of ['visitedJobs', 'masteredJobs']) {
+    if (Array.isArray(member[key])) member[key] = member[key].filter(id => data.jobsById.has(id));
+  }
 }
 
 /** 二刀流追加前のジョブマスター達成を一度だけ記録する。能力ボーナスや技能は付与しない。 */

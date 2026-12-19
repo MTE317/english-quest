@@ -22,7 +22,7 @@ test('廃止済みマスターを公開閲覧・起動の一覧から分離し�
   }
   // 旧名でも現行マスターの組立に必要なデータは保持する。
   for (const file of ['seasons.csv', 'economy_by_rank.csv', 'facility_ranks.csv',
-    'kokuin_slots.csv', 'skill_migration.json', 'skills.csv']) {
+    'kokuin_slots.csv']) {
     assert.ok(Object.values(PUBLIC_CORE_FILES).includes(file), file);
   }
 });

@@ -265,7 +265,7 @@ function enemyView(e) {
 }
 const seedAt=(i,starting=0x43dd810b)=>(starting+Math.imul(i+1,0x9e3779b9))>>>0;
 async function oneStar(star,samples,sensitivity, calibSamples,alternativeSamples) {
-  const data=await loadLiveData();
+  const data=await loadLiveData({legacySkillFixtures:true});
   const [site]=configs[star-1];
   const node=data.worldRoutes.nodes.find(n=>n.id===site);
   const fixed=Object.values(node.fixedBattles).find(f=>f.boss===node.bossId);
@@ -329,7 +329,7 @@ async function oneStar(star,samples,sensitivity, calibSamples,alternativeSamples
     fixture:Object.fromEntries(turns.map((t,i)=>[conditions[i][0],t.snapshot])),out};
 }
 async function paceStar(star,n) {
-  const data=await loadLiveData();
+  const data=await loadLiveData({legacySkillFixtures:true});
   const nodes=data.worldRoutes.nodes.filter(n=>n.rank===star);
   const all=data.dungeonFloors.filter(f=>nodes.some(n=>n.id===f.dungeonId));
   const ordinary=all.filter(f=>f.worldEncounter?.formation);
@@ -368,7 +368,7 @@ async function paceStar(star,n) {
   return {star,out};
 }
 async function stageProfiles() {
-  const data=await loadLiveData();
+  const data=await loadLiveData({legacySkillFixtures:true});
   return configs.map(([site],i)=>{
     const star=i+1;
     const id=data.worldRoutes.nodes.find(n=>n.id===site).bossId;

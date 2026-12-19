@@ -7,7 +7,7 @@ import { maxHp,maxMp } from '../js/character.js';
 import { actionOptions,createBattle,makeEnemy,resolvePending,setPending,skillMp } from '../js/battle.js';
 import { bindBattleMpBudget,closeBattleMpBudget,createBattleMpBudget,deliverBattleMp } from '../js/battle-mp-budget.js';
 
-const data=await loadLiveData();
+const data=await loadLiveData({legacySkillFixtures:true});
 function fixture(job='merchant') {
   const specs=defaultPartySpecs(data); specs[0].job=job;
   const game=createCombatFixtureGame({...data,skillRefresh:undefined},specs);

@@ -11,7 +11,7 @@ import {createWaterAttackLab,resolveWaterAttackLab,FLOOD_ID,TORRENT_ID} from './
 
 const master=JSON.parse(execFileSync('python3',[new URL('./master.py',import.meta.url).pathname],
   {encoding:'utf8',maxBuffer:16*1024*1024}));
-const base=await loadLiveData();
+const base=await loadLiveData({legacySkillFixtures:true});
 const fresh=()=>createNewGame(base,defaultPartySpecs(base));
 const create=(opt={})=>createWaterAttackLab(base,fresh(),{verification:true,master,...opt});
 const mk=(data,a={})=>Object.assign(makeEnemy(data,'slime',{lv:10}),{

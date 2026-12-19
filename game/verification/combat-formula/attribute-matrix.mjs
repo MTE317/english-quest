@@ -27,7 +27,7 @@ const cases = [
   { id: 'dual', label: '二刀流', job: 'ninja', kind: 'sword', add: 'thunder', offhand: ['dagger', 'fire'] },
   { id: 'neutral', label: '無属性武器・無属性スキル', job: 'black_mage', kind: 'tome', second: 'monk_A03' },
 ];
-const data = await loadLiveData();
+const data = await loadLiveData({legacySkillFixtures:true});
 const rules = data.balance.loot_refresh.rarityFirst;
 const round = n => Math.round(n * 100) / 100;
 function groupEnemyIds(star) {

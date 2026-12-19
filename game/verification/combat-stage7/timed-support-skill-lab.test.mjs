@@ -10,7 +10,7 @@ import {HEAL_LAB_ID} from './direct-healing-skill-lab.mjs';
 import {createTimedSupportLab, FOCUS_ID, REGEN_ID, resolveTimedSupportLab} from './timed-support-skill-lab.mjs';
 const master = JSON.parse(execFileSync('python3', [new URL('./master.py', import.meta.url).pathname],
   {encoding:'utf8',maxBuffer:16*1024*1024}));
-const base = await loadLiveData();
+const base = await loadLiveData({legacySkillFixtures:true});
 const fresh = () => createNewGame(base,defaultPartySpecs(base));
 const create = (game=fresh(),opt={})=>createTimedSupportLab(base,game,{verification:true,master,...opt});
 function setup(id,level=1) {

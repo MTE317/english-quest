@@ -80,10 +80,12 @@ test('the public game loads all 849 skills and applies the refreshed rules to a 
   assert(jobSkills(published, 'thief', thief).some(skill => skill.id === 'V2-thief-A01'));
 
   const existing = newGame(released);
-  normalizeGame(published, existing);
+  assert.throws(()=>normalizeGame(published, existing),/現行の刷新技能に対応していません/);
+  const historical = await loadLiveData({legacySkillFixtures:true});
+  normalizeGame(historical, existing);
   const existingThief = existing.party.find(member => member.job === 'thief');
-  assert.deepEqual(capacity(published, existingThief), { actions: 10, passives: 10 });
-  assert(jobSkills(published, 'thief', existingThief).some(skill => skill.id === 'thief_A02'));
+  assert.deepEqual(capacity(historical, existingThief), { actions: 10, passives: 10 });
+  assert(jobSkills(historical, 'thief', existingThief).some(skill => skill.id === 'thief_A02'));
   for(const [job,n] of Object.entries(jobs)){
     const f=candidate(job), skills=jobSkills(published,job,f.member);
     assert.equal(actual.filter(x=>x.startsWith('V2-'+job+'-')).length,n);

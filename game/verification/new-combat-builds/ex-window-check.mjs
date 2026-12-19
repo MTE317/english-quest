@@ -14,7 +14,7 @@ const ids=['warrior_U01','knight_U01','white_mage_U01'];
 const sum=xs=>xs.reduce((a,b)=>a+b,0);
 
 export async function compareWindow(){
-  const base=await loadLiveData(), boss=makeEnemy(base,foe,{boss:true,dungeonId:site});
+  const base=await loadLiveData({legacySkillFixtures:true}), boss=makeEnemy(base,foe,{boss:true,dungeonId:site});
   const source=fixture(base,4,boss,4).g;
   const arm=(choice,hpFraction)=>{
     const trial=createStage7(base,source,{verification:true});

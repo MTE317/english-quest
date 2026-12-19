@@ -11,7 +11,7 @@ const result=auditSkillCoverage(master);
 const issues=new Map(result.issues.map(row=>[row.designId,row]));
 
 test('unmatched designs are never promoted to aliases or overwrite claimed live IDs',async()=>{
-  const data=await loadLiveData();
+  const data=await loadLiveData({legacySkillFixtures:true});
   assert.deepEqual(result.counts,{missing:152,ordinal:56,newIds:96,claimedOrdinals:16,
     profiles:18,distinctBuildSkills:197,unmatchedDistinctInBuilds:49,unmatchedOccurrences:59,
     buildsWithUnmatched:17,safeAliasesAdded:0});

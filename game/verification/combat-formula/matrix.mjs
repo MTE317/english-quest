@@ -27,7 +27,7 @@ const isSplit=modes.some(m=>m!=='legacy');
 const {readCombatFormula}=isSplit
   ? await import('../../js/combat-formula.js') : { readCombatFormula:()=>null };
 assert.equal(typeof readCombatFormula,'function','Cannot verify that the new rule is enabled');
-const data=await loadLiveData();
+const data=await loadLiveData({legacySkillFixtures:true});
 if(options.has('qigong-rate')){
   assert(options.has('probes'),'qigong-rate is reserved for the isolated level-1 probe');
   const share=Number(options.get('qigong-rate'));

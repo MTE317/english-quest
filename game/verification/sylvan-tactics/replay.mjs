@@ -13,7 +13,7 @@ const master = JSON.parse(readFileSync(masterPath,'utf8'));
 const cases=Object.values(source.results);
 assert.equal(cases.length,1,'pass one case per route file');
 const {rate,runs}=cases[0];
-const base = await loadLiveData();
+const base = await loadLiveData({legacySkillFixtures:true});
 for (const id of ['late_boss_basic_scopes','orion_basic_scope','thundercrest_basic_scope','forest_gate_approach'])
   if (base.balance[id]) base.balance[id].enabled=true;
 const bossId='map2_gate_sylvan';

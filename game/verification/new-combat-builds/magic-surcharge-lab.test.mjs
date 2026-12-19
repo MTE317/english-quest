@@ -6,7 +6,7 @@ import { maxHp,maxMp } from '../../js/character.js';
 import { createBattle,makeEnemy } from '../../js/battle.js';
 import { resolveCappedMagicTrial,planMagicSurcharge } from './magic-surcharge-lab.mjs';
 
-const data=await loadLiveData();
+const data=await loadLiveData({legacySkillFixtures:true});
 const id='black_mage_A01',passive='black_mage_P01',slot=0;
 const initial=createNewGame(data,defaultPartySpecs(data).map((s,i)=>i===slot?{...s,job:'black_mage'}:s));
 const m=initial.party[slot];

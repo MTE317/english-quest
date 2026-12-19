@@ -4,7 +4,7 @@ import {battleStats,createBattle,makeEnemy,resolvePending,setPending} from '../j
 import {defaultPartySpecs} from '../js/game-state.js';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {equippedGame} from './combat-fixtures.js';
-const base=await loadLiveData();
+const base=await loadLiveData({legacySkillFixtures:true});
 const id='test_only_attack_self_def';
 
 function fixture({targets='all', dodge=0, invalid=false}={}){

@@ -4,7 +4,7 @@ import {createBattle,makeEnemy,nextTurn,resolvePending,setPending} from '../js/b
 import {defaultPartySpecs} from '../js/game-state.js';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {equippedGame} from './combat-fixtures.js';
-const base=await loadLiveData();
+const base=await loadLiveData({legacySkillFixtures:true});
 const id='test_only_selected_normal_power';
 
 function fixture(enable){

@@ -8,7 +8,7 @@ import { makeEnemy, nextTurn } from '../../js/battle.js';
 import { createStage7, equipStage7, purchaseStage7, stage7Options, stage7Resolve,
   startStage7Battle, ultimateGate } from './runtime.mjs';
 
-const data = await loadLiveData();
+const data = await loadLiveData({legacySkillFixtures:true});
 const source = createNewGame(data, defaultPartySpecs(data));
 const path = process.env.EQ_STAGE7_MASTER;
 const sources = path && JSON.parse(readFileSync(path, 'utf8'));

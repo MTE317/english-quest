@@ -78,7 +78,8 @@ export function installSkillRefresh(data, config, expansion = {}, early = {}, su
 export function refreshSkillAvailable(data, member, skill) {
   const introduced = data.skillRefresh?.jobs.get(skill?.job);
   if (!introduced) return true;
-  const current = skillRefreshVersion(member) >= introduced ? introduced : 0;
+  const version = member == null && data.currentSkillCatalogOnly ? data.skillRefresh.version : skillRefreshVersion(member);
+  const current = version >= introduced ? introduced : 0;
   return skillRefreshVersion(skill) === current;
 }
 

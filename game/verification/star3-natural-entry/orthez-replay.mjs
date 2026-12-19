@@ -10,7 +10,7 @@ import { maxHp, maxMp } from '../../js/character.js';
 import { seededRng } from '../../tests/helpers.js';
 import { chooseAction } from '../../../sim/balance.mjs';
 
-const data=await loadLiveData();
+const data=await loadLiveData({legacySkillFixtures:true});
 const files=process.argv.slice(2).filter(arg=>!arg.startsWith('--'));
 const count=Number(process.argv.find(arg=>arg.startsWith('--samples='))?.slice(10)??16);
 assert(files.length>0&&Number.isInteger(count)&&count>0,'give inputs and a positive --samples');

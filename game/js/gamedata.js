@@ -43,6 +43,9 @@ const EQUIPMENT_TRIAL_FILES = {
   cloakAccessoryTrial: 'cloak_accessory_equipment_trial.json',
 };
 
+// 旧技能は比較用のマスター。全職刷新済みの公開版では取得しない。
+const LEGACY_SKILL_FILES = Object.freeze({ skills: 'skills.csv', skillMigration: 'skill_migration.json', skillRetuning: 'skill_retuning.json' });
+
 const FILES = {
   balance: 'balance.json',
   essences: 'essences.json',
@@ -57,7 +60,6 @@ const FILES = {
   map1Monsters: 'map1_monsters.csv',
   map1MonsterStats: 'map1_monster_stats.csv',
   basicJobRules: 'basic_job_rules.json',
-  skillMigration: 'skill_migration.json',
   jobs: 'jobs.csv',
   jobsMid: 'jobs_mid.csv',
   jobsPublicAdvanced: 'jobs_advanced.csv',
@@ -75,7 +77,6 @@ const FILES = {
   armorEquipment: 'armor_equipment_v1.json',
   introEquipmentTrial: 'intro_equipment_trial.json',
   affixMaterialsV2: 'affix_material_preferences_v2.json',
-  skillRetuning: 'skill_retuning.json',
   legacyEquipmentAffixes: 'equipment_affix_legacy.json',
   shields: 'shields.json',
   equipmentTiers: 'equipment_tiers.csv',
@@ -88,7 +89,6 @@ const FILES = {
   monsterTypes: 'monster_types.csv',
   elements: 'elements.csv',
   statusEffects: 'status_effects.csv',
-  skills: 'skills.csv',
   warriorSkillRefresh: 'warrior_skill_refresh.json',
   basicJobSkillRefresh: 'basic_job_skill_refresh.json',
   earlyAdditionalSkillRefresh: 'early_additional_skill_refresh.json',
@@ -279,6 +279,13 @@ export function buildGameData(raw) {
   }
   installSkillRulebook(data, raw.skillRetuning);
   installSkillRefresh(data, raw.warriorSkillRefresh, raw.basicJobSkillRefresh, raw.earlyAdditionalSkillRefresh, raw.supportAdditionalSkillRefresh, raw.disciplineSkillRefresh, raw.arcanaSkillRefresh, raw.tacticsAdditionalSkillRefresh, raw.seaSteelSkillRefresh, raw.gardenSkillRefresh, raw.soulSkillRefresh, raw.horizonSkillRefresh, raw.stagecraftSkillRefresh, raw.industrySkillRefresh, raw.legendFirstSkillRefresh, raw.sovereignSkillRefresh);
+  if (raw.currentSkillCatalogOnly) {
+    if (data.skillRefresh?.version !== 15 || data.jobs.some(job => !data.skillRefresh.jobs.has(job.id)) ||
+      [...data.skills.values()].some(skill => !skill.skillRefreshVersion)) {
+      throw Error('全職の刷新技能マスターが揃っていません');
+    }
+    data.currentSkillCatalogOnly = true;
+  }
   installAffixRulebookV2(data, raw.affixRulesV2, raw.affixMaterialsV2, { fullWorld: Boolean(raw.worldMap1 && laterMaps.length === 4) });
   const fullWorld = Boolean(raw.worldMap1 && laterMaps.length === 4);
   const weaponData = map1Crafting ? { ...raw.individualEquipment,
@@ -498,8 +505,9 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps) {
 
 const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData({ publishEquipment = true } = {}) {
-  if (!cached.has(publishEquipment)) {
+export function loadGameData({ publishEquipment = true, legacySkillFixtures = false } = {}) {
+  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures]);
+  if (!cached.has(cacheKey)) {
     const loading = (async () => {
       // Cohorts are deliberately absent from the public boot path. The local
       // server declares the contiguous set it exposes in its intro response.
@@ -517,12 +525,19 @@ export function loadGameData({ publishEquipment = true } = {}) {
         }));
         return { introEquipmentTrial: {...config, enabled:true, publicRelease}, ...Object.fromEntries(cohorts) };
       });
-      const core = Promise.all(Object.entries(FILES).filter(([key]) => key !== 'introEquipmentTrial').map(async ([key, name]) => {
+      const readMaster = async ([key, name]) => {
         const f = name.endsWith('.json') ? (await loadJson(name)).data : (await loadCsv(name)).rows;
         return [key, f];
-      }));
+      };
+      const core = Promise.all(Object.entries(FILES).filter(([key]) => key !== 'introEquipmentTrial').map(readMaster));
       const [entries, trial] = await Promise.all([core, intro]);
       const raw = { ...Object.fromEntries(entries), ...trial };
+      // Ver.15の全50職公開を境に、旧技能・旧AP返還・旧調整マスターを切り離す。
+      // 旧版の試遊設定だけ明示的に旧マスターを使い、現行公開版は欠損時に失敗させる。
+      raw.currentSkillCatalogOnly = !legacySkillFixtures && raw.warriorSkillRefresh?.publish === true;
+      if (raw.currentSkillCatalogOnly) raw.skills = [];
+      else Object.assign(raw, Object.fromEntries(await Promise.all(
+        Object.entries(LEGACY_SKILL_FILES).map(readMaster))));
       if (raw.introEquipmentTrial.publicRelease) {
         raw.balance = {...raw.balance, equipment_weight: {...raw.balance.equipment_weight, enabled:true}};
       }
@@ -551,14 +566,15 @@ export function loadGameData({ publishEquipment = true } = {}) {
       const arena = await loadJson('arena_job_bosses_v2.json');
       return validateEnemyActionCounts(installArenaJobs(buildGameData(raw), arena.data));
     })();
-    cached.set(publishEquipment, loading);
-    loading.catch(() => cached.delete(publishEquipment));
+    cached.set(cacheKey, loading);
+    loading.catch(() => cached.delete(cacheKey));
   }
-  return cached.get(publishEquipment);
+  return cached.get(cacheKey);
 }
 
 // テストや旧版比較は、実ゲームで取得しなくなったマスターも明示的に読める。
 export const LEGACY_COMPARISON_FILES = Object.freeze({
+  ...LEGACY_SKILL_FILES,
   backpack: 'backpack.csv',
   ranks: 'adventurer_ranks.csv',
   enchantGrades: 'enchant_grades.csv',

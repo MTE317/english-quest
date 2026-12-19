@@ -5,7 +5,7 @@ import { loadLiveData } from '../difficulty-design/live-data.mjs';
 import { DEX_COMBAT, LEGACY_COMBAT } from '../../js/combat-rulebook.js';
 import { effectiveSkill, skillMaxLevel } from '../../js/growth.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({legacySkillFixtures:true});
 const elementList = (entries) => [...new Set(entries.filter(Boolean))].join('+');
 const compact = object => Object.keys(object).length ? JSON.stringify(object) : '';
 const quoted = value => /^[=+\-@]/u.test(String(value)) ? `"'${String(value).replaceAll('"', '""')}"`

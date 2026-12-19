@@ -14,7 +14,7 @@ import {finishBattle,battleRewards,battleStats,collectBattleHits,makeEnemy,nextT
 import {equipStage7,purchaseStage7,stage7Options,startStage7Battle,effectiveSkill,ultimateGate} from './runtime.mjs';
 import {createWarriorLab,resolveWarriorLab,warriorId,WAR_SKILLS} from './warrior-skill-lab.mjs';
 
-const d=await loadLiveData();
+const d=await loadLiveData({legacySkillFixtures:true});
 const master=JSON.parse(execFileSync('python3',[new URL('./master.py',import.meta.url).pathname],
   {encoding:'utf8',maxBuffer:16*1024*1024}));
 const fresh=()=>createNewGame(d,defaultPartySpecs(d));

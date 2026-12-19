@@ -8,7 +8,7 @@ import { createBattle, makeEnemy, resolvePending, setPending } from '../../js/ba
 import { facilityValueMul } from '../../js/enchantment-roll.js';
 import { seededRng } from '../../tests/helpers.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({legacySkillFixtures:true});
 data.balance.battle_formulas.ally_rand=[1,1];
 const init = () => createNewGame(data,defaultPartySpecs(data));
 const stars=[1,3,5,7], jobs=['white_mage','black_mage','warrior'];

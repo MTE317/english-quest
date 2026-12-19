@@ -32,7 +32,7 @@ assert(modes.every(x=>knownModes.includes(x))&&stars.every(x=>Number.isInteger(x
 assert(enhancements.every(x=>[0,5,10].includes(x))&&rarities.every(x=>['rare','epic'].includes(x)));
 assert(scope.every(x=>['normal','boss','expedition','wide8'].includes(x)));
 
-const base=await loadLiveData();
+const base=await loadLiveData({legacySkillFixtures:true});
 const published=JSON.stringify(base.balance.equipment_weight);
 assert.equal(base.balance.equipment_weight.enabled,false);
 const read = path => {
