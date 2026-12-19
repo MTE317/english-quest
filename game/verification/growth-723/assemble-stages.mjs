@@ -8,14 +8,16 @@ assert(out&&files.length);
 const snapshots=[], arena=[], campaigns=[];
 for(const f of files){
  const name=f.split('/').at(-2);
- assert.match(name,/^stages-(standard|fast|beginner|tactical)-(65|80|95)-(balanced|physical|magic|defense|control)$/);
+ assert.match(name,/^stages-(standard|fast|beginner|tactical)-(65|80|95)-(balanced|physical|magic|defense|control)(-focus[67])?$/);
  const j=JSON.parse(readFileSync(f,'utf8'));
  assert.equal(j.commit,head);
  assert.equal(j.economyStep4.arm,'A');
  assert.equal(j.publicAudit,true);
  for(const p of Object.values(j.results))for(const r of p.runs){
   const key=[name,r.seedIndex].join(':');
-  campaigns.push({key,profile:p.profile,rate:p.rate,battles:r.battles,clear:Boolean(r.milestones['7'])});
+  const finish=r.naturalAcceptance.clears.find(c=>c.star===7&&c.site===j.goalIds.at(-1)&&c.bossDefeated);
+  campaigns.push({key,profile:p.profile,rate:p.rate,battles:r.battles,clear:Boolean(finish),firstClearBattle:finish?.battle??null,
+   arrivedAtSeven:Boolean(r.naturalAcceptance.arrival['7']),halt:r.halt,censor:r.censor});
   for(const s of r.step5Snapshots){
    assert.equal(s.source.campaignCommit,head);
    assert.equal(s.diary,false);

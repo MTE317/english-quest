@@ -100,6 +100,16 @@ if(process.env.EQ_GROWTH_TEMPO_751==='1'){
     for(const enemy of b.enemies){assert.equal(enemy.hp,enemy.maxHp);enemy.hp=enemy.maxHp=Math.max(1,Math.round(enemy.maxHp*.88));}
    }`);
 }
+if(process.env.EQ_GROWTH_LATE_FOCUS==='1'){
+ assert.equal(process.env.EQ_GROWTH_STAGES,'1');
+ assert(!process.env.EQ_GROWTH_RESOURCE&&!process.env.EQ_GROWTH_SURVIVABILITY&&!process.env.EQ_GROWTH_TEMPO_751,'keep other balance candidates disabled');
+ assert(['6','7'].includes(process.env.EQ5_FOCUS_STAR));
+ once('four',"'--trace-entry','--progress'", "'--trace-entry','--progress','--step2-gear-flow=prepared-feather'");
+ // Extra *paid* departures only after an actual clear, and only in the
+ // supplemental ★7 run. First-clear data stay distinct from these repeats.
+ once('base',"  if(currentGoal==null){a.halt=branchAudit?'branch goals cleared':'all bosses defeated';break;}",  "  if(currentGoal==null&&process.env.EQ5_FOCUS_STAR==='7'&&\n     g.cleared[routeGoals.at(-1)]&&(a.focusReplays??0)<4&&plan(g,routeGoals.at(-1))){\n   currentGoal=routeGoals.at(-1); a.focusReplays=(a.focusReplays??0)+1;\n  }\n  if(currentGoal==null){a.halt=branchAudit?'branch goals cleared':'all bosses defeated';break;}");
+}
+
 once('base',' function town() {\n  const g=s.game;',' function town() {\n  arenaSample(data,s,a,{lex,studyStore,profile:opts.profile,rate:opts.rate,seed});\n  const g=s.game;');
 once('base','   const node=byId.get(r.dungeonId), star=node.rank;','   const node=byId.get(r.dungeonId), star=node.rank;\n   a.eq683.arrival[star]??=snapshot(data,s.game);');
 once('base',' return a;\n}'," a.eq683.final=snapshot(data,s.game);\n assert(!a.policy?.crafted&&!a.policy?.jobUnlock,'legacy craft or job purchase occurred');\n return a;\n}");
