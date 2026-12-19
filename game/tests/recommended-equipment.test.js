@@ -40,6 +40,7 @@ test('適性込みの性能で防具を選ぶ', () => {
 
 test('低い★でも強化後の実性能が勝れば選ぶ', () => {
   const { game, member, add } = setup();
+  member.lv = 9;
   const enhanced = add('sword_t3', { enh: 10 });
   add('sword_t4');
   equipRecommended(data, game, member);
@@ -192,6 +193,8 @@ for (const locked of [false,true]) test(`重量制の精霊術士：合法な胴
   }
   assert.equal(preview.introEquipmentTrial.maxStar, 7);
   assert.equal(preview.introEquipmentTrial.decor, true);
+  // Replay the archived equipment-score comparison at its original sampled Lv.
+  preview.balance = {...preview.balance, equipment_level_requirements:false};
   const {member, storage} = JSON.parse(readFileSync(elementalistSnapshot));
   const other = {id:'other', equip:{weapon:{uid:999,id:'sword_t1'}}};
   const game = {party:[member, other], storage};
