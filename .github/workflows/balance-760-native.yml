@@ -88,6 +88,7 @@ jobs:
           path: out/
   replay:
     needs: corpus
+    if: ${{ !cancelled() && needs.corpus.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 135
     strategy:
