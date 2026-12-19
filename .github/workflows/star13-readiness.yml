@@ -1,0 +1,58 @@
+name: Early stars legal recovery counterfactual
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/star13-readiness.yml'
+      - 'game/verification/star13-readiness/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        policy: [control, resupply, withdraw]
+        route: [primary, alternate]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          ref: f58d0829274c86e47ec4cf99ce4f7394dcc11ca3
+          path: archive
+      - uses: actions/checkout@v4
+        with:
+          ref: 57f4c2bcc697c1c479ccbf032fc54bf89efd22b4
+          path: engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Debug sustained recovery and retreat without changing enemy or shop
+        env:
+          EQ_ARM: c11
+          EQ_ROUTE: ${{ matrix.route }}
+          POLICY: ${{ matrix.policy }}
+        run: |
+          set -euo pipefail
+          out="$PWD/out"
+          mkdir "$out"
+          src="$PWD/archive/game/verification/star13-overnight"
+          cfg="$PWD/harness/game/verification/star13-readiness/apply.mjs"
+          python "$src/prepare.py" "$src" "$PWD/engine" "$RUNNER_TEMP/armed" c11
+          cd "$RUNNER_TEMP/armed"
+          node "$cfg" "$POLICY"
+          if [[ "$EQ_ROUTE" == primary ]]; then seeds="5101 5102"; else seeds="5201 5202"; fi
+          for seed in $seeds; do
+            EQ_RESULT="$out/horizon-$seed.json" node --max-old-space-size=3000 campaign-adaptive.mjs "$seed" 480 | tee "$out/result-$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readiness-${{matrix.policy}}-${{matrix.route}}
+          path: out/
+          if-no-files-found: warn
