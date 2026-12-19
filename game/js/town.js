@@ -14,7 +14,7 @@ export const TOWN_FORMULAS = Object.freeze({
 export function daysPerMonth(data) {
   return data.balance.calendar?.days_per_month ?? TOWN_FORMULAS.days_per_month;
 }
-/** 今の季節（seasons.csv）と、何か月目か */
+/** 旧遠征・比較用の暦。現行ワールドでは季節なし。 */
 export function calendarOf(data, day) {
   if (data.seasonCalendarRetired) return {season:null};
   const dpm = daysPerMonth(data);

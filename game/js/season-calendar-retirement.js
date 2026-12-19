@@ -2,6 +2,12 @@
 // under their original rules. Real-world learning dates are not game-calendar dates.
 import { installWorldData } from './world-journey.js?v=region-warps-1';
 
+// Archived v3 expeditions and existing seeded comparison scripts need stable labels/order,
+// not a live calendar master. Match the original CSV exactly.
+export const ARCHIVED_SEASON_ROWS = Object.freeze([
+  ['spring','春'], ['summer','夏'], ['autumn','秋'], ['winter','冬'],
+].map(([id,name],index)=>Object.freeze({id,name,month_in_year:String(index+1)})));
+
 export const SEASON_CALENDAR_REVISION = 'world-enemy-v4';
 export const FORMER_SEASONAL_NORMALS = Object.freeze([
   'pollen_bug','snow_hare','glowmoss_sprite','mushroom_soldier',

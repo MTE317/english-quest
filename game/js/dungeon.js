@@ -506,7 +506,7 @@ export function startNextBattle(data, session) {
   run.explorationNotices = [];
   const scheduled = run.bounty?.floor === run.floor && run.bounty?.battle === run.battleIndex ? run.bounty : null;
   const bounty = scheduled && !scheduled.optional ? scheduled.monsterId : null;
-  const season = run.worldSeason ?? calendarOf(data, session.game.day).season?.id;
+  const season = data.seasonCalendarRetired ? undefined : (run.worldSeason ?? calendarOf(data, session.game.day).season?.id);
   if (scheduled?.optional && !run.bountyEncounter) {
     const option=makeWorldBountyOffer(data,run.dungeonId,runFloorRow(data,run),scheduled,season,rng);
     applyEnemyTacticsForRun(run, option.enemies);
