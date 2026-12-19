@@ -1,0 +1,41 @@
+name: Growth arena pressure pilot
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-723-arena-pressure-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [4, 5]
+        accuracy: [65, 80]
+        cohort: [screen, holdout]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore legally eligible party states
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17278872157/zip" > corpus.zip
+          unzip -q corpus.zip parties.jsonl.gz
+      - name: Isolate guard, health and attack pressure
+        run: |
+          mkdir out
+          node game/verification/growth-723/arena-pressure-pilot.mjs parties.jsonl.gz \
+            8 ${{ matrix.rank }} ${{ matrix.accuracy }} ${{ matrix.cohort }} > out/pilot.jsonl
+          gzip out/pilot.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pressure-${{ matrix.rank }}-${{ matrix.accuracy }}-${{ matrix.cohort }}
+          path: out/
