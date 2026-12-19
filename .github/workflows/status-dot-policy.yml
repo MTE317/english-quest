@@ -1,0 +1,57 @@
+name: Enemy DoT verification-policy comparison
+on:
+  pull_request:
+    paths: ['.github/workflows/status-dot-policy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [battleB, jobs]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run the two verification policies against one engine revision
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          mkdir pair
+          head="$(git rev-parse HEAD)"
+          echo "$head" > pair/engine-commit.txt
+          git fetch --depth=1 origin 167dc6e39ec2513ee2d7fc97bb70a918494bd9c3
+          git checkout FETCH_HEAD -- sim/balance.mjs
+          node game/verification/status-redesign/run-live.mjs "$PROFILE" pair/before.json 0 1 2
+          git checkout "$head" -- sim/balance.mjs
+          node game/verification/status-redesign/run-live.mjs "$PROFILE" pair/after.json 0 1 2
+          python - <<'PY'
+          import json, statistics
+          before=json.load(open('pair/before.json'))['rows']
+          after=json.load(open('pair/after.json'))['rows']
+          keys=('star','role','site','kit','accuracy','seed','job')
+          assert len(before)==len(after)>0
+          assert all(tuple(a.get(k) for k in keys)==tuple(b.get(k) for k in keys) for a,b in zip(before,after))
+          outcomes={name:{
+            'trials':len(rows), 'wins':sum(r['outcome']=='win' for r in rows),
+            'timeouts':sum(r['outcome']=='timeout' for r in rows),
+            'medianQuestions':statistics.median(r['questions'] for r in rows),
+            'observedEnemyAilments':sum(r['enemyApplications'] for r in rows),
+            'meanLostHpPct':statistics.mean(r['hpLossPct'] for r in rows)}
+            for name,rows in [('before',before),('after',after)]}
+          outcomes['pairedChanges']=sum(a!=b for a,b in zip(before,after))
+          with open('pair/summary.json','w') as f: json.dump(outcomes,f,ensure_ascii=False,indent=2)
+          print(outcomes)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dot-policy-${{ matrix.profile }}
+          path: pair/
