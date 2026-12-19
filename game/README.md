@@ -128,6 +128,8 @@ node --test tests/*.test.js  # recipes.test.js（171件・制作・戦闘の回�
 
 季節・経過日数廃止後の公開版は `seasons.csv` を取得しない。旧敵世代・比較用の季節ラベルは固定し、旧CSVは `loadGameData({legacyCalendarFixtures:true})` を指定して読み込む。[旧暦整理](../docs/design/legacy-cleanup-calendar-20261219.md)。
 
+公開ドロップ装備では旧刻印枠の返還・旧武器防具屋の補償・制作解放を廃止し、`kokuin_slots.csv` と `recipe_unlocks.json` は取得しない。旧比較は `loadGameData({legacyEquipmentFixtures:true})` を指定。現行ドロップ装備の生成に使う旧名の制作定義と、保存済み装備の再抽選表は保持する。[旧装備整理](../docs/design/legacy-cleanup-equipment-20261219.md)。
+
 ## 戦闘中の保存
 
 戦闘中の出題・回答・取り消しではゲームを保存しない。途中で閉じたり別アプリへ切り替えたりした場合も、再読み込み後は戦闘開始時のHP・MP・道具・敵・出題進行から再開する。学習記録は別途、回答ごとに保存する。勝利・逃走・全滅が確定した時点では結果を保存する。旧版で保存済みの戦闘途中データは、その保存地点から再開し、その後は新しい保存方式を適用する。

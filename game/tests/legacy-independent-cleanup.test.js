@@ -11,7 +11,7 @@ test('廃止済み販売・施設効果・刻印能力の表を現行のデー�
     assert.ok(!Object.values(GAME_FILES).includes(name), name);
     assert.ok(!existsSync(new URL(`../../data/${name}`, import.meta.url)), name);
   }
-  // 現行施設/装備と、まだ移行に必要な旧刻印枠は削除対象ではない。
+  // 現行施設/装備と、旧比較に必要な刻印枠の原本は削除対象ではない。
   for (const name of ['facility_ranks.csv', 'items.csv', 'affixes.csv', 'kokuin_slots.csv']) {
     assert.ok(existsSync(new URL(`../../data/${name}`, import.meta.url)), name);
   }
