@@ -1,0 +1,47 @@
+name: Night 1–3 fixed native fights
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/night13-fixed.yml'
+      - 'game/verification/night13-fixed/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        star: [1,2,3,4]
+        include:
+          - {star: 1, salt: 69113, policy: standard}
+          - {star: 2, salt: 69113, policy: standard}
+          - {star: 3, salt: 69113, policy: standard}
+          - {star: 4, salt: 69113, policy: standard}
+          - {star: 2, salt: 88127, policy: expert}
+          - {star: 3, salt: 88127, policy: expert}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Correct-answer-only native battles at matched seeds
+        env:
+          STAR: ${{ matrix.star }}
+          POLICY: ${{ matrix.policy }}
+          SALT: ${{ matrix.salt }}
+        run: |
+          mkdir output
+          node game/verification/night13-fixed/measure.mjs "$STAR" "$SALT" 12 "$POLICY" > output/raw.jsonl 2> >(tee output/aggregate.jsonl >&2)
+          gzip output/raw.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: night13-fixed-${{ matrix.star }}-${{ matrix.policy }}-${{ matrix.salt }}
+          path: output/
+          if-no-files-found: error
