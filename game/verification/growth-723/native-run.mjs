@@ -89,6 +89,17 @@ if(process.env.EQ_GROWTH_RESOURCE){
  if(resourceArm==='feather') once('four',"'--trace-entry','--progress'","'--trace-entry','--progress','--step2-gear-flow=prepared-feather'");
  if(resourceArm==='spend-ap') once('seven',"diary==='1'?'diary':focusSite?'optional':'main'","diary==='1'?'diary':focusSite?'optional':'multi'");
 }
+if(process.env.EQ_GROWTH_TEMPO_751==='1'){
+ assert.equal(process.env.EQ_GROWTH_BASELINE,'723');
+ assert(!process.env.EQ_GROWTH_SURVIVABILITY&&!process.env.EQ_GROWTH_RESOURCE,'keep other balance candidates disabled');
+ src.base="import {dropRefreshRole} from '../../js/drop-refresh.js';\n"+src.base;
+ const seam='   const node=byId.get(r.dungeonId), star=node.rank;';
+ once('base',seam,seam+`
+   if(star===1&&['map1_grassland','map1_field','map1_well'].includes(node.id)&&b.enemies.every(e=>dropRefreshRole(data,e)==='normal')){
+    a.tempoFights=(a.tempoFights??0)+1;
+    for(const enemy of b.enemies){assert.equal(enemy.hp,enemy.maxHp);enemy.hp=enemy.maxHp=Math.max(1,Math.round(enemy.maxHp*.88));}
+   }`);
+}
 once('base',' function town() {\n  const g=s.game;',' function town() {\n  arenaSample(data,s,a,{lex,studyStore,profile:opts.profile,rate:opts.rate,seed});\n  const g=s.game;');
 once('base','   const node=byId.get(r.dungeonId), star=node.rank;','   const node=byId.get(r.dungeonId), star=node.rank;\n   a.eq683.arrival[star]??=snapshot(data,s.game);');
 once('base',' return a;\n}'," a.eq683.final=snapshot(data,s.game);\n assert(!a.policy?.crafted&&!a.policy?.jobUnlock,'legacy craft or job purchase occurred');\n return a;\n}");
