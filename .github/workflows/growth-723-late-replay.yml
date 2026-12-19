@@ -1,0 +1,42 @@
+name: Growth paid late stages battle replay
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-723-late-replay.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        star: [6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore actual paid preparation only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50416217312 --repo "$GITHUB_REPOSITORY" --pattern 'late-*' --dir captures
+          test "$(find captures -name parties.jsonl.gz | wc -l)" -eq 4
+          zcat captures/*/parties.jsonl.gz | node game/verification/growth-723/late-ready.mjs actual.jsonl > readiness.json
+      - name: Replay same series and legal departure, not synthetic S4
+        run: |
+          mkdir -p out
+          node game/verification/difficulty-step5/replay.mjs actual.jsonl --out out/baseline.jsonl \
+            --stars ${{ matrix.star }} --accuracy 80 --seeds 4 --route-seeds 4 --published-new-battle
+          mv readiness.json out/
+          gzip out/*.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paid-late-results-${{ matrix.star }}
+          path: out/
