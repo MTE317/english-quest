@@ -1,6 +1,6 @@
 # ワールドストーンと連続攻略
 
-更新：2026-11-28時点の旧地図。新規遠征は[新ワールドマップ：最初の地域](world-region1.md)を使う。旧経路の途中セーブは帰還まで旧処理を継続する。
+更新：2026-11-28時点の旧地図の履歴。2026-12-19の[旧地図整理](../design/legacy-cleanup-world-20261219.md)以降、公開版では取得・移行しない。現行は[MAP1〜5と遠征](dungeon-flow-ui.md)。以下は旧版の比較・再現向けの記録。
 
 [仕様索引](README.md) · [設定データ](../../data/world_routes.json) · [検証](../../game/verification/world-journey/README.md)
 

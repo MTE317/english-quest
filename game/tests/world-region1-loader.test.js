@@ -8,7 +8,7 @@ import { itemShopStock } from '../js/town.js';
 import { availableAlchemyRecipes, brew, canBrew } from '../js/workshop.js';
 import { worldEntries } from '../js/world-journey.js';
 
-test('ブラウザの読込経路で新旧地図と帰還の羽の初期配布・調合を確認する', async t => {
+test('ブラウザの読込経路で現行地図と帰還の羽の初期配布・調合を確認する', async t => {
   t.mock.method(globalThis, 'fetch', async url => {
     const file = new URL(url).pathname.split('/').at(-1);
     try { return new Response(await readFile(dataPath(file), 'utf8')); }
@@ -18,9 +18,11 @@ test('ブラウザの読込経路で新旧地図と帰還の羽の初期配布�
   assert.equal(data.worldRoutes.version, 2);
   assert.equal(data.balance.loot_refresh.active,true);
   assert.equal(data.worldRoutes.layout, 'map1');
-  assert.equal(data.previousWorldRoutes.version, 2);
-  assert.equal(data.legacyWorldRoutes.version, 1);
-  assert.ok(data.dungeons.has('world_a'));
+  assert.equal(data.currentWorldOnly,true);
+  assert.equal(data.previousWorldRoutes,undefined);
+  assert.equal(data.legacyWorldRoutes,undefined);
+  assert.ok(!data.dungeons.has('world_a'));
+  assert.ok(!data.dungeons.has('region1_a'));
   const game = createNewGame(data, defaultPartySpecs(data));
   assert.deepEqual(worldEntries(data, game).map(node => node.id), ['map1_grassland']);
   assert.equal(game.items.return_feather, 1);

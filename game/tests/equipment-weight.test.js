@@ -69,7 +69,7 @@ test('超過したまま再開しても装備効果を無効化せず、旧遠�
   m.job='black_mage';m.learned=['thief_P06'];m.loadout.passives=['thief_P06'];
   const originalUids=Object.values(m.equip).filter(Boolean).map(x=>x.uid).sort();
   let session=new GameSession({storage});session.startNew(old);
-  session.enterDungeon({dungeonId:'map1_well',worldVersion:2});
+  session.enterDungeon({dungeonId:'map1_well',worldVersion:2,worldLayout:'map1'});
   session.setBattle({allies:[],enemies:[],result:null});
   session=new GameSession({storage});
   normalizeSessionGame(data,session);
@@ -139,7 +139,7 @@ test('現行Cの遠征は世代・HP計算を再読込と全滅精算の前後�
   const storage=new MemoryStorage();
   let session=new GameSession({storage});
   session.startNew(fresh());
-  session.enterDungeon({dungeonId:'map1_well',worldVersion:2});
+  session.enterDungeon({dungeonId:'map1_well',worldVersion:2,worldLayout:'map1'});
   assert.equal(session.run.equipmentWeightGeneration,1);
   const before=computeStats(data,session.game.party[0]);
   session=new GameSession({storage});

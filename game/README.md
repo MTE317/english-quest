@@ -124,6 +124,8 @@ node --test tests/*.test.js  # recipes.test.js（171件・制作・戦闘の回�
 旧ランク・旧依頼・宿屋・旧闘技場・旧付与等の表は過去の比較用であり、データ閲覧の `data/manifest.json` には登録しない。 `game/js/gamedata.js` の `PUBLIC_CORE_FILES` は通常起動時の基本マスター、`LEGACY_COMPARISON_FILES` は旧式の比較入力、`GAME_FILES` は従来の検証互換一覧（試遊装備の表も含む）。条件付きで取得する現行追加ファイルは `loadGameData` を参照する。[旧マスター整理](../docs/design/legacy-cleanup-masters-20261219.md)。公開版の全50職刷新後は旧技能マスター・返還表・調整表も取得しない。旧比較のみに `loadGameData({legacySkillFixtures:true})` を指定する。[旧技能整理](../docs/design/legacy-cleanup-skills-20261219.md)。
 
 
+旧13地点・先行7地点の地図マスターは公開版では取得しない。旧版比較は `loadGameData({legacyWorldFixtures:true})` を指定する。[旧地図整理](../docs/design/legacy-cleanup-world-20261219.md)。
+
 ## 戦闘中の保存
 
 戦闘中の出題・回答・取り消しではゲームを保存しない。途中で閉じたり別アプリへ切り替えたりした場合も、再読み込み後は戦闘開始時のHP・MP・道具・敵・出題進行から再開する。学習記録は別途、回答ごとに保存する。勝利・逃走・全滅が確定した時点では結果を保存する。旧版で保存済みの戦闘途中データは、その保存地点から再開し、その後は新しい保存方式を適用する。

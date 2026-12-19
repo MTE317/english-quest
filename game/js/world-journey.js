@@ -7,8 +7,22 @@ export function worldNode(data, id) {
   return data.worldRoutes?.nodes.find(node => node.id === id || node.key === id);
 }
 
+/** 旧地図の進行を誤って現行地図に変換せず、正本に手を加える前に拒否する。 */
+export function assertCurrentWorldProgress(data, game, run) {
+  if (!data.currentWorldOnly) return;
+  for (const map of [game?.worldJourney, run?.snapshot?.worldJourney]) {
+    if (map && (map.version !== data.worldRoutes.version || map.layout !== data.worldRoutes.layout)) {
+      throw Error('この地図記録は現行ワールドマップに対応していません。');
+    }
+  }
+  if (run?.worldVersion === 1 || (run?.worldVersion === 2 && !run.worldLayout)) {
+    throw Error('この遠征は廃止されたワールドマップの進行です。');
+  }
+}
+
 /** 旧遠征の定義は帰還まで固定し、帰還後のみ新しい地図を使う。 */
 export function worldDataForRun(data, run) {
+  assertCurrentWorldProgress(data, null, run);
   if(run?.worldLayout==='map1' && data.previousEnemyRedesignWorld && run.worldEncounterRevision!==data.worldRoutes.encounterRevision) {
     const previous=data.previousEnemyRedesignWorld;
     return worldDataForRun(data.encounterStatPreview
@@ -183,7 +197,14 @@ function migrateRegion1(data, game) {
 export function ensureWorldJourney(data, game) {
   if (!data.worldRoutes) return null;
   const layout = data.worldRoutes.layout;
-  if (layout === 'map1' && game.worldJourney && !game.worldJourney.layout) {
+  if (data.currentWorldOnly && game.worldJourney) {
+    const map = game.worldJourney;
+    assertCurrentWorldProgress(data, game, null);
+    // 旧地図の移行履歴のみ破棄する。現行の発見・踏破・道・ストーンはそのまま。
+    delete map.previous;
+    delete map.legacy;
+  }
+  if (!data.currentWorldOnly && layout === 'map1' && game.worldJourney && !game.worldJourney.layout) {
     // 7地点版の記録を保存し、変更した道・ストーンへ誤って対応付けない。
     game.worldJourney = { version: 2, layout, stones: [], seen: [], visited: [], exits: [], paths: [],
       previous: game.worldJourney };
@@ -195,7 +216,7 @@ export function ensureWorldJourney(data, game) {
       if (firstClears?.includes(before) && !firstClears.includes(after)) firstClears.push(after);
     }
   }
-  if (data.worldRoutes.version === 2) migrateRegion1(data, game);
+  if (!data.currentWorldOnly && data.worldRoutes.version === 2) migrateRegion1(data, game);
   if (!game.worldJourney) {
     game.worldJourney = { version: data.worldRoutes.version, ...(layout ? { layout } : {}), stones: [data.worldRoutes.startStone], seen: [], visited: [], exits: [], paths: [] };
     // 旧ランクを使用する比較用 fixture に限る。公開版では依頼・掲示を生成しない。
