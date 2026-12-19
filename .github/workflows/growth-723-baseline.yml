@@ -20,7 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # #723 is a frozen comparison, not a substitute for the current Game Tests.
+          ref: 03d2cdcb11e6e9579d029be3dee39257fb6b55c7
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
