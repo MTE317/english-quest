@@ -1,0 +1,59 @@
+name: Post-760 gear gate independent holdout
+on:
+  pull_request:
+    paths:
+      - .github/workflows/balance-760-gate-holdout.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GAME_BASE: 37fc33e07c0ad52013c8201e6525cdfbaaffee89
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        rate: ['65','80','95']
+        arm: [control, middle-only, earned]
+        policy: [standard]
+        include:
+          - {rate: '80', arm: control, policy: tactical}
+          - {rate: '80', arm: middle-only, policy: tactical}
+          - {rate: '80', arm: earned, policy: tactical}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          path: engine
+          ref: 37fc33e07c0ad52013c8201e6525cdfbaaffee89
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Change equip gate only in disposable native game
+        working-directory: engine
+        env:
+          ARM: ${{ matrix.arm }}
+          EQ_DISPOSABLE_GATE_CHECKOUT: '1'
+        run: node ../harness/game/verification/balance-760-holdout/apply-holdout-gates.mjs "$ARM" "$GAME_BASE"
+      - name: Independent preassigned natural seeds
+        working-directory: engine
+        env:
+          RATE: ${{ matrix.rate }}
+          POLICY: ${{ matrix.policy }}
+          EQ_GROWTH_XP_MODEL: campaign-130
+          EQ_GROWTH_STAGES: '1'
+        run: |
+          for seed in 8141 8261; do
+            bash game/verification/growth-723/run.sh "$POLICY" "$RATE" "$seed" 2 450 "../output/$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: post760-holdout-${{ matrix.arm }}-${{ matrix.rate }}-${{ matrix.policy }}
+          path: output/*.json
+          if-no-files-found: warn
