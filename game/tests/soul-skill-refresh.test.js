@@ -113,6 +113,8 @@ test('Ascetic percentage healing is separate from MND and own poison is treatabl
   cast(x,b,poison,0);
   assert(b.allies[0].statuses.poison);
   assert(b.allies[0].masterEffects[poison+':qigong'].qigongDamage>0);
+  // 強い自己毒を次の行動開始まで生存できるHPに戻して解除。
+  x.member.hp=maxHp(preview,x.member);
   cast(x,b,cure,0);
   assert(!b.allies[0].statuses.poison);
 });

@@ -1,3 +1,4 @@
+import {reassessEnemyProfile} from '../js/status-balance.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
@@ -115,7 +116,9 @@ test('世代6の新行動も、公開済みのオリオン・ザイグ・カエ�
     });
     startNextBattle(d,s);
     const e=new GameSession({storage}).run.battle.enemies.find(e=>e.monsterId===id);
-    const authored=unit(id,site).skillProfile.skills;
-    assert.deepEqual(e.skillProfile.skills,authored.map(a=>a.basic?{...a,targets:2}:a));
+    const reference=unit(id,site);
+    reference.skillProfile.skills=reference.skillProfile.skills.map(a=>a.basic?{...a,targets:2}:a);
+    reassessEnemyProfile(reference,d.monsters.get(id).rank);
+    assert.deepEqual(e.skillProfile.skills,reference.skillProfile.skills);
   }
 });

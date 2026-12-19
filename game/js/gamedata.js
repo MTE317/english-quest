@@ -357,7 +357,7 @@ function buildBattleData(raw) {
   if (!raw.monsters) return {};
   const statusEffects = raw.statusEffects.map((r) => ({
     id: r.id, name: r.name, group: r.group, kind: r.kind, value: toNumber(r.value, 0), turns: toNumber(r.turns, 1),
-    persists: r.persists_after_battle === '1', cure: r.cure,
+    enemyValue: toNumber(r.enemy_value, toNumber(r.value, 0)), persists: r.persists_after_battle === '1', cure: r.cure,
   }));
   const monsters = raw.monsters.map((r) => ({
     id: r.id, name: r.name, icon: r.icon, rank: toNumber(r.dungeon_rank, 1), dungeons: splitList(r.dungeons),

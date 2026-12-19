@@ -12,7 +12,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=ultimate-rarity-2';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=ultimate-rarity-2';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=ultimate-rarity-2';
 import { maxHp, maxMp } from '../character.js?v=ultimate-rarity-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -960,6 +960,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
     let indices;
     if (kind === 'enemy') {
+      const forced=forcedTauntTarget(data,b,b.turn.i,action,member);
+      if(forced!=null) targetReasons={...targetReasons,...Object.fromEntries(enemyIndices.filter(i=>i!==forced).map(i=>[i,'挑発中']))};
       indices = enemyIndices.filter(index => !targetReasons[index]);
     } else if (kind === 'ko_ally') {
       indices = g.party.flatMap((target, index) => target.hp <= 0 && !b.allies[index].statuses?.petrify ? [index] : []);
