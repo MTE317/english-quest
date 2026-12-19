@@ -92,10 +92,19 @@ export function slotAcceptsGear(slot, def) {
   return SLOT_KIND[slot] === def.slot || (slot === 'offhand' && def.slot === 'shield');
 }
 
+/** That tier's entry level, with a two-level buffer for natural arrivals. */
+export function equipmentRequiredLevel(def, data) {
+  return data?.balance?.equipment_level_requirements === false ? 1 : Math.max(1, (def.star - 1) * 10 - 1);
+}
+
 /** 適性と主・サブの手の占有を含む装備判定。 */
-function canUseSlot(data, member, slot, gear) {
+function canUseSlot(data, member, slot, gear, existing = member.equip) {
   const def = gearDef(data, gear);
   if (!slotAcceptsGear(slot, def)) return { ok: false, reason: `${SLOT_LABEL[slot]}の枠にはつけられない` };
+  const required = equipmentRequiredLevel(def, data);
+  // Existing saved equipment keeps working in the same member's slot.
+  if (member.lv < required && !(gear.uid != null && existing?.[slot]?.uid === gear.uid))
+    return { ok: false, reason: `必要Lv${required}（現在Lv${member.lv}）` };
   if (!usesEquipmentWeight(member) && aptitudeMul(data, member.job, def) == null) return { ok: false, reason: 'このジョブでは装備できない（適正×）' };
   if (slot === 'offhand') {
     const main = data.equipment.get(member.equip?.weapon?.id);
@@ -770,7 +779,7 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
       const gear = equip[slot];
       if (locks[slot] && gear?.uid !== original[slot]?.uid) return;
       if (!gear) continue;
-      if (used.has(gear.uid) || !canUseSlot(data, probe, slot, gear).ok) return;
+      if (used.has(gear.uid) || !canUseSlot(data, probe, slot, gear, original).ok) return;
       used.add(gear.uid);
     }
     if (equipmentWeight(data, probe)?.ok === false || protectedSkills.some(skill => skillWeaponBlock(data, probe, skill))) return;
@@ -785,7 +794,10 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
     }
   };
   const candidates = slot => locks[slot] ? [original[slot]]
-    : [best[slot], null, ...pool.filter(gear => slotAcceptsGear(slot, gearDef(data, gear)))];
+    : [best[slot], null, ...pool.filter(gear => {
+      const def = gearDef(data, gear);
+      return slotAcceptsGear(slot, def) && (member.lv >= equipmentRequiredLevel(def, data) || original[slot]?.uid === gear.uid);
+    })];
   if (usesEquipmentWeight(member)) {
     // Beam by budget, so a lighter slot can unlock another slot's upgrade.
     // Keep representatives by class/weight, and preserve different weapon roles
@@ -822,7 +834,7 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
         if (nextTotal > cap) continue;
         const next = { ...equip,[slot]:gear };
         probe.equip = next;
-        if (gear && !canUseSlot(data, probe, slot, gear).ok) continue;
+        if (gear && !canUseSlot(data, probe, slot, gear, original).ok) continue;
         const main = slot === 'weapon' && gear ? gearDef(data, gear) : null;
         const key = main ? `${nextTotal}:${main.kind}:${weaponHands(data, main, member.equipmentRulesGeneration)}` : String(nextTotal);
         const rows = expanded.get(key) ?? [];

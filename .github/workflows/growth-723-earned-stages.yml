@@ -1,0 +1,50 @@
+name: Growth earned S0 to S4 corpus
+on:
+  pull_request:
+    paths: ['.github/workflows/growth-723-earned-stages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {policy: standard, rate: 80, composition: balanced, prep: 0}
+          - {policy: fast, rate: 65, composition: balanced, prep: 0}
+          - {policy: beginner, rate: 65, composition: balanced, prep: 0}
+          - {policy: tactical, rate: 95, composition: balanced, prep: 1}
+          - {policy: tactical, rate: 80, composition: physical, prep: 1}
+          - {policy: tactical, rate: 80, composition: magic, prep: 1}
+          - {policy: tactical, rate: 80, composition: defense, prep: 1}
+          - {policy: tactical, rate: 80, composition: control, prep: 1}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Capture real evolution of a legal party
+        env:
+          EQ_GROWTH_STAGES: '1'
+          EQ5_COMPOSITION: ${{ matrix.composition }}
+          EQ5_PREP: ${{ matrix.prep }}
+          EQ5_DEEP_PREP: ${{ matrix.prep }}
+          EQ5_POLICY: main
+          PROFILE: ${{ matrix.policy }}
+          RATE: ${{ matrix.rate }}
+        run: |
+          for seed in 4501 4502 4503; do
+            bash game/verification/growth-723/run.sh "$PROFILE" "$RATE" "$seed" 1 300 "captures/$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stages-${{ matrix.policy }}-${{ matrix.rate }}-${{ matrix.composition }}
+          path: captures/*.json
+          if-no-files-found: error

@@ -5,13 +5,14 @@ import { readFile,writeFile,unlink } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { arms } from '../enemy-concepts-step2/natural-policy.mjs';
+import { arms as survivabilityArms } from './survivability.mjs';
 const [arm='current',profile='standard',start='1',count='1',cap='300',rate='80']=process.argv.slice(2);
 assert(arms.includes(arm)&&['beginner','standard','expert'].includes(profile));
 assert([start,count,cap].every(x=>/^[1-9]\d*$/.test(x))&&['65','80','95'].includes(rate));
 const key='.eq683-'+randomUUID()+'.mjs';
 const mk=name=>{const original=new URL('../'+name,import.meta.url);return [original,new URL(key,original)];};
 const files={
- twelve:mk('difficulty-step12/run.mjs'), seven:mk('difficulty-step7/campaign-run.mjs'),
+ twelve:mk('difficulty-step12/run.mjs'), eight:mk('difficulty-step8/run.mjs'), seven:mk('difficulty-step7/campaign-run.mjs'),
  four:mk('economy-step4/run.mjs'), base:mk('difficulty-design/campaign-play.mjs'),
  growth:mk('growth-step1/sim-policy.mjs')
 };
@@ -25,6 +26,7 @@ function once(kind,from,to){
 }
 once('twelve',"const step7=new URL('../difficulty-step7/campaign-run.mjs',dir);",'const step7=new URL('+JSON.stringify(file('seven'))+',dir);');
 once('twelve','step7Policy(withStones(baseData,process.env.EQ12_ARM),null,','step7Policy(studyData(withStones(baseData,process.env.EQ12_ARM),process.env.EQ683_ARM),null,');
+once('twelve',"const step8=new URL('../difficulty-step8/run.mjs',dir);",'const step8=new URL('+JSON.stringify(file('eight'))+',dir);');
 once('seven',"'../economy-step4/run.mjs'",JSON.stringify(file('four')));
 once('four',"'../difficulty-design/campaign-play.mjs'",JSON.stringify(file('base')));
 once('base',"'../growth-step1/sim-policy.mjs'",JSON.stringify(file('growth')));
@@ -63,6 +65,22 @@ if (process.env.EQ_GROWTH_BASELINE==='723') {
  }
 }
 once('base',' const kept=new Set(), known=new Set(), prestigious=new Map(), found=new Set();',' a.eq683={arm:process.env.EQ683_ARM,arena:[],arrival:{},initial:snapshot(data,s.game)};\n const kept=new Set(), known=new Set(), prestigious=new Map(), found=new Set();');
+if (process.env.EQ_GROWTH_SURVIVABILITY) {
+ assert(survivabilityArms.includes(process.env.EQ_GROWTH_SURVIVABILITY));
+ assert.equal(process.env.EQ_GROWTH_BASELINE,'723');
+ once('twelve','studyData(withStones(baseData,process.env.EQ12_ARM),process.env.EQ683_ARM)',
+  'survivabilityData(studyData(withStones(baseData,process.env.EQ12_ARM),process.env.EQ683_ARM),process.env.EQ_GROWTH_SURVIVABILITY)');
+ src.base="import {survivabilityData} from '../growth-723/survivability.mjs';\n"+src.base;
+ once('four',"'--trace-entry','--progress'", "'--trace-entry','--progress','--star-entry-snapshots=1,2,3,4,5,6,7'");
+ once('base','a.eq683={arm:process.env.EQ683_ARM,', 'a.eq683={arm:process.env.EQ683_ARM,survivability:process.env.EQ_GROWTH_SURVIVABILITY,');
+}
+if(process.env.EQ_GROWTH_STAGES==='1'){
+ assert.equal(process.env.EQ_GROWTH_BASELINE,'723');
+ once('seven',"import assert from 'node:assert/strict';","import assert from 'node:assert/strict';\nimport { growthStageEdits } from '../growth-723/stages.mjs';");
+ once('seven',' anchor\n].join'," ...growthStageEdits(),\n anchor\n].join");
+ once('eight',"rate,'0','balanced',policy.alchemy","rate,'0',process.env.EQ5_COMPOSITION??'balanced',policy.alchemy");
+}
+assert(!(process.env.EQ_GROWTH_RESOURCE && process.env.EQ_GROWTH_SURVIVABILITY), 'choose one controlled campaign arm');
 const resourceArm=process.env.EQ_GROWTH_RESOURCE??'control';
 assert(['control','feather','salvage','spend-ap'].includes(resourceArm));
 if(process.env.EQ_GROWTH_RESOURCE){
