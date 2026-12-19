@@ -1,0 +1,54 @@
+name: Post-760 legal bank-and-retry sensitivity
+on:
+  pull_request:
+    paths:
+      - .github/workflows/balance-760-return.yml
+      - game/verification/balance-760-return/**
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GAME_BASE: b99eade1c20dd2aff9f20362ba7b5ed94a986522
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [return-only, return-and-gate]
+        policy: [standard, tactical]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          path: engine
+          ref: b99eade1c20dd2aff9f20362ba7b5ed94a986522
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Enable isolated voluntary return strategy
+        working-directory: engine
+        env:
+          ARM: ${{ matrix.arm }}
+          EQ_DISPOSABLE_RETURN_CHECKOUT: '1'
+        run: node ../harness/game/verification/balance-760-return/apply-test-return.mjs "$ARM" "$GAME_BASE"
+      - name: Spend legal return feather at most once to preserve an upgrade
+        working-directory: engine
+        env:
+          POLICY: ${{ matrix.policy }}
+          EQ_GROWTH_XP_MODEL: campaign-130
+          EQ_GROWTH_STAGES: '1'
+          EQ_GROWTH_RESOURCE: feather
+        run: |
+          for seed in 7801 7901; do
+            bash game/verification/growth-723/run.sh "$POLICY" 80 "$seed" 2 450 "../output/$seed.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: post760-return-${{ matrix.arm }}-${{ matrix.policy }}
+          path: output/*.json
+          if-no-files-found: warn
