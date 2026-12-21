@@ -747,3 +747,61 @@
 .skill-compare-head { color: #ffe2a0; border-bottom: 1px solid var(--line); }
 .skill-improved { color: #84ebba; }
 .skill-comparison .small { font-size: .76rem; }
+
+.quest-ui .skill-learning-detail .skill-details-open,
+.quest-ui .skill-details button {
+  width: auto;
+  min-height: 48px;
+  margin: 0;
+  padding: 5px 12px;
+  font-size: .9rem;
+}
+.skill-details {
+  width: min(460px, calc(100vw - 24px));
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 0;
+  border: 2px solid var(--accent);
+  background: var(--panel);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.skill-details[open] { display: flex; flex-direction: column; }
+.skill-details::backdrop { background: #050a16cc; }
+.skill-details header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.skill-details header div { flex: 1; }
+.skill-details h2, .skill-details p, .skill-details dl, .skill-details dd { margin: 0; }
+.skill-details-body, .skill-details-content { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.skill-details-body { overflow: auto; overscroll-behavior: contain; padding: 12px; }
+.skill-details-levels { display: flex; gap: 5px; }
+.quest-ui .skill-details-levels button { flex: 1; min-width: 0; padding-inline: 2px; }
+.skill-details-levels button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.skill-details-costs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--accent);
+  font-size: .9rem;
+}
+.skill-details-values {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  background: var(--bg);
+  padding: 8px 10px;
+  font-size: .9rem;
+}
+.skill-details-values dd { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.skill-learning-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: end; }
+.skill-details-next > p { margin-bottom: 4px; }

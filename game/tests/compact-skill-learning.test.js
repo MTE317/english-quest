@@ -15,7 +15,8 @@ function fixture(options = {}) {
   const member = { common: options.commonLearned ? ['c'] : [] };
   const context = vm.createContext({
     session: { inDungeon: !!options.inDungeon },
-    nodes: new Map(), selected: null, member, data: {}, detail,
+    nodes: new Map(), selected: null, member, data: { jobsById: new Map([['warrior', { tier: 'base' }], ['other', { tier: 'advanced' }]]) }, detail,
+    openSkillDetails: (_data, _member, skill) => calls.push(['details', skill.id]),
     el: (tag, attrs, ...children) => ({ tag, attrs, children: children.flat(Infinity).filter(x => x != null && x !== false) }),
     render: (root, ...children) => { root.children = children.flat(Infinity).filter(x => x != null && x !== false); },
     isLearned: () => !!options.learned,
@@ -144,4 +145,19 @@ test('共通パッシブは習得・AP不足・習得済み・受付終了を表
 test('小型ボタンCSSは習得詳細だけに適用し、48pxのタップ領域を維持する', () => {
   const css = readFileSync(new URL('../css/party.css', import.meta.url), 'utf8');
   assert.match(css, /\.quest-ui \.skill-learning-detail \.skill-learning-action\s*\{[^}]*width: auto;[^}]*min-height: 48px;/);
+});
+
+test('基本職は習得前・強化中・最大Lv・AP不足・遠征中も詳細を開ける。共通と上位職は対象外', () => {
+  for (const options of [{}, { learned:true }, { learned:true, level:2 }, { learnReason:'AP不足' }, { inDungeon:true }]) {
+    const f = fixture(options);
+    f.skill({ job:'warrior', effect:{ levels:[{ ap:15 }] } });
+    const [button] = f.classes('skill-details-open');
+    assert.equal(button.attrs['aria-haspopup'], 'dialog');
+    button.attrs.onclick({ currentTarget:button });
+    assert.deepEqual(f.calls, [['details', 'holy']]);
+    f.skill({ job:'other' });
+    assert.equal(f.classes('skill-details-open').length, 0);
+    f.common();
+    assert.equal(f.classes('skill-details-open').length, 0);
+  }
 });

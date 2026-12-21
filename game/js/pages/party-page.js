@@ -1,4 +1,5 @@
-import { skillUpgradeView } from '../ui/skill-upgrade.js';
+import { skillUpgradeView } from '../ui/skill-upgrade.js?v=skill-details-1';
+import { openSkillDetails } from '../ui/skill-details.js';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
@@ -659,16 +660,20 @@ function showSkills(index, jobId, skillId, message = '') {
   }
 
   // 習得・強化の操作を詳細カード右下の小さなフッターに集約する。
-  function learningFooter({ ap, costLabel = '習得', label = '覚える', reason = '', status, onAction }) {
+  function learningFooter({ skill, ap, costLabel = '習得', label = '覚える', reason = '', status, onAction }) {
     const blocked = session.inDungeon ? '遠征中は習得・強化できません。' : reason;
     const state = status || (blocked ? (session.inDungeon ? '遠征中' : /^AP/.test(blocked) ? 'AP不足' : '条件未達') : '');
     return [
       !status && blocked ? el('p', { class: 'small muted skill-learning-note' }, blocked) : null,
       el('div', { class: 'skill-learning-footer' },
         ap != null ? el('span', { class: 'small muted skill-learning-cost' }, `${costLabel} AP ${ap}`) : null,
-        state ? el('span', { class: `skill-learning-state${status ? ' learned' : ''}` }, state)
-          : el('button', { type: 'button', class: 'primary skill-learning-action',
-            'aria-label': `${label}（AP ${ap}）`, onclick: onAction }, label)),
+        el('div', { class: 'skill-learning-actions' },
+          skill && data.jobsById.get(skill.job)?.tier === 'base'
+            ? el('button', { type: 'button', class: 'skill-details-open', 'aria-haspopup': 'dialog',
+              onclick: event => openSkillDetails(data, member, skill, event.currentTarget) }, '詳細') : null,
+          state ? el('span', { class: `skill-learning-state${status ? ' learned' : ''}` }, state)
+            : el('button', { type: 'button', class: 'primary skill-learning-action',
+              'aria-label': `${label}（AP ${ap}）`, onclick: onAction }, label))),
     ];
   }
 
@@ -700,11 +705,11 @@ function showSkills(index, jobId, skillId, message = '') {
         el('p', { class: 'small muted' }, `習得Lv ${level}/${skillMaxLevel(skill)}（習得済みの最高Lvで発動）`),
         next ? skillUpgradeView(data, member, skill)
           : el('p', { class: 'small muted' }, '最大Lvです。')) : null,
-      !learned ? learningFooter({ ap: skill.apToLearn, reason: learnReason,
+      !learned ? learningFooter({ skill, ap: skill.apToLearn, reason: learnReason,
         onAction: () => updateSkill((m) => learnAndEquipSkill(data, m, skill.id)) })
-        : next ? learningFooter({ ap: next.ap, costLabel: '強化', label: `Lv${level + 1}へ強化`, reason: upgradeReason,
+        : next ? learningFooter({ skill, ap: next.ap, costLabel: '強化', label: `Lv${level + 1}へ強化`, reason: upgradeReason,
           onAction: () => updateSkill((m) => upgradeSkill(data, m, skill.id)) })
-          : learningFooter({ status: '習得済み' }));
+          : learningFooter({ skill, status: '習得済み' }));
   }
 
   const commonNodes = visibleCommonPassives(data, member);
