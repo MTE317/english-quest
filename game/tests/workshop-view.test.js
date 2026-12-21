@@ -23,6 +23,7 @@ class Element {
   replaceChildren(...nodes) { this.children = []; this.append(...nodes); }
   addEventListener(k, v) { this.events[k] = v; }
   get dataset() { return { item: this.attrs['data-item'] }; }
+  set value(v) { this.attrs.value = String(v); }
   get value() { return this.attrs.value ?? this.children.find(n => n.tag === 'option')?.value ?? ''; }
   get textContent() { return this.text + this.children.map(n => n.textContent).join(''); }
   querySelector() { return null; }
@@ -74,7 +75,7 @@ test('道具屋では一括ボタンで素材を変換し、端数と対象外�
   assert.deepEqual(game,after);
 }));
 
-test('道具屋の主タブは3つ、買う・売るは道具屋内だけで、サービス往復でも売るを保持', () => fixture(({game,shop,button}) => {
+test('旧素材設定の道具屋の主タブは3つ、買う・売るは道具屋内だけで、サービス往復でも売るを保持', () => fixture(({game,shop,button}) => {
   const state = {};
   const before = structuredClone(game);
   const root = shop(state);
@@ -537,4 +538,37 @@ test('新調合：分類と★の選択欄を再生成せず、アイテム選�
     assert.match(detail.textContent,/基礎威力：200/);
     assert.doesNotMatch(detail.textContent,/暫定/);
   },modern);
+});
+
+test('公開版の道具屋で魔素をまとめて交換し、工房で不足表示と消費を確認', async t => {
+  t.mock.method(globalThis, 'fetch', async url => {
+    try { return new Response(await readFile(new URL(url))); }
+    catch (e) { if (e.code === 'ENOENT') return new Response(null,{status:404}); throw e; }
+  });
+  const current = await loadGameData();
+  fixture(({game,shop,button,view}) => {
+    const item = makeGear(game, 'sword_t4');
+    game.storage.gear = [item];
+    game.storage.materials = {mana_star_1:12, enhancement_stone_star_2:2};
+    game.gold = 5000;
+    const gearView = () => view({tab:'gear',gear:item.uid});
+    const blocked = gearView();
+    assert.match(blocked.textContent,/★2の魔素 1個.*あと1個/);
+    assert.ok('disabled' in button(blocked,'強化する').attrs);
+    const root = shop({});
+    button(root,'魔素交換').click();
+    button(root,'最大').click();
+    assert.match(root.textContent,/12 → 2個.*0 → 2個/);
+    globalThis.confirm = () => false;
+    button(root,'交換する').click();
+    assert.equal(game.storage.materials.mana_star_1,12);
+    globalThis.confirm = () => true;
+    button(root,'交換する').click();
+    assert.equal(game.gold,5000);
+    assert.equal(game.storage.materials.mana_star_1,2);
+    assert.equal(game.storage.materials.mana_star_2,2);
+    button(gearView(),'強化する').click();
+    assert.equal(item.enh,1);
+    assert.equal(reload(game).storage.materials.mana_star_2,1);
+  },current);
 });

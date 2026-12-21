@@ -52,7 +52,7 @@ function play(data, seed, useIncense) {
   session.startNew(createNewGame(data, defaultPartySpecs(data)));
   for (const star of [1,2]) {
     const worldStoneId = star === 1 ? data.worldRoutes.startStone : 'map_stone_2';
-    if (!session.game.worldJourney.stones.includes(worldStoneId)) break;
+    assert.ok(session.game.worldJourney.stones.includes(worldStoneId),worldStoneId);
     const row = {seed, useIncense, star, start:count(session.game,star), runs:0, wins:0, wipes:0,
       income:0, cost:0, brew:0, upgrades:0, max:0, blockedReturns:0, converted:0};
     const recipe = data.alchemyRecipes.find(r => r.result === 'reward_gold_' + star);
@@ -69,7 +69,7 @@ function play(data, seed, useIncense) {
         alchemySelection = {rewardId:recipe.result};
       }
       const before = count(session.game,star);
-      startRun(data,session,{worldStoneId,dungeonId:worldNode(data,route.shift()).id,
+      startRun(data,session,{worldStoneId,stoneId:'00',dungeonId:worldNode(data,route.shift()).id,
         seed:seed + 1009*i + star*100000,quizState:{},alchemySelection});
       while (session.run) {
         if (session.run.state === 'cleared') {
@@ -111,7 +111,7 @@ function play(data, seed, useIncense) {
 
 test('公開版の新規遠征から戦利品・強化・調合・交換・再読込までの魔素収支', async t => {
   t.mock.method(globalThis,'fetch',async url => {
-    try { return new Response(await readFile(url)); }
+    try { return new Response(await readFile(new URL(url))); }
     catch (e) { if (e.code === 'ENOENT') return new Response(null,{status:404}); throw e; }
   });
   const data = await loadGameData();

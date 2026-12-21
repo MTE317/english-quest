@@ -36,6 +36,7 @@ test('第2世代全750品の銘柄と実抽選・基礎／固定、97更新・19
 
 test('旧遠征と新遠征、旧ID再配置、追加属性、強化・再付与・売却・分解の実処理',()=>{
   const g=game(); g.gold=1e7; g.storage.materials.enchant_powder=99; g.storage.materials[starStoneId(6)]=99;
+  g.storage.materials.mana_star_6=1;
   const storage=new MemoryStorage(), s=new GameSession({storage});
   const make=(id,star,v,rarity)=>({...mint(data,id,star,v,rarity),uid:g.nextUid++});
   const old=make('cr_solignis',6,1,'origin'), current=make('cr_solignis',6,2,'origin');
@@ -79,6 +80,7 @@ test('旧遠征と新遠征、旧ID再配置、追加属性、強化・再付与
   assert.deepEqual(shown,equipmentPerformance(data,null,item,undefined,{includeAptitude:false}).base);
   enhance(data,s.game,item,()=>0);
   assert.equal(item.enh,1);
+  assert.equal(s.game.storage.materials.mana_star_6,undefined);
   assert(storageEntries(data,s.game,'gear').some(x=>x.name==='掃陣の革鞭'));
   const gold=s.game.gold, price=sellPrice(data,shield);
   assert.equal(sellGear(data,s.game,uid(shield)),price);

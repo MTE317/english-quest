@@ -16,7 +16,7 @@ export function enhancementMana(data, game, star, target) {
 // 未公開の★へ変換して使い道がなくなるのを防ぐ。
 export function manaExchangeStars(data) {
   if (!data.balance?.loot_refresh?.active) return [];
-  const ranks = new Set((data.worldRoutes?.nodes ?? []).map(node => node.rank));
+  const ranks = new Set((data.worldRoutes?.nodes ?? []).filter(node => !node.pending).map(node => node.rank));
   const available = star => ranks.has(star) && data.materials.get(manaMaterialId(star))?.kind === 'mana';
   return [...ranks].filter(star => Number.isInteger(star) && star > 0 && available(star) && available(star + 1))
     .sort((a, b) => a - b);

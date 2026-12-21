@@ -8,6 +8,7 @@ import { makeGear } from '../js/character.js';
 import { enhance, enhanceQuote, bulkDismantleYield, dismantle, dismantleMany } from '../js/workshop.js';
 import { starStoneId, starStonePlan, stonePayment, availableStones } from '../js/workshop-materials.js';
 import { recordStudy, drawStudyReward } from '../js/study-journal.js';
+import { exchangeMana, manaExchangeStars } from '../js/mana.js';
 import { GameSession } from '../js/save.js';
 
 const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
@@ -98,4 +99,26 @@ test('学習報酬は新石に切替、保存後も支払履歴を維持する',
   s.startNew(g);
   const restored=new GameSession({storage}).game;
   assert.deepEqual(restored.storage.gear.find(x=>x.uid===gear.uid).enhancePaidStarStones,{[starStoneId(1)]:2});
+});
+
+test('魔素は公開中の隣接★へ5対1のみ。端数保持・不足・不正入力・在庫変化・保存失敗',()=>{
+  const stars=manaExchangeStars(data);
+  assert.deepEqual(stars,[1,2,3,4,5,6]);
+  const game=fresh(), storage=new MemoryStorage(), session=new GameSession({storage});
+  game.storage.materials={mana_star_1:17,mana_star_2:3,mana_star_7:100};
+  session.startNew(game);
+  for(const [star,n] of [[0,1],[7,1],[1,0],[1,-1],[1,0.5],[1,'1'],[1,4],[1,NaN],[1,Number.MAX_SAFE_INTEGER]]) {
+    const before=structuredClone(session.game);
+    assert.throws(()=>exchangeMana(data,session.game,star,n));
+    assert.deepEqual(session.game,before);
+  }
+  session.transactTown(g=>exchangeMana(data,g,1,2));
+  assert.throws(()=>session.transactTown(g=>exchangeMana(data,g,1,2)),/足りません/);
+  session.transactTown(g=>exchangeMana(data,g,2,1));
+  const expected={mana_star_1:7,mana_star_3:1,mana_star_7:100};
+  assert.deepEqual(session.game.storage.materials,expected);
+  storage.setItem=()=>{ throw Error('容量不足'); };
+  assert.throws(()=>session.transactTown(g=>exchangeMana(data,g,1,1)));
+  assert.deepEqual(session.game.storage.materials,expected);
+  assert.deepEqual(new GameSession({storage}).game.storage.materials,expected);
 });
