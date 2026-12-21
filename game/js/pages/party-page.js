@@ -1,5 +1,5 @@
-import { skillUpgradeView } from '../ui/skill-upgrade.js?v=skill-details-1';
-import { openSkillDetails } from '../ui/skill-details.js';
+import { skillUpgradeView } from '../ui/skill-upgrade.js?v=skill-stats-1';
+import { openSkillDetails } from '../ui/skill-details.js?v=skill-stats-1';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
