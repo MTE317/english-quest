@@ -11,7 +11,7 @@ import { skillMaxLevel, upgradeSkill, effectiveSkill } from '../js/growth.js';
 import { skillEquipmentBlock } from '../js/skill-equipment.js';
 import { describeSkillForUI } from '../js/skill-effects.js';
 import { skillWeaponText } from '../js/ui/skill-presentation.js';
-import { skillDetailAtLevel } from '../js/ui/skill-details.js';
+import { skillDetails } from '../js/ui/skill-details.js';
 import { upgradePreview } from '../js/ui/skill-upgrade.js';
 
 const original = globalThis.fetch;
@@ -174,38 +174,56 @@ test('延長パッシブはLv2から最大MPを増やし、Lv3の強化ととも
   assert.equal(effectiveSkill(data,saved,s).effect.rules.song_extend,2);
 });
 
-test('基本8職の未習得から全Lvの性能・段階AP・消費MPを確認しても本人とマスターは変わらない', () => {
+test('基本8職の詳細は本人の発動時の性能だけを表示し、未習得・習得済みともに保存情報を変更しない', () => {
   const base = skills.filter(s => data.jobsById.get(s.job).tier === 'base');
   assert.equal(new Set(base.map(s => s.job)).size, 8);
   assert.equal(base.length, 152);
-  const member = fresh().party[0];
-  const before = structuredClone(member);
+  const initial = fresh().party[0];
   for (const s of base) {
     const source = structuredClone(s);
-    for (let level = 1; level <= skillMaxLevel(s); level++) {
-      const detail = skillDetailAtLevel(data, member, s, level);
-      const expected = effectiveSkill(data, member, s, { level });
-      assert.equal(detail.description, describeSkillForUI(data, expected, level), s.id);
-      assert.equal(detail.ap, level === 1 ? s.apToLearn : s.effect.levels[level - 2].ap);
-      assert.equal(detail.mp, s.kind === 'passive' ? null : skillMp(data, detail.preview, s));
-      assert.doesNotMatch(JSON.stringify(detail.rows), /NaN|Infinity|undefined/);
-      const next = upgradePreview(data, detail.preview, s);
-      assert.equal(next?.level ?? null, level < skillMaxLevel(s) ? level : null, s.id);
-      if (next) assert.equal(detail.mp, s.kind === 'passive' ? null : Number(next.rows.find(r => r.label === '消費MP').before));
+    for (let level = 0; level <= skillMaxLevel(s); level++) {
+      const member = { ...initial, job:s.job, learned:level ? [s.id] : [], skillLevels:{[s.id]:level} };
+      const before = structuredClone(member);
+      const { rows, description } = skillDetails(data, member, s);
+      const expected = effectiveSkill(data, member, s, { level:level || 1 });
+      assert.equal(description, describeSkillForUI(data, expected, level || 1), s.id);
+      assert.equal(rows.find(row => row.label === '消費MP')?.value,
+        s.kind === 'passive' ? undefined : String(skillMp(data, member, s)), s.id);
+      assert.doesNotMatch(JSON.stringify(rows), /NaN|Infinity|undefined|強化内容|Lv|AP/);
+      if (!s.effect.dual_wield_types) assert.ok(rows.length > 0, s.name);
+      assert.deepEqual(member, before);
     }
     assert.deepEqual(s, source);
   }
-  assert.deepEqual(member, before);
 });
 
-test('基本性能は威力倍率、状態異常、固定の代償、連撃の合計、回復効果を区別する', () => {
+test('基礎威力・連撃・装備とパッシブ補正後の消費MPを数値で表示する', () => {
   const member = fresh().party[0];
-  const values = (name, level = 1) => Object.fromEntries(
-    skillDetailAtLevel(data, member, skills.find(s => s.name === name), level).rows.map(r => [r.label, r.value]));
-  assert.equal(values('剛断ち', 2).基本威力, '1.32倍');
-  assert.equal(values('百裂天衝')['基本威力（全段合計）'], '3.6倍');
-  assert.equal(values('眠り薬').基本付与率, '60%');
-  assert.equal(values('逃げ足', 5).防御力低下, '25%');
-  assert.equal(values('闘気暴走')['HP消費（最大HP比）'], '5%');
-  assert.equal(values('再生の聖域').継続回復量, '0.4倍');
+  const attack = lookup('warrior-A01'), save = lookup('warrior-P01');
+  const values = skill => Object.fromEntries(skillDetails(data, member, skill).rows.map(r => [r.label, r.value]));
+  assert.deepEqual(values(attack), { 基礎威力:'1.2倍', 消費MP:'6' });
+  member.lv = 10;
+  member.learned = [attack.id,save.id];
+  member.skillLevels = {[attack.id]:2};
+  assert.deepEqual(values(attack), { 基礎威力:'1.32倍', 消費MP:'7', 補正前の消費MP:'6' });
+  member.loadout.passives = [save.id];
+  assert.equal(values(attack).消費MP, '6');
+  const combo = values(skills.find(s => s.name === '百裂天衝'));
+  assert.equal(combo['基礎威力（全段合計）'], '3.6倍');
+  assert.equal(combo.連撃の内訳, '0.9倍 × 4回');
+});
+
+test('能力値の増減・確率の加算幅・条件付き効果・代償の単位を区別する', () => {
+  const member = fresh().party[0];
+  const values = name => Object.fromEntries(
+    skillDetails(data, member, skills.find(s => s.name === name)).rows.map(r => [r.label, r.value]));
+  assert.deepEqual(values('武芸の基礎'), { 力:'+10%', 最大HP:'+10%' });
+  assert.deepEqual(values('逃げ足'), { 素早さ:'+40%', 防御力:'-25%' });
+  assert.equal(values('軽業').回避率, '+10pt');
+  assert.equal(values('戦技の心得').対象スキルの消費MP, '-15%');
+  assert.equal(values('眠り薬').睡眠の基本付与率, '60%');
+  assert.equal(values('盾打ち')['状態異常補正後（耐性なし）'], '45%');
+  assert.equal(values('闘気暴走').HP消費, '最大HPの5%');
+  assert.equal(values('報復の一撃').護衛直後の基礎威力, '1.8倍');
+  assert.equal(values('再生の聖域')['継続回復（1回分）'], '0.4倍');
 });

@@ -777,31 +777,18 @@
 }
 .skill-details header div { flex: 1; }
 .skill-details h2, .skill-details p, .skill-details dl, .skill-details dd { margin: 0; }
-.skill-details-body, .skill-details-content { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.skill-details-body { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 .skill-details-body { overflow: auto; overscroll-behavior: contain; padding: 12px; }
-.skill-details-levels { display: flex; gap: 5px; }
-.quest-ui .skill-details-levels button { flex: 1; min-width: 0; padding-inline: 2px; }
-.skill-details-levels button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--bg);
-  border-color: var(--accent);
-  font-weight: 700;
-}
-.skill-details-costs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  color: var(--accent);
-  font-size: .9rem;
-}
 .skill-details-values {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 12px;
+  gap: 6px 12px;
   background: var(--bg);
   padding: 8px 10px;
   font-size: .9rem;
 }
 .skill-details-values dd { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .skill-learning-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: end; }
-.skill-details-next > p { margin-bottom: 4px; }
+.skill-details-values dt { color: var(--muted); }
+.skill-details-values dd.gain { color: #84ebba; }
+.skill-details-values dd.loss { color: var(--bad); }

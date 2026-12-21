@@ -102,28 +102,3 @@ export function skillUpgradeView(data, member, skill) {
     indexed ? el('p', { class: 'small muted' }, '※ この技能のLv1を100%とした強さ') : null,
     mpRate ? el('p', { class: 'small muted' }, '軽減上限や端数の切り上げで消費MPが変わらない場合があります。') : null);
 }
-
-// 基本職の詳細では、強化で変化しない効果と代償も表示する。
-// 持続期間や回数上限は戦闘ルールで上書きされるため説明文に任せる。
-const detailLabels = {
-  'attack_after.rate': '弱体の基本成功率', 'attack_self_buff.values.eva': '自分の回避率上昇',
-  'party_target_damage.rate': '標的へのダメージ上昇', 'combo_finish': '連携時の威力上昇（最大）',
-  'mp_boost.mp_ratio': '追加消費（消費MP比）', 'tag_hp_cost.rate': 'HP消費（最大HP比）',
-  outgoing_damage_penalty: '与ダメージ低下', accuracy: '命中率上昇', crt: '会心率上昇',
-  'cover.rate': 'かばう確率', 'normal_hit_status.turns': '付与時の基本持続',
-};
-
-export function skillPerformanceRows(skill) {
-  const rows = [];
-  for (const [key, value] of numbers(skill.effect)) {
-    const label = key === 'm' && skill.effect.hits?.length > 1 ? '基本威力（全段合計）'
-      : detailLabels[key] ?? labelFor(key, skill);
-    if (!label) continue;
-    const amount = Math.abs(value);
-    const text = key === 'normal_hit_status.turns' ? amount + '行動' : units[key] ? amount + units[key] : relative.has(key)
-      ? Number(amount.toFixed(4)) + '倍' : percent(amount);
-    rows.push({ label: value < 0 ? label.replace('上昇', '低下') : label, value: text });
-  }
-  if (skill.effect.status_turns) rows.push({ label: '付与時の基本持続', value: skill.effect.status_turns + '行動' });
-  return rows;
-}
