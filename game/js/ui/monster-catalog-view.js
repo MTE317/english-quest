@@ -2,7 +2,7 @@ import { essenceConversionTarget } from '../essences.js?v=ultimate-rarity-2';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=ultimate-rarity-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
-import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=ultimate-rarity-2';
+import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=equipment-catalog-1';
 import { catalogSites, catalogEnemyProfiles, catalogAction, catalogAffinityGroups } from '../monster-catalog-details.js?v=affix-transfer-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';

@@ -9,7 +9,7 @@ import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
 import { validateWeightRules } from './equipment-weight.js';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=ultimate-rarity-2';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=ultimate-rarity-2';
-import { validateDropRefresh } from './drop-refresh.js?v=ultimate-rarity-2';
+import { validateDropRefresh } from './drop-refresh.js?v=equipment-catalog-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=mana-drop-rate-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=ultimate-rarity-2';

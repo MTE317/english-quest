@@ -273,3 +273,36 @@ body:has(.guild-view) {
   .habitat-reward-row { gap: .4rem; padding: .45rem; }
   .quest-ui .habitat-claim { padding-inline: .35rem; }
 }
+
+/* 装備図鑑 */
+.gear-catalog { min-width: 0; }
+.gear-stars, .gear-categories { display: grid; gap: 5px; }
+.gear-stars { grid-template-columns: repeat(auto-fit, minmax(2.5rem, 1fr)); }
+.gear-categories { grid-template-columns: 1fr 1fr 1.45fr; }
+.quest-ui .gear-catalog :is(.gear-stars, .gear-categories) button {
+  margin: 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 1px;
+  font-size: .88rem;
+}
+.quest-ui .gear-catalog :is(.gear-stars, .gear-categories) button[aria-pressed=true] {
+  border-color: var(--pixel-gold);
+  color: #ffe2a0;
+  background: #29384d;
+  box-shadow: inset 0 -3px 0 #534933;
+}
+.gear-categories small { display: block; margin-top: 2px; font-weight: normal; }
+.gear-filter { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin: 5px 0; }
+.quest-ui .gear-filter label { display: flex; gap: 5px; align-items: center; min-height: 40px; }
+.gear-filter input { width: 18px; height: 18px; margin: 0; }
+.gear-catalog .shop-slot:disabled { opacity: .55; cursor: default; }
+.gear-catalog [hidden] + .shop-detail { grid-column: 1 / -1; }
+.gear-catalog .shop-detail { overflow-wrap: anywhere; }
+.quest-ui .gear-catalog .catalog-site-picker { display: grid; margin-top: 8px; }
+.gear-catalog .equipment-effect-line { display: block; font-size: .88rem; }
+@media (max-width: 420px) {
+  .gear-stars { grid-template-columns: repeat(7,minmax(0,1fr)); gap: 3px; }
+  .quest-ui .gear-catalog :is(.gear-stars, .gear-categories) button { font-size: .79rem; }
+  .quest-ui .gear-filter .small { font-size: .78rem; }
+}

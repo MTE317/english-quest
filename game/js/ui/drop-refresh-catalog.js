@@ -3,7 +3,7 @@ import { namedDropRate } from '../drop-refresh-named.js?v=ultimate-rarity-2';
 import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=ultimate-rarity-2';
 import { el } from '../dom.js?v=skill-growth-2';
-import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=ultimate-rarity-2';
+import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=equipment-catalog-1';
 import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=mana-drop-rate-1';
 
 const CATEGORY_LABELS = { weapon:'武器', armor:'防具', shield:'盾', cloak:'マント', accessory:'装飾品' };
@@ -26,6 +26,18 @@ export function dropRefreshSiteInfo(data, dungeonId) {
   };
 }
 
+function catalogRole(data,monster) {
+  return dropRefreshRole(data, { monsterId: monster.id, boss: monster.isBoss, bounty: monster.role === 'bounty',
+    rewardProfile: data.rewardProfiles?.[monster.id] });
+}
+
+function catalogNamedDrops(data,monster,star,role=catalogRole(data,monster)) {
+  const source=['midboss','boss','bounty'].includes(role);
+  const extra=rarityFirstActive(data) && data.extraNamedDrops?.get(monster.id+':'+star);
+  const named = source ? dropRefreshNamed(data,monster.id,star) : extra ? [{def:extra.def,weight:1}] : [];
+  return {source,extra,named};
+}
+
 /** Use only discovered locations in the global bestiary, otherwise show the purchased site's specifics. */
 export function dropRefreshMonsterInfo(data, game, monster, dungeonId) {
   if (!dropRefreshActive(data)) return null;
@@ -34,14 +46,11 @@ export function dropRefreshMonsterInfo(data, game, monster, dungeonId) {
     && (dungeonId ? node.id === dungeonId : visited.has(node.key) || game.cleared?.[node.id] > 0)
     && (node.habitat ?? []).some(({id})=>id === monster.id)).map(node => siteRank(data,node)))].sort((a,b)=>a-b);
   if (dungeonId && !stars.length) return null;
-  const role = dropRefreshRole(data, { monsterId: monster.id, boss: monster.isBoss, bounty: monster.role === 'bounty',
-    rewardProfile: data.rewardProfiles?.[monster.id] });
+  const role = catalogRole(data,monster);
   const ranked=rarityFirstActive(data);
   const equipmentChance = (ranked?data.balance.loot_refresh.rarityFirst:data.balance.loot_refresh).equipmentChance[role];
   const rewards = stars.map(star => {
-    const source=['midboss','boss','bounty'].includes(role);
-    const extra=ranked && data.extraNamedDrops?.get(monster.id+':'+star);
-    const named = source ? dropRefreshNamed(data,monster.id,star) : extra ? [{def:extra.def,weight:1}] : [];
+    const {source,extra,named}=catalogNamedDrops(data,monster,star,role);
     const totalWeight = named.reduce((n,row)=>n+row.weight,0);
     // The ordinary-source slot is independent of the standard equipment roll.
     const rate = extra ? namedDropRate(extra.role,monster.id)
@@ -77,22 +86,44 @@ export function dropRefreshMonsterDropText(data, info) {
     ...(!lines.length ? ['魔素と装備の★は出現ダンジョンに対応します。'] : [])].join(' ／ ');
 }
 
-export function dropRefreshCollectionRows(data, game) {
-  const targets = new Set([...worldNodes(data).filter(node => !node.pending).map(node=>siteRank(data,node))]);
+// 公開地点の抽選候補だけを数える。同じ装備が複数の地点で出ても図鑑は1枠。
+export function equipmentCatalogRows(data, game) {
+  const sites = new Map();
+  for (const node of worldNodes(data)) {
+    const star = siteRank(data,node);
+    if (node.pending || !(star > 0)) continue;
+    if (!sites.has(star)) sites.set(star, []);
+    sites.get(star).push(node);
+  }
   const collected = new Set(game.catalog?.gear ?? []);
-  return [...targets].sort((a,b)=>a-b).flatMap(star => {
-    const ids = new Set(dropRefreshPool(data,star).flatMap(row => row.defs.map(def=>def.id)));
-    return ids.size ? [{star, total:ids.size, collected:[...ids].filter(id=>collected.has(id)).length}] : [];
-  });
+  return [...sites].sort(([a],[b]) => a-b).map(([star,nodes]) => {
+    const entries = new Map();
+    function add(def, locations, monster) {
+      const category = ['weapon','accessory'].includes(def.slot) ? def.slot : 'armor';
+      if (!entries.has(def.id)) entries.set(def.id, {
+        def, category, collected: collected.has(def.id), monster, locations: [],
+      });
+      entries.get(def.id).locations.push(...locations);
+    }
+    for (const {defs} of dropRefreshPool(data,star)) {
+      for (const def of defs) add(def,nodes);
+    }
+    for (const node of nodes) {
+      for (const {id} of node.habitat ?? []) {
+        const monster = data.monsters.get(id);
+        if (!monster) continue;
+        for (const {def} of catalogNamedDrops(data,monster,star).named) add(def,[node],monster);
+      }
+    }
+    return {star, entries:[...entries.values()]};
+  }).filter(row => row.entries.length);
 }
 
-export function dropRefreshCollectionView(data, game) {
-  return [
-    el('h2', {}, '装備収集'),
-    el('p', { class:'small muted' }, '無事に持ち帰った共通装備の種類を、★ごとに記録します。固有装備とモンスター図鑑の完成率は別です。'),
-    el('ul', { class:'small' }, dropRefreshCollectionRows(data,game).map(({star,total,collected})=>
-      el('li', {}, `★${star}：${collected} / ${total}種`))),
-  ];
+export function dropRefreshCollectionRows(data, game) {
+  return equipmentCatalogRows(data,game).flatMap(({star,entries}) => {
+    const common = entries.filter(row => !row.def.unique);
+    return common.length ? [{star,total:common.length,collected:common.filter(row=>row.collected).length}] : [];
+  });
 }
 
 export function showSiteDropRates(info, data) {
