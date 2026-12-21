@@ -41,18 +41,23 @@ export function installEarlyEncounterBalance(data) {
   return data;
 }
 
+// ★1では不足が生じない。範囲外や補正対象外の戦闘は等倍。
+export function usesGearGap(star) {
+  return Number.isInteger(star) && star >= 2 && star <= 12;
+}
+
 // 装備不足だけを数える。強い部位で別の部位の不足は相殺できない。
 function deficit(star, gearStar = 1) {
   return Math.max(0, Math.min(2, star - gearStar));
 }
 
 export function weaponStarFactor(star, weaponStar) {
-  if (star !== 2 && star !== 3) return 1;
+  if (!usesGearGap(star)) return 1;
   return [1, 0.96, 0.12][deficit(star, weaponStar)];
 }
 
 export function armorStarFactor(star, body, head, arm) {
-  if (star !== 2 && star !== 3) return 1;
+  if (!usesGearGap(star)) return 1;
   const gap = (3 * deficit(star, body) + deficit(star, head) + deficit(star, arm)) / 5;
   // 胴60%、頭と腕各20%。端数は両隣の倍率を幾何補間する。
   if (gap === 2) return 3;

@@ -1,5 +1,5 @@
 import { machine as machineBase, puppetGuard, ghostPower } from './job-effect-values.js';
-import { weaponStarFactor, armorStarFactor } from './early-encounter-balance.js';
+import { usesGearGap, weaponStarFactor, armorStarFactor } from './early-encounter-balance.js';
 import { statusValueFor, statusBaseRateFor, statusRateCap, enemyStatusDuration, BURN_STR_DOWN, BIND_SPD_DOWN, tauntTarget, reassessEnemyProfile, playerAuthoredRate, STATUS_URGENCY } from './status-balance.js';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { playerSupportSnapshot, playerSupport, guardForAnswer, activeCommandGuard, skillRoundThrough, roundState, putMasterDebuff, putRoundArray, expireRoundEntries, expireRoundArrays } from './player-support-rules.js?v=player-support-1';
@@ -281,7 +281,6 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
       enemy.star = star;
       const rules = data.encounterCombatByStar?.get(star);
       if (rules) {
-        if (star > 1) enemy.gearGapStar = star;
         if (eliteId) {
           const eliteStats = rules.eliteStats.get(monsterId);
           if (eliteStats) {
@@ -295,10 +294,11 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
       if (enemy.skillProfile && !data.encounterStatPreview) enemy.skillProfile.level = lv; // keep the authored tactics unchanged in the versioned preview
     }
   }
-  // 闘技場は配置テーブルを通らず、試練の階級で装備不足を判定する。
-  if (data.encounterStatPreview?.combat && /^job_trial_v2_[23]$/.test(monsterId)) {
-    enemy.gearGapStar = Number(monsterId.at(-1));
-  }
+  // 闘技場は階級、遠征は配置先の★。敵能力の上書きがない地点にも適用する。
+  const applyDungeonGap = dg?.worldKey && (data.gearGapVersion === 1 ||
+    (placement && data.encounterCombatByStar?.has(star)));
+  const gapStar = m.arenaOnly ? m.rank : (applyDungeonGap ? star : null);
+  if (usesGearGap(gapStar)) enemy.gearGapStar = gapStar;
   if (dungeonId && data.worldRoutes?.version === 2 && !data.worldRoutes.legacyMap1Encounter
     && data.worldRoutes.nodes.some(node=>node.id === dungeonId)) {
     const profile = snapshotRewardProfile(data, monsterId);

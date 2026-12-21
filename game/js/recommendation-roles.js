@@ -100,8 +100,7 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
   const fallback = role==='caster' ? preview.spell : normal;
   const attack = best ? .25*normal + .75*best : fallback;
   const heal = preview.heal * (healing || (role==='healer' ? 1 : 0));
-  // Estimate the current level band. The battle factors themselves are neutral
-  // outside ★2–3. Missing armor counts as ★1, just as it does in combat.
+  // Use the same ★1–12 factors as combat, estimating the destination from character level.
   const band = Math.ceil(member.lv/10);
   const star = slot => data.equipment.get(member.equip[slot]?.id)?.star ?? 1;
   const durability = (st.def+st.res+st.hp/5) / armorStarFactor(band,star('body'),star('head'),star('arm'));
