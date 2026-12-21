@@ -6,7 +6,8 @@ import { rarityFirstGear } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=ultimate-rarity-2';
 import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
-import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
+import { roleScore, skillProfile } from './recommendation-roles.js';
+import { shieldRecommendationBonus, skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 // パーティのキャラ：能力値・装備8枠・レベル。
 // 式は data/balance.json から読む。balance.json に式として書かれていないもの（説明の文だけのもの）は、
 // シミュレーター（sim/core.py）と同じ式を下の SIM_FORMULAS に置いて使う。docs/requests.md で balance.json への追加を依頼済み。
@@ -646,42 +647,40 @@ export function equipmentAttackPreview(data, member, stats = computeStats(data, 
   return { normal, subNormal, weaponBase, spell, heal, ref };
 }
 
-function stagedRecommendationOffense(data, member, stats, skills, jobChangeProfile = null) {
-  const preview = equipmentAttackPreview(data, member, stats);
-  const attacks = [];
-  const heals = [];
-  for (const skill of skills) {
-    if (skillWeaponBlock(data, member, skill)) continue;
-    const effect = skill.effect ?? {};
-    const rules = effect.rules ?? {};
-    if (skill.kind === 'heal' && !rules.heal_frac && !rules.ticket_heal && !effect.revive_all)
-      heals.push(preview.heal * (effect.m ?? 1));
-    if (skill.kind !== 'attack') continue;
-    const base = effect.base ?? 'weapon';
-    let reference;
-    if (base === 'def') reference = stats.def;
-    else if (rules.no_weapon_power || ['str', 'dex', 'spd', 'luk'].includes(base))
-      reference = stats[base] ?? stats.str;
-    else if (base === 'weapon') reference = preview.ref(member.equip.weapon, rules.hybrid_mag_rate ?? 0);
-    else if (base === 'mag') reference = preview.spell + (rules.scythe_spell ? scytheSpellPower(data, member) : 0);
-    else if (base === 'phys') reference = (effect.beststat ? Math.max(stats.str, stats.mag) : stats.str) + stats.attack * 0.8;
-    else continue;
-    attacks.push(reference * (effect.m ?? 1) * (effect.hits ?? [1]).reduce((sum, hit) => sum + hit, 0));
-  }
-  // Use the best equipped choice in each role without rewarding duplicate skills.
-  const representatives = [attacks, heals].filter(role => role.length).map(role => Math.max(...role));
-  const normal = preview.normal + preview.subNormal;
-  if (jobChangeProfile) {
-    // 転職時は現職の魔法・回復・武技を通常攻撃より優先する。
-    const role = jobChangeProfile.healing ? Math.max(preview.heal, ...heals)
-      : representatives.length ? representatives.reduce((a, b) => a + b, 0) / representatives.length
-      : (1 - jobChangeProfile.magic) * normal + jobChangeProfile.magic * preview.spell;
-    return normal * 0.2 + role * 0.8;
-  }
-  return representatives.length ? (normal + representatives.reduce((a, b) => a + b, 0) / representatives.length) / 2 : normal;
+// Reuse only within one recommendation. Skill conditions and shield bonuses
+// depend on the hands. A rolled effect's value depends on the item and wearer.
+function makeRoleEvaluator(data, member, skills) {
+  const hands = new Map(), gearValues = new Map();
+  return () => {
+    const {weapon,offhand} = member.equip;
+    const key = (weapon?.uid ?? '') + '/' + (offhand?.id ?? '');
+    if (!hands.has(key)) {
+      const ready = skills.map(s=>effectiveSkill(data,member,s)).filter(s=>!skillEquipmentBlock(data,member,s));
+      hands.set(key, {
+        profile: skillProfile(ready, data.equipment.get(weapon?.id)?.kind ?? 'none'),
+        shield: shieldRecommendationBonus(data,member,ready),
+        weapon: data.weaponTypes.get(data.equipment.get(weapon?.id)?.kind),
+        element: weapon && gearDef(data,weapon).addedElement,
+        scythe: ready.some(s=>s.effect.rules?.scythe_spell),
+      });
+    }
+    const context = hands.get(key);
+    const effects = Object.create(null);
+    for (const gear of Object.values(member.equip)) {
+      if (!gear) continue;
+      if (!gearValues.has(gear)) gearValues.set(gear,Object.entries(gearEffects(gear,gearDef(data,gear),data,member)));
+      for (const [id,value] of gearValues.get(gear)) {
+        if (Number.isFinite(value)) effects[id] = (effects[id] ?? 0) + value;
+      }
+    }
+    const st = computeStats(data,member);
+    return context.shield + roleScore(data,member,st,equipmentAttackPreview(data,member,st),
+      context,effects,context.scythe ? scytheSpellPower(data,member) : 0,
+      qigong=>commonWeaponSupport(data,member,weapon,{discipline:qigong?'qigong':null}));
+  };
 }
 
-function recommendationScore(data, member, profile, skills, forJobChange = false) {
+function legacyRecommendationScore(data, member, profile) {
   const st = computeStats(data, member);
   const wt = member.equip.weapon && data.weaponTypes.get(gearDef(data, member.equip.weapon).kind);
   const traits = weaponCategoryTraits(data,wt,member);
@@ -698,9 +697,7 @@ function recommendationScore(data, member, profile, skills, forJobChange = false
   const spell = spellPower(data, member) + (profile.scythe ? scytheSpellPower(data, member) : 0);
   const magical = (st.mag * (traits.mag_mul ?? 1) + spell)
     * (profile.healing ? (traits.heal_mul ?? 1) * (1 + rate('HEAL_POWER')) : 1);
-  const offense = memberCombatGeneration(data, member) === DEX_COMBAT
-    ? stagedRecommendationOffense(data, member, st, skills, forJobChange ? profile : null)
-    : (1 - profile.magic) * (physical + offhand) + profile.magic * magical;
+  const offense = (1 - profile.magic) * (physical + offhand) + profile.magic * magical;
   // HPとMPは他の能力より桁が大きいため重みを下げる。適性・追加効果は実能力へ反映済み。
   return offense + (st.def + st.res + st.hp / 8) * (profile.tank ? 0.65 : 0.3)
     + st.mp * (profile.magic ? 0.12 : 0.04) + st.spd * 0.5 + st.luk * 0.1
@@ -748,30 +745,35 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
   const locks = member.equipmentLocks ?? {};
   const availability = equipmentSkillAvailability(data, probe);
   const currentSkills = availability.filter(({ skill }) => skill.job === member.job).map(({ skill }) => skill);
-  // 初めて就く職にも装備を選べるよう、その職の各経路の最初の攻撃・回復技能を
+  // 初めて就く職にも装備を選べるよう、その職の各経路の最初の攻撃・回復・全体強化技能を
   // 評価専用に参照する。習得・セット・APには一切反映しない。
   const roleSkills = new Map();
   if (forJobChange) for (const skill of jobSkills(data, member.job, probe)) {
-    if (skill.isFinal || !['attack', 'heal'].includes(skill.kind)) continue;
+    if (skill.isFinal || !['attack','jump','heal','heal_all','party_buff'].includes(skill.kind)) continue;
     const key = skill.path + ':' + skill.kind;
     if (!roleSkills.has(key)) roleSkills.set(key, skill);
   }
   const evaluationSkills = forJobChange
     ? [...new Map([...roleSkills.values(), ...currentSkills].map(skill => [skill.id, skill])).values()]
     : availability.map(({ skill }) => skill);
-  const skills = evaluationSkills.map(skill => effectiveSkill(data, probe, skill));
+  const modern = memberCombatGeneration(data,member) === DEX_COMBAT;
+  const skills = modern ? [] : evaluationSkills.map(skill => effectiveSkill(data, probe, skill));
   const prioritize = !forJobChange && prioritizeJobSkills && usesEquipmentWeight(member);
+  // Normal recommendations can restore blocked job actions/ultimates too.
+  // Only the explicit job-first mode may sacrifice an inherited skill.
   const preferredSkills = forJobChange
     ? currentSkills.filter(skill => skill.kind !== 'passive')
-    : prioritize ? availability.filter(({ skill, reason }) =>
+    : usesEquipmentWeight(member) ? availability.filter(({ skill, reason }) =>
       reason && skill.job === member.job && skill.kind !== 'passive').map(({ skill }) => skill) : [];
   if (prioritize && !preferredSkills.length) return 0;
   const protectedSkills = forJobChange ? [] : availability.filter(({ skill, reason }) =>
     !reason && (!prioritize || skill.job === member.job)).map(({ skill }) => skill);
-  const profile = recommendationProfile(data, member, skills);
+  const profile = modern ? null : recommendationProfile(data, member, skills);
   let best = { ...original };
   probe.equip = best;
-  const evaluate = () => recommendationScore(data, probe, profile, skills, forJobChange) + shieldRecommendationBonus(data, probe, skills);
+  const evaluate = modern
+    ? makeRoleEvaluator(data,probe,evaluationSkills)
+    : () => legacyRecommendationScore(data,probe,profile) + shieldRecommendationBonus(data,probe,skills);
   const enabledPriority = () => preferredSkills.filter(skill => !skillWeaponBlock(data, probe, skill)).length;
   let enabled = forJobChange ? enabledPriority() : 0;
   let score = equipmentWeight(data, probe)?.ok === false ? -Infinity : evaluate();
@@ -838,6 +840,9 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
         const next = { ...equip,[slot]:gear };
         probe.equip = next;
         if (gear && !canUseSlot(data, probe, slot, gear, original).ok) continue;
+        // Once both hands are known, unusable combinations must not crowd
+        // legal kits out of the bounded search.
+        if (slot === 'offhand' && protectedSkills.some(s=>skillWeaponBlock(data,probe,s))) continue;
         const main = slot === 'weapon' && gear ? gearDef(data, gear) : null;
         const key = main ? `${nextTotal}:${main.kind}:${weaponHands(data, main, member.equipmentRulesGeneration)}` : String(nextTotal);
         const rows = expanded.get(key) ?? [];
