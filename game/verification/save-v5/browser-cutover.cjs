@@ -73,8 +73,35 @@ const settings=JSON.stringify({sound:false});
       assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),learning);
       await page.goto(base+'/game/index.html');
       await page.reload();assert.equal((await state()).game.party.length,6);
+      // Exercise the first AP purchase on the migrated save, including a reload at Lv2.
+      await page.goto(base+'/game/party.html');
+      const warrior=page.locator('.party-roster .roster-card').first();
+      await warrior.click();
+      const detail=page.locator('.skill-learning-detail');
+      assert.match(await detail.locator('h2').innerText(),/剛断ち/);
+      await detail.getByRole('button',{name:/覚える/}).click();
+      const comparison=detail.locator('.skill-comparison');
+      await comparison.waitFor();
+      const values=label=>comparison.locator('.skill-compare-line').filter({hasText:label})
+        .locator('span, strong').allTextContents();
+      assert.deepEqual(await values('基本威力'),['基本威力※','100%','→','110%']);
+      const mp=(await detail.locator('.skill-learning-meta').innerText()).match(/MP (\d+)/)[1];
+      assert.deepEqual(await values('消費MP'),['消費MP',mp,'→',mp]);
+      assert.ok(await comparison.evaluate(el=>el.scrollWidth<=el.clientWidth &&
+        el.getBoundingClientRect().right<=window.innerWidth && el.getBoundingClientRect().left>=0));
+      const ap=(await state()).game.party[0].ap;
+      await detail.getByRole('button',{name:/Lv2へ強化/}).click();
+      await detail.getByRole('heading',{name:/剛断ち Lv2/}).waitFor();
+      await page.reload();
+      await warrior.click();
+      await comparison.waitFor();
+      assert.deepEqual(await values('基本威力'),['基本威力※','110%','→','120%']);
+      const upgraded=(await state()).game.party[0];
+      assert.equal(upgraded.ap,ap-10);
+      assert.equal(upgraded.skillLevels['V2-warrior-A01'],2);
+      assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),learning);
       assert.deepEqual(errors,[]);
-      console.log(JSON.stringify({width,cutover:'pass',learning:'preserved',journal:'preserved',retiredMockCombat:'pass',errors}));
+      console.log(JSON.stringify({width,cutover:'pass',skillUpgrade:'pass',learning:'preserved',journal:'preserved',retiredMockCombat:'pass',errors}));
       await context.close();
     }
   } finally {await browser.close();}
