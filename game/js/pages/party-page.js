@@ -495,6 +495,12 @@ function shieldSkillStatus(member, passiveOnly = false) {
     }));
 }
 
+function skillDetailsButton(member, skill) {
+  if (!skill || !data.jobsById.has(skill.job)) return null;
+  return el('button', { type: 'button', class: 'skill-details-open', 'aria-haspopup': 'dialog',
+    onclick: event => openSkillDetails(data, member, skill, event.currentTarget) }, '詳細');
+}
+
 // ---------------- スキル装備・取り外し ----------------
 // ショップと同じ「一覧グリッド + 選択したスキルの詳細」構成で管理する。
 function showLoadout(index, kind = 'actions', message = '', skillId = '', position = null) {
@@ -580,6 +586,7 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
       weaponReason ? el('p', { class: 'small muted' }, `現在の装備では使用・発動できません：${weaponReason}`) : null,
       blocked ? el('p', { class: 'small muted' }, blocked) : null,
       el('div', { class: 'shop-actions' },
+        skillDetailsButton(member, base),
         el('button', { type: 'button', class: equipped ? 'ghost' : 'primary', disabled: session.inDungeon || !!blocked,
           onclick: () => changeSkill(base, equipped) }, equipped ? '取り外す' : '装着する')));
   }
@@ -668,9 +675,7 @@ function showSkills(index, jobId, skillId, message = '') {
       el('div', { class: 'skill-learning-footer' },
         ap != null ? el('span', { class: 'small muted skill-learning-cost' }, `${costLabel} AP ${ap}`) : null,
         el('div', { class: 'skill-learning-actions' },
-          skill && data.jobsById.has(skill.job)
-            ? el('button', { type: 'button', class: 'skill-details-open', 'aria-haspopup': 'dialog',
-              onclick: event => openSkillDetails(data, member, skill, event.currentTarget) }, '詳細') : null,
+          skillDetailsButton(member, skill),
           state ? el('span', { class: `skill-learning-state${status ? ' learned' : ''}` }, state)
             : el('button', { type: 'button', class: 'primary skill-learning-action',
               'aria-label': `${label}（AP ${ap}）`, onclick: onAction }, label))),

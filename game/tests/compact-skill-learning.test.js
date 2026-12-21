@@ -9,6 +9,10 @@ const start = source.indexOf('  function learningFooter(');
 const end = source.indexOf('  const commonKey', start);
 assert.ok(start >= 0 && end > start);
 
+const buttonStart = source.indexOf('function skillDetailsButton(');
+const buttonEnd = source.indexOf('\n}', buttonStart) + 2;
+assert.ok(buttonStart >= 0 && buttonEnd > buttonStart);
+
 function fixture(options = {}) {
   const calls = [];
   const detail = {};
@@ -25,6 +29,14 @@ function fixture(options = {}) {
     learnedSkillLevel: () => options.learned ? options.level ?? 1 : 0,
     skillMaxLevel: skill => 1 + (skill.effect.levels?.length ?? 0),
     effectiveSkill: (_data, _member, skill) => skill,
+    equippedIds: options.equipped ? ['holy'] : [],
+    equipBlock: () => options.blocked ?? '',
+    skillWeaponBlock: () => '',
+    jobName: () => '戦士',
+    skillCategory: () => '攻撃',
+    isPassiveKind: options.kind === 'passives',
+    ultimateSlotLimit: () => 3,
+    changeSkill: (skill, equipped) => calls.push(['change', skill.id, equipped]),
     prerequisiteText: () => options.prerequisite ?? 'なし',
     skillWeaponText: () => options.equipment ?? '条件なし',
     healingSkillReference: () => '',
@@ -44,7 +56,15 @@ function fixture(options = {}) {
     upgradeSkill: (_data, _member, id) => calls.push(['upgrade', id]),
     learnCommon: (_data, _member, id) => calls.push(['common', id]),
   });
-  vm.runInContext(source.slice(start, end), context);
+  vm.runInContext(source.slice(buttonStart, buttonEnd), context);
+  if (options.loadout) {
+    const select = source.indexOf('  function selectSkill(base)', source.indexOf('function showLoadout('));
+    const grid = source.indexOf('  render(grid,', select);
+    assert.ok(select >= 0 && grid > select);
+    vm.runInContext(source.slice(select, grid), context);
+  } else {
+    vm.runInContext(source.slice(start, end), context);
+  }
   function all(node = detail) {
     return [node, ...(node.children ?? []).flatMap(child => typeof child === 'object' ? all(child) : [child])];
   }
@@ -160,5 +180,22 @@ test('全職で習得前・強化中・最大Lv・AP不足・遠征中も詳細�
     assert.deepEqual(f.calls.at(-1), ['details', 'special']);
     f.common();
     assert.equal(f.classes('skill-details-open').length, 0);
+  }
+});
+
+test('セット画面では装着状態・枠不足・遠征中にかかわらず選んだ技能の詳細を開ける', () => {
+  for (const options of [{}, { equipped: true }, { kind: 'passives', blocked: '枠不足' }, { inDungeon: true, isFinal: true }]) {
+    const f = fixture({ loadout: true, learned: true, ...options });
+    f.skill({ job: 'warrior', isFinal: options.isFinal, kind: options.kind === 'passives' ? 'passive' : 'attack' });
+    const [details, action] = f.classes('shop-actions')[0].children;
+    assert.equal(details.children[0], '詳細');
+    assert.equal(details.attrs['aria-haspopup'], 'dialog');
+    assert.ok(!details.attrs.disabled);
+    assert.equal(action.children[0], options.equipped ? '取り外す' : '装着する');
+    assert.equal(action.attrs.disabled, !!(options.inDungeon || options.blocked));
+    details.attrs.onclick({ currentTarget: details });
+    f.skill({ id: 'other', job: 'other' });
+    f.classes('skill-details-open')[0].attrs.onclick({});
+    assert.deepEqual(f.calls, [['details', 'holy'], ['details', 'other']]);
   }
 });
