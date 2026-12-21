@@ -130,8 +130,7 @@ export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,gener
     makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0),ordinary,undefined,generations));
 }
 
-function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,onHitGeneration=0,mndGeneration=0,introEquipmentTrial=false,cloakAccessoryTrial=false}={}) {
-  const config=data.balance.loot_refresh;
+function dropProfile(data,star,def,candidate,{lineupGeneration=0,onHitGeneration=0,mndGeneration=0,introEquipmentTrial=false,cloakAccessoryTrial=false}={}) {
   if (!def) throw new Error(`★${star}の装備候補がありません。`);
   const recipe=craftAccess(data,def)?.recipe;
   const identity=candidate?data.dropRefreshFixedIdentity?.get(def.id):undefined;
@@ -146,15 +145,10 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
     ...(onHitGeneration===ON_HIT_AFFIX_GENERATION && data.affixV2?.randomOnHit ? {onHitAffixGeneration:onHitGeneration} : {}),
     ...(mndGeneration===MND_AFFIX_GENERATION && data.affixV2?.randomMnd ? {mndAffixGeneration:mndGeneration} : {}),
   } : standard;
-  const tier=candidate ? rarityFirstTier(candidate,rng,minimum) : null;
-  const slots=tier?.slots ?? rollCraftAffixSlots(data.map1Crafting.affixQuality,rng);
-  const mul=config.affixMultiplier;
-  const rolled=rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop',captureQuality:Boolean(tier)});
-  const gear=makeGear(game,def.id,{
-    rarity:tier?.rarity,affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:rolled.generation,
-    effectSchema:rolled.effectSchema,affixContext:rolled.context,
-    armorRulesGeneration:def.armorStatus ? ARMOR_DEFINITION_V1 : undefined,
-  });
+  return {selected,def,candidate,trial,recipe,roleIdentity,lineupGeneration,fixed};
+}
+
+function applyDropProfile(gear,tier,{def,candidate,trial,recipe,roleIdentity,lineupGeneration,fixed}) {
   gear.dropRefresh=true;
   if(trial)gear.introEquipmentTrial=INTRO_EQUIPMENT_V1;
   if(tier) {
@@ -162,8 +156,7 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
     gear.dropRarityFill=tier.fill;
     gear.dropRarityEnhance=candidate.enhanceGapPerLevel;
     gear.dropRarityStarOneBase=candidate.starOneWeaponBase;
-    gear.affixPositions=rolled.positions;
-  } else gear.craftRating=affixV2CraftRating(data,selected,gear.affixes,mul);
+  }
   if (!trial && recipe?.weaponBase != null) gear.craftWeaponBase=recipe.weaponBase;
   const baseMultiplier=roleIdentity?(def.dropBaseMultiplier??1)*roleIdentity.baseMultiplier:def.dropBaseMultiplier;
   if (!trial && baseMultiplier != null) gear.dropBaseMultiplier=baseMultiplier;
@@ -177,6 +170,37 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
   if (!trial && fixed) gear.craftFixedEffects={...fixed};
   return gear;
 }
+
+// 図鑑では実際のドロップと同じ銘柄・最低等級を使い、UID発行と付与抽選は行わない。
+export function dropRefreshPreview(data,def,options) {
+  const rule=data.balance.loot_refresh.rarityFirst;
+  const candidate=rule?.enabled ? rule : null;
+  const profile=dropProfile(data,def.star,def,candidate,{lineupGeneration:data.dropRefreshRoleIdentityVersion,...options});
+  const tier=candidate ? rarityFirstTier(candidate,()=>0,def.unique?candidate.namedMinimum:undefined) : null;
+  const gear={id:def.id,enh:0,rarity:tier?.rarity??'common',affixes:{},effectSchema:AFFIX_V2};
+  if(def.armorStatus)gear.armorRulesGeneration=ARMOR_DEFINITION_V1;
+  return applyDropProfile(gear,tier,profile);
+}
+
+function makeDrop(data,game,star,rng,def,candidate,minimum,generations) {
+  const config=data.balance.loot_refresh;
+  const profile=dropProfile(data,star,def,candidate,generations);
+  const {selected}=profile;
+  const tier=candidate ? rarityFirstTier(candidate,rng,minimum) : null;
+  const slots=tier?.slots ?? rollCraftAffixSlots(data.map1Crafting.affixQuality,rng);
+  const mul=config.affixMultiplier;
+  const rolled=rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop',captureQuality:Boolean(tier)});
+  const gear=makeGear(game,def.id,{
+    rarity:tier?.rarity,affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:rolled.generation,
+    effectSchema:rolled.effectSchema,affixContext:rolled.context,
+    armorRulesGeneration:def.armorStatus ? ARMOR_DEFINITION_V1 : undefined,
+  });
+  applyDropProfile(gear,tier,profile);
+  if(tier)gear.affixPositions=rolled.positions;
+  else gear.craftRating=affixV2CraftRating(data,selected,gear.affixes,mul);
+  return gear;
+}
+
 export function validateDropRefresh(data) {
   const config=data.balance?.loot_refresh;
   if (!config) return;

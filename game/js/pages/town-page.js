@@ -23,7 +23,7 @@ import { claimHabitatReward } from '../guild-habitat-rewards.js?v=habitat-reward
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=ultimate-rarity-2';
+import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=equipment-catalog-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=ultimate-rarity-2';
 import { recoverTownParty } from '../town-recovery.js?v=ultimate-rarity-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
@@ -43,6 +43,7 @@ let templeMember = 0;
 let templeJob = null;
 let catalogTab = 'monsters';
 const monsterCatalogSelection = {};
+const equipmentCatalogSelection = {};
 const habitatSelection = {};
 
 const pageParams = new URLSearchParams(window.location.search);
@@ -241,7 +242,7 @@ function achievements() {
 function catalog() {
   const tabs = [
     ['monsters', 'モンスター図鑑', '出会ったモンスターの記録は、ここに表示します。'],
-    ['items', data.balance?.loot_refresh?.active === true ? '装備収集' : 'アイテム図鑑', '武器・防具・道具・素材などの記録は、ここに表示します。'],
+    ['items', data.balance?.loot_refresh?.active === true ? '装備図鑑' : 'アイテム図鑑', '武器・防具・道具・素材などの記録は、ここに表示します。'],
   ];
   const content = el('section', { class: 'panel', id: 'catalog-content', role: 'region', 'aria-label': '図鑑の内容' });
   const nav = el('div', { class: 'district-switch', role: 'group', 'aria-label': '図鑑の種類' });
@@ -251,7 +252,7 @@ function catalog() {
     const [, title, description] = tabs.find(([key]) => key === id);
     render(content, id === 'monsters'
       ? monsterCatalogView(data, session.game, monsterCatalogSelection)
-      : data.balance?.loot_refresh?.active === true ? dropRefreshCollectionView(data,session.game)
+      : data.balance?.loot_refresh?.active === true ? equipmentCatalogView(data, session.game, equipmentCatalogSelection)
       : [el('h2', {}, title), el('p', { class: 'muted' }, description)]);
   }
   for (const [id, label] of tabs) {
