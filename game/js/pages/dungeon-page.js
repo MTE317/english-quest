@@ -13,7 +13,7 @@ import { BattleSettlementSaveError, GameSession, isRetiredTrialRun } from '../sa
 import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
-  returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
+  lateRestStop, restStopGuide, returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
 } from '../dungeon.js?v=region-warps-1';
 import { backpackSummary, addItem } from '../loot.js?v=affix-transfer-1';
@@ -236,6 +236,7 @@ function showJourneyDeparture(message) {
   const incenseFields = [incenseChoice('element', '属性よけの香（3戦）'), incenseChoice('status', '状態異常よけの香（3戦）')].filter(Boolean);
   const lureCount = game.items.bounty_lure ?? 0;
   if (!lureCount || !canUseWorldBountyLure(node)) state.bountyLure = false;
+  const restGuide = restStopGuide(node?.id);
   const lureField = lureCount && canUseWorldBountyLure(node) ? el('label', { class: 'small' },
     el('input', { type: 'checkbox', checked: Boolean(state.bountyLure), onchange: (event) => { state.bountyLure = event.target.checked; } }),
     `賞金首のおびき寄せ香を使う（所持 ${lureCount}・${node.bounties ? 'この入場にのみ有効' : 'この遠征のあいだ賞金首に出会いやすい'}）`) : null;
@@ -268,6 +269,7 @@ function showJourneyDeparture(message) {
       onStone: id => { state.stoneId = id; state.dungeonId = null; showJourneyDeparture(); },
       onDungeon: id => { state.dungeonId = id; showJourneyDeparture(); } }),
     node ? el('div', { class: 'panel departure-plan' },
+      restGuide ? el('p', { class: 'small' }, restGuide) : null,
       el('label', {}, '学習する教材', lessonSelect), ...incenseFields, data.balance?.alchemy_v2?.enabled?alchemyDepartureFields(game,state,node):lureField, data.balance?.alchemy_v2?.enabled?null:dropIncenseField(game, state)) : null,
     el('details', { class: 'panel' }, el('summary', {}, '仲間の状態'), partyPanel()),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null);
@@ -527,7 +529,7 @@ function showRun(result = null, { recovered = false } = {}) {
     ];
   } else if (run.state === 'return_point') {
     actions = [
-      el('div', { class: 'panel small' }, '帰還ポイントに着いた。ここから町に帰れる。'),
+      el('div', { class: 'panel small' }, run.worldVersion === 2 ? '帰還ポイントに着いた。羽を使わずに町へ帰れる。帰還した場合、次の挑戦は入口からになる。' : '帰還ポイントに着いた。ここから町に帰れる。'),
       el('button', { class: 'primary', onclick: moveToNextBattle }, '先へ進む'),
       el('button', { onclick: () => { settleFromButton(run); } }, '町に帰る（拾った物は持ち帰る）'),
       recoveryButtons(result),
@@ -546,7 +548,12 @@ function showRun(result = null, { recovered = false } = {}) {
   const routes = worldDataForRun(data, run);
   const map = run.worldVersion ? el('details', { class: 'journey-map-toggle' }, el('summary', {}, '探索の地図を見る'),
     createJourneyMap({ data: routes, game: g, season: run.worldSeason, currentKey: run.worldFrontier ?? worldNode(routes, run.dungeonId).key })) : null;
+  const rest = lateRestStop(run);
   const notices = [dropIncenseStatus(run), explorationNotices(run)];
+  if (rest && (run.state === 'return_point' || result?.result === 'win')) {
+    notices.push(el('p', { class: 'panel small', role: 'status' },
+      `休息をとった。戦闘不能でない仲間のHPが最大値の${rest.hp}%、MPが${rest.mp}%回復した。`));
+  }
   if (result?.result === 'win') {
     render(view, createVictoryView({
       data, game: g, dungeon: dg, party: g.party, result, backpack,

@@ -9,17 +9,25 @@ export function installEarlyEncounterBalance(data) {
   const next = new Map(revisions);
   const enabled = { ...active };
   const combat = new Map();
-  for (const { star, baseRevision, revision, profiles, elites } of [...early, ...late]) {
+  const updates = data.balance.late_encounter_updates ?? [];
+  for (const entry of [...early, ...late, ...updates]) {
+    const { star, baseRevision, revision, profiles, elites } = entry;
     const key = star + ':' + revision;
     if (!Number.isInteger(star) || star < 1 || star > 7 || enabled[star] !== baseRevision ||
         !Number.isSafeInteger(revision) || revision <= baseRevision || next.has(key)) {
       throw Error('配置別の敵能力版が不正です：' + key);
     }
     const rows = new Map(next.get(star + ':' + baseRevision));
-    if (star >= 4 && Object.keys(profiles).length !== rows.size) {
+    // 部分改訂は旧版の全配置と行動設定を複製し、指定した個体だけを更新する。
+    const inherit = updates.includes(entry);
+    const prior = combat.get(star + ':' + baseRevision);
+    if (inherit && (!prior || !Object.keys(profiles).length)) {
+      throw Error('配置別の敵能力の差分が不正です：' + key);
+    }
+    if (!inherit && star >= 4 && Object.keys(profiles).length !== rows.size) {
       throw Error('配置別の敵能力に不足があります：' + key);
     }
-    const actions = new Map(), eliteStats = new Map();
+    const actions = new Map(prior?.actions), eliteStats = new Map(prior?.eliteStats);
     for (const [elite, entries] of [[false, profiles], [true, elites]]) {
       for (const [id, profile] of Object.entries(entries)) {
         const { actionCount, ...values } = profile;

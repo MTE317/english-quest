@@ -5,7 +5,7 @@ import { enemyIntent } from '../js/battle.js';
 import { MemoryStorage } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
-import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPendingLoot, returnToTown, chooseWorldExit, surveyWorldExit, enterWorldFrontier } from '../js/dungeon.js';
+import { startRun, startNextBattle, chooseWorldBounty, continueRun, afterBattle, flushPendingLoot, returnToTown, chooseWorldExit, surveyWorldExit, enterWorldFrontier } from '../js/dungeon.js';
 import { floorRow, makeEncounter, makeWorldBountyOffer, planWorldBounty } from '../js/encounter.js';
 import { materialsForEnemy, rollBattleLoot } from '../js/loot.js';
 import { snapshotRewardProfile } from '../js/monster-rewards.js';
@@ -34,6 +34,7 @@ function win(s){
   b.result='win';
   afterBattle(data,s);
   flushPendingLoot(data,s);
+  if(s.run.state==='return_point') continueRun(s);
 }
 function clear(s){
   while (s.run.state==='ready') win(s);

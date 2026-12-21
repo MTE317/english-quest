@@ -169,18 +169,19 @@ test('★4へ出発し、戦闘前と戦闘中に再読込しても装備差の�
 });
 
 test('★4〜7の全154配置で新能力を使用し、Lv・MP・技・報酬・相性・装備差を維持する', () => {
-  assert.deepEqual(run.enemyStatRevisions,{1:4,2:4,3:6,4:3,5:4,6:4,7:4});
+  assert.deepEqual(run.enemyStatRevisions,{1:4,2:4,3:6,4:3,5:4,6:5,7:5});
   for (const star of [1,2,3]) {
     assert.equal(current.encounterStatsByStar.get(star),beforeLate.encounterStatsByStar.get(star));
     assert.equal(current.encounterCombatByStar.get(star),beforeLate.encounterCombatByStar.get(star));
   }
   const counts = [];
   for (const {star,profiles} of data.balance.late_encounter_balance) {
+    const changes = data.balance.late_encounter_updates.find(row => row.star === star)?.profiles ?? {};
     const rows = beforeLate.encounterStatsByStar.get(star);
     assert.deepEqual(new Set(Object.keys(profiles)),new Set(rows.keys()));
     counts.push(rows.size);
     const dungeonId = data.worldRoutes.nodes.find(n=>n.rank===star && !n.pending).id;
-    for (const [id,stats] of Object.entries(profiles)) {
+    for (const [id,stats] of Object.entries({...profiles,...changes})) {
       const before = makeEnemy(beforeLate,id,{dungeonId});
       const after = makeEnemy(current,id,{dungeonId});
       assert.equal(after.maxHp,stats.hp);
