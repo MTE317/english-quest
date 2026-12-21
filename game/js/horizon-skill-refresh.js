@@ -1,3 +1,4 @@
+import { starChart, companionHp } from './job-effect-values.js';
 import {createBattleMpBudget,bindBattleMpBudget,deliverBattleMp,generationBudgetBlock} from './battle-mp-budget.js';
 import {maxHp,maxMp} from './character.js?v=ultimate-rarity-2';
 import {grantMasterEffect,passiveRules,ruleNumber} from './job-combat.js?v=ultimate-rarity-2';
@@ -147,8 +148,8 @@ export function runHorizon(data,game,b,i,skill,target,cm,action,ctx){
         if(row.actor!==i||types.has(row.type)||row.id===skill.id)return false;
         types.add(row.type);return true;
       },ctx);
-      queue('attack_all',2,{when:'ally',at:i});
-      queue('heal_all',1,{when:'ally',at:i});
+      queue('attack_all',starChart.attack,{when:'ally',at:i});
+      queue('heal_all',starChart.heal,{when:'ally',at:i});
     }else{
       const support=supportType({type:r.forecast});
       queue(r.forecast,r.m,{when:support?'ally':'round',due:support?b.round:b.round+1,turns:r.turns});
@@ -160,7 +161,7 @@ export function runHorizon(data,game,b,i,skill,target,cm,action,ctx){
   }
   if(r.guide)b.allies[target].horizonGuide={rate:r.guide*cm,clock};
   if(r.pet){
-    const hp=Math.max(1,Math.floor(maxHp(data,member)*.5*(1+ruleNumber(data,member,'horizon_pet_hp'))*cm));
+    const hp=Math.max(1,Math.floor(maxHp(data,member)*companionHp*(1+ruleNumber(data,member,'horizon_pet_hp'))*cm));
     a.companion={hp,maxHp:hp,remaining:3,grantedClock:clock,guard:null,horizon:true};
   }
   if(r.petGuard)a.companion.guard={target,remaining:3,placedClock:clock};

@@ -147,7 +147,7 @@ test('小型ボタンCSSは習得詳細だけに適用し、48pxのタップ領�
   assert.match(css, /\.quest-ui \.skill-learning-detail \.skill-learning-action\s*\{[^}]*width: auto;[^}]*min-height: 48px;/);
 });
 
-test('基本職は習得前・強化中・最大Lv・AP不足・遠征中も詳細を開ける。共通と上位職は対象外', () => {
+test('全職で習得前・強化中・最大Lv・AP不足・遠征中も詳細を開ける。共通は対象外', () => {
   for (const options of [{}, { learned:true }, { learned:true, level:2 }, { learnReason:'AP不足' }, { inDungeon:true }]) {
     const f = fixture(options);
     f.skill({ job:'warrior', effect:{ levels:[{ ap:15 }] } });
@@ -155,8 +155,9 @@ test('基本職は習得前・強化中・最大Lv・AP不足・遠征中も詳�
     assert.equal(button.attrs['aria-haspopup'], 'dialog');
     button.attrs.onclick({ currentTarget:button });
     assert.deepEqual(f.calls, [['details', 'holy']]);
-    f.skill({ job:'other' });
-    assert.equal(f.classes('skill-details-open').length, 0);
+    f.skill({ job:'other', id:'special' });
+    f.classes('skill-details-open')[0].attrs.onclick({});
+    assert.deepEqual(f.calls.at(-1), ['details', 'special']);
     f.common();
     assert.equal(f.classes('skill-details-open').length, 0);
   }

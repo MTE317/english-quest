@@ -1,3 +1,4 @@
+import { danceFinish } from './job-effect-values.js';
 import { playerSupport } from './player-support-rules.js?v=player-support-1';
 import { playerReactions } from './player-reaction-rules.js';
 import { supportCureIds } from './skill-cure-targets.js';
@@ -126,7 +127,7 @@ export function applySupportSkill(data,game,b,i,skill,target,cm,action,ctx){
     const effect={source:i,skillId:skill.id,remaining:r.turns??3},element=r.element??action.element,values={...r.values};
     if(r.danceFinish){
       const group=a.supportDanceGroup;
-      if(group==='speed')values.spd=.2;else if(group==='guard')values.eva=.1;else values.str=.2;
+      if(group==='speed')values.spd=danceFinish.speed;else if(group==='guard')values.eva=danceFinish.guard;else values.str=danceFinish.strength;
     }
     if(r.elementResist)values[`eres:${element}`]=r.elementResist*shrine;
     if(r.fieldResist)values[`eres:${b.field.element}`]=r.fieldResist;

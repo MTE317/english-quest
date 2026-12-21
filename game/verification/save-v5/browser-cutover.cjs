@@ -6,6 +6,53 @@ const studyJournal={version:1,entries:[{id:1,date:'2026-12-01',category:'other',
 const chants={records:{x:{s:2}},daily:{}};
 const learning=JSON.stringify({v:2,words:{x:[1,2,3,4,1,0,1,1,1]}});
 const settings=JSON.stringify({sound:false});
+// CI専用の履歴で全職を切り替え、実際の習得画面のボタンを通して表示を確認する。
+async function checkAllJobDetails(page, warrior, state) {
+  const jobs = await page.evaluate(async () => {
+    const { loadGameData } = await import('./js/gamedata.js?v=ultimate-rarity-2');
+    const { GameSession } = await import('./js/save.js?v=save-v5-2');
+    const data = await loadGameData(), session = new GameSession();
+    const ids = data.jobs.map(job => job.id);
+    session.game.party[0].visitedJobs = ids;
+    session.save();
+    return ids;
+  });
+  assert.equal(jobs.length, 50);
+  await page.reload();
+  await warrior.click();
+  await page.locator('#view select option[value="gambler"]').waitFor({state:'attached'});
+  const before = (await state()).game.party[0];
+  const checked = await page.evaluate(async ids => {
+    let count = 0;
+    for (const id of ids) {
+      const select = document.querySelector('#view select option[value="gambler"]').parentElement;
+      select.value = id;
+      select.dispatchEvent(new Event('change', { bubbles:true }));
+      const skills = document.querySelectorAll('.skill-category:not(.common-passives) .skill-shop-slot');
+      if (!skills.length) throw Error('No skills for ' + id);
+      for (const button of skills) {
+        button.closest('details').open = true;
+        button.click();
+        document.querySelector('.skill-learning-footer .skill-details-open').click();
+        const dialog = document.querySelector('dialog.skill-details[open]');
+        const name = button.querySelector('.shop-slot-name').textContent;
+        if (dialog?.querySelector('h2').textContent !== name || dialog.querySelectorAll('button').length !== 1 ||
+            /NaN|undefined|Infinity|強化内容/.test(dialog.textContent) ||
+            [dialog, ...dialog.querySelectorAll('div, dl')].some(node => node.scrollWidth > node.clientWidth + 1))
+          throw Error(id + ' ' + name + ' ' + dialog?.textContent);
+        dialog.querySelector('button').click();
+        count++;
+      }
+      // close イベントでの削除・フォーカス復帰を待つ。
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    return count;
+  }, jobs);
+  assert.equal(checked, 849);
+  assert.deepEqual((await state()).game.party[0], before);
+  return checked;
+}
+
 (async()=>{
   const packaged=process.env.CHROMIUM_PATH ? null : require('@sparticuz/chromium').default;
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH ?? await packaged.executablePath(),args:packaged?.args ?? ['--no-sandbox']});
@@ -128,8 +175,9 @@ const settings=JSON.stringify({sound:false});
       assert.equal(upgraded.ap,ap-10);
       assert.equal(upgraded.skillLevels['V2-warrior-A01'],2);
       assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),learning);
+      const skillDetails = await checkAllJobDetails(page, warrior, state);
       assert.deepEqual(errors,[]);
-      console.log(JSON.stringify({width,cutover:'pass',skillUpgrade:'pass',learning:'preserved',journal:'preserved',retiredMockCombat:'pass',errors}));
+      console.log(JSON.stringify({width,skillDetails,cutover:'pass',skillUpgrade:'pass',learning:'preserved',journal:'preserved',retiredMockCombat:'pass',errors}));
       await context.close();
     }
   } finally {await browser.close();}

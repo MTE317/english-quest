@@ -1,3 +1,4 @@
+import { machine as machineBase, puppetGuard, ghostPower } from './job-effect-values.js';
 import { weaponStarFactor, armorStarFactor } from './early-encounter-balance.js';
 import { statusValueFor, statusBaseRateFor, statusRateCap, enemyStatusDuration, BURN_STR_DOWN, BIND_SPD_DOWN, tauntTarget, reassessEnemyProfile, playerAuthoredRate, STATUS_URGENCY } from './status-balance.js';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
@@ -1953,7 +1954,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     * (a.stance ? skill?.effect.rules?.stance_multiplier ?? (a.stance.mode==='attack'?skill?.effect.rules?.attack_stance_multiplier:1) ?? 1 : 1)
     * (skill?.effect.rules?.spend_anger_multiplier ? a.advancedAction?.angerMultiplier ?? 1 : 1)
     * (gardenBeast(a)?gardenRule(skill)?.beastMultiplier??1:1)
-    * (stagecraftRule(skill)?.puppetAttack && a.puppet?.stance==='guard' ? .7 : 1)
+    * (stagecraftRule(skill)?.puppetAttack && a.puppet?.stance==='guard' ? puppetGuard.damage : 1)
     * (stagecraftRule(skill)?.afterFailure && a.stagecraftLastLoss?stagecraftRule(skill).afterFailure:1)
     * (skill?.effect.rules?.previous_support_multiplier && ['heal','support'].includes(a.disciplineLastAction) ? skill.effect.rules.previous_support_multiplier : 1)
     * (skill?.effect.rules?.skill_multiplier_when && masterCondition(data,game,b,i,e,skill.effect.rules.skill_multiplier_when,skill)
@@ -2363,7 +2364,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     const ghostTarget=!followupUsed ? canGhostStrike(b,i,skill,primaryHits) : undefined;
     if (ghostTarget!=null) {
       const proxy={id:'soul_ghost_followup',kind:'attack',elements:['dark'],effect:{base:'mag',master:true,element:'dark',
-        m:.5*(1+a.soulGhost.rate+ruleNumber(data,m,'soul_ghost_damage')),tags:['reaction','magic'],
+        m:ghostPower*(1+a.soulGhost.rate+ruleNumber(data,m,'soul_ghost_damage')),tags:['reaction','magic'],
         rules:{soul_formula:true,attack_reference:{weights:{mag:1},equipment:['spell',1]}}}};
       const hit=attackDamage(data,game,b,i,ghostTarget,proxy,cm,{reaction:true});
       hitEnemy(data,game,b,i,ghostTarget,hit.damage,{...hit,prefix:'亡霊の追撃！',allowKillEffects:false});
@@ -4533,7 +4534,7 @@ function industryMachineRound(data,game,b){
     if(!machine||member.hp<=0||target==null||isPetrified(b,i))continue;
     const r={formula:true,elements:['blunt']};
     const proxy={id:'industry-machine-volley',kind:'attack',elements:['blunt'],effect:{base:'phys',master:true,element:'blunt',
-      m:.4*(1+(machine.mode==='attack'?machine.modeBonus:0)+(machine.overdrive?.rate??0)+ruleNumber(data,member,'industry_machine_followup')),
+      m:machineBase.volley*(1+(machine.mode==='attack'?machine.modeBonus:0)+(machine.overdrive?.rate??0)+ruleNumber(data,member,'industry_machine_followup')),
       tags:['reaction','physical','machine'],rules:{industry:r,attack_reference:{weights:{str:1},equipment:['common',0]}}}};
     const hit=attackDamage(data,game,b,i,target,proxy,1,{reaction:true});
     hitEnemy(data,game,b,i,target,hit.damage,{...hit,prefix:'機械の自動攻撃！',allowKillEffects:false});
@@ -4581,7 +4582,7 @@ function absorbCompanionGuard(data,game,b,target,damage,{magic=false}={}){
   const staged=chosen.unit.stagecraft;
   const cut=staged?0:chosen.kind==='decoy'?0:chosen.kind==='machine'?0:ruleNumber(data,game.party[chosen.owner],chosen.kind==='companion'?'companion_cover_cut':'puppet_cover_cut');
   const incoming=Math.max(1,Math.round(damage*(1-Math.min(.70,cut))));
-  const stageCut=staged&&chosen.kind==='puppet'?Math.min(.70,(chosen.unit.stance==='guard' ? .30 : 0)
+  const stageCut=staged&&chosen.kind==='puppet'?Math.min(.70,(chosen.unit.stance==='guard' ? puppetGuard.cut : 0)
     +(magic?0:stagecraftValue(passiveRules(data,game.party[chosen.owner]),'puppetPhysicalCut'))+(chosen.unit.stagecraftEmpower?.guardCut??0)):0;
   const deviceReduction=staged?stageCut:chosen.kind==='machine'&&chosen.unit.mode==='guard'?(chosen.unit.modeBonus??0):0;
   const absorbed=Math.min(incoming,Math.floor(chosen.unit.hp/(1-deviceReduction)));

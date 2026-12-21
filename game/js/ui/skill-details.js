@@ -1,13 +1,15 @@
+import { jobEffectRows } from './job-effect-rows.js';
 import { el } from '../dom.js?v=skill-growth-2';
 import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
 import { skillMp } from '../battle.js?v=ultimate-rarity-2';
-import { playerAuthoredRate, statusBaseRateFor } from '../status-balance.js';
+import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor } from '../status-balance.js';
 import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=skill-preview-1';
 import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=ultimate-rarity-2';
 import { skillIcon } from './skill-icons.js?v=ultimate-rarity-2';
 
 const stats = {
-  hp: '最大HP', mp: '最大MP', str: '力', def: '防御力', res: '魔法防御力', mag: '魔力',
+  luk: '運', mag: '魔力', crt: '会心率', crit_dmg: '会心ダメージ', counter_power: '反撃ダメージ',
+  hp: '最大HP', mp: '最大MP', str: '力', def: '防御力', res: '魔法防御力',
   mnd: '精神力', spd: '素早さ', dex: '器用さ', healp: '回復量', eva: '回避率', accuracy: '命中率',
 };
 const percent = rate => Number((rate * 100).toFixed(3)) + '%';
@@ -27,8 +29,11 @@ export function skillDetails(data, member, skill) {
   function statChanges(values, prefix = '', debuff = false) {
     for (const [key, value] of Object.entries(values ?? {})) {
       if (key === 'cut') change('被ダメージ', -value);
+      else if (key === 'pcut') change('物理被ダメージ', -value);
+      else if (key === 'mcut') change('魔法被ダメージ', -value);
+      else if (key === 'down:def') change('防御力', -value, '%', true);
       else if (stats[key]) change(prefix + stats[key], debuff ? -value : value,
-        ['eva', 'accuracy'].includes(key) ? 'pt' : '%', value < 0);
+        ['eva', 'accuracy', 'crt'].includes(key) ? 'pt' : '%', value < 0);
     }
   }
   if (e.m != null) {
@@ -56,15 +61,24 @@ export function skillDetails(data, member, skill) {
     statChanges(r.attack_after.debuff, '敵の', true);
     add('弱体の基本成功率', percent(r.attack_after.rate));
   }
-  const status = e.st ? { id:e.st[0], rate:e.st[1], turns:e.status_turns }
+  const fear = r.garden?.beastFear?.rate ?? r.legendFirst?.fear ?? r.horizon_pet_fear;
+  const status = fear ? { id:'fear', rate:fear, turns:r.garden?.beastFear?.turns ?? data.statusEffects.get('fear').turns }
+    : e.st ? { id:e.st[0], rate:e.st[1], turns:e.status_turns }
     : r.normal_hit_status ?? (r.selected_normal_bleed && { id:'bleed', ...r.selected_normal_bleed });
   if (status) {
-    const name = data.statusEffects.get(status.id).name;
+    const name = (r.garden?.beastFear ? '獣化時の' : '') + data.statusEffects.get(status.id).name;
     const rate = playerAuthoredRate(status.id, status.rate, current);
     add(name + 'の基本付与率', percent(rate));
     const adjusted = statusBaseRateFor(data, status.id, rate);
     if (adjusted !== rate) add('状態異常補正後（耐性なし）', percent(adjusted));
-    if (status.turns) add('基本持続', status.turns + '行動');
+    if (status.turns) {
+      const turns = enemyStatusDuration(status.id, false, false, status.turns);
+      if (turns === status.turns) add('基本持続', turns + '行動');
+      else {
+        add('恐怖の持続（通常敵）', turns + '行動');
+        add('恐怖の持続上限（ボス）', enemyStatusDuration(status.id, true, false, turns) + '行動');
+      }
+    }
   }
   for (const rule of r.status_rate ?? []) change(data.statusEffects.get(rule.statuses[0]).name + 'の付与率補正', rule.rate);
   for (const rule of r.condition_damage ?? []) change('条件成立時の与ダメージ', rule.rate);
@@ -110,8 +124,15 @@ export function skillDetails(data, member, skill) {
   }
   change('歌の効果', r.song_power ?? r.instrument?.song ?? r.song_combo?.rate);
   change('継続回復量', r.regen_power);
-  return { rows, status, description: describeSkillForUI(data, current, learnedSkillLevel(member, skill) || 1),
-    reference: healingSkillReference(data, current) };
+  jobEffectRows(data, current, { add, change, multiplier, percent });
+  const hasStatus = Boolean(status || r.garden?.status || r.stagecraft?.statusAll ||
+    r.stagecraft?.lure || r.tactics_designate?.taunt || r.tactics_gun_normal_paralysis);
+  let description = describeSkillForUI(data, current, learnedSkillLevel(member, skill) || 1);
+  if (status?.id === 'fear') {
+    // 汎用文にある補正前の持続を省き、上の通常敵・ボス別の数値に集約する。
+    description = description.replace(/（(?:基本成功率[\d.]+%、)?\d+行動）|\d+行動の間有効。/g, '');
+  }
+  return { rows, status: hasStatus, description, reference: healingSkillReference(data, current) };
 }
 
 export function openSkillDetails(data, member, skill, opener) {
