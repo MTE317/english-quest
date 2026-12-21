@@ -40,9 +40,17 @@ function party(lv, gear, arena) {
   return structuredClone(parties.get(key));
 }
 const groups = new Map();
-const salt = 1221;
+// Defaults reproduce the #790 sample. Extra runs can vary formation draws and
+// include equal-tier and one-tier-short parties with the same battle seeds.
+const salt = Number(process.env.GEAR_GAP_SEED ?? 1221);
+const draws = Number(process.env.GEAR_GAP_DRAWS ?? 6);
+const gaps = process.env.GEAR_GAPS?.split(',').map(Number)
+  ?? Array.from({length:star-2},(_,i)=>i+2);
+const roles = process.env.GEAR_GAP_ROLES?.split(',');
+assert(Number.isSafeInteger(salt) && Number.isSafeInteger(draws) && draws>0);
+assert(gaps.every(gap=>Number.isInteger(gap) && gap>=0 && gap<star));
 for (const node of data.worldRoutes.nodes.filter(n=>!n.pending && n.rank===star)) {
-  for (const [role,rows] of Object.entries(formations(data,node,6,salt))) {
+  for (const [role,rows] of Object.entries(formations(data,node,draws,salt))) {
     if (!rows.length) continue;
     if (!groups.has(role)) groups.set(role,[]);
     for (const row of rows) groups.get(role).push({site:node.id, ...row});
@@ -55,9 +63,12 @@ if (tier) {
   groups.set('arena',[{site:tier.id,foes}]);
 }
 assert(groups.has('normal'));
+if (roles) assert(roles.every(role=>groups.has(role)));
 for (const [role,rows] of groups) {
   const arena = role==='arena';
-  for (let gear=star-2; gear>=1; gear--) {
+  if (roles && !roles.includes(role)) continue;
+  for (const gap of gaps) {
+    const gear = star-gap;
     const result = {star,role,gear,quality,n:0,wins:0,timeouts:0,questions:0};
     for (let i=0; i<Math.max(count,rows.length); i++) {
       const row = rows[i%rows.length];

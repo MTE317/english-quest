@@ -13,7 +13,11 @@ const data = await loadLiveData();
 const run = {};
 pinEnemyStatPreview(data, run);
 const current = encounterStatsForRun(data, run);
-const previous = encounterStatsForRun(data, { enemyStatRevisions: { ...run.enemyStatRevisions, 1:3, 2:3, 3:5 } });
+const pre790 = {1:4, 2:4, 3:6, 4:2, 5:3, 6:3, 7:3};
+const v10b = encounterStatsForRun(data, {enemyStatRevisions:pre790});
+const beforeLate = encounterStatsForRun(data, {gearGapVersion:1, enemyStatRevisions:pre790});
+const original = {...pre790, 1:3, 2:3, 3:5};
+const previous = encounterStatsForRun(data, {enemyStatRevisions:original});
 
 test('V10b の配置と行動数。レベル、MP、報酬、技、耐性と★4以降を維持する', () => {
   const counts = [];
@@ -23,7 +27,7 @@ test('V10b の配置と行動数。レベル、MP、報酬、技、耐性と★4
     for (const [eliteId, rows] of [[null, profiles], ['elite', elites]]) {
       for (const [id, stats] of Object.entries(rows)) {
         const options = { dungeonId, eliteId };
-        const before = makeEnemy(previous, id, options), after = makeEnemy(current, id, options);
+        const before = makeEnemy(previous, id, options), after = makeEnemy(v10b, id, options);
         for (const [key, value] of Object.entries(stats)) assert.equal(after[key], value, id + '/' + key);
         assert.equal(after.maxHp, stats.hp);
         for (const key of ['lv','mp','maxMp','skillProfile','rewardProfile','weak','resist','immune','statusAffinity']) {
@@ -36,8 +40,8 @@ test('V10b の配置と行動数。レベル、MP、報酬、技、耐性と★4
   }
   assert.deepEqual(counts, [[25,3],[29,2],[37,0]]);
   for (const star of [4,5,6,7]) {
-    assert.equal(current.encounterStatsByStar.get(star), previous.encounterStatsByStar.get(star));
-    assert.equal(current.encounterCombatByStar.has(star), false);
+    assert.equal(v10b.encounterStatsByStar.get(star), previous.encounterStatsByStar.get(star));
+    assert.equal(v10b.encounterCombatByStar.has(star), false);
   }
 });
 
@@ -85,12 +89,16 @@ test('武器、胴・頭・腕の不足を独立に補正。未装備は★1、�
 test('不正な能力版や上書き項目を拒否する', () => {
   const balance = structuredClone(data.balance);
   const clean = { ...data, balance, encounterStatPreview: { ...data.encounterStatPreview,
-    active: previousRevisions(), revisions: new Map([...data.encounterStatPreview.revisions].filter(([k])=>!data.encounterStatPreview.combat.has(k))) } };
-  function previousRevisions() { return {...run.enemyStatRevisions, 1:3, 2:3, 3:5}; }
+    active: original, revisions: new Map([...data.encounterStatPreview.revisions].filter(([k])=>!data.encounterStatPreview.combat.has(k))) } };
+  const late = balance.late_encounter_balance[0].profiles;
+  const id = Object.keys(late)[0], row = late[id];
+  delete late[id];
+  assert.throws(() => installEarlyEncounterBalance(clean), /不足/);
+  late[id] = row;
   balance.early_encounter_balance[0].elites.slime.mp = 50;
-  assert.throws(() => installEarlyEncounterBalance(clean), /序盤の敵能力が不正/);
+  assert.throws(() => installEarlyEncounterBalance(clean), /配置別の敵能力が不正/);
   balance.early_encounter_balance[0].baseRevision = 1;
-  assert.throws(() => installEarlyEncounterBalance(clean), /序盤の敵能力版が不正/);
+  assert.throws(() => installEarlyEncounterBalance(clean), /配置別の敵能力版が不正/);
 });
 
 test('★1〜12の装備不足は2段階で頭打ち。範囲外は等倍', () => {
@@ -108,12 +116,12 @@ test('★1〜12の装備不足は2段階で頭打ち。範囲外は等倍', () =
 });
 
 test('出発時に装備差の適用範囲を固定し、従来の★2〜3と旧遠征の★4以降を維持する', () => {
-  const old = encounterStatsForRun(data,{enemyStatRevisions:run.enemyStatRevisions});
-  for (const [star,rows] of current.encounterStatsByStar) {
+  const old = v10b;
+  for (const [star,rows] of beforeLate.encounterStatsByStar) {
     const dungeonId = data.worldRoutes.nodes.find(n=>n.rank===star && !n.pending).id;
     for (const id of rows.keys()) {
       const before = makeEnemy(old,id,{dungeonId});
-      const after = makeEnemy(current,id,{dungeonId});
+      const after = makeEnemy(beforeLate,id,{dungeonId});
       assert.equal(before.gearGapStar, [2,3].includes(star) ? star : undefined);
       assert.equal(after.gearGapStar, star>1 ? star : undefined);
       if (star>=4) delete after.gearGapStar;
@@ -136,7 +144,7 @@ test('未配置の★8〜12もダンジョンの配置★と闘技場の階級�
 });
 
 test('★4へ出発し、戦闘前と戦闘中に再読込しても装備差の適用状態を維持する', () => {
-  for (const legacy of [false,true]) {
+  for (const version of [0,1,2]) {
     const storage = new MemoryStorage();
     const session = new GameSession({storage});
     const game = createNewGame(data,defaultPartySpecs(data));
@@ -144,10 +152,46 @@ test('★4へ出発し、戦闘前と戦闘中に再読込しても装備差の�
     game.worldJourney.visited.push('28');
     session.startNew(game);
     startRun(data,session,{dungeonId:'map4_ash_foothills',worldStoneId:'map_stone_4',stoneId:'00',seed:37});
-    if (legacy) session.updateRun(r=>{ delete r.gearGapVersion; });
+    if (version<2) session.updateRun(r=>{
+      r.enemyStatRevisions = {...pre790};
+      if (version===0) delete r.gearGapVersion;
+    });
     const battle = startNextBattle(data,new GameSession({storage}));
     assert.ok(battle.enemies.length);
-    for (const e of battle.enemies) assert.equal(e.gearGapStar, legacy ? undefined : 4);
+    for (const e of battle.enemies) {
+      assert.equal(e.gearGapStar, version===0 ? undefined : 4);
+      const expected = makeEnemy(version===2 ? current : beforeLate,e.monsterId,{dungeonId:'map4_ash_foothills'});
+      assert.equal(e.maxHp,expected.maxHp);
+      assert.equal(e.actionCount,expected.actionCount);
+    }
     assert.deepEqual(new GameSession({storage}).run.battle.enemies,battle.enemies);
+  }
+});
+
+test('★4〜7の全154配置で新能力を使用し、Lv・MP・技・報酬・相性・装備差を維持する', () => {
+  assert.deepEqual(run.enemyStatRevisions,{1:4,2:4,3:6,4:3,5:4,6:4,7:4});
+  for (const star of [1,2,3]) {
+    assert.equal(current.encounterStatsByStar.get(star),beforeLate.encounterStatsByStar.get(star));
+    assert.equal(current.encounterCombatByStar.get(star),beforeLate.encounterCombatByStar.get(star));
+  }
+  const counts = [];
+  for (const {star,profiles} of data.balance.late_encounter_balance) {
+    const rows = beforeLate.encounterStatsByStar.get(star);
+    assert.deepEqual(new Set(Object.keys(profiles)),new Set(rows.keys()));
+    counts.push(rows.size);
+    const dungeonId = data.worldRoutes.nodes.find(n=>n.rank===star && !n.pending).id;
+    for (const [id,stats] of Object.entries(profiles)) {
+      const before = makeEnemy(beforeLate,id,{dungeonId});
+      const after = makeEnemy(current,id,{dungeonId});
+      assert.equal(after.maxHp,stats.hp);
+      for (const [k,v] of Object.entries(stats)) assert.equal(after[k],v,id+'/'+k);
+      for (const k of ['lv','mp','maxMp','skillProfile','rewardProfile','weak','resist','strongWeak',
+        'immune','statusAffinity','types','gearGapStar','attackElement']) assert.deepEqual(after[k],before[k],id+'/'+k);
+    }
+  }
+  assert.deepEqual(counts,[45,63,33,13]);
+  for (let rank=1; rank<=5; rank++) {
+    const id = 'job_trial_v2_'+rank;
+    assert.deepEqual(makeEnemy(current,id),makeEnemy(beforeLate,id));
   }
 });
