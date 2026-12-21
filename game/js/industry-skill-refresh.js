@@ -1,3 +1,4 @@
+import { machine as machineBase } from './job-effect-values.js';
 import { playerReactions } from './player-reaction-rules.js';
 // Gen 13 owns these optional payloads; none are in released catalogs.
 export const industryRule=skill=>skill?.effect?.rules?.industry;
@@ -82,7 +83,7 @@ export function resolveIndustrySupport(b,actor,skill,target,action,cm,ctx){
     });
   }
   if(r.deploy){
-    const base=Math.max(1,Math.floor(ctx.maxHp()*.50));
+    const base=Math.max(1,Math.floor(ctx.maxHp()*machineBase.hp));
     a.machine={industry:true,hp:base,maxHp:base,base,remaining:r.turns,mode:'attack',modeBonus:0,grantedClock:b.actionClock};
     if(r.overload)a.machine.overdrive={rate:r.overload*cm,remaining:r.turns,grantedClock:b.actionClock};
   }

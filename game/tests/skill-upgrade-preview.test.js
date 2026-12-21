@@ -174,23 +174,31 @@ test('延長パッシブはLv2から最大MPを増やし、Lv3の強化ととも
   assert.equal(effectiveSkill(data,saved,s).effect.rules.song_extend,2);
 });
 
-test('基本8職の詳細は本人の発動時の性能だけを表示し、未習得・習得済みともに保存情報を変更しない', () => {
-  const base = skills.filter(s => data.jobsById.get(s.job).tier === 'base');
-  assert.equal(new Set(base.map(s => s.job)).size, 8);
-  assert.equal(base.length, 152);
+test('全50職の詳細は本人の発動時の性能だけを表示し、未習得・習得済みともに保存情報を変更しない', () => {
+  assert.equal(new Set(skills.map(s => s.job)).size, 50);
+  assert.equal(skills.length, 849);
   const initial = fresh().party[0];
-  for (const s of base) {
+  for (const s of skills) {
+    let previous;
     const source = structuredClone(s);
     for (let level = 0; level <= skillMaxLevel(s); level++) {
       const member = { ...initial, job:s.job, learned:level ? [s.id] : [], skillLevels:{[s.id]:level} };
       const before = structuredClone(member);
       const { rows, description } = skillDetails(data, member, s);
       const expected = effectiveSkill(data, member, s, { level:level || 1 });
-      assert.equal(description, describeSkillForUI(data, expected, level || 1), s.id);
+      if (rows.some(row => row.label === '恐怖の持続（通常敵）')) {
+        assert.match(description, /恐怖/);
+        assert.doesNotMatch(description, /3行動/);
+      } else assert.equal(description, describeSkillForUI(data, expected, level || 1), s.id);
       assert.equal(rows.find(row => row.label === '消費MP')?.value,
         s.kind === 'passive' ? undefined : String(skillMp(data, member, s)), s.id);
       assert.doesNotMatch(JSON.stringify(rows), /NaN|Infinity|undefined|強化内容|Lv|AP/);
       if (!s.effect.dual_wield_types) assert.ok(rows.length > 0, s.name);
+      assert.ok(rows.every(row => row.label && row.value), s.id);
+      assert.equal(new Set(rows.map(row => row.label)).size, rows.length, s.id);
+      if (level === 1) assert.deepEqual(rows, previous, s.id);
+      if (level > 1) assert.notDeepEqual(rows, previous, s.id + ' Lv' + level);
+      previous = rows;
       assert.deepEqual(member, before);
     }
     assert.deepEqual(s, source);
@@ -226,4 +234,31 @@ test('能力値の増減・確率の加算幅・条件付き効果・代償の�
   assert.equal(values('闘気暴走').HP消費, '最大HPの5%');
   assert.equal(values('報復の一撃').護衛直後の基礎威力, '1.8倍');
   assert.equal(values('再生の聖域')['継続回復（1回分）'], '0.4倍');
+});
+
+test('追加職の詳細は固有効果・倍率・消費・補正を区別し、内部の上限値や重複参照を表示しない', () => {
+  const values = id => {
+    const s = lookup(id);
+    const member = { ...initial, job:s.job };
+    return Object.fromEntries(skillDetails(data, member, s).rows.map(r => [r.label, r.value]));
+  };
+  const initial = fresh().party[0];
+  assert.equal(values('dragoon-A02').跳躍威力, '2.4倍');
+  assert.equal(values('dark_knight-A01').HP消費, '最大HPの10%');
+  assert.equal(values('dark_knight-A03')['恐怖の持続（通常敵）'], '2行動');
+  assert.equal(values('ninja-U01')['基礎威力（全段合計）'], '3.2倍');
+  assert.equal(values('executioner-A07')['敵HP30%以下の倍率'], '1.5倍');
+  assert.equal(values('apothecary-U01').治療数, '対象すべて');
+  assert.equal(values('dancer-A09')['守りの舞の後・回避率'], '+10pt');
+  assert.equal(values('cook-P06').初巡の素早さ, '-30%');
+  assert.equal(values('necromancer-A02').魂の消費, '1個');
+  assert.equal(values('merchant-A05').次の消費MP, '-50%');
+  assert.equal(values('astrologer-U01').全体攻撃の基礎威力, '2倍');
+  assert.equal(values('gambler-A02').成功時の基礎威力, '2.4倍');
+  assert.equal(values('gambler-A02').失敗時の基礎威力, '0.6倍');
+  assert.deepEqual(values('gambler-P06'), { 会心ダメージ:'+40%', 非会心ダメージ:'-25%' });
+  assert.equal(values('machinist-A01').毎巡の基礎威力, '0.4倍');
+  assert.equal(values('machinist-A08').機械の耐久消費, '最大耐久の20%');
+  assert.equal(values('demon_lord-P06').攻撃魔法の消費MP, '+30%');
+  assert.equal(values('saint-U01').蘇生時のHP, '最大HPの50%');
 });

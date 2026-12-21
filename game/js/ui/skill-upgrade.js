@@ -23,13 +23,13 @@ const units = {
 const orderLabels = {
   damage: '次の攻撃強化', guard: '次の被ダメージ軽減', speed: '次巡の素早さ上昇',
   exploit: '弱体時の攻撃強化', partyDamage: '全員の攻撃強化', partyGuard: '全員の被ダメージ軽減',
-  decisive: '攻撃・回復の強化', dex: '器用さ上昇',
+  ultimate: '全員の攻撃・回復の強化', decisive: '攻撃・回復の強化', dex: '器用さ上昇',
 };
 function labelFor(key, skill) {
   const rules = skill.effect.rules;
   if (key === 'm' && ['heal', 'heal_all'].includes(skill.kind)) return '基本回復量';
   if (key === 'tactics_order.rate') return orderLabels[rules.tactics_order.type];
-  if (key === 'horizon.rate' && rules.horizon.mp === 'discount') return 'MP軽減率';
+  if (key === 'horizon.rate' && ['discount', 'ticket'].includes(rules.horizon.mp)) return 'MP軽減率';
   if (key === 'st.1' && skill.effect.st[0] === 'bleed') return '出血の基本付与率';
   return upgradeLabels[key];
 }
@@ -46,6 +46,13 @@ function numbers(effect) {
     if (k !== 'levels') visit(value, k === 'rules' ? '' : k);
   }
   return result;
+}
+
+// 強化比較と性能詳細で表示名・数値パス・単位を共有する。詳細にはLv1比に変換する前の値を渡す。
+export function* skillEffectMetrics(skill) {
+  for (const [key, value] of numbers(skill.effect)) {
+    yield { key, value, label: labelFor(key, skill), unit: units[key], multiplier: relative.has(key) };
+  }
 }
 
 function percent(rate) {

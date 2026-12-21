@@ -1,5 +1,5 @@
-import { skillUpgradeView } from '../ui/skill-upgrade.js?v=skill-stats-1';
-import { openSkillDetails } from '../ui/skill-details.js?v=skill-stats-1';
+import { skillUpgradeView } from '../ui/skill-upgrade.js?v=all-skill-stats-1';
+import { openSkillDetails } from '../ui/skill-details.js?v=all-skill-stats-1';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
@@ -668,7 +668,7 @@ function showSkills(index, jobId, skillId, message = '') {
       el('div', { class: 'skill-learning-footer' },
         ap != null ? el('span', { class: 'small muted skill-learning-cost' }, `${costLabel} AP ${ap}`) : null,
         el('div', { class: 'skill-learning-actions' },
-          skill && data.jobsById.get(skill.job)?.tier === 'base'
+          skill && data.jobsById.has(skill.job)
             ? el('button', { type: 'button', class: 'skill-details-open', 'aria-haspopup': 'dialog',
               onclick: event => openSkillDetails(data, member, skill, event.currentTarget) }, '詳細') : null,
           state ? el('span', { class: `skill-learning-state${status ? ' learned' : ''}` }, state)
