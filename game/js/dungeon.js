@@ -313,6 +313,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     }
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision,
+      lateRestVersion: 1,
       worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...activeWorldEnemyCombatRules(data),
       ...(rarityFirstActive(data) ? {rarityCrystalDrops:crystalDropSnapshot(data),dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
@@ -782,6 +783,24 @@ export function afterBattle(data, session, updateTown) {
 }
 
 /** 次の戦闘へ進める（階の終わり・帰還ポイント・いちばん奥） */
+// キーは休息後に挑む戦闘番号。出発済みの遠征には追加しない。
+const lateRestStops = {
+  map4_primeval_dragon_den: [4, 7, 9],
+  map5_sector_zero: [4, 7, 10],
+};
+
+export function lateRestStop(run) {
+  if (run.worldVersion !== 2 || run.lateRestVersion !== 1 || run.battleIndex !== 0) return null;
+  const stops = lateRestStops[run.dungeonId];
+  if (!stops?.includes(run.floor)) return null;
+  const last = run.floor === stops.at(-1);
+  return {
+    hp: last ? 50 : 35,
+    mp: last ? 40 : 25,
+    canReturn: run.dungeonId === 'map5_sector_zero' && run.floor === 4,
+  };
+}
+
 function advance(data, game, run) {
   const row = runFloorRow(data, run);
   run.battleIndex += 1;
@@ -798,7 +817,17 @@ function advance(data, game, run) {
       if (!run.worldVersion) resolveExploration(data, game, run, row.floor, calendarOf(data, game.day).season?.id, seededRng, receiveLoot);
       run.floor += 1;
       run.battleIndex = 0;
-      run.state = row.returnPointAfter ? 'return_point' : 'ready';
+      // 勝利の精算と同時に一度だけ回復。逃走・画面再表示・セーブ再開では再適用しない。
+      const rest = lateRestStop(run);
+      if (rest) {
+        for (const m of game.party) {
+          if (m.hp <= 0) continue;
+          const hp = maxHp(data, m), mp = maxMp(data, m);
+          m.hp = Math.min(hp, m.hp + Math.round(hp * rest.hp / 100));
+          m.mp = Math.min(mp, m.mp + Math.round(mp * rest.mp / 100));
+        }
+      }
+      run.state = row.returnPointAfter || rest?.canReturn ? 'return_point' : 'ready';
     }
   } else run.state = 'ready';
   if (run.pendingLoot.length) { run.afterLoot = run.state; run.state = 'loot'; }
@@ -836,7 +865,8 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
   const run = session.run;
   if (!run) throw new Error('遠征中ではありません');
   if (run.battle) throw new Error('戦闘中は帰還できません');
-  if (run.worldVersion === 2 && (useItem ? !data.balance?.alchemy_v2?.enabled && run.worldLayout !== 'map1' : run.state !== 'cleared')) {
+  const atStop = run.state === 'return_point' && lateRestStop(run)?.canReturn;
+  if (run.worldVersion === 2 && (useItem ? !data.balance?.alchemy_v2?.enabled && run.worldLayout !== 'map1' : run.state !== 'cleared' && !atStop)) {
     throw new Error('踏破後にだけ町へ帰還できます');
   }
   if (run.worldVersion === 1 && !useItem && !run.worldArrival) throw new Error('町への出口か帰還の道具が必要です');
