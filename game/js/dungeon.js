@@ -784,14 +784,20 @@ export function afterBattle(data, session, updateTown) {
 
 /** 次の戦闘へ進める（階の終わり・帰還ポイント・いちばん奥） */
 // キーは休息後に挑む戦闘番号。出発済みの遠征には追加しない。
-const lateRestStops = {
-  map4_primeval_dragon_den: [4, 7, 9],
-  map5_sector_zero: [4, 7, 10],
-};
+const lateRestStops = new Map([
+  ['map4_primeval_dragon_den', [4, 7, 9]],
+  ['map5_sector_zero', [4, 7, 10]],
+]);
+
+export function restStopGuide(dungeonId) {
+  if (!lateRestStops.has(dungeonId)) return '';
+  const rest = '3戦目と6戦目の後、最終戦の直前に休息。';
+  return dungeonId === 'map5_sector_zero' ? rest + '3戦目の後は羽なしで町へ帰れます。' : rest;
+}
 
 export function lateRestStop(run) {
   if (run.worldVersion !== 2 || run.lateRestVersion !== 1 || run.battleIndex !== 0) return null;
-  const stops = lateRestStops[run.dungeonId];
+  const stops = lateRestStops.get(run.dungeonId);
   if (!stops?.includes(run.floor)) return null;
   const last = run.floor === stops.at(-1);
   return {

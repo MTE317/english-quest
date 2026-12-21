@@ -13,9 +13,9 @@ import { BattleSettlementSaveError, GameSession, isRetiredTrialRun } from '../sa
 import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
-  lateRestStop, returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
+  lateRestStop, restStopGuide, returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=late-rest-1';
+} from '../dungeon.js?v=region-warps-1';
 import { backpackSummary, addItem } from '../loot.js?v=affix-transfer-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=ultimate-rarity-2';
 import { createBattleView } from '../ui/battle-view.js?v=affix-transfer-1';
@@ -268,6 +268,7 @@ function showJourneyDeparture(message) {
       onStone: id => { state.stoneId = id; state.dungeonId = null; showJourneyDeparture(); },
       onDungeon: id => { state.dungeonId = id; showJourneyDeparture(); } }),
     node ? el('div', { class: 'panel departure-plan' },
+      restStopGuide(node.id) ? el('p', { class: 'small' }, restStopGuide(node.id)) : null,
       el('label', {}, '学習する教材', lessonSelect), ...incenseFields, data.balance?.alchemy_v2?.enabled?alchemyDepartureFields(game,state,node):lureField, data.balance?.alchemy_v2?.enabled?null:dropIncenseField(game, state)) : null,
     el('details', { class: 'panel' }, el('summary', {}, '仲間の状態'), partyPanel()),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null);

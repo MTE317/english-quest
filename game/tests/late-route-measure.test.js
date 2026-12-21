@@ -46,7 +46,7 @@ function updateGear(g, rng) {
 function visit(session, node, seed, current, bank, stats) {
   const {id:dungeonId,key,region} = node;
   startRun(data,session,{dungeonId,worldStoneId:'map_stone_'+region,stoneId:'00',seed,quizState:{asked:0}});
-  if (!current) session.updateRun(r=>{delete r.lateRestVersion;});
+  if (!current) session.updateRun(r=>{delete r.lateRestVersion; r.enemyStatRevisions[node.rank]=4;});
   while (session.run) {
     flushPendingLoot(data,session);
     const r = session.run;
@@ -106,6 +106,7 @@ for (const key of ['36','45']) {
           visit(session,node,seedFor('gear',key,i,j),true,true,stats);
           updateGear(session.game,rng);
         }
+        stats.enhanced = (stats.enhanced??0) + session.game.party.flatMap(m=>Object.values(m.equip)).filter(x=>starOf(x)===star && x.enh>0).length;
         stats.slots += session.game.party.flatMap(m=>Object.values(m.equip)).filter(x=>starOf(x)===star).length;
       }
       visit(session,node,seedFor('route',key,i),mode!=='before',false,stats);
