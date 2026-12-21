@@ -164,6 +164,18 @@ async function checkAllJobDetails(page, warrior, state) {
       await page.keyboard.press('Escape');
       await modal.waitFor({state:'detached'});
       assert.ok(await open.evaluate(el=>el===document.activeElement));
+      const beforeLoadout = (await state()).game.party[0];
+      await page.locator('.member-skill-tabs').getByRole('button',{name:'セット'}).click();
+      const actions = page.locator('.skill-loadout-layout .shop-actions');
+      const inspect = actions.getByRole('button',{name:'詳細',exact:true});
+      await inspect.click();
+      assert.deepEqual((await stats(modal)).slice(0,4),['基礎威力','1.32倍','消費MP',mp]);
+      await modal.getByRole('button',{name:'閉じる'}).click();
+      await modal.waitFor({state:'detached'});
+      assert.ok(await inspect.evaluate(el=>el===document.activeElement));
+      assert.ok(await actions.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      assert.deepEqual((await state()).game.party[0],beforeLoadout);
+      await page.locator('.member-skill-tabs').getByRole('button',{name:'習得'}).click();
       await page.locator('.skill-category > summary').filter({hasText:/^パッシブ$/}).click();
       await page.getByRole('button',{name:/^武芸の基礎、/}).click();
       await open.click();
