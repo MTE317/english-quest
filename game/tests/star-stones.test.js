@@ -18,21 +18,27 @@ const fresh=()=>{const g=createNewGame(data,defaultPartySpecs(data));g.rank='S';
 test('全10段の必要数・100%成功・分解の実投入50%還元',()=>{
   const g=fresh(), gear=makeGear(g,'sword_t4',{rarity:'rare'});
   g.storage.gear.push(gear);
-  g.storage.materials={[starStoneId(2)]:54,mana_star_2:10,enchant_powder:5};
+  g.storage.materials={[starStoneId(2)]:54,mana_star_2:15,enchant_powder:5};
+  let remaining=15;
   for(const count of [2,3,4,4,5,5,6,7,8,10]){
     const q=enhanceQuote(data,g,gear);
     assert.equal(q.stone.count,count);
     assert.equal(q.odds,1);
     assert.equal(q.basicMaterials,null);
+    const mana=[1,0,2,0,3,0,4,0,0,5][gear.enh];
+    assert.equal(q.mana?.count??0,mana);
+    remaining-=mana;
     enhance(data,g,gear,()=>{throw Error('確定強化で乱数を使わない');});
+    assert.equal(g.storage.materials.mana_star_2??0,remaining);
   }
   assert.equal(gear.enh,10);
   assert.equal(g.storage.materials[starStoneId(2)],undefined);
-  assert.equal(g.storage.materials.mana_star_2,10);
+  assert.equal(g.storage.materials.mana_star_2,undefined);
   assert.deepEqual(bulkDismantleYield(data,[gear]).stones,{[starStoneId(2)]:29});
   dismantle(data,g,gear);
   assert.equal(g.storage.materials[starStoneId(2)],29);
   assert.equal(g.storage.materials.enchant_powder,5);
+  assert.equal(g.storage.materials.mana_star_2,undefined);
 });
 
 test('同★優先、下位石は実消費した★で還元。所持不足・支払変更は無変更',()=>{
@@ -47,7 +53,13 @@ test('同★優先、下位石は実消費した★で還元。所持不足・�
   assert.deepEqual(starStonePlan(g,q.stone).payment,{[starStoneId(2)]:1,[starStoneId(1)]:3});
   assert.equal(availableStones(g,q.stone),2);
   assert.throws(()=>enhance(data,g,gear,()=>0,{expectedStonePayment:{[starStoneId(2)]:2}}),/消費内容/);
+  g.storage.materials.mana_star_1=50;
+  const snapshot=structuredClone(g);
+  assert.throws(()=>enhance(data,g,gear,()=>0),/魔素/);
+  assert.deepEqual(g,snapshot);
+  g.storage.materials.mana_star_2=1;
   enhance(data,g,gear,()=>0);
+  assert.equal(g.storage.materials.mana_star_1,50);
   assert.deepEqual(bulkDismantleYield(data,[gear]).stones,{[starStoneId(2)]:2,[starStoneId(1)]:1});
   assert.equal(g.storage.materials[starStoneId(3)],99);
 });
@@ -80,6 +92,7 @@ test('学習報酬は新石に切替、保存後も支払履歴を維持する',
   assert.equal(drawStudyReward(g,data,config,'stone',()=>0).id,starStoneId(1));
   const gear=makeGear(g,'sword_t2',{rarity:'common'});
   g.storage.gear.push(gear);g.storage.materials[starStoneId(1)]=2;
+  g.storage.materials.mana_star_1=1;
   enhance(data,g,gear,()=>0);
   const storage=new MemoryStorage(),s=new GameSession({storage});
   s.startNew(g);

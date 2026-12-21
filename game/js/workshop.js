@@ -1,3 +1,4 @@
+import { enhancementMana } from './mana.js';
 import { rarityFirstGear, rarityFirstQuality, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=ultimate-rarity-2';
 import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots, additionalAffixV2Candidates, rollAdditionalAffixV2, effectFamily, affixV2CommonBasis, affixV2Sample } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
@@ -189,7 +190,8 @@ export function enhanceQuote(data, game, gear) {
   const odds = stone.star ? 1 : Math.min(1, Number(row.success_rate) + (rule?.pityPerFailure ?? 0.05) * (gear.enhanceFailures ?? 0));
   const unlocked = Number(row.to_level) <= cap;
   const basicMaterials = stone.star ? null : enhanceBasicMaterials(data, game, def, Number(row.to_level));
-  return { def, row, stone, price, odds, unlocked, basicMaterials };
+  const mana = stone.star ? enhancementMana(data, game, stone.star, Number(row.to_level)) : null;
+  return { def, row, stone, price, odds, unlocked, basicMaterials, mana };
 }
 
 export function enhance(data, game, gear, rng, { lowerBasicCount, expectedStonePayment } = {}) {
@@ -208,7 +210,10 @@ export function enhance(data, game, gear, rng, { lowerBasicCount, expectedStoneP
       if (!Number.isSafeInteger(total) || total<count) throw new Error('強化の投入履歴が不正です。');
       history[id]=total;
     }
-    pay(game,price,payment);
+    const { mana } = quote;
+    if (mana?.missing) throw Error(`★${mana.star}の魔素があと${mana.missing}個必要です。`);
+    // 全素材を一括で決済。分解還元の履歴には石だけを記録する。
+    pay(game, price, mana ? { ...payment, [mana.id]: mana.count } : payment);
     gear.enhancePaidStarStones=history;
     gear.enh=Number(row.to_level);
     gear.enhanceFailures=0;

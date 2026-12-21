@@ -97,7 +97,7 @@ test('G制のジョブ解放は魔素を消費せず、旧モードだけ魔素�
   assert.deepEqual(jobGame.storage.materials,{});
 });
 
-test('新強化は同★の石と下位★の代用だけで確定成功、魔素は消費しない', () => {
+test('＋5は同★の魔素3個を併用し、下位石代用・確定成功・G費用を維持', () => {
   const data=dataForRefresh(), old=dataForRefresh(false);
   const game={rank:'C',party:[],gold:10000,storage:{materials:{mana_star_2:4,enhancement_stone_star_2:2,enhancement_stone_star_1:9}}};
   const gear=makeGear(game,'sword_t4',{enh:4});
@@ -115,7 +115,7 @@ test('新強化は同★の石と下位★の代用だけで確定成功、魔�
   enhance(data,game,gear,()=>{throw Error('確定成功は抽選しない');});
   assert.equal(game.gold,8950);
   assert.equal(gear.enh,5);
-  assert.deepEqual(game.storage.materials,{mana_star_2:4});
+  assert.deepEqual(game.storage.materials,{mana_star_2:1});
   assert.deepEqual(gear.enhancePaidStarStones,{enhancement_stone_star_2:2,enhancement_stone_star_1:9});
 });
 

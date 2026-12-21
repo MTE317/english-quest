@@ -1,4 +1,6 @@
 import { jobSpecialtyView } from './job-specialties-view.js?v=affix-transfer-1';
+import { MANA_RATIO, manaExchangeStars, exchangeMana } from '../mana.js';
+import { manaMaterialId } from '../drop-refresh-materials.js?v=mana-drop-rate-1';
 import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js?v=player-support-1';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=ultimate-rarity-2';
@@ -24,7 +26,7 @@ import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=ultimate-rarity-2';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=affix-transfer-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes, qualityCrystalBlockReason, promotionQuote, promoteGearRarity, transferSourceBlockReason, transferableAffixKeys, affixTransferOptions, affixTransferQuote, transferAffix } from '../workshop.js?v=affix-transfer-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes, qualityCrystalBlockReason, promotionQuote, promoteGearRarity, transferSourceBlockReason, transferableAffixKeys, affixTransferOptions, affixTransferQuote, transferAffix } from '../workshop.js?v=mana-1';
 import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=town-recovery-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=ultimate-rarity-2';
@@ -298,16 +300,58 @@ function essenceExchangeView(data, g, act, essences, owned) {
   return section;
 }
 
+function manaExchangeView(data, game, selection, act, stars) {
+  const owned = star => game.storage.materials[manaMaterialId(star)] ?? 0;
+  const star = stars.includes(selection.manaStar) ? selection.manaStar
+    : stars.find(s => owned(s) >= MANA_RATIO) ?? stars[0];
+  const max = Math.floor(owned(star) / MANA_RATIO);
+  const field = el('input', { type:'number', inputmode:'numeric', min:1, max, step:1,
+    value:max ? 1 : '', disabled:!max, class:'select' });
+  const preview = el('p', { class:'small', 'aria-live':'polite' });
+  const submit = btn('交換する', () => {
+    const amount = Number(field.value);
+    if (!Number.isSafeInteger(amount) || amount < 1 || amount > max) return;
+    if (!confirm(`★${star}の魔素${amount * MANA_RATIO}個を★${star+1}の魔素${amount}個に交換しますか？ 元には戻せません。`)) return;
+    selection.manaStar = star;
+    act(g => exchangeMana(data, g, star, amount));
+  });
+  function update() {
+    const amount = Number(field.value);
+    submit.disabled = !Number.isSafeInteger(amount) || amount < 1 || amount > max;
+    render(preview, !max ? `交換には★${star}の魔素があと${MANA_RATIO - owned(star)}個必要です。`
+      : submit.disabled ? `1〜${max}の整数を入力してください。`
+      : `★${star}　${owned(star)} → ${owned(star) - amount * MANA_RATIO}個　／　★${star+1}　${owned(star+1)} → ${owned(star+1) + amount}個`);
+  }
+  field.addEventListener('input', update);
+  update();
+  const card = el('section', { class:'panel mana-exchange' });
+  const change = value => {
+    selection.manaStar = Number(value);
+    const next = manaExchangeView(data, game, selection, act, stars);
+    card.replaceWith(next);
+    next.querySelector('select')?.focus({preventScroll:true});
+  };
+  render(card, heading('魔素交換'),
+    el('p', {class:'small'}, `魔素${MANA_RATIO}個で1つ上の★の魔素1個に交換できます。無料・逆交換不可。`),
+    select('交換元 ', stars.map(s => [s, `★${s} → ★${s+1}（所持${owned(s)}個）`]), change, star),
+    el('div', {class:'row'}, el('label', {class:'small'}, `受け取る★${star+1}の個数 `, field),
+      btn('最大', () => { field.value = String(max); update(); }, !max)),
+    preview, submit);
+  return card;
+}
+
 export function itemShopWithWorkbench(data, game, selection, act) {
   const tabs = [['shop','道具屋'], ['alchemy','調合台'],
     ['essence','エッセンス交換']];
+  const stars = manaExchangeStars(data);
+  if (stars.length) tabs.push(['mana','魔素交換']);
   const deck = el('section', { class: 'shop-view item-shop-services', 'aria-label': '道具屋の施設' });
   const isTrade = mode => mode === 'buy' || mode === 'sell';
   // Keep the previous trade mode, selected item, category and page when visiting another service.
   const trade = selection.trade ??= {};
   if (!isTrade(trade.mode) && isTrade(selection.mode)) trade.mode = selection.mode;
   trade.mode = isTrade(trade.mode) ? trade.mode : 'buy';
-  const current = () => ['alchemy','essence'].includes(selection.mode) ? selection.mode : 'shop';
+  const current = () => tabs.some(([id]) => id === selection.mode) ? selection.mode : 'shop';
   function draw(focus = false) {
     const active = current();
     const choose = id => {
@@ -316,6 +360,7 @@ export function itemShopWithWorkbench(data, game, selection, act) {
     };
     const content = active === 'shop' ? itemShopView(data, game, trade, act)
       : active === 'alchemy' ? alchemyView(data, game, act, selection)
+      : active === 'mana' ? manaExchangeView(data, game, selection, act, stars)
       : materialConversionView(data, game, act);
       render(deck, sectionTabs({ id:'item-shop-tab', label:'道具屋の施設', tabs, active,
       panelId:'item-shop-content', onSelect:choose }),
@@ -621,6 +666,8 @@ export function workshopView(data, g, act, rng, selection) {
     }
     const stonePlan=upgrade?.stone?.star ? starStonePlan(g,upgrade.stone) : null;
     const stonePlanText=stonePlan ? materialPaymentText(data,stonePlan.payment) : '';
+    const mana = upgrade?.mana;
+    const manaText = mana ? `★${mana.star}の魔素 ${mana.count}個` : '';
     const basic = upgrade?.basicMaterials;
     let basicPayment = basic?.options[0];
     const paymentText = el('p', { class: 'small' }, basicPayment
@@ -670,15 +717,18 @@ export function workshopView(data, g, act, rng, selection) {
       })()) : el('p', { class: 'small muted' }, upgrade?.reason ?? '強化上限 +10'),
       stonePlan ? el('p',{class:stonePlan.missing?'error small':'small'},stonePlan.missing
         ? `強化石があと${stonePlan.missing}個分足りません。` : `消費：${stonePlanText}`) : null,
+      mana ? el('p', {class:mana.missing ? 'error small' : 'small'},
+        `消費：${manaText}（所持${mana.owned}個・分解時の返却なし）`,
+        mana.missing ? ` あと${mana.missing}個必要です。` : null) : null,
       basicMaterials,
       btn('強化する', () => {
         if (stonePlan && Object.keys(stonePlan.payment).some(id=>id!==upgrade.stone.id)
-          && !confirm(`下位★の強化石を含め、${stonePlanText}を消費しますか？`)) return;
+          && !confirm(`下位★の強化石を含め、${[stonePlanText, manaText].filter(Boolean).join('、')}を消費しますか？`)) return;
         act((game) => enhance(data, game, currentGear(game, item.uid), rng(),
           { lowerBasicCount: basicPayment?.lowerCount, expectedStonePayment:stonePlan?.payment }));
       },
         !upgrade?.unlocked || g.gold < upgrade.price || availableStones(g, upgrade.stone) < upgrade.stone.count
-        || Boolean(basic && !basicPayment)),
+        || Boolean(mana?.missing) || Boolean(basic && !basicPayment)),
       ] : []),
       selection.tab === 'dismantle' ? (inStorage && item.locked ? el('p',{class:'small muted'},'保護中の装備は分解できません。パーティーの所持品で保護を解除できます。')
         : inStorage ? btn(`分解する（${salvage}）`, () => {
