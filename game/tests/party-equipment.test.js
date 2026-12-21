@@ -238,10 +238,15 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     vm.runInContext([
       section('function updateParty(', 'function renderPartyTabs('),
       section('function gearLabel(', 'function memberBanner('),
-      section('function showLoadout(', 'function showSkills('),
+      section('function skillDetailsButton(', 'function showSkills('),
       section('const attackPreviewLabels', '// ---------------- 動作確認用'),
     ].join('\n'),context);
     context.showLoadout(0,'passives','','gladiator_P06');
+    let preview;
+    context.openSkillDetails = (_data, target, skill) => { preview = skill; assert.equal(target, member); };
+    one(view,buttonText('詳細')).click();
+    assert.equal(preview, data.skills.get('gladiator_P06'));
+    assert.equal(member.equip.offhand, sub);
     one(view,buttonText('取り外す')).click();
     assert.match(one(view,n=>n.getAttribute('role')==='status').textContent,/所持品に戻しました.*二刀流/);
     assert.equal(member.equip.offhand,null);assert.equal(game.storage.gear[0],sub);
