@@ -158,10 +158,10 @@
       "description": "武器攻撃技能の消費MPを減らす。",
       "effect": {"weapons":[],"rules":{"mp_save":[{"tag":"weapon","rate":0.15}]}},
       "levels": [
-        {"ap":10,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.158}]}}},
-        {"ap":15,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.166}]}}},
-        {"ap":25,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.174}]}}},
-        {"ap":35,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.19}]}}}
+        {"ap":10,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.17}]}}},
+        {"ap":15,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.19}]}}},
+        {"ap":25,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.21}]}}},
+        {"ap":35,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.25}]}}}
       ]
     },
     {

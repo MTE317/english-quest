@@ -1,0 +1,104 @@
+import { effectiveSkill, learnedSkillLevel, skillMaxLevel } from '../growth.js?v=ultimate-rarity-2';
+import { skillMp } from '../battle.js?v=ultimate-rarity-2';
+import { upgradeLabels } from './skill-upgrade-labels.js';
+import { el } from '../dom.js?v=skill-growth-2';
+
+// 攻撃・回復等の式に使う強さは、係数を直接見せず同じ技能のLv1を100%とする。
+const relative = new Set([
+  'm', 'arcana_barrier.m', 'blessing.counter.m', 'blessing.m', 'counter.m', 'evasion_counter',
+  'garden.heal', 'garden.mark.m', 'garden.regen.m', 'garden.reserveHeal', 'heal_ally_after_attack',
+  'horizon.m', 'horizon.petHeal', 'horizon_pet_normal_follow', 'industry.repair', 'industry.shield',
+  'jump.m', 'kill_followup.m', 'legendFirst.counter', 'legendFirst.heal', 'legendFirst.magicShield',
+  'legendFirst.shield', 'normal_follow_up.multiplier', 'regen.m', 'sea_bleed_follow', 'song_end.heal',
+  'sovereign.elementShield', 'sovereign.shield', 'sovereign_passive.partyFollowup',
+  'stagecraft.puppetShield', 'stagecraft.repairM', 'support_refresh.barrier.m', 'support_refresh.regen',
+  'tactics_shield_counter', 'unacted_followup',
+]);
+const units = {
+  'arcana_cure.limit': '種類', cure_limit: '種類', 'support_refresh.count': '種類', 'clones.count': '回',
+  'garden_passive.regenTurns': '回', 'garden.extend': '行動', 'garden_passive.mealTurns': '行動',
+  'garden_passive.debuffTurns': '行動', 'support_refresh.fieldTurns': '行動',
+  'support_refresh.statusTurns': '行動', sea_enchant_extend: '行動', song_extend: '巡／行動',
+};
+const orderLabels = {
+  damage: '次の攻撃強化', guard: '次の被ダメージ軽減', speed: '次巡の素早さ上昇',
+  exploit: '弱体時の攻撃強化', partyDamage: '全員の攻撃強化', partyGuard: '全員の被ダメージ軽減',
+  decisive: '攻撃・回復の強化', dex: '器用さ上昇',
+};
+function labelFor(key, skill) {
+  const rules = skill.effect.rules;
+  if (key === 'm' && ['heal', 'heal_all'].includes(skill.kind)) return '基本回復量';
+  if (key === 'tactics_order.rate') return orderLabels[rules.tactics_order.type];
+  if (key === 'horizon.rate' && rules.horizon.mp === 'discount') return 'MP軽減率';
+  if (key === 'st.1' && skill.effect.st[0] === 'bleed') return '出血の基本付与率';
+  return upgradeLabels[key];
+}
+
+function numbers(effect) {
+  const result = new Map();
+  function visit(obj, path) {
+    if (typeof obj === 'number') result.set(path, obj);
+    else if (obj && typeof obj === 'object') {
+      for (const [k, value] of Object.entries(obj)) visit(value, path ? path + '.' + k : k);
+    }
+  }
+  for (const [k, value] of Object.entries(effect)) {
+    if (k !== 'levels') visit(value, k === 'rules' ? '' : k);
+  }
+  return result;
+}
+
+function percent(rate) {
+  return Number((rate * 100).toFixed(3)) + '%';
+}
+
+export function upgradePreview(data, member, skill) {
+  const level = learnedSkillLevel(member, skill);
+  if (!level || level >= skillMaxLevel(skill)) return null;
+  // skillMp は本人の習得Lvで再解決する。仮のメンバーにして装備とパッシブの補正も揃える。
+  const after = { ...member, skillLevels: { ...member.skillLevels, [skill.id]: level + 1 } };
+  const first = numbers(effectiveSkill(data, member, skill, { level: 1 }).effect);
+  const currentSkill = effectiveSkill(data, member, skill);
+  const nextSkill = effectiveSkill(data, after, skill);
+  const current = numbers(currentSkill.effect), next = numbers(nextSkill.effect);
+  const rows = [];
+  let indexed = false, mpRate = false;
+  for (const key of new Set([...current.keys(), ...next.keys()])) {
+    const a = current.get(key) ?? 0, b = next.get(key) ?? 0;
+    if (a === b) continue;
+    // 蘇生と反撃には同じ値の参照先が2つある。
+    if (key === 'rate' && next.has('sovereign.revive')) continue;
+    if (key === 'weapon_counter_bonus' && next.has('mod.counter_power')) continue;
+    const label = labelFor(key, nextSkill);
+    if (!label) continue;
+    const index = relative.has(key) && first.get(key);
+    const format = value => units[key] ? Math.floor(value) + units[key] : percent(index ? value / index : value);
+    const before = format(a), improved = format(b);
+    if (before === improved) continue;
+    indexed ||= Boolean(index);
+    mpRate ||= label.includes('MP軽減');
+    rows.push({ label: label + (index ? '※' : ''), before, after: improved });
+  }
+  if (skill.kind !== 'passive') {
+    const before = skillMp(data, member, skill), improved = skillMp(data, after, skill);
+    if (before === improved && currentSkill.mp !== nextSkill.mp) {
+      rows.push({ label: '基礎消費MP', before: String(currentSkill.mp), after: String(nextSkill.mp) });
+    }
+    rows.push({ label: '消費MP', before: String(before), after: String(improved) });
+  }
+  return { level, rows, indexed, mpRate };
+}
+
+export function skillUpgradeView(data, member, skill) {
+  const preview = upgradePreview(data, member, skill);
+  if (!preview) return null;
+  const { level, rows, indexed, mpRate } = preview;
+  return el('div', { class: 'skill-comparison' },
+    el('div', { class: 'skill-compare-line skill-compare-head' },
+      el('span', {}, '強化内容'), el('span', {}, 'Lv' + level), el('span', {}, '→'), el('span', {}, 'Lv' + (level + 1))),
+    rows.map(row => el('div', { class: 'skill-compare-line' },
+      el('span', {}, row.label), el('span', {}, row.before), el('span', {}, '→'),
+      el('strong', { class: row.before === row.after ? '' : 'skill-improved' }, row.after))),
+    indexed ? el('p', { class: 'small muted' }, '※ この技能のLv1を100%とした強さ') : null,
+    mpRate ? el('p', { class: 'small muted' }, '軽減上限や端数の切り上げで消費MPが変わらない場合があります。') : null);
+}

@@ -28,6 +28,7 @@ function fixture(options = {}) {
     skillWeaponText: () => options.equipment ?? '条件なし',
     healingSkillReference: () => '',
     skillMp: () => options.mp ?? 15,
+    skillUpgradeView: () => '強化内容 Lv1 → Lv2 消費MP 15 → 15',
     skillCostLabel: skill => skill.isFinal ? '奥義専用枠' : '枠2',
     skillIcon: () => 'icon',
     describeSkillForUI: () => '敵1体に中威力の光属性魔法。',
@@ -108,7 +109,7 @@ test('習得済み・最大Lvでは操作を出さず、強化時は次のAPと�
   assert.equal(learned.button(), undefined);
   const upgrade = fixture({ learned: true });
   upgrade.skill({ effect: { levels: [{ ap: 25 }] }, mp: 20 });
-  assert.match(upgrade.text(), /習得Lv 1\/2.*次のLv: MP 20.*強化 AP 25.*Lv2へ強化/);
+  assert.match(upgrade.text(), /習得Lv 1\/2.*強化内容 Lv1 → Lv2 消費MP 15 → 15.*強化 AP 25.*Lv2へ強化/);
   upgrade.button().attrs.onclick();
   assert.deepEqual(upgrade.calls, [['upgrade', 'holy']]);
   const max = fixture({ learned: true, level: 2 });

@@ -85,7 +85,11 @@ export function scopeMatches(skill, scope) {
   if (!scope || scope === 'all') return true;
   if (scope === 'weapon') return !skill || masterTags(skill).includes('weapon') || skill.effect?.base === 'weapon';
   if (scope === 'weapon_or_qigong') return scopeMatches(skill, 'weapon') || masterTags(skill).includes('qigong');
-  if (scope === 'qigong_or_multi_hit') return masterTags(skill).some(tag => tag === 'qigong' || tag === 'multi_hit');
+  // 連撃の表示と同じく、技能自体の攻撃回数で判定。通常攻撃の武器特性・別行動の追撃は含めない。
+  if (scope === 'multi_hit' || scope === 'qigong_or_multi_hit') {
+    const multi = skill?.skillRefreshVersion ? skill.effect.hits?.length > 1 : masterTags(skill).includes('multi_hit');
+    return multi || (scope === 'qigong_or_multi_hit' && masterTags(skill).includes('qigong'));
+  }
   if (scope === 'active_weapon_or_qigong') return !skill?.isFinal && Boolean(skill) && (weaponSkill(skill) || masterTags(skill).includes('active') && masterTags(skill).includes('qigong'));
   if (scope === 'weapon_or_phys') return scopeMatches(skill, 'weapon') || skill?.effect?.base === 'phys';
   if (scope === 'magic') return skill?.effect?.base === 'mag' && skill.kind === 'attack';
@@ -610,7 +614,7 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
     if (['puppeteer_A03','puppeteer_A04','puppeteer_A05','puppeteer_A09'].includes(skill.id)
         && ally.puppet?.remaining<=1) return 'この行動のあと人形が消える';
   }
-  if (rules.requires_shield && !(game.party[actor].equip.offhand && gearDef(data,game.party[actor].equip.offhand).slot==='shield')) return '盾の装備が必要';
+  if (rules.requires_shield && skillEquipmentBlock(data,game.party[actor],skill)) return '盾の装備が必要';
   if (rules.tactics_proxy && !game.party.some((m,i)=>i!==actor && m.hp>0 && m.equip.weapon
     && !['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[i]?.statuses?.[id]))) return '武器を装備した行動可能な味方が必要';
   if ((rules.soul_cost?.require??0) > (b.allies[actor].soul??0)) return '魂が足りない';
