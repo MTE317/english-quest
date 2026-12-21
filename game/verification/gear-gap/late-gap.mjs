@@ -16,6 +16,7 @@ spec.jobs = defaultPartySpecs(data).map(m => m.job);
 const trials = Number(process.env.LATE_GAP_TRIALS ?? 20);
 assert(Number.isSafeInteger(trials) && trials > 0);
 for (const key of ['36','45']) {
+  if (process.env.LATE_KEYS && !process.env.LATE_KEYS.split(',').includes(key)) continue;
   const node = data.worldRoutes.nodes.find(n => n.key === key);
   const star = node.rank;
   const profile = profiles.find(p => p.star === star && p.stage === 1);

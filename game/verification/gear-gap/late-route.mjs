@@ -95,14 +95,18 @@ function visit(session, node, seed, current, bank, stats) {
 }
 const order=['normal','strong','midboss','boss','bounty'];
 for (const key of ['36','45']) {
+  if (process.env.LATE_KEYS && !process.env.LATE_KEYS.split(',').includes(key)) continue;
   const node = data.worldRoutes.nodes.find(n=>n.key===key);
   const star = node.rank;
   const entry = profiles.find(x=>x.star===star && x.stage===1);
-  for (const [mode,offset] of [['before',0],['after',0],['gap',-2],...(star===7?[['collect',-1]]:[])]) {
+  const modes = [['before',0], ['after',0], ['gap',-2], ['enhanced',0]];
+  if (star===7) modes.push(['collect',-1]);
+  for (const [mode,offset] of modes) {
     if (process.env.LATE_MODES && !process.env.LATE_MODES.split(',').includes(mode)) continue;
     const stats = {key,mode,first,trials,returns:0,banked:0,battles:0,questions:0,clears:0,slots:0,enhanced:0};
     for (let i=first;i<first+trials;i++) {
-      const {game} = fixture(data,{...entry,lv:star*10,offset},{supplies:'starter-budget'});
+      const gear = mode === 'enhanced' ? {rarities:[[1,50],[2,50]],enh:[3,5],useful:0.5} : {};
+      const {game} = fixture(data,{...entry,...gear,lv:star*10,offset},{supplies:'starter-budget'});
       game.worldJourney.stones.push('map_stone_'+node.region);
       game.worldJourney.visited.push(key);
       const session = new GameSession({storage:new MemoryStorage()});

@@ -356,8 +356,8 @@
     {
       "star": 6, "baseRevision": 4, "revision": 5,
       "profiles": {
-        "map4_den_rhodra": {"hp": 18926, "str": 2915, "mag": 1604, "def": 104, "res": 61, "spd": 216, "actionCount": 2},
-        "map4_den_ohrun": {"hp": 18926, "str": 1969, "mag": 3723, "def": 59, "res": 95, "spd": 234, "actionCount": 2},
+        "map4_den_rhodra": {"hp": 17102, "str": 2721, "mag": 1497, "def": 104, "res": 61, "spd": 216, "actionCount": 2},
+        "map4_den_ohrun": {"hp": 17102, "str": 1838, "mag": 3475, "def": 59, "res": 95, "spd": 234, "actionCount": 2},
         "map4_den_baruk": {"hp": 16029, "str": 2354, "mag": 2141, "def": 80, "res": 71, "spd": 224, "actionCount": 2}
       },
       "elites": {}

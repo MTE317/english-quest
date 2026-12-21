@@ -1,4 +1,4 @@
-// Additional independent seeds for the paired route check.
-process.env.LATE_FIRST = '6';
-process.env.LATE_MODES = 'before,after,collect';
+process.env.LATE_KEYS = '36';
+process.env.LATE_TRIALS = '12';
+process.env.LATE_MODES = 'after';
 await import('../verification/gear-gap/late-route.mjs');

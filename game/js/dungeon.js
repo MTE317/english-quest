@@ -785,25 +785,29 @@ export function afterBattle(data, session, updateTown) {
 /** 次の戦闘へ進める（階の終わり・帰還ポイント・いちばん奥） */
 // キーは休息後に挑む戦闘番号。出発済みの遠征には追加しない。
 const lateRestStops = new Map([
-  ['map4_primeval_dragon_den', [4, 7, 9]],
-  ['map5_sector_zero', [4, 7, 10]],
+  ['map4_primeval_dragon_den', {
+    floors: [3, 5, 7, 9],
+    guide: '2戦ごとに休息。最終戦の直前は回復量が増えます。',
+  }],
+  ['map5_sector_zero', {
+    floors: [4, 7, 10], returnFloor: 4,
+    guide: '3戦目と6戦目の後、最終戦の直前に休息。3戦目の後は羽なしで町へ帰れます。',
+  }],
 ]);
 
 export function restStopGuide(dungeonId) {
-  if (!lateRestStops.has(dungeonId)) return '';
-  const rest = '3戦目と6戦目の後、最終戦の直前に休息。';
-  return dungeonId === 'map5_sector_zero' ? rest + '3戦目の後は羽なしで町へ帰れます。' : rest;
+  return lateRestStops.get(dungeonId)?.guide ?? '';
 }
 
 export function lateRestStop(run) {
   if (run.worldVersion !== 2 || run.lateRestVersion !== 1 || run.battleIndex !== 0) return null;
   const stops = lateRestStops.get(run.dungeonId);
-  if (!stops?.includes(run.floor)) return null;
-  const last = run.floor === stops.at(-1);
+  if (!stops?.floors.includes(run.floor)) return null;
+  const last = run.floor === stops.floors.at(-1);
   return {
     hp: last ? 50 : 35,
     mp: last ? 40 : 25,
-    canReturn: run.dungeonId === 'map5_sector_zero' && run.floor === 4,
+    canReturn: run.floor === stops.returnFloor,
   };
 }
 

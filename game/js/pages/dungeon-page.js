@@ -236,6 +236,7 @@ function showJourneyDeparture(message) {
   const incenseFields = [incenseChoice('element', '属性よけの香（3戦）'), incenseChoice('status', '状態異常よけの香（3戦）')].filter(Boolean);
   const lureCount = game.items.bounty_lure ?? 0;
   if (!lureCount || !canUseWorldBountyLure(node)) state.bountyLure = false;
+  const restGuide = restStopGuide(node?.id);
   const lureField = lureCount && canUseWorldBountyLure(node) ? el('label', { class: 'small' },
     el('input', { type: 'checkbox', checked: Boolean(state.bountyLure), onchange: (event) => { state.bountyLure = event.target.checked; } }),
     `賞金首のおびき寄せ香を使う（所持 ${lureCount}・${node.bounties ? 'この入場にのみ有効' : 'この遠征のあいだ賞金首に出会いやすい'}）`) : null;
@@ -268,7 +269,7 @@ function showJourneyDeparture(message) {
       onStone: id => { state.stoneId = id; state.dungeonId = null; showJourneyDeparture(); },
       onDungeon: id => { state.dungeonId = id; showJourneyDeparture(); } }),
     node ? el('div', { class: 'panel departure-plan' },
-      restStopGuide(node.id) ? el('p', { class: 'small' }, restStopGuide(node.id)) : null,
+      restGuide ? el('p', { class: 'small' }, restGuide) : null,
       el('label', {}, '学習する教材', lessonSelect), ...incenseFields, data.balance?.alchemy_v2?.enabled?alchemyDepartureFields(game,state,node):lureField, data.balance?.alchemy_v2?.enabled?null:dropIncenseField(game, state)) : null,
     el('details', { class: 'panel' }, el('summary', {}, '仲間の状態'), partyPanel()),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null);
