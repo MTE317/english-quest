@@ -93,7 +93,7 @@ const ATTACK_EXTRA = {
   'black_mage-A09':'麻痺中の敵には威力が上がる。',
   'white_mage-A08':'アンデッド・悪魔に強い。',
   'paladin-A09':'加護がある間は威力が上がる。',
-  'berserker-A04':'怒気をすべて使い、たまった段階に応じて威力が上がる。',
+  'berserker-A04':'怒気が1段階以上必要。すべて消費し、段階に応じて威力が上がる。',
   'samurai-A08':'構えを取っていると威力が上がる。',
   'samurai-U01':'攻めの構えで威力が上がり、受けの構えで味方全員への攻撃ダメージを減らす。',
   'dark_knight-A02':'与えたダメージの一部を吸収してHPを回復する。',
@@ -203,6 +203,9 @@ function attackCopy(data, skill, e) {
 // Keep the rules for special support/utility skills explicit. A few original master
 // descriptions are just "係数1" or omit the protection/healing type entirely.
 const SUPPORT_COPY = {
+  'white_mage-A03':e => `味方1人の状態異常を${e.rules.cure_limit}種類治す。`,
+  'white_mage-A11':e => `味方全員の状態異常をそれぞれ${e.rules.cure_limit}種類治す。`,
+  'cook-A06':e => `自分の料理効果を通常${Math.floor(e.rules.garden.extend)}行動延長する。延長できる料理が必要。下ごしらえで延長が伸びる（上限あり）。`,
   'astrologer-A01': e => '次巡の開始時、敵1体に' + powerPrefix(attackPowerWord({m:e.rules?.horizon?.m})) + '無属性魔法を放つ予兆を残す。同じ技能の未発動予約は1件まで。',
   'astrologer-A09': e => '次巡の開始時、敵全体に' + powerPrefix(attackPowerWord({m:e.rules?.horizon?.m,tgt:'all'})) + '無属性魔法を放つ予兆を残す。同じ技能の未発動予約は1件まで。',
   'astrologer-A02':'味方1人に予兆を与え、その味方の次の行動開始時に障壁を張る。同じ技能・対象の未発動予約は1件まで。',
@@ -226,7 +229,7 @@ const SUPPORT_COPY = {
   'samurai-A02':'受けの構えを取り、自分への攻撃ダメージを減らす。敵1行動につき1回反撃する。',
   'samurai-A05':'次に直接攻撃を受けたとき反撃する。',
   'gladiator-A03':'自分の回避率を上げる。回避すると敵1行動につき1回反撃する。',
-  'gladiator-A09':'次に攻撃を受けたとき反撃する。',
+  'gladiator-A09':'盾を装備中、次に直接攻撃を受けたとき反撃する。',
   'elementalist-A12':'味方全員に、選んだ属性のダメージを防ぐ障壁を張る。',
   'shrine_maiden-A04':'味方全員のHPを行動のたびに少しずつ回復する。',
   'shrine_maiden-A07':'味方全員に魔法攻撃を防ぐ障壁を張る。',
@@ -235,11 +238,11 @@ const SUPPORT_COPY = {
   'ascetic-A01':e => '自分のHPを最大HPの' + pct(e.rules.heal_frac) + '回復する。',
   'ascetic-U01':'自分のHPを大きく回復し、状態異常を治す。さらに気功の威力を大きく上げる。',
   
-  'dragoon-A06':'次の跳躍攻撃の威力を大きく上げる。',
+  'dragoon-A06':'次の跳躍攻撃の威力を大きく上げる。現在の装備で使える通常の跳躍技能のセットが必要。',
   'bounty_hunter-A01':'敵1体を標的にする。',
   'bounty_hunter-A05':'次の射撃の威力を大きく上げる。',
-  'bounty_hunter-A07':'指定した敵に対する味方の命中率を上げる。',
-  'necromancer-A02':'亡霊を召喚する。魂を1つ消費できると、亡霊の攻撃が強くなる。',
+  'bounty_hunter-A07':'自分が追跡中の生存敵に対して、味方全員の命中率を上げる。',
+  'necromancer-A02':'魂を1つ消費して、攻撃が強化された亡霊を召喚する。',
   'hexer-A01':'敵1体に呪印を付け、対象の次の3行動終了時に闇属性のダメージを与える。',
   'hexer-U01':'敵全体の力・魔力・防御力・魔法防御力を下げる。呪印を付け、行動終了時に闇属性ダメージを与える。',
   'druid-A01':'味方1人のHPを行動のたびに回復する。回復するたびに回復量が増える（最大3回分）。',
@@ -267,7 +270,7 @@ const SUPPORT_COPY = {
   'alchemist-A07':'次の複合魔法の属性の1つを炎・氷・雷・土から選ぶ。',
   'machinist-A01':'機械を1体展開する。毎巡、機械が敵を攻撃する。',
   'machinist-A04':'機械の攻撃力か耐久を強化する。',
-  'machinist-A07':'展開した機械の耐久を回復する。',
+  'machinist-A07':'耐久が減った機械・相棒・人形のいずれかを修復する。',
   'archaeologist-A01':'敵1体の属性弱点・耐性を調べる。',
   'archaeologist-A02':'指定した対象の状態異常耐性を調べる。',
   'archaeologist-A04':'味方1人に選んだ属性のダメージを防ぐ障壁を張る。',
@@ -279,7 +282,7 @@ const SUPPORT_COPY = {
   'puppeteer-U01':'強化人形を展開する。すでに人形がいれば全修復し、攻撃を強め、護衛時に受けるダメージを減らす。',
   'jester-A07':'展開中の囮の耐久を回復する。',
   'jester-U01':'敵全体に暗闇・混乱を狙い、味方全員にダメージを防ぐ障壁を張る。',
-  'gambler-A03':'次の賭けに失敗しても、攻撃の威力が落ちにくくなる。',
+  'gambler-A03':'次の賭けに失敗しても、攻撃の威力が落ちにくくなる。現在の装備で使える賭け技能のセットが必要。',
   'hero-A05':'味方全員にダメージを防ぐ障壁を張る。',
   'hero-A09':'味方1人に強力な障壁を張る。HPが3割以下の味方には効果が高まる。',
   'demon_lord-A03':'味方全員に魔法攻撃を防ぐ障壁を張る。',
@@ -339,6 +342,9 @@ const SUPPORT_COPY = {
 // Some passives have conditions encoded in their rule rather than in the raw
 // design note. Spell them out here so "自分・効果対象。ダメージ+25%" is never shown.
 const PASSIVE_COPY = {
+  'bard-P01':e => `自分の歌の強化を${e.rules.song_extend}巡延長し、継続回復の歌は回復回数を${e.rules.song_extend}回増やす。`,
+  'warrior-P01':e => `武器攻撃技能の消費MPを${pct(e.rules.mp_save[0].rate)}減らす。`,
+  'white_mage-P05':e => `HP回復技能の消費MPを${pct(e.rules.mp_save[0].rate)}減らす。治療・蘇生は対象外。`,
   'astrologer-P01':'戦闘の最初の行動順が早くなる。',
   'astrologer-P05':'予兆が発動を待っている間、受ける攻撃ダメージを減らす。',
   'astrologer-P06':'力をためている敵への攻撃が強くなる。',
@@ -559,7 +565,10 @@ export function describeRefreshedSkill(data, skill, level) {
   const id = keyOf(skill);
   if (skill.kind === 'attack' || skill.kind === 'jump') return withDuration(attackCopy(data, skill, e), raw);
   const custom = (skill.kind === 'passive' ? PASSIVE_COPY : SUPPORT_COPY)[id];
-  if (custom) return withDuration(typeof custom === 'function' ? custom(e) : custom, raw);
+  if (custom || skill.kind === 'passive') {
+    const text = custom ? withDuration(typeof custom === 'function' ? custom(e) : custom, raw) : rpgPlainText(raw);
+    return text + (e.mod?.mp && !text.includes('最大MP') ? `最大MPが${pct(e.mod.mp)}上がる。` : '');
+  }
   if (skill.kind === 'heal' || skill.kind === 'heal_all') {
     const text = healingCopy(skill, e);
     if (text) return withDuration(text, raw);
@@ -568,5 +577,9 @@ export function describeRefreshedSkill(data, skill, level) {
     const text = reviveCopy(skill, e);
     if (text) return text;
   }
-  return raw ? rpgPlainText(raw) : null;
+  const r = e.rules ?? {};
+  const condition = r.sea_first_round ? '初巡のみ使用可能。'
+    : r.support_refresh?.previousDance ? '直前に自分が舞を使ったときのみ使用可能。'
+    : r.stagecraft?.lure ? '囮の展開が必要。' : '';
+  return raw ? condition + rpgPlainText(raw) : null;
 }

@@ -1,3 +1,4 @@
+import { skillUpgradeView } from '../ui/skill-upgrade.js';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
@@ -28,7 +29,7 @@ import { skillMp } from '../battle.js?v=ultimate-rarity-2';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=ultimate-rarity-2';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ultimate-rarity-2';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=rpg-copy-1';
+import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=skill-preview-1';
 import { describeCommonSkillForUI, commonLootNoteForUI } from '../skill-ui-copy.js?v=ordinary-rarity-ap-1';
 import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=ultimate-rarity-2';
 
@@ -680,7 +681,6 @@ function showSkills(index, jobId, skillId, message = '') {
     const level = learnedSkillLevel(member, skill);
     const next = skill.effect.levels?.[level - 1];
     const effective = effectiveSkill(data, member, skill);
-    const nextSkill = next && effectiveSkill(data, member, skill, { level: level + 1 });
     const prerequisite = prerequisiteText(data, member, skill);
     const equipment = skillWeaponText(data, effective);
     const healingReference = healingSkillReference(data, effective);
@@ -698,7 +698,7 @@ function showSkills(index, jobId, skillId, message = '') {
       equipment !== '条件なし' ? el('p', { class: 'small muted skill-learning-note' }, `装備条件：${equipment}`) : null,
       hasLevels ? el('section', { class: 'skill-learning-upgrade' },
         el('p', { class: 'small muted' }, `習得Lv ${level}/${skillMaxLevel(skill)}（習得済みの最高Lvで発動）`),
-        next ? el('p', {}, `次のLv: MP ${nextSkill.mp}・${describeSkillForUI(data, nextSkill, level + 1)}`)
+        next ? skillUpgradeView(data, member, skill)
           : el('p', { class: 'small muted' }, '最大Lvです。')) : null,
       !learned ? learningFooter({ ap: skill.apToLearn, reason: learnReason,
         onAction: () => updateSkill((m) => learnAndEquipSkill(data, m, skill.id)) })

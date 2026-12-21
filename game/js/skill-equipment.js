@@ -7,12 +7,14 @@ export function equippedShieldType(data, member) {
   return weaponHands(data,main,member.equipmentRulesGeneration) === 1 && sub?.slot === 'shield' && SHIELD_NAMES[sub.kind] ? sub.kind : null;
 }
 export function shieldConditionText(skill) {
+  if (skill?.effect?.rules?.requires_shield && !skill.effect.offhand_types?.length) return '盾系全般';
   const types = skill?.effect?.offhand_types ?? [];
   return types.length === 3 ? '盾系全般' : types.map(id=>SHIELD_NAMES[id]??id).join('・');
 }
 export function skillEquipmentBlock(data, member, skill) {
   const effect = skill?.effect ?? {};
   const types = effect.offhand_types;
+  if (effect.rules?.requires_shield && data.equipment?.get(member.equip?.offhand?.id)?.slot !== 'shield') return '盾の装備が必要';
   if (types?.length && !types.includes(equippedShieldType(data,member))) return `${shieldConditionText(skill)}が必要`;
   const allowed = effect.weapons?.length ? effect.weapons : effect.require_weapon ? [effect.require_weapon] : [];
   const kind = data.equipment?.get(member.equip?.weapon?.id)?.kind ?? 'unarmed';

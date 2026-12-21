@@ -1583,8 +1583,8 @@
       "description": "味方1人の一般状態異常を1種類治す。",
       "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["poison", "toxic", "burn", "bleed", "sleep", "blind", "paralysis", "freeze", "bind", "fear", "confusion", "silence", "seal", "stun", "charm", "taunt"], "cure_limit": 1}},
       "levels": [
-        {"ap": 10, "effect": {}},
-        {"ap": 15, "effect": {}}
+        {"ap": 10, "effect": {}, "mp": 3},
+        {"ap": 15, "effect": {"rules": {"cure_statuses": ["poison", "toxic", "burn", "bleed", "sleep", "blind", "paralysis", "freeze", "bind", "fear", "confusion", "silence", "seal", "stun", "charm", "taunt"], "cure_limit": 2}, "description": "味方1人の一般状態異常を2種類治す。"}, "mp": 3}
       ]
     },
     {
@@ -1712,8 +1712,8 @@
       "description": "味方全員の一般状態異常をそれぞれ1種類治す。",
       "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["poison", "toxic", "burn", "bleed", "sleep", "blind", "paralysis", "freeze", "bind", "fear", "confusion", "silence", "seal", "stun", "charm", "taunt"], "cure_limit": 1}},
       "levels": [
-        {"ap": 10, "effect": {}},
-        {"ap": 15, "effect": {}}
+        {"ap": 10, "effect": {}, "mp": 14},
+        {"ap": 15, "effect": {"rules": {"cure_statuses": ["poison", "toxic", "burn", "bleed", "sleep", "blind", "paralysis", "freeze", "bind", "fear", "confusion", "silence", "seal", "stun", "charm", "taunt"], "cure_limit": 2}, "description": "味方全員の一般状態異常をそれぞれ2種類治す。"}, "mp": 14}
       ]
     },
     {
@@ -1824,10 +1824,10 @@
       "description": "回復技能の消費MPを減らす。",
       "effect": {"tags": ["passive"], "rules": {"mp_save": [{"tag": "heal", "rate": 0.15}]}},
       "levels": [
-        {"ap": 10, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.158}]}}},
-        {"ap": 15, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.166}]}}},
-        {"ap": 25, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.174}]}}},
-        {"ap": 35, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.19}]}}}
+        {"ap": 10, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.17}]}}},
+        {"ap": 15, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.19}]}}},
+        {"ap": 25, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.21}]}}},
+        {"ap": 35, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.25}]}}}
       ]
     },
     {
@@ -2103,8 +2103,8 @@
       "description": "自身の歌の持続を延ばす。",
       "effect": {"tags": ["passive"], "rules": {"song_extend": 1}},
       "levels": [
-        {"ap": 10, "effect": {"rules": {"song_extend": 1}}},
-        {"ap": 15, "effect": {"rules": {"song_extend": 2}}}
+        {"ap": 10, "effect": {"rules": {"song_extend": 1}, "mod": {"mp": 0.05}}},
+        {"ap": 15, "effect": {"rules": {"song_extend": 2}, "mod": {"mp": 0.05}}}
       ]
     },
     {

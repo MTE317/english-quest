@@ -25,7 +25,7 @@ import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { ultimateGauge } from './skill-presentation.js?v=ultimate-rarity-2';
 import { skillIcon } from './skill-icons.js?v=ultimate-rarity-2';
-import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=rpg-copy-1';
+import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=skill-preview-1';
 import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=ultimate-rarity-2';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-tactics-map5-1';
