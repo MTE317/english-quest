@@ -99,14 +99,22 @@ for (const key of ['36','45']) {
   const node = data.worldRoutes.nodes.find(n=>n.key===key);
   const star = node.rank;
   const entry = profiles.find(x=>x.star===star && x.stage===1);
-  const modes = [['before',0], ['after',0], ['gap',-2], ['enhanced',0]];
+  const modes = [['before',0], ['after',0], ['gap',-2], ['enhanced',0],
+    ['fullBefore',0], ['full',0], ['fullPlusFiveLevels',0]];
   if (star===7) modes.push(['collect',-1]);
   for (const [mode,offset] of modes) {
     if (process.env.LATE_MODES && !process.env.LATE_MODES.split(',').includes(mode)) continue;
     const stats = {key,mode,first,trials,returns:0,banked:0,battles:0,questions:0,clears:0,slots:0,enhanced:0};
     for (let i=first;i<first+trials;i++) {
-      const gear = mode === 'enhanced' ? {rarities:[[1,50],[2,50]],enh:[3,5],useful:0.5} : {};
-      const {game} = fixture(data,{...entry,...gear,lv:star*10,offset},{supplies:'starter-budget'});
+      const full = mode.startsWith('full');
+      const gear = full || mode === 'enhanced'
+        ? {rarities:[[1,50],[2,50]],enh:full ? [5] : [3,5],useful:0.5} : {};
+      const lv = star*10 + (mode === 'fullPlusFiveLevels' ? 5 : 0);
+      const {game} = fixture(data,{...entry,...gear,lv,offset},{supplies:'starter-budget'});
+      if (full) {
+        const equipped = game.party.flatMap(m=>Object.values(m.equip)).filter(Boolean);
+        assert.ok(equipped.length >= 24 && equipped.every(x => starOf(x)===star && x.enh===5));
+      }
       game.worldJourney.stones.push('map_stone_'+node.region);
       game.worldJourney.visited.push(key);
       const session = new GameSession({storage:new MemoryStorage()});
@@ -121,7 +129,7 @@ for (const key of ['36','45']) {
         stats.enhanced += worn.filter(x => x.enh>0).length;
         stats.slots += worn.length;
       }
-      visit(session,node,seedFor('route',key,i),mode!=='before',false,stats);
+      visit(session,node,seedFor('route',key,i),!['before','fullBefore'].includes(mode),false,stats);
     }
     console.log('LATE_ROUTE',JSON.stringify(stats));
   }
