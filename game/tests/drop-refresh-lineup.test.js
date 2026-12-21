@@ -12,8 +12,8 @@ const raw = {...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_
 raw.balance.loot_refresh.active = true;
 const data = buildGameData(raw);
 
-test('★1の追加12品は全種別の目標下限を満たす。★0支給や固有品は含まない', () => {
-  const pool = dropRefreshPool(data,1);
+test('第2世代の★1の追加12品は全種別の目標下限を満たす。★0支給や固有品は含まない', () => {
+  const pool = dropRefreshPool(data,1,2);
   const minimum = { weapon:3,armor:2,shield:2,cloak:3,accessory:4 };
   const types = { weapon:16,armor:9,shield:3,cloak:1,accessory:4 };
   for (const [category,count] of Object.entries(types)) {

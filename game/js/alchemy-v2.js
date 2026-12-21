@@ -1,3 +1,4 @@
+import { commonWeaponAvailable } from './common-weapon-drops.js';
 import { playerSupport, roundState } from './player-support-rules.js?v=player-support-1';
 // 調合 v2。公開★1〜7の攻撃基礎威力は単体・全体を別々に設定。
 export const ALCHEMY_GOLD = Object.freeze([600,1200,2400,3600,6000,7500,10500,15000,21000,30000]);
@@ -141,7 +142,7 @@ export function selectAlchemyExpedition(data,game,{rewardId,encounterId,searchTa
    if(!Object.hasOwn(broad,category)||kind!==null)throw Error('探索対象を選択してください');
    multiplier=broad[category];
   }else{
-   if(category==='weapon'&&data.weaponTypes.has(kind))multiplier=10;
+   if(category==='weapon'&&data.weaponTypes.has(kind)&&commonWeaponAvailable(reward.star,kind,data.dropRefreshRoleIdentityVersion))multiplier=10;
    else if(category==='armor'&&['heavy','medium','light'].includes(kind))multiplier=5;
    else if(category==='accessory'&&['ring','bracelet','necklace','charm'].includes(kind))multiplier=10;
    else throw Error('精密探索対象を選択してください');
@@ -192,9 +193,11 @@ export function alchemyCategory(item){
  if(item.effect==='alchemy_search')return 'search';
  return 'support';
 }
-export function alchemySearchTargets(data,precise){
+export function alchemySearchTargets(data,precise,star){
  if(!precise)return [['weapon',null,'武器（2倍）'],['armor',null,'防具（2倍）'],['shield',null,'盾（5倍）'],['cloak',null,'マント（5倍）'],['accessory',null,'装飾品（3倍）']];
- return [...[...data.weaponTypes].map(([id,w])=>['weapon',id,w.name+'（10倍）']),
+ return [...[...data.weaponTypes]
+   .filter(([id])=>commonWeaponAvailable(star,id,data.dropRefreshRoleIdentityVersion))
+   .map(([id,w])=>['weapon',id,w.name+'（10倍）']),
  ...[['heavy','重装'],['medium','中装'],['light','軽装']].map(([id,label])=>['armor',id,label+'（5倍）']),
  ...[['ring','指輪'],['bracelet','腕輪'],['necklace','首飾り'],['charm','お守り']].map(([id,label])=>['accessory',id,label+'（10倍）'])];
 }

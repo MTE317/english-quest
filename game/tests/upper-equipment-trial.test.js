@@ -15,8 +15,8 @@ const preview=fresh();
 assert.notEqual(preview.introEquipmentTrial,undefined);
 const control=structuredClone(previousPreview);delete control.introEquipmentTrial;
 assert.notEqual(control.equipmentWeightGeneration,undefined);
-const unavailable={3:['u_bulk_bark'],6:['u_baruk_cinder']};
-const commonCount={2:102,3:91,4:81,5:72,6:65,7:66};
+const unavailable={2:['cr2_whip','w2_whip_dot','w2_whip_exploit','whip_t4'],3:['u_bulk_bark'],6:['u_baruk_cinder']};
+const commonCount={2:98,3:91,4:81,5:72,6:65,7:66};
 
 for(const star of supportedStars){
  test(`★${star}: published candidates preserve identity, weight/price and fixed-effect eligibility`,()=>{

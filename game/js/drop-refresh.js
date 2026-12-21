@@ -1,3 +1,4 @@
+import { WEAPON_LINEUP, commonWeaponAvailable } from './common-weapon-drops.js';
 import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
 import { dropMintDefinition } from './drop-refresh-lineup.js?v=ultimate-rarity-2';
 import { NAMED_DROP_GENERATION, namedDropRate } from './drop-refresh-named.js?v=ultimate-rarity-2';
@@ -14,6 +15,7 @@ const bodySlots = new Set(['head','body','arm']);
 const categories = ['weapon','armor','shield','cloak','accessory'];
 const roles = ['normal','strong','midboss','boss','bounty'];
 const cache = new WeakMap();
+const usesV2Identities = generation => generation === 2 || generation === WEAPON_LINEUP;
 const uniform = (rows,rng) => rows[Math.floor(rng()*rows.length)];
 const nameCategory = def => bodySlots.has(def.slot) ? 'armor' : def.slot;
 const subtype = def => nameCategory(def)==='armor' ? `${def.armorWeight}:${def.slot}` : def.kind ?? def.slot;
@@ -33,8 +35,8 @@ export function dropRefreshRole(data,enemy) {
 export function dropRefreshPool(data,star,lineupGeneration=data.dropRefreshRoleIdentityVersion) {
   if (!cache.has(data)) cache.set(data,new Map());
   const pools=cache.get(data);
-  const advanced=lineupGeneration===2 && data.dropRefreshLineupAdditionStars?.has(star);
-  const key=star+':'+Boolean(advanced);
+  const advanced=usesV2Identities(lineupGeneration) && data.dropRefreshLineupAdditionStars?.has(star);
+  const key=star+':'+Boolean(advanced)+':'+(lineupGeneration === WEAPON_LINEUP);
   if (pools.has(key)) return pools.get(key);
   const byCategory=new Map(categories.map(category=>[category,new Map()]));
   for (const base of data.equipment.values()) {
@@ -43,6 +45,8 @@ export function dropRefreshPool(data,star,lineupGeneration=data.dropRefreshRoleI
     const reissued=advanced && data.dropRefreshLineupAdditions?.has(base.id);
     if ((!reissued && !usable(def)) || def?.unique) continue;
     if (!reissued && !def.armorStatus && !def.individualStatus && !craftAccess(data,def) && !def.source?.includes('ドロップ')) continue;
+    // 先に種別を絞ると、残った武器種で武器枠の重みを等分できる。
+    if (def.slot === 'weapon' && !commonWeaponAvailable(star, def.kind, lineupGeneration)) continue;
     const map=byCategory.get(nameCategory(def));
     if (!map) continue;
     const key=subtype(def);
@@ -77,18 +81,20 @@ export function dropRefreshNamed(data,monsterId,star) {
 }
 // 同種別内で再配置・新規候補は標準の半分。既存の指名狙いへの影響を抑える。
 export const dropRefreshBrandWeight = (data,def,generation) =>
-  generation===2 && data.dropRefreshLineupAdditions?.has(def.id) ? .5 : 1;
+  usesV2Identities(generation) && data.dropRefreshLineupAdditions?.has(def.id) ? .5 : 1;
 
 export function selectDropRefreshCommon(data,star,rng,weightMultiplier=()=>1,lineupGeneration=data.dropRefreshRoleIdentityVersion) {
   const leaf=pickWeighted(dropRefreshPool(data,star,lineupGeneration),rng,row=>row.weight*weightMultiplier(row));
   if (!leaf) return undefined;
-  return lineupGeneration===2 ? pickWeighted(leaf.defs,rng,d=>dropRefreshBrandWeight(data,d,lineupGeneration)) : uniform(leaf.defs,rng);
+  return usesV2Identities(lineupGeneration) ? pickWeighted(leaf.defs,rng,d=>dropRefreshBrandWeight(data,d,lineupGeneration)) : uniform(leaf.defs,rng);
 }
 export function rollDropRefreshGear(data,game,enemy,star,rng,weightMultiplier,ranked=false) {
   return rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier,ranked,false,{lineupGeneration:ranked?data.dropRefreshRoleIdentityVersion:0})[0] ?? null;
 }
 
 export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier,ranked=false,bonusCommon=true,generations={}) {
+  if (ranked && generations.lineupGeneration === undefined)
+    generations = {...generations, lineupGeneration:data.dropRefreshRoleIdentityVersion};
   const role=dropRefreshRole(data,enemy);
   const config=data.balance.loot_refresh;
   const candidate=ranked?config.rarityFirst:null;
@@ -116,6 +122,8 @@ export function rollExtraNamedGear(data,game,enemy,star,rng,generations) {
 
 export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,generations={}) {
   const rule=data.balance.loot_refresh.rarityFirst;
+  if (generations.lineupGeneration === undefined)
+    generations = {...generations, lineupGeneration:data.dropRefreshRoleIdentityVersion};
   const weights=generations.ordinaryWeights===undefined ? rule.ordinaryWeights : generations.ordinaryWeights;
   const ordinary=validRarityWeights(weights)?{...rule,weights}:rule;
   return Array.from({length:ordinaryBattleGearCount(rule,rng)},()=>
@@ -159,7 +167,7 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
   if (!trial && recipe?.weaponBase != null) gear.craftWeaponBase=recipe.weaponBase;
   const baseMultiplier=roleIdentity?(def.dropBaseMultiplier??1)*roleIdentity.baseMultiplier:def.dropBaseMultiplier;
   if (!trial && baseMultiplier != null) gear.dropBaseMultiplier=baseMultiplier;
-  if (!trial && lineupGeneration===2 && roleIdentity) {
+  if (!trial && usesV2Identities(lineupGeneration) && roleIdentity) {
     if (roleIdentity.name) gear.dropLineupName=roleIdentity.name;
     if (roleIdentity.element) gear.dropLineupElement=roleIdentity.element;
     if (def.slot==='accessory' && roleIdentity.baseMultiplier!==1)

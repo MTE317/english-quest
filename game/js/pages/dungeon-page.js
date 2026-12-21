@@ -72,7 +72,7 @@ function alchemyDepartureFields(game,state,node){
   if(!reward.some(i=>i.id===choice.rewardId)){choice.rewardId='';delete choice.searchTarget;}
   if(!encounter.some(i=>i.id===choice.encounterId))choice.encounterId='';
   const selected=data.items.get(choice.rewardId);
-  const targets=selected?.effect==='alchemy_search'?alchemySearchTargets(data,selected.alchemyV2.family==='search_precise'):[];
+  const targets=selected?.effect==='alchemy_search'?alchemySearchTargets(data,selected.alchemyV2.family==='search_precise',selected.alchemyV2.star):[];
   const targetKey=t=>t[0]+':'+(t[1]??'');
   if(targets.length&&!targets.some(t=>t[0]===choice.searchTarget?.category&&t[1]===choice.searchTarget?.kind)){
    const [category,kind]=targets[0];choice.searchTarget={category,kind};

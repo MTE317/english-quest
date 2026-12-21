@@ -20,8 +20,8 @@ const version=data.dropRefreshRoleIdentityVersion;
 const uid=(g)=>g.uid;
 const starCounts=g=>Array.from({length:7},(_,i)=>dropRefreshPool(data,i+1,g).flatMap(row=>row.defs).length);
 
-test('全750品の現行銘柄と実抽選・基礎／固定、97更新・19追加を確認。旧プールは据え置き',()=>{
-  assert.equal(version,2);
+test('第2世代全750品の銘柄と実抽選・基礎／固定、97更新・19追加を確認。旧プールは据え置き',()=>{
+  assert.equal(version,3);
   const old=[106,138,106,97,82,78,63];
   assert.deepEqual(starCounts(0),old);
   assert.deepEqual(starCounts(1),old);
