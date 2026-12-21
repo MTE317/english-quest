@@ -22,7 +22,7 @@ const gameForTest = () => {
   return g;
 };
 function pickGear(game, star, category='weapon', kind, rarity=.98) {
-  const leaf=dropRefreshPool(data,star,0).find(x=>x.category===category && (!kind || x.kind===kind));
+  const leaf=dropRefreshPool(data,star).find(x=>x.category===category && (!kind || x.kind===kind));
   assert.ok(leaf, `missing ${category}/${kind} ★${star}`);
   const seq=[0,0,0,rarity];
   const random=seededRng(star*17+game.nextUid);

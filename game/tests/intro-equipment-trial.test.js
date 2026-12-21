@@ -50,7 +50,7 @@ test('release config stays off; only fresh opt-in save starts with #506 weight; 
 test('actual ordinary pools and named Well reward use #507 only on both scoped routes, not other ★1 routes',()=>{
   const pool=dropRefreshPool(data,1).flatMap(r=>r.defs).filter(d=>['weapon','shield','head','body','arm'].includes(d.slot));
   const actual=sample('map1_grassland');
-  assert.equal(pool.length,85);assert(pool.every(d=>data.introEquipmentTrial.rows.has(d.id)));
+  assert.equal(pool.length,76);assert(pool.every(d=>data.introEquipmentTrial.rows.has(d.id)));
   for(const d of pool.filter(d=>d.slot==='weapon'))assert.equal(data.introEquipmentTrial.rows.get(d.id).hands,weaponHands(data,d,1),d.id);
   assert(actual.size>=83);
   for(const [id,g] of actual){

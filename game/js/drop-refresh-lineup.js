@@ -1,3 +1,4 @@
+import { WEAPON_LINEUP } from './common-weapon-drops.js';
 import { LINEUP_V2 } from './drop-lineup-v2-data.js?v=lineup-after-named-1';
 // 不足している通常装備と、別★にも出現する賞金首の地点別固有品。
 import { craftAccess } from './craft-access.js?v=ultimate-rarity-2';
@@ -125,8 +126,9 @@ export function installDropRefreshLineup(data) {
     roleIdentity.set(id,{fixed,baseMultiplier});
   }
   data.dropRefreshRoleIdentity=roleIdentity;
-  data.dropRefreshRoleIdentityVersion=2;
-  data.dropRefreshLineups = new Map([[ROLE_IDENTITY_GENERATION,roleIdentity],[2,installLineupV2(data,roleIdentity)]]);
+  const v2 = installLineupV2(data,roleIdentity);
+  data.dropRefreshRoleIdentityVersion = WEAPON_LINEUP;
+  data.dropRefreshLineups = new Map([[ROLE_IDENTITY_GENERATION,roleIdentity],[2,v2],[WEAPON_LINEUP,v2]]);
 }
 
 const NEW_SHIELDS = {eqplan_s7_guard_shield:'shield_t7',eqplan_s7_bastion:'great_shield_t7'};

@@ -38,7 +38,7 @@ test('低い抽選でも固有だけレア保証。追加の共通枠と旧固�
       const roll=ranked=>{
         const sequence=[0,selection,0];
         return rollDropRefreshGearSet(data,{}, {monsterId:id,boss:role==='boss',bounty:role==='bounty'},
-          node.rank,()=>sequence.shift()??0,undefined,ranked);
+          node.rank,()=>sequence.shift()??0,undefined,ranked,true,{lineupGeneration:0});
       };
       const [named,common]=roll(true);
       assert.equal(named.id,def.id);
