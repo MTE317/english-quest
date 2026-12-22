@@ -151,8 +151,24 @@ async function checkAllJobDetails(page, warrior, state) {
       assert.deepEqual(await values('消費MP'),['消費MP',mp,'→',mp]);
       assert.ok(await comparison.evaluate(el=>el.scrollWidth<=el.clientWidth &&
         el.getBoundingClientRect().right<=window.innerWidth && el.getBoundingClientRect().left>=0));
+      // 初期20APから習得に10APを支払う。残り10APでは強化できない。
+      assert.equal(beforePreview.ap,20);
+      assert.equal((await state()).game.party[0].ap,10);
+      assert.equal(await detail.locator('.skill-learning-state').innerText(),'AP不足');
+      assert.equal(await detail.getByRole('button',{name:/Lv2へ強化/}).count(),0);
+      // テスト用セーブだけに不足分を加え、必要額ちょうどで強化と再読込を確認する。
+      await page.evaluate(async () => {
+        const { GameSession } = await import('./js/save.js?v=save-v5-2');
+        const session = new GameSession();
+        session.game.party[0].ap += 5;
+        session.save();
+      });
+      await page.reload();
+      await warrior.click();
+      await comparison.waitFor();
       const ap=(await state()).game.party[0].ap;
-      await detail.getByRole('button',{name:/Lv2へ強化/}).click();
+      assert.equal(ap,15);
+      await detail.getByRole('button',{name:/Lv2へ強化（AP 15）/}).click();
       await detail.getByRole('heading',{name:/剛断ち Lv2/}).waitFor();
       await page.reload();
       await warrior.click();
@@ -184,7 +200,7 @@ async function checkAllJobDetails(page, warrior, state) {
       assert.doesNotMatch(await passive.innerText(),/Lv|強化内容|消費MP|AP/);
       await passive.getByRole('button',{name:'閉じる'}).click();
       const upgraded=(await state()).game.party[0];
-      assert.equal(upgraded.ap,ap-10);
+      assert.equal(upgraded.ap,0);
       assert.equal(upgraded.skillLevels['V2-warrior-A01'],2);
       assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),learning);
       const skillDetails = await checkAllJobDetails(page, warrior, state);
