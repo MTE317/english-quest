@@ -1,3 +1,5 @@
+import { delayOpeningEscape, rareHit, rareTurn, rareDefeat } from './rare-species.js';
+import { rareRewards } from './rare-rewards.js';
 import {design,skillKey as f2,weaponProfile,proficiency,arrowBonus} from './f2.js';
 import {dropRefreshRole} from './drop-refresh.js?v=equipment-catalog-1';
 import { machine as machineBase, puppetGuard, ghostPower } from './job-effect-values.js';
@@ -210,6 +212,7 @@ export function enemyStatusChance(data, enemy, round, id, rate, control = false)
   const tier = enemyStatusTier(data, enemy, id);
   if (tier === '×') return 0;
   let p = rate * (STATUS_TIERS[tier] ?? 1);
+  if (enemy.rare && id==='bind' && tier==='〇') p*=.75;
   if (enemy.boss) {
     if (control) {
       if ((enemy.controlGuardUntil ?? 0) >= round && enemy.controlGuardUntil > 0) return 0;
@@ -484,6 +487,7 @@ function startRound(data, game, b) {
   for (const u of units) u.spd *= between(b, f(data, 'turn_rand'));
   units.sort((x, y) => y.spd - x.spd);
   b.queue = distributeEnemyActions(units, b.enemies).map(({ side, i, spd }) => ({ side, i, spd }));
+  if (b.round===1) delayOpeningEscape(b);
 }
 
 function endRound(data, game, b, onEnemyAction) {
@@ -563,7 +567,7 @@ function checkEnd(game, b) {
   if (b.result || checkDefeat(game, b)) return true;
   if (!b.enemies.some(enemyCanAct)) {
     b.result = 'win';
-    log(b, b.enemies.some((enemy) => enemy.hp > 0) ? '残りの敵はすべて石化した！' : '敵をすべて倒した！');
+    log(b, b.enemies.some((enemy) => enemy.hp > 0) ? '残りの敵はすべて石化した！' : b.enemies.some(e=>e.fled) ? '戦闘に勝利した！' : '敵をすべて倒した！');
   }
   return !!b.result;
 }
@@ -2325,6 +2329,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
 function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, preserveStatus, allowKillEffects = true, effectiveness, playerReaction = false } = {}) {
   const enemy = b.enemies[e];
   if (!landed || enemy.hp <= 0) return;
+  if (enemy.rare && damage>0) damage=rareHit(enemy,damage,elements);
   const wasAlive = enemy.hp > 0;
   const barrier=enemy.buffs?.barrier;
   if (damage>0 && barrier?.[0]>0 && barrier[1]>0) {
@@ -4612,6 +4617,7 @@ function enemyChargeCue(skill) {
 
 /** 行動予告の描写と、発動時に使う技名を返す。 */
 export function enemyIntent(data, enemy, round) {
+  if (enemy.rare) return {sweep:false,warning:false,power:0,mp:0,cue:'',label:'逃走・特殊行動'};
   if (enemy.skillProfile?.version === 2) {
     const charge = enemy.redesignCharge;
     return { sweep: false, warning: Boolean(charge), power: 1, mp: 0,
@@ -4970,6 +4976,13 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     return;
   }
 
+  if (enemy.rare) {
+    const action=rareTurn(enemy,p=>chance(b,p));
+    announce(action);
+    log(b,enemy.name+'は'+action);
+    finish();
+    return;
+  }
   const forced = forcedAction(data, b, enemy);
   const forcedTargets = forced ? livingEnemies(b).filter((i) => i !== e || forced.kind === 'random_target')
     .map((i) => ({ side: 'enemy', i })) : null;
@@ -5484,30 +5497,33 @@ export function battleRewards(data, game, b, {
   levelBasedXp = usesLevelBasedExpeditionXp(data, dungeonId),
   campaignXpBalance = true,
 } = {}) {
-  const fixed = fixedBattleRewards(data, b.enemies, dungeonId);
+  const special=rareDefeat(b.enemies);
+  const extraAp=special?.rare.reward==='ap' ? rareRewards(special.star).ap : 0;
+  const enemies=b.enemies.filter(e=>!e.rare);
+  const fixed = fixedBattleRewards(data, enemies, dungeonId);
   const R = data.balance.rewards;
   const dungeon = data.dungeons?.get(dungeonId);
   const dungeonRank = dungeon?.rank;
   // Only an encounter containing this dungeon's actual boss uses the boss rate.
   // Midbosses, elites and bounties keep the ordinary rate; training and arena
   // rewards without a dungeonId keep their existing rules.
-  const isDungeonBoss = Boolean(dungeon?.bossId && b.enemies.some(e =>
+  const isDungeonBoss = Boolean(dungeon?.bossId && enemies.some(e =>
     e.boss && !e.bounty && e.monsterId === dungeon.bossId));
   const rates = R.dungeon_xp_multipliers?.[dungeonRank];
   const dungeonXpMultiplier = levelBasedXp ? 1 : (isDungeonBoss ? rates?.boss : undefined) ?? rates?.normal ?? 1;
   const dungeonMaxLevel = !levelBasedXp && dungeonRank > 0 && dungeonXpRates?.length ? levelBand(dungeonRank, 'boss')[1] : null;
   // 旧APに個体値はないため、混成戦では未設定の敵の分だけ旧APを一度加算する。
   // 固定値を持つボス・賞金首は、未設定の取り巻きの旧ボス加算に含めない。
-  const legacy = fixed ? b.enemies.filter((_, i) => !fixed[i]) : b.enemies;
+  const legacy = fixed ? enemies.filter((_, i) => !fixed[i]) : enemies;
   const isLegacyBoss = e => e.boss && (!fixed || !e.bounty);
   const legacyAp = !legacy.length ? 0 : legacy.some(isLegacyBoss) ? R.ap_per_boss_battle : R.ap_per_battle;
-  const encounterAp = dungeon && levelBasedXp ? expeditionBattleAp(data, b.enemies) : null;
+  const encounterAp = dungeon && levelBasedXp ? expeditionBattleAp(data, enemies) : null;
   const ap = encounterAp ?? ((fixed?.reduce((sum, r) => sum + (r?.ap ?? 0), 0) ?? 0) + legacyAp);
   const enemyXp = levelBasedXp
-    ? b.enemies.map(enemy => levelBasedEnemyXp(data, enemy, dungeonId, {game, campaignBalance:campaignXpBalance})) : null;
+    ? enemies.map(enemy => levelBasedEnemyXp(data, enemy, dungeonId, {game, campaignBalance:campaignXpBalance})) : null;
   const xp = game.party.map((m, i) => {
     let sum = 0;
-    for (const [index, e] of b.enemies.entries()) {
+    for (const [index, e] of enemies.entries()) {
       const overlevel = evaluate(f(data, 'overlevel'), { Lv: m.lv, enemyLv: e.lv });
       if (enemyXp) {
         const { underlevel_step, underlevel_cap } = R.level_based_xp;
@@ -5532,7 +5548,7 @@ export function battleRewards(data, game, b, {
       ? dungeonXpRates[Math.min(levelsOverDungeon, dungeonXpRates.length) - 1] : 1;
     return Math.round(sum * dungeonRate * dungeonXpMultiplier * (1+(memberMods(data,m).xp??0)+(affixBattleV2(data,b)?Math.min(cap,boost):boost)));
   });
-  return { xp, ap: game.party.map((m, i) => (canAct(game, b, i) ? ap : 0)) };
+  return { xp, ap: game.party.map((m, i) => (canAct(game, b, i) ? ap + extraAp : 0)) };
 }
 
 

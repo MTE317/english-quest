@@ -594,7 +594,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         detail.allAffinities?null:lockText('affinities')),
       section('状態異常相性',detail.statuses?affinityView(data,detail.statusGroups,true,'status'):lockText('statuses')),
       section('使用技',actionRows.length?el('ul',{class:'enemy-detail-action-list'},actionRows):null,
-        !detail.basic?lockText('basic'):!detail.skills?el('div',{class:'enemy-detail-locked'},'その他の技：'+locked('skills')):null),
+        enemy.rare&&!detail.skills?lockText('skills'):!detail.basic?lockText('basic'):!detail.skills?el('div',{class:'enemy-detail-locked'},'その他の技：'+locked('skills')):null),
       el('button',{class:'enemy-detail-close',onclick:()=>encyclopedia.close(),autofocus:true},'閉じる')));
     encyclopedia.showModal();
     encyclopedia.scrollTop=0;
@@ -641,7 +641,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const targetable = kind === 'enemy' && indices.includes(index);
       const chosen = selectedKind === 'enemy' && action.target === index;
       const visible = monsterBattleVisibility(data,g,enemy);
-      const label = enemy.name + (enemy.boss ? '、ボス' : '') + (enemy.eliteId ? '、エリート' : '')
+      const label = enemy.name + (enemy.rare ? (enemy.fled?'、逃走済み':'、希少種') : '') + (enemy.boss ? '、ボス' : '') + (enemy.eliteId ? '、エリート' : '')
         + (visible.hp ? '、HP ' + enemy.hp + '/' + enemy.maxHp : '')
         + (visible.mp && enemy.maxMp != null ? '、MP ' + enemy.mp + '/' + enemy.maxMp : '');
       const known = monsterKnowledge(data, g, enemy);
@@ -655,7 +655,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const art = battleEnemyArt(run.dungeonId, enemy);
       return el('button', {
         style: `order: ${displayOrders[index]}`,
-        class: `battle-enemy${enemy.boss ? (enemy.monsterId === midbossId ? ' boss midboss' : ' boss') : ''}${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
+        class: `battle-enemy${enemy.rare?' rare-species':''}${enemy.boss ? (enemy.monsterId === midbossId ? ' boss midboss' : ' boss') : ''}${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
         'aria-label': [label, intentCue, affinityLabel, targetable ? '対象に選ぶ' : '図鑑を開く'].filter(Boolean).join('、'),
         'aria-haspopup': targetable ? null : 'dialog',
         onclick: targetable ? () => select(index) : () => inspectEnemy(b.enemies[index]),
@@ -664,6 +664,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           el('span', { class: 'battle-skill-affinity', 'data-affinity': affinity }, affinityLabel)) : art,
         targetable ? null : el('span', { class: 'battle-inspect', 'aria-hidden': 'true' }, '図鑑'),
         el('span', { class: 'battle-unit-name' }, enemy.name),
+        enemy.rare ? el('span',{class:'battle-enemy-marks','aria-hidden':'true'},enemy.fled?'逃走':'✦ 希少種') :
         enemy.boss || enemy.eliteId ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.eliteId ? 'エリート（保存済みの戦闘）' : 'ボス' }, [enemy.boss ? '👑' : '', enemy.eliteId ? '◆' : ''].filter(Boolean).join(' ')) : null,
         visible.hp ? resource('HP', enemy.hp, enemy.maxHp, 'hp') : null,
         visible.mp && enemy.maxMp != null ? resource('MP', enemy.mp, enemy.maxMp, 'mp') : null,
