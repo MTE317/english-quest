@@ -28,15 +28,15 @@ export const rareSpecies = [
     "weak":["ice","pierce"],"strongWeak":[],"resist":["slash"],"immune":["wind"],"statusAffinity":{"petrify":"×","doom":"×","bind":"〇","paralysis":"★","sleep":"×"}},
 ];
 
-// 代表編成12組の通常個体の中央値から調整。能力は配置先に固定。
+// 代表編成12組の通常個体の中央値から調整。追加地点のうち撃破率が極端だった2地点は実戦結果で補正。
 const sites = new Map([
   // dungeon, [id, ★, HP, STR, MAG, DEF, RES, SPD, Lv]
-  ['map1_well', ["rare_chest",1,136,18,12,19,8,18,1]],
+  ['map1_well', ["rare_chest",1,235,18,12,19,8,45,1]],
   ['map1_hill', ["rare_hare",1,302,36,44,7,14,71,3]],
   ['map1_field', ["rare_jewel",1,304,9,16,15,9,47,2]],
   ['map2_old_catacombs', ["rare_chest",2,658,452,162,47,17,129,14]],
   ['map2_misty_marsh', ["rare_hare",2,1138,164,123,19,18,258,14]],
-  ['map2_blue_crystal_cave', ["rare_jewel",2,1993,194,503,41,43,227,16]],
+  ['map2_blue_crystal_cave', ["rare_jewel",2,700,194,503,41,43,227,16]],
   ['map3_wave_shore', ["rare_dolphin",3,1129,630,398,25,30,263,24]],
   ['map3_surfsong_cave', ["rare_hermit",3,1179,467,509,48,43,193,25]],
   ['map3_pearl_cove', ["rare_pearl",3,1299,630,872,29,58,228,25]],
