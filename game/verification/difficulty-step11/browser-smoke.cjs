@@ -52,6 +52,11 @@ const key = 'englishQuest.save.v5';
       });
       await check('guild-once-reload', async () => {
         await go('index.html?facility=guild');
+        const region = page.getByRole('combobox', { name: '調査する地域' });
+        await region.waitFor();
+        assert.deepEqual(await region.locator('option').allTextContents(), ['リュミナ平原']);
+        await page.getByText('リュミナ平原の調査報酬', { exact: true }).waitFor();
+        await overflow();
         const buy = button('生息情報を購入する（600 G）');
         const before = (await state()).game.gold;
         await buy.click();
@@ -141,6 +146,18 @@ const key = 'englishQuest.save.v5';
         await overflow();
         await go('study.html');
         await button('記録する').waitFor();
+        await overflow();
+      });
+      await check('region-name-and-map', async () => {
+        await go('dungeon.html');
+        const region = page.getByRole('combobox', { name: '冒険する地域' });
+        await region.waitFor();
+        assert.deepEqual(await region.locator('option').allTextContents(), ['リュミナ平原']);
+        await page.getByText('探索の地図を見る', { exact: true }).click();
+        await page.getByRole('heading', { name: 'リュミナ平原の地図', exact: true }).waitFor();
+        const text = await page.locator('.journey-departure').textContent();
+        assert.match(text, /リュミナの転移石/);
+        assert.doesNotMatch(text, /MAP|ワールドストーン|ヴェルデン/);
         await overflow();
       });
       await check('quiz-and-save-reload', async () => {

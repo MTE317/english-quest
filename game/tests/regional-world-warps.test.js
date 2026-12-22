@@ -5,7 +5,7 @@ import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { MemoryStorage } from './helpers.js';
 import { startRun } from '../js/dungeon.js';
-import { worldEntries, worldGraph, worldNode } from '../js/world-journey.js';
+import { frontierNotice, worldEntries, worldGraph, worldNode } from '../js/world-journey.js';
 import { createJourneyDeparture } from '../js/ui/world-journey-view.js';
 
 const data = await loadLiveData();
@@ -15,6 +15,31 @@ const origin = data.worldRoutes.startStone;
 const published = stones.filter(s => s.entries.length);
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const regionalNodes = stone => nodes.filter(n => (n.region ?? 1) === stone.region);
+
+test('全20地域に正式な地名と転移石名があり、接続済みの16地域だけに転移石を配置する', () => {
+  const regions = Object.values(data.worldRoutes.regions);
+  assert.deepEqual(regions.map(r => r.name), [
+    'リュミナ平原', 'ヴェルデン地方', 'ミレシア海岸', 'グランヴァル山脈', '地底都市オルディス',
+    'フロストリア氷原', 'ミュセリア樹海', 'サルファン塩原', 'エルシェル群島', '鏡界ミラージュ',
+    '生体迷宮ヴェナ', 'ガルゼア大峡谷', '時の断層クロノア', '万象書庫アーカディア', 'アルケミア荒野',
+    '逆転大陸グラヴィス', '原初界ユグドラ', '終焉界ネクロディア', '永劫戦域ヴァルヘルム', '外星界アストレア',
+  ]);
+  assert.equal(new Set(regions.map(r => r.stone)).size, 20);
+  for (const region of regions) assert.match(region.stone, /^[ァ-ヶー]+の転移石$/);
+  assert.equal(stones.length, 16);
+  for (const stone of stones) {
+    assert.equal(stone.name, regions[stone.region - 1].stone);
+    assert.equal(stone.regionName, regions[stone.region - 1].name);
+  }
+});
+
+test('旧セーブの転移石到着文を初回と再訪に分けて読み替える', () => {
+  const stone = stones.find(s => s.region === 4);
+  assert.equal(frontierNotice(stone, '「ワールドストーン4」を発見した。ワープを解放した。'),
+    '新たな地域「グランヴァル山脈」を発見した！グランヴァルの転移石へのワープを解放した。');
+  assert.equal(frontierNotice(stone, '「ワールドストーン4」に到着した。'), 'グランヴァルの転移石に到着した。');
+  assert.equal(frontierNotice(stone), 'グランヴァルの転移石に到着した。');
+});
 
 test('公開45地点の出発一覧は地域ごとに9地点、重複なし。将来のMAPは空欄', t => {
   class TestNode {
@@ -34,6 +59,10 @@ test('公開45地点の出発一覧は地域ごとに9地点、重複なし。�
   t.after(() => { globalThis.document = oldDoc; globalThis.Node = oldNode; });
   const collect = (root, pred) => [...(pred(root) ? [root] : []), ...root.children.flatMap(c => collect(c, pred))];
   const game = fresh();
+  const initial = createJourneyDeparture({data, game, selectedStone: origin});
+  assert.match(initial.text, /リュミナ平原の地図/);
+  assert.match(initial.text, /リュミナの転移石/);
+  assert.doesNotMatch(initial.text, /ヴェルデン/);
   game.worldJourney.stones = stones.map(s => s.id);
   game.worldJourney.visited = nodes.map(n => n.key);
   game.worldJourney.seen = [...game.worldJourney.visited];
@@ -47,6 +76,12 @@ test('公開45地点の出発一覧は地域ごとに9地点、重複なし。�
     assert.equal(entries.length, stone.region <= 5 ? 9 : 0, stone.id);
     listed.push(...entries.map(n => n.id));
     const view = createJourneyDeparture({data, game, selectedStone: stone.id, onStone() {}, onDungeon() {}});
+    assert.doesNotMatch(view.text, /MAP|ワールドマップ|ワールドストーン/);
+    assert.equal(collect(view, n => n.tag === 'h2')[0].text, stone.regionName);
+    assert.deepEqual(collect(view, n => n.tag === 'option').map(n => n.text), stones.map(s => s.regionName));
+    assert.ok(view.text.includes(stone.name));
+    if (entries.length) assert.ok(view.text.includes(stone.regionName + 'の地図'));
+    else assert.match(view.text, /準備中/);
     const buttons = collect(view, n => n.className === 'atlas-destination');
     assert.deepEqual(buttons.map(b => b.children[0].text), entries.map(n => n.name), stone.id);
   }

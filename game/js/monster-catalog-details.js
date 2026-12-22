@@ -1,7 +1,7 @@
 import { fieldEnemyHpRate } from './encounter.js?v=ultimate-rarity-2';
 import { knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { makeEnemy, enemyStatusTier } from './battle.js?v=enemy-affinities-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=region-warps-1';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=region-names-1';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js';
 

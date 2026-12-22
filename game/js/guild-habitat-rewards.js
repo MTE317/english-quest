@@ -100,7 +100,7 @@ export function habitatRewardState(data, game) {
     regionComplete.push(rows.at(-1).complete);
   }
   if (regionComplete.length === REGION_IDS.length) {
-    result.world = row(claimed, 'world:map1-5:complete', '全MAP図鑑完成',
+    result.world = row(claimed, 'world:map1-5:complete', '全地域の図鑑完成',
       regionComplete.filter(Boolean).length, REGION_IDS.length, { [PROMOTION_CRYSTAL_ID]: 1 });
     result.rows.push(result.world);
   }

@@ -19,8 +19,8 @@ import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficul
 import { usesMap1Loot } from './map1-crafting.js?v=ultimate-rarity-2';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=ultimate-rarity-2';
 import { activeRewardProfile } from './monster-rewards.js?v=ultimate-rarity-2';
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=region-warps-1';
-import { explorationBonus } from './guild-habitat-rewards.js?v=habitat-rewards-1';
+import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=region-names-1';
+import { explorationBonus } from './guild-habitat-rewards.js?v=region-names-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -289,7 +289,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const map = ensureWorldJourney(data, session.game);
   const node = worldEntries(data, session.game, worldStoneId).find(n => n.id === dungeonId);
-  if (!node) throw new Error('このワールドストーンから出発できる入口ではありません');
+  if (!node) throw new Error('この転移石から出発できる入口ではありません');
   const fee = data.worldRoutes.expeditionFee;
   if (session.game.gold < fee) throw new Error('遠征費が足りません');
   validateWorldBountyLure(session.game,node,null,bountyLure);
@@ -424,8 +424,8 @@ export function chooseWorldExit(data, session, direction, expectedVisit, {bounty
         // 次地域が未公開でも帰還するかどうかはプレイヤーが決める。
         delete current.worldSurvey;
         current.worldFrontier = stone.id;
-        arrival.message = `${stone.name}に到着した。${discovered ? 'ワープを解放した。' : ''}`;
-        if (commit) current.worldEntryNotice = `「${stone.name}」${discovered ? 'を発見した。ワープを解放した。' : 'に到着した。'}`;
+        arrival.message = stoneArrival(stone, discovered);
+        current.worldEntryNotice = arrival.message;
       } else current.worldArrival = arrival;
     }
   });
@@ -440,7 +440,7 @@ export function enterWorldFrontier(data, session, dungeonId, expectedVisit) {
   if (!run?.worldFrontier || run.state !== 'cleared' || run.battle || run.pendingLoot?.length
     || run.worldVisit !== expectedVisit) throw new Error('現在は地域の入口を選べません');
   const node = worldEntries(data, session.game, run.worldFrontier, { includeWarps: data.worldRoutes.layout !== 'map1' }).find(n => n.id === dungeonId);
-  if (!node) throw new Error('このワールドストーンに公開された入口ではありません');
+  if (!node) throw new Error('この転移石に公開された入口ではありません');
   session.updateRun((active, game) => {
     const map = ensureWorldJourney(data, game);
     const edge = `${active.worldFrontier}:${node.key}`;

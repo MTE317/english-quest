@@ -7,7 +7,7 @@
 | 知りたいこと | 主となる文書 |
 | --- | --- |
 | 闘技場・初回勝利によるジョブ解放 | [闘技場とジョブ解放](job-arena.md) · [全5階級の難易度](job-arena.md#全5階級の難易度) |
-| 遠征の開始、MAPの枝分かれ、戦利品、帰還 | [MAP1〜5と遠征画面](dungeon-flow-ui.md) · [旧地図整理](../design/legacy-cleanup-world-20261219.md) |
+| 遠征の開始、MAPの枝分かれ、戦利品、帰還 | [地域名と遠征画面](dungeon-flow-ui.md) · [旧地図整理](../design/legacy-cleanup-world-20261219.md) |
 | 全滅の損失・町の完全回復・宿屋廃止 | [全滅と町の回復](town-recovery.md) |
 | 戦闘報酬・賞金首の固有装備・魔素・探索香 | [ドロップ仕様](drop-rewards.md) · [生息情報](guild-habitat-information.md) |
 | 0〜6枠、固定効果、再抽選、強化、売却 | [装備・工房・エンチャント](equipment-crafting.md) |

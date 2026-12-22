@@ -3,6 +3,24 @@ import {encounterStatsForRun} from './encounter-stat-preview.js';
 // 世界の接続と永続の地図記録。教材のstoneIdとは別に扱う。
 export const DIRECTIONS = Object.freeze({ left: '左', forward: '直進', right: '右' });
 
+export function regionName(data, region) {
+  return data.worldRoutes?.regions?.[region]?.name ?? '冒険の地';
+}
+
+export function stoneArrival(stone, discovered) {
+  return discovered && stone.regionName
+    ? `新たな地域「${stone.regionName}」を発見した！${stone.name}へのワープを解放した。`
+    : `${stone.name}に到着した。${discovered ? 'ワープを解放した。' : ''}`;
+}
+
+// 改名前に転移石で保存した遠征でも、現在の地名で案内する。
+export function frontierNotice(stone, notice) {
+  if (!notice || notice.includes('ワールドストーン')) {
+    return stoneArrival(stone, Boolean(notice?.includes('発見')));
+  }
+  return notice;
+}
+
 export function worldNode(data, id) {
   return data.worldRoutes?.nodes.find(node => node.id === id || node.key === id);
 }
@@ -40,6 +58,13 @@ export function worldDataForRun(data, run) {
 
 export function installWorldData(data, config) {
   if (!config) return data;
+  if (config.regions) {
+    config = { ...config, stones: config.stones.map(stone => {
+      const region = config.regions[stone.region];
+      if (!region?.name || !region.stone) throw Error('地域名または転移石名が未設定です');
+      return { ...stone, name: region.stone, regionName: region.name };
+    }) };
+  }
   data.worldRoutes = config;
   for (const material of config.bountyMaterials ?? []) {
     if (data.materials.has(material.id) || data.monsters.get(material.sourceMonster)?.role!=='bounty') {
@@ -372,7 +397,7 @@ export function worldGraph(data, game, season) {
     for (const node of warpShardEntries(data, game, { stoneId: stone.id, includeOutOfSeason: true })) {
       const id = `${stone.id}:${node.key}`;
       if (edges.some(edge => edge.id === id)) continue;
-      edges.push({ id, reason: !availableWarps.has(node.key) ? '季節外' : '', from: stone.id, to: node.key, open: availableWarps.has(node.key), passed: passedFromStone(stone.id, node.key), label: data.worldRoutes.version === 2 ? '到達ワープ' : 'ワープストーンの欠片', shard: true });
+      edges.push({ id, reason: !availableWarps.has(node.key) ? '季節外' : '', from: stone.id, to: node.key, open: availableWarps.has(node.key), passed: passedFromStone(stone.id, node.key), label: data.worldRoutes.version === 2 ? '到達ワープ' : '転移石の欠片', shard: true });
     }
   }
   for (const node of data.worldRoutes.nodes) {
@@ -383,7 +408,7 @@ export function worldGraph(data, game, season) {
       edges.push({ id, from: node.key, to: exit.to, label: exit.label, open: exit.open, passed: map.paths.includes(id), reason: exit.reason });
     }
   }
-  // 地図に名前を出すのは、訪れた場所と、解放済みワールドストーンの入口だけ。
+  // 地図に名前を出すのは、訪れた場所と、解放済み転移石の入口だけ。
   // 見つけた道の先でまだ訪れていない場所は「？？？」として位置だけ示す。
   const entryKeys = new Set(data.worldRoutes.stones.filter(s => map.stones.includes(s.id)).flatMap(s => s.entries));
   const named = n => map.visited.includes(n.key) || entryKeys.has(n.key);
