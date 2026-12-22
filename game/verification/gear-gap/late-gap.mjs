@@ -21,7 +21,7 @@ for (const key of ['36','45']) {
   const star = node.rank;
   const profile = profiles.find(p => p.star === star && p.stage === 1);
   const groups = formations(data,node,48,792);
-  const ids = Object.keys(data.balance.late_encounter_updates.find(p => p.star === star).profiles);
+  const ids = Object.keys(data.balance.late_encounter_updates.find(p => p.star === star && p.revision === 5).profiles);
   for (const id of ids) {
     const rows = [...groups.strong,...groups.midboss].filter(row =>
       row.foes.length === 1 && row.foes[0].monsterId === id && !row.foes[0].eliteId);
