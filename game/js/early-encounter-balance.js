@@ -11,7 +11,7 @@ export function installEarlyEncounterBalance(data) {
   const combat = new Map();
   const updates = data.balance.late_encounter_updates ?? [];
   for (const entry of [...early, ...late, ...updates]) {
-    const { star, baseRevision, revision, profiles, elites } = entry;
+    const { star, baseRevision, revision, profiles } = entry;
     const key = star + ':' + revision;
     if (!Number.isInteger(star) || star < 1 || star > 7 || enabled[star] !== baseRevision ||
         !Number.isSafeInteger(revision) || revision <= baseRevision || next.has(key)) {
@@ -27,27 +27,20 @@ export function installEarlyEncounterBalance(data) {
     if (!inherit && star >= 4 && Object.keys(profiles).length !== rows.size) {
       throw Error('配置別の敵能力に不足があります：' + key);
     }
-    const actions = new Map(prior?.actions), eliteStats = new Map(prior?.eliteStats);
-    for (const [elite, entries] of [[false, profiles], [true, elites]]) {
-      for (const [id, profile] of Object.entries(entries)) {
-        const { actionCount, ...values } = profile;
-        if (!rows.has(id) || (elite && !data.monsters.get(id)?.eliteEligible) ||
-            !Number.isInteger(actionCount) || actionCount < 1 || actionCount > 4 ||
-            Object.keys(values).length !== stats.length ||
-            stats.some(k => !Number.isSafeInteger(values[k]) || values[k] < 1)) {
-          throw Error('配置別の敵能力が不正です：' + key + ' ' + id);
-        }
-        // エリートは倍率適用後の実効値。通常個体の能力・行動数とは独立。
-        if (elite) eliteStats.set(id, Object.freeze({ ...profile }));
-        else {
-          rows.set(id, Object.freeze({ ...rows.get(id), ...values }));
-          actions.set(id, actionCount);
-        }
+    const actions = new Map(prior?.actions);
+    for (const [id, profile] of Object.entries(profiles)) {
+      const { actionCount, ...values } = profile;
+      if (!rows.has(id) || !Number.isInteger(actionCount) || actionCount < 1 || actionCount > 4 ||
+          Object.keys(values).length !== stats.length ||
+          stats.some(k => !Number.isSafeInteger(values[k]) || values[k] < 1)) {
+        throw Error('配置別の敵能力が不正です：' + key + ' ' + id);
       }
+      rows.set(id, Object.freeze({ ...rows.get(id), ...values }));
+      actions.set(id, actionCount);
     }
     next.set(key, rows);
     enabled[star] = revision;
-    combat.set(key, { actions, eliteStats });
+    combat.set(key, { actions });
   }
   data.encounterStatPreview = { revisions: next, active: Object.freeze(enabled), combat };
   return data;

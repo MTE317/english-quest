@@ -49,7 +49,7 @@ test('未設定の取り巻きに旧APを一度だけ加え、別の固定ボス
 });
 
 test('賞金首自身は保存済みの固定値、同伴個体だけ旧式。賞金首のボス・冠フラグで重ねない', () => {
-  const bounty = {...known(),boss:true,bounty:true,eliteId:data.elitePrefixes[0].id,
+  const bounty = {...known(),boss:true,bounty:true,eliteId:'raging',
     rewardProfile:{role:'bounty',exp:90,ap:18}};
   const mixed=[bounty,unknown()];
   assert.deepEqual(rewardsOf(mixed),[{exp:90,ap:18},null]);

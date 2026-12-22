@@ -10,10 +10,10 @@ import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-release-1'
 import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollExtraNamedGear } from './drop-refresh.js?v=equipment-catalog-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=ultimate-rarity-2';
-import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
+import { savedRareMultiplier, rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
 import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=ultimate-rarity-2';
 import { regionalCraftMaterial, usesRegionalCraftingLoot, regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=ultimate-rarity-2';
-import { activeRewardProfile } from './monster-rewards.js?v=ultimate-rarity-2';
+import { activeRewardProfile, savedPrefixReward } from './monster-rewards.js?v=ultimate-rarity-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
@@ -63,7 +63,7 @@ export function goldForEnemy(data, dungeonId, enemy, rng, route = null) {
     reward_budget: goldRewardBudget(data, dungeonId, route) });
   if (enemy.boss) g *= dt.bossGoldMul;
   g *= Number(data.balance.loot?.battle_gold_multiplier ?? 1);
-  if (enemy.eliteId) g *= data.elitePrefixes.find((p) => p.id === enemy.eliteId)?.rewardMul ?? 1;
+  if (enemy.eliteId) g *= savedPrefixReward(enemy.eliteId);
   return roundGold(data, g * between(rng, LOOT_FORMULAS.gold_rand));
 }
 
@@ -112,7 +112,7 @@ export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ru
     if (m.materialRare && m.materialRare !== guaranteed?.id && rng() < LOOT_FORMULAS.boss_rare_rate) add(m.materialRare,1);
   } else {
     if (m.materialCommon && rng() < dt.materialRate * (directRegional ? 1 : 1 + dropBonus)) add(m.materialCommon,1);
-    const rareMultiplier = enemy.eliteId === 'elite' ? data.monsterElites.rareMaterialMultiplier : 1;
+    const rareMultiplier = savedRareMultiplier(enemy);
     if (profile?.role === 'normal') {
       const row = profile.rare;
       if (row?.type !== 'none') addRoll(row,row?.type === 'common' ? m.materialCommon : row?.id,rareMultiplier);

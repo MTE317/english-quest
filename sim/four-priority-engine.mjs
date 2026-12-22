@@ -176,7 +176,7 @@ function stages(dg, game, trialSeed, accuracy, policy) {
   for (const row of route) for (let i=0; i<row.battles; i++) {
     if (results.length) prepareNextBattle(data, game);
     const boss = row.lastBattleIsBoss && i === row.battles-1;
-    const enemies = makeEncounter(data,dg.id,row.floor,rng,{ boss, season:'spring', elites:false });
+    const enemies = makeEncounter(data,dg.id,row.floor,rng,{ boss, season:'spring' });
     const r = fight(game,enemies,trialSeed * 1009 + row.floor*37 + i,accuracy,!results.length,policy);
     add(r,boss);
     if (!r.win) return results;

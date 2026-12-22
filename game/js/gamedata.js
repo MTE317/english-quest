@@ -88,7 +88,6 @@ const FILES = {
   rarities: 'rarities.csv',
   monsters: 'monsters.csv',
   monsterStats: 'monster_stats.csv',
-  monsterElites: 'monster_elites.json',
   monsterSkills: 'monster_skills.json',
   monsterTypes: 'monster_types.csv',
   elements: 'elements.csv',
@@ -109,7 +108,6 @@ const FILES = {
   legendFirstSkillRefresh: 'legend_first_skill_refresh.json',
   sovereignSkillRefresh: 'sovereign_skill_refresh.json',
   items: 'items.csv',
-  elitePrefixes: 'elite_prefixes.csv',
   dungeons: 'dungeons.csv',
   dungeonFloors: 'dungeon_floors.csv',
   dropTables: 'drop_tables.csv',
@@ -259,7 +257,7 @@ export function buildGameData(raw) {
     facilityRanks: raw.facilityRanks ?? [],
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
-  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, laterMaps, raw.currentWorldOnly), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
+  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, laterMaps, raw.currentWorldOnly), raw.monsterStats), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
   installEquipmentRulebook(data, raw.equipmentRules);
   installCombatRulebook(data, raw.combatRules);
   data.legacyEquipmentAffixes = raw.legacyEquipmentAffixes;
@@ -340,22 +338,6 @@ export function parseEffects(cell) {
   return out;
 }
 
-/**
- * 強い個体の冠の効果：`atk_mul:1.25|element:ice|status:freeze:0.2`
- * → { muls: { atk_mul: 1.25 }, element: 'ice', status: { id: 'freeze', rate: 0.2 }, other: { eva: 0.15 } }
- */
-export function parseEliteMods(cell) {
-  const out = { muls: {}, element: null, status: null, other: {} };
-  for (const part of splitList(cell)) {
-    const [key, a, b] = part.split(':').map((x) => x.trim());
-    if (key === 'element') out.element = a;
-    else if (key === 'status') out.status = { id: a, rate: Number(b) };
-    else if (key.endsWith('_mul')) out.muls[key] = Number(a);
-    else out.other[key] = Number(a);
-  }
-  return out;
-}
-
 function parseJsonCell(text, where) {
   if (!text) return {};
   try { return JSON.parse(text); } catch { throw new Error(`${where} の JSON が読めない`); }
@@ -388,10 +370,6 @@ function buildBattleData(raw) {
   const items = raw.items.map((r) => ({
     id: r.id, name: r.name, price: toNumber(r.price, 0), shopRank: toNumber(r.shop_rank, 1), effect: r.effect,
     value: toNumber(r.value, null), valueText: r.value, target: r.target, description: r.description, turns: toNumber(r.turns, null), battles: toNumber(r.battles, null), source: r.source,
-  }));
-  const elitePrefixes = raw.elitePrefixes.map((r) => ({
-    id: r.id, prefix: r.prefix, mods: parseEliteMods(r.mods),
-    description: r.description, minStar: toNumber(r.min_star, 1), appearRate: toNumber(r.appear_rate, 0), rewardMul: toNumber(r.reward_mul, 1),
   }));
   const dungeons = raw.dungeons.map((r) => ({
     id: r.id, rank: toNumber(r.rank, 1), name: r.name, kind: r.kind, days: toNumber(r.days, 1), floors: toNumber(r.floors, 1),
@@ -466,7 +444,6 @@ function buildBattleData(raw) {
     statusByName: new Map(statusEffects.map((s) => [s.name, s])),
     skills: byId(skills),
     items: byId(items),
-    elitePrefixes,
     dungeons: byId(dungeons),
     dungeonFloors: floors,
   };

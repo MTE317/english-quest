@@ -18,7 +18,7 @@ test('HP・MP・種族は図鑑と同じ討伐条件で開示し、初回やス�
   const known=monsterUnlocks(data.monsters.get(id),count);
   assert.deepEqual(monsterBattleVisibility(data,g,e),{hp:known.hp,mp:known.stats,types:known.types});
  }
- const g=fresh(),elite=makeEnemy(data,'slime',{eliteId:'elite'});
+ const g=fresh(),elite={...makeEnemy(data,'slime'),eliteId:'elite'};
  assert.deepEqual(monsterBattleVisibility(data,g,elite),{hp:false,mp:false,types:false});
  elite.hp=0;recordMonsterDefeats(g,[elite]);
  assert.deepEqual(monsterBattleVisibility(data,g,makeEnemy(data,'slime')),{hp:true,mp:false,types:true});

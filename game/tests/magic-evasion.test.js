@@ -10,7 +10,7 @@ function setup(seed = 42) {
   const game = equippedGame(data, ['black_mage', 'warrior', 'hunter', 'white_mage', 'thief', 'bard']
     .map((job, i) => ({ job, name: `テスト${i}`, icon: 'x' })));
   for (const m of game.party) { m.lv = 20; m.hp = maxHp(data, m); m.mp = maxMp(data, m); }
-  const enemies = [0, 1].map(() => makeEnemy(data, 'goblin', { lv: 20, eliteId: 'shadow' }));
+  const enemies = [0, 1].map(() => makeEnemy(data, 'goblin', { lv: 20 }));
   // 確率の境界を検証する制御標的。正式な15%での計測は別プローブ。
   enemies[0].evasion = 1;
   enemies[1].evasion = 0;

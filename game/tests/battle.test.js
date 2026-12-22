@@ -128,7 +128,7 @@ test('複合属性の耐性予告は使う属性がすべて判明している�
   assert.equal(preview(), 'resist');
 });
 
-test('固定マスター以前のデータでは旧式と冠補正を読み取れる', () => {
+test('固定マスター以前のデータでは旧式を使い、冠補正は適用しない', () => {
   const data = realGameData();
   for (const monster of data.monsters.values()) delete monster.fixedStats;
   const E = readJson('balance.json').enemy;
@@ -140,7 +140,7 @@ test('固定マスター以前のデータでは旧式と冠補正を読み取�
   const boss = makeEnemy(data, 'slime', { lv: 3, dungeonId: 'mossy_cave', boss: true });
   assert.equal(boss.maxHp, Math.round(raw * E.boss_hp_mul * (E.hp_boss_rank_mul?.[dg.rank] ?? 1)));
   const elite = makeEnemy(data, 'slime', { lv: 3, dungeonId: 'mossy_cave', eliteId: 'giant' });
-  assert.ok(elite.maxHp > e.maxHp && elite.name.startsWith('巨大な'));
+  assert.deepEqual(elite, e);
 });
 
 test('★1の敵に全問正解で勝てる。経験値と AP がもらえる', () => {
@@ -280,7 +280,7 @@ test('道具：使うと減り、HP が回復する。戦闘不能の味方は�
 
 test('状態異常：敵からかかり、戦闘のあとも残るもの（呪いなど）は persist に残る', () => {
   const game = equippedGame(data, party);
-  const cursed = makeEnemy(data, 'goblin', { lv: 1, eliteId: 'cursed' });
+  const cursed = makeEnemy(data, 'goblin', { lv: 1 });
   cursed.skillProfile = null; // 呪いの付与処理だけを検証する制御個体。
   cursed.status = 'curse'; cursed.statusRate = 1; cursed.magicRate = 0; cursed.str = 1;
   const b = createBattle(data, game, { enemies: [cursed], seed: 11 });

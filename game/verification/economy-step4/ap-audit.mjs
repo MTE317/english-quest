@@ -149,10 +149,9 @@ for(const [ni,node] of world.worldRoutes.nodes.filter(n=>!n.pending&&n.rank>=1&&
   const route=world.dungeonFloors.filter(r=>r.dungeonId===node.id);
   for(const [si,{id:season}] of world.seasons.entries()) for(let seed=0;seed<64;seed++){
     const rng=rngFor(90000+ni*512+si*64+seed);
-    let elites=0,trip=0;
+    let trip=0;
     for(const row of route) for(let k=0;k<row.battles;k++){
-      const enemies=makeEncounter(world,node.id,row.floor,rng,{season,elites:true,maxElites:Math.max(0,(world.monsterElites?.maxPerExpedition??world.balance.dungeon?.elite_max_per_run??Infinity)-elites),boss:row.lastBattleIsBoss&&k===row.battles-1,rowOverride:row});
-      elites+=enemies.filter(e=>e.eliteId).length;
+      const enemies=makeEncounter(world,node.id,row.floor,rng,{season,boss:row.lastBattleIsBoss&&k===row.battles-1,rowOverride:row});
       const rewards=fixedBattleRewards(world,enemies,node.id);
       assert(rewards?.every(Boolean),node.id);
       for(const [i,e] of enemies.entries()){

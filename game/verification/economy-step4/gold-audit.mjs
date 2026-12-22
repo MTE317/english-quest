@@ -104,12 +104,9 @@ export async function auditGold({samples=64, gearSamples=256}={}) {
       for(const [si,{id:season}] of data.seasons.entries()) for(let sample=0;sample<samples;sample++){
         const rng=rngFor(star*1e6+ni*1e4+si*samples+sample);
         const goldRng=rngFor(star*2e6+ni*1e4+si*samples+sample);
-        let eliteCount=0;
         for(const row of route) for(let k=0;k<row.battles;k++){
-          const enemies=makeEncounter(data,n.id,row.floor,rng,{season,elites:true,
-            maxElites:Math.max(0,(data.monsterElites?.maxPerExpedition??data.balance.dungeon?.elite_max_per_run??100)-eliteCount),
+          const enemies=makeEncounter(data,n.id,row.floor,rng,{season,
             boss:row.lastBattleIsBoss&&k===row.battles-1,rowOverride:row});
-          eliteCount+=enemies.filter(e=>e.eliteId).length;
           const gs=enemies.map(e=>{
             const u=goldRng();
             const role=dropRefreshRole(data,e);

@@ -180,7 +180,7 @@ export function formations(d,node,n,salt=0){
   const take=(foes,row,seed,season)=>{const r=classify(d,foes);if(pools[r])pools[r].push({foes,seed,season,floor:row.floor});};
   for(let i=0;i<n*12&&ordinary.length&&(pools.normal.length<n||pools.strong.length<n);i++){
     const seed=seedFor(node.id,'ordinary',salt,i),rng=rngFor(seed),row=ordinary[i%ordinary.length],season=seasons[i%4];
-    const foes=makeEncounter(d,node.id,row.floor,rng,{season,elites:true});
+    const foes=makeEncounter(d,node.id,row.floor,rng,{season});
     const r=classify(d,foes);if(pools[r]?.length<n)take(foes,row,seed,season);
   }
   for(const row of fixed)for(let i=0;i<n;i++){
@@ -243,21 +243,14 @@ function adjusted(foes,patch,role){
     return out;
   });
 }
-export function routeEliteAllowance(data,seen) {
-  return Math.max(0,(data.monsterElites?.maxPerExpedition??data.balance.dungeon?.elite_max_per_run??Infinity)-seen);
-}
-function isNamedStrong(data,enemy){
-  return data.monsterMaterialDrops?.drops.get(enemy.monsterId)?.role==='strong';
-}
 function expedition(d,setup,node,seed,patch,rules){
   const g=structuredClone(setup.game),initial={...g.items},rows=d.dungeonFloors.filter(r=>r.dungeonId===node.id);
-  const rng=rngFor(seed),season=seasons[seed%4];let result=null,rounds=0,questions=0,blocked=0,battles=0,bossReached=false,bossEntry=null,midbossEntry=null,elitesSeen=0;
+  const rng=rngFor(seed),season=seasons[seed%4];let result=null,rounds=0,questions=0,blocked=0,battles=0,bossReached=false,bossEntry=null,midbossEntry=null;
   for(const row of rows)for(let i=0;i<row.battles;i++){
     if(result&&!result.win)break;
     if(result)prepareNextBattle(d,g);
     const boss=Boolean(row.lastBattleIsBoss&&i===row.battles-1);
-    const foes=makeEncounter(d,node.id,row.floor,rng,{boss,season,elites:!boss,maxElites:routeEliteAllowance(d,elitesSeen)});
-    elitesSeen+=foes.filter(e=>e.eliteId).length;
+    const foes=makeEncounter(d,node.id,row.floor,rng,{boss,season});
     const role=classify(d,foes);
     if(role==='boss'||role==='midboss'){
       const entry={hp:g.party.reduce((a,m)=>a+Math.max(0,m.hp),0)/g.party.reduce((a,m)=>a+maxHp(d,m),0),mp:g.party.reduce((a,m)=>a+Math.max(0,m.mp),0)/g.party.reduce((a,m)=>a+maxMp(d,m),0)};
@@ -272,7 +265,7 @@ function expedition(d,setup,node,seed,patch,rules){
     }
   }
   assert(result,'empty route '+node.id);
-  return {...result,b:undefined,rounds,questions,blocked,medicine:usedItems(initial,g.items),battles,bossReached,bossEntry,midbossEntry,elitesSeen};
+  return {...result,b:undefined,rounds,questions,blocked,medicine:usedItems(initial,g.items),battles,bossReached,bossEntry,midbossEntry};
 }
 export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=false,patch=null,salt=0,overrides=null,stages=[0,1,2,3,4],supplies="shop",roles=roleOrder,sites=null}={}){
   const live=await loadLiveData(),pin={};pinEnemyStatPreview(live,pin);
@@ -299,23 +292,23 @@ export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=fal
         for(const role of roles){
           const samples=pools[role].map(({foes,seed,floor})=>{
             const g=structuredClone(setup.game),r=battle(d,g,adjusted(foes,patch,role),seed,true,{...rules,dungeonId:node.id,floor});
-            return {...r,b:undefined,medicine:usedItems(setup.game.items,g.items),namedStrong:role==='strong'&&foes.some(e=>isNamedStrong(d,e))};
+            return {...r,b:undefined,medicine:usedItems(setup.game.items,g.items)};
           });
           const key=stage+':'+role;
           if(!bags.has(key))bags.set(key,[]);
           bags.get(key).push(...samples);
-          report.sites.push({star,site:node.id,stage,role,...summarize(samples,targets[role][stage]),...(role==='strong'?{strongBreakdown:{named:summarize(samples.filter(x=>x.namedStrong),null),eliteOnly:summarize(samples.filter(x=>!x.namedStrong),null)}}:{})});
+          report.sites.push({star,site:node.id,stage,role,...summarize(samples,targets[role][stage])});
         }
         if(routes){
           const xs=Array.from({length:routes},(_,i)=>expedition(d,setup,node,seedFor(node.id,'route',salt,i),patch,rules));
           report.sites.push({star,site:node.id,stage,role:'route',...summarize(xs,null),bossReached:xs.filter(x=>x.bossReached).length,
             bossEntryHp:mean(xs.filter(x=>x.bossEntry).map(x=>x.bossEntry.hp)),bossEntryMp:mean(xs.filter(x=>x.bossEntry).map(x=>x.bossEntry.mp)),
             midbossReached:xs.filter(x=>x.midbossEntry).length,midbossEntryHp:mean(xs.filter(x=>x.midbossEntry).map(x=>x.midbossEntry.hp)),
-            midbossEntryMp:mean(xs.filter(x=>x.midbossEntry).map(x=>x.midbossEntry.mp)),maxElitesSeen:Math.max(...xs.map(x=>x.elitesSeen))});
+            midbossEntryMp:mean(xs.filter(x=>x.midbossEntry).map(x=>x.midbossEntry.mp))});
         }
       }
     }
-    for(const [key,a] of bags){const [stage,role]=key.split(':');report.summary.push({star,stage:Number(stage),role,...summarize(a,targets[role][stage]),...(role==='strong'?{strongBreakdown:{named:summarize(a.filter(x=>x.namedStrong),null),eliteOnly:summarize(a.filter(x=>!x.namedStrong),null)}}:{})});}
+    for(const [key,a] of bags){const [stage,role]=key.split(':');report.summary.push({star,stage:Number(stage),role,...summarize(a,targets[role][stage])});}
   }
   return report;
 }

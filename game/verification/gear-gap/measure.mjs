@@ -15,8 +15,6 @@ import {runBattle, seedFor} from '../difficulty-step5/replay-combat.mjs';
 const growth = process.env.GEAR_GROWTH ?? 's1';
 assert(['s1','earned'].includes(growth));
 const earned = growth === 'earned';
-const eliteTrials = Number(process.env.GEAR_ELITE_TRIALS ?? 0);
-assert(Number.isSafeInteger(eliteTrials) && eliteTrials >= 0);
 // Median cumulative AP at the first recorded visit to each level, runs 7201–7203.
 import { apByLevel } from './earned-ap.mjs';
 const star = Number(process.argv[2]);
@@ -60,9 +58,8 @@ assert(gaps.every(gap=>Number.isInteger(gap) && gap>=0 && gap<star));
 for (const node of data.worldRoutes.nodes.filter(n=>!n.pending && n.rank===star)) {
   for (const [role,rows] of Object.entries(formations(data,node,draws,salt))) {
     for (const row of rows) {
-      const group = earned && row.foes.some(e => e.eliteId) ? 'elite' : role;
-      if (!groups.has(group)) groups.set(group,[]);
-      groups.get(group).push({site:node.id, ...row});
+      if (!groups.has(role)) groups.set(role,[]);
+      groups.get(role).push({site:node.id, ...row});
     }
   }
 }
@@ -81,25 +78,17 @@ for (const [role,rows] of groups) {
     const gear = star-gap;
     const result = {star,role,gear,quality,n:0,wins:0,timeouts:0,questions:0};
     if (earned) result.growth = 'earned';
-    if (role === 'elite') result.byMonster = {};
-    const trials = role === 'elite' && eliteTrials ? eliteTrials : count;
-    for (let i=0; i<Math.max(trials,rows.length); i++) {
+    for (let i=0; i<Math.max(count,rows.length); i++) {
       const row = rows[i%rows.length];
       const seed = seedFor(earned ? 'equal-gear' : 'gear-gap',salt,star,role,row.site,i);
       const enemies = arena ? structuredClone(row.foes) :
         prepareBenchmarkEnemies(row.foes,{...rules,dungeonId:row.site,floor:row.floor});
       for (const e of enemies) assert.equal(e.gearGapStar,star === 1 ? undefined : star,row.site+' '+e.monsterId);
-      const elite = role === 'elite' ? enemies.find(e => e.eliteId).monsterId : null;
       const g = party(Math.max(...enemies.map(e=>e.lv)),gear,arena);
       const b = createBattle(data,g,{enemies,seed,firstBattle:true,canFlee:false,horizonMpBudget:horizonAllowance(data,g)??null});
       const r = runBattle(data,g,b,seed,1,'standard',{priorityDiagnostic:{}});
       assert.equal(r.questions,r.correct);
       assert(['win','loss','timeout'].includes(r.outcome));
-      if (elite) {
-        const stats = result.byMonster[elite] ??= {n:0,wins:0};
-        stats.n++;
-        stats.wins += Number(r.outcome==='win');
-      }
       result.n++;
       result.wins += Number(r.outcome==='win');
       result.timeouts += Number(r.outcome==='timeout');

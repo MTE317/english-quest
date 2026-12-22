@@ -45,7 +45,7 @@ export function installWorldEnemyRedesign(old, config) {
     data.monsters.set(id,{...base,id,name:m.name,icon:base?.icon??icons[m.types[0]]??'◆',rank:base?.rank??common.star,
       dungeons:[...new Set([...(base?.dungeons??[]),...locations.get(id)])],types:m.types,
       weak:m.weak,resist:m.resist,strongWeak:m.strongWeak,immune:m.immune,statusAffinity:m.statusAffinity,
-      season:m.season,role:base?.role??'normal',isBoss:base?.isBoss??false,eliteEligible:base?.eliteEligible??false,
+      season:m.season,role:base?.role??'normal',isBoss:base?.isBoss??false,
       hpMul:base?.hpMul??1,atkMul:base?.atkMul??1,defMul:base?.defMul??1,resMul:base?.resMul??1,spdMul:base?.spdMul??1,
       magicRate:skills[0].magic?1:0,attackElement:skills[0].element,status:skills[0].status??null,statusRate:skills[0].statusRate??0,
       tactics:null,materialCommon:base?.materialCommon??common.id,materialRare:base?.materialRare??null,

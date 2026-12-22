@@ -1,5 +1,8 @@
 import { ENCHANT_POWDER_ID, STONE_STAGES } from './workshop-materials.js?v=difficulty-equipment-1';
 
+// 新規に生成しない旧エリートは、保存済み戦闘の決着時のみ従来の素材倍率を使う。
+export const savedRareMultiplier = enemy => enemy.eliteId === 'elite' ? 3 : 1;
+
 const slots = ['common','rare','essence','stone','powder'];
 const roles = ['normal','strong','seasonal','midboss','regionalBoss','optionalBoss','bounty'];
 const stoneBand = star => Math.min(4, Math.floor((star - 1) / 2));
@@ -72,7 +75,7 @@ export function rollMonsterMaterials(data, enemy, rng, materialBonus = 0, intro 
     if ((workshopOnly && !isWorkshopDrop(slot)) || (noStone && slot==='stone')) continue;
     // 通常エッセンス補正は従来通り。汎用エリート補正は固有レア枠だけ。両方とも上限100%。
     const multiplier = slot === 'essence' ? Math.max(0,1 + materialBonus)
-      : slot === 'rare' && enemy.eliteId === 'elite' ? data.monsterElites?.rareMaterialMultiplier ?? 1 : 1;
+      : slot === 'rare' ? savedRareMultiplier(enemy) : 1;
     if (rng() >= Math.min(intro && (slot==='common'||slot==='rare') ? .99 : 1,chance * multiplier)) continue;
     let material = id;
     if (slot === 'stone') {

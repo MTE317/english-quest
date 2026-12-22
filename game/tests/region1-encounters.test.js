@@ -24,7 +24,7 @@ test('全39種に到達可能な出現場所があり、季節外の敵・他地
    assert.ok(fixedBattleRewards(data,es,node.id)?.length===es.length);
   }
   if(node.bossId){const boss=makeEncounter(data,node.id,3,rng,{season,boss:true,elites:true});
-   assert.equal(boss.length,1);assert.equal(boss[0].monsterId,node.bossId);assert.equal(boss[0].eliteId,null);seen.add(node.bossId);}
+   assert.equal(boss.length,1);assert.equal(boss[0].monsterId,node.bossId);assert.ok(!boss[0].eliteId);seen.add(node.bossId);}
  }
  assert.deepEqual([...seen].sort(),Object.keys(data.monsterSkills.monsters).sort());
 });

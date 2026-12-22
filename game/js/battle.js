@@ -36,7 +36,7 @@ import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=ultimat
 import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
-import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=ultimate-rarity-2';
+import { savedPrefixReward, activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=ultimate-rarity-2';
 import { redesignChoices, redesignCoverFor, chargeForbidden, conditionalPower, advanceRedesignPhase } from './enemy-actions-v2.js?v=enemy-tactics-map5-1';
 import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';
 // 戦闘：行動順・通常攻撃とスキル・1行動ごとに1問・属性・状態異常・道具・逃げる。
@@ -245,11 +245,11 @@ const masterContext = (data, game, b) => ({ heal: (i, amount) => healAlly(data, 
 // ---------------- 敵 ----------------
 /**
  * 敵を1体作る
- * @param opts { lv, dungeonId, boss, eliteId }
+ * @param opts { lv, dungeonId, boss }
  */
 const enemyMpCapacity = (level, boss) => Math.max(4, Math.round(6 + level * 0.6)) * (boss ? 2 : 1);
 
-export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false, eliteId = null } = {}) {
+export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false } = {}) {
   const m = data.monsters.get(monsterId);
   if (!m) throw new Error(`monsters.csv に ${monsterId} がない`);
   const dg = dungeonId ? data.dungeons.get(dungeonId) : null;
@@ -259,15 +259,11 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
   if (fixed) {
     lv = fixed.level;
     boss = boss || m.isBoss;
-    eliteId = eliteId && m.eliteEligible && !boss ? 'elite' : null;
-    if (placement && eliteId) lv = Math.max(lv, star * 10 - 2);
   }
-  const elite = !fixed && eliteId ? data.elitePrefixes.find((e) => e.id === eliteId) : null;
-  const em = elite?.mods ?? { muls: {}, other: {} };
   const E = data.balance.enemy;
   const muls = {
-    hp_mul: m.hpMul * (em.muls.hp_mul ?? 1), atk_mul: m.atkMul * (em.muls.atk_mul ?? 1),
-    def_mul: m.defMul * (em.muls.def_mul ?? 1), res_mul: m.resMul * (em.muls.res_mul ?? 1), spd_mul: m.spdMul * (em.muls.spd_mul ?? 1),
+    hp_mul: m.hpMul, atk_mul: m.atkMul,
+    def_mul: m.defMul, res_mul: m.resMul, spd_mul: m.spdMul,
   };
   const env = {
     Lv: lv, ...muls, 'dungeon.enemy_mul': dg?.enemyMul ?? 1,
@@ -279,20 +275,20 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
   const enemy = {
     mp: maxMp, maxMp,
     actionCount: enemyActionCount({ monsterId, actionCount: data.pinnedEnemyActionCounts ? (Object.hasOwn(data.pinnedEnemyActionCounts, monsterId) ? data.pinnedEnemyActionCounts[monsterId] : 1) : (data.balance.enemy_action_counts?.[monsterId] ?? m.actionCount) }),
-    monsterId, name: elite ? `${elite.prefix}${m.name}` : m.name, icon: m.icon, lv, boss, eliteId,
+    monsterId, name: m.name, icon: m.icon, lv, boss,
     statusAffinity: m.statusAffinity, tactics: m.tactics, buffs: {},
     skillProfile: m.skillProfile ? structuredClone(m.skillProfile) : undefined,
     types: m.types, weak: m.weak, resist: m.resist, strongWeak: m.strongWeak, immune: m.immune, magicRate: m.magicRate,
-    status: elite?.mods.status?.id ?? m.status, statusRate: elite?.mods.status?.rate ?? m.statusRate,
-    attackElement: elite?.mods.element ?? m.attackElement,
-    evasion: em.other.eva ?? 0, regen: em.other.regen ?? 0,
+    status: m.status, statusRate: m.statusRate,
+    attackElement: m.attackElement,
+    evasion: 0, regen: 0,
     hp: maxHpV, maxHp: maxHpV, str: atk, mag: atk,
     def: evaluate(f(data, 'enemy_def'), env), res: evaluate(f(data, 'enemy_res'), env), spd: evaluate(E.spd, env),
     statuses: {}, debuffs: {}, statusHits: {}, revealed: false, controlGuardUntil: 0,
   };
   if (fixed) {
     for (const key of ['hp','mp','str','mag','def','res','spd']) {
-      enemy[key] = Math.round(fixed[key] * (eliteId ? data.monsterElites.statMultipliers[key] : 1) * 100) / 100;
+      enemy[key] = Math.round(fixed[key] * 100) / 100;
     }
     enemy.hp = Math.round(enemy.hp); enemy.mp = Math.round(enemy.mp);
     enemy.maxHp = enemy.hp; enemy.maxMp = enemy.mp; enemy.statsVersion = 1;
@@ -300,17 +296,7 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
     if (placement) {
       enemy.star = star;
       const rules = data.encounterCombatByStar?.get(star);
-      if (rules) {
-        if (eliteId) {
-          const eliteStats = rules.eliteStats.get(monsterId);
-          if (eliteStats) {
-            Object.assign(enemy, eliteStats);
-            enemy.maxHp = enemy.hp;
-          }
-        } else if (rules.actions.has(monsterId)) {
-          enemy.actionCount = rules.actions.get(monsterId);
-        }
-      }
+      if (rules?.actions.has(monsterId)) enemy.actionCount = rules.actions.get(monsterId);
       if (enemy.skillProfile && !data.encounterStatPreview) enemy.skillProfile.level = lv; // keep the authored tactics unchanged in the versioned preview
     }
   }
@@ -5512,7 +5498,7 @@ export function battleRewards(data, game, b, {
       if (fixed?.[index]&&!e.bounty && b.forestGateExperienceMultiplier>1 && b.forestGateExperienceMultiplier<=2)
         x=Math.round(x*b.forestGateExperienceMultiplier);
       if (e.eliteId && !(e.bounty && fixed?.[index] && activeRewardProfile(e))) {
-        x *= data.elitePrefixes.find((p) => p.id === e.eliteId)?.rewardMul ?? 1;
+        x *= savedPrefixReward(e.eliteId);
       }
       sum += x * overlevel;
     }

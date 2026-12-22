@@ -73,17 +73,15 @@ function record(ctx,site,enemies,bounty,rewardRng,s,game) {
 function trip(ctx,site,season,kills,targets,encRng,rewardRng,s,game,accepts) {
   const {data}=ctx,{node,route}=site;
   const plan=planWorldBounty(data,{party:[]},node,encRng);
-  let elitesSeen=0;
   for(const row of route) for(let i=0;i<row.battles;i++) {
     const scheduled=plan?.floor===row.floor&&plan.battle===i?plan:null;
     // Even a skipped optional offer consumes the escort RNG at display time.
     const offered=scheduled?.optional?makeWorldBountyOffer(data,node.id,row,scheduled,season,encRng):null;
     const bounty=offered&&accepts&&targets.has(scheduled.id)&&need(kills,scheduled.id)>0;
     const enemies=bounty?offered.enemies:makeEncounter(data,node.id,row.floor,encRng,{
-      boss:row.lastBattleIsBoss&&i===row.battles-1,season,elites:true,
+      boss:row.lastBattleIsBoss&&i===row.battles-1,season,
       bountyId:scheduled&&!scheduled.optional?scheduled.monsterId:null,
-      maxElites:Math.max(0,(data.monsterElites?.maxPerExpedition??0)-elitesSeen),rowOverride:row});
-    if(!bounty)elitesSeen+=enemies.filter(e=>e.eliteId).length;
+      rowOverride:row});
     for(const e of enemies)inc(kills,e.monsterId);
     record(ctx,site,enemies,bounty?scheduled:null,rewardRng,s,game);
   }

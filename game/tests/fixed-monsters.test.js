@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { realGameData, readCsv, readJson, MemoryStorage, seededRng } from './helpers.js';
+import { realGameData, readCsv, MemoryStorage, seededRng } from './helpers.js';
 import { makeEnemy } from '../js/battle.js';
 import { makeEncounter } from '../js/encounter.js';
 import { installMonsterStats } from '../js/monster-stats.js';
@@ -39,34 +39,27 @@ test('ダンジョンの中でも種によってLvが異なり、HP補正は重�
   assert.deepEqual([...seen.entries()].sort(),[['nut_squirrel',2],['slime',1]]);
 });
 
-test('固定マスターの不足・重複・不正値とエリート対象の誤指定を拒否',()=>{
-  const rows=readCsv('monster_stats.csv').rows,config=readJson('monster_elites.json');
+test('固定マスターの不足・重複・不正値を拒否',()=>{
+  const rows=readCsv('monster_stats.csv').rows;
   for(const invalid of [rows.slice(1),[...rows,rows[0]],rows.map((r,i)=>i? r:{...r,hp:''}),rows.map((r,i)=>i? r:{...r,level:0})])
-    assert.throws(()=>installMonsterStats(structuredClone(data),invalid,config));
-  assert.throws(()=>installMonsterStats(structuredClone(data),rows,{...config,eligible:['stone_giant']}));
-  assert.throws(()=>installMonsterStats(structuredClone(data),rows,{...config,chance:2}));
+    assert.throws(()=>installMonsterStats(structuredClone(data),invalid));
 });
 
-test('対象4種だけが同名・同Lvのエリートになり、すべての基本能力が上がる',()=>{
+test('旧オプションでもエリート化せず、同名の敵はA・Bで区別する',()=>{
   for(const m of data.monsters.values()){
-    const normal=makeEnemy(data,m.id),elite=makeEnemy(data,m.id,{eliteId:'elite'});
-    assert.equal(elite.name,normal.name);assert.equal(elite.lv,normal.lv);
-    if(data.monsterElites.eligible.includes(m.id)){
-      assert.equal(elite.eliteId,'elite');
-      for(const key of ['maxHp','maxMp','str','mag','def','res','spd'])assert.ok(elite[key]>normal[key],m.id+':'+key);
-    }else{assert.equal(elite.eliteId,null);assert.deepEqual(stats(elite),stats(normal));}
+    const normal=makeEnemy(data,m.id);
+    assert.ok(!normal.eliteId);
+    assert.deepEqual(makeEnemy(data,m.id,{eliteId:'elite'}),normal);
   }
-  const none=makeEncounter(data,'world_a',1,()=>0,{elites:true,maxElites:0});
-  assert.ok(none.every(e=>!e.eliteId));
   const d=structuredClone(data);d.worldRoutes.nodes[0].counts=[2,2];
   const pair=makeEncounter(d,'world_a',1,()=>0,{elites:true});
-  assert.equal(pair.filter(e=>e.eliteId).length,1);
+  assert.equal(pair.filter(e=>e.eliteId).length,0);
   assert.deepEqual(pair.map(e=>e.name),['スライムA','スライムB']);
   assert.ok(makeEncounter(data,'world_g',3,()=>0,{boss:true,elites:true}).every(e=>!e.eliteId));
 });
 
 test('レア素材の確率は3倍で上限100%、通常素材は同じ確率',()=>{
-  const normal=makeEnemy(data,'slime'),elite=makeEnemy(data,'slime',{eliteId:'elite'});
+  const normal=makeEnemy(data,'slime'),elite={...makeEnemy(data,'slime'),eliteId:'elite',lv:8,hp:2000};
   const dt=data.dropTables.get('world_a'),m=data.monsters.get('slime');
   assert.ok(dt.rareRate>0 && dt.rareRate*3<1);
   const between=()=>dt.rareRate*2;
@@ -78,7 +71,7 @@ test('レア素材の確率は3倍で上限100%、通常素材は同じ確率',(
 });
 
 test('エリートと同じ戦闘の通常敵で、汎用品の数量と品質を別々に抽選する', () => {
-  const normal = makeEnemy(data, 'slime'), elite = makeEnemy(data, 'slime', { eliteId: 'elite' });
+  const normal = makeEnemy(data, 'slime'), elite = { ...normal, eliteId: 'elite' };
   const g = fresh();
   // 同じ固定ロールを使うと通常表はコモン、強敵表はレア。
   const { gear } = rollBattleLoot(data, g, 'world_a', 1, [normal, elite, normal], () => .45);
@@ -86,18 +79,25 @@ test('エリートと同じ戦闘の通常敵で、汎用品の数量と品質�
     ['common', 'rare', 'rare', 'common']);
 });
 
-test('同じ遠征で次のダンジョンへ進んでもエリート上限を保持し、保存再開で再抽選しない',()=>{
-  const d=structuredClone(data);d.monsterElites.chance=1;
+test('保存済みのエリート戦だけを維持し、次の戦闘と地点では通常個体に戻る',()=>{
+  const d=structuredClone(data);
   const a=d.worldRoutes.nodes.find(n=>n.key==='A');a.pool=['slime'];
   const b=d.worldRoutes.nodes.find(n=>n.key==='B');b.pool=['slime'];
   const storage=new MemoryStorage(),session=new GameSession({storage});session.startNew(fresh());
   startRun(d,session,{dungeonId:'world_a',stoneId:'00',quizState:{asked:0},seed:22});
-  startNextBattle(d,session);assert.equal(session.run.elitesSeen,1);
-  const saved=structuredClone(session.run.battle.enemies);
+  startNextBattle(d,session);
+  assert.ok(!('elitesSeen' in session.run));
+  // 旧地図は戦闘開始時の状態を復元するため、保存済みの開始データを再現する。
+  const payload=JSON.parse(storage.getItem(SAVE_KEY));
+  payload.run.elitesSeen=1;
+  const saved=payload.run.battle.enemies;
+  Object.assign(saved[0],{eliteId:'elite',lv:8,hp:123,maxHp:2155,actionCount:2});
+  storage.setItem(SAVE_KEY,JSON.stringify(payload));
   const resumed=new GameSession({storage});normalizeGame(d,resumed.game,resumed.run);
   assert.deepEqual(resumed.run.battle.enemies,saved);
   for(let i=0;i<3;i++){
     if(!resumed.run.battle)startNextBattle(d,resumed);
+    if(i>0)assert.ok(resumed.run.battle.enemies.every(e=>!e.eliteId));
     resumed.run.battle.enemies.forEach(e=>e.hp=0);resumed.run.battle.result='win';afterBattle(d,resumed);
     while(resumed.run.pendingLoot.length)resolveLoot(d,resumed,null);
   }
@@ -107,7 +107,7 @@ test('同じ遠征で次のダンジョンへ進んでもエリート上限を�
 });
 
 test('最初の遭遇がエリートでも図鑑の基礎記録は通常個体。旧戦闘の保存値も上書きしない',()=>{
-  const game=fresh(),elite=makeEnemy(data,'slime',{eliteId:'elite'});
+  const game=fresh(),elite={...makeEnemy(data,'slime'),eliteId:'elite',lv:8,hp:2000};
   encounterMonsters(game,[elite]);assert.equal(game.catalog.sightings.slime.hp,data.monsters.get('slime').fixedStats.hp);
   const storage=new MemoryStorage(), setup=new GameSession({storage});setup.startNew(game);
   startRun(data,setup,{dungeonId:'world_a',stoneId:'00',quizState:{asked:0},seed:4});startNextBattle(data,setup);

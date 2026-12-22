@@ -73,10 +73,12 @@ test('新規遠征の戦利品は戦闘中や未帰還時に図鑑へ確定せ�
       const result=afterBattle(data,session);
       assert.ok(!result.loot.gathered?.length);
     }
-    if(session.run.backpack.gear.length){fixture={session,storage};break;}
+    if(session.run.backpack.gear.length && session.run.backpack.materials.mana_star_1>=3){fixture={session,storage};break;}
   }
   assert.ok(fixture);
   const {session,storage}=fixture;
+  const manaBefore=session.game.storage.materials.mana_star_1??0;
+  const manaCarried=session.run.backpack.materials.mana_star_1;
   const carried=session.run.backpack.gear;
   assert.ok(carried.length);
   for(const item of carried){
@@ -91,7 +93,7 @@ test('新規遠征の戦利品は戦闘中や未帰還時に図鑑へ確定せ�
     assert.equal(settled.game.storage.gear.filter(g=>g.uid===item.uid).length,1);
     assert.ok(settled.game.catalog.gear.includes(item.id));
   }
-  assert.ok(settled.game.storage.materials.mana_star_1>=3);
+  assert.equal(settled.game.storage.materials.mana_star_1,manaBefore+manaCarried);
   assert.equal(settled.run,null);
 });
 

@@ -106,10 +106,10 @@ test('季節の地以外でも現在の季節の敵だけが出現する', () =>
   assert.ok(sawSeasonal);
 });
 
-test('対象種だけがエリートになり、ボス・賞金首を避け、通常戦でも上限を守る', () => {
-  const dungeon = [...data.dungeons.values()].find((d) => d.rank === data.balance.dungeon.elite_min_star);
+test('通常・ボス・賞金首は旧指定と最低乱数でもエリート化しない', () => {
+  const dungeon = [...data.dungeons.values()].find((d) => d.rank === 2);
   const normal = makeEncounter(realGameData({ world: true }), 'world_a', 1, () => 0, { elites: true, season: 'spring' });
-  assert.equal(normal.filter((enemy) => enemy.eliteId).length, 1);
+  assert.equal(normal.filter((enemy) => enemy.eliteId).length, 0);
   assert.ok(makeEncounter(data, 'mossy_cave', 1, () => 0, { elites: true }).every((enemy) => !enemy.eliteId));
   assert.ok(makeEncounter(data, dungeon.id, dungeon.floors, () => 0, { boss: true, elites: true }).every((enemy) => !enemy.eliteId));
   const bounty = [...data.monsters.values()].find((m) => m.role === 'bounty' && m.dungeons.includes(dungeon.id));

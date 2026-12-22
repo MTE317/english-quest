@@ -371,7 +371,7 @@ export function fight(data, game, enemies, seed, accuracy = .8, firstBattle = fa
 }
 
 const partyTemplates = new WeakMap();
-export function runExpedition(data, dungeonId, { seed = 1, accuracy = .8, profile = 'balanced', preparation = 'standard', level, stage, season = 'spring', elites = true, bounties = true } = {}) {
+export function runExpedition(data, dungeonId, { seed = 1, accuracy = .8, profile = 'balanced', preparation = 'standard', level, stage, season = 'spring', bounties = true } = {}) {
   const dg = data.dungeons.get(dungeonId);
   if (!partyTemplates.has(data)) partyTemplates.set(data, new Map());
   const templates = partyTemplates.get(data), key = JSON.stringify([dungeonId, profile, preparation, level, stage]);
@@ -379,14 +379,12 @@ export function runExpedition(data, dungeonId, { seed = 1, accuracy = .8, profil
   const game = structuredClone(templates.get(key));
   const initialItems = { ...game.items }; const rng = rngFor(seed); const rows = data.dungeonFloors.filter(r => r.dungeonId === dg.id);
   const bounty = bounties ? planBounty(data, game, dungeonId, rng) : null;
-  const results = []; let totalGold = 0, totalXp = 0, totalAp = 0, materials = 0, gear = 0, elitesSeen = 0;
+  const results = []; let totalGold = 0, totalXp = 0, totalAp = 0, materials = 0, gear = 0;
   for (const row of rows) for (let bi = 0; bi < row.battles; bi++) {
     const boss = row.lastBattleIsBoss && bi === row.battles - 1;
-    const maxElites = Math.max(0, Number(data.balance.dungeon?.elite_max_per_run ?? 1) - elitesSeen);
     if (results.length) prepareNextBattle(data, game);
     const bountyId = bounty?.floor === row.floor && bounty?.battle === bi ? bounty.monsterId : null;
-    const enemies = makeEncounter(data, dg.id, row.floor, rng, { boss, season, elites, maxElites, bountyId });
-    elitesSeen += enemies.filter(e => e.eliteId).length;
+    const enemies = makeEncounter(data, dg.id, row.floor, rng, { boss, season, bountyId });
     const result = fight(data, game, enemies, seed * 1009 + row.floor * 37 + bi, accuracy, results.length === 0);
     results.push({ boss, bounty: Boolean(bountyId), questions: result.questions, skillChoices: result.skillChoices, rounds: result.rounds, win: result.win });
     if (!result.win) return summarize(false);

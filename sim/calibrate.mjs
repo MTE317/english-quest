@@ -33,7 +33,7 @@ function wilson95(wins, total) {
 export function measure(data, dungeonId, { runs = 24, seed = 190001, preparation = 'standard', accuracy = .8 } = {}) {
   const samples = Array.from({ length: runs }, (_, index) => runExpedition(data, dungeonId, {
     seed: (seed + index * 7919) >>> 0, accuracy, profile: 'balanced', preparation,
-    season: 'spring', elites: true, bounties: false,
+    season: 'spring', bounties: false,
   }));
   const battles = samples.flatMap((sample) => sample.battles);
   const normal = battles.filter((battle) => !battle.boss && !battle.bounty);

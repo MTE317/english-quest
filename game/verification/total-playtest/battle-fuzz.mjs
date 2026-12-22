@@ -74,10 +74,8 @@ function makeEnemies(rng) {
   const count = 1 + Math.floor(rng() * 6);
   return Array.from({ length: count }, () => {
     const monster = pick(rng, monsters);
-    const elites = data.monsterElites?.byMonster?.get?.(monster.id) ?? [];
     return makeEnemy(data, monster.id, {
       lv: 1 + Math.floor(rng() * 60), boss: rng() < 0.1,
-      eliteId: elites.length && rng() < 0.2 ? pick(rng, elites).id : null,
     });
   });
 }

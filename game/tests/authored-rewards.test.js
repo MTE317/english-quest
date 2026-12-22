@@ -30,7 +30,7 @@ test('敵に追加素材3〜5個、通常枠と合算して4〜6個。外れ・�
   }
   assert.deepEqual(materialsForEnemy(d,meadow,enemy,seq(.999,0,0)),[{id:m.materialCommon,count:3}]);
   assert.deepEqual(materialsForEnemy(d,meadow,enemy,seq(.999,.1)),[]);
-  const mult = d.monsterElites.rareMaterialMultiplier, elite = {...enemy,eliteId:'elite'};
+  const mult = 3, elite = {...enemy,eliteId:'elite'};
   assert.ok(mult > 1);
   assert.equal(materialsForEnemy(d,meadow,elite,seq(.999,.1 * mult - .001,0))[0].count,3);
   assert.deepEqual(materialsForEnemy(d,meadow,elite,seq(.999,.1 * mult)),[]);

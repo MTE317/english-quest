@@ -130,7 +130,6 @@ export function startRun(data, session, { dungeonId, stoneId, quizState, seed, b
     const explorationRng = seededRng({ rng: Math.imul(seed ^ (seed >>> 16), 0x45d9f3b) });
     run.explorationPlan = planExploration(data.balance.dungeon?.exploration, dungeonId, run.route, explorationRng);
     run.battleIndex = 0;
-    run.elitesSeen = 0;
     run.state = 'ready';
     run.backpack = { gear: [], materials: {} };
     run.earned = { gold: 0, xp: 0 };
@@ -326,7 +325,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       ...(data.map1Crafting ? { map1CraftingVersion: data.map1Crafting.version } : {}),
       ...(data.regionalCrafting ? { regionalCraftingVersion: data.regionalCrafting.version, regionalEssenceVersion: data.regionalCrafting.essenceVersion } : {}),
       layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
-      earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0, elitesSeen: 0 });
+      earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0 });
     if (data.seasonCalendarRetired) delete game.day;
     else {
       game.day += data.worldRoutes.expeditionDays;
@@ -520,12 +519,11 @@ export function startNextBattle(data, session) {
     return null;
   }
   const bountyFight=scheduled?.optional && run.bountyEncounter?.state==='challenge';
-  const maxElites = Math.max(0, (data.monsterElites?.maxPerExpedition ?? data.balance.dungeon?.elite_max_per_run ?? Infinity) - (run.elitesSeen ?? 0));
   const saved = run.bossEncounter;
   const retryBoss = saved?.dungeonId === run.dungeonId && saved.floor === run.floor
     && saved.battleIndex === run.battleIndex;
   const enemies = bountyFight ? structuredClone(run.bountyEncounter.enemies) : retryBoss ? structuredClone(saved.enemies) : makeEncounter(data, run.dungeonId, run.floor, rng, {
-    boss: isBossBattle(data, run), season, bountyId: bounty, elites: true, maxElites,
+    boss: isBossBattle(data, run), season, bountyId: bounty,
     quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
     monsterLure: run.alchemyEncounter?.key==='monster'&&run.alchemyEncounter.star===data.dungeons.get(run.dungeonId)?.rank?session.game:null,
   });
@@ -544,7 +542,6 @@ export function startNextBattle(data, session) {
     }
   }
   if (!retryBoss && !bountyFight) {
-    run.elitesSeen = (run.elitesSeen ?? 0) + enemies.filter((enemy) => enemy.eliteId).length;
     // 戦闘開始時の効果を適用する前に保存し、中ボス・ボスと取り巻きを初期状態で再戦する。
     if (enemies.some(enemy => enemy.boss && !enemy.bounty)) {
       run.bossEncounter = { dungeonId: run.dungeonId, floor: run.floor, battleIndex: run.battleIndex,

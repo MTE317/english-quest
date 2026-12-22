@@ -240,18 +240,14 @@ for(const star of stars) test(`★${star}: all four seasons, formations, fixed e
   assert.deepEqual(new Set(rows.keys()),roster);
   for(const {id:site,foes,bountyFoes} of placements) for(const id of new Set([...Object.keys(foes),...Object.keys(bountyFoes)])) {
     const options={dungeonId:site,lv:1};
-    const old=makeEnemy(live,id,options), now=makeEnemy(active,id,options), p=rows.get(id), m=live.monsters.get(id);
+    const old=makeEnemy(live,id,options), now=makeEnemy(active,id,options), p=rows.get(id);
     const role=live.monsterMaterialDrops.drops.get(id).role, [min,max]=levelBand(star,role);
     assert(now.lv>=min&&now.lv<=max,`${site}/${id}`);
     assert.deepEqual(now.baseStats,p);
     assert.equal(now.star,star);
     for(const key of ['monsterId','name','boss','statusAffinity','tactics','weak','resist','strongWeak','immune','skillProfile',
       'rewardProfile','statusRate','attackElement']) assert.deepEqual(now[key],old[key],`${site}/${id}/${key}`);
-    if(m.eliteEligible&&!m.isBoss) {
-      const elite=makeEnemy(active,id,{...options,eliteId:'elite'});
-      assert(elite.lv>=star*10-2&&elite.lv<=star*10,id);
-      assert.equal(elite.eliteId,'elite');
-    }
+    assert.ok(!now.eliteId);
   }
   const row=placements.find(p=>Object.keys(p.foes).some(id=>!live.monsters.get(id).isBoss));
   const foe=Object.keys(row.foes).find(id=>!live.monsters.get(id).isBoss);
@@ -267,7 +263,7 @@ for(const star of stars) test(`★${star}: all four seasons, formations, fixed e
   assert(observed&&mana);
   for(const [i,entry] of placements.entries()){
     const row=dataFloor(entry.id);
-    const opts={season:entry.season,elites:true,maxElites:1,rowOverride:row};
+    const opts={season:entry.season,rowOverride:row};
     const controls=makeEncounter(live,entry.id,row.floor,seededRng(i+19),opts);
     const altered=makeEncounter(active,entry.id,row.floor,seededRng(i+19),opts);
     const matchup=e=>[e.monsterId,e.boss,e.eliteId,e.attackElement,e.weak,e.statusRate];

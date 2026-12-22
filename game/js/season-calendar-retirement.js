@@ -113,7 +113,6 @@ export function retireSeasonCalendar(previous) {
     // Existing named items and their IDs survive; now use ordinary rates.
     for (const [key,entry] of data.extraNamedDrops) if(key.startsWith(id+':')) data.extraNamedDrops.set(key,{...entry,role});
     if (!cfg) continue;
-    m.eliteEligible=false;
     m.fixedStats={...cfg.stats};
     m.skillProfile={...m.skillProfile,level:cfg.stats.level,skills:cfg.skills.map((a,i)=>({...a,id:id+'_'+a.id,basic:i===0,magic:a.type==='magic'}))};
     data.balance.enemy_action_counts[id]=2;

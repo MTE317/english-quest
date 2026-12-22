@@ -13,7 +13,6 @@
   "dungeons.csv",
   "economy_by_rank.csv",
   "elements.csv",
-  "elite_prefixes.csv",
   "enchant_overrides.csv",
   "enchant_sources.csv",
   "enhance_rates.csv",
@@ -54,6 +53,5 @@
   "uniques.csv",
   "weapon_types.csv",
   "monster_stats.csv",
-  "monster_elites.json",
   "monster_skills.json"
 ]

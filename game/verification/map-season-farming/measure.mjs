@@ -87,15 +87,13 @@ for(const node of nodes){
     for(let k=0;k<samples;k++){
       const rng=rngFor(414091+Number(node.key)*99109+k*7919+s*52897);
       const bounty=planWorldBounty(data,game,node,rng);
-      let elites=0;
       const lap=new Map();
       game.nextUid=1;
       for(const row of route)for(let battle=0;battle<row.battles;battle++){
         const isBounty=bounty?.floor===row.floor&&bounty.battle===battle;
         const boss=row.lastBattleIsBoss&&battle===row.battles-1;
-        const enemies=isBounty?makeWorldBountyOffer(data,node.id,row,bounty,season,rng).enemies:makeEncounter(data,node.id,row.floor,rng,{boss,season,elites:true,
-          maxElites:Math.max(0,(data.monsterElites?.maxPerExpedition??Infinity)-elites),rowOverride:row});
-        if(!isBounty)elites+=enemies.filter(e=>e.eliteId).length;
+        const enemies=isBounty?makeWorldBountyOffer(data,node.id,row,bounty,season,rng).enemies:makeEncounter(data,node.id,row.floor,rng,{boss,season,
+          rowOverride:row});
         for(const e of enemies)sampleIds.add(e.monsterId);
         for(const e of enemies)assert.ok(setup.has(e.monsterId)||isBounty&&row.worldEncounter?.pool.includes(e.monsterId),`${node.id}/${season} ${e.monsterId}`);
         const loot=rollBattleLoot(data,game,node.id,row.floor,enemies,rng,{route,affixGeneration});

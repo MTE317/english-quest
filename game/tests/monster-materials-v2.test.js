@@ -51,7 +51,8 @@ test('指定素材が手元にあっても未解放。勝利時の討伐はド�
   assert.throws(()=>craft(data,game,def,()=>{throw Error('抽選しない');}),/未解放/);
   assert.deepEqual(game,before);
   session.startNew(game);
-  startRun(data,session,{dungeonId:'map1_grassland',seed:2});
+  // エリート抽選廃止後、木の実リスが出て専用素材を落とさないシード。
+  startRun(data,session,{dungeonId:'map1_grassland',seed:30});
   session.updateRun(run=>delete run.introCraftingVersion); // 更新前に開始済みの遠征と同じ、既知のドロップなしの種
   startNextBattle(data,session);
   const battle=session.run.battle;
@@ -177,7 +178,7 @@ test('5枠は独立。共通補正はエッセンスのみ、エリートはレ�
     [{id:'essence_life_1',count:1},{id:'enhancement_stone_1',count:1}]);
   assert.deepEqual(rollMonsterMaterials(data,enemy(id),draws(.99,.99,.99,.99,.99),99),
     [{id:'essence_life_1',count:1}]);
-  const eliteThreshold=.1*(data.monsterElites.rareMaterialMultiplier??1);
+  const eliteThreshold=.1*3;
   assert.ok(eliteThreshold>.1);
   assert.deepEqual(rollMonsterMaterials(data,{...enemy(id),eliteId:'elite'},draws(.99,(.1+eliteThreshold)/2,.99,.99,.99)),
     [{id:'slime_rare',count:1}]);
