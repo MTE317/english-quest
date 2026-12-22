@@ -1,3 +1,4 @@
+import { openSkillDetails } from './skill-details.js?v=skill-copy-2';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=player-support-1';
 import { readCombatFormula } from '../combat-formula.js';
@@ -25,7 +26,7 @@ import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { ultimateGauge } from './skill-presentation.js?v=ultimate-rarity-2';
 import { skillIcon } from './skill-icons.js?v=ultimate-rarity-2';
-import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=skill-preview-1';
+import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=ultimate-rarity-2';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-tactics-map5-1';
@@ -787,8 +788,12 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           const level = skillMaxLevel(entry.skill) > 1 ? ` Lv${learnedSkillLevel(member, entry.skill)}` : '';
           const costs = [isUltimate ? `EX ${entry.gauge}/${entry.max}` : '', `消費MP ${battleMp(entry.skill)}`,
             entry.hpCost ? `HP ${entry.hpCost}` : ''].filter(Boolean).join('・');
-          const detail = [describeSkillForUI(data, skill, skill.level, b), healingSkillReference(data, skill, b), entry.reason].filter(Boolean).join(' ／ ');
-          return listChoice(skill.name + level, costs, detail, () => chooseSkill(entry), entry.reason, skillIcon(data, skill, member));
+          const detail = [skillSummary(data, skill, skill.level, b), entry.reason].filter(Boolean).join(' ／ ');
+          const use = listChoice(skill.name + level, costs, detail, () => chooseSkill(entry), entry.reason, skillIcon(data, skill, member));
+          if (!data.jobsById?.has(skill.job)) return use;
+          return el('div', { class: 'battle-skill-row' }, use,
+            el('button', { type: 'button', 'aria-label': skill.name + 'の詳細', 'aria-haspopup': 'dialog',
+              onclick: event => openSkillDetails(data, member, entry.skill, event.currentTarget, b) }, '詳細'));
         });
       const empty = isItem ? '道具を持っていません。' : isUltimate ? '奥義を装備していません。' : '使えるスキルがありません。';
       showPanel(isItem ? '道具' : isUltimate ? '奥義' : 'スキル', [
@@ -856,7 +861,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const baseMp = battleMp(skill);
       const extraMp = entry.boost.mp;
       showPanel(`${skill.name}のMP投入`, [
-        el('p', { class: 'battle-notice' }, [describeSkillForUI(data, skill, skill.level, b), healingSkillReference(data, skill, b)].filter(Boolean).join(' ／ ')),
+        el('p', { class: 'battle-notice' }, skillSummary(data, skill, skill.level, b)),
         el('div', { class: 'battle-action-list' },
           listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, sub, reasons)),
           listChoice('追加MPを投入', `MP ${baseMp + extraMp}`, '威力が上がる',
@@ -876,7 +881,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     }
     if (!elements.length) return chooseResource(action);
     showPanel(`${skill.name}の${skill.effect.rules?.gamble?'勝負':skill.effect.rules?.puppet_quick_stance?'構え':'属性'}`, [
-      el('p', { class: 'battle-notice' }, [describeSkillForUI(data, skill, skill.level, b), healingSkillReference(data, skill, b)].filter(Boolean).join(' ／ ')),
+      el('p', { class: 'battle-notice' }, skillSummary(data, skill, skill.level, b)),
       el('div', { class: 'battle-action-list' }, elements.map(element => listChoice(
          ({pursuit:'追撃型',mischief:'悪戯型',attack:'攻撃型',durability:'耐久型',guard:'防御型',safe:'堅実',risk:'大勝負',meat:'肉料理',vegetable:'野菜料理',soup:'スープ'}[element] ?? data.elements.get(element)?.name ?? element), `MP ${battleMp(skill)}`, null,
         () => chooseResource({ ...action, element })))),

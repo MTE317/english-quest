@@ -136,7 +136,8 @@ test('先陣の号令、配送、盾割りと治療・修復の適用対象を�
   for(const [n,re] of [['盾割り',/打撃/],['祓いの心得',/水祓.*清めの舞.*命の祓い/],
     ['清めの心得',/解毒処方.*対象外/],['整備の心得',/人形修復.*仮面の補修/],
     ['熟練整備',/現地整備.*整備打撃/],['無駄のない配送',/魔力の手配.*魔力の融通.*一斉補給/]]){
-    assert.match(skillDetails(d,m,skill(n)).description,re);
+    const {description,extra}=skillDetails(d,m,skill(n));
+    assert.match([description,...extra].join(' '),re);
   }
 });
 

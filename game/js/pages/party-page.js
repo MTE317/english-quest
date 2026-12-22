@@ -1,6 +1,6 @@
 import { equippedProficiency } from '../f2.js';
 import { skillUpgradeView } from '../ui/skill-upgrade.js?v=all-skill-stats-1';
-import { openSkillDetails } from '../ui/skill-details.js?v=all-skill-stats-1';
+import { openSkillDetails } from '../ui/skill-details.js?v=skill-copy-2';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
@@ -31,7 +31,7 @@ import { skillMp } from '../battle.js?v=enemy-affinities-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=ultimate-rarity-2';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ultimate-rarity-2';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=skill-preview-1';
+import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 
 import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=ultimate-rarity-2';
 
@@ -498,7 +498,7 @@ function shieldSkillStatus(member, passiveOnly = false) {
     el('h3', {}, passiveOnly ? '盾パッシブの効果' : '盾とセット中のスキル'),
     skills.map(base => {
       const skill = effectiveSkill(data,member,base), reason = skillWeaponBlock(data,member,skill);
-      return el('p', {class:'small'}, `${skill.name}：${reason ? 'セット済み・効果無効（'+reason+'）' : '有効'} ／ ${describeSkillForUI(data,skill)}`);
+      return el('p', {class:'small'}, `${skill.name}：${reason ? 'セット済み・効果無効（'+reason+'）' : '有効'} ／ ${skillSummary(data,skill)}`);
     }));
 }
 
@@ -581,8 +581,7 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
       el('header', {}, skillIcon(skill, member),
         el('div', {}, el('h2', {}, `${skill.name}${skillMaxLevel(skill)>1?` Lv${level}`:""}`),
           equipped ? el('span', { class: 'skill-shop-equipped' }, '装着中') : null)),
-      el('p', { class: 'skill-shop-effect' }, describeSkillForUI(data, skill, level)),
-      healingSkillReference(data, skill) ? el('p', { class: 'small muted' }, healingSkillReference(data, skill)) : null,
+      el('p', { class: 'skill-shop-effect' }, skillSummary(data, skill, level)),
       el('p', { class: 'shop-description' }, [jobName(skill.job), skillCategory(skill), skillCostLabel(skill)].join(' ／ ')),
       el('dl', { class: 'shop-facts' },
         el('div', {}, el('dt', {}, '装備枠'), el('dd', {}, skill.isFinal ? '奥義 1枠' : String(skill.cost))),
@@ -701,7 +700,6 @@ function showSkills(index, jobId, skillId, message = '') {
     const effective = effectiveSkill(data, member, skill);
     const prerequisite = prerequisiteText(data, member, skill);
     const equipment = skillWeaponText(data, effective);
-    const healingReference = healingSkillReference(data, effective);
     const mp = skill.kind === 'passive' ? null : skillMp(data, member, skill);
     const meta = [skill.kind === 'passive' ? 'パッシブ' : skill.isFinal && mp === 0 ? null : `MP ${mp}`,
       skillCostLabel(skill), skill.isFinal ? 'ゲージ満タンで使用' : null].filter(Boolean);
@@ -710,8 +708,7 @@ function showSkills(index, jobId, skillId, message = '') {
       el('header', { class: 'skill-learning-detail-header' }, skillIcon(skill, member),
         el('h2', {}, `${skill.name}${hasLevels ? ` Lv${level}` : ''}`),
         el('div', { class: 'skill-learning-meta' }, meta.map(value => el('span', {}, value)))),
-      el('p', { class: 'skill-shop-effect' }, describeSkillForUI(data, effective, level)),
-      healingReference ? el('p', { class: 'small muted skill-learning-note' }, healingReference) : null,
+      el('p', { class: 'skill-shop-effect' }, skillSummary(data, effective, level)),
       prerequisite !== 'なし' ? el('p', { class: 'small muted skill-learning-note' }, `前提：${prerequisite}`) : null,
       equipment !== '条件なし' ? el('p', { class: 'small muted skill-learning-note' }, `装備条件：${equipment}`) : null,
       hasLevels ? el('section', { class: 'skill-learning-upgrade' },

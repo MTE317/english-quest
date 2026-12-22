@@ -1,3 +1,4 @@
+import { skillSummaries } from './skill-summaries.js';
 import { enemyStatusDuration } from './status-balance.js';
 import {design} from './f2.js';
 import { playerSupport, skillFullRounds } from './player-support-rules.js?v=player-support-1';
@@ -221,3 +222,17 @@ export function describeSkillForUI(data, skill, level = skill.level ?? 1, battle
   return `${text} 治療対象：${list}。`;
 }
 
+
+// 一覧と詳細の冒頭で共用する。旧形式のスキルは従来の表示に戻す。
+export function skillSummary(data, skill, level = skill.level ?? 1, battle = null) {
+  const text = skillSummaries[skill.id];
+  if (!text) return describeSkillForUI(data, skill, level, battle);
+  const slayer = design(skill)?.slayer;
+  if (slayer) {
+    const names = slayer.types.map(id => data.monsterTypes.get(id).name).join('・');
+    return text + names + 'に特効。';
+  }
+  // 持続を延ばすパッシブは強化で最大MP上昇も得る。
+  if (skill.effect?.mod?.mp && !text.includes('最大MP')) return text + '最大MPも上がる。';
+  return text;
+}
