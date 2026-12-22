@@ -1,3 +1,4 @@
+import { equippedProficiency } from '../f2.js';
 import { skillUpgradeView } from '../ui/skill-upgrade.js?v=all-skill-stats-1';
 import { openSkillDetails } from '../ui/skill-details.js?v=all-skill-stats-1';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
@@ -395,6 +396,8 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
   const skillAvailability = tab === 'equipment' && weighted ? skillStatuses(m) : [];
   const blockedJobSkills = skillAvailability.filter(({ skill, reason }) =>
     reason && skill.job === m.job && skill.kind !== 'passive');
+  const offWeapon = skillAvailability.filter(({ skill, reason }) =>
+    !reason && skill.job === m.job && skill.kind !== 'passive' && equippedProficiency(data, m, skill) < 1);
   function recommendEquipment(prioritizeJobSkills = false, source) {
     recommendationError.textContent = '';
     const focusAfter = () => view.querySelector('[data-recommend-equipment]');
@@ -411,9 +414,11 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         const enabled = changedSkills.filter(({ reason }) => !reason).map(({ skill }) => skill.name);
         const restoresJobSkill = changedSkills.some(({ skill, reason }) =>
           !reason && blockedJobSkills.some(blocked => blocked.skill.id === skill.id));
-        if (!changes.length || (prioritizeJobSkills && !restoresJobSkill)) {
+        const improvesWeapon = prioritizeJobSkills && offWeapon.some(({skill}) =>
+          !skillWeaponBlock(data, candidate, skill) && equippedProficiency(data, candidate, skill) === 1);
+        if (!changes.length || (prioritizeJobSkills && !restoresJobSkill && !improvesWeapon)) {
           recommendationError.textContent = prioritizeJobSkills
-            ? '所持品・重量上限・固定枠の条件内で、現職の技能を使える装備候補が見つかりません。'
+            ? '所持品・重量上限・固定枠の条件内で、現職の技能に合う装備候補が見つかりません。'
             : '現在の構成から変更はありません。';
           return;
         }
@@ -447,7 +452,9 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
       onclick: event => recommendEquipment(false, event.currentTarget) }, 'おまかせ装備'),
     blockedJobSkills.length ? el('p', { class: 'equipment-warning small' },
       `現在の装備で使えない現職の技能：${blockedJobSkills.map(({ skill, reason }) => `${skill.name}（${reason}）`).join('、')}`) : null,
-    blockedJobSkills.length ? el('button', { type: 'button', disabled: session.inDungeon || session.readOnly,
+    offWeapon.length ? el('p', { class: 'small' },
+      `得意武器以外で威力90%の現職の技能：${offWeapon.map(({ skill }) => skill.name).join('、')}`) : null,
+    blockedJobSkills.length || offWeapon.length ? el('button', { type: 'button', disabled: session.inDungeon || session.readOnly,
       'aria-haspopup': 'dialog', onclick: event => recommendEquipment(true, event.currentTarget) }, '現職のスキルを優先して装備') : null,
     recommendationError,
     el('h2', {}, '装備'),

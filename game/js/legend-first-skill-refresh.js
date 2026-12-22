@@ -56,11 +56,11 @@ export function legendDamage(data,g,b,i,t,s){
   let scale=1;
   if(isWeapon){
     bonus+=a.legendCoverTicket??0;
-    if(['sword','katana'].includes(main?.kind))bonus+=legendValue(data,m,'swordDamage');
+    if(currentChain&&['sword','katana'].includes(main?.kind))bonus+=legendValue(data,m,'swordDamage');
     if(isDual)bonus+=legendValue(data,m,'dualDamage');
     if(!s)bonus+=legendValue(data,m,'normal');
     if(s&&!s.isFinal)scale*=1-legendValue(data,m,'activePenalty');
-    if(!s?.isFinal&&a.legendPreparation&&a.legendPreparation.clock!==b.actionClock)scale*=a.legendPreparation.scale;
+    if(s&&!s.isFinal&&a.legendPreparation&&a.legendPreparation.clock!==b.actionClock)scale*=a.legendPreparation.scale;
     bonus+=currentChain*legendValue(data,m,'sameDamage');
     scale*=1+currentChain*(r.sameRank??0)+(a.legendChain?.count??0)*(r.anyRank??0);
     if(hasLow&&r.lowMultiplier)scale*=r.lowMultiplier;
@@ -107,9 +107,9 @@ export function runLegendFirst(data,g,b,i,s,t,cm,ctx){
   if(r.fear)ctx.status(t,'fear',r.fear);
   if(r.doom&&!b.enemies[t].boss)ctx.status(t,'doom',r.doom);
   if(r.form)a.legendForm={attack:r.form.attack*cm,mag:(r.form.mag??0)*cm,mp:r.form.mp,turns:3,clock:b.actionClock};
-  if(r.counter){a.masterCounter={m:r.counter*cm,once:true,direct:true,untilHit:true,limit:1,skillId:s.id};a.masterCounterUsed=false;}
+  if(r.counter){a.masterCounter={m:r.counter*cm,f2Sword:true,element:'slash',once:true,direct:true,untilHit:true,limit:1,skillId:s.id};a.masterCounterUsed=false;}
   if(r.prepare)a.legendPreparation={scale:1+(r.prepare-1)*cm,clock:b.actionClock};
-  if(r.focus||r.cut)grantMasterEffect(b,i,s.id,{values:r.focus?{hit:r.focus*cm,crt:r.focus*cm}:{cut:r.cut*cm},
+  if(r.focus||r.cut)grantMasterEffect(b,i,s.id,{values:r.focus?{hit:r.focus*cm,crt:r.focus*cm}:{cut:(r.cut+(a.f2Repeat?.15:0))*cm},
     source:i,skillId:s.id,remaining:3,grantedClock:b.actionClock});
   return true;
 }

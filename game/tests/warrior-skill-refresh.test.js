@@ -51,6 +51,7 @@ test('the playtest catalog and common capacity are selected only for new playtes
 test('the current save entry points resume a selected Whirlwind target and spend MP exactly once', () => {
   const game = newGame(preview);
   const member = warrior(game);
+  member.ap = preview.skills.get(id('A02')).apToLearn;
   learnSkill(preview, member, id('A02'));
   equipSkill(preview, member, id('A02'));
   const { battle, actor } = battleFor(preview, game, 5);
@@ -82,13 +83,14 @@ test('ordinary AP purchases train the warrior ultimate and it remains equipped a
   const member = warrior(game);
   const actor = game.party.indexOf(member);
   const ultimate = preview.skills.get(id('U01'));
-  member.ap = 250;
-  for (const suffix of ['A01', 'A03', 'P01']) learnSkill(preview, member, id(suffix));
-  assert.match(learnBlock(preview, member, ultimate), /AP 30\/80/);
-  for (let level = 1; level < 4; level++) upgradeSkill(preview, member, id('A01'));
-  assert.match(prerequisiteText(preview, member, ultimate), /AP 80\/80/);
+  member.ap = 310;
+  for (const suffix of ['A01', 'A03', 'P02']) learnSkill(preview, member, id(suffix));
+  assert.match(learnBlock(preview, member, ultimate), /AP 40\/80/);
+  for (let level = 1; level < 3; level++) upgradeSkill(preview, member, id('A01'));
+  assert.match(prerequisiteText(preview, member, ultimate), /AP 90\/80/);
   assert.equal(learnBlock(preview, member, ultimate), '');
   learnSkill(preview, member, ultimate.id);
+  assert.equal(member.ap, 0);
   equipSkill(preview, member, ultimate.id);
   game.gold = 100000;
   changeJob(preview, game, actor, 'knight');

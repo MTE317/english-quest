@@ -6,6 +6,7 @@ import { rarityFirstGear } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=ultimate-rarity-2';
 import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
+import { design, equippedProficiency } from './f2.js';
 import { roleScore, skillProfile } from './recommendation-roles.js';
 import { shieldRecommendationBonus, skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 // パーティのキャラ：能力値・装備8枠・レベル。
@@ -656,10 +657,11 @@ function makeRoleEvaluator(data, member, skills) {
     const key = (weapon?.uid ?? '') + '/' + (offhand?.id ?? '');
     if (!hands.has(key)) {
       const ready = skills.map(s=>effectiveSkill(data,member,s)).filter(s=>!skillEquipmentBlock(data,member,s));
+      const kind = data.equipment.get(weapon?.id)?.kind;
       hands.set(key, {
-        profile: skillProfile(ready, data.equipment.get(weapon?.id)?.kind ?? 'none'),
+        profile: skillProfile(ready, kind ?? 'none', data.weaponTypes.get(kind)?.name),
         shield: shieldRecommendationBonus(data,member,ready),
-        weapon: data.weaponTypes.get(data.equipment.get(weapon?.id)?.kind),
+        weapon: data.weaponTypes.get(kind),
         element: weapon && gearDef(data,weapon).addedElement,
         scythe: ready.some(s=>s.effect.rules?.scythe_spell),
       });
@@ -764,7 +766,7 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
   const preferredSkills = forJobChange
     ? currentSkills.filter(skill => skill.kind !== 'passive')
     : usesEquipmentWeight(member) ? availability.filter(({ skill, reason }) =>
-      reason && skill.job === member.job && skill.kind !== 'passive').map(({ skill }) => skill) : [];
+      (reason || (prioritize && design(skill)?.fav?.length)) && skill.job === member.job && skill.kind !== 'passive').map(({ skill }) => skill) : [];
   if (prioritize && !preferredSkills.length) return 0;
   const protectedSkills = forJobChange ? [] : availability.filter(({ skill, reason }) =>
     !reason && (!prioritize || skill.job === member.job)).map(({ skill }) => skill);
@@ -774,8 +776,12 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
   const evaluate = modern
     ? makeRoleEvaluator(data,probe,evaluationSkills)
     : () => legacyRecommendationScore(data,probe,profile) + shieldRecommendationBonus(data,probe,skills);
-  const enabledPriority = () => preferredSkills.filter(skill => !skillWeaponBlock(data, probe, skill)).length;
-  let enabled = forJobChange ? enabledPriority() : 0;
+  const enabledPriority = () => {
+    if (!preferredSkills.length) return 0;
+    return preferredSkills.filter(skill => !skillWeaponBlock(data, probe, skill)
+      && (!prioritize || equippedProficiency(data, probe, skill) === 1)).length;
+  };
+  let enabled = enabledPriority();
   let score = equipmentWeight(data, probe)?.ok === false ? -Infinity : evaluate();
   const consider = equip => {
     const used = new Set();

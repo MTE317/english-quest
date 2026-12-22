@@ -1,3 +1,4 @@
+import {design} from './f2.js';
 import { playerSupport, skillFullRounds } from './player-support-rules.js?v=player-support-1';
 import { activeHealingGeneration, usesMndHealing } from './combat-rulebook.js?v=mnd-healing-1';
 import { revisedSkillCopy } from './skill-ui-copy.js?v=ordinary-rarity-ap-1';
@@ -178,8 +179,10 @@ export function healingSkillReference(data, skill, battle = null) {
 
 /** ゲーム画面用の簡素説明。 */
 export function describeSkillForUI(data, skill, level = skill.level ?? 1, battle = null) {
+  const proposed=design(skill);
   const current = Math.max(1, Math.floor(Number(level) || 1));
   let description = describeRefreshedSkill(data, skill, current) ?? revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
+  if (proposed?.detail) description = proposed.detail;
   const policy=battle?playerSupport(battle):data.basicJobRules?.player_support;
   const channel=policy?.skills?.[skill.id]?.buff?'buff':'debuff';
   const full=skillFullRounds(policy,skill.id,channel,3);

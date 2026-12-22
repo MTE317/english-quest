@@ -178,3 +178,31 @@ test('仲間画面では推薦候補のプレビューだけで装備・所持�
   assert.equal(dialog.after.equip.weapon.uid, 1);
   assert.equal(dialog.onApply, undefined);
 });
+
+test('現職の技が既に使えても、得意武器への変更なら適用前にプレビューを出す', () => {
+  const game = { party: [structuredClone(before)], storage:{gear:[after.equip.weapon]} };
+  const original = structuredClone(game);
+  const skill = {id:'V2-warrior-A03', name:'崩し打ち'};
+  const availability = [{skill,reason:''}];
+  let dialog;
+  const ctx = vm.createContext({
+    structuredClone, data:{}, m:game.party[0], index:0, session:{game}, weighted:true,
+    SLOTS:['weapon','offhand'], skillAvailability:availability, skillStatuses:()=>availability,
+    blockedJobSkills:[], offWeapon:availability, skillWeaponBlock:()=> '',
+    equippedProficiency:(_,member)=>member.equip.weapon.id==='greatsword' ? 1 : .9,
+    recommendationError:{textContent:''}, view:{querySelector:()=>null},
+    equipRecommended:(_data,_copy,candidate)=>{ candidate.equip=structuredClone(after.equip); },
+    openRecommendedEquipmentDialog:options=>{dialog=options;},
+  });
+  vm.runInContext(pageCode,ctx);
+  ctx.recommendEquipment(true);
+  assert.deepEqual(game,original);
+  assert.equal(dialog.after.equip.weapon.uid,2);
+  assert.equal(dialog.enabled.length,0);
+  assert.equal(dialog.blocked.length,0);
+  dialog=null;
+  ctx.equippedProficiency=()=>.9;
+  ctx.recommendEquipment(true);
+  assert.equal(dialog,null);
+  assert.match(ctx.recommendationError.textContent,/現職の技能に合う装備候補/);
+});

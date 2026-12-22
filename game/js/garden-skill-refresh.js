@@ -43,7 +43,15 @@ export function applyGardenSkill(game,b,actor,skill,target,action,cm,ctx){
   }
   if(r.extend)for(const t of receivers)for(const e of Object.values(b.allies[t].masterEffects??{}))
     if(e.gardenMeal&&e.source===actor)e.remaining=Math.min(e.gardenMeal.cap,e.remaining+Math.floor(r.extend*mealStrength));
-  if(r.heal)for(const t of receivers)ctx.heal(t,ctx.healing(r.heal)*mealStrength);
+  for(const t of receivers){
+    const effects=b.allies[t].masterEffects;
+    if(r.heal)ctx.heal(t,ctx.healing(r.heal)*mealStrength);
+    if(skill.effect.f2==='V2-druid-A06'&&effects.gardenCultivate)ctx.heal(t,ctx.healing(.25));
+    if(skill.effect.f2==='V2-cook-A02'){
+      const old=Object.values(effects).find(e=>e.source===actor&&e.gardenMeal&&!e.f2Extended);
+      if(old){old.f2Extended=true;old.remaining++;}
+    }
+  }
   if(r.reserveHeal){
     b.gardenMealQueue??=[];
     b.gardenMealQueue.push({actor,id:skill.id,round:b.round+1,amount:ctx.healing(r.reserveHeal)*mealStrength});
@@ -59,12 +67,15 @@ export function applyGardenSkill(game,b,actor,skill,target,action,cm,ctx){
     grant(t,skill.id,{remaining:time,values,...meal,...regen,...resist,...hpBuff});
   }
   for(const t of foes){
-    if(r.status)ctx.status(t,r.status.id,r.status.rate,r.status.turns);
+    const mark=b.enemies[t].gardenMarks?.[actor]?.remaining>0;
+    const seed=b.allies.some(a=>Object.values(a.masterEffects).some(v=>v.regen&&v.source===actor));
+    const plus=skill.effect.f2==='V2-druid-A05'&&seed?.2:skill.effect.f2==='V2-hexer-A06'&&mark?.25:skill.effect.f2==='V2-hexer-A09'&&mark?.2:0;
+    if(r.status)ctx.status(t,r.status.id,Math.min(1,r.status.rate+plus),r.status.turns);
     if(r.debuff&&ctx.roll(t,r.debuff.rate)){
       const enemy=b.enemies[t];enemy.masterDebuffs??={};
       for(const [stat,rate] of Object.entries(r.debuff.values)){
         const key=skill.id+':'+stat;
-        const amount=rate*cm*(1+value('debuffPower')),turns=r.debuff.turns+value('debuffTurns');
+        const amount=(rate+(mark&&skill.effect.f2==='V2-hexer-A07'?.05:0))*cm*(1+value('debuffPower')),turns=r.debuff.turns+value('debuffTurns');
         putMasterDebuff(b,enemy,skill.id,key,stat,amount,turns);
       }
     }

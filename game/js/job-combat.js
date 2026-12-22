@@ -62,6 +62,7 @@ export function masterCondition(data, game, b, actor, target, condition = {}, sk
     case 'has_clone': return cloneCount(a)>0;
     case 'self_status': return testStatus(a);
     case 'target_status': return testStatus(enemy);
+    case 'target_acted': return Boolean(enemy && enemy.lastOpportunityRound === b.round);
     case 'target_unacted': return Boolean(enemy && enemy.lastOpportunityRound !== b.round);
     case 'any_enemy_status': return a.conditionSnapshot
       ? a.conditionSnapshot.enemy.some(ids => condition.statuses?.length ? condition.statuses.some(id => ids.includes(id)) : ids.length > 0)
@@ -158,7 +159,7 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   if (normalQigong(skill) && a.advancedAction?.executed) rate += (a.advancedAction.qigongBonus ?? 0)
     + (a.advancedAction.previousSelfRecovery ? skill.effect.rules?.previous_self_recovery ?? 0 : 0);
   if (skill?.effect?.base === 'mag' && a.advancedAction?.executed && !reactionSkill(skill)) rate += a.advancedAction.cloneFocus ?? 0;
-  if (skill?.effect?.rules?.covered_attack_bonus && a.lastCoverClock != null && a.lastCoverClock >= (a.previousActionClock ?? -1)) rate += skill.effect.rules.covered_attack_bonus / (skill.effect.m || 1);
+  if (skill?.effect?.rules?.covered_attack_bonus) rate += Math.max(a.masterCover?.45:0,a.lastCoverClock!=null && a.lastCoverClock>=(a.previousActionClock??-1)?skill.effect.rules.covered_attack_bonus/(skill.effect.m||1):0);
   for (const effect of Object.values(a.masterEffects ?? {})) {
     if (effect.nextDamage && (!effect.nextDamage.nextDirect || !reaction && b.voluntaryActor===actor) && nextDamageMatches(skill, effect.nextDamage)) rate += effect.nextDamage.rate;
     if (masterTags(skill).includes('qigong')) rate += effect.qigongDamage ?? 0;
@@ -359,9 +360,10 @@ export function masterHealingBonus(data, game, b, actor, skill) {
   return rate;
 }
 export function masterStatusResist(data, game, b, actor, status) {
-  let rate = 0;
+  let rate = passiveRules(data,game.party[actor]).reduce((n,r)=>n+(r.f2Resist??0)+(r.f2Extra===status?.25:0),0);
   for (const rule of passiveRules(data, game.party[actor])) if (rule.status_resist?.statuses?.includes(status) && !rule.status_resist.multiplicative) rate += rule.status_resist.rate;
   for (const effect of Object.values(b.allies[actor].masterEffects ?? {})) if (effect.statusResist?.statuses?.includes(status) && !effect.statusResist.multiplicative) rate += effect.statusResist.rate;
+  for(const effect of Object.values(b.allies[actor].masterEffects??{}))if(effect.shield>0)rate+=effect.f2Resist??0;
   return rate;
 }
 export function masterStatusMultiplier(data, game, b, actor, status) {
@@ -802,7 +804,7 @@ export function grantBlessing(data, game, b, actor, target, skill, stats, cm) {
   const rule=skill.effect.rules.blessing, formula=data.basicJobRules.protection;
   const base=Math.floor(formula.base+formula.per_level*game.party[actor].lv+formula.stat_scale*stats.res);
   const shield=Math.max(0,Math.min(masterShieldRoom(data,game,b,target,'blessing'),Math.floor(generatedShieldAmount(data,b,game.party[actor],
-    base*rule.m*cm*(1+ruleNumber(data,game.party[actor],'protection_power'))))));
+    base*rule.m*cm*(1+ruleNumber(data,game.party[target],'f2Shield'))*(1+ruleNumber(data,game.party[actor],'protection_power'))))));
   const old=b.allies[target].masterEffects.blessing;
   if(rule.refresh) {
     if(!old?.shield)return;
@@ -991,7 +993,7 @@ export function noteDuelHit(game, b, actor, enemy) {
 export function grantProtection(data, game, b, actor, target, skill, rule, stats, cm) {
   const formula = data.basicJobRules.protection;
   const base = Math.floor(formula.base + formula.per_level * game.party[actor].lv + formula.stat_scale * stats[rule.stat]);
-  const shield = Math.max(0, Math.floor(Math.min(masterShieldRoom(data, game, b, target, skill.id), generatedShieldAmount(data,b,game.party[actor],base * rule.m * cm*(1+ruleNumber(data,game.party[actor],'protection_power'))))));
+  const shield = Math.max(0, Math.floor(Math.min(masterShieldRoom(data, game, b, target, skill.id), generatedShieldAmount(data,b,game.party[actor],base * rule.m * cm*(1+ruleNumber(data,game.party[target],'f2Shield'))*(1+ruleNumber(data,game.party[actor],'protection_power'))))));
   if (!shield) return;
   grantMasterEffect(b, target, skill.id, { shield, values: {}, remaining: rule.turns, source: actor, skillId: skill.id });
 }

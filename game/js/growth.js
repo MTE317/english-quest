@@ -1,3 +1,4 @@
+import {resolveF2} from './f2.js';
 import { equippedUltimateIds, ultimateSlotLimit } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { equipmentWeight, usesEquipmentWeight } from './equipment-weight.js';
 import { rankForFacilityLevel } from './facilities.js';
@@ -163,7 +164,7 @@ export function effectiveSkill(data, member, skill, { level: requestedLevel, gen
   const upgrade = base.effect?.levels?.[level - 2];
   const current = !base.effect?.levels ? skill : !upgrade ? base
     : { ...base, mp: upgrade.mp ?? base.mp, effect: { ...base.effect, ...upgrade.effect }, level };
-  return applyShieldBonus(data, member, retuneSkill(data, member, current, level, generation));
+  return applyShieldBonus(data, member, resolveF2(retuneSkill(data, member, current, level, generation),level));
 }
 export function upgradeSkillBlock(data, member, skill) {
   const level = learnedSkillLevel(member, skill);

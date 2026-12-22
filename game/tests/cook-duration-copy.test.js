@@ -10,7 +10,7 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 const data=await loadLiveData();
 function fixture(){
  const g=createNewGame(data,defaultPartySpecs(data));g.unlockedJobs.push('cook');g.gold=30000;
- const m=g.party[0]; m.equip={};changeJob(data,g,0,'cook');m.lv=35;m.ap=500;
+ const m=g.party[0]; m.equip={};changeJob(data,g,0,'cook');m.lv=35;m.ap=3000;
  const b=createBattle(data,g,{enemies:[makeEnemy(data,'slime')],seed:123});
  const add=(suffix,lv)=>{
    const id='V2-cook-'+suffix;

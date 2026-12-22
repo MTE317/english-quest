@@ -1,3 +1,4 @@
+import {design} from '../f2.js';
 import { jobEffectRows } from './job-effect-rows.js';
 import { el } from '../dom.js?v=skill-growth-2';
 import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
@@ -132,6 +133,10 @@ export function skillDetails(data, member, skill) {
     // 汎用文にある補正前の持続を省き、上の通常敵・ボス別の数値に集約する。
     description = description.replace(/（(?:基本成功率[\d.]+%、)?\d+行動）|\d+行動の間有効。/g, '');
   }
+  const plan=design(current);
+  if(plan?.fav)add('得意武器',plan.fav.join('・')+(plan.fav.includes('全種')?'':' 100% ／ その他 90%'));
+  if(plan?.type)add('属性の扱い',plan.type+(plan.fixed?'・'+plan.fixed.map(el=>data.elements.get(el)?.name??el).join('／'):''));
+  if(r.f2Rescue||r.f2SelfShield!=null)add('発動時の障壁','最大HPの'+Math.round(100*(r.f2RescueShield??r.f2SelfShield))+'%');
   return { rows, status: hasStatus, description, reference: healingSkillReference(data, current) };
 }
 

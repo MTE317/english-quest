@@ -25,7 +25,7 @@ export function applyStagecraft(b,actor,skill,target,cm,ctx){
   if(!r?.target)return;
   const value=key=>stagecraftValue(ctx.passives,key);
   const device=(type,rate,turns)=>{
-    const maxHp=Math.max(1,Math.floor(ctx.maxHp*rate*(1+value(type+'Hp'))*cm));
+    const maxHp=Math.max(1,Math.floor(ctx.maxHp*rate*(1+value(type+'Hp')+(type==='puppet'&&ctx.passives.some(r=>r.f2Puppet)?.15:0))*cm));
     return {stagecraft:true,hp:maxHp,maxHp,remaining:turns,grantedClock:b.actionClock,
       placedClock:b.actionClock,...(type==='puppet'?{stance:'attack'}:{target:actor,uses:1})};
   };
@@ -39,6 +39,7 @@ export function applyStagecraft(b,actor,skill,target,cm,ctx){
   }
   if(r.stance||r.toggle){
     const p=a.puppet;
+    if(r.stance==='guard')p.hp=Math.min(p.maxHp,p.hp+Math.round(p.maxHp*.15));
     p.stance=r.stance??(p.stance==='guard'?'attack':'guard');
     p.stagecraftStance=p.stance==='guard'?{remaining:r.stanceTurns??p.remaining,grantedClock:b.actionClock}:null;
   }
@@ -47,6 +48,7 @@ export function applyStagecraft(b,actor,skill,target,cm,ctx){
   if(r.repair){
     const d=a[r.repair], restored=Math.max(0,Math.min(d.maxHp-d.hp,Math.round(ctx.healing(r.repairM)*(1+value('repair')))));
     d.hp+=restored;
+    if(d.stance==='guard'&&skill.effect.f2==='V2-puppeteer-A05')d.f2Protect=true;
     if(restored)ctx.log(`${r.repair==='puppet'?'人形':'囮'}の耐久が ${restored} 回復`);
   }
   if(r.insurance)a.stagecraftInsurance={floor:r.insurance*cm};
