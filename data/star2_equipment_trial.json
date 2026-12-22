@@ -72,6 +72,7 @@
   ["affinity_cr2_heavy_body_boss","body","heavy",7,null,{"def":20,"res":10,"hp":18,"mp":0},{"ELEM_RES:earth":24,"ELEM_RES:blunt":17,"ELEM_RES:wind":-19},null],
   ["cr2_heavy_body","body","heavy",7,null,{"def":19,"res":10,"hp":17,"mp":0},{"PHYS_CUT":4},null],
   ["cr2_heavy_body_boss","body","heavy",7,null,{"def":20,"res":10,"hp":18,"mp":0},{"ELEM_RES:earth":15,"ELEM_RES:wind":-12},null],
+  ["nd_revenant_armor","body","heavy",7,null,{"def":19,"res":9,"hp":18,"mp":0},{"PHYS_CUT":4},null],
   ["heavy_body_t4","body","heavy",7,null,{"def":20,"res":10,"hp":18,"mp":0},{},null],
   ["affinity_cr2_heavy_head","head","heavy",4,null,{"def":13,"res":7,"hp":9,"mp":0},{"ELEM_RES:blunt":12,"ELEM_RES:dark":12,"ELEM_RES:light":-10},null],
   ["cr2_heavy_head","head","heavy",4,null,{"def":13,"res":7,"hp":9,"mp":0},{"ELEM_RES:dark":15,"ELEM_RES:light":-12},null],

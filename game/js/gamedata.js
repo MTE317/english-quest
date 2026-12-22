@@ -7,7 +7,7 @@ import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-re
 import { installStar1Encounters } from './world-star1-encounters.js?v=season-calendar-1';
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
 import { validateWeightRules } from './equipment-weight.js';
-import { installExtraNamedDrops, installPromotedBountyDrops } from './drop-refresh-named.js?v=ultimate-rarity-2';
+import { installExtraNamedDrops } from './drop-refresh-named.js?v=ultimate-rarity-2';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=ultimate-rarity-2';
 import { validateDropRefresh } from './drop-refresh.js?v=equipment-catalog-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=mana-drop-rate-1';
@@ -318,12 +318,8 @@ export function buildGameData(raw) {
   // Historical/partial world fixtures do not contain these monsters.
   const live = fullWorld && finalWorld.monsterMaterialDrops
     ? installEncounterStatPreview(finalWorld,raw.balance.encounter_stat_preview) : finalWorld;
-  if (raw.balance.season_calendar_retired === true && fullWorld && live.worldRoutes?.encounterRevision === 'world-enemy-v3') {
-    const current = retireSeasonCalendar(live);
-    if (current.seasonCalendarRetired) installPromotedBountyDrops(current);
-    return installEarlyEncounterBalance(current);
-  }
-  return live;
+  return raw.balance.season_calendar_retired === true && fullWorld && live.worldRoutes?.encounterRevision === 'world-enemy-v3'
+    ? installEarlyEncounterBalance(retireSeasonCalendar(live)) : live;
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */

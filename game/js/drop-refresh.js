@@ -62,7 +62,10 @@ export function dropRefreshPool(data,star,lineupGeneration=data.dropRefreshRoleI
 }
 export function dropRefreshNamed(data,monsterId,star,generation=NAMED_DROP_GENERATION) {
   const promoted = data.promotedBountyDrops?.get(monsterId+':'+star);
-  if (promoted) return generation >= 2 ? [{def:promoted.def,weight:1}] : [];
+  if (promoted) {
+    const eligible = generation >= 2 && data.monsterMaterialDrops.drops.get(monsterId)?.role === 'bounty';
+    return eligible ? [{def:promoted.def,weight:1}] : [];
+  }
   const seen = new Map();
   const add = (id,weight) => {
     const def = definition(data,id);

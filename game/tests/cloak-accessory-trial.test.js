@@ -28,14 +28,14 @@ for(let star=1;star<=7;star++){
  candidates[star]={nodes,regular,named,extras};
 }
 
-test('140件の最新版設計と、公開抽選での入手対象を区別する',()=>{
+test('141件の最新版設計と、公開抽選での入手対象を区別する',()=>{
  let available=0;const absent=[];
  for(const [id,star,slot,name,weight,base,fixed] of decor.items){
   const row=data.introEquipmentTrial.rows.get(id);assert.deepEqual([row.star,row.name,row.weight,row.base,row.fixed],[star,name,weight,base,fixed]);
   const {regular,named,extras}=candidates[star];
   if([...regular,...named,...extras].some(d=>d.id===id))available++;else absent.push(id);
  }
- assert.equal(available,140,JSON.stringify(absent));
+ assert.equal(available,141,JSON.stringify(absent));
 });
 
 test('既存の公開・先行試遊セーブに遡及せず、対象の新規セーブと遠征にだけ固定する',()=>{

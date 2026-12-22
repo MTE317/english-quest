@@ -22,8 +22,8 @@ export const EXTRA_NAMED_TARGETS = [
   ['map4_den_ohrun','strong','cloak_t12','nd_ohrun_cloak','オールンの竜鱗マント',{RES:8}],
 ];
 const PROMOTED_BOUNTY_TARGETS = [
-  ['wandering_armor','bounty','heavy_body_t4','nd_revenant_armor','亡霊騎士の重鎧',{PHYS_CUT:4}],
-  ['thunderbird','bounty','cloak_t6','nd_thunderbird_cloak','雷鳥の羽衣',{'ELEM_RES:thunder':15}],
+  ['wandering_armor','seasonal','heavy_body_t4','nd_revenant_armor','亡霊騎士の重鎧',{PHYS_CUT:4}],
+  ['thunderbird','seasonal','cloak_t6','nd_thunderbird_cloak','雷鳥の羽衣',{'ELEM_RES:thunder':15}],
 ];
 
 function registerNamedDrops(data, targets) {
@@ -51,12 +51,6 @@ function registerNamedDrops(data, targets) {
 
 export function installExtraNamedDrops(data) {
   data.extraNamedDrops = registerNamedDrops(data, EXTRA_NAMED_TARGETS);
-}
-
-// 季節廃止で賞金首になった2体。旧配置の装備表や通常敵の追加抽選には混ぜない。
-export function installPromotedBountyDrops(data) {
-  if (!data.extraNamedDrops || !data.armorEquipment) return;
-  data.equipment = new Map(data.equipment);
-  data.armorEquipment = {...data.armorEquipment, definitions:new Map(data.armorEquipment.definitions)};
+  // 公開装備表の検証時はまだ季節敵。賞金首への変更後だけ固有枠を有効にする。
   data.promotedBountyDrops = registerNamedDrops(data, PROMOTED_BOUNTY_TARGETS);
 }

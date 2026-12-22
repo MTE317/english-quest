@@ -7,6 +7,7 @@ import { GameSession } from '../js/save.js';
 import { MemoryStorage } from './helpers.js';
 import { definitionForInstance } from '../js/individual-equipment.js';
 import { rollBattleLoot } from '../js/loot.js';
+import { NAMED_DROP_GENERATION } from '../js/drop-refresh-named.js';
 import { dropRefreshPool } from '../js/drop-refresh.js';
 import { enchant, reroll } from '../js/workshop.js';
 import { dropRefreshMonsterDropText, dropRefreshMonsterInfo } from '../js/ui/drop-refresh-catalog.js';
@@ -78,7 +79,7 @@ test('新固有の遠征世代は保存され、帰還確定または全滅で�
     next(s); finish(s,'win');
     const named=s.run.backpack.gear.find(x=>x.id==='nd_squirrel_charm');
     const saved=new GameSession({storage}); saved.load(data);
-    assert.equal(saved.run.namedDropGeneration,1);
+    assert.equal(saved.run.namedDropGeneration,NAMED_DROP_GENERATION);
     assert.ok(!saved.game.catalog.gear.includes(named.id));
     assert.equal(saved.run.backpack.gear.find(x=>x.id===named.id).uid,named.uid);
     next(saved); finish(saved,wipe?'lose':'win');

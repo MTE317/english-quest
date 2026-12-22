@@ -8,7 +8,7 @@ import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle,chooseWorldBounty,afterBattle,flushPendingLoot,returnToTown,seededRng} from '../js/dungeon.js';
 import {makeEncounter,makeWorldBountyOffer,planWorldBounty,floorRow} from '../js/encounter.js';
 import {worldDataForRun,worldEntries,currentSeasonId} from '../js/world-journey.js';
-import {dropRefreshRole} from '../js/drop-refresh.js';
+import {dropRefreshNamed,dropRefreshRole} from '../js/drop-refresh.js';
 import {gearDef} from '../js/character.js';
 import {rollBattleLoot} from '../js/loot.js';
 import {dropRefreshMonsterInfo} from '../js/ui/drop-refresh-catalog.js';
@@ -176,7 +176,8 @@ test('全賞金首の本人枠は地点と同じ★で固有レア以上と共�
     assert.equal(info.named[0].rate,1);
     assert.deepEqual(def.intrinsicEffects,id==='wandering_armor'?{PHYS_CUT:4}:{'ELEM_RES:thunder':15});
     assert.ok(def.excludedCommonIds.every(key=>!Object.hasOwn(named.affixes,key)));
-    assert.ok(!old.equipment.has(def.id));
+    assert.equal(named.introEquipmentTrial,1);
+    assert.deepEqual(dropRefreshNamed(old,id,site.rank),[]);
     for(const namedDropGeneration of [0,1]){
       const gear=draw({...session.run,namedDropGeneration});
       assert.equal(gear.length,1);
