@@ -32,6 +32,6 @@ test('公開起動は上位の試遊マスターを要求せず、明示した�
     const {introEquipmentTrial: active}=await trial();
     assert.equal(active.maxStar,7);
     assert.equal(active.decor,true);
-    assert.equal(active.rows.size,758);
+    assert.equal(active.rows.size,760);
   } finally { globalThis.fetch=fetch; }
 });

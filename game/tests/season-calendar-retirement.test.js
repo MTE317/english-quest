@@ -8,7 +8,10 @@ import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle,chooseWorldBounty,afterBattle,flushPendingLoot,returnToTown,seededRng} from '../js/dungeon.js';
 import {makeEncounter,makeWorldBountyOffer,planWorldBounty,floorRow} from '../js/encounter.js';
 import {worldDataForRun,worldEntries,currentSeasonId} from '../js/world-journey.js';
-import {dropRefreshRole} from '../js/drop-refresh.js';
+import {dropRefreshNamed,dropRefreshRole} from '../js/drop-refresh.js';
+import {gearDef} from '../js/character.js';
+import {rollBattleLoot} from '../js/loot.js';
+import {dropRefreshMonsterInfo} from '../js/ui/drop-refresh-catalog.js';
 import {calendarOf} from '../js/town.js';
 
 const data=await loadLiveData(),old=data.previousEnemyRedesignWorld;
@@ -112,6 +115,8 @@ for(const id of bounties)test(id+'：抽選・遭遇・再読込・逃走・再�
   assert.deepEqual(resumed.run.battle.enemies.find(e=>e.monsterId===id),first);
   const before=resumed.game.gold, earned=resumed.run.earned.gold;
   win(resumed);
+  const itemId=id==='wandering_armor'?'nd_revenant_armor':'nd_thunderbird_cloak';
+  assert.equal(resumed.run.backpack.gear.filter(gear=>gear.id===itemId).length,1);
   assert.equal(resumed.run.bountyEncounter.state,'defeated');
   assert.ok(resumed.run.earned.gold-earned>=site.bounties.find(b=>b.id===id).rewardGold);
   assert.ok(resumed.game.gold>=before);
@@ -120,6 +125,9 @@ for(const id of bounties)test(id+'：抽選・遭遇・再読込・逃走・再�
   assert.equal(resumed.run.state,'cleared');
   returnToTown(data,resumed);
   assert.equal(resumed.run,null);
+  const town=new GameSession({storage}).game;
+  assert.ok(town.catalog.gear.includes(itemId));
+  assert.equal(town.storage.gear.filter(gear=>gear.id===itemId).length,1);
   assert.equal(resumed.game.day,undefined);
 });
 
@@ -143,4 +151,37 @@ test('既存セーブは帰還後に日付を除去し、旧遠征は旧版を�
   startRun(data,resumed,{dungeonId:'map1_grassland',stoneId:'00',seed:12});
   assert.equal(resumed.run.worldEncounterRevision,'world-enemy-v4');
   assert.equal(resumed.run.worldSeason,undefined);
+});
+
+test('全賞金首の本人枠は地点と同じ★で固有レア以上と共通各1点、旧遠征の2体は共通のみ',()=>{
+  const game=fresh(data);
+  const session=new GameSession({storage:new MemoryStorage()});
+  session.startNew(game);
+  startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:41});
+  const random=rng(20261222);
+  for(const site of data.worldRoutes.nodes)for(const {id} of site.bounties){
+    const enemy={monsterId:id,bounty:true};
+    const draw=ruleSnapshot=>rollBattleLoot(data,game,site.id,1,[enemy],random,{ruleSnapshot}).gear;
+    const [named,common,...others]=draw(session.run);
+    assert.equal(others.length,0);
+    const def=gearDef(data,named);
+    assert.ok(def.unique && !gearDef(data,common).unique);
+    assert.equal(def.star,site.rank);
+    assert.equal(gearDef(data,common).star,site.rank);
+    assert.ok(!['common','uncommon'].includes(named.rarity));
+    const info=dropRefreshMonsterInfo(data,game,data.monsters.get(id),site.id).rewards[0];
+    assert.ok(info.rareMinimum && info.bonusCommon);
+    assert.ok(info.named.some(row=>row.id===def.id));
+    if(!bounties.includes(id))continue;
+    assert.equal(info.named[0].rate,1);
+    assert.deepEqual(def.intrinsicEffects,id==='wandering_armor'?{PHYS_CUT:4}:{'ELEM_RES:thunder':15});
+    assert.ok(def.excludedCommonIds.every(key=>!Object.hasOwn(named.affixes,key)));
+    assert.equal(named.introEquipmentTrial,1);
+    assert.deepEqual(dropRefreshNamed(old,id,site.rank),[]);
+    for(const namedDropGeneration of [0,1]){
+      const gear=draw({...session.run,namedDropGeneration});
+      assert.equal(gear.length,1);
+      assert.equal(gearDef(data,gear[0]).unique,false);
+    }
+  }
 });

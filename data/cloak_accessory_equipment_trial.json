@@ -61,6 +61,7 @@
   ["craft_resist_status_res_seal",2,"accessory","解封の護符",0,{"mp":8},{"STATUS_RES:seal":14}],
   ["craft_resist_status_res_weaken",2,"accessory","魔力留めの護符",0,{"mp":8},{"STATUS_RES:weaken":14}],
   ["u_map2_nox_lantern",2,"accessory","冥燭の提灯",0,{"mp":8},{"ELEM_RES:dark":15,"ELEM_RES:light":-12}],
+  ["nd_thunderbird_cloak",3,"cloak","雷鳥の羽衣",0,{"res":9,"spd":1},{"ELEM_RES:thunder":15}],
   ["cloak_t6",3,"cloak","森渡りのマント",0,{"res":10,"spd":1},{}],
   ["cr3_cloak",3,"cloak","ハーピー羽のマント",0,{"res":8,"spd":1},{"FIRST_SPD":16}],
   ["cr3_ring_summer",3,"accessory","夏至の指輪",0,{"mag":9},{"ELEM_RES:light":15,"ELEM_RES:dark":-12}],

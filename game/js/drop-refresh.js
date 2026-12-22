@@ -1,7 +1,7 @@
 import { WEAPON_LINEUP, commonWeaponAvailable } from './common-weapon-drops.js';
 import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
 import { dropMintDefinition } from './drop-refresh-lineup.js?v=ultimate-rarity-2';
-import { NAMED_DROP_GENERATION, namedDropRate } from './drop-refresh-named.js?v=ultimate-rarity-2';
+import { NAMED_DROP_GENERATION, namedDropRate, usesNamedRates } from './drop-refresh-named.js?v=ultimate-rarity-2';
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ultimate-rarity-2';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
 import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=ultimate-rarity-2';
@@ -60,7 +60,12 @@ export function dropRefreshPool(data,star,lineupGeneration=data.dropRefreshRoleI
   pools.set(key,rows);
   return rows;
 }
-export function dropRefreshNamed(data,monsterId,star) {
+export function dropRefreshNamed(data,monsterId,star,generation=NAMED_DROP_GENERATION) {
+  const promoted = data.promotedBountyDrops?.get(monsterId+':'+star);
+  if (promoted) {
+    const eligible = generation >= 2 && data.monsterMaterialDrops.drops.get(monsterId)?.role === 'bounty';
+    return eligible ? [{def:promoted.def,weight:1}] : [];
+  }
   const seen = new Map();
   const add = (id,weight) => {
     const def = definition(data,id);
@@ -99,8 +104,8 @@ export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier
   const config=data.balance.loot_refresh;
   const candidate=ranked?config.rarityFirst:null;
   if (rng()>=(candidate??config).equipmentChance[role]) return [];
-  const named=['midboss','boss','bounty'].includes(role) ? dropRefreshNamed(data,enemy.monsterId,star) : [];
-  const newNamed=Boolean(candidate && generations.namedGeneration===NAMED_DROP_GENERATION && data.extraNamedDrops);
+  const named=['midboss','boss','bounty'].includes(role) ? dropRefreshNamed(data,enemy.monsterId,star,generations.namedGeneration) : [];
+  const newNamed=Boolean(candidate && usesNamedRates(generations.namedGeneration) && data.extraNamedDrops);
   const hasNamedRoll=named.length>0 && (!newNamed || rng()<namedDropRate(role,enemy.monsterId));
   const namedDef=hasNamedRoll ? pickWeighted(named,rng,row=>row.weight)?.def : undefined;
   const def=namedDef ?? selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0);
@@ -113,7 +118,7 @@ export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier
 }
 
 export function rollExtraNamedGear(data,game,enemy,star,rng,generations) {
-  if(generations.namedGeneration!==NAMED_DROP_GENERATION) return null;
+  if(!usesNamedRates(generations.namedGeneration)) return null;
   const target=data.extraNamedDrops?.get(enemy.monsterId+':'+star);
   if(!target || !['normal','strong'].includes(dropRefreshRole(data,enemy)) || rng()>=namedDropRate(target.role,enemy.monsterId)) return null;
   const rule=data.balance.loot_refresh.rarityFirst;

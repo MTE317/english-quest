@@ -1381,12 +1381,12 @@
     "active": false,
     "publish": true,
     "rarityCrystalDrops": {
-      "rarity_crystal_epic": [0.02, 0.1],
-      "rarity_crystal_legendary": [0.005, 0.05],
-      "rarity_crystal_artifact": [0.001, 0.01],
-      "rarity_crystal_origin": [0.0003, 0.003],
-      "rarity_promotion_crystal": [0.0001, 0.001],
-      "rarity_transfer_crystal": [0.005, 0.05]
+      "rarity_crystal_epic": [0.02, 0.1, 0.15],
+      "rarity_crystal_legendary": [0.005, 0.05, 0.08],
+      "rarity_crystal_artifact": [0.001, 0.01, 0.02],
+      "rarity_crystal_origin": [0.0003, 0.003, 0.005],
+      "rarity_promotion_crystal": [0.0001, 0.001, 0.002],
+      "rarity_transfer_crystal": [0.005, 0.05, 0.08]
     },
     "rarityFirst": {
       "enabled": true,
