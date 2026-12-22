@@ -38,21 +38,21 @@ test('全職に役割があり、全技能を1つずつ有限な点数で評価�
   }
 });
 
-test('通常のおまかせでも鞭専用技を復帰。APとセットを維持し、再実行で変えない',()=>{
+test('大剣でも鞭技を使用でき、職業優先では得意武器の鞭を装備。APとセットを維持し、再実行で変えない',()=>{
   const {game,member}=fixture('beastmaster');
   const id='V2-beastmaster-A02', skill=data.skills.get(id);
   learnAndEquipSkill(data,member,id);
   const {ap,loadout}=structuredClone(member);
   assert.ok(loadout.actions.includes(id));
   member.equip.weapon=makeGear(game,'greatsword_t6',{enh:10});
-  assert.ok(skillWeaponBlock(data,member,skill));
+  assert.equal(skillWeaponBlock(data,member,skill),'');
   game.storage.gear.push(makeGear(game,'whip_t6'));
-  equipRecommended(data,game,member);
+  equipRecommended(data,game,member,{prioritizeJobSkills:true});
   assert.equal(member.equip.weapon.id,'whip_t6');
   assert.equal(skillWeaponBlock(data,member,skill),'');
   assert.equal(member.ap,ap);
   assert.deepEqual(member.loadout,loadout);
-  assert.equal(equipRecommended(data,game,member),0);
+  assert.equal(equipRecommended(data,game,member,{prioritizeJobSkills:true}),0);
 });
 
 for (const [job,code,base,match,other] of [

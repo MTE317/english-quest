@@ -10,7 +10,7 @@ const d=await loadLiveData();
 function fixture(job,passive,seed=41,maximum=false){
  const g=createNewGame(d,defaultPartySpecs(d)),m=g.party[0];
  g.unlockedJobs.push(job);g.gold=30000;m.equip={};
- changeJob(d,g,0,job);m.lv=35;m.ap=500;
+ changeJob(d,g,0,job);m.lv=35;m.ap=3000;
  m.loadout={actions:[],passives:[],ultimate:null};
  for(const a of g.party){a.hp=maxHp(d,a);a.mp=maxMp(d,a);}
  const equip=(suffix)=>{

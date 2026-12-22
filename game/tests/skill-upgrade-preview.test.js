@@ -32,7 +32,7 @@ test('全職の強化前後に変化を表示し、実際のAP支出・戦闘MP�
   const initial = fresh().party[0];
   let count = 0;
   for (const s of skills) {
-    const m = { ...initial, lv:10, job:s.job, ap:1000, learned:[s.id], skillLevels:{},
+    const m = { ...initial, lv:10, job:s.job, ap:s.effect.levels.reduce((sum,row)=>sum+row.ap,0), learned:[s.id], skillLevels:{},
       loadout:{actions:[],passives:[],ultimate:[]} };
     const source = structuredClone(s);
     for (let level = 1; level < skillMaxLevel(s); level++) {
@@ -64,9 +64,9 @@ test('Lv1比と付与率は別に表示。消費MPはキャラLvと装着中の�
     {label:'基本威力※',before:'100%',after:'110%'},
     {label:'出血の基本付与率',before:'30%',after:'33%'},
   ]);
-  assert.deepEqual(upgradePreview(data,m,attack).rows.at(-1),{label:'消費MP',before:'7',after:'7'});
-  m.loadout.passives=[save.id];
   assert.deepEqual(upgradePreview(data,m,attack).rows.at(-1),{label:'消費MP',before:'6',after:'6'});
+  m.loadout.passives=[save.id];
+  assert.deepEqual(upgradePreview(data,m,attack).rows.at(-1),{label:'消費MP',before:'5',after:'5'});
   assert.equal(upgradePreview(data,m,save).mpRate,true);
 });
 
@@ -158,7 +158,7 @@ test('発動条件の説明とメニューの可否が一致し、盾返しに�
 
 test('延長パッシブはLv2から最大MPを増やし、Lv3の強化とともに保存再開で維持する',()=>{
   const g=fresh(),m=g.party[4],s=lookup('bard-P01');
-  m.learned=[s.id];m.loadout.passives=[s.id];m.ap=100;
+  m.learned=[s.id];m.loadout.passives=[s.id];m.ap=s.effect.levels[0].ap+s.effect.levels[1].ap;
   const start=maxMp(data,m);
   upgradeSkill(data,m,s.id);
   assert.ok(maxMp(data,m)>start);
@@ -170,7 +170,7 @@ test('延長パッシブはLv2から最大MPを増やし、Lv3の強化ととも
   normalizeGame(data,loaded.game);
   const saved=loaded.game.party[4];
   assert.equal(maxMp(data,saved),mp);
-  assert.equal(saved.ap,75);
+  assert.equal(saved.ap,0);
   assert.equal(effectiveSkill(data,saved,s).effect.rules.song_extend,2);
 });
 
@@ -209,13 +209,14 @@ test('基礎威力・連撃・装備とパッシブ補正後の消費MPを数値
   const member = fresh().party[0];
   const attack = lookup('warrior-A01'), save = lookup('warrior-P01');
   const values = skill => Object.fromEntries(skillDetails(data, member, skill).rows.map(r => [r.label, r.value]));
-  assert.deepEqual(values(attack), { 基礎威力:'1.2倍', 消費MP:'6' });
+  const affinity={ '属性の扱い':'物理固定・斬撃','得意武器':'剣・大剣・斧 100% ／ その他 90%'};
+  assert.deepEqual(values(attack), { 基礎威力:'1.2倍', 消費MP:'5', ...affinity });
   member.lv = 10;
   member.learned = [attack.id,save.id];
   member.skillLevels = {[attack.id]:2};
-  assert.deepEqual(values(attack), { 基礎威力:'1.32倍', 消費MP:'7', 補正前の消費MP:'6' });
+  assert.deepEqual(values(attack), { 基礎威力:'1.32倍', 消費MP:'6', 補正前の消費MP:'5', ...affinity });
   member.loadout.passives = [save.id];
-  assert.equal(values(attack).消費MP, '6');
+  assert.equal(values(attack).消費MP, '5');
   const combo = values(skills.find(s => s.name === '百裂天衝'));
   assert.equal(combo['基礎威力（全段合計）'], '3.6倍');
   assert.equal(combo.連撃の内訳, '0.9倍 × 4回');
@@ -232,7 +233,7 @@ test('能力値の増減・確率の加算幅・条件付き効果・代償の�
   assert.equal(values('眠り薬').睡眠の基本付与率, '60%');
   assert.equal(values('盾打ち')['状態異常補正後（耐性なし）'], '45%');
   assert.equal(values('闘気暴走').HP消費, '最大HPの5%');
-  assert.equal(values('報復の一撃').護衛直後の基礎威力, '1.8倍');
+  assert.equal(values('報復の一撃').護衛直後の基礎威力, '2倍');
   assert.equal(values('再生の聖域')['継続回復（1回分）'], '0.4倍');
 });
 

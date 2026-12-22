@@ -866,6 +866,12 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       return showPanel(`${skill.name}の対象`,[el('div',{class:'battle-action-list'},entry.natureChoices.map(resource=>
         listChoice(resource.label,'',null,()=>chooseBoost({...selected,resourceIndex:resource.index},resource.targetReasons))))],{back});
     };
+    if(skill.effect.rules?.industry?.repair){
+      const names={machine:'機械',puppet:'人形',companion:'相棒'};
+      const list=b.allies.flatMap((ally,t)=>Object.keys(names).filter(k=>g.party[t].hp>0&&ally[k]?.remaining>0&&ally[k].hp>0&&ally[k].hp<ally[k].maxHp)
+        .map(k=>listChoice(g.party[t].name+'・'+names[k],ally[k].hp+'/'+ally[k].maxHp,null,()=>ask({...action,target:t,device:k}))));
+      return showPanel('修復する随伴物',[el('div',{class:'battle-action-list'},list)],{back});
+    }
     if (!elements.length) return chooseResource(action);
     showPanel(`${skill.name}の${skill.effect.rules?.gamble?'勝負':skill.effect.rules?.puppet_quick_stance?'構え':'属性'}`, [
       el('p', { class: 'battle-notice' }, [describeSkillForUI(data, skill, skill.level, b), healingSkillReference(data, skill, b)].filter(Boolean).join(' ／ ')),

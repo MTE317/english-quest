@@ -20,7 +20,7 @@ const newGame=data=>createNewGame(data,defaultPartySpecs(data));
 const id=(job,suffix)=>`V2-${job}-${suffix}`;
 function candidate(job){
   const game=newGame(preview), actor=0, member=game.party[actor];
-  game.gold=30000;member.ap=500;member.lv=25; // Tests the purchasable path, not an income/progression estimate.
+  game.gold=30000;member.ap=3000;member.lv=25; // Tests the purchasable path, not an income/progression estimate.
   const initialGold=game.gold,fee=goldJobUnlockFee(preview,job);
   assert(fee===12000 && !game.unlockedJobs.includes(job));
   unlockJob(preview,game,job);
@@ -114,7 +114,8 @@ test('Saint pays real MP to restore a defeated ally using the authored revival f
   const target=f.game.party[1];
   target.hp=0; const mp=f.member.mp; const maximum=maxHp(preview,target);
   cast(f,b,s,1);
-  assert.equal(target.hp,Math.round(maximum*.60));
+  assert.equal(target.hp,Math.round(maximum*.50));
+  assert.equal(b.allies[1].f2Cut,.30);
   assert(f.member.mp<mp);
 });
 test('fresh launch uses real paid changes and all 50 new skills accept AP and equipment',()=>{

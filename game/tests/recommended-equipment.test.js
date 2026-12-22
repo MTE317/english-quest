@@ -82,11 +82,11 @@ test('転職後に現職スキルを優先すると所持済みの対応武器�
   game.storage.gear.push(gun);
   const loadout = structuredClone(member.loadout);
   assert.equal(skillWeaponBlock(live, member, thief), '');
-  assert.ok(skillWeaponBlock(live, member, bounty));
+  assert.equal(skillWeaponBlock(live, member, bounty), '');
 
   const standard = structuredClone(game);
   equipRecommended(live, standard, standard.party[0]);
-  assert.equal(standard.party[0].equip.weapon.uid, dagger.uid);
+  assert.equal(standard.party[0].equip.weapon.uid, gun.uid);
 
   member.equipmentLocks = { weapon: true };
   assert.equal(equipRecommended(live, game, member, { prioritizeJobSkills: true }), 0);
@@ -97,7 +97,7 @@ test('転職後に現職スキルを優先すると所持済みの対応武器�
   assert.ok(equipRecommended(live, game, member, { prioritizeJobSkills: true }) > 0);
   assert.equal(member.equip.weapon.uid, gun.uid);
   assert.equal(skillWeaponBlock(live, member, bounty), '');
-  assert.ok(skillWeaponBlock(live, member, thief));
+  assert.equal(skillWeaponBlock(live, member, thief), '');
   assert.deepEqual(member.loadout, loadout);
   assert.equal(equipmentWeight(live, member).ok, true);
   assert.ok(game.storage.gear.some(gear => gear.uid === dagger.uid));
@@ -209,25 +209,25 @@ for (const locked of [false,true]) test(`重量制の精霊術士：合法な胴
   const protectedSkills = skills.filter(skill => !skillWeaponBlock(preview, member, skill));
   const intact = structuredClone(other);
   equipRecommended(preview, game, member);
-  assert.equal(member.equip.weapon?.uid, 69);
+  // 引き継いだ技を維持しながら、弓から魔力の高い両手杖へ交換できる。
+  assert.equal(member.equip.weapon?.id, 'staff_2h_s2');
+  assert.equal(member.equip.weapon?.uid, 59);
   const weight = equipmentWeight(preview, member);
   assert.equal(weight.ok, true);
   assert.equal(weight.cap, 12);
   if (!locked) {
-    assert.equal(member.equip.body?.uid, 56);
+    assert.equal(member.equip.body?.uid, 6);
     assert.equal(member.equip.arm?.uid, 52);
-    assert.equal(weight.total, 12);
-    const {def,res,hp,mp} = computeStats(preview, member);
-    assert.deepEqual({def,res,hp,mp}, {def:55,res:75,hp:247,mp:70});
-  } else {
-    assert.equal(member.equip.body, null);
-    // Correctly evaluating the equipped bow favors the legal helmet/arm pair
-    // here instead of buying extra MAG/MP with the heavier arm item alone.
-    assert.equal(member.equip.head?.uid, 15);
-    assert.equal(member.equip.arm?.uid, 16);
     assert.equal(weight.total, 11);
     const {def,res,hp,mp} = computeStats(preview, member);
-    assert.deepEqual({def,res,hp,mp}, {def:46,res:67,hp:242,mp:59});
+    assert.deepEqual({def,res,hp,mp}, {def:45,res:71,hp:239,mp:71});
+  } else {
+    assert.equal(member.equip.body, null);
+    assert.equal(member.equip.head, null);
+    assert.equal(member.equip.arm?.uid, 52);
+    assert.equal(weight.total, 9);
+    const {def,res,hp,mp} = computeStats(preview, member);
+    assert.deepEqual({def,res,hp,mp}, {def:41,res:63,hp:239,mp:69});
     assert.ok(storage.gear.some(g => g.uid === 56), '固定された空欄に胴防具を追加しない');
   }
   assert.ok(protectedSkills.every(skill => !skillWeaponBlock(preview, member, skill)));

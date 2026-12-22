@@ -64,7 +64,8 @@ for(const id of ['map3_ocean_palace','map5_sector_zero']){
    const f=rewardFixture(node,group);
    const r=battleRewards(legacy,f.g,f.b,{dungeonId:id});
    assert.ok(r.xp.every(x=>x===Math.round(f.raw*rate)));
-   assert.deepEqual(r.ap,battleRewards(data,f.g,f.b,{dungeonId:id}).ap);
+   assert.ok(r.ap.every(x=>x===f.ap));
+   assert.deepEqual(battleRewards(data,f.g,f.b,{dungeonId:id}).ap,f.g.party.map(()=>36));
   }
  });
 }
@@ -166,7 +167,7 @@ test('★2の中ボスと最終ボスは別々に初回精算し、全滅・再�
  assert.equal(levelBasedEnemyXp(data,boss,dungeonId,{game:older}),levelBasedEnemyXp(data,boss,dungeonId)*.42);
 });
 
-test('実際の勝利精算でXPだけ変更し、AP・戦利品・所持金は同一、セーブ再開で二重払いしない',()=>{
+test('実際の勝利精算でXPとAPを更新し、戦利品・所持金は同一、セーブ再開で二重払いしない',()=>{
  function play(d){
   const storage=new MemoryStorage(),session=new GameSession({storage});
   session.startNew(party()); startRun(d,session,{dungeonId:'map1_grassland',stoneId:'00',seed:192});
@@ -180,7 +181,7 @@ test('実際の勝利精算でXPだけ変更し、AP・戦利品・所持金は�
   return {report,game:resumed.game,run:resumed.run};
  }
  const a=play(data),b=play(legacy);
- assert.ok(a.report.growth.every((row,i)=>row.xp<b.report.growth[i].xp&&row.ap===b.report.growth[i].ap));
+ assert.ok(a.report.growth.every((row,i)=>row.xp<b.report.growth[i].xp&&row.ap===12));
  assert.ok(a.game.party.every(member=>member.lv===1));
  assert.deepEqual(a.report.loot,b.report.loot);
  assert.equal(a.game.gold,b.game.gold);

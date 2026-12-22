@@ -41,7 +41,7 @@ export function transformIndustry(a,skill,action={}){
 export function industryDamage(b,actor,skill,els,read,analyzed){
   const a=b.allies[actor],r=industryRule(skill),machine=industryMachine(a);
   const magic=skill?.kind==='attack'&&skill.effect?.base==='mag';
-  const compound=magic&&els.length>1;
+  const compound=magic&&r?.elements?.length>1&&els.length>1;
   const own=Boolean(a.advancedAction?.skillId===skill?.id&&a.currentActionClock===b.actionClock);
   const prepared=own&&!skill?.isFinal&&magic&&a.industryPrep?.clock!==b.actionClock?a.industryPrep?.m:0;
   let bonus=compound?read('industry_compound'):0;
@@ -96,7 +96,9 @@ export function resolveIndustrySupport(b,actor,skill,target,action,cm,ctx){
     machine.modeUntil={remaining:r.turns,clock:b.actionClock};
   }
   if(r.repair) {
-    const unit=repairable(b.allies[target]);
+    const owner=b.allies[target];
+    const unit=action.device&&['machine','puppet','companion'].includes(action.device)?owner[action.device]:repairable(owner);
+    if(!valid(unit))return;
     if(unit)unit.hp=Math.min(unit.maxHp,unit.hp+Math.floor(ctx.repair(r.repair*cm)*(1+ctx.read('industry_repair_bonus'))));
   }
   if(r.cost&&machine){

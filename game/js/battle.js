@@ -1,3 +1,5 @@
+import {design,skillKey as f2,weaponProfile,proficiency,arrowBonus} from './f2.js';
+import {dropRefreshRole} from './drop-refresh.js?v=equipment-catalog-1';
 import { machine as machineBase, puppetGuard, ghostPower } from './job-effect-values.js';
 import { usesGearGap, weaponStarFactor, armorStarFactor } from './early-encounter-balance.js';
 import { statusValueFor, statusBaseRateFor, statusRateCap, enemyStatusDuration, BURN_STR_DOWN, BIND_SPD_DOWN, tauntTarget, reassessEnemyProfile, playerAuthoredRate, STATUS_URGENCY } from './status-balance.js';
@@ -464,7 +466,7 @@ function startRound(data, game, b) {
   const units = [];
   game.party.forEach((m, i) => {
     if (m.hp <= 0) return;
-    let spd = battleStats(data, game, b, i).spd * (1 + (b.round === 1 ? (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'FIRST_SPD'):equipmentRate(data,m,'FIRST_SPD')) + ruleNumber(data, m, 'first_spd') + ruleNumber(data,m,'tactics_first_speed') + (game.skillRefreshVersion>=9?gardenValue(passiveRules(data,m),'openingSpeed'):0) : 0));
+    let spd = battleStats(data, game, b, i).spd * (1 + (b.round === 1 ? (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'FIRST_SPD'):equipmentRate(data,m,'FIRST_SPD')) + ruleNumber(data, m, 'first_spd') + ruleNumber(data,m,'tactics_first_speed')+Math.max(0,...game.party.map((p,k)=>k!==i&&p.hp>0?ruleNumber(data,p,'f2PartySpeed'):0)) + (game.skillRefreshVersion>=9?gardenValue(passiveRules(data,m),'openingSpeed'):0) : 0));
     if (b.allies[i].tacticsNextSpeed) {spd *= 1 + b.allies[i].tacticsNextSpeed; delete b.allies[i].tacticsNextSpeed;}
     if (b.round === 1 && memberMods(data, m).first) spd += 1e6; // 早撃ち：1ターン目は必ず先に動く
     units.push({ side: 'ally', i, spd });
@@ -714,11 +716,25 @@ export function prepareQuizAction(data, game, b) {
   return false;
 }
 
+function f2Ward(data,b,m,i,caster){
+  const rate=ruleNumber(data,caster,caster===m?'f2SelfShield':'f2RescueShield');
+  if(rate>0)grantMasterEffect(b,i,'f2Ward',{shield:Math.max(1,Math.round(maxHp(data,m)*rate)),remaining:2});
+}
 function damageAlly(data, game, b, i, amount, prefix, source) {
   const m = game.party[i];
+  const self=b.allies[i],attacker=source?.side==='enemy'?b.enemies[source.i]:null;
+  if(source?.direct&&attacker){
+    amount*=1-Math.max(self.f2Cut??0,attacker.f2Cut??0);
+    delete self.f2Cut;delete attacker.f2Cut;
+    if(self.masterCounter?.f2Guard){amount*=.80;delete self.masterCounter.f2Guard;}
+  }
+  if(!source?.direct&&Object.values(self.masterEffects).some(v=>v.f2==='V2-ascetic-A04'))amount*=.5;
   let dmg = Math.max(1, Math.round(amount));
   if (source?.side === 'enemy') {
+    const shields=Object.values(self.masterEffects).filter(v=>v.shield>0&&v.f2Analyzed&&attacker&&industryAnalyzed(data,game,attacker));
+    for(const v of shields)v.shield*=1.3/.85;
     dmg = absorbMasterShields(b, i, dmg, source, absorbed => log(b, `${m.name}の防護が${absorbed}のダメージを防いだ`));
+    for(const v of shields)v.shield=Math.round(v.shield*.85/1.3);
     if (dmg <= 0) return;
     if (b.allies[i].gaugeHitClock !== (b.enemyActionClock ?? 0)) {
       gainUltimate(data, m, ultimateRules(data).gain_hit ?? 5);
@@ -759,13 +775,17 @@ function damageAlly(data, game, b, i, amount, prefix, source) {
     const a=b.allies[i];
     const groups=Object.entries(a.masterEffects??{}).filter(([,e])=>e.sovereignImmortal||e.sovereignWard&&!b.sovereignWardUsed);
     const [ward,e]=groups.find(([,e])=>e.sovereignWard)??groups[0]??[];
-    const personal=sovereignValue(passiveRules(data,m),'selfWard');
+    const personal=ruleNumber(data,m,'f2SelfWard')||sovereignValue(passiveRules(data,m),'selfWard');
     if(ward||personal>0&&!a.sovereignPersonalSpent){
       if(ward){delete a.masterEffects[ward];if(e.sovereignWard)b.sovereignWardUsed=true;}
-      else a.sovereignPersonalSpent=true;
-      m.hp=Math.max(1,Math.floor(maxHp(data,m)*(e?.sovereignWard??(ward?0:personal))));
+      else {if(ruleNumber(data,m,'f2SelfWard'))f2Ward(data,b,m,i,m);a.sovereignPersonalSpent=true;const id=Object.keys(a.statuses).find(x=>!['doom','curse','weaken','petrify'].includes(x));if(id&&ruleNumber(data,m,'f2SelfWard'))delete a.statuses[id];}
+      m.hp=Math.max(1,Math.floor(maxHp(data,m)*(e?.sovereignWard??(ward||ruleNumber(data,m,'f2SelfWard')?0:personal))));
       log(b,`${m.name}は致命傷を耐えた`);return;
     }
+  }
+  if(m.hp<=0&&source?.side==='enemy'&&source.direct&&!b.f2Rescued&&game.party.some((p,k)=>k!==i&&p.hp>0&&ruleNumber(data,p,'f2Rescue'))){
+    const savior=game.party.find(p=>p.hp>0&&ruleNumber(data,p,'f2Rescue'));
+    f2Ward(data,b,m,i,savior);b.f2Rescued=true;m.hp=1;log(b,m.name+'は不屈の灯に救われた');return;
   }
   if(m.hp<=0&&finalBeforeFatal(data,game,b,i,source)){log(b,`${m.name}は命の護符で踏みとどまった！`);return;}
   if (m.hp <= 0) {finalOnKO(data,game,b,i,source);koAlly(game, b, i);}
@@ -880,6 +900,7 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
     const costWithMinimumSaving = Math.max(floor, Math.ceil(base * weaponMul) - master.minimum);
     value = Math.min(value, costWithMinimumSaving);
   }
+  if(skill.effect?.rules?.horizon?.forecast&&battle?.allies[actor]&&!battle.allies[actor].f2Booked)value-=ruleNumber(data,member,'f2Forecast');
   if (skill.mp>0&&!skill.isFinal&&masterTags(skill).includes('summon')) {
     const rate=passiveRules(data,member).reduce((a,p)=>Math.max(a,p.arcana_overcast?.cost??0),0);
     if(rate>0)value+=Math.ceil(value*rate);
@@ -1584,6 +1605,8 @@ export function resolvePending(data, game, b, correct) {
   beginMasterAction(data, game, b, i, chosenSkill);
   if (!chosenSkill && usesSkillRefresh(data,m) && m.skillRefreshVersion>=10) beginSoulAction(b,i,null);
   const horizonActor=usesSkillRefresh(data,m)&&m.skillRefreshVersion>=11;
+  const beforeParty=game.party.map(p=>p.hp);
+  const previousDance=a.supportDanceGroup;
   b.voluntaryActor=i;
   if(horizonActor)b.horizonActionActor=i;
   if (act.type === 'redesignGuard') {
@@ -1654,6 +1677,38 @@ export function resolvePending(data, game, b, correct) {
   }
   if(b.enemies.some(e=>e.skillProfile?.version===2)) b.redesignPlayerActions=(b.redesignPlayerActions??0)+1;
   legendFinish(data,game,b,i,chosenSkill,Boolean(a.advancedAction?.executed));
+  if(a.advancedAction?.executed){
+    const n=f2(chosenSkill),w=design(chosenSkill)?.fav;
+    const target=act.target??i,unit=b.allies[target],victim=game.party[target];
+    const resist=(t,statuses,rate,remaining=2)=>grantMasterEffect(b,t,'resist:'+chosenSkill.id,{statusResist:{statuses,rate},remaining,source:i,skillId:chosenSkill.id});
+    if(n==='V2-monk-A08')resist(i,['fear','sleep','confusion','charm'],.2);
+    if(n==='V2-shrine_maiden-A09'&&victim?.hp>0)resist(target,[...data.statusEffects.keys()],.25);
+    if(n==='V2-shrine_maiden-A12')resist(target,['doom'],1);
+    if(n==='V2-apothecary-A07')resist(target,['poison','toxic'],.25,3);
+    if(n==='V2-apothecary-A01'&&unit){const id=['toxic','poison'].find(x=>unit.statuses[x]);if(id)delete unit.statuses[id];}
+    if(n==='V2-saint-A06'&&victim?.hp>0)unit.f2Cut=.3;
+    if(n==='V2-samurai-A04'&&a.stance?.mode==='guard')a.f2Cut=.1;
+    if(n==='V2-onmyoji-A01'&&a.f2Prev==='V2-onmyoji-A02')a.f2Cut=.15;
+    if(n==='V2-onmyoji-A02'&&a.f2Prev==='V2-onmyoji-A01'&&b.enemies[target])b.enemies[target].f2Cut=.15;
+    if(n==='V2-dancer-A08'&&previousDance&&previousDance!=='attack')a.f2Heal=true;
+    if(n==='V2-hero-A02'&&a.masterCover)a.masterCover.remaining=2;
+    if((n==='V2-hero-A02'||n==='V2-hero-A03')&&victim&&beforeParty[target]<=maxHp(data,victim)*(n==='V2-hero-A02'?.5:.3))
+      grantMasterEffect(b,target,chosenSkill.id,{shield:Math.floor(maxHp(data,victim)*.1),remaining:2,source:i});
+    if(chosenSkill&&ruleNumber(data,m,'f2Revive'))game.party.forEach((p,t)=>{
+      if(beforeParty[t]===0&&p.hp>0)p.hp=Math.min(maxHp(data,p),p.hp+Math.round(maxHp(data,p)*.05));
+    });
+    a.f2LostBet=a.advancedAction.stagecraftOutcome?.won===false;
+    a.f2Acted=true;
+    if(a.advancedAction.f2Used)delete a.f2Boost;
+    if(a.advancedAction.f2UsedAttack)delete a.f2Attack;
+    if(a.advancedAction.elements?.includes('pierce'))delete a.f2Pierce;
+    if(n==='V2-warrior_monk-A07')a.f2Pierce=true;
+    a.f2Recipe=n==='V2-alchemist-A02'?(act.element??null):null;
+    a.f2Aid=['revive','cure','cure_all'].includes(chosenSkill?.kind)||['V2-white_mage-A10', 'V2-white_mage-A11', 'V2-shrine_maiden-A06', 'V2-shrine_maiden-A09', 'V2-shrine_maiden-A12', 'V2-hero-A07', 'V2-saint-A06'].includes(n);
+    a.f2Repeat=Boolean(w&&a.f2Weapon===chosenSkill.id);
+    a.f2Weapon=w?chosenSkill.id:null;
+    a.f2Prev=n??null;
+  }
   delete b.voluntaryActor;
   if(horizonActor){delete b.horizonActionActor;horizonOpportunityDone(b,i);}
   const performed = a.advancedAction?.executed;
@@ -1741,6 +1796,7 @@ function seaOnPrimaryKill(data,game,b,actor){
   const member=game.party[actor], ally=b.allies[actor];
   if(!usesSkillRefresh(data,member)||member.skillRefreshVersion<8)return;
   if(member.learned?.includes('V2-pirate-A08'))ally.seaOwnKillClock=b.actionClock;
+  if(Object.values(ally.masterEffects).some(v=>v.f2==='V2-pirate-A06'))ally.f2Attack=true;
   const rage=ruleNumber(data,member,'sea_kill_str');
   if(rage>0)grantMasterEffect(b,actor,'V2-pirate-P01',{skillId:'V2-pirate-P01',source:actor,values:{str:rage},remaining:3});
   for(const [target,other] of game.party.entries()){
@@ -1758,6 +1814,10 @@ export function attackProfile(data, member, ally, enemy, skill, offhand = false,
   const kind = base === 'weapon'
     ? wt?.attackStat === 'mag' && !skill?.effect.rules?.force_physical_weapon ? 'mag' : 'phys'
     : ['phys', 'def', 'dex'].includes(base) ? 'phys' : 'mag';
+  if(member.skillRefreshVersion>=15 && data.skillRefresh?.version>=15 && base==='weapon' && (design(skill)?.fav || !skill || skill.effect.master && !skill.effect.element && !skill.elements?.length)){
+    return {weapon,wt,base,kind,...weaponProfile(design(skill),wt,wdef?.addedElement,
+      weapon?battleGearEffects(data,member,weapon):{},ally,weaponHands(data,wdef,member.equipmentRulesGeneration))};
+  }
   const imbued = base === 'weapon' && ally.imbue && kind === 'phys';
   let elements = skill?.elements ?? [];
   let elementShares;
@@ -1924,11 +1984,58 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const a = b.allies[i];
   const st = battleStats(data, game, b, i);
   const enemy = b.enemies[e];
+  const j=f2(skill), direct=b.voluntaryActor===i&&!reaction&&!masterTags(skill).some(t=>['reaction','trap','followup'].includes(t))&&!skill?.effect?.rules?.companion_attack;
+  const parts={},unacted=enemy.lastOpportunityRound!==b.round;
+  const hasRegen=x=>Object.values(x.masterEffects??{}).some(y=>y.regen?.seed&&y.source===i);
+  const critical=p=>p.hp<=maxHp(data,p)*.3;
+  const marked=enemy.gardenMarks?.[i]?.remaining>0||enemy.curseMarks?.[i]?.remaining>0;
+  const guarded=enemy.buffs?.def?.[0]>0;
+  const f2Analyzed=industryAnalyzed(data,game,enemy);
+  let penetration=0,bonusCrit=0;
+  if(j==='V2-warrior-A07'&&guarded)penetration=.15;
+  if(j==='V2-thief-A07'&&enemy.statuses.bind)bonusCrit=.10;
+  if(j==='V2-black_mage-A03'&&unacted)cm*=1.25;
+  if(j==='V2-bard-A08'&&b.allies.some(x=>Object.values(x.masterEffects).some(y=>y.song&&y.source===i&&y.remaining>0)))cm*=1.2;
+  if(j==='V2-berserker-A07'&&guarded)cm*=1.25;
+  if(j==='V2-gladiator-A02'&&a.tacticsTarget?.target===e)cm*=1.25;
+  if(j==='V2-gladiator-A04'&&a.tacticsTarget?.target===e)penetration=.15;
+  if(j==='V2-warrior_monk-A03'&&['heal','support'].includes(a.disciplineLastAction))parts.light=1.25;
+  if(j==='V2-ascetic-A03'&&['poison','burn','toxic','bleed'].some(key=>a.statuses[key]))cm*=1.30;
+  if(j==='V2-executioner-A01'&&enemy.hp<=enemy.maxHp*.5)cm*=1.3;
+  if(j==='V2-executioner-A04'&&enemy.hp<=enemy.maxHp*.5)cm*=1.35;
+  if(j==='V2-executioner-A05'&&enemy.statuses.bleed)parts.dark=1.3;
+  if(j==='V2-ninja-A04'&&a.clones?.length)cm*=1.25;
+  if(j==='V2-assassin-A02'&&enemy.statuses.poison)cm*=1.40;
+  if(j==='V2-assassin-A05'&&unacted)bonusCrit=.15;
+  if(j==='V2-assassin-A06'&&enemy.statuses.bleed)penetration=.20;
+  if(j==='V2-dragoon-A03'&&enemy.types?.includes('dragon'))parts.thunder=1.3;
+  if(j==='V2-dragoon-A05'&&enemy.types?.includes('dragon'))cm*=1.12;
+  if ((j==='V2-elementalist-A04' && b.field?.element==='wind') || (j==='V2-elementalist-A05' && b.field?.element==='earth') || (j==='V2-elementalist-A06' && b.field?.element==='water')) cm*=1.15;
+  if(j==='V2-witch-A01'&&a.familiar?.uses>0)cm*=1.3;
+  if(j==='V2-hexer-A02'&&marked)parts.dark=1.2;
+  if(j==='V2-druid-A02'&&b.allies.some(hasRegen))cm*=1.3;
+  if(j==='V2-astrologer-A03'&&a.f2Forecast===b.round)cm*=1.4;
+  if(j==='V2-astrologer-A05'&&a.f2Targets?.[e]===b.round)cm*=1.5;
+  if(j==='V2-beastmaster-A07'&&direct&&a.companion?.hp>0&&a.companion.remaining>0)cm*=1.3;
+  if(j==='V2-dancer-A01'&&a.supportDanceGroup&&a.supportDanceGroup!=='attack')cm*=1.25;
+  if(j==='V2-jester-A02'&&(enemy.statuses.blind||enemy.statuses.taunt))cm*=1.3;
+  if(j==='V2-archaeologist-A06'&&f2Analyzed)parts.earth=1.25;
+  if(j==='V2-hero-A01'&&game.party.some(p=>p.hp>0&&critical(p)))parts.light=1.3;
+  if(j==='V2-demon_lord-A02'&&(m.mp+(a.advancedAction?.mpPaid??0))>=.75*maxMp(data,m))parts.dark=1.2;
+  if(j==='V2-saint-A03'&&a.f2Aid)cm*=1.35;
+  if(j==='V2-overlord-A01'&&!a.f2Acted)cm*=1.25;
+  if(direct&&a.f2Boost&&design(skill)?.fav){cm*=1.15;a.advancedAction.f2Used=true;}
+  if(direct&&a.f2Attack){cm*=1.15;a.advancedAction.f2UsedAttack=true;}
+  if(direct&&a.f2Pierce)parts.pierce=1.2;
+  if(direct&&a.f2Recipe&&skill?.effect.rules?.industry?.elements?.length>1)parts[a.f2Recipe]=1.15;
+  if(skill?.effect.rules?.horizon_release)cm*=1+ruleNumber(data,m,'f2Star');
+  if(skill?.effect.rules?.companion_attack||skill?.effect.rules?.horizon_pet_strike)cm*=1+ruleNumber(data,m,'f2Pet');
   const industryWeakActive=ruleNumber(data,m,'industry_known_weak')>0
     ||Object.values(a.masterEffects??{}).some(effect=>effect.industryWeak>0);
   const formula = seaSkillFormula(b,skill)??(industryWeakActive?{...seaC50,affinityMode:'split'}:null);
   const split = formula && formula.affinityMode !== 'legacy';
-  const { weapon, wt, base, kind, elements: els, elementShares, imbued, seaShared } = attackProfile(data, m, a, enemy, skill, offhand, undefined, split ? formula : null);
+  const { weapon, wt, base, kind, elements: els, elementShares, basicShares, imbued, seaShared } = attackProfile(data, m, a, enemy, skill, offhand, undefined, split ? formula : null);
+  if(base==='weapon')cm*=proficiency(design(skill),wt?.name);
   const generation = battleCombatGeneration(data, b);
   const baseOnly=individualWeaponRules(data,b);
   const staged = stagedWeaponBalance(data, wt?.id, generation,baseOnly);
@@ -1999,7 +2106,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
       if(hits.length===1&&(skill||!offhandWeapon(data,m)))pm+=ruleNumber(data,m,'sea_single_weapon');
       if(allySeaEnchant(a))pm+=ruleNumber(data,m,'sea_enchanted_weapon');
       if(masterTags(skill).includes('spellblade'))pm+=ruleNumber(data,m,'sea_rune_damage');
-      const mixed=els.filter(el=>el!=='none'&&(elementShares?.get(el)??1/els.length)>=.2&&elementMul(data,enemy,el)>0);
+      const mixed=els.filter(el=>el!=='none'&&(basicShares?(basicShares.get(el)??0):(elementShares?.get(el)??1/els.length))>=.2&&elementMul(data,enemy,el)>0);
       if(mixed.length>=2)pm+=ruleNumber(data,m,'sea_mixed_damage');
     }
   }
@@ -2075,18 +2182,18 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const prior=b.sovereignPreviousAttack!=null&&b.sovereignPreviousAttack!==i;
     const own=passiveRules(data,m);
     const party=Math.max(0,...game.party.map((f,j)=>f.hp>0&&!isPetrified(b,j)?sovereignMax(passiveRules(data,f),'partyWeapon'):0));
-    pm+=party+sovereignEffects(a,'sovereignWeaponDamage')+sovereignEffects(a,'sovereignNextWeapon')+(prior?sovereignValue(own,'preceding'):0);
+    pm+=party+sovereignEffects(a,'sovereignWeaponDamage')+(skill?sovereignEffects(a,'sovereignNextWeapon'):0)+(prior?sovereignValue(own,'preceding'):0);
   }
   pm+=freshLegend.bonus;
   const attackBase = weaponStarFactor(enemy.gearGapStar, wdef?.star) * reference * mult * cm * dm * imb * freshLegend.scale
     * (tacticalSovereign&&soRules?.preceding&&b.sovereignPreviousAttack!=null&&b.sovereignPreviousAttack!==i?soRules.preceding:1)
     * (tacticalSovereign&&soRules?.formation?1+soRules.formation*Math.min(soRules.limit,a.sovereignFormation??0):1);
   const pierce = (split || kind === 'phys')
-    ? Math.min(data.basicJobRules?.caps?.def_ignore ?? .9, (qigong || base === 'def' ? 0 : staged ? (base === 'weapon' ? staged.pierce : 0) : baseOnly ? 0 : wt?.defPierce ?? 0) + (skill?.effect.defign ?? 0) + tactics.penetration
+    ? Math.min(data.basicJobRules?.caps?.def_ignore ?? .9, (qigong || base === 'def' ? 0 : staged ? (base === 'weapon' ? staged.pierce : 0) : baseOnly ? 0 : wt?.defPierce ?? 0) + penetration + (skill?.effect.defign ?? 0) + tactics.penetration
       + (tacticalSovereign?sovereignEffects(a,'sovereignNextPen'):0) + tacticalDefIgnore(b, i, skill) + pursuitDefIgnore(b,i,e,skill) + battleAffix(data,m, 'DEF_PIERCE') / 100
       + (base==='weapon' && wt?.id==='gun' ? ruleNumber(data,m,'gun_def_ignore') : 0)) : 0;
   const magicalPierce=modernAffixes && (split || kind==='mag')
-    ? cappedEquipmentRate(data,m,'RES_PIERCE') : 0;
+    ? Math.min(.9,cappedEquipmentRate(data,m,'RES_PIERCE')+(j==='V2-black_mage-A02'?.10:j==='V2-archaeologist-A03'&&f2Analyzed?.30:0)) : 0;
   const defense = kind === 'phys' ? enemy.def * (1 - pierce) : enemy.res * (1-magicalPierce);
   const df = defense * statModifier(data, bval(enemy.buffs ?? {}, kind === 'phys' ? 'def' : 'res'),
     enemyStatDebuff(data, enemy, kind === 'phys' ? 'def' : 'res'), enemy.boss);
@@ -2106,7 +2213,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const partDf = enemy[defenseKind] * (1-(physical ? pierce : magicalPierce))
       * statModifier(data, bval(enemy.buffs ?? {}, defenseKind), enemyStatDebuff(data, enemy, defenseKind), enemy.boss);
     const floorResist = skill?.effect.noresist && raw > 0 ? Math.max(1, raw) : raw;
-    return floorResist * defenseFactor(partDf) * (weak ? (skill?.effect.wb ?? 1) * (1 + (mods.weak_all ?? 0))
+    return (parts[el]??1)*floorResist * defenseFactor(partDf) * (weak ? (skill?.effect.wb ?? 1) * (1 + (mods.weak_all ?? 0))
       * (base === 'weapon' ? traits.weak_damage_mul ?? 1 : 1) * (1 + Math.min(.6, battleAffix(data,m,'WEAK_DMG') / 100)) : 1);
   };
   const equipmentElementRate = el => Math.max(0, battleAffix(data,m,'ELEM_DMG:'+el)/100);
@@ -2120,7 +2227,11 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const field = ['wind','earth','water'].includes(el);
     const elem = separateEquipmentElement ? 0 : equipmentElementRate(el);
     const industryWeak=industryPart(b,i,e,skill,el,weakness,industryAnalyzed(data,game,enemy)||knownMonsterAffinities(game,enemy).has(el),key=>ruleNumber(data,m,key));
-    return industryWeak + (seaWeapon&&seaShared?.includes(el)?ruleNumber(data,m,'sea_matched_part'):0) + arcanaElementPart(data,m,skill,el) + supportElementPart(data,game,b,i,skill,el) + (mods.edmg ?? []).reduce((sum,[name,value]) => sum + (nameIs(data.elements, el, name) ? value : 0),0)
+    const partMod=(base==='weapon'&&b.round<=1?ruleNumber(data,m,'f2First'):0)
+      +(el==='thunder'&&a.stance&&ruleNumber(data,m,'f2Stance')?.15:0)
+      +(el==='dark'&&ruleNumber(data,m,'f2Soul')?.05*Math.min(3,a.soul??0):0)
+      +(el==='dark'&&ruleNumber(data,m,'f2Dark')&&m.mp>=maxMp(data,m)*.75?.12:0);
+    return partMod + industryWeak + (seaWeapon&&seaShared?.includes(el)?ruleNumber(data,m,'sea_matched_part'):0) + arcanaElementPart(data,m,skill,el) + supportElementPart(data,game,b,i,skill,el) + (mods.edmg ?? []).reduce((sum,[name,value]) => sum + (nameIs(data.elements, el, name) ? value : 0),0)
       + (modernAffixes ? Math.min(elem, elementalAffixHeadroom, affixBattleLimit(data,'maxTypePct')) : elem)
       + (weakness ? (skill?.effect.rules?.weak_damage ?? 0) + weakAttributeDamage : 0)
       + (weakness && field && directMagic(skill) ? ruleNumber(data,m,'field_weak_magic') : 0)
@@ -2128,7 +2239,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   };
   const critBase = st.crit + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
-  const accuracy = alchemyEffect(a,'hit') + (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
+  const accuracy = ruleNumber(data,m,'f2Hit')+(wt?.id==='gun'?ruleNumber(data,m,'f2GunHit'):0)+alchemyEffect(a,'hit') + (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
     + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
@@ -2139,13 +2250,13 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   for (const h of hits) {
     const hpBefore=Math.max(0,enemy.hp-Math.round(total));
     if (hpBefore<=0) break;
-    const hit = accuracy+analyzed > 0 || refreshPenalty>0
+    const hit = j==='V2-gambler-A01'&&a.f2LostBet&&!blind?true:accuracy+analyzed > 0 || refreshPenalty>0
       ? chance(b, Math.min(1, (1-(kind==='phys'&&blind?statusValueFor(data,blind,'ally')*(traits.blind_miss_mul??1):0))
         *(1-(enemy.statuses.bind?0:enemy.evasion??0))+accuracy+analyzed-refreshPenalty))
       : !(kind === 'phys' && blind && chance(b, statusValueFor(data,blind,'ally') * (traits.blind_miss_mul ?? 1)))
         && !(!enemy.statuses.bind && enemy.evasion > 0 && chance(b, enemy.evasion));
     if (!hit) { misses += 1; continue; }
-    const crit = chance(b, Math.min(f(data,'crit_cap'),critBase+tactics.crit+specialistCrit(b,i,e,skill,hpBefore)+conditionalTargetCrit(data,game,b,i,e,skill)
+    const crit = chance(b, Math.min(f(data,'crit_cap'),critBase+bonusCrit+tactics.crit+specialistCrit(b,i,e,skill,hpBefore)+conditionalTargetCrit(data,game,b,i,e,skill)
       +(a.winCrit && (!skill||skill.job==='gambler'&&(!skill.effect.rules?.gamble||!a.advancedAction?.gambleRisk)) ? a.winCrit.rate : 0)));
     if (crit) crits += 1;
     const criticalFactor = crit ? Math.min(f(data, 'crit_multiplier_cap'), data.balance.battle.crit_mult + (mods.crit_dmg ?? 0)
@@ -2155,16 +2266,22 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const variance = between(b, f(data, 'ally_rand'));
     const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore,{reaction})
       + (!split ? els.reduce((sum,el)=>sum+arcanaElementPart(data,m,skill,el),0)/Math.max(1,els.length):0);
-    total += h * (split ? splitDamage(attackBase * criticalFactor * variance, els, (el, physical) =>
+    let extra=0;
+    total += h * (split ? splitDamage(attackBase * criticalFactor * variance, els, (el, physical) => {
+      const contribution=
       (pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore,{reaction})
         +(el==='dark'&&base==='mag'&&skill?.kind==='attack'?legendValue(data,m,'darkMagic'):0)
-        +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el)) * equipmentElementFactor(el) * partFactor(el, physical) * finalDamageMultiplier(data,game,b,i,skill,physical ? 'phys' : 'mag'), elementShares)
+        +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el)) * equipmentElementFactor(el) * partFactor(el, physical) * finalDamageMultiplier(data,game,b,i,skill,physical ? 'phys' : 'mag');
+      if(direct&&enemy.f2Arrow)extra+=h*attackBase*criticalFactor*variance*contribution*(elementShares?.get(el)??1/els.length)*arrowBonus(enemy,b.round,el);
+      return contribution;
+    }, elementShares)
       : evaluate(f(data, 'ally_damage'), {atk:attackBase*perHitPm, em, df, crit:criticalFactor, r:variance}));
+    if(extra>0&&Math.round(total*outgoingPenalty)>(enemy.buffs?.barrier?.[0]??0)){delete enemy.f2Arrow;total+=extra;}
 
   }
   if (a.advancedAction && !masterTags(skill).some(tag => ['reaction','trap'].includes(tag))) a.advancedAction.elements = [...new Set([...(a.advancedAction.elements ?? []), ...els])];
   legendaryAttackUsed(b,i);
-  return { damage: Math.round(total * outgoingPenalty * (split ? 1 : finalDamageMultiplier(data,game,b,i,skill,kind))), crits, misses, landed: misses < hits.length, em, elements: els, ...(split ? { effectiveness: splitAffinityLabel(em) } : {}) };
+  return { damage: Math.round(total * outgoingPenalty * (split ? 1 : finalDamageMultiplier(data,game,b,i,skill,kind))), crits, misses, landed: misses < hits.length, em, basicElements:basicShares?[...basicShares.keys()]:els, elements: els, ...(split ? { effectiveness: splitAffinityLabel(em) } : {}) };
 }
 
 function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, allowKillEffects = true, effectiveness, playerReaction = false } = {}) {
@@ -2444,6 +2561,18 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     const primaryDamage = Math.round(r.damage * (allMul ?? 1));
     hitEnemy(data, game, b, i, e, primaryDamage, { ...r, prefix: describeHit(r), primaryAction: true });
     const dealt = Math.max(0, before - b.enemies[e].hp);
+    const code=f2(skill);
+    if(dealt>0){
+      if(code==='V2-beastmaster-A02'&&a.companion?.hp>0)a.companion.hp=Math.min(a.companion.maxHp,a.companion.hp+Math.round(a.companion.maxHp*.1));
+      if(code==='V2-warrior_monk-A02'||code==='V2-druid-A03'){
+        const t=game.party.map((p,k)=>k).filter(k=>game.party[k].hp>0&&(code==='V2-warrior_monk-A02'||Object.values(b.allies[k].masterEffects).some(v=>v.regen)))
+          .sort((x,y)=>game.party[x].hp/maxHp(data,game.party[x])-game.party[y].hp/maxHp(data,game.party[y]))[0];
+        if(t!=null)healAlly(data,game,b,t,maxHp(data,game.party[t])*.05);
+      }
+      if(skill?.effect.rules?.industry?.elements?.length>1&&skill.effect.base==='mag'){
+        for(const [key,v] of Object.entries(b.enemies[e].masterDebuffs??{}))if(key.startsWith('V2-alchemist-')&&v.f2Reaction){v.value+=.1;delete v.f2Reaction;}
+      }
+    }
     primaryHits.push({target:e,damage:dealt,elements:r.elements,killed:before>0&&b.enemies[e].hp<=0});
     const hits = [[dealt, r]];
     if (skill?.effect.rules?.companion_follow && a.companion?.hp>0 && b.enemies[e].hp>0) {
@@ -2460,7 +2589,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     if (!skill && !extraHitGranted && dealt > 0 && b.enemies[e].hp > 0) {
       const followUp = selectedNormal && e === primaryTarget && usesSkillRefresh(data, m) ? passiveRules(data, m).reduce((best, rule) => {
         const follow = rule.normal_follow_up;
-        return follow && (!follow.weak || r.elements.some(el => elementMul(data, b.enemies[e], el) >= 1.5))
+        return follow && (!follow.weak || r.basicElements.some(el => elementMul(data, b.enemies[e], el) >= 1.5))
           ? Math.max(best, follow.multiplier) : best;
       }, 0) : 0;
       if (followUp || chance(b, Math.min(f(data, 'extra_hit_cap'), battleAffix(data,m, 'EXTRA_HIT') / 100))) {
@@ -2690,12 +2819,18 @@ function applyAttackStatuses(data, game, b, actor, target, effect, cm) {
   const gunAttack = effect.base === 'weapon' && member.equip.weapon
     && gearDef(data, member.equip.weapon).kind === 'gun';
   const apply = (status) => {
+    const who=b.allies[actor];
+    if(effect.f2==='V2-bounty_hunter-A03'&&who.soulMark?.target===target)status=[status[0],status[1]+.20];
+    if(effect.f2==='V2-ninja-A05'&&who.clones?.length)status=[status[0],status[1]+.15];
     const multiplier = gunAttack && data.statusByName.get(status[0])?.id === 'petrify'
       ? 1 + (memberMods(data, member).gun_petrify_rate ?? 0) : 1;
     const success = inflictByActor(data, game, b, actor, target, [status[0], status[1] * multiplier], cm,
       !effect.ultimate && !effect.tags?.some(tag=>['reaction','trap','followup'].includes(tag)));
     const id = data.statusByName.get(status[0])?.id ?? status[0];
+    if(success&&((effect.f2==='V2-hunter-A03'&&id==='bind')||(effect.f2==='V2-hunter-A04'&&id==='sleep')))
+      b.enemies[target].f2Arrow={until:b.round+1,all:id==='sleep'};
     if (success && effect.status_turns && b.enemies[target].statuses[id]) {
+      if(effect.f2==='V2-hexer-A09')b.enemies[target].statuses[id].soulExpiry=true;
       const control = CONTROL_KINDS.has(data.statusEffects.get(id)?.kind);
       b.enemies[target].statuses[id].turns = enemyStatusDuration(id,b.enemies[target].boss,control,effect.status_turns);
     }
@@ -2810,6 +2945,12 @@ function basicJobHealing(data, game, b, actor, target, amount, shieldRate = 0) {
   const p=passiveRules(data,caster),low=recipient.hp<=maxHp(data,recipient)*.30;
   const sovereign=sovereignValue(p,'heal')+(game.party.some(m=>m.hp<=0)?sovereignValue(p,'healDown'):0)
     +(low?sovereignValue(p,'healLow'):0);
+  const excess=Math.max(0,amount+recipient.hp-maxHp(data,recipient));
+  if(excess&&ruleNumber(data,caster,'f2Overheal')){
+    const key='staff:'+actor;
+    const shield=Math.min(Math.floor(maxHp(data,recipient)*.10),Math.round(excess*.25));
+    if(shield>=(b.allies[target].masterEffects[key]?.shield??1))grantMasterEffect(b,target,key,{shield,remaining:2,source:actor});
+  }
   const received=low?sovereignEffects(b.allies[target],'sovereignHealReceived'):0;
   const healed = healAlly(data, game, b, target, amount * (1 + bonus + sovereign) * (1 + received), shieldRate, caster);
   if (healed > 0) for (const passive of passives) {
@@ -2859,6 +3000,7 @@ function horizonContext(data,game,b){
       const proxy={id:row.id,kind:'attack',elements:['none'],effect:{master:true,base:'mag',element:'none',m:row.power,
         tags:['reaction'],rules:{nature_snapshot:row.snapshot,sea_formula:true,horizon_release:true}}};
       const result=attackDamage(data,game,b,row.actor,target,proxy,row.cm);
+      if(result.damage>0){const who=b.allies[row.actor];who.f2Forecast=b.round;(who.f2Targets??={})[target]=b.round;}
       hitEnemy(data,game,b,row.actor,target,result.damage,{...result,prefix:'予兆が発動！',allowKillEffects:false});
     },
     heal:(row,target)=>healAlly(data,game,b,target,receivedSpellHealing(data,b,game.party[target],row.snapshot)),
@@ -3002,7 +3144,20 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     a.advancedAction.sovereignCast=cast;
     delete a.sovereignNextElement;
   }
-  const e = s.effect;
+  const no=f2(s);
+  if(s.effect.rules?.horizon?.forecast)a.f2Booked=true;
+  const e = {...s.effect};
+  if(no==='V2-dragoon-A07'&&gearDef(data,m.equip.weapon)?.kind==='spear')e.turns++;
+  if(no==='V2-pirate-A04'&&b.round<=1)e.st=['fear',Math.min(1,e.st[1]+.20)];
+  if(no==='V2-necromancer-A06'&&a.soul>0)e.st=['bind',Math.min(1,e.st[1]+.20)];
+  if(no==='V2-necromancer-A08'||no==='V2-overlord-A04')e.buff={cut:e.buff.cut+(no==='V2-necromancer-A08'?.05*Math.min(3,a.soul??0):b.round<=1?.15:0)};
+  if(no==='V2-dancer-A02'&&a.supportDanceGroup&&a.supportDanceGroup!=='attack')e.rules={...e.rules,support_refresh:{...e.rules.support_refresh,nextDamage:e.rules.support_refresh.nextDamage+.15}};
+  if(no==='V2-dancer-A04'&&a.supportDanceGroup==='attack')e.m*=1.35;
+  if(no==='V2-saint-A01'&&game.party[target]?.hp<=.3*maxHp(data,game.party[target]))e.m*=1.3;
+  if(no==='V2-saint-A05'&&game.party.filter(p=>p.hp>0&&p.hp<=.3*maxHp(data,p)).length>=2)e.m*=1.25;
+  if(no==='V2-sage-A05'&&a.sovereignLastMagic?.includes(action.element))e.rules={...e.rules,sovereign:{...e.rules.sovereign,elementShield:e.rules.sovereign.elementShield*1.15}};
+  if(a.f2Heal&&['heal','heal_all'].includes(s.kind)){e.m*=1.2;delete a.f2Heal;}
+  s={...s,effect:e};
   if (e.rules?.before_party_buff) {
     const rule = e.rules.before_party_buff;
     for (let j = 0; j < game.party.length; j++) if (game.party[j].hp > 0 && !isPetrified(b, j)) {
@@ -3367,9 +3522,9 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     grant:(j,key,state)=>grantMasterEffect(b,j,key,state),
     mag:()=>battleStats(data,game,b,i).mag,
     healing:power=>scaledDirectHealing(data,game,b,i,s,power,cm),
-    heal:(j,amount)=>{const healed=healAlly(data,game,b,j,receivedSpellHealing(data,b,game.party[j],amount));
+    heal:(j,amount)=>{const healed=healAlly(data,game,b,j,receivedSpellHealing(data,b,game.party[j],amount*(garden.meal?1+ruleNumber(data,game.party[j],'f2Meal'):1)));
       a.advancedAction.disciplineHeal=(a.advancedAction.disciplineHeal??0)+healed;return healed;},
-    status:(j,id,rate,turns)=>applyAttackStatuses(data,game,b,i,j,{st:[id,rate],status_turns:turns},cm),
+    status:(j,id,rate,turns)=>applyAttackStatuses(data,game,b,i,j,{st:[id,rate],status_turns:turns,f2:no},cm),
     roll:(j,rate)=>chance(b,enemyStatusChance(data,b.enemies[j],b.round,'statdown',rate*cm)),
   });
   if (e.master) applyMasterSkillRules(data, game, b, i, s, target, cm, action);
@@ -3535,6 +3690,8 @@ function applyMasterAttackAfter(data, game, b, actor, target, skill, cm, result)
   }
   if (rules.cleanse_buffs && (!rules.cleanse_buffs.requires_damage || result.landed && result.damage > 0)) {
     const n = masterCleanseEnemy(enemy, rules.cleanse_buffs.count);
+    if(n&&f2(skill)==='V2-pirate-A07')b.allies[actor].f2Boost=true;
+    if(n&&f2(skill)==='V2-paladin-A04'&&b.allies[actor].masterEffects.blessing?.shield)healAlly(data,game,b,actor,maxHp(data,game.party[actor])*.05);
     if (n) log(b, `${enemy.name}の強化を解除した`);
   }
   if (rules.remove_attack_buffs && result.landed && result.damage > 0) {
@@ -3561,12 +3718,18 @@ function applyMasterAttackAfter(data, game, b, actor, target, skill, cm, result)
     const fear=rules.garden.beastFear;
     applyAttackStatuses(data,game,b,actor,target,{st:['fear',fear.rate],status_turns:fear.turns},cm);
   }
-  const after = rules.attack_after;
+  let after = rules.attack_after;
+  const n=f2(skill),who=b.allies[actor];
+  if(n==='V2-pirate-A05'&&b.round<=1)after={...after,rate:1};
+  if(n==='V2-knight-A07'&&who.masterCover)after={...after,rate:after.rate+.10};
+  if(n==='V2-monk-A06'&&who.f2Weapon&&who.f2Weapon!==skill.id)after={...after,debuff:{...after.debuff,spd:.10}};
   if (after && chance(b, enemyStatusChance(data, enemy, b.round, 'statdown', after.rate * cm))) {
+    if(n==='V2-dark_knight-A07')healAlly(data,game,b,actor,maxHp(data,game.party[actor])*.05);
     for (const [key, value] of Object.entries(after.debuff ?? {})) {
       // 技能ごとに保持して異なる防御崩しは共通上限内で合算する。
       enemy.masterDebuffs ??= {};
       putMasterDebuff(b,enemy,skill.id,`${skill.id}:${key}`,key,value,after.turns);
+      if(n==='V2-alchemist-A09'&&enemy.masterDebuffs[skill.id+':'+key])enemy.masterDebuffs[skill.id+':'+key].f2Reaction=true;
     }
     log(b, `${enemy.name}の能力を崩した`);
   }
@@ -3601,7 +3764,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
       edgeTurns:rules.tactics_target_edges.turns,edgeClock:b.actionClock});
   if (rules.tactics_evasion_counter) previewEffect(actor,'tacticsEvadeCounter',rules.tactics_evasion_counter*cm,3,false);
   if (rules.tactics_shield_counter) {
-    ally.masterCounter={m:rules.tactics_shield_counter*cm,direct:true,once:true,untilHit:true};
+    ally.masterCounter={f2Guard:true,m:rules.tactics_shield_counter*cm,direct:true,once:true,untilHit:true};
     delete ally.masterCounterUsed;
   }
   if (rules.tactics_aim) previewEffect(actor,'tacticsAim',rules.tactics_aim*cm);
@@ -3611,7 +3774,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     const boost=key=>ruleNumber(data,member,key);
     for (const t of targets) {
       const guard=order.type==='guard'||order.type==='partyGuard';
-      const value=order.rate*cm*(1+boost('tactics_order_bonus')+(guard?boost('tactics_guard_bonus'):0)
+      const value=order.rate*cm*(1+boost('tactics_order_bonus')+boost('f2Order')+(guard?boost('tactics_guard_bonus'):0)
         +(b.allies[t].lastOpportunityRound!==b.round?boost('tactics_unacted_order_bonus'):0));
       const apply=(key,val)=>previewEffect(t,key,val,order.turns??1,!order.turns);
       if (order.type==='speed'||order.type==='ultimate') b.allies[t].tacticsNextSpeed=Math.max(b.allies[t].tacticsNextSpeed??0,
@@ -3653,7 +3816,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
       else
         amount = (regen.frac ? maxHp(data,game.party[t])*regen.frac : magicProtectionBase(data,game,b,actor)*regen.m) * support * cm * healBonus;
     }
-    grantMasterEffect(b, t, skill.id, { values, source: actor, skillId: skill.id, song, remaining: duration, ...(rules.calm_removable?{calmRemovable:true}:{}),
+    grantMasterEffect(b, t, skill.id, { values, f2:f2(skill)??null, source: actor, skillId: skill.id, song, remaining: duration, ...(rules.calm_removable?{calmRemovable:true}:{}),
       ...(regen ? { regen: { amount, trigger: regen.trigger } } : {}), ...(rules.mp_save ? { mpSave: rules.mp_save } : {}) });
   }
   // Explicit authoring contract: after a valid attack action, once on the
@@ -4513,7 +4676,7 @@ function runIndustry(data,game,b,i,s,target,cm,action,allies,spentMp,afterPaidMp
     shield:(t,power,element,turns)=>{
       grantProtection(data,game,b,i,t,s,{stat:'res',m:power,turns},battleStats(data,game,b,i),1);
       const effect=b.allies[t].masterEffects?.[s.id];
-      if(effect?.grantedClock===b.actionClock)effect.shieldScope={scope:'element',element};
+      if(effect?.grantedClock===b.actionClock){effect.shieldScope={scope:'element',element};if(f2(s)==='V2-archaeologist-A04')effect.f2Analyzed=true;}
     },
   });
   if(r.repairHit&&a.advancedAction?.actualDamage>0){
@@ -4586,7 +4749,8 @@ function absorbCompanionGuard(data,game,b,target,damage,{magic=false}={}){
     +(magic?0:stagecraftValue(passiveRules(data,game.party[chosen.owner]),'puppetPhysicalCut'))+(chosen.unit.stagecraftEmpower?.guardCut??0)):0;
   const deviceReduction=staged?stageCut:chosen.kind==='machine'&&chosen.unit.mode==='guard'?(chosen.unit.modeBonus??0):0;
   const absorbed=Math.min(incoming,Math.floor(chosen.unit.hp/(1-deviceReduction)));
-  chosen.unit.hp-=Math.min(chosen.unit.hp,Math.max(1,Math.round(absorbed*(1-deviceReduction))));
+  chosen.unit.hp-=Math.min(chosen.unit.hp,Math.max(1,Math.round(absorbed*(1-deviceReduction)*(chosen.unit.f2Protect?.8:1))));
+  delete chosen.unit.f2Protect;
   if(chosen.kind==='decoy'){
     chosen.unit.usedClock=b.enemyActionClock;if(!staged)chosen.unit.uses--;
     const owner=game.party[chosen.owner],record=b.allies[chosen.owner];
@@ -4944,11 +5108,13 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     const shadow=cloneDefense(b,t,{single:!intent.sweep,sureHit});
     if (shadow.substitute) {log(b,`${target.name}は影替わりで攻撃を防いだ`);continue;}
     if (!sureHit && !magic && enemy.statuses.blind && chance(b, statusValueFor(data,'blind','enemy'))) { log(b, `${enemy.name}の攻撃ははずれた`); continue; }
-    if (!sureHit && !has(ta, 'noevade_noflee', data) && chance(b, Math.min(f(data, 'evasion_cap'), ts.evasion + targetedEvasion(b, t, e) + shadow.evasion + tacticsEvasion(b,t,e)))) {
+    for(const [k,v] of Object.entries(ta.masterEffects))if(v.f2==='V2-assassin-A07')delete ta.masterEffects[k];
+    if (!sureHit && !has(ta, 'noevade_noflee', data) && chance(b, Math.min(f(data, 'evasion_cap'), ts.evasion + (ta.decoy?.hp>0?ruleNumber(data,target,'f2Decoy'):0) + targetedEvasion(b, t, e) + shadow.evasion + tacticsEvasion(b,t,e)))) {
       log(b, `${target.name}はひらりとかわした`);
       const retaliation = Math.min(f(data, 'evade_counter_cap'), battleAffix(data,target, 'EVA_COUNTER') / 100);
       const activeEvadeCounter=tacticsEvadeCounter(b,t);
-      const skillCounter=Math.max(ruleNumber(data,target,'evasion_counter'),activeEvadeCounter);
+      if(Object.values(ta.masterEffects).some(v=>v.f2==='V2-monk-A05'))ta.f2Boost=true;
+      const skillCounter=Math.max(...passiveRules(data,target).map(r=>(r.evasion_counter??0)+(f2(r.skill)==='V2-ninja-P06'&&ta.clones?.length?.4:0)),activeEvadeCounter);
       (reactions&&activeEvadeCounter>0?stanceReactions:gearReactions).push(() => {
       if (enemy.hp > 0 && canAct(game, b, t) &&
         (reactions ? reactionActorAvailable(game,b,t)&&!isAirborne(b,t)&&canPlayerCounter(b,t,!(activeEvadeCounter>0))
@@ -5038,6 +5204,8 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     }
     if(orderCut>0){if(ta.strategistOrder?.type==='guard')delete ta.strategistOrder;
       if(ta.strategistUltimate)delete ta.strategistUltimate.guard;}
+    if(t!==original&&Object.values(ta.masterEffects).some(v=>v.f2==='V2-knight-A05'))dmg*=.95;
+    if(ta.tacticsTarget?.target===e&&Object.values(ta.masterEffects).some(v=>v.f2==='V2-gladiator-A06'))dmg*=.85;
     const remaining=coverEligible&&t===original ? absorbCompanionGuard(data,game,b,t,dmg,{magic}) : dmg;
     if(remaining>0){
       let parts;
@@ -5120,7 +5288,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         }
         const bonus=ta.stance?.mode==='guard'?ruleNumber(data,target,'guard_counter_bonus'):0;
         const skill = { id: 'reaction', kind: 'attack', elements: counterStance.element ? [counterStance.element] : [],
-          effect: { master: true, base: 'weapon', m: counterStance.m*(1+bonus), element: counterStance.element, hits: [1], tags: ['reaction'] } };
+          effect: { master: true, base: 'weapon', m: counterStance.m*(1+bonus)*(f2(data.skills.get(counterStance.skillId))==='V2-samurai-A05'&&ta.stance?.mode==='guard'?1.3:1)*(counterStance.f2Sword&&!['sword','katana'].includes(gearDef(data,target.equip.weapon)?.kind)?.9:1), element: counterStance.element, hits: [1], tags: ['reaction'] } };
         const result = attackDamage(data, game, b, t, e, skill, 1,{reaction:Boolean(reactions)});
         hitEnemy(data, game, b, t, e, result.damage, { ...result, prefix: `${target.name}の反撃！`, ...(reactions?{allowKillEffects:false,playerReaction:true}:{}) });
         if(reactions&&counterStance.once) { ta.masterCounterUsed = true; delete ta.masterCounter; }
@@ -5210,6 +5378,9 @@ export function finishBattle(data, game, b) {
 }
 
 /** 勝ったときの経験値（戦闘不能者も含む1人あたり）と AP */
+// C案では敵の数や★に関係なく、その戦闘の最上位区分を一度だけ支給する。
+const dungeonAp = { normal:12, strong:18, midboss:24, boss:36, bounty:36 };
+
 export function battleRewards(data, game, b, {
   dungeonId, dungeonXpRates = data.balance.rewards.overlevel_dungeon_xp,
   levelBasedXp = usesLevelBasedExpeditionXp(data, dungeonId),
@@ -5232,7 +5403,9 @@ export function battleRewards(data, game, b, {
   const legacy = fixed ? b.enemies.filter((_, i) => !fixed[i]) : b.enemies;
   const isLegacyBoss = e => e.boss && (!fixed || !e.bounty);
   const legacyAp = !legacy.length ? 0 : legacy.some(isLegacyBoss) ? R.ap_per_boss_battle : R.ap_per_battle;
-  const ap = (fixed?.reduce((sum, r) => sum + (r?.ap ?? 0), 0) ?? 0) + legacyAp;
+  const ap = data.skillRefresh?.version>=15 && dungeon && levelBasedXp
+    ? Math.max(0, ...b.enemies.map(enemy => dungeonAp[dropRefreshRole(data,enemy)] ?? dungeonAp.normal))
+    : (fixed?.reduce((sum, r) => sum + (r?.ap ?? 0), 0) ?? 0) + legacyAp;
   const enemyXp = levelBasedXp
     ? b.enemies.map(enemy => levelBasedEnemyXp(data, enemy, dungeonId, {game, campaignBalance:campaignXpBalance})) : null;
   const xp = game.party.map((m, i) => {

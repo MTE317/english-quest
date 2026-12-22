@@ -1,3 +1,4 @@
+import { design, proficiency } from './f2.js';
 import { attackReference, referenceEquipment } from './combat-formula.js';
 import { armorStarFactor, weaponStarFactor } from './early-encounter-balance.js';
 // Recommendation only. These priorities never change battle stats or equipment eligibility.
@@ -33,7 +34,7 @@ const dot = new Set(['poison','toxic','bleed','burn']);
 
 // Only include skills usable with the candidate's hands. A magic attack inherited
 // by a physical job (and vice versa) uses its own reference and matching effects.
-export function skillProfile(skills, weaponKind) {
+export function skillProfile(skills, weaponKind, weaponName) {
   const statuses = new Set(), elements = new Set(), attacks = [];
   let song = 0, weaponBonus = 0, magicBonus = 0;
   let healing = 0, partyBuff = false, debuff = false, shield = false;
@@ -64,7 +65,7 @@ export function skillProfile(skills, weaponKind) {
       : base==='weapon' ? {weights:{weaponAbility:1},equipment:['weapon',1]}
       : {weights:{[base==='phys'?'str':base]:1}});
     attacks.push({base,ref,qigong,hits:(e.hits ?? [1]).reduce((sum,v)=>sum+v,0),
-      power:e.m ?? 1,scythe:r.scythe_spell,companion:r.companion_attack});
+      power:(e.m ?? 1)*proficiency(design(skill),weaponName),scythe:r.scythe_spell,companion:r.companion_attack});
   }
   return { attacks, statuses, elements, healing, partyBuff, debuff, shield, weaponBonus, magicBonus,
     song: skills.some(s=>s.effect?.tags?.includes('song')) ? song : 0 };

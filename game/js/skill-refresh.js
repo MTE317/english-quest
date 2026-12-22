@@ -1,3 +1,4 @@
+import {installF2} from './f2.js';
 const VERSION = 1;
 const validCost = value => Number.isSafeInteger(value) && value >= 0;
 
@@ -73,6 +74,7 @@ export function installSkillRefresh(data, config, expansion = {}, early = {}, su
     }
   }
   data.skillRefresh = { version: sovereignIds.size ? 15 : legendFirstIds.size ? 14 : industryIds.size ? 13 : stagecraftIds.size ? 12 : horizonIds.size ? 11 : soulIds.size ? 10 : gardenIds.size ? 9 : seaSteelIds.size ? 8 : tacticsIds.size ? 7 : arcanaIds.size ? 6 : disciplineIds.size ? 5 : supportIds.size ? 4 : earlyIds.size ? 3 : additional.length ? 2 : VERSION, capacity, ultimate, jobs, grades:allGrades };
+  if(data.skillRefresh.version>=15)installF2(data);
 }
 
 export function refreshSkillAvailable(data, member, skill) {

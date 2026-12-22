@@ -28,6 +28,9 @@ const orderLabels = {
 function labelFor(key, skill) {
   const rules = skill.effect.rules;
   if (key === 'm' && ['heal', 'heal_all'].includes(skill.kind)) return '基本回復量';
+  if (['f2RescueShield','f2SelfShield'].includes(key)) return '発動時の障壁（最大HP比）';
+  if (key==='f2Hit')return '命中';
+  if (key==='f2Resist')return '異常耐性';
   if (key === 'tactics_order.rate') return orderLabels[rules.tactics_order.type];
   if (key === 'horizon.rate' && ['discount', 'ticket'].includes(rules.horizon.mp)) return 'MP軽減率';
   if (key === 'st.1' && skill.effect.st[0] === 'bleed') return '出血の基本付与率';

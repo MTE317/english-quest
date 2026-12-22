@@ -111,7 +111,7 @@ export function applySupportSkill(data,game,b,i,skill,target,cm,action,ctx){
   if(r.releaseField)delete b.field;
   if(r.erosion){
     const e=b.enemies[target];
-    if(ctx.roll(target,'statdown',r.chance*cm)){ctx.buff(e.debuffs??={},`support:eres:${action.element}`,r.erosion,r.turns);ctx.log(`${e.name}の属性耐性が下がった`);}
+    if(ctx.roll(target,'statdown',r.chance*cm)){ctx.buff(e.debuffs??={},`support:eres:${action.element}`,r.erosion+(skill.effect.f2==='V2-elementalist-A10' && b.field?.element===action.element ? .05 : 0),r.turns);ctx.log(`${e.name}の属性耐性が下がった`);}
     else ctx.log(`${e.name}は属性耐性低下を防いだ`);
   }
   const ts=skill.effect.tgt==='all'?game.party.flatMap((m,t)=>m.hp>0&&(!b.allies[t].statuses.petrify||r.cure==='all')?[t]:[]):
@@ -139,7 +139,7 @@ export function applySupportSkill(data,game,b,i,skill,target,cm,action,ctx){
     if(r.regen)effect.regen={trigger:'end',amount:ctx.healing(r.regen)*cm};
     if(r.nextDamage){effect.untilDirect=true;effect.nextDamage={direct:true,rate:r.nextDamage*bonus};}
     if(r.prevent&&ctx.chance(Math.min(1,cm*shrine)))effect.supportPrevention={charges:playerReactions(b)?.prevention_charges??1,heal:total(data,m,'preventHeal')};
-    if(r.barrier){effect.shield=ctx.shield(t,r.barrier.m*cm);effect.shieldScope={scope:r.barrier.scope,element};effect.remaining=r.barrier.turns;}
+    if(r.barrier){effect.shield=ctx.shield(t,r.barrier.m*cm);if(skill.effect.f2==='V2-shrine_maiden-A07')effect.f2Resist=.1;effect.shieldScope={scope:r.barrier.scope,element};effect.remaining=r.barrier.turns;}
     if(effect.values||effect.statusResist||effect.regen||effect.nextDamage||effect.supportPrevention||effect.shield>0){
       if(r.kagura)for(const [key,e] of Object.entries(b.allies[t].masterEffects))if(e.supportKagura)delete b.allies[t].masterEffects[key];
       // The ultimate's resistance lasts longer; its heals keep their original count.

@@ -10,7 +10,7 @@ const data=await loadLiveData();
 function fixture({id,weapon='greatsword',hit=false,skill=false,maximum=false}={}){
  const game=createNewGame(data,defaultPartySpecs(data)),m=game.party[0];
  game.unlockedJobs.push('berserker');game.gold=30000;m.equip={};
- changeJob(data,game,0,'berserker');m.lv=35;m.ap=500;
+ changeJob(data,game,0,'berserker');m.lv=35;m.ap=3000;
  const candidates=[...data.equipment.values()].filter(e=>e.kind===weapon&&e.star===3);
  const gear=candidates.map(e=>makeGear(game,e.id,{rarity:'common'})).find(x=>canEquip(data,m,'weapon',x).ok);
  assert.ok(gear);
