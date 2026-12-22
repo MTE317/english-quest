@@ -45,6 +45,11 @@ export function applyStagecraft(b,actor,skill,target,cm,ctx){
   }
   if(r.guard)a.puppet.stagecraftGuard={target,remaining:r.guard,placedClock:b.actionClock,grantedClock:b.actionClock};
   if(r.decoyMove)a.decoy.target=target;
+  if(r.puppetRestore && activeDevice(a.puppet)){
+    const p=a.puppet, restored=Math.min(p.maxHp-p.hp,Math.round(p.maxHp*r.puppetRestore));
+    p.hp+=restored;
+    if(restored)ctx.log(`人形の耐久が ${restored} 回復`);
+  }
   if(r.repair){
     const d=a[r.repair], restored=Math.max(0,Math.min(d.maxHp-d.hp,Math.round(ctx.healing(r.repairM)*(1+value('repair')))));
     d.hp+=restored;
