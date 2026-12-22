@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'game/verification/star-winrate/**'
+      - '.github/workflows/star-winrate-pilot.yml'
   workflow_dispatch:
 jobs:
   pilot:
@@ -12,6 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         star: [1, 2, 3, 4, 5, 6, 7]
+        stage: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,12 +21,19 @@ jobs:
           node-version: '22'
       - name: Baseline and gear-only pilot
         run: |
-          node game/verification/star-winrate/measure.mjs --stars=${{ matrix.star }} --n=12 --routes=3 --out=baseline.json
-          node game/verification/star-winrate/measure.mjs --stars=${{ matrix.star }} --n=12 --routes=0 --fixed-growth --out=gear-only.json
+          args=(--stars=${{ matrix.star }} --stages=${{ matrix.stage }} --n=12)
+          node game/verification/star-winrate/measure.mjs "${args[@]}" --routes=3 --out=baseline.json &
+          baseline=$!
+          node game/verification/star-winrate/measure.mjs "${args[@]}" --routes=0 --fixed-growth --out=gear-only.json &
+          gear=$!
+          result=0
+          wait "$baseline" || result=1
+          wait "$gear" || result=1
+          exit "$result"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: winrate-star-${{ matrix.star }}
+          name: winrate-star-${{ matrix.star }}-S${{ matrix.stage }}
           path: |
             baseline.json
             gear-only.json
