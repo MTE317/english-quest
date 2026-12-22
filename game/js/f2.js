@@ -47,7 +47,16 @@ export function resolveF2(s,level){
   }
   if(j==='V2-hero-P04'){r.f2RescueShield=[0,.01,.02,.03,.05][k];delete r.endure;}
   if(j==='V2-saint-P04')r.f2SelfShield=[0,.01,.02,.03,.05][k];
-  if(j==='V2-saint-P04')r.f2SelfWard=true;
+  if(j==='V2-saint-P04'){
+    r.f2SelfWard=true;
+    // HP1で耐える。旧仕様の割合回復は強化・詳細にも含めない。
+    delete r.sovereign_passive;
+  }
+  if(j==='V2-assassin-A05'){r.preserveStatus='sleep';r.unactedCritBonus=.15;}
+  if(j==='V2-witch-A01'){r.preserveStatus='freeze';r.familiarMultiplier=1.30;}
+  if(j==='V2-spellblade-A04')r.enchantedMpDiscount=2;
+  if(j==='V2-sword_saint-A01')r.repeatMpDiscount=2;
+  if(j==='V2-shrine_maiden-A03')r.kaguraCure=true;
   if(j==='V2-dancer-A06')r.support_refresh={...r.support_refresh,nextDamage:r.support_refresh.nextDamage*1.25};
   if(j==='V2-gunner-P02')r.f2GunHit=.08;
   if(j==='V2-pirate-P02')r.f2First=.12;

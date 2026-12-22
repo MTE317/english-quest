@@ -234,7 +234,7 @@ export const upgradeLabels = {
   'sea_rune_damage': '術剣の強化',
   'sea_single_weapon': '単発技の強化',
   'selected_normal_bleed.rate': '出血付与率',
-  'selected_normal_crit': '会心率上昇',
+  'selected_normal_crit': '通常攻撃の会心ダメージ倍率',
   'selected_normal_damage': '通常攻撃の強化',
   'skill_multiplier_when.m': '条件成立時の威力',
   'song_combo.rate': '歌の効果上昇',

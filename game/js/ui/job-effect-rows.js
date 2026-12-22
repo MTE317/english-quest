@@ -34,7 +34,7 @@ const points = new Set([
   'arcana_prevent.rate', 'arcana_resist.rate', 'enchant_guard.rate', 'garden.resist.rate',
   'industry.partyAccuracy', 'industry_magic_accuracy', 'legendFirst.accuracy', 'legendFirst.focus',
   'legendFirst.darkFireResist', 'next_accuracy.rate', 'sea_preparation.crit', 'sea_resist.rate',
-  'selected_normal_crit', 'soul_bounty_accuracy', 'soul_bounty_party_accuracy.rate', 'soul_dark_resist',
+  'f2Hit', 'f2Resist', 'soul_bounty_accuracy', 'soul_bounty_party_accuracy.rate', 'soul_dark_resist',
   'sovereign_passive.historyResist', 'sovereign_passive.revive', 'sovereign_passive.wardHp',
   'stagecraft_passive.gambleChance', 'stagecraft_passive.trickEvasion', 'stance.values.crt',
   'status_resist.rate', 'support_refresh.elementResist', 'support_refresh.entryRes.rate',
@@ -118,7 +118,11 @@ export function jobEffectRows(data, skill, { add, change, multiplier, percent })
     if (shared.has(key) || key.startsWith('mod.') || key.startsWith('buff.') ||
         key.startsWith('attack_after.') || key === 'weapon_counter_bonus' || key === 'horizon.rate') continue;
     const name = extraLabels[key] ?? label;
-    if (factors[key] || scales) add(factors[key] ?? name, multiplier(value));
+    if (key === 'selected_normal_crit') add(name, '+' + multiplier(value), 'gain');
+    else if (key === 'arcana_prep.m' && r.arcana_prep.kind === 'prescription') {
+      add(name, multiplier(value));
+      add('治療できる異常の数', '+1種類', 'gain');
+    } else if (factors[key] || scales) add(factors[key] ?? name, multiplier(value));
     else if (unit) add(name, key === 'arcana_cure.limit' && value >= 99 ? '対象すべて' : Math.floor(value) + unit);
     else if (amounts[key]) add(amounts[key], '最大HPの' + percent(value));
     else if (maxMpRates.has(key)) add(name, '最大MPの' + percent(value));

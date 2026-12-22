@@ -27,6 +27,7 @@ const orderLabels = {
 };
 function labelFor(key, skill) {
   const rules = skill.effect.rules;
+  if (key === 'arcana_prep.m' && rules.arcana_prep.kind === 'prescription') return '次の処方の回復倍率';
   if (key === 'm' && ['heal', 'heal_all'].includes(skill.kind)) return '基本回復量';
   if (['f2RescueShield','f2SelfShield'].includes(key)) return '発動時の障壁（最大HP比）';
   if (key==='f2Hit')return '命中';
@@ -82,7 +83,9 @@ export function upgradePreview(data, member, skill) {
     const label = labelFor(key, nextSkill);
     if (!label) continue;
     const index = relative.has(key) && first.get(key);
-    const format = value => units[key] ? Math.floor(value) + units[key] : percent(index ? value / index : value);
+    const format = value => key === 'selected_normal_crit' ? '+' + value + '倍'
+      : ['f2Hit', 'f2Resist'].includes(key) ? percent(value).replace('%', 'pt')
+      : units[key] ? Math.floor(value) + units[key] : percent(index ? value / index : value);
     const before = format(a), improved = format(b);
     if (before === improved) continue;
     indexed ||= Boolean(index);

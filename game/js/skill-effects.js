@@ -1,3 +1,4 @@
+import { enemyStatusDuration } from './status-balance.js';
 import {design} from './f2.js';
 import { playerSupport, skillFullRounds } from './player-support-rules.js?v=player-support-1';
 import { activeHealingGeneration, usesMndHealing } from './combat-rulebook.js?v=mnd-healing-1';
@@ -183,6 +184,13 @@ export function describeSkillForUI(data, skill, level = skill.level ?? 1, battle
   const current = Math.max(1, Math.floor(Number(level) || 1));
   let description = describeRefreshedSkill(data, skill, current) ?? revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
   if (proposed?.detail) description = proposed.detail;
+  const rules = skill.effect?.rules;
+  if (proposed && (skill.effect.st?.[0] === 'fear' || rules?.garden?.beastFear ||
+      rules?.legendFirst?.fear || rules?.horizon_pet_fear)) {
+    const turns = data.statusEffects?.get('fear')?.turns ?? 3;
+    const limit = boss => enemyStatusDuration('fear', boss, true, turns);
+    description += ` 恐怖は通常敵で最大${limit(false)}行動、ボスで最大${limit(true)}行動。`;
+  }
   const policy=battle?playerSupport(battle):data.basicJobRules?.player_support;
   const channel=policy?.skills?.[skill.id]?.buff?'buff':'debuff';
   const full=skillFullRounds(policy,skill.id,channel,3);

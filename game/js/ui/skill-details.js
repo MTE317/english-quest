@@ -3,7 +3,7 @@ import { jobEffectRows } from './job-effect-rows.js';
 import { el } from '../dom.js?v=skill-growth-2';
 import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
 import { skillMp } from '../battle.js?v=ultimate-rarity-2';
-import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor } from '../status-balance.js';
+import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
 import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=skill-preview-1';
 import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=ultimate-rarity-2';
 import { skillIcon } from './skill-icons.js?v=ultimate-rarity-2';
@@ -71,10 +71,18 @@ export function skillDetails(data, member, skill) {
     const rate = playerAuthoredRate(status.id, status.rate, current);
     add(name + 'の基本付与率', percent(rate));
     const adjusted = statusBaseRateFor(data, status.id, rate);
-    if (adjusted !== rate) add('状態異常補正後（耐性なし）', percent(adjusted));
+    const cap = statusRateCap(status.id, false);
+    if (adjusted !== rate) add('状態異常補正後（耐性なし）', percent(Math.min(cap, adjusted)));
+    if (current.id === 'V2-pirate-A04') {
+      const first = Math.min(1, rate + .20);
+      add('初巡の基本付与率', percent(first));
+      add('初巡の補正後（耐性なし）', percent(Math.min(cap, statusBaseRateFor(data, status.id, first))));
+    }
+    if (cap < 1) add('付与率上限（通常敵／ボス）', percent(cap) + '／' + percent(statusRateCap(status.id, true)));
     if (status.turns) {
       const turns = enemyStatusDuration(status.id, false, false, status.turns);
-      if (turns === status.turns) add('基本持続', turns + '行動');
+      if (status.id === 'petrify') add('基本持続', '解除されるまで');
+      else if (turns === status.turns) add('基本持続', turns + '行動');
       else {
         add('恐怖の持続（通常敵）', turns + '行動');
         add('恐怖の持続上限（ボス）', enemyStatusDuration(status.id, true, false, turns) + '行動');
@@ -98,7 +106,10 @@ export function skillDetails(data, member, skill) {
   if (r.normal_weak_mp) add('MP回復量', '最大MPの' + percent(r.normal_weak_mp));
   if (r.normal_follow_up) add('追撃威力', multiplier(r.normal_follow_up.multiplier));
   if (r.counter) add('反撃威力', multiplier(r.counter.m));
-  if (r.covered_attack_bonus) add('護衛直後の基礎威力', multiplier(e.m + r.covered_attack_bonus));
+  if (r.covered_attack_bonus) {
+    add('護衛中の基礎威力', multiplier(e.m * 1.45));
+    add('護衛直後の基礎威力', multiplier(e.m + r.covered_attack_bonus));
+  }
   if (r.cover) add('かばう確率', percent(r.cover.rate));
   change('護衛時の被ダメージ', -r.cover_damage_cut);
   if (r.on_cover) {
@@ -128,15 +139,11 @@ export function skillDetails(data, member, skill) {
   jobEffectRows(data, current, { add, change, multiplier, percent });
   const hasStatus = Boolean(status || r.garden?.status || r.stagecraft?.statusAll ||
     r.stagecraft?.lure || r.tactics_designate?.taunt || r.tactics_gun_normal_paralysis);
-  let description = describeSkillForUI(data, current, learnedSkillLevel(member, skill) || 1);
-  if (status?.id === 'fear') {
-    // 汎用文にある補正前の持続を省き、上の通常敵・ボス別の数値に集約する。
-    description = description.replace(/（(?:基本成功率[\d.]+%、)?\d+行動）|\d+行動の間有効。/g, '');
-  }
+  const description = describeSkillForUI(data, current, learnedSkillLevel(member, skill) || 1);
   const plan=design(current);
   if(plan?.fav)add('得意武器',plan.fav.join('・')+(plan.fav.includes('全種')?'':' 100% ／ その他 90%'));
   if(plan?.type)add('属性の扱い',plan.type+(plan.fixed?'・'+plan.fixed.map(el=>data.elements.get(el)?.name??el).join('／'):''));
-  if(r.f2Rescue||r.f2SelfShield!=null)add('発動時の障壁','最大HPの'+Math.round(100*(r.f2RescueShield??r.f2SelfShield))+'%');
+  if (plan) f2Details(data, current, {add, change});
   return { rows, status: hasStatus, description, reference: healingSkillReference(data, current) };
 }
 
@@ -168,4 +175,75 @@ export function openSkillDetails(data, member, skill, opener) {
   }, { once: true });
   document.body.append(dialog);
   dialog.showModal();
+}
+
+// 条件付きの加算は、常時の数値やLvで変動する値と分けて表示する。
+function f2Details(data, skill, {add, change}) {
+  const e = skill.effect, r = e.rules ?? {};
+  if (e.select_targets) {
+    const n = e.target_limit;
+    add('対象の選択', e.allow_partial_targets ? `1〜${n}体を選択` : `${n}体以下なら全員、超える場合は1〜${n}体を選択`);
+  }
+  if (r.enchantedMpDiscount) add('紋の付与中の消費MP', '−' + r.enchantedMpDiscount, 'gain');
+  if (r.repeatMpDiscount) add('連続使用時の消費MP', '−' + r.repeatMpDiscount, 'gain');
+  if (r.kaguraCure) add('神楽中の治療', '生存中の味方1人・1種類');
+  if (r.preserveStatus) {
+    const name = data.statusEffects.get(r.preserveStatus).name;
+    add(name + 'の維持', '敵ごとに味方全員で1回。ボス無効');
+    add('維持の条件', '本体でHPを削ったとき。持続は延長しない');
+    add('次のダメージ', '追撃を含め通常どおり解除');
+  }
+  if (e.dual_wield_types) add('二刀流の条件', '片手用の武器');
+  if (r.f2SelfWard || r.f2Rescue) add('生存時のHP', 1);
+  if (r.f2Extra) change(data.statusEffects.get(r.f2Extra).name + 'の追加耐性', .25, 'pt');
+  if (r.f2Dark) change('残りMP75%以上の闇部分', .12);
+  if (r.f2Stance) change('構え中の雷部分への加算', .15, 'pt');
+  if (r.f2Soul) change('魂1個ごとの闇部分', .05);
+  if (r.f2Forecast) add('最初の予兆の消費MP', '−' + r.f2Forecast);
+  if (r.legendFirst?.doom) add('死の宣告の持続', data.statusEffects.get('doom').turns + '行動');
+  if (r.cover?.target === 'selected') {
+    add('護衛の持続', '対象の' + r.cover.turns + '行動');
+    add('護衛の上限', '敵の1行動につき1回');
+  }
+  change('未行動の敵への会心率', r.unactedCritBonus, 'pt');
+  if (r.familiarMultiplier) add('使い魔がいるときの威力', multiplier(e.m * r.familiarMultiplier));
+  change('初巡の武器攻撃の威力', r.f2First);
+  change('銃装備時の命中率', r.f2GunHit, 'pt');
+  change('障壁の受取量', r.f2Shield);
+  change('超過回復の障壁変換率', r.f2Overheal);
+  change('蘇生時のHP割合への加算', r.f2Revive, 'pt');
+  change('料理で受ける回復量', r.f2Meal);
+  change('囮展開中の回避率', r.f2Decoy, 'pt');
+  change('予約攻撃の威力', r.f2Star);
+  change('相棒の攻撃の威力', r.f2Pet);
+  change('人形の最大耐久', r.f2Puppet);
+  change('号令の効果', r.f2Order);
+  change('仲間の初巡の素早さ', r.f2PartySpeed);
+  switch (skill.id) {
+    case 'V2-knight-A05': change('かばったときの追加軽減', .05); break;
+    case 'V2-monk-A05': change('回避後の次の武器技', .15); break;
+    case 'V2-gladiator-A09': change('次の直接被ダメージ', -.20); break;
+    case 'V2-black_mage-A03': add('未行動の敵への威力', multiplier(e.m * 1.25)); break;
+    case 'V2-dancer-A04': add('攻撃の舞直後の回復量', multiplier(e.m * 1.35)); break;
+    case 'V2-saint-A01': add('HP30%以下の味方への回復量', multiplier(e.m * 1.3)); break;
+    case 'V2-saint-A03': add('蘇生・治療直後の威力', multiplier(e.m * 1.35)); break;
+    case 'V2-saint-A05': add('瀕死の味方が2人以上の回復量', multiplier(e.m * 1.25)); break;
+    case 'V2-knight-A07': change('護衛中の弱体成功率', .10, 'pt'); break;
+    case 'V2-monk-A06': change('別の武器技直後の敵の素早さ', -.10); break;
+    case 'V2-monk-A08': change('治療対象への耐性（2行動）', .20, 'pt'); break;
+    case 'V2-shrine_maiden-A12': change('死の宣告耐性（2行動）', 1, 'pt'); break;
+    case 'V2-shrine_maiden-A09': change('蘇生後の異常耐性（2行動）', .25, 'pt'); break;
+    case 'V2-saint-A06': change('蘇生後の直接被ダメージ（1回）', -.30); break;
+    case 'V2-bounty_hunter-A03': change('追跡札の対象への束縛付与率', .20, 'pt'); break;
+    case 'V2-assassin-A06': change('出血中の敵への防御無視率加算', .20, 'pt'); break;
+    case 'V2-gladiator-A04': change('指名中の敵への防御無視率加算', .15, 'pt'); break;
+    case 'V2-druid-A06': add('育成中の即時回復量', multiplier(.25)); break;
+    case 'V2-druid-A05': change('継続回復中の束縛付与率', .20, 'pt'); break;
+    case 'V2-dancer-A02': change('別系統の舞直後の攻撃強化', r.support_refresh.nextDamage + .15); break;
+    case 'V2-sword_saint-A08': change('同じ武器技を連続使用後の被ダメージ', -r.legendFirst.cut - .15); break;
+    case 'V2-overlord-A04': change('初巡の被ダメージ', -e.buff.cut - .15); break;
+    case 'V2-archaeologist-A04': add('分析済みの敵に対する障壁', multiplier(r.industry.shield * 1.3 / .85)); break;
+    case 'V2-necromancer-A08': change('魂1個ごとの被ダメージ（3個まで）', -.05, 'pt'); break;
+    case 'V2-spellblade-A09': add('基本威力の配分', '武器1/2、炎・氷・雷は各1/6'); break;
+  }
 }
