@@ -49,7 +49,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
         ready ? el('span', { class: 'habitat-reward-badge' }, '受取可能 ' + ready + '件') : null),
       el('p', { class: 'small muted' }, '購入済みの生息情報で達成した地点が集計対象です。'),
       rewardGroup(data, rows, onClaim, regionName(data, region) + 'の達成報酬'),
-      rewardState.world ? rewardGroup(data, [rewardState.world], onClaim, '全地域の達成報酬', '地域') : null));
+      rewardState.world ? rewardGroup(data, [rewardState.world], onClaim, '最初の5地域の達成報酬', '地域') : null));
   }
   const regionOf = offer => String(worldNode(data, offer.id)?.region ?? 1);
   const regions = [...new Set(offers.map(regionOf))].sort((a, b) => Number(a) - Number(b));

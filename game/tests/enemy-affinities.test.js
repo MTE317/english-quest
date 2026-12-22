@@ -11,9 +11,9 @@ import { elementMul, enemyStatusChance, makeEnemy, skillAffinityTargets } from '
 import { seededRng } from './helpers.js';
 
 const data = await loadLiveData();
-test('公開245種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
+test('公開258種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
   const catalog = catalogMonsters(data);
-  assert.equal(catalog.length, 245);
+  assert.equal(catalog.length, 258);
   const counts = [0, 0, 0, 0];
   for (const monster of catalog) {
     const e = makeEnemy(data, monster.id);
@@ -39,7 +39,7 @@ test('公開245種で属性の重複・無属性の補正がなく、状態異�
     if (status.includes('★')) counts[2]++;
     if (status.includes('×')) counts[3]++;
   }
-  assert.deepEqual(counts, [69, 69, 60, 134]);
+  assert.deepEqual(counts, [72, 72, 62, 138]);
 });
 
 test('レグナード・カエロス・アズラヴェルの個別調整と大弱点を両立する', () => {

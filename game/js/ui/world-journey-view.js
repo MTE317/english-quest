@@ -19,7 +19,8 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
   const stones = data.worldRoutes.stones.filter(s => regionStones.has(s.id));
   const places = [
     ...graph.nodes.filter(n => regionKeys.has(n.key)),
-    ...graph.stones.filter(s => regionStones.has(s.id)).map(s => region === 2 && s.id === 'map_stone_2' ? { ...s, y: -1 } : s),
+    ...graph.stones.filter(s => regionStones.has(s.id)).map(s => region === 2 && s.id === 'map_stone_2' ? { ...s, y: -1 }
+      : region === 6 && s.id === 'map_stone_6' ? { ...s, y: 0 } : s),
   ];
   const point = id => places.find(p => (p.key ?? p.id) === id);
   const position = p => ({ x: 100 + p.x * 190, y: 65 + (p.y + 1) * 95 });

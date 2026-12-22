@@ -20,9 +20,9 @@ const weights=patterns=>patterns.reduce((r,p)=>(r[p.enemies.length]=(r[p.enemies
 const fresh=world=>createNewGame(world,defaultPartySpecs(world));
 const rng=seed=>seededRng({rng:seed});
 
-test('45地点の季節制限・経過日数を除去し、元の敵数分布と通常8体の生息地を維持',()=>{
+test('既存45地点と氷原3地点の季節制限・経過日数を除去し、元の敵数分布と通常8体の生息地を維持',()=>{
   assert.equal(data.worldRoutes.encounterRevision,'world-enemy-v4');
-  assert.equal(data.worldRoutes.nodes.length,45);
+  assert.equal(data.worldRoutes.nodes.length,48);
   assert.equal(data.worldRoutes.expeditionDays,undefined);
   const found=new Set();
   for(const n of data.worldRoutes.nodes){
@@ -33,7 +33,7 @@ test('45地点の季節制限・経過日数を除去し、元の敵数分布と
     assert.ok(n.exits.every(e=>!e.seasons));
     assert.ok(n.habitat.every(h=>h.season==='all'));
     for(const [i,s] of n.sections.entries()){
-      const a=weights(s.formation.patterns),b=weights(prior.sections[i].formation.patterns);
+      const a=weights(s.formation.patterns),b=prior ? weights(prior.sections[i].formation.patterns) : s.formation.counts;
       assert.deepEqual(Object.keys(a),Object.keys(b));
       for(const k of Object.keys(a))assert.ok(Math.abs(a[k]-b[k])<1e-6,n.id);
       assert.ok(s.pool.every(id=>!bounties.includes(id)));

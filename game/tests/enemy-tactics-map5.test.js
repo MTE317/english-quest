@@ -52,7 +52,7 @@ test('MAP5全9地点54種、およびMAP1〜5の45地点236体すべてで行動
   }
   assert.equal(seen.size,54);
   const manifests=[enemyTacticsSitesV1,enemyTacticsSitesV2,enemyTacticsSitesV3,enemyTacticsSitesV4,enemyTacticsSitesV5,enemyTacticsSitesV6,enemyTacticsSitesV7];
-  assert.deepEqual(new Set(d.worldRoutes.nodes.map(n=>n.id)),new Set(manifests.flatMap(m=>Object.keys(m))));
+  assert.deepEqual(new Set(d.worldRoutes.nodes.filter(n=>(n.region??1)<=5).map(n=>n.id)),new Set(manifests.flatMap(m=>Object.keys(m))));
   const allIds=new Set(manifests.flatMap(m=>Object.values(m).flat()));
   assert.deepEqual(allIds,new Set(Object.keys(d.worldEnemyRedesign.enemies)));
   assert.equal(allIds.size,236);

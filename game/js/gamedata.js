@@ -1,3 +1,4 @@
+import { installMap6 } from './world-map6.js';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
@@ -60,6 +61,7 @@ const FILES = {
   worldMap3: 'world_map3.json',
   worldMap4: 'world_map4.json',
   worldMap5: 'world_map5.json',
+  worldMap6: 'world_map6.json',
   rewardProfiles: 'reward_profiles.json',
   map1Monsters: 'map1_monsters.csv',
   map1MonsterStats: 'map1_monster_stats.csv',
@@ -322,7 +324,7 @@ export function buildGameData(raw) {
   const live = fullWorld && finalWorld.monsterMaterialDrops
     ? installEncounterStatPreview(finalWorld,raw.balance.encounter_stat_preview) : finalWorld;
   return raw.balance.season_calendar_retired === true && fullWorld && live.worldRoutes?.encounterRevision === 'world-enemy-v3'
-    ? installEarlyEncounterBalance(retireSeasonCalendar(live)) : live;
+    ? installMap6(installEarlyEncounterBalance(retireSeasonCalendar(live)),raw.worldMap6) : live;
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
@@ -528,7 +530,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       if (raw.currentSkillCatalogOnly) raw.skills = [];
       else Object.assign(raw, Object.fromEntries(await Promise.all(
         Object.entries(LEGACY_SKILL_FILES).map(readMaster))));
-      // 公開版はMAP1〜5を直接合成する。旧地図の比較は明示的なfixtureのみ。
+      // 公開版はMAP1〜5を合成し、季節廃止後にMAP6を追加する。旧地図の比較は明示的なfixtureのみ。
       raw.currentWorldOnly = !legacyWorldFixtures;
       if (legacyWorldFixtures) Object.assign(raw, Object.fromEntries(await Promise.all(
         Object.entries(LEGACY_WORLD_FILES).map(readMaster))));

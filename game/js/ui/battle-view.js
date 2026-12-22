@@ -6,7 +6,7 @@ import { dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1'
 import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt } from './enemy-sprite.js?v=job-arena-2';
+import { battleEnemyArt } from './enemy-sprite.js?v=frostoria-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
@@ -16,7 +16,7 @@ import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAc
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=ultimate-rarity-2';
 import { maxHp, maxMp } from '../character.js?v=ultimate-rarity-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { expeditionBattleScene } from './scenery.js?v=map5-battle-backgrounds-1';
+import { expeditionBattleScene } from './scenery.js?v=frostoria-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
 import { battleEnemyDetail } from './battle-enemy-detail.js?v=enemy-affinities-1';

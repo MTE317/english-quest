@@ -53,7 +53,7 @@ export function habitatRewardState(data, game) {
   const result = { sites: new Map(), regions: new Map(), world: null, rows: [] };
   if (!habitatRewardsActive(data)) return result;
   const claimed = new Set(Array.isArray(game.habitatRewardClaims) ? game.habitatRewardClaims : []);
-  const nodes = data.worldRoutes.nodes.filter(n => !n.pending && REGION_IDS.includes(Number(n.region ?? 1))
+  const nodes = data.worldRoutes.nodes.filter(n => !n.pending && (n.region === 6 || REGION_IDS.includes(Number(n.region ?? 1)))
     && Object.hasOwn(BOOK_REWARDS, n.rank));
   const metrics = new Map();
   for (const node of nodes) {
@@ -100,7 +100,7 @@ export function habitatRewardState(data, game) {
     regionComplete.push(rows.at(-1).complete);
   }
   if (regionComplete.length === REGION_IDS.length) {
-    result.world = row(claimed, 'world:map1-5:complete', '全地域の図鑑完成',
+    result.world = row(claimed, 'world:map1-5:complete', '最初の5地域の図鑑完成',
       regionComplete.filter(Boolean).length, REGION_IDS.length, { [PROMOTION_CRYSTAL_ID]: 1 });
     result.rows.push(result.world);
   }

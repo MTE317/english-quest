@@ -111,7 +111,7 @@ export function monsterLootSummary(data, monster, dungeonId) {
     if (id && data.materials.has(id)) mats.push({id,min,max});
   };
   if (role === 'bounty') {
-    add(profile.common.id,profile.common.min,profile.common.max);
+    if (profile.common) add(profile.common.id,profile.common.min,profile.common.max);
     for (const row of profile.extras ?? []) if (row.chance > 0) add(row.id,row.min,row.max);
   } else {
     if (monster.materialCommon !== profile?.guaranteed?.id) add(monster.materialCommon,1,(['boss','midboss'].includes(role) || (!role && monster.isBoss)) ? 2 : 1);

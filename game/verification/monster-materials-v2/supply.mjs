@@ -1,4 +1,6 @@
 import { GAME_FILES,buildGameData } from '../../js/gamedata.js';
+import { dropRefreshMaterialCandidates } from '../../js/drop-refresh-materials.js';
+import { dropRefreshRole } from '../../js/drop-refresh.js';
 import { materialCandidates } from '../../js/monster-material-drops.js';
 import { bountyProbability } from '../../js/encounter.js?v=comprehensive-audit-1';
 import { readCsv,readJson } from '../../tests/helpers.js';
@@ -62,7 +64,10 @@ export function measureSupply(data) {
       }
     }
     const dropRows=dict=>Object.entries(dict).flatMap(([id,n])=>{
-      const mats=materialCandidates(data,id);
+      // 旧素材を持たない拡張地点は公開中の魔素・エッセンスを集計。
+      const mats=data.monsterMaterialDrops.sites.has(node.id) ? materialCandidates(data,id)
+        : dropRefreshMaterialCandidates(data,id,node.rank,dropRefreshRole(data,{monsterId:id,
+          boss:data.monsters.get(id).isBoss,bounty:data.monsters.get(id).role==='bounty'}));
       if (!mats.length) throw Error('No material table: ' + id);
       return mats.map(m=>[m.id,n*m.chance*(m.min+m.max)/2]);
     });

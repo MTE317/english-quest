@@ -26,13 +26,13 @@ const PROMOTED_BOUNTY_TARGETS = [
   ['thunderbird','seasonal','cloak_t6','nd_thunderbird_cloak','雷鳥の羽衣',{'ELEM_RES:thunder':15}],
 ];
 
-function registerNamedDrops(data, targets) {
+export function registerNamedDrops(data, targets) {
   const sources = new Map();
   for (const [monster,role,template,id,name,intrinsicEffects] of targets) {
     const armor = armorAcquisitionDefinition(data,template);
     const base = armor ?? individualDefinition(data,template);
     if (!base || base.unique || Object.keys(base.intrinsicEffects ?? {}).length ||
-        data.monsterMaterialDrops.drops.get(monster)?.role !== role || data.equipment.has(id) ||
+        (data.monsterMaterialDrops.drops.get(monster)?.role ?? data.monsters.get(monster)?.role) !== role || data.equipment.has(id) ||
         Object.keys(intrinsicEffects).some(key => !data.affixV2.registry.get(key)?.supported))
       throw Error('敵固有装備の設定が不正です：'+id);
     const def = {
