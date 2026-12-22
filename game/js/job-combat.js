@@ -1,3 +1,4 @@
+import { sovereignWeapon } from './sovereign-skill-refresh.js';
 import { RACE_PASSIVE_CAP } from './f2.js';
 import { tauntTarget } from './status-balance.js';
 import { masterRoundThrough, roundState, expireRoundEntries } from './player-support-rules.js?v=player-support-1';
@@ -45,6 +46,7 @@ export function matchesTag(skill, tag) {
   return masterTags(skill).includes(tag);
 }
 function nextDamageMatches(skill, effect) {
+  if (effect.weaponOnly) return sovereignWeapon(skill);
   if (effect.nextDirect) return !skill || skill.kind === 'attack' && !reactionSkill(skill);
   // A positional dance buff covers both the normal attack and a direct attack skill,
   // but not recovery, support or subordinate effects. Leave other tags unchanged.
@@ -816,9 +818,20 @@ export function applyFirearmSeaArcaneRules(data, game, b, actor, skill, cm, livi
       attributeResistance:rule.enchant_guard.attributeResistance===true},remaining:rule.enchant_guard.turns});
   if (rule.sea_release_enchant) delete ally.weaponEnchant;
   if (rule.sea_preparation) ally.seaPrep={m:1+(rule.sea_preparation.m-1)*cm,crit:rule.sea_preparation.crit*cm,clock:b.actionClock};
-  if (rule.sea_party_weapon) for(const target of living) if(game.party[target].hp>0&&!b.allies[target].statuses.petrify)
-    grantMasterEffect(b,target,skill.id,{skillId:skill.id,source:actor,party:true,
-      weaponDamage:rule.sea_party_weapon.rate*cm,remaining:rule.sea_party_weapon.turns});
+  const rally = rule.sea_party_weapon;
+  if (rally) {
+    // 主攻撃の全対象を処理した後で、一度だけ付与。継続強化とは別に消費する。
+    const onKill = ally.advancedAction?.primaryKills?.length ? rally.onKill : 0;
+    for (const target of living) {
+      if (game.party[target].hp <= 0 || b.allies[target].statuses.petrify) continue;
+      grantMasterEffect(b,target,skill.id,{skillId:skill.id,source:actor,party:true,
+        weaponDamage:rally.rate*cm,remaining:rally.turns});
+      if (onKill) grantMasterEffect(b,target,skill.id+':kill',{
+        skillId:skill.id,source:actor,untilDirect:true,
+        nextDamage:{rate:onKill*cm,nextDirect:true,weaponOnly:true},
+      });
+    }
+  }
   if (rule.release_enchant) {
     delete ally.weaponEnchant;
     grantMasterEffect(b,actor,skill.id,{skillId:skill.id,nextDamage:{tag:'weapon',rate:rule.release_enchant.rate*cm},remaining:rule.release_enchant.turns});

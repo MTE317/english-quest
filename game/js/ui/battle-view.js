@@ -112,7 +112,11 @@ export function allyEffectEntries(data, game, battle, index) {
   const member = game.party[index], ally = battle.allies[index];
   const entry = (label, icon = JOB_EFFECT_ICON) => ({ label, icon });
   const duration = value => Number.isFinite(value) ? `（残り${value}）` : '';
-  const effectDuration=effect=>Number.isInteger(effect.roundThrough)?'（'+roundDurationLabel(effect.roundThrough,battle.round)+'）':`（残り${effect.remaining}行動）`;
+  const effectDuration = effect => {
+    if (effect.nextDamage?.weaponOnly) return '（残り1回）';
+    return Number.isInteger(effect.roundThrough) ? '（'+roundDurationLabel(effect.roundThrough,battle.round)+'）'
+      : `（残り${effect.remaining}行動）`;
+  };
   const timedBuffs = (buffs, commonIcon = false) => Object.entries(buffs ?? {}).flatMap(([key, state]) => {
     if (!Array.isArray(state) || !(state[1] > 0) || !state[0]) return [];
     return [entry(buffText(data, key, state[0]) + duration(state[1]), commonIcon ? JOB_EFFECT_ICON : buffIconId(key, state[0]))];
@@ -145,7 +149,7 @@ export function allyEffectEntries(data, game, battle, index) {
     if (effect.statusResist?.uses > 0) values.push(`残り${effect.statusResist.uses}判定`);
     if (effect.supportPrevention?.charges>0) values.push(`状態異常予防：残り${effect.supportPrevention.charges}回`);
     if (effect.preventCharges) values.push(`次の新規状態異常を${effect.preventCharges}回防ぐ`);
-    if (effect.nextDamage) values.push(`次の攻撃ダメージ +${Math.round(effect.nextDamage.rate * 100)}%`);
+    if (effect.nextDamage) values.push(`次の${effect.nextDamage.weaponOnly ? "通常攻撃・武器技" : "攻撃"}ダメージ +${Math.round(effect.nextDamage.rate * 100)}%`);
     if (effect.nextMpSave) values.push(`次のスキル消費MP -${Math.round(effect.nextMpSave.rate * 100)}%・残り${effect.nextMpSave.uses ?? 1}回`);
     for (const save of effect.mpSave ?? []) values.push(`スキル消費MP -${Math.round(save.rate * 100)}%`);
     if (effect.nextHpCost) values.push(`次のスキルのHP消費 -${Math.round((1 - effect.nextHpCost.rate) * 100)}%・残り1回`);

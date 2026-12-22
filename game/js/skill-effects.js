@@ -205,6 +205,7 @@ export function describeSkillForUI(data, skill, level = skill.level ?? 1, battle
     const separate={
       'V2-hexer-U01': '能力弱体',
       'V2-overlord-U01': '武器ダメージ強化',
+      'V2-pirate-U01': '継続強化',
       'V2-shrine_maiden-U01': '状態異常耐性強化',
     }[skill.id];
     if(separate)description+=` ${separate}：${label}。`;

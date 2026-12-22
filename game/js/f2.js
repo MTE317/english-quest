@@ -10,6 +10,11 @@ export function installF2(data) {
     s.effect.levels=s.effect.levels.map((v,k)=>({...v,ap:p.up[k],mp:p.mp[k+1]}));
     if(p.open){delete s.effect.require_weapon; delete s.effect.weapons;}
     if(p.detail)s.effect.description=p.detail;
+    if(p.weakDamage)s.effect.rules={...s.effect.rules,weak_damage:p.weakDamage};
+    if(p.partyWeapon)s.effect.rules={
+      ...s.effect.rules,
+      sea_party_weapon:{...s.effect.rules.sea_party_weapon,rate:p.partyWeapon,onKill:p.killWeapon},
+    };
     if(p.fixed)s.elements=p.fixed;
     if(s.id==='V2-bard-A08')s.elements=['earth'];
   }

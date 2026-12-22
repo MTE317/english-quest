@@ -229,6 +229,7 @@ export const upgradeLabels = {
   'sea_own_kill_power': '撃破後の威力',
   'sea_own_next_attack': '次の攻撃の強化',
   'sea_party_weapon.rate': '武器ダメージ上昇',
+  'sea_party_weapon.onKill': '撃破時の次の通常攻撃・武器技',
   'sea_preparation.crit': '会心率上昇',
   'sea_resist.rate': '耐性上昇',
   'sea_rune_damage': '術剣の強化',

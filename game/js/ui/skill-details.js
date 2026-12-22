@@ -104,6 +104,7 @@ export function skillDetails(data, member, skill) {
   change('通常攻撃ダメージ', r.selected_normal_damage);
   change('初巡の素早さ', r.first_spd);
   change('弱点属性のダメージ', r.weak_attribute_damage);
+  if (!e.additional) change('弱点・大弱点へのダメージ', r.weak_damage);
   change('次の攻撃ダメージ', r.next_damage?.rate ?? r.encourage?.rate);
   change('標的へのダメージ', r.party_target_damage?.rate);
   change('魔法ダメージ', r.mp_boost?.damage);
