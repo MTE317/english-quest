@@ -202,3 +202,20 @@ button, .btn, .choice-title { overflow-wrap: anywhere; }
   padding-inline-start: 1.5em;
   text-align: start;
 }
+
+/* モンスター図鑑・生息情報・戦闘中の相性表示 */
+[data-affinity="strongWeak"] { --affinity-color:#ff9690; }
+[data-affinity="weak"] { --affinity-color:#ffcd89; }
+[data-affinity="resist"] { --affinity-color:#95ceff; }
+[data-affinity="immune"] { --affinity-color:#d1b4ff; }
+[data-affinity="normal"] { --affinity-color:var(--muted); }
+.affinity-caption { color:var(--muted); font-size:.74rem; margin-bottom:3px; }
+.affinity-row {
+  display:grid; grid-template-columns:4.6em 3.2em minmax(0,1fr); align-items:baseline;
+  padding:5px 0; gap:6px; font-size:.84rem; line-height:1.5;
+}
+.affinity-row + .affinity-row { border-top:1px solid var(--battle-line,var(--line)); }
+.affinity-row strong, .affinity-rate { color:var(--affinity-color); white-space:nowrap; }
+.affinity-rate { font-size:.92em; font-variant-numeric:tabular-nums; }
+.affinity-names { display:flex; flex-wrap:wrap; gap:2px .75em; overflow-wrap:anywhere; }
+.affinity-row[data-affinity="normal"] { color:var(--muted); }

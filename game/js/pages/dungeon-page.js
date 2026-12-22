@@ -18,7 +18,7 @@ import {
 } from '../dungeon.js?v=region-warps-1';
 import { backpackSummary, addItem } from '../loot.js?v=affix-transfer-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=ultimate-rarity-2';
-import { createBattleView } from '../ui/battle-view.js?v=affix-transfer-1';
+import { createBattleView } from '../ui/battle-view.js?v=enemy-affinities-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=affix-transfer-1';
 import { createExpeditionCarry } from '../ui/expedition-carry.js?v=affix-transfer-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=ultimate-rarity-2';

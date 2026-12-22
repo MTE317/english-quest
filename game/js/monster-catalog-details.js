@@ -1,5 +1,6 @@
 import { fieldEnemyHpRate } from './encounter.js?v=ultimate-rarity-2';
-import { makeEnemy } from './battle.js?v=ultimate-rarity-2';
+import { knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
+import { makeEnemy, enemyStatusTier } from './battle.js?v=enemy-affinities-1';
 import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=region-warps-1';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js';
@@ -63,13 +64,44 @@ export function catalogAction(data, skill) {
     kind:kinds[skill.kind]??'特殊行動',target,element,statuses};
 }
 
-export function catalogAffinityGroups(entries) {
-  const result=[];
-  for(const [symbol,label] of [['★','大弱点'],['◎','弱点'],['△','耐性'],['×','無効']]){
-    const names=entries.filter(e=>e.symbol===symbol).map(e=>e.name);
-    if(names.length)result.push({symbol,label,names});
+const AFFINITY_TIERS = [
+  ['strongWeak','★','大弱点'], ['weak','◎','弱点'], ['resist','△','耐性'],
+  ['immune','×','無効'], ['normal','〇','通常'],
+];
+
+const emptyGroups = () => Object.fromEntries(AFFINITY_TIERS.map(([key]) => [key, []]));
+const statusKeys = new Map(AFFINITY_TIERS.map(([key,symbol]) => [symbol,key]));
+
+// 部分判明の間は確認した属性だけを返す。無属性は相性判定の対象外。
+export function enemyAffinityGroups(data, game, enemy, known) {
+  const groups = emptyGroups();
+  const visible = known.elements ? data.elements : knownMonsterAffinities(game, enemy);
+  for (const [id, element] of data.elements) {
+    if (id === 'none' || !visible.has(id)) continue;
+    const key = enemy.immune?.includes(id) ? 'immune' : enemy.strongWeak?.includes(id) ? 'strongWeak'
+      : enemy.weak?.includes(id) ? 'weak' : enemy.resist?.includes(id) ? 'resist' : 'normal';
+    groups[key].push(element.name);
   }
-  const normal=entries.filter(e=>e.symbol==='〇'||e.symbol==='○').length;
-  if(normal)result.push({symbol:'〇',label:'通常',names:[],summary:normal===entries.length?'すべて通常':'その他：通常'});
-  return result;
+  const statusGroups = emptyGroups();
+  if (known.statuses) {
+    for (const [id, status] of data.statusEffects ?? []) {
+      const symbol = enemyStatusTier(data, enemy, id);
+      statusGroups[statusKeys.get(symbol) ?? 'normal'].push(status.name);
+    }
+  }
+  return {groups, statusGroups};
+}
+
+export function catalogAffinityGroups(groups, complete) {
+  const rows = [];
+  for (const [key, symbol, label] of AFFINITY_TIERS) {
+    const names = groups[key];
+    if (!names.length) continue;
+    if (key === 'normal' && complete) {
+      rows.push({key, symbol, label, names:[rows.length ? 'その他' : 'すべて']});
+    } else {
+      rows.push({key, symbol, label, names});
+    }
+  }
+  return rows;
 }

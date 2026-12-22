@@ -27,7 +27,7 @@ import {
   commonApCost, commonBlock, isCommonRetired, learnCommon, visibleCommonPassives, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=ultimate-rarity-2';
-import { skillMp } from '../battle.js?v=ultimate-rarity-2';
+import { skillMp } from '../battle.js?v=enemy-affinities-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=ultimate-rarity-2';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ultimate-rarity-2';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';

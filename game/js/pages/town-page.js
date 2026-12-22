@@ -16,9 +16,9 @@ import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facilit
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=affix-transfer-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=enemy-affinities-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=ultimate-rarity-2';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=habitat-rewards-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=enemy-affinities-1';
 import { claimHabitatReward } from '../guild-habitat-rewards.js?v=habitat-rewards-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';

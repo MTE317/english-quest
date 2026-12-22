@@ -12,14 +12,15 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=ultimate-rarity-2';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-affinities-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=ultimate-rarity-2';
 import { maxHp, maxMp } from '../character.js?v=ultimate-rarity-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionBattleScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
-import { battleEnemyDetail } from './battle-enemy-detail.js?v=enemy-detail-1';
+import { battleEnemyDetail } from './battle-enemy-detail.js?v=enemy-affinities-1';
+import { affinityView } from './enemy-affinity-view.js';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
@@ -575,10 +576,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const locked=key=>`未解放（${detail.count}/${detail.thresholds[key]}）`;
     const lockText=key=>el('span',{class:'enemy-detail-locked'},locked(key));
     const section=(title,...children)=>el('section',{class:'enemy-detail-section'},el('h4',{},title),children);
-    const labels=[['strongWeak','大弱点'],['weak','弱点'],['resist','耐性'],['immune','無効'],['normal','通常']];
-    const affinityRows=labels.filter(([key])=>detail.groups[key].length)
-      .map(([key,label])=>el('div',{class:'enemy-detail-affinity-row','data-affinity':key},
-        el('dt',{},label),el('dd',{},detail.groups[key].join('・'))));
     const actionRows=detail.actions.map(action=>el('li',{},
       el('span',{class:'enemy-detail-action-name'},action.name,action.basic?el('small',{},'通常攻撃'):null),
       el('span',{class:'enemy-detail-action-attribute'},action.attribute)));
@@ -590,8 +587,9 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       el('div',{class:'enemy-detail-resources'},
         detail.hp?resource('HP',enemy.hp,enemy.maxHp,'hp'):hiddenResource('HP','hp'),
         enemy.maxMp!=null?(detail.mp?resource('MP',enemy.mp,enemy.maxMp,'mp'):hiddenResource('MP','mp')):null),
-      section('属性耐性',affinityRows.length?el('dl',{},affinityRows):null,
-        detail.allAffinities?(!affinityRows.length?el('p',{class:'enemy-detail-locked'},'相性情報なし'):null):lockText('affinities')),
+      section('属性相性',affinityView(data,detail.groups,detail.allAffinities,'element'),
+        detail.allAffinities?null:lockText('affinities')),
+      section('状態異常相性',detail.statuses?affinityView(data,detail.statusGroups,true,'status'):lockText('statuses')),
       section('使用技',actionRows.length?el('ul',{class:'enemy-detail-action-list'},actionRows):null,
         !detail.basic?lockText('basic'):!detail.skills?el('div',{class:'enemy-detail-locked'},'その他の技：'+locked('skills')):null),
       el('button',{class:'enemy-detail-close',onclick:()=>encyclopedia.close(),autofocus:true},'閉じる')));
@@ -1010,9 +1008,11 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const enemyTargets = kind === 'enemy' ? el('div', { class: 'battle-targets' }, inDisplayOrder(enemyIndices).map(index => {
       const enemy = b.enemies[index];
       const reason = targetReasons[index];
-      const affinity = affinityLabelFor(b, affinities.get(index));
+      const tag = affinities.get(index);
+      const affinity = affinityLabelFor(b, tag);
       return el('button', { disabled: !!reason, 'aria-label': affinity ? `${enemy.name}、${affinity}` : null,
-        onclick: () => select(index) }, `${enemy.name}${reason ? `・${reason}` : ''}`);
+        onclick: () => select(index) }, `${enemy.name}${reason ? `・${reason}` : ''}`,
+        affinity ? el('span',{class:'battle-target-affinity','data-affinity':tag},affinity) : null);
     })) : null;
     const prompt = skill?.effect.rules?.move_blessing ? '加護の移動先を選ぶ'
       : magicPrimary ? '魔法追撃の主対象を選ぶ' : TARGET_PROMPT[kind];

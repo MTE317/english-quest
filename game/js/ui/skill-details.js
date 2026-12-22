@@ -2,7 +2,7 @@ import {design, RACE_PASSIVE_CAP} from '../f2.js';
 import { jobEffectRows } from './job-effect-rows.js';
 import { el } from '../dom.js?v=skill-growth-2';
 import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
-import { skillMp } from '../battle.js?v=ultimate-rarity-2';
+import { skillMp } from '../battle.js?v=enemy-affinities-1';
 import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
 import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=skill-preview-1';
 import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=ultimate-rarity-2';

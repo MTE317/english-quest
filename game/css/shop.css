@@ -131,11 +131,6 @@
 .catalog-pairs > div { min-width:0; padding:7px 8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); }
 .catalog-pairs dt { color:var(--muted); font-size:.75rem; }
 .catalog-pairs dd { margin:3px 0 0; font-weight:600; font-size:.9rem; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
-.catalog-affinities { display:grid; gap:6px; }
-.catalog-affinity-line { display:grid; grid-template-columns:4.5em minmax(0,1fr); gap:6px; align-items:start; font-size:.85rem; }
-.catalog-affinity-line strong { white-space:nowrap; }
-.catalog-affinity-line[data-affinity="★"] strong,.catalog-affinity-line[data-affinity="◎"] strong { color:#f4a09a; }
-.catalog-affinity-line[data-affinity="△"] strong,.catalog-affinity-line[data-affinity="×"] strong { color:#8fc5ff; }
 .catalog-action-list,.catalog-drop-list { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
 .catalog-action-list li,.catalog-drop-list li { padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); min-width:0; font-size:.85rem; }
 .catalog-action-list li { display:grid; gap:3px; }

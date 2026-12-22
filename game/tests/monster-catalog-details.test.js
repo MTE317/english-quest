@@ -60,9 +60,12 @@ test('図鑑の行動・能力は公開遠征の現行値と一致し、未遭�
   }
 });
 
-test('属性耐性の通常は集約し、弱点・耐性だけを種類別に列挙する',()=>{
-  assert.deepEqual(catalogAffinityGroups([{name:'毒',symbol:'〇'},{name:'睡眠',symbol:'〇'}]),
-    [{symbol:'〇',label:'通常',names:[],summary:'すべて通常'}]);
-  assert.deepEqual(catalogAffinityGroups([{name:'炎',symbol:'◎'},{name:'氷',symbol:'△'},{name:'風',symbol:'〇'}]),
-    [{symbol:'◎',label:'弱点',names:['炎']},{symbol:'△',label:'耐性',names:['氷']},{symbol:'〇',label:'通常',names:[],summary:'その他：通常'}]);
+test('全解放後だけ通常を集約し、部分判明時は確認した属性名を残す',()=>{
+  const groups={strongWeak:[],weak:[],resist:[],immune:[],normal:['風','水']};
+  assert.deepEqual(catalogAffinityGroups(groups,false)[0].names,['風','水']);
+  assert.deepEqual(catalogAffinityGroups(groups,true)[0].names,['すべて']);
+  groups.weak=['炎'];
+  groups.resist=['氷'];
+  assert.deepEqual(catalogAffinityGroups(groups,true).map(r=>[r.symbol,r.label,r.names]),
+    [['◎','弱点',['炎']],['△','耐性',['氷']],['〇','通常',['その他']]]);
 });
