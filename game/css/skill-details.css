@@ -46,3 +46,8 @@
 .skill-details .skill-notes li + li { margin-top: 6px; }
 .battle-skill-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
 .battle-skill-row > button:last-child { padding: 4px 9px; width: auto; min-height: 44px; }
+@media (max-width: 480px) {
+  .battle-screen .battle-skill-row .battle-skill-choice { grid-template-columns: 32px minmax(0, 1fr); }
+  .battle-skill-row .battle-skill-choice > .battle-list-amount { grid-column: 2; grid-row: 2; white-space: normal; }
+  .battle-skill-row .battle-skill-choice > small { grid-column: 1 / -1; grid-row: 3; }
+}

@@ -168,7 +168,7 @@ function valuesSection(title, rows) {
 
 export function openSkillDetails(data, member, skill, opener, battle = null) {
   const heading = [data.jobsById.get(skill.job).name, skillCategory(skill), skillCostLabel(skill),
-    learnedSkillLevel(member, skill) ? '習得済み Lv' + learnedSkillLevel(member, skill) : '未習得・習得時の性能'];
+    learnedSkillLevel(member, skill) ? '習得済み' : '未習得・習得時の性能'];
   const { rows, conditions, extra, cures, status, description, reference } = skillDetails(data, member, skill, battle);
   const equipment = skillWeaponText(data, skill);
   const blocked = skillWeaponBlock(data, member, skill);
