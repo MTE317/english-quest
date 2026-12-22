@@ -8,7 +8,7 @@ import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, reg
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { DEX_COMBAT, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
-import { assertCurrentWorldProgress, ensureWorldJourney } from './world-journey.js?v=region-warps-1';
+import { assertCurrentWorldProgress, ensureWorldJourney } from './world-journey.js?v=region-names-1';
 import { migrateRecipeProgress } from './recipe-unlocks.js?v=ultimate-rarity-2';
 import { normalizeAp, refundCommonPassives } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';

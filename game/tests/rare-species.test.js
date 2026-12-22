@@ -1,0 +1,200 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
+import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
+import {GameSession} from '../js/save.js';
+import {MemoryStorage} from './helpers.js';
+import {startRun,startNextBattle,afterBattle} from '../js/dungeon.js';
+import {monsterSpriteUrl} from '../js/ui/enemy-sprite.js';
+import {catalogMonsters} from '../js/monster-catalog.js';
+import {monsterCatalogView,monsterCatalogDetail} from '../js/ui/monster-catalog-view.js';
+import {makeRare,rareSpecies,rareTurn,rareHit,addRareEncounter,rareDefeat,delayOpeningEscape} from '../js/rare-species.js';
+import {rareRewards,addRareCrystals,crystalRows} from '../js/rare-rewards.js';
+import {battleRewards,nextTurn} from '../js/battle.js';
+import {gearDef} from '../js/character.js';
+import {rollBattleLoot} from '../js/loot.js';
+
+const data=await loadLiveData();
+const newGame=()=>createNewGame(data,defaultPartySpecs(data));
+const sites=data.worldRoutes.nodes.filter(n=>makeRare(n.id));
+const siteFor=kind=>sites.find(n=>makeRare(n.id).rare.reward===kind).id;
+
+function sessionFor(site) {
+  const storage=new MemoryStorage(),session=new GameSession({storage});
+  session.startNew(newGame());
+  startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:41});
+  assert.equal(session.run.rareVersion,1);
+  session.updateRun(run=>{
+    run.dungeonId=site;
+    run.route=data.dungeonFloors.filter(f=>f.dungeonId===site);
+    delete run.bounty;
+    run.rareRng=1972;
+  });
+  const battle=startNextBattle(data,session);
+  assert.ok(battle.enemies.at(-1).rare);
+  const loaded=new GameSession({storage});
+  loaded.load(data);
+  assert.equal(loaded.run.battle.enemies.at(-1).monsterId,battle.enemies.at(-1).monsterId);
+  return loaded;
+}
+
+test('配置、出現率境界、8体上限、戦闘番号単位の再抽選防止',()=>{
+  assert.equal(sites.length,22);
+  assert.equal(rareSpecies.length,12);
+  const ids=new Set();
+  for (const node of data.worldRoutes.nodes) {
+    const e=makeRare(node.id);
+    if(e){
+      assert.equal(e.star,node.rank);
+      ids.add(e.monsterId);
+      assert.ok(existsSync(new URL(monsterSpriteUrl(e.monsterId))));
+      assert.ok(!catalogMonsters(data).some(m=>m.id===e.monsterId));
+    }
+    for (const rate of [0,.079999,.08,.99]) {
+      const run={rareVersion:1,dungeonId:node.id,worldVisit:1,floor:1,battleIndex:0};
+      const enemies=Array.from({length:8},()=>({}));
+      addRareEncounter(run,enemies,()=> 'normal',()=>rate);
+      assert.equal(enemies.length,8);
+      assert.equal(enemies.filter(x=>x.rare).length,Number(!!e && rate<.08));
+      const again=[{}];
+      addRareEncounter(run,again,()=> 'normal',()=>0);
+      assert.equal(again.length,1);
+    }
+  }
+  assert.equal(ids.size,12);
+  for (const role of ['strong','midboss','boss','bounty']) {
+    addRareEncounter({rareVersion:1,dungeonId:sites[0].id},[{}],()=>role,()=>assert.fail());
+  }
+  for (const extra of [{},{rareVersion:1,training:true}]) {
+    addRareEncounter({...extra,dungeonId:sites[0].id},[{}],()=> 'normal',()=>assert.fail());
+  }
+});
+
+test('全★の報酬表、素材の重複と数量、等級下限、追加AP',()=>{
+  for(let star=1;star<=12;star++){
+    const {crystal,weights,ap}=rareRewards(star);
+    for(const a of [crystal,weights])assert.ok(Math.abs(a.reduce((x,y)=>x+y)-100)<1e-8);
+    assert.deepEqual(weights.slice(0,3),[0,0,0]);
+    assert.equal(ap,[50,75,100,125,150,175,200,220,240,260,280,300][star-1]);
+    assert.equal(crystalRows(data,star).length,6);
+    const mats={};
+    addRareCrystals(star,mats,()=>0);
+    addRareCrystals(star,mats,()=>.99999);
+    assert.deepEqual(mats,{rarity_crystal_epic:6,rarity_promotion_crystal:2});
+  }
+});
+
+test('通常報酬の維持、逃走と撃破の区別、同★の装備3点・素材2枠',()=>{
+  for (const n of sites) {
+    const rare=makeRare(n.id),g=newGame();
+    const normal={monsterId:n.habitat.find(m=>data.monsters.get(m.id)?.role==='normal')?.id??n.pool[0],hp:0};
+    const loot=extra=>rollBattleLoot(data,structuredClone(g),n.id,1,[normal,...extra],()=>.51);
+    const base=loot([]);
+    assert.deepEqual(loot([{...rare,hp:0,fled:true}]),base);
+    const prize=loot([{...rare,hp:0}]);
+    assert.equal(prize.gold,base.gold);
+    assert.equal(prize.gear.length,base.gear.length+(rare.rare.reward==='equipment'?3:0));
+    for(const item of prize.gear.slice(base.gear.length)){
+      assert.equal(gearDef(data,item).star,n.rank);
+      assert.ok(!gearDef(data,item).unique);
+      assert.ok(['epic','legendary','artifact','origin'].includes(item.rarity));
+    }
+    if(rare.rare.reward==='crystal')assert.notDeepEqual(prize.materials,base.materials);
+  }
+});
+
+test('再開した混成戦で逃走を処理し、討伐数・AP・EXPに混入しない',()=>{
+  const s=sessionFor(siteFor('ap')), b=s.run.battle, e=b.enemies.at(-1);
+  assert.equal(s.game.catalog.rareEncounters[e.monsterId],1);
+  b.round=1;b.queue=[{side:'enemy',i:b.enemies.length-1},{side:'ally',i:0}];b.rng=0;
+  nextTurn(data,s.game,b);
+  assert.ok(e.fled);
+  assert.ok(!b.result);
+  assert.equal(rareDefeat(b.enemies),undefined);
+  const calc=enemies=>battleRewards(data,s.game,{...b,enemies},{dungeonId:s.run.dungeonId});
+  assert.deepEqual(calc(b.enemies),calc(b.enemies.slice(0,-1)));
+  for(const foe of b.enemies)foe.hp=0;
+  b.result='win';
+  afterBattle(data,s);
+  assert.equal(s.game.catalog.rareEscapes[e.monsterId],1);
+  assert.equal(s.game.catalog.defeats[e.monsterId]??0,0);
+});
+
+test('APの加算は対象者に1回だけ。討伐と勝利精算',()=>{
+  const s=sessionFor(siteFor('ap')), b=s.run.battle,e=b.enemies.at(-1);
+  for(const x of b.enemies)x.hp=0;
+  b.result='win';
+  s.game.party[1].hp=0;
+  const base=battleRewards(data,s.game,{...b,enemies:b.enemies.slice(0,-1)},{dungeonId:s.run.dungeonId});
+  const {growth}=afterBattle(data,s);
+  assert.equal(growth[1].ap,0);
+  assert.equal(growth[0].ap,base.ap[0]+rareRewards(e.star).ap);
+  assert.equal(s.game.catalog.defeats[e.monsterId],1);
+  assert.equal(s.game.catalog.rareEscapes?.[e.monsterId],undefined);
+  assert.throws(()=>afterBattle(data,s));
+});
+
+test('初巡の順番、束縛と固有行動、戦闘状態の保存',()=>{
+  for(const n of sites){
+    const e=makeRare(n.id);
+    const b={enemies:[e],queue:[{side:'enemy',i:0},{side:'ally',i:2},{side:'ally',i:4},{side:'ally',i:1}]};
+    delayOpeningEscape(b);
+    assert.equal(b.queue[2].side,'enemy');
+    e.statuses.bind={turns:2};
+    rareTurn(e,()=>assert.fail());
+    assert.equal(e.stayed,1);
+    delete e.statuses.bind;
+    e.statuses.silence={turns:2};e.statuses.sleep={turns:2};e.statuses.blind={turns:2};
+    e.debuffs.spd=[.1,2];
+    rareHit(e,1,['light','thunder','blunt','ice']);
+    rareTurn(e,()=>false);
+    assert.equal(e.breach,true);
+    const copy=JSON.parse(JSON.stringify(e));
+    rareTurn(copy,()=>true);
+    assert.equal(copy.fled,true);
+    assert.equal(rareDefeat([copy]),undefined);
+  }
+});
+
+test('希少種の図鑑は遭遇済みの名前・地点だけを開示し、通常図鑑と分離する', t=>{
+  class FakeNode {
+    constructor(tag, text = '') {
+      Object.assign(this, { tag, text, attrs: {}, listeners: {}, children: [] });
+    }
+    append(...nodes) { this.children.push(...nodes); }
+    replaceChildren(...nodes) { this.children = nodes; }
+    addEventListener(name, listener) { this.listeners[name] = listener; }
+    setAttribute(name, value) { this.attrs[name] = value; }
+    get textContent() { return this.text + this.children.map(node => node.textContent).join(''); }
+    set textContent(text) { this.text = text; this.children = []; }
+  }
+  const { document, Node } = globalThis;
+  globalThis.document = {
+    createElement: tag => new FakeNode(tag),
+    createTextNode: text => new FakeNode('#text', text),
+  };
+  globalThis.Node = FakeNode;
+  t.after(() => {
+    if (document === undefined) delete globalThis.document;
+    else globalThis.document = document;
+    if (Node === undefined) delete globalThis.Node;
+    else globalThis.Node = Node;
+  });
+
+  const s=sessionFor(siteFor('crystal')), e=s.run.battle.enemies.at(-1);
+  const other=rareSpecies.find(m=>m.id!==e.monsterId);
+  const catalog=monsterCatalogView(data,s.game,{rare:true});
+  assert.ok(catalog.textContent.includes(e.name));
+  assert.ok(!catalog.textContent.includes(other.name));
+  assert.ok(!catalog.textContent.includes('独立に2回'));
+  assert.ok(!monsterCatalogView(data,s.game,{}).textContent.includes(e.name));
+  for (const m of rareSpecies) {
+    const site=sites.find(n=>makeRare(n.id).monsterId===m.id);
+    const game={catalog:{monsters:[m.id],defeats:{[m.id]:5},encounterSites:{[m.id]:{[site.id]:[1]}}}};
+    const info=monsterCatalogDetail(data,game,m).map(x=>x.textContent).join('');
+    assert.ok(info.includes(site.name));
+    assert.ok(info.includes({ap:'AP',equipment:'エピック以上',crystal:'独立に2回'}[m.reward]));
+    for (const n of sites.filter(n=>n.id!==site.id)) assert.ok(!info.includes(n.name));
+  }
+});

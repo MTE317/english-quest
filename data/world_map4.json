@@ -1760,7 +1760,6 @@
   "stones": [
     {
       "id": "map_stone_12",
-      "name": "ワールドストーン12",
       "entries": [],
       "region": 12,
       "x": 0,
@@ -1768,7 +1767,6 @@
     },
     {
       "id": "map_stone_13",
-      "name": "ワールドストーン13",
       "entries": [],
       "region": 13,
       "x": 5,
@@ -1776,7 +1774,6 @@
     },
     {
       "id": "map_stone_14",
-      "name": "ワールドストーン14",
       "entries": [],
       "region": 14,
       "x": 2,

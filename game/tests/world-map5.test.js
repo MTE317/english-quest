@@ -82,7 +82,7 @@ test('MAP5は#253の9地点:2つの地域出口、40最終中ボス、43→45の
 test('MAP1の02中ボスを越えた左からストーン5へ。MAP2〜4を開放する必要はない',()=>{
   let {storage,s}=fixture({unlocked:false});
   assert.deepEqual(worldEntries(data,s.game,'map_stone_5'),[]);
-  assert.throws(()=>go(s,'37'),/このワールドストーン/);
+  assert.throws(()=>go(s,'37'),/この転移石/);
   s.game.worldJourney.visited.push('02');
   go(s,'02','map_stone_origin');
   win(s);win(s);

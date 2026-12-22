@@ -27,17 +27,17 @@ function validAffixQuality({ slots, slotWeights, thresholdsBySlots, thresholds }
 export function installMap1Crafting(data, config, map1Nodes) {
   if (!config) return data;
   if (config.version !== VERSION || !data.worldEnemyRedesign || !map1Nodes?.length) {
-    throw new Error('MAP1の製作設定に対応していません。');
+    throw new Error('最初の地域の製作設定に対応していません。');
   }
   const affixQuality = config.affixQuality;
   if (affixQuality && !validAffixQuality(affixQuality)) {
-    throw new Error('MAP1の製作品のエンチャント枠数・レアリティ設定が不正です。');
+    throw new Error('最初の地域の製作品のエンチャント枠数・レアリティ設定が不正です。');
   }
   const locations = new Map(map1Nodes.map(node => [node.key, data.worldRoutes.nodes.find(n => n.id === node.id)]));
   const sites = new Map();
   const encounters = new Map();
   for (const node of locations.values()) {
-    if (!node) throw new Error('MAP1の報酬地点が見つかりません。');
+    if (!node) throw new Error('最初の地域の報酬地点が見つかりません。');
     sites.set(node.id, node);
     encounters.set(node.key, new Set([
       ...node.sections.flatMap(section => section.pool),
@@ -49,7 +49,7 @@ export function installMap1Crafting(data, config, map1Nodes) {
   const rareIds = new Set();
   for (const [id, name, rank, sourceMonster] of config.rareMaterials) {
     if (!id || !name || !positive(rank) || rareIds.has(id) || !data.monsters.has(sourceMonster)) {
-      throw new Error('MAP1の固有素材が不正：' + id);
+      throw new Error('最初の地域の固有素材が不正：' + id);
     }
     rareIds.add(id);
     if (!data.materials.has(id)) {
@@ -64,7 +64,7 @@ export function installMap1Crafting(data, config, map1Nodes) {
     if (drops.has(enemy) || !keys.length || !keys.every(key => encounters.get(key)?.has(enemy))
         || !data.essenceDefs.has(essence) || !chance(essencePct)
         || (rare ? !rareIds.has(rare) || !positive(count) || !chance(rarePct) : count != null || rarePct != null)) {
-      throw new Error('MAP1のドロップが不正：' + enemy);
+      throw new Error('最初の地域のドロップが不正：' + enemy);
     }
     const materials = [{ id: essence, count: 1, chance: essencePct / 100 }];
     if (rare) materials.push({ id: rare, count, chance: rarePct / 100 });
@@ -78,7 +78,7 @@ export function installMap1Crafting(data, config, map1Nodes) {
   }
   for (const node of sites.values()) {
     if (encounters.get(node.key).size !== assigned.get(node.id).size) {
-      throw new Error('MAP1のドロップが未設定：' + node.name);
+      throw new Error('最初の地域のドロップが未設定：' + node.name);
     }
   }
 
@@ -98,11 +98,11 @@ export function installMap1Crafting(data, config, map1Nodes) {
         || !validAmounts(materials, material => sources.has(material))
         || !(PROGRESSION_GATES.has(gate) || drops.has(gate))
         || (weaponBase != null && (def.slot !== 'weapon' || series !== 'advanced' || !positive(weaponBase)))) {
-      throw new Error('MAP1の製作レシピが不正：' + id);
+      throw new Error('最初の地域の製作レシピが不正：' + id);
     }
     if (fixedEffects && Object.entries(fixedEffects).some(([effect, value]) =>
       !data.affixV2.registry.get(effect)?.supported || !Number.isFinite(value))) {
-      throw new Error('MAP1の製作品の固定効果が不正：' + id);
+      throw new Error('最初の地域の製作品の固定効果が不正：' + id);
     }
     recipes.set(id, { id, series, gold, materials, gate, common, weaponBase,
       map1Crafting: true, affixQuality, fixedEffects: affixQuality ? fixedEffects : undefined });
@@ -112,7 +112,7 @@ export function installMap1Crafting(data, config, map1Nodes) {
   for (const [id, materials] of config.regionalMaterials) {
     if (regionalMaterials.has(id) || !data.armorEquipment.recipes.has(id)
         || !validAmounts(materials, material => data.materials.has(material))) {
-      throw new Error('MAP1に関係する地域横断レシピが不正：' + id);
+      throw new Error('最初の地域に関係する地域横断レシピが不正：' + id);
     }
     regionalMaterials.set(id, materials);
   }

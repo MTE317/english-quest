@@ -1,3 +1,5 @@
+import { rareDefeat } from './rare-species.js';
+import { rareRewards, addRareCrystals } from './rare-rewards.js';
 import { rewardForAlchemyRun, stochasticExtra } from './alchemy-v2.js?v=player-support-1';
 import {introTrialRoute} from './intro-equipment-trial.js';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=ultimate-rarity-2';
@@ -7,7 +9,7 @@ import { rarityFirstForRun } from './rarity-first.js?v=ultimate-rarity-2';
 import { rollRarityCrystals } from './rarity-items.js?v=affix-transfer-1';
 import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=mana-drop-rate-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-release-1';
-import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollExtraNamedGear } from './drop-refresh.js?v=equipment-catalog-1';
+import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=equipment-catalog-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=ultimate-rarity-2';
 import { savedRareMultiplier, rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
@@ -247,6 +249,8 @@ export function averageEnemiesPerBattle(data, dungeonId, floor, route = null) {
  * @returns { gold, materials: [{id,count}], gear: [gear] }
  */
 export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dropBonus = 0, route = null, affixGeneration = game.affixRulesGeneration ?? 0, ruleSnapshot = game } = {}) {
+  const special=rareDefeat(enemies);
+  enemies=enemies.filter(e=>!e.rare);
   let gold = 0;
   const mats = {};
   const gear = [];
@@ -290,6 +294,10 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     }
     if (ranked) for (const id of rollRarityCrystals(ruleSnapshot, enemies.map(e=>dropRefreshRole(data,e)),rng))
       mats[id] = (mats[id] ?? 0) + 1;
+    if (special?.rare.reward==='crystal') addRareCrystals(star,mats,rng);
+    if (special?.rare.reward==='equipment') {
+      gear.push(...rollRareGear(data,game,star,rng,weight,generations,rareRewards(star).weights));
+    }
     return {gold,materials:Object.entries(mats).map(([id,count])=>({id,count})),gear};
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId) || usesMap1Loot(data, ruleSnapshot, dungeonId) || usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) {

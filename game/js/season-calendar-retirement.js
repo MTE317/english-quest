@@ -1,6 +1,6 @@
 // Public world v4. Archive v3 unchanged so already-started expeditions can end
 // under their original rules. Real-world learning dates are not game-calendar dates.
-import { installWorldData } from './world-journey.js?v=region-warps-1';
+import { installWorldData } from './world-journey.js?v=region-names-1';
 
 // Archived v3 expeditions and existing seeded comparison scripts need stable labels/order,
 // not a live calendar master. Match the original CSV exactly.

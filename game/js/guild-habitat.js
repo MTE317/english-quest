@@ -1,4 +1,4 @@
-import { knownWorldDungeons, worldNode } from './world-journey.js?v=region-warps-1';
+import { knownWorldDungeons, worldNode } from './world-journey.js?v=region-names-1';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=ultimate-rarity-2';
 
 const discovery = game => Array.isArray(game.habitatPurchases) ? game.habitatPurchases : [];

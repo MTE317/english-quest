@@ -935,3 +935,6 @@ body:has(.battle-screen) { background: #10171e; }
   --enemy-art-size: 72px;
   --enemy-question-size: 45px;
 }
+
+.battle-stage .rare-species .battle-enemy-marks { color:#ffe591; font-size:.7rem; font-weight:bold; }
+.battle-stage .rare-species:not(.down) .battle-enemy-sprite { filter:drop-shadow(0 0 4px #ffcc59ac); }

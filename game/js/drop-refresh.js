@@ -125,6 +125,12 @@ export function rollExtraNamedGear(data,game,enemy,star,rng,generations) {
   return makeDrop(data,game,star,rng,target.def,rule,rule.namedMinimum,generations);
 }
 
+export function rollRareGear(data,game,star,rng,weight,generations,weights) {
+  const rule={...data.balance.loot_refresh.rarityFirst,weights};
+  return Array.from({length:3},()=>makeDrop(data,game,star,rng,
+    selectDropRefreshCommon(data,star,rng,weight,generations.lineupGeneration),rule,'epic',generations));
+}
+
 export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,generations={}) {
   const rule=data.balance.loot_refresh.rarityFirst;
   if (generations.lineupGeneration === undefined)

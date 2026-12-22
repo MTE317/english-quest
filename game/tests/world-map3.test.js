@@ -81,7 +81,7 @@ test('来訪ルート：MAP1から到達、20/25/26の出口、23と27の任意�
   {
     let {storage,s}=fixture({unlocked:false});
     assert.deepEqual(worldEntries(data,s.game,'map_stone_3'),[]);
-    assert.throws(()=>go(s,'19'),/このワールドストーン/);
+    assert.throws(()=>go(s,'19'),/この転移石/);
     s.game.worldJourney.visited.push('14');
     go(s,'14','map_stone_origin');
     clear(s);

@@ -3,6 +3,11 @@ export function encounterMonsters(game, enemies) {
   catalog.gear ??= [];
   catalog.monsters = [...new Set([...(catalog.monsters ?? []), ...enemies.map((enemy) => enemy.monsterId).filter(Boolean)])];
   const sightings = (catalog.sightings ??= {});
+  for (const enemy of enemies) if (enemy.rare && !enemy.rareCounted) {
+    const seen=catalog.rareEncounters??={};
+    seen[enemy.monsterId]=(seen[enemy.monsterId]??0)+1;
+    enemy.rareCounted=true;
+  }
   for (const enemy of enemies) if (enemy.monsterId && Number.isFinite(enemy.maxHp) && !sightings[enemy.monsterId]) {
     sightings[enemy.monsterId] = {
       lv: enemy.baseStats?.level ?? enemy.lv, hp: enemy.baseStats?.hp ?? enemy.maxHp, mp: enemy.baseStats?.mp ?? enemy.maxMp,
@@ -15,6 +20,11 @@ export function encounterMonsters(game, enemies) {
 export function recordMonsterDefeats(game, enemies) {
   const defeats = ((game.catalog ??= {}).defeats ??= {});
   for (const enemy of enemies) if (enemy.monsterId && enemy.hp <= 0) {
+    if (enemy.fled) {
+      const escaped=game.catalog.rareEscapes??={};
+      escaped[enemy.monsterId]=(escaped[enemy.monsterId]??0)+1;
+      continue;
+    }
     defeats[enemy.monsterId] = (defeats[enemy.monsterId] ?? 0) + 1;
   }
 }

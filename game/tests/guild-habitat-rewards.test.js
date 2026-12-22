@@ -142,7 +142,9 @@ test('現行生息画面で未達成・受取可能・受取済を表示し、MA
   });
   const rendered = render();
   assert.match(rendered.text, /ダンジョンの調査報酬/);
-  assert.match(rendered.text, /MAP.*調査報酬/);
+  assert.match(rendered.text, /リュミナ平原の調査報酬/);
+  assert.match(rendered.text, /全地域の達成報酬/);
+  assert.doesNotMatch(rendered.text, /MAP|ワールドストーン/);
   assert.match(rendered.text, /図鑑 4\/5/);
   assert.match(rendered.text, /未達成/);
   const button = rendered.all().find(n => n.tag === 'button' && n.attrs['aria-label'] === '全モンスター観測の報酬を受け取る');
