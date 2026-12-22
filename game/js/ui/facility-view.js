@@ -1,6 +1,6 @@
 import { jobSpecialtyView } from './job-specialties-view.js?v=affix-transfer-1';
 import { MANA_RATIO, manaExchangeStars, exchangeMana } from '../mana.js';
-import { manaMaterialId } from '../drop-refresh-materials.js?v=mana-drop-rate-1';
+import { manaMaterialId } from '../drop-refresh-materials.js?v=frostoria-1';
 import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js?v=player-support-1';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=ultimate-rarity-2';

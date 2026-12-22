@@ -4,7 +4,7 @@ import {horizonAllowance} from '../horizon-skill-refresh.js?v=ultimate-rarity-2'
 import {assertExpeditionWeight} from '../equipment-weight.js';
 import {activeOnHitStacking} from '../on-hit-status.js?v=status-after-mnd-1';
 import {recoverTownParty} from '../town-recovery.js?v=ultimate-rarity-2';
-import {loadGameData} from '../gamedata.js?v=region-names-1';
+import {loadGameData} from '../gamedata.js?v=frostoria-1';
 import {loadJson} from '../data.js?v=skill-growth-2';
 import {loadLearningCatalog} from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import {Scheduler} from '../srs.js?v=adventure-learning-1';
@@ -14,7 +14,7 @@ import {normalizeSessionGame} from '../game-state.js?v=ultimate-rarity-2';
 import {createBattle,makeEnemy,finishBattle} from '../battle.js?v=enemy-affinities-1';
 import {partyCanAct} from '../character.js?v=ultimate-rarity-2';
 import {arenaReviewWords} from '../study.js?v=renown-only-1';
-import {createBattleView} from '../ui/battle-view.js?v=skill-copy-2';
+import {createBattleView} from '../ui/battle-view.js?v=frostoria-1';
 import {el,render} from '../dom.js?v=skill-growth-2';
 import {setSceneMusic} from '../battle-music.js?v=total-test-1';
 import {installGameShell} from '../ui/game-shell.js?v=study-journal-1';

@@ -29,12 +29,12 @@ import { showReturnNotices } from '../ui/return-notices.js?v=ultimate-rarity-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=affix-transfer-1';
 
-import { expeditionScene } from '../ui/scenery.js?v=map5-battle-backgrounds-1';
+import { expeditionScene } from '../ui/scenery.js?v=frostoria-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=affix-transfer-1';
-import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=region-names-1';
+import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=frostoria-1';
 import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=region-names-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=frostoria-1';
 

@@ -1,4 +1,4 @@
-import { loadGameData } from '../gamedata.js?v=region-names-1';
+import { loadGameData } from '../gamedata.js?v=frostoria-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
@@ -6,7 +6,7 @@ import { LearningStore, loadSettings } from '../storage.js?v=adventure-learning-
 import { GameSession } from '../save.js?v=save-v5-2';
 import { normalizeGame } from '../game-state.js?v=ultimate-rarity-2';
 import { allowedDungeons } from '../dungeon.js?v=region-names-1';
-import { createBattleView } from '../ui/battle-view.js?v=skill-copy-2';
+import { createBattleView } from '../ui/battle-view.js?v=frostoria-1';
 import { createStatusDebugSession } from '../debug-status.js?v=save-v5-1';
 import { stopSpeech } from '../speech.js?v=total-test-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';

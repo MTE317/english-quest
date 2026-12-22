@@ -8,10 +8,10 @@ import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-re
 import { installStar1Encounters } from './world-star1-encounters.js?v=season-calendar-1';
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
 import { validateWeightRules } from './equipment-weight.js';
-import { installExtraNamedDrops } from './drop-refresh-named.js?v=ultimate-rarity-2';
+import { installExtraNamedDrops } from './drop-refresh-named.js?v=frostoria-1';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=ultimate-rarity-2';
 import { validateDropRefresh } from './drop-refresh.js?v=equipment-catalog-1';
-import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=mana-drop-rate-1';
+import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=frostoria-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=ultimate-rarity-2';
 import { installStartingEquipment } from './starter-equipment.js?v=ultimate-rarity-2';
@@ -25,7 +25,7 @@ import { installMaterialCraftRecipes } from './craft-access.js?v=ultimate-rarity
 import { installRecipeUnlocks } from './recipe-unlocks.js?v=ultimate-rarity-2';
 import { installMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
 import { installEssenceData } from './essences.js?v=ultimate-rarity-2';
-import { installWorldData } from './world-journey.js?v=region-names-1';
+import { installWorldData } from './world-journey.js?v=frostoria-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=ultimate-rarity-2';

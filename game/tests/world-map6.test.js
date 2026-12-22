@@ -10,6 +10,8 @@ import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPending
   surveyWorldExit, chooseWorldExit, enterWorldFrontier, returnToTown } from '../js/dungeon.js';
 import { makeEncounter, planWorldBounty, makeWorldBountyOffer, floorRow } from '../js/encounter.js';
 import { publicMonsterReward } from '../js/monster-rewards.js';
+import { rollBattleLoot } from '../js/loot.js';
+import { gearDef } from '../js/character.js';
 import { pinEnemyStatPreview } from '../js/encounter-stat-preview.js';
 import { dropRefreshMonsterInfo } from '../js/ui/drop-refresh-catalog.js';
 import { enemySpriteUrl } from '../js/ui/enemy-sprite.js';
@@ -167,4 +169,23 @@ test('氷原の賞金首は指定階でのみ登場し、再読込後も報奨�
   clear(resumed);
   returnToTown(data,resumed);
   assert.equal(new GameSession({storage}).game.storage.gear.filter(g=>g.id==='map6_named_valro_fang').length,1);
+});
+
+test('固有5点は実際の戦利品にも公開装備の基礎値・重量・固定効果が付く',()=>{
+  const {session:s}=begin('46');
+  const config=JSON.parse(readFileSync(new URL('../../data/world_map6.json',import.meta.url)));
+  for(const [monsterId,role,template,id,name,fixed] of config.namedItems){
+    const node=sites.find(n=>n.habitat.some(h=>h.id===monsterId));
+    const enemy={monsterId,bounty:role==='bounty',boss:role==='boss'};
+    const loot=rollBattleLoot(data,s.game,node.id,1,[enemy],()=>0,{ruleSnapshot:s.run});
+    const item=loot.gear.find(g=>g.id===id);
+    assert.equal(item?.introEquipmentTrial,1,id);
+    const def=gearDef(data,item), base=data.introEquipmentTrial.rows.get(template);
+    assert.equal(def.name,name);
+    assert.equal(def.star,node.rank);
+    assert.deepEqual(def.introEquipmentDefinition.base,base.base);
+    assert.equal(def.introEquipmentDefinition.weight,base.weight);
+    assert.deepEqual(def.intrinsicEffects,fixed);
+    for(const key of Object.keys(fixed)) assert.ok(!Object.hasOwn(item.affixes,key));
+  }
 });

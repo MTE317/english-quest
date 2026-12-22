@@ -3,7 +3,7 @@ import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer
 import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=region-names-1';
+import { loadGameData } from '../gamedata.js?v=frostoria-1';
 import { GameSession } from '../save.js?v=save-v5-2';
 import { normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
 import { seededRng } from '../dungeon.js?v=region-names-1';

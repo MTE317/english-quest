@@ -1,6 +1,6 @@
 // 季節廃止後の地図に追加。旧45地点の素材・制作・過去の遠征用マスターは再構成しない。
-import { installWorldData } from './world-journey.js?v=region-names-1';
-import { registerNamedDrops } from './drop-refresh-named.js?v=ultimate-rarity-2';
+import { installWorldData } from './world-journey.js?v=frostoria-1';
+import { registerNamedDrops } from './drop-refresh-named.js?v=frostoria-1';
 import { levelBand } from './encounter-stat-preview.js';
 import { essenceGrade, essenceGradeId } from './essence-grades.js?v=essence-refresh-1';
 
