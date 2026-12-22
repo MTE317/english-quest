@@ -18,7 +18,13 @@ test('公開データで★1の5段階を作成し、既存編成を取得でき
     const f=fixture(d,p);
     assert.equal(f.game.party.length,6);
     assert(f.snapshot.every(m=>m.lv===p.lv&&m.apSpent<=p.ap));
-    if(p.stage===0)assert(f.snapshot.every(m=>Object.values(m.gear).length===2&&Object.values(m.gear).every(g=>g.star===1&&g.rarity==='common'&&g.enh===0)));
+    if (p.stage === 0) {
+      for (const {job, gear} of f.snapshot) {
+        const ids = Object.fromEntries(Object.entries(gear).map(([slot, item]) => [slot, item.id]));
+        assert.deepEqual(ids, live.startingEquipment.get(job));
+        assert(Object.values(gear).every(g => g.star === 1 && g.rarity === 'common' && g.enh === 0));
+      }
+    }
   }
   const node=d.worldRoutes.nodes.find(n=>n.rank===1&&!n.pending&&d.dungeonFloors.some(r=>r.dungeonId===n.id&&r.worldEncounter?.formation));
   assert(node);

@@ -297,7 +297,6 @@ export function buildGameData(raw) {
     equipment: [...raw.armorEquipment.equipment, ...map1Crafting.armor] } : raw.armorEquipment;
   installIndividualEquipment(data, weaponData, { fullWorld });
   installArmorEquipment(data, armorData, { fullWorld });
-  installStartingEquipment(data);
   validateWeightRules(data);
   const world = installWorldEnemyRedesign(installMonsterRewardProfiles(data, profiles), raw.worldEnemyRedesign);
   installMap1Crafting(world, map1Crafting, raw.worldMap1?.nodes);
@@ -312,6 +311,7 @@ export function buildGameData(raw) {
     installExtraNamedDrops(world);
   }
   installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial,raw.star4EquipmentTrial,raw.star5EquipmentTrial,raw.star6EquipmentTrial,raw.star7EquipmentTrial],raw.cloakAccessoryTrial);
+  installStartingEquipment(world);
   validateDropRefresh(world);
   const finalWorld=raw.worldStar1Encounters ? installStar1Encounters(world, raw.worldStar1Encounters) : world;
   // Dungeon-star revisions only apply to the complete world with public enemy roles.
