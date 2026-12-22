@@ -65,13 +65,14 @@ function deficit(star, gearStar = 1) {
 
 export function weaponStarFactor(star, weaponStar) {
   if (!usesGearGap(star)) return 1;
-  return [1, 0.96, 0.12][deficit(star, weaponStar)];
+  return [1, 0.96, 0.02][deficit(star, weaponStar)];
 }
 
 export function armorStarFactor(star, body, head, arm) {
   if (!usesGearGap(star)) return 1;
   const gap = (3 * deficit(star, body) + deficit(star, head) + deficit(star, arm)) / 5;
-  // 胴60%、頭と腕各20%。端数は両隣の倍率を幾何補間する。
-  if (gap === 2) return 3;
+  // 胴60%、頭と腕各20%。3部位すべてが2★以上不足した時だけ追加で厳しくする。
+  // 一部を更新した後の補正は、従来の1.05〜3倍の幾何補間を保つ。
+  if (gap === 2) return 4.5;
   return gap <= 1 ? 1.05 ** gap : 1.05 * (3 / 1.05) ** (gap - 1);
 }
