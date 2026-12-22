@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle,afterBattle} from '../js/dungeon.js';
-import {monsterSpriteUrl} from '../js/ui/enemy-sprite.js';
+import {monsterSpriteUrl,enemySpriteUrl} from '../js/ui/enemy-sprite.js';
 import {catalogMonsters} from '../js/monster-catalog.js';
 import {monsterCatalogView,monsterCatalogDetail} from '../js/ui/monster-catalog-view.js';
 import {makeRare,rareSpecies,rareTurn,rareHit,addRareEncounter,rareDefeat,delayOpeningEscape} from '../js/rare-species.js';
@@ -48,7 +48,7 @@ test('配置、出現率境界、8体上限、戦闘番号単位の再抽選防�
     if(e){
       assert.equal(e.star,node.rank);
       ids.add(e.monsterId);
-      assert.ok(existsSync(new URL(monsterSpriteUrl(e.monsterId))));
+      assert.equal(enemySpriteUrl(node.id,e.monsterId),monsterSpriteUrl(e.monsterId));
       assert.ok(!catalogMonsters(data).some(m=>m.id===e.monsterId));
     }
     for (const rate of [0,.079999,.08,.99]) {
@@ -69,6 +69,18 @@ test('配置、出現率境界、8体上限、戦闘番号単位の再抽選防�
   for (const extra of [{},{rareVersion:1,training:true}]) {
     addRareEncounter({...extra,dungeonId:sites[0].id},[{}],()=> 'normal',()=>assert.fail());
   }
+});
+
+test('希少種12種の画像は基準Dの48px透過PNGで、図鑑と戦闘の画像を共用する',()=>{
+  const images=new Set();
+  for (const {id} of rareSpecies) {
+    const url=new URL(monsterSpriteUrl(id));
+    assert.ok(url.pathname.endsWith('/'+id+'.png'),id);
+    const png=readFileSync(url);
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20),png[24],png[25]],[48,48,8,6],id);
+    images.add(png.toString('base64'));
+  }
+  assert.equal(images.size,12);
 });
 
 test('全★の報酬表、素材の重複と数量、等級下限、追加AP',()=>{
