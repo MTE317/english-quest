@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { catalogMonsters } from '../js/monster-catalog.js';
-import { catalogEnemyProfiles } from '../js/monster-catalog-details.js';
+import { battleEnemyDetail } from '../js/ui/battle-enemy-detail.js';
+import { catalogEnemyProfiles, enemyAffinityGroups } from '../js/monster-catalog-details.js';
 import { pinEnemyStatPreview, encounterStatsForRun } from '../js/encounter-stat-preview.js';
 import { makeEncounter } from '../js/encounter.js';
-import { elementMul, enemyStatusChance, makeEnemy } from '../js/battle.js';
+import { createEnemyCountDebugSession } from '../js/debug-battle.js';
+import { elementMul, enemyStatusChance, makeEnemy, skillAffinityTargets } from '../js/battle.js';
 import { seededRng } from './helpers.js';
 
 const data = await loadLiveData();
@@ -71,4 +73,43 @@ test('★1〜7の配置先別に通常戦の実HPと図鑑のHPを一致させ�
     }
   }
   assert.equal(stars.size, 7);
+});
+
+test('全公開種で図鑑と敵詳細の基礎相性を戦闘計算と照合する', () => {
+  const rates = {strongWeak:2, weak:1.5, normal:1, resist:.5, immune:0};
+  for (const monster of catalogMonsters(data)) {
+    const game = {catalog:{defeats:{[monster.id]:3}}};
+    const enemy = makeEnemy(data, monster.id);
+    const detail = battleEnemyDetail(data, game, enemy);
+    const catalog = enemyAffinityGroups(data, game, {...monster,boss:monster.isBoss}, {elements:true,statuses:true});
+    assert.deepEqual(detail.groups, catalog.groups, monster.id);
+    assert.deepEqual(detail.statusGroups, catalog.statusGroups, monster.id);
+    for (const [id,element] of data.elements) {
+      if (id === 'none') continue;
+      const key = Object.keys(rates).find(k=>detail.groups[k].includes(element.name));
+      assert.equal(rates[key], elementMul(data, enemy, id), monster.id+' '+id);
+    }
+    for (const [id,status] of data.statusEffects) {
+      const key = Object.keys(rates).find(k=>detail.statusGroups[k].includes(status.name));
+      const base = enemy.boss ? data.balance.battle_formulas.boss_status_mul : 1;
+      assert.equal(rates[key] * .1 * base, enemyStatusChance(data, enemy, 1, id, .1), monster.id+' '+id);
+    }
+  }
+});
+
+test('現行の炎弾と氷槍で、サラマンダーの無効・大弱点を開示条件に応じて予告する',()=>{
+  const {game,run:{battle}}=createEnemyCountDebugSession(data,{count:5,stoneId:'00',weaknessPreview:true});
+  const id=battle.enemies[1].monsterId;
+  assert.equal(id,'fire_lizard');
+  const preview=skillId=>skillAffinityTargets(data,game,battle,battle.turn.i,{type:'skill',skillId},[1]).get(1);
+  const fire='V2-black_mage-A01', ice='V2-black_mage-A02';
+  game.catalog.defeats={[id]:1};
+  assert.equal(preview(fire),'immune');
+  assert.equal(preview(ice),undefined);
+  game.catalog.defeats[id]=2;
+  assert.equal(preview(ice),'strongWeak');
+  game.catalog.defeats[id]=0;
+  game.catalog.affinities[id]={industryElements:true};
+  assert.equal(preview(fire),'immune');
+  assert.equal(preview(ice),'strongWeak');
 });

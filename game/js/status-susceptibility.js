@@ -1,5 +1,5 @@
 // 戦闘と同じ付与率を基準にした、通常時の状態異常のかかりやすさ。
-import { allyStatusChance } from './battle.js?v=ultimate-rarity-2';
+import { allyStatusChance } from './battle.js?v=enemy-affinities-1';
 import { computeStats } from './character.js?v=ultimate-rarity-2';
 
 export const STATUS_SUSCEPTIBILITY = Object.freeze([

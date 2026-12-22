@@ -1,7 +1,7 @@
 import { monsterLurePatternWeight } from './alchemy-v2.js?v=player-support-1';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=ultimate-rarity-2';
+import { makeEnemy } from './battle.js?v=enemy-affinities-1';
 import { affixSum } from './character.js?v=ultimate-rarity-2';
 import { memberMods } from './growth.js?v=ultimate-rarity-2';
 import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';

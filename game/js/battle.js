@@ -170,7 +170,7 @@ const chance = (b, p) => rand(b) < p;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 // Side-specific status strength and shared final rate policy (candidate B).
 export { statusValueFor, statusBaseRateFor } from './status-balance.js';
-const STATUS_TIERS = Object.freeze({ '★': 2, '◎': 1.5, '〇': 1, '△': 0.5, '×': 0 });
+export const STATUS_TIERS = Object.freeze({ '★': 2, '◎': 1.5, '〇': 1, '△': 0.5, '×': 0 });
 
 /** 全状態異常・弱体の味方側付与率。耐性100%は完全無効。 */
 export function allyStatusChance(data, game, b, i, id, rate, stats = battleStats(data, game, b, i)) {
@@ -188,11 +188,18 @@ export function allyStatusChance(data, game, b, i, id, rate, stats = battleStats
     * (1 - (activeCommandGuard(b,i)?.statusCut??0));
 }
 
+// 一時的な行動阻害ガードやボス補正を適用する前の基礎相性。
+export function enemyStatusTier(data, enemy, id) {
+  if (enemy.boss && f(data, 'boss_status_immune').includes(id)) return '×';
+  return enemy.statusAffinity?.[id] ?? '〇';
+}
+
 /** 敵側の状態異常・能力弱体の共通付与率。 */
 export function enemyStatusChance(data, enemy, round, id, rate, control = false) {
-  let p = rate * (STATUS_TIERS[enemy.statusAffinity?.[id]] ?? 1);
+  const tier = enemyStatusTier(data, enemy, id);
+  if (tier === '×') return 0;
+  let p = rate * (STATUS_TIERS[tier] ?? 1);
   if (enemy.boss) {
-    if (f(data, 'boss_status_immune').includes(id)) return 0;
     if (control) {
       if ((enemy.controlGuardUntil ?? 0) >= round && enemy.controlGuardUntil > 0) return 0;
       p *= f(data, 'boss_control_mul') * 0.5 ** (enemy.statusHits?.[id] ?? 0);
@@ -1937,7 +1944,9 @@ export function skillAffinityTargets(data, game, battle, actor, action, indices)
   for (const index of indices) {
     const enemy = battle.enemies[index];
     if (!enemy || !enemyCanAct(enemy)) continue;
-    const known = knownMonsterAffinities(game, enemy);
+    const id = enemy.monsterId;
+    const unlocked = monsterUnlocks(enemy, game.catalog?.defeats?.[id], game.catalog?.affinities?.[id]);
+    const known = unlocked.elements ? data.elements : knownMonsterAffinities(game, enemy);
     if (!known.size) continue;
     // 複合属性で未判明の属性が残るときは、その属性で耐性を回避できる可能性を残す。
     let unknownChoice = false;

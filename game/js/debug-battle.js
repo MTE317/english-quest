@@ -1,6 +1,6 @@
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
 import { GameSession } from './save.js?v=save-v5-2';
-import { createBattle, makeEnemy } from './battle.js?v=ultimate-rarity-2';
+import { createBattle, makeEnemy } from './battle.js?v=enemy-affinities-1';
 import { floorRow, makeEncounter } from './encounter.js?v=ultimate-rarity-2';
 import { seededRng } from './dungeon.js?v=region-warps-1';
 import { maxHp, maxMp } from './character.js?v=ultimate-rarity-2';
@@ -50,11 +50,11 @@ export function createEnemyCountDebugSession(data, { count, stoneId, weaknessPre
   const actor = game.party.findIndex(member => member.job === 'black_mage');
   if (weaknessPreview) {
     const mage = game.party[actor];
-    mage.ap = 100;
-    learnAndEquipSkill(data, mage, 'black_mage_A01');
-    upgradeSkill(data, mage, 'black_mage_A01');
-    learnAndEquipSkill(data, mage, 'black_mage_A02');
-    learnAndEquipSkill(data, mage, 'black_mage_A04');
+    mage.ap = 200;
+    learnAndEquipSkill(data, mage, 'V2-black_mage-A01');
+    upgradeSkill(data, mage, 'V2-black_mage-A01');
+    learnAndEquipSkill(data, mage, 'V2-black_mage-A02');
+    learnAndEquipSkill(data, mage, 'V2-black_mage-A04');
     learnMonsterElements(game, enemies[0], count === 1 ? ['fire', 'ice'] : ['fire']);
     if (count > 1) learnMonsterElements(game, enemies[1], ['fire']);
   }
