@@ -1,3 +1,5 @@
+import { addRareEncounter } from './rare-species.js';
+import { dropRefreshRole } from './drop-refresh.js?v=equipment-catalog-1';
 import {activeEnemyConceptRevision} from './enemy-concepts.js';
 import { pinEnemyActionCounts } from './enemy-action-order.js';
 import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun } from './alchemy-v2.js?v=player-support-1';
@@ -314,6 +316,8 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision,
       lateRestVersion: 1,
+      ...(data.worldRoutes.encounterRevision==='world-enemy-v4' && rarityFirstActive(data)
+        ? {rareVersion:1,rareRng:Math.imul((seed>>>0)^0xa175d3b9,0x9e3779b1)>>>0} : {}),
       worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...activeWorldEnemyCombatRules(data),
       ...(rarityFirstActive(data) ? {rarityCrystalDrops:crystalDropSnapshot(data),dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
@@ -549,6 +553,9 @@ export function startNextBattle(data, session) {
         enemies: structuredClone(enemies) };
     } else delete run.bossEncounter;
   }
+  if (!bountyFight && !retryBoss && !bounty && !isBossBattle(data,run)) {
+    addRareEncounter(run,enemies,e=>dropRefreshRole(data,e),seededRng(run,'rareRng'));
+  }
   const battle = createBattle(data, session.game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0, horizonMpBudget:run.horizonMpBudget??null });
   if (!run.levelBasedXp&&approach?.experienceSites?.includes(run.dungeonId)&&
      Number.isFinite(approach.experienceMultiplier)&&approach.experienceMultiplier>1&&approach.experienceMultiplier<=2)
@@ -766,6 +773,7 @@ export function afterBattle(data, session, updateTown) {
       }
     }
     if (b.result === 'fled') {
+      recordMonsterDefeats(g,b.enemies.filter(e=>e.rare));
       // 逃走では階・戦闘番号を進めない。通常敵は次の開始時に再抽選し、ボスは保存した編成で再戦。
       if (b.encounterKind==='bounty') {
         run.bounty.state=run.bountyEncounter.state='retry';

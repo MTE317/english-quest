@@ -6,13 +6,13 @@ import { enemyAffinityGroups } from '../monster-catalog-details.js?v=enemy-affin
 export function battleEnemyDetail(data, game, enemy) {
   const id=enemy.monsterId??enemy.id;
   const count=game.catalog?.defeats?.[id]??0;
-  const monster=data.monsters.get(id);
+  const monster=enemy.rare ? enemy : data.monsters.get(id);
   const known=monster?monsterUnlocks(monster,count,game.catalog?.affinities?.[id]):{};
   const t=MONSTER_UNLOCK_THRESHOLDS;
   const basic=count>=t.types && Boolean(monster);
   const skills=count>=t.elements && Boolean(monster);
   const {groups,statusGroups}=enemyAffinityGroups(data,game,enemy,known);
-  const source=enemy.skillProfile?.skills?.length?enemy.skillProfile.skills:
+  const source=enemy.rare ? [{name:'逃走',kind:'escape'},{name:'特殊行動',kind:'special'}] : enemy.skillProfile?.skills?.length?enemy.skillProfile.skills:
     [{name:'通常攻撃',kind:'attack',basic:true,element:enemy.attackElement}];
   const actions=basic?source.filter(s=>skills||s.basic).map(s=>{
     const isAttack=s.kind==='attack'||s.kind==='charge';

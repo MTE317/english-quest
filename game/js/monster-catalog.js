@@ -12,7 +12,7 @@ export function catalogMonsters(data) {
 /** 戦闘画面と詳細ダイアログも図鑑と同じ討伐記録を参照する。 */
 export function monsterBattleVisibility(data, game, enemy) {
   const id = enemy.monsterId ?? enemy.id;
-  const monster = data.monsters.get(id);
+  const monster = enemy.rare ? enemy : data.monsters.get(id);
   if (!monster) return {hp:false,mp:false,types:false};
   const known = monsterUnlocks(monster,game.catalog?.defeats?.[id] ?? 0, game.catalog?.affinities?.[id]);
   return {hp:known.hp,mp:known.stats,types:known.types};
