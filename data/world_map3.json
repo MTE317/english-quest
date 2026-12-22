@@ -1953,7 +1953,6 @@
   "stones": [
     {
       "id": "map_stone_9",
-      "name": "ワールドストーン9",
       "entries": [],
       "region": 9,
       "x": 0,
@@ -1961,7 +1960,6 @@
     },
     {
       "id": "map_stone_10",
-      "name": "ワールドストーン10",
       "entries": [],
       "region": 10,
       "x": 3,
@@ -1969,7 +1967,6 @@
     },
     {
       "id": "map_stone_11",
-      "name": "ワールドストーン11",
       "entries": [],
       "region": 11,
       "x": 2,

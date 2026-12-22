@@ -3,10 +3,10 @@ import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer
 import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=ultimate-rarity-2';
+import { loadGameData } from '../gamedata.js?v=region-names-1';
 import { GameSession } from '../save.js?v=save-v5-2';
 import { normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
-import { seededRng } from '../dungeon.js?v=region-warps-1';
+import { seededRng } from '../dungeon.js?v=region-names-1';
 import {
   calendarOf,
 } from '../town.js?v=affix-transfer-1';
@@ -18,8 +18,8 @@ import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=enemy-affinities-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=ultimate-rarity-2';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=enemy-affinities-1';
-import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=habitat-rewards-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=region-names-1';
+import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=region-names-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';

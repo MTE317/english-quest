@@ -79,7 +79,7 @@ test('MAP1の13右からのみストーン4に入り、MAP2/3未踏でも3出口
   {
     let {storage,s}=fixture({unlocked:false});
     assert.deepEqual(worldEntries(data,s.game,'map_stone_4'),[]);
-    assert.throws(()=>go(s,'28'),/このワールドストーン/);
+    assert.throws(()=>go(s,'28'),/この転移石/);
     s.game.worldJourney.visited.push('13');
     go(s,'13','map_stone_origin');
     clear(s);

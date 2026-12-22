@@ -3,7 +3,7 @@ import { itemIcon, materialIcon } from '../ui/item-icons.js?v=affix-transfer-1';
 import { dropIncenseChoices, dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=ultimate-rarity-2';
+import { loadGameData } from '../gamedata.js?v=region-names-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
@@ -15,7 +15,7 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   lateRestStop, restStopGuide, returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=region-warps-1';
+} from '../dungeon.js?v=region-names-1';
 import { backpackSummary, addItem } from '../loot.js?v=affix-transfer-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=ultimate-rarity-2';
 import { createBattleView } from '../ui/battle-view.js?v=enemy-affinities-1';
@@ -34,9 +34,9 @@ import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=affix-transfer-1';
-import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=region-warps-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=region-warps-1';
-import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=region-warps-1';
+import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=region-names-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=region-names-1';
+import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=region-names-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -280,8 +280,8 @@ function map1ExitChoices(routes, run) {
   const choices = exitChoices(routes, session.game, run, run.worldSeason);
   const map = session.game.worldJourney;
   const key = worldNode(routes, run.dungeonId).key;
-  const label = exit => exit.town ? '町へ戻る道' : exit.target.region
-    ? `${exit.target.name}（MAP${exit.target.region}へ）` : exit.target.name;
+  const label = exit => exit.town ? '町へ戻る道' : exit.target.regionName
+    ? `${exit.target.name}（${exit.target.regionName}へ）` : exit.target.name;
   const lure = session.game.items.bounty_lure > 0 ? el('input', { type: 'checkbox' }) : null;
   async function act(exit) {
     if (advancing || session.run !== run || session.readOnly) return;
@@ -336,7 +336,7 @@ function journeyExitActions(run, result) {
   const entries = frontier ? worldEntries(routes, session.game, frontier.id, { includeWarps: routes.worldRoutes.layout !== 'map1' }) : [];
   const entryActions = entries.length ? el('section', { class: 'panel', 'aria-label': '次の地域へ入場' }, entries.map(node => {
     const detail = worldDestinationInfo(routes, node);
-    return el('div', {}, el('h3', {}, `${node.key} ${node.name}`), detail ? el('p', {}, detail) : null,
+    return el('div', {}, el('h3', {}, node.name), detail ? el('p', {}, detail) : null,
       el('button', { type: 'button', class: 'primary', disabled: session.readOnly, onclick: async () => {
         if (advancing || session.run !== run) return;
         advancing = true;
@@ -349,12 +349,13 @@ function journeyExitActions(run, result) {
         } finally { advancing = false; }
       } }, entries.length === 1 ? '先に進む' : `${node.name}へ進む`));
     })) : null;
-  const message = run.worldEntryNotice ?? (frontier ? `${frontier.name}に到着した。${frontier.region ? `MAP${frontier.region}を発見した。${entries.length ? '安全な地点に到着しました。' : '内部は準備中です。'}` : '次の地域は準備中です。'}`
-    : choices.length || routes.worldRoutes.layout ? 'ダンジョンを踏破した。次の道を選ぼう。' : 'ダンジョンを踏破した。');
+  const message = frontier ? frontierNotice(frontier, run.worldEntryNotice)
+    : run.worldEntryNotice ?? (choices.length || routes.worldRoutes.layout ? 'ダンジョンを踏破した。次の道を選ぼう。' : 'ダンジョンを踏破した。');
   return [el('div', { class: 'panel', role: 'status' }, el('p', {}, message),
+    frontier && !entries.length && !frontier.nextArea ? el('p', { class: 'muted small' }, 'この地域の続きは準備中です。') : null,
     frontier?.nextArea ? el('p', { class: 'muted small' }, `次の入口（予定）：${frontier.nextArea.name}（${frontier.nextArea.description}）`) : null),
     !frontier && run.warpShardGained ? el('p', { class: 'panel', role: 'status' },
-      `ワープストーンの欠片を手に入れた。次からは始まりのワールドストーンから${worldNode(routes, run.dungeonId).name}へ直接出発できる。`) : null,
+      `転移石の欠片を手に入れた。次は町から${worldNode(routes, run.dungeonId).name}へ直接出発できる。`) : null,
     routes.worldRoutes.layout ? (frontier ? entryActions : map1ExitChoices(routes, run)) : choices.length ? el('div', { class: 'journey-exits', role: 'group', 'aria-label': 'クリア後の行き先' },
       choices.map(exit => el('button', { type: 'button', disabled: !exit.open,
         onclick: async event => {
@@ -513,7 +514,7 @@ function showRun(result = null, { recovered = false } = {}) {
   const frontier = run.worldFrontier && worldDataForRun(data,run).worldRoutes.stones.find(stone=>stone.id===run.worldFrontier);
   const floorLabel = dungeonFloorLabel(run);
   const head = [
-    frontier?.region ? el('h2', { class: 'choice-title' }, `ワールドマップ ${frontier.region}`)
+    frontier?.regionName ? el('h2', { class: 'choice-title' }, frontier.regionName)
       : el('div', { class: 'choice-title' }, dg.name, floorLabel ? el('small', { class: 'muted' }, `　${floorLabel}`) : null),
     el('div', { class: 'muted small' }, `拾った物 ${backpack}・稼いだお金 ${run.earned.gold}`),
   ];

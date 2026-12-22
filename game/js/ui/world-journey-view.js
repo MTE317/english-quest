@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=region-warps-1';
+import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=region-names-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -58,7 +58,7 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
     const reached = stone ? graph.map.stones.includes(place.id) : graph.map.visited.includes(place.key);
     const group = svgElement('g', { class: `journey-node${stone ? ' stone' : ''}${reached ? ' visited' : ''}${id === currentKey ? ' current' : ''}` });
     group.append(svgElement('rect', { x: p.x - 82, y: p.y - 28, width: 164, height: 56, rx: stone ? 15 : 5 }));
-    group.append(svgElement('text', { x: p.x, y: p.y - 4, 'text-anchor': 'middle' }, !stone && data.worldRoutes.layout && !place.unknown ? `${id} ${place.name}` : place.name));
+    group.append(svgElement('text', { x: p.x, y: p.y - 4, 'text-anchor': 'middle' }, place.name));
     group.append(svgElement('text', { x: p.x, y: p.y + 16, class: 'journey-sub', 'text-anchor': 'middle' }, place.pending ? '未公開' : place.unknown ? '未踏の地' : stone
       ? reached ? 'ワープ解放済み' : '未到達'
       : id === currentKey ? '現在地' : (graph.map.shards ?? []).includes(id) ? '到達済み・欠片あり' : reached ? '到達済み' : '未到達'));
@@ -66,7 +66,7 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
   }
   const routes = edges.map(edge => el('li', {}, `${point(edge.from)?.name} → ${point(edge.to)?.name}（${edge.label}・${!edge.open ? edge.reason : edge.passed ? '通過済み' : '未通過'}）`));
   return el('section', { class: 'panel journey-map' },
-    el('h3', {}, region > 1 ? `MAP${region}の探索の地図` : '探索の地図'), el('p', { class: 'muted small' }, '金色：通った道 ／ 点線：未通過 ／ 赤：閉鎖中'),
+    el('h3', {}, `${regionName(data, region)}の地図`), el('p', { class: 'muted small' }, '金色：通った道 ／ 点線：未通過 ／ 赤：閉鎖中'),
     el('div', { class: 'journey-map-scroll', tabindex: '0', 'aria-label': '地図を左右にスクロール' }, svg),
     el('details', {}, el('summary', {}, '発見した道を一覧で見る'), el('ul', { class: 'journey-route-list' }, routes)));
 }
@@ -105,11 +105,11 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
     season || closed ? el('span', {}, `${season}${closed ? '（季節外）' : ''}`) : null);
   }));
   return el('section', { class: 'journey-departure' },
-    el('h2', { class: 'chapter-title' }, region ? `ワールドマップ ${region}` : 'ワールドマップ'),
-    el('label', {}, 'ワールドマップ', el('select', { class: 'select', 'aria-label': 'ワールドマップ',
+    el('h2', { class: 'chapter-title' }, regionName(data, region)),
+    el('label', {}, '冒険する地域', el('select', { class: 'select', 'aria-label': '冒険する地域',
       onchange: event => onStone(event.target.value),
     }, stones.map(stone => el('option', { value: stone.id, selected: stone.id === selectedStone },
-      `${stone.region ? `MAP${stone.region}：` : ''}${stone.name}`)))),
+      stone.regionName ?? stone.name)))),
     departureAction ? el('div', { class: 'panel departure-plan' },
       el('h3', {}, entries.find(node => node.id === selectedDungeon)?.name ?? '行き先を選択'), departureAction) : null,
     selectedStone !== data.worldRoutes.startStone

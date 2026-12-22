@@ -6,7 +6,7 @@ import { ARMOR_DEFINITION_V1 } from './individual-equipment.js?v=ultimate-rarity
 export function installRegionalCrafting(data, config) {
   if (!config) return;
   const affixQuality = data.map1Crafting.affixQuality;
-  if (config.version !== 1 || !affixQuality) throw Error('MAP2〜5の製作設定に対応していません。');
+  if (config.version !== 1 || !affixQuality) throw Error('地域別の製作設定に対応していません。');
 
   const nodes = data.worldRoutes.nodes.filter(node => !node.pending && !data.map1Crafting.sites.has(node.id));
   const sites = new Set(nodes.map(node => node.id));

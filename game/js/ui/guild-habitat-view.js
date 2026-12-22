@@ -1,10 +1,10 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=ultimate-rarity-2';
-import { worldNode } from '../world-journey.js?v=region-warps-1';
+import { regionName, worldNode } from '../world-journey.js?v=region-names-1';
 import { enemySpriteUrl } from './enemy-sprite.js?v=job-arena-2';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=equipment-catalog-1';
 import { monsterCatalogDetail } from './monster-catalog-view.js?v=enemy-affinities-1';
-import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=habitat-rewards-1';
+import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=region-names-1';
 import { MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
@@ -45,11 +45,11 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     const open = state.rewardMapOpen?.[region] ?? ready > 0;
     render(regionPanel, el('details', { class: 'habitat-reward-details', open,
       ontoggle: event => { (state.rewardMapOpen ??= {})[region] = event.currentTarget.open; } },
-      el('summary', {}, el('strong', {}, 'MAP' + region + '・全体の調査報酬'),
+      el('summary', {}, el('strong', {}, regionName(data, region) + 'の調査報酬'),
         ready ? el('span', { class: 'habitat-reward-badge' }, '受取可能 ' + ready + '件') : null),
       el('p', { class: 'small muted' }, '購入済みの生息情報で達成した地点が集計対象です。'),
-      rewardGroup(data, rows, onClaim, 'MAP' + region + ' 達成報酬'),
-      rewardState.world ? rewardGroup(data, [rewardState.world], onClaim, '全MAP 達成報酬', 'MAP') : null));
+      rewardGroup(data, rows, onClaim, regionName(data, region) + 'の達成報酬'),
+      rewardState.world ? rewardGroup(data, [rewardState.world], onClaim, '全地域の達成報酬', '地域') : null));
   }
   const regionOf = offer => String(worldNode(data, offer.id)?.region ?? 1);
   const regions = [...new Set(offers.map(regionOf))].sort((a, b) => Number(a) - Number(b));
@@ -57,12 +57,9 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
   if (!regions.includes(state.region)) state.region = selected ? regionOf(selected) : regions[0];
   const dungeonSelect = el('select', { class: 'select', 'aria-label': '生息情報のダンジョン',
     onchange: event => select(event.target.value) });
-  const regionSelect = el('select', { class: 'select', 'aria-label': 'ワールドマップ', onchange: event => {
+  const regionSelect = el('select', { class: 'select', 'aria-label': '調査する地域', onchange: event => {
     state.region = event.target.value; fillDungeons();
-  } }, regions.map(region => {
-    const stone = data.worldRoutes?.stones.find(stone => String(stone.region ?? 1) === region);
-    return el('option', { value: region, selected: region === state.region }, `MAP${region}${stone ? `：${stone.name}` : ''}`);
-  }));
+  } }, regions.map(region => el('option', { value: region, selected: region === state.region }, regionName(data, region))));
   function fillDungeons() {
     const available = offers.filter(offer => regionOf(offer) === state.region);
     const id = available.find(offer => offer.id === state.dungeon)?.id ?? available[0]?.id;
@@ -126,5 +123,5 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     el('h3', {id:'guild-habitat-title'}, 'ダンジョンの生息情報'),
     el('p', {class:'small muted'}, '発見したダンジョンの生息情報を購入できます。出会った敵は、場所を問わず一覧に反映されます。'),
     offers.length ? [el('div', { class: 'guild-habitat-selectors' },
-      el('label', {}, 'ワールドマップ', regionSelect), el('label', {}, 'ダンジョン', dungeonSelect)), regionPanel, panel] : el('p',{},'購入できるダンジョンはまだありません。'));
+      el('label', {}, '調査する地域', regionSelect), el('label', {}, 'ダンジョン', dungeonSelect)), regionPanel, panel] : el('p',{},'購入できるダンジョンはまだありません。'));
 }

@@ -56,7 +56,8 @@ test('ストーン到着でワープ解放を保存し、回復可能なまま�
   session = new GameSession({ storage });
   assert.equal(session.run.worldFrontier, 'map_stone_2');
   assert.equal(session.run.battle, null);
-  assert.match(session.run.worldEntryNotice, /発見.*ワープ/);
+  assert.equal(session.run.worldEntryNotice, '新たな地域「ヴェルデン地方」を発見した！ヴェルデンの転移石へのワープを解放した。');
+  assert.equal(arrival.message, session.run.worldEntryNotice);
   assert.deepEqual(session.game.party, before);
   assert.ok(session.game.worldJourney.stones.includes('map_stone_2'));
   assert.throws(() => travelWorldExit(data, session, 'right', visit), /出口を選べません/);
@@ -65,6 +66,17 @@ test('ストーン到着でワープ解放を保存し、回復可能なまま�
   assert.equal(session.run.dungeonId, node.id);
   assert.equal(session.run.worldFrontier, undefined);
   assert.match(session.run.worldEntryNotice, /到着/);
+});
+
+test('発見済みの転移石には再訪の到着文だけを表示する', () => {
+  const { session, storage } = fixture();
+  session.game.worldJourney.stones.push('map_stone_2');
+  clear(session);
+  travelWorldExit(data, session, 'forward', session.run.worldVisit);
+  clear(session);
+  const arrival = travelWorldExit(data, session, 'forward', session.run.worldVisit);
+  assert.equal(arrival.discovered, false);
+  assert.equal(new GameSession({ storage }).run.worldEntryNotice, 'ヴェルデンの転移石に到着した。');
 });
 
 test('町につながる方向も一度だけ移動・精算する', () => {
