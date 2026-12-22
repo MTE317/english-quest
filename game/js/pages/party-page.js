@@ -414,7 +414,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         const enabled = changedSkills.filter(({ reason }) => !reason).map(({ skill }) => skill.name);
         const restoresJobSkill = changedSkills.some(({ skill, reason }) =>
           !reason && blockedJobSkills.some(blocked => blocked.skill.id === skill.id));
-        const improvesWeapon = offWeapon.some(({skill}) =>
+        const improvesWeapon = prioritizeJobSkills && offWeapon.some(({skill}) =>
           !skillWeaponBlock(data, candidate, skill) && equippedProficiency(data, candidate, skill) === 1);
         if (!changes.length || (prioritizeJobSkills && !restoresJobSkill && !improvesWeapon)) {
           recommendationError.textContent = prioritizeJobSkills
