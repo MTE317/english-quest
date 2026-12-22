@@ -82,9 +82,9 @@ function manaCandidate(data, star, role) {
 
 export function refreshEssenceRow(data,monsterId,star,role) {
   const old=data.monsterMaterialDrops?.drops.get(monsterId);
-  const family=data.essenceDefs?.get(old?.essence)?.essenceFamily;
+  const family=data.monsters.get(monsterId)?.essenceFamily ?? data.essenceDefs?.get(old?.essence)?.essenceFamily;
   if(!family)return null;
-  const key=role==='normal'&&old.role==='seasonal'?'seasonal':role;
+  const key=role==='normal'&&old?.role==='seasonal'?'seasonal':role;
   const [chance,count]=data.balance.loot_refresh.essenceRefresh.drops[key];
   return {id:essenceGradeId(family,essenceGrade(star)),chance,min:count,max:count};
 }

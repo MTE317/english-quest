@@ -1,4 +1,4 @@
-import { manaMaterialId } from './drop-refresh-materials.js?v=mana-drop-rate-1';
+import { manaMaterialId } from './drop-refresh-materials.js?v=frostoria-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 import { maxHp, maxMp } from './character.js?v=ultimate-rarity-2';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';

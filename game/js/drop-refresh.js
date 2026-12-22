@@ -1,7 +1,7 @@
 import { WEAPON_LINEUP, commonWeaponAvailable } from './common-weapon-drops.js';
 import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
 import { dropMintDefinition } from './drop-refresh-lineup.js?v=ultimate-rarity-2';
-import { NAMED_DROP_GENERATION, namedDropRate, usesNamedRates } from './drop-refresh-named.js?v=ultimate-rarity-2';
+import { NAMED_DROP_GENERATION, namedDropRate, usesNamedRates } from './drop-refresh-named.js?v=frostoria-1';
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ultimate-rarity-2';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
 import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=ultimate-rarity-2';

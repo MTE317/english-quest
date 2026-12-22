@@ -1,0 +1,1604 @@
+{
+  "entryStone": "map_stone_6",
+  "entries": [
+    "46"
+  ],
+  "nodes": [
+    {
+      "key": "46",
+      "id": "map6_glacier_trail",
+      "region": 6,
+      "name": "氷河の獣道",
+      "rank": 4,
+      "source": "moonlit_lake",
+      "level": 32,
+      "x": 1,
+      "y": 1,
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "48"
+        },
+        {
+          "direction": "forward",
+          "to": "47"
+        }
+      ],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map6_valro",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardGold": 12000,
+          "rewardStar": 4,
+          "referenceId": "map6_lunak"
+        }
+      ],
+      "sections": [
+        {
+          "id": "46a",
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "battles": 2,
+          "pool": [
+            "map6_lunak",
+            "map6_serau",
+            "map6_fenri",
+            "map6_pilra"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 65
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "46a-1", "count": 1, "weight": 10, "enemies": [ "map6_lunak" ], "seasonal_variants": {} },
+              { "id": "46a-2", "count": 1, "weight": 8, "enemies": [ "map6_serau" ], "seasonal_variants": {} },
+              { "id": "46a-3", "count": 1, "weight": 8, "enemies": [ "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "46a-4", "count": 1, "weight": 9, "enemies": [ "map6_pilra" ], "seasonal_variants": {} },
+              { "id": "46a-5", "count": 2, "weight": 14, "enemies": [ "map6_lunak", "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "46a-6", "count": 2, "weight": 10, "enemies": [ "map6_serau", "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "46a-7", "count": 2, "weight": 12, "enemies": [ "map6_lunak", "map6_pilra" ], "seasonal_variants": {} },
+              { "id": "46a-8", "count": 2, "weight": 9, "enemies": [ "map6_serau", "map6_pilra" ], "seasonal_variants": {} },
+              { "id": "46a-9", "count": 2, "weight": 12, "enemies": [ "map6_fenri", "map6_pilra" ], "seasonal_variants": {} },
+              { "id": "46a-10", "count": 2, "weight": 8, "enemies": [ "map6_lunak", "map6_serau" ], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "46b",
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "battles": 2,
+          "pool": [
+            "map6_serau",
+            "map3_palace_glacien",
+            "map6_fenri",
+            "map6_pilra"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 65
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "46b-1", "count": 1, "weight": 8, "enemies": [ "map6_serau" ], "seasonal_variants": {} },
+              { "id": "46b-2", "count": 1, "weight": 10, "enemies": [ "map3_palace_glacien" ], "seasonal_variants": {} },
+              { "id": "46b-3", "count": 1, "weight": 8, "enemies": [ "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "46b-4", "count": 1, "weight": 9, "enemies": [ "map6_pilra" ], "seasonal_variants": {} },
+              { "id": "46b-5", "count": 2, "weight": 11, "enemies": [ "map6_serau", "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "46b-6", "count": 2, "weight": 14, "enemies": [ "map3_palace_glacien", "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "46b-7", "count": 2, "weight": 10, "enemies": [ "map6_serau", "map6_pilra" ], "seasonal_variants": {} },
+              { "id": "46b-8", "count": 2, "weight": 12, "enemies": [ "map3_palace_glacien", "map6_pilra" ], "seasonal_variants": {} },
+              { "id": "46b-9", "count": 2, "weight": 10, "enemies": [ "map6_fenri", "map6_pilra" ], "seasonal_variants": {} },
+              { "id": "46b-10", "count": 2, "weight": 8, "enemies": [ "map6_serau", "map3_palace_glacien" ], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "47",
+      "id": "map6_azure_cave",
+      "region": 6,
+      "name": "蒼氷の竜洞",
+      "rank": 6,
+      "source": "crystal_hollow",
+      "level": 54,
+      "x": 1,
+      "y": 2,
+      "battles": 5,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_12",
+          "requiresFinalBoss": true
+        }
+      ],
+      "bossId": "map6_gracil",
+      "fixedBattles": {
+        "5": {
+          "id": "47-boss-5",
+          "boss": "map6_gracil",
+          "label": "地域ボス",
+          "enemies": [
+            "map6_gracil"
+          ],
+          "displayOrder": [
+            "map6_gracil"
+          ]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "47a",
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "battles": 2,
+          "pool": [
+            "map6_serau",
+            "map6_grade",
+            "map6_turim",
+            "map6_fenri"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 65
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "47a-1", "count": 1, "weight": 12, "enemies": [ "map6_serau" ], "seasonal_variants": {} },
+              { "id": "47a-2", "count": 1, "weight": 8, "enemies": [ "map6_grade" ], "seasonal_variants": {} },
+              { "id": "47a-3", "count": 1, "weight": 11, "enemies": [ "map6_turim" ], "seasonal_variants": {} },
+              { "id": "47a-4", "count": 1, "weight": 4, "enemies": [ "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "47a-5", "count": 2, "weight": 13, "enemies": [ "map6_serau", "map6_grade" ], "seasonal_variants": {} },
+              { "id": "47a-6", "count": 2, "weight": 9, "enemies": [ "map6_grade", "map6_turim" ], "seasonal_variants": {} },
+              { "id": "47a-7", "count": 2, "weight": 9, "enemies": [ "map6_grade", "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "47a-8", "count": 2, "weight": 14, "enemies": [ "map6_serau", "map6_turim" ], "seasonal_variants": {} },
+              { "id": "47a-9", "count": 2, "weight": 14, "enemies": [ "map6_serau", "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "47a-10", "count": 2, "weight": 6, "enemies": [ "map6_turim", "map6_fenri" ], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "47b",
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "battles": 2,
+          "pool": [
+            "map6_grade",
+            "map6_elvi",
+            "map3_trench_reference_mola",
+            "map6_fenri"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 30,
+              "2": 70
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "47b-1", "count": 1, "weight": 8, "enemies": [ "map6_grade" ], "seasonal_variants": {} },
+              { "id": "47b-2", "count": 1, "weight": 17, "enemies": [ "map6_elvi" ], "seasonal_variants": {} },
+              { "id": "47b-3", "count": 1, "weight": 5, "enemies": [ "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "47b-4", "count": 2, "weight": 8, "enemies": [ "map6_grade", "map3_trench_reference_mola" ], "seasonal_variants": {} },
+              { "id": "47b-5", "count": 2, "weight": 15, "enemies": [ "map6_elvi", "map3_trench_reference_mola" ], "seasonal_variants": {} },
+              { "id": "47b-6", "count": 2, "weight": 7, "enemies": [ "map3_trench_reference_mola", "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "47b-7", "count": 2, "weight": 9, "enemies": [ "map6_grade", "map6_fenri" ], "seasonal_variants": {} },
+              { "id": "47b-8", "count": 2, "weight": 15, "enemies": [ "map6_grade", "map6_elvi" ], "seasonal_variants": {} },
+              { "id": "47b-9", "count": 2, "weight": 16, "enemies": [ "map6_elvi", "map6_fenri" ], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "48",
+      "id": "map6_crystal_mine",
+      "region": 6,
+      "name": "霜晶の鉱窟",
+      "rank": 7,
+      "source": "drowned_city",
+      "level": 64,
+      "x": 0,
+      "y": 2,
+      "battles": 4,
+      "exits": [],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "48a",
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "battles": 2,
+          "pool": [
+            "map6_valg",
+            "map6_ryum",
+            "map6_shurei",
+            "map6_ardock"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "48a-1", "count": 1, "weight": 12, "enemies": [ "map6_valg" ], "seasonal_variants": {} },
+              { "id": "48a-2", "count": 1, "weight": 12, "enemies": [ "map6_ryum" ], "seasonal_variants": {} },
+              { "id": "48a-3", "count": 1, "weight": 15, "enemies": [ "map6_shurei" ], "seasonal_variants": {} },
+              { "id": "48a-4", "count": 1, "weight": 11, "enemies": [ "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "48a-5", "count": 2, "weight": 4, "enemies": [ "map6_valg", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "48a-6", "count": 2, "weight": 4, "enemies": [ "map6_valg", "map6_ryum" ], "seasonal_variants": {} },
+              { "id": "48a-7", "count": 2, "weight": 13, "enemies": [ "map6_shurei", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "48a-8", "count": 2, "weight": 13, "enemies": [ "map6_ryum", "map6_shurei" ], "seasonal_variants": {} },
+              { "id": "48a-9", "count": 2, "weight": 3, "enemies": [ "map6_ryum", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "48a-10", "count": 2, "weight": 13, "enemies": [ "map6_valg", "map6_shurei" ], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "48b",
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "battles": 2,
+          "pool": [
+            "map6_ryum",
+            "map6_shurei",
+            "eq3_sealed_golem",
+            "map6_ardock"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "48b-1", "count": 1, "weight": 13, "enemies": [ "map6_ryum" ], "seasonal_variants": {} },
+              { "id": "48b-2", "count": 1, "weight": 13, "enemies": [ "map6_shurei" ], "seasonal_variants": {} },
+              { "id": "48b-3", "count": 1, "weight": 13, "enemies": [ "eq3_sealed_golem" ], "seasonal_variants": {} },
+              { "id": "48b-4", "count": 1, "weight": 11, "enemies": [ "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "48b-5", "count": 2, "weight": 13, "enemies": [ "map6_ryum", "map6_shurei" ], "seasonal_variants": {} },
+              { "id": "48b-6", "count": 2, "weight": 15, "enemies": [ "map6_shurei", "eq3_sealed_golem" ], "seasonal_variants": {} },
+              { "id": "48b-7", "count": 2, "weight": 12, "enemies": [ "map6_shurei", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "48b-8", "count": 2, "weight": 4, "enemies": [ "map6_ryum", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "48b-9", "count": 2, "weight": 3, "enemies": [ "eq3_sealed_golem", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "48b-10", "count": 2, "weight": 3, "enemies": [ "map6_ryum", "eq3_sealed_golem" ], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bountyEscorts": {
+    "46|map6_valro|2|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "46|map6_valro|2|all|1": [
+      [
+        [
+          "map6_lunak"
+        ],
+        100
+      ]
+    ],
+    "46|map6_valro|4|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "46|map6_valro|4|all|1": [
+      [
+        [
+          "map3_palace_glacien"
+        ],
+        100
+      ]
+    ]
+  },
+  "enemies": {
+    "map6_lunak": {
+      "name": "霜牙のルーナク",
+      "types": [
+        "beast"
+      ],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": [
+        "fire",
+        "slash"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "◎",
+        "freeze": "△"
+      },
+      "profiles": {
+        "4": {
+          "level": 32,
+          "hp": 2510,
+          "str": 1320,
+          "mag": 736,
+          "def": 40,
+          "res": 39,
+          "spd": 249,
+          "mp": 15,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "霜牙の噛みつき",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 62,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "quick",
+          "name": "雪原の急襲",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.23,
+          "weight": 26,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "highestHpRatio"
+        },
+        {
+          "id": "ice",
+          "name": "霜の息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.74,
+          "weight": 12,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 66,
+      "baseAp": 14,
+      "essenceFamily": "beast_dragon"
+    },
+    "map6_serau": {
+      "name": "氷羽のセラウ",
+      "types": [
+        "bird"
+      ],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": [
+        "fire",
+        "thunder"
+      ],
+      "resist": [
+        "ice",
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "△",
+        "silence": "◎"
+      },
+      "profiles": {
+        "4": {
+          "level": 34,
+          "hp": 2280,
+          "str": 605,
+          "mag": 1172,
+          "def": 31,
+          "res": 56,
+          "spd": 219,
+          "mp": 22,
+          "actionCount": 1
+        },
+        "6": {
+          "level": 53,
+          "hp": 3640,
+          "str": 1035,
+          "mag": 1960,
+          "def": 51,
+          "res": 90,
+          "spd": 321,
+          "mp": 35,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷羽弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 52,
+          "mp": 0,
+          "cooldown": 0,
+          "silenceFallback": {
+            "id": "strike",
+            "name": "体当たり",
+            "kind": "attack",
+            "element": "blunt",
+            "power": 0.75,
+            "targets": 1
+          }
+        },
+        {
+          "id": "freeze",
+          "name": "凍羽の息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.7,
+          "weight": 32,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.3
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "peck",
+          "name": "氷嘴突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.05,
+          "weight": 16,
+          "mp": 1,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 64,
+      "baseAp": 13,
+      "essenceFamily": "ice"
+    },
+    "map6_fenri": {
+      "name": "霜耳のフェンリ",
+      "types": [
+        "beast"
+      ],
+      "role": "normal",
+      "tactic": "群体",
+      "weak": [
+        "pierce"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [
+        "fire"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "◎",
+        "freeze": "△"
+      },
+      "profiles": {
+        "4": {
+          "level": 31,
+          "hp": 1830,
+          "str": 954,
+          "mag": 680,
+          "def": 32,
+          "res": 33,
+          "spd": 243,
+          "mp": 14,
+          "actionCount": 1
+        },
+        "6": {
+          "level": 51,
+          "hp": 3230,
+          "str": 1600,
+          "mag": 1190,
+          "def": 52,
+          "res": 57,
+          "spd": 344,
+          "mp": 24,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雪兎の蹴り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.91,
+          "weight": 74,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "snow",
+          "name": "雪煙の氷粒",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.43,
+          "weight": 26,
+          "mp": 2,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "baseExp": 49,
+      "baseAp": 10,
+      "essenceFamily": "beast_dragon"
+    },
+    "map6_pilra": {
+      "name": "雪嘴のピルラ",
+      "types": [
+        "bird"
+      ],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": [
+        "thunder",
+        "slash"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "★",
+        "freeze": "△"
+      },
+      "profiles": {
+        "4": {
+          "level": 35,
+          "hp": 2190,
+          "str": 1180,
+          "mag": 754,
+          "def": 36,
+          "res": 42,
+          "spd": 205,
+          "mp": 16,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雪嘴突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.02,
+          "weight": 62,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "aim",
+          "name": "嘴針の狙い撃ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.38,
+          "weight": 26,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "highestHpRatio"
+        },
+        {
+          "id": "ice",
+          "name": "霜粒の吐息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.84,
+          "weight": 12,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 60,
+      "baseAp": 12,
+      "essenceFamily": "wing_bug"
+    },
+    "map6_grade": {
+      "name": "霜甲のグレード",
+      "types": [
+        "golem"
+      ],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": [
+        "fire",
+        "earth"
+      ],
+      "resist": [
+        "slash",
+        "pierce",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎",
+        "freeze": "△",
+        "toxic": "×"
+      },
+      "profiles": {
+        "6": {
+          "level": 55,
+          "hp": 4980,
+          "str": 1660,
+          "mag": 1290,
+          "def": 101,
+          "res": 68,
+          "spd": 255,
+          "mp": 28,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "霜盾打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.98,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "guard",
+          "name": "晶盾の護り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "effect": {
+            "intercepts": 1
+          },
+          "when": {
+            "excludeEnemyIds": [
+              "map6_grade",
+              "map6_ryum",
+              "map6_ardock",
+              "eq3_sealed_golem"
+            ],
+            "uncoveredTarget": true
+          }
+        },
+        {
+          "id": "ice",
+          "name": "氷晶の散弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.53,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 132,
+      "baseAp": 32,
+      "essenceFamily": "machine"
+    },
+    "map6_elvi": {
+      "name": "氷葬のエルヴィ",
+      "types": [
+        "spirit"
+      ],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": [
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [
+        "fire"
+      ],
+      "immune": [
+        "ice"
+      ],
+      "statusAffinity": {
+        "freeze": "△",
+        "silence": "◎",
+        "weaken": "◎"
+      },
+      "profiles": {
+        "6": {
+          "level": 54,
+          "hp": 3460,
+          "str": 1025,
+          "mag": 1900,
+          "def": 48,
+          "res": 84,
+          "spd": 326,
+          "mp": 38,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "凍気弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.91,
+          "weight": 49,
+          "mp": 0,
+          "cooldown": 0,
+          "silenceFallback": {
+            "id": "strike",
+            "name": "体当たり",
+            "kind": "attack",
+            "element": "blunt",
+            "power": 0.75,
+            "targets": 1
+          }
+        },
+        {
+          "id": "freeze",
+          "name": "氷葬の鎖",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.55,
+          "weight": 36,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.42
+            }
+          ],
+          "maxUses": 3,
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "scatter",
+          "name": "白霜の飛礫",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.56,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 115,
+      "baseAp": 28,
+      "essenceFamily": "spirit"
+    },
+    "map6_turim": {
+      "name": "氷角のトゥリム",
+      "types": [
+        "beast"
+      ],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": [
+        "fire",
+        "slash"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "freeze": "△"
+      },
+      "profiles": {
+        "6": {
+          "level": 56,
+          "hp": 4840,
+          "str": 2110,
+          "mag": 1410,
+          "def": 74,
+          "res": 61,
+          "spd": 298,
+          "mp": 26,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷角打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.07,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "氷角の突進",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.3,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "ice",
+          "name": "冷気の吐息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.95,
+          "weight": 17,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 140,
+      "baseAp": 33,
+      "essenceFamily": "beast_dragon"
+    },
+    "map6_valg": {
+      "name": "氷鎧のヴァルグ",
+      "types": [
+        "giant"
+      ],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": [
+        "thunder"
+      ],
+      "resist": [
+        "slash",
+        "pierce",
+        "ice"
+      ],
+      "strongWeak": [
+        "fire"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "freeze": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 64,
+          "hp": 6830,
+          "str": 3580,
+          "mag": 2130,
+          "def": 128,
+          "res": 70,
+          "spd": 336,
+          "mp": 30,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷鎧の拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.03,
+          "weight": 53,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "氷壁砕き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.35,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "fortify",
+          "name": "氷鎧の結晶化",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "weight": 12,
+          "mp": 2,
+          "cooldown": 3,
+          "stat": "def",
+          "rate": 0.2,
+          "turns": 3,
+          "when": {
+            "targetNotBuffed": "def"
+          }
+        },
+        {
+          "id": "ice",
+          "name": "氷気の放射",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.84,
+          "weight": 10,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 175,
+      "baseAp": 42,
+      "essenceFamily": "earth"
+    },
+    "map6_ryum": {
+      "name": "氷核のリューム",
+      "types": [
+        "golem"
+      ],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": [
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [
+        "ice"
+      ],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎",
+        "toxic": "×"
+      },
+      "profiles": {
+        "7": {
+          "level": 65,
+          "hp": 6420,
+          "str": 3250,
+          "mag": 2010,
+          "def": 124,
+          "res": 76,
+          "spd": 330,
+          "mp": 34,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷核打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.93,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "guard",
+          "name": "氷核の護り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 32,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "effect": {
+            "intercepts": 1
+          },
+          "when": {
+            "excludeEnemyIds": [
+              "map6_grade",
+              "map6_ryum",
+              "map6_ardock",
+              "eq3_sealed_golem"
+            ],
+            "uncoveredTarget": true
+          }
+        },
+        {
+          "id": "ice",
+          "name": "氷片投射",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.9,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 168,
+      "baseAp": 42,
+      "essenceFamily": "machine"
+    },
+    "map6_shurei": {
+      "name": "氷晶のシュレイ",
+      "types": [
+        "spirit"
+      ],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": [
+        "fire",
+        "blunt"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "★",
+        "weaken": "◎",
+        "freeze": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 66,
+          "hp": 5020,
+          "str": 1900,
+          "mag": 3850,
+          "def": 49,
+          "res": 112,
+          "spd": 396,
+          "mp": 45,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷晶弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 1.02,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0,
+          "silenceFallback": {
+            "id": "strike",
+            "name": "体当たり",
+            "kind": "attack",
+            "element": "blunt",
+            "power": 0.75,
+            "targets": 1
+          }
+        },
+        {
+          "id": "lance",
+          "name": "氷柱の穿光",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 1.31,
+          "weight": 22,
+          "mp": 4,
+          "cooldown": 2
+        },
+        {
+          "id": "fan",
+          "name": "晶霜の散射",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.68,
+          "weight": 18,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "baseExp": 158,
+      "baseAp": 39,
+      "essenceFamily": "ice"
+    },
+    "map6_ardock": {
+      "name": "凍盤のアルドック",
+      "types": [
+        "beast"
+      ],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": [
+        "fire",
+        "pierce"
+      ],
+      "resist": [
+        "slash",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "◎",
+        "freeze": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 62,
+          "hp": 5750,
+          "str": 3030,
+          "mag": 2090,
+          "def": 112,
+          "res": 64,
+          "spd": 355,
+          "mp": 29,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "凍盤の頭突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.95,
+          "weight": 58,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "guard",
+          "name": "凍盤の庇い",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 24,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "effect": {
+            "intercepts": 1
+          },
+          "when": {
+            "excludeEnemyIds": [
+              "map6_grade",
+              "map6_ryum",
+              "map6_ardock",
+              "eq3_sealed_golem"
+            ],
+            "uncoveredTarget": true,
+            "targetHpAtMost": 75
+          }
+        },
+        {
+          "id": "ice",
+          "name": "凍石の破片",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.93,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 148,
+      "baseAp": 36,
+      "essenceFamily": "beast_dragon"
+    },
+    "map6_valro": {
+      "name": "氷牙のヴァルロ",
+      "types": [
+        "beast"
+      ],
+      "role": "bounty",
+      "tactic": "強襲",
+      "weak": [
+        "fire",
+        "slash"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "×",
+        "bind": "◎",
+        "burn": "◎",
+        "petrify": "×",
+        "doom": "×",
+        "sleep": "△",
+        "paralysis": "△",
+        "fear": "△",
+        "stun": "△"
+      },
+      "profiles": {
+        "4": {
+          "level": 39,
+          "hp": 19500,
+          "str": 1620,
+          "mag": 1320,
+          "def": 68,
+          "res": 59,
+          "spd": 150,
+          "mp": 30,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷牙の噛みつき",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.95,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "frost",
+          "name": "凍牙の吐息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.68,
+          "weight": 24,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.32
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "charge",
+          "name": "氷原の猛襲",
+          "kind": "charge",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.55,
+          "weight": 18,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "fast",
+          "name": "白狼の追撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.16,
+          "weight": 10,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 198,
+      "baseAp": 42,
+      "essenceFamily": "beast_dragon"
+    },
+    "map6_gracil": {
+      "name": "氷竜グラシル",
+      "types": [
+        "dragon"
+      ],
+      "role": "boss",
+      "tactic": "属性魔法",
+      "weak": [
+        "fire",
+        "thunder"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [
+        "ice"
+      ],
+      "statusAffinity": {
+        "freeze": "×",
+        "silence": "〇",
+        "bleed": "◎",
+        "burn": "◎",
+        "petrify": "×",
+        "doom": "×",
+        "sleep": "△",
+        "paralysis": "△",
+        "fear": "△",
+        "stun": "△"
+      },
+      "profiles": {
+        "6": {
+          "level": 60,
+          "hp": 35900,
+          "str": 1770,
+          "mag": 3000,
+          "def": 91,
+          "res": 87,
+          "spd": 216,
+          "mp": 68,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷竜の氷弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.75,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0,
+          "silenceFallback": {
+            "id": "strike",
+            "name": "体当たり",
+            "kind": "attack",
+            "element": "blunt",
+            "power": 0.75,
+            "targets": 1
+          }
+        },
+        {
+          "id": "freeze",
+          "name": "竜息の氷縛",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.6,
+          "weight": 16,
+          "mp": 5,
+          "cooldown": 3,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.34
+            }
+          ],
+          "maxUses": 3,
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "charge",
+          "name": "蒼氷の大咆哮",
+          "kind": "charge",
+          "type": "magic",
+          "element": "ice",
+          "targets": "all",
+          "power": 0.9,
+          "weight": 24,
+          "mp": 8,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 3,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "蒼氷の散弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.8,
+          "weight": 12,
+          "mp": 5,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "baseExp": 710,
+      "baseAp": 65,
+      "essenceFamily": "ice"
+    }
+  },
+  "namedItems": [
+    [
+      "map6_pilra",
+      "normal",
+      "bow_t8",
+      "map6_named_pilra_bow",
+      "雪嘴の照準弓",
+      {
+        "HIT": 6
+      }
+    ],
+    [
+      "map6_elvi",
+      "normal",
+      "charm_t12",
+      "map6_named_elvi_charm",
+      "氷葬の霊紋",
+      {
+        "VS_STATUS:freeze": 10
+      }
+    ],
+    [
+      "map6_ryum",
+      "normal",
+      "shield_t7",
+      "map6_named_ryum_shield",
+      "氷核の守盾",
+      {
+        "PHYS_CUT": 4
+      }
+    ],
+    [
+      "map6_valro",
+      "bounty",
+      "necklace_t8",
+      "map6_named_valro_fang",
+      "氷牙の首飾り",
+      {
+        "ELEM_RES:ice": 10
+      }
+    ],
+    [
+      "map6_gracil",
+      "boss",
+      "staff_t12",
+      "map6_named_gracil_staff",
+      "蒼氷竜杖",
+      {
+        "ELEM_RES:ice": 12
+      }
+    ]
+  ]
+}

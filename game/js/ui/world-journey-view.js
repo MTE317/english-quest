@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=region-names-1';
+import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=frostoria-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -19,7 +19,8 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
   const stones = data.worldRoutes.stones.filter(s => regionStones.has(s.id));
   const places = [
     ...graph.nodes.filter(n => regionKeys.has(n.key)),
-    ...graph.stones.filter(s => regionStones.has(s.id)).map(s => region === 2 && s.id === 'map_stone_2' ? { ...s, y: -1 } : s),
+    ...graph.stones.filter(s => regionStones.has(s.id)).map(s => region === 2 && s.id === 'map_stone_2' ? { ...s, y: -1 }
+      : region === 6 && s.id === 'map_stone_6' ? { ...s, y: 0 } : s),
   ];
   const point = id => places.find(p => (p.key ?? p.id) === id);
   const position = p => ({ x: 100 + p.x * 190, y: 65 + (p.y + 1) * 95 });

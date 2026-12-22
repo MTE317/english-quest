@@ -1,4 +1,4 @@
-import { manaMaterialId } from './drop-refresh-materials.js?v=mana-drop-rate-1';
+import { manaMaterialId } from './drop-refresh-materials.js?v=frostoria-1';
 
 export const MANA_RATIO = 5;
 

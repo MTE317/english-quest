@@ -1440,7 +1440,10 @@
       "map5_central_elevator": 10200,
       "map5_corrosion_lab": 15000,
       "map5_ancient_city_heart": 11400,
-      "map5_sector_zero": 39000
+      "map5_sector_zero": 39000,
+      "map6_glacier_trail": 6000,
+      "map6_azure_cave": 11400,
+      "map6_crystal_mine": 15000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",

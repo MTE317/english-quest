@@ -56,7 +56,7 @@ export function worldDataForRun(data, run) {
   return enemyActionDataForRun(encounterStatsForRun(config && data.worldRoutes !== config ? { ...data, worldRoutes: config } : data,run),run);
 }
 
-export function installWorldData(data, config) {
+export function installWorldData(data, config, {append = false} = {}) {
   if (!config) return data;
   if (config.regions) {
     config = { ...config, stones: config.stones.map(stone => {
@@ -65,6 +65,7 @@ export function installWorldData(data, config) {
       return { ...stone, name: region.stone, regionName: region.name };
     }) };
   }
+  const previousNodes = append ? data.worldRoutes.nodes : [];
   data.worldRoutes = config;
   for (const material of config.bountyMaterials ?? []) {
     if (data.materials.has(material.id) || data.monsters.get(material.sourceMonster)?.role!=='bounty') {
@@ -94,13 +95,14 @@ export function installWorldData(data, config) {
     return { ...node, ...(habitat ? { habitat } : {}), pool: [...new Set(sections.flatMap(section => section.pool))],
       counts: sections[0].counts };
   });
+  if (append) config.nodes = [...previousNodes, ...config.nodes];
   const keys = new Set(config.nodes.map(node => node.key));
   const stones = new Set(config.stones.map(stone => stone.id));
   if (config.seasonalWeightMultiplier != null && (!Number.isFinite(config.seasonalWeightMultiplier) || config.seasonalWeightMultiplier < 1)) throw new Error('季節の出現倍率が不正です');
   if (config.maxHealersPerBattle != null && (!Number.isInteger(config.maxHealersPerBattle) || config.maxHealersPerBattle < 1)) throw new Error('回復役の上限が不正です');
   if (keys.size !== config.nodes.length || stones.size !== config.stones.length || !stones.has(config.startStone)) throw new Error('世界地図のIDが不正です');
   for (const stone of config.stones) if (stone.entries.some(key => !keys.has(key))) throw new Error('地域の入口が不正です');
-  for (const node of config.nodes) {
+  for (const node of config.nodes.slice(previousNodes.length)) {
     if (node.exits.some(e => !DIRECTIONS[e.direction] || (!keys.has(e.to) && !stones.has(e.to)))
       || new Set(node.exits.map(e => e.direction)).size !== node.exits.length) throw new Error(`世界地図の接続が不正です：${node.key}`);
     if (node.pending) continue;

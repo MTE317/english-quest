@@ -15,7 +15,7 @@ import { storageView } from '../ui/storage-view.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=region-names-1';
+import { loadGameData } from '../gamedata.js?v=frostoria-1';
 import { GameSession } from '../save.js?v=save-v5-2';
 import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
 import {

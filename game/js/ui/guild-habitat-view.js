@@ -1,7 +1,7 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=ultimate-rarity-2';
-import { regionName, worldNode } from '../world-journey.js?v=region-names-1';
-import { enemySpriteUrl } from './enemy-sprite.js?v=job-arena-2';
+import { regionName, worldNode } from '../world-journey.js?v=frostoria-1';
+import { enemySpriteUrl } from './enemy-sprite.js?v=frostoria-1';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=equipment-catalog-1';
 import { monsterCatalogDetail } from './monster-catalog-view.js?v=enemy-affinities-1';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=region-names-1';
@@ -49,7 +49,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
         ready ? el('span', { class: 'habitat-reward-badge' }, '受取可能 ' + ready + '件') : null),
       el('p', { class: 'small muted' }, '購入済みの生息情報で達成した地点が集計対象です。'),
       rewardGroup(data, rows, onClaim, regionName(data, region) + 'の達成報酬'),
-      rewardState.world ? rewardGroup(data, [rewardState.world], onClaim, '全地域の達成報酬', '地域') : null));
+      rewardState.world ? rewardGroup(data, [rewardState.world], onClaim, '最初の5地域の達成報酬', '地域') : null));
   }
   const regionOf = offer => String(worldNode(data, offer.id)?.region ?? 1);
   const regions = [...new Set(offers.map(regionOf))].sort((a, b) => Number(a) - Number(b));

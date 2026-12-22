@@ -1,4 +1,4 @@
-import { installWorldData } from './world-journey.js?v=region-names-1';
+import { installWorldData } from './world-journey.js?v=frostoria-1';
 
 export const STAR1_ENCOUNTER_REVISION = 'world-enemy-v3';
 

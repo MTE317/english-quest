@@ -244,6 +244,19 @@ const sprites = new Map([
   ['eq3_sealed_golem', new URL('../../assets/enemies/eq3_sealed_golem.png', import.meta.url).href],
   ['eq3_sealed_spirit', new URL('../../assets/enemies/eq3_sealed_spirit.png', import.meta.url).href],
   ['eq3_sealed_moth', new URL('../../assets/enemies/eq3_sealed_moth.png', import.meta.url).href],
+  ['map6_lunak', new URL('../../assets/enemies/map6_lunak.png', import.meta.url).href],
+  ['map6_serau', new URL('../../assets/enemies/map6_serau.png', import.meta.url).href],
+  ['map6_fenri', new URL('../../assets/enemies/map6_fenri.png', import.meta.url).href],
+  ['map6_pilra', new URL('../../assets/enemies/map6_pilra.png', import.meta.url).href],
+  ['map6_grade', new URL('../../assets/enemies/map6_grade.png', import.meta.url).href],
+  ['map6_elvi', new URL('../../assets/enemies/map6_elvi.png', import.meta.url).href],
+  ['map6_turim', new URL('../../assets/enemies/map6_turim.png', import.meta.url).href],
+  ['map6_valg', new URL('../../assets/enemies/map6_valg.png', import.meta.url).href],
+  ['map6_ryum', new URL('../../assets/enemies/map6_ryum.png', import.meta.url).href],
+  ['map6_shurei', new URL('../../assets/enemies/map6_shurei.png', import.meta.url).href],
+  ['map6_ardock', new URL('../../assets/enemies/map6_ardock.png', import.meta.url).href],
+  ['map6_valro', new URL('../../assets/enemies/map6_valro.png', import.meta.url).href],
+  ['map6_gracil', new URL('../../assets/enemies/map6_gracil.png', import.meta.url).href],
   ['eq3_sealed_tree', new URL('../../assets/enemies/eq3_sealed_tree.png', import.meta.url).href],
 ]);
 const byDungeon = new Map([
@@ -262,7 +275,7 @@ export function monsterSpriteUrl(monsterId) {
 
 export function enemySpriteUrl(dungeonId, monsterId) {
   if (/^job_trial_(?:v2_)?[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
-  if (/^map[1-5]_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
+  if (/^map[1-6]_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 
@@ -290,6 +303,7 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
   map4_obsid_sord: 64, map4_flame_ignel: 64, map4_melt_volk: 64,
   map4_ridge_throm: 64, map4_den_rhodra: 64, map4_den_ohrun: 64,
   map4_bounty_ashkarn: 72, map4_bounty_obsidurn: 72, map4_bounty_stellar: 72, map4_bounty_kaized: 72,
+  map6_gracil: 72, map6_valro: 72,
   map5_foundry_bastion: 72,
   map5_seal_gramus: 64,
   map5_tower_arkon: 72,
@@ -308,7 +322,7 @@ export function battleEnemyArt(dungeonId, enemy) {
   const size = nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', 'data-art-size': /^map[145]_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
+    class: 'battle-enemy-sprite', 'data-art-size': /^map[1456]_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;
