@@ -35,6 +35,10 @@ export function effectLabel(data, key) {
   if (key.startsWith('STATUS_RATE:')) return `${data.statusEffects?.get(key.slice(12))?.name ?? key.slice(12)}付与率`;
   if (key.startsWith('STATUS_RES:')) return `${data.statusEffects?.get(key.slice(11))?.name ?? key.slice(11)}耐性`;
   if (key.startsWith('DOT_POWER:')) return `${data.statusEffects?.get(key.slice(10))?.name ?? key.slice(10)}の継続ダメージ`;
+  if (key.startsWith('TYPE_RES:')) {
+    const id = key.slice(9);
+    return `${data.monsterTypes?.get(id)?.name ?? id}耐性`;
+  }
   if (key.startsWith('特効:') || key.startsWith('TYPE_BONUS:')) {
     const id = key.slice(key.indexOf(':') + 1);
     return `${data.monsterTypes?.get(id)?.name ?? id}特効`;
@@ -65,10 +69,11 @@ export function effectDisplay(data, key, value, { intrinsic = false } = {}) {
   const note = key === 'FIRST_HIT'  ? '戦闘で最初の攻撃行動'
     : key === 'NORMAL_SKILL' ? '正解して通常攻撃が命中した後、次の行動が攻撃技能なら有効。他の行動で解除'
     : key === 'EVA_COUNTER' ? '物理攻撃を回避した時・一巡に一回まで'
+    : key.startsWith('TYPE_RES:') ? `該当種族からの直接ダメージを軽減。合計上限${data.affixV2.registry.get(key).cap}%・複数種族は最大値・属性耐性と乗算`
     : key.startsWith('VS_STATUS:') ? `直接ダメージ${['sleep', 'freeze'].includes(key.slice(10)) ? '・状態解除前に判定' : ''}`
     : '';
   const percentage = PERCENTS.has(key) || key.startsWith('STATUS_ON_HIT:') || key.startsWith('特効:')
-    || key.startsWith('TYPE_BONUS:') || key.startsWith('ELEM_RES:') || key.startsWith('VS_STATUS:')
+    || key.startsWith('TYPE_BONUS:') || key.startsWith('TYPE_RES:') || key.startsWith('ELEM_RES:') || key.startsWith('VS_STATUS:')
     || key.startsWith('ELEM_DMG:') || key.startsWith('STATUS_RATE:') || key.startsWith('STATUS_RES:')
     || key.startsWith('DOT_POWER:');
   const unit = key === 'HIT' ? 'ポイント' : percentage ? '%' : '';

@@ -555,6 +555,42 @@
       "scope": "equipment_max_target"
     },
     {
+      "id": "TYPE_RES",
+      "name": "TYPE_RES",
+      "min": 5,
+      "max": 10,
+      "weight": 5,
+      "unit": "percent",
+      "targets": [
+        "amorphous",
+        "beast",
+        "humanoid",
+        "bird",
+        "insect",
+        "spirit",
+        "plant",
+        "undead",
+        "golem",
+        "ghost",
+        "giant",
+        "aquatic",
+        "demon",
+        "machine",
+        "fairy",
+        "dragon",
+        "aberration",
+        "divine_beast"
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": false,
+      "workshopScale": false,
+      "enhanceScale": false,
+      "twoHandScale": false,
+      "cap": 20,
+      "scope": "equipment_max_target"
+    },
+    {
       "id": "VS_STATUS",
       "name": "VS_STATUS",
       "min": 5,
@@ -1375,6 +1411,13 @@
       "cloak": 2,
       "accessory": 1
     },
+    "TYPE_RES": {
+      "weapon": 0,
+      "shield": 1,
+      "armor": 1,
+      "cloak": 1,
+      "accessory": 1
+    },
     "TYPE_BONUS": {
       "weapon": 2,
       "shield": 0.5,
@@ -1725,7 +1768,9 @@
       "CRIT_DMG",
       "LIFESTEAL",
       "WEAK_DMG",
+      "TYPE_RES:beast",
       "TYPE_BONUS:beast",
+      "TYPE_RES:dragon",
       "TYPE_BONUS:dragon"
     ],
     "spirit": [
@@ -1733,7 +1778,9 @@
       "MP",
       "MP_SAVE",
       "PARTY_BUFF_POWER",
+      "TYPE_RES:spirit",
       "TYPE_BONUS:spirit",
+      "TYPE_RES:fairy",
       "TYPE_BONUS:fairy"
     ],
     "machine": [
@@ -1741,8 +1788,11 @@
       "RES",
       "DEF_PIERCE",
       "RES_PIERCE",
+      "TYPE_RES:golem",
       "TYPE_BONUS:golem",
+      "TYPE_RES:machine",
       "TYPE_BONUS:machine",
+      "TYPE_RES:giant",
       "TYPE_BONUS:giant"
     ],
     "soul": [
@@ -1751,8 +1801,11 @@
       "MP_ON_HIT",
       "CRIT_MP",
       "STATUS_RES",
+      "TYPE_RES:ghost",
       "TYPE_BONUS:ghost",
+      "TYPE_RES:divine_beast",
       "TYPE_BONUS:divine_beast",
+      "TYPE_RES:undead",
       "TYPE_BONUS:undead"
     ],
     "wing_bug": [
@@ -1760,7 +1813,9 @@
       "DEX",
       "EVA",
       "EXTRA_HIT",
+      "TYPE_RES:bird",
       "TYPE_BONUS:bird",
+      "TYPE_RES:insect",
       "TYPE_BONUS:insect"
     ],
     "humanoid_demon": [
@@ -1768,8 +1823,11 @@
       "DEX",
       "HIT",
       "COUNTER",
+      "TYPE_RES:humanoid",
       "TYPE_BONUS:humanoid",
+      "TYPE_RES:aberration",
       "TYPE_BONUS:aberration",
+      "TYPE_RES:demon",
       "TYPE_BONUS:demon"
     ],
     "life": [
@@ -1777,8 +1835,11 @@
       "HEAL_POWER",
       "HEAL_RECEIVED",
       "REGEN",
+      "TYPE_RES:plant",
       "TYPE_BONUS:plant",
+      "TYPE_RES:aquatic",
       "TYPE_BONUS:aquatic",
+      "TYPE_RES:amorphous",
       "TYPE_BONUS:amorphous"
     ]
   },

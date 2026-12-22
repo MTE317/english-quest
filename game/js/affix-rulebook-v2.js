@@ -9,14 +9,14 @@ export const ON_HIT_AFFIX_GENERATION = 1;
 export const MND_AFFIX_GENERATION = 1;
 export const affixCategory = slot => ['head','body','arm'].includes(slot) ? 'armor' : slot;
 export const effectFamily = id => id.split(':',1)[0];
-export const isResistanceAffix = id => ['ELEM_RES', 'STATUS_RES', 'ALL_STATUS_RES'].includes(effectFamily(id));
+export const isResistanceAffix = id => ['TYPE_RES', 'ELEM_RES', 'STATUS_RES', 'ALL_STATUS_RES'].includes(effectFamily(id));
 export const canonicalEffectId = id => id === 'STATUS_RES' ? 'ALL_STATUS_RES' : id.replace(/^特効:/,'TYPE_BONUS:');
 const NUMERIC = new Set(['flat','percent','pp']);
 const UNITS = new Set([...NUMERIC,'flag','toggle','fixed_coefficient']);
 const SLOTS = ['weapon','shield','armor','cloak','accessory'];
 // Missing trigger contracts are not candidates, including for crafted/unique gear.
 const CONNECTED_HANDLERS = new Set(`HP MP STR DEX MAG MND DEF RES SPD LUK CRT CRIT_DMG EVA DEF_PIERCE WEAK_DMG FIRST_HIT
-NORMAL_SKILL ELEMENT ELEM_DMG ELEM_RES TYPE_BONUS VS_STATUS STATUS_RATE DOT_POWER STATUS_RES PHYS_CUT MAGIC_CUT
+NORMAL_SKILL ELEMENT ELEM_DMG ELEM_RES TYPE_RES TYPE_BONUS VS_STATUS STATUS_RATE DOT_POWER STATUS_RES PHYS_CUT MAGIC_CUT
 EXTRA_HIT COUNTER EVA_COUNTER HEAL_POWER PARTY_BUFF_POWER MP_SAVE LIFESTEAL MP_ON_HIT CRIT_MP ATTACK_HEAL OVERHEAL_SHIELD
 EXP DROP FLEE FIRST_SPD BOUNTY_CHANCE STATUS_ON_HIT VS_DEBUFFED REGEN ENDURE NORMAL_ALL ALL_STATUS_RES
 HIT RES_PIERCE NORMAL_DMG WEAPON_SKILL_DMG MAGIC_DMG SHIELD_POWER HEAL_RECEIVED`.split(/\s+/));
@@ -44,10 +44,14 @@ export function installAffixRulebookV2(data, config, materialTable, { fullWorld 
         || !SLOTS.every(slot=>nonnegative(slotWeights?.[f.id]?.[slot]))) {
       throw new Error(`効果系統の定義が不正です：${f?.id}`);
     }
+    if (f.id === 'TYPE_RES' && (!positive(f.cap) || f.cap > 100 || f.cap < f.max ||
+        f.targets.length !== data.monsterTypes.size || !f.targets.every(id=>data.monsterTypes.has(id)))) {
+      throw new Error('種族耐性の対象か軽減上限が不正です。');
+    }
     for (const target of [...f.targets, ...(f.fixedOnlyTargets ?? [])]) {
       const id = target ? `${f.id}:${target}` : f.id;
       if (registry.has(id)) throw new Error(`効果IDが重複しています：${id}`);
-      const targets = f.id === 'TYPE_BONUS' ? data.monsterTypes : ['ELEMENT','ELEM_DMG','ELEM_RES'].includes(f.id) ? data.elements
+      const targets = ['TYPE_BONUS','TYPE_RES'].includes(f.id) ? data.monsterTypes : ['ELEMENT','ELEM_DMG','ELEM_RES'].includes(f.id) ? data.elements
         : ['STATUS_RATE','STATUS_RES','STATUS_ON_HIT','VS_STATUS','DOT_POWER'].includes(f.id) ? data.statusEffects : null;
       if (target && targets && !targets.has(target) && !(f.id === 'VS_STATUS' && target === 'statdown')) {
         throw new Error(`存在しない対象です：${id}`);
@@ -206,7 +210,10 @@ export function affixV2Material(data, def, material) {
       weight:refreshedEssenceWeight(data,def,material)??v.essenceWeights[gap],priority:false };
   }
   const { effectIds, slots, materials } = v.materialTable;
-  return { preferred:(materials[material.id]?.[slots.indexOf(slot)] ?? []).map(k=>effectIds[k]).filter(id=>common.has(id)),
+  const preferred = (materials[material.id]?.[slots.indexOf(slot)] ?? []).map(k=>effectIds[k]);
+  const source = data.monsters.get(material.sourceMonster);
+  for (const type of source?.types ?? []) preferred.push('TYPE_RES:' + type);
+  return { preferred:[...new Set(preferred)].filter(id=>common.has(id)),
     weight:1,priority:true };
 }
 

@@ -120,7 +120,7 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
     if (family==='STATUS_RATE' && (id ? statuses.has(id) : statuses.size)) utility+=rate(key)*control;
     if (family==='DOT_POWER' && (id ? statuses.has(id) && dot.has(id) : [...statuses].some(s=>dot.has(s))))
       utility+=rate(key)*control*.5;
-    if (family==='ELEM_RES' || (family==='STATUS_RES' && id)) resistance+=rate(key)*.12;
+    if (family==='TYPE_RES' || family==='ELEM_RES' || (family==='STATUS_RES' && id)) resistance+=rate(key)*.12;
   }
   const sustain = .5*(rate('PHYS_CUT')+rate('MAGIC_CUT')) + .55*st.evasion
     + .25*st.statusResist + resistance + rate('REGEN')*2 + rate('HEAL_RECEIVED')*.25
