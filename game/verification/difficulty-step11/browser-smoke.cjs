@@ -40,7 +40,14 @@ const key = 'englishQuest.save.v5';
         const { game } = await state();
         assert.equal(game.gold, 10000);
         assert.equal(game.party.length, 6);
-        assert.ok(game.party.every(m => m.ap === 20 && Object.values(m.equip).filter(Boolean).length === 2));
+        for (const member of game.party) {
+          const { weapon, body, offhand } = member.equip;
+          assert.equal(member.ap, 20);
+          assert.ok(weapon && body);
+          const twoHanded = weapon.id === 'tome_t2';
+          assert.equal(offhand?.id, twoHanded ? undefined : 'shield_t1');
+          assert.equal(Object.values(member.equip).filter(Boolean).length, twoHanded ? 2 : 3);
+        }
         await overflow();
       });
       await check('guild-once-reload', async () => {
@@ -144,7 +151,10 @@ const key = 'englishQuest.save.v5';
         const enemy = page.locator('.battle-enemy[aria-haspopup="dialog"]').first();
         await enemy.click();
         const detail = page.getByRole('dialog').filter({ has: page.locator('.enemy-detail-body') });
-        await detail.getByRole('heading', { name: '使用技' }).waitFor();
+        for (const name of ['属性相性', '状態異常相性', '使用技']) {
+          await detail.getByRole('heading', { name, exact:true }).waitFor();
+        }
+        assert.equal(await detail.locator('.affinity-row').count(), 0);
         assert.match(await detail.innerText(), /未解放/);
         assert.equal(await detail.locator('.enemy-detail-action-name').count(), 0);
         await detail.getByRole('button', { name: '閉じる' }).click();
