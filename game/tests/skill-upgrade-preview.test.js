@@ -9,9 +9,9 @@ import { actionOptions, createBattle, makeEnemy, nextTurn, setPending, resolvePe
 import { maxMp, maxHp } from '../js/character.js';
 import { skillMaxLevel, upgradeSkill, effectiveSkill } from '../js/growth.js';
 import { skillEquipmentBlock } from '../js/skill-equipment.js';
-import { describeSkillForUI } from '../js/skill-effects.js';
+import { describeSkillForUI, skillSummary } from '../js/skill-effects.js';
 import { skillWeaponText } from '../js/ui/skill-presentation.js';
-import { skillDetails } from '../js/ui/skill-details.js';
+import { openSkillDetails, skillDetails } from '../js/ui/skill-details.js';
 import { upgradePreview } from '../js/ui/skill-upgrade.js';
 
 const original = globalThis.fetch;
@@ -184,13 +184,17 @@ test('全50職の詳細は本人の発動時の性能だけを表示し、未習
     for (let level = 0; level <= skillMaxLevel(s); level++) {
       const member = { ...initial, job:s.job, learned:level ? [s.id] : [], skillLevels:{[s.id]:level} };
       const before = structuredClone(member);
-      const { rows, description } = skillDetails(data, member, s);
+      const { rows, description, conditions, extra, cures } = skillDetails(data, member, s);
       const expected = effectiveSkill(data, member, s, { level:level || 1 });
       if (rows.some(row => row.label === '恐怖の持続（通常敵）')) {
         assert.match(description, /恐怖/);
         assert.doesNotMatch(description, /3行動/);
       }
-      assert.equal(description, describeSkillForUI(data, expected, level || 1), s.id);
+      assert.equal(description, skillSummary(data, expected, level || 1), s.id);
+      assert.doesNotMatch(description, /[0-9０-９%％＋×]|[A-Z]{3}|undefined|NaN|。。|のの|（）/, s.id);
+      assert.ok(description.endsWith('。') && description.length <= 65, s.id);
+      assert.doesNotMatch(JSON.stringify({conditions,extra,cures}), /NaN|undefined|Infinity/, s.id);
+      assert.equal(new Set(conditions.map(row => row.label)).size, conditions.length, s.id);
       assert.equal(rows.find(row => row.label === '消費MP')?.value,
         s.kind === 'passive' ? undefined : String(skillMp(data, member, s)), s.id);
       assert.doesNotMatch(JSON.stringify(rows), /NaN|Infinity|undefined|強化内容|Lv|AP/);
@@ -263,4 +267,64 @@ test('追加職の詳細は固有効果・倍率・消費・補正を区別し�
   assert.equal(values('machinist-A08').機械の耐久消費, '最大耐久の20%');
   assert.equal(values('demon_lord-P06').攻撃魔法の消費MP, '+30%');
   assert.equal(values('saint-U01').蘇生時のHP, '最大HPの50%');
+});
+
+test('一覧と詳細を分け、巡・行動・治療範囲・HP条件を別々に確認できる', () => {
+  const m = fresh().party[0];
+  const read = (id, battle) => skillDetails(data, m, lookup(id), battle);
+  const conditions = (id, battle) => Object.fromEntries(read(id, battle).conditions.map(r => [r.label, r.value]));
+  assert.equal(conditions('warrior-A06').強化の持続, '発動した巡とその後の4巡');
+  const legacy = createBattle(data, fresh(), {enemies:[makeEnemy(data,'slime')], seed:317});
+  legacy.turn = {side:'ally', i:0};
+  delete legacy.playerSupportRules;
+  assert.equal(conditions('warrior-A06', legacy).効果の持続, '3行動');
+  assert.equal(conditions('warrior-U01').弱体の持続, '発動した巡とその後の5巡');
+  assert.equal(conditions('knight-U01').護衛の持続, '3行動');
+  assert.equal(conditions('knight-P01').護衛の上限, '1巡に2回');
+  assert.equal(conditions('dark_knight-P04').残りHPの条件, '自分のHPが30%以下');
+  assert.equal(conditions('black_mage-P04').残りMPの条件, '自分のMPが75%以上');
+  assert.equal(conditions('shrine_maiden-U01').継続回復の回数, '3回');
+  assert.equal(conditions('jester-U01').障壁の持続, '3行動');
+  assert.deepEqual(read('white_mage-A10').cures, ['呪い', '魔力漏出', '死の宣告']);
+  assert.match(read('hunter-A03').extra.join(''), /刺突部分だけが30%/);
+  assert.match(read('witch-A01').extra.join(''), /追撃せず/);
+  assert.match(read('pirate-U01').extra.join(''), /重複はない/);
+});
+
+test('戦闘中に詳細を開閉しても行動やMPは変わらず、元のボタンにフォーカスが戻る', () => {
+  const old = { document:globalThis.document, Node:globalThis.Node };
+  let modal, focused;
+  class Element {
+    constructor(text = '') { this.text = text; this.children = []; }
+    get textContent() { return this.text + this.children.map(item => item.textContent).join(''); }
+    setAttribute(key,value) { this[key] = value; }
+    addEventListener(type,listener) { this['on' + type] = listener; }
+    append(child) { this.children.push(child); }
+    showModal() { modal = this; }
+    close() { this.onclose(); }
+    remove() { modal = null; }
+  }
+  try {
+    globalThis.Node = Element;
+    globalThis.document = { body:new Element(), createElement:()=>new Element(), createTextNode:t=>new Element(t) };
+    const game = fresh(), member = game.party[0];
+    const battle = createBattle(data,game,{enemies:[makeEnemy(data,'slime')],seed:12});
+    battle.turn = {side:'ally', i:0};
+    const before = structuredClone({game,battle});
+    for (const [id, pattern] of [['warrior-A03', /効果と消費.*ゴーレム.*条件と持続.*4巡/],
+        ['warrior-U01', /奥義ゲージ満タン.*5巡/], ['knight-P01', /HP30%以下の味方/],
+        ['white_mage-A10', /治療できる状態異常.*死の宣告/]]) {
+      const opener = {focus(){focused = this;}};
+      const s = lookup(id);
+      openSkillDetails(data,member,s,opener,battle);
+      assert.match(modal.textContent,pattern);
+      if (s.kind !== 'passive') assert.ok(modal.textContent.includes('消費MP'+skillMp(data,member,s,{battle,actor:0})));
+      modal.children[0].children.at(-1).onclick();
+      assert.equal(modal, null);
+      assert.equal(focused, opener);
+      assert.deepEqual({game,battle},before);
+    }
+  } finally {
+    Object.assign(globalThis,old);
+  }
 });

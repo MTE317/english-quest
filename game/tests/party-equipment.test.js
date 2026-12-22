@@ -14,7 +14,7 @@ import * as combat from '../js/combat-rulebook.js';
 import * as character from '../js/character.js';
 import * as growth from '../js/growth.js';
 import * as presentation from '../js/ui/skill-presentation.js';
-import { describeSkillForUI, healingSkillReference } from '../js/skill-effects.js';
+import { skillSummary } from '../js/skill-effects.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { equipmentIcon, armorIcon } from '../js/ui/equipment-icons.js';
 import { uiIcon } from '../js/ui/pixel-icons.js';
@@ -230,7 +230,7 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
     const context=vm.createContext({
       recoverTownParty, ultimateSlotLimit, ...weight, ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
-      describeSkillForUI,healingSkillReference,data,session,view,structuredClone,equipmentPicker,
+      skillSummary,data,session,view,structuredClone,equipmentPicker,
       equipmentSelection:new Map([[`${member.id}:offhand`,{showUnavailable:true}]]),
       window:{scrollTo(){}},memberNavigation:()=>[],skillIcon:()=>el('span'),jobName:id=>data.jobsById.get(id)?.name,
       switchSkillTab:fn=>fn(),skillMp:()=>0,
@@ -278,7 +278,7 @@ test('盾の装備・能力パネルはセット済みの有効/無効と盾条�
     member.equip.weapon=character.makeGear(game,'sword_t1');
     const source=readFileSync(new URL('../js/pages/party-page.js',import.meta.url),'utf8');
     const code=source.slice(source.indexOf('function shieldSkillStatus('),source.indexOf('// ---------------- スキル装備・取り外し'));
-    const context=vm.createContext({data,el,...growth,describeSkillForUI});vm.runInContext(code,context);
+    const context=vm.createContext({data,el,...growth,skillSummary});vm.runInContext(code,context);
     assert.match(context.shieldSkillStatus(member).textContent,/攻守一体：セット済み・効果無効（盾が必要）/);
     member.equip.offhand=character.makeGear(game,'shield_t1');
     assert.match(context.shieldSkillStatus(member).textContent,/攻守一体：有効/);

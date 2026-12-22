@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { el } from '../js/dom.js';
 import { effectiveSkill, skillMaxLevel, learnedSkillLevel } from '../js/growth.js';
-import { describeSkillForUI, healingSkillReference } from '../js/skill-effects.js';
+import { skillSummary } from '../js/skill-effects.js';
 import { skillIcon } from '../js/ui/skill-icons.js';
 import { itemIcon } from '../js/ui/item-icons.js';
 
@@ -37,7 +37,7 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     const start = source.indexOf('  function command('), end = source.indexOf('  function chooseTarget(', start);
     const code = source.slice(start, end).replace(/^  const battleMp = .*;$/m, '');
     const context = vm.createContext({
-      playerSupport, battleItemCategory, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, describeSkillForUI, healingSkillReference, describeSkillEffect: () => '', skillIcon, itemIcon,
+      playerSupport, battleItemCategory, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, skillSummary, describeSkillEffect: () => '', skillIcon, itemIcon,
       data: { skills: new Map([first, second, ultimate, secondUltimate, thirdUltimate].map(skill => [skill.id, skill])), elements: new Map() },
       g: { party: [member] }, b: { turn: { i: 0 }, enemies: [{ hp: 1 }] }, actionOptions: () => opts,
       drawField() {}, battleMp: skill => skill.mp,
@@ -115,6 +115,20 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     assert.equal(actionList()[0].children[0].textContent,'火炎の結晶 ★1');
     actionList()[0].events.click();
     assert.deepEqual(selection,{type:'item',itemId:'attack_single_fire_1',sub:'item'});
+    // The details button is a sibling of the command, even when casting is disabled.
+    context.data.jobsById = new Map([['warrior', {name:'戦士'}]]);
+    second.job = 'warrior';
+    let inspected;
+    context.openSkillDetails = (d, m, s, button, battle) => { inspected = {m,s,button,battle}; };
+    controls[2].events.click();
+    const [use, details] = actionList()[1].children;
+    assert.ok('disabled' in use.attrs);
+    assert.ok(!('disabled' in details.attrs));
+    assert.equal(details.attrs['aria-label'], '旋風斬の詳細');
+    const previous = selection;
+    details.events.click({currentTarget:details});
+    assert.deepEqual(inspected,{m:member,s:second,button:details,battle:context.b});
+    assert.equal(selection, previous);
     opts.flee = { reason: '逃げられない', rate: 0 };
     context.showCommand();
     const blockedFlee = panel.contents.find(node => node?.className === 'battle-commands').children[5];

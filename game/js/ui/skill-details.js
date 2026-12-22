@@ -1,10 +1,11 @@
+import { skillConditions } from './skill-conditions.js';
 import {design, RACE_PASSIVE_CAP} from '../f2.js';
 import { jobEffectRows } from './job-effect-rows.js';
 import { el } from '../dom.js?v=skill-growth-2';
 import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
 import { skillMp } from '../battle.js?v=enemy-affinities-1';
 import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
-import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=skill-preview-1';
+import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2';
 import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=ultimate-rarity-2';
 import { skillIcon } from './skill-icons.js?v=ultimate-rarity-2';
 
@@ -17,7 +18,7 @@ const percent = rate => Number((rate * 100).toFixed(3)) + '%';
 const multiplier = value => Number(value.toFixed(5)) + '倍';
 
 // 未習得なら習得直後、習得済みなら実際に発動する性能。強化画面のLv1比とは区別する。
-export function skillDetails(data, member, skill) {
+export function skillDetails(data, member, skill, battle = null) {
   const current = effectiveSkill(data, member, skill);
   const e = current.effect, r = e.rules ?? {};
   const rows = [];
@@ -47,7 +48,7 @@ export function skillDetails(data, member, skill) {
     } else add(['heal','heal_all'].includes(skill.kind) ? '基礎回復量' : '基礎威力', multiplier(e.m));
   }
   if (skill.kind !== 'passive') {
-    const mp = skillMp(data, member, skill);
+    const mp = skillMp(data, member, skill, { battle, actor: battle?.turn?.i });
     add('消費MP', mp);
     if (mp !== current.mp) add('補正前の消費MP', current.mp);
   }
@@ -147,18 +148,28 @@ export function skillDetails(data, member, skill) {
   jobEffectRows(data, current, { add, change, multiplier, percent });
   const hasStatus = Boolean(status || r.garden?.status || r.stagecraft?.statusAll ||
     r.stagecraft?.lure || r.tactics_designate?.taunt || r.tactics_gun_normal_paralysis);
-  const description = describeSkillForUI(data, current, learnedSkillLevel(member, skill) || 1);
+  const description = skillSummary(data, current, learnedSkillLevel(member, skill) || 1, battle);
   const plan=design(current);
   if(plan?.fav)add('得意武器',plan.fav.join('・')+(plan.fav.includes('全種')?'':' 100% ／ その他 90%'));
   if(plan?.type)add('属性の扱い',plan.type+(plan.fixed?'・'+plan.fixed.map(el=>data.elements.get(el)?.name??el).join('／'):''));
   if (plan) f2Details(data, current, {add, change});
-  return { rows, status: hasStatus, description, reference: healingSkillReference(data, current) };
+  const conditions = [];
+  const { extra, cures } = plan ? skillConditions(data, current, battle, {
+    add: (label, value) => conditions.push({ label, value }), percent,
+  }) : { extra: [], cures: [] };
+  return { rows, conditions, extra, cures, status: hasStatus, description, reference: healingSkillReference(data, current, battle) };
 }
 
-export function openSkillDetails(data, member, skill, opener) {
+function valuesSection(title, rows) {
+  if (!rows.length) return null;
+  return [el('h3', {}, title), el('dl', { class: 'skill-details-values' }, rows.map(row =>
+    [el('dt', {}, row.label), el('dd', { class: row.tone }, row.value)]))];
+}
+
+export function openSkillDetails(data, member, skill, opener, battle = null) {
   const heading = [data.jobsById.get(skill.job).name, skillCategory(skill), skillCostLabel(skill),
-    learnedSkillLevel(member, skill) ? '習得済み' : '未習得・習得時の性能'];
-  const { rows, status, description, reference } = skillDetails(data, member, skill);
+    learnedSkillLevel(member, skill) ? '習得済み Lv' + learnedSkillLevel(member, skill) : '未習得・習得時の性能'];
+  const { rows, conditions, extra, cures, status, description, reference } = skillDetails(data, member, skill, battle);
   const equipment = skillWeaponText(data, skill);
   const blocked = skillWeaponBlock(data, member, skill);
   const dialog = el('dialog', { class: 'skill-details', 'aria-labelledby': 'skill-details-title' },
@@ -168,11 +179,13 @@ export function openSkillDetails(data, member, skill, opener) {
       el('button', { type: 'button', autofocus: true, onclick: () => dialog.close() }, '閉じる')),
     el('div', { class: 'skill-details-body' },
       el('p', {}, description),
-      rows.length ? el('dl', { class: 'skill-details-values' }, rows.map(row =>
-        [el('dt', {}, row.label), el('dd', { class: row.tone }, row.value)])) : null,
-      status ? el('p', { class: 'small muted' }, '実際の付与率や持続は、敵の耐性や種類などで変わります。') : null,
-      reference ? el('p', { class: 'small muted' }, reference) : null,
-      equipment !== '条件なし' ? el('p', { class: 'small muted' }, '装備条件：' + equipment) : null,
+      valuesSection('効果と消費', rows),
+      status ? el('p', { class: 'small muted' }, '付与率や持続は敵の耐性や種類で変わります。') : null,
+      reference ? el('p', { class: 'small muted' }, reference.replace('MND', '精神力').replace('MAG', '魔力')) : null,
+      valuesSection('条件と持続', conditions),
+      extra.length ? el('ul', { class: 'skill-notes' }, extra.map(note => el('li', {}, note))) : null,
+      cures.length ? [el('h3', {}, '治療できる状態異常'), el('p', { class: 'small' }, cures.join('・'))] : null,
+      equipment !== '条件なし' ? el('p', { class: 'small muted' }, '装備条件　' + equipment) : null,
       blocked ? el('p', { class: 'small error' }, '現在の装備では発動できません。') : null));
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();

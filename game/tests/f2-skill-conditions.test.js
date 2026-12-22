@@ -175,7 +175,8 @@ test('詳細と強化比較は効果の単位・対象・固定HP・条件を区
   assert.equal(read('pirate-A04').rows['初巡の補正後（耐性なし）'], '60%');
   assert.equal(read('gladiator-P02').rows.命中, '+8pt');
   assert.equal(read('shrine_maiden-P02').rows.異常耐性, '+10pt');
-  assert.match(read('warrior-A02').description, /1〜4体選び/);
+  assert.equal(read('warrior-A02').rows.対象の選択, '1〜4体を選択');
+  assert.match(read('warrior-A02').description, /選んだ敵/);
   assert.doesNotMatch(read('warrior-A02').description, /眠|睡眠/);
   for (const key of ['hero-P04','saint-P04']) for (const level of [1,2,3,4,5]) {
     const {rows} = read(key,level);
