@@ -1,7 +1,7 @@
 import {design,skillKey as f2,weaponProfile,proficiency,arrowBonus} from './f2.js';
 import {dropRefreshRole} from './drop-refresh.js?v=equipment-catalog-1';
 import { machine as machineBase, puppetGuard, ghostPower } from './job-effect-values.js';
-import { usesGearGap, weaponStarFactor, armorStarFactor } from './early-encounter-balance.js';
+import { usesGearGap, oneStarBand, weaponStarFactor, armorStarFactor } from './early-encounter-balance.js';
 import { statusValueFor, statusBaseRateFor, statusRateCap, enemyStatusDuration, BURN_STR_DOWN, BIND_SPD_DOWN, tauntTarget, reassessEnemyProfile, playerAuthoredRate, STATUS_URGENCY } from './status-balance.js';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { playerSupportSnapshot, playerSupport, guardForAnswer, activeCommandGuard, skillRoundThrough, roundState, putMasterDebuff, putRoundArray, expireRoundEntries, expireRoundArrays } from './player-support-rules.js?v=player-support-1';
@@ -336,6 +336,9 @@ export function createBattle(data, game, { enemies, seed = Date.now(), canFlee =
   for (const enemy of enemies) reassessEnemyProfile(enemy, data.monsters.get(enemy.monsterId)?.rank);
   encounterMonsters(game, enemies);
   const b = {
+    // 取り巻きや残り人数で装備差の補正が変わらないよう、編成全体で一度だけ判定。
+    ...(enemies.some(e => usesGearGap(e.gearGapStar))
+      ? { oneStarBand: oneStarBand(enemies.map(e => dropRefreshRole(data,e))) } : {}),
     ...playerReactionSnapshot(data,game),
     ...playerSupportSnapshot(data,game),
     ...(usesSkillRefresh(data,game)&&game.skillRefreshVersion>=11&&horizonMpBudget?{horizonMpBudget:structuredClone(horizonMpBudget)}:{}),
@@ -2224,7 +2227,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     pm+=party+sovereignEffects(a,'sovereignWeaponDamage')+(skill?sovereignEffects(a,'sovereignNextWeapon'):0)+(prior?sovereignValue(own,'preceding'):0);
   }
   pm+=freshLegend.bonus;
-  const attackBase = weaponStarFactor(enemy.gearGapStar, wdef?.star) * reference * mult * cm * dm * imb * freshLegend.scale
+  const attackBase = weaponStarFactor(enemy.gearGapStar, wdef?.star, b.oneStarBand) * reference * mult * cm * dm * imb * freshLegend.scale
     * (tacticalSovereign&&soRules?.preceding&&b.sovereignPreviousAttack!=null&&b.sovereignPreviousAttack!==i?soRules.preceding:1)
     * (tacticalSovereign&&soRules?.formation?1+soRules.formation*Math.min(soRules.limit,a.sovereignFormation??0):1);
   const pierce = (split || kind === 'phys')
@@ -5222,7 +5225,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     const burn = !magic && enemy.statuses.burn ? 1 - (BURN_STR_DOWN.enemy) : 1;
     const armorStar = slot => target.equip?.[slot] ? gearDef(data, target.equip[slot])?.star : 1;
     const armorFactor = enemy.gearGapStar
-      ? armorStarFactor(enemy.gearGapStar, armorStar('body'), armorStar('head'), armorStar('arm')) : 1;
+      ? armorStarFactor(enemy.gearGapStar, armorStar('body'), armorStar('head'), armorStar('arm'), b.oneStarBand) : 1;
     const atk = armorFactor * (magic ? enemy.mag : enemy.str) * intent.power * (redesigned?conditionalPower(skill,ta):1)
       * statModifier(data, bval(enemy.buffs ?? {}, magic ? 'mag' : 'str'),
         enemyStatDebuff(data, enemy, magic ? 'mag' : 'str') + (1 - burn), enemy.boss)

@@ -18,15 +18,7 @@ const earned = growth === 'earned';
 const eliteTrials = Number(process.env.GEAR_ELITE_TRIALS ?? 0);
 assert(Number.isSafeInteger(eliteTrials) && eliteTrials >= 0);
 // Median cumulative AP at the first recorded visit to each level, runs 7201–7203.
-const apByLevel = [0,
-  20, 56, 92, 128, 176, 308, 644, 890, 956, 1268,
-  1340, 1436, 1484, 1592, 1724, 1856, 2036, 2264, 2540, 3152,
-  3596, 3656, 3776, 3884, 4004, 4280, 4472, 4628, 4886, 5534,
-  5654, 5786, 5930, 6056, 6296, 6530, 6698, 7082, 7514, 7970,
-  8240, 8402, 8528, 8642, 8858, 9032, 9236, 9578, 9800, 10280,
-  10586, 10694, 10862, 11096, 11294, 11540, 11756, 12008, 12380, 13592,
-  13802, 13898, 14018, 14138, 14258, 14384, 14558, 14804, 15026, 15302,
-];
+import { apByLevel } from './earned-ap.mjs';
 const star = Number(process.argv[2]);
 const quality = process.argv[3] ?? 'common';
 const count = Number(process.argv[4] ?? 60);
