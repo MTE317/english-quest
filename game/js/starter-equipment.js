@@ -2,6 +2,7 @@ import { armorDefinitionActive, gearArmorOptions, individualDefinition } from '.
 import { introTrialRow, INTRO_EQUIPMENT_V1 } from './intro-equipment-trial.js';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
 import { activeHandsGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
+import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 // 初期装備の配布と、武器・防具屋の廃止に伴う一度限りの引継ぎ。
 import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=ultimate-rarity-2';
 
@@ -16,6 +17,11 @@ export function installStartingEquipment(data) {
   const config = newGame?.starting_equipment_v3;
   const legacy = newGame?.starting_equipment_v2;
   if (!(config ?? legacy) || !armorDefinitionActive(data)) return;
+  const issueShield = data.introEquipmentTrial?.publicRelease;
+  const shield = issueShield && individualDefinition(data, config?.shield ?? 'shield_t1');
+  if (issueShield && (shield?.individualStatus !== 'public' || shield.slot !== 'shield' || shield.star !== 1)) {
+    throw new Error('★1初期盾の設定が不正です。');
+  }
   const startingEquipment = new Map();
   for (const job of data.jobs.filter(job => job.tier === 'base')) {
     const weaponId = config ? config.weapons[job.id] : legacy.weapons[job.id]?.replace(/_t1$/, '_t2');
@@ -25,7 +31,9 @@ export function installStartingEquipment(data) {
         body?.armorStatus !== 'public' || body.star !== 1) {
       throw new Error(`${job.id} の★1初期装備の設定が不正です。`);
     }
-    startingEquipment.set(job.id, { weapon: weapon.id, body: body.id });
+    const gear = { weapon: weapon.id, body: body.id };
+    if (shield && weaponHands(data, weapon) === 1) gear.offhand = shield.id;
+    startingEquipment.set(job.id, gear);
   }
   data.startingEquipment = startingEquipment;
 }

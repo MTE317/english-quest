@@ -2,7 +2,7 @@
 
 新規遠征は公開ワールドマップを使用する。現行の地図・戦闘・町の仕様は[仕様索引](../docs/specs/README.md)を入口とする。旧7地点版・E〜Sランク・Rランク・会費・依頼掲示板は現行仕様ではない。
 
-職業・技能の現行マスターは [50職の基準](../docs/jobs-baseline-v2.md)、[基本8職120技能](../docs/basic-jobs-skills-v2.md)、[実装・検証](../docs/jobs-master-implementation.md) です。新規開始では基本職ごとの初期装備（武器・頭・体・腕）を装着します。技能は未修得なので、初期APで準備してください。
+職業・技能の現行マスターは [50職の基準](../docs/jobs-baseline-v2.md)、[基本8職120技能](../docs/basic-jobs-skills-v2.md)、[実装・検証](../docs/jobs-master-implementation.md) です。新規開始では全員が★1の武器と胴装備を身につけ、片手武器の仲間は[銅の盾も装備](../docs/specs/equipment-crafting.md)します。技能は未修得なので、初期APで準備してください。
 
 ローカル起動：リポジトリ直下で `node scripts/serve.cjs` を実行し、表示されたURLを開きます。
 

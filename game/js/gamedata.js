@@ -13,7 +13,7 @@ import { validateDropRefresh } from './drop-refresh.js?v=equipment-catalog-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=mana-drop-rate-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=ultimate-rarity-2';
-import { installStartingEquipment } from './starter-equipment.js?v=ultimate-rarity-2';
+import { installStartingEquipment } from './starter-equipment.js?v=starter-shield-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installSkillRefresh } from './skill-refresh.js';
@@ -297,7 +297,6 @@ export function buildGameData(raw) {
     equipment: [...raw.armorEquipment.equipment, ...map1Crafting.armor] } : raw.armorEquipment;
   installIndividualEquipment(data, weaponData, { fullWorld });
   installArmorEquipment(data, armorData, { fullWorld });
-  installStartingEquipment(data);
   validateWeightRules(data);
   const world = installWorldEnemyRedesign(installMonsterRewardProfiles(data, profiles), raw.worldEnemyRedesign);
   installMap1Crafting(world, map1Crafting, raw.worldMap1?.nodes);
@@ -312,6 +311,7 @@ export function buildGameData(raw) {
     installExtraNamedDrops(world);
   }
   installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial,raw.star4EquipmentTrial,raw.star5EquipmentTrial,raw.star6EquipmentTrial,raw.star7EquipmentTrial],raw.cloakAccessoryTrial);
+  installStartingEquipment(world);
   validateDropRefresh(world);
   const finalWorld=raw.worldStar1Encounters ? installStar1Encounters(world, raw.worldStar1Encounters) : world;
   // Dungeon-star revisions only apply to the complete world with public enemy roles.

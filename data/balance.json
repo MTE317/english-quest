@@ -2426,6 +2426,7 @@
       "knight": { "weapon": "spear_t1", "offhand": "shield_t1" }
     },
     "starting_equipment_v3": {
+      "shield": "shield_t1",
       "weapons": {
         "warrior": "sword_t2",
         "knight": "spear_t2",
