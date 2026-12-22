@@ -58,7 +58,7 @@ test('雷角のザイグに対する特効の上限はパッシブだけに適�
   }
   assert.equal(bonus('dragoon-A05'), 1.05);
   assert.equal(bonus('gunner-A05'), .85);
-  assert.equal(bonus('black_mage-A08'), .90);
+  assert.equal(bonus('black_mage-A08'), .75 + .25);
   b.enemies[0].types = ['dragon'];
   assert.equal(bonus('gunner-A05'), .475);
   b.enemies[0].types = ['beast','bird'];

@@ -336,6 +336,8 @@ export function masterMpSave(data, member, skill, b = null, actor = null) {
     if (skill.effect?.rules?.dance==='finish' && b && actor!=null) rate += (b.allies[actor].rhythm??0)*(rule.finish_mp_save??0);
     for (const entry of rule.mp_save ?? []) if (matchesTag(skill, entry.tag)) {
       rate += entry.rate;
+      if (entry.tag === 'tactics_order' && b && actor != null && !b.allies[actor].firstOrderUsed)
+        rate += rule.firstOrderSave ?? 0;
       minimum = Math.max(minimum, entry.minimum ?? 0);
     }
     if (b && actor != null && !b.allies[actor].firstActiveUsed) rate += rule.first_mp_save ?? 0;
@@ -490,7 +492,10 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
       const regen=effect.regen,seed=regen.seed,caster=game.party[effect.source];
       const rules=caster?passiveRules(data,caster):[];
       if(ctx.heal(actor,masterRegenAmount(data,game,b,actor,effect,rules))>0) {
-        if(seed)seed.count=Math.min(seed.max,seed.count+1);
+        if(seed){
+          const extra=seed.count===0?gardenValue(rules,'firstSeedGrowth'):0;
+          seed.count=Math.min(seed.max,seed.count+1+extra);
+        }
         gardenCut=Math.max(gardenCut,gardenValue(rules,'regenCut'));
       }
     }
