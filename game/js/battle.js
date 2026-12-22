@@ -138,6 +138,17 @@ const weaponTraits = (data, gear, subject) => weaponCategoryTraits(data, gear &&
 /** スキルの st にある名前で、status_effects.csv にないもの（sim と同じ扱い） */
 // Keep legacy intrinsic lookup semantics. V2 always resolves the same final instance values as the field UI.
 const battleAffix = (data, member, key, includeFixed = null) => affixSum(member,key,data,{includeFixed:includeFixed != null});
+// Sum pieces per species, then use only the best match for a hybrid attacker.
+function speciesDamageFactor(data, member, enemy) {
+  let best = 0;
+  for (const type of enemy.types ?? []) {
+    const key = 'TYPE_RES:' + type;
+    const rule = data.affixV2?.registry.get(key);
+    if (rule) best = Math.max(best, Math.min(rule.cap, battleAffix(data, member, key)));
+  }
+  return 1 - best / 100;
+}
+
 const battleGearEffects = (data, member, gear) => gearEffects(gear,
   gear.effectSchema === AFFIX_V2 ? definitionForInstance(data,gear) : null, data, member);
 
@@ -4992,7 +5003,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     announce(name);
     const prefix = enemy.name + 'の' + name + '！ ';
     if (target.side === 'enemy') hitEnemy(data, game, b, null, target.i, damage, { prefix });
-    else damageAlly(data, game, b, target.i, damage, prefix + game.party[target.i].name + 'に');
+    else damageAlly(data, game, b, target.i, damage * speciesDamageFactor(data, game.party[target.i], enemy), prefix + game.party[target.i].name + 'に');
     if (enemy.boss) enemy.controlGuardUntil = b.round + 1;
   }
   if (forced || enemy.hp <= 0) {
@@ -5246,8 +5257,9 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         +(splitIncoming ? legendCut+legendaryElementCut(data,target,elements[0]) : legendaryIncomingCut(data,game,b,t,elements[0]))+finalIncomingCut(data,game,b,t,elements);
     };
     const guardCut = activeCommandGuard(b,t)?.cut ?? 0;
+    const speciesFactor = speciesDamageFactor(data, target, enemy);
     const ratio = (cut, resist) => Math.max(f(data,'minimum_damage_share'),
-      cover * (1 - Math.min(f(data,'damage_cut_cap'), cut)) * resist);
+      cover * (1 - Math.min(f(data,'damage_cut_cap'), cut)) * resist * speciesFactor);
     const fieldFactor = elements => activeField(game,b) && elements.includes(b.field.element) ? 1+b.field.rate : 1;
     const variance = between(b, f(data, 'enemy_rand'));
     const beforeHp = target.hp;
