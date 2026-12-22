@@ -3,7 +3,7 @@ import { el } from '../dom.js?v=skill-growth-2';
 // 専用画像がある敵だけ登録する。対象外・素材のない敵は今までの絵文字表示を保つ。
 const sprites = new Map([
   ...['jewel','chest','hare','pearl','hermit','dolphin','ruby','eagle','goat','core','scrap','bee']
-    .map(key=>['rare_'+key,new URL('../../assets/enemies/rare_'+key+'.png',import.meta.url).href]),
+    .map(key=>['rare_'+key,new URL('../../assets/enemies/rare_'+key+'.png?v=rare-d-1',import.meta.url).href]),
   ...['map1_old_road_knight', 'map1_highway_fang_goblin', 'map1_field_great_mantis', 'map1_hill_crown_florula']
     .map(id => [id, new URL('../../assets/enemies/'+id+'.png?v=map1-d-1', import.meta.url).href]),
   ...Array.from({length:5},(_,i)=>['job_trial_'+(i+1),new URL('../../assets/enemies/job_trial_'+(i+1)+'.png',import.meta.url).href]),
