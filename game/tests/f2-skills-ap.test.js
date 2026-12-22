@@ -4,7 +4,7 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { attackProfile, battleRewards, createBattle, makeEnemy, nextTurn, resolvePending, setPending } from '../js/battle.js';
 import { makeGear, maxHp } from '../js/character.js';
-import { effectiveSkill, equipSkill } from '../js/growth.js';
+import { effectiveSkill, equipSkill, learnBlock, learnSkill } from '../js/growth.js';
 import { readCombatFormula } from '../js/combat-formula.js';
 import { weaponHands } from '../js/dual-wield.js';
 import { catalog } from '../js/f2-data.js';
@@ -108,5 +108,26 @@ test('足止めの矢と眠り矢は付与に成功した時だけ印を付け�
     const boosted = shot('A01',1221,status);
     assert.ok(base>0 && Math.abs(30000-boosted.hp-base*1.3)<2);
     assert.ok(!boosted.f2Arrow);
+  }
+});
+
+test('全50職の奥義は修練条件を満たした後に300APで習得する', () => {
+  const skills = [...data.skills.values()];
+  const ultimates = skills.filter(s => s.isFinal);
+  assert.equal(ultimates.length, 50);
+  assert.equal(data.skillRefresh.ultimate.minimumAp, 80);
+  assert.equal(data.skillRefresh.ultimate.minimumSkills, 3);
+  assert.equal(new Set(ultimates.map(s => s.job)).size, 50);
+  for (const skill of ultimates) {
+    const member = { ...fresh().party[0], job: skill.job, ap: 300 };
+    assert.ok(learnBlock(data, member, skill), skill.id);
+    member.learned = skills.filter(s => s.job === skill.job && !s.isFinal).map(s => s.id);
+    member.ap = 299;
+    assert.throws(() => learnSkill(data, member, skill.id), /299 \/ 300/);
+    assert.equal(member.ap, 299);
+    member.ap = 300;
+    learnSkill(data, member, skill.id);
+    assert.equal(member.ap, 0);
+    assert.ok(member.learned.includes(skill.id));
   }
 });
