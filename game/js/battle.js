@@ -3151,6 +3151,8 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   a.advancedAction.skillId=s.id;
   if (a.advancedAction.paidHp > 0) log(b, `${m.name}はHPを${a.advancedAction.paidHp}支払った`);
   m.mp -= spentMp;
+  // プレビューや行動不能では初回の軽減を消費しない。
+  if (matchesTag(s,'tactics_order')) a.firstOrderUsed=true;
   const industryAfterPay=m.mp;
   const hpRate = passiveRules(data, m).reduce((rate, rule) => rule.tag_hp_cost && scopeMatches(s, rule.tag_hp_cost.scope)
     ? Math.max(rate, rule.tag_hp_cost.rate) : rate, 0);
@@ -3173,7 +3175,15 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   if(sovereignMagic(s)&&usesSkillRefresh(data,m)&&m.skillRefreshVersion>=15){
     const cast=sovereignMagicAction(a,s),r=sovereignRule(s),p=passiveRules(data,m);
     const mixed=cast.elements.length>=2&&cast.elements.length<=5;
-    const delta=mixed?sovereignValue(p,'mixed'):-sovereignValue(p,'singlePenalty');
+    // 定理は今回の合成で新しい属性を加えた場合のみ。傾倒は固定複合にも適用。
+    const combined=r?.combine && cast.switched;
+    let delta=0;
+    if (mixed) {
+      const applicable=combined?p:p.filter(rule=>!rule.sovereign_passive?.requiresCombination);
+      delta=sovereignValue(applicable,'mixed');
+    } else if (cast.elements.length===1) {
+      delta=-sovereignValue(p,'singlePenalty');
+    }
     const multiplier=(s.effect.m??1)*(1+delta+(cast.switched?sovereignValue(p,'alternating'):0))*(cast.switched?r?.alternating??1:1);
     s={...s,elements:cast.elements,effect:{...s.effect,m:multiplier,element:cast.elements.length===1?cast.elements[0]:undefined}};
     a.advancedAction.sovereignCast=cast;

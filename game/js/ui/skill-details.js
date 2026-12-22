@@ -192,6 +192,11 @@ function f2Details(data, skill, {add, change}) {
   }
   if (r.enchantedMpDiscount) add('紋の付与中の消費MP', '−' + r.enchantedMpDiscount, 'gain');
   if (r.repeatMpDiscount) add('連続使用時の消費MP', '−' + r.repeatMpDiscount, 'gain');
+  if (r.stagecraft?.puppetRestore) add('人形の耐久回復', '最大耐久の' + percent(r.stagecraft.puppetRestore));
+  if (r.garden_passive?.firstSeedGrowth) add('種まきの初回回復時', '成長＋' + r.garden_passive.firstSeedGrowth + '段階');
+  if (r.firstOrderSave) change('戦闘中最初の指揮の軽減率', r.firstOrderSave, 'pt');
+  if (r.garden?.markedStatusBonus) add('自分の呪印がある場合の基本付与率', percent(r.garden.status.rate + r.garden.markedStatusBonus));
+  if (skill.id === 'V2-warrior_monk-A01') change('次の武器技の消費MP', -r.next_mp_save.rate);
   if (r.kaguraCure) add('神楽中の治療', '生存中の味方1人・1種類');
   if (r.preserveStatus) {
     const name = data.statusEffects.get(r.preserveStatus).name;

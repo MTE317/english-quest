@@ -77,6 +77,14 @@ export function resolveF2(s,level){
   if(j==='V2-puppeteer-P02')r.f2Puppet=.15;
   if(j==='V2-strategist-P02')r.f2Order=.08;
   if(j==='V2-strategist-P05')r.f2PartySpeed=.08;
+  if(j==='V2-puppeteer-A08')r.stagecraft={...r.stagecraft,puppetRestore:.15};
+  if(j==='V2-sage-P01')r.sovereign_passive={...r.sovereign_passive,requiresCombination:true};
+  if(j==='V2-sage-P08')r.sovereign_passive={...r.sovereign_passive,mixed:[.30,.35,.40,.45,.50][k]};
+  if(j==='V2-druid-P01')r.garden_passive={...r.garden_passive,firstSeedGrowth:1};
+  if(j==='V2-strategist-P04')r.firstOrderSave=.15;
+  if(j==='V2-warrior_monk-A01')r.next_mp_save={tag:'weapon',rate:.25,turns:2};
+  if(j==='V2-pirate-A02')r.sea_party_weapon={...r.sea_party_weapon,rate:[.35,.375,.40,.425,.45][k]};
+  if(j==='V2-hexer-A09')r.garden={...r.garden,markedStatusBonus:.35};
   if(p.slayer)r.condition_damage=[...(r.condition_damage??[]),p.slayer];
   // 封技の槍は旧「竜封じの槍」の竜条件を全段階で置き換える。
   if(j==='V2-dragoon-A08')r.condition_damage=[{when:'target_unacted',scope:'weapon',rate:.15}];

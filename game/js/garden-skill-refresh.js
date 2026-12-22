@@ -69,7 +69,7 @@ export function applyGardenSkill(game,b,actor,skill,target,action,cm,ctx){
   for(const t of foes){
     const mark=b.enemies[t].gardenMarks?.[actor]?.remaining>0;
     const seed=b.allies.some(a=>Object.values(a.masterEffects).some(v=>v.regen&&v.source===actor));
-    const plus=skill.effect.f2==='V2-druid-A05'&&seed?.2:skill.effect.f2==='V2-hexer-A06'&&mark?.25:skill.effect.f2==='V2-hexer-A09'&&mark?.2:0;
+    const plus=skill.effect.f2==='V2-druid-A05'&&seed?.2:skill.effect.f2==='V2-hexer-A06'&&mark?.25:mark?(r.markedStatusBonus??0):0;
     if(r.status)ctx.status(t,r.status.id,Math.min(1,r.status.rate+plus),r.status.turns);
     if(r.debuff&&ctx.roll(t,r.debuff.rate)){
       const enemy=b.enemies[t];enemy.masterDebuffs??={};
