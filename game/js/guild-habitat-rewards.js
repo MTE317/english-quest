@@ -2,6 +2,16 @@ import { guildHabitatInfo } from './guild-habitat.js?v=ultimate-rarity-2';
 import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { RARITY_CRYSTAL_IDS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 
+export const EXPLORATION_REWARD = 'site:map1_old_road:observe';
+export const EXPLORATION_RATE = 0.05;
+export const EXPLORATION_TEXT = `探索の心得（パーティー永続） 戦闘でのエッセンス基礎抽選率を相対で${EXPLORATION_RATE * 100}%上げる。装備・魔素・粉は対象外。`;
+
+// 受取済みの記録そのものを参照し、旧セーブでも素材の再請求なしで有効化する。
+export function explorationBonus(game) {
+  return Array.isArray(game.habitatRewardClaims) && game.habitatRewardClaims.includes(EXPLORATION_REWARD)
+    ? EXPLORATION_RATE : 0;
+}
+
 const EPIC = 'rarity_crystal_epic';
 const GOLD = 'rarity_crystal_legendary';
 const RED = 'rarity_crystal_artifact';

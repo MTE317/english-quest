@@ -10,7 +10,7 @@ import { DEX_COMBAT, activeHealingGeneration } from './combat-rulebook.js?v=mnd-
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { assertCurrentWorldProgress, ensureWorldJourney } from './world-journey.js?v=region-warps-1';
 import { migrateRecipeProgress } from './recipe-unlocks.js?v=ultimate-rarity-2';
-import { normalizeAp } from './ap.js?v=skill-growth-2';
+import { normalizeAp, refundCommonPassives } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
 import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=ultimate-rarity-2';
@@ -243,6 +243,8 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   for (const m of game.party ?? []) {
     m.persist = m.persist ?? []; normalizeAp(data, m);
     m.learned = m.learned ?? []; m.common = m.common ?? [];
+    const refund = refundCommonPassives(data, m);
+    const equipped = refund ? [...(m.loadout?.actions ?? []), ...(m.loadout?.passives ?? [])] : [];
     if (data.currentSkillCatalogOnly) cleanRetiredJobSkillFields(data, m);
     else retireManaAfterglow(data, m);
     // 廃止した武器熟練度は初期化・加算しない。旧セーブの mastery は未参照のまま保持する。
@@ -250,7 +252,12 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     if (data.skills) { normalizeSkillLevels(data, m); ensureLoadout(data, m); }
     if (!data.currentEquipmentOnly) for (const gear of Object.values(m.equip ?? {})) alignCraftedEffects(data, gear);
     m.ultimateGauge = Math.max(0, Math.min(data.basicJobRules?.ultimate?.gauge_max ?? 100, Number(m.ultimateGauge) || 0));
-    if (equipmentMigrated || retiredMembers.has(m) || (masterChanged && masterChangedMembers.has(m))) {
+    if (refund) {
+      m.commonPassiveRefund.removed = equipped
+        .filter(id => !m.loadout.actions.includes(id) && !m.loadout.passives.includes(id))
+        .map(id => data.skills.get(id)?.name).filter(Boolean);
+    }
+    if (refund || equipmentMigrated || retiredMembers.has(m) || (masterChanged && masterChangedMembers.has(m))) {
       // 現在値は回復させず、新上限だけを適用する。戦闘不能の HP 0 も維持する。
       if (Number.isFinite(m.hp)) m.hp = Math.min(m.hp, maxHp(data, m));
       if (Number.isFinite(m.mp)) m.mp = Math.min(m.mp, maxMp(data, m));
@@ -316,7 +323,8 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
 // original in-memory and persisted equipment remain playable with the old rules.
 export function normalizeSessionGame(data, session) {
   if (!session.run && session.game && !session.readOnly && ((data.balance.equipment_weight?.enabled === true
-        && session.game.equipmentWeightGeneration !== WEIGHT_C) || needsPublicEquipment(session.game, data))) {
+        && session.game.equipmentWeightGeneration !== WEIGHT_C) || needsPublicEquipment(session.game, data)
+        || (data.retiredCommonTree && session.game.party?.some(m => m.common?.length)))) {
     session.transactTown(game => normalizeGame(data, game));
     return session.game;
   }
@@ -364,12 +372,11 @@ function expandLegacyParty(data, game) {
   game.notices.push(`${added.join('・')}が加入し、パーティーが${PARTY_SIZE}人になりました。加入時のレベルは仲間の最低レベル（Lv${level}）です。`);
 }
 
-// 旧世代専用の記録・IDだけを除く。現行の習得・AP・共通技能・熟練実績は維持する。
+// 旧世代専用の記録・IDだけを除く。現行の習得・AP・熟練実績は維持する。
 function cleanRetiredJobSkillFields(data, member) {
   for (const key of ['legacyJobHistory', 'jobMasterMigration', 'jobMasterVersion', 'skillGrowthVersion',
     'skillGrowthRefund', 'skillAcquisitionVersion', 'retiredManaAfterglow', 'warriorSkillVersion']) delete member[key];
   member.learned = (member.learned ?? []).filter(id => data.skills.has(id));
-  member.common = (member.common ?? []).filter(id => id !== 'mana_afterglow');
   for (const key of ['visitedJobs', 'masteredJobs']) {
     if (Array.isArray(member[key])) member[key] = member[key].filter(id => data.jobsById.has(id));
   }

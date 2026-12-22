@@ -56,6 +56,7 @@ export function skillDetails(data, member, skill) {
   change('会心率', e.crt, 'pt');
   change('命中率', e.accuracy, 'pt');
   statChanges(e.mod);
+  if (e.mod?.mp_regen) add('ダンジョン勝利時（生存時）', '自分の最大MPの' + percent(e.mod.mp_regen) + 'を回復');
   statChanges(e.buff);
   statChanges(r.attack_self_buff?.values, '自分の');
   if (r.attack_after) {

@@ -1527,6 +1527,18 @@
       ]
     },
     {
+      "id": "V2-black_mage-P10",
+      "name": "魔力の余韻",
+      "kind": "passive",
+      "stage": 10,
+      "cost": 2,
+      "apToLearn": 70,
+      "mp": 0,
+      "description": "ダンジョンで戦闘に勝利したとき、生存していれば自分のMPが回復する。",
+      "effect": {"tags": ["passive"], "optional_mastery": true, "mod": {"mp_regen": 0.05}},
+      "levels": []
+    },
+    {
       "id": "V2-black_mage-U01",
       "name": "星墜とし",
       "kind": "attack",

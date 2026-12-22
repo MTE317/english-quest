@@ -16,7 +16,7 @@ const fresh = () => createNewGame(data, defaultPartySpecs(data));
 test('全50職の習得・強化APとスキル段階が一致する', () => {
   const skills = [...data.skills.values()].filter(s => s.id.startsWith('V2-'));
   assert.equal(new Set(skills.map(s => s.job)).size, 50);
-  assert.equal(skills.length, 849);
+  assert.equal(skills.length, 850);
   assert.equal(Object.keys(catalog).length, skills.length);
   for (const s of skills) {
     const plan = design(s);

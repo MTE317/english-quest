@@ -6,7 +6,7 @@ import vm from 'node:vm';
 // 本番の詳細レンダラーを実行し、DOMの代わりに構造と操作を捕捉する。
 const source = readFileSync(new URL('../js/pages/party-page.js', import.meta.url), 'utf8');
 const start = source.indexOf('  function learningFooter(');
-const end = source.indexOf('  const commonKey', start);
+const end = source.indexOf('  render(view,', start);
 assert.ok(start >= 0 && end > start);
 
 const buttonStart = source.indexOf('function skillDetailsButton(');
@@ -16,7 +16,7 @@ assert.ok(buttonStart >= 0 && buttonEnd > buttonStart);
 function fixture(options = {}) {
   const calls = [];
   const detail = {};
-  const member = { common: options.commonLearned ? ['c'] : [] };
+  const member = {};
   const context = vm.createContext({
     session: { inDungeon: !!options.inDungeon },
     nodes: new Map(), selected: null, member, data: { jobsById: new Map([['warrior', { tier: 'base' }], ['other', { tier: 'advanced' }]]) }, detail,
@@ -45,16 +45,9 @@ function fixture(options = {}) {
     skillCostLabel: skill => skill.isFinal ? '奥義専用枠' : '枠2',
     skillIcon: () => 'icon',
     describeSkillForUI: () => '敵1体に中威力の光属性魔法。',
-    visibleCommonPassives: () => [],
-    commonBlock: () => options.commonReason ?? '',
-    isCommonRetired: node => node.kind === 'retired',
-    commonLootNoteForUI: () => '',
-    describeCommonSkillForUI: () => '共通効果',
-    commonApCost: () => 12,
     updateSkill: fn => fn(member),
     learnAndEquipSkill: (_data, _member, id) => calls.push(['learn', id]),
     upgradeSkill: (_data, _member, id) => calls.push(['upgrade', id]),
-    learnCommon: (_data, _member, id) => calls.push(['common', id]),
   });
   vm.runInContext(source.slice(buttonStart, buttonEnd), context);
   if (options.loadout) {
@@ -70,7 +63,7 @@ function fixture(options = {}) {
   }
   return {
     skill: (overrides = {}) => context.selectSkill({ id: 'holy', name: '聖弾', apToLearn: 15, kind: 'attack', effect: {}, ...overrides }),
-    common: (kind = 'passive') => context.selectCommon({ id: 'c', name: '共通技能', level: 10, kind }),
+
     text: () => all().filter(x => typeof x === 'string').join(' '),
     button: () => all().find(x => x.tag === 'button'),
     classes: name => all().filter(x => x.attrs?.class?.split(' ').includes(name)),
@@ -143,23 +136,8 @@ test('習得済み・最大Lvでは操作を出さず、強化時は次のAPと�
   assert.equal(blocked.button(), undefined);
 });
 
-test('共通パッシブは習得・AP不足・習得済み・受付終了を表示し既存操作を使う', () => {
-  const f = fixture();
-  f.common();
-  assert.match(f.text(), /共通パッシブ.*必要Lv 10.*習得 AP 12.*覚える/);
-  f.button().attrs.onclick();
-  assert.deepEqual(f.calls, [['common', 'c']]);
-  const blocked = fixture({ commonReason: 'APが足りない' });
-  blocked.common();
-  assert.match(blocked.text(), /AP不足/);
-  assert.equal(blocked.button(), undefined);
-  const learned = fixture({ commonLearned: true });
-  learned.common();
-  assert.match(learned.text(), /習得済み/);
-  assert.equal(learned.button(), undefined);
-  learned.common('retired');
-  assert.match(learned.text(), /習得記録あり・習得受付終了/);
-  assert.equal(learned.button(), undefined);
+test('習得画面に旧ツリーや購入操作を表示しない', () => {
+  assert.doesNotMatch(source, /共通パッシブ|selectCommon|learnCommon|common-passives/);
 });
 
 test('小型ボタンCSSは習得詳細だけに適用し、48pxのタップ領域を維持する', () => {
@@ -167,7 +145,7 @@ test('小型ボタンCSSは習得詳細だけに適用し、48pxのタップ領�
   assert.match(css, /\.quest-ui \.skill-learning-detail \.skill-learning-action\s*\{[^}]*width: auto;[^}]*min-height: 48px;/);
 });
 
-test('全職で習得前・強化中・最大Lv・AP不足・遠征中も詳細を開ける。共通は対象外', () => {
+test('全職で習得前・強化中・最大Lv・AP不足・遠征中も詳細を開ける', () => {
   for (const options of [{}, { learned:true }, { learned:true, level:2 }, { learnReason:'AP不足' }, { inDungeon:true }]) {
     const f = fixture(options);
     f.skill({ job:'warrior', effect:{ levels:[{ ap:15 }] } });
@@ -178,8 +156,6 @@ test('全職で習得前・強化中・最大Lv・AP不足・遠征中も詳細�
     f.skill({ job:'other', id:'special' });
     f.classes('skill-details-open')[0].attrs.onclick({});
     assert.deepEqual(f.calls.at(-1), ['details', 'special']);
-    f.common();
-    assert.equal(f.classes('skill-details-open').length, 0);
   }
 });
 
