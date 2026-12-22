@@ -5,6 +5,7 @@ import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../m
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=equipment-catalog-1';
 import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=enemy-affinities-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js';
+import { expeditionBattleAp } from '../battle.js?v=enemy-affinities-1';
 import { affinityView } from './enemy-affinity-view.js';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=job-arena-2';
 
@@ -68,7 +69,14 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
     const enemy=profiles[0]?.enemy;
     const {groups,statusGroups}=enemyAffinityGroups(data,game,enemy??{...monster,boss:monster.isBoss},known);
     const reward=publicMonsterReward(data,monster);
-    const exp=enemy&&usesLevelBasedExpeditionXp(data,site.id)
+    const byLevel = site && usesLevelBasedExpeditionXp(data, site.id);
+    // 旧記録で遭遇地点が不明な場合も、現行遠征の戦闘APは敵の区分から分かる。
+    const useEncounterAp = site ? byLevel : data.balance.rewards.level_based_xp &&
+      data.worldRoutes?.version === 2 && !data.worldRoutes.legacyMap1Encounter;
+    const battleAp = !monster.arenaOnly && useEncounterAp
+      ? expeditionBattleAp(data, [enemy ?? {monsterId:monster.id, boss:monster.isBoss, bounty:monster.role==='bounty'}])
+      : null;
+    const exp=enemy&&byLevel
       ? Math.round(levelBasedEnemyXp(data,enemy,site.id,{game})) : reward?.exp;
     const sample=enemy?{lv:enemy.lv,hp:enemy.maxHp,mp:enemy.maxMp,str:enemy.str,mag:enemy.mag,def:enemy.def,res:enemy.res,spd:enemy.spd}:fallback;
     const baseSkill=profiles[0]?.skills??monster.skillProfile?.skills??[];
@@ -101,8 +109,12 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
         count>=1&&!normal.length?note('旧行動データの通常攻撃属性を表示。'):null),
       section('属性相性',affinityView(data,groups,known.elements,'element'),known.elements?null:locked('elements')),
       section('状態異常相性',known.statuses?affinityView(data,statusGroups,true,'status'):locked('statuses')),
-      monster.arenaOnly?section('討伐報酬',note('初回勝利によるジョブ解放のみ')):section('討伐報酬',known.stats?(exp!=null||reward?pairs([['基礎経験値',exp??'—'],['基礎AP',reward?.ap??'—']]):note('基礎報酬の記録なし')):locked('stats'),
-        known.stats&&(exp!=null||reward)?note('実際の獲得量は戦闘条件により変動。'):null),
+      monster.arenaOnly ? section('討伐報酬', note('初回勝利によるジョブ解放のみ')) : section('討伐報酬',
+        !known.stats ? locked('stats') : exp != null || reward || battleAp != null
+          ? pairs([['基礎経験値', exp ?? '—'], battleAp != null ? ['戦闘AP', battleAp] : ['基礎AP', reward?.ap ?? '—']])
+          : note('基礎報酬の記録なし'),
+        known.stats && battleAp != null ? note('APは敵の中で最も高い区分を1戦につき1回付与。戦闘不能・石化中の仲間は対象外です。') : null,
+        known.stats && (exp != null || reward) ? note('実際の獲得量は戦闘条件により変動。') : null),
       section('ドロップアイテム',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
         known.drops&&rr?note('敵1体あたりの基礎ドロップ率。'):null),
       section('固有装備',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別の固有装備は未確認です。'):dropRows(namedRows)),

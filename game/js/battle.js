@@ -68,7 +68,7 @@ import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiv
   applySongFinale, scopeMatches, masterCondition, grantProtection, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
   masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity, finishMasterRoundEffects,
   masterCoverTarget, onMasterCover, hpPayment, spendHpPayment, ownedBlessing, advancedSkillBlock, advancedTargetBlock, payAdvancedCosts,
-  masterShieldRoom, grantBlessing, absorbMasterShields, resolveBrokenBlessings,
+  masterShieldRoom, receivedShieldAmount, LIFE_BARRIER, receivedMealHealing, grantBlessing, absorbMasterShields, resolveBrokenBlessings,
   activeDuel, tacticalDefIgnore, prepareDuelAttack, targetedEvasion, readGuardCut, finishReadGuards,
   consumeStatusPreparation, clearDefeatedTacticalTargets, resetTacticalState, duelVictory, noteDuelHit, applyTacticalRules,
   directMagic, cloneCount, snapshotCloneDefense, cloneDefense, specialistAccuracy, specialistCrit,
@@ -348,7 +348,7 @@ export function createBattle(data, game, { enemies, seed = Date.now(), canFlee =
   if (usesSkillRefresh(data,game)) for(const [i,member] of game.party.entries()) {
     if(member.hp<=0||isPetrified(b,i))continue;
     for(const {skill,entry_barrier:rule} of passiveRules(data,member)) if(rule) {
-      const shield=Math.min(masterShieldRoom(data,game,b,i),Math.floor(maxHp(data,member)*rule.rate));
+      const shield=receivedShieldAmount(data,game,b,i,skill.id,maxHp(data,member)*rule.rate);
       if(shield>0)grantMasterEffect(b,i,skill.id,{shield,remaining:rule.turns,source:i,skillId:skill.id});
     }
   }
@@ -467,7 +467,7 @@ function startRound(data, game, b) {
   b.round += 1;
   if(b.allies.some(industryMachine))industryMachineRound(data,game,b);
   for(const q of b.gardenMealQueue??[]) if(q.round===b.round && canAct(game,b,q.actor))
-    for(const [i,m] of game.party.entries()) if(m.hp>0&&!isPetrified(b,i)) healAlly(data,game,b,i,q.amount);
+    for(const [i,m] of game.party.entries()) if(m.hp>0&&!isPetrified(b,i)) healAlly(data,game,b,i,receivedMealHealing(data,m,q.amount));
   if(b.gardenMealQueue) b.gardenMealQueue=b.gardenMealQueue.filter(q=>q.round>b.round);
   if(b.horizonForecasts?.length)horizonAtRound(data,game,b,horizonContext(data,game,b));
   const units = [];
@@ -736,9 +736,11 @@ export function prepareQuizAction(data, game, b) {
   return false;
 }
 
-function f2Ward(data,b,m,i,caster){
+function f2Ward(data,game,b,m,i,caster){
   const rate=ruleNumber(data,caster,caster===m?'f2SelfShield':'f2RescueShield');
-  if(rate>0)grantMasterEffect(b,i,'f2Ward',{shield:Math.max(1,Math.round(maxHp(data,m)*rate)),remaining:2});
+  if (rate <= 0) return;
+  const shield = receivedShieldAmount(data, game, b, i, 'f2Ward', Math.max(1, maxHp(data,m)*rate), {round:Math.round});
+  if (shield) grantMasterEffect(b, i, 'f2Ward', {shield, remaining:2});
 }
 function damageAlly(data, game, b, i, amount, prefix, source) {
   const m = game.party[i];
@@ -798,14 +800,14 @@ function damageAlly(data, game, b, i, amount, prefix, source) {
     const personal=ruleNumber(data,m,'f2SelfWard')||sovereignValue(passiveRules(data,m),'selfWard');
     if(ward||personal>0&&!a.sovereignPersonalSpent){
       if(ward){delete a.masterEffects[ward];if(e.sovereignWard)b.sovereignWardUsed=true;}
-      else {if(ruleNumber(data,m,'f2SelfWard'))f2Ward(data,b,m,i,m);a.sovereignPersonalSpent=true;const id=Object.keys(a.statuses).find(isGeneralAilment);if(id&&ruleNumber(data,m,'f2SelfWard'))delete a.statuses[id];}
+      else {if(ruleNumber(data,m,'f2SelfWard'))f2Ward(data,game,b,m,i,m);a.sovereignPersonalSpent=true;const id=Object.keys(a.statuses).find(isGeneralAilment);if(id&&ruleNumber(data,m,'f2SelfWard'))delete a.statuses[id];}
       m.hp=Math.max(1,Math.floor(maxHp(data,m)*(e?.sovereignWard??(ward||ruleNumber(data,m,'f2SelfWard')?0:personal))));
       log(b,`${m.name}は致命傷を耐えた`);return;
     }
   }
   if(m.hp<=0&&source?.side==='enemy'&&source.direct&&!b.f2Rescued&&game.party.some((p,k)=>k!==i&&p.hp>0&&ruleNumber(data,p,'f2Rescue'))){
     const savior=game.party.find(p=>p.hp>0&&ruleNumber(data,p,'f2Rescue'));
-    f2Ward(data,b,m,i,savior);b.f2Rescued=true;m.hp=1;log(b,m.name+'は不屈の灯に救われた');return;
+    f2Ward(data,game,b,m,i,savior);b.f2Rescued=true;m.hp=1;log(b,m.name+'は不屈の灯に救われた');return;
   }
   if(m.hp<=0&&finalBeforeFatal(data,game,b,i,source)){log(b,`${m.name}は命の護符で踏みとどまった！`);return;}
   if (m.hp <= 0) {finalOnKO(data,game,b,i,source);koAlly(game, b, i);}
@@ -867,7 +869,7 @@ function healAlly(data, game, b, i, amount, overhealRate = 0, shieldCaster = nul
     const excess = Math.max(0, Math.round(amount) - (m.hp - before));
     const old = bval(b.allies[i].buffs, 'barrier');
     const barrier=shieldCaster ? generatedShieldAmount(data,b,shieldCaster,excess*overhealRate):excess*overhealRate;
-    const shield = Math.min(Math.floor(maximum * f(data, 'overheal_shield_hp_cap')), Math.floor(barrier),masterShieldRoom(data,game,b,i)+old);
+    const shield = receivedShieldAmount(data, game, b, i, LIFE_BARRIER, barrier, {cap: maximum * f(data, 'overheal_shield_hp_cap')});
     if (shield > 0) {
       putBuff(b.allies[i].buffs, 'barrier', shield, f(data, 'overheal_shield_turns') + 1);
       if (shield > old) log(b, `${m.name}に ${shield}の生命障壁ができた`);
@@ -1711,15 +1713,21 @@ export function resolvePending(data, game, b, correct) {
     if(n==='V2-shrine_maiden-A09'&&victim?.hp>0)resist(target,[...data.statusEffects.keys()],.25);
     if(n==='V2-shrine_maiden-A12')resist(target,['doom'],1);
     if(n==='V2-apothecary-A07')resist(target,['poison','toxic'],.25,3);
-    if(n==='V2-apothecary-A01'&&unit){const id=['toxic','poison'].find(x=>unit.statuses[x]);if(id)delete unit.statuses[id];}
+    if (n === 'V2-apothecary-A01' && unit) {
+      const id = ['toxic','poison'].find(x => unit.statuses[x]);
+      if (id) cureAlly(data, game, b, target, status => status.id === id);
+    }
     if(n==='V2-saint-A06'&&victim?.hp>0)unit.f2Cut=.3;
     if(n==='V2-samurai-A04'&&a.stance?.mode==='guard')a.f2Cut=.1;
     if(n==='V2-onmyoji-A01'&&a.f2Prev==='V2-onmyoji-A02')a.f2Cut=.15;
     if(n==='V2-onmyoji-A02'&&a.f2Prev==='V2-onmyoji-A01'&&b.enemies[target])b.enemies[target].f2Cut=.15;
     if(n==='V2-dancer-A08'&&previousDance&&previousDance!=='attack')a.f2Heal=true;
     if(n==='V2-hero-A02'&&a.masterCover)a.masterCover.remaining=2;
-    if((n==='V2-hero-A02'||n==='V2-hero-A03')&&victim&&beforeParty[target]<=maxHp(data,victim)*(n==='V2-hero-A02'?.5:.3))
-      grantMasterEffect(b,target,chosenSkill.id,{shield:Math.floor(maxHp(data,victim)*.1),remaining:2,source:i});
+    if ((n === 'V2-hero-A02' || n === 'V2-hero-A03') && victim &&
+        beforeParty[target] <= maxHp(data, victim) * (n === 'V2-hero-A02' ? .5 : .3)) {
+      const shield = receivedShieldAmount(data, game, b, target, chosenSkill.id, maxHp(data, victim) * .1);
+      if (shield) grantMasterEffect(b, target, chosenSkill.id, {shield, remaining:2, source:i});
+    }
     if(chosenSkill&&ruleNumber(data,m,'f2Revive'))game.party.forEach((p,t)=>{
       if(beforeParty[t]===0&&p.hp>0)p.hp=Math.min(maxHp(data,p),p.hp+Math.round(maxHp(data,p)*.05));
     });
@@ -1730,7 +1738,9 @@ export function resolvePending(data, game, b, correct) {
     if(a.advancedAction.elements?.includes('pierce'))delete a.f2Pierce;
     if(n==='V2-warrior_monk-A07')a.f2Pierce=true;
     a.f2Recipe=n==='V2-alchemist-A02'?(act.element??null):null;
-    a.f2Aid=['revive','cure','cure_all'].includes(chosenSkill?.kind)||['V2-white_mage-A10', 'V2-white_mage-A11', 'V2-shrine_maiden-A06', 'V2-shrine_maiden-A09', 'V2-shrine_maiden-A12', 'V2-hero-A07', 'V2-saint-A06'].includes(n);
+    // 祓魔の光は直前の技能で治療・蘇生に成功したときだけ強化する。
+    a.f2Aid = Boolean(chosenSkill && (a.advancedAction.curedAlly ||
+      game.party.some((p,t) => beforeParty[t] === 0 && p.hp > 0)));
     a.f2Repeat=Boolean(w&&a.f2Weapon===chosenSkill.id);
     a.f2Weapon=w?chosenSkill.id:null;
     a.f2Prev=n??null;
@@ -2990,10 +3000,12 @@ function basicJobHealing(data, game, b, actor, target, amount, shieldRate = 0) {
   const sovereign=sovereignValue(p,'heal')+(game.party.some(m=>m.hp<=0)?sovereignValue(p,'healDown'):0)
     +(low?sovereignValue(p,'healLow'):0);
   const excess=Math.max(0,amount+recipient.hp-maxHp(data,recipient));
-  if(excess&&ruleNumber(data,caster,'f2Overheal')){
-    const key='staff:'+actor;
-    const shield=Math.min(Math.floor(maxHp(data,recipient)*.10),Math.round(excess*.25));
-    if(shield>=(b.allies[target].masterEffects[key]?.shield??1))grantMasterEffect(b,target,key,{shield,remaining:2,source:actor});
+  const conversion = excess && ruleNumber(data, caster, 'f2Overheal');
+  if (conversion) {
+    const key = 'staff:' + actor;
+    const shield = receivedShieldAmount(data, game, b, target, key, excess * conversion,
+      {cap: maxHp(data, recipient) * .10, round: Math.round});
+    if (shield) grantMasterEffect(b, target, key, {shield, remaining:2, source:actor});
   }
   const received=low?sovereignEffects(b.allies[target],'sovereignHealReceived'):0;
   const healed = healAlly(data, game, b, target, amount * (1 + bonus + sovereign) * (1 + received), shieldRate, caster);
@@ -3049,7 +3061,7 @@ function horizonContext(data,game,b){
     },
     heal:(row,target)=>healAlly(data,game,b,target,receivedSpellHealing(data,b,game.party[target],row.snapshot)),
     shield:(row,target)=>{
-      const amount=Math.max(0,Math.floor(Math.min(masterShieldRoom(data,game,b,target,row.id),row.snapshot)));
+      const amount=receivedShieldAmount(data,game,b,target,row.id,row.snapshot);
       if(amount>0)grantMasterEffect(b,target,row.id,{skillId:row.id,source:row.actor,shield:amount,remaining:row.turns});
     },
   };
@@ -3074,7 +3086,7 @@ function natureContext(data,game,b,i,cm=1,skill=null){
     healRaw:(target,value)=>healAlly(data,game,b,target,value),
     shield:(target,power,key)=>{
       const amount=(10+.5*member.lv+battleStats(data,game,b,i).res)*power*cm;
-      const room=masterShieldRoom(data,game,b,target,key),value=Math.max(0,Math.floor(Math.min(room,generatedShieldAmount(data,b,member,amount),maxHp(data,game.party[target])*.5)));
+      const value=receivedShieldAmount(data,game,b,target,key,generatedShieldAmount(data,b,member,amount));
       if(value)grantMasterEffect(b,target,key,{shield:value,remaining:2,source:i,skillId:key,grantedClock:b.actionClock});
       return value;
     },
@@ -3263,7 +3275,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     heal:(t,scale)=>healAlly(data,game,b,t,scaledDirectHealing(data,game,b,i,s,scale,cm,legacyHealingBonuses())),
     revive:(t,rate)=>{const ally=game.party[t];ally.hp=Math.max(1,Math.round(maxHp(data,ally)*rate*cm));recordRecovery(b,'ally',t,ally.hp);},
     shield:(t,scale,magic)=>{const raw=(10+.5*m.lv+battleStats(data,game,b,i).res)*scale*cm;
-      const amount=Math.floor(Math.min(masterShieldRoom(data,game,b,t,s.id),generatedShieldAmount(data,b,m,raw),maxHp(data,game.party[t])*.5));
+      const amount=receivedShieldAmount(data,game,b,t,s.id,generatedShieldAmount(data,b,m,raw));
       if(amount>0)grantMasterEffect(b,t,s.id,{shield:amount,...(magic&&{shieldScope:{scope:'magic'}}),remaining:3,source:i,skillId:s.id});},
     status:(t,id,rate)=>{if(!inflictByActor(data,game,b,i,t,[id,rate],cm))return;
       b.enemies[t].statuses[id].turns=enemyStatusDuration(id,b.enemies[t].boss,false,3);
@@ -3274,8 +3286,8 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     grant:(t,key,fx)=>grantMasterEffect(b,t,key,{...fx,source:i,skillId:s.id,grantedClock:b.actionClock}),
     cure:t=>masterCure(data,game,b,i,t,sovereignCurable(data,b,t),cm),
     shield:(t,power,attribute)=>{
-      const amount=Math.floor(Math.min(masterShieldRoom(data,game,b,t,s.id),
-        generatedShieldAmount(data,b,m,(data.basicJobRules.protection.base+data.basicJobRules.protection.per_level*m.lv+data.basicJobRules.protection.stat_scale*battleStats(data,game,b,i).res)*power*cm),maxHp(data,game.party[t])*.5));
+      const amount=receivedShieldAmount(data,game,b,t,s.id,
+        generatedShieldAmount(data,b,m,(data.basicJobRules.protection.base+data.basicJobRules.protection.per_level*m.lv+data.basicJobRules.protection.stat_scale*battleStats(data,game,b,i).res)*power*cm));
       if(amount>0)grantMasterEffect(b,t,s.id,{shield:amount,remaining:3,source:i,skillId:s.id,grantedClock:b.actionClock,
         ...(attribute?{shieldScope:{scope:'element',element:attribute}}:{})});
     },
@@ -3291,7 +3303,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     correct, stats:()=>battleStats(data,game,b,i),elementMultiplier:(enemy,element)=>elementMul(data,enemy,element),
     heal:(t,power)=>healAlly(data,game,b,t,scaledDirectHealing(data,game,b,i,s,power,cm)),
     healRaw:(t,amount)=>healAlly(data,game,b,t,amount),
-    shield:(t,amount,key)=>{const room=masterShieldRoom(data,game,b,t,key);const value=Math.max(0,Math.floor(Math.min(room,generatedShieldAmount(data,b,m,amount*cm),maxHp(data,game.party[t])*.5)));
+    shield:(t,amount,key)=>{const value=receivedShieldAmount(data,game,b,t,key,generatedShieldAmount(data,b,m,amount*cm));
       if(value)grantMasterEffect(b,t,key,{shield:value,remaining:2,source:i,skillId:key,grantedClock:b.actionClock});return value;},
     attack:(t,power,element,base='weapon',status=null,finalMultiplier=1)=>{
       const proxy={...s,elements:element?[element]:s.elements,effect:{...s.effect,base,m:power,element,st:status,status_turns:status?2:undefined}};
@@ -3309,9 +3321,11 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     cure:(t,count)=>{const candidates=Object.entries(b.allies[t].statuses??{}).filter(([id])=>
       id!=='petrify'&&universalCureStatus(data.statusEffects.get(id)))
       .sort((x,y)=>(x[1].turns??99)-(y[1].turns??99)).slice(0,count);
-      for(const [id] of candidates)delete b.allies[t].statuses[id];return candidates.length;},
+      for(const [id] of candidates)delete b.allies[t].statuses[id];
+      if (candidates.length) a.advancedAction.curedAlly = true;
+      return candidates.length;},
     putBuff:(t,key,value,turns)=>putBuff(b.allies[t].buffs,key,value,turns),
-    shield:(t,amount,key)=>{const room=masterShieldRoom(data,game,b,t,key);const value=Math.max(0,Math.floor(Math.min(room,generatedShieldAmount(data,b,m,amount*cm),maxHp(data,game.party[t])*.5)));
+    shield:(t,amount,key)=>{const value=receivedShieldAmount(data,game,b,t,key,generatedShieldAmount(data,b,m,amount*cm));
       if(value)grantMasterEffect(b,t,key,{shield:value,remaining:2,source:i,skillId:key,grantedClock:b.actionClock});return value;},
     attack:(t,power,elements,base='mag')=>{
       const el=Array.isArray(elements)?elements:elements?[elements]:undefined;
@@ -3331,9 +3345,11 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     healRaw:(t,amount,cap=1)=>healAlly(data,game,b,t,Math.min(amount,maxHp(data,game.party[t])*cap)),
     cure:(t,ids,count)=>{const candidates=ids.map((id,index)=>({id,index,state:b.allies[t].statuses[id]})).filter(x=>x.state)
       .sort((x,y)=>(x.state.turns??Infinity)-(y.state.turns??Infinity)||x.index-y.index).slice(0,count);
-      for(const {id} of candidates)delete b.allies[t].statuses[id];return candidates.length;},
+      for(const {id} of candidates)delete b.allies[t].statuses[id];
+      if (candidates.length) a.advancedAction.curedAlly = true;
+      return candidates.length;},
     putBuff:(t,key,value,turns)=>putBuff(b.allies[t].buffs,key,value,turns),
-    shield:(t,amount,key)=>{const room=masterShieldRoom(data,game,b,t,key);const value=Math.max(0,Math.floor(Math.min(room,generatedShieldAmount(data,b,m,amount*cm),maxHp(data,game.party[t])*.5)));
+    shield:(t,amount,key)=>{const value=receivedShieldAmount(data,game,b,t,key,generatedShieldAmount(data,b,m,amount*cm));
       if(value)grantMasterEffect(b,t,key,{shield:value,remaining:2,source:i,skillId:s.id,grantedClock:b.actionClock});return value;},
     attack:(t,power,element,base,status,finalMultiplier=1)=>{
       const elements=Array.isArray(element)?element:element?[element]:undefined;
@@ -3554,7 +3570,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     shield:(t,rate)=>{
       const formula=data.basicJobRules.protection;
       const base=Math.floor(formula.base+formula.per_level*m.lv+formula.stat_scale*battleStats(data,game,b,i).res);
-      return Math.max(0,Math.floor(Math.min(masterShieldRoom(data,game,b,t,s.id),generatedShieldAmount(data,b,m,base*rate))));
+      return receivedShieldAmount(data,game,b,t,s.id,generatedShieldAmount(data,b,m,base*rate));
     },
   });
   if(stagecraft?.target)applyStagecraft(b,i,s,target,cm,{
@@ -3577,7 +3593,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     grant:(j,key,state)=>grantMasterEffect(b,j,key,state),
     mag:()=>battleStats(data,game,b,i).mag,
     healing:power=>scaledDirectHealing(data,game,b,i,s,power,cm),
-    heal:(j,amount)=>{const healed=healAlly(data,game,b,j,receivedSpellHealing(data,b,game.party[j],amount*(garden.meal?1+ruleNumber(data,game.party[j],'f2Meal'):1)));
+    heal:(j,amount)=>{const healed=healAlly(data,game,b,j,receivedSpellHealing(data,b,game.party[j],garden.meal ? receivedMealHealing(data,game.party[j],amount) : amount));
       a.advancedAction.disciplineHeal=(a.advancedAction.disciplineHeal??0)+healed;return healed;},
     status:(j,id,rate,turns)=>applyAttackStatuses(data,game,b,i,j,{st:[id,rate],status_turns:turns,f2:no},cm),
     roll:(j,rate)=>chance(b,enemyStatusChance(data,b.enemies[j],b.round,'statdown',rate*cm)),
@@ -3938,7 +3954,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     }}
   }
   if (rules.shield) for (const t of targets) {
-    const value = Math.max(0,Math.floor(Math.min(masterShieldRoom(data,game,b,t,skill.id), generatedShieldAmount(data,b,member,magicProtectionBase(data, game, b, actor) * rules.shield.m * cm))));
+    const value = receivedShieldAmount(data,game,b,t,skill.id,generatedShieldAmount(data,b,member,magicProtectionBase(data, game, b, actor) * rules.shield.m * cm));
     if (!value) continue;
     grantMasterEffect(b, t, skill.id, { values: {}, shield: value, remaining: rules.shield.turns, source: actor });
     log(b, `${game.party[t].name}へ防護を付与した`);
@@ -4053,8 +4069,8 @@ function applyCommandSkillRules(data,game,b,actor,skill,target,cm,action,living)
   }
   if(skill.job==='gambler'&&rule.insurance)ally.insurance={rate:rule.insurance,remaining:2,grantedClock:b.actionClock};
   if(skill.job==='gambler'&&rule.gambler_shield){
-    const amount=Math.min(masterShieldRoom(data,game,b,actor,skill.id),Math.floor(generatedShieldAmount(data,b,member,(10+.5*member.lv+battleStats(data,game,b,actor).res)
-      *rule.gambler_shield*cm)));
+    const amount=receivedShieldAmount(data,game,b,actor,skill.id,generatedShieldAmount(data,b,member,(10+.5*member.lv+battleStats(data,game,b,actor).res)
+      *rule.gambler_shield*cm));
     grantMasterEffect(b,actor,skill.id,{shield:amount,remaining:2,source:actor});
   }
 }
@@ -4166,6 +4182,7 @@ function mysticCure(data, game, b, actor, target, rule, cm) {
     game.party[target].persist = (game.party[target].persist ?? []).filter(value => value !== id);
     if (game.party[target].persistState) delete game.party[target].persistState[id];
   }
+  if (removed.length && b.allies[actor].advancedAction) b.allies[actor].advancedAction.curedAlly = true;
   if (removed.length && !rule.preventNextStatus) {
     const healing = mysticPassive(data, game.party[actor], 'shrine_maiden_P01');
     if (healing) healAlly(data, game, b, target, maxHp(data, game.party[target]) * healing.bonus);
@@ -4174,7 +4191,7 @@ function mysticCure(data, game, b, actor, target, rule, cm) {
 }
 function mysticShield(data, game, b, actor, target, rate, skillId, cm) {
   const member = game.party[actor], base = Math.floor(10 + .5 * member.lv + battleStats(data,game,b,actor).res);
-  const amount = Math.max(0, Math.floor(Math.min(masterShieldRoom(data,game,b,target,skillId),generatedShieldAmount(data,b,member,base*rate*cm))));
+  const amount = receivedShieldAmount(data,game,b,target,skillId,generatedShieldAmount(data,b,member,base*rate*cm));
   if (amount) grantMasterEffect(b,target,skillId,{shield:amount,remaining:2,source:actor});
 }
 function applyMysticSkillRules(data,game,b,actor,skill,target,cm,living) {
@@ -4271,8 +4288,8 @@ function applyCompanionSkillRules(data,game,b,actor,skill,target,cm,action,livin
     const def=battleStats(data,game,b,actor).def;
     const base=Math.floor(10+.5*member.lv+def);
     const bonus=ally.puppetQuick?.bonus??0;
-    for(const t of living){const amount=Math.min(masterShieldRoom(data,game,b,t,skill.id),
-      Math.floor(generatedShieldAmount(data,b,member,base*rule.puppet_shield.m*(1+bonus)*cm)));
+    for(const t of living){const amount=receivedShieldAmount(data,game,b,t,skill.id,
+      generatedShieldAmount(data,b,member,base*rule.puppet_shield.m*(1+bonus)*cm));
       if(amount>0)grantMasterEffect(b,t,skill.id,{shield:amount,source:actor,remaining:rule.puppet_shield.turns});
     }
     if(ally.puppetQuick)delete ally.puppetQuick;
@@ -4383,7 +4400,7 @@ function applyRefreshArcana(data,game,b,i,skill,target,cm,allies){
 function arcaneShield(data,game,b,actor,target,skill,rate,turns){
   const stats=battleStats(data,game,b,actor),formula=data.basicJobRules.protection;
   const base=Math.floor(formula.base+formula.per_level*game.party[actor].lv+formula.stat_scale*stats.res);
-  const amount=Math.min(masterShieldRoom(data,game,b,target,skill.id),Math.floor(generatedShieldAmount(data,b,game.party[actor],base*rate)));
+  const amount=receivedShieldAmount(data,game,b,target,skill.id,generatedShieldAmount(data,b,game.party[actor],base*rate));
   if(amount>0)grantMasterEffect(b,target,skill.id,{skillId:skill.id,source:actor,shield:amount,remaining:turns});
 }
 function arcaneFamiliar(data,game,b,actor,skill,rule,cm,mode){
@@ -4468,6 +4485,8 @@ function cureAlly(data, game, b, j, pred, limit = Infinity) {
     const st = data.statusEffects.get(id);
     if (st && pred(st)) { delete a.statuses[id]; cured += 1; }
   }
+  const action = b.allies[b.voluntaryActor]?.advancedAction;
+  if (cured && action) action.curedAlly = true;
   const m = game.party[j];
   m.persist = (m.persist ?? []).filter((id) => a.statuses[id]);
   for (const id of Object.keys(m.persistState ?? {})) if (!a.statuses[id]) delete m.persistState[id];
@@ -5451,10 +5470,15 @@ export function finishBattle(data, game, b) {
   return b.result;
 }
 
-/** 勝ったときの経験値（戦闘不能者も含む1人あたり）と AP */
 // C案では敵の数や★に関係なく、その戦闘の最上位区分を一度だけ支給する。
 const dungeonAp = { normal:12, strong:18, midboss:24, boss:36, bounty:36 };
 
+export function expeditionBattleAp(data, enemies) {
+  if (!(data.skillRefresh?.version >= 15)) return null;
+  return Math.max(0, ...enemies.map(enemy => dungeonAp[dropRefreshRole(data,enemy)] ?? dungeonAp.normal));
+}
+
+/** 勝ったときの経験値（戦闘不能者も含む1人あたり）と AP */
 export function battleRewards(data, game, b, {
   dungeonId, dungeonXpRates = data.balance.rewards.overlevel_dungeon_xp,
   levelBasedXp = usesLevelBasedExpeditionXp(data, dungeonId),
@@ -5477,9 +5501,8 @@ export function battleRewards(data, game, b, {
   const legacy = fixed ? b.enemies.filter((_, i) => !fixed[i]) : b.enemies;
   const isLegacyBoss = e => e.boss && (!fixed || !e.bounty);
   const legacyAp = !legacy.length ? 0 : legacy.some(isLegacyBoss) ? R.ap_per_boss_battle : R.ap_per_battle;
-  const ap = data.skillRefresh?.version>=15 && dungeon && levelBasedXp
-    ? Math.max(0, ...b.enemies.map(enemy => dungeonAp[dropRefreshRole(data,enemy)] ?? dungeonAp.normal))
-    : (fixed?.reduce((sum, r) => sum + (r?.ap ?? 0), 0) ?? 0) + legacyAp;
+  const encounterAp = dungeon && levelBasedXp ? expeditionBattleAp(data, b.enemies) : null;
+  const ap = encounterAp ?? ((fixed?.reduce((sum, r) => sum + (r?.ap ?? 0), 0) ?? 0) + legacyAp);
   const enemyXp = levelBasedXp
     ? b.enemies.map(enemy => levelBasedEnemyXp(data, enemy, dungeonId, {game, campaignBalance:campaignXpBalance})) : null;
   const xp = game.party.map((m, i) => {
