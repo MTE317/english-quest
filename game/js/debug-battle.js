@@ -2,7 +2,7 @@
 import { GameSession } from './save.js?v=save-v5-2';
 import { createBattle, makeEnemy } from './battle.js?v=enemy-affinities-1';
 import { floorRow, makeEncounter } from './encounter.js?v=ultimate-rarity-2';
-import { seededRng } from './dungeon.js?v=region-warps-1';
+import { seededRng } from './dungeon.js?v=region-names-1';
 import { maxHp, maxMp } from './character.js?v=ultimate-rarity-2';
 import { createNewGame, defaultPartySpecs } from './game-state.js?v=ultimate-rarity-2';
 import { learnAndEquipSkill, upgradeSkill } from './growth.js?v=ultimate-rarity-2';
