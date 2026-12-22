@@ -287,6 +287,10 @@ test('一覧と詳細を分け、巡・行動・治療範囲・HP条件を別々
   assert.equal(conditions('jester-U01').障壁の持続, '3行動');
   assert.deepEqual(read('white_mage-A10').cures, ['呪い', '魔力漏出', '死の宣告']);
   assert.match(read('hunter-A03').extra.join(''), /刺突部分だけが30%/);
+  assert.equal(conditions('puppeteer-A03').防御型の持続, '3行動');
+  assert.match(read('puppeteer-A03').extra.join(''), /最大耐久の15%/);
+  assert.match(read('puppeteer-A05').extra.join(''), /1回だけ20%軽減.*満タン/);
+  assert.match(read('archaeologist-A08').extra.join(''), /無効/);
   assert.match(read('witch-A01').extra.join(''), /追撃せず/);
   assert.match(read('pirate-U01').extra.join(''), /重複はない/);
 });

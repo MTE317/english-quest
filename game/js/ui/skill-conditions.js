@@ -12,6 +12,7 @@ const notes = {
   'monk-P10': 'HPの支払いは連撃の回数にかかわらず1行動につき1回。',
   'thief-A07': '束縛中の敵には会心率がさらに10ポイント上がる。',
   'thief-A09': '敵の強化を1つ、残り時間ごと奪う。',
+  'hunter-A02': '敵1体の現在HP・最大HPと、まだ判明していない全属性の相性を調べる。',
   'hunter-A03': '束縛成功後、次巡までに味方が与える最初の刺突を含む直接攻撃で、刺突部分だけが30%強くなる。1ヒット限り。',
   'hunter-A04': '睡眠成功後、次巡までに味方が与える次の直接攻撃の最初の1ヒットが30%強くなる。',
   'hunter-P02': '弱点を突いた属性部分だけを強化する。追加属性のみに弱点がある場合も同様。',
@@ -26,6 +27,7 @@ const notes = {
   'bard-P06': '自分の1行動につき1回まで。',
   'paladin-A03': '敵の1行動につき1回まで反撃する。',
   'paladin-A04': '自分に加護が残っていれば、強化の解除に成功したとき自分の最大HPの5%を回復する。',
+  'berserker-A05': '怒気をすべて失い、「吼える」による力の上昇と防御力の低下を同時に解除する。どちらもないときは使えない。',
   'berserker-A07': '防御力上昇中の敵には威力が1.25倍。',
   'samurai-A04': '受けの構えなら、次の直接攻撃で受けるダメージを1回だけ10%軽減する。',
   'samurai-A05': '反撃は1回限り。受けの構えでは反撃の威力が1.3倍。',
@@ -74,6 +76,7 @@ const notes = {
   'spellblade-P06': '武器本体と技に共通する部分だけを強化する。追加属性だけの一致は対象外。',
   'spellblade-P07': '基本威力の20%以上を占め、敵に無効化されない属性が2種類以上必要。追加属性は数えない。',
   'spellblade-U01': '武器の参照能力と魔力を半分ずつ使う。',
+  'hexer-A01': '呪印のダメージは闇属性のみ。武器の属性は加わらない。',
   'hexer-A02': '自分の呪印があると闇属性部分の威力が20%上がる。',
   'hexer-A07': '自分の呪印があると、防御力と魔法防御力の低下幅が各5ポイント増える。',
   'druid-A02': '自分の種まきによる継続回復が残っていれば威力が1.3倍。',
@@ -93,6 +96,8 @@ const notes = {
   'necromancer-P02': '魂は最大3個。闇属性部分の強化は最大15%。',
   'astrologer-A03': '自分の攻撃予兆が命中した巡は威力が1.4倍。',
   'astrologer-A05': 'この巡に自分の攻撃予兆が命中した敵には威力が1.5倍。',
+  'astrologer-A06': '自分の未発動の予兆から1件を選ぶ。単体の予兆は対象が生存している場合のみ選べる。',
+  'astrologer-A07': '自分の単体向けの予兆1件を、別の生存者に移す。同じ支援の予兆がある味方には移せない。',
   'astrologer-U01': '自分の予兆を種類ごとに1件ずつ即時発動する。次巡の自分の行動時に無属性の全体攻撃と全体回復を行う。',
   'beastmaster-A02': '命中してダメージを与えると、相棒の最大HPの10%を回復する。',
   'beastmaster-A07': '相棒が健在なら威力が1.3倍。',
@@ -100,9 +105,12 @@ const notes = {
   'merchant-A05': '固有の追加消費やMPの譲渡には適用しない。',
   'merchant-P01': '譲渡したMPは実際に渡した分だけ消費する。',
   'merchant-P04': '自分の残りMPが最大MPの30%以下のときに有効。',
+  'puppeteer-A03': '防御型への換装時に人形の最大耐久の15%を回復する。すでに防御型でも使える。',
+  'puppeteer-A05': '防御型の人形を修復すると、人形が次に受けるダメージを1回だけ20%軽減する。',
   'puppeteer-P05': '人形修復と仮面の補修に適用する。',
   'puppeteer-P06': '自動でかばえるのは1巡に2回まで。',
   'jester-A02': '暗闇か挑発を受けている敵には威力が1.3倍。',
+  'jester-A03': '囮が現在守っている相手とは別の、生存中の味方を1人選ぶ。',
   'jester-P05': '妨害の直後から1行動の間だけ有効。',
   'gambler-A01': '賭けに失敗した直後は必中。ただし暗闇の影響は受ける。',
   'gambler-A03': '現在の装備で使える賭けスキルをセットする必要がある。',
@@ -110,8 +118,11 @@ const notes = {
   'alchemist-A09': '弱体成功後に錬金術の複合魔法でダメージを与えると、低下幅が1回だけ各10ポイント増える。持続は延びない。',
   'alchemist-P01': '直前の魔法の属性と合成する魔法は対象外。',
   'machinist-U01': '基本威力の配分は打撃と雷が各50%。',
+  'archaeologist-A01': '無属性を除く全属性の相性を調べ、敵を分析済みにする。',
+  'archaeologist-A02': '敵1体の状態異常ごとの相性を調べる。属性の分析は行わない。',
   'archaeologist-A03': '分析済みの敵には魔法防御力の30%を無視する。',
   'archaeologist-A06': '分析済みの敵には土属性部分の威力が25%上がる。',
+  'archaeologist-A08': '事前の分析は不要。敵が無効にする属性の耐性は下げられない。',
   'hero-A01': 'HP30%以下の生存者がいると光属性部分の威力が30%上がる。',
   'hero-A02': '護衛は2行動。開始時に対象のHPが50%以下なら最大HPの10%の障壁を2行動の間張る。',
   'hero-A03': '回復前のHPが30%以下なら最大HPの10%の障壁を2行動の間張る。',
@@ -121,6 +132,7 @@ const notes = {
   'demon_lord-P06': '追加で消費するMPは軽減できない。',
   'sword_saint-A02': '斬撃で反撃する。剣・刀なら威力100%、ほかの武器では90%。',
   'sword_saint-P01': '連続使用による強化は最大3回分。',
+  'sword_saint-P02': '主武器が剣か刀のとき、同じ武器技を続けて使った2回目から有効。',
   'sword_saint-P05': '軽減は自分の次の1行動まで。',
   'sage-A05': '直前の魔法と同じ属性なら障壁の強さが15%増える。',
   'sage-P01': '複合詠唱・複合の波・高位複合術が対象。組み合わせが固定の複合魔法には適用しない。',
@@ -171,6 +183,8 @@ export function skillConditions(data, skill, battle, { add, percent }) {
     ['分身', r.clones], ['使い魔', r.familiar], ['指名', r.tactics_designate],
     ['属性付与', r.enchant], ['呪印', garden?.mark], ['亡霊', r.soul_ghost], ['挑発', r.stagecraft?.lure],
   ]) if (effect?.turns) add(name + 'の持続', effect.turns + '行動');
+  if (r.stagecraft?.stanceTurns) add('防御型の持続', r.stagecraft.stanceTurns + '行動');
+  if (r.next_damage || r.encourage) add('攻撃強化の期限', '次の1行動まで');
   if (r.stagecraft?.shieldTurns) add('障壁の持続', r.stagecraft.shieldTurns + '行動');
   if (r.regen) add('継続回復の発動', '行動' + (r.regen.trigger === 'start' ? '開始時' : '終了時') + '・計' + r.regen.turns + '回');
   if (support?.regen) add('継続回復の回数', support.turns + '回');
@@ -198,6 +212,12 @@ export function skillConditions(data, skill, battle, { add, percent }) {
   if (r.sovereign?.limit) add('攻撃回数の上限', r.sovereign.limit + '回');
   const extra = [];
   if (notes[key]) extra.push(notes[key]);
+  const stage = r.stagecraft;
+  if (stage?.puppetAttack || stage?.stance || stage?.guard || stage?.puppetShield || stage?.toggle || stage?.repair === 'puppet')
+    extra.push('人形を出している間だけ使える。');
+  if (stage?.decoyMove || stage?.decoyBurst || stage?.lure || stage?.repair === 'decoy')
+    extra.push('囮を出している間だけ使える。');
+  if (stage?.repair) extra.push('耐久が満タンのときは使えない。');
   if (['elementalist-A04','elementalist-A05','elementalist-A06'].includes(key)) extra.push('場と同じ属性なら威力が15%上がる。');
   if (r.enchant) extra.push('固定属性の技は上書きしない。');
   if (r.horizon?.forecast) extra.push(r.horizon.forecast.startsWith('attack')
