@@ -41,7 +41,7 @@
       },
       "attackElement": "slash",
       "stats": {
-        "hp": 6380,
+        "hp": 4785,
         "mp": 32,
         "str": 240,
         "mag": 109,
@@ -170,7 +170,7 @@
       },
       "attackElement": "pierce",
       "stats": {
-        "hp": 11200,
+        "hp": 12320,
         "mp": 52,
         "str": 779,
         "mag": 489,
@@ -608,7 +608,7 @@
       "stats": {
         "hp": 51900,
         "mp": 72,
-        "str": 2710,
+        "str": 2304,
         "mag": 3890,
         "def": 66,
         "res": 55,

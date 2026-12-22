@@ -170,11 +170,18 @@ test('旧版キャッシュと現行版の敵マスターを別URLで提供し�
   const legacy=readFileSync(new URL('../../data/arena_job_bosses.json',import.meta.url));
   const archived=readFileSync(new URL('../verification/job-arena/legacy-v1.json',import.meta.url));
   const current=readFileSync(new URL('../../data/arena_job_bosses_v2.json',import.meta.url));
-  const results=JSON.parse(readFileSync(new URL('../verification/job-arena/affinity-trial.json',import.meta.url),'utf8'));
+  const results=JSON.parse(readFileSync(new URL('../verification/job-arena/tier-balance.json',import.meta.url),'utf8'));
   assert.deepEqual(legacy,archived);
   assert.equal(JSON.parse(legacy).version,1);
   assert.equal(JSON.parse(current).version,JOB_ARENA_BOSS_VERSION);
   assert.equal(createHash('sha256').update(current).digest('hex'),results.dataSha256);
+  for(const tier of JOB_ARENA_TIERS){
+    const enemy=freshEnemy(tier);
+    assert.equal(enemy.actionCount,results.actionCounts[tier.enemyId]);
+    const {hp,str}=config.bosses.find(row=>row.id===tier.enemyId).stats;
+    assert.equal(enemy.maxHp,hp);
+    assert.equal(enemy.str,str);
+  }
   // loadLiveData はブラウザと同一のロード処理を実行するため、共有旧URLを誤参照するとここまで読み込めない。
   assert.equal(data.arenaBossVersion,JOB_ARENA_BOSS_VERSION);
   assert.ok(JOB_ARENA_TIERS.every(t=>data.monsters.has(t.enemyId)));

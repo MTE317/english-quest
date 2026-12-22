@@ -1,0 +1,117 @@
+{
+  "dataSha256": "a3fa20df0abfa12dcfa167a0b072b24f707edfba7a48219d36c39617828a3a4d",
+  "actionCounts": {
+    "job_trial_v2_1": 2,
+    "job_trial_v2_2": 2,
+    "job_trial_v2_3": 2,
+    "job_trial_v2_4": 3,
+    "job_trial_v2_5": 3
+  },
+  "quality": "rare3",
+  "growth": "earned",
+  "accuracy": 1,
+  "seeds": [
+    5813,
+    27110,
+    10201,
+    10202
+  ],
+  "trialsPerSeed": 96,
+  "rows": [
+    {
+      "star": 1,
+      "winsBySeed": [
+        42,
+        34,
+        41,
+        34
+      ],
+      "wins": 151,
+      "n": 384,
+      "timeouts": 0,
+      "beforeWinsBySeed": [
+        9,
+        3,
+        7,
+        4
+      ],
+      "beforeWins": 23
+    },
+    {
+      "star": 2,
+      "winsBySeed": [
+        29,
+        32,
+        35,
+        36
+      ],
+      "wins": 132,
+      "n": 384,
+      "timeouts": 0,
+      "beforeWinsBySeed": [
+        45,
+        54,
+        48,
+        54
+      ],
+      "beforeWins": 201
+    },
+    {
+      "star": 3,
+      "winsBySeed": [
+        33,
+        20,
+        29,
+        31
+      ],
+      "wins": 113,
+      "n": 384,
+      "timeouts": 0,
+      "beforeWinsBySeed": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "beforeWins": 3
+    },
+    {
+      "star": 4,
+      "winsBySeed": [
+        20,
+        30,
+        23,
+        31
+      ],
+      "wins": 104,
+      "n": 384,
+      "timeouts": 0,
+      "beforeWinsBySeed": [
+        86,
+        85,
+        77,
+        76
+      ],
+      "beforeWins": 324
+    },
+    {
+      "star": 5,
+      "winsBySeed": [
+        22,
+        11,
+        19,
+        11
+      ],
+      "wins": 63,
+      "n": 384,
+      "timeouts": 0,
+      "beforeWinsBySeed": [
+        5,
+        5,
+        8,
+        7
+      ],
+      "beforeWins": 25
+    }
+  ]
+}
