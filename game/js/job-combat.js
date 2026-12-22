@@ -1,3 +1,4 @@
+import { RACE_PASSIVE_CAP } from './f2.js';
 import { tauntTarget } from './status-balance.js';
 import { masterRoundThrough, roundState, expireRoundEntries } from './player-support-rules.js?v=player-support-1';
 import { playerReactions, canPlayerCover, canPlayerCounter, recordPlayerCounter, finishDeviceGuardOpportunity } from './player-reaction-rules.js';
@@ -146,15 +147,21 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   }
   if (skill?.effect.rules?.familiar_start_damage && state?.familiarAtStart)rate+=skill.effect.rules.familiar_start_damage;
   if (skill?.effect.rules?.own_curse_mark_damage && ownCurseMark(b,actor,target))rate+=skill.effect.rules.own_curse_mark_damage;
+  // 同じ敵への種族特効パッシブだけを合算。技固有の特効と装備は別に扱う。
+  let raceBonus = 0;
   for (const rule of [...passiveRules(data, member), skill?.effect?.rules ?? {}]) {
     for (const condition of rule.condition_damage ?? []) if (scopeMatches(skill, condition.scope)
       && (!condition.elements?.length || condition.elements.some(id => elements.includes(id)))
       && (condition.when==='target_hp_below' && targetHp!=null ? targetHp<=b.enemies[target].maxHp*condition.threshold
-        : masterCondition(data, game, b, actor, target, condition, { ...skill, elements }))) rate += condition.rate ?? 0;
+        : masterCondition(data, game, b, actor, target, condition, { ...skill, elements }))) {
+      if (condition.when === 'target_type' && rule.skill) raceBonus += condition.rate ?? 0;
+      else rate += condition.rate ?? 0;
+    }
     if (rule.combo && weaponSkill(skill)) rate += (a.comboStage ?? 0) * rule.combo.step;
     if (rule.instrument && member.equip?.weapon && gearDef(data, member.equip.weapon).kind === 'instrument'
       && skill?.elements?.some(el => rule.instrument.elements?.includes(el))) rate += rule.instrument.damage ?? 0;
   }
+  rate += Math.min(RACE_PASSIVE_CAP, raceBonus);
   if (a.currentBoost && !skill?.isFinal && skill?.effect?.base === 'mag' && !reactionSkill(skill)) rate += a.currentBoost.damage ?? 0;
   if (normalQigong(skill) && a.advancedAction?.executed) rate += (a.advancedAction.qigongBonus ?? 0)
     + (a.advancedAction.previousSelfRecovery ? skill.effect.rules?.previous_self_recovery ?? 0 : 0);

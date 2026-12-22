@@ -9,7 +9,7 @@ export const upgradeLabels = {
   'arcana_costly_summon': '高消費召喚の威力上昇',
   'arcana_cure.limit': '治療数',
   'arcana_cure_speed': '治療時の素早さ上昇',
-  'arcana_low_target_healing': '瀕死時の回復量上昇',
+  'arcana_low_target_healing': 'HP50%以下の味方への回復量上昇',
   'arcana_overcast.power': '召喚効果上昇',
   'arcana_part.rate': '属性ダメージ上昇',
   'arcana_poison_amp': '毒ダメージ増幅',

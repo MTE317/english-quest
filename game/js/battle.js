@@ -2014,7 +2014,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if(j==='V2-assassin-A02'&&enemy.statuses.poison)cm*=1.40;
   if (unacted && skill?.effect.rules?.unactedCritBonus) bonusCrit = skill.effect.rules.unactedCritBonus;
   if(j==='V2-assassin-A06'&&enemy.statuses.bleed)penetration=.20;
-  if(j==='V2-dragoon-A03'&&enemy.types?.includes('dragon'))parts.thunder=1.3;
+  if(j==='V2-dragoon-A03'&&guarded)parts.thunder=1.3;
   if(j==='V2-dragoon-A05'&&enemy.types?.includes('dragon'))cm*=1.12;
   if ((j==='V2-elementalist-A04' && b.field?.element==='wind') || (j==='V2-elementalist-A05' && b.field?.element==='earth') || (j==='V2-elementalist-A06' && b.field?.element==='water')) cm*=1.15;
   if (a.familiar?.uses > 0 && skill?.effect.rules?.familiarMultiplier) cm *= skill.effect.rules.familiarMultiplier;
@@ -3356,7 +3356,8 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       if (e.master && isPetrified(b, t)) break;
       const blessingBonus = e.rules?.heal_own_blessing && ownedBlessing(b,i,t) ? e.rules.heal_own_blessing : 0;
       const low=game.party[t].hp<=maxHp(data,game.party[t])*.3;
-      const lowBonus=low?(e.rules?.arcana_low_heal??1)*(1+ruleNumber(data,m,'arcana_low_target_healing')):1;
+      const early=game.party[t].hp<=maxHp(data,game.party[t])*0.50;
+      const lowBonus=(low?(e.rules?.arcana_low_heal??1):1)*(early?1+ruleNumber(data,m,'arcana_low_target_healing'):1);
       const soulRecovery=e.rules?.soul_self_heal ? 1+ruleNumber(data,m,'soul_self_heal_power')
         +(a.advancedAction.soulPrior==='qigong'?ruleNumber(data,m,'soul_cycle'):0) : 1;
       if (e.rules?.soul_cleanse) masterCure(data,game,b,i,t,e.rules.soul_cleanse,cm);
@@ -3374,7 +3375,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       const amt = healAmt();
       for (const j of allies()) if (!e.master || !isPetrified(b, j))
         {
-          const low=game.party[j].hp<=maxHp(data,game.party[j])*.3;
+          const low=game.party[j].hp<=maxHp(data,game.party[j])*0.50;
           const amount=amt*(low?1+ruleNumber(data,m,'arcana_low_target_healing'):1);
           basicJobHealing(data, game, b, i, j, isMagicSkill(s) ? receivedSpellHealing(data,b,game.party[j],amount) : amount, shieldRate);
         }
