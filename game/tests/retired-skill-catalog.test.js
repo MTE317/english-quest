@@ -30,12 +30,12 @@ const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const legacyKeys = ['jobMasterVersion','skillGrowthVersion','skillGrowthRefund','skillAcquisitionVersion',
   'legacyJobHistory','jobMasterMigration','retiredManaAfterglow','warriorSkillVersion'];
 
-test('公開起動は旧3マスターなしで全50職・849刷新技能を構築する', () => {
+test('公開起動は旧3マスターなしで全50職・850刷新技能を構築する', () => {
   assert.ok(obsoleteFiles.every(file => !fetched.includes(file)));
   assert.equal(data.currentSkillCatalogOnly, true);
   assert.equal(data.skillRefresh.version,15);
   assert.equal(data.skillRefresh.jobs.size,50);
-  assert.equal(data.skills.size,849);
+  assert.equal(data.skills.size,850);
   assert.ok([...data.skills.values()].every(s => s.skillRefreshVersion && s.id.startsWith('V2-')));
   assert.equal(data.skillRulebook, undefined);
   assert.deepEqual(data.skillMigration, {});

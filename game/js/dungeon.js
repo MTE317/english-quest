@@ -20,6 +20,7 @@ import { usesMap1Loot } from './map1-crafting.js?v=ultimate-rarity-2';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=ultimate-rarity-2';
 import { activeRewardProfile } from './monster-rewards.js?v=ultimate-rarity-2';
 import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=region-warps-1';
+import { explorationBonus } from './guild-habitat-rewards.js?v=habitat-rewards-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -728,7 +729,8 @@ export function afterBattle(data, session, updateTown) {
       });
       recoverAfterBattle(data, g);
       const survivors = g.party.filter((m) => m.hp > 0);
-      const dropBonus = Math.max(0, ...survivors.map((m) => (memberMods(data, m).drop ?? 0) + (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'DROP'):equipmentRate(data,m,'DROP'))));
+      const partyDropBonus = !run.training && run.worldVersion === 2 ? explorationBonus(g) : 0;
+      const dropBonus = partyDropBonus + Math.max(0, ...survivors.map((m) => (memberMods(data, m).drop ?? 0) + (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'DROP'):equipmentRate(data,m,'DROP'))));
       const goldBonus = Math.max(0, ...survivors.map((m) => memberMods(data, m).gold ?? 0));
       loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run });
       const star=data.dungeons.get(run.dungeonId).rank;

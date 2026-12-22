@@ -176,7 +176,7 @@ test('延長パッシブはLv2から最大MPを増やし、Lv3の強化ととも
 
 test('全50職の詳細は本人の発動時の性能だけを表示し、未習得・習得済みともに保存情報を変更しない', () => {
   assert.equal(new Set(skills.map(s => s.job)).size, 50);
-  assert.equal(skills.length, 849);
+  assert.equal(skills.length, 850);
   const initial = fresh().party[0];
   for (const s of skills) {
     let previous;

@@ -4,7 +4,7 @@ import { worldNode } from '../world-journey.js?v=region-warps-1';
 import { enemySpriteUrl } from './enemy-sprite.js?v=job-arena-2';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=equipment-catalog-1';
 import { monsterCatalogDetail } from './monster-catalog-view.js?v=enemy-affinities-1';
-import { habitatRewardState } from '../guild-habitat-rewards.js?v=habitat-rewards-1';
+import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=habitat-rewards-1';
 import { MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
@@ -19,7 +19,8 @@ function rewardRow(data, reward, onClaim, unit) {
         el('small', {}, reward.current + '/' + reward.total + (reward.label === 'ボス初討伐' ? '' : unit))),
       el('progress', { max: reward.total, value: reward.current, 'aria-label': reward.label + 'の進捗' }),
       el('div', { class: 'habitat-reward-items' }, Object.entries(reward.materials).map(([id, count]) =>
-        el('span', {}, (data.materials.get(id)?.name ?? id) + ' ×' + count)))),
+        el('span', {}, (data.materials.get(id)?.name ?? id) + ' ×' + count))),
+      reward.key === EXPLORATION_REWARD ? el('p', { class: 'small' }, EXPLORATION_TEXT) : null),
     ready && onClaim
       ? el('button', { type: 'button', class: 'primary habitat-claim', 'aria-label': reward.label + 'の報酬を受け取る',
         onclick: () => onClaim(reward.key) }, status)

@@ -24,7 +24,7 @@ import {
 } from '../character.js?v=ultimate-rarity-2';
 import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
-  commonApCost, commonBlock, isCommonRetired, learnCommon, visibleCommonPassives, isJobMastered,
+  isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=ultimate-rarity-2';
 import { skillMp } from '../battle.js?v=enemy-affinities-1';
@@ -32,7 +32,7 @@ import { elementResistancePanel } from '../ui/element-resistance.js?v=ultimate-r
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ultimate-rarity-2';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=skill-preview-1';
-import { describeCommonSkillForUI, commonLootNoteForUI } from '../skill-ui-copy.js?v=ordinary-rarity-ap-1';
+
 import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=ultimate-rarity-2';
 
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
@@ -616,6 +616,7 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
     ['passives', `パッシブ（${used.passives}/${cap.passives}）`],
     ['ultimate', `奥義（${equippedSkillIds(member, 'ultimate').length}/${ultimateSlotLimit(data)}）`],
   ];
+  const refund = member.commonPassiveRefund;
   render(view,
     memberNavigation(index, 'skills', next => showLoadout(next, kind), {
       skillMode: 'set', onSkillLearn: () => showSkills(index, selected?.job, selected?.id),
@@ -724,57 +725,9 @@ function showSkills(index, jobId, skillId, message = '') {
           : learningFooter({ skill, status: '習得済み' }));
   }
 
-  const commonNodes = visibleCommonPassives(data, member);
-
-  function selectCommon(node) {
-    selected = { id: `common:${node.id}`, kind: 'common' };
-    for (const [id, button] of nodes) button.setAttribute('aria-pressed', String(id === selected.id));
-    const learned = (member.common ?? []).includes(node.id);
-    const reason = commonBlock(data, member, node);
-    const retired = isCommonRetired(node);
-    const lootNote = commonLootNoteForUI(node);
-    render(detail,
-      el('header', { class: 'skill-learning-detail-header' }, skillIcon({ kind: 'passive' }, member), el('h2', {}, node.name),
-        el('div', { class: 'skill-learning-meta' }, el('span', {}, '共通パッシブ'),
-          retired ? null : el('span', {}, `必要Lv ${node.level}`))),
-      el('p', { class: 'skill-shop-effect' }, describeCommonSkillForUI(node)),
-      lootNote ? el('p', { class: 'small muted skill-learning-note' }, lootNote) : null,
-      retired ? null : el('p', { class: 'small muted skill-learning-note' }, '習得後は装着不要。どのジョブでも効果の条件を満たせば発動します。'),
-      retired ? learningFooter({ status: '習得記録あり・習得受付終了' })
-        : learned ? learningFooter({ status: '習得済み' })
-          : learningFooter({ ap: commonApCost(node), reason,
-            onAction: () => updateSkill(target => learnCommon(data, target, node.id)) }));
-  }
-
-  const commonKey = `${index}:common`;
-  const commonPassives = el('details', {
-    class: 'skill-category common-passives',
-    open: skillCategoryOpen.get(commonKey) ?? false,
-    ontoggle: event => skillCategoryOpen.set(commonKey, event.currentTarget.open),
-  },
-    el('summary', {}, `共通パッシブ`),
-    el('ol', { class: 'shop-grid skill-learning-grid' }, commonNodes.map(node => {
-      const learned = (member.common ?? []).includes(node.id);
-      const retired = isCommonRetired(node);
-      const available = !learned && !commonBlock(data, member, node);
-      const state = retired ? '習得済・効果なし' : learned ? '習得済' : available ? '習得可' : '未習得';
-      const id = `common:${node.id}`;
-      const button = el('button', {
-        type: 'button', class: 'shop-slot skill-shop-slot', 'aria-pressed': 'false',
-        'aria-label': `${node.name}、共通パッシブ、${state}`,
-        onclick: () => selectCommon(node),
-      }, skillIcon({ kind: 'passive' }, member),
-      el('span', { class: 'shop-slot-name' }, node.name),
-      el('span', { class: 'shop-slot-count' }, retired ? '受付終了' : `Lv${node.level}・AP ${commonApCost(node)}`),
-      el('span', { class: 'skill-node-state' }, state));
-      nodes.set(id, button);
-      return el('li', {}, button);
-    })));
-
   render(view,
     memberNavigation(index, 'skills', next => showSkills(next), {
-      onSkillSet: () => showLoadout(index, selected?.kind === 'common' ? 'passives' : skillLoadoutKind(selected ?? {}),
-        '', selected?.kind === 'common' ? '' : selected?.id),
+      onSkillSet: () => showLoadout(index, skillLoadoutKind(selected ?? {}), '', selected?.id),
     }),
     el('div', { class: 'skill-learning-heading' },
       el('h2', {}, 'スキル習得・強化'),
@@ -784,7 +737,7 @@ function showSkills(index, jobId, skillId, message = '') {
     jobs.length > 1 ? el('label', { class: 'small' }, 'ジョブ',
       el('select', { class: 'select', onchange: (event) => showSkills(index, event.target.value) },
         jobs.map((id) => el('option', { value: id, selected: id === job }, jobName(id))))) : null,
-    (paths.length || commonNodes.length) ? el('div', { class: 'skill-learning-layout' },
+    paths.length ? el('div', { class: 'skill-learning-layout' },
       el('div', { class: basic ? 'skill-tree skill-independent skill-learning-catalog' : 'skill-tree skill-learning-catalog' },
       el('div', { class: 'skill-tree-root' }, jobName(job), isJobMastered(data, member, job) ? '・極めた！' : ''),
       el('div', { class: 'skill-branches', style: `--branches:${paths.length}` },
@@ -809,13 +762,13 @@ function showSkills(index, jobId, skillId, message = '') {
             nodes.set(skill.id, node);
             const linked = !basic && i > 0 && branch[i - 1].stage === skill.stage - 1;
             return el('li', { class: linked ? 'linked' : '' }, node);
-          }))))),
-      commonPassives)) : el('p', { class: 'muted' }, 'このジョブのスキルはありません。'),
+          }))))))) : el('p', { class: 'muted' }, 'このジョブのスキルはありません。'),
+    refund ? el('details', { class: 'small panel' },
+      el('summary', {}, `旧スキルのAP返還履歴（${refund.ap}AP）`),
+      el('p', {}, '廃止した共通スキルの習得費用を返還しました。通常とパッシブの容量は各15です。'),
+      refund.removed.length ? el('p', {}, `移行時に容量超過で外した技能は「${refund.removed.join('」「')}」です。習得状態は維持されています。`) : null) : null,
   );
-  const commonSelection = commonNodes.find(node => `common:${node.id}` === skillId);
-  if (commonSelection) selectCommon(commonSelection);
-  else if (selected) selectSkill(selected);
-  else if (commonNodes[0]) selectCommon(commonNodes[0]);
+  if (selected) selectSkill(selected);
   if (!jobId) window.scrollTo(0, 0);
 }
 

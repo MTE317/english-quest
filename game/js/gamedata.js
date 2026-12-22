@@ -280,6 +280,11 @@ export function buildGameData(raw) {
   }
   installSkillRulebook(data, raw.skillRetuning);
   installSkillRefresh(data, raw.warriorSkillRefresh, raw.basicJobSkillRefresh, raw.earlyAdditionalSkillRefresh, raw.supportAdditionalSkillRefresh, raw.disciplineSkillRefresh, raw.arcanaSkillRefresh, raw.tacticsAdditionalSkillRefresh, raw.seaSteelSkillRefresh, raw.gardenSkillRefresh, raw.soulSkillRefresh, raw.horizonSkillRefresh, raw.stagecraftSkillRefresh, raw.industrySkillRefresh, raw.legendFirstSkillRefresh, raw.sovereignSkillRefresh);
+  // Ver.15 以降は旧ツリーを返還台帳としてだけ使う。旧版の比較用データはそのまま。
+  if (data.skillRefresh?.version >= 15 && raw.currentSkillCatalogOnly !== false) {
+    data.retiredCommonTree = byId(data.commonTree ?? []);
+    data.commonTree = [];
+  }
   if (raw.currentSkillCatalogOnly) {
     if (data.skillRefresh?.version !== 15 || data.jobs.some(job => !data.skillRefresh.jobs.has(job.id)) ||
       [...data.skills.values()].some(skill => !skill.skillRefreshVersion)) {

@@ -64,7 +64,7 @@ function cast(f,b,key,target=f.actor,element,resourceIndex,targets){
 }
 
 import {readFileSync} from 'node:fs';
-test('the public game loads all 849 skills and applies the refreshed rules to a new party', async () => {
+test('the public game loads all 850 skills and applies the refreshed rules to a new party', async () => {
   const published = await loadLiveData();
   const design=readFileSync(new URL('../../docs/design/ap-progression/skill-ap-ledger.csv',import.meta.url),'utf8').trim().split(/\r?\n/)
     .slice(1).map(row=>row.split(',',1)[0]).filter(id=>id!=='V2-common-P01');
@@ -73,7 +73,8 @@ test('the public game loads all 849 skills and applies the refreshed rules to a 
   assert.equal(published.skillRefresh.jobs.size,50);
   assert.equal(design.length,849);
   assert.equal(new Set(design).size,849);
-  assert.deepEqual(actual.sort(),design.sort());
+  // 旧台帳の共通版を除いた849件に、今回の黒魔道士版を加える。
+  assert.deepEqual(actual.sort(),[...design, 'V2-black_mage-P10'].sort());
   assert.equal(released.skillRefresh,undefined);
   const thief = newGame(published).party.find(member => member.job === 'thief');
   assert.deepEqual(capacity(published, thief), { actions: 15, passives: 15 });

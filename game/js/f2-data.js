@@ -100,6 +100,7 @@ export const catalog = {
 "V2-black_mage-P07":{"name":"氷術の心得","ap":40,"up":[25,55,135,265],"cost":2,"mp":[0,0,0,0,0]},
 "V2-black_mage-P08":{"name":"雷術の心得","ap":40,"up":[25,55,135,265],"cost":2,"mp":[0,0,0,0,0]},
 "V2-black_mage-P09":{"name":"魔導書の心得","ap":40,"up":[25,55,135,265],"cost":2,"mp":[0,0,0,0,0]},
+"V2-black_mage-P10":{"name":"魔力の余韻","ap":70,"up":[],"cost":2,"mp":[0]},
 "V2-black_mage-U01":{"name":"星墜とし","ap":220,"up":[],"cost":0,"mp":[0],"detail":"炎・氷・雷のいずれかに全体火力を集中。直前の属性に影響されない","power":[3.0]},
 "V2-black_mage-A01":{"name":"炎弾","ap":10,"up":[15,35,90,180],"cost":1,"mp":[5,5,5,5,5],"detail":"敵1体に炎の魔法攻撃を放つ。","power":[1.2,1.32,1.44,1.56,1.8],"slayer":{"when":"target_type","types":["amorphous"],"rate":0.1}},
 "V2-black_mage-A02":{"name":"氷槍","ap":20,"up":[20,45,110,225],"cost":1,"mp":[6,6,6,6,6],"detail":"敵1体に氷の魔法攻撃。魔法防御力を10%無視する。","power":[1.15,1.265,1.38,1.495,1.725],"slayer":{"when":"target_type","types":["aquatic"],"rate":0.1}},

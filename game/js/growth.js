@@ -252,6 +252,7 @@ export function ensureLoadout(data, member) {
   return member.loadout;
 }
 export function capacity(data, member) {
+  if (data.retiredCommonTree) return { actions: 15, passives: 15 };
   const m = commonMods(data, member);
   const refresh = skillRefreshVersion(member) ? data.skillRefresh?.capacity : null;
   return {
@@ -327,7 +328,7 @@ export function visibleCommonPassives(data, member) {
   return data.commonTree.filter(node => !isCommonRetired(node) || previous.has(node.id));
 }
 export function commonBlock(data, member, node) {
-  if (!node) return 'その共通パッシブはない';
+  if (data.retiredCommonTree || !node) return 'その共通パッシブはない';
   if (isCommonRetired(node)) return '習得受付終了';
   if ((member.common ?? []).includes(node.id)) return '覚えている';
   if (member.lv < node.level) return `Lv${node.level}から`;
@@ -384,7 +385,7 @@ export function memberMods(data, member) {
       else if (typeof v === 'number') out[k] = (out[k] ?? 0) + v;
     }
   }
-  add(out, commonMods(data, member));
+  if (!data.retiredCommonTree) add(out, commonMods(data, member));
   out.regen = (out.regen ?? 0) + affixSum(member, 'REGEN', data, {includeFixed:false}) / 100;
   if (affixSum(member, 'ENDURE', data, {includeFixed:false}) > 0) out.endure = 1;
   // マスター状態は実績用。装着枠の外から常時能力を加算しない。
