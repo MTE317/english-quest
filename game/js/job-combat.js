@@ -1,4 +1,4 @@
-import { sovereignWeapon } from './sovereign-skill-refresh.js?v=ultimate-rarity-2';
+import { sovereignWeapon } from './sovereign-skill-refresh.js';
 import { RACE_PASSIVE_CAP } from './f2.js';
 import { tauntTarget } from './status-balance.js';
 import { masterRoundThrough, roundState, expireRoundEntries } from './player-support-rules.js?v=player-support-1';

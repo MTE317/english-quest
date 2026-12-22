@@ -63,7 +63,7 @@ test('撃破強化は魔法・反撃には乗らず、セーブ後も各自の�
   const loaded=JSON.parse(JSON.stringify(s));
   assert.deepEqual(play(loaded,5,'V2-black_mage-A01'),play(control,5,'V2-black_mage-A01'));
   assert(loaded.b.allies[5].masterEffects[charge]);
-  const counter=z=>masterDamageBonus(data,z.game,z.b,1,1,null,[],null,{reaction:true});
+  const counter=z=>masterDamageBonus(data,z.game,{...z.b,voluntaryActor:1},1,1,null,[],null,{reaction:true});
   assert.equal(counter(loaded),counter(control));
   for(const [i,id] of [[1,undefined],[0,'V2-warrior-A01']]){
     const first=play(loaded,i,id)[1],regular=play(control,i,id)[1];
