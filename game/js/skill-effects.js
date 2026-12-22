@@ -184,6 +184,11 @@ export function describeSkillForUI(data, skill, level = skill.level ?? 1, battle
   const current = Math.max(1, Math.floor(Number(level) || 1));
   let description = describeRefreshedSkill(data, skill, current) ?? revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
   if (proposed?.detail) description = proposed.detail;
+  if (proposed?.slayer) {
+    const {types, rate} = proposed.slayer;
+    const names = types.map(id => data.monsterTypes.get(id).name).join('・');
+    description += ' ' + names + '特効＋' + Math.round(rate * 100) + '%。';
+  }
   const rules = skill.effect?.rules;
   if (proposed && (skill.effect.st?.[0] === 'fear' || rules?.garden?.beastFear ||
       rules?.legendFirst?.fear || rules?.horizon_pet_fear)) {

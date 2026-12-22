@@ -1,4 +1,5 @@
 import {catalog} from './f2-data.js';
+export const RACE_PASSIVE_CAP = 0.75;
 export const design=s=>s?.f2Plan?catalog[s.id]:undefined;
 export const skillKey = skill => design(skill) ? skill.id : undefined;
 export function installF2(data) {
@@ -76,6 +77,13 @@ export function resolveF2(s,level){
   if(j==='V2-puppeteer-P02')r.f2Puppet=.15;
   if(j==='V2-strategist-P02')r.f2Order=.08;
   if(j==='V2-strategist-P05')r.f2PartySpeed=.08;
+  if(p.slayer)r.condition_damage=[...(r.condition_damage??[]),p.slayer];
+  // 封技の槍は旧「竜封じの槍」の竜条件を全段階で置き換える。
+  if(j==='V2-dragoon-A08')r.condition_damage=[{when:'target_unacted',scope:'weapon',rate:.15}];
+  if(j==='V2-apothecary-P03')r.arcana_low_target_healing=[.15,.17,.19,.21,.25][k];
+  if(j==='V2-druid-P02')r.garden_passive={...r.garden_passive,elementMagic:[.2,.22,.24,.26,.3][k]};
+  if(j==='V2-machinist-P05')r.industry_machine_weak=[.30,.33,.36,.39,.45][k];
+  if(j==='V2-dark_knight-P05')r.weapon_element_damage={...r.weapon_element_damage,rate:[.30,.33,.36,.39,.45][k]};
   if(!Object.keys(r).length)delete e.rules;
   return {...s,mp:p.mp[k],effect:e};
 }

@@ -1,4 +1,4 @@
-import {design} from '../f2.js';
+import {design, RACE_PASSIVE_CAP} from '../f2.js';
 import { jobEffectRows } from './job-effect-rows.js';
 import { el } from '../dom.js?v=skill-growth-2';
 import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
@@ -90,7 +90,13 @@ export function skillDetails(data, member, skill) {
     }
   }
   for (const rule of r.status_rate ?? []) change(data.statusEffects.get(rule.statuses[0]).name + 'の付与率補正', rule.rate);
-  for (const rule of r.condition_damage ?? []) change('条件成立時の与ダメージ', rule.rate);
+  for (const rule of r.condition_damage ?? []) {
+    if (rule.when === 'target_type') {
+      const names = rule.types.map(id => data.monsterTypes.get(id).name).join('・');
+      change(names + 'への与ダメージ', rule.rate);
+      if (current.kind === 'passive') add('種族特効パッシブの合計上限', '＋' + percent(RACE_PASSIVE_CAP) + '（技・装備は別枠）');
+    } else change('条件成立時の与ダメージ', rule.rate);
+  }
   for (const rule of r.condition_target_crit ?? []) change('条件成立時の会心率', rule.rate, 'pt');
   for (const rule of r.condition_cut ?? []) change('被ダメージ', -rule.rate);
   for (const rule of r.mp_save ?? []) change('対象スキルの消費MP', -rule.rate);
@@ -194,6 +200,8 @@ function f2Details(data, skill, {add, change}) {
     add('次のダメージ', '追撃を含め通常どおり解除');
   }
   if (e.dual_wield_types) add('二刀流の条件', '片手用の武器');
+  if (skill.id === 'V2-dragoon-A03') change('防御力上昇中の敵への雷部分', .30);
+  if (skill.id === 'V2-dragoon-A05') add('竜への追加倍率', '1.12倍');
   if (r.f2SelfWard || r.f2Rescue) add('生存時のHP', 1);
   if (r.f2Extra) change(data.statusEffects.get(r.f2Extra).name + 'の追加耐性', .25, 'pt');
   if (r.f2Dark) change('残りMP75%以上の闇部分', .12);
