@@ -13,7 +13,7 @@ import { validateDropRefresh } from './drop-refresh.js?v=equipment-catalog-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=mana-drop-rate-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=ultimate-rarity-2';
-import { installStartingEquipment } from './starter-equipment.js?v=starter-shield-1';
+import { installStartingEquipment } from './starter-equipment.js?v=ultimate-rarity-2';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installSkillRefresh } from './skill-refresh.js';
