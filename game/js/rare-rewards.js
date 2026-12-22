@@ -1,4 +1,4 @@
-import { QUALITY_CRYSTALS, TRANSFER_CRYSTAL_ID, PROMOTION_CRYSTAL_ID } from './rarity-items.js?v=ultimate-rarity-2';
+import { QUALITY_CRYSTALS, TRANSFER_CRYSTAL_ID, PROMOTION_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 
 const materials = [...Object.keys(QUALITY_CRYSTALS), TRANSFER_CRYSTAL_ID, PROMOTION_CRYSTAL_ID];
 const counts = [3,2,1,1,1,1];
