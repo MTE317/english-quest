@@ -30,11 +30,13 @@
     "fire"
    ],
    "resist": [
-    "blunt"
+    "water"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -82,7 +84,9 @@
    "resist": [],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "blind": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -141,11 +145,15 @@
     "wind"
    ],
    "resist": [
-    "pierce"
+    "earth"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "stun": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -209,12 +217,18 @@
    "weak": [
     "pierce",
     "blunt",
-    "fire"
+    "thunder"
    ],
-   "resist": [],
+   "resist": [
+    "ice"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "◎",
+    "blind": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -257,13 +271,19 @@
    },
    "weak": [
     "slash",
-    "fire",
-    "thunder"
+    "thunder",
+    "light"
    ],
-   "resist": [],
+   "resist": [
+    "earth"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "burn": "◎",
+    "freeze": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -332,7 +352,11 @@
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "sleep": "△",
+    "blind": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -388,15 +412,22 @@
    "weak": [
     "slash",
     "pierce",
-    "fire"
+    "light"
    ],
    "resist": [
-    "blunt"
+    "blunt",
+    "ice"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "blind": "◎"
+    "poison": "◎",
+    "sleep": "△",
+    "petrify": "×",
+    "bind": "△",
+    "blind": "◎",
+    "charm": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -476,7 +507,9 @@
    "resist": [],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "blind": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -543,7 +576,11 @@
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "bleed": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -628,10 +665,16 @@
     "blunt",
     "wind"
    ],
-   "resist": [],
+   "resist": [
+    "fire"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "burn": "◎",
+    "confusion": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -753,29 +796,31 @@
     "slash",
     "fire"
    ],
-   "resist": [],
+   "resist": [
+    "thunder"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "poison": "〇",
-    "toxic": "△",
-    "burn": "△",
+    "poison": "◎",
+    "toxic": "〇",
+    "burn": "〇",
     "bleed": "〇",
     "curse": "△",
-    "sleep": "△",
+    "sleep": "〇",
     "paralysis": "△",
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
-    "bind": "△",
+    "bind": "〇",
     "fear": "△",
-    "silence": "△",
+    "silence": "〇",
     "seal": "△",
     "blind": "◎",
     "confusion": "△",
     "charm": "△",
     "taunt": "〇",
-    "weaken": "△",
+    "weaken": "〇",
     "doom": "×"
    },
    "actions": [
@@ -879,7 +924,8 @@
    "immune": [],
    "statusAffinity": {
     "burn": "◎",
-    "bind": "△"
+    "curse": "◎",
+    "sleep": "△"
    },
    "actions": [
     {
@@ -949,7 +995,11 @@
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "◎",
+    "silence": "◎",
+    "confusion": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -1013,13 +1063,19 @@
    },
    "weak": [
     "slash",
-    "fire",
-    "earth"
+    "earth",
+    "dark"
    ],
-   "resist": [],
+   "resist": [
+    "wind"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "burn": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -1071,7 +1127,9 @@
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "silence": "◎"
+    "silence": "◎",
+    "confusion": "△",
+    "weaken": "◎"
    },
    "actions": [
     {
@@ -1136,12 +1194,15 @@
     "fire",
     "water"
    ],
-   "resist": [],
+   "resist": [
+    "earth"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
+    "poison": "◎",
     "burn": "◎",
-    "bind": "△"
+    "sleep": "△"
    },
    "actions": [
     {
@@ -1212,7 +1273,11 @@
    "resist": [],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "blind": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -1276,13 +1341,19 @@
    },
    "weak": [
     "pierce",
-    "fire",
-    "ice"
+    "ice",
+    "light"
    ],
-   "resist": [],
+   "resist": [
+    "blunt"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "◎",
+    "blind": "◎",
+    "taunt": "×"
+   },
    "actions": [
     {
      "id": "basic",
@@ -1325,13 +1396,20 @@
    },
    "weak": [
     "slash",
-    "blunt",
     "ice"
    ],
-   "resist": [],
-   "strongWeak": [],
+   "resist": [
+    "thunder"
+   ],
+   "strongWeak": [
+    "blunt"
+   ],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "seal": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -1390,14 +1468,18 @@
    "weak": [
     "slash",
     "pierce",
-    "fire"
+    "earth"
    ],
    "resist": [
     "dark"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "seal": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -1474,10 +1556,16 @@
     "pierce",
     "light"
    ],
-   "resist": [],
+   "resist": [
+    "earth"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "seal": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -1562,7 +1650,11 @@
    "resist": [],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "◎",
+    "confusion": "△",
+    "weaken": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -1644,8 +1736,9 @@
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
+    "poison": "◎",
     "burn": "◎",
-    "bind": "△"
+    "sleep": "△"
    },
    "actions": [
     {
@@ -1693,12 +1786,19 @@
     "dark"
    ],
    "resist": [
-    "wind"
+    "wind",
+    "light"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "blind": "◎"
+    "freeze": "△",
+    "petrify": "×",
+    "bind": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "◎",
+    "doom": "×"
    },
    "actions": [
     {
@@ -1777,12 +1877,18 @@
    "weak": [
     "slash",
     "pierce",
-    "fire"
+    "dark"
    ],
-   "resist": [],
+   "resist": [
+    "thunder"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "seal": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -1837,15 +1943,19 @@
    },
    "weak": [
     "pierce",
-    "ice",
-    "water"
+    "water",
+    "light"
    ],
    "resist": [
     "fire"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "bind": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -1919,15 +2029,22 @@
    },
    "weak": [
     "slash",
-    "ice",
+    "fire",
     "thunder"
    ],
    "resist": [
-    "water"
+    "water",
+    "light"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "paralysis": "◎",
+    "petrify": "△",
+    "blind": "◎",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -1986,11 +2103,18 @@
     "earth"
    ],
    "resist": [
+    "pierce",
     "wind"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "paralysis": "△",
+    "freeze": "◎",
+    "stun": "△",
+    "confusion": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -2050,14 +2174,22 @@
     "mp": 8
    },
    "weak": [
-    "pierce",
     "blunt",
     "ice"
    ],
-   "resist": [],
+   "resist": [
+    "earth",
+    "thunder"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "◎",
+    "paralysis": "△",
+    "blind": "△",
+    "confusion": "△",
+    "charm": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -2111,16 +2243,25 @@
     "mp": 8
    },
    "weak": [
-    "slash",
     "blunt",
-    "wind"
+    "light"
    ],
    "resist": [
+    "pierce",
+    "ice",
     "earth"
    ],
-   "strongWeak": [],
+   "strongWeak": [
+    "slash"
+   ],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "freeze": "◎",
+    "petrify": "△",
+    "fear": "◎",
+    "confusion": "△",
+    "charm": "×"
+   },
    "actions": [
     {
      "id": "basic",
@@ -2163,15 +2304,21 @@
    },
    "weak": [
     "slash",
-    "pierce",
     "ice"
    ],
    "resist": [
-    "earth"
+    "blunt",
+    "earth",
+    "thunder"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "freeze": "△",
+    "bind": "×",
+    "blind": "★",
+    "taunt": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -2234,14 +2381,22 @@
     "mp": 12
    },
    "weak": [
-    "slash",
     "blunt",
     "fire"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "pierce"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "★",
+    "freeze": "◎",
+    "petrify": "△",
+    "charm": "×",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -2323,15 +2478,20 @@
    },
    "weak": [
     "slash",
-    "fire",
     "wind"
    ],
    "resist": [
+    "pierce",
     "earth"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "◎",
+    "paralysis": "△",
+    "petrify": "△",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -2407,13 +2567,22 @@
    },
    "weak": [
     "slash",
-    "fire",
-    "thunder"
+    "thunder",
+    "dark"
    ],
-   "resist": [],
+   "resist": [
+    "blunt",
+    "ice"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "◎",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "blind": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -2489,16 +2658,24 @@
     "mp": 13
    },
    "weak": [
-    "slash",
-    "earth",
-    "thunder"
+    "earth"
    ],
    "resist": [
+    "thunder"
+   ],
+   "strongWeak": [
+    "slash"
+   ],
+   "immune": [
     "wind"
    ],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "◎",
+    "sleep": "△",
+    "freeze": "△",
+    "confusion": "△",
+    "charm": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -2574,10 +2751,19 @@
     "blunt",
     "wind"
    ],
-   "resist": [],
+   "resist": [
+    "pierce",
+    "ice"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "◎",
+    "freeze": "◎",
+    "stun": "△",
+    "confusion": "△",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -2642,15 +2828,21 @@
    },
    "weak": [
     "slash",
-    "fire",
-    "thunder"
+    "fire"
    ],
    "resist": [
+    "blunt",
     "ice"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "★",
+    "freeze": "△",
+    "stun": "△",
+    "bind": "×",
+    "blind": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -2709,18 +2901,24 @@
    },
    "weak": [
     "blunt",
-    "ice",
-    "thunder"
+    "thunder",
+    "dark"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "pierce",
+    "ice"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "sleep": "△",
+    "paralysis": "★",
+    "stun": "△",
+    "fear": "◎",
+    "confusion": "△"
    },
    "actions": [
     {
@@ -2764,16 +2962,25 @@
    },
    "weak": [
     "pierce",
-    "blunt",
-    "fire"
+    "light"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "blunt",
+    "ice"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "blind": "◎"
+    "bleed": "★",
+    "sleep": "◎",
+    "paralysis": "△",
+    "freeze": "△",
+    "petrify": "×",
+    "bind": "△",
+    "confusion": "△",
+    "taunt": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -2871,13 +3078,27 @@
    },
    "weak": [
     "pierce",
-    "wind",
-    "thunder"
+    "wind"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "blunt",
+    "earth",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "★",
+    "sleep": "△",
+    "paralysis": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "△",
+    "blind": "◎",
+    "confusion": "×",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -2919,17 +3140,28 @@
     "mp": 27
    },
    "weak": [
-    "slash",
-    "ice",
-    "water"
+    "slash"
    ],
    "resist": [
+    "earth",
+    "light",
+    "dark"
+   ],
+   "strongWeak": [
+    "water"
+   ],
+   "immune": [
     "fire"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
-    "silence": "◎"
+    "bleed": "△",
+    "sleep": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "bind": "△",
+    "silence": "◎",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -2985,15 +3217,24 @@
    },
    "weak": [
     "slash",
-    "fire",
     "ice"
    ],
    "resist": [
-    "earth"
+    "blunt",
+    "earth",
+    "water"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "◎",
+    "paralysis": "△",
+    "petrify": "△",
+    "bind": "△",
+    "blind": "◎",
+    "confusion": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -3066,15 +3307,26 @@
    },
    "weak": [
     "slash",
-    "fire",
-    "ice"
+    "fire"
    ],
    "resist": [
-    "earth"
+    "pierce",
+    "ice",
+    "earth",
+    "light"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "◎",
+    "stun": "△",
+    "petrify": "△",
+    "silence": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -3158,18 +3410,29 @@
     "mp": 24
    },
    "weak": [
-    "slash",
-    "ice",
     "wind"
    ],
    "resist": [
+    "thunder",
+    "water",
     "dark"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "slash"
+   ],
+   "immune": [
+    "blunt"
+   ],
    "statusAffinity": {
     "bleed": "×",
-    "weaken": "◎"
+    "curse": "◎",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "△",
+    "confusion": "△",
+    "weaken": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -3247,18 +3510,25 @@
    },
    "weak": [
     "blunt",
-    "thunder",
-    "light"
+    "thunder"
    ],
    "resist": [
+    "slash",
+    "ice",
     "dark"
    ],
-   "strongWeak": [],
+   "strongWeak": [
+    "light"
+   ],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "curse": "◎",
+    "paralysis": "◎",
+    "stun": "△",
+    "petrify": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -3344,17 +3614,27 @@
     "mp": 21
    },
    "weak": [
-    "pierce",
     "blunt",
     "fire"
    ],
    "resist": [
+    "slash",
+    "pierce",
+    "light",
     "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "fear": "△"
+    "toxic": "◎",
+    "sleep": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "fear": "△",
+    "blind": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -3420,16 +3700,25 @@
    },
    "weak": [
     "blunt",
-    "fire",
-    "ice"
+    "fire"
    ],
    "resist": [
+    "slash",
+    "pierce",
+    "ice",
     "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "fear": "△"
+    "burn": "◎",
+    "sleep": "△",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -3528,21 +3817,24 @@
     "light"
    ],
    "resist": [
-    "dark",
-    "slash"
+    "slash",
+    "pierce",
+    "fire",
+    "water",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "△",
     "toxic": "△",
-    "burn": "〇",
-    "bleed": "△",
+    "burn": "★",
+    "bleed": "〇",
     "curse": "△",
-    "sleep": "△",
+    "sleep": "×",
     "paralysis": "△",
     "freeze": "△",
-    "stun": "◎",
+    "stun": "〇",
     "petrify": "×",
     "bind": "△",
     "fear": "△",
@@ -3552,7 +3844,7 @@
     "confusion": "△",
     "charm": "△",
     "taunt": "〇",
-    "weaken": "△",
+    "weaken": "〇",
     "doom": "×"
    },
    "actions": [
@@ -3649,18 +3941,23 @@
     "light"
    ],
    "resist": [
-    "dark",
-    "blunt"
+    "slash",
+    "blunt",
+    "wind",
+    "thunder",
+    "water"
    ],
    "strongWeak": [],
-   "immune": [],
+   "immune": [
+    "dark"
+   ],
    "statusAffinity": {
     "poison": "△",
     "toxic": "△",
     "burn": "◎",
     "bleed": "〇",
     "curse": "△",
-    "sleep": "△",
+    "sleep": "×",
     "paralysis": "△",
     "freeze": "△",
     "stun": "△",
@@ -3668,11 +3965,11 @@
     "bind": "△",
     "fear": "△",
     "silence": "△",
-    "seal": "◎",
+    "seal": "★",
     "blind": "〇",
     "confusion": "△",
     "charm": "△",
-    "taunt": "△",
+    "taunt": "〇",
     "weaken": "△",
     "doom": "×"
    },
@@ -3791,10 +4088,16 @@
     "fire",
     "wind"
    ],
-   "resist": [],
+   "resist": [
+    "earth"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "burn": "◎",
+    "freeze": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -3862,13 +4165,20 @@
    },
    "weak": [
     "slash",
-    "fire",
+    "fire"
+   ],
+   "resist": [
+    "thunder"
+   ],
+   "strongWeak": [
     "wind"
    ],
-   "resist": [],
-   "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "burn": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -3939,10 +4249,13 @@
     "ice",
     "water"
    ],
-   "resist": [],
+   "resist": [
+    "earth"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
+    "curse": "◎",
     "freeze": "◎",
     "bind": "△"
    },
@@ -4010,7 +4323,11 @@
    "resist": [],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "silence": "◎",
+    "confusion": "△",
+    "weaken": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -4077,13 +4394,14 @@
     "thunder"
    ],
    "resist": [
-    "pierce"
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "bleed": "×",
-    "weaken": "◎"
+    "silence": "◎",
+    "weaken": "★"
    },
    "actions": [
     {
@@ -4152,13 +4470,16 @@
    },
    "weak": [
     "blunt",
-    "ice",
+    "earth",
     "water"
    ],
    "resist": [],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "★",
+    "stun": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -4220,10 +4541,16 @@
     "blunt",
     "ice"
    ],
-   "resist": [],
+   "resist": [
+    "earth"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "burn": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -4297,7 +4624,11 @@
    "resist": [],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "seal": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -4363,10 +4694,13 @@
     "ice",
     "dark"
    ],
-   "resist": [],
+   "resist": [
+    "water"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
+    "burn": "◎",
     "freeze": "◎",
     "bind": "△"
    },
@@ -4439,7 +4773,12 @@
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "freeze": "◎",
+    "bind": "△",
+    "blind": "◎",
+    "confusion": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -4498,11 +4837,16 @@
     "thunder"
    ],
    "resist": [
-    "blunt"
+    "blunt",
+    "water"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "△",
+    "freeze": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -4573,15 +4917,20 @@
    },
    "weak": [
     "slash",
-    "ice",
-    "earth"
+    "earth",
+    "dark"
    ],
    "resist": [
     "wind"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "◎",
+    "freeze": "◎",
+    "petrify": "△",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -4636,8 +4985,7 @@
    },
    "weak": [
     "blunt",
-    "thunder",
-    "water"
+    "thunder"
    ],
    "resist": [
     "pierce"
@@ -4647,7 +4995,8 @@
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "paralysis": "◎",
+    "blind": "◎"
    },
    "actions": [
     {
@@ -4702,18 +5051,19 @@
    },
    "weak": [
     "slash",
-    "fire",
     "thunder"
    ],
    "resist": [
-    "blunt"
+    "blunt",
+    "earth"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "paralysis": "◎",
+    "stun": "◎"
    },
    "actions": [
     {
@@ -4778,16 +5128,21 @@
    },
    "weak": [
     "blunt",
-    "fire",
     "ice"
    ],
    "resist": [
+    "pierce",
     "dark"
    ],
-   "strongWeak": [],
+   "strongWeak": [
+    "fire"
+   ],
    "immune": [],
    "statusAffinity": {
-    "fear": "△"
+    "burn": "◎",
+    "sleep": "△",
+    "blind": "◎",
+    "charm": "△"
    },
    "actions": [
     {
@@ -4844,12 +5199,20 @@
    "weak": [
     "slash",
     "blunt",
-    "fire"
+    "dark"
    ],
-   "resist": [],
+   "resist": [
+    "pierce",
+    "ice"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "◎",
+    "paralysis": "△",
+    "freeze": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -4917,12 +5280,16 @@
     "light"
    ],
    "resist": [
+    "pierce",
     "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "poison": "△"
+    "toxic": "◎",
+    "sleep": "△",
+    "charm": "△",
+    "taunt": "◎"
    },
    "actions": [
     {
@@ -5000,17 +5367,25 @@
    },
    "weak": [
     "blunt",
-    "thunder",
+    "water",
     "light"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "pierce",
+    "thunder"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "bleed": "×",
-    "silence": "◎"
+    "curse": "◎",
+    "paralysis": "△",
+    "petrify": "×",
+    "bind": "◎",
+    "silence": "△",
+    "charm": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -5065,15 +5440,23 @@
    },
    "weak": [
     "slash",
-    "ice",
     "water"
    ],
    "resist": [
+    "blunt"
+   ],
+   "strongWeak": [
+    "ice"
+   ],
+   "immune": [
     "fire"
    ],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "◎",
+    "stun": "△",
+    "confusion": "◎",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -5136,7 +5519,12 @@
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "◎",
+    "paralysis": "△",
+    "blind": "◎",
+    "confusion": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -5210,6 +5598,7 @@
    "immune": [],
    "statusAffinity": {
     "bleed": "×",
+    "charm": "△",
     "weaken": "◎"
    },
    "actions": [
@@ -5278,25 +5667,26 @@
     "light"
    ],
    "resist": [
+    "pierce",
     "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "△",
-    "toxic": "△",
-    "burn": "〇",
-    "bleed": "△",
+    "toxic": "〇",
+    "burn": "△",
+    "bleed": "〇",
     "curse": "△",
     "sleep": "△",
     "paralysis": "△",
     "freeze": "△",
     "stun": "◎",
     "petrify": "×",
-    "bind": "△",
-    "fear": "△",
-    "silence": "△",
-    "seal": "△",
+    "bind": "◎",
+    "fear": "〇",
+    "silence": "〇",
+    "seal": "〇",
     "blind": "〇",
     "confusion": "△",
     "charm": "△",
@@ -5393,13 +5783,15 @@
     "mp": 38
    },
    "weak": [
-    "slash",
-    "ice"
+    "slash"
    ],
    "resist": [
-    "pierce"
+    "pierce",
+    "thunder"
    ],
-   "strongWeak": [],
+   "strongWeak": [
+    "dark"
+   ],
    "immune": [],
    "statusAffinity": {
     "poison": "△",
@@ -5407,16 +5799,16 @@
     "burn": "◎",
     "bleed": "×",
     "curse": "△",
-    "sleep": "△",
-    "paralysis": "△",
+    "sleep": "〇",
+    "paralysis": "〇",
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
     "bind": "△",
-    "fear": "△",
+    "fear": "◎",
     "silence": "〇",
     "seal": "△",
-    "blind": "△",
+    "blind": "〇",
     "confusion": "△",
     "charm": "△",
     "taunt": "〇",
@@ -5527,17 +5919,24 @@
    },
    "weak": [
     "blunt",
-    "fire",
     "ice"
    ],
    "resist": [
-    "dark"
+    "pierce"
    ],
    "strongWeak": [],
-   "immune": [],
+   "immune": [
+    "dark"
+   ],
    "statusAffinity": {
+    "burn": "★",
+    "sleep": "△",
+    "freeze": "△",
     "stun": "◎",
-    "fear": "△"
+    "petrify": "×",
+    "fear": "△",
+    "charm": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -5636,18 +6035,25 @@
    },
    "weak": [
     "blunt",
-    "ice",
     "earth"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "pierce"
    ],
-   "strongWeak": [],
+   "strongWeak": [
+    "dark"
+   ],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
+    "burn": "△",
     "bleed": "×",
-    "blind": "◎"
+    "freeze": "◎",
+    "petrify": "×",
+    "blind": "◎",
+    "charm": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -5724,10 +6130,17 @@
     "ice",
     "wind"
    ],
-   "resist": [],
+   "resist": [
+    "thunder",
+    "water"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "△",
+    "paralysis": "◎",
+    "confusion": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -5794,10 +6207,16 @@
     "pierce",
     "light"
    ],
-   "resist": [],
+   "resist": [
+    "ice"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "confusion": "◎",
+    "charm": "△",
+    "taunt": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -5856,10 +6275,12 @@
    },
    "weak": [
     "pierce",
-    "thunder"
+    "wind"
    ],
    "resist": [
-    "blunt"
+    "slash",
+    "blunt",
+    "thunder"
    ],
    "strongWeak": [],
    "immune": [],
@@ -5868,21 +6289,21 @@
     "toxic": "△",
     "burn": "△",
     "bleed": "◎",
-    "curse": "△",
+    "curse": "〇",
     "sleep": "△",
-    "paralysis": "△",
+    "paralysis": "〇",
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
     "bind": "〇",
     "fear": "△",
-    "silence": "△",
+    "silence": "〇",
     "seal": "△",
     "blind": "△",
     "confusion": "△",
     "charm": "△",
-    "taunt": "〇",
-    "weaken": "△",
+    "taunt": "◎",
+    "weaken": "〇",
     "doom": "×"
    },
    "actions": [
@@ -5999,7 +6420,12 @@
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "petrify": "△",
+    "bind": "◎",
+    "silence": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -6063,15 +6489,20 @@
    },
    "weak": [
     "pierce",
-    "ice",
-    "water"
+    "water",
+    "dark"
    ],
    "resist": [
     "thunder"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "paralysis": "△",
+    "silence": "◎",
+    "confusion": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -6135,7 +6566,10 @@
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "silence": "◎"
+    "freeze": "△",
+    "bind": "×",
+    "silence": "◎",
+    "weaken": "★"
    },
    "actions": [
     {
@@ -6195,13 +6629,20 @@
     "light"
    ],
    "resist": [
-    "pierce"
+    "pierce",
+    "thunder",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "bleed": "×",
-    "silence": "◎"
+    "sleep": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "silence": "★",
+    "weaken": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -6283,16 +6724,25 @@
     "mp": 18
    },
    "weak": [
-    "blunt",
-    "ice",
     "thunder"
    ],
    "resist": [
+    "pierce",
+    "ice",
     "water"
    ],
-   "strongWeak": [],
+   "strongWeak": [
+    "blunt"
+   ],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "△",
+    "sleep": "△",
+    "paralysis": "◎",
+    "petrify": "△",
+    "bind": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -6356,20 +6806,25 @@
     "mp": 14
    },
    "weak": [
-    "blunt",
-    "wind",
-    "water"
+    "wind"
    ],
    "resist": [
+    "pierce",
+    "thunder"
+   ],
+   "strongWeak": [
+    "blunt"
+   ],
+   "immune": [
     "earth"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "silence": "◎",
-    "blind": "◎"
+    "petrify": "△",
+    "blind": "◎",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -6431,13 +6886,24 @@
    },
    "weak": [
     "slash",
-    "ice",
     "thunder"
    ],
-   "resist": [],
+   "resist": [
+    "pierce",
+    "ice",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "×",
+    "paralysis": "◎",
+    "petrify": "△",
+    "blind": "★",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -6534,19 +7000,23 @@
     "mp": 19
    },
    "weak": [
-    "pierce",
     "blunt",
     "earth"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "pierce",
+    "water"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "blind": "◎"
+    "petrify": "△",
+    "blind": "◎",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -6612,18 +7082,26 @@
     "mp": 22
    },
    "weak": [
-    "blunt",
-    "fire",
-    "light"
+    "blunt"
    ],
    "resist": [
+    "ice",
+    "dark"
+   ],
+   "strongWeak": [
+    "light"
+   ],
+   "immune": [
     "pierce"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
     "bleed": "×",
-    "silence": "◎"
+    "curse": "◎",
+    "paralysis": "△",
+    "petrify": "△",
+    "bind": "△",
+    "silence": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -6705,17 +7183,30 @@
     "mp": 31
    },
    "weak": [
-    "slash",
-    "ice",
-    "thunder"
+    "slash"
    ],
    "resist": [
+    "blunt",
+    "fire",
+    "ice"
+   ],
+   "strongWeak": [
+    "thunder"
+   ],
+   "immune": [
     "water"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
-    "paralysis": "◎"
+    "burn": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "×",
+    "bind": "×",
+    "fear": "△",
+    "blind": "★",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -6787,14 +7278,23 @@
     "mp": 10
    },
    "weak": [
-    "slash",
-    "fire",
+    "slash"
+   ],
+   "resist": [
+    "blunt",
+    "water"
+   ],
+   "strongWeak": [
     "ice"
    ],
-   "resist": [],
-   "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "freeze": "△",
+    "stun": "◎",
+    "petrify": "△",
+    "blind": "◎",
+    "confusion": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -6862,11 +7362,17 @@
     "thunder"
    ],
    "resist": [
+    "slash",
     "wind"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "◎",
+    "petrify": "△",
+    "bind": "×",
+    "confusion": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -6921,15 +7427,21 @@
    },
    "weak": [
     "slash",
-    "earth",
     "thunder"
    ],
    "resist": [
+    "pierce",
     "wind"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "◎",
+    "freeze": "△",
+    "stun": "△",
+    "bind": "★",
+    "confusion": "×"
+   },
    "actions": [
     {
      "id": "basic",
@@ -6990,24 +7502,27 @@
     "thunder"
    ],
    "resist": [
-    "wind"
+    "ice",
+    "earth"
    ],
    "strongWeak": [],
-   "immune": [],
+   "immune": [
+    "wind"
+   ],
    "statusAffinity": {
-    "poison": "△",
-    "toxic": "△",
+    "poison": "〇",
+    "toxic": "〇",
     "burn": "〇",
     "bleed": "◎",
-    "curse": "△",
+    "curse": "〇",
     "sleep": "△",
     "paralysis": "△",
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
-    "bind": "〇",
+    "bind": "△",
     "fear": "△",
-    "silence": "△",
+    "silence": "〇",
     "seal": "△",
     "blind": "〇",
     "confusion": "△",
@@ -7121,15 +7636,24 @@
    "weak": [
     "pierce",
     "earth",
-    "thunder"
+    "water"
    ],
    "resist": [
+    "slash",
+    "fire",
     "wind"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "bind": "◎"
+    "sleep": "△",
+    "stun": "△",
+    "petrify": "×",
+    "bind": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "taunt": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -7205,11 +7729,18 @@
     "ice"
    ],
    "resist": [
-    "blunt"
+    "blunt",
+    "earth"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "◎",
+    "stun": "△",
+    "fear": "△",
+    "confusion": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -7271,16 +7802,19 @@
    },
    "weak": [
     "pierce",
-    "ice",
-    "thunder"
+    "ice"
    ],
    "resist": [
+    "blunt",
     "wind"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "silence": "◎"
+    "paralysis": "△",
+    "stun": "△",
+    "silence": "◎",
+    "charm": "△"
    },
    "actions": [
     {
@@ -7335,16 +7869,29 @@
     "mp": 17
    },
    "weak": [
-    "blunt",
-    "wind",
     "earth"
    ],
    "resist": [
+    "wind",
+    "light"
+   ],
+   "strongWeak": [
+    "blunt"
+   ],
+   "immune": [
     "thunder"
    ],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "◎",
+    "petrify": "×",
+    "confusion": "△",
+    "charm": "△",
+    "taunt": "◎",
+    "doom": "×"
+   },
    "actions": [
     {
      "id": "basic",
@@ -7419,28 +7966,32 @@
     "mp": 24
    },
    "weak": [
-    "blunt",
-    "ice"
+    "blunt"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "fire"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "ice"
+   ],
+   "immune": [
+    "earth"
+   ],
    "statusAffinity": {
     "poison": "×",
     "toxic": "△",
     "burn": "◎",
     "bleed": "×",
-    "curse": "△",
+    "curse": "〇",
     "sleep": "△",
     "paralysis": "◎",
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
-    "bind": "△",
+    "bind": "〇",
     "fear": "△",
-    "silence": "△",
+    "silence": "〇",
     "seal": "△",
     "blind": "〇",
     "confusion": "△",
@@ -7540,7 +8091,9 @@
     "fire"
    ],
    "resist": [
-    "blunt"
+    "blunt",
+    "ice",
+    "earth"
    ],
    "strongWeak": [],
    "immune": [],
@@ -7548,17 +8101,17 @@
     "poison": "△",
     "toxic": "△",
     "burn": "◎",
-    "bleed": "〇",
-    "curse": "△",
+    "bleed": "◎",
+    "curse": "〇",
     "sleep": "△",
     "paralysis": "△",
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
-    "bind": "△",
+    "bind": "〇",
     "fear": "△",
     "silence": "△",
-    "seal": "△",
+    "seal": "〇",
     "blind": "〇",
     "confusion": "△",
     "charm": "△",
@@ -7682,7 +8235,8 @@
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "paralysis": "◎",
+    "bind": "★"
    },
    "actions": [
     {
@@ -7763,15 +8317,19 @@
    },
    "weak": [
     "slash",
-    "earth",
-    "thunder"
+    "dark"
    ],
    "resist": [
     "blunt"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "sleep": "△",
+    "petrify": "△",
+    "bind": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -7839,10 +8397,17 @@
     "fire",
     "earth"
    ],
-   "resist": [],
+   "resist": [
+    "ice"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "paralysis": "△",
+    "silence": "◎",
+    "confusion": "△",
+    "weaken": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -7901,15 +8466,27 @@
    },
    "weak": [
     "slash",
-    "ice",
-    "thunder"
+    "wind"
    ],
    "resist": [
-    "blunt"
+    "blunt",
+    "thunder"
    ],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "strongWeak": [
+    "ice"
+   ],
+   "immune": [
+    "water"
+   ],
+   "statusAffinity": {
+    "burn": "◎",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "charm": "△",
+    "taunt": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -7969,14 +8546,22 @@
    "weak": [
     "slash",
     "ice",
-    "thunder"
+    "water"
    ],
    "resist": [
-    "blunt"
+    "blunt",
+    "earth",
+    "thunder"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "△",
+    "fear": "◎",
+    "charm": "△",
+    "taunt": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -8040,13 +8625,23 @@
    },
    "weak": [
     "blunt",
-    "ice",
     "thunder"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "resist": [
+    "ice"
+   ],
+   "strongWeak": [
+    "light"
+   ],
+   "immune": [
+    "water"
+   ],
+   "statusAffinity": {
+    "burn": "△",
+    "petrify": "△",
+    "bind": "△",
+    "taunt": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -8100,17 +8695,26 @@
     "mp": 20
    },
    "weak": [
-    "slash",
     "pierce",
     "wind"
    ],
    "resist": [
+    "fire",
+    "ice",
     "water"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "paralysis": "◎"
+    "paralysis": "◎",
+    "freeze": "◎",
+    "stun": "△",
+    "petrify": "×",
+    "bind": "△",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -8212,10 +8816,18 @@
     "blunt",
     "thunder"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "water"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "△",
+    "paralysis": "◎",
+    "stun": "△",
+    "charm": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -8282,29 +8894,32 @@
    },
    "weak": [
     "blunt",
-    "ice"
+    "dark"
    ],
    "resist": [
+    "fire",
+    "ice",
+    "thunder",
     "water"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "poison": "〇",
+    "poison": "◎",
     "toxic": "△",
     "burn": "△",
     "bleed": "〇",
-    "curse": "△",
+    "curse": "〇",
     "sleep": "△",
     "paralysis": "△",
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
     "bind": "〇",
-    "fear": "△",
-    "silence": "△",
+    "fear": "〇",
+    "silence": "〇",
     "seal": "△",
-    "blind": "◎",
+    "blind": "★",
     "confusion": "△",
     "charm": "△",
     "taunt": "△",
@@ -8417,13 +9032,23 @@
    },
    "weak": [
     "pierce",
-    "earth",
+    "water",
     "dark"
    ],
-   "resist": [],
+   "resist": [
+    "wind",
+    "earth",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "◎",
+    "paralysis": "△",
+    "stun": "△",
+    "confusion": "△",
+    "weaken": "◎"
+   },
    "actions": [
     {
      "id": "basic",
@@ -8482,16 +9107,28 @@
    },
    "weak": [
     "pierce",
-    "earth",
-    "thunder"
+    "earth"
    ],
    "resist": [
+    "blunt",
+    "ice"
+   ],
+   "strongWeak": [
+    "light"
+   ],
+   "immune": [
     "wind"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
-    "bind": "◎"
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "×",
+    "bind": "◎",
+    "fear": "◎",
+    "confusion": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -8564,13 +9201,21 @@
    },
    "weak": [
     "slash",
-    "ice",
-    "wind"
+    "wind",
+    "dark"
    ],
-   "resist": [],
+   "resist": [
+    "earth",
+    "water"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "△",
+    "freeze": "◎",
+    "petrify": "△",
+    "confusion": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -8625,13 +9270,18 @@
    },
    "weak": [
     "blunt",
-    "fire",
     "water"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
+    "paralysis": "△",
+    "petrify": "△",
+    "confusion": "△",
     "weaken": "◎"
    },
    "actions": [
@@ -8696,17 +9346,26 @@
     "mp": 11
    },
    "weak": [
-    "blunt",
-    "fire",
-    "slash"
+    "blunt"
    ],
    "resist": [
-    "pierce"
+    "pierce",
+    "light"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "fire"
+   ],
+   "immune": [
+    "earth"
+   ],
    "statusAffinity": {
-    "burn": "◎"
+    "burn": "◎",
+    "paralysis": "△",
+    "freeze": "◎",
+    "stun": "△",
+    "petrify": "△",
+    "silence": "△",
+    "charm": "△"
    },
    "actions": [
     {
@@ -8774,13 +9433,22 @@
    },
    "weak": [
     "slash",
-    "ice",
+    "wind",
     "thunder"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "water"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "burn": "△",
+    "paralysis": "◎",
+    "petrify": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -8837,16 +9505,22 @@
     "mp": 17
    },
    "weak": [
-    "slash",
     "blunt",
-    "water"
+    "water",
+    "dark"
    ],
-   "resist": [],
+   "resist": [
+    "earth",
+    "thunder"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
+    "sleep": "×",
+    "paralysis": "△",
     "freeze": "◎",
-    "bind": "△"
+    "bind": "△",
+    "fear": "◎"
    },
    "actions": [
     {
@@ -8909,11 +9583,20 @@
     "blunt",
     "fire"
    ],
-   "resist": [],
+   "resist": [
+    "pierce",
+    "thunder",
+    "dark"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "fear": "△"
+    "sleep": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "fear": "△",
+    "blind": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -8979,18 +9662,26 @@
     "mp": 17
    },
    "weak": [
-    "blunt",
-    "ice",
     "wind"
    ],
    "resist": [
-    "pierce"
+    "pierce",
+    "thunder"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "blunt"
+   ],
+   "immune": [
+    "dark"
+   ],
    "statusAffinity": {
     "bleed": "×",
-    "weaken": "◎"
+    "curse": "◎",
+    "paralysis": "△",
+    "stun": "△",
+    "petrify": "△",
+    "silence": "★",
+    "doom": "△"
    },
    "actions": [
     {
@@ -9073,13 +9764,24 @@
    },
    "weak": [
     "pierce",
-    "ice",
     "thunder"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "earth",
+    "water"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "△",
+    "paralysis": "△",
+    "freeze": "◎",
+    "petrify": "△",
+    "bind": "△",
+    "blind": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -9149,16 +9851,25 @@
     "mp": 17
    },
    "weak": [
-    "slash",
     "pierce",
     "ice"
    ],
    "resist": [
+    "slash",
+    "blunt",
     "water"
    ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "△",
+    "paralysis": "◎",
+    "petrify": "△",
+    "blind": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -9213,13 +9924,24 @@
    },
    "weak": [
     "blunt",
-    "fire",
-    "ice"
+    "fire"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "pierce",
+    "earth"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "△",
+    "burn": "◎",
+    "freeze": "◎",
+    "stun": "△",
+    "petrify": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -9287,10 +10009,21 @@
     "thunder",
     "light"
    ],
-   "resist": [],
+   "resist": [
+    "pierce",
+    "fire",
+    "ice"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "△",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "◎",
+    "taunt": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -9391,28 +10124,31 @@
     "light"
    ],
    "resist": [
-    "pierce"
+    "pierce",
+    "ice",
+    "water",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "poison": "△",
+    "poison": "〇",
     "toxic": "△",
     "burn": "〇",
-    "bleed": "△",
+    "bleed": "〇",
     "curse": "△",
     "sleep": "△",
     "paralysis": "△",
     "freeze": "△",
-    "stun": "◎",
+    "stun": "★",
     "petrify": "×",
-    "bind": "△",
+    "bind": "◎",
     "fear": "△",
     "silence": "△",
-    "seal": "△",
-    "blind": "〇",
+    "seal": "〇",
+    "blind": "△",
     "confusion": "△",
-    "charm": "△",
+    "charm": "×",
     "taunt": "〇",
     "weaken": "△",
     "doom": "×"
@@ -9511,8 +10247,11 @@
     "light"
    ],
    "resist": [
-    "dark",
-    "pierce"
+    "pierce",
+    "fire",
+    "ice",
+    "water",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
@@ -9521,13 +10260,13 @@
     "toxic": "△",
     "burn": "◎",
     "bleed": "×",
-    "curse": "△",
+    "curse": "〇",
     "sleep": "△",
     "paralysis": "△",
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
-    "bind": "△",
+    "bind": "〇",
     "fear": "△",
     "silence": "〇",
     "seal": "△",
@@ -9535,7 +10274,7 @@
     "confusion": "△",
     "charm": "△",
     "taunt": "〇",
-    "weaken": "◎",
+    "weaken": "★",
     "doom": "×"
    },
    "actions": [
@@ -9642,18 +10381,28 @@
    },
    "weak": [
     "blunt",
-    "wind",
     "light"
    ],
    "resist": [
-    "dark",
-    "pierce"
+    "pierce",
+    "fire",
+    "ice",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "bleed": "×",
-    "silence": "◎"
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "×",
+    "fear": "◎",
+    "silence": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -9726,14 +10475,22 @@
    },
    "weak": [
     "slash",
-    "water",
     "dark"
    ],
-   "resist": [],
+   "resist": [
+    "earth",
+    "thunder",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "silence": "◎"
+    "stun": "△",
+    "petrify": "△",
+    "bind": "×",
+    "confusion": "△",
+    "weaken": "★",
+    "doom": "△"
    },
    "actions": [
     {
@@ -9804,14 +10561,22 @@
    },
    "weak": [
     "slash",
-    "earth",
-    "thunder"
+    "earth"
    ],
-   "resist": [],
+   "resist": [
+    "wind",
+    "light",
+    "dark"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "weaken": "◎"
+    "stun": "△",
+    "petrify": "△",
+    "bind": "△",
+    "taunt": "△",
+    "weaken": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -9867,13 +10632,23 @@
    },
    "weak": [
     "slash",
-    "ice",
     "dark"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "wind",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "stun": "△",
+    "petrify": "△",
+    "confusion": "×",
+    "charm": "△",
+    "weaken": "★",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -9935,11 +10710,22 @@
     "earth",
     "dark"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "light"
+   ],
    "strongWeak": [],
-   "immune": [],
+   "immune": [
+    "thunder"
+   ],
    "statusAffinity": {
-    "weaken": "◎"
+    "sleep": "△",
+    "paralysis": "△",
+    "stun": "△",
+    "petrify": "△",
+    "silence": "◎",
+    "weaken": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -10022,17 +10808,23 @@
    },
    "weak": [
     "blunt",
-    "fire",
     "light"
    ],
    "resist": [
-    "pierce"
+    "pierce",
+    "fire",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "bleed": "×",
-    "silence": "◎"
+    "sleep": "△",
+    "petrify": "△",
+    "silence": "◎",
+    "charm": "△",
+    "weaken": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -10097,16 +10889,19 @@
    },
    "weak": [
     "pierce",
-    "fire"
+    "dark"
    ],
    "resist": [
+    "slash",
+    "ice",
+    "thunder",
     "light"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "△",
-    "toxic": "△",
+    "toxic": "〇",
     "burn": "〇",
     "bleed": "◎",
     "curse": "△",
@@ -10115,15 +10910,15 @@
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
-    "bind": "△",
+    "bind": "×",
     "fear": "△",
     "silence": "〇",
     "seal": "△",
     "blind": "△",
     "confusion": "△",
     "charm": "△",
-    "taunt": "△",
-    "weaken": "〇",
+    "taunt": "〇",
+    "weaken": "◎",
     "doom": "×"
    },
    "actions": [
@@ -10233,11 +11028,20 @@
     "fire",
     "earth"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "thunder",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "weaken": "◎"
+    "bleed": "×",
+    "stun": "△",
+    "petrify": "△",
+    "charm": "△",
+    "weaken": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -10293,13 +11097,24 @@
    },
    "weak": [
     "pierce",
-    "blunt",
     "thunder"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "earth",
+    "water"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "×",
+    "paralysis": "★",
+    "freeze": "△",
+    "petrify": "△",
+    "confusion": "◎",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -10365,14 +11180,24 @@
    },
    "weak": [
     "slash",
-    "ice",
-    "water"
+    "water",
+    "dark"
    ],
-   "resist": [],
+   "resist": [
+    "fire",
+    "ice",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "weaken": "◎"
+    "bleed": "△",
+    "petrify": "△",
+    "bind": "△",
+    "silence": "◎",
+    "charm": "△",
+    "weaken": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -10453,14 +11278,19 @@
     "earth"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "thunder",
+    "light"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "blind": "◎"
+    "sleep": "△",
+    "petrify": "△",
+    "blind": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -10528,13 +11358,24 @@
    },
    "weak": [
     "slash",
-    "fire",
-    "thunder"
+    "fire"
    ],
-   "resist": [],
+   "resist": [
+    "pierce",
+    "blunt",
+    "ice"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "◎",
+    "sleep": "◎",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -10605,17 +11446,22 @@
     "mp": 25
    },
    "weak": [
-    "slash",
-    "ice"
+    "light"
    ],
    "resist": [
+    "pierce",
+    "blunt",
     "water"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "slash"
+   ],
+   "immune": [
+    "ice"
+   ],
    "statusAffinity": {
     "poison": "△",
-    "toxic": "△",
+    "toxic": "〇",
     "burn": "◎",
     "bleed": "〇",
     "curse": "△",
@@ -10624,15 +11470,15 @@
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
-    "bind": "〇",
-    "fear": "△",
+    "bind": "×",
+    "fear": "〇",
     "silence": "△",
-    "seal": "△",
+    "seal": "〇",
     "blind": "△",
     "confusion": "△",
     "charm": "△",
     "taunt": "〇",
-    "weaken": "△",
+    "weaken": "〇",
     "doom": "×"
    },
    "actions": [
@@ -10725,15 +11571,19 @@
     "mp": 57
    },
    "weak": [
-    "pierce",
-    "thunder"
+    "pierce"
    ],
    "resist": [
-    "water",
-    "ice"
+    "blunt",
+    "ice",
+    "light"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "thunder"
+   ],
+   "immune": [
+    "water"
+   ],
    "statusAffinity": {
     "poison": "〇",
     "toxic": "△",
@@ -10745,15 +11595,15 @@
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
-    "bind": "△",
+    "bind": "×",
     "fear": "△",
-    "silence": "△",
+    "silence": "〇",
     "seal": "△",
     "blind": "◎",
     "confusion": "△",
     "charm": "△",
     "taunt": "〇",
-    "weaken": "△",
+    "weaken": "〇",
     "doom": "×"
    },
    "actions": [
@@ -10860,14 +11710,29 @@
     "mp": 23
    },
    "weak": [
-    "pierce",
-    "wind",
+    "pierce"
+   ],
+   "resist": [
+    "ice",
+    "thunder",
+    "water"
+   ],
+   "strongWeak": [
     "light"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "immune": [
+    "dark"
+   ],
+   "statusAffinity": {
+    "poison": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "×",
+    "weaken": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -10950,13 +11815,26 @@
    },
    "weak": [
     "slash",
-    "ice",
     "thunder"
    ],
-   "resist": [],
+   "resist": [
+    "pierce",
+    "ice",
+    "wind",
+    "water"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "curse": "△",
+    "sleep": "△",
+    "paralysis": "△",
+    "petrify": "△",
+    "bind": "×",
+    "blind": "★",
+    "confusion": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -11054,13 +11932,27 @@
    },
    "weak": [
     "slash",
-    "blunt",
     "light"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "thunder",
+    "water"
+   ],
    "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "immune": [
+    "dark"
+   ],
+   "statusAffinity": {
+    "sleep": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -11145,18 +12037,31 @@
     "mp": 42
    },
    "weak": [
-    "slash",
-    "wind",
     "light"
    ],
    "resist": [
-    "dark",
+    "fire",
+    "ice",
+    "thunder",
     "water"
    ],
    "strongWeak": [],
-   "immune": [],
+   "immune": [
+    "dark"
+   ],
    "statusAffinity": {
-    "burn": "◎"
+    "burn": "★",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "×",
+    "bind": "△",
+    "fear": "△",
+    "silence": "△",
+    "confusion": "×",
+    "charm": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -11228,15 +12133,24 @@
     "mp": 15
    },
    "weak": [
-    "pierce",
     "blunt",
     "light"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "pierce",
+    "ice"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "poison": "△"
+    "sleep": "△",
+    "petrify": "△",
+    "bind": "◎",
+    "fear": "△",
+    "confusion": "◎",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -11307,17 +12221,23 @@
    },
    "weak": [
     "slash",
-    "fire",
     "light"
    ],
    "resist": [
     "pierce"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "fire"
+   ],
+   "immune": [
+    "ice"
+   ],
    "statusAffinity": {
     "bleed": "×",
-    "silence": "◎"
+    "curse": "◎",
+    "paralysis": "△",
+    "silence": "◎",
+    "charm": "△"
    },
    "actions": [
     {
@@ -11397,14 +12317,26 @@
     "mp": 23
    },
    "weak": [
-    "pierce",
-    "ice",
+    "pierce"
+   ],
+   "resist": [
+    "earth",
+    "thunder"
+   ],
+   "strongWeak": [
     "wind"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "immune": [
+    "light"
+   ],
+   "statusAffinity": {
+    "curse": "◎",
+    "paralysis": "△",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -11467,13 +12399,25 @@
    },
    "weak": [
     "pierce",
-    "ice",
+    "ice"
+   ],
+   "resist": [
+    "slash",
+    "fire",
+    "thunder"
+   ],
+   "strongWeak": [
     "water"
    ],
-   "resist": [],
-   "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "toxic": "◎",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "blind": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -11537,13 +12481,24 @@
    },
    "weak": [
     "slash",
-    "fire",
     "ice"
    ],
-   "resist": [],
+   "resist": [
+    "pierce",
+    "blunt",
+    "thunder"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "◎",
+    "sleep": "△",
+    "petrify": "△",
+    "bind": "△",
+    "blind": "◎",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -11641,13 +12596,23 @@
    },
    "weak": [
     "slash",
-    "blunt",
     "ice"
    ],
-   "resist": [],
+   "resist": [
+    "blunt",
+    "fire",
+    "water"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "△",
+    "petrify": "△",
+    "seal": "◎",
+    "charm": "△",
+    "taunt": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -11705,14 +12670,26 @@
     "mp": 28
    },
    "weak": [
-    "blunt",
-    "earth",
-    "water"
+    "earth"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "resist": [
+    "slash",
+    "thunder"
+   ],
+   "strongWeak": [
+    "blunt"
+   ],
+   "immune": [
+    "fire"
+   ],
+   "statusAffinity": {
+    "paralysis": "△",
+    "stun": "△",
+    "petrify": "△",
+    "charm": "△",
+    "taunt": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -11767,16 +12744,29 @@
    },
    "weak": [
     "pierce",
-    "ice",
-    "water"
+    "ice"
    ],
    "resist": [
-    "fire"
+    "slash",
+    "blunt",
+    "wind"
    ],
    "strongWeak": [],
-   "immune": [],
+   "immune": [
+    "fire"
+   ],
    "statusAffinity": {
-    "bleed": "◎"
+    "poison": "★",
+    "bleed": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "×",
+    "fear": "×",
+    "blind": "◎",
+    "charm": "△",
+    "taunt": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -11848,17 +12838,28 @@
     "mp": 17
    },
    "weak": [
-    "blunt",
     "pierce",
-    "thunder"
+    "water"
    ],
    "resist": [
+    "fire",
+    "ice",
     "earth"
    ],
    "strongWeak": [],
-   "immune": [],
+   "immune": [
+    "blunt"
+   ],
    "statusAffinity": {
-    "blind": "◎"
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "◎",
+    "fear": "×",
+    "blind": "◎",
+    "confusion": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -11919,19 +12920,23 @@
     "mp": 22
    },
    "weak": [
-    "pierce",
     "blunt",
     "thunder"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "pierce",
+    "earth"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "freeze": "★",
+    "petrify": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -11998,16 +13003,27 @@
    },
    "weak": [
     "blunt",
-    "thunder",
     "water"
    ],
    "resist": [
-    "earth"
+    "ice",
+    "earth",
+    "thunder",
+    "light"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "bleed": "◎"
+    "poison": "△",
+    "bleed": "◎",
+    "sleep": "△",
+    "paralysis": "△",
+    "stun": "△",
+    "petrify": "×",
+    "fear": "×",
+    "blind": "△",
+    "charm": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -12092,14 +13108,26 @@
    },
    "weak": [
     "blunt",
-    "ice",
     "water"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "fire",
+    "ice",
+    "thunder"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "silence": "◎"
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "×",
+    "silence": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -12155,13 +13183,26 @@
    },
    "weak": [
     "slash",
-    "earth",
-    "water"
+    "earth"
    ],
-   "resist": [],
+   "resist": [
+    "pierce",
+    "fire",
+    "ice",
+    "thunder"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "★",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "×",
+    "confusion": "△",
+    "taunt": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -12215,18 +13256,32 @@
     "mp": 29
    },
    "weak": [
-    "pierce",
-    "ice",
-    "water"
+    "pierce"
    ],
    "resist": [
+    "slash",
+    "earth",
+    "thunder",
+    "dark"
+   ],
+   "strongWeak": [
+    "ice"
+   ],
+   "immune": [
     "fire"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
     "poison": "◎",
-    "burn": "△"
+    "burn": "△",
+    "bleed": "◎",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "△",
+    "blind": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -12299,13 +13354,27 @@
    },
    "weak": [
     "blunt",
-    "fire",
+    "fire"
+   ],
+   "resist": [
+    "slash",
+    "ice",
+    "wind",
     "thunder"
    ],
-   "resist": [],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "sleep": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "△",
+    "blind": "◎",
+    "confusion": "△",
+    "charm": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -12369,13 +13438,26 @@
    },
    "weak": [
     "pierce",
-    "earth",
     "dark"
    ],
-   "resist": [],
+   "resist": [
+    "blunt",
+    "ice",
+    "thunder",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "★",
+    "paralysis": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "fear": "△",
+    "confusion": "△",
+    "charm": "×",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -12444,14 +13526,30 @@
     "mp": 28
    },
    "weak": [
-    "slash",
-    "earth",
     "dark"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "resist": [
+    "earth",
+    "water",
+    "light"
+   ],
+   "strongWeak": [
+    "slash"
+   ],
+   "immune": [
+    "wind"
+   ],
+   "statusAffinity": {
+    "sleep": "◎",
+    "freeze": "△",
+    "petrify": "△",
+    "fear": "△",
+    "silence": "△",
+    "confusion": "△",
+    "charm": "△",
+    "taunt": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -12509,14 +13607,29 @@
     "mp": 23
    },
    "weak": [
-    "pierce",
-    "ice",
     "dark"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "resist": [
+    "fire",
+    "ice",
+    "thunder"
+   ],
+   "strongWeak": [
+    "pierce"
+   ],
+   "immune": [
+    "light"
+   ],
+   "statusAffinity": {
+    "curse": "◎",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -12586,17 +13699,33 @@
     "mp": 46
    },
    "weak": [
-    "pierce",
-    "blunt",
-    "wind"
+    "pierce"
    ],
    "resist": [
+    "slash",
+    "ice",
+    "thunder",
+    "water"
+   ],
+   "strongWeak": [
+    "wind"
+   ],
+   "immune": [
     "light"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
-    "bind": "◎"
+    "burn": "△",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "×",
+    "bind": "★",
+    "fear": "△",
+    "silence": "△",
+    "confusion": "△",
+    "charm": "×",
+    "doom": "×"
    },
    "actions": [
     {
@@ -12668,19 +13797,26 @@
     "mp": 21
    },
    "weak": [
-    "pierce",
     "blunt",
     "water"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "pierce",
+    "earth",
+    "light"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "blind": "◎"
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "seal": "★",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -12746,20 +13882,31 @@
     "mp": 20
    },
    "weak": [
-    "blunt",
-    "thunder",
-    "water"
+    "thunder"
    ],
    "resist": [
     "slash",
-    "fire"
+    "fire",
+    "ice",
+    "water"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "blunt"
+   ],
+   "immune": [
+    "earth"
+   ],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "sleep": "△",
+    "paralysis": "◎",
+    "freeze": "△",
+    "petrify": "△",
+    "fear": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -12821,14 +13968,25 @@
    },
    "weak": [
     "slash",
-    "ice",
     "water"
    ],
-   "resist": [],
+   "resist": [
+    "fire",
+    "thunder",
+    "light",
+    "dark"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "silence": "◎"
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "silence": "◎",
+    "blind": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -12883,14 +14041,30 @@
     "mp": 28
    },
    "weak": [
-    "slash",
-    "ice",
+    "ice"
+   ],
+   "resist": [
+    "pierce",
+    "fire",
     "water"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "strongWeak": [
+    "slash"
+   ],
+   "immune": [
+    "thunder"
+   ],
+   "statusAffinity": {
+    "poison": "△",
+    "bleed": "◎",
+    "sleep": "◎",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -12966,13 +14140,26 @@
    },
    "weak": [
     "pierce",
-    "ice",
-    "earth"
+    "ice"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "fire",
+    "earth",
+    "thunder"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "sleep": "△",
+    "stun": "△",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -13027,13 +14214,26 @@
    },
    "weak": [
     "blunt",
-    "earth",
     "thunder"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "earth",
+    "light",
+    "dark"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "★",
+    "paralysis": "△",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "×",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -13099,17 +14299,28 @@
    },
    "weak": [
     "pierce",
-    "ice",
     "earth"
    ],
    "resist": [
-    "blunt"
+    "blunt",
+    "fire",
+    "thunder",
+    "water",
+    "light"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "bleed": "◎",
-    "stun": "△"
+    "bleed": "★",
+    "sleep": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "×",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -13175,8 +14386,11 @@
     "earth"
    ],
    "resist": [
-    "thunder",
-    "blunt"
+    "slash",
+    "blunt",
+    "fire",
+    "ice",
+    "thunder"
    ],
    "strongWeak": [],
    "immune": [],
@@ -13184,16 +14398,16 @@
     "poison": "◎",
     "toxic": "△",
     "burn": "△",
-    "bleed": "〇",
+    "bleed": "★",
     "curse": "△",
     "sleep": "△",
     "paralysis": "△",
     "freeze": "△",
-    "stun": "△",
+    "stun": "×",
     "petrify": "×",
     "bind": "〇",
     "fear": "△",
-    "silence": "△",
+    "silence": "〇",
     "seal": "△",
     "blind": "△",
     "confusion": "△",
@@ -13307,15 +14521,25 @@
    },
    "weak": [
     "slash",
-    "fire",
-    "water"
+    "fire"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "earth",
+    "water",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "burn": "◎",
-    "bind": "△"
+    "sleep": "×",
+    "paralysis": "△",
+    "petrify": "△",
+    "bind": "△",
+    "fear": "△",
+    "confusion": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -13386,14 +14610,25 @@
    },
    "weak": [
     "slash",
-    "fire",
     "light"
    ],
-   "resist": [],
+   "resist": [
+    "fire",
+    "ice",
+    "thunder",
+    "dark"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "weaken": "◎"
+    "bleed": "△",
+    "sleep": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -13451,15 +14686,19 @@
     "spd": 65,
     "mp": 57
    },
-   "weak": [
-    "slash",
+   "weak": [],
+   "resist": [
+    "ice",
+    "earth",
+    "thunder",
+    "water"
+   ],
+   "strongWeak": [
     "dark"
    ],
-   "resist": [
+   "immune": [
     "light"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
     "poison": "◎",
     "toxic": "△",
@@ -13477,9 +14716,9 @@
     "seal": "△",
     "blind": "△",
     "confusion": "△",
-    "charm": "△",
+    "charm": "×",
     "taunt": "△",
-    "weaken": "△",
+    "weaken": "〇",
     "doom": "×"
    },
    "actions": [
@@ -13585,14 +14824,33 @@
     "mp": 30
    },
    "weak": [
-    "slash",
-    "pierce",
     "dark"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "resist": [
+    "slash",
+    "ice",
+    "earth",
+    "thunder"
+   ],
+   "strongWeak": [
+    "pierce"
+   ],
+   "immune": [
+    "light"
+   ],
+   "statusAffinity": {
+    "poison": "◎",
+    "burn": "△",
+    "sleep": "△",
+    "paralysis": "△",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "△",
+    "seal": "△",
+    "confusion": "◎",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -13650,14 +14908,30 @@
     "mp": 31
    },
    "weak": [
-    "pierce",
-    "earth",
+    "pierce"
+   ],
+   "resist": [
+    "slash",
+    "fire",
+    "ice",
+    "wind",
     "thunder"
    ],
-   "resist": [],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "★",
+    "toxic": "△",
+    "bleed": "◎",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "×",
+    "petrify": "△",
+    "fear": "×",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -13711,14 +14985,32 @@
     "mp": 27
    },
    "weak": [
-    "pierce",
-    "blunt",
     "dark"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "resist": [
+    "pierce",
+    "fire",
+    "ice",
+    "thunder"
+   ],
+   "strongWeak": [
+    "blunt"
+   ],
+   "immune": [
+    "light"
+   ],
+   "statusAffinity": {
+    "bleed": "△",
+    "sleep": "△",
+    "paralysis": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "◎",
+    "fear": "×",
+    "charm": "×",
+    "weaken": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -13793,8 +15085,12 @@
     "thunder"
    ],
    "resist": [
+    "slash",
+    "pierce",
+    "fire",
+    "earth",
     "light",
-    "slash"
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
@@ -13809,7 +15105,7 @@
     "freeze": "◎",
     "stun": "△",
     "petrify": "×",
-    "bind": "△",
+    "bind": "〇",
     "fear": "△",
     "silence": "△",
     "seal": "△",
@@ -13907,21 +15203,24 @@
     "spd": 65,
     "mp": 65
    },
-   "weak": [
-    "pierce",
-    "ice"
-   ],
+   "weak": [],
    "resist": [
-    "light",
+    "blunt",
+    "fire",
+    "earth",
     "thunder"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "ice"
+   ],
+   "immune": [
+    "light"
+   ],
    "statusAffinity": {
     "poison": "△",
     "toxic": "△",
-    "burn": "◎",
-    "bleed": "〇",
+    "burn": "★",
+    "bleed": "◎",
     "curse": "△",
     "sleep": "△",
     "paralysis": "△",
@@ -13929,12 +15228,12 @@
     "stun": "△",
     "petrify": "×",
     "bind": "△",
-    "fear": "△",
+    "fear": "×",
     "silence": "△",
     "seal": "△",
     "blind": "〇",
     "confusion": "△",
-    "charm": "△",
+    "charm": "×",
     "taunt": "〇",
     "weaken": "△",
     "doom": "×"
@@ -14042,18 +15341,32 @@
     "mp": 23
    },
    "weak": [
-    "pierce",
-    "ice",
-    "water"
+    "ice"
    ],
    "resist": [
-    "blunt"
+    "slash",
+    "blunt",
+    "fire",
+    "thunder",
+    "water",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "bleed": "◎",
-    "bind": "△"
+    "toxic": "△",
+    "bleed": "★",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "×",
+    "petrify": "△",
+    "bind": "△",
+    "fear": "×",
+    "blind": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -14114,18 +15427,34 @@
     "mp": 35
    },
    "weak": [
-    "pierce",
-    "water",
     "light"
    ],
    "resist": [
+    "slash",
+    "earth",
+    "thunder",
+    "water",
     "dark"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "pierce"
+   ],
+   "immune": [
+    "fire"
+   ],
    "statusAffinity": {
+    "poison": "△",
     "burn": "◎",
-    "weaken": "△"
+    "bleed": "△",
+    "sleep": "△",
+    "freeze": "△",
+    "stun": "×",
+    "petrify": "△",
+    "fear": "×",
+    "silence": "△",
+    "blind": "△",
+    "weaken": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -14201,14 +15530,29 @@
     "mp": 31
    },
    "weak": [
-    "pierce",
-    "ice",
-    "earth"
+    "ice"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "pierce",
+    "fire",
+    "thunder",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "seal": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -14266,24 +15610,29 @@
     "ice"
    ],
    "resist": [
-    "fire",
-    "slash"
+    "slash",
+    "pierce",
+    "thunder",
+    "water",
+    "light"
    ],
    "strongWeak": [],
-   "immune": [],
+   "immune": [
+    "fire"
+   ],
    "statusAffinity": {
     "poison": "〇",
     "toxic": "△",
     "burn": "△",
-    "bleed": "◎",
-    "curse": "△",
+    "bleed": "△",
+    "curse": "〇",
     "sleep": "△",
     "paralysis": "△",
     "freeze": "△",
-    "stun": "△",
+    "stun": "×",
     "petrify": "×",
-    "bind": "△",
-    "fear": "△",
+    "bind": "★",
+    "fear": "×",
     "silence": "△",
     "seal": "△",
     "blind": "〇",
@@ -14381,15 +15730,22 @@
     "mp": 68
    },
    "weak": [
-    "pierce",
     "water"
    ],
    "resist": [
-    "fire",
+    "slash",
+    "ice",
+    "wind",
+    "thunder",
+    "light",
     "dark"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "pierce"
+   ],
+   "immune": [
+    "fire"
+   ],
    "statusAffinity": {
     "poison": "〇",
     "toxic": "△",
@@ -14399,10 +15755,10 @@
     "sleep": "△",
     "paralysis": "△",
     "freeze": "△",
-    "stun": "△",
+    "stun": "×",
     "petrify": "×",
     "bind": "△",
-    "fear": "△",
+    "fear": "×",
     "silence": "△",
     "seal": "△",
     "blind": "〇",
@@ -14516,18 +15872,36 @@
     "mp": 36
    },
    "weak": [
-    "pierce",
-    "blunt",
-    "water"
+    "pierce"
    ],
    "resist": [
-    "fire",
+    "slash",
+    "blunt",
+    "ice",
+    "light",
     "dark"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "water"
+   ],
+   "immune": [
+    "fire"
+   ],
    "statusAffinity": {
-    "bleed": "◎"
+    "burn": "△",
+    "bleed": "★",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "×",
+    "petrify": "×",
+    "bind": "△",
+    "fear": "×",
+    "silence": "△",
+    "blind": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -14611,14 +15985,24 @@
     "mp": 24
    },
    "weak": [
-    "slash",
     "blunt",
     "wind"
    ],
-   "resist": [],
+   "resist": [
+    "pierce",
+    "ice",
+    "earth"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "paralysis": "△",
+    "freeze": "◎",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -14686,13 +16070,27 @@
    },
    "weak": [
     "slash",
-    "ice",
     "wind"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "thunder",
+    "light"
+   ],
    "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "immune": [
+    "fire"
+   ],
+   "statusAffinity": {
+    "burn": "△",
+    "curse": "△",
+    "sleep": "△",
+    "petrify": "△",
+    "fear": "△",
+    "silence": "◎",
+    "taunt": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -14772,13 +16170,27 @@
    },
    "weak": [
     "pierce",
-    "fire",
-    "thunder"
+    "fire"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "ice",
+    "earth",
+    "water"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "bleed": "◎",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "blind": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -14836,16 +16248,29 @@
     "mp": 27
    },
    "weak": [
-    "slash",
-    "fire",
-    "ice"
+    "slash"
    ],
    "resist": [
-    "blunt"
+    "blunt",
+    "thunder",
+    "water",
+    "light"
    ],
-   "strongWeak": [],
+   "strongWeak": [
+    "ice"
+   ],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "△",
+    "bleed": "×",
+    "sleep": "◎",
+    "paralysis": "△",
+    "freeze": "◎",
+    "stun": "△",
+    "petrify": "△",
+    "confusion": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -14930,14 +16355,29 @@
     "mp": 35
    },
    "weak": [
-    "slash",
-    "ice",
+    "slash"
+   ],
+   "resist": [
+    "wind",
+    "thunder",
+    "water"
+   ],
+   "strongWeak": [
     "earth"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "immune": [
+    "light"
+   ],
+   "statusAffinity": {
+    "sleep": "◎",
+    "paralysis": "△",
+    "stun": "△",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -15010,14 +16450,31 @@
     "mp": 41
    },
    "weak": [
-    "slash",
     "fire",
     "ice"
    ],
-   "resist": [],
+   "resist": [
+    "blunt",
+    "earth",
+    "thunder",
+    "water",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "△",
+    "burn": "★",
+    "bleed": "△",
+    "sleep": "◎",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -15093,18 +16550,29 @@
    },
    "weak": [
     "blunt",
-    "thunder",
-    "earth"
+    "thunder"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "pierce",
+    "ice",
+    "earth",
+    "water"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "sleep": "△",
+    "paralysis": "◎",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "blind": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -15166,18 +16634,25 @@
    },
    "weak": [
     "blunt",
-    "earth",
-    "water"
+    "earth"
    ],
    "resist": [
-    "pierce"
+    "slash",
+    "pierce",
+    "ice",
+    "light"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "blind": "◎"
+    "paralysis": "△",
+    "freeze": "★",
+    "petrify": "△",
+    "fear": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -15233,18 +16708,25 @@
    },
    "weak": [
     "pierce",
-    "earth",
     "thunder"
    ],
    "resist": [
-    "blunt"
+    "blunt",
+    "earth",
+    "water",
+    "light"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "sleep": "△",
+    "paralysis": "★",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -15316,19 +16798,31 @@
    },
    "weak": [
     "blunt",
-    "ice",
     "thunder"
    ],
    "resist": [
+    "slash",
     "pierce",
-    "slash"
+    "ice",
+    "light",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "sleep": "△",
+    "paralysis": "◎",
+    "freeze": "△",
+    "petrify": "×",
+    "bind": "△",
+    "silence": "△",
+    "blind": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -15401,19 +16895,28 @@
     "mp": 24
    },
    "weak": [
-    "blunt",
-    "ice",
-    "water"
+    "blunt"
    ],
    "resist": [
+    "slash",
+    "pierce",
+    "ice"
+   ],
+   "strongWeak": [
+    "water"
+   ],
+   "immune": [
     "fire"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
     "poison": "×",
+    "burn": "△",
     "bleed": "×",
-    "freeze": "◎"
+    "sleep": "△",
+    "freeze": "◎",
+    "petrify": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -15468,16 +16971,30 @@
     "mp": 26
    },
    "weak": [
-    "pierce",
-    "ice",
-    "thunder"
+    "pierce"
    ],
    "resist": [
-    "blunt"
+    "blunt",
+    "fire",
+    "thunder"
    ],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "strongWeak": [
+    "ice"
+   ],
+   "immune": [
+    "water"
+   ],
+   "statusAffinity": {
+    "toxic": "△",
+    "burn": "◎",
+    "paralysis": "△",
+    "freeze": "◎",
+    "petrify": "△",
+    "bind": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -15562,19 +17079,27 @@
     "mp": 25
    },
    "weak": [
-    "blunt",
-    "earth",
-    "water"
+    "blunt"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "pierce",
+    "ice",
+    "earth"
    ],
-   "strongWeak": [],
+   "strongWeak": [
+    "water"
+   ],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "blind": "◎"
+    "sleep": "△",
+    "petrify": "△",
+    "blind": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -15645,11 +17170,16 @@
     "water"
    ],
    "resist": [
+    "pierce",
     "fire",
-    "pierce"
+    "ice",
+    "earth",
+    "light"
    ],
    "strongWeak": [],
-   "immune": [],
+   "immune": [
+    "slash"
+   ],
    "statusAffinity": {
     "poison": "×",
     "toxic": "△",
@@ -15661,7 +17191,7 @@
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
-    "bind": "△",
+    "bind": "〇",
     "fear": "△",
     "silence": "△",
     "seal": "△",
@@ -15669,7 +17199,7 @@
     "confusion": "△",
     "charm": "△",
     "taunt": "〇",
-    "weaken": "◎",
+    "weaken": "〇",
     "doom": "×"
    },
    "actions": [
@@ -15777,18 +17307,25 @@
    },
    "weak": [
     "blunt",
-    "earth",
     "thunder"
    ],
    "resist": [
-    "pierce"
+    "slash",
+    "pierce",
+    "ice",
+    "earth"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "sleep": "△",
+    "paralysis": "◎",
+    "freeze": "△",
+    "petrify": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -15860,18 +17397,26 @@
    },
    "weak": [
     "blunt",
-    "earth",
     "thunder"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "ice",
+    "earth",
+    "light"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "paralysis": "◎",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "blind": "★",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -15938,18 +17483,26 @@
    },
    "weak": [
     "blunt",
-    "earth",
     "thunder"
    ],
    "resist": [
-    "pierce"
+    "slash",
+    "pierce",
+    "ice",
+    "water"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "sleep": "△",
+    "paralysis": "◎",
+    "stun": "△",
+    "petrify": "△",
+    "charm": "△",
+    "taunt": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -16008,20 +17561,33 @@
     "mp": 49
    },
    "weak": [
-    "blunt",
-    "earth",
-    "water"
+    "blunt"
    ],
    "resist": [
-    "thunder",
-    "slash"
+    "slash",
+    "pierce",
+    "ice",
+    "earth"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "water"
+   ],
+   "immune": [
+    "thunder"
+   ],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "freeze": "◎"
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "◎",
+    "stun": "△",
+    "petrify": "×",
+    "seal": "△",
+    "confusion": "△",
+    "charm": "△",
+    "taunt": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -16093,14 +17659,27 @@
     "mp": 20
    },
    "weak": [
-    "pierce",
     "blunt",
     "light"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "fire",
+    "thunder",
+    "dark"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "curse": "△",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "bind": "◎",
+    "fear": "×",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -16164,13 +17743,27 @@
    },
    "weak": [
     "blunt",
-    "thunder",
     "light"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "pierce",
+    "ice",
+    "dark"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "★",
+    "sleep": "△",
+    "paralysis": "△",
+    "petrify": "△",
+    "blind": "△",
+    "confusion": "×",
+    "charm": "△",
+    "weaken": "◎",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -16251,14 +17844,28 @@
     "mp": 33
    },
    "weak": [
-    "slash",
-    "blunt",
+    "slash"
+   ],
+   "resist": [
+    "fire",
+    "ice",
+    "thunder",
+    "dark"
+   ],
+   "strongWeak": [
     "light"
    ],
-   "resist": [],
-   "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "curse": "△",
+    "sleep": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "◎",
+    "fear": "△",
+    "confusion": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -16334,21 +17941,26 @@
     "mp": 60
    },
    "weak": [
-    "slash",
-    "light"
+    "slash"
    ],
    "resist": [
-    "dark",
-    "blunt"
+    "blunt",
+    "fire",
+    "ice",
+    "thunder"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "light"
+   ],
+   "immune": [
+    "dark"
+   ],
    "statusAffinity": {
-    "poison": "△",
+    "poison": "〇",
     "toxic": "△",
     "burn": "〇",
     "bleed": "△",
-    "curse": "△",
+    "curse": "×",
     "sleep": "△",
     "paralysis": "△",
     "freeze": "△",
@@ -16356,7 +17968,7 @@
     "petrify": "×",
     "bind": "△",
     "fear": "△",
-    "silence": "△",
+    "silence": "◎",
     "seal": "◎",
     "blind": "〇",
     "confusion": "△",
@@ -16454,16 +18066,31 @@
    },
    "weak": [
     "slash",
-    "wind",
     "light"
    ],
    "resist": [
+    "blunt",
+    "fire",
+    "thunder",
+    "water",
     "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "seal": "◎"
+    "curse": "△",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "petrify": "×",
+    "bind": "◎",
+    "fear": "×",
+    "seal": "◎",
+    "blind": "△",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -16562,17 +18189,28 @@
    },
    "weak": [
     "slash",
-    "light",
-    "thunder"
+    "light"
    ],
    "resist": [
-    "blunt"
+    "pierce",
+    "blunt",
+    "fire",
+    "thunder",
+    "water"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "bleed": "◎",
-    "stun": "△"
+    "bleed": "★",
+    "curse": "△",
+    "sleep": "△",
+    "paralysis": "△",
+    "stun": "△",
+    "petrify": "△",
+    "blind": "△",
+    "confusion": "△",
+    "charm": "×",
+    "doom": "△"
    },
    "actions": [
     {
@@ -16634,18 +18272,26 @@
    },
    "weak": [
     "pierce",
-    "blunt",
     "fire"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "blunt",
+    "water",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "blind": "◎"
+    "paralysis": "◎",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "★",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -16712,18 +18358,28 @@
    },
    "weak": [
     "blunt",
-    "earth",
     "thunder"
    ],
    "resist": [
-    "pierce"
+    "slash",
+    "pierce",
+    "earth",
+    "light",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "sleep": "△",
+    "paralysis": "★",
+    "petrify": "△",
+    "fear": "△",
+    "blind": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -16790,18 +18446,28 @@
    },
    "weak": [
     "blunt",
-    "earth",
     "thunder"
    ],
    "resist": [
-    "pierce"
+    "slash",
+    "pierce",
+    "ice",
+    "earth",
+    "light"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "★",
+    "stun": "△",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -16872,16 +18538,21 @@
     "spd": 55,
     "mp": 64
    },
-   "weak": [
-    "blunt",
-    "earth"
-   ],
+   "weak": [],
    "resist": [
-    "thunder",
-    "slash"
+    "slash",
+    "ice",
+    "earth",
+    "water",
+    "light",
+    "dark"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "blunt"
+   ],
+   "immune": [
+    "thunder"
+   ],
    "statusAffinity": {
     "poison": "×",
     "toxic": "△",
@@ -16889,11 +18560,11 @@
     "bleed": "×",
     "curse": "△",
     "sleep": "△",
-    "paralysis": "〇",
+    "paralysis": "△",
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
-    "bind": "△",
+    "bind": "〇",
     "fear": "△",
     "silence": "△",
     "seal": "△",
@@ -16901,7 +18572,7 @@
     "confusion": "△",
     "charm": "△",
     "taunt": "〇",
-    "weaken": "◎",
+    "weaken": "〇",
     "doom": "×"
    },
    "actions": [
@@ -17007,19 +18678,30 @@
     "spd": 79,
     "mp": 28
    },
-   "weak": [
+   "weak": [],
+   "resist": [
     "blunt",
-    "ice",
+    "fire",
+    "thunder",
+    "dark"
+   ],
+   "strongWeak": [
     "wind"
    ],
-   "resist": [
+   "immune": [
     "pierce"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
     "bleed": "×",
-    "weaken": "◎"
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "bind": "×",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -17101,14 +18783,30 @@
     "mp": 28
    },
    "weak": [
-    "slash",
     "pierce",
     "wind"
    ],
-   "resist": [],
+   "resist": [
+    "ice",
+    "earth",
+    "thunder",
+    "water",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "△",
+    "burn": "◎",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "△",
+    "taunt": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -17194,13 +18892,29 @@
    },
    "weak": [
     "blunt",
-    "wind",
     "light"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "fire",
+    "ice",
+    "thunder",
+    "dark"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "△",
+    "curse": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "bind": "△",
+    "fear": "×",
+    "silence": "△",
+    "seal": "★",
+    "confusion": "×",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -17297,19 +19011,32 @@
     "mp": 36
    },
    "weak": [
-    "pierce",
-    "earth",
-    "light"
+    "earth"
    ],
    "resist": [
+    "slash",
+    "fire",
+    "ice",
+    "wind"
+   ],
+   "strongWeak": [
+    "pierce"
+   ],
+   "immune": [
     "thunder"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "freeze": "◎"
+    "sleep": "△",
+    "paralysis": "◎",
+    "freeze": "◎",
+    "stun": "△",
+    "petrify": "△",
+    "silence": "△",
+    "blind": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -17380,13 +19107,29 @@
    },
    "weak": [
     "blunt",
-    "wind",
     "light"
    ],
-   "resist": [],
+   "resist": [
+    "wind",
+    "earth",
+    "thunder",
+    "water",
+    "dark"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "◎",
+    "curse": "△",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "silence": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -17471,19 +19214,31 @@
     "mp": 36
    },
    "weak": [
-    "blunt",
-    "earth",
     "thunder"
    ],
    "resist": [
-    "pierce"
+    "pierce",
+    "ice",
+    "earth",
+    "water"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "blunt"
+   ],
+   "immune": [
+    "slash"
+   ],
    "statusAffinity": {
     "poison": "×",
     "bleed": "×",
-    "paralysis": "◎"
+    "sleep": "△",
+    "paralysis": "◎",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -17541,16 +19296,20 @@
     "spd": 48,
     "mp": 50
    },
-   "weak": [
-    "blunt",
-    "thunder"
-   ],
+   "weak": [],
    "resist": [
     "pierce",
+    "fire",
+    "ice",
+    "earth",
+    "water"
+   ],
+   "strongWeak": [
+    "thunder"
+   ],
+   "immune": [
     "slash"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
     "poison": "×",
     "toxic": "△",
@@ -17558,14 +19317,14 @@
     "bleed": "×",
     "curse": "△",
     "sleep": "△",
-    "paralysis": "◎",
+    "paralysis": "〇",
     "freeze": "△",
     "stun": "△",
     "petrify": "×",
     "bind": "△",
     "fear": "△",
     "silence": "△",
-    "seal": "△",
+    "seal": "〇",
     "blind": "◎",
     "confusion": "△",
     "charm": "△",
@@ -17662,13 +19421,15 @@
    },
    "weak": [
     "slash",
-    "thunder",
-    "light"
+    "thunder"
    ],
    "resist": [
-    "dark",
+    "pierce",
+    "blunt",
+    "ice",
     "earth",
-    "pierce"
+    "light",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
@@ -17691,7 +19452,7 @@
     "confusion": "△",
     "charm": "△",
     "taunt": "△",
-    "weaken": "◎",
+    "weaken": "〇",
     "doom": "×"
    },
    "actions": [
@@ -17798,14 +19559,35 @@
     "mp": 25
    },
    "weak": [
+    "blunt"
+   ],
+   "resist": [
     "slash",
-    "blunt",
+    "pierce",
+    "fire",
+    "earth",
+    "thunder"
+   ],
+   "strongWeak": [
     "wind"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "immune": [
+    "dark"
+   ],
+   "statusAffinity": {
+    "poison": "△",
+    "bleed": "△",
+    "curse": "×",
+    "sleep": "△",
+    "paralysis": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "◎",
+    "fear": "×",
+    "seal": "△",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -17868,14 +19650,35 @@
     "mp": 35
    },
    "weak": [
-    "slash",
-    "wind",
+    "slash"
+   ],
+   "resist": [
+    "pierce",
+    "ice",
+    "earth",
+    "thunder",
+    "water"
+   ],
+   "strongWeak": [
     "light"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "immune": [
+    "dark"
+   ],
+   "statusAffinity": {
+    "burn": "★",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "bind": "△",
+    "fear": "△",
+    "silence": "△",
+    "confusion": "×",
+    "charm": "×",
+    "taunt": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -17955,19 +19758,36 @@
     "spd": 66,
     "mp": 39
    },
-   "weak": [
-    "pierce",
-    "light",
-    "ice"
-   ],
+   "weak": [],
    "resist": [
+    "blunt",
+    "ice",
+    "earth",
+    "thunder",
+    "water",
+    "dark"
+   ],
+   "strongWeak": [
+    "light"
+   ],
+   "immune": [
     "fire"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
+    "poison": "△",
+    "toxic": "△",
     "burn": "△",
-    "blind": "◎"
+    "curse": "△",
+    "sleep": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "★",
+    "fear": "×",
+    "blind": "△",
+    "confusion": "×",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -18039,19 +19859,33 @@
     "spd": 73,
     "mp": 34
    },
-   "weak": [
-    "slash",
-    "wind",
+   "weak": [],
+   "resist": [
+    "pierce",
+    "ice",
+    "thunder",
+    "water",
+    "dark"
+   ],
+   "strongWeak": [
     "light"
    ],
-   "resist": [
-    "pierce"
+   "immune": [
+    "blunt"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
     "bleed": "×",
-    "silence": "◎"
+    "curse": "★",
+    "paralysis": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "bind": "×",
+    "fear": "△",
+    "silence": "△",
+    "confusion": "△",
+    "charm": "△",
+    "taunt": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -18137,14 +19971,32 @@
     "mp": 32
    },
    "weak": [
+    "light"
+   ],
+   "resist": [
     "slash",
-    "light",
+    "pierce",
+    "fire",
+    "thunder",
+    "water",
     "dark"
    ],
-   "resist": [],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "toxic": "△",
+    "curse": "△",
+    "sleep": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "seal": "◎",
+    "blind": "△",
+    "confusion": "△",
+    "charm": "△",
+    "weaken": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -18215,20 +20067,25 @@
     "mp": 69
    },
    "weak": [
-    "blunt",
-    "ice"
+    "blunt"
    ],
    "resist": [
-    "dark",
-    "pierce"
+    "pierce",
+    "fire",
+    "wind",
+    "earth",
+    "water",
+    "dark"
    ],
    "strongWeak": [],
-   "immune": [],
+   "immune": [
+    "ice"
+   ],
    "statusAffinity": {
     "poison": "△",
     "toxic": "△",
     "burn": "〇",
-    "bleed": "◎",
+    "bleed": "★",
     "curse": "△",
     "sleep": "△",
     "paralysis": "△",
@@ -18236,12 +20093,12 @@
     "stun": "△",
     "petrify": "×",
     "bind": "△",
-    "fear": "△",
+    "fear": "〇",
     "silence": "△",
     "seal": "△",
-    "blind": "〇",
-    "confusion": "△",
-    "charm": "△",
+    "blind": "△",
+    "confusion": "×",
+    "charm": "×",
     "taunt": "〇",
     "weaken": "△",
     "doom": "×"
@@ -18336,20 +20193,28 @@
     "mp": 82
    },
    "weak": [
-    "slash",
-    "fire"
+    "slash"
    ],
    "resist": [
-    "dark",
-    "thunder"
+    "pierce",
+    "blunt",
+    "ice",
+    "earth",
+    "thunder",
+    "water",
+    "light"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "fire"
+   ],
+   "immune": [
+    "dark"
+   ],
    "statusAffinity": {
-    "poison": "〇",
+    "poison": "△",
     "toxic": "△",
-    "burn": "◎",
-    "bleed": "◎",
+    "burn": "△",
+    "bleed": "〇",
     "curse": "△",
     "sleep": "△",
     "paralysis": "△",
@@ -18361,10 +20226,10 @@
     "silence": "△",
     "seal": "△",
     "blind": "△",
-    "confusion": "△",
-    "charm": "△",
-    "taunt": "△",
-    "weaken": "△",
+    "confusion": "×",
+    "charm": "×",
+    "taunt": "×",
+    "weaken": "★",
     "doom": "×"
    },
    "actions": [
@@ -18470,18 +20335,37 @@
     "spd": 64,
     "mp": 53
    },
-   "weak": [
-    "slash",
-    "wind",
-    "thunder"
-   ],
+   "weak": [],
    "resist": [
+    "ice",
+    "wind",
+    "thunder",
+    "water",
+    "light",
     "dark"
    ],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "slash"
+   ],
+   "immune": [
+    "blunt"
+   ],
    "statusAffinity": {
-    "burn": "◎"
+    "burn": "◎",
+    "bleed": "△",
+    "curse": "△",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "×",
+    "bind": "△",
+    "silence": "△",
+    "blind": "△",
+    "confusion": "×",
+    "charm": "×",
+    "taunt": "△",
+    "doom": "×"
    },
    "actions": [
     {
@@ -18553,16 +20437,29 @@
     "mp": 26
    },
    "weak": [
-    "slash",
-    "earth",
-    "thunder"
+    "slash"
    ],
    "resist": [
+    "earth",
+    "thunder",
+    "water"
+   ],
+   "strongWeak": [
+    "dark"
+   ],
+   "immune": [
     "blunt"
    ],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "△",
+    "confusion": "◎",
+    "charm": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -18620,14 +20517,28 @@
     "mp": 26
    },
    "weak": [
-    "slash",
     "pierce",
     "ice"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "wind",
+    "earth",
+    "thunder"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "poison": "◎",
+    "freeze": "△",
+    "petrify": "△",
+    "bind": "△",
+    "seal": "◎",
+    "confusion": "△",
+    "charm": "△",
+    "taunt": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -18701,18 +20612,28 @@
     "mp": 31
    },
    "weak": [
-    "blunt",
-    "thunder",
     "light"
    ],
    "resist": [
+    "slash",
+    "thunder",
+    "dark"
+   ],
+   "strongWeak": [
+    "blunt"
+   ],
+   "immune": [
     "pierce"
    ],
-   "strongWeak": [],
-   "immune": [],
    "statusAffinity": {
     "bleed": "×",
-    "silence": "◎"
+    "sleep": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "△",
+    "silence": "◎",
+    "confusion": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -18798,14 +20719,30 @@
     "mp": 21
    },
    "weak": [
-    "slash",
     "pierce",
-    "thunder"
+    "earth"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "blunt",
+    "fire",
+    "ice",
+    "wind"
+   ],
    "strongWeak": [],
    "immune": [],
-   "statusAffinity": {},
+   "statusAffinity": {
+    "burn": "△",
+    "bleed": "△",
+    "sleep": "◎",
+    "paralysis": "△",
+    "freeze": "△",
+    "petrify": "△",
+    "bind": "△",
+    "blind": "△",
+    "confusion": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -18864,15 +20801,28 @@
    },
    "weak": [
     "blunt",
-    "ice",
     "water"
    ],
-   "resist": [],
+   "resist": [
+    "pierce",
+    "fire",
+    "ice",
+    "earth",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
+    "bleed": "△",
+    "sleep": "×",
+    "paralysis": "△",
     "freeze": "◎",
-    "bind": "△"
+    "stun": "△",
+    "petrify": "△",
+    "bind": "×",
+    "confusion": "△",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -18962,14 +20912,32 @@
     "mp": 34
    },
    "weak": [
-    "slash",
-    "pierce",
     "fire"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "resist": [
+    "slash",
+    "ice",
+    "light",
+    "dark"
+   ],
+   "strongWeak": [
+    "pierce"
+   ],
+   "immune": [
+    "earth"
+   ],
+   "statusAffinity": {
+    "poison": "△",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "◎",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "△",
+    "confusion": "×",
+    "charm": "×",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -19053,16 +21021,30 @@
     "spd": 79,
     "mp": 41
    },
-   "weak": [
-    "slash",
-    "earth",
-    "water"
+   "weak": [],
+   "resist": [
+    "ice",
+    "water",
+    "light",
+    "dark"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
+   "strongWeak": [
+    "slash"
+   ],
+   "immune": [
+    "thunder"
+   ],
    "statusAffinity": {
-    "weaken": "◎"
+    "bleed": "×",
+    "curse": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "×",
+    "silence": "★",
+    "charm": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -19126,15 +21108,33 @@
    },
    "weak": [
     "pierce",
-    "ice",
-    "water"
+    "ice"
    ],
    "resist": [
-    "fire"
+    "slash",
+    "blunt",
+    "thunder",
+    "light",
+    "dark"
    ],
    "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "immune": [
+    "fire"
+   ],
+   "statusAffinity": {
+    "poison": "◎",
+    "toxic": "△",
+    "curse": "△",
+    "sleep": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "△",
+    "silence": "△",
+    "blind": "△",
+    "confusion": "△",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -19198,19 +21198,31 @@
     "mp": 32
    },
    "weak": [
-    "blunt",
-    "earth",
     "thunder"
    ],
    "resist": [
-    "slash"
+    "slash",
+    "blunt",
+    "ice",
+    "earth",
+    "light",
+    "dark"
    ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
     "poison": "×",
+    "burn": "△",
     "bleed": "×",
-    "paralysis": "◎"
+    "paralysis": "◎",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "△",
+    "confusion": "△",
+    "charm": "△",
+    "taunt": "△",
+    "doom": "△"
    },
    "actions": [
     {
@@ -19281,14 +21293,32 @@
    },
    "weak": [
     "pierce",
-    "water",
     "dark"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "fire",
+    "ice",
+    "thunder",
+    "water",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "weaken": "◎"
+    "poison": "△",
+    "toxic": "△",
+    "bleed": "△",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "×",
+    "silence": "★",
+    "confusion": "△",
+    "charm": "×",
+    "weaken": "◎",
+    "doom": "△"
    },
    "actions": [
     {
@@ -19363,15 +21393,34 @@
     "spd": 77,
     "mp": 35
    },
-   "weak": [
-    "blunt",
+   "weak": [],
+   "resist": [
+    "fire",
     "ice",
-    "wind"
+    "earth",
+    "thunder",
+    "dark"
    ],
-   "resist": [],
-   "strongWeak": [],
-   "immune": [],
-   "statusAffinity": {},
+   "strongWeak": [
+    "blunt"
+   ],
+   "immune": [
+    "pierce"
+   ],
+   "statusAffinity": {
+    "poison": "△",
+    "toxic": "△",
+    "bleed": "×",
+    "sleep": "△",
+    "paralysis": "△",
+    "freeze": "◎",
+    "stun": "△",
+    "petrify": "△",
+    "fear": "△",
+    "confusion": "△",
+    "charm": "×",
+    "doom": "△"
+   },
    "actions": [
     {
      "id": "basic",
@@ -19460,16 +21509,31 @@
     "mp": 46
    },
    "weak": [
-    "blunt",
-    "fire",
-    "water"
+    "fire"
    ],
-   "resist": [],
+   "resist": [
+    "slash",
+    "blunt",
+    "ice",
+    "earth",
+    "water",
+    "light"
+   ],
    "strongWeak": [],
    "immune": [],
    "statusAffinity": {
-    "burn": "◎",
-    "bind": "△"
+    "burn": "★",
+    "bleed": "△",
+    "curse": "△",
+    "sleep": "×",
+    "paralysis": "△",
+    "freeze": "△",
+    "stun": "△",
+    "petrify": "△",
+    "bind": "×",
+    "fear": "△",
+    "confusion": "△",
+    "doom": "△"
    },
    "actions": [
     {

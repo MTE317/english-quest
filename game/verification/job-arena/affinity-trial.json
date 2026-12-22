@@ -1,0 +1,76 @@
+{
+  "dataSha256": "0c60e3235e8659ba03d77cca896a06ddb38d89c470d2a8dc90e93a706890aa3f",
+  "command": "node game/verification/job-arena/measure.mjs 6 0 1 1 7300000 v2 1 S2",
+  "rows": [
+    {
+      "revision": "v2",
+      "star": 1,
+      "stage": "S2",
+      "n": 6,
+      "wins": 5,
+      "timeout": 0,
+      "roundLimitLoss": 0,
+      "meanQuestions": 59,
+      "meanKO": 3.5,
+      "meanItems": 7.5,
+      "accuracy": 1,
+      "seedOffset": 7300000
+    },
+    {
+      "revision": "v2",
+      "star": 2,
+      "stage": "S2",
+      "n": 6,
+      "wins": 0,
+      "timeout": 0,
+      "roundLimitLoss": 0,
+      "meanQuestions": 46.5,
+      "meanKO": 6,
+      "meanItems": 7.33,
+      "accuracy": 1,
+      "seedOffset": 7300000
+    },
+    {
+      "revision": "v2",
+      "star": 3,
+      "stage": "S2",
+      "n": 6,
+      "wins": 0,
+      "timeout": 0,
+      "roundLimitLoss": 0,
+      "meanQuestions": 21.17,
+      "meanKO": 6,
+      "meanItems": 5.5,
+      "accuracy": 1,
+      "seedOffset": 7300000
+    },
+    {
+      "revision": "v2",
+      "star": 4,
+      "stage": "S2",
+      "n": 6,
+      "wins": 1,
+      "timeout": 0,
+      "roundLimitLoss": 0,
+      "meanQuestions": 101,
+      "meanKO": 5.17,
+      "meanItems": 8.83,
+      "accuracy": 1,
+      "seedOffset": 7300000
+    },
+    {
+      "revision": "v2",
+      "star": 5,
+      "stage": "S2",
+      "n": 6,
+      "wins": 0,
+      "timeout": 0,
+      "roundLimitLoss": 0,
+      "meanQuestions": 40.33,
+      "meanKO": 6,
+      "meanItems": 6.83,
+      "accuracy": 1,
+      "seedOffset": 7300000
+    }
+  ]
+}

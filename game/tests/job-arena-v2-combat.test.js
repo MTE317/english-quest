@@ -29,9 +29,9 @@ test('闘技場v2の5種族・弱点数・全状態異常の有効数と実戦�
     assert.equal(e.lv,t.recommendedLevel);
     assert.equal(m.arenaOnly,true);
     assert.equal(e.types.length,1);types.add(e.types[0]);
-    assert.ok(e.weak.length>=1&&e.weak.length<=2);
+    assert.ok(e.weak.length+e.strongWeak.length>=1&&e.weak.length+e.strongWeak.length<=2);
     assert.equal(Object.keys(e.statusAffinity).length,data.statusEffects.size);
-    assert.equal(Object.values(e.statusAffinity).filter(x=>x==='〇'||x==='◎').length,[5,4,4,3,3][i]);
+    assert.equal(Object.values(e.statusAffinity).filter(x=>x==='〇'||x==='◎'||x==='★').length,[5,4,4,3,3][i]);
     for(const [id] of data.statusEffects){
       const allowed=e.statusAffinity[id]!=='×';
       assert.equal(enemyStatusChance(data,e,2,id,.5,false)>0,allowed,'通常の付与率');
@@ -39,7 +39,7 @@ test('闘技場v2の5種族・弱点数・全状態異常の有効数と実戦�
     }
     for(const [id] of data.elements){
       const multiplier=elementMul(data,e,id);
-      assert.equal(multiplier>1,e.weak.includes(id),'弱点倍率');
+      assert.equal(multiplier>1,e.weak.includes(id)||e.strongWeak.includes(id),'弱点倍率');
       assert.equal(multiplier<1,e.resist.includes(id)||e.immune.includes(id),'耐性倍率');
     }
     assert.ok(!monsterUnlocks(m,0).elements&&!monsterUnlocks(m,0).statuses);
@@ -170,7 +170,7 @@ test('旧版キャッシュと現行版の敵マスターを別URLで提供し�
   const legacy=readFileSync(new URL('../../data/arena_job_bosses.json',import.meta.url));
   const archived=readFileSync(new URL('../verification/job-arena/legacy-v1.json',import.meta.url));
   const current=readFileSync(new URL('../../data/arena_job_bosses_v2.json',import.meta.url));
-  const results=JSON.parse(readFileSync(new URL('../verification/job-arena/v2-results.json',import.meta.url),'utf8'));
+  const results=JSON.parse(readFileSync(new URL('../verification/job-arena/affinity-trial.json',import.meta.url),'utf8'));
   assert.deepEqual(legacy,archived);
   assert.equal(JSON.parse(legacy).version,1);
   assert.equal(JSON.parse(current).version,JOB_ARENA_BOSS_VERSION);

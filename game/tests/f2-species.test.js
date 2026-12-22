@@ -53,12 +53,12 @@ test('雷角のザイグに対する特効の上限はパッシブだけに適�
   for (const [i, p] of passives.entries()) {
     equipSkill(data, m, p.id);
     m.skillLevels[p.id] = 5;
-    assert.equal(bonus(), [.375,.75,.75][i]);
-    assert.ok(skillDetails(data, m, p).rows.some(r => r.label.includes('合計上限') && r.value.includes('75%')));
+    assert.equal(bonus(), [.375,.50,.50][i]);
+    assert.ok(skillDetails(data, m, p).rows.some(r => r.label.includes('合計上限') && r.value.includes('50%')));
   }
-  assert.equal(bonus('dragoon-A05'), 1.05);
-  assert.equal(bonus('gunner-A05'), .85);
-  assert.equal(bonus('black_mage-A08'), .90);
+  assert.equal(bonus('dragoon-A05'), .80);
+  assert.equal(bonus('gunner-A05'), .60);
+  assert.equal(bonus('black_mage-A08'), .65);
   b.enemies[0].types = ['dragon'];
   assert.equal(bonus('gunner-A05'), .475);
   b.enemies[0].types = ['beast','bird'];

@@ -1,5 +1,5 @@
 import {catalog} from './f2-data.js';
-export const RACE_PASSIVE_CAP = 0.75;
+export const RACE_PASSIVE_CAP = 0.50;
 export const design=s=>s?.f2Plan?catalog[s.id]:undefined;
 export const skillKey = skill => design(skill) ? skill.id : undefined;
 export function installF2(data) {

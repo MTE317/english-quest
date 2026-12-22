@@ -186,6 +186,11 @@ export function makeWorldBountyOffer(data, dungeonId, row, option, season, rng) 
     enemies:distinguishNames([main,...escorts.map(id=>makeEnemy(data,id,{dungeonId}))])};
 }
 
+// 配置先の★で通常・強敵戦だけ調整する。固定戦や賞金首の護衛は元のHPを使う。
+export function fieldEnemyHpRate(data, star) {
+  return data.worldEnemyRedesign && star >= 5 && star <= 7 ? 0.92 : 1;
+}
+
 function scaleEnemy(enemy, scale) {
   if (!scale) return enemy;
   enemy.hp = enemy.maxHp = Math.max(1, Math.round(enemy.maxHp * (scale.hp ?? 1)));
@@ -250,7 +255,10 @@ export function makeEncounter(data, dungeonId, floor, rng, {
       }));
     }
     if (!boss && row.worldEncounter?.formation) {
-      return authoredEncounter(data, dungeonId, row.worldEncounter.formation, rng, {season, elites, maxElites, monsterLure, scale: redesigned ? null : ordinaryScale ?? row.worldCombatScale});
+      const hp = fieldEnemyHpRate(data, world.rank);
+      const scale = redesigned ? (hp === 1 ? null : { hp }) : ordinaryScale ?? row.worldCombatScale;
+      return authoredEncounter(data, dungeonId, row.worldEncounter.formation, rng,
+        {season, elites, maxElites, monsterLure, scale});
     }
     const profile = row.worldEncounter ?? world;
     const count = boss ? 1 : Math.min(5, profile.counts[0] + Math.floor(rng() * (profile.counts[1] - profile.counts[0] + 1)));
