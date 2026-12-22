@@ -101,10 +101,13 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
   const fallback = role==='caster' ? preview.spell : normal;
   const attack = best ? .25*normal + .75*best : fallback;
   const heal = preview.heal * (healing || (role==='healer' ? 1 : 0));
-  // Use the same ★1–12 factors as combat, estimating the destination from character level.
+  // 行き先はLvからの推定。2★不足時も推薦は従来の評価幅に留める。
+  // 戦闘用の極端な減衰を使うと、使える魔導書より素手を優先することがある。
   const band = Math.ceil(member.lv/10);
   const star = slot => data.equipment.get(member.equip[slot]?.id)?.star ?? 1;
-  const durability = (st.def+st.res+st.hp/5) / armorStarFactor(band,star('body'),star('head'),star('arm'));
+  const weaponWeight = Math.max(.12, weaponStarFactor(band,star('weapon')));
+  const armorPenalty = Math.min(3, armorStarFactor(band,star('body'),star('head'),star('arm')));
+  const durability = (st.def+st.res+st.hp/5) / armorPenalty;
   let damage = rate('WEAK_DMG')*.25 + rate('FIRST_HIT')*.2 + rate('NORMAL_SKILL')*.15
     + rate('VS_DEBUFFED')*(debuff ? .55 : .15);
   let utility = 0, resistance = 0;
@@ -126,7 +129,7 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
     + (healing ? rate('OVERHEAL_SHIELD')*.3 : 0);
   const extra = rate('LIFESTEAL')*.5 + rate('ATTACK_HEAL')*.6
     + rate('COUNTER')*.3 + rate('EVA_COUNTER')*st.evasion*.5;
-  return offense*attack*(1+damage+extra)*weaponStarFactor(band,star('weapon')) + restore*heal + guard*durability*(1+sustain)
+  return offense*attack*(1+damage+extra)*weaponWeight + restore*heal + guard*durability*(1+sustain)
     + speed*st.spd*(1+rate('FIRST_SPD')*.4) + st.luk*.08
     + mana*st.mp*(1+rate('MP_SAVE')+rate('MP_ON_HIT')*2+rate('CRIT_MP')*st.crit*2)
     + (20+6*member.lv)*(utility + support*(role==='support' ? 1 : .5));
