@@ -17,7 +17,10 @@ import {GameSession} from '../js/save.js';
 const current=await loadLiveData(), archived=current.previousEnemyRedesignWorld;
 const data={...current,...archived,monsters:new Map([...current.monsters,...archived.monsters])};
 const rules=activeWorldEnemyCombatRules(data);
-const ledger=JSON.parse(readFileSync(new URL('../../docs/design/enemy-multi-action-concepts-20261216/ledger.json',import.meta.url))).rows;
+const originalLedger=JSON.parse(readFileSync(new URL('../../docs/design/enemy-multi-action-concepts-20261216/ledger.json',import.meta.url))).rows;
+// 12/16の査定は履歴として残し、闘技場だけは再検証時の行動回数を使う。
+const arenaResults=JSON.parse(readFileSync(new URL('../verification/job-arena/tier-balance.json',import.meta.url)));
+const ledger=originalLedger.map(r=>r.grade==='arena' ? {...r,actionCount:arenaResults.actionCounts[r.id]} : r);
 const review=JSON.parse(readFileSync(new URL('../../docs/design/enemy-action-counts-20261215/review.json',import.meta.url))).rows;
 const decisions=new Map(ledger.map(r=>[r.id,r]));
 const oldCounts=Object.fromEntries(ledger.filter(r=>r.previousCount>1).map(r=>[r.id,r.previousCount]));
@@ -127,4 +130,16 @@ test('遠征の新旧世代・回数の保存と再読込、闘技場の開始�
   const older=unit(enemyActionDataForRun(data,{}),arena,arena.representative,0);
   assert.equal(newer.actionCount,3);assert.equal(older.actionCount,1);
   assert.notDeepEqual(newer.skillProfile,older.skillProfile);
+});
+
+test('闘技場の★3・4は開始済みの行動回数を維持し、新規挑戦だけ変更する',()=>{
+  const pending={};
+  pinEnemyActionCounts({...data,balance:{...data.balance,enemy_action_counts:{
+    ...data.balance.enemy_action_counts,job_trial_v2_3:3,job_trial_v2_4:2,
+  }}},pending);
+  const resumed=enemyActionDataForRun(data,JSON.parse(JSON.stringify(pending)));
+  for(const [id,lv,before,after] of [['job_trial_v2_3',25,3,2],['job_trial_v2_4',35,2,3]]){
+    assert.equal(makeEnemy(resumed,id,{lv,boss:true}).actionCount,before);
+    assert.equal(makeEnemy(data,id,{lv,boss:true}).actionCount,after);
+  }
 });
