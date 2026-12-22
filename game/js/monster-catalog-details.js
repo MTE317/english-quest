@@ -1,3 +1,4 @@
+import { fieldEnemyHpRate } from './encounter.js?v=ultimate-rarity-2';
 import { makeEnemy } from './battle.js?v=ultimate-rarity-2';
 import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=region-warps-1';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
@@ -33,6 +34,9 @@ export function catalogEnemyProfiles(data, monster, site) {
     const enemy=makeEnemy(live,monster.id,{dungeonId:site.id,lv:monster.fixedStats?.level??1,
       boss:fixed?.boss===monster.id||monster.isBoss});
     if(monster.role==='bounty'||live.monsterMaterialDrops?.drops.get(monster.id)?.role==='bounty') enemy.bounty=true;
+    if (!fixed && !enemy.boss && !enemy.bounty) {
+      enemy.hp = enemy.maxHp = Math.max(1, Math.round(enemy.maxHp * fieldEnemyHpRate(live, site.star)));
+    }
     const run={...rules,dungeonId:site.id,floor};
     applyEnemyTacticsForRun(run,[enemy]);
     applyScopedBossBasicAttacks(run,[enemy]);

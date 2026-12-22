@@ -15,7 +15,7 @@ const data=buildGameData({...raw,worldEnemyRedesign:config});
 test('MAP1〜5の敵相性を読み込み、属性弱点とボスの状態異常相性を戦闘に適用する', () => {
   for (const [id, profile] of Object.entries(config.enemies)) {
     const enemy = makeEnemy(data, id);
-    for (const attribute of [...enemy.weak, ...enemy.resist]) {
+    for (const attribute of [...enemy.weak, ...enemy.resist, ...enemy.strongWeak, ...enemy.immune]) {
       assert.ok(data.elements.has(attribute) && attribute !== 'none', id);
     }
     assert.ok(enemy.weak.every(attribute => !enemy.resist.includes(attribute)), id);
@@ -23,24 +23,27 @@ test('MAP1〜5の敵相性を読み込み、属性弱点とボスの状態異常
       assert.ok(enemy.boss, id);
       assert.deepEqual(Object.keys(enemy.statusAffinity).sort(), [...data.statusEffects.keys()].sort(), id);
       const ranks = Object.values(enemy.statusAffinity);
-      assert.ok([2, 3].includes(ranks.filter(rank => rank === '〇').length), id);
-      assert.ok([1, 2].includes(ranks.filter(rank => rank === '◎').length), id);
+      assert.ok(ranks.every(rank => ['〇','△','◎','★','×'].includes(rank)), id);
+      assert.equal(enemy.statusAffinity.petrify, '×', id);
+      assert.equal(enemy.statusAffinity.doom, '×', id);
+      assert.ok(ranks.filter(rank => rank === '★').length <= 1, id);
+      assert.ok([1, 2].includes(ranks.filter(rank => rank === '◎' || rank === '★').length), id);
     }
   }
 
   const strongEnemy = makeEnemy(data, 'map4_flame_ignel');
   assert.deepEqual(
     ['pierce', 'ice', 'water', 'fire', 'none'].map(attribute => elementMul(data, strongEnemy, attribute)),
-    [1.5, 1.5, 1.5, 0.5, 1],
+    [1.5, 2, 1, 0, 1],
   );
 
   const boss = makeEnemy(data, 'map1_well_keeper');
   assert.ok(boss.boss);
   const statusChance = (id, control = false) => enemyStatusChance(data, boss, 1, id, 0.4, control);
-  for (const [id, expected] of [['burn', 0.15], ['poison', 0.3], ['blind', 0.45], ['petrify', 0], ['doom', 0]]) {
+  for (const [id, expected] of [['burn', 0.3], ['poison', 0.45], ['blind', 0.45], ['petrify', 0], ['doom', 0]]) {
     assert.ok(Math.abs(statusChance(id) - expected) < 1e-9, id);
   }
-  assert.ok(Math.abs(statusChance('sleep', true) - 0.09) < 1e-9);
+  assert.ok(Math.abs(statusChance('sleep', true) - 0.18) < 1e-9);
 });
 
 test('STEP6: 公開45地点と236個体・新規34素材・固定能力・旧遠征を接続',()=>{
@@ -67,11 +70,19 @@ test('STEP6: 全518編成・四季・8体まで生成、固定能力を二重補
         const formation={...section.formation,counts:{[pattern.count]:100},patterns:[pattern]};
         const units=makeEncounter(data,node.id,row.floor,()=>0,{season,rowOverride:{...row,worldEncounter:{...row.worldEncounter,formation}}});
         assert.equal(units.length,pattern.count);assert.ok(units.length<=8);
-        for(const unit of units){const m=config.enemies[unit.monsterId];assert.equal(unit.maxHp,m.stats.hp);assert.equal(unit.str,m.stats.str);assert.ok(['all',season].includes(m.season));}
+        for(const unit of units){
+          const m=config.enemies[unit.monsterId];
+          assert.equal(unit.maxHp,node.rank>=5 ? Math.round(m.stats.hp*.92) : m.stats.hp);
+          assert.equal(unit.hp,unit.maxHp);
+          assert.equal(unit.str,m.stats.str);
+          assert.ok(['all',season].includes(m.season));
+        }
       }
       seen.add(pattern.id);
     }
-    for(const [floor,fixed] of Object.entries(node.fixedBattles)){const units=makeEncounter(data,node.id,Number(floor),seededRng(7),{boss:true,season:'spring'});assert.deepEqual(units.map(e=>e.monsterId),fixed.enemies);}
+    for(const [floor,fixed] of Object.entries(node.fixedBattles)){const units=makeEncounter(data,node.id,Number(floor),seededRng(7),{boss:true,season:'spring'});assert.deepEqual(units.map(e=>e.monsterId),fixed.enemies);
+      for(const e of units) assert.equal(e.maxHp,config.enemies[e.monsterId].stats.hp);
+    }
   }
   assert.equal(seen.size,518);
 });
@@ -81,6 +92,7 @@ test('STEP6: 賞金首31配置の全季節・御供数の定義が実行可能',
     const offer=makeWorldBountyOffer(data,node.id,row,{...option,escortCounts:{[size]:100}},season,seededRng(4));
     assert.equal(offer.escortCount,Number(size));assert.equal(offer.enemies[0].monsterId,option.id);
     assert.ok(offer.enemies.every(e=>e.skillProfile.version===2));
+    for(const e of offer.enemies) assert.equal(e.maxHp,config.enemies[e.monsterId].stats.hp);
   }
 });
 test('STEP6: 新規遠征開始と戦闘開始で新しい編成を使用',()=>{

@@ -105,12 +105,12 @@ function validateArenaBoss(data,row,tier){
     ||['hp','mp','str','mag','def','res','spd'].some(k=>!int(row.stats[k],1))
     ||!knownList(row.types,data.monsterTypes)||row.types.length!==1||!data.elements.has(row.attackElement))fail();
   const affinities=['weak','resist','strongWeak','immune'];
-  if(affinities.some(key=>!knownList(row[key],data.elements))||row.weak.length<1||row.weak.length>2
-    ||row.weak.includes('none')||row.strongWeak.length
+  if(affinities.some(key=>!knownList(row[key],data.elements))||row.weak.length+row.strongWeak.length<1||row.weak.length+row.strongWeak.length>2
+    ||affinities.some(key=>row[key].includes('none'))||row.strongWeak.length>1
     ||new Set(affinities.flatMap(key=>row[key])).size!==affinities.reduce((n,key)=>n+row[key].length,0))fail();
   const statuses=row.statusAffinity;
   if(!statuses||Object.keys(statuses).length!==data.statusEffects.size
-    ||[...data.statusEffects.keys()].some(id=>!['〇','◎','×'].includes(statuses[id])))fail();
+    ||[...data.statusEffects.keys()].some(id=>!['〇','◎','★','×'].includes(statuses[id])))fail();
   const usable=Object.values(statuses).filter(x=>x!=='×').length;
   if(usable<3||usable>5||(data.balance.battle_formulas?.boss_status_immune??['petrify','doom']).some(id=>statuses[id]!=='×'))fail();
   const profile=row.profile,thresholds=profile?.redesignPhaseThresholds??[];

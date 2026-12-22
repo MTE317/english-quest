@@ -18,7 +18,7 @@ function registerEnemy(data, site, authored, isBoss) {
   }));
   data.monsters.set(id, {
     id, name, icon, rank: 1, dungeons: [site],
-    types, weak, resist, strongWeak: [], immune: [], statusAffinity, season: 'all',
+    types, weak, resist, strongWeak: authored.strongWeak ?? [], immune: authored.immune ?? [], statusAffinity, season: 'all',
     role: isBoss ? 'boss' : 'normal', isBoss, eliteEligible: false,
     hpMul: 1, atkMul: 1, defMul: 1, resMul: 1, spdMul: 1,
     magicRate: Number(skills[0].magic), attackElement: skills[0].element, statusRate: 0,

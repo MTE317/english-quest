@@ -643,6 +643,19 @@ function blockedAction(data, b, unit) {
   return skip;
 }
 
+// 賞金首本人だけを対象とし、複数回行動の各枠を数える。麻痺自体は解除しない。
+export function bountyActionBlock(data, enemy, skip, trapBlocked) {
+  if (!enemy.bounty || enemy.hp <= 0) return skip;
+  const streak = enemy.bountyBlockedSlots ?? 0;
+  if (streak >= 3 && skip?.id === 'paralysis' && !trapBlocked
+    && !Object.keys(enemy.statuses).some(key =>
+      ['skip_once', 'skip_until_hit', 'petrify'].includes(data.statusEffects.get(key)?.kind))) {
+    skip = null;
+  }
+  enemy.bountyBlockedSlots = skip ? Math.min(3, streak + 1) : 0;
+  return skip;
+}
+
 function forcedAction(data, b, unit) {
   const charm = statusOfKind(unit, 'charm', data);
   if (charm) return data.statusEffects.get(charm);
@@ -4907,7 +4920,8 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     enemy.hp = Math.min(enemy.maxHp, Math.round(enemy.hp + enemy.maxHp * enemy.regen));
     recordRecovery(b, 'enemy', b.enemies.indexOf(enemy), enemy.hp - before);
   }
-  const skip = enemy.hp > 0 && (blockedAction(data, b, enemy) || (trapBlocked ? {name:'行動不能'} : null));
+  const blocked = enemy.hp > 0 && (blockedAction(data, b, enemy) || (trapBlocked ? {name:'行動不能'} : null));
+  const skip = bountyActionBlock(data, enemy, blocked, trapBlocked);
   if (enemy.hp <= 0 || skip) {
     cancelCharge();
     if (skip?.id==='paralysis' && enemy.buffs?.coreOutput) {

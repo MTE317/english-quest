@@ -146,7 +146,7 @@ test('朽門の騎士は同じ対象へ門砕きを1回。再開後も予告を�
   const [enemy] = battle.enemies;
   assert.equal(enemy.monsterId, knight);
   assert.deepEqual(enemy.weak, ['blunt', 'thunder']);
-  assert.deepEqual(enemy.resist, ['slash']);
+  assert.deepEqual(enemy.resist, ['slash', 'ice']);
   const target = 0;
   enemy.sureHit = true;
   const chargeThreshold = Math.floor(enemy.maxHp * .65);

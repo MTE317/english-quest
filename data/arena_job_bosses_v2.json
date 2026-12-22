@@ -12,7 +12,8 @@
         "ice"
       ],
       "resist": [
-        "slash"
+        "slash",
+        "thunder"
       ],
       "strongWeak": [],
       "immune": [],
@@ -139,8 +140,9 @@
         "earth"
       ],
       "resist": [
-        "wind",
-        "pierce"
+        "pierce",
+        "ice",
+        "wind"
       ],
       "strongWeak": [],
       "immune": [],
@@ -266,8 +268,10 @@
         "fire"
       ],
       "resist": [
+        "pierce",
+        "wind",
         "earth",
-        "wind"
+        "water"
       ],
       "strongWeak": [],
       "immune": [],
@@ -421,17 +425,21 @@
         "light"
       ],
       "resist": [
-        "dark",
-        "fire"
+        "pierce",
+        "blunt",
+        "fire",
+        "earth"
       ],
       "strongWeak": [],
-      "immune": [],
+      "immune": [
+        "dark"
+      ],
       "statusAffinity": {
         "poison": "×",
         "toxic": "×",
         "burn": "×",
         "bleed": "×",
-        "curse": "◎",
+        "curse": "★",
         "sleep": "×",
         "paralysis": "×",
         "freeze": "×",
@@ -561,16 +569,19 @@
         "divine_beast"
       ],
       "weak": [
-        "dark",
-        "water"
+        "dark"
       ],
       "resist": [
-        "light",
-        "thunder",
-        "fire"
+        "fire",
+        "earth",
+        "thunder"
       ],
-      "strongWeak": [],
-      "immune": [],
+      "strongWeak": [
+        "water"
+      ],
+      "immune": [
+        "light"
+      ],
       "statusAffinity": {
         "poison": "×",
         "toxic": "×",
