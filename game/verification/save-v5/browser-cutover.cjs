@@ -28,7 +28,8 @@ async function checkAllJobDetails(page, warrior, state) {
       const select = document.querySelector('#view select option[value="gambler"]').parentElement;
       select.value = id;
       select.dispatchEvent(new Event('change', { bubbles:true }));
-      const skills = document.querySelectorAll('.skill-category:not(.common-passives) .skill-shop-slot');
+      if (document.querySelector('.common-passives')) throw Error('Retired common skills still visible');
+      const skills = document.querySelectorAll('.skill-category .skill-shop-slot');
       if (!skills.length) throw Error('No skills for ' + id);
       for (const button of skills) {
         button.closest('details').open = true;
@@ -52,7 +53,7 @@ async function checkAllJobDetails(page, warrior, state) {
     }
     return count;
   }, jobs);
-  assert.equal(checked, 849);
+  assert.equal(checked, 850);
   assert.deepEqual((await state()).game.party[0], before);
   return checked;
 }
@@ -207,7 +208,21 @@ async function checkAllJobDetails(page, warrior, state) {
       assert.equal(upgraded.ap,0);
       assert.equal(upgraded.skillLevels['V2-warrior-A01'],2);
       assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),learning);
+      // Simulate a pre-retirement v5 save. View the receipt and check persistence.
+      await page.evaluate(async () => {
+        const { GameSession } = await import('./js/save.js?v=save-v5-2');
+        const session = new GameSession();
+        session.game.party[0].common = ['vit1', 'cap2', 'mana2'];
+        session.save();
+      });
+      await page.reload();
+      await warrior.click();
+      await page.getByText('旧スキルのAP返還履歴（50AP）', {exact:true}).click();
+      await page.getByText(/通常とパッシブの容量は各15/).waitFor();
+      assert.equal((await state()).game.party[0].ap, 50);
+      assert.deepEqual((await state()).game.party[0].common, []);
       const skillDetails = await checkAllJobDetails(page, warrior, state);
+      assert.equal((await state()).game.party[0].ap, 50);
       assert.deepEqual(errors,[]);
       console.log(JSON.stringify({width,skillDetails,cutover:'pass',skillUpgrade:'pass',learning:'preserved',journal:'preserved',retiredMockCombat:'pass',errors}));
       await context.close();

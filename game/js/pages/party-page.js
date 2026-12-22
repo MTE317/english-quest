@@ -616,7 +616,6 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
     ['passives', `パッシブ（${used.passives}/${cap.passives}）`],
     ['ultimate', `奥義（${equippedSkillIds(member, 'ultimate').length}/${ultimateSlotLimit(data)}）`],
   ];
-  const refund = member.commonPassiveRefund;
   render(view,
     memberNavigation(index, 'skills', next => showLoadout(next, kind), {
       skillMode: 'set', onSkillLearn: () => showSkills(index, selected?.job, selected?.id),
@@ -648,6 +647,7 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
 // ---------------- スキルツリー ----------------
 function showSkills(index, jobId, skillId, message = '') {
   const member = session.game.party[index];
+  const refund = member.commonPassiveRefund;
   const jobs = [member.job, ...(member.visitedJobs ?? []).filter((id) => id !== member.job && data.jobsById.has(id))];
   const job = jobs.includes(jobId) ? jobId : member.job;
   const jobBranches = jobPaths(data, job, member);
