@@ -189,7 +189,8 @@ test('全50職の詳細は本人の発動時の性能だけを表示し、未習
       if (rows.some(row => row.label === '恐怖の持続（通常敵）')) {
         assert.match(description, /恐怖/);
         assert.doesNotMatch(description, /3行動/);
-      } else assert.equal(description, describeSkillForUI(data, expected, level || 1), s.id);
+      }
+      assert.equal(description, describeSkillForUI(data, expected, level || 1), s.id);
       assert.equal(rows.find(row => row.label === '消費MP')?.value,
         s.kind === 'passive' ? undefined : String(skillMp(data, member, s)), s.id);
       assert.doesNotMatch(JSON.stringify(rows), /NaN|Infinity|undefined|強化内容|Lv|AP/);

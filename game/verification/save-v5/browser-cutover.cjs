@@ -36,6 +36,10 @@ async function checkAllJobDetails(page, warrior, state) {
         document.querySelector('.skill-learning-footer .skill-details-open').click();
         const dialog = document.querySelector('dialog.skill-details[open]');
         const name = button.querySelector('.shop-slot-name').textContent;
+        const summary = document.querySelector('.skill-learning-detail .skill-shop-effect')?.textContent;
+        const explanation = dialog?.querySelector('.skill-details-body > p')?.textContent;
+        if (!summary || summary !== explanation || /99行動|眠った敵を巻き込まない/.test(dialog.textContent))
+          throw Error(id + ' ' + name + ' ' + summary + ' / ' + explanation);
         if (dialog?.querySelector('h2').textContent !== name || dialog.querySelectorAll('button').length !== 1 ||
             /NaN|undefined|Infinity|強化内容/.test(dialog.textContent) ||
             [dialog, ...dialog.querySelectorAll('div, dl')].some(node => node.scrollWidth > node.clientWidth + 1))

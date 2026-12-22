@@ -3,6 +3,8 @@ export function curedBy(status, name) {
   return String(status?.cure ?? '').split('・').map(value => value.trim()).includes(name);
 }
 
+export const isGeneralAilment = id => !['doom','curse','weaken','petrify','statdown'].includes(id);
+
 export const universalCureStatus = status => Boolean(status?.cure?.includes('万能薬'));
 
 export function mysticCureStatus(data, id, rule) {
@@ -43,6 +45,8 @@ export function skillCureStatuses(data, skill) {
   const explicitIds = [
     ...(rules.cure_statuses ?? []), ...(rules.cure_before_heal ?? []), ...(rules.soul_cleanse ?? []),
   ];
+  if (rules.kaguraCure || rules.f2SelfWard)
+    explicitIds.push(...[...data.statusEffects.keys()].filter(isGeneralAilment));
   if (rules.dance_ultimate) explicitIds.push(...danceCureIds);
   if (rules.encourage) explicitIds.push(...encourageCureIds);
   if (rules.trio) explicitIds.push(...(medicineCureIds(skill.id) ?? []));

@@ -11,7 +11,7 @@ import { levelBand } from './encounter-stat-preview.js';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from './expedition-experience.js';
 import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js?v=player-support-1';
 import {
-  arcanaCureStatus, curedBy, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
+  arcanaCureStatus, curedBy, isGeneralAilment, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
 } from './skill-cure-targets.js';
 import {legendFirst,legendValue,legendTarget,legendTargetBlock,legendBlock,firstLegendMpSave,firstLegendMpCost,
   legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js?v=ultimate-rarity-2';
@@ -778,7 +778,7 @@ function damageAlly(data, game, b, i, amount, prefix, source) {
     const personal=ruleNumber(data,m,'f2SelfWard')||sovereignValue(passiveRules(data,m),'selfWard');
     if(ward||personal>0&&!a.sovereignPersonalSpent){
       if(ward){delete a.masterEffects[ward];if(e.sovereignWard)b.sovereignWardUsed=true;}
-      else {if(ruleNumber(data,m,'f2SelfWard'))f2Ward(data,b,m,i,m);a.sovereignPersonalSpent=true;const id=Object.keys(a.statuses).find(x=>!['doom','curse','weaken','petrify'].includes(x));if(id&&ruleNumber(data,m,'f2SelfWard'))delete a.statuses[id];}
+      else {if(ruleNumber(data,m,'f2SelfWard'))f2Ward(data,b,m,i,m);a.sovereignPersonalSpent=true;const id=Object.keys(a.statuses).find(isGeneralAilment);if(id&&ruleNumber(data,m,'f2SelfWard'))delete a.statuses[id];}
       m.hp=Math.max(1,Math.floor(maxHp(data,m)*(e?.sovereignWard??(ward||ruleNumber(data,m,'f2SelfWard')?0:personal))));
       log(b,`${m.name}は致命傷を耐えた`);return;
     }
@@ -905,7 +905,13 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
     const rate=passiveRules(data,member).reduce((a,p)=>Math.max(a,p.arcana_overcast?.cost??0),0);
     if(rate>0)value+=Math.ceil(value*rate);
   }
-  return skill.mp > 0 && !skill.isFinal ? firstLegendMpCost(data,member,skill,battle,actor,Math.max(data.basicJobRules?.rounding?.minimum_mp ?? 1, value)) : value;
+  if (!skill.mp || skill.isFinal) return value;
+  const minimum = data.basicJobRules?.rounding?.minimum_mp ?? 1;
+  value = firstLegendMpCost(data, member, skill, battle, actor, Math.max(minimum, value));
+  const ally = battle?.allies[actor], rules = skill.effect?.rules;
+  if (ally && rules?.enchantedMpDiscount && allySeaEnchant(ally)) value -= rules.enchantedMpDiscount;
+  if (rules?.repeatMpDiscount && ally?.legendChain?.id === skill.id) value -= rules.repeatMpDiscount;
+  return Math.max(minimum, value);
 }
 
 function ownedSongs(b, actor, target) {
@@ -2006,12 +2012,12 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if(j==='V2-executioner-A05'&&enemy.statuses.bleed)parts.dark=1.3;
   if(j==='V2-ninja-A04'&&a.clones?.length)cm*=1.25;
   if(j==='V2-assassin-A02'&&enemy.statuses.poison)cm*=1.40;
-  if(j==='V2-assassin-A05'&&unacted)bonusCrit=.15;
+  if (unacted && skill?.effect.rules?.unactedCritBonus) bonusCrit = skill.effect.rules.unactedCritBonus;
   if(j==='V2-assassin-A06'&&enemy.statuses.bleed)penetration=.20;
   if(j==='V2-dragoon-A03'&&enemy.types?.includes('dragon'))parts.thunder=1.3;
   if(j==='V2-dragoon-A05'&&enemy.types?.includes('dragon'))cm*=1.12;
   if ((j==='V2-elementalist-A04' && b.field?.element==='wind') || (j==='V2-elementalist-A05' && b.field?.element==='earth') || (j==='V2-elementalist-A06' && b.field?.element==='water')) cm*=1.15;
-  if(j==='V2-witch-A01'&&a.familiar?.uses>0)cm*=1.3;
+  if (a.familiar?.uses > 0 && skill?.effect.rules?.familiarMultiplier) cm *= skill.effect.rules.familiarMultiplier;
   if(j==='V2-hexer-A02'&&marked)parts.dark=1.2;
   if(j==='V2-druid-A02'&&b.allies.some(hasRegen))cm*=1.3;
   if(j==='V2-astrologer-A03'&&a.f2Forecast===b.round)cm*=1.4;
@@ -2284,7 +2290,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   return { damage: Math.round(total * outgoingPenalty * (split ? 1 : finalDamageMultiplier(data,game,b,i,skill,kind))), crits, misses, landed: misses < hits.length, em, basicElements:basicShares?[...basicShares.keys()]:els, elements: els, ...(split ? { effectiveness: splitAffinityLabel(em) } : {}) };
 }
 
-function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, allowKillEffects = true, effectiveness, playerReaction = false } = {}) {
+function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, preserveStatus, allowKillEffects = true, effectiveness, playerReaction = false } = {}) {
   const enemy = b.enemies[e];
   if (!landed || enemy.hp <= 0) return;
   const wasAlive = enemy.hp > 0;
@@ -2336,10 +2342,20 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
     }
     clearDefeatedTacticalTargets(b);
   }
-  // 睡眠・凍結は攻撃を受けると覚める
-  for (const id of Object.keys(enemy.statuses)) if (data.statusEffects.get(id)?.kind === 'skip_until_hit') delete enemy.statuses[id];
+  // 解除を見送れるのは同じ状態につきパーティー全体で一度。追撃には引き継がない。
+  let preserved;
+  for (const [id, state] of Object.entries(enemy.statuses)) {
+    const status = data.statusEffects.get(id);
+    if (status?.kind !== 'skip_until_hit') continue;
+    if (primaryAction && id === preserveStatus && !state.preserved && !enemy.boss && enemy.hp > 0) {
+      state.preserved = true;
+      preserved = id;
+      log(b, `${enemy.name}の${status.name}を維持した`);
+    } else delete enemy.statuses[id];
+  }
   log(b, `${prefix}${enemy.name}に ${damage}のダメージ`);
   if (enemy.hp <= 0) log(b, `${enemy.name}を倒した！`);
+  return preserved;
 }
 
 function describeHit({ crits, em, misses, effectiveness }) {
@@ -2559,10 +2575,14 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     const r = attackDamage(data, game, b, i, e, skill, cm, { actionBonus, selectedNormal });
     const before = b.enemies[e].hp;
     const primaryDamage = Math.round(r.damage * (allMul ?? 1));
-    hitEnemy(data, game, b, i, e, primaryDamage, { ...r, prefix: describeHit(r), primaryAction: true });
+    const preserved = hitEnemy(data, game, b, i, e, primaryDamage, {
+      ...r, prefix: describeHit(r), primaryAction: true,
+      preserveStatus: b.voluntaryActor === i ? skill?.effect.rules?.preserveStatus : undefined,
+    });
     const dealt = Math.max(0, before - b.enemies[e].hp);
     const code=f2(skill);
     if(dealt>0){
+      if (skill?.effect.rules?.kaguraCure) cureWithKagura(data, game, b, i);
       if(code==='V2-beastmaster-A02'&&a.companion?.hp>0)a.companion.hp=Math.min(a.companion.maxHp,a.companion.hp+Math.round(a.companion.maxHp*.1));
       if(code==='V2-warrior_monk-A02'||code==='V2-druid-A03'){
         const t=game.party.map((p,k)=>k).filter(k=>game.party[k].hp>0&&(code==='V2-warrior_monk-A02'||Object.values(b.allies[k].masterEffects).some(v=>v.regen)))
@@ -2573,7 +2593,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
         for(const [key,v] of Object.entries(b.enemies[e].masterDebuffs??{}))if(key.startsWith('V2-alchemist-')&&v.f2Reaction){v.value+=.1;delete v.f2Reaction;}
       }
     }
-    primaryHits.push({target:e,damage:dealt,elements:r.elements,killed:before>0&&b.enemies[e].hp<=0});
+    primaryHits.push({target:e,damage:dealt,preserved,elements:r.elements,killed:before>0&&b.enemies[e].hp<=0});
     const hits = [[dealt, r]];
     if (skill?.effect.rules?.companion_follow && a.companion?.hp>0 && b.enemies[e].hp>0) {
       const follow=skill.effect.rules.companion_follow;
@@ -2793,6 +2813,7 @@ function resolveFamiliar(data,game,b,actor,skill,cm,target,hits,followupUsed){
     || followupUsed || !arcaneReactionAllowed(game,b,actor))return;
   // 反応枠は主対象に固定し、全体攻撃でも追撃を複製しない。
   if(!hits.some(hit=>hit.target===target&&hit.damage>0)||!(b.enemies[target]?.hp>0))return;
+  if (hits.some(hit => hit.target === target && hit.preserved === 'freeze')) return;
   const enemy=b.enemies[target];
   familiar.uses--;
   if(familiar.mode==='pursuit'){
@@ -2916,6 +2937,7 @@ function inflictEnemy(data, b, e, [name, rate], cm, statRate = 0, source = {}) {
     enemy.statuses[st.id] = { turns: enemyStatusDuration(st.id, enemy.boss, control, st.turns),
       n: current?.n ?? 1, actor: source.actor,
       potency: Math.max(current?.potency ?? 1, source.potency ?? 1),
+      ...(current?.preserved && {preserved:true}),
       ...(current?.arcanaAmplified && {arcanaAmplified:true}) };
     if (enemy.boss && control) enemy.controlGuardUntil = b.round + 1;
     if (st.kind === 'maxhp_down') {
@@ -3615,6 +3637,23 @@ function supportImproved(before, after) {
 function magicProtectionBase(data, game, b, actor) {
   const member = game.party[actor];
   return battleStats(data, game, b, actor).mag + spellPower(data, member);
+}
+function cureWithKagura(data, game, b, actor) {
+  // 慈愛と大祓は通常の神楽の上書き枠とは別に持続する。
+  const active = b.allies.some((ally, i) => game.party[i].hp > 0 &&
+    Object.values(ally.masterEffects).some(effect => effect.source === actor && effect.remaining > 0 &&
+      (effect.supportKagura || ['V2-shrine_maiden-A11', 'V2-shrine_maiden-U01'].includes(effect.skillId))));
+  if (!active) return;
+  let best;
+  for (const [target, ally] of b.allies.entries()) {
+    if (game.party[target].hp <= 0 || ally.statuses.petrify) continue;
+    for (const id of Object.keys(ally.statuses)) {
+      if (!isGeneralAilment(id)) continue;
+      const priority = STATUS_URGENCY[id] ?? 0;
+      if (!best || priority > best.priority) best = {target, id, priority};
+    }
+  }
+  if (best) masterCure(data, game, b, actor, best.target, [best.id], 1, 1);
 }
 function masterCure(data, game, b, actor, target, ids, cm, limit = Infinity) {
   const before = Object.keys(b.allies[target].statuses).length;
