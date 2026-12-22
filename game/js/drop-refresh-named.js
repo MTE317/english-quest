@@ -3,7 +3,8 @@
 // cause the same species to drop equipment at a different tier.
 import { armorAcquisitionDefinition, individualDefinition } from './individual-equipment.js?v=ultimate-rarity-2';
 
-export const NAMED_DROP_GENERATION = 1;
+export const NAMED_DROP_GENERATION = 2;
+export const usesNamedRates = generation => generation === 1 || generation === 2;
 export const NAMED_DROP_RATES = Object.freeze({
   normal: .05, strong: .10, seasonal: .20, midboss: .45, boss: .65, bounty: 1,
 });
@@ -20,9 +21,14 @@ export const EXTRA_NAMED_TARGETS = [
   ['map4_obsid_sord','strong','bracelet_t8','nd_sord_bracelet','ソルドの黒曜腕輪',{'ELEM_RES:fire':7}],
   ['map4_den_ohrun','strong','cloak_t12','nd_ohrun_cloak','オールンの竜鱗マント',{RES:8}],
 ];
-export function installExtraNamedDrops(data) {
+const PROMOTED_BOUNTY_TARGETS = [
+  ['wandering_armor','bounty','heavy_body_t4','nd_revenant_armor','亡霊騎士の重鎧',{PHYS_CUT:4}],
+  ['thunderbird','bounty','cloak_t6','nd_thunderbird_cloak','雷鳥の羽衣',{'ELEM_RES:thunder':15}],
+];
+
+function registerNamedDrops(data, targets) {
   const sources = new Map();
-  for (const [monster,role,template,id,name,intrinsicEffects] of EXTRA_NAMED_TARGETS) {
+  for (const [monster,role,template,id,name,intrinsicEffects] of targets) {
     const armor = armorAcquisitionDefinition(data,template);
     const base = armor ?? individualDefinition(data,template);
     if (!base || base.unique || Object.keys(base.intrinsicEffects ?? {}).length ||
@@ -40,5 +46,17 @@ export function installExtraNamedDrops(data) {
     (armor ? data.armorEquipment : data.individualEquipment).definitions.set(id,def);
     sources.set(monster+':'+def.star,{def,role});
   }
-  data.extraNamedDrops=sources;
+  return sources;
+}
+
+export function installExtraNamedDrops(data) {
+  data.extraNamedDrops = registerNamedDrops(data, EXTRA_NAMED_TARGETS);
+}
+
+// 季節廃止で賞金首になった2体。旧配置の装備表や通常敵の追加抽選には混ぜない。
+export function installPromotedBountyDrops(data) {
+  if (!data.extraNamedDrops || !data.armorEquipment) return;
+  data.equipment = new Map(data.equipment);
+  data.armorEquipment = {...data.armorEquipment, definitions:new Map(data.armorEquipment.definitions)};
+  data.promotedBountyDrops = registerNamedDrops(data, PROMOTED_BOUNTY_TARGETS);
 }

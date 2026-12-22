@@ -14,7 +14,10 @@ export const RARITY_CRYSTAL_IDS = Object.freeze([...ORIGINAL_CRYSTAL_IDS, TRANSF
 export const isRarityCrystal = id => RARITY_CRYSTAL_IDS.includes(id);
 
 export function validCrystalDropRates(rates) {
-  const valid = id => Array.isArray(rates[id]) && rates[id].length === 2
+  // 旧遠征は通常・ボスの2列。新規遠征は賞金首専用の3列目も保存する。
+  const width = rates?.[ORIGINAL_CRYSTAL_IDS[0]]?.length;
+  if (width !== 2 && width !== 3) return false;
+  const valid = id => Array.isArray(rates[id]) && rates[id].length === width
     && rates[id].every(value => Number.isFinite(value) && value >= 0 && value <= 1);
   return rates && ORIGINAL_CRYSTAL_IDS.every(valid)
     && (!Object.hasOwn(rates, TRANSFER_CRYSTAL_ID) || valid(TRANSFER_CRYSTAL_ID));
@@ -31,10 +34,11 @@ export function crystalDropSnapshot(data) {
 // 一戦につき各品1回のみ。旧遠征には後から付与しない。
 export function rollRarityCrystals(snapshot, roles, rng) {
   if (!roles.length || !validCrystalDropRates(snapshot?.rarityCrystalDrops)) return [];
-  const boss = roles.some(role => ['midboss', 'boss', 'bounty'].includes(role));
+  const rates = snapshot.rarityCrystalDrops;
+  const column = roles.includes('bounty') ? rates[ORIGINAL_CRYSTAL_IDS[0]].length - 1
+    : roles.some(role => role === 'midboss' || role === 'boss') ? 1 : 0;
   // Snapshots taken before transfer was introduced still roll the original five, in the original order.
-  return RARITY_CRYSTAL_IDS.filter(id => Object.hasOwn(snapshot.rarityCrystalDrops, id)
-    && rng() < snapshot.rarityCrystalDrops[id][boss ? 1 : 0]);
+  return RARITY_CRYSTAL_IDS.filter(id => Object.hasOwn(rates, id) && rng() < rates[id][column]);
 }
 
 export function crystalQualityPosition(id, rng) {
