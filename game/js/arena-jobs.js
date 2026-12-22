@@ -138,7 +138,7 @@ export function installArenaJobs(data, config) {
       weak:[...row.weak],resist:[...row.resist],strongWeak:[...row.strongWeak],immune:[...row.immune],statusAffinity:{...row.statusAffinity},
       tactics:null,hpMul:1,atkMul:1,defMul:1,resMul:1,spdMul:1,magicRate:0,status:null,statusRate:0,
       attackElement:row.attackElement,season:'',replaces:null,isBoss:true,role:'boss',arenaOnly:true,
-      fixedStats:{...row.stats},skillProfile:structuredClone(row.profile),baseExp:0,baseAp:0,eliteEligible:false});
+      fixedStats:{...row.stats},skillProfile:structuredClone(row.profile),baseExp:0,baseAp:0});
   }
   data.arenaJobProgression=true;
   data.arenaBossVersion=JOB_ARENA_BOSS_VERSION;

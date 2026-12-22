@@ -68,10 +68,8 @@ const stars=Array.from({length:7},(_,i)=>{
     };
     for(const [si,{id:season}] of data.seasons.entries()) for(let sample=0;sample<samplesPerSeason;sample++){
       const rng=rngFor(star*1000000+ni*10000+si*samplesPerSeason+sample);
-      let eliteCount=0;
       for(const row of route) for(let k=0;k<row.battles;k++){
-        const enemies=makeEncounter(data,n.id,row.floor,rng,{season,elites:true,maxElites:Math.max(0,(data.monsterElites?.maxPerExpedition??data.balance.dungeon?.elite_max_per_run??Infinity)-eliteCount),boss:row.lastBattleIsBoss&&k===row.battles-1,rowOverride:row});
-        eliteCount+=enemies.filter(e=>e.eliteId).length;
+        const enemies=makeEncounter(data,n.id,row.floor,rng,{season,boss:row.lastBattleIsBoss&&k===row.battles-1,rowOverride:row});
         const fixed=fixedBattleRewards(data,enemies,n.id);
         assert(fixed?.every(Boolean),n.id+': '+JSON.stringify(enemies.map(e=>e.monsterId)));
         const xpAp=battleRewards(data,probe,{enemies,allies:[{statuses:{}}],forestGateExperienceMultiplier:run.forestGateApproach?.experienceSites?.includes(n.id)?run.forestGateApproach.experienceMultiplier:1},{dungeonId:n.id});

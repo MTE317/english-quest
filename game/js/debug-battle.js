@@ -26,7 +26,7 @@ export function createDebugBattleSession(data, sourceGame, { dungeonId, stoneId,
     member.mp = maxMp(data, member);
   }
   session.enterDungeon({ dungeonId, stoneId });
-  const formation = enemies ?? makeEncounter(data, dungeonId, 1, seededRng({ rng: seed }), { elites: false });
+  const formation = enemies ?? makeEncounter(data, dungeonId, 1, seededRng({ rng: seed }));
   session.setBattle(createBattle(data, session.game, { enemies: formation, seed, firstBattle: true }));
   return session;
 }

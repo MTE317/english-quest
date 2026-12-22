@@ -4,7 +4,6 @@ import { usesAffixV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { makeEnemy } from './battle.js?v=enemy-affinities-1';
 import { affixSum } from './character.js?v=ultimate-rarity-2';
 import { memberMods } from './growth.js?v=ultimate-rarity-2';
-import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';
 
 /** そのダンジョンにふだん出るモンスター */
 export function monsterPool(data, dungeonId, season, { legacy = false } = {}) {
@@ -59,13 +58,6 @@ function weightedMonster(choices, rng, seen, repeatWeight) {
   let draw = rng() * total;
   for (let i = 0; i < choices.length; i++) if ((draw -= weights[i]) < 0) return choices[i].monster;
   return choices.at(-1).monster;
-}
-
-function eliteFor(data, rank, rng) {
-  if (rng() >= (data.balance.dungeon?.elite_rate ?? 0.08)) return null;
-  const allowed = data.elitePrefixes.filter((p) => p.minStar <= rank && p.appearRate > 0);
-  let draw = rng() * allowed.reduce((sum, p) => sum + p.appearRate, 0);
-  return allowed.find((p) => (draw -= p.appearRate) < 0)?.id ?? null;
 }
 
 export function bountyProbability(data, game, dungeonId, accepted, lure = false, baseOverride = null) {
@@ -206,38 +198,21 @@ function scaleEnemy(enemy, scale) {
   return enemy;
 }
 
-function authoredEncounter(data,dungeonId,formation,rng,{season,elites,maxElites,scale,monsterLure}) {
+function authoredEncounter(data,dungeonId,formation,rng,{season,scale,monsterLure}) {
   const count=Number(drawWeighted(Object.entries(formation.counts),rng,([,weight])=>weight)[0]);
   const chosen=drawWeighted(formation.patterns.filter(p=>p.count===count),rng,p=>p.weight*(monsterLure?monsterLurePatternWeight(data,monsterLure,p):1));
   const ids=[...chosen.enemies];
   const variant=data.seasonCalendarRetired ? null : chosen.seasonal_variants[season];
   const seasonalVariant=variant && rng()<variant.chance ? variant.to : null;
   if (seasonalVariant) ids[variant.slot]=seasonalVariant;
-  const strong=new Set(formation.strong), low=new Set(formation.lowSupport);
-  const strongCount=ids.filter(id=>strong.has(id)).length,lowCount=ids.filter(id=>low.has(id)).length;
-  let eliteIndex=-1;
-  if (elites && maxElites>0) {
-    const candidates=ids.map((id,i)=>({id,i})).filter(({id})=>data.monsters.get(id)?.eliteEligible);
-    for (let i=candidates.length-1;i>0;i--) {
-      const j=Math.floor(rng()*(i+1));
-      [candidates[i],candidates[j]]=[candidates[j],candidates[i]];
-    }
-    for (const {id,i} of candidates) {
-      if (!rollMonsterElite(data,id,rng)) continue;
-      if (strongCount+Number(!strong.has(id))>1 || (count>=4 && lowCount-Number(low.has(id))<2)) continue;
-      eliteIndex=i;
-      break;
-    }
-  }
-  const enemies=distinguishNames(ids.map((id,i)=>scaleEnemy(
-    makeEnemy(data,id,{dungeonId,eliteId:i===eliteIndex?'elite':null}), scale)));
+  const enemies=distinguishNames(ids.map(id=>scaleEnemy(makeEnemy(data,id,{dungeonId}), scale)));
   enemies[0].formationId=chosen.id;
   if (seasonalVariant) enemies[0].seasonalVariant=seasonalVariant;
   return enemies;
 }
 
 export function makeEncounter(data, dungeonId, floor, rng, {
-  boss = false, season, bountyId, elites = false, quests = [], maxElites = Infinity, rowOverride = null, monsterLure=null,
+  boss = false, season, bountyId, quests = [], rowOverride = null, monsterLure=null,
 } = {}) {
   const row = rowOverride ?? floorRow(data, dungeonId, floor);
   const world = data.worldRoutes?.nodes.find(node => node.id === dungeonId);
@@ -258,7 +233,7 @@ export function makeEncounter(data, dungeonId, floor, rng, {
       const hp = fieldEnemyHpRate(data, world.rank);
       const scale = redesigned ? (hp === 1 ? null : { hp }) : ordinaryScale ?? row.worldCombatScale;
       return authoredEncounter(data, dungeonId, row.worldEncounter.formation, rng,
-        {season, elites, maxElites, monsterLure, scale});
+        {season, monsterLure, scale});
     }
     const profile = row.worldEncounter ?? world;
     const count = boss ? 1 : Math.min(5, profile.counts[0] + Math.floor(rng() * (profile.counts[1] - profile.counts[0] + 1)));
@@ -281,12 +256,8 @@ export function makeEncounter(data, dungeonId, floor, rng, {
       ids.push(id);
       if (solo.has(id)) break;
     }
-    let eliteCount = 0;
-    const eliteLimit = Math.min(maxElites, data.monsterElites?.maxPerBattle ?? 0);
     const enemies = ids.map(id => {
-      const eliteId = elites && !boss && eliteCount < eliteLimit ? rollMonsterElite(data, id, rng) : null;
-      const enemy = makeEnemy(data, id, { dungeonId, boss, eliteId });
-      if (enemy.eliteId) eliteCount++;
+      const enemy = makeEnemy(data, id, { dungeonId, boss });
       return scaleEnemy(enemy, row.worldCombatScale ?? (!boss ? ordinaryScale : null));
     });
     return distinguishNames(enemies);
@@ -319,19 +290,11 @@ export function makeEncounter(data, dungeonId, floor, rng, {
   const escorts = rowOverride ? rowOverride.bossEscorts : data.balance.dungeon?.new_route_boss_escorts?.[dungeonId];
   const requestedCount = boss ? (Number.isInteger(escorts) ? escorts : bossEscorts(data)) : row.enemiesPerBattle;
   const count = Math.min(requestedCount, 5 - Number(boss) - Number(boss && Boolean(bountyId)));
-  const rank = data.dungeons.get(dungeonId).rank;
-  const config = data.balance.dungeon ?? {};
-  const eliteLimit = Math.max(0, Math.min(maxElites, data.monsterElites?.maxPerBattle ?? config.elite_max_per_battle ?? count));
   const seen = new Set();
-  let eliteCount = 0;
   for (let k = 0; k < count; k++) {
     const m = weightedMonster(choices, rng, seen, Math.max(0, data.balance.encounters?.repeat_weight ?? 1));
     seen.add(m.id);
-    // ボス・賞金首と冠付きが重なって難度が跳ねることを避ける。
-    const canElite = elites && !boss && !bountyId && (m.fixedStats || rank >= (config.elite_min_star ?? 1)) && eliteCount < eliteLimit;
-    const eliteId = canElite ? (m.fixedStats ? rollMonsterElite(data, m.id, rng) : eliteFor(data, rank, rng)) : null;
-    if (eliteId) eliteCount += 1;
-    enemies.push(makeEnemy(data, m.id, { lv: row.enemyLevel, dungeonId, eliteId }));
+    enemies.push(makeEnemy(data, m.id, { lv: row.enemyLevel, dungeonId }));
   }
   if (bountyId) {
     const enemy = makeEnemy(data, bountyId, { lv: row.enemyLevel, dungeonId, boss: true });

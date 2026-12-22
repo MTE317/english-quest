@@ -49,8 +49,8 @@ test('ID固定・合算・ボス5倍の重複なし、対象外/不明地域と�
  assert.equal(fixedBattleRewards(data,old.enemies,'sunlit_forest'),null);
  assert.deepEqual(battleRewards(raw,g,old,{dungeonId:'sunlit_forest'}),battleRewards(raw,g,old));
 });
-test('新エリートのEXP・APは通常と同じ、レベル差はEXPだけ、死亡/石化にもEXPを配布',()=>{
- const g=fresh();const elite=data.elitePrefixes[0];const b=battle(g,[enemy('slime',{eliteId:elite.id}),enemy('slime',{eliteId:elite.id})]);
+test('通常敵のEXP・APは通常と同じ、レベル差はEXPだけ、死亡/石化にもEXPを配布',()=>{
+ const g=fresh();const b=battle(g,[enemy('slime'),enemy('slime')]);
  assert.equal(reward(g,b).xp[0],70);assert.equal(reward(g,b).ap[0],10);
  g.party[0].lv=20;assert.equal(reward(g,b).xp[0],0);assert.equal(reward(g,b).ap[0],10);
  g.party[1].hp=0;b.allies[2].statuses.petrify={turns:2};

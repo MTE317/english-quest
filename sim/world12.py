@@ -15,29 +15,13 @@ LEARNERS = {   # 学び方のタイプ
     "得意": dict(prior0=0.80, prior_drop=0.06, p_new=0.45, grow=2.7),
 }
 
-# ---------------------------------------------------------------- 強い個体（冠）
+# ---------------------------------------------------------------- ボス補正
 import core as _core
-ELITES = [dict(id=r["id"], pre=r["prefix"], mods=r["mods"], min=int(r["min_star"]), p=float(r["appear_rate"]), rm=float(r["reward_mul"])) for r in R("elite_prefixes.csv")]
 _BaseEnemy = _core.Enemy
-def apply_elite(e, el):
-    for part in el["mods"].split("|"):
-        k, *v = part.split(":")
-        if k == "hp_mul": e.maxhp *= float(v[0]); e.hp = e.maxhp
-        elif k == "atk_mul": e.STR *= float(v[0]); e.MAG *= float(v[0])
-        elif k == "def_mul" and hasattr(e, "DEF"): e.DEF *= float(v[0])
-        elif k == "res_mul" and hasattr(e, "RES"): e.RES *= float(v[0])
-        elif k == "spd_mul" and hasattr(e, "SPD"): e.SPD *= float(v[0])
-        elif k == "status": e.m = dict(e.m, st=(db.STATUS[v[0]]["name"], float(v[1])))
-        elif k == "element": e.m = dict(e.m, elem=db.ELEM.get(v[0]))
-    e.rmul = el["rm"]; e.name = el["pre"] + e.name; e.elite = el["id"]
 def EnemyF(m, L, rng, rank=1, dm=1.0):
     e = _BaseEnemy(m, L, rng, rank, dm)
     if e.boss and T.get("_bmul"):
         e.maxhp *= T["_bmul"]; e.hp = e.maxhp; e.STR *= T["_bmul"] ** 0.5; e.MAG *= T["_bmul"] ** 0.5
-    if T.get("elites", 1) and not e.boss and rng.random() < T.get("elite_rate", 0.08):
-        ok = [el for el in ELITES if el["min"] <= rank]
-        el = rng.choices(ok, weights=[x["p"] for x in ok])[0]
-        apply_elite(e, el)
     return e
 world.Enemy = EnemyF
 

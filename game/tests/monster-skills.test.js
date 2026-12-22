@@ -30,8 +30,8 @@ test('39種の種族・固定Lv・技を登録し、各Lv1〜12に2種ずつ追�
  for(const [id,p] of profiles){
   const m=data.monsters.get(id);assert.ok(m.types.length);assert.equal(m.fixedStats.level,p.level);
   assert.equal(m.statsReview,'region1');assert.ok(p.skills.length>=2);
-  const normal=makeEnemy(data,id),elite=makeEnemy(data,id,{eliteId:'elite'});
-  assert.deepEqual(normal.skillProfile,elite.skillProfile);
+  const normal=makeEnemy(data,id);
+  assert.deepEqual(normal.skillProfile,m.skillProfile);
   assert.notEqual(normal.skillProfile,m.skillProfile);
  }
  for(const node of data.worldRoutes.nodes)for(const id of [...node.pool,node.bossId].filter(Boolean))assert.ok(data.monsters.get(id).skillProfile,id);

@@ -8,7 +8,13 @@ import {encounterStatsForRun,pinEnemyStatPreview} from '../../js/encounter-stat-
 import {fixedBattleRewards} from '../../js/monster-rewards.js';
 import {xpVariantData,xpVariantRewardData} from './xp-variants.mjs';
 
+import {ORIGINAL_XP_EXPR} from '../growth-step25/reference.mjs';
+
+// STEP2 tested the old curve and fixed per-monster rewards, including saved prefixes.
+// Isolate that fixture from later level-based awards and per-level overrides.
 const data=await loadLiveData();
+data.balance.player={...data.balance.player,xp_to_next:ORIGINAL_XP_EXPR,xp_to_next_overrides:undefined};
+data.balance.rewards={...data.balance.rewards,level_based_xp:null,dungeon_xp_multipliers:{}};
 const newRun={};
 pinEnemyStatPreview(data,newRun);
 const live=encounterStatsForRun(data,newRun);
@@ -41,8 +47,7 @@ test('gainXp consumes the same curve for actual HP/MP/level changes; balance sta
 
 test('ordinary duplicate and named elites: apply 125% once per fixed record, preserve native AP and overlevel',()=>{
   const n=node(2), id=ID(n), dungeonId=n.id;
-  const bonusElite=live.elitePrefixes.find(e=>e.id!=='elite'&&e.rewardMul>1);
-  if(!bonusElite)throw Error('missing legacy named elite fixture');
+  const bonusElite={id:'raging',rewardMul:1.8};
   const ordinary=makeEnemy(live,id,{dungeonId});
   const elites={...ordinary,eliteId:bonusElite.id};
   const enemies=[ordinary,structuredClone(ordinary),elites];

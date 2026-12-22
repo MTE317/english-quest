@@ -24,7 +24,7 @@ for (const key of ['36','45']) {
   const ids = Object.keys(data.balance.late_encounter_updates.find(p => p.star === star && p.revision === 5).profiles);
   for (const id of ids) {
     const rows = [...groups.strong,...groups.midboss].filter(row =>
-      row.foes.length === 1 && row.foes[0].monsterId === id && !row.foes[0].eliteId);
+      row.foes.length === 1 && row.foes[0].monsterId === id);
     assert.ok(rows.length,id);
     const lv = rows[0].foes[0].lv;
     const {game,snapshot} = fixture(data,{

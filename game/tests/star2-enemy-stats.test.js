@@ -45,14 +45,12 @@ test('★2の全6地点・全29種で出現★のLv帯を使い、行動・相�
   assert.deepEqual(sites, new Set(rank2.map(site => site.id)));
 });
 
-test('共有敵は★1では元のLvと能力、★2だけ変わる。エリートはLv18以上で既存倍率を使う', () => {
+test('共有敵は★1では元のLvと能力、★2だけ変わる。旧指定でLv18に跳ね上がらない', () => {
   const id = 'goblin', site = 'map2_white_quarry', low = 'map1_old_road';
   const stats = makeEnemy(pilot, id, { dungeonId: site });
   const elite = makeEnemy(pilot, id, { dungeonId: site, eliteId: 'elite' });
   assert.equal(stats.lv, 13);
-  assert.equal(elite.lv, 18);
-  assert.equal(elite.hp, Math.round(stats.hp * data.monsterElites.statMultipliers.hp));
-  assert.equal(elite.skillProfile.level, 18);
+  assert.deepEqual(elite, stats);
   assert.deepEqual(makeEnemy(pilot, id, { dungeonId: low }), makeEnemy(data, id, { dungeonId: low }));
   assert.equal(makeEnemy(data, id, { dungeonId: site }).lv, 5);
   assert.equal(data.encounterStatsByStar, undefined);

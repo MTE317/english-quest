@@ -272,20 +272,6 @@ W("dungeons.csv", ["id", "rank", "name", "kind", "days", "floors", "enemy_lv_flo
 W("dungeon_floors.csv", list(fl_rows[0].keys()), fl_rows)
 W("drop_tables.csv", list(dr_rows[0].keys()), dr_rows)
 
-# ================================================================ 強い個体の冠
-ELITE = [("raging", "猛る", "atk_mul:1.25", "攻撃が強い"), ("hardened", "鋼の", "def_mul:1.5|res_mul:1.3", "とても硬い"),
-         ("swift", "疾き", "spd_mul:1.5", "とても素早い"), ("giant", "巨大な", "hp_mul:1.6", "体力が多い"),
-         ("frost", "凍てつく", "element:ice|status:freeze:0.2", "氷の攻撃と凍結"), ("blazing", "燃えさかる", "element:fire|status:burn:0.25", "炎の攻撃と火傷"),
-         ("venom", "毒々しい", "status:toxic:0.3", "猛毒"), ("shadow", "影まとう", "eva:0.15|element:dark", "攻撃が当たりにくい"),
-         ("ancient", "太古の", "hp_mul:1.3|atk_mul:1.15", "全体的に強い"), ("cursed", "呪われた", "status:curse:0.25", "呪い"),
-         ("thunder", "雷を帯びた", "element:thunder|status:paralysis:0.2", "雷の攻撃と麻痺"), ("holy", "聖なる", "element:light|res_mul:1.4", "光の攻撃と魔法に強い"),
-         ("mad", "狂える", "atk_mul:1.4|def_mul:0.8", "攻撃は強いが守りが弱い"), ("regen", "蘇る", "regen:0.05", "毎ターン体力が回復する"),
-         ("stone", "石と化す", "status:petrify:0.12", "石化"), ("silent", "沈黙の", "status:silence:0.3", "沈黙"),
-         ("king", "王たる", "hp_mul:1.5|atk_mul:1.2|def_mul:1.2", "群れの王。まれにしか出ない")]
-W("elite_prefixes.csv", ["id", "prefix", "mods", "description", "min_star", "appear_rate", "reward_mul"],
-  [dict(id=a, prefix=b, mods=c, description=d, min_star=(1 if i < 4 else 3 if i < 10 else 6), appear_rate=(0.02 if a == "king" else 0.06),
-        reward_mul=(3.0 if a == "king" else 1.8)) for i, (a, b, c, d) in enumerate(ELITE)])
-
 # ================================================================ 装備（24段階）
 MATNAME = ["銅", "鉄", "硬鉄", "鋼", "青鋼", "銀", "白銀", "黒鉄", "魔鋼", "月鋼", "星鉄", "晶鋼", "竜鱗", "竜骨", "霊銀", "天鋼",
            "霊晶", "暁鋼", "黄昏鋼", "冥鉄", "天竜", "神鉄", "創世", "永劫"]
@@ -461,7 +447,6 @@ W("enchant_sources.csv", ["source_kind", "source_value", "families", "note"], en
 b = json.load(open(f"{D}/balance.json", encoding="utf-8"))
 b["player"]["level_cap"] = 99
 b["stars"] = 12
-b["elite"] = "elite_prefixes.csv。冠は1戦の敵のうち appear_rate で1体につく"
 b["bounty"] = "賞金首は drop_tables.bounty_chance_per_run の確率でダンジョンのどこかに出る。依頼を受けていると確率が上がる（仮）"
 json.dump(b, open(f"{D}/balance.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

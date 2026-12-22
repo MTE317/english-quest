@@ -110,7 +110,6 @@ for (const floor of [2, 4]) test(`${floor === 2 ? '途中の中ボス' : '最終
   const original = JSON.parse(JSON.stringify(session.run.battle.enemies));
   assert.equal(original.length, 3);
   assert.ok(original[0].boss);
-  const elites = session.run.elitesSeen;
   for (let attempt = 0; attempt < 2; attempt++) {
     session.run.battle.enemies.forEach(enemy => {
       enemy.hp = 0;
@@ -132,7 +131,6 @@ for (const floor of [2, 4]) test(`${floor === 2 ? '途中の中ボス' : '最終
     normalizeGame(legacy, session.game, session.run);
     startNextBattle(legacy, session);
     assert.deepEqual(session.run.battle.enemies, original);
-    assert.equal(session.run.elitesSeen, elites);
   }
   session.run.battle.enemies.forEach(enemy => { enemy.hp = 0; });
   session.run.battle.result = 'win';

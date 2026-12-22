@@ -51,7 +51,7 @@ export async function compareBuilds({ runs = 24, seed = 927141, workers = 2, onP
       progression: 'minStarは比較の技能進度。実際の技能習得に★制限を追加していない。',
       answers: '正答率80%、春、既知の敵相性を使う固定方策。未来乱数は参照しない。',
       policy: '新効果・通常武器特性・MP移譲・予告への障壁・睡眠凍結を残す補助行動を使う近似方策。最適な人間操作ではない。',
-      resources: '有限の道具、遠征中のHP/MP持越し、自然発生の賞金首・エリートを含む。',
+      resources: '有限の道具、遠征中のHP/MP持越し、自然発生の賞金首を含む。',
       timing: '問題数×6秒+30秒。実際のブラウザーで遊んだ時間の実測ではない。',
     },
     scenarios,

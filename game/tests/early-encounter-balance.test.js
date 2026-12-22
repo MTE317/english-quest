@@ -23,43 +23,39 @@ const previous = encounterStatsForRun(data, {enemyStatRevisions:original});
 
 test('V10b の配置と行動数。レベル、MP、報酬、技、耐性と★4以降を維持する', () => {
   const counts = [];
-  for (const { star, profiles, elites } of data.balance.early_encounter_balance) {
+  for (const { star, profiles } of data.balance.early_encounter_balance) {
     const dungeonId = data.worldRoutes.nodes.find(n => n.rank === star && !n.pending).id;
-    counts.push([Object.keys(profiles).length, Object.keys(elites).length]);
-    for (const [eliteId, rows] of [[null, profiles], ['elite', elites]]) {
-      for (const [id, stats] of Object.entries(rows)) {
-        const options = { dungeonId, eliteId };
-        const before = makeEnemy(previous, id, options), after = makeEnemy(v10b, id, options);
-        for (const [key, value] of Object.entries(stats)) assert.equal(after[key], value, id + '/' + key);
-        assert.equal(after.maxHp, stats.hp);
-        for (const key of ['lv','mp','maxMp','skillProfile','rewardProfile','weak','resist','immune','statusAffinity']) {
-          assert.deepEqual(after[key], before[key], id + '/' + key);
-        }
-        assert.equal(after.gearGapStar, star === 1 ? undefined : star);
-        assert.equal(before.gearGapStar, undefined);
+    counts.push(Object.keys(profiles).length);
+    for (const [id, stats] of Object.entries(profiles)) {
+      const options = { dungeonId };
+      const before = makeEnemy(previous, id, options), after = makeEnemy(v10b, id, options);
+      for (const [key, value] of Object.entries(stats)) assert.equal(after[key], value, id + '/' + key);
+      assert.equal(after.maxHp, stats.hp);
+      for (const key of ['lv','mp','maxMp','skillProfile','rewardProfile','weak','resist','immune','statusAffinity']) {
+        assert.deepEqual(after[key], before[key], id + '/' + key);
       }
+      assert.equal(after.gearGapStar, star === 1 ? undefined : star);
+      assert.equal(before.gearGapStar, undefined);
     }
   }
-  assert.deepEqual(counts, [[25,3],[29,2],[37,0]]);
+  assert.deepEqual(counts, [25,29,37]);
   for (const star of [4,5,6,7]) {
     assert.equal(v10b.encounterStatsByStar.get(star), previous.encounterStatsByStar.get(star));
     assert.equal(v10b.encounterCombatByStar.has(star), false);
   }
 });
 
-test('同一IDの通常敵とエリート、および配置★を混同しない', () => {
-  const enemy = (dungeonId, eliteId) => makeEnemy(current, 'goblin', { dungeonId, eliteId });
-  assert.equal(enemy('map1_grassland', 'elite').hp, 3374);
-  assert.equal(enemy('map2_old_catacombs', 'elite').hp, 7526);
-  assert.equal(enemy('map1_grassland').actionCount, 1);
-  assert.equal(enemy('map2_old_catacombs').actionCount, 1);
-  assert.equal(makeEnemy(prior, 'goblin', { dungeonId:'map1_grassland', eliteId:'elite' }).hp, 2812);
-  assert.equal(makeEnemy(prior, 'goblin', { dungeonId:'map2_old_catacombs', eliteId:'elite' }).hp, 4480);
+test('旧エリート指定は配置★ごとの通常能力・行動数に影響しない', () => {
+  for (const dungeonId of ['map1_grassland', 'map2_old_catacombs']) {
+    const normal = makeEnemy(current,'goblin',{dungeonId});
+    assert.equal(normal.actionCount, 1);
+    assert.deepEqual(makeEnemy(current,'goblin',{dungeonId,eliteId:'elite'}),normal);
+  }
   const boss = makeEnemy(current, 'map2_pass_grondel', { dungeonId:'map2_stoneguard_pass' });
   assert.deepEqual([boss.hp,boss.str,boss.mag,boss.def,boss.res,boss.spd,boss.actionCount], [7229,990,544,72,40,71,3]);
 });
 
-test('出発時の能力版と戦闘中のエリートを保存・再開する', () => {
+test('出発時の能力版を維持し、旧版の遠征でも次の戦闘は通常個体になる', () => {
   for (const revision of [3,4,5]) {
     const storage = new MemoryStorage(), session = new GameSession({storage});
     session.startNew(createNewGame(data, defaultPartySpecs(data)));
@@ -67,16 +63,14 @@ test('出発時の能力版と戦闘中のエリートを保存・再開する',
     assert.deepEqual([1,2,3].map(n => session.run.enemyStatRevisions[n]), [5,5,7]);
     if (revision < 5) session.updateRun(r => { r.enemyStatRevisions[1] = revision; });
     const restored = new GameSession({storage});
-    const first = startNextBattle(data,restored).enemies.find(e => e.eliteId);
-    assert.equal(first.monsterId, 'slime');
-    assert.equal(first.actionCount, revision >= 4 ? 2 : 1);
-    const expectedHp = {
-      3: makeEnemy(previous,'slime',{dungeonId:'map1_grassland',eliteId:'elite'}).maxHp,
-      4: 2155,
-      5: current.encounterCombatByStar.get(1).eliteStats.get('slime').hp,
-    };
-    assert.equal(first.maxHp, expectedHp[revision]);
-    assert.deepEqual(new GameSession({storage}).run.battle.enemies.find(e => e.eliteId), first);
+    const enemies = startNextBattle(data,restored).enemies;
+    assert.ok(enemies.every(e => !e.eliteId));
+    const first = enemies.find(e => e.monsterId === 'slime');
+    const expected = makeEnemy(({3: previous, 4: v10b, 5: current})[revision], 'slime', {dungeonId:'map1_grassland'});
+    assert.equal(first.lv, 1);
+    assert.equal(first.actionCount, expected.actionCount);
+    assert.equal(first.maxHp, expected.maxHp);
+    assert.deepEqual(new GameSession({storage}).run.battle.enemies,enemies);
   }
 });
 
@@ -142,7 +136,7 @@ test('不正な能力版や上書き項目を拒否する', () => {
   delete late[id];
   assert.throws(() => installEarlyEncounterBalance(clean), /不足/);
   late[id] = row;
-  balance.early_encounter_balance[0].elites.slime.mp = 50;
+  balance.early_encounter_balance[0].profiles.wolf_pup.mp = 50;
   assert.throws(() => installEarlyEncounterBalance(clean), /配置別の敵能力が不正/);
   balance.early_encounter_balance[0].baseRevision = 1;
   assert.throws(() => installEarlyEncounterBalance(clean), /配置別の敵能力版が不正/);
@@ -243,7 +237,7 @@ test('#792時点の★4〜7の全154配置でLv・MP・技・報酬・相性・�
   }
 });
 
-test('同★・1★差の配置改訂は新しい遠征だけに適用し、通常個体とエリートの能力を独立に継承する', () => {
+test('同★・1★差の配置改訂は新しい遠征だけに適用し、対象外の配置を維持する', () => {
   assert.deepEqual(run.enemyStatRevisions,{1:5,2:5,3:7,4:4,5:5,6:6,7:6});
   for (const tier of [1,2,3,4,5]) {
     const id = 'job_trial_v2_' + tier;
@@ -253,26 +247,24 @@ test('同★・1★差の配置改訂は新しい遠征だけに適用し、通�
     const change = data.balance.late_encounter_updates.find(x =>
       x.star === star && x.baseRevision === preAdjustment[star]);
     assert.equal(change.revision, run.enemyStatRevisions[star]);
-    assert.equal(Object.keys(change.elites).length, star === 1 ? 3 : star === 2 ? 2 : 0);
+    assert.ok(!('elites' in change));
     for (const id of Object.keys(change.profiles)) {
       assert.notEqual(data.monsterMaterialDrops.drops.get(id)?.role, 'normal', id);
     }
     const dungeonId = data.worldRoutes.nodes.find(n => n.rank === star && !n.pending).id;
     for (const id of rows.keys()) {
-      for (const eliteId of data.monsters.get(id).eliteEligible ? [null, 'elite'] : [null]) {
-        const before = makeEnemy(prior, id, {dungeonId, eliteId});
-        const after = makeEnemy(current, id, {dungeonId, eliteId});
-        const patch = (eliteId ? change.elites : change.profiles)[id];
-        const expected = structuredClone(before);
-        if (patch) {
-          for (const k of ['hp','str','mag']) {
-            expected[k] = patch[k];
-            if (!eliteId) expected.baseStats[k] = patch[k];
-          }
-          expected.maxHp = expected.hp;
+      const before = makeEnemy(prior, id, {dungeonId});
+      const after = makeEnemy(current, id, {dungeonId});
+      const patch = change.profiles[id];
+      const expected = structuredClone(before);
+      if (patch) {
+        for (const k of ['hp','str','mag']) {
+          expected[k] = patch[k];
+          expected.baseStats[k] = patch[k];
         }
-        assert.deepEqual(after, expected, [star, id, eliteId].join('/'));
+        expected.maxHp = expected.hp;
       }
+      assert.deepEqual(after, expected, [star, id].join('/'));
     }
   }
 });

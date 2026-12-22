@@ -83,11 +83,6 @@
         "poison_cap": {"hp": 456, "str": 118, "mag": 111, "def": 12, "res": 15, "spd": 31, "actionCount": 1},
         "prank_pixie": {"hp": 355, "str": 76, "mag": 139, "def": 11, "res": 17, "spd": 40, "actionCount": 1},
         "wolf_pup": {"hp": 433, "str": 265, "mag": 146, "def": 13, "res": 14, "spd": 49, "actionCount": 1}
-      },
-      "elites": {
-        "goblin": {"hp": 2812, "str": 242, "mag": 133, "def": 36, "res": 25, "spd": 54, "actionCount": 2},
-        "slime": {"hp": 2155, "str": 205, "mag": 113, "def": 16, "res": 11, "spd": 55, "actionCount": 2},
-        "wolf_pup": {"hp": 2619, "str": 256, "mag": 141, "def": 18, "res": 19, "spd": 64, "actionCount": 2}
       }
     },
     {
@@ -122,10 +117,6 @@
         "wandering_armor": {"hp": 9781, "str": 1028, "mag": 565, "def": 77, "res": 47, "spd": 79, "actionCount": 3},
         "wind_spirit": {"hp": 1480, "str": 503, "mag": 915, "def": 27, "res": 51, "spd": 136, "actionCount": 1},
         "wisp_dragonfly": {"hp": 1020, "str": 328, "mag": 308, "def": 21, "res": 20, "spd": 112, "actionCount": 1}
-      },
-      "elites": {
-        "fort_bandit": {"hp": 4339, "str": 649, "mag": 357, "def": 31, "res": 34, "spd": 97, "actionCount": 2},
-        "goblin": {"hp": 4480, "str": 675, "mag": 371, "def": 37, "res": 24, "spd": 85, "actionCount": 2}
       }
     },
     {
@@ -168,8 +159,7 @@
         "rock_troll": {"hp": 2600, "str": 790, "mag": 435, "def": 62, "res": 35, "spd": 156, "actionCount": 1},
         "thunderbird": {"hp": 17321, "str": 1107, "mag": 2013, "def": 46, "res": 67, "spd": 125, "actionCount": 3},
         "wind_spirit": {"hp": 1590, "str": 646, "mag": 1174, "def": 27, "res": 51, "spd": 172, "actionCount": 1}
-      },
-      "elites": {}
+      }
     }
   ],
   "late_encounter_balance": [
@@ -221,8 +211,7 @@
         "map4_bounty_obsidurn": {"hp": 21161, "str": 1545, "mag": 854, "def": 111, "res": 58, "spd": 137, "actionCount": 3},
         "map4_obsid_quarn": {"hp": 3652, "str": 1944, "mag": 1069, "def": 111, "res": 56, "spd": 244, "actionCount": 2},
         "map4_obsid_sord": {"hp": 14666, "str": 2090, "mag": 987, "def": 92, "res": 43, "spd": 152, "actionCount": 2}
-      },
-      "elites": {}
+      }
     },
     {
       "star": 5, "baseRevision": 3, "revision": 4,
@@ -290,8 +279,7 @@
         "map5_trans_mill": {"hp": 3508, "str": 1769, "mag": 973, "def": 75, "res": 48, "spd": 266, "actionCount": 2},
         "map5_trans_orx": {"hp": 15271, "str": 2397, "mag": 1326, "def": 101, "res": 51, "spd": 181, "actionCount": 2},
         "map5_trans_voltis": {"hp": 4397, "str": 2947, "mag": 1621, "def": 51, "res": 51, "spd": 315, "actionCount": 2}
-      },
-      "elites": {}
+      }
     },
     {
       "star": 6, "baseRevision": 3, "revision": 4,
@@ -329,8 +317,7 @@
         "map5_tower_taldor": {"hp": 4010, "str": 1990, "mag": 1095, "def": 116, "res": 71, "spd": 273, "actionCount": 2},
         "map5_tower_volkrax": {"hp": 3776, "str": 2255, "mag": 1240, "def": 63, "res": 61, "spd": 333, "actionCount": 2},
         "map5_trans_voltis": {"hp": 3379, "str": 1990, "mag": 1096, "def": 56, "res": 49, "spd": 283, "actionCount": 2}
-      },
-      "elites": {}
+      }
     },
     {
       "star": 7, "baseRevision": 3, "revision": 4,
@@ -348,8 +335,7 @@
         "map5_null_orthez": {"hp": 25356, "str": 3562, "mag": 1959, "def": 86, "res": 91, "spd": 263, "actionCount": 2},
         "map5_null_rheza": {"hp": 5906, "str": 4505, "mag": 2478, "def": 64, "res": 68, "spd": 309, "actionCount": 2},
         "map5_null_zenrak": {"hp": 7038, "str": 4891, "mag": 2691, "def": 69, "res": 83, "spd": 440, "actionCount": 2}
-      },
-      "elites": {}
+      }
     }
   ],
   "late_encounter_updates": [
@@ -359,16 +345,14 @@
         "map4_den_rhodra": {"hp": 17102, "str": 2721, "mag": 1497, "def": 104, "res": 61, "spd": 216, "actionCount": 2},
         "map4_den_ohrun": {"hp": 17102, "str": 1838, "mag": 3475, "def": 59, "res": 95, "spd": 234, "actionCount": 2},
         "map4_den_baruk": {"hp": 16029, "str": 2354, "mag": 2141, "def": 80, "res": 71, "spd": 224, "actionCount": 2}
-      },
-      "elites": {}
+      }
     },
     {
       "star": 7, "baseRevision": 4, "revision": 5,
       "profiles": {
         "map4_future_berio": {"hp": 29020, "str": 2714, "mag": 5129, "def": 65, "res": 122, "spd": 275, "actionCount": 3},
         "map5_null_orthez": {"hp": 20285, "str": 3170, "mag": 1744, "def": 86, "res": 91, "spd": 263, "actionCount": 2}
-      },
-      "elites": {}
+      }
     },
     {
       "star": 1, "baseRevision": 4, "revision": 5,
@@ -380,11 +364,6 @@
         "map1_hill_crown_florula": {"hp": 3615, "str": 143, "mag": 321, "def": 19, "res": 28, "spd": 56, "actionCount": 3},
         "map1_old_road_knight": {"hp": 4690, "str": 324, "mag": 178, "def": 41, "res": 28, "spd": 46, "actionCount": 3},
         "map1_well_keeper": {"hp": 3881, "str": 228, "mag": 297, "def": 25, "res": 21, "spd": 47, "actionCount": 2}
-      },
-      "elites": {
-        "goblin": {"hp": 3374, "str": 277, "mag": 152, "def": 36, "res": 25, "spd": 54, "actionCount": 2},
-        "slime": {"hp": 3340, "str": 305, "mag": 168, "def": 16, "res": 11, "spd": 55, "actionCount": 2},
-        "wolf_pup": {"hp": 2776, "str": 267, "mag": 147, "def": 18, "res": 19, "spd": 64, "actionCount": 2}
       }
     },
     {
@@ -395,10 +374,6 @@
         "map2_catacombs_nox": {"hp": 7154, "str": 528, "mag": 960, "def": 35, "res": 60, "spd": 74, "actionCount": 2},
         "map2_catacombs_verm": {"hp": 6386, "str": 1038, "mag": 526, "def": 48, "res": 24, "spd": 78, "actionCount": 2},
         "wandering_armor": {"hp": 7531, "str": 858, "mag": 471, "def": 77, "res": 47, "spd": 79, "actionCount": 3}
-      },
-      "elites": {
-        "fort_bandit": {"hp": 5489, "str": 753, "mag": 414, "def": 31, "res": 34, "spd": 97, "actionCount": 2},
-        "goblin": {"hp": 7526, "str": 959, "mag": 527, "def": 37, "res": 24, "spd": 85, "actionCount": 2}
       }
     },
     {
@@ -412,8 +387,7 @@
         "map3_bounty_barl": {"hp": 12825, "str": 1246, "mag": 685, "def": 49, "res": 46, "spd": 112, "actionCount": 3},
         "map3_coral_shelka": {"hp": 15497, "str": 1703, "mag": 937, "def": 71, "res": 42, "spd": 101, "actionCount": 3},
         "map3_pearl_klav": {"hp": 13919, "str": 1613, "mag": 886, "def": 54, "res": 30, "spd": 108, "actionCount": 2}
-      },
-      "elites": {}
+      }
     },
     {
       "star": 4, "baseRevision": 3, "revision": 4,
@@ -428,8 +402,7 @@
         "map4_bounty_ashkarn": {"hp": 19272, "str": 1466, "mag": 1262, "def": 75, "res": 64, "spd": 141, "actionCount": 3},
         "map4_bounty_obsidurn": {"hp": 24229, "str": 1706, "mag": 943, "def": 111, "res": 58, "spd": 137, "actionCount": 3},
         "map4_obsid_sord": {"hp": 17306, "str": 2361, "mag": 1115, "def": 92, "res": 43, "spd": 152, "actionCount": 2}
-      },
-      "elites": {}
+      }
     },
     {
       "star": 5, "baseRevision": 4, "revision": 5,
@@ -448,8 +421,7 @@
         "map5_foundry_bastion": {"hp": 27544, "str": 1687, "mag": 1687, "def": 89, "res": 66, "spd": 165, "actionCount": 3},
         "map5_seal_gramus": {"hp": 15397, "str": 2041, "mag": 1996, "def": 81, "res": 79, "spd": 179, "actionCount": 2},
         "map5_trans_orx": {"hp": 21074, "str": 3053, "mag": 1689, "def": 101, "res": 51, "spd": 181, "actionCount": 2}
-      },
-      "elites": {}
+      }
     },
     {
       "star": 6, "baseRevision": 5, "revision": 6,
@@ -466,8 +438,7 @@
         "map5_core_lumegis": {"hp": 37126, "str": 1921, "mag": 3631, "def": 81, "res": 91, "spd": 214, "actionCount": 3},
         "map5_core_vertig": {"hp": 24945, "str": 2935, "mag": 1613, "def": 108, "res": 66, "spd": 206, "actionCount": 2},
         "map5_tower_arkon": {"hp": 37428, "str": 2721, "mag": 2475, "def": 86, "res": 69, "spd": 214, "actionCount": 3}
-      },
-      "elites": {}
+      }
     },
     {
       "star": 7, "baseRevision": 5, "revision": 6,
@@ -475,8 +446,7 @@
         "map4_future_berio": {"hp": 32793, "str": 2968, "mag": 5609, "def": 65, "res": 122, "spd": 275, "actionCount": 3},
         "map5_bounty_nullox": {"hp": 52486, "str": 3507, "mag": 6633, "def": 90, "res": 111, "spd": 282, "actionCount": 3},
         "map5_null_orthez": {"hp": 26269, "str": 3843, "mag": 2114, "def": 86, "res": 91, "spd": 263, "actionCount": 2}
-      },
-      "elites": {}
+      }
     }
   ],
   "encounter_stat_preview": [
@@ -1701,10 +1671,6 @@
       },
       "entry": {}
     },
-    "elite_rate": 0.06,
-    "elite_min_star": 2,
-    "elite_max_per_battle": 1,
-    "elite_max_per_run": 1,
     "bounty_quest_chance": 0.4,
     "bounty_chance_cap": 0.8,
     "expedition_fee_rate": 0.08,
@@ -2425,7 +2391,6 @@
     "bounty_kill_multiplier": 5
   },
   "stars": 12,
-  "elite": "★2以降の通常遭遇、1枠ごと6%の候補判定。1戦・1遠征とも最大1体。冠はappear_rateの重み。ボス/賞金首と同時出現しない。",
   "bounty": "無受注時はdrop_tablesの確率、対象の賞金首を受注中は40%。道中に1体。保証金は帰還/全滅で没収されない。",
   "learning": {
     "_note": "シミュレーターの学習モデル（sim/learn.py）。ゲームの実装は data/srs.json に従う",
