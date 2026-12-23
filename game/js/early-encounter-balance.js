@@ -51,20 +51,25 @@ export function usesGearGap(star) {
   return Number.isInteger(star) && star >= 2 && star <= 12;
 }
 
-// 装備不足だけを数える。強い部位で別の部位の不足は相殺できない。
+// 装備不足の段階ごとの直接攻撃係数。4★差以上は最後の値を使う。
+const WEAPON_FACTORS = [1, 1, 0.45, 0.20, 0.05];
+const ARMOR_FACTORS = [1, 1, 1.8, 3, 4];
+
+// 空欄は★1。上位装備で他部位の不足を相殺しない。
 function deficit(star, gearStar = 1) {
-  return Math.max(0, Math.min(2, star - gearStar));
+  return Math.max(0, Math.min(4, star - gearStar));
 }
 
-// 全編成共通。1★下までの装備は基礎性能の差だけで戦う。
 export function weaponStarFactor(star, weaponStar) {
-  return usesGearGap(star) && deficit(star, weaponStar) === 2 ? 0.02 : 1;
+  return usesGearGap(star) ? WEAPON_FACTORS[deficit(star, weaponStar)] : 1;
 }
 
 export function armorStarFactor(star, body, head, arm) {
   if (!usesGearGap(star)) return 1;
   const gap = (3 * deficit(star, body) + deficit(star, head) + deficit(star, arm)) / 5;
-  // 胴60%、頭と腕各20%。加重平均1を超える分だけ等倍から3倍へ幾何補間。
-  if (gap <= 1) return 1;
-  return gap === 2 ? 4.5 : 3 ** (gap - 1);
+  // 胴60%、頭・腕各20%。混在時は隣接する段階の間を幾何補間する。
+  const lower = Math.floor(gap);
+  const factor = ARMOR_FACTORS[lower];
+  if (gap === lower) return factor;
+  return factor * (ARMOR_FACTORS[lower + 1] / factor) ** (gap - lower);
 }

@@ -10,7 +10,7 @@ const data = await loadLiveData();
 
 test('更新途中の防具は1★差まで等倍。どの部位を更新しても被ダメージが増えない', () => {
   for (let star = 2; star <= 12; star++) {
-    const gear = [Math.max(1,star-2), star-1, star, star+1];
+    const gear = Array.from({ length: star + 1 }, (_, i) => i + 1);
     for (const body of gear) for (const head of gear) for (const arm of gear) {
       const slots = [body,head,arm];
       const original = armorStarFactor(star,...slots);
@@ -43,7 +43,7 @@ test('通常・強敵・中ボス・ボス・賞金首の編成で旧補正区�
   }
 });
 
-test('旧セーブの編成区分にかかわらず1★差の攻撃・被弾は同★と一致し、2★差も従来どおり', () => {
+test('旧セーブの編成区分にかかわらず1★差の攻撃・被弾は同★と一致し、2★差は旧区分に依存しない', () => {
   function exchange(star,band) {
     const game = createNewGame(data,defaultPartySpecs(data));
     game.party.length = 1;
