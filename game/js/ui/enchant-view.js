@@ -12,7 +12,7 @@ import {
   enchant, enchantFamilies, reroll, qualityCrystalBlockReason, singleSlotOptions, reenchantSlot,
   promotionQuote, promoteGearRarity, reforgeQuote, reforge, transferSourceBlockReason,
   transferableAffixKeys, affixTransferOptions, affixTransferQuote, transferAffix,
-} from '../workshop.js?v=crystal-reforge-1';
+} from '../workshop.js?v=dismantle-1';
 import { equipmentAffixRating } from './equipment-effect-display.js?v=gear12-1';
 import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { spriteIcon } from './item-icons.js?v=affix-transfer-1';
