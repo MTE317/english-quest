@@ -2,6 +2,8 @@ import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
 import { equipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
+import { baseStat, STAT_LABEL } from '../character.js?v=gear12-1';
+import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=mirage-1';
 import { GameSession } from '../save.js?v=save-v5-2';
@@ -170,6 +172,34 @@ function items() {
   return [back, itemShopWithWorkbench(data, g, itemShopSelection, act)];
 }
 
+function templeJobStats(member, job) {
+  const generation = memberCombatGeneration(data, member);
+  const stats = playerStatKeys(generation, Boolean(activeHealingGeneration(data)));
+  const candidate = { ...member, job: job.id };
+  const comparing = job.id !== member.job;
+  const currentName = data.jobsById.get(member.job).name;
+  return el('section', { class: 'temple-job-stats', 'aria-labelledby': 'temple-job-stats-title' },
+    el('h3', { id: 'temple-job-stats-title' }, 'ジョブの基礎能力値'),
+    el('p', { class: 'muted small' }, `${member.name}の現在レベル（Lv${member.lv}）で計算。装備・パッシブなどの補正は含みません。`),
+    el('table', { 'aria-labelledby': 'temple-job-stats-title' },
+      el('thead', {}, el('tr', {},
+        el('th', { scope: 'col' }, '能力'),
+        comparing ? el('th', { scope: 'col' }, currentName) : null,
+        el('th', { scope: 'col' }, job.name),
+        comparing ? el('th', { scope: 'col' }, '差') : null)),
+      el('tbody', {}, stats.map(stat => {
+        const before = Math.round(baseStat(data, member, stat, generation));
+        const after = comparing ? Math.round(baseStat(data, candidate, stat, generation)) : before;
+        const delta = after - before;
+        return el('tr', {},
+          el('th', { scope: 'row' }, STAT_LABEL[stat]),
+          comparing ? el('td', {}, before) : null,
+          el('td', {}, after),
+          comparing ? el('td', { class: delta > 0 ? 'gain' : delta < 0 ? 'loss' : null },
+            delta > 0 ? `+${delta}` : delta) : null);
+      }))));
+}
+
 function temple() {
   const g = session.game;
   templeMember = Math.max(0, Math.min(templeMember, g.party.length - 1));
@@ -237,7 +267,8 @@ function temple() {
     levelWarning ? el('p', { class: 'small' }, levelWarning) : null,
     paymentView,
     submit,
-    g.gold < fee ? el('p', { class: 'error small' }, '転職に必要なゴールドが足りません。') : null) : null;
+    g.gold < fee ? el('p', { class: 'error small' }, '転職に必要なゴールドが足りません。') : null,
+    templeJobStats(member, selected)) : null;
   return [
     el('h2', {}, '転職する仲間'),
     chooseMember,
