@@ -2,6 +2,7 @@ import {resolveF2} from './f2.js';
 import { equippedUltimateIds, ultimateSlotLimit } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { rankForFacilityLevel } from './facilities.js';
+import { jobMaterials } from './job-materials.js?v=temple-1';
 import { arenaJobsActive } from './arena-jobs.js?v=job-arena-2';
 import { goldJobUnlockActive, rankJobCandidates, rankJobOffering } from './temple.js?v=town-recovery-1';
 import { retuneSkill } from './skill-rulebook.js?v=mnd-healing-1';
@@ -444,12 +445,14 @@ export function jobWeightPlan(data, m, jobId) {
 }
 
 /** 旧シミュレーション・既存の低レベル呼出元用。町の転職は changeJobAndRecommend を使う。 */
-export function changeJob(data, game, index, jobId, {removeUids = []} = {}) {
+export function changeJob(data, game, index, jobId, {removeUids = [], materials} = {}) {
   const m = game.party[index];
   if (!availableJobs(data, game).some((j) => j.id === jobId)) throw new Error('そのジョブはまだ選べない');
   if (m.job === jobId) throw new Error('今のジョブと同じ');
   const fee = jobChangeFee(data, m, jobId);
   if (fee > 0 && (game.gold ?? 0) < fee) throw new Error('転職に必要なゴールドが足りません。');
+  const payment = jobMaterials(data, game, m, jobId, materials);
+  if (payment && !payment.ready) throw Error('転職に必要な魔素またはエッセンスが足りません。');
   const plan = jobWeightPlan(data, m, jobId);
   if (plan?.target.ok === false) {
     const approved = plan.removed.map(x=>x.uid);
@@ -468,6 +471,10 @@ export function changeJob(data, game, index, jobId, {removeUids = []} = {}) {
   reconcileOffhand(data, game, m);
   m.hp = Math.min(m.hp, maxHp(data, m));
   m.mp = Math.min(m.mp, maxMp(data, m));
+  for (const {id, need} of payment?.selected ?? []) {
+    game.storage.materials[id] -= need;
+    if (!game.storage.materials[id]) delete game.storage.materials[id];
+  }
   if (fee > 0) game.gold -= fee;
   return fee;
 }
@@ -483,7 +490,7 @@ export function jobChangeEquipmentLevelWarnings(data, member) {
 }
 
 /** 町の転職：全8枠を返却し、新職用のおまかせ装備と料金を一体で確定する。 */
-export function changeJobAndRecommend(data, game, index, jobId) {
+export function changeJobAndRecommend(data, game, index, jobId, materials) {
   const original = game.party[index];
   if (!original) throw new Error('転職する仲間がいません。');
   // 料金・ジョブ・装備はすべて作業コピーで処理し、途中の失敗を反映しない。
@@ -497,7 +504,7 @@ export function changeJobAndRecommend(data, game, index, jobId) {
   draft.storage.gear = pool;
   member.equip = Object.fromEntries(SLOTS.map(slot => [slot, null]));
   delete member.equipmentLocks; // 枠の固定だけ解除。装備個体の保護は維持。
-  const fee = changeJob(data, draft, index, jobId);
+  const fee = changeJob(data, draft, index, jobId, {materials});
   // 一時的に裸になったことでHP/MPを余計に減らさない。最後の構成でだけ上限を適用。
   member.hp = hp;
   member.mp = mp;
@@ -512,6 +519,7 @@ export function changeJobAndRecommend(data, game, index, jobId) {
     throw new Error('装備の移動を確認できません。');
   game.party[index] = member;
   game.storage.gear = draft.storage.gear;
+  game.storage.materials = draft.storage.materials;
   game.gold = draft.gold;
   return fee;
 }

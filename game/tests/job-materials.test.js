@@ -1,0 +1,106 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
+import { JOB_ARENA_TIERS, grantArenaJobs } from '../js/arena-jobs.js';
+import { jobMaterials } from '../js/job-materials.js';
+import { changeJobAndRecommend, changeJob, jobChangeFee } from '../js/growth.js';
+import { GameSession } from '../js/save.js';
+import { MemoryStorage } from './helpers.js';
+
+const data = await loadLiveData();
+const base = createNewGame(data, defaultPartySpecs(data));
+base.gold = 10000;
+for (const tier of JOB_ARENA_TIERS) grantArenaJobs(data, base, tier.id);
+const fresh = () => structuredClone(base);
+
+test('全42職の階級・素材・2系統を照合し、どちらを選んでも初回だけ徴収する', () => {
+  let jobs = 0;
+  for (const {rank, jobs: ids} of JOB_ARENA_TIERS) for (const id of ids) {
+    jobs++;
+    const quote = jobMaterials(data, base, base.party[0], id);
+    const count = [1,1,2,2,3][rank-1];
+    assert.equal(quote.mana[0].id, 'mana_star_' + rank);
+    assert.equal(quote.mana[0].need, count);
+    assert.equal(quote.essences.length, 2);
+    assert.notEqual(quote.essences[0].id, quote.essences[1].id);
+    for (const essence of quote.essences) {
+      assert.equal(data.essenceDefs.get(essence.id).essenceStage, Math.ceil(rank/2));
+      const g = fresh(), start = g.party[0].job;
+      g.storage.materials = {['mana_star_' + rank]:count, [essence.id]:1};
+      assert.equal(changeJobAndRecommend(data,g,0,id), 500);
+      assert.deepEqual(g.storage.materials, {});
+      assert.equal(g.gold, 9500);
+      assert.equal(jobChangeFee(data,g.party[1],id), 500);
+      assert.throws(() => changeJobAndRecommend(data,g,1,id), /魔素/);
+      assert.equal(changeJobAndRecommend(data,g,0,start), 0);
+      assert.equal(changeJobAndRecommend(data,g,0,id), 0);
+      assert.equal(g.gold, 9500);
+    }
+  }
+  assert.equal(jobs, 42);
+});
+
+test('基本職は初回500Gのみ。セーブの既得職も再転職無料', () => {
+  const g = fresh();
+  for (const j of data.jobs.filter(j => j.tier === 'base')) {
+    assert.equal(jobMaterials(data,g,g.party[0],j.id), null);
+  }
+  assert.equal(changeJobAndRecommend(data,g,0,'knight'),500);
+  g.party[0].visitedJobs.push('hero');
+  g.gold = 0;
+  normalizeGame(data,g);
+  assert.equal(changeJobAndRecommend(data,g,0,'hero'),0);
+});
+
+test('同等級の多い方を優先し、選択した上位素材だけ代用する。自動昇格なし', () => {
+  const g = fresh();
+  g.storage.materials = {mana_star_1:1, mana_star_2:3, essence_v2_light_1:1, essence_v2_life_1:3, essence_v2_light_2:5};
+  const q = jobMaterials(data,g,g.party[0],'paladin');
+  assert.deepEqual(q.selected.map(x => x.id), ['mana_star_1','essence_v2_life_1']);
+  changeJobAndRecommend(data,g,0,'paladin',{manaId:'mana_star_2',essenceId:'essence_v2_light_2'});
+  assert.deepEqual(g.storage.materials,{mana_star_1:1,mana_star_2:2,essence_v2_light_1:1,essence_v2_life_1:3,essence_v2_light_2:4});
+  delete g.storage.materials.mana_star_1;
+  assert.throws(() => changeJobAndRecommend(data,g,1,'paladin'),/足りません/);
+});
+
+test('下位・別系統・在庫不足・所持金不足では転職履歴・装備・支払いを変更しない', () => {
+  const g = fresh();
+  g.storage.materials = {mana_star_4:20,mana_star_5:3,essence_v2_light_2:9,essence_v2_light_3:1,essence_v2_dark_3:9};
+  function reject(choice) {
+    const before = structuredClone(g);
+    assert.throws(() => changeJobAndRecommend(data,g,0,'hero',choice), /素材|足りません/);
+    assert.deepEqual(g,before);
+    assert.throws(() => changeJob(data,g,0,'hero',{materials:choice}), /素材|足りません/);
+    assert.deepEqual(g,before);
+  }
+  reject({manaId:'mana_star_4'});
+  reject({essenceId:'essence_v2_light_2'});
+  reject({essenceId:'essence_v2_dark_3'});
+  g.gold = 499;
+  reject();
+  g.gold = 500;
+  g.storage.materials.mana_star_5 = 2;
+  reject();
+  g.storage.materials.mana_star_5 = 3;
+  delete g.storage.materials.essence_v2_light_3;
+  reject({essenceId:'essence_v2_light_3'});
+});
+
+test('保存失敗で支払いと転職が取り消され、保存成功時だけ再読込後も維持される', () => {
+  const storage = new MemoryStorage(), session = new GameSession({storage});
+  const g = fresh();
+  g.storage.materials = {mana_star_1:1,essence_v2_light_1:1};
+  session.startNew(g);
+  const before = structuredClone(session.game);
+  const pay = () => session.transactTown(game => changeJobAndRecommend(data,game,0,'paladin'));
+  storage.setItem = () => { throw Error('quota fixture'); };
+  assert.throws(pay, /保存/);
+  assert.deepEqual(session.game,before);
+  delete storage.setItem;
+  pay();
+  const saved = new GameSession({storage}).game;
+  assert.deepEqual(saved.storage.materials,{});
+  assert.equal(saved.party[0].job,'paladin');
+  assert.equal(saved.gold,9500);
+});

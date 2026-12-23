@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../verification/job-material-fixture.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { actionOptions, createBattle, makeEnemy, nextTurn, resolvePending, setPending } from '../js/battle.js';
@@ -10,6 +11,7 @@ const data=await loadLiveData();
 function setup({immune=[],seed=41}={}){
  const g=createNewGame(data,defaultPartySpecs(data)),m=g.party[0];
  g.unlockedJobs.push('archaeologist');g.gold=30000;m.equip={};
+ supplyJobMaterials(data,g,0,'archaeologist');
  changeJob(data,g,0,'archaeologist');m.lv=35;m.ap=500;
  const enemy={...makeEnemy(data,'slime'),immune};
  const b=createBattle(data,g,{enemies:[enemy],seed});

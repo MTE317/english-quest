@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../job-material-fixture.mjs';
 import assert from 'node:assert/strict';
 import { loadLiveData } from '../difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
@@ -22,6 +23,7 @@ for(const job of d.jobs){
    assert.equal(g.gold,firstVisit);
  }
  for(const slot in m.equip)m.equip[slot]=null;
+ supplyJobMaterials(d,g,0,job.id);
  if(m.job!==job.id)changeJob(d,g,0,job.id);
  m.ap=10000;
  const native=jobSkills(d,job.id,m).filter(s=>s.skillRefreshVersion);

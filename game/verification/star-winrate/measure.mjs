@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../job-material-fixture.mjs';
 // Verification only. Never imported by browser gameplay.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -117,6 +118,7 @@ export function fixture(d,p,{fixedGrowth=false,supplies="shop"}={}){
     for(const tier of JOB_ARENA_TIERS)grantArenaJobs(d,g,tier.id);
     for(const [i,s] of specs.entries())if(s.job!==g.party[i].job){
       g.party[i].equip=Object.fromEntries(Object.keys(g.party[i].equip).map(slot=>[slot,null]));
+      supplyJobMaterials(d,g,i,s.job);
       g.gold=1e9;changeJob(d,g,i,s.job);
     }
   }

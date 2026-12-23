@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../job-material-fixture.mjs';
 // Public-rule discrete audit. The earlier all50-loadout supplies only its pairing and action-target helpers.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -162,6 +163,7 @@ function fixture(id,cfg){
  for(const [i,m] of g.party.entries()){
   const j=i===slot?id:roster[i];
   m.equip=Object.fromEntries(Object.keys(m.equip).map(k=>[k,null]));
+  supplyJobMaterials(data,g,i,j);
   if(m.job!==j)changeJob(data,g,i,j);
   m.lv=cfg.level;m.ap=cfg.ap;
   outfit(g,m,cfg);skillsFor(m,i);m.hp=maxHp(data,m);m.mp=maxMp(data,m);

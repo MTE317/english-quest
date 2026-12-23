@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../job-material-fixture.mjs';
 // Run from the repository root. Set CHARACTER to the baseline checkout's game/js/character.js.
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
@@ -62,6 +63,7 @@ function setup(ids,index) {
     m.lv=star*10-(index%2?2:5);
     m.ap=spec.ap[star-1][2];
     for(const slot in m.equip)m.equip[slot]=null;
+    supplyJobMaterials(d,g,i,ids[i]);
     if(ids[i]!==m.job)changeJob(d,g,i,ids[i]);
     const catalog=jobSkills(d,m.job,m).sort((a,b)=>Number(a.kind==='passive')-Number(b.kind==='passive') || a.stage-b.stage);
     for(let step=0;step<200;step++){

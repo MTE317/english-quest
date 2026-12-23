@@ -1,0 +1,59 @@
+import { JOB_ARENA_TIERS, arenaJobsActive } from './arena-jobs.js?v=job-arena-2';
+import { hasVisitedJob } from './ap.js?v=skill-growth-2';
+import { manaMaterialId, DROP_REFRESH_MAX_STAR } from './drop-refresh-materials.js?v=gear12-1';
+import { essenceGrade, essenceGradeId, essenceGradeNames } from './essence-grades.js?v=essence-refresh-1';
+
+// 消費数と等級は解放した階級で固定。職ごとにどちらか一方を選べる。
+const manaCounts = [1, 1, 2, 2, 3];
+const families = {
+  paladin: ['light', 'life'], berserker: ['fire', 'beast_dragon'], samurai: ['thunder', 'humanoid_demon'],
+  gladiator: ['earth', 'humanoid_demon'], warrior_monk: ['life', 'earth'], elementalist: ['spirit', 'ice'],
+  shrine_maiden: ['light', 'spirit'], dancer: ['wind', 'wing_bug'], apothecary: ['life', 'water'],
+
+  dark_knight: ['dark', 'soul'], ninja: ['wind', 'dark'], assassin: ['dark', 'humanoid_demon'],
+  dragoon: ['beast_dragon', 'wind'], gunner: ['machine', 'thunder'], spellblade: ['thunder', 'spirit'],
+  witch: ['dark', 'spirit'], strategist: ['humanoid_demon', 'wind'], cook: ['fire', 'life'],
+
+  executioner: ['dark', 'beast_dragon'], bounty_hunter: ['humanoid_demon', 'machine'], pirate: ['water', 'wind'],
+  ascetic: ['earth', 'life'], hexer: ['soul', 'wing_bug'], onmyoji: ['light', 'spirit'],
+  summoner: ['spirit', 'wing_bug'], beastmaster: ['beast_dragon', 'life'], merchant: ['humanoid_demon', 'water'],
+
+  necromancer: ['soul', 'dark'], druid: ['life', 'spirit'], astrologer: ['light', 'wind'],
+  puppeteer: ['machine', 'soul'], jester: ['wing_bug', 'wind'], gambler: ['humanoid_demon', 'dark'],
+  alchemist: ['fire', 'water'], machinist: ['machine', 'thunder'], archaeologist: ['earth', 'spirit'],
+
+  hero: ['light', 'thunder'], demon_lord: ['dark', 'humanoid_demon'], sword_saint: ['wind', 'fire'],
+  sage: ['spirit', 'ice'], saint: ['life', 'light'], overlord: ['humanoid_demon', 'earth'],
+};
+
+/** 表示と確定で同じ在庫規則を使う。選択値から個数や系統を受け取らない。 */
+export function jobMaterials(data, game, member, jobId, choice = {}) {
+  if (!arenaJobsActive(data) || hasVisitedJob(member, jobId)) return null;
+  const tier = JOB_ARENA_TIERS.find(t => t.jobs.includes(jobId));
+  if (!tier) return null;
+  const rank = tier.rank, count = manaCounts[rank - 1], grade = essenceGrade(rank);
+  const row = (id, need) => {
+    const owned = game.storage.materials[id] ?? 0;
+    if (!Number.isSafeInteger(owned) || owned < 0) throw Error('転職素材の所持数が不正です。');
+    return { id, name: data.materials.get(id).name, need, owned, enough: owned >= need };
+  };
+  const mana = [row(manaMaterialId(rank), count)];
+  for (let s = rank + 1; s <= DROP_REFRESH_MAX_STAR; s++) {
+    const id = manaMaterialId(s);
+    if (game.storage.materials[id]) mana.push(row(id, count));
+  }
+  const essences = [];
+  for (let g = grade; g <= essenceGradeNames.length; g++) {
+    for (const family of families[jobId]) {
+      const id = essenceGradeId(family, g);
+      if (g === grade || game.storage.materials[id]) essences.push(row(id, 1));
+    }
+  }
+  const preferred = essences[1].owned > essences[0].owned ? essences[1] : essences[0];
+  const selected = [
+    mana.find(m => m.id === (choice.manaId ?? mana[0].id)),
+    essences.find(e => e.id === (choice.essenceId ?? preferred.id)),
+  ];
+  if (selected.some(m => !m)) throw Error('転職に使う素材を選び直してください。');
+  return { mana, essences, selected, ready: selected.every(m => m.enough) };
+}

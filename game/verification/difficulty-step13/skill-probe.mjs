@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../job-material-fixture.mjs';
 // Dedicated isolated fixtures, not natural progression and not player saves.
 // Probe native menu legality and resolver, then require observed effect evidence.
 import assert from 'node:assert/strict';
@@ -24,6 +25,7 @@ function setup(skill,level,{boss=false,seed=41}={}){
   g.gold=100000;
   if(m.job!==skill.job){
     for(const k of Object.keys(m.equip))m.equip[k]=null;
+    supplyJobMaterials(data,g,actor,skill.job);
     changeJob(data,g,actor,skill.job);
   }
   m.lv=35;m.ap=12000;
@@ -51,6 +53,7 @@ function setup(skill,level,{boss=false,seed=41}={}){
     }[skill.id];
     if(inherited){
       const learn=data.skills.get(inherited), equip=structuredClone(m.equip);
+      supplyJobMaterials(data,g,actor,learn.job);
       changeJob(data,g,actor,learn.job);
       if(!learnBlock(data,m,learn))learnSkill(data,m,learn.id);
       if(!m.learned.includes(learn.id))return {error:'could not learn legally inherited fixture skill'};
