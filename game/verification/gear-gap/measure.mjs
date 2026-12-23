@@ -20,19 +20,20 @@ import { apByLevel } from './earned-ap.mjs';
 const star = Number(process.argv[2]);
 const quality = process.argv[3] ?? 'common';
 const count = Number(process.argv[4] ?? 60);
-assert(Number.isInteger(star) && star>=1 && star<=7);
+assert(Number.isInteger(star) && star>=1 && star<=(earned ? 10 : 7));
 assert(['common','rare3'].includes(quality) && Number.isSafeInteger(count) && count>0);
 const data = liveStats(await loadLiveData());
 const rules = activeWorldEnemyCombatRules(data);
 spec.jobs = defaultPartySpecs(data).map(m=>m.job);
-const profile = profiles.find(p=>p.star===star && p.stage===1);
+// ★8以降も同じS1の設定を使い、育成記録がないLv71以上はLv70の予算で固定。
+const profile = earned ? {star, stage:1} : profiles.find(p=>p.star===star && p.stage===1);
 const parties = new Map();
 function party(lv, gear, arena) {
   const key = [lv, gear, arena].join(':');
   if (!parties.has(key)) {
     const rare = quality==='rare3';
     const {game,snapshot} = fixture(data, {
-      ...profile, ap:earned ? apByLevel[lv] : profile.ap, lv, offset:gear-star, rarities:[[rare?2:0,100]], enh:[rare?3:0], useful:rare?1:0,
+      ...profile, ap:earned ? apByLevel[Math.min(lv,apByLevel.length-1)] : profile.ap, lv, offset:gear-star, rarities:[[rare?2:0,100]], enh:[rare?3:0], useful:rare?1:0,
     }, {supplies:'starter-budget'});
     assert.deepEqual(game.party.map(m=>m.job), spec.jobs);
     for (const m of snapshot) {

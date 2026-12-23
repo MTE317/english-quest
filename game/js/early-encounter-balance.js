@@ -56,35 +56,15 @@ function deficit(star, gearStar = 1) {
   return Math.max(0, Math.min(2, star - gearStar));
 }
 
-// 1★不足の補正は開戦時の編成で固定。ボス系・闘技場と旧戦闘は従来値。
-// 通常編成の火力差を吸収する。未検証の★8以降は従来値を維持。
-const ordinaryArmor = { 2: 2.20, 3: 1.95, 4: 1.40, 5: 1.50, 6: 2.20, 7: 1.70 };
-const tough = { weapon: 0.90, armor: 1.09 };
-const standard = { weapon: 0.96, armor: 1.05 };
-
-export function oneStarBand(roles) {
-  if (roles.some(role => role !== 'normal' && role !== 'strong' && role !== 'midboss')) return 'standard';
-  return roles.includes('strong') || roles.includes('midboss') ? 'tough' : 'ordinary';
+// 全編成共通。1★下までの装備は基礎性能の差だけで戦う。
+export function weaponStarFactor(star, weaponStar) {
+  return usesGearGap(star) && deficit(star, weaponStar) === 2 ? 0.02 : 1;
 }
 
-function oneStarFactors(star, band) {
-  if (star > 7) return standard;
-  if (band === 'ordinary') return { weapon: 0.55, armor: ordinaryArmor[star] };
-  return band === 'tough' ? tough : standard;
-}
-
-export function weaponStarFactor(star, weaponStar, band) {
-  if (!usesGearGap(star)) return 1;
-  const gap = deficit(star, weaponStar);
-  if (gap === 1) return oneStarFactors(star, band).weapon;
-  return gap === 2 ? 0.02 : 1;
-}
-
-export function armorStarFactor(star, body, head, arm, band) {
+export function armorStarFactor(star, body, head, arm) {
   if (!usesGearGap(star)) return 1;
   const gap = (3 * deficit(star, body) + deficit(star, head) + deficit(star, arm)) / 5;
-  // 胴60%、頭と腕各20%。2★不足の3部位が揃った時のみ4.5倍。
-  if (gap === 2) return 4.5;
-  const one = oneStarFactors(star, band).armor;
-  return gap <= 1 ? one ** gap : one * (3 / one) ** (gap - 1);
+  // 胴60%、頭と腕各20%。加重平均1を超える分だけ等倍から3倍へ幾何補間。
+  if (gap <= 1) return 1;
+  return gap === 2 ? 4.5 : 3 ** (gap - 1);
 }
