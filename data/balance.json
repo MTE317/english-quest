@@ -1501,7 +1501,12 @@
       "map16_stone_gate": 21000,
       "map16_falling_steps": 30000,
       "map16_shadow_depths": 30000,
-      "map16_reversal_gate": 42000
+      "map16_reversal_gate": 42000,
+      "map17_sacred_garden": 60000,
+      "map17_wild_plains": 60000,
+      "map17_primeval_woods": 60000,
+      "map17_frost_field": 84000,
+      "map17_origin_tree": 84000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",

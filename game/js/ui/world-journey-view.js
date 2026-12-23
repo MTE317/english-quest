@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=gravis-1';
+import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=yggdra-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -38,6 +38,7 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
       : region === 15 && s.id === 'map_stone_16' ? { ...s, x: 0, y: 2 }
       : region === 16 && s.id === 'map_stone_16' ? { ...s, x: 1, y: 0 }
       : region === 16 && s.id === 'map_stone_18' ? { ...s, x: 2, y: 3 }
+      : region === 17 && s.id === 'map_stone_17' ? { ...s, x: 1, y: 0 }
       : region === 10 && s.id === 'map_stone_10' ? { ...s, x: 1, y: 0 }
       : region === 10 && s.id === 'map_stone_13' ? { ...s, x: 0, y: 1 }
       : region === 9 && s.id === 'map_stone_9' ? { ...s, x: 1, y: 0 }
@@ -47,7 +48,7 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
   const point = id => places.find(p => (p.key ?? p.id) === id);
   const position = p => ({ x: 100 + p.x * 190, y: 65 + (p.y + 1) * 95 });
   const edges = graph.edges.filter(e => point(e.from) && point(e.to));
-  const width = data.worldRoutes.layout ? 200 + 190 * Math.max(0, ...regionNodes.map(p => p.x), ...stones.map(p => [10,12,13,14,15,16].includes(region) ? point(p.id)?.x ?? 0 : p.x)) : 790;
+  const width = data.worldRoutes.layout ? 200 + 190 * Math.max(0, ...regionNodes.map(p => p.x), ...stones.map(p => [10,12,13,14,15,16,17].includes(region) ? point(p.id)?.x ?? 0 : p.x)) : 790;
   const top = places.length ? Math.min(...places.map(p => position(p).y)) - 65 : 0;
   const height = Math.max(225, ...places.map(p => position(p).y + 65 - top));
   const svg = svgElement('svg', { ...(data.worldRoutes.layout ? { class: 'journey-map-expanded' } : {}), viewBox: `0 ${top} ${width} ${height}`, role: 'img', 'aria-label': '発見した場所と道。金色は通った道、点線は未通過、赤は閉鎖中。' });

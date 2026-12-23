@@ -92,7 +92,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94],[16,26,82]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94],[16,26,82],[17,30,101]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -136,13 +136,25 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
       }
       const info=dropRefreshMonsterInfo(data,game,m,n.id).rewards[0];
       assert.ok(info.materials.some(r=>r.id==='mana_star_'+n.rank));
-      assert.ok(info.materials.some(r=>data.essenceDefs.get(r.id)?.essenceStage===Math.ceil(n.rank/2)));
+      assert.ok(info.materials.some(r=>data.essenceDefs.get(r.id)?.essenceStage===Math.min(5,Math.ceil(n.rank/2))));
       if(id.startsWith(prefix))for(const item of info.named)named.set(item.id,item.rate);
     }
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===16?{
+  assert.deepEqual(Object.fromEntries(named),region===17?{
+    map17_named_oren_spear:.05,
+    map17_named_valk_dagger:.05,
+    map17_named_kalem_bracelet:.05,
+    map17_named_filga_cloak:.05,
+    map17_named_celegriff_bow:.05,
+    map17_named_iltia_ring:.05,
+    map17_named_alegria_necklace:1,
+    map17_named_valgar_fist:.65,
+    map17_named_fernard_necklace:1,
+    map17_named_ilmera_great_shield:.45,
+    map17_named_arcelion_staff:.65
+  }:region===16?{
     map16_named_greno_spear:.05,
     map16_named_balka_bracelet:.05,
     map16_named_golze_hammer:.05,
@@ -255,7 +267,10 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===16?[
+  for(const [key,floors,prize,itemId] of region===17?[
+    ['106',[2,4],120000,'map17_named_alegria_necklace'],
+    ['109',[2,4],160000,'map17_named_fernard_necklace']
+  ]:region===16?[
     ['101',[2,4],36000,'map16_named_gargano_necklace']
   ]:region===15?[
     ['98',[3,5],68000,'map15_named_beligana_necklace']
@@ -449,7 +464,7 @@ test('樹海の転移石は最終勝利のみで開く。大迷宮の中ボス�
     }
     assert.equal(s.game.cleared[node.id],1);
     assert.equal(go(s,direction).stoneId,target);
-    assert.deepEqual(entry(s.game,target),key==='53'?['68']:[]);
+    assert.deepEqual(entry(s.game,target),key==='53'?['68']:['106']);
     returnToTown(data,s);
     assert.ok(new GameSession({storage}).game.worldJourney.stones.includes(target));
   }
@@ -557,7 +572,7 @@ test('塩原の再登場敵は図鑑IDを共有し、危険な状態異常を持
   }
 });
 
-test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫・アルケミア・グラヴィスの回復・障壁は対象の最大HPを基準に発動する', () => {
+test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫・アルケミア・グラヴィス・ユグドラの回復・障壁は対象の最大HPを基準に発動する', () => {
   for (const [key, casterId, friendId, rate] of [
     ['59','map8_minel','map8_holos',.16], ['60','map8_minel','map8_krum',.16],
     ['61','map8_orvan','map8_orda',.16], ['61','map8_cavalry',null,.12],
@@ -569,7 +584,9 @@ test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫・�
     ['87','map13_ryuen','map13_valt',.16], ['90','map14_lufe','map14_veg',.16],
     ['93','map14_erine','map14_astel',.18], ['95','map14_lamias','map14_areus',.16],
     ['99','map15_nomek','map15_garne',.16], ['99','map15_axion',null,.10],
-    ['102','map16_balkran',null,.10]
+    ['102','map16_balkran',null,.10], ['106','map17_ilva','map17_ceres',.18],
+    ['108','map17_yuric','map17_boldor',.18], ['109','map17_rayel','map17_filga',.16],
+    ['110','map17_yuric','map17_iltia',.18], ['110','map17_ilmera',null,.10]
   ]) {
     const game = fresh();
     const dungeonId = worldNode(data,key).id;
@@ -1327,4 +1344,77 @@ test('グラヴィスの岩機は高物防のゴーレム、石段は打撃、�
   const stats=e=>[e.monsterId,e.star,e.lv,e.maxHp,e.str,e.mag,e.def,e.res,e.spd];
   assert.deepEqual(stats(dragon('45')),stats(dragon('101')));
   assert.ok(live.monsters.get(sealed).dungeons.includes('map16_inverted_mesa'));
+});
+
+test('ユグドラの両入口で旧遠征からも★11・12に進み、神獣の苑からの三分岐と合流を記録する',()=>{
+  for(const [from,branch,key] of [['57','left','107'],['95','forward','108'],['57','right','109']]){
+    const {session:s,storage}=begin(from);
+    delete s.run.enemyStatRevisions[11];
+    delete s.run.enemyStatRevisions[12];
+    clear(s);
+    const stone=go(s,'forward').stoneId;
+    assert.equal(stone,'map_stone_17');
+    assert.deepEqual(entry(s.game,stone),['106']);
+    enterWorldFrontier(data,s,'map17_sacred_garden',s.run.worldVisit);
+    assert.equal(s.run.enemyStatRevisions[11],1);
+    clear(s);
+    go(s,branch);
+    assert.equal(s.run.dungeonId,worldNode(data,key).id);
+    if(key==='107')assert.equal(exitChoices(data,s.game,s.run).find(e=>e.to==='110').open,false);
+    clear(s);
+    assert.equal(s.run.bossDefeated,key==='107');
+    if(key==='109'){
+      assert.deepEqual(worldNode(data,key).exits,[]);
+    }else{
+      go(s,'forward');
+      assert.equal(s.run.dungeonId,'map17_origin_tree');
+      clear(s);
+    }
+    assert.equal(s.run.enemyStatRevisions[12],1);
+    returnToTown(data,s);
+    assert.ok(entry(new GameSession({storage}).game,stone).includes(key));
+  }
+});
+
+test('生命の根源樹は5戦目の中ボス後に6戦目で再開し、10戦目の創生獣を倒して初めて踏破する',()=>{
+  const {session,storage}=begin('110');
+  let s=session;
+  for(let floor=1;floor<=10;floor++){
+    assert.equal(s.run.floor,floor);
+    assert.ok(!s.run.bossDefeated && !s.game.cleared.map17_origin_tree);
+    startNextBattle(data,s);
+    const foes=s.run.battle.enemies;
+    assert.ok(foes.every(e=>e.star===12 && e.lv>=111 && e.lv<=120));
+    if(floor===5||floor===10)assert.deepEqual(foes.map(e=>e.monsterId),[floor===5?'map17_ilmera':'map17_arcelion']);
+    else assert.ok(foes.every(e=>!e.boss));
+    win(s);
+    if(floor===5){
+      s=new GameSession({storage});
+      normalizeGame(data,s.game,s.run);
+    }
+  }
+  assert.equal(s.run.state,'cleared');
+  assert.equal(s.game.cleared.map17_origin_tree,1);
+  assert.equal(s.game.catalog.defeats.map17_ilmera,1);
+  assert.equal(s.game.catalog.defeats.map17_arcelion,1);
+  returnToTown(data,s);
+  assert.ok(entry(new GameSession({storage}).game,'map_stone_17').includes('110'));
+});
+
+test('神獣の苑と万獣の原は単一種族、永霜の原野は全種が氷技を持ち、再登場個体は★別の能力を持つ',()=>{
+  for(const [key,type] of [['106','divine_beast'],['107','beast']]){
+    for(const {id} of worldNode(data,key).habitat)assert.deepEqual(data.monsters.get(id).types,[type]);
+  }
+  for(const {id} of worldNode(data,'109').habitat){
+    assert.ok(data.monsters.get(id).skillProfile.skills.some(s=>s.element==='ice'),id);
+  }
+  for(const id of ['ceres','arcelis','elgaia','boldor','yuric','orvina']){
+    const m=data.monsters.get('map17_'+id);
+    assert.equal(m.dungeons.length,2);
+    const pin={};
+    pinEnemyStatPreview(data,pin);
+    const live=worldDataForRun(data,pin);
+    const pair=m.dungeons.map(dungeonId=>makeEnemy(live,m.id,{dungeonId}));
+    assert.ok(pair[0].lv<=110 && pair[1].lv>110 && pair[1].maxHp>pair[0].maxHp);
+  }
 });
