@@ -1453,7 +1453,11 @@
       "map7_dream_garden": 15000,
       "map7_insect_nest": 15900,
       "map7_slime_cavern": 21000,
-      "map7_mycelium_maze": 42000
+      "map7_mycelium_maze": 42000,
+      "map8_salt_plain": 1500,
+      "map8_ghost_inn": 3000,
+      "map8_salt_crypt": 6000,
+      "map8_crystal_palace": 24000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",

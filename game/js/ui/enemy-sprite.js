@@ -244,6 +244,28 @@ const sprites = new Map([
   ['eq3_sealed_golem', new URL('../../assets/enemies/eq3_sealed_golem.png', import.meta.url).href],
   ['eq3_sealed_spirit', new URL('../../assets/enemies/eq3_sealed_spirit.png', import.meta.url).href],
   ['eq3_sealed_moth', new URL('../../assets/enemies/eq3_sealed_moth.png', import.meta.url).href],
+  ['map8_razek', new URL('../../assets/enemies/map8_razek.png', import.meta.url).href],
+  ['map8_salmo', new URL('../../assets/enemies/map8_salmo.png', import.meta.url).href],
+  ['map8_sarna', new URL('../../assets/enemies/map8_sarna.png', import.meta.url).href],
+  ['map8_holos', new URL('../../assets/enemies/map8_holos.png', import.meta.url).href],
+  ['map8_vile', new URL('../../assets/enemies/map8_vile.png', import.meta.url).href],
+  ['map8_minel', new URL('../../assets/enemies/map8_minel.png', import.meta.url).href],
+  ['map8_ravik', new URL('../../assets/enemies/map8_ravik.png', import.meta.url).href],
+  ['map8_krum', new URL('../../assets/enemies/map8_krum.png', import.meta.url).href],
+  ['map8_noxa', new URL('../../assets/enemies/map8_noxa.png', import.meta.url).href],
+  ['map8_nephess', new URL('../../assets/enemies/map8_nephess.png', import.meta.url).href],
+  ['map8_forno', new URL('../../assets/enemies/map8_forno.png', import.meta.url).href],
+  ['map8_salvan', new URL('../../assets/enemies/map8_salvan.png', import.meta.url).href],
+  ['map8_garm', new URL('../../assets/enemies/map8_garm.png', import.meta.url).href],
+  ['map8_morne', new URL('../../assets/enemies/map8_morne.png', import.meta.url).href],
+  ['map8_orda', new URL('../../assets/enemies/map8_orda.png', import.meta.url).href],
+  ['map8_sarva', new URL('../../assets/enemies/map8_sarva.png', import.meta.url).href],
+  ['map8_garem', new URL('../../assets/enemies/map8_garem.png', import.meta.url).href],
+  ['map8_alphes', new URL('../../assets/enemies/map8_alphes.png', import.meta.url).href],
+  ['map8_milva', new URL('../../assets/enemies/map8_milva.png', import.meta.url).href],
+  ['map8_orvan', new URL('../../assets/enemies/map8_orvan.png', import.meta.url).href],
+  ['map8_cavalry', new URL('../../assets/enemies/map8_cavalry.png', import.meta.url).href],
+  ['map8_terragal', new URL('../../assets/enemies/map8_terragal.png', import.meta.url).href],
   ['map7_polga', new URL('../../assets/enemies/map7_polga.png', import.meta.url).href],
   ['map7_milne', new URL('../../assets/enemies/map7_milne.png', import.meta.url).href],
   ['map7_film', new URL('../../assets/enemies/map7_film.png', import.meta.url).href],
@@ -321,7 +343,7 @@ export function monsterSpriteUrl(monsterId) {
 
 export function enemySpriteUrl(dungeonId, monsterId) {
   if (/^job_trial_(?:v2_)?[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
-  if (/^map[1-7]_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
+  if (/^map[1-8]_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 
@@ -349,6 +371,7 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
   map4_obsid_sord: 64, map4_flame_ignel: 64, map4_melt_volk: 64,
   map4_ridge_throm: 64, map4_den_rhodra: 64, map4_den_ohrun: 64,
   map4_bounty_ashkarn: 72, map4_bounty_obsidurn: 72, map4_bounty_stellar: 72, map4_bounty_kaized: 72,
+  map8_forno: 72, map8_salvan: 72, map8_cavalry: 64, map8_terragal: 72,
   map7_ragam: 72, map7_tirne: 72, map7_faremia: 72, map7_velgaza: 72,
   map7_molzea: 72, map7_kromil: 64, map7_micolard: 72,
   map6_gracil: 72, map6_valro: 72,
@@ -371,7 +394,7 @@ export function battleEnemyArt(dungeonId, enemy) {
   const size = nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', 'data-art-size': /^map[14567]_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
+    class: 'battle-enemy-sprite', 'data-art-size': /^map[145678]_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;

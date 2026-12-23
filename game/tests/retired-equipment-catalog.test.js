@@ -55,9 +55,9 @@ test('旧刻印・制作解放の表を分離し、現行装備・付与・調�
   assert.deepEqual(a,before);
 });
 
-test('全269階層・538ケースで現行装備ドロップと戦利品・強化見積が一致する',()=>{
+test('全289階層・578ケースで現行装備ドロップと戦利品・強化見積が一致する',()=>{
   const floors=current.dungeonFloors.filter(f=>current.worldRoutes.nodes.some(n=>n.id===f.dungeonId));
-  assert.equal(floors.length,269);
+  assert.equal(floors.length,289);
   const games=[fresh(current),fresh(legacy)];
   let gears=0;
   for(const row of floors)for(const seed of [192,217]){
@@ -76,7 +76,8 @@ test('全269階層・538ケースで現行装備ドロップと戦利品・強�
   assert.ok(gears>0);
 });
 
-test('現行エンチャント全再付与と分解の費用・結果・UID・取得素材が一致する',()=>{
+for (const [roll, expected] of [[0,1],[.999,0]]) {
+test(`現行エンチャント全再付与と分解の費用・結果・UID・取得素材が一致する（魔晶石${expected}個）`,()=>{
   const games=[fresh(current),fresh(legacy)],worlds=[current,legacy],results=[];
   for(const [i,data] of worlds.entries()){
     const game=games[i];game.gold=1000000;game.storage.materials.enchant_powder=1000;
@@ -89,13 +90,17 @@ test('現行エンチャント全再付与と分解の費用・結果・UID・�
     assert.equal(gear.uid,uid);assert.equal(gear.rarity,rarity);
     const paid=structuredClone(game.storage.materials),rolled=structuredClone(gear);
     const quote=bulkDismantleYield(data,[gear]);assert.equal(quote.powder,0);
-    dismantle(data,game,gear);
+    // 比較する両マスターで同じ抽選を使い、追加報酬の有無も照合する。
+    const crystal = quote.crystalRolls[0].id;
+    dismantle(data,game,gear,()=>roll);
+    assert.equal((game.storage.materials[crystal]??0)-(paid[crystal]??0),expected);
     assert.equal(game.storage.gear.length,0);
     assert.equal(game.storage.materials.enchant_powder,paid.enchant_powder);
     results.push({rolled,quote,gold:game.gold,materials:game.storage.materials});
   }
   assert.deepEqual(results[0],results[1]);
 });
+}
 
 test('v5の町・遠征中の旧記録だけを除去し、装備・戦闘・学習履歴を維持する',()=>{
   const storage=new MemoryStorage(),open=()=>new GameSession({storage,now:()=>1000});

@@ -90,7 +90,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -140,7 +140,11 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===7?{
+  assert.deepEqual(Object.fromEntries(named),region===8?{
+    map8_named_razek_charm:.05,map8_named_ravik_dagger:.05,map8_named_krum_bracelet:.05,
+    map8_named_garm_necklace:.05,map8_named_forno_cloak:1,map8_named_salvan_staff:.65,
+    map8_named_cavalry_spear:.45,map8_named_terragal_armor:.65
+  }:region===7?{
     map7_named_milne_charm:.05,map7_named_film_ring:.05,map7_named_nemura_necklace:.05,
     map7_named_solma_shield:.05,map7_named_leom_bracelet:.05,map7_named_helga_bow:.05,
     map7_named_ragam_heavy:1,map7_named_tirne_staff:.65,map7_named_faremia_charm:1,
@@ -153,7 +157,7 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===7?[
+  for(const [key,floors,prize,itemId] of region===8?[['59',[2,4],7500,'map8_named_forno_cloak']]:region===7?[
     ['52',[2,4],12000,'map7_named_ragam_heavy'],['54',[2,4],36000,'map7_named_faremia_charm']
   ]:[['46',[2,4],12000,'map6_named_valro_fang'],['49',[3,5],50000,'map6_named_guld_armor']]){
     const node=worldNode(data,key), option=node.bounties[0];
@@ -364,5 +368,105 @@ test('樹海の護衛と網脚のヴェラトは技ごとに物理属性を使�
     const monster = data.monsters.get(id);
     assert.equal(monster.attackElement, basic);
     assert.equal(monster.skillProfile.skills.find(a => a.id === id+'_burst').element, burst);
+  }
+});
+
+test('古い地下墓地から塩原へ進み、霊廟の最終戦に勝つと樹海へ続行できる', () => {
+  const {session:s,storage} = begin('05');
+  clear(s);
+  assert.equal(go(s,'left').stoneId,'map_stone_8');
+  assert.deepEqual(entry(s.game,'map_stone_8'),['58']);
+  enterWorldFrontier(data,s,worldNode(data,'58').id,s.run.worldVisit);
+  clear(s);
+  go(s,'forward');
+  assert.equal(s.run.dungeonId,'map8_salt_crypt');
+  assert.equal(exitChoices(data,s.game,s.run).find(e=>e.direction==='left').open,false);
+  clear(s);
+  assert.equal(go(s,'left').stoneId,'map_stone_7');
+  const saved = new GameSession({storage});
+  normalizeGame(data,saved.game,saved.run);
+  enterWorldFrontier(data,saved,worldNode(data,'52').id,saved.run.worldVisit);
+  assert.equal(saved.run.dungeonId,'map7_spore_woods');
+  clear(saved);
+  returnToTown(data,saved);
+  assert.deepEqual(entry(saved.game,'map_stone_8'),['58','60']);
+  assert.deepEqual(entry(saved.game,'map_stone_7'),['52']);
+});
+
+test('塩原の左は亡霊の宿場経由で霊廟に合流、右は地層宮の4戦目で中断しても8戦目まで未踏破', () => {
+  const {session:inn} = begin('58');
+  clear(inn);
+  go(inn,'left');
+  assert.equal(inn.run.dungeonId,'map8_ghost_inn');
+  clear(inn);
+  go(inn,'forward');
+  assert.equal(inn.run.dungeonId,'map8_salt_crypt');
+
+  const {session,storage} = begin('58');
+  let s = session;
+  clear(s);
+  go(s,'right');
+  const node = worldNode(data,'61');
+  assert.equal(s.run.dungeonId,node.id);
+  for (let f=1; f<=8; f++) {
+    assert.equal(s.game.cleared[node.id],undefined);
+    startNextBattle(data,s);
+    if (f===4 || f===8) {
+      s = new GameSession({storage});
+      normalizeGame(data,s.game,s.run);
+      const [enemy] = s.run.battle.enemies;
+      assert.equal(enemy.monsterId,f===4?'map8_cavalry':'map8_terragal');
+      assert.equal(enemy.star,8);
+    }
+    win(s);
+  }
+  assert.equal(s.game.cleared[node.id],1);
+  returnToTown(data,s);
+  assert.deepEqual(entry(s.game,'map_stone_8'),['58','61']);
+});
+
+test('塩原の再登場敵は図鑑IDを共有し、危険な状態異常を持つ通常敵を重ねない', () => {
+  const stats = data.encounterStatPreview;
+  const levels = (id,stars) => stars.map(star=>stats.revisions.get(star+':'+stats.active[star]).get(id).level);
+  assert.deepEqual(levels('cave_rat',[1,2]),[3,12]);
+  assert.deepEqual(levels('eq3_road_wisp',[1,2,3]),[3,11,23]);
+  for (const node of data.worldRoutes.nodes.filter(n=>n.region===8)) {
+    for (const section of node.sections) for (const pattern of section.formation.patterns) {
+      const pack = pattern.enemies.map(id=>data.monsters.get(id));
+      if (node.key==='59') assert.ok(pack.every(m=>m.types.includes('ghost')));
+      const control = pack.filter(m=>m.skillProfile.skills.some(a=>['petrify','curse'].includes(a.status)));
+      assert.ok(control.length<=1,pattern.id);
+      for (const m of control) for (const skill of m.skillProfile.skills.filter(a=>a.status==='petrify')) {
+        assert.equal(skill.targets,1);
+        assert.equal(skill.maxUses,1);
+        assert.ok(skill.when.fromRound>=2);
+      }
+    }
+  }
+});
+
+test('塩原の灯宿の回復と、白棺・埋葬騎兵の障壁は対象の最大HPを基準に発動する', () => {
+  for (const [key, casterId, friendId, rate] of [
+    ['59','map8_minel','map8_holos',.16], ['60','map8_minel','map8_krum',.16],
+    ['61','map8_orvan','map8_orda',.16], ['61','map8_cavalry',null,.12]
+  ]) {
+    const game = fresh();
+    const dungeonId = worldNode(data,key).id;
+    const caster = makeEnemy(data,casterId,{dungeonId,boss:!friendId});
+    const target = friendId ? makeEnemy(data,friendId,{dungeonId}) : caster;
+    const before = target.hp = Math.floor(target.maxHp / 2);
+    const support = caster.skillProfile.skills.find(a=>a.kind==='heal'||a.kind==='barrier');
+    caster.skillProfile.skills = [support];
+    const battle = createBattle(data,game,{enemies:friendId?[caster,target]:[caster],seed:917});
+    battle.round = 1;
+    battle.queue = [{side:'enemy',i:0},{side:'ally',i:0}];
+    nextTurn(data,game,battle);
+    const amount = Math.round(target.maxHp * rate);
+    if (support.kind==='heal') assert.equal(target.hp, before + amount);
+    else {
+      assert.equal(target.buffs.barrier[0], amount);
+      assert.ok(target.buffs.barrier[1]>0);
+    }
+    assert.equal(caster.mp, caster.maxMp - support.mp);
   }
 });
