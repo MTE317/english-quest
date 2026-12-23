@@ -963,18 +963,19 @@ ${preview}`)) return;
     const preview = el('p', { class: 'small muted' });
     const target = el('select', {class:'select','aria-label':'全再付与の指定対象'});
     const resolve = confirmedGear(item);
+    const insufficient = g.gold < price || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < powder;
     const submit = btn('すべて再抽選する', () => {
       const id = materialSelect.value, focusId = target.value;
       if (item.rerollAffixKey && !confirm('全枠を引き直し、個別再付与の枠固定を解除しますか？')) return;
       act(game => enchant(data, game, resolve(game), id, rng(), focusId));
-    });
+    }, insufficient);
     const showPreview = () => {
       const material = data.materials.get(materialSelect.value);
       const preferred = material ? enchantFamilies(data, def, material) : [];
       const focusId = target.value;
       const count = focusId ? focus.focusCount : 1;
       const shortage = material && (g.storage.materials[material.id] ?? 0) < count;
-      submit.disabled = g.gold < price || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < powder ||
+      submit.disabled = insufficient ||
         Boolean(shortage || (material && !preferred.length && !focusId));
       // Show the newly available proc and MND before the list truncates at five effects.
       // Display order is independent of the actual weighted roll.

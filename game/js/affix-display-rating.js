@@ -1,5 +1,5 @@
 import { rarityFirstGear, rarityFirstQuality } from './rarity-first.js?v=ultimate-rarity-2';
-import { AFFIX_V2, affixNumericRule, affixV2CommonBasis } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
+import { AFFIX_V2, affixNumericRule, affixV2CommonBasis } from './affix-rulebook-v2.js?v=enchant-b-1';
 
 const TIERS = [
   [0, 'common'],

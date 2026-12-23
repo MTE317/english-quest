@@ -4,7 +4,7 @@ import { skillRefreshJobGrades, skillRefreshVersion } from './skill-refresh.js';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { rarityFirstGear } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=gear12-1';
-import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
+import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=enchant-b-1';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { design, equippedProficiency } from './f2.js';
 import { roleScore, skillProfile } from './recommendation-roles.js';

@@ -1,4 +1,4 @@
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
 import { affixSum } from './character.js?v=gear12-1';
 
 export const affixBattleV2 = (data, battle) => usesAffixV2(data, battle.affixRulesGeneration ?? 0);
