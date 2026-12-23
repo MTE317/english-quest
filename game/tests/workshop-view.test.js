@@ -26,6 +26,8 @@ class Element {
   set value(v) { this.attrs.value = String(v); }
   get value() { return this.attrs.value ?? this.children.find(n => n.tag === 'option')?.value ?? ''; }
   get textContent() { return this.text + this.children.map(n => n.textContent).join(''); }
+  showModal() { this.open = true; }
+  close() { this.open = false; }
   querySelector() { return null; }
   click() { if (!('disabled' in this.attrs)) this.events.click?.(); }
 }
@@ -155,15 +157,16 @@ test('不足時はボタン無効・表示後の残高不足でも支払いや�
 
 test('強化は従来どおり一生成器、分解は確認後に一度だけ還元する', () => fixture(({game,gear,view,button,calls}) => {
   const gold=game.gold;button(view({tab:'gear',gear:gear.uid}),'強化する').click();assert.equal(calls(),1);assert.equal(gear.enh,1);assert.equal(game.gold,gold-150);assert.equal(game.storage.materials.enhancement_stone_1??0,2);
-  let root=view({tab:'dismantle',gear:gear.uid});globalThis.confirm=()=>false;const before=structuredClone(game);button(root,/^分解する/).click();assert.deepEqual(game,before);
-  const dismantleButton = button(root, /^分解する/);
-  assert.doesNotMatch(dismantleButton.textContent, /エンチャント粉/);
-  globalThis.confirm = message => {
-    assert.doesNotMatch(message, /エンチャント粉/);
-    return true;
-  };
+  const root = view({ tab: 'dismantle', gear: gear.uid });
+  const before = structuredClone(game);
+  const dismantleButton = button(root, '分解する');
+  dismantleButton.click();
+  assert.doesNotMatch(nodes(root).find(n => n.tag === 'dialog').textContent, /エンチャント粉/);
+  button(root, 'キャンセル').click();
+  assert.deepEqual(game, before);
   const fragment = stoneFragmentId(STONE_STAGES.indexOf(dismantleFragment(data, gear)) + 1);
   dismantleButton.click();
+  button(root, '1個を分解する').click();
   assert.equal(game.storage.gear.length, 0);
   assert.equal(game.storage.materials.enchant_powder, 40);
   assert.equal(game.storage.materials[fragment], 1);
@@ -385,7 +388,9 @@ test('旧制作プロファイルでは解放した装備を工房Lv1で素材�
     assert.ok(effectRows.every(row => row.children[0].attrs.class === 'equipment-effect-label'));
     assert.match(gearTab.textContent, /エンチャント\s*3個/);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
-    button(view({ tab: 'dismantle', gear: gear.uid }), /分解する/).click();
+    const salvage = view({ tab: 'dismantle', gear: gear.uid });
+    button(salvage, '分解する').click();
+    button(salvage, '1個を分解する').click();
     assert.equal(game.storage.materials.essence_humanoid_demon_1, undefined);
     assert.equal(game.gold, 2900);
     assert.equal(reload(game).storage.materials.essence_humanoid_demon_1, undefined);
@@ -663,4 +668,44 @@ test('両手武器はサブ枠から選んでも同じ個体だけを一度強�
   const after = view(state);
   const hands = nodes(after).filter(n => ['weapon','offhand'].includes(n.attrs['data-slot']));
   assert.ok(hands.every(n => n.textContent.includes('+1')));
+}));
+
+test('すべて分解は条件とページをまたぎ、保存後の入手分だけを一度表示する', () => fixture(({game, gear, button}) => {
+  const selection = { tab: 'dismantle', bulkStars: [1], bulkRarities: ['common'] };
+  const locked = makeGear(game, gear.id, { rarity: 'epic' });
+  locked.locked = true;
+  game.storage.gear.push(locked);
+  for (let i = 0; i < 50; i++) game.storage.gear.push(makeGear(game, gear.id, { rarity: 'common' }));
+  gear.enh = 2;
+  gear.craftPaidMaterials = { slime_mat: 6 };
+  game.storage.materials.slime_mat = 7;
+  const before = structuredClone(game);
+  const draw = () => workshopView(data, game, (apply, afterSave) => {
+    apply(game);
+    assert.equal(selection.dismantled, undefined);
+    afterSave();
+  }, null, selection);
+  const root = draw();
+  const dialog = nodes(root).find(n => n.tag === 'dialog');
+  const all = button(root, 'すべて分解（51個）');
+  all.click();
+  assert.ok(dialog.open);
+  assert.match(dialog.textContent, /強化済み1個/);
+  button(dialog, 'キャンセル').click();
+  assert.deepEqual(game, before);
+  all.click();
+  const submit = button(dialog, '51個を分解する');
+  submit.click();
+  submit.click();
+  assert.deepEqual(game.storage.gear, [locked]);
+  assert.deepEqual(game.party, before.party);
+  assert.equal(game.storage.materials.slime_mat, 10);
+  const next = draw();
+  const result = nodes(next).find(n => n.tag === 'dialog');
+  assert.match(result.textContent, /装備51個を分解しました/);
+  assert.equal(nodes(result).find(n => n.attrs['data-material'] === 'slime_mat').children.at(-1).textContent, '+3');
+  assert.doesNotMatch(result.textContent, /追加抽選|%/);
+  assert.ok('disabled' in button(next, 'すべて分解（0個）').attrs);
+  assert.doesNotMatch(draw().textContent, /分解完了/);
+  assert.deepEqual(reload(game).storage, game.storage);
 }));

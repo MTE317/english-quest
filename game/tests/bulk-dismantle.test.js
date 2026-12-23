@@ -65,3 +65,22 @@ test('対象がないときは在庫を変えずにエラー', () => {
   assert.throws(() => dismantleMany(data, game, { stars: [9], rarities: ['common'] }), /条件に合う装備/);
   assert.deepEqual(game.storage, before);
 });
+
+test('全件分解は強化・等級を問わず、保護中と装備中のUIDを除外し、確認後の対象変更を拒否する', () => {
+  const { game, items } = setup();
+  items.r2.locked = true;
+  game.party[0].equip.weapon = structuredClone(items.c1);
+  const all = { all: true };
+  const targets = bulkDismantleTargets(data, game, all);
+  assert.deepEqual(targets, [items.c1b, items.u1, items.c2, items.e1, items.uq1]);
+  const expected = { ...bulkDismantleYield(data, targets), uids: targets.map(g => g.uid) };
+  items.e1.locked = true;
+  const before = structuredClone(game);
+  assert.throws(() => dismantleMany(data, game, all, expected), /変わりました/);
+  assert.deepEqual(game, before);
+  items.e1.locked = false;
+  dismantleMany(data, game, all, expected);
+  assert.deepEqual(game.storage.gear, [items.c1, items.r2]);
+  assert.deepEqual(game.party, before.party);
+  assert.deepEqual(bulkDismantleTargets(data, game, all), []);
+});
