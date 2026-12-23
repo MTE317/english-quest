@@ -1,5 +1,5 @@
 import { effectiveSkill, learnedSkillLevel, skillMaxLevel } from '../growth.js?v=gear12-1';
-import { skillMp } from '../battle.js?v=mirage-1';
+import { skillMp } from '../battle.js?v=vena-1';
 import { upgradeLabels } from './skill-upgrade-labels.js';
 import { el } from '../dom.js?v=skill-growth-2';
 

@@ -90,7 +90,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -140,7 +140,19 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===10?{
+  assert.deepEqual(Object.fromEntries(named),region===11?{
+    map11_named_rimux_charm:.05,
+    map11_named_vermil_cloak:.05,
+    map11_named_narvi_dagger:.05,
+    map11_named_polune_bow:.05,
+    map11_named_zelios_bracelet:.05,
+    map11_named_carnos_ring:.05,
+    map11_named_grave_great_shield:1,
+    map11_named_luvora_staff:.65,
+    map11_named_gloria_spear:1,
+    map11_named_meltina_necklace:.45,
+    map11_named_centra_heavy_body:.65
+  }:region===10?{
     map10_named_serena_charm:.05,
     map10_named_colume_shield:.05,
     map10_named_volna_cloak:.05,
@@ -177,7 +189,9 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===10?[['68',[2,4],18000,'map10_named_vilmi_ring']]:region===9?[
+  for(const [key,floors,prize,itemId] of region===11?[
+    ['74',[2,4],18000,'map11_named_grave_great_shield'],['77',[2,4],50000,'map11_named_gloria_spear']
+  ]:region===10?[['68',[2,4],18000,'map10_named_vilmi_ring']]:region===9?[
     ['62',[2,3],7500,'map9_named_calvi_bow'],['65',[2,4],36000,'map9_named_reivo_sword']
   ]:region===8?[['59',[2,4],7500,'map8_named_forno_cloak']]:region===7?[
     ['52',[2,4],12000,'map7_named_ragam_heavy'],['54',[2,4],36000,'map7_named_faremia_charm']
@@ -467,14 +481,15 @@ test('塩原の再登場敵は図鑑IDを共有し、危険な状態異常を持
   }
 });
 
-test('塩原・群島・鏡界の回復・障壁は対象の最大HPを基準に発動する', () => {
+test('塩原・群島・鏡界・生体迷宮の回復・障壁は対象の最大HPを基準に発動する', () => {
   for (const [key, casterId, friendId, rate] of [
     ['59','map8_minel','map8_holos',.16], ['60','map8_minel','map8_krum',.16],
     ['61','map8_orvan','map8_orda',.16], ['61','map8_cavalry',null,.12],
     ['63','map9_ecrio',null,.16], ['64','map9_albar','map9_zephari',.18],
     ['64','map9_lapil','map9_elyua',.16], ['65','map9_nagua','map9_nork',.16],
     ['66','map9_ariela','map9_argon',.18], ['71','map10_parche','map10_luxid',.16],
-    ['71','map10_mariam','map10_meitel',.18], ['72','map10_tiel','map10_arme',.18]
+    ['71','map10_mariam','map10_meitel',.18], ['72','map10_tiel','map10_arme',.18],
+    ['77','map11_carne','map11_granne',.18], ['79','map11_carne','map11_gilza',.18]
   ]) {
     const game = fresh();
     const dungeonId = worldNode(data,key).id;
@@ -677,4 +692,68 @@ test('裂鏡の剣殿の中ボスは4戦目。再開して7戦目の武王を倒
   }
   assert.equal(s.run.state,'cleared');
   assert.equal(s.game.cleared.map10_sword_palace,1);
+});
+
+test('海王の宮殿と潮紋の水路からヴェナに入り、脈水の洞道を踏破してグラヴィスを開く',()=>{
+  for(const [key,dir] of [['26','forward'],['63','left']]){
+    const {session:s,storage}=begin(key);
+    clear(s);
+    const stone=go(s,dir).stoneId;
+    assert.equal(stone,'map_stone_11');
+    assert.deepEqual(entry(s.game,stone),['74']);
+    enterWorldFrontier(data,s,'map11_pulsing_shell',s.run.worldVisit);
+    clear(s);
+    go(s,'forward');
+    assert.equal(s.run.dungeonId,'map11_tidal_tunnel');
+    for(const dir of ['left','forward'])assert.equal(exitChoices(data,s.game,s.run).find(e=>e.direction===dir).open,false);
+    clear(s);
+    assert.equal(go(s,'left').stoneId,'map_stone_16');
+    returnToTown(data,s);
+    const saved=new GameSession({storage});
+    assert.deepEqual(entry(saved.game,stone),['74','76']);
+    assert.ok(saved.game.worldJourney.stones.includes('map_stone_16'));
+  }
+});
+
+test('ヴェナの全分岐・温室の植物・拒魔の隔壁の魔法防御と各地点の敵レベルを確認',()=>{
+  for(const [from,dir,to] of [['74','left','75'],['74','right','79'],['75','left','77'],
+    ['75','forward','78'],['76','forward','77'],['77','forward','78']]){
+    const {session:s}=begin(from);
+    clear(s);
+    go(s,dir);
+    assert.equal(s.run.dungeonId,worldNode(data,to).id);
+  }
+  for(const {id} of worldNode(data,'77').habitat) assert.deepEqual(data.monsters.get(id).types,['plant']);
+  const pin={};
+  pinEnemyStatPreview(data,pin);
+  const live=worldDataForRun(data,pin);
+  for(const node of data.worldRoutes.nodes.filter(n=>n.region===11)){
+    for(const id of node.pool){
+      const enemy=makeEnemy(live,id,{dungeonId:node.id});
+      assert.equal(enemy.star,node.rank,id);
+      assert.ok(enemy.lv>node.rank*10-10 && enemy.lv<=node.rank*10,id);
+      if(node.key==='78')assert.ok(enemy.res>enemy.def,id);
+    }
+  }
+});
+
+test('生命の培養殿は5戦目の中ボスを倒して再開しても、9戦目の勝利までネクロディアへ進めない',()=>{
+  const {session,storage}=begin('79');
+  let s=session;
+  for(let f=1;f<=9;f++){
+    assert.equal(s.run.bossDefeated,false);
+    assert.ok(!s.game.cleared.map11_genesis_chamber);
+    assert.ok(!s.game.worldJourney.stones.includes('map_stone_18'));
+    assert.equal(exitChoices(data,s.game,s.run).find(e=>e.to==='map_stone_18').open,false);
+    startNextBattle(data,s);
+    const bosses=s.run.battle.enemies.filter(e=>e.boss).map(e=>e.monsterId);
+    assert.deepEqual(bosses,f===5?['map11_meltina']:f===9?['map11_centra']:[]);
+    win(s);
+    s=new GameSession({storage});
+    normalizeGame(data,s.game,s.run);
+  }
+  assert.equal(s.run.state,'cleared');
+  assert.equal(s.game.cleared.map11_genesis_chamber,1);
+  assert.equal(go(s,'forward').stoneId,'map_stone_18');
+  assert.ok(new GameSession({storage}).game.worldJourney.stones.includes('map_stone_18'));
 });

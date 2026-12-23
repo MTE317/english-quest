@@ -1469,7 +1469,13 @@
       "map10_black_chapel": 15000,
       "map10_twin_temple": 21000,
       "map10_fairy_grove": 30000,
-      "map10_sword_palace": 42000
+      "map10_sword_palace": 42000,
+      "map11_pulsing_shell": 8700,
+      "map11_vein_corridor": 11400,
+      "map11_tidal_tunnel": 15000,
+      "map11_predator_house": 21000,
+      "map11_magic_wall": 30000,
+      "map11_genesis_chamber": 42000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",
