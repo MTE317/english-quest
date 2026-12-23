@@ -1,5 +1,5 @@
 import { effectiveSkill, learnedSkillLevel, skillMaxLevel, learnBlock, upgradeSkillBlock,
-  skillWeaponBlock, learnAndEquipSkill, upgradeSkill } from './growth.js?v=gear12-1';
+  skillWeaponBlock, learnAndEquipSkill, upgradeSkill } from './growth.js?v=auto-1';
 import { refreshSkillAvailable } from './skill-refresh.js';
 import { skillLoadoutKind, isSkillEquipped } from './ui/skill-presentation.js?v=gear12-1';
 import { skillSummary } from './skill-effects.js?v=skill-copy-2';

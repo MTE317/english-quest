@@ -111,6 +111,7 @@ test('下位・別系統・在庫不足・所持金不足では転職履歴・�
   g.gold = 499;
   reject();
   g.gold = 500;
+  g.storage.materials.mana_star_4 = 4;
   g.storage.materials.mana_star_5 = 4;
   reject();
   g.storage.materials.mana_star_5 = 5;
@@ -137,4 +138,22 @@ test('保存失敗で支払いと転職が取り消され、保存成功時だ�
   assert.deepEqual(saved.storage.materials,{});
   assert.equal(saved.party[0].job,'paladin');
   assert.equal(saved.gold,9500);
+});
+
+test('初回転職は下級を合算して同級を補い、内訳変更・上位の自動消費を防ぐ', () => {
+  const g = fresh();
+  g.storage.materials = {mana_star_3:6, mana_star_4:4, mana_star_5:5, mana_star_6:9, essence_v2_light_3:2};
+  const q = jobMaterials(data,g,g.party[0],'hero');
+  assert.ok(q.ready);
+  assert.deepEqual(q.manaPayment,{mana_star_3:5,mana_star_4:4,mana_star_5:4});
+  const choice = {expectedManaPayment:q.manaPayment};
+  g.storage.materials.mana_star_3 = 4;
+  const before = structuredClone(g);
+  assert.throws(() => changeJobAndRecommend(data,g,0,'hero',choice),/消費内容/);
+  assert.deepEqual(g,before);
+  g.storage.materials.mana_star_3 = 6;
+  changeJobAndRecommend(data,g,0,'hero',choice);
+  assert.deepEqual(g.storage.materials,{mana_star_3:1,mana_star_5:1,mana_star_6:9});
+  g.storage.materials.essence_v2_light_3 = 2;
+  assert.throws(() => changeJobAndRecommend(data,g,1,'hero'),/足りません/);
 });

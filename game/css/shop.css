@@ -147,10 +147,6 @@
 @media (max-width: 540px) {
   .quest-ui .item-shop-services > .section-tabs:has(#item-shop-tab-mana) { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-.mana-exchange { display:grid; gap:12px; }
-.mana-exchange .row { flex-wrap:wrap; }
-.mana-exchange select { max-width:100%; }
-.mana-exchange input { width:6em; }
 .item-shop-service-content { min-width:0; }
 .item-shop-service-content > .shop-view > div > .shop-tabs:first-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:360px; gap:6px; margin:0 0 12px; }
 .item-shop-service-content > .shop-view > div > .shop-tabs:first-child button { font-size:.9rem; }

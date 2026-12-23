@@ -1,5 +1,5 @@
 import {essenceRefreshActive,essenceGradeNames,studyEssenceWeights} from '../essence-grades.js?v=essence-refresh-1';
-import {starStoneActive} from '../workshop-materials.js?v=gear12-1';
+import {starStoneActive} from '../workshop-materials.js?v=auto-1';
 import { spriteIcon } from '../ui/item-icons.js?v=affix-transfer-1';
 import { loadGameData } from '../gamedata.js?v=astraea-1';
 import { loadJson } from '../data.js?v=skill-growth-2';

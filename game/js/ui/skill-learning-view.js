@@ -1,7 +1,7 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 import { capacity, usedCapacity, isJobMastered, isLearned, skillMaxLevel, effectiveSkill,
-  refreshUltimateTraining } from '../growth.js?v=gear12-1';
+  refreshUltimateTraining } from '../growth.js?v=auto-1';
 import { skillMp } from '../battle.js?v=astraea-1';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { replaceSkills, saveLoadout } from '../skill-loadout.js?v=loadout-1';

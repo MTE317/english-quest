@@ -2,7 +2,7 @@ import {resolveF2} from './f2.js';
 import { equippedUltimateIds, ultimateSlotLimit } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { rankForFacilityLevel } from './facilities.js';
-import { jobMaterials } from './job-materials.js?v=personal-temple-1';
+import { jobMaterials } from './job-materials.js?v=auto-1';
 import { arenaJobsActive } from './arena-jobs.js?v=job-arena-2';
 import { goldJobUnlockActive, rankJobCandidates, rankJobOffering } from './temple.js?v=town-recovery-1';
 import { retuneSkill } from './skill-rulebook.js?v=mnd-healing-1';
@@ -473,7 +473,7 @@ export function changeJob(data, game, index, jobId, {removeUids = [], materials}
   reconcileOffhand(data, game, m);
   m.hp = Math.min(m.hp, maxHp(data, m));
   m.mp = Math.min(m.mp, maxMp(data, m));
-  for (const {id, need} of payment?.selected ?? []) {
+  for (const {id, need} of payment?.costs ?? []) {
     game.storage.materials[id] -= need;
     if (!game.storage.materials[id]) delete game.storage.materials[id];
   }

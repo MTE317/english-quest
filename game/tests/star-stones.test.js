@@ -8,7 +8,8 @@ import { makeGear } from '../js/character.js';
 import { enhance, enhanceQuote, bulkDismantleYield, dismantle, dismantleMany } from '../js/workshop.js';
 import { starStoneId, starStonePlan, stonePayment, availableStones } from '../js/workshop-materials.js';
 import { recordStudy, drawStudyReward } from '../js/study-journal.js';
-import { exchangeMana, manaExchangeStars } from '../js/mana.js';
+import { manaPlan } from '../js/mana.js';
+import { saveSettings } from '../js/storage.js';
 import { GameSession } from '../js/save.js';
 
 const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
@@ -42,7 +43,7 @@ test('全10段の必要数・100%成功・分解の実投入50%還元',()=>{
   assert.equal(g.storage.materials.mana_star_2,undefined);
 });
 
-test('同★優先、下位石は実消費した★で還元。所持不足・支払変更は無変更',()=>{
+test('下級と同級の併用、下位石は実消費した★で還元。所持不足・支払変更は無変更',()=>{
   const g=fresh(), gear=makeGear(g,'sword_t4',{rarity:'rare'});
   g.storage.gear.push(gear);
   g.storage.materials={[starStoneId(2)]:1,[starStoneId(1)]:2,[starStoneId(3)]:99};
@@ -54,13 +55,13 @@ test('同★優先、下位石は実消費した★で還元。所持不足・�
   assert.deepEqual(starStonePlan(g,q.stone).payment,{[starStoneId(2)]:1,[starStoneId(1)]:3});
   assert.equal(availableStones(g,q.stone),2);
   assert.throws(()=>enhance(data,g,gear,()=>0,{expectedStonePayment:{[starStoneId(2)]:2}}),/消費内容/);
-  g.storage.materials.mana_star_1=50;
+  g.storage.materials.mana_star_1=4;
   const snapshot=structuredClone(g);
   assert.throws(()=>enhance(data,g,gear,()=>0),/魔素/);
   assert.deepEqual(g,snapshot);
   g.storage.materials.mana_star_2=1;
   enhance(data,g,gear,()=>0);
-  assert.equal(g.storage.materials.mana_star_1,50);
+  assert.equal(g.storage.materials.mana_star_1,4);
   assert.deepEqual(bulkDismantleYield(data,[gear]).stones,{[starStoneId(2)]:2,[starStoneId(1)]:1});
   assert.equal(g.storage.materials[starStoneId(3)],99);
 });
@@ -101,24 +102,76 @@ test('学習報酬は新石に切替、保存後も支払履歴を維持する',
   assert.deepEqual(restored.storage.gear.find(x=>x.uid===gear.uid).enhancePaidStarStones,{[starStoneId(1)]:2});
 });
 
-test('魔素は公開中の隣接★へ5対1のみ。端数保持・不足・不正入力・在庫変化・保存失敗',()=>{
-  const stars=manaExchangeStars(data);
-  assert.deepEqual(stars,[1,2,3,4,5,6]);
-  const game=fresh(), storage=new MemoryStorage(), session=new GameSession({storage});
-  game.storage.materials={mana_star_1:17,mana_star_2:3,mana_star_7:100};
-  session.startNew(game);
-  for(const [star,n] of [[0,1],[7,1],[1,0],[1,-1],[1,0.5],[1,'1'],[1,4],[1,NaN],[1,Number.MAX_SAFE_INTEGER]]) {
-    const before=structuredClone(session.game);
-    assert.throws(()=>exchangeMana(data,session.game,star,n));
-    assert.deepEqual(session.game,before);
+test('魔素・強化石の優先順位は個別保存。合算・同級優先の不足補充・同級限定を両方に適用', t => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const storage = new MemoryStorage();
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:storage});
+  t.after(() => original ? Object.defineProperty(globalThis,'localStorage',original) : delete globalThis.localStorage);
+  const g=fresh(), stone={star:3,count:2,lowerRatio:3};
+  const stock=g.storage.materials={mana_star_1:7,mana_star_2:9,mana_star_3:1,
+    [starStoneId(1)]:5,[starStoneId(2)]:5,[starStoneId(3)]:1};
+  const mana=()=>manaPlan(stock,3,2);
+  const stones=()=>starStonePlan(g,stone);
+  assert.equal(availableStones(g,stone),3);
+  assert.equal(mana().available,3);
+  assert.deepEqual(mana().payment,{mana_star_1:5,mana_star_2:9});
+  assert.deepEqual(stonePayment(g,stone),{[starStoneId(1)]:3,[starStoneId(2)]:5});
+  saveSettings({manaPriority:'same',stonePriority:'exact'},storage);
+  assert.deepEqual(mana().payment,{mana_star_3:1,mana_star_2:5});
+  assert.equal(availableStones(g,stone),1);
+  assert.throws(()=>stonePayment(g,stone),/足りません/);
+  saveSettings({manaPriority:'exact',stonePriority:'same'},storage);
+  assert.equal(mana().missing,1);
+  assert.deepEqual(mana().payment,{});
+  assert.deepEqual(stones().payment,{[starStoneId(3)]:1,[starStoneId(2)]:3});
+  saveSettings({manaPriority:'unknown'},storage);
+  assert.equal(mana().priority,'lower');
+});
+
+test('魔素の内訳変更・保存失敗は未決済。再読込後も実際の★で分解還元する',()=>{
+  const g=fresh(), gear=makeGear(g,'sword_t4',{rarity:'common'});
+  g.storage.gear.push(gear);
+  g.storage.materials={mana_star_1:6,mana_star_2:1,[starStoneId(1)]:7,[starStoneId(2)]:2};
+  const storage=new MemoryStorage(), session=new GameSession({storage});
+  session.startNew(g);
+  const before=structuredClone(session.game);
+  const pay=expectedManaPayment=>session.transactTown(game=>enhance(data,game,
+    game.storage.gear.find(x=>x.uid===gear.uid),()=>0,{expectedManaPayment}));
+  assert.throws(()=>pay({mana_star_2:1}),/消費内容/);
+  assert.deepEqual(session.game,before);
+  storage.setItem=()=>{throw Error('quota');};
+  assert.throws(()=>pay({mana_star_1:5}),/保存/);
+  assert.deepEqual(session.game,before);
+  delete storage.setItem;
+  pay({mana_star_1:5});
+  const saved=new GameSession({storage}).game;
+  assert.deepEqual(saved.storage.materials,{mana_star_1:1,mana_star_2:1,[starStoneId(1)]:1,[starStoneId(2)]:2});
+  const item=saved.storage.gear.find(x=>x.uid===gear.uid);
+  assert.deepEqual(item.enhancePaidStarStones,{[starStoneId(1)]:6});
+  dismantle(data,saved,item);
+  assert.equal(saved.storage.materials[starStoneId(1)],4);
+  assert.equal(saved.storage.materials.mana_star_1,1);
+});
+
+test('★1〜12で端数を全等級合算し、ちょうど1個分に届く境界を判定する',()=>{
+  for (const ratio of [3,5]) for (let star=1;star<=12;star++) {
+    const id = ratio===3 ? starStoneId : s=>'mana_star_'+s;
+    const stock = { [id(star+1)]:100 };
+    const plan = () => ratio===3 ? starStonePlan({storage:{materials:stock}},{star,count:1,lowerRatio:ratio})
+      : manaPlan(stock,star,1);
+    for(let level=1;level<star;level++) stock[id(level)]=ratio-1;
+    assert.equal(plan().missing,1);
+    assert.deepEqual(plan().payment,{});
+    stock[id(1)]=(stock[id(1)]??0)+1;
+    const before=structuredClone(stock);
+    const {payment,available}=plan();
+    assert.equal(available,1);
+    assert.deepEqual(stock,before);
+    assert.equal(payment[id(star+1)],undefined);
+    assert.equal(Object.values(payment).length,Math.max(1,star-1));
+    assert.equal(Object.keys(payment)[0],id(1));
+    assert.equal(Object.entries(payment).reduce((n,[key,k])=>n+k*ratio**(Number(key.split('_').at(-1))-1),0),ratio**(star-1));
   }
-  session.transactTown(g=>exchangeMana(data,g,1,2));
-  assert.throws(()=>session.transactTown(g=>exchangeMana(data,g,1,2)),/足りません/);
-  session.transactTown(g=>exchangeMana(data,g,2,1));
-  const expected={mana_star_1:7,mana_star_3:1,mana_star_7:100};
-  assert.deepEqual(session.game.storage.materials,expected);
-  storage.setItem=()=>{ throw Error('容量不足'); };
-  assert.throws(()=>session.transactTown(g=>exchangeMana(data,g,1,1)));
-  assert.deepEqual(session.game.storage.materials,expected);
-  assert.deepEqual(new GameSession({storage}).game.storage.materials,expected);
+  for(const bad of [-1, 1.2, Infinity, '5', Number.MAX_SAFE_INTEGER+1])
+    assert.throws(()=>manaPlan({mana_star_1:bad},2,1),/所持数/);
 });
