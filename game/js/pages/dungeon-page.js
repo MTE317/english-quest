@@ -36,7 +36,7 @@ import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=gear12-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=frostoria-2';
 import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=mycelia-1';
-import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=mycelia-1';
+import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=mycelia-2';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -547,8 +547,10 @@ function showRun(result = null, { recovered = false } = {}) {
     ];
   }
   const routes = worldDataForRun(data, run);
-  const map = run.worldVersion ? el('details', { class: 'journey-map-toggle' }, el('summary', {}, '探索の地図を見る'),
-    createJourneyMap({ data: routes, game: g, season: run.worldSeason, currentKey: run.worldFrontier ?? worldNode(routes, run.dungeonId).key })) : null;
+  const map = run.worldVersion ? journeyMapDetails({
+    data: routes, game: g, season: run.worldSeason,
+    currentKey: run.worldFrontier ?? worldNode(routes, run.dungeonId).key,
+  }, 'journey-map-toggle') : null;
   const rest = lateRestStop(run);
   const notices = [dropIncenseStatus(run), explorationNotices(run)];
   if (rest && (run.state === 'return_point' || result?.result === 'win')) {

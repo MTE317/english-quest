@@ -12,6 +12,7 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
   const graph = worldGraph(data, game, season);
   const current = [...graph.nodes, ...graph.stones].find(p => (p.key ?? p.id) === currentKey);
   region ??= current?.region ?? 1;
+  const focusId = currentKey ?? data.worldRoutes.stones.find(s => s.region === region)?.id;
   const regionNodes = data.worldRoutes.nodes.filter(n => (n.region ?? 1) === region);
   const regionKeys = new Set(regionNodes.map(n => n.key));
   const regionStones = new Set(data.worldRoutes.stones.filter(stone => (stone.region ?? 1) === region
@@ -29,8 +30,9 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
   const position = p => ({ x: 100 + p.x * 190, y: 65 + (p.y + 1) * 95 });
   const edges = graph.edges.filter(e => point(e.from) && point(e.to));
   const width = data.worldRoutes.layout ? 200 + 190 * Math.max(0, ...regionNodes.map(p => p.x), ...stones.map(p => p.x)) : 790;
-  const height = Math.max(250, ...places.map(p => position(p).y + 65));
-  const svg = svgElement('svg', { ...(data.worldRoutes.layout ? { class: 'journey-map-expanded' } : {}), viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': '発見した場所と道。金色は通った道、点線は未通過、赤は閉鎖中。' });
+  const top = places.length ? Math.min(...places.map(p => position(p).y)) - 65 : 0;
+  const height = Math.max(225, ...places.map(p => position(p).y + 65 - top));
+  const svg = svgElement('svg', { ...(data.worldRoutes.layout ? { class: 'journey-map-expanded' } : {}), viewBox: `0 ${top} ${width} ${height}`, role: 'img', 'aria-label': '発見した場所と道。金色は通った道、点線は未通過、赤は閉鎖中。' });
   const defs = svgElement('defs', {});
   for (const [id, color] of [['open', '#8795aa'], ['passed', '#e7bd6c'], ['closed', '#c78181']]) {
     const marker = svgElement('marker', { id: `journey-arrow-${id}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' });
@@ -61,6 +63,7 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
     const id = place.key ?? place.id, p = position(place), stone = !place.key;
     const reached = stone ? graph.map.stones.includes(place.id) : graph.map.visited.includes(place.key);
     const group = svgElement('g', { class: `journey-node${stone ? ' stone' : ''}${reached ? ' visited' : ''}${id === currentKey ? ' current' : ''}` });
+    if (id === focusId) group.setAttribute('data-map-focus', '');
     group.append(svgElement('rect', { x: p.x - 82, y: p.y - 28, width: 164, height: 56, rx: stone ? 15 : 5 }));
     group.append(svgElement('text', { x: p.x, y: p.y - 4, 'text-anchor': 'middle' }, place.name));
     group.append(svgElement('text', { x: p.x, y: p.y + 16, class: 'journey-sub', 'text-anchor': 'middle' }, place.pending ? '未公開' : place.unknown ? '未踏の地' : stone
@@ -73,6 +76,23 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
     el('h3', {}, `${regionName(data, region)}の地図`), el('p', { class: 'muted small' }, '金色：通った道 ／ 点線：未通過 ／ 赤：閉鎖中'),
     el('div', { class: 'journey-map-scroll', tabindex: '0', 'aria-label': '地図を左右にスクロール' }, svg),
     el('details', {}, el('summary', {}, '発見した道を一覧で見る'), el('ul', { class: 'journey-route-list' }, routes)));
+}
+
+// 閉じた details の幅は測れないため、初めて開いた時点で入口か現在地を表示する。
+export function journeyMapDetails(options, className) {
+  const map = createJourneyMap(options);
+  let positioned = false;
+  return el('details', { class: className, ontoggle(event) {
+    if (positioned || !event.currentTarget.open) return;
+    const panel = map.querySelector('.journey-map-scroll');
+    const focus = map.querySelector('[data-map-focus]');
+    if (!focus || !panel.clientWidth) return;
+    positioned = true;
+    const box = focus.getBoundingClientRect(), viewport = panel.getBoundingClientRect();
+    if (box.left < viewport.left || box.right > viewport.right) {
+      panel.scrollLeft += (box.left + box.right - viewport.left - viewport.right) / 2;
+    }
+  } }, el('summary', {}, '探索の地図を見る'), map);
 }
 
 export function createJourneyDeparture({ data, game, season, selectedStone, selectedDungeon, onStone, onDungeon, departureAction }) {
@@ -121,5 +141,5 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
     destinations.length ? destinationButtons()
       : el('p', { class: 'panel', role: 'status' }, 'この地域の続きは準備中です。ワープの解放記録は保存されています。'),
     (!region || region === 1 || data.worldRoutes.nodes.some(n => n.region === region && !n.pending))
-      ? el('details', {}, el('summary', {}, '探索の地図を見る'), createJourneyMap({ data, game, season, region })) : null);
+      ? journeyMapDetails({ data, game, season, region }) : null);
 }

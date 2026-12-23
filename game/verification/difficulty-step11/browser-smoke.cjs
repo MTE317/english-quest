@@ -242,7 +242,7 @@ const key = 'englishQuest.save.v5';
         // このページだけで全地点を既知にする。ブラウザーのセーブは変更しない。
         const sizes = await page.evaluate(async ({game,region}) => {
           const {loadGameData} = await import('/game/js/gamedata.js');
-          const {createJourneyMap} = await import('/game/js/ui/world-journey-view.js');
+          const {journeyMapDetails} = await import('/game/js/ui/world-journey-view.js');
           const {battleEnemyArt} = await import('/game/js/ui/enemy-sprite.js');
           const {expeditionBattleScene} = await import('/game/js/ui/scenery.js');
           const data = await loadGameData();
@@ -252,8 +252,14 @@ const key = 'englishQuest.save.v5';
           map.seen.push(...nodes.map(n=>n.key));
           map.visited.push(...nodes.map(n=>n.key));
           map.exits.push(...nodes.flatMap(n=>n.exits.map(e=>n.key+':'+e.direction)));
-          const view = createJourneyMap({data,game,region});
+          const view = journeyMapDetails({data,game,region});
           document.querySelector('.journey-departure').replaceChildren(view);
+          const opened = new Promise(resolve=>view.addEventListener('toggle',resolve,{once:true}));
+          view.open = true;
+          await opened;
+          const viewport=view.querySelector('.journey-map-scroll').getBoundingClientRect();
+          const stone=view.querySelector('[data-map-focus]').getBoundingClientRect();
+          if (stone.left < viewport.left || stone.right > viewport.right) throw Error('転移石が画面外です');
           const ids = new Set();
           const scenes = [];
           for (const node of nodes) {
