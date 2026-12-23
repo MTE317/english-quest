@@ -1,0 +1,3548 @@
+{
+  "icon": "🍄",
+  "entryStone": "map_stone_7",
+  "entries": ["52"],
+  "newStones": [
+    {
+      "id": "map_stone_17",
+      "entries": [],
+      "region": 17,
+      "x": 3,
+      "y": 3
+    }
+  ],
+  "nodes": [
+    {
+      "key": "52",
+      "id": "map7_spore_woods",
+      "region": 7,
+      "name": "胞茸の森",
+      "rank": 4,
+      "source": "moonlit_lake",
+      "level": 32,
+      "x": 2,
+      "y": 1,
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "53"
+        },
+        {
+          "direction": "forward",
+          "to": "54"
+        },
+        {
+          "direction": "right",
+          "to": "57"
+        }
+      ],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map7_ragam",
+          "floors": [2, 4],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardGold": 12000,
+          "rewardStar": 4,
+          "referenceId": "map7_milne"
+        }
+      ],
+      "sections": [
+        {
+          "id": "52a",
+          "floorNumbers": [1, 2],
+          "battles": 2,
+          "pool": ["map7_polga", "map7_milne", "map1_valley_mossstag", "map7_flocca"],
+          "counts": [1, 3],
+          "formation": {
+            "counts": {
+              "1": 36,
+              "2": 59,
+              "3": 5
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "52a-1", "count": 1, "weight": 9, "enemies": ["map7_polga"], "seasonal_variants": {} },
+              { "id": "52a-2", "count": 1, "weight": 9, "enemies": ["map7_milne"], "seasonal_variants": {} },
+              { "id": "52a-3", "count": 1, "weight": 9, "enemies": ["map1_valley_mossstag"], "seasonal_variants": {} },
+              { "id": "52a-4", "count": 1, "weight": 9, "enemies": ["map7_flocca"], "seasonal_variants": {} },
+              { "id": "52a-5", "count": 2, "weight": 10, "enemies": ["map7_polga", "map1_valley_mossstag"], "seasonal_variants": {} },
+              { "id": "52a-6", "count": 2, "weight": 10, "enemies": ["map7_milne", "map1_valley_mossstag"], "seasonal_variants": {} },
+              { "id": "52a-7", "count": 2, "weight": 10, "enemies": ["map1_valley_mossstag", "map7_flocca"], "seasonal_variants": {} },
+              { "id": "52a-8", "count": 2, "weight": 10, "enemies": ["map7_polga", "map7_flocca"], "seasonal_variants": {} },
+              { "id": "52a-9", "count": 2, "weight": 10, "enemies": ["map7_milne", "map7_flocca"], "seasonal_variants": {} },
+              { "id": "52a-10", "count": 2, "weight": 9, "enemies": ["map7_polga", "map7_milne"], "seasonal_variants": {} },
+              { "id": "52a-11", "count": 3, "weight": 5, "enemies": ["map7_milne", "map1_valley_mossstag", "map7_flocca"], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "52b",
+          "floorNumbers": [3, 4],
+          "battles": 2,
+          "pool": ["map7_milne", "map1_valley_mossstag", "map1_valley_weaver", "map7_flocca"],
+          "counts": [1, 3],
+          "formation": {
+            "counts": {
+              "1": 36,
+              "2": 59,
+              "3": 5
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "52b-1", "count": 1, "weight": 9, "enemies": ["map7_milne"], "seasonal_variants": {} },
+              { "id": "52b-2", "count": 1, "weight": 9, "enemies": ["map1_valley_mossstag"], "seasonal_variants": {} },
+              { "id": "52b-3", "count": 1, "weight": 9, "enemies": ["map1_valley_weaver"], "seasonal_variants": {} },
+              { "id": "52b-4", "count": 1, "weight": 9, "enemies": ["map7_flocca"], "seasonal_variants": {} },
+              { "id": "52b-5", "count": 2, "weight": 10, "enemies": ["map7_milne", "map1_valley_mossstag"], "seasonal_variants": {} },
+              { "id": "52b-6", "count": 2, "weight": 10, "enemies": ["map1_valley_mossstag", "map1_valley_weaver"], "seasonal_variants": {} },
+              { "id": "52b-7", "count": 2, "weight": 10, "enemies": ["map1_valley_mossstag", "map7_flocca"], "seasonal_variants": {} },
+              { "id": "52b-8", "count": 2, "weight": 10, "enemies": ["map7_milne", "map7_flocca"], "seasonal_variants": {} },
+              { "id": "52b-9", "count": 2, "weight": 10, "enemies": ["map1_valley_weaver", "map7_flocca"], "seasonal_variants": {} },
+              { "id": "52b-10", "count": 2, "weight": 9, "enemies": ["map7_milne", "map1_valley_weaver"], "seasonal_variants": {} },
+              { "id": "52b-11", "count": 3, "weight": 5, "enemies": ["map7_milne", "map1_valley_mossstag", "map7_flocca"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "53",
+      "id": "map7_wind_glade",
+      "region": 7,
+      "name": "風胞の広場",
+      "rank": 5,
+      "source": "howling_canyon",
+      "level": 44,
+      "x": 1,
+      "y": 2,
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_10",
+          "requiresFinalBoss": true
+        },
+        {
+          "direction": "forward",
+          "to": "55",
+          "requiresFinalBoss": true
+        }
+      ],
+      "bossId": "map7_tirne",
+      "fixedBattles": {
+        "4": {
+          "id": "53-boss",
+          "boss": "map7_tirne",
+          "label": "地域ボス",
+          "enemies": ["map7_tirne"],
+          "displayOrder": ["map7_tirne"]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "53a",
+          "floorNumbers": [1, 2, 3],
+          "battles": 3,
+          "pool": ["map7_film", "map7_ratine", "map4_cloud_safir", "map7_polga", "map7_flocca"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "53a-1", "count": 1, "weight": 10, "enemies": ["map7_film"], "seasonal_variants": {} },
+              { "id": "53a-2", "count": 1, "weight": 10, "enemies": ["map7_ratine"], "seasonal_variants": {} },
+              { "id": "53a-3", "count": 1, "weight": 10, "enemies": ["map7_polga"], "seasonal_variants": {} },
+              { "id": "53a-4", "count": 1, "weight": 10, "enemies": ["map7_flocca"], "seasonal_variants": {} },
+              { "id": "53a-5", "count": 2, "weight": 9, "enemies": ["map7_film", "map4_cloud_safir"], "seasonal_variants": {} },
+              { "id": "53a-6", "count": 2, "weight": 9, "enemies": ["map7_ratine", "map4_cloud_safir"], "seasonal_variants": {} },
+              { "id": "53a-7", "count": 2, "weight": 9, "enemies": ["map4_cloud_safir", "map7_polga"], "seasonal_variants": {} },
+              { "id": "53a-8", "count": 2, "weight": 9, "enemies": ["map4_cloud_safir", "map7_flocca"], "seasonal_variants": {} },
+              { "id": "53a-9", "count": 2, "weight": 8, "enemies": ["map7_ratine", "map7_flocca"], "seasonal_variants": {} },
+              { "id": "53a-10", "count": 2, "weight": 8, "enemies": ["map7_polga", "map7_flocca"], "seasonal_variants": {} },
+              { "id": "53a-11", "count": 2, "weight": 8, "enemies": ["map7_film", "map7_ratine"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "54",
+      "id": "map7_dream_garden",
+      "region": 7,
+      "name": "夢胞子の花園",
+      "rank": 7,
+      "source": "crystal_hollow",
+      "level": 63,
+      "x": 2,
+      "y": 2,
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "55"
+        },
+        {
+          "direction": "forward",
+          "to": "56"
+        }
+      ],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map7_faremia",
+          "floors": [2, 4],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardGold": 36000,
+          "rewardStar": 7,
+          "referenceId": "map7_lyche"
+        }
+      ],
+      "sections": [
+        {
+          "id": "54a",
+          "floorNumbers": [1, 2],
+          "battles": 2,
+          "pool": ["map7_lyche", "map7_nemura", "map7_milache", "map7_trem"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "54a-1", "count": 1, "weight": 14, "enemies": ["map7_lyche"], "seasonal_variants": {} },
+              { "id": "54a-2", "count": 1, "weight": 13, "enemies": ["map7_nemura"], "seasonal_variants": {} },
+              { "id": "54a-3", "count": 1, "weight": 13, "enemies": ["map7_milache"], "seasonal_variants": {} },
+              { "id": "54a-4", "count": 2, "weight": 10, "enemies": ["map7_lyche", "map7_trem"], "seasonal_variants": {} },
+              { "id": "54a-5", "count": 2, "weight": 10, "enemies": ["map7_nemura", "map7_trem"], "seasonal_variants": {} },
+              { "id": "54a-6", "count": 2, "weight": 10, "enemies": ["map7_milache", "map7_trem"], "seasonal_variants": {} },
+              { "id": "54a-7", "count": 2, "weight": 10, "enemies": ["map7_nemura", "map7_milache"], "seasonal_variants": {} },
+              { "id": "54a-8", "count": 2, "weight": 10, "enemies": ["map7_lyche", "map7_nemura"], "seasonal_variants": {} },
+              { "id": "54a-9", "count": 2, "weight": 10, "enemies": ["map7_lyche", "map7_milache"], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "54b",
+          "floorNumbers": [3, 4],
+          "battles": 2,
+          "pool": ["map7_nemura", "map7_murk", "map7_trem", "map7_ratine"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "54b-1", "count": 1, "weight": 14, "enemies": ["map7_nemura"], "seasonal_variants": {} },
+              { "id": "54b-2", "count": 1, "weight": 13, "enemies": ["map7_murk"], "seasonal_variants": {} },
+              { "id": "54b-3", "count": 1, "weight": 13, "enemies": ["map7_ratine"], "seasonal_variants": {} },
+              { "id": "54b-4", "count": 2, "weight": 12, "enemies": ["map7_nemura", "map7_trem"], "seasonal_variants": {} },
+              { "id": "54b-5", "count": 2, "weight": 12, "enemies": ["map7_murk", "map7_trem"], "seasonal_variants": {} },
+              { "id": "54b-6", "count": 2, "weight": 12, "enemies": ["map7_trem", "map7_ratine"], "seasonal_variants": {} },
+              { "id": "54b-7", "count": 2, "weight": 12, "enemies": ["map7_nemura", "map7_murk"], "seasonal_variants": {} },
+              { "id": "54b-8", "count": 2, "weight": 12, "enemies": ["map7_murk", "map7_ratine"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "55",
+      "id": "map7_insect_nest",
+      "region": 7,
+      "name": "千蟲の巣窟",
+      "rank": 7,
+      "source": "ruined_fort",
+      "level": 66,
+      "x": 1,
+      "y": 3,
+      "battles": 6,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "56",
+          "requiresFinalBoss": true
+        }
+      ],
+      "bossId": "map7_velgaza",
+      "fixedBattles": {
+        "6": {
+          "id": "55-boss",
+          "boss": "map7_velgaza",
+          "label": "地域ボス",
+          "enemies": ["map7_velgaza"],
+          "displayOrder": ["map7_velgaza"]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "55a",
+          "floorNumbers": [1, 2, 3],
+          "battles": 3,
+          "pool": ["map7_verk", "map7_solma", "map7_kurga", "map7_verat", "map7_karid"],
+          "counts": [1, 4],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 56,
+              "4": 4
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "55a-1", "count": 1, "weight": 8, "enemies": ["map7_verk"], "seasonal_variants": {} },
+              { "id": "55a-2", "count": 1, "weight": 8, "enemies": ["map7_solma"], "seasonal_variants": {} },
+              { "id": "55a-3", "count": 1, "weight": 8, "enemies": ["map7_kurga"], "seasonal_variants": {} },
+              { "id": "55a-4", "count": 1, "weight": 8, "enemies": ["map7_verat"], "seasonal_variants": {} },
+              { "id": "55a-5", "count": 1, "weight": 8, "enemies": ["map7_karid"], "seasonal_variants": {} },
+              { "id": "55a-6", "count": 2, "weight": 8, "enemies": ["map7_verk", "map7_solma"], "seasonal_variants": {} },
+              { "id": "55a-7", "count": 2, "weight": 8, "enemies": ["map7_solma", "map7_kurga"], "seasonal_variants": {} },
+              { "id": "55a-8", "count": 2, "weight": 8, "enemies": ["map7_solma", "map7_verat"], "seasonal_variants": {} },
+              { "id": "55a-9", "count": 2, "weight": 8, "enemies": ["map7_solma", "map7_karid"], "seasonal_variants": {} },
+              { "id": "55a-10", "count": 2, "weight": 8, "enemies": ["map7_verk", "map7_verat"], "seasonal_variants": {} },
+              { "id": "55a-11", "count": 2, "weight": 8, "enemies": ["map7_verk", "map7_karid"], "seasonal_variants": {} },
+              { "id": "55a-12", "count": 2, "weight": 8, "enemies": ["map7_kurga", "map7_verat"], "seasonal_variants": {} },
+              { "id": "55a-13", "count": 4, "weight": 4, "enemies": ["map7_verk", "map7_verk", "map7_solma", "map7_kurga"], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "55b",
+          "floorNumbers": [4, 5],
+          "battles": 2,
+          "pool": ["map7_verk", "map7_solma", "map7_kurga", "eq3_sealed_moth", "map7_karid"],
+          "counts": [1, 5],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 57,
+              "5": 3
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "55b-1", "count": 1, "weight": 8, "enemies": ["map7_verk"], "seasonal_variants": {} },
+              { "id": "55b-2", "count": 1, "weight": 8, "enemies": ["map7_solma"], "seasonal_variants": {} },
+              { "id": "55b-3", "count": 1, "weight": 8, "enemies": ["map7_kurga"], "seasonal_variants": {} },
+              { "id": "55b-4", "count": 1, "weight": 8, "enemies": ["eq3_sealed_moth"], "seasonal_variants": {} },
+              { "id": "55b-5", "count": 1, "weight": 8, "enemies": ["map7_karid"], "seasonal_variants": {} },
+              { "id": "55b-6", "count": 2, "weight": 9, "enemies": ["map7_verk", "map7_solma"], "seasonal_variants": {} },
+              { "id": "55b-7", "count": 2, "weight": 8, "enemies": ["map7_solma", "map7_kurga"], "seasonal_variants": {} },
+              { "id": "55b-8", "count": 2, "weight": 8, "enemies": ["map7_solma", "eq3_sealed_moth"], "seasonal_variants": {} },
+              { "id": "55b-9", "count": 2, "weight": 8, "enemies": ["map7_solma", "map7_karid"], "seasonal_variants": {} },
+              { "id": "55b-10", "count": 2, "weight": 8, "enemies": ["map7_verk", "map7_karid"], "seasonal_variants": {} },
+              { "id": "55b-11", "count": 2, "weight": 8, "enemies": ["eq3_sealed_moth", "map7_karid"], "seasonal_variants": {} },
+              { "id": "55b-12", "count": 2, "weight": 8, "enemies": ["map7_verk", "map7_kurga"], "seasonal_variants": {} },
+              { "id": "55b-13", "count": 5, "weight": 3, "enemies": ["map7_verk", "map7_verk", "map7_verk", "map7_verk", "map7_kurga"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "56",
+      "id": "map7_slime_cavern",
+      "region": 7,
+      "name": "粘菌の大空洞",
+      "rank": 8,
+      "source": "drowned_city",
+      "level": 75,
+      "x": 2,
+      "y": 4,
+      "battles": 4,
+      "exits": [],
+      "bossId": "map7_molzea",
+      "fixedBattles": {
+        "4": {
+          "id": "56-boss",
+          "boss": "map7_molzea",
+          "label": "地域ボス",
+          "enemies": ["map7_molzea"],
+          "displayOrder": ["map7_molzea"]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "56a",
+          "floorNumbers": [1, 2, 3],
+          "battles": 3,
+          "pool": ["map7_molda", "map7_figra", "map7_leom", "map7_lycum", "map7_meloa", "map7_murk"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "56a-1", "count": 1, "weight": 8, "enemies": ["map7_molda"], "seasonal_variants": {} },
+              { "id": "56a-2", "count": 1, "weight": 8, "enemies": ["map7_figra"], "seasonal_variants": {} },
+              { "id": "56a-3", "count": 1, "weight": 8, "enemies": ["map7_leom"], "seasonal_variants": {} },
+              { "id": "56a-4", "count": 1, "weight": 8, "enemies": ["map7_lycum"], "seasonal_variants": {} },
+              { "id": "56a-5", "count": 1, "weight": 8, "enemies": ["map7_murk"], "seasonal_variants": {} },
+              { "id": "56a-6", "count": 2, "weight": 8, "enemies": ["map7_molda", "map7_meloa"], "seasonal_variants": {} },
+              { "id": "56a-7", "count": 2, "weight": 8, "enemies": ["map7_figra", "map7_meloa"], "seasonal_variants": {} },
+              { "id": "56a-8", "count": 2, "weight": 8, "enemies": ["map7_leom", "map7_meloa"], "seasonal_variants": {} },
+              { "id": "56a-9", "count": 2, "weight": 8, "enemies": ["map7_lycum", "map7_meloa"], "seasonal_variants": {} },
+              { "id": "56a-10", "count": 2, "weight": 7, "enemies": ["map7_meloa", "map7_murk"], "seasonal_variants": {} },
+              { "id": "56a-11", "count": 2, "weight": 7, "enemies": ["map7_figra", "map7_lycum"], "seasonal_variants": {} },
+              { "id": "56a-12", "count": 2, "weight": 7, "enemies": ["map7_molda", "map7_figra"], "seasonal_variants": {} },
+              { "id": "56a-13", "count": 2, "weight": 7, "enemies": ["map7_figra", "map7_leom"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "57",
+      "id": "map7_mycelium_maze",
+      "region": 7,
+      "name": "菌糸の大迷宮",
+      "rank": 10,
+      "source": "clockwork_mine",
+      "level": 95,
+      "x": 3,
+      "y": 2,
+      "battles": 8,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_17",
+          "requiresFinalBoss": true
+        }
+      ],
+      "bossId": "map7_micolard",
+      "fixedBattles": {
+        "4": {
+          "id": "57-midboss",
+          "boss": "map7_kromil",
+          "label": "中ボス",
+          "enemies": ["map7_kromil"],
+          "displayOrder": ["map7_kromil"]
+        },
+        "8": {
+          "id": "57-boss",
+          "boss": "map7_micolard",
+          "label": "地域ボス",
+          "enemies": ["map7_micolard"],
+          "displayOrder": ["map7_micolard"]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "57a",
+          "floorNumbers": [1, 2, 3],
+          "battles": 3,
+          "pool": ["map7_zolte", "map7_crowm", "map7_helga", "map7_amarga", "map7_borma"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "57a-1", "count": 1, "weight": 10, "enemies": ["map7_zolte"], "seasonal_variants": {} },
+              { "id": "57a-2", "count": 1, "weight": 10, "enemies": ["map7_crowm"], "seasonal_variants": {} },
+              { "id": "57a-3", "count": 1, "weight": 10, "enemies": ["map7_helga"], "seasonal_variants": {} },
+              { "id": "57a-4", "count": 1, "weight": 10, "enemies": ["map7_amarga"], "seasonal_variants": {} },
+              { "id": "57a-5", "count": 1, "weight": 10, "enemies": ["map7_borma"], "seasonal_variants": {} },
+              { "id": "57a-6", "count": 2, "weight": 8, "enemies": ["map7_zolte", "map7_borma"], "seasonal_variants": {} },
+              { "id": "57a-7", "count": 2, "weight": 7, "enemies": ["map7_crowm", "map7_borma"], "seasonal_variants": {} },
+              { "id": "57a-8", "count": 2, "weight": 7, "enemies": ["map7_helga", "map7_borma"], "seasonal_variants": {} },
+              { "id": "57a-9", "count": 2, "weight": 7, "enemies": ["map7_amarga", "map7_borma"], "seasonal_variants": {} },
+              { "id": "57a-10", "count": 2, "weight": 7, "enemies": ["map7_zolte", "map7_amarga"], "seasonal_variants": {} },
+              { "id": "57a-11", "count": 2, "weight": 7, "enemies": ["map7_crowm", "map7_amarga"], "seasonal_variants": {} },
+              { "id": "57a-12", "count": 2, "weight": 7, "enemies": ["map7_helga", "map7_amarga"], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "57b",
+          "floorNumbers": [5, 6, 7],
+          "battles": 3,
+          "pool": ["map7_helga", "map7_melva", "map7_borma", "map7_grao", "map7_meloa"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "57b-1", "count": 1, "weight": 13, "enemies": ["map7_helga"], "seasonal_variants": {} },
+              { "id": "57b-2", "count": 1, "weight": 13, "enemies": ["map7_melva"], "seasonal_variants": {} },
+              { "id": "57b-3", "count": 1, "weight": 12, "enemies": ["map7_borma"], "seasonal_variants": {} },
+              { "id": "57b-4", "count": 1, "weight": 12, "enemies": ["map7_grao"], "seasonal_variants": {} },
+              { "id": "57b-5", "count": 2, "weight": 8, "enemies": ["map7_helga", "map7_meloa"], "seasonal_variants": {} },
+              { "id": "57b-6", "count": 2, "weight": 7, "enemies": ["map7_melva", "map7_meloa"], "seasonal_variants": {} },
+              { "id": "57b-7", "count": 2, "weight": 7, "enemies": ["map7_borma", "map7_meloa"], "seasonal_variants": {} },
+              { "id": "57b-8", "count": 2, "weight": 7, "enemies": ["map7_grao", "map7_meloa"], "seasonal_variants": {} },
+              { "id": "57b-9", "count": 2, "weight": 7, "enemies": ["map7_helga", "map7_borma"], "seasonal_variants": {} },
+              { "id": "57b-10", "count": 2, "weight": 7, "enemies": ["map7_helga", "map7_grao"], "seasonal_variants": {} },
+              { "id": "57b-11", "count": 2, "weight": 7, "enemies": ["map7_melva", "map7_borma"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bountyEscorts": {
+    "52|map7_ragam|2|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "52|map7_ragam|2|all|1": [
+      [
+        ["map7_polga"],
+        50
+      ],
+      [
+        ["map7_milne"],
+        50
+      ]
+    ],
+    "52|map7_ragam|4|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "52|map7_ragam|4|all|1": [
+      [
+        ["map7_milne"],
+        100
+      ]
+    ],
+    "54|map7_faremia|2|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "54|map7_faremia|2|all|1": [
+      [
+        ["map7_lyche"],
+        100
+      ]
+    ],
+    "54|map7_faremia|4|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "54|map7_faremia|4|all|1": [
+      [
+        ["map7_murk"],
+        100
+      ]
+    ]
+  },
+  "guestProfiles": {
+    "map1_valley_mossstag": {
+      "4": {
+        "level": 34,
+        "hp": 2770,
+        "str": 1200,
+        "mag": 710,
+        "def": 60,
+        "res": 41,
+        "spd": 200,
+        "mp": 16,
+        "actionCount": 1
+      }
+    },
+    "map1_valley_weaver": {
+      "4": {
+        "level": 33,
+        "hp": 2160,
+        "str": 1160,
+        "mag": 745,
+        "def": 35,
+        "res": 42,
+        "spd": 231,
+        "mp": 17,
+        "actionCount": 1
+      }
+    }
+  },
+  "enemies": {
+    "map7_polga": {
+      "name": "茸殻のポルガ",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "群体",
+      "weak": ["ice"],
+      "resist": ["pierce", "earth"],
+      "strongWeak": ["fire"],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "★",
+        "blind": "△",
+        "silence": "◎",
+        "bind": "◎"
+      },
+      "profiles": {
+        "4": {
+          "level": 32,
+          "hp": 1900,
+          "str": 990,
+          "mag": 740,
+          "def": 47,
+          "res": 32,
+          "spd": 218,
+          "mp": 14,
+          "actionCount": 1
+        },
+        "5": {
+          "level": 42,
+          "hp": 2490,
+          "str": 1410,
+          "mag": 990,
+          "def": 61,
+          "res": 45,
+          "spd": 244,
+          "mp": 19,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "角突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "土くれ飛ばし",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "菌傘の突進",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 51,
+      "baseAp": 10,
+      "essenceFamily": "wing_bug"
+    },
+    "map7_milne": {
+      "name": "胞子のミルネ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["slash", "fire"],
+      "resist": ["earth", "water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "★",
+        "bind": "△",
+        "poison": "×"
+      },
+      "profiles": {
+        "4": {
+          "level": 34,
+          "hp": 2260,
+          "str": 715,
+          "mag": 1210,
+          "def": 38,
+          "res": 47,
+          "spd": 206,
+          "mp": 20,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "胞子弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "毒粉散らし",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.55
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "poison"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "菌輪",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 64,
+      "baseAp": 13,
+      "essenceFamily": "life"
+    },
+    "map7_film": {
+      "name": "風茸のフィルム",
+      "types": ["fairy"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["dark", "pierce"],
+      "resist": ["wind", "light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "★",
+        "confusion": "△",
+        "sleep": "△",
+        "bind": "◎"
+      },
+      "profiles": {
+        "5": {
+          "level": 43,
+          "hp": 2890,
+          "str": 950,
+          "mag": 1700,
+          "def": 46,
+          "res": 71,
+          "spd": 282,
+          "mp": 29,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "そよ風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "旋風の傘",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "風のつぶて",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 90,
+      "baseAp": 20,
+      "essenceFamily": "wind"
+    },
+    "map7_ratine": {
+      "name": "風胞のラティネ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["slash"],
+      "resist": ["earth", "water"],
+      "strongWeak": ["fire"],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "bind": "△",
+        "poison": "×",
+        "sleep": "×",
+        "silence": "◎"
+      },
+      "profiles": {
+        "5": {
+          "level": 45,
+          "hp": 3150,
+          "str": 985,
+          "mag": 1660,
+          "def": 51,
+          "res": 66,
+          "spd": 253,
+          "mp": 29,
+          "actionCount": 1
+        },
+        "7": {
+          "level": 62,
+          "hp": 4970,
+          "str": 1740,
+          "mag": 3250,
+          "def": 68,
+          "res": 90,
+          "spd": 353,
+          "mp": 42,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "風の種子",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "まどろみの胞子",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "sleep",
+              "rate": 0.29
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "sleep"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "芽吹きの嵐",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 92,
+      "baseAp": 21,
+      "essenceFamily": "life"
+    },
+    "map7_lyche": {
+      "name": "幻翅のリュシェ",
+      "types": ["fairy"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["dark", "pierce"],
+      "resist": ["wind", "light"],
+      "strongWeak": ["thunder"],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "confusion": "×",
+        "sleep": "△",
+        "blind": "★"
+      },
+      "profiles": {
+        "7": {
+          "level": 64,
+          "hp": 4750,
+          "str": 1850,
+          "mag": 3460,
+          "def": 63,
+          "res": 106,
+          "spd": 415,
+          "mp": 42,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "羽ばたき",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "乱心の翅粉",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "confusion",
+              "rate": 0.25
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "confusion"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "幻風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 154,
+      "baseAp": 37,
+      "essenceFamily": "wind"
+    },
+    "map7_nemura": {
+      "name": "夢傘のネムラ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["slash", "fire"],
+      "resist": ["earth", "water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "bind": "△",
+        "poison": "×",
+        "sleep": "×",
+        "confusion": "◎"
+      },
+      "profiles": {
+        "7": {
+          "level": 63,
+          "hp": 5340,
+          "str": 1920,
+          "mag": 3230,
+          "def": 72,
+          "res": 96,
+          "spd": 333,
+          "mp": 39,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "根の鞭",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "眠りの粉",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "sleep",
+              "rate": 0.29
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "sleep"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "夢傘の波紋",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 158,
+      "baseAp": 38,
+      "essenceFamily": "life"
+    },
+    "map7_murk": {
+      "name": "迷胞のムルク",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["thunder"],
+      "resist": ["blunt", "water"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "bleed": "×",
+        "poison": "△",
+        "stun": "△",
+        "confusion": "×",
+        "silence": "◎"
+      },
+      "profiles": {
+        "7": {
+          "level": 66,
+          "hp": 5340,
+          "str": 1800,
+          "mag": 3420,
+          "def": 80,
+          "res": 96,
+          "spd": 361,
+          "mp": 43,
+          "actionCount": 2
+        },
+        "8": {
+          "level": 73,
+          "hp": 6490,
+          "str": 2350,
+          "mag": 4160,
+          "def": 99,
+          "res": 118,
+          "spd": 409,
+          "mp": 49,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "水の触手",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "迷いの闇",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "confusion",
+              "rate": 0.25
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "confusion"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "うねる菌糸",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 164,
+      "baseAp": 40,
+      "essenceFamily": "water"
+    },
+    "map7_verk": {
+      "name": "千針のヴェルク",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "群体",
+      "weak": ["ice", "fire"],
+      "resist": ["pierce", "earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "△",
+        "silence": "◎",
+        "bind": "★",
+        "stun": "◎"
+      },
+      "profiles": {
+        "7": {
+          "level": 61,
+          "hp": 2120,
+          "str": 1850,
+          "mag": 1050,
+          "def": 40,
+          "res": 42,
+          "spd": 435,
+          "mp": 19,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "針脚",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.85,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "連ね針",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "飛び込み",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 65,
+      "baseAp": 15,
+      "essenceFamily": "wing_bug"
+    },
+    "map7_solma": {
+      "name": "菌殻のソルマ",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["ice", "fire"],
+      "resist": ["pierce", "earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "△",
+        "silence": "◎",
+        "stun": "△",
+        "weaken": "◎"
+      },
+      "profiles": {
+        "7": {
+          "level": 65,
+          "hp": 6350,
+          "str": 3080,
+          "mag": 1800,
+          "def": 127,
+          "res": 71,
+          "spd": 323,
+          "mp": 30,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "角突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "support",
+          "name": "菌殻の盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "burst",
+          "name": "甲羅打ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 167,
+      "baseAp": 41,
+      "essenceFamily": "wing_bug"
+    },
+    "map7_kurga": {
+      "name": "咬菌のクルガ",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["ice"],
+      "resist": ["pierce", "earth"],
+      "strongWeak": ["fire"],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "◎",
+        "silence": "◎",
+        "fear": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 67,
+          "hp": 5470,
+          "str": 3610,
+          "mag": 1910,
+          "def": 82,
+          "res": 72,
+          "spd": 409,
+          "mp": 30,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "噛みつき",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "顎の一撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "食い破り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 176,
+      "baseAp": 42,
+      "essenceFamily": "wing_bug"
+    },
+    "map7_molda": {
+      "name": "粘晶のモルダ",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["thunder"],
+      "resist": ["blunt", "water"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "freeze": "△",
+        "bleed": "×",
+        "poison": "△",
+        "stun": "△",
+        "burn": "◎"
+      },
+      "profiles": {
+        "8": {
+          "level": 74,
+          "hp": 7280,
+          "str": 4120,
+          "mag": 3570,
+          "def": 100,
+          "res": 98,
+          "spd": 410,
+          "mp": 39,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "粘液の鞭",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "晶石飛ばし",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "粘波",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 205,
+      "baseAp": 48,
+      "essenceFamily": "water"
+    },
+    "map7_figra": {
+      "name": "糸塊のフィグラ",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["thunder"],
+      "resist": ["blunt", "water", "pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "bleed": "×",
+        "poison": "△",
+        "stun": "△",
+        "burn": "★"
+      },
+      "profiles": {
+        "8": {
+          "level": 75,
+          "hp": 8110,
+          "str": 3960,
+          "mag": 2440,
+          "def": 139,
+          "res": 93,
+          "spd": 368,
+          "mp": 34,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "糸の鞭",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "support",
+          "name": "糸の繭",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "burst",
+          "name": "糸塊落とし",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 211,
+      "baseAp": 50,
+      "essenceFamily": "water"
+    },
+    "map7_leom": {
+      "name": "液胞のレオム",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["thunder"],
+      "resist": ["blunt", "water"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "bleed": "×",
+        "poison": "△",
+        "stun": "△",
+        "silence": "◎"
+      },
+      "profiles": {
+        "8": {
+          "level": 76,
+          "hp": 6330,
+          "str": 2530,
+          "mag": 4570,
+          "def": 76,
+          "res": 126,
+          "spd": 452,
+          "mp": 48,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "水弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "液胞破裂",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "飛沫",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 208,
+      "baseAp": 49,
+      "essenceFamily": "water"
+    },
+    "map7_zolte": {
+      "name": "腐胞のゾルテ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["slash", "fire"],
+      "resist": ["earth", "water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "bind": "△",
+        "poison": "×",
+        "curse": "△"
+      },
+      "profiles": {
+        "10": {
+          "level": 92,
+          "hp": 9340,
+          "str": 3360,
+          "mag": 5480,
+          "def": 118,
+          "res": 155,
+          "spd": 509,
+          "mp": 49,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "胞子の礫",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "腐食の粉",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.55
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "poison"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "根の波",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 285,
+      "baseAp": 61,
+      "essenceFamily": "life"
+    },
+    "map7_crowm": {
+      "name": "猛菌のクロウム",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["thunder"],
+      "resist": ["blunt", "water"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "bleed": "×",
+        "poison": "×",
+        "stun": "△",
+        "toxic": "×"
+      },
+      "profiles": {
+        "10": {
+          "level": 94,
+          "hp": 9820,
+          "str": 3410,
+          "mag": 5720,
+          "def": 125,
+          "res": 162,
+          "spd": 527,
+          "mp": 54,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "粘液弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "猛毒の雫",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "toxic",
+              "rate": 0.32
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "toxic"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "濁流",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 294,
+      "baseAp": 65,
+      "essenceFamily": "water"
+    },
+    "map7_helga": {
+      "name": "毒針のヘルガ",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["ice"],
+      "resist": ["pierce", "earth"],
+      "strongWeak": ["fire"],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "△",
+        "silence": "◎",
+        "poison": "×",
+        "bind": "◎"
+      },
+      "profiles": {
+        "10": {
+          "level": 93,
+          "hp": 8750,
+          "str": 5940,
+          "mag": 3610,
+          "def": 123,
+          "res": 130,
+          "spd": 590,
+          "mp": 42,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "針刺し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "毒針",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.55
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "poison"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "旋回刺し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 287,
+      "baseAp": 62,
+      "essenceFamily": "wing_bug"
+    },
+    "map7_melva": {
+      "name": "腐根のメルヴァ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["slash", "fire"],
+      "resist": ["earth", "water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "bind": "△",
+        "poison": "×",
+        "toxic": "×",
+        "stun": "△"
+      },
+      "profiles": {
+        "10": {
+          "level": 97,
+          "hp": 12480,
+          "str": 6070,
+          "mag": 3720,
+          "def": 165,
+          "res": 131,
+          "spd": 461,
+          "mp": 44,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "根の拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "毒根の締めつけ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "toxic",
+              "rate": 0.32
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "toxic"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "根返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 317,
+      "baseAp": 66,
+      "essenceFamily": "life"
+    },
+    "map7_flocca": {
+      "name": "舞茸翅のフロッカ",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["ice", "fire"],
+      "resist": ["pierce", "earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "△",
+        "silence": "◎",
+        "bind": "★"
+      },
+      "profiles": {
+        "4": {
+          "level": 35,
+          "hp": 2190,
+          "str": 671,
+          "mag": 1190,
+          "def": 32,
+          "res": 48,
+          "spd": 249,
+          "mp": 21,
+          "actionCount": 1
+        },
+        "5": {
+          "level": 45,
+          "hp": 2960,
+          "str": 939,
+          "mag": 1710,
+          "def": 46,
+          "res": 69,
+          "spd": 285,
+          "mp": 29,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "翅風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "針の雨",
+          "kind": "attack",
+          "type": "magic",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "つむじ風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 62,
+      "baseAp": 13,
+      "essenceFamily": "wing_bug"
+    },
+    "map7_milache": {
+      "name": "惑粉のミラシェ",
+      "types": ["fairy"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["dark", "pierce"],
+      "resist": ["wind", "light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "confusion": "×",
+        "sleep": "△",
+        "blind": "◎"
+      },
+      "profiles": {
+        "7": {
+          "level": 65,
+          "hp": 4810,
+          "str": 1780,
+          "mag": 3600,
+          "def": 57,
+          "res": 115,
+          "spd": 403,
+          "mp": 43,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "風の刃",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "惑いの羽衣",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "confusion",
+              "rate": 0.25
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "confusion"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "宵の突風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 159,
+      "baseAp": 39,
+      "essenceFamily": "wind"
+    },
+    "map7_trem": {
+      "name": "夢根のトレム",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["slash", "fire"],
+      "resist": ["earth", "water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "★",
+        "bind": "△",
+        "poison": "×",
+        "sleep": "×"
+      },
+      "profiles": {
+        "7": {
+          "level": 64,
+          "hp": 6420,
+          "str": 3080,
+          "mag": 2140,
+          "def": 115,
+          "res": 82,
+          "spd": 329,
+          "mp": 34,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "根の打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "support",
+          "name": "花守りの根",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "burst",
+          "name": "大地割り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 168,
+      "baseAp": 41,
+      "essenceFamily": "life"
+    },
+    "map7_verat": {
+      "name": "網脚のヴェラト",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["ice", "fire"],
+      "resist": ["pierce", "earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "◎",
+        "silence": "◎",
+        "bind": "×"
+      },
+      "profiles": {
+        "7": {
+          "level": 64,
+          "hp": 5210,
+          "str": 3370,
+          "mag": 1990,
+          "def": 75,
+          "res": 79,
+          "spd": 388,
+          "mp": 32,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "脚突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "網糸",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "bind",
+              "rate": 0.34
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "bind"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "切り裂き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 160,
+      "baseAp": 39,
+      "essenceFamily": "wing_bug"
+    },
+    "map7_karid": {
+      "name": "鋏翅のカリド",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["ice"],
+      "resist": ["pierce", "earth"],
+      "strongWeak": ["fire"],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "△",
+        "silence": "◎",
+        "bleed": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 66,
+          "hp": 5030,
+          "str": 3570,
+          "mag": 1790,
+          "def": 80,
+          "res": 68,
+          "spd": 404,
+          "mp": 30,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "鎌斬り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "腹棘の突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "両鎌",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 173,
+      "baseAp": 41,
+      "essenceFamily": "wing_bug"
+    },
+    "map7_lycum": {
+      "name": "泡膜のリュクム",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "群体",
+      "weak": ["thunder"],
+      "resist": ["blunt", "water"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "freeze": "★",
+        "bleed": "×",
+        "poison": "△",
+        "stun": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 72,
+          "hp": 4680,
+          "str": 2220,
+          "mag": 3760,
+          "def": 77,
+          "res": 95,
+          "spd": 445,
+          "mp": 32,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "泡弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "泥の泡",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "水滴破裂",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 146,
+      "baseAp": 34,
+      "essenceFamily": "water"
+    },
+    "map7_meloa": {
+      "name": "滴糸のメロア",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "回復",
+      "weak": ["thunder"],
+      "resist": ["blunt", "water", "pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "bleed": "×",
+        "poison": "△",
+        "stun": "△",
+        "silence": "◎"
+      },
+      "profiles": {
+        "8": {
+          "level": 73,
+          "hp": 6170,
+          "str": 2440,
+          "mag": 3920,
+          "def": 77,
+          "res": 112,
+          "spd": 418,
+          "mp": 45,
+          "actionCount": 2
+        },
+        "10": {
+          "level": 91,
+          "hp": 9020,
+          "str": 3260,
+          "mag": 5190,
+          "def": 104,
+          "res": 152,
+          "spd": 525,
+          "mp": 56,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "水の糸",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "support",
+          "name": "養分分け",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "element": "water",
+          "when": {
+            "targetHpAtMost": 55
+          },
+          "effect": {
+            "maxHpRate": 0.18
+          },
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "波しぶき",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 184,
+      "baseAp": 43,
+      "essenceFamily": "water"
+    },
+    "map7_amarga": {
+      "name": "毒蕾のアマルガ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["slash"],
+      "resist": ["earth", "water"],
+      "strongWeak": ["fire"],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "bind": "△",
+        "poison": "×",
+        "toxic": "△"
+      },
+      "profiles": {
+        "10": {
+          "level": 94,
+          "hp": 9850,
+          "str": 3310,
+          "mag": 5630,
+          "def": 119,
+          "res": 154,
+          "spd": 514,
+          "mp": 52,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "種飛ばし",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "毒の花露",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.55
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "poison"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "つぼみ弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 299,
+      "baseAp": 64,
+      "essenceFamily": "life"
+    },
+    "map7_borma": {
+      "name": "蝕顎のボルマ",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["ice", "fire"],
+      "resist": ["pierce", "earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "△",
+        "silence": "◎",
+        "toxic": "×",
+        "poison": "△"
+      },
+      "profiles": {
+        "10": {
+          "level": 96,
+          "hp": 10480,
+          "str": 6250,
+          "mag": 3680,
+          "def": 138,
+          "res": 114,
+          "spd": 556,
+          "mp": 41,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "大顎",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "猛毒の牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "toxic",
+              "rate": 0.32
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "toxic"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "地走り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 311,
+      "baseAp": 65,
+      "essenceFamily": "wing_bug"
+    },
+    "map7_grao": {
+      "name": "菌沼のグラオ",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["thunder"],
+      "resist": ["blunt", "water"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "bleed": "×",
+        "poison": "×",
+        "stun": "△",
+        "bind": "×"
+      },
+      "profiles": {
+        "10": {
+          "level": 95,
+          "hp": 12160,
+          "str": 5930,
+          "mag": 3910,
+          "def": 169,
+          "res": 133,
+          "spd": 480,
+          "mp": 46,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "泥の腕",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "毒沼呑み",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.55
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "poison"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "汚泥落とし",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 315,
+      "baseAp": 66,
+      "essenceFamily": "water"
+    },
+    "map7_ragam": {
+      "name": "胞殻のラガム",
+      "types": ["insect"],
+      "role": "bounty",
+      "tactic": "群体",
+      "weak": ["ice", "fire"],
+      "resist": ["pierce", "earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "◎",
+        "silence": "◎",
+        "poison": "×",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△"
+      },
+      "profiles": {
+        "4": {
+          "level": 39,
+          "hp": 18600,
+          "str": 1570,
+          "mag": 1270,
+          "def": 74,
+          "res": 55,
+          "spd": 163,
+          "mp": 32,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "殻角突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "毒胞子",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.55
+            }
+          ],
+          "maxUses": 3,
+          "when": {
+            "targetLacks": "poison"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "胞殻の大突進",
+          "kind": "charge",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.56,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "角払い",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 192,
+      "baseAp": 39,
+      "essenceFamily": "wing_bug"
+    },
+    "map7_tirne": {
+      "name": "風胞の女王ティルネ",
+      "types": ["fairy"],
+      "role": "boss",
+      "tactic": "魔法",
+      "weak": ["dark", "pierce"],
+      "resist": ["wind", "light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "confusion": "△",
+        "sleep": "×",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "bind": "◎"
+      },
+      "profiles": {
+        "5": {
+          "level": 50,
+          "hp": 26400,
+          "str": 1310,
+          "mag": 2300,
+          "def": 55,
+          "res": 91,
+          "spd": 212,
+          "mp": 54,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "風の扇",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "眠りの微風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "sleep",
+              "rate": 0.29
+            }
+          ],
+          "maxUses": 3,
+          "when": {
+            "targetLacks": "sleep"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "千花の竜巻",
+          "kind": "charge",
+          "type": "magic",
+          "element": "wind",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "花びらの刃",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 520,
+      "baseAp": 50,
+      "essenceFamily": "wind"
+    },
+    "map7_faremia": {
+      "name": "夢羽のファレミア",
+      "types": ["fairy"],
+      "role": "bounty",
+      "tactic": "妨害",
+      "weak": ["dark", "pierce"],
+      "resist": ["wind", "light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "confusion": "×",
+        "sleep": "△",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 69,
+          "hp": 38200,
+          "str": 1940,
+          "mag": 3890,
+          "def": 75,
+          "res": 120,
+          "spd": 327,
+          "mp": 55,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "幻羽",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.76,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "夢惑いの鱗粉",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "confusion",
+              "rate": 0.25
+            }
+          ],
+          "maxUses": 3,
+          "when": {
+            "targetLacks": "confusion"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "夢境の大嵐",
+          "kind": "charge",
+          "type": "magic",
+          "element": "wind",
+          "targets": "all",
+          "power": 0.86,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "残像の風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 1.18,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 462,
+      "baseAp": 111,
+      "essenceFamily": "wind"
+    },
+    "map7_velgaza": {
+      "name": "蟲皇ヴェルガザ",
+      "types": ["insect"],
+      "role": "boss",
+      "tactic": "重戦士",
+      "weak": ["fire"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "△",
+        "silence": "△",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "bind": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 70,
+          "hp": 43100,
+          "str": 3700,
+          "mag": 2150,
+          "def": 131,
+          "res": 85,
+          "spd": 287,
+          "mp": 54,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "皇槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "穿ち角",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "千針天衝",
+          "kind": "charge",
+          "type": "physical",
+          "element": "pierce",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "双槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 990,
+      "baseAp": 80,
+      "essenceFamily": "wing_bug"
+    },
+    "map7_molzea": {
+      "name": "粘菌核モルゼア",
+      "types": ["amorphous"],
+      "role": "boss",
+      "tactic": "重戦士",
+      "weak": ["thunder"],
+      "resist": ["blunt", "water"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "bleed": "×",
+        "poison": "△",
+        "stun": "△",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "bind": "×"
+      },
+      "profiles": {
+        "8": {
+          "level": 80,
+          "hp": 50200,
+          "str": 4330,
+          "mag": 3020,
+          "def": 147,
+          "res": 105,
+          "spd": 308,
+          "mp": 59,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "水塊の拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "圧縮水槌",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "空洞の大津波",
+          "kind": "charge",
+          "type": "physical",
+          "element": "water",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "しぶき払い",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 1230,
+      "baseAp": 96,
+      "essenceFamily": "water"
+    },
+    "map7_kromil": {
+      "name": "毒菌核クロミル",
+      "types": ["amorphous"],
+      "role": "midboss",
+      "tactic": "状態異常",
+      "weak": ["thunder"],
+      "resist": ["blunt", "water", "pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "bleed": "×",
+        "poison": "×",
+        "stun": "△",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "toxic": "×"
+      },
+      "profiles": {
+        "10": {
+          "level": 98,
+          "hp": 43800,
+          "str": 3080,
+          "mag": 4820,
+          "def": 120,
+          "res": 147,
+          "spd": 415,
+          "mp": 66,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "菌核弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "毒の奔流",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.55
+            }
+          ],
+          "maxUses": 3,
+          "when": {
+            "targetLacks": "poison"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "腐土の噴出",
+          "kind": "charge",
+          "type": "magic",
+          "element": "earth",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "胞子の雨",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 490,
+      "baseAp": 72,
+      "essenceFamily": "water"
+    },
+    "map7_micolard": {
+      "name": "菌糸王ミコラード",
+      "types": ["plant"],
+      "role": "boss",
+      "tactic": "状態異常",
+      "weak": ["fire"],
+      "resist": ["water"],
+      "strongWeak": [],
+      "immune": ["earth"],
+      "statusAffinity": {
+        "burn": "◎",
+        "bind": "×",
+        "poison": "×",
+        "toxic": "×",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "silence": "△"
+      },
+      "profiles": {
+        "10": {
+          "level": 100,
+          "hp": 65700,
+          "str": 3430,
+          "mag": 5470,
+          "def": 158,
+          "res": 169,
+          "spd": 433,
+          "mp": 82,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "菌糸の槍",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "猛毒の王冠",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "toxic",
+              "rate": 0.32
+            }
+          ],
+          "maxUses": 3,
+          "when": {
+            "targetLacks": "toxic"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "樹海の鳴動",
+          "kind": "charge",
+          "type": "magic",
+          "element": "earth",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "根の檻",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 1900,
+      "baseAp": 135,
+      "essenceFamily": "life"
+    }
+  },
+  "namedItems": [
+    [
+      "map7_milne",
+      "normal",
+      "charm_t8",
+      "map7_named_milne_charm",
+      "胞子避けのお守り",
+      {
+        "VS_STATUS:poison": 10
+      }
+    ],
+    [
+      "map7_film",
+      "normal",
+      "ring_t10",
+      "map7_named_film_ring",
+      "そよ風の指輪",
+      {
+        "ELEM_RES:wind": 8
+      }
+    ],
+    [
+      "map7_nemura",
+      "normal",
+      "necklace_t14",
+      "map7_named_nemura_necklace",
+      "夢傘の首飾り",
+      {
+        "VS_STATUS:sleep": 12
+      }
+    ],
+    [
+      "map7_solma",
+      "normal",
+      "shield_t7",
+      "map7_named_solma_shield",
+      "菌殻の盾",
+      {
+        "ELEM_RES:pierce": 10
+      }
+    ],
+    [
+      "map7_leom",
+      "normal",
+      "bracelet_t16",
+      "map7_named_leom_bracelet",
+      "水泡の腕輪",
+      {
+        "ELEM_RES:water": 10
+      }
+    ],
+    [
+      "map7_helga",
+      "normal",
+      "bow_t20",
+      "map7_named_helga_bow",
+      "毒針の長弓",
+      {
+        "HIT": 8
+      }
+    ],
+    [
+      "map7_ragam",
+      "bounty",
+      "heavy_body_t8",
+      "map7_named_ragam_heavy",
+      "胞殻の鎧",
+      {
+        "PHYS_CUT": 4
+      }
+    ],
+    [
+      "map7_tirne",
+      "boss",
+      "staff_t10",
+      "map7_named_tirne_staff",
+      "風胞の女王杖",
+      {
+        "FIRST_SPD": 12
+      }
+    ],
+    [
+      "map7_faremia",
+      "bounty",
+      "charm_t14",
+      "map7_named_faremia_charm",
+      "夢羽の護符",
+      {
+        "VS_STATUS:confusion": 14
+      }
+    ],
+    [
+      "map7_velgaza",
+      "boss",
+      "spear_t14",
+      "map7_named_velgaza_spear",
+      "蟲皇の穿槍",
+      {
+        "TYPE_BONUS:insect": 12
+      }
+    ],
+    [
+      "map7_molzea",
+      "boss",
+      "shield_t8",
+      "map7_named_molzea_shield",
+      "粘菌核の大盾",
+      {
+        "PHYS_CUT": 5
+      }
+    ],
+    [
+      "map7_kromil",
+      "midboss",
+      "ring_t20",
+      "map7_named_kromil_ring",
+      "浄毒の核環",
+      {
+        "VS_STATUS:toxic": 14
+      }
+    ],
+    [
+      "map7_micolard",
+      "boss",
+      "staff_t20",
+      "map7_named_micolard_staff",
+      "菌糸王の樹杖",
+      {
+        "ELEM_RES:earth": 14
+      }
+    ]
+  ]
+}

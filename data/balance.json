@@ -1447,7 +1447,13 @@
       "map6_crystal_mine": 15000,
       "map6_white_ravine": 21000,
       "map6_blizzard_gates": 30000,
-      "map6_ice_arena": 42000
+      "map6_ice_arena": 42000,
+      "map7_spore_woods": 6000,
+      "map7_wind_glade": 8700,
+      "map7_dream_garden": 15000,
+      "map7_insect_nest": 15900,
+      "map7_slime_cavern": 21000,
+      "map7_mycelium_maze": 42000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",

@@ -6,7 +6,7 @@ import { dropIncenseLabel } from '../drop-refresh-incense.js?v=gear12-1';
 import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt } from './enemy-sprite.js?v=frostoria-2';
+import { battleEnemyArt } from './enemy-sprite.js?v=mycelia-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
@@ -16,11 +16,11 @@ import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAc
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=gear12-1';
 import { maxHp, maxMp } from '../character.js?v=gear12-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { expeditionBattleScene } from './scenery.js?v=frostoria-2';
+import { expeditionBattleScene } from './scenery.js?v=mycelia-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
-import { battleEnemyDetail } from './battle-enemy-detail.js?v=frostoria-2';
-import { affinityView } from './enemy-affinity-view.js?v=frostoria-2';
+import { battleEnemyDetail } from './battle-enemy-detail.js?v=mycelia-1';
+import { affinityView } from './enemy-affinity-view.js?v=mycelia-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';

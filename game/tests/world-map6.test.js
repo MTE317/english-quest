@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { createBattle, makeEnemy, nextTurn } from '../js/battle.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
@@ -32,7 +33,7 @@ function begin(key,seed=48312) {
   const worldStoneId = 'map_stone_'+node.region;
   game.gold = 100000;
   game.worldJourney.stones.push(worldStoneId);
-  if (key !== '46') game.worldJourney.visited.push(key);
+  if (!data.worldRoutes.stones.find(st=>st.id===worldStoneId).entries.includes(key)) game.worldJourney.visited.push(key);
   session.startNew(game);
   startRun(data,session,{worldStoneId,dungeonId:node.id,stoneId:'00',seed});
   return {storage,session};
@@ -89,7 +90,10 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-test('通常97編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合',()=>{
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112]]) {
+const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
+const prefix='map'+region+'_';
+test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
   const game=fresh(), pin={};
   pinEnemyStatPreview(data,pin);
   const live=worldDataForRun(data,pin);
@@ -121,7 +125,7 @@ test('通常97編成をすべて実抽選し、能力・画像・素材・図鑑
       assert.ok(m.dungeons.includes(n.id));
       assert.ok(publicMonsterReward(data,m).exp>0);
       const png=readFileSync(new URL(enemySpriteUrl(n.id,id)));
-      if(id.startsWith('map6_')){
+      if(id.startsWith(prefix)){
         ids.add(id);
         const size=m.role==='normal'?48:m.role==='midboss'?64:72;
         assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[size,size]);
@@ -131,19 +135,27 @@ test('通常97編成をすべて実抽選し、能力・画像・素材・図鑑
       const info=dropRefreshMonsterInfo(data,game,m,n.id).rewards[0];
       assert.ok(info.materials.some(r=>r.id==='mana_star_'+n.rank));
       assert.ok(info.materials.some(r=>data.essenceDefs.get(r.id)?.essenceStage===Math.ceil(n.rank/2)));
-      if(id.startsWith('map6_'))for(const item of info.named)named.set(item.id,item.rate);
+      if(id.startsWith(prefix))for(const item of info.named)named.set(item.id,item.rate);
     }
   }
-  assert.equal(ids.size,25);
-  assert.equal(seen.size,97);
-  assert.deepEqual(Object.fromEntries(named),{map6_named_valro_fang:1,map6_named_pilra_bow:.05,
+  assert.equal(ids.size,monsterCount);
+  assert.equal(seen.size,patternCount);
+  assert.deepEqual(Object.fromEntries(named),region===7?{
+    map7_named_milne_charm:.05,map7_named_film_ring:.05,map7_named_nemura_necklace:.05,
+    map7_named_solma_shield:.05,map7_named_leom_bracelet:.05,map7_named_helga_bow:.05,
+    map7_named_ragam_heavy:1,map7_named_tirne_staff:.65,map7_named_faremia_charm:1,
+    map7_named_velgaza_spear:.65,map7_named_molzea_shield:.65,map7_named_kromil_ring:.45,
+    map7_named_micolard_staff:.65
+  }:{map6_named_valro_fang:1,map6_named_pilra_bow:.05,
     map6_named_gracil_staff:.65,map6_named_elvi_charm:.05,map6_named_ryum_shield:.05,
     map6_named_freika_bracelet:.05,map6_named_guld_armor:1,map6_named_seiran_charm:.45,
     map6_named_rivel_bow:.65,map6_named_dorgan_hammer:.65});
 });
 
-test('氷原の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない',()=>{
-  for(const [key,floors,prize,itemId] of [['46',[2,4],12000,'map6_named_valro_fang'],['49',[3,5],50000,'map6_named_guld_armor']]){
+test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
+  for(const [key,floors,prize,itemId] of region===7?[
+    ['52',[2,4],12000,'map7_named_ragam_heavy'],['54',[2,4],36000,'map7_named_faremia_charm']
+  ]:[['46',[2,4],12000,'map6_named_valro_fang'],['49',[3,5],50000,'map6_named_guld_armor']]){
     const node=worldNode(data,key), option=node.bounties[0];
     assert.equal(planWorldBounty(data,fresh(),node,()=>.08),null);
     assert.equal(planWorldBounty(data,fresh(),node,()=>.22,{lure:15}).id,option.id);
@@ -175,9 +187,9 @@ test('氷原の賞金首は指定階でのみ登場し、再読込後も報奨�
   }
 });
 
-test('固有10点は実際の戦利品にも公開装備の基礎値・重量・固定効果が付く',()=>{
-  const {session:s}=begin('46');
-  const config=JSON.parse(readFileSync(new URL('../../data/world_map6.json',import.meta.url)));
+test(`第${region}地域の固有装備は実際の戦利品にも公開装備の基礎値・重量・固定効果が付く`,()=>{
+  const {session:s}=begin(sites[0].key);
+  const config=JSON.parse(readFileSync(new URL('../../data/world_map'+region+'.json',import.meta.url)));
   for(const [monsterId,role,template,id,name,fixed] of config.namedItems){
     const node=sites.find(n=>n.habitat.some(h=>h.id===monsterId));
     const enemy={monsterId,bounty:role==='bounty',boss:role==='boss'||role==='midboss',rewardProfile:data.rewardProfiles[monsterId]};
@@ -193,6 +205,8 @@ test('固有10点は実際の戦利品にも公開装備の基礎値・重量・
     for(const key of Object.keys(fixed)) assert.ok(!Object.hasOwn(item.affixes,key));
   }
 });
+
+}
 
 test('氷原の後半へ全5経路から進み、以前の遠征でも新規の★帯だけを記録する',()=>{
   for(const [from,direction,to] of [
@@ -262,5 +276,93 @@ test('通常区画のない地点には全戦番号の固定戦と最終ボス�
     assert.throws(()=>installWorldData({...data},config),/区画設定が不正/);
     const [enemy]=makeEncounter(data,node.id,floor,()=>0);
     assert.equal(enemy.monsterId,node.fixedBattles[floor].boss);
+  }
+});
+
+test('森王の門から樹海へ進み、7経路の戦闘を再開して帰還後のワープ先を確認',()=>{
+  const region='map_stone_7';
+  const forest=data.worldRoutes.nodes.filter(n=>n.region===7);
+  assert.deepEqual(forest.map(n=>[n.key,n.rank,n.battles]),[
+    ['52',4,4],['53',5,4],['54',7,4],['55',7,6],['56',8,4],['57',10,8]]);
+  assert.deepEqual(entry(fresh(),region),[]);
+  const {session}=begin('12');
+  clear(session);
+  assert.equal(go(session,'forward').stoneId,region);
+  assert.deepEqual(entry(session.game,region),['52']);
+  enterWorldFrontier(data,session,forest[0].id,session.run.worldVisit);
+  assert.equal(session.run.dungeonId,forest[0].id);
+  for(const [from,direction,to] of [
+    ['52','left','53'],['52','forward','54'],['52','right','57'],['53','forward','55'],
+    ['54','left','55'],['54','forward','56'],['55','forward','56']
+  ]){
+    const {session:s,storage}=begin(from);
+    clear(s);
+    const node=worldNode(data,to);
+    if(node.rank>=8)delete s.run.enemyStatRevisions[node.rank];
+    go(s,direction);
+    assert.equal(s.run.dungeonId,node.id);
+    assert.equal(s.run.enemyStatRevisions[node.rank],data.encounterStatPreview.active[node.rank]);
+    startNextBattle(data,s);
+    const saved=new GameSession({storage});
+    normalizeGame(data,saved.game,saved.run);
+    assert.deepEqual(saved.run.battle.enemies,s.run.battle.enemies);
+    win(saved);
+    clear(saved);
+    returnToTown(data,saved);
+    assert.ok(entry(new GameSession({storage}).game,region).includes(to));
+  }
+});
+
+test('樹海の転移石は最終勝利のみで開く。大迷宮の中ボス直後の再開では未達成',()=>{
+  for(const [key,direction,target] of [['53','left','map_stone_10'],['57','forward','map_stone_17']]){
+    const {session,storage}=begin(key);
+    let s=session;
+    const node=worldNode(data,key);
+    for(let floor=1;floor<=node.battles;floor++){
+      assert.equal(s.run.bossDefeated,false);
+      assert.equal(s.game.cleared[node.id],undefined);
+      assert.equal(exitChoices(data,s.game,s.run).find(e=>e.direction===direction).open,false);
+      startNextBattle(data,s);
+      if(floor===node.battles||floor===4){
+        const id=floor===node.battles?node.bossId:'map7_kromil';
+        assert.deepEqual(s.run.battle.enemies.map(e=>e.monsterId),[id]);
+      }
+      win(s);
+      s=new GameSession({storage});
+      normalizeGame(data,s.game,s.run);
+    }
+    assert.equal(s.game.cleared[node.id],1);
+    assert.equal(go(s,direction).stoneId,target);
+    assert.deepEqual(entry(s.game,target),[]);
+    returnToTown(data,s);
+    assert.ok(new GameSession({storage}).game.worldJourney.stones.includes(target));
+  }
+});
+
+test('滴糸のメロアの養分分けは大空洞と大迷宮で味方の最大HPの18%を回復する', () => {
+  for (const [key, id] of [['56','map7_leom'], ['57','map7_helga']]) {
+    const game = fresh();
+    const dungeonId = worldNode(data, key).id;
+    const caster = makeEnemy(data, 'map7_meloa', {dungeonId});
+    const friend = makeEnemy(data, id, {dungeonId});
+    const before = friend.hp = Math.floor(friend.maxHp / 2);
+    // 抽選だけを固定し、対象選択・消費MP・回復は実際の敵ターンを通す。
+    caster.skillProfile.skills = caster.skillProfile.skills.filter(a => a.kind === 'heal');
+    const battle = createBattle(data, game, {enemies:[caster,friend], seed:917});
+    battle.round = 1;
+    battle.queue = [{side:'enemy',i:0}, {side:'ally',i:0}];
+    nextTurn(data, game, battle);
+    assert.equal(friend.hp, before + Math.round(friend.maxHp * .18), dungeonId);
+    assert.equal(caster.mp, caster.maxMp - 3);
+  }
+});
+
+test('樹海の護衛と網脚のヴェラトは技ごとに物理属性を使い分ける', () => {
+  for (const [id, basic, burst] of [
+    ['map7_solma','pierce','blunt'], ['map7_trem','blunt','earth'], ['map7_verat','pierce','slash']
+  ]) {
+    const monster = data.monsters.get(id);
+    assert.equal(monster.attackElement, basic);
+    assert.equal(monster.skillProfile.skills.find(a => a.id === id+'_burst').element, burst);
   }
 });
