@@ -1511,7 +1511,11 @@
       "map18_army_graves": 60000,
       "map18_final_marker": 60000,
       "map18_demon_keep": 84000,
-      "map18_end_sanctum": 84000
+      "map18_end_sanctum": 84000,
+      "map19_iron_field": 60000,
+      "map19_immortal_camp": 84000,
+      "map19_blade_fort": 84000,
+      "map19_last_arena": 84000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",

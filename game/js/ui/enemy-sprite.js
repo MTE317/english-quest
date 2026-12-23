@@ -513,6 +513,27 @@ const sprites = new Map([
   ['map18_vernas', new URL('../../assets/enemies/map18_vernas.png', import.meta.url).href],
   ['map18_elmuda', new URL('../../assets/enemies/map18_elmuda.png', import.meta.url).href],
   ['map18_zolmadia', new URL('../../assets/enemies/map18_zolmadia.png', import.meta.url).href],
+  ['map19_drek', new URL('../../assets/enemies/map19_drek.png', import.meta.url).href],
+  ['map19_gald', new URL('../../assets/enemies/map19_gald.png', import.meta.url).href],
+  ['map19_margo', new URL('../../assets/enemies/map19_margo.png', import.meta.url).href],
+  ['map19_rovan', new URL('../../assets/enemies/map19_rovan.png', import.meta.url).href],
+  ['map19_serik', new URL('../../assets/enemies/map19_serik.png', import.meta.url).href],
+  ['map19_volde', new URL('../../assets/enemies/map19_volde.png', import.meta.url).href],
+  ['map19_alda', new URL('../../assets/enemies/map19_alda.png', import.meta.url).href],
+  ['map19_zelva', new URL('../../assets/enemies/map19_zelva.png', import.meta.url).href],
+  ['map19_garnes', new URL('../../assets/enemies/map19_garnes.png', import.meta.url).href],
+  ['map19_reiga', new URL('../../assets/enemies/map19_reiga.png', import.meta.url).href],
+  ['map19_valt', new URL('../../assets/enemies/map19_valt.png', import.meta.url).href],
+  ['map19_baldia', new URL('../../assets/enemies/map19_baldia.png', import.meta.url).href],
+  ['map19_grantze', new URL('../../assets/enemies/map19_grantze.png', import.meta.url).href],
+  ['map19_reiva', new URL('../../assets/enemies/map19_reiva.png', import.meta.url).href],
+  ['map19_galvis', new URL('../../assets/enemies/map19_galvis.png', import.meta.url).href],
+  ['map19_regva', new URL('../../assets/enemies/map19_regva.png', import.meta.url).href],
+  ['map19_sein', new URL('../../assets/enemies/map19_sein.png', import.meta.url).href],
+  ['map19_dolk', new URL('../../assets/enemies/map19_dolk.png', import.meta.url).href],
+  ['map19_verdi', new URL('../../assets/enemies/map19_verdi.png', import.meta.url).href],
+  ['map19_balzark', new URL('../../assets/enemies/map19_balzark.png', import.meta.url).href],
+  ['map19_arvel', new URL('../../assets/enemies/map19_arvel.png', import.meta.url).href],
   ['map9_mirag', new URL('../../assets/enemies/map9_mirag.png', import.meta.url).href],
   ['map9_lagoon', new URL('../../assets/enemies/map9_lagoon.png', import.meta.url).href],
   ['map9_zephari', new URL('../../assets/enemies/map9_zephari.png', import.meta.url).href],
@@ -642,7 +663,7 @@ export function monsterSpriteUrl(monsterId) {
 
 export function enemySpriteUrl(dungeonId, monsterId) {
   if (/^job_trial_(?:v2_)?[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
-  if (/^map(?:[1-9]|1[0-8])_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
+  if (/^map(?:[1-9]|1[0-9])_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 
@@ -728,6 +749,13 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
   map18_vernas: 72,
   map18_elmuda: 64,
   map18_zolmadia: 72,
+  map19_galvis: 72,
+  map19_regva: 72,
+  map19_sein: 72,
+  map19_dolk: 72,
+  map19_verdi: 72,
+  map19_balzark: 64,
+  map19_arvel: 72,
   map9_calvi: 72, map9_ecrio: 72, map9_reivo: 72, map9_aldo: 64, map9_aqueris: 72, map9_spinor: 72,
   map8_forno: 72, map8_salvan: 72, map8_cavalry: 64, map8_terragal: 72,
   map7_ragam: 72, map7_tirne: 72, map7_faremia: 72, map7_velgaza: 72,
@@ -752,7 +780,7 @@ export function battleEnemyArt(dungeonId, enemy) {
   const size = nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', 'data-art-size': /^map(?:[1456789]|1[0-8])_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
+    class: 'battle-enemy-sprite', 'data-art-size': /^map(?:[1456789]|1[0-9])_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;

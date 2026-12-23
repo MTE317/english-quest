@@ -92,7 +92,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94],[16,26,82],[17,30,101],[18,31,98]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94],[16,26,82],[17,30,101],[18,31,98],[19,21,63]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -142,7 +142,12 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===18?{
+  assert.deepEqual(Object.fromEntries(named),region===19?{
+    map19_named_gald_bracelet:.05,map19_named_serik_spear:.05,map19_named_reiva_cloak:.05,
+    map19_named_galvis_heavy_body:1,map19_named_regva_sword:.65,map19_named_sein_spear:.65,
+    map19_named_dolk_great_shield:.65,map19_named_verdi_charm:.65,
+    map19_named_balzark_necklace:.45,map19_named_arvel_hammer:.65
+  }:region===18?{
     map18_named_mora_bracelet:.05,map18_named_aldin_spear:.05,map18_named_shelma_charm:.05,
     map18_named_galvera_cloak:.05,map18_named_lunax_ring:.05,map18_named_rigva_sword:1,
     map18_named_zalvan_tome:.65,map18_named_dolve_dagger:.65,map18_named_morgna_great_shield:.65,
@@ -272,7 +277,9 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===18?[
+  for(const [key,floors,prize,itemId] of region===19?[
+    ['117',[2,4],160000,'map19_named_galvis_heavy_body']
+  ]:region===18?[
     ['111',[2,4],120000,'map18_named_rigva_sword'],['114',[2,4],160000,'map18_named_vernas_staff']
   ]:region===17?[
     ['106',[2,4],120000,'map17_named_alegria_necklace'],
@@ -595,7 +602,8 @@ test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫・�
     ['108','map17_yuric','map17_boldor',.18], ['109','map17_rayel','map17_filga',.16],
     ['110','map17_yuric','map17_iltia',.18], ['110','map17_ilmera',null,.10],
     ['112','map18_morgan','map18_zalva',.16], ['112','map18_zalvan','map18_dolve',.12],
-    ['115','map18_volmea','map18_olmea',.14]
+    ['115','map18_volmea','map18_olmea',.14],
+    ['117','map19_alda','map19_volde',.16], ['118','map19_verdi','map19_regva',.12]
   ]) {
     const game = fresh();
     const dungeonId = worldNode(data,key).id;
@@ -1054,16 +1062,25 @@ test('天蓋の祭壇と止刻の回廊から万象の前庭に入り、書架�
   }
 });
 
+function defeatOrders(indices) {
+  if (!indices.length) return [[]];
+  return indices.flatMap(i=>defeatOrders(indices.filter(j=>j!==i)).map(rest=>[i,...rest]));
+}
+
 for(const [key,star,last,ids,items] of [
   ['94',9,5,['map14_ignia','map14_glacia','map14_tonia'],
     ['map14_named_ignia_tome','map14_named_glacia_great_shield','map14_named_tonia_bow']],
   ['112',11,6,['map18_zalvan','map18_dolve','map18_morgna'],
-    ['map18_named_zalvan_tome','map18_named_dolve_dagger','map18_named_morgna_great_shield']]
+    ['map18_named_zalvan_tome','map18_named_dolve_dagger','map18_named_morgna_great_shield']],
+  ['118',12,6,['map19_regva','map19_sein','map19_dolk','map19_verdi'],
+    ['map19_named_regva_sword','map19_named_sein_spear','map19_named_dolk_great_shield','map19_named_verdi_charm']]
 ]) {
 const node=worldNode(data,key);
-test(node.name+'は全6通りの撃破順で途中再開でき、個別に討伐・抽選し、APと踏破は1戦分',()=>{
+const orders=defeatOrders([...ids.keys()]);
+test(node.name+'は全'+orders.length+'通りの撃破順で途中再開でき、個別に討伐・抽選し、APと踏破は1戦分',()=>{
   assert.equal(floorRow(data,node.id,last).bossEscorts,0);
-  for(const order of [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]){
+  assert.equal(orders.length,ids.length===4?24:6);
+  for(const order of orders){
     const {session,storage}=begin(node.key);
     let s=session;
     for(let f=1;f<last;f++){startNextBattle(data,s);win(s);}
@@ -1082,7 +1099,7 @@ test(node.name+'は全6通りの撃破順で途中再開でき、個別に討伐
       b.turn=null;
       b.queue=[{side:'ally',i:0}];
       nextTurn(data,s.game,b);
-      if(step===2)break;
+      if(step===ids.length-1)break;
       assert.ok(!b.result);
       s.save();
       s=new GameSession({storage});
@@ -1500,4 +1517,67 @@ test('亡灯・残影・終印は同一図鑑のまま★11から★12へ強化�
     assert.ok(a.lv<=110 && b.lv>110 && a.maxHp<b.maxHp);
   }
   assert.deepEqual(live.monsters.get('map18_dolgrey').types,['undead','machine']);
+});
+
+test('錬成の地炉から戦域へ進み、戦野の左は陣地、直進は戦砦。戦将を倒すと決戦場に進める',()=>{
+  for(const [dir,key] of [['left','117'],['forward','118']]){
+    const {session:s,storage}=begin('97');
+    assert.deepEqual(entry(s.game,'map_stone_19'),[]);
+    clear(s);
+    const stone=go(s,'left').stoneId;
+    assert.equal(stone,'map_stone_19');
+    assert.deepEqual(entry(s.game,stone),['116']);
+    enterWorldFrontier(data,s,'map19_iron_field',s.run.worldVisit);
+    clear(s);
+    go(s,dir);
+    assert.equal(s.run.dungeonId,worldNode(data,key).id);
+    if(key==='118')assert.equal(exitChoices(data,s.game,s.run).find(e=>e.to==='119').open,false);
+    clear(s);
+    if(key==='117')assert.deepEqual(worldNode(data,key).exits,[]);
+    else {
+      go(s,'forward');
+      assert.equal(s.run.dungeonId,'map19_last_arena');
+      clear(s);
+    }
+    returnToTown(data,s);
+    const saved=new GameSession({storage});
+    assert.deepEqual(entry(saved.game,stone),key==='117'?['116','117']:['116','118','119']);
+  }
+});
+
+test('永劫の決戦場は通常戦なしの2連戦。中ボス撃破で中断し、戦王に勝って初めて踏破する',()=>{
+  const node=worldNode(data,'119');
+  assert.deepEqual(node.sections,[]);
+  assert.equal(node.battles,2);
+  const {session:s,storage}=begin('119');
+  startNextBattle(data,s);
+  assert.deepEqual(s.run.battle.enemies.map(e=>[e.monsterId,dropRefreshRole(data,e)]),[['map19_balzark','midboss']]);
+  win(s);
+  const resumed=new GameSession({storage});
+  normalizeGame(data,resumed.game,resumed.run);
+  assert.equal(resumed.run.floor,2);
+  assert.ok(!resumed.run.bossDefeated && !resumed.game.cleared[node.id]);
+  startNextBattle(data,resumed);
+  assert.deepEqual(resumed.run.battle.enemies.map(e=>[e.monsterId,dropRefreshRole(data,e)]),[['map19_arvel','boss']]);
+  win(resumed);
+  assert.equal(resumed.run.state,'cleared');
+  assert.equal(resumed.game.cleared[node.id],1);
+  assert.equal(resumed.game.catalog.defeats.map19_balzark,1);
+  assert.equal(resumed.game.catalog.defeats.map19_arvel,1);
+});
+
+test('陣地は人型のみ、戦砦の通常敵は全員斬撃持ち。銀弓と刃輪機は★別に能力を切り替える',()=>{
+  for(const {id} of worldNode(data,'117').habitat)assert.deepEqual(data.monsters.get(id).types,['humanoid']);
+  for(const id of worldNode(data,'118').pool){
+    assert.ok(data.monsters.get(id).skillProfile.skills.some(s=>s.element==='slash'),id);
+  }
+  const pin={};
+  pinEnemyStatPreview(data,pin);
+  const live=worldDataForRun(data,pin);
+  for(const [id,key] of [['map19_valt','117'],['map19_baldia','118']]){
+    const [a,b]=['116',key].map(k=>makeEnemy(live,id,{dungeonId:worldNode(data,k).id}));
+    assert.equal(a.star,11);
+    assert.equal(b.star,12);
+    assert.ok(a.lv<=110 && b.lv>110 && a.maxHp<b.maxHp);
+  }
 });
