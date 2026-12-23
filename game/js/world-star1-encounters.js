@@ -1,4 +1,4 @@
-import { installWorldData } from './world-journey.js?v=galzea-1';
+import { installWorldData } from './world-journey.js?v=chronoa-1';
 
 export const STAR1_ENCOUNTER_REVISION = 'world-enemy-v3';
 

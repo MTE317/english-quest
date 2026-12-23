@@ -13,9 +13,9 @@ import { seededRng } from './helpers.js';
 
 const data = await loadLiveData();
 const fromCatalog = monster => monster.isRare ? makeRare(monster.dungeons[0]) : makeEnemy(data, monster.id);
-test('希少種を含む公開461種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
+test('希少種を含む公開486種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
   const catalog = catalogMonsters(data);
-  assert.equal(catalog.length, 461);
+  assert.equal(catalog.length, 486);
   const counts = [0, 0, 0, 0];
   for (const monster of catalog) {
     const e = fromCatalog(monster);
@@ -41,7 +41,7 @@ test('希少種を含む公開461種で属性の重複・無属性の補正が�
     if (status.includes('★')) counts[2]++;
     if (status.includes('×')) counts[3]++;
   }
-  assert.deepEqual(counts, [102, 145, 117, 309]);
+  assert.deepEqual(counts, [105, 159, 123, 334]);
 });
 
 test('レグナード・カエロス・アズラヴェルの個別調整と大弱点を両立する', () => {

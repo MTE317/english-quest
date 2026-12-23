@@ -58,18 +58,18 @@ test('ボス報酬は現地点の最終戦勝利が必要で、別地点の図�
   assert.equal(find(rowsFor(g, noBoss.id), 'boss'), undefined);
 });
 
-test('全84地点・12地域の完成分の固定報酬は希少素材のみ。全件の合計・重複請求禁止を検証', () => {
+test('全89地点・13地域の完成分の固定報酬は希少素材のみ。全件の合計・重複請求禁止を検証', () => {
   const g = fullGame();
   const state = habitatRewardState(data, g);
-  assert.equal(state.sites.size, 84);
-  assert.equal(state.regions.size, 12);
+  assert.equal(state.sites.size, 89);
+  assert.equal(state.regions.size, 13);
   assert.equal(state.world.complete, true);
-  assert.equal(state.rows.length, 247);
+  assert.equal(state.rows.length, 263);
   const initialGold = g.gold;
   const initial = { ...g.storage.materials };
-  const expected = { rarity_crystal_epic: 254, rarity_crystal_legendary: 245,
-    rarity_crystal_artifact: 119, rarity_crystal_origin: 77,
-    rarity_transfer_crystal: 156, rarity_promotion_crystal: 1 };
+  const expected = { rarity_crystal_epic: 264, rarity_crystal_legendary: 257,
+    rarity_crystal_artifact: 133, rarity_crystal_origin: 88,
+    rarity_transfer_crystal: 169, rarity_promotion_crystal: 1 };
   for (const r of state.rows) {
     assert.equal(r.complete, true, r.key);
     claimHabitatReward(data, g, r.key);
@@ -217,7 +217,7 @@ test('氷原・樹海・塩原の完成報酬は独立し、最初の5地域の�
   assert.throws(()=>claimHabitatReward(data,game,before.world.key),/受取済/);
 });
 
-test('全84地点の生息枠で希少種を1枠ずつ加え、未観測なら他の敵と同じ匿名枠にする', () => {
+test('全89地点の生息枠で希少種を1枠ずつ加え、未観測なら他の敵と同じ匿名枠にする', () => {
   const g = fullGame();
   const observed = new Set();
   let added = 0;
