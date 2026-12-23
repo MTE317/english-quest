@@ -90,7 +90,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -140,7 +140,22 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===9?{
+  assert.deepEqual(Object.fromEntries(named),region===10?{
+    map10_named_serena_charm:.05,
+    map10_named_colume_shield:.05,
+    map10_named_volna_cloak:.05,
+    map10_named_parche_ring:.05,
+    map10_named_tiel_necklace:.05,
+    map10_named_zarnia_bracelet:.05,
+    map10_named_vilmi_ring:1,
+    map10_named_glichet_staff:.65,
+    map10_named_negrad_tome:.65,
+    map10_named_luciam_great_shield:.65,
+    map10_named_noxiam_spear:.65,
+    map10_named_elphine_staff:.65,
+    map10_named_fiora_dagger:.45,
+    map10_named_seivan_greatsword:.65
+  }:region===9?{
     map9_named_lagoon_charm:.05,map9_named_merula_ring:.05,map9_named_albar_cloak:.05,
     map9_named_nork_bracelet:.05,map9_named_ariela_necklace:.05,map9_named_legato_ring:.05,
     map9_named_calvi_bow:1,map9_named_ecrio_shield:.65,map9_named_reivo_sword:1,
@@ -162,7 +177,7 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===9?[
+  for(const [key,floors,prize,itemId] of region===10?[['68',[2,4],18000,'map10_named_vilmi_ring']]:region===9?[
     ['62',[2,3],7500,'map9_named_calvi_bow'],['65',[2,4],36000,'map9_named_reivo_sword']
   ]:region===8?[['59',[2,4],7500,'map8_named_forno_cloak']]:region===7?[
     ['52',[2,4],12000,'map7_named_ragam_heavy'],['54',[2,4],36000,'map7_named_faremia_charm']
@@ -344,7 +359,7 @@ test('樹海の転移石は最終勝利のみで開く。大迷宮の中ボス�
     }
     assert.equal(s.game.cleared[node.id],1);
     assert.equal(go(s,direction).stoneId,target);
-    assert.deepEqual(entry(s.game,target),[]);
+    assert.deepEqual(entry(s.game,target),key==='53'?['68']:[]);
     returnToTown(data,s);
     assert.ok(new GameSession({storage}).game.worldJourney.stones.includes(target));
   }
@@ -452,13 +467,14 @@ test('塩原の再登場敵は図鑑IDを共有し、危険な状態異常を持
   }
 });
 
-test('塩原と群島の回復・障壁は対象の最大HPを基準に発動する', () => {
+test('塩原・群島・鏡界の回復・障壁は対象の最大HPを基準に発動する', () => {
   for (const [key, casterId, friendId, rate] of [
     ['59','map8_minel','map8_holos',.16], ['60','map8_minel','map8_krum',.16],
     ['61','map8_orvan','map8_orda',.16], ['61','map8_cavalry',null,.12],
     ['63','map9_ecrio',null,.16], ['64','map9_albar','map9_zephari',.18],
     ['64','map9_lapil','map9_elyua',.16], ['65','map9_nagua','map9_nork',.16],
-    ['66','map9_ariela','map9_argon',.18]
+    ['66','map9_ariela','map9_argon',.18], ['71','map10_parche','map10_luxid',.16],
+    ['71','map10_mariam','map10_meitel',.18], ['72','map10_tiel','map10_arme',.18]
   ]) {
     const game = fresh();
     const dungeonId = worldNode(data,key).id;
@@ -563,4 +579,102 @@ test('水路は水棲、浮島は鳥のみ。群島の複数地点で同一の�
       assert.ok(a.star<b.star && a.lv<b.lv && a.maxHp<b.maxHp,id);
     }
   }
+});
+
+test('月潮の祭壇と風胞の広場から同じ鏡界へ入り、氷鏡の湖を経てクロノアの転移石を開く', () => {
+  for(const key of ['25','53']){
+    const {session:s,storage}=begin(key);
+    clear(s);
+    const stone=go(s,'left').stoneId;
+    assert.equal(stone,'map_stone_10');
+    assert.deepEqual(entry(s.game,stone),['68']);
+    enterWorldFrontier(data,s,'map10_hall_of_echoes',s.run.worldVisit);
+    clear(s);
+    go(s,'left');
+    assert.equal(s.run.dungeonId,'map10_frozen_lake');
+    assert.equal(exitChoices(data,s.game,s.run)[0].open,false);
+    clear(s);
+    assert.equal(go(s,'left').stoneId,'map_stone_13');
+    returnToTown(data,s);
+    const saved=new GameSession({storage});
+    assert.deepEqual(entry(saved.game,stone),['68','69']);
+    assert.ok(saved.game.worldJourney.stones.includes('map_stone_13'));
+  }
+});
+
+test('鏡界の全分岐と難度別配置、精霊・妖精の単一種族を確認',()=>{
+  for(const [from,dir,to] of [['68','forward','70'],['68','right','73'],['69','forward','71'],
+    ['70','left','71'],['70','forward','72'],['71','forward','72']]){
+    const {session:s}=begin(from);
+    clear(s);
+    go(s,dir);
+    assert.equal(s.run.dungeonId,worldNode(data,to).id);
+  }
+  for(const [key,type] of [['71','spirit'],['72','fairy']]){
+    for(const {id} of worldNode(data,key).habitat) assert.deepEqual(data.monsters.get(id).types,[type]);
+  }
+  const pin={};
+  pinEnemyStatPreview(data,pin);
+  const live=worldDataForRun(data,pin);
+  for(const [id,keys] of [['map10_sylve',['68','69','71']],['map10_mirek',['68','70']],
+    ['map10_ristia',['71','73']],['map10_elune',['72','73']]]){
+    for(const key of keys){
+      const node=worldNode(data,key);
+      const enemy=makeEnemy(live,id,{dungeonId:node.id});
+      assert.ok(node.pool.includes(id));
+      assert.equal(enemy.star,node.rank);
+      assert.ok(enemy.lv>node.rank*10-10 && enemy.lv<=node.rank*10);
+    }
+  }
+});
+
+test('双守護者は双方がボス。どちらを先に倒しても中断再開後にもう一体が残り、勝利後のみ踏破する',()=>{
+  const node=worldNode(data,'71');
+  for(const first of [0,1]){
+    const {session:s,storage}=begin('71');
+    for(let f=1;f<5;f++){startNextBattle(data,s);win(s);}
+    startNextBattle(data,s);
+    const foes=s.run.battle.enemies;
+    assert.deepEqual(foes.map(e=>e.monsterId),['map10_luciam','map10_noxiam']);
+    assert.ok(foes.every(e=>e.boss && e.actionCount===2 && e.star===8));
+    const loot=rollBattleLoot(data,s.game,node.id,5,foes,()=>0,{ruleSnapshot:s.run});
+    for(const id of ['map10_named_luciam_great_shield','map10_named_noxiam_spear']){
+      assert.equal(loot.gear.filter(g=>g.id===id).length,1);
+    }
+    foes[first].hp=0;
+    s.save();
+    const resumed=new GameSession({storage});
+    normalizeGame(data,resumed.game,resumed.run);
+    const b=resumed.run.battle;
+    b.queue=[{side:'ally',i:0}];
+    assert.equal(nextTurn(data,resumed.game,b).side,'ally');
+    assert.ok(!b.result && !resumed.run.bossDefeated && !resumed.game.cleared[node.id]);
+    assert.equal(b.enemies[first].hp,0);
+    assert.ok(b.enemies[1-first].hp>0);
+    b.enemies[1-first].hp=0;
+    b.turn=null;
+    nextTurn(data,resumed.game,b);
+    assert.equal(b.result,'win');
+    afterBattle(data,resumed);
+    flushPendingLoot(data,resumed);
+    assert.equal(resumed.run.bossDefeated,true);
+    assert.equal(resumed.game.cleared[node.id],1);
+    for(const e of foes)assert.equal(resumed.game.catalog.defeats[e.monsterId],1);
+  }
+});
+
+test('裂鏡の剣殿の中ボスは4戦目。再開して7戦目の武王を倒すまで未踏破',()=>{
+  const {session,storage}=begin('73');
+  let s=session;
+  for(let f=1;f<=7;f++){
+    assert.equal(s.run.bossDefeated,false);
+    startNextBattle(data,s);
+    const bosses=s.run.battle.enemies.filter(e=>e.boss).map(e=>e.monsterId);
+    assert.deepEqual(bosses,f===4?['map10_fiora']:f===7?['map10_seivan']:[]);
+    win(s);
+    s=new GameSession({storage});
+    normalizeGame(data,s.game,s.run);
+  }
+  assert.equal(s.run.state,'cleared');
+  assert.equal(s.game.cleared.map10_sword_palace,1);
 });

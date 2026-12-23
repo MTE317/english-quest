@@ -13,9 +13,9 @@ import { seededRng } from './helpers.js';
 
 const data = await loadLiveData();
 const fromCatalog = monster => monster.isRare ? makeRare(monster.dungeons[0]) : makeEnemy(data, monster.id);
-test('希少種を含む公開368種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
+test('希少種を含む公開405種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
   const catalog = catalogMonsters(data);
-  assert.equal(catalog.length, 368);
+  assert.equal(catalog.length, 405);
   const counts = [0, 0, 0, 0];
   for (const monster of catalog) {
     const e = fromCatalog(monster);
@@ -41,7 +41,7 @@ test('希少種を含む公開368種で属性の重複・無属性の補正が�
     if (status.includes('★')) counts[2]++;
     if (status.includes('×')) counts[3]++;
   }
-  assert.deepEqual(counts, [92, 105, 97, 216]);
+  assert.deepEqual(counts, [96, 119, 105, 253]);
 });
 
 test('レグナード・カエロス・アズラヴェルの個別調整と大弱点を両立する', () => {
@@ -55,7 +55,7 @@ test('レグナード・カエロス・アズラヴェルの個別調整と大�
   assert.equal(rate('map5_null_azravel', 'fire'), 2);
 });
 
-test('通常戦がある★1〜8・10の配置先別に通常戦の実HPと図鑑のHPを一致させる', () => {
+test('通常戦がある★1〜10の配置先別に通常戦の実HPと図鑑のHPを一致させる', () => {
   const pin = {};
   pinEnemyStatPreview(data, pin);
   const live = encounterStatsForRun(data, pin);
@@ -74,7 +74,7 @@ test('通常戦がある★1〜8・10の配置先別に通常戦の実HPと図�
       }
     }
   }
-  assert.deepEqual(stars,new Set([1,2,3,4,5,6,7,8,10]));
+  assert.deepEqual(stars,new Set([1,2,3,4,5,6,7,8,9,10]));
 });
 
 test('全公開種で図鑑と敵詳細の基礎相性を戦闘計算と照合する', () => {

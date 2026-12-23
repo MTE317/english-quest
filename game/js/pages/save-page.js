@@ -2,7 +2,7 @@ import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=frostori
 // セーブの確認と通常画面への移動。仮戦闘・仮の報酬付与は廃止。
 import { GameSession, isRetiredTrialRun } from '../save.js?v=save-v5-2';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
-import { loadGameData } from '../gamedata.js?v=elshell-1';
+import { loadGameData } from '../gamedata.js?v=mirage-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const view = document.getElementById('view');

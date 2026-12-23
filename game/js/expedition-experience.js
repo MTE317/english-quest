@@ -10,6 +10,7 @@ function battleRewardRole(data, enemy, dungeonId) {
   if (enemy.bounty) return 'bounty';
   const role = data.monsterMaterialDrops?.drops.get(enemy.monsterId)?.role;
   if (enemy.boss) {
+    if (data.monsters.get(enemy.monsterId)?.role === 'boss' && !role) return 'boss';
     if (role === 'midboss') return 'midboss';
     const bosses = ['boss', 'regionalBoss', 'optionalBoss'];
     return bosses.includes(role) || data.dungeons.get(dungeonId)?.bossId === enemy.monsterId ? 'boss' : 'midboss';
@@ -30,7 +31,7 @@ function bossWins(data, game, dungeonId) {
   if (!(game.cleared?.[dungeonId] > 0)) return [];
   // Older saves recorded a full clear but did not track each fixed boss.
   const node = data.worldRoutes?.nodes.find(node => node.id === dungeonId);
-  return Object.values(node?.fixedBattles ?? {}).map(encounter => encounter.boss).filter(Boolean);
+  return Object.values(node?.fixedBattles ?? {}).flatMap(encounter => [encounter.boss, encounter.coBoss]).filter(Boolean);
 }
 
 export function recordExpeditionBossXpWins(data, game, dungeonId, enemies) {
