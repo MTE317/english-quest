@@ -1,10 +1,10 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=frostoria-2';
 import { regionName, worldNode } from '../world-journey.js?v=frostoria-2';
-import { enemySpriteUrl } from './enemy-sprite.js?v=mycelia-1';
+import { enemySpriteUrl } from './enemy-sprite.js?v=salfan-1';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=gear12-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=mycelia-1';
-import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=mycelia-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=salfan-1';
+import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=salfan-1';
 import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;

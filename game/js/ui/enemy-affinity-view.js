@@ -1,6 +1,6 @@
 import { el } from '../dom.js?v=skill-growth-2';
 import { STATUS_TIERS } from '../battle.js?v=frostoria-2';
-import { catalogAffinityGroups } from '../monster-catalog-details.js?v=mycelia-1';
+import { catalogAffinityGroups } from '../monster-catalog-details.js?v=salfan-1';
 
 // 図鑑・生息情報・戦闘中の敵詳細で、同じ順序と表記を使う。
 export function affinityView(data, groups, complete, kind) {

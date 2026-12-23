@@ -1,0 +1,2254 @@
+{
+  "icon": "🧂",
+  "entryStone": "map_stone_8",
+  "entries": ["58"],
+  "nodes": [
+    {
+      "key": "58",
+      "id": "map8_salt_plain",
+      "region": 8,
+      "name": "白塩の平原",
+      "rank": 2,
+      "source": "misty_marsh",
+      "level": 13,
+      "x": 1,
+      "y": 1,
+      "battles": 3,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "59"
+        },
+        {
+          "direction": "forward",
+          "to": "60"
+        },
+        {
+          "direction": "right",
+          "to": "61"
+        }
+      ],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "58a",
+          "floorNumbers": [1, 2, 3],
+          "battles": 3,
+          "pool": ["mud_slime", "skeleton", "cave_rat", "map8_razek", "map8_salmo"],
+          "counts": [1, 3],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 56,
+              "3": 4
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "58a-1", "count": 1, "weight": 8, "enemies": ["mud_slime"], "seasonal_variants": {} },
+              { "id": "58a-2", "count": 1, "weight": 8, "enemies": ["skeleton"], "seasonal_variants": {} },
+              { "id": "58a-3", "count": 1, "weight": 8, "enemies": ["cave_rat"], "seasonal_variants": {} },
+              { "id": "58a-4", "count": 1, "weight": 8, "enemies": ["map8_razek"], "seasonal_variants": {} },
+              { "id": "58a-5", "count": 1, "weight": 8, "enemies": ["map8_salmo"], "seasonal_variants": {} },
+              { "id": "58a-6", "count": 2, "weight": 8, "enemies": ["mud_slime", "map8_razek"], "seasonal_variants": {} },
+              { "id": "58a-7", "count": 2, "weight": 8, "enemies": ["skeleton", "map8_razek"], "seasonal_variants": {} },
+              { "id": "58a-8", "count": 2, "weight": 8, "enemies": ["cave_rat", "map8_razek"], "seasonal_variants": {} },
+              { "id": "58a-9", "count": 2, "weight": 8, "enemies": ["mud_slime", "map8_salmo"], "seasonal_variants": {} },
+              { "id": "58a-10", "count": 2, "weight": 8, "enemies": ["skeleton", "map8_salmo"], "seasonal_variants": {} },
+              { "id": "58a-11", "count": 2, "weight": 8, "enemies": ["cave_rat", "map8_salmo"], "seasonal_variants": {} },
+              { "id": "58a-12", "count": 2, "weight": 8, "enemies": ["map8_razek", "map8_salmo"], "seasonal_variants": {} },
+              { "id": "58a-13", "count": 3, "weight": 4, "enemies": ["cave_rat", "map8_razek", "map8_salmo"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "59",
+      "id": "map8_ghost_inn",
+      "region": 8,
+      "name": "亡霊の宿場",
+      "rank": 3,
+      "source": "howling_canyon",
+      "level": 24,
+      "x": 0,
+      "y": 2,
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "60"
+        }
+      ],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map8_forno",
+          "floors": [2, 4],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardGold": 7500,
+          "rewardStar": 3,
+          "referenceId": "map8_holos"
+        }
+      ],
+      "sections": [
+        {
+          "id": "59a",
+          "floorNumbers": [1, 2],
+          "battles": 2,
+          "pool": ["map8_sarna", "map8_holos", "map8_minel", "map8_ravik"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "59a-1", "count": 1, "weight": 14, "enemies": ["map8_sarna"], "seasonal_variants": {} },
+              { "id": "59a-2", "count": 1, "weight": 13, "enemies": ["map8_holos"], "seasonal_variants": {} },
+              { "id": "59a-3", "count": 1, "weight": 13, "enemies": ["map8_ravik"], "seasonal_variants": {} },
+              { "id": "59a-4", "count": 2, "weight": 10, "enemies": ["map8_sarna", "map8_minel"], "seasonal_variants": {} },
+              { "id": "59a-5", "count": 2, "weight": 10, "enemies": ["map8_holos", "map8_minel"], "seasonal_variants": {} },
+              { "id": "59a-6", "count": 2, "weight": 10, "enemies": ["map8_minel", "map8_ravik"], "seasonal_variants": {} },
+              { "id": "59a-7", "count": 2, "weight": 10, "enemies": ["map8_sarna", "map8_ravik"], "seasonal_variants": {} },
+              { "id": "59a-8", "count": 2, "weight": 10, "enemies": ["map8_holos", "map8_ravik"], "seasonal_variants": {} },
+              { "id": "59a-9", "count": 2, "weight": 10, "enemies": ["map8_sarna", "map8_holos"], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "59b",
+          "floorNumbers": [3, 4],
+          "battles": 2,
+          "pool": ["map8_holos", "map8_vile", "eq3_road_wisp", "map8_ravik"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "59b-1", "count": 1, "weight": 10, "enemies": ["map8_holos"], "seasonal_variants": {} },
+              { "id": "59b-2", "count": 1, "weight": 10, "enemies": ["map8_vile"], "seasonal_variants": {} },
+              { "id": "59b-3", "count": 1, "weight": 10, "enemies": ["eq3_road_wisp"], "seasonal_variants": {} },
+              { "id": "59b-4", "count": 1, "weight": 10, "enemies": ["map8_ravik"], "seasonal_variants": {} },
+              { "id": "59b-5", "count": 2, "weight": 10, "enemies": ["map8_holos", "map8_ravik"], "seasonal_variants": {} },
+              { "id": "59b-6", "count": 2, "weight": 10, "enemies": ["map8_vile", "map8_ravik"], "seasonal_variants": {} },
+              { "id": "59b-7", "count": 2, "weight": 10, "enemies": ["eq3_road_wisp", "map8_ravik"], "seasonal_variants": {} },
+              { "id": "59b-8", "count": 2, "weight": 10, "enemies": ["map8_holos", "map8_vile"], "seasonal_variants": {} },
+              { "id": "59b-9", "count": 2, "weight": 10, "enemies": ["map8_vile", "eq3_road_wisp"], "seasonal_variants": {} },
+              { "id": "59b-10", "count": 2, "weight": 10, "enemies": ["map8_holos", "eq3_road_wisp"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "60",
+      "id": "map8_salt_crypt",
+      "region": 8,
+      "name": "呪塩の霊廟",
+      "rank": 4,
+      "source": "silent_corridor",
+      "level": 34,
+      "x": 1,
+      "y": 3,
+      "battles": 5,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_7",
+          "requiresFinalBoss": true
+        }
+      ],
+      "bossId": "map8_salvan",
+      "fixedBattles": {
+        "5": {
+          "id": "60-boss",
+          "boss": "map8_salvan",
+          "label": "地域ボス",
+          "enemies": ["map8_salvan"],
+          "displayOrder": ["map8_salvan"]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "60a",
+          "floorNumbers": [1, 2],
+          "battles": 2,
+          "pool": ["map8_vile", "map8_krum", "map8_nephess", "map8_minel"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "60a-1", "count": 1, "weight": 14, "enemies": ["map8_vile"], "seasonal_variants": {} },
+              { "id": "60a-2", "count": 1, "weight": 13, "enemies": ["map8_krum"], "seasonal_variants": {} },
+              { "id": "60a-3", "count": 1, "weight": 13, "enemies": ["map8_nephess"], "seasonal_variants": {} },
+              { "id": "60a-4", "count": 2, "weight": 10, "enemies": ["map8_vile", "map8_minel"], "seasonal_variants": {} },
+              { "id": "60a-5", "count": 2, "weight": 10, "enemies": ["map8_krum", "map8_minel"], "seasonal_variants": {} },
+              { "id": "60a-6", "count": 2, "weight": 10, "enemies": ["map8_nephess", "map8_minel"], "seasonal_variants": {} },
+              { "id": "60a-7", "count": 2, "weight": 10, "enemies": ["map8_vile", "map8_nephess"], "seasonal_variants": {} },
+              { "id": "60a-8", "count": 2, "weight": 10, "enemies": ["map8_vile", "map8_krum"], "seasonal_variants": {} },
+              { "id": "60a-9", "count": 2, "weight": 10, "enemies": ["map8_krum", "map8_nephess"], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "60b",
+          "floorNumbers": [3, 4],
+          "battles": 2,
+          "pool": ["map8_krum", "map8_noxa", "map3_moon_wisp", "map8_minel"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "60b-1", "count": 1, "weight": 14, "enemies": ["map8_krum"], "seasonal_variants": {} },
+              { "id": "60b-2", "count": 1, "weight": 13, "enemies": ["map8_noxa"], "seasonal_variants": {} },
+              { "id": "60b-3", "count": 1, "weight": 13, "enemies": ["map3_moon_wisp"], "seasonal_variants": {} },
+              { "id": "60b-4", "count": 2, "weight": 12, "enemies": ["map8_krum", "map8_minel"], "seasonal_variants": {} },
+              { "id": "60b-5", "count": 2, "weight": 12, "enemies": ["map8_noxa", "map8_minel"], "seasonal_variants": {} },
+              { "id": "60b-6", "count": 2, "weight": 12, "enemies": ["map3_moon_wisp", "map8_minel"], "seasonal_variants": {} },
+              { "id": "60b-7", "count": 2, "weight": 12, "enemies": ["map8_krum", "map8_noxa"], "seasonal_variants": {} },
+              { "id": "60b-8", "count": 2, "weight": 12, "enemies": ["map8_krum", "map3_moon_wisp"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "61",
+      "id": "map8_crystal_palace",
+      "region": 8,
+      "name": "塩晶の地層宮",
+      "rank": 8,
+      "source": "crystal_hollow",
+      "level": 75,
+      "x": 2,
+      "y": 2,
+      "battles": 8,
+      "exits": [],
+      "bossId": "map8_terragal",
+      "fixedBattles": {
+        "4": {
+          "id": "61-midboss",
+          "boss": "map8_cavalry",
+          "label": "中ボス",
+          "enemies": ["map8_cavalry"],
+          "displayOrder": ["map8_cavalry"]
+        },
+        "8": {
+          "id": "61-boss",
+          "boss": "map8_terragal",
+          "label": "地域ボス",
+          "enemies": ["map8_terragal"],
+          "displayOrder": ["map8_terragal"]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "61a",
+          "floorNumbers": [1, 2, 3],
+          "battles": 3,
+          "pool": ["map8_garm", "map8_morne", "map8_orda", "map8_garem", "map8_alphes"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "61a-1", "count": 1, "weight": 10, "enemies": ["map8_garm"], "seasonal_variants": {} },
+              { "id": "61a-2", "count": 1, "weight": 10, "enemies": ["map8_morne"], "seasonal_variants": {} },
+              { "id": "61a-3", "count": 1, "weight": 10, "enemies": ["map8_orda"], "seasonal_variants": {} },
+              { "id": "61a-4", "count": 1, "weight": 10, "enemies": ["map8_garem"], "seasonal_variants": {} },
+              { "id": "61a-5", "count": 1, "weight": 10, "enemies": ["map8_alphes"], "seasonal_variants": {} },
+              { "id": "61a-6", "count": 2, "weight": 8, "enemies": ["map8_garm", "map8_garem"], "seasonal_variants": {} },
+              { "id": "61a-7", "count": 2, "weight": 7, "enemies": ["map8_garm", "map8_morne"], "seasonal_variants": {} },
+              { "id": "61a-8", "count": 2, "weight": 7, "enemies": ["map8_garm", "map8_orda"], "seasonal_variants": {} },
+              { "id": "61a-9", "count": 2, "weight": 7, "enemies": ["map8_garm", "map8_alphes"], "seasonal_variants": {} },
+              { "id": "61a-10", "count": 2, "weight": 7, "enemies": ["map8_morne", "map8_garem"], "seasonal_variants": {} },
+              { "id": "61a-11", "count": 2, "weight": 7, "enemies": ["map8_orda", "map8_alphes"], "seasonal_variants": {} },
+              { "id": "61a-12", "count": 2, "weight": 7, "enemies": ["map8_garem", "map8_alphes"], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "61b",
+          "floorNumbers": [5, 6, 7],
+          "battles": 3,
+          "pool": ["map8_orda", "map8_sarva", "map8_alphes", "map8_milva", "map8_orvan"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "61b-1", "count": 1, "weight": 13, "enemies": ["map8_orda"], "seasonal_variants": {} },
+              { "id": "61b-2", "count": 1, "weight": 13, "enemies": ["map8_sarva"], "seasonal_variants": {} },
+              { "id": "61b-3", "count": 1, "weight": 12, "enemies": ["map8_alphes"], "seasonal_variants": {} },
+              { "id": "61b-4", "count": 1, "weight": 12, "enemies": ["map8_milva"], "seasonal_variants": {} },
+              { "id": "61b-5", "count": 2, "weight": 8, "enemies": ["map8_orda", "map8_orvan"], "seasonal_variants": {} },
+              { "id": "61b-6", "count": 2, "weight": 7, "enemies": ["map8_sarva", "map8_orvan"], "seasonal_variants": {} },
+              { "id": "61b-7", "count": 2, "weight": 7, "enemies": ["map8_alphes", "map8_orvan"], "seasonal_variants": {} },
+              { "id": "61b-8", "count": 2, "weight": 7, "enemies": ["map8_milva", "map8_orvan"], "seasonal_variants": {} },
+              { "id": "61b-9", "count": 2, "weight": 7, "enemies": ["map8_orda", "map8_alphes"], "seasonal_variants": {} },
+              { "id": "61b-10", "count": 2, "weight": 7, "enemies": ["map8_orda", "map8_milva"], "seasonal_variants": {} },
+              { "id": "61b-11", "count": 2, "weight": 7, "enemies": ["map8_sarva", "map8_milva"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bountyEscorts": {
+    "59|map8_forno|2|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "59|map8_forno|2|all|1": [
+      [
+        ["map8_sarna"],
+        50
+      ],
+      [
+        ["map8_holos"],
+        50
+      ]
+    ],
+    "59|map8_forno|4|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "59|map8_forno|4|all|1": [
+      [
+        ["map8_holos"],
+        100
+      ]
+    ]
+  },
+  "guestProfiles": {
+    "cave_rat": {
+      "2": {
+        "level": 12,
+        "hp": 990,
+        "str": 468,
+        "mag": 261,
+        "def": 23,
+        "res": 21,
+        "spd": 129,
+        "mp": 9,
+        "actionCount": 1
+      }
+    },
+    "eq3_road_wisp": {
+      "3": {
+        "level": 23,
+        "hp": 1320,
+        "str": 579,
+        "mag": 1070,
+        "def": 27,
+        "res": 44,
+        "spd": 166,
+        "mp": 16,
+        "actionCount": 1
+      }
+    }
+  },
+  "enemies": {
+    "map8_razek": {
+      "name": "塩走りのラゼク",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["ice", "water"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "★",
+        "bind": "◎",
+        "blind": "△"
+      },
+      "profiles": {
+        "2": {
+          "level": 15,
+          "hp": 1320,
+          "str": 604,
+          "mag": 319,
+          "def": 29,
+          "res": 21,
+          "spd": 143,
+          "mp": 11,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "牙突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "塩礫跳び",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "尾の針",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 33,
+      "baseAp": 8,
+      "essenceFamily": "beast_dragon"
+    },
+    "map8_salmo": {
+      "name": "白滴のサルモ",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "群体",
+      "weak": ["thunder"],
+      "resist": ["water", "blunt"],
+      "strongWeak": ["fire"],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "burn": "★",
+        "poison": "×"
+      },
+      "profiles": {
+        "2": {
+          "level": 13,
+          "hp": 1190,
+          "str": 421,
+          "mag": 260,
+          "def": 35,
+          "res": 22,
+          "spd": 98,
+          "mp": 9,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "塩粒飛ばし",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "体当たり",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "塩つぶて",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 27,
+      "baseAp": 6,
+      "essenceFamily": "water"
+    },
+    "map8_sarna": {
+      "name": "塩影のサルナ",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["fire"],
+      "resist": ["dark", "blunt"],
+      "strongWeak": ["light"],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "★",
+        "poison": "×",
+        "bleed": "×"
+      },
+      "profiles": {
+        "3": {
+          "level": 23,
+          "hp": 1550,
+          "str": 510,
+          "mag": 1030,
+          "def": 26,
+          "res": 47,
+          "spd": 166,
+          "mp": 17,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "影の矢",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "虚ろな吐息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "夜の帳",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 38,
+      "baseAp": 9,
+      "essenceFamily": "dark"
+    },
+    "map8_holos": {
+      "name": "白骸のホロス",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["light", "fire"],
+      "resist": ["dark", "pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "blind": "×",
+        "bleed": "×"
+      },
+      "profiles": {
+        "3": {
+          "level": 24,
+          "hp": 1720,
+          "str": 651,
+          "mag": 1060,
+          "def": 29,
+          "res": 43,
+          "spd": 173,
+          "mp": 16,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "白煙",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "目隠しの煙",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "blind",
+              "rate": 0.3
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "blind"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "骸の嘆き",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 42,
+      "baseAp": 10,
+      "essenceFamily": "soul"
+    },
+    "map8_vile": {
+      "name": "枯灯のヴァイル",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["light", "water"],
+      "resist": ["dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "curse": "×",
+        "bleed": "×"
+      },
+      "profiles": {
+        "3": {
+          "level": 26,
+          "hp": 1610,
+          "str": 612,
+          "mag": 1120,
+          "def": 27,
+          "res": 52,
+          "spd": 171,
+          "mp": 19,
+          "actionCount": 1
+        },
+        "4": {
+          "level": 35,
+          "hp": 2270,
+          "str": 816,
+          "mag": 1470,
+          "def": 40,
+          "res": 65,
+          "spd": 209,
+          "mp": 25,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "陰火",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "呪いの灯",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "curse",
+              "rate": 0.18
+            }
+          ],
+          "maxUses": 1,
+          "when": {
+            "targetLacks": "curse"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "残り火",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 44,
+      "baseAp": 10,
+      "essenceFamily": "dark"
+    },
+    "map8_minel": {
+      "name": "灯宿のミネル",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "回復",
+      "weak": ["dark"],
+      "resist": ["light", "blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "★",
+        "poison": "×",
+        "bleed": "×"
+      },
+      "profiles": {
+        "3": {
+          "level": 25,
+          "hp": 1560,
+          "str": 531,
+          "mag": 989,
+          "def": 27,
+          "res": 54,
+          "spd": 161,
+          "mp": 19,
+          "actionCount": 1
+        },
+        "4": {
+          "level": 34,
+          "hp": 2160,
+          "str": 750,
+          "mag": 1360,
+          "def": 38,
+          "res": 69,
+          "spd": 204,
+          "mp": 25,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "導きの光",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "support",
+          "name": "灯し直し",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "element": "light",
+          "when": {
+            "targetHpAtMost": 55
+          },
+          "effect": {
+            "maxHpRate": 0.16
+          },
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "迷いの灯",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 40,
+      "baseAp": 10,
+      "essenceFamily": "light"
+    },
+    "map8_ravik": {
+      "name": "塩路のラヴィク",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["light"],
+      "resist": ["slash", "dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "◎",
+        "freeze": "◎",
+        "bleed": "×"
+      },
+      "profiles": {
+        "3": {
+          "level": 27,
+          "hp": 1840,
+          "str": 1180,
+          "mag": 628,
+          "def": 42,
+          "res": 30,
+          "spd": 197,
+          "mp": 12,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "短刀斬り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "影渡り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "dark",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "旅路の横薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 46,
+      "baseAp": 10,
+      "essenceFamily": "soul"
+    },
+    "map8_krum": {
+      "name": "塩骨のクルム",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["fire", "light"],
+      "resist": ["pierce", "dark"],
+      "strongWeak": ["blunt"],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "blind": "△",
+        "poison": "×",
+        "bleed": "×"
+      },
+      "profiles": {
+        "4": {
+          "level": 33,
+          "hp": 2510,
+          "str": 1310,
+          "mag": 780,
+          "def": 65,
+          "res": 36,
+          "spd": 204,
+          "mp": 16,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "骨刀",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "白塩の目潰し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "blind",
+              "rate": 0.32
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "blind"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "斬り払い",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 58,
+      "baseAp": 13,
+      "essenceFamily": "soul"
+    },
+    "map8_noxa": {
+      "name": "呪塩のノクサ",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["light"],
+      "resist": ["dark", "blunt"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "silence": "◎",
+        "curse": "×",
+        "poison": "×",
+        "bleed": "×"
+      },
+      "profiles": {
+        "4": {
+          "level": 36,
+          "hp": 2490,
+          "str": 890,
+          "mag": 1540,
+          "def": 38,
+          "res": 68,
+          "spd": 226,
+          "mp": 22,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "黒塩弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "呪塩の刻印",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "curse",
+              "rate": 0.19
+            }
+          ],
+          "maxUses": 1,
+          "when": {
+            "targetLacks": "curse"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "黒い残像",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 68,
+      "baseAp": 15,
+      "essenceFamily": "dark"
+    },
+    "map8_nephess": {
+      "name": "白哭のネフェス",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["fire", "blunt"],
+      "resist": ["dark", "pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "★",
+        "poison": "×",
+        "bleed": "×"
+      },
+      "profiles": {
+        "4": {
+          "level": 34,
+          "hp": 2750,
+          "str": 1340,
+          "mag": 802,
+          "def": 56,
+          "res": 47,
+          "spd": 181,
+          "mp": 18,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "石棺打ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "白哭の粉塵",
+          "kind": "attack",
+          "type": "physical",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "blind",
+              "rate": 0.28
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "blind"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "石蓋落とし",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 63,
+      "baseAp": 14,
+      "essenceFamily": "soul"
+    },
+    "map8_forno": {
+      "name": "塩宿の主フォルノ",
+      "types": ["ghost"],
+      "role": "bounty",
+      "tactic": "魔法",
+      "weak": ["light"],
+      "resist": ["dark", "blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "blind": "×",
+        "poison": "×",
+        "bleed": "×",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "silence": "△"
+      },
+      "profiles": {
+        "3": {
+          "level": 29,
+          "hp": 12100,
+          "str": 679,
+          "mag": 1090,
+          "def": 45,
+          "res": 66,
+          "spd": 117,
+          "mp": 32,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "紫灯",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "宿場の宵闇",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "blind",
+              "rate": 0.28
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "blind"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "亡者の行列",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 1.04,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "鍵束の影",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 126,
+      "baseAp": 30,
+      "essenceFamily": "soul"
+    },
+    "map8_salvan": {
+      "name": "塩骸の群王サルヴァン",
+      "types": ["ghost"],
+      "role": "boss",
+      "tactic": "妨害",
+      "weak": ["light"],
+      "resist": ["blunt", "pierce"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {
+        "burn": "◎",
+        "curse": "×",
+        "poison": "×",
+        "bleed": "×",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "silence": "△"
+      },
+      "profiles": {
+        "4": {
+          "level": 40,
+          "hp": 17800,
+          "str": 903,
+          "mag": 1450,
+          "def": 53,
+          "res": 72,
+          "spd": 151,
+          "mp": 46,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "骸の矢",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "群王の呪詛",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "curse",
+              "rate": 0.22
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "curse"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "塩骸の葬列",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "targets": 3,
+          "power": 0.86,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "霊廟の黒霧",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 340,
+      "baseAp": 35,
+      "essenceFamily": "dark"
+    },
+    "map8_garm": {
+      "name": "石晶のガルム",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["water", "blunt"],
+      "resist": ["slash", "pierce"],
+      "strongWeak": [],
+      "immune": ["earth"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "stun": "△",
+        "poison": "×",
+        "bleed": "×",
+        "petrify": "×"
+      },
+      "profiles": {
+        "8": {
+          "level": 74,
+          "hp": 8100,
+          "str": 3910,
+          "mag": 2350,
+          "def": 154,
+          "res": 83,
+          "spd": 356,
+          "mp": 38,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "岩拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "support",
+          "name": "塩晶の盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "burst",
+          "name": "地割れ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 211,
+      "baseAp": 48,
+      "essenceFamily": "earth"
+    },
+    "map8_morne": {
+      "name": "白蝕のモルネ",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["water"],
+      "resist": ["earth", "blunt"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "burn": "◎",
+        "petrify": "×",
+        "poison": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 72,
+          "hp": 6320,
+          "str": 2500,
+          "mag": 3900,
+          "def": 99,
+          "res": 104,
+          "spd": 399,
+          "mp": 45,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "白蝕の泥",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "石化粘液",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "petrify",
+              "rate": 0.14
+            }
+          ],
+          "maxUses": 1,
+          "when": {
+            "targetLacks": "petrify",
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "burst",
+          "name": "泥の波",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 191,
+      "baseAp": 44,
+      "essenceFamily": "earth"
+    },
+    "map8_orda": {
+      "name": "石骸のオルダ",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["fire"],
+      "resist": ["light", "pierce"],
+      "strongWeak": ["blunt"],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "poison": "×",
+        "bleed": "×",
+        "petrify": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 76,
+          "hp": 8340,
+          "str": 4390,
+          "mag": 2900,
+          "def": 131,
+          "res": 97,
+          "spd": 380,
+          "mp": 40,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "光槌",
+          "kind": "attack",
+          "type": "physical",
+          "element": "light",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "石骸落とし",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "晶光の一撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "light",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 219,
+      "baseAp": 51,
+      "essenceFamily": "soul"
+    },
+    "map8_sarva": {
+      "name": "晶灯のサーヴァ",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["water", "dark"],
+      "resist": ["earth", "pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "poison": "×",
+        "bleed": "×",
+        "petrify": "×"
+      },
+      "profiles": {
+        "8": {
+          "level": 75,
+          "hp": 6790,
+          "str": 2240,
+          "mag": 4330,
+          "def": 107,
+          "res": 115,
+          "spd": 395,
+          "mp": 51,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "晶光",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "硬化の閃光",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "petrify",
+              "rate": 0.15
+            }
+          ],
+          "maxUses": 1,
+          "when": {
+            "targetLacks": "petrify",
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "burst",
+          "name": "晶片の雨",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 213,
+      "baseAp": 49,
+      "essenceFamily": "earth"
+    },
+    "map8_garem": {
+      "name": "埋晶のガレム",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["water"],
+      "resist": ["slash", "light", "earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "stun": "◎",
+        "poison": "×",
+        "petrify": "×",
+        "bleed": "×"
+      },
+      "profiles": {
+        "8": {
+          "level": 77,
+          "hp": 8690,
+          "str": 4490,
+          "mag": 2390,
+          "def": 146,
+          "res": 91,
+          "spd": 368,
+          "mp": 37,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "踏みつけ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "封印の光",
+          "kind": "attack",
+          "type": "physical",
+          "element": "light",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "地盤震わせ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 222,
+      "baseAp": 51,
+      "essenceFamily": "earth"
+    },
+    "map8_alphes": {
+      "name": "塩柱のアルフェス",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["water", "blunt"],
+      "resist": ["earth", "slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "★",
+        "poison": "×",
+        "bleed": "×",
+        "petrify": "×"
+      },
+      "profiles": {
+        "8": {
+          "level": 73,
+          "hp": 6240,
+          "str": 2410,
+          "mag": 4240,
+          "def": 87,
+          "res": 125,
+          "spd": 405,
+          "mp": 43,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "塩の槍",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "石化光線",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "petrify",
+              "rate": 0.13
+            }
+          ],
+          "maxUses": 1,
+          "when": {
+            "targetLacks": "petrify",
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "burst",
+          "name": "落晶",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 196,
+      "baseAp": 46,
+      "essenceFamily": "earth"
+    },
+    "map8_milva": {
+      "name": "渇晶のミルヴァ",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "群体",
+      "weak": ["thunder"],
+      "resist": ["water", "blunt"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "poison": "△",
+        "petrify": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 72,
+          "hp": 5010,
+          "str": 2140,
+          "mag": 3650,
+          "def": 86,
+          "res": 104,
+          "spd": 430,
+          "mp": 41,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "泥の弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "水流弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "渇晶散らし",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 156,
+      "baseAp": 36,
+      "essenceFamily": "water"
+    },
+    "map8_orvan": {
+      "name": "白棺のオルヴァン",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "支援",
+      "weak": ["fire", "dark"],
+      "resist": ["light", "pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "poison": "×",
+        "bleed": "×",
+        "curse": "×"
+      },
+      "profiles": {
+        "8": {
+          "level": 76,
+          "hp": 7280,
+          "str": 4190,
+          "mag": 2550,
+          "def": 122,
+          "res": 103,
+          "spd": 398,
+          "mp": 43,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "儀礼の剣",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "seal",
+          "name": "白棺の封印",
+          "kind": "barrier",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 4,
+          "cooldown": 3,
+          "selector": "lowestHpRatio",
+          "rate": 0.16,
+          "turns": 2,
+          "maxUses": 1
+        },
+        {
+          "id": "burst",
+          "name": "裁きの光",
+          "kind": "attack",
+          "type": "physical",
+          "element": "light",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 207,
+      "baseAp": 48,
+      "essenceFamily": "soul"
+    },
+    "map8_cavalry": {
+      "name": "晶塩の埋葬騎兵",
+      "types": ["undead"],
+      "role": "midboss",
+      "tactic": "護衛",
+      "weak": ["dark", "blunt"],
+      "resist": ["light", "pierce", "earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "poison": "×",
+        "bleed": "×",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "silence": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 78,
+          "hp": 33400,
+          "str": 4110,
+          "mag": 2300,
+          "def": 146,
+          "res": 107,
+          "spd": 355,
+          "mp": 45,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "光槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "light",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "ward",
+          "name": "埋葬騎兵の守り",
+          "kind": "barrier",
+          "type": "physical",
+          "targets": "self",
+          "weight": 20,
+          "mp": 5,
+          "cooldown": 4,
+          "rate": 0.12,
+          "turns": 2,
+          "maxUses": 1,
+          "when": {
+            "selfHpAtMost": 65
+          }
+        },
+        {
+          "id": "burst",
+          "name": "葬送突撃",
+          "kind": "charge",
+          "type": "physical",
+          "element": "light",
+          "targets": 1,
+          "power": 1.56,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "蹄の地響き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 330,
+      "baseAp": 55,
+      "essenceFamily": "light"
+    },
+    "map8_terragal": {
+      "name": "土竜テラガル",
+      "types": ["dragon"],
+      "role": "boss",
+      "tactic": "魔法",
+      "weak": ["ice"],
+      "resist": ["fire", "pierce", "blunt"],
+      "strongWeak": [],
+      "immune": ["earth"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "burn": "△",
+        "bind": "△",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "silence": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 80,
+          "hp": 49200,
+          "str": 3730,
+          "mag": 4400,
+          "def": 131,
+          "res": 127,
+          "spd": 348,
+          "mp": 70,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "石の牙",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "石化の眼差し",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "petrify",
+              "rate": 0.18
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "petrify",
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "burst",
+          "name": "大地の咆哮",
+          "kind": "charge",
+          "type": "magic",
+          "element": "earth",
+          "targets": "all",
+          "power": 0.78,
+          "weight": 21,
+          "mp": 7,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "岩塩の嵐",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 1190,
+      "baseAp": 96,
+      "essenceFamily": "beast_dragon"
+    }
+  },
+  "namedItems": [
+    [
+      "map8_razek",
+      "normal",
+      "charm_t4",
+      "map8_named_razek_charm",
+      "塩走りのお守り",
+      {
+        "FIRST_SPD": 6
+      }
+    ],
+    [
+      "map8_ravik",
+      "normal",
+      "dagger_t6",
+      "map8_named_ravik_dagger",
+      "塩路の短剣",
+      {
+        "HIT": 5
+      }
+    ],
+    [
+      "map8_krum",
+      "normal",
+      "bracelet_t8",
+      "map8_named_krum_bracelet",
+      "白骨の腕輪",
+      {
+        "VS_STATUS:blind": 10
+      }
+    ],
+    [
+      "map8_garm",
+      "normal",
+      "necklace_t16",
+      "map8_named_garm_necklace",
+      "塩晶の首飾り",
+      {
+        "VS_STATUS:petrify": 12
+      }
+    ],
+    [
+      "map8_forno",
+      "bounty",
+      "cloak_t6",
+      "map8_named_forno_cloak",
+      "宿主の外套",
+      {
+        "ELEM_RES:dark": 10
+      }
+    ],
+    [
+      "map8_salvan",
+      "boss",
+      "staff_t8",
+      "map8_named_salvan_staff",
+      "群王の錫杖",
+      {
+        "VS_STATUS:curse": 14
+      }
+    ],
+    [
+      "map8_cavalry",
+      "midboss",
+      "spear_t16",
+      "map8_named_cavalry_spear",
+      "埋葬騎兵の光槍",
+      {
+        "TYPE_BONUS:undead": 12
+      }
+    ],
+    [
+      "map8_terragal",
+      "boss",
+      "heavy_body_t16",
+      "map8_named_terragal_armor",
+      "地竜の晶鱗鎧",
+      {
+        "ELEM_RES:earth": 15
+      }
+    ]
+  ]
+}
