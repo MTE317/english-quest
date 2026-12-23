@@ -2,7 +2,7 @@ import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
 import { skillUpgradeView } from '../ui/skill-upgrade.js?v=frostoria-2';
 import { openSkillDetails } from '../ui/skill-details.js?v=frostoria-2';
-import { loadoutView } from '../ui/skill-loadout-view.js?v=loadout-1';
+import { loadoutView } from '../ui/skill-loadout-view.js?v=chronoa-1';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=gear12-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
