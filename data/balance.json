@@ -1506,7 +1506,12 @@
       "map17_wild_plains": 60000,
       "map17_primeval_woods": 60000,
       "map17_frost_field": 84000,
-      "map17_origin_tree": 84000
+      "map17_origin_tree": 84000,
+      "map18_dead_wastes": 60000,
+      "map18_army_graves": 60000,
+      "map18_final_marker": 60000,
+      "map18_demon_keep": 84000,
+      "map18_end_sanctum": 84000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",

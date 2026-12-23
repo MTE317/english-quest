@@ -10,7 +10,7 @@ import { playerSupportSnapshot, playerSupport, guardForAnswer, activeCommandGuar
 import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPlayerCover, recordPlayerCover, canPlayerCounter, recordPlayerCounter, prepareReactionRound } from './player-reaction-rules.js';
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
 import { levelBand } from './encounter-stat-preview.js?v=frostoria-2';
-import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=yggdra-1';
+import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=necrodea-1';
 import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js?v=gear12-1';
 import {
   arcanaCureStatus, curedBy, isGeneralAilment, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,

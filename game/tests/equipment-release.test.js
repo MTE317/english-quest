@@ -19,9 +19,9 @@ function sessionFor(game) {
   return {session,storage};
 }
 
-test('公開設定で1318件の定義と重量が有効になり、新規6人の遠征に保存される',()=>{
+test('公開設定で1330件の定義と重量が有効になり、新規6人の遠征に保存される',()=>{
   assert.equal(data.introEquipmentTrial.publicRelease,true);
-  assert.equal(data.introEquipmentTrial.rows.size,1318);
+  assert.equal(data.introEquipmentTrial.rows.size,1330);
   assert.equal(data.introEquipmentTrial.decor,true);
   assert.equal(data.introEquipmentTrial.maxStar,12);
   const {session,storage}=sessionFor(fresh(data));

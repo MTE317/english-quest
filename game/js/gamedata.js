@@ -1,4 +1,4 @@
-import { installRegion } from './world-expansion.js?v=yggdra-1';
+import { installRegion } from './world-expansion.js?v=necrodea-1';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
@@ -25,7 +25,7 @@ import { installMaterialCraftRecipes } from './craft-access.js?v=gear12-1';
 import { installRecipeUnlocks } from './recipe-unlocks.js?v=gear12-1';
 import { installMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
 import { installEssenceData } from './essences.js?v=gear12-1';
-import { installWorldData } from './world-journey.js?v=yggdra-1';
+import { installWorldData } from './world-journey.js?v=necrodea-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=gear12-1';
@@ -73,6 +73,7 @@ const FILES = {
   worldMap15: 'world_map15.json',
   worldMap16: 'world_map16.json',
   worldMap17: 'world_map17.json',
+  worldMap18: 'world_map18.json',
   rewardProfiles: 'reward_profiles.json',
   map1Monsters: 'map1_monsters.csv',
   map1MonsterStats: 'map1_monster_stats.csv',
@@ -348,6 +349,7 @@ export function buildGameData(raw) {
     installRegion(current,raw.worldMap15,15);
     installRegion(current,raw.worldMap16,16);
     installRegion(current,raw.worldMap17,17);
+    installRegion(current,raw.worldMap18,18);
     return current;
   }
   return live;
