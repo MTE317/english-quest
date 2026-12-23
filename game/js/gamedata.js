@@ -1,4 +1,4 @@
-import { installRegion } from './world-expansion.js?v=salfan-1';
+import { installRegion } from './world-expansion.js?v=elshell-1';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
@@ -64,6 +64,7 @@ const FILES = {
   worldMap6: 'world_map6.json',
   worldMap7: 'world_map7.json',
   worldMap8: 'world_map8.json',
+  worldMap9: 'world_map9.json',
   rewardProfiles: 'reward_profiles.json',
   map1Monsters: 'map1_monsters.csv',
   map1MonsterStats: 'map1_monster_stats.csv',
@@ -330,6 +331,7 @@ export function buildGameData(raw) {
     installRegion(current,raw.worldMap6,6);
     installRegion(current,raw.worldMap7,7);
     installRegion(current,raw.worldMap8,8);
+    installRegion(current,raw.worldMap9,9);
     return current;
   }
   return live;

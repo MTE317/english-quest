@@ -2,7 +2,7 @@ import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, isRarityCr
 import { materialIcon } from './item-icons.js?v=affix-transfer-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
 import { gearAffixValue, maxHp, maxMp } from '../character.js?v=gear12-1';
-import { expeditionScene } from './scenery.js?v=salfan-1';
+import { expeditionScene } from './scenery.js?v=elshell-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';

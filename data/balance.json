@@ -1457,7 +1457,13 @@
       "map8_salt_plain": 1500,
       "map8_ghost_inn": 3000,
       "map8_salt_crypt": 6000,
-      "map8_crystal_palace": 24000
+      "map8_crystal_palace": 24000,
+      "map9_drift_beach": 3000,
+      "map9_tidal_canal": 6000,
+      "map9_sky_isles": 11400,
+      "map9_pirate_haven": 15000,
+      "map9_dragon_reef": 24000,
+      "map9_spear_hall": 42000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",
