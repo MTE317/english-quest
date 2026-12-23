@@ -39,7 +39,11 @@ function addMonster(data, id, cfg, icon) {
   const preview = data.encounterStatPreview;
   const fixedStats = preview.revisions.get(rank + ':' + preview.active[rank]).get(id);
   const skills = actions.map((a,i) => ({...a, id:id+'_'+a.id, basic:i===0, magic:a.type==='magic',
+    ...(a.kind==='heal' ? {rate:a.rate ?? a.effect?.maxHpRate} : {}),
     ...(a.ailments?.length ? {status:a.ailments[0].id,statusRate:a.ailments[0].rate} : {})}));
+  if (skills.some(a => a.kind === 'heal' && !(a.rate > 0 && a.rate <= 1))) {
+    throw Error('追加地域の回復率が不正です：' + id);
+  }
   if (role === 'midboss') data.rewardProfiles[id] = {role};
   data.monsters.set(id, {id,name,rank,role,types,weak,resist,strongWeak,immune,statusAffinity,
     baseExp,baseAp,essenceFamily,fixedStats,dungeons:[],season:'all',isBoss:role==='boss'||role==='midboss',

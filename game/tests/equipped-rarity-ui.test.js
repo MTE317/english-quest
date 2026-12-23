@@ -70,7 +70,7 @@ test('未装備枠は通常色、旧セーブの等級未指定はコモン、�
 });
 
 test('装着枠のみを共通レアリティ色で着色し、選択枠とフォーカスを別に表示する', () => {
-  const css = readFileSync(new URL('../css/party.css', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../css/equipment-slots.css', import.meta.url), 'utf8');
   assert.match(css, /\.equipment-slots button\[data-rarity\]\s*\{[^}]*border-color: var\(--gear-rarity-color/);
   assert.match(css, /\.equipment-slots button\[data-rarity\] \.equipment-slot-name\s*\{[^}]*color: color-mix/);
   assert.match(css, /\.equipment-slots button\[data-rarity\]\[aria-pressed="true"\]\s*\{[^}]*outline: 2px solid var\(--accent\)/);

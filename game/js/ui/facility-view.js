@@ -23,7 +23,7 @@ import { knownCraftMaterialSources } from '../craft-material-sources.js?v=gear12
 import { isRecipeUnlocked } from '../recipe-unlocks.js?v=gear12-1';
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=gear12-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
-import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=gear12-1';
+import { gearAffixValue, gearFixedEffects, makeGear, SLOTS, SLOT_LABEL } from '../character.js?v=gear12-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=gear12-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, reforge, reforgeQuote, reenchantSlot, singleSlotOptions, enchantDefinition, enchantFamilies, availableAlchemyRecipes, qualityCrystalBlockReason, promotionQuote, promoteGearRarity, transferSourceBlockReason, transferableAffixKeys, affixTransferOptions, affixTransferQuote, transferAffix } from '../workshop.js?v=enchant-b-1';
@@ -32,7 +32,8 @@ import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=gear12-1';
 import { availableStones, starStonePlan, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=gear12-1';
 import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=enchant-b-1';
-import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
+import { armorIcon, equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
+import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 const heading = (text) => el('h2', {}, text);
@@ -410,11 +411,92 @@ export function workshopView(data, g, act, rng, selection) {
       of: def => armorCategory(def.slot, def.armorWeight) },
   };
   const iconCatalog = (entries, selectedId, choose, details, empty, pagination) => workshopCatalog(
-    entries, selectedId, id => { choose(id); redraw(); focusSelectedRecipe(deck); }, details, empty, pagination);
+    entries, selectedId, id => {
+      choose(id);
+      redraw();
+      focusSelectedRecipe(deck);
+      if (selection.tab === 'gear') deck.querySelector('.workshop-detail')?.scrollIntoView({ block: 'nearest' });
+    }, details, empty, pagination);
 
   function resetCraftPage() {
     selection.recipe = null;
     selection.craftPage = 0;
+  }
+
+  // 他の窓口から移った場合も、選択した装備の個体を優先する。
+  function enhancementPicker() {
+    const state = selection.enhance ??= { member: 0, storage: false, equipped: [] };
+    if (selection.gear != null && selection.gearPage == null) {
+      const owner = g.party.findIndex(m => Object.values(m.equip ?? {}).some(item => item?.uid === selection.gear));
+      if (owner >= 0) {
+        state.member = owner;
+        state.storage = false;
+      } else if (g.storage.gear.some(item => item.uid === selection.gear)) state.storage = true;
+    }
+    if (!g.party[state.member]) state.member = 0;
+    const member = state.storage ? null : g.party[state.member];
+    function choose(storage, index, selector) {
+      state.storage = storage;
+      state.member = index;
+      selection.gear = storage ? state.stored : state.equipped[index];
+      selection.gearPage = null;
+      redraw();
+      deck.querySelector(selector + ' [aria-pressed="true"]')?.focus({ preventScroll: true });
+    }
+
+    const controls = el('div', { class: 'enhance-picker' },
+      el('div', { class: 'enhance-sources', role: 'group', 'aria-label': '強化する装備の場所' },
+        ['装備中', '所持品'].map((label, i) => el('button', {
+          type: 'button', 'aria-pressed': String(state.storage === Boolean(i)),
+          onclick: () => choose(Boolean(i), state.member, '.enhance-sources'),
+        }, label))),
+      state.storage ? null : el('div', { class: 'enhance-members', role: 'group', 'aria-label': '装備を確認する仲間' },
+        g.party.map((m, i) => el('button', {
+          type: 'button', 'aria-pressed': String(i === state.member), 'aria-label': `${i + 1}人目・${m.name}`,
+          onclick: () => choose(false, i, '.enhance-members'),
+        }, portraitIcon(m.icon, { small: true }), el('span', {}, m.name)))),
+      member ? el('div', { class: 'enhance-owner small' }, `${member.name}：装備中`,
+        el('span', { class: 'muted' }, `${data.jobsById.get(member.job)?.name ?? member.job}　Lv ${member.lv}`)) : null);
+    return { member, controls, state };
+  }
+
+  function equippedEnhancements({ member, state }) {
+    const equip = member.equip ?? {};
+    // サブ枠の両手武器は表示だけ共有し、強化は主武器の個体に対して一度だけ行う。
+    const shared = !equip.offhand && equip.weapon &&
+      weaponHands(data, definitionForInstance(data, equip.weapon), member.equipmentRulesGeneration) === 2;
+    const source = slot => shared && slot === 'offhand' ? 'weapon' : slot;
+    const equipped = SLOTS.filter(slot => equip[slot]);
+    const selected = equipped.find(slot => equip[slot].uid === selection.gear) ?? equipped[0];
+    const gear = equip[selected];
+    selection.gear = gear?.uid;
+    state.equipped[state.member] = selection.gear;
+    const slots = el('ul', { class: 'equipment-slots', 'aria-label': member.name + 'の装備' }, SLOTS.map(slot => {
+      const item = equip[source(slot)];
+      const def = item && definitionForInstance(data, item);
+      const rarity = item && gearRarity(item);
+      const label = item && gearRarityLabel(data, rarity);
+      const name = item ? (def?.name ?? item.id).replace(/（初期装備）$/, '') + (item.enh ? ' +' + item.enh : '') : '未装備';
+      const mirror = slot !== source(slot);
+      return el('li', {}, el('button', {
+        type: 'button', disabled: !item, 'data-slot': slot, 'data-rarity': rarity, title: label,
+        'data-workshop-item': mirror ? null : item?.uid, 'aria-controls': 'enhance-detail',
+        'aria-pressed': String(Boolean(item) && source(slot) === selected),
+        onclick: () => {
+          if (!item) return;
+          selection.gear = item.uid;
+          redraw();
+          deck.querySelector(`[data-slot="${slot}"]`)?.focus({ preventScroll: true });
+          deck.querySelector('#enhance-detail')?.scrollIntoView({ block: 'nearest' });
+        },
+      }, el('span', { class: 'equipment-slot-label' }, equipmentIcon(def, data) ?? armorIcon(slot),
+        SLOT_LABEL[slot], mirror ? '（両手持ち）' : null),
+      el('span', { class: 'equipment-slot-name' }, name),
+      item ? el('span', { class: 'enhance-rarity' }, `★${def?.star ?? '?'}　${label}`) : null));
+    }));
+    return el('div', { class: 'shop-layout workshop-layout' }, slots,
+      el('section', { class: 'shop-detail workshop-detail', id: 'enhance-detail', 'aria-label': '強化内容' },
+        gear ? gearOptions(gear) : '対象の装備がありません。'));
   }
 
   function redraw(focusPage) {
@@ -423,12 +505,18 @@ export function workshopView(data, g, act, rng, selection) {
     const switcher = el('div', { class: `district-switch workshop-tabs${dropRefresh ? '' : ' workshop-tabs-with-craft'}`, role: 'group', 'aria-label': '工房の窓口' },
       tabs.map(([id, title]) => el('button', { type: 'button', 'data-workshop-tab': id,
         'aria-pressed': String(selection.tab === id), onclick: () => {
+          if (selection.tab !== id) selection.gearPage = null;
           selection.tab = id; redraw();
           deck.querySelector('.workshop-tabs [aria-pressed="true"]')?.focus({ preventScroll: true });
         },
       }, title)));
     if (selection.tab !== 'craft') {
-      const entries = gearList ??= gearEntries();
+      const picker = selection.tab === 'gear' ? enhancementPicker() : null;
+      if (picker?.member) {
+        render(deck, switcher, picker.controls, equippedEnhancements(picker));
+        return;
+      }
+      const entries = picker ? g.storage.gear.map(item => ({ item })) : (gearList ??= gearEntries());
       if (selection.gearPage == null && selection.gear != null) {
         // 最初に詳細から来た場合、指定した個体があるページを開く。
         const index = entries.findIndex(({item}) => item.uid === selection.gear);
@@ -439,7 +527,8 @@ export function workshopView(data, g, act, rng, selection) {
       const gear = page.entries.find(({ item }) => item.uid === selection.gear)?.item ?? page.entries[0]?.item;
       selection.gear = gear?.uid;
       if (selection.tab === 'dismantle' && bulkPanel === undefined) bulkPanel = bulkDismantlePanel();
-      render(deck, switcher, selection.tab === 'dismantle' ? bulkPanel : null,
+      if (picker) picker.state.stored = gear?.uid;
+      render(deck, switcher, picker?.controls, selection.tab === 'dismantle' ? bulkPanel : null,
         page.pages > 1 ? el('p', { class: 'small muted', 'aria-live': 'polite' },
           `全${entries.length}件 ／ ${page.start + 1}〜${page.end}件`) : null,
         catalogPagination(page, '工房の装備ページ', (n, focus) => { selection.gearPage = n; redraw(focus); }),
@@ -447,10 +536,21 @@ export function workshopView(data, g, act, rng, selection) {
           const def = definitionForInstance(data, item);
           const rarity = gearRarity(item);
           const rarityName = gearRarityLabel(data, rarity);
-          return { id: String(item.uid), name: `${def?.name ?? item.id}${item.enh > 0 ? ' +' + item.enh : ''}`,
-            rarity, rarityName, caption: `★${def?.star ?? '?'} ／ ${location}`, icon: () => equipmentIcon(def, data) ?? uiIcon('gear') };
+          const star = '★' + (def?.star ?? '?');
+          const caption = picker ? `${star}・${rarityName}` : `${star} ／ ${location}`;
+          const name = def?.name ?? item.id;
+          const title = picker ? name.replace(/（初期装備）$/, '') : name;
+          return { id: String(item.uid), name: `${title}${item.enh > 0 ? ' +' + item.enh : ''}`,
+            rarity, rarityName, caption, icon: () => equipmentIcon(def, data) ?? uiIcon('gear') };
         }), gear ? String(gear.uid) : '', id => { selection.gear = page.entries.find(({ item }) => String(item.uid) === id)?.item.uid; },
         gear ? gearOptions(gear) : [], '対象の装備がありません。'));
+      if (picker) {
+        const grid = deck.querySelector('.workshop-grid');
+        const selected = grid?.querySelector('[aria-pressed="true"]');
+        if (selected && selected.offsetTop + selected.offsetHeight > grid.offsetTop + grid.clientHeight) {
+          grid.scrollTop = selected.offsetTop - grid.offsetTop - grid.clientHeight / 2;
+        }
+      }
       if (focusPage) (deck.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`)
         ?? deck.querySelector('.workshop-grid [aria-pressed="true"]'))?.focus({ preventScroll: true });
       return;
@@ -666,6 +766,7 @@ export function workshopView(data, g, act, rng, selection) {
     }
     const stonePlan=upgrade?.stone?.star ? starStonePlan(g,upgrade.stone) : null;
     const stonePlanText=stonePlan ? materialPaymentText(data,stonePlan.payment) : '';
+    const substitute = stonePlan && Object.keys(stonePlan.payment).some(id => id !== upgrade.stone.id);
     const mana = upgrade?.mana;
     const manaText = mana ? `★${mana.star}の魔素 ${mana.count}個` : '';
     const basic = upgrade?.basicMaterials;
@@ -687,10 +788,7 @@ export function workshopView(data, g, act, rng, selection) {
       basicPayment ? paymentText : el('p', { class: 'error' }, `強化に必要な${basicMaterialName}が足りません。`)) : null;
     const rarity = gearRarity(item);
     const rarityLabel = gearRarityLabel(data, rarity);
-    return [
-      icon ? el('p', { class: 'gear-with-icon' },
-        icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
-      el('p', { class: 'small muted' }, rarityLabel),
+    const properties = [
       baseRows.length ? el('ul', { class: 'small' }, baseRows.map(row => el('li', {}, `${row.label} ${row.value}`))) : null,
       fixedEffects.length ? el('div', { class: 'small' }, fixedEffects) : null,
       el('p', { class: 'small' }, `エンチャント ${stats.length}個`, stats.length ? null : '：なし'),
@@ -705,31 +803,47 @@ export function workshopView(data, g, act, rng, selection) {
         });
       })) : null,
       dropRefresh ? equipmentJobList(data,definition,g) : null,
-      ...(selection.tab === 'gear' ? [
-      gains.length ? el('p', { class: 'small' }, `次の強化　${gains.join(' ／ ')}`)
+    ];
+    if (selection.tab === 'gear') return [
+      el('header', { class: 'enhance-title' }, icon, el('strong', {}, definition.name),
+        el('span', {}, `+${item.enh}${upgrade?.row ? ' → +' + upgrade.row.to_level : ''}`)),
+      gains.length ? el('p', { class: 'small shop-gain' }, `次の強化　${gains.join(' ／ ')}`)
         : rarityFirstGear(item) && upgrade?.stone ? el('p',{class:'small muted'},laterGain
           ? `次に数値が上がる段階：+${laterGain.level}（${laterGain.changes.join(' ／ ')}）`
           : '強化上限までに表示値は上がりません。') : null,
-      upgrade?.stone ? el('p', { class: 'small muted' }, (() => {
+      stonePlan ? [
+        el('p', { class: 'small enhance-cost' }, el('strong', {}, `費用　${upgrade.price.toLocaleString('ja-JP')} G`),
+          el('span', { class: 'muted' }, '成功率 100%')),
+        el('p', { class: 'small enhance-material' }, `${upgrade.stone.name} ×${upgrade.stone.count}`,
+          el('span', { class: 'muted' }, `所持 ${g.storage.materials[upgrade.stone.id] ?? 0}個`)),
+        stonePlan.missing ? el('p', { class: 'error small' }, `強化石があと${stonePlan.missing}個分足りません。`) : null,
+        substitute ? el('p', { class: 'small' }, `下位★で代用（3対1）　消費：${stonePlanText}`) : null,
+      ] : upgrade?.stone ? el('p', { class: 'small muted' }, (() => {
         const stone = upgrade.stone;
-        if (stone.star) return `+${item.enh + 1}：${upgrade.price} G・成功率100% ／ ${stone.name} ${stone.count}個必要（同★所持${g.storage.materials[stone.id] ?? 0}個、下位★3対1代用可）`;
         return `+${item.enh + 1}：${upgrade.price} G・成功率${Math.round(upgrade.odds * 100)}% ／ ${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;
       })()) : el('p', { class: 'small muted' }, upgrade?.reason ?? '強化上限 +10'),
-      stonePlan ? el('p',{class:stonePlan.missing?'error small':'small'},stonePlan.missing
-        ? `強化石があと${stonePlan.missing}個分足りません。` : `消費：${stonePlanText}`) : null,
-      mana ? el('p', {class:mana.missing ? 'error small' : 'small'},
-        `消費：${manaText}（所持${mana.owned}個・分解時の返却なし）`,
-        mana.missing ? ` あと${mana.missing}個必要です。` : null) : null,
+      mana ? el('p', { class: 'small enhance-material' }, manaText,
+        el('span', { class: mana.missing ? 'error' : 'muted' },
+          mana.missing ? `所持 ${mana.owned}個・あと${mana.missing}個必要です。` : `所持 ${mana.owned}個`)) : null,
       basicMaterials,
+      upgrade?.stone && !upgrade.unlocked ? el('p', { class: 'small error' }, 'この工房での強化上限に達しています。')
+        : upgrade?.stone && g.gold < upgrade.price ? el('p', { class: 'small error' }, `あと${upgrade.price - g.gold} G必要です。`) : null,
       btn('強化する', () => {
-        if (stonePlan && Object.keys(stonePlan.payment).some(id=>id!==upgrade.stone.id)
-          && !confirm(`下位★の強化石を含め、${[stonePlanText, manaText].filter(Boolean).join('、')}を消費しますか？`)) return;
+        if (substitute && !confirm(`下位★の強化石を含め、${[stonePlanText, manaText].filter(Boolean).join('、')}を消費しますか？`)) return;
         act((game) => enhance(data, game, currentGear(game, item.uid), rng(),
           { lowerBasicCount: basicPayment?.lowerCount, expectedStonePayment:stonePlan?.payment }));
       },
         !upgrade?.unlocked || g.gold < upgrade.price || availableStones(g, upgrade.stone) < upgrade.stone.count
         || Boolean(mana?.missing) || Boolean(basic && !basicPayment)),
-      ] : []),
+      el('details', { class: 'small enhance-properties' }, el('summary', {}, `装備詳細　★${definition.star}・${rarityLabel}`), properties,
+        stonePlan && upgrade.stone.star > 1 ? el('p', {}, '強化石は下位★3個で1個分を代用できます。') : null,
+        mana ? el('p', {}, '使用した魔素は分解しても戻りません。') : null),
+    ];
+    return [
+      icon ? el('p', { class: 'gear-with-icon' },
+        icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
+      el('p', { class: 'small muted' }, rarityLabel),
+      ...properties,
       selection.tab === 'dismantle' ? (inStorage && item.locked ? el('p',{class:'small muted'},'保護中の装備は分解できません。パーティーの所持品で保護を解除できます。')
         : inStorage ? btn(`分解する（${salvage}）`, () => {
         if (confirm(`${definition.name}を分解しますか？ ${salvage}を得ます。`))

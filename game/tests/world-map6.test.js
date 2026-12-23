@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { createBattle, makeEnemy, nextTurn } from '../js/battle.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
@@ -335,5 +336,33 @@ test('樹海の転移石は最終勝利のみで開く。大迷宮の中ボス�
     assert.deepEqual(entry(s.game,target),[]);
     returnToTown(data,s);
     assert.ok(new GameSession({storage}).game.worldJourney.stones.includes(target));
+  }
+});
+
+test('滴糸のメロアの養分分けは大空洞と大迷宮で味方の最大HPの18%を回復する', () => {
+  for (const [key, id] of [['56','map7_leom'], ['57','map7_helga']]) {
+    const game = fresh();
+    const dungeonId = worldNode(data, key).id;
+    const caster = makeEnemy(data, 'map7_meloa', {dungeonId});
+    const friend = makeEnemy(data, id, {dungeonId});
+    const before = friend.hp = Math.floor(friend.maxHp / 2);
+    // 抽選だけを固定し、対象選択・消費MP・回復は実際の敵ターンを通す。
+    caster.skillProfile.skills = caster.skillProfile.skills.filter(a => a.kind === 'heal');
+    const battle = createBattle(data, game, {enemies:[caster,friend], seed:917});
+    battle.round = 1;
+    battle.queue = [{side:'enemy',i:0}, {side:'ally',i:0}];
+    nextTurn(data, game, battle);
+    assert.equal(friend.hp, before + Math.round(friend.maxHp * .18), dungeonId);
+    assert.equal(caster.mp, caster.maxMp - 3);
+  }
+});
+
+test('樹海の護衛と網脚のヴェラトは技ごとに物理属性を使い分ける', () => {
+  for (const [id, basic, burst] of [
+    ['map7_solma','pierce','blunt'], ['map7_trem','blunt','earth'], ['map7_verat','pierce','slash']
+  ]) {
+    const monster = data.monsters.get(id);
+    assert.equal(monster.attackElement, basic);
+    assert.equal(monster.skillProfile.skills.find(a => a.id === id+'_burst').element, burst);
   }
 });

@@ -12,7 +12,8 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
-import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../js/character.js';
+import { weaponHands } from '../js/dual-wield.js';
+import { SLOTS, gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../js/character.js';
 import { equipmentBaseRows } from '../js/equipment-picker-model.js';
 import { isRecipeUnlocked } from '../js/recipe-unlocks.js';
 import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll } from '../js/workshop.js';
@@ -35,7 +36,7 @@ function view(game, selection = { tab: 'gear' }) {
     ...affix, ...individual, ...rarityFirst, essenceWeight, gearAffixValue, gearFixedEffects, equipmentBaseRows, gearRarity, gearRarityLabel, storagePage, STORAGE_PAGE_SIZE, SLOT_LABEL, isRecipeUnlocked, catalogPagination: () => null,
     el, render: (root, ...children) => { root.children = children.flat(Infinity).filter(c => c != null && c !== false); },
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
-    equipmentIcon: () => null, uiIcon: () => null,
+    SLOTS, weaponHands, portraitIcon: () => null, armorIcon: () => null, equipmentIcon: () => null, uiIcon: () => null,
     intrinsicEffectLines: () => [], equipmentAffixRating: () => undefined, effectDisplay, effectLabel, describeEffect,
     equipmentEffectLine: ({label, amount}) => el('span', {}, label, amount),
     craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll, stoneRequirement, availableStones, starStoneActive, starStonePlan, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
