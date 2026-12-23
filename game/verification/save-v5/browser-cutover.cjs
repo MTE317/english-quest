@@ -187,7 +187,10 @@ async function checkAllJobDetails(page, warrior, state) {
       assert.ok(await open.evaluate(el=>el===document.activeElement));
       const beforeLoadout = (await state()).game.party[0];
       await page.locator('.member-skill-tabs').getByRole('button',{name:'セット'}).click();
-      const actions = page.locator('.skill-loadout-layout .shop-actions');
+      const pick = page.locator('.ls-pick').filter({hasText:'剛断ち'});
+      await pick.click();
+      const sheet = page.getByRole('dialog',{name:'装備中',exact:true});
+      const actions = (width < 760 ? sheet : page.locator('.ls-detail')).locator('.ls-buttons');
       const inspect = actions.getByRole('button',{name:'詳細',exact:true});
       await inspect.click();
       assert.deepEqual((await stats(modal)).slice(0,4),['基礎威力','1.32倍','消費MP',mp]);
@@ -195,6 +198,15 @@ async function checkAllJobDetails(page, warrior, state) {
       await modal.waitFor({state:'detached'});
       assert.ok(await inspect.evaluate(el=>el===document.activeElement));
       assert.ok(await actions.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      if (width < 760) {
+        await sheet.getByRole('button',{name:'閉じる'}).click();
+        await sheet.waitFor({state:'detached'});
+      }
+      await page.getByRole('button',{name:'戦闘プレビュー'}).click();
+      const preview = page.getByRole('dialog',{name:'戦闘プレビュー'});
+      assert.match(await preview.locator('.ls-row').first().innerText(), /剛断ち Lv2/);
+      await preview.getByRole('button',{name:'閉じる'}).click();
+      await preview.waitFor({state:'detached'});
       assert.deepEqual((await state()).game.party[0],beforeLoadout);
       await page.locator('.member-skill-tabs').getByRole('button',{name:'習得'}).click();
       await page.locator('.skill-category > summary').filter({hasText:/^パッシブ$/}).click();

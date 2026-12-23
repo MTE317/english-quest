@@ -1,0 +1,113 @@
+/* セット画面だけは六人と一覧を一度に見渡せる幅にする。 */
+.quest-ui .app:has(.loadout) { max-width: 1024px; }
+.quest-ui[data-page='party'] #view:has(.loadout) .party-member-switch {
+  grid-template-columns: repeat(6, minmax(0,1fr)); gap: 4px; margin: 8px 0;
+}
+#view:has(.loadout) > .equipment-banner { padding: 6px 10px; background: linear-gradient(90deg,#0d1a2ef5,#0d1a2e22),url('../art/town.webp') center 43% / cover; }
+#view:has(.loadout) > .equipment-banner > div { display: flex; align-items: center; gap: 9px; text-shadow: 0 1px 4px #030817; }
+#view:has(.loadout) > .equipment-banner .equipment-portrait { display: none; }
+.loadout { color: var(--text); font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.loadout :is(h2,h3,p,dl,dd) { margin: 0; }
+.loadout p { margin-block: 10px; }
+.loadout small { display: block; font-size: 12px; color: var(--muted); }
+.loadout .error { color: var(--bad); }
+.loadout button { width: auto; min-width: 0; min-height: 44px; margin: 0; padding: 6px 10px; font-size: 14px; }
+.loadout .skill-shop-icon { width: 32px; height: 32px; flex: none; padding: 0; border: none; background: none; }
+.ls-head, .ls-heading, .ls-row, .ls-pick, .ls-choices button, .ls-meter, .ls-modes, .ls-buttons {
+  display: flex; align-items: center; gap: 8px;
+}
+.ls-head { justify-content: space-between; margin-block: 6px; }
+.ls-head > button { color: var(--accent); border-color: #987948; flex: none; }
+.loadout .skill-loadout-tabs { gap: 5px; margin: 8px 0; }
+.loadout .skill-loadout-tab { padding: 7px 1px; }
+.loadout :is(button[aria-selected=true],button[aria-pressed=true]), .ls-row.selected {
+  color: var(--accent); border-color: #c9a05e; background: linear-gradient(105deg,#343c49,#233550);
+}
+.loadout :is(button[aria-selected=true],button[aria-pressed=true]) { box-shadow: inset 0 -2px #bb9253; }
+.ls-meter { font-size: 13px; padding: 5px 0; }
+.ls-meter b { color: #93eacf; }
+.ls-meter span { flex: 1; display: flex; gap: 2px; }
+.ls-meter i { flex: 1; height: 10px; border-radius: 2px; background: #0a1627; box-shadow: inset 0 0 0 1px #324963; }
+.ls-meter .filled { background: linear-gradient(#98edd5,#51b69e); box-shadow: none; }
+.ls-modes { margin: 5px 0 10px; gap: 0; border-bottom: 1px solid var(--line); }
+.ls-modes button { background: none; border: none; flex: 1; font-weight: 700; color: var(--muted); }
+.ls-caption { min-height: 26px; color: var(--accent); }
+.ls-caption .ghost { font-size: 13px; color: var(--muted); min-height: 36px; border: 0; padding: 4px; }
+.ls-body { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(284px,1fr); gap: 16px; align-items: start; }
+.ls-detail { position: sticky; top: 12px; padding: 15px; background: linear-gradient(145deg,#203552,#14263c); border: 1px solid #405570; }
+.loadout dl > div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; border-bottom: 1px solid var(--line); padding: 7px 0; }
+.loadout dt { color: var(--muted); flex: none; }
+.loadout dd { text-align: right; }
+.ls-buttons { margin-top: 14px; gap: 6px; }
+.ls-buttons button { flex: 1; padding-inline: 4px; }
+.ls-buttons .primary { flex: 1.4; }
+.ls-list.learned { max-height: clamp(290px,52svh,560px); overflow: auto; scrollbar-color: #536c8a #102238; overflow-anchor: none; }
+.ls-row { margin-bottom: 5px; padding: 5px; gap: 5px; background: #192c46; border: 1px solid #354e70; }
+.ls-row .ls-pick { flex: 1; text-align: left; background: none; border: none; padding: 0 3px; box-shadow: none; min-height: 48px; }
+.ls-num { min-width: 21px; text-align: center; color: #cfdeef; font: bold 16px Georgia,serif; }
+.ls-name { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; }
+.ls-level { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.ls-cost,.ls-gold,.loadout .ls-gold { color: var(--accent); }
+.ls-cost { white-space: nowrap; font-size: 12px; }
+.ls-row .ls-arrow { width: 44px; flex: none; padding: 0; background: #243b58; }
+.loadout .ls-equip,.loadout .ls-add { background: #153649; color: #92edcf; border-color: #477a79; }
+.loadout .ls-swap { background: #373341; border-color: #755f46; color: var(--accent); }
+.loadout .ls-add { width: 100%; border-style: dashed; font-weight: bold; }
+.loadout .ls-clear { margin: 8px auto; color: #edafa5; font-size: 13px; background: none; border: none; }
+.loadout .ls-danger { background: #352733; color: var(--bad); border-color: #684451; }
+.ls-notice,.ls-alert { position: sticky; top: 6px; z-index: 2; background: #122a36; color: #94ebd0; padding: 7px 10px; border: 1px solid currentColor; }
+.ls-alert { color: var(--bad); background: #382837; }
+.ls-empty { color: var(--muted); text-align: center; padding: 24px 8px; }
+.ls-filters { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; }
+.ls-filters > * { width: 100%; min-width: 0; font: inherit; font-size: 16px; min-height: 42px; border: 1px solid var(--line); padding: 5px; background: #102036; color: var(--text); }
+.ls-checks { display: flex; gap: 3px 13px; flex-wrap: wrap; margin-top: 4px; }
+.ls-checks label { display: flex; align-items: center; gap: 4px; min-height: 36px; font-size: 13px; }
+.ls-checks input { width: 17px; height: 17px; accent-color: var(--accent); margin: 0; }
+body:has(.loadout-dialog[open]) { overflow: hidden; }
+.loadout-dialog { width: min(490px,96vw); max-height: 90dvh; overflow: auto; overscroll-behavior: contain; background: #16263e; border: 1px solid #ba9559; padding: 0 15px 16px; }
+.loadout-dialog::backdrop { background: #040b17c9; }
+.loadout-dialog > .ls-head { position: sticky; top: 0; background: #16263e; z-index: 1; padding: 5px 0; border-bottom: 1px solid var(--line); margin: 0 0 12px; }
+.ls-choices button { width: 100%; margin-top: 6px; padding-inline: 8px; }
+.ls-confirm { position: sticky; bottom: -16px; background: #16263e; padding: 8px 0 12px; }
+.ls-scene { padding: 14px; color: var(--accent); font-weight: bold; background: linear-gradient(90deg,#081829ed,#10233e14),url('../art/wilds.webp') center / cover; }
+@media (max-width: 759px) {
+  .quest-ui[data-page='party'] #view:has(.loadout) .party-member-switch button { flex-direction: column; gap: 2px; font-size: clamp(9px,2.6vw,12px); padding: 4px 0; }
+  .ls-body { display: block; }
+  .ls-detail { display: none; }
+  .ls-filters { grid-template-columns: 1fr 1fr; }
+  .ls-filters input { grid-column: 1/-1; }
+  .ls-checks { column-gap: 8px; }
+  .ls-checks label,.ls-row button:not(.ls-pick) { font-size: 12px; }
+  .ls-row { gap: 4px; padding: 4px; }
+  .ls-row .ls-pick { gap: 6px; padding: 0; }
+  .ls-row button:not(.ls-pick) { padding-inline: 5px; }
+  .ls-row .ls-arrow { width: 40px; }
+  .ls-row small,.ls-cost,.ls-level,.ls-caption small { font-size: 11px; }
+  .loadout-dialog { margin: auto auto 0; width: 100%; max-width: 100%; padding-bottom: max(16px,env(safe-area-inset-bottom)); }
+}
+@media (max-width: 360px) {
+  .ls-row .ls-arrow { width: 35px; }
+  .ls-row .ls-pick { font-size: 13px; gap: 4px; }
+  .ls-num { min-width: 16px; font-size: 13px; }
+  .ls-row .ls-name small { font-size: 10px; }
+}
+
+/* 仲間とセット内容を同じ画面で確認できるよう、上部の余白を圧縮する。 */
+.quest-ui .app:has(.loadout) .page-heading {
+  min-height: 62px; padding: 7px 12px; margin-bottom: 6px; align-items: center; flex-direction: row;
+}
+.quest-ui .app:has(.loadout) .page-heading h1 { font-size: 1.2rem; }
+.quest-ui .app:has(.loadout) #party-navigation .section-tabs { margin: 0; }
+.quest-ui .app:has(.loadout) #party-navigation button,
+.quest-ui #view:has(.loadout) > .ghost,
+.quest-ui #view:has(.loadout) :is(.member-main-tabs,.member-skill-tabs) button {
+  margin: 0; padding: 5px 4px; min-height: 40px; font-size: 14px;
+}
+.quest-ui #view:has(.loadout) > .ghost { background: none; border: none; box-shadow: none; }
+#view:has(.loadout) :is(.member-main-tabs,.member-skill-tabs,.party-member-switch) { margin-block: 5px; }
+.ls-row { scroll-margin-block: 55px 90px; }
+.ls-notice {
+  position: fixed; top: auto; bottom: calc(84px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 94vw; pointer-events: none; z-index: 20; animation: ls-feedback 3s forwards;
+}
+@keyframes ls-feedback { 0%,85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
