@@ -18,7 +18,7 @@ import {
 } from '../dungeon.js?v=astraea-1';
 import { backpackSummary, addItem } from '../loot.js?v=astraea-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=gear12-1';
-import { createBattleView } from '../ui/battle-view.js?v=astraea-1';
+import { createBattleView } from '../ui/battle-view.js?v=style-d-2';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=astraea-1';
 import { createExpeditionCarry } from '../ui/expedition-carry.js?v=astraea-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=frostoria-2';

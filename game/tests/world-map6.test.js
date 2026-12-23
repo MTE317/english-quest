@@ -129,7 +129,7 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
       const png=readFileSync(new URL(enemySpriteUrl(n.id,id)));
       if(id.startsWith(prefix)){
         ids.add(id);
-        const size=['normal','strong'].includes(m.role)?48:m.role==='midboss'?64:72;
+        const size=m.role==='normal'?48:['strong','midboss'].includes(m.role)?64:72;
         assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[size,size]);
         assert.deepEqual(catalogSites(data,game,m),[]);
         assert.equal(m.skillProfile.skills.reduce((v,a)=>v+a.weight,0),100);

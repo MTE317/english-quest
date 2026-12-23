@@ -9,7 +9,7 @@ import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups 
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js?v=astraea-1';
 import { expeditionBattleAp } from '../battle.js?v=astraea-1';
 import { affinityView } from './enemy-affinity-view.js?v=astraea-1';
-import { monsterSpriteUrl } from './enemy-sprite.js?v=astraea-1';
+import { monsterSpriteUrl } from './enemy-sprite.js?v=style-d-2';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 

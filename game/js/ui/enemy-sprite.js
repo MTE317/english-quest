@@ -686,7 +686,8 @@ const byDungeon = new Map([
 ]);
 
 export function monsterSpriteUrl(monsterId) {
-  return sprites.get(monsterId);
+  const src = sprites.get(monsterId);
+  return src && /^map(?:[6-9]|1[0-9]|20)_/.test(monsterId) ? src + '?v=style-d-2' : src;
 }
 
 export function enemySpriteUrl(dungeonId, monsterId) {
@@ -738,6 +739,7 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
   map12_askaro: 72,
   map12_gairos: 72,
   map12_aerion: 72,
+  map13_felda: 64, map13_alvi: 64,
   map13_chronom: 72,
   map13_enros: 72,
   map13_procros: 72,
@@ -759,6 +761,7 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
   map15_axion: 72,
   map15_verdona: 64,
   map15_ignelard: 72,
+  map16_ragul: 64, map16_egne: 64,
   map16_gargano: 72,
   map16_balkran: 72,
   map16_dolvan: 72,
@@ -812,7 +815,7 @@ export function battleEnemyArt(dungeonId, enemy) {
   const size = nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', 'data-art-size': /^map(?:[1456789]|1[0-9]|20)_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
+    class: 'battle-enemy-sprite', 'data-art-size': /^map[0-9]+_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;
