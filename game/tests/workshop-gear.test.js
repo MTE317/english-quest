@@ -26,7 +26,7 @@ const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([k
   [key, name.endsWith('.json') ? readLegacyRulesJson(name) : readCsv(name).rows])));
 const source = readFileSync(new URL('../js/ui/facility-view.js', import.meta.url), 'utf8');
 const catalogSource = source.slice(source.indexOf('function focusSelectedRecipe'), source.indexOf('function alchemyView'));
-const workshopSource = catalogSource + source.slice(source.indexOf('export function workshopView'), source.indexOf('export function templeExtras'))
+const workshopSource = catalogSource + source.slice(source.indexOf('export function workshopView'))
   .replace('export function', 'function');
 const nodes = root => [root, ...(root.children ?? []).flatMap(nodes)];
 const text = root => typeof root === 'object' ? (root.children ?? []).map(text).join('') : String(root);

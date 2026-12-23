@@ -11,10 +11,10 @@ import {
   calendarOf,
 } from '../town.js?v=gear12-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=gear12-1';
-import { jobPaymentView } from '../ui/job-materials-view.js?v=temple-1';
-import { jobMaterials } from '../job-materials.js?v=temple-1';
+import { jobPaymentView } from '../ui/job-materials-view.js?v=personal-temple-1';
+import { jobMaterials } from '../job-materials.js?v=personal-temple-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=crystal-reforge-1';
+import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=personal-temple-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -39,7 +39,6 @@ session.installAutoSave(window);
 let data;
 const workshopSelection = {};
 const itemShopSelection = {};
-const templeUnlockSelection = {};
 let flash = null;
 let templeMember = 0;
 let templeJob = null;
@@ -58,9 +57,6 @@ if (facilityParam === 'temple' && Number.isSafeInteger(returnMember) && returnJo
   templeMember = returnMember;
   templeJob = returnJob;
 }
-const initialTempleTab = pageParams.get('tab');
-let templeTab = facilityParam === 'temple' && ['jobs','unlock'].includes(initialTempleTab)
-  ? initialTempleTab : 'jobs';
 const legacyGuildTab = facilityParam === 'inn' ? 'habitat' : facilityParam === 'manage' ? 'habitat' : guildAliases.has(facilityParam) ? facilityParam : null;
 const requestedFacility = legacyGuildTab ? 'guild' : facilityParam;
 const guildTabs = [['habitat', 'ダンジョンの生息情報'],
@@ -72,7 +68,7 @@ const facilityGroups = [
   { title: '冒険の準備', cards: [
     { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '生息情報・図鑑・実績', show: guild },
     { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
-    { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ・解放', show: temple },
+    { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
   ] },
   { title: '買い物・強化', cards: [
     { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・調合・エッセンス交換・魔素交換', show: items },
@@ -81,7 +77,7 @@ const facilityGroups = [
     { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
   ] },
   { title: '挑戦', cards: [
-    { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: 'ボスに挑戦してジョブ解放' },
+    { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝利で転職先が増える' },
   ] },
 ];
 const facility = facilityGroups.flatMap(({ cards }) => cards)
@@ -176,18 +172,6 @@ function items() {
 
 function temple() {
   const g = session.game;
-  const switcher = el('div', { class: 'district-switch temple-tabs', role: 'group', 'aria-label': '神殿の窓口' },
-    [['jobs', 'ジョブチェンジ'], ['unlock', 'ジョブ解放']].map(([id, title]) => el('button', {
-      type: 'button', 'aria-pressed': String(templeTab === id), onclick: () => {
-        templeTab = id; flash = null; draw();
-        view.querySelector('.temple-tabs [aria-pressed="true"]')?.focus({ preventScroll: true });
-      },
-    }, title)));
-  if (templeTab === 'unlock') return [switcher,
-    el('h2', {}, 'ジョブ解放'),
-    templeExtras(data, g, act, templeUnlockSelection, templeJobIcon),
-  ];
-
   templeMember = Math.max(0, Math.min(templeMember, g.party.length - 1));
   const member = g.party[templeMember];
   const jobs = availableJobs(data, g);
@@ -208,15 +192,18 @@ function temple() {
     }, portraitIcon(m.icon, { small: true }),
     el('strong', {}, m.name), el('small', {}, data.jobsById.get(m.job).name))));
   const grid = el('div', { class: 'shop-grid temple-job-grid', role: 'group', 'aria-label': '転職できるジョブ' },
-    jobs.map(job => el('button', {
-      type: 'button', class: 'shop-slot', 'aria-pressed': String(job.id === selected?.id),
-      'aria-label': `${job.name}${job.id === member.job ? '・現在のジョブ' : ''}`,
-      onclick: () => {
-        templeJob = job.id; draw();
-        view.querySelector('.temple-job-grid [aria-pressed="true"]')?.focus({ preventScroll: true });
-      },
-    }, templeJobIcon(job), el('span', { class: 'shop-slot-name' }, job.name),
-    job.id === member.job ? el('span', { class: 'shop-slot-count' }, '現在のジョブ') : null)));
+    jobs.map(job => {
+      const status = job.id === member.job ? '現在のジョブ' : jobChangeFee(data, member, job.id) ? '初回' : '無料';
+      return el('button', {
+        type: 'button', class: 'shop-slot', 'aria-pressed': String(job.id === selected?.id),
+        'aria-label': `${job.name}・${status}`,
+        onclick: () => {
+          templeJob = job.id; draw();
+          view.querySelector('.temple-job-grid [aria-pressed="true"]')?.focus({ preventScroll: true });
+        },
+      }, templeJobIcon(job), el('span', { class: 'shop-slot-name' }, job.name),
+      el('span', { class: 'shop-slot-count' }, status));
+    }));
   const levelWarnings = !current && selected ? jobChangeEquipmentLevelWarnings(data, member) : [];
   const levelWarning = levelWarnings.length ? `必要Lvに達していないため、転職後は次の装備を付け直せません：${levelWarnings.map(({name,required})=>`${name}（Lv${required}）`).join('、')}` : '';
   const choice = {};
@@ -251,10 +238,10 @@ function temple() {
     paymentView,
     submit,
     g.gold < fee ? el('p', { class: 'error small' }, '転職に必要なゴールドが足りません。') : null) : null;
-  return [switcher,
+  return [
     el('h2', {}, '転職する仲間'),
     chooseMember,
-    el('p', { class: 'muted small' }, '初めて就く職は仲間ごとに500 G。闘技場で解放した職には魔素とエッセンスも必要です。経験済みの職は無料です。転職時は装備を自動で組み直し、習得スキル・セット済みスキル・APは残ります。'),
+    el('p', { class: 'muted small' }, '仲間ごとに各職の初回は500 G、経験済みの職は無料です。', el('a', { href: 'challenge.html' }, '闘技場'), 'で増えた職には初回のみ魔素とエッセンスも必要です。習得スキル・セット済みスキル・APは残ります。'),
     el('div', { class: 'shop-layout temple-job-layout' }, grid, detail),
   ];
 }

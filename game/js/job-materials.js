@@ -4,7 +4,13 @@ import { manaMaterialId, DROP_REFRESH_MAX_STAR } from './drop-refresh-materials.
 import { essenceGrade, essenceGradeId, essenceGradeNames } from './essence-grades.js?v=essence-refresh-1';
 
 // 消費数と等級は解放した階級で固定。職ごとにどちらか一方を選べる。
-const manaCounts = [1, 1, 2, 2, 3];
+const costsByRank = {
+  1: { manaCount: 2, essenceCount: 1 },
+  2: { manaCount: 3, essenceCount: 1 },
+  3: { manaCount: 4, essenceCount: 2 },
+  4: { manaCount: 4, essenceCount: 2 },
+  5: { manaCount: 5, essenceCount: 2 },
+};
 const families = {
   paladin: ['light', 'life'], berserker: ['fire', 'beast_dragon'], samurai: ['thunder', 'humanoid_demon'],
   gladiator: ['earth', 'humanoid_demon'], warrior_monk: ['life', 'earth'], elementalist: ['spirit', 'ice'],
@@ -31,22 +37,23 @@ export function jobMaterials(data, game, member, jobId, choice = {}) {
   if (!arenaJobsActive(data) || hasVisitedJob(member, jobId)) return null;
   const tier = JOB_ARENA_TIERS.find(t => t.jobs.includes(jobId));
   if (!tier) return null;
-  const rank = tier.rank, count = manaCounts[rank - 1], grade = essenceGrade(rank);
+  const rank = tier.rank, grade = essenceGrade(rank);
+  const { manaCount, essenceCount } = costsByRank[rank];
   const row = (id, need) => {
     const owned = game.storage.materials[id] ?? 0;
     if (!Number.isSafeInteger(owned) || owned < 0) throw Error('転職素材の所持数が不正です。');
     return { id, name: data.materials.get(id).name, need, owned, enough: owned >= need };
   };
-  const mana = [row(manaMaterialId(rank), count)];
+  const mana = [row(manaMaterialId(rank), manaCount)];
   for (let s = rank + 1; s <= DROP_REFRESH_MAX_STAR; s++) {
     const id = manaMaterialId(s);
-    if (game.storage.materials[id]) mana.push(row(id, count));
+    if (game.storage.materials[id]) mana.push(row(id, manaCount));
   }
   const essences = [];
   for (let g = grade; g <= essenceGradeNames.length; g++) {
     for (const family of families[jobId]) {
       const id = essenceGradeId(family, g);
-      if (g === grade || game.storage.materials[id]) essences.push(row(id, 1));
+      if (g === grade || game.storage.materials[id]) essences.push(row(id, essenceCount));
     }
   }
   const preferred = essences[1].owned > essences[0].owned ? essences[1] : essences[0];
