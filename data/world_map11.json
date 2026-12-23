@@ -1,0 +1,1295 @@
+{
+  "icon": "🌱",
+  "entryStone": "map_stone_11",
+  "entries": ["74"],
+  "newStones": [{"id":"map_stone_18","entries":[],"region":18,"x":3,"y":3}],
+  "nodes": [
+    {
+      "key": "74",
+      "id": "map11_pulsing_shell",
+      "region": 11,
+      "name": "脈動の外殻",
+      "rank": 5,
+      "source": "moonlit_lake",
+      "level": 45,
+      "x": 1,
+      "y": 1,
+      "battles": 4,
+      "exits": [{"direction":"left","to":"75"},{"direction":"forward","to":"76"},{"direction":"right","to":"79"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map11_grave","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":18000,"rewardStar":5,"referenceId":"map11_ormi"}],
+      "sections": [
+        {
+          "id": "74a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map11_ormi","map11_hyrum","map3_trench_moray","map11_rimux"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":40,"2":60},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"74a-1","count":1,"weight":10,"enemies":["map11_ormi"],"seasonal_variants":{}},
+              {"id":"74a-2","count":1,"weight":10,"enemies":["map11_hyrum"],"seasonal_variants":{}},
+              {"id":"74a-3","count":1,"weight":10,"enemies":["map3_trench_moray"],"seasonal_variants":{}},
+              {"id":"74a-4","count":1,"weight":10,"enemies":["map11_rimux"],"seasonal_variants":{}},
+              {"id":"74a-5","count":2,"weight":10,"enemies":["map11_ormi","map11_rimux"],"seasonal_variants":{}},
+              {"id":"74a-6","count":2,"weight":10,"enemies":["map11_hyrum","map11_rimux"],"seasonal_variants":{}},
+              {"id":"74a-7","count":2,"weight":10,"enemies":["map3_trench_moray","map11_rimux"],"seasonal_variants":{}},
+              {"id":"74a-8","count":2,"weight":10,"enemies":["map11_ormi","map11_hyrum"],"seasonal_variants":{}},
+              {"id":"74a-9","count":2,"weight":10,"enemies":["map11_ormi","map3_trench_moray"],"seasonal_variants":{}},
+              {"id":"74a-10","count":2,"weight":10,"enemies":["map11_hyrum","map3_trench_moray"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "74b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map11_hyrum","map3_trench_moray","map5_foundry_riol","map11_rimux"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":40,"2":60},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"74b-1","count":1,"weight":10,"enemies":["map11_hyrum"],"seasonal_variants":{}},
+              {"id":"74b-2","count":1,"weight":10,"enemies":["map3_trench_moray"],"seasonal_variants":{}},
+              {"id":"74b-3","count":1,"weight":10,"enemies":["map5_foundry_riol"],"seasonal_variants":{}},
+              {"id":"74b-4","count":1,"weight":10,"enemies":["map11_rimux"],"seasonal_variants":{}},
+              {"id":"74b-5","count":2,"weight":10,"enemies":["map11_hyrum","map11_rimux"],"seasonal_variants":{}},
+              {"id":"74b-6","count":2,"weight":10,"enemies":["map3_trench_moray","map11_rimux"],"seasonal_variants":{}},
+              {"id":"74b-7","count":2,"weight":10,"enemies":["map5_foundry_riol","map11_rimux"],"seasonal_variants":{}},
+              {"id":"74b-8","count":2,"weight":10,"enemies":["map11_hyrum","map3_trench_moray"],"seasonal_variants":{}},
+              {"id":"74b-9","count":2,"weight":10,"enemies":["map11_hyrum","map5_foundry_riol"],"seasonal_variants":{}},
+              {"id":"74b-10","count":2,"weight":10,"enemies":["map3_trench_moray","map5_foundry_riol"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "75",
+      "id": "map11_vein_corridor",
+      "region": 11,
+      "name": "血脈の回廊",
+      "rank": 6,
+      "source": "moonlit_lake",
+      "level": 55,
+      "x": 0,
+      "y": 2,
+      "battles": 5,
+      "exits": [{"direction":"left","to":"77"},{"direction":"forward","to":"78"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "75a",
+          "floorNumbers": [1,2,3],
+          "battles": 3,
+          "pool": ["map11_verani","map11_gross","map11_vermil","map11_galdira"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":40,"2":60},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"75a-1","count":1,"weight":10,"enemies":["map11_verani"],"seasonal_variants":{}},
+              {"id":"75a-2","count":1,"weight":10,"enemies":["map11_gross"],"seasonal_variants":{}},
+              {"id":"75a-3","count":1,"weight":10,"enemies":["map11_vermil"],"seasonal_variants":{}},
+              {"id":"75a-4","count":1,"weight":10,"enemies":["map11_galdira"],"seasonal_variants":{}},
+              {"id":"75a-5","count":2,"weight":10,"enemies":["map11_verani","map11_vermil"],"seasonal_variants":{}},
+              {"id":"75a-6","count":2,"weight":10,"enemies":["map11_verani","map11_gross"],"seasonal_variants":{}},
+              {"id":"75a-7","count":2,"weight":10,"enemies":["map11_verani","map11_galdira"],"seasonal_variants":{}},
+              {"id":"75a-8","count":2,"weight":10,"enemies":["map11_gross","map11_vermil"],"seasonal_variants":{}},
+              {"id":"75a-9","count":2,"weight":10,"enemies":["map11_gross","map11_galdira"],"seasonal_variants":{}},
+              {"id":"75a-10","count":2,"weight":10,"enemies":["map11_vermil","map11_galdira"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "75b",
+          "floorNumbers": [4,5],
+          "battles": 2,
+          "pool": ["map11_gross","map11_rogana","map11_ormi","map11_galdira"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":40,"2":60},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"75b-1","count":1,"weight":14,"enemies":["map11_gross"],"seasonal_variants":{}},
+              {"id":"75b-2","count":1,"weight":13,"enemies":["map11_rogana"],"seasonal_variants":{}},
+              {"id":"75b-3","count":1,"weight":13,"enemies":["map11_galdira"],"seasonal_variants":{}},
+              {"id":"75b-4","count":2,"weight":10,"enemies":["map11_gross","map11_ormi"],"seasonal_variants":{}},
+              {"id":"75b-5","count":2,"weight":10,"enemies":["map11_rogana","map11_ormi"],"seasonal_variants":{}},
+              {"id":"75b-6","count":2,"weight":10,"enemies":["map11_ormi","map11_galdira"],"seasonal_variants":{}},
+              {"id":"75b-7","count":2,"weight":10,"enemies":["map11_rogana","map11_galdira"],"seasonal_variants":{}},
+              {"id":"75b-8","count":2,"weight":10,"enemies":["map11_gross","map11_rogana"],"seasonal_variants":{}},
+              {"id":"75b-9","count":2,"weight":10,"enemies":["map11_gross","map11_galdira"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "76",
+      "id": "map11_tidal_tunnel",
+      "region": 11,
+      "name": "脈水の洞道",
+      "rank": 7,
+      "source": "drowned_city",
+      "level": 65,
+      "x": 1,
+      "y": 2,
+      "battles": 4,
+      "exits": [{"direction":"left","to":"map_stone_16","requiresFinalBoss":true},{"direction":"forward","to":"77","requiresFinalBoss":true}],
+      "bossId": "map11_luvora",
+      "fixedBattles": {"4":{"id":"76-boss","boss":"map11_luvora","label":"地域ボス","enemies":["map11_luvora"],"displayOrder":["map11_luvora"]}},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "76a",
+          "floorNumbers": [1,2,3],
+          "battles": 3,
+          "pool": ["map11_narva","map11_hyrum","map11_erga","map11_narvi","map11_rimux"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"76a-1","count":1,"weight":8,"enemies":["map11_narva"],"seasonal_variants":{}},
+              {"id":"76a-2","count":1,"weight":8,"enemies":["map11_hyrum"],"seasonal_variants":{}},
+              {"id":"76a-3","count":1,"weight":8,"enemies":["map11_erga"],"seasonal_variants":{}},
+              {"id":"76a-4","count":1,"weight":7,"enemies":["map11_narvi"],"seasonal_variants":{}},
+              {"id":"76a-5","count":1,"weight":7,"enemies":["map11_rimux"],"seasonal_variants":{}},
+              {"id":"76a-6","count":2,"weight":9,"enemies":["map11_narva","map11_narvi"],"seasonal_variants":{}},
+              {"id":"76a-7","count":2,"weight":9,"enemies":["map11_hyrum","map11_narvi"],"seasonal_variants":{}},
+              {"id":"76a-8","count":2,"weight":9,"enemies":["map11_erga","map11_narvi"],"seasonal_variants":{}},
+              {"id":"76a-9","count":2,"weight":9,"enemies":["map11_narva","map11_rimux"],"seasonal_variants":{}},
+              {"id":"76a-10","count":2,"weight":9,"enemies":["map11_hyrum","map11_rimux"],"seasonal_variants":{}},
+              {"id":"76a-11","count":2,"weight":9,"enemies":["map11_erga","map11_rimux"],"seasonal_variants":{}},
+              {"id":"76a-12","count":2,"weight":8,"enemies":["map11_narvi","map11_rimux"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "77",
+      "id": "map11_predator_house",
+      "region": 11,
+      "name": "捕食の温室",
+      "rank": 8,
+      "source": "howling_canyon",
+      "level": 75,
+      "x": 1,
+      "y": 3,
+      "battles": 4,
+      "exits": [{"direction":"forward","to":"78"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map11_gloria","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":50000,"rewardStar":8,"referenceId":"map11_verdi"}],
+      "sections": [
+        {
+          "id": "77a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map11_verdi","map11_granne","map11_polune","map11_shelva"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"77a-1","count":1,"weight":9,"enemies":["map11_verdi"],"seasonal_variants":{}},
+              {"id":"77a-2","count":1,"weight":9,"enemies":["map11_granne"],"seasonal_variants":{}},
+              {"id":"77a-3","count":1,"weight":9,"enemies":["map11_polune"],"seasonal_variants":{}},
+              {"id":"77a-4","count":1,"weight":8,"enemies":["map11_shelva"],"seasonal_variants":{}},
+              {"id":"77a-5","count":2,"weight":11,"enemies":["map11_verdi","map11_shelva"],"seasonal_variants":{}},
+              {"id":"77a-6","count":2,"weight":11,"enemies":["map11_granne","map11_polune"],"seasonal_variants":{}},
+              {"id":"77a-7","count":2,"weight":11,"enemies":["map11_polune","map11_shelva"],"seasonal_variants":{}},
+              {"id":"77a-8","count":2,"weight":11,"enemies":["map11_verdi","map11_granne"],"seasonal_variants":{}},
+              {"id":"77a-9","count":2,"weight":11,"enemies":["map11_verdi","map11_polune"],"seasonal_variants":{}},
+              {"id":"77a-10","count":2,"weight":10,"enemies":["map11_granne","map11_shelva"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "77b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map11_granne","map11_carne","eq3_sealed_tree","map11_shelva"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"77b-1","count":1,"weight":18,"enemies":["map11_granne"],"seasonal_variants":{}},
+              {"id":"77b-2","count":1,"weight":17,"enemies":["map11_shelva"],"seasonal_variants":{}},
+              {"id":"77b-3","count":2,"weight":13,"enemies":["map11_granne","map11_carne"],"seasonal_variants":{}},
+              {"id":"77b-4","count":2,"weight":13,"enemies":["eq3_sealed_tree","map11_shelva"],"seasonal_variants":{}},
+              {"id":"77b-5","count":2,"weight":13,"enemies":["map11_carne","map11_shelva"],"seasonal_variants":{}},
+              {"id":"77b-6","count":2,"weight":13,"enemies":["map11_granne","eq3_sealed_tree"],"seasonal_variants":{}},
+              {"id":"77b-7","count":2,"weight":13,"enemies":["map11_granne","map11_shelva"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "78",
+      "id": "map11_magic_wall",
+      "region": 11,
+      "name": "拒魔の隔壁",
+      "rank": 9,
+      "source": "moonlit_lake",
+      "level": 85,
+      "x": 0,
+      "y": 4,
+      "battles": 5,
+      "exits": [],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "78a",
+          "floorNumbers": [1,2,3],
+          "battles": 3,
+          "pool": ["map11_erga","map11_nerek","map11_zelios","map11_milga"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"78a-1","count":1,"weight":9,"enemies":["map11_erga"],"seasonal_variants":{}},
+              {"id":"78a-2","count":1,"weight":9,"enemies":["map11_nerek"],"seasonal_variants":{}},
+              {"id":"78a-3","count":1,"weight":9,"enemies":["map11_zelios"],"seasonal_variants":{}},
+              {"id":"78a-4","count":1,"weight":8,"enemies":["map11_milga"],"seasonal_variants":{}},
+              {"id":"78a-5","count":2,"weight":11,"enemies":["map11_erga","map11_zelios"],"seasonal_variants":{}},
+              {"id":"78a-6","count":2,"weight":11,"enemies":["map11_nerek","map11_milga"],"seasonal_variants":{}},
+              {"id":"78a-7","count":2,"weight":11,"enemies":["map11_zelios","map11_milga"],"seasonal_variants":{}},
+              {"id":"78a-8","count":2,"weight":11,"enemies":["map11_erga","map11_nerek"],"seasonal_variants":{}},
+              {"id":"78a-9","count":2,"weight":11,"enemies":["map11_nerek","map11_zelios"],"seasonal_variants":{}},
+              {"id":"78a-10","count":2,"weight":10,"enemies":["map11_erga","map11_milga"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "78b",
+          "floorNumbers": [4,5],
+          "battles": 2,
+          "pool": ["map11_nerek","map11_gilza","map11_milga","map11_shelva"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"78b-1","count":1,"weight":9,"enemies":["map11_nerek"],"seasonal_variants":{}},
+              {"id":"78b-2","count":1,"weight":9,"enemies":["map11_gilza"],"seasonal_variants":{}},
+              {"id":"78b-3","count":1,"weight":9,"enemies":["map11_milga"],"seasonal_variants":{}},
+              {"id":"78b-4","count":1,"weight":8,"enemies":["map11_shelva"],"seasonal_variants":{}},
+              {"id":"78b-5","count":2,"weight":11,"enemies":["map11_nerek","map11_milga"],"seasonal_variants":{}},
+              {"id":"78b-6","count":2,"weight":11,"enemies":["map11_gilza","map11_shelva"],"seasonal_variants":{}},
+              {"id":"78b-7","count":2,"weight":11,"enemies":["map11_milga","map11_shelva"],"seasonal_variants":{}},
+              {"id":"78b-8","count":2,"weight":11,"enemies":["map11_nerek","map11_gilza"],"seasonal_variants":{}},
+              {"id":"78b-9","count":2,"weight":11,"enemies":["map11_nerek","map11_shelva"],"seasonal_variants":{}},
+              {"id":"78b-10","count":2,"weight":10,"enemies":["map11_gilza","map11_milga"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "79",
+      "id": "map11_genesis_chamber",
+      "region": 11,
+      "name": "生命の培養殿",
+      "rank": 10,
+      "source": "ruined_fort",
+      "level": 95,
+      "x": 2,
+      "y": 2,
+      "battles": 9,
+      "exits": [{"direction":"forward","to":"map_stone_18","requiresFinalBoss":true}],
+      "bossId": "map11_centra",
+      "fixedBattles": {
+        "5": {"id":"79-midboss","boss":"map11_meltina","label":"中ボス","enemies":["map11_meltina"],"displayOrder":["map11_meltina"]},
+        "9": {"id":"79-boss","boss":"map11_centra","label":"地域ボス","enemies":["map11_centra"],"displayOrder":["map11_centra"]}
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "79a",
+          "floorNumbers": [1,2,3,4],
+          "battles": 4,
+          "pool": ["map11_gilza","map11_borm","map11_carne","map11_rugmea","map11_phirock"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"79a-1","count":1,"weight":9,"enemies":["map11_gilza"],"seasonal_variants":{}},
+              {"id":"79a-2","count":1,"weight":9,"enemies":["map11_borm"],"seasonal_variants":{}},
+              {"id":"79a-3","count":1,"weight":9,"enemies":["map11_rugmea"],"seasonal_variants":{}},
+              {"id":"79a-4","count":1,"weight":8,"enemies":["map11_phirock"],"seasonal_variants":{}},
+              {"id":"79a-5","count":2,"weight":10,"enemies":["map11_gilza","map11_carne"],"seasonal_variants":{}},
+              {"id":"79a-6","count":2,"weight":10,"enemies":["map11_borm","map11_carne"],"seasonal_variants":{}},
+              {"id":"79a-7","count":2,"weight":9,"enemies":["map11_carne","map11_rugmea"],"seasonal_variants":{}},
+              {"id":"79a-8","count":2,"weight":9,"enemies":["map11_carne","map11_phirock"],"seasonal_variants":{}},
+              {"id":"79a-9","count":2,"weight":9,"enemies":["map11_gilza","map11_rugmea"],"seasonal_variants":{}},
+              {"id":"79a-10","count":2,"weight":9,"enemies":["map11_gilza","map11_phirock"],"seasonal_variants":{}},
+              {"id":"79a-11","count":2,"weight":9,"enemies":["map11_borm","map11_rugmea"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "79b",
+          "floorNumbers": [6,7,8],
+          "battles": 3,
+          "pool": ["map11_carne","map11_nerek","map11_carnos","map11_zelios","map11_milga"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"79b-1","count":1,"weight":9,"enemies":["map11_nerek"],"seasonal_variants":{}},
+              {"id":"79b-2","count":1,"weight":9,"enemies":["map11_carnos"],"seasonal_variants":{}},
+              {"id":"79b-3","count":1,"weight":9,"enemies":["map11_zelios"],"seasonal_variants":{}},
+              {"id":"79b-4","count":1,"weight":8,"enemies":["map11_milga"],"seasonal_variants":{}},
+              {"id":"79b-5","count":2,"weight":10,"enemies":["map11_carne","map11_zelios"],"seasonal_variants":{}},
+              {"id":"79b-6","count":2,"weight":10,"enemies":["map11_carne","map11_nerek"],"seasonal_variants":{}},
+              {"id":"79b-7","count":2,"weight":9,"enemies":["map11_carne","map11_carnos"],"seasonal_variants":{}},
+              {"id":"79b-8","count":2,"weight":9,"enemies":["map11_carne","map11_milga"],"seasonal_variants":{}},
+              {"id":"79b-9","count":2,"weight":9,"enemies":["map11_nerek","map11_carnos"],"seasonal_variants":{}},
+              {"id":"79b-10","count":2,"weight":9,"enemies":["map11_nerek","map11_milga"],"seasonal_variants":{}},
+              {"id":"79b-11","count":2,"weight":9,"enemies":["map11_carnos","map11_zelios"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bountyEscorts": {
+    "74|map11_grave|2|all|0": [[[],100]],
+    "74|map11_grave|2|all|1": [[["map11_ormi"],50],[["map11_hyrum"],50]],
+    "74|map11_grave|4|all|0": [[[],100]],
+    "74|map11_grave|4|all|1": [[["map11_hyrum"],100]],
+    "77|map11_gloria|2|all|0": [[[],100]],
+    "77|map11_gloria|2|all|1": [[["map11_verdi"],50],[["map11_granne"],50]],
+    "77|map11_gloria|4|all|0": [[[],100]],
+    "77|map11_gloria|4|all|1": [[["map11_granne"],100]]
+  },
+  "guestProfiles": {"eq3_sealed_tree":{"8":{"level":75,"hp":7170,"str":2420,"mag":3870,"def":106,"res":126,"spd":359,"mp":49,"actionCount":2}}},
+  "enemies": {
+    "map11_ormi": {
+      "name": "膜喰いのオルミ",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "群体",
+      "weak": ["blunt"],
+      "resist": ["pierce","earth"],
+      "strongWeak": ["fire"],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"◎","charm":"×"},
+      "profiles": {
+        "5": {"level":43,"hp":2866,"str":1599,"mag":992,"def":67,"res":53,"spd":250,"mp":23,"actionCount":1},
+        "6": {"level":53,"hp":4217,"str":2647,"mag":1641,"def":92,"res":70,"spd":295,"mp":31,"actionCount":1}
+      },
+      "actions": [
+        {"id":"basic","name":"穿ち牙","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"水の飛沫","kind":"attack","type":"physical","element":"water","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"群れ刺し","kind":"attack","type":"physical","element":"pierce","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 87,
+      "baseAp": 20,
+      "essenceFamily": "wing_bug"
+    },
+    "map11_hyrum": {
+      "name": "脈嚢のヒュラム",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["thunder","ice"],
+      "resist": ["water","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","bleed":"×"},
+      "profiles": {
+        "5": {"level":42,"hp":3525,"str":1640,"mag":1017,"def":78,"res":53,"spd":234,"mp":23,"actionCount":1},
+        "7": {"level":62,"hp":6442,"str":3357,"mag":2082,"def":117,"res":85,"spd":307,"mp":35,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"脈打つ水泡","kind":"attack","type":"physical","element":"water","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"脈嚢の体当たり","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"圧水波","kind":"attack","type":"physical","element":"water","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 89,
+      "baseAp": 20,
+      "essenceFamily": "water"
+    },
+    "map11_verani": {
+      "name": "血糸のヴェラニ",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["blunt"],
+      "resist": ["pierce","earth"],
+      "strongWeak": ["fire"],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"△","charm":"×"},
+      "profiles": {"6":{"level":57,"hp":4430,"str":2780,"mag":1724,"def":92,"res":70,"spd":310,"mp":31,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"糸切り鎌","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "血抜きの針",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"bleed","rate":0.29}],
+          "maxUses": 2
+        },
+        {"id":"burst","name":"血糸の刃","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 138,
+      "baseAp": 32,
+      "essenceFamily": "wing_bug"
+    },
+    "map11_gross": {
+      "name": "束肉のグロス",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["light","ice"],
+      "resist": ["dark","blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"◎","confusion":"×"},
+      "profiles": {"6":{"level":56,"hp":4536,"str":2847,"mag":1765,"def":92,"res":70,"spd":317,"mp":31,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"触腕突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "絡みつく腕",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"bind","rate":0.29}],
+          "maxUses": 2
+        },
+        {"id":"burst","name":"束ねた槍","kind":"attack","type":"physical","element":"pierce","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 141,
+      "baseAp": 33,
+      "essenceFamily": "dark"
+    },
+    "map11_rogana": {
+      "name": "血蔓のロガナ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["fire"],
+      "resist": ["earth","water"],
+      "strongWeak": ["slash"],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"△","bind":"×"},
+      "profiles": {"6":{"level":55,"hp":4643,"str":2913,"mag":1806,"def":92,"res":70,"spd":325,"mp":31,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"棘突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "血蔓の刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"bleed","rate":0.29}],
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "巻きつく棘",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"bind","rate":0.22}],
+          "maxUses": 1
+        }
+      ],
+      "baseExp": 145,
+      "baseAp": 34,
+      "essenceFamily": "life"
+    },
+    "map11_narva": {
+      "name": "脈泳のナーヴァ",
+      "types": ["aquatic"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["thunder"],
+      "resist": ["water","ice"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"△","freeze":"×"},
+      "profiles": {"7":{"level":64,"hp":5236,"str":3275,"mag":2030,"def":101,"res":85,"spd":329,"mp":35,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"水弾","kind":"attack","type":"physical","element":"water","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"尾びれ打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"脈流の波","kind":"attack","type":"physical","element":"water","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 155,
+      "baseAp": 37,
+      "essenceFamily": "water"
+    },
+    "map11_verdi": {
+      "name": "捕食葉のヴェルディ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["fire"],
+      "resist": ["earth","water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"◎","bind":"×"},
+      "profiles": {"8":{"level":73,"hp":6312,"str":4060,"mag":2517,"def":120,"res":95,"spd":425,"mp":41,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"葉牙突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"土塊飛ばし","kind":"attack","type":"physical","element":"earth","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"乱れ牙","kind":"attack","type":"physical","element":"pierce","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 202,
+      "baseAp": 48,
+      "essenceFamily": "life"
+    },
+    "map11_granne": {
+      "name": "根嚢のグランネ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["fire"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["earth"],
+      "statusAffinity": {"blind":"◎","stun":"△","bind":"×"},
+      "profiles": {"8":{"level":72,"hp":8256,"str":4160,"mag":2579,"def":139,"res":95,"spd":360,"mp":41,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"根の槌","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"水の噴射","kind":"attack","type":"physical","element":"water","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "根の覆い",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 207,
+      "baseAp": 49,
+      "essenceFamily": "life"
+    },
+    "map11_carne": {
+      "name": "肉花のカルネ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "回復",
+      "weak": ["fire"],
+      "resist": ["earth","water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"◎","fear":"△","bind":"×"},
+      "profiles": {
+        "8": {"level":77,"hp":7045,"str":2556,"mag":4260,"def":95,"res":120,"spd":406,"mp":52,"actionCount":2},
+        "10": {"level":97,"hp":11520,"str":3656,"mag":6093,"def":124,"res":162,"spd":485,"mp":55,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"蜜のしずく","kind":"attack","type":"magic","element":"water","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"蜜の奔流","kind":"attack","type":"magic","element":"water","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "養分の雫",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "element": "water",
+          "when": {"targetHpAtMost":55},
+          "rate": 0.18,
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 212,
+      "baseAp": 50,
+      "essenceFamily": "life"
+    },
+    "map11_erga": {
+      "name": "拒魔のエルガ",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["thunder"],
+      "resist": ["water","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"◎","bleed":"×"},
+      "profiles": {
+        "7": {"level":66,"hp":6917,"str":3605,"mag":2235,"def":94,"res":128,"spd":330,"mp":35,"actionCount":2},
+        "9": {"level":86,"hp":10752,"str":5303,"mag":3288,"def":124,"res":222,"spd":411,"mp":43,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"水膜打ち","kind":"attack","type":"physical","element":"water","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"拒魔の圧縮","kind":"attack","type":"physical","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"水の波紋","kind":"attack","type":"physical","element":"water","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 171,
+      "baseAp": 41,
+      "essenceFamily": "water"
+    },
+    "map11_nerek": {
+      "name": "隔膜のネレク",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["light"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"blind":"◎","stun":"△","confusion":"×"},
+      "profiles": {
+        "9": {"level":85,"hp":9768,"str":4817,"mag":2987,"def":124,"res":222,"spd":373,"mp":43,"actionCount":2},
+        "10": {"level":95,"hp":12852,"str":5664,"mag":3512,"def":138,"res":206,"spd":411,"mp":44,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"隔膜打ち","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"隔壁崩し","kind":"attack","type":"physical","element":"none","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "隔膜の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 208,
+      "baseAp": 49,
+      "essenceFamily": "dark"
+    },
+    "map11_gilza": {
+      "name": "融肉のギルザ",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "物理範囲",
+      "weak": ["ice"],
+      "resist": ["fire","blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"△","confusion":"×"},
+      "profiles": {
+        "9": {"level":84,"hp":8345,"str":4939,"mag":3062,"def":112,"res":222,"spd":421,"mp":43,"actionCount":2},
+        "10": {"level":94,"hp":10980,"str":5807,"mag":3600,"def":124,"res":206,"spd":463,"mp":44,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"発火拳","kind":"attack","type":"physical","element":"fire","targets":1,"power":0.97,"weight":32,"mp":0,"cooldown":0},
+        {"id":"signature","name":"束ね拳","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"爆炎の抱擁","kind":"attack","type":"physical","element":"fire","targets":2,"power":0.68,"weight":34,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 213,
+      "baseAp": 50,
+      "essenceFamily": "dark"
+    },
+    "map11_borm": {
+      "name": "発熱嚢のボルム",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["ice"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["fire"],
+      "statusAffinity": {"silence":"◎","fear":"◎","bleed":"×"},
+      "profiles": {"10":{"level":93,"hp":11250,"str":3570,"mag":5950,"def":124,"res":162,"spd":474,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"熱火弾","kind":"attack","type":"magic","element":"fire","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"熱水の弾け","kind":"attack","type":"magic","element":"water","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"火の粉","kind":"attack","type":"magic","element":"fire","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 234,
+      "baseAp": 55,
+      "essenceFamily": "water"
+    },
+    "map11_rimux": {
+      "name": "水針のリムクス",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["blunt","fire"],
+      "resist": ["pierce","earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"★","fear":"△","charm":"×"},
+      "profiles": {
+        "5": {"level":42,"hp":3082,"str":1032,"mag":1720,"def":53,"res":67,"spd":269,"mp":29,"actionCount":1},
+        "7": {"level":62,"hp":5632,"str":2114,"mag":3523,"def":85,"res":101,"spd":354,"mp":44,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"水針","kind":"attack","type":"magic","element":"water","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"鋭い針口","kind":"attack","type":"magic","element":"pierce","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"水針の雨","kind":"attack","type":"magic","element":"water","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 93,
+      "baseAp": 22,
+      "essenceFamily": "wing_bug"
+    },
+    "map11_vermil": {
+      "name": "血絹のヴェルミル",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["blunt"],
+      "resist": ["pierce","earth"],
+      "strongWeak": ["fire"],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"△","charm":"×"},
+      "profiles": {"6":{"level":57,"hp":4643,"str":2913,"mag":1806,"def":92,"res":70,"spd":325,"mp":31,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"絹糸斬り","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "絹針",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"bleed","rate":0.29}],
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "絡み糸",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"bind","rate":0.22}],
+          "maxUses": 1
+        }
+      ],
+      "baseExp": 145,
+      "baseAp": 34,
+      "essenceFamily": "wing_bug"
+    },
+    "map11_galdira": {
+      "name": "裂根のガルディラ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["fire","slash"],
+      "resist": ["earth","water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"◎","bind":"×"},
+      "profiles": {"6":{"level":56,"hp":4217,"str":2647,"mag":1641,"def":92,"res":70,"spd":295,"mp":31,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"根の棘","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "岩根の刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"bleed","rate":0.29}],
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "縛り根",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"bind","rate":0.22}],
+          "maxUses": 1
+        }
+      ],
+      "baseExp": 131,
+      "baseAp": 30,
+      "essenceFamily": "life"
+    },
+    "map11_narvi": {
+      "name": "流鰭のナーヴィ",
+      "types": ["aquatic"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["thunder"],
+      "resist": ["water","ice"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"△","freeze":"×"},
+      "profiles": {"7":{"level":65,"hp":5046,"str":3357,"mag":2082,"def":101,"res":85,"spd":371,"mp":35,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"水流突進","kind":"attack","type":"physical","element":"water","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"鰭の刃","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"激流","kind":"attack","type":"physical","element":"water","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 159,
+      "baseAp": 38,
+      "essenceFamily": "water"
+    },
+    "map11_polune": {
+      "name": "弾種のポルーネ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["fire"],
+      "resist": ["earth","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"△","bind":"×"},
+      "profiles": {"8":{"level":74,"hp":6880,"str":4160,"mag":2579,"def":120,"res":95,"spd":396,"mp":41,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"種弾","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"穿ち種","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"種子散弾","kind":"attack","type":"physical","element":"earth","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 207,
+      "baseAp": 49,
+      "essenceFamily": "life"
+    },
+    "map11_shelva": {
+      "name": "綿壁のシェルバ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["fire"],
+      "resist": ["water"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"blind":"◎","stun":"◎","bind":"×"},
+      "profiles": {
+        "8": {"level":73,"hp":8454,"str":4260,"mag":2641,"def":105,"res":152,"spd":369,"mp":41,"actionCount":2},
+        "9": {"level":83,"hp":10506,"str":5181,"mag":3212,"def":124,"res":222,"spd":402,"mp":43,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"綿殻打ち","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"綿光の閃き","kind":"attack","type":"physical","element":"light","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "綿壁の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 212,
+      "baseAp": 50,
+      "essenceFamily": "life"
+    },
+    "map11_zelios": {
+      "name": "玻膜のゼリオス",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["thunder"],
+      "resist": ["water"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"◎","stun":"△","bleed":"×"},
+      "profiles": {
+        "9": {"level":82,"hp":10752,"str":3182,"mag":5303,"def":124,"res":222,"spd":411,"mp":54,"actionCount":2},
+        "10": {"level":92,"hp":14148,"str":3741,"mag":6236,"def":138,"res":206,"spd":452,"mp":55,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"水泡打ち","kind":"attack","type":"magic","element":"water","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"屈折光","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "玻膜の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 228,
+      "baseAp": 53,
+      "essenceFamily": "water"
+    },
+    "map11_milga": {
+      "name": "逆鱗のミルガ",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["light"],
+      "resist": ["fire"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"blind":"◎","stun":"△","confusion":"×"},
+      "profiles": {
+        "9": {"level":87,"hp":9768,"str":4817,"mag":2987,"def":124,"res":222,"spd":373,"mp":43,"actionCount":2},
+        "10": {"level":97,"hp":12852,"str":5664,"mag":3512,"def":138,"res":206,"spd":411,"mp":44,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"闇の爪","kind":"attack","type":"physical","element":"dark","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"逆鱗砕き","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"影の突進","kind":"attack","type":"physical","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 208,
+      "baseAp": 49,
+      "essenceFamily": "dark"
+    },
+    "map11_rugmea": {
+      "name": "双生のルグメア",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["light"],
+      "resist": ["dark","blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"◎","confusion":"×"},
+      "profiles": {"10":{"level":96,"hp":13176,"str":5807,"mag":3600,"def":188,"res":124,"spd":421,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"水牙","kind":"attack","type":"physical","element":"water","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"岩殻突き","kind":"attack","type":"physical","element":"earth","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"双頭の波","kind":"attack","type":"physical","element":"water","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 228,
+      "baseAp": 54,
+      "essenceFamily": "dark"
+    },
+    "map11_phirock": {
+      "name": "環胞のフィロック",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["earth"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"silence":"◎","fear":"△","bleed":"×"},
+      "profiles": {"10":{"level":95,"hp":11250,"str":3570,"mag":5950,"def":124,"res":162,"spd":474,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"電弧","kind":"attack","type":"magic","element":"thunder","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"旋風","kind":"attack","type":"magic","element":"wind","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"雷の輪","kind":"attack","type":"magic","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 234,
+      "baseAp": 55,
+      "essenceFamily": "water"
+    },
+    "map11_carnos": {
+      "name": "節翼のカルノス",
+      "types": ["insect"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["blunt"],
+      "resist": ["pierce","earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"△","charm":"×"},
+      "profiles": {"10":{"level":94,"hp":10829,"str":6093,"mag":3778,"def":162,"res":124,"spd":534,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"斬脚","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"枝翼の風","kind":"attack","type":"physical","element":"wind","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"斬り払い","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 240,
+      "baseAp": 56,
+      "essenceFamily": "wing_bug"
+    },
+    "map11_grave": {
+      "name": "外殻蟹グラーヴ",
+      "types": ["aquatic"],
+      "role": "bounty",
+      "tactic": "護衛",
+      "weak": ["blunt"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {"blind":"△","stun":"△","freeze":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"5":{"level":49,"hp":25400,"str":2270,"mag":1410,"def":93,"res":67,"spd":208,"mp":44,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"泡弾","kind":"attack","type":"physical","element":"water","targets":1,"power":0.97,"weight":36,"mp":0,"cooldown":0},
+        {"id":"signature","name":"大鋏打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "外殻の大波",
+          "kind": "charge",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {
+          "id": "ward",
+          "name": "甲殻の構え",
+          "kind": "buff",
+          "stat": "def",
+          "type": "physical",
+          "targets": "self",
+          "rate": 0.16,
+          "turns": 2,
+          "weight": 11,
+          "mp": 3,
+          "cooldown": 3,
+          "maxUses": 1
+        },
+        {
+          "id": "guard",
+          "name": "大鋏の護り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 12,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 277,
+      "baseAp": 63,
+      "essenceFamily": "water"
+    },
+    "map11_luvora": {
+      "name": "脈水の主ルヴォラ",
+      "types": ["aquatic"],
+      "role": "boss",
+      "tactic": "魔法",
+      "weak": ["thunder"],
+      "resist": ["ice"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {"silence":"△","fear":"△","freeze":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"7":{"level":70,"hp":42100,"str":2100,"mag":3740,"def":91,"res":125,"spd":292,"mp":67,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"水槍","kind":"attack","type":"magic","element":"water","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"脈流砲","kind":"attack","type":"magic","element":"water","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "怒涛の逆流",
+          "kind": "charge",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"水の散弾","kind":"attack","type":"magic","element":"water","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 990,
+      "baseAp": 80,
+      "essenceFamily": "water"
+    },
+    "map11_gloria": {
+      "name": "捕食花グロリア",
+      "types": ["plant"],
+      "role": "bounty",
+      "tactic": "重戦士",
+      "weak": ["fire"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {"blind":"△","stun":"△","bind":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"8":{"level":79,"hp":46500,"str":4430,"mag":2610,"def":137,"res":107,"spd":318,"mp":54,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"蜜の水弾","kind":"attack","type":"physical","element":"water","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"捕食の牙","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "捕食花の大潮",
+          "kind": "charge",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"棘の雨","kind":"attack","type":"physical","element":"pierce","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 650,
+      "baseAp": 149,
+      "essenceFamily": "life"
+    },
+    "map11_meltina": {
+      "name": "培養花メルティナ",
+      "types": ["plant"],
+      "role": "midboss",
+      "tactic": "支援",
+      "weak": ["fire"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {"silence":"△","fear":"△","bind":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"10":{"level":98,"hp":42600,"str":2850,"mag":4680,"def":131,"res":151,"spd":421,"mp":72,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"培養液","kind":"attack","type":"magic","element":"water","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"水の花弁","kind":"attack","type":"magic","element":"water","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "開花の奔流",
+          "kind": "charge",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {
+          "id": "ward",
+          "name": "培養の光",
+          "kind": "buff",
+          "stat": "mag",
+          "type": "magic",
+          "targets": "self",
+          "rate": 0.16,
+          "turns": 2,
+          "weight": 11,
+          "mp": 3,
+          "cooldown": 3,
+          "maxUses": 1
+        }
+      ],
+      "baseExp": 490,
+      "baseAp": 72,
+      "essenceFamily": "life"
+    },
+    "map11_centra": {
+      "name": "生命の融合母体セントラ",
+      "types": ["amorphous"],
+      "role": "boss",
+      "tactic": "重戦士",
+      "weak": ["ice"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["fire"],
+      "statusAffinity": {"blind":"△","stun":"△","bleed":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"10":{"level":100,"hp":69200,"str":5680,"mag":3990,"def":177,"res":151,"spd":422,"mp":81,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"火炎の腕","kind":"attack","type":"physical","element":"fire","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"圧水撃","kind":"attack","type":"physical","element":"water","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "融合の業火",
+          "kind": "charge",
+          "type": "physical",
+          "element": "fire",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"熱水の波","kind":"attack","type":"physical","element":"water","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 1900,
+      "baseAp": 135,
+      "essenceFamily": "water"
+    }
+  },
+  "namedItems": [
+    ["map11_rimux","normal","charm_t10","map11_named_rimux_charm","水針のお守り",{"HIT":6}],
+    ["map11_vermil","normal","cloak_t12","map11_named_vermil_cloak","血絹の外套",{"VS_STATUS:bleed":12}],
+    ["map11_narvi","normal","dagger_t14","map11_named_narvi_dagger","流鰭の短剣",{"FIRST_SPD":9}],
+    ["map11_polune","normal","bow_t16","map11_named_polune_bow","弾種の弓",{"HIT":7}],
+    ["map11_zelios","normal","bracelet_t18","map11_named_zelios_bracelet","玻膜の腕輪",{"RES":12}],
+    ["map11_carnos","normal","ring_t20","map11_named_carnos_ring","節翼の指輪",{"ELEM_RES:wind":12}],
+    ["map11_grave","bounty","great_shield_t5","map11_named_grave_great_shield","外殻蟹の大盾",{"ELEM_RES:water":15}],
+    ["map11_luvora","boss","staff_t14","map11_named_luvora_staff","脈水の杖",{"TYPE_BONUS:aquatic":12}],
+    ["map11_gloria","bounty","spear_t16","map11_named_gloria_spear","捕食花の棘槍",{"TYPE_BONUS:plant":12}],
+    ["map11_meltina","midboss","necklace_t20","map11_named_meltina_necklace","培養花の首飾り",{"ELEM_RES:water":12}],
+    ["map11_centra","boss","heavy_body_t20","map11_named_centra_heavy_body","融合母体の重鎧",{"ELEM_RES:fire":15}]
+  ]
+}

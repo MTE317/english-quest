@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=mirage-1';
+import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=vena-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -26,6 +26,8 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
       : region === 7 && s.id === 'map_stone_10' ? { ...s, x: 0 }
       : region === 8 && s.id === 'map_stone_8' ? { ...s, x: 1, y: 0 }
       : region === 8 && s.id === 'map_stone_7' ? { ...s, x: 0, y: 4 }
+      : region === 11 && s.id === 'map_stone_11' ? { ...s, x: 1, y: 0 }
+      : region === 11 && s.id === 'map_stone_16' ? { ...s, x: 2, y: 3 }
       : region === 10 && s.id === 'map_stone_10' ? { ...s, x: 1, y: 0 }
       : region === 10 && s.id === 'map_stone_13' ? { ...s, x: 0, y: 1 }
       : region === 9 && s.id === 'map_stone_9' ? { ...s, x: 1, y: 0 }

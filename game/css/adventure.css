@@ -385,6 +385,12 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-map10-twin-temple { --scene: url('../art/map10-twin-temple.webp'); }
 .scene-map10-fairy-grove { --scene: url('../art/map10-fairy-grove.webp'); }
 .scene-map10-sword-palace { --scene: url('../art/map10-sword-palace.webp'); }
+.scene-map11-pulsing-shell { --scene: url('../art/map11-pulsing-shell.webp'); }
+.scene-map11-vein-corridor { --scene: url('../art/map11-vein-corridor.webp'); }
+.scene-map11-tidal-tunnel { --scene: url('../art/map11-tidal-tunnel.webp'); }
+.scene-map11-predator-house { --scene: url('../art/map11-predator-house.webp'); }
+.scene-map11-magic-wall { --scene: url('../art/map11-magic-wall.webp'); }
+.scene-map11-genesis-chamber { --scene: url('../art/map11-genesis-chamber.webp'); }
 .scene-map9-drift-beach { --scene: url('../art/map9-drift-beach.webp'); }
 .scene-map9-tidal-canal { --scene: url('../art/map9-tidal-canal.webp'); }
 .scene-map9-sky-isles { --scene: url('../art/map9-sky-isles.webp'); }
@@ -433,6 +439,12 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map10-twin-temple,
   .scene-map10-fairy-grove,
   .scene-map10-sword-palace,
+  .scene-map11-pulsing-shell,
+  .scene-map11-vein-corridor,
+  .scene-map11-tidal-tunnel,
+  .scene-map11-predator-house,
+  .scene-map11-magic-wall,
+  .scene-map11-genesis-chamber,
   .scene-map9-drift-beach,
   .scene-map9-tidal-canal,
   .scene-map9-sky-isles,
