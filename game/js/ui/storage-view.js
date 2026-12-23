@@ -69,7 +69,7 @@ export function storageView(data, game, state, { onProtect } = {}) {
         effects.length ? el('div', { class: 'small' }, effects) : null,
         entry.gear && entry.def && data.balance?.loot_refresh?.active === true ? equipmentJobList(data,entry.def,game) : null,
         entry.gear && onProtect && data.balance?.job_change?.gold_unlock?.active === true
-          ? el('a',{href:'index.html?facility=temple&tab=unlock'},'神殿でジョブ解放・転職') : null);
+          ? el('a',{href:'index.html?facility=temple'},'神殿で転職') : null);
     }
     let filteredEntries = [];
     function drawPage(focusPage) {

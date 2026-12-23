@@ -1,13 +1,9 @@
-import { jobSpecialtyView } from './job-specialties-view.js?v=affix-transfer-1';
 import { MANA_RATIO, manaExchangeStars, exchangeMana } from '../mana.js?v=gear12-1';
 import { manaMaterialId } from '../drop-refresh-materials.js?v=gear12-1';
 import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js?v=gear12-1';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
 import { enchantView } from './enchant-view.js?v=crystal-reforge-1';
-import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
-import { availableJobs } from '../growth.js?v=gear12-1';
-import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?v=rarity-release-1';
 import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=gear12-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=enchant-b-1';
@@ -27,7 +23,6 @@ import { gearAffixValue, gearFixedEffects, makeGear, SLOTS, SLOT_LABEL } from '.
 import { equipmentDetails, itemShopView } from './town-shops.js?v=gear12-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=crystal-reforge-1';
-import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=town-recovery-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=gear12-1';
 import { availableStones, starStonePlan, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=gear12-1';
@@ -941,134 +936,4 @@ export function workshopView(data, g, act, rng, selection) {
 
   redraw();
   return deck;
-}
-
-export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIcon('temple')) {
-  if (data.arenaJobProgression) return [
-    heading('解放済み ' + availableJobs(data,g).length + ' / ' + data.jobs.filter(job=>job.skillsReady!==false).length),
-    el('p',{class:'small muted'},'新しいジョブは闘技場の初回勝利で解放されます。'),
-    el('a',{href:'challenge.html',class:'btn'},'闘技場へ'),
-  ];
-  if (goldJobUnlockActive(data)) {
-    const opened = new Set(availableJobs(data, g).map(job => job.id));
-    const jobs = goldJobCandidates(data);
-    const selected = jobs.find(job => job.id === selection.job) ?? jobs[0];
-    const detail = el('section', { class: 'shop-detail', 'aria-label': 'ジョブの解放条件' });
-    const nodes = new Map();
-    function choose(job) {
-      selection.job = job.id;
-      for (const [id, node] of nodes) node.setAttribute('aria-pressed', String(id === job.id));
-      const fee = goldJobUnlockFee(data, job.id);
-      const label = fee.toLocaleString('ja-JP') + ' G';
-      render(detail, el('header', {}, jobIcon(job), heading(job.name)),
-        el('p', { class: 'shop-description' }, job.role),
-        jobSpecialtyView(data, job),
-        el('p', {}, job.tier === 'legendary' ? '伝説職' : '追加職'),
-        opened.has(job.id) ? el('p', {}, '解放済み') :
-          btn('解放する（' + label + '）', () => act(game => unlockJob(data, game, job.id)), g.gold < fee),
-        !opened.has(job.id) && g.gold < fee ? el('p', { class: 'error small' }, 'ゴールドが足りません。') : null);
-    }
-    const grid = el('div', { class: 'shop-grid temple-job-grid', role: 'group', 'aria-label': '解放するジョブ' },
-      jobs.map(job => {
-        const status = opened.has(job.id) ? '解放済み' : goldJobUnlockFee(data, job.id).toLocaleString('ja-JP') + ' G';
-        const node = el('button', {type:'button', class:'shop-slot', 'aria-pressed':'false',
-          'aria-label': job.name + '、' + status, onclick: () => choose(job)},
-          el('span', {class:'shop-item-icon','aria-hidden':'true'}, jobIcon(job)),
-          el('span', {class:'shop-slot-name'}, job.name),
-          el('span', {class:'shop-slot-count'}, status));
-        nodes.set(job.id, node);
-        return node;
-      }));
-    if (selected) choose(selected);
-    return [heading('ジョブ解放 ' + opened.size + ' / ' + data.jobs.filter(job => job.skillsReady !== false).length),
-      el('p', {class:'small muted'}, '基本職は初期解放済み。追加職・伝説職はランクや素材に関係なく、ゴールドで1職ずつパーティー共通で解放できます。'),
-      el('p', {}, '所持金：' + g.gold.toLocaleString('ja-JP') + ' G'),
-      selected ? el('div', {class:'shop-layout'}, grid, detail) : null];
-  }
-  const rules = [...data.jobUnlocks.values()].filter(rule => {
-    const job = data.jobsById.get(rule.job_id);
-    return job && job.skillsReady !== false;
-  });
-  const openedJobs = new Set(availableJobs(data, g).map(job => job.id));
-  const rankCandidates = new Set(rankJobCandidates(data, g).map(job => job.id));
-  const requiredRank = rule => rankForFacilityLevel(data, Number(rule.temple_level))?.id;
-  const advanced = rules.filter(rule => data.jobsById.get(rule.job_id)?.tier === 'legendary');
-  const renderUnlock = (rule) => {
-    const job = data.jobsById.get(rule.job_id);
-    const name = job.name;
-    if (openedJobs.has(rule.job_id)) return el('p', {}, `${name} ・ 解放済み`);
-    if (rule.method === '討伐報告' || rule.method === '未定') return null; // 解放方法が決まるまで一覧に出さない
-    if (rule.method === '初期') {
-      const offering = rankJobOfferingQuote(data, g, job.id);
-      if (!offering?.eligible) return el('p', {}, offering
-        ? `冒険者ランク${requiredRank(rule)}から納品できます。` : `${name} ・ 冒険者ランク${requiredRank(rule)}で解放`);
-      const { star, count, stock } = offering;
-      const ready = stock.owned >= count;
-      return el('div', {}, el('p', {}, `${basicMaterialLabel(data,star)}${data.balance?.loot_refresh?.active ? '' : '（種類不問）'}×${count} ／ 所持${stock.owned}個`),
-        ready ? el('p', { class: 'small' }, materialPaymentText(data, basicMaterialPayment(stock, count))) : null,
-        btn('素材を納品して解放', () => act(game => unlockJob(data, game, job.id)), !ready));
-    }
-    if (rule.method === '発見') {
-      const progress = jobDiscoveryProgress(data, g, rule.job_id);
-      const dungeon = data.dungeons.get(progress.dungeonId);
-      return el('div', { class: 'panel small' }, el('strong', {}, name),
-        el('p', {}, `発見先：${dungeon?.name ?? progress.dungeonId}`),
-        el('p', {}, progress.guarantee == null
-          ? `ボス撃破時に確率で発見・現在${progress.clears}回踏破`
-          : `${progress.guarantee}回踏破までに発見・現在${progress.clears}回踏破`),
-        progress.guarantee != null && progress.clears + 1 >= progress.guarantee
-          ? el('p', { class: 'muted' }, '次の踏破で確定して発見します。') : null);
-    }
-    if (rule.method !== '素材') return el('p', {}, `${name} ・ ダンジョンで発見`);
-    const concealed = job.tier === 'legendary';
-    if (concealed && !offeringRevealed(data, g, rule)) return null;
-    const requirements = parseAmounts(rule.materials);
-    const materials = requirements.map(({ id, count }) => {
-      const known = !concealed || g.discoveredMaterials?.[id] || g.storage.materials[id] > 0;
-      return known ? `${data.materials.get(id)?.name ?? id} ×${count}` : '？？？';
-    }).join('、');
-    const ready = requirements.every(({ id, count }) => (g.storage.materials[id] ?? 0) >= count);
-    return el('div', {}, el('p', {}, `${concealed ? '未知の儀式' : name} ・ ${materials}`),
-      el('button', { disabled: !ready, onclick: () => act(game => unlockJob(data, game, rule.job_id)) }, '素材を捧げて解放'));
-  };
-  const offerings = advanced.map(renderUnlock).filter(Boolean);
-  const midRules = rules.filter(rule => data.jobsById.get(rule.job_id)?.tier === 'additional');
-  const selected = midRules.find(rule => rule.job_id === selection.job) ?? midRules[0];
-  const detail = el('section', { class: 'shop-detail', 'aria-label': '追加ジョブの解放条件' });
-  const nodes = new Map();
-  function choose(rule) {
-    selection.job = rule.job_id;
-    const job = data.jobsById.get(rule.job_id);
-    for (const [id, node] of nodes) node.setAttribute('aria-pressed', String(id === rule.job_id));
-    render(detail,
-      el('header', {}, jobIcon(job), heading(job.name)),
-      el('p', { class: 'shop-description' }, job.role),
-        jobSpecialtyView(data, job),
-      renderUnlock(rule));
-  }
-  const grid = el('div', { class: 'shop-grid temple-job-grid', role: 'group', 'aria-label': '解放する追加ジョブ' },
-    midRules.map(rule => {
-      const job = data.jobsById.get(rule.job_id);
-      const status = openedJobs.has(job.id) ? '解放済み' : rankCandidates.has(job.id) && rankJobOffering(data, job.id) ? '素材を納品'
-        : rule.method === '初期' ? `ランク${requiredRank(rule)}`
-          : rule.method === '素材' ? '素材で解放' : '冒険で発見';
-      const node = el('button', {
-        type: 'button', class: 'shop-slot', 'aria-pressed': 'false',
-        'aria-label': `${job.name}、${status}`,
-        onclick: () => choose(rule),
-      }, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, jobIcon(job)),
-      el('span', { class: 'shop-slot-name' }, job.name),
-      el('span', { class: 'shop-slot-count' }, status));
-      nodes.set(job.id, node);
-      return node;
-    }));
-  if (selected) choose(selected);
-  return [
-    heading('追加ジョブの解放'),
-    midRules.some(rule => rankJobOffering(data, rule.job_id))
-      ? el('p', { class: 'small muted' }, '素材の納品は1職につきパーティーで1回です。解放した職へはジョブチェンジから転職できます。') : null,
-    selected ? el('div', { class: 'shop-layout' }, grid, detail)
-      : el('p', { class: 'muted small' }, '現在、解放できる追加ジョブはありません。'),
-    offerings.length ? panel('神殿の儀式', offerings) : null,
-  ];
 }

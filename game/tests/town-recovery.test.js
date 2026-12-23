@@ -112,10 +112,14 @@ test('町で転職・装備・最大値を変更した後も、新しい上限�
   assertRecovered(game);
 });
 
-test('施設の現行UIに宿泊と有料治療の操作がなく、ジョブの窓口は残る', () => {
+test('施設の現行UIに宿泊と有料治療の操作がなく、神殿は転職画面に一本化されている', () => {
   const source = readFileSync(new URL('../js/pages/town-page.js', import.meta.url), 'utf8');
   assert.doesNotMatch(source, /stayInn|reviveCost|cureAtTemple|townRecoveryQuote|function inn\(/);
-  assert.match(source, /\['jobs', 'ジョブチェンジ'\]/);
-  assert.match(source, /\['unlock', 'ジョブ解放'\]/);
+  assert.match(source, /detail: 'ジョブチェンジ', show: temple/);
+  assert.match(source, /転職する仲間/);
+  assert.doesNotMatch(source, /templeTab|templeExtras|ジョブ解放/);
+  const inventory = readFileSync(new URL('../js/ui/storage-view.js', import.meta.url), 'utf8');
+  assert.ok(inventory.includes("href:'index.html?facility=temple'"));
+  assert.doesNotMatch(inventory, /tab=unlock/);
   assert.match(source, /facilityParam === 'inn' \? 'habitat'/);
 });

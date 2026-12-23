@@ -80,8 +80,7 @@ body:has(.guild-view) {
   --accent: #f4cc87;
 }
 
-/* 神殿：窓口を横並びにし、仲間とジョブを画像から選ぶ。 */
-.quest-ui .temple-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* 神殿で仲間とジョブを画像から選ぶ。 */
 .temple-members {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

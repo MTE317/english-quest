@@ -2,7 +2,7 @@ import {resolveF2} from './f2.js';
 import { equippedUltimateIds, ultimateSlotLimit } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { rankForFacilityLevel } from './facilities.js';
-import { jobMaterials } from './job-materials.js?v=temple-1';
+import { jobMaterials } from './job-materials.js?v=personal-temple-1';
 import { arenaJobsActive } from './arena-jobs.js?v=job-arena-2';
 import { goldJobUnlockActive, rankJobCandidates, rankJobOffering } from './temple.js?v=town-recovery-1';
 import { retuneSkill } from './skill-rulebook.js?v=mnd-healing-1';
