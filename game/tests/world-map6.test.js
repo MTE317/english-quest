@@ -92,7 +92,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94],[16,26,82],[17,30,101],[18,31,98],[19,21,63]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94],[16,26,82],[17,30,101],[18,31,98],[19,21,63],[20,28,84]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -142,7 +142,11 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===19?{
+  assert.deepEqual(Object.fromEntries(named),region===20?{
+    map20_named_luque_ring:.05,map20_named_grasel_great_shield:.05,map20_named_avel_charm:.05,
+    map20_named_oldra_sword:.05,map20_named_xenova_dagger:1,map20_named_arachno_bow:.45,
+    map20_named_ornesia_tome:.65,map20_named_elnagis_cloak:.65
+  }:region===19?{
     map19_named_gald_bracelet:.05,map19_named_serik_spear:.05,map19_named_reiva_cloak:.05,
     map19_named_galvis_heavy_body:1,map19_named_regva_sword:.65,map19_named_sein_spear:.65,
     map19_named_dolk_great_shield:.65,map19_named_verdi_charm:.65,
@@ -277,7 +281,9 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===19?[
+  for(const [key,floors,prize,itemId] of region===20?[
+    ['121',[2,4],120000,'map20_named_xenova_dagger']
+  ]:region===19?[
     ['117',[2,4],160000,'map19_named_galvis_heavy_body']
   ]:region===18?[
     ['111',[2,4],120000,'map18_named_rigva_sword'],['114',[2,4],160000,'map18_named_vernas_staff']
@@ -603,7 +609,8 @@ test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫・�
     ['110','map17_yuric','map17_iltia',.18], ['110','map17_ilmera',null,.10],
     ['112','map18_morgan','map18_zalva',.16], ['112','map18_zalvan','map18_dolve',.12],
     ['115','map18_volmea','map18_olmea',.14],
-    ['117','map19_alda','map19_volde',.16], ['118','map19_verdi','map19_regva',.12]
+    ['117','map19_alda','map19_volde',.16], ['118','map19_verdi','map19_regva',.12],
+    ['123','map20_lunea','map20_argna',.16]
   ]) {
     const game = fresh();
     const dungeonId = worldNode(data,key).id;
@@ -1309,7 +1316,7 @@ test('岩機の門と落界の石段はボス討伐後に竜底へ合流し、�
       returnToTown(data,s);
       const saved=new GameSession({storage});
       assert.ok(saved.game.worldJourney.stones.includes('map_stone_20'));
-      assert.deepEqual(entry(saved.game,'map_stone_20'),[]);
+      assert.deepEqual(entry(saved.game,'map_stone_20'),['120']);
     }else{
       assert.equal(s.run.dungeonId,'map16_shadow_depths');
       clear(s);
@@ -1579,5 +1586,87 @@ test('陣地は人型のみ、戦砦の通常敵は全員斬撃持ち。銀弓�
     assert.equal(a.star,11);
     assert.equal(b.star,12);
     assert.ok(a.lv<=110 && b.lv>110 && a.maxHp<b.maxHp);
+  }
+});
+
+test('岩機の門から星屑の漂域へ入り、3方向とも別々に踏破・帰還して入場した地点だけ再訪できる',()=>{
+  for(const [direction,key,boss] of [['left','121',null],['forward','122','map20_ornesia'],['right','123','map20_elnagis']]){
+    const {session:s,storage}=begin('102');
+    assert.deepEqual(entry(s.game,'map_stone_20'),[]);
+    clear(s);
+    const stone=go(s,'left').stoneId;
+    enterWorldFrontier(data,s,'map20_stardust_drift',s.run.worldVisit);
+    clear(s);
+    assert.deepEqual(entry(s.game,stone),['120']);
+    go(s,direction);
+    const node=worldNode(data,key);
+    assert.equal(s.run.dungeonId,node.id);
+    assert.deepEqual(node.exits,[]);
+    assert.equal(node.bossId,boss);
+    clear(s);
+    if(boss)assert.equal(s.game.catalog.defeats[boss],1);
+    returnToTown(data,s);
+    const saved=new GameSession({storage});
+    assert.deepEqual(entry(saved.game,stone),['120',key]);
+    assert.equal(saved.game.cleared[node.id],1);
+  }
+});
+
+test('虚星の深奥は5戦目の中ボス撃破後に6戦目から再開し、9戦目の勝利で踏破する',()=>{
+  const {session:s,storage}=begin('122');
+  const node=worldNode(data,'122');
+  for(let i=1;i<=5;i++){
+    startNextBattle(data,s);
+    if(i===5)assert.deepEqual(s.run.battle.enemies.map(e=>[e.monsterId,dropRefreshRole(data,e)]),[['map20_arachno','midboss']]);
+    win(s);
+  }
+  const resumed=new GameSession({storage});
+  normalizeGame(data,resumed.game,resumed.run);
+  assert.equal(resumed.run.floor,6);
+  assert.equal(resumed.game.catalog.defeats.map20_arachno,1);
+  for(let i=6;i<=9;i++){
+    assert.ok(!resumed.run.bossDefeated && !resumed.game.cleared[node.id]);
+    startNextBattle(data,resumed);
+    if(i===9)assert.deepEqual(resumed.run.battle.enemies.map(e=>[e.monsterId,dropRefreshRole(data,e)]),[['map20_ornesia','boss']]);
+    win(resumed);
+  }
+  assert.equal(resumed.run.state,'cleared');
+  assert.equal(resumed.game.cleared[node.id],1);
+});
+
+test('星巣は賞金首も異形、竜域は全員が無属性攻撃を持つ竜。最終竜は全技が無属性',()=>{
+  for(const {id} of worldNode(data,'121').habitat)assert.deepEqual(data.monsters.get(id).types,['aberration']);
+  const node=worldNode(data,'123');
+  assert.equal(node.battles,8);
+  for(const {id} of node.habitat){
+    const m=data.monsters.get(id);
+    assert.deepEqual(m.types,['dragon']);
+    assert.ok(m.skillProfile.skills.some(a=>a.element==='none'),id);
+  }
+  assert.ok(data.monsters.get(node.bossId).skillProfile.skills.every(a=>a.element==='none'));
+});
+
+test('虚星の深奥は各通常編成に妨害役がいて混乱役は最大1体。単体の状態技は2巡目以降に各1回だけ',()=>{
+  const statuses=new Set();
+  for(const section of worldNode(data,'122').sections)for(const p of section.formation.patterns){
+    const skills=p.enemies.flatMap(id=>data.monsters.get(id).skillProfile.skills).filter(s=>s.status);
+    assert.ok(skills.length>0,p.id);
+    assert.ok(skills.filter(s=>s.status==='confusion').length<=1,p.id);
+    for(const skill of skills){
+      statuses.add(skill.status);
+      assert.equal(skill.targets,1);
+      assert.equal(skill.maxUses,1);
+      assert.equal(skill.when.targetLacks,skill.status);
+      assert.ok(skill.when.fromRound>=2);
+    }
+  }
+  assert.deepEqual(statuses,new Set(['fear','confusion','weaken']));
+  assert.equal(data.statusEffects.get('weaken').kind,'mp_drain');
+  const pin={};
+  pinEnemyStatPreview(data,pin);
+  const live=worldDataForRun(data,pin);
+  for(const id of ['map20_ishel','map20_balgoa']){
+    const [a,b]=live.monsters.get(id).dungeons.map(dungeonId=>makeEnemy(live,id,{dungeonId}));
+    assert.ok(a.lv<=110 && b.lv>110 && b.maxHp>a.maxHp);
   }
 });

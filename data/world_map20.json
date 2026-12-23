@@ -1,0 +1,857 @@
+{
+  "icon": "🌌",
+  "entryStone": "map_stone_20",
+  "entries": ["120"],
+  "nodes": [
+    {
+      "key": "120",
+      "id": "map20_stardust_drift",
+      "region": 20,
+      "name": "星屑の漂域",
+      "rank": 11,
+      "source": "crystal_hollow",
+      "level": 105,
+      "x": 1,
+      "y": 1,
+      "battles": 4,
+      "exits": [{"direction":"left","to":"121"},{"direction":"forward","to":"122"},{"direction":"right","to":"123"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "120a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map20_egul","map20_luque","map20_zelnak","map20_ishel"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":43,"2":57},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"120a-1","count":1,"weight":11,"enemies":["map20_egul"],"seasonal_variants":{}},
+              {"id":"120a-2","count":1,"weight":11,"enemies":["map20_luque"],"seasonal_variants":{}},
+              {"id":"120a-3","count":1,"weight":11,"enemies":["map20_zelnak"],"seasonal_variants":{}},
+              {"id":"120a-4","count":1,"weight":10,"enemies":["map20_ishel"],"seasonal_variants":{}},
+              {"id":"120a-5","count":2,"weight":10,"enemies":["map20_egul","map20_zelnak"],"seasonal_variants":{}},
+              {"id":"120a-6","count":2,"weight":10,"enemies":["map20_egul","map20_luque"],"seasonal_variants":{}},
+              {"id":"120a-7","count":2,"weight":10,"enemies":["map20_egul","map20_ishel"],"seasonal_variants":{}},
+              {"id":"120a-8","count":2,"weight":9,"enemies":["map20_luque","map20_zelnak"],"seasonal_variants":{}},
+              {"id":"120a-9","count":2,"weight":9,"enemies":["map20_luque","map20_ishel"],"seasonal_variants":{}},
+              {"id":"120a-10","count":2,"weight":9,"enemies":["map20_zelnak","map20_ishel"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "120b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map20_luque","map20_valme","map20_zelnak","map20_ishel"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":43,"2":57},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"120b-1","count":1,"weight":11,"enemies":["map20_luque"],"seasonal_variants":{}},
+              {"id":"120b-2","count":1,"weight":11,"enemies":["map20_valme"],"seasonal_variants":{}},
+              {"id":"120b-3","count":1,"weight":11,"enemies":["map20_zelnak"],"seasonal_variants":{}},
+              {"id":"120b-4","count":1,"weight":10,"enemies":["map20_ishel"],"seasonal_variants":{}},
+              {"id":"120b-5","count":2,"weight":10,"enemies":["map20_luque","map20_valme"],"seasonal_variants":{}},
+              {"id":"120b-6","count":2,"weight":10,"enemies":["map20_valme","map20_zelnak"],"seasonal_variants":{}},
+              {"id":"120b-7","count":2,"weight":10,"enemies":["map20_valme","map20_ishel"],"seasonal_variants":{}},
+              {"id":"120b-8","count":2,"weight":9,"enemies":["map20_luque","map20_zelnak"],"seasonal_variants":{}},
+              {"id":"120b-9","count":2,"weight":9,"enemies":["map20_luque","map20_ishel"],"seasonal_variants":{}},
+              {"id":"120b-10","count":2,"weight":9,"enemies":["map20_zelnak","map20_ishel"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "121",
+      "id": "map20_alien_nest",
+      "region": 20,
+      "name": "異形の星巣",
+      "rank": 11,
+      "source": "crystal_hollow",
+      "level": 106,
+      "x": 0,
+      "y": 2,
+      "battles": 4,
+      "exits": [],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map20_xenova","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":120000,"rewardStar":11,"referenceId":"map20_grasel"}],
+      "sections": [
+        {
+          "id": "121a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map20_grasel","map20_nexa","map20_balgoa","map20_zelnak"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":43,"2":57},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"121a-1","count":1,"weight":11,"enemies":["map20_grasel"],"seasonal_variants":{}},
+              {"id":"121a-2","count":1,"weight":11,"enemies":["map20_nexa"],"seasonal_variants":{}},
+              {"id":"121a-3","count":1,"weight":11,"enemies":["map20_balgoa"],"seasonal_variants":{}},
+              {"id":"121a-4","count":1,"weight":10,"enemies":["map20_zelnak"],"seasonal_variants":{}},
+              {"id":"121a-5","count":2,"weight":10,"enemies":["map20_grasel","map20_balgoa"],"seasonal_variants":{}},
+              {"id":"121a-6","count":2,"weight":10,"enemies":["map20_grasel","map20_nexa"],"seasonal_variants":{}},
+              {"id":"121a-7","count":2,"weight":10,"enemies":["map20_grasel","map20_zelnak"],"seasonal_variants":{}},
+              {"id":"121a-8","count":2,"weight":9,"enemies":["map20_nexa","map20_balgoa"],"seasonal_variants":{}},
+              {"id":"121a-9","count":2,"weight":9,"enemies":["map20_nexa","map20_zelnak"],"seasonal_variants":{}},
+              {"id":"121a-10","count":2,"weight":9,"enemies":["map20_balgoa","map20_zelnak"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "121b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map20_nexa","map20_molvi","map20_egul","map20_zelnak"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":43,"2":57},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"121b-1","count":1,"weight":11,"enemies":["map20_nexa"],"seasonal_variants":{}},
+              {"id":"121b-2","count":1,"weight":11,"enemies":["map20_molvi"],"seasonal_variants":{}},
+              {"id":"121b-3","count":1,"weight":11,"enemies":["map20_egul"],"seasonal_variants":{}},
+              {"id":"121b-4","count":1,"weight":10,"enemies":["map20_zelnak"],"seasonal_variants":{}},
+              {"id":"121b-5","count":2,"weight":10,"enemies":["map20_nexa","map20_zelnak"],"seasonal_variants":{}},
+              {"id":"121b-6","count":2,"weight":10,"enemies":["map20_nexa","map20_molvi"],"seasonal_variants":{}},
+              {"id":"121b-7","count":2,"weight":10,"enemies":["map20_egul","map20_zelnak"],"seasonal_variants":{}},
+              {"id":"121b-8","count":2,"weight":9,"enemies":["map20_nexa","map20_egul"],"seasonal_variants":{}},
+              {"id":"121b-9","count":2,"weight":9,"enemies":["map20_molvi","map20_egul"],"seasonal_variants":{}},
+              {"id":"121b-10","count":2,"weight":9,"enemies":["map20_molvi","map20_zelnak"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "122",
+      "id": "map20_void_core",
+      "region": 20,
+      "name": "虚星の深奥",
+      "rank": 12,
+      "source": "crystal_hollow",
+      "level": 116,
+      "x": 1,
+      "y": 2,
+      "battles": 9,
+      "exits": [],
+      "bossId": "map20_ornesia",
+      "fixedBattles": {"5":{"id":"122-midboss","boss":"map20_arachno","label":"中ボス","enemies":["map20_arachno"],"displayOrder":["map20_arachno"]},"9":{"id":"122-boss","boss":"map20_ornesia","label":"地域ボス","enemies":["map20_ornesia"],"displayOrder":["map20_ornesia"]}},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "122a",
+          "floorNumbers": [1,2,3,4],
+          "battles": 4,
+          "pool": ["map20_orva","map20_zephir","map20_garev","map20_nemedis","map20_avel"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":46,"2":54},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"122a-1","count":1,"weight":10,"enemies":["map20_orva"],"seasonal_variants":{}},
+              {"id":"122a-2","count":1,"weight":9,"enemies":["map20_zephir"],"seasonal_variants":{}},
+              {"id":"122a-3","count":1,"weight":9,"enemies":["map20_garev"],"seasonal_variants":{}},
+              {"id":"122a-4","count":1,"weight":9,"enemies":["map20_nemedis"],"seasonal_variants":{}},
+              {"id":"122a-5","count":1,"weight":9,"enemies":["map20_avel"],"seasonal_variants":{}},
+              {"id":"122a-6","count":2,"weight":8,"enemies":["map20_orva","map20_garev"],"seasonal_variants":{}},
+              {"id":"122a-7","count":2,"weight":8,"enemies":["map20_zephir","map20_garev"],"seasonal_variants":{}},
+              {"id":"122a-8","count":2,"weight":8,"enemies":["map20_garev","map20_nemedis"],"seasonal_variants":{}},
+              {"id":"122a-9","count":2,"weight":8,"enemies":["map20_garev","map20_avel"],"seasonal_variants":{}},
+              {"id":"122a-10","count":2,"weight":8,"enemies":["map20_orva","map20_nemedis"],"seasonal_variants":{}},
+              {"id":"122a-11","count":2,"weight":7,"enemies":["map20_orva","map20_avel"],"seasonal_variants":{}},
+              {"id":"122a-12","count":2,"weight":7,"enemies":["map20_zephir","map20_nemedis"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "122b",
+          "floorNumbers": [6,7,8],
+          "battles": 3,
+          "pool": ["map20_garev","map20_nocte","map20_elegul","map20_ishel","map20_balgoa"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":46,"2":54},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"122b-1","count":1,"weight":16,"enemies":["map20_garev"],"seasonal_variants":{}},
+              {"id":"122b-2","count":1,"weight":15,"enemies":["map20_nocte"],"seasonal_variants":{}},
+              {"id":"122b-3","count":1,"weight":15,"enemies":["map20_elegul"],"seasonal_variants":{}},
+              {"id":"122b-4","count":2,"weight":8,"enemies":["map20_garev","map20_ishel"],"seasonal_variants":{}},
+              {"id":"122b-5","count":2,"weight":8,"enemies":["map20_nocte","map20_ishel"],"seasonal_variants":{}},
+              {"id":"122b-6","count":2,"weight":8,"enemies":["map20_elegul","map20_ishel"],"seasonal_variants":{}},
+              {"id":"122b-7","count":2,"weight":8,"enemies":["map20_garev","map20_balgoa"],"seasonal_variants":{}},
+              {"id":"122b-8","count":2,"weight":8,"enemies":["map20_nocte","map20_balgoa"],"seasonal_variants":{}},
+              {"id":"122b-9","count":2,"weight":7,"enemies":["map20_elegul","map20_balgoa"],"seasonal_variants":{}},
+              {"id":"122b-10","count":2,"weight":7,"enemies":["map20_garev","map20_elegul"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "123",
+      "id": "map20_dragon_expanses",
+      "region": 20,
+      "name": "無涯の竜域",
+      "rank": 12,
+      "source": "crystal_hollow",
+      "level": 116,
+      "x": 2,
+      "y": 2,
+      "battles": 8,
+      "exits": [],
+      "bossId": "map20_elnagis",
+      "fixedBattles": {"8":{"id":"123-boss","boss":"map20_elnagis","label":"地域ボス","enemies":["map20_elnagis"],"displayOrder":["map20_elnagis"]}},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "123a",
+          "floorNumbers": [1,2,3,4],
+          "battles": 4,
+          "pool": ["map20_argna","map20_verza","map20_zeld","map20_oldra","map20_lunea"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":46,"2":54},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"123a-1","count":1,"weight":12,"enemies":["map20_argna"],"seasonal_variants":{}},
+              {"id":"123a-2","count":1,"weight":12,"enemies":["map20_verza"],"seasonal_variants":{}},
+              {"id":"123a-3","count":1,"weight":11,"enemies":["map20_zeld"],"seasonal_variants":{}},
+              {"id":"123a-4","count":1,"weight":11,"enemies":["map20_oldra"],"seasonal_variants":{}},
+              {"id":"123a-5","count":2,"weight":8,"enemies":["map20_argna","map20_lunea"],"seasonal_variants":{}},
+              {"id":"123a-6","count":2,"weight":8,"enemies":["map20_verza","map20_lunea"],"seasonal_variants":{}},
+              {"id":"123a-7","count":2,"weight":8,"enemies":["map20_zeld","map20_lunea"],"seasonal_variants":{}},
+              {"id":"123a-8","count":2,"weight":8,"enemies":["map20_oldra","map20_lunea"],"seasonal_variants":{}},
+              {"id":"123a-9","count":2,"weight":8,"enemies":["map20_argna","map20_oldra"],"seasonal_variants":{}},
+              {"id":"123a-10","count":2,"weight":7,"enemies":["map20_verza","map20_oldra"],"seasonal_variants":{}},
+              {"id":"123a-11","count":2,"weight":7,"enemies":["map20_argna","map20_verza"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "123b",
+          "floorNumbers": [5,6,7],
+          "battles": 3,
+          "pool": ["map20_zeld","map20_granv","map20_lunea","map20_galdoras","map20_valzel"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":46,"2":54},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"123b-1","count":1,"weight":12,"enemies":["map20_zeld"],"seasonal_variants":{}},
+              {"id":"123b-2","count":1,"weight":12,"enemies":["map20_granv"],"seasonal_variants":{}},
+              {"id":"123b-3","count":1,"weight":11,"enemies":["map20_galdoras"],"seasonal_variants":{}},
+              {"id":"123b-4","count":1,"weight":11,"enemies":["map20_valzel"],"seasonal_variants":{}},
+              {"id":"123b-5","count":2,"weight":8,"enemies":["map20_zeld","map20_lunea"],"seasonal_variants":{}},
+              {"id":"123b-6","count":2,"weight":8,"enemies":["map20_granv","map20_lunea"],"seasonal_variants":{}},
+              {"id":"123b-7","count":2,"weight":8,"enemies":["map20_lunea","map20_galdoras"],"seasonal_variants":{}},
+              {"id":"123b-8","count":2,"weight":8,"enemies":["map20_lunea","map20_valzel"],"seasonal_variants":{}},
+              {"id":"123b-9","count":2,"weight":8,"enemies":["map20_zeld","map20_galdoras"],"seasonal_variants":{}},
+              {"id":"123b-10","count":2,"weight":7,"enemies":["map20_granv","map20_valzel"],"seasonal_variants":{}},
+              {"id":"123b-11","count":2,"weight":7,"enemies":["map20_galdoras","map20_valzel"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bountyEscorts": {
+    "121|map20_xenova|2|all|0": [[[],100]],
+    "121|map20_xenova|2|all|1": [[["map20_grasel"],50],[["map20_nexa"],50]],
+    "121|map20_xenova|4|all|0": [[[],100]],
+    "121|map20_xenova|4|all|1": [[["map20_nexa"],100]]
+  },
+  "enemies": {
+    "map20_egul": {
+      "name": "星胞のエグル",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["fire"],
+      "resist": ["thunder","pierce","dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","confusion":"×","poison":"△"},
+      "profiles": {"11":{"level":103,"hp":13090,"str":6380,"mag":4020,"def":168,"res":151,"spd":498,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"星胞弾","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"雷胞子","kind":"attack","type":"physical","element":"thunder","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"星屑散らし","kind":"attack","type":"physical","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 254,
+      "baseAp": 58,
+      "essenceFamily": "spirit"
+    },
+    "map20_luque": {
+      "name": "漂星のルクエ",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["earth"],
+      "resist": ["light","thunder"],
+      "strongWeak": [],
+      "immune": ["wind"],
+      "statusAffinity": {"silence":"◎","bind":"△","bleed":"×"},
+      "profiles": {"11":{"level":104,"hp":11980,"str":3850,"mag":6460,"def":136,"res":187,"spd":532,"mp":60,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"星風","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"流れ星","kind":"attack","type":"magic","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"天の旋風","kind":"attack","type":"magic","element":"wind","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 259,
+      "baseAp": 59,
+      "essenceFamily": "wind"
+    },
+    "map20_valme": {
+      "name": "星魔のヴァルメ",
+      "types": ["demon"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["light"],
+      "resist": ["dark","blunt"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"blind":"◎","stun":"△","fear":"△"},
+      "profiles": {"11":{"level":107,"hp":16070,"str":6790,"mag":4220,"def":212,"res":144,"spd":471,"mp":53,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"雷拳","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"彗星落とし","kind":"attack","type":"physical","element":"none","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"轟雷","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 274,
+      "baseAp": 62,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map20_grasel": {
+      "name": "星殻のグラセル",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["blunt"],
+      "resist": ["slash","pierce","thunder"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","poison":"△","fear":"×"},
+      "profiles": {"11":{"level":105,"hp":16620,"str":6440,"mag":4130,"def":221,"res":148,"spd":458,"mp":50,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"殻突き","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"帯電殻","kind":"attack","type":"physical","element":"thunder","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"重殻の守り","kind":"cover","type":"physical","targets":"otherEnemy","weight":28,"mp":1,"cooldown":1,"selector":"lowestHpRatio"}
+      ],
+      "baseExp": 263,
+      "baseAp": 60,
+      "essenceFamily": "spirit"
+    },
+    "map20_nexa": {
+      "name": "虚線のネクサ",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["light"],
+      "resist": ["pierce","wind"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"blind":"★","bind":"△","confusion":"×"},
+      "profiles": {"11":{"level":106,"hp":12750,"str":6640,"mag":4100,"def":176,"res":150,"spd":542,"mp":53,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"虚線","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"星間狙撃","kind":"attack","type":"physical","element":"none","targets":1,"power":1.21,"weight":34,"mp":3,"cooldown":1,"selector":"lowestHpRatio"},
+        {"id":"burst","name":"暗黒の糸","kind":"attack","type":"physical","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 269,
+      "baseAp": 61,
+      "essenceFamily": "dark"
+    },
+    "map20_molvi": {
+      "name": "異星のモルヴィ",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["ice"],
+      "resist": ["light","dark"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"silence":"◎","paralysis":"×","fear":"△"},
+      "profiles": {"11":{"level":107,"hp":13100,"str":4100,"mag":6720,"def":147,"res":196,"spd":532,"mp":64,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"雷火","kind":"attack","type":"magic","element":"thunder","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"星の放電","kind":"attack","type":"magic","element":"thunder","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"異星の波動","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 274,
+      "baseAp": 62,
+      "essenceFamily": "spirit"
+    },
+    "map20_orva": {
+      "name": "恐星のオルヴァ",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["light"],
+      "resist": ["dark","thunder","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"◎","confusion":"△","fear":"×"},
+      "profiles": {"12":{"level":113,"hp":15570,"str":4460,"mag":7120,"def":162,"res":203,"spd":556,"mp":67,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"星影","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"恐怖の瞬き","kind":"attack","type":"magic","element":"none","targets":1,"power":0.74,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"fear"},"ailments":[{"id":"fear","rate":0.24}]},
+        {"id":"burst","name":"雷の触手","kind":"attack","type":"magic","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 287,
+      "baseAp": 64,
+      "essenceFamily": "spirit"
+    },
+    "map20_zephir": {
+      "name": "錯光のゼフィル",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["dark"],
+      "resist": ["wind","thunder"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"◎","confusion":"×","bleed":"×"},
+      "profiles": {"12":{"level":114,"hp":14700,"str":4370,"mag":7230,"def":153,"res":219,"spd":592,"mp":69,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"乱光","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"惑星の残像","kind":"attack","type":"magic","element":"none","targets":1,"power":0.74,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"confusion"},"ailments":[{"id":"confusion","rate":0.18}]},
+        {"id":"burst","name":"虹の奔流","kind":"attack","type":"magic","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 290,
+      "baseAp": 65,
+      "essenceFamily": "light"
+    },
+    "map20_garev": {
+      "name": "魔喰いのガレヴ",
+      "types": ["demon"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["water"],
+      "resist": ["dark","fire","thunder"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"seal":"◎","weaken":"×","stun":"△"},
+      "profiles": {"12":{"level":115,"hp":16430,"str":4550,"mag":7310,"def":170,"res":208,"spd":548,"mp":70,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"魔爪","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"魔力の食蝕","kind":"attack","type":"magic","element":"none","targets":1,"power":0.74,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"weaken"},"ailments":[{"id":"weaken","rate":0.31}]},
+        {"id":"burst","name":"雷の顎","kind":"attack","type":"magic","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 298,
+      "baseAp": 66,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map20_nocte": {
+      "name": "虚声のノクテ",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["pierce"],
+      "resist": ["dark","light","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"★","confusion":"×","fear":"×"},
+      "profiles": {"12":{"level":117,"hp":16670,"str":4680,"mag":7440,"def":181,"res":216,"spd":556,"mp":71,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"虚音","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"狂い鐘","kind":"attack","type":"magic","element":"none","targets":1,"power":0.74,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"confusion"},"ailments":[{"id":"confusion","rate":0.16}]},
+        {"id":"burst","name":"怯えの残響","kind":"attack","type":"magic","element":"none","targets":1,"power":0.72,"weight":20,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":4,"targetLacks":"fear"},"ailments":[{"id":"fear","rate":0.2}]}
+      ],
+      "baseExp": 310,
+      "baseAp": 69,
+      "essenceFamily": "spirit"
+    },
+    "map20_zelnak": {
+      "name": "異孔のゼルナク",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["wind"],
+      "resist": ["pierce","dark","light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"seal":"◎","fear":"△","confusion":"×"},
+      "profiles": {"11":{"level":105,"hp":13260,"str":4040,"mag":6600,"def":151,"res":186,"spd":499,"mp":61,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"暗弾","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"異孔の波動","kind":"attack","type":"magic","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"虚空の渦","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 263,
+      "baseAp": 60,
+      "essenceFamily": "dark"
+    },
+    "map20_ishel": {
+      "name": "虚灯のイシェル",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["wind","fire"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"◎","bleed":"×","stun":"△"},
+      "profiles": {"11":{"level":104,"hp":12360,"str":3910,"mag":6520,"def":139,"res":192,"spd":508,"mp":60,"actionCount":2},"12":{"level":114,"hp":14940,"str":4360,"mag":7200,"def":157,"res":218,"spd":560,"mp":68,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"灯火","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"無音の閃光","kind":"attack","type":"magic","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"白夜の光","kind":"attack","type":"magic","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 259,
+      "baseAp": 59,
+      "essenceFamily": "light"
+    },
+    "map20_balgoa": {
+      "name": "層眼のバルゴア",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["thunder"],
+      "resist": ["blunt","slash","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","confusion":"×","stun":"△"},
+      "profiles": {"11":{"level":107,"hp":16600,"str":6730,"mag":4160,"def":216,"res":145,"spd":454,"mp":52,"actionCount":2},"12":{"level":117,"hp":19960,"str":7510,"mag":4680,"def":243,"res":164,"spd":500,"mp":58,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"殻打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"層眼の圧撃","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"重なる衝波","kind":"attack","type":"physical","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 274,
+      "baseAp": 62,
+      "essenceFamily": "earth"
+    },
+    "map20_nemedis": {
+      "name": "歪声のネメディス",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["light"],
+      "resist": ["wind","thunder"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"silence":"◎","fear":"×","curse":"△"},
+      "profiles": {"12":{"level":116,"hp":16180,"str":4490,"mag":7290,"def":167,"res":217,"spd":547,"mp":67,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"歪音","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"戦慄の不協和音","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.74,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"fear"},"ailments":[{"id":"fear","rate":0.22}]},
+        {"id":"burst","name":"闇の合唱","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 304,
+      "baseAp": 68,
+      "essenceFamily": "dark"
+    },
+    "map20_avel": {
+      "name": "惑鏡のアヴェル",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["blunt"],
+      "resist": ["light","dark","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"seal":"◎","bleed":"×","confusion":"×"},
+      "profiles": {"12":{"level":114,"hp":14800,"str":4400,"mag":7270,"def":156,"res":225,"spd":556,"mp":70,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"鏡光","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"千の幻影","kind":"attack","type":"magic","element":"light","targets":1,"power":0.74,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"confusion"},"ailments":[{"id":"confusion","rate":0.18}]},
+        {"id":"burst","name":"鏡片の雨","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 290,
+      "baseAp": 65,
+      "essenceFamily": "soul"
+    },
+    "map20_elegul": {
+      "name": "空洞のエレグル",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["ice"],
+      "resist": ["blunt","dark","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"freeze":"◎","weaken":"×","bleed":"×"},
+      "profiles": {"12":{"level":116,"hp":17100,"str":4500,"mag":7330,"def":185,"res":198,"spd":525,"mp":70,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"虚弾","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"魔力の吸い穴","kind":"attack","type":"magic","element":"none","targets":1,"power":0.74,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"weaken"},"ailments":[{"id":"weaken","rate":0.33}]},
+        {"id":"burst","name":"黒い波","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 304,
+      "baseAp": 68,
+      "essenceFamily": "dark"
+    },
+    "map20_oldra": {
+      "name": "銀環のオルドラ",
+      "types": ["dragon"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["thunder"],
+      "resist": ["slash","wind","light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","bind":"△","fear":"×"},
+      "profiles": {"12":{"level":115,"hp":16300,"str":7390,"mag":4560,"def":208,"res":164,"spd":620,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"竜尾","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":40,"mp":0,"cooldown":0},
+        {"id":"signature","name":"銀環斬","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.28,"weight":40,"mp":3,"cooldown":1},
+        {"id":"burst","name":"輪刃の舞","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 298,
+      "baseAp": 66,
+      "essenceFamily": "beast_dragon"
+    },
+    "map20_lunea": {
+      "name": "星翼のリュネア",
+      "types": ["dragon"],
+      "role": "normal",
+      "tactic": "支援",
+      "weak": ["pierce"],
+      "resist": ["light","ice"],
+      "strongWeak": [],
+      "immune": ["wind"],
+      "statusAffinity": {"silence":"◎","sleep":"△","fear":"△"},
+      "profiles": {"12":{"level":113,"hp":14150,"str":4320,"mag":6960,"def":155,"res":212,"spd":585,"mp":68,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"星風","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"光のしずく","kind":"attack","type":"magic","element":"none","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"星粉の幕","kind":"barrier","type":"magic","targets":"otherEnemy","weight":28,"mp":4,"cooldown":2,"selector":"lowestHpRatio","rate":0.16,"turns":2,"maxUses":2}
+      ],
+      "baseExp": 287,
+      "baseAp": 64,
+      "essenceFamily": "wind"
+    },
+    "map20_argna": {
+      "name": "無鱗のアルグナ",
+      "types": ["dragon"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["water"],
+      "resist": ["blunt","pierce"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"blind":"◎","paralysis":"×","fear":"△"},
+      "profiles": {"12":{"level":114,"hp":18460,"str":7450,"mag":4570,"def":238,"res":163,"spd":510,"mp":54,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"竜撃","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"雷鳴の尾","kind":"attack","type":"physical","element":"thunder","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"無鱗の咆哮","kind":"attack","type":"physical","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 290,
+      "baseAp": 65,
+      "essenceFamily": "beast_dragon"
+    },
+    "map20_verza": {
+      "name": "星翼のヴェルザ",
+      "types": ["dragon"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["wind","fire"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"◎","confusion":"△","fear":"×"},
+      "profiles": {"12":{"level":114,"hp":15180,"str":4410,"mag":7310,"def":164,"res":221,"spd":570,"mp":69,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"星翼","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"星光の息吹","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"星海の波","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 290,
+      "baseAp": 65,
+      "essenceFamily": "light"
+    },
+    "map20_zeld": {
+      "name": "無牙のゼルド",
+      "types": ["dragon"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["ice"],
+      "resist": ["slash","pierce","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","bind":"△","fear":"×"},
+      "profiles": {"12":{"level":116,"hp":15790,"str":7520,"mag":4630,"def":212,"res":165,"spd":634,"mp":56,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"竜牙","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":40,"mp":0,"cooldown":0},
+        {"id":"signature","name":"虚空穿ち","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.28,"weight":40,"mp":3,"cooldown":1},
+        {"id":"burst","name":"牙の連撃","kind":"attack","type":"physical","element":"pierce","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 304,
+      "baseAp": 68,
+      "essenceFamily": "beast_dragon"
+    },
+    "map20_granv": {
+      "name": "天殻のグランヴ",
+      "types": ["dragon"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["thunder"],
+      "resist": ["slash","pierce","blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","fear":"×"},
+      "profiles": {"12":{"level":117,"hp":19800,"str":7410,"mag":4610,"def":247,"res":170,"spd":503,"mp":56,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"頭突き","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"天殻の衝突","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"天殻の盾","kind":"cover","type":"physical","targets":"otherEnemy","weight":28,"mp":1,"cooldown":1,"selector":"lowestHpRatio"}
+      ],
+      "baseExp": 310,
+      "baseAp": 69,
+      "essenceFamily": "beast_dragon"
+    },
+    "map20_galdoras": {
+      "name": "天殻のガルドラス",
+      "types": ["dragon"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["wind"],
+      "resist": ["slash","blunt","earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"sleep":"◎","stun":"△","fear":"×"},
+      "profiles": {"12":{"level":116,"hp":20680,"str":7350,"mag":4570,"def":251,"res":165,"spd":482,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"殻打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"天球落とし","kind":"attack","type":"physical","element":"none","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"天球の守り","kind":"cover","type":"physical","targets":"otherEnemy","weight":28,"mp":1,"cooldown":1,"selector":"lowestHpRatio"}
+      ],
+      "baseExp": 304,
+      "baseAp": 68,
+      "essenceFamily": "earth"
+    },
+    "map20_valzel": {
+      "name": "虚棘のヴァルゼル",
+      "types": ["dragon"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["fire"],
+      "resist": ["pierce","wind","ice"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","bind":"△","fear":"×"},
+      "profiles": {"12":{"level":117,"hp":15940,"str":7560,"mag":4690,"def":199,"res":171,"spd":607,"mp":56,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"虚棘","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"透明な棘","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.21,"weight":34,"mp":3,"cooldown":1,"selector":"lowestHpRatio"},
+        {"id":"burst","name":"竜棘の雨","kind":"attack","type":"physical","element":"pierce","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 310,
+      "baseAp": 69,
+      "essenceFamily": "beast_dragon"
+    },
+    "map20_xenova": {
+      "name": "異星喰らいゼノーヴァ",
+      "types": ["aberration"],
+      "role": "bounty",
+      "tactic": "強襲",
+      "weak": ["light"],
+      "resist": ["dark","slash","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","bleed":"△","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"11":{"level":109,"hp":79800,"str":6820,"mag":4140,"def":207,"res":167,"spd":519,"mp":80,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"異星の牙","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"星喰い","kind":"attack","type":"physical","element":"none","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"星を呑む顎","kind":"charge","type":"physical","element":"none","targets":3,"power":0.92,"weight":21,"mp":4,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"虚空の爪","kind":"attack","type":"physical","element":"none","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 789,
+      "baseAp": 180,
+      "essenceFamily": "dark"
+    },
+    "map20_arachno": {
+      "name": "虚星虫アラクノ",
+      "types": ["insect"],
+      "role": "midboss",
+      "tactic": "狙撃",
+      "weak": ["fire"],
+      "resist": ["pierce","earth","dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","bind":"△","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":118,"hp":59500,"str":7190,"mag":4480,"def":222,"res":171,"spd":565,"mp":75,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"刺針","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"狙い突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.08,"weight":20,"mp":3,"cooldown":2,"selector":"lowestHpRatio"},
+        {"id":"burst","name":"虚星の一刺し","kind":"charge","type":"physical","element":"pierce","targets":1,"power":1.55,"weight":21,"mp":4,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2},"selector":"highestAttack"},
+        {"id":"sweep","name":"針の雨","kind":"attack","type":"physical","element":"pierce","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 695,
+      "baseAp": 98,
+      "essenceFamily": "wing_bug"
+    },
+    "map20_ornesia": {
+      "name": "虚星核オルネシア",
+      "types": ["aberration"],
+      "role": "boss",
+      "tactic": "魔法",
+      "weak": ["earth"],
+      "resist": ["dark","light"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"seal":"◎","paralysis":"△","doom":"×","petrify":"×","fear":"△","stun":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":120,"hp":99200,"str":4760,"mag":7650,"def":186,"res":237,"spd":552,"mp":96,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"雷光","kind":"attack","type":"magic","element":"thunder","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"虚星の脈動","kind":"attack","type":"magic","element":"none","targets":1,"power":1.12,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"天を裂く雷","kind":"charge","type":"magic","element":"thunder","targets":"all","power":0.71,"weight":21,"mp":8,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"星核の放電","kind":"attack","type":"magic","element":"thunder","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 2480,
+      "baseAp": 171,
+      "essenceFamily": "spirit"
+    },
+    "map20_elnagis": {
+      "name": "無属性竜エルナギス",
+      "types": ["dragon"],
+      "role": "boss",
+      "tactic": "属性魔法",
+      "weak": ["pierce"],
+      "resist": ["slash","light","dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"△","bind":"△","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△"},
+      "profiles": {"12":{"level":120,"hp":105300,"str":4830,"mag":7710,"def":201,"res":233,"spd":554,"mp":98,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"白竜の息","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"無色の閃光","kind":"attack","type":"magic","element":"none","targets":1,"power":1.12,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"無涯の星蝕","kind":"charge","type":"magic","element":"none","targets":3,"power":1.05,"weight":21,"mp":4,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"星海の吐息","kind":"attack","type":"magic","element":"none","targets":"all","power":0.43,"weight":11,"mp":6,"cooldown":3}
+      ],
+      "baseExp": 2480,
+      "baseAp": 171,
+      "essenceFamily": "beast_dragon"
+    }
+  },
+  "namedItems": [
+    ["map20_luque","normal","ring_t22","map20_named_luque_ring","漂星の指輪",{"FIRST_SPD":8}],
+    ["map20_grasel","normal","great_shield_t11","map20_named_grasel_great_shield","星殻の大盾",{"ELEM_RES:thunder":12}],
+    ["map20_avel","normal","charm_t24","map20_named_avel_charm","惑鏡の護符",{"ELEM_RES:light":12}],
+    ["map20_oldra","normal","sword_t24","map20_named_oldra_sword","銀環の剣",{"HIT":8}],
+    ["map20_xenova","bounty","dagger_t22","map20_named_xenova_dagger","星喰いの短剣",{"TYPE_BONUS:aberration":12}],
+    ["map20_arachno","midboss","bow_t24","map20_named_arachno_bow","虚星虫の弓",{"HIT":10}],
+    ["map20_ornesia","boss","tome_t24","map20_named_ornesia_tome","虚星核の魔導書",{"TYPE_BONUS:dragon":12}],
+    ["map20_elnagis","boss","cloak_t24","map20_named_elnagis_cloak","無涯の竜翼衣",{"ELEM_RES:pierce":15}]
+  ]
+}

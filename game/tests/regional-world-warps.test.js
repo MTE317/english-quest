@@ -27,6 +27,18 @@ test('全20地域に正式な地名と転移石名があり、すべての転移
   assert.equal(new Set(regions.map(r => r.stone)).size, 20);
   for (const region of regions) assert.match(region.stone, /^[ァ-ヶー]+の転移石$/);
   assert.equal(stones.length, 20);
+  assert.equal(published.length, 20);
+  // 転移石を手動解放せず、初期地点から各出口と転移石の入口をたどる。
+  const routes = new Map([
+    ...stones.map(s => [s.id, s.entries]),
+    ...nodes.map(n => [n.key, n.exits.map(e => e.to)]),
+  ]);
+  const reached = new Set([origin]);
+  for (const key of reached) {
+    assert.ok(routes.has(key), key);
+    for (const to of routes.get(key)) reached.add(to);
+  }
+  assert.deepEqual(reached, new Set(routes.keys()));
   for (const stone of stones) {
     assert.equal(stone.name, regions[stone.region - 1].stone);
     assert.equal(stone.regionName, regions[stone.region - 1].name);
@@ -41,7 +53,7 @@ test('旧セーブの転移石到着文を初回と再訪に分けて読み替�
   assert.equal(frontierNotice(stone), 'グランヴァルの転移石に到着した。');
 });
 
-test('公開119地点の出発一覧は最初の5地域は各9地点、氷原・樹海・群島・鏡界・ヴェナ・アーカディアは各6地点、ガルゼア・クロノア・アルケミア・グラヴィス・ユグドラ・ネクロディアは各5地点、塩原・ヴァルヘルムは各4地点、重複なし。将来のMAPは空欄', t => {
+test('公開123地点の出発一覧は最初の5地域は各9地点、氷原・樹海・群島・鏡界・ヴェナ・アーカディアは各6地点、ガルゼア・クロノア・アルケミア・グラヴィス・ユグドラ・ネクロディアは各5地点、塩原・ヴァルヘルム・アストレアは各4地点、重複なし', t => {
   class TestNode {
     constructor(tag, text = '') { this.tag = tag; this.textContent = text; this.children = []; this.attrs = {}; }
     append(...children) { this.children.push(...children); }
@@ -66,27 +78,26 @@ test('公開119地点の出発一覧は最初の5地域は各9地点、氷原・
   game.worldJourney.stones = stones.map(s => s.id);
   game.worldJourney.visited = nodes.map(n => n.key);
   game.worldJourney.seen = [...game.worldJourney.visited];
-  assert.equal(nodes.length, 119);
+  assert.equal(nodes.length, 123);
   const listed = [];
   for (const stone of stones) {
     const expected = regionalNodes(stone);
     const entries = worldEntries(data, game, stone.id);
     assert.deepEqual(new Set(entries.map(n => n.key)), new Set(expected.map(n => n.key)), stone.id);
     assert.equal(entries.length, expected.length, stone.id);
-    assert.equal(entries.length, stone.region <= 5 ? 9 : [8,19].includes(stone.region) ? 4 : stone.region <= 11 || stone.region === 14 ? 6 : stone.region <= 18 ? 5 : 0, stone.id);
+    assert.equal(entries.length, stone.region <= 5 ? 9 : [8,19,20].includes(stone.region) ? 4 : stone.region <= 11 || stone.region === 14 ? 6 : 5, stone.id);
     listed.push(...entries.map(n => n.id));
     const view = createJourneyDeparture({data, game, selectedStone: stone.id, onStone() {}, onDungeon() {}});
     assert.doesNotMatch(view.text, /MAP|ワールドマップ|ワールドストーン/);
     assert.equal(collect(view, n => n.tag === 'h2')[0].text, stone.regionName);
     assert.deepEqual(collect(view, n => n.tag === 'option').map(n => n.text), stones.map(s => s.regionName));
     assert.ok(view.text.includes(stone.name));
-    if (entries.length) assert.ok(view.text.includes(stone.regionName + 'の地図'));
-    else assert.match(view.text, /準備中/);
+    assert.ok(view.text.includes(stone.regionName + 'の地図'));
     const buttons = collect(view, n => n.className === 'atlas-destination');
     assert.deepEqual(buttons.map(b => b.children[0].text), entries.map(n => n.name), stone.id);
   }
-  assert.equal(listed.length, 119);
-  assert.equal(new Set(listed).size, 119);
+  assert.equal(listed.length, 123);
+  assert.equal(new Set(listed).size, 123);
 });
 
 test('MAP解放と実入場の条件を維持し、遠征中の続行入口は従来どおり', () => {

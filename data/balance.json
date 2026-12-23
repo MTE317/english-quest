@@ -1515,7 +1515,11 @@
       "map19_iron_field": 60000,
       "map19_immortal_camp": 84000,
       "map19_blade_fort": 84000,
-      "map19_last_arena": 84000
+      "map19_last_arena": 84000,
+      "map20_stardust_drift": 60000,
+      "map20_alien_nest": 60000,
+      "map20_void_core": 84000,
+      "map20_dragon_expanses": 84000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",

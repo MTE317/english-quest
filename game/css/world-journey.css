@@ -49,3 +49,7 @@
 .journey-map svg.journey-map-compact { min-width: 0; max-width: 480px; margin: auto; }
 .journey-map-compact .journey-node text { font-size: 15px; }
 .journey-map-compact .journey-node .journey-sub { font-size: 14px; }
+/* アストレアの3方向の行き先を並べ、短い地点名を拡大する。 */
+.journey-map-fork .journey-node text { font-size: 22px; }
+.journey-map-fork .journey-node.stone text { font-size: 17px; }
+.journey-map-fork .journey-node .journey-sub { font-size: 16px; }
