@@ -8,7 +8,7 @@ import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from 
 import { loadGameData } from '../gamedata.js?v=astraea-1';
 import { GameSession } from '../save.js?v=save-v5-2';
 import { normalizeSessionGame } from '../game-state.js?v=frostoria-2';
-import { seededRng } from '../dungeon.js?v=astraea-1';
+import { seededRng } from '../dungeon.js?v=journey-1';
 import {
   calendarOf,
 } from '../town.js?v=gear12-1';

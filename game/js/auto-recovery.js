@@ -17,7 +17,7 @@
 //   効き目の半分以上が無駄になる時は使わない（宝箱などで得た上位品は温存する）。
 import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, actionOptions, targetKind } from './battle.js?v=astraea-1';
 import { maxHp, maxMp } from './character.js?v=gear12-1';
-import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=astraea-1';
+import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=journey-1';
 import { itemShopStock } from './town.js?v=gear12-1';
 
 export const AUTO_RECOVERY_MAX_STEPS = 200;
@@ -357,7 +357,7 @@ function applyRecovery(game, sim) {
  * おまかせ回復を行う（game を直接変える）。
  * @returns { steps: [{ phase, type, text }], used: { skills: Map, items: Map }, before, after, capped }
  */
-export function autoRecover(data, game, { maxSteps = AUTO_RECOVERY_MAX_STEPS } = {}) {
+export function autoRecover(data, game, { maxSteps = AUTO_RECOVERY_MAX_STEPS, useItems = true } = {}) {
   const start = recoveryNeed(data, game);
   const skills = recoverySkills(data, game);
   const memo = new Map();
@@ -380,7 +380,7 @@ export function autoRecover(data, game, { maxSteps = AUTO_RECOVERY_MAX_STEPS } =
       const magic = magicCandidates(data, game, phase, skills, memo, caps)
         .sort((a, b) => b.gain / b.cost - a.gain / a.cost || b.gain - a.gain || a.cost - b.cost);
       for (const candidate of magic) if ((choice = confirm(data, game, phase, before, candidate, caps))) break;
-      choice ??= best(itemCandidates(data, game, phase, before, caps));
+      if (useItems) choice ??= best(itemCandidates(data, game, phase, before, caps));
       if (!choice) break;
       const snapshot = { party: structuredClone(game.party) };
       applyRecovery(game, choice.sim);
@@ -401,7 +401,7 @@ export function autoRecover(data, game, { maxSteps = AUTO_RECOVERY_MAX_STEPS } =
     if (capped) break;
   }
   }
-  return { steps, used: { skills: usedSkills, items: usedItems }, before: start, after: recoveryNeed(data, game, caps), capped };
+  return { steps, useItems, used: { skills: usedSkills, items: usedItems }, before: start, after: recoveryNeed(data, game, caps), capped };
 }
 
 /** 画面に出す短い要約 */
@@ -416,9 +416,10 @@ export function recoverySummary(report) {
   if (!report.steps.length) {
     const before = report.before;
     lines.unshift(before.ko || before.statuses || before.hp || before.mp
-      ? '使える回復魔法・道具がありません。' : '回復が必要な仲間はいません。');
+      ? (report.useItems === false ? '使える回復魔法がありません。道具は使いません。' : '使える回復魔法・道具がありません。') : '回復が必要な仲間はいません。');
   }
-  if (report.steps.length && rest.length) lines.push(`残り：${rest.join('・')}（使える手段がないか、道具の効き目の多くが無駄になるため使っていません）`);
+  if (report.steps.length && rest.length && report.useItems === false) lines.push(`残り：${rest.join('・')}（道具は使っていません）`);
+  else if (report.steps.length && rest.length) lines.push(`残り：${rest.join('・')}（使える手段がないか、道具の効き目の多くが無駄になるため使っていません）`);
   else if (report.steps.length) lines.push('全員を回復しました。');
   return lines;
 }
