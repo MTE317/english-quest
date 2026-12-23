@@ -208,7 +208,7 @@ test('効果を選び品質指定を続けて実行し、昇格後の降格警�
   });
 });
 
-test('個別再付与で枠を固定し、対象指定の全再付与で解除。再鍛造後は枠数も更新する',()=>{
+test('個別再付与で別の枠を続けて選び、対象指定の全再付与も可能。再鍛造後は枠数も更新する',()=>{
   const g=gameForTest(),gear=pickGear(g,.98);fund(g);
   const id='essence_v2_beast_dragon_1';
   g.storage.materials[id]=2;
@@ -217,12 +217,16 @@ test('個別再付与で枠を固定し、対象指定の全再付与で解除�
     ui.button('個別再付与').click();
     ui.button('個別再付与の確認').click();
     ui.button('この枠を再付与する').click();
-    assert.ok(gear.rerollAffixKey);
-    assert.match(ui.text,/この枠に固定中/);
+    assert.doesNotMatch(ui.text,/固定中|再付与枠/);
+    const first = Object.keys(gear.affixes)[0], value = gear.affixes[first];
     ui.button('×').click();
     ui.effect(Object.keys(gear.affixes)[1]);
     ui.button('個別再付与').click();
-    assert.ok('disabled' in ui.button('この枠を再付与する').attrs);
+    ui.button('個別再付与の確認').click();
+    assert.match(ui.text,/第2枠/);
+    ui.button('この枠を再付与する').click();
+    assert.equal(gear.affixes[first],value);
+    assert.equal(gear.rerollAffixKey,undefined);
     ui.button('×').click();
     ui.tool('full');
     ui.field('essence').choose(id);

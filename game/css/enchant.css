@@ -14,8 +14,8 @@
 .ec-affix > b { max-width: 7em; }
 .ec-affix > span:first-child { text-align: center; color: var(--muted); }
 .ec-affix > :is(b, .ec-quality, span:last-child) { text-align: right; }
-.ec-affix > :is(b, span:last-child), .ec-affix small { color: var(--accent); }
-.ec-affix small, .ec-tools small { display: block; margin-top: 3px; font-size: .7rem; }
+.ec-affix > :is(b, span:last-child) { color: var(--accent); }
+.ec-tools small { display: block; margin-top: 3px; font-size: .7rem; }
 .ec-caption { grid-template-columns: 1fr auto 8.6em 10px; padding: 9px 8px 0; color: var(--muted); font-size: .74rem; }
 .ec-caption > span:last-child { text-align: right; }
 .ec-editor h3 { margin: 14px 0 8px; font-size: .88rem; color: var(--accent); }

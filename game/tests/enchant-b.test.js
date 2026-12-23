@@ -107,7 +107,30 @@ test('対象指定は同等級以上の対応効果だけ。先行10%と外れ�
   assert.equal(g.storage.materials[soul],undefined);
 });
 
-test('個別再付与の枠は保存・数値再抽選・昇格・移植後も維持し、全再付与と再鍛造で解除', () => {
+test('旧セーブの所持品・装備中の枠制限を無料で解除し、枠を変えても毎回同額', () => {
+  const g=setup(), item=drop(g), worn=g.party[0].equip.weapon;
+  const [first,second]=Object.keys(item.affixes);
+  const original=structuredClone(item);
+  item.rerollAffixKey=first;
+  worn.rerollAffixKey='old';
+  const storage=new MemoryStorage();
+  new GameSession({storage}).startNew(g);
+  const game=new GameSession({storage}).game;
+  const gear=game.storage.gear.find(x=>x.uid===item.uid);
+  assert.deepEqual(gear,original);
+  assert.equal(game.party[0].equip.weapon.rerollAffixKey,undefined);
+  reenchantSlot(data,game,gear,second,null,draw(.1));
+  assert.equal(gear.affixes[first],original.affixes[first]);
+  const next=Object.keys(gear.affixes)[1], value=gear.affixes[next];
+  reenchantSlot(data,game,gear,first,null,draw(.3));
+  assert.equal(gear.affixes[next],value);
+  assert.equal(game.gold,5000000-2*750);
+  assert.equal(game.storage.materials.enchant_powder,990);
+  assert.equal(gear.rerollAffixKey,undefined);
+  checkSlots(gear,3);
+});
+
+test('個別再付与後も保存・数値再抽選・昇格・移植で表示順を維持し、別の枠も選べる', () => {
   const g=setup(), item=drop(g);
   const [key,...kept]=Object.keys(item.affixes);
   const before=structuredClone(item);
@@ -119,25 +142,25 @@ test('個別再付与の枠は保存・数値再抽選・昇格・移植後も�
   const game=restored.game, gear=game.storage.gear.find(x=>x.uid===item.uid);
   assert.equal(game.gold,5000000-750);
   assert.equal(game.storage.materials.enchant_powder,995);
-  const locked=gear.rerollAffixKey;
-  assert.ok(locked);
-  assert.deepEqual(Object.keys(gear.affixes),[locked,...kept]);
+  const [first]=Object.keys(gear.affixes);
+  assert.equal(gear.rerollAffixKey,undefined);
+  assert.deepEqual(Object.keys(gear.affixes),[first,...kept]);
   for (const id of kept) for (const field of ['affixes','affixPositions','affixOrigins'])
     assert.equal(gear[field][id],before[field][id]);
-  assert.throws(()=>reenchantSlot(data,game,gear,kept[0]),/枠を変更/);
-  reroll(data,game,gear,locked,draw(.88));
+  assert.ok(singleSlotOptions(data,gear,kept[0]).def);
+  reroll(data,game,gear,first,draw(.88));
   promoteGearRarity(data,game,gear,seededRng(42));
-  assert.equal(gear.rerollAffixKey,locked);
+  assert.equal(Object.keys(gear.affixes)[0],first);
   const source=drop(game);
   enchant(data,game,source,beast,draw(0),dragon);
   const options=affixTransferOptions(data,game,source,dragon,gear);
-  assert.ok(options.some(row=>row.replaced===locked));
-  transferAffix(data,game,source.uid,dragon,gear.uid,locked);
-  assert.equal(gear.rerollAffixKey,dragon);
+  assert.ok(options.some(row=>row.replaced===first));
+  transferAffix(data,game,source.uid,dragon,gear.uid,first);
+  assert.equal(gear.rerollAffixKey,undefined);
   assert.equal(Object.keys(gear.affixes)[0],dragon);
   const second=drop(game);
   transferAffix(data,game,second.uid,kept[0],gear.uid,kept[0]);
-  assert.equal(gear.rerollAffixKey,dragon);
+  assert.equal(gear.rerollAffixKey,undefined);
   assert.ok(singleSlotOptions(data,gear,dragon).accepts(data.materials.get(beast)));
   reenchantSlot(data,game,gear,dragon,beast,draw(.1));
   checkSlots(gear,4);
