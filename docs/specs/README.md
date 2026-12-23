@@ -10,7 +10,7 @@
 | 遠征の開始、MAPの枝分かれ、戦利品、帰還 | [地域名と遠征画面](dungeon-flow-ui.md) · [旧地図整理](../design/legacy-cleanup-world-20261219.md) |
 | 全滅の損失・町の完全回復・宿屋廃止 | [全滅と町の回復](town-recovery.md) |
 | 戦闘報酬・賞金首の固有装備・魔素・探索香 | [ドロップ仕様](drop-rewards.md) · [生息情報](guild-habitat-information.md) |
-| 0〜6枠、固定効果、再抽選、強化、売却 | [装備・工房・エンチャント](equipment-crafting.md) |
+| 0〜6枠、固定効果、再鍛造、全・個別再付与、強化、売却 | [装備・工房・エンチャント](equipment-crafting.md) |
 | エッセンスの段階、入手・交換・用途 | [素材とエッセンス](../essence-materials.md) |
 | 分解、強化石の欠片と資源回収 | [装備分解](stone-fragments.md) |
 | 精神力と回復・回復装備 | [MNDと回復](mnd-healing.md) |

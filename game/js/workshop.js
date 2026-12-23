@@ -1,7 +1,7 @@
 import { enhancementMana } from './mana.js?v=gear12-1';
-import { rarityFirstGear, rarityFirstQuality, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
+import { rarityFirstGear, rarityFirstQuality, validRarityWeights, rarityFirstTier, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=gear12-1';
-import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots, additionalAffixV2Candidates, rollAdditionalAffixV2, effectFamily, affixV2CommonBasis, affixV2Sample } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
+import { AFFIX_V2, usesAffixV2, focusCandidates, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots, additionalAffixV2Candidates, rollAdditionalAffixV2, effectFamily, affixV2CommonBasis, affixV2Sample } from './affix-rulebook-v2.js?v=enchant-b-1';
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, AFFIX_TRANSFER_GOLD, crystalQualityPosition, nextGearRarity } from './rarity-items.js?v=affix-transfer-1';
 import { craftAccess } from './craft-access.js?v=gear12-1';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=gear12-1';
@@ -10,13 +10,13 @@ import { genericCraftNeed, essenceWeight } from './essences.js?v=gear12-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=gear12-1';
-import { rollSet, rerollValue, rerollBlockReason, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=ultimate-rarity-2';
+import { rollSet, rerollValue, rerollBlockReason, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=enchant-b-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=gear12-1';
 import { workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';
 import { describeEffect } from './equipment-effects.js?v=rarity-release-1';
-import { equipmentTier, gearRarity } from './equipment-scaling.js?v=rarity-release-1';
+import { equipmentTier, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=rarity-release-1';
 import { STONE_STAGES, STAR_STONES, starStoneActive, starStoneForGear, starStoneId, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=gear12-1';
 
 function pay(game, gold, materials = {}) {
@@ -446,11 +446,11 @@ export function promoteGearRarity(data, game, gear, rng = Math.random) {
   return `創世の結晶を1個使用し、${def.name}が${data.rarityTable.find(row=>row.id===quote.rarity)?.name ?? quote.rarity}に昇格した。`;
 }
 
-// 移植は新方式の共通枠だけ。固定効果・装備の等級・取得世代は変更しない。
-function transferGearDefinition(data, gear) {
+// 新方式のドロップ装備だけを対象とし、再鍛造に限り0枠も許可。
+function rankedDropDefinition(data, gear, allowEmpty = false) {
   if (!rarityFirstGear(gear) || gear.effectSchema !== AFFIX_V2 || !gear.dropRefresh || gear.starterIssued) return;
   const count = RARITY_FIRST_IDS.indexOf(gear.rarity), ids = Object.keys(gear.affixes ?? {});
-  if (count <= 0 || count !== ids.length || new Set(ids.map(effectFamily)).size !== count
+  if (count < (allowEmpty ? 0 : 1) || count !== ids.length || new Set(ids.map(effectFamily)).size !== count
       || ids.some(id => gear.affixOrigins?.[id] !== 'common' || !Number.isFinite(gear.affixes[id]))) return;
   const def = definitionForInstance(data, gear);
   return def?.star >= 1 ? def : undefined;
@@ -460,12 +460,12 @@ export function transferSourceBlockReason(data, game, source) {
   if (!source || !game.storage.gear.includes(source) || equippedGearUids(game).has(source.uid))
     return '移植元は装備を外し、所持品に入れてください。';
   if (source.locked) return '保護中の装備は移植元にできません。';
-  if (!transferGearDefinition(data, source)) return '共通エンチャントのある新方式のドロップ装備が対象です。';
+  if (!rankedDropDefinition(data, source)) return '共通エンチャントのある新方式のドロップ装備が対象です。';
   return '';
 }
 
 function transferSourceEffect(data, source, key) {
-  const def = transferGearDefinition(data, source);
+  const def = rankedDropDefinition(data, source);
   if (!def || !Object.hasOwn(source.affixes, key)) return;
   const row = commonAffixV2Candidates(data, def).find(row => row.id === key);
   if (!row) return;
@@ -483,7 +483,7 @@ export function transferableAffixKeys(data, source) {
 export function affixTransferOptions(data, game, source, key, target) {
   if (!target || source?.uid === target.uid) return [];
   const effect = transferSourceEffect(data, source, key);
-  const def = transferGearDefinition(data, target);
+  const def = rankedDropDefinition(data, target);
   if (!effect || !def) return [];
   const row = commonAffixV2Candidates(data, def).find(row => row.id === key);
   if (!row) return [];
@@ -528,18 +528,83 @@ export function transferAffix(data, game, sourceUid, key, targetUid, replaced, e
   // 先に全検証と支払い。素材・G不足では装備の消滅も書換えも発生しない。
   if ((game.storage.materials[TRANSFER_CRYSTAL_ID] ?? 0) < 1) throw Error('継承の結晶が足りません。');
   pay(game, quote.gold, { [quote.material]: 1 });
-  delete target.affixes[replaced];
-  delete target.affixOrigins[replaced];
-  delete target.affixPositions?.[replaced];
-  delete target.affixValueContext?.[replaced];
-  target.affixes[key] = quote.value;
-  target.affixOrigins[key] = 'common';
-  if (quote.position !== undefined) (target.affixPositions ??= {})[key] = quote.position;
-  (target.affixValueContext ??= {})[key] = { source:'reroll', workshopMultiplier:quote.mul };
+  replaceCommonAffix(target, replaced, { id:key, ...quote }, quote.mul);
   game.storage.gear = game.storage.gear.filter(gear => gear !== source);
   clampEquippedVitals(data, game, target);
   const owner = game.party?.find(member => Object.values(member.equip ?? {}).includes(target));
   return `${def.name}に${describeEffect(data, key, gearAffixValue(data, target, def, owner ?? game, key, quote.value))}を移植した。`;
+}
+
+// 表示順と個別再付与の枠を、移植で効果名が変わった後も維持する。
+function replaceCommonAffix(target, replaced, { id, value, position }, mul) {
+  target.affixes = Object.fromEntries(Object.entries(target.affixes).map(([key, old]) =>
+    key === replaced ? [id, value] : [key, old]));
+  delete target.affixOrigins[replaced];
+  delete target.affixPositions?.[replaced];
+  delete target.affixValueContext?.[replaced];
+  target.affixOrigins[id] = 'common';
+  if (position !== undefined) (target.affixPositions ??= {})[id] = position;
+  (target.affixValueContext ??= {})[id] = { source:'reroll', workshopMultiplier:mul };
+  if (target.rerollAffixKey === replaced) target.rerollAffixKey = id;
+}
+
+export function reforgeQuote(data, gear) {
+  const def = rankedDropDefinition(data, gear, true);
+  const rule = data.balance.equipment_economy.enchant.reforge;
+  if (!def || !validRarityWeights(rule?.weights)) return {reason:'再鍛造できるドロップ装備を選んでください。'};
+  const weights = [...rule.weights];
+  const minimum = def.unique ? RARITY_FIRST_IDS.indexOf(data.balance.loot_refresh.rarityFirst.namedMinimum) : 0;
+  for (let i = 0; i < minimum; i++) {
+    weights[minimum] += weights[i];
+    weights[i] = 0;
+  }
+  const index = RARITY_FIRST_IDS.indexOf(gear.rarity);
+  const down = weights.slice(0, index).reduce((n, weight) => n + weight, 0);
+  return { weights, down, same:weights[index], up:100 - down - weights[index],
+    gold:enchantCost(data,def,'reforge'), powder:enchantPowderCost(data,'reforge') };
+}
+
+export function reforge(data, game, gear, rng = Math.random) {
+  const quote = reforgeQuote(data, gear);
+  if (quote.reason) throw Error(quote.reason);
+  const def = definitionForInstance(data, gear);
+  const tier = rarityFirstTier({ ...data.balance.loot_refresh.rarityFirst, weights:quote.weights }, rng);
+  const rolled = rollSet(data, def, 'common', rng, { generation:AFFIX_V2, craftSlots:tier.slots,
+    captureQuality:true, source:'workshop', mul:facilityValueMul(data, game) });
+  pay(game, quote.gold, { [ENCHANT_POWDER_ID]:quote.powder });
+  gear.rarity = tier.rarity;
+  gear.dropRarityFill = tier.fill;
+  applyEnchantRoll(gear, rolled, true);
+  clampEquippedVitals(data, game, gear);
+  return def.name + 'を再鍛造した。' + gearRarityLabel(data, tier.rarity) + '・' + tier.slots + '枠。';
+}
+
+export function singleSlotOptions(data, gear, key) {
+  const def = rankedDropDefinition(data, gear);
+  if (!def || !Object.hasOwn(gear.affixes, key)) return { reason:'個別再付与の対象外です。' };
+  if (gear.rerollAffixKey != null && gear.rerollAffixKey !== key)
+    return { reason:'枠を変更するには全再付与か再鍛造が必要です。' };
+  const kept = Object.keys(gear.affixes).filter(id => id !== key);
+  if (!kept.length) return { reason:'1枠の装備は安価な全再付与をお使いください。' };
+  const pool = new Set(additionalAffixV2Candidates(data, def, kept).map(row => row.id));
+  const accepts = material => material?.kind === 'essence' &&
+    affixV2Material(data, def, material).preferred.some(id => pool.has(id));
+  return { def, kept, accepts, gold:enchantCost(data,def,'single'), powder:enchantPowderCost(data,'single') };
+}
+
+export function reenchantSlot(data, game, gear, key, materialId, rng = Math.random) {
+  const options = singleSlotOptions(data, gear, key);
+  if (options.reason) throw Error(options.reason);
+  const { def, kept, accepts, gold, powder } = options;
+  const material = materialId ? data.materials.get(materialId) : null;
+  if (materialId && !accepts(material)) throw Error('この枠に使えないエッセンスです。');
+  const mul = facilityValueMul(data, game);
+  const next = rollAdditionalAffixV2(data, def, kept, rng, mul, material);
+  pay(game, gold, { [ENCHANT_POWDER_ID]:powder, ...(materialId ? { [materialId]:1 } : {}) });
+  replaceCommonAffix(gear, key, next, mul);
+  gear.rerollAffixKey = next.id;
+  clampEquippedVitals(data, game, gear);
+  return def.name + 'の1枠を再付与した。' + describeEffect(data, next.id, next.value);
 }
 
 // ドロップ品のランダム効果は維持し、工房の候補と数値だけを個別化する。
@@ -628,12 +693,14 @@ export function enchantDefinition(data, gear) {
     ? armor : individualDefinition(data, gear.id, usesIndividualEquipment(data) ? AFFIX_V2 : 0);
 }
 
-export function enchant(data, game, gear, materialId, rng = Math.random) {
+export function enchant(data, game, gear, materialId, rng = Math.random, focusId) {
   const def = enchantDefinition(data, gear);
   const material = materialId ? data.materials.get(materialId) : null;
   if (!def) throw new Error('装備がありません。');
   if (!gear.dropRefresh && def.affixV2Unavailable) throw new Error('旧装備の固有候補を保持するため全再付与できません。');
-  if (materialId && (!material || !enchantFamilies(data, def, material).length)) throw new Error('この素材では候補を絞れません。');
+  if (focusId && (!rankedDropDefinition(data, gear) || !focusCandidates(data, def, material).includes(focusId)))
+    throw Error('このエッセンスでは対象を指定できません。');
+  if (!focusId && materialId && (!material || !enchantFamilies(data, def, material).length)) throw new Error('この素材では候補を絞れません。');
   const quality = gear.craftRating && data.map1Crafting?.affixQuality;
   const ranked = rarityFirstGear(gear);
   const craftSlots = ranked ? RARITY_FIRST_IDS.indexOf(gear.rarity)
@@ -646,13 +713,22 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
     preferred: material ? enchantFamilies(data, def, material) : [],
     preferenceWeight: essenceWeight(data, def, material),
     weightedOnly: material?.kind === 'essence',
-    mul, material, source:'workshop', captureQuality:ranked,
+    mul, material, source:'workshop', captureQuality:ranked, focusId,
   });
   const rating = quality && affixV2CraftRating(data, def, rolled.affixes, mul);
   pay(game, enchantCost(data, def), {
     [ENCHANT_POWDER_ID]: enchantPowderCost(data),
-    ...(materialId ? { [materialId]: 1 } : {}),
+    ...(materialId ? { [materialId]: focusId ? data.balance.equipment_economy.enchant.full.focusCount : 1 } : {}),
   });
+  applyEnchantRoll(gear, rolled, ranked);
+  if (rating) gear.craftRating = rating;
+  if (def.armorBaseStatsV1) gear.armorRulesGeneration = ARMOR_DEFINITION_V1;
+  clampEquippedVitals(data, game, gear);
+  return `効果を${Object.keys(rolled.affixes).length}個に再抽選した。`;
+}
+
+function applyEnchantRoll(gear, rolled, ranked) {
+  delete gear.rerollAffixKey;
   gear.affixes = rolled.affixes;
   if (ranked) gear.affixPositions=rolled.positions;
   gear.affixOrigins = rolled.origins;
@@ -662,12 +738,8 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
     gear.effectSchema=AFFIX_V2;
     gear.affixContext=rolled.context;
   }
-  if (rating) gear.craftRating = rating;
   delete gear.affixValueContext;
   delete gear.enchants;
-  if (def.armorBaseStatsV1) gear.armorRulesGeneration = ARMOR_DEFINITION_V1;
-  clampEquippedVitals(data, game, gear);
-  return `効果を${Object.keys(rolled.affixes).length}個に再抽選した。`;
 }
 
 
