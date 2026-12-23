@@ -124,9 +124,10 @@ const key = 'englishQuest.save.v5';
       });
       await check('temple-and-party', async () => {
         await go('index.html?facility=temple');
-        await button('ジョブ解放').click();
-        await button('ジョブチェンジ').click();
-        await button('白魔道士').click();
+        await page.getByRole('group', { name: '転職する仲間' }).getByRole('button', { name: 'アルス・戦士' }).click();
+        await button('白魔道士・初回').click();
+        await page.getByRole('heading', { name: '白魔道士', exact: true }).waitFor();
+        await button(/^このジョブに転職する/, false).waitFor();
         await page.getByText('得意武器', { exact: true }).waitFor();
         await overflow();
         await go('party.html');
