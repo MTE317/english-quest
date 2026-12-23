@@ -1,39 +1,39 @@
-import { installMap6 } from './world-map6.js';
+import { installMap6 } from './world-map6.js?v=gear12-1';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
-import { installAlchemyV2 } from './alchemy-v2.js?v=player-support-1';
+import { installAlchemyV2 } from './alchemy-v2.js?v=gear12-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js';
 import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=season-calendar-2';
 import { installStar1Encounters } from './world-star1-encounters.js?v=season-calendar-1';
-import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
-import { validateWeightRules } from './equipment-weight.js';
-import { installExtraNamedDrops } from './drop-refresh-named.js?v=frostoria-1';
-import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=ultimate-rarity-2';
-import { validateDropRefresh } from './drop-refresh.js?v=equipment-catalog-1';
-import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=frostoria-1';
-import { installDropRefreshIncense } from './drop-refresh-incense.js?v=rarity-release-1';
-import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=ultimate-rarity-2';
-import { installStartingEquipment } from './starter-equipment.js?v=ultimate-rarity-2';
+import {installIntroEquipmentTrial} from './intro-equipment-trial.js?v=gear12-1';
+import { validateWeightRules } from './equipment-weight.js?v=gear12-1';
+import { installExtraNamedDrops } from './drop-refresh-named.js?v=gear12-1';
+import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=gear12-1';
+import { validateDropRefresh } from './drop-refresh.js?v=gear12-1';
+import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=gear12-1';
+import { installDropRefreshIncense } from './drop-refresh-incense.js?v=gear12-1';
+import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=gear12-1';
+import { installStartingEquipment } from './starter-equipment.js?v=gear12-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installSkillRefresh } from './skill-refresh.js';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';
 import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
-import { installMaterialCraftRecipes } from './craft-access.js?v=ultimate-rarity-2';
-import { installRecipeUnlocks } from './recipe-unlocks.js?v=ultimate-rarity-2';
-import { installMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
-import { installEssenceData } from './essences.js?v=ultimate-rarity-2';
+import { installMaterialCraftRecipes } from './craft-access.js?v=gear12-1';
+import { installRecipeUnlocks } from './recipe-unlocks.js?v=gear12-1';
+import { installMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
+import { installEssenceData } from './essences.js?v=gear12-1';
 import { installWorldData } from './world-journey.js?v=frostoria-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
-import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=ultimate-rarity-2';
+import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=gear12-1';
 import { denominateGoldData } from './gold.js?v=skill-growth-2';
 // ゲームで使う data/ のファイルをまとめて読み、ID で引ける形にする。
 import { loadCsv, loadJson, loadOptional } from './data.js?v=skill-growth-2';
 import { toNumber, splitList } from './csv.js?v=skill-growth-2';
-import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-materials.js?v=difficulty-equipment-1';
+import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-materials.js?v=gear12-1';
 
 const EQUIPMENT_TRIAL_FILES = {
   star2EquipmentTrial: 'star2_equipment_trial.json',
@@ -129,7 +129,7 @@ const FILES = {
   facilityRanks: 'facility_ranks.csv',
 };
 
-import { installMap1Crafting } from './map1-crafting.js?v=ultimate-rarity-2';
+import { installMap1Crafting } from './map1-crafting.js?v=gear12-1';
 import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=season-calendar-1';
 
 const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));
@@ -315,7 +315,7 @@ export function buildGameData(raw) {
     installDropRefreshLineup(world);
     installExtraNamedDrops(world);
   }
-  installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial,raw.star4EquipmentTrial,raw.star5EquipmentTrial,raw.star6EquipmentTrial,raw.star7EquipmentTrial],raw.cloakAccessoryTrial);
+  installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial,raw.star4EquipmentTrial,raw.star5EquipmentTrial,raw.star6EquipmentTrial,raw.star7EquipmentTrial],raw.cloakAccessoryTrial,raw.upperEquipment);
   installStartingEquipment(world);
   validateDropRefresh(world);
   const finalWorld=raw.worldStar1Encounters ? installStar1Encounters(world, raw.worldStar1Encounters) : world;
@@ -501,21 +501,21 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
   const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
-      // Cohorts are deliberately absent from the public boot path. The local
-      // server declares the contiguous set it exposes in its intro response.
+      // 公開版は★1〜7の個別表と★8〜12の統合表。旧試遊は指定した範囲だけ読む。
       const intro = loadJson(FILES.introEquipmentTrial).then(async ({data: config}) => {
         const publicRelease = publishEquipment && config.publish === true;
         if (config.enabled !== true && !publicRelease) return { introEquipmentTrial: config };
         const maxStar = config.maxStar ?? 1;
-        if (!Number.isInteger(maxStar) || maxStar < 1 || maxStar > 7) throw Error('装備試遊の★指定が不正です');
-        const keys = Array.from({length:maxStar-1}, (_, i) => `star${i+2}EquipmentTrial`);
+        if (!Number.isInteger(maxStar) || maxStar < 1 || (maxStar > 7 && maxStar !== 12)) throw Error('装備試遊の★指定が不正です');
+        const keys = Array.from({length:Math.min(maxStar,7)-1}, (_, i) => `star${i+2}EquipmentTrial`);
         if (config.decorators === true) keys.push('cloakAccessoryTrial');
         const cohorts = await Promise.all(keys.map(async key => {
           const {data: cohort} = await loadJson(EQUIPMENT_TRIAL_FILES[key]);
           if (!publicRelease && cohort.enabled !== true) throw Error(`${EQUIPMENT_TRIAL_FILES[key]} が試遊用に有効化されていません`);
           return [key, {...cohort, enabled: true}];
         }));
-        return { introEquipmentTrial: {...config, enabled:true, publicRelease}, ...Object.fromEntries(cohorts) };
+        const upperEquipment = maxStar === 12 ? (await loadJson('upper_equipment.json')).data : null;
+        return { introEquipmentTrial: {...config, enabled:true, publicRelease}, upperEquipment, ...Object.fromEntries(cohorts) };
       });
       const readMaster = async ([key, name]) => {
         const f = name.endsWith('.json') ? (await loadJson(name)).data : (await loadCsv(name)).rows;

@@ -1,10 +1,11 @@
+import { essenceGrade } from './essence-grades.js?v=essence-refresh-1';
 import { commonWeaponAvailable } from './common-weapon-drops.js';
 import { playerSupport, roundState } from './player-support-rules.js?v=player-support-1';
-// 調合 v2。公開★1〜7の攻撃基礎威力は単体・全体を別々に設定。
-export const ALCHEMY_GOLD = Object.freeze([600,1200,2400,3600,6000,7500,10500,15000,21000,30000]);
+// 調合 v2。公開★1〜12の攻撃基礎威力は単体・全体を別々に設定。
+export const ALCHEMY_GOLD = Object.freeze([600,1200,2400,3600,6000,7500,10500,15000,21000,30000,40000,50000]);
 export const ALCHEMY_SUPPORT_GOLD = Object.freeze(ALCHEMY_GOLD.map(gold=>gold/2));
-export const ALCHEMY_POWER = Object.freeze([125,200,300,325,475,875,1200,2100,2700,3500]);
-export const ALCHEMY_AREA_POWER = Object.freeze([50,75,100,150,210,300,400,1050,1350,1750]);
+export const ALCHEMY_POWER = Object.freeze([125,200,300,325,475,875,1200,2100,2700,3500,4400,5600]);
+export const ALCHEMY_AREA_POWER = Object.freeze([50,75,100,150,210,300,400,1050,1350,1750,2200,2800]);
 const stats = [
  ['str','力の薬','STR','beast_dragon'],['dex','技巧の薬','DEX','machine'],['mag','叡智の薬','MAG','spirit'],
  ['mnd','慈愛の薬','MND','life'],['def','守りの薬','DEF','machine'],['res','魔除けの薬','RES','soul'],
@@ -36,9 +37,9 @@ const reward = [
  ['stone','鍛冶師の香',1,5,'対象★の戦闘3勝ごとに同★強化石1個'],
  ['powder','付与師の香',30,3,'エンチャント粉獲得量+30%'],
 ];
-export const alchemyGrade = star => Math.ceil(star/2);
-export function alchemyCatalog(maxStar=10) {
- if (!Number.isInteger(maxStar)||maxStar<1||maxStar>10) throw Error('調合★範囲が不正');
+export const alchemyGrade = essenceGrade;
+export function alchemyCatalog(maxStar=12) {
+ if (!Number.isInteger(maxStar)||maxStar<1||maxStar>12) throw Error('調合★範囲が不正');
  const items=[],recipes=[];
  const add=(star,family,name,effect,target,value,description,options={})=>{
    const {essence=null,mana=3,qty=2,gold=ALCHEMY_GOLD[star-1],turns=null,battles=null,key=null,slot=null,valueText=null,fixedId=null}=options;

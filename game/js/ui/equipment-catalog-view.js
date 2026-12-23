@@ -1,15 +1,15 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=equipment-catalog-1';
-import { dropRefreshPreview } from '../drop-refresh.js?v=equipment-catalog-1';
-import { introTrialRoute } from '../intro-equipment-trial.js';
-import { gearDef, equipmentRequiredLevel, SLOT_LABEL } from '../character.js?v=ultimate-rarity-2';
-import { definitionWeight } from '../equipment-weight.js';
+import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=gear12-1';
+import { dropRefreshPreview } from '../drop-refresh.js?v=gear12-1';
+import { introTrialRoute } from '../intro-equipment-trial.js?v=gear12-1';
+import { gearDef, equipmentRequiredLevel, SLOT_LABEL } from '../character.js?v=gear12-1';
+import { definitionWeight } from '../equipment-weight.js?v=gear12-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
-import { equipmentBaseRows, equipmentEffectRows, equipmentType, rarityLabel } from '../equipment-picker-model.js?v=ultimate-rarity-2';
-import { equipmentEffectLine } from './equipment-effect-display.js?v=ultimate-rarity-2';
+import { equipmentBaseRows, equipmentEffectRows, equipmentType, rarityLabel } from '../equipment-picker-model.js?v=gear12-1';
+import { equipmentEffectLine } from './equipment-effect-display.js?v=gear12-1';
 import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
-import { catalogSites } from '../monster-catalog-details.js?v=enemy-affinities-1';
+import { catalogSites } from '../monster-catalog-details.js?v=gear12-1';
 
 const categories = { weapon:'武器', armor:'防具', accessory:'アクセサリー' };
 const count = rows => rows.filter(row => row.collected).length;

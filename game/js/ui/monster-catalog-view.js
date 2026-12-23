@@ -1,14 +1,14 @@
 import { makeRare, rareSpecies } from '../rare-species.js';
 import { rareRewards, crystalRows } from '../rare-rewards.js';
-import { essenceConversionTarget } from '../essences.js?v=ultimate-rarity-2';
-import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=ultimate-rarity-2';
+import { essenceConversionTarget } from '../essences.js?v=gear12-1';
+import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=gear12-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
-import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=equipment-catalog-1';
-import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=enemy-affinities-1';
+import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=gear12-1';
+import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=gear12-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js';
-import { expeditionBattleAp } from '../battle.js?v=enemy-affinities-1';
-import { affinityView } from './enemy-affinity-view.js';
+import { expeditionBattleAp } from '../battle.js?v=gear12-1';
+import { affinityView } from './enemy-affinity-view.js?v=gear12-1';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=frostoria-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;

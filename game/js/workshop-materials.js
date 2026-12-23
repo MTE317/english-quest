@@ -3,7 +3,7 @@
 export const starStoneActive = data => data.balance?.loot_refresh?.active === true
   && data.balance?.equipment_economy?.starStones?.enabled === true;
 export const starStoneId = star => `enhancement_stone_star_${star}`;
-export const STAR_STONES = Object.freeze(Array.from({length:10}, (_, i) => ({
+export const STAR_STONES = Object.freeze(Array.from({length:12}, (_, i) => ({
   id:starStoneId(i+1), name:`強化石 ★${i+1}`, star:i+1, minFacility:i+1,
 })));
 export function starStoneForGear(data, star) {

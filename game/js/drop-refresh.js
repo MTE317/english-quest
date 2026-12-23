@@ -1,15 +1,15 @@
 import { WEAPON_LINEUP, commonWeaponAvailable } from './common-weapon-drops.js';
-import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
-import { dropMintDefinition } from './drop-refresh-lineup.js?v=ultimate-rarity-2';
-import { NAMED_DROP_GENERATION, namedDropRate, usesNamedRates } from './drop-refresh-named.js?v=frostoria-1';
+import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
+import { dropMintDefinition } from './drop-refresh-lineup.js?v=gear12-1';
+import { NAMED_DROP_GENERATION, namedDropRate, usesNamedRates } from './drop-refresh-named.js?v=gear12-1';
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ultimate-rarity-2';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
-import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=ultimate-rarity-2';
+import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=gear12-1';
 import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
-import { craftAccess } from './craft-access.js?v=ultimate-rarity-2';
-import { makeGear } from './character.js?v=ultimate-rarity-2';
+import { craftAccess } from './craft-access.js?v=gear12-1';
+import { makeGear } from './character.js?v=gear12-1';
 import { rollSet } from './enchantment-roll.js?v=ultimate-rarity-2';
-import { pickWeighted } from './gear-drop-rules.js?v=ultimate-rarity-2';
+import { pickWeighted } from './gear-drop-rules.js?v=gear12-1';
 
 const bodySlots = new Set(['head','body','arm']);
 const categories = ['weapon','armor','shield','cloak','accessory'];
@@ -86,7 +86,7 @@ export function dropRefreshNamed(data,monsterId,star,generation=NAMED_DROP_GENER
 }
 // 同種別内で再配置・新規候補は標準の半分。既存の指名狙いへの影響を抑える。
 export const dropRefreshBrandWeight = (data,def,generation) =>
-  usesV2Identities(generation) && data.dropRefreshLineupAdditions?.has(def.id) ? .5 : 1;
+  def.commonBrandWeight ?? (usesV2Identities(generation) && data.dropRefreshLineupAdditions?.has(def.id) ? .5 : 1);
 
 export function selectDropRefreshCommon(data,star,rng,weightMultiplier=()=>1,lineupGeneration=data.dropRefreshRoleIdentityVersion) {
   const leaf=pickWeighted(dropRefreshPool(data,star,lineupGeneration),rng,row=>row.weight*weightMultiplier(row));
@@ -131,13 +131,19 @@ export function rollRareGear(data,game,star,rng,weight,generations,weights) {
     selectDropRefreshCommon(data,star,rng,weight,generations.lineupGeneration),rule,'epic',generations));
 }
 
-export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,generations={}) {
+// 通常戦のない連戦地点だけに、固有枠と独立した共通装備を戦闘単位で追加。
+export function bossRushCommon(data,node) {
+  const rule=data.balance.loot_refresh.bossRushCommon?.[node.key];
+  return rule && rule.region===node.region && rule.star===node.rank && !node.pending ? rule : null;
+}
+
+export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,generations={},count) {
   const rule=data.balance.loot_refresh.rarityFirst;
   if (generations.lineupGeneration === undefined)
     generations = {...generations, lineupGeneration:data.dropRefreshRoleIdentityVersion};
   const weights=generations.ordinaryWeights===undefined ? rule.ordinaryWeights : generations.ordinaryWeights;
   const ordinary=validRarityWeights(weights)?{...rule,weights}:rule;
-  return Array.from({length:ordinaryBattleGearCount(rule,rng)},()=>
+  return Array.from({length:count??ordinaryBattleGearCount(rule,rng)},()=>
     makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0),ordinary,undefined,generations));
 }
 
@@ -216,6 +222,10 @@ export function validateDropRefresh(data) {
   const config=data.balance?.loot_refresh;
   if (!config) return;
   validateRarityFirst(config.rarityFirst);
+  for (const rule of Object.values(config.bossRushCommon??{})) {
+    if (![rule.region,rule.star,rule.midboss,rule.boss].every(n=>Number.isSafeInteger(n)&&n>0)
+        || rule.star>12) throw Error('連戦の共通装備設定が不正です。');
+  }
   if (typeof config.active!=='boolean' || !roles.every(role=>config.equipmentChance[role]>=0 && config.equipmentChance[role]<=1)
     || !categories.every(key=>config.categoryWeights[key]>0) || categories.reduce((s,key)=>s+config.categoryWeights[key],0)!==100
     || !Number.isFinite(config.affixMultiplier) || config.affixMultiplier<=0) throw Error('新戦利品の設定が不正です。');

@@ -1,31 +1,31 @@
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
-import { equipmentWeight, weightLabel } from '../equipment-weight.js';
+import { equipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=frostoria-1';
+import { loadGameData } from '../gamedata.js?v=gear12-1';
 import { GameSession } from '../save.js?v=save-v5-2';
-import { normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
-import { seededRng } from '../dungeon.js?v=region-names-1';
+import { normalizeSessionGame } from '../game-state.js?v=gear12-1';
+import { seededRng } from '../dungeon.js?v=gear12-1';
 import {
   calendarOf,
-} from '../town.js?v=affix-transfer-1';
-import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
+} from '../town.js?v=gear12-1';
+import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=gear12-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=mana-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=gear12-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=enemy-affinities-1';
-import { buyGuildHabitat } from '../guild-habitat.js?v=ultimate-rarity-2';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=region-names-1';
-import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=region-names-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=gear12-1';
+import { buyGuildHabitat } from '../guild-habitat.js?v=gear12-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=gear12-1';
+import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=gear12-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=equipment-catalog-1';
-import { showReturnNotices } from '../ui/return-notices.js?v=ultimate-rarity-2';
-import { recoverTownParty } from '../town-recovery.js?v=ultimate-rarity-2';
+import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=gear12-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=gear12-1';
+import { recoverTownParty } from '../town-recovery.js?v=gear12-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';

@@ -1,41 +1,41 @@
-import { alchemySearchTargets } from '../alchemy-v2.js?v=player-support-1';
+import { alchemySearchTargets } from '../alchemy-v2.js?v=gear12-1';
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=affix-transfer-1';
-import { dropIncenseChoices, dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
+import { dropIncenseChoices, dropIncenseLabel } from '../drop-refresh-incense.js?v=gear12-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=frostoria-1';
+import { loadGameData } from '../gamedata.js?v=gear12-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
 import { BattleSettlementSaveError, GameSession, isRetiredTrialRun } from '../save.js?v=save-v5-2';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=gear12-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   lateRestStop, restStopGuide, returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=region-names-1';
-import { backpackSummary, addItem } from '../loot.js?v=affix-transfer-1';
-import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=ultimate-rarity-2';
-import { createBattleView } from '../ui/battle-view.js?v=frostoria-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=affix-transfer-1';
-import { createExpeditionCarry } from '../ui/expedition-carry.js?v=affix-transfer-1';
-import { hasGuildHabitat } from '../guild-habitat.js?v=ultimate-rarity-2';
+} from '../dungeon.js?v=gear12-1';
+import { backpackSummary, addItem } from '../loot.js?v=gear12-1';
+import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=gear12-1';
+import { createBattleView } from '../ui/battle-view.js?v=gear12-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=gear12-1';
+import { createExpeditionCarry } from '../ui/expedition-carry.js?v=gear12-1';
+import { hasGuildHabitat } from '../guild-habitat.js?v=gear12-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';
-import { showReturnNotices } from '../ui/return-notices.js?v=ultimate-rarity-2';
+import { showReturnNotices } from '../ui/return-notices.js?v=gear12-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=affix-transfer-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=gear12-1';
 
 import { expeditionScene } from '../ui/scenery.js?v=frostoria-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=affix-transfer-1';
+import { calendarOf } from '../town.js?v=gear12-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=frostoria-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=region-names-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=gear12-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=frostoria-1';
 
 const view = document.getElementById('view');

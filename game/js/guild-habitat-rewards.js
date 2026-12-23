@@ -1,4 +1,4 @@
-import { guildHabitatInfo } from './guild-habitat.js?v=ultimate-rarity-2';
+import { guildHabitatInfo } from './guild-habitat.js?v=gear12-1';
 import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { RARITY_CRYSTAL_IDS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 

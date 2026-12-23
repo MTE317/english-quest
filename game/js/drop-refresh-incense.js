@@ -18,7 +18,7 @@ export function installDropRefreshIncense(data) {
     ...Object.entries(accessories).map(([id,name]) => ['accessoryType','accessory',id,name]),
   ];
   const stars = config.stars ?? 10;
-  if (!Number.isSafeInteger(stars) || stars < 1 || stars > 10) throw new Error('探索香の★上限が不正です。');
+  if (!Number.isSafeInteger(stars) || stars < 1 || stars > 12) throw new Error('探索香の★上限が不正です。');
   const recipes = [];
   for (let star = 1; star <= stars; star++) {
     const material = `mana_star_${star}`;

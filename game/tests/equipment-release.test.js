@@ -19,17 +19,17 @@ function sessionFor(game) {
   return {session,storage};
 }
 
-test('公開設定で765件の定義と重量が有効になり、新規6人の遠征に保存される',()=>{
+test('公開設定で1185件の定義と重量が有効になり、新規6人の遠征に保存される',()=>{
   assert.equal(data.introEquipmentTrial.publicRelease,true);
-  assert.equal(data.introEquipmentTrial.rows.size,765);
+  assert.equal(data.introEquipmentTrial.rows.size,1185);
   assert.equal(data.introEquipmentTrial.decor,true);
-  assert.equal(data.introEquipmentTrial.maxStar,7);
+  assert.equal(data.introEquipmentTrial.maxStar,12);
   const {session,storage}=sessionFor(fresh(data));
   assert(session.game.party.every(m=>equipmentWeight(data,m)?.ok));
   startRun(data,session,config);
   const run=new GameSession({storage}).run;
   assert.equal(run.cloakAccessoryTrial,1);
-  assert.equal(run.introEquipmentTrialMaxStar,7);
+  assert.equal(run.introEquipmentTrialMaxStar,12);
   assert.equal(run.equipmentWeightGeneration,1);
   const loot=rollBattleLoot(data,session.game,config.dungeonId,1,[{monsterId:'slime'}],seededRng(11),{ruleSnapshot:run});
   assert(loot.gear.some(g=>g.introEquipmentTrial===1));
@@ -48,10 +48,10 @@ test('町の既存装備をそのまま残し、進行中の遠征には公開�
   existingRun.rollbackRun();
   normalizeSessionGame(data,existingRun);
   const town=new GameSession({storage});
-  assert.equal(town.game.introEquipmentTrialMaxStar,7);
+  assert.equal(town.game.introEquipmentTrialMaxStar,12);
   assert.equal(town.game.cloakAccessoryTrial,1);
   assert.deepEqual(town.game.party[0].equip.weapon,before);
   assert.equal(gearDef(data,before).introEquipmentDefinition,undefined);
   startRun(data,town,config);
-  assert.equal(town.run.introEquipmentTrialMaxStar,7);
+  assert.equal(town.run.introEquipmentTrialMaxStar,12);
 });

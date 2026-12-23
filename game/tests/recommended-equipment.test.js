@@ -191,7 +191,7 @@ for (const locked of [false,true]) test(`重量制の精霊術士：合法な胴
     installIntroEquipmentTrial(preview, enabled('intro_equipment_trial.json'),
       [2,3,4,5,6,7].map(star => enabled(`star${star}_equipment_trial.json`)), enabled('cloak_accessory_equipment_trial.json'));
   }
-  assert.equal(preview.introEquipmentTrial.maxStar, 7);
+  assert.equal(preview.introEquipmentTrial.maxStar, 12);
   assert.equal(preview.introEquipmentTrial.decor, true);
   // Replay the archived equipment-score comparison at its original sampled Lv.
   preview.balance = {...preview.balance, equipment_level_requirements:false};

@@ -1,39 +1,39 @@
 import { equippedProficiency } from '../f2.js';
-import { skillUpgradeView } from '../ui/skill-upgrade.js?v=all-skill-stats-1';
-import { openSkillDetails } from '../ui/skill-details.js?v=skill-copy-2';
+import { skillUpgradeView } from '../ui/skill-upgrade.js?v=gear12-1';
+import { openSkillDetails } from '../ui/skill-details.js?v=gear12-1';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=ultimate-rarity-2';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=gear12-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
-import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js';
-import { recoverTownParty } from '../town-recovery.js?v=ultimate-rarity-2';
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=affix-transfer-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=ultimate-rarity-2';
+import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
+import { recoverTownParty } from '../town-recovery.js?v=gear12-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=gear12-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=gear12-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
-import { setStoredGearProtection } from '../storage-list.js?v=ultimate-rarity-2';
-import { storageView } from '../ui/storage-view.js?v=affix-transfer-1';
+import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
+import { storageView } from '../ui/storage-view.js?v=gear12-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=frostoria-1';
+import { loadGameData } from '../gamedata.js?v=gear12-1';
 import { GameSession } from '../save.js?v=save-v5-2';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=ultimate-rarity-2';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=gear12-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=ultimate-rarity-2';
+} from '../character.js?v=gear12-1';
 import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
-} from '../growth.js?v=ultimate-rarity-2';
-import { skillMp } from '../battle.js?v=enemy-affinities-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=ultimate-rarity-2';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ultimate-rarity-2';
+} from '../growth.js?v=gear12-1';
+import { skillMp } from '../battle.js?v=gear12-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=gear12-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=gear12-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 
-import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=ultimate-rarity-2';
+import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=gear12-1';
 
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
@@ -41,7 +41,7 @@ import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';
-import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=ultimate-rarity-2';
+import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=gear12-1';
 import { skillRefreshJobGrades } from '../skill-refresh.js';
 
 const view = document.getElementById('view');

@@ -4,9 +4,9 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { effectDisplay } from '../equipment-effects.js?v=rarity-release-1';
-import { gearAffixValue } from '../character.js?v=ultimate-rarity-2';
-import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=ultimate-rarity-2';
-import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=ultimate-rarity-2';
+import { gearAffixValue } from '../character.js?v=gear12-1';
+import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=gear12-1';
+import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=gear12-1';
 
 // 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。
 export function storageView(data, game, state, { onProtect } = {}) {

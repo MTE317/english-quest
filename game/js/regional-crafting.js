@@ -1,7 +1,7 @@
 import { AFFIX_V2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
-import { gearDropPool } from './gear-drop-rules.js?v=ultimate-rarity-2';
-import { ARMOR_DEFINITION_V1 } from './individual-equipment.js?v=ultimate-rarity-2';
+import { gearDropPool } from './gear-drop-rules.js?v=gear12-1';
+import { ARMOR_DEFINITION_V1 } from './individual-equipment.js?v=gear12-1';
 
 export function installRegionalCrafting(data, config) {
   if (!config) return;

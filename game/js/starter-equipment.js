@@ -1,10 +1,10 @@
-import { armorDefinitionActive, gearArmorOptions, individualDefinition } from './individual-equipment.js?v=ultimate-rarity-2';
-import { introTrialRow, INTRO_EQUIPMENT_V1 } from './intro-equipment-trial.js';
+import { armorDefinitionActive, gearArmorOptions, individualDefinition } from './individual-equipment.js?v=gear12-1';
+import { introTrialRow, INTRO_EQUIPMENT_V1 } from './intro-equipment-trial.js?v=gear12-1';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
 import { activeHandsGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 // 初期装備の配布と、武器・防具屋の廃止に伴う一度限りの引継ぎ。
-import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=ultimate-rarity-2';
+import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=gear12-1';
 
 const VERSION = 1;
 const SLOTS = ['weapon', 'head', 'body', 'arm'];

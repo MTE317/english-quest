@@ -1,4 +1,4 @@
-import {introTrialRow,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
+import {introTrialRow,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
 // Generation 1: limit the completed loadout, never individual battle effects.
 export const WEIGHT_C = 1;
 
