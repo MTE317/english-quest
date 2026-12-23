@@ -412,6 +412,11 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-map15-scorched-lab { --scene: url('../art/map15-scorched-lab.webp'); }
 .scene-map15-automaton-works { --scene: url('../art/map15-automaton-works.webp'); }
 .scene-map15-crimson-kiln { --scene: url('../art/map15-crimson-kiln.webp'); }
+.scene-map16-inverted-mesa { --scene: url('../art/map16-inverted-mesa.webp'); }
+.scene-map16-stone-gate { --scene: url('../art/map16-stone-gate.webp'); }
+.scene-map16-falling-steps { --scene: url('../art/map16-falling-steps.webp'); }
+.scene-map16-shadow-depths { --scene: url('../art/map16-shadow-depths.webp'); }
+.scene-map16-reversal-gate { --scene: url('../art/map16-reversal-gate.webp'); }
 .scene-map9-drift-beach { --scene: url('../art/map9-drift-beach.webp'); }
 .scene-map9-tidal-canal { --scene: url('../art/map9-tidal-canal.webp'); }
 .scene-map9-sky-isles { --scene: url('../art/map9-sky-isles.webp'); }
@@ -487,6 +492,11 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map15-scorched-lab,
   .scene-map15-automaton-works,
   .scene-map15-crimson-kiln,
+  .scene-map16-inverted-mesa,
+  .scene-map16-stone-gate,
+  .scene-map16-falling-steps,
+  .scene-map16-shadow-depths,
+  .scene-map16-reversal-gate,
   .scene-map9-drift-beach,
   .scene-map9-tidal-canal,
   .scene-map9-sky-isles,

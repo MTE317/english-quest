@@ -92,7 +92,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94],[16,26,82]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -142,7 +142,19 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===15?{
+  assert.deepEqual(Object.fromEntries(named),region===16?{
+    map16_named_greno_spear:.05,
+    map16_named_balka_bracelet:.05,
+    map16_named_golze_hammer:.05,
+    map16_named_valsia_cloak:.05,
+    map16_named_egne_ring:.1,
+    map16_named_gargano_necklace:1,
+    map16_named_balkran_great_shield:.65,
+    map16_named_dolvan_hammer:.65,
+    map16_named_noctalis_tome:.65,
+    map16_named_regna_bow:.45,
+    map16_named_galzea_sword:.65
+  }:region===15?{
     map15_named_palk_spear:.05,
     map15_named_metia_ring:.05,
     map15_named_vila_cloak:.05,
@@ -243,7 +255,9 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===15?[
+  for(const [key,floors,prize,itemId] of region===16?[
+    ['101',[2,4],36000,'map16_named_gargano_necklace']
+  ]:region===15?[
     ['98',[3,5],68000,'map15_named_beligana_necklace']
   ]:region===14?[
     ['90',[2,4],36000,'map14_named_lufelis_staff'],['92',[2,4],50000,'map14_named_maldia_ring']
@@ -543,7 +557,7 @@ test('塩原の再登場敵は図鑑IDを共有し、危険な状態異常を持
   }
 });
 
-test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫・アルケミアの回復・障壁は対象の最大HPを基準に発動する', () => {
+test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫・アルケミア・グラヴィスの回復・障壁は対象の最大HPを基準に発動する', () => {
   for (const [key, casterId, friendId, rate] of [
     ['59','map8_minel','map8_holos',.16], ['60','map8_minel','map8_krum',.16],
     ['61','map8_orvan','map8_orda',.16], ['61','map8_cavalry',null,.12],
@@ -554,7 +568,8 @@ test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫・�
     ['77','map11_carne','map11_granne',.18], ['79','map11_carne','map11_gilza',.18],
     ['87','map13_ryuen','map13_valt',.16], ['90','map14_lufe','map14_veg',.16],
     ['93','map14_erine','map14_astel',.18], ['95','map14_lamias','map14_areus',.16],
-    ['99','map15_nomek','map15_garne',.16], ['99','map15_axion',null,.10]
+    ['99','map15_nomek','map15_garne',.16], ['99','map15_axion',null,.10],
+    ['102','map16_balkran',null,.10]
   ]) {
     const game = fresh();
     const dungeonId = worldNode(data,key).id;
@@ -1212,4 +1227,104 @@ test('実験場の火傷と魔力漏出は単体・回数制限付き。再登�
     if(id==='eq3_sealed_moth')assert.equal(monsters[0].lv,monsters[1].lv);
     else assert.ok(monsters[1].lv>monsters[0].lv);
   }
+});
+
+test('グラヴィスへは3経路から続行でき、逆さ岩原の各分岐と再訪先を保存する',()=>{
+  for(const [from,dir,branch,key] of [['44','forward','left','102'],['76','left','forward','103'],['96','left','right','105']]){
+    const {session:s,storage}=begin(from);
+    clear(s);
+    const stone=go(s,dir).stoneId;
+    assert.equal(stone,'map_stone_16');
+    assert.deepEqual(entry(s.game,stone),['101']);
+    enterWorldFrontier(data,s,'map16_inverted_mesa',s.run.worldVisit);
+    clear(s);
+    assert.equal(s.run.bossDefeated,false);
+    go(s,branch);
+    assert.equal(s.run.dungeonId,worldNode(data,key).id);
+    clear(s);
+    returnToTown(data,s);
+    assert.deepEqual(entry(new GameSession({storage}).game,stone),['101',key]);
+  }
+});
+
+test('岩機の門と落界の石段はボス討伐後に竜底へ合流し、岩機の門の左はアストレアの転移石を開く',()=>{
+  for(const [key,dir] of [['102','left'],['102','forward'],['103','forward']]){
+    const {session:s,storage}=begin(key);
+    const exits=()=>exitChoices(data,s.game,s.run).filter(e=>!e.town);
+    assert.deepEqual(exits().map(e=>[e.to,e.open]),key==='102'?[['map_stone_20',false],['104',false]]:[['104',false]]);
+    clear(s);
+    assert.ok(exits().every(e=>e.open));
+    const next=go(s,dir);
+    if(dir==='left'){
+      assert.equal(next.stoneId,'map_stone_20');
+      returnToTown(data,s);
+      const saved=new GameSession({storage});
+      assert.ok(saved.game.worldJourney.stones.includes('map_stone_20'));
+      assert.deepEqual(entry(saved.game,'map_stone_20'),[]);
+    }else{
+      assert.equal(s.run.dungeonId,'map16_shadow_depths');
+      clear(s);
+      assert.equal(s.game.catalog.defeats.map16_noctalis,1);
+    }
+  }
+});
+
+test('地殻の反転門の初戦は強敵単独。中ボス撃破直後の再開ではネクロディアへの道はまだ開かない',()=>{
+  const node=worldNode(data,'105'),pin={};
+  pinEnemyStatPreview(data,pin);
+  const live=worldDataForRun(data,pin);
+  for(const [roll,id] of [[0,'map16_ragul'],[.99,'map16_egne']]){
+    const enemies=makeEncounter(live,node.id,1,()=>roll);
+    assert.deepEqual(enemies.map(e=>e.monsterId),[id]);
+    assert.equal(dropRefreshRole(data,enemies[0]),'strong');
+    assert.equal(expeditionBattleAp(data,enemies),18);
+    assert.ok(!enemies[0].boss && enemies[0].lv>=98 && enemies[0].lv<=100);
+  }
+  const {session,storage}=begin('105');
+  let s=session;
+  const exit=()=>exitChoices(data,s.game,s.run).find(e=>e.to==='map_stone_18');
+  for(let f=1;f<=3;f++){
+    assert.equal(exit().open,false);
+    startNextBattle(data,s);
+    const enemies=s.run.battle.enemies;
+    assert.equal(enemies.length,1);
+    if(f>1)assert.equal(enemies[0].monsterId,f===2?'map16_regna':'map16_galzea');
+    assert.equal(expeditionBattleAp(data,enemies),[18,24,36][f-1]);
+    win(s);
+    if(f===2){
+      s=new GameSession({storage});
+      normalizeGame(data,s.game,s.run);
+      assert.equal(s.run.floor,3);
+      assert.ok(!s.run.bossDefeated && !s.game.cleared[node.id]);
+      assert.ok(!s.game.worldJourney.stones.includes('map_stone_18'));
+    }
+  }
+  assert.equal(s.game.cleared[node.id],1);
+  assert.equal(exit().open,true);
+  assert.equal(go(s,'forward').stoneId,'map_stone_18');
+  assert.ok(new GameSession({storage}).game.worldJourney.stones.includes('map_stone_18'));
+});
+
+test('グラヴィスの岩機は高物防のゴーレム、石段は打撃、竜底は闇。既存の封竜の能力と図鑑を共有する',()=>{
+  const pin={};
+  pinEnemyStatPreview(data,pin);
+  const live=worldDataForRun(data,pin);
+  for(const key of ['102','103','104']){
+    const node=worldNode(live,key);
+    for(const {id} of node.habitat){
+      const enemy=makeEnemy(live,id,{dungeonId:node.id,boss:node.bossId===id});
+      assert.equal(enemy.star,node.rank);
+      if(key==='102'){
+        assert.deepEqual(live.monsters.get(id).types,['golem']);
+        assert.ok(enemy.def>enemy.res,id);
+      }else{
+        assert.ok(enemy.skillProfile.skills.some(a=>a.element===(key==='103'?'blunt':'dark')),id);
+      }
+    }
+  }
+  const sealed='eq3_sealed_dragon';
+  const dragon=key=>makeEnemy(live,sealed,{dungeonId:worldNode(live,key).id});
+  const stats=e=>[e.monsterId,e.star,e.lv,e.maxHp,e.str,e.mag,e.def,e.res,e.spd];
+  assert.deepEqual(stats(dragon('45')),stats(dragon('101')));
+  assert.ok(live.monsters.get(sealed).dungeons.includes('map16_inverted_mesa'));
 });

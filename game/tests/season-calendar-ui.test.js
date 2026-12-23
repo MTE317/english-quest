@@ -19,7 +19,7 @@ test('仲間一覧に廃止された日付を参照する表示がなく、出�
   for(const node of data.worldRoutes.nodes)assert.equal(worldDestinationInfo(data,node),node.pending?'未公開':'');
 });
 
-test('公開100地点の地図・出発画面・購入済み生息情報に季節制限を表示しない',t=>{
+test('公開105地点の地図・出発画面・購入済み生息情報に季節制限を表示しない',t=>{
   class TestNode{
     constructor(tag,text=''){this.tag=tag;this.textContent=text;this.children=[];this.attrs={};}
     append(...children){this.children.push(...children);}
@@ -34,7 +34,7 @@ test('公開100地点の地図・出発画面・購入済み生息情報に季�
   t.after(()=>{globalThis.document=oldDoc;globalThis.Node=oldNode;});
   const g=createNewGame(data,defaultPartySpecs(data));
   const nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
-  assert.equal(nodes.length,100);
+  assert.equal(nodes.length,105);
   g.worldJourney.seen=nodes.map(n=>n.key);
   g.worldJourney.visited=[...g.worldJourney.seen];
   g.worldJourney.stones=data.worldRoutes.stones.map(s=>s.id);

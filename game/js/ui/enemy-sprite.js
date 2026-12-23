@@ -426,6 +426,32 @@ const sprites = new Map([
   ['map15_axion', new URL('../../assets/enemies/map15_axion.png', import.meta.url).href],
   ['map15_verdona', new URL('../../assets/enemies/map15_verdona.png', import.meta.url).href],
   ['map15_ignelard', new URL('../../assets/enemies/map15_ignelard.png', import.meta.url).href],
+  ['map16_golde', new URL('../../assets/enemies/map16_golde.png', import.meta.url).href],
+  ['map16_torna', new URL('../../assets/enemies/map16_torna.png', import.meta.url).href],
+  ['map16_greno', new URL('../../assets/enemies/map16_greno.png', import.meta.url).href],
+  ['map16_balka', new URL('../../assets/enemies/map16_balka.png', import.meta.url).href],
+  ['map16_form', new URL('../../assets/enemies/map16_form.png', import.meta.url).href],
+  ['map16_golna', new URL('../../assets/enemies/map16_golna.png', import.meta.url).href],
+  ['map16_golze', new URL('../../assets/enemies/map16_golze.png', import.meta.url).href],
+  ['map16_dalm', new URL('../../assets/enemies/map16_dalm.png', import.meta.url).href],
+  ['map16_glorl', new URL('../../assets/enemies/map16_glorl.png', import.meta.url).href],
+  ['map16_vern', new URL('../../assets/enemies/map16_vern.png', import.meta.url).href],
+  ['map16_norva', new URL('../../assets/enemies/map16_norva.png', import.meta.url).href],
+  ['map16_garek', new URL('../../assets/enemies/map16_garek.png', import.meta.url).href],
+  ['map16_ragul', new URL('../../assets/enemies/map16_ragul.png', import.meta.url).href],
+  ['map16_egne', new URL('../../assets/enemies/map16_egne.png', import.meta.url).href],
+  ['map16_margos', new URL('../../assets/enemies/map16_margos.png', import.meta.url).href],
+  ['map16_gramd', new URL('../../assets/enemies/map16_gramd.png', import.meta.url).href],
+  ['map16_golnad', new URL('../../assets/enemies/map16_golnad.png', import.meta.url).href],
+  ['map16_valsia', new URL('../../assets/enemies/map16_valsia.png', import.meta.url).href],
+  ['map16_moldeck', new URL('../../assets/enemies/map16_moldeck.png', import.meta.url).href],
+  ['map16_egra', new URL('../../assets/enemies/map16_egra.png', import.meta.url).href],
+  ['map16_gargano', new URL('../../assets/enemies/map16_gargano.png', import.meta.url).href],
+  ['map16_balkran', new URL('../../assets/enemies/map16_balkran.png', import.meta.url).href],
+  ['map16_dolvan', new URL('../../assets/enemies/map16_dolvan.png', import.meta.url).href],
+  ['map16_noctalis', new URL('../../assets/enemies/map16_noctalis.png', import.meta.url).href],
+  ['map16_regna', new URL('../../assets/enemies/map16_regna.png', import.meta.url).href],
+  ['map16_galzea', new URL('../../assets/enemies/map16_galzea.png', import.meta.url).href],
   ['map9_mirag', new URL('../../assets/enemies/map9_mirag.png', import.meta.url).href],
   ['map9_lagoon', new URL('../../assets/enemies/map9_lagoon.png', import.meta.url).href],
   ['map9_zephari', new URL('../../assets/enemies/map9_zephari.png', import.meta.url).href],
@@ -555,7 +581,7 @@ export function monsterSpriteUrl(monsterId) {
 
 export function enemySpriteUrl(dungeonId, monsterId) {
   if (/^job_trial_(?:v2_)?[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
-  if (/^map(?:[1-9]|1[0-5])_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
+  if (/^map(?:[1-9]|1[0-6])_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 
@@ -623,6 +649,12 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
   map15_axion: 72,
   map15_verdona: 64,
   map15_ignelard: 72,
+  map16_gargano: 72,
+  map16_balkran: 72,
+  map16_dolvan: 72,
+  map16_noctalis: 72,
+  map16_regna: 64,
+  map16_galzea: 72,
   map9_calvi: 72, map9_ecrio: 72, map9_reivo: 72, map9_aldo: 64, map9_aqueris: 72, map9_spinor: 72,
   map8_forno: 72, map8_salvan: 72, map8_cavalry: 64, map8_terragal: 72,
   map7_ragam: 72, map7_tirne: 72, map7_faremia: 72, map7_velgaza: 72,
@@ -647,7 +679,7 @@ export function battleEnemyArt(dungeonId, enemy) {
   const size = nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', 'data-art-size': /^map(?:[1456789]|1[0-5])_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
+    class: 'battle-enemy-sprite', 'data-art-size': /^map(?:[1456789]|1[0-6])_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;

@@ -1,7 +1,7 @@
-import { fieldEnemyHpRate } from './encounter.js?v=alchemia-1';
+import { fieldEnemyHpRate } from './encounter.js?v=gravis-1';
 import { knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
-import { makeEnemy, enemyStatusTier } from './battle.js?v=alchemia-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=alchemia-1';
+import { makeEnemy, enemyStatusTier } from './battle.js?v=gravis-1';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=gravis-1';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=frostoria-2';
 
