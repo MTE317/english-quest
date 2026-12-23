@@ -7,6 +7,7 @@ import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle,afterBattle} from '../js/dungeon.js';
 import {monsterSpriteUrl,enemySpriteUrl} from '../js/ui/enemy-sprite.js';
+import {habitatRewardState} from '../js/guild-habitat-rewards.js';
 import {catalogMonsters} from '../js/monster-catalog.js';
 import {monsterCatalogView,monsterCatalogDetail} from '../js/ui/monster-catalog-view.js';
 import {makeRare,rareSpecies,rareTurn,rareHit,addRareEncounter,rareDefeat,delayOpeningEscape} from '../js/rare-species.js';
@@ -20,9 +21,9 @@ const newGame=()=>createNewGame(data,defaultPartySpecs(data));
 const sites=data.worldRoutes.nodes.filter(n=>makeRare(n.id));
 const siteFor=kind=>sites.find(n=>makeRare(n.id).rare.reward===kind).id;
 
-function sessionFor(site) {
-  const storage=new MemoryStorage(),session=new GameSession({storage});
-  session.startNew(newGame());
+function sessionFor(site, game=newGame(), storage=new MemoryStorage()) {
+  const session=new GameSession({storage});
+  session.startNew(game);
   startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:41});
   assert.equal(session.run.rareVersion,1);
   session.updateRun(run=>{
@@ -49,7 +50,7 @@ test('配置、出現率境界、8体上限、戦闘番号単位の再抽選防�
       assert.equal(e.star,node.rank);
       ids.add(e.monsterId);
       assert.equal(enemySpriteUrl(node.id,e.monsterId),monsterSpriteUrl(e.monsterId));
-      assert.ok(!catalogMonsters(data).some(m=>m.id===e.monsterId));
+      assert.equal(catalogMonsters(data).filter(m=>m.id===e.monsterId).length,1);
     }
     for (const rate of [0,.079999,.08,.99]) {
       const run={rareVersion:1,dungeonId:node.id,worldVisit:1,floor:1,battleIndex:0};
@@ -169,7 +170,7 @@ test('初巡の順番、束縛と固有行動、戦闘状態の保存',()=>{
   }
 });
 
-test('希少種の図鑑は遭遇済みの名前・地点だけを開示し、通常図鑑と分離する', t=>{
+test('希少種は共通図鑑に表示し、名前・地点は遭遇分だけ開示する', t=>{
   class FakeNode {
     constructor(tag, text = '') {
       Object.assign(this, { tag, text, attrs: {}, listeners: {}, children: [] });
@@ -196,11 +197,13 @@ test('希少種の図鑑は遭遇済みの名前・地点だけを開示し、�
 
   const s=sessionFor(siteFor('crystal')), e=s.run.battle.enemies.at(-1);
   const other=rareSpecies.find(m=>m.id!==e.monsterId);
-  const catalog=monsterCatalogView(data,s.game,{rare:true});
+  const catalog=monsterCatalogView(data,s.game,{selected:e.monsterId});
+  assert.ok(catalog.textContent.includes(' / 282種'));
+  assert.ok(catalog.textContent.includes(s.run.battle.enemies[0].name));
   assert.ok(catalog.textContent.includes(e.name));
   assert.ok(!catalog.textContent.includes(other.name));
   assert.ok(!catalog.textContent.includes('独立に2回'));
-  assert.ok(!monsterCatalogView(data,s.game,{}).textContent.includes(e.name));
+  assert.ok(monsterCatalogView(data,s.game,{}).textContent.includes(e.name));
   for (const m of rareSpecies) {
     const site=sites.find(n=>makeRare(n.id).monsterId===m.id);
     const game={catalog:{monsters:[m.id],defeats:{[m.id]:5},encounterSites:{[m.id]:{[site.id]:[1]}}}};
@@ -208,5 +211,33 @@ test('希少種の図鑑は遭遇済みの名前・地点だけを開示し、�
     assert.ok(info.includes(site.name));
     assert.ok(info.includes({ap:'AP',equipment:'エピック以上',crystal:'独立に2回'}[m.reward]));
     for (const n of sites.filter(n=>n.id!==site.id)) assert.ok(!info.includes(n.name));
+  }
+});
+
+test('混成戦から再開した希少種が逃げても観測は成立し、討伐時だけ5体目が保存される',()=>{
+  const site=siteFor('crystal'), id=makeRare(site).monsterId;
+  const node=sites.find(n=>n.id===site);
+  for (const fled of [true,false]) {
+    const game=newGame(), storage=new MemoryStorage();
+    game.worldJourney.seen.push(node.key);
+    game.habitatPurchases=[site];
+    const ids=node.habitat.map(m=>m.id);
+    game.catalog={monsters:ids,defeats:Object.fromEntries(ids.map(k=>[k,5]))};
+    if (!fled) {
+      game.catalog.monsters.push(id);
+      game.catalog.defeats[id]=4;
+    }
+    const session=sessionFor(site,game,storage), b=session.run.battle;
+    b.enemies.at(-1).fled=fled;
+    for (const e of b.enemies) e.hp=0;
+    b.result='win';
+    afterBattle(data,session);
+    const restored=new GameSession({storage});
+    restored.load(data);
+    const rows=habitatRewardState(data,restored.game).sites.get(site);
+    assert.equal(rows.find(r=>r.key.endsWith(':observe')).complete,true);
+    assert.equal(rows.find(r=>r.key.endsWith(':complete')).complete,!fled);
+    assert.equal(restored.game.catalog.defeats[id]??0,fled?0:5);
+    assert.equal(restored.game.catalog.rareEncounters[id],1);
   }
 });

@@ -1,4 +1,4 @@
-import { makeRare, rareSpecies } from '../rare-species.js';
+import { makeRare } from '../rare-species.js';
 import { rareRewards, crystalRows } from '../rare-rewards.js';
 import { essenceConversionTarget } from '../essences.js?v=gear12-1';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=gear12-1';
@@ -25,7 +25,7 @@ function catalogPortrait(monster, size = 48) {
 }
 
 function revealedEssenceDrops(data,game,monster,loot=null) {
-  if (monster.arenaOnly || !game.catalog?.monsters?.includes(monster.id) ||
+  if (monster.isRare || monster.arenaOnly || !game.catalog?.monsters?.includes(monster.id) ||
       !monsterUnlocks(monster,game.catalog?.defeats?.[monster.id]??0,game.catalog?.affinities?.[monster.id]).drops) return [];
   const materials=data.balance?.loot_refresh?.active===true
     ? catalogSites(data,game,monster).flatMap(site=>dropRefreshMonsterInfo(data,game,monster,site.id)?.rewards.flatMap(r=>r.materials)??[])
@@ -57,12 +57,14 @@ function actionRows(data,skills) {
   })):note('技の詳細記録なし');
 }
 
-function rareDetail(data,game,monster) {
+function rareDetail(data,game,monster,dungeonId) {
   const id=monster.id, book=game.catalog, count=book.defeats?.[id]??0;
   const known=monsterUnlocks(monster,count,book.affinities?.[id]);
   const {groups,statusGroups}=enemyAffinityGroups(data,game,{...monster,monsterId:id},known);
   const locked=key=>note(waiting(count,MONSTER_UNLOCK_THRESHOLDS[key]));
-  const visits=Object.keys(book.encounterSites?.[id]??{}).flatMap(site=>{
+  // 生息情報からは選択した地点だけ、図鑑からは実際に遭遇した地点だけを表示。
+  const sites=dungeonId ? [dungeonId] : Object.keys(book.encounterSites?.[id]??{});
+  const visits=sites.flatMap(site=>{
     const e=makeRare(site);
     if (e?.monsterId!==id) return [];
     const {weights,ap}=rareRewards(e.star);
@@ -90,7 +92,7 @@ function rareDetail(data,game,monster) {
 
 export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeonId} = {}) {
   if (!game.catalog?.monsters?.includes(monster.id)) return [];
-  if (rareSpecies.some(m=>m.id===monster.id)) return rareDetail(data,game,monster);
+  if (monster.isRare) return rareDetail(data,game,monster,dungeonId);
   const count = game.catalog?.defeats?.[monster.id] ?? 0;
   const known = monsterUnlocks(monster, count, game.catalog?.affinities?.[monster.id]);
   const threshold = MONSTER_UNLOCK_THRESHOLDS;
@@ -169,12 +171,10 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
 }
 
 export function monsterCatalogView(data, game, state) {
-  const enabled=data.worldRoutes?.encounterRevision==='world-enemy-v4' && data.balance?.loot_refresh?.rarityFirst?.enabled;
-  const rare=enabled && state.rare;
-  const monsters = rare ? rareSpecies : catalogMonsters(data);
+  const monsters = catalogMonsters(data);
   const encountered = new Set(game.catalog?.monsters ?? []);
   // Build options and matches from disclosed drops only, never unencountered monsters.
-  const discoveredEssences=new Map(monsters.filter(m=>!rare && encountered.has(m.id)).map(m=>[m.id,revealedMonsterEssenceIds(data,game,m)]));
+  const discoveredEssences=new Map(monsters.filter(m=>encountered.has(m.id)).map(m=>[m.id,revealedMonsterEssenceIds(data,game,m)]));
   const essenceOptions=[...new Set([...discoveredEssences.values()].flatMap(ids=>[...ids]))]
     .map(id=>data.essenceDefs?.get(id)??data.materials.get(id)).filter(Boolean).sort((a,b)=>a.essenceStage-b.essenceStage||a.name.localeCompare(b.name,'ja'));
   if(!essenceOptions.some(e=>e.id===state.essence))state.essence='';
@@ -205,15 +205,6 @@ export function monsterCatalogView(data, game, state) {
   if (selected) select(selected);
   else render(panel, el('p', { class: 'muted' }, 'ダンジョンで出会ったモンスターの情報がここに記録されます。'));
   const output=el('section', { class: 'monster-catalog' },
-    enabled ? el('div',{class:'catalog-switch',role:'group','aria-label':'図鑑の種類'},
-      ['モンスター','希少種'].map((text,i)=>el('button',{type:'button','aria-pressed':String(Boolean(rare)===Boolean(i)),
-        onclick:()=>{
-          if (Boolean(i)===Boolean(rare)) return;
-          state.rare=Boolean(i);state.selected=null;state.essence='';
-          const next=monsterCatalogView(data,game,state);
-          output.replaceWith(next);
-          next.querySelector('.catalog-switch [aria-pressed="true"]')?.focus();
-        }},text))) : null,
     essenceOptions.length ? el('label',{class:'small'},'判明したエッセンスで絞る',
       el('select',{class:'select',onchange:event=>{
         state.essence=event.target.value;const value=state.essence;

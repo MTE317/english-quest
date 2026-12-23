@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
+import { makeRare } from '../js/rare-species.js';
 import { catalogMonsters } from '../js/monster-catalog.js';
 import { battleEnemyDetail } from '../js/ui/battle-enemy-detail.js';
 import { catalogEnemyProfiles, enemyAffinityGroups } from '../js/monster-catalog-details.js';
@@ -11,12 +12,13 @@ import { elementMul, enemyStatusChance, makeEnemy, skillAffinityTargets } from '
 import { seededRng } from './helpers.js';
 
 const data = await loadLiveData();
-test('公開270種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
+const fromCatalog = monster => monster.isRare ? makeRare(monster.dungeons[0]) : makeEnemy(data, monster.id);
+test('希少種を含む公開282種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
   const catalog = catalogMonsters(data);
-  assert.equal(catalog.length, 270);
+  assert.equal(catalog.length, 282);
   const counts = [0, 0, 0, 0];
   for (const monster of catalog) {
-    const e = makeEnemy(data, monster.id);
+    const e = fromCatalog(monster);
     const elements = [...e.weak, ...e.resist, ...e.strongWeak, ...e.immune];
     assert.equal(new Set(elements).size, elements.length, monster.id);
     assert.ok(elements.every(id => data.elements.has(id) && id !== 'none'), monster.id);
@@ -39,7 +41,7 @@ test('公開270種で属性の重複・無属性の補正がなく、状態異�
     if (status.includes('★')) counts[2]++;
     if (status.includes('×')) counts[3]++;
   }
-  assert.deepEqual(counts, [74, 74, 63, 144]);
+  assert.deepEqual(counts, [80, 83, 75, 156]);
 });
 
 test('レグナード・カエロス・アズラヴェルの個別調整と大弱点を両立する', () => {
@@ -79,7 +81,7 @@ test('全公開種で図鑑と敵詳細の基礎相性を戦闘計算と照合�
   const rates = {strongWeak:2, weak:1.5, normal:1, resist:.5, immune:0};
   for (const monster of catalogMonsters(data)) {
     const game = {catalog:{defeats:{[monster.id]:3}}};
-    const enemy = makeEnemy(data, monster.id);
+    const enemy = fromCatalog(monster);
     const detail = battleEnemyDetail(data, game, enemy);
     const catalog = enemyAffinityGroups(data, game, {...monster,boss:monster.isBoss}, {elements:true,statuses:true});
     assert.deepEqual(detail.groups, catalog.groups, monster.id);
@@ -92,7 +94,8 @@ test('全公開種で図鑑と敵詳細の基礎相性を戦闘計算と照合�
     for (const [id,status] of data.statusEffects) {
       const key = Object.keys(rates).find(k=>detail.statusGroups[k].includes(status.name));
       const base = enemy.boss ? data.balance.battle_formulas.boss_status_mul : 1;
-      assert.equal(rates[key] * .1 * base, enemyStatusChance(data, enemy, 1, id, .1), monster.id+' '+id);
+      const bindRate = enemy.rare && id==='bind' && key==='normal' ? .75 : 1;
+      assert.equal(rates[key] * .1 * base * bindRate, enemyStatusChance(data, enemy, 1, id, .1), monster.id+' '+id);
     }
   }
 });

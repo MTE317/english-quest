@@ -1,5 +1,5 @@
 import { guildHabitatInfo } from './guild-habitat.js?v=frostoria-2';
-import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
+import { catalogMonster, monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { RARITY_CRYSTAL_IDS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 
 export const EXPLORATION_REWARD = 'site:map1_old_road:observe';
@@ -70,7 +70,7 @@ export function habitatRewardState(data, game) {
     const seen = info.slots.filter(slot => slot.encounteredId);
     const complete = seen.filter(slot => {
       const id = slot.encounteredId;
-      return monsterUnlocks(data.monsters.get(id), game.catalog?.defeats?.[id] ?? 0).drops;
+      return monsterUnlocks(catalogMonster(data,id), game.catalog?.defeats?.[id] ?? 0).drops;
     }).length;
     const n = info.slots.length;
     // The final fixed boss is defeated only upon clearing this particular site.

@@ -1,7 +1,9 @@
-// 希少種は地点の通常プール・生息図の完成条件から分離する。
+import { rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
+
+// 生息情報と図鑑には含めるが、通常編成の抽選プールには加えない。
 // IDはセーブ用。行動や報酬は遭遇時の個体に保存する。
 export const RARE_RATE = 0.08;
-export const rareSpecies = [
+const definitions = [
   {"id":"rare_jewel","name":"宝晶スライム","icon":"💎","type":"amorphous","reward":"crystal","flee":43,"factor":0.25,"act":["heal",12],"eva":0,
     "weak":["blunt"],"strongWeak":["ice"],"resist":["slash","water"],"immune":[],"statusAffinity":{"petrify":"×","doom":"×","bind":"〇","freeze":"★","poison":"×"}},
   {"id":"rare_chest","name":"黄金ミミック","icon":"📦","type":"golem","reward":"equipment","flee":44,"factor":0.29,"act":["def",35],"eva":0,
@@ -54,6 +56,19 @@ const sites = new Map([
   ['map5_corrosion_lab', ["rare_core",6,1302,628,1393,50,122,410,54]],
   ['map5_sector_zero', ["rare_core",7,2127,1274,1884,62,175,493,65]],
 ]);
+
+export const rareSpecies = definitions.map(species => ({
+  ...species, isRare:true, types:[species.type],
+  dungeons:[...sites].filter(([, [id]])=>id===species.id).map(([site])=>site),
+}));
+
+export function rareSpeciesEnabled(data) {
+  return data.worldRoutes?.encounterRevision==='world-enemy-v4' && rarityFirstActive(data);
+}
+
+export function rareHabitatId(data, dungeonId) {
+  return rareSpeciesEnabled(data) ? sites.get(dungeonId)?.[0] : undefined;
+}
 
 export function makeRare(dungeonId) {
   const row = sites.get(dungeonId);

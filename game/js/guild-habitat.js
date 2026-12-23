@@ -1,5 +1,6 @@
 import { knownWorldDungeons, worldNode } from './world-journey.js?v=frostoria-2';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=gear12-1';
+import { rareHabitatId } from './rare-species.js';
 
 const discovery = game => Array.isArray(game.habitatPurchases) ? game.habitatPurchases : [];
 
@@ -49,6 +50,8 @@ export function guildHabitatInfo(data, game, dungeonId, currentSeason) {
     if (season === 'all' || seasons.some(s => s.id === season)) set.add(season);
     if (set.size) available.set(id,set);
   }
+  const rareId = !node.pending && rareHabitatId(data,dungeonId);
+  if (rareId) available.set(rareId, new Set(['all']));
   const recipes = { unlocked: 0, total: 0 };
   const lockedRecipeMonsters = new Set();
   for (const [equipmentId, rule] of (data.balance?.loot_refresh?.active ? [] : data.recipeUnlocks?.requirements ?? [])) {
