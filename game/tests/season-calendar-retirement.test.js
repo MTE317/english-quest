@@ -20,9 +20,9 @@ const weights=patterns=>patterns.reduce((r,p)=>(r[p.enemies.length]=(r[p.enemies
 const fresh=world=>createNewGame(world,defaultPartySpecs(world));
 const rng=seed=>seededRng({rng:seed});
 
-test('既存45地点と氷原・樹海・群島・鏡界・ヴェナ・アーカディアの各6地点とガルゼア・クロノア・アルケミア・グラヴィス・ユグドラ・ネクロディアの各5地点と塩原4地点の季節制限・経過日数を除去し、元の敵数分布と通常8体の生息地を維持',()=>{
+test('既存45地点と氷原・樹海・群島・鏡界・ヴェナ・アーカディアの各6地点とガルゼア・クロノア・アルケミア・グラヴィス・ユグドラ・ネクロディアの各5地点と塩原・ヴァルヘルムの各4地点の季節制限・経過日数を除去し、元の敵数分布と通常8体の生息地を維持',()=>{
   assert.equal(data.worldRoutes.encounterRevision,'world-enemy-v4');
-  assert.equal(data.worldRoutes.nodes.length,115);
+  assert.equal(data.worldRoutes.nodes.length,119);
   assert.equal(data.worldRoutes.expeditionDays,undefined);
   const found=new Set();
   for(const n of data.worldRoutes.nodes){

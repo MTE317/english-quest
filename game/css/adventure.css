@@ -427,6 +427,10 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-map18-final-marker { --scene: url('../art/map18-final-marker.webp'); }
 .scene-map18-demon-keep { --scene: url('../art/map18-demon-keep.webp'); }
 .scene-map18-end-sanctum { --scene: url('../art/map18-end-sanctum.webp'); }
+.scene-map19-iron-field { --scene: url('../art/map19-iron-field.webp'); }
+.scene-map19-immortal-camp { --scene: url('../art/map19-immortal-camp.webp'); }
+.scene-map19-blade-fort { --scene: url('../art/map19-blade-fort.webp'); }
+.scene-map19-last-arena { --scene: url('../art/map19-last-arena.webp'); }
 .scene-map9-drift-beach { --scene: url('../art/map9-drift-beach.webp'); }
 .scene-map9-tidal-canal { --scene: url('../art/map9-tidal-canal.webp'); }
 .scene-map9-sky-isles { --scene: url('../art/map9-sky-isles.webp'); }
@@ -517,6 +521,10 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map18-final-marker,
   .scene-map18-demon-keep,
   .scene-map18-end-sanctum,
+  .scene-map19-iron-field,
+  .scene-map19-immortal-camp,
+  .scene-map19-blade-fort,
+  .scene-map19-last-arena,
   .scene-map9-drift-beach,
   .scene-map9-tidal-canal,
   .scene-map9-sky-isles,

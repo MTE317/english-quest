@@ -45,3 +45,7 @@
 .journey-utilities { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
 .journey-map-toggle { margin-top:14px; }
 .journey-map svg.journey-map-expanded { min-width: 820px; max-height: none; }
+/* 2列までの地域は、分岐先を同じ画面内に収める。 */
+.journey-map svg.journey-map-compact { min-width: 0; max-width: 480px; margin: auto; }
+.journey-map-compact .journey-node text { font-size: 15px; }
+.journey-map-compact .journey-node .journey-sub { font-size: 14px; }

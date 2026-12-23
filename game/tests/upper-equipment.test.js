@@ -117,7 +117,7 @@ test('★8〜12の調合・再付与・強化・分解・売却、公開され�
     assert.equal(game.storage.materials[mana],1);
     game.catalog={gear:[gear.id]};
     const row=equipmentCatalogRows(staged,game).find(r=>r.star===star);
-    assert.equal(row.entries.length,84+({8:27,9:24,10:25,11:12,12:11}[star]??0));
+    assert.equal(row.entries.length,84+({8:27,9:24,10:25,11:13,12:20}[star]??0));
     const details=catalogEquipmentDetails(staged,game,row.entries.find(e=>e.collected));
     assert.equal(details.variants[0].level,(star-1)*10);
   }

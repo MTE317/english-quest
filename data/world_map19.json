@@ -1,0 +1,670 @@
+{
+  "icon": "⚔️",
+  "entryStone": "map_stone_19",
+  "entries": ["116"],
+  "nodes": [
+    {
+      "key": "116",
+      "id": "map19_iron_field",
+      "region": 19,
+      "name": "鉄火の戦野",
+      "rank": 11,
+      "source": "ruined_fort",
+      "level": 105,
+      "x": 1,
+      "y": 1,
+      "battles": 4,
+      "exits": [{"direction":"left","to":"117"},{"direction":"forward","to":"118"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "116a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map19_drek","map19_gald","map19_valt","map19_baldia"],
+          "counts": [1,3],
+          "formation": {
+            "counts": {"1":40,"2":54,"3":6},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"116a-1","count":1,"weight":10,"enemies":["map19_drek"],"seasonal_variants":{}},
+              {"id":"116a-2","count":1,"weight":10,"enemies":["map19_gald"],"seasonal_variants":{}},
+              {"id":"116a-3","count":1,"weight":10,"enemies":["map19_valt"],"seasonal_variants":{}},
+              {"id":"116a-4","count":1,"weight":10,"enemies":["map19_baldia"],"seasonal_variants":{}},
+              {"id":"116a-5","count":2,"weight":9,"enemies":["map19_drek","map19_valt"],"seasonal_variants":{}},
+              {"id":"116a-6","count":2,"weight":9,"enemies":["map19_gald","map19_baldia"],"seasonal_variants":{}},
+              {"id":"116a-7","count":2,"weight":9,"enemies":["map19_drek","map19_baldia"],"seasonal_variants":{}},
+              {"id":"116a-8","count":2,"weight":9,"enemies":["map19_valt","map19_baldia"],"seasonal_variants":{}},
+              {"id":"116a-9","count":2,"weight":9,"enemies":["map19_drek","map19_gald"],"seasonal_variants":{}},
+              {"id":"116a-10","count":2,"weight":9,"enemies":["map19_gald","map19_valt"],"seasonal_variants":{}},
+              {"id":"116a-11","count":3,"weight":6,"enemies":["map19_drek","map19_valt","map19_baldia"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "116b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map19_gald","map19_margo","map19_valt","map19_baldia"],
+          "counts": [1,3],
+          "formation": {
+            "counts": {"1":40,"2":54,"3":6},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"116b-1","count":1,"weight":10,"enemies":["map19_gald"],"seasonal_variants":{}},
+              {"id":"116b-2","count":1,"weight":10,"enemies":["map19_margo"],"seasonal_variants":{}},
+              {"id":"116b-3","count":1,"weight":10,"enemies":["map19_valt"],"seasonal_variants":{}},
+              {"id":"116b-4","count":1,"weight":10,"enemies":["map19_baldia"],"seasonal_variants":{}},
+              {"id":"116b-5","count":2,"weight":9,"enemies":["map19_gald","map19_baldia"],"seasonal_variants":{}},
+              {"id":"116b-6","count":2,"weight":9,"enemies":["map19_margo","map19_valt"],"seasonal_variants":{}},
+              {"id":"116b-7","count":2,"weight":9,"enemies":["map19_margo","map19_baldia"],"seasonal_variants":{}},
+              {"id":"116b-8","count":2,"weight":9,"enemies":["map19_valt","map19_baldia"],"seasonal_variants":{}},
+              {"id":"116b-9","count":2,"weight":9,"enemies":["map19_gald","map19_margo"],"seasonal_variants":{}},
+              {"id":"116b-10","count":2,"weight":9,"enemies":["map19_gald","map19_valt"],"seasonal_variants":{}},
+              {"id":"116b-11","count":3,"weight":6,"enemies":["map19_margo","map19_valt","map19_baldia"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "117",
+      "id": "map19_immortal_camp",
+      "region": 19,
+      "name": "不滅兵の陣地",
+      "rank": 12,
+      "source": "ruined_fort",
+      "level": 115,
+      "x": 0,
+      "y": 2,
+      "battles": 4,
+      "exits": [],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map19_galvis","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":160000,"rewardStar":12,"referenceId":"map19_rovan"}],
+      "sections": [
+        {
+          "id": "117a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map19_rovan","map19_serik","map19_grantze","map19_valt"],
+          "counts": [1,3],
+          "formation": {
+            "counts": {"1":38,"2":54,"3":8},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"117a-1","count":1,"weight":10,"enemies":["map19_rovan"],"seasonal_variants":{}},
+              {"id":"117a-2","count":1,"weight":10,"enemies":["map19_serik"],"seasonal_variants":{}},
+              {"id":"117a-3","count":1,"weight":9,"enemies":["map19_grantze"],"seasonal_variants":{}},
+              {"id":"117a-4","count":1,"weight":9,"enemies":["map19_valt"],"seasonal_variants":{}},
+              {"id":"117a-5","count":2,"weight":9,"enemies":["map19_rovan","map19_grantze"],"seasonal_variants":{}},
+              {"id":"117a-6","count":2,"weight":9,"enemies":["map19_serik","map19_grantze"],"seasonal_variants":{}},
+              {"id":"117a-7","count":2,"weight":9,"enemies":["map19_grantze","map19_valt"],"seasonal_variants":{}},
+              {"id":"117a-8","count":2,"weight":9,"enemies":["map19_rovan","map19_valt"],"seasonal_variants":{}},
+              {"id":"117a-9","count":2,"weight":9,"enemies":["map19_rovan","map19_serik"],"seasonal_variants":{}},
+              {"id":"117a-10","count":2,"weight":9,"enemies":["map19_serik","map19_valt"],"seasonal_variants":{}},
+              {"id":"117a-11","count":3,"weight":8,"enemies":["map19_serik","map19_grantze","map19_valt"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "117b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map19_serik","map19_volde","map19_alda","map19_valt"],
+          "counts": [1,3],
+          "formation": {
+            "counts": {"1":38,"2":54,"3":8},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"117b-1","count":1,"weight":13,"enemies":["map19_serik"],"seasonal_variants":{}},
+              {"id":"117b-2","count":1,"weight":13,"enemies":["map19_volde"],"seasonal_variants":{}},
+              {"id":"117b-3","count":1,"weight":12,"enemies":["map19_valt"],"seasonal_variants":{}},
+              {"id":"117b-4","count":2,"weight":9,"enemies":["map19_serik","map19_alda"],"seasonal_variants":{}},
+              {"id":"117b-5","count":2,"weight":9,"enemies":["map19_volde","map19_alda"],"seasonal_variants":{}},
+              {"id":"117b-6","count":2,"weight":9,"enemies":["map19_alda","map19_valt"],"seasonal_variants":{}},
+              {"id":"117b-7","count":2,"weight":9,"enemies":["map19_volde","map19_valt"],"seasonal_variants":{}},
+              {"id":"117b-8","count":2,"weight":9,"enemies":["map19_serik","map19_volde"],"seasonal_variants":{}},
+              {"id":"117b-9","count":2,"weight":9,"enemies":["map19_serik","map19_valt"],"seasonal_variants":{}},
+              {"id":"117b-10","count":3,"weight":8,"enemies":["map19_volde","map19_alda","map19_valt"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "118",
+      "id": "map19_blade_fort",
+      "region": 19,
+      "name": "四刃の戦砦",
+      "rank": 12,
+      "source": "ruined_fort",
+      "level": 116,
+      "x": 1,
+      "y": 2,
+      "battles": 6,
+      "exits": [{"direction":"forward","to":"119","requiresFinalBoss":true}],
+      "bossId": "map19_regva",
+      "fixedBattles": {"6":{"id":"118-boss","boss":"map19_regva","label":"地域ボス","enemies":["map19_regva","map19_sein","map19_dolk","map19_verdi"],"displayOrder":["map19_sein","map19_regva","map19_dolk","map19_verdi"],"coBosses":["map19_sein","map19_dolk","map19_verdi"]}},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "118a",
+          "floorNumbers": [1,2,3],
+          "battles": 3,
+          "pool": ["map19_zelva","map19_garnes","map19_reiva","map19_baldia"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":37,"2":63},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"118a-1","count":1,"weight":10,"enemies":["map19_zelva"],"seasonal_variants":{}},
+              {"id":"118a-2","count":1,"weight":9,"enemies":["map19_garnes"],"seasonal_variants":{}},
+              {"id":"118a-3","count":1,"weight":9,"enemies":["map19_reiva"],"seasonal_variants":{}},
+              {"id":"118a-4","count":1,"weight":9,"enemies":["map19_baldia"],"seasonal_variants":{}},
+              {"id":"118a-5","count":2,"weight":11,"enemies":["map19_zelva","map19_reiva"],"seasonal_variants":{}},
+              {"id":"118a-6","count":2,"weight":11,"enemies":["map19_garnes","map19_baldia"],"seasonal_variants":{}},
+              {"id":"118a-7","count":2,"weight":11,"enemies":["map19_zelva","map19_baldia"],"seasonal_variants":{}},
+              {"id":"118a-8","count":2,"weight":10,"enemies":["map19_reiva","map19_baldia"],"seasonal_variants":{}},
+              {"id":"118a-9","count":2,"weight":10,"enemies":["map19_zelva","map19_garnes"],"seasonal_variants":{}},
+              {"id":"118a-10","count":2,"weight":10,"enemies":["map19_garnes","map19_reiva"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "118b",
+          "floorNumbers": [4,5],
+          "battles": 2,
+          "pool": ["map19_garnes","map19_reiga","map19_rovan","map19_baldia"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":37,"2":63},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"118b-1","count":1,"weight":10,"enemies":["map19_garnes"],"seasonal_variants":{}},
+              {"id":"118b-2","count":1,"weight":9,"enemies":["map19_reiga"],"seasonal_variants":{}},
+              {"id":"118b-3","count":1,"weight":9,"enemies":["map19_rovan"],"seasonal_variants":{}},
+              {"id":"118b-4","count":1,"weight":9,"enemies":["map19_baldia"],"seasonal_variants":{}},
+              {"id":"118b-5","count":2,"weight":11,"enemies":["map19_garnes","map19_baldia"],"seasonal_variants":{}},
+              {"id":"118b-6","count":2,"weight":11,"enemies":["map19_garnes","map19_reiga"],"seasonal_variants":{}},
+              {"id":"118b-7","count":2,"weight":11,"enemies":["map19_rovan","map19_baldia"],"seasonal_variants":{}},
+              {"id":"118b-8","count":2,"weight":10,"enemies":["map19_reiga","map19_rovan"],"seasonal_variants":{}},
+              {"id":"118b-9","count":2,"weight":10,"enemies":["map19_reiga","map19_baldia"],"seasonal_variants":{}},
+              {"id":"118b-10","count":2,"weight":10,"enemies":["map19_garnes","map19_rovan"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "119",
+      "id": "map19_last_arena",
+      "region": 19,
+      "name": "永劫の決戦場",
+      "rank": 12,
+      "source": "ruined_fort",
+      "level": 119,
+      "x": 1,
+      "y": 3,
+      "battles": 2,
+      "exits": [],
+      "bossId": "map19_arvel",
+      "fixedBattles": {"1":{"id":"119-midboss","boss":"map19_balzark","label":"中ボス","enemies":["map19_balzark"],"displayOrder":["map19_balzark"]},"2":{"id":"119-boss","boss":"map19_arvel","label":"地域ボス","enemies":["map19_arvel"],"displayOrder":["map19_arvel"]}},
+      "bounties": [],
+      "sections": []
+    }
+  ],
+  "bountyEscorts": {
+    "117|map19_galvis|2|all|0": [[[],100]],
+    "117|map19_galvis|2|all|1": [[["map19_rovan"],50],[["map19_serik"],50]],
+    "117|map19_galvis|4|all|0": [[[],100]],
+    "117|map19_galvis|4|all|1": [[["map19_serik"],100]]
+  },
+  "enemies": {
+    "map19_drek": {
+      "name": "錆槍のドレク",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["ice"],
+      "resist": ["pierce","slash","earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","bind":"△","fear":"△"},
+      "profiles": {"11":{"level":103,"hp":13280,"str":6560,"mag":4070,"def":184,"res":148,"spd":517,"mp":48,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"錆槍","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"踏み込み突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"横薙ぎ","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 254,
+      "baseAp": 58,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_gald": {
+      "name": "戦機のガルド",
+      "types": ["machine"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["water"],
+      "resist": ["slash","pierce"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"blind":"◎","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":104,"hp":12560,"str":6480,"mag":4140,"def":187,"res":147,"spd":514,"mp":50,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"電磁針","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"照準射撃","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.22,"weight":34,"mp":3,"cooldown":1,"selector":"lowestHpRatio"},
+        {"id":"burst","name":"連鎖放電","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 259,
+      "baseAp": 59,
+      "essenceFamily": "machine"
+    },
+    "map19_margo": {
+      "name": "鉄鎚のマルゴ",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["wind"],
+      "resist": ["earth","blunt","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","fear":"△"},
+      "profiles": {"11":{"level":106,"hp":16470,"str":6900,"mag":4260,"def":218,"res":140,"spd":465,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"鎚打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"鉄塊落とし","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"地響き","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 269,
+      "baseAp": 61,
+      "essenceFamily": "earth"
+    },
+    "map19_rovan": {
+      "name": "永兵のロヴァン",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["blunt"],
+      "resist": ["slash","pierce","dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"×","stun":"△"},
+      "profiles": {"12":{"level":114,"hp":18580,"str":7440,"mag":4570,"def":239,"res":162,"spd":517,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"剣撃","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"重ね斬り","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"陣払い","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 290,
+      "baseAp": 65,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_serik": {
+      "name": "永槍のセリク",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["ice"],
+      "resist": ["pierce","water","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","bind":"△","fear":"×"},
+      "profiles": {"12":{"level":113,"hp":15590,"str":7250,"mag":4460,"def":207,"res":169,"spd":561,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"槍突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"一点穿ち","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.22,"weight":34,"mp":3,"cooldown":1,"selector":"lowestHpRatio"},
+        {"id":"burst","name":"二連投槍","kind":"attack","type":"physical","element":"pierce","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 287,
+      "baseAp": 64,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_volde": {
+      "name": "戦盾のヴォルデ",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["thunder"],
+      "resist": ["slash","pierce","blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","fear":"×"},
+      "profiles": {"12":{"level":115,"hp":19500,"str":7420,"mag":4610,"def":251,"res":167,"spd":515,"mp":56,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"盾打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"盾縁の一閃","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"陣地防衛","kind":"cover","type":"physical","targets":"otherEnemy","weight":28,"mp":1,"cooldown":1,"selector":"lowestHpRatio"}
+      ],
+      "baseExp": 300,
+      "baseAp": 67,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_alda": {
+      "name": "戦旗のアルダ",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "支援",
+      "weak": ["fire"],
+      "resist": ["slash","wind","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"sleep":"◎","fear":"×","confusion":"△"},
+      "profiles": {"12":{"level":112,"hp":15770,"str":7170,"mag":4460,"def":210,"res":181,"spd":539,"mp":59,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"旗刃","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.96,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"風切りの剣","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"奮起の戦旗","kind":"barrier","type":"magic","targets":"otherEnemy","weight":28,"mp":4,"cooldown":2,"selector":"lowestHpRatio","rate":0.16,"turns":2,"maxUses":2}
+      ],
+      "baseExp": 284,
+      "baseAp": 63,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_zelva": {
+      "name": "刃機のゼルヴァ",
+      "types": ["machine"],
+      "role": "normal",
+      "tactic": "物理範囲",
+      "weak": ["thunder"],
+      "resist": ["pierce","fire"],
+      "strongWeak": [],
+      "immune": ["slash"],
+      "statusAffinity": {"blind":"◎","poison":"×","bleed":"×"},
+      "profiles": {"12":{"level":116,"hp":16580,"str":7440,"mag":4510,"def":212,"res":163,"spd":571,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"回転刃","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"交差する刃","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.75,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"刃の旋風","kind":"attack","type":"physical","element":"slash","targets":3,"power":0.52,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 304,
+      "baseAp": 68,
+      "essenceFamily": "machine"
+    },
+    "map19_garnes": {
+      "name": "巨剣のガルネス",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["wind"],
+      "resist": ["slash","blunt","earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","fear":"×"},
+      "profiles": {"12":{"level":117,"hp":20380,"str":7860,"mag":4860,"def":241,"res":161,"spd":521,"mp":56,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"大剣","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"巨剣断ち","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"大薙ぎ","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 310,
+      "baseAp": 69,
+      "essenceFamily": "earth"
+    },
+    "map19_reiga": {
+      "name": "剣兵のレイガ",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["blunt"],
+      "resist": ["slash","wind","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","bind":"△","fear":"×"},
+      "profiles": {"12":{"level":115,"hp":15280,"str":7660,"mag":4640,"def":201,"res":163,"spd":637,"mp":56,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"抜刀","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":40,"mp":0,"cooldown":0},
+        {"id":"signature","name":"疾風連斬","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.28,"weight":40,"mp":3,"cooldown":1},
+        {"id":"burst","name":"返し刃","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 298,
+      "baseAp": 66,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_valt": {
+      "name": "銀弓のヴァルト",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["fire"],
+      "resist": ["pierce","wind","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","paralysis":"△","fear":"△"},
+      "profiles": {"11":{"level":105,"hp":13340,"str":6710,"mag":4140,"def":181,"res":144,"spd":533,"mp":50,"actionCount":2},"12":{"level":115,"hp":15710,"str":7430,"mag":4620,"def":206,"res":164,"spd":585,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"銀の矢","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"狙い撃ち","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.22,"weight":34,"mp":3,"cooldown":1,"selector":"lowestHpRatio"},
+        {"id":"burst","name":"薄刃の矢雨","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 263,
+      "baseAp": 60,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_baldia": {
+      "name": "刃輪機バルディア",
+      "types": ["machine"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["thunder"],
+      "resist": ["slash","pierce","earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"freeze":"◎","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":107,"hp":13010,"str":6870,"mag":4270,"def":185,"res":143,"spd":585,"mp":49,"actionCount":2},"12":{"level":117,"hp":15450,"str":7700,"mag":4790,"def":211,"res":163,"spd":633,"mp":56,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"刃輪","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":40,"mp":0,"cooldown":0},
+        {"id":"signature","name":"加速突進","kind":"attack","type":"physical","element":"none","targets":1,"power":1.28,"weight":40,"mp":3,"cooldown":1},
+        {"id":"burst","name":"鋼輪の軌跡","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 274,
+      "baseAp": 62,
+      "essenceFamily": "machine"
+    },
+    "map19_grantze": {
+      "name": "盾槍のグランツェ",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["ice"],
+      "resist": ["blunt","pierce","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","fear":"×"},
+      "profiles": {"12":{"level":114,"hp":19020,"str":7360,"mag":4570,"def":245,"res":166,"spd":512,"mp":56,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"長槍","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"盾の突進","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"城壁の構え","kind":"cover","type":"physical","targets":"otherEnemy","weight":28,"mp":1,"cooldown":1,"selector":"lowestHpRatio"}
+      ],
+      "baseExp": 292,
+      "baseAp": 65,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_reiva": {
+      "name": "剣鱗のレイヴァ",
+      "types": ["dragon"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["ice"],
+      "resist": ["slash","pierce"],
+      "strongWeak": [],
+      "immune": ["wind"],
+      "statusAffinity": {"freeze":"◎","bind":"△","fear":"×"},
+      "profiles": {"12":{"level":116,"hp":19530,"str":7740,"mag":4780,"def":238,"res":178,"spd":556,"mp":57,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"剣鱗","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"翼の一閃","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"風刃の嵐","kind":"attack","type":"physical","element":"wind","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 305,
+      "baseAp": 68,
+      "essenceFamily": "beast_dragon"
+    },
+    "map19_galvis": {
+      "name": "不滅の戦士ガルヴィス",
+      "types": ["humanoid"],
+      "role": "bounty",
+      "tactic": "重戦士",
+      "weak": ["blunt"],
+      "resist": ["slash","fire","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","bleed":"△","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":119,"hp":94300,"str":7520,"mag":4610,"def":233,"res":182,"spd":540,"mp":87,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"不滅の刃","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"真っ向斬り","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"不滅の大剣","kind":"charge","type":"physical","element":"slash","targets":2,"power":1.15,"weight":21,"mp":4,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"陣崩し","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 870,
+      "baseAp": 195,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_regva": {
+      "name": "四方の戦将・剣将レグヴァ",
+      "types": ["humanoid"],
+      "role": "boss",
+      "tactic": "強襲",
+      "weak": ["ice"],
+      "resist": ["slash","fire","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","burn":"△","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":120,"hp":24900,"str":6640,"mag":4020,"def":205,"res":169,"spd":583,"mp":68,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"朱の一閃","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"先陣斬り","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"紅蓮の大太刀","kind":"charge","type":"physical","element":"slash","targets":1,"power":1.42,"weight":21,"mp":4,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"二の太刀","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 620,
+      "baseAp": 43,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_sein": {
+      "name": "四方の戦将・槍将セイン",
+      "types": ["humanoid"],
+      "role": "boss",
+      "tactic": "狙撃",
+      "weak": ["thunder"],
+      "resist": ["pierce","water","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","freeze":"△","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":120,"hp":23000,"str":6390,"mag":3960,"def":191,"res":174,"spd":550,"mp":66,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"蒼の一突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"急所突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.1,"weight":20,"mp":3,"cooldown":2,"selector":"lowestHpRatio"},
+        {"id":"burst","name":"蒼天貫き","kind":"charge","type":"physical","element":"pierce","targets":1,"power":1.33,"weight":21,"mp":4,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2},"selector":"highestAttack"},
+        {"id":"sweep","name":"連槍","kind":"attack","type":"physical","element":"pierce","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 620,
+      "baseAp": 43,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_dolk": {
+      "name": "四方の戦将・槌将ドルク",
+      "types": ["humanoid"],
+      "role": "boss",
+      "tactic": "護衛",
+      "weak": ["wind"],
+      "resist": ["blunt","earth","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","bind":"△","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":120,"hp":30100,"str":6100,"mag":3770,"def":239,"res":158,"spd":468,"mp":65,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"黄金の鎚","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"破城の一打","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"金剛の守り","kind":"cover","type":"physical","targets":"otherEnemy","weight":28,"mp":1,"cooldown":1,"selector":"lowestHpRatio"}
+      ],
+      "baseExp": 620,
+      "baseAp": 43,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_verdi": {
+      "name": "四方の戦将・旗将ヴェルディ",
+      "types": ["humanoid"],
+      "role": "boss",
+      "tactic": "支援",
+      "weak": ["fire"],
+      "resist": ["wind","slash","light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","curse":"△","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":120,"hp":23000,"str":5760,"mag":3800,"def":182,"res":194,"spd":513,"mp":70,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"翠の剣","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.96,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"戦旗斬り","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"翠旗の守勢","kind":"barrier","type":"magic","targets":"otherEnemy","weight":28,"mp":4,"cooldown":2,"selector":"lowestHpRatio","rate":0.12,"turns":2,"maxUses":2}
+      ],
+      "baseExp": 620,
+      "baseAp": 42,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map19_balzark": {
+      "name": "巨戦将バルザーク",
+      "types": ["giant"],
+      "role": "midboss",
+      "tactic": "重戦士",
+      "weak": ["wind"],
+      "resist": ["slash","blunt","earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","bind":"△","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":118,"hp":61200,"str":7210,"mag":4480,"def":238,"res":171,"spd":505,"mp":70,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"巨刃","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"戦斧一閃","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"山割り","kind":"charge","type":"physical","element":"slash","targets":3,"power":0.92,"weight":21,"mp":4,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"旋回斬り","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 695,
+      "baseAp": 98,
+      "essenceFamily": "earth"
+    },
+    "map19_arvel": {
+      "name": "戦王アーヴェル",
+      "types": ["humanoid"],
+      "role": "boss",
+      "tactic": "重戦士",
+      "weak": ["thunder"],
+      "resist": ["blunt","pierce","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","bleed":"△","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":120,"hp":104500,"str":7790,"mag":4880,"def":244,"res":186,"spd":536,"mp":95,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"王鎚","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"戦王の鉄拳","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"永劫の大震撃","kind":"charge","type":"physical","element":"blunt","targets":"all","power":0.77,"weight":21,"mp":8,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"鎚の旋風","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 2480,
+      "baseAp": 171,
+      "essenceFamily": "humanoid_demon"
+    }
+  },
+  "namedItems": [
+    ["map19_gald","normal","bracelet_t22","map19_named_gald_bracelet","戦機の腕輪",{"HIT":7}],
+    ["map19_serik","normal","spear_t24","map19_named_serik_spear","永槍の長槍",{"HIT":8}],
+    ["map19_reiva","normal","cloak_t24","map19_named_reiva_cloak","剣鱗の外套",{"ELEM_RES:slash":12}],
+    ["map19_galvis","bounty","heavy_body_t24","map19_named_galvis_heavy_body","不滅兵の重鎧",{"ELEM_RES:slash":15}],
+    ["map19_regva","boss","sword_t24","map19_named_regva_sword","剣将の朱剣",{"FIRST_SPD":10}],
+    ["map19_sein","boss","spear_t24","map19_named_sein_spear","槍将の蒼槍",{"TYPE_BONUS:giant":12}],
+    ["map19_dolk","boss","great_shield_t12","map19_named_dolk_great_shield","槌将の金剛盾",{"ELEM_RES:blunt":15}],
+    ["map19_verdi","boss","charm_t24","map19_named_verdi_charm","旗将の翠章",{"ELEM_RES:pierce":15}],
+    ["map19_balzark","midboss","necklace_t24","map19_named_balzark_necklace","巨戦将の首飾り",{"TYPE_BONUS:humanoid":12}],
+    ["map19_arvel","boss","hammer_t24","map19_named_arvel_hammer","戦王の大鎚",{"TYPE_BONUS:machine":12}]
+  ]
+}
