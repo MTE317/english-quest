@@ -12,7 +12,7 @@ import { affixDisplayRating } from '../js/affix-display-rating.js';
 import { TRANSFER_CRYSTAL_ID, AFFIX_TRANSFER_GOLD } from '../js/rarity-items.js';
 import { affixTransferOptions, affixTransferQuote, transferAffix, transferableAffixKeys, enchant, reroll, promoteGearRarity } from '../js/workshop.js';
 import { stackSellStock, sellStack } from '../js/shop-selling.js';
-import { workshopView } from '../js/ui/facility-view.js';
+import { withEnchantUI } from './enchant-view-helpers.js';
 import { materialIconKey } from '../js/ui/item-icons.js';
 
 const data = await loadLiveData();
@@ -195,42 +195,60 @@ test('コモン・旧方式・固定効果・対象外部位は移植不可。�
   assert.equal(materialIconKey(data.materials.get(TRANSFER_CRYSTAL_ID)),'stone');
 });
 
-test('工房の選択UIから確認付きで移植する（キャンセルも検証）',()=>{
-  class Element {
-    constructor(tag,text=''){this.tag=tag;this.text=text;this.attrs={};this.children=[];this.events={};}
-    setAttribute(k,v){this.attrs[k]=String(v);}
-    set className(v){this.attrs.class=v;}
-    append(...nodes){this.children.push(...nodes.map(n=>n instanceof Element?n:new Element('',String(n))));}
-    replaceChildren(...nodes){this.children=[];delete this.selectedValue;this.append(...nodes);}
-    addEventListener(k,v){this.events[k]=v;}
-    get dataset(){return {item:this.attrs['data-item']};}
-    get value(){return this.selectedValue??this.attrs.value??this.children.find(n=>n.tag==='option')?.value??'';}
-    set value(v){this.selectedValue=String(v);}
-    get textContent(){return this.text+this.children.map(n=>n.textContent).join('');}
-    querySelector(){return null;}
-    click(){if(!this.disabled&&!('disabled' in this.attrs))this.events.click?.();}
-    choose(value){this.value=value;this.events.change?.({target:this});}
-  }
-  const saved={document:globalThis.document,Node:globalThis.Node,confirm:globalThis.confirm};
-  let accepted=false,confirmation='';
-  Object.assign(globalThis,{Node:Element,document:{createElement:t=>new Element(t),createTextNode:t=>new Element('',String(t))},
-    confirm:message=>{confirmation=message;return accepted;}});
-  try {
-    const {g,source,target,key,replaced}=setup();
-    const root=workshopView(data,g,fn=>fn(g),()=>()=>.5,{tab:'enchant',gear:source.uid});
-    const nodes=n=>[n,...n.children.flatMap(nodes)];
-    const select=name=>nodes(root).find(n=>n.attrs['aria-label']===name);
-    const button=nodes(root).find(n=>n.tag==='button'&&n.textContent==='移植する');
-    assert.ok(button.disabled);
-    select('移植するエンチャント').choose(key);
-    assert.ok(select('移植先の装備').children.some(n=>n.value===String(target.uid)));
-    select('移植先の装備').choose(target.uid);
-    select('上書きするエンチャント').choose(replaced);
-    assert.equal(button.disabled,false);
-    assert.match(root.textContent,/品質維持/);
-    assert.match(root.textContent,/10,000 G/);
+test('工房の「渡す」で移植先を選択し、確認で戻っても消費せず、成功後は移植先を表示する',()=>{
+  const {g,source,target,key,replaced}=setup();
+  withEnchantUI(data,g,source,ui=>{
+    ui.tool('transfer');
+    ui.button('渡す').click();
+    ui.field('source').choose(source.uid+'|'+key);
+    assert.ok(ui.field('target').children.some(n=>n.value===String(target.uid)));
+    ui.field('target').choose(target.uid);
+    ui.field('replace').choose(replaced);
+    assert.match(ui.text,/品質を維持/);
+    assert.match(ui.text,/10,000 G/);
     const before=structuredClone(g);
-    button.click();assert.deepEqual(g,before);assert.match(confirmation,/消滅/);
-    accepted=true;button.click();assert.equal(g.gold,90000);assert.equal(target.affixPositions[key],.997);
-  }finally{Object.assign(globalThis,saved);}
+    ui.button('移植の確認').click();
+    assert.match(ui.text,/消滅/);
+    ui.button('戻る').click();
+    assert.deepEqual(g,before);
+    assert.equal(ui.field('replace').value,replaced);
+    ui.button('移植の確認').click();
+    ui.button('移植する').click();
+    assert.equal(g.gold,90000);
+    assert.equal(target.affixPositions[key],.997);
+    assert.equal(ui.selection.gear,target.uid);
+    assert.match(ui.text,/移植完了/);
+  });
+});
+
+test('装備中の武器から「受け取る」で移植でき、渡す操作は不可',()=>{
+  const {g,source,target,key,replaced}=setup();
+  g.storage.gear.splice(g.storage.gear.indexOf(target),1);
+  g.party[0].equip.weapon=target;
+  withEnchantUI(data,g,target,ui=>{
+    ui.tool('transfer');
+    ui.button('渡す').click();
+    assert.ok('disabled' in ui.button('移植する').attrs);
+    ui.button('受け取る').click();
+    assert.equal(ui.field('source').value,source.uid+'|'+key);
+    ui.field('replace').choose(replaced);
+    ui.button('移植の確認').click();
+    ui.button('移植する').click();
+    assert.equal(target.affixPositions[key],.997);
+    assert.equal(g.storage.gear.length,0);
+    assert.match(ui.text,/移植完了/);
+  });
+});
+
+test('移植元が選択時から変わった場合は、確認しても消費しない',()=>{
+  const {g,source,target}=setup();
+  withEnchantUI(data,g,target,ui=>{
+    ui.tool('transfer');
+    source.enh=2;
+    const before=structuredClone(g);
+    ui.button('移植の確認').click();
+    assert.throws(()=>ui.button('移植する').click(),/変わりました/);
+    assert.deepEqual(g,before);
+    assert.equal(ui.selection.resumeEnchant,undefined);
+  });
 });

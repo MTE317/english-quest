@@ -3,14 +3,14 @@ import { MANA_RATIO, manaExchangeStars, exchangeMana } from '../mana.js?v=gear12
 import { manaMaterialId } from '../drop-refresh-materials.js?v=gear12-1';
 import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js?v=gear12-1';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
-import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=ultimate-rarity-2';
-import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, AFFIX_TRANSFER_GOLD } from '../rarity-items.js?v=affix-transfer-1';
+import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
+import { enchantView } from './enchant-view.js?v=enchant-ui-1';
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
 import { availableJobs } from '../growth.js?v=gear12-1';
 import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?v=rarity-release-1';
 import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=gear12-1';
-import { AFFIX_V2, usesAffixV2, affixV2Material, focusCandidates, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=enchant-b-1';
+import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=enchant-b-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=gear12-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=gear12-1';
@@ -26,7 +26,7 @@ import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, makeGear, SLOTS, SLOT_LABEL } from '../character.js?v=gear12-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=gear12-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, reforge, reforgeQuote, reenchantSlot, singleSlotOptions, enchantDefinition, enchantFamilies, availableAlchemyRecipes, qualityCrystalBlockReason, promotionQuote, promoteGearRarity, transferSourceBlockReason, transferableAffixKeys, affixTransferOptions, affixTransferQuote, transferAffix } from '../workshop.js?v=enchant-b-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=enchant-b-1';
 import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=town-recovery-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=gear12-1';
@@ -410,12 +410,13 @@ export function workshopView(data, g, act, rng, selection) {
       .map(({ id, name }) => [armorCategory(slot, id), `${SLOT_LABEL[slot]}・${name}`])),
       of: def => armorCategory(def.slot, def.armorWeight) },
   };
+  const usesPicker = () => ['gear', 'enchant'].includes(selection.tab);
   const iconCatalog = (entries, selectedId, choose, details, empty, pagination) => workshopCatalog(
     entries, selectedId, id => {
       choose(id);
       redraw();
       focusSelectedRecipe(deck);
-      if (selection.tab === 'gear') deck.querySelector('.workshop-detail')?.scrollIntoView({ block: 'nearest' });
+      if (usesPicker()) deck.querySelector('.workshop-detail')?.scrollIntoView({ block: 'nearest' });
     }, details, empty, pagination);
 
   function resetCraftPage() {
@@ -424,7 +425,7 @@ export function workshopView(data, g, act, rng, selection) {
   }
 
   // 他の窓口から移った場合も、選択した装備の個体を優先する。
-  function enhancementPicker() {
+  function gearPicker() {
     const state = selection.enhance ??= { member: 0, storage: false, equipped: [] };
     if (selection.gear != null && selection.gearPage == null) {
       const owner = g.party.findIndex(m => Object.values(m.equip ?? {}).some(item => item?.uid === selection.gear));
@@ -445,7 +446,7 @@ export function workshopView(data, g, act, rng, selection) {
     }
 
     const controls = el('div', { class: 'enhance-picker' },
-      el('div', { class: 'enhance-sources', role: 'group', 'aria-label': '強化する装備の場所' },
+      el('div', { class: 'enhance-sources', role: 'group', 'aria-label': '装備の場所' },
         ['装備中', '所持品'].map((label, i) => el('button', {
           type: 'button', 'aria-pressed': String(state.storage === Boolean(i)),
           onclick: () => choose(Boolean(i), state.member, '.enhance-sources'),
@@ -460,9 +461,9 @@ export function workshopView(data, g, act, rng, selection) {
     return { member, controls, state };
   }
 
-  function equippedEnhancements({ member, state }) {
+  function equippedGearView({ member, state }) {
     const equip = member.equip ?? {};
-    // サブ枠の両手武器は表示だけ共有し、強化は主武器の個体に対して一度だけ行う。
+    // サブ枠の両手武器は表示だけ共有し、操作対象は主武器の個体だけにする。
     const shared = !equip.offhand && equip.weapon &&
       weaponHands(data, definitionForInstance(data, equip.weapon), member.equipmentRulesGeneration) === 2;
     const source = slot => shared && slot === 'offhand' ? 'weapon' : slot;
@@ -495,7 +496,7 @@ export function workshopView(data, g, act, rng, selection) {
       item ? el('span', { class: 'enhance-rarity' }, `★${def?.star ?? '?'}　${label}`) : null));
     }));
     return el('div', { class: 'shop-layout workshop-layout' }, slots,
-      el('section', { class: 'shop-detail workshop-detail', id: 'enhance-detail', 'aria-label': '強化内容' },
+      el('section', { class: 'shop-detail workshop-detail', id: 'enhance-detail', 'aria-label': selection.tab === 'gear' ? '強化内容' : 'エンチャント内容' },
         gear ? gearOptions(gear) : '対象の装備がありません。'));
   }
 
@@ -511,9 +512,9 @@ export function workshopView(data, g, act, rng, selection) {
         },
       }, title)));
     if (selection.tab !== 'craft') {
-      const picker = selection.tab === 'gear' ? enhancementPicker() : null;
+      const picker = usesPicker() ? gearPicker() : null;
       if (picker?.member) {
-        render(deck, switcher, picker.controls, equippedEnhancements(picker));
+        render(deck, switcher, picker.controls, equippedGearView(picker));
         return;
       }
       const entries = picker ? g.storage.gear.map(item => ({ item })) : (gearList ??= gearEntries());
@@ -735,13 +736,13 @@ export function workshopView(data, g, act, rng, selection) {
     const subject = owner ?? g;
     const fixedEffects = intrinsicEffectLines(data, definition, item, subject);
     const effectValue = (key, raw) => gearAffixValue(data, item, definition, owner ?? g, key, raw);
-    const hasNumber=key=>item.effectSchema===AFFIX_V2
-      ? data.affixV2?.registry.get(key)?.numeric===true:numericEffect(key);
-    const price = enchantCost(data, definition, 'value');
-    const powder = enchantPowderCost(data, 'value');
-    const affordable = g.gold >= price && (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) >= powder;
-    const upgrade = enhanceQuote(data, g, item);
     const baseRows = equipmentBaseRows(data, subject, item);
+    if (selection.tab === 'enchant' && rarityFirstGear(item)) {
+      return enchantView({ data, game: g, item, act, rng, selection, resolve: confirmedGear(item), gearEntries,
+        details: el('details', { class: 'small enhance-properties' }, el('summary', {}, '装備詳細'),
+          baseRows.map(row => el('p', {}, row.label + ' ' + row.value)), fixedEffects, equipmentJobList(data, definition, g)) });
+    }
+    const upgrade = enhanceQuote(data, g, item);
     const fixed = gearFixedEffects(data, item, definition, subject);
     const visibleGains = level => {
       const next = { ...item, enh:level };
@@ -839,6 +840,11 @@ export function workshopView(data, g, act, rng, selection) {
         stonePlan && upgrade.stone.star > 1 ? el('p', {}, '強化石は下位★3個で1個分を代用できます。') : null,
         mana ? el('p', {}, '使用した魔素は分解しても戻りません。') : null),
     ];
+    const hasNumber=key=>item.effectSchema===AFFIX_V2
+      ? data.affixV2?.registry.get(key)?.numeric===true:numericEffect(key);
+    const price = enchantCost(data, definition, 'value');
+    const powder = enchantPowderCost(data, 'value');
+    const affordable = g.gold >= price && (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) >= powder;
     return [
       icon ? el('p', { class: 'gear-with-icon' },
         icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
@@ -863,10 +869,6 @@ export function workshopView(data, g, act, rng, selection) {
               () => act(game => reroll(data, game, currentGear(game, item.uid), key, rng())), !affordable || Boolean(reason)),
             reason ? el('p', { class: 'small muted' }, reason) : null);
         })) : null,
-      rarityFirstGear(item) ? rarityCrystalForms(item, definition, stats.filter(([key])=>hasNumber(key)), effectValue, price, powder, affordable) : null,
-      rarityFirstGear(item) && data.materials.has(TRANSFER_CRYSTAL_ID) ? affixTransferForm(item, definition) : null,
-      rarityFirstGear(item) && !item.starterIssued ? singleForm(item, stats, effectValue) : null,
-      rarityFirstGear(item) && !item.starterIssued ? reforgeForm(item, definition, stats, effectValue) : null,
       ] : []),
     ];
   }
@@ -880,217 +882,36 @@ export function workshopView(data, g, act, rng, selection) {
     };
   }
 
-  function reforgeForm(item, def, stats, effectValue) {
-    const quote = reforgeQuote(data, item);
-    if (quote.reason) return null;
-    const { gold, powder, weights, up, same, down } = quote;
-    const pct = n => Number(n.toFixed(1)) + '%';
-    const chance = `昇格 ${pct(up)} ／ 維持 ${pct(same)} ／ 降格 ${pct(down)}`;
-    const cost = `${gold} G・粉${powder}個`;
-    const losses = stats.map(([key, value]) => describeEffect(data, key, effectValue(key, value))).join('、');
-    const warning = `装備レアリティ・枠数・全枠の効果を引き直します。★・銘柄・強化値・固定効果は維持します。`;
-    const lost = losses ? '失う効果　' + losses : '現在の抽選効果はありません。';
-    const resolve = confirmedGear(item);
-    return panel('⑦ 再鍛造',
-      el('p', {class:'small'}, cost + '。' + warning),
-      el('strong', {}, chance),
-      el('ul', {class:'small'}, weights.map((weight, i) => weight ?
-        el('li', {}, gearRarityLabel(data, RARITY_FIRST_IDS[i]) + '（' + i + '枠） ' + pct(weight)) : null)),
-      el('p', {class:'small'}, lost),
-      btn('再鍛造する', () => {
-        if (confirm([`${def.name}（${gearRarityLabel(data, item.rarity)}・${stats.length}枠）`, warning, chance, lost,
-          cost + 'で再鍛造しますか？'].join('\n'))) act(game => reforge(data, game, resolve(game), rng()));
-      }, g.gold < gold || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < powder));
-  }
-
-  function singleForm(item, stats, effectValue) {
-    if (!stats.length) return null;
-    const title = '⑥ 個別再付与';
-    const choices = stats.filter(([key]) => !item.rerollAffixKey || item.rerollAffixKey === key);
-    if (!choices.length) return null;
-    const first = singleSlotOptions(data, item, choices[0][0]);
-    if (first.reason) return panel(title, el('p', {class:'small muted'}, first.reason));
-    const {gold, powder} = first;
-    const cost = `${gold} G・粉${powder}個`;
-    const slot = el('select', {class:'select','aria-label':'再付与する枠'},
-      choices.map(([key, value]) => option(describeEffect(data, key, effectValue(key, value)), key)));
-    const essence = el('select', {class:'select','aria-label':'個別再付与のエッセンス'});
-    const update = () => {
-      const {accepts} = singleSlotOptions(data, item, slot.value);
-      render(essence, option('追加しない', ''), [...data.essenceDefs.values()]
-        .filter(m => g.storage.materials[m.id] > 0 && accepts(m))
-        .map(m => option(`${m.name}（所持${g.storage.materials[m.id]}個）`, m.id)));
-    };
-    slot.addEventListener('change', update);
-    update();
-    const resolve = confirmedGear(item);
-    const warning = '全再付与か再鍛造をするまで、この枠だけが個別再付与の対象になります。';
-    return panel(title,
-      el('p', {class:'small'}, cost + '。選んだ枠の種類と数値を引き直します。他の枠と装備レアリティは維持します。'),
-      el('label', {}, item.rerollAffixKey ? '固定中の枠' : '変更する枠', slot),
-      el('label', {}, '追加エッセンス（任意・1個）', essence),
-      el('p', {class:'small'}, warning),
-      btn('この枠を再付与する', () => {
-        const key = slot.value, id = essence.value;
-        const payment = cost + (id ? '・' + data.materials.get(id).name + '1個' : '');
-        if (confirm(warning + '\n' + payment + 'で「' + effectLabel(data, key) + '」を引き直しますか？'))
-          act(game => reenchantSlot(data, game, resolve(game), key, id, rng()));
-      }, g.gold < gold || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < powder));
-  }
-
-  function rarityCrystalForms(item, definition, stats, effectValue, price, powder, affordable) {
-    const choices = Object.entries(QUALITY_CRYSTALS).filter(([id])=>data.materials.has(id));
-    if (!choices.length || !data.materials.has(PROMOTION_CRYSTAL_ID)) return null;
-    const eligible = stats.filter(([key])=>!qualityCrystalBlockReason(data,item,key));
-    const qualitySelect = el('select',{class:'select','aria-label':'使用する魔晶石'},
-      choices.map(([id,rarity])=>el('option',{value:id,selected:id===(choices.find(([id])=>g.storage.materials[id]>0)?.[0]??choices[0][0])},
-        `${data.materials.get(id).name}（${gearRarityLabel(data,rarity)}・所持${g.storage.materials[id]??0}個）`)));
-    const effectSelect = el('select',{class:'select','aria-label':'品質を指定する効果'},
-      eligible.map(([key,value])=>option(describeEffect(data,key,effectValue(key,value)),key)));
-    const use = btn('指定品質で再抽選する',()=>{
-      const id=qualitySelect.value, key=effectSelect.value;
-      if (!confirm(`${data.materials.get(id).name}を1個消費し、${effectLabel(data,key)}の数値を${gearRarityLabel(data,QUALITY_CRYSTALS[id])}の範囲で引き直しますか？`)) return;
-      act(game=>reroll(data,game,currentGear(game,item.uid),key,rng(),id));
-    });
-    const refresh = () => { use.disabled = !affordable || !eligible.length || !(g.storage.materials[qualitySelect.value]>0); };
-    qualitySelect.addEventListener('change',refresh);
-    refresh();
-    const quote=promotionQuote(data,item), stock=g.storage.materials[PROMOTION_CRYSTAL_ID]??0;
-    const current=gearRarityLabel(data,item.rarity), next=quote.rarity ? gearRarityLabel(data,quote.rarity) : '';
-    const preview=quote.rarity ? `${current} → ${next} ／ エンチャント ${quote.previousSlots} → ${quote.slots}枠` : '';
-    return [
-      panel('③ エンチャント品質指定',
-        el('p',{class:'small muted'},`魔晶石1個・${price} G・粉${powder}個。選択した1枠の数値のみを指定品質で再抽選します。`),
-        eligible.length ? el('label',{},'対象効果',effectSelect) : el('p',{class:'small muted'},'品質指定できる数値効果がありません。'),
-        el('label',{},'使用する魔晶石',qualitySelect), use),
-      panel('④ 装備レアリティ昇格',
-        el('p',{class:'small'},`創世の結晶 所持${stock}個（1個消費・成功率100%）`),
-        quote.reason ? el('p',{class:'small muted'},quote.reason) : el('p',{},preview),
-        el('p',{class:'small muted'},'強化値・★・既存効果はそのまま。新たに1枠追加し基礎性能が上昇します。'),
-        btn('レアリティを1段階上げる',()=>{
-          if (!confirm(`創世の結晶を1個消費して${definition.name}を昇格しますか？
-${preview}`)) return;
-          act(game=>promoteGearRarity(data,game,currentGear(game,item.uid),rng()));
-        },Boolean(quote.reason)||stock<1)),
-    ];
-  }
-
-  function affixTransferForm(source, sourceDef) {
-    const stock = g.storage.materials[TRANSFER_CRYSTAL_ID] ?? 0;
-    const gold = AFFIX_TRANSFER_GOLD.toLocaleString('ja-JP');
-    const reason = transferSourceBlockReason(data, g, source);
-    const keys = reason ? [] : transferableAffixKeys(data, source);
-    const cost = el('p', {class:'small'}, `継承の結晶 1個（所持${stock}個）・${gold} G（成功率100%）`);
-    const warning = el('p', {class:'small error'}, 'この装備が消滅します。選択した効果以外は失われ、強化石などの還元はありません。');
-    if (!keys.length) return panel('⑤ エンチャント移植', cost,
-      el('p', {class:'small muted'}, reason || '移植できる共通エンチャントがありません。'));
-    const entries = gearEntries().filter(({item})=>item.uid !== source.uid);
-    const ownerOf = gear => g.party.find(member => Object.values(member.equip ?? {}).includes(gear)) ?? g;
-    const effectText = (gear, def, key, raw = gear.affixes[key]) => {
-      const effect = effectDisplay(data, key, gearAffixValue(data, gear, def, ownerOf(gear), key, raw));
-      return [effect.label, effect.amount].filter(Boolean).join(' ');
-    };
-    const sourceSelect = el('select', {class:'select','aria-label':'移植するエンチャント'},
-      option('効果を選択', ''), keys.map(key=>{
-        const quality = equipmentAffixRating(data, sourceDef, source, key);
-        return option(effectText(source, sourceDef, key) + (quality ? `（${quality.label}）` : ''),key);
-      }));
-    const targetSelect = el('select', {class:'select','aria-label':'移植先の装備'});
-    const slotSelect = el('select', {class:'select','aria-label':'上書きするエンチャント'});
-    const preview = el('p', {class:'small','aria-live':'polite'});
-    const use = btn('移植する', ()=>{
-      const target = targetEntry()?.item;
-      const quote = target && affixTransferQuote(data,g,source.uid,sourceSelect.value,target.uid,slotSelect.value);
-      if (!quote || quote.reason) return;
-      const targetDef = definitionForInstance(data,target);
-      const before = effectText(target,targetDef,slotSelect.value);
-      const after = effectText(target,targetDef,sourceSelect.value,quote.value);
-      if (!confirm(`★${sourceDef.star} ${sourceDef.name} +${source.enh} は消滅します。\n★${targetDef.star} ${targetDef.name}：${before} → ${after}\n継承の結晶1個・${gold} Gを消費します。移植しますか？`)) return;
-      act(game=>transferAffix(data,game,source.uid,sourceSelect.value,target.uid,slotSelect.value,quote));
-    });
-    let eligible = [];
-    const targetEntry = () => eligible.find(({item})=>String(item.uid)===targetSelect.value);
-    function updatePreview() {
-      const target = targetEntry()?.item;
-      const quote = target && slotSelect.value ? affixTransferQuote(data,g,source.uid,sourceSelect.value,target.uid,slotSelect.value) : null;
-      const valid = quote && !quote.reason;
-      use.disabled = !valid || stock < 1 || g.gold < AFFIX_TRANSFER_GOLD;
-      let message = quote?.reason ?? '移植先と上書きする効果を選択してください。';
-      if (valid) {
-        const def = definitionForInstance(data,target);
-        message = `${effectText(target,def,slotSelect.value)} → ${effectText(target,def,sourceSelect.value,quote.value)}`;
-        if (quote.position !== undefined) message += '（品質維持）';
-      }
-      if (stock < 1 || g.gold < AFFIX_TRANSFER_GOLD) message += ' ／ 継承の結晶またはGが不足しています。';
-      render(preview, document.createTextNode(message));
-    }
-    function updateSlots() {
-      const entry = targetEntry();
-      const target = entry?.item;
-      const def = target && definitionForInstance(data,target);
-      render(slotSelect, option('上書きする効果を選択', ''), ...(entry?.options ?? [])
-        .map(({replaced})=>option(effectText(target,def,replaced),replaced)));
-      slotSelect.disabled = !entry;
-      updatePreview();
-    }
-    function updateTargets() {
-      const key = sourceSelect.value;
-      eligible = key ? entries.flatMap(entry=>{
-        const options = affixTransferOptions(data,g,source,key,entry.item);
-        return options.length ? [{...entry,options}] : [];
-      }) : [];
-      render(targetSelect, option(eligible.length ? '移植先を選択' : key ? '移植できる装備がありません' : '先に効果を選択', ''), ...eligible.map(({item,location})=>{
-        const def = definitionForInstance(data,item);
-        return option(`★${def.star} ${def.name}${item.enh ? ' +'+item.enh : ''} ／ ${gearRarityLabel(data,item.rarity)} ／ ${location} (#${item.uid})`,String(item.uid));
-      }));
-      targetSelect.disabled = !eligible.length;
-      updateSlots();
-    }
-    sourceSelect.addEventListener('change',updateTargets);
-    targetSelect.addEventListener('change',updateSlots);
-    slotSelect.addEventListener('change',updatePreview);
-    updateTargets();
-    return panel('⑤ エンチャント移植', cost, warning,
-      el('label',{class:'small'},'移植する効果',sourceSelect),
-      el('label',{class:'small'},'移植先の装備',targetSelect),
-      el('label',{class:'small'},'上書きする効果',slotSelect),
-      preview, use);
-  }
-
+  // 旧セーブの制作・旧抽選方式の装備には当時の候補と再評価のルールを残す。
   function enchantForm(item, def) {
-    const ranked=rarityFirstGear(item);
-    const craftSlots = ranked ? RARITY_FIRST_IDS.indexOf(item.rarity) : item.craftRating ? Object.keys(item.affixes ?? {}).length : undefined;
+    const craftSlots = item.craftRating ? Object.keys(item.affixes ?? {}).length : undefined;
     if (craftSlots === 0) return panel('① 全再付与', el('p', { class: 'small muted' }, 'エンチャントが0枠のため、全再付与できません。'));
     const modern=usesAffixV2(data);
     if(modern&&def.affixV2Unavailable)return panel('① 全再付与',el('p',{class:'small muted'},'旧装備の効果を保持するため、全再付与はできません。'));
-    if(modern&&!ranked&&!item.craftRating&&(item.rarity==='unique'||item.crafted||def.unique||def.recipeId)&&!def.uniquePool)
+    if(modern&&!item.craftRating&&(item.rarity==='unique'||item.crafted||def.unique||def.recipeId)&&!def.uniquePool)
       return panel('① 全再付与',el('p',{class:'small muted'},'この装備の固有候補は準備中です。既存効果は保持されます。'));
-    const focus = ranked && item.dropRefresh && item.effectSchema === AFFIX_V2 && !item.starterIssued
-      ? data.balance.equipment_economy.enchant.full : null;
     const mats = [...data.materials.values()].filter(m =>
       g.storage.materials[m.id] > 0 && (!dropRefresh || data.essenceDefs?.has(m.id)) &&
-      (enchantFamilies(data, def, m).length || (focus && focusCandidates(data, def, m).length)));
+      enchantFamilies(data, def, m).length);
     const materialSelect = el('select', { class: 'select' },
       option('追加しない（全候補から抽選）', ''), mats.map((m) => option(`${m.name}（所持${g.storage.materials[m.id]}個）`, m.id)));
     const price = enchantCost(data, def);
     const powder = enchantPowderCost(data);
     const preview = el('p', { class: 'small muted' });
-    const target = el('select', {class:'select','aria-label':'全再付与の指定対象'});
     const resolve = confirmedGear(item);
     const insufficient = g.gold < price || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < powder;
     const submit = btn('すべて再抽選する', () => {
-      const id = materialSelect.value, focusId = target.value;
+      const id = materialSelect.value;
       if (item.rerollAffixKey && !confirm('全枠を引き直し、個別再付与の枠固定を解除しますか？')) return;
-      act(game => enchant(data, game, resolve(game), id, rng(), focusId));
+      act(game => enchant(data, game, resolve(game), id, rng()));
     }, insufficient);
     const showPreview = () => {
       const material = data.materials.get(materialSelect.value);
       const preferred = material ? enchantFamilies(data, def, material) : [];
-      const focusId = target.value;
-      const count = focusId ? focus.focusCount : 1;
+      const count = 1;
       const shortage = material && (g.storage.materials[material.id] ?? 0) < count;
       submit.disabled = insufficient ||
-        Boolean(shortage || (material && !preferred.length && !focusId));
+        Boolean(shortage || (material && !preferred.length));
       // Show the newly available proc and MND before the list truncates at five effects.
       // Display order is independent of the actual weighted roll.
       const preferredDisplay = [
@@ -1099,31 +920,22 @@ ${preview}`)) return;
         ...preferred.filter(id => id !== 'MND' && !id.startsWith('STATUS_ON_HIT:')),
       ];
       const guide=modern?affixV2Material(data,def,material):null;
-      const probabilities=modern&&(ranked||item.craftRating||!def.uniquePool&&!item.crafted)?commonAffixV2Preview(data,def,material,{focusId}):[];
-      const relevant=probabilities.filter(row=>!material||row.preferred||row.id===focusId).sort((a,b)=>b.probability-a.probability).slice(0,5);
+      const probabilities=modern&&(item.craftRating||!def.uniquePool&&!item.crafted)?commonAffixV2Preview(data,def,material):[];
+      const relevant=probabilities.filter(row=>!material||row.preferred).sort((a,b)=>b.probability-a.probability).slice(0,5);
       const direction=guide?.priority?'最初の有効枠だけ65%で優先。残りは通常抽選'
         : `抽選重み${guide?.weight??essenceWeight(data, def, material)}倍・確定ではありません`;
       render(preview,
-        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。${ranked ? `現在の${craftSlots}枠を引き直します。装備レアリティは変わりません。` : item.craftRating ? `現在の${craftSlots}枠の効果をすべて引き直し、レアリティを再判定します。`
+        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。${item.craftRating ? `現在の${craftSlots}枠の効果をすべて引き直し、レアリティを再判定します。`
           : (modern ? '固定相性を除いた抽選効果' : '現在の効果') + 'は消え、個数も引き直します。'}`,
         material ? el('span', {}, ` ${material.name}を${count}個消費。${shortage ? '所持数が足りません。' : ''}`) : null,
-        focusId ? el('span', {}, ` 1枠目で${effectLabel(data,focusId)}を${focus.focusChance*100}%で先行抽選。外れた場合も通常の重みで抽選します。`) : null,
         preferred.length ? el('span', {}, ` ${material.name}で出やすい効果：${preferredDisplay.slice(0, 5)
           .map((id) => effectLabel(data, id)).join('、')}${preferred.length > 5 ? ` ほか${preferred.length - 5}種` : ''}（${direction}）`) : null,
         relevant.length ? el('span', {}, ` 共通効果が1枠以上ある場合の初回：${relevant.map(row=>`${effectLabel(data,row.id)} ${(row.probability*100).toFixed(1)}%`).join('、')}`) : null);
     };
-    const refreshTargets = () => {
-      const ids = focus ? focusCandidates(data, def, data.materials.get(materialSelect.value)) : [];
-      render(target, option('指定しない', ''), ids.map(id => option(effectLabel(data,id), id)));
-      target.disabled = !ids.length;
-      showPreview();
-    };
-    materialSelect.addEventListener('change', refreshTargets);
-    target.addEventListener('change', showPreview);
-    refreshTargets();
+    materialSelect.addEventListener('change', showPreview);
+    showPreview();
     return panel('① 全再付与',
       el('label', {}, dropRefresh ? '追加エッセンス（任意）' : '追加エッセンス／レア・ボス素材（任意・1個）', materialSelect),
-      focus ? el('label', {}, `対象指定（同等級以上の対応エッセンス計${focus.focusCount}個）`, target) : null,
       preview, submit);
   }
 
