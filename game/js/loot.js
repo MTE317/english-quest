@@ -1,3 +1,4 @@
+import { fixedBossIds } from './world-fixed-bosses.js';
 import { rareDefeat } from './rare-species.js';
 import { rareRewards, addRareCrystals } from './rare-rewards.js';
 import { rewardForAlchemyRun, stochasticExtra } from './alchemy-v2.js?v=gear12-1';
@@ -51,7 +52,7 @@ export function goldRewardBudget(data, dungeonId, route = null) {
   const escorts = Number(/boss\s*\+\s*(\d+)/.exec(String(data.balance.dungeon?.boss_battle ?? ''))?.[1] ?? 0);
   return Math.max(1, rows.reduce((sum, row) => {
     const bosses = Number(row.lastBattleIsBoss);
-    return sum + Math.max(0, row.battles - bosses) * row.enemiesPerBattle + bosses * (bossWeight * (row.worldFixedEncounter?.coBoss ? 2 : 1) + (row.introEncounter ? 0 : (row.bossEscorts ?? escorts)));
+    return sum + Math.max(0, row.battles - bosses) * row.enemiesPerBattle + bosses * (bossWeight * Math.max(1, fixedBossIds(row.worldFixedEncounter).length) + (row.introEncounter ? 0 : (row.bossEscorts ?? escorts)));
   }, 0));
 }
 

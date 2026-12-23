@@ -92,7 +92,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -142,7 +142,22 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===13?{
+  assert.deepEqual(Object.fromEntries(named),region===14?{
+    map14_named_kalda_tome:.05,
+    map14_named_libna_cloak:.05,
+    map14_named_ragme_bracelet:.05,
+    map14_named_erine_ring:.05,
+    map14_named_rapia_bow:.05,
+    map14_named_eldora_necklace:.05,
+    map14_named_lufelis_staff:1,
+    map14_named_maldia_ring:1,
+    map14_named_lumiard_spear:.65,
+    map14_named_ignia_tome:.65,
+    map14_named_glacia_great_shield:.65,
+    map14_named_tonia_bow:.65,
+    map14_named_garone_gun:.45,
+    map14_named_eldris_staff:.65
+  }:region===13?{
     map13_named_ferne_cloak:.05,
     map13_named_tremo_hammer:.05,
     map13_named_valt_bracelet:.05,
@@ -216,7 +231,9 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===13?[
+  for(const [key,floors,prize,itemId] of region===14?[
+    ['90',[2,4],36000,'map14_named_lufelis_staff'],['92',[2,4],50000,'map14_named_maldia_ring']
+  ]:region===13?[
     ['85',[2,4],26000,'map13_named_chronom_gun'],['89',[2,4],90000,'map13_named_orvas_scythe']
   ]:region===12?[
     ['80',[2,4],26000,'map12_named_baldona_great_shield'],['82',[2,4],50000,'map12_named_askaro_bow']
@@ -512,7 +529,7 @@ test('塩原の再登場敵は図鑑IDを共有し、危険な状態異常を持
   }
 });
 
-test('塩原・群島・鏡界・生体迷宮・時の断層の回復・障壁は対象の最大HPを基準に発動する', () => {
+test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫の回復・障壁は対象の最大HPを基準に発動する', () => {
   for (const [key, casterId, friendId, rate] of [
     ['59','map8_minel','map8_holos',.16], ['60','map8_minel','map8_krum',.16],
     ['61','map8_orvan','map8_orda',.16], ['61','map8_cavalry',null,.12],
@@ -521,7 +538,8 @@ test('塩原・群島・鏡界・生体迷宮・時の断層の回復・障壁�
     ['66','map9_ariela','map9_argon',.18], ['71','map10_parche','map10_luxid',.16],
     ['71','map10_mariam','map10_meitel',.18], ['72','map10_tiel','map10_arme',.18],
     ['77','map11_carne','map11_granne',.18], ['79','map11_carne','map11_gilza',.18],
-    ['87','map13_ryuen','map13_valt',.16]
+    ['87','map13_ryuen','map13_valt',.16], ['90','map14_lufe','map14_veg',.16],
+    ['93','map14_erine','map14_astel',.18], ['95','map14_lamias','map14_areus',.16]
   ]) {
     const game = fresh();
     const dungeonId = worldNode(data,key).id;
@@ -951,4 +969,128 @@ test('断時の関門の初戦2種は強敵の報酬と経験値を使用し、�
     }
   }
   assert.deepEqual([...statuses].sort(),['paralysis','stun']);
+});
+
+test('天蓋の祭壇と止刻の回廊から万象の前庭に入り、書架・閲覧室の両方から聖廊と記録殿に進める',()=>{
+  for(const [from,dir,branch,key,via,direct] of [
+    ['35','forward','left','91','left','forward'], ['86','left','forward','92','forward','right']
+  ]){
+    const {session:s}=begin(from);
+    clear(s);
+    const stone=go(s,dir).stoneId;
+    assert.equal(stone,'map_stone_14');
+    assert.deepEqual(entry(s.game,stone),['90']);
+    enterWorldFrontier(data,s,'map14_archive_court',s.run.worldVisit);
+    clear(s);
+    go(s,branch);
+    assert.equal(s.run.dungeonId,worldNode(data,key).id);
+    clear(s);
+    go(s,via);
+    assert.equal(s.run.dungeonId,'map14_radiant_gallery');
+    assert.equal(exitChoices(data,s.game,s.run).find(e=>e.to==='94').open,false);
+    clear(s);
+    go(s,'forward');
+    assert.equal(s.run.dungeonId,'map14_three_rings');
+    const alt=begin(key).session;
+    clear(alt);
+    go(alt,direct);
+    assert.equal(alt.run.dungeonId,s.run.dungeonId);
+  }
+});
+
+test('三環の記録殿は全6通りの撃破順で途中再開でき、個別に討伐・抽選し、APと踏破は1戦分',()=>{
+  const node=worldNode(data,'94');
+  const ids=['map14_ignia','map14_glacia','map14_tonia'];
+  assert.equal(floorRow(data,node.id,5).bossEscorts,0);
+  for(const order of [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]){
+    const {session,storage}=begin(node.key);
+    let s=session;
+    for(let f=1;f<5;f++){startNextBattle(data,s);win(s);}
+    startNextBattle(data,s);
+    const foes=s.run.battle.enemies;
+    assert.deepEqual(foes.map(e=>e.monsterId),ids);
+    assert.ok(foes.every(e=>e.boss && e.star===9 && dropRefreshRole(data,e)==='boss'));
+    assert.equal(expeditionBattleAp(data,foes),36);
+    const loot=rollBattleLoot(data,s.game,node.id,5,foes,()=>0,{ruleSnapshot:s.run});
+    for(const id of ['map14_named_ignia_tome','map14_named_glacia_great_shield','map14_named_tonia_bow']){
+      assert.equal(loot.gear.filter(g=>g.id===id).length,1);
+    }
+    for(const [step,i] of order.entries()){
+      const b=s.run.battle;
+      b.enemies[i].hp=0;
+      b.turn=null;
+      b.queue=[{side:'ally',i:0}];
+      nextTurn(data,s.game,b);
+      if(step===2)break;
+      assert.ok(!b.result);
+      s.save();
+      s=new GameSession({storage});
+      normalizeGame(data,s.game,s.run);
+      assert.ok(!s.run.bossDefeated && !s.game.cleared[node.id]);
+      assert.deepEqual(s.run.battle.enemies.map(e=>e.hp===0),ids.map((_,j)=>order.indexOf(j)<=step));
+    }
+    assert.equal(s.run.battle.result,'win');
+    afterBattle(data,s);
+    flushPendingLoot(data,s);
+    assert.equal(s.run.bossDefeated,true);
+    assert.equal(s.game.cleared[node.id],1);
+    for(const id of ids)assert.equal(s.game.catalog.defeats[id],1);
+  }
+});
+
+test('同時ボスの指定漏れ、重複、不正な形式と通常敵の混在を登録時に検出する',()=>{
+  for(const patch of [{coBosses:[]},{coBosses:'map14_glacia'},{coBoss:'map14_tonia'},
+    {coBosses:['map14_glacia']},{coBosses:['map14_glacia','map14_glacia']},
+    {coBosses:['map14_glacia','map14_orti'],enemies:['map14_ignia','map14_glacia','map14_orti'],
+      displayOrder:['map14_glacia','map14_ignia','map14_orti']}]){
+    const node=structuredClone(worldNode(data,'94'));
+    Object.assign(node.fixedBattles[5],patch);
+    const config={version:2,nodes:[node],startStone:stone,stones:[{id:stone,entries:[]}]};
+    const copy={...data,dungeons:new Map(data.dungeons),dropTables:new Map(data.dropTables)};
+    copy.dungeons.delete(node.id);
+    assert.throws(()=>installWorldData(copy,config),/同時出現ボス|戦闘番号/);
+  }
+});
+
+test('禁書の深庫は3戦目の中ボス撃破後に再開し、7戦目勝利でユグドラへの出口を開く',()=>{
+  const {session,storage}=begin('90');
+  let s=session;
+  clear(s);
+  go(s,'right');
+  assert.equal(s.run.dungeonId,'map14_forbidden_vault');
+  for(let f=1;f<=7;f++){
+    assert.equal(exitChoices(data,s.game,s.run).find(e=>e.to==='map_stone_17').open,false);
+    startNextBattle(data,s);
+    if(f===3||f===7)assert.deepEqual(s.run.battle.enemies.map(e=>e.monsterId),[f===3?'map14_garone':'map14_eldris']);
+    win(s);
+    if(f===3){
+      s=new GameSession({storage});
+      normalizeGame(data,s.game,s.run);
+      assert.ok(!s.run.bossDefeated && !s.game.cleared.map14_forbidden_vault);
+    }
+  }
+  assert.equal(go(s,'forward').stoneId,'map_stone_17');
+  returnToTown(data,s);
+  assert.ok(new GameSession({storage}).game.worldJourney.stones.includes('map_stone_17'));
+});
+
+test('禁言の書架では沈黙と封印を単体・回数制限つきで使い、結界の閲覧室は魔法防御が高い',()=>{
+  const statuses=new Set();
+  for(const {id} of worldNode(data,'91').habitat){
+    for(const skill of data.monsters.get(id).skillProfile.skills){
+      for(const a of skill.ailments??[]){
+        statuses.add(a.id);
+        assert.ok(skill.maxUses<=2 && skill.cooldown>=2 && skill.targets===1);
+      }
+    }
+  }
+  assert.deepEqual([...statuses].sort(),['seal','silence']);
+  const pin={};
+  pinEnemyStatPreview(data,pin);
+  const live=worldDataForRun(data,pin);
+  const hall=worldNode(live,'92');
+  for(const {id} of hall.habitat){
+    const foe=makeEnemy(live,id,{dungeonId:hall.id});
+    assert.ok(foe.res>foe.def,id);
+  }
 });

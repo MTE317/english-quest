@@ -1,7 +1,8 @@
+import { fixedBossIds } from './world-fixed-bosses.js';
 import { monsterLurePatternWeight } from './alchemy-v2.js?v=gear12-1';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=chronoa-1';
+import { makeEnemy } from './battle.js?v=arcadia-1';
 import { affixSum } from './character.js?v=gear12-1';
 import { memberMods } from './growth.js?v=gear12-1';
 
@@ -222,9 +223,10 @@ export function makeEncounter(data, dungeonId, floor, rng, {
     const ordinaryScale = tuning?.ordinary?.[world.region ?? 1];
     if (row.worldFixedEncounter && (boss || world.sections?.length === 0)) {
       const fixed = row.worldFixedEncounter;
+      const bossIds = fixedBossIds(fixed);
       const scale = redesigned ? null : tuning?.bosses?.[fixed.boss] ?? row.worldCombatScale;
       return distinguishNames(fixed.enemies.map(id => {
-        const enemy = makeEnemy(data, id, { dungeonId, boss: id === fixed.boss || id === fixed.coBoss });
+        const enemy = makeEnemy(data, id, { dungeonId, boss: bossIds.includes(id) });
         enemy.formationDisplayOrder = fixed.displayOrder?.indexOf(id);
         return id === fixed.boss ? scaleEnemy(enemy, scale) : enemy;
       }));

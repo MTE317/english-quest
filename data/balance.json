@@ -1485,7 +1485,13 @@
       "map13_still_corridor": 15000,
       "map13_twin_clocktower": 21000,
       "map13_rift_gate": 30000,
-      "map13_eternal_gap": 42000
+      "map13_eternal_gap": 42000,
+      "map14_archive_court": 15000,
+      "map14_silent_shelves": 21000,
+      "map14_warded_hall": 21000,
+      "map14_radiant_gallery": 30000,
+      "map14_three_rings": 30000,
+      "map14_forbidden_vault": 42000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",

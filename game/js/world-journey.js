@@ -1,5 +1,17 @@
+import { fixedBossIds } from './world-fixed-bosses.js';
 import {enemyActionDataForRun} from './enemy-action-order.js';
 import {encounterStatsForRun} from './encounter-stat-preview.js?v=frostoria-2';
+
+function validBossGroup(data, node, battle) {
+  const bosses = fixedBossIds(battle);
+  if (bosses.length === 1) {
+    return battle.enemies.slice(1).every(id => data.monsters.has(id) && !data.monsters.get(id).isBoss);
+  }
+  return battle === node.fixedBattles[node.battles] && battle.boss === node.bossId
+    && bosses.length === battle.enemies.length
+    && bosses.every((id, i) => id === battle.enemies[i] && data.monsters.get(id)?.role === 'boss');
+}
+
 // 世界の接続と永続の地図記録。教材のstoneIdとは別に扱う。
 export const DIRECTIONS = Object.freeze({ left: '左', forward: '直進', right: '右' });
 
@@ -138,10 +150,6 @@ export function installWorldData(data, config, {append = false} = {}) {
       floors: node.battles, returnPointFloor: 0, bossId: node.bossId, worldKey: node.key, character: '',
       enemyMul: source.enemyMul, incomeMul: source.incomeMul });
     data.dropTables.set(node.id, { ...data.dropTables.get(node.source), dungeonId: node.id });
-    for (const id of [...node.pool, node.bossId, ...Object.values(node.fixedBattles ?? {}).flatMap(b=>[b.boss,b.coBoss])].filter(Boolean)) {
-      const monster = data.monsters.get(id);
-      monster.dungeons = [...new Set([...monster.dungeons, node.id])];
-    }
     const sections = node.sections?.flatMap(section => Array(section.battles).fill(section));
     if (node.fixedBattles) {
       const expected = Array.from({length:node.battles},(_,i)=>i+1);
@@ -151,11 +159,13 @@ export function installWorldData(data, config, {append = false} = {}) {
           || b.enemies.length>5 || b.displayOrder?.length!==b.enemies.length
           || new Set(b.displayOrder).size!==b.enemies.length || b.displayOrder.some(id=>!b.enemies.includes(id))
           || b.displayOrder[Math.floor((b.enemies.length-1)/2)]!==b.boss
-          || (b.coBoss != null && (b.boss !== node.bossId || b !== node.fixedBattles[node.battles]
-            || b.enemies.length !== 2 || b.enemies[1] !== b.coBoss || data.monsters.get(b.coBoss)?.role !== 'boss'))
-          || b.enemies.slice(1).some(id=>!data.monsters.has(id)||(data.monsters.get(id).isBoss && id!==b.coBoss)))
+          || !validBossGroup(data, node, b))
         || node.bounties.some(b=>data.monsters.get(b.id)?.role!=='bounty'
           || b.floors.some(f=>!expected.includes(f)||node.fixedBattles[f]))) throw new Error(`戦闘番号の設定が不正です：${node.key}`);
+    }
+    for (const id of [...node.pool, node.bossId, ...Object.values(node.fixedBattles ?? {}).flatMap(fixedBossIds)].filter(Boolean)) {
+      const monster = data.monsters.get(id);
+      monster.dungeons = [...new Set([...monster.dungeons, node.id])];
     }
     for (let floor = 1; floor <= node.battles; floor++) {
       const section = node.fixedBattles ? node.sections.find(s=>s.floorNumbers.includes(floor)) : sections?.[floor - 1];
@@ -168,7 +178,7 @@ export function installWorldData(data, config, {append = false} = {}) {
         enemiesPerBattle: fixed ? fixed.enemies.length : section?.formation
           ? Object.entries(section.formation.counts).reduce((mean,[count,weight])=>mean+Number(count)*weight/100,0)
           : (counts[0] + counts[1]) / 2,
-        lastBattleIsBoss: boss, returnPointAfter: false, bossEscorts: fixed ? fixed.enemies.length - (fixed.coBoss ? 2 : 1) : 0,
+        lastBattleIsBoss: boss, returnPointAfter: false, bossEscorts: fixed ? fixed.enemies.length - fixedBossIds(fixed).length : 0,
         ...(fixed ? { worldFixedEncounter: structuredClone(fixed) } : {}),
         ...(section ? { worldEncounter: structuredClone(section) } : {}),
         ...(combatScale ? { worldCombatScale: structuredClone(combatScale) } : {}),

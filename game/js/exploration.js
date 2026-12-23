@@ -3,8 +3,8 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 import { maxHp, maxMp } from './character.js?v=gear12-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
 import { usesMap1Loot } from './map1-crafting.js?v=gear12-1';
-import { monsterPool } from './encounter.js?v=chronoa-1';
-import { addItem, rollGearDrop } from './loot.js?v=chronoa-1';
+import { monsterPool } from './encounter.js?v=arcadia-1';
+import { addItem, rollGearDrop } from './loot.js?v=arcadia-1';
 
 export function planExploration(config, dungeonId, route, rng) {
   if (!config) return [];

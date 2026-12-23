@@ -1,3 +1,4 @@
+import { fixedBossIds } from './world-fixed-bosses.js';
 import { evaluate } from './expr.js?v=skill-growth-2';
 
 export function usesLevelBasedExpeditionXp(data, dungeonId) {
@@ -31,7 +32,7 @@ function bossWins(data, game, dungeonId) {
   if (!(game.cleared?.[dungeonId] > 0)) return [];
   // Older saves recorded a full clear but did not track each fixed boss.
   const node = data.worldRoutes?.nodes.find(node => node.id === dungeonId);
-  return Object.values(node?.fixedBattles ?? {}).flatMap(encounter => [encounter.boss, encounter.coBoss]).filter(Boolean);
+  return Object.values(node?.fixedBattles ?? {}).flatMap(fixedBossIds);
 }
 
 export function recordExpeditionBossXpWins(data, game, dungeonId, enemies) {
