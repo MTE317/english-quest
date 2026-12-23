@@ -306,3 +306,69 @@ body:has(.guild-view) {
   .quest-ui .gear-catalog :is(.gear-stars, .gear-categories) button { font-size: .79rem; }
   .quest-ui .gear-filter .small { font-size: .78rem; }
 }
+
+/* 強化対象は装備中の仲間と所持品で切り替える。 */
+.enhance-sources, .enhance-members {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.enhance-members { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.quest-ui .enhance-picker button {
+  min-width: 0; margin: 0; padding: 4px 1px;
+  border: 1px solid transparent; border-radius: 4px;
+  background: transparent; color: var(--muted);
+}
+.quest-ui .enhance-sources button {
+  min-height: 44px; border-radius: 0; border-bottom: 2px solid var(--line);
+}
+.quest-ui .enhance-members button {
+  display: grid; justify-items: center; gap: 3px; font-size: clamp(.625rem, 2.68vw, .8rem);
+  background: var(--panel); border-color: var(--line);
+}
+.enhance-members button span:last-child {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.quest-ui .enhance-picker button[aria-pressed="true"] {
+  color: var(--accent); background: #2a3445; border-color: var(--accent);
+}
+.quest-ui .enhance-sources button[aria-pressed="true"] { border-color: transparent transparent var(--accent); }
+.enhance-owner { display: flex; justify-content: space-between; gap: 8px; margin: 6px 0; overflow-wrap: anywhere; }
+.workshop-view .equipment-slots button { width: 100%; padding: 5px 8px; line-height: 1.3; }
+.workshop-view .equipment-slot-label { flex-wrap: wrap; gap: 3px; }
+.workshop-view .equipment-slot-name { font-weight: 600; }
+.enhance-rarity {
+  display: block; margin-top: 3px; font-size: .75rem;
+  color: color-mix(in srgb, var(--gear-rarity-color) 60%, var(--text));
+}
+.enhance-picker ~ .workshop-layout .shop-slot-count {
+  overflow-wrap: anywhere;
+  color: color-mix(in srgb, var(--gear-rarity-color) 60%, var(--text));
+}
+@media (max-width: 650px) {
+  .workshop-view .workshop-detail { scroll-margin-bottom: calc(78px + env(safe-area-inset-bottom)); }
+}
+.enhance-title strong { overflow-wrap: anywhere; }
+.enhance-title > span:last-child { margin-left: auto; white-space: nowrap; color: var(--accent); font-weight: 700; }
+.enhance-picker ~ .workshop-layout .workshop-detail > p { margin: 6px 0; line-height: 1.45; }
+.quest-ui .enhance-picker ~ .workshop-layout .workshop-detail > button {
+  width: 100%; margin: 6px 0; min-height: 46px;
+  background: linear-gradient(#ffe1a1, #e5b86d); color: #2c210f; font-weight: bold;
+}
+.enhance-properties summary { cursor: pointer; padding: 10px 0 2px; color: var(--muted); }
+.quest-ui .facility-view:has(.enhance-picker) .scene-forge {
+  min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  padding: 10px 14px; align-items: center;
+}
+.scene-forge:has(~ .workshop-view .enhance-picker) .scene-copy p { display: none; }
+.quest-ui .facility-view:has(.enhance-picker) .scene-forge .town-status {
+  grid-area: 1 / 2 / 3; margin: 0; width: auto; align-self: end;
+}
+.scene-forge .scene-back { justify-self: start; }
+.enhance-picker ~ .workshop-layout .enhance-cost {
+  display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  border-top: 1px solid var(--line); padding-top: 6px;
+}
+.enhance-cost strong { color: var(--accent); }
+.enhance-picker ~ .workshop-layout .enhance-material { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
