@@ -396,6 +396,11 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-map12-hollow-cliffs { --scene: url('../art/map12-hollow-cliffs.webp'); }
 .scene-map12-titan-village { --scene: url('../art/map12-titan-village.webp'); }
 .scene-map12-dragon-peak { --scene: url('../art/map12-dragon-peak.webp'); }
+.scene-map13-lost-ruins { --scene: url('../art/map13-lost-ruins.webp'); }
+.scene-map13-still-corridor { --scene: url('../art/map13-still-corridor.webp'); }
+.scene-map13-twin-clocktower { --scene: url('../art/map13-twin-clocktower.webp'); }
+.scene-map13-rift-gate { --scene: url('../art/map13-rift-gate.webp'); }
+.scene-map13-eternal-gap { --scene: url('../art/map13-eternal-gap.webp'); }
 .scene-map9-drift-beach { --scene: url('../art/map9-drift-beach.webp'); }
 .scene-map9-tidal-canal { --scene: url('../art/map9-tidal-canal.webp'); }
 .scene-map9-sky-isles { --scene: url('../art/map9-sky-isles.webp'); }
@@ -455,6 +460,11 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map12-hollow-cliffs,
   .scene-map12-titan-village,
   .scene-map12-dragon-peak,
+  .scene-map13-lost-ruins,
+  .scene-map13-still-corridor,
+  .scene-map13-twin-clocktower,
+  .scene-map13-rift-gate,
+  .scene-map13-eternal-gap,
   .scene-map9-drift-beach,
   .scene-map9-tidal-canal,
   .scene-map9-sky-isles,

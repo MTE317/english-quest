@@ -16,7 +16,7 @@ function battleRewardRole(data, enemy, dungeonId) {
     return bosses.includes(role) || data.dungeons.get(dungeonId)?.bossId === enemy.monsterId ? 'boss' : 'midboss';
   }
   if (enemy.eliteId) return 'elite';
-  return role === 'strong' ? 'strong' : 'normal';
+  return (role ?? data.monsters.get(enemy.monsterId)?.role) === 'strong' ? 'strong' : 'normal';
 }
 
 function replayRules(data, dungeonId) {

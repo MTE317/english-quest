@@ -1480,7 +1480,12 @@
       "map12_lightning_pass": 15000,
       "map12_hollow_cliffs": 21000,
       "map12_titan_village": 30000,
-      "map12_dragon_peak": 42000
+      "map12_dragon_peak": 42000,
+      "map13_lost_ruins": 11400,
+      "map13_still_corridor": 15000,
+      "map13_twin_clocktower": 21000,
+      "map13_rift_gate": 30000,
+      "map13_eternal_gap": 42000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",

@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { createBattle, makeEnemy, nextTurn } from '../js/battle.js';
+import { createBattle, makeEnemy, nextTurn, expeditionBattleAp } from '../js/battle.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
@@ -11,6 +11,8 @@ import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPending
   surveyWorldExit, chooseWorldExit, enterWorldFrontier, returnToTown } from '../js/dungeon.js';
 import { makeEncounter, planWorldBounty, makeWorldBountyOffer, floorRow } from '../js/encounter.js';
 import { publicMonsterReward } from '../js/monster-rewards.js';
+import { dropRefreshRole } from '../js/drop-refresh.js';
+import { levelBasedEnemyXp } from '../js/expedition-experience.js';
 import { rollBattleLoot } from '../js/loot.js';
 import { gearDef } from '../js/character.js';
 import { pinEnemyStatPreview } from '../js/encounter-stat-preview.js';
@@ -90,7 +92,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -127,7 +129,7 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
       const png=readFileSync(new URL(enemySpriteUrl(n.id,id)));
       if(id.startsWith(prefix)){
         ids.add(id);
-        const size=m.role==='normal'?48:m.role==='midboss'?64:72;
+        const size=['normal','strong'].includes(m.role)?48:m.role==='midboss'?64:72;
         assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[size,size]);
         assert.deepEqual(catalogSites(data,game,m),[]);
         assert.equal(m.skillProfile.skills.reduce((v,a)=>v+a.weight,0),100);
@@ -140,7 +142,20 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===12?{
+  assert.deepEqual(Object.fromEntries(named),region===13?{
+    map13_named_ferne_cloak:.05,
+    map13_named_tremo_hammer:.05,
+    map13_named_valt_bracelet:.05,
+    map13_named_felda_ring:.1,
+    map13_named_nerik_sword:.05,
+    map13_named_chronom_gun:1,
+    map13_named_enros_staff:.65,
+    map13_named_procros_spear:.65,
+    map13_named_retrocros_great_shield:.65,
+    map13_named_valein_necklace:.45,
+    map13_named_tonerio_tome:.65,
+    map13_named_orvas_scythe:1
+  }:region===12?{
     map12_named_volda_heavy_arm:.05,
     map12_named_grantz_spear:.05,
     map12_named_zava_dagger:.05,
@@ -201,7 +216,9 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===12?[
+  for(const [key,floors,prize,itemId] of region===13?[
+    ['85',[2,4],26000,'map13_named_chronom_gun'],['89',[2,4],90000,'map13_named_orvas_scythe']
+  ]:region===12?[
     ['80',[2,4],26000,'map12_named_baldona_great_shield'],['82',[2,4],50000,'map12_named_askaro_bow']
   ]:region===11?[
     ['74',[2,4],18000,'map11_named_grave_great_shield'],['77',[2,4],50000,'map11_named_gloria_spear']
@@ -495,7 +512,7 @@ test('塩原の再登場敵は図鑑IDを共有し、危険な状態異常を持
   }
 });
 
-test('塩原・群島・鏡界・生体迷宮の回復・障壁は対象の最大HPを基準に発動する', () => {
+test('塩原・群島・鏡界・生体迷宮・時の断層の回復・障壁は対象の最大HPを基準に発動する', () => {
   for (const [key, casterId, friendId, rate] of [
     ['59','map8_minel','map8_holos',.16], ['60','map8_minel','map8_krum',.16],
     ['61','map8_orvan','map8_orda',.16], ['61','map8_cavalry',null,.12],
@@ -503,7 +520,8 @@ test('塩原・群島・鏡界・生体迷宮の回復・障壁は対象の最�
     ['64','map9_lapil','map9_elyua',.16], ['65','map9_nagua','map9_nork',.16],
     ['66','map9_ariela','map9_argon',.18], ['71','map10_parche','map10_luxid',.16],
     ['71','map10_mariam','map10_meitel',.18], ['72','map10_tiel','map10_arme',.18],
-    ['77','map11_carne','map11_granne',.18], ['79','map11_carne','map11_gilza',.18]
+    ['77','map11_carne','map11_granne',.18], ['79','map11_carne','map11_gilza',.18],
+    ['87','map13_ryuen','map13_valt',.16]
   ]) {
     const game = fresh();
     const dungeonId = worldNode(data,key).id;
@@ -657,17 +675,21 @@ test('鏡界の全分岐と難度別配置、精霊・妖精の単一種族を�
   }
 });
 
-test('双守護者は双方がボス。どちらを先に倒しても中断再開後にもう一体が残り、勝利後のみ踏破する',()=>{
-  const node=worldNode(data,'71');
+for(const [key,bossIds,gearIds] of [
+  ['71',['map10_luciam','map10_noxiam'],['map10_named_luciam_great_shield','map10_named_noxiam_spear']],
+  ['87',['map13_procros','map13_retrocros'],['map13_named_procros_spear','map13_named_retrocros_great_shield']]
+]){
+test(worldNode(data,key).name+'の同時ボス戦ではどちらを先に倒しても再開後にもう一体が残り、両方の討伐後のみ踏破する',()=>{
+  const node=worldNode(data,key);
   for(const first of [0,1]){
-    const {session:s,storage}=begin('71');
+    const {session:s,storage}=begin(key);
     for(let f=1;f<5;f++){startNextBattle(data,s);win(s);}
     startNextBattle(data,s);
     const foes=s.run.battle.enemies;
-    assert.deepEqual(foes.map(e=>e.monsterId),['map10_luciam','map10_noxiam']);
+    assert.deepEqual(foes.map(e=>e.monsterId),bossIds);
     assert.ok(foes.every(e=>e.boss && e.actionCount===2 && e.star===8));
     const loot=rollBattleLoot(data,s.game,node.id,5,foes,()=>0,{ruleSnapshot:s.run});
-    for(const id of ['map10_named_luciam_great_shield','map10_named_noxiam_spear']){
+    for(const id of gearIds){
       assert.equal(loot.gear.filter(g=>g.id===id).length,1);
     }
     foes[first].hp=0;
@@ -691,6 +713,7 @@ test('双守護者は双方がボス。どちらを先に倒しても中断再�
     for(const e of foes)assert.equal(resumed.game.catalog.defeats[e.monsterId],1);
   }
 });
+}
 
 test('裂鏡の剣殿の中ボスは4戦目。再開して7戦目の武王を倒すまで未踏破',()=>{
   const {session,storage}=begin('73');
@@ -852,4 +875,80 @@ test('ガルゼアは岩門の高物防、巨人のみの集落、雷と風の�
       }
     }
   }
+});
+
+test('星降る泉・氷鏡の湖・稲光の峡路からクロノアに入り、3方向へ続行して訪問済みの地点を保存する',()=>{
+  for(const [from,dir,branch,key] of [['34','forward','left','86'],['69','left','forward','87'],['81','left','right','89']]){
+    const {session:s,storage}=begin(from);
+    clear(s);
+    const stone=go(s,dir).stoneId;
+    assert.equal(stone,'map_stone_13');
+    assert.deepEqual(entry(s.game,stone),['85']);
+    enterWorldFrontier(data,s,'map13_lost_ruins',s.run.worldVisit);
+    clear(s);
+    go(s,branch);
+    assert.equal(s.run.dungeonId,worldNode(data,key).id);
+    clear(s);
+    if(key==='86')assert.equal(go(s,'left').stoneId,'map_stone_14');
+    if(key==='89')assert.equal(s.run.bossDefeated,false);
+    returnToTown(data,s);
+    const saved=new GameSession({storage});
+    assert.deepEqual(entry(saved.game,stone),['85',key]);
+    if(key==='86')assert.ok(saved.game.worldJourney.stones.includes('map_stone_14'));
+  }
+});
+
+test('止刻の回廊と双刻の時計塔は最終ボス討伐後に断時の関門へ合流し、中ボス戦後の再開では未踏破',()=>{
+  for(const key of ['86','87']){
+    const {session:s,storage}=begin(key);
+    assert.equal(exitChoices(data,s.game,s.run).find(e=>e.to==='88').open,false);
+    clear(s);
+    go(s,'forward');
+    assert.equal(s.run.dungeonId,'map13_rift_gate');
+    startNextBattle(data,s);
+    assert.equal(s.run.battle.enemies.length,1);
+    assert.equal(dropRefreshRole(data,s.run.battle.enemies[0]),'strong');
+    win(s);
+    startNextBattle(data,s);
+    assert.deepEqual(s.run.battle.enemies.map(e=>e.monsterId),['map13_valein']);
+    win(s);
+    const resumed=new GameSession({storage});
+    normalizeGame(data,resumed.game,resumed.run);
+    assert.ok(!resumed.run.bossDefeated && !resumed.game.cleared.map13_rift_gate);
+    startNextBattle(data,resumed);
+    assert.deepEqual(resumed.run.battle.enemies.map(e=>e.monsterId),['map13_tonerio']);
+    win(resumed);
+    assert.equal(resumed.run.state,'cleared');
+    assert.equal(resumed.game.cleared.map13_rift_gate,1);
+  }
+});
+
+test('断時の関門の初戦2種は強敵の報酬と経験値を使用し、止刻の回廊の行動阻害技には回数制限を設ける',()=>{
+  const pin={};
+  pinEnemyStatPreview(data,pin);
+  const live=worldDataForRun(data,pin);
+  const gate=worldNode(data,'88');
+  for(const [roll,id] of [[0,'map13_felda'],[.99,'map13_alvi']]){
+    const enemies=makeEncounter(live,gate.id,1,()=>roll);
+    assert.deepEqual(enemies.map(e=>e.monsterId),[id]);
+    const enemy=enemies[0];
+    assert.equal(enemy.boss,false);
+    assert.equal(dropRefreshRole(data,enemy),'strong');
+    assert.equal(expeditionBattleAp(data,enemies),18);
+    assert.ok(enemy.lv>=88 && enemy.lv<=90);
+    const rules=data.balance.rewards.level_based_xp;
+    const normal={...data, balance:{...data.balance,rewards:{...data.balance.rewards,
+      level_based_xp:{...rules,role_multipliers:{...rules.role_multipliers,strong:1}}}}};
+    assert.equal(levelBasedEnemyXp(data,enemy,gate.id),levelBasedEnemyXp(normal,enemy,gate.id)*rules.role_multipliers.strong);
+  }
+  const statuses=new Set();
+  for(const {id} of worldNode(data,'86').habitat){
+    for(const skill of data.monsters.get(id).skillProfile.skills){
+      for(const a of skill.ailments??[]){
+        statuses.add(a.id);
+        assert.ok(skill.maxUses<=2 && skill.cooldown>=2 && skill.targets===1);
+      }
+    }
+  }
+  assert.deepEqual([...statuses].sort(),['paralysis','stun']);
 });

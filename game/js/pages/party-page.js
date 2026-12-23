@@ -16,7 +16,7 @@ import { storageView } from '../ui/storage-view.js?v=personal-temple-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=galzea-1';
+import { loadGameData } from '../gamedata.js?v=chronoa-1';
 import { GameSession } from '../save.js?v=save-v5-2';
 import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=frostoria-2';
 import {
@@ -28,7 +28,7 @@ import {
   isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=gear12-1';
-import { skillMp } from '../battle.js?v=galzea-1';
+import { skillMp } from '../battle.js?v=chronoa-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=frostoria-2';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=frostoria-2';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';

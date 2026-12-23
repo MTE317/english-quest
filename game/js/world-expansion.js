@@ -1,5 +1,5 @@
 // 季節廃止後の地図に追加。旧45地点の素材・制作・過去の遠征用マスターは再構成しない。
-import { installWorldData } from './world-journey.js?v=galzea-1';
+import { installWorldData } from './world-journey.js?v=chronoa-1';
 import { registerNamedDrops } from './drop-refresh-named.js?v=gear12-1';
 import { levelBand } from './encounter-stat-preview.js?v=frostoria-2';
 import { essenceGrade, essenceGradeId } from './essence-grades.js?v=essence-refresh-1';
@@ -28,7 +28,7 @@ function addMonster(data, id, cfg, icon) {
     actions, profiles, baseExp, baseAp, essenceFamily} = cfg;
   const rank = Number(Object.keys(profiles)[0]);
   const elements = [...weak, ...resist, ...strongWeak, ...immune];
-  if (data.monsters.has(id) || !['normal','midboss','boss','bounty'].includes(role)
+  if (data.monsters.has(id) || !['normal','strong','midboss','boss','bounty'].includes(role)
       || ![baseExp,baseAp].every(v => Number.isSafeInteger(v) && v > 0)
       || new Set(elements).size !== elements.length || elements.some(e => !data.elements.has(e))
       || !actions.length || actions[0].mp !== 0 || actions.some(a => (a.element && !data.elements.has(a.element))
@@ -44,7 +44,7 @@ function addMonster(data, id, cfg, icon) {
   if (skills.some(a => a.kind === 'heal' && !(a.rate > 0 && a.rate <= 1))) {
     throw Error('追加地域の回復率が不正です：' + id);
   }
-  if (role === 'midboss') data.rewardProfiles[id] = {role};
+  if (role === 'midboss' || role === 'strong') data.rewardProfiles[id] = {role};
   data.monsters.set(id, {id,name,rank,role,types,weak,resist,strongWeak,immune,statusAffinity,
     baseExp,baseAp,essenceFamily,fixedStats,dungeons:[],season:'all',isBoss:role==='boss'||role==='midboss',
     icon,hpMul:1,atkMul:1,defMul:1,resMul:1,spdMul:1,attackElement:skills[0].element,
@@ -106,9 +106,9 @@ export function installRegion(data, config, region) {
     data.worldEnemyRedesign.nodes[node.id] = node;
   }
   Object.assign(data.worldEnemyRedesign.bountyEscorts,bountyEscorts);
-  // 通常敵は通常装備とは別枠。ボスと賞金首の固有品は既存の役割別抽選を通す。
+  // 通常敵・強敵は通常装備とは別枠。ボスと賞金首の固有品は既存の役割別抽選を通す。
   for (const [key,target] of registerNamedDrops(data,namedItems)) {
-    if (target.role === 'normal') data.extraNamedDrops.set(key,target);
+    if (target.role === 'normal' || target.role === 'strong') data.extraNamedDrops.set(key,target);
   }
   const rows = data.introEquipmentTrial.rows;
   for (const [, , template, id, name, fixed] of namedItems) {

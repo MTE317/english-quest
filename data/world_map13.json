@@ -1,0 +1,1081 @@
+{
+  "icon": "⏳",
+  "entryStone": "map_stone_13",
+  "entries": ["85"],
+  "nodes": [
+    {
+      "key": "85",
+      "id": "map13_lost_ruins",
+      "region": 13,
+      "name": "失時の廃墟",
+      "rank": 6,
+      "source": "ruined_fort",
+      "level": 55,
+      "x": 1,
+      "y": 1,
+      "battles": 4,
+      "exits": [{"direction":"left","to":"86"},{"direction":"forward","to":"87"},{"direction":"right","to":"89"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map13_chronom","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":26000,"rewardStar":6,"referenceId":"map13_merx"}],
+      "sections": [
+        {
+          "id": "85a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map13_merx","map13_ferne","map13_orc","map13_crest"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":40,"2":60},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"85a-1","count":1,"weight":10,"enemies":["map13_merx"],"seasonal_variants":{}},
+              {"id":"85a-2","count":1,"weight":10,"enemies":["map13_ferne"],"seasonal_variants":{}},
+              {"id":"85a-3","count":1,"weight":10,"enemies":["map13_orc"],"seasonal_variants":{}},
+              {"id":"85a-4","count":1,"weight":10,"enemies":["map13_crest"],"seasonal_variants":{}},
+              {"id":"85a-5","count":2,"weight":10,"enemies":["map13_merx","map13_crest"],"seasonal_variants":{}},
+              {"id":"85a-6","count":2,"weight":10,"enemies":["map13_ferne","map13_crest"],"seasonal_variants":{}},
+              {"id":"85a-7","count":2,"weight":10,"enemies":["map13_orc","map13_crest"],"seasonal_variants":{}},
+              {"id":"85a-8","count":2,"weight":10,"enemies":["map13_merx","map13_ferne"],"seasonal_variants":{}},
+              {"id":"85a-9","count":2,"weight":10,"enemies":["map13_merx","map13_orc"],"seasonal_variants":{}},
+              {"id":"85a-10","count":2,"weight":10,"enemies":["map13_ferne","map13_orc"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "85b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map13_ferne","map13_orc","map5_core_zenith","map13_crest"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":40,"2":60},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"85b-1","count":1,"weight":14,"enemies":["map13_ferne"],"seasonal_variants":{}},
+              {"id":"85b-2","count":1,"weight":13,"enemies":["map13_orc"],"seasonal_variants":{}},
+              {"id":"85b-3","count":1,"weight":13,"enemies":["map13_crest"],"seasonal_variants":{}},
+              {"id":"85b-4","count":2,"weight":10,"enemies":["map13_ferne","map5_core_zenith"],"seasonal_variants":{}},
+              {"id":"85b-5","count":2,"weight":10,"enemies":["map13_orc","map5_core_zenith"],"seasonal_variants":{}},
+              {"id":"85b-6","count":2,"weight":10,"enemies":["map5_core_zenith","map13_crest"],"seasonal_variants":{}},
+              {"id":"85b-7","count":2,"weight":10,"enemies":["map13_ferne","map13_crest"],"seasonal_variants":{}},
+              {"id":"85b-8","count":2,"weight":10,"enemies":["map13_orc","map13_crest"],"seasonal_variants":{}},
+              {"id":"85b-9","count":2,"weight":10,"enemies":["map13_ferne","map13_orc"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "86",
+      "id": "map13_still_corridor",
+      "region": 13,
+      "name": "止刻の回廊",
+      "rank": 7,
+      "source": "ruined_fort",
+      "level": 65,
+      "x": 0,
+      "y": 2,
+      "battles": 4,
+      "exits": [{"direction":"left","to":"map_stone_14","requiresFinalBoss":true},{"direction":"forward","to":"88","requiresFinalBoss":true}],
+      "bossId": "map13_enros",
+      "fixedBattles": {"4":{"id":"86-boss","boss":"map13_enros","label":"地域ボス","enemies":["map13_enros"],"displayOrder":["map13_enros"]}},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "86a",
+          "floorNumbers": [1,2,3],
+          "battles": 3,
+          "pool": ["map13_ilm","map13_chrome","map13_lexa","map13_vect","map13_tremo","map13_crest"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":42,"2":58},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"86a-1","count":1,"weight":9,"enemies":["map13_ilm"],"seasonal_variants":{}},
+              {"id":"86a-2","count":1,"weight":9,"enemies":["map13_chrome"],"seasonal_variants":{}},
+              {"id":"86a-3","count":1,"weight":8,"enemies":["map13_lexa"],"seasonal_variants":{}},
+              {"id":"86a-4","count":1,"weight":8,"enemies":["map13_vect"],"seasonal_variants":{}},
+              {"id":"86a-5","count":1,"weight":8,"enemies":["map13_tremo"],"seasonal_variants":{}},
+              {"id":"86a-6","count":2,"weight":8,"enemies":["map13_ilm","map13_crest"],"seasonal_variants":{}},
+              {"id":"86a-7","count":2,"weight":8,"enemies":["map13_chrome","map13_crest"],"seasonal_variants":{}},
+              {"id":"86a-8","count":2,"weight":7,"enemies":["map13_lexa","map13_crest"],"seasonal_variants":{}},
+              {"id":"86a-9","count":2,"weight":7,"enemies":["map13_vect","map13_crest"],"seasonal_variants":{}},
+              {"id":"86a-10","count":2,"weight":7,"enemies":["map13_tremo","map13_crest"],"seasonal_variants":{}},
+              {"id":"86a-11","count":2,"weight":7,"enemies":["map13_ilm","map13_vect"],"seasonal_variants":{}},
+              {"id":"86a-12","count":2,"weight":7,"enemies":["map13_chrome","map13_vect"],"seasonal_variants":{}},
+              {"id":"86a-13","count":2,"weight":7,"enemies":["map13_chrome","map13_tremo"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "87",
+      "id": "map13_twin_clocktower",
+      "region": 13,
+      "name": "双刻の時計塔",
+      "rank": 8,
+      "source": "ruined_fort",
+      "level": 75,
+      "x": 1,
+      "y": 2,
+      "battles": 5,
+      "exits": [{"direction":"forward","to":"88","requiresFinalBoss":true}],
+      "bossId": "map13_procros",
+      "fixedBattles": {
+        "5": {
+          "id": "87-boss",
+          "boss": "map13_procros",
+          "label": "地域ボス",
+          "enemies": ["map13_procros","map13_retrocros"],
+          "displayOrder": ["map13_procros","map13_retrocros"],
+          "coBoss": "map13_retrocros"
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "87a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map13_valt","map13_ryuen","map13_astel","map13_vect"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"87a-1","count":1,"weight":12,"enemies":["map13_valt"],"seasonal_variants":{}},
+              {"id":"87a-2","count":1,"weight":12,"enemies":["map13_astel"],"seasonal_variants":{}},
+              {"id":"87a-3","count":1,"weight":12,"enemies":["map13_vect"],"seasonal_variants":{}},
+              {"id":"87a-4","count":2,"weight":11,"enemies":["map13_valt","map13_ryuen"],"seasonal_variants":{}},
+              {"id":"87a-5","count":2,"weight":11,"enemies":["map13_ryuen","map13_astel"],"seasonal_variants":{}},
+              {"id":"87a-6","count":2,"weight":11,"enemies":["map13_ryuen","map13_vect"],"seasonal_variants":{}},
+              {"id":"87a-7","count":2,"weight":11,"enemies":["map13_valt","map13_astel"],"seasonal_variants":{}},
+              {"id":"87a-8","count":2,"weight":10,"enemies":["map13_valt","map13_vect"],"seasonal_variants":{}},
+              {"id":"87a-9","count":2,"weight":10,"enemies":["map13_astel","map13_vect"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "87b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map13_ryuen","map13_orve","map13_merx","map13_vect"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"87b-1","count":1,"weight":12,"enemies":["map13_orve"],"seasonal_variants":{}},
+              {"id":"87b-2","count":1,"weight":12,"enemies":["map13_merx"],"seasonal_variants":{}},
+              {"id":"87b-3","count":1,"weight":12,"enemies":["map13_vect"],"seasonal_variants":{}},
+              {"id":"87b-4","count":2,"weight":11,"enemies":["map13_ryuen","map13_vect"],"seasonal_variants":{}},
+              {"id":"87b-5","count":2,"weight":11,"enemies":["map13_ryuen","map13_orve"],"seasonal_variants":{}},
+              {"id":"87b-6","count":2,"weight":11,"enemies":["map13_ryuen","map13_merx"],"seasonal_variants":{}},
+              {"id":"87b-7","count":2,"weight":11,"enemies":["map13_orve","map13_vect"],"seasonal_variants":{}},
+              {"id":"87b-8","count":2,"weight":10,"enemies":["map13_merx","map13_vect"],"seasonal_variants":{}},
+              {"id":"87b-9","count":2,"weight":10,"enemies":["map13_orve","map13_merx"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "88",
+      "id": "map13_rift_gate",
+      "region": 13,
+      "name": "断時の関門",
+      "rank": 9,
+      "source": "drowned_city",
+      "level": 85,
+      "x": 1,
+      "y": 3,
+      "battles": 3,
+      "exits": [],
+      "bossId": "map13_tonerio",
+      "fixedBattles": {
+        "2": {"id":"88-midboss","boss":"map13_valein","label":"中ボス","enemies":["map13_valein"],"displayOrder":["map13_valein"]},
+        "3": {"id":"88-boss","boss":"map13_tonerio","label":"地域ボス","enemies":["map13_tonerio"],"displayOrder":["map13_tonerio"]}
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "88a",
+          "floorNumbers": [1],
+          "battles": 1,
+          "pool": ["map13_felda","map13_alvi"],
+          "counts": [1,1],
+          "formation": {
+            "counts": {"1":100},
+            "strong": ["map13_felda","map13_alvi"],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"88a-1","count":1,"weight":50,"enemies":["map13_felda"],"seasonal_variants":{}},
+              {"id":"88a-2","count":1,"weight":50,"enemies":["map13_alvi"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "89",
+      "id": "map13_eternal_gap",
+      "region": 13,
+      "name": "永遠の狭間",
+      "rank": 10,
+      "source": "moonlit_lake",
+      "level": 95,
+      "x": 2,
+      "y": 2,
+      "battles": 4,
+      "exits": [],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map13_orvas","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":90000,"rewardStar":10,"referenceId":"map13_nerik"}],
+      "sections": [
+        {
+          "id": "89a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map13_nerik","map13_shelv","map13_renoa","map13_astel"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"89a-1","count":1,"weight":9,"enemies":["map13_nerik"],"seasonal_variants":{}},
+              {"id":"89a-2","count":1,"weight":9,"enemies":["map13_shelv"],"seasonal_variants":{}},
+              {"id":"89a-3","count":1,"weight":9,"enemies":["map13_renoa"],"seasonal_variants":{}},
+              {"id":"89a-4","count":1,"weight":8,"enemies":["map13_astel"],"seasonal_variants":{}},
+              {"id":"89a-5","count":2,"weight":11,"enemies":["map13_nerik","map13_shelv"],"seasonal_variants":{}},
+              {"id":"89a-6","count":2,"weight":11,"enemies":["map13_shelv","map13_renoa"],"seasonal_variants":{}},
+              {"id":"89a-7","count":2,"weight":11,"enemies":["map13_shelv","map13_astel"],"seasonal_variants":{}},
+              {"id":"89a-8","count":2,"weight":11,"enemies":["map13_nerik","map13_astel"],"seasonal_variants":{}},
+              {"id":"89a-9","count":2,"weight":11,"enemies":["map13_nerik","map13_renoa"],"seasonal_variants":{}},
+              {"id":"89a-10","count":2,"weight":10,"enemies":["map13_renoa","map13_astel"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "89b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map13_shelv","map13_renoa","map13_orve","map13_astel"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"89b-1","count":1,"weight":9,"enemies":["map13_shelv"],"seasonal_variants":{}},
+              {"id":"89b-2","count":1,"weight":9,"enemies":["map13_renoa"],"seasonal_variants":{}},
+              {"id":"89b-3","count":1,"weight":9,"enemies":["map13_orve"],"seasonal_variants":{}},
+              {"id":"89b-4","count":1,"weight":8,"enemies":["map13_astel"],"seasonal_variants":{}},
+              {"id":"89b-5","count":2,"weight":11,"enemies":["map13_shelv","map13_astel"],"seasonal_variants":{}},
+              {"id":"89b-6","count":2,"weight":11,"enemies":["map13_shelv","map13_renoa"],"seasonal_variants":{}},
+              {"id":"89b-7","count":2,"weight":11,"enemies":["map13_shelv","map13_orve"],"seasonal_variants":{}},
+              {"id":"89b-8","count":2,"weight":11,"enemies":["map13_orve","map13_astel"],"seasonal_variants":{}},
+              {"id":"89b-9","count":2,"weight":11,"enemies":["map13_renoa","map13_orve"],"seasonal_variants":{}},
+              {"id":"89b-10","count":2,"weight":10,"enemies":["map13_renoa","map13_astel"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bountyEscorts": {
+    "85|map13_chronom|2|all|0": [[[],100]],
+    "85|map13_chronom|2|all|1": [[["map13_merx"],50],[["map13_ferne"],50]],
+    "85|map13_chronom|4|all|0": [[[],100]],
+    "85|map13_chronom|4|all|1": [[["map13_ferne"],100]],
+    "89|map13_orvas|2|all|0": [[[],100]],
+    "89|map13_orvas|2|all|1": [[["map13_nerik"],50],[["map13_shelv"],50]],
+    "89|map13_orvas|4|all|0": [[[],100]],
+    "89|map13_orvas|4|all|1": [[["map13_shelv"],100]]
+  },
+  "enemies": {
+    "map13_merx": {
+      "name": "遺刻のメルクス",
+      "types": ["machine"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["blunt"],
+      "resist": ["thunder","pierce"],
+      "strongWeak": ["water"],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"◎","bleed":"×"},
+      "profiles": {
+        "6": {"level":53,"hp":4217,"str":2647,"mag":1641,"def":92,"res":70,"spd":295,"mp":31,"actionCount":1},
+        "8": {"level":73,"hp":6550,"str":3960,"mag":2455,"def":120,"res":95,"spd":377,"mp":41,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"帯電射撃","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"遺刻の狙い","kind":"attack","type":"physical","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"時針の雨","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 131,
+      "baseAp": 30,
+      "essenceFamily": "machine"
+    },
+    "map13_ferne": {
+      "name": "時残のフェルネ",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["light","fire"],
+      "resist": ["dark","blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"★","fear":"△","poison":"×"},
+      "profiles": {"6":{"level":52,"hp":4324,"str":1628,"mag":2713,"def":70,"res":92,"spd":303,"mp":38,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"残時の波","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"闇の残像","kind":"attack","type":"magic","element":"dark","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"過去の奔流","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 135,
+      "baseAp": 31,
+      "essenceFamily": "soul"
+    },
+    "map13_orc": {
+      "name": "時骸のオルク",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["light"],
+      "resist": ["dark","pierce"],
+      "strongWeak": ["fire"],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"△","poison":"×"},
+      "profiles": {"6":{"level":57,"hp":4430,"str":2780,"mag":1724,"def":92,"res":70,"spd":310,"mp":31,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"錆びた剣","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"遅れて届く刃","kind":"attack","type":"physical","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"時骸の乱斬","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 138,
+      "baseAp": 32,
+      "essenceFamily": "soul"
+    },
+    "map13_ilm": {
+      "name": "滞刻のイルム",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["light"],
+      "resist": ["pierce","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"★","fear":"◎","poison":"×"},
+      "profiles": {"7":{"level":66,"hp":5632,"str":2114,"mag":3523,"def":85,"res":101,"spd":354,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"時の波","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "瞬刻停止",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"stun","rate":0.27}],
+          "maxUses": 2
+        },
+        {"id":"burst","name":"停滞の波紋","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 167,
+      "baseAp": 40,
+      "essenceFamily": "soul"
+    },
+    "map13_chrome": {
+      "name": "止環のクロメ",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["dark"],
+      "resist": ["thunder","light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"◎","fear":"△","bleed":"×"},
+      "profiles": {"7":{"level":65,"hp":5764,"str":2163,"mag":3605,"def":85,"res":101,"spd":363,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"光環投げ","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "痺れの環",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"paralysis","rate":0.22}],
+          "maxUses": 2
+        },
+        {"id":"burst","name":"止環の連弾","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 171,
+      "baseAp": 41,
+      "essenceFamily": "spirit"
+    },
+    "map13_lexa": {
+      "name": "歯輪のレクサ",
+      "types": ["machine"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["blunt"],
+      "resist": ["thunder","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"△","bleed":"×"},
+      "profiles": {"7":{"level":64,"hp":5236,"str":3275,"mag":2030,"def":101,"res":85,"spd":329,"mp":35,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"帯電歯車","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "歯車挟み",
+          "kind": "attack",
+          "type": "physical",
+          "element": "thunder",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"stun","rate":0.27}],
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "拘束放電",
+          "kind": "attack",
+          "type": "physical",
+          "element": "thunder",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"paralysis","rate":0.18}],
+          "maxUses": 1
+        }
+      ],
+      "baseExp": 155,
+      "baseAp": 37,
+      "essenceFamily": "machine"
+    },
+    "map13_valt": {
+      "name": "逆針のヴァルト",
+      "types": ["machine"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["fire"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"blind":"◎","stun":"◎","bleed":"×"},
+      "profiles": {"8":{"level":73,"hp":8058,"str":4060,"mag":2517,"def":139,"res":95,"spd":352,"mp":41,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"逆針打ち","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"氷刃の回転","kind":"attack","type":"physical","element":"ice","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"逆回転","kind":"attack","type":"physical","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 202,
+      "baseAp": 48,
+      "essenceFamily": "machine"
+    },
+    "map13_ryuen": {
+      "name": "双刻のリュエン",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "支援",
+      "weak": ["fire"],
+      "resist": ["ice","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"◎","fear":"△","bleed":"×"},
+      "profiles": {"8":{"level":72,"hp":6880,"str":2496,"mag":4160,"def":95,"res":120,"spd":396,"mp":52,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"刻のしずく","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"氷の雫","kind":"attack","type":"magic","element":"ice","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "双刻の障壁",
+          "kind": "barrier",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "rate": 0.16,
+          "turns": 2,
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 207,
+      "baseAp": 49,
+      "essenceFamily": "ice"
+    },
+    "map13_orve": {
+      "name": "裂時のオルヴェ",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["light"],
+      "resist": ["dark"],
+      "strongWeak": [],
+      "immune": ["slash"],
+      "statusAffinity": {"blind":"★","fear":"△","confusion":"×"},
+      "profiles": {
+        "8": {"level":77,"hp":6622,"str":4260,"mag":2641,"def":120,"res":95,"spd":446,"mp":41,"actionCount":2},
+        "10": {"level":97,"hp":10829,"str":6093,"mag":3778,"def":162,"res":124,"spd":534,"mp":44,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"裂時突き","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"断片の刃","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"裂け目","kind":"attack","type":"physical","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 212,
+      "baseAp": 50,
+      "essenceFamily": "dark"
+    },
+    "map13_felda": {
+      "name": "氷刻のフェルダ",
+      "types": ["ghost"],
+      "role": "strong",
+      "tactic": "魔法",
+      "weak": ["fire"],
+      "resist": ["dark"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"silence":"◎","fear":"◎","poison":"×"},
+      "profiles": {"9":{"level":88,"hp":17600,"str":2820,"mag":5320,"def":116,"res":160,"spd":407,"mp":65,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"凍る刻","kind":"attack","type":"magic","element":"ice","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"氷柱の槍","kind":"attack","type":"magic","element":"ice","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"凍結波","kind":"attack","type":"magic","element":"ice","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 322,
+      "baseAp": 78,
+      "essenceFamily": "ice"
+    },
+    "map13_alvi": {
+      "name": "雷刻のアルヴィ",
+      "types": ["spirit"],
+      "role": "strong",
+      "tactic": "狙撃",
+      "weak": ["dark"],
+      "resist": ["light"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"silence":"◎","fear":"△","bleed":"×"},
+      "profiles": {"9":{"level":89,"hp":16900,"str":2940,"mag":5260,"def":123,"res":151,"spd":432,"mp":60,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"雷の矢","kind":"attack","type":"magic","element":"thunder","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"刻印雷","kind":"attack","type":"magic","element":"thunder","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"雷の連矢","kind":"attack","type":"magic","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 328,
+      "baseAp": 76,
+      "essenceFamily": "spirit"
+    },
+    "map13_nerik": {
+      "name": "永刻のネリク",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["wind"],
+      "resist": ["dark","blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"△","confusion":"×"},
+      "profiles": {"10":{"level":94,"hp":10980,"str":5807,"mag":3600,"def":162,"res":124,"spd":463,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"狭間の爪","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"空間斬り","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"永刻の波","kind":"attack","type":"physical","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 228,
+      "baseAp": 54,
+      "essenceFamily": "dark"
+    },
+    "map13_shelv": {
+      "name": "時滓のシェルヴ",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["light"],
+      "resist": ["dark"],
+      "strongWeak": [],
+      "immune": ["slash"],
+      "statusAffinity": {"blind":"◎","stun":"◎","poison":"×"},
+      "profiles": {"10":{"level":93,"hp":13500,"str":5950,"mag":3689,"def":188,"res":124,"spd":431,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"朽剣斬り","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"闇の盾撃","kind":"attack","type":"physical","element":"dark","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "亡鎧の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 234,
+      "baseAp": 55,
+      "essenceFamily": "soul"
+    },
+    "map13_renoa": {
+      "name": "間刻のレノア",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["light"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"silence":"◎","fear":"△","bleed":"×"},
+      "profiles": {"10":{"level":92,"hp":11520,"str":3656,"mag":6093,"def":124,"res":162,"spd":485,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"雷の泡","kind":"attack","type":"magic","element":"thunder","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"間刻の弾","kind":"attack","type":"magic","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"泡の放電","kind":"attack","type":"magic","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 240,
+      "baseAp": 56,
+      "essenceFamily": "spirit"
+    },
+    "map13_crest": {
+      "name": "歯輪守衛クレスト",
+      "types": ["machine"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["blunt"],
+      "resist": ["thunder","pierce"],
+      "strongWeak": ["water"],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","bleed":"×"},
+      "profiles": {
+        "6": {"level":57,"hp":5571,"str":2913,"mag":1806,"def":107,"res":70,"spd":296,"mp":31,"actionCount":1},
+        "7": {"level":67,"hp":6917,"str":3605,"mag":2235,"def":117,"res":85,"spd":330,"mp":35,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"歯輪打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"雷盾撃","kind":"attack","type":"physical","element":"thunder","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "歯輪の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 145,
+      "baseAp": 34,
+      "essenceFamily": "machine"
+    },
+    "map13_vect": {
+      "name": "電索機ヴェクト",
+      "types": ["machine"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["blunt"],
+      "resist": ["thunder","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"◎","bleed":"×"},
+      "profiles": {
+        "7": {"level":66,"hp":5236,"str":3275,"mag":2030,"def":101,"res":85,"spd":329,"mp":35,"actionCount":2},
+        "8": {"level":76,"hp":6550,"str":3960,"mag":2455,"def":120,"res":95,"spd":377,"mp":41,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"電索打ち","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "痺れ針",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"paralysis","rate":0.22}],
+          "maxUses": 2
+        },
+        {"id":"burst","name":"電索の網","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 155,
+      "baseAp": 37,
+      "essenceFamily": "machine"
+    },
+    "map13_tremo": {
+      "name": "震槌機トレモ",
+      "types": ["machine"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["blunt"],
+      "resist": ["thunder","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"△","bleed":"×"},
+      "profiles": {"7":{"level":65,"hp":5368,"str":3357,"mag":2082,"def":101,"res":85,"spd":338,"mp":35,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"振り子打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "震動槌",
+          "kind": "attack",
+          "type": "physical",
+          "element": "thunder",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"stun","rate":0.27}],
+          "maxUses": 2
+        },
+        {"id":"burst","name":"雷の衝撃","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 159,
+      "baseAp": 38,
+      "essenceFamily": "machine"
+    },
+    "map13_astel": {
+      "name": "時砂のアステル",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["wind"],
+      "statusAffinity": {"silence":"◎","fear":"△","bleed":"×"},
+      "profiles": {
+        "8": {"level":74,"hp":6880,"str":2496,"mag":4160,"def":95,"res":120,"spd":396,"mp":52,"actionCount":2},
+        "10": {"level":94,"hp":11250,"str":3570,"mag":5950,"def":124,"res":162,"spd":474,"mp":55,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"時砂の弾","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"砂の旋風","kind":"attack","type":"magic","element":"wind","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"時砂の嵐","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 207,
+      "baseAp": 49,
+      "essenceFamily": "spirit"
+    },
+    "map13_chronom": {
+      "name": "古時計兵クロノム",
+      "types": ["machine"],
+      "role": "bounty",
+      "tactic": "狙撃",
+      "weak": ["blunt"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"blind":"△","fear":"△","bleed":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"6":{"level":59,"hp":32600,"str":2960,"mag":1710,"def":111,"res":82,"spd":284,"mp":45,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"電撃銃","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"秒針の狙撃","kind":"attack","type":"physical","element":"thunder","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "大時計の雷砲",
+          "kind": "charge",
+          "type": "physical",
+          "element": "thunder",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"連続放電","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 390,
+      "baseAp": 90,
+      "essenceFamily": "machine"
+    },
+    "map13_enros": {
+      "name": "止刻侯エンロス",
+      "types": ["ghost"],
+      "role": "boss",
+      "tactic": "妨害",
+      "weak": ["light"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"silence":"△","fear":"△","poison":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"7":{"level":70,"hp":42200,"str":2180,"mag":3660,"def":89,"res":127,"spd":297,"mp":63,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"静止の指先","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "刻の封鎖",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"stun","rate":0.27}],
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "時の崩落",
+          "kind": "charge",
+          "type": "magic",
+          "element": "none",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"停止の波","kind":"attack","type":"magic","element":"none","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 990,
+      "baseAp": 80,
+      "essenceFamily": "soul"
+    },
+    "map13_procros": {
+      "name": "時の双対者・進時機プロクロス",
+      "types": ["machine"],
+      "role": "boss",
+      "tactic": "強襲",
+      "weak": ["blunt"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"blind":"△","fear":"△","bleed":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"8":{"level":80,"hp":24700,"str":3890,"mag":2610,"def":105,"res":97,"spd":375,"mp":47,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"進時の槍","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"雷針突き","kind":"attack","type":"physical","element":"thunder","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "未来穿ち",
+          "kind": "charge",
+          "type": "physical",
+          "element": "none",
+          "targets": 2,
+          "power": 1.04,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"雷光の連槍","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 600,
+      "baseAp": 48,
+      "essenceFamily": "machine"
+    },
+    "map13_retrocros": {
+      "name": "時の双対者・逆時機リトクロス",
+      "types": ["machine"],
+      "role": "boss",
+      "tactic": "護衛",
+      "weak": ["fire"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"blind":"△","stun":"△","bleed":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"8":{"level":80,"hp":27800,"str":3590,"mag":2730,"def":143,"res":104,"spd":310,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"逆時の拳","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"凍針打ち","kind":"attack","type":"physical","element":"ice","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "過去の奔流",
+          "kind": "charge",
+          "type": "physical",
+          "element": "none",
+          "targets": 2,
+          "power": 1.04,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {
+          "id": "guard",
+          "name": "逆時の盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 610,
+      "baseAp": 48,
+      "essenceFamily": "machine"
+    },
+    "map13_valein": {
+      "name": "氷刻の公ヴァレイン",
+      "types": ["ghost"],
+      "role": "midboss",
+      "tactic": "魔法",
+      "weak": ["fire"],
+      "resist": ["dark"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"silence":"△","fear":"△","poison":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"9":{"level":88,"hp":35700,"str":2420,"mag":4610,"def":104,"res":147,"spd":373,"mp":66,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"氷の秒針","kind":"attack","type":"magic","element":"ice","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"凍刻の槍","kind":"attack","type":"magic","element":"ice","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "白銀の断時",
+          "kind": "charge",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"氷雨","kind":"attack","type":"magic","element":"ice","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 457,
+      "baseAp": 68,
+      "essenceFamily": "ice"
+    },
+    "map13_tonerio": {
+      "name": "雷竜トネリオ",
+      "types": ["dragon"],
+      "role": "boss",
+      "tactic": "属性魔法",
+      "weak": ["ice"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"silence":"△","fear":"△","sleep":"×","doom":"×","petrify":"×","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"9":{"level":90,"hp":58200,"str":3100,"mag":5070,"def":138,"res":162,"spd":405,"mp":72,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"雷の息吹","kind":"attack","type":"magic","element":"thunder","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"雷竜の咆哮","kind":"attack","type":"magic","element":"thunder","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "天空の雷獄",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"連鎖雷","kind":"attack","type":"magic","element":"thunder","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 1550,
+      "baseAp": 116,
+      "essenceFamily": "beast_dragon"
+    },
+    "map13_orvas": {
+      "name": "永刻の狩人オルヴァス",
+      "types": ["aberration"],
+      "role": "bounty",
+      "tactic": "強襲",
+      "weak": ["light"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["slash"],
+      "statusAffinity": {"blind":"△","fear":"△","confusion":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△"},
+      "profiles": {"10":{"level":99,"hp":62800,"str":5610,"mag":3510,"def":151,"res":129,"spd":459,"mp":63,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"永刻の爪","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"狩人の双刃","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "時空断ち",
+          "kind": "charge",
+          "type": "physical",
+          "element": "none",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"乱れ斬り","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 690,
+      "baseAp": 165,
+      "essenceFamily": "dark"
+    }
+  },
+  "namedItems": [
+    ["map13_ferne","normal","cloak_t12","map13_named_ferne_cloak","残時の外套",{"ELEM_RES:dark":9}],
+    ["map13_tremo","normal","hammer_t14","map13_named_tremo_hammer","震動の槌",{"HIT":7}],
+    ["map13_valt","normal","bracelet_t16","map13_named_valt_bracelet","逆針の腕輪",{"FIRST_SPD":9}],
+    ["map13_felda","strong","ring_t18","map13_named_felda_ring","氷刻の指輪",{"ELEM_RES:ice":12}],
+    ["map13_nerik","normal","sword_t20","map13_named_nerik_sword","狭間の剣",{"HIT":8}],
+    ["map13_chronom","bounty","gun_t12","map13_named_chronom_gun","古時計兵の雷銃",{"TYPE_BONUS:machine":12}],
+    ["map13_enros","boss","staff_t14","map13_named_enros_staff","止刻侯の杖",{"VS_STATUS:stun":15}],
+    ["map13_procros","boss","spear_t16","map13_named_procros_spear","進時の雷槍",{"FIRST_SPD":12}],
+    ["map13_retrocros","boss","great_shield_t8","map13_named_retrocros_great_shield","逆時の氷盾",{"ELEM_RES:ice":15}],
+    ["map13_valein","midboss","necklace_t18","map13_named_valein_necklace","凍刻公の首飾り",{"ELEM_RES:ice":12}],
+    ["map13_tonerio","boss","tome_t18","map13_named_tonerio_tome","雷竜の魔導書",{"ELEM_RES:thunder":15}],
+    ["map13_orvas","bounty","scythe_t20","map13_named_orvas_scythe","永刻の大鎌",{"TYPE_BONUS:aberration":12}]
+  ]
+}

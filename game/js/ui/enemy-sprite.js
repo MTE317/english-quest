@@ -337,6 +337,31 @@ const sprites = new Map([
   ['map12_askaro', new URL('../../assets/enemies/map12_askaro.png', import.meta.url).href],
   ['map12_gairos', new URL('../../assets/enemies/map12_gairos.png', import.meta.url).href],
   ['map12_aerion', new URL('../../assets/enemies/map12_aerion.png', import.meta.url).href],
+  ['map13_merx', new URL('../../assets/enemies/map13_merx.png', import.meta.url).href],
+  ['map13_ferne', new URL('../../assets/enemies/map13_ferne.png', import.meta.url).href],
+  ['map13_orc', new URL('../../assets/enemies/map13_orc.png', import.meta.url).href],
+  ['map13_ilm', new URL('../../assets/enemies/map13_ilm.png', import.meta.url).href],
+  ['map13_chrome', new URL('../../assets/enemies/map13_chrome.png', import.meta.url).href],
+  ['map13_lexa', new URL('../../assets/enemies/map13_lexa.png', import.meta.url).href],
+  ['map13_valt', new URL('../../assets/enemies/map13_valt.png', import.meta.url).href],
+  ['map13_ryuen', new URL('../../assets/enemies/map13_ryuen.png', import.meta.url).href],
+  ['map13_orve', new URL('../../assets/enemies/map13_orve.png', import.meta.url).href],
+  ['map13_felda', new URL('../../assets/enemies/map13_felda.png', import.meta.url).href],
+  ['map13_alvi', new URL('../../assets/enemies/map13_alvi.png', import.meta.url).href],
+  ['map13_nerik', new URL('../../assets/enemies/map13_nerik.png', import.meta.url).href],
+  ['map13_shelv', new URL('../../assets/enemies/map13_shelv.png', import.meta.url).href],
+  ['map13_renoa', new URL('../../assets/enemies/map13_renoa.png', import.meta.url).href],
+  ['map13_crest', new URL('../../assets/enemies/map13_crest.png', import.meta.url).href],
+  ['map13_vect', new URL('../../assets/enemies/map13_vect.png', import.meta.url).href],
+  ['map13_tremo', new URL('../../assets/enemies/map13_tremo.png', import.meta.url).href],
+  ['map13_astel', new URL('../../assets/enemies/map13_astel.png', import.meta.url).href],
+  ['map13_chronom', new URL('../../assets/enemies/map13_chronom.png', import.meta.url).href],
+  ['map13_enros', new URL('../../assets/enemies/map13_enros.png', import.meta.url).href],
+  ['map13_procros', new URL('../../assets/enemies/map13_procros.png', import.meta.url).href],
+  ['map13_retrocros', new URL('../../assets/enemies/map13_retrocros.png', import.meta.url).href],
+  ['map13_valein', new URL('../../assets/enemies/map13_valein.png', import.meta.url).href],
+  ['map13_tonerio', new URL('../../assets/enemies/map13_tonerio.png', import.meta.url).href],
+  ['map13_orvas', new URL('../../assets/enemies/map13_orvas.png', import.meta.url).href],
   ['map9_mirag', new URL('../../assets/enemies/map9_mirag.png', import.meta.url).href],
   ['map9_lagoon', new URL('../../assets/enemies/map9_lagoon.png', import.meta.url).href],
   ['map9_zephari', new URL('../../assets/enemies/map9_zephari.png', import.meta.url).href],
@@ -466,7 +491,7 @@ export function monsterSpriteUrl(monsterId) {
 
 export function enemySpriteUrl(dungeonId, monsterId) {
   if (/^job_trial_(?:v2_)?[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
-  if (/^map(?:[1-9]|1[0-2])_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
+  if (/^map(?:[1-9]|1[0-3])_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 
@@ -513,6 +538,13 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
   map12_askaro: 72,
   map12_gairos: 72,
   map12_aerion: 72,
+  map13_chronom: 72,
+  map13_enros: 72,
+  map13_procros: 72,
+  map13_retrocros: 72,
+  map13_valein: 64,
+  map13_tonerio: 72,
+  map13_orvas: 72,
   map9_calvi: 72, map9_ecrio: 72, map9_reivo: 72, map9_aldo: 64, map9_aqueris: 72, map9_spinor: 72,
   map8_forno: 72, map8_salvan: 72, map8_cavalry: 64, map8_terragal: 72,
   map7_ragam: 72, map7_tirne: 72, map7_faremia: 72, map7_velgaza: 72,
@@ -537,7 +569,7 @@ export function battleEnemyArt(dungeonId, enemy) {
   const size = nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', 'data-art-size': /^map(?:[1456789]|1[0-2])_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
+    class: 'battle-enemy-sprite', 'data-art-size': /^map(?:[1456789]|1[0-3])_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;
