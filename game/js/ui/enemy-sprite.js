@@ -362,6 +362,40 @@ const sprites = new Map([
   ['map13_valein', new URL('../../assets/enemies/map13_valein.png', import.meta.url).href],
   ['map13_tonerio', new URL('../../assets/enemies/map13_tonerio.png', import.meta.url).href],
   ['map13_orvas', new URL('../../assets/enemies/map13_orvas.png', import.meta.url).href],
+  ['map14_kalda', new URL('../../assets/enemies/map14_kalda.png', import.meta.url).href],
+  ['map14_veg', new URL('../../assets/enemies/map14_veg.png', import.meta.url).href],
+  ['map14_lufe', new URL('../../assets/enemies/map14_lufe.png', import.meta.url).href],
+  ['map14_libna', new URL('../../assets/enemies/map14_libna.png', import.meta.url).href],
+  ['map14_melaf', new URL('../../assets/enemies/map14_melaf.png', import.meta.url).href],
+  ['map14_orphen', new URL('../../assets/enemies/map14_orphen.png', import.meta.url).href],
+  ['map14_ragme', new URL('../../assets/enemies/map14_ragme.png', import.meta.url).href],
+  ['map14_gramo', new URL('../../assets/enemies/map14_gramo.png', import.meta.url).href],
+  ['map14_filena', new URL('../../assets/enemies/map14_filena.png', import.meta.url).href],
+  ['map14_astel', new URL('../../assets/enemies/map14_astel.png', import.meta.url).href],
+  ['map14_erine', new URL('../../assets/enemies/map14_erine.png', import.meta.url).href],
+  ['map14_zalmo', new URL('../../assets/enemies/map14_zalmo.png', import.meta.url).href],
+  ['map14_palma', new URL('../../assets/enemies/map14_palma.png', import.meta.url).href],
+  ['map14_rines', new URL('../../assets/enemies/map14_rines.png', import.meta.url).href],
+  ['map14_orti', new URL('../../assets/enemies/map14_orti.png', import.meta.url).href],
+  ['map14_areus', new URL('../../assets/enemies/map14_areus.png', import.meta.url).href],
+  ['map14_lamias', new URL('../../assets/enemies/map14_lamias.png', import.meta.url).href],
+  ['map14_radeon', new URL('../../assets/enemies/map14_radeon.png', import.meta.url).href],
+  ['map14_sect', new URL('../../assets/enemies/map14_sect.png', import.meta.url).href],
+  ['map14_rivel', new URL('../../assets/enemies/map14_rivel.png', import.meta.url).href],
+  ['map14_mercia', new URL('../../assets/enemies/map14_mercia.png', import.meta.url).href],
+  ['map14_lumiel', new URL('../../assets/enemies/map14_lumiel.png', import.meta.url).href],
+  ['map14_ortra', new URL('../../assets/enemies/map14_ortra.png', import.meta.url).href],
+  ['map14_rapia', new URL('../../assets/enemies/map14_rapia.png', import.meta.url).href],
+  ['map14_eldora', new URL('../../assets/enemies/map14_eldora.png', import.meta.url).href],
+  ['map14_verna', new URL('../../assets/enemies/map14_verna.png', import.meta.url).href],
+  ['map14_lufelis', new URL('../../assets/enemies/map14_lufelis.png', import.meta.url).href],
+  ['map14_maldia', new URL('../../assets/enemies/map14_maldia.png', import.meta.url).href],
+  ['map14_lumiard', new URL('../../assets/enemies/map14_lumiard.png', import.meta.url).href],
+  ['map14_ignia', new URL('../../assets/enemies/map14_ignia.png', import.meta.url).href],
+  ['map14_glacia', new URL('../../assets/enemies/map14_glacia.png', import.meta.url).href],
+  ['map14_tonia', new URL('../../assets/enemies/map14_tonia.png', import.meta.url).href],
+  ['map14_garone', new URL('../../assets/enemies/map14_garone.png', import.meta.url).href],
+  ['map14_eldris', new URL('../../assets/enemies/map14_eldris.png', import.meta.url).href],
   ['map9_mirag', new URL('../../assets/enemies/map9_mirag.png', import.meta.url).href],
   ['map9_lagoon', new URL('../../assets/enemies/map9_lagoon.png', import.meta.url).href],
   ['map9_zephari', new URL('../../assets/enemies/map9_zephari.png', import.meta.url).href],
@@ -491,7 +525,7 @@ export function monsterSpriteUrl(monsterId) {
 
 export function enemySpriteUrl(dungeonId, monsterId) {
   if (/^job_trial_(?:v2_)?[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
-  if (/^map(?:[1-9]|1[0-3])_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
+  if (/^map(?:[1-9]|1[0-4])_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 
@@ -545,6 +579,14 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
   map13_valein: 64,
   map13_tonerio: 72,
   map13_orvas: 72,
+  map14_lufelis: 72,
+  map14_maldia: 72,
+  map14_lumiard: 72,
+  map14_ignia: 72,
+  map14_glacia: 72,
+  map14_tonia: 72,
+  map14_garone: 64,
+  map14_eldris: 72,
   map9_calvi: 72, map9_ecrio: 72, map9_reivo: 72, map9_aldo: 64, map9_aqueris: 72, map9_spinor: 72,
   map8_forno: 72, map8_salvan: 72, map8_cavalry: 64, map8_terragal: 72,
   map7_ragam: 72, map7_tirne: 72, map7_faremia: 72, map7_velgaza: 72,
@@ -569,7 +611,7 @@ export function battleEnemyArt(dungeonId, enemy) {
   const size = nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', 'data-art-size': /^map(?:[1456789]|1[0-3])_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
+    class: 'battle-enemy-sprite', 'data-art-size': /^map(?:[1456789]|1[0-4])_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;

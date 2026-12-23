@@ -401,6 +401,12 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-map13-twin-clocktower { --scene: url('../art/map13-twin-clocktower.webp'); }
 .scene-map13-rift-gate { --scene: url('../art/map13-rift-gate.webp'); }
 .scene-map13-eternal-gap { --scene: url('../art/map13-eternal-gap.webp'); }
+.scene-map14-archive-court { --scene: url('../art/map14-archive-court.webp'); }
+.scene-map14-silent-shelves { --scene: url('../art/map14-silent-shelves.webp'); }
+.scene-map14-warded-hall { --scene: url('../art/map14-warded-hall.webp'); }
+.scene-map14-radiant-gallery { --scene: url('../art/map14-radiant-gallery.webp'); }
+.scene-map14-three-rings { --scene: url('../art/map14-three-rings.webp'); }
+.scene-map14-forbidden-vault { --scene: url('../art/map14-forbidden-vault.webp'); }
 .scene-map9-drift-beach { --scene: url('../art/map9-drift-beach.webp'); }
 .scene-map9-tidal-canal { --scene: url('../art/map9-tidal-canal.webp'); }
 .scene-map9-sky-isles { --scene: url('../art/map9-sky-isles.webp'); }
@@ -465,6 +471,12 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map13-twin-clocktower,
   .scene-map13-rift-gate,
   .scene-map13-eternal-gap,
+  .scene-map14-archive-court,
+  .scene-map14-silent-shelves,
+  .scene-map14-warded-hall,
+  .scene-map14-radiant-gallery,
+  .scene-map14-three-rings,
+  .scene-map14-forbidden-vault,
   .scene-map9-drift-beach,
   .scene-map9-tidal-canal,
   .scene-map9-sky-isles,

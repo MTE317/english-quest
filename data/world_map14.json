@@ -1,0 +1,1470 @@
+{
+  "icon": "📚",
+  "entryStone": "map_stone_14",
+  "entries": ["90"],
+  "nodes": [
+    {
+      "key": "90",
+      "id": "map14_archive_court",
+      "region": 14,
+      "name": "万象の前庭",
+      "rank": 7,
+      "source": "ruined_fort",
+      "level": 65,
+      "x": 1,
+      "y": 1,
+      "battles": 4,
+      "exits": [{"direction":"left","to":"91"},{"direction":"forward","to":"92"},{"direction":"right","to":"95"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map14_lufelis","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":36000,"rewardStar":7,"referenceId":"map14_kalda"}],
+      "sections": [
+        {
+          "id": "90a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map14_kalda","map14_veg","map14_lufe","map14_radeon"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"90a-1","count":1,"weight":13,"enemies":["map14_kalda"],"seasonal_variants":{}},
+              {"id":"90a-2","count":1,"weight":13,"enemies":["map14_veg"],"seasonal_variants":{}},
+              {"id":"90a-3","count":1,"weight":12,"enemies":["map14_radeon"],"seasonal_variants":{}},
+              {"id":"90a-4","count":2,"weight":11,"enemies":["map14_kalda","map14_lufe"],"seasonal_variants":{}},
+              {"id":"90a-5","count":2,"weight":11,"enemies":["map14_veg","map14_lufe"],"seasonal_variants":{}},
+              {"id":"90a-6","count":2,"weight":10,"enemies":["map14_lufe","map14_radeon"],"seasonal_variants":{}},
+              {"id":"90a-7","count":2,"weight":10,"enemies":["map14_kalda","map14_radeon"],"seasonal_variants":{}},
+              {"id":"90a-8","count":2,"weight":10,"enemies":["map14_kalda","map14_veg"],"seasonal_variants":{}},
+              {"id":"90a-9","count":2,"weight":10,"enemies":["map14_veg","map14_radeon"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "90b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map14_veg","map14_lufe","eq3_sealed_spirit","map14_radeon"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"90b-1","count":1,"weight":13,"enemies":["map14_veg"],"seasonal_variants":{}},
+              {"id":"90b-2","count":1,"weight":13,"enemies":["eq3_sealed_spirit"],"seasonal_variants":{}},
+              {"id":"90b-3","count":1,"weight":12,"enemies":["map14_radeon"],"seasonal_variants":{}},
+              {"id":"90b-4","count":2,"weight":11,"enemies":["map14_veg","map14_lufe"],"seasonal_variants":{}},
+              {"id":"90b-5","count":2,"weight":11,"enemies":["map14_lufe","eq3_sealed_spirit"],"seasonal_variants":{}},
+              {"id":"90b-6","count":2,"weight":10,"enemies":["map14_lufe","map14_radeon"],"seasonal_variants":{}},
+              {"id":"90b-7","count":2,"weight":10,"enemies":["eq3_sealed_spirit","map14_radeon"],"seasonal_variants":{}},
+              {"id":"90b-8","count":2,"weight":10,"enemies":["map14_veg","eq3_sealed_spirit"],"seasonal_variants":{}},
+              {"id":"90b-9","count":2,"weight":10,"enemies":["map14_veg","map14_radeon"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "91",
+      "id": "map14_silent_shelves",
+      "region": 14,
+      "name": "禁言の書架",
+      "rank": 8,
+      "source": "ruined_fort",
+      "level": 75,
+      "x": 0,
+      "y": 2,
+      "battles": 4,
+      "exits": [{"direction":"left","to":"93"},{"direction":"forward","to":"94"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "91a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map14_libna","map14_melaf","map14_sect","map14_rivel"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"91a-1","count":1,"weight":10,"enemies":["map14_libna"],"seasonal_variants":{}},
+              {"id":"91a-2","count":1,"weight":10,"enemies":["map14_melaf"],"seasonal_variants":{}},
+              {"id":"91a-3","count":1,"weight":9,"enemies":["map14_sect"],"seasonal_variants":{}},
+              {"id":"91a-4","count":1,"weight":9,"enemies":["map14_rivel"],"seasonal_variants":{}},
+              {"id":"91a-5","count":2,"weight":11,"enemies":["map14_libna","map14_sect"],"seasonal_variants":{}},
+              {"id":"91a-6","count":2,"weight":11,"enemies":["map14_melaf","map14_sect"],"seasonal_variants":{}},
+              {"id":"91a-7","count":2,"weight":10,"enemies":["map14_libna","map14_rivel"],"seasonal_variants":{}},
+              {"id":"91a-8","count":2,"weight":10,"enemies":["map14_melaf","map14_rivel"],"seasonal_variants":{}},
+              {"id":"91a-9","count":2,"weight":10,"enemies":["map14_sect","map14_rivel"],"seasonal_variants":{}},
+              {"id":"91a-10","count":2,"weight":10,"enemies":["map14_libna","map14_melaf"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "91b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map14_melaf","map14_orphen","map14_rivel","map14_radeon"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"91b-1","count":1,"weight":13,"enemies":["map14_melaf"],"seasonal_variants":{}},
+              {"id":"91b-2","count":1,"weight":13,"enemies":["map14_orphen"],"seasonal_variants":{}},
+              {"id":"91b-3","count":1,"weight":12,"enemies":["map14_rivel"],"seasonal_variants":{}},
+              {"id":"91b-4","count":2,"weight":11,"enemies":["map14_melaf","map14_radeon"],"seasonal_variants":{}},
+              {"id":"91b-5","count":2,"weight":11,"enemies":["map14_orphen","map14_radeon"],"seasonal_variants":{}},
+              {"id":"91b-6","count":2,"weight":10,"enemies":["map14_rivel","map14_radeon"],"seasonal_variants":{}},
+              {"id":"91b-7","count":2,"weight":10,"enemies":["map14_melaf","map14_rivel"],"seasonal_variants":{}},
+              {"id":"91b-8","count":2,"weight":10,"enemies":["map14_orphen","map14_rivel"],"seasonal_variants":{}},
+              {"id":"91b-9","count":2,"weight":10,"enemies":["map14_melaf","map14_orphen"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "92",
+      "id": "map14_warded_hall",
+      "region": 14,
+      "name": "結界の閲覧室",
+      "rank": 8,
+      "source": "ruined_fort",
+      "level": 75,
+      "x": 2,
+      "y": 2,
+      "battles": 4,
+      "exits": [{"direction":"forward","to":"93"},{"direction":"right","to":"94"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map14_maldia","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":50000,"rewardStar":8,"referenceId":"map14_ragme"}],
+      "sections": [
+        {
+          "id": "92a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map14_ragme","map14_gramo","map14_mercia","map14_radeon"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"92a-1","count":1,"weight":10,"enemies":["map14_ragme"],"seasonal_variants":{}},
+              {"id":"92a-2","count":1,"weight":10,"enemies":["map14_gramo"],"seasonal_variants":{}},
+              {"id":"92a-3","count":1,"weight":9,"enemies":["map14_mercia"],"seasonal_variants":{}},
+              {"id":"92a-4","count":1,"weight":9,"enemies":["map14_radeon"],"seasonal_variants":{}},
+              {"id":"92a-5","count":2,"weight":11,"enemies":["map14_ragme","map14_mercia"],"seasonal_variants":{}},
+              {"id":"92a-6","count":2,"weight":11,"enemies":["map14_ragme","map14_gramo"],"seasonal_variants":{}},
+              {"id":"92a-7","count":2,"weight":10,"enemies":["map14_ragme","map14_radeon"],"seasonal_variants":{}},
+              {"id":"92a-8","count":2,"weight":10,"enemies":["map14_gramo","map14_mercia"],"seasonal_variants":{}},
+              {"id":"92a-9","count":2,"weight":10,"enemies":["map14_gramo","map14_radeon"],"seasonal_variants":{}},
+              {"id":"92a-10","count":2,"weight":10,"enemies":["map14_mercia","map14_radeon"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "92b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map14_gramo","map14_filena","map14_mercia","map14_radeon"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"92b-1","count":1,"weight":10,"enemies":["map14_gramo"],"seasonal_variants":{}},
+              {"id":"92b-2","count":1,"weight":10,"enemies":["map14_filena"],"seasonal_variants":{}},
+              {"id":"92b-3","count":1,"weight":9,"enemies":["map14_mercia"],"seasonal_variants":{}},
+              {"id":"92b-4","count":1,"weight":9,"enemies":["map14_radeon"],"seasonal_variants":{}},
+              {"id":"92b-5","count":2,"weight":11,"enemies":["map14_gramo","map14_filena"],"seasonal_variants":{}},
+              {"id":"92b-6","count":2,"weight":11,"enemies":["map14_filena","map14_mercia"],"seasonal_variants":{}},
+              {"id":"92b-7","count":2,"weight":10,"enemies":["map14_filena","map14_radeon"],"seasonal_variants":{}},
+              {"id":"92b-8","count":2,"weight":10,"enemies":["map14_gramo","map14_mercia"],"seasonal_variants":{}},
+              {"id":"92b-9","count":2,"weight":10,"enemies":["map14_gramo","map14_radeon"],"seasonal_variants":{}},
+              {"id":"92b-10","count":2,"weight":10,"enemies":["map14_mercia","map14_radeon"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "93",
+      "id": "map14_radiant_gallery",
+      "region": 14,
+      "name": "光文の聖廊",
+      "rank": 9,
+      "source": "ruined_fort",
+      "level": 85,
+      "x": 1,
+      "y": 3,
+      "battles": 5,
+      "exits": [{"direction":"forward","to":"94","requiresFinalBoss":true}],
+      "bossId": "map14_lumiard",
+      "fixedBattles": {"5":{"id":"93-boss","boss":"map14_lumiard","label":"地域ボス","enemies":["map14_lumiard"],"displayOrder":["map14_lumiard"]}},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "93a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map14_astel","map14_erine","map14_lumiel","map14_mercia"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"93a-1","count":1,"weight":12,"enemies":["map14_astel"],"seasonal_variants":{}},
+              {"id":"93a-2","count":1,"weight":12,"enemies":["map14_lumiel"],"seasonal_variants":{}},
+              {"id":"93a-3","count":1,"weight":11,"enemies":["map14_mercia"],"seasonal_variants":{}},
+              {"id":"93a-4","count":2,"weight":11,"enemies":["map14_astel","map14_erine"],"seasonal_variants":{}},
+              {"id":"93a-5","count":2,"weight":11,"enemies":["map14_erine","map14_lumiel"],"seasonal_variants":{}},
+              {"id":"93a-6","count":2,"weight":11,"enemies":["map14_erine","map14_mercia"],"seasonal_variants":{}},
+              {"id":"93a-7","count":2,"weight":11,"enemies":["map14_astel","map14_mercia"],"seasonal_variants":{}},
+              {"id":"93a-8","count":2,"weight":11,"enemies":["map14_lumiel","map14_mercia"],"seasonal_variants":{}},
+              {"id":"93a-9","count":2,"weight":10,"enemies":["map14_astel","map14_lumiel"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "93b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map14_erine","map14_zalmo","map14_lufe","map14_mercia"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"93b-1","count":1,"weight":18,"enemies":["map14_zalmo"],"seasonal_variants":{}},
+              {"id":"93b-2","count":1,"weight":17,"enemies":["map14_mercia"],"seasonal_variants":{}},
+              {"id":"93b-3","count":2,"weight":13,"enemies":["map14_erine","map14_mercia"],"seasonal_variants":{}},
+              {"id":"93b-4","count":2,"weight":13,"enemies":["map14_erine","map14_zalmo"],"seasonal_variants":{}},
+              {"id":"93b-5","count":2,"weight":13,"enemies":["map14_lufe","map14_mercia"],"seasonal_variants":{}},
+              {"id":"93b-6","count":2,"weight":13,"enemies":["map14_zalmo","map14_lufe"],"seasonal_variants":{}},
+              {"id":"93b-7","count":2,"weight":13,"enemies":["map14_zalmo","map14_mercia"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "94",
+      "id": "map14_three_rings",
+      "region": 14,
+      "name": "三環の記録殿",
+      "rank": 9,
+      "source": "ruined_fort",
+      "level": 85,
+      "x": 1,
+      "y": 4,
+      "battles": 5,
+      "exits": [],
+      "bossId": "map14_ignia",
+      "fixedBattles": {
+        "5": {
+          "id": "94-boss",
+          "boss": "map14_ignia",
+          "label": "地域ボス",
+          "enemies": ["map14_ignia","map14_glacia","map14_tonia"],
+          "displayOrder": ["map14_glacia","map14_ignia","map14_tonia"],
+          "coBosses": ["map14_glacia","map14_tonia"]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "94a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map14_palma","map14_rines","map14_ortra","map14_rapia"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"94a-1","count":1,"weight":9,"enemies":["map14_palma"],"seasonal_variants":{}},
+              {"id":"94a-2","count":1,"weight":9,"enemies":["map14_rines"],"seasonal_variants":{}},
+              {"id":"94a-3","count":1,"weight":9,"enemies":["map14_ortra"],"seasonal_variants":{}},
+              {"id":"94a-4","count":1,"weight":9,"enemies":["map14_rapia"],"seasonal_variants":{}},
+              {"id":"94a-5","count":2,"weight":11,"enemies":["map14_palma","map14_rapia"],"seasonal_variants":{}},
+              {"id":"94a-6","count":2,"weight":11,"enemies":["map14_rines","map14_rapia"],"seasonal_variants":{}},
+              {"id":"94a-7","count":2,"weight":11,"enemies":["map14_ortra","map14_rapia"],"seasonal_variants":{}},
+              {"id":"94a-8","count":2,"weight":11,"enemies":["map14_palma","map14_ortra"],"seasonal_variants":{}},
+              {"id":"94a-9","count":2,"weight":10,"enemies":["map14_rines","map14_ortra"],"seasonal_variants":{}},
+              {"id":"94a-10","count":2,"weight":10,"enemies":["map14_palma","map14_rines"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "94b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map14_rines","map14_orti","map14_rapia","map14_lumiel"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"94b-1","count":1,"weight":9,"enemies":["map14_rines"],"seasonal_variants":{}},
+              {"id":"94b-2","count":1,"weight":9,"enemies":["map14_orti"],"seasonal_variants":{}},
+              {"id":"94b-3","count":1,"weight":9,"enemies":["map14_rapia"],"seasonal_variants":{}},
+              {"id":"94b-4","count":1,"weight":9,"enemies":["map14_lumiel"],"seasonal_variants":{}},
+              {"id":"94b-5","count":2,"weight":11,"enemies":["map14_rines","map14_rapia"],"seasonal_variants":{}},
+              {"id":"94b-6","count":2,"weight":11,"enemies":["map14_orti","map14_lumiel"],"seasonal_variants":{}},
+              {"id":"94b-7","count":2,"weight":11,"enemies":["map14_rines","map14_lumiel"],"seasonal_variants":{}},
+              {"id":"94b-8","count":2,"weight":11,"enemies":["map14_rapia","map14_lumiel"],"seasonal_variants":{}},
+              {"id":"94b-9","count":2,"weight":10,"enemies":["map14_rines","map14_orti"],"seasonal_variants":{}},
+              {"id":"94b-10","count":2,"weight":10,"enemies":["map14_orti","map14_rapia"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "95",
+      "id": "map14_forbidden_vault",
+      "region": 14,
+      "name": "禁書の深庫",
+      "rank": 10,
+      "source": "ruined_fort",
+      "level": 95,
+      "x": 3,
+      "y": 2,
+      "battles": 7,
+      "exits": [{"direction":"forward","to":"map_stone_17","requiresFinalBoss":true}],
+      "bossId": "map14_eldris",
+      "fixedBattles": {
+        "3": {"id":"95-midboss","boss":"map14_garone","label":"中ボス","enemies":["map14_garone"],"displayOrder":["map14_garone"]},
+        "7": {"id":"95-boss","boss":"map14_eldris","label":"地域ボス","enemies":["map14_eldris"],"displayOrder":["map14_eldris"]}
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "95a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map14_areus","map14_lamias","map14_zalmo","map14_eldora","map14_verna"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"95a-1","count":1,"weight":9,"enemies":["map14_areus"],"seasonal_variants":{}},
+              {"id":"95a-2","count":1,"weight":9,"enemies":["map14_zalmo"],"seasonal_variants":{}},
+              {"id":"95a-3","count":1,"weight":9,"enemies":["map14_eldora"],"seasonal_variants":{}},
+              {"id":"95a-4","count":1,"weight":9,"enemies":["map14_verna"],"seasonal_variants":{}},
+              {"id":"95a-5","count":2,"weight":10,"enemies":["map14_areus","map14_lamias"],"seasonal_variants":{}},
+              {"id":"95a-6","count":2,"weight":9,"enemies":["map14_lamias","map14_zalmo"],"seasonal_variants":{}},
+              {"id":"95a-7","count":2,"weight":9,"enemies":["map14_lamias","map14_eldora"],"seasonal_variants":{}},
+              {"id":"95a-8","count":2,"weight":9,"enemies":["map14_lamias","map14_verna"],"seasonal_variants":{}},
+              {"id":"95a-9","count":2,"weight":9,"enemies":["map14_areus","map14_verna"],"seasonal_variants":{}},
+              {"id":"95a-10","count":2,"weight":9,"enemies":["map14_zalmo","map14_eldora"],"seasonal_variants":{}},
+              {"id":"95a-11","count":2,"weight":9,"enemies":["map14_eldora","map14_verna"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "95b",
+          "floorNumbers": [4,5,6],
+          "battles": 3,
+          "pool": ["map14_zalmo","map14_astel","map14_verna","map14_lumiel","map14_ortra"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"95b-1","count":1,"weight":8,"enemies":["map14_zalmo"],"seasonal_variants":{}},
+              {"id":"95b-2","count":1,"weight":7,"enemies":["map14_astel"],"seasonal_variants":{}},
+              {"id":"95b-3","count":1,"weight":7,"enemies":["map14_verna"],"seasonal_variants":{}},
+              {"id":"95b-4","count":1,"weight":7,"enemies":["map14_lumiel"],"seasonal_variants":{}},
+              {"id":"95b-5","count":1,"weight":7,"enemies":["map14_ortra"],"seasonal_variants":{}},
+              {"id":"95b-6","count":2,"weight":10,"enemies":["map14_zalmo","map14_lumiel"],"seasonal_variants":{}},
+              {"id":"95b-7","count":2,"weight":9,"enemies":["map14_astel","map14_verna"],"seasonal_variants":{}},
+              {"id":"95b-8","count":2,"weight":9,"enemies":["map14_zalmo","map14_ortra"],"seasonal_variants":{}},
+              {"id":"95b-9","count":2,"weight":9,"enemies":["map14_verna","map14_lumiel"],"seasonal_variants":{}},
+              {"id":"95b-10","count":2,"weight":9,"enemies":["map14_verna","map14_ortra"],"seasonal_variants":{}},
+              {"id":"95b-11","count":2,"weight":9,"enemies":["map14_zalmo","map14_astel"],"seasonal_variants":{}},
+              {"id":"95b-12","count":2,"weight":9,"enemies":["map14_zalmo","map14_verna"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bountyEscorts": {
+    "90|map14_lufelis|2|all|0": [[[],100]],
+    "90|map14_lufelis|2|all|1": [[["map14_kalda"],50],[["map14_veg"],50]],
+    "90|map14_lufelis|4|all|0": [[[],100]],
+    "90|map14_lufelis|4|all|1": [[["map14_veg"],100]],
+    "92|map14_maldia|2|all|0": [[[],100]],
+    "92|map14_maldia|2|all|1": [[["map14_ragme"],50],[["map14_gramo"],50]],
+    "92|map14_maldia|4|all|0": [[[],100]],
+    "92|map14_maldia|4|all|1": [[["map14_gramo"],100]]
+  },
+  "enemies": {
+    "map14_kalda": {
+      "name": "綴文のカルダ",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["slash","light"],
+      "strongWeak": ["ice"],
+      "immune": [],
+      "statusAffinity": {"silence":"★","fear":"◎","confusion":"×"},
+      "profiles": {"7":{"level":63,"hp":5236,"str":1965,"mag":3275,"def":85,"res":101,"spd":329,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"古文の波","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"光の筆跡","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"綴文の渦","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 155,
+      "baseAp": 37,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map14_veg": {
+      "name": "書盾のヴェグ",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["blunt"],
+      "resist": ["pierce","slash"],
+      "strongWeak": ["water"],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","bleed":"×"},
+      "profiles": {"7":{"level":62,"hp":6442,"str":3357,"mag":2082,"def":117,"res":85,"spd":307,"mp":35,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"書盾打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"石板の閃光","kind":"attack","type":"physical","element":"light","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "書盾の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 159,
+      "baseAp": 38,
+      "essenceFamily": "earth"
+    },
+    "map14_lufe": {
+      "name": "頁灯のルフェ",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "支援",
+      "weak": ["dark"],
+      "resist": ["light","wind"],
+      "strongWeak": ["earth"],
+      "immune": [],
+      "statusAffinity": {"silence":"◎","fear":"△","bleed":"×"},
+      "profiles": {
+        "7": {"level":67,"hp":5500,"str":2064,"mag":3440,"def":85,"res":101,"spd":346,"mp":44,"actionCount":2},
+        "9": {"level":87,"hp":8550,"str":3036,"mag":5060,"def":112,"res":143,"spd":431,"mp":54,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"灯の光","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"頁の矢","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "頁灯の障壁",
+          "kind": "barrier",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "rate": 0.16,
+          "turns": 2,
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 163,
+      "baseAp": 39,
+      "essenceFamily": "spirit"
+    },
+    "map14_libna": {
+      "name": "禁言のリブナ",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["light"],
+      "resist": ["dark","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"★","fear":"◎","confusion":"×"},
+      "profiles": {"8":{"level":76,"hp":7045,"str":2556,"mag":4260,"def":95,"res":120,"spd":406,"mp":52,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"墨の染み","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "禁言の句",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"silence","rate":0.24}],
+          "maxUses": 2
+        },
+        {"id":"burst","name":"黒い栞","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 212,
+      "baseAp": 50,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map14_melaf": {
+      "name": "封頁のメラフ",
+      "types": ["fairy"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["pierce"],
+      "resist": ["light","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"★","fear":"×"},
+      "profiles": {"8":{"level":75,"hp":7210,"str":2616,"mag":4360,"def":95,"res":120,"spd":415,"mp":52,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"紙つぶて","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "封じの白紙",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"seal","rate":0.24}],
+          "maxUses": 2
+        },
+        {"id":"burst","name":"頁の嵐","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 217,
+      "baseAp": 51,
+      "essenceFamily": "spirit"
+    },
+    "map14_orphen": {
+      "name": "無言のオルフェン",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["light"],
+      "resist": ["dark","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"◎","fear":"△","poison":"×"},
+      "profiles": {"8":{"level":74,"hp":6550,"str":2376,"mag":3960,"def":95,"res":120,"spd":377,"mp":52,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"闇の吐息","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "無言の呪詛",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"silence","rate":0.24}],
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "封印の一節",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"seal","rate":0.18}],
+          "maxUses": 1
+        }
+      ],
+      "baseExp": 197,
+      "baseAp": 47,
+      "essenceFamily": "soul"
+    },
+    "map14_ragme": {
+      "name": "抗呪のラグメ",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["dark"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"blind":"◎","stun":"◎","bleed":"×"},
+      "profiles": {"8":{"level":73,"hp":8058,"str":4060,"mag":2517,"def":95,"res":186,"spd":352,"mp":41,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"光殻突き","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"抗呪の一撃","kind":"attack","type":"physical","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"殻の破片","kind":"attack","type":"physical","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 202,
+      "baseAp": 48,
+      "essenceFamily": "spirit"
+    },
+    "map14_gramo": {
+      "name": "文殻のグラモ",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["blunt"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"blind":"◎","stun":"△","bleed":"×"},
+      "profiles": {"8":{"level":72,"hp":8256,"str":4160,"mag":2579,"def":95,"res":186,"spd":360,"mp":41,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"石版の光","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"文殻の槌","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "文殻の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 207,
+      "baseAp": 49,
+      "essenceFamily": "earth"
+    },
+    "map14_filena": {
+      "name": "書界のフィレナ",
+      "types": ["fairy"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["pierce"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"◎","fear":"×"},
+      "profiles": {"8":{"level":77,"hp":7045,"str":2556,"mag":4260,"def":95,"res":186,"spd":406,"mp":52,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"光の栞","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"書界の輪","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"二重光","kind":"attack","type":"magic","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 212,
+      "baseAp": 50,
+      "essenceFamily": "spirit"
+    },
+    "map14_astel": {
+      "name": "光字のアステル",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["light","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"◎","fear":"◎","bleed":"×"},
+      "profiles": {
+        "9": {"level":86,"hp":8960,"str":3182,"mag":5303,"def":112,"res":143,"spd":452,"mp":54,"actionCount":2},
+        "10": {"level":96,"hp":11790,"str":3741,"mag":6236,"def":124,"res":162,"spd":497,"mp":55,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"光字の弾","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"流星の一筆","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"星の連字","kind":"attack","type":"magic","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 228,
+      "baseAp": 53,
+      "essenceFamily": "spirit"
+    },
+    "map14_erine": {
+      "name": "光頁のエリネ",
+      "types": ["fairy"],
+      "role": "normal",
+      "tactic": "回復",
+      "weak": ["pierce"],
+      "resist": ["light","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"★","fear":"×"},
+      "profiles": {"9":{"level":85,"hp":8140,"str":2890,"mag":4817,"def":112,"res":143,"spd":410,"mp":54,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"光頁の粒","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"光の句","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "癒やしの詩",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "element": "light",
+          "when": {"targetHpAtMost":55},
+          "rate": 0.18,
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 208,
+      "baseAp": 49,
+      "essenceFamily": "spirit"
+    },
+    "map14_zalmo": {
+      "name": "光版のザルモ",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["blunt"],
+      "resist": ["light","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","bleed":"×"},
+      "profiles": {
+        "9": {"level":84,"hp":10014,"str":4939,"mag":3062,"def":166,"res":112,"spd":383,"mp":43,"actionCount":2},
+        "10": {"level":94,"hp":13176,"str":5807,"mag":3600,"def":188,"res":124,"spd":421,"mp":44,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"光版撃","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"石版落とし","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "石版の庇護",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 213,
+      "baseAp": 50,
+      "essenceFamily": "earth"
+    },
+    "map14_palma": {
+      "name": "焔文のパルマ",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["water"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["fire"],
+      "statusAffinity": {"silence":"◎","fear":"◎","bleed":"×"},
+      "profiles": {"9":{"level":83,"hp":8550,"str":3036,"mag":5060,"def":112,"res":143,"spd":431,"mp":54,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"火の字","kind":"attack","type":"magic","element":"fire","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"焔の筆","kind":"attack","type":"magic","element":"fire","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"火走り","kind":"attack","type":"magic","element":"fire","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 218,
+      "baseAp": 51,
+      "essenceFamily": "fire"
+    },
+    "map14_rines": {
+      "name": "氷文のリネス",
+      "types": ["fairy"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["fire"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"silence":"◎","fear":"×"},
+      "profiles": {"9":{"level":82,"hp":8755,"str":3109,"mag":5181,"def":112,"res":143,"spd":441,"mp":54,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"氷の字","kind":"attack","type":"magic","element":"ice","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"氷文の槍","kind":"attack","type":"magic","element":"ice","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"雪の頁","kind":"attack","type":"magic","element":"ice","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 223,
+      "baseAp": 52,
+      "essenceFamily": "ice"
+    },
+    "map14_orti": {
+      "name": "雷文のオルティ",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["earth"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"blind":"◎","fear":"△","bleed":"×"},
+      "profiles": {"9":{"level":87,"hp":8960,"str":5303,"mag":3288,"def":143,"res":112,"spd":452,"mp":43,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"雷の字","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"雷文の狙撃","kind":"attack","type":"physical","element":"thunder","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"雷の走り書き","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 228,
+      "baseAp": 53,
+      "essenceFamily": "earth"
+    },
+    "map14_areus": {
+      "name": "禁庫のアレウス",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["dark"],
+      "resist": ["slash","light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","stun":"◎","confusion":"×"},
+      "profiles": {"10":{"level":96,"hp":12852,"str":5664,"mag":3512,"def":188,"res":124,"spd":411,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"禁庫の一閃","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"衛兵の突進","kind":"attack","type":"physical","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"光刃の波","kind":"attack","type":"physical","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 223,
+      "baseAp": 52,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map14_lamias": {
+      "name": "光章のラミアス",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "支援",
+      "weak": ["dark"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"◎","fear":"△","bleed":"×"},
+      "profiles": {"10":{"level":95,"hp":10980,"str":3484,"mag":5807,"def":124,"res":162,"spd":463,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"光章の矢","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"稲妻の刻印","kind":"attack","type":"magic","element":"thunder","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "光章の障壁",
+          "kind": "barrier",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "rate": 0.16,
+          "turns": 2,
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 228,
+      "baseAp": 54,
+      "essenceFamily": "spirit"
+    },
+    "map14_radeon": {
+      "name": "白壁のラデオン",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["blunt"],
+      "resist": ["light","pierce"],
+      "strongWeak": ["water"],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","bleed":"×"},
+      "profiles": {
+        "7": {"level":64,"hp":6600,"str":3440,"mag":2133,"def":117,"res":85,"spd":315,"mp":35,"actionCount":2},
+        "8": {"level":74,"hp":8256,"str":4160,"mag":2579,"def":95,"res":186,"spd":360,"mp":41,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"白壁の光","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"白磁打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "白壁の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 163,
+      "baseAp": 39,
+      "essenceFamily": "earth"
+    },
+    "map14_sect": {
+      "name": "黙鐘のセクト",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["dark"],
+      "resist": ["slash","light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"★","fear":"◎","confusion":"×"},
+      "profiles": {"8":{"level":73,"hp":7045,"str":2556,"mag":4260,"def":95,"res":120,"spd":406,"mp":52,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"鐘の光","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "黙鐘の響き",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"silence","rate":0.24}],
+          "maxUses": 2
+        },
+        {"id":"burst","name":"鐘の残響","kind":"attack","type":"magic","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 212,
+      "baseAp": 50,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map14_rivel": {
+      "name": "禁印のリヴェル",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["dark"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"◎","fear":"△","bleed":"×"},
+      "profiles": {"8":{"level":72,"hp":7210,"str":2616,"mag":4360,"def":95,"res":120,"spd":415,"mp":52,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"光の札","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "封じの印",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"seal","rate":0.24}],
+          "maxUses": 2
+        },
+        {"id":"burst","name":"符の翼","kind":"attack","type":"magic","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 217,
+      "baseAp": 51,
+      "essenceFamily": "spirit"
+    },
+    "map14_mercia": {
+      "name": "祈環のメルシア",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["dark"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"blind":"◎","stun":"△","bleed":"×"},
+      "profiles": {
+        "8": {"level":77,"hp":7860,"str":3960,"mag":2455,"def":95,"res":186,"spd":343,"mp":41,"actionCount":2},
+        "9": {"level":87,"hp":9768,"str":4817,"mag":2987,"def":166,"res":112,"spd":373,"mp":43,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"祈環撃","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"環の一撃","kind":"attack","type":"physical","element":"none","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "祈りの護り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 197,
+      "baseAp": 47,
+      "essenceFamily": "spirit"
+    },
+    "map14_lumiel": {
+      "name": "陽刃のルミエル",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["dark"],
+      "resist": ["slash","light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"◎","confusion":"×"},
+      "profiles": {
+        "9": {"level":86,"hp":7844,"str":4939,"mag":3062,"def":143,"res":112,"spd":463,"mp":43,"actionCount":2},
+        "10": {"level":96,"hp":10321,"str":5807,"mag":3600,"def":162,"res":124,"spd":509,"mp":44,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"陽刃","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"白金の刺突","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"双陽斬","kind":"attack","type":"physical","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 213,
+      "baseAp": 50,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map14_ortra": {
+      "name": "暁電のオルトラ",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["earth"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"silence":"◎","fear":"△","bleed":"×"},
+      "profiles": {
+        "9": {"level":85,"hp":8550,"str":3036,"mag":5060,"def":112,"res":143,"spd":431,"mp":54,"actionCount":2},
+        "10": {"level":95,"hp":11250,"str":3570,"mag":5950,"def":124,"res":162,"spd":474,"mp":55,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"朝の光","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"暁の落雷","kind":"attack","type":"magic","element":"thunder","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"暁光の波","kind":"attack","type":"magic","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 218,
+      "baseAp": 51,
+      "essenceFamily": "spirit"
+    },
+    "map14_rapia": {
+      "name": "彩翼のラピア",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["pierce"],
+      "resist": ["wind","ice"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"△","bind":"×"},
+      "profiles": {"9":{"level":84,"hp":8755,"str":5181,"mag":3212,"def":143,"res":112,"spd":441,"mp":43,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"風切羽","kind":"attack","type":"physical","element":"wind","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"氷羽の狙撃","kind":"attack","type":"physical","element":"ice","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"羽弾の雨","kind":"attack","type":"physical","element":"wind","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 223,
+      "baseAp": 52,
+      "essenceFamily": "wind"
+    },
+    "map14_eldora": {
+      "name": "詞頁のエルドラ",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"◎","fear":"◎","confusion":"×"},
+      "profiles": {"10":{"level":93,"hp":11790,"str":3741,"mag":6236,"def":124,"res":162,"spd":497,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"詞頁の光","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"文字の渦","kind":"attack","type":"magic","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"紙片の嵐","kind":"attack","type":"magic","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 245,
+      "baseAp": 58,
+      "essenceFamily": "dark"
+    },
+    "map14_verna": {
+      "name": "祭盾のヴェルナ",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["dark"],
+      "resist": ["slash","light"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","confusion":"×"},
+      "profiles": {"10":{"level":92,"hp":12852,"str":5664,"mag":3512,"def":188,"res":124,"spd":411,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"祭文の光","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"祭盾打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "祭文の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 223,
+      "baseAp": 52,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map14_lufelis": {
+      "name": "書護獣ルフェリス",
+      "types": ["divine_beast"],
+      "role": "bounty",
+      "tactic": "支援",
+      "weak": ["dark"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"△","fear":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"7":{"level":69,"hp":39400,"str":2060,"mag":3560,"def":93,"res":124,"spd":310,"mp":62,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"白光の爪","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"書護の咆哮","kind":"attack","type":"magic","element":"light","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "聖典の奔流",
+          "kind": "charge",
+          "type": "magic",
+          "element": "light",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {
+          "id": "ward",
+          "name": "守護の障壁",
+          "kind": "barrier",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 11,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "rate": 0.16,
+          "turns": 2,
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 459,
+      "baseAp": 102,
+      "essenceFamily": "light"
+    },
+    "map14_maldia": {
+      "name": "結界霊マルディア",
+      "types": ["spirit"],
+      "role": "bounty",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"△","fear":"△","bleed":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"8":{"level":79,"hp":48600,"str":2390,"mag":4250,"def":100,"res":189,"spd":352,"mp":68,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"結界の矢","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"光の輪","kind":"attack","type":"magic","element":"light","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "重層結界",
+          "kind": "charge",
+          "type": "magic",
+          "element": "light",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"結界の破片","kind":"attack","type":"magic","element":"light","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 542,
+      "baseAp": 127,
+      "essenceFamily": "spirit"
+    },
+    "map14_lumiard": {
+      "name": "光竜ルミアード",
+      "types": ["dragon"],
+      "role": "boss",
+      "tactic": "属性魔法",
+      "weak": ["dark"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"△","fear":"△","sleep":"×","doom":"×","petrify":"×","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"9":{"level":90,"hp":58800,"str":3140,"mag":5060,"def":130,"res":167,"spd":409,"mp":73,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"光竜の息吹","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"天光の咆哮","kind":"attack","type":"magic","element":"light","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "聖廊の白夜",
+          "kind": "charge",
+          "type": "magic",
+          "element": "light",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"星光の雨","kind":"attack","type":"magic","element":"light","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 1550,
+      "baseAp": 116,
+      "essenceFamily": "beast_dragon"
+    },
+    "map14_ignia": {
+      "name": "三位一体の守護者・焔章イグニア",
+      "types": ["spirit"],
+      "role": "boss",
+      "tactic": "魔法",
+      "weak": ["water"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["fire"],
+      "statusAffinity": {"silence":"△","fear":"△","bleed":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"9":{"level":90,"hp":18400,"str":2530,"mag":4420,"def":105,"res":150,"spd":385,"mp":61,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"焔の一節","kind":"attack","type":"magic","element":"fire","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"炎章の槍","kind":"attack","type":"magic","element":"fire","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "焔天の大書",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "targets": 2,
+          "power": 1.04,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"連火","kind":"attack","type":"magic","element":"fire","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 517,
+      "baseAp": 39,
+      "essenceFamily": "fire"
+    },
+    "map14_glacia": {
+      "name": "三位一体の守護者・氷章グラシア",
+      "types": ["spirit"],
+      "role": "boss",
+      "tactic": "護衛",
+      "weak": ["fire"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"blind":"△","stun":"△","bleed":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"9":{"level":90,"hp":23100,"str":3700,"mag":2790,"def":165,"res":128,"spd":329,"mp":48,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"氷章撃","kind":"attack","type":"physical","element":"ice","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"氷の槌","kind":"attack","type":"physical","element":"ice","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "氷河の大書",
+          "kind": "charge",
+          "type": "physical",
+          "element": "ice",
+          "targets": 2,
+          "power": 1.04,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {
+          "id": "guard",
+          "name": "氷章の庇護",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 517,
+      "baseAp": 38,
+      "essenceFamily": "ice"
+    },
+    "map14_tonia": {
+      "name": "三位一体の守護者・雷章トニア",
+      "types": ["spirit"],
+      "role": "boss",
+      "tactic": "狙撃",
+      "weak": ["earth"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"blind":"△","fear":"△","bleed":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"9":{"level":90,"hp":18000,"str":4180,"mag":2810,"def":115,"res":121,"spd":445,"mp":52,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"雷弾","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"雷章の狙撃","kind":"attack","type":"physical","element":"thunder","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "轟雷の大書",
+          "kind": "charge",
+          "type": "physical",
+          "element": "thunder",
+          "targets": 2,
+          "power": 1.04,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"散雷","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 516,
+      "baseAp": 39,
+      "essenceFamily": "spirit"
+    },
+    "map14_garone": {
+      "name": "禁庫機ガローネ",
+      "types": ["machine"],
+      "role": "midboss",
+      "tactic": "狙撃",
+      "weak": ["earth"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"blind":"△","fear":"△","bleed":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"10":{"level":98,"hp":42000,"str":5520,"mag":3090,"def":158,"res":133,"spd":450,"mp":60,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"電撃弾","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"禁庫の照準","kind":"attack","type":"physical","element":"thunder","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "抹消の雷砲",
+          "kind": "charge",
+          "type": "physical",
+          "element": "thunder",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"雷の掃射","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 499,
+      "baseAp": 79,
+      "essenceFamily": "machine"
+    },
+    "map14_eldris": {
+      "name": "禁書獣エルドリス",
+      "types": ["divine_beast"],
+      "role": "boss",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"△","fear":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"10":{"level":100,"hp":70100,"str":3800,"mag":6030,"def":146,"res":185,"spd":455,"mp":81,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"禁書の光","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"禁句の光芒","kind":"attack","type":"magic","element":"light","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "万象の終章",
+          "kind": "charge",
+          "type": "magic",
+          "element": "light",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"光の奔流","kind":"attack","type":"magic","element":"light","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 1840,
+      "baseAp": 135,
+      "essenceFamily": "light"
+    }
+  },
+  "namedItems": [
+    ["map14_kalda","normal","tome_t14","map14_named_kalda_tome","綴文の魔導書",{"ELEM_RES:light":9}],
+    ["map14_libna","normal","cloak_t16","map14_named_libna_cloak","禁言の外套",{"VS_STATUS:silence":12}],
+    ["map14_ragme","normal","bracelet_t16","map14_named_ragme_bracelet","光殻の腕輪",{"ELEM_RES:light":10}],
+    ["map14_erine","normal","ring_t18","map14_named_erine_ring","光頁の指輪",{"VS_STATUS:seal":12}],
+    ["map14_rapia","normal","bow_t18","map14_named_rapia_bow","彩翼の弓",{"HIT":8}],
+    ["map14_eldora","normal","necklace_t20","map14_named_eldora_necklace","詞頁の首飾り",{"ELEM_RES:light":12}],
+    ["map14_lufelis","bounty","staff_t14","map14_named_lufelis_staff","書護獣の杖",{"ELEM_RES:light":12}],
+    ["map14_maldia","bounty","ring_t16","map14_named_maldia_ring","結界霊の指輪",{"TYPE_BONUS:spirit":12}],
+    ["map14_lumiard","boss","spear_t18","map14_named_lumiard_spear","光竜の聖槍",{"HIT":9}],
+    ["map14_ignia","boss","tome_t18","map14_named_ignia_tome","焔章の魔導書",{"ELEM_RES:fire":15}],
+    ["map14_glacia","boss","great_shield_t9","map14_named_glacia_great_shield","氷章の大盾",{"ELEM_RES:ice":15}],
+    ["map14_tonia","boss","bow_t18","map14_named_tonia_bow","雷章の剛弓",{"FIRST_SPD":12}],
+    ["map14_garone","midboss","gun_t20","map14_named_garone_gun","禁庫機の雷銃",{"HIT":10}],
+    ["map14_eldris","boss","staff_t20","map14_named_eldris_staff","禁書獣の光杖",{"ELEM_RES:light":15}]
+  ]
+}
