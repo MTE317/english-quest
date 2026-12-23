@@ -7,7 +7,6 @@ import { habitatRewardState, claimHabitatReward } from '../js/guild-habitat-rewa
 import { catalogMonsters } from '../js/monster-catalog.js';
 import { rareSpecies, makeRare } from '../js/rare-species.js';
 import { guildHabitatInfo } from '../js/guild-habitat.js';
-import { awardBattleGuildPoints, guildPointBase } from '../js/guild-points.js';
 import { guildHabitatView } from '../js/ui/guild-habitat-view.js';
 
 const data = await loadLiveData();
@@ -268,19 +267,4 @@ test('同種の観測と5体討伐を全配置先・地域・総合報酬へ反�
   assert.throws(()=>claimHabitatReward(data,g,oldKey),/受取済/);
   claimHabitatReward(data,g,done.world.key);
   assert.deepEqual(g.habitatRewardClaims,[oldKey,done.world.key]);
-});
-
-test('希少種の図鑑完成名声は討伐地点の★で1回。逃走では支給しない',()=>{
-  const g=makeGame();
-  const {id,dungeons}=rareSpecies.find(m=>m.dungeons.length>1);
-  const run={dungeonId:dungeons[1]};
-  const enemy=makeRare(run.dungeonId);
-  enemy.hp=0;
-  g.guildRecords={version:1,bestiary:[],clears:[],bosses:[]};
-  g.catalog={monsters:[id],defeats:{[id]:5}};
-  assert.deepEqual(awardBattleGuildPoints(data,g,run,[{...enemy,fled:true}]),[]);
-  const lines=awardBattleGuildPoints(data,g,run,[enemy]);
-  assert.equal(lines.length,1);
-  assert.equal(lines[0].points,guildPointBase(data,enemy.star)*data.balance.guild_points.bestiary_multiplier);
-  assert.deepEqual(awardBattleGuildPoints(data,g,{dungeonId:dungeons[0]},[enemy]),[]);
 });

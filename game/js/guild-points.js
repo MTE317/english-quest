@@ -57,15 +57,13 @@ export function awardBattleGuildPoints(data, game, run, enemies) {
     }
   }
   const defeats = game.catalog?.defeats ?? {};
-  const inBook = new Map(catalogMonsters(data).map(m => [m.id,m]));
-  for (const enemy of enemies) {
-    const id = enemy.monsterId;
-    if (enemy.rare && (enemy.fled || enemy.hp > 0)) continue;
-    const monster = inBook.get(id);
-    if (!monster || records.bestiary.includes(id)) continue;
+  const inBook = new Set(catalogMonsters(data).map(m => m.id));
+  for (const id of new Set(enemies.map(e => e.monsterId))) {
+    const monster = data.monsters.get(id);
+    if (!monster || !inBook.has(id) || records.bestiary.includes(id)) continue;
     if (!monsterUnlocks(monster, defeats[id] ?? 0).drops) continue;
     records.bestiary.push(id);
-    lines.push(grant(data, game, run, `図鑑「${monster.name}」が完成`, guildPointBase(data, monster.isRare ? enemy.star : monster.rank) * mul(data, 'bestiary_multiplier', 5)));
+    lines.push(grant(data, game, run, `図鑑「${monster.name}」が完成`, guildPointBase(data, monster.rank) * mul(data, 'bestiary_multiplier', 5)));
   }
   return lines.filter(Boolean);
 }
