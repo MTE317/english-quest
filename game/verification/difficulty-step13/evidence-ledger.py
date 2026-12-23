@@ -33,8 +33,8 @@ assert all(r['id'].startswith('V2-') and r['levels'][0]['level']==1 for r in row
 if args.priority:
     assert len(rows)==95 and {r['job'] for r in rows}==PRIORITY
 else:
-    assert len(rows)==849 and len({r['job'] for r in rows})==50
-    assert Counter(r['kind'] if r['kind'] in {'passive','ultimate'} else 'active' for r in rows)=={'active':461,'passive':338,'ultimate':50}
+    assert len(rows)==850 and len({r['job'] for r in rows})==50
+    assert Counter(r['kind'] if r['kind'] in {'passive','ultimate'} else 'active' for r in rows)=={'active':461,'passive':339,'ultimate':50}
 
 def form(r):
     first,last=r['levels'][0],r['levels'][-1]

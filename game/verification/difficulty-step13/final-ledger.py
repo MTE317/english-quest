@@ -18,7 +18,7 @@ max_regression = {
     **dict.fromkeys(('V2-puppeteer-P03','V2-machinist-P04','V2-archaeologist-P03','V2-archaeologist-P04'),
                     'game/tests/priority-passive-triggers.test.js'),
 }
-assert len({r['id'] for r in baseline}) == len(baseline) == 849
+assert len({r['id'] for r in baseline}) == len(baseline) == 850
 assert len({r['job'] for r in baseline}) == 50
 out = csv.writer(sys.stdout, lineterminator='\n')
 out.writerow(('id','job','name','kind','Lv1_observed','max_level','max_observed',
@@ -32,6 +32,8 @@ for r in baseline:
         s = supplemental.get((id, level), {})
         if s.get('matched_result') == 'effect-observed':
             return s['matched_trigger']
+        if level == '1' and id == 'V2-black_mage-P10':
+            return 'game/tests/common-retirement.test.js'
         if level == '1' and r['focusedLv1']:
             return '重点職の専用回帰'
         if level == '1' and id in fixes:
@@ -51,6 +53,6 @@ for r in baseline:
     out.writerow((id,r['job'],r['name'],r['kind'],'検証済み' if first else '未検証',r['maxLv'],
                   '検証済み' if maximum else '未検証',first,maximum,
                   f'問題あり・修正済み: {issue}' if issue else '',qualification))
-assert totals[True, 'Lv1'] == totals[True, 'max'] == 338, totals
+assert totals[True, 'Lv1'] == totals[True, 'max'] == 339, totals
 assert totals[False, 'Lv1'] == totals[False, 'max'] == 511, totals
 print(dict(totals), file=sys.stderr)

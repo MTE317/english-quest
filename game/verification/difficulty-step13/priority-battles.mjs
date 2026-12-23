@@ -15,7 +15,6 @@ const path=new URL('../job-role-audit/measure.mjs',import.meta.url),dest=new URL
 let s=await readFile(path,'utf8');
 function replace(a,b){assert.equal(s.split(a).length,2,a);s=s.replace(a,b);}
 const origin=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-replace("assert.equal(data.worldRoutes.encounterRevision,'world-enemy-v2');","assert.equal(data.worldRoutes.encounterRevision,'world-enemy-v3');");
 replace("const contexts=[{id:'group',node:'map5_ancient_city_heart',floor:1,level:28,star:5,ap:280},{id:'boss',node:'map5_ancient_city_heart',floor:3,level:28,star:5,ap:280}];",
  "const contexts=[{id:'group',node:'map4_ash_foothills',floor:1,level:16,star:4,ap:210},{id:'boss',node:'map5_central_elevator',floor:4,level:30,star:6,ap:300}];");
 replace('const poolAt=pool(5),minted=new Map();','const poolAt=pool(flags.get("context")==="group"?'+(kit==='lower'?3:4)+':'+(kit==='lower'?5:6)+'),minted=new Map();');

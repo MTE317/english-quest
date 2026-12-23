@@ -14,7 +14,7 @@ import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, 
 import { jobPaymentView } from '../ui/job-materials-view.js?v=temple-1';
 import { jobMaterials } from '../job-materials.js?v=temple-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=enchant-ui-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=crystal-reforge-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';

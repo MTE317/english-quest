@@ -1,11 +1,11 @@
 id,job,name,kind,priority,status,focusedLv1,issue,Lv1,maxLv,maxLevelResult,earlyBlock,maxLevelBlock,observedSeed,targetKind,netMpDelta,netExDelta,observedHitEvents,effectStateKeys,passiveMatchedTrigger,passiveMatchedStats,passiveEntryState,passiveMatchedAttack
-V2-warrior-A01,warrior,剛断ち,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-warrior-A01,warrior,剛断ち,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,8,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-warrior-A02,warrior,旋風斬,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,19,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-warrior-A03,warrior,崩し打ち,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-warrior-A04,warrior,牽制斬り,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-warrior-A05,warrior,血風,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-warrior-A05,warrior,血風,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,8,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-warrior-A06,warrior,戦意集中,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,7,0,0,party;allies;mechanics,,,,
-V2-warrior-A07,warrior,破甲撃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-warrior-A07,warrior,破甲撃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,16,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-warrior-A08,warrior,攻守一体,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-warrior-P01,warrior,戦技の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-warrior-A01,,,False
 V2-warrior-P02,warrior,武芸の基礎,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,hp;str,,True
@@ -23,7 +23,7 @@ V2-knight-A04,knight,反撃の構え,self_buff,False,検証済み：観測した
 V2-knight-A05,knight,堅守,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,11,0,0,party;allies;mechanics,,,,
 V2-knight-A06,knight,挑発,status,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,5,0,0,party;enemies;allies;mechanics,,,,
 V2-knight-A07,knight,足止め突き,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-knight-A08,knight,報復の一撃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-knight-A08,knight,報復の一撃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,16,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-knight-A09,knight,城塞の構え,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,19,0,0,party;allies;mechanics,,,,
 V2-knight-P01,knight,守護者,passive,False,未検証：専用条件で効果未観測,,,not-tested,1,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-knight-P02,knight,守備の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,hp;def,,False
@@ -32,7 +32,7 @@ V2-knight-P04,knight,救援の決意,passive,False,未検証：専用条件で�
 V2-knight-P05,knight,不屈,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-knight-P06,knight,大盾の心得,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-knight-U01,knight,万軍の守護,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,allies,0,100,0,allies;mechanics,,,,
-V2-monk-A01,monk,発勁,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-monk-A01,monk,発勁,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,8,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-monk-A02,monk,連打,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-monk-A03,monk,気功弾,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-monk-A04,monk,練気,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,7,0,0,party;allies;mechanics,,,,
@@ -55,7 +55,7 @@ V2-monk-U01,monk,百裂天衝,ultimate,False,検証済み：観測した発動�
 V2-thief-A01,thief,早業,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-thief-A02,thief,盗魔の刃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-thief-A03,thief,煙玉,status,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemies,11,0,0,party;enemies;allies;mechanics,,,,
-V2-thief-A04,thief,毒刃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-thief-A04,thief,毒刃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,8,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-thief-A05,thief,影縫い,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-thief-A06,thief,眠り薬,status,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,13,0,0,party;allies;mechanics,,,,
 V2-thief-A07,thief,急所突き,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
@@ -69,18 +69,18 @@ V2-thief-P05,thief,軽業,passive,False,検証済み：観測した発動また�
 V2-thief-P06,thief,毒の刃,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-thief-P07,thief,二刀流（短剣）,passive,False,未検証：専用条件で効果未観測,,,not-tested,1,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-thief-P08,thief,軽盾の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,evasion,,False
-V2-thief-P09,thief,短剣術の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
+V2-thief-P09,thief,短剣術の心得,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-thief-U01,thief,千影の収奪,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemies,0,100,3,enemies;allies;mechanics;knowledge,,,,
 V2-hunter-A01,hunter,狙い撃ち,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-hunter-A02,hunter,見極め,utility,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,5,0,0,party;allies;mechanics;knowledge,,,,
 V2-hunter-A03,hunter,足止めの矢,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-hunter-A04,hunter,眠り矢,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-hunter-A04,hunter,眠り矢,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-hunter-A05,hunter,風切り矢,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-hunter-A06,hunter,乱れ撃ち,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,19,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-hunter-A07,hunter,仕掛け罠,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-hunter-A08,hunter,狩猟撃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-hunter-A09,hunter,貫通散射,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,25,0,3,party;enemies;allies;mechanics;knowledge,,,,
-V2-hunter-A10,hunter,脚狙い,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-hunter-A10,hunter,脚狙い,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,8,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-hunter-P01,hunter,野生の知識,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-hunter-P02,hunter,弱点の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-hunter-P03,hunter,罠の追い打ち,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
@@ -90,7 +90,7 @@ V2-hunter-P06,hunter,精密射撃,passive,False,検証済み：観測した発�
 V2-hunter-P07,hunter,刺突の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-hunter-P08,hunter,弱点追撃,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-hunter-U01,hunter,狩猟解禁,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,0,100,0,allies;mechanics;knowledge,,,,
-V2-black_mage-A01,black_mage,炎弾,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-black_mage-A01,black_mage,炎弾,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,8,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-black_mage-A02,black_mage,氷槍,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-black_mage-A03,black_mage,雷鳴,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-black_mage-A04,black_mage,焔の渦,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,31,0,3,party;enemies;allies;mechanics;knowledge,,,,
@@ -109,6 +109,7 @@ V2-black_mage-P06,black_mage,炎術の心得,passive,False,検証済み：観測
 V2-black_mage-P07,black_mage,氷術の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-black_mage-A02,,,False
 V2-black_mage-P08,black_mage,雷術の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-black_mage-A03,,,False
 V2-black_mage-P09,black_mage,魔導書の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-black_mage-A01,,,False
+V2-black_mage-P10,black_mage,魔力の余韻,passive,False,未検証：専用条件で効果未観測,,,not-tested,1,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-black_mage-U01,black_mage,星墜とし,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemies,0,100,3,enemies;allies;mechanics;knowledge,,,,
 V2-white_mage-A01,white_mage,癒しの光,heal,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,10,0,1,party;allies;mechanics;targets,,,,
 V2-white_mage-A02,white_mage,祝福の雨,heal_all,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,28,0,6,party;allies;mechanics;targets,,,,
@@ -116,11 +117,11 @@ V2-white_mage-A03,white_mage,清めの光,cure,False,検証済み：観測した
 V2-white_mage-A04,white_mage,目覚めの祈り,revive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ko_ally,22,0,1,party;allies;mechanics;targets,,,,
 V2-white_mage-A05,white_mage,再生の祈り,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,10,0,0,party;allies;mechanics,,,,
 V2-white_mage-A06,white_mage,守りの祝福,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,14,0,0,party;allies;mechanics,,,,
-V2-white_mage-A07,white_mage,聖弾,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-white_mage-A07,white_mage,聖弾,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,8,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-white_mage-A08,white_mage,退魔の光,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-white_mage-A09,white_mage,大癒しの光,heal,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,28,0,1,party;allies;mechanics;targets,,,,
+V2-white_mage-A09,white_mage,大癒しの光,heal,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,25,0,1,party;allies;mechanics;targets,,,,
 V2-white_mage-A10,white_mage,解呪,cure,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,ally,7,0,0,party;allies;mechanics,,,,
-V2-white_mage-A11,white_mage,浄化の雨,cure_all,False,検証済み：観測した発動または効果のみ,,,effect-observed,3,effect-observed,,,41,allies,23,0,0,party;allies;mechanics,,,,
+V2-white_mage-A11,white_mage,浄化の雨,cure_all,False,検証済み：観測した発動または効果のみ,,,effect-observed,3,effect-observed,,,41,allies,20,0,0,party;allies;mechanics,,,,
 V2-white_mage-A12,white_mage,信仰の祈り,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,11,0,0,party;allies;mechanics,,,,
 V2-white_mage-A13,white_mage,石化解除,cure,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,ally,13,0,0,party;allies;mechanics,,,,
 V2-white_mage-P01,white_mage,回復術の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-white_mage-A05,,,False
@@ -130,7 +131,7 @@ V2-white_mage-P04,white_mage,祈りの守り,passive,False,検証済み：観測
 V2-white_mage-P05,white_mage,祈りの節約,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-white_mage-A01,,,False
 V2-white_mage-P06,white_mage,信仰の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,mnd,,False
 V2-white_mage-P07,white_mage,慈愛への献身,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
-V2-white_mage-P08,white_mage,聖杖の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-white_mage-A05,,,False
+V2-white_mage-P08,white_mage,聖杖の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-white_mage-A01,,,False
 V2-white_mage-U01,white_mage,再生の聖域,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,allies,0,100,6,party;allies;mechanics;targets,,,,
 V2-bard-A01,bard,守りの歌,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,37,0,0,party;allies;mechanics,,,,
 V2-bard-A02,bard,力の歌,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,23,0,0,party;allies;mechanics,,,,
@@ -139,7 +140,7 @@ V2-bard-A04,bard,癒しの旋律,party_buff,False,検証済み：観測した発
 V2-bard-A05,bard,励まし,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,8,0,0,party;allies;mechanics,,,,
 V2-bard-A06,bard,子守歌,status,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemies,26,0,0,party;allies;mechanics,,,,
 V2-bard-A07,bard,不協和音,debuff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,31,0,0,party;enemies;allies;mechanics,,,,
-V2-bard-A08,bard,光の詩,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-bard-A08,bard,大地の詩,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-bard-A09,bard,終曲,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,10,0,6,party;allies;mechanics;targets,,,,
 V2-bard-A10,bard,魔力の旋律,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,23,0,0,party;allies;mechanics,,,,
 V2-bard-A11,bard,安らぎの歌,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,19,0,0,party;allies;mechanics,,,,
@@ -150,7 +151,7 @@ V2-bard-P03,bard,献身の歌声,passive,False,検証済み：観測した発動
 V2-bard-P04,bard,支える声,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-bard-P05,bard,楽器の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-bard-A01,,,False
 V2-bard-P06,bard,終演の祝福,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-bard-A09,,,False
-V2-bard-U01,bard,英雄の凱歌,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,allies,0,100,0,allies;mechanics,,,,
+V2-bard-U01,bard,天響の大合唱,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,allies,0,100,0,allies;mechanics,,,,
 V2-paladin-A01,paladin,輝打,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-paladin-A02,paladin,護光の加護,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,10,0,0,party;allies;mechanics,,,,
 V2-paladin-A03,paladin,反照の加護,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,14,0,0,party;allies;mechanics,,,,
@@ -164,16 +165,16 @@ V2-paladin-P01,paladin,癒しの返光,passive,False,検証済み：観測した
 V2-paladin-P02,paladin,聖護の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-paladin-A05,,,False
 V2-paladin-P03,paladin,邪気払い,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-paladin-P04,paladin,祈りの備え,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,mechanics,False
-V2-paladin-P05,paladin,聖盾の心得,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
+V2-paladin-P05,paladin,聖盾の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-paladin-A05,,,False
 V2-paladin-P06,paladin,退魔の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-paladin-U01,paladin,黎明の城壁,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,allies,0,100,0,allies;mechanics,,,,
-V2-berserker-A01,berserker,猛斧,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-berserker-A01,berserker,猛斧,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,16,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-berserker-A02,berserker,荒薙ぎ,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,40,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-berserker-A03,berserker,吼える,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,11,0,0,party;allies;mechanics,,,,
 V2-berserker-A04,berserker,怒気放出,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics,,,,
 V2-berserker-A05,berserker,鎮心,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,self,5,0,0,party;allies;mechanics,,,,
 V2-berserker-A06,berserker,烈火斬,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,14,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-berserker-A07,berserker,強行突破,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-berserker-A07,berserker,強行突破,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,16,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-berserker-A08,berserker,地砕き,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,19,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-berserker-P01,berserker,怒気,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-berserker-A01,,,False
 V2-berserker-P02,berserker,剛力,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,str,,True
@@ -207,7 +208,7 @@ V2-elementalist-A06,elementalist,水脈弾,attack,False,検証済み：観測し
 V2-elementalist-A07,elementalist,場の庇護,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,23,0,0,party;allies;mechanics;shared,,,,
 V2-elementalist-A08,elementalist,場の解き放ち,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,40,0,3,party;enemies;allies;shared;knowledge,,,,
 V2-elementalist-A09,elementalist,環流嵐,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,25,0,3,party;enemies;allies;mechanics;knowledge,,,,
-V2-elementalist-A10,elementalist,精霊の侵食,debuff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,0,party;allies;mechanics,,,,
+V2-elementalist-A10,elementalist,精霊の侵食,debuff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,8,0,0,party;allies;mechanics,,,,
 V2-elementalist-A11,elementalist,大瀑布,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,40,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-elementalist-A12,elementalist,属性結界,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,25,0,0,party;allies;mechanics,,,,
 V2-elementalist-P01,elementalist,場の呼応,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-elementalist-A08,,,False
@@ -226,13 +227,13 @@ V2-shrine_maiden-A04,shrine_maiden,癒し神楽,party_buff,False,検証済み：
 V2-shrine_maiden-A05,shrine_maiden,護り神楽,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,23,0,0,party;allies;mechanics,,,,
 V2-shrine_maiden-A06,shrine_maiden,清めの舞,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,3,effect-observed,,,41,allies,23,0,0,party;allies;mechanics,,,,
 V2-shrine_maiden-A07,shrine_maiden,神籬,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,25,0,0,party;allies;mechanics,,,,
-V2-shrine_maiden-A08,shrine_maiden,戒めの光,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-shrine_maiden-A08,shrine_maiden,戒めの風,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-shrine_maiden-A09,shrine_maiden,奉納の祈り,revive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ko_ally,22,0,1,party;allies;mechanics;targets,,,,
 V2-shrine_maiden-A10,shrine_maiden,災厄封じ,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,ally,14,0,0,party;allies;mechanics,,,,
 V2-shrine_maiden-A11,shrine_maiden,慈愛の神楽,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,14,0,0,party;allies;mechanics,,,,
-V2-shrine_maiden-A12,shrine_maiden,命の祓い,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,ally,16,0,0,party;allies;mechanics,,,,
+V2-shrine_maiden-A12,shrine_maiden,命の祓い,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,ally,10,0,0,party;allies;mechanics,,,,
 V2-shrine_maiden-P01,shrine_maiden,祓いの心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-shrine_maiden-A06,,,False
-V2-shrine_maiden-P02,shrine_maiden,神前の修練,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,mnd;res,,False
+V2-shrine_maiden-P02,shrine_maiden,神前の修練,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,mnd,,False
 V2-shrine_maiden-P03,shrine_maiden,巫舞の熟達,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-shrine_maiden-A01,,,False
 V2-shrine_maiden-P04,shrine_maiden,災厄予知,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,mechanics,False
 V2-shrine_maiden-P05,shrine_maiden,祝詞の響き,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,3,effect-observed,,,41,,,,0,,V2-shrine_maiden-A01,,,False
@@ -260,7 +261,7 @@ V2-dark_knight-A03,dark_knight,闇裂,attack,True,検証済み：観測した発
 V2-dark_knight-A04,dark_knight,黒血の護り,self_buff,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,7,0,0,party;allies;mechanics;targets,,,,
 V2-dark_knight-A05,dark_knight,苦痛の刃,attack,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-dark_knight-A06,dark_knight,血を鎮める,heal,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,10,0,1,party;allies;mechanics;targets,,,,
-V2-dark_knight-A07,dark_knight,奪力斬,attack,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-dark_knight-A07,dark_knight,奪力斬,attack,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,2,party;enemies;allies;mechanics;targets;knowledge,,,,
 V2-dark_knight-A08,dark_knight,深淵の一閃,attack,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,28,0,1,party;enemies;allies;mechanics;targets;knowledge,,,,
 V2-dark_knight-P01,dark_knight,血の代償,passive,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-dark_knight-A01,,,False
 V2-dark_knight-P02,dark_knight,暗契の体,passive,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,hp,,False
@@ -272,7 +273,7 @@ V2-dark_knight-P07,dark_knight,吸命の刃,passive,True,検証済み：観測�
 V2-dark_knight-P08,dark_knight,闇の威圧,passive,True,問題あり：修正・回帰試験あり,,fear condition display,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-dark_knight-U01,dark_knight,夜を呑む刃,ultimate,True,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,0,100,2,party;enemies;allies;mechanics;targets;knowledge,,,,
 V2-warrior_monk-A01,warrior_monk,祈りの息,heal,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,10,0,1,party;allies;mechanics;targets,,,,
-V2-warrior_monk-A02,warrior_monk,誓槍突き,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-warrior_monk-A02,warrior_monk,誓槍突き,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,2,party;enemies;allies;mechanics;targets;knowledge,,,,
 V2-warrior_monk-A03,warrior_monk,光槍,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-warrior_monk-A04,warrior_monk,土の印,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-warrior_monk-A05,warrior_monk,結界の祈り,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,8,0,0,party;allies;mechanics,,,,
@@ -291,7 +292,7 @@ V2-ninja-A01,ninja,影分け,self_buff,False,検証済み：観測した発動�
 V2-ninja-A02,ninja,影替わり,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,self,5,0,0,party;allies;mechanics,,,,
 V2-ninja-A03,ninja,霞斬り,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-ninja-A04,ninja,風遁,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-ninja-A05,ninja,闇遁,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-ninja-A05,ninja,霧遁,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-ninja-A06,ninja,撒き菱,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,19,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-ninja-A07,ninja,影駆け,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,7,0,0,party;allies;mechanics,,,,
 V2-ninja-A08,ninja,影刃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
@@ -302,14 +303,14 @@ V2-ninja-P04,ninja,影の守り,passive,False,未検証：専用条件で効果�
 V2-ninja-P05,ninja,疾風の追撃,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-ninja-P06,ninja,影返し,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-ninja-U01,ninja,影群乱舞,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,0,100,1,enemies;allies;mechanics;knowledge,,,,
-V2-dragoon-A01,dragoon,長槍突き,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-dragoon-A01,dragoon,長槍突き,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,8,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-dragoon-A02,dragoon,跳躍槍,jump,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,0,party;allies;mechanics,,,,
 V2-dragoon-A03,dragoon,雷槍穿ち,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-dragoon-A04,dragoon,風槍旋,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,19,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-dragoon-A05,dragoon,竜鱗割り,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-dragoon-A06,dragoon,踏み切りの呼吸,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,7,0,0,party;allies;mechanics,,,,
-V2-dragoon-A07,dragoon,槍の壁,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,11,0,0,party;allies;mechanics,,,,
-V2-dragoon-A08,dragoon,竜封じの槍,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-dragoon-A07,dragoon,柄受け,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,11,0,0,party;allies;mechanics,,,,
+V2-dragoon-A08,dragoon,封技の槍,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-dragoon-A09,dragoon,落雷突き,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-dragoon-P01,dragoon,着地の息,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-dragoon-P02,dragoon,竜槍の鍛錬,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
@@ -331,7 +332,7 @@ V2-witch-P01,witch,契約の絆,passive,False,検証済み：観測した発動�
 V2-witch-P02,witch,夜学の魔力,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,mag,,False
 V2-witch-P03,witch,闇の学理,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-witch-A03,,,False
 V2-witch-P04,witch,契約の幕,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
-V2-witch-P05,witch,災厄の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,930217,,,,0,,V2-witch-A03,,,False
+V2-witch-P05,witch,災厄の心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-witch-A03,,,False
 V2-witch-P06,witch,呪毒の学理,passive,False,一部確認：別のレベルは未検証,,,not-tested,5,effect-observed,needs dedicated passive trigger (aggregated modifier alone not proof),,41,,,,0,,V2-witch-A05,,,False
 V2-witch-P07,witch,禁忌の契約,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-witch-A01,,,False
 V2-witch-P08,witch,妖精の学理,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
@@ -387,7 +388,7 @@ V2-apothecary-P02,apothecary,毒薬の心得,passive,False,検証済み：観測
 V2-apothecary-P03,apothecary,応急判断,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-apothecary-P04,apothecary,薬効節約,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-apothecary-A01,,,False
 V2-apothecary-P05,apothecary,先回りの処方,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-apothecary-A04,,,False
-V2-apothecary-P06,apothecary,劇毒の専門家,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-apothecary-A06,,,False
+V2-apothecary-P06,apothecary,劇毒の専門家,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-apothecary-A05,,,False
 V2-apothecary-P07,apothecary,薬毒の知識,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-apothecary-U01,apothecary,万全の処方,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,allies,0,100,6,party;allies;mechanics;targets,,,,
 V2-gladiator-A01,gladiator,決闘の指名,debuff,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,8,0,0,party;enemies;allies;mechanics,,,,
@@ -400,7 +401,7 @@ V2-gladiator-A07,gladiator,間合いの支配,self_buff,False,検証済み：観
 V2-gladiator-A08,gladiator,勝負の一太刀,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-gladiator-A09,gladiator,盾返し,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,10,0,0,party;allies;mechanics,,,,
 V2-gladiator-P01,gladiator,一対の心得,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
-V2-gladiator-P02,gladiator,競技の基礎,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,hp;def,,False
+V2-gladiator-P02,gladiator,競技の基礎,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,def,,True
 V2-gladiator-P03,gladiator,反撃の手並み,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-gladiator-P04,gladiator,外敵への警戒,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-gladiator-P05,gladiator,身かわし返し,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
@@ -418,7 +419,7 @@ V2-assassin-A07,assassin,影潜み,self_buff,False,検証済み：観測した�
 V2-assassin-A08,assassin,虚突き,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-assassin-P01,assassin,隙の読み,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-assassin-P02,assassin,影歩きの基礎,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,dex;spd;evasion,,True
-V2-assassin-P03,assassin,不意を突く,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
+V2-assassin-P03,assassin,不意を突く,passive,False,一部確認：別のレベルは未検証,,,not-tested,5,effect-observed,needs dedicated passive trigger (aggregated modifier alone not proof),,930217,,,,0,,V2-assassin-A05,,,False
 V2-assassin-P04,assassin,傷痕の見識,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-assassin-P05,assassin,異常の心得,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-assassin-P06,assassin,毒術の心得,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
@@ -469,21 +470,21 @@ V2-executioner-P01,executioner,終末の嗅覚,passive,False,未検証：専用�
 V2-executioner-P02,executioner,断頭の技,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-executioner-P03,executioner,血痕を追う,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-executioner-P04,executioner,仕留めの余熱,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
-V2-executioner-P05,executioner,死神の鎌,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,930217,,,,0,,V2-executioner-A02,,,False
+V2-executioner-P05,executioner,死神の鎌,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-executioner-A02,,,False
 V2-executioner-P06,executioner,血の追撃,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-executioner-P07,executioner,巨躯狩り,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-executioner-U01,executioner,終焉の裁断,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,0,100,1,enemies;allies;mechanics;knowledge,,,,
 V2-pirate-A01,pirate,斬り込み,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-pirate-A02,pirate,先陣の号令,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,17,0,0,party;allies;mechanics,,,,
 V2-pirate-A03,pirate,水際の刃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-pirate-A04,pirate,威嚇の砲声,status,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemies,17,0,0,party;enemies;allies;mechanics,,,,
+V2-pirate-A04,pirate,威嚇の号砲,status,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemies,17,0,0,party;enemies;allies;mechanics,,,,
 V2-pirate-A05,pirate,押し込み,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-pirate-A06,pirate,船上の足さばき,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,7,0,0,party;allies;mechanics,,,,
 V2-pirate-A07,pirate,旗砕き,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-pirate-A08,pirate,怒濤斬,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,25,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-pirate-A09,pirate,氷潮斬,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-pirate-P01,pirate,勝鬨の余勢,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
-V2-pirate-P02,pirate,海賊の腕力,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,hp;str,,True
+V2-pirate-P02,pirate,海賊の腕力,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,str,,True
 V2-pirate-P03,pirate,先駆けの心得,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-pirate-P04,pirate,海風の備え,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-pirate-P05,pirate,押せ押せの心得,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
@@ -595,7 +596,7 @@ V2-necromancer-A02,necromancer,亡霊招来,self_buff,False,検証済み：観�
 V2-necromancer-A03,necromancer,霊吸,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,2,party;enemies;allies;mechanics;targets;knowledge,,,,
 V2-necromancer-A04,necromancer,冥火,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,25,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-necromancer-A05,necromancer,魂喰い,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-necromancer-A06,necromancer,亡霊の手,status,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,5,0,0,party;enemies;allies;mechanics,,,,
+V2-necromancer-A06,necromancer,亡霊の手,status,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,5,0,0,party;allies;mechanics,,,,
 V2-necromancer-A07,necromancer,霊障,status,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,13,0,0,party;allies;mechanics,,,,
 V2-necromancer-A08,necromancer,霊衣,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,11,0,0,party;allies;mechanics,,,,
 V2-necromancer-A09,necromancer,魂の奔流,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,40,0,3,party;enemies;allies;mechanics,,,,
@@ -616,7 +617,7 @@ V2-astrologer-A06,astrologer,星読みの加速,ally_buff,False,検証済み：�
 V2-astrologer-A07,astrologer,星路変更,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,5,0,0,party;allies;shared,,,,
 V2-astrologer-A08,astrologer,星の導き,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,8,0,0,party;allies;mechanics,,,,
 V2-astrologer-A09,astrologer,天球群,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,46,0,0,party;allies;mechanics;shared,,,,
-V2-astrologer-P01,astrologer,先見,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
+V2-astrologer-P01,astrologer,先見,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-astrologer-A01,,,False
 V2-astrologer-P02,astrologer,星術の基礎,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,mag,,True
 V2-astrologer-P03,astrologer,予兆の精度,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-astrologer-A01,,,False
 V2-astrologer-P04,astrologer,星の余光,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-astrologer-A02,,,False
@@ -628,7 +629,7 @@ V2-beastmaster-A02,beastmaster,鞭打ち,attack,False,検証済み：観測し�
 V2-beastmaster-A03,beastmaster,獣牙指示,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-beastmaster-A04,beastmaster,風牙指示,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-beastmaster-A05,beastmaster,かばえ,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,ally,10,0,0,party;allies;mechanics,,,,
-V2-beastmaster-A06,beastmaster,獣の手当て,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,10,0,0,party;allies;mechanics,,,,
+V2-beastmaster-A06,beastmaster,獣の手当て,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,8,0,0,party;allies;mechanics,,,,
 V2-beastmaster-A07,beastmaster,連携襲撃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-beastmaster-A08,beastmaster,獣の咆哮,status,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemies,17,0,0,party;enemies;allies;mechanics,,,,
 V2-beastmaster-A09,beastmaster,猛獣突撃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,28,0,1,party;enemies;allies;mechanics;knowledge,,,,
@@ -636,7 +637,7 @@ V2-beastmaster-P01,beastmaster,指揮の絆,passive,False,検証済み：観測�
 V2-beastmaster-P02,beastmaster,剛力の鍛錬,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,str,,True
 V2-beastmaster-P03,beastmaster,獣の頑健,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-beastmaster-A01,,,False
 V2-beastmaster-P04,beastmaster,庇護の訓練,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
-V2-beastmaster-P05,beastmaster,威嚇連携,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,2027,,,,0,,V2-beastmaster-A03,,,False
+V2-beastmaster-P05,beastmaster,威嚇連携,passive,False,未検証：専用条件で効果未観測,,,not-tested,1,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-beastmaster-P06,beastmaster,共闘の心得,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-beastmaster-P07,beastmaster,鞭術の心得,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-beastmaster-U01,beastmaster,獣王の共闘,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,0,100,1,enemies;allies;mechanics;knowledge,,,,
@@ -645,7 +646,7 @@ V2-merchant-A02,merchant,魔力の融通,ally_buff,True,検証済み：観測し
 V2-merchant-A03,merchant,節約の助言,ally_buff,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,8,0,0,party;allies;mechanics,,,,
 V2-merchant-A04,merchant,節制の契約,party_buff,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,19,0,0,party;allies;mechanics,,,,
 V2-merchant-A05,merchant,魔力の蓄え,ally_buff,True,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,ally,5,0,0,party;allies;mechanics,,,,
-V2-merchant-A06,merchant,自衛の一撃,attack,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-merchant-A06,merchant,自衛の一撃,attack,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,8,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-merchant-A07,merchant,一斉補給,party_buff,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,17,0,0,party;allies;mechanics;targets;shared,,,,
 V2-merchant-P01,merchant,補給心得,passive,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-merchant-A01,,,False
 V2-merchant-P02,merchant,豊富な備え,passive,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,mp,shared,False
@@ -727,14 +728,14 @@ V2-machinist-A07,machinist,現地整備,ally_buff,True,検証済み：観測し�
 V2-machinist-A08,machinist,過負荷起動,self_buff,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,8,0,0,party;allies;mechanics,,,,
 V2-machinist-A09,machinist,自爆撤収,attack,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,31,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-machinist-P01,machinist,熟練整備,passive,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-machinist-A07,,,False
-V2-machinist-P02,machinist,重鎚の心得,passive,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,2027,,,,0,,V2-machinist-A05,,,False
+V2-machinist-P02,machinist,重鎚の心得,passive,True,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-machinist-P03,machinist,省燃費機構,passive,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-machinist-A01,,,False
 V2-machinist-P04,machinist,援護改造,passive,True,一部確認：専用Lv1テストで発動または効果を観測,matched automatic volley on round start,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-machinist-P05,machinist,弱点照準,passive,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-machinist-A06,,,False
 V2-machinist-P06,machinist,過負荷制御,passive,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-machinist-A08,,,False
 V2-machinist-P07,machinist,機構解析,passive,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-machinist-U01,machinist,総力起動,ultimate,True,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemies,0,100,3,enemies;allies;mechanics;knowledge,,,,
-V2-archaeologist-A01,archaeologist,現地鑑定,debuff,True,問題あり：修正・回帰試験あり,,scan result log,effect-observed,1,effect-observed,,,41,enemy,5,0,0,party;allies;mechanics;knowledge,,,,
+V2-archaeologist-A01,archaeologist,現地鑑定,debuff,True,問題あり：修正・回帰試験あり,,scan result log,effect-observed,1,effect-observed,,,41,enemy,7,0,0,party;allies;mechanics;knowledge,,,,
 V2-archaeologist-A02,archaeologist,精密鑑定,debuff,True,問題あり：修正・回帰試験あり,,scan result log,effect-observed,1,effect-observed,,,41,enemy,5,0,0,party;allies;mechanics;knowledge,,,,
 V2-archaeologist-A03,archaeologist,遺物光線,attack,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-archaeologist-A04,archaeologist,遺物の障壁,ally_buff,True,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,10,0,0,party;allies;mechanics,,,,
@@ -759,7 +760,7 @@ V2-hero-A07,hero,仲間の立て直し,revive,False,検証済み：観測した�
 V2-hero-A08,hero,逆境突破,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-hero-A09,hero,英雄の護り,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,19,0,0,party;allies;mechanics,,,,
 V2-hero-P01,hero,先陣の心,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
-V2-hero-P02,hero,英雄の鍛錬,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,hp;str,,True
+V2-hero-P02,hero,英雄の鍛錬,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,str;res,,True
 V2-hero-P03,hero,守る覚悟,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-hero-P04,hero,不屈の灯,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-hero-P05,hero,希望の継承,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
@@ -782,7 +783,7 @@ V2-demon_lord-P05,demon_lord,闇炎の耐性,passive,False,未検証：専用条
 V2-demon_lord-P06,demon_lord,禁断の権能,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-demon_lord-A01,,,False
 V2-demon_lord-U01,demon_lord,魔王降臨,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,self,0,100,0,allies;mechanics,,,,
 V2-sword_saint-A01,sword_saint,一文字,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-sword_saint-A02,sword_saint,返し刃,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,10,0,0,party;allies;mechanics,,,,
+V2-sword_saint-A02,sword_saint,返し刃,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,8,0,0,party;allies;mechanics,,,,
 V2-sword_saint-A03,sword_saint,速断,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-sword_saint-A04,sword_saint,呼吸の間,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,7,0,0,party;allies;mechanics,,,,
 V2-sword_saint-A05,sword_saint,盾割り,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
@@ -791,24 +792,24 @@ V2-sword_saint-A07,sword_saint,二段斬り,attack,False,検証済み：観測�
 V2-sword_saint-A08,sword_saint,無心の備え,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,11,0,0,party;allies;mechanics,,,,
 V2-sword_saint-A09,sword_saint,三昧の太刀,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-sword_saint-P01,sword_saint,継続の刃,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
-V2-sword_saint-P02,sword_saint,剣の修練,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
+V2-sword_saint-P02,sword_saint,剣の修練,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-sword_saint-P03,sword_saint,省力の型,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-sword_saint-P04,sword_saint,研ぎ澄む目,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-sword_saint-P05,sword_saint,備えの残心,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-sword_saint-P06,sword_saint,二刀流マスター,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-sword_saint-P07,sword_saint,無技の極致,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,,,True
 V2-sword_saint-U01,sword_saint,無双の極意,ultimate,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,enemy,0,100,1,enemies;allies;mechanics;knowledge,,,,
-V2-sage-A01,sage,六元素の基礎,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-sage-A01,sage,六元素の基礎,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-sage-A02,sage,無彩の術,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-sage-A03,sage,転じる術,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,13,0,1,party;enemies;allies;mechanics;knowledge,,,,
+V2-sage-A03,sage,転じる術,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,16,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-sage-A04,sage,複合詠唱,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,19,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-sage-A05,sage,術式の防護,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,10,0,0,party;allies;mechanics,,,,
+V2-sage-A05,sage,術式の防護,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,8,0,0,party;allies;mechanics,,,,
 V2-sage-A06,sage,魔力整流,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,self,8,0,0,party;allies;mechanics,,,,
 V2-sage-A07,sage,術式転換,self_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,self,7,0,0,party;allies;mechanics,,,,
 V2-sage-A08,sage,複合の波,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,40,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-sage-A09,sage,高位複合術,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,28,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-sage-P01,sage,複合の定理,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
-V2-sage-P02,sage,賢知の基礎,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,mp;mag,shared,True
+V2-sage-P02,sage,賢知の基礎,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,mag;res,,True
 V2-sage-P03,sage,省略詠唱,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,V2-sage-A01,,,False
 V2-sage-P04,sage,記憶の耐性,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-sage-P05,sage,術式還元,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
@@ -821,7 +822,7 @@ V2-saint-A02,saint,守護の祈り,ally_buff,False,検証済み：観測した�
 V2-saint-A03,saint,祓魔の光,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,10,0,1,party;enemies;allies;mechanics;knowledge,,,,
 V2-saint-A04,saint,清めの手,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,1,effect-observed,,,41,ally,28,0,0,party;allies;mechanics,,,,
 V2-saint-A05,saint,聖域の癒し,heal_all,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,46,0,6,party;allies;mechanics;targets,,,,
-V2-saint-A06,saint,再生の祈り,revive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ko_ally,34,0,1,party;allies;mechanics;targets,,,,
+V2-saint-A06,saint,再起の祈り,revive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ko_ally,34,0,1,party;allies;mechanics;targets,,,,
 V2-saint-A07,saint,命の護符,ally_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,ally,23,0,0,party;allies;mechanics,,,,
 V2-saint-A08,saint,慈悲の輪,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,23,0,0,party;allies;mechanics,,,,
 V2-saint-A09,saint,大いなる救済,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,61,0,1,party;allies;mechanics;targets,,,,
@@ -841,7 +842,7 @@ V2-overlord-A06,overlord,炎の進軍,attack,False,検証済み：観測した�
 V2-overlord-A07,overlord,征討の波,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemies,40,0,3,party;enemies;allies;mechanics;knowledge,,,,
 V2-overlord-A08,overlord,進軍の盾,party_buff,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,allies,23,0,0,party;allies;mechanics,,,,
 V2-overlord-A09,overlord,覇王の一撃,attack,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,enemy,28,0,1,party;enemies;allies;mechanics;knowledge,,,,
-V2-overlord-P01,overlord,覇王の武練,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,hp;str,,True
+V2-overlord-P01,overlord,覇王の武練,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,,str;def,,True
 V2-overlord-P02,overlord,統率の眼,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
 V2-overlord-P03,overlord,王者の堅陣,passive,False,検証済み：観測した発動または効果のみ,,,effect-observed,5,effect-observed,,,41,,,,0,,enemy attack against the bearer,,,False
 V2-overlord-P04,overlord,凱旋の息吹,passive,False,未検証：専用条件で効果未観測,,,not-tested,5,not-tested,needs dedicated passive trigger (aggregated modifier alone not proof),needs dedicated passive trigger (aggregated modifier alone not proof),930217,,,,0,,,,,False
