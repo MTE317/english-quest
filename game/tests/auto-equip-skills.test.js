@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
+import { trainSkill } from '../js/skill-learning.js';
 import { createNewGame } from '../js/game-state.js';
 import { learnAndEquipSkill, jobSkills, capacity } from '../js/growth.js';
 import { realGameData, MemoryStorage } from './helpers.js';
@@ -72,15 +71,20 @@ test('習得不可の場合はAP・習得・セットを変更しない', () => 
   assert.deepEqual(member, before);
 });
 
-test('習得処理の結果メッセージを更新後の画面へ渡す', () => {
-  const source = readFileSync(new URL('../js/pages/party-page.js', import.meta.url), 'utf8');
-  const start = source.indexOf('  function updateSkill(fn)'), end = source.indexOf('  function selectSkill', start);
-  const member = {}, messages = [];
-  const context = vm.createContext({ session: { update: fn => fn({ party: [member] }) }, index: 0,
-    data: {}, recoverTownParty: () => {}, job: 'warrior', selected: { id: 'warrior_A01' }, showSkills: (...args) => messages.push(args[3]) });
-  vm.runInContext(source.slice(source.indexOf('function updateParty('), source.indexOf('function renderPartyTabs(')) + source.slice(start, end), context);
-  context.updateSkill(() => '容量不足でセットできませんでした');
-  assert.equal(messages.pop(), '容量不足でセットできませんでした');
-  context.updateSkill(() => '自動でセットしました');
-  assert.equal(messages.pop(), '自動でセットしました');
+test('習得処理の結果メッセージは保存後のセットの成否に一致する', () => {
+  for (const full of [false, true]) {
+    const session = new GameSession({ storage: new MemoryStorage() });
+    const game = fresh(), member = game.party[0], skill = data.skills.get('warrior_A01');
+    member.ap = 500;
+    if (full) {
+      const ids = [...data.skills.values()].filter(s => !s.isFinal && s.kind !== 'passive' && s.cost === 1 && s.id !== skill.id)
+        .slice(0, capacity(data, member).actions).map(s => s.id);
+      member.learned = [...ids];
+      member.loadout.actions = ids;
+    }
+    assert.ok(session.startNew(game));
+    const message = trainSkill(data, session, 0, member.id, skill, 0);
+    assert.match(message, full ? /入れ替え/ : /自動セット/);
+    assert.equal(session.game.party[0].loadout.actions.includes(skill.id), !full);
+  }
 });

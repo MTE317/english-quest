@@ -1,0 +1,59 @@
+/* 仲間の切替・一覧・詳細・ダイアログはセット画面と共通。 */
+.loadout .ls-skill-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.ls-skill-actions button:last-child:nth-child(odd) { grid-column: 1/-1; }
+.quest-ui #view .sl-back { width: auto; color: var(--accent); min-height: 42px; margin: 0; }
+.sl-ap { margin-left: auto; font-size: 14px; white-space: nowrap; color: var(--accent); padding: 5px 10px; background: #101e32; border: 1px solid #967b4d; }
+.sl-job { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 8px; margin-top: 8px; }
+.sl-job select, .sl-job .sl-progress, .sl-total {
+  color: var(--text); min-width: 0; min-height: 48px; padding: 4px 9px; font-size: 14px;
+  border: 1px solid #425676; background: #15273f;
+}
+.sl-total { display: flex; align-items: center; justify-content: space-between; }
+.sl-progress .ls-head { margin: 0; font-size: 13px; }
+.sl-progress b, .sl-total b, .sl-price b { color: var(--accent); }
+.sl-progress .ls-meter { padding: 4px 0 0; }
+.sl-progress .ls-meter i { height: 7px; }
+.sl-pending { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.learning .ls-modes button { padding-inline: 1px; }
+.learning button.sl-row {
+  width: 100%; min-height: 62px; margin-bottom: 6px; padding: 8px 10px; gap: 10px;
+  text-align: left; background: #192c46; border: 1px solid #354e70;
+}
+.learning button.sl-row.selected { background: linear-gradient(105deg,#343c49,#233550); border-color: #c9a05e; }
+.sl-price { text-align: right; white-space: nowrap; }
+.loadout .sl-good { color: #85e5cb; }
+.sl-success { padding: 7px 9px; background: #123934; color: #93edcd; }
+.skill-learning-detail { display: grid; gap: 10px; overflow-wrap: anywhere; }
+.skill-learning-detail .ls-heading { gap: 12px; }
+.skill-learning-detail .ls-heading h2 { font-size: 19px; }
+.skill-learning-detail .ls-heading :is(.skill-shop-icon, img) { width: 43px; height: 43px; flex-basis: 43px; }
+.loadout .skill-learning-detail p { margin: 0; line-height: 1.6; white-space: pre-line; }
+.skill-learning-meta { display: flex; text-align: center; background: #102139; border: 1px solid #334c69; }
+.skill-learning-meta > div { flex: 1; padding: 7px 3px; }
+.skill-learning-meta > div + div { border-left: 1px solid #334c69; }
+.sl-rules { font-size: 13px; }
+.sl-rules .ls-head { margin: 4px 0; }
+.sl-pay { justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 10px; gap: 12px; margin: 0; }
+.sl-pay b:first-child { margin-left: auto; }
+.sl-forecast { margin: 0; font-size: 13px; }
+.sl-forecast button { padding: 4px 6px; font-size: 13px; }
+.skill-learning-detail .ls-buttons { margin-top: 0; }
+.loadout .skill-learning-detail .ls-buttons button { min-height: 48px; }
+.loadout .skill-learning-detail .ls-buttons .primary { flex: 2.4; }
+.loadout .skill-learning-detail .sl-link { margin: 0 auto; }
+@media (max-width: 759px) {
+  #view:has(.learning) .equipment-banner > div { flex-wrap: wrap; gap: 2px 6px; }
+  .sl-job select { font-size: 15px; padding: 4px; }
+  .sl-progress .ls-head, .sl-job .sl-total { font-size: 12px; }
+  .sl-job .sl-total { flex-direction: column; }
+  .learning .sl-row small { font-size: 11px; }
+  .learning button.sl-row { padding: 6px 8px; gap: 7px; }
+  .sl-ap { padding: 4px 7px; }
+}
+@media (max-width: 360px) {
+  .sl-job { gap: 5px; }
+  .sl-job .sl-progress { padding-inline: 4px; }
+  .learning .ls-modes button { font-size: 13px; }
+  .learning .ls-checks label { font-size: 11px; }
+  .skill-learning-meta small { font-size: 11px; }
+}

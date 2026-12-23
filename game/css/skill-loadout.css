@@ -1,4 +1,4 @@
-/* セット画面だけは六人と一覧を一度に見渡せる幅にする。 */
+/* 習得・セット画面は六人と一覧を一度に見渡せる幅にする。 */
 .quest-ui .app:has(.loadout) { max-width: 1024px; }
 .quest-ui[data-page='party'] #view:has(.loadout) .party-member-switch {
   grid-template-columns: repeat(6, minmax(0,1fr)); gap: 4px; margin: 8px 0;

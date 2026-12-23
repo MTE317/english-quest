@@ -72,7 +72,7 @@ for (const skillMode of ['learn', 'set']) {
       vm.runInContext(source.slice(start, end), context);
       const options = custom ? { skillMode, onSkillLearn: () => show('custom-learn'), onSkillSet: () => show('custom-set') } : { skillMode };
       const nav = context.memberNavigation(0, 'skills', undefined, options);
-      const tabs = allNodes(nav).filter(n => n.tag === 'button' && ['習得', 'セット'].includes(n.children[0]));
+      const tabs = allNodes(nav).filter(n => n.tag === 'button' && ['習得・強化', 'セット'].includes(n.children[0]));
       assert.equal(tabs.length, 2);
       const current = tabs[skillMode === 'learn' ? 0 : 1];
       current.attrs.onclick();

@@ -88,9 +88,11 @@ export function refreshUltimateTraining(data, member, skill) {
   const learned = jobSkills(data, skill.job, member).filter(candidate => !candidate.isFinal && isLearned(member, candidate));
   const invested = learned.reduce((total, candidate) => total + candidate.apToLearn + candidate.effect.levels
     .slice(0, learnedSkillLevel(member, candidate) - 1).reduce((cost, level) => cost + level.ap, 0), 0);
-  const hasBothKinds = learned.some(candidate => candidate.kind === 'passive') && learned.some(candidate => candidate.kind !== 'passive');
+  const hasPassive = learned.some(candidate => candidate.kind === 'passive');
+  const hasActive = learned.some(candidate => candidate.kind !== 'passive');
   return {
-    met: invested >= minimumAp && learned.length >= minimumSkills && hasBothKinds,
+    invested, minimumAp, count: learned.length, minimumSkills, hasActive, hasPassive,
+    met: invested >= minimumAp && learned.length >= minimumSkills && hasActive && hasPassive,
     text: `${data.jobsById.get(skill.job).name}の技能にAP ${invested}/${minimumAp}・アクティブとパッシブを含む${minimumSkills}種（${learned.length}種修得）`,
   };
 }

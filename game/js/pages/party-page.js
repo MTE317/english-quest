@@ -1,6 +1,7 @@
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
-import { skillUpgradeView } from '../ui/skill-upgrade.js?v=frostoria-2';
+import { learningView } from '../ui/skill-learning-view.js?v=arcadia-1';
+import { learningState } from '../skill-learning.js?v=learning-1';
 import { openSkillDetails } from '../ui/skill-details.js?v=frostoria-2';
 import { loadoutView } from '../ui/skill-loadout-view.js?v=arcadia-1';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=gear12-1';
@@ -14,7 +15,6 @@ import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStat
 import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
 import { storageView } from '../ui/storage-view.js?v=personal-temple-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=arcadia-1';
 import { GameSession } from '../save.js?v=save-v5-2';
@@ -24,17 +24,14 @@ import {
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
 } from '../character.js?v=gear12-1';
 import {
-  availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill,
-  isJobMastered,
-  skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
+  availableJobs, effectiveSkill, skillWeaponBlock,
 } from '../growth.js?v=gear12-1';
-import { skillMp } from '../battle.js?v=arcadia-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=frostoria-2';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=frostoria-2';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 
-import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=gear12-1';
+import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=gear12-1';
 
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
@@ -42,7 +39,6 @@ import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';
-import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=gear12-1';
 import { skillRefreshJobGrades } from '../skill-refresh.js';
 
 const view = document.getElementById('view');
@@ -51,7 +47,7 @@ const session = new GameSession();
 installGameShell('party', session);
 session.installAutoSave(window);
 let data;
-const skillCategoryOpen = new Map();
+const learningStates = new Map();
 const storageSelection = {};
 const equipmentSelection = new Map();
 const partyNavigation = document.getElementById('party-navigation');
@@ -174,6 +170,7 @@ function showCreate() {
         const firstParty = !session.game?.party;
         const party = specs.map((m, i) => ({ ...m, name: m.name.trim() || `${i + 1}人目` }));
         if (!session.startNew(createNewGame(data, party))) { alert(session.loadError ?? 'セーブを確認できません。別の画面を閉じ、再読み込みしてください。'); return; }
+        learningStates.clear();
         if (firstParty) return window.location.replace('index.html');
         showParty();
       } }, `この${specs.length}人で冒険をはじめる`),
@@ -220,12 +217,12 @@ function gearLabel(gear, member) {
 
 const slotIcons = { weapon: '⚔', offhand: '†', accessory1: '✦', accessory2: '✧' };
 
-function memberBanner(member, { compact = false } = {}) {
+function memberBanner(member, { compact = false, ap } = {}) {
   return el('div', { class: `equipment-banner${compact ? ' equipment-banner-compact' : ''}` },
     el('span', { class: 'equipment-portrait', 'aria-hidden': 'true' }, portraitIcon(member.icon, { small: compact })),
     el('div', {}, el('strong', {}, member.name),
       el('span', { class: 'muted small' }, jobName(member.job)),
-      el('span', { class: 'member-level small' }, `Lv ${member.lv}`)));
+      el('span', { class: 'member-level small' }, `Lv ${member.lv}`)), ap);
 }
 
 /** 詳細画面からも、一覧と同じ並びのまま全員を選べる。 */
@@ -256,19 +253,19 @@ function switchSkillTab(show, selector = '.member-skill-tabs [aria-pressed="true
 }
 
 function memberNavigation(index, active, switchMember, {
-  skillMode = 'learn', onSkillLearn = () => showSkills(index), onSkillSet = () => showLoadout(index),
+  skillMode = 'learn', ap, onSkillLearn = () => showSkills(index), onSkillSet = () => showLoadout(index),
 } = {}) {
   return [
     el('button', { class: 'ghost', onclick: showParty }, '← パーティーの一覧へ'),
     memberSwitcher(index, switchMember ?? (next => showMember(next, active))),
-    memberBanner(session.game.party[index]),
+    memberBanner(session.game.party[index], { ap }),
     el('div', { class: 'member-main-tabs', role: 'group', 'aria-label': 'キャラクターのメニュー' },
       [['skills', 'スキル'], ['equipment', '装備'], ['abilities', '能力']].map(([id, title]) =>
         el('button', { type: 'button', 'aria-pressed': String(active === id),
           onclick: () => { if (active !== id) switchMemberTab(index, id); } }, title))),
     active === 'skills' ? el('div', { class: 'member-skill-tabs', role: 'group', 'aria-label': 'スキルのメニュー' },
       el('button', { type: 'button', 'aria-pressed': String(skillMode === 'learn'),
-        onclick: () => { if (skillMode !== 'learn') switchSkillTab(onSkillLearn); } }, '習得'),
+        onclick: () => { if (skillMode !== 'learn') switchSkillTab(onSkillLearn); } }, '習得・強化'),
       el('button', { type: 'button', 'aria-pressed': String(skillMode === 'set'),
         onclick: () => { if (skillMode !== 'set') switchSkillTab(onSkillSet); } }, 'セット')) : null,
   ];
@@ -493,10 +490,6 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
   window.scrollTo(0, scroll ? 0 : scrollY);
 }
 
-function skillIcon(skill, member) {
-  return renderSkillIcon(data, skill, member);
-}
-
 function shieldSkillStatus(member, passiveOnly = false) {
   const ids = passiveOnly ? member.loadout?.passives ?? [] : [...(member.loadout?.actions ?? []), ...(member.loadout?.passives ?? [])];
   const skills = ids.map(id => data.skills.get(id)).filter(s => s?.effect?.offhand_types || s?.effect?.shield_bonus);
@@ -516,147 +509,67 @@ function skillDetailsButton(member, skill) {
 }
 
 // ---------------- スキル装備・取り外し ----------------
-function showLoadout(index, kind = 'actions', selected, browsing = false, states = new Map()) {
+function showLoadout(index, kind = 'actions', selected, browsing = false, states = new Map(), returnToLearn = null) {
   const key = session.game.party[index].id + ':' + kind;
   const state = states.get(key) ?? { kind, filters: {}, selected };
   states.set(key, state);
   state.learned = browsing;
   state.outgoing = null;
+  const train = skill => {
+    const y = window.scrollY;
+    showSkills(index, skill, () => {
+      showLoadout(index, kind, state.selected, state.learned, states, returnToLearn);
+      window.scrollTo(0, y);
+    });
+  };
   const switchKind = next => switchSkillTab(
-    () => showLoadout(index, next, null, state.learned, states),
+    () => showLoadout(index, next, null, state.learned, states, returnToLearn),
     '.skill-loadout-tabs [aria-selected="true"]');
   render(view,
     memberNavigation(index, 'skills', next => showLoadout(next, kind, null, state.learned, states), {
       skillMode: 'set',
-      onSkillLearn: () => showSkills(index, data.skills.get(state.selected)?.job, state.selected),
+      onSkillLearn: () => showSkills(index),
     }),
-    loadoutView(data, session, index, state, { detailsButton: skillDetailsButton, jobName, switchKind }));
+    returnToLearn ? el('button', { class: 'ghost sl-back', onclick: returnToLearn }, '‹ 習得・強化に戻る') : null,
+    loadoutView(data, session, index, state, { detailsButton: skillDetailsButton, jobName, switchKind, onTrain: train }));
 }
 
-// ---------------- スキルツリー ----------------
-function showSkills(index, jobId, skillId, message = '') {
+// ---------------- スキル習得・強化 ----------------
+function showSkills(index, focus, returnToSet) {
   const member = session.game.party[index];
   const refund = member.commonPassiveRefund;
-  const jobs = [member.job, ...(member.visitedJobs ?? []).filter((id) => id !== member.job && data.jobsById.has(id))];
-  const job = jobs.includes(jobId) ? jobId : member.job;
-  const jobBranches = jobPaths(data, job, member);
-  const jobSkills = [...jobBranches.values()].flat();
-  const basic = jobSkills.every(skill=>skill.effect.master);
-  let paths = basic ? SKILL_CATEGORIES.map(name => [name, []]) : [...jobBranches.entries()];
-  if (basic) for (const skill of jobSkills) {
-    paths.find(([name]) => name === skillCategory(skill))[1].push(skill);
-  }
-  if (basic) paths = paths.filter(([, skills]) => skills.length);
-
-  const skills = paths.flatMap(([, branch]) => branch);
-  let selected = skills.find((skill) => skill.id === skillId) ?? skills[0];
-  const detail = el('section', { class: 'shop-detail skill-shop-detail skill-learning-detail', 'aria-label': '選んだスキル' });
-  const nodes = new Map();
-
-  function updateSkill(fn) {
-    try {
-      let result;
-      updateParty((game) => { result = fn(game.party[index]); });
-      showSkills(index, job, selected.id, typeof result === 'string' ? result : '');
-    } catch (error) {
-      showSkills(index, job, selected.id, error.message);
-    }
-  }
-
-  // 習得・強化の操作を詳細カード右下の小さなフッターに集約する。
-  function learningFooter({ skill, ap, costLabel = '習得', label = '覚える', reason = '', status, onAction }) {
-    const blocked = session.inDungeon ? '遠征中は習得・強化できません。' : reason;
-    const state = status || (blocked ? (session.inDungeon ? '遠征中' : /^AP/.test(blocked) ? 'AP不足' : '条件未達') : '');
-    return [
-      !status && blocked ? el('p', { class: 'small muted skill-learning-note' }, blocked) : null,
-      el('div', { class: 'skill-learning-footer' },
-        ap != null ? el('span', { class: 'small muted skill-learning-cost' }, `${costLabel} AP ${ap}`) : null,
-        el('div', { class: 'skill-learning-actions' },
-          skillDetailsButton(member, skill),
-          state ? el('span', { class: `skill-learning-state${status ? ' learned' : ''}` }, state)
-            : el('button', { type: 'button', class: 'primary skill-learning-action',
-              'aria-label': `${label}（AP ${ap}）`, onclick: onAction }, label))),
-    ];
-  }
-
-  function selectSkill(skill) {
-    selected = skill;
-    for (const [id, node] of nodes) node.setAttribute('aria-pressed', String(id === skill.id));
-    const learned = isLearned(member, skill);
-    const learnReason = learnBlock(data, member, skill);
-    const upgradeReason = upgradeSkillBlock(data, member, skill);
-    const level = learnedSkillLevel(member, skill);
-    const next = skill.effect.levels?.[level - 1];
-    const effective = effectiveSkill(data, member, skill);
-    const prerequisite = prerequisiteText(data, member, skill);
-    const equipment = skillWeaponText(data, effective);
-    const mp = skill.kind === 'passive' ? null : skillMp(data, member, skill);
-    const meta = [skill.kind === 'passive' ? 'パッシブ' : skill.isFinal && mp === 0 ? null : `MP ${mp}`,
-      skillCostLabel(skill), skill.isFinal ? 'ゲージ満タンで使用' : null].filter(Boolean);
-    const hasLevels = learned && skillMaxLevel(skill) > 1;
-    render(detail,
-      el('header', { class: 'skill-learning-detail-header' }, skillIcon(skill, member),
-        el('h2', {}, `${skill.name}${hasLevels ? ` Lv${level}` : ''}`),
-        el('div', { class: 'skill-learning-meta' }, meta.map(value => el('span', {}, value)))),
-      el('p', { class: 'skill-shop-effect' }, skillSummary(data, effective, level)),
-      prerequisite !== 'なし' ? el('p', { class: 'small muted skill-learning-note' }, `前提：${prerequisite}`) : null,
-      equipment !== '条件なし' ? el('p', { class: 'small muted skill-learning-note' }, `装備条件：${equipment}`) : null,
-      hasLevels ? el('section', { class: 'skill-learning-upgrade' },
-        el('p', { class: 'small muted' }, `習得Lv ${level}/${skillMaxLevel(skill)}（習得済みの最高Lvで発動）`),
-        next ? skillUpgradeView(data, member, skill)
-          : el('p', { class: 'small muted' }, '最大Lvです。')) : null,
-      !learned ? learningFooter({ skill, ap: skill.apToLearn, reason: learnReason,
-        onAction: () => updateSkill((m) => learnAndEquipSkill(data, m, skill.id)) })
-        : next ? learningFooter({ skill, ap: next.ap, costLabel: '強化', label: `Lv${level + 1}へ強化`, reason: upgradeReason,
-          onAction: () => updateSkill((m) => upgradeSkill(data, m, skill.id)) })
-          : learningFooter({ skill, status: '習得済み' }));
-  }
-
+  const ap = el('b', { class: 'sl-ap', 'aria-live': 'polite' });
+  const state = focus ? learningState(member, focus) : learningStates.get(member.id) ?? learningState(member);
+  if (!focus) learningStates.set(member.id, state);
+  const openSet = skill => {
+    if (returnToSet && focus?.id === skill.id) return returnToSet();
+    const y = window.scrollY;
+    const back = () => {
+      showSkills(index);
+      window.scrollTo(0, y);
+    };
+    showLoadout(index, skillLoadoutKind(skill), skill.id, !isSkillEquipped(session.game.party[index], skill), new Map(), back);
+    const row = view.querySelector('.ls-row.selected');
+    row?.scrollIntoView({ block: 'nearest' });
+    if (window.matchMedia('(max-width: 759px)').matches) row?.querySelector('.ls-pick')?.click();
+  };
   render(view,
     memberNavigation(index, 'skills', next => showSkills(next), {
-      onSkillSet: () => showLoadout(index, skillLoadoutKind(selected ?? {}), selected?.id),
+      ap, onSkillSet: () => showLoadout(index, state.kind, state.selected),
     }),
-    el('div', { class: 'skill-learning-heading' },
-      el('h2', {}, 'スキル習得・強化'),
-      el('span', { class: 'skill-learning-ap' }, `残りAP ${availableAp(data, member)}`)),
-    detail,
-    message ? el('p', { class: 'panel small', role: 'status' }, message) : null,
-    jobs.length > 1 ? el('label', { class: 'small' }, 'ジョブ',
-      el('select', { class: 'select', onchange: (event) => showSkills(index, event.target.value) },
-        jobs.map((id) => el('option', { value: id, selected: id === job }, jobName(id))))) : null,
-    paths.length ? el('div', { class: 'skill-learning-layout' },
-      el('div', { class: basic ? 'skill-tree skill-independent skill-learning-catalog' : 'skill-tree skill-learning-catalog' },
-      el('div', { class: 'skill-tree-root' }, jobName(job), isJobMastered(data, member, job) ? '・極めた！' : ''),
-      el('div', { class: 'skill-branches', style: `--branches:${paths.length}` },
-        paths.map(([path, branch]) => el('details', {
-          class: 'skill-category',
-          open: skillCategoryOpen.get(`${index}:${job}:${path}`) ?? false,
-          ontoggle: event => skillCategoryOpen.set(`${index}:${job}:${path}`, event.currentTarget.open),
-        },
-          el('summary', {}, path),
-          el('ol', { class: 'shop-grid skill-learning-grid' }, branch.map((skill, i) => {
-            const learned = isLearned(member, skill);
-            const equipped = isSkillEquipped(member, skill);
-            const available = !learned && !learnBlock(data, member, skill);
-            const node = el('button', { type: 'button', class: 'shop-slot skill-shop-slot', 'aria-pressed': 'false',
-              'aria-label': `${skill.name}、${equipped ? '装着中' : learned ? '習得済' : available ? '習得可' : '未習得'}、${skillCostLabel(skill)}`,
-              onclick: () => selectSkill(skill) },
-              skillIcon(skill, member),
-              el('span', { class: 'shop-slot-name' }, skill.name),
-              el('span', { class: 'shop-slot-count' }, `${learned && skillMaxLevel(skill)>1 ? `Lv${learnedSkillLevel(member, skill)}・` : ''}${skillCostLabel(skill)}`),
-              el('span', { class: `skill-node-state${equipped ? ' equipped' : ''}` },
-                equipped ? '装着中' : learned ? '習得済' : available ? '習得可' : '未習得'));
-            nodes.set(skill.id, node);
-            const linked = !basic && i > 0 && branch[i - 1].stage === skill.stage - 1;
-            return el('li', { class: linked ? 'linked' : '' }, node);
-          }))))))) : el('p', { class: 'muted' }, 'このジョブのスキルはありません。'),
+    returnToSet ? el('button', { class: 'ghost sl-back', onclick: returnToSet }, '‹ セットに戻る') : null,
+    learningView(data, session, index, state, { detailsButton: skillDetailsButton, jobName, ap, openSet }),
     refund ? el('details', { class: 'small panel' },
       el('summary', {}, `旧スキルのAP返還履歴（${refund.ap}AP）`),
       el('p', {}, '廃止した共通スキルの習得費用を返還しました。通常とパッシブの容量は各15です。'),
       refund.removed.length ? el('p', {}, `移行時に容量超過で外した技能は「${refund.removed.join('」「')}」です。習得状態は維持されています。`) : null) : null,
   );
-  if (selected) selectSkill(selected);
-  if (!jobId) window.scrollTo(0, 0);
+  if (!focus) {
+    // 縦画面でも仲間切替と候補が一緒に見える位置から始める。
+    const roster = view.querySelector('.party-member-switch');
+    const top = window.matchMedia('(max-width: 759px)').matches ? roster.offsetTop - 60 : 0;
+    window.scrollTo(0, top);
+  }
 }
 
 // ---------------- 枠を選んで付けかえる ----------------

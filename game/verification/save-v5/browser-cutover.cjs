@@ -29,25 +29,35 @@ async function checkAllJobDetails(page, warrior, state) {
       select.value = id;
       select.dispatchEvent(new Event('change', { bubbles:true }));
       if (document.querySelector('.common-passives')) throw Error('Retired common skills still visible');
-      const skills = document.querySelectorAll('.skill-category .skill-shop-slot');
-      if (!skills.length) throw Error('No skills for ' + id);
-      for (const button of skills) {
-        button.closest('details').open = true;
-        button.click();
-        document.querySelector('.skill-learning-footer .skill-details-open').click();
-        const dialog = document.querySelector('dialog.skill-details[open]');
-        const name = button.querySelector('.shop-slot-name').textContent;
-        const summary = document.querySelector('.skill-learning-detail .skill-shop-effect')?.textContent;
-        const explanation = dialog?.querySelector('.skill-details-body > p')?.textContent;
-        if (!summary || /[0-9０-９%％]/.test(summary) || summary !== explanation || /99行動|眠った敵を巻き込まない/.test(dialog.textContent))
-          throw Error(id + ' ' + name + ' ' + summary + ' / ' + explanation);
-        if (dialog?.querySelector('h2').textContent !== name || dialog.querySelectorAll('button').length !== 1 ||
-            /NaN|undefined|Infinity|強化内容/.test(dialog.textContent) ||
-            [dialog, ...dialog.querySelectorAll('div, dl')].some(node => node.scrollWidth > node.clientWidth + 1))
-          throw Error(id + ' ' + name + ' ' + dialog?.textContent);
-        dialog.querySelector('button').click();
-        count++;
+      const seen = new Set();
+      for (const kind of ['actions', 'passives', 'ultimate']) {
+        document.querySelector('[data-kind="' + kind + '"]').click();
+        for (const mode of ['learn', 'known']) {
+          document.querySelector('[data-mode="' + mode + '"]').click();
+          for (const button of document.querySelectorAll('.sl-row')) {
+            button.click();
+            const sheet = document.querySelector('dialog[open] .sl-sheet');
+            const card = sheet ?? document.querySelector('.learning .ls-detail');
+            card.querySelector('.skill-details-open').click();
+            const dialog = document.querySelector('dialog.skill-details[open]');
+            const name = button.querySelector('.ls-name b').textContent;
+            const summary = card.querySelector('.skill-shop-effect')?.textContent;
+            const explanation = dialog?.querySelector('.skill-details-body > p')?.textContent;
+            if (!summary || /[0-9０-９%％]/.test(summary) || summary !== explanation || /99行動|眠った敵を巻き込まない/.test(dialog.textContent))
+              throw Error(id + ' ' + name + ' ' + summary + ' / ' + explanation);
+            if (dialog?.querySelector('h2').textContent !== name || dialog.querySelectorAll('button').length !== 1 ||
+                /NaN|undefined|Infinity|強化内容/.test(dialog.textContent) ||
+                [card, dialog, ...dialog.querySelectorAll('div, dl')].some(node => node.scrollWidth > node.clientWidth + 1))
+              throw Error(id + ' ' + name + ' ' + dialog?.textContent);
+            dialog.querySelector('button').click();
+            sheet?.closest('dialog').close();
+            if (seen.has(button.dataset.skill)) throw Error('Duplicate skill ' + button.dataset.skill);
+            seen.add(button.dataset.skill);
+          }
+        }
       }
+      if (!seen.size) throw Error('No skills for ' + id);
+      count += seen.size;
       // close イベントでの削除・フォーカス復帰を待つ。
       await new Promise(resolve => requestAnimationFrame(resolve));
     }
@@ -56,6 +66,75 @@ async function checkAllJobDetails(page, warrior, state) {
   assert.equal(checked, 850);
   assert.deepEqual((await state()).game.party[0], before);
   return checked;
+}
+
+// テスト用の仲間だけを容量いっぱいにして、習得から交換・強化・保存復帰までを操作する。
+async function checkLearningFlow(page, warrior, state, width) {
+  await page.evaluate(async () => {
+    const { GameSession } = await import('./js/save.js?v=save-v5-2');
+    const session = new GameSession(), m = session.game.party[0];
+    m.ap = 1000;
+    m.learned = ['warrior-A01','warrior-A04','warrior-A08','knight-A01','black_mage-A01',
+      'white_mage-A01','thief-A03','warrior-P02','warrior-P05'].map(id => 'V2-' + id);
+    m.loadout = { actions: m.learned.slice(0,7), passives: m.learned.slice(7), ultimate: [] };
+    session.save();
+  });
+  await page.reload();
+  await warrior.click();
+  const mobile = width < 760;
+  const detail = page.locator(mobile ? 'dialog[open] .sl-sheet' : '.learning .ls-detail');
+  const close = async () => { if (mobile) await page.locator('.loadout-dialog[open] > .ls-head button').click(); };
+  const learn = async id => {
+    await page.locator('[data-skill="V2-warrior-' + id + '"]').click();
+    await detail.getByRole('button', { name: /覚える/ }).click();
+  };
+  await learn('A02');
+  assert.match(await detail.innerText(), /自動セットしました/);
+  await close();
+  await learn('A03');
+  assert.match(await detail.innerText(), /入れ替えが必要/);
+  const learned = (await state()).game.party[0];
+  assert.equal(learned.ap, 860);
+  assert.ok(learned.learned.includes('V2-warrior-A03'));
+  assert.equal(learned.loadout.actions.at(-1), 'V2-warrior-A02');
+  await detail.getByRole('button', { name: '入れ替える' }).click();
+  await page.locator('.ls-choices button').first().click();
+  await page.locator('.ls-confirm .primary').click();
+  assert.equal((await state()).game.party[0].loadout.actions[0], 'V2-warrior-A03');
+  await close();
+  await page.locator('.sl-job select').selectOption('*');
+  await page.locator('[data-mode="up"]').click();
+  await page.getByLabel('装備中のみ').check();
+  const search = page.getByRole('searchbox', { name: 'スキル検索' });
+  await search.fill('旋風斬');
+  assert.equal(await page.locator('.sl-row').count(), 1);
+  await page.locator('.sl-row').click();
+  await detail.getByRole('button', { name: /Lv2へ強化/ }).click();
+  await detail.getByRole('button', { name: /Lv3へ強化/ }).click();
+  await detail.getByRole('button', { name: 'セット画面へ' }).click();
+  const info = page.locator(mobile ? '.loadout-dialog[open]' : '.ls-detail');
+  assert.match(await info.innerText(), /旋風斬 Lv3/);
+  await info.getByRole('button', { name: '強化する' }).click();
+  assert.match(await detail.innerText(), /旋風斬 Lv3/);
+  await close();
+  await page.locator('.sl-back').click();
+  await page.locator('.sl-back').click();
+  assert.equal(await search.inputValue(), '旋風斬');
+  assert.ok(await page.getByLabel('装備中のみ').isChecked());
+  await page.locator('.sl-job select').selectOption('warrior');
+  await page.locator('.sl-progress').click();
+  await page.locator('.sl-pending button').filter({hasText:'天裂き'}).click();
+  assert.equal(await detail.locator('.sl-rules .ls-head').count(), 6);
+  assert.equal(await page.locator('[data-mode="up"]').count(), 0);
+  await detail.getByRole('button', {name:/覚える/}).click();
+  await close();
+  const final = (await state()).game.party[0];
+  assert.equal(final.skillLevels['V2-warrior-A02'], 3);
+  assert.deepEqual(final.loadout.ultimate, ['V2-warrior-U01']);
+  assert.deepEqual(final.loadout.actions, ['V2-warrior-A03', ...learned.loadout.actions.slice(1)]);
+  await page.reload();
+  await warrior.waitFor();
+  assert.deepEqual((await state()).game.party[0], final);
 }
 
 (async()=>{
@@ -129,7 +208,13 @@ async function checkAllJobDetails(page, warrior, state) {
       await page.goto(base+'/game/party.html');
       const warrior=page.locator('.party-roster .roster-card').first();
       await warrior.click();
-      const detail=page.locator('.skill-learning-detail');
+      const detail=page.locator(width<760 ? 'dialog[open] .sl-sheet .skill-learning-detail' : '.ls-detail .skill-learning-detail');
+      const closeCard=async()=>{ if(width<760) await page.locator('.loadout-dialog[open] > .ls-head button').click(); };
+      const selectLearned=async()=>{
+        await page.locator('[data-mode="up"]').click();
+        await page.locator('[data-skill="V2-warrior-A01"]').click();
+      };
+      await page.locator('[data-skill="V2-warrior-A01"]').click();
       assert.match(await detail.locator('h2').innerText(),/剛断ち/);
       const open=detail.getByRole('button',{name:'詳細',exact:true});
       const modal=page.getByRole('dialog',{name:'剛断ち'});
@@ -137,7 +222,7 @@ async function checkAllJobDetails(page, warrior, state) {
       await open.click();
       assert.match(await modal.innerText(),/未習得/);
       const stats=dialog=>dialog.locator('.skill-details-values dt, .skill-details-values dd').allTextContents();
-      const initialMp=(await detail.locator('.skill-learning-meta').innerText()).match(/MP (\d+)/)[1];
+      const initialMp=(await detail.locator('.skill-learning-meta').innerText()).match(/MP\s*(\d+)/)[1];
       assert.deepEqual((await stats(modal)).slice(0,4),['基礎威力','1.2倍','消費MP',initialMp]);
       assert.doesNotMatch(await modal.innerText(),/Lv|強化内容|AP/);
       assert.equal(await modal.getByRole('button').count(),1);
@@ -152,15 +237,15 @@ async function checkAllJobDetails(page, warrior, state) {
       const values=label=>comparison.locator('.skill-compare-line').filter({hasText:label})
         .locator('span, strong').allTextContents();
       assert.deepEqual(await values('基本威力'),['基本威力※','100%','→','110%']);
-      const mp=(await detail.locator('.skill-learning-meta').innerText()).match(/MP (\d+)/)[1];
+      const mp=(await detail.locator('.skill-learning-meta').innerText()).match(/MP\s*(\d+)/)[1];
       assert.deepEqual(await values('消費MP'),['消費MP',mp,'→',mp]);
       assert.ok(await comparison.evaluate(el=>el.scrollWidth<=el.clientWidth &&
         el.getBoundingClientRect().right<=window.innerWidth && el.getBoundingClientRect().left>=0));
       // 初期20APから習得に10APを支払う。残り10APでは強化できない。
       assert.equal(beforePreview.ap,20);
       assert.equal((await state()).game.party[0].ap,10);
-      assert.equal(await detail.locator('.skill-learning-state').innerText(),'AP不足');
-      assert.equal(await detail.getByRole('button',{name:/Lv2へ強化/}).count(),0);
+      assert.match(await detail.locator('.sl-pay').innerText(),/あと5 AP/);
+      assert.ok(await detail.getByRole('button',{name:/Lv2へ強化/}).isDisabled());
       // テスト用セーブだけに不足分を加え、必要額ちょうどで強化と再読込を確認する。
       await page.evaluate(async () => {
         const { GameSession } = await import('./js/save.js?v=save-v5-2');
@@ -170,6 +255,7 @@ async function checkAllJobDetails(page, warrior, state) {
       });
       await page.reload();
       await warrior.click();
+      await selectLearned();
       await comparison.waitFor();
       const ap=(await state()).game.party[0].ap;
       assert.equal(ap,15);
@@ -177,6 +263,7 @@ async function checkAllJobDetails(page, warrior, state) {
       await detail.getByRole('heading',{name:/剛断ち Lv2/}).waitFor();
       await page.reload();
       await warrior.click();
+      await selectLearned();
       await comparison.waitFor();
       assert.deepEqual(await values('基本威力'),['基本威力※','110%','→','120%']);
       await open.click();
@@ -185,6 +272,7 @@ async function checkAllJobDetails(page, warrior, state) {
       await page.keyboard.press('Escape');
       await modal.waitFor({state:'detached'});
       assert.ok(await open.evaluate(el=>el===document.activeElement));
+      await closeCard();
       const beforeLoadout = (await state()).game.party[0];
       await page.locator('.member-skill-tabs').getByRole('button',{name:'セット'}).click();
       const pick = page.locator('.ls-pick').filter({hasText:'剛断ち'});
@@ -209,8 +297,9 @@ async function checkAllJobDetails(page, warrior, state) {
       await preview.waitFor({state:'detached'});
       assert.deepEqual((await state()).game.party[0],beforeLoadout);
       await page.locator('.member-skill-tabs').getByRole('button',{name:'習得'}).click();
-      await page.locator('.skill-category > summary').filter({hasText:/^パッシブ$/}).click();
-      await page.getByRole('button',{name:/^武芸の基礎、/}).click();
+      await page.locator('[data-kind="passives"]').click();
+      await page.locator('[data-mode="learn"]').click();
+      await page.locator('.sl-row').filter({hasText:'武芸の基礎'}).click();
       await open.click();
       const passive=page.getByRole('dialog',{name:'武芸の基礎'});
       assert.deepEqual(await stats(passive),['力','+10%','最大HP','+10%']);
@@ -235,8 +324,9 @@ async function checkAllJobDetails(page, warrior, state) {
       assert.deepEqual((await state()).game.party[0].common, []);
       const skillDetails = await checkAllJobDetails(page, warrior, state);
       assert.equal((await state()).game.party[0].ap, 50);
+      await checkLearningFlow(page, warrior, state, width);
       assert.deepEqual(errors,[]);
-      console.log(JSON.stringify({width,skillDetails,cutover:'pass',skillUpgrade:'pass',learning:'preserved',journal:'preserved',retiredMockCombat:'pass',errors}));
+      console.log(JSON.stringify({width,skillDetails,learningFlow:'pass',cutover:'pass',skillUpgrade:'pass',learning:'preserved',journal:'preserved',retiredMockCombat:'pass',errors}));
       await context.close();
     }
   } finally {await browser.close();}

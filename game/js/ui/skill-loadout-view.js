@@ -29,7 +29,7 @@ export function loadoutCategory(skill, summary) {
   return '特殊・探索';
 }
 
-function popup(title, ...children) {
+export function popup(title, ...children) {
   const dialog = el('dialog', { class: 'loadout loadout-dialog', 'aria-label': title },
     el('div', { class: 'ls-head' }, el('h2', {}, title),
       button('閉じる', () => dialog.close(), { class: 'ghost', autofocus: true })),
@@ -58,7 +58,7 @@ function preview(data, member, kind, detailsButton) {
   popup('戦闘プレビュー', el('div', { class: 'ls-scene' }, member.name, small('戦闘時の表示順')), body);
 }
 
-function exchange({ data, member, ids, incoming, outgoing, used, limit, apply }) {
+export function exchange({ data, member, ids, incoming, outgoing, used, limit, apply }) {
   const selected = new Set(outgoing ? [outgoing] : []);
   const content = el('div');
   const dialog = popup('入れ替えの確認', content);
@@ -115,7 +115,7 @@ function filterControls(filters, entries, jobName, swapping, change) {
   ];
 }
 
-export function loadoutView(data, session, index, state, { detailsButton, jobName, switchKind }) {
+export function loadoutView(data, session, index, state, { detailsButton, jobName, switchKind, onTrain }) {
   const root = el('section', { class: 'loadout', 'aria-label': 'スキルセット' });
   const kind = state.kind;
   const locked = Boolean(session.inDungeon || session.readOnly);
@@ -216,7 +216,12 @@ export function loadoutView(data, session, index, state, { detailsButton, jobNam
           passive ? null : ultimate ? fact('使用条件', 'EXゲージ満タン') : fact('消費MP', resource(s)),
           fact('装備条件', skillWeaponText(data, s))),
         !s.equipped && cost(s) > available ? el('p', { class: 'ls-gold' }, '空きが足りません。外すスキルを選んで入れ替えられます。') : null,
-        el('div', { class: 'ls-buttons' }, detailsButton(member, s.base),
+        el('div', { class: 'ls-buttons ls-skill-actions' }, detailsButton(member, s.base),
+          onTrain ? button(learnedSkillLevel(member, s) < skillMaxLevel(s) ? '強化する' : '習得画面', () => {
+            remember();
+            sheet?.close();
+            onTrain(s.base);
+          }, { class: 'ls-equip' }) : null,
           s.equipped ? [
             button('入れ替え', () => redraw({ outgoing: s.id, learned: true, selected: null, swapScroll: 0 }),
               { class: 'primary', disabled: locked }),
