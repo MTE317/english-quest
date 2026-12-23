@@ -92,7 +92,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -142,7 +142,19 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===14?{
+  assert.deepEqual(Object.fromEntries(named),region===15?{
+    map15_named_palk_spear:.05,
+    map15_named_metia_ring:.05,
+    map15_named_vila_cloak:.05,
+    map15_named_rivet_gun:.05,
+    map15_named_kaldan_bracelet:.05,
+    map15_named_carva_great_shield:.65,
+    map15_named_zorken_staff:.65,
+    map15_named_beligana_necklace:1,
+    map15_named_axion_tome:.65,
+    map15_named_verdona_hammer:.45,
+    map15_named_ignelard_sword:.65
+  }:region===14?{
     map14_named_kalda_tome:.05,
     map14_named_libna_cloak:.05,
     map14_named_ragme_bracelet:.05,
@@ -231,7 +243,9 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===14?[
+  for(const [key,floors,prize,itemId] of region===15?[
+    ['98',[3,5],68000,'map15_named_beligana_necklace']
+  ]:region===14?[
     ['90',[2,4],36000,'map14_named_lufelis_staff'],['92',[2,4],50000,'map14_named_maldia_ring']
   ]:region===13?[
     ['85',[2,4],26000,'map13_named_chronom_gun'],['89',[2,4],90000,'map13_named_orvas_scythe']
@@ -529,7 +543,7 @@ test('塩原の再登場敵は図鑑IDを共有し、危険な状態異常を持
   }
 });
 
-test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫の回復・障壁は対象の最大HPを基準に発動する', () => {
+test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫・アルケミアの回復・障壁は対象の最大HPを基準に発動する', () => {
   for (const [key, casterId, friendId, rate] of [
     ['59','map8_minel','map8_holos',.16], ['60','map8_minel','map8_krum',.16],
     ['61','map8_orvan','map8_orda',.16], ['61','map8_cavalry',null,.12],
@@ -539,7 +553,8 @@ test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫の�
     ['71','map10_mariam','map10_meitel',.18], ['72','map10_tiel','map10_arme',.18],
     ['77','map11_carne','map11_granne',.18], ['79','map11_carne','map11_gilza',.18],
     ['87','map13_ryuen','map13_valt',.16], ['90','map14_lufe','map14_veg',.16],
-    ['93','map14_erine','map14_astel',.18], ['95','map14_lamias','map14_areus',.16]
+    ['93','map14_erine','map14_astel',.18], ['95','map14_lamias','map14_areus',.16],
+    ['99','map15_nomek','map15_garne',.16], ['99','map15_axion',null,.10]
   ]) {
     const game = fresh();
     const dungeonId = worldNode(data,key).id;
@@ -1092,5 +1107,109 @@ test('禁言の書架では沈黙と封印を単体・回数制限つきで使�
   for(const {id} of hall.habitat){
     const foe=makeEnemy(live,id,{dungeonId:hall.id});
     assert.ok(foe.res>foe.def,id);
+  }
+});
+
+test('廃棄された工廠からアルケミアに入り、荒地・地炉の全出口は各最終ボスの撃破後に開く',()=>{
+  for(const [key,stone] of [['96','map_stone_16'],['97','map_stone_19']]){
+    const {session:s,storage}=begin('38');
+    clear(s);
+    const arrival=go(s,'left').stoneId;
+    assert.equal(arrival,'map_stone_15');
+    assert.deepEqual(entry(s.game,arrival),['96']);
+    enterWorldFrontier(data,s,'map15_mutant_waste',s.run.worldVisit);
+    if(key==='97'){
+      clear(s);
+      go(s,'forward');
+    }
+    const site=worldNode(data,key);
+    assert.equal(s.run.dungeonId,site.id);
+    const branches=()=>exitChoices(data,s.game,s.run).filter(e=>!e.town);
+    assert.deepEqual(branches().map(e=>[e.to,e.open]),site.exits.map(e=>[e.to,false]));
+    clear(s);
+    assert.deepEqual(branches().map(e=>[e.to,e.open]),site.exits.map(e=>[e.to,true]));
+    assert.equal(go(s,'left').stoneId,stone);
+    returnToTown(data,s);
+    const saved=new GameSession({storage});
+    assert.ok(saved.game.worldJourney.stones.includes(stone));
+    assert.deepEqual(entry(saved.game,arrival),key==='96'?['96']:['96','97']);
+  }
+});
+
+test('錬成の地炉から自律兵器工房へ直行でき、実験場経由でも同じ中枢に到達する',()=>{
+  for(const dir of ['right','forward']){
+    const {session:s}=begin('97');
+    clear(s);
+    go(s,dir);
+    if(dir==='forward'){
+      assert.equal(s.run.dungeonId,'map15_scorched_lab');
+      clear(s);
+      assert.equal(s.run.bossDefeated,false);
+      go(s,'forward');
+    }
+    assert.equal(s.run.dungeonId,'map15_automaton_works');
+    for(let f=1;f<=6;f++){
+      startNextBattle(data,s);
+      for(const foe of s.run.battle.enemies)assert.deepEqual(data.monsters.get(foe.monsterId).types,['machine']);
+      if(f===6)assert.deepEqual(s.run.battle.enemies.map(e=>e.monsterId),['map15_axion']);
+      win(s);
+    }
+    assert.equal(s.run.state,'cleared');
+  }
+});
+
+test('紅蓮の錬窯の3桁の地点キーは中ボス後の再開と踏破後のワープでも保たれる',()=>{
+  const {session,storage}=begin('96');
+  clear(session);
+  go(session,'right');
+  let s=session;
+  assert.equal(s.run.dungeonId,'map15_crimson_kiln');
+  for(let f=1;f<=8;f++){
+    startNextBattle(data,s);
+    const foes=s.run.battle.enemies;
+    if(f===4||f===8)assert.deepEqual(foes.map(e=>e.monsterId),[f===4?'map15_verdona':'map15_ignelard']);
+    win(s);
+    if(f===4){
+      s=new GameSession({storage});
+      normalizeGame(data,s.game,s.run);
+      assert.equal(s.run.floor,5);
+      assert.ok(!s.run.bossDefeated && !s.game.cleared.map15_crimson_kiln);
+    }
+  }
+  assert.equal(s.game.cleared.map15_crimson_kiln,1);
+  returnToTown(data,s);
+  const saved=new GameSession({storage});
+  const worldStoneId='map_stone_15';
+  assert.ok(entry(saved.game,worldStoneId).includes('100'));
+  startRun(data,saved,{worldStoneId,dungeonId:'map15_crimson_kiln',stoneId:'00',seed:8642});
+  assert.equal(saved.run.dungeonId,worldNode(data,'100').id);
+});
+
+test('実験場の火傷と魔力漏出は単体・回数制限付き。再登場個体は図鑑を共有し配置先の★を使う',()=>{
+  const statuses=new Set();
+  for(const {id} of worldNode(data,'98').habitat){
+    for(const skill of data.monsters.get(id).skillProfile.skills){
+      for(const a of skill.ailments??[]){
+        statuses.add(a.id);
+        assert.ok(skill.maxUses<=2 && skill.cooldown>=2 && skill.targets===1);
+      }
+    }
+  }
+  assert.deepEqual([...statuses].sort(),['burn','weaken']);
+  const pin={};
+  pinEnemyStatPreview(data,pin);
+  const live=worldDataForRun(data,pin);
+  for(const [id,keys] of [['eq3_sealed_moth',['55','96']],['map15_grana',['96','97']],
+    ['map15_barne',['97','98']],['map15_zarhe',['98','100']],['map15_valx',['99','100']]]){
+    const monsters=keys.map(key=>{
+      const n=worldNode(live,key);
+      assert.ok(live.monsters.get(id).dungeons.includes(n.id));
+      const enemy=makeEnemy(live,id,{dungeonId:n.id});
+      assert.equal(enemy.star,n.rank);
+      return enemy;
+    });
+    assert.equal(monsters[0].monsterId,monsters[1].monsterId);
+    if(id==='eq3_sealed_moth')assert.equal(monsters[0].lv,monsters[1].lv);
+    else assert.ok(monsters[1].lv>monsters[0].lv);
   }
 });
