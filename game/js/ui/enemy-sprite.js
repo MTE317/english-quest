@@ -244,6 +244,36 @@ const sprites = new Map([
   ['eq3_sealed_golem', new URL('../../assets/enemies/eq3_sealed_golem.png', import.meta.url).href],
   ['eq3_sealed_spirit', new URL('../../assets/enemies/eq3_sealed_spirit.png', import.meta.url).href],
   ['eq3_sealed_moth', new URL('../../assets/enemies/eq3_sealed_moth.png', import.meta.url).href],
+  ['map9_mirag', new URL('../../assets/enemies/map9_mirag.png', import.meta.url).href],
+  ['map9_lagoon', new URL('../../assets/enemies/map9_lagoon.png', import.meta.url).href],
+  ['map9_zephari', new URL('../../assets/enemies/map9_zephari.png', import.meta.url).href],
+  ['map9_elyua', new URL('../../assets/enemies/map9_elyua.png', import.meta.url).href],
+  ['map9_lapil', new URL('../../assets/enemies/map9_lapil.png', import.meta.url).href],
+  ['map9_rivan', new URL('../../assets/enemies/map9_rivan.png', import.meta.url).href],
+  ['map9_nork', new URL('../../assets/enemies/map9_nork.png', import.meta.url).href],
+  ['map9_varik', new URL('../../assets/enemies/map9_varik.png', import.meta.url).href],
+  ['map9_shelm', new URL('../../assets/enemies/map9_shelm.png', import.meta.url).href],
+  ['map9_aquell', new URL('../../assets/enemies/map9_aquell.png', import.meta.url).href],
+  ['map9_argon', new URL('../../assets/enemies/map9_argon.png', import.meta.url).href],
+  ['map9_legato', new URL('../../assets/enemies/map9_legato.png', import.meta.url).href],
+  ['map9_grit', new URL('../../assets/enemies/map9_grit.png', import.meta.url).href],
+  ['map9_zald', new URL('../../assets/enemies/map9_zald.png', import.meta.url).href],
+  ['map9_kappal', new URL('../../assets/enemies/map9_kappal.png', import.meta.url).href],
+  ['map9_merula', new URL('../../assets/enemies/map9_merula.png', import.meta.url).href],
+  ['map9_albar', new URL('../../assets/enemies/map9_albar.png', import.meta.url).href],
+  ['map9_shuraha', new URL('../../assets/enemies/map9_shuraha.png', import.meta.url).href],
+  ['map9_kadul', new URL('../../assets/enemies/map9_kadul.png', import.meta.url).href],
+  ['map9_nagua', new URL('../../assets/enemies/map9_nagua.png', import.meta.url).href],
+  ['map9_levim', new URL('../../assets/enemies/map9_levim.png', import.meta.url).href],
+  ['map9_marune', new URL('../../assets/enemies/map9_marune.png', import.meta.url).href],
+  ['map9_ariela', new URL('../../assets/enemies/map9_ariela.png', import.meta.url).href],
+  ['map9_barak', new URL('../../assets/enemies/map9_barak.png', import.meta.url).href],
+  ['map9_calvi', new URL('../../assets/enemies/map9_calvi.png', import.meta.url).href],
+  ['map9_ecrio', new URL('../../assets/enemies/map9_ecrio.png', import.meta.url).href],
+  ['map9_reivo', new URL('../../assets/enemies/map9_reivo.png', import.meta.url).href],
+  ['map9_aldo', new URL('../../assets/enemies/map9_aldo.png', import.meta.url).href],
+  ['map9_aqueris', new URL('../../assets/enemies/map9_aqueris.png', import.meta.url).href],
+  ['map9_spinor', new URL('../../assets/enemies/map9_spinor.png', import.meta.url).href],
   ['map8_razek', new URL('../../assets/enemies/map8_razek.png', import.meta.url).href],
   ['map8_salmo', new URL('../../assets/enemies/map8_salmo.png', import.meta.url).href],
   ['map8_sarna', new URL('../../assets/enemies/map8_sarna.png', import.meta.url).href],
@@ -343,7 +373,7 @@ export function monsterSpriteUrl(monsterId) {
 
 export function enemySpriteUrl(dungeonId, monsterId) {
   if (/^job_trial_(?:v2_)?[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
-  if (/^map[1-8]_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
+  if (/^map[1-9]_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 
@@ -371,6 +401,7 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
   map4_obsid_sord: 64, map4_flame_ignel: 64, map4_melt_volk: 64,
   map4_ridge_throm: 64, map4_den_rhodra: 64, map4_den_ohrun: 64,
   map4_bounty_ashkarn: 72, map4_bounty_obsidurn: 72, map4_bounty_stellar: 72, map4_bounty_kaized: 72,
+  map9_calvi: 72, map9_ecrio: 72, map9_reivo: 72, map9_aldo: 64, map9_aqueris: 72, map9_spinor: 72,
   map8_forno: 72, map8_salvan: 72, map8_cavalry: 64, map8_terragal: 72,
   map7_ragam: 72, map7_tirne: 72, map7_faremia: 72, map7_velgaza: 72,
   map7_molzea: 72, map7_kromil: 64, map7_micolard: 72,
@@ -394,7 +425,7 @@ export function battleEnemyArt(dungeonId, enemy) {
   const size = nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', 'data-art-size': /^map[145678]_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
+    class: 'battle-enemy-sprite', 'data-art-size': /^map[1456789]_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;

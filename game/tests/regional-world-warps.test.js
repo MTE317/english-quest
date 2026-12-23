@@ -41,7 +41,7 @@ test('旧セーブの転移石到着文を初回と再訪に分けて読み替�
   assert.equal(frontierNotice(stone), 'グランヴァルの転移石に到着した。');
 });
 
-test('公開61地点の出発一覧は最初の5地域は各9地点、氷原と樹海は各6地点、塩原は4地点、重複なし。将来のMAPは空欄', t => {
+test('公開67地点の出発一覧は最初の5地域は各9地点、氷原・樹海・群島は各6地点、塩原は4地点、重複なし。将来のMAPは空欄', t => {
   class TestNode {
     constructor(tag, text = '') { this.tag = tag; this.textContent = text; this.children = []; this.attrs = {}; }
     append(...children) { this.children.push(...children); }
@@ -66,14 +66,14 @@ test('公開61地点の出発一覧は最初の5地域は各9地点、氷原と�
   game.worldJourney.stones = stones.map(s => s.id);
   game.worldJourney.visited = nodes.map(n => n.key);
   game.worldJourney.seen = [...game.worldJourney.visited];
-  assert.equal(nodes.length, 61);
+  assert.equal(nodes.length, 67);
   const listed = [];
   for (const stone of stones) {
     const expected = regionalNodes(stone);
     const entries = worldEntries(data, game, stone.id);
     assert.deepEqual(new Set(entries.map(n => n.key)), new Set(expected.map(n => n.key)), stone.id);
     assert.equal(entries.length, expected.length, stone.id);
-    assert.equal(entries.length, stone.region <= 5 ? 9 : stone.region <= 7 ? 6 : stone.region === 8 ? 4 : 0, stone.id);
+    assert.equal(entries.length, stone.region <= 5 ? 9 : stone.region === 8 ? 4 : stone.region <= 9 ? 6 : 0, stone.id);
     listed.push(...entries.map(n => n.id));
     const view = createJourneyDeparture({data, game, selectedStone: stone.id, onStone() {}, onDungeon() {}});
     assert.doesNotMatch(view.text, /MAP|ワールドマップ|ワールドストーン/);
@@ -85,8 +85,8 @@ test('公開61地点の出発一覧は最初の5地域は各9地点、氷原と�
     const buttons = collect(view, n => n.className === 'atlas-destination');
     assert.deepEqual(buttons.map(b => b.children[0].text), entries.map(n => n.name), stone.id);
   }
-  assert.equal(listed.length, 61);
-  assert.equal(new Set(listed).size, 61);
+  assert.equal(listed.length, 67);
+  assert.equal(new Set(listed).size, 67);
 });
 
 test('MAP解放と実入場の条件を維持し、遠征中の続行入口は従来どおり', () => {

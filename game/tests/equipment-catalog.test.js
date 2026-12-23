@@ -19,7 +19,7 @@ test('公開地点の★別に現行の共通・固有装備を一度だけ登�
   const entries = rows.flatMap(row=>row.entries);
   const ids = new Set(entries.map(entry=>entry.def.id));
   assert.equal(ids.size,entries.length);
-  assert.equal(entries.filter(row=>row.def.unique).length,101);
+  assert.equal(entries.filter(row=>row.def.unique).length,113);
   assert.equal(entries.filter(row=>!row.def.unique).length,928);
   for (const id of ['gun_t2','whip_t2','scythe_t2','whip_t4','u_bulk_bark','u_baruk_cinder','starter_sword']) {
     assert.equal(ids.has(id),false,id);

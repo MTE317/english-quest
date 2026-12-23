@@ -17,13 +17,13 @@ const currentIds = new Set(current.worldRoutes.nodes.map(n=>n.id));
 const oldIds = new Set([...historical.legacyWorldRoutes.nodes,...historical.previousWorldRoutes.nodes].map(n=>n.id));
 const fresh = data => createNewGame(data,defaultPartySpecs(data));
 
-test('公開版は旧2地図20地点を登録せず、現行61地点289戦闘定義、ドロップと敵図鑑を維持',()=>{
+test('公開版は旧2地図20地点を登録せず、現行67地点317戦闘定義、ドロップと敵図鑑を維持',()=>{
   assert.equal(current.currentWorldOnly,true);
   assert.equal(historical.legacyWorldRoutes.nodes.length,13);
   assert.equal(historical.previousWorldRoutes.nodes.length,7);
   assert.equal(oldIds.size,20);
   assert.deepEqual(current.worldRoutes,historical.worldRoutes);
-  assert.equal(currentIds.size,61);
+  assert.equal(currentIds.size,67);
   assert.equal(current.dungeons.size,historical.dungeons.size-20);
   assert.equal(current.dungeonFloors.length,historical.dungeonFloors.length-66);
   assert.ok([...oldIds].every(id=>!current.dungeons.has(id)&&!current.dropTables.has(id)));
@@ -32,13 +32,13 @@ test('公開版は旧2地図20地点を登録せず、現行61地点289戦闘定
     assert.deepEqual(current.dropTables.get(id),historical.dropTables.get(id));
   }
   const rows=data=>data.dungeonFloors.filter(f=>currentIds.has(f.dungeonId));
-  assert.equal(rows(current).length,289);
+  assert.equal(rows(current).length,317);
   assert.deepEqual(rows(current),rows(historical));
   assert.deepEqual(catalogMonsters(current),catalogMonsters(historical).map(m=>({...m,dungeons:m.dungeons.filter(id=>!oldIds.has(id))})));
   assert.deepEqual(current.rewardProfiles,historical.rewardProfiles);
 });
 
-test('全289戦闘階層で同じ2 seedの編成・戦利品が一致する',()=>{
+test('全317戦闘階層で同じ2 seedの編成・戦利品が一致する',()=>{
   for(const row of current.dungeonFloors.filter(f=>currentIds.has(f.dungeonId)))for(const seed of [192,217]){
     const {dungeonId,floor,lastBattleIsBoss:boss}=row;
     const opt={boss,season:'all',elites:true};

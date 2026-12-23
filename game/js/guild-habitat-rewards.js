@@ -18,7 +18,7 @@ const RED = 'rarity_crystal_artifact';
 const RAINBOW = 'rarity_crystal_origin';
 const TRANSFER = TRANSFER_CRYSTAL_ID;
 const ORIGINAL_REGIONS = [1, 2, 3, 4, 5];
-const REGION_IDS = [...ORIGINAL_REGIONS, 6, 7, 8];
+const REGION_IDS = [...ORIGINAL_REGIONS, 6, 7, 8, 9];
 const BOOK_REWARDS = Object.freeze({
   1: { [EPIC]: 4 },
   2: { [EPIC]: 4, [GOLD]: 1 },
