@@ -1,7 +1,7 @@
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
-import { learningView } from '../ui/skill-learning-view.js?v=alchemia-1';
-import { learningState } from '../skill-learning.js?v=learning-1';
+import { learningView } from '../ui/skill-learning-view.js?v=unified-skills-1';
+import { learningState } from '../skill-learning.js?v=unified-skills-1';
 import { openSkillDetails } from '../ui/skill-details.js?v=frostoria-2';
 import { loadoutView } from '../ui/skill-loadout-view.js?v=alchemia-1';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=gear12-1';

@@ -13,7 +13,15 @@
 .sl-progress .ls-meter { padding: 4px 0 0; }
 .sl-progress .ls-meter i { height: 7px; }
 .sl-pending { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.learning .ls-modes button { padding-inline: 1px; }
+.learning .ls-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sl-title { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; row-gap: 0; }
+.sl-title small { white-space: nowrap; }
+.sl-title .sl-level { color: #f8d696; font-weight: 700; }
+.sl-equipped {
+  display: inline-block; margin-left: 6px; padding: 0 5px; color: #93edcd;
+  background: #113f38; border: 1px solid #36796c; border-radius: 4px; line-height: 1.4;
+}
+.sl-completed { flex: 2.4; color: var(--accent); text-align: center; font-size: 16px; }
 .learning button.sl-row {
   width: 100%; min-height: 62px; margin-bottom: 6px; padding: 8px 10px; gap: 10px;
   text-align: left; background: #192c46; border: 1px solid #354e70;
@@ -50,7 +58,6 @@
 @media (max-width: 360px) {
   .sl-job { gap: 5px; }
   .sl-job .sl-progress { padding-inline: 4px; }
-  .learning .ls-modes button { font-size: 13px; }
   .learning .ls-checks label { font-size: 11px; }
   .skill-learning-meta small { font-size: 11px; }
 }
