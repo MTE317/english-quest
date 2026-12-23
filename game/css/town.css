@@ -107,6 +107,19 @@ body:has(.guild-view) {
 .temple-treatment > strong { display: block; }
 .temple-job-grid { max-height: 30rem; }
 .temple-job-detail p { overflow-wrap: anywhere; }
+.temple-job-stats { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.temple-job-stats h3 { margin: 0; }
+.temple-job-stats table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.temple-job-stats th, .temple-job-stats td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.temple-job-stats th:first-child { text-align: left; }
+.temple-job-stats thead th { color: var(--muted); }
+.temple-job-stats .gain { color: #9fe1ad; }
+.temple-job-stats .loss { color: #ffad9c; }
 @media (max-width: 650px) {
   .temple-job-grid { max-height: 20rem; }
 }
