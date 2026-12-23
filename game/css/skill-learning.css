@@ -2,7 +2,6 @@
 .loadout .ls-skill-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
 .ls-skill-actions button:last-child:nth-child(odd) { grid-column: 1/-1; }
 .quest-ui #view .sl-back { width: auto; color: var(--accent); min-height: 42px; margin: 0; }
-.sl-ap { margin-left: auto; font-size: 14px; white-space: nowrap; color: var(--accent); padding: 5px 10px; background: #101e32; border: 1px solid #967b4d; }
 .sl-job { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 8px; margin-top: 8px; }
 .sl-job select, .sl-job .sl-progress, .sl-total {
   color: var(--text); min-width: 0; min-height: 48px; padding: 4px 9px; font-size: 14px;
@@ -42,13 +41,11 @@
 .loadout .skill-learning-detail .ls-buttons .primary { flex: 2.4; }
 .loadout .skill-learning-detail .sl-link { margin: 0 auto; }
 @media (max-width: 759px) {
-  #view:has(.learning) .equipment-banner > div { flex-wrap: wrap; gap: 2px 6px; }
   .sl-job select { font-size: 15px; padding: 4px; }
   .sl-progress .ls-head, .sl-job .sl-total { font-size: 12px; }
   .sl-job .sl-total { flex-direction: column; }
   .learning .sl-row small { font-size: 11px; }
   .learning button.sl-row { padding: 6px 8px; gap: 7px; }
-  .sl-ap { padding: 4px 7px; }
 }
 @media (max-width: 360px) {
   .sl-job { gap: 5px; }
