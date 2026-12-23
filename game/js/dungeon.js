@@ -21,8 +21,8 @@ import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1
 import { usesMap1Loot } from './map1-crafting.js?v=gear12-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=gear12-1';
 import { activeRewardProfile } from './monster-rewards.js?v=gear12-1';
-import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=gravis-1';
-import { explorationBonus } from './guild-habitat-rewards.js?v=gravis-1';
+import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=yggdra-1';
+import { explorationBonus } from './guild-habitat-rewards.js?v=yggdra-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -32,19 +32,19 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=gravis-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=yggdra-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=gear12-1';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=gravis-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=gravis-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=yggdra-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=yggdra-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=gear12-1';
 import { calendarOf } from './town.js?v=gear12-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=gear12-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=frostoria-2';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
-import { recordExpeditionBossXpWins, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=gravis-1';
+import { recordExpeditionBossXpWins, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=yggdra-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
 export function seededRng(obj, key = 'rng') {

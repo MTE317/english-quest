@@ -18,7 +18,7 @@ const RED = 'rarity_crystal_artifact';
 const RAINBOW = 'rarity_crystal_origin';
 const TRANSFER = TRANSFER_CRYSTAL_ID;
 const ORIGINAL_REGIONS = [1, 2, 3, 4, 5];
-const REGION_IDS = [...ORIGINAL_REGIONS, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+const REGION_IDS = [...ORIGINAL_REGIONS, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
 const BOOK_REWARDS = Object.freeze({
   1: { [EPIC]: 4 },
   2: { [EPIC]: 4, [GOLD]: 1 },
@@ -30,6 +30,8 @@ const BOOK_REWARDS = Object.freeze({
   8: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
   9: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
   10: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
+  11: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
+  12: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
 });
 const LABELS = { observe: '全モンスター観測', boss: 'ボス初討伐', complete: '全図鑑完成' };
 const MAP_LABELS = { observe: '全観測', boss: '全ボス討伐', complete: '全図鑑完成' };

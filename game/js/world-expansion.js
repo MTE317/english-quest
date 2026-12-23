@@ -1,5 +1,5 @@
 // 季節廃止後の地図に追加。旧45地点の素材・制作・過去の遠征用マスターは再構成しない。
-import { installWorldData } from './world-journey.js?v=gravis-1';
+import { installWorldData } from './world-journey.js?v=yggdra-1';
 import { registerNamedDrops } from './drop-refresh-named.js?v=gear12-1';
 import { levelBand } from './encounter-stat-preview.js?v=frostoria-2';
 import { essenceGrade, essenceGradeId } from './essence-grades.js?v=essence-refresh-1';
@@ -60,12 +60,12 @@ export function installRegion(data, config, region) {
   if (!nodes.length || nodes.some(n=>n.region !== region) || !routes.stones.some(s => s.id === entryStone && s.region === region && !s.entries.length)) {
     throw Error('追加地域の転移石が不正です');
   }
-  // 上位3帯は氷原から初登場。既存の★別配置版は変更しない。
+  // ★8〜10は氷原、★11〜12はユグドラから登場。既存の★別配置版は変更しない。
   const preview = data.encounterStatPreview;
   const active = {...preview.active};
   for (const star of new Set(nodes.map(node=>node.rank))) {
     if (active[star]) continue;
-    if (![8,9,10].includes(star)) throw Error('追加地域の★設定が不正です');
+    if (![8,9,10,11,12].includes(star)) throw Error('追加地域の★設定が不正です');
     active[star] = 1;
     preview.revisions.set(star+':1', new Map());
     preview.combat.set(star+':1', {actions:new Map()});

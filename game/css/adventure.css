@@ -417,6 +417,11 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-map16-falling-steps { --scene: url('../art/map16-falling-steps.webp'); }
 .scene-map16-shadow-depths { --scene: url('../art/map16-shadow-depths.webp'); }
 .scene-map16-reversal-gate { --scene: url('../art/map16-reversal-gate.webp'); }
+.scene-map17-sacred-garden { --scene: url('../art/map17-sacred-garden.webp'); }
+.scene-map17-wild-plains { --scene: url('../art/map17-wild-plains.webp'); }
+.scene-map17-primeval-woods { --scene: url('../art/map17-primeval-woods.webp'); }
+.scene-map17-frost-field { --scene: url('../art/map17-frost-field.webp'); }
+.scene-map17-origin-tree { --scene: url('../art/map17-origin-tree.webp'); }
 .scene-map9-drift-beach { --scene: url('../art/map9-drift-beach.webp'); }
 .scene-map9-tidal-canal { --scene: url('../art/map9-tidal-canal.webp'); }
 .scene-map9-sky-isles { --scene: url('../art/map9-sky-isles.webp'); }
@@ -497,6 +502,11 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map16-falling-steps,
   .scene-map16-shadow-depths,
   .scene-map16-reversal-gate,
+  .scene-map17-sacred-garden,
+  .scene-map17-wild-plains,
+  .scene-map17-primeval-woods,
+  .scene-map17-frost-field,
+  .scene-map17-origin-tree,
   .scene-map9-drift-beach,
   .scene-map9-tidal-canal,
   .scene-map9-sky-isles,

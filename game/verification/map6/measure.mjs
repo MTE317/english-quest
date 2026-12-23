@@ -15,7 +15,7 @@ const rules = activeWorldEnemyCombatRules(data);
 spec.jobs = defaultPartySpecs(data).map(m => m.job);
 const trials = Number(process.argv[2] ?? 32);
 assert(Number.isSafeInteger(trials) && trials > 0);
-for (const node of data.worldRoutes.nodes.filter(n=>[6,7,8,9,10,11,12,13,14,15,16].includes(n.region))) {
+for (const node of data.worldRoutes.nodes.filter(n=>[6,7,8,9,10,11,12,13,14,15,16,17].includes(n.region))) {
   if (process.argv[3] && node.key !== process.argv[3]) continue;
   const star = node.rank;
   // 群体だけを抽出する場合は戦闘番号と人数を固定し、通常の編成抽選を通す。
@@ -30,7 +30,7 @@ for (const node of data.worldRoutes.nodes.filter(n=>[6,7,8,9,10,11,12,13,14,15,1
     if (!rows.length || (process.argv[4] && role !== process.argv[4])) continue;
     assert.equal(rows.length,trials);
     for (const stage of [1,2,3]) {
-      // ★9〜10は★8の装備構成とAP予算を共用し、装備の★とLvのみ引き上げる。
+      // ★9〜12は★8の装備構成とAP予算を共用し、装備の★とLvのみ引き上げる。
       const profile = {...profiles.find(p => p.star === Math.min(star,8) && p.stage === stage),star};
       const parties = new Map();
       let wins = 0, questions = 0;

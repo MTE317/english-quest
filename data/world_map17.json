@@ -1,0 +1,1158 @@
+{
+  "icon": "🌳",
+  "entryStone": "map_stone_17",
+  "entries": ["106"],
+  "nodes": [
+    {
+      "key": "106",
+      "id": "map17_sacred_garden",
+      "region": 17,
+      "name": "神獣の苑",
+      "rank": 11,
+      "source": "ruined_fort",
+      "level": 105,
+      "x": 1,
+      "y": 1,
+      "battles": 4,
+      "exits": [{"direction":"left","to":"107"},{"direction":"forward","to":"108"},{"direction":"right","to":"109"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map17_alegria","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":120000,"rewardStar":11,"referenceId":"map17_oren"}],
+      "sections": [
+        {
+          "id": "106a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map17_oren","map17_gratia","map17_arcelis","map17_elgaia"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"106a-1","count":1,"weight":10,"enemies":["map17_oren"],"seasonal_variants":{}},
+              {"id":"106a-2","count":1,"weight":10,"enemies":["map17_gratia"],"seasonal_variants":{}},
+              {"id":"106a-3","count":1,"weight":9,"enemies":["map17_arcelis"],"seasonal_variants":{}},
+              {"id":"106a-4","count":1,"weight":9,"enemies":["map17_elgaia"],"seasonal_variants":{}},
+              {"id":"106a-5","count":2,"weight":11,"enemies":["map17_oren","map17_elgaia"],"seasonal_variants":{}},
+              {"id":"106a-6","count":2,"weight":11,"enemies":["map17_gratia","map17_arcelis"],"seasonal_variants":{}},
+              {"id":"106a-7","count":2,"weight":10,"enemies":["map17_arcelis","map17_elgaia"],"seasonal_variants":{}},
+              {"id":"106a-8","count":2,"weight":10,"enemies":["map17_oren","map17_gratia"],"seasonal_variants":{}},
+              {"id":"106a-9","count":2,"weight":10,"enemies":["map17_oren","map17_arcelis"],"seasonal_variants":{}},
+              {"id":"106a-10","count":2,"weight":10,"enemies":["map17_gratia","map17_elgaia"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "106b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map17_gratia","map17_ceres","map17_ilva","map17_elgaia"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": ["map17_ilva"],
+            "patterns": [
+              {"id":"106b-1","count":1,"weight":13,"enemies":["map17_gratia"],"seasonal_variants":{}},
+              {"id":"106b-2","count":1,"weight":13,"enemies":["map17_ceres"],"seasonal_variants":{}},
+              {"id":"106b-3","count":1,"weight":12,"enemies":["map17_elgaia"],"seasonal_variants":{}},
+              {"id":"106b-4","count":2,"weight":11,"enemies":["map17_gratia","map17_ilva"],"seasonal_variants":{}},
+              {"id":"106b-5","count":2,"weight":11,"enemies":["map17_ceres","map17_ilva"],"seasonal_variants":{}},
+              {"id":"106b-6","count":2,"weight":10,"enemies":["map17_ilva","map17_elgaia"],"seasonal_variants":{}},
+              {"id":"106b-7","count":2,"weight":10,"enemies":["map17_ceres","map17_elgaia"],"seasonal_variants":{}},
+              {"id":"106b-8","count":2,"weight":10,"enemies":["map17_gratia","map17_ceres"],"seasonal_variants":{}},
+              {"id":"106b-9","count":2,"weight":10,"enemies":["map17_gratia","map17_elgaia"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "107",
+      "id": "map17_wild_plains",
+      "region": 17,
+      "name": "万獣の原",
+      "rank": 11,
+      "source": "ruined_fort",
+      "level": 105,
+      "x": 0,
+      "y": 2,
+      "battles": 6,
+      "exits": [{"direction":"forward","to":"110","requiresFinalBoss":true}],
+      "bossId": "map17_valgar",
+      "fixedBattles": {"6":{"id":"107-boss","boss":"map17_valgar","label":"地域ボス","enemies":["map17_valgar"],"displayOrder":["map17_valgar"]}},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "107a",
+          "floorNumbers": [1,2,3],
+          "battles": 3,
+          "pool": ["map17_valk","map17_molgra","map17_grafen","map17_dolban"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"107a-1","count":1,"weight":9,"enemies":["map17_valk"],"seasonal_variants":{}},
+              {"id":"107a-2","count":1,"weight":9,"enemies":["map17_molgra"],"seasonal_variants":{}},
+              {"id":"107a-3","count":1,"weight":9,"enemies":["map17_grafen"],"seasonal_variants":{}},
+              {"id":"107a-4","count":1,"weight":9,"enemies":["map17_dolban"],"seasonal_variants":{}},
+              {"id":"107a-5","count":2,"weight":11,"enemies":["map17_valk","map17_grafen"],"seasonal_variants":{}},
+              {"id":"107a-6","count":2,"weight":11,"enemies":["map17_molgra","map17_dolban"],"seasonal_variants":{}},
+              {"id":"107a-7","count":2,"weight":11,"enemies":["map17_grafen","map17_dolban"],"seasonal_variants":{}},
+              {"id":"107a-8","count":2,"weight":11,"enemies":["map17_valk","map17_molgra"],"seasonal_variants":{}},
+              {"id":"107a-9","count":2,"weight":10,"enemies":["map17_valk","map17_dolban"],"seasonal_variants":{}},
+              {"id":"107a-10","count":2,"weight":10,"enemies":["map17_molgra","map17_grafen"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "107b",
+          "floorNumbers": [4,5],
+          "battles": 2,
+          "pool": ["map17_molgra","map17_lavil","map17_dolban","map17_teranos"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"107b-1","count":1,"weight":9,"enemies":["map17_molgra"],"seasonal_variants":{}},
+              {"id":"107b-2","count":1,"weight":9,"enemies":["map17_lavil"],"seasonal_variants":{}},
+              {"id":"107b-3","count":1,"weight":9,"enemies":["map17_dolban"],"seasonal_variants":{}},
+              {"id":"107b-4","count":1,"weight":9,"enemies":["map17_teranos"],"seasonal_variants":{}},
+              {"id":"107b-5","count":2,"weight":11,"enemies":["map17_molgra","map17_dolban"],"seasonal_variants":{}},
+              {"id":"107b-6","count":2,"weight":11,"enemies":["map17_lavil","map17_dolban"],"seasonal_variants":{}},
+              {"id":"107b-7","count":2,"weight":11,"enemies":["map17_molgra","map17_teranos"],"seasonal_variants":{}},
+              {"id":"107b-8","count":2,"weight":11,"enemies":["map17_lavil","map17_teranos"],"seasonal_variants":{}},
+              {"id":"107b-9","count":2,"weight":10,"enemies":["map17_dolban","map17_teranos"],"seasonal_variants":{}},
+              {"id":"107b-10","count":2,"weight":10,"enemies":["map17_molgra","map17_lavil"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "108",
+      "id": "map17_primeval_woods",
+      "region": 17,
+      "name": "原始の樹海",
+      "rank": 11,
+      "source": "ruined_fort",
+      "level": 105,
+      "x": 1,
+      "y": 2,
+      "battles": 5,
+      "exits": [{"direction":"forward","to":"110"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "108a",
+          "floorNumbers": [1,2,3],
+          "battles": 3,
+          "pool": ["map17_ergo","map17_kalem","map17_orvina","map17_grafen"],
+          "counts": [1,3],
+          "formation": {
+            "counts": {"1":34,"2":56,"3":10},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"108a-1","count":1,"weight":9,"enemies":["map17_ergo"],"seasonal_variants":{}},
+              {"id":"108a-2","count":1,"weight":9,"enemies":["map17_kalem"],"seasonal_variants":{}},
+              {"id":"108a-3","count":1,"weight":8,"enemies":["map17_orvina"],"seasonal_variants":{}},
+              {"id":"108a-4","count":1,"weight":8,"enemies":["map17_grafen"],"seasonal_variants":{}},
+              {"id":"108a-5","count":2,"weight":10,"enemies":["map17_ergo","map17_grafen"],"seasonal_variants":{}},
+              {"id":"108a-6","count":2,"weight":10,"enemies":["map17_kalem","map17_orvina"],"seasonal_variants":{}},
+              {"id":"108a-7","count":2,"weight":9,"enemies":["map17_orvina","map17_grafen"],"seasonal_variants":{}},
+              {"id":"108a-8","count":2,"weight":9,"enemies":["map17_ergo","map17_kalem"],"seasonal_variants":{}},
+              {"id":"108a-9","count":2,"weight":9,"enemies":["map17_ergo","map17_orvina"],"seasonal_variants":{}},
+              {"id":"108a-10","count":2,"weight":9,"enemies":["map17_kalem","map17_grafen"],"seasonal_variants":{}},
+              {"id":"108a-11","count":3,"weight":10,"enemies":["map17_kalem","map17_orvina","map17_grafen"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "108b",
+          "floorNumbers": [4,5],
+          "battles": 2,
+          "pool": ["map17_kalem","map17_boldor","map17_yuric","map17_grafen"],
+          "counts": [1,3],
+          "formation": {
+            "counts": {"1":34,"2":56,"3":10},
+            "strong": [],
+            "lowSupport": ["map17_yuric"],
+            "patterns": [
+              {"id":"108b-1","count":1,"weight":12,"enemies":["map17_kalem"],"seasonal_variants":{}},
+              {"id":"108b-2","count":1,"weight":11,"enemies":["map17_boldor"],"seasonal_variants":{}},
+              {"id":"108b-3","count":1,"weight":11,"enemies":["map17_grafen"],"seasonal_variants":{}},
+              {"id":"108b-4","count":2,"weight":10,"enemies":["map17_kalem","map17_yuric"],"seasonal_variants":{}},
+              {"id":"108b-5","count":2,"weight":10,"enemies":["map17_boldor","map17_yuric"],"seasonal_variants":{}},
+              {"id":"108b-6","count":2,"weight":9,"enemies":["map17_yuric","map17_grafen"],"seasonal_variants":{}},
+              {"id":"108b-7","count":2,"weight":9,"enemies":["map17_kalem","map17_grafen"],"seasonal_variants":{}},
+              {"id":"108b-8","count":2,"weight":9,"enemies":["map17_kalem","map17_boldor"],"seasonal_variants":{}},
+              {"id":"108b-9","count":2,"weight":9,"enemies":["map17_boldor","map17_grafen"],"seasonal_variants":{}},
+              {"id":"108b-10","count":3,"weight":10,"enemies":["map17_boldor","map17_yuric","map17_grafen"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "109",
+      "id": "map17_frost_field",
+      "region": 17,
+      "name": "永霜の原野",
+      "rank": 12,
+      "source": "ruined_fort",
+      "level": 115,
+      "x": 2,
+      "y": 2,
+      "battles": 4,
+      "exits": [],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map17_fernard","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":160000,"rewardStar":12,"referenceId":"map17_ferv"}],
+      "sections": [
+        {
+          "id": "109a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map17_ferv","map17_filga","map17_rayel","map17_arcelis"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": ["map17_rayel"],
+            "patterns": [
+              {"id":"109a-1","count":1,"weight":12,"enemies":["map17_ferv"],"seasonal_variants":{}},
+              {"id":"109a-2","count":1,"weight":12,"enemies":["map17_filga"],"seasonal_variants":{}},
+              {"id":"109a-3","count":1,"weight":12,"enemies":["map17_arcelis"],"seasonal_variants":{}},
+              {"id":"109a-4","count":2,"weight":11,"enemies":["map17_ferv","map17_rayel"],"seasonal_variants":{}},
+              {"id":"109a-5","count":2,"weight":11,"enemies":["map17_filga","map17_rayel"],"seasonal_variants":{}},
+              {"id":"109a-6","count":2,"weight":11,"enemies":["map17_rayel","map17_arcelis"],"seasonal_variants":{}},
+              {"id":"109a-7","count":2,"weight":11,"enemies":["map17_ferv","map17_arcelis"],"seasonal_variants":{}},
+              {"id":"109a-8","count":2,"weight":10,"enemies":["map17_ferv","map17_filga"],"seasonal_variants":{}},
+              {"id":"109a-9","count":2,"weight":10,"enemies":["map17_filga","map17_arcelis"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "109b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map17_filga","map17_rayel","map17_ceres","map17_arcelis"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": ["map17_rayel"],
+            "patterns": [
+              {"id":"109b-1","count":1,"weight":12,"enemies":["map17_filga"],"seasonal_variants":{}},
+              {"id":"109b-2","count":1,"weight":12,"enemies":["map17_ceres"],"seasonal_variants":{}},
+              {"id":"109b-3","count":1,"weight":12,"enemies":["map17_arcelis"],"seasonal_variants":{}},
+              {"id":"109b-4","count":2,"weight":11,"enemies":["map17_filga","map17_rayel"],"seasonal_variants":{}},
+              {"id":"109b-5","count":2,"weight":11,"enemies":["map17_rayel","map17_ceres"],"seasonal_variants":{}},
+              {"id":"109b-6","count":2,"weight":11,"enemies":["map17_rayel","map17_arcelis"],"seasonal_variants":{}},
+              {"id":"109b-7","count":2,"weight":11,"enemies":["map17_filga","map17_arcelis"],"seasonal_variants":{}},
+              {"id":"109b-8","count":2,"weight":10,"enemies":["map17_ceres","map17_arcelis"],"seasonal_variants":{}},
+              {"id":"109b-9","count":2,"weight":10,"enemies":["map17_filga","map17_ceres"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "110",
+      "id": "map17_origin_tree",
+      "region": 17,
+      "name": "生命の根源樹",
+      "rank": 12,
+      "source": "ruined_fort",
+      "level": 115,
+      "x": 1,
+      "y": 3,
+      "battles": 10,
+      "exits": [],
+      "bossId": "map17_arcelion",
+      "fixedBattles": {
+        "5": {"id":"110-midboss","boss":"map17_ilmera","label":"中ボス","enemies":["map17_ilmera"],"displayOrder":["map17_ilmera"]},
+        "10": {"id":"110-boss","boss":"map17_arcelion","label":"地域ボス","enemies":["map17_arcelion"],"displayOrder":["map17_arcelion"]}
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "110a",
+          "floorNumbers": [1,2,3,4],
+          "battles": 4,
+          "pool": ["map17_alves","map17_ragnia","map17_boldor","map17_celegriff","map17_norgal"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":33,"2":67},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"110a-1","count":1,"weight":7,"enemies":["map17_alves"],"seasonal_variants":{}},
+              {"id":"110a-2","count":1,"weight":7,"enemies":["map17_ragnia"],"seasonal_variants":{}},
+              {"id":"110a-3","count":1,"weight":7,"enemies":["map17_boldor"],"seasonal_variants":{}},
+              {"id":"110a-4","count":1,"weight":6,"enemies":["map17_celegriff"],"seasonal_variants":{}},
+              {"id":"110a-5","count":1,"weight":6,"enemies":["map17_norgal"],"seasonal_variants":{}},
+              {"id":"110a-6","count":2,"weight":10,"enemies":["map17_alves","map17_celegriff"],"seasonal_variants":{}},
+              {"id":"110a-7","count":2,"weight":10,"enemies":["map17_ragnia","map17_norgal"],"seasonal_variants":{}},
+              {"id":"110a-8","count":2,"weight":10,"enemies":["map17_boldor","map17_celegriff"],"seasonal_variants":{}},
+              {"id":"110a-9","count":2,"weight":10,"enemies":["map17_alves","map17_norgal"],"seasonal_variants":{}},
+              {"id":"110a-10","count":2,"weight":9,"enemies":["map17_celegriff","map17_norgal"],"seasonal_variants":{}},
+              {"id":"110a-11","count":2,"weight":9,"enemies":["map17_alves","map17_ragnia"],"seasonal_variants":{}},
+              {"id":"110a-12","count":2,"weight":9,"enemies":["map17_alves","map17_boldor"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "110b",
+          "floorNumbers": [6,7,8,9],
+          "battles": 4,
+          "pool": ["map17_boldor","map17_yuric","map17_iltia","map17_elgaia","map17_orvina"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":33,"2":67},
+            "strong": [],
+            "lowSupport": ["map17_yuric"],
+            "patterns": [
+              {"id":"110b-1","count":1,"weight":9,"enemies":["map17_boldor"],"seasonal_variants":{}},
+              {"id":"110b-2","count":1,"weight":8,"enemies":["map17_iltia"],"seasonal_variants":{}},
+              {"id":"110b-3","count":1,"weight":8,"enemies":["map17_elgaia"],"seasonal_variants":{}},
+              {"id":"110b-4","count":1,"weight":8,"enemies":["map17_orvina"],"seasonal_variants":{}},
+              {"id":"110b-5","count":2,"weight":10,"enemies":["map17_boldor","map17_yuric"],"seasonal_variants":{}},
+              {"id":"110b-6","count":2,"weight":10,"enemies":["map17_yuric","map17_iltia"],"seasonal_variants":{}},
+              {"id":"110b-7","count":2,"weight":10,"enemies":["map17_yuric","map17_elgaia"],"seasonal_variants":{}},
+              {"id":"110b-8","count":2,"weight":10,"enemies":["map17_yuric","map17_orvina"],"seasonal_variants":{}},
+              {"id":"110b-9","count":2,"weight":9,"enemies":["map17_boldor","map17_elgaia"],"seasonal_variants":{}},
+              {"id":"110b-10","count":2,"weight":9,"enemies":["map17_boldor","map17_orvina"],"seasonal_variants":{}},
+              {"id":"110b-11","count":2,"weight":9,"enemies":["map17_iltia","map17_elgaia"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bountyEscorts": {
+    "106|map17_alegria|2|all|0": [[[],100]],
+    "106|map17_alegria|2|all|1": [[["map17_oren"],50],[["map17_gratia"],50]],
+    "106|map17_alegria|4|all|0": [[[],100]],
+    "106|map17_alegria|4|all|1": [[["map17_gratia"],100]],
+    "109|map17_fernard|2|all|0": [[[],100]],
+    "109|map17_fernard|2|all|1": [[["map17_ferv"],50],[["map17_filga"],50]],
+    "109|map17_fernard|4|all|0": [[[],100]],
+    "109|map17_fernard|4|all|1": [[["map17_filga"],100]]
+  },
+  "enemies": {
+    "map17_oren": {
+      "name": "暁角のオーレン",
+      "types": ["divine_beast"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["dark"],
+      "resist": ["light","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"×"},
+      "profiles": {"11":{"level":103,"hp":12260,"str":6483,"mag":4020,"def":187,"res":143,"spd":547,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"暁の角","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"閃光突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"朝日の奔流","kind":"attack","type":"physical","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 251,
+      "baseAp": 57,
+      "essenceFamily": "light"
+    },
+    "map17_gratia": {
+      "name": "根守のグラティア",
+      "types": ["divine_beast"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["dark"],
+      "resist": ["light"],
+      "strongWeak": [],
+      "immune": ["earth"],
+      "statusAffinity": {"blind":"◎","stun":"△","fear":"×"},
+      "profiles": {"11":{"level":102,"hp":16045,"str":6647,"mag":4121,"def":217,"res":143,"spd":464,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"根守の蹄","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"樹皮の盾撃","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "聖樹の庇護",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 258,
+      "baseAp": 59,
+      "essenceFamily": "light"
+    },
+    "map17_ceres": {
+      "name": "霜翼のセレス",
+      "types": ["divine_beast"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["light"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"silence":"◎","fear":"×"},
+      "profiles": {
+        "11": {"level":107,"hp":13700,"str":4086,"mag":6810,"def":143,"res":187,"spd":522,"mp":60,"actionCount":2},
+        "12": {"level":117,"hp":16300,"str":4530,"mag":7550,"def":162,"res":212,"spd":572,"mp":68,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"霜羽の矢","kind":"attack","type":"magic","element":"ice","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"白翼の閃光","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"氷羽の雨","kind":"attack","type":"magic","element":"ice","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 264,
+      "baseAp": 60,
+      "essenceFamily": "light"
+    },
+    "map17_ilva": {
+      "name": "源泉のイルヴァ",
+      "types": ["divine_beast"],
+      "role": "normal",
+      "tactic": "回復",
+      "weak": ["dark"],
+      "resist": ["light"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {"silence":"◎","fear":"×"},
+      "profiles": {"11":{"level":106,"hp":14029,"str":4184,"mag":6973,"def":143,"res":187,"spd":535,"mp":60,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"泉の飛沫","kind":"attack","type":"magic","element":"water","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"源光の雫","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "命の湧水",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "element": "light",
+          "when": {"targetHpAtMost":55},
+          "rate": 0.18,
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 270,
+      "baseAp": 61,
+      "essenceFamily": "light"
+    },
+    "map17_valk": {
+      "name": "原牙のヴァルク",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["ice"],
+      "resist": ["slash","pierce"],
+      "strongWeak": ["wind"],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"×"},
+      "profiles": {"11":{"level":105,"hp":13496,"str":7137,"mag":4425,"def":187,"res":143,"spd":602,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"牙裂き","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"原牙の貫き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"双牙乱舞","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 277,
+      "baseAp": 63,
+      "essenceFamily": "beast_dragon"
+    },
+    "map17_molgra": {
+      "name": "巨角のモルグラ",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["ice"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["earth"],
+      "statusAffinity": {"blind":"◎","stun":"△","fear":"×"},
+      "profiles": {"11":{"level":104,"hp":15651,"str":6483,"mag":4020,"def":217,"res":143,"spd":452,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"巨角打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"地割れの角","kind":"attack","type":"physical","element":"earth","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"地鳴りの蹄","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 251,
+      "baseAp": 57,
+      "essenceFamily": "beast_dragon"
+    },
+    "map17_lavil": {
+      "name": "水鬣のラヴィル",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["thunder"],
+      "resist": ["water","earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"×"},
+      "profiles": {"11":{"level":103,"hp":13371,"str":6647,"mag":4121,"def":187,"res":143,"spd":509,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"水鬣の爪","kind":"attack","type":"physical","element":"water","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"激流の尾","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"逆巻く波","kind":"attack","type":"physical","element":"water","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 258,
+      "baseAp": 59,
+      "essenceFamily": "beast_dragon"
+    },
+    "map17_ergo": {
+      "name": "樹牙のエルゴ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["fire"],
+      "resist": ["earth","pierce"],
+      "strongWeak": ["slash"],
+      "immune": [],
+      "statusAffinity": {"blind":"★","stun":"△","bind":"×"},
+      "profiles": {"11":{"level":102,"hp":16440,"str":6810,"mag":4222,"def":217,"res":143,"spd":475,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"大樹の根","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"牙根の杭","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "根の囲い",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 264,
+      "baseAp": 60,
+      "essenceFamily": "life"
+    },
+    "map17_kalem": {
+      "name": "原始竜のカレム",
+      "types": ["dragon"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["thunder"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {"silence":"◎","fear":"△","sleep":"×"},
+      "profiles": {"11":{"level":107,"hp":14029,"str":4184,"mag":6973,"def":143,"res":187,"spd":535,"mp":60,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"泥流の息吹","kind":"attack","type":"magic","element":"earth","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"大河の渦","kind":"attack","type":"magic","element":"water","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"湿地の陥落","kind":"attack","type":"magic","element":"earth","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 270,
+      "baseAp": 61,
+      "essenceFamily": "beast_dragon"
+    },
+    "map17_boldor": {
+      "name": "森踏みのボルドル",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["ice"],
+      "resist": ["blunt","earth"],
+      "strongWeak": ["wind"],
+      "immune": [],
+      "statusAffinity": {"blind":"★","stun":"×"},
+      "profiles": {
+        "11": {"level":106,"hp":17229,"str":7137,"mag":4425,"def":217,"res":143,"spd":498,"mp":49,"actionCount":2},
+        "12": {"level":116,"hp":20499,"str":7912,"mag":4906,"def":246,"res":162,"spd":546,"mp":55,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"樹幹打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"森踏み","kind":"attack","type":"physical","element":"earth","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"丸太の大振り","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 277,
+      "baseAp": 63,
+      "essenceFamily": "earth"
+    },
+    "map17_yuric": {
+      "name": "生命華のユリク",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "回復",
+      "weak": ["fire"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"◎","fear":"△","bind":"×"},
+      "profiles": {
+        "11": {"level":105,"hp":13042,"str":3890,"mag":6483,"def":143,"res":187,"spd":497,"mp":60,"actionCount":2},
+        "12": {"level":115,"hp":15518,"str":4313,"mag":7188,"def":162,"res":212,"spd":545,"mp":68,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"花弁の礫","kind":"attack","type":"magic","element":"earth","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"開花の光","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "再生の花蜜",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "element": "light",
+          "when": {"targetHpAtMost":55},
+          "rate": 0.18,
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 251,
+      "baseAp": 57,
+      "essenceFamily": "life"
+    },
+    "map17_ferv": {
+      "name": "永霜のフェルヴ",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["fire"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"blind":"◎","stun":"△","fear":"×"},
+      "profiles": {"12":{"level":114,"hp":19091,"str":7369,"mag":4569,"def":246,"res":162,"spd":508,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"凍牙","kind":"attack","type":"physical","element":"ice","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"永霜の踏みつけ","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"氷河崩し","kind":"attack","type":"physical","element":"ice","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 289,
+      "baseAp": 64,
+      "essenceFamily": "beast_dragon"
+    },
+    "map17_filga": {
+      "name": "霜古竜フィルガ",
+      "types": ["dragon"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["fire"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"silence":"◎","fear":"◎","sleep":"×"},
+      "profiles": {"12":{"level":113,"hp":16300,"str":4530,"mag":7550,"def":162,"res":212,"spd":572,"mp":68,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"氷竜の吐息","kind":"attack","type":"magic","element":"ice","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"氷柱の槍","kind":"attack","type":"magic","element":"ice","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"万年雪の嵐","kind":"attack","type":"magic","element":"ice","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 296,
+      "baseAp": 66,
+      "essenceFamily": "beast_dragon"
+    },
+    "map17_rayel": {
+      "name": "氷冠のレイエル",
+      "types": ["divine_beast"],
+      "role": "normal",
+      "tactic": "支援",
+      "weak": ["dark"],
+      "resist": ["light"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"silence":"◎","fear":"×"},
+      "profiles": {"12":{"level":112,"hp":16691,"str":4639,"mag":7731,"def":162,"res":212,"spd":586,"mp":68,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"霜の結晶","kind":"attack","type":"magic","element":"ice","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"氷冠の光","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "霜王の結界",
+          "kind": "barrier",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "rate": 0.16,
+          "turns": 2,
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 303,
+      "baseAp": 68,
+      "essenceFamily": "light"
+    },
+    "map17_alves": {
+      "name": "根源のアルヴェス",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["fire"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"◎","fear":"△","bind":"×"},
+      "profiles": {"12":{"level":117,"hp":17082,"str":4747,"mag":7912,"def":162,"res":212,"spd":599,"mp":68,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"根源の棘","kind":"attack","type":"magic","element":"earth","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"生命の輝き","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"大地の脈動","kind":"attack","type":"magic","element":"earth","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 310,
+      "baseAp": 69,
+      "essenceFamily": "life"
+    },
+    "map17_ragnia": {
+      "name": "創生のラグニア",
+      "types": ["divine_beast"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["dark"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"blind":"◎","fear":"×"},
+      "profiles": {"12":{"level":116,"hp":15518,"str":7188,"mag":4456,"def":212,"res":162,"spd":545,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"光角の矢","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"水鏡の狙撃","kind":"attack","type":"physical","element":"water","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"創生の光雨","kind":"attack","type":"physical","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 282,
+      "baseAp": 63,
+      "essenceFamily": "light"
+    },
+    "map17_arcelis": {
+      "name": "氷紋のアルセリス",
+      "types": ["divine_beast"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["light"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"silence":"◎","fear":"×"},
+      "profiles": {
+        "11": {"level":105,"hp":13371,"str":3988,"mag":6647,"def":143,"res":187,"spd":509,"mp":60,"actionCount":2},
+        "12": {"level":115,"hp":15909,"str":4421,"mag":7369,"def":162,"res":212,"spd":558,"mp":68,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"氷紋の印","kind":"attack","type":"magic","element":"ice","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"紋章の光","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"凍てつく霧","kind":"attack","type":"magic","element":"ice","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 258,
+      "baseAp": 59,
+      "essenceFamily": "light"
+    },
+    "map17_elgaia": {
+      "name": "金角のエルガイア",
+      "types": ["divine_beast"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["dark"],
+      "resist": ["light"],
+      "strongWeak": [],
+      "immune": ["earth"],
+      "statusAffinity": {"blind":"◎","stun":"△","fear":"×"},
+      "profiles": {
+        "11": {"level":104,"hp":16440,"str":6810,"mag":4222,"def":217,"res":143,"spd":475,"mp":49,"actionCount":2},
+        "12": {"level":114,"hp":19560,"str":7550,"mag":4681,"def":246,"res":162,"spd":521,"mp":55,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"金角突進","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"大地の蹄","kind":"attack","type":"physical","element":"earth","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "金角の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 264,
+      "baseAp": 60,
+      "essenceFamily": "light"
+    },
+    "map17_grafen": {
+      "name": "古牙のグラフェン",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["ice"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["slash"],
+      "statusAffinity": {"blind":"◎","stun":"◎","fear":"×"},
+      "profiles": {"11":{"level":103,"hp":16835,"str":6973,"mag":4324,"def":217,"res":143,"spd":486,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"古牙裂き","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"化石の牙","kind":"attack","type":"physical","element":"earth","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"野生の乱撃","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 270,
+      "baseAp": 61,
+      "essenceFamily": "beast_dragon"
+    },
+    "map17_dolban": {
+      "name": "猛尾のドルバン",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["ice"],
+      "resist": ["wind","blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"×"},
+      "profiles": {"11":{"level":102,"hp":13496,"str":7137,"mag":4425,"def":187,"res":143,"spd":602,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"尾の一撃","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"風切りの尾","kind":"attack","type":"physical","element":"wind","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"猛尾旋回","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 277,
+      "baseAp": 63,
+      "essenceFamily": "beast_dragon"
+    },
+    "map17_teranos": {
+      "name": "岩刺のテラノス",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["ice"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["earth"],
+      "statusAffinity": {"blind":"◎","fear":"×"},
+      "profiles": {"11":{"level":107,"hp":13042,"str":6483,"mag":4020,"def":187,"res":143,"spd":497,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"岩刺の礫","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"棘の狙撃","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"針山崩し","kind":"attack","type":"physical","element":"earth","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 251,
+      "baseAp": 57,
+      "essenceFamily": "beast_dragon"
+    },
+    "map17_orvina": {
+      "name": "千輪のオルヴィナ",
+      "types": ["plant"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["fire"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["earth"],
+      "statusAffinity": {"blind":"◎","stun":"◎","bind":"×"},
+      "profiles": {
+        "11": {"level":106,"hp":16045,"str":6647,"mag":4121,"def":217,"res":143,"spd":464,"mp":49,"actionCount":2},
+        "12": {"level":116,"hp":19091,"str":7369,"mag":4569,"def":246,"res":162,"spd":508,"mp":55,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"年輪打ち","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"樹心の輝き","kind":"attack","type":"physical","element":"light","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "千輪の盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 258,
+      "baseAp": 59,
+      "essenceFamily": "life"
+    },
+    "map17_celegriff": {
+      "name": "星冠のセレグリフ",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["pierce"],
+      "resist": ["light"],
+      "strongWeak": [],
+      "immune": ["wind"],
+      "statusAffinity": {"blind":"◎","fear":"△","bind":"×"},
+      "profiles": {"12":{"level":115,"hp":16300,"str":7550,"mag":4681,"def":212,"res":162,"spd":572,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"星羽撃","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"風の狙撃","kind":"attack","type":"physical","element":"wind","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"冠羽の光雨","kind":"attack","type":"physical","element":"light","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 296,
+      "baseAp": 66,
+      "essenceFamily": "wind"
+    },
+    "map17_norgal": {
+      "name": "地脈のノルガル",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["ice"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["blunt"],
+      "statusAffinity": {"blind":"◎","stun":"×"},
+      "profiles": {"12":{"level":114,"hp":20029,"str":7731,"mag":4793,"def":246,"res":162,"spd":533,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"地脈打ち","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"断層の拳","kind":"attack","type":"physical","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"地脈のうねり","kind":"attack","type":"physical","element":"earth","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 303,
+      "baseAp": 68,
+      "essenceFamily": "earth"
+    },
+    "map17_iltia": {
+      "name": "虹雫のイルティア",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["earth"],
+      "resist": ["thunder"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {"silence":"◎","fear":"◎","bleed":"×"},
+      "profiles": {"12":{"level":113,"hp":17082,"str":4747,"mag":7912,"def":162,"res":212,"spd":599,"mp":68,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"虹の雫","kind":"attack","type":"magic","element":"water","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"虹雷の雫","kind":"attack","type":"magic","element":"thunder","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"水晶の雨","kind":"attack","type":"magic","element":"water","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 310,
+      "baseAp": 69,
+      "essenceFamily": "spirit"
+    },
+    "map17_alegria": {
+      "name": "聖角獣アレグリア",
+      "types": ["divine_beast"],
+      "role": "bounty",
+      "tactic": "強襲",
+      "weak": ["dark"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"blind":"△","fear":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"11":{"level":109,"hp":81300,"str":6730,"mag":4110,"def":181,"res":194,"spd":552,"mp":80,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"聖角の閃き","kind":"attack","type":"physical","element":"light","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"暁天の突進","kind":"attack","type":"physical","element":"light","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "日輪の裁き",
+          "kind": "charge",
+          "type": "physical",
+          "element": "light",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"光の蹄","kind":"attack","type":"physical","element":"light","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 792,
+      "baseAp": 180,
+      "essenceFamily": "light"
+    },
+    "map17_valgar": {
+      "name": "原初獣王ヴァルガル",
+      "types": ["beast"],
+      "role": "boss",
+      "tactic": "重戦士",
+      "weak": ["thunder"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {"blind":"△","stun":"△","fear":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"11":{"level":110,"hp":85600,"str":6830,"mag":4350,"def":219,"res":161,"spd":470,"mp":76,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"瀑布の拳","kind":"attack","type":"physical","element":"water","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"獣王の鉄槌","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "原初の大瀑布",
+          "kind": "charge",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"大地砕き","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 2140,
+      "baseAp": 153,
+      "essenceFamily": "beast_dragon"
+    },
+    "map17_fernard": {
+      "name": "永霜王フェルナード",
+      "types": ["beast"],
+      "role": "bounty",
+      "tactic": "強襲",
+      "weak": ["fire"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["ice"],
+      "statusAffinity": {"blind":"△","fear":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"12":{"level":119,"hp":94200,"str":7560,"mag":4620,"def":232,"res":187,"spd":614,"mp":85,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"霜王の牙","kind":"attack","type":"physical","element":"ice","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"凍土の爪","kind":"attack","type":"physical","element":"ice","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "永霜の咆哮",
+          "kind": "charge",
+          "type": "physical",
+          "element": "ice",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"氷刃の舞","kind":"attack","type":"physical","element":"ice","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 888,
+      "baseAp": 198,
+      "essenceFamily": "beast_dragon"
+    },
+    "map17_ilmera": {
+      "name": "源樹の守護核イルメラ",
+      "types": ["plant"],
+      "role": "midboss",
+      "tactic": "護衛",
+      "weak": ["fire"],
+      "resist": ["pierce"],
+      "strongWeak": [],
+      "immune": ["earth"],
+      "statusAffinity": {"blind":"△","stun":"△","bind":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"12":{"level":118,"hp":60800,"str":7110,"mag":4510,"def":251,"res":186,"spd":479,"mp":68,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"守護根の鞭","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"巨根落とし","kind":"attack","type":"physical","element":"earth","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "根源の地鳴り",
+          "kind": "charge",
+          "type": "physical",
+          "element": "earth",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {
+          "id": "ward",
+          "name": "源樹の樹皮",
+          "kind": "barrier",
+          "type": "magic",
+          "targets": "self",
+          "weight": 11,
+          "mp": 5,
+          "cooldown": 3,
+          "rate": 0.1,
+          "turns": 3,
+          "maxUses": 2,
+          "when": {"unbuffedStat":"barrier"}
+        }
+      ],
+      "baseExp": 695,
+      "baseAp": 98,
+      "essenceFamily": "life"
+    },
+    "map17_arcelion": {
+      "name": "創生獣アルセリオン",
+      "types": ["divine_beast"],
+      "role": "boss",
+      "tactic": "属性魔法",
+      "weak": ["dark"],
+      "resist": ["thunder"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"△","fear":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"12":{"level":120,"hp":104800,"str":5100,"mag":7820,"def":184,"res":240,"spd":547,"mp":97,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"創生の光","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"天穹の一閃","kind":"attack","type":"magic","element":"light","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "生命の夜明け",
+          "kind": "charge",
+          "type": "magic",
+          "element": "light",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"星天の光輪","kind":"attack","type":"magic","element":"light","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 2480,
+      "baseAp": 171,
+      "essenceFamily": "light"
+    }
+  },
+  "namedItems": [
+    ["map17_oren","normal","spear_t22","map17_named_oren_spear","暁角の光槍",{"HIT":8}],
+    ["map17_valk","normal","dagger_t22","map17_named_valk_dagger","原牙の短剣",{"FIRST_SPD":10}],
+    ["map17_kalem","normal","bracelet_t22","map17_named_kalem_bracelet","原始竜の腕輪",{"ELEM_RES:water":12}],
+    ["map17_filga","normal","cloak_t24","map17_named_filga_cloak","霜古竜の外套",{"ELEM_RES:ice":12}],
+    ["map17_celegriff","normal","bow_t24","map17_named_celegriff_bow","星冠の弓",{"HIT":9}],
+    ["map17_iltia","normal","ring_t24","map17_named_iltia_ring","虹雫の指輪",{"ELEM_RES:thunder":12}],
+    ["map17_alegria","bounty","necklace_t22","map17_named_alegria_necklace","聖角獣の首飾り",{"ELEM_RES:light":15}],
+    ["map17_valgar","boss","fist_t22","map17_named_valgar_fist","原初獣王の剛拳",{"TYPE_BONUS:beast":12}],
+    ["map17_fernard","bounty","necklace_t24","map17_named_fernard_necklace","永霜王の首飾り",{"ELEM_RES:ice":15}],
+    ["map17_ilmera","midboss","great_shield_t12","map17_named_ilmera_great_shield","源樹の大盾",{"ELEM_RES:earth":15}],
+    ["map17_arcelion","boss","staff_t24","map17_named_arcelion_staff","創生獣の光杖",{"TYPE_BONUS:divine_beast":12}]
+  ]
+}
