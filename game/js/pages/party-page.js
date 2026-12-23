@@ -15,7 +15,7 @@ import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStat
 import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
 import { storageView } from '../ui/storage-view.js?v=personal-temple-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-// パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
+// パーティーの画面：キャラメイク・スキル・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=astraea-1';
 import { GameSession } from '../save.js?v=save-v5-2';
 import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=frostoria-2';
@@ -178,33 +178,10 @@ function showCreate() {
   window.scrollTo(0, 0);
 }
 
-// ---------------- 仲間の一覧 ----------------
-function bar(cur, max, cls) {
-  return el('div', { class: `meter ${cls}` }, el('span', { style: `width:${Math.max(0, Math.min(100, (cur / max) * 100))}%` }));
-}
-
 function showParty() {
   partyTab = 'members';
   renderPartyTabs();
-  const g = session.game;
-  render(view,
-    session.inDungeon ? el('div', { class: 'panel small error' }, 'ダンジョンの中では装備を変えられません。') : null,
-    el('div', { class: 'muted small' }, `お金 ${g.gold}・所持品の装備 ${g.storage.gear.length}個`),
-    el('h2', { class: 'chapter-title' }, `冒険中の仲間（${g.party.length}人）`),
-    el('p', { class: 'muted small' }, '仲間を選ぶと、装備・能力・スキルを確認できます。'),
-    el('ul', { class: 'choice-list party-roster' },
-      g.party.map((m, i) => {
-        const st = computeStats(data, m);
-        return el('li', {},
-          el('button', { class: 'roster-card', onclick: () => showMember(i) },
-            memberBanner(m, { compact: true }),
-            el('div', { class: 'roster-resources' },
-              el('div', {}, el('span', {}, `HP　${m.hp} / ${st.hp}`), bar(m.hp, st.hp, 'hp')),
-              el('div', {}, el('span', {}, `MP　${m.mp} / ${st.mp}`), bar(m.mp, st.mp, 'mp')))));
-      })),
-    new URLSearchParams(location.search).has('debug') ? debugTools() : null,
-  );
-  window.scrollTo(0, 0);
+  showSkills(0);
 }
 
 // ---------------- 1人の詳しい画面 ----------------
@@ -221,16 +198,15 @@ function memberAp(member) {
   return el('b', { class: 'member-ap', 'aria-live': 'polite' }, `所持AP　${member.ap}`);
 }
 
-function memberBanner(member, { compact = false, ap } = {}) {
-  return el('div', { class: `equipment-banner${compact ? ' equipment-banner-compact' : ''}` },
-    compact ? el('span', { class: 'equipment-portrait', 'aria-hidden': 'true' }, portraitIcon(member.icon, { small: true })) : null,
+function memberBanner(member, { ap } = {}) {
+  return el('div', { class: 'equipment-banner' },
     el('div', {}, el('strong', {}, member.name),
       el('span', { class: 'muted small' }, jobName(member.job)),
       el('span', { class: 'member-level small' }, `Lv ${member.lv}`)),
-    compact ? null : ap ?? memberAp(member));
+    ap ?? memberAp(member));
 }
 
-/** 詳細画面からも、一覧と同じ並びのまま全員を選べる。 */
+/** パーティーの並び順で仲間を切り替える。 */
 function memberSwitcher(index, select = showMember) {
   return el('div', { class: 'party-member-switch', role: 'group', 'aria-label': '確認する仲間' },
     session.game.party.map((member, i) => el('button', {
@@ -263,7 +239,6 @@ function memberNavigation(index, active, switchMember, {
   skillMode = 'learn', ap, onSkillLearn = () => showSkills(index), onSkillSet = () => showLoadout(index),
 } = {}) {
   return [
-    el('button', { class: 'ghost member-back', onclick: showParty }, '← パーティーの一覧へ'),
     memberSwitcher(index, switchMember ?? (next => showMember(next, active))),
     memberBanner(session.game.party[index], { ap }),
     el('div', { class: 'member-main-tabs', role: 'group', 'aria-label': 'キャラクターのメニュー' },
@@ -567,6 +542,7 @@ function showSkills(index, focus, returnToSet) {
     }),
     returnToSet ? el('button', { class: 'ghost sl-back', onclick: returnToSet }, '‹ セットに戻る') : null,
     learningView(data, session, index, state, { detailsButton: skillDetailsButton, jobName, ap, openSet }),
+    new URLSearchParams(location.search).has('debug') ? debugTools() : null,
     refund ? el('details', { class: 'small panel' },
       el('summary', {}, `旧スキルのAP返還履歴（${refund.ap}AP）`),
       el('p', {}, '廃止した共通スキルの習得費用を返還しました。通常とパッシブの容量は各15です。'),

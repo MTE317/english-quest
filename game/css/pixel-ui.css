@@ -109,59 +109,10 @@
 }
 .quest-ui .facility-grid .town-card:active { background: #30435c; transform: translateY(2px); }
 
-/* 顔と名前を主役にし、数字とゲージを同じ位置に置く。 */
-.quest-ui .party-roster { gap: 14px; }
-.quest-ui .party-roster > li { min-width: 0; }
-.quest-ui .roster-card {
-  position: relative;
-  display: block;
-  min-width: 0;
-  height: 100%;
-  padding: 14px;
-  border: 2px solid #62768e;
-  border-top-color: #93a1b1;
-  border-left-color: #93a1b1;
-  border-radius: 0;
-  background: linear-gradient(180deg, #263b57 0 4px, #1a2b45 4px 100%);
-  box-shadow: inset 0 0 0 2px #0d1b30, 0 3px 0 var(--pixel-shadow);
-}
-.quest-ui .roster-card .equipment-banner { gap: 12px; border: 0; box-shadow: none; }
 .quest-ui .equipment-banner { padding: 12px; gap: 14px; }
 .quest-ui .equipment-banner > div { min-width: 0; }
 .quest-ui .equipment-banner strong { line-height: 1.45; color: #fff1cf; overflow-wrap: anywhere; }
 .quest-ui .equipment-banner .muted { display: block; margin-top: 3px; }
-.quest-ui .equipment-portrait {
-  flex: 0 0 72px;
-  width: 72px;
-  height: 72px;
-  border: 2px solid #b8a071;
-  border-right-color: #6c5c43;
-  border-bottom-color: #6c5c43;
-  border-radius: 0;
-  background: #101c30;
-  box-shadow: inset 0 0 0 2px #070f1f;
-}
-.quest-ui .roster-resources {
-  gap: 9px;
-  margin-top: 14px;
-  padding-top: 11px;
-  border-top: 1px solid #405570;
-  color: #c6d5e5;
-  font-size: .81rem;
-  line-height: 1.5;
-}
-.quest-ui .roster-resources .meter {
-  height: 8px;
-  margin-top: 4px;
-  border: 1px solid #071221;
-  border-radius: 0;
-  background: #071426;
-  box-shadow: 0 1px 0 #46617b;
-}
-.quest-ui .roster-resources .meter span { box-shadow: inset 0 2px #ffffff45, inset 0 -2px #00000020; }
-.quest-ui .roster-resources .meter.hp span { background: #77c5a7; }
-.quest-ui .roster-resources .meter.mp span { background: #83bdd9; }
-.quest-ui .roster-card:active { transform: translateY(2px); }
 
 /* キャラ作成。保存済みの見た目IDと同じ順で顔を並べる。 */
 .quest-ui .recruit-roster { gap: 8px; }
@@ -230,7 +181,7 @@
 .quest-ui[data-page='party'] :is(.page-heading, .page-heading::after, .panel, .btn, button, .equipment-confirm, .skill-tree, .skill-detail, .skill-node, .select) { border-radius: 0; }
 
 @media (hover: hover) {
-  .quest-ui :is(.facility-grid .town-card, .roster-card, .portrait-option, .recruit-roster button):hover {
+  .quest-ui :is(.facility-grid .town-card, .portrait-option, .recruit-roster button):hover {
     border-color: #d8b978;
     background-color: #2a3c56;
   }
@@ -257,9 +208,6 @@
   .quest-ui.has-travel .app { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 560px) {
-  .quest-ui .party-roster { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .quest-ui .roster-card { display: block; padding: 12px; }
-  .quest-ui .roster-resources { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 10px; padding-top: 9px; }
   .quest-ui .portrait-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
   .quest-ui .portrait-group { padding: 7px; }
 }
@@ -272,5 +220,5 @@
   .quest-ui .recruit-roster small { font-size: .69rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .quest-ui :is(.facility-grid .town-card, .roster-card):active { transform: none; }
+  .quest-ui :is(.facility-grid .town-card):active { transform: none; }
 }

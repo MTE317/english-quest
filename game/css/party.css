@@ -7,65 +7,15 @@
   padding: 12px;
   background: linear-gradient(135deg, #374343, #1c282e);
 }
-.equipment-portrait {
-  display: grid;
-  place-items: center;
-  flex: 0 0 52px;
-  height: 52px;
-  border: 1px solid #897257;
-  border-radius: 10px;
-  background: #172025;
-  font-size: 1.7rem;
-}
 .equipment-banner strong { display: block; font-size: 1.15rem; }
 
 /* 六人をひとまとまりで見渡せる一覧。並びは表示用で、前衛・後衛はない。 */
-.quest-ui[data-page='party'] .party-roster,
 .quest-ui[data-page='party'] .recruit-roster {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
-.quest-ui[data-page='party'] .party-roster > li { margin: 0; min-width: 0; }
-.quest-ui[data-page='party'] .roster-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 10px;
-  min-width: 0;
-}
-.quest-ui[data-page='party'] .roster-card .equipment-banner {
-  flex-direction: column;
-  gap: 6px;
-  padding: 0;
-  width: 100%;
-  background: none;
-  text-align: center;
-}
-.quest-ui[data-page='party'] .equipment-banner-compact > div { width: 100%; }
-.quest-ui[data-page='party'] .equipment-banner-compact .equipment-portrait {
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-}
-.quest-ui[data-page='party'] .equipment-banner-compact strong { font-size: .95rem; }
-.quest-ui[data-page='party'] .equipment-banner-compact .small {
-  display: block;
-  margin-top: 2px;
-  font-size: .75rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
 .quest-ui[data-page='party'] .member-level { display: block; color: var(--accent); }
-.quest-ui[data-page='party'] .roster-resources {
-  width: 100%;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 8px;
-  font-size: .75rem;
-  line-height: 1.45;
-}
 .quest-ui[data-page='party'] .recruit-roster :is(strong, small) {
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -104,12 +54,9 @@
   box-shadow: inset 0 -3px #80683c;
 }
 @media (max-width: 560px) {
-  .quest-ui[data-page='party'] .party-roster,
   .quest-ui[data-page='party'] .recruit-roster { gap: 6px; }
-  .quest-ui[data-page='party'] .roster-card { padding: 8px 6px; }
 }
 @media (max-width: 359px) {
-  .quest-ui[data-page='party'] .party-roster,
   .quest-ui[data-page='party'] .recruit-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -381,11 +328,9 @@
 .quest-ui .app:has(.member-main-tabs) .page-heading h1 { font-size: 1.2rem; }
 .quest-ui .app:has(.member-main-tabs) #party-navigation .section-tabs { margin: 0; }
 .quest-ui .app:has(.member-main-tabs) #party-navigation button,
-.quest-ui #view > .member-back,
 .quest-ui #view :is(.member-main-tabs, .member-skill-tabs, .member-ability-tabs) button {
   min-width: 0; margin: 0; padding: 5px 4px; min-height: 40px; font-size: 14px;
 }
-.quest-ui #view > .member-back { background: none; border: none; box-shadow: none; }
 #view > .equipment-banner {
   padding: 6px 10px;
   background: linear-gradient(90deg,#0d1a2ef5,#0d1a2e22), url('../art/town.webp') center 43% / cover;
