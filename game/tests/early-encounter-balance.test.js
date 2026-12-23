@@ -75,13 +75,13 @@ test('出発時の能力版を維持し、旧版の遠征でも次の戦闘は�
 });
 
 test('武器、胴・頭・腕の不足を独立に補正。未装備は★1、上位装備の相殺なし', () => {
-  assert.deepEqual([1,2,3,4,undefined].map(star => weaponStarFactor(star,1)), [1,.96,.02,.02,1]);
+  assert.deepEqual([1,2,3,4,undefined].map(star => weaponStarFactor(star,1)), [1,1,.02,.02,1]);
   assert.equal(weaponStarFactor(3,undefined), .02);
   assert.equal(weaponStarFactor(3,4), 1);
   assert.equal(armorStarFactor(3), 4.5);
-  assert.equal(armorStarFactor(2,1,1,1), 1.05);
-  assert.equal(armorStarFactor(3,2,4,3), 1.05 ** .6);
-  assert.equal(armorStarFactor(3,1,3,3), 1.05 * (3/1.05) ** (1.2-1));
+  assert.equal(armorStarFactor(2,1,1,1), 1);
+  assert.equal(armorStarFactor(3,2,4,3), 1);
+  assert.equal(armorStarFactor(3,1,3,3), 3 ** (1.2-1));
   assert.equal(armorStarFactor(4,1,1,1), 4.5);
   for (const star of [1,2,3,4,5]) {
     const enemy = makeEnemy(data, 'job_trial_v2_'+star, {boss:true,lv:star*10-5});
@@ -89,11 +89,11 @@ test('武器、胴・頭・腕の不足を独立に補正。未装備は★1、�
   }
 });
 
-test('防具3部位がすべて2★不足したときだけ最大補正。1部位でも更新すれば従来の補間に戻る', () => {
+test('防具の加重不足1までは等倍、全3部位が2★不足したときだけ最大補正', () => {
   for (const body of [1,2,3]) for (const head of [1,2,3]) for (const arm of [1,2,3]) {
     const gap = (3*(3-body) + (3-head) + (3-arm)) / 5;
-    const previous = gap <= 1 ? 1.05 ** gap : 1.05 * (3/1.05) ** (gap-1);
-    assert.equal(armorStarFactor(3,body,head,arm), gap === 2 ? 4.5 : previous);
+    const interpolated = 3 ** Math.max(0, gap - 1);
+    assert.equal(armorStarFactor(3,body,head,arm), gap === 2 ? 4.5 : interpolated);
   }
 });
 
@@ -120,7 +120,7 @@ test('闘技場の実戦で★1装備の通常攻撃と被弾に不足補正を�
   }
   const [outgoing,incoming] = exchange(1);
   assert.ok(outgoing > 100 && incoming > 100);
-  for (const [star,weapon,armor] of [[2,.96,1.05],[3,.02,4.5],[4,.02,4.5]]) {
+  for (const [star,weapon,armor] of [[2,1,1],[3,.02,4.5],[4,.02,4.5]]) {
     const [dealt,taken] = exchange(star);
     assert.ok(Math.abs(dealt - outgoing*weapon) <= 1);
     assert.ok(Math.abs(taken - incoming*armor) <= (1+armor)/2);
@@ -146,8 +146,8 @@ test('★1〜12の装備不足は2段階で頭打ち。範囲外は等倍', () =
   for (let star=1; star<=12; star++) {
     for (let gear=1; gear<=12; gear++) {
       const gap = Math.max(0,Math.min(2,star-gear));
-      assert.equal(weaponStarFactor(star,gear), [1,.96,.02][gap]);
-      assert.equal(armorStarFactor(star,gear,gear,gear), [1,1.05,4.5][gap]);
+      assert.equal(weaponStarFactor(star,gear), [1,1,.02][gap]);
+      assert.equal(armorStarFactor(star,gear,gear,gear), [1,1,4.5][gap]);
     }
   }
   for (const star of [undefined,null,0,2.5,13]) {
