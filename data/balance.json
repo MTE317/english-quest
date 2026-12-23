@@ -1475,7 +1475,12 @@
       "map11_tidal_tunnel": 15000,
       "map11_predator_house": 21000,
       "map11_magic_wall": 30000,
-      "map11_genesis_chamber": 42000
+      "map11_genesis_chamber": 42000,
+      "map12_wind_gate": 11400,
+      "map12_lightning_pass": 15000,
+      "map12_hollow_cliffs": 21000,
+      "map12_titan_village": 30000,
+      "map12_dragon_peak": 42000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",

@@ -137,8 +137,8 @@ test('MAP2〜5全36地点は発見後だけ承認済みの固定額で買え、�
   assert.equal(fees.map2_sluice_ruins,1500);
   assert.equal(fees.map5_sector_zero,39000);
   assert.equal(nodes.length,36);
-  assert.equal(Object.keys(data.balance.guild_habitat.fees).length,79);
-  assert.equal(Object.values(fees).reduce((sum,fee)=>sum+fee,0),947700);
+  assert.equal(Object.keys(data.balance.guild_habitat.fees).length,84);
+  assert.equal(Object.values(fees).reduce((sum,fee)=>sum+fee,0),1067100);
   assert.deepEqual(guildHabitatOffers(data,session.game).map(o=>o.id),[GRASSLAND]);
   assert.throws(()=>buyGuildHabitat(data,session.game,nodes[0].id),/未発見|まだ発見/);
   for(const n of nodes){
