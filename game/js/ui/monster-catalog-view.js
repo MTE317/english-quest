@@ -5,11 +5,11 @@ import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=gear12-1';
-import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=arcadia-1';
-import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js?v=arcadia-1';
-import { expeditionBattleAp } from '../battle.js?v=arcadia-1';
-import { affinityView } from './enemy-affinity-view.js?v=arcadia-1';
-import { monsterSpriteUrl } from './enemy-sprite.js?v=arcadia-1';
+import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=alchemia-1';
+import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js?v=alchemia-1';
+import { expeditionBattleAp } from '../battle.js?v=alchemia-1';
+import { affinityView } from './enemy-affinity-view.js?v=alchemia-1';
+import { monsterSpriteUrl } from './enemy-sprite.js?v=alchemia-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 

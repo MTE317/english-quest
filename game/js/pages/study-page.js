@@ -1,7 +1,7 @@
 import {essenceRefreshActive,essenceGradeNames,studyEssenceWeights} from '../essence-grades.js?v=essence-refresh-1';
 import {starStoneActive} from '../workshop-materials.js?v=gear12-1';
 import { spriteIcon } from '../ui/item-icons.js?v=affix-transfer-1';
-import { loadGameData } from '../gamedata.js?v=arcadia-1';
+import { loadGameData } from '../gamedata.js?v=alchemia-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=save-v5-2';
 import { normalizeSessionGame } from '../game-state.js?v=frostoria-2';

@@ -3,7 +3,7 @@ import { itemIcon, materialIcon } from '../ui/item-icons.js?v=affix-transfer-1';
 import { dropIncenseChoices, dropIncenseLabel } from '../drop-refresh-incense.js?v=gear12-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=arcadia-1';
+import { loadGameData } from '../gamedata.js?v=alchemia-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
@@ -15,28 +15,28 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   lateRestStop, restStopGuide, returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=arcadia-1';
-import { backpackSummary, addItem } from '../loot.js?v=arcadia-1';
+} from '../dungeon.js?v=alchemia-1';
+import { backpackSummary, addItem } from '../loot.js?v=alchemia-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=gear12-1';
-import { createBattleView } from '../ui/battle-view.js?v=arcadia-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=arcadia-1';
-import { createExpeditionCarry } from '../ui/expedition-carry.js?v=arcadia-1';
+import { createBattleView } from '../ui/battle-view.js?v=alchemia-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=alchemia-1';
+import { createExpeditionCarry } from '../ui/expedition-carry.js?v=alchemia-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=frostoria-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
-import { createWorldMapView } from '../ui/world-map-view.js?v=arcadia-1';
+import { createWorldMapView } from '../ui/world-map-view.js?v=alchemia-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=gear12-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=arcadia-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=alchemia-1';
 
-import { expeditionScene } from '../ui/scenery.js?v=arcadia-1';
+import { expeditionScene } from '../ui/scenery.js?v=alchemia-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=gear12-1';
-import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=arcadia-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=arcadia-1';
-import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=arcadia-1';
+import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=alchemia-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=alchemia-1';
+import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=alchemia-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();

@@ -1491,7 +1491,12 @@
       "map14_warded_hall": 21000,
       "map14_radiant_gallery": 30000,
       "map14_three_rings": 30000,
-      "map14_forbidden_vault": 42000
+      "map14_forbidden_vault": 42000,
+      "map15_mutant_waste": 15000,
+      "map15_earth_forge": 21000,
+      "map15_scorched_lab": 30000,
+      "map15_automaton_works": 30000,
+      "map15_crimson_kiln": 42000
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",

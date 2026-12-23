@@ -50,7 +50,7 @@ test('旧ファイルが存在しない公開環境でも現行ゲームを構�
   assert.equal(data.jobs.length, 50);
   assert.equal(data.ranks.length, 0);
   assert.equal(data.backpackTiers.length, 0);
-  assert.equal(data.worldRoutes.nodes.length, 95);
+  assert.equal(data.worldRoutes.nodes.length, 100);
   assert.equal(data.seasonCalendarRetired, true);
   assert.ok(data.facilities.length > 0);
   assert.equal(data.currentEquipmentOnly,true);
