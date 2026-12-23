@@ -1,3 +1,4 @@
+import { MATERIAL_PRIORITIES, materialPriority } from '../material-payment.js?v=auto-1';
 import { GameSession } from '../save.js?v=save-v5-2';
 import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=adventure-learning-1';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
@@ -20,11 +21,13 @@ async function show() {
   const [learningCatalog, srs] = await Promise.all([loadLearningCatalog(), loadJson('srs.json')]);
   const game = session.game;
   const settings = loadSettings();
+  settings.manaPriority = materialPriority('manaPriority', settings);
+  settings.stonePriority = materialPriority('stonePriority', settings);
   const scheduler = new Scheduler(srs.data);
   settings.newDailyLimit = String(scheduler.dailyNewLimit(settings.newDailyLimit));
   const change = (key, value) => {
     settings[key] = value;
-    saveSettings(settings);
+    saveSettings({ ...loadSettings(), [key]: value });
     if (key === 'music') setSceneMusic('facility');
   };
   const control = (label, key, options) => el('label', { class: 'small' }, label,
@@ -39,6 +42,11 @@ async function show() {
     el('p', { class: 'muted small' }, '全教材・全遠征で共通。午前4時に切り替わります。上限後も復習をしながら冒険できます。'),
     control('翻訳の方向', 'direction', [[DIRECTION.EN_JA, '英→日'], [DIRECTION.JA_EN, '日→英'], ['mixed', '混ぜる']]),
     control('出題形式', 'format', [['meaning', '意味の4択'], ['mixed', '意味・空欄・場面を混ぜる'], ['cloze', '空欄を優先'], ['situation', '場面を優先']]),
+    el('h2', {}, '素材の消費優先順位'),
+    control('魔素（強化・調合・転職）', 'manaPriority', MATERIAL_PRIORITIES),
+    control('強化石（強化）', 'stonePriority', MATERIAL_PRIORITIES),
+    el('p', { class: 'muted small' }, '下級優先は低い★から、同級優先は必要な★から使います。同級のみでは下級を使いません。'),
+    el('p', { class: 'muted small' }, '魔素は5個、強化石は3個で1つ上の★の1個分。複数の★を合算し、余りは残します。上位素材は自動で使いません。'),
     el('h2', {}, '音の設定'),
     control('BGM・勝利ファンファーレ', 'music', [['on', 'オン'], ['off', 'オフ']]),
     control('ボタン・戦闘の効果音', 'effects', [['on', 'オン'], ['off', 'オフ']]));

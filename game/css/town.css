@@ -405,6 +405,7 @@ body:has(.guild-view) {
 .temple-payment input[type=radio] { width: 18px; height: 18px; margin: 0 2px; flex: none; }
 .temple-payment span:last-child { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .temple-payment small { color: #ffdf9a; white-space: nowrap; }
+.temple-payment span:last-child small { display: block; text-align: right; }
 .temple-payment a { display: inline-block; padding: 6px 0; }
 @media (max-width: 760px) {
   .temple-job-detail { scroll-margin-bottom: calc(80px + env(safe-area-inset-bottom)); }

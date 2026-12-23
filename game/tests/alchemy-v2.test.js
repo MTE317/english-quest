@@ -158,3 +158,33 @@ test('公開相当の全MAPデータで調合・戦闘・遠征報酬・帰還�
  assert.equal(session.run,null);
  assert.ok(session.game.storage.materials.enhancement_stone_star_1>=1);
 });
+
+test('調合は下級魔素の合算をプレビューと決済で共有し、二重計上・内訳変更を防ぐ',async()=>{
+  const {brew,brewMaterials,canBrew}=await import('../js/workshop.js');
+  const materials=new Map([1,2,3,4].map(rank=>['mana_star_'+rank,{rank,kind:'mana',name:'魔素 ★'+rank}]));
+  const {items,recipes}=alchemyCatalog(3);
+  const data={materials,items:new Map(items.map(item=>[item.id,item]))};
+  const recipe=recipes.find(r=>r.result==='attack_single_fire_3');
+  const essence='essence_v2_fire_2';
+  materials.set(essence,{name:'炎のエッセンスⅡ',kind:'essence'});
+  const g={gold:100000,items:{},storage:{materials:{mana_star_1:7,mana_star_2:4,mana_star_3:3,mana_star_4:50,[essence]:1}}};
+  const q=brewMaterials(data,g,recipe);
+  assert.deepEqual(q.payment,{mana_star_1:5,mana_star_2:4,mana_star_3:2,[essence]:1});
+  g.storage.materials.mana_star_1=4;
+  const before=structuredClone(g);
+  assert.ok(canBrew(data,g,recipe));
+  assert.throws(()=>brew(data,g,recipe,q.payment),/消費内容/);
+  assert.deepEqual(g,before);
+  g.storage.materials.mana_star_1=7;
+  brew(data,g,recipe,q.payment);
+  assert.deepEqual(g.storage.materials,{mana_star_1:2,mana_star_3:1,mana_star_4:50});
+  const mixed={...recipe,materials:'mana_star_3:1|mana_star_2:1'};
+  g.storage.materials={mana_star_1:5,mana_star_2:4,mana_star_4:50};
+  assert.equal(canBrew(data,g,mixed),false);
+  const snapshot=structuredClone(g);
+  assert.throws(()=>brew(data,g,mixed),/足りません/);
+  assert.deepEqual(g,snapshot);
+  g.storage.materials.mana_star_1=10;
+  brew(data,g,mixed);
+  assert.deepEqual(g.storage.materials,{mana_star_4:50});
+});

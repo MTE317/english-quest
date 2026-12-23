@@ -1,3 +1,5 @@
+import { materialPriority, tierPayment } from './material-payment.js?v=auto-1';
+
 // 工房で使う学習報酬素材。石の種類は装備★ではなく強化先の値で決める。
 // 新方式は旧段階石と別ID。旧在庫を破壊的に変換しない。
 export const starStoneActive = data => data.balance?.loot_refresh?.active === true
@@ -9,16 +11,9 @@ export const STAR_STONES = Object.freeze(Array.from({length:12}, (_, i) => ({
 export function starStoneForGear(data, star) {
   return starStoneActive(data) && Number.isInteger(star) && star >= 1 && star <= STAR_STONES.length;
 }
-// 同★を優先し、不足分は下位★を3の世代差乗で代用。異なる★の端数は混ぜない。
 export function starStonePlan(game, stone) {
-  let missing = stone.count;
-  const payment = {};
-  for (let star=stone.star; star>=1 && missing>0; star--) {
-    const id=starStoneId(star), rate=stone.lowerRatio ** (stone.star-star);
-    const units=Math.min(missing, Math.floor((game.storage.materials[id] ?? 0)/rate));
-    if (units>0) { payment[id]=units*rate; missing-=units; }
-  }
-  return {payment,missing};
+  return tierPayment(game.storage.materials, starStoneId, stone.star, stone.count, stone.lowerRatio,
+    materialPriority('stonePriority'));
 }
 export const STONE_STAGES = Object.freeze([
   { id: 'enhancement_stone_1', name: '強化石I', minFacility: 1 },
@@ -66,8 +61,7 @@ export function stonePayment(game, stone) {
     ...(missing ? { [fragmentId]: missing * 3 } : {}) };
 }
 export function availableStones(game, stone) {
-  if (stone.star) return STAR_STONES.slice(0,stone.star).reduce((sum,row) =>
-    sum + Math.floor((game.storage.materials[row.id] ?? 0) / stone.lowerRatio ** (stone.star-row.star)),0);
+  if (stone.star) return starStonePlan(game, stone).available;
   const stage = STONE_STAGES.findIndex(row => row.id === stone.id) + 1;
   return (game.storage.materials[stone.id] ?? 0) +
     Math.floor((game.storage.materials[stoneFragmentId(stage)] ?? 0) / 3);

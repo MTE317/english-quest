@@ -12,7 +12,7 @@ import { weaponHands } from '../js/dual-wield.js';
 import { dropRefreshPool,dropRefreshBrandWeight,dropRefreshPreview,rollOrdinaryBattleGear } from '../js/drop-refresh.js';
 import { brew,dismantle,enhance,enhanceQuote,enchant } from '../js/workshop.js';
 import { stackSellPrice } from '../js/shop-selling.js';
-import { exchangeMana } from '../js/mana.js';
+import { manaPlan } from '../js/mana.js';
 import { dropRefreshSiteInfo,equipmentCatalogRows } from '../js/ui/drop-refresh-catalog.js';
 import { catalogEquipmentDetails } from '../js/ui/equipment-catalog-view.js';
 import { seededRng } from './helpers.js';
@@ -76,7 +76,7 @@ test('既存データは町で★12へ更新し、★7防具の既存補正と�
   assert.deepEqual(dropRefreshPool(data,13),[]);
 });
 
-test('★8〜12の調合・再付与・強化・分解・売却、公開された地点間の魔素交換と図鑑',()=>{
+test('★8〜12の調合・再付与・強化・分解・売却、下級魔素の換算と図鑑',()=>{
   const game=fresh();
   game.gold=1e9;
   const staged={...data,worldRoutes:{...data.worldRoutes,nodes:[...data.worldRoutes.nodes]}};
@@ -98,7 +98,9 @@ test('★8〜12の調合・再付与・強化・分解・売却、公開され�
     }
     const rng=seededRng(star);
     const [gear]=rollOrdinaryBattleGear(data,game,star,rng,r=>Number(r.kind==='sword'),profile);
-    stock[mana]=15;stock[stone]=54;stock.enchant_powder=10;
+    // 直前の★で分解した石を別に保管し、この★だけで10段分の必要数を検証する。
+    delete stock['enhancement_stone_star_'+(star-1)];
+    stock[mana]=14;stock['mana_star_'+(star-1)]=5;stock[stone]=54;stock.enchant_powder=10;
     game.storage.gear.push(gear);
     for(let n=0;n<10;n++){
       assert.equal(enhanceQuote(data,game,gear).stone.id,stone);
@@ -112,16 +114,14 @@ test('★8〜12の調合・再付与・強化・分解・売却、公開され�
     assert.ok(game.storage.materials[stone]>0);
     const id='site'+star;
     staged.worldRoutes.nodes.push({id,key:id,name:id,rank:star});
-    game.storage.materials['mana_star_'+(star-1)]=5;
-    exchangeMana(staged,game,star-1,1);
-    assert.equal(game.storage.materials[mana],1);
+    assert.equal(game.storage.materials['mana_star_'+(star-1)],undefined);
     game.catalog={gear:[gear.id]};
     const row=equipmentCatalogRows(staged,game).find(r=>r.star===star);
     assert.equal(row.entries.length,84+({8:27,9:24,10:25,11:16,12:25}[star]??0));
     const details=catalogEquipmentDetails(staged,game,row.entries.find(e=>e.collected));
     assert.equal(details.variants[0].level,(star-1)*10);
   }
-  assert.throws(()=>exchangeMana(staged,game,12,1),/交換できない/);
+  assert.throws(()=>manaPlan(game.storage.materials,13,1),/等級/);
 });
 
 test('吹雪の双関だけで中ボス・ボスの既存報酬の後に追加抽選し、固有品と素材を保つ',()=>{

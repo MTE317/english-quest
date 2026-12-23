@@ -12,11 +12,10 @@ import { seededRng } from '../dungeon.js?v=astraea-1';
 import {
   calendarOf,
 } from '../town.js?v=gear12-1';
-import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=gear12-1';
-import { jobPaymentView } from '../ui/job-materials-view.js?v=personal-temple-1';
-import { jobMaterials } from '../job-materials.js?v=personal-temple-1';
+import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=auto-1';
+import { jobPaymentView } from '../ui/job-materials-view.js?v=auto-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=dismantle-1';
+import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=auto-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -73,7 +72,7 @@ const facilityGroups = [
     { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
   ] },
   { title: '買い物・強化', cards: [
-    { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・調合・エッセンス交換・魔素交換', show: items },
+    { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・調合・エッセンス交換', show: items },
     { id: 'workshop', name: '工房', icon: 'workshop', get detail() { return data?.balance?.loot_refresh?.active === true ? '装備の強化・エンチャント・分解' : '装備の制作・強化・分解'; },
       show: () => workshopView(data, session.game, act, rng, workshopSelection) },
     { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
@@ -239,8 +238,7 @@ function temple() {
   const choice = {};
   const submit = el('button', { class: 'primary', disabled: current || g.gold < fee, onclick: () => {
     const index = templeMember;
-    const payment = jobMaterials(data, g, member, selected.id, choice);
-    const costs = [feeLabel, ...(payment?.selected ?? []).map(m => m.name + '×' + m.need)].join('、');
+    const costs = [feeLabel, choice.breakdown].filter(Boolean).join('、');
     if (!confirm(`${member.name}を${selected.name}に転職しますか？（${costs}）\n全装備を外して固定枠を解除し、新しいジョブのおまかせ装備を実行します。${levelWarning ? '\n'+levelWarning : ''}`)) return;
     act(gg => {
       const paid = changeJobAndRecommend(data, gg, index, selected.id, choice);
