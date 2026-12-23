@@ -31,7 +31,7 @@ const round5 = n => Math.max(5, Math.round(n / 5) * 5);
 
 test('全装備の★別基準額を20%増やし、等級倍率を掛けてから一度だけ5G単位に丸める', () => {
   const previous = [120, 240, 380, 550, 750, 1000, 1350, 1800, 2400, 3200, 4300, 5700];
-  const rates = { common: 1, uncommon: 1.1, rare: 1.2, epic: 1.3, legendary: 1.4, artifact: 1.5, origin: 1.7 };
+  const rates = { common: 1, uncommon: 1.1, rare: 1.25, epic: 1.45, legendary: 1.7, artifact: 2, origin: 2.5 };
   const g = setup();
   for (const [index, base] of previous.entries()) {
     for (const slot of ['weapon', 'shield', 'head', 'body', 'arm', 'cloak', 'accessory']) {
@@ -42,6 +42,23 @@ test('全装備の★別基準額を20%増やし、等級倍率を掛けてか�
       }
     }
   }
+});
+
+test('★5の全7等級のまとめ売りは旧見積もりを拒否し、新しい単価の合計だけを加算する', () => {
+  const g = setup();
+  const rarities = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'origin'];
+  for (const rarity of rarities) addGear(g, 5, rarity).dropRefresh = true;
+  const filter = { stars: [5], rarities };
+  const targets = bulkSellTargets(data, g, filter);
+  assert.deepEqual(targets.map(gear => sellPrice(data, gear)), [900, 990, 1125, 1305, 1530, 1800, 2250]);
+  const quote = bulkSellQuote(data, targets);
+  assert.equal(quote.total, 9900);
+  const before = structuredClone(g);
+  assert.throws(() => sellGearMany(data, g, filter, { ...quote, total: 8280 }), /変わりました/);
+  assert.deepEqual(g, before);
+  sellGearMany(data, g, filter, quote);
+  assert.equal(g.gold, before.gold + 9900);
+  assert.equal(g.storage.gear.length, 0);
 });
 
 test('旧セーブの単品とまとめ売りは個体・強化値を保った同じ5G単価。素材は1/1/3Gを超えない', () => {
@@ -55,11 +72,11 @@ test('旧セーブの単品とまとめ売りは個体・強化値を保った�
   session.startNew(g);
   const loaded = new GameSession({ storage }).game;
   assert.deepEqual(uidSet(loaded), uidSet(g));
-  assert.deepEqual(loaded.storage.gear.map(gear => sellPrice(data, gear)), [145, 545, 1350, 3240]);
+  assert.deepEqual(loaded.storage.gear.map(gear => sellPrice(data, gear)), [145, 570, 1800, 3240]);
   const split = structuredClone(loaded);
   const filter = { stars: [1, 3, 5, 8], rarities: ['common','rare','artifact','unique'], includeEnhanced: true };
   const quote = bulkSellQuote(data, bulkSellTargets(data, loaded, filter));
-  assert.equal(quote.total, 5280);
+  assert.equal(quote.total, 5755);
   sellGearMany(data, loaded, filter, quote);
   for (const uid of quote.uids) sellGear(data, split, uid);
   assert.deepEqual(loaded, split);
