@@ -49,7 +49,7 @@ test('配置、出現率境界、8体上限、戦闘番号単位の再抽選防�
       assert.equal(e.star,node.rank);
       ids.add(e.monsterId);
       assert.equal(enemySpriteUrl(node.id,e.monsterId),monsterSpriteUrl(e.monsterId));
-      assert.ok(!catalogMonsters(data).some(m=>m.id===e.monsterId));
+      assert.equal(catalogMonsters(data).filter(m=>m.id===e.monsterId).length,1);
     }
     for (const rate of [0,.079999,.08,.99]) {
       const run={rareVersion:1,dungeonId:node.id,worldVisit:1,floor:1,battleIndex:0};
@@ -169,7 +169,7 @@ test('初巡の順番、束縛と固有行動、戦闘状態の保存',()=>{
   }
 });
 
-test('希少種の図鑑は遭遇済みの名前・地点だけを開示し、通常図鑑と分離する', t=>{
+test('希少種は共通図鑑に表示し、名前・地点は遭遇分だけ開示する', t=>{
   class FakeNode {
     constructor(tag, text = '') {
       Object.assign(this, { tag, text, attrs: {}, listeners: {}, children: [] });
@@ -196,11 +196,13 @@ test('希少種の図鑑は遭遇済みの名前・地点だけを開示し、�
 
   const s=sessionFor(siteFor('crystal')), e=s.run.battle.enemies.at(-1);
   const other=rareSpecies.find(m=>m.id!==e.monsterId);
-  const catalog=monsterCatalogView(data,s.game,{rare:true});
+  const catalog=monsterCatalogView(data,s.game,{selected:e.monsterId});
+  assert.ok(catalog.textContent.includes(' / 282種'));
+  assert.ok(catalog.textContent.includes(s.run.battle.enemies[0].name));
   assert.ok(catalog.textContent.includes(e.name));
   assert.ok(!catalog.textContent.includes(other.name));
   assert.ok(!catalog.textContent.includes('独立に2回'));
-  assert.ok(!monsterCatalogView(data,s.game,{}).textContent.includes(e.name));
+  assert.ok(monsterCatalogView(data,s.game,{}).textContent.includes(e.name));
   for (const m of rareSpecies) {
     const site=sites.find(n=>makeRare(n.id).monsterId===m.id);
     const game={catalog:{monsters:[m.id],defeats:{[m.id]:5},encounterSites:{[m.id]:{[site.id]:[1]}}}};

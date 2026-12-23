@@ -1,4 +1,4 @@
-import { addRareEncounter } from './rare-species.js';
+import { addRareEncounter, rareSpeciesEnabled } from './rare-species.js';
 import { dropRefreshRole } from './drop-refresh.js?v=gear12-1';
 import {activeEnemyConceptRevision} from './enemy-concepts.js';
 import { pinEnemyActionCounts } from './enemy-action-order.js';
@@ -322,7 +322,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision,
       lateRestVersion: 1,
-      ...(data.worldRoutes.encounterRevision==='world-enemy-v4' && rarityFirstActive(data)
+      ...(rareSpeciesEnabled(data)
         ? {rareVersion:1,rareRng:Math.imul((seed>>>0)^0xa175d3b9,0x9e3779b1)>>>0} : {}),
       worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...activeWorldEnemyCombatRules(data),

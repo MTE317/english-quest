@@ -4,6 +4,10 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { habitatRewardState, claimHabitatReward } from '../js/guild-habitat-rewards.js';
+import { catalogMonsters } from '../js/monster-catalog.js';
+import { rareSpecies, makeRare } from '../js/rare-species.js';
+import { guildHabitatInfo } from '../js/guild-habitat.js';
+import { awardBattleGuildPoints, guildPointBase } from '../js/guild-points.js';
 import { guildHabitatView } from '../js/ui/guild-habitat-view.js';
 
 const data = await loadLiveData();
@@ -14,8 +18,8 @@ const fullGame = () => {
   const g = makeGame();
   g.worldJourney.seen = nodes.map(n => n.key);
   g.habitatPurchases = nodes.map(n => n.id);
-  g.catalog = { monsters: [...data.monsters.keys()],
-    defeats: Object.fromEntries([...data.monsters.keys()].map(id => [id, 5])) };
+  const monsters = catalogMonsters(data).map(m=>m.id);
+  g.catalog = { monsters, defeats: Object.fromEntries(monsters.map(id => [id, 5])) };
   g.cleared = Object.fromEntries(nodes.map(n => [n.id, 1]));
   return g;
 };
@@ -121,6 +125,7 @@ test('町の取引・セーブ再読込・保存失敗時の取り消しを検�
 test('現行生息画面で未達成・受取可能・受取済を表示し、MAP選択を保ちながら請求する', t => {
   class TestNode {
     constructor(tag, text = '') { this.tag = tag; this.textContent = text; this.children = []; this.attrs = {}; this.events = {}; }
+    focus() {}
     append(...children) { this.children.push(...children); }
     setAttribute(key, value) { this.attrs[key] = value; }
     addEventListener(name, fn) { this.events[name] = fn; }
@@ -153,6 +158,25 @@ test('現行生息画面で未達成・受取可能・受取済を表示し、MA
   assert.equal(called, 'site:' + noBoss.id + ':observe');
   assert.match(render().text, /受取済/);
   assert.equal(selection.dungeon, noBoss.id);
+
+  const rare = rareSpecies.find(m=>m.dungeons.length>1);
+  const [first,second] = rare.dungeons;
+  const node = nodes.find(n=>n.id===second);
+  const habitat = () => guildHabitatView(data,g,undefined,{dungeon:second,region:String(node.region??1)},()=>{});
+  g.catalog.monsters=g.catalog.monsters.filter(id=>id!==rare.id);
+  const unknown=habitat();
+  assert.match(unknown.text,/？？？/);
+  assert.ok(!unknown.text.includes(rare.name) && !unknown.text.includes('希少種'));
+  assert.ok(!unknown.all().some(el=>el.attrs.src?.includes(rare.id)));
+  g.catalog.monsters.push(rare.id);
+  g.catalog.encounterSites={[rare.id]:{[first]:[1]}};
+  const known=habitat();
+  const entry=known.all().find(el=>el.tag==='button' && el.text.includes(rare.name));
+  assert.match(entry.text,/図鑑完成/);
+  assert.ok(entry.all().some(el=>el.attrs.src?.includes(rare.id)));
+  entry.events.click();
+  assert.ok(known.text.includes('★'+node.rank+' '+node.name));
+  assert.ok(!known.text.includes('★'+makeRare(first).star+' '+data.dungeons.get(first).name));
 });
 
 test('不正な所持数や受取記録では素材も記録も変更しない', () => {
@@ -183,4 +207,80 @@ test('氷原の完成報酬は独立し、最初の5地域の達成条件と受�
   assert.equal(find(after.regions.get(6),'boss').total,3);
   assert.equal(find(after.regions.get(6),'complete').complete,true);
   assert.throws(()=>claimHabitatReward(data,game,before.world.key),/受取済/);
+});
+
+test('全51地点の生息枠で希少種を1枠ずつ加え、未観測なら他の敵と同じ匿名枠にする', () => {
+  const g = fullGame();
+  const observed = new Set();
+  let added = 0;
+  for (const node of nodes) {
+    const rare = makeRare(node.id);
+    const ordinary = new Set(node.habitat.map(m=>m.id));
+    const {slots} = guildHabitatInfo(data,g,node.id);
+    assert.equal(slots.length, ordinary.size + Number(!!rare), node.id);
+    if (!rare) continue;
+    const id = rare.monsterId;
+    added++;
+    observed.add(id);
+    assert.ok(!ordinary.has(id));
+    const index = slots.findIndex(s=>s.encounteredId===id);
+    assert.ok(index>=0);
+    const unseen = {...g,catalog:{monsters:g.catalog.monsters.filter(m=>m!==id)}};
+    const hidden = guildHabitatInfo(data,unseen,node.id).slots;
+    assert.deepEqual(hidden, slots.map((s,i)=>i===index ? {...s,encounteredId:null} : s));
+    assert.deepEqual(hidden[index], {seasonNames:'通年',inSeason:true,encounteredId:null,hasLockedRecipe:false});
+  }
+  assert.equal(added,22);
+  assert.equal(observed.size,12);
+});
+
+test('同種の観測と5体討伐を全配置先・地域・総合報酬へ反映し、旧受取記録は保持する', () => {
+  const g = fullGame();
+  const {id,dungeons} = rareSpecies.find(m=>m.dungeons.length>1);
+  const site = dungeons[0], region = nodes.find(n=>n.id===site).region ?? 1;
+  const completed = habitatRewardState(data,g);
+  const oldKey = find(completed.sites.get(site),'complete').key;
+  g.habitatRewardClaims = [oldKey];
+  g.catalog.monsters = g.catalog.monsters.filter(m=>m!==id);
+  delete g.catalog.defeats[id];
+  const unseen = habitatRewardState(data,g);
+  for (const node of nodes) {
+    const affected = dungeons.includes(node.id);
+    for (const kind of ['observe','complete']) {
+      const r = find(unseen.sites.get(node.id),kind);
+      assert.equal(r.total-r.current,Number(affected),node.id);
+    }
+    assert.deepEqual(find(unseen.sites.get(node.id),'boss'),find(completed.sites.get(node.id),'boss'));
+  }
+  assert.equal(find(unseen.regions.get(region),'observe').complete,false);
+  assert.equal(find(unseen.sites.get(site),'complete').claimed,true);
+  assert.throws(()=>claimHabitatReward(data,g,oldKey),/受取済/);
+  g.catalog.monsters.push(id);
+  g.catalog.defeats[id]=4;
+  const partial = habitatRewardState(data,g);
+  assert.equal(find(partial.regions.get(region),'observe').complete,true);
+  assert.equal(find(partial.regions.get(region),'complete').complete,false);
+  assert.equal(partial.world.complete,false);
+  assert.throws(()=>claimHabitatReward(data,g,partial.world.key),/達成/);
+  g.catalog.defeats[id]=5;
+  const done = habitatRewardState(data,g);
+  assert.ok(done.rows.every(r=>r.complete));
+  assert.throws(()=>claimHabitatReward(data,g,oldKey),/受取済/);
+  claimHabitatReward(data,g,done.world.key);
+  assert.deepEqual(g.habitatRewardClaims,[oldKey,done.world.key]);
+});
+
+test('希少種の図鑑完成名声は討伐地点の★で1回。逃走では支給しない',()=>{
+  const g=makeGame();
+  const {id,dungeons}=rareSpecies.find(m=>m.dungeons.length>1);
+  const run={dungeonId:dungeons[1]};
+  const enemy=makeRare(run.dungeonId);
+  enemy.hp=0;
+  g.guildRecords={version:1,bestiary:[],clears:[],bosses:[]};
+  g.catalog={monsters:[id],defeats:{[id]:5}};
+  assert.deepEqual(awardBattleGuildPoints(data,g,run,[{...enemy,fled:true}]),[]);
+  const lines=awardBattleGuildPoints(data,g,run,[enemy]);
+  assert.equal(lines.length,1);
+  assert.equal(lines[0].points,guildPointBase(data,enemy.star)*data.balance.guild_points.bestiary_multiplier);
+  assert.deepEqual(awardBattleGuildPoints(data,g,{dungeonId:dungeons[0]},[enemy]),[]);
 });

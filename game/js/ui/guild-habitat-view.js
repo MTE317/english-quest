@@ -5,7 +5,7 @@ import { enemySpriteUrl } from './enemy-sprite.js?v=frostoria-2';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=gear12-1';
 import { monsterCatalogDetail } from './monster-catalog-view.js?v=frostoria-2';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=frostoria-2';
-import { MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
+import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
 
@@ -91,7 +91,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
       const recipe = !dropInfo && slot.hasLockedRecipe ? el('small', {class:'habitat-recipe'}, 'レシピあり') : null;
       if (!slot.encounteredId) return el('li', {}, el('div', {class:'habitat-slot'},
         el('span', {'aria-hidden':'true',class:'habitat-icon'}, '？'), el('strong', {}, '？？？'), season, recipe));
-      const monster = data.monsters.get(slot.encounteredId);
+      const monster = catalogMonster(data,slot.encounteredId);
       const src = enemySpriteUrl(id,monster.id);
       const icon = el('span', {'aria-hidden':'true',class:'habitat-icon'}, src
         ? el('img', {src,alt:'',width:40,height:40,loading:'lazy',onerror:()=>{icon.textContent=monster.icon;}})
