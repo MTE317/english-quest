@@ -391,6 +391,11 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-map11-predator-house { --scene: url('../art/map11-predator-house.webp'); }
 .scene-map11-magic-wall { --scene: url('../art/map11-magic-wall.webp'); }
 .scene-map11-genesis-chamber { --scene: url('../art/map11-genesis-chamber.webp'); }
+.scene-map12-wind-gate { --scene: url('../art/map12-wind-gate.webp'); }
+.scene-map12-lightning-pass { --scene: url('../art/map12-lightning-pass.webp'); }
+.scene-map12-hollow-cliffs { --scene: url('../art/map12-hollow-cliffs.webp'); }
+.scene-map12-titan-village { --scene: url('../art/map12-titan-village.webp'); }
+.scene-map12-dragon-peak { --scene: url('../art/map12-dragon-peak.webp'); }
 .scene-map9-drift-beach { --scene: url('../art/map9-drift-beach.webp'); }
 .scene-map9-tidal-canal { --scene: url('../art/map9-tidal-canal.webp'); }
 .scene-map9-sky-isles { --scene: url('../art/map9-sky-isles.webp'); }
@@ -445,6 +450,11 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map11-predator-house,
   .scene-map11-magic-wall,
   .scene-map11-genesis-chamber,
+  .scene-map12-wind-gate,
+  .scene-map12-lightning-pass,
+  .scene-map12-hollow-cliffs,
+  .scene-map12-titan-village,
+  .scene-map12-dragon-peak,
   .scene-map9-drift-beach,
   .scene-map9-tidal-canal,
   .scene-map9-sky-isles,

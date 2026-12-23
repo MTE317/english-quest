@@ -90,7 +90,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -140,7 +140,19 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===11?{
+  assert.deepEqual(Object.fromEntries(named),region===12?{
+    map12_named_volda_heavy_arm:.05,
+    map12_named_grantz_spear:.05,
+    map12_named_zava_dagger:.05,
+    map12_named_regol_bracelet:.05,
+    map12_named_ariek_cloak:.05,
+    map12_named_baldona_great_shield:1,
+    map12_named_barava_ring:.45,
+    map12_named_volnia_staff:.65,
+    map12_named_askaro_bow:1,
+    map12_named_gairos_hammer:.65,
+    map12_named_aerion_tome:.65
+  }:region===11?{
     map11_named_rimux_charm:.05,
     map11_named_vermil_cloak:.05,
     map11_named_narvi_dagger:.05,
@@ -189,7 +201,9 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===11?[
+  for(const [key,floors,prize,itemId] of region===12?[
+    ['80',[2,4],26000,'map12_named_baldona_great_shield'],['82',[2,4],50000,'map12_named_askaro_bow']
+  ]:region===11?[
     ['74',[2,4],18000,'map11_named_grave_great_shield'],['77',[2,4],50000,'map11_named_gloria_spear']
   ]:region===10?[['68',[2,4],18000,'map10_named_vilmi_ring']]:region===9?[
     ['62',[2,3],7500,'map9_named_calvi_bow'],['65',[2,4],36000,'map9_named_reivo_sword']
@@ -756,4 +770,86 @@ test('生命の培養殿は5戦目の中ボスを倒して再開しても、9戦
   assert.equal(s.game.cleared.map11_genesis_chamber,1);
   assert.equal(go(s,'forward').stoneId,'map_stone_18');
   assert.ok(new GameSession({storage}).game.worldJourney.stones.includes('map_stone_18'));
+});
+
+test('雷鳴の稜線と蒼氷の竜洞からガルゼアへ入り、風蝕の岩門で分岐して帰還後にワープできる',()=>{
+  for(const [from,dir,to] of [['33','forward','82'],['47','right','84']]){
+    const {session:s,storage}=begin(from);
+    clear(s);
+    const stone=go(s,'left').stoneId;
+    assert.equal(stone,'map_stone_12');
+    assert.deepEqual(entry(s.game,stone),['80']);
+    enterWorldFrontier(data,s,'map12_wind_gate',s.run.worldVisit);
+    clear(s);
+    go(s,dir);
+    assert.equal(s.run.dungeonId,worldNode(data,to).id);
+    clear(s);
+    if(to==='82'){
+      go(s,'forward');
+      assert.equal(s.run.dungeonId,'map12_titan_village');
+      clear(s);
+    }
+    returnToTown(data,s);
+    const saved=new GameSession({storage});
+    assert.deepEqual(entry(saved.game,stone),to==='82'?['80','82','83']:['80','84']);
+  }
+});
+
+test('稲光の峡路は中ボス戦から再開しても6戦目の勝利までクロノアと古巨人の集落への道が閉じている',()=>{
+  for(const dir of ['left','forward']){
+    const {session,storage}=begin('80');
+    let s=session;
+    clear(s);
+    go(s,'left');
+    assert.equal(s.run.dungeonId,'map12_lightning_pass');
+    for(let f=1;f<=6;f++){
+      assert.ok(!s.run.bossDefeated && !s.game.cleared.map12_lightning_pass);
+      assert.ok(!s.game.worldJourney.stones.includes('map_stone_13'));
+      const exits=exitChoices(data,s.game,s.run).filter(e=>!e.town);
+      assert.deepEqual(exits.map(e=>[e.to,e.open]),[['map_stone_13',false],['83',false]]);
+      startNextBattle(data,s);
+      s.save();
+      s=new GameSession({storage});
+      normalizeGame(data,s.game,s.run);
+      const bosses=s.run.battle.enemies.filter(e=>e.boss).map(e=>e.monsterId);
+      assert.deepEqual(bosses,f===3?['map12_barava']:f===6?['map12_volnia']:[]);
+      win(s);
+      s=new GameSession({storage});
+      normalizeGame(data,s.game,s.run);
+    }
+    assert.equal(s.game.cleared.map12_lightning_pass,1);
+    assert.equal(s.game.catalog.defeats.map12_barava,1);
+    assert.equal(s.game.catalog.defeats.map12_volnia,1);
+    if(dir==='left'){
+      assert.equal(go(s,dir).stoneId,'map_stone_13');
+      assert.ok(new GameSession({storage}).game.worldJourney.stones.includes('map_stone_13'));
+    }else{
+      go(s,dir);
+      assert.equal(s.run.dungeonId,'map12_titan_village');
+    }
+  }
+});
+
+test('ガルゼアは岩門の高物防、巨人のみの集落、雷と風の攻撃属性、再登場個体の難度を維持する',()=>{
+  const pin={};
+  pinEnemyStatPreview(data,pin);
+  const live=worldDataForRun(data,pin);
+  const gate=worldNode(data,'80');
+  for(const id of ['eq3_sealed_golem','map4_melt_volk']){
+    assert.ok(gate.pool.includes(id));
+    assert.ok(data.monsters.get(id).dungeons.length>=3);
+  }
+  for(const node of data.worldRoutes.nodes.filter(n=>n.region===12)){
+    for(const {id} of node.habitat){
+      const enemy=makeEnemy(live,id,{dungeonId:node.id});
+      assert.equal(enemy.star,node.rank,id);
+      assert.ok(enemy.lv>node.rank*10-10 && enemy.lv<=node.rank*10,id);
+      if(node.key==='80')assert.ok(enemy.def>enemy.res,id);
+      if(node.key==='83')assert.deepEqual(data.monsters.get(id).types,['giant']);
+      if(node.key==='84'||(node.key==='81'&&id!=='map12_barava')){
+        const element=node.key==='81'?'thunder':'wind';
+        assert.ok(enemy.skillProfile.skills.some(a=>a.element===element),id);
+      }
+    }
+  }
 });

@@ -1,0 +1,1121 @@
+{
+  "icon": "🏜️",
+  "entryStone": "map_stone_12",
+  "entries": ["80"],
+  "nodes": [
+    {
+      "key": "80",
+      "id": "map12_wind_gate",
+      "region": 12,
+      "name": "風蝕の岩門",
+      "rank": 6,
+      "source": "howling_canyon",
+      "level": 55,
+      "x": 1,
+      "y": 1,
+      "battles": 4,
+      "exits": [{"direction":"left","to":"81"},{"direction":"forward","to":"82"},{"direction":"right","to":"84"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map12_baldona","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":26000,"rewardStar":6,"referenceId":"map12_cram"}],
+      "sections": [
+        {
+          "id": "80a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map12_cram","map12_torg","eq3_sealed_golem","map12_volda"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":40,"2":60},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"80a-1","count":1,"weight":10,"enemies":["map12_cram"],"seasonal_variants":{}},
+              {"id":"80a-2","count":1,"weight":10,"enemies":["map12_torg"],"seasonal_variants":{}},
+              {"id":"80a-3","count":1,"weight":10,"enemies":["eq3_sealed_golem"],"seasonal_variants":{}},
+              {"id":"80a-4","count":1,"weight":10,"enemies":["map12_volda"],"seasonal_variants":{}},
+              {"id":"80a-5","count":2,"weight":10,"enemies":["map12_cram","map12_torg"],"seasonal_variants":{}},
+              {"id":"80a-6","count":2,"weight":10,"enemies":["map12_torg","eq3_sealed_golem"],"seasonal_variants":{}},
+              {"id":"80a-7","count":2,"weight":10,"enemies":["map12_torg","map12_volda"],"seasonal_variants":{}},
+              {"id":"80a-8","count":2,"weight":10,"enemies":["map12_cram","map12_volda"],"seasonal_variants":{}},
+              {"id":"80a-9","count":2,"weight":10,"enemies":["eq3_sealed_golem","map12_volda"],"seasonal_variants":{}},
+              {"id":"80a-10","count":2,"weight":10,"enemies":["map12_cram","eq3_sealed_golem"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "80b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map12_torg","eq3_sealed_golem","map4_melt_volk","map12_volda"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":40,"2":60},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"80b-1","count":1,"weight":10,"enemies":["map12_torg"],"seasonal_variants":{}},
+              {"id":"80b-2","count":1,"weight":10,"enemies":["eq3_sealed_golem"],"seasonal_variants":{}},
+              {"id":"80b-3","count":1,"weight":10,"enemies":["map4_melt_volk"],"seasonal_variants":{}},
+              {"id":"80b-4","count":1,"weight":10,"enemies":["map12_volda"],"seasonal_variants":{}},
+              {"id":"80b-5","count":2,"weight":10,"enemies":["map12_torg","map12_volda"],"seasonal_variants":{}},
+              {"id":"80b-6","count":2,"weight":10,"enemies":["map12_torg","eq3_sealed_golem"],"seasonal_variants":{}},
+              {"id":"80b-7","count":2,"weight":10,"enemies":["map4_melt_volk","map12_volda"],"seasonal_variants":{}},
+              {"id":"80b-8","count":2,"weight":10,"enemies":["eq3_sealed_golem","map4_melt_volk"],"seasonal_variants":{}},
+              {"id":"80b-9","count":2,"weight":10,"enemies":["eq3_sealed_golem","map12_volda"],"seasonal_variants":{}},
+              {"id":"80b-10","count":2,"weight":10,"enemies":["map12_torg","map4_melt_volk"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "81",
+      "id": "map12_lightning_pass",
+      "region": 12,
+      "name": "稲光の峡路",
+      "rank": 7,
+      "source": "howling_canyon",
+      "level": 65,
+      "x": 0,
+      "y": 2,
+      "battles": 6,
+      "exits": [{"direction":"left","to":"map_stone_13","requiresFinalBoss":true},{"direction":"forward","to":"83","requiresFinalBoss":true}],
+      "bossId": "map12_volnia",
+      "fixedBattles": {
+        "3": {"id":"81-midboss","boss":"map12_barava","label":"中ボス","enemies":["map12_barava"],"displayOrder":["map12_barava"]},
+        "6": {"id":"81-boss","boss":"map12_volnia","label":"地域ボス","enemies":["map12_volnia"],"displayOrder":["map12_volnia"]}
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "81a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map12_astor","map12_barek","map12_schrein","map12_grantz"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"81a-1","count":1,"weight":10,"enemies":["map12_astor"],"seasonal_variants":{}},
+              {"id":"81a-2","count":1,"weight":10,"enemies":["map12_barek"],"seasonal_variants":{}},
+              {"id":"81a-3","count":1,"weight":9,"enemies":["map12_schrein"],"seasonal_variants":{}},
+              {"id":"81a-4","count":1,"weight":9,"enemies":["map12_grantz"],"seasonal_variants":{}},
+              {"id":"81a-5","count":2,"weight":11,"enemies":["map12_astor","map12_schrein"],"seasonal_variants":{}},
+              {"id":"81a-6","count":2,"weight":11,"enemies":["map12_barek","map12_grantz"],"seasonal_variants":{}},
+              {"id":"81a-7","count":2,"weight":10,"enemies":["map12_astor","map12_grantz"],"seasonal_variants":{}},
+              {"id":"81a-8","count":2,"weight":10,"enemies":["map12_schrein","map12_grantz"],"seasonal_variants":{}},
+              {"id":"81a-9","count":2,"weight":10,"enemies":["map12_astor","map12_barek"],"seasonal_variants":{}},
+              {"id":"81a-10","count":2,"weight":10,"enemies":["map12_barek","map12_schrein"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "81b",
+          "floorNumbers": [4,5],
+          "battles": 2,
+          "pool": ["map12_barek","map12_volca","map12_grantz","map12_volda"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"81b-1","count":1,"weight":10,"enemies":["map12_barek"],"seasonal_variants":{}},
+              {"id":"81b-2","count":1,"weight":10,"enemies":["map12_volca"],"seasonal_variants":{}},
+              {"id":"81b-3","count":1,"weight":9,"enemies":["map12_grantz"],"seasonal_variants":{}},
+              {"id":"81b-4","count":1,"weight":9,"enemies":["map12_volda"],"seasonal_variants":{}},
+              {"id":"81b-5","count":2,"weight":11,"enemies":["map12_barek","map12_volda"],"seasonal_variants":{}},
+              {"id":"81b-6","count":2,"weight":11,"enemies":["map12_volca","map12_grantz"],"seasonal_variants":{}},
+              {"id":"81b-7","count":2,"weight":10,"enemies":["map12_grantz","map12_volda"],"seasonal_variants":{}},
+              {"id":"81b-8","count":2,"weight":10,"enemies":["map12_barek","map12_volca"],"seasonal_variants":{}},
+              {"id":"81b-9","count":2,"weight":10,"enemies":["map12_barek","map12_grantz"],"seasonal_variants":{}},
+              {"id":"81b-10","count":2,"weight":10,"enemies":["map12_volca","map12_volda"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "82",
+      "id": "map12_hollow_cliffs",
+      "region": 12,
+      "name": "風穴の断崖",
+      "rank": 8,
+      "source": "howling_canyon",
+      "level": 75,
+      "x": 1,
+      "y": 2,
+      "battles": 4,
+      "exits": [{"direction":"forward","to":"83"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map12_askaro","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":50000,"rewardStar":8,"referenceId":"map12_zava"}],
+      "sections": [
+        {
+          "id": "82a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map12_zava","map12_orpia","map12_phirant","map12_schrein"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"82a-1","count":1,"weight":9,"enemies":["map12_zava"],"seasonal_variants":{}},
+              {"id":"82a-2","count":1,"weight":9,"enemies":["map12_orpia"],"seasonal_variants":{}},
+              {"id":"82a-3","count":1,"weight":9,"enemies":["map12_phirant"],"seasonal_variants":{}},
+              {"id":"82a-4","count":1,"weight":8,"enemies":["map12_schrein"],"seasonal_variants":{}},
+              {"id":"82a-5","count":2,"weight":11,"enemies":["map12_zava","map12_phirant"],"seasonal_variants":{}},
+              {"id":"82a-6","count":2,"weight":11,"enemies":["map12_orpia","map12_schrein"],"seasonal_variants":{}},
+              {"id":"82a-7","count":2,"weight":11,"enemies":["map12_phirant","map12_schrein"],"seasonal_variants":{}},
+              {"id":"82a-8","count":2,"weight":11,"enemies":["map12_zava","map12_orpia"],"seasonal_variants":{}},
+              {"id":"82a-9","count":2,"weight":11,"enemies":["map12_zava","map12_schrein"],"seasonal_variants":{}},
+              {"id":"82a-10","count":2,"weight":10,"enemies":["map12_orpia","map12_phirant"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "82b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map12_orpia","map12_darek","map12_phirant","map12_schrein"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"82b-1","count":1,"weight":9,"enemies":["map12_orpia"],"seasonal_variants":{}},
+              {"id":"82b-2","count":1,"weight":9,"enemies":["map12_darek"],"seasonal_variants":{}},
+              {"id":"82b-3","count":1,"weight":9,"enemies":["map12_phirant"],"seasonal_variants":{}},
+              {"id":"82b-4","count":1,"weight":8,"enemies":["map12_schrein"],"seasonal_variants":{}},
+              {"id":"82b-5","count":2,"weight":11,"enemies":["map12_orpia","map12_schrein"],"seasonal_variants":{}},
+              {"id":"82b-6","count":2,"weight":11,"enemies":["map12_darek","map12_phirant"],"seasonal_variants":{}},
+              {"id":"82b-7","count":2,"weight":11,"enemies":["map12_darek","map12_schrein"],"seasonal_variants":{}},
+              {"id":"82b-8","count":2,"weight":11,"enemies":["map12_phirant","map12_schrein"],"seasonal_variants":{}},
+              {"id":"82b-9","count":2,"weight":11,"enemies":["map12_orpia","map12_darek"],"seasonal_variants":{}},
+              {"id":"82b-10","count":2,"weight":10,"enemies":["map12_orpia","map12_phirant"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "83",
+      "id": "map12_titan_village",
+      "region": 12,
+      "name": "古巨人の集落",
+      "rank": 9,
+      "source": "ruined_fort",
+      "level": 85,
+      "x": 1,
+      "y": 3,
+      "battles": 5,
+      "exits": [],
+      "bossId": "map12_gairos",
+      "fixedBattles": {"5":{"id":"83-boss","boss":"map12_gairos","label":"地域ボス","enemies":["map12_gairos"],"displayOrder":["map12_gairos"]}},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "83a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map12_grod","map12_rugos","map12_bolgran","map12_regol"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"83a-1","count":1,"weight":9,"enemies":["map12_grod"],"seasonal_variants":{}},
+              {"id":"83a-2","count":1,"weight":9,"enemies":["map12_rugos"],"seasonal_variants":{}},
+              {"id":"83a-3","count":1,"weight":9,"enemies":["map12_bolgran"],"seasonal_variants":{}},
+              {"id":"83a-4","count":1,"weight":8,"enemies":["map12_regol"],"seasonal_variants":{}},
+              {"id":"83a-5","count":2,"weight":11,"enemies":["map12_grod","map12_bolgran"],"seasonal_variants":{}},
+              {"id":"83a-6","count":2,"weight":11,"enemies":["map12_rugos","map12_regol"],"seasonal_variants":{}},
+              {"id":"83a-7","count":2,"weight":11,"enemies":["map12_bolgran","map12_regol"],"seasonal_variants":{}},
+              {"id":"83a-8","count":2,"weight":11,"enemies":["map12_grod","map12_rugos"],"seasonal_variants":{}},
+              {"id":"83a-9","count":2,"weight":11,"enemies":["map12_grod","map12_regol"],"seasonal_variants":{}},
+              {"id":"83a-10","count":2,"weight":10,"enemies":["map12_rugos","map12_bolgran"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "83b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map12_rugos","map12_helm","map12_regol","map12_ordol"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"83b-1","count":1,"weight":9,"enemies":["map12_rugos"],"seasonal_variants":{}},
+              {"id":"83b-2","count":1,"weight":9,"enemies":["map12_helm"],"seasonal_variants":{}},
+              {"id":"83b-3","count":1,"weight":9,"enemies":["map12_regol"],"seasonal_variants":{}},
+              {"id":"83b-4","count":1,"weight":8,"enemies":["map12_ordol"],"seasonal_variants":{}},
+              {"id":"83b-5","count":2,"weight":11,"enemies":["map12_rugos","map12_regol"],"seasonal_variants":{}},
+              {"id":"83b-6","count":2,"weight":11,"enemies":["map12_rugos","map12_helm"],"seasonal_variants":{}},
+              {"id":"83b-7","count":2,"weight":11,"enemies":["map12_rugos","map12_ordol"],"seasonal_variants":{}},
+              {"id":"83b-8","count":2,"weight":11,"enemies":["map12_helm","map12_regol"],"seasonal_variants":{}},
+              {"id":"83b-9","count":2,"weight":11,"enemies":["map12_helm","map12_ordol"],"seasonal_variants":{}},
+              {"id":"83b-10","count":2,"weight":10,"enemies":["map12_regol","map12_ordol"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "84",
+      "id": "map12_dragon_peak",
+      "region": 12,
+      "name": "天風の竜峰",
+      "rank": 10,
+      "source": "howling_canyon",
+      "level": 95,
+      "x": 2,
+      "y": 2,
+      "battles": 6,
+      "exits": [],
+      "bossId": "map12_aerion",
+      "fixedBattles": {"6":{"id":"84-boss","boss":"map12_aerion","label":"地域ボス","enemies":["map12_aerion"],"displayOrder":["map12_aerion"]}},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "84a",
+          "floorNumbers": [1,2,3],
+          "battles": 3,
+          "pool": ["map12_ariek","map12_garba","map12_ordol","map12_phirant"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"84a-1","count":1,"weight":9,"enemies":["map12_ariek"],"seasonal_variants":{}},
+              {"id":"84a-2","count":1,"weight":9,"enemies":["map12_garba"],"seasonal_variants":{}},
+              {"id":"84a-3","count":1,"weight":9,"enemies":["map12_ordol"],"seasonal_variants":{}},
+              {"id":"84a-4","count":1,"weight":8,"enemies":["map12_phirant"],"seasonal_variants":{}},
+              {"id":"84a-5","count":2,"weight":11,"enemies":["map12_ariek","map12_ordol"],"seasonal_variants":{}},
+              {"id":"84a-6","count":2,"weight":11,"enemies":["map12_garba","map12_ordol"],"seasonal_variants":{}},
+              {"id":"84a-7","count":2,"weight":11,"enemies":["map12_ariek","map12_phirant"],"seasonal_variants":{}},
+              {"id":"84a-8","count":2,"weight":11,"enemies":["map12_garba","map12_phirant"],"seasonal_variants":{}},
+              {"id":"84a-9","count":2,"weight":11,"enemies":["map12_ordol","map12_phirant"],"seasonal_variants":{}},
+              {"id":"84a-10","count":2,"weight":10,"enemies":["map12_ariek","map12_garba"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "84b",
+          "floorNumbers": [4,5],
+          "battles": 2,
+          "pool": ["map12_garba","map12_vald","map12_orpia","map12_phirant"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":35,"2":65},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"84b-1","count":1,"weight":9,"enemies":["map12_garba"],"seasonal_variants":{}},
+              {"id":"84b-2","count":1,"weight":9,"enemies":["map12_vald"],"seasonal_variants":{}},
+              {"id":"84b-3","count":1,"weight":9,"enemies":["map12_orpia"],"seasonal_variants":{}},
+              {"id":"84b-4","count":1,"weight":8,"enemies":["map12_phirant"],"seasonal_variants":{}},
+              {"id":"84b-5","count":2,"weight":11,"enemies":["map12_garba","map12_phirant"],"seasonal_variants":{}},
+              {"id":"84b-6","count":2,"weight":11,"enemies":["map12_vald","map12_phirant"],"seasonal_variants":{}},
+              {"id":"84b-7","count":2,"weight":11,"enemies":["map12_garba","map12_orpia"],"seasonal_variants":{}},
+              {"id":"84b-8","count":2,"weight":11,"enemies":["map12_garba","map12_vald"],"seasonal_variants":{}},
+              {"id":"84b-9","count":2,"weight":11,"enemies":["map12_vald","map12_orpia"],"seasonal_variants":{}},
+              {"id":"84b-10","count":2,"weight":10,"enemies":["map12_orpia","map12_phirant"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bountyEscorts": {
+    "80|map12_baldona|2|all|0": [[[],100]],
+    "80|map12_baldona|2|all|1": [[["map12_cram"],50],[["map12_torg"],50]],
+    "80|map12_baldona|4|all|0": [[[],100]],
+    "80|map12_baldona|4|all|1": [[["map12_torg"],100]],
+    "82|map12_askaro|2|all|0": [[[],100]],
+    "82|map12_askaro|2|all|1": [[["map12_zava"],50],[["map12_orpia"],50]],
+    "82|map12_askaro|4|all|0": [[[],100]],
+    "82|map12_askaro|4|all|1": [[["map12_orpia"],100]]
+  },
+  "guestProfiles": {
+    "eq3_sealed_golem": {"6":{"level":57,"hp":5380,"str":2750,"mag":1690,"def":151,"res":71,"spd":277,"mp":33,"actionCount":1}},
+    "map4_melt_volk": {"6":{"level":55,"hp":5160,"str":2790,"mag":1840,"def":143,"res":74,"spd":286,"mp":34,"actionCount":1}}
+  },
+  "enemies": {
+    "map12_cram": {
+      "name": "風蝕のクラム",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["blunt"],
+      "resist": ["pierce","slash"],
+      "strongWeak": ["water"],
+      "immune": [],
+      "statusAffinity": {"blind":"★","stun":"◎","bleed":"×"},
+      "profiles": {"6":{"level":53,"hp":5061,"str":2647,"mag":1641,"def":145,"res":70,"spd":269,"mp":31,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"砂岩の拳","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"岩盾打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "砂岩の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 131,
+      "baseAp": 30,
+      "essenceFamily": "earth"
+    },
+    "map12_torg": {
+      "name": "峡岩のトルグ",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["ice","wind"],
+      "resist": ["blunt","earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"×"},
+      "profiles": {"6":{"level":52,"hp":5188,"str":2713,"mag":1682,"def":145,"res":70,"spd":275,"mp":31,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"岩盤打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"大地突き","kind":"attack","type":"physical","element":"earth","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"岩砕き","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 135,
+      "baseAp": 31,
+      "essenceFamily": "earth"
+    },
+    "map12_astor": {
+      "name": "雷羽のアストル",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["pierce"],
+      "resist": ["thunder","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"◎","fear":"△","bind":"×"},
+      "profiles": {"7":{"level":67,"hp":5500,"str":2064,"mag":3440,"def":85,"res":101,"spd":346,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"雷弾","kind":"attack","type":"magic","element":"thunder","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {
+          "id": "signature",
+          "name": "痺れ羽",
+          "kind": "attack",
+          "type": "magic",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.94,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [{"id":"paralysis","rate":0.29}],
+          "maxUses": 2
+        },
+        {"id":"burst","name":"雷羽の雨","kind":"attack","type":"magic","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 163,
+      "baseAp": 39,
+      "essenceFamily": "wind"
+    },
+    "map12_barek": {
+      "name": "雷角のバレク",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["water"],
+      "resist": ["thunder","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"×"},
+      "profiles": {"7":{"level":66,"hp":5294,"str":3523,"mag":2184,"def":101,"res":85,"spd":390,"mp":35,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"雷角突き","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"猛突進","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"放電","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 167,
+      "baseAp": 40,
+      "essenceFamily": "beast_dragon"
+    },
+    "map12_volca": {
+      "name": "雷晶のヴォルカ",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["water"],
+      "resist": ["thunder","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","bleed":"×"},
+      "profiles": {"7":{"level":65,"hp":6917,"str":3605,"mag":2235,"def":117,"res":85,"spd":330,"mp":35,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"雷晶撃","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"隆起","kind":"attack","type":"physical","element":"earth","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "雷晶の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 171,
+      "baseAp": 41,
+      "essenceFamily": "earth"
+    },
+    "map12_zava": {
+      "name": "崖猟のザーヴァ",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["ice"],
+      "resist": ["slash","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"×"},
+      "profiles": {"8":{"level":74,"hp":6157,"str":3960,"mag":2455,"def":120,"res":95,"spd":415,"mp":41,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"崖爪","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"疾風牙","kind":"attack","type":"physical","element":"wind","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"乱れ斬り","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 197,
+      "baseAp": 47,
+      "essenceFamily": "beast_dragon"
+    },
+    "map12_orpia": {
+      "name": "峡羽のオルピア",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["pierce"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["wind"],
+      "statusAffinity": {"blind":"◎","fear":"◎","bind":"×"},
+      "profiles": {
+        "8": {"level":73,"hp":6715,"str":4060,"mag":2517,"def":120,"res":95,"spd":386,"mp":41,"actionCount":2},
+        "10": {"level":93,"hp":10980,"str":5807,"mag":3600,"def":162,"res":124,"spd":463,"mp":44,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"風切り羽","kind":"attack","type":"physical","element":"wind","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"翼刃","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"風の連矢","kind":"attack","type":"physical","element":"wind","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 202,
+      "baseAp": 48,
+      "essenceFamily": "wind"
+    },
+    "map12_darek": {
+      "name": "嶺渡りのダレク",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["dark"],
+      "resist": ["wind","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"△","confusion":"×"},
+      "profiles": {"8":{"level":72,"hp":6880,"str":4160,"mag":2579,"def":120,"res":95,"spd":396,"mp":41,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"山刀斬り","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"風読みの刃","kind":"attack","type":"physical","element":"wind","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"谷渡り","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 207,
+      "baseAp": 49,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map12_grod": {
+      "name": "石杖のグロド",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["ice"],
+      "resist": ["blunt","earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"×"},
+      "profiles": {"9":{"level":87,"hp":10506,"str":5181,"mag":3212,"def":166,"res":112,"spd":402,"mp":43,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"地響き","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"石杖打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"岩崩し","kind":"attack","type":"physical","element":"earth","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 223,
+      "baseAp": 52,
+      "essenceFamily": "earth"
+    },
+    "map12_rugos": {
+      "name": "峡盾のルゴス",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["ice"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["blunt"],
+      "statusAffinity": {"blind":"◎","stun":"×"},
+      "profiles": {"9":{"level":86,"hp":10752,"str":5303,"mag":3288,"def":166,"res":112,"spd":411,"mp":43,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"盾打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"砂岩突き","kind":"attack","type":"physical","element":"earth","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "峡盾の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 228,
+      "baseAp": 53,
+      "essenceFamily": "earth"
+    },
+    "map12_helm": {
+      "name": "岩詠のヘルム",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["ice"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["blunt"],
+      "statusAffinity": {"silence":"◎","fear":"△","stun":"×"},
+      "profiles": {"9":{"level":85,"hp":8140,"str":2890,"mag":4817,"def":112,"res":143,"spd":410,"mp":54,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"岩弾","kind":"attack","type":"magic","element":"earth","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"岩柱","kind":"attack","type":"magic","element":"earth","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"地割れ","kind":"attack","type":"magic","element":"earth","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 208,
+      "baseAp": 49,
+      "essenceFamily": "earth"
+    },
+    "map12_ariek": {
+      "name": "天風のアリエク",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["pierce"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["wind"],
+      "statusAffinity": {"silence":"◎","fear":"△","bind":"×"},
+      "profiles": {"10":{"level":94,"hp":10980,"str":3484,"mag":5807,"def":124,"res":162,"spd":463,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"風弾","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"空穿ち","kind":"attack","type":"magic","element":"pierce","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"天風の輪","kind":"attack","type":"magic","element":"wind","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 228,
+      "baseAp": 54,
+      "essenceFamily": "wind"
+    },
+    "map12_garba": {
+      "name": "風吼のガルバ",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["fire"],
+      "resist": ["slash","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","fear":"×"},
+      "profiles": {"10":{"level":93,"hp":10575,"str":5950,"mag":3689,"def":162,"res":124,"spd":521,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"風牙","kind":"attack","type":"physical","element":"wind","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"裂き爪","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"嵐の遠吠え","kind":"attack","type":"physical","element":"wind","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 234,
+      "baseAp": 55,
+      "essenceFamily": "beast_dragon"
+    },
+    "map12_vald": {
+      "name": "風槌のヴァルド",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "物理範囲",
+      "weak": ["ice"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["wind"],
+      "statusAffinity": {"blind":"◎","fear":"△","stun":"×"},
+      "profiles": {"10":{"level":92,"hp":11520,"str":6093,"mag":3778,"def":162,"res":124,"spd":485,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"風槌","kind":"attack","type":"physical","element":"wind","targets":1,"power":0.97,"weight":32,"mp":0,"cooldown":0},
+        {"id":"signature","name":"巨槌打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"旋風の大槌","kind":"attack","type":"physical","element":"wind","targets":2,"power":0.68,"weight":34,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 240,
+      "baseAp": 56,
+      "essenceFamily": "earth"
+    },
+    "map12_volda": {
+      "name": "鉄層のヴォルダ",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["water"],
+      "resist": ["thunder","pierce"],
+      "strongWeak": ["blunt"],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","bleed":"×"},
+      "profiles": {
+        "6": {"level":57,"hp":5571,"str":2913,"mag":1806,"def":145,"res":70,"spd":296,"mp":31,"actionCount":1},
+        "7": {"level":67,"hp":6917,"str":3605,"mag":2235,"def":117,"res":85,"spd":330,"mp":35,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"鉄層拳","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"帯電打ち","kind":"attack","type":"physical","element":"thunder","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "鉄層の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 145,
+      "baseAp": 34,
+      "essenceFamily": "machine"
+    },
+    "map12_schrein": {
+      "name": "雷羽のシュレイン",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["pierce"],
+      "resist": ["thunder","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"◎","bind":"×"},
+      "profiles": {
+        "7": {"level":66,"hp":4922,"str":3275,"mag":2030,"def":101,"res":85,"spd":362,"mp":35,"actionCount":2},
+        "8": {"level":76,"hp":6157,"str":3960,"mag":2455,"def":120,"res":95,"spd":415,"mp":41,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"雷羽撃","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"風切りの急襲","kind":"attack","type":"physical","element":"wind","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"放電翼","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 155,
+      "baseAp": 37,
+      "essenceFamily": "wind"
+    },
+    "map12_grantz": {
+      "name": "導角のグランツ",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["water"],
+      "resist": ["thunder","wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"★","stun":"△","fear":"×"},
+      "profiles": {"7":{"level":65,"hp":6442,"str":3357,"mag":2082,"def":117,"res":85,"spd":307,"mp":35,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"導雷角","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"貫き角","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"電光突進","kind":"attack","type":"physical","element":"thunder","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 159,
+      "baseAp": 38,
+      "essenceFamily": "beast_dragon"
+    },
+    "map12_phirant": {
+      "name": "風爪のフィラント",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["thunder"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["wind"],
+      "statusAffinity": {"blind":"◎","fear":"△","bind":"×"},
+      "profiles": {
+        "8": {"level":74,"hp":6880,"str":4160,"mag":2579,"def":120,"res":95,"spd":396,"mp":41,"actionCount":2},
+        "10": {"level":94,"hp":11250,"str":5950,"mag":3689,"def":162,"res":124,"spd":474,"mp":44,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"風爪","kind":"attack","type":"physical","element":"wind","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"かまいたち","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"飛刃","kind":"attack","type":"physical","element":"wind","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 207,
+      "baseAp": 49,
+      "essenceFamily": "wind"
+    },
+    "map12_bolgran": {
+      "name": "石腕のボルグラン",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["water"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["blunt"],
+      "statusAffinity": {"blind":"◎","stun":"×"},
+      "profiles": {"9":{"level":83,"hp":10506,"str":5181,"mag":3212,"def":166,"res":112,"spd":402,"mp":43,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"岩拳","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"石腕打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {
+          "id": "support",
+          "name": "岩腕の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        }
+      ],
+      "baseExp": 223,
+      "baseAp": 52,
+      "essenceFamily": "earth"
+    },
+    "map12_regol": {
+      "name": "岩投のレグオル",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["ice"],
+      "resist": ["blunt","earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"△","stun":"×"},
+      "profiles": {"9":{"level":82,"hp":8960,"str":5303,"mag":3288,"def":143,"res":112,"spd":452,"mp":43,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"岩投げ","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"岩槍投げ","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"散岩","kind":"attack","type":"physical","element":"earth","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 228,
+      "baseAp": 53,
+      "essenceFamily": "earth"
+    },
+    "map12_ordol": {
+      "name": "嵐背のオルドル",
+      "types": ["giant"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["ice"],
+      "resist": ["blunt"],
+      "strongWeak": [],
+      "immune": ["wind"],
+      "statusAffinity": {"blind":"◎","stun":"×"},
+      "profiles": {
+        "9": {"level":87,"hp":9768,"str":4817,"mag":2987,"def":166,"res":112,"spd":373,"mp":43,"actionCount":2},
+        "10": {"level":97,"hp":12852,"str":5664,"mag":3512,"def":188,"res":124,"spd":411,"mp":44,"actionCount":2}
+      },
+      "actions": [
+        {"id":"basic","name":"嵐拳","kind":"attack","type":"physical","element":"wind","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"大腕打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"嵐落とし","kind":"attack","type":"physical","element":"wind","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 208,
+      "baseAp": 49,
+      "essenceFamily": "earth"
+    },
+    "map12_baldona": {
+      "name": "風蝕巨像バルドナ",
+      "types": ["golem"],
+      "role": "bounty",
+      "tactic": "護衛",
+      "weak": ["blunt"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {"blind":"△","stun":"△","bleed":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"6":{"level":59,"hp":34300,"str":2960,"mag":1720,"def":164,"res":75,"spd":264,"mp":46,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"岩層打ち","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":36,"mp":0,"cooldown":0},
+        {"id":"signature","name":"巨像の拳","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "風蝕の地鳴り",
+          "kind": "charge",
+          "type": "physical",
+          "element": "earth",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {
+          "id": "ward",
+          "name": "岩門の構え",
+          "kind": "buff",
+          "stat": "def",
+          "type": "physical",
+          "targets": "self",
+          "rate": 0.16,
+          "turns": 2,
+          "weight": 11,
+          "mp": 3,
+          "cooldown": 3,
+          "maxUses": 1
+        },
+        {
+          "id": "guard",
+          "name": "巨像の護り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 12,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "maxUses": 2
+        }
+      ],
+      "baseExp": 402,
+      "baseAp": 96,
+      "essenceFamily": "earth"
+    },
+    "map12_barava": {
+      "name": "峡風獣バラヴァ",
+      "types": ["beast"],
+      "role": "midboss",
+      "tactic": "強襲",
+      "weak": ["fire"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["slash"],
+      "statusAffinity": {"blind":"△","fear":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"7":{"level":68,"hp":25700,"str":3390,"mag":1920,"def":101,"res":82,"spd":350,"mp":44,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"風牙","kind":"attack","type":"physical","element":"wind","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"峡風の跳躍","kind":"attack","type":"physical","element":"wind","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "渦巻く咆哮",
+          "kind": "charge",
+          "type": "physical",
+          "element": "wind",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"疾風の乱爪","kind":"attack","type":"physical","element":"wind","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 370,
+      "baseAp": 54,
+      "essenceFamily": "beast_dragon"
+    },
+    "map12_volnia": {
+      "name": "雷峰鳥ヴォルニア",
+      "types": ["bird"],
+      "role": "boss",
+      "tactic": "魔法",
+      "weak": ["pierce"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"silence":"△","fear":"△","bind":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"7":{"level":70,"hp":41900,"str":2180,"mag":3730,"def":92,"res":124,"spd":308,"mp":66,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"稲妻","kind":"attack","type":"magic","element":"thunder","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"雷峰の槍","kind":"attack","type":"magic","element":"thunder","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "天雷の裁き",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"雷雲","kind":"attack","type":"magic","element":"thunder","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 990,
+      "baseAp": 80,
+      "essenceFamily": "wind"
+    },
+    "map12_askaro": {
+      "name": "雷嶺のアスカロ",
+      "types": ["bird"],
+      "role": "bounty",
+      "tactic": "強襲",
+      "weak": ["pierce"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["thunder"],
+      "statusAffinity": {"blind":"△","fear":"△","bind":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"8":{"level":79,"hp":44900,"str":4330,"mag":2510,"def":118,"res":102,"spd":387,"mp":55,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"雷爪","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"疾風の急降下","kind":"attack","type":"physical","element":"wind","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "雷嶺の閃光",
+          "kind": "charge",
+          "type": "physical",
+          "element": "thunder",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"風裂き","kind":"attack","type":"physical","element":"wind","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 624,
+      "baseAp": 147,
+      "essenceFamily": "wind"
+    },
+    "map12_gairos": {
+      "name": "最古の巨人ガイロス",
+      "types": ["giant"],
+      "role": "boss",
+      "tactic": "重戦士",
+      "weak": ["ice"],
+      "resist": ["earth"],
+      "strongWeak": [],
+      "immune": ["blunt"],
+      "statusAffinity": {"blind":"△","stun":"×","doom":"×","petrify":"×","sleep":"△","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"9":{"level":90,"hp":60100,"str":5180,"mag":3150,"def":183,"res":119,"spd":352,"mp":60,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"地砕き","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"石槌の一撃","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "峡谷崩し",
+          "kind": "charge",
+          "type": "physical",
+          "element": "earth",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {
+          "id": "ward",
+          "name": "太古の構え",
+          "kind": "buff",
+          "stat": "def",
+          "type": "physical",
+          "targets": "self",
+          "rate": 0.16,
+          "turns": 2,
+          "weight": 11,
+          "mp": 3,
+          "cooldown": 3,
+          "maxUses": 1
+        }
+      ],
+      "baseExp": 1550,
+      "baseAp": 116,
+      "essenceFamily": "earth"
+    },
+    "map12_aerion": {
+      "name": "風竜アエリオン",
+      "types": ["dragon"],
+      "role": "boss",
+      "tactic": "属性魔法",
+      "weak": ["ice"],
+      "resist": ["slash"],
+      "strongWeak": [],
+      "immune": ["wind"],
+      "statusAffinity": {"silence":"△","fear":"△","sleep":"×","doom":"×","petrify":"×","charm":"△","paralysis":"△","confusion":"△"},
+      "profiles": {"10":{"level":100,"hp":68200,"str":3670,"mag":5630,"def":136,"res":176,"spd":429,"mp":79,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"風の息吹","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"竜巻の牙","kind":"attack","type":"magic","element":"wind","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {
+          "id": "burst",
+          "name": "天穹の大嵐",
+          "kind": "charge",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 1.15,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {"fromRound":2}
+        },
+        {"id":"sweep","name":"風の刃","kind":"attack","type":"magic","element":"wind","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 1900,
+      "baseAp": 135,
+      "essenceFamily": "beast_dragon"
+    }
+  },
+  "namedItems": [
+    ["map12_volda","normal","heavy_arm_t12","map12_named_volda_heavy_arm","鉄層の篭手",{"DEF":9}],
+    ["map12_grantz","normal","spear_t14","map12_named_grantz_spear","導角の槍",{"HIT":7}],
+    ["map12_zava","normal","dagger_t16","map12_named_zava_dagger","崖猟の短剣",{"FIRST_SPD":9}],
+    ["map12_regol","normal","bracelet_t18","map12_named_regol_bracelet","岩投げの腕輪",{"HIT":8}],
+    ["map12_ariek","normal","cloak_t20","map12_named_ariek_cloak","天風の外套",{"ELEM_RES:wind":12}],
+    ["map12_baldona","bounty","great_shield_t6","map12_named_baldona_great_shield","風蝕巨像の大盾",{"ELEM_RES:earth":15}],
+    ["map12_barava","midboss","ring_t14","map12_named_barava_ring","峡風獣の指輪",{"FIRST_SPD":10}],
+    ["map12_volnia","boss","staff_t14","map12_named_volnia_staff","雷峰の杖",{"ELEM_RES:thunder":15}],
+    ["map12_askaro","bounty","bow_t16","map12_named_askaro_bow","雷嶺の弓",{"TYPE_BONUS:bird":12}],
+    ["map12_gairos","boss","hammer_t18","map12_named_gairos_hammer","古巨人の石槌",{"TYPE_BONUS:giant":12}],
+    ["map12_aerion","boss","tome_t20","map12_named_aerion_tome","風竜の魔導書",{"ELEM_RES:wind":15}]
+  ]
+}

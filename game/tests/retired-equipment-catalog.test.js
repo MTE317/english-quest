@@ -55,9 +55,9 @@ test('旧刻印・制作解放の表を分離し、現行装備・付与・調�
   assert.deepEqual(a,before);
 });
 
-test('全379階層・758ケースで現行装備ドロップと戦利品・強化見積が一致する',()=>{
+test('全404階層・808ケースで現行装備ドロップと戦利品・強化見積が一致する',()=>{
   const floors=current.dungeonFloors.filter(f=>current.worldRoutes.nodes.some(n=>n.id===f.dungeonId));
-  assert.equal(floors.length,379);
+  assert.equal(floors.length,404);
   const games=[fresh(current),fresh(legacy)];
   let gears=0;
   for(const row of floors)for(const seed of [192,217]){
