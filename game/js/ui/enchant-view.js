@@ -12,7 +12,7 @@ import {
   enchant, enchantFamilies, reroll, qualityCrystalBlockReason, singleSlotOptions, reenchantSlot,
   promotionQuote, promoteGearRarity, reforgeQuote, reforge, transferSourceBlockReason,
   transferableAffixKeys, affixTransferOptions, affixTransferQuote, transferAffix,
-} from '../workshop.js?v=enchant-b-1';
+} from '../workshop.js?v=crystal-reforge-1';
 import { equipmentAffixRating } from './equipment-effect-display.js?v=gear12-1';
 import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { spriteIcon } from './item-icons.js?v=affix-transfer-1';
@@ -117,6 +117,7 @@ export function enchantView({ data, game, item, act, rng, selection, resolve, ge
     const index = mode === 'transfer' ? keys(target).indexOf(state.replace)
       : ['single', 'value'].includes(mode) ? state.index : null;
     const resume = { ...state, uid: target.uid, before, index, approved: true };
+    if (mode === 'reforge') resume.crystal = '';
     if (mode === 'transfer') resume.consumed = name(plan.source);
     dialog.close();
     act(copy => plan.apply(copy, resolve(copy)), () => {
@@ -183,6 +184,12 @@ export function enchantView({ data, game, item, act, rng, selection, resolve, ge
     return { cost: enchantCost(data, def, mode), materials: { [ENCHANT_POWDER_ID]: enchantPowderCost(data, mode) } };
   }
 
+  function crystalPicker(label) {
+    const options = Object.entries(QUALITY_CRYSTALS).filter(([id]) => data.materials.has(id));
+    return select('crystal', label, [['', '通常抽選（魔晶石なし）'],
+      ...options.map(([id, r]) => [id, `${rank(r)} ｜ ${materialName(id)}（所持${stock(id)}個）`])]);
+  }
+
   function individual() {
     const { index, mode, crystal } = state;
     const key = keys(item)[index];
@@ -207,9 +214,7 @@ export function enchantView({ data, game, item, act, rng, selection, resolve, ge
       apply: (copy, gear) => reroll(data, copy, gear, key, rng(), crystal || undefined) };
     if (reason) return plan;
     body.push(hint('効果の種類を残し、数値を引き直します。今より下がることもあります。'));
-    const options = Object.entries(QUALITY_CRYSTALS).filter(([id]) => data.materials.has(id));
-    body.push(select('crystal', '数値の品質', [['', '通常抽選（魔晶石なし）'],
-      ...options.map(([id, r]) => [id, `${rank(r)} ｜ ${materialName(id)}（所持${stock(id)}個）`])]));
+    body.push(crystalPicker('数値の品質'));
     if (crystal) {
       plan.materials[crystal] = 1;
       body.push(hint('この効果だけを' + rank(QUALITY_CRYSTALS[crystal]) + 'の範囲で再抽選します。装備の等級は変わりません。'));
@@ -275,20 +280,27 @@ export function enchantView({ data, game, item, act, rng, selection, resolve, ge
   }
 
   function reforgePlan() {
-    const q = reforgeQuote(data, item);
+    const { crystal } = state;
+    const q = reforgeQuote(data, item, crystal);
     if (q.reason) return { reason: q.reason, label: '再鍛造する' };
-    const chance = `昇格 ${percent(q.up)} ／ 維持 ${percent(q.same)} ／ 降格 ${percent(q.down)}`;
-    return { cost: q.gold, materials: { [ENCHANT_POWDER_ID]: q.powder }, label: '再鍛造する', danger: true,
-      body: [!previous && hint('装備の等級・枠数・全効果を引き直します。★・装備名・強化値・固定効果は維持します。'),
-        box('ec-odds', ['昇格', '維持', '降格'].map((label, i) => text(label,
-          el('b', { class: ['ec-up', '', 'ec-down'][i] }, percent([q.up, q.same, q.down][i]))))),
-        el('details', {}, el('summary', {}, '等級ごとの確率'),
-          q.weights.map((w, i) => line(rank(RARITY_FIRST_IDS[i]), `${i}枠　${percent(w)}`))),
+    const chance = q.target
+      ? `${rank(item.rarity)}・${count}枠 → ${rank(q.target.rarity)}・${q.target.slots}枠（確定）`
+      : `昇格 ${percent(q.up)} ／ 維持 ${percent(q.same)} ／ 降格 ${percent(q.down)}`;
+    const downgrade = q.target && q.down > 0 ? '降格が確定し、枠数が減ります。' : '';
+    return { cost: q.gold, materials: q.materials, label: '再鍛造する', danger: true,
+      body: [crystalPicker('装備の等級'),
+        q.target ? [box('ec-card', chance), hint('装備の等級だけを指定します。全枠の効果と数値の品質は通常どおり抽選します。')]
+          : [hint('等級と全枠を引き直します。同じ魔晶石を' + data.balance.equipment_economy.enchant.reforge.crystalCount + '個使うと等級を指定できます。'),
+            box('ec-odds', ['昇格', '維持', '降格'].map((label, i) => text(label,
+              el('b', { class: ['ec-up', '', 'ec-down'][i] }, percent([q.up, q.same, q.down][i]))))),
+            el('details', {}, el('summary', {}, '等級ごとの確率'),
+              q.weights.map((w, i) => line(rank(RARITY_FIRST_IDS[i]), `${i}枠　${percent(w)}`)))],
+        !previous && hint('★・装備名・強化値・固定効果は維持します。'),
         !previous && count > 0 && [el('strong', {}, '失う効果'), effects()],
-        q.down > 0 && warning('降格すると枠数も減ります。')],
-      risk: [chance, el('br'), '現在の効果をすべて失い、個別再付与の枠固定も解除されます。',
+        q.down > 0 && warning(downgrade || '降格すると枠数も減ります。')],
+      risk: [chance, el('br'), downgrade, '全枠の効果と数値を引き直し、個別再付与の枠固定も解除されます。',
         count > 0 && [el('br'), '失う効果　' + keys(item).map(key => effect(item, key).description).join(' ／ ')]],
-      apply: (copy, gear) => reforge(data, copy, gear, rng()) };
+      apply: (copy, gear) => reforge(data, copy, gear, rng(), crystal) };
   }
 
   // 選択中の装備を受け手・渡し手のどちらにもできる。適合判定と費用は共通。
@@ -347,7 +359,7 @@ export function enchantView({ data, game, item, act, rng, selection, resolve, ge
   const plans = { value: individual, single: individual, full, promote, reforge: reforgePlan, transfer };
   const tools = [
     ['full', '全枠を引き直す', 'powder'], ['promote', '等級を1段階上げる', 'stone'],
-    ['reforge', '等級と全枠を再抽選', 'hammer'], ['transfer', '効果を受け取る・渡す', 'essence'],
+    ['reforge', '等級を抽選・指定して全枠を引き直す', 'hammer'], ['transfer', '効果を受け取る・渡す', 'essence'],
   ];
   const starter = item.starterIssued;
   render(root, box('ec-title', icon(), el('strong', { 'data-rarity': item.rarity }, name(item)),

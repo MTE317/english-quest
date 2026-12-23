@@ -2762,6 +2762,7 @@
     "enchant": {
       "reforge": {
         "powder": 3,
+        "crystalCount": 3,
         "goldIncomeRatio": 0.25,
         "weights": [0, 54, 26, 13, 5, 1.7, 0.3]
       },
