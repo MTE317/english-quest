@@ -1,3 +1,4 @@
+import { weaponHands } from '../js/dual-wield.js';
 import { ultimateSlotLimit } from '../js/ultimate-slots.js';
 import * as weight from '../js/equipment-weight.js';
 import { gearRarity, gearRarityLabel } from '../js/equipment-scaling.js';
@@ -76,7 +77,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
       section('const attackPreviewLabels', '// ---------------- 動作確認用'),
     ].join('\n');
     const context = vm.createContext({
-      recoverTownParty, ...weight, ...character, ...combat, gearRarity, gearRarityLabel, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
+      weaponHands, recoverTownParty, ...weight, ...character, ...combat, gearRarity, gearRarityLabel, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
       data, session, view, window, structuredClone, equipmentPicker, equipmentEffectContent, equipmentEffectRows, equipmentSelection: new Map(),
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
