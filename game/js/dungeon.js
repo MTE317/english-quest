@@ -95,10 +95,10 @@ export function allowedStones(lex) {
  * 遠征を始める：入る前の状態を写してから、日数を使う
  * @param quizState QuestionPicker の toState()（出題の状態）
  */
-export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId, alchemySelection }) {
+export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId, alchemySelection, resistanceIncense }) {
   assertExpeditionWeight(data, session.game, session.run);
   recoverTownParty(data, session.game, session.run);
-  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure, dropIncenseId, alchemySelection });
+  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure, dropIncenseId, alchemySelection, resistanceIncense });
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const dg = data.dungeons.get(dungeonId);
   if (!dg) throw new Error(`ダンジョン ${dungeonId} がない`);
@@ -293,7 +293,7 @@ export function applyScopedBossBasicAttacks(run,enemies) {
   return approach;
 }
 
-function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId, alchemySelection }) {
+function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId, alchemySelection, resistanceIncense }) {
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const map = ensureWorldJourney(data, session.game);
   const node = worldEntries(data, session.game, worldStoneId).find(n => n.id === dungeonId);
@@ -304,6 +304,10 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   if (alchemySelection && (dropIncenseId || bountyLure)) throw Error('新旧の香を同時に使えません');
   const alchemy=selectAlchemyExpedition(data,session.game,alchemySelection);
   if(alchemy.encounter?.key==='bounty' && (alchemy.encounter.star!==node.rank||!canUseWorldBountyLure(node,null)))throw Error('対象の賞金首がいません');
+  const guards = Object.entries(resistanceIncense ?? {}).filter(([, id]) => id);
+  for (const [slot, id] of guards) {
+    if (incenseSlot(data.items.get(id)) !== slot || !(session.game.items[id] > 0)) throw Error('使用できない耐性の香です。');
+  }
   const dropIncense = selectDropIncense(data, session.game, dropIncenseId);
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     pinEnemyStatPreview(data,run);
@@ -314,6 +318,10 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     const horizonBudget=horizonAllowance(data,game); if(horizonBudget)run.horizonMpBudget=horizonBudget;
     applyDropIncense(game, run, dropIncense);
     applyAlchemyExpedition(game,run,alchemy);
+    for (const [, id] of guards) burnIncense(data, run, game, id);
+    // 入口とお香は出発時の一度だけ記録する。分岐や途中の焚き直しでは更新しない。
+    map.lastDeparture = { worldStoneId, dungeonId, alchemy: structuredClone(alchemySelection ?? {}),
+      resistance: Object.fromEntries(guards) };
     game.gold -= fee;
     if (bountyLure && !node.bounties) {
       game.items.bounty_lure -= 1;
@@ -596,15 +604,18 @@ export function useIncense(data, session, itemId) {
   if (!session.run) throw new Error('香は遠征中に使います');
   if (session.run.battle) throw new Error('香は戦闘の外で使います');
   if (!(session.game.items[itemId] > 0)) throw new Error('持っていない');
+  session.updateRun((run, game) => burnIncense(data, run, game, itemId));
+  return `${it.name}を焚いた（${session.run.incense[slot].battles}戦のあいだ効く）`;
+}
+
+function burnIncense(data, run, game, itemId) {
+  const it = data.items.get(itemId);
+  const slot = incenseSlot(it);
   const [kind, num] = String(it.valueText ?? '').split(':');
   const battles = Math.max(1, Math.floor(Number(it.battles ?? data.balance.incense?.battles ?? 3)));
-  session.updateRun((run, game) => {
-    game.items[itemId] -= 1;
-    if (game.items[itemId] <= 0) delete game.items[itemId];
-    run.incense ??= {};
-    run.incense[slot] = { itemId, key: `${slot === 'element' ? 'eres' : 'sres'}:${kind}`, value: Number(num) / 100, battles };
-  });
-  return `${it.name}を焚いた（${battles}戦のあいだ効く）`;
+  if (--game.items[itemId] <= 0) delete game.items[itemId];
+  run.incense ??= {};
+  run.incense[slot] = { itemId, key: `${slot === 'element' ? 'eres' : 'sres'}:${kind}`, value: Number(num) / 100, battles };
 }
 
 /** 戦闘に持ちこむ香の効果（キー → [値, ターン]）。ターンは戦闘中に切れないよう長くとる。 */
@@ -940,37 +951,43 @@ export function returnItems(data, game, run) {
 export const FIELD_ITEM_EFFECTS = ['heal_hp', 'heal_hp_pct', 'heal_hp_all', 'heal_hp_all_pct', 'heal_mp', 'heal_mp_pct', 'revive_pct', 'cure_status'];
 export { INCENSE_EFFECTS };
 
-/**
- * 戦闘の外で道具を使う（問題は出ない。強くなる手段ではなく、減ったものを戻すだけ）
- * @returns 画面に出す文
- */
-export function useItemOutsideBattle(data, game, itemId, index) {
-  const it = data.items.get(itemId);
-  if (!it || !FIELD_ITEM_EFFECTS.includes(it.effect)) throw new Error('ここでは使えない');
-  if (!game.items[itemId]) throw new Error('持っていない');
-  const m = game.party[index];
-  const all = it.effect.startsWith('heal_hp_all');
-  const targets = all ? game.party.filter((x) => x.hp > 0) : [m];
+// 手動使用のプレビューと実行で同じ計算を使う。効果のない対象は消費しない。
+export function fieldItemChange(data, it, member) {
+  if (!member || !FIELD_ITEM_EFFECTS.includes(it?.effect)) return null;
   if (it.effect === 'revive_pct') {
-    if (m.hp > 0) throw new Error('倒れていない');
-    m.hp = Math.max(1, Math.round(maxHp(data, m) * it.value / 100));
-  } else if (it.effect === 'cure_status') {
-    m.persist = (m.persist ?? []).filter((id) => !curedBy(data.statusEffects.get(id), it.name));
-    for (const id of Object.keys(m.persistState ?? {})) if (!m.persist.includes(id)) delete m.persistState[id];
-  } else {
-    if (!all && m.hp <= 0) throw new Error('倒れている');
-    for (const t of targets) {
-      if (it.effect.startsWith('heal_mp')) {
-        const mx = maxMp(data, t);
-        t.mp = Math.min(mx, Math.round(t.mp + (it.effect === 'heal_mp' ? it.value : mx * it.value / 100)));
-      } else {
-        const mx = maxHp(data, t);
-        t.hp = Math.min(mx, Math.round(t.hp + (it.effect.endsWith('_pct') ? mx * it.value / 100 : it.value)));
-      }
-    }
+    return member.hp > 0 ? null : { hp: Math.max(1, Math.round(maxHp(data, member) * it.value / 100)) };
   }
-  game.items[itemId] -= 1;
-  if (game.items[itemId] <= 0) delete game.items[itemId];
-  return `${it.name}を使った`;
+  if (it.effect === 'cure_status') {
+    const before = member.persist ?? [];
+    const persist = before.filter(id => !curedBy(data.statusEffects.get(id), it.name));
+    return persist.length === before.length ? null : { persist };
+  }
+  if (member.hp <= 0) return null;
+  const key = it.effect.startsWith('heal_mp') ? 'mp' : 'hp';
+  const max = key === 'mp' ? maxMp(data, member) : maxHp(data, member);
+  const amount = it.effect.endsWith('_pct') ? max * it.value / 100 : it.value;
+  const after = Math.min(max, Math.round(member[key] + amount));
+  return after > member[key] ? { [key]: after } : null;
 }
 
+export function useItemOutsideBattle(data, game, itemId, index) {
+  const it = data.items.get(itemId);
+  if (!FIELD_ITEM_EFFECTS.includes(it?.effect)) throw new Error('ここでは使えない');
+  if (!(game.items[itemId] > 0)) throw new Error('持っていない');
+  const targets = it.effect.startsWith('heal_hp_all') ? game.party : [game.party[index]];
+  let changed = false;
+  for (const member of targets) {
+    const change = fieldItemChange(data, it, member);
+    if (!change) continue;
+    Object.assign(member, change);
+    if (change.persist) {
+      for (const id of Object.keys(member.persistState ?? {})) {
+        if (!member.persist.includes(id)) delete member.persistState[id];
+      }
+    }
+    changed = true;
+  }
+  if (!changed) throw new Error('効果のある仲間がいません。');
+  if (--game.items[itemId] <= 0) delete game.items[itemId];
+  return `${it.name}を使った`;
+}

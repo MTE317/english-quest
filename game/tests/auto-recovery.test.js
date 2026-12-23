@@ -144,3 +144,26 @@ test('念のための回数の上限に達したら止まり、上限に達し�
   assert.equal(report.capped, true);
   assert.deepEqual(PHASES, ['revive', 'cure', 'hp', 'mp']);
 });
+
+test('道具を使わない場合も魔法は使い、MP不足・蘇生・治療でも所持品を減らさない', () => {
+  const game = party();
+  game.items = { potion: 8, ether: 10, revive_salts: 3, panacea: 2 };
+  hurt(data, game.party[0], 0.3);
+  const stock = { ...game.items };
+  const report = autoRecover(data, game, { useItems: false });
+  assert.ok(report.steps.some(step => step.type === 'skill'));
+  assert.deepEqual(game.items, stock);
+  for (const member of game.party) member.mp = 0;
+  game.party[0].hp = 0;
+  game.party[1].persist = ['poison'];
+  hurt(data, game.party[4], 0.2);
+  const before = structuredClone(game);
+  const blocked = autoRecover(data, game, { useItems: false });
+  assert.deepEqual(blocked.steps, []);
+  assert.deepEqual(game, before);
+  assert.match(recoverySummary(blocked).join(''), /道具は使いません/);
+  const normal = structuredClone(game);
+  assert.deepEqual(autoRecover(data, game), autoRecover(data, normal, { useItems: true }));
+  assert.deepEqual(game, normal);
+  assert.notDeepEqual(game.items, stock);
+});
