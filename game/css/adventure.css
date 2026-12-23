@@ -375,6 +375,12 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-map5-central-elevator { --scene: url('../art/map5-central-elevator.webp'); }
 .scene-map5-corrosion-lab { --scene: url('../art/map5-corrosion-lab.webp'); }
 .scene-map5-ancient-city-heart { --scene: url('../art/map5-ancient-city-heart.webp'); }
+.scene-map9-drift-beach { --scene: url('../art/map9-drift-beach.webp'); }
+.scene-map9-tidal-canal { --scene: url('../art/map9-tidal-canal.webp'); }
+.scene-map9-sky-isles { --scene: url('../art/map9-sky-isles.webp'); }
+.scene-map9-pirate-haven { --scene: url('../art/map9-pirate-haven.webp'); }
+.scene-map9-dragon-reef { --scene: url('../art/map9-dragon-reef.webp'); }
+.scene-map9-spear-hall { --scene: url('../art/map9-spear-hall.webp'); }
 .scene-map8-salt-plain { --scene: url('../art/map8-salt-plain.webp'); }
 .scene-map8-ghost-inn { --scene: url('../art/map8-ghost-inn.webp'); }
 .scene-map8-salt-crypt { --scene: url('../art/map8-salt-crypt.webp'); }
@@ -411,6 +417,12 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map5-corrosion-lab,
   .scene-map5-ancient-city-heart,
   .scene-map5-sector-zero,
+  .scene-map9-drift-beach,
+  .scene-map9-tidal-canal,
+  .scene-map9-sky-isles,
+  .scene-map9-pirate-haven,
+  .scene-map9-dragon-reef,
+  .scene-map9-spear-hall,
   .scene-map8-salt-plain,
   .scene-map8-ghost-inn,
   .scene-map8-salt-crypt,

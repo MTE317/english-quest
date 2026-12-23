@@ -1,0 +1,3059 @@
+{
+  "icon": "🌊",
+  "entryStone": "map_stone_9",
+  "entries": ["62"],
+  "nodes": [
+    {
+      "key": "62",
+      "id": "map9_drift_beach",
+      "region": 9,
+      "name": "漂着の砂浜",
+      "rank": 3,
+      "source": "misty_marsh",
+      "level": 24,
+      "x": 1,
+      "y": 1,
+      "battles": 3,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "63"
+        },
+        {
+          "direction": "forward",
+          "to": "64"
+        },
+        {
+          "direction": "right",
+          "to": "67"
+        }
+      ],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map9_calvi",
+          "floors": [2, 3],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardGold": 7500,
+          "rewardStar": 3,
+          "referenceId": "map9_mirag"
+        }
+      ],
+      "sections": [
+        {
+          "id": "62a",
+          "floorNumbers": [1, 2, 3],
+          "battles": 3,
+          "pool": ["map9_mirag", "map9_lagoon", "map3_shore_kail", "harpy", "map9_kappal"],
+          "counts": [1, 3],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 56,
+              "3": 4
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "62a-1", "count": 1, "weight": 8, "enemies": ["map9_mirag"], "seasonal_variants": {} },
+              { "id": "62a-2", "count": 1, "weight": 8, "enemies": ["map9_lagoon"], "seasonal_variants": {} },
+              { "id": "62a-3", "count": 1, "weight": 8, "enemies": ["map3_shore_kail"], "seasonal_variants": {} },
+              { "id": "62a-4", "count": 1, "weight": 8, "enemies": ["harpy"], "seasonal_variants": {} },
+              { "id": "62a-5", "count": 1, "weight": 8, "enemies": ["map9_kappal"], "seasonal_variants": {} },
+              { "id": "62a-6", "count": 2, "weight": 8, "enemies": ["map9_mirag", "map9_kappal"], "seasonal_variants": {} },
+              { "id": "62a-7", "count": 2, "weight": 8, "enemies": ["map9_lagoon", "map9_kappal"], "seasonal_variants": {} },
+              { "id": "62a-8", "count": 2, "weight": 8, "enemies": ["map3_shore_kail", "map9_kappal"], "seasonal_variants": {} },
+              { "id": "62a-9", "count": 2, "weight": 8, "enemies": ["harpy", "map9_kappal"], "seasonal_variants": {} },
+              { "id": "62a-10", "count": 2, "weight": 8, "enemies": ["map9_mirag", "map9_lagoon"], "seasonal_variants": {} },
+              { "id": "62a-11", "count": 2, "weight": 8, "enemies": ["map9_mirag", "map3_shore_kail"], "seasonal_variants": {} },
+              { "id": "62a-12", "count": 2, "weight": 8, "enemies": ["map9_lagoon", "harpy"], "seasonal_variants": {} },
+              { "id": "62a-13", "count": 3, "weight": 4, "enemies": ["map3_shore_kail", "harpy", "map9_kappal"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "63",
+      "id": "map9_tidal_canal",
+      "region": 9,
+      "name": "潮紋の水路",
+      "rank": 4,
+      "source": "drowned_city",
+      "level": 34,
+      "x": 0,
+      "y": 2,
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_11",
+          "requiresFinalBoss": true
+        },
+        {
+          "direction": "forward",
+          "to": "65"
+        }
+      ],
+      "bossId": "map9_ecrio",
+      "fixedBattles": {
+        "4": {
+          "id": "63-boss",
+          "boss": "map9_ecrio",
+          "label": "地域ボス",
+          "enemies": ["map9_ecrio"],
+          "displayOrder": ["map9_ecrio"]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "63a",
+          "floorNumbers": [1, 2, 3],
+          "battles": 3,
+          "pool": ["map3_tide_nera", "map3_pearl_niad", "map3_coral_cerula", "map3_shore_kail", "map9_merula", "map9_kappal"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "63a-1", "count": 1, "weight": 8, "enemies": ["map3_tide_nera"], "seasonal_variants": {} },
+              { "id": "63a-2", "count": 1, "weight": 8, "enemies": ["map3_coral_cerula"], "seasonal_variants": {} },
+              { "id": "63a-3", "count": 1, "weight": 8, "enemies": ["map3_shore_kail"], "seasonal_variants": {} },
+              { "id": "63a-4", "count": 1, "weight": 8, "enemies": ["map9_merula"], "seasonal_variants": {} },
+              { "id": "63a-5", "count": 1, "weight": 8, "enemies": ["map9_kappal"], "seasonal_variants": {} },
+              { "id": "63a-6", "count": 2, "weight": 8, "enemies": ["map3_tide_nera", "map3_pearl_niad"], "seasonal_variants": {} },
+              { "id": "63a-7", "count": 2, "weight": 8, "enemies": ["map3_pearl_niad", "map3_coral_cerula"], "seasonal_variants": {} },
+              { "id": "63a-8", "count": 2, "weight": 8, "enemies": ["map3_pearl_niad", "map3_shore_kail"], "seasonal_variants": {} },
+              { "id": "63a-9", "count": 2, "weight": 8, "enemies": ["map3_pearl_niad", "map9_merula"], "seasonal_variants": {} },
+              { "id": "63a-10", "count": 2, "weight": 7, "enemies": ["map3_pearl_niad", "map9_kappal"], "seasonal_variants": {} },
+              { "id": "63a-11", "count": 2, "weight": 7, "enemies": ["map3_coral_cerula", "map9_merula"], "seasonal_variants": {} },
+              { "id": "63a-12", "count": 2, "weight": 7, "enemies": ["map3_coral_cerula", "map9_kappal"], "seasonal_variants": {} },
+              { "id": "63a-13", "count": 2, "weight": 7, "enemies": ["map3_tide_nera", "map3_coral_cerula"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "64",
+      "id": "map9_sky_isles",
+      "region": 9,
+      "name": "翼群の浮島",
+      "rank": 6,
+      "source": "howling_canyon",
+      "level": 55,
+      "x": 1,
+      "y": 2,
+      "battles": 5,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "65"
+        },
+        {
+          "direction": "forward",
+          "to": "66"
+        }
+      ],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "64a",
+          "floorNumbers": [1, 2, 3],
+          "battles": 3,
+          "pool": ["map9_zephari", "map9_elyua", "map9_albar", "map9_shuraha"],
+          "counts": [1, 3],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 56,
+              "3": 4
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "64a-1", "count": 1, "weight": 14, "enemies": ["map9_zephari"], "seasonal_variants": {} },
+              { "id": "64a-2", "count": 1, "weight": 13, "enemies": ["map9_elyua"], "seasonal_variants": {} },
+              { "id": "64a-3", "count": 1, "weight": 13, "enemies": ["map9_shuraha"], "seasonal_variants": {} },
+              { "id": "64a-4", "count": 2, "weight": 10, "enemies": ["map9_zephari", "map9_albar"], "seasonal_variants": {} },
+              { "id": "64a-5", "count": 2, "weight": 10, "enemies": ["map9_elyua", "map9_albar"], "seasonal_variants": {} },
+              { "id": "64a-6", "count": 2, "weight": 9, "enemies": ["map9_albar", "map9_shuraha"], "seasonal_variants": {} },
+              { "id": "64a-7", "count": 2, "weight": 9, "enemies": ["map9_zephari", "map9_shuraha"], "seasonal_variants": {} },
+              { "id": "64a-8", "count": 2, "weight": 9, "enemies": ["map9_elyua", "map9_shuraha"], "seasonal_variants": {} },
+              { "id": "64a-9", "count": 2, "weight": 9, "enemies": ["map9_zephari", "map9_elyua"], "seasonal_variants": {} },
+              { "id": "64a-10", "count": 3, "weight": 4, "enemies": ["map9_elyua", "map9_albar", "map9_shuraha"], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "64b",
+          "floorNumbers": [4, 5],
+          "battles": 2,
+          "pool": ["map9_elyua", "map9_lapil", "map9_shuraha", "map9_kadul"],
+          "counts": [1, 3],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 56,
+              "3": 4
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "64b-1", "count": 1, "weight": 14, "enemies": ["map9_elyua"], "seasonal_variants": {} },
+              { "id": "64b-2", "count": 1, "weight": 13, "enemies": ["map9_shuraha"], "seasonal_variants": {} },
+              { "id": "64b-3", "count": 1, "weight": 13, "enemies": ["map9_kadul"], "seasonal_variants": {} },
+              { "id": "64b-4", "count": 2, "weight": 10, "enemies": ["map9_elyua", "map9_lapil"], "seasonal_variants": {} },
+              { "id": "64b-5", "count": 2, "weight": 10, "enemies": ["map9_lapil", "map9_shuraha"], "seasonal_variants": {} },
+              { "id": "64b-6", "count": 2, "weight": 9, "enemies": ["map9_lapil", "map9_kadul"], "seasonal_variants": {} },
+              { "id": "64b-7", "count": 2, "weight": 9, "enemies": ["map9_elyua", "map9_kadul"], "seasonal_variants": {} },
+              { "id": "64b-8", "count": 2, "weight": 9, "enemies": ["map9_shuraha", "map9_kadul"], "seasonal_variants": {} },
+              { "id": "64b-9", "count": 2, "weight": 9, "enemies": ["map9_elyua", "map9_shuraha"], "seasonal_variants": {} },
+              { "id": "64b-10", "count": 3, "weight": 4, "enemies": ["map9_elyua", "map9_lapil", "map9_kadul"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "65",
+      "id": "map9_pirate_haven",
+      "region": 9,
+      "name": "潮賊の隠れ港",
+      "rank": 7,
+      "source": "ruined_fort",
+      "level": 65,
+      "x": 0,
+      "y": 3,
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "66"
+        }
+      ],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map9_reivo",
+          "floors": [2, 4],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardGold": 36000,
+          "rewardStar": 7,
+          "referenceId": "map9_rivan"
+        }
+      ],
+      "sections": [
+        {
+          "id": "65a",
+          "floorNumbers": [1, 2],
+          "battles": 2,
+          "pool": ["map9_rivan", "map9_nork", "map9_varik", "map9_nagua"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "65a-1", "count": 1, "weight": 14, "enemies": ["map9_rivan"], "seasonal_variants": {} },
+              { "id": "65a-2", "count": 1, "weight": 13, "enemies": ["map9_nork"], "seasonal_variants": {} },
+              { "id": "65a-3", "count": 1, "weight": 13, "enemies": ["map9_varik"], "seasonal_variants": {} },
+              { "id": "65a-4", "count": 2, "weight": 10, "enemies": ["map9_rivan", "map9_nagua"], "seasonal_variants": {} },
+              { "id": "65a-5", "count": 2, "weight": 10, "enemies": ["map9_nork", "map9_nagua"], "seasonal_variants": {} },
+              { "id": "65a-6", "count": 2, "weight": 10, "enemies": ["map9_varik", "map9_nagua"], "seasonal_variants": {} },
+              { "id": "65a-7", "count": 2, "weight": 10, "enemies": ["map9_rivan", "map9_nork"], "seasonal_variants": {} },
+              { "id": "65a-8", "count": 2, "weight": 10, "enemies": ["map9_rivan", "map9_varik"], "seasonal_variants": {} },
+              { "id": "65a-9", "count": 2, "weight": 10, "enemies": ["map9_nork", "map9_varik"], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "65b",
+          "floorNumbers": [3, 4],
+          "battles": 2,
+          "pool": ["map9_nork", "map9_varik", "map9_zephari", "map9_nagua"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "65b-1", "count": 1, "weight": 14, "enemies": ["map9_nork"], "seasonal_variants": {} },
+              { "id": "65b-2", "count": 1, "weight": 13, "enemies": ["map9_varik"], "seasonal_variants": {} },
+              { "id": "65b-3", "count": 1, "weight": 13, "enemies": ["map9_zephari"], "seasonal_variants": {} },
+              { "id": "65b-4", "count": 2, "weight": 10, "enemies": ["map9_nork", "map9_nagua"], "seasonal_variants": {} },
+              { "id": "65b-5", "count": 2, "weight": 10, "enemies": ["map9_varik", "map9_nagua"], "seasonal_variants": {} },
+              { "id": "65b-6", "count": 2, "weight": 10, "enemies": ["map9_zephari", "map9_nagua"], "seasonal_variants": {} },
+              { "id": "65b-7", "count": 2, "weight": 10, "enemies": ["map9_nork", "map9_varik"], "seasonal_variants": {} },
+              { "id": "65b-8", "count": 2, "weight": 10, "enemies": ["map9_varik", "map9_zephari"], "seasonal_variants": {} },
+              { "id": "65b-9", "count": 2, "weight": 10, "enemies": ["map9_nork", "map9_zephari"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "66",
+      "id": "map9_dragon_reef",
+      "region": 9,
+      "name": "潮流の竜礁",
+      "rank": 8,
+      "source": "crystal_hollow",
+      "level": 75,
+      "x": 1,
+      "y": 4,
+      "battles": 7,
+      "exits": [],
+      "bossId": "map9_aqueris",
+      "fixedBattles": {
+        "4": {
+          "id": "66-midboss",
+          "boss": "map9_aldo",
+          "label": "中ボス",
+          "enemies": ["map9_aldo"],
+          "displayOrder": ["map9_aldo"]
+        },
+        "7": {
+          "id": "66-boss",
+          "boss": "map9_aqueris",
+          "label": "地域ボス",
+          "enemies": ["map9_aqueris"],
+          "displayOrder": ["map9_aqueris"]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "66a",
+          "floorNumbers": [1, 2, 3],
+          "battles": 3,
+          "pool": ["map9_shelm", "map9_aquell", "map9_argon", "map9_levim", "map9_marune"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "66a-1", "count": 1, "weight": 10, "enemies": ["map9_shelm"], "seasonal_variants": {} },
+              { "id": "66a-2", "count": 1, "weight": 10, "enemies": ["map9_aquell"], "seasonal_variants": {} },
+              { "id": "66a-3", "count": 1, "weight": 10, "enemies": ["map9_argon"], "seasonal_variants": {} },
+              { "id": "66a-4", "count": 1, "weight": 10, "enemies": ["map9_levim"], "seasonal_variants": {} },
+              { "id": "66a-5", "count": 1, "weight": 10, "enemies": ["map9_marune"], "seasonal_variants": {} },
+              { "id": "66a-6", "count": 2, "weight": 8, "enemies": ["map9_shelm", "map9_levim"], "seasonal_variants": {} },
+              { "id": "66a-7", "count": 2, "weight": 7, "enemies": ["map9_shelm", "map9_aquell"], "seasonal_variants": {} },
+              { "id": "66a-8", "count": 2, "weight": 7, "enemies": ["map9_shelm", "map9_argon"], "seasonal_variants": {} },
+              { "id": "66a-9", "count": 2, "weight": 7, "enemies": ["map9_shelm", "map9_marune"], "seasonal_variants": {} },
+              { "id": "66a-10", "count": 2, "weight": 7, "enemies": ["map9_aquell", "map9_levim"], "seasonal_variants": {} },
+              { "id": "66a-11", "count": 2, "weight": 7, "enemies": ["map9_aquell", "map9_marune"], "seasonal_variants": {} },
+              { "id": "66a-12", "count": 2, "weight": 7, "enemies": ["map9_argon", "map9_marune"], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "66b",
+          "floorNumbers": [5, 6],
+          "battles": 2,
+          "pool": ["map9_argon", "map9_marune", "map9_ariela", "map9_nagua", "map9_barak"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "66b-1", "count": 1, "weight": 17, "enemies": ["map9_argon"], "seasonal_variants": {} },
+              { "id": "66b-2", "count": 1, "weight": 17, "enemies": ["map9_marune"], "seasonal_variants": {} },
+              { "id": "66b-3", "count": 1, "weight": 16, "enemies": ["map9_barak"], "seasonal_variants": {} },
+              { "id": "66b-4", "count": 2, "weight": 8, "enemies": ["map9_argon", "map9_ariela"], "seasonal_variants": {} },
+              { "id": "66b-5", "count": 2, "weight": 7, "enemies": ["map9_marune", "map9_ariela"], "seasonal_variants": {} },
+              { "id": "66b-6", "count": 2, "weight": 7, "enemies": ["map9_argon", "map9_nagua"], "seasonal_variants": {} },
+              { "id": "66b-7", "count": 2, "weight": 7, "enemies": ["map9_ariela", "map9_barak"], "seasonal_variants": {} },
+              { "id": "66b-8", "count": 2, "weight": 7, "enemies": ["map9_marune", "map9_nagua"], "seasonal_variants": {} },
+              { "id": "66b-9", "count": 2, "weight": 7, "enemies": ["map9_nagua", "map9_barak"], "seasonal_variants": {} },
+              { "id": "66b-10", "count": 2, "weight": 7, "enemies": ["map9_argon", "map9_marune"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "67",
+      "id": "map9_spear_hall",
+      "region": 9,
+      "name": "穿潮の闘殿",
+      "rank": 10,
+      "source": "ruined_fort",
+      "level": 95,
+      "x": 2,
+      "y": 2,
+      "battles": 5,
+      "exits": [],
+      "bossId": "map9_spinor",
+      "fixedBattles": {
+        "5": {
+          "id": "67-boss",
+          "boss": "map9_spinor",
+          "label": "地域ボス",
+          "enemies": ["map9_spinor"],
+          "displayOrder": ["map9_spinor"]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "67a",
+          "floorNumbers": [1, 2],
+          "battles": 2,
+          "pool": ["map9_legato", "map9_grit", "map9_barak", "map9_levim"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "67a-1", "count": 1, "weight": 13, "enemies": ["map9_legato"], "seasonal_variants": {} },
+              { "id": "67a-2", "count": 1, "weight": 13, "enemies": ["map9_grit"], "seasonal_variants": {} },
+              { "id": "67a-3", "count": 1, "weight": 12, "enemies": ["map9_barak"], "seasonal_variants": {} },
+              { "id": "67a-4", "count": 1, "weight": 12, "enemies": ["map9_levim"], "seasonal_variants": {} },
+              { "id": "67a-5", "count": 2, "weight": 9, "enemies": ["map9_legato", "map9_levim"], "seasonal_variants": {} },
+              { "id": "67a-6", "count": 2, "weight": 9, "enemies": ["map9_grit", "map9_barak"], "seasonal_variants": {} },
+              { "id": "67a-7", "count": 2, "weight": 8, "enemies": ["map9_grit", "map9_levim"], "seasonal_variants": {} },
+              { "id": "67a-8", "count": 2, "weight": 8, "enemies": ["map9_barak", "map9_levim"], "seasonal_variants": {} },
+              { "id": "67a-9", "count": 2, "weight": 8, "enemies": ["map9_legato", "map9_grit"], "seasonal_variants": {} },
+              { "id": "67a-10", "count": 2, "weight": 8, "enemies": ["map9_legato", "map9_barak"], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "67b",
+          "floorNumbers": [3, 4],
+          "battles": 2,
+          "pool": ["map9_grit", "map9_zald", "map9_argon", "map9_levim"],
+          "counts": [1, 2],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "67b-1", "count": 1, "weight": 13, "enemies": ["map9_grit"], "seasonal_variants": {} },
+              { "id": "67b-2", "count": 1, "weight": 13, "enemies": ["map9_zald"], "seasonal_variants": {} },
+              { "id": "67b-3", "count": 1, "weight": 12, "enemies": ["map9_argon"], "seasonal_variants": {} },
+              { "id": "67b-4", "count": 1, "weight": 12, "enemies": ["map9_levim"], "seasonal_variants": {} },
+              { "id": "67b-5", "count": 2, "weight": 9, "enemies": ["map9_grit", "map9_levim"], "seasonal_variants": {} },
+              { "id": "67b-6", "count": 2, "weight": 9, "enemies": ["map9_zald", "map9_levim"], "seasonal_variants": {} },
+              { "id": "67b-7", "count": 2, "weight": 8, "enemies": ["map9_grit", "map9_argon"], "seasonal_variants": {} },
+              { "id": "67b-8", "count": 2, "weight": 8, "enemies": ["map9_grit", "map9_zald"], "seasonal_variants": {} },
+              { "id": "67b-9", "count": 2, "weight": 8, "enemies": ["map9_zald", "map9_argon"], "seasonal_variants": {} },
+              { "id": "67b-10", "count": 2, "weight": 8, "enemies": ["map9_argon", "map9_levim"], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bountyEscorts": {
+    "62|map9_calvi|2|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "62|map9_calvi|2|all|1": [
+      [
+        ["map9_mirag"],
+        50
+      ],
+      [
+        ["map9_lagoon"],
+        50
+      ]
+    ],
+    "62|map9_calvi|3|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "62|map9_calvi|3|all|1": [
+      [
+        ["map9_mirag"],
+        50
+      ],
+      [
+        ["map9_lagoon"],
+        50
+      ]
+    ],
+    "65|map9_reivo|2|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "65|map9_reivo|2|all|1": [
+      [
+        ["map9_rivan"],
+        50
+      ],
+      [
+        ["map9_nork"],
+        50
+      ]
+    ],
+    "65|map9_reivo|4|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "65|map9_reivo|4|all|1": [
+      [
+        ["map9_nork"],
+        100
+      ]
+    ]
+  },
+  "guestProfiles": {
+    "map3_shore_kail": {
+      "4": {
+        "level": 34,
+        "hp": 2570,
+        "str": 1430,
+        "mag": 1260,
+        "def": 47,
+        "res": 43,
+        "spd": 206,
+        "mp": 15,
+        "actionCount": 1
+      }
+    },
+    "map3_pearl_niad": {
+      "4": {
+        "level": 35,
+        "hp": 2230,
+        "str": 844,
+        "mag": 1510,
+        "def": 41,
+        "res": 66,
+        "spd": 201,
+        "mp": 24,
+        "actionCount": 1
+      }
+    },
+    "map3_tide_nera": {
+      "4": {
+        "level": 33,
+        "hp": 2170,
+        "str": 782,
+        "mag": 1450,
+        "def": 36,
+        "res": 61,
+        "spd": 204,
+        "mp": 20,
+        "actionCount": 1
+      }
+    }
+  },
+  "enemies": {
+    "map9_mirag": {
+      "name": "波羽のミラグ",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["pierce", "thunder"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "★",
+        "blind": "◎",
+        "silence": "△"
+      },
+      "profiles": {
+        "3": {
+          "level": 23,
+          "hp": 1480,
+          "str": 1010,
+          "mag": 730,
+          "def": 25,
+          "res": 31,
+          "spd": 197,
+          "mp": 12,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "波風",
+          "kind": "attack",
+          "type": "physical",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 46,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "潮風の急降下",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "fromRound": 1
+          }
+        },
+        {
+          "id": "burst",
+          "name": "羽根の雨",
+          "kind": "attack",
+          "type": "physical",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 38,
+      "baseAp": 9,
+      "essenceFamily": "wind"
+    },
+    "map9_lagoon": {
+      "name": "礁牙のラグーン",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["ice", "thunder"],
+      "resist": ["water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "◎",
+        "freeze": "★",
+        "bleed": "△"
+      },
+      "profiles": {
+        "3": {
+          "level": 26,
+          "hp": 1830,
+          "str": 1150,
+          "mag": 640,
+          "def": 42,
+          "res": 30,
+          "spd": 174,
+          "mp": 11,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "礁牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "潮だまりの突進",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "水しぶき",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 44,
+      "baseAp": 10,
+      "essenceFamily": "beast_dragon"
+    },
+    "map9_zephari": {
+      "name": "漂翼のゼファリ",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["pierce"],
+      "resist": ["water", "wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "◎",
+        "blind": "★",
+        "sleep": "△"
+      },
+      "profiles": {
+        "6": {
+          "level": 54,
+          "hp": 4280,
+          "str": 2750,
+          "mag": 1670,
+          "def": 67,
+          "res": 76,
+          "spd": 335,
+          "mp": 31,
+          "actionCount": 1
+        },
+        "7": {
+          "level": 64,
+          "hp": 5470,
+          "str": 3270,
+          "mag": 2010,
+          "def": 82,
+          "res": 91,
+          "spd": 373,
+          "mp": 35,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "風切り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "滑空の一閃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.42,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "burst",
+          "name": "長羽突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.22,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 135,
+      "baseAp": 32,
+      "essenceFamily": "wind"
+    },
+    "map9_elyua": {
+      "name": "風爪のエリュア",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["pierce"],
+      "resist": ["wind", "slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "◎",
+        "bind": "◎",
+        "stun": "△"
+      },
+      "profiles": {
+        "6": {
+          "level": 56,
+          "hp": 4520,
+          "str": 3060,
+          "mag": 1740,
+          "def": 76,
+          "res": 64,
+          "spd": 350,
+          "mp": 28,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "風爪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 46,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "降下斬り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "wind",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "fromRound": 1
+          }
+        },
+        {
+          "id": "burst",
+          "name": "つむじ風",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 143,
+      "baseAp": 33,
+      "essenceFamily": "wing_bug"
+    },
+    "map9_lapil": {
+      "name": "空守のラピル",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "支援",
+      "weak": ["thunder"],
+      "resist": ["wind"],
+      "strongWeak": [],
+      "immune": ["earth"],
+      "statusAffinity": {
+        "silence": "★",
+        "bind": "◎",
+        "sleep": "△"
+      },
+      "profiles": {
+        "6": {
+          "level": 55,
+          "hp": 4210,
+          "str": 1610,
+          "mag": 2740,
+          "def": 60,
+          "res": 92,
+          "spd": 330,
+          "mp": 37,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "風弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "ward",
+          "name": "上昇気流",
+          "kind": "barrier",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 4,
+          "cooldown": 3,
+          "selector": "lowestHpRatio",
+          "rate": 0.16,
+          "turns": 2,
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "風の輪",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 136,
+      "baseAp": 32,
+      "essenceFamily": "wind"
+    },
+    "map9_rivan": {
+      "name": "波刃のリヴァン",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["ice"],
+      "resist": ["slash", "water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "◎",
+        "bleed": "◎",
+        "sleep": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 65,
+          "hp": 5750,
+          "str": 3500,
+          "mag": 1970,
+          "def": 103,
+          "res": 74,
+          "spd": 354,
+          "mp": 31,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "波斬り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "切先の返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "二刀渡り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 166,
+      "baseAp": 41,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map9_nork": {
+      "name": "潮槍のノルク",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["blunt"],
+      "resist": ["pierce", "water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "★",
+        "paralysis": "◎",
+        "bind": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 63,
+          "hp": 5080,
+          "str": 3320,
+          "mag": 1880,
+          "def": 93,
+          "res": 71,
+          "spd": 363,
+          "mp": 29,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "潮槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "遠投の一槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.42,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "burst",
+          "name": "舷側突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.22,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 159,
+      "baseAp": 38,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map9_varik": {
+      "name": "潮猟のヴァリク",
+      "types": ["beast"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["thunder"],
+      "resist": ["water", "slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "◎",
+        "fear": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 67,
+          "hp": 5850,
+          "str": 3670,
+          "mag": 2120,
+          "def": 102,
+          "res": 72,
+          "spd": 386,
+          "mp": 30,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "爪裂き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 46,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "波乗りの急襲",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "fromRound": 1
+          }
+        },
+        {
+          "id": "burst",
+          "name": "牙の乱舞",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 173,
+      "baseAp": 41,
+      "essenceFamily": "beast_dragon"
+    },
+    "map9_shelm": {
+      "name": "潮甲のシェルム",
+      "types": ["aquatic"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["blunt"],
+      "resist": ["slash", "pierce"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "stun": "△",
+        "bleed": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 74,
+          "hp": 8430,
+          "str": 3820,
+          "mag": 2430,
+          "def": 161,
+          "res": 95,
+          "spd": 350,
+          "mp": 38,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "甲羅打ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "support",
+          "name": "潮甲の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "burst",
+          "name": "波返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 211,
+      "baseAp": 49,
+      "essenceFamily": "water"
+    },
+    "map9_aquell": {
+      "name": "潮詠のアクウェル",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["thunder"],
+      "resist": ["ice", "blunt"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {
+        "silence": "◎",
+        "curse": "△",
+        "bleed": "×"
+      },
+      "profiles": {
+        "8": {
+          "level": 75,
+          "hp": 6380,
+          "str": 2400,
+          "mag": 4420,
+          "def": 91,
+          "res": 129,
+          "spd": 401,
+          "mp": 52,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "水弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "潮詠みの奔流",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "飛沫の雨",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 216,
+      "baseAp": 50,
+      "essenceFamily": "spirit"
+    },
+    "map9_argon": {
+      "name": "渦牙のアルゴン",
+      "types": ["aquatic"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["ice"],
+      "resist": ["pierce", "water", "wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "◎",
+        "freeze": "◎",
+        "bind": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 76,
+          "hp": 7340,
+          "str": 4370,
+          "mag": 2480,
+          "def": 124,
+          "res": 93,
+          "spd": 411,
+          "mp": 39,
+          "actionCount": 2
+        },
+        "10": {
+          "level": 94,
+          "hp": 11100,
+          "str": 5940,
+          "mag": 3520,
+          "def": 157,
+          "res": 129,
+          "spd": 503,
+          "mp": 47,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "渦牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 46,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "逆巻く突進",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "fromRound": 1
+          }
+        },
+        {
+          "id": "burst",
+          "name": "潮の鞭",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 219,
+      "baseAp": 51,
+      "essenceFamily": "water"
+    },
+    "map9_legato": {
+      "name": "潮槍のレガト",
+      "types": ["humanoid"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["blunt"],
+      "resist": ["slash", "pierce", "water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "◎",
+        "bind": "△",
+        "fear": "×"
+      },
+      "profiles": {
+        "10": {
+          "level": 95,
+          "hp": 11300,
+          "str": 6010,
+          "mag": 3530,
+          "def": 151,
+          "res": 128,
+          "spd": 505,
+          "mp": 46,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "三叉突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "長槍一閃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.42,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "burst",
+          "name": "返し突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.22,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 251,
+      "baseAp": 58,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map9_grit": {
+      "name": "穿殻のグリト",
+      "types": ["aquatic"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["thunder"],
+      "resist": ["pierce", "water", "slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "stun": "△",
+        "bleed": "△"
+      },
+      "profiles": {
+        "10": {
+          "level": 92,
+          "hp": 10900,
+          "str": 5630,
+          "mag": 3150,
+          "def": 182,
+          "res": 115,
+          "spd": 456,
+          "mp": 42,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "殻突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "螺旋穿ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "尖殻の雨",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 231,
+      "baseAp": 55,
+      "essenceFamily": "water"
+    },
+    "map9_zald": {
+      "name": "螺槍のザルド",
+      "types": ["golem"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["water"],
+      "resist": ["slash", "pierce", "earth"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "stun": "◎",
+        "poison": "×",
+        "bleed": "×",
+        "petrify": "×"
+      },
+      "profiles": {
+        "10": {
+          "level": 97,
+          "hp": 13430,
+          "str": 6440,
+          "mag": 3650,
+          "def": 191,
+          "res": 116,
+          "spd": 441,
+          "mp": 44,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "岩槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "螺槍の圧突",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "槍柱",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 264,
+      "baseAp": 61,
+      "essenceFamily": "machine"
+    },
+    "map9_kappal": {
+      "name": "潮招きのカッパル",
+      "types": ["aquatic"],
+      "role": "normal",
+      "tactic": "群体",
+      "weak": ["blunt"],
+      "resist": ["water"],
+      "strongWeak": ["thunder"],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "★",
+        "poison": "△",
+        "bleed": "△"
+      },
+      "profiles": {
+        "3": {
+          "level": 22,
+          "hp": 1380,
+          "str": 914,
+          "mag": 630,
+          "def": 43,
+          "res": 26,
+          "spd": 145,
+          "mp": 10,
+          "actionCount": 1
+        },
+        "4": {
+          "level": 32,
+          "hp": 2050,
+          "str": 1210,
+          "mag": 835,
+          "def": 57,
+          "res": 37,
+          "spd": 178,
+          "mp": 15,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "泡吹き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "鋏突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "潮の泡",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 34,
+      "baseAp": 8,
+      "essenceFamily": "water"
+    },
+    "map9_merula": {
+      "name": "潮冠のメルーラ",
+      "types": ["aquatic"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["ice"],
+      "resist": ["water", "blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "freeze": "◎",
+        "paralysis": "×"
+      },
+      "profiles": {
+        "4": {
+          "level": 36,
+          "hp": 2340,
+          "str": 787,
+          "mag": 1510,
+          "def": 37,
+          "res": 73,
+          "spd": 209,
+          "mp": 25,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "潮のしずく",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "しびれ触手",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "paralysis",
+              "rate": 0.24
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "paralysis"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "海月の波",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 65,
+      "baseAp": 15,
+      "essenceFamily": "water"
+    },
+    "map9_albar": {
+      "name": "風乗りのアルバル",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "回復",
+      "weak": ["pierce"],
+      "resist": ["water", "wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "bind": "★",
+        "paralysis": "△"
+      },
+      "profiles": {
+        "6": {
+          "level": 53,
+          "hp": 4150,
+          "str": 1690,
+          "mag": 2560,
+          "def": 68,
+          "res": 86,
+          "spd": 318,
+          "mp": 39,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "羽風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "support",
+          "name": "恵みの上昇風",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "element": "wind",
+          "when": {
+            "targetHpAtMost": 55
+          },
+          "effect": {
+            "maxHpRate": 0.18
+          },
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "白羽の雨",
+          "kind": "attack",
+          "type": "magic",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 130,
+      "baseAp": 31,
+      "essenceFamily": "wind"
+    },
+    "map9_shuraha": {
+      "name": "嶺眼のシュラハ",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["light"],
+      "resist": ["wind", "dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "bind": "◎",
+        "blind": "×"
+      },
+      "profiles": {
+        "6": {
+          "level": 57,
+          "hp": 4480,
+          "str": 1730,
+          "mag": 3210,
+          "def": 67,
+          "res": 100,
+          "spd": 329,
+          "mp": 42,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "夜風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "嶺眼の風輪",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "夜半の風刃",
+          "kind": "attack",
+          "type": "magic",
+          "element": "slash",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 147,
+      "baseAp": 34,
+      "essenceFamily": "wind"
+    },
+    "map9_kadul": {
+      "name": "翼甲のカドゥル",
+      "types": ["bird"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["thunder"],
+      "resist": ["pierce", "wind", "slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "blind": "◎",
+        "stun": "△"
+      },
+      "profiles": {
+        "6": {
+          "level": 56,
+          "hp": 5740,
+          "str": 2840,
+          "mag": 1510,
+          "def": 121,
+          "res": 67,
+          "spd": 285,
+          "mp": 29,
+          "actionCount": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "翼打ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "support",
+          "name": "大翼の盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "burst",
+          "name": "風圧",
+          "kind": "attack",
+          "type": "physical",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 146,
+      "baseAp": 34,
+      "essenceFamily": "wing_bug"
+    },
+    "map9_nagua": {
+      "name": "潮笛のナグァ",
+      "types": ["aquatic"],
+      "role": "normal",
+      "tactic": "支援",
+      "weak": ["thunder"],
+      "resist": ["water", "ice"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎",
+        "freeze": "△",
+        "sleep": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 64,
+          "hp": 5560,
+          "str": 1980,
+          "mag": 3230,
+          "def": 84,
+          "res": 96,
+          "spd": 341,
+          "mp": 40,
+          "actionCount": 2
+        },
+        "8": {
+          "level": 73,
+          "hp": 6850,
+          "str": 2530,
+          "mag": 4010,
+          "def": 105,
+          "res": 115,
+          "spd": 391,
+          "mp": 47,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "潮笛",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "ward",
+          "name": "守りの潮",
+          "kind": "barrier",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 4,
+          "cooldown": 3,
+          "selector": "lowestHpRatio",
+          "rate": 0.16,
+          "turns": 2,
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "鳴り牙",
+          "kind": "attack",
+          "type": "magic",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 163,
+      "baseAp": 39,
+      "essenceFamily": "water"
+    },
+    "map9_levim": {
+      "name": "潮刀のレヴィム",
+      "types": ["aquatic"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["thunder"],
+      "resist": ["pierce", "water", "slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "◎",
+        "bind": "◎",
+        "bleed": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 77,
+          "hp": 6900,
+          "str": 4440,
+          "mag": 2500,
+          "def": 115,
+          "res": 97,
+          "spd": 425,
+          "mp": 38,
+          "actionCount": 2
+        },
+        "10": {
+          "level": 96,
+          "hp": 10800,
+          "str": 6220,
+          "mag": 3660,
+          "def": 149,
+          "res": 125,
+          "spd": 516,
+          "mp": 45,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "鋸突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 46,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "水流突進",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "fromRound": 1
+          }
+        },
+        {
+          "id": "burst",
+          "name": "潮刀の払い",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 223,
+      "baseAp": 52,
+      "essenceFamily": "water"
+    },
+    "map9_marune": {
+      "name": "深潮のマルーネ",
+      "types": ["aquatic"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["thunder"],
+      "resist": ["blunt", "water"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "bind": "×",
+        "blind": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 76,
+          "hp": 8170,
+          "str": 4280,
+          "mag": 2480,
+          "def": 129,
+          "res": 103,
+          "spd": 365,
+          "mp": 41,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "蛸腕",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "八腕の叩きつけ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "burst",
+          "name": "渦潮",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 218,
+      "baseAp": 50,
+      "essenceFamily": "water"
+    },
+    "map9_ariela": {
+      "name": "環潮のアリエラ",
+      "types": ["spirit"],
+      "role": "normal",
+      "tactic": "回復",
+      "weak": ["thunder"],
+      "resist": ["blunt", "ice"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {
+        "silence": "◎",
+        "poison": "×",
+        "bleed": "×"
+      },
+      "profiles": {
+        "8": {
+          "level": 72,
+          "hp": 6050,
+          "str": 2360,
+          "mag": 3780,
+          "def": 89,
+          "res": 123,
+          "spd": 396,
+          "mp": 51,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "水の輪",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "support",
+          "name": "環潮の癒し",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "element": "water",
+          "when": {
+            "targetHpAtMost": 55
+          },
+          "effect": {
+            "maxHpRate": 0.18
+          },
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "連なる波",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 194,
+      "baseAp": 45,
+      "essenceFamily": "spirit"
+    },
+    "map9_barak": {
+      "name": "礁槍のバラク",
+      "types": ["aquatic"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["ice"],
+      "resist": ["water", "pierce", "slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "freeze": "◎",
+        "bind": "△",
+        "stun": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 74,
+          "hp": 6840,
+          "str": 4060,
+          "mag": 2240,
+          "def": 118,
+          "res": 93,
+          "spd": 402,
+          "mp": 40,
+          "actionCount": 2
+        },
+        "10": {
+          "level": 95,
+          "hp": 11140,
+          "str": 6020,
+          "mag": 3540,
+          "def": 156,
+          "res": 121,
+          "spd": 484,
+          "mp": 47,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "鋼の吻",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 56,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "礁越えの一閃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.42,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "burst",
+          "name": "水槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 1.22,
+          "weight": 16,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 211,
+      "baseAp": 48,
+      "essenceFamily": "water"
+    },
+    "map9_calvi": {
+      "name": "漂羽のカルヴィ",
+      "types": ["bird"],
+      "role": "bounty",
+      "tactic": "強襲",
+      "weak": ["pierce"],
+      "resist": ["water", "wind"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "◎",
+        "bind": "◎",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "silence": "△"
+      },
+      "profiles": {
+        "3": {
+          "level": 29,
+          "hp": 11930,
+          "str": 1090,
+          "mag": 730,
+          "def": 52,
+          "res": 48,
+          "spd": 135,
+          "mp": 28,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "羽ばたき",
+          "kind": "attack",
+          "type": "physical",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "鋭いくちばし",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.18,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "天降る白翼",
+          "kind": "charge",
+          "type": "physical",
+          "element": "wind",
+          "targets": 2,
+          "power": 1.02,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "潮風の刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 114,
+      "baseAp": 27,
+      "essenceFamily": "wind"
+    },
+    "map9_ecrio": {
+      "name": "潮甲主エクリオ",
+      "types": ["aquatic"],
+      "role": "boss",
+      "tactic": "重戦士",
+      "weak": ["thunder"],
+      "resist": ["pierce", "slash"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {
+        "freeze": "◎",
+        "bleed": "△",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "silence": "△"
+      },
+      "profiles": {
+        "4": {
+          "level": 40,
+          "hp": 17720,
+          "str": 1490,
+          "mag": 910,
+          "def": 79,
+          "res": 48,
+          "spd": 144,
+          "mp": 43,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "潮撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "ward",
+          "name": "潮甲の構え",
+          "kind": "barrier",
+          "type": "magic",
+          "targets": "self",
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 3,
+          "selector": "lowestHpRatio",
+          "rate": 0.16,
+          "turns": 2,
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "大潮崩し",
+          "kind": "charge",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 1.56,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "波の鋏",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 340,
+      "baseAp": 35,
+      "essenceFamily": "water"
+    },
+    "map9_reivo": {
+      "name": "潮賊頭レイヴォ",
+      "types": ["humanoid"],
+      "role": "bounty",
+      "tactic": "強襲",
+      "weak": ["ice"],
+      "resist": ["water", "slash", "pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "◎",
+        "bleed": "△",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "silence": "△"
+      },
+      "profiles": {
+        "7": {
+          "level": 69,
+          "hp": 42900,
+          "str": 3540,
+          "mag": 2140,
+          "def": 118,
+          "res": 84,
+          "spd": 311,
+          "mp": 54,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "船刀斬り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "傷開き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.66,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "bleed",
+              "rate": 0.32
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "bleed"
+          }
+        },
+        {
+          "id": "burst",
+          "name": "荒波一刀",
+          "kind": "charge",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1.56,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "舷側払い",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 498,
+      "baseAp": 123,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map9_aldo": {
+      "name": "渦礁の槍魚アルド",
+      "types": ["aquatic"],
+      "role": "midboss",
+      "tactic": "狙撃",
+      "weak": ["thunder"],
+      "resist": ["pierce", "water", "ice"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "blind": "◎",
+        "freeze": "△",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "silence": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 78,
+          "hp": 33100,
+          "str": 4170,
+          "mag": 2540,
+          "def": 129,
+          "res": 102,
+          "spd": 389,
+          "mp": 48,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "槍吻",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "渦潮",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 1,
+          "power": 1.42,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "礁穿ちの突進",
+          "kind": "charge",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.22,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "水槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "water",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 330,
+      "baseAp": 55,
+      "essenceFamily": "water"
+    },
+    "map9_aqueris": {
+      "name": "水竜アクエリス",
+      "types": ["dragon"],
+      "role": "boss",
+      "tactic": "属性魔法",
+      "weak": ["thunder"],
+      "resist": ["ice", "blunt", "pierce"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {
+        "freeze": "△",
+        "burn": "△",
+        "bind": "△",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "silence": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 80,
+          "hp": 49800,
+          "str": 2810,
+          "mag": 4360,
+          "def": 122,
+          "res": 136,
+          "spd": 328,
+          "mp": 73,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "水竜の息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "深潮の奔流",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 1.18,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "大海嘯",
+          "kind": "charge",
+          "type": "magic",
+          "element": "water",
+          "targets": "all",
+          "power": 0.78,
+          "weight": 21,
+          "mp": 7,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "逆巻く潮",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 1210,
+      "baseAp": 96,
+      "essenceFamily": "beast_dragon"
+    },
+    "map9_spinor": {
+      "name": "刺突武王スピノル",
+      "types": ["golem"],
+      "role": "boss",
+      "tactic": "重戦士",
+      "weak": ["blunt"],
+      "resist": ["slash", "water", "earth"],
+      "strongWeak": [],
+      "immune": ["pierce"],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "bind": "△",
+        "doom": "×",
+        "petrify": "×",
+        "fear": "△",
+        "stun": "△",
+        "paralysis": "△",
+        "sleep": "△",
+        "confusion": "△",
+        "silence": "△"
+      },
+      "profiles": {
+        "10": {
+          "level": 100,
+          "hp": 71400,
+          "str": 5890,
+          "mag": 3250,
+          "def": 183,
+          "res": 143,
+          "spd": 421,
+          "mp": 80,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "王槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "螺旋の突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.18,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "maxUses": 2
+        },
+        {
+          "id": "burst",
+          "name": "万槍貫き",
+          "kind": "charge",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 1.2,
+          "weight": 21,
+          "mp": 4,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "槍の雨",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.66,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 1900,
+      "baseAp": 135,
+      "essenceFamily": "machine"
+    }
+  },
+  "namedItems": [
+    [
+      "map9_lagoon",
+      "normal",
+      "charm_t6",
+      "map9_named_lagoon_charm",
+      "礁牙のお守り",
+      {
+        "FIRST_SPD": 6
+      }
+    ],
+    [
+      "map9_merula",
+      "normal",
+      "ring_t8",
+      "map9_named_merula_ring",
+      "潮冠の指輪",
+      {
+        "VS_STATUS:paralysis": 12
+      }
+    ],
+    [
+      "map9_albar",
+      "normal",
+      "cloak_t12",
+      "map9_named_albar_cloak",
+      "風乗りの羽衣",
+      {
+        "ELEM_RES:wind": 10
+      }
+    ],
+    [
+      "map9_nork",
+      "normal",
+      "bracelet_t14",
+      "map9_named_nork_bracelet",
+      "潮槍の腕輪",
+      {
+        "HIT": 6
+      }
+    ],
+    [
+      "map9_ariela",
+      "normal",
+      "necklace_t16",
+      "map9_named_ariela_necklace",
+      "環潮の首飾り",
+      {
+        "ELEM_RES:water": 12
+      }
+    ],
+    [
+      "map9_legato",
+      "normal",
+      "ring_t20",
+      "map9_named_legato_ring",
+      "闘殿の印章",
+      {
+        "TYPE_BONUS:golem": 10
+      }
+    ],
+    [
+      "map9_calvi",
+      "bounty",
+      "bow_t6",
+      "map9_named_calvi_bow",
+      "漂羽の弓",
+      {
+        "TYPE_BONUS:bird": 12
+      }
+    ],
+    [
+      "map9_ecrio",
+      "boss",
+      "shield_t4",
+      "map9_named_ecrio_shield",
+      "潮甲主の盾",
+      {
+        "ELEM_RES:water": 12
+      }
+    ],
+    [
+      "map9_reivo",
+      "bounty",
+      "sword_t14",
+      "map9_named_reivo_sword",
+      "潮賊頭の曲刀",
+      {
+        "TYPE_BONUS:humanoid": 12
+      }
+    ],
+    [
+      "map9_aldo",
+      "midboss",
+      "spear_t16",
+      "map9_named_aldo_spear",
+      "渦礁の尖槍",
+      {
+        "TYPE_BONUS:aquatic": 12
+      }
+    ],
+    [
+      "map9_aqueris",
+      "boss",
+      "staff_t16",
+      "map9_named_aqueris_staff",
+      "水竜の潮杖",
+      {
+        "ELEM_RES:water": 15
+      }
+    ],
+    [
+      "map9_spinor",
+      "boss",
+      "spear_t20",
+      "map9_named_spinor_spear",
+      "武王の螺旋槍",
+      {
+        "HIT": 10
+      }
+    ]
+  ]
+}

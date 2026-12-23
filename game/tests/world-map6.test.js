@@ -90,7 +90,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -140,7 +140,12 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===8?{
+  assert.deepEqual(Object.fromEntries(named),region===9?{
+    map9_named_lagoon_charm:.05,map9_named_merula_ring:.05,map9_named_albar_cloak:.05,
+    map9_named_nork_bracelet:.05,map9_named_ariela_necklace:.05,map9_named_legato_ring:.05,
+    map9_named_calvi_bow:1,map9_named_ecrio_shield:.65,map9_named_reivo_sword:1,
+    map9_named_aldo_spear:.45,map9_named_aqueris_staff:.65,map9_named_spinor_spear:.65
+  }:region===8?{
     map8_named_razek_charm:.05,map8_named_ravik_dagger:.05,map8_named_krum_bracelet:.05,
     map8_named_garm_necklace:.05,map8_named_forno_cloak:1,map8_named_salvan_staff:.65,
     map8_named_cavalry_spear:.45,map8_named_terragal_armor:.65
@@ -157,7 +162,9 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===8?[['59',[2,4],7500,'map8_named_forno_cloak']]:region===7?[
+  for(const [key,floors,prize,itemId] of region===9?[
+    ['62',[2,3],7500,'map9_named_calvi_bow'],['65',[2,4],36000,'map9_named_reivo_sword']
+  ]:region===8?[['59',[2,4],7500,'map8_named_forno_cloak']]:region===7?[
     ['52',[2,4],12000,'map7_named_ragam_heavy'],['54',[2,4],36000,'map7_named_faremia_charm']
   ]:[['46',[2,4],12000,'map6_named_valro_fang'],['49',[3,5],50000,'map6_named_guld_armor']]){
     const node=worldNode(data,key), option=node.bounties[0];
@@ -445,10 +452,13 @@ test('塩原の再登場敵は図鑑IDを共有し、危険な状態異常を持
   }
 });
 
-test('塩原の灯宿の回復と、白棺・埋葬騎兵の障壁は対象の最大HPを基準に発動する', () => {
+test('塩原と群島の回復・障壁は対象の最大HPを基準に発動する', () => {
   for (const [key, casterId, friendId, rate] of [
     ['59','map8_minel','map8_holos',.16], ['60','map8_minel','map8_krum',.16],
-    ['61','map8_orvan','map8_orda',.16], ['61','map8_cavalry',null,.12]
+    ['61','map8_orvan','map8_orda',.16], ['61','map8_cavalry',null,.12],
+    ['63','map9_ecrio',null,.16], ['64','map9_albar','map9_zephari',.18],
+    ['64','map9_lapil','map9_elyua',.16], ['65','map9_nagua','map9_nork',.16],
+    ['66','map9_ariela','map9_argon',.18]
   ]) {
     const game = fresh();
     const dungeonId = worldNode(data,key).id;
@@ -468,5 +478,89 @@ test('塩原の灯宿の回復と、白棺・埋葬騎兵の障壁は対象の�
       assert.ok(target.buffs.barrier[1]>0);
     }
     assert.equal(caster.mp, caster.maxMp - support.mp);
+  }
+});
+
+test('珊瑚の浅瀬から群島に入り、潮紋の水路のボス撃破でヴェナの転移石に到達する', () => {
+  const {session:s,storage} = begin('20');
+  assert.deepEqual(entry(s.game,'map_stone_9'),[]);
+  clear(s);
+  assert.equal(go(s,'left').stoneId,'map_stone_9');
+  assert.deepEqual(entry(s.game,'map_stone_9'),['62']);
+  enterWorldFrontier(data,s,'map9_drift_beach',s.run.worldVisit);
+  clear(s);
+  go(s,'left');
+  assert.equal(s.run.dungeonId,'map9_tidal_canal');
+  assert.equal(exitChoices(data,s.game,s.run).find(e=>e.direction==='left').open,false);
+  clear(s);
+  assert.equal(go(s,'left').stoneId,'map_stone_11');
+  returnToTown(data,s);
+  const saved = new GameSession({storage});
+  assert.ok(saved.game.worldJourney.stones.includes('map_stone_11'));
+  assert.deepEqual(entry(saved.game,'map_stone_9'),['62','63']);
+});
+
+test('群島の水路・浮島は隠れ港で合流、浮島からは竜礁へ直行もできる', () => {
+  for (const [dir,first,via] of [['left','63',true],['forward','64',true],['forward','64',false]]) {
+    const {session:s} = begin('62');
+    clear(s);
+    go(s,dir);
+    assert.equal(s.run.dungeonId,worldNode(data,first).id);
+    clear(s);
+    if (via) {
+      go(s,first==='63'?'forward':'left');
+      assert.equal(s.run.dungeonId,'map9_pirate_haven');
+      clear(s);
+    }
+    go(s,'forward');
+    assert.equal(s.run.dungeonId,'map9_dragon_reef');
+  }
+});
+
+test('竜礁の中ボスで再開しても未踏破。砂浜から右は★10の闘殿に直行する', () => {
+  for (const [key,rank,floors,boss] of [['66',8,7,'map9_aqueris'],['67',10,5,'map9_spinor']]) {
+    const {session,storage} = begin('62');
+    let s = session;
+    clear(s);
+    go(s,key==='66'?'forward':'right');
+    if (key==='66') {
+      clear(s);
+      go(s,'forward');
+    }
+    const node = worldNode(data,key);
+    assert.equal(s.run.dungeonId,node.id);
+    for (let f=1; f<=floors; f++) {
+      assert.equal(s.game.cleared[node.id],undefined);
+      startNextBattle(data,s);
+      if ((key==='66' && f===4) || f===floors) {
+        s = new GameSession({storage});
+        normalizeGame(data,s.game,s.run);
+        assert.equal(s.run.battle.enemies[0].monsterId,f===floors?boss:'map9_aldo');
+      }
+      assert.ok(s.run.battle.enemies.every(e=>e.star===rank && e.lv>rank*10-10 && e.lv<=rank*10));
+      win(s);
+    }
+    assert.equal(s.game.cleared[node.id],1);
+    returnToTown(data,s);
+    assert.ok(entry(s.game,'map_stone_9').includes(key));
+  }
+});
+
+test('水路は水棲、浮島は鳥のみ。群島の複数地点で同一の敵が出る場合も難度別に能力を使い分ける', () => {
+  const pin = {};
+  pinEnemyStatPreview(data,pin);
+  const live = worldDataForRun(data,pin);
+  for (const [key,type] of [['63','aquatic'],['64','bird']]) {
+    for (const {id} of worldNode(data,key).habitat) assert.ok(data.monsters.get(id).types.includes(type));
+  }
+  for (const [from,to,ids] of [
+    ['62','63',['map3_shore_kail','map9_kappal']], ['64','65',['map9_zephari']],
+    ['65','66',['map9_nagua']], ['66','67',['map9_argon','map9_levim','map9_barak']]
+  ]) {
+    for (const id of ids) {
+      const [a,b] = [from,to].map(key=>makeEnemy(live,id,{dungeonId:worldNode(data,key).id}));
+      assert.equal(a.monsterId,b.monsterId);
+      assert.ok(a.star<b.star && a.lv<b.lv && a.maxHp<b.maxHp,id);
+    }
   }
 });
