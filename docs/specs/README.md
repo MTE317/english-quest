@@ -12,7 +12,7 @@
 | 戦闘報酬・賞金首の固有装備・魔素・探索香 | [ドロップ仕様](drop-rewards.md) · [生息情報](guild-habitat-information.md) |
 | 0〜6枠、固定効果、再鍛造、全・個別再付与、強化、売却 | [装備・工房・エンチャント](equipment-crafting.md) |
 | エッセンスの段階、入手・交換・用途 | [素材とエッセンス](../essence-materials.md) |
-| 分解、強化石の欠片と資源回収 | [装備分解](stone-fragments.md) |
+| 分解、強化石の還元と魔晶石の追加抽選 | [装備分解](stone-fragments.md) |
 | 精神力と回復・回復装備 | [MNDと回復](mnd-healing.md) |
 | ★1〜7の敵能力・★1〜12の装備差 | [戦闘と育成](combat-and-jobs.md#配置別の敵能力と装備差) |
 | 敵の複数回行動・行動順・状態異常 | [敵の複数回行動（分散方式）](enemy-multi-action.md) |

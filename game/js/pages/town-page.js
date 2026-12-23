@@ -12,7 +12,7 @@ import {
 } from '../town.js?v=gear12-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=gear12-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=enhance-slots-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=enchant-ui-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -84,11 +84,13 @@ function facilityLink(id) {
 }
 
 /** 進み具合を変えて保存し、結果を出す。失敗したら理由を出す */
-function act(fn) {
+function act(fn, afterSave) {
   try {
     const msg = session.transactTown((g) => { const result = fn(g); recordStoredMaterials(g); recoverTownParty(data, g); return result; });
     flash = { ok: true, text: Array.isArray(msg) ? msg.join('　') : msg };
   } catch (e) { flash = { ok: false, text: e.message }; }
+  // 編集を再開するのは、複製への処理と保存が両方成功した後だけ。
+  if (flash.ok && afterSave) afterSave();
   draw();
 }
 
