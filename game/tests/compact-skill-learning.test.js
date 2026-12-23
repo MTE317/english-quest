@@ -1,147 +1,107 @@
-import { test } from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
+import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
+import { GameSession } from '../js/save.js';
+import { refreshUltimateTraining, skillMaxLevel, learnBlock } from '../js/growth.js';
+import { filterLearning, learningCatalog, learningState, learningEntry, inLearningMode, trainSkill } from '../js/skill-learning.js';
+import { MemoryStorage } from './helpers.js';
 
-// 本番の詳細レンダラーを実行し、DOMの代わりに構造と操作を捕捉する。
-const source = readFileSync(new URL('../js/pages/party-page.js', import.meta.url), 'utf8');
-const start = source.indexOf('  function learningFooter(');
-const end = source.indexOf('  render(view,', start);
-assert.ok(start >= 0 && end > start);
+const data = await loadLiveData();
+const fresh = () => createNewGame(data, defaultPartySpecs(data));
+const slash = data.skills.get('V2-warrior-A01');
+const ultimate = data.skills.get('V2-warrior-U01');
 
-const buttonStart = source.indexOf('function skillDetailsButton(');
-const buttonEnd = source.indexOf('\n}', buttonStart) + 2;
-assert.ok(buttonStart >= 0 && buttonEnd > buttonStart);
-
-function fixture(options = {}) {
-  const calls = [];
-  const detail = {};
-  const member = {};
-  const context = vm.createContext({
-    session: { inDungeon: !!options.inDungeon },
-    nodes: new Map(), selected: null, member, data: { jobsById: new Map([['warrior', { tier: 'base' }], ['other', { tier: 'advanced' }]]) }, detail,
-    openSkillDetails: (_data, _member, skill) => calls.push(['details', skill.id]),
-    el: (tag, attrs, ...children) => ({ tag, attrs, children: children.flat(Infinity).filter(x => x != null && x !== false) }),
-    render: (root, ...children) => { root.children = children.flat(Infinity).filter(x => x != null && x !== false); },
-    isLearned: () => !!options.learned,
-    learnBlock: () => options.learnReason ?? '',
-    upgradeSkillBlock: () => options.upgradeReason ?? '',
-    learnedSkillLevel: () => options.learned ? options.level ?? 1 : 0,
-    skillMaxLevel: skill => 1 + (skill.effect.levels?.length ?? 0),
-    effectiveSkill: (_data, _member, skill) => skill,
-    jobName: () => '戦士',
-    skillCategory: () => '攻撃',
-    prerequisiteText: () => options.prerequisite ?? 'なし',
-    skillWeaponText: () => options.equipment ?? '条件なし',
-    healingSkillReference: () => '',
-    skillMp: () => options.mp ?? 15,
-    skillUpgradeView: () => '強化内容 Lv1 → Lv2 消費MP 15 → 15',
-    skillCostLabel: skill => skill.isFinal ? '奥義専用枠' : '枠2',
-    skillIcon: () => 'icon',
-    skillSummary: () => '敵1体に中威力の光属性魔法。',
-    updateSkill: fn => fn(member),
-    learnAndEquipSkill: (_data, _member, id) => calls.push(['learn', id]),
-    upgradeSkill: (_data, _member, id) => calls.push(['upgrade', id]),
-  });
-  vm.runInContext(source.slice(buttonStart, buttonEnd), context);
-  vm.runInContext(source.slice(start, end), context);
-  function all(node = detail) {
-    return [node, ...(node.children ?? []).flatMap(child => typeof child === 'object' ? all(child) : [child])];
-  }
-  return {
-    skill: (overrides = {}) => context.selectSkill({ id: 'holy', name: '聖弾', apToLearn: 15, kind: 'attack', effect: {}, ...overrides }),
-
-    text: () => all().filter(x => typeof x === 'string').join(' '),
-    button: () => all().find(x => x.tag === 'button'),
-    classes: name => all().filter(x => x.attrs?.class?.split(' ').includes(name)),
-    calls,
-  };
-}
-
-test('未習得の詳細はMPと枠をヘッダーに、APと小型習得ボタンをフッターに表示する', () => {
-  const f = fixture();
-  f.skill();
-  assert.match(f.text(), /MP 15.*枠2.*敵1体.*習得 AP 15.*覚える/);
-  assert.doesNotMatch(f.text(), /前提：なし|装備条件：条件なし|通常技能/);
-  assert.equal(f.classes('skill-learning-meta').length, 1);
-  assert.equal(f.classes('skill-learning-footer').length, 1);
-  assert.equal(f.button().attrs.class, 'primary skill-learning-action');
-  assert.equal(f.button().attrs['aria-label'], '覚える（AP 15）');
-  f.button().attrs.onclick();
-  assert.deepEqual(f.calls, [['learn', 'holy']]);
+test('経験職だけを表示し、現職を先頭にして重複と不明な職を除く', () => {
+  const m = fresh().party[0];
+  m.visitedJobs = ['knight', 'warrior', 'knight', 'unknown'];
+  assert.deepEqual(learningCatalog(data, m, '*').jobs, ['warrior', 'knight']);
+  assert.equal(learningCatalog(data, m, 'hero').selected, 'warrior');
+  assert.ok(learningCatalog(data, m, '*').skills.every(s => ['warrior', 'knight'].includes(s.job)));
+  assert.equal(learningState(m).mode, 'learn');
+  m.visitedJobs = data.jobs.map(j => j.id);
+  assert.equal(learningCatalog(data, m, '*').skills.length, 850);
 });
 
-test('必要な前提・装備条件を保持し、条件未達時は習得できない', () => {
-  const f = fixture({ prerequisite: '光魔法 Lv2', equipment: '杖', learnReason: '光魔法を修得' });
-  f.skill();
-  assert.match(f.text(), /前提：光魔法 Lv2.*装備条件：杖.*光魔法を修得.*条件未達/);
-  assert.equal(f.button(), undefined);
-  assert.deepEqual(f.calls, []);
+test('未習得・強化・習得済みの対象と必要APは本人の習得段階で切り替わる', () => {
+  const m = fresh().party[0];
+  m.ap = 0;
+  assert.ok(inLearningMode(m, slash, 'learn'));
+  assert.match(learningEntry(data, m, slash).reason, /AP/);
+  assert.equal(learningEntry(data, m, slash).ap, slash.apToLearn);
+  m.learned = [slash.id, ultimate.id];
+  assert.ok(!inLearningMode(m, slash, 'learn'));
+  assert.ok(inLearningMode(m, slash, 'up'));
+  assert.equal(learningEntry(data, m, slash).ap, slash.effect.levels[0].ap);
+  assert.equal(learningState(m, slash).mode, 'up');
+  assert.equal(learningState(m, ultimate).mode, 'known');
+  m.skillLevels = { [slash.id]: skillMaxLevel(slash) };
+  assert.ok(inLearningMode(m, slash, 'known'));
+  assert.ok(!inLearningMode(m, slash, 'up'));
+  assert.ok(learningEntry(data, m, slash).full);
 });
 
-test('AP不足と遠征中を区別し、習得操作を表示しない', () => {
-  const ap = fixture({ learnReason: 'AP が 2 / 15' });
-  ap.skill();
-  assert.match(ap.text(), /AP が 2 \/ 15.*習得 AP 15.*AP不足/);
-  assert.equal(ap.button(), undefined);
-  const dungeon = fixture({ inDungeon: true });
-  dungeon.skill();
-  assert.match(dungeon.text(), /遠征中は習得・強化できません/);
-  assert.equal(dungeon.button(), undefined);
+test('検索、装備中、装備条件、AP順を組み合わせても元の標準順を変更しない', () => {
+  const base = { skill: slash, category: '攻撃', jobName: '戦士', summary: '敵を斬る', ap: 20 };
+  const rows = [base, { ...base, ap: 10, equipped: true }, { ...base, warning: '盾', ap: 5 }, { ...base, reason: 'AP', ap: 100 }];
+  assert.deepEqual(filterLearning(rows, { query: '斬る', category: '攻撃', usable: true, ready: true, order: 'low' }), [rows[1], base]);
+  assert.deepEqual(filterLearning(rows, { query: slash.name, equipped: true }), [rows[1]]);
+  assert.deepEqual(filterLearning(rows, { query: '戦士', order: 'high' }), [rows[3], base, rows[1], rows[2]]);
+  assert.equal(rows[0], base);
 });
 
-test('パッシブ・MP無料の奥義は消費MPを出さず、奥義の使用条件は残す', () => {
-  const f = fixture({ mp: 0 });
-  f.skill({ kind: 'passive' });
-  assert.match(f.text(), /パッシブ.*枠2/);
-  assert.doesNotMatch(f.text(), /MP \d/);
-  f.skill({ isFinal: true });
-  assert.match(f.text(), /奥義専用枠.*ゲージ満タンで使用/);
-  assert.doesNotMatch(f.text(), /MP 0/);
-  const paid = fixture();
-  paid.skill({ isFinal: true });
-  assert.match(paid.text(), /MP 15.*奥義専用枠/);
+test('盾を外すと盾打ちの発動条件だけを警告し、習得はできる', () => {
+  const m = fresh().party[1];
+  m.ap = 999;
+  m.equip.offhand = null;
+  const entry = learningEntry(data, m, data.skills.get('V2-knight-A03'));
+  assert.match(entry.warning, /盾/);
+  assert.equal(entry.reason, '');
+  assert.deepEqual(filterLearning([entry], { usable: true }), []);
 });
 
-test('習得済み・最大Lvでは操作を出さず、強化時は次のAPと既存の処理を使う', () => {
-  const learned = fixture({ learned: true });
-  learned.skill();
-  assert.match(learned.text(), /習得済み/);
-  assert.equal(learned.button(), undefined);
-  const upgrade = fixture({ learned: true });
-  upgrade.skill({ effect: { levels: [{ ap: 25 }] }, mp: 20 });
-  assert.match(upgrade.text(), /習得Lv 1\/2.*強化内容 Lv1 → Lv2 消費MP 15 → 15.*強化 AP 25.*Lv2へ強化/);
-  upgrade.button().attrs.onclick();
-  assert.deepEqual(upgrade.calls, [['upgrade', 'holy']]);
-  const max = fixture({ learned: true, level: 2 });
-  max.skill({ effect: { levels: [{ ap: 25 }] } });
-  assert.match(max.text(), /最大Lvです.*習得済み/);
-  assert.equal(max.button(), undefined);
-  const blocked = fixture({ learned: true, upgradeReason: 'AP が 0 / 25' });
-  blocked.skill({ effect: { levels: [{ ap: 25 }] } });
-  assert.match(blocked.text(), /強化 AP 25.*AP不足/);
-  assert.equal(blocked.button(), undefined);
+test('奥義の進捗は同じ職の習得と強化APだけを集計し、両種類を要求する', () => {
+  const m = fresh().party[0];
+  m.ap = 9999;
+  const trained = () => refreshUltimateTraining(data, m, ultimate);
+  m.learned = [slash.id, 'V2-knight-A02'];
+  m.skillLevels = { [slash.id]: 2 };
+  assert.equal(trained().invested, slash.apToLearn + slash.effect.levels[0].ap);
+  assert.equal(trained().count, 1);
+  m.learned.push('V2-warrior-A02', 'V2-warrior-A03');
+  assert.equal(trained().hasPassive, false);
+  assert.ok(learnBlock(data, m, ultimate));
+  m.learned.push('V2-warrior-P01');
+  assert.ok(trained().met);
+  assert.equal(learnBlock(data, m, ultimate), '');
 });
 
-test('習得画面に旧ツリーや購入操作を表示しない', () => {
-  assert.doesNotMatch(source, /共通パッシブ|selectCommon|learnCommon|common-passives/);
+test('習得→連続強化のAPと装備順を再開後も維持し、同じ段階の二重決済を拒否する', () => {
+  const game = fresh(), m = game.party[0], storage = new MemoryStorage();
+  m.ap = 1000;
+  const session = new GameSession({ storage });
+  assert.ok(session.startNew(game));
+  const train = level => trainSkill(data, session, 0, m.id, slash, level);
+  train(0);
+  train(1);
+  assert.throws(() => train(1), /習得状況/);
+  train(2);
+  const restored = new GameSession({ storage }).game.party[0];
+  assert.equal(restored.ap, 1000 - slash.apToLearn - slash.effect.levels[0].ap - slash.effect.levels[1].ap);
+  assert.equal(restored.skillLevels[slash.id], 3);
+  assert.deepEqual(restored.loadout.actions, [slash.id]);
 });
 
-test('小型ボタンCSSは習得詳細だけに適用し、48pxのタップ領域を維持する', () => {
-  const css = readFileSync(new URL('../css/party.css', import.meta.url), 'utf8');
-  assert.match(css, /\.quest-ui \.skill-learning-detail \.skill-learning-action\s*\{[^}]*width: auto;[^}]*min-height: 48px;/);
-});
-
-test('全職で習得前・強化中・最大Lv・AP不足・遠征中も詳細を開ける', () => {
-  for (const options of [{}, { learned:true }, { learned:true, level:2 }, { learnReason:'AP不足' }, { inDungeon:true }]) {
-    const f = fixture(options);
-    f.skill({ job:'warrior', effect:{ levels:[{ ap:15 }] } });
-    const [button] = f.classes('skill-details-open');
-    assert.equal(button.attrs['aria-haspopup'], 'dialog');
-    button.attrs.onclick({ currentTarget:button });
-    assert.deepEqual(f.calls, [['details', 'holy']]);
-    f.skill({ job:'other', id:'special' });
-    f.classes('skill-details-open')[0].attrs.onclick({});
-    assert.deepEqual(f.calls.at(-1), ['details', 'special']);
-  }
+test('遠征中・保存失敗・仲間不一致では習得、AP、セットを変更しない', () => {
+  const session = new GameSession({ storage: new MemoryStorage() });
+  assert.ok(session.startNew(fresh()));
+  const before = structuredClone(session.game.party[0]);
+  const train = () => trainSkill(data, session, 0, before.id, slash, 0);
+  assert.throws(() => trainSkill(data, session, 0, 'other', slash, 0), /習得状況/);
+  session.state.run = {};
+  assert.throws(train, /遠征中/);
+  session.state.run = null;
+  session.store.write = () => false;
+  assert.throws(train, /保存/);
+  assert.deepEqual(session.game.party[0], before);
 });
