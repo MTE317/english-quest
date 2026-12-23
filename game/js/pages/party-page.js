@@ -217,12 +217,17 @@ function gearLabel(gear, member) {
 
 const slotIcons = { weapon: '⚔', offhand: '†', accessory1: '✦', accessory2: '✧' };
 
+function memberAp(member) {
+  return el('b', { class: 'member-ap', 'aria-live': 'polite' }, `所持AP　${member.ap}`);
+}
+
 function memberBanner(member, { compact = false, ap } = {}) {
   return el('div', { class: `equipment-banner${compact ? ' equipment-banner-compact' : ''}` },
-    el('span', { class: 'equipment-portrait', 'aria-hidden': 'true' }, portraitIcon(member.icon, { small: compact })),
+    compact ? el('span', { class: 'equipment-portrait', 'aria-hidden': 'true' }, portraitIcon(member.icon, { small: true })) : null,
     el('div', {}, el('strong', {}, member.name),
       el('span', { class: 'muted small' }, jobName(member.job)),
-      el('span', { class: 'member-level small' }, `Lv ${member.lv}`)), ap);
+      el('span', { class: 'member-level small' }, `Lv ${member.lv}`)),
+    compact ? null : ap ?? memberAp(member));
 }
 
 /** 詳細画面からも、一覧と同じ並びのまま全員を選べる。 */
@@ -232,7 +237,9 @@ function memberSwitcher(index, select = showMember) {
       type: 'button', 'aria-pressed': String(i === index),
       'aria-label': `${i + 1}人目・${member.name}・${jobName(member.job)}`,
       onclick: () => {
+        const { scrollX, scrollY } = window;
         select(i);
+        window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
         view.querySelector('.party-member-switch [aria-pressed="true"]')?.focus({ preventScroll: true });
       },
     }, portraitIcon(member.icon, { small: true }), el('span', {}, member.name))));
@@ -256,7 +263,7 @@ function memberNavigation(index, active, switchMember, {
   skillMode = 'learn', ap, onSkillLearn = () => showSkills(index), onSkillSet = () => showLoadout(index),
 } = {}) {
   return [
-    el('button', { class: 'ghost', onclick: showParty }, '← パーティーの一覧へ'),
+    el('button', { class: 'ghost member-back', onclick: showParty }, '← パーティーの一覧へ'),
     memberSwitcher(index, switchMember ?? (next => showMember(next, active))),
     memberBanner(session.game.party[index], { ap }),
     el('div', { class: 'member-main-tabs', role: 'group', 'aria-label': 'キャラクターのメニュー' },
@@ -393,6 +400,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
   }
   const recommendationError = el('p',{class:'error small',role:'status'});
   const weighted = usesEquipmentWeight(m);
+  const weight = tab === 'equipment' && weighted ? equipmentWeight(data, m) : null;
   const skillStatuses = member => ['actions', 'passives', 'ultimate']
     .flatMap(kind => equippedSkillIds(member, kind)).map(id => data.skills.get(id)).filter(Boolean)
     .map(skill => ({ skill, reason: skillWeaponBlock(data, member, skill) }));
@@ -450,9 +458,12 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
     memberNavigation(index, tab, tab === 'equipment' ? undefined : next =>
       showMember(next, tab, null, { abilityMode })),
     tab === 'equipment' ? [
-    el('button', { type: 'button', class: 'primary', disabled: session.inDungeon || session.readOnly,
-      'aria-haspopup': 'dialog', 'data-recommend-equipment': 'true',
-      onclick: event => recommendEquipment(false, event.currentTarget) }, 'おまかせ装備'),
+    el('div', { class: 'member-gear-tools' },
+      weight ? el('span', { class: weight.ok ? 'small' : 'equipment-warning' },
+        `装備重量：${weightLabel(weight)}`) : el('h2', {}, '装備'),
+      el('button', { type: 'button', disabled: session.inDungeon || session.readOnly,
+        'aria-haspopup': 'dialog', 'data-recommend-equipment': 'true',
+        onclick: event => recommendEquipment(false, event.currentTarget) }, 'おまかせ装備')),
     blockedJobSkills.length ? el('p', { class: 'equipment-warning small' },
       `現在の装備で使えない現職の技能：${blockedJobSkills.map(({ skill, reason }) => `${skill.name}（${reason}）`).join('、')}`) : null,
     offWeapon.length ? el('p', { class: 'small' },
@@ -460,9 +471,6 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
     blockedJobSkills.length || offWeapon.length ? el('button', { type: 'button', disabled: session.inDungeon || session.readOnly,
       'aria-haspopup': 'dialog', onclick: event => recommendEquipment(true, event.currentTarget) }, '現職のスキルを優先して装備') : null,
     recommendationError,
-    el('h2', {}, '装備'),
-    weighted ? el('p',{class:equipmentWeight(data,m).ok?'small':'equipment-warning'},
-      `装備重量：${weightLabel(equipmentWeight(data,m))}`) : null,
     el('ul', { class: 'equipment-slots' },
       SLOTS.map((slot) => {
         const source = equipmentSlot(slot);
@@ -538,7 +546,7 @@ function showLoadout(index, kind = 'actions', selected, browsing = false, states
 function showSkills(index, focus, returnToSet) {
   const member = session.game.party[index];
   const refund = member.commonPassiveRefund;
-  const ap = el('b', { class: 'sl-ap', 'aria-live': 'polite' });
+  const ap = memberAp(member);
   const state = focus ? learningState(member, focus) : learningStates.get(member.id) ?? learningState(member);
   if (!focus) learningStates.set(member.id, state);
   const openSet = skill => {

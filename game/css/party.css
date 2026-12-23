@@ -21,8 +21,7 @@
 
 /* 六人をひとまとまりで見渡せる一覧。並びは表示用で、前衛・後衛はない。 */
 .quest-ui[data-page='party'] .party-roster,
-.quest-ui[data-page='party'] .recruit-roster,
-.quest-ui[data-page='party'] .party-member-switch {
+.quest-ui[data-page='party'] .recruit-roster {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
@@ -71,7 +70,13 @@
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-.quest-ui[data-page='party'] .party-member-switch { margin: 12px 0; }
+/* 個人画面ではどのタブでも、一覧と同じ順序の6人を1行で表示する。 */
+.quest-ui[data-page='party'] .party-member-switch {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin: 8px 0;
+}
 .quest-ui[data-page='party'] .party-member-switch button {
   display: flex;
   align-items: center;
@@ -100,15 +105,12 @@
 }
 @media (max-width: 560px) {
   .quest-ui[data-page='party'] .party-roster,
-  .quest-ui[data-page='party'] .recruit-roster,
-  .quest-ui[data-page='party'] .party-member-switch { gap: 6px; }
+  .quest-ui[data-page='party'] .recruit-roster { gap: 6px; }
   .quest-ui[data-page='party'] .roster-card { padding: 8px 6px; }
-  .quest-ui[data-page='party'] .party-member-switch button { flex-direction: column; gap: 3px; }
 }
 @media (max-width: 359px) {
   .quest-ui[data-page='party'] .party-roster,
-  .quest-ui[data-page='party'] .recruit-roster,
-  .quest-ui[data-page='party'] .party-member-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quest-ui[data-page='party'] .recruit-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .equipment-gear-name {
@@ -369,19 +371,61 @@
 .skill-independent .skill-branch, .skill-independent .skill-branch li { background: none; }
 .skill-independent .skill-branch::before { display: none; }
 
-/* 個人画面はスキル・装備・能力の3入口に統一。 */
-.member-main-tabs {
+/* 個人画面の上部はスキル・装備・能力で共通。仲間一覧・所持品には適用しない。 */
+.quest-ui .app:has(.member-main-tabs) { max-width: 1024px; }
+/* 一覧の短いタブでもスクロール上限で仲間とタブの位置がずれないようにする。 */
+#view:has(> .member-main-tabs) { min-height: 100dvh; }
+.quest-ui .app:has(.member-main-tabs) .page-heading {
+  min-height: 62px; padding: 7px 12px; margin-bottom: 6px; align-items: center; flex-direction: row;
+}
+.quest-ui .app:has(.member-main-tabs) .page-heading h1 { font-size: 1.2rem; }
+.quest-ui .app:has(.member-main-tabs) #party-navigation .section-tabs { margin: 0; }
+.quest-ui .app:has(.member-main-tabs) #party-navigation button,
+.quest-ui #view > .member-back,
+.quest-ui #view :is(.member-main-tabs, .member-skill-tabs, .member-ability-tabs) button {
+  min-width: 0; margin: 0; padding: 5px 4px; min-height: 40px; font-size: 14px;
+}
+.quest-ui #view > .member-back { background: none; border: none; box-shadow: none; }
+#view > .equipment-banner {
+  padding: 6px 10px;
+  background: linear-gradient(90deg,#0d1a2ef5,#0d1a2e22), url('../art/town.webp') center 43% / cover;
+}
+#view > .equipment-banner > div {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 2px 9px; text-shadow: 0 1px 4px #030817;
+}
+.member-ap {
+  margin-left: auto; font-size: 14px; white-space: nowrap; color: var(--accent);
+  padding: 5px 10px; background: #101e32; border: 1px solid #967b4d;
+}
+.member-main-tabs, .member-skill-tabs, .member-ability-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 7px;
-  margin: 12px 0;
+  margin: 5px 0;
 }
-.quest-ui .member-main-tabs button { min-width: 0; margin: 0; }
-.quest-ui .member-main-tabs button[aria-pressed="true"] {
+.member-gear-tools {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 5px 0 8px;
+}
+.member-gear-tools h2 { font-size: 1rem; margin: 0; }
+.member-gear-tools .small { font-size: .83rem; font-variant-numeric: tabular-nums; }
+.quest-ui .member-gear-tools button {
+  flex: none; width: auto; min-height: 40px; margin: 0; padding: 5px 10px; font-size: 14px;
+  color: var(--accent); border-color: #987948;
+}
+.member-gear-tools ~ [role="status"]:empty { margin: 0; }
+.member-skill-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.quest-ui :is(.member-main-tabs, .member-skill-tabs, .member-ability-tabs) button[aria-pressed="true"] {
   border-color: #e5c276;
   background: #e7bd69;
   color: #2a1c08;
   font-weight: 700;
+}
+@media (max-width: 759px) {
+  .quest-ui[data-page='party'] .party-member-switch button {
+    flex-direction: column; gap: 2px; font-size: clamp(9px, 2.6vw, 12px); padding: 4px 0;
+  }
+  #view > .equipment-banner > div { column-gap: 6px; }
+  .member-ap { padding: 4px 7px; }
 }
 .job-profile { margin: 0 0 14px; }
 .job-profile > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
@@ -424,21 +468,6 @@
 
 .element-resistance h4 { margin: 12px 0 0; }
 .element-resistance-multiplier { display: block; font-size: .7rem; font-weight: normal; color: var(--muted); }
-
-/* スキル画面の習得・セット切り替え。 */
-.member-skill-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  margin: -5px 0 12px;
-}
-.quest-ui .member-skill-tabs button { min-width: 0; margin: 0; }
-.quest-ui .member-skill-tabs button[aria-pressed="true"] {
-  border-color: #e5c276;
-  background: #e7bd69;
-  color: #2a1c08;
-  font-weight: 700;
-}
 
 /* 装備中の詳細、絞り込み、24件ページ、比較ダイアログ。 */
 .equipment-base-facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0; }
@@ -487,10 +516,6 @@
   .equipment-dialog-header { padding: 8px 10px; }
 }
 
-/* 能力画面：既存の個人メニューに合わせた3つの表示切替とコンパクトな能力値。 */
-.member-ability-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: -5px 0 12px; }
-.quest-ui .member-ability-tabs button { min-width: 0; margin: 0; padding-inline: 4px; font-size: .9rem; }
-.quest-ui .member-ability-tabs button[aria-pressed="true"] { border-color: #e5c276; background: #e7bd69; color: #2a1c08; font-weight: 700; }
 .member-ability-body { min-width: 0; }
 .ability-next-level { margin: 0 0 8px; }
 .ability-stat-section { margin: 0 0 14px; }

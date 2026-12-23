@@ -137,6 +137,53 @@ async function checkLearningFlow(page, warrior, state, width) {
   assert.deepEqual((await state()).game.party[0], final);
 }
 
+// タブを切り替えても、仲間選択・情報欄・メインタブが同じ位置に残ることを実測する。
+async function checkMemberNavigation(page) {
+  const tabs = page.locator('.member-main-tabs button');
+  const members = page.locator('.party-member-switch button');
+  const layout = () => page.evaluate(() => {
+    const rect = node => {
+      const { x, y, width, height } = node.getBoundingClientRect();
+      return [x, y, width, height];
+    };
+    const boxes = selector => Array.from(document.querySelectorAll(selector), rect);
+    return {
+      members: boxes('.party-member-switch button'),
+      banner: boxes('#view > .equipment-banner'),
+      ap: document.querySelector('.member-ap').textContent,
+      tabs: boxes('.member-main-tabs button'),
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+    };
+  });
+  const start = await layout();
+  assert.equal(start.members.length, 6);
+  assert.equal(new Set(start.members.map(r => r[1])).size, 1);
+  assert.equal(start.overflow, false);
+  assert.match(start.ap, /所持AP\s*20/);
+  const subTab = await page.locator('.member-skill-tabs button').first().boundingBox();
+  await page.locator('.member-skill-tabs button').last().click();
+  assert.deepEqual(await layout(), start);
+  await tabs.nth(1).click();
+  assert.deepEqual(await layout(), start);
+  await members.nth(1).click();
+  assert.equal(await members.nth(1).getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.equipment-banner strong').innerText(), await members.nth(1).innerText());
+  await members.first().click();
+  assert.deepEqual(await layout(), start);
+  await tabs.nth(2).click();
+  assert.deepEqual(await layout(), start);
+  const ability = page.locator('.member-ability-tabs button');
+  const sub = await ability.first().boundingBox();
+  assert.equal(sub.y, subTab.y);
+  assert.equal(sub.height, subTab.height);
+  await ability.last().click();
+  await members.nth(1).click();
+  assert.equal(await ability.last().getAttribute('aria-pressed'), 'true');
+  await members.first().click();
+  await tabs.first().click();
+  assert.deepEqual(await layout(), start);
+}
+
 (async()=>{
   const packaged=process.env.CHROMIUM_PATH ? null : require('@sparticuz/chromium').default;
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH ?? await packaged.executablePath(),args:packaged?.args ?? ['--no-sandbox']});
@@ -208,6 +255,7 @@ async function checkLearningFlow(page, warrior, state, width) {
       await page.goto(base+'/game/party.html');
       const warrior=page.locator('.party-roster .roster-card').first();
       await warrior.click();
+      await checkMemberNavigation(page);
       const detail=page.locator(width<760 ? 'dialog[open] .sl-sheet .skill-learning-detail' : '.ls-detail .skill-learning-detail');
       const closeCard=async()=>{ if(width<760) await page.locator('.loadout-dialog[open] > .ls-head button').click(); };
       const selectLearned=async()=>{
