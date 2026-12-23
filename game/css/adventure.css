@@ -375,6 +375,10 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-map5-central-elevator { --scene: url('../art/map5-central-elevator.webp'); }
 .scene-map5-corrosion-lab { --scene: url('../art/map5-corrosion-lab.webp'); }
 .scene-map5-ancient-city-heart { --scene: url('../art/map5-ancient-city-heart.webp'); }
+.scene-map8-salt-plain { --scene: url('../art/map8-salt-plain.webp'); }
+.scene-map8-ghost-inn { --scene: url('../art/map8-ghost-inn.webp'); }
+.scene-map8-salt-crypt { --scene: url('../art/map8-salt-crypt.webp'); }
+.scene-map8-crystal-palace { --scene: url('../art/map8-crystal-palace.webp'); }
 .scene-map7-spore-woods { --scene: url('../art/map7-spore-woods.webp'); }
 .scene-map7-wind-glade { --scene: url('../art/map7-wind-glade.webp'); }
 .scene-map7-dream-garden { --scene: url('../art/map7-dream-garden.webp'); }
@@ -407,6 +411,10 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map5-corrosion-lab,
   .scene-map5-ancient-city-heart,
   .scene-map5-sector-zero,
+  .scene-map8-salt-plain,
+  .scene-map8-ghost-inn,
+  .scene-map8-salt-crypt,
+  .scene-map8-crystal-palace,
   .scene-map7-spore-woods,
   .scene-map7-wind-glade,
   .scene-map7-dream-garden,

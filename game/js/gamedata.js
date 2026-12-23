@@ -1,4 +1,4 @@
-import { installRegion } from './world-expansion.js?v=mycelia-1';
+import { installRegion } from './world-expansion.js?v=salfan-1';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
@@ -63,6 +63,7 @@ const FILES = {
   worldMap5: 'world_map5.json',
   worldMap6: 'world_map6.json',
   worldMap7: 'world_map7.json',
+  worldMap8: 'world_map8.json',
   rewardProfiles: 'reward_profiles.json',
   map1Monsters: 'map1_monsters.csv',
   map1MonsterStats: 'map1_monster_stats.csv',
@@ -328,6 +329,7 @@ export function buildGameData(raw) {
     const current = installEarlyEncounterBalance(retireSeasonCalendar(live));
     installRegion(current,raw.worldMap6,6);
     installRegion(current,raw.worldMap7,7);
+    installRegion(current,raw.worldMap8,8);
     return current;
   }
   return live;
@@ -536,7 +538,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       if (raw.currentSkillCatalogOnly) raw.skills = [];
       else Object.assign(raw, Object.fromEntries(await Promise.all(
         Object.entries(LEGACY_SKILL_FILES).map(readMaster))));
-      // 公開版はMAP1〜5を合成し、季節廃止後にMAP6・7を追加する。旧地図の比較は明示的なfixtureのみ。
+      // 公開版はMAP1〜5を合成し、季節廃止後にMAP6〜8を追加する。旧地図の比較は明示的なfixtureのみ。
       raw.currentWorldOnly = !legacyWorldFixtures;
       if (legacyWorldFixtures) Object.assign(raw, Object.fromEntries(await Promise.all(
         Object.entries(LEGACY_WORLD_FILES).map(readMaster))));
