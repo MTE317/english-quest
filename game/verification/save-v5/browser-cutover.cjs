@@ -19,7 +19,7 @@ async function checkAllJobDetails(page, warrior, state) {
   });
   assert.equal(jobs.length, 50);
   await page.reload();
-  await warrior.click();
+  await warrior.waitFor();
   await page.locator('#view select option[value="gambler"]').waitFor({state:'attached'});
   const before = (await state()).game.party[0];
   const checked = await page.evaluate(async ids => {
@@ -77,7 +77,7 @@ async function checkLearningFlow(page, warrior, state, width) {
     session.save();
   });
   await page.reload();
-  await warrior.click();
+  await warrior.waitFor();
   const mobile = width < 760;
   const detail = page.locator(mobile ? 'dialog[open] .sl-sheet' : '.learning .ls-detail');
   const close = async () => { if (mobile) await page.locator('.loadout-dialog[open] > .ls-head button').click(); };
@@ -283,8 +283,8 @@ async function checkMemberNavigation(page) {
       await page.reload();assert.equal((await state()).game.party.length,6);
       // Exercise the first AP purchase on the migrated save, including a reload at Lv2.
       await page.goto(base+'/game/party.html');
-      const warrior=page.locator('.party-roster .roster-card').first();
-      await warrior.click();
+      const warrior=page.locator('.party-member-switch button').first();
+      await warrior.waitFor();
       await checkMemberNavigation(page);
       const detail=page.locator(width<760 ? 'dialog[open] .sl-sheet .skill-learning-detail' : '.ls-detail .skill-learning-detail');
       const closeCard=async()=>{ if(width<760) await page.locator('.loadout-dialog[open] > .ls-head button').click(); };
@@ -333,7 +333,7 @@ async function checkMemberNavigation(page) {
         session.save();
       });
       await page.reload();
-      await warrior.click();
+      await warrior.waitFor();
       await selectLearned();
       await comparison.waitFor();
       const ap=(await state()).game.party[0].ap;
@@ -341,7 +341,7 @@ async function checkMemberNavigation(page) {
       await detail.getByRole('button',{name:/Lv2へ強化（AP 15）/}).click();
       await detail.getByRole('heading',{name:/剛断ち Lv2/}).waitFor();
       await page.reload();
-      await warrior.click();
+      await warrior.waitFor();
       await selectLearned();
       await comparison.waitFor();
       assert.deepEqual(await values('基本威力'),['基本威力※','110%','→','120%']);
@@ -395,7 +395,7 @@ async function checkMemberNavigation(page) {
         session.save();
       });
       await page.reload();
-      await warrior.click();
+      await warrior.waitFor();
       await page.getByText('旧スキルのAP返還履歴（50AP）', {exact:true}).click();
       await page.getByText(/通常とパッシブの容量は各15/).waitFor();
       assert.equal((await state()).game.party[0].ap, 50);

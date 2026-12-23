@@ -58,7 +58,7 @@ const root = path.resolve(__dirname, '..'), base = 'http://english-quest.test';
       });
       for (let member = 0; member < 6; member++) {
         await visit('party.html');
-        await page.locator('.party-roster button').nth(member).click();
+        await page.locator('.party-member-switch button').nth(member).click();
         for (const tab of ['スキル', '能力', '装備']) {
           await page.locator('.member-main-tabs').getByRole('button', { name: tab, exact: true }).click();
           await healthy(`member-${member}-${tab}`);
