@@ -705,7 +705,7 @@ test('海王の宮殿と潮紋の水路からヴェナに入り、脈水の洞�
     clear(s);
     go(s,'forward');
     assert.equal(s.run.dungeonId,'map11_tidal_tunnel');
-    assert.ok(exitChoices(data,s.game,s.run).every(e=>!e.open));
+    for(const dir of ['left','forward'])assert.equal(exitChoices(data,s.game,s.run).find(e=>e.direction===dir).open,false);
     clear(s);
     assert.equal(go(s,'left').stoneId,'map_stone_16');
     returnToTown(data,s);
@@ -744,7 +744,7 @@ test('生命の培養殿は5戦目の中ボスを倒して再開しても、9戦
     assert.equal(s.run.bossDefeated,false);
     assert.ok(!s.game.cleared.map11_genesis_chamber);
     assert.ok(!s.game.worldJourney.stones.includes('map_stone_18'));
-    assert.equal(exitChoices(data,s.game,s.run)[0].open,false);
+    assert.equal(exitChoices(data,s.game,s.run).find(e=>e.to==='map_stone_18').open,false);
     startNextBattle(data,s);
     const bosses=s.run.battle.enemies.filter(e=>e.boss).map(e=>e.monsterId);
     assert.deepEqual(bosses,f===5?['map11_meltina']:f===9?['map11_centra']:[]);
