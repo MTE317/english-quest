@@ -1,3 +1,4 @@
+import { weaponHands } from '../js/dual-wield.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -16,11 +17,11 @@ const names = ['コモン', 'アンコモン', 'レア', 'エピック', 'レジ
 
 function render(equipment) {
   const selected = [], buttons = new Map();
-  const data = { rarityTable: ids.slice(0, 7).map((id, i) => ({ id, name: names[i] })) };
+  const data = { equipmentRules: { handsGenerations: { 1: { tome: 2 } } }, rarityTable: ids.slice(0, 7).map((id, i) => ({ id, name: names[i] })) };
   const context = vm.createContext({
-    data, SLOTS: slots, SLOT_LABEL: Object.fromEntries(slots.map(s => [s, s])),
-    m: { equip: equipment }, gearRarity, gearRarityLabel,
-    gearDef: (_data, gear) => ({ id: gear.id }),
+    data, weaponHands, SLOTS: slots, SLOT_LABEL: Object.fromEntries(slots.map(s => [s, s])),
+    m: { equip: equipment, equipmentRulesGeneration: 1 }, gearRarity, gearRarityLabel,
+    gearDef: (_data, gear) => ({ id: gear.id, slot: gear.slot }),
     gearLabel: gear => gear.id,
     equipmentIcon: () => null, armorIcon: () => null, slotIcons: {},
     equipmentPanel: { id: 'equipment-panel' }, slotButtons: buttons,
@@ -31,7 +32,8 @@ function render(equipment) {
       children: children.flat(Infinity),
     }),
   });
-  const tree = vm.runInContext(renderSlots, context);
+  const setup = source.slice(source.indexOf('const sharedWeapon ='), source.indexOf('function selectSlot(slot)', source.indexOf('const sharedWeapon =')));
+  const tree = vm.runInContext(setup + '\n' + renderSlots, context);
   return { tree, buttons, selected };
 }
 
@@ -73,4 +75,14 @@ test('装着枠のみを共通レアリティ色で着色し、選択枠とフ�
   assert.match(css, /\.equipment-slots button\[data-rarity\] \.equipment-slot-name\s*\{[^}]*color: color-mix/);
   assert.match(css, /\.equipment-slots button\[data-rarity\]\[aria-pressed="true"\]\s*\{[^}]*outline: 2px solid var\(--accent\)/);
   assert.match(css, /\.equipment-slots button\[data-rarity\]:focus-visible\s*\{[^}]*outline: 3px/);
+});
+
+test('両手武器はサブ装備にも名前と等級を表示し、装備データは増やさない', () => {
+  const equipment = Object.freeze({ weapon: { id: 'tome', slot: 'weapon', rarity: 'rare' } });
+  const { buttons } = render(equipment);
+  const sub = buttons.get('offhand');
+  assert.equal(sub.children[1].children[0], '【両手持ち】tome');
+  assert.match(sub.attrs['aria-label'], /両手持ち/);
+  assert.equal(sub.attrs['data-rarity'], 'rare');
+  assert.equal(equipment.offhand, undefined);
 });
