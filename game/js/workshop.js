@@ -298,14 +298,15 @@ export function dismantle(data, game, gear, rng = Math.random) {
   return `装備を分解し、${bulkDismantleText(disposeGear(data, game, [gear], rng), data)}を得た。`;
 }
 
-/** まとめて分解の対象：所持品（装備中は含まない）から★とレアリティで選ぶ。強化済みは指定したときだけ。 */
-export function bulkDismantleTargets(data, game, { stars = [], rarities = [], includeEnhanced = false } = {}) {
+/** まとめて分解の対象：全件指定は強化済みも含む。装備中・保護中はどの条件でも除外。 */
+export function bulkDismantleTargets(data, game, { all = false, stars = [], rarities = [], includeEnhanced = false } = {}) {
   const starSet = new Set(stars.map(Number)), raritySet = new Set(rarities);
   const equipped = equippedGearUids(game);
   return (game.storage?.gear ?? []).filter((gear) => {
     const def = data.equipment.get(gear.id);
-    if (gear.locked || equipped.has(gear.uid)) return false;
-    if (!def || !starSet.has(Number(def.star ?? 1))) return false;
+    if (!def || gear.locked || equipped.has(gear.uid)) return false;
+    if (all === true) return true;
+    if (!starSet.has(Number(def.star ?? 1))) return false;
     if (!raritySet.has(gearRarity(gear))) return false;
     return includeEnhanced || !(gear.enh > 0);
   });
@@ -356,20 +357,24 @@ export function bulkDismantleYield(data, gears) {
     ...(crystalRolls.length ? {crystalRolls} : {}) };
 }
 
-export function bulkDismantleText({ fragments, powder, craftRefund, stones, crystalRolls, crystals }, data) {
+export function dismantleRewardLines({ fragments, powder, craftRefund, stones, crystalRolls, crystals }, data) {
   const rewards = [...STAR_STONES.filter(({id})=>stones?.[id]).map(({id,name})=>`${name}を${stones[id]}個`), ...STONE_STAGES.filter(({name}) => fragments[name]).map(({name}) => `${name}の欠片${fragments[name]}個`),
     powder ? `エンチャント粉${powder}個` : null,
     ...Object.entries(craftRefund ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + qty + '個'),
     ...Object.entries(crystals ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + 'を' + qty + '個')]
-    .filter(Boolean).join('・');
-  if (!crystalRolls?.length) return rewards;
+    .filter(Boolean);
   const chances = new Map();
-  for (const { id, chance } of crystalRolls) {
+  for (const { id, chance } of crystalRolls ?? []) {
     const label = (data?.materials.get(id)?.name ?? id) + ' ' + (chance * 100) + '%';
     chances.set(label, (chances.get(label) ?? 0) + 1);
   }
   const preview = [...chances].map(([label, count]) => count === 1 ? label : label + '×' + count + '回');
-  return rewards + '（追加抽選：' + preview.join('、') + '）';
+  return { rewards, preview };
+}
+
+export function bulkDismantleText(result, data) {
+  const { rewards, preview } = dismantleRewardLines(result, data);
+  return rewards.join('・') + (preview.length ? '（追加抽選：' + preview.join('、') + '）' : '');
 }
 
 function sameRefund(current = {}, expected = {}) {

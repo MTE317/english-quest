@@ -409,3 +409,38 @@ body:has(.guild-view) {
 @media (max-width: 760px) {
   .temple-job-detail { scroll-margin-bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
+
+/* 工房の分解。確認と結果はエンチャントと同じダイアログ枠を使う。 */
+.dismantle-panel > strong { color: var(--accent); font-size: 1rem; }
+.dismantle-panel > p { margin: 4px 0; font-size: .82rem; }
+.dismantle-panel .dismantle-all {
+  color: #ffd5c2; background: #442a2e; border-color: #ae6a5c; font-size: .96rem; font-weight: bold;
+}
+.dismantle-panel .bulk-dismantle { margin-top: 10px; border-top: 1px solid var(--line); }
+.dismantle-panel summary { justify-content: space-between; color: var(--rune); font-weight: bold; }
+.dismantle-panel summary::after { content: '＋'; }
+.dismantle-panel details[open] summary::after { content: '−'; }
+.dismantle-panel .bulk-chip:has(:checked) { border-color: var(--accent); color: var(--accent); }
+.dismantle-modal .ec-head { min-height: 48px; flex-shrink: 0; }
+.dismantle-modal .ec-foot button { margin: 0; padding-inline: 5px; }
+.dismantle-counts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.dismantle-counts span { padding: 3px 8px; background: #101c2f; border-radius: 5px; font-size: .82rem; }
+.dismantle-total { margin: 0 0 14px; text-align: center; }
+.dismantle-total strong { color: var(--accent); margin-inline: 5px; font-size: 1.35rem; }
+.dismantle-rewards { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.dismantle-rewards li {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center;
+  border: 1px solid var(--line); border-radius: 6px; background: #0d1a2d; padding: 6px 12px 6px 8px;
+}
+.dismantle-rewards b { color: var(--good); font-size: 1.05rem; }
+.dismantle-rewards .dismantle-crystal { background: #362d31; border-color: #b59260; color: var(--accent); }
+.dismantle-preview, .dismantle-rolls {
+  display: grid; gap: 4px; margin: 6px 0 12px; font-size: .81rem; font-variant-numeric: tabular-nums;
+}
+.dismantle-preview { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.dismantle-preview span, .dismantle-rolls span { padding: 4px 7px; border-radius: 4px; background: #101c2f; }
+.dismantle-rolls span { color: var(--accent); }
+.dismantle-panel ~ .storage-pagination {
+  display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr; gap: 5px; align-items: center; font-size: .8rem;
+}
+.dismantle-panel ~ .storage-pagination button { padding-inline: 2px; }
