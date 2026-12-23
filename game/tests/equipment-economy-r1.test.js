@@ -29,6 +29,21 @@ const addGear = (g, star, rarity, enh = 0) => {
 };
 const round5 = n => Math.max(5, Math.round(n / 5) * 5);
 
+test('全装備の★別基準額を20%増やし、等級倍率を掛けてから一度だけ5G単位に丸める', () => {
+  const previous = [120, 240, 380, 550, 750, 1000, 1350, 1800, 2400, 3200, 4300, 5700];
+  const rates = { common: 1, uncommon: 1.1, rare: 1.2, epic: 1.3, legendary: 1.4, artifact: 1.5, origin: 1.7 };
+  const g = setup();
+  for (const [index, base] of previous.entries()) {
+    for (const slot of ['weapon', 'shield', 'head', 'body', 'arm', 'cloak', 'accessory']) {
+      const gear = makeGear(g, gearDefId(index + 1, slot));
+      for (const [rarity, rate] of Object.entries(rates)) {
+        const drop = { ...gear, dropRefresh: true, rarity };
+        assert.equal(sellPrice(data, drop), round5(base * 1.2 * rate), gear.id + ' ' + rarity);
+      }
+    }
+  }
+});
+
 test('旧セーブの単品とまとめ売りは個体・強化値を保った同じ5G単価。素材は1/1/3Gを超えない', () => {
   const g = setup();
   addGear(g, 1, 'common', 8);
@@ -40,11 +55,11 @@ test('旧セーブの単品とまとめ売りは個体・強化値を保った�
   session.startNew(g);
   const loaded = new GameSession({ storage }).game;
   assert.deepEqual(uidSet(loaded), uidSet(g));
-  assert.deepEqual(loaded.storage.gear.map(gear => sellPrice(data, gear)), [120, 455, 1125, 2700]);
+  assert.deepEqual(loaded.storage.gear.map(gear => sellPrice(data, gear)), [145, 545, 1350, 3240]);
   const split = structuredClone(loaded);
   const filter = { stars: [1, 3, 5, 8], rarities: ['common','rare','artifact','unique'], includeEnhanced: true };
   const quote = bulkSellQuote(data, bulkSellTargets(data, loaded, filter));
-  assert.equal(quote.total, 4400);
+  assert.equal(quote.total, 5280);
   sellGearMany(data, loaded, filter, quote);
   for (const uid of quote.uids) sellGear(data, split, uid);
   assert.deepEqual(loaded, split);
