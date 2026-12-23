@@ -18,11 +18,11 @@ const journal={version:1,entries:[{id:1,date:'2026-12-01',minutes:30}],ticketRan
 const chants={records:{x:{s:2}},daily:{a:2}};
 const open=storage=>new GameSession({storage,now:()=>1000});
 
-test('現行533階層×2 seedの編成・戦闘開始・行動・EXP/AP/Gを旧比較経路と同値に保つ',()=>{
+test('現行561階層×2 seedの編成・戦闘開始・行動・EXP/AP/Gを旧比較経路と同値に保つ',()=>{
   const a=fresh(current),b=fresh(historical);
   const ids=new Set(current.worldRoutes.nodes.map(n=>n.id));
   const rows=current.dungeonFloors.filter(f=>ids.has(f.dungeonId));
-  assert.equal(rows.length,533);
+  assert.equal(rows.length,561);
   for(const {dungeonId,floor,lastBattleIsBoss:boss} of rows)for(const seed of [192,217]){
     const opts={boss,season:'all',elites:true};
     const ga=structuredClone(a),gb=structuredClone(b);

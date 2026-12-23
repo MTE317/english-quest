@@ -1,0 +1,986 @@
+{
+  "icon": "🌑",
+  "entryStone": "map_stone_18",
+  "entries": ["111"],
+  "nodes": [
+    {
+      "key": "111",
+      "id": "map18_dead_wastes",
+      "region": 18,
+      "name": "死者の荒野",
+      "rank": 11,
+      "source": "ruined_fort",
+      "level": 105,
+      "x": 1,
+      "y": 1,
+      "battles": 4,
+      "exits": [{"direction":"left","to":"112"},{"direction":"forward","to":"113"},{"direction":"right","to":"114"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map18_rigva","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":120000,"rewardStar":11,"referenceId":"map18_zorg"}],
+      "sections": [
+        {
+          "id": "111a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map18_zorg","map18_erno","map18_dreva","map18_vels"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"111a-1","count":1,"weight":10,"enemies":["map18_zorg"],"seasonal_variants":{}},
+              {"id":"111a-2","count":1,"weight":10,"enemies":["map18_erno"],"seasonal_variants":{}},
+              {"id":"111a-3","count":1,"weight":9,"enemies":["map18_dreva"],"seasonal_variants":{}},
+              {"id":"111a-4","count":1,"weight":9,"enemies":["map18_vels"],"seasonal_variants":{}},
+              {"id":"111a-5","count":2,"weight":11,"enemies":["map18_zorg","map18_dreva"],"seasonal_variants":{}},
+              {"id":"111a-6","count":2,"weight":11,"enemies":["map18_erno","map18_vels"],"seasonal_variants":{}},
+              {"id":"111a-7","count":2,"weight":10,"enemies":["map18_zorg","map18_vels"],"seasonal_variants":{}},
+              {"id":"111a-8","count":2,"weight":10,"enemies":["map18_dreva","map18_vels"],"seasonal_variants":{}},
+              {"id":"111a-9","count":2,"weight":10,"enemies":["map18_zorg","map18_erno"],"seasonal_variants":{}},
+              {"id":"111a-10","count":2,"weight":10,"enemies":["map18_erno","map18_dreva"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "111b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map18_erno","map18_mora","map18_dreva","map18_vels"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":38,"2":62},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"111b-1","count":1,"weight":10,"enemies":["map18_erno"],"seasonal_variants":{}},
+              {"id":"111b-2","count":1,"weight":10,"enemies":["map18_mora"],"seasonal_variants":{}},
+              {"id":"111b-3","count":1,"weight":9,"enemies":["map18_dreva"],"seasonal_variants":{}},
+              {"id":"111b-4","count":1,"weight":9,"enemies":["map18_vels"],"seasonal_variants":{}},
+              {"id":"111b-5","count":2,"weight":11,"enemies":["map18_erno","map18_vels"],"seasonal_variants":{}},
+              {"id":"111b-6","count":2,"weight":11,"enemies":["map18_mora","map18_dreva"],"seasonal_variants":{}},
+              {"id":"111b-7","count":2,"weight":10,"enemies":["map18_mora","map18_vels"],"seasonal_variants":{}},
+              {"id":"111b-8","count":2,"weight":10,"enemies":["map18_dreva","map18_vels"],"seasonal_variants":{}},
+              {"id":"111b-9","count":2,"weight":10,"enemies":["map18_erno","map18_mora"],"seasonal_variants":{}},
+              {"id":"111b-10","count":2,"weight":10,"enemies":["map18_erno","map18_dreva"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "112",
+      "id": "map18_army_graves",
+      "region": 18,
+      "name": "亡骸の軍墓",
+      "rank": 11,
+      "source": "ruined_fort",
+      "level": 105,
+      "x": 0,
+      "y": 2,
+      "battles": 6,
+      "exits": [{"direction":"forward","to":"115","requiresFinalBoss":true}],
+      "bossId": "map18_zalvan",
+      "fixedBattles": {"6":{"id":"112-boss","boss":"map18_zalvan","label":"地域ボス","enemies":["map18_zalvan","map18_dolve","map18_morgna"],"displayOrder":["map18_dolve","map18_zalvan","map18_morgna"],"coBosses":["map18_dolve","map18_morgna"]}},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "112a",
+          "floorNumbers": [1,2,3],
+          "battles": 3,
+          "pool": ["map18_zalva","map18_morgan","map18_aldin","map18_dreva"],
+          "counts": [1,3],
+          "formation": {
+            "counts": {"1":34,"2":56,"3":10},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"112a-1","count":1,"weight":12,"enemies":["map18_zalva"],"seasonal_variants":{}},
+              {"id":"112a-2","count":1,"weight":11,"enemies":["map18_aldin"],"seasonal_variants":{}},
+              {"id":"112a-3","count":1,"weight":11,"enemies":["map18_dreva"],"seasonal_variants":{}},
+              {"id":"112a-4","count":2,"weight":10,"enemies":["map18_zalva","map18_morgan"],"seasonal_variants":{}},
+              {"id":"112a-5","count":2,"weight":10,"enemies":["map18_morgan","map18_aldin"],"seasonal_variants":{}},
+              {"id":"112a-6","count":2,"weight":9,"enemies":["map18_morgan","map18_dreva"],"seasonal_variants":{}},
+              {"id":"112a-7","count":2,"weight":9,"enemies":["map18_zalva","map18_aldin"],"seasonal_variants":{}},
+              {"id":"112a-8","count":2,"weight":9,"enemies":["map18_zalva","map18_dreva"],"seasonal_variants":{}},
+              {"id":"112a-9","count":2,"weight":9,"enemies":["map18_aldin","map18_dreva"],"seasonal_variants":{}},
+              {"id":"112a-10","count":3,"weight":10,"enemies":["map18_zalva","map18_morgan","map18_dreva"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "112b",
+          "floorNumbers": [4,5],
+          "battles": 2,
+          "pool": ["map18_morgan","map18_dolme","map18_zorg","map18_dreva"],
+          "counts": [1,3],
+          "formation": {
+            "counts": {"1":34,"2":56,"3":10},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"112b-1","count":1,"weight":12,"enemies":["map18_dolme"],"seasonal_variants":{}},
+              {"id":"112b-2","count":1,"weight":11,"enemies":["map18_zorg"],"seasonal_variants":{}},
+              {"id":"112b-3","count":1,"weight":11,"enemies":["map18_dreva"],"seasonal_variants":{}},
+              {"id":"112b-4","count":2,"weight":10,"enemies":["map18_morgan","map18_dolme"],"seasonal_variants":{}},
+              {"id":"112b-5","count":2,"weight":10,"enemies":["map18_morgan","map18_zorg"],"seasonal_variants":{}},
+              {"id":"112b-6","count":2,"weight":9,"enemies":["map18_morgan","map18_dreva"],"seasonal_variants":{}},
+              {"id":"112b-7","count":2,"weight":9,"enemies":["map18_dolme","map18_dreva"],"seasonal_variants":{}},
+              {"id":"112b-8","count":2,"weight":9,"enemies":["map18_dolme","map18_zorg"],"seasonal_variants":{}},
+              {"id":"112b-9","count":2,"weight":9,"enemies":["map18_zorg","map18_dreva"],"seasonal_variants":{}},
+              {"id":"112b-10","count":3,"weight":10,"enemies":["map18_morgan","map18_dolme","map18_dreva"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "113",
+      "id": "map18_final_marker",
+      "region": 18,
+      "name": "終刻の墓標",
+      "rank": 11,
+      "source": "ruined_fort",
+      "level": 105,
+      "x": 1,
+      "y": 2,
+      "battles": 4,
+      "exits": [{"direction":"forward","to":"115"}],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "113a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map18_shelma","map18_vares","map18_mosel","map18_zorg","map18_negrem"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"113a-1","count":1,"weight":9,"enemies":["map18_shelma"],"seasonal_variants":{}},
+              {"id":"113a-2","count":1,"weight":9,"enemies":["map18_vares"],"seasonal_variants":{}},
+              {"id":"113a-3","count":1,"weight":9,"enemies":["map18_mosel"],"seasonal_variants":{}},
+              {"id":"113a-4","count":1,"weight":9,"enemies":["map18_negrem"],"seasonal_variants":{}},
+              {"id":"113a-5","count":2,"weight":16,"enemies":["map18_shelma","map18_zorg"],"seasonal_variants":{}},
+              {"id":"113a-6","count":2,"weight":16,"enemies":["map18_vares","map18_zorg"],"seasonal_variants":{}},
+              {"id":"113a-7","count":2,"weight":16,"enemies":["map18_mosel","map18_zorg"],"seasonal_variants":{}},
+              {"id":"113a-8","count":2,"weight":16,"enemies":["map18_zorg","map18_negrem"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "113b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map18_vares","map18_mosel","map18_rimza","map18_zorg"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"113b-1","count":1,"weight":12,"enemies":["map18_vares"],"seasonal_variants":{}},
+              {"id":"113b-2","count":1,"weight":12,"enemies":["map18_mosel"],"seasonal_variants":{}},
+              {"id":"113b-3","count":1,"weight":12,"enemies":["map18_rimza"],"seasonal_variants":{}},
+              {"id":"113b-4","count":2,"weight":22,"enemies":["map18_vares","map18_zorg"],"seasonal_variants":{}},
+              {"id":"113b-5","count":2,"weight":21,"enemies":["map18_mosel","map18_zorg"],"seasonal_variants":{}},
+              {"id":"113b-6","count":2,"weight":21,"enemies":["map18_rimza","map18_zorg"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "114",
+      "id": "map18_demon_keep",
+      "region": 18,
+      "name": "魔族の城郭",
+      "rank": 12,
+      "source": "ruined_fort",
+      "level": 115,
+      "x": 2,
+      "y": 2,
+      "battles": 4,
+      "exits": [],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [{"id":"map18_vernas","floors":[2,4],"escortCounts":{"0":75,"1":25},"rewardGold":160000,"rewardStar":12,"referenceId":"map18_vagro"}],
+      "sections": [
+        {
+          "id": "114a",
+          "floorNumbers": [1,2],
+          "battles": 2,
+          "pool": ["map18_vagro","map18_kaldi","map18_luknos","map18_galvera"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"114a-1","count":1,"weight":9,"enemies":["map18_vagro"],"seasonal_variants":{}},
+              {"id":"114a-2","count":1,"weight":9,"enemies":["map18_kaldi"],"seasonal_variants":{}},
+              {"id":"114a-3","count":1,"weight":9,"enemies":["map18_luknos"],"seasonal_variants":{}},
+              {"id":"114a-4","count":1,"weight":9,"enemies":["map18_galvera"],"seasonal_variants":{}},
+              {"id":"114a-5","count":2,"weight":11,"enemies":["map18_vagro","map18_kaldi"],"seasonal_variants":{}},
+              {"id":"114a-6","count":2,"weight":11,"enemies":["map18_kaldi","map18_luknos"],"seasonal_variants":{}},
+              {"id":"114a-7","count":2,"weight":11,"enemies":["map18_kaldi","map18_galvera"],"seasonal_variants":{}},
+              {"id":"114a-8","count":2,"weight":11,"enemies":["map18_vagro","map18_luknos"],"seasonal_variants":{}},
+              {"id":"114a-9","count":2,"weight":10,"enemies":["map18_luknos","map18_galvera"],"seasonal_variants":{}},
+              {"id":"114a-10","count":2,"weight":10,"enemies":["map18_vagro","map18_galvera"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "114b",
+          "floorNumbers": [3,4],
+          "battles": 2,
+          "pool": ["map18_kaldi","map18_zeva","map18_galvera","map18_negrem"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":36,"2":64},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"114b-1","count":1,"weight":9,"enemies":["map18_kaldi"],"seasonal_variants":{}},
+              {"id":"114b-2","count":1,"weight":9,"enemies":["map18_zeva"],"seasonal_variants":{}},
+              {"id":"114b-3","count":1,"weight":9,"enemies":["map18_galvera"],"seasonal_variants":{}},
+              {"id":"114b-4","count":1,"weight":9,"enemies":["map18_negrem"],"seasonal_variants":{}},
+              {"id":"114b-5","count":2,"weight":11,"enemies":["map18_kaldi","map18_galvera"],"seasonal_variants":{}},
+              {"id":"114b-6","count":2,"weight":11,"enemies":["map18_kaldi","map18_zeva"],"seasonal_variants":{}},
+              {"id":"114b-7","count":2,"weight":11,"enemies":["map18_kaldi","map18_negrem"],"seasonal_variants":{}},
+              {"id":"114b-8","count":2,"weight":11,"enemies":["map18_zeva","map18_galvera"],"seasonal_variants":{}},
+              {"id":"114b-9","count":2,"weight":10,"enemies":["map18_zeva","map18_negrem"],"seasonal_variants":{}},
+              {"id":"114b-10","count":2,"weight":10,"enemies":["map18_galvera","map18_negrem"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "115",
+      "id": "map18_end_sanctum",
+      "region": 18,
+      "name": "終焉の祭殿",
+      "rank": 12,
+      "source": "ruined_fort",
+      "level": 115,
+      "x": 1,
+      "y": 3,
+      "battles": 10,
+      "exits": [],
+      "bossId": "map18_zolmadia",
+      "fixedBattles": {"5":{"id":"115-midboss","boss":"map18_elmuda","label":"中ボス","enemies":["map18_elmuda"],"displayOrder":["map18_elmuda"]},"10":{"id":"115-boss","boss":"map18_zolmadia","label":"地域ボス","enemies":["map18_zolmadia"],"displayOrder":["map18_zolmadia"]}},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "115a",
+          "floorNumbers": [1,2,3,4],
+          "battles": 4,
+          "pool": ["map18_olmea","map18_zalne","map18_erno","map18_dolgrey","map18_volmea"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":33,"2":67},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"115a-1","count":1,"weight":7,"enemies":["map18_olmea"],"seasonal_variants":{}},
+              {"id":"115a-2","count":1,"weight":7,"enemies":["map18_zalne"],"seasonal_variants":{}},
+              {"id":"115a-3","count":1,"weight":7,"enemies":["map18_erno"],"seasonal_variants":{}},
+              {"id":"115a-4","count":1,"weight":6,"enemies":["map18_dolgrey"],"seasonal_variants":{}},
+              {"id":"115a-5","count":1,"weight":6,"enemies":["map18_volmea"],"seasonal_variants":{}},
+              {"id":"115a-6","count":2,"weight":10,"enemies":["map18_olmea","map18_volmea"],"seasonal_variants":{}},
+              {"id":"115a-7","count":2,"weight":10,"enemies":["map18_zalne","map18_volmea"],"seasonal_variants":{}},
+              {"id":"115a-8","count":2,"weight":10,"enemies":["map18_erno","map18_volmea"],"seasonal_variants":{}},
+              {"id":"115a-9","count":2,"weight":10,"enemies":["map18_dolgrey","map18_volmea"],"seasonal_variants":{}},
+              {"id":"115a-10","count":2,"weight":9,"enemies":["map18_olmea","map18_dolgrey"],"seasonal_variants":{}},
+              {"id":"115a-11","count":2,"weight":9,"enemies":["map18_erno","map18_dolgrey"],"seasonal_variants":{}},
+              {"id":"115a-12","count":2,"weight":9,"enemies":["map18_olmea","map18_zalne"],"seasonal_variants":{}}
+            ]
+          }
+        },
+        {
+          "id": "115b",
+          "floorNumbers": [6,7,8,9],
+          "battles": 4,
+          "pool": ["map18_erno","map18_vagro","map18_lunax","map18_vels","map18_luknos"],
+          "counts": [1,2],
+          "formation": {
+            "counts": {"1":33,"2":67},
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              {"id":"115b-1","count":1,"weight":7,"enemies":["map18_erno"],"seasonal_variants":{}},
+              {"id":"115b-2","count":1,"weight":7,"enemies":["map18_vagro"],"seasonal_variants":{}},
+              {"id":"115b-3","count":1,"weight":7,"enemies":["map18_lunax"],"seasonal_variants":{}},
+              {"id":"115b-4","count":1,"weight":6,"enemies":["map18_vels"],"seasonal_variants":{}},
+              {"id":"115b-5","count":1,"weight":6,"enemies":["map18_luknos"],"seasonal_variants":{}},
+              {"id":"115b-6","count":2,"weight":10,"enemies":["map18_erno","map18_vels"],"seasonal_variants":{}},
+              {"id":"115b-7","count":2,"weight":10,"enemies":["map18_vagro","map18_vels"],"seasonal_variants":{}},
+              {"id":"115b-8","count":2,"weight":10,"enemies":["map18_lunax","map18_vels"],"seasonal_variants":{}},
+              {"id":"115b-9","count":2,"weight":10,"enemies":["map18_erno","map18_luknos"],"seasonal_variants":{}},
+              {"id":"115b-10","count":2,"weight":9,"enemies":["map18_vagro","map18_luknos"],"seasonal_variants":{}},
+              {"id":"115b-11","count":2,"weight":9,"enemies":["map18_lunax","map18_luknos"],"seasonal_variants":{}},
+              {"id":"115b-12","count":2,"weight":9,"enemies":["map18_erno","map18_lunax"],"seasonal_variants":{}}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bountyEscorts": {
+    "111|map18_rigva|2|all|0": [[[],100]],
+    "111|map18_rigva|2|all|1": [[["map18_zorg"],50],[["map18_erno"],50]],
+    "111|map18_rigva|4|all|0": [[[],100]],
+    "111|map18_rigva|4|all|1": [[["map18_erno"],100]],
+    "114|map18_vernas|2|all|0": [[[],100]],
+    "114|map18_vernas|2|all|1": [[["map18_vagro"],50],[["map18_kaldi"],50]],
+    "114|map18_vernas|4|all|0": [[[],100]],
+    "114|map18_vernas|4|all|1": [[["map18_kaldi"],100]]
+  },
+  "enemies": {
+    "map18_zorg": {
+      "name": "朽牙のゾルグ",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "標準",
+      "weak": ["light"],
+      "resist": ["dark","pierce"],
+      "strongWeak": ["blunt"],
+      "immune": [],
+      "statusAffinity": {"burn":"◎","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":103,"hp":13180,"str":6670,"mag":4020,"def":182,"res":147,"spd":536,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"朽牙","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"骨裂きの牙","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"死の吐息","kind":"attack","type":"physical","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 255,
+      "baseAp": 58,
+      "essenceFamily": "soul"
+    },
+    "map18_erno": {
+      "name": "亡灯のエルノ",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["light"],
+      "resist": ["blunt","slash"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"silence":"★","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":104,"hp":12400,"str":3950,"mag":6580,"def":139,"res":194,"spd":514,"mp":60,"actionCount":2},"12":{"level":114,"hp":15000,"str":4430,"mag":7310,"def":158,"res":218,"spd":565,"mp":68,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"幽火","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"亡灯の揺らぎ","kind":"attack","type":"magic","element":"dark","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"消え残る影","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 258,
+      "baseAp": 59,
+      "essenceFamily": "dark"
+    },
+    "map18_mora": {
+      "name": "死泥のモラ",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["fire"],
+      "resist": ["water","blunt","dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"freeze":"◎","bind":"×","bleed":"×"},
+      "profiles": {"11":{"level":106,"hp":16880,"str":7010,"mag":4300,"def":210,"res":148,"spd":485,"mp":50,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"泥腕","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"死泥落とし","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"朽ちる沼","kind":"attack","type":"physical","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 270,
+      "baseAp": 61,
+      "essenceFamily": "water"
+    },
+    "map18_zalva": {
+      "name": "黒骨のザルヴァ",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["blunt"],
+      "resist": ["slash","pierce"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"burn":"◎","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":107,"hp":16900,"str":7050,"mag":4370,"def":219,"res":150,"spd":478,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"骨剣","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"冥断斬","kind":"attack","type":"physical","element":"dark","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"黒骨の薙ぎ払い","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 275,
+      "baseAp": 62,
+      "essenceFamily": "soul"
+    },
+    "map18_morgan": {
+      "name": "黒幟のモルガン",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "支援",
+      "weak": ["fire"],
+      "resist": ["dark","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"★","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":102,"hp":13240,"str":4000,"mag":6590,"def":146,"res":185,"spd":518,"mp":61,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"黒幟の影","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"葬列の号令","kind":"attack","type":"magic","element":"dark","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"不落の軍旗","kind":"barrier","type":"magic","targets":"otherEnemy","weight":28,"mp":4,"cooldown":2,"selector":"lowestHpRatio","rate":0.16,"turns":2,"maxUses":2}
+      ],
+      "baseExp": 251,
+      "baseAp": 57,
+      "essenceFamily": "soul"
+    },
+    "map18_dolme": {
+      "name": "墓盾のドルメ",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["light"],
+      "resist": ["pierce","slash","dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"burn":"◎","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":105,"hp":16470,"str":6710,"mag":4190,"def":224,"res":140,"spd":455,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"墓石打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"墓碑の重圧","kind":"attack","type":"physical","element":"dark","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"石蓋の守り","kind":"cover","type":"physical","targets":"otherEnemy","weight":28,"mp":1,"cooldown":1,"selector":"lowestHpRatio"}
+      ],
+      "baseExp": 264,
+      "baseAp": 60,
+      "essenceFamily": "soul"
+    },
+    "map18_shelma": {
+      "name": "終告のシェルマ",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["light"],
+      "resist": ["blunt","pierce"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"silence":"◎","bleed":"×","doom":"×"},
+      "profiles": {"11":{"level":106,"hp":13160,"str":4100,"mag":6750,"def":146,"res":190,"spd":529,"mp":59,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"薄闇","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"終わりの囁き","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.65,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"doom"},"ailments":[{"id":"doom","rate":0.14}]},
+        {"id":"burst","name":"虚ろな残響","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 267,
+      "baseAp": 60,
+      "essenceFamily": "soul"
+    },
+    "map18_vares": {
+      "name": "呪墓のヴァレス",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["fire"],
+      "resist": ["dark","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"◎","curse":"×","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":104,"hp":13930,"str":4110,"mag":6610,"def":151,"res":182,"spd":516,"mp":62,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"墓の影","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"血の呪刻","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.65,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"curse"},"ailments":[{"id":"curse","rate":0.24}]},
+        {"id":"burst","name":"墓場の夜","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 260,
+      "baseAp": 59,
+      "essenceFamily": "dark"
+    },
+    "map18_mosel": {
+      "name": "終鐘のモーゼル",
+      "types": ["demon"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["light"],
+      "resist": ["fire","dark","blunt"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"★","doom":"×","fear":"△"},
+      "profiles": {"11":{"level":105,"hp":13050,"str":4090,"mag":6740,"def":144,"res":187,"spd":541,"mp":58,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"鐘の音","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"終刻の鐘","kind":"attack","type":"magic","element":"none","targets":1,"power":0.65,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"doom"},"ailments":[{"id":"doom","rate":0.13}]},
+        {"id":"burst","name":"冥府の残響","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 263,
+      "baseAp": 60,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map18_rimza": {
+      "name": "呪魂のリムザ",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "状態異常",
+      "weak": ["light"],
+      "resist": ["blunt","dark"],
+      "strongWeak": [],
+      "immune": ["slash"],
+      "statusAffinity": {"silence":"◎","curse":"×","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":102,"hp":12210,"str":3880,"mag":6520,"def":137,"res":195,"spd":508,"mp":60,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"魂火","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"呪魂の鎖","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.65,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"curse"},"ailments":[{"id":"curse","rate":0.22}]},
+        {"id":"burst","name":"影の波","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 253,
+      "baseAp": 57,
+      "essenceFamily": "soul"
+    },
+    "map18_vagro": {
+      "name": "黒炎のヴァグロ",
+      "types": ["demon"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["water"],
+      "resist": ["dark","wind"],
+      "strongWeak": [],
+      "immune": ["fire"],
+      "statusAffinity": {"freeze":"◎","burn":"×","fear":"△"},
+      "profiles": {"12":{"level":114,"hp":15880,"str":4480,"mag":7420,"def":162,"res":219,"spd":565,"mp":68,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"黒炎","kind":"attack","type":"magic","element":"fire","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"火葬の炎","kind":"attack","type":"magic","element":"fire","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"黒煙の渦","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 290,
+      "baseAp": 65,
+      "essenceFamily": "fire"
+    },
+    "map18_kaldi": {
+      "name": "魔盾のカルディ",
+      "types": ["demon"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["light"],
+      "resist": ["blunt","slash","dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","stun":"△","fear":"×"},
+      "profiles": {"12":{"level":112,"hp":19180,"str":7280,"mag":4520,"def":254,"res":164,"spd":512,"mp":56,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"盾撃","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"魔盾の槌","kind":"attack","type":"physical","element":"dark","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"黒鉄の護り","kind":"cover","type":"physical","targets":"otherEnemy","weight":28,"mp":1,"cooldown":1,"selector":"lowestHpRatio"}
+      ],
+      "baseExp": 285,
+      "baseAp": 63,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map18_zeva": {
+      "name": "虚牙のゼヴァ",
+      "types": ["demon"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["ice"],
+      "resist": ["slash","dark","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"×","bind":"△"},
+      "profiles": {"12":{"level":116,"hp":14770,"str":7790,"mag":4810,"def":205,"res":163,"spd":642,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"虚牙","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"虚空裂き","kind":"attack","type":"physical","element":"none","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"暗がりの牙","kind":"attack","type":"physical","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 306,
+      "baseAp": 68,
+      "essenceFamily": "dark"
+    },
+    "map18_olmea": {
+      "name": "終灯のオルメア",
+      "types": ["divine_beast"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["dark"],
+      "resist": ["fire","wind"],
+      "strongWeak": [],
+      "immune": ["light"],
+      "statusAffinity": {"silence":"◎","fear":"×","curse":"△"},
+      "profiles": {"12":{"level":113,"hp":15790,"str":4410,"mag":7450,"def":158,"res":220,"spd":573,"mp":68,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"終灯","kind":"attack","type":"magic","element":"light","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"白夜の閃光","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"虚無の光輪","kind":"attack","type":"magic","element":"none","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 293,
+      "baseAp": 65,
+      "essenceFamily": "light"
+    },
+    "map18_zalne": {
+      "name": "滅跡のザルネ",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["blunt"],
+      "resist": ["dark","pierce","slash"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"burn":"◎","poison":"×","bleed":"×"},
+      "profiles": {"12":{"level":116,"hp":20120,"str":7770,"mag":4780,"def":244,"res":161,"spd":530,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"滅びの拳","kind":"attack","type":"physical","element":"dark","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"崩壊の一打","kind":"attack","type":"physical","element":"none","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"滅跡の波","kind":"attack","type":"physical","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 304,
+      "baseAp": 68,
+      "essenceFamily": "soul"
+    },
+    "map18_dreva": {
+      "name": "黒燈のドレヴァ",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["water"],
+      "resist": ["fire","pierce"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"silence":"◎","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":105,"hp":13640,"str":4050,"mag":6780,"def":149,"res":184,"spd":517,"mp":61,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"黒燈","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"胸郭の火矢","kind":"attack","type":"magic","element":"fire","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"骨火の雨","kind":"attack","type":"magic","element":"fire","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 266,
+      "baseAp": 60,
+      "essenceFamily": "dark"
+    },
+    "map18_vels": {
+      "name": "残影のヴェルス",
+      "types": ["ghost"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["light"],
+      "resist": ["wind","dark"],
+      "strongWeak": [],
+      "immune": ["blunt"],
+      "statusAffinity": {"blind":"◎","bind":"★","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":107,"hp":12840,"str":7010,"mag":4370,"def":181,"res":146,"spd":596,"mp":50,"actionCount":2},"12":{"level":117,"hp":15420,"str":7820,"mag":4840,"def":203,"res":168,"spd":650,"mp":56,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"影風","kind":"attack","type":"physical","element":"wind","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"残影の急襲","kind":"attack","type":"physical","element":"dark","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"夜風の刃","kind":"attack","type":"physical","element":"wind","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 276,
+      "baseAp": 63,
+      "essenceFamily": "wind"
+    },
+    "map18_aldin": {
+      "name": "墓鋒のアルディン",
+      "types": ["undead"],
+      "role": "normal",
+      "tactic": "狙撃",
+      "weak": ["blunt"],
+      "resist": ["pierce","dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","poison":"×","bleed":"×"},
+      "profiles": {"11":{"level":103,"hp":13220,"str":6560,"mag":4160,"def":183,"res":142,"spd":513,"mp":49,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"墓槍","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"墓鋒の遠投","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.24,"weight":34,"mp":3,"cooldown":1,"selector":"lowestHpRatio"},
+        {"id":"burst","name":"黒槍の雨","kind":"attack","type":"physical","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 254,
+      "baseAp": 58,
+      "essenceFamily": "soul"
+    },
+    "map18_negrem": {
+      "name": "終印のネグレム",
+      "types": ["demon"],
+      "role": "normal",
+      "tactic": "妨害",
+      "weak": ["light"],
+      "resist": ["fire","pierce"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"silence":"◎","curse":"×","doom":"×"},
+      "profiles": {"11":{"level":107,"hp":13860,"str":4210,"mag":6960,"def":146,"res":190,"spd":534,"mp":62,"actionCount":2},"12":{"level":117,"hp":16710,"str":4700,"mag":7730,"def":170,"res":218,"spd":592,"mp":68,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"虚ろな印","kind":"attack","type":"magic","element":"none","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"終印の呪縛","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.65,"weight":34,"mp":3,"cooldown":2,"maxUses":1,"when":{"fromRound":2,"targetLacks":"curse"},"ailments":[{"id":"curse","rate":0.22}]},
+        {"id":"burst","name":"終末の波","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 274,
+      "baseAp": 62,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map18_luknos": {
+      "name": "冥鎌のルクノス",
+      "types": ["demon"],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": ["light"],
+      "resist": ["wind","slash","dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"blind":"◎","fear":"×","paralysis":"△"},
+      "profiles": {"12":{"level":115,"hp":15380,"str":7600,"mag":4600,"def":207,"res":167,"spd":629,"mp":55,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"弧月斬","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"冥鎌四閃","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"影の大鎌","kind":"attack","type":"physical","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 298,
+      "baseAp": 67,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map18_galvera": {
+      "name": "灰翼のガルヴェラ",
+      "types": ["demon"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["ice"],
+      "resist": ["wind","dark"],
+      "strongWeak": [],
+      "immune": ["fire"],
+      "statusAffinity": {"freeze":"◎","burn":"×","fear":"△"},
+      "profiles": {"12":{"level":117,"hp":16260,"str":4670,"mag":7840,"def":162,"res":217,"spd":591,"mp":69,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"灰の火球","kind":"attack","type":"magic","element":"fire","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"翼の黒炎","kind":"attack","type":"magic","element":"fire","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"灰燼の雨","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 309,
+      "baseAp": 69,
+      "essenceFamily": "fire"
+    },
+    "map18_dolgrey": {
+      "name": "亡鉄のドルグレイ",
+      "types": ["undead","machine"],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": ["thunder"],
+      "resist": ["pierce","slash","dark"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"stun":"◎","poison":"×","bleed":"×","petrify":"×"},
+      "profiles": {"12":{"level":115,"hp":19920,"str":7680,"mag":4740,"def":248,"res":161,"spd":522,"mp":56,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"廃鉄拳","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"重装粉砕","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"亡鉄の震動","kind":"attack","type":"physical","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 301,
+      "baseAp": 67,
+      "essenceFamily": "machine"
+    },
+    "map18_volmea": {
+      "name": "底なしのヴォルメア",
+      "types": ["amorphous"],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": ["thunder"],
+      "resist": ["blunt","dark"],
+      "strongWeak": [],
+      "immune": ["water"],
+      "statusAffinity": {"freeze":"◎","bleed":"×","bind":"×"},
+      "profiles": {"12":{"level":112,"hp":18860,"str":4370,"mag":7190,"def":182,"res":239,"spd":506,"mp":67,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"沼の水弾","kind":"attack","type":"magic","element":"water","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"底なしの淵","kind":"attack","type":"magic","element":"dark","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"深泥の障壁","kind":"barrier","type":"magic","targets":"otherEnemy","weight":28,"mp":4,"cooldown":2,"selector":"lowestHpRatio","rate":0.14,"turns":2,"maxUses":2}
+      ],
+      "baseExp": 284,
+      "baseAp": 63,
+      "essenceFamily": "water"
+    },
+    "map18_lunax": {
+      "name": "冥星のルナクス",
+      "types": ["aberration"],
+      "role": "normal",
+      "tactic": "魔法",
+      "weak": ["earth"],
+      "resist": ["light","dark","pierce"],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {"silence":"◎","blind":"×","fear":"△"},
+      "profiles": {"12":{"level":116,"hp":16640,"str":4650,"mag":7710,"def":161,"res":221,"spd":576,"mp":68,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"冥星","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
+        {"id":"signature","name":"星眼の光条","kind":"attack","type":"magic","element":"light","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
+        {"id":"burst","name":"黒星の雨","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.6,"weight":20,"mp":3,"cooldown":2}
+      ],
+      "baseExp": 303,
+      "baseAp": 68,
+      "essenceFamily": "spirit"
+    },
+    "map18_rigva": {
+      "name": "曠野の亡将リグヴァ",
+      "types": ["undead"],
+      "role": "bounty",
+      "tactic": "重戦士",
+      "weak": ["light"],
+      "resist": ["slash","pierce"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"burn":"◎","poison":"×","bleed":"×","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"11":{"level":109,"hp":81400,"str":6790,"mag":4130,"def":215,"res":162,"spd":490,"mp":78,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"亡将の太刀","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"曠野断ち","kind":"attack","type":"physical","element":"dark","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"黒風一閃","kind":"charge","type":"physical","element":"slash","targets":2,"power":1.15,"weight":21,"mp":4,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"死兵の進撃","kind":"attack","type":"physical","element":"dark","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 765,
+      "baseAp": 174,
+      "essenceFamily": "soul"
+    },
+    "map18_zalvan": {
+      "name": "終焉の群体・黒冠ザルヴァン",
+      "types": ["undead"],
+      "role": "boss",
+      "tactic": "支援",
+      "weak": ["light"],
+      "resist": ["blunt","pierce"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"burn":"◎","poison":"×","bleed":"×","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"11":{"level":110,"hp":29400,"str":3570,"mag":5900,"def":164,"res":199,"spd":485,"mp":68,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"黒冠の影","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"葬送の命令","kind":"attack","type":"magic","element":"dark","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"黒冠の加護","kind":"barrier","type":"magic","targets":"otherEnemy","weight":28,"mp":4,"cooldown":2,"selector":"lowestHpRatio","rate":0.12,"turns":2,"maxUses":2}
+      ],
+      "baseExp": 750,
+      "baseAp": 53,
+      "essenceFamily": "soul"
+    },
+    "map18_dolve": {
+      "name": "終焉の群体・墓刃ドルヴェ",
+      "types": ["undead"],
+      "role": "boss",
+      "tactic": "強襲",
+      "weak": ["blunt"],
+      "resist": ["slash","pierce"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"blind":"◎","poison":"×","bleed":"×","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"11":{"level":110,"hp":26600,"str":5860,"mag":3390,"def":181,"res":151,"spd":536,"mp":60,"actionCount":2}},
+      "actions": [
+        {"id":"basic","name":"墓刃","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"冥府斬","kind":"attack","type":"physical","element":"dark","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"双刃の葬送","kind":"charge","type":"physical","element":"slash","targets":1,"power":1.15,"weight":21,"mp":4,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"骨刃の嵐","kind":"attack","type":"physical","element":"dark","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 695,
+      "baseAp": 50,
+      "essenceFamily": "soul"
+    },
+    "map18_morgna": {
+      "name": "終焉の群体・骸盾モルグナ",
+      "types": ["undead"],
+      "role": "boss",
+      "tactic": "護衛",
+      "weak": ["fire"],
+      "resist": ["slash","pierce"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"burn":"◎","poison":"×","bleed":"×","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"11":{"level":110,"hp":32400,"str":5520,"mag":3310,"def":218,"res":155,"spd":443,"mp":58,"actionCount":1}},
+      "actions": [
+        {"id":"basic","name":"骸盾打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
+        {"id":"signature","name":"墓場の重圧","kind":"attack","type":"physical","element":"dark","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
+        {"id":"support","name":"骸盾の陣","kind":"cover","type":"physical","targets":"otherEnemy","weight":28,"mp":1,"cooldown":1,"selector":"lowestHpRatio"}
+      ],
+      "baseExp": 695,
+      "baseAp": 50,
+      "essenceFamily": "soul"
+    },
+    "map18_vernas": {
+      "name": "城郭侯ヴェルナス",
+      "types": ["demon"],
+      "role": "bounty",
+      "tactic": "魔法",
+      "weak": ["light"],
+      "resist": ["fire","wind"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"blind":"△","curse":"×","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":119,"hp":93300,"str":4690,"mag":7480,"def":182,"res":236,"spd":561,"mp":90,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"闇の矢","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"城郭侯の裁き","kind":"attack","type":"magic","element":"dark","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"暗黒の天蓋","kind":"charge","type":"magic","element":"dark","targets":2,"power":1.15,"weight":21,"mp":4,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"魔城の黒霧","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 870,
+      "baseAp": 195,
+      "essenceFamily": "humanoid_demon"
+    },
+    "map18_elmuda": {
+      "name": "終灯の公エルムダ",
+      "types": ["ghost"],
+      "role": "midboss",
+      "tactic": "魔法",
+      "weak": ["light"],
+      "resist": ["blunt","pierce"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"poison":"×","bleed":"×","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":118,"hp":59700,"str":4560,"mag":7270,"def":178,"res":228,"spd":522,"mp":82,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"終灯の炎","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.86,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"灯火の葬列","kind":"attack","type":"magic","element":"dark","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"冥府の大燈","kind":"charge","type":"magic","element":"dark","targets":2,"power":1.15,"weight":21,"mp":4,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"消えゆく光","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 695,
+      "baseAp": 98,
+      "essenceFamily": "soul"
+    },
+    "map18_zolmadia": {
+      "name": "滅界公ゾルマディア",
+      "types": ["demon"],
+      "role": "boss",
+      "tactic": "重戦士",
+      "weak": ["light"],
+      "resist": ["fire","slash","pierce"],
+      "strongWeak": [],
+      "immune": ["dark"],
+      "statusAffinity": {"burn":"△","curse":"×","bind":"△","doom":"×","petrify":"×","fear":"△","stun":"△","paralysis":"△","sleep":"△","charm":"△","confusion":"△","silence":"△"},
+      "profiles": {"12":{"level":120,"hp":104400,"str":7720,"mag":5020,"def":241,"res":189,"spd":538,"mp":95,"actionCount":3}},
+      "actions": [
+        {"id":"basic","name":"虚無の剣","kind":"attack","type":"physical","element":"none","targets":1,"power":0.97,"weight":48,"mp":0,"cooldown":0},
+        {"id":"signature","name":"滅界の黒刃","kind":"attack","type":"physical","element":"dark","targets":1,"power":1.15,"weight":20,"mp":3,"cooldown":2},
+        {"id":"burst","name":"終焉の刻","kind":"charge","type":"physical","element":"none","targets":"all","power":0.79,"weight":21,"mp":8,"cooldown":3,"release":"endOfNextRound","chargeGroup":"charge","maxUses":2,"when":{"fromRound":2}},
+        {"id":"sweep","name":"虚空薙ぎ","kind":"attack","type":"physical","element":"none","targets":2,"power":0.64,"weight":11,"mp":2,"cooldown":1}
+      ],
+      "baseExp": 2480,
+      "baseAp": 171,
+      "essenceFamily": "humanoid_demon"
+    }
+  },
+  "namedItems": [
+    ["map18_mora","normal","bracelet_t22","map18_named_mora_bracelet","死泥の腕輪",{"ELEM_RES:dark":12}],
+    ["map18_aldin","normal","spear_t22","map18_named_aldin_spear","墓鋒の投槍",{"HIT":7}],
+    ["map18_shelma","normal","charm_t22","map18_named_shelma_charm","終告のお守り",{"VS_STATUS:doom":14}],
+    ["map18_galvera","normal","cloak_t24","map18_named_galvera_cloak","灰翼の外套",{"ELEM_RES:fire":12}],
+    ["map18_lunax","normal","ring_t24","map18_named_lunax_ring","冥星の指輪",{"VS_STATUS:curse":14}],
+    ["map18_rigva","bounty","sword_t22","map18_named_rigva_sword","亡将の黒剣",{"TYPE_BONUS:undead":12}],
+    ["map18_zalvan","boss","tome_t22","map18_named_zalvan_tome","黒冠の兵法書",{"TYPE_BONUS:ghost":12}],
+    ["map18_dolve","boss","dagger_t22","map18_named_dolve_dagger","墓刃の短剣",{"FIRST_SPD":10}],
+    ["map18_morgna","boss","great_shield_t11","map18_named_morgna_great_shield","骸盾の大楯",{"ELEM_RES:dark":15}],
+    ["map18_vernas","bounty","staff_t24","map18_named_vernas_staff","城郭侯の魔杖",{"TYPE_BONUS:demon":12}],
+    ["map18_elmuda","midboss","necklace_t24","map18_named_elmuda_necklace","終灯の首飾り",{"ELEM_RES:dark":15}],
+    ["map18_zolmadia","boss","heavy_body_t24","map18_named_zolmadia_heavy_body","滅界公の黒鎧",{"TYPE_BONUS:demon":12}]
+  ]
+}

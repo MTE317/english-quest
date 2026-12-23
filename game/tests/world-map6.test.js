@@ -92,7 +92,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94],[16,26,82],[17,30,101]]) {
+for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94],[16,26,82],[17,30,101],[18,31,98]]) {
 const sites=data.worldRoutes.nodes.filter(n=>n.region===region);
 const prefix='map'+region+'_';
 test(`第${region}地域の通常${patternCount}編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合`,()=>{
@@ -142,7 +142,12 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
   }
   assert.equal(ids.size,monsterCount);
   assert.equal(seen.size,patternCount);
-  assert.deepEqual(Object.fromEntries(named),region===17?{
+  assert.deepEqual(Object.fromEntries(named),region===18?{
+    map18_named_mora_bracelet:.05,map18_named_aldin_spear:.05,map18_named_shelma_charm:.05,
+    map18_named_galvera_cloak:.05,map18_named_lunax_ring:.05,map18_named_rigva_sword:1,
+    map18_named_zalvan_tome:.65,map18_named_dolve_dagger:.65,map18_named_morgna_great_shield:.65,
+    map18_named_vernas_staff:1,map18_named_elmuda_necklace:.45,map18_named_zolmadia_heavy_body:.65
+  }:region===17?{
     map17_named_oren_spear:.05,
     map17_named_valk_dagger:.05,
     map17_named_kalem_bracelet:.05,
@@ -267,7 +272,9 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===17?[
+  for(const [key,floors,prize,itemId] of region===18?[
+    ['111',[2,4],120000,'map18_named_rigva_sword'],['114',[2,4],160000,'map18_named_vernas_staff']
+  ]:region===17?[
     ['106',[2,4],120000,'map17_named_alegria_necklace'],
     ['109',[2,4],160000,'map17_named_fernard_necklace']
   ]:region===16?[
@@ -586,7 +593,9 @@ test('塩原・群島・鏡界・生体迷宮・時の断層・万象書庫・�
     ['99','map15_nomek','map15_garne',.16], ['99','map15_axion',null,.10],
     ['102','map16_balkran',null,.10], ['106','map17_ilva','map17_ceres',.18],
     ['108','map17_yuric','map17_boldor',.18], ['109','map17_rayel','map17_filga',.16],
-    ['110','map17_yuric','map17_iltia',.18], ['110','map17_ilmera',null,.10]
+    ['110','map17_yuric','map17_iltia',.18], ['110','map17_ilmera',null,.10],
+    ['112','map18_morgan','map18_zalva',.16], ['112','map18_zalvan','map18_dolve',.12],
+    ['115','map18_volmea','map18_olmea',.14]
   ]) {
     const game = fresh();
     const dungeonId = worldNode(data,key).id;
@@ -1045,21 +1054,26 @@ test('天蓋の祭壇と止刻の回廊から万象の前庭に入り、書架�
   }
 });
 
-test('三環の記録殿は全6通りの撃破順で途中再開でき、個別に討伐・抽選し、APと踏破は1戦分',()=>{
-  const node=worldNode(data,'94');
-  const ids=['map14_ignia','map14_glacia','map14_tonia'];
-  assert.equal(floorRow(data,node.id,5).bossEscorts,0);
+for(const [key,star,last,ids,items] of [
+  ['94',9,5,['map14_ignia','map14_glacia','map14_tonia'],
+    ['map14_named_ignia_tome','map14_named_glacia_great_shield','map14_named_tonia_bow']],
+  ['112',11,6,['map18_zalvan','map18_dolve','map18_morgna'],
+    ['map18_named_zalvan_tome','map18_named_dolve_dagger','map18_named_morgna_great_shield']]
+]) {
+const node=worldNode(data,key);
+test(node.name+'は全6通りの撃破順で途中再開でき、個別に討伐・抽選し、APと踏破は1戦分',()=>{
+  assert.equal(floorRow(data,node.id,last).bossEscorts,0);
   for(const order of [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]){
     const {session,storage}=begin(node.key);
     let s=session;
-    for(let f=1;f<5;f++){startNextBattle(data,s);win(s);}
+    for(let f=1;f<last;f++){startNextBattle(data,s);win(s);}
     startNextBattle(data,s);
     const foes=s.run.battle.enemies;
     assert.deepEqual(foes.map(e=>e.monsterId),ids);
-    assert.ok(foes.every(e=>e.boss && e.star===9 && dropRefreshRole(data,e)==='boss'));
+    assert.ok(foes.every(e=>e.boss && e.star===star && dropRefreshRole(data,e)==='boss'));
     assert.equal(expeditionBattleAp(data,foes),36);
-    const loot=rollBattleLoot(data,s.game,node.id,5,foes,()=>0,{ruleSnapshot:s.run});
-    for(const id of ['map14_named_ignia_tome','map14_named_glacia_great_shield','map14_named_tonia_bow']){
+    const loot=rollBattleLoot(data,s.game,node.id,last,foes,()=>0,{ruleSnapshot:s.run});
+    for(const id of items){
       assert.equal(loot.gear.filter(g=>g.id===id).length,1);
     }
     for(const [step,i] of order.entries()){
@@ -1084,6 +1098,7 @@ test('三環の記録殿は全6通りの撃破順で途中再開でき、個別�
     for(const id of ids)assert.equal(s.game.catalog.defeats[id],1);
   }
 });
+}
 
 test('同時ボスの指定漏れ、重複、不正な形式と通常敵の混在を登録時に検出する',()=>{
   for(const patch of [{coBosses:[]},{coBosses:'map14_glacia'},{coBoss:'map14_tonia'},
@@ -1376,16 +1391,20 @@ test('ユグドラの両入口で旧遠征からも★11・12に進み、神獣�
   }
 });
 
-test('生命の根源樹は5戦目の中ボス後に6戦目で再開し、10戦目の創生獣を倒して初めて踏破する',()=>{
-  const {session,storage}=begin('110');
+for(const [key,stone,site,mid,final] of [
+  ['110','map_stone_17','map17_origin_tree','map17_ilmera','map17_arcelion'],
+  ['115','map_stone_18','map18_end_sanctum','map18_elmuda','map18_zolmadia']
+]) {
+test(worldNode(data,key).name+'は5戦目の中ボス後に6戦目で再開し、10戦目の最終ボス撃破で踏破する',()=>{
+  const {session,storage}=begin(key);
   let s=session;
   for(let floor=1;floor<=10;floor++){
     assert.equal(s.run.floor,floor);
-    assert.ok(!s.run.bossDefeated && !s.game.cleared.map17_origin_tree);
+    assert.ok(!s.run.bossDefeated && !s.game.cleared[site]);
     startNextBattle(data,s);
     const foes=s.run.battle.enemies;
     assert.ok(foes.every(e=>e.star===12 && e.lv>=111 && e.lv<=120));
-    if(floor===5||floor===10)assert.deepEqual(foes.map(e=>e.monsterId),[floor===5?'map17_ilmera':'map17_arcelion']);
+    if(floor===5||floor===10)assert.deepEqual(foes.map(e=>e.monsterId),[floor===5?mid:final]);
     else assert.ok(foes.every(e=>!e.boss));
     win(s);
     if(floor===5){
@@ -1394,12 +1413,13 @@ test('生命の根源樹は5戦目の中ボス後に6戦目で再開し、10戦�
     }
   }
   assert.equal(s.run.state,'cleared');
-  assert.equal(s.game.cleared.map17_origin_tree,1);
-  assert.equal(s.game.catalog.defeats.map17_ilmera,1);
-  assert.equal(s.game.catalog.defeats.map17_arcelion,1);
+  assert.equal(s.game.cleared[site],1);
+  assert.equal(s.game.catalog.defeats[mid],1);
+  assert.equal(s.game.catalog.defeats[final],1);
   returnToTown(data,s);
-  assert.ok(entry(new GameSession({storage}).game,'map_stone_17').includes('110'));
+  assert.ok(entry(new GameSession({storage}).game,stone).includes(key));
 });
+}
 
 test('神獣の苑と万獣の原は単一種族、永霜の原野は全種が氷技を持ち、再登場個体は★別の能力を持つ',()=>{
   for(const [key,type] of [['106','divine_beast'],['107','beast']]){
@@ -1417,4 +1437,67 @@ test('神獣の苑と万獣の原は単一種族、永霜の原野は全種が�
     const pair=m.dungeons.map(dungeonId=>makeEnemy(live,m.id,{dungeonId}));
     assert.ok(pair[0].lv<=110 && pair[1].lv>110 && pair[1].maxHp>pair[0].maxHp);
   }
+});
+
+test('生命の培養殿・地殻の反転門からネクロディアへ到達し、軍墓と墓標は祭殿に合流、城郭は帰還する',()=>{
+  for(const [from,branch,key] of [['79','left','112'],['105','forward','113'],['79','right','114']]){
+    const {session:s,storage}=begin(from);
+    clear(s);
+    const stone=go(s,'forward').stoneId;
+    assert.equal(stone,'map_stone_18');
+    assert.deepEqual(entry(s.game,stone),['111']);
+    enterWorldFrontier(data,s,'map18_dead_wastes',s.run.worldVisit);
+    clear(s);
+    go(s,branch);
+    assert.equal(s.run.dungeonId,worldNode(data,key).id);
+    if(key==='112')assert.equal(exitChoices(data,s.game,s.run).find(e=>e.to==='115').open,false);
+    clear(s);
+    assert.equal(s.run.bossDefeated,key==='112');
+    if(key==='114')assert.deepEqual(worldNode(data,key).exits,[]);
+    else {
+      go(s,'forward');
+      assert.equal(s.run.dungeonId,'map18_end_sanctum');
+      clear(s);
+    }
+    returnToTown(data,s);
+    assert.ok(entry(new GameSession({storage}).game,stone).includes(key));
+  }
+});
+
+test('軍墓はアンデッド、城郭は悪魔のみ。終刻の墓標では宣告と呪いの使い手が同時に出ない',()=>{
+  for(const [key,type] of [['112','undead'],['114','demon']]){
+    for(const {id} of worldNode(data,key).habitat)assert.deepEqual(data.monsters.get(id).types,[type]);
+  }
+  const statuses=new Set();
+  for(const key of ['113','114']){
+    for(const section of worldNode(data,key).sections)for(const p of section.formation.patterns){
+      const skills=p.enemies.flatMap(id=>data.monsters.get(id).skillProfile.skills)
+        .filter(s=>['doom','curse'].includes(s.status));
+      if(key==='113')assert.equal(skills.length,1,p.id);
+      assert.ok(skills.length<=1,p.id);
+      for(const skill of skills){
+        statuses.add(skill.status);
+        assert.equal(skill.targets,1);
+        assert.equal(skill.maxUses,1);
+        assert.equal(skill.when.targetLacks,skill.status);
+        assert.ok(skill.when.fromRound>=2);
+      }
+    }
+  }
+  assert.deepEqual(statuses,new Set(['doom','curse']));
+});
+
+test('亡灯・残影・終印は同一図鑑のまま★11から★12へ強化、亡鉄はアンデッドと機械を兼ねる',()=>{
+  const pin={};
+  pinEnemyStatPreview(data,pin);
+  const live=worldDataForRun(data,pin);
+  for(const id of ['map18_erno','map18_vels','map18_negrem']){
+    const m=live.monsters.get(id);
+    assert.equal(m.dungeons.length,2);
+    const [a,b]=m.dungeons.map(dungeonId=>makeEnemy(live,id,{dungeonId}));
+    assert.equal(a.star,11);
+    assert.equal(b.star,12);
+    assert.ok(a.lv<=110 && b.lv>110 && a.maxHp<b.maxHp);
+  }
+  assert.deepEqual(live.monsters.get('map18_dolgrey').types,['undead','machine']);
 });

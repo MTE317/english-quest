@@ -14,10 +14,10 @@ spec.jobs = defaultPartySpecs(data).map(m=>m.job);
 const [, ,key,stageArg='2',trialsArg='8',gapArg='0'] = process.argv;
 const node = data.worldRoutes.nodes.find(n=>n.key===key);
 const stage = Number(stageArg), trials = Number(trialsArg), gap = Number(gapArg);
-assert([6,7,8,9].includes(node?.region) && [1,2,3].includes(stage));
+assert(node?.region>=6 && node.region<=18 && [1,2,3].includes(stage));
 assert(Number.isSafeInteger(trials) && trials>0 && [0,1,2].includes(gap));
 const star = node.rank, lv = star*10;
-// ★9〜10のAP予算は★8の同段階と同じに固定。
+// ★9〜12のAP予算は★8の同段階と同じに固定。
 const profile = {...profiles.find(p=>p.star===Math.min(8,star) && p.stage===stage),star,lv,offset:-gap};
 const setup = fixture(data,profile,{supplies:'starter-budget'});
 const floors = Array(node.battles).fill(0);
