@@ -1354,8 +1354,8 @@
       "rarity_crystal_epic": [0.02, 0.1, 0.15],
       "rarity_crystal_legendary": [0.005, 0.05, 0.08],
       "rarity_crystal_artifact": [0.001, 0.01, 0.02],
-      "rarity_crystal_origin": [0.0003, 0.003, 0.005],
-      "rarity_promotion_crystal": [0.0001, 0.001, 0.002],
+      "rarity_crystal_origin": [0.0005, 0.005, 0.01],
+      "rarity_promotion_crystal": [0.0003, 0.003, 0.006],
       "rarity_transfer_crystal": [0.005, 0.05, 0.08]
     },
     "bossRushCommon": {"50": {"region": 6, "star": 9, "midboss": 3, "boss": 5}},
@@ -2750,13 +2750,24 @@
       "nonWeaponGoldMultiplier": 0.5
     },
     "enchant": {
-      "full": {
+      "reforge": {
         "powder": 3,
-        "goldIncomeRatio": 0.45
+        "goldIncomeRatio": 0.25,
+        "weights": [0, 54, 26, 13, 5, 1.7, 0.3]
+      },
+      "full": {
+        "powder": 4,
+        "goldIncomeRatio": 0.35,
+        "focusCount": 2,
+        "focusChance": 0.10
+      },
+      "single": {
+        "powder": 5,
+        "goldIncomeRatio": 0.50
       },
       "value": {
         "powder": 1,
-        "goldIncomeRatio": 0.15
+        "goldIncomeRatio": 0.12
       }
     },
     "dismantle_refund_fraction": 0.5,

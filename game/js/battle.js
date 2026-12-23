@@ -34,7 +34,7 @@ import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weapon
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=gear12-1';
 import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=gear12-1';
-import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
+import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=enchant-b-1';
 import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';

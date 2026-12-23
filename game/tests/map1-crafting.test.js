@@ -535,7 +535,7 @@ test('井守の戦鎚の固定特効は新規製作個体に付き、全再付�
   assert.equal(gearRarity(gear), 'origin');
   assert.equal(gear.affixes['TYPE_BONUS:amorphous'], undefined);
   assert.equal(gearDef(data, gear).intrinsicEffects['TYPE_BONUS:amorphous'], 12);
-  assert.equal(game.storage.materials.enchant_powder, 37);
+  assert.equal(game.storage.materials.enchant_powder, 36);
 });
 
 test('施設補正なしで数値だけ再抽選すると、再抽選した1枠の引きだけで評価が変わる', () => {

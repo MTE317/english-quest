@@ -15,7 +15,7 @@ import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=gear1
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=gear12-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=gear12-1';
 import { installStartingEquipment } from './starter-equipment.js?v=gear12-1';
-import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
+import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installSkillRefresh } from './skill-refresh.js';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';

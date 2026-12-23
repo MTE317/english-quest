@@ -92,7 +92,7 @@ test('新ドロップ→エッセンス方向付け→全再付与→数値再�
  reroll(data,g,gear,burn,()=>.9999);
  assert.equal(gear.affixes[burn],5);
  assert.equal(g.storage.materials[material.id]??0,0);
- assert.equal(g.storage.materials.enchant_powder,4);
+ assert.equal(g.storage.materials.enchant_powder,3);
 });
 
 test('新両手抽選値は強化・両手で増えず、旧個体由来の付与倍率は保持',()=>{

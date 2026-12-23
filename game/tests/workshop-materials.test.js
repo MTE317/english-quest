@@ -103,19 +103,19 @@ test('共通の旧強化石は最初の石へ一度だけ移行する', () => {
   assert.equal(game.storage.materials.enhancement_stone, undefined);
 });
 
-test('全再付与は★別ゴールドと粉3個を消費し、追加素材は種類を保証しない', () => {
+test('全再付与は★別ゴールドと粉4個を消費し、追加素材は種類を保証しない', () => {
   const weapon = [...data.equipment.values()].find(e => e.slot === 'weapon' && e.star === 1 && e.source.includes('制作'));
   const material = [...data.materials.values()].find(m => data.monsters.get(m.sourceMonster)?.types?.includes('dragon')
     && enchantFamilies(data, weapon, m).includes('TYPE_BONUS:dragon'));
   assert.ok(material);
   const game = fresh();
   game.gold = 1e6;
-  game.storage.materials.enchant_powder = 3;
+  game.storage.materials.enchant_powder = 4;
   game.storage.materials[material.id] = 1;
   const gear = makeGear(game, weapon.id);
   const before = game.gold;
   enchant(data, game, gear, material.id, () => 0.9);
-  assert.equal(game.gold, before - 675);
+  assert.equal(game.gold, before - 525);
   assert.equal(game.storage.materials.enchant_powder ?? 0, 0);
   assert.equal(game.storage.materials[material.id] ?? 0, 0);
   assert.ok(Object.keys(gear.affixes).length <= 2);

@@ -1,5 +1,5 @@
 import { monsterLurePatternWeight } from './alchemy-v2.js?v=gear12-1';
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
 // 出てくる敵を決める（ダンジョンと階から）。
 import { makeEnemy } from './battle.js?v=frostoria-2';
 import { affixSum } from './character.js?v=gear12-1';

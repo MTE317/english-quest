@@ -1,5 +1,5 @@
 import { ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
-import {refreshedEssenceWeight} from './essence-grades.js?v=essence-refresh-1';
+import {essenceGrade, refreshedEssenceWeight} from './essence-grades.js?v=essence-refresh-1';
 // #288. Generation 2 is never selected by the published generation-0 data.
 import { activeAffixGeneration, weaponHandsForGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=rarity-release-1';
@@ -217,9 +217,23 @@ export function affixV2Material(data, def, material) {
     weight:1,priority:true };
 }
 
+// 対象指定は先行抽選だけに使う。霊魂でも通常の重みには個別耐性を追加しない。
+export function focusCandidates(data, def, material) {
+  if (material?.kind !== 'essence' || !data.balance.equipment_economy?.enchant?.full?.focusChance) return [];
+  const grade = material.essenceGradeVersion === 2 ? material.essenceStage
+    : essenceGrade((material.essenceStage - 1) * 3 + 1);
+  if (!(grade >= essenceGrade(def.star))) return [];
+  const preferred = new Set(affixV2Material(data, def, material).preferred);
+  return commonAffixV2Candidates(data, def)
+    .filter(row => row.id.includes(':') && (preferred.has(row.id)
+      || (material.essenceFamily === 'soul' && row.family === 'STATUS_RES')))
+    .map(row => row.id);
+}
+
 // Conditional on there being at least one COMMON slot. Not the chance across a whole reforge.
-export function commonAffixV2Preview(data,def,material) {
-  const pool=commonAffixV2Candidates(data,def);
+export function commonAffixV2Preview(data,def,material,{kept = [], focusId} = {}) {
+  const pool=additionalAffixV2Candidates(data,def,kept);
+  const focus = focusId ? data.balance.equipment_economy.enchant.full.focusChance : 0;
   const choice=affixV2Material(data,def,material);
   const preferred=new Set(choice.preferred);
   const base=pool.reduce((n,row)=>n+row.weight*(preferred.has(row.id)?choice.weight:1),0);
@@ -227,8 +241,9 @@ export function commonAffixV2Preview(data,def,material) {
   const priority=choice.priority&&preferredMass ? data.affixV2.priorityChance : 0;
   return pool.map(row=>{
     const likely=preferred.has(row.id);
-    return {...row,preferred:likely,probability: row.weight*(likely?choice.weight:1)/base*(1-priority)
-      +(priority && likely ? priority*row.weight/preferredMass:0)};
+    const normal = row.weight*(likely?choice.weight:1)/base*(1-priority)
+      +(priority && likely ? priority*row.weight/preferredMass:0);
+    return {...row, preferred:likely, probability:normal*(1-focus)+(row.id===focusId?focus:0)};
   });
 }
 
@@ -298,7 +313,7 @@ export function affixV2CraftRating(data, def, affixes, workshopMultiplier, value
   return { score, rarity: RARITIES[boundaries.filter(threshold => score >= threshold).length] };
 }
 
-export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,material=null, source='drop', craftSlots, captureQuality=false} = {}) {
+export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,material=null, source='drop', craftSlots, captureQuality=false, focusId} = {}) {
   const { commonCounts, uniqueCounts, uniqueCommonCounts, registry, priorityChance } = data.affixV2;
   const unique = craftSlots == null && (forceUnique || def.unique || def.recipeId || rarity === 'unique');
   const affixes={}, origins={}, positions={};
@@ -324,8 +339,12 @@ export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,mat
   if(!counts)throw new Error(`不明なレアリティー：${rarity}`);
   let pool=commonAffixV2Candidates(data,def,Object.keys(affixes));
   if(new Set(pool.map(row=>row.family)).size<counts[1])throw new Error(`${def.id} の共通効果候補が不足しています。`);
+  // 先行抽選が外れたときも、元の候補を減らさず通常の重みで全枠を抽選する。
+  const focused = focusId && pool.find(row => row.id === focusId);
+  if (focusId && !focused) throw Error('指定した効果は付与できません。');
   for(let i=0,n=craftSlots ?? uniform(rng,...counts);i<n;i++){
-    const row=select(pool,rng,guidance);
+    const row = i === 0 && focused && rng() < data.balance.equipment_economy.enchant.full.focusChance
+      ? focused : select(pool,rng,guidance);
     if (row.numeric) {
       const basis = affixV2CommonBasis(data,def,row,unique?'unique':rarity);
       const position = rng();
@@ -347,10 +366,11 @@ export function additionalAffixV2Candidates(data, def, existingIds) {
   return commonAffixV2Candidates(data, def, existingIds).filter(row => !families.has(row.family));
 }
 
-export function rollAdditionalAffixV2(data, def, existingIds, rng, mul = 1) {
+export function rollAdditionalAffixV2(data, def, existingIds, rng, mul = 1, material = null) {
   const pool = additionalAffixV2Candidates(data, def, existingIds);
   if (!pool.length) throw Error('追加できるエンチャント候補がありません。');
-  const row = select(pool, rng, { preferred: new Set(), weight: 1 });
+  const guide = affixV2Material(data, def, material);
+  const row = select(pool, rng, { preferred: new Set(guide.preferred), weight: guide.weight });
   const basis = row.numeric ? affixV2CommonBasis(data,def,row,'common') : null;
   const position = row.numeric ? rng() : undefined;
   return { id: row.id, value: row.numeric ? affixV2Sample(basis,()=>position,mul) : row.min,

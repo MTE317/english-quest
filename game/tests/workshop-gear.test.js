@@ -129,14 +129,14 @@ for (const slot of ['weapon', 'head', 'accessory1']) {
     item.rarity = 'rare';
     const stat = slot === 'head' ? 'DEF' : 'STR';
     item.affixes = { [stat]: 999 };
-    game.storage.materials[ENCHANT_POWDER_ID] = 4;
+    game.storage.materials[ENCHANT_POWDER_ID] = 5;
     const otherGear = makeGear(game, item.id, { affixes: { STR: 123 } });
     game.storage.gear.push(otherGear);
     const savedOther = structuredClone(otherGear);
     const price = enchantCost(data, data.equipment.get(item.id));
     const gold = game.gold;
     const root = view(game, { tab: 'enchant', gear: item.uid });
-    assert.ok(text(root).includes(`${price} G・エンチャント粉 4/3個`));
+    assert.ok(text(root).includes(`${price} G・エンチャント粉 5/4個`));
     const full = button(root, 'すべて再抽選する');
     assert.ok(full && !full.attrs.disabled);
     full.attrs.onclick();
@@ -166,11 +166,12 @@ for (const slot of ['weapon', 'head', 'accessory1']) {
 
 test('再付与と数値再抽選は個別の粉必要数で有効・無効を分ける', () => {
   for (const [gold, powder, fullDisabled, valueDisabled] of [
-    [0, 3, true, true],
+    [0, 4, true, true],
     [100000, 0, true, true],
     [100000, 1, true, false],
     [100000, 2, true, false],
-    [100000, 3, false, false],
+    [100000, 3, true, false],
+    [100000, 4, false, false],
   ]) {
     const game = fresh(), item = game.party[0].equip.weapon;
     item.affixes = { STR: 2 };

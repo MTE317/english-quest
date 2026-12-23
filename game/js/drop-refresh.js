@@ -5,10 +5,10 @@ import { NAMED_DROP_GENERATION, namedDropRate, usesNamedRates } from './drop-ref
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ultimate-rarity-2';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
 import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=gear12-1';
-import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
+import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=enchant-b-1';
 import { craftAccess } from './craft-access.js?v=gear12-1';
 import { makeGear } from './character.js?v=gear12-1';
-import { rollSet } from './enchantment-roll.js?v=ultimate-rarity-2';
+import { rollSet } from './enchantment-roll.js?v=enchant-b-1';
 import { pickWeighted } from './gear-drop-rules.js?v=gear12-1';
 
 const bodySlots = new Set(['head','body','arm']);

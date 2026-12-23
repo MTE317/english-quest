@@ -133,7 +133,7 @@ test('装備中の昇格と品質指定を町の取引で保存し、全再付�
 
 test('新規遠征だけに戦闘単位で希少素材を抽選、各確率境界と旧遠征を確認',()=>{
   const g=gameForTest(), rates=crystalDropSnapshot(data);
-  assert.deepEqual(Object.values(rates),[[.02,.1,.15],[.005,.05,.08],[.001,.01,.02],[.0003,.003,.005],[.0001,.001,.002],[.005,.05,.08]]);
+  assert.deepEqual(Object.values(rates),[[.02,.1,.15],[.005,.05,.08],[.001,.01,.02],[.0005,.005,.01],[.0003,.003,.006],[.005,.05,.08]]);
   for(const role of ['normal','strong','midboss','boss','bounty']){
     const column=role==='bounty'?2:['midboss','boss'].includes(role)?1:0;
     for(const id of RARITY_CRYSTAL_IDS){
@@ -177,7 +177,7 @@ test('希少素材は売却リストに出ず、直接売ろうとしても消�
   assert.deepEqual(g,before);
 });
 
-test('工房のエンチャント画面から昇格・品質指定を実行できる',()=>{
+test('工房UIで昇格・品質指定・降格警告とキャンセル・個別再付与・対象指定を確認',()=>{
   class Element {
     constructor(tag,text=''){this.tag=tag;this.text=text;this.attrs={};this.children=[];this.events={};}
     setAttribute(k,v){this.attrs[k]=String(v);}
@@ -207,5 +207,33 @@ test('工房のエンチャント画面から昇格・品質指定を実行で�
     assert.equal(gear.rarity,'origin');
     assert.equal(g.storage.materials[PROMOTION_CRYSTAL_ID],9);
     assert.ok('disabled' in button(render(),'レアリティを1段階上げる').attrs);
+    const original=structuredClone(g);
+    let message;
+    globalThis.confirm=text=>{message=text;return false;};
+    button(render(),'再鍛造する').click();
+    assert.match(message,/降格 99.7%/);
+    assert.match(message,/失う効果/);
+    assert.deepEqual(g,original);
+    globalThis.confirm=()=>true;
+    button(render(),'この枠を再付与する').click();
+    assert.ok(gear.rerollAffixKey);
+    assert.match(render().textContent,/固定中の枠/);
+    const id='essence_v2_beast_dragon_1';
+    g.storage.materials[id]=2;
+    const full=render();
+    const material=nodes(full).find(n=>n.tag==='select'&&!n.attrs['aria-label']&&n.children.some(x=>x.value===id));
+    material.setAttribute('value',id);
+    material.events.change();
+    const target=nodes(full).find(n=>n.attrs['aria-label']==='全再付与の指定対象');
+    assert.ok(target.children.some(x=>x.value==='TYPE_BONUS:dragon'));
+    target.setAttribute('value','TYPE_BONUS:dragon');
+    target.events.change();
+    assert.match(full.textContent,/10%で先行抽選/);
+    button(full,'すべて再抽選する').click();
+    assert.equal(g.storage.materials[id],undefined);
+    assert.equal(gear.rerollAffixKey,undefined);
+    button(render(),'再鍛造する').click();
+    assert.equal(gear.rarity,'uncommon');
+    assert.equal(Object.keys(gear.affixes).length,1);
   }finally{Object.assign(globalThis,saved);}
 });

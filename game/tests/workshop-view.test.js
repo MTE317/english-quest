@@ -130,7 +130,7 @@ test('全再付与ボタンは一生成器でエピックの個数範囲を満�
   button(view({tab:'enchant',gear:gear.uid}), 'すべて再抽選する').click();
   assert.equal(calls(),1);const [min,max]=rarityRange(data,'epic'),count=Object.keys(gear.affixes).length;
   assert.ok(count>=min&&count<=max);finite(gear);assert.equal(gear.rarity,'epic');
-  assert.equal(game.gold,gold-enchantCost(data,data.equipment.get(gear.id)));assert.equal(game.storage.materials.enchant_powder,37);
+  assert.equal(game.gold,gold-enchantCost(data,data.equipment.get(gear.id)));assert.equal(game.storage.materials.enchant_powder,36);
   assert.deepEqual(reload(game).storage.gear[0],gear);
 }));
 
@@ -430,10 +430,10 @@ test('旧制作プロファイルでは解放した装備を工房Lv1で素材�
     assert.doesNotMatch(gearTab.textContent, /引きの平均|固定効果：/);
     assert.match(gearTab.textContent, /エンチャント\s*3個/);
     assert.match(gearTab.textContent, /現在の3枠の効果をすべて引き直し/);
-    assert.match(gearTab.textContent, /エンチャント粉 40\/3個/);
+    assert.match(gearTab.textContent, /エンチャント粉 40\/4個/);
     game.gold = 100_000;
     button(view({ tab:'enchant', gear: gear.uid }), 'すべて再抽選する').click();
-    assert.equal(game.storage.materials.enchant_powder, 37);
+    assert.equal(game.storage.materials.enchant_powder, 36);
     assert.equal(Object.keys(gear.affixes).length, 3);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
   }, modern);

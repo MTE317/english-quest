@@ -138,7 +138,7 @@ test('分解のまとめ処理は重複UIDや在庫上限で全件を取り消�
   assert.deepEqual(g,fork);
 });
 
-test('全12★の工房費用は旧10倍換算を重ねず、再抽選の粉はそれぞれ3個と1個',()=>{
+test('全12★の工房費用は旧10倍換算を重ねず、再鍛造・全再付与・個別・数値の費用と粉を確認',()=>{
   const g=setup();
   for (let star=1;star<=12;star++) {
     const weapon=makeGear(g,gearDefId(star),{enh:2});
@@ -146,8 +146,10 @@ test('全12★の工房費用は旧10倍換算を重ねず、再抽選の粉は�
     const def=data.equipment.get(weapon.id), income=data.balance.equipment_economy.workshopIncomeByStar[star - 1];
     assert.equal(enhanceQuote(data,g,weapon).price,round5(income*.16));
     assert.equal(enhanceQuote(data,g,armor).price,round5(income*.16*.5));
-    assert.equal(enchantCost(data,def),round5(income*.45));
-    assert.equal(enchantCost(data,def,'value'),round5(income*.15));
+    assert.equal(enchantCost(data,def,'reforge'),round5(income*.25));
+    assert.equal(enchantCost(data,def),round5(income*.35));
+    assert.equal(enchantCost(data,def,'single'),round5(income*.50));
+    assert.equal(enchantCost(data,def,'value'),round5(income*.12));
     const steps = Array.from({length: 10}, (_, enh) => {
       const gear = {...weapon, enh};
       let pending = 1, expected = 0;
@@ -162,6 +164,8 @@ test('全12★の工房費用は旧10倍換算を重ねず、再抽選の粉は�
     const total = steps.reduce((a,b) => a + b, 0);
     assert.ok(total >= 4 * income && total <= 6 * income);
   }
-  assert.equal(enchantPowderCost(data),3);
+  assert.equal(enchantPowderCost(data,'reforge'),3);
+  assert.equal(enchantPowderCost(data),4);
+  assert.equal(enchantPowderCost(data,'single'),5);
   assert.equal(enchantPowderCost(data,'value'),1);
 });
