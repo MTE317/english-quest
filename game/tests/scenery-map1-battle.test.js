@@ -84,3 +84,12 @@ test('旧ダンジョン、闘技場、戦闘外の風景は引き続き従来�
   assert.equal(expeditionScene('map1_well'),'cavern');
   assert.equal(expeditionScene('map1_woods'),'wilds');
 });
+
+test('闘技場は専用の320×180背景を使い、同じ風景名の旧ダンジョンには適用しない', () => {
+  assert.equal(expeditionBattleScene(undefined, 'arena'), 'arena');
+  assert.equal(expeditionBattleScene('ruined_fort'), 'arena');
+  assert.ok(css.includes(".scene-arena { --scene: url('../art/arena.webp'); }"));
+  assert.ok(css.includes(`[data-page="challenge"] .scene-arena { --scene: url('../art/arena-pixel.webp'); }`));
+  const art = readFileSync(new URL('../art/arena-pixel.webp', import.meta.url));
+  assert.deepEqual(webpSize(art), [320, 180]);
+});
