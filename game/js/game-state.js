@@ -14,14 +14,14 @@ import { normalizeAp, refundCommonPassives } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
 import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=gear12-1';
-import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=gear12-1';
+import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=auto-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { ensureGuildRecords } from './guild-points.js?v=frostoria-2';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
 import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=gear12-1';
-import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=gear12-1';
+import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=auto-1';
 
 export const PARTY_SIZE = 6;
 

@@ -25,7 +25,7 @@ import {
 } from '../character.js?v=gear12-1';
 import {
   availableJobs, effectiveSkill, skillWeaponBlock,
-} from '../growth.js?v=gear12-1';
+} from '../growth.js?v=auto-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=frostoria-2';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=frostoria-2';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';

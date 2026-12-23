@@ -1,5 +1,5 @@
 import { parseAmounts } from './csv.js?v=skill-growth-2';
-import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-materials.js?v=gear12-1';
+import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-materials.js?v=auto-1';
 import { installRegionalCrafting } from './regional-crafting.js?v=gear12-1';
 
 const VERSION = 1;

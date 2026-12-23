@@ -1,6 +1,6 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { actionSkills, ultimateSkills, capacity, usedCapacity, effectiveSkill, learnedSkillLevel,
-  skillMaxLevel, skillWeaponBlock } from '../growth.js?v=gear12-1';
+  skillMaxLevel, skillWeaponBlock } from '../growth.js?v=auto-1';
 import { refreshSkillAvailable } from '../skill-refresh.js';
 import { skillMp } from '../battle.js?v=astraea-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';

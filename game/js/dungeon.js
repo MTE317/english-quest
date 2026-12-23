@@ -3,7 +3,7 @@ import { dropRefreshRole } from './drop-refresh.js?v=gear12-1';
 import {activeEnemyConceptRevision} from './enemy-concepts.js';
 import { pinEnemyActionCounts } from './enemy-action-order.js';
 import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun } from './alchemy-v2.js?v=gear12-1';
-import { starStoneId } from './workshop-materials.js?v=gear12-1';
+import { starStoneId } from './workshop-materials.js?v=auto-1';
 import {pinEnemyStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
 import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=frostoria-2';
 import {horizonAllowance} from './horizon-skill-refresh.js?v=gear12-1';
@@ -41,7 +41,7 @@ import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from 
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=gear12-1';
 import { calendarOf } from './town.js?v=gear12-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
-import { memberMods } from './growth.js?v=gear12-1';
+import { memberMods } from './growth.js?v=auto-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=frostoria-2';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 import { recordExpeditionBossXpWins, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=astraea-1';

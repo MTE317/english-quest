@@ -1,4 +1,4 @@
-import { ensureLoadout, equipSkill } from './growth.js?v=gear12-1';
+import { ensureLoadout, equipSkill } from './growth.js?v=auto-1';
 import { reconcileOffhand } from './character.js?v=gear12-1';
 import { recoverTownParty } from './town-recovery.js?v=gear12-1';
 
