@@ -15,7 +15,7 @@ import { rarityFirstQuality, RARITY_FIRST_IDS } from '../js/rarity-first.js';
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, RARITY_CRYSTAL_IDS, crystalDropSnapshot, crystalQualityPosition, rollRarityCrystals } from '../js/rarity-items.js';
 import { reroll, enchant, promoteGearRarity, promotionQuote, qualityCrystalBlockReason } from '../js/workshop.js';
 import { stackSellStock, sellStack } from '../js/shop-selling.js';
-import { workshopView } from '../js/ui/facility-view.js';
+import { withEnchantUI } from './enchant-view-helpers.js';
 
 const data = await loadLiveData();
 const gameForTest = () => { const g=createNewGame(data,defaultPartySpecs(data));g.gold=100000;return g; };
@@ -177,63 +177,104 @@ test('希少素材は売却リストに出ず、直接売ろうとしても消�
   assert.deepEqual(g,before);
 });
 
-test('工房UIで昇格・品質指定・降格警告とキャンセル・個別再付与・対象指定を確認',()=>{
-  class Element {
-    constructor(tag,text=''){this.tag=tag;this.text=text;this.attrs={};this.children=[];this.events={};}
-    setAttribute(k,v){this.attrs[k]=String(v);}
-    set className(v){this.attrs.class=v;}
-    append(...nodes){this.children.push(...nodes.map(n=>n instanceof Element?n:new Element('',String(n))));}
-    replaceChildren(...nodes){this.children=[];this.append(...nodes);}
-    addEventListener(k,v){this.events[k]=v;}
-    get dataset(){return {item:this.attrs['data-item']};}
-    get value(){return this.attrs.value??(this.children.find(n=>n.tag==='option'&&'selected' in n.attrs)??this.children.find(n=>n.tag==='option'))?.value??'';}
-    get textContent(){return this.text+this.children.map(n=>n.textContent).join('');}
-    querySelector(){return null;}
-    click(){if(!this.disabled&&!('disabled' in this.attrs))this.events.click?.();}
-  }
-  const saved={document:globalThis.document,Node:globalThis.Node,confirm:globalThis.confirm};
-  Object.assign(globalThis,{Node:Element,document:{createElement:t=>new Element(t),createTextNode:t=>new Element('',String(t))},confirm:()=>true});
-  try {
-    const g=gameForTest(),gear=pickGear(g,.98);fund(g);
-    const nodes=n=>[n,...n.children.flatMap(nodes)];
-    const render=()=>workshopView(data,g,fn=>fn(g),()=>()=>.5,{tab:'enchant',gear:gear.uid});
-    const button=(root,text)=>nodes(root).find(n=>n.tag==='button'&&n.textContent===text);
-    const root=render();
-    assert.match(root.textContent,/③ エンチャント品質指定/);
-    assert.match(root.textContent,/④ 装備レアリティ昇格/);
-    button(root,'指定品質で再抽選する').click();
+test('効果を選び品質指定を続けて実行し、昇格後の降格警告で戻っても消費しない',()=>{
+  const g=gameForTest(),gear=pickGear(g,.98);fund(g);
+  const key=Object.keys(gear.affixes).find(k=>!qualityCrystalBlockReason(data,gear,k));
+  withEnchantUI(data,g,gear,ui=>{
+    ui.effect(key);
+    ui.field('crystal').choose('rarity_crystal_epic');
+    ui.button('数値厳選の確認').click();
+    ui.button('再抽選する').click();
     assert.equal(g.storage.materials.rarity_crystal_epic,9);
-    button(root,'レアリティを1段階上げる').click();
+    assert.match(ui.text,/直前の結果/);
+    assert.equal(ui.field('crystal').value,'rarity_crystal_epic');
+    ui.button('再抽選する').click();
+    assert.equal(g.storage.materials.rarity_crystal_epic,8);
+    ui.button('×').click();
+    ui.tool('promote');
+    ui.button('昇格の確認').click();
+    ui.button('昇格する').click();
     assert.equal(gear.rarity,'origin');
     assert.equal(g.storage.materials[PROMOTION_CRYSTAL_ID],9);
-    assert.ok('disabled' in button(render(),'レアリティを1段階上げる').attrs);
+    assert.ok('disabled' in ui.button('昇格する').attrs);
+    ui.button('×').click();
     const original=structuredClone(g);
-    let message;
-    globalThis.confirm=text=>{message=text;return false;};
-    button(render(),'再鍛造する').click();
-    assert.match(message,/降格 99.7%/);
-    assert.match(message,/失う効果/);
+    ui.tool('reforge');
+    ui.button('再鍛造の確認').click();
+    assert.match(ui.text,/降格 99.7%/);
+    assert.match(ui.text,/失う効果/);
+    ui.button('戻る').click();
     assert.deepEqual(g,original);
-    globalThis.confirm=()=>true;
-    button(render(),'この枠を再付与する').click();
+  });
+});
+
+test('個別再付与で枠を固定し、対象指定の全再付与で解除。再鍛造後は枠数も更新する',()=>{
+  const g=gameForTest(),gear=pickGear(g,.98);fund(g);
+  const id='essence_v2_beast_dragon_1';
+  g.storage.materials[id]=2;
+  withEnchantUI(data,g,gear,ui=>{
+    ui.effect(Object.keys(gear.affixes)[0]);
+    ui.button('個別再付与').click();
+    ui.button('個別再付与の確認').click();
+    ui.button('この枠を再付与する').click();
     assert.ok(gear.rerollAffixKey);
-    assert.match(render().textContent,/固定中の枠/);
-    const id='essence_v2_beast_dragon_1';
-    g.storage.materials[id]=2;
-    const full=render();
-    const material=nodes(full).find(n=>n.tag==='select'&&!n.attrs['aria-label']&&n.children.some(x=>x.value===id));
-    material.setAttribute('value',id);
-    material.events.change();
-    const target=nodes(full).find(n=>n.attrs['aria-label']==='全再付与の指定対象');
-    assert.ok(target.children.some(x=>x.value==='TYPE_BONUS:dragon'));
-    target.setAttribute('value','TYPE_BONUS:dragon');
-    target.events.change();
-    assert.match(full.textContent,/10%で先行抽選/);
-    button(full,'すべて再抽選する').click();
+    assert.match(ui.text,/この枠に固定中/);
+    ui.button('×').click();
+    ui.effect(Object.keys(gear.affixes)[1]);
+    ui.button('個別再付与').click();
+    assert.ok('disabled' in ui.button('この枠を再付与する').attrs);
+    ui.button('×').click();
+    ui.tool('full');
+    ui.field('essence').choose(id);
+    assert.ok(ui.field('focus').children.some(x=>x.value==='TYPE_BONUS:dragon'));
+    ui.field('focus').choose('TYPE_BONUS:dragon');
+    assert.match(ui.text,/10%で先行抽選/);
+    ui.button('全再付与の確認').click();
+    ui.button('全枠を再付与する').click();
     assert.equal(g.storage.materials[id],undefined);
     assert.equal(gear.rerollAffixKey,undefined);
-    button(render(),'再鍛造する').click();
+    assert.ok('disabled' in ui.button('全枠を再付与する').attrs);
+    ui.button('×').click();
+    ui.tool('reforge');
+    ui.button('再鍛造の確認').click();
+    ui.button('再鍛造する').click();
     assert.equal(gear.rarity,'uncommon');
     assert.equal(Object.keys(gear.affixes).length,1);
-  }finally{Object.assign(globalThis,saved);}
+    assert.match(ui.text,/アンコモン・1枠/);
+  });
+});
+
+test('保存されなかった抽選の結果を次の描画に持ち越さない',()=>{
+  const g=gameForTest(),gear=pickGear(g,.98);fund(g);
+  const original=structuredClone(g);
+  const key=Object.keys(gear.affixes).find(k=>!qualityCrystalBlockReason(data,gear,k));
+  let attempted=false;
+  withEnchantUI(data,g,gear,ui=>{
+    ui.effect(key);
+    ui.button('再抽選する').click();
+    assert.ok(attempted);
+    assert.deepEqual(g,original);
+    assert.equal(ui.selection.resumeEnchant,undefined);
+    assert.doesNotMatch(ui.text,/直前の結果/);
+  },apply=>{apply(structuredClone(g));attempted=true;});
+});
+
+test('初期装備は説明のみ。0枠のドロップ装備は昇格後に効果を編集できる',()=>{
+  const g=gameForTest(),gear=pickGear(g,0);fund(g);
+  withEnchantUI(data,g,g.party[0].equip.weapon,ui=>{
+    assert.match(ui.text,/初期装備はエンチャントできません/);
+    assert.doesNotMatch(ui.text,/装備全体の操作/);
+  });
+  withEnchantUI(data,g,gear,ui=>{
+    assert.match(ui.text,/現在は0枠/);
+    ui.tool('promote');
+    ui.button('昇格の確認').click();
+    ui.button('昇格する').click();
+    assert.match(ui.text,/昇格完了/);
+    ui.button('×').click();
+    ui.effect(Object.keys(gear.affixes)[0]);
+    ui.button('個別再付与').click();
+    assert.match(ui.text,/1枠の装備/);
+    assert.ok('disabled' in ui.button('この枠を再付与する').attrs);
+  });
 });
