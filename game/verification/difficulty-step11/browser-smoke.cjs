@@ -236,6 +236,51 @@ const key = 'englishQuest.save.v5';
         assert.deepEqual(town.game.storage.gear, returned.game.storage.gear);
         result.expedition = { answered, gearBanked: ids.length, gold: returned.game.gold - first.game.gold };
       });
+      if (process.env.TEST_EXPEDITION === '1') await check('frostoria-map-and-art', async () => {
+        await go('dungeon.html');
+        await page.locator('.journey-departure').waitFor();
+        // このページだけで全地点を既知にする。ブラウザーのセーブは変更しない。
+        const sizes = await page.evaluate(async game => {
+          const {loadGameData} = await import('/game/js/gamedata.js');
+          const {createJourneyMap} = await import('/game/js/ui/world-journey-view.js');
+          const {battleEnemyArt} = await import('/game/js/ui/enemy-sprite.js');
+          const {expeditionBattleScene} = await import('/game/js/ui/scenery.js');
+          const data = await loadGameData();
+          const nodes = data.worldRoutes.nodes.filter(n=>n.region===6);
+          const map = game.worldJourney;
+          map.stones.push('map_stone_6','map_stone_12');
+          map.seen.push(...nodes.map(n=>n.key));
+          map.visited.push(...nodes.map(n=>n.key));
+          map.exits.push(...nodes.flatMap(n=>n.exits.map(e=>n.key+':'+e.direction)));
+          const view = createJourneyMap({data,game,region:6});
+          document.querySelector('.journey-departure').replaceChildren(view);
+          const ids = new Set();
+          const scenes = [];
+          for (const node of nodes) {
+            const scene = expeditionBattleScene(node.id);
+            const layer = document.createElement('div');
+            layer.className='scene-'+scene;
+            view.append(layer);
+            const bg = new Image();
+            bg.src = new URL('/game/art/'+scene+'.webp',location.href).href;
+            await bg.decode();
+            if (!getComputedStyle(layer).getPropertyValue('--scene').includes(scene+'.webp')) throw Error(scene);
+            scenes.push([bg.naturalWidth,bg.naturalHeight]);
+            for (const {id} of node.habitat) {
+              if (!id.startsWith('map6_') || ids.has(id)) continue;
+              const sprite = battleEnemyArt(node.id,{monsterId:id}).querySelector('img');
+              await sprite.decode();
+              if (sprite.naturalWidth!==sprite.width || sprite.naturalHeight!==sprite.height) throw Error(id);
+              ids.add(id);
+            }
+          }
+          return {sprites:ids.size, scenes, nodes:view.querySelectorAll('.journey-node').length};
+        }, (await state()).game);
+        assert.equal(sizes.nodes,8);
+        assert.equal(sizes.sprites,25);
+        assert.deepEqual(sizes.scenes,Array(6).fill([320,180]));
+        await overflow();
+      });
     } finally { await browser.close(); }
   }
   console.log(JSON.stringify(results, null, 2));

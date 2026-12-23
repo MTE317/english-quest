@@ -1,4 +1,4 @@
-import { knownWorldDungeons, worldNode } from './world-journey.js?v=frostoria-1';
+import { knownWorldDungeons, worldNode } from './world-journey.js?v=frostoria-2';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=gear12-1';
 
 const discovery = game => Array.isArray(game.habitatPurchases) ? game.habitatPurchases : [];

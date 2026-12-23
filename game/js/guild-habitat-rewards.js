@@ -1,4 +1,4 @@
-import { guildHabitatInfo } from './guild-habitat.js?v=gear12-1';
+import { guildHabitatInfo } from './guild-habitat.js?v=frostoria-2';
 import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { RARITY_CRYSTAL_IDS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 
@@ -17,7 +17,8 @@ const GOLD = 'rarity_crystal_legendary';
 const RED = 'rarity_crystal_artifact';
 const RAINBOW = 'rarity_crystal_origin';
 const TRANSFER = TRANSFER_CRYSTAL_ID;
-const REGION_IDS = [1, 2, 3, 4, 5];
+const ORIGINAL_REGIONS = [1, 2, 3, 4, 5];
+const REGION_IDS = [...ORIGINAL_REGIONS, 6];
 const BOOK_REWARDS = Object.freeze({
   1: { [EPIC]: 4 },
   2: { [EPIC]: 4, [GOLD]: 1 },
@@ -26,6 +27,9 @@ const BOOK_REWARDS = Object.freeze({
   5: { [GOLD]: 3, [RED]: 1, [TRANSFER]: 2 },
   6: { [GOLD]: 3, [RED]: 2, [TRANSFER]: 2 },
   7: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
+  8: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
+  9: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
+  10: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
 });
 const LABELS = { observe: '全モンスター観測', boss: 'ボス初討伐', complete: '全図鑑完成' };
 const MAP_LABELS = { observe: '全観測', boss: '全ボス討伐', complete: '全図鑑完成' };
@@ -53,7 +57,7 @@ export function habitatRewardState(data, game) {
   const result = { sites: new Map(), regions: new Map(), world: null, rows: [] };
   if (!habitatRewardsActive(data)) return result;
   const claimed = new Set(Array.isArray(game.habitatRewardClaims) ? game.habitatRewardClaims : []);
-  const nodes = data.worldRoutes.nodes.filter(n => !n.pending && (n.region === 6 || REGION_IDS.includes(Number(n.region ?? 1)))
+  const nodes = data.worldRoutes.nodes.filter(n => !n.pending && REGION_IDS.includes(Number(n.region ?? 1))
     && Object.hasOwn(BOOK_REWARDS, n.rank));
   const metrics = new Map();
   for (const node of nodes) {
@@ -97,11 +101,11 @@ export function habitatRewardState(data, game) {
     ];
     result.regions.set(region, rows);
     result.rows.push(...rows);
-    regionComplete.push(rows.at(-1).complete);
+    if (ORIGINAL_REGIONS.includes(region)) regionComplete.push(rows.at(-1).complete);
   }
-  if (regionComplete.length === REGION_IDS.length) {
+  if (regionComplete.length === ORIGINAL_REGIONS.length) {
     result.world = row(claimed, 'world:map1-5:complete', '最初の5地域の図鑑完成',
-      regionComplete.filter(Boolean).length, REGION_IDS.length, { [PROMOTION_CRYSTAL_ID]: 1 });
+      regionComplete.filter(Boolean).length, ORIGINAL_REGIONS.length, { [PROMOTION_CRYSTAL_ID]: 1 });
     result.rows.push(result.world);
   }
   return result;

@@ -16,6 +16,9 @@ export function expeditionScene(dungeonId, challenge) {
 
 // 戦闘背景だけを個別化し、出発・勝利画面や旧ダンジョンは従来の風景を保つ。
 const battleScenery = {
+  map6_white_ravine: 'map6-white-ravine',
+  map6_blizzard_gates: 'map6-blizzard-gates',
+  map6_ice_arena: 'map6-ice-arena',
   map6_glacier_trail: 'map6-glacier-trail',
   map6_azure_cave: 'map6-azure-cave',
   map6_crystal_mine: 'map6-crystal-mine',

@@ -378,6 +378,9 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-map6-glacier-trail { --scene: url('../art/map6-glacier-trail.webp'); }
 .scene-map6-azure-cave { --scene: url('../art/map6-azure-cave.webp'); }
 .scene-map6-crystal-mine { --scene: url('../art/map6-crystal-mine.webp'); }
+.scene-map6-white-ravine { --scene: url('../art/map6-white-ravine.webp'); }
+.scene-map6-blizzard-gates { --scene: url('../art/map6-blizzard-gates.webp'); }
+.scene-map6-ice-arena { --scene: url('../art/map6-ice-arena.webp'); }
 .scene-map5-sector-zero { --scene: url('../art/map5-sector-zero.webp'); }
 .battle-screen:is(
   .scene-map4-ash-foothills,
@@ -400,5 +403,8 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map5-sector-zero,
   .scene-map6-glacier-trail,
   .scene-map6-azure-cave,
-  .scene-map6-crystal-mine
+  .scene-map6-crystal-mine,
+  .scene-map6-white-ravine,
+  .scene-map6-blizzard-gates,
+  .scene-map6-ice-arena
 ) .battle-stage { background-position: center 70%; image-rendering: pixelated; }

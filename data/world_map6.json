@@ -23,6 +23,10 @@
         {
           "direction": "forward",
           "to": "47"
+        },
+        {
+          "direction": "right",
+          "to": "51"
         }
       ],
       "bossId": null,
@@ -138,6 +142,11 @@
           "direction": "left",
           "to": "map_stone_12",
           "requiresFinalBoss": true
+        },
+        {
+          "direction": "forward",
+          "to": "49",
+          "requiresFinalBoss": true
         }
       ],
       "bossId": "map6_gracil",
@@ -244,7 +253,16 @@
       "x": 0,
       "y": 2,
       "battles": 4,
-      "exits": [],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "49"
+        },
+        {
+          "direction": "forward",
+          "to": "50"
+        }
+      ],
       "bossId": null,
       "fixedBattles": {},
       "bounties": [],
@@ -326,6 +344,265 @@
           }
         }
       ]
+    },
+    {
+      "key": "49",
+      "id": "map6_white_ravine",
+      "region": 6,
+      "name": "白嶽の渓谷",
+      "rank": 8,
+      "source": "howling_canyon",
+      "level": 75,
+      "x": 1,
+      "y": 3,
+      "battles": 5,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "50"
+        }
+      ],
+      "bossId": null,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map6_guld",
+          "floors": [
+            3,
+            5
+          ],
+          "escortCounts": {
+            "0": 70,
+            "1": 30
+          },
+          "rewardGold": 50000,
+          "rewardStar": 8,
+          "referenceId": "map6_gorad"
+        }
+      ],
+      "sections": [
+        {
+          "id": "49a",
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "battles": 3,
+          "pool": [
+            "map6_balho",
+            "map6_gorad",
+            "map6_belgar",
+            "map6_ardock"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 45,
+              "2": 55
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "49a-1", "count": 1, "weight": 13, "enemies": [ "map6_balho" ], "seasonal_variants": {} },
+              { "id": "49a-2", "count": 1, "weight": 12, "enemies": [ "map6_gorad" ], "seasonal_variants": {} },
+              { "id": "49a-3", "count": 1, "weight": 12, "enemies": [ "map6_belgar" ], "seasonal_variants": {} },
+              { "id": "49a-4", "count": 1, "weight": 8, "enemies": [ "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "49a-5", "count": 2, "weight": 12, "enemies": [ "map6_balho", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "49a-6", "count": 2, "weight": 8, "enemies": [ "map6_gorad", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "49a-7", "count": 2, "weight": 8, "enemies": [ "map6_belgar", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "49a-8", "count": 2, "weight": 11, "enemies": [ "map6_balho", "map6_belgar" ], "seasonal_variants": {} },
+              { "id": "49a-9", "count": 2, "weight": 9, "enemies": [ "map6_balho", "map6_gorad" ], "seasonal_variants": {} },
+              { "id": "49a-10", "count": 2, "weight": 7, "enemies": [ "map6_gorad", "map6_belgar" ], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "49b",
+          "floorNumbers": [
+            4,
+            5
+          ],
+          "battles": 2,
+          "pool": [
+            "map6_gorad",
+            "map6_freika",
+            "map6_valg",
+            "map6_ardock"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 45,
+              "2": 55
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "49b-1", "count": 1, "weight": 13, "enemies": [ "map6_gorad" ], "seasonal_variants": {} },
+              { "id": "49b-2", "count": 1, "weight": 15, "enemies": [ "map6_freika" ], "seasonal_variants": {} },
+              { "id": "49b-3", "count": 1, "weight": 10, "enemies": [ "map6_valg" ], "seasonal_variants": {} },
+              { "id": "49b-4", "count": 1, "weight": 7, "enemies": [ "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "49b-5", "count": 2, "weight": 7, "enemies": [ "map6_gorad", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "49b-6", "count": 2, "weight": 13, "enemies": [ "map6_freika", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "49b-7", "count": 2, "weight": 5, "enemies": [ "map6_valg", "map6_ardock" ], "seasonal_variants": {} },
+              { "id": "49b-8", "count": 2, "weight": 12, "enemies": [ "map6_gorad", "map6_freika" ], "seasonal_variants": {} },
+              { "id": "49b-9", "count": 2, "weight": 12, "enemies": [ "map6_freika", "map6_valg" ], "seasonal_variants": {} },
+              { "id": "49b-10", "count": 2, "weight": 6, "enemies": [ "map6_gorad", "map6_valg" ], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "50",
+      "id": "map6_blizzard_gates",
+      "region": 6,
+      "name": "吹雪の双関",
+      "rank": 9,
+      "source": "clockwork_mine",
+      "level": 88,
+      "x": 0,
+      "y": 4,
+      "battles": 2,
+      "exits": [],
+      "bossId": "map6_rivel",
+      "fixedBattles": {
+        "1": {
+          "id": "50-midboss",
+          "boss": "map6_seiran",
+          "label": "中ボス",
+          "enemies": [
+            "map6_seiran"
+          ],
+          "displayOrder": [
+            "map6_seiran"
+          ]
+        },
+        "2": {
+          "id": "50-boss",
+          "boss": "map6_rivel",
+          "label": "地域ボス",
+          "enemies": [
+            "map6_rivel"
+          ],
+          "displayOrder": [
+            "map6_rivel"
+          ]
+        }
+      },
+      "bounties": [],
+      "sections": []
+    },
+    {
+      "key": "51",
+      "id": "map6_ice_arena",
+      "region": 6,
+      "name": "砕氷の闘殿",
+      "rank": 10,
+      "source": "ruined_fort",
+      "level": 95,
+      "x": 2,
+      "y": 2,
+      "battles": 5,
+      "exits": [],
+      "bossId": "map6_dorgan",
+      "fixedBattles": {
+        "5": {
+          "id": "51-boss",
+          "boss": "map6_dorgan",
+          "label": "地域ボス",
+          "enemies": [
+            "map6_dorgan"
+          ],
+          "displayOrder": [
+            "map6_dorgan"
+          ]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "51a",
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "battles": 2,
+          "pool": [
+            "map6_gorad",
+            "map6_dargo",
+            "map6_golgas",
+            "map6_orgun"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 65
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "51a-1", "count": 1, "weight": 11, "enemies": [ "map6_gorad" ], "seasonal_variants": {} },
+              { "id": "51a-2", "count": 1, "weight": 10, "enemies": [ "map6_dargo" ], "seasonal_variants": {} },
+              { "id": "51a-3", "count": 1, "weight": 14, "enemies": [ "map6_golgas" ], "seasonal_variants": {} },
+              { "id": "51a-4", "count": 2, "weight": 12, "enemies": [ "map6_gorad", "map6_orgun" ], "seasonal_variants": {} },
+              { "id": "51a-5", "count": 2, "weight": 12, "enemies": [ "map6_dargo", "map6_orgun" ], "seasonal_variants": {} },
+              { "id": "51a-6", "count": 2, "weight": 16, "enemies": [ "map6_golgas", "map6_orgun" ], "seasonal_variants": {} },
+              { "id": "51a-7", "count": 2, "weight": 9, "enemies": [ "map6_gorad", "map6_golgas" ], "seasonal_variants": {} },
+              { "id": "51a-8", "count": 2, "weight": 10, "enemies": [ "map6_dargo", "map6_golgas" ], "seasonal_variants": {} },
+              { "id": "51a-9", "count": 2, "weight": 6, "enemies": [ "map6_gorad", "map6_dargo" ], "seasonal_variants": {} }
+            ]
+          }
+        },
+        {
+          "id": "51b",
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "battles": 2,
+          "pool": [
+            "map6_dargo",
+            "map6_lugna",
+            "map6_orgun",
+            "map6_belgar"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 65
+            },
+            "strong": [],
+            "lowSupport": [],
+            "patterns": [
+              { "id": "51b-1", "count": 1, "weight": 12, "enemies": [ "map6_dargo" ], "seasonal_variants": {} },
+              { "id": "51b-2", "count": 1, "weight": 12, "enemies": [ "map6_lugna" ], "seasonal_variants": {} },
+              { "id": "51b-3", "count": 1, "weight": 11, "enemies": [ "map6_belgar" ], "seasonal_variants": {} },
+              { "id": "51b-4", "count": 2, "weight": 12, "enemies": [ "map6_dargo", "map6_orgun" ], "seasonal_variants": {} },
+              { "id": "51b-5", "count": 2, "weight": 10, "enemies": [ "map6_lugna", "map6_orgun" ], "seasonal_variants": {} },
+              { "id": "51b-6", "count": 2, "weight": 14, "enemies": [ "map6_orgun", "map6_belgar" ], "seasonal_variants": {} },
+              { "id": "51b-7", "count": 2, "weight": 11, "enemies": [ "map6_lugna", "map6_belgar" ], "seasonal_variants": {} },
+              { "id": "51b-8", "count": 2, "weight": 10, "enemies": [ "map6_dargo", "map6_lugna" ], "seasonal_variants": {} },
+              { "id": "51b-9", "count": 2, "weight": 8, "enemies": [ "map6_dargo", "map6_belgar" ], "seasonal_variants": {} }
+            ]
+          }
+        }
+      ]
     }
   ],
   "bountyEscorts": {
@@ -353,6 +630,40 @@
       [
         [
           "map3_palace_glacien"
+        ],
+        100
+      ]
+    ],
+    "49|map6_guld|3|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "49|map6_guld|3|all|1": [
+      [
+        [
+          "map6_balho"
+        ],
+        50
+      ],
+      [
+        [
+          "map6_gorad"
+        ],
+        50
+      ]
+    ],
+    "49|map6_guld|5|all|0": [
+      [
+        [],
+        100
+      ]
+    ],
+    "49|map6_guld|5|all|1": [
+      [
+        [
+          "map6_gorad"
         ],
         100
       ]
@@ -989,6 +1300,17 @@
           "spd": 336,
           "mp": 30,
           "actionCount": 2
+        },
+        "8": {
+          "level": 74,
+          "hp": 8120,
+          "str": 4410,
+          "mag": 2650,
+          "def": 151,
+          "res": 83,
+          "spd": 386,
+          "mp": 34,
+          "actionCount": 2
         }
       },
       "actions": [
@@ -1257,6 +1579,17 @@
           "res": 64,
           "spd": 355,
           "mp": 29,
+          "actionCount": 2
+        },
+        "8": {
+          "level": 72,
+          "hp": 6920,
+          "str": 3960,
+          "mag": 2600,
+          "def": 134,
+          "res": 86,
+          "spd": 399,
+          "mp": 33,
           "actionCount": 2
         }
       },
@@ -1547,6 +1880,1121 @@
       "baseExp": 710,
       "baseAp": 65,
       "essenceFamily": "ice"
+    },
+    "map6_balho": {
+      "name": "雪踏みのバルホ",
+      "types": [
+        "beast"
+      ],
+      "role": "normal",
+      "tactic": "物理範囲",
+      "weak": [
+        "pierce",
+        "fire"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "◎",
+        "freeze": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 76,
+          "hp": 7510,
+          "str": 4320,
+          "mag": 2450,
+          "def": 88,
+          "res": 91,
+          "spd": 415,
+          "mp": 40,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雪踏み",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "trample",
+          "name": "双角の地響き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.76,
+          "weight": 34,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        },
+        {
+          "id": "ice",
+          "name": "凍土の冷気",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.85,
+          "weight": 11,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 205,
+      "baseAp": 48,
+      "essenceFamily": "beast_dragon"
+    },
+    "map6_gorad": {
+      "name": "白嶽のゴラド",
+      "types": [
+        "giant"
+      ],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": [
+        "thunder",
+        "wind"
+      ],
+      "resist": [
+        "ice",
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "◎",
+        "freeze": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 77,
+          "hp": 8670,
+          "str": 4540,
+          "mag": 2550,
+          "def": 128,
+          "res": 92,
+          "spd": 365,
+          "mp": 30,
+          "actionCount": 2
+        },
+        "10": {
+          "level": 96,
+          "hp": 12700,
+          "str": 6600,
+          "mag": 3840,
+          "def": 167,
+          "res": 124,
+          "spd": 496,
+          "mp": 40,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷斧の柄打ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.08,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "白嶽の大振り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.41,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "wide",
+          "name": "長柄の横薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.68,
+          "weight": 10,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "baseExp": 218,
+      "baseAp": 50,
+      "essenceFamily": "machine"
+    },
+    "map6_freika": {
+      "name": "雪翔のフレイカ",
+      "types": [
+        "bird"
+      ],
+      "role": "normal",
+      "tactic": "強襲",
+      "weak": [
+        "thunder",
+        "fire"
+      ],
+      "resist": [
+        "ice",
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "★",
+        "paralysis": "◎"
+      },
+      "profiles": {
+        "8": {
+          "level": 75,
+          "hp": 6120,
+          "str": 2450,
+          "mag": 4730,
+          "def": 65,
+          "res": 129,
+          "spd": 484,
+          "mp": 48,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "風切羽",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.98,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0,
+          "silenceFallback": {
+            "id": "strike",
+            "name": "体当たり",
+            "kind": "attack",
+            "element": "blunt",
+            "power": 0.75,
+            "targets": 1
+          }
+        },
+        {
+          "id": "ice",
+          "name": "氷羽の急降下",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 1.18,
+          "weight": 27,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "highestHpRatio"
+        },
+        {
+          "id": "wide",
+          "name": "氷風の羽弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 18,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "baseExp": 198,
+      "baseAp": 46,
+      "essenceFamily": "wind"
+    },
+    "map6_belgar": {
+      "name": "雪洞のベルガル",
+      "types": [
+        "beast"
+      ],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": [
+        "slash"
+      ],
+      "resist": [
+        "ice",
+        "blunt"
+      ],
+      "strongWeak": [
+        "fire"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "bleed": "◎"
+      },
+      "profiles": {
+        "8": {
+          "level": 77,
+          "hp": 8100,
+          "str": 4350,
+          "mag": 3220,
+          "def": 117,
+          "res": 96,
+          "spd": 392,
+          "mp": 32,
+          "actionCount": 2
+        },
+        "10": {
+          "level": 97,
+          "hp": 11980,
+          "str": 6350,
+          "mag": 4180,
+          "def": 150,
+          "res": 126,
+          "spd": 504,
+          "mp": 43,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雪洞の腕打ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.03,
+          "weight": 52,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "岩砕きの掌打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.34,
+          "weight": 24,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "howl",
+          "name": "雪洞の咆哮",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "weight": 12,
+          "mp": 3,
+          "cooldown": 3,
+          "stat": "str",
+          "rate": 0.18,
+          "turns": 3,
+          "maxUses": 1,
+          "when": {
+            "targetNotBuffed": "str",
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "ice",
+          "name": "白熊の冷気",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.86,
+          "weight": 12,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "baseExp": 215,
+      "baseAp": 50,
+      "essenceFamily": "ice"
+    },
+    "map6_dargo": {
+      "name": "砕岩のダルゴ",
+      "types": [
+        "giant"
+      ],
+      "role": "normal",
+      "tactic": "重戦士",
+      "weak": [
+        "wind",
+        "thunder"
+      ],
+      "resist": [
+        "blunt",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "◎",
+        "burn": "◎"
+      },
+      "profiles": {
+        "10": {
+          "level": 95,
+          "hp": 12220,
+          "str": 6840,
+          "mag": 3600,
+          "def": 171,
+          "res": 128,
+          "spd": 485,
+          "mp": 40,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "岩鎚打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.1,
+          "weight": 64,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "断岩の重鎚",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.4,
+          "weight": 26,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "wide",
+          "name": "岩鎚の返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.65,
+          "weight": 10,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "baseExp": 320,
+      "baseAp": 64,
+      "essenceFamily": "machine"
+    },
+    "map6_lugna": {
+      "name": "結氷のルグナ",
+      "types": [
+        "golem"
+      ],
+      "role": "normal",
+      "tactic": "護衛",
+      "weak": [
+        "earth"
+      ],
+      "resist": [
+        "slash",
+        "blunt"
+      ],
+      "strongWeak": [
+        "fire"
+      ],
+      "immune": [
+        "ice"
+      ],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎",
+        "toxic": "×"
+      },
+      "profiles": {
+        "10": {
+          "level": 94,
+          "hp": 13520,
+          "str": 5690,
+          "mag": 3750,
+          "def": 201,
+          "res": 121,
+          "spd": 463,
+          "mp": 48,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "結氷殴打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.95,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "guard",
+          "name": "氷岩の防壁",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 30,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "effect": {
+            "intercepts": 1
+          },
+          "when": {
+            "excludeEnemyIds": [
+              "map6_grade",
+              "map6_ryum",
+              "map6_lugna",
+              "map6_ardock",
+              "eq3_sealed_golem"
+            ],
+            "uncoveredTarget": true
+          }
+        },
+        {
+          "id": "counter",
+          "name": "盾縁の一撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.64,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "baseExp": 315,
+      "baseAp": 66,
+      "essenceFamily": "machine"
+    },
+    "map6_golgas": {
+      "name": "拳岩のゴルガス",
+      "types": [
+        "golem"
+      ],
+      "role": "normal",
+      "tactic": "物理範囲",
+      "weak": [
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "slash",
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎",
+        "toxic": "×"
+      },
+      "profiles": {
+        "10": {
+          "level": 93,
+          "hp": 11700,
+          "str": 6180,
+          "mag": 3280,
+          "def": 183,
+          "res": 124,
+          "spd": 492,
+          "mp": 46,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "石拳打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.99,
+          "weight": 52,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "wide",
+          "name": "連拳の横薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.77,
+          "weight": 32,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        },
+        {
+          "id": "triple",
+          "name": "岩拳の大薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.55,
+          "weight": 16,
+          "mp": 5,
+          "cooldown": 3,
+          "when": {
+            "minPlayerTargets": 3
+          }
+        }
+      ],
+      "baseExp": 305,
+      "baseAp": 64,
+      "essenceFamily": "earth"
+    },
+    "map6_orgun": {
+      "name": "砧のオルグン",
+      "types": [
+        "giant"
+      ],
+      "role": "normal",
+      "tactic": "支援",
+      "weak": [
+        "wind",
+        "fire"
+      ],
+      "resist": [
+        "blunt",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "〇",
+        "bleed": "◎"
+      },
+      "profiles": {
+        "10": {
+          "level": 91,
+          "hp": 9250,
+          "str": 5340,
+          "mag": 3800,
+          "def": 129,
+          "res": 128,
+          "spd": 572,
+          "mp": 56,
+          "actionCount": 2
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "岩鼓打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "beat",
+          "name": "打鼓の号令",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 40,
+          "mp": 4,
+          "cooldown": 2,
+          "stat": "str",
+          "rate": 0.2,
+          "turns": 3,
+          "maxUses": 2,
+          "when": {
+            "targetNotBuffed": "str"
+          }
+        }
+      ],
+      "baseExp": 275,
+      "baseAp": 60,
+      "essenceFamily": "machine"
+    },
+    "map6_guld": {
+      "name": "白嶽王グルド",
+      "types": [
+        "giant"
+      ],
+      "role": "bounty",
+      "tactic": "重戦士",
+      "weak": [
+        "fire",
+        "wind"
+      ],
+      "resist": [
+        "slash",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "bleed": "◎",
+        "freeze": "×",
+        "petrify": "×",
+        "doom": "×",
+        "sleep": "△",
+        "paralysis": "△",
+        "fear": "△",
+        "stun": "△"
+      },
+      "profiles": {
+        "8": {
+          "level": 79,
+          "hp": 47500,
+          "str": 4520,
+          "mag": 2640,
+          "def": 146,
+          "res": 104,
+          "spd": 305,
+          "mp": 53,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "白嶽の大拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1,
+          "weight": 48,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "氷岩落とし",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.36,
+          "weight": 22,
+          "mp": 4,
+          "cooldown": 2
+        },
+        {
+          "id": "charge",
+          "name": "白嶽の地鳴り",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.65,
+          "weight": 20,
+          "mp": 6,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "ice",
+          "name": "凍嶺の風息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 10,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 654,
+      "baseAp": 150,
+      "essenceFamily": "machine"
+    },
+    "map6_seiran": {
+      "name": "吹雪霊セイラン",
+      "types": [
+        "spirit"
+      ],
+      "role": "midboss",
+      "tactic": "魔法",
+      "weak": [
+        "fire",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [
+        "ice"
+      ],
+      "statusAffinity": {
+        "freeze": "×",
+        "silence": "◎",
+        "weaken": "◎",
+        "petrify": "×",
+        "doom": "×",
+        "sleep": "△",
+        "paralysis": "△",
+        "fear": "△",
+        "stun": "△"
+      },
+      "profiles": {
+        "9": {
+          "level": 88,
+          "hp": 42700,
+          "str": 2700,
+          "mag": 5550,
+          "def": 92,
+          "res": 150,
+          "spd": 374,
+          "mp": 70,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "吹雪の氷弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.96,
+          "weight": 49,
+          "mp": 0,
+          "cooldown": 0,
+          "silenceFallback": {
+            "id": "strike",
+            "name": "体当たり",
+            "kind": "attack",
+            "element": "blunt",
+            "power": 0.75,
+            "targets": 1
+          }
+        },
+        {
+          "id": "freeze",
+          "name": "氷霊の縛鎖",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.57,
+          "weight": 22,
+          "mp": 4,
+          "cooldown": 3,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.32
+            }
+          ],
+          "maxUses": 2,
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "charge",
+          "name": "吹雪の広がり",
+          "kind": "charge",
+          "type": "magic",
+          "element": "ice",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 19,
+          "mp": 6,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 1,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "fan",
+          "name": "雪霊の散弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 10,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 400,
+      "baseAp": 60,
+      "essenceFamily": "spirit"
+    },
+    "map6_rivel": {
+      "name": "氷冠鳥リヴェル",
+      "types": [
+        "bird"
+      ],
+      "role": "boss",
+      "tactic": "強襲",
+      "weak": [
+        "thunder",
+        "fire"
+      ],
+      "resist": [
+        "ice",
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bind": "◎",
+        "paralysis": "△",
+        "freeze": "×",
+        "petrify": "×",
+        "doom": "×",
+        "sleep": "△",
+        "fear": "△",
+        "stun": "△"
+      },
+      "profiles": {
+        "9": {
+          "level": 90,
+          "hp": 59200,
+          "str": 7170,
+          "mag": 4580,
+          "def": 108,
+          "res": 125,
+          "spd": 452,
+          "mp": 68,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷冠鳥の嘴撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.98,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "dive",
+          "name": "氷冠の急襲",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.28,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "highestHpRatio"
+        },
+        {
+          "id": "charge",
+          "name": "氷冠の大旋回",
+          "kind": "charge",
+          "type": "magic",
+          "element": "ice",
+          "targets": "all",
+          "power": 0.78,
+          "weight": 20,
+          "mp": 7,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "fan",
+          "name": "氷冠の羽弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.68,
+          "weight": 10,
+          "mp": 4,
+          "cooldown": 2
+        }
+      ],
+      "baseExp": 1500,
+      "baseAp": 110,
+      "essenceFamily": "wing_bug"
+    },
+    "map6_dorgan": {
+      "name": "打撃武王ドルガン",
+      "types": [
+        "giant"
+      ],
+      "role": "boss",
+      "tactic": "重戦士",
+      "weak": [
+        "wind",
+        "thunder"
+      ],
+      "resist": [
+        "blunt",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "◎",
+        "burn": "◎",
+        "bind": "〇",
+        "petrify": "×",
+        "doom": "×",
+        "sleep": "△",
+        "paralysis": "△",
+        "fear": "△",
+        "stun": "△",
+        "freeze": "×"
+      },
+      "profiles": {
+        "10": {
+          "level": 100,
+          "hp": 71300,
+          "str": 5840,
+          "mag": 3150,
+          "def": 178,
+          "res": 150,
+          "spd": 429,
+          "mp": 78,
+          "actionCount": 3
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "武王の鉄拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.02,
+          "weight": 46,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heavy",
+          "name": "砕山の拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.32,
+          "weight": 18,
+          "mp": 4,
+          "cooldown": 2
+        },
+        {
+          "id": "charge",
+          "name": "砕氷の震天撃",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.84,
+          "weight": 24,
+          "mp": 8,
+          "cooldown": 3,
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 3,
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "武王の旋回打",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.76,
+          "weight": 12,
+          "mp": 5,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "baseExp": 1900,
+      "baseAp": 135,
+      "essenceFamily": "machine"
     }
   },
   "namedItems": [
@@ -1598,6 +3046,56 @@
       "蒼氷竜杖",
       {
         "ELEM_RES:ice": 12
+      }
+    ],
+    [
+      "map6_freika",
+      "normal",
+      "bracelet_t16",
+      "map6_named_freika_bracelet",
+      "雪翔の腕輪",
+      {
+        "FIRST_SPD": 12
+      }
+    ],
+    [
+      "map6_guld",
+      "bounty",
+      "heavy_body_t16",
+      "map6_named_guld_armor",
+      "白嶽王の鎧",
+      {
+        "PHYS_CUT": 5
+      }
+    ],
+    [
+      "map6_seiran",
+      "midboss",
+      "charm_t18",
+      "map6_named_seiran_charm",
+      "吹雪霊の護符",
+      {
+        "VS_STATUS:freeze": 12
+      }
+    ],
+    [
+      "map6_rivel",
+      "boss",
+      "bow_t18",
+      "map6_named_rivel_bow",
+      "氷冠鳥の翼弓",
+      {
+        "FIRST_SPD": 15
+      }
+    ],
+    [
+      "map6_dorgan",
+      "boss",
+      "hammer_t20",
+      "map6_named_dorgan_hammer",
+      "打撃武王の戦鎚",
+      {
+        "TYPE_BONUS:giant": 12
       }
     ]
   ]

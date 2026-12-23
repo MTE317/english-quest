@@ -238,7 +238,7 @@ test('#792時点の★4〜7の全154配置でLv・MP・技・報酬・相性・�
 });
 
 test('同★・1★差の配置改訂は新しい遠征だけに適用し、対象外の配置を維持する', () => {
-  assert.deepEqual(run.enemyStatRevisions,{1:5,2:5,3:7,4:4,5:5,6:6,7:6});
+  assert.deepEqual(run.enemyStatRevisions,{1:5,2:5,3:7,4:4,5:5,6:6,7:6,8:1,9:1,10:1});
   for (const tier of [1,2,3,4,5]) {
     const id = 'job_trial_v2_' + tier;
     assert.deepEqual(makeEnemy(current,id),makeEnemy(prior,id));

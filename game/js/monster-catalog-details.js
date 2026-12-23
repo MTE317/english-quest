@@ -1,9 +1,9 @@
-import { fieldEnemyHpRate } from './encounter.js?v=gear12-1';
+import { fieldEnemyHpRate } from './encounter.js?v=frostoria-2';
 import { knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
-import { makeEnemy, enemyStatusTier } from './battle.js?v=gear12-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=gear12-1';
+import { makeEnemy, enemyStatusTier } from './battle.js?v=frostoria-2';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=frostoria-2';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
-import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js';
+import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=frostoria-2';
 
 // Existing saves only know monster IDs, not the site of each encounter.
 // Do not present discovered locations as historical encounters.

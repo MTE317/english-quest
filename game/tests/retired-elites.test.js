@@ -40,6 +40,8 @@ test('全公開地点の道中編成は元の種・能力・報酬区分を使�
       }
     }
   }
-  assert.deepEqual(sites, new Set(data.worldRoutes.nodes.filter(n => !n.pending).map(n => n.id)));
+  const published = data.worldRoutes.nodes.filter(n => !n.pending);
+  assert.deepEqual(published.filter(n=>!n.sections.length).map(n=>n.id), ["map6_blizzard_gates"]);
+  assert.deepEqual(sites, new Set(published.filter(n=>n.sections.length).map(n => n.id)));
   assert.deepEqual(roles, new Set(['normal','strong']));
 });
