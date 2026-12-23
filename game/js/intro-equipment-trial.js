@@ -11,15 +11,21 @@ const weaponSpeed={dagger:[.15,.15],fist:[.1,.1],fan:[.1,.1],katana:[.05,0],staf
   whip:[.05,.05],axe:[-.1,-.15],hammer:[-.05,-.1],scythe:[-.05,-.05],greatsword:[-.15,-.15]};
 const shieldSpeed={small_shield:0,shield:-.05,great_shield:-.1};
 
-export function installIntroEquipmentTrial(data,packed,upper=[],cloth=null){
+export function installIntroEquipmentTrial(data,packed,upper=[],cloth=null,upperEquipment=null){
   if(!packed)return;
   const configs=[packed,...upper.filter(x=>x?.enabled)];
+  if(upperEquipment){
+    if(!cloth?.enabled || !Array.isArray(cloth.items))throw Error("上位装備には装飾品の定義が必要です");
+    const {tiers,decor}=installUpperEquipment(data,upperEquipment);
+    configs.push(...tiers);
+    cloth={...cloth,items:[...cloth.items,...decor]};
+  }
   const rows=new Map();
   let maxStar=0;
   for(const config of configs){
     if(!config.enabled){if(config===packed&&upper.some(x=>x?.enabled))throw Error('★1の試遊を先に有効にしてください');continue;}
     const star=config.star??1;
-    if(star!==maxStar+1||star>7)throw Error('装備試遊は★1から順番に有効にしてください');
+    if(star!==maxStar+1||star>12)throw Error('装備試遊は★1から順番に有効にしてください');
     validateCohort(data,config,star,rows);
     maxStar=star;
   }
@@ -34,7 +40,7 @@ export function installIntroEquipmentTrial(data,packed,upper=[],cloth=null){
       rows.set(id,{star,name,weight,hands:null,base,fixed,decor:true});
     }
   }
-  if(packed.publicRelease && (maxStar!==7 || cloth?.enabled!==true)) throw Error('公開装備の定義が揃っていません');
+  if(packed.publicRelease && (maxStar!==packed.maxStar || cloth?.enabled!==true)) throw Error('公開装備の定義が揃っていません');
   if(maxStar>0)data.introEquipmentTrial={enabled:true,rows,maxStar,decor:cloth?.enabled===true,publicRelease:packed.publicRelease===true};
 }
 
@@ -60,4 +66,47 @@ export function introTrialDefinition(def,row){
   if(!row)return def;
   const excludedCommonIds=[...new Set([...Object.keys(row.fixed),...(row.addedElement?['ELEMENT:'+row.addedElement]:[])])];
   return {...def,...(row.decor&&{name:row.name}),introEquipmentDefinition:row,intrinsicEffects:{...row.fixed},addedElement:row.addedElement,excludedCommonIds};
+}
+
+// 旧マスターには未公開の標準品がある。部位・種別だけを原型から継承し、
+// 旧制作効果や非公開フラグを新しいドロップへ引き継がない。
+function installUpperEquipment(data, packed) {
+  const tiers = Array.from({length:5}, (_,i) => ({
+    star:i+8, version:INTRO_EQUIPMENT_V1, enabled:true, items:[],
+  }));
+  const decor = [];
+  const ids = new Set();
+  for (const [star,id,name,template,slot,kind,weight,hands,base,fixed,element,brandWeight] of packed.items) {
+    const armor = ['head','body','arm','cloak','accessory'].includes(slot);
+    const definitions = armor ? data.armorEquipment.definitions : data.individualEquipment.definitions;
+    const source = definitions.get(template);
+    const existing = data.equipment.get(id);
+    const type = source?.armorWeight ? source.armorWeight+':'+slot : source?.kind ?? slot;
+    if (!tiers[star-8] || !name || !id || ids.has(id) || ![1,.5].includes(brandWeight)
+        || source?.star!==star || source.slot!==slot || source.unique || kind!==type
+        || (existing && (existing.unique || existing.star!==star || existing.slot!==slot
+          || existing.kind!==source.kind || (existing.armorWeight??null)!==(source.armorWeight??null)))) {
+      throw Error('上位装備の銘柄が不正：'+id);
+    }
+    ids.add(id);
+    const def = {
+      id,name,star,slot,kind:source.kind,armorWeight:source.armorWeight,itemLv:source.itemLv,
+      source:'ドロップ',unique:false,commonBrandWeight:brandWeight,
+      intrinsicEffects:fixed,addedElement:element,
+      excludedCommonIds:[...Object.keys(fixed),...(element?['ELEMENT:'+element]:[])],
+      ...(armor ? {
+        armorCategory:source.armorCategory,armorStatus:'public',armorClassification:'generic',
+        armorBaseStatsV1:Object.fromEntries(Object.entries(base).map(([k,v])=>[k.toUpperCase(),v])),
+      } : {individualHands:hands??1,individualStatus:'public',individualDrop:true}),
+    };
+    definitions.set(id,def);
+    data.equipment.set(id,def);
+    if (slot==='cloak'||slot==='accessory') decor.push([id,star,slot,name,weight,base,fixed]);
+    else tiers[star-8].items.push([id,slot,source.armorWeight??kind,weight,hands,base,fixed,element]);
+  }
+  for (const tier of tiers) {
+    if (tier.items.length!==65 || decor.filter(([,star])=>star===tier.star).length!==19)
+      throw Error('上位装備の銘柄数が不正：★'+tier.star);
+  }
+  return {tiers,decor};
 }

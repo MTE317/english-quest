@@ -315,7 +315,7 @@ export function buildGameData(raw) {
     installDropRefreshLineup(world);
     installExtraNamedDrops(world);
   }
-  installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial,raw.star4EquipmentTrial,raw.star5EquipmentTrial,raw.star6EquipmentTrial,raw.star7EquipmentTrial],raw.cloakAccessoryTrial);
+  installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial,raw.star4EquipmentTrial,raw.star5EquipmentTrial,raw.star6EquipmentTrial,raw.star7EquipmentTrial],raw.cloakAccessoryTrial,raw.upperEquipment);
   installStartingEquipment(world);
   validateDropRefresh(world);
   const finalWorld=raw.worldStar1Encounters ? installStar1Encounters(world, raw.worldStar1Encounters) : world;
@@ -501,21 +501,21 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
   const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
-      // Cohorts are deliberately absent from the public boot path. The local
-      // server declares the contiguous set it exposes in its intro response.
+      // 公開版は★1〜7の個別表と★8〜12の統合表。旧試遊は指定した範囲だけ読む。
       const intro = loadJson(FILES.introEquipmentTrial).then(async ({data: config}) => {
         const publicRelease = publishEquipment && config.publish === true;
         if (config.enabled !== true && !publicRelease) return { introEquipmentTrial: config };
         const maxStar = config.maxStar ?? 1;
-        if (!Number.isInteger(maxStar) || maxStar < 1 || maxStar > 7) throw Error('装備試遊の★指定が不正です');
-        const keys = Array.from({length:maxStar-1}, (_, i) => `star${i+2}EquipmentTrial`);
+        if (!Number.isInteger(maxStar) || maxStar < 1 || (maxStar > 7 && maxStar !== 12)) throw Error('装備試遊の★指定が不正です');
+        const keys = Array.from({length:Math.min(maxStar,7)-1}, (_, i) => `star${i+2}EquipmentTrial`);
         if (config.decorators === true) keys.push('cloakAccessoryTrial');
         const cohorts = await Promise.all(keys.map(async key => {
           const {data: cohort} = await loadJson(EQUIPMENT_TRIAL_FILES[key]);
           if (!publicRelease && cohort.enabled !== true) throw Error(`${EQUIPMENT_TRIAL_FILES[key]} が試遊用に有効化されていません`);
           return [key, {...cohort, enabled: true}];
         }));
-        return { introEquipmentTrial: {...config, enabled:true, publicRelease}, ...Object.fromEntries(cohorts) };
+        const upperEquipment = maxStar === 12 ? (await loadJson('upper_equipment.json')).data : null;
+        return { introEquipmentTrial: {...config, enabled:true, publicRelease}, upperEquipment, ...Object.fromEntries(cohorts) };
       });
       const readMaster = async ([key, name]) => {
         const f = name.endsWith('.json') ? (await loadJson(name)).data : (await loadCsv(name)).rows;

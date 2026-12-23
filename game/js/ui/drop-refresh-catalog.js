@@ -3,7 +3,7 @@ import { namedDropRate } from '../drop-refresh-named.js?v=frostoria-1';
 import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=ultimate-rarity-2';
 import { el } from '../dom.js?v=skill-growth-2';
-import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=equipment-catalog-1';
+import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=equipment-catalog-1';
 import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=frostoria-1';
 
 const CATEGORY_LABELS = { weapon:'武器', armor:'防具', shield:'盾', cloak:'マント', accessory:'装飾品' };
@@ -16,12 +16,13 @@ export function dropRefreshSiteInfo(data, dungeonId) {
   if (!dropRefreshActive(data) || !node || node.pending) return null;
   const star = siteRank(data,node);
   const pool = dropRefreshPool(data,star);
+  const rush = rarityFirstActive(data) && bossRushCommon(data,node);
   const totals = new Map();
   for (const { category, weight } of pool) totals.set(category, (totals.get(category) ?? 0) + weight);
   const sum = [...totals.values()].reduce((a,b) => a+b,0);
   return {
     star,
-    ...(rarityFirstActive(data)?{ordinaryRange:data.balance.loot_refresh.rarityFirst.normalBattleWeights.map((w,i)=>w>0?i+2:null).filter(Boolean)}:{}),
+    ...(rush?{rush}:rarityFirstActive(data)?{ordinaryRange:data.balance.loot_refresh.rarityFirst.normalBattleWeights.map((w,i)=>w>0?i+2:null).filter(Boolean)}:{}),
     categories: [...totals].map(([key,value]) => ({ label:CATEGORY_LABELS[key], rate:value/sum })),
   };
 }
@@ -134,6 +135,7 @@ export function showSiteDropRates(info, data) {
     el('p',{},`入手装備：★${info.star} ／ 共通装備の内訳（探索香なし）：`,
       info.categories.map(({label,rate})=>label+fmtRate(rate)).join('・'),
       info.ordinaryRange?.length?` ／ 通常戦：${info.ordinaryRange[0]}〜${info.ordinaryRange.at(-1)}点`:null),
+    info.rush?el('p',{},`連戦の追加報酬は中ボス戦で共通装備${info.rush.midboss}点、ボス戦で${info.rush.boss}点。探索香が有効です。`):null,
     cfg&&info.ordinaryRange?.length?el('p',{},'ボス等の取り巻き：通常敵 '+fmtRate(cfg.equipmentChance.normal)+'・強敵 '+fmtRate(cfg.equipmentChance.strong)+'（敵別抽選）'):null,
     cfg&&data&&rarityFirstActive(data)?el('p',{},'中ボス：固有抽選外れで共通装備。ボス・賞金首：共通装備に固有装備を追加抽選。'):null,
     powder?el('p',{},'エンチャント粉（戦闘単位・最上位分類1回）：通常 '+powder.normal+'／強敵 '+powder.strong+'／中ボス '+powder.midboss+'／ボス '+powder.boss+'／賞金首 '+powder.bounty):null);

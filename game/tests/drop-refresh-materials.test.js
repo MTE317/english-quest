@@ -32,8 +32,8 @@ test('魔素は地点の★と敵分類に従い、役割別の確率で独立�
     assert.deepEqual(dropRefreshMaterialCandidates(data, enemy.monsterId, 3, role)[0],
       { id: 'mana_star_3', chance, min: count, max: count });
   }
-  assert.strictEqual(data.materials.get('mana_star_10').name, '魔素 ★10');
-  assert.throws(() => rollDropRefreshMaterials(data, {}, 11, 'normal', () => 0), /報酬が未定義/);
+  assert.strictEqual(data.materials.get('mana_star_12').name, '魔素 ★12');
+  assert.throws(() => rollDropRefreshMaterials(data, {}, 13, 'normal', () => 0), /報酬が未定義/);
 });
 
 test('エッセンスは敵系統・地点等級、粉は戦闘単位、強化石は直接落ちない', () => {

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {alchemyCatalog,alchemyGrade,putAlchemyEffect,alchemyEffect,tickAlchemyEffects,stochasticExtra,rewardForAlchemyRun,selectAlchemyExpedition,applyAlchemyExpedition,monsterLurePatternWeight,installAlchemyV2} from '../js/alchemy-v2.js';
-test('新調合マスター：全651件、公開候補456件、重複なし、同★素材・新等級',()=>{
- for(const [max,expected] of [[10,651],[7,456]]){
+test('新調合マスター：全781件、過去の公開範囲を含む、重複なし、同★素材・新等級',()=>{
+ for(const [max,expected] of [[12,781],[10,651],[7,456]]){
   const {items,recipes}=alchemyCatalog(max);
   assert.equal(items.length,expected);assert.equal(recipes.length,expected);
   assert.equal(new Set(items.map(i=>i.id)).size,expected);
@@ -13,7 +13,7 @@ test('新調合マスター：全651件、公開候補456件、重複なし、�
    assert.match(r.materials,new RegExp('^mana_star_'+i.alchemyV2.star+':'));
    if(r.materials.includes('essence'))assert.match(r.materials,new RegExp('_'+alchemyGrade(i.alchemyV2.star)+':1$'));
    assert.ok(Number(r.qty)>0);
-   const combatPrices=[600,1200,2400,3600,6000,7500,10500,15000,21000,30000];
+   const combatPrices=[600,1200,2400,3600,6000,7500,10500,15000,21000,30000,40000,50000];
    const support=['alchemy_search','alchemy_reward','alchemy_encounter'].includes(i.effect);
    assert.equal(r.gold,i.id==='return_feather'?10000:combatPrices[i.alchemyV2.star-1]/(support?2:1),i.id);
   }
@@ -23,7 +23,7 @@ test('新調合マスター：全651件、公開候補456件、重複なし、�
  assert.equal(items.find(i=>i.id==='reward_mana_1').value,50);
  assert.equal(recipes.find(r=>r.result==='search_precise_6').materials,'mana_star_6:5|essence_v2_any_3:1');
  assert.equal(recipes.find(r=>r.result==='buff_mnd_7').gold,10500);
- assert.equal(items.filter(i=>i.effect==='resist_elem_all').length,120);
+ assert.equal(items.filter(i=>i.effect==='resist_elem_all').length,144);
  assert.ok(items.filter(i=>i.effect==='resist_status_all').every(i=>i.value<100));
 });
 test('同一薬の重複・持続・下位薬での延長禁止',()=>{

@@ -306,7 +306,10 @@ function armorCohort(data, def, stat, star) {
 function rarityFirstPerformance(data,gear,def,base,fixed) {
   const star=def.star;
   const tier=equipmentTier(data,star);
-  const next=equipmentTier(data,star+1);
+  // ★12の強化には直前の増分を継続。装備・必要Lvには存在しない★を作らない。
+  const last=star===12;
+  const adjacent=equipmentTier(data,last?star-1:star+1);
+  const target=(from,other)=>last ? from+Math.max(0,from-other) : other;
   const config=data.balance.loot_refresh.rarityFirst;
   const rule=(key,fallback)=>Number.isFinite(gear[key])?gear[key]:fallback;
   const pos=rule('dropRarityFill',0) + (gear.enh??0)*rule('dropRarityEnhance',config?.enhanceGapPerLevel??0);
@@ -319,22 +322,26 @@ function rarityFirstPerformance(data,gear,def,base,fixed) {
       const ref=star===1?rule('dropRarityStarOneBase',config?.starOneWeaponBase??tier.weaponBase):tier.weaponBase;
       const authored=def.weaponBase??tier.weaponBase;
       if(!def.introEquipmentDefinition)value*= (authored+ref-tier.weaponBase)/authored;
-      from=ref;to=next.weaponBase;
+      from=ref;to=target(from,adjacent.weaponBase);
     } else if(key==='spell'||key==='scytheSpell'){
-      from=spell(tier);to=spell(next);
+      from=spell(tier);to=target(from,spell(adjacent));
     } else if(accessory&&(accessory.stat===key||def.introEquipmentDefinition?.decor)){
       from=accessory.base;
       const profile=data.balance.accessory_enhancement[def.kind];
-      to=profile.base[star];
+      to=target(from,profile.base[last?star-2:star]);
       if(!to&&star===7)to=from+Math.max(0,from-(profile.base[star-2]??from));
       if(!def.introEquipmentDefinition?.decor) value=resistant?Math.max(1,Math.floor(from*accessory.rule.resistanceStatMultiplier)):from;
       // 旧個体は従来どおり。第2世代の装飾だけ、個体に保存された銘柄係数を使う。
       if(!def.introEquipmentDefinition?.decor) value *= rule('dropLineupAccessoryMultiplier',1);
     } else if(def.slot==='shield'||def.introEquipmentDefinition?.decor||!def.armorBaseStatsV1){
-      from=tier.armorBase;to=next.armorBase;
+      from=tier.armorBase;to=target(from,adjacent.armorBase);
     } else {
-      from=armorCohort(data,def,key,star);to=armorCohort(data,def,key,star+1);
-      if(!to&&star===7&&from>0)to=from+Math.max(0,from-(armorCohort(data,def,key,star-1)||from));
+      // ★7は既存個体・再入手品ともに公開時の★6→7の差を維持する。
+      from=armorCohort(data,def,key,star);
+      if(star===7||last){
+        const previous=armorCohort(data,def,key,star-1)||from;
+        to=from+Math.max(0,from-previous);
+      }else to=armorCohort(data,def,key,star+1);
     }
     const gap=from>0&&to>from ? value*(to-from)/from : 0;
     return [key,ceilEquipmentValue(value+gap*pos)];

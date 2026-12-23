@@ -2,7 +2,7 @@ import {essenceRefreshActive,essenceGrade,essenceGradeId,installEssenceGrades} f
 import { STAR_STONES, starStoneActive } from './workshop-materials.js?v=difficulty-equipment-1';
 import { materialCandidates, rollMonsterMaterials } from './monster-material-drops.js?v=difficulty-equipment-1';
 
-export const DROP_REFRESH_MAX_STAR = 10;
+export const DROP_REFRESH_MAX_STAR = 12;
 export const manaMaterialId = star => `mana_star_${star}`;
 const DEFAULT_COUNTS = Object.freeze({ normal: 1, strong: 2, midboss: 3, boss: 5, bounty: 5 });
 const RANKED_INGREDIENT = /^★(\d+)以上の(?:通常|まれな|ボス)素材(?:（.+?）)?:(\d+)$/;
@@ -13,8 +13,8 @@ function manaAlchemyIngredients(data, recipe) {
   const amounts = new Map();
   const parts=String(recipe.materials ?? '').split('|').filter(Boolean);
   if(essenceRefreshActive(data)){
-    // 既存の供給対象外（★11以上）は引き続き非公開。
-    if(parts.some(part=>Number((BASIC_INGREDIENT.exec(part)??RANKED_INGREDIENT.exec(part))?.[1])>DROP_REFRESH_MAX_STAR))return null;
+    // 旧調合の公開範囲は★10まで。★11以降は新調合のレシピだけを使う。
+    if(parts.some(part=>Number((BASIC_INGREDIENT.exec(part)??RANKED_INGREDIENT.exec(part))?.[1])>10))return null;
     const stages=parts.map(part=>data.essenceDefs.get(/^([a-z0-9_]+):\d+$/.exec(part)?.[1])?.essenceStage).filter(Boolean);
     if(stages.length){
       const stage=Math.max(...stages);
@@ -27,7 +27,7 @@ function manaAlchemyIngredients(data, recipe) {
     const mat = data.materials.get(exact?.[1]);
     const star = rankMatch ? Number(rankMatch[1]) : mat?.sourceMonster ? mat.rank : null;
     const id = star ? manaMaterialId(star) : exact?.[1];
-    if (star && !data.materials.has(id)) return null; // ★11以上など、今回の供給対象外
+    if (star && !data.materials.has(id)) return null; // 供給対象外
     if (!id) throw new Error('魔素へ置換できない調合素材：' + part);
     const count = Number((rankMatch ?? exact)[2]);
     amounts.set(id, (amounts.get(id) ?? 0) + count);

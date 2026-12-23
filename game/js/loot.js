@@ -9,7 +9,7 @@ import { rarityFirstForRun } from './rarity-first.js?v=ultimate-rarity-2';
 import { rollRarityCrystals } from './rarity-items.js?v=affix-transfer-1';
 import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=frostoria-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-release-1';
-import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=equipment-catalog-1';
+import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=equipment-catalog-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=ultimate-rarity-2';
 import { savedRareMultiplier, rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
@@ -266,7 +266,8 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     gold += goldForEnemy(data, dungeonId, e, rng, route);
     for (const m of materialsForEnemy(data, dungeonId, e, rng, materialBonus, ruleSnapshot)) mats[m.id] = (mats[m.id] ?? 0) + m.count;
   }
-  if (dropRefreshActive(data) && data.worldRoutes?.nodes.some(node=>node.id===dungeonId)) {
+  const site = dropRefreshActive(data) && data.worldRoutes?.nodes.find(node=>node.id===dungeonId);
+  if (site) {
     const star=data.dungeons.get(dungeonId).rank;
     if(essenceRefreshActive(data)&&enemies.length) mats.enchant_powder=refreshBattlePowder(data,enemies.map(e=>dropRefreshRole(data,e)));
     const reward=rewardForAlchemyRun(ruleSnapshot,star);
@@ -297,6 +298,12 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     if (special?.rare.reward==='crystal') addRareCrystals(star,mats,rng);
     if (special?.rare.reward==='equipment') {
       gear.push(...rollRareGear(data,game,star,rng,weight,generations,rareRewards(star).weights));
+    }
+    const rush=ranked && !ordinary && bossRushCommon(data,site);
+    if (rush && rush.star===star) {
+      const roles=enemies.map(enemy=>dropRefreshRole(data,enemy));
+      const count=roles.includes('boss') ? rush.boss : roles.includes('midboss') ? rush.midboss : 0;
+      if(count)gear.push(...rollOrdinaryBattleGear(data,game,star,rng,weight,generations,count));
     }
     return {gold,materials:Object.entries(mats).map(([id,count])=>({id,count})),gear};
   }
