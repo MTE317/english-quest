@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../verification/job-material-fixture.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createBattle, makeEnemy, nextTurn, prepareQuizAction, resolvePending, setPending } from '../js/battle.js';
@@ -16,6 +17,7 @@ function play({neutralStep=false,talent=false,seed=2027,evasion=0,seq=['A01','A0
  const data=neutralStep?{...rules,skills:without}:rules;
  const game=createNewGame(data,defaultPartySpecs(data)),m=game.party[0];
  game.unlockedJobs.push('samurai');game.gold=30000;m.equip={};
+ supplyJobMaterials(data,game,0,'samurai');
  changeJob(data,game,0,'samurai');m.lv=35;m.ap=1000;
  m.equip.weapon=makeGear(game,[...data.equipment.values()].find(e=>e.kind==='katana'&&e.star===3).id);
  m.loadout={actions:[],passives:[],ultimate:null};

@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../job-material-fixture.mjs';
 // Dedicated isolated fixtures, not natural progression and not player saves.
 // Probe native menu legality and resolver, then require observed effect evidence.
 import assert from 'node:assert/strict';
@@ -11,7 +12,7 @@ import { changeJob,equipBlock,equipSkill,jobSkills,learnBlock,learnSkill,learned
 
 const data=await loadLiveData();
 const all=[...data.skills.values()].filter(s=>s.skillRefreshVersion);
-assert.equal(all.length,849);
+assert.equal(all.length,850);
 const only=process.argv[2]?.split(',')??[];
 const extra=process.env.EQ13_PASSIVE_CONTEXTS;
 const supplemental=['1','2','3','4','5','6'].includes(extra);
@@ -24,9 +25,10 @@ function setup(skill,level,{boss=false,seed=41}={}){
   g.gold=100000;
   if(m.job!==skill.job){
     for(const k of Object.keys(m.equip))m.equip[k]=null;
+    supplyJobMaterials(data,g,actor,skill.job);
     changeJob(data,g,actor,skill.job);
   }
-  m.lv=35;m.ap=12000;
+  m.lv=35;m.ap=100000; // 現行の全強化・奥義習得を含む単体検証用。
   const job=data.jobsById.get(skill.job);
   const need=(skill.id==='V2-gladiator-A09'||extra==='6'&&['V2-gladiator-P03','V2-gladiator-P06'].includes(skill.id))?'sword':skill.effect.weapons?.[0]??job.startWeapon;
   delete m.equip.offhand; m.equip.weapon=null;
@@ -51,6 +53,7 @@ function setup(skill,level,{boss=false,seed=41}={}){
     }[skill.id];
     if(inherited){
       const learn=data.skills.get(inherited), equip=structuredClone(m.equip);
+      supplyJobMaterials(data,g,actor,learn.job);
       changeJob(data,g,actor,learn.job);
       if(!learnBlock(data,m,learn))learnSkill(data,m,learn.id);
       if(!m.learned.includes(learn.id))return {error:'could not learn legally inherited fixture skill'};
@@ -233,6 +236,7 @@ function conditionContext(p,kind){
   const a=p.b.allies[actor],e=p.b.enemies[0];
   const targetStatus=id=>{e.statuses[id]={turns:3,n:1,actor};};
   if(kind==='context'){
+    if(id==='V2-thief-P09')e.lastOpportunityRound=p.b.round;
     for(const r of [...rules.condition_damage??[],...rules.condition_target_crit??[]]){
       if(r.when==='target_def_down')e.debuffs.def=[.25,3];
       if(r.when==='target_def_buff')e.buffs.def=[.25,3];
@@ -448,6 +452,8 @@ function passive(f){
       'V2-warrior_monk-P01':[['A01','A02','A01'],['A02','A04','A02']],
       ...extra==='6'?{}:{'V2-warrior_monk-P05':[['A02','A01'],['A04','A02']]},
       'V2-onmyoji-P01':[['A01','A02','A01'],['A02','A01','A02']],
+      'V2-beastmaster-P05':[['A01','A03'],['A01','A04'],['A01','A09']],
+      'V2-sword_saint-P02':[['A01','A01']],
       'V2-sword_saint-P01':[['A01','A01','A01']],
       'V2-sword_saint-P03':[['A01','A01','A01']],
       'V2-sword_saint-P05':[['A01','A01','A01']],
@@ -484,7 +490,8 @@ function passive(f){
           p.skill=s;
           const r=active(p,false);
           if(!r.effect||r.effect.blocked)return null;
-          outputs.push({events:r.effect.events,mp:r.effect.mp,mechanics:read(p).mechanics,health:extra==='5'?p.g.party.map(m=>m.hp):undefined});
+          outputs.push({events:r.effect.events,mp:r.effect.mp,
+            fear:special==='V2-beastmaster-P05'?p.b.enemies.map(e=>Boolean(e.statuses.fear)):undefined,mechanics:read(p).mechanics,health:extra==='5'?p.g.party.map(m=>m.hp):undefined});
         }
         return outputs;
       };

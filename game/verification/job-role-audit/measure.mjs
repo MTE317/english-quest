@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../job-material-fixture.mjs';
 // Public-rule discrete audit. The earlier all50-loadout supplies only its pairing and action-target helpers.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -18,12 +19,12 @@ assert(['before','released'].includes(profile));
 const published=profile==='released';
 const data=await loadLiveData({publishEquipment:published});
 assert.equal(data.skillRefresh?.version,15);
-assert.equal([...data.skills.values()].filter(s=>s.skillRefreshVersion).length,849);
-assert.equal(data.worldRoutes.encounterRevision,'world-enemy-v2');
+assert.equal([...data.skills.values()].filter(s=>s.skillRefreshVersion).length,850);
+assert.equal(data.worldRoutes.encounterRevision,'world-enemy-v4');
 assert.equal(currentEnemyTacticsRevision,7);
 assert.equal(data.balance.equipment_weight?.enabled,published);
 assert.equal(Boolean(data.introEquipmentTrial?.enabled),published);
-if(published)assert(data.introEquipmentTrial?.maxStar===7&&data.introEquipmentTrial.decor);
+if(published)assert(data.introEquipmentTrial?.maxStar===12&&data.introEquipmentTrial.decor);
 const jobs=data.jobs;
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 assert(fresh().skillRefreshVersion===15);
@@ -162,6 +163,7 @@ function fixture(id,cfg){
  for(const [i,m] of g.party.entries()){
   const j=i===slot?id:roster[i];
   m.equip=Object.fromEntries(Object.keys(m.equip).map(k=>[k,null]));
+  supplyJobMaterials(data,g,i,j);
   if(m.job!==j)changeJob(data,g,i,j);
   m.lv=cfg.level;m.ap=cfg.ap;
   outfit(g,m,cfg);skillsFor(m,i);m.hp=maxHp(data,m);m.mp=maxMp(data,m);

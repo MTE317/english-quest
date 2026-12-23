@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../verification/job-material-fixture.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createBattle,makeEnemy,skillMp } from '../js/battle.js';
@@ -12,6 +13,7 @@ const d=await loadLiveData();
 function fixture(id){
  const s=d.skills.get(id),g=createNewGame(d,defaultPartySpecs(d)),m=g.party[0];
  g.unlockedJobs.push(s.job);g.gold=30000;m.equip={};
+ supplyJobMaterials(d,g,0,s.job);
  changeJob(d,g,0,s.job);m.lv=35;m.ap=500;
  m.loadout={actions:[],passives:[],ultimate:null};
  learnSkill(d,m,id);equipSkill(d,m,id);

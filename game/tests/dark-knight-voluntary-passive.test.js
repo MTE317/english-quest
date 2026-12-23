@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../verification/job-material-fixture.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { actionOptions,createBattle,makeEnemy,nextTurn,resolvePending,setPending } from '../js/battle.js';
@@ -10,6 +11,7 @@ const data=await loadLiveData();
 function attack({withPassive,skill=false,atCost=false}){
  const g=createNewGame(data,defaultPartySpecs(data)),m=g.party[0];
  g.unlockedJobs.push('dark_knight');g.gold=30000;m.equip={};
+ supplyJobMaterials(data,g,0,'dark_knight');
  changeJob(data,g,0,'dark_knight');m.lv=35;m.ap=500;
  const weapon=[...data.equipment.values()].find(e=>e.kind==='greatsword'&&e.star===3);
  const gear=makeGear(g,weapon.id,{rarity:'common'});

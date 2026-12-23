@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../verification/job-material-fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -75,6 +76,7 @@ test('転職後に現職スキルを優先すると所持済みの対応武器�
     grantArenaJobs(live, game, tier.id);
     if (tier.jobs.includes('bounty_hunter')) break;
   }
+  supplyJobMaterials(live, game, 0, 'bounty_hunter');
   changeJob(live, game, 0, 'bounty_hunter');
   learnAndEquipSkill(live, member, bounty.id);
   const dagger = member.equip.weapon;

@@ -35,6 +35,7 @@ V2-bard-P04,bard,支える声,1,not-tested,effect-observed,native skill sequence
 V2-bard-P04,bard,支える声,5,not-tested,effect-observed,native skill sequence A04/attack,41
 V2-beastmaster-P04,beastmaster,庇護の訓練,1,not-tested,effect-observed,matched actual enemy hit: magic,41
 V2-beastmaster-P04,beastmaster,庇護の訓練,5,not-tested,effect-observed,matched actual enemy hit: magic,41
+V2-beastmaster-P05,beastmaster,威嚇連携,1,not-tested,effect-observed,native skill sequence A01/A03,10009
 V2-beastmaster-P06,beastmaster,共闘の心得,1,not-tested,effect-observed,native skill sequence A01/attack,41
 V2-beastmaster-P06,beastmaster,共闘の心得,5,not-tested,effect-observed,native skill sequence A01/attack,41
 V2-beastmaster-P07,beastmaster,鞭術の心得,1,not-tested,effect-observed,native skill sequence V2-overlord-A06,41
@@ -125,6 +126,8 @@ V2-knight-P05,knight,不屈,1,not-tested,effect-observed,matched actual enemy hi
 V2-knight-P05,knight,不屈,5,not-tested,effect-observed,matched actual enemy hit: lethal,41
 V2-knight-P06,knight,大盾の心得,1,not-tested,effect-observed,matched actual enemy hit: physical,41
 V2-knight-P06,knight,大盾の心得,5,not-tested,effect-observed,matched actual enemy hit: physical,41
+V2-machinist-P02,machinist,重鎚の心得,1,not-tested,effect-observed,V2-machinist-A05,206139
+V2-machinist-P02,machinist,重鎚の心得,5,not-tested,effect-observed,V2-machinist-A05,206139
 V2-monk-P01,monk,連携,1,not-tested,effect-observed,native skill sequence A01/A02/A01,41
 V2-monk-P01,monk,連携,5,not-tested,effect-observed,native skill sequence A01/A02/A01,41
 V2-monk-P03,monk,逆境の闘気,1,not-tested,effect-observed,matched normal attack under context,41
@@ -198,6 +201,8 @@ V2-strategist-P05,strategist,指揮官の備え,1,not-tested,effect-observed,act
 V2-strategist-P05,strategist,指揮官の備え,5,not-tested,effect-observed,actual first-round speed order near breakpoint,41
 V2-sword_saint-P01,sword_saint,継続の刃,1,not-tested,effect-observed,native skill sequence A01/A01/A01,41
 V2-sword_saint-P01,sword_saint,継続の刃,5,not-tested,effect-observed,native skill sequence A01/A01/A01,41
+V2-sword_saint-P02,sword_saint,剣の修練,1,not-tested,effect-observed,native skill sequence A01/A01,41
+V2-sword_saint-P02,sword_saint,剣の修練,5,not-tested,effect-observed,native skill sequence A01/A01,41
 V2-sword_saint-P03,sword_saint,省力の型,1,not-tested,effect-observed,native skill sequence A01/A01/A01,41
 V2-sword_saint-P03,sword_saint,省力の型,5,not-tested,effect-observed,native skill sequence A01/A01/A01,41
 V2-sword_saint-P05,sword_saint,備えの残心,1,not-tested,effect-observed,native skill sequence A01/A01/A01,41
@@ -211,6 +216,8 @@ V2-thief-P03,thief,薄闇の利,5,not-tested,effect-observed,V2-thief-A07,930217
 V2-thief-P06,thief,毒の刃,1,not-tested,effect-observed,matched normal attack under context,606507
 V2-thief-P06,thief,毒の刃,5,not-tested,effect-observed,matched normal attack under context,606507
 V2-thief-P07,thief,二刀流（短剣）,1,not-tested,effect-observed,equip transaction and native offhand damage,41
+V2-thief-P09,thief,短剣術の心得,1,not-tested,effect-observed,matched normal attack under context,41
+V2-thief-P09,thief,短剣術の心得,5,not-tested,effect-observed,matched normal attack under context,41
 V2-warrior-P03,warrior,手堅い攻め,1,not-tested,effect-observed,matched normal attack under context,41
 V2-warrior-P03,warrior,手堅い攻め,5,not-tested,effect-observed,matched normal attack under context,41
 V2-warrior-P04,warrior,突破の心得,1,not-tested,effect-observed,matched normal attack under context,41

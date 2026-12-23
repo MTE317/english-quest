@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../verification/job-material-fixture.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { actionOptions, createBattle, makeEnemy, nextTurn, resolvePending, setPending } from '../js/battle.js';
@@ -10,6 +11,7 @@ const data=await loadLiveData();
 function fixture({id,weapon='greatsword',hit=false,skill=false,maximum=false}={}){
  const game=createNewGame(data,defaultPartySpecs(data)),m=game.party[0];
  game.unlockedJobs.push('berserker');game.gold=30000;m.equip={};
+ supplyJobMaterials(data,game,0,'berserker');
  changeJob(data,game,0,'berserker');m.lv=35;m.ap=3000;
  const candidates=[...data.equipment.values()].filter(e=>e.kind===weapon&&e.star===3);
  const gear=candidates.map(e=>makeGear(game,e.id,{rarity:'common'})).find(x=>canEquip(data,m,'weapon',x).ok);

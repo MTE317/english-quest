@@ -11,6 +11,8 @@ import {
   calendarOf,
 } from '../town.js?v=gear12-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=gear12-1';
+import { jobPaymentView } from '../ui/job-materials-view.js?v=temple-1';
+import { jobMaterials } from '../job-materials.js?v=temple-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=crystal-reforge-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
@@ -50,6 +52,12 @@ const pageParams = new URLSearchParams(window.location.search);
 const guildAliases = new Set(['inn', 'catalog', 'achievements']);
 const facilityParam = pageParams.get('facility');
 if (facilityParam === 'items' && ['buy','sell','alchemy','essence'].includes(pageParams.get('tab'))) itemShopSelection.mode = pageParams.get('tab');
+const returnMember = Number(pageParams.get('member'));
+const returnJob = pageParams.get('job');
+if (facilityParam === 'temple' && Number.isSafeInteger(returnMember) && returnJob) {
+  templeMember = returnMember;
+  templeJob = returnJob;
+}
 const initialTempleTab = pageParams.get('tab');
 let templeTab = facilityParam === 'temple' && ['jobs','unlock'].includes(initialTempleTab)
   ? initialTempleTab : 'jobs';
@@ -158,7 +166,12 @@ function guild() {
 
 function items() {
   const g = session.game;
-  return [itemShopWithWorkbench(data, g, itemShopSelection, act)];
+  const member = g.party[returnMember];
+  const job = data.jobsById.get(returnJob);
+  const back = member && job ? el('a', { class: 'btn',
+    href: 'index.html?facility=temple&member=' + returnMember + '&job=' + encodeURIComponent(job.id) + '#job-payment' },
+    '← 神殿に戻る（' + member.name + '・' + job.name + '）') : null;
+  return [back, itemShopWithWorkbench(data, g, itemShopSelection, act)];
 }
 
 function temple() {
@@ -206,7 +219,27 @@ function temple() {
     job.id === member.job ? el('span', { class: 'shop-slot-count' }, '現在のジョブ') : null)));
   const levelWarnings = !current && selected ? jobChangeEquipmentLevelWarnings(data, member) : [];
   const levelWarning = levelWarnings.length ? `必要Lvに達していないため、転職後は次の装備を付け直せません：${levelWarnings.map(({name,required})=>`${name}（Lv${required}）`).join('、')}` : '';
-  const detail = selected ? el('section', { class: 'shop-detail temple-job-detail', 'aria-label': '選んだジョブ' },
+  const choice = {};
+  const submit = el('button', { class: 'primary', disabled: current || g.gold < fee, onclick: () => {
+    const index = templeMember;
+    const payment = jobMaterials(data, g, member, selected.id, choice);
+    const costs = [feeLabel, ...(payment?.selected ?? []).map(m => m.name + '×' + m.need)].join('、');
+    if (!confirm(`${member.name}を${selected.name}に転職しますか？（${costs}）\n全装備を外して固定枠を解除し、新しいジョブのおまかせ装備を実行します。${levelWarning ? '\n'+levelWarning : ''}`)) return;
+    act(gg => {
+      const paid = changeJobAndRecommend(data, gg, index, selected.id, choice);
+      const changed = gg.party[index];
+      const weight = equipmentWeight(data, changed);
+      const ids = [...(changed.loadout?.actions ?? []), ...(changed.loadout?.passives ?? []), ...equippedUltimateIds(changed)].filter(Boolean);
+      const blocked = [...new Set(ids)].map(id => data.skills.get(id)).filter(skill => skill && skillWeaponBlock(data, changed, skill)).map(skill => skill.name);
+      return [`${member.name}は${selected.name}になった${paid ? `（-${costs}）` : ''}。装備を自動で変更しました。`,
+        weight ? `装備重量：${weightLabel(weight)}` : '', blocked.length ? `装備条件を満たさない技能：${blocked.join('、')}` : ''].filter(Boolean);
+    });
+  } }, current ? '現在のジョブ' : `このジョブに転職する（${feeLabel}）`);
+  const exchangeUrl = 'index.html?facility=items&tab=essence&member=' + templeMember + '&job=' + encodeURIComponent(templeJob);
+  const paymentView = !current && selected
+    ? jobPaymentView(data, g, member, selected.id, fee, exchangeUrl, submit, choice) : null;
+  if (choice.manaId) submit.textContent = 'このジョブに転職する（' + feeLabel + '＋素材）';
+  const detail = selected ? el('section', { id: 'job-payment', class: 'shop-detail temple-job-detail', 'aria-label': '選んだジョブ' },
     el('header', {}, templeJobIcon(selected), el('h2', {}, selected.name)),
     el('p', { class: 'shop-description' }, selected.role),
     jobSpecialtyView(data, selected),
@@ -215,24 +248,13 @@ function temple() {
     el('p', { class: 'small' }, `残りAP（全ジョブ共通）：${availableAp(data, member)}`),
     !current ? el('p', { class: 'small muted' }, '転職時にすべての装備を外し、装備枠の固定を解除して、新しいジョブに適した装備へ自動で変更します。') : null,
     levelWarning ? el('p', { class: 'small' }, levelWarning) : null,
-    el('button', { class: 'primary', disabled: current || g.gold < fee, onclick: () => {
-      const index = templeMember;
-      if (!confirm(`${member.name}を${selected.name}に転職しますか？（${feeLabel}）\n全装備を外して固定枠を解除し、新しいジョブのおまかせ装備を実行します。${levelWarning ? '\n'+levelWarning : ''}`)) return;
-      act(gg => {
-        const paid = changeJobAndRecommend(data, gg, index, selected.id);
-        const changed = gg.party[index];
-        const weight = equipmentWeight(data, changed);
-        const ids = [...(changed.loadout?.actions ?? []), ...(changed.loadout?.passives ?? []), ...equippedUltimateIds(changed)].filter(Boolean);
-        const blocked = [...new Set(ids)].map(id => data.skills.get(id)).filter(skill => skill && skillWeaponBlock(data, changed, skill)).map(skill => skill.name);
-        return [`${member.name}は${selected.name}になった${paid ? `（-${paid} G）` : ''}。装備を自動で変更しました。`,
-          weight ? `装備重量：${weightLabel(weight)}` : '', blocked.length ? `装備条件を満たさない技能：${blocked.join('、')}` : ''].filter(Boolean);
-      });
-    } }, current ? '現在のジョブ' : `このジョブに転職する（${feeLabel}）`),
+    paymentView,
+    submit,
     g.gold < fee ? el('p', { class: 'error small' }, '転職に必要なゴールドが足りません。') : null) : null;
   return [switcher,
     el('h2', {}, '転職する仲間'),
     chooseMember,
-    el('p', { class: 'muted small' }, '仲間ごとに初回だけ転職料がかかります。転職時は装備を自動で組み直し、習得スキル・セット済みスキル・APは残ります。'),
+    el('p', { class: 'muted small' }, '初めて就く職は仲間ごとに500 G。闘技場で解放した職には魔素とエッセンスも必要です。経験済みの職は無料です。転職時は装備を自動で組み直し、習得スキル・セット済みスキル・APは残ります。'),
     el('div', { class: 'shop-layout temple-job-layout' }, grid, detail),
   ];
 }
@@ -322,6 +344,7 @@ function refresh() {
     }
     data = await loadGameData();
     refresh();
+    if (location.hash === '#job-payment') document.getElementById('job-payment')?.scrollIntoView({block:'nearest'});
     window.addEventListener('pageshow', (event) => {
       if (!event.persisted) return;
       session.load();

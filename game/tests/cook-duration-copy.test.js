@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../verification/job-material-fixture.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { actionOptions, createBattle, makeEnemy, nextTurn, resolvePending, setPending } from '../js/battle.js';
@@ -10,6 +11,7 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 const data=await loadLiveData();
 function fixture(){
  const g=createNewGame(data,defaultPartySpecs(data));g.unlockedJobs.push('cook');g.gold=30000;
+ supplyJobMaterials(data,g,0,'cook');
  const m=g.party[0]; m.equip={};changeJob(data,g,0,'cook');m.lv=35;m.ap=3000;
  const b=createBattle(data,g,{enemies:[makeEnemy(data,'slime')],seed:123});
  const add=(suffix,lv)=>{

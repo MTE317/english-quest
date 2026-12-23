@@ -11,7 +11,7 @@ p.add_argument('--select',action='store_true')
 a=p.parse_args()
 with open(a.ledger,encoding='utf-8',newline='') as f:
     ledger={r['id']:r for r in csv.DictReader(f)}
-assert len(ledger)==849
+assert len(ledger)==850
 eligible={k for k,r in ledger.items() if r['kind']=='passive' and not r['focusedLv1'] and (
   r['Lv1']!='effect-observed' or r['maxLevelResult']!='effect-observed')}
 if a.select:

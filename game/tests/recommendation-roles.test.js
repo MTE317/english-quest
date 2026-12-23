@@ -1,3 +1,4 @@
+import { supplyJobMaterials } from '../verification/job-material-fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
@@ -17,6 +18,7 @@ function fixture(job) {
   member.lv=55;
   member.ap=500;
   member.equip=Object.fromEntries(SLOTS.map(slot=>[slot,null]));
+  supplyJobMaterials(data,game,0,job);
   if(job!==member.job) changeJob(data,game,0,job);
   return {game,member};
 }
