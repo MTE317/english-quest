@@ -16,6 +16,12 @@ export function expeditionScene(dungeonId, challenge) {
 
 // 戦闘背景だけを個別化し、出発・勝利画面や旧ダンジョンは従来の風景を保つ。
 const battleScenery = {
+  map10_hall_of_echoes: 'map10-hall-of-echoes',
+  map10_frozen_lake: 'map10-frozen-lake',
+  map10_black_chapel: 'map10-black-chapel',
+  map10_twin_temple: 'map10-twin-temple',
+  map10_fairy_grove: 'map10-fairy-grove',
+  map10_sword_palace: 'map10-sword-palace',
   map9_drift_beach: 'map9-drift-beach',
   map9_tidal_canal: 'map9-tidal-canal',
   map9_sky_isles: 'map9-sky-isles',

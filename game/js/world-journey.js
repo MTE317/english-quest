@@ -138,7 +138,7 @@ export function installWorldData(data, config, {append = false} = {}) {
       floors: node.battles, returnPointFloor: 0, bossId: node.bossId, worldKey: node.key, character: '',
       enemyMul: source.enemyMul, incomeMul: source.incomeMul });
     data.dropTables.set(node.id, { ...data.dropTables.get(node.source), dungeonId: node.id });
-    for (const id of [...node.pool, node.bossId, ...Object.values(node.fixedBattles ?? {}).map(b=>b.boss)].filter(Boolean)) {
+    for (const id of [...node.pool, node.bossId, ...Object.values(node.fixedBattles ?? {}).flatMap(b=>[b.boss,b.coBoss])].filter(Boolean)) {
       const monster = data.monsters.get(id);
       monster.dungeons = [...new Set([...monster.dungeons, node.id])];
     }
@@ -150,7 +150,10 @@ export function installWorldData(data, config, {append = false} = {}) {
         || Object.values(node.fixedBattles).some(b=>!data.monsters.get(b.boss)?.isBoss || b.enemies[0]!==b.boss
           || b.enemies.length>5 || b.displayOrder?.length!==b.enemies.length
           || new Set(b.displayOrder).size!==b.enemies.length || b.displayOrder.some(id=>!b.enemies.includes(id))
-          || b.displayOrder[Math.floor((b.enemies.length-1)/2)]!==b.boss || b.enemies.slice(1).some(id=>!data.monsters.has(id)||data.monsters.get(id).isBoss))
+          || b.displayOrder[Math.floor((b.enemies.length-1)/2)]!==b.boss
+          || (b.coBoss != null && (b.boss !== node.bossId || b !== node.fixedBattles[node.battles]
+            || b.enemies.length !== 2 || b.enemies[1] !== b.coBoss || data.monsters.get(b.coBoss)?.role !== 'boss'))
+          || b.enemies.slice(1).some(id=>!data.monsters.has(id)||(data.monsters.get(id).isBoss && id!==b.coBoss)))
         || node.bounties.some(b=>data.monsters.get(b.id)?.role!=='bounty'
           || b.floors.some(f=>!expected.includes(f)||node.fixedBattles[f]))) throw new Error(`戦闘番号の設定が不正です：${node.key}`);
     }
@@ -165,7 +168,7 @@ export function installWorldData(data, config, {append = false} = {}) {
         enemiesPerBattle: fixed ? fixed.enemies.length : section?.formation
           ? Object.entries(section.formation.counts).reduce((mean,[count,weight])=>mean+Number(count)*weight/100,0)
           : (counts[0] + counts[1]) / 2,
-        lastBattleIsBoss: boss, returnPointAfter: false, bossEscorts: fixed ? fixed.enemies.length - 1 : 0,
+        lastBattleIsBoss: boss, returnPointAfter: false, bossEscorts: fixed ? fixed.enemies.length - (fixed.coBoss ? 2 : 1) : 0,
         ...(fixed ? { worldFixedEncounter: structuredClone(fixed) } : {}),
         ...(section ? { worldEncounter: structuredClone(section) } : {}),
         ...(combatScale ? { worldCombatScale: structuredClone(combatScale) } : {}),
