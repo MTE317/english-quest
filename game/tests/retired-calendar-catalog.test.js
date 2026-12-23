@@ -27,9 +27,9 @@ test('固定ラベルと旧CSVで現行・旧遠征のマスターが一致す�
   }
 });
 
-test('通年化済み全481階層の編成・報酬は旧CSV取得時と同一',()=>{
+test('通年化済み全504階層の編成・報酬は旧CSV取得時と同一',()=>{
   const floors=current.dungeonFloors.filter(f=>current.worldRoutes.nodes.some(n=>n.id===f.dungeonId));
-  assert.equal(floors.length,481);
+  assert.equal(floors.length,504);
   const games=[fresh(current),fresh(comparison)];
   for(const row of floors)for(const seed of [192,217]){
     const {dungeonId,floor,lastBattleIsBoss:boss}=row;
