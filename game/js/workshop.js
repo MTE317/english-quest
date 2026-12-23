@@ -566,7 +566,7 @@ export function transferAffix(data, game, sourceUid, key, targetUid, replaced, e
   return `${def.name}に${describeEffect(data, key, gearAffixValue(data, target, def, owner ?? game, key, quote.value))}を移植した。`;
 }
 
-// 表示順と個別再付与の枠を、移植で効果名が変わった後も維持する。
+// 個別再付与や移植で効果名が変わっても表示順を維持する。
 function replaceCommonAffix(target, replaced, { id, value, position }, mul) {
   target.affixes = Object.fromEntries(Object.entries(target.affixes).map(([key, old]) =>
     key === replaced ? [id, value] : [key, old]));
@@ -576,7 +576,7 @@ function replaceCommonAffix(target, replaced, { id, value, position }, mul) {
   target.affixOrigins[id] = 'common';
   if (position !== undefined) (target.affixPositions ??= {})[id] = position;
   (target.affixValueContext ??= {})[id] = { source:'reroll', workshopMultiplier:mul };
-  if (target.rerollAffixKey === replaced) target.rerollAffixKey = id;
+  delete target.rerollAffixKey;
 }
 
 export function reforgeQuote(data, gear, crystalId = '') {
@@ -628,8 +628,6 @@ export function reforge(data, game, gear, rng = Math.random, crystalId) {
 export function singleSlotOptions(data, gear, key) {
   const def = rankedDropDefinition(data, gear);
   if (!def || !Object.hasOwn(gear.affixes, key)) return { reason:'個別再付与の対象外です。' };
-  if (gear.rerollAffixKey != null && gear.rerollAffixKey !== key)
-    return { reason:'枠を変更するには全再付与か再鍛造が必要です。' };
   const kept = Object.keys(gear.affixes).filter(id => id !== key);
   if (!kept.length) return { reason:'1枠の装備は安価な全再付与をお使いください。' };
   const pool = new Set(additionalAffixV2Candidates(data, def, kept).map(row => row.id));
@@ -648,7 +646,6 @@ export function reenchantSlot(data, game, gear, key, materialId, rng = Math.rand
   const next = rollAdditionalAffixV2(data, def, kept, rng, mul, material);
   pay(game, gold, { [ENCHANT_POWDER_ID]:powder, ...(materialId ? { [materialId]:1 } : {}) });
   replaceCommonAffix(gear, key, next, mul);
-  gear.rerollAffixKey = next.id;
   clampEquippedVitals(data, game, gear);
   return def.name + 'の1枠を再付与した。' + describeEffect(data, next.id, next.value);
 }

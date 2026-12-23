@@ -897,7 +897,6 @@ export function workshopView(data, g, act, rng, selection) {
     const insufficient = g.gold < price || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < powder;
     const submit = btn('すべて再抽選する', () => {
       const id = materialSelect.value;
-      if (item.rerollAffixKey && !confirm('全枠を引き直し、個別再付与の枠固定を解除しますか？')) return;
       act(game => enchant(data, game, resolve(game), id, rng()));
     }, insufficient);
     const showPreview = () => {

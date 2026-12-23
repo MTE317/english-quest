@@ -127,6 +127,12 @@ export class SaveStore {
         (data.run.snapshot!=null&&!hasGameShape(data.run.snapshot)))))
         throw new Error('セーブの進み具合または遠征の形式が不正です。');
       restorePackedSnapshot(data);
+      // 遠征を取り消した場合も、旧セーブの個別再付与制限を残さない。
+      for (const game of [data.game, data.run?.snapshot]) {
+        for (const gear of game?.storage?.gear ?? []) delete gear?.rerollAffixKey;
+        for (const member of game?.party ?? [])
+          for (const gear of Object.values(member?.equip ?? {})) delete gear?.rerollAffixKey;
+      }
       this.lastVersion=SAVE_VERSION;
       return {status:'ok',data};
     } catch(e) {

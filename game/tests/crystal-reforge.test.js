@@ -106,7 +106,7 @@ test('敵固有装備を同等級で再鍛造。固定効果と個体を保持�
   assert.equal(restored.game.storage.materials.enchant_powder,undefined);
 });
 
-test('再鍛造画面で不足分・降格・失う効果を確認。戻ると未消費、確定で枠固定と指定を解除', () => {
+test('再鍛造画面で不足分・降格・失う効果を確認。戻ると未消費、確定で旧セーブの制限と指定を解除', () => {
   const {g,item} = setup(.999);
   item.rerollAffixKey = Object.keys(item.affixes)[0];
   g.storage.materials[origin] = 2;

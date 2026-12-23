@@ -203,9 +203,8 @@ export function enchantView({ data, game, item, act, rng, selection, resolve, ge
       const plan = { body, label, cost: options.gold, materials: { [ENCHANT_POWDER_ID]: options.powder } };
       body.push(hint('この枠の種類と数値だけを引き直します。装備の等級と他の枠は変わりません。'));
       addEssence(plan, options);
-      const fixed = '全再付与か再鍛造まで、個別再付与は第' + (index + 1) + '枠に固定されます。';
-      body.push(hint('◆ ' + fixed));
-      if (!item.rerollAffixKey) plan.risk = `「${current.description}」を引き直します。${fixed}`;
+      plan.risk = `第${index + 1}枠の「${current.description}」を引き直します。続けて引くと結果は毎回上書きされます。`;
+      plan.repeat = true;
       plan.apply = (copy, gear) => reenchantSlot(data, copy, gear, key, state.essence, rng());
       return plan;
     }
@@ -260,7 +259,7 @@ export function enchantView({ data, game, item, act, rng, selection, resolve, ge
 
   function full() {
     const plan = { ...prices('full'), body: [], label: '全枠を再付与する', repeat: true,
-      risk: `現在の${count}枠の効果をすべて失い、個別再付与の枠固定も解除されます。続けて引くと結果は毎回上書きされます。`,
+      risk: `現在の${count}枠の効果をすべて失います。続けて引くと結果は毎回上書きされます。`,
       apply: (copy, gear) => enchant(data, copy, gear, state.essence, rng(), state.focus) };
     if (!previous) plan.body.push(hint('装備の等級と枠数を保ち、全枠の効果を引き直します。'), effects());
     addEssence(plan);
@@ -298,7 +297,7 @@ export function enchantView({ data, game, item, act, rng, selection, resolve, ge
         !previous && hint('★・装備名・強化値・固定効果は維持します。'),
         !previous && count > 0 && [el('strong', {}, '失う効果'), effects()],
         q.down > 0 && warning(downgrade || '降格すると枠数も減ります。')],
-      risk: [chance, el('br'), downgrade, '全枠の効果と数値を引き直し、個別再付与の枠固定も解除されます。',
+      risk: [chance, el('br'), downgrade, '全枠の効果と数値を引き直します。',
         count > 0 && [el('br'), '失う効果　' + keys(item).map(key => effect(item, key).description).join(' ／ ')]],
       apply: (copy, gear) => reforge(data, copy, gear, rng(), crystal) };
   }
@@ -368,11 +367,10 @@ export function enchantView({ data, game, item, act, rng, selection, resolve, ge
     hint(starter ? '初期装備はエンチャントできません。' : '現在は0枠です。昇格か再鍛造で枠を増やせます。'),
   keys(item).map((key, i) => {
     const e = effect(item, key);
-    return button([text(i + 1), text(e.label, item.rerollAffixKey === key && el('small', {}, '◆ 再付与枠')),
+    return button([text(i + 1), text(e.label),
       el('b', {}, e.amount ?? '―'), quality(e.rating), text('›')], () => open('value', i),
     { class: 'ec-affix', 'aria-haspopup': 'dialog', 'data-effect': key });
   }),
-  item.rerollAffixKey && hint('◆ 個別再付与はこの枠に固定中。全再付与か再鍛造で解除されます。'),
   !starter && [el('h3', {}, '装備全体の操作'), box('ec-tools', tools.map(([mode, detail, iconId]) =>
     button([spriteIcon(iconId), text(el('b', {}, modes[mode]), el('small', {}, detail))], () => open(mode),
       { 'aria-haspopup': 'dialog', 'data-enchant': mode, disabled: !count && ['full','transfer'].includes(mode) })))],
