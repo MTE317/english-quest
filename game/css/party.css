@@ -369,42 +369,6 @@
 .skill-independent .skill-branch, .skill-independent .skill-branch li { background: none; }
 .skill-independent .skill-branch::before { display: none; }
 
-/* 習得一覧も装備画面と共通のアイコンタイルを使用する。 */
-.skill-learning-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  margin: 20px 0 8px;
-}
-.skill-learning-heading h2 { margin: 0; }
-.skill-learning-ap {
-  padding: 2px 8px;
-  border: 1px solid var(--line);
-  color: var(--accent);
-  font-size: .85rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.skill-learning-catalog { min-width: 0; }
-.skill-learning-catalog .skill-branches {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-}
-.skill-learning-catalog .skill-learning-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 76px), 1fr));
-  gap: 7px;
-  margin: 8px 0 0;
-  padding: 8px;
-  max-height: none;
-  overflow: visible;
-}
-.skill-learning-grid > li { min-width: 0; padding-top: 0; background: none; }
-.skill-learning-grid .shop-slot { height: 100%; }
-.skill-learning-layout > .skill-shop-detail { align-self: start; }
-
 /* 個人画面はスキル・装備・能力の3入口に統一。 */
 .member-main-tabs {
   display: grid;
@@ -419,35 +383,6 @@
   color: #2a1c08;
   font-weight: 700;
 }
-/* 説明を上に、カテゴリは押して開閉する。 */
-.skill-learning-layout { display: block; }
-.skill-loadout-layout { grid-template-columns: minmax(0, 1fr); }
-.skill-learning-catalog .skill-category {
-  min-width: 0;
-  border: 1px solid var(--line);
-  background: #142238;
-}
-.skill-category > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 48px;
-  padding: 8px 12px;
-  color: var(--accent);
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-}
-.skill-category > summary::-webkit-details-marker { display: none; }
-.skill-category > summary::after { content: '+'; font-size: 1.25rem; }
-.skill-category[open] > summary::after { content: '−'; }
-.skill-category[open] > summary { border-bottom: 1px solid var(--line); }
-.skill-learning-catalog .skill-category .skill-learning-grid { margin: 0; border: 0; }
-
-.skill-category > ol { list-style: none; }
-
-.skill-shop-effect { line-height: 1.7; white-space: pre-line; }
 .job-profile { margin: 0 0 14px; }
 .job-profile > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .job-profile dt { color: var(--accent); }
@@ -599,72 +534,6 @@
   .recommendation-gear-list { font-size: .8rem; }
 }
 
-/* 習得詳細だけをコンパクト化。装備・戦闘・ショップの詳細は従来どおり。 */
-.quest-ui .skill-learning-detail {
-  display: grid;
-  gap: 6px;
-  min-height: 0;
-  padding: 10px 12px;
-}
-.quest-ui .skill-learning-detail .skill-learning-detail-header {
-  flex-wrap: wrap;
-  gap: 4px 8px;
-}
-.skill-learning-detail-header h2 { flex: 1 1 8em; min-width: 0; overflow-wrap: anywhere; }
-.skill-learning-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 2px 8px;
-  margin-left: auto;
-  color: var(--muted);
-  font-size: .8rem;
-  font-variant-numeric: tabular-nums;
-}
-.skill-learning-meta > span { white-space: nowrap; }
-.quest-ui .skill-learning-detail p { margin: 0; line-height: 1.5; }
-.quest-ui .skill-learning-detail .skill-shop-effect {
-  padding: 0;
-  border: 0;
-}
-.skill-learning-upgrade {
-  display: grid;
-  gap: 4px;
-  padding: 6px 0 0;
-  border-top: 1px solid var(--line);
-}
-.skill-learning-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px 10px;
-}
-.skill-learning-cost {
-  margin-right: auto;
-  font-variant-numeric: tabular-nums;
-}
-.quest-ui .skill-learning-detail .skill-learning-action {
-  flex: 0 0 auto;
-  width: auto;
-  max-width: 100%;
-  min-width: 96px;
-  min-height: 48px;
-  margin: 0;
-  padding: 5px 14px;
-  border-radius: 4px;
-  font-size: .9rem;
-}
-.skill-learning-state {
-  color: var(--muted);
-  font-size: .8rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
-.skill-learning-state.learned { color: var(--good); }
-
 .skill-comparison {
   display: grid;
   min-width: 0;
@@ -686,12 +555,3 @@
 .skill-compare-head { color: #ffe2a0; border-bottom: 1px solid var(--line); }
 .skill-improved { color: #84ebba; }
 .skill-comparison .small { font-size: .76rem; }
-
-.quest-ui .skill-learning-detail .skill-details-open {
-  width: auto;
-  min-height: 48px;
-  margin: 0;
-  padding: 5px 12px;
-  font-size: .9rem;
-}
-.skill-learning-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: end; }

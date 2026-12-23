@@ -73,7 +73,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     const code = [
       section('function updateParty(', 'function renderPartyTabs('),
       section('function gearLabel(', 'function memberBanner('),
-      section('function showMember(', 'function skillIcon('),
+      section('function showMember(', 'function shieldSkillStatus('),
       section('function shieldSkillStatus(', '// ---------------- スキル装備・取り外し'),
       section('const attackPreviewLabels', '// ---------------- 動作確認用'),
     ].join('\n');
@@ -190,7 +190,7 @@ test('スキル選択時だけ習得・セットを主メニュー直下に表�
     const main = one(view, hasClass('member-main-tabs'));
     const sub = one(view, hasClass('member-skill-tabs'));
     assert.equal(view.children.indexOf(sub), view.children.indexOf(main) + 1);
-    assert.deepEqual(sub.children.map(node => node.textContent), ['習得', 'セット']);
+    assert.deepEqual(sub.children.map(node => node.textContent), ['習得・強化', 'セット']);
     assert.equal(sub.children[0].getAttribute('aria-pressed'), 'true');
     assert.equal(sub.children[1].getAttribute('aria-pressed'), 'false');
     sub.children[0].click();
