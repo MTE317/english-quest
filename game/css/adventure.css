@@ -431,6 +431,10 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-map19-immortal-camp { --scene: url('../art/map19-immortal-camp.webp'); }
 .scene-map19-blade-fort { --scene: url('../art/map19-blade-fort.webp'); }
 .scene-map19-last-arena { --scene: url('../art/map19-last-arena.webp'); }
+.scene-map20-stardust-drift { --scene: url('../art/map20-stardust-drift.webp'); }
+.scene-map20-alien-nest { --scene: url('../art/map20-alien-nest.webp'); }
+.scene-map20-void-core { --scene: url('../art/map20-void-core.webp'); }
+.scene-map20-dragon-expanses { --scene: url('../art/map20-dragon-expanses.webp'); }
 .scene-map9-drift-beach { --scene: url('../art/map9-drift-beach.webp'); }
 .scene-map9-tidal-canal { --scene: url('../art/map9-tidal-canal.webp'); }
 .scene-map9-sky-isles { --scene: url('../art/map9-sky-isles.webp'); }
@@ -525,6 +529,10 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map19-immortal-camp,
   .scene-map19-blade-fort,
   .scene-map19-last-arena,
+  .scene-map20-stardust-drift,
+  .scene-map20-alien-nest,
+  .scene-map20-void-core,
+  .scene-map20-dragon-expanses,
   .scene-map9-drift-beach,
   .scene-map9-tidal-canal,
   .scene-map9-sky-isles,

@@ -2,14 +2,14 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 import { capacity, usedCapacity, isJobMastered, isLearned, skillMaxLevel, effectiveSkill,
   refreshUltimateTraining } from '../growth.js?v=gear12-1';
-import { skillMp } from '../battle.js?v=valhelm-1';
+import { skillMp } from '../battle.js?v=astraea-1';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { replaceSkills, saveLoadout } from '../skill-loadout.js?v=loadout-1';
 import { learningCatalog, learningEntry, filterLearning, trainSkill } from '../skill-learning.js?v=unified-skills-1';
 import { skillLoadoutKind, equippedSkillIds, skillWeaponText, prerequisiteText } from './skill-presentation.js?v=gear12-1';
 import { skillIcon } from './skill-icons.js?v=gear12-1';
 import { skillUpgradeView } from './skill-upgrade.js?v=frostoria-2';
-import { popup, exchange, loadoutCategory } from './skill-loadout-view.js?v=valhelm-1';
+import { popup, exchange, loadoutCategory } from './skill-loadout-view.js?v=astraea-1';
 
 const kinds = { actions: 'アクティブ', passives: 'パッシブ', ultimate: '奥義' };
 const mobile = () => window.matchMedia('(max-width: 759px)').matches;
