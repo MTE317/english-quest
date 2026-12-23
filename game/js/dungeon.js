@@ -321,7 +321,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     }
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision,
-      lateRestVersion: 1,
+      lateRestVersion: REST_VERSION,
       ...(rareSpeciesEnabled(data)
         ? {rareVersion:1,rareRng:Math.imul((seed>>>0)^0xa175d3b9,0x9e3779b1)>>>0} : {}),
       worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
@@ -797,13 +797,17 @@ export function afterBattle(data, session, updateTown) {
 
 /** 次の戦闘へ進める（階の終わり・帰還ポイント・いちばん奥） */
 // キーは休息後に挑む戦闘番号。出発済みの遠征には追加しない。
+const REST_VERSION = 2;
+const regionalRestGuide = '最終戦の直前に休息。生存している仲間のHPが最大値の35%、MPが最大値の25%回復します。';
 const lateRestStops = new Map([
+  ['map2_old_catacombs', { since: 2, floors: [6], guide: regionalRestGuide }],
+  ['map5_abandoned_foundry', { since: 2, floors: [4], guide: regionalRestGuide }],
   ['map4_primeval_dragon_den', {
-    floors: [3, 5, 7, 9],
+    since: 1, boostFinal: true, floors: [3, 5, 7, 9],
     guide: '2戦ごとに休息。最終戦の直前は回復量が増えます。',
   }],
   ['map5_sector_zero', {
-    floors: [4, 7, 10], returnFloor: 4,
+    since: 1, boostFinal: true, floors: [4, 7, 10], returnFloor: 4,
     guide: '3戦目と6戦目の後、最終戦の直前に休息。3戦目の後は羽なしで町へ帰れます。',
   }],
 ]);
@@ -813,13 +817,15 @@ export function restStopGuide(dungeonId) {
 }
 
 export function lateRestStop(run) {
-  if (run.worldVersion !== 2 || run.lateRestVersion !== 1 || run.battleIndex !== 0) return null;
+  if (run.worldVersion !== 2 || run.battleIndex !== 0) return null;
   const stops = lateRestStops.get(run.dungeonId);
   if (!stops?.floors.includes(run.floor)) return null;
-  const last = run.floor === stops.floors.at(-1);
+  const version = run.lateRestVersion;
+  if (!Number.isInteger(version) || version < stops.since || version > REST_VERSION) return null;
+  const boosted = stops.boostFinal && run.floor === stops.floors.at(-1);
   return {
-    hp: last ? 50 : 35,
-    mp: last ? 40 : 25,
+    hp: boosted ? 50 : 35,
+    mp: boosted ? 40 : 25,
     canReturn: run.floor === stops.returnFloor,
   };
 }

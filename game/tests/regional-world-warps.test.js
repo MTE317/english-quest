@@ -93,6 +93,20 @@ test('公開123地点の出発一覧は最初の5地域は各9地点、氷原・
     assert.deepEqual(collect(view, n => n.tag === 'option').map(n => n.text), stones.map(s => s.regionName));
     assert.ok(view.text.includes(stone.name));
     assert.ok(view.text.includes(stone.regionName + 'の地図'));
+    // 到達済みの転移石と全地点を同時に描画しても、どの枠も重ならない。
+    const places = collect(view, n => n.tag === 'g' && n.attrs.class?.startsWith('journey-node'));
+    const exits = new Set(expected.flatMap(n => n.exits.map(e => e.to)));
+    assert.equal(places.length, expected.length + stones.filter(s => s === stone || exits.has(s.id)).length);
+    const boxes = [];
+    for (const place of places) {
+      const { x, y, width, height } = place.children.find(n => n.tag === 'rect').attrs;
+      const name = place.children.find(n => n.tag === 'text').text;
+      for (const box of boxes) {
+        assert.ok(x >= box.right || x + width <= box.left || y >= box.bottom || y + height <= box.top,
+          `${stone.regionName}で「${box.name}」と「${name}」が重複`);
+      }
+      boxes.push({ name, left: x, top: y, right: x + width, bottom: y + height });
+    }
     const buttons = collect(view, n => n.className === 'atlas-destination');
     assert.deepEqual(buttons.map(b => b.children[0].text), entries.map(n => n.name), stone.id);
   }

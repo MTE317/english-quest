@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { returnItems } from '../dungeon.js?v=astraea-1';
+import { returnItems } from '../dungeon.js?v=regional-rest-2';
 
 export function expeditionCarry(data, game, run, readOnly = false) {
   const feather = game.items?.return_feather ?? 0;

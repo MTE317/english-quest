@@ -6,7 +6,7 @@ import { maxHp, maxMp } from '../js/character.js';
 import { GameSession } from '../js/save.js';
 import { MemoryStorage } from './helpers.js';
 import {
-  startRun, startNextBattle, afterBattle, returnToTown, continueRun, lateRestStop,
+  startRun, startNextBattle, afterBattle, returnToTown, continueRun, lateRestStop, restStopGuide,
 } from '../js/dungeon.js';
 
 const data = await loadLiveData();
@@ -43,8 +43,9 @@ function win(s) {
   afterBattle(data, s);
 }
 
-test('休息は対象2地点の勝利時だけ。戦闘不能・旧遠征・他の地点には加算しない', () => {
+test('休息は対象4地点の勝利時だけ。戦闘不能・旧遠征・他の地点には加算しない', () => {
   for (const [key,floor,hp,mp] of [
+    ['05',4,0,0], ['05',5,35,25], ['38',2,0,0], ['38',3,35,25],
     ['36',2,35,25], ['36',4,35,25], ['36',6,35,25], ['36',8,50,40],
     ['45',3,35,25], ['45',6,35,25], ['45',9,50,40],
     ['36',3,0,0], ['43',3,0,0], ['45',2,0,0],
@@ -65,6 +66,46 @@ test('休息は対象2地点の勝利時だけ。戦闘不能・旧遠征・他�
     assert.deepEqual(s.run.backpack,prev.run.backpack);
     assert.equal(s.run.rng,prev.run.rng);
     assert.throws(() => returnToTown(data,prev));
+  }
+});
+
+test('古い地下墓地と廃棄された工廠の最終戦前は通常休息のみ。再開と逃走で重複しない', () => {
+  for (const key of ['05','38']) {
+    const node = data.worldRoutes.nodes.find(n => n.key === key);
+    const {s,storage} = setup(key,node.battles - 1);
+    assert.equal(s.run.lateRestVersion,2);
+    assert.match(restStopGuide(node.id),/最終戦.*35%.*25%/);
+    win(s);
+    assert.equal(s.run.state,'ready');
+    assert.deepEqual(lateRestStop(s.run),{hp:35,mp:25,canReturn:false});
+    assert.throws(() => returnToTown(data,s));
+    const snapshot = g => g.party.map(m => [m.hp,m.mp]);
+    const after = snapshot(s.game);
+    const reloaded = new GameSession({storage});
+    assert.deepEqual(snapshot(reloaded.game),after);
+    startNextBattle(data,reloaded);
+    assert.ok(reloaded.run.battle.enemies.some(e => e.boss));
+    reloaded.run.battle.result = 'fled';
+    afterBattle(data,reloaded);
+    const retry = new GameSession({storage});
+    assert.equal(retry.run.floor,node.battles);
+    assert.deepEqual(snapshot(retry.game),after);
+    assert.throws(() => returnToTown(data,retry));
+  }
+});
+
+test('出発済みの休息版1は新しい2地点に休息を追加せず、竜窟と零号の休息を維持する', () => {
+  for (const [key,floor] of [['05',5],['38',3],['36',8],['45',3],['45',9]]) {
+    const {s,storage} = setup(key,floor);
+    s.updateRun(r => { r.lateRestVersion = 1; });
+    const old = new GameSession({storage});
+    const added = key === '05' || key === '38';
+    const control = setup(key,floor,added).s;
+    win(old);
+    win(control);
+    assert.deepEqual(lateRestStop(old.run),lateRestStop(control.run));
+    assert.equal(old.run.state,control.run.state);
+    assert.deepEqual(old.game.party.map(m => [m.hp,m.mp]),control.game.party.map(m => [m.hp,m.mp]));
   }
 });
 
