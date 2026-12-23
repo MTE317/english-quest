@@ -572,3 +572,95 @@ test('公開版の道具屋で魔素をまとめて交換し、工房で不足�
     assert.equal(reload(game).storage.materials.mana_star_2,1);
   },current);
 });
+
+test('強化は先頭の仲間から開き、装備中と所持品で選択した個体を分けて保持する', () => fixture(({game,view,button,calls}) => {
+  const [a,b] = game.party;
+  const stored = makeGear(game, a.equip.weapon.id);
+  game.storage.gear = [stored];
+  const before = structuredClone(game);
+  const selection = {tab:'gear'};
+  const root = view(selection);
+  const visible = () => nodes(root).filter(n => n.attrs['data-workshop-item']).map(n => Number(n.attrs['data-workshop-item']));
+  const worn = member => Object.values(member.equip).filter(Boolean).map(item => item.uid);
+  assert.deepEqual(visible(), worn(a));
+  button(root, b.name).click();
+  assert.deepEqual(visible(), worn(b));
+  nodes(root).find(n => n.attrs['data-workshop-item'] === String(b.equip.body.uid)).click();
+  button(root, '所持品').click();
+  assert.deepEqual(visible(), [stored.uid]);
+  button(root, '装備中').click();
+  assert.equal(selection.gear, b.equip.body.uid);
+  button(root, a.name).click();
+  assert.equal(selection.gear, a.equip.weapon.uid);
+  assert.deepEqual(game, before);
+  assert.equal(calls(), 0);
+  button(root, '強化する').click();
+  assert.equal(a.equip.weapon.enh, 1);
+  assert.equal(stored.enh, 0);
+  assert.equal(reload(game).party[0].equip.weapon.enh, 1);
+}));
+
+test('強化は空の対象で別の装備を選ばず、所持品のページと選択を復元する', () => fixture(({game,view,button}) => {
+  game.party[1].equip = {};
+  game.storage.gear = Array.from({length:50}, () => makeGear(game,'greatsword_t1'));
+  const selection = { tab:'gear', gear:game.storage.gear[49].uid };
+  const root = view(selection);
+  assert.equal(selection.gearPage,1);
+  button(root, '装備中').click();
+  button(root, game.party[1].name).click();
+  assert.equal(selection.gear,undefined);
+  assert.doesNotMatch(root.textContent,/強化する/);
+  button(root, '所持品').click();
+  assert.equal(selection.gearPage,1);
+  assert.equal(selection.gear,game.storage.gear[49].uid);
+  button(root, '前へ').click();
+  assert.equal(selection.gear,game.storage.gear[0].uid);
+  game.storage.gear = [];
+  assert.doesNotMatch(view(selection).textContent,/強化する/);
+}));
+
+test('強化は装備画面と同じ8枠を固定し、空き枠は選択不可、等級は色と文字で表示', () => fixture(({game,view,button}) => {
+  const m = game.party[0];
+  m.equip.weapon.craftRating = { rarity:'epic' };
+  m.equip.body.rarity = 'unique';
+  const root = view({tab:'gear'});
+  const slots = nodes(root).filter(n => n.attrs['data-slot']);
+  assert.deepEqual(slots.map(n => n.attrs['data-slot']),
+    ['weapon','offhand','head','body','arm','cloak','accessory1','accessory2']);
+  assert.equal(slots[0].attrs['data-rarity'], 'epic');
+  assert.match(slots[0].textContent, /★1.*エピック/);
+  assert.match(slots[3].textContent, /未評価/);
+  for (const slot of slots.filter(n => !m.equip[n.attrs['data-slot']])) {
+    assert.ok('disabled' in slot.attrs);
+    assert.match(slot.textContent, /未装備/);
+    assert.equal(slot.attrs['data-rarity'], undefined);
+  }
+  button(root, '所持品').click();
+  assert.equal(nodes(root).filter(n => n.attrs['data-slot']).length,0);
+  assert.match(nodes(root).find(n => n.attrs['data-workshop-item']).textContent, /エピック/);
+}));
+
+test('両手武器はサブ枠から選んでも同じ個体だけを一度強化する', () => fixture(({game,view,button,calls}) => {
+  const m = game.party[0];
+  const weapon = makeGear(game,'greatsword_t1',{rarity:'rare'});
+  m.equip.weapon = weapon;
+  m.equip.offhand = null;
+  const state = { tab:'gear', gear:m.equip.body.uid };
+  const root = view(state);
+  const sub = nodes(root).find(n => n.attrs['data-slot'] === 'offhand');
+  assert.match(sub.textContent,/両手持ち.*レア/);
+  assert.equal(sub.attrs['data-rarity'],'rare');
+  const before = structuredClone(game);
+  sub.click();
+  assert.deepEqual(game,before);
+  assert.equal(state.gear,weapon.uid);
+  button(root,'強化する').click();
+  assert.equal(calls(),1);
+  assert.equal(m.equip.offhand,null);
+  assert.equal(weapon.enh,1);
+  assert.equal(m.equip.body.enh,0);
+  assert.equal(game.storage.materials.enhancement_stone_1,2);
+  const after = view(state);
+  const hands = nodes(after).filter(n => ['weapon','offhand'].includes(n.attrs['data-slot']));
+  assert.ok(hands.every(n => n.textContent.includes('+1')));
+}));
