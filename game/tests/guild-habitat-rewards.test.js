@@ -55,18 +55,18 @@ test('ボス報酬は現地点の最終戦勝利が必要で、別地点の図�
   assert.equal(find(rowsFor(g, noBoss.id), 'boss'), undefined);
 });
 
-test('全48地点・5地域の完成分の固定報酬は希少素材のみ。全件の合計・重複請求禁止を検証', () => {
+test('全51地点・6地域の完成分の固定報酬は希少素材のみ。全件の合計・重複請求禁止を検証', () => {
   const g = fullGame();
   const state = habitatRewardState(data, g);
-  assert.equal(state.sites.size, 48);
-  assert.equal(state.regions.size, 5);
+  assert.equal(state.sites.size, 51);
+  assert.equal(state.regions.size, 6);
   assert.equal(state.world.complete, true);
-  assert.equal(state.rows.length, 133);
+  assert.equal(state.rows.length, 144);
   const initialGold = g.gold;
   const initial = { ...g.storage.materials };
-  const expected = { rarity_crystal_epic: 172, rarity_crystal_legendary: 147,
-    rarity_crystal_artifact: 39, rarity_crystal_origin: 10,
-    rarity_transfer_crystal: 69, rarity_promotion_crystal: 1 };
+  const expected = { rarity_crystal_epic: 178, rarity_crystal_legendary: 154,
+    rarity_crystal_artifact: 48, rarity_crystal_origin: 19,
+    rarity_transfer_crystal: 78, rarity_promotion_crystal: 1 };
   for (const r of state.rows) {
     assert.equal(r.complete, true, r.key);
     claimHabitatReward(data, g, r.key);
@@ -165,4 +165,22 @@ test('不正な所持数や受取記録では素材も記録も変更しない',
   assert.equal(g.habitatRewardClaims, undefined);
   g.habitatRewardClaims = {};
   assert.throws(() => claimHabitatReward(data, g, key), /受取記録/);
+});
+
+test('氷原の完成報酬は独立し、最初の5地域の達成条件と受取記録を変えない',()=>{
+  const game=fullGame();
+  const firstFive=nodes.filter(n=>n.region!==6).map(n=>n.id);
+  game.habitatPurchases=[...firstFive];
+  const before=habitatRewardState(data,game);
+  assert.equal(before.world.total,5);
+  assert.equal(before.world.complete,true);
+  assert.equal(find(before.regions.get(6),'complete').complete,false);
+  claimHabitatReward(data,game,before.world.key);
+  game.habitatPurchases=nodes.map(n=>n.id);
+  const after=habitatRewardState(data,game);
+  assert.equal(after.world.claimed,true);
+  assert.equal(find(after.regions.get(6),'complete').total,6);
+  assert.equal(find(after.regions.get(6),'boss').total,3);
+  assert.equal(find(after.regions.get(6),'complete').complete,true);
+  assert.throws(()=>claimHabitatReward(data,game,before.world.key),/受取済/);
 });

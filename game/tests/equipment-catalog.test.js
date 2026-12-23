@@ -15,12 +15,12 @@ const allEntries = game => equipmentCatalogRows(data,game).flatMap(row => row.en
 
 test('公開地点の★別に現行の共通・固有装備を一度だけ登録し、盾とマントを防具に含める', () => {
   const rows = equipmentCatalogRows(data,fresh());
-  assert.deepEqual(rows.map(row=>row.star),[1,2,3,4,5,6,7]);
+  assert.deepEqual(rows.map(row=>row.star),[1,2,3,4,5,6,7,8,9,10]);
   const entries = rows.flatMap(row=>row.entries);
   const ids = new Set(entries.map(entry=>entry.def.id));
   assert.equal(ids.size,entries.length);
-  assert.equal(entries.filter(row=>row.def.unique).length,75);
-  assert.equal(entries.filter(row=>!row.def.unique).length,676);
+  assert.equal(entries.filter(row=>row.def.unique).length,80);
+  assert.equal(entries.filter(row=>!row.def.unique).length,928);
   for (const id of ['gun_t2','whip_t2','scythe_t2','whip_t4','u_bulk_bark','u_baruk_cinder','starter_sword']) {
     assert.equal(ids.has(id),false,id);
   }

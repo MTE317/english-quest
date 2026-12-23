@@ -11,9 +11,9 @@ import { elementMul, enemyStatusChance, makeEnemy, skillAffinityTargets } from '
 import { seededRng } from './helpers.js';
 
 const data = await loadLiveData();
-test('公開258種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
+test('公開270種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
   const catalog = catalogMonsters(data);
-  assert.equal(catalog.length, 258);
+  assert.equal(catalog.length, 270);
   const counts = [0, 0, 0, 0];
   for (const monster of catalog) {
     const e = makeEnemy(data, monster.id);
@@ -39,7 +39,7 @@ test('公開258種で属性の重複・無属性の補正がなく、状態異�
     if (status.includes('★')) counts[2]++;
     if (status.includes('×')) counts[3]++;
   }
-  assert.deepEqual(counts, [72, 72, 62, 138]);
+  assert.deepEqual(counts, [74, 74, 63, 144]);
 });
 
 test('レグナード・カエロス・アズラヴェルの個別調整と大弱点を両立する', () => {
@@ -53,7 +53,7 @@ test('レグナード・カエロス・アズラヴェルの個別調整と大�
   assert.equal(rate('map5_null_azravel', 'fire'), 2);
 });
 
-test('★1〜7の配置先別に通常戦の実HPと図鑑のHPを一致させる', () => {
+test('通常戦がある★1〜8・10の配置先別に通常戦の実HPと図鑑のHPを一致させる', () => {
   const pin = {};
   pinEnemyStatPreview(data, pin);
   const live = encounterStatsForRun(data, pin);
@@ -66,13 +66,13 @@ test('★1〜7の配置先別に通常戦の実HPと図鑑のHPを一致させ�
       for (const e of makeEncounter(live, node.id, floor, seededRng(45))) {
         const raw = makeEnemy(live, e.monsterId, {dungeonId:node.id});
         const profile = catalogEnemyProfiles(data, data.monsters.get(e.monsterId), site)[0];
-        assert.equal(e.maxHp, node.rank >= 5 ? Math.round(raw.maxHp * .92) : raw.maxHp);
+        assert.equal(e.maxHp, node.rank >= 5 && node.rank <= 7 ? Math.round(raw.maxHp * .92) : raw.maxHp);
         assert.equal(profile.enemy.maxHp, e.maxHp, e.monsterId);
         stars.add(node.rank);
       }
     }
   }
-  assert.equal(stars.size, 7);
+  assert.deepEqual(stars,new Set([1,2,3,4,5,6,7,8,10]));
 });
 
 test('全公開種で図鑑と敵詳細の基礎相性を戦闘計算と照合する', () => {

@@ -1,5 +1,5 @@
 import {enemyActionDataForRun} from './enemy-action-order.js';
-import {encounterStatsForRun} from './encounter-stat-preview.js';
+import {encounterStatsForRun} from './encounter-stat-preview.js?v=frostoria-2';
 // 世界の接続と永続の地図記録。教材のstoneIdとは別に扱う。
 export const DIRECTIONS = Object.freeze({ left: '左', forward: '直進', right: '右' });
 
@@ -77,7 +77,8 @@ export function installWorldData(data, config, {append = false} = {}) {
   if (redesigned) config.nodes = config.nodes.map(node => {
     if (node.pending) return { ...node, pool: [] };
     const sections = node.sections;
-    if (!Array.isArray(sections) || !sections.length
+    if (!Array.isArray(sections)
+      || (!sections.length && (!node.bossId || node.fixedBattles?.[node.battles]?.boss !== node.bossId))
       || sections.some(section => !Number.isInteger(section.battles) || section.battles < 1)
       || sections.reduce((sum, section) => sum + section.battles, Object.keys(node.fixedBattles ?? (node.bossId ? {final:true} : {})).length) !== node.battles) {
       throw new Error(`世界地図の区画設定が不正です：${node.key}`);
@@ -93,7 +94,7 @@ export function installWorldData(data, config, {append = false} = {}) {
       return {id,season:mon.season || 'all'};
     });
     return { ...node, ...(habitat ? { habitat } : {}), pool: [...new Set(sections.flatMap(section => section.pool))],
-      counts: sections[0].counts };
+      counts: sections[0]?.counts };
   });
   if (append) config.nodes = [...previousNodes, ...config.nodes];
   const keys = new Set(config.nodes.map(node => node.key));
@@ -111,7 +112,7 @@ export function installWorldData(data, config, {append = false} = {}) {
     }
     const source = data.dungeons.get(node.source);
     if (!source || data.dungeons.has(node.id) || !Number.isInteger(node.battles) || node.battles < 1
-      || !node.pool.length || node.pool.some(id => !data.monsters.has(id)) || (node.bossId && !data.monsters.has(node.bossId))
+      || (node.sections?.length !== 0 && !node.pool.length) || node.pool.some(id => !data.monsters.has(id)) || (node.bossId && !data.monsters.has(node.bossId))
       || (redesigned ? (node.battles > 10 || node.exits.length > 3) : node.exits.length !== 3)
       || new Set(node.exits.map(e => e.direction)).size !== node.exits.length
       || node.exits.some(e => !DIRECTIONS[e.direction] || (!keys.has(e.to) && !stones.has(e.to)))) throw new Error(`世界地図の設定が不正です：${node.key}`);
@@ -137,7 +138,7 @@ export function installWorldData(data, config, {append = false} = {}) {
       floors: node.battles, returnPointFloor: 0, bossId: node.bossId, worldKey: node.key, character: '',
       enemyMul: source.enemyMul, incomeMul: source.incomeMul });
     data.dropTables.set(node.id, { ...data.dropTables.get(node.source), dungeonId: node.id });
-    for (const id of [...node.pool, node.bossId].filter(Boolean)) {
+    for (const id of [...node.pool, node.bossId, ...Object.values(node.fixedBattles ?? {}).map(b=>b.boss)].filter(Boolean)) {
       const monster = data.monsters.get(id);
       monster.dungeons = [...new Set([...monster.dungeons, node.id])];
     }

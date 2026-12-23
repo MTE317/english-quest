@@ -1,10 +1,10 @@
 import {essenceRefreshActive,essenceGradeNames,studyEssenceWeights} from '../essence-grades.js?v=essence-refresh-1';
 import {starStoneActive} from '../workshop-materials.js?v=gear12-1';
 import { spriteIcon } from '../ui/item-icons.js?v=affix-transfer-1';
-import { loadGameData } from '../gamedata.js?v=gear12-1';
+import { loadGameData } from '../gamedata.js?v=frostoria-2';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=save-v5-2';
-import { normalizeSessionGame } from '../game-state.js?v=gear12-1';
+import { normalizeSessionGame } from '../game-state.js?v=frostoria-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';

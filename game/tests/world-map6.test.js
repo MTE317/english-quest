@@ -5,7 +5,7 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { MemoryStorage, seededRng } from './helpers.js';
-import { worldEntries, worldNode, worldDataForRun, exitChoices } from '../js/world-journey.js';
+import { installWorldData, worldEntries, worldNode, worldDataForRun, exitChoices } from '../js/world-journey.js';
 import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPendingLoot,
   surveyWorldExit, chooseWorldExit, enterWorldFrontier, returnToTown } from '../js/dungeon.js';
 import { makeEncounter, planWorldBounty, makeWorldBountyOffer, floorRow } from '../js/encounter.js';
@@ -58,7 +58,7 @@ function go(s,dir) {
 
 test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰還後の実入場ワープを確認',()=>{
   assert.deepEqual(entry(fresh()),[]);
-  assert.deepEqual(sites.map(n=>[n.key,n.rank,n.battles]),[['46',4,4],['47',6,5],['48',7,4]]);
+  assert.deepEqual(sites.map(n=>[n.key,n.rank,n.battles]),[['46',4,4],['47',6,5],['48',7,4],['49',8,5],['50',9,2],['51',10,5]]);
   for (const [direction,key] of [['left','48'],['forward','47']]) {
     const {storage,session:s}=begin('11');
     clear(s);
@@ -89,7 +89,7 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
   }
 });
 
-test('通常59編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合',()=>{
+test('通常97編成をすべて実抽選し、能力・画像・素材・図鑑・固有装備を照合',()=>{
   const game=fresh(), pin={};
   pinEnemyStatPreview(data,pin);
   const live=worldDataForRun(data,pin);
@@ -123,7 +123,7 @@ test('通常59編成をすべて実抽選し、能力・画像・素材・図鑑
       const png=readFileSync(new URL(enemySpriteUrl(n.id,id)));
       if(id.startsWith('map6_')){
         ids.add(id);
-        const size=m.role==='normal'?48:72;
+        const size=m.role==='normal'?48:m.role==='midboss'?64:72;
         assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[size,size]);
         assert.deepEqual(catalogSites(data,game,m),[]);
         assert.equal(m.skillProfile.skills.reduce((v,a)=>v+a.weight,0),100);
@@ -134,49 +134,53 @@ test('通常59編成をすべて実抽選し、能力・画像・素材・図鑑
       if(id.startsWith('map6_'))for(const item of info.named)named.set(item.id,item.rate);
     }
   }
-  assert.equal(ids.size,13);
-  assert.equal(seen.size,59);
+  assert.equal(ids.size,25);
+  assert.equal(seen.size,97);
   assert.deepEqual(Object.fromEntries(named),{map6_named_valro_fang:1,map6_named_pilra_bow:.05,
-    map6_named_gracil_staff:.65,map6_named_elvi_charm:.05,map6_named_ryum_shield:.05});
+    map6_named_gracil_staff:.65,map6_named_elvi_charm:.05,map6_named_ryum_shield:.05,
+    map6_named_freika_bracelet:.05,map6_named_guld_armor:1,map6_named_seiran_charm:.45,
+    map6_named_rivel_bow:.65,map6_named_dorgan_hammer:.65});
 });
 
 test('氷原の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない',()=>{
-  const node=sites[0], option=node.bounties[0];
-  assert.equal(planWorldBounty(data,fresh(),node,()=>.08),null);
-  assert.equal(planWorldBounty(data,fresh(),node,()=>.22,{lure:15}).id,option.id);
-  for (const floor of [2,4]) {
-    const offer=makeWorldBountyOffer(data,node.id,floorRow(data,node.id,floor),option,null,()=>.95);
-    assert.equal(offer.escortCount,1);
-    assert.ok(floorRow(data,node.id,floor).worldEncounter.pool.includes(offer.escortMonsterIds[0]));
+  for(const [key,floors,prize,itemId] of [['46',[2,4],12000,'map6_named_valro_fang'],['49',[3,5],50000,'map6_named_guld_armor']]){
+    const node=worldNode(data,key), option=node.bounties[0];
+    assert.equal(planWorldBounty(data,fresh(),node,()=>.08),null);
+    assert.equal(planWorldBounty(data,fresh(),node,()=>.22,{lure:15}).id,option.id);
+    for (const floor of floors) {
+      const offer=makeWorldBountyOffer(data,node.id,floorRow(data,node.id,floor),option,null,()=>.95);
+      assert.equal(offer.escortCount,1);
+      assert.ok(floorRow(data,node.id,floor).worldEncounter.pool.includes(offer.escortMonsterIds[0]));
+    }
+    const game=fresh();
+    let seed=1;
+    while(seed<10000 && !planWorldBounty(data,game,node,seededRng(seed))) seed++;
+    const {session:s,storage}=begin(key,seed);
+    assert.ok(floors.includes(s.run.bounty.floor));
+    while(s.run.state==='ready'){
+      startNextBattle(data,s);
+      if(s.run.state==='bounty_choice')break;
+      win(s);
+    }
+    const resumed=new GameSession({storage});
+    const instance=resumed.run.bountyEncounter.instanceId;
+    chooseWorldBounty(data,resumed,'challenge',instance);
+    const earned=resumed.run.earned.gold;
+    win(resumed);
+    assert.ok(resumed.run.earned.gold-earned>=prize);
+    assert.throws(()=>chooseWorldBounty(data,resumed,'challenge',instance));
+    clear(resumed);
+    returnToTown(data,resumed);
+    assert.equal(new GameSession({storage}).game.storage.gear.filter(g=>g.id===itemId).length,1);
   }
-  const game=fresh();
-  let seed=1;
-  while(seed<10000 && !planWorldBounty(data,game,node,seededRng(seed))) seed++;
-  const {session:s,storage}=begin('46',seed);
-  assert.ok([2,4].includes(s.run.bounty.floor));
-  while(s.run.state==='ready'){
-    startNextBattle(data,s);
-    if(s.run.state==='bounty_choice')break;
-    win(s);
-  }
-  const resumed=new GameSession({storage});
-  const instance=resumed.run.bountyEncounter.instanceId;
-  chooseWorldBounty(data,resumed,'challenge',instance);
-  const earned=resumed.run.earned.gold;
-  win(resumed);
-  assert.ok(resumed.run.earned.gold-earned>=12000);
-  assert.throws(()=>chooseWorldBounty(data,resumed,'challenge',instance));
-  clear(resumed);
-  returnToTown(data,resumed);
-  assert.equal(new GameSession({storage}).game.storage.gear.filter(g=>g.id==='map6_named_valro_fang').length,1);
 });
 
-test('固有5点は実際の戦利品にも公開装備の基礎値・重量・固定効果が付く',()=>{
+test('固有10点は実際の戦利品にも公開装備の基礎値・重量・固定効果が付く',()=>{
   const {session:s}=begin('46');
   const config=JSON.parse(readFileSync(new URL('../../data/world_map6.json',import.meta.url)));
   for(const [monsterId,role,template,id,name,fixed] of config.namedItems){
     const node=sites.find(n=>n.habitat.some(h=>h.id===monsterId));
-    const enemy={monsterId,bounty:role==='bounty',boss:role==='boss'};
+    const enemy={monsterId,bounty:role==='bounty',boss:role==='boss'||role==='midboss',rewardProfile:data.rewardProfiles[monsterId]};
     const loot=rollBattleLoot(data,s.game,node.id,1,[enemy],()=>0,{ruleSnapshot:s.run});
     const item=loot.gear.find(g=>g.id===id);
     assert.equal(item?.introEquipmentTrial,1,id);
@@ -187,5 +191,76 @@ test('固有5点は実際の戦利品にも公開装備の基礎値・重量・�
     assert.equal(def.introEquipmentDefinition.weight,base.weight);
     assert.deepEqual(def.intrinsicEffects,fixed);
     for(const key of Object.keys(fixed)) assert.ok(!Object.hasOwn(item.affixes,key));
+  }
+});
+
+test('氷原の後半へ全5経路から進み、以前の遠征でも新規の★帯だけを記録する',()=>{
+  for(const [from,direction,to] of [
+    ['46','right','51'],['47','forward','49'],['48','left','49'],
+    ['48','forward','50'],['49','forward','50']
+  ]){
+    const {session:s,storage}=begin(from);
+    clear(s);
+    const node=worldNode(data,to);
+    delete s.run.enemyStatRevisions[node.rank];
+    const prior={...s.run.enemyStatRevisions};
+    go(s,direction);
+    assert.equal(s.run.dungeonId,node.id);
+    assert.deepEqual(s.run.enemyStatRevisions,{...prior,[node.rank]:1});
+    startNextBattle(data,s);
+    const saved=new GameSession({storage});
+    normalizeGame(data,saved.game,saved.run);
+    for(const e of saved.run.battle.enemies){
+      assert.equal(e.star,node.rank);
+      assert.equal(e.gearGapStar,node.rank);
+      assert.ok(e.lv>10*(e.star-1) && e.lv<=10*e.star);
+    }
+    win(saved);
+    clear(saved);
+    returnToTown(data,saved);
+    assert.ok(entry(new GameSession({storage}).game).includes(to));
+  }
+});
+
+test('双関は通常戦なしで中ボス→最終ボス。中断後も戦闘順と追加報酬、初回討伐の区別を保つ',()=>{
+  const node=worldNode(data,'50');
+  assert.deepEqual(node.sections,[]);
+  assert.deepEqual(node.pool,[]);
+  const {session,storage}=begin('50');
+  let s=session;
+  for(const [floor,id,ap,count] of [[1,'map6_seiran',24,3],[2,'map6_rivel',36,5]]){
+    assert.equal(s.run.floor,floor);
+    assert.equal(s.run.bossDefeated,false);
+    assert.equal(s.game.cleared[node.id],undefined);
+    startNextBattle(data,s);
+    assert.deepEqual(s.run.battle.enemies.map(e=>e.monsterId),[id]);
+    assert.equal(s.run.battle.enemies[0].actionCount,3);
+    s.run.battle.enemies[0].hp=0;
+    s.run.battle.result='win';
+    const {growth,loot}=afterBattle(data,s);
+    assert.ok(growth.every(m=>m.ap===ap && m.xp>0));
+    assert.ok(loot.gold>0);
+    assert.ok(loot.gear.filter(g=>!data.equipment.get(g.id).unique).length>=count);
+    assert.ok(loot.gear.every(g=>gearDef(data,g).star===9));
+    flushPendingLoot(data,s);
+    s=new GameSession({storage});
+    normalizeGame(data,s.game,s.run);
+    assert.equal(s.run.state,floor===1?'ready':'cleared');
+  }
+  assert.equal(s.run.bossDefeated,true);
+  assert.equal(s.game.cleared[node.id],1);
+  returnToTown(data,s);
+  assert.equal(new GameSession({storage}).run,null);
+});
+
+test('通常区画のない地点には全戦番号の固定戦と最終ボスを必須にする',()=>{
+  const node=worldNode(data,'50');
+  for(const floor of [1,2]){
+    const copy=structuredClone(node);
+    delete copy.fixedBattles[floor];
+    const config={...data.worldRoutes,nodes:[copy],bountyMaterials:[]};
+    assert.throws(()=>installWorldData({...data},config),/区画設定が不正/);
+    const [enemy]=makeEncounter(data,node.id,floor,()=>0);
+    assert.equal(enemy.monsterId,node.fixedBattles[floor].boss);
   }
 });

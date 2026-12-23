@@ -22,7 +22,8 @@ for (const node of data.worldRoutes.nodes.filter(n=>n.region===6)) {
     if (!rows.length || (process.argv[4] && role !== process.argv[4])) continue;
     assert.equal(rows.length,trials);
     for (const stage of [1,2,3]) {
-      const profile = profiles.find(p => p.star === star && p.stage === stage);
+      // ★9〜10は★8の装備構成とAP予算を共用し、装備の★とLvのみ引き上げる。
+      const profile = {...profiles.find(p => p.star === Math.min(star,8) && p.stage === stage),star};
       const parties = new Map();
       let wins = 0, questions = 0;
       for (const [i,row] of rows.entries()) {

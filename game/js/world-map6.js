@@ -1,7 +1,7 @@
 // 季節廃止後の地図に追加。旧45地点の素材・制作・過去の遠征用マスターは再構成しない。
-import { installWorldData } from './world-journey.js?v=frostoria-1';
+import { installWorldData } from './world-journey.js?v=frostoria-2';
 import { registerNamedDrops } from './drop-refresh-named.js?v=gear12-1';
-import { levelBand } from './encounter-stat-preview.js';
+import { levelBand } from './encounter-stat-preview.js?v=frostoria-2';
 import { essenceGrade, essenceGradeId } from './essence-grades.js?v=essence-refresh-1';
 
 function addMonster(data, id, cfg) {
@@ -9,7 +9,7 @@ function addMonster(data, id, cfg) {
     actions, profiles, baseExp, baseAp, essenceFamily} = cfg;
   const rank = Number(Object.keys(profiles)[0]);
   const elements = [...weak, ...resist, ...strongWeak, ...immune];
-  if (data.monsters.has(id) || !['normal','boss','bounty'].includes(role)
+  if (data.monsters.has(id) || !['normal','midboss','boss','bounty'].includes(role)
       || ![baseExp,baseAp].every(v => Number.isSafeInteger(v) && v > 0)
       || new Set(elements).size !== elements.length || elements.some(e => !data.elements.has(e))
       || !actions.length || actions[0].mp !== 0 || actions.some(a => (a.element && !data.elements.has(a.element))
@@ -35,8 +35,9 @@ function addMonster(data, id, cfg) {
   const fixedStats = preview.revisions.get(rank + ':' + preview.active[rank]).get(id);
   const skills = actions.map((a,i) => ({...a, id:id+'_'+a.id, basic:i===0, magic:a.type==='magic',
     ...(a.ailments?.length ? {status:a.ailments[0].id,statusRate:a.ailments[0].rate} : {})}));
+  if (role === 'midboss') data.rewardProfiles[id] = {role};
   data.monsters.set(id, {id,name,rank,role,types,weak,resist,strongWeak,immune,statusAffinity,
-    baseExp,baseAp,essenceFamily,fixedStats,dungeons:[],season:'all',isBoss:role==='boss',
+    baseExp,baseAp,essenceFamily,fixedStats,dungeons:[],season:'all',isBoss:role==='boss'||role==='midboss',
     icon:'❄️',hpMul:1,atkMul:1,defMul:1,resMul:1,spdMul:1,attackElement:skills[0].element,
     magicRate:skills[0].magic ? 1 : 0,status:null,statusRate:0,tactics:null,
     skillProfile:{version:2,level:fixedStats.level,role:tactic,skills}});
@@ -50,6 +51,17 @@ export function installMap6(data, config) {
   if (!routes.stones.some(s => s.id === entryStone && s.region === 6 && !s.entries.length)) {
     throw Error('氷原の転移石が不正です');
   }
+  // 上位3帯はこの地域から初登場。既存の★別配置版は変更しない。
+  const preview = data.encounterStatPreview;
+  const active = {...preview.active};
+  for (const star of new Set(nodes.map(node=>node.rank))) {
+    if (active[star]) continue;
+    if (![8,9,10].includes(star)) throw Error('氷原の★設定が不正です');
+    active[star] = 1;
+    preview.revisions.set(star+':1', new Map());
+    preview.combat.set(star+':1', {actions:new Map()});
+  }
+  preview.active = Object.freeze(active);
   for (const [id,cfg] of Object.entries(enemies)) addMonster(data,id,cfg);
   for (const node of nodes) {
     for (const b of node.bounties) {
@@ -72,7 +84,6 @@ export function installMap6(data, config) {
   installWorldData(data,{...routes,stones,nodes}, {append:true});
   for (const node of data.worldRoutes.nodes.filter(n => n.region === 6)) {
     delete data.dungeons.get(node.id).days;
-    const preview = data.encounterStatPreview;
     const rows = preview.revisions.get(node.rank + ':' + preview.active[node.rank]);
     for (const {id} of node.habitat) {
       if (!rows?.has(id)) throw Error('氷原の配置能力が未登録です：' + id);

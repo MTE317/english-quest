@@ -14,7 +14,7 @@ export function installEncounterStatPreview(data, config) {
   if (!Array.isArray(config) || !config.length) throw Error('敵能力の試遊設定が不正です');
   const revisions=new Map(), active={};
   for (const {star,revision,profiles,enabled} of config) {
-    if (!Number.isInteger(star)||star<1||star>7||!Number.isSafeInteger(revision)||revision<1
+    if (!Number.isInteger(star)||star<1||star>12||!Number.isSafeInteger(revision)||revision<1
       || !profiles || typeof profiles!=='object'||Array.isArray(profiles)||!Object.keys(profiles).length
       || typeof enabled!=='boolean'||revisions.has(star+':'+revision)|| (enabled&&active[star]))
       throw Error('敵能力の試遊版が不正です');
