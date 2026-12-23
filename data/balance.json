@@ -2801,6 +2801,7 @@
       }
     },
     "dismantle": {
+      "crystalChance": { "epic": 0.15, "legendary": 0.15, "artifact": 0.10, "origin": 0.10 },
       "fragmentCounts": {
         "common": 1,
         "uncommon": 1,

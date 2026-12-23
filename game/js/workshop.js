@@ -246,7 +246,10 @@ function equippedGearUids(game) {
     Object.values(member.equip ?? {}).filter(Boolean).map(item => item.uid)));
 }
 
-function disposeGear(data, game, gears) {
+// 品質指定に使う既存の魔晶石だけを装備等級から逆引きする。
+const crystalByRarity = new Map(Object.entries(QUALITY_CRYSTALS).map(([id, rarity]) => [rarity, id]));
+
+function disposeGear(data, game, gears, rng) {
   const storage = game.storage.gear;
   const selected = new Set(gears);
   const uids = new Set(gears.map(gear => gear.uid));
@@ -264,7 +267,7 @@ function disposeGear(data, game, gears) {
     found++;
   }
   if (found !== gears.length) throw new Error('分解できる装備を所持品に入れてください。');
-  const quote = bulkDismantleYield(data, gears);
+  const { crystalRolls = [], ...quote } = bulkDismantleYield(data, gears);
   const updated = { ...game.storage.materials };
   for (const [i, { name }] of STONE_STAGES.entries()) {
     const qty = quote.fragments[name];
@@ -272,6 +275,14 @@ function disposeGear(data, game, gears) {
   }
   for (const [id,qty] of Object.entries(quote.stones ?? {})) add(id,qty);
   for (const [id, qty] of Object.entries(quote.craftRefund ?? {})) add(id, qty);
+  // 見積やキャンセルでは抽選しない。単品も一括も対象1点ごとに1回だけ判定。
+  for (const { id, chance } of crystalRolls) {
+    if (rng() < chance) {
+      add(id, 1);
+      const crystals = quote.crystals ??= {};
+      crystals[id] = (crystals[id] ?? 0) + 1;
+    }
+  }
   game.storage.gear = retained;
   game.storage.materials = updated;
   return quote;
@@ -283,8 +294,8 @@ function disposeGear(data, game, gears) {
   }
 }
 
-export function dismantle(data, game, gear) {
-  return `装備を分解し、${bulkDismantleText(disposeGear(data, game, [gear]), data)}を得た。`;
+export function dismantle(data, game, gear, rng = Math.random) {
+  return `装備を分解し、${bulkDismantleText(disposeGear(data, game, [gear], rng), data)}を得た。`;
 }
 
 /** まとめて分解の対象：所持品（装備中は含まない）から★とレアリティで選ぶ。強化済みは指定したときだけ。 */
@@ -300,17 +311,24 @@ export function bulkDismantleTargets(data, game, { stars = [], rarities = [], in
   });
 }
 
-/** まとめて分解したときに得る素材（欠片の段階ごとの個数と粉の合計） */
+/** 分解の確定報酬と魔晶石の抽選条件。乱数は消費しない。 */
 export function bulkDismantleYield(data, gears) {
   const fragments = {};
   const stones = {};
   const craftRefund = {};
+  const crystalRolls = [];
   for (const gear of gears) {
     const star=Number(data.equipment.get(gear.id)?.star ?? 0);
     if (starStoneForGear(data,star)) {
       const id=starStoneId(star);
       const counts=data.balance.equipment_economy.starStones.salvage;
-      stones[id]=(stones[id] ?? 0)+(counts[gearRarity(gear)] ?? 1);
+      const rarity = gearRarity(gear);
+      stones[id]=(stones[id] ?? 0)+(counts[rarity] ?? 1);
+      const crystal = crystalByRarity.get(rarity);
+      const chance = data.balance.equipment_economy.dismantle?.crystalChance?.[rarity];
+      if (crystal && chance > 0 && data.materials.has(crystal)) {
+        crystalRolls.push({ id: crystal, chance });
+      }
     } else if (!starStoneActive(data) || star!==0) {
       const stage = dismantleFragment(data, gear);
       fragments[stage.name] = (fragments[stage.name] ?? 0) + dismantleFragmentCount(data, gear);
@@ -332,14 +350,26 @@ export function bulkDismantleYield(data, gears) {
       craftRefund[id] = (craftRefund[id] ?? 0) + Math.floor(paid / 2);
     }
   }
-  return { count: gears.length, fragments, powder: 0, ...(Object.keys(stones).length ? {stones} : {}), ...(Object.keys(craftRefund).length ? { craftRefund } : {}) };
+  return { count: gears.length, fragments, powder: 0,
+    ...(Object.keys(stones).length ? {stones} : {}),
+    ...(Object.keys(craftRefund).length ? {craftRefund} : {}),
+    ...(crystalRolls.length ? {crystalRolls} : {}) };
 }
 
-export function bulkDismantleText({ fragments, powder, craftRefund, stones }, data) {
-  return [...STAR_STONES.filter(({id})=>stones?.[id]).map(({id,name})=>`${name}を${stones[id]}個`), ...STONE_STAGES.filter(({name}) => fragments[name]).map(({name}) => `${name}の欠片${fragments[name]}個`),
+export function bulkDismantleText({ fragments, powder, craftRefund, stones, crystalRolls, crystals }, data) {
+  const rewards = [...STAR_STONES.filter(({id})=>stones?.[id]).map(({id,name})=>`${name}を${stones[id]}個`), ...STONE_STAGES.filter(({name}) => fragments[name]).map(({name}) => `${name}の欠片${fragments[name]}個`),
     powder ? `エンチャント粉${powder}個` : null,
-    ...Object.entries(craftRefund ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + qty + '個')]
+    ...Object.entries(craftRefund ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + qty + '個'),
+    ...Object.entries(crystals ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + 'を' + qty + '個')]
     .filter(Boolean).join('・');
+  if (!crystalRolls?.length) return rewards;
+  const chances = new Map();
+  for (const { id, chance } of crystalRolls) {
+    const label = (data?.materials.get(id)?.name ?? id) + ' ' + (chance * 100) + '%';
+    chances.set(label, (chances.get(label) ?? 0) + 1);
+  }
+  const preview = [...chances].map(([label, count]) => count === 1 ? label : label + '×' + count + '回');
+  return rewards + '（追加抽選：' + preview.join('、') + '）';
 }
 
 function sameRefund(current = {}, expected = {}) {
@@ -347,7 +377,7 @@ function sameRefund(current = {}, expected = {}) {
   return entries.length === Object.keys(expected).length && entries.every(([id, count]) => expected[id] === count);
 }
 
-export function dismantleMany(data, game, filter, expected = null) {
+export function dismantleMany(data, game, filter, expected = null, rng = Math.random) {
   const targets = bulkDismantleTargets(data, game, filter);
   if (!targets.length) throw new Error('条件に合う装備がありません。');
   if (expected) {
@@ -356,11 +386,12 @@ export function dismantleMany(data, game, filter, expected = null) {
     if (uids.size !== targets.length || targets.some(gear => !uids.has(gear.uid))
       || now.powder !== expected.powder || STONE_STAGES.some(({name}) =>
         (now.fragments[name] ?? 0) !== (expected.fragments[name] ?? 0))
+      || JSON.stringify(now.crystalRolls) !== JSON.stringify(expected.crystalRolls)
       || !sameRefund(now.craftRefund, expected.craftRefund) || !sameRefund(now.stones, expected.stones)) {
       throw new Error('分解の対象か報酬が変わりました。もう一度確認してください。');
     }
   }
-  const result = disposeGear(data, game, targets);
+  const result = disposeGear(data, game, targets, rng);
   return `装備${result.count}個を分解し、${bulkDismantleText(result, data)}を得た。`;
 }
 
