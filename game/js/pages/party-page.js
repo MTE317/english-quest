@@ -2,7 +2,7 @@ import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
 import { skillUpgradeView } from '../ui/skill-upgrade.js?v=frostoria-2';
 import { openSkillDetails } from '../ui/skill-details.js?v=frostoria-2';
-import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
+import { loadoutView } from '../ui/skill-loadout-view.js?v=loadout-1';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=gear12-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
@@ -24,7 +24,7 @@ import {
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
 } from '../character.js?v=gear12-1';
 import {
-  availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
+  availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill,
   isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=gear12-1';
@@ -516,138 +516,21 @@ function skillDetailsButton(member, skill) {
 }
 
 // ---------------- スキル装備・取り外し ----------------
-// ショップと同じ「一覧グリッド + 選択したスキルの詳細」構成で管理する。
-function showLoadout(index, kind = 'actions', message = '', skillId = '', position = null) {
-  const member = session.game.party[index];
-  const cap = capacity(data, member);
-  const used = usedCapacity(data, member);
-  const isPassiveKind = kind === 'passives';
-  const isUltimateKind = kind === 'ultimate';
-  const equippedIds = equippedSkillIds(member, kind);
-  const skills = [...data.skills.values()]
-    .filter(skill => skillLoadoutKind(skill) === kind && isLearned(member, skill))
-    .sort((a, b) => Number(equippedIds.includes(b.id)) - Number(equippedIds.includes(a.id))
-      || Number(a.job !== member.job) - Number(b.job !== member.job)
-      || a.job.localeCompare(b.job) || a.path.localeCompare(b.path) || a.stage - b.stage);
-  let selected = skills.find(skill => skill.id === skillId) ?? skills[0];
-
-  function refreshLoadout(update, selectedId) {
-    const { scrollX, scrollY } = window;
-    const position = { scrollX, scrollY, gridTop: grid.scrollTop };
-    let message;
-    try {
-      message = update();
-    } catch (error) {
-      message = error.message;
-    }
-    showLoadout(index, kind, message, selectedId, position);
-  }
-
-  function changeSkill(skill, equipped) {
-    refreshLoadout(() => {
-      let message = '';
-      updateParty(game => {
-        const target = game.party[index];
-        if (equipped) {
-          const sub = target.equip.offhand;
-          if (unequipSkill(data, game, target, skill.id)) message = `${data.equipment.get(sub.id).name}を所持品に戻しました（二刀流の条件を満たさなくなったため）。`;
-        }
-        else equipSkill(data, target, skill.id);
-      });
-      return message;
-    }, skill.id);
-  }
-
-  function clearLoadout() {
-    refreshLoadout(() => session.transactTown(game => {
-      const target = game.party[index];
-      let message = '';
-      for (const skillId of equippedIds) {
-        const sub = target.equip.offhand;
-        if (unequipSkill(data, game, target, skillId)) {
-          message = `${data.equipment.get(sub.id).name}を所持品に戻しました（二刀流の条件を満たさなくなったため）。`;
-        }
-      }
-      return message;
-    }), selected?.id);
-  }
-
-  const detail = el('section', { class: 'shop-detail skill-shop-detail', 'aria-label': 'スキル詳細' });
-  const grid = el('div', { class: 'shop-grid skill-shop-grid', role: 'group', 'aria-label': '習得済みスキル一覧', tabindex: '0' });
-  const nodes = new Map();
-
-  function selectSkill(base) {
-    const skill = effectiveSkill(data, member, base);
-    selected = base;
-    for (const [id, node] of nodes) node.setAttribute('aria-pressed', String(id === skill.id));
-    const equipped = equippedIds.includes(skill.id);
-    const blocked = !equipped ? equipBlock(data, member, skill) : '';
-    const weaponReason = skillWeaponBlock(data, member, skill);
-    const level = learnedSkillLevel(member, base);
-    render(detail,
-      el('header', {}, skillIcon(skill, member),
-        el('div', {}, el('h2', {}, `${skill.name}${skillMaxLevel(skill)>1?` Lv${level}`:""}`),
-          equipped ? el('span', { class: 'skill-shop-equipped' }, '装着中') : null)),
-      el('p', { class: 'skill-shop-effect' }, skillSummary(data, skill, level)),
-      el('p', { class: 'shop-description' }, [jobName(skill.job), skillCategory(skill), skillCostLabel(skill)].join(' ／ ')),
-      el('dl', { class: 'shop-facts' },
-        el('div', {}, el('dt', {}, '装備枠'), el('dd', {}, skill.isFinal ? '奥義 1枠' : String(skill.cost))),
-        el('div', {}, el('dt', {}, '装備条件'), el('dd', {}, skillWeaponText(data, skill))),
-        !isPassiveKind ? el('div', {}, el('dt', {}, '消費MP'), el('dd', {}, String(skillMp(data, member, skill)))) : null,
-        el('div', {}, el('dt', {}, '発動Lv'), el('dd', {}, skillMaxLevel(skill)>1?`Lv${level}（習得済みの最高Lv）`:"修得済み"))),
-      skill.isFinal ? el('p', { class: 'small muted' }, `ゲージ満タンで使用できます。転職後も装備でき、奥義は最大${ultimateSlotLimit(data)}つまで装備できます。`) : null,
-      weaponReason ? el('p', { class: 'small muted' }, `現在の装備では使用・発動できません：${weaponReason}`) : null,
-      blocked ? el('p', { class: 'small muted' }, blocked) : null,
-      el('div', { class: 'shop-actions' },
-        skillDetailsButton(member, base),
-        el('button', { type: 'button', class: equipped ? 'ghost' : 'primary', disabled: session.inDungeon || !!blocked,
-          onclick: () => changeSkill(base, equipped) }, equipped ? '取り外す' : '装着する')));
-  }
-
-  render(grid, skills.map(skill => {
-    const equipped = equippedIds.includes(skill.id);
-    const level = learnedSkillLevel(member, skill);
-    const button = el('button', {
-      type: 'button', class: 'shop-slot skill-shop-slot', 'data-item': skill.id, 'aria-pressed': 'false',
-      'aria-label': `${skill.name}${skillMaxLevel(skill)>1?` Lv${level}`:""}、${skillCostLabel(skill)}${equipped ? '、装着中' : ''}`,
-      onclick: () => selectSkill(skill),
-    }, skillIcon(skill, member), el('span', { class: 'shop-slot-name' }, skill.name),
-    el('span', { class: 'shop-slot-count', 'aria-hidden': 'true' }, `${skillMaxLevel(skill)>1?`Lv${level}・`:""}${skillCostLabel(skill)}${equipped ? ' ・ 装着中' : ''}`));
-    nodes.set(skill.id, button);
-    return button;
-  }));
-
-  const tabs = [
-    ['actions', `アクティブ（${used.actions}/${cap.actions}）`],
-    ['passives', `パッシブ（${used.passives}/${cap.passives}）`],
-    ['ultimate', `奥義（${equippedSkillIds(member, 'ultimate').length}/${ultimateSlotLimit(data)}）`],
-  ];
+function showLoadout(index, kind = 'actions', selected, browsing = false, states = new Map()) {
+  const key = session.game.party[index].id + ':' + kind;
+  const state = states.get(key) ?? { kind, filters: {}, selected };
+  states.set(key, state);
+  state.learned = browsing;
+  state.outgoing = null;
+  const switchKind = next => switchSkillTab(
+    () => showLoadout(index, next, null, state.learned, states),
+    '.skill-loadout-tabs [aria-selected="true"]');
   render(view,
-    memberNavigation(index, 'skills', next => showLoadout(next, kind), {
-      skillMode: 'set', onSkillLearn: () => showSkills(index, selected?.job, selected?.id),
+    memberNavigation(index, 'skills', next => showLoadout(next, kind, null, state.learned, states), {
+      skillMode: 'set',
+      onSkillLearn: () => showSkills(index, data.skills.get(state.selected)?.job, state.selected),
     }),
-    el('h2', {}, 'スキルセット'),
-    el('p', { class: 'muted small' }, '習得済みスキルを選び、詳細を確認して装着・取り外しできます。転職前に覚えた技能と奥義も持ち出せます。'),
-    message ? el('p', { class: 'error', role: 'status' }, message) : null,
-    el('div', { class: 'skill-loadout-tabs', role: 'tablist', 'aria-label': 'スキルの種類' }, tabs.map(([key, label]) =>
-      el('button', { class: `skill-loadout-tab${kind === key ? ' active' : ''}`, role: 'tab', 'aria-selected': String(kind === key),
-        onclick: () => {
-          if (kind !== key) switchSkillTab(() => showLoadout(index, key), '.skill-loadout-tabs [aria-selected="true"]');
-        } }, label))),
-    el('button', { type: 'button', class: 'ghost',
-      disabled: session.inDungeon || !equippedIds.length,
-      onclick: clearLoadout }, 'このタブのスキルをすべて外す'),
-    skills.length ? el('div', { class: 'shop-layout skill-shop-layout skill-loadout-layout' }, detail, grid)
-      : el('section', { class: 'shop-detail skill-shop-empty' },
-        el('p', { class: 'muted' }, isUltimateKind ? '習得済みの奥義はありません。習得条件は上の「習得」で確認できます。' : '習得済みのスキルはありません。'),
-        el('p', { class: 'small muted' }, '上の「習得」からスキルを覚えられます。')));
-  if (selected) selectSkill(selected);
-  if (position) {
-    grid.scrollTop = position.gridTop;
-    window.scrollTo({ left: position.scrollX, top: position.scrollY, behavior: 'instant' });
-  } else {
-    window.scrollTo(0, 0);
-  }
+    loadoutView(data, session, index, state, { detailsButton: skillDetailsButton, jobName, switchKind }));
 }
 
 // ---------------- スキルツリー ----------------
@@ -731,7 +614,7 @@ function showSkills(index, jobId, skillId, message = '') {
 
   render(view,
     memberNavigation(index, 'skills', next => showSkills(next), {
-      onSkillSet: () => showLoadout(index, skillLoadoutKind(selected ?? {}), '', selected?.id),
+      onSkillSet: () => showLoadout(index, skillLoadoutKind(selected ?? {}), selected?.id),
     }),
     el('div', { class: 'skill-learning-heading' },
       el('h2', {}, 'スキル習得・強化'),

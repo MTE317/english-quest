@@ -2,8 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { equippedSkillIds } from '../js/ui/skill-presentation.js';
-import { ultimateSlotLimit } from '../js/ultimate-slots.js';
 
 const source = readFileSync(new URL('../js/pages/party-page.js', import.meta.url), 'utf8');
 const start = source.indexOf('function switchMemberTab(');
@@ -89,63 +87,34 @@ for (const skillMode of ['learn', 'set']) {
   }
 }
 
-for (const kind of ['actions', 'passives', 'ultimate']) {
-  test(`セット内の${kind}から各種別へ切り替えても位置を保持する`, () => {
-    const calls = [], focused = [];
-    const window = { scrollX: 4, scrollY: 510, scrollTo: options => {
-      assert.equal(options.behavior, 'instant');
-      window.scrollX = options.left; window.scrollY = options.top;
-    } };
-    let rendered;
-    const context = vm.createContext({ window, kind, index: 2, data: {}, equippedSkillIds, ultimateSlotLimit,
-      el: (tag, attrs, ...children) => ({ tag, attrs, children: children.flat(Infinity) }),
-      used: { actions: 0, passives: 0 }, cap: { actions: 10, passives: 10 },
-      member: { loadout: { actions: [], passives: ['passive'], ultimate: null } },
-      equippedIds: kind === 'passives' ? ['passive'] : [],
-      session: { inDungeon: false }, clearLoadout: () => calls.push('clear'),
-      skills: [], message: '', isUltimateKind: kind === 'ultimate',
-      memberNavigation: () => null, render: (_view, ...children) => { rendered = children; },
-      showLoadout: (index, tab) => {
-        calls.push({ index, tab });
-        window.scrollX = 0; window.scrollY = 0;
-      },
-      view: { querySelector: selector => {
-        assert.equal(selector, '.skill-loadout-tabs [aria-selected="true"]');
-        return { focus: options => focused.push(options.preventScroll) };
-      } },
-    });
-    vm.runInContext(source.slice(source.indexOf('function switchSkillTab('), source.indexOf('function memberNavigation(')), context);
-    // 実際のセット画面のタブ生成・イベント登録を使う。
-    const tabStart = source.indexOf('  const tabs = [', source.indexOf('function showLoadout('));
-    const tabEnd = source.indexOf('  if (selected) selectSkill(selected);', tabStart);
-    const renderLoadout = () => vm.runInContext(`{${source.slice(tabStart, tabEnd)}}`, context);
-    renderLoadout();
-    const tabs = allNodes(rendered).filter(n => n.attrs?.role === 'tab');
-    assert.equal(tabs.length, 3);
-    for (const [i, tab] of ['actions', 'passives', 'ultimate'].entries()) {
-      tabs[i].attrs.onclick();
-      assert.equal(window.scrollX, 4);
-      assert.equal(window.scrollY, 510);
-      if (tab !== kind) assert.deepEqual(calls.at(-1), { index: 2, tab });
-    }
-    assert.equal(calls.length, 2, '選択中の種別は再描画しない');
-    assert.deepEqual(focused, [true, true]);
-
-    const clear = () => rendered[rendered.findIndex(node => node?.attrs?.role === 'tablist') + 1];
-    assert.equal(clear().children[0], 'このタブのスキルをすべて外す');
-    assert.equal(clear().attrs.disabled, kind !== 'passives', '選択中のタブに装着中のスキルがある場合だけ押せる');
-    context.equippedIds = ['equipped'];
-    renderLoadout();
-    assert.equal(clear().attrs.disabled, false);
-    clear().attrs.onclick();
-    assert.equal(calls.at(-1), 'clear');
-
-    context.session.inDungeon = true;
-    renderLoadout();
-    assert.equal(clear().attrs.disabled, true);
-    context.session.inDungeon = false;
-    context.equippedIds = [];
-    renderLoadout();
-    assert.equal(clear().attrs.disabled, true);
+test('セットの種別変更で一覧のモードとスクロール位置を維持する', () => {
+  const calls = [], focused = [];
+  const window = { scrollX: 4, scrollY: 510, scrollTo: options => {
+    assert.equal(options.behavior, 'instant');
+    window.scrollX = options.left; window.scrollY = options.top;
+  } };
+  let switchKind;
+  const context = vm.createContext({ window, data: {}, session: { game: { party: [{ id: 'm1' }] } },
+    memberNavigation: () => null, render() {}, skillDetailsButton() {}, jobName() {},
+    loadoutView(data, session, index, state, handlers) {
+      switchKind = handlers.switchKind;
+      calls.push([index, state.kind, state.learned]);
+      window.scrollX = 0; window.scrollY = 0;
+    },
+    view: { querySelector: selector => {
+      assert.equal(selector, '.skill-loadout-tabs [aria-selected="true"]');
+      return { focus: options => focused.push(options.preventScroll) };
+    } },
   });
-}
+  vm.runInContext(source.slice(source.indexOf('function switchSkillTab('), source.indexOf('function memberNavigation('))
+    + source.slice(source.indexOf('function showLoadout('), source.indexOf('function showSkills(')), context);
+  context.showLoadout(0, 'actions', null, true);
+  window.scrollX = 4; window.scrollY = 510;
+  for (const kind of ['passives', 'ultimate', 'actions']) {
+    switchKind(kind);
+    assert.equal(window.scrollX, 4);
+    assert.equal(window.scrollY, 510);
+    assert.deepEqual(calls.at(-1), [0, kind, true]);
+  }
+  assert.deepEqual(focused, [true, true, true]);
+});

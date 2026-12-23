@@ -1,4 +1,5 @@
 import { weaponHands } from '../js/dual-wield.js';
+import { loadoutView } from '../js/ui/skill-loadout-view.js';
 import { ultimateSlotLimit } from '../js/ultimate-slots.js';
 import * as weight from '../js/equipment-weight.js';
 import { gearRarity, gearRarityLabel } from '../js/equipment-scaling.js';
@@ -226,11 +227,11 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     growth.learnAndEquipSkill(data,member,'gladiator_P06');
     const sub=character.makeGear(game,'sword_t1',{enh:7,rarity:'rare',affixes:{STR:5}});
     game.storage.gear.push(sub);character.equipFromStorage(data,game,member,'offhand',sub.uid);
-    const view=el('main'),session={game,inDungeon:false,update(fn){fn(game);}};
+    const view=el('main'),session={game,inDungeon:false,update(fn){fn(game);},transactTown(fn){return fn(game);}};
     const source=readFileSync(new URL('../js/pages/party-page.js',import.meta.url),'utf8');
     const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
     const context=vm.createContext({
-      recoverTownParty, ultimateSlotLimit, ...weight, ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
+      loadoutView, recoverTownParty, ultimateSlotLimit, ...weight, ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
       skillSummary,data,session,view,structuredClone,equipmentPicker,
       equipmentSelection:new Map([[`${member.id}:offhand`,{showUnavailable:true}]]),
       window:{scrollTo(){}},memberNavigation:()=>[],skillIcon:()=>el('span'),jobName:id=>data.jobsById.get(id)?.name,
@@ -242,7 +243,7 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
       section('function skillDetailsButton(', 'function showSkills('),
       section('const attackPreviewLabels', '// ---------------- 動作確認用'),
     ].join('\n'),context);
-    context.showLoadout(0,'passives','','gladiator_P06');
+    context.showLoadout(0,'passives','gladiator_P06');
     let preview;
     context.openSkillDetails = (_data, target, skill) => { preview = skill; assert.equal(target, member); };
     one(view,buttonText('詳細')).click();
@@ -259,8 +260,9 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     const blockedDialog=one(document.body,node=>node.tag==='dialog');
     assert.equal(one(blockedDialog,buttonText('この装備に替える')).getAttribute('disabled'),'');
     blockedDialog.close();
-    context.showLoadout(0,'passives','','gladiator_P06');
-    one(view,buttonText('装着する')).click();
+    context.showLoadout(0,'passives','gladiator_P06');
+    one(view,buttonText('＋ スキルを追加')).click();
+    one(view,buttonText('装備する')).click();
     context.showSlot(0,'offhand',view,()=>{});
     const allowed=one(view,hasClass('storage-grid')).children[0];
     assert.equal(allowed.getAttribute('disabled'),null);allowed.click();
@@ -302,5 +304,55 @@ test('戦闘能力の表示名は攻撃力・武技力・魔力・回復力に�
       assert.match(source, new RegExp("\\['" + id + "',\\s*'" + label + "'\\]"));
     }
     assert.doesNotMatch(source, /通常攻撃基礎|サブ通常基礎|武器技基礎|攻撃魔法基礎|回復基礎/);
+  }
+});
+
+test('セットの実画面で種類変更、枠不足時の詳細、解除確認、遠征中の閲覧を維持する', () => {
+  const { document: oldDocument, Node: oldNode, window: oldWindow } = globalThis;
+  globalThis.Node = TestNode;
+  globalThis.document = { createElement: tag => new TestNode(tag), createTextNode: text => new TestNode('', text),
+    body: new TestNode('body') };
+  globalThis.window = { scrollX: 0, scrollY: 200, scrollTo() {}, matchMedia: () => ({ matches: false }) };
+  try {
+    const data = realGameData(), game = createNewGame(data, defaultPartySpecs(data)), member = game.party[0];
+    const skills = [...data.skills.values()].filter(s => s.isFinal).slice(0, 4);
+    member.learned = skills.map(s => s.id);
+    member.loadout = { actions: [], passives: [], ultimate: member.learned.slice(0, 3) };
+    const session = { game, inDungeon: false, transactTown: fn => fn(game) };
+    const calls = [];
+    const view = (kind, learned = false) => loadoutView(data, session, 0,
+      { kind, learned, filters: {}, selected: learned ? skills[3].id : skills[0].id }, {
+        jobName: id => data.jobsById.get(id).name,
+        detailsButton: (_, s) => el('button', { onclick: () => calls.push(s.id) }, '詳細'),
+        switchKind: k => calls.push(k),
+      });
+    const root = view('ultimate');
+    const tabs = all(root, n => n.getAttribute('role') === 'tab');
+    assert.equal(tabs.length, 3);
+    tabs.forEach(tab => tab.click());
+    assert.deepEqual(calls, ['actions', 'passives']);
+    assert.equal(one(view('passives'), hasClass('ls-clear')).getAttribute('disabled'), '');
+    one(root, buttonText('詳細')).click();
+    assert.equal(calls.pop(), skills[0].id);
+    const learned = view('ultimate', true);
+    one(learned, buttonText('詳細')).click();
+    assert.equal(calls.pop(), skills[3].id);
+    assert.equal(one(learned, buttonText('入れ替え')).getAttribute('disabled'), null);
+    one(root, hasClass('ls-clear')).click();
+    one(document.body, buttonText('キャンセル')).click();
+    assert.equal(member.loadout.ultimate.length, 3);
+    session.inDungeon = true;
+    const locked = view('ultimate');
+    for (const name of ['ls-clear', 'ls-arrow', 'ls-danger']) {
+      assert.equal(one(locked, hasClass(name)).getAttribute('disabled'), '');
+    }
+    one(locked, buttonText('詳細')).click();
+    assert.equal(calls.pop(), skills[0].id);
+    session.inDungeon = false;
+    one(root, hasClass('ls-clear')).click();
+    one(document.body, buttonText('すべて外す')).click();
+    assert.deepEqual(member.loadout.ultimate, []);
+  } finally {
+    globalThis.document = oldDocument; globalThis.Node = oldNode; globalThis.window = oldWindow;
   }
 });
