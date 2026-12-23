@@ -4,7 +4,7 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { refreshUltimateTraining, skillMaxLevel, learnBlock } from '../js/growth.js';
-import { filterLearning, learningCatalog, learningState, learningEntry, inLearningMode, trainSkill } from '../js/skill-learning.js';
+import { filterLearning, learningCatalog, learningState, learningEntry, trainSkill } from '../js/skill-learning.js';
 import { MemoryStorage } from './helpers.js';
 
 const data = await loadLiveData();
@@ -18,36 +18,69 @@ test('経験職だけを表示し、現職を先頭にして重複と不明な�
   assert.deepEqual(learningCatalog(data, m, '*').jobs, ['warrior', 'knight']);
   assert.equal(learningCatalog(data, m, 'hero').selected, 'warrior');
   assert.ok(learningCatalog(data, m, '*').skills.every(s => ['warrior', 'knight'].includes(s.job)));
-  assert.equal(learningState(m).mode, 'learn');
+  assert.equal(learningState(m).kind, 'actions');
   m.visitedJobs = data.jobs.map(j => j.id);
   assert.equal(learningCatalog(data, m, '*').skills.length, 850);
 });
 
-test('未習得・強化・習得済みの対象と必要APは本人の習得段階で切り替わる', () => {
+test('同じ一覧のまま未習得の必要AP、次の強化AP、MAXへ切り替わる', () => {
   const m = fresh().party[0];
+  const initial = learningState(m, slash);
+  const entries = () => learningCatalog(data, m).skills.map(s => learningEntry(data, m, s));
+  const order = () => filterLearning(entries(), {}).map(e => e.skill.id);
+  const original = order();
   m.ap = 0;
-  assert.ok(inLearningMode(m, slash, 'learn'));
   assert.match(learningEntry(data, m, slash).reason, /AP/);
   assert.equal(learningEntry(data, m, slash).ap, slash.apToLearn);
   m.learned = [slash.id, ultimate.id];
-  assert.ok(!inLearningMode(m, slash, 'learn'));
-  assert.ok(inLearningMode(m, slash, 'up'));
   assert.equal(learningEntry(data, m, slash).ap, slash.effect.levels[0].ap);
-  assert.equal(learningState(m, slash).mode, 'up');
-  assert.equal(learningState(m, ultimate).mode, 'known');
+  assert.deepEqual(learningState(m, slash), initial);
+  assert.equal(learningState(m, ultimate).kind, 'ultimate');
+  assert.equal(learningEntry(data, m, ultimate).completedLabel, '習得済み');
+  assert.deepEqual(order(), original);
   m.skillLevels = { [slash.id]: skillMaxLevel(slash) };
-  assert.ok(inLearningMode(m, slash, 'known'));
-  assert.ok(!inLearningMode(m, slash, 'up'));
-  assert.ok(learningEntry(data, m, slash).full);
+  assert.deepEqual(order(), original);
+  assert.equal(learningEntry(data, m, slash).completedLabel, 'MAX');
+  assert.equal(learningEntry(data, m, slash).ap, undefined);
 });
 
-test('検索、装備中、装備条件、AP順を組み合わせても元の標準順を変更しない', () => {
-  const base = { skill: slash, category: '攻撃', jobName: '戦士', summary: '敵を斬る', ap: 20 };
-  const rows = [base, { ...base, ap: 10, equipped: true }, { ...base, warning: '盾', ap: 5 }, { ...base, reason: 'AP', ap: 100 }];
-  assert.deepEqual(filterLearning(rows, { query: '斬る', category: '攻撃', usable: true, ready: true, order: 'low' }), [rows[1], base]);
-  assert.deepEqual(filterLearning(rows, { query: slash.name, equipped: true }), [rows[1]]);
-  assert.deepEqual(filterLearning(rows, { query: '戦士', order: 'high' }), [rows[3], base, rows[1], rows[2]]);
+test('強化段階がない技能と奥義は習得済み、最終強化した技能はMAXを表示し、追加APを求めない', () => {
+  const m = fresh().party[0];
+  m.visitedJobs = data.jobs.map(j => j.id);
+  const { skills } = learningCatalog(data, m, '*');
+  m.learned = skills.map(s => s.id);
+  m.skillLevels = Object.fromEntries(skills.map(s => [s.id, skillMaxLevel(s)]));
+  const rows = skills.map(s => learningEntry(data, m, s));
+  for (const { skill, full, completedLabel, ap } of rows) {
+    assert.ok(full);
+    assert.equal(ap, undefined);
+    assert.equal(completedLabel, skill.isFinal || !skill.effect.levels?.length ? '習得済み' : 'MAX');
+  }
+  assert.deepEqual(filterLearning(rows, { ready: true }), []);
+});
+
+test('効果分類・装備中・装備条件・AP順を組み合わせ、完了済みは必要APの昇順でも降順でも末尾にする', () => {
+  const base = { skill: slash, category: '攻撃', ap: 20 };
+  const done = { skill: ultimate, category: '回復', full: true };
+  const rows = [base, done, { ...base, ap: 10, equipped: true }, { ...base, warning: '盾', ap: 5 }, { ...base, reason: 'AP', ap: 100 }];
+  assert.deepEqual(filterLearning(rows, { category: '攻撃', usable: true, ready: true, order: 'low' }), [rows[2], base]);
+  assert.deepEqual(filterLearning(rows, { equipped: true }), [rows[2]]);
+  assert.deepEqual(filterLearning(rows, { order: 'low' }), [rows[3], rows[2], base, rows[4], done]);
+  assert.deepEqual(filterLearning(rows, { order: 'high' }), [rows[4], base, rows[2], rows[3], done]);
+  assert.deepEqual(filterLearning(rows, { category: '回復' }), [done]);
   assert.equal(rows[0], base);
+});
+
+test('習得・強化可能のみは新規習得と次の強化を合算し、AP不足と奥義の前提未達を除く', () => {
+  const m = fresh().party[0];
+  m.ap = 20;
+  m.learned = [slash.id];
+  const ids = [slash.id, 'V2-warrior-A02', 'V2-warrior-A03', ultimate.id];
+  const ready = () => filterLearning(ids.map(id => learningEntry(data, m, data.skills.get(id))),
+    { ready: true }).map(e => e.skill.id);
+  assert.deepEqual(ready(), [slash.id, 'V2-warrior-A03']);
+  m.ap = 1000;
+  assert.deepEqual(ready(), ids.slice(0, 3));
 });
 
 test('盾を外すと盾打ちの発動条件だけを警告し、習得はできる', () => {

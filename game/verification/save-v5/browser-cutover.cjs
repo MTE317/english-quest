@@ -32,28 +32,25 @@ async function checkAllJobDetails(page, warrior, state) {
       const seen = new Set();
       for (const kind of ['actions', 'passives', 'ultimate']) {
         document.querySelector('[data-kind="' + kind + '"]').click();
-        for (const mode of ['learn', 'known']) {
-          document.querySelector('[data-mode="' + mode + '"]').click();
-          for (const button of document.querySelectorAll('.sl-row')) {
-            button.click();
-            const sheet = document.querySelector('dialog[open] .sl-sheet');
-            const card = sheet ?? document.querySelector('.learning .ls-detail');
-            card.querySelector('.skill-details-open').click();
-            const dialog = document.querySelector('dialog.skill-details[open]');
-            const name = button.querySelector('.ls-name b').textContent;
-            const summary = card.querySelector('.skill-shop-effect')?.textContent;
-            const explanation = dialog?.querySelector('.skill-details-body > p')?.textContent;
-            if (!summary || /[0-9０-９%％]/.test(summary) || summary !== explanation || /99行動|眠った敵を巻き込まない/.test(dialog.textContent))
-              throw Error(id + ' ' + name + ' ' + summary + ' / ' + explanation);
-            if (dialog?.querySelector('h2').textContent !== name || dialog.querySelectorAll('button').length !== 1 ||
-                /NaN|undefined|Infinity|強化内容/.test(dialog.textContent) ||
-                [card, dialog, ...dialog.querySelectorAll('div, dl')].some(node => node.scrollWidth > node.clientWidth + 1))
-              throw Error(id + ' ' + name + ' ' + dialog?.textContent);
-            dialog.querySelector('button').click();
-            sheet?.closest('dialog').close();
-            if (seen.has(button.dataset.skill)) throw Error('Duplicate skill ' + button.dataset.skill);
-            seen.add(button.dataset.skill);
-          }
+        for (const button of document.querySelectorAll('.sl-row')) {
+          button.click();
+          const sheet = document.querySelector('dialog[open] .sl-sheet');
+          const card = sheet ?? document.querySelector('.learning .ls-detail');
+          card.querySelector('.skill-details-open').click();
+          const dialog = document.querySelector('dialog.skill-details[open]');
+          const name = button.querySelector('.ls-name b').textContent;
+          const summary = card.querySelector('.skill-shop-effect')?.textContent;
+          const explanation = dialog?.querySelector('.skill-details-body > p')?.textContent;
+          if (!summary || /[0-9０-９%％]/.test(summary) || summary !== explanation || /99行動|眠った敵を巻き込まない/.test(dialog.textContent))
+            throw Error(id + ' ' + name + ' ' + summary + ' / ' + explanation);
+          if (dialog?.querySelector('h2').textContent !== name || dialog.querySelectorAll('button').length !== 1 ||
+              /NaN|undefined|Infinity|強化内容/.test(dialog.textContent) ||
+              [card, dialog, ...dialog.querySelectorAll('div, dl')].some(node => node.scrollWidth > node.clientWidth + 1))
+            throw Error(id + ' ' + name + ' ' + dialog?.textContent);
+          dialog.querySelector('button').click();
+          sheet?.closest('dialog').close();
+          if (seen.has(button.dataset.skill)) throw Error('Duplicate skill ' + button.dataset.skill);
+          seen.add(button.dataset.skill);
         }
       }
       if (!seen.size) throw Error('No skills for ' + id);
@@ -73,7 +70,7 @@ async function checkLearningFlow(page, warrior, state, width) {
   await page.evaluate(async () => {
     const { GameSession } = await import('./js/save.js?v=save-v5-2');
     const session = new GameSession(), m = session.game.party[0];
-    m.ap = 1000;
+    m.ap = 2000;
     m.learned = ['warrior-A01','warrior-A04','warrior-A08','knight-A01','black_mage-A01',
       'white_mage-A01','thief-A03','warrior-P02','warrior-P05'].map(id => 'V2-' + id);
     m.loadout = { actions: m.learned.slice(0,7), passives: m.learned.slice(7), ultimate: [] };
@@ -88,13 +85,25 @@ async function checkLearningFlow(page, warrior, state, width) {
     await page.locator('[data-skill="V2-warrior-' + id + '"]').click();
     await detail.getByRole('button', { name: /覚える/ }).click();
   };
+  const slash = page.locator('[data-skill="V2-warrior-A02"]');
+  const order = () => page.locator('.sl-row').evaluateAll(rows => rows.map(row => row.dataset.skill));
+  const before = await order();
+  assert.equal(await page.locator('.learning [data-mode], .learning input[type="search"]').count(), 0);
+  assert.equal(before.length, 8);
+  assert.equal(await slash.locator('.sl-price b').textContent(), '120 AP');
+  assert.match(await slash.innerText(), /未習得/);
   await learn('A02');
+  assert.deepEqual(await order(), before);
+  assert.equal(await slash.locator('.sl-price b').textContent(), '35 AP');
+  assert.equal(await slash.locator('.sl-level').textContent(), 'Lv1');
+  assert.equal(await slash.locator('.sl-equipped').textContent(), '装備中');
   assert.match(await detail.innerText(), /自動セットしました/);
+  assert.ok(await detail.getByRole('button', {name:/Lv2へ強化/}).isEnabled());
   await close();
   await learn('A03');
   assert.match(await detail.innerText(), /入れ替えが必要/);
   const learned = (await state()).game.party[0];
-  assert.equal(learned.ap, 860);
+  assert.equal(learned.ap, 1860);
   assert.ok(learned.learned.includes('V2-warrior-A03'));
   assert.equal(learned.loadout.actions.at(-1), 'V2-warrior-A02');
   await detail.getByRole('button', { name: '入れ替える' }).click();
@@ -103,12 +112,10 @@ async function checkLearningFlow(page, warrior, state, width) {
   assert.equal((await state()).game.party[0].loadout.actions[0], 'V2-warrior-A03');
   await close();
   await page.locator('.sl-job select').selectOption('*');
-  await page.locator('[data-mode="up"]').click();
   await page.getByLabel('装備中のみ').check();
-  const search = page.getByRole('searchbox', { name: 'スキル検索' });
-  await search.fill('旋風斬');
-  assert.equal(await page.locator('.sl-row').count(), 1);
-  await page.locator('.sl-row').click();
+  assert.equal(await page.locator('.sl-row').count(), learned.loadout.actions.length);
+  await page.getByLabel('並び順').selectOption('low');
+  await slash.click();
   await detail.getByRole('button', { name: /Lv2へ強化/ }).click();
   await detail.getByRole('button', { name: /Lv3へ強化/ }).click();
   await detail.getByRole('button', { name: 'セット画面へ' }).click();
@@ -119,17 +126,40 @@ async function checkLearningFlow(page, warrior, state, width) {
   await close();
   await page.locator('.sl-back').click();
   await page.locator('.sl-back').click();
-  assert.equal(await search.inputValue(), '旋風斬');
+  assert.equal(await page.getByLabel('並び順').inputValue(), 'low');
+  assert.equal(await page.locator('.sl-row.selected').getAttribute('data-skill'), 'V2-warrior-A02');
   assert.ok(await page.getByLabel('装備中のみ').isChecked());
+  await page.getByLabel('装備中のみ').uncheck();
+  await page.getByLabel('並び順').selectOption('std');
+  const allJobs = await order();
+  const list = page.locator('.sl-list');
+  await list.evaluate(node => { node.scrollTop = 42; });
+  await slash.click();
+  const top = () => list.evaluate(node => node.scrollTop);
+  const scroll = await top();
+  assert.ok(scroll > 0);
+  await detail.getByRole('button', {name:/Lv4へ強化/}).click();
+  await detail.getByRole('button', {name:/Lv5へ強化/}).click();
+  assert.equal(await top(), scroll);
+  assert.deepEqual(await order(), allJobs);
+  assert.equal(await slash.locator('.sl-price').textContent(), 'MAX');
+  assert.equal(await slash.locator('.sl-level').textContent(), 'Lv5');
+  assert.equal(await detail.locator('.skill-learning-action').count(), 0);
+  assert.equal(await detail.locator('.sl-completed').textContent(), 'MAX');
+  await close();
+  await page.getByLabel('習得・強化可能のみ').check();
+  assert.equal(await slash.count(), 0);
   await page.locator('.sl-job select').selectOption('warrior');
   await page.locator('.sl-progress').click();
   await page.locator('.sl-pending button').filter({hasText:'天裂き'}).click();
   assert.equal(await detail.locator('.sl-rules .ls-head').count(), 6);
-  assert.equal(await page.locator('[data-mode="up"]').count(), 0);
+  assert.equal(await page.locator('.learning .ls-modes').count(), 0);
   await detail.getByRole('button', {name:/覚える/}).click();
   await close();
   const final = (await state()).game.party[0];
-  assert.equal(final.skillLevels['V2-warrior-A02'], 3);
+  assert.equal(await page.locator('.sl-row.selected .sl-price').textContent(), '習得済み');
+  assert.equal(final.skillLevels['V2-warrior-A02'], 5);
+  assert.equal(final.ap, 840);
   assert.deepEqual(final.loadout.ultimate, ['V2-warrior-U01']);
   assert.deepEqual(final.loadout.actions, ['V2-warrior-A03', ...learned.loadout.actions.slice(1)]);
   await page.reload();
@@ -259,7 +289,6 @@ async function checkMemberNavigation(page) {
       const detail=page.locator(width<760 ? 'dialog[open] .sl-sheet .skill-learning-detail' : '.ls-detail .skill-learning-detail');
       const closeCard=async()=>{ if(width<760) await page.locator('.loadout-dialog[open] > .ls-head button').click(); };
       const selectLearned=async()=>{
-        await page.locator('[data-mode="up"]').click();
         await page.locator('[data-skill="V2-warrior-A01"]').click();
       };
       await page.locator('[data-skill="V2-warrior-A01"]').click();
@@ -293,6 +322,8 @@ async function checkMemberNavigation(page) {
       assert.equal(beforePreview.ap,20);
       assert.equal((await state()).game.party[0].ap,10);
       assert.match(await detail.locator('.sl-pay').innerText(),/あと5 AP/);
+      assert.equal(await page.locator('.sl-row.selected .sl-price .error').first().textContent(), '15 AP');
+      assert.match(await page.locator('.sl-row.selected .sl-price').textContent(), /あと5 AP/);
       assert.ok(await detail.getByRole('button',{name:/Lv2へ強化/}).isDisabled());
       // テスト用セーブだけに不足分を加え、必要額ちょうどで強化と再読込を確認する。
       await page.evaluate(async () => {
@@ -346,7 +377,6 @@ async function checkMemberNavigation(page) {
       assert.deepEqual((await state()).game.party[0],beforeLoadout);
       await page.locator('.member-skill-tabs').getByRole('button',{name:'習得'}).click();
       await page.locator('[data-kind="passives"]').click();
-      await page.locator('[data-mode="learn"]').click();
       await page.locator('.sl-row').filter({hasText:'武芸の基礎'}).click();
       await open.click();
       const passive=page.getByRole('dialog',{name:'武芸の基礎'});

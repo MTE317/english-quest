@@ -5,14 +5,13 @@ import { capacity, usedCapacity, isJobMastered, isLearned, skillMaxLevel, effect
 import { skillMp } from '../battle.js?v=alchemia-1';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { replaceSkills, saveLoadout } from '../skill-loadout.js?v=loadout-1';
-import { learningCatalog, inLearningMode, learningEntry, filterLearning, trainSkill } from '../skill-learning.js?v=learning-1';
+import { learningCatalog, learningEntry, filterLearning, trainSkill } from '../skill-learning.js?v=unified-skills-1';
 import { skillLoadoutKind, equippedSkillIds, skillWeaponText, prerequisiteText } from './skill-presentation.js?v=gear12-1';
 import { skillIcon } from './skill-icons.js?v=gear12-1';
 import { skillUpgradeView } from './skill-upgrade.js?v=frostoria-2';
 import { popup, exchange, loadoutCategory } from './skill-loadout-view.js?v=alchemia-1';
 
 const kinds = { actions: 'アクティブ', passives: 'パッシブ', ultimate: '奥義' };
-const modes = { learn: '未習得', up: '強化', known: '習得済み' };
 const mobile = () => window.matchMedia('(max-width: 759px)').matches;
 const box = (cls, ...children) => el('div', { class: cls }, ...children);
 const small = (text, cls) => el('small', { class: cls }, text);
@@ -59,14 +58,15 @@ function trainingRules(data, member, skill, ap) {
 }
 
 function card(data, member, skill, { detailsButton, train, equip, openSet, locked, message, failed }) {
-  const { level, full, ap, reason, warning, equipped, summary } = learningEntry(data, member, skill);
+  const { level, full, completedLabel, ap, reason, warning, equipped, summary } = learningEntry(data, member, skill);
   const balance = availableAp(data, member);
   const kind = skillLoadoutKind(skill);
   const ids = equippedSkillIds(member, kind);
   const limit = skill.isFinal ? ultimateSlotLimit(data) : capacity(data, member)[kind];
   const used = skill.isFinal ? ids.length : usedCapacity(data, member)[kind];
   const fits = limit - used >= (skill.isFinal ? 1 : skill.cost);
-  const action = level ? `Lv${level + 1}へ強化` : '覚える';
+  const unmet = reason && !reason.startsWith('AP');
+  const action = unmet ? '条件未達' : level ? `Lv${level + 1}へ強化` : '覚える';
   const forecast = !level ? (fits ? '習得後に自動セット' : '習得のみ・空き不足')
     : equipped ? '装備中' : fits ? '未装備' : '未装備・空き不足';
   const req = skillWeaponText(data, effectiveSkill(data, member, skill));
@@ -90,20 +90,20 @@ function card(data, member, skill, { detailsButton, train, equip, openSet, locke
     pre !== 'なし' ? small('前提　' + pre) : null,
     skill.isFinal && !level ? trainingRules(data, member, skill, balance) : null,
     level && !full ? skillUpgradeView(data, member, skill) : null,
-    full ? bold(skillMaxLevel(skill) > 1 ? '最大Lvです' : '習得済み', 'sl-good') :
+    full ? null :
       box('ls-head sl-pay', '所持AP', bold(balance), '→',
         bold(balance < ap ? `あと${ap - balance} AP` : `${balance - ap} AP`, balance < ap ? 'error' : 'sl-good')),
-    locked ? small(locked, 'error') : reason && !reason.startsWith('AP') && !skill.isFinal ? small(reason, 'ls-gold') : null,
+    locked ? small(locked, 'error') : unmet && !skill.isFinal ? small(reason, 'ls-gold') : null,
     box('ls-head sl-forecast', bold(forecast, fits || equipped ? 'sl-good' : 'ls-gold'),
       level && !equipped ? button(fits ? 'セットする' : '入れ替える',
         () => equip({ ids, used, limit, fits }), { disabled: !!locked, class: 'ls-swap' }) :
-        equipped && !full ? button('セット画面へ', openSet) : null),
+        equipped ? button('セット画面へ', openSet) : null),
     box('ls-buttons', detailsButton(member, skill),
-      full ? button('セット画面へ', openSet, { class: 'primary' }) :
+      full ? bold(completedLabel, 'sl-completed') :
         button(`${action}　${ap} AP`, () => train(level), {
           class: 'primary skill-learning-action', disabled: !!(locked || reason), 'aria-label': `${action}（AP ${ap}）`,
         })),
-    level && !equipped && !full ? button('セット画面で確認', openSet, { class: 'ghost sl-link' }) : null);
+    level && !equipped ? button('セット画面で確認', openSet, { class: 'ghost sl-link' }) : null);
 }
 
 export function learningView(data, session, index, state, { detailsButton, jobName, openSet, ap }) {
@@ -117,13 +117,11 @@ export function learningView(data, session, index, state, { detailsButton, jobNa
     const balance = availableAp(data, member);
     const { jobs, selected, skills } = learningCatalog(data, member, state.job);
     state.job = selected;
-    const { kind, mode, job } = state;
-    const tab = kind + ':' + mode;
-    const filters = state.tabs[tab] ??= {};
-    const group = skills.filter(s => skillLoadoutKind(s) === kind);
-    const entries = group.filter(s => inLearningMode(member, s, mode)).map(s => {
+    const { kind, job } = state;
+    const filters = state.tabs[kind] ??= {};
+    const entries = skills.filter(s => skillLoadoutKind(s) === kind).map(s => {
       const entry = learningEntry(data, member, s);
-      return { ...entry, category: loadoutCategory(s, entry.summary), jobName: jobName(s.job) };
+      return { ...entry, category: loadoutCategory(s, entry.summary) };
     }).sort((a,b) => jobs.indexOf(a.skill.job) - jobs.indexOf(b.skill.job) || a.skill.stage - b.skill.stage);
     const list = box('ls-list learned sl-list'), detail = el('aside', { class: 'ls-detail' });
     const caption = box('ls-head ls-caption');
@@ -144,11 +142,15 @@ export function learningView(data, session, index, state, { detailsButton, jobNa
         if (locked || !root.isConnected || session.game.party[index] !== member) return;
         const y = window.scrollY;
         filters.top = list.scrollTop;
-        let result;
+        const selected = list.querySelector('.selected');
+        const result = { skill };
+        // AP順や装備中優先で並びが変わる場合も、選択行の見えていた位置を保つ。
+        if (selected) result.offset = selected.getBoundingClientRect().top - list.getBoundingClientRect().top;
         try {
-          result = { skill, message: edit() || success };
+          result.message = edit() || success;
         } catch (err) {
-          result = { skill, message: err.message, failed: true };
+          result.message = err.message;
+          result.failed = true;
         }
         draw(result);
         window.scrollTo(0, y);
@@ -178,22 +180,28 @@ export function learningView(data, session, index, state, { detailsButton, jobNa
       }
     }
 
-    function paint() {
+    function paint(notice) {
       const matches = filterLearning(entries, filters);
-      const chosen = matches.find(e => e.skill.id === filters.selected) ?? matches[0];
+      const selected = matches.find(e => e.skill.id === filters.selected);
+      // 「習得・強化可能のみ」から外れた直後も、結果とセット操作は同じ詳細に残す。
+      const chosen = selected ?? (notice ? null : matches[0]);
       filters.selected = chosen?.skill.id;
-      render(caption, bold(`${matches.length}件`), small('スキル名で詳細を確認'),
-        button('条件をクリア', () => { delete state.tabs[tab]; draw(); }, { class: 'ghost' }));
-      const rows = matches.map(({ skill, level, full, equipped, ap, reason, category, warning }) => {
-        const tag = mode !== 'known' ? `${ap} AP` : full ? (skillMaxLevel(skill) > 1 ? '最大Lv' : '習得済み') : `Lv${level}/${skillMaxLevel(skill)}`;
-        const status = mode === 'known' ? (equipped ? '装備中' : '未装備') : reason && !reason.startsWith('AP') ? '前提未達'
-          : ap > balance ? `あと${ap - balance} AP` : mode === 'learn' ? '習得可能' : '強化可能';
-        const meta = [job === '*' ? jobName(skill.job) : category, mode === 'up' ? `Lv${level} → ${level + 1}` :
-          skill.isFinal ? '奥義 1枠' : `容量 ${skill.cost}`, mode === 'up' && equipped ? '装備中' : ''].filter(Boolean);
+      render(caption, bold(`${matches.length}件`), small('スキルを選んで詳細を確認'),
+        button('条件をクリア', () => { delete state.tabs[kind]; draw(); }, { class: 'ghost' }));
+      const rows = matches.map(({ skill, level, full, completedLabel, equipped, ap, reason, category, warning }) => {
+        const short = !full && ap > balance;
+        const unmet = reason && !reason.startsWith('AP');
+        const status = short ? `あと${ap - balance} AP` : unmet ? '条件未達' : level ? '強化可能' : '習得可能';
+        const cost = skill.isFinal ? '奥義 1枠' : `容量 ${skill.cost}`;
         const row = button([skillIcon(data, skill, member),
-          el('span', { class: 'ls-name' }, bold(skill.name), small(meta.join(' ・ ')), warning ? small('装備条件未達', 'error') : null),
-          el('span', { class: 'sl-price' }, bold(tag), small(status,
-            mode === 'known' ? equipped ? 'sl-good' : '' : reason ? 'error' : 'sl-good'))], () => {
+          el('span', { class: 'ls-name' },
+            el('span', { class: 'sl-title' }, bold(skill.name),
+              !level ? small('未習得') : skillMaxLevel(skill) > 1 ? small(`Lv${level}`, 'sl-level') : null),
+            small([`${job === '*' ? jobName(skill.job) : category} ・ ${cost}`,
+              equipped ? el('span', { class: 'sl-equipped' }, '装備中') : null]),
+            warning ? small('装備条件未達', 'error') : null),
+          el('span', { class: 'sl-price' }, bold(completedLabel || `${ap} AP`, short ? 'error' : ''),
+            full ? null : small(status, reason ? 'error' : 'sl-good'))], () => {
           filters.selected = skill.id;
           list.querySelector('.selected')?.classList.remove('selected');
           row.classList.add('selected');
@@ -201,14 +209,18 @@ export function learningView(data, session, index, state, { detailsButton, jobNa
         }, { class: 'ls-row sl-row' + (chosen?.skill === skill ? ' selected' : ''), 'data-skill': skill.id });
         return row;
       });
-      const empty = entries.length ? '条件に合うスキルはありません。' : mode === 'learn' ? 'この種類はすべて習得しました。'
-        : mode === 'up' ? '強化できるスキルはありません。' : 'この種類はまだ習得していません。';
+      const empty = entries.length ? '条件に合うスキルはありません。' : 'この種類のスキルはありません。';
       render(list, rows.length ? rows : box('ls-empty', empty, job !== '*' && jobs.length > 1 ?
         button('全ジョブで見る', () => change({ job: '*', tabs: {} })) : null));
-      if (chosen) show(chosen.skill);
+      if (notice) show(notice.skill, notice, true);
+      else if (chosen) show(chosen.skill);
       else {
         state.selected = null;
         render(detail, box('ls-empty', '一覧からスキルを選択してください。'));
+      }
+      if (selected && notice?.offset != null) {
+        const row = list.querySelector('.selected');
+        filters.top = row.getBoundingClientRect().top - list.getBoundingClientRect().top - notice.offset;
       }
       list.scrollTop = filters.top ?? 0;
     }
@@ -222,43 +234,33 @@ export function learningView(data, session, index, state, { detailsButton, jobNa
     const categories = [...new Set(entries.map(e => e.category))];
     if (!categories.includes(filters.category)) filters.category = '';
     const sorts = [['std', '標準順'], ['low', '必要APが少ない順'], ['high', '必要APが多い順'],
-      ['ready', '実行可能な順'], ['equipped', '装備中優先'], ['name', 'スキル名順']]
-      .filter(([key]) => !(mode === 'learn' && key === 'equipped') && !(mode === 'known' && key === 'ready'));
+      ['ready', '実行可能な順'], ['equipped', '装備中優先'], ['name', 'スキル名順']];
     ap.textContent = `所持AP　${balance}`;
     render(root,
       locked ? small(locked, 'error') : null,
       box('sl-job', select('習得元ジョブ', jobOptions, job, id => change({ job: id, tabs: {} }, '.sl-job select')),
         progress(data, member, skills, job, jobName, skill => {
           const next = skillLoadoutKind(skill);
-          delete state.tabs[next + ':learn'];
-          change({ kind: next, mode: 'learn', focus: skill.id });
+          delete state.tabs[next];
+          change({ kind: next, focus: skill.id });
         })),
       el('div', { class: 'skill-loadout-tabs', role: 'group', 'aria-label': 'スキルの種類' },
         Object.entries(kinds).map(([id, title]) => {
           const rows = skills.filter(s => skillLoadoutKind(s) === id);
           return button([title, small(`${count(member, rows)} / ${rows.length}`)], () =>
-            change({ kind: id, mode: id === 'ultimate' && mode === 'up' ? 'learn' : mode }, '.skill-loadout-tab[aria-pressed=true]'),
+            change({ kind: id }, '.skill-loadout-tab[aria-pressed=true]'),
           { class: 'skill-loadout-tab', 'aria-pressed': String(kind === id), 'data-kind': id });
         })),
-      box('ls-modes', Object.entries(modes).map(([id, title]) => kind === 'ultimate' && id === 'up' ? null :
-        button(`${title}　${group.filter(s => inLearningMode(member, s, id)).length}`, () =>
-          change({ mode: id }, '.ls-modes [aria-pressed=true]'), { 'aria-pressed': String(mode === id), 'data-mode': id }))),
       box('ls-filters',
-        select('効果分類', [['','すべての分類'], ...categories.map(c => [c,c])], filters.category, v => edit('category', v)),
-        select('並び順', sorts, filters.order, v => edit('order', v)),
-        el('input', { type: 'search', placeholder: 'スキル名・効果で検索', 'aria-label': 'スキル検索', value: filters.query,
-          oninput: e => edit('query', e.target.value) })),
-      box('ls-checks', mode !== 'known' ? check('ready', mode === 'up' ? '強化可能のみ' : '習得可能のみ') : null,
-        mode !== 'learn' ? check('equipped', '装備中のみ') : null, check('usable', '装備条件を満たす')),
+        select('効果分類', [['', 'すべての分類'], ...categories.map(c => [c, c])], filters.category, v => edit('category', v)),
+        select('並び順', sorts, filters.order, v => edit('order', v))),
+      box('ls-checks', check('ready', kind === 'ultimate' ? '習得可能のみ' : '習得・強化可能のみ'),
+        check('equipped', '装備中のみ'), check('usable', '装備条件を満たす')),
       box('ls-body', box('', caption, list), detail));
     const focus = state.focus;
     if (focus) filters.selected = focus;
     delete state.focus;
-    paint();
-    if (result) {
-      if (filters.selected !== result.skill.id) list.querySelector('.selected')?.classList.remove('selected');
-      show(result.skill, result, true);
-    }
+    paint(result);
     // 初回はまだ DOM 外なので、挿入後にリスト位置と詳細を復元。
     queueMicrotask(() => {
       if (!list.isConnected) return;
