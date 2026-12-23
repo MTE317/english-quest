@@ -579,7 +579,7 @@ function replaceCommonAffix(target, replaced, { id, value, position }, mul) {
   if (target.rerollAffixKey === replaced) target.rerollAffixKey = id;
 }
 
-export function reforgeQuote(data, gear) {
+export function reforgeQuote(data, gear, crystalId = '') {
   const def = rankedDropDefinition(data, gear, true);
   const rule = data.balance.equipment_economy.enchant.reforge;
   if (!def || !validRarityWeights(rule?.weights)) return {reason:'再鍛造できるドロップ装備を選んでください。'};
@@ -589,20 +589,35 @@ export function reforgeQuote(data, gear) {
     weights[minimum] += weights[i];
     weights[i] = 0;
   }
+  const powder = enchantPowderCost(data,'reforge');
+  const materials = { [ENCHANT_POWDER_ID]:powder };
+  let target;
+  if (crystalId !== '') {
+    if (typeof crystalId !== 'string' || !Object.hasOwn(QUALITY_CRYSTALS, crystalId) || !data.materials.has(crystalId))
+      return {reason:'指定できない魔晶石です。'};
+    const rarity = QUALITY_CRYSTALS[crystalId];
+    const slots = RARITY_FIRST_IDS.indexOf(rarity);
+    if (slots < minimum || !Number.isSafeInteger(rule.crystalCount) || rule.crystalCount < 1)
+      return {reason:'魔晶石による再鍛造の設定が不正です。'};
+    materials[crystalId] = rule.crystalCount;
+    weights.fill(0);
+    weights[slots] = 100;
+    target = { rarity, slots, fill:data.balance.loot_refresh.rarityFirst.gapFill[slots] };
+  }
   const index = RARITY_FIRST_IDS.indexOf(gear.rarity);
   const down = weights.slice(0, index).reduce((n, weight) => n + weight, 0);
   return { weights, down, same:weights[index], up:100 - down - weights[index],
-    gold:enchantCost(data,def,'reforge'), powder:enchantPowderCost(data,'reforge') };
+    gold:enchantCost(data,def,'reforge'), powder, materials, target };
 }
 
-export function reforge(data, game, gear, rng = Math.random) {
-  const quote = reforgeQuote(data, gear);
+export function reforge(data, game, gear, rng = Math.random, crystalId) {
+  const quote = reforgeQuote(data, gear, crystalId);
   if (quote.reason) throw Error(quote.reason);
   const def = definitionForInstance(data, gear);
-  const tier = rarityFirstTier({ ...data.balance.loot_refresh.rarityFirst, weights:quote.weights }, rng);
+  const tier = quote.target ?? rarityFirstTier({ ...data.balance.loot_refresh.rarityFirst, weights:quote.weights }, rng);
   const rolled = rollSet(data, def, 'common', rng, { generation:AFFIX_V2, craftSlots:tier.slots,
     captureQuality:true, source:'workshop', mul:facilityValueMul(data, game) });
-  pay(game, quote.gold, { [ENCHANT_POWDER_ID]:quote.powder });
+  pay(game, quote.gold, quote.materials);
   gear.rarity = tier.rarity;
   gear.dropRarityFill = tier.fill;
   applyEnchantRoll(gear, rolled, true);
