@@ -1,3 +1,4 @@
+import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
 import { skillUpgradeView } from '../ui/skill-upgrade.js?v=frostoria-2';
 import { openSkillDetails } from '../ui/skill-details.js?v=frostoria-2';
@@ -322,11 +323,16 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
   const m = session.game.party[index];
   const equipmentPanel = el('section', { class: 'equipment-picker', id: 'equipment-picker', hidden: true });
   const slotButtons = new Map();
+  const sharedWeapon = !m.equip.offhand && m.equip.weapon &&
+    weaponHands(data, gearDef(data, m.equip.weapon), m.equipmentRulesGeneration) === 2;
+  // 両手持ちのサブ枠は表示だけ共有し、変更・解除は武器枠で行う。
+  const equipmentSlot = slot => slot === 'offhand' && sharedWeapon ? 'weapon' : slot;
   function selectSlot(slot) {
     selectedSlot = slot;
     for (const [id, button] of slotButtons) button.setAttribute('aria-pressed', String(id === slot));
     equipmentPanel.hidden = false;
-    showSlot(index, slot, equipmentPanel, () => showMember(index, 'equipment', slot, { scroll: false }));
+    const source = equipmentSlot(slot);
+    showSlot(index, source, equipmentPanel, () => showMember(index, 'equipment', source, { scroll: false }));
   }
   const st = computeStats(data, m);
   const cap = levelCap(data);
@@ -462,11 +468,12 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
       `装備重量：${weightLabel(equipmentWeight(data,m))}`) : null,
     el('ul', { class: 'equipment-slots' },
       SLOTS.map((slot) => {
-        const gear = m.equip[slot];
+        const source = equipmentSlot(slot);
+        const gear = m.equip[source];
         const def = gear ? gearDef(data, gear) : null;
         const rarity = gear ? gearRarity(gear) : null;
         const rarityName = gear ? gearRarityLabel(data, rarity) : null;
-        const name = gear ? gearLabel(gear, m) : '未装備';
+        const name = source !== slot ? `【両手持ち】${gearLabel(gear, m)}` : gear ? gearLabel(gear, m) : '未装備';
         const icon = equipmentIcon(def, data) ?? armorIcon(slot);
         const button = el('button', { type: 'button',
           'data-rarity': rarity, title: rarityName,
