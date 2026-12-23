@@ -22,7 +22,7 @@ import { usesMap1Loot } from './map1-crafting.js?v=gear12-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=gear12-1';
 import { activeRewardProfile } from './monster-rewards.js?v=gear12-1';
 import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=frostoria-2';
-import { explorationBonus } from './guild-habitat-rewards.js?v=frostoria-2';
+import { explorationBonus } from './guild-habitat-rewards.js?v=mycelia-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -163,7 +163,7 @@ const usesDropRefreshRewards = (data, dungeonId) => data.balance.loot_refresh?.a
 function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   // 公開前に出発した遠征でも、新しく入る★帯に限って配置版を記録する。
   const revision = data.encounterStatPreview?.active[node.rank];
-  if (node.region === 6 && node.rank >= 8 && revision) {
+  if (node.region >= 6 && node.rank >= 8 && revision) {
     run.enemyStatRevisions ??= {};
     run.enemyStatRevisions[node.rank] ??= revision;
   }

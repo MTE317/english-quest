@@ -21,6 +21,8 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
     ...graph.nodes.filter(n => regionKeys.has(n.key)),
     ...graph.stones.filter(s => regionStones.has(s.id)).map(s => region === 2 && s.id === 'map_stone_2' ? { ...s, y: -1 }
       : region === 6 && s.id === 'map_stone_6' ? { ...s, y: 0 }
+      : region === 7 && s.id === 'map_stone_7' ? { ...s, y: 0 }
+      : region === 7 && s.id === 'map_stone_10' ? { ...s, x: 0 }
       : region === 6 && s.id === 'map_stone_12' ? { ...s, x: 2 } : s),
   ];
   const point = id => places.find(p => (p.key ?? p.id) === id);

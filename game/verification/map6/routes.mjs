@@ -14,11 +14,11 @@ spec.jobs = defaultPartySpecs(data).map(m=>m.job);
 const [, ,key,stageArg='2',trialsArg='8',gapArg='0'] = process.argv;
 const node = data.worldRoutes.nodes.find(n=>n.key===key);
 const stage = Number(stageArg), trials = Number(trialsArg), gap = Number(gapArg);
-assert(node?.region===6 && node.rank>=8 && [1,2,3].includes(stage));
+assert([6,7].includes(node?.region) && [1,2,3].includes(stage));
 assert(Number.isSafeInteger(trials) && trials>0 && [0,1,2].includes(gap));
 const star = node.rank, lv = star*10;
 // ★9〜10のAP予算は★8の同段階と同じに固定。
-const profile = {...profiles.find(p=>p.star===8 && p.stage===stage),star,lv,offset:-gap};
+const profile = {...profiles.find(p=>p.star===Math.min(8,star) && p.stage===stage),star,lv,offset:-gap};
 const setup = fixture(data,profile,{supplies:'starter-budget'});
 const floors = Array(node.battles).fill(0);
 let wins=0, questions=0;
@@ -26,10 +26,10 @@ for(let i=0;i<trials;i++){
   const session = new GameSession({storage:new MemoryStorage()});
   const game = structuredClone(setup.game);
   game.gold=1e6;
-  game.worldJourney.stones.push('map_stone_6');
+  game.worldJourney.stones.push('map_stone_'+node.region);
   game.worldJourney.visited.push(key);
   session.startNew(game);
-  startRun(data,session,{worldStoneId:'map_stone_6',dungeonId:node.id,stoneId:'00',seed:seedFor('upper',key,i)});
+  startRun(data,session,{worldStoneId:'map_stone_'+node.region,dungeonId:node.id,stoneId:'00',seed:seedFor('upper',key,i)});
   for(let floor=1;floor<=node.battles;floor++){
     if(floor>1)prepareNextBattle(data,session.game);
     startNextBattle(data,session);
