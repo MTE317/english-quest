@@ -1,4 +1,4 @@
-import { ENCHANT_POWDER_ID, STONE_STAGES } from './workshop-materials.js?v=difficulty-equipment-1';
+import { ENCHANT_POWDER_ID, STONE_STAGES } from './workshop-materials.js?v=gear12-1';
 
 // 新規に生成しない旧エリートは、保存済み戦闘の決着時のみ従来の素材倍率を使う。
 export const savedRareMultiplier = enemy => enemy.eliteId === 'elite' ? 3 : 1;

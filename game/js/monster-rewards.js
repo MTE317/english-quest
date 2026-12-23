@@ -1,7 +1,7 @@
-import { materialCandidates } from './monster-material-drops.js?v=difficulty-equipment-1';
-import { map1WorkshopDrops } from './map1-crafting.js?v=ultimate-rarity-2';
-import { usesIndividualEquipment } from './individual-equipment.js?v=ultimate-rarity-2';
-import { regionalCraftMaterial, regionalEssenceDrop } from './regional-crafting.js?v=ultimate-rarity-2';
+import { materialCandidates } from './monster-material-drops.js?v=gear12-1';
+import { map1WorkshopDrops } from './map1-crafting.js?v=gear12-1';
+import { usesIndividualEquipment } from './individual-equipment.js?v=gear12-1';
+import { regionalCraftMaterial, regionalEssenceDrop } from './regional-crafting.js?v=gear12-1';
 // 廃止前に保存された戦闘の精算専用。固定個体の「elite」には冠の倍率を掛けない。
 const savedPrefixes = new Set(['raging','hardened','swift','giant','frost','blazing','venom','shadow',
   'ancient','cursed','thunder','holy','mad','regen','stone','silent']);

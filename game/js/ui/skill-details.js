@@ -1,13 +1,13 @@
 import { skillConditions } from './skill-conditions.js';
 import {design, RACE_PASSIVE_CAP} from '../f2.js';
-import { jobEffectRows } from './job-effect-rows.js';
+import { jobEffectRows } from './job-effect-rows.js?v=gear12-1';
 import { el } from '../dom.js?v=skill-growth-2';
-import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=ultimate-rarity-2';
-import { skillMp } from '../battle.js?v=enemy-affinities-1';
+import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=gear12-1';
+import { skillMp } from '../battle.js?v=gear12-1';
 import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
 import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2';
-import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=ultimate-rarity-2';
-import { skillIcon } from './skill-icons.js?v=ultimate-rarity-2';
+import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=gear12-1';
+import { skillIcon } from './skill-icons.js?v=gear12-1';
 
 const stats = {
   luk: '運', mag: '魔力', crt: '会心率', crit_dmg: '会心ダメージ', counter_power: '反撃ダメージ',

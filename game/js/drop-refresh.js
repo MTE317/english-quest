@@ -1,15 +1,15 @@
 import { WEAPON_LINEUP, commonWeaponAvailable } from './common-weapon-drops.js';
-import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
-import { dropMintDefinition } from './drop-refresh-lineup.js?v=ultimate-rarity-2';
-import { NAMED_DROP_GENERATION, namedDropRate, usesNamedRates } from './drop-refresh-named.js?v=frostoria-1';
+import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
+import { dropMintDefinition } from './drop-refresh-lineup.js?v=gear12-1';
+import { NAMED_DROP_GENERATION, namedDropRate, usesNamedRates } from './drop-refresh-named.js?v=gear12-1';
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ultimate-rarity-2';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
-import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=ultimate-rarity-2';
+import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=gear12-1';
 import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=ultimate-rarity-2';
-import { craftAccess } from './craft-access.js?v=ultimate-rarity-2';
-import { makeGear } from './character.js?v=ultimate-rarity-2';
+import { craftAccess } from './craft-access.js?v=gear12-1';
+import { makeGear } from './character.js?v=gear12-1';
 import { rollSet } from './enchantment-roll.js?v=ultimate-rarity-2';
-import { pickWeighted } from './gear-drop-rules.js?v=ultimate-rarity-2';
+import { pickWeighted } from './gear-drop-rules.js?v=gear12-1';
 
 const bodySlots = new Set(['head','body','arm']);
 const categories = ['weapon','armor','shield','cloak','accessory'];
