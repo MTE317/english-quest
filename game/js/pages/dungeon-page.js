@@ -16,13 +16,13 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   lateRestStop, restStopGuide, runFloorCount,
   flushPendingLoot,
-} from '../dungeon.js?v=cleanup-habitat-1';
+} from '../dungeon.js?v=habitat-gold-1';
 import { backpackSummary, addItem } from '../loot.js?v=astraea-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=gear12-1';
 import { createBattleView } from '../ui/battle-view.js?v=cleanup-habitat-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=current-cleanup-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=cleanup-habitat-1';
-import { hasGuildHabitat } from '../guild-habitat.js?v=habitat-economy-1';
+import { hasGuildHabitat } from '../guild-habitat.js?v=habitat-gold-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=astraea-1';
@@ -36,8 +36,8 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=current-cleanup-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=astraea-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=cleanup-habitat-1';
-import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=habitat-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=habitat-gold-1';
+import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=habitat-gold-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();

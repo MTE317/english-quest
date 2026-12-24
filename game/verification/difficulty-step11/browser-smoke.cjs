@@ -67,7 +67,7 @@ const key = 'englishQuest.save.v5';
         await overflow();
         const buy = button('生息情報を購入する（300 G）');
         const before = (await state()).game.gold;
-        await page.getByText(/全図鑑完成で購入価格の半額（150 G）/).waitFor();
+        await page.getByText(/全モンスター観測：300 G／全図鑑完成：購入額の3〜5倍/).waitFor();
         await buy.click();
         await page.waitForFunction(([k, amount]) => JSON.parse(localStorage.getItem(k)).game.gold === amount, [key, before - 300]);
         assert.equal(await buy.count(), 0);
