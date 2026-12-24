@@ -8,7 +8,7 @@ import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from 
 import { loadGameData } from '../gamedata.js?v=astraea-1';
 import { GameSession } from '../save.js?v=current-cleanup-1';
 import { normalizeSessionGame } from '../game-state.js?v=frostoria-2';
-import { seededRng } from '../dungeon.js?v=current-cleanup-1';
+import { seededRng } from '../dungeon.js?v=cleanup-habitat-1';
 import {
   calendarOf,
 } from '../town.js?v=current-cleanup-1';
@@ -19,14 +19,14 @@ import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=cu
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=current-cleanup-1';
-import { buyGuildHabitat } from '../guild-habitat.js?v=frostoria-2';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=current-cleanup-1';
-import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=astraea-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=cleanup-habitat-1';
+import { buyGuildHabitat } from '../guild-habitat.js?v=habitat-economy-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=cleanup-habitat-1';
+import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=habitat-economy-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=current-cleanup-1';
+import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=cleanup-habitat-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=gear12-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
@@ -152,7 +152,7 @@ function guild() {
     habitat: () => guildHabitatView(data, session.game, calendarOf(data, session.game.day).season?.id, habitatSelection,
       id => act(game => buyGuildHabitat(data, game, id) ? '生息情報を購入しました。' : 'すでに購入済みです。'),
       key => act(game => '調査報酬：' + claimHabitatReward(data, game, key)
-        .map(item => item.name + ' ×' + item.count).join('、') + 'を受け取りました。' +
+        .map(item => item.id === 'gold' ? item.count.toLocaleString('ja-JP') + ' G（調査費還元）' : item.name + ' ×' + item.count).join('、') + 'を受け取りました。' +
         (key === EXPLORATION_REWARD ? '探索の心得がパーティー全員に有効になりました。' : ''))),
   }[guildTab];
   return [sectionTabs({ id: 'guild-tab', label: 'ギルドの窓口', tabs: guildTabs, active: guildTab,

@@ -9,6 +9,9 @@ on:
       - 'game/js/pages/town-page.js'
       - 'game/js/pages/save-page.js'
       - 'game/verification/save-v5/**'
+      - 'game/js/guild-habitat*.js'
+      - 'game/js/ui/guild-habitat-view.js'
+      - 'game/verification/guild-habitat/rewards-browser.cjs'
       - '.github/workflows/save-v5-browser.yml'
 jobs:
   browser:
@@ -32,3 +35,4 @@ jobs:
             sleep 1
           done
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/save-v5/browser-cutover.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/rewards-browser.cjs
