@@ -25,7 +25,7 @@ fs.mkdirSync(out, { recursive: true });
       });
       async function fixture(mode) {
         await page.goto(base + '/fixture');
-        return page.evaluate(async mode => {
+        return page.evaluate(async ({ mode, width }) => {
           const { loadGameData } = await import('/game/js/gamedata.js?v=comprehensive-audit-1');
           const { createNewGame, defaultPartySpecs } = await import('/game/js/game-state.js?v=individual-weapon-rules-1');
           const { GameSession } = await import('/game/js/save.js?v=study-journal-1');
@@ -35,6 +35,7 @@ fs.mkdirSync(out, { recursive: true });
           Object.assign(game.items, { potion: 8, ether: 5, eres_fire_1: 3, eres_ice_1: 2, reward_gold_1: 2, search_1: 2, sres_dot_1: 2 });
           game.worldJourney.stones.push('map_stone_2');
           if (mode === 'departure-visited') game.worldJourney.visited.push('08');
+          if (mode === 'clear-win' && width === 320) delete game.items.return_feather;
           session.startNew(game);
           window.fixture = { data, session, flow };
           if (mode.startsWith('departure')) return;
@@ -53,6 +54,11 @@ fs.mkdirSync(out, { recursive: true });
             flow.startNextBattle(data, session);
             return session.run.bountyEncounter.instanceId;
           }
+          if (mode === 'clear-win') {
+            while (session.run.floor < flow.runFloorCount(data, session.run)) win();
+            win(true);
+            return;
+          }
           if (mode === 'victory') { win(true); return; }
           while (session.run.state === 'ready') win();
           if (mode === 'boss') {
@@ -60,7 +66,7 @@ fs.mkdirSync(out, { recursive: true });
             while (session.run.state === 'ready' && !flow.isBossBattle(data,session.run)) win();
             if (!flow.isBossBattle(data, session.run)) throw Error('Expected upcoming boss fight');
           }
-        }, mode);
+        }, { mode, width });
       }
       await fixture('departure');
       await page.goto(base + '/game/dungeon.html');
@@ -111,11 +117,49 @@ fs.mkdirSync(out, { recursive: true });
       assert.equal(started.reward.id, 'reward_gold_1');
       assert.equal(started.last.dungeonId, 'map1_grassland');
 
+      await fixture('clear-win');
+      await page.goto(base + '/game/dungeon.html');
+      const town = page.getByRole('button', { name: '町に帰る', exact: true });
+      const exits = page.getByRole('group', { name: 'クリア後の行き先' });
+      const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('englishQuest.save.v5')));
+      await town.waitFor();
+      await page.locator('.victory-header').waitFor();
+      assert.equal(await exits.getByRole('button').count(), 3);
+      assert.equal(await page.getByRole('button', { name: '無料帰還', exact: true }).count(), 0);
+      const road = await exits.boundingBox(), home = await town.boundingBox();
+      assert.ok(home.y >= road.y + road.height - 1 && home.y < road.y + road.height + 25);
+      assert.ok(home.y + home.height <= (await page.locator('.ex-recover').boundingBox()).y + 1);
+      assert.ok(Math.abs(home.width - road.width) < 2);
+      await snapshot('cleared');
+      const before = await saved();
+      assert.equal(before.game.items.return_feather ?? 0, width === 320 ? 0 : 1);
+      await town.click();
+      await page.getByText('羽を使わずに帰還できます。', { exact: true }).waitFor();
+      await click('探索に戻る');
+      assert.deepEqual((await saved()).run, before.run);
+      await page.reload();
+      await town.click();
+      await click('無料で帰還');
+      await page.getByRole('heading', { name: '冒険者の町' }).waitFor();
+      const returned = await saved();
+      assert.ok(!returned.run);
+      assert.equal(returned.game.items.return_feather ?? 0, before.game.items.return_feather ?? 0);
+      assert.equal(returned.game.gold, before.game.gold);
+      assert.deepEqual(returned.game.worldJourney.paths, before.game.worldJourney.paths);
+      assert.equal(returned.game.cleared.map1_grassland, 1);
+      for (const gear of before.run.backpack.gear)
+        assert.equal(returned.game.storage.gear.filter(g => g.uid === gear.uid).length, 1);
+      for (const [id, n] of Object.entries(before.run.backpack.materials))
+        assert.equal(returned.game.storage.materials[id], (before.game.storage.materials[id] ?? 0) + n);
+
       await fixture('cleared');
       await page.goto(base + '/game/dungeon.html');
+      await town.click();
+      await click('探索に戻る');
       await page.locator('.journey-exits button').filter({ hasText: '直進' }).click();
       await page.getByText('「古い街道」を発見した。', { exact: true }).waitFor();
       assert.equal(await page.locator('.journey-exits').count(), 0);
+      assert.equal(await town.count(), 0);
       assert.equal(await page.getByRole('button', { name: '見送る', exact: true }).count(), 0);
       await page.getByRole('button', { name: '道具を使う', exact: true }).click();
       await page.getByRole('button', { name: 'もどる', exact: true }).click();
@@ -229,7 +273,7 @@ fs.mkdirSync(out, { recursive: true });
       await page.reload();
       await page.getByRole('button', { name: 'おまかせ回復', exact: true }).waitFor();
       assert.deepEqual(errors, []);
-      results.push({ width, departure: 'pass', committedTravel: 'pass', stone: 'pass', victory: 'pass', bounty: 'pass', errors });
+      results.push({ width, departure: 'pass', townReturn: 'pass', committedTravel: 'pass', stone: 'pass', victory: 'pass', bounty: 'pass', errors });
       await context.close();
     }
     fs.writeFileSync(path.join(out, 'results.json'), JSON.stringify(results, null, 2));
