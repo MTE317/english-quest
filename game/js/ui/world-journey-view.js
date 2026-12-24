@@ -147,8 +147,9 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
       style: `--landscape:url("../art/${scene === 'grassland' ? 'map1-grassland' : scene}.webp")`,
       onclick: () => onDungeon(node.id),
     }, el('strong', {}, node.name),
-    el('small', { class: 'ex-rank' }, '★' + node.rank,
-      hasGuildHabitat(game, node.id) && node.battles ? `　${node.battles}戦` : null),
+    hasGuildHabitat(game, node.id)
+      ? el('small', { class: 'ex-rank' }, '★' + node.rank, node.battles ? `　${node.battles}戦` : null)
+      : null,
     el('span', { class: 'journey-paths', 'aria-hidden': 'true' },
       paths.map(({ label, chosen }) => el('span', { class: `journey-path${chosen ? ' is-chosen' : ''}` },
         chosen ? `✓${label}` : label))),
