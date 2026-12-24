@@ -311,7 +311,7 @@ function settleFromButton(run, item = null) {
   }
 }
 
-function journeyExitActions(run, result) {
+function journeyExitActions(run) {
   const visit = run.worldVisit;
   const routes = worldDataForRun(data, run);
   const revamped = run.worldVersion === 2;
@@ -338,7 +338,7 @@ function journeyExitActions(run, result) {
       } }, entries.length === 1 ? '先に進む' : `${node.name}へ進む`));
     })) : null;
   const message = frontier ? frontierNotice(frontier, run.worldEntryNotice)
-    : run.worldEntryNotice ?? (choices.length || routes.worldRoutes.layout ? 'ダンジョンを踏破した。次の道を選ぼう。' : 'ダンジョンを踏破した。');
+    : run.worldEntryNotice ?? 'ダンジョンを踏破した！';
   return [el('div', { class: 'panel', role: 'status' }, el('p', {}, message),
     frontier && !entries.length && !frontier.nextArea ? el('p', { class: 'muted small' }, 'この地域の続きは準備中です。') : null,
     frontier?.nextArea ? el('p', { class: 'muted small' }, `次の入口（予定）：${frontier.nextArea.name}（${frontier.nextArea.description}）`) : null),
@@ -362,8 +362,7 @@ function journeyExitActions(run, result) {
       }, el('strong', {}, exit.label), el('span', {}, !exit.known ? '？？？' : exit.to === routes.worldRoutes.startStone ? '町へ' : exit.target.name),
       el('small', {}, [exit.known && exit.target?.key && !exit.target.pending ? worldDestinationInfo(routes, exit.target) : '',
         exit.reason || (!revamped && exit.known && !exit.target.level ? '到着後、町に帰還' : ''),
-        !exit.reason && exit.seasonLabel ? `${exit.seasonLabel}のみ` : ''].filter(Boolean).join('・'))))) : null,
-    recoveryButtons(result)];
+        !exit.reason && exit.seasonLabel ? `${exit.seasonLabel}のみ` : ''].filter(Boolean).join('・'))))) : null];
 }
 
 function debugTools() {
@@ -436,12 +435,19 @@ function confirmReturn(run, id) {
   }, { class: 'primary' })]);
 }
 
-function recoveryButtons(result) {
-  const run = session.run;
-  const refresh = () => showRun(result, { recovered: true });
+function fieldReturnButtons(run) {
   const { feather, returnIds } = expeditionCarry(data, session.game, run, session.readOnly);
   const free = run.worldVersion !== 1 && (run.state === 'cleared' || (run.state === 'return_point' &&
     (run.worldVersion !== 2 || lateRestStop(run)?.canReturn)));
+  return free ? button([itemIcon('return_town'), '無料帰還'], () => confirmReturn(run, null), { disabled: session.readOnly })
+    : (returnIds.length ? returnIds : ['return_feather']).map(id => button([itemIcon('return_town'),
+      id === 'return_feather' ? '帰還 ×' + feather : data.items.get(id).name], () => confirmReturn(run, id),
+    { disabled: !returnIds.includes(id), 'aria-label': id === 'return_feather' ? `帰還の羽で帰る（所持${feather}個）` : null }));
+}
+
+function recoveryButtons(result, { returnBelowExits = false } = {}) {
+  const run = session.run;
+  const refresh = () => showRun(result, { recovered: true });
   const incense = fieldIncense(data, session, data.dungeons.get(run.dungeonId), refresh);
   const choices = el('div', { class: 'ex-tabs', role: 'group', 'aria-label': 'おまかせ回復の方法' });
   const choose = value => {
@@ -475,13 +481,9 @@ function recoveryButtons(result) {
         finally { advancing = false; }
       }, 30);
     }, { class: 'auto-recovery', disabled: session.readOnly }));
-  const returnButtons = free ? button([itemIcon('return_town'), '無料帰還'], () => confirmReturn(run, null), { disabled: session.readOnly })
-    : (returnIds.length ? returnIds : ['return_feather']).map(id => button([itemIcon('return_town'),
-      id === 'return_feather' ? '帰還 ×' + feather : data.items.get(id).name], () => confirmReturn(run, id),
-    { disabled: !returnIds.includes(id), 'aria-label': id === 'return_feather' ? `帰還の羽で帰る（所持${feather}個）` : null }));
   return [controls, el('div', { class: 'ex-tools' },
     button([itemIcon('heal_hp'), '道具'], () => showFieldItems(data, session, refresh), { 'aria-label': '道具を使う' }),
-    button([incense.icon, 'お香'], incense.open), returnButtons), incense.panel];
+    button([incense.icon, 'お香'], incense.open), returnBelowExits ? null : fieldReturnButtons(run)), incense.panel];
 }
 
 function advanceButton(result) {
@@ -548,9 +550,14 @@ function showRun(result = null, { recovered = false } = {}) {
       recoveryButtons(result),
     ];
   } else if (run.state === 'cleared' && run.worldVersion) {
-    const [message, shard, choices, ...utilities] = journeyExitActions(run, result);
-    primaryActions = [message, shard, choices];
-    actions = utilities;
+    primaryActions = journeyExitActions(run);
+    const returnBelowExits = run.worldVersion === 2 && !run.worldFrontier;
+    if (returnBelowExits) {
+      primaryActions.push(button(['町に帰る', el('small', {}, '羽不要')], () => confirmReturn(run, null), {
+        class: 'ex-town-return', disabled: session.readOnly, 'aria-label': '町に帰る', 'aria-description': '帰還の羽は不要です',
+      }));
+    }
+    actions = recoveryButtons(result, { returnBelowExits });
   } else if (run.state === 'cleared') {
     actions = [
       el('div', { class: 'panel small' }, run.training ? '育成探索を完了した！' : '最後の戦闘を終えた！ 道具なしで町へ帰れます。'),
