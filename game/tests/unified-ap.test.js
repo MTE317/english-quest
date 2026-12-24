@@ -4,7 +4,7 @@ import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { availableAp, gainAp, normalizeAp } from '../js/ap.js';
 import { changeJob, learnSkill, learnCommon, commonBlock, upgradeSkill, isLearned } from '../js/growth.js';
 import { gainXp, xpToNext } from '../js/character.js';
-import { applyTrainingAnswer } from '../js/training.js';
+import { applyTrainingAnswer } from '../verification/legacy-learning/training.js';
 import { GameSession } from '../js/save.js';
 import { realGameData, MemoryStorage } from './helpers.js';
 const data = realGameData();

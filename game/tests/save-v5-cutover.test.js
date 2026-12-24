@@ -23,59 +23,53 @@ const preserved=(storage)=>{assert.equal(storage.getItem(LEARNING_KEY),learningR
 const seed=(storage)=>{storage.setItem(LEARNING_KEY,learningRaw);storage.setItem(SETTINGS,settingsRaw);};
 const checkNewGame=(s)=>{assert.equal(s.state.version,SAVE_VERSION);assert.equal(s.game.gold,fresh().gold);assert.equal(s.game.party.length,6);assert.ok(s.game.party.every(m=>m.lv===1));assert.deepEqual(s.game.studyJournal,journal);assert.deepEqual(s.game.chants,chants);assert.equal(s.run,null);};
 
-test('旧v1〜v4は進行を引き継がず、学習日誌・使用済報酬・詠唱・設定を維持する',()=>{
+test('旧v1〜v4・控えは一切読み書きせず、現行v5のみ新規作成する',()=>{
   for(const version of [1,2,3,4]){
     const storage=new MemoryStorage();seed(storage);
+    storage.setItem('englishQuest.save.v1',legacy(1));
     storage.setItem(version===4?V4:V2,legacy(version));
-    if(version===4)storage.setItem(V2,legacy(3,{gold:999,studyJournal:{entries:[]}}));
+    storage.setItem('englishQuest.save.v3',legacy(3));
     for(const key of backupKeys)storage.setItem(key,legacy(3));
+    storage.setItem(CHANTS,JSON.stringify(chants));
     storage.setItem(V2+'.broken','raw retained');
+    const before=new Map(storage.m),get=storage.getItem.bind(storage),set=storage.setItem.bind(storage);
+    const accessed=[];
+    storage.getItem=k=>{accessed.push(k);return get(k);};
+    storage.setItem=(k,v)=>{accessed.push(k);set(k,v);};
+    storage.removeItem=k=>{throw Error('予期しない削除: '+k);};
     const s=reopen(storage);
-    assert.equal(s.loadStatus,'retired');assert.equal(s.hasSave,false);
-    assert.equal(storage.getItem(SAVE_KEY),null);
+    assert.equal(s.loadStatus,'none');assert.equal(s.hasSave,false);
+    assert.equal(get(SAVE_KEY),null);
     assert.ok(s.startNew(fresh()));
-    checkNewGame(reopen(storage));preserved(storage);
-    for(const key of [V2,V4,...backupKeys])assert.equal(storage.getItem(key),null,key);
-    assert.equal(storage.getItem(V2+'.broken'),'raw retained');
+    const resumed=reopen(storage);
+    assert.equal(resumed.state.version,SAVE_VERSION);
+    assert.equal(resumed.game.gold,fresh().gold);
+    assert.ok(resumed.game.party.every(m=>m.lv===1));
+    assert.notDeepEqual(resumed.game.studyJournal,journal);
+    assert.notDeepEqual(resumed.game.chants,chants);
+    assert.ok(accessed.every(k=>k===SAVE_KEY),JSON.stringify(accessed));
+    for(const [k,v] of before)assert.equal(get(k),v,k);
+    preserved(storage);
   }
 });
 
-test('新規v5保存の失敗時は旧正本と控えをすべて保持し、再試行で学習記録を救出する',()=>{
+test('旧正本が破損していても新規v5を妨げず、書き込み失敗でも旧キーは保持する',()=>{
   const storage=new MemoryStorage();seed(storage);
-  storage.setItem(V4,legacy(4));storage.setItem(backupKeys[0],legacy(3));
-  const before=new Map(storage.m), s=reopen(storage),write=storage.setItem.bind(storage);
+  storage.setItem(V4,'{broken');storage.setItem(backupKeys[0],legacy(3));
+  const before=new Map(storage.m),s=reopen(storage),write=storage.setItem.bind(storage);
   storage.setItem=(k,v)=>{if(k===SAVE_KEY)throw Error('quota');write(k,v);};
   assert.equal(s.startNew(fresh()),false);
   assert.equal(s.hasSave,false);
   assert.deepEqual(storage.m,before);
   storage.setItem=write;
   assert.ok(s.startNew(fresh()));
-  checkNewGame(reopen(storage));preserved(storage);
+  assert.equal(reopen(storage).loadStatus,'ok');
+  for(const [k,v] of before)assert.equal(storage.getItem(k),v,k);
 });
 
-test('旧正本の破損時は、古い控えで学習を推測せず旧データの消去も拒否する',()=>{
+test('旧タブの書き戻しはv5に影響せず、現行v5の進行削除後も学習と使用済報酬を保持する',()=>{
   const storage=new MemoryStorage();seed(storage);
-  storage.setItem(V4,'{broken');storage.setItem(backupKeys[0],legacy(3));
-  const before=new Map(storage.m),s=reopen(storage);
-  assert.equal(s.startNew(fresh()),false);
-  assert.ok(s.loadError);
-  assert.deepEqual(storage.m,before);
-});
-
-test('正本なしの移行控えから学習のみ救出し、旧詠唱専用控えも引き継ぐ',()=>{
-  const storage=new MemoryStorage();seed(storage);
-  storage.setItem(V2,JSON.stringify({version:4,game:{},retiredSaveSlot:true}));
-  storage.setItem(backupKeys[0],legacy(3,{gold:77,studyJournal:journal},20));
-  storage.setItem(backupKeys[1],legacy(3,{gold:88,studyJournal:{entries:[]}},10));
-  storage.setItem(CHANTS,JSON.stringify(chants));
-  assert.ok(reopen(storage).startNew(fresh()));
-  checkNewGame(reopen(storage));
-  assert.equal(storage.getItem(CHANTS),null);preserved(storage);
-});
-
-test('旧タブの書き戻しはv5に影響せず、ゲーム削除後も学習と使用済報酬を保持する',()=>{
-  const storage=new MemoryStorage();seed(storage);storage.setItem(V4,legacy(4));
-  const s=reopen(storage);assert.ok(s.startNew(fresh()));
+  const s=reopen(storage);assert.ok(s.startNew({...fresh(),studyJournal:journal,chants}));
   const stale=reopen(storage);
   storage.setItem(V4,legacy(4,{gold:999,studyJournal:{entries:[]}}));
   storage.setItem(V2,legacy(3,{gold:42}));
@@ -85,11 +79,21 @@ test('旧タブの書き戻しはv5に影響せず、ゲーム削除後も学習
   assert.equal(stale.save(),false);
   assert.ok(reopen(storage).startNew(fresh()));
   checkNewGame(reopen(storage));preserved(storage);
+  assert.equal(storage.getItem(V2),legacy(3,{gold:42}));
+});
+
+test('現行v5で最初からやり直しても学習日誌・詠唱を引き継ぐ',()=>{
+  const storage=new MemoryStorage();seed(storage);
+  const s=reopen(storage);
+  assert.ok(s.startNew({...fresh(),studyJournal:journal,chants}));
+  s.transactTown(game=>{game.gold+=12345;});
+  assert.ok(s.startNew(fresh()));
+  checkNewGame(reopen(storage));preserved(storage);
 });
 
 test('v5進行削除の保存失敗では元のゲームと学習を失わない',()=>{
-  const storage=new MemoryStorage();seed(storage);storage.setItem(V4,legacy(4));
-  const s=reopen(storage);assert.ok(s.startNew(fresh()));
+  const storage=new MemoryStorage();seed(storage);
+  const s=reopen(storage);assert.ok(s.startNew({...fresh(),studyJournal:journal,chants}));
   const before=storage.getItem(SAVE_KEY),write=storage.setItem.bind(storage);
   storage.setItem=(k,v)=>{if(k===SAVE_KEY)throw Error('quota');write(k,v);};
   assert.equal(s.deleteSave(),false);
@@ -97,8 +101,8 @@ test('v5進行削除の保存失敗では元のゲームと学習を失わない
 });
 
 test('v5の公開遠征・戦闘中再開・全滅後の学習情報を保持する',()=>{
-  const storage=new MemoryStorage();seed(storage);storage.setItem(V4,legacy(4));
-  const s=reopen(storage);assert.ok(s.startNew(fresh()));
+  const storage=new MemoryStorage();seed(storage);
+  const s=reopen(storage);assert.ok(s.startNew({...fresh(),studyJournal:journal,chants}));
   startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',seed:192});
   startNextBattle(data,s);const battle=structuredClone(s.run.battle);
   const resumed=reopen(storage);assert.deepEqual(resumed.run.battle,battle);

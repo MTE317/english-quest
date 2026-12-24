@@ -10,7 +10,7 @@ const settings=JSON.stringify({sound:false});
 async function checkAllJobDetails(page, warrior, state) {
   const jobs = await page.evaluate(async () => {
     const { loadGameData } = await import('./js/gamedata.js?v=ultimate-rarity-2');
-    const { GameSession } = await import('./js/save.js?v=save-v5-2');
+    const { GameSession } = await import('./js/save.js?v=current-cleanup-1');
     const data = await loadGameData(), session = new GameSession();
     const ids = data.jobs.map(job => job.id);
     session.game.party[0].visitedJobs = ids;
@@ -68,7 +68,7 @@ async function checkAllJobDetails(page, warrior, state) {
 // テスト用の仲間だけを容量いっぱいにして、習得から交換・強化・保存復帰までを操作する。
 async function checkLearningFlow(page, warrior, state, width) {
   await page.evaluate(async () => {
-    const { GameSession } = await import('./js/save.js?v=save-v5-2');
+    const { GameSession } = await import('./js/save.js?v=current-cleanup-1');
     const session = new GameSession(), m = session.game.party[0];
     m.ap = 2000;
     m.learned = ['warrior-A01','warrior-A04','warrior-A08','knight-A01','black_mage-A01',
@@ -232,7 +232,6 @@ async function checkMemberNavigation(page) {
         localStorage.setItem('englishQuest.settings.v1',settings);
       },{old,legacy,studyJournal,chants,learning,settings});
       await page.reload();
-      await page.getByText('保存形式更新のため、ゲームは新規開始してください。',{exact:false}).waitFor();
       await page.getByRole('link',{name:/パーティーを作る/}).click();
       await page.getByRole('button',{name:'この6人で冒険をはじめる'}).click();
       await page.waitForURL('**/game/index.html');
@@ -241,11 +240,18 @@ async function checkMemberNavigation(page) {
       assert.equal(saved.version,5);assert.equal(saved.game.party.length,6);
       assert.ok(saved.game.party.every(x=>x.lv===1));
       assert.notEqual(saved.game.gold,999999);
-      assert.deepEqual(saved.game.studyJournal,studyJournal);assert.deepEqual(saved.game.chants,chants);
-      assert.equal(await page.evaluate(k=>localStorage.getItem(k),old),null);
-      assert.equal(await page.evaluate(k=>localStorage.getItem(k),legacy+'.beforeV4'),null);
+      assert.notDeepEqual(saved.game.studyJournal,studyJournal);
+      assert.notDeepEqual(saved.game.chants,chants);
+      assert.equal(await page.evaluate(k=>localStorage.getItem(k),old),JSON.stringify({version:4,game:{gold:999999,studyJournal,chants},run:null}));
+      assert.equal(await page.evaluate(k=>localStorage.getItem(k),legacy+'.beforeV4'),JSON.stringify({version:3,game:{gold:888},run:null}));
       assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),learning);
       assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.settings.v1')),settings);
+      // Seed only the current save for the remaining learning-preservation checks.
+      await page.evaluate(async ({studyJournal,chants})=>{
+        const {GameSession}=await import('./js/save.js?v=current-cleanup-1');
+        const session=new GameSession();
+        session.transactTown(game=>{game.studyJournal=studyJournal;game.chants=chants;});
+      },{studyJournal,chants});
       await page.goto(base+'/game/study.html');
       await page.getByRole('heading',{name:'学習日誌',exact:true}).waitFor();
       saved=await state();assert.deepEqual(saved.game.studyJournal,studyJournal);
@@ -255,7 +261,7 @@ async function checkMemberNavigation(page) {
       assert.equal(await page.getByRole('button',{name:/ダンジョンに入る（仮）|戦闘を始める（仮）/}).count(),0);
       const town=await state();
       await page.evaluate(async()=>{
-        const {GameSession}=await import(new URL('js/save.js?v=save-v5-2',location.href).href);
+        const {GameSession}=await import(new URL('js/save.js?v=current-cleanup-1',location.href).href);
         const s=new GameSession();
         s.enterDungeon({dungeonId:'trial_dungeon',stoneId:null});
         s.game.gold+=1000;s.game.party[0].xp+=30;s.game.storage.materials.trial_mat=1;
@@ -281,7 +287,7 @@ async function checkMemberNavigation(page) {
       assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),learning);
       await page.goto(base+'/game/index.html');
       await page.reload();assert.equal((await state()).game.party.length,6);
-      // Exercise the first AP purchase on the migrated save, including a reload at Lv2.
+      // Exercise the first AP purchase on the current save, including a reload at Lv2.
       await page.goto(base+'/game/party.html');
       const warrior=page.locator('.party-member-switch button').first();
       await warrior.waitFor();
@@ -327,7 +333,7 @@ async function checkMemberNavigation(page) {
       assert.ok(await detail.getByRole('button',{name:/Lv2へ強化/}).isDisabled());
       // テスト用セーブだけに不足分を加え、必要額ちょうどで強化と再読込を確認する。
       await page.evaluate(async () => {
-        const { GameSession } = await import('./js/save.js?v=save-v5-2');
+        const { GameSession } = await import('./js/save.js?v=current-cleanup-1');
         const session = new GameSession();
         session.game.party[0].ap += 5;
         session.save();
@@ -389,7 +395,7 @@ async function checkMemberNavigation(page) {
       assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),learning);
       // Simulate a pre-retirement v5 save. View the receipt and check persistence.
       await page.evaluate(async () => {
-        const { GameSession } = await import('./js/save.js?v=save-v5-2');
+        const { GameSession } = await import('./js/save.js?v=current-cleanup-1');
         const session = new GameSession();
         session.game.party[0].common = ['vit1', 'cap2', 'mana2'];
         session.save();
@@ -404,7 +410,7 @@ async function checkMemberNavigation(page) {
       assert.equal((await state()).game.party[0].ap, 50);
       await checkLearningFlow(page, warrior, state, width);
       assert.deepEqual(errors,[]);
-      console.log(JSON.stringify({width,skillDetails,learningFlow:'pass',cutover:'pass',skillUpgrade:'pass',learning:'preserved',journal:'preserved',retiredMockCombat:'pass',errors}));
+      console.log(JSON.stringify({width,skillDetails,learningFlow:'pass',currentOnly:'pass',skillUpgrade:'pass',learning:'preserved',journal:'preserved',retiredMockCombat:'pass',errors}));
       await context.close();
     }
   } finally {await browser.close();}

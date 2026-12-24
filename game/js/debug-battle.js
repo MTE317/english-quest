@@ -1,8 +1,8 @@
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
-import { GameSession } from './save.js?v=save-v5-2';
+import { GameSession } from './save.js?v=current-cleanup-1';
 import { createBattle, makeEnemy } from './battle.js?v=astraea-1';
 import { floorRow, makeEncounter } from './encounter.js?v=astraea-1';
-import { seededRng } from './dungeon.js?v=journey-1';
+import { seededRng } from './dungeon.js?v=cleanup-habitat-1';
 import { maxHp, maxMp } from './character.js?v=gear12-1';
 import { createNewGame, defaultPartySpecs } from './game-state.js?v=frostoria-2';
 import { learnAndEquipSkill, upgradeSkill } from './growth.js?v=auto-1';

@@ -1,6 +1,6 @@
 # English Quest 現行仕様索引
 
-再点検の基準は [#468反映済みのmain](https://github.com/MTE317/english-quest/commit/7b75b16cc55b1f1aae6eb6cdad69c117e9d13b96)。現在の取得方式は[戦闘報酬](drop-rewards.md)、神殿の料金は[町と職](town-facilities-11.md)を正本とする。[旧セーブ処理の棚卸し](current-rules-save-audit.md)と[2026-12-08の記録](../verification/current-spec-audit-20261208.md)は時点付きの履歴。
+現行仕様の要約と今回の整理範囲は [現行リリース仕様](current-release.md)（#862反映済みmainを基準）を参照。現在の取得方式は[戦闘報酬](drop-rewards.md)、神殿の料金は[町と職](town-facilities-11.md)を正本とする。[旧セーブ処理の棚卸し](current-rules-save-audit.md)と[2026-12-08の記録](../verification/current-spec-audit-20261208.md)は時点付きの履歴。
 
 ## 現行仕様
 
@@ -23,7 +23,7 @@
 | ギルド、道具屋、所持品のたどり方 | [町・パーティーの導線](facility-navigation.md) |
 | 現実の学習記録・素材ガチャ | [学習日誌](study-journal.md) |
 | 冒険の4択・日次上限・忘却曲線 | [冒険の単語学習](adventure-learning.md) · [教材](../../data/learning/v1/README.md) |
-| 現行v5保存契約 | [旧ゲーム進行の非互換化・学習履歴の維持](../design/legacy-cleanup-save-v5-20261219.md) |
+| 現行v5保存契約 | [現行形式のみ・現行学習履歴の保護](current-release.md#保存契約) |
 | セーブ・旧遠征と個体の互換（履歴） | [保存と旧処理の棚卸し履歴](current-rules-save-audit.md) · [統合装備の移行記録](integrated-rules-release.md) |
 
 画面や金額が変わるPRでは該当する主ページを更新する。数値表はリンクした `data/`、その数値を実際に使う処理は `game/js/`、実行例は `game/tests/` と `game/verification/` を確認する。CSVには旧版・移行用の列が残る場合があるので、参照元だけで現行仕様とは判定しない。
@@ -35,8 +35,8 @@
 - **旧設計**：[ジョブの解放時期に応じた★1〜7の装備再設計案](../design/job-equipment-lineup-proposal.md)
 - [戦闘報酬・採取・装備制作の再設計案](../design/reward-gathering-crafting-redesign-20261210.md) · [MAP1序盤の統合レシピ・6人収支試算（設計）](../design/map1-equipment-economy-proposal.md)
 - **全20地域を実装済み**（[フロストリア氷原](dungeon-flow-ui.md#フロストリア氷原)、[ミュセリア樹海](dungeon-flow-ui.md#ミュセリア樹海)、[エルシェル群島](dungeon-flow-ui.md#エルシェル群島)、[鏡界ミラージュ](dungeon-flow-ui.md#鏡界ミラージュ)、[生体迷宮ヴェナ](dungeon-flow-ui.md#生体迷宮ヴェナ)、[万象書庫アーカディア](dungeon-flow-ui.md#万象書庫アーカディア)の各6地点、[ガルゼア大峡谷](dungeon-flow-ui.md#ガルゼア大峡谷)、[時の断層クロノア](dungeon-flow-ui.md#時の断層クロノア)、[アルケミア荒野](dungeon-flow-ui.md#アルケミア荒野)、[逆転大陸グラヴィス](dungeon-flow-ui.md#逆転大陸グラヴィス)、[原初界ユグドラ](dungeon-flow-ui.md#原初界ユグドラ)、[終焉界ネクロディア](dungeon-flow-ui.md#終焉界ネクロディア)の各5地点、[サルファン塩原](dungeon-flow-ui.md#サルファン塩原)、[永劫戦域ヴァルヘルム](dungeon-flow-ui.md#永劫戦域ヴァルヘルム)、[外星界アストレア](dungeon-flow-ui.md#外星界アストレア)の各4地点を収録）：[MAP6〜20ワールドマップ拡張・基本設計案（2026-12-19）](../design/world-map6-20-proposal-20261219.md) — 全20MAP・123地点、★1〜12、地域間接続とボス配置。現在の経路と編成は[各地域の仕様とデータ](dungeon-flow-ui.md)を参照。
-- **新規の設計案（未実装）**：[★1〜12共通装備・入手設計](../design/equipment-star12-20261219/README.md) — 現行689共通装備の棚卸し、★8〜12各84銘柄、装備性能・抽選検証、全123地点の共通装備計画。既存装備と敵固有品は変更せず、★12の上限補正・★11〜12の供給拡張が採用前提。
-- **未実装・要判断**：全地域を通した難度調整、旧素材の換算・補償など。確認が必要な点は[未解決事項](OPEN-ISSUES.md)にまとめる。
+- **設計履歴（★1〜12まで実装済み）**：[★1〜12共通装備・入手設計](../design/equipment-star12-20261219/README.md) — 現行689共通装備の棚卸し、★8〜12各84銘柄、装備性能・抽選検証、全123地点の共通装備計画。既存装備と敵固有品は変更せず、★12の上限補正・★11〜12の供給拡張が採用前提。
+- **要判断・継続検証**：全地域を通した難度の再測定、現行v5内部の互換枝と旧素材の扱いなど。確認が必要な点は[未解決事項](OPEN-ISSUES.md)にまとめる。
 - **段階的に採用した設計**：#301の防具等の設計は、[#334](https://github.com/MTE317/english-quest/pull/334)・[#340](https://github.com/MTE317/english-quest/pull/340)を経て[#349](https://github.com/MTE317/english-quest/pull/349)で防具世代1を有効化。#411は設計、[#412](https://github.com/MTE317/english-quest/pull/412)が素材・制作の実装。元の設計表は当時の判断根拠で、すべての提案値が採用されたわけではない。
 - **地域・配置の履歴**：[MAP1〜5導入台帳](equipment-and-world-progression-20261206.md)、[MAP1初版](world-map1-implementation.md)、[MAP2〜5の設計](world-map-regions-2-5.md)、[地図と接続の再設計](world-map-expansion.md)、[先行の7地点](world-region1.md)、[旧ワールドストーン](world-journey.md)。現在の敵編成は [STEP6の反映記録](../design/world-enemy-redesign-step6-20261207/README.md) と [実装データ](../../data/world_enemy_redesign.json) を優先。
 - **旧システム**：[全体概要](../game-overview.md)、[旧チェックリスト](../checklist.md)、[戦闘・職の旧設計](game-system.md)、[学習施設](learning-rank.md)、[依頼と経済](quests-economy.md)、[エンドゲーム](endgame.md)。旧冒険者ランク・名声、JP、月会費、訓練、昇格試験、依頼掲示板、旧武器熟練度は新規プレイの根拠にしない。

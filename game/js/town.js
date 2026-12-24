@@ -1,4 +1,4 @@
-import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
+import { roundGold, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 // 町の基本：暦・各施設・取引。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
@@ -36,20 +36,14 @@ export function nextRankStatus() { return null; }
 
 // 旧呼び出し元との互換用。昇格・通知は発生しない。
 export function checkRankUp() { return []; }
-export function queueRankUpNotice(data, game) {
-  delete game.pendingRankUp;
-  delete game.pendingRankUpFrom;
-}
 
 // ---------------- 店 ----------------
-export const discount = () => 0;
-const priceWith = (data, game, p) => roundGold(data, p * (1 - discount(data, game)));
 
 /** 道具屋の品ぞろえ：販売元が店の全商品。現行の帰還の羽は調合限定。 */
 export function itemShopStock(data, game) {
   return [...data.items.values()].filter((it) => it.source === '店' && it.price > 0
     && (data.worldRoutes?.version !== 2 || it.effect !== 'return_town'))
-    .map((it) => ({ item: it, price: priceWith(data, game, it.price) }));
+    .map((it) => ({ item: it, price: roundGold(data, it.price) }));
 }
 export function buyItem(data, game, itemId, count = 1) {
   const e = itemShopStock(data, game).find((x) => x.item.id === itemId);

@@ -12,7 +12,7 @@ import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=ra
 import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=gear12-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=gear12-1';
-import { equipmentDetails } from './town-shops.js?v=gear12-1';
+import { equipmentDetails } from './town-shops.js?v=current-cleanup-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
