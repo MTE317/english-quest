@@ -50,6 +50,14 @@ const key = 'englishQuest.save.v5';
         }
         await overflow();
       });
+      await check('unpaid-dungeon-information', async () => {
+        await go('dungeon.html');
+        const grassland = button(/川沿いの草原/, false);
+        assert.doesNotMatch(await grassland.innerText(), /★|[0-9]+(?:戦|階)/);
+        await grassland.click();
+        assert.doesNotMatch(await page.locator('.ex-prep > .ex-title').innerText(), /★|[0-9]+(?:戦|階)/);
+        await overflow();
+      });
       await check('guild-once-reload', async () => {
         await go('index.html?facility=guild');
         const region = page.getByRole('combobox', { name: '調査する地域' });
@@ -163,12 +171,16 @@ const key = 'englishQuest.save.v5';
       });
       await check('quiz-and-save-reload', async () => {
         await go('dungeon.html');
-        await button(/川沿いの草原/, false).click();
+        const grassland = button(/川沿いの草原/, false);
+        assert.match(await grassland.innerText(), /★1\s+3戦/);
+        await grassland.click();
+        assert.match(await page.locator('.ex-prep > .ex-title').innerText(), /★1/);
         await page.getByRole('heading', { name: '川沿いの草原', exact: true }).waitFor();
         await overflow();
         await button('出発する').click();
         const attack = button('攻撃');
         await attack.waitFor();
+        assert.equal(await page.locator('.battle-floor').innerText(), '1 / 3階');
         const enemy = page.locator('.battle-enemy[aria-haspopup="dialog"]').first();
         await enemy.click();
         const detail = page.getByRole('dialog').filter({ has: page.locator('.enemy-detail-body') });

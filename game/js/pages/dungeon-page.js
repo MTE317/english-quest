@@ -37,7 +37,7 @@ import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=gear12-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=astraea-1';
 import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=journey-1';
-import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=journey-1';
+import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=habitat-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -228,6 +228,7 @@ function showJourneyDeparture(message) {
     saveSettings({ ...loadSettings(), lessonId: state.lessonId });
   } }, lessons.map(s => el('option', { value: s.id, selected: s.id === state.lessonId }, s.name)));
   const alchemy = data.balance?.alchemy_v2?.enabled;
+  const purchased = hasGuildHabitat(game, node.id);
   const guide = restStopGuide(node.id);
   const depart = button('出発する', async () => {
     if (advancing || session.inDungeon) return;
@@ -251,9 +252,9 @@ function showJourneyDeparture(message) {
   const canLure = game.items.bounty_lure > 0 && canUseWorldBountyLure(node);
   if (!canLure) state.bountyLure = false;
   render(view, alerts, el('div', { class: 'ex-prep ex-stack' },
-    el('div', { class: 'ex-title' }, el('strong', {}, stone.regionName ?? stone.name, '　★' + node.rank),
+    el('div', { class: 'ex-title' }, el('strong', {}, stone.regionName ?? stone.name, purchased ? '　★' + node.rank : null),
       button('行き先変更 ›', () => prepare(stone.id, null), { class: 'ex-link' })),
-    guide ? note(guide) : null,
+    guide ? note(purchased ? guide : '途中で休息できる地点があります。') : null,
     el('label', { class: 'ex-box ex-lesson' }, '学習する教材', lessonSelect),
     prepareIncense(data, session, node, state),
     !alchemy ? [dropIncenseField(game, state), canLure ? el('label', {},
