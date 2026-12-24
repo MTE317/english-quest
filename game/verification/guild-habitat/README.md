@@ -20,3 +20,5 @@ node --test game/tests/guild-habitat.test.js game/tests/guild-habitat-rewards.te
 ```
 
 旧購入済みは閲覧権を維持し、実支払額が記録されていないため新価格を還元の基準にする。新規購入額は保存する。旧完成報酬受取済みは還元のみ一度受け取り可能、新規は完成素材と同時に還元する。再保存・所持金上限・未達成・未購入・重複請求をテストする。
+
+現行ブラウザ検査は `rewards-browser.cjs`（320/390px）を使用。Save v5 learning carry browser CIでも起動し、購入UI・完成時還元・旧受取済みへの還元のみ・再読込・横幅を検証する。

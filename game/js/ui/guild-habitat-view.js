@@ -120,6 +120,8 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
         dropInfo ? null : el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
       showSiteDropRates(dropInfo,data),
       el('p', {class:'small muted'}, data.seasonCalendarRetired ? '購入済み。出現を保証するものではありません。' : '購入済み。対象季節でも出現を保証するものではありません。'),
+      siteRewards && !Object.hasOwn(game.habitatPurchasePrices ?? {}, id)
+        ? el('p', {class:'small muted'}, '旧購入記録の調査費還元は現在の販売価格を基準にします。') : null,
       siteRewards ? rewardGroup(data, siteRewards, onClaim, 'ダンジョンの調査報酬', '種') : null,
       grid, details);
   };

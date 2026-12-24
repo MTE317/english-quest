@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
+const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
 (async () => {
   const {loadLiveData} = await import('../difficulty-design/live-data.mjs');
@@ -11,7 +11,8 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
   const data=await loadLiveData(), id='map1_grassland', completeKey='site:'+id+':complete', refundKey='site:'+id+':refund';
   const makeGame=()=>createNewGame(data,defaultPartySpecs(data));
   const keys=[SAVE_KEY,SAVE_V4_KEY];
-  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??'/usr/bin/chromium',args:['--no-sandbox']});
+  const packaged=process.env.CHROMIUM_PATH?null:require('@sparticuz/chromium').default;
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??await packaged.executablePath(),args:packaged?.args??['--no-sandbox']});
   try {
     for(const width of [320,390]){
       const context=await browser.newContext({viewport:{width,height:820},hasTouch:true,isMobile:true});
