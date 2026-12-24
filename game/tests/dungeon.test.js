@@ -15,7 +15,7 @@ import { realGameData, realLexicon, readJson, readCsv, MemoryStorage, T0 } from 
 import { planExploration } from '../js/exploration.js';
 import { buildWorldMap } from '../js/world-map.js';
 import { acceptQuest, canReport, makeBoard, reportQuest } from '../verification/legacy-town/legacy-town.mjs';
-import { checkRankUp, sellGear } from '../js/town.js';
+import { sellGear } from '../js/town.js';
 import { QuestionPicker } from '../js/picker.js';
 import { Scheduler } from '../js/srs.js';
 import { LearningStore } from '../js/storage.js';

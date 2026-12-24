@@ -3,7 +3,7 @@ import {introTrialActive,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=
 import { skillRefreshVersion, usesSkillRefresh } from './skill-refresh.js';
 import { archiveManaAfterglow, retireManaAfterglow } from './mana-afterglow-retirement.js?v=ultimate-rarity-2';
 import { syncWeightGeneration, WEIGHT_C } from './equipment-weight.js?v=gear12-1';
-import { recoverTownParty } from './town-recovery.js?v=gear12-1';
+import { recoverTownParty } from './town-recovery.js?v=retired-runtime-1';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=gear12-1';
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
 import { DEX_COMBAT, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
@@ -13,14 +13,14 @@ import { migrateRecipeProgress } from './recipe-unlocks.js?v=gear12-1';
 import { normalizeAp, refundCommonPassives } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
-import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=gear12-1';
-import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=auto-1';
+import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=retired-runtime-1';
+import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=retired-runtime-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { ensureGuildRecords } from './guild-points.js?v=frostoria-2';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
-import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=gear12-1';
+import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=retired-runtime-1';
 import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=auto-1';
 
 export const PARTY_SIZE = 6;
@@ -62,9 +62,9 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     introRouteVersion: 1,
     ...(!data.currentSkillCatalogOnly ? { contentUpdates: { build36: true, dualWield: true } } : {}),
     ...(data.ranks?.length ? { rank: data.ranks[0].id } : {}), // 旧検証のみ
-    templeUnlockVersion: 1,
+    ...(!arenaJobsActive(data) ? { templeUnlockVersion: 1 } : {}),
     ...(data.introCrafting && !data.currentEquipmentOnly ? { introRecipeGeneration: 1 } : {}),
-    ...(data.monsterMaterialDrops ? { rankJobOfferingVersion: JOB_OFFERING_VERSION } : {}),
+    ...(data.monsterMaterialDrops && !arenaJobsActive(data) ? { rankJobOfferingVersion: JOB_OFFERING_VERSION } : {}),
   };
   if(data.balance?.alchemy_v2?.enabled)game.items.return_feather=1;
   else if (data.worldRoutes?.version === 2 && data.worldRoutes.layout !== 'map1') delete game.items.return_feather;
@@ -205,7 +205,8 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   // 転職でのJP消費は廃止済み。旧セーブにある残高は保持する。
   game.titles ??= [];
   game.unlockedJobs = game.unlockedJobs ?? [];
-  game.examsPassed = game.examsPassed ?? [];
+  // 旧試験の実績が存在する場合は保持するが、現行版では空の試験記録を新設しない。
+  if (!arenaJobsActive(data) || data.ranks?.length) game.examsPassed ??= [];
   let masterChanged = false;
   const masterChangedMembers = new Set();
   if (data.currentSkillCatalogOnly) {
@@ -224,7 +225,10 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     }
     masterChanged = migrateJobMaster(data, game, run);
   }
-  migrateRankJobOfferings(data, game);
+  if (arenaJobsActive(data)) {
+    delete game.templeUnlockVersion;
+    delete game.rankJobOfferingVersion;
+  } else migrateRankJobOfferings(data, game);
   migrateArenaJobs(data, game);
   // 公開版では旧ランクをジョブの既得権確認に使った後、保存状態から除去する。
   if (!data.ranks?.length) {

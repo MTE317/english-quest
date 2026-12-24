@@ -1,7 +1,7 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { SLOTS, SLOT_LABEL, gearDef } from '../character.js?v=gear12-1';
+import { SLOTS, SLOT_LABEL, gearDef } from '../character.js?v=retired-runtime-1';
 import { equipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
-import { equipmentStatChanges, rarityOf, rarityLabel } from '../equipment-picker-model.js?v=gear12-1';
+import { equipmentStatChanges, rarityOf, rarityLabel } from '../equipment-picker-model.js?v=retired-runtime-1';
 
 const deltaText = row => {
   const delta = Math.round((row.to - row.from) * 100) / 100;

@@ -10,9 +10,9 @@ export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=gear12-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=gear12-1';
-import { rollSet, rerollValue, rerollBlockReason, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=enchant-b-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=current-cleanup-1';
+import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=retired-runtime-1';
+import { rollSet, rerollValue, rerollBlockReason, enchantCost, numericEffect } from './enchantment-roll.js?v=retired-runtime-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=retired-runtime-1';
 import { workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';
@@ -159,7 +159,7 @@ export function craft(data, game, def, rng = Math.random, options) {
   def = withCraftFixedEffects(def, stats.craftFixedEffects);
   const quality = recipe?.affixQuality;
   const craftSlots = quality ? rollCraftAffixSlots(quality, rng) : undefined;
-  const mul = facilityValueMul(data, game);
+  const mul = 1;
   const rolled = rollSet(data, def, quality ? 'common' : stats.rarity, rng,
     { forceUnique: stats.crafted, craftSlots, mul, material: guide ? data.essenceDefs.get(guide) : null, source: 'craft' });
   const rating = quality && affixV2CraftRating(data, def, rolled.affixes, mul);
@@ -442,7 +442,7 @@ export function qualityCrystalBlockReason(data, gear, stat) {
 export function reroll(data, game, gear, stat, rng, crystalId) {
   const def = definitionForInstance(data,gear);
   if (!def || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
-  const mul=facilityValueMul(data,game,gear.affixGeneration??0);
+  const mul=1;
   let position;
   const ranked = rarityFirstGear(gear);
   if(ranked && (gear.rarity==='common'||gear.affixOrigins?.[stat]!=='common'))throw Error('この効果の数値は再抽選できません。');
@@ -493,7 +493,7 @@ export function promoteGearRarity(data, game, gear, rng = Math.random) {
   if (quote.reason) throw Error(quote.reason);
   if ((game.storage.materials[PROMOTION_CRYSTAL_ID] ?? 0) < 1) throw Error('創世の結晶が足りません。');
   const def = definitionForInstance(data,gear);
-  const mul = facilityValueMul(data,game,gear.affixGeneration);
+  const mul = 1;
   const added = rollAdditionalAffixV2(data,def,Object.keys(gear.affixes ?? {}),rng,mul);
   pay(game,0,{[PROMOTION_CRYSTAL_ID]:1});
   gear.rarity = quote.rarity;
@@ -550,7 +550,7 @@ export function affixTransferOptions(data, game, source, key, target) {
   const basis = row.numeric ? affixV2CommonBasis(data, def, row, 'common') : null;
   const hasPosition = Boolean(basis && basis.max > basis.min);
   if (hasPosition !== (effect.position !== undefined)) return [];
-  const mul = facilityValueMul(data, game, target.affixGeneration);
+  const mul = 1;
   const value = basis ? affixV2Sample(basis, () => effect.position ?? 0, mul) : row.min;
   if (!Number.isFinite(value)) return [];
   const ids = Object.keys(target.affixes);
@@ -645,7 +645,7 @@ export function reforge(data, game, gear, rng = Math.random, crystalId) {
   const def = definitionForInstance(data, gear);
   const tier = quote.target ?? rarityFirstTier({ ...data.balance.loot_refresh.rarityFirst, weights:quote.weights }, rng);
   const rolled = rollSet(data, def, 'common', rng, { generation:AFFIX_V2, craftSlots:tier.slots,
-    captureQuality:true, source:'workshop', mul:facilityValueMul(data, game) });
+    captureQuality:true, source:'workshop', mul:1 });
   pay(game, quote.gold, quote.materials);
   gear.rarity = tier.rarity;
   gear.dropRarityFill = tier.fill;
@@ -671,7 +671,7 @@ export function reenchantSlot(data, game, gear, key, materialId, rng = Math.rand
   const { def, kept, accepts, gold, powder } = options;
   const material = materialId ? data.materials.get(materialId) : null;
   if (materialId && !accepts(material)) throw Error('この枠に使えないエッセンスです。');
-  const mul = facilityValueMul(data, game);
+  const mul = 1;
   const next = rollAdditionalAffixV2(data, def, kept, rng, mul, material);
   pay(game, gold, { [ENCHANT_POWDER_ID]:powder, ...(materialId ? { [materialId]:1 } : {}) });
   replaceCommonAffix(gear, key, next, mul);
@@ -779,7 +779,7 @@ export function enchant(data, game, gear, materialId, rng = Math.random, focusId
     : quality ? Object.keys(gear.affixes ?? {}).length : undefined;
   if (ranked && craftSlots < 0) throw Error('装備レアリティが不正です。');
   if (craftSlots === 0) throw new Error('エンチャントが0枠のため、全再付与できません。');
-  const mul = facilityValueMul(data, game);
+  const mul = 1;
   const rolled = rollSet(data, def, quality || ranked ? 'common' : gear.rarity, rng, {
     forceUnique: Boolean(gear.crafted), craftSlots,
     preferred: material ? enchantFamilies(data, def, material) : [],

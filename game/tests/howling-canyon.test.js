@@ -8,7 +8,6 @@ import {makeEncounter,monsterPool} from '../js/encounter.js';
 import {battleRewards} from '../js/battle.js';
 import {buildWorldMap,meetsDiscoveryRule} from '../js/world-map.js';
 import { fillBoard } from '../verification/legacy-town/legacy-town.mjs';
-import { checkRankUp } from '../js/town.js';
 const data=realGameData(),id='howling_canyon';
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const enter=()=>{const g=fresh();g.cleared.ruined_fort=1;const s=new GameSession({storage:new MemoryStorage()});s.startNew(g);startRun(data,s,{dungeonId:id,stoneId:'00',quizState:{asked:0},seed:12});return s;};
@@ -36,7 +35,7 @@ test('峡谷24種の素材/報酬、対象外報酬維持、名声による昇�
  const ids=new Set(['storm_eagle','bounty_03_1']);for(const season of ['spring','summer','autumn','winter'])for(const m of monsterPool(data,id,season))ids.add(m.id);
  assert.equal(ids.size,24);for(const mid of ids){const m=data.monsters.get(mid);assert.ok(m.baseExp>0&&m.baseAp>0);assert.equal(data.materials.get(m.materialCommon).rank,3);}
  const s=enter();startNextBattle(data,s);assert.deepEqual(battleRewards(data,s.game,s.run.battle,{dungeonId:'unpublished'}),battleRewards(data,s.game,s.run.battle));
- const g=fresh();g.cleared.ruined_fort=1;g.rank='D';g.rankPoints=3500;const rank=data.ranks.find(r=>r.id==='D+');g.storage.materials.harpy_mat=1;assert.equal(g.rank,'D');checkRankUp(data,g);assert.equal(g.rank,'D');assert.equal(g.storage.materials.harpy_mat,1);checkRankUp(data,g);assert.equal(g.rank,'D');
+ const g=fresh();g.cleared.ruined_fort=1;g.rank='D';g.rankPoints=3500;g.storage.materials.harpy_mat=1;assert.equal(g.rank,'D');normalizeGame(data,g);assert.equal(g.rank,'D');assert.equal(g.storage.materials.harpy_mat,1);normalizeGame(data,g);assert.equal(g.rank,'D');
 });
 
 test('峡谷の掲示候補は発見後だけ現れ、ボスEXPは二重5倍しない',()=>{

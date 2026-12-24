@@ -2,7 +2,7 @@
 import { roundGold, goldScale } from '../../js/gold.js';
 import { allowedDungeons, currentRank } from '../../js/dungeon.js';
 import { monsterPool } from '../../js/encounter.js';
-import { calendarOf, checkRankUp, matchesNeed, parseMaterialNeed } from '../../js/town.js';
+import { calendarOf, matchesNeed, parseMaterialNeed } from '../../js/town.js';
 
 // ---------------- ギルド：クエスト ----------------
 const questRules = (data) => data.balance.quest_board ?? {};
@@ -321,7 +321,6 @@ export function reportQuest(data, game, uid, rng = Math.random) {
   game.quests.splice(i, 1);
   game.questBoardUsed ??= [];
   if (!game.questBoardUsed.includes(questKey(q))) game.questBoardUsed.push(questKey(q));
-  lines.push(...checkRankUp(data, game));
   fillBoard(data, game, rng);
   return lines;
 }
@@ -372,4 +371,10 @@ export function expandBackpack(data, game) {
   }
   game.backpackTier = c.tier.tier;
   return c.tier.slots;
+}
+
+/** 会費の段階：踏破したダンジョンのいちばん高い★（sim と同じ） */
+export function feeTier(data, game) {
+  const ranks = Object.keys(game.cleared ?? {}).map((id) => data.dungeons.get(id)?.rank ?? 1);
+  return Math.max(1, ...ranks);
 }
