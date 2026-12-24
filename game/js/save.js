@@ -18,7 +18,6 @@
 // - 全員倒れたら、画面に出す前に wipe() を呼ぶ（その場で保存される）
 import { safeStorage, writeStorage, reportStorageError } from './storage.js?v=adventure-learning-1';
 import { SAVE_KEY, SAVE_VERSION } from './save-format.js?v=save-v5-1';
-import { hasLegacyGame, readLegacyLearning, retireLegacySlots, learningCarry } from './legacy-learning-carry.js?v=save-v5-1';
 
 export { SAVE_VERSION };
 // 旧セーブ確認画面で作られた仮戦闘は実遠征ではない。取り消し以外の操作は提供しない。
@@ -26,6 +25,18 @@ export const isRetiredTrialRun = run => run?.dungeonId === 'trial_dungeon' && !r
 
 const clone = (x) => (x == null ? x : structuredClone(x));
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+// 現行v5でゲームを作り直すときだけ日誌と詠唱履歴を保護する。
+// 単語学習と設定は別の保存先にあり、このモジュールでは触れない。
+function learningCarry(game) {
+  const carry = {};
+  for (const key of ['chants', 'studyJournal']) {
+    if (game?.[key] == null) continue;
+    if (!isRecord(game[key])) throw new Error('学習記録の形式を確認できません。元の保存を保持しています。');
+    carry[key] = clone(game[key]);
+  }
+  return carry;
+}
 
 // 記録にない項目は旧版でも補えるが、存在する配列や写しの型が違う場合は
 // 空に作り替えない。町・遠征ともに破損を知らせ、読込前の原本を保持する。
@@ -104,10 +115,8 @@ export class SaveStore {
     this.lastRaw=raw;
     this.lastVersion=0;
     this.carry={};
-    if(raw===null) {
-      try { return {status: hasLegacyGame(this.storage)?'retired':'none'}; }
-      catch(e) { reportStorageError('save-read',e); return {status:'broken',error:e.message}; }
-    }
+    // v5以外のキーは存在確認も含めて一切アクセスしない。
+    if(raw===null) return {status:'none'};
     try {
       const data=JSON.parse(raw);
       if(!isRecord(data)||!Number.isSafeInteger(data.version)) throw new Error('セーブの形がおかしい');
@@ -117,7 +126,7 @@ export class SaveStore {
       }
       if(data.version!==SAVE_VERSION) throw new Error('現行の保存形式ではありません。');
       // ゲーム進行のみを消した場合は同一保存先に学習情報だけ残す。
-      // これ以後、旧タブが書いたv2/v4から学習もゲームも再読込しない。
+      // 新規開始まで現行の日誌・詠唱履歴を保護する。
       if(data.game===null&&data.run===null&&isRecord(data.learningCarry)) {
         this.carry=learningCarry(data.learningCarry);
         this.lastVersion=SAVE_VERSION;
@@ -229,14 +238,11 @@ export class GameSession {
   startNew(game) {
     if (this.readOnly || !this.store.isCurrent()) return false;
     const previous=this.state;
-    let legacy=null, carry;
+    let carry;
     try {
       // 破損した正本から学習を確実に保護できない場合は上書きしない。
       if(this.loadStatus==='broken') throw new Error('学習記録を確認できないため、元のセーブを上書きしません。');
-      legacy=this.store.lastRaw===null ? readLegacyLearning(this.store.storage) : null;
-      carry=previous?.game ? learningCarry(previous.game) : legacy?.carry??this.store.carry;
-      if(legacy && [...legacy.slots].some(([key,raw])=>(this.store.storage?.getItem(key)??null)!==raw))
-        throw new Error('別の画面で旧セーブが変更されました。古い画面を閉じて再読み込みしてください。');
+      carry=previous?.game ? learningCarry(previous.game) : this.store.carry;
     } catch(error) {
       this.loadError=error.message;
       reportStorageError('learning-carry',error);
@@ -245,10 +251,9 @@ export class GameSession {
     this.state={version:SAVE_VERSION,savedAt:this.now(),game:{...clone(game),...clone(carry)},run:null,lastWipe:null};
     if(!this.save()) {
       this.state=previous;
-      this.loadError='新しいセーブを保存できませんでした。旧データと学習記録は保持しています。';
+      this.loadError='新しいセーブを保存できませんでした。元のデータと学習記録は保持しています。';
       return false;
     }
-    if(legacy) retireLegacySlots(this.store.storage,legacy.slots);
     this.loadStatus='ok';
     this.loadError=null;
     return true;

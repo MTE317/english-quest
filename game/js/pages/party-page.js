@@ -17,7 +17,7 @@ import { storageView } from '../ui/storage-view.js?v=personal-temple-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=astraea-1';
-import { GameSession } from '../save.js?v=save-v5-2';
+import { GameSession } from '../save.js?v=current-cleanup-1';
 import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=frostoria-2';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
@@ -162,10 +162,9 @@ function showCreate() {
       el('h2', { class: 'chapter-title' }, `${specs.length}人のパーティーを作る`),
       el('p', { class: 'muted' }, '仲間を選ぶと、名前・ジョブ・見た目を変更できます。この編成のまま出発もできます。'),
       el('p', { class: 'small muted' }, `全員が★1の武器と胴装備を身につけて出発します。片手武器の仲間には銅の盾も支給します。技能は未修得です。各自のAP ${data.basicJobRules?.starting_ap ?? 30}で技能を覚え、支度金 ${data.balance.new_game?.gold ?? 0} G は道具や鍛冶などに使えます。`),
-      session.loadStatus === 'retired' ? el('p', { class: 'panel small' }, '保存形式を更新しました。ゲームは新しく開始し、学習記録・学習日誌・設定は引き継ぎます。古いゲーム画面は閉じてください。') : null,
       roster, editor,
       el('button', { class: 'primary', onclick: () => {
-        if ((session.hasSave || session.loadStatus === 'broken' || session.loadStatus === 'retired') &&
+        if ((session.hasSave || session.loadStatus === 'broken') &&
             !confirm('いまのセーブを上書きして、はじめから始めます。よろしいですか？（学習記録は消えません）')) return;
         const firstParty = !session.game?.party;
         const party = specs.map((m, i) => ({ ...m, name: m.name.trim() || `${i + 1}人目` }));

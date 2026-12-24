@@ -1,6 +1,6 @@
 import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=frostoria-2';
 // セーブの確認と通常画面への移動。仮戦闘・仮の報酬付与は廃止。
-import { GameSession, isRetiredTrialRun } from '../save.js?v=save-v5-2';
+import { GameSession, isRetiredTrialRun } from '../save.js?v=current-cleanup-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
 import { loadGameData } from '../gamedata.js?v=astraea-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -28,9 +28,6 @@ function draw() {
   const parts = [];
   if (session.loadStatus === 'broken') {
     parts.push(el('div', { class: 'panel error small' }, `セーブが壊れていたので読めなかった（${session.loadError}）。中身は別の場所に残してある。`));
-  }
-  if (session.loadStatus === 'retired') {
-    parts.push(el('div', {class:'panel small'}, '保存形式更新のため、新規ゲームから始めてください。学習記録・学習日誌・設定は引き継ぎます。'));
   }
   if (session.loadStatus === 'newer') {
     parts.push(el('div', { class: 'panel error small' }, '新しい版のゲームで保存されたセーブなので、上書きしない。'));

@@ -39,7 +39,7 @@ import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-ta
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=astraea-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=astraea-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=gear12-1';
-import { calendarOf } from './town.js?v=gear12-1';
+import { calendarOf } from './town.js?v=current-cleanup-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=auto-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=frostoria-2';

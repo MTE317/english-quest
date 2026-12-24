@@ -6,7 +6,7 @@ import {makeEnemy} from '../js/battle.js';
 import {recordMonsterDefeats} from '../js/monster-knowledge.js';
 import {xpToNext,gainXp} from '../js/character.js';
 import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js';
-import {applyTrainingAnswer} from '../js/training.js';
+import {applyTrainingAnswer} from '../verification/legacy-learning/training.js';
 import {encounterWeights,makeEncounter} from '../js/encounter.js';
 const data=realGameData({world:true});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));

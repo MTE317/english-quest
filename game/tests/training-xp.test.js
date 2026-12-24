@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createNewGame } from '../js/game-state.js';
-import { applyTrainingAnswer } from '../js/training.js';
+import { applyTrainingAnswer } from '../verification/legacy-learning/training.js';
 import { xpToNext, levelCap, maxHp, maxMp } from '../js/character.js';
 import { GameSession, SAVE_VERSION } from '../js/save.js';
 import { realGameData, MemoryStorage } from './helpers.js';
