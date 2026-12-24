@@ -7,10 +7,10 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
   const {catalogMonsters} = await import('../../js/monster-catalog.js');
   const {GameSession} = await import('../../js/save.js');
   const {MemoryStorage} = await import('../../tests/helpers.js');
-  const {SAVE_KEY,SAVE_V4_KEY} = await import('../../js/storage.js');
+  const {SAVE_KEY} = await import('../../js/storage.js');
   const data=await loadLiveData(), id='map1_grassland', completeKey='site:'+id+':complete', refundKey='site:'+id+':refund';
   const makeGame=()=>createNewGame(data,defaultPartySpecs(data));
-  const keys=[SAVE_KEY,SAVE_V4_KEY];
+  const keys=[SAVE_KEY];
   const packaged=process.env.CHROMIUM_PATH?null:require('@sparticuz/chromium').default;
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??await packaged.executablePath(),args:packaged?.args??['--no-sandbox']});
   try {
@@ -42,7 +42,7 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
       assert.equal(purchased.habitatPurchasePrices[id],300);
       // With all shared catalog records, the site is complete even with prior encounters.
       const ids=catalogMonsters(data).map(m=>m.id);
-      purchased.catalog.monsters=ids;purchased.catalog.defeats=Object.fromEntries(ids.map(i=>[i,5]));
+      purchased.catalog={...purchased.catalog,monsters:ids,defeats:Object.fromEntries(ids.map(i=>[i,5]))};
       await seed(purchased);
       const site=area.getByRole('region',{name:'ダンジョンの調査報酬'});
       await site.getByText('調査費還元 150 G',{exact:true}).waitFor();
