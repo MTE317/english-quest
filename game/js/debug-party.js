@@ -1,6 +1,6 @@
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 // 開発用メニュー専用。通常の画面からは読み込まない。
-import { gainXp, xpToNext, levelCap } from './character.js?v=gear12-1';
+import { gainXp, xpToNext, levelCap } from './character.js?v=retired-runtime-1';
 
 export const debugPartyLabel = data => `全員をLv${levelCap(data)}・AP999に設定`;
 const debugPartyConfirm = data => `パーティ全員をLv${levelCap(data)}にし、各メンバーのAPを999に設定します（加算ではありません）。HP/MPは通常のレベルアップ規則に従い、全回復・復活はしません。現在のセーブに保存されます。ほかのゲームタブを閉じてから実行してください。よろしいですか？`;

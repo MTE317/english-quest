@@ -5,7 +5,6 @@ import { dropRefreshPool, rollOrdinaryBattleGear } from '../../js/drop-refresh.j
 import { affixV2CommonBasis, affixV2Sample, commonAffixV2Preview, AFFIX_V2 } from '../../js/affix-rulebook-v2.js';
 import { baseStat, canEquip, computeStats, equipmentAttackPreview, gearDef, makeGear, maxHp } from '../../js/character.js';
 import { createBattle, makeEnemy, resolvePending, setPending } from '../../js/battle.js';
-import { facilityValueMul } from '../../js/enchantment-roll.js';
 import { seededRng } from '../../tests/helpers.js';
 
 const data = await loadLiveData({legacySkillFixtures:true});
@@ -26,7 +25,7 @@ function heal(star,job,mode) {
   member.learned=[skills];member.loadout={actions:[skills],passives:[],ultimate:null};
   // Measure the shop rank / enhancement sensitivity deliberately independent from how many battles are needed.
   game.rank=({1:'E',3:'D+',5:'C+',7:'A'})[star];
-  const mul=facilityValueMul(data,game,2);
+  const mul=1;
   member.equip={};
   const fixedStaff=[...data.healingStaffMnd.keys()].find(id=>data.equipment.get(id)?.star===star);
   const defs=dropRefreshPool(data,star).flatMap(row=>row.defs);
@@ -82,7 +81,7 @@ if(mode==='battle'){
   console.log('star,workshop_rank,workshop_multiplier,raw_min,raw_max,display_min,display_max,staff_none_pct,staff_life_pct,accessory_none_pct,accessory_life_pct');
   for(let star=1;star<=7;star++)for(const rank of ['E','A']){
     const game=init();game.rank=rank;
-    const mul=facilityValueMul(data,game,2);
+    const mul=1;
     const staff={id:'probe',slot:'weapon',kind:'staff',star,...marker}, acc={...staff,slot:'accessory',kind:'ring'};
     const life=data.materials.get('essence_life_1');
     const candidate=(def, mat)=>commonAffixV2Preview(data,def,mat).find(r=>r.id==='MND');

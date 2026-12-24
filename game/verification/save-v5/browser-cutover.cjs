@@ -9,7 +9,7 @@ const settings=JSON.stringify({sound:false});
 // CI専用の履歴で全職を切り替え、実際の習得画面のボタンを通して表示を確認する。
 async function checkAllJobDetails(page, warrior, state) {
   const jobs = await page.evaluate(async () => {
-    const { loadGameData } = await import('./js/gamedata.js?v=ultimate-rarity-2');
+    const { loadGameData } = await import('./js/gamedata.js?v=retired-runtime-1');
     const { GameSession } = await import('./js/save.js?v=current-cleanup-1');
     const data = await loadGameData(), session = new GameSession();
     const ids = data.jobs.map(job => job.id);

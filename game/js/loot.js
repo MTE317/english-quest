@@ -10,7 +10,7 @@ import { rarityFirstForRun } from './rarity-first.js?v=ultimate-rarity-2';
 import { rollRarityCrystals } from './rarity-items.js?v=affix-transfer-1';
 import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=gear12-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=gear12-1';
-import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=gear12-1';
+import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=retired-runtime-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=gear12-1';
 import { savedRareMultiplier, rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
@@ -21,8 +21,8 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear, offhandWeapon } from './character.js?v=gear12-1';
-import { rollSet } from './enchantment-roll.js?v=enchant-b-1';
+import { makeGear, offhandWeapon } from './character.js?v=retired-runtime-1';
+import { rollSet } from './enchantment-roll.js?v=retired-runtime-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
 import { splitList } from './csv.js?v=skill-growth-2';
 import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=gear12-1';
@@ -232,17 +232,6 @@ export function rollStrongEnemyGear(data,game,enemy,rng,generation=0,armorGenera
     gearById.set(profile.unique.id,{def,chance:profile.unique.chance});
   }
   return [...gearById.values()].map(({def,chance})=>rollUniqueGear(data,game,def,chance,rng,generation,{armorGeneration})).filter(Boolean);
-}
-
-/** その戦場の1戦あたりの平均の敵数（装備の平均ドロップ数を、敵1体ごとの確率に直すため） */
-export function averageEnemiesPerBattle(data, dungeonId, floor, route = null) {
-  const node = data.worldRoutes?.nodes?.find((n) => n.id === dungeonId);
-  const row = route?.find((r) => r.floor === floor)
-    ?? data.dungeonFloors?.find((r) => r.dungeonId === dungeonId && r.floor === floor);
-  if (!row?.worldEncounter?.formation && !row?.worldFixedEncounter && node?.counts?.length) {
-    return Math.max(1, (node.counts[0] + node.counts[node.counts.length - 1]) / 2);
-  }
-  return Math.max(1, row?.enemiesPerBattle ?? 1);
 }
 
 /**

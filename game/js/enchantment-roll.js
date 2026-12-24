@@ -24,9 +24,6 @@ export function enchantCost(data, def, mode = 'full') {
   return rule ? roundEquipmentGold(Number(income) * rule.goldIncomeRatio)
     : Number(economy?.craft_gold ?? 0) * 2;
 }
-// 施設・冒険者ランクによる数値補正を廃止。効果固有の抽選幅は維持。
-export function facilityValueMul() { return 1; }
-
 function rulesFor(data, slot) {
   const kind = category(slot);
   const rules = data.affixes.filter(row => row.slot === kind && row.stat !== 'VS_DEBUFFED').map(row => ({ ...row }));

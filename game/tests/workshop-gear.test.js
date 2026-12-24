@@ -18,7 +18,7 @@ import { equipmentBaseRows } from '../js/equipment-picker-model.js';
 import { isRecipeUnlocked } from '../js/recipe-unlocks.js';
 import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText, enchant, enchantDefinition, reroll } from '../js/workshop.js';
 import { stoneRequirement, availableStones, starStoneActive, starStonePlan, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../js/workshop-materials.js';
-import { numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../js/enchantment-roll.js';
+import { numericEffect, rerollBlockReason, enchantCost } from '../js/enchantment-roll.js';
 import { describeEffect, effectDisplay, effectLabel } from '../js/equipment-effects.js';
 import { readCsv, readJson } from './helpers.js';
 
@@ -41,7 +41,7 @@ function view(game, selection = { tab: 'gear' }) {
     equipmentEffectLine: ({label, amount}) => el('span', {}, label, amount),
     craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText, enchant, enchantDefinition, reroll, stoneRequirement, availableStones, starStoneActive, starStonePlan, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
     panel: (...children) => el('details', {}, ...children), option: (label, value) => el('option', { value }, label),
-    enchantFamilies: () => [], facilityLevel, facilityValueMul, uniqueCandidates: () => [],
+    enchantFamilies: () => [], facilityLevel, uniqueCandidates: () => [],
     confirm: () => true,
   });
   vm.runInContext(workshopSource, context);

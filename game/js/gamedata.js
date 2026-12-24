@@ -10,11 +10,11 @@ import {installIntroEquipmentTrial} from './intro-equipment-trial.js?v=gear12-1'
 import { validateWeightRules } from './equipment-weight.js?v=gear12-1';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=gear12-1';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=gear12-1';
-import { validateDropRefresh } from './drop-refresh.js?v=gear12-1';
+import { validateDropRefresh } from './drop-refresh.js?v=retired-runtime-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=gear12-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=gear12-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=gear12-1';
-import { installStartingEquipment } from './starter-equipment.js?v=gear12-1';
+import { installStartingEquipment } from './starter-equipment.js?v=retired-runtime-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installSkillRefresh } from './skill-refresh.js';

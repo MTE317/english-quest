@@ -4,7 +4,7 @@ import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-ra
 import { activeHandsGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 // 初期装備の配布と、武器・防具屋の廃止に伴う一度限りの引継ぎ。
-import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=gear12-1';
+import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=retired-runtime-1';
 
 const VERSION = 1;
 const SLOTS = ['weapon', 'head', 'body', 'arm'];
