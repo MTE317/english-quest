@@ -2,8 +2,8 @@ import { roundGold, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 // 町の基本：暦・各施設・取引。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { gearDef } from './character.js?v=gear12-1';
-import { addItem } from './loot.js?v=astraea-1';
+import { gearDef } from './character.js?v=retired-runtime-1';
+import { addItem } from './loot.js?v=retired-runtime-1';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う
@@ -25,17 +25,6 @@ export function calendarOf(data, day) {
     season: seasons.length ? seasons[monthIndex % seasons.length] : null,
   };
 }
-
-/** 会費の段階：踏破したダンジョンのいちばん高い★（sim と同じ） */
-export function feeTier(data, game) {
-  const ranks = Object.keys(game.cleared ?? {}).map((id) => data.dungeons.get(id)?.rank ?? 1);
-  return Math.max(1, ...ranks);
-}
-/** 廃止済みランクAPI。旧検証からの呼び出しを受けても進行に影響しない。 */
-export function nextRankStatus() { return null; }
-
-// 旧呼び出し元との互換用。昇格・通知は発生しない。
-export function checkRankUp() { return []; }
 
 // ---------------- 店 ----------------
 

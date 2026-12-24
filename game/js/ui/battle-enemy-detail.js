@@ -1,5 +1,5 @@
 import { monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
-import { enemyAffinityGroups } from '../monster-catalog-details.js?v=cleanup-habitat-1';
+import { enemyAffinityGroups } from '../monster-catalog-details.js?v=retired-runtime-1';
 
 // Same defeat gates as the town bestiary. A scan can reveal affinities
 // or HP early, but never reveals the enemy's skill list ahead of its gate.

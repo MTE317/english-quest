@@ -4,7 +4,7 @@ import { makeGear } from '../js/character.js';
 import assert from 'node:assert/strict';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { makeBoard, fillBoard, refreshBoard, acceptQuest, countKills, canReport, reportQuest, boardSize, canExpandBackpack, expandBackpack, questRankPoints, questBoardAreas, selectQuestBoardArea } from '../verification/legacy-town/legacy-town.mjs';
-import { calendarOf, nextRankStatus, itemShopStock, buyItem, sellGear, sellPrice, parseMaterialNeed, matchesNeed, TOWN_FORMULAS } from '../js/town.js';
+import { calendarOf, itemShopStock, buyItem, sellGear, sellPrice, parseMaterialNeed, matchesNeed, TOWN_FORMULAS } from '../js/town.js';
 import { makeEnemy } from '../js/battle.js';
 import { monsterPool } from '../js/encounter.js';
 import { seededRng } from '../js/dungeon.js';
@@ -130,8 +130,8 @@ test('旧依頼報告後も昇格せず次のランクはない', () => {
   reportQuest(data, g, 5, rng());
   assert.equal(g.rank, 'E');
   g.rankPoints = 1200;
-  const st = nextRankStatus(data, g);
-  assert.equal(st, null);
+  normalizeGame(data, g);
+  assert.equal(g.rank, 'E');
 });
 
 test('道具屋：全商品陳列・定価・10個まで', () => {

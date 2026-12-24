@@ -13,7 +13,8 @@ import { availableJobs, changeJob, learnAndEquipSkill, learnBlock } from '../../
 import { goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';
 import { availableAlchemyRecipes, brew, canBrew, dismantle, enhance, enhanceQuote, enchant, reroll } from '../../js/workshop.js';
 import { availableStones } from '../../js/workshop-materials.js';
-import { feeTier, revive, reviveCost, sellGear, sellPrice, stayInn } from '../../js/town.js';
+import { revive, reviveCost, sellGear, sellPrice, stayInn } from '../../js/town.js';
+import { feeTier } from '../legacy-town/legacy-town.mjs';
 import { drawStudyReward, journalStatus, recordStudy } from '../../js/study-journal.js';
 import { chooseAction } from '../../../sim/balance.mjs';
 import { rerollBlockReason } from '../../js/enchantment-roll.js';

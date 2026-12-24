@@ -72,3 +72,29 @@ test('途中保存・勝利後再開・初回報酬のみの精算と敗北ロ�
  assert.equal(s.game.medals,old.medals);assert.deepEqual(s.game.titles,old.titles);
  assert.equal(s.game.catalog.defeats[t.enemyId],1);
 });
+
+test('現行v5の町・戦闘中・復元元から廃止済み職解放マーカーだけを整理する', async () => {
+ const {startRun,startNextBattle}=await import('../js/dungeon.js');
+ const storage=new MemoryStorage(),g=fresh(),tier=JOB_ARENA_TIERS[0];
+ for(const key of ['templeUnlockVersion','rankJobOfferingVersion','examsPassed']) assert.equal(Object.hasOwn(g,key),false,key);
+ grantArenaJobs(data,g,tier.id);
+ const setup=new GameSession({storage});setup.startNew(g);
+ startRun(data,setup,{dungeonId:'map1_grassland',stoneId:'00',seed:317});startNextBattle(data,setup);
+ for(const state of [setup.game,setup.run.snapshot]){
+  state.templeUnlockVersion=1;state.rankJobOfferingVersion=1;state.examsPassed=['historical'];
+ }
+ assert.ok(setup.save());
+ const resumed=new GameSession({storage}),before=structuredClone(resumed.state);
+ for(const state of [before.game,before.run.snapshot]){
+  delete state.templeUnlockVersion;delete state.rankJobOfferingVersion;
+ }
+ normalizeGame(data,resumed.game,resumed.run);
+ assert.deepEqual(resumed.game,before.game);
+ assert.deepEqual(resumed.run,before.run);
+ assert.equal(availableJobs(data,resumed.game).length,17);
+ assert.ok(resumed.save());
+ const again=new GameSession({storage});
+ normalizeGame(data,again.game,again.run);
+ assert.deepEqual(again.game,resumed.game);
+ assert.deepEqual(again.run,resumed.run);
+});

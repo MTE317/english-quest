@@ -10,7 +10,7 @@ import { rollMonsterMaterials } from '../../js/monster-material-drops.js';
 import { currentSeasonId, worldEntries } from '../../js/world-journey.js';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from '../../js/guild-points.js';
 import { recordRecipeArrival, recordRecipeVictory, isRecipeUnlocked } from '../../js/recipe-unlocks.js';
-import { checkRankUp, matchesNeed, parseMaterialNeed } from '../../js/town.js';
+import { matchesNeed, parseMaterialNeed } from '../../js/town.js';
 import { recordMonsterDefeats } from '../../js/monster-knowledge.js';
 import { catalogMonsters, monsterUnlocks } from '../../js/monster-catalog.js';
 import { craftAccess, craftNeeds, enhanceQuote } from '../../js/workshop.js';
@@ -273,13 +273,11 @@ function earned(game, id, enemies){
       && !game.guildRecords.bestiary.includes(e.monsterId)
       && monsterUnlocks(data.monsters.get(e.monsterId),game.catalog.defeats[e.monsterId]).drops))){
     awardBattleGuildPoints(data,game,{dungeonId:id},enemies);
-    checkRankUp(data,game);
   }
 }
 function reached(game,id) {
   game.cleared??={}; add(game.cleared,id);
   awardFirstClear(data,game,null,nodeBy.get(id));
-  checkRankUp(data,game);
 }
 // Start in grass until first complete return. Unlock adjacent nodes by traversing visited ones.
 // Optional fights (bounties) are skipped. Once unlocked, rotate 7 available ★1 sites.

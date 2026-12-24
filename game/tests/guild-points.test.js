@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realGameData } from './helpers.js';
-import { createNewGame } from '../js/game-state.js';
+import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { guildPointBase, ensureGuildRecords, awardBattleGuildPoints, awardFirstClear } from '../js/guild-points.js';
 import { planWorldBounty } from '../js/encounter.js';
 import { MONSTER_UNLOCK_THRESHOLDS } from '../js/monster-catalog.js';
@@ -86,7 +86,6 @@ test('遠征の勝利で旧名声を加算せず、昇格や素材消費も行�
   const { MemoryStorage } = await import('./helpers.js');
   const { GameSession } = await import('../js/save.js');
   const { startRun, startNextBattle, afterBattle } = await import('../js/dungeon.js');
-  const { nextRankStatus } = await import('../js/town.js');
   const s = new GameSession({ storage: new MemoryStorage() });
   s.startNew(createNewGame(data, specs));
   const dRank = data.ranks.find(r => r.id === 'D');
@@ -100,18 +99,15 @@ test('遠征の勝利で旧名声を加算せず、昇格や素材消費も行�
   assert.equal(s.run.rankUps, undefined);
   assert.equal(s.run.guildPoints, undefined);
   assert.equal(s.game.storage.materials.slime_mat, 3, '試験のないランクは素材を納品しない');
-  assert.equal(nextRankStatus(data, s.game), null);
   assert.equal(s.game.storage.materials.fort_bandit_mat, 99);
 });
 
 
 test('旧名声閾値を超えても昇格しない', async () => {
-  const { checkRankUp, nextRankStatus } = await import('../js/town.js');
   const g = fresh();
   for (const points of [0, 200, 1200, 80000, 200000]) {
     g.rankPoints = points;
-    assert.deepEqual(checkRankUp(data, g), []);
-    assert.equal(nextRankStatus(data, g), null);
+    normalizeGame(data, g);
     assert.equal(g.rank, 'E');
   }
 });

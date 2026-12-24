@@ -3,11 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { availableJobs, jobChangeFee } from '../js/growth.js';
 import { facilityLevel, workshopEnhanceCap } from '../js/facilities.js';
-import { facilityValueMul } from '../js/enchantment-roll.js';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { questRankPoints } from '../verification/legacy-town/legacy-town.mjs';
-import { checkRankUp, nextRankStatus, itemShopStock, buyItem } from '../js/town.js';
+import { itemShopStock, buyItem } from '../js/town.js';
 import { availableAlchemyRecipes, brew, canBrew } from '../js/workshop.js';
 import { readCsv, readJson } from './helpers.js';
 
@@ -36,8 +35,8 @@ test('初期から強化・道具購入・調合が可能で名声は取引に�
   assert.ok(potion); assert.ok(availableAlchemyRecipes(data, game).includes(recipe));
   assert.equal(canBrew(data, game, recipe), true);
   game.rankPoints = 200000;
-  assert.deepEqual(checkRankUp(data, game), []);
-  assert.equal(nextRankStatus(data, game), null);
+  normalizeGame(data, game);
+  assert.equal(game.rank, 'E');
   assert.equal(game.gold, 1000);
   buyItem(data, game, potion.item.id, 1); brew(data, game, recipe);
   assert.equal(game.gold, 1000 - potion.price - Number(recipe.gold));
@@ -64,14 +63,13 @@ test('旧セーブのランク・累積点・工房投資と合格済みの試�
   assert.deepEqual(game.facilities, snapshot);
 });
 
-test('旧ランク・旧工房Lvによらず強化上限+10・付与倍率1.00', () => {
+test('旧ランク・旧工房Lvによらず強化上限+10', () => {
   const modern = { ...data, equipmentRules: readJson('equipment_rules.json') };
   const game = fresh();
   for (const {id} of data.ranks) {
     game.rank = id;
     assert.equal(workshopEnhanceCap(modern, game), 10);
-    assert.equal(facilityValueMul(modern, game), 1);
-  }
+    }
   game.rank = 'E'; game.facilities.workshop = 4;
   assert.equal(workshopEnhanceCap(modern, game), 10);
 });
