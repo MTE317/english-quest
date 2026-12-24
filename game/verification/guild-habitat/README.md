@@ -9,3 +9,14 @@ node --test game/tests/guild-habitat.test.js
 # 別プロセスで PORT=8769 node scripts/serve.cjs
 NODE_PATH=/path/to/test/node_modules CHROMIUM_PATH=/path/to/chromium node game/verification/guild-habitat/browser-smoke.cjs
 ```
+
+## 価格改定・還元（2026-12-25）
+
+全123地点の現行編成を各32シードで抽選し、全戦勝利時の戦闘Gを算出。任意賞金首・希少種の追加報酬、装備売却、全滅・撤退、増収効果は未算入。20%目安、最低300 G、100/500/1,000 G単位丸め、旧価格を上限とした。price-audit.csv に旧価格・平均収入・新価格を固定。総額2,917,500 → 2,219,700 G、全完成還元1,109,850 G。
+
+```sh
+node game/verification/guild-habitat/price-audit.mjs
+node --test game/tests/guild-habitat.test.js game/tests/guild-habitat-rewards.test.js
+```
+
+旧購入済みは閲覧権を維持し、実支払額が記録されていないため新価格を還元の基準にする。新規購入額は保存する。旧完成報酬受取済みは還元のみ一度受け取り可能、新規は完成素材と同時に還元する。再保存・所持金上限・未達成・未購入・重複請求をテストする。

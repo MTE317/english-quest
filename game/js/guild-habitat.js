@@ -14,6 +14,23 @@ export function habitatPrice(data, id) {
   return Number.isSafeInteger(fee) && fee > 0 ? fee : null;
 }
 
+// 購入金額は新規購入時に固定。旧セーブには実支払額がないため改定後の販売額を基準にする。
+function purchasePrices(game) {
+  const prices = game.habitatPurchasePrices ?? {};
+  if (typeof prices !== 'object' || Array.isArray(prices))
+    throw Error('生息情報の購入金額記録が不正です。');
+  return prices;
+}
+
+export function habitatRefundAmount(data, game, id) {
+  if (!hasGuildHabitat(game, id)) return 0;
+  const prices = purchasePrices(game);
+  const fee = Object.hasOwn(prices, id) ? prices[id] : habitatPrice(data, id);
+  if (!Number.isSafeInteger(fee) || fee <= 0)
+    throw Error('生息情報の購入金額記録が不正です。');
+  return Math.floor(fee / 2);
+}
+
 export function guildHabitatOffers(data, game) {
   return [...new Map(knownWorldDungeons(data, game).filter(Boolean).map(d => [d.id,d])).values()]
     .map(d => ({id:d.id, name:d.name, price:habitatPrice(data,d.id), purchased:hasGuildHabitat(game,d.id)}));
@@ -25,6 +42,8 @@ export function buyGuildHabitat(data, game, id) {
   if (offer.purchased) return false;
   if (offer.price === null) throw new Error('このダンジョンの生息情報は販売準備中です。');
   if (!Number.isSafeInteger(game.gold) || game.gold < offer.price) throw new Error('所持金が足りません。');
+  const prices = purchasePrices(game);
+  game.habitatPurchasePrices = { ...prices, [id]: offer.price };
   game.gold -= offer.price;
   game.habitatPurchases = [...discovery(game), id];
   return true;
