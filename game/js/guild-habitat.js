@@ -1,4 +1,4 @@
-import { knownWorldDungeons, worldNode } from './world-journey.js?v=astraea-1';
+import { knownWorldDungeons, worldNode } from './world-journey.js?v=current-battle-1';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=gear12-1';
 import { rareHabitatId } from './rare-species.js';
 

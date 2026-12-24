@@ -14,7 +14,7 @@ import { sellGear, sellPrice } from '../js/town.js';
 import { storageEntries } from '../js/storage-list.js';
 import { MemoryStorage, seededRng } from './helpers.js';
 
-const data=await loadLiveData();
+const data=await loadLiveData({legacyBattleFixtures:true});
 const game=()=>createNewGame(data,defaultPartySpecs(data));
 const version=data.dropRefreshRoleIdentityVersion;
 const uid=(g)=>g.uid;

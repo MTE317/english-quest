@@ -1,4 +1,4 @@
-import { guildHabitatInfo, habitatRefundAmount } from './guild-habitat.js?v=habitat-economy-1';
+import { guildHabitatInfo, habitatRefundAmount } from './guild-habitat.js?v=current-battle-1';
 import { catalogMonster, monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { RARITY_CRYSTAL_IDS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 

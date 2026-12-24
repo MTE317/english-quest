@@ -1,12 +1,12 @@
 // STEP3–5 の設計を公開MAPに接続する。旧版の戦闘と遠征は元のデータを保持する。
-import { installWorldData } from './world-journey.js?v=astraea-1';
+import { installWorldData } from './world-journey.js?v=current-battle-1';
 const statKeys=['hp','mp','str','mag','def','res','spd'];
 const icons={beast:'🐾',insect:'🐛',amorphous:'🟢',aquatic:'🐟',plant:'🌿',spirit:'✨',undead:'👻',dragon:'🐉',machine:'⚙️',demon:'👹',humanoid:'🗡️',bird:'🦅'};
 export function installWorldEnemyRedesign(old, config) {
   if(!config || !old.worldRoutes || old.worldRoutes.nodes.length!==45) return old;
   if(config.version!=='world-enemy-v2' || Object.keys(config.nodes).length!==45 || Object.keys(config.enemies).length!==236)
     throw Error('敵再設計マスターが不正です');
-  const data={...old,previousEnemyRedesignWorld:old,worldEnemyRedesign:config,
+  const data={...old,...(!old.currentBattleOnly ? {previousEnemyRedesignWorld:old} : {}),worldEnemyRedesign:config,
     monsters:new Map([...old.monsters].map(([id,m])=>[id,{...m,dungeons:[...m.dungeons]}])),
     dungeons:new Map(old.dungeons),dropTables:new Map(old.dropTables),materials:new Map(old.materials),
     dungeonFloors:[...old.dungeonFloors],essences:{...old.essences,conversions:{...old.essences.conversions}}};

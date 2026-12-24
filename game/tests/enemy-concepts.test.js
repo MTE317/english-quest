@@ -14,7 +14,7 @@ import {redesignChoices,conditionalPower,redesignAvailable} from '../js/enemy-ac
 import {MemoryStorage} from './helpers.js';
 import {GameSession} from '../js/save.js';
 
-const current=await loadLiveData(), archived=current.previousEnemyRedesignWorld;
+const current=await loadLiveData({legacyBattleFixtures:true}), archived=current.previousEnemyRedesignWorld;
 const data={...current,...archived,monsters:new Map([...current.monsters,...archived.monsters])};
 const rules=activeWorldEnemyCombatRules(data);
 const originalLedger=JSON.parse(readFileSync(new URL('../../docs/design/enemy-multi-action-concepts-20261216/ledger.json',import.meta.url))).rows;

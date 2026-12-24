@@ -1,6 +1,6 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { maxHp, maxMp } from '../character.js?v=retired-runtime-1';
-import { fieldItemChange, FIELD_ITEM_EFFECTS, useItemOutsideBattle } from '../dungeon.js?v=retired-runtime-1';
+import { fieldItemChange, FIELD_ITEM_EFFECTS, useItemOutsideBattle } from '../dungeon.js?v=current-battle-1';
 import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';

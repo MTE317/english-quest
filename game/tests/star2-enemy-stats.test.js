@@ -9,7 +9,7 @@ import { makeEnemy } from '../js/battle.js';
 import { dropRefreshMaterialCandidates } from '../js/drop-refresh-materials.js';
 import { dropRefreshRole } from '../js/drop-refresh.js';
 
-const data = (await loadLiveData()).previousEnemyRedesignWorld;
+const data = (await loadLiveData({legacyBattleFixtures:true})).previousEnemyRedesignWorld;
 const pilot = withStar2EnemyStats(data);
 const rank2 = data.worldRoutes.nodes.filter(site => site.rank === 2);
 const tactics = dungeonId => ({ dungeonId, enemyTacticsRevision: currentEnemyTacticsRevision });

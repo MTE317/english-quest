@@ -5,7 +5,7 @@ import { pinEnemyActionCounts } from './enemy-action-order.js';
 import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun } from './alchemy-v2.js?v=gear12-1';
 import { starStoneId } from './workshop-materials.js?v=auto-1';
 import {pinEnemyStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
-import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=frostoria-2';
+import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=current-battle-1';
 import {horizonAllowance} from './horizon-skill-refresh.js?v=retired-runtime-1';
 import { assertExpeditionWeight } from './equipment-weight.js?v=gear12-1';
 import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
@@ -21,8 +21,8 @@ import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1
 import { usesMap1Loot } from './map1-crafting.js?v=gear12-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=gear12-1';
 import { activeRewardProfile } from './monster-rewards.js?v=gear12-1';
-import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=astraea-1';
-import { explorationBonus } from './guild-habitat-rewards.js?v=habitat-economy-1';
+import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=current-battle-1';
+import { explorationBonus } from './guild-habitat-rewards.js?v=current-battle-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。

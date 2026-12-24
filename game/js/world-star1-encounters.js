@@ -1,4 +1,4 @@
-import { installWorldData } from './world-journey.js?v=astraea-1';
+import { installWorldData } from './world-journey.js?v=current-battle-1';
 
 export const STAR1_ENCOUNTER_REVISION = 'world-enemy-v3';
 
@@ -100,7 +100,7 @@ export function installStar1Encounters(previous, config) {
   const siteIds = new Set(previous.worldRoutes.nodes.map(node => node.id));
   const bountyEscorts = { ...previous.worldEnemyRedesign.bountyEscorts };
   const data = {
-    ...previous, previousEnemyRedesignWorld: previous,
+    ...previous, ...(!previous.currentBattleOnly ? {previousEnemyRedesignWorld:previous} : {}),
     worldEnemyRedesign: { ...previous.worldEnemyRedesign, bountyEscorts },
     monsters: new Map([...previous.monsters].map(([id, monster]) => [id, { ...monster }])),
     dungeons: new Map([...previous.dungeons].filter(([id]) => !siteIds.has(id))),

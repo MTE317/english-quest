@@ -4,7 +4,9 @@ import {loadGameData} from '../../js/gamedata.js';
 import {loadLearningCatalog} from '../../js/learning-catalog.js';
 
 // Same table assembly and publish-flag decisions as the web client. Only file
-// transport is replaced; no network, localStorage, or runtime flags are used.
+// transport is replaced; no network or localStorage are used. Historical
+// comparisons must explicitly opt into legacyBattleFixtures (or the relevant
+// legacy catalog flag); the default loads the public v5-only data.
 async function withDataFiles(load) {
   const old = globalThis.fetch;
   globalThis.fetch = async input => {
