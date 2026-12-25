@@ -2,8 +2,8 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=current-battle-2';
 import { regionName, worldNode } from '../world-journey.js?v=current-battle-2';
 import { enemySpriteUrl } from './enemy-sprite.js?v=combat-incense-3';
-import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=dungeon-loot-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=shared-incense-3';
+import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=alchemy-loot-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=alchemy-loot-1';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=current-battle-2';
 import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 

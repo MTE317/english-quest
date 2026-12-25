@@ -1,4 +1,4 @@
-import { alchemyApplies } from './alchemy-v2.js?v=shared-incense-3';
+import { alchemyApplies } from './alchemy-v2.js?v=alchemy-loot-1';
 // 出発時に消費する探索香。属性よけ等の戦闘用の香とは別枠。
 const effect = 'drop_refresh_incense';
 const accessories = {ring:'指輪', bracelet:'腕輪', necklace:'首飾り', charm:'お守り'};

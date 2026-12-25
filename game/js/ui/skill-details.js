@@ -1,9 +1,9 @@
 import { skillConditions } from './skill-conditions.js';
 import {design, RACE_PASSIVE_CAP} from '../f2.js';
-import { jobEffectRows } from './job-effect-rows.js?v=shared-incense-3';
+import { jobEffectRows } from './job-effect-rows.js?v=alchemy-loot-1';
 import { el } from '../dom.js?v=skill-growth-2';
 import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=retired-runtime-1';
-import { skillMp } from '../battle.js?v=shared-incense-3';
+import { skillMp } from '../battle.js?v=alchemy-loot-1';
 import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
 import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2';
 import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=retired-runtime-1';

@@ -2,7 +2,7 @@ import { enhancementMana, manaPlan } from './mana.js?v=auto-1';
 import { samePayment } from './material-payment.js?v=auto-1';
 import { rarityFirstGear, rarityFirstQuality, validRarityWeights, rarityFirstTier, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=gear12-1';
-import { AFFIX_V2, usesAffixV2, focusCandidates, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots, additionalAffixV2Candidates, rollAdditionalAffixV2, effectFamily, affixV2CommonBasis, affixV2Sample } from './affix-rulebook-v2.js?v=dungeon-loot-1';
+import { AFFIX_V2, usesAffixV2, focusCandidates, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots, additionalAffixV2Candidates, rollAdditionalAffixV2, effectFamily, affixV2CommonBasis, affixV2Sample } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, AFFIX_TRANSFER_GOLD, crystalQualityPosition, nextGearRarity } from './rarity-items.js?v=affix-transfer-1';
 import { craftAccess } from './craft-access.js?v=gear12-1';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=gear12-1';
@@ -11,8 +11,8 @@ import { genericCraftNeed, essenceWeight } from './essences.js?v=gear12-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=retired-runtime-1';
-import { rollSet, rerollValue, rerollBlockReason, enchantCost, numericEffect } from './enchantment-roll.js?v=dungeon-loot-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=shared-incense-3';
+import { rollSet, rerollValue, rerollBlockReason, enchantCost, numericEffect } from './enchantment-roll.js?v=alchemy-loot-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=alchemy-loot-1';
 import { workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';
@@ -64,8 +64,16 @@ function typeMaterials(data, game, needs, { essenceId, preferSurplus = false, pr
   return picked;
 }
 
+function currentBrewRecipe(data, recipe) {
+  // 公開調合は現在のレシピ表を正本とする。廃止された帰還の羽などの古い見積りを再使用しない。
+  if (data.alchemyConsolidated) recipe = data.alchemyRecipes.find(r=>r.id===recipe?.id);
+  if (!recipe) return null;
+  return effectiveAlchemyRecipe(data,recipe);
+}
 export function brewMaterials(data, game, recipe) {
-  const needs = parseMaterialNeed(data, effectiveAlchemyRecipe(data, recipe).materials);
+  recipe=currentBrewRecipe(data,recipe);
+  if(!recipe)throw Error('調合レシピを使用できません。');
+  const needs = parseMaterialNeed(data, recipe.materials);
   // 複数の★を指定するレシピでは、代用範囲が狭い低い★の分を先に確保する。
   const rank = need => data.materials.get(need.id)?.kind === 'mana' ? data.materials.get(need.id).rank : Infinity;
   needs.sort((a, b) => rank(a) - rank(b));
@@ -77,7 +85,8 @@ export function brewMaterials(data, game, recipe) {
 
 /** 画面のボタン判定。実行処理と同じ素材の選び方を使う。 */
 export function canBrew(data, game, recipe) {
-  recipe = effectiveAlchemyRecipe(data, recipe);
+  recipe = currentBrewRecipe(data, recipe);
+  if(!recipe)return false;
   const item = data.items.get(recipe?.result);
   const qty = Number(recipe?.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0 ||
@@ -131,7 +140,8 @@ export function availableAlchemyRecipes(data, game) {
 }
 
 export function brew(data, game, recipe, expectedPayment) {
-  recipe = effectiveAlchemyRecipe(data, recipe);
+  recipe = currentBrewRecipe(data, recipe);
+  if(!recipe)throw Error('調合レシピを使用できません。');
   const item = data.items.get(recipe.result);
   const qty = Number(recipe.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0) throw new Error('調合レシピを使用できません。');

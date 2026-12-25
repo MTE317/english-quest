@@ -4,11 +4,11 @@ import { readFile } from 'node:fs/promises';
 import { dataPath } from './helpers.js';
 import { loadGameData } from '../js/gamedata.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
-import { itemShopStock } from '../js/town.js';
-import { availableAlchemyRecipes, brew, canBrew } from '../js/workshop.js';
+import { itemShopStock, buyItem } from '../js/town.js';
+import { availableAlchemyRecipes } from '../js/workshop.js';
 import { worldEntries } from '../js/world-journey.js';
 
-test('ブラウザの読込経路で現行地図と帰還の羽の初期配布・調合を確認する', async t => {
+test('ブラウザの読込経路で現行地図と帰還の羽の初期配布・店売りを確認する', async t => {
   t.mock.method(globalThis, 'fetch', async url => {
     const file = new URL(url).pathname.split('/').at(-1);
     try { return new Response(await readFile(dataPath(file), 'utf8')); }
@@ -26,34 +26,15 @@ test('ブラウザの読込経路で現行地図と帰還の羽の初期配布�
   const game = createNewGame(data, defaultPartySpecs(data));
   assert.deepEqual(worldEntries(data, game).map(node => node.id), ['map1_grassland']);
   assert.equal(game.items.return_feather, 1);
-  assert.ok(!itemShopStock(data, game).some(({ item }) => item.id === 'return_feather'));
-
-  const recipe = availableAlchemyRecipes(data, game).find(row => row.result === 'return_feather');
-  assert.ok(recipe);
-  game.storage.materials = { mana_star_1: 1, essence_life_1: 1 };
-  game.gold = 600;
-  assert.equal(canBrew(data, game, recipe), false);
-  game.storage.materials.mana_star_2=3;
-  game.gold = 599;
-  assert.equal(canBrew(data, game, recipe), false);
-  game.gold++;
-  assert.equal(canBrew(data, game, recipe), true);
-  brew(data, game, recipe);
-  assert.equal(game.gold, 0);
-  assert.deepEqual(game.storage.materials, { mana_star_2: 2, essence_life_1: 1 });
-  normalizeGame(data, game);
-  assert.equal(game.items.return_feather, 2);
-
-  game.items.return_feather = 9;
-  game.storage.materials.mana_star_1 = 4;
-  game.gold = 1200;
-  brew(data, game, recipe);
-  assert.equal(game.items.return_feather, 10);
-  // 調合刷新の帰還の羽は10個を超えても作成可能（旧上限の撤廃）。
-  assert.equal(data.balance.alchemy_v2.enabled,true);
-  assert.equal(canBrew(data, game, recipe), true);
-  brew(data,game,recipe);
-  assert.equal(game.items.return_feather,11);
-  assert.equal(game.gold,0);
-  assert.equal(game.storage.materials.mana_star_1,undefined);
+  assert.equal(itemShopStock(data,game).find(({item})=>item.id==='return_feather').price,5000);
+  assert.equal(availableAlchemyRecipes(data,game).some(row=>row.result==='return_feather'),false);
+  game.storage.materials={mana_star_1:1,essence_life_1:1};
+  game.gold=4999;assert.throws(()=>buyItem(data,game,'return_feather'),/お金/);
+  game.gold++;assert.equal(buyItem(data,game,'return_feather'),1);
+  assert.equal(game.gold,0);assert.equal(game.items.return_feather,2);
+  assert.deepEqual(game.storage.materials,{mana_star_1:1,essence_life_1:1});
+  normalizeGame(data,game);assert.equal(game.items.return_feather,2);
+  game.items.return_feather=9;game.gold=10000;
+  assert.equal(buyItem(data,game,'return_feather',2),2);
+  assert.equal(game.items.return_feather,11);assert.equal(game.gold,0);
 });

@@ -1,7 +1,7 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { alchemySearchTargets, alchemyGuardTargets, alchemyApplies, alchemyRangeLabel, INCENSE_SLOTS, combatIncenseEffect, incenseExclusive, OFFENSIVE_INCENSE } from '../alchemy-v2.js?v=shared-incense-3';
-import { canUseWorldBountyLure, useIncense, combatIncenseSlots, incenseMatchesStar, selectSharedIncense } from '../dungeon.js?v=dungeon-loot-1';
-import { button, note, openSheet } from './expedition-ui.js?v=shared-incense-3';
+import { alchemySearchTargets, alchemyGuardTargets, alchemyApplies, alchemyRangeLabel, INCENSE_SLOTS, combatIncenseEffect, incenseExclusive, OFFENSIVE_INCENSE } from '../alchemy-v2.js?v=alchemy-loot-1';
+import { canUseWorldBountyLure, useIncense, combatIncenseSlots, incenseMatchesStar, selectSharedIncense } from '../dungeon.js?v=alchemy-loot-1';
+import { button, note, openSheet } from './expedition-ui.js?v=alchemy-loot-1';
 
 const labels = {combat:'枠1',combat2:'枠2',combat3:'枠3',reward:'探索・報酬',encounter:'遭遇調整'};
 const categories = [['combat','戦闘補助'],['reward','探索・報酬'],['encounter','遭遇調整']];
@@ -55,7 +55,7 @@ export function previousIncense(last){
   return plan;
 }
 function duration(item){
-  if(family(item)==='combat')return (item.battles??3)+'戦'+(item.effect===OFFENSIVE_INCENSE?'・'+alchemyRangeLabel(item.alchemyV2):'');
+  if(family(item)==='combat')return (item.battles??3)+'戦'+'・'+alchemyRangeLabel(item.alchemyV2);
   return item.alchemyV2.key==='bounty'?'今回の入場のみ':'遠征中・'+alchemyRangeLabel(item.alchemyV2);
 }
 function description(data,item,node,target){

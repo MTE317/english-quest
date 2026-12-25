@@ -3,7 +3,7 @@ import { roundGold, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { gearDef } from './character.js?v=retired-runtime-1';
-import { addItem } from './loot.js?v=dungeon-loot-1';
+import { addItem } from './loot.js?v=alchemy-loot-1';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う
@@ -28,18 +28,25 @@ export function calendarOf(data, day) {
 
 // ---------------- 店 ----------------
 
-/** 道具屋の品ぞろえ：販売元が店の全商品。現行の帰還の羽は調合限定。 */
+/** 道具屋の品ぞろえ：販売元が店の全商品。現行の帰還の羽は5,000Gで販売。 */
 export function itemShopStock(data, game) {
   return [...data.items.values()].filter((it) => it.source === '店' && it.price > 0
-    && (data.worldRoutes?.version !== 2 || it.effect !== 'return_town'))
+    && (data.worldRoutes?.version !== 2 || it.effect !== 'return_town' || data.alchemyConsolidated))
     .map((it) => ({ item: it, price: roundGold(data, it.price) }));
 }
+export const unlimitedShopItem = (data,id) => data.alchemyConsolidated===true && id==='return_feather';
 export function buyItem(data, game, itemId, count = 1) {
+  if(!Number.isSafeInteger(count)||count<1)throw Error('購入数が不正です');
   const e = itemShopStock(data, game).find((x) => x.item.id === itemId);
   if (!e) throw new Error('売っていない');
   const room = Math.min(count, Math.floor(game.gold / e.price));
   if (room <= 0) throw new Error('お金が足りない');
-  const left = addItem(game, itemId, room);
+  const left = unlimitedShopItem(data,itemId) ? 0 : addItem(game, itemId, room);
+  if(unlimitedShopItem(data,itemId)){
+    const total=(game.items[itemId]??0)+room;
+    if(!Number.isSafeInteger(total))throw Error('所持数が不正です');
+    game.items[itemId]=total;
+  }
   const bought = room - left;
   if (bought <= 0) throw new Error('これ以上持てない');
   game.gold -= bought * e.price;

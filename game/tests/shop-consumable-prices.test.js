@@ -13,10 +13,10 @@ const prices = {
   revive_salts:1000, life_drop:5000, antidote:100, blood_salve:150,
   numb_remedy:150, eye_drops:150, wake_herb:200, throat_drop:200, courage_nut:200,
   purify_draught:500, awaken_draught:500, clarity_draught:600, panacea:1500,
-  smoke_ball:300, reveal_talisman:200,
+  smoke_ball:300, reveal_talisman:200, return_feather:5000,
 };
 
-test('公開道具屋の全32品の新価格・購入控除・売却単価が一致する', async () => {
+test('公開道具屋の全33品の新価格・購入控除・売却単価が一致する', async () => {
   const data = await loadLiveData();
   const fresh = () => createNewGame(data, defaultPartySpecs(data));
   const stock = itemShopStock(data, fresh());
@@ -40,5 +40,9 @@ test('公開道具屋の全32品の新価格・購入控除・売却単価が一
   assert.throws(()=>buyItem(data,g,'ether',1),/お金/);
   assert.equal(g.gold,599);
   assert.equal(g.items.ether,0);
-  assert.ok(!stock.some(({item})=>item.id==='return_feather'));
+  assert.ok(stock.some(({item,price})=>item.id==='return_feather'&&price===5000));
+  assert.equal(data.alchemyRecipes.some(r=>r.result==='return_feather'),false);
+  g.gold=10000;g.items.return_feather=10;
+  assert.equal(buyItem(data,g,'return_feather',2),2);
+  assert.equal(g.items.return_feather,12);assert.equal(g.gold,0);
 });
