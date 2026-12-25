@@ -1,6 +1,6 @@
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
 import { GameSession } from './save.js?v=current-cleanup-1';
-import { createBattle, makeEnemy } from './battle.js?v=retired-runtime-1';
+import { createBattle, makeEnemy } from './battle.js?v=battle-evade-1';
 import { floorRow, makeEncounter } from './encounter.js?v=retired-runtime-1';
 import { seededRng } from './dungeon.js?v=current-battle-2';
 import { maxHp, maxMp } from './character.js?v=retired-runtime-1';

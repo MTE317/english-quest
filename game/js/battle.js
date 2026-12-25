@@ -371,9 +371,11 @@ function log(b, text) {
 // 演出用の命中情報は処理中だけ集め、セーブには入れない。
 const hitCollectors = new WeakMap();
 const recoveryCollectors = new WeakSet();
+const evasionCollectors = new WeakSet();
 
-export function collectBattleHits(b, advance, { recoveries = false } = {}) {
+export function collectBattleHits(b, advance, { recoveries = false, evasions = false } = {}) {
   if (recoveries) recoveryCollectors.add(b);
+  if (evasions) evasionCollectors.add(b);
   const hits = [];
   hitCollectors.set(b, hits);
   try {
@@ -382,11 +384,18 @@ export function collectBattleHits(b, advance, { recoveries = false } = {}) {
   } finally {
     hitCollectors.delete(b);
     recoveryCollectors.delete(b);
+    evasionCollectors.delete(b);
   }
 }
 
 function recordHit(b, side, i, damage, source, effectiveness = 'normal') {
   if (damage > 0 || effectiveness === 'immune') hitCollectors.get(b)?.push({ target: { side, i }, source, damage, effectiveness });
+}
+
+function recordEvasion(b, allyIndex) {
+  if (evasionCollectors.has(b)) {
+    hitCollectors.get(b)?.push({ target: { side: 'ally', i: allyIndex }, evaded: true });
+  }
 }
 
 function recordRecovery(b, side, i, amount, resource = 'HP') {
@@ -5213,6 +5222,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     for(const [k,v] of Object.entries(ta.masterEffects))if(v.f2==='V2-assassin-A07')delete ta.masterEffects[k];
     if (!sureHit && !has(ta, 'noevade_noflee', data) && chance(b, Math.min(f(data, 'evasion_cap'), ts.evasion + (ta.decoy?.hp>0?ruleNumber(data,target,'f2Decoy'):0) + targetedEvasion(b, t, e) + shadow.evasion + tacticsEvasion(b,t,e)))) {
       log(b, `${target.name}はひらりとかわした`);
+      recordEvasion(b, t);
       const retaliation = Math.min(f(data, 'evade_counter_cap'), battleAffix(data,target, 'EVA_COUNTER') / 100);
       const activeEvadeCounter=tacticsEvadeCounter(b,t);
       if(Object.values(ta.masterEffects).some(v=>v.f2==='V2-monk-A05'))ta.f2Boost=true;
