@@ -1,0 +1,107 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
+import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
+import {lootCatalogRows,lootCatalogThemeOptions,filterLootCatalogRows,lootCatalogView} from '../js/ui/loot-catalog-view.js';
+import {dropRefreshSiteInfo,showSiteDropRates} from '../js/ui/drop-refresh-catalog.js';
+import {guildHabitatView} from '../js/ui/guild-habitat-view.js';
+
+const data=await loadLiveData(), nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
+const purchased=['map1_grassland','map1_highway','map4_scorching_ascent'];
+const fresh=()=>createNewGame(data,defaultPartySpecs(data));
+const gameWith=ids=>{
+  const g=fresh();
+  g.worldJourney.seen=nodes.map(n=>n.key);
+  g.habitatPurchases=ids;
+  return g;
+};
+
+test('戦利品図鑑は発見済み・購入済み・公開済みの地点だけを返し、テーマ選択肢も漏らさない',()=>{
+  const g=gameWith([...purchased,'invalid_site']);
+  const before=structuredClone(g);
+  const rows=lootCatalogRows(data,g);
+  assert.deepEqual(new Set(rows.map(r=>r.id)),new Set(purchased));
+  const themes=lootCatalogThemeOptions(rows).flatMap(group=>group.options);
+  assert.deepEqual(new Set(themes.map(o=>o.value)),new Set(['element:wind','element:ice','element:fire','species:humanoid','status:burn']));
+  assert.deepEqual(g,before);
+  g.worldJourney.seen=nodes.filter(n=>n.id!=='map4_scorching_ascent').map(n=>n.key);
+  assert.equal(lootCatalogRows(data,g).length,2);
+  assert.ok(!lootCatalogThemeOptions(lootCatalogRows(data,g)).flatMap(p=>p.options).some(t=>t.value==='status:burn'));
+  assert.deepEqual(lootCatalogRows(data,fresh()),[]);
+});
+
+test('全123地点の★12までの購入済み検索結果・部位率・主副テーマを現行ランタイムと照合',()=>{
+  const g=gameWith(nodes.map(n=>n.id));
+  const rows=lootCatalogRows(data,g);
+  assert.equal(rows.length,123);
+  assert.equal(new Set(rows.map(r=>r.info.star)).size,12);
+  for(const row of rows) {
+    assert.deepEqual(row.info,dropRefreshSiteInfo(data,row.id));
+    const match=filterLootCatalogRows(rows,{star:String(row.info.star),theme:row.info.tendency.primaryKey,
+      category:row.info.tendency.categoryKey??'none'});
+    assert.ok(match.includes(row),row.id);
+    assert.ok(match.every(r=>r.info.star===row.info.star));
+    assert.ok(Math.abs(row.info.categories.reduce((n,c)=>n+c.rate,0)-1)<1e-10);
+  }
+  const theme='element:fire',matches=filterLootCatalogRows(rows,{theme});
+  const firstSecondary=matches.findIndex(r=>r.info.tendency.primaryKey!==theme);
+  if(firstSecondary>=0)assert.ok(matches.slice(firstSecondary).every(r=>r.info.tendency.secondaryKey===theme));
+  assert.deepEqual(filterLootCatalogRows(lootCatalogRows(data,gameWith(purchased)),{star:'1',category:'weapon',theme}),[]);
+});
+
+class MockNode{
+  constructor(tag,text=''){this.tag=tag;this.textContent=text;this.attrs={};this.children=[];this.events={};}
+  append(...nodes){this.children.push(...nodes);}
+  setAttribute(k,v){this.attrs[k]=v;}
+  addEventListener(k,v){this.events[k]=v;}
+  replaceChildren(...nodes){this.children=nodes;}
+  focus(){}
+  get text(){return this.textContent+this.children.map(n=>n.text).join('');}
+  all(){return [this,...this.children.flatMap(n=>n.all())];}
+}
+function dom(t){
+  const oldDoc=globalThis.document,oldNode=globalThis.Node;
+  globalThis.Node=MockNode;
+  globalThis.document={createElement:tag=>new MockNode(tag),createTextNode:text=>new MockNode('',String(text))};
+  t.after(()=>{globalThis.document=oldDoc;globalThis.Node=oldNode;});
+}
+const byClass=(root,cls)=>root.all().filter(n=>String(n.className??'').split(' ').includes(cls));
+
+test('購入済みの検索・詳細展開・生息情報への移動・空表示が動作し、ゲームを更新しない',t=>{
+  dom(t);
+  const g=gameWith(purchased),before=structuredClone(g),state={};let target;
+  const view=lootCatalogView(data,g,state,id=>target=id);
+  assert.equal(byClass(view,'loot-catalog-result').length,3);
+  assert.doesNotMatch(view.text,/街道の井戸|暗闇|全123地点/);
+  const control=label=>view.all().find(n=>n.attrs['aria-label']===label&&n.tag==='select');
+  control('装備傾向').events.change({target:{value:'weapon'}});
+  control('エンチャント傾向').events.change({target:{value:'element:fire'}});
+  assert.equal(byClass(view,'loot-catalog-result').length,1);
+  assert.match(byClass(view,'loot-catalog-result')[0].text,/灼熱の登山道.*武器 50%.*炎.*火傷/);
+  byClass(view,'loot-catalog-result-button')[0].events.click();
+  const card=byClass(view,'site-loot-card')[0];
+  assert.ok(card);
+  assert.equal(card.all().filter(n=>n.tag==='progress').length,5);
+  assert.equal(byClass(card,'is-favored').length,1);
+  assert.match(card.text,/15%でテーマ抽選.*主80%・副20%/);
+  byClass(view,'loot-catalog-habitat-link')[0].events.click();
+  assert.equal(target,'map4_scorching_ascent');
+  control('装備の★').events.change({target:{value:'1'}});
+  assert.equal(byClass(view,'loot-catalog-result').length,0);
+  assert.match(view.text,/条件に一致する購入済み地点はありません/);
+  assert.deepEqual(g,before);
+  const blank=lootCatalogView(data,fresh(),{},id=>target=id);
+  assert.match(blank.text,/購入済みの生息情報がありません/);
+  assert.equal(blank.all().filter(n=>n.tag==='select').length,0);
+});
+
+test('生息情報と戦利品図鑑の詳細カードは同じ値を表示し、未購入は傾向なし',t=>{
+  dom(t);
+  const g=gameWith(purchased), id='map4_scorching_ascent',node=nodes.find(n=>n.id===id);
+  const view=guildHabitatView(data,g,undefined,{dungeon:id,region:String(node.region??1)},()=>{});
+  const card=byClass(view,'site-loot-card')[0];
+  assert.equal(card.text,showSiteDropRates(dropRefreshSiteInfo(data,id),data).text);
+  assert.equal(card.all().filter(n=>n.tag==='progress').length,5);
+  g.habitatPurchases=[];
+  assert.equal(byClass(guildHabitatView(data,g,undefined,{dungeon:id,region:String(node.region??1)},()=>{}),'site-loot-card').length,0);
+});

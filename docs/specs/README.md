@@ -10,8 +10,8 @@
 | 闘技場・各★の任意高難度戦 | [覇者への挑戦（ネタバレなし）](champion-arena.md) |
 | 遠征の開始、MAPの枝分かれ、戦利品、帰還 | [地域名と遠征画面](dungeon-flow-ui.md) · [旧地図整理](../design/legacy-cleanup-world-20261219.md) |
 | 全滅の損失・町の完全回復・宿屋廃止 | [全滅と町の回復](town-recovery.md) |
-| 調合（11系統・29品） | [調合](alchemy.md) |
-| 戦闘報酬・地点別ドロップと付与傾向・賞金首の固有装備・魔素・探索香 | [ドロップ仕様](drop-rewards.md) · [生息情報](guild-habitat-information.md) |
+| 調合（10系統・40品） | [調合](alchemy.md) |
+| 戦闘報酬・地点別ドロップと付与傾向・賞金首の固有装備・魔素・探索香 | [ドロップ仕様](drop-rewards.md) · [生息情報・戦利品図鑑](guild-habitat-information.md) |
 | 0〜6枠、固定効果、再鍛造と魔晶石による等級指定、全・個別再付与、強化、売却 | [装備・工房・エンチャント](equipment-crafting.md) |
 | エッセンスの段階、入手・交換・用途 | [素材とエッセンス](../essence-materials.md) |
 | 分解、強化石の還元と魔晶石の追加抽選 | [装備分解](stone-fragments.md) |
