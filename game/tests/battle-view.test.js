@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { battleConditionLabels, enemyDisplayOrders, upcomingBattleActors } from '../js/ui/battle-view.js';
+import { battleConditionLabels, enemyDisplayOrders, battleEnemyMark, upcomingBattleActors } from '../js/ui/battle-view.js';
 import { readCsv } from './helpers.js';
 
 const data = { statusEffects: new Map(readCsv('status_effects.csv').rows.map((row) => [row.id, row])) };
@@ -77,4 +77,15 @@ test('ため中の敵は通常枠を飛ばし、実行できる巡末の行動�
   battle.round = 1;
   battle.queue = [];
   assert.deepEqual(upcomingBattleActors(data, game, battle), []);
+});
+
+
+test('希少種の頭上ラベルを非表示にし、逃走・ボス・エリートの表示は維持する', () => {
+  assert.equal(battleEnemyMark({ rare: {}, hp: 10 }), '');
+  assert.equal(battleEnemyMark({ rare: {}, hp: 0 }), '');
+  assert.equal(battleEnemyMark({ rare: {}, hp: 0, fled: true }), '逃走');
+  assert.equal(battleEnemyMark({ hp: 10 }), '');
+  assert.equal(battleEnemyMark({ boss: true }), '👑');
+  assert.equal(battleEnemyMark({ eliteId: 'saved' }), '◆');
+  assert.equal(battleEnemyMark({ boss: true, eliteId: 'saved' }), '👑 ◆');
 });

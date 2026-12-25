@@ -19,7 +19,7 @@ import {
 } from '../dungeon.js?v=observed-actions-1';
 import { backpackSummary, addItem } from '../loot.js?v=alchemy-consolidated-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
-import { createBattleView } from '../ui/battle-view.js?v=observed-actions-1';
+import { createBattleView } from '../ui/battle-view.js?v=rare-label-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=compact-victory-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=observed-actions-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
