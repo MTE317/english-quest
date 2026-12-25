@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MemoryStorage } from './helpers.js';
+import { MemoryStorage, readJson } from './helpers.js';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 
 const positionKey = 'englishQuest.musicPositions.music-suite-1';
 const settingsKey = 'englishQuest.settings.v1';
@@ -40,6 +43,7 @@ async function setup(t, { session = new MemoryStorage(), delayedMetadata = false
     constructor() { super(); players.push(this); }
     set src(value) {
       this.source = value;
+      this.error = null;
       this.sourceChanges++;
       this.currentTime = 0;
       this.duration = NaN;
@@ -48,7 +52,7 @@ async function setup(t, { session = new MemoryStorage(), delayedMetadata = false
     }
     get src() { return this.source; }
     loadMetadata() {
-      this.duration = this.src.includes('victory') ? 3.448 : 180;
+      this.duration = this.src.includes('victory') ? 3.448 : this.src.includes('/regions/') ? 80 : 180;
       this.emit('loadedmetadata');
     }
     play() {
@@ -254,4 +258,121 @@ test('保存データ破損・保存禁止・Audio非対応でもゲームの呼
   const noAudio = await import(`../js/battle-music.js?test=${++imports}`);
   assert.doesNotThrow(() => noAudio.startBattleMusic());
   assert.doesNotThrow(() => noAudio.finishBattleMusic('win'));
+});
+
+
+test('現行の全123地点と20地域の実ファイルが対応し、闘技場・未登録地点は共通曲', async (t) => {
+  const data = await loadLiveData();
+  const { music, players } = await setup(t);
+  const base = new URL('../audio/regions/', import.meta.url);
+  const manifest = JSON.parse(readFileSync(new URL('battle-region-manifest.json', base), 'utf8'));
+  assert.equal(manifest.tracks.length, 20);
+  const all = new Map();
+  for (const item of manifest.tracks) {
+    const suffix = String(item.region).padStart(2, '0');
+    assert.equal(item.file, 'battle-map' + suffix + '.mp3');
+    const file = readFileSync(new URL(item.file, base));
+    assert.equal(file.length, item.bytes);
+    assert.equal(createHash('sha256').update(file).digest('hex'), item.sha256);
+    assert.ok(60 < item.duration_seconds && item.duration_seconds < 91);
+    assert.ok(Math.abs(item.duration_seconds - item.source_duration_seconds + 0.064) < 0.025);
+    assert.ok(item.master_true_peak_dbtp < -1);
+    assert.ok(Math.abs(item.master_lufs + 18.5) <= 0.8);
+    assert.equal(item.loop_crossfade_ms, 64);
+    const master = readJson('world_map' + item.region + '.json');
+    for (const node of master.nodes) {
+      assert.ok(!all.has(node.id));
+      all.set(node.id, suffix);
+    }
+  }
+  assert.equal(all.size, 123);
+  assert.equal(data.worldRoutes.nodes.length, all.size);
+  for (const node of data.worldRoutes.nodes) {
+    const suffix = all.get(node.id);
+    assert.ok(suffix, node.id);
+    const run = { dungeonId: node.id, worldStoneId: 'map_stone_origin' };
+    assert.equal(music.battleMusicScene(data, run), 'battle-map' + suffix, node.id);
+    music.startBattleMusic(data, run);
+    assert.ok(players[0].src.endsWith('/regions/battle-map' + suffix + '.mp3?v=regional-battle-1'), node.id);
+    assert.equal(players[0].volume, 0.3);
+    assert.equal(players[0].loop, true);
+  }
+  music.startBattleMusic(data, { dungeonId: data.worldRoutes.nodes[0].id, challenge: { kind: 'arena' } });
+  assert.match(players[0].src, /english-quest-battle\.mp3/);
+  for (const run of [{}, { dungeonId: 'unknown' }, { dungeonId: data.worldRoutes.nodes[0].id, training: true }]) {
+    music.startBattleMusic(data, run);
+    assert.match(players[0].src, /english-quest-battle\.mp3/);
+  }
+  assert.equal(music.battleMusicScene({ worldRoutes: { layout: 'legacy', nodes: [{ id: 'old', region: 6 }] } }, { dungeonId: 'old' }), 'battle');
+  assert.equal(players.length, 1);
+});
+
+test('地域をまたぐ遠征では現在地点の曲に替え、各地域の再生位置を別々に保持する', async (t) => {
+  const { music, players, session, window } = await setup(t);
+  const data = { worldRoutes: { layout: 'map1', nodes: [
+    { id: 'grassland' }, { id: 'hill', region: 1 }, { id: 'glacier', region: 6 },
+  ] } };
+  const run = { dungeonId: 'grassland', worldStoneId: 'map_stone_origin' };
+  music.startBattleMusic(data, run);
+  const player = players[0];
+  player.currentTime = 35;
+  const sourceChanges = player.sourceChanges;
+  // 同一地域の別地点は曲を読み直さない。
+  run.dungeonId = 'hill';
+  music.startBattleMusic(data, run);
+  assert.equal(player.sourceChanges, sourceChanges);
+  assert.equal(player.currentTime, 35);
+  music.finishBattleMusic('win');
+  assert.match(player.src, /english-quest-victory/);
+  player.finish();
+  assert.match(player.src, /dungeon-depths/);
+  // 出発時の転移石はそのままでも、地域をまたいだ先の曲を選択する。
+  run.dungeonId = 'glacier';
+  music.startBattleMusic(data, run);
+  assert.match(player.src, /battle-map06/);
+  assert.equal(player.currentTime, 0);
+  player.currentTime = 18;
+  run.dungeonId = 'grassland';
+  music.startBattleMusic(data, run);
+  assert.match(player.src, /battle-map01/);
+  assert.equal(player.currentTime, 35);
+  run.dungeonId = 'glacier';
+  music.startBattleMusic(data, run);
+  assert.equal(player.currentTime, 18);
+  window.emit('pagehide');
+  const saved = JSON.parse(session.getItem(positionKey));
+  assert.equal(saved['battle-map01'], 35);
+  assert.equal(saved['battle-map06'], 18);
+  const nextPage = await import(`../js/battle-music.js?test=${++imports}`);
+  nextPage.startBattleMusic(data, run);
+  assert.equal(players[1].currentTime, 18);
+});
+
+test('地域曲も読み上げ時の戦闘音量、BGMオフ、取得失敗時の共通曲を維持する', async (t) => {
+  const { music, players, settings, document } = await setup(t);
+  const data = { worldRoutes: { layout: 'map1', nodes: [{ id: 'a', region: 20 }] } };
+  const run = { dungeonId: 'a' };
+  music.setSpeechPlaying(true);
+  music.startBattleMusic(data, run);
+  const player = players[0];
+  assert.equal(player.muted, false);
+  assert.equal(player.volume, 0.3);
+  player.currentTime = 19;
+  settings.setItem(settingsKey, JSON.stringify({ music: 'off' }));
+  music.startBattleMusic(data, run);
+  assert.equal(player.paused, true);
+  document.emit('click');
+  assert.equal(player.paused, true);
+  settings.setItem(settingsKey, JSON.stringify({ music: 'on' }));
+  music.startBattleMusic(data, run);
+  assert.equal(player.currentTime, 19);
+  assert.equal(player.paused, false);
+  player.error = { code: 4 };
+  player.emit('error');
+  assert.match(player.src, /english-quest-battle/);
+  assert.equal(player.loop, true);
+  assert.equal(player.muted, false);
+  music.finishBattleMusic('lose');
+  assert.match(player.src, /town-square/);
+  assert.equal(player.muted, true);
 });

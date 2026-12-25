@@ -8,7 +8,7 @@ import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { dayToString } from '../srs.js?v=adventure-learning-1';
 import { DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
+import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 

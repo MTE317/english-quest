@@ -6,10 +6,10 @@ import { LearningStore, loadSettings } from '../storage.js?v=adventure-learning-
 import { GameSession } from '../save.js?v=expedition-save-1';
 import { normalizeGame } from '../game-state.js?v=expedition-save-1';
 import { allowedDungeons } from '../dungeon.js?v=expedition-save-1';
-import { createBattleView } from '../ui/battle-view.js?v=style-d-2';
+import { createBattleView } from '../ui/battle-view.js?v=regional-battle-1';
 import { createStatusDebugSession } from '../debug-status.js?v=expedition-save-1';
-import { stopSpeech } from '../speech.js?v=battle-evade-1';
-import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
+import { stopSpeech } from '../speech.js?v=regional-battle-1';
+import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const controls = document.getElementById('debug-controls');

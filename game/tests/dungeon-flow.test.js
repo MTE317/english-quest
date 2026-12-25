@@ -39,7 +39,7 @@ test('方向選択で移動を保存し、再読込しても出口の選び直�
   assert.equal(session.run.battle, null);
   assert.match(session.run.worldEntryNotice, /古い街道.*発見/);
   assert.deepEqual(dungeonDiscovery(session.run), {
-    name: worldNode(data, '08').name, title: `「${worldNode(data, '08').name}」を発見した！`, image: 'art/map1-old-road.webp',
+    name: worldNode(data, '08').name, title: `「${worldNode(data, '08').name}」を発見した！`, image: 'art/map1-highway.webp',
   });
   assert.deepEqual(session.run.backpack, before);
   assert.ok(session.game.worldJourney.exits.includes('01:forward'));

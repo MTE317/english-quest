@@ -1,11 +1,19 @@
 import { loadSettings } from './storage.js?v=adventure-learning-1';
 import './battle-sound.js?v=battle-evade-1';
 
+const regionalTracks = Object.fromEntries(Array.from({ length: 20 }, (_, i) => {
+  const key = 'battle-map' + String(i + 1).padStart(2, '0');
+  return [key, 'regions/' + key];
+}));
 const tracks = {
   town: 'town-square', tavern: 'guild-tavern', facility: 'town-facility', dungeon: 'dungeon-depths',
   battle: 'english-quest-battle', victory: 'english-quest-victory',
+  ...regionalTracks,
 };
 const revision = 'music-suite-1';
+const regionalRevision = 'regional-battle-1';
+const isRegionalBattle = scene => Object.hasOwn(regionalTracks, scene);
+const isBattle = scene => scene === 'battle' || isRegionalBattle(scene);
 const positionKey = `englishQuest.musicPositions.${revision}`;
 const isScene = (scene) => Object.hasOwn(tracks, scene) && scene !== 'victory';
 let positions = readPositions();
@@ -64,6 +72,10 @@ function createPlayer() {
     fanfare = false;
     select(destination);
   });
+  // 地域音源を取得できなくても、既存の共通曲で戦闘を続けられる。
+  player.addEventListener('error', () => {
+    if (player.error && isRegionalBattle(current)) setSceneMusic('battle');
+  });
   // 自動再生が制限される場合は、ページでの操作時に再試行する。
   globalThis.document?.addEventListener('click', play, { capture: true });
   globalThis.window?.addEventListener('pagehide', () => {
@@ -95,10 +107,10 @@ function select(scene, restart = false) {
     current = scene;
     pendingPosition = scene === 'victory' ? 0 : positions[scene] ?? 0;
     player.loop = scene !== 'victory';
-    player.volume = scene === 'victory' ? 0.15 : scene === 'battle' ? 0.3 : 0.23;
-    player.src = new URL(`../audio/${tracks[scene]}.mp3?v=${revision}`, import.meta.url).href;
+    player.volume = scene === 'victory' ? 0.15 : isBattle(scene) ? 0.3 : 0.23;
+    player.src = new URL(`../audio/${tracks[scene]}.mp3?v=${isRegionalBattle(scene) ? regionalRevision : revision}`, import.meta.url).href;
   }
-  player.muted = speechPlaying && current !== 'battle';
+  player.muted = speechPlaying && !isBattle(current);
   play();
 }
 
@@ -108,9 +120,22 @@ export function setSceneMusic(scene) {
   if (!fanfare || loadSettings().music === 'off') select(scene);
 }
 
-export function startBattleMusic() {
+// 出発時の転移石や難度ではなく、現在戦っている地点の所属地域を正本から求める。
+export function battleMusicScene(data, run) {
+  if (run?.challenge || run?.training || !run?.dungeonId) return 'battle';
+  const routes = data?.worldRoutes;
+  if (routes?.layout !== 'map1') return 'battle';
+  const node = routes.nodes?.find(node => node.id === run.dungeonId);
+  if (!node) return 'battle';
+  // 現行マップのMAP1はregion省略が正規の形式。旧地図は共通曲のまま。
+  const region = node.region ?? 1;
+  if (!Number.isInteger(region) || region < 1 || region > 20) return 'battle';
+  return 'battle-map' + String(region).padStart(2, '0');
+}
+
+export function startBattleMusic(data, run) {
   fanfare = false;
-  setSceneMusic('battle');
+  setSceneMusic(battleMusicScene(data, run));
 }
 
 export function finishBattleMusic(result) {
@@ -123,6 +148,6 @@ export function finishBattleMusic(result) {
 export function setSpeechPlaying(playing) {
   speechPlaying = Boolean(playing);
   // 英語音声と戦闘BGMは重ねて流す。その他の場面では従来のミュートを維持する。
-  if (player) player.muted = speechPlaying && current !== 'battle';
+  if (player) player.muted = speechPlaying && !isBattle(current);
 }
 
