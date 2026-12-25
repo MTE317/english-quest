@@ -6,7 +6,7 @@ import { GameSession } from '../js/save.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { startRun, useIncense, fieldItemChange, useItemOutsideBattle, returnToTown } from '../js/dungeon.js';
 import { worldNode } from '../js/world-journey.js';
-import { availableIncense, incenseForDeparture } from '../js/ui/expedition-incense.js';
+import { availableIncense, incenseForDeparture, previousIncense } from '../js/ui/expedition-incense.js';
 import { sharedExperience } from '../js/ui/expedition-ui.js';
 
 const data = await loadLiveData();
@@ -21,35 +21,38 @@ test('出発前の3枠は消費せず、入場できたときだけ各1個を消
   const storage = new MemoryStorage();
   const session = new GameSession({ storage });
   session.startNew(fresh());
-  const plan={reward:'search_g1',target:{category:'armor',kind:null},encounter:'bounty_lure_g1',combat:'element_guard',guardTarget:'fire'};
+  const plan={combat:{id:'element_guard',target:'fire'},combat2:{id:'search_g1',target:{category:'armor',kind:null}},combat3:{id:'bounty_lure_g1'}};
   const before={...session.game.items};
   assert.deepEqual(availableIncense(data,session.game,grass,plan),plan);
   const options={dungeonId:grass.id,stoneId:'00',seed:48312,...incenseForDeparture(plan)};
   assert.throws(()=>startRun(data,session,{...options,worldStoneId:'map_stone_2'}));
-  assert.throws(()=>startRun(data,session,{...options,resistanceIncense:{combat:{id:'element_guard',target:'invalid'}}}));
-  assert.throws(()=>startRun(data,session,{...options,resistanceIncense:{element:'element_guard',status:'status_guard'}}));
+  assert.throws(()=>startRun(data,session,{...options,incenseSelection:{...plan,combat:{id:'element_guard',target:'invalid'}}}));
+  assert.throws(()=>startRun(data,session,{...options,incenseSelection:{...plan,combat4:{id:'element_guard',target:'ice'}}}));
   assert.deepEqual(session.game.items,before);
   startRun(data,session,options);
   const resumed=new GameSession({storage});
   assert.equal(resumed.run.dropIncense.category,'armor');
-  for(const key of ['reward','encounter','combat'])assert.equal(resumed.game.items[plan[key]]??0,before[plan[key]]-1);
+  for(const {id} of Object.values(plan))assert.equal(resumed.game.items[id]??0,before[id]-1);
   assert.equal(resumed.run.incense.combat.battles,3);
   assert.equal(resumed.run.incense.combat.key,'eres:fire');
-  useIncense(data,resumed,'status_guard','継続ダメージ');
-  assert.deepEqual(Object.keys(resumed.run.incense),['combat','combat2']);
-  assert.equal(resumed.run.incense.combat.key,'eres:fire');
-  assert.equal(resumed.run.incense.combat2.key,'sres:継続ダメージ');
-  assert.equal(resumed.run.incense.combat2.value,.4);
+  assert.equal(resumed.run.alchemySlots.combat3.used,true);
+  assert.throws(()=>useIncense(data,resumed,'status_guard','継続ダメージ'),/3枠/);
+  assert.throws(()=>useIncense(data,resumed,'status_guard','継続ダメージ','combat2'),/出発時/);
+  assert.throws(()=>useIncense(data,resumed,'status_guard','継続ダメージ','combat3'),/出発時/);
+  useIncense(data,resumed,'status_guard','継続ダメージ','combat');
+  assert.deepEqual(Object.keys(resumed.run.incense),['combat']);
+  assert.equal(resumed.run.incense.combat.key,'sres:継続ダメージ');
+  assert.equal(resumed.run.incense.combat.value,.4);
   returnToTown(data,resumed,'return_feather');
   const town=new GameSession({storage});
   assert.equal(town.game.worldJourney.lastDeparture.dungeonId,grass.id);
-  assert.deepEqual(town.game.worldJourney.lastDeparture.resistance.combat,{id:'element_guard',target:'fire'});
-  assert.deepEqual(availableIncense(data,town.game,grass,plan),{reward:plan.reward,combat:plan.combat,target:plan.target,guardTarget:'fire'});
+  assert.deepEqual(town.game.worldJourney.lastDeparture.slots.combat,{id:'element_guard',target:'fire'});
+  assert.deepEqual(availableIncense(data,town.game,grass,plan),{combat:plan.combat,combat2:plan.combat2});
 });
 
 test('★不一致・賞金首なし・枠違いの香は前回設定から復元しない', () => {
   assert.deepEqual(availableIncense(data,fresh(),worldNode(data,'02'),{
-    reward:'reward_gold_g2',encounter:'bounty_lure_g1',status:'element_guard',target:{category:'armor'},
+    combat:{id:'reward_gold_g2'},combat2:{id:'bounty_lure_g1'},combat3:{id:'element_guard',target:'invalid'},
   }),{});
 });
 
@@ -102,7 +105,7 @@ test('新しい耐性の香は対象にのみ効き、3勝で失効する',async
   assert.equal(s.run.incense,undefined);
 });
 
-test('戦闘3枠：在庫・対象・攻勢排他・等級を出発前に検証し、5枠を一緒に保存', async()=>{
+test('共通3枠：戦闘3個も可能、在庫・対象・攻勢排他・等級を検証', async()=>{
   const {incenseBuffs,combatIncenseSlots,startNextBattle,afterBattle,flushPendingLoot,chooseWorldBounty}=await import('../js/dungeon.js');
   const storage=new MemoryStorage(), s=new GameSession({storage}), game=fresh();
   Object.assign(game.items,{offense_g1:3,offense_g2:1,element_guard:3,status_guard:3,monster_lure:1});
@@ -125,15 +128,17 @@ test('戦闘3枠：在庫・対象・攻勢排他・等級を出発前に検証�
   assert.throws(()=>startRun(data,s,{...options,resistanceIncense:{combat:fire,combat2:ice}}),/在庫/);
   assert.equal(s.game.items.element_guard,1);
   s.game.items.element_guard=3;
-  const plan={combat:'element_guard',guardTarget:'fire',combat2:'element_guard',guardTarget2:'ice',combat3:'offense_g1',guardTarget3:'physical',reward:'search_g1',target:{category:'armor',kind:null},encounter:'monster_lure'};
+  const plan={combat:fire,combat2:ice,combat3:phys};
   assert.deepEqual(availableIncense(data,s.game,grass,plan),plan);
-  const duplicate=availableIncense(data,s.game,grass,{...plan,guardTarget2:'fire'});
-  assert.equal(duplicate.combat2,undefined);assert.equal(duplicate.combat3,plan.combat3);
+  const duplicate=availableIncense(data,s.game,grass,{...plan,combat2:fire});
+  assert.throws(()=>startRun(data,s,{...options,resistanceIncense:plan,alchemySelection:{rewardId:'search_g1',searchTarget:{category:'armor',kind:null}}}),/3枠/);
+  assert.throws(()=>startRun(data,s,{...options,incenseSelection:{...plan,combat4:{id:'monster_lure'}}}),/3枠/);
+  assert.equal(duplicate.combat2,undefined);assert.deepEqual(duplicate.combat3,plan.combat3);
   startRun(data,s,{...options,...incenseForDeparture(plan)});
   const r=new GameSession({storage});
   assert.equal(r.game.items.element_guard,1);assert.equal(r.game.items.offense_g1,2);
-  assert.equal(r.game.items.search_g1,1);assert.equal(r.game.items.monster_lure,undefined);
-  assert.equal(r.run.alchemyReward.family,'search');assert.equal(r.run.alchemyEncounter.key,'monster');
+  assert.equal(r.game.items.search_g1,2);assert.equal(r.game.items.monster_lure,1);
+  assert.deepEqual(r.run.alchemySlots,{});
   assert.deepEqual(Object.keys(combatIncenseSlots(r.run)),['combat','combat2','combat3']);
   assert.deepEqual(incenseBuffs(r.run,1),{'eres:fire':[.3,9999],'eres:ice':[.3,9999],'odmg:physical':[.15,9999]});
   assert(!('odmg:physical' in incenseBuffs(r.run,3)));assert.equal(incenseBuffs(r.run,3)['eres:ice'][0],.3);
@@ -156,4 +161,39 @@ test('戦闘3枠：在庫・対象・攻勢排他・等級を出発前に検証�
     afterBattle(data,r);flushPendingLoot(data,r);
   }
   assert.equal(r.run.incense,undefined);
+});
+
+test('探索・報酬と遭遇だけで3枠、同じ効果の重複は拒否。旧5枠の設定は最大3枠に復元',()=>{
+  const storage=new MemoryStorage(),s=new GameSession({storage}),g=fresh();
+  Object.assign(g.items,{reward_gold_g1:2,reward_essence_g1:1,search_precise_g1:1,monster_lure:1});
+  s.startNew(g);
+  const base={dungeonId:grass.id,stoneId:'00',seed:48312};
+  const search={id:'search_g1',target:{category:'armor',kind:null}},precise={id:'search_precise_g1',target:{category:'armor',kind:'heavy'}};
+  const gold={id:'reward_gold_g1'},essence={id:'reward_essence_g1'},monster={id:'monster_lure'};
+  for(const plan of [{combat:search,combat2:precise},{combat:gold,combat2:gold}]){
+    const before=structuredClone(s.game.items);
+    assert.throws(()=>startRun(data,s,{...base,incenseSelection:plan}),/重複/);
+    assert.deepEqual(s.game.items,before);assert(!s.run);
+  }
+  const plan={combat:gold,combat2:essence,combat3:monster};
+  assert.deepEqual(availableIncense(data,s.game,grass,plan),plan);
+  startRun(data,s,{...base,incenseSelection:plan});
+  const r=new GameSession({storage});
+  assert.deepEqual(Object.keys(r.run.alchemySlots),Object.keys(plan));
+  assert.throws(()=>useIncense(data,r,'element_guard','fire'),/3枠/);
+  assert.equal(r.game.items.reward_gold_g1,1);
+  assert.equal(r.game.items.reward_essence_g1,undefined);
+  assert.equal(r.game.items.monster_lure,undefined);
+  const old={resistance:{combat:{id:'element_guard',target:'fire'},combat2:{id:'status_guard',target:'継続ダメージ'},combat3:{id:'element_guard',target:'ice'}},alchemy:{rewardId:'search_g1',searchTarget:search.target,encounterId:'bounty_lure_g1'}};
+  assert.deepEqual(previousIncense(old),old.resistance);
+});
+
+test('遭遇の異なる2種類も併用でき、賞金首の使用済み枠も途中で戦闘枠にはできない',()=>{
+  const s=new GameSession({storage:new MemoryStorage()}),g=fresh();g.items.monster_lure=1;s.startNew(g);
+  startRun(data,s,{dungeonId:grass.id,stoneId:'00',seed:48312,incenseSelection:{combat:{id:'bounty_lure_g1'},combat2:{id:'monster_lure'}}});
+  assert.equal(s.run.alchemySlots.combat.used,true);
+  assert.equal(s.run.alchemySlots.combat2.key,'monster');
+  assert.throws(()=>useIncense(data,s,'element_guard','fire','combat'),/出発時/);
+  useIncense(data,s,'element_guard','fire');
+  assert.equal(s.run.incense.combat3.key,'eres:fire');
 });

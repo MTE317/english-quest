@@ -14,7 +14,9 @@ export const alchemyApplies = (info, star) => !!info && (info.minStar == null
 export const alchemyRangeLabel = info => info?.minStar == null
   ? '★'+info?.star : info.grade === 0 ? '全★共通' : '★'+info.minStar+'〜'+info.maxStar;
 const allStars = {grade:0,minStar:1,maxStar:12,minEssence:1,maxEssence:5};
-export const COMBAT_INCENSE_SLOTS = Object.freeze(['combat','combat2','combat3']);
+// Keep persisted combat keys stable; all three now accept any incense category.
+export const INCENSE_SLOTS = Object.freeze(['combat','combat2','combat3']);
+export const COMBAT_INCENSE_SLOTS = INCENSE_SLOTS;
 export const OFFENSIVE_INCENSE = 'offense_incense';
 export const OFFENSIVE_INCENSE_MODES = Object.freeze({
  physical:Object.freeze({name:'物理攻勢',value:15}),
@@ -161,10 +163,21 @@ export function stochasticExtra(base,rate,rng){
  const extra=base*rate,whole=Math.floor(extra),fraction=extra-whole;
  return whole+(fraction>0&&rng()<fraction?1:0);
 }
-export function rewardForAlchemyRun(run,star){
- const incense=run?.alchemyReward;
- return alchemyApplies(incense,star)?incense.key:null;
+export function expeditionAlchemyEntries(run,category){
+ if(run?.alchemySlots)return Object.values(run.alchemySlots).filter(x=>x.slot===category);
+ const entry=category==='reward'?run?.alchemyReward:run?.alchemyEncounter;
+ return entry?[entry]:[];
 }
+export function rewardForAlchemyRun(run,star,key){
+ const incense=expeditionAlchemyEntries(run,'reward').find(x=>alchemyApplies(x,star)&&(key===undefined||x.key===key));
+ return key===undefined?incense?.key??null:incense??null;
+}
+export function encounterForAlchemyRun(run,key){
+ return expeditionAlchemyEntries(run,'encounter').find(x=>x.key===key);
+}
+// Two search variants alter the same drop draw; all other distinct rewards/encounters can coexist.
+export const departureIncenseExclusive = item => item.effect==='alchemy_search'?'search':item.alchemyV2.family;
+
 
 // 出発画面からの選択を検証。選択済みの内容を遠征へ固定する。
 export function selectAlchemyExpedition(data,game,{rewardId,encounterId,searchTarget}={},star){

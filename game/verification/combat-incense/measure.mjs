@@ -63,7 +63,10 @@ function chooseNodes(star){
 }
 function planFor(node,condition){
  const tier=ALCHEMY_TIERS.find(t=>t.minStar<=node.rank&&node.rank<=t.maxStar), offense={id:'offense_g'+tier.grade,target:'physical'};
- const guards=targets(node);
+ const guards=targets(node),gold={id:'reward_gold_g'+tier.grade},essence={id:'reward_essence_g'+tier.grade};
+ if(condition==='2battle+reward')return [offense,guards[0],gold];
+ if(condition==='1battle+reward+encounter')return [guards[0],gold,{id:'monster_lure'}];
+ if(condition==='reward-only')return [essence,gold,{id:'monster_lure'}];
  if(condition==='guard')return guards.slice(0,1);
  if(condition==='magic'||condition==='weak')return [{...offense,target:condition}];
  return [offense,...guards].slice(0,Number(condition));
@@ -81,11 +84,12 @@ function visit(setup,node,seed,condition){
  game.storage.materials['essence_v2_fire_'+tier.minEssence]=20;
  const startG=game.gold,startMana=manaCount(game.storage.materials),startEssence=essenceCount(game.storage.materials);
  const batches=Math.ceil(node.battles/3);
- for(let i=0;i<batches;i++)for(const item of plan)brew(data,game,recipe(item.id));
+ const isCombat=p=>data.items.get(p.id).alchemyV2.slot==='combat';
+ for(const item of plan)for(let i=0;i<(isCombat(item)?batches:1);i++)brew(data,game,recipe(item.id));
  const price=startG-game.gold,spentMana=startMana-manaCount(game.storage.materials),spentEssence=startEssence-essenceCount(game.storage.materials);
  const session=new GameSession({storage:new MemoryStorage()});session.startNew(game);
  startRun(data,session,{dungeonId:node.id,worldStoneId:stone.id,stoneId:'00',seed,
-  resistanceIncense:Object.fromEntries(plan.map((p,i)=>[COMBAT_INCENSE_SLOTS[i],p]))});
+  incenseSelection:Object.fromEntries(plan.map((p,i)=>[COMBAT_INCENSE_SLOTS[i],p]))});
  const result={clears:0,battles:0,wins:0,bossWins:0,bossBattles:0,questions:0,winQuestions:0,grossG:0,price,spentMana,spentEssence,used:plan.length,timeout:0,hpRemaining:0,mpRemaining:0,...emptyCost()};
  for(let step=0;session.run&&step<node.battles*5+20;step++){
   flushPendingLoot(data,session);
@@ -95,13 +99,14 @@ function visit(setup,node,seed,condition){
   if(r.state==='bounty_choice'){chooseWorldBounty(data,session,'skip',r.bountyEncounter.instanceId);continue;}
   if(!r.battle){
    useInterBattleItems(data,session.game,'standard',result,maxHp);
-   for(const [i,p] of plan.entries())if(!combatIncenseSlots(r)[COMBAT_INCENSE_SLOTS[i]]){
+   for(const [i,p] of plan.entries())if(isCombat(p)&&!combatIncenseSlots(r)[COMBAT_INCENSE_SLOTS[i]]){
     useIncense(data,session,p.id,p.target,COMBAT_INCENSE_SLOTS[i]);result.used++;
    }
    startNextBattle(data,session);if(!session.run.battle)continue;
   }
   const b=session.run.battle;
-  assert.equal(Object.keys(b.incenseBuffs??{}).length,plan.length);
+  assert.equal(Object.keys(b.incenseBuffs??{}).length,plan.filter(isCombat).length);
+  assert(Object.keys(session.run.alchemySlots).length+Object.keys(combatIncenseSlots(session.run)).length<=3);
   const boss=b.enemies.some(e=>e.boss&&!e.bounty);
   globalThis.__championMemo=true;
   let measured;

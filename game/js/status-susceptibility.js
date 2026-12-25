@@ -1,5 +1,5 @@
 // 戦闘と同じ付与率を基準にした、通常時の状態異常のかかりやすさ。
-import { allyStatusChance } from './battle.js?v=combat-incense-3';
+import { allyStatusChance } from './battle.js?v=shared-incense-3';
 import { computeStats } from './character.js?v=retired-runtime-1';
 
 export const STATUS_SUSCEPTIBILITY = Object.freeze([

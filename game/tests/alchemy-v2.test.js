@@ -104,6 +104,11 @@ test('素材・ゴールド報酬は実際の戦闘ドロップに反映、粉�
  const boosted=(item,star=1)=>rollBattleLoot(data,g,dg,1,[enemy],seededRng(19),{ruleSnapshot:{alchemyReward:{...data.items.get(item).alchemyV2,value:data.items.get(item).value}}});
  const powder=x=>x.materials.find(m=>m.id==='enchant_powder').count;
  assert.equal(powder(boosted('reward_powder')),powder(normal)*2);
+ const both=rollBattleLoot(data,g,dg,1,[enemy],seededRng(19),{ruleSnapshot:{alchemySlots:{
+  combat:{...data.items.get('reward_gold_g1').alchemyV2,value:30},
+  combat2:{...data.items.get('reward_powder').alchemyV2,value:100}
+ }}});
+ assert.equal(both.gold,roundGold(data,normal.gold*1.3));assert.equal(powder(both),powder(normal)*2);
  assert.equal(boosted('reward_gold_g1').gold,roundGold(data,normal.gold*1.3));
  assert.equal(boosted('reward_gold_g2').gold,normal.gold);
  const drops=materialsForEnemy(data,dg,enemy,()=>.4,0,{alchemyReward:data.items.get('reward_essence_g1').alchemyV2});

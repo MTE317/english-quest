@@ -1,42 +1,42 @@
-import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=combat-incense-3';
-import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=combat-incense-3';
+import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=shared-incense-3';
+import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=shared-incense-3';
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=affix-transfer-1';
-import { dropIncenseChoices } from '../drop-refresh-incense.js?v=combat-incense-3';
+import { dropIncenseChoices } from '../drop-refresh-incense.js?v=shared-incense-3';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=combat-incense-3';
+import { loadGameData } from '../gamedata.js?v=shared-incense-3';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
 import { BattleSettlementSaveError, GameSession, isRetiredTrialRun } from '../save.js?v=observed-actions-1';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=combat-incense-3';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=shared-incense-3';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   lateRestStop, restStopGuide, runFloorCount,
   flushPendingLoot,
-} from '../dungeon.js?v=combat-incense-3';
-import { backpackSummary, addItem } from '../loot.js?v=combat-incense-3';
+} from '../dungeon.js?v=shared-incense-3';
+import { backpackSummary, addItem } from '../loot.js?v=shared-incense-3';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
-import { createBattleView } from '../ui/battle-view.js?v=combat-incense-3';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=combat-incense-3';
-import { expeditionCarry } from '../ui/expedition-carry.js?v=combat-incense-3';
+import { createBattleView } from '../ui/battle-view.js?v=shared-incense-3';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=shared-incense-3';
+import { expeditionCarry } from '../ui/expedition-carry.js?v=shared-incense-3';
 import { hasGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=astraea-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=champion-combat-2';
 import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=combat-incense-3';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=shared-incense-3';
 
 import { expeditionScene, expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=combat-incense-3';
+import { calendarOf } from '../town.js?v=shared-incense-3';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=current-battle-2';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=combat-incense-3';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=shared-incense-3';
 import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=current-battle-2';
 
 const view = document.getElementById('view');
@@ -239,7 +239,7 @@ function showJourneyDeparture(message) {
       const incense = incenseForDeparture(state.plan);
       startRun(data, session, { dungeonId: node.id, worldStoneId: state.stoneId, stoneId: state.lessonId,
         quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0,
-        ...(alchemy ? incense : { resistanceIncense: incense.resistanceIncense,
+        ...(alchemy ? incense : { resistanceIncense: {},
           bountyLure: Boolean(state.bountyLure), dropIncenseId: state.dropIncenseId }) });
       Object.assign(state, { dungeonId: null, plan: {}, bountyLure: false, dropIncenseId: '' });
       await playDungeonEntrance(node.name, () => showRun());
