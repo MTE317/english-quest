@@ -29,7 +29,9 @@ export function dungeonLootProfile(data,dungeonId,generation=activeDungeonLootGe
     affixChance:config.affixChance,primaryShare:config.primaryShare};
 }
 export function dungeonLootProfileForRun(data,dungeonId,run) {
-  return dungeonLootProfile(data,dungeonId,run?.worldVersion ? (run.dungeonLootGeneration??0) : activeDungeonLootGeneration(data));
+  // Only an expedition that explicitly captured the generation may use it.
+  // Callers without an expedition (including historical comparisons) retain the old draw.
+  return dungeonLootProfile(data,dungeonId,run?.worldVersion ? (run.dungeonLootGeneration??0) : 0);
 }
 export const dungeonLootCategoryWeight = (profile,category) => profile?.category===category ? profile.multiplier : 1;
 export function dungeonThemeMatches(theme,id) {

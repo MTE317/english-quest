@@ -133,6 +133,8 @@ test('探索香と地点倍率の積を再正規化、固有品・工房・旧�
   const draw=profile=>rollAffixV2(data,def,'common',seededRng(77),{source:'workshop',craftSlots:2,dropTheme:profile});
   assert.deepEqual(draw(p),draw(null));
   assert.equal(dungeonLootProfileForRun(data,'map1_old_road',{worldVersion:2}),null);
+  assert.equal(dungeonLootProfileForRun(data,'map1_old_road',fresh()),null);
+  assert.equal(dungeonLootProfileForRun(data,'map1_old_road',undefined),null);
   const old=data.balance.loot_refresh.dungeonProfiles;
   const drawOld=()=>rollBattleLoot(data,fresh(),'map1_old_road',1,[{monsterId:'slime'}],seededRng(987),{ruleSnapshot:noTheme});
   const before=drawOld();
