@@ -343,9 +343,21 @@ const key = 'englishQuest.save.v5';
           assert.ok(resumed.y + resumed.height <= resumedRecovery.y + 1);
           await town.click();
           const dialog = clearedPage.getByRole('dialog', { name: '町に帰りますか？' });
-          await dialog.getByText('羽を使わずに帰還できます。', { exact: true }).waitFor();
-          await dialog.getByRole('button', { name: '無料で帰還' }).click();
-          await clearedPage.waitForFunction(k => !JSON.parse(localStorage.getItem(k)).run, key);
+          await dialog.getByRole('heading', { name: '持ち帰る戦利品' }).waitFor();
+          assert.equal(await dialog.getByText(/羽を使わず/).count(), 0);
+          assert.equal(await dialog.getByRole('button', { name: '無料で帰還', exact: true }).count(), 0);
+          const before = await clearedPage.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+          await dialog.getByRole('button', { name: '町へ戻る', exact: true }).click();
+          await clearedPage.waitForURL(url('index.html'));
+          await clearedPage.getByRole('heading', { name: '冒険者の町' }).waitFor();
+          const returned = await clearedPage.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+          assert.ok(!returned.run);
+          assert.equal(returned.game.items.return_feather ?? 0, before.game.items.return_feather ?? 0);
+          assert.equal(returned.game.gold, before.game.gold);
+          for (const gear of before.run.backpack.gear)
+            assert.equal(returned.game.storage.gear.filter(item => item.uid === gear.uid).length, 1);
+          for (const [id, count] of Object.entries(before.run.backpack.materials))
+            assert.equal(returned.game.storage.materials[id], (before.game.storage.materials[id] ?? 0) + count);
         } finally { await clearedContext.close(); }
       });
       if (process.env.TEST_EXPEDITION === '1') for(const region of [6,7]) await check('map-and-art-'+region, async () => {
