@@ -6,6 +6,7 @@ import { GameSession } from '../js/save.js';
 import { afterBattle,chooseWorldBounty,returnToTown,startNextBattle,startRun } from '../js/dungeon.js';
 import { dropRefreshNamed,dropRefreshPool,dropRefreshRole,rollDropRefreshGear } from '../js/drop-refresh.js';
 import { rollBattleLoot } from '../js/loot.js';
+import { NAMED_BALANCE } from '../js/named-drop-balance.js';
 import { definitionForInstance } from '../js/individual-equipment.js';
 import { canCraft,craft,enchant } from '../js/workshop.js';
 import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
@@ -47,17 +48,21 @@ test('刷新の工房は制作を拒否し、固定効果付きドロップの�
   const sword=data.equipment.get('sword_t2');
   assert.equal(canCraft(data,game,sword),false);
   assert.throws(()=>craft(data,game,sword),/制作は廃止/);
-  const loot=rollBattleLoot(data,game,'map1_well',3,[{monsterId:'map1_well_keeper',boss:true}],()=>.4);
-  const gear=loot.gear[0], count=Object.keys(gear.affixes).length;
-  assert.ok(count>0);
-  game.storage.gear.push(gear);
-  game.storage.materials.enchant_powder=10;
-  enchant(data,game,gear,null,seededRng(92));
-  assert.equal(Object.keys(gear.affixes).length,count);
-  assert.equal(definitionForInstance(data,gear).intrinsicEffects['TYPE_BONUS:amorphous'],12);
-  assert.equal(gear.rarity,'rare');
-  assert.equal(gear.dropRarityGeneration,1);
-  assert.ok(gear.dropRefresh);
+  for(const namedDropGeneration of [2,3]){
+    const loot=rollBattleLoot(data,game,'map1_well',3,[{monsterId:'map1_well_keeper',boss:true}],()=>.4,{ruleSnapshot:{worldVersion:2,dropRarityGeneration:1,namedDropGeneration,dropLineupGeneration:data.dropRefreshRoleIdentityVersion}});
+    const gear=loot.gear[0], count=Object.keys(gear.affixes).length;
+    assert.ok(count>0);
+    const expected=namedDropGeneration===3?NAMED_BALANCE.get(gear.id).fixed:{'TYPE_BONUS:amorphous':12};
+    assert.deepEqual(definitionForInstance(data,gear).intrinsicEffects,expected);
+    game.storage.gear.push(gear);
+    game.storage.materials.enchant_powder=10;
+    enchant(data,game,gear,null,seededRng(92));
+    assert.equal(Object.keys(gear.affixes).length,count);
+    assert.deepEqual(definitionForInstance(data,gear).intrinsicEffects,expected);
+    assert.equal(gear.rarity,'rare');
+    assert.equal(gear.dropRarityGeneration,1);
+    assert.ok(gear.dropRefresh);
+  }
 });
 
 test('新規遠征の戦利品は戦闘中や未帰還時に図鑑へ確定せず、読込後の帰還で一度だけ入る',()=>{

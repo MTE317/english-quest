@@ -1,3 +1,4 @@
+import { BOUNTY_NAMED_RARITY_WEIGHTS, NAMED_BALANCE, namedBalanceActive, namedBalanceFor, namedBalanceDefinition, NAMED_BALANCE_GENERATION } from './named-drop-balance.js?v=named-balance-1';
 import { WEAPON_LINEUP, commonWeaponAvailable } from './common-weapon-drops.js';
 import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
 import { dropMintDefinition } from './drop-refresh-lineup.js?v=gear12-1';
@@ -109,7 +110,11 @@ export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier
   const hasNamedRoll=named.length>0 && (!newNamed || rng()<namedDropRate(role,enemy.monsterId));
   const namedDef=hasNamedRoll ? pickWeighted(named,rng,row=>row.weight)?.def : undefined;
   const def=namedDef ?? selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0);
-  const result=[makeDrop(data,game,star,rng,def,candidate,namedDef?candidate?.namedMinimum:undefined,generations)];
+  // The guaranteed bounty identity has its own rarity distribution. The
+  // accompanying common drop, escorts and all other enemy classes keep theirs.
+  const namedRule = candidate && namedDef && role==='bounty' && namedBalanceActive(generations.namedGeneration)
+    ? {...candidate,weights:BOUNTY_NAMED_RARITY_WEIGHTS} : candidate;
+  const result=[makeDrop(data,game,star,rng,def,namedRule,namedDef?candidate?.namedMinimum:undefined,generations)];
   // The second item is from the regular pool. Incense never weights the named roll.
   if(candidate&&bonusCommon&&namedDef&&['boss','bounty'].includes(role)){
     result.push(makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0),candidate,undefined,generations));
@@ -147,7 +152,7 @@ export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,gener
     makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0),ordinary,undefined,generations));
 }
 
-function dropProfile(data,star,def,candidate,{lineupGeneration=0,onHitGeneration=0,mndGeneration=0,introEquipmentTrial=false,cloakAccessoryTrial=false}={}) {
+function dropProfile(data,star,def,candidate,{lineupGeneration=0,onHitGeneration=0,mndGeneration=0,introEquipmentTrial=false,cloakAccessoryTrial=false,namedGeneration=0}={}) {
   if (!def) throw new Error(`★${star}の装備候補がありません。`);
   const recipe=craftAccess(data,def)?.recipe;
   const identity=candidate?data.dropRefreshFixedIdentity?.get(def.id):undefined;
@@ -157,16 +162,19 @@ function dropProfile(data,star,def,candidate,{lineupGeneration=0,onHitGeneration
   const standard=withCraftFixedEffects(dropMintDefinition(data,def,candidate?lineupGeneration:0),fixed);
   const row=candidate&&introEquipmentTrial?introTrialRow(data,def.id):null;
   const trial=row?.decor&&!cloakAccessoryTrial ? null : row;
-  const source=trial?introTrialDefinition(standard,trial):standard;
+  const original=trial?introTrialDefinition(standard,trial):standard;
+  const namedBalanceGeneration=candidate && namedBalanceActive(namedGeneration) && namedBalanceFor(def) ? NAMED_BALANCE_GENERATION : undefined;
+  const source=namedBalanceDefinition(original,namedBalanceGeneration);
   const selected = candidate ? {...source,
     ...(onHitGeneration===ON_HIT_AFFIX_GENERATION && data.affixV2?.randomOnHit ? {onHitAffixGeneration:onHitGeneration} : {}),
     ...(mndGeneration===MND_AFFIX_GENERATION && data.affixV2?.randomMnd ? {mndAffixGeneration:mndGeneration} : {}),
   } : standard;
-  return {selected,def,candidate,trial,recipe,roleIdentity,lineupGeneration,fixed};
+  return {selected,def,candidate,trial,recipe,roleIdentity,lineupGeneration,fixed,namedBalanceGeneration};
 }
 
-function applyDropProfile(gear,tier,{def,candidate,trial,recipe,roleIdentity,lineupGeneration,fixed}) {
+function applyDropProfile(gear,tier,{def,candidate,trial,recipe,roleIdentity,lineupGeneration,fixed,namedBalanceGeneration}) {
   gear.dropRefresh=true;
+  if(namedBalanceGeneration)gear.namedBalanceGeneration=namedBalanceGeneration;
   if(trial)gear.introEquipmentTrial=INTRO_EQUIPMENT_V1;
   if(tier) {
     gear.dropRarityGeneration=RARITY_FIRST;
@@ -192,7 +200,7 @@ function applyDropProfile(gear,tier,{def,candidate,trial,recipe,roleIdentity,lin
 export function dropRefreshPreview(data,def,options) {
   const rule=data.balance.loot_refresh.rarityFirst;
   const candidate=rule?.enabled ? rule : null;
-  const profile=dropProfile(data,def.star,def,candidate,{lineupGeneration:data.dropRefreshRoleIdentityVersion,...options});
+  const profile=dropProfile(data,def.star,def,candidate,{lineupGeneration:data.dropRefreshRoleIdentityVersion,namedGeneration:NAMED_DROP_GENERATION,...options});
   const tier=candidate ? rarityFirstTier(candidate,()=>0,def.unique?candidate.namedMinimum:undefined) : null;
   const gear={id:def.id,enh:0,rarity:tier?.rarity??'common',affixes:{},effectSchema:AFFIX_V2};
   if(def.armorStatus)gear.armorRulesGeneration=ARMOR_DEFINITION_V1;
@@ -233,5 +241,28 @@ export function validateDropRefresh(data) {
   if (!config.active) return;
   for (const star of new Set(data.worldRoutes?.nodes?.map(node=>node.rank) ?? [])) {
     if (!categories.every(cat=>dropRefreshPool(data,star).some(row=>row.category===cat))) throw Error(`★${star}の装備部位が不足しています。`);
+  }
+}
+
+// The production world is assembled only after all regions are installed.
+// Check the new profile against the real acquisition pool, not retired masters.
+export function validateNamedDropBalance(data) {
+  if(!dropRefreshActive(data)||!data.extraNamedDrops)return;
+  if(!validRarityWeights(BOUNTY_NAMED_RARITY_WEIGHTS) || BOUNTY_NAMED_RARITY_WEIGHTS.slice(0,2).some(Boolean))
+    throw Error('賞金首の固有レアリティ設定が不正です。');
+  for(const node of data.worldRoutes.nodes) {
+    for(const {id} of node.habitat??[]) {
+      const monster=data.monsters.get(id);
+      const role=dropRefreshRole(data,{monsterId:id,boss:monster.isBoss,bounty:monster.role==='bounty',rewardProfile:data.rewardProfiles?.[id]});
+      const extra=data.extraNamedDrops.get(id+':'+node.rank);
+      const candidates=['normal','strong'].includes(role) ? extra?[extra]:[] : dropRefreshNamed(data,id,node.rank);
+      for(const {def} of candidates) {
+        const row=NAMED_BALANCE.get(def.id);
+        if(!row||row.star!==node.rank||row.role!==role||!row.concept||
+          !Object.values(row.fixed).some(value=>value>0)||
+          Object.entries(row.fixed).some(([key,value])=>!data.affixV2?.registry.get(key)?.supported||!Number.isFinite(value)))
+          throw Error('固有装備の再査定設定が不正です：'+def.id);
+      }
+    }
   }
 }
