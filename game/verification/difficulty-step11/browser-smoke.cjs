@@ -65,7 +65,7 @@ const key = 'englishQuest.save.v5';
         assert.deepEqual(await region.locator('option').allTextContents(), ['リュミナ平原']);
         await page.getByText('リュミナ平原の調査報酬', { exact: true }).waitFor();
         await overflow();
-        const buy = button('生息情報を購入する（300 G）');
+        const buy = button('ダンジョン情報を購入する（300 G）');
         const before = (await state()).game.gold;
         await page.getByText(/全モンスター観測：300 G／全図鑑完成：購入額の3〜5倍/).waitFor();
         await buy.click();

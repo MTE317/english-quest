@@ -19,15 +19,15 @@ import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=ex
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=expedition-save-1';
-import { buyGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=expedition-save-1';
-import { lootCatalogView } from '../ui/loot-catalog-view.js?v=loot-catalog-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=dungeon-info-icons-1';
+import { buyGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=dungeon-info-icons-1';
+import { lootCatalogView } from '../ui/loot-catalog-view.js?v=dungeon-info-icons-1';
 import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=current-battle-2';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=expedition-save-1';
+import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=dungeon-info-icons-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=champion-combat-2';
 import { recoverTownParty } from '../town-recovery.js?v=retired-runtime-1';
 import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
@@ -62,14 +62,14 @@ if (facilityParam === 'temple' && Number.isSafeInteger(returnMember) && returnJo
 }
 const legacyGuildTab = facilityParam === 'inn' ? 'habitat' : facilityParam === 'manage' ? 'habitat' : guildAliases.has(facilityParam) ? facilityParam : null;
 const requestedFacility = legacyGuildTab ? 'guild' : facilityParam;
-const guildTabs = [['habitat', 'ダンジョンの生息情報'],
+const guildTabs = [['habitat', 'ダンジョン情報'],
   ['catalog', '図鑑'], ['achievements', '実績・称号']];
 let guildTab = legacyGuildTab ?? (guildTabs.some(([id]) => id === pageParams.get('tab')) ? pageParams.get('tab') : 'habitat');
 const rng = () => seededRng({ rng: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0 });
 
 const facilityGroups = [
   { title: '冒険の準備', cards: [
-    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '生息情報・図鑑・実績', show: guild },
+    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
     { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
     { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
   ] },
@@ -155,7 +155,7 @@ function guild() {
       select('habitat');
     }), achievements,
     habitat: () => guildHabitatView(data, session.game, calendarOf(data, session.game.day).season?.id, habitatSelection,
-      id => act(game => buyGuildHabitat(data, game, id) ? '生息情報を購入しました。' : 'すでに購入済みです。'),
+      id => act(game => buyGuildHabitat(data, game, id) ? 'ダンジョン情報を購入しました。' : 'すでに購入済みです。'),
       key => act(game => '調査報酬：' + claimHabitatReward(data, game, key)
         .map(item => item.id === 'gold' ? item.count.toLocaleString('ja-JP') + ' G' : item.name + ' ×' + item.count).join('、') + 'を受け取りました。' +
         (key === EXPLORATION_REWARD ? '探索の心得がパーティー全員に有効になりました。' : ''))),

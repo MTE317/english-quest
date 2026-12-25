@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
 import {lootCatalogRows,lootCatalogThemeOptions,filterLootCatalogRows,lootCatalogView} from '../js/ui/loot-catalog-view.js';
-import {dropRefreshSiteInfo,showSiteDropRates} from '../js/ui/drop-refresh-catalog.js';
+import {dropRefreshSiteInfo,showSiteDropRates,lootThemeArt,lootThemeChip} from '../js/ui/drop-refresh-catalog.js';
 import {guildHabitatView} from '../js/ui/guild-habitat-view.js';
 
 const data=await loadLiveData(), nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
@@ -91,7 +92,7 @@ test('購入済みの検索・詳細展開・生息情報への移動・空表�
   assert.match(view.text,/条件に一致する購入済み地点はありません/);
   assert.deepEqual(g,before);
   const blank=lootCatalogView(data,fresh(),{},id=>target=id);
-  assert.match(blank.text,/購入済みの生息情報がありません/);
+  assert.match(blank.text,/購入済みのダンジョン情報がありません/);
   assert.equal(blank.all().filter(n=>n.tag==='select').length,0);
 });
 
@@ -101,7 +102,47 @@ test('生息情報と戦利品図鑑の詳細カードは同じ値を表示し�
   const view=guildHabitatView(data,g,undefined,{dungeon:id,region:String(node.region??1)},()=>{});
   const card=byClass(view,'site-loot-card')[0];
   assert.equal(card.text,showSiteDropRates(dropRefreshSiteInfo(data,id),data).text);
+  assert.ok(view.all().some(n=>n.tag==='h3'&&n.text==='ダンジョン情報'));
+  assert.doesNotMatch(view.text,/ダンジョンの生息情報/);
+  assert.deepEqual(byClass(card,'site-loot-theme-art').map(n=>n.attrs.src),
+    byClass(showSiteDropRates(dropRefreshSiteInfo(data,id),data),'site-loot-theme-art').map(n=>n.attrs.src));
   assert.equal(card.all().filter(n=>n.tag==='progress').length,5);
   g.habitatPurchases=[];
   assert.equal(byClass(guildHabitatView(data,g,undefined,{dungeon:id,region:String(node.region??1)},()=>{}),'site-loot-card').length,0);
+});
+
+test('全マスターの属性・状態異常・種族・役割に固有の32pxドット絵を割り当て、全123地点の主副に画像を表示',t=>{
+  dom(t);
+  const themes=[
+    ...[...data.elements.keys()].map(id=>'element:'+id),
+    ...[...data.statusEffects.keys()].map(id=>'status:'+id),
+    ...[...data.monsterTypes.keys()].map(id=>'species:'+id),
+    ...['heal','speed','defPierce','resPierce','magicCut'].map(id=>'role:'+id),
+  ];
+  const paths=themes.map(lootThemeArt);
+  assert.equal(new Set(paths).size,themes.length);
+  for(const key of themes){
+    const art=lootThemeArt(key);
+    assert.notEqual(art,'effects/job-special',key);
+    const png=readFileSync(new URL('../art/'+art+'.png',import.meta.url));
+    assert.equal(png.subarray(1,4).toString(),'PNG',key);
+    assert.equal(png.readUInt32BE(16),32,key);
+    assert.equal(png.readUInt32BE(20),32,key);
+    const chip=lootThemeChip(key,'効果名','主');
+    const images=byClass(chip,'site-loot-theme-art');
+    assert.equal(images.length,1,key);
+    assert.equal(images[0].attrs['aria-hidden'],'true',key);
+    assert.equal(images[0].attrs.alt,'',key);
+    assert.match(images[0].attrs.src,/\.png$/);
+    assert.equal(chip.text,'主効果名',key);
+  }
+  const active=new Set();
+  for(const node of nodes){
+    const info=dropRefreshSiteInfo(data,node.id);
+    const keys=[info.tendency.primaryKey,info.tendency.secondaryKey];
+    keys.forEach(key=>{assert.ok(themes.includes(key),node.id);active.add(key);});
+    assert.equal(byClass(showSiteDropRates(info,data),'site-loot-theme-art').length,2,node.id);
+  }
+  assert.equal(active.size,52);
+  assert.equal(lootThemeArt('unknown:future'),'effects/job-special');
 });

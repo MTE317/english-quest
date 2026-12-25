@@ -483,19 +483,11 @@ body:has(.guild-view) {
   border: 1px solid var(--line); border-radius: 5px; background: var(--panel-2);
 }
 .site-loot-theme-icon {
-  width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center;
-  border: 1px solid #988071; background: #31443e; border-radius: 4px;
+  width: 32px; height: 32px; flex: 0 0 32px; display: grid; place-items: center;
 }
-.site-loot-theme-icon[data-theme^="element:"] { background: #435064; }
-.site-loot-theme-icon[data-theme="element:fire"], .site-loot-theme-icon[data-theme="status:burn"] { background: #643326; border-color: #cc815d; }
-.site-loot-theme-icon[data-theme="element:ice"], .site-loot-theme-icon[data-theme="element:water"], .site-loot-theme-icon[data-theme="status:freeze"] { background: #263f5e; border-color: #80b7e5; }
-.site-loot-theme-icon[data-theme="element:wind"], .site-loot-theme-icon[data-theme="species:plant"], .site-loot-theme-icon[data-theme="role:heal"] { background: #28513e; border-color: #8cbf85; }
-.site-loot-theme-icon[data-theme="element:earth"] { background: #624c32; border-color: #c5a570; }
-.site-loot-theme-icon[data-theme="element:thunder"], .site-loot-theme-icon[data-theme="element:light"] { background: #635127; border-color: #d9c27d; }
-.site-loot-theme-icon[data-theme="element:dark"], .site-loot-theme-icon[data-theme^="status:"] { background: #483755; border-color: #b899c4; }
-.site-loot-theme-icon[data-theme="status:burn"] { background: #643326; border-color: #cc815d; }
-.site-loot-theme-icon[data-theme="status:freeze"] { background: #263f5e; border-color: #80b7e5; }
-.site-loot-theme-symbol { color: #fff4df; line-height: 1; font-size: 1.25rem; }
+.site-loot-theme-art {
+  display: block; width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated;
+}
 .site-loot-theme-text { min-width: 0; display: grid; line-height: 1.25; }
 .site-loot-theme-text small { color: var(--muted); font-size: .69rem; }
 .site-loot-theme-text strong { font-size: .9rem; overflow-wrap: anywhere; }
@@ -527,7 +519,6 @@ body:has(.guild-view) {
 }
 .loot-catalog-category-chip.is-favored { color: var(--accent); border-color: var(--pixel-gold, #c7a96b); }
 .loot-catalog-result-tags .site-loot-theme-chip { padding: 0 .3rem 0 0; }
-.loot-catalog-result-tags .site-loot-theme-icon { border: 0; width: 32px; height: 32px; flex-basis: 32px; }
 .loot-catalog-result-tags .site-loot-theme-text strong { font-size: .78rem; }
 .loot-catalog-expand { color: var(--muted); justify-self: end; }
 .loot-catalog-result-detail { padding: 0 .45rem .45rem; }

@@ -18,7 +18,7 @@ export function habitatPrice(data, id) {
 function purchasePrices(game) {
   const prices = game.habitatPurchasePrices ?? {};
   if (typeof prices !== 'object' || Array.isArray(prices))
-    throw Error('生息情報の購入金額記録が不正です。');
+    throw Error('ダンジョン情報の購入金額記録が不正です。');
   return prices;
 }
 
@@ -27,7 +27,7 @@ export function habitatPaidPrice(data, game, id) {
   const prices = purchasePrices(game);
   const fee = Object.hasOwn(prices, id) ? prices[id] : habitatPrice(data, id);
   if (!Number.isSafeInteger(fee) || fee <= 0)
-    throw Error('生息情報の購入金額記録が不正です。');
+    throw Error('ダンジョン情報の購入金額記録が不正です。');
   return fee;
 }
 
@@ -40,7 +40,7 @@ export function buyGuildHabitat(data, game, id) {
   const offer = guildHabitatOffers(data, game).find(offer => offer.id === id);
   if (!offer) throw new Error('まだ発見していないダンジョンです。');
   if (offer.purchased) return false;
-  if (offer.price === null) throw new Error('このダンジョンの生息情報は販売準備中です。');
+  if (offer.price === null) throw new Error('このダンジョンの情報は販売準備中です。');
   if (!Number.isSafeInteger(game.gold) || game.gold < offer.price) throw new Error('所持金が足りません。');
   const prices = purchasePrices(game);
   game.habitatPurchasePrices = { ...prices, [id]: offer.price };

@@ -5,7 +5,7 @@ import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=ultimate-rarity-2';
 import { el } from '../dom.js?v=skill-growth-2';
 import { spriteIcon } from './item-icons.js?v=affix-transfer-1';
-import { effectIcon, statusIconId } from './effect-icons.js?v=battle-effect-icons-1';
+import { statusIconId } from './effect-icons.js?v=battle-effect-icons-1';
 import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=alchemy-loot-1';
 import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=gear12-1';
 
@@ -135,21 +135,28 @@ export function dropRefreshCollectionRows(data, game) {
 }
 
 const CATEGORY_SPRITES = {weapon:'sword',armor:'medium-body',shield:'shield',cloak:'cloak',accessory:'accessory'};
-const ELEMENT_SYMBOLS = {fire:'🔥',ice:'❄',wind:'🌀',earth:'⛰',thunder:'⚡',water:'💧',light:'☀',dark:'☾'};
-const PHYSICAL_SPRITES = {slash:'sword',pierce:'spear',blunt:'hammer'};
-const SPECIES_SYMBOLS = {amorphous:'◉',beast:'🐾',humanoid:'♟',bird:'🪽',insect:'🐞',spirit:'✧',plant:'🌿',
-  undead:'☠',golem:'⛰',ghost:'◌',giant:'▲',aquatic:'🐟',demon:'♠',machine:'⚙',fairy:'✦',
-  dragon:'🐉',aberration:'◇',divine_beast:'✷'};
-const ROLE_SPRITES = {heal:'hp',defPierce:'sword',resPierce:'staff',magicCut:'shield'};
+// Shared 32px pixel art for the dungeon detail and loot-catalog search cards.
+const PHYSICAL_ELEMENTS = new Set(['slash','pierce','blunt']);
+const MAGIC_ELEMENTS = new Set(['fire','ice','wind','earth','thunder','water','light','dark','none']);
+const SPECIES_THEMES = new Set(['amorphous','beast','humanoid','bird','insect','spirit','plant','undead',
+  'golem','ghost','giant','aquatic','demon','machine','fairy','dragon','aberration','divine_beast']);
+const ROLE_ART = Object.freeze({heal:'skills/healing',speed:'effects/spd-up',
+  defPierce:'loot-themes/role-defPierce',resPierce:'loot-themes/role-resPierce',magicCut:'loot-themes/role-magicCut'});
+
+export function lootThemeArt(key) {
+  const [kind,id] = String(key??'').split(':');
+  if (kind === 'element' && PHYSICAL_ELEMENTS.has(id)) return 'skills/physical-'+id;
+  if (kind === 'element' && MAGIC_ELEMENTS.has(id)) return 'skills/magic-'+id;
+  if (kind === 'status' && statusIconId(id)) return 'effects/'+id;
+  if (kind === 'species' && SPECIES_THEMES.has(id)) return 'loot-themes/species-'+id;
+  if (kind === 'role' && Object.hasOwn(ROLE_ART,id)) return ROLE_ART[id];
+  return 'effects/job-special';
+}
 
 function themeIcon(key) {
-  const [kind,id] = key.split(':');
-  const sprite = kind === 'element' ? PHYSICAL_SPRITES[id] : kind === 'role' ? ROLE_SPRITES[id] : null;
-  if (sprite) return spriteIcon(sprite);
-  if (kind === 'status' && statusIconId(id)) return effectIcon(id);
-  if (kind === 'role' && id === 'speed') return effectIcon('spd-up');
-  return el('span', {class:'site-loot-theme-symbol','aria-hidden':'true'},
-    (kind === 'element' ? ELEMENT_SYMBOLS[id] : kind === 'species' ? SPECIES_SYMBOLS[id] : null) ?? '✦');
+  return el('img', {class:'site-loot-theme-art',
+    src:new URL('../../art/'+lootThemeArt(key)+'.png',import.meta.url).href,
+    width:32,height:32,alt:'','aria-hidden':'true',draggable:'false'});
 }
 
 export function lootThemeChip(key,label,priority) {
