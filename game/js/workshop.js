@@ -12,7 +12,7 @@ import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-grow
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=retired-runtime-1';
 import { rollSet, rerollValue, rerollBlockReason, enchantCost, numericEffect } from './enchantment-roll.js?v=retired-runtime-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=shared-incense-3';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=alchemy-bands-4';
 import { workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';
@@ -64,8 +64,16 @@ function typeMaterials(data, game, needs, { essenceId, preferSurplus = false, pr
   return picked;
 }
 
+function currentBrewRecipe(data, recipe) {
+  // 公開調合は現在のレシピ表を正本とする。廃止された帰還の羽などの古い見積りを再使用しない。
+  if (data.alchemyConsolidated) recipe = data.alchemyRecipes.find(r=>r.id===recipe?.id);
+  if (!recipe) return null;
+  return effectiveAlchemyRecipe(data,recipe);
+}
 export function brewMaterials(data, game, recipe) {
-  const needs = parseMaterialNeed(data, effectiveAlchemyRecipe(data, recipe).materials);
+  recipe=currentBrewRecipe(data,recipe);
+  if(!recipe)throw Error('調合レシピを使用できません。');
+  const needs = parseMaterialNeed(data, recipe.materials);
   // 複数の★を指定するレシピでは、代用範囲が狭い低い★の分を先に確保する。
   const rank = need => data.materials.get(need.id)?.kind === 'mana' ? data.materials.get(need.id).rank : Infinity;
   needs.sort((a, b) => rank(a) - rank(b));
@@ -77,7 +85,8 @@ export function brewMaterials(data, game, recipe) {
 
 /** 画面のボタン判定。実行処理と同じ素材の選び方を使う。 */
 export function canBrew(data, game, recipe) {
-  recipe = effectiveAlchemyRecipe(data, recipe);
+  recipe = currentBrewRecipe(data, recipe);
+  if(!recipe)return false;
   const item = data.items.get(recipe?.result);
   const qty = Number(recipe?.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0 ||
@@ -131,7 +140,8 @@ export function availableAlchemyRecipes(data, game) {
 }
 
 export function brew(data, game, recipe, expectedPayment) {
-  recipe = effectiveAlchemyRecipe(data, recipe);
+  recipe = currentBrewRecipe(data, recipe);
+  if(!recipe)throw Error('調合レシピを使用できません。');
   const item = data.items.get(recipe.result);
   const qty = Number(recipe.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0) throw new Error('調合レシピを使用できません。');

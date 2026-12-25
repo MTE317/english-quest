@@ -1,5 +1,5 @@
 import { monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
-import { enemyAffinityGroups, catalogAction } from '../monster-catalog-details.js?v=shared-incense-3';
+import { enemyAffinityGroups, catalogAction } from '../monster-catalog-details.js?v=alchemy-bands-4';
 
 import { observedMonsterActions } from '../monster-knowledge.js?v=observed-actions-1';
 
