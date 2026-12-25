@@ -12,7 +12,7 @@ import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-grow
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=retired-runtime-1';
 import { rollSet, rerollValue, rerollBlockReason, enchantCost, numericEffect } from './enchantment-roll.js?v=retired-runtime-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=retired-runtime-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=alchemy-consolidated-1';
 import { workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';
@@ -44,7 +44,11 @@ function typeMaterials(data, game, needs, { essenceId, preferSurplus = false, pr
     }
     let left = need.count;
     const candidates = Object.entries(pool);
-    if (preferSurplus) candidates.sort(([id,a],[other,b])=>b-a||id.localeCompare(other,'en'));
+    if (need.bandKind) candidates.sort(([a,n],[b,m])=>{
+      const grade=id=>data.materials.get(id)?.[need.bandKind==='mana'?'rank':'essenceStage']??Infinity;
+      return (grade(a)-grade(b))||m-n||a.localeCompare(b,'en');
+    });
+    else if (preferSurplus) candidates.sort(([id,a],[other,b])=>b-a||id.localeCompare(other,'en'));
     for (const [id, n] of candidates) {
       if (!left) break;
       if (n <= 0 || !matchesNeed(data, id, need) || (need.exactStage && essenceId && id !== essenceId)) continue;

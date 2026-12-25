@@ -5,17 +5,17 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { baseStat, STAT_LABEL } from '../character.js?v=retired-runtime-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=champion-arena-1';
+import { loadGameData } from '../gamedata.js?v=alchemy-consolidated-1';
 import { GameSession } from '../save.js?v=current-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=current-battle-2';
-import { seededRng } from '../dungeon.js?v=current-battle-2';
+import { normalizeSessionGame } from '../game-state.js?v=alchemy-consolidated-1';
+import { seededRng } from '../dungeon.js?v=alchemy-consolidated-1';
 import {
   calendarOf,
-} from '../town.js?v=retired-runtime-1';
+} from '../town.js?v=alchemy-consolidated-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=retired-runtime-1';
 import { jobPaymentView } from '../ui/job-materials-view.js?v=auto-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=retired-runtime-1';
+import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=alchemy-consolidated-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';

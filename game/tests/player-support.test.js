@@ -122,14 +122,18 @@ test('native hexer debuff does not expire on four enemy actions or a speed-order
   for(let n=2;n<=5;n++){round(f);assert.ok(f.foe.masterDebuffs[key]);}
   round(f);assert.equal(f.foe.masterDebuffs[key],undefined);
 });
-test('actual alchemy buff and debuff use the same full-round clock, not the target action counter',()=>{
-  const f=fixture();f.game.items.buff_str_1=1;f.game.items.debuff_def_1=10;
-  action(f,0,{type:'item',itemId:'buff_str_1'});
-  assert.equal(f.b.allies[0].alchemyEffects.str.roundThrough,5);
-  for(let n=0;n<10&&!f.foe.alchemyEffects?.def;n++)action(f,0,{type:'item',itemId:'debuff_def_1',target:0});
-  assert.equal(f.foe.alchemyEffects.def.roundThrough,5);
+test('retired alchemy items cannot be used in current combat; existing v5 effects retain full-round expiry',()=>{
+  const f=fixture();f.game.items.buff_str_1=1;f.game.items.debuff_def_1=1;
+  assert(!data.items.has('buff_str_1'));assert(!data.items.has('debuff_def_1'));
+  action(f,0,{type:'item',itemId:'buff_str_1'}); // already pending before the update
+  assert.equal(f.game.items.buff_str_1,1);assert(!f.b.allies[0].alchemyEffects?.str);
+  action(f,0,{type:'item',itemId:'debuff_def_1',target:0});
+  assert.equal(f.game.items.debuff_def_1,1);assert(!f.foe.alchemyEffects?.def);
+  putAlchemyEffect(f.b.allies[0],'str',.1,4,false,f.b);
+  putAlchemyEffect(f.foe,'def',.1,4,false,f.b);
   tickAlchemyEffects(f.b.allies[0]);tickAlchemyEffects(f.foe);
-  assert.equal(f.b.allies[0].alchemyEffects.str.turns,5);assert.equal(f.foe.alchemyEffects.def.turns,5);
+  assert.equal(f.b.allies[0].alchemyEffects.str.roundThrough,5);
+  assert.equal(f.foe.alchemyEffects.def.roundThrough,5);
   for(let n=2;n<=5;n++){round(f);assert.ok(f.foe.alchemyEffects.def);assert.ok(f.b.allies[0].alchemyEffects.str);}
   round(f);assert.equal(f.foe.alchemyEffects.def,undefined);assert.equal(f.b.allies[0].alchemyEffects.str,undefined);
 });

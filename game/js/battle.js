@@ -11,7 +11,7 @@ import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPla
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
 import { levelBand } from './encounter-stat-preview.js?v=frostoria-2';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=astraea-1';
-import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js?v=gear12-1';
+import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js?v=alchemy-consolidated-1';
 import {
   arcanaCureStatus, curedBy, isGeneralAilment, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
 } from './skill-cure-targets.js';
@@ -1461,6 +1461,7 @@ export function targetKind(data, action, member = null, battle = null) {
   if (action.type === 'flee' || action.type === 'redesignGuard') return 'none';
   if (action.type === 'item') {
     const it = data.items.get(action.itemId);
+    if (!it) return 'none'; // 更新前に予約済みだった廃止アイテム
     if (it.effect === 'revive_pct') return 'ko_ally';
     if (it.effect === 'inspect_weakness') return 'enemy';
     if (it.effect === 'alchemy_attack' || it.effect === 'alchemy_debuff') return it.target === 'enemies' ? 'enemies' : 'enemy';
@@ -4497,6 +4498,7 @@ function cureAlly(data, game, b, j, pred, limit = Infinity) {
 
 // ---------------- 道具 ----------------
 function doItem(data, game, b, i, it, target, cm) {
+  if(!it){log(b,'この道具は廃止されました。');return;}
   const m = game.party[i];
   if (it?.effect === 'escape' && (b.allies[i].beast || fleeRate(data, game, b, i) <= 0)) { log(b, 'この戦闘からは逃げられない'); return; }
   if (it?.effect === 'inspect_weakness' && !enemyCanAct(b.enemies[target] ?? { hp: 0 })) { log(b, '調べられる敵がいない'); return; }

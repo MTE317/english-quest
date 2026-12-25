@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'game/js/save*.js'
+      - 'game/js/alchemy-v2.js'
+      - 'game/js/ui/expedition-incense.js'
+      - 'scripts/verify-alchemy-consolidation.cjs'
       - 'game/js/storage.js'
       - 'game/js/pages/party-page.js'
       - 'game/js/pages/town-page.js'
@@ -44,3 +47,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/save-v5/browser-cutover.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/rewards-browser.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/champion-arena/browser-smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node scripts/verify-alchemy-consolidation.cjs

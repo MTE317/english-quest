@@ -1,8 +1,8 @@
 import { fixedBossIds } from './world-fixed-bosses.js';
-import { monsterLurePatternWeight } from './alchemy-v2.js?v=gear12-1';
+import { monsterLurePatternWeight } from './alchemy-v2.js?v=alchemy-consolidated-1';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=retired-runtime-1';
+import { makeEnemy } from './battle.js?v=alchemy-consolidated-1';
 import { affixSum } from './character.js?v=retired-runtime-1';
 import { memberMods } from './growth.js?v=retired-runtime-1';
 
