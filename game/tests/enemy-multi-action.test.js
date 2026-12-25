@@ -248,9 +248,11 @@ test('遠征再開後の次戦は出発時の行動回数を使い、旧遠征�
 
 test('個別コンセプト改訂後の行動枠が実マスターと一致する',async()=>{
   const data=await loadLiveData();
-  assert.equal(Object.keys(data.balance.enemy_action_counts).length,52);
+  const originalCounts=Object.fromEntries(Object.entries(data.balance.enemy_action_counts).filter(([id])=>!id.startsWith("champion_trial_v1_")));
+  assert.equal(Object.keys(originalCounts).length,52);
+  assert.equal(Object.keys(data.balance.enemy_action_counts).length,64);
   for(const id of ["wandering_armor","thunderbird"]) assert.equal(data.balance.enemy_action_counts[id],2);
-  assert.equal(Object.values(data.balance.enemy_action_counts).filter(n=>n===3).length,3);
+  assert.equal(Object.values(originalCounts).filter(n=>n===3).length,3);
   const enemy=makeEnemy(data,'map1_highway_fang_goblin',{dungeonId:'map1_highway',lv:6});
   assert.equal(enemy.actionCount,2);
   const queue=distributeEnemyActions([...Array.from({length:6},(_,i)=>({...ally(i),spd:60-i*10})),{...foe(0),spd:1}],[enemy]);

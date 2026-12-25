@@ -13,9 +13,9 @@ import { seededRng } from './helpers.js';
 
 const data = await loadLiveData();
 const fromCatalog = monster => monster.isRare ? makeRare(monster.dungeons[0]) : makeEnemy(data, monster.id);
-test('希少種を含む公開686種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
+test('希少種を含む公開698種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
   const catalog = catalogMonsters(data);
-  assert.equal(catalog.length, 686);
+  assert.equal(catalog.length, 698);
   const counts = [0, 0, 0, 0];
   for (const monster of catalog) {
     const e = fromCatalog(monster);
@@ -35,6 +35,7 @@ test('希少種を含む公開686種で属性の重複・無属性の補正が�
       }
       if (tier === '×') assert.equal(enemyStatusChance(data, e, 1, id, .1), 0);
     }
+    if (monster.arenaKind === "champion" || data.monsters?.get?.(monster.id)?.arenaKind === "champion" || monster.id.startsWith("champion_trial_v1_")) continue;
     const status = Object.values(e.statusAffinity);
     if (e.strongWeak.length) counts[0]++;
     if (e.immune.length) counts[1]++;

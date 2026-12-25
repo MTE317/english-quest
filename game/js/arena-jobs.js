@@ -99,7 +99,7 @@ function validateArenaSkill(data,skill,phases,enemyId){
   if(skill.basic&&(skill.kind!=='attack'||skill.magic||skill.mp!==0||skill.cooldown!==0||skill.targets!==1
       ||skill.maxUses!=null||Object.keys(when).length||skill.priority!=null))fail();
 }
-function validateArenaBoss(data,row,tier){
+export function validateArenaBoss(data,row,tier){
   const fail=()=>{throw Error('闘技場のボス設定が不正です。');};
   if(!row||data.monsters.has(row.id)||!row.name||row.stats?.level!==tier.recommendedLevel
     ||['hp','mp','str','mag','def','res','spd'].some(k=>!int(row.stats[k],1))
@@ -132,15 +132,17 @@ export function installArenaJobs(data, config) {
   const rows=JOB_ARENA_TIERS.map(tier=>config.bosses.find(x=>x.id===tier.enemyId));
   for(const [i,row] of rows.entries())validateArenaBoss(data,row,JOB_ARENA_TIERS[i]);
   if(new Set(rows.flatMap(row=>row.types)).size!==5)throw Error('闘技場のボス種族が重複しています。');
-  for(const [i,row] of rows.entries()){
-    const tier=JOB_ARENA_TIERS[i];
-    data.monsters.set(row.id,{id:row.id,name:row.name,icon:'⚔',rank:tier.rank,dungeons:[],types:[...row.types],
-      weak:[...row.weak],resist:[...row.resist],strongWeak:[...row.strongWeak],immune:[...row.immune],statusAffinity:{...row.statusAffinity},
-      tactics:null,hpMul:1,atkMul:1,defMul:1,resMul:1,spdMul:1,magicRate:0,status:null,statusRate:0,
-      attackElement:row.attackElement,season:'',replaces:null,isBoss:true,role:'boss',arenaOnly:true,
-      fixedStats:{...row.stats},skillProfile:structuredClone(row.profile),baseExp:0,baseAp:0});
-  }
+  for(const [i,row] of rows.entries())registerArenaBoss(data,row,JOB_ARENA_TIERS[i]);
   data.arenaJobProgression=true;
   data.arenaBossVersion=JOB_ARENA_BOSS_VERSION;
   return data;
+}
+
+// 共通の戦闘用マスター登録。呼び出し側で全件検証してから登録する。
+export function registerArenaBoss(data,row,tier,arenaKind='jobs') {
+  data.monsters.set(row.id,{id:row.id,name:row.name,icon:'⚔',rank:tier.rank,dungeons:[],types:[...row.types],
+    weak:[...row.weak],resist:[...row.resist],strongWeak:[...row.strongWeak],immune:[...row.immune],statusAffinity:{...row.statusAffinity},
+    tactics:null,hpMul:1,atkMul:1,defMul:1,resMul:1,spdMul:1,magicRate:0,status:null,statusRate:0,
+    attackElement:row.attackElement,season:'',replaces:null,isBoss:true,role:'boss',arenaOnly:true,arenaKind,
+    fixedStats:{...row.stats},skillProfile:structuredClone(row.profile),baseExp:0,baseAp:0});
 }

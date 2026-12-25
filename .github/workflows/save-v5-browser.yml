@@ -9,6 +9,13 @@ on:
       - 'game/js/pages/town-page.js'
       - 'game/js/pages/save-page.js'
       - 'game/verification/save-v5/**'
+      - 'game/verification/champion-arena/**'
+      - 'game/js/arena-*.js'
+      - 'game/js/ui/arena-menu.js'
+      - 'game/js/pages/challenge-page.js'
+      - 'data/arena_champions_v1.json'
+      - 'game/css/arena.css'
+      - 'game/challenge.html'
       - 'game/js/guild-habitat*.js'
       - 'game/js/ui/guild-habitat-view.js'
       - 'game/verification/guild-habitat/rewards-browser.cjs'
@@ -36,3 +43,4 @@ jobs:
           done
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/save-v5/browser-cutover.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/rewards-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/champion-arena/browser-smoke.cjs

@@ -1,7 +1,8 @@
 import { installRegion } from './world-expansion.js?v=current-battle-2';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
-import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
+import { installArenaJobs } from './arena-jobs.js?v=champion-arena-1';
+import { installChampionArena } from './arena-champions.js?v=champion-arena-1';
 import { installAlchemyV2 } from './alchemy-v2.js?v=gear12-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
 import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=current-battle-2';
@@ -609,7 +610,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         && raw.currentEquipmentOnly && raw.currentSkillCatalogOnly;
       // 旧ブラウザのキャッシュが残っていても互換性のないマスターを返さない。
       // 新しい敵データはファイル名で世代を固定する。
-      const arena = await loadJson('arena_job_bosses_v2.json');
+      const [arena, champions] = await Promise.all([loadJson('arena_job_bosses_v2.json'),loadJson('arena_champions_v1.json')]);
       const data = buildGameData(raw);
       if (calendarRetired && !legacyWorldFixtures && !legacyCalendarFixtures && !data.seasonCalendarRetired) {
         throw Error('季節廃止後の現行ワールドを構成できません');
@@ -620,7 +621,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         || data.equipmentRules?.activeArmorGeneration !== 1 || data.balance.equipment_weight?.enabled !== true)) {
         throw Error('現行の戦闘・装備規則を構成できません');
       }
-      return validateEnemyActionCounts(installArenaJobs(data, arena.data));
+      return validateEnemyActionCounts(installChampionArena(installArenaJobs(data, arena.data), champions.data));
     })();
     cached.set(cacheKey, loading);
     loading.catch(() => cached.delete(cacheKey));
