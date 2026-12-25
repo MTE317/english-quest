@@ -6,6 +6,7 @@ import { GameSession } from '../js/save.js';
 import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPendingLoot,
   travelWorldExit, cancelWorldSurvey, enterWorldFrontier, returnItems, returnToTown } from '../js/dungeon.js';
 import { worldNode, worldEntries } from '../js/world-journey.js';
+import { dungeonDiscovery } from '../js/ui/dungeon-discovery.js';
 
 const data = realGameData({ world: 'map2' });
 function fixture() {
@@ -37,6 +38,9 @@ test('方向選択で移動を保存し、再読込しても出口の選び直�
   assert.equal(session.run.state, 'ready');
   assert.equal(session.run.battle, null);
   assert.match(session.run.worldEntryNotice, /古い街道.*発見/);
+  assert.deepEqual(dungeonDiscovery(session.run), {
+    name: worldNode(data, '08').name, title: `「${worldNode(data, '08').name}」を発見した！`, image: 'art/map1-old-road.webp',
+  });
   assert.deepEqual(session.run.backpack, before);
   assert.ok(session.game.worldJourney.exits.includes('01:forward'));
   assert.ok(session.game.worldJourney.paths.includes('01:forward'));
@@ -44,6 +48,7 @@ test('方向選択で移動を保存し、再読込しても出口の選び直�
   assert.throws(() => cancelWorldSurvey(data, session, session.run.worldVisit), /出口を選べません/);
   startNextBattle(data, session);
   assert.equal(session.run.worldEntryNotice, undefined);
+  assert.equal(dungeonDiscovery(session.run), null);
 });
 
 test('ストーン到着でワープ解放を保存し、回復可能なまま次地域へ継続できる', () => {
@@ -58,6 +63,7 @@ test('ストーン到着でワープ解放を保存し、回復可能なまま�
   assert.equal(session.run.battle, null);
   assert.equal(session.run.worldEntryNotice, '新たな地域「ヴェルデン地方」を発見した！ヴェルデンの転移石へのワープを解放した。');
   assert.equal(arrival.message, session.run.worldEntryNotice);
+  assert.equal(dungeonDiscovery(session.run), null);
   assert.deepEqual(session.game.party, before);
   assert.ok(session.game.worldJourney.stones.includes('map_stone_2'));
   assert.throws(() => travelWorldExit(data, session, 'right', visit), /出口を選べません/);
@@ -66,6 +72,7 @@ test('ストーン到着でワープ解放を保存し、回復可能なまま�
   assert.equal(session.run.dungeonId, node.id);
   assert.equal(session.run.worldFrontier, undefined);
   assert.match(session.run.worldEntryNotice, /到着/);
+  assert.equal(dungeonDiscovery(session.run), null);
 });
 
 test('発見済みの転移石には再訪の到着文だけを表示する', () => {
