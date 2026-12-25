@@ -20,7 +20,7 @@ import {
 import { backpackSummary, addItem } from '../loot.js?v=retired-runtime-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
 import { createBattleView } from '../ui/battle-view.js?v=champion-arena-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=retired-runtime-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=victory-rewards-first-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=current-battle-2';
 import { hasGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -456,7 +456,7 @@ function recoveryButtons(result, { returnBelowExits = false } = {}) {
     for (const child of choices.children) child.setAttribute('aria-pressed', String(child.dataset.items === String(value)));
   };
   for (const value of [true, false]) {
-    choices.append(button(value ? '魔法優先＋道具' : '道具を使わない', () => choose(value),
+    choices.append(button(value ? '道具を使用' : '道具を未使用', () => choose(value),
       { 'data-items': String(value), 'aria-pressed': String(value === useItems) }));
   }
   const controls = el('section', { class: 'ex-recover ex-stack' }, choices,
