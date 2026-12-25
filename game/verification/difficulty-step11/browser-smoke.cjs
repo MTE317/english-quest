@@ -228,6 +228,25 @@ const key = 'englishQuest.save.v5';
         assert.ok(win.run.battlesDone >= 1);
         const ids = win.run.backpack.gear.map(g => g.uid);
         if (process.env.TEST_CARRY_PANEL === '1') {
+          // 勝利直後は報酬→回復→仲間の状態。固定の次戦操作は末尾に残す。
+          const victory = page.locator('.victory-screen');
+          await victory.waitFor();
+          const layout = await victory.evaluate(screen => {
+            const rewards = screen.querySelector(':scope > .victory-rewards');
+            const recovery = screen.querySelector('.ex-recover');
+            const party = screen.querySelector(':scope > section.ex-box');
+            return {
+              ordered: rewards === screen.children[1]
+                && rewards.nextElementSibling.contains(recovery)
+                && recovery.getBoundingClientRect().bottom <= party.getBoundingClientRect().top
+                && party.nextElementSibling === screen.querySelector(':scope > .ex-dock'),
+              members: party.querySelectorAll('.ex-member').length,
+            };
+          });
+          assert.deepEqual(layout, { ordered: true, members: 6 });
+          assert.equal(await button('道具を使用').getAttribute('aria-pressed'), 'true');
+          await button('道具を未使用').click();
+          assert.equal(await button('道具を未使用').getAttribute('aria-pressed'), 'true');
           const featherStatus = button('帰還の羽で帰る（所持1個）');
           await featherStatus.waitFor();
           assert.ok(await featherStatus.isEnabled());
@@ -237,8 +256,10 @@ const key = 'englishQuest.save.v5';
           await page.reload();
           await featherStatus.waitFor();
           assert.ok(await featherStatus.isEnabled());
+          assert.equal(await button('道具を未使用').getAttribute('aria-pressed'), 'true');
+          await button('道具を使用').click();
           assert.deepEqual((await state()).run.backpack, win.run.backpack);
-          result.carry = { checkedAfterReload:true };
+          result.carry = { checkedAfterReload:true, victoryOrder: true };
         }
         await closeout.click();
         const modal = page.getByRole('dialog', { name: '町に帰りますか？' });
