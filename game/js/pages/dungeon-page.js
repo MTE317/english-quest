@@ -19,7 +19,7 @@ import {
 } from '../dungeon.js?v=expedition-save-1';
 import { backpackSummary, addItem } from '../loot.js?v=expedition-save-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
-import { createBattleView } from '../ui/battle-view.js?v=style-d-2';
+import { createBattleView } from '../ui/battle-view.js?v=regional-battle-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=expedition-save-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=expedition-save-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
@@ -27,7 +27,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=astraea-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=champion-combat-2';
-import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
+import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=expedition-save-1';
 
 import { expeditionScene, expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';

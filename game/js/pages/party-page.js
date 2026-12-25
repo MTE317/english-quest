@@ -33,7 +33,7 @@ import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 
 import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=retired-runtime-1';
 
-import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
+import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';

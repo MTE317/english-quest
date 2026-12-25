@@ -5,7 +5,7 @@ import { Scheduler, STAGE_LABEL, dayToString } from '../srs.js?v=adventure-learn
 import { LearningStore, loadSettings, now, getDebugDayOffset, setDebugDayOffset } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makeQuestion, questionSpeech, DIRECTION, DIRECTION_LABEL } from '../quiz.js?v=quiz-choice-v2';
-import { speak, canSpeak, stopSpeech } from '../speech.js?v=battle-evade-1';
+import { speak, canSpeak, stopSpeech } from '../speech.js?v=regional-battle-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 // この画面は動作確認用なので、問題数はユーザーの指定（10問）で固定
