@@ -77,15 +77,16 @@ const key='englishQuest.save.v5';
         await document.fonts.ready;
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         const screen=document.querySelector('.battle-screen'),sprite=document.querySelector('.battle-enemy-sprite');
-        const normal=sprite.getBoundingClientRect().width;
+        // offsetWidth measures CSS layout, not transient strike/hit animation transforms.
+        const normal=sprite.offsetWidth;
         // Exercise the exact same compact class the real responsive question layout uses.
         screen.classList.add('answering','answering-compact');
-        const compact=sprite.getBoundingClientRect().width;
+        const compact=sprite.offsetWidth;
         screen.classList.remove('answering','answering-compact');
         return {normal,compact,loaded:sprites.filter(Boolean).length};
       });
       assert.equal(artSizes.loaded,12,'all champion sprites must load');
-      assert.ok(Math.abs(artSizes.normal-72)<=1&&Math.abs(artSizes.compact-45)<=1,'champion sprite dimensions '+JSON.stringify(artSizes)+' at '+width+'px');
+      assert.deepEqual(artSizes,{normal:72,compact:45,loaded:12},'champion sprite layout dimensions at '+width+'px');
       await page.reload();await page.locator('.battle-screen').waitFor({timeout:20000});
       await page.evaluate(key=>{
         const saved=JSON.parse(localStorage.getItem(key));
