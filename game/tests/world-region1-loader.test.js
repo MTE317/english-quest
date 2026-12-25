@@ -30,23 +30,23 @@ test('ブラウザの読込経路で現行地図と帰還の羽の初期配布�
 
   const recipe = availableAlchemyRecipes(data, game).find(row => row.result === 'return_feather');
   assert.ok(recipe);
-  game.storage.materials = { mana_star_1: 4, mana_star_2: 3, essence_life_1: 1 };
-  game.gold = 10_000;
+  game.storage.materials = { mana_star_1: 1, essence_life_1: 1 };
+  game.gold = 600;
   assert.equal(canBrew(data, game, recipe), false);
-  game.storage.materials.mana_star_1++;
-  game.gold = 9_999;
+  game.storage.materials.mana_star_2=3;
+  game.gold = 599;
   assert.equal(canBrew(data, game, recipe), false);
   game.gold++;
   assert.equal(canBrew(data, game, recipe), true);
   brew(data, game, recipe);
   assert.equal(game.gold, 0);
-  assert.deepEqual(game.storage.materials, { mana_star_2: 3, essence_life_1: 1 });
+  assert.deepEqual(game.storage.materials, { mana_star_2: 2, essence_life_1: 1 });
   normalizeGame(data, game);
   assert.equal(game.items.return_feather, 2);
 
   game.items.return_feather = 9;
-  game.storage.materials.mana_star_1 = 10;
-  game.gold = 20_000;
+  game.storage.materials.mana_star_1 = 4;
+  game.gold = 1200;
   brew(data, game, recipe);
   assert.equal(game.items.return_feather, 10);
   // 調合刷新の帰還の羽は10個を超えても作成可能（旧上限の撤廃）。

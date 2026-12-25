@@ -1,100 +1,116 @@
 import { essenceGrade } from './essence-grades.js?v=essence-refresh-1';
 import { commonWeaponAvailable } from './common-weapon-drops.js';
 import { playerSupport, roundState } from './player-support-rules.js?v=player-support-1';
-// 調合 v2。公開★1〜12の攻撃基礎威力は単体・全体を別々に設定。
-export const ALCHEMY_GOLD = Object.freeze([600,1200,2400,3600,6000,7500,10500,15000,21000,30000,40000,50000]);
-export const ALCHEMY_SUPPORT_GOLD = Object.freeze(ALCHEMY_GOLD.map(gold=>gold/2));
-export const ALCHEMY_POWER = Object.freeze([125,200,300,325,475,875,1200,2100,2700,3500,4400,5600]);
-export const ALCHEMY_AREA_POWER = Object.freeze([50,75,100,150,210,300,400,1050,1350,1750,2200,2800]);
-const stats = [
- ['str','力の薬','STR','beast_dragon'],['dex','技巧の薬','DEX','machine'],['mag','叡智の薬','MAG','spirit'],
- ['mnd','慈愛の薬','MND','life'],['def','守りの薬','DEF','machine'],['res','魔除けの薬','RES','soul'],
- ['spd','疾風の薬','SPD','wing_bug'],['luk','幸運の薬','LUK','humanoid_demon'],
- ['crt','鷹の目の薬','会心率','humanoid_demon'],['acc','精密の薬','命中率','machine'],['eva','身かわしの薬','回避率','wing_bug'],
-];
-const elements = [
- ['slash','斬撃','刃よけ','刃','humanoid_demon'],['pierce','刺突','槍よけ','貫き','wing_bug'],
- ['blunt','打撃','衝撃よけ','破砕','machine'],['fire','炎','炎よけ','火炎','fire'],
- ['ice','氷','氷よけ','氷結','ice'],['wind','風','風よけ','烈風','wind'],
- ['earth','土','土よけ','大地','earth'],['thunder','雷','雷よけ','雷鳴','thunder'],
- ['water','水','水よけ','激流','water'],['light','光','光よけ','閃光','light'],
- ['dark','闇','闇よけ','暗黒','dark'],['none','無','無属性よけ','魔力','spirit'],
-];
-const statuses = [
- ['dot','浄血の香','継続ダメージ','生命','life','毒・猛毒・火傷・出血'],
- ['lock','覚醒の香','行動を封じる','機巧','machine','睡眠・麻痺・凍結・スタン・石化・束縛'],
- ['limit','澄心の香','行動を制限','精霊','spirit','恐怖・沈黙・封印・暗闇・混乱・魅了・挑発'],
- ['weak','護りの香','弱体化','霊魂','soul','呪い・魔力漏出・死の宣告'],
-];
-const debuffs = [
- ['str','脱力の粉','STR','beast_dragon'],['mag','魔力減退の粉','MAG','spirit'],
- ['def','腐食液','DEF','life'],['res','魔力阻害液','RES','soul'],['spd','鈍化の粉','SPD','earth'],
-];
-const reward = [
- ['mana','魔素集めの香',50,3,'魔素獲得量+50%'],
- ['essence','精霊招きの香',20,3,'エッセンス獲得率+20pt'],
- ['gold','財宝の香',30,3,'戦闘獲得G+30%'],
- ['stone','鍛冶師の香',1,5,'対象★の戦闘3勝ごとに同★強化石1個'],
- ['powder','付与師の香',30,3,'エンチャント粉獲得量+30%'],
-];
+// 現行調合：10系統。5系統は対象★帯、5系統は全★共通。
+export const ALCHEMY_TIERS = Object.freeze([
+  {grade:1,name:'初級',minStar:1,maxStar:2,minEssence:1,maxEssence:1},
+  {grade:2,name:'中級',minStar:3,maxStar:4,minEssence:2,maxEssence:2},
+  {grade:3,name:'上級',minStar:5,maxStar:8,minEssence:3,maxEssence:4},
+  {grade:4,name:'特級',minStar:9,maxStar:12,minEssence:5,maxEssence:5},
+].map(Object.freeze));
 export const alchemyGrade = essenceGrade;
+export const alchemyApplies = (info, star) => !!info && (info.minStar == null
+  ? info.star === star : star >= info.minStar && star <= info.maxStar);
+export const alchemyRangeLabel = info => info?.minStar == null
+  ? '★'+info?.star : info.grade === 0 ? '全★共通' : '★'+info.minStar+'〜'+info.maxStar;
+const allStars = {grade:0,minStar:1,maxStar:12,minEssence:1,maxEssence:5};
+const bands = [
+ ['search','探索香','alchemy_search',0,'装備カテゴリの抽選重みを増加（出発時に選択）',2,null,[250,900,2500,12000],'reward'],
+ ['search_precise','精密探索香','alchemy_search',0,'装備種の抽選重みを増加（出発時に選択）',3,'essence',[450,1800,4500,22000],'reward'],
+ ['reward_essence','精霊招きの香','alchemy_reward',20,'エッセンス獲得率＋20pt（上限90%）',2,null,[150,500,1600,7500],'reward','essence'],
+ ['reward_gold','財宝の香','alchemy_reward',30,'戦闘獲得G＋30%（固定賞金・売却・調査報酬は対象外）',1,null,[250,1000,2500,14000],'reward','gold'],
+ ['bounty_lure','賞金首のおびき寄せ香','alchemy_encounter',15,'対象地点への入場1回の賞金首遭遇率＋15pt',1,null,[100,500,1200,5000],'encounter','bounty'],
+];
+const shared = [
+ ['element_guard','属性結界の香','resist_elem_all',30,'選んだ1属性の味方全員の耐性＋30pt（3戦）',1,'essence',150,'combat',null,3],
+ ['status_guard','浄化の香','resist_status_all',40,'選んだ1系統の味方全員の状態異常耐性＋40pt（3戦）',1,'essence',200,'combat',null,3],
+ ['reward_powder','付与師の香','alchemy_reward',100,'エンチャント粉獲得量＋100%',2,'powder',300,'reward','powder'],
+ ['monster_lure','魔物寄せの香','alchemy_encounter',5,'未討伐の通常敵を含む編成5倍・討伐数1〜4の編成3倍',1,null,150,'encounter','monster'],
+ ['return_feather','帰還の羽','return_town',null,'戦利品を持ち帰って町に戻る',2,null,600,null],
+];
 export function alchemyCatalog(maxStar=12) {
  if (!Number.isInteger(maxStar)||maxStar<1||maxStar>12) throw Error('調合★範囲が不正');
  const items=[],recipes=[];
- const add=(star,family,name,effect,target,value,description,options={})=>{
-   const {essence=null,mana=3,qty=2,gold=ALCHEMY_GOLD[star-1],turns=null,battles=null,key=null,slot=null,valueText=null,fixedId=null}=options;
-   const id=fixedId??family+'_'+star;
-   const materials=['mana_star_'+star+':'+mana];
-   if(essence)materials.push((essence==='any'?'essence_v2_any_':'essence_v2_'+essence+'_')+alchemyGrade(star)+':1');
-   items.push({id,name:fixedId?name:name+' ★'+star,effect,target,value,valueText,description,turns,battles,source:'調合のみ',shopRank:Infinity,price:0,alchemyV2:{family,star,key,slot}});
-   recipes.push({id:'rc_'+id,result:id,qty:String(qty),workshop_rank:1,materials:materials.join('|'),gold,alchemyV2:true});
+ const add=(row,tier)=>{
+  const [family,name,effect,value,description,mana,extra,prices,slot,key=null,battles=null]=row;
+  const {grade,minStar,maxStar:maxTier,minEssence,maxEssence}=tier;
+  const ceiling=Math.min(maxStar,maxTier);
+  const id=grade?family+'_g'+grade:family;
+  const materials=['mana_band_'+minStar+'_'+ceiling+':'+mana];
+  if(extra==='essence')materials.push('essence_band_'+minEssence+'_'+Math.min(maxEssence,essenceGrade(ceiling))+':1');
+  if(extra==='powder')materials.push('enchant_powder:1');
+  const gold=grade?prices[grade-1]:prices;
+  items.push({id,name:grade?name+'・'+tier.name:name,effect,target:slot==='combat'?'allies':effect==='return_town'?'party':'self',
+    value,description,turns:null,battles,source:'調合のみ',shopRank:Infinity,price:0,
+    alchemyV2:{family,grade,minStar,maxStar:ceiling,key,slot}});
+  recipes.push({id:'rc_'+id,result:id,qty:'1',workshop_rank:1,materials:materials.join('|'),gold,alchemyV2:true});
  };
- for(let star=1;star<=maxStar;star++){
-  const resist=10+star*5;
-  for(const [key,name,label,essence] of stats){
-   const rate=key==='acc'?3+star*2:['crt','eva'].includes(key)?1+star*2:5+star*5;
-   add(star,'buff_'+key,name,'alchemy_buff','allies',rate,'味方全員の'+label+'+'+rate+(['crt','acc','eva'].includes(key)?'pt':'%')+'（4行動）',{essence,turns:4,key:key==='acc'?'hit':key});
-  }
-  for(const [el,label,guard,crystal,essence] of elements){
-   add(star,'eres_'+el,guard+'の香','resist_elem_all','allies',resist,label+'耐性+'+resist+'pt（3戦）',{essence,battles:3,slot:'element',valueText:el+':'+resist});
-   for(const [kind,suffix,target,power] of [['single','の結晶','enemy',ALCHEMY_POWER[star-1]],['aoe','の爆晶','enemies',ALCHEMY_AREA_POWER[star-1]]])
-    add(star,'attack_'+kind+'_'+el,crystal+suffix,'alchemy_attack',target,power,'敵'+(kind==='single'?'単体':'全体')+'に'+label+'属性ダメージ（'+(kind==='single'?'基礎威力':'1体あたり基礎威力')+power+'）',{essence,qty:3,key:el});
-  }
-  for(const [key,name,group,,essence,label] of statuses)
-   add(star,'sres_'+key,name,'resist_status_all','allies',resist,label+'への耐性+'+resist+'pt（3戦）',{essence,battles:3,slot:'status',valueText:group+':'+resist});
-  for(const [key,name,label,essence] of debuffs)
-   add(star,'debuff_'+key,name,'alchemy_debuff','enemy',7+star*3,'敵単体の'+label+'-'+(7+star*3)+'%（4行動）',{essence,turns:4,key});
-  add(star,'search','探索香','alchemy_search','self',0,'出発時に装備カテゴリを選択',{mana:3,qty:1,gold:ALCHEMY_SUPPORT_GOLD[star-1],slot:'reward'});
-  add(star,'search_precise','精密探索香','alchemy_search','self',0,'出発時に個別装備種を選択',{mana:5,essence:'any',qty:1,gold:ALCHEMY_SUPPORT_GOLD[star-1],slot:'reward'});
-  for(const [key,name,value,mana,desc] of reward)
-   add(star,'reward_'+key,name,'alchemy_reward','self',value,desc,{mana,qty:1,gold:ALCHEMY_SUPPORT_GOLD[star-1],key,slot:'reward'});
-  add(star,'bounty_lure','賞金首のおびき寄せ香','alchemy_encounter','self',15,'対象地点の賞金首遭遇率+15pt',{essence:'humanoid_demon',mana:5,qty:1,gold:ALCHEMY_SUPPORT_GOLD[star-1],key:'bounty',slot:'encounter'});
-  add(star,'monster_lure','魔物寄せの香','alchemy_encounter','self',5,'未討伐敵5倍・図鑑未完成敵3倍',{mana:2,qty:1,gold:ALCHEMY_SUPPORT_GOLD[star-1],key:'monster',slot:'encounter'});
- }
- add(1,'return_feather','帰還の羽','return_town','party',null,'戦利品を持ち帰って町に戻る',{mana:5,qty:1,gold:10000,fixedId:'return_feather'});
+ for(const row of shared)add(row,allStars);
+ for(const tier of ALCHEMY_TIERS)if(tier.minStar<=maxStar)for(const row of bands)add(row,tier);
  return {items,recipes};
 }
-// ブラウザ試遊用設定と直接ビルドの明示 opt-in を分離。
-// legacy IDは意図的に再利用。公開時は初期化または別途移行を必須とする。
+
 export function installAlchemyV2(data){
  if(data.balance?.alchemy_v2?.enabled!==true)return data;
  if(data.balance?.loot_refresh?.active!==true||data.balance.loot_refresh.essenceRefresh?.enabled!==true)throw Error('新調合には新素材が必要');
- const {items,recipes}=alchemyCatalog(data.balance.alchemy_v2.maxStar??7);
+ const {items,recipes}=alchemyCatalog(data.balance.alchemy_v2.maxStar??12);
  for(const r of recipes)for(const part of r.materials.split('|')){
-  const id=part.split(':')[0];
-  if(!id.startsWith('essence_v2_any_')&&!data.materials.has(id))throw Error('新調合素材が未登録：'+id);
+  const id=part.split(':')[0],band=/^(mana|essence)_band_(\d+)_(\d+)$/.exec(id);
+  if(band){
+   for(let i=Number(band[2]);i<=Number(band[3]);i++){
+    if(band[1]==='mana'?!data.materials.has('mana_star_'+i):![...data.materials.values()].some(m=>m.essenceGradeVersion===2&&m.essenceStage===i))
+     throw Error('調合素材の等級が未登録：'+id);
+   }
+  }else if(!data.materials.has(id))throw Error('新調合素材が未登録：'+id);
  }
- for(const old of data.alchemyRecipes??[])if(old.result!=='return_feather')data.items.delete(old.result);
- data.items.delete('bounty_lure');
- for(const item of items){
-   if(data.basicJobRules?.player_support?.version===1&&['alchemy_buff','alchemy_debuff'].includes(item.effect))
-     item.description=item.description.replace('4行動',`付与巡＋${data.basicJobRules.player_support.alchemy_full_rounds}巡`);
-   data.items.set(item.id,item);
- }
+ for(const old of data.alchemyRecipes??[])data.items.delete(old.result);
+ for(const [id,item] of data.items)if(item.dropIncense||item.alchemyV2||item.effect==='bounty_lure'||item.effect?.startsWith('buff_')||
+   ['receive_heal','alchemy_buff','alchemy_debuff','alchemy_attack','resist_elem_all','resist_status_all'].includes(item.effect))data.items.delete(id);
+ for(const item of items)data.items.set(item.id,item);
  data.alchemyRecipes=recipes;
  data.materialAlchemyRecipes={};
+ data.alchemyConsolidated=true;
  return data;
 }
+
+// v5の所持品のみ町で一度精算。遠征中の写しや戦闘結果は変えない。
+const formerGold=[600,1200,2400,3600,6000,7500,10500,15000,21000,30000,40000,50000];
+function retiredAlchemyItem(id){
+ let m=/^(search_precise|search|reward_essence|reward_gold|bounty_lure)_(\d+)$/.exec(id);
+ if(m){const tier=ALCHEMY_TIERS.find(t=>alchemyApplies(t,Number(m[2])));return tier?{to:m[1]+'_g'+tier.grade}:null;}
+ if(/^eres_[a-z]+_\d+$/.test(id))return {to:'element_guard'};
+ if(/^sres_[a-z]+_\d+$/.test(id))return {to:'status_guard'};
+ if(/^reward_powder_\d+$/.test(id))return {to:'reward_powder'};
+ if(/^monster_lure_\d+$/.test(id))return {to:'monster_lure'};
+ m=/^(buff_[a-z]+|debuff_[a-z]+|attack_(?:single|aoe)_[a-z]+|reward_(?:mana|stone))_(\d+)$/.exec(id);
+ if(m&&formerGold[Number(m[2])-1])return {gold:Math.floor(formerGold[Number(m[2])-1]/(m[1].startsWith('attack_')?3:2))};
+ return null;
+}
+export const hasRetiredAlchemyItems=(data,game)=>data.alchemyConsolidated===true&&Object.keys(game.items??{}).some(id=>!data.items.has(id)&&retiredAlchemyItem(id));
+export function settleRetiredAlchemy(data,game){
+ if(!hasRetiredAlchemyItems(data,game))return;
+ let converted=0,gold=0;
+ for(const [id,n] of Object.entries(game.items)){
+  if(data.items.has(id))continue;
+  const old=retiredAlchemyItem(id);
+  if(!old||!Number.isSafeInteger(n)||n<1)continue;
+  if(old.to&&data.items.has(old.to)){game.items[old.to]=(game.items[old.to]??0)+n;converted+=n;}
+  else if(old.gold)gold+=old.gold*n;
+  else continue;
+  delete game.items[id];
+ }
+ game.gold+=gold;
+ game.notices??=[];
+ game.notices.push('調合の整理：お香'+converted+'個を新しい種類に統合し、廃止品の調合費相当'+gold.toLocaleString()+'Gを返還しました。');
+}
+
+export function alchemyGuardTargets(data,item){
+ if(item?.alchemyV2?.slot!=='combat')return [];
+ if(item.effect==='resist_elem_all')return [...data.elements.values()].map(e=>[e.id,e.name]);
+ if(item.effect==='resist_status_all')return [...new Set([...data.statusEffects.values()].map(e=>e.group))].filter(Boolean).map(group=>[group,group]);
+ return [];
+}
+
 export const alchemyEffect = (unit,key) => unit.alchemyEffects?.[key]?.value??0;
 // 同じ系統は最大値。同値は延長、下位は延長不可。
 export function putAlchemyEffect(unit,key,value,turns=4,skipCurrent=false,b=null){
@@ -123,16 +139,17 @@ export function stochasticExtra(base,rate,rng){
 }
 export function rewardForAlchemyRun(run,star){
  const incense=run?.alchemyReward;
- return incense&&incense.star===star?incense.key:null;
+ return alchemyApplies(incense,star)?incense.key:null;
 }
 
 // 出発画面からの選択を検証。選択済みの内容を遠征へ固定する。
-export function selectAlchemyExpedition(data,game,{rewardId,encounterId,searchTarget}={}){
+export function selectAlchemyExpedition(data,game,{rewardId,encounterId,searchTarget}={},star){
  const select=(id,slot)=>{
   if(!id)return null;
   const item=data.items.get(id),info=item?.alchemyV2;
   if(!info||info.slot!==slot||!(game.items[id]>0))throw Error('使用できる香がありません');
-  return {id,star:info.star,key:info.key,family:info.family};
+  if(star!=null&&!alchemyApplies(info,star))throw Error('この地点では効果のない香です');
+  return {id,...info,value:item.value};
  };
  const reward=select(rewardId,'reward'),encounter=select(encounterId,'encounter');
  let search=null;
@@ -143,12 +160,12 @@ export function selectAlchemyExpedition(data,game,{rewardId,encounterId,searchTa
    if(!Object.hasOwn(broad,category)||kind!==null)throw Error('探索対象を選択してください');
    multiplier=broad[category];
   }else{
-   if(category==='weapon'&&data.weaponTypes.has(kind)&&commonWeaponAvailable(reward.star,kind,data.dropRefreshRoleIdentityVersion))multiplier=10;
+   if(category==='weapon'&&data.weaponTypes.has(kind)&&commonWeaponAvailable(star??reward.minStar??reward.star,kind,data.dropRefreshRoleIdentityVersion))multiplier=10;
    else if(category==='armor'&&['heavy','medium','light'].includes(kind))multiplier=5;
    else if(category==='accessory'&&['ring','bracelet','necklace','charm'].includes(kind))multiplier=10;
    else throw Error('精密探索対象を選択してください');
   }
-  search={id:reward.id,star:reward.star,category,kind,multiplier,name:data.items.get(reward.id).name};
+  search={...reward,category,kind,multiplier,name:data.items.get(reward.id).name};
  }else if(searchTarget)throw Error('探索香を選択してください');
  return {reward,encounter,search};
 }
@@ -175,7 +192,7 @@ export function monsterLurePatternWeight(data,game,pattern){
  let best=1;
  for(const id of pattern.enemies){
   const m=data.monsters.get(id);
-  const role=data.monsterMaterialDrops?.drops.get(id)?.role;
+  const role=data.monsterMaterialDrops?.drops.get(id)?.role ?? m?.role;
   if(!m||role!=='normal'||(m.season&&m.season!=='all'))continue;
   const defeats=game.catalog?.defeats?.[id]??0;
   best=Math.max(best,defeats===0?5:defeats<5?3:1);
@@ -183,16 +200,9 @@ export function monsterLurePatternWeight(data,game,pattern){
  return best;
 }
 
-export const ALCHEMY_CATEGORIES=Object.freeze([['buff','能力強化'],['element','属性耐性'],['status','状態異常耐性'],['single','単体攻撃'],['area','全体攻撃'],['debuff','デバフ'],['search','探索'],['support','冒険補助']]);
+export const ALCHEMY_CATEGORIES=Object.freeze([['combat','戦闘補助'],['reward','探索・報酬'],['encounter','遭遇調整'],['return','帰還']]);
 export function alchemyCategory(item){
- const info=item?.alchemyV2;
- if(!info)return null;
- if(item.effect==='alchemy_buff')return 'buff';
- if(info.slot==='element'||info.slot==='status')return info.slot;
- if(item.effect==='alchemy_attack')return item.target==='enemies'?'area':'single';
- if(item.effect==='alchemy_debuff')return 'debuff';
- if(item.effect==='alchemy_search')return 'search';
- return 'support';
+ return item?.alchemyV2 ? item.alchemyV2.slot??'return' : null;
 }
 export function alchemySearchTargets(data,precise,star){
  if(!precise)return [['weapon',null,'武器（2倍）'],['armor',null,'防具（2倍）'],['shield',null,'盾（5倍）'],['cloak',null,'マント（5倍）'],['accessory',null,'装飾品（3倍）']];

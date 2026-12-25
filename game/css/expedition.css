@@ -132,6 +132,10 @@ body:has(.ex-sheet[open]) {overflow:hidden}
   .ex-slots button {min-height:69px}
 }
 
+/* Three current incense slots: a full-width guard on small screens. */
+@media (min-width: 640px) { .ex-slots-three { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 639px) { .ex-slots-three > :first-child { grid-column: 1 / -1; } }
+
 /* 勝利・踏破後だけ縦の余白を抑える。ドット絵とタップ領域は確保する。 */
 .quest-ui :is(.victory-screen,.ex-field.ex-cleared) {gap:6px}
 .quest-ui .victory-header {padding:8px 10px;gap:3px}
