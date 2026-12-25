@@ -28,7 +28,7 @@ const bands = [
  ['search_precise','精密探索香','alchemy_search',0,'装備種の抽選重みを増加（出発時に選択）',3,'essence',[450,1800,4500,22000],'reward'],
  ['reward_essence','精霊招きの香','alchemy_reward',20,'エッセンス獲得率＋20pt（上限90%）',2,null,[150,500,1600,7500],'reward','essence'],
  ['reward_gold','財宝の香','alchemy_reward',30,'戦闘獲得G＋30%（固定賞金・売却・調査報酬は対象外）',1,null,[250,1000,2500,14000],'reward','gold'],
- ['bounty_lure','賞金首のおびき寄せ香','alchemy_encounter',15,'対象地点への入場1回の賞金首遭遇率＋15pt',1,null,[100,500,1200,5000],'encounter','bounty'],
+ ['bounty_lure','賞金首のおびき寄せ香','alchemy_encounter',70,'対象地点への入場1回の賞金首遭遇率＋70pt（上限80%）',1,null,[100,500,1200,5000],'encounter','bounty'],
  ['element_guard','属性結界の香','resist_elem_all',30,'選んだ1属性の味方全員の耐性＋30pt（3戦）',1,'essence',[150,400,1050,4500],'combat',null,3],
  ['status_guard','浄化の香','resist_status_all',40,'選んだ1系統の味方全員の状態異常耐性＋40pt（3戦）',1,'essence',[200,500,1400,5500],'combat',null,3],
  ['reward_powder','付与師の香','alchemy_reward',100,'エンチャント粉獲得量＋100%',2,'powder',[300,450,700,1000],'reward','powder'],
