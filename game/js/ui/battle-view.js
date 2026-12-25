@@ -316,6 +316,12 @@ export function enemyDisplayOrders(enemies) {
   return enemies.map((_, i) => order.indexOf(i));
 }
 
+// 希少種の区別は発光と図鑑に任せ、戦闘画面の頭上には逃走時だけ文字を出す。
+export function battleEnemyMark(enemy) {
+  if (enemy.rare) return enemy.fled ? '逃走' : '';
+  return [enemy.boss ? '👑' : '', enemy.eliteId ? '◆' : ''].filter(Boolean).join(' ');
+}
+
 export function upcomingBattleActors(data, game, battle) {
   if (battle.result) return [];
   const blocked = (unit) => Object.keys(unit.statuses ?? {}).some((id) =>
@@ -658,6 +664,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const affinity = affinities.get(index);
       const affinityLabel = affinityLabelFor(b, affinity);
       const art = battleEnemyArt(run.dungeonId, enemy);
+      const mark = battleEnemyMark(enemy);
       return el('button', {
         style: `order: ${displayOrders[index]}`,
         class: `battle-enemy${enemy.rare?' rare-species':''}${enemy.boss ? (enemy.monsterId === midbossId ? ' boss midboss' : ' boss') : ''}${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
@@ -669,8 +676,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           el('span', { class: 'battle-skill-affinity', 'data-affinity': affinity }, affinityLabel)) : art,
         targetable ? null : el('span', { class: 'battle-inspect', 'aria-hidden': 'true' }, '図鑑'),
         el('span', { class: 'battle-unit-name' }, enemy.name),
-        enemy.rare ? el('span',{class:'battle-enemy-marks','aria-hidden':'true'},enemy.fled?'逃走':'✦ 希少種') :
-        enemy.boss || enemy.eliteId ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.eliteId ? 'エリート（保存済みの戦闘）' : 'ボス' }, [enemy.boss ? '👑' : '', enemy.eliteId ? '◆' : ''].filter(Boolean).join(' ')) : null,
+        mark ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.rare ? null : enemy.eliteId ? 'エリート（保存済みの戦闘）' : 'ボス' }, mark) : null,
         visible.hp ? resource('HP', enemy.hp, enemy.maxHp, 'hp') : null,
         visible.mp && enemy.maxMp != null ? resource('MP', enemy.mp, enemy.maxMp, 'mp') : null,
         enemy.tactics ? el('span', { class: 'battle-intent' }, ENEMY_TACTIC_NAMES[enemy.tactics]) : null,
