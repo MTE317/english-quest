@@ -188,7 +188,7 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   const bountyIncense=encounterForAlchemyRun(run,'bounty');
   const newLure=bountyIncense&&!bountyIncense.used&&alchemyApplies(bountyIncense,node.rank);
   if(newLure)bountyIncense.used=true;
-  const lure=newLure?15:Boolean(node.bounties ? bountyLure : run.bountyLure);
+  const lure=newLure?bountyIncense.value:Boolean(node.bounties ? bountyLure : run.bountyLure);
   const planSeed=run.rng;
   const bounty=planWorldBounty(data,game,node,seededRng(run),{lure,presented:run.presentedBounties});
   if (bounty) run.bounty=bounty.optional ? {...bounty,visit:run.worldVisit,escortRuleVersion:'local-section-season-v1',
