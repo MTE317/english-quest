@@ -1,4 +1,4 @@
-import { arenaJobsActive } from './arena-jobs.js?v=champion-arena-1';
+import { arenaJobsActive } from './arena-jobs.js?v=inheritance-trial-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { facilityLevel } from './facilities.js';

@@ -4,7 +4,7 @@ import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js';
 import {availableJobs,changeJob,jobChangeFee} from '../js/growth.js';
 import {unlockJob,discoverJobs} from '../js/temple.js';
-import {JOB_ARENA_TIERS,arenaCanChallenge,grantArenaJobs,arenaCleared,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,arenaBossRunAction} from '../js/arena-jobs.js';
+import {JOB_ARENA_TIERS,inheritanceCanChallenge,grantArenaJobs,settleJobArenaVictory,arenaCleared,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,arenaBossRunAction} from '../js/arena-jobs.js';
 import {makeEnemy,createBattle,finishBattle} from '../js/battle.js';
 import {recordMonsterDefeats} from '../js/monster-knowledge.js';
 import {catalogMonsters} from '../js/monster-catalog.js';
@@ -17,7 +17,8 @@ const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 test('公開版は初期8職、闘技場の順番以外では解放できない',()=>{
  const g=fresh();g.gold=1e9;
  assert.equal(availableJobs(data,g).length,8);
- assert.equal(arenaCanChallenge(g,JOB_ARENA_TIERS[1].id),false);
+ assert.equal(inheritanceCanChallenge(g,JOB_ARENA_TIERS[1].id),false);
+ assert.equal(inheritanceCanChallenge(g,JOB_ARENA_TIERS[0].id),false);
  assert.throws(()=>grantArenaJobs(data,g,JOB_ARENA_TIERS[1].id));
  const locked=JOB_ARENA_TIERS[0].jobs[0];
  const invalidSpecs=defaultPartySpecs(data);invalidSpecs[0].job=locked;
@@ -28,6 +29,7 @@ test('公開版は初期8職、闘技場の順番以外では解放できない'
  normalizeGame(data,g);
  assert.equal(availableJobs(data,g).length,8);
  for(const [i,t] of JOB_ARENA_TIERS.entries()){
+  g.cleared[t.gateSiteId]=1;
   assert.equal(grantArenaJobs(data,g,t.id).length,i===4?6:9);
   assert.equal(availableJobs(data,g).length,[17,26,35,44,50][i]);
   assert.deepEqual(grantArenaJobs(data,g,t.id),[]);
@@ -40,7 +42,7 @@ test('旧セーブの購入済み職は維持するが旧闘技場クリアで�
  g.unlockedJobs=[id];g.arenaClears={arena_01:1};
  delete g.templeUnlockVersion; delete g.rankJobOfferingVersion;
  normalizeGame(data,g);assert.equal(availableJobs(data,g).length,9);
- assert.equal(arenaCanChallenge(g,JOB_ARENA_TIERS[1].id),false);
+ assert.equal(inheritanceCanChallenge(g,JOB_ARENA_TIERS[1].id),false);
 });
 test('1戦専用ボスは図鑑に登録され、専用画像・行動データを持つ',()=>{
  for(const t of JOB_ARENA_TIERS){
@@ -65,7 +67,7 @@ test('途中保存・勝利後再開・初回報酬のみの精算と敗北ロ�
  start();s.run.battle.enemies[0].hp=0;s.run.battle.result='win';
  s.endBattle((g,r)=>{finishBattle(data,g,r.battle);recordMonsterDefeats(g,r.battle.enemies);});
  s=new GameSession({storage});assert.equal(s.run.battlesDone,1);
- s.leaveDungeon(g=>{grantArenaJobs(data,g,t.id);recoverTownParty(data,g);});
+ s.leaveDungeon((g,r)=>{settleJobArenaVictory(data,g,r);recoverTownParty(data,g);});
  assert.equal(availableJobs(data,s.game).length,17);assert.ok(arenaCleared(s.game,t.id));
  assert.equal(s.game.gold,old.gold);assert.deepEqual(s.game.storage,old.storage);
  assert.deepEqual(s.game.party.map(m=>[m.xp,m.ap]),old.party.map(m=>[m.xp,m.ap]));
@@ -77,6 +79,7 @@ test('現行v5の町・戦闘中・復元元から廃止済み職解放マーカ
  const {startRun,startNextBattle}=await import('../js/dungeon.js');
  const storage=new MemoryStorage(),g=fresh(),tier=JOB_ARENA_TIERS[0];
  for(const key of ['templeUnlockVersion','rankJobOfferingVersion','examsPassed']) assert.equal(Object.hasOwn(g,key),false,key);
+ g.cleared[tier.gateSiteId]=1;
  grantArenaJobs(data,g,tier.id);
  const setup=new GameSession({storage});setup.startNew(g);
  startRun(data,setup,{dungeonId:'map1_grassland',stoneId:'00',seed:317});startNextBattle(data,setup);
