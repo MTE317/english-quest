@@ -2,6 +2,7 @@
 // Only immutable equipment / level / skills computations are cached during
 // an individual battle; HP, MP, battle buffs, actions and RNG remain live.
 import {registerHooks} from 'node:module';
+globalThis.__championObservationHook=true;
 const rules={
   'character.js':{
     computeStats:{args:'data,member,generation',key:'generation',copy:true},
@@ -14,7 +15,15 @@ const rules={
 };
 registerHooks({load(url,context,next){
   const result=next(url,context),name=new URL(url).pathname.split('/').pop();
-  if(!url.includes('/game/js/')||!rules[name]||!result.source)return result;
+  if(!url.includes('/game/js/')||!result.source)return result;
+  // Optional observation at the actual action-spend boundary, never used by the game.
+  if(name==='monster-skills.js'){
+    const source=String(result.source),signature='export function spendEnemySkill(';
+    if(!source.includes(signature))throw Error('Champion observation target changed');
+    return {...result,source:source.replace(signature,'function __observedSpendEnemySkill(')+
+      '\nexport function spendEnemySkill(enemy,skill,round){const result=__observedSpendEnemySkill(enemy,skill,round);globalThis.__championObserver?.(enemy,skill,round);return result;}\n'};
+  }
+  if(!rules[name])return result;
   let source=String(result.source);
   let wrappers='';
   for(const [fn,opt] of Object.entries(rules[name])){

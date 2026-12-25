@@ -111,7 +111,7 @@ const num=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
 const knownList=(values,master)=>Array.isArray(values)&&new Set(values).size===values.length&&values.every(id=>master.has(id));
 const statNames=new Set(['str','mag','def','res','spd']);
 const conditionKeys=new Set(['fromRound','minPhase','maxPhase','selfHpAtMost','targetHpAtMost','unbuffedStat','targetHasAny','afterPlayerCommandSinceAilment']);
-function validateArenaSkill(data,skill,phases,enemyId){
+function validateArenaSkill(data,skill,phases,enemyId,champion=false){
   const fail=()=>{throw Error('闘技場のボス行動設定が不正です。');};
   if(!skill||typeof skill.id!=='string'||!skill.id.startsWith(enemyId+'_')||!skill.name||
     !['attack','charge','buff','heal','barrier'].includes(skill.kind)||
@@ -119,7 +119,10 @@ function validateArenaSkill(data,skill,phases,enemyId){
     !num(skill.weight,0.001,100)||!int(skill.mp)||!int(skill.cooldown)||skill.showTarget!==false||
     (skill.maxUses!=null&&!int(skill.maxUses,1))||(skill.priority!=null&&!int(skill.priority,1)))fail();
   const when=skill.when??{};
-  if(Object.keys(when).some(key=>!conditionKeys.has(key))
+  // 覇者だけが既存の選択・条件機能を追加で使用。継承の試練の検証契約は維持する。
+  if(champion&&(skill.selector!=null&&(!['attack','charge'].includes(skill.kind)||!['highestAttack','lowestHpRatio','highestHpRatio'].includes(skill.selector))
+    ||when.targetLacks!=null&&(!['attack','charge'].includes(skill.kind)||!data.statusEffects.has(when.targetLacks))))fail();
+  if(Object.keys(when).some(key=>!conditionKeys.has(key)&&!(champion&&key==='targetLacks'))
     ||(when.fromRound!=null&&!int(when.fromRound,1))
     ||(when.minPhase!=null&&!int(when.minPhase,0,phases))
     ||(when.maxPhase!=null&&!int(when.maxPhase,0,phases))
@@ -150,7 +153,7 @@ function validateArenaSkill(data,skill,phases,enemyId){
   if(skill.basic&&(skill.kind!=='attack'||skill.magic||skill.mp!==0||skill.cooldown!==0||skill.targets!==1
       ||skill.maxUses!=null||Object.keys(when).length||skill.priority!=null))fail();
 }
-export function validateArenaBoss(data,row,tier){
+export function validateArenaBoss(data,row,tier,{champion=false}={}){
   const fail=()=>{throw Error('闘技場のボス設定が不正です。');};
   if(!row||data.monsters.has(row.id)||!row.name||row.stats?.level!==tier.recommendedLevel
     ||['hp','mp','str','mag','def','res','spd'].some(k=>!int(row.stats[k],1))
@@ -170,7 +173,7 @@ export function validateArenaBoss(data,row,tier){
     ||!Array.isArray(profile.skills)||profile.skills.length<4||profile.skills.length>6
     ||profile.skills.filter(s=>s.basic===true).length!==1
     ||new Set(profile.skills.map(s=>s.id)).size!==profile.skills.length)fail();
-  for(const skill of profile.skills)validateArenaSkill(data,skill,thresholds.length,row.id);
+  for(const skill of profile.skills)validateArenaSkill(data,skill,thresholds.length,row.id,champion);
 }
 
 export function installArenaJobs(data, config) {

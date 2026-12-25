@@ -1,8 +1,10 @@
-import { JOB_ARENA_VERSION, JOB_ARENA_BOSS_VERSION, arenaBossRunAction, arenaTier, validateArenaBoss, registerArenaBoss } from './arena-jobs.js?v=inheritance-trial-1';
+import { JOB_ARENA_VERSION, JOB_ARENA_BOSS_VERSION, arenaBossRunAction, arenaTier, validateArenaBoss, registerArenaBoss } from './arena-jobs.js?v=champion-combat-2';
 import { recoverTownParty } from './town-recovery.js?v=retired-runtime-1';
 import { RARITY_CRYSTAL_IDS } from './rarity-items.js?v=affix-transfer-1';
 
+// 保存・報酬契約とは独立した敵マスター世代。既存戦闘は保存済み行動・能力を維持する。
 export const CHAMPION_ARENA_VERSION = 1;
+export const CHAMPION_COMBAT_VERSION = 2;
 export const CHAMPION_TIERS = Object.freeze(Array.from({length:12},(_,i)=>Object.freeze({
   id:'champion_arena_'+(i+1),rank:i+1,name:'★'+(i+1)+'級',recommendedLevel:10*(i+1),enemyId:'champion_trial_v1_'+(i+1),
 })));
@@ -18,13 +20,13 @@ export function championCanChallenge(data,game,id) {
 
 // 表示用データには報酬や敵の詳細を載せない。確定報酬は勝利帰還時にのみ参照。
 export function installChampionArena(data,config) {
-  if(config?.version!==CHAMPION_ARENA_VERSION||!Array.isArray(config.bosses)||config.bosses.length!==CHAMPION_TIERS.length||
+  if(config?.version!==CHAMPION_COMBAT_VERSION||!Array.isArray(config.bosses)||config.bosses.length!==CHAMPION_TIERS.length||
     new Set(config.bosses.map(b=>b.id)).size!==CHAMPION_TIERS.length)throw Error('覇者への挑戦の設定が不正です。');
   const rows=CHAMPION_TIERS.map(t=>config.bosses.find(b=>b.id===t.enemyId));
   const rewards=new Map();
   for(const [i,row] of rows.entries()){
     const tier=CHAMPION_TIERS[i];
-    validateArenaBoss(data,row,tier);
+    validateArenaBoss(data,row,tier,{champion:true});
     if(!Number.isInteger(row.actionCount)||row.actionCount<1||row.actionCount>4||
       !Number.isSafeInteger(row.reward?.gold)||row.reward.gold<=0||
       !row.reward.materials||Object.keys(row.reward.materials).length===0||
@@ -39,6 +41,7 @@ export function installChampionArena(data,config) {
     data.balance.enemy_action_counts[row.id]=row.actionCount;
   }
   data.championArenaVersion=CHAMPION_ARENA_VERSION;
+  data.championCombatVersion=CHAMPION_COMBAT_VERSION;
   data.championArenaRewards=rewards;
   return data;
 }

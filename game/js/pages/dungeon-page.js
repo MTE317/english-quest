@@ -4,7 +4,7 @@ import { itemIcon, materialIcon } from '../ui/item-icons.js?v=affix-transfer-1';
 import { dropIncenseChoices } from '../drop-refresh-incense.js?v=alchemy-consolidated-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=inheritance-trial-1';
+import { loadGameData } from '../gamedata.js?v=champion-combat-2';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
@@ -16,7 +16,7 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   lateRestStop, restStopGuide, runFloorCount,
   flushPendingLoot,
-} from '../dungeon.js?v=observed-actions-1';
+} from '../dungeon.js?v=champion-combat-2';
 import { backpackSummary, addItem } from '../loot.js?v=alchemy-consolidated-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
 import { createBattleView } from '../ui/battle-view.js?v=rare-label-1';
@@ -26,7 +26,7 @@ import { hasGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=astraea-1';
-import { showReturnNotices } from '../ui/return-notices.js?v=inheritance-trial-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=champion-combat-2';
 import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=observed-actions-1';
 
@@ -36,7 +36,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=alchemy-consolidated-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=current-battle-2';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=observed-actions-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=champion-combat-2';
 import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=current-battle-2';
 
 const view = document.getElementById('view');

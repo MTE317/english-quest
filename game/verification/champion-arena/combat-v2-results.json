@@ -1,0 +1,2729 @@
+{
+  "masterSha256": "c4490504eb91c43a7286c75ef13b2860bfbe896f55f09a1830d34956b3df8910",
+  "conditions": {
+    "accuracy": 1,
+    "currentBattleEngine": true,
+    "naturalCampaign": false,
+    "gear": "same-star legal fixture, AP observed median through Lv70",
+    "inventory": "starter-budget",
+    "stages": "see measure.mjs",
+    "observation": "spendEnemySkill, exact names and stats excluded"
+  },
+  "isolatedActionDefinitions": 53,
+  "totalFights": 1776,
+  "runs": [
+    {
+      "name": "baseline",
+      "seed": 61226,
+      "fights": 192,
+      "rows": [
+        {
+          "star": 1,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 65.8,
+          "rounds": 11.8,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 1,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 55.9,
+          "rounds": 9.8,
+          "target": [
+            80,
+            95
+          ]
+        },
+        {
+          "star": 2,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 77,
+          "rounds": 14,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 2,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 69.5,
+          "rounds": 12.5,
+          "target": [
+            80,
+            95
+          ]
+        },
+        {
+          "star": 3,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 4,
+          "timeouts": 0,
+          "questions": 66.3,
+          "rounds": 12.8,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 3,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 57.9,
+          "rounds": 10.4,
+          "target": [
+            80,
+            95
+          ]
+        },
+        {
+          "star": 4,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 72.5,
+          "rounds": 13.8,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 4,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 66.1,
+          "rounds": 12.3,
+          "target": [
+            80,
+            95
+          ]
+        },
+        {
+          "star": 5,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 5,
+          "timeouts": 0,
+          "questions": 69.8,
+          "rounds": 13.8,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 5,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 67.3,
+          "rounds": 11.8,
+          "target": [
+            80,
+            95
+          ]
+        },
+        {
+          "star": 6,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 94.8,
+          "rounds": 17.4,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 6,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 74.8,
+          "rounds": 13.6,
+          "target": [
+            80,
+            95
+          ]
+        },
+        {
+          "star": 7,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 99.3,
+          "rounds": 17.5,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 7,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 88.5,
+          "rounds": 15.5,
+          "target": [
+            80,
+            95
+          ]
+        },
+        {
+          "star": 8,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 6,
+          "timeouts": 0,
+          "questions": 100.4,
+          "rounds": 18.6,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 8,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 91.5,
+          "rounds": 15.9,
+          "target": [
+            80,
+            95
+          ]
+        },
+        {
+          "star": 9,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 83.1,
+          "rounds": 14.9,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 9,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 69.5,
+          "rounds": 11.9,
+          "target": [
+            80,
+            95
+          ]
+        },
+        {
+          "star": 10,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 134.4,
+          "rounds": 23.1,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 10,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 114.4,
+          "rounds": 20.1,
+          "target": [
+            80,
+            95
+          ]
+        },
+        {
+          "star": 11,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 5,
+          "timeouts": 0,
+          "questions": 118.6,
+          "rounds": 21.9,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 11,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 116.1,
+          "rounds": 20.1,
+          "target": [
+            80,
+            95
+          ]
+        },
+        {
+          "star": 12,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 117.3,
+          "rounds": 20.5,
+          "target": [
+            50,
+            70
+          ]
+        },
+        {
+          "star": 12,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 111.8,
+          "rounds": 19.6,
+          "target": [
+            80,
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pilot",
+      "seed": 61226,
+      "fights": 288,
+      "rows": [
+        {
+          "star": 1,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 71.5,
+          "rounds": 13.8,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 1,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 62.9,
+          "rounds": 11.1,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 1,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 2,
+          "timeouts": 0,
+          "questions": 59.8,
+          "rounds": 13,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 2,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 5,
+          "timeouts": 0,
+          "questions": 73.6,
+          "rounds": 14.5,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 2,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 71.4,
+          "rounds": 13.3,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 2,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 67.4,
+          "rounds": 14.5,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 3,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 4,
+          "timeouts": 0,
+          "questions": 65.3,
+          "rounds": 12.8,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 3,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 64.5,
+          "rounds": 12.1,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 3,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 64.4,
+          "rounds": 13.5,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 4,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 63.3,
+          "rounds": 13.4,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 4,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 65.1,
+          "rounds": 11.9,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 4,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 2,
+          "timeouts": 0,
+          "questions": 64.8,
+          "rounds": 14.3,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 5,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 5,
+          "timeouts": 0,
+          "questions": 103.5,
+          "rounds": 19,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 5,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 96.4,
+          "rounds": 17.5,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 5,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 67.5,
+          "rounds": 13.8,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 6,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 6,
+          "timeouts": 0,
+          "questions": 80.6,
+          "rounds": 15.3,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 6,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 70.1,
+          "rounds": 12.3,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 6,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 2,
+          "timeouts": 0,
+          "questions": 70.6,
+          "rounds": 13.8,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 7,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 79,
+          "rounds": 15.9,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 7,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 5,
+          "timeouts": 0,
+          "questions": 75.5,
+          "rounds": 14.5,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 7,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 68.5,
+          "rounds": 14.8,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 8,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 110.1,
+          "rounds": 21.4,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 8,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 5,
+          "timeouts": 0,
+          "questions": 125,
+          "rounds": 23,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 8,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 2,
+          "timeouts": 0,
+          "questions": 108.8,
+          "rounds": 20.6,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 9,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 97.5,
+          "rounds": 18,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 9,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 90.4,
+          "rounds": 16.3,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 9,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 97.1,
+          "rounds": 18.8,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 10,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 112.1,
+          "rounds": 19.3,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 0
+        },
+        {
+          "star": 10,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 97.6,
+          "rounds": 16.8,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 0
+        },
+        {
+          "star": 10,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 134,
+          "rounds": 23.8,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 0
+        },
+        {
+          "star": 11,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 109.1,
+          "rounds": 20.5,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 11,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 112.6,
+          "rounds": 19.9,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 11,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 93.4,
+          "rounds": 18.6,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 3
+        },
+        {
+          "star": 12,
+          "stage": "enchanted",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 100,
+          "rounds": 17.5,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 7
+        },
+        {
+          "star": 12,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 92.4,
+          "rounds": 16,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 12,
+          "stage": "strengthened",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 112.4,
+          "rounds": 19.4,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        }
+      ]
+    },
+    {
+      "name": "revised",
+      "seed": 61227,
+      "fights": 432,
+      "rows": [
+        {
+          "star": 1,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 12,
+          "timeouts": 0,
+          "questions": 71.3,
+          "rounds": 13,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 1,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 12,
+          "timeouts": 0,
+          "questions": 67.6,
+          "rounds": 11.8,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 1,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 1,
+          "timeouts": 0,
+          "questions": 58.4,
+          "rounds": 13.2,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 2,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 72.6,
+          "rounds": 15.1,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 2,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 10,
+          "timeouts": 0,
+          "questions": 69.6,
+          "rounds": 13.7,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 2,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 2,
+          "timeouts": 0,
+          "questions": 71.6,
+          "rounds": 15.1,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 3,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 65.9,
+          "rounds": 12.8,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 3,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 11,
+          "timeouts": 0,
+          "questions": 60.3,
+          "rounds": 10.9,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 3,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 2,
+          "timeouts": 0,
+          "questions": 64.1,
+          "rounds": 13.1,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 4,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 9,
+          "timeouts": 0,
+          "questions": 63.5,
+          "rounds": 12.6,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 4,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 10,
+          "timeouts": 0,
+          "questions": 61.9,
+          "rounds": 11.8,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 4,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 59.7,
+          "rounds": 13.3,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 5,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 6,
+          "timeouts": 0,
+          "questions": 86,
+          "rounds": 16.4,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 5,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 11,
+          "timeouts": 0,
+          "questions": 80.7,
+          "rounds": 14.3,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 5,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 73.6,
+          "rounds": 14.8,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 6,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 10,
+          "timeouts": 0,
+          "questions": 84.9,
+          "rounds": 15.5,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 6,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 12,
+          "timeouts": 0,
+          "questions": 74.8,
+          "rounds": 13.3,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 6,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 2,
+          "timeouts": 0,
+          "questions": 74.3,
+          "rounds": 15,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 7,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 75.4,
+          "rounds": 14.8,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 7,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 10,
+          "timeouts": 0,
+          "questions": 82.8,
+          "rounds": 15.4,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 7,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 67.8,
+          "rounds": 14,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 8,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 117.6,
+          "rounds": 22.3,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 8,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 12,
+          "timeouts": 0,
+          "questions": 115.6,
+          "rounds": 20.3,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 8,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 97.8,
+          "rounds": 19,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 9,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 93.9,
+          "rounds": 17.4,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 9,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 88.7,
+          "rounds": 16.2,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 9,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 77.6,
+          "rounds": 15.8,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 10,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 11,
+          "timeouts": 0,
+          "questions": 112.7,
+          "rounds": 19.5,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 10,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 10,
+          "timeouts": 0,
+          "questions": 99.2,
+          "rounds": 17.6,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 10,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 85.8,
+          "rounds": 16.3,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 11,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 111.2,
+          "rounds": 20.4,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 10
+        },
+        {
+          "star": 11,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 11,
+          "timeouts": 0,
+          "questions": 107.8,
+          "rounds": 19.1,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 11,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 1,
+          "timeouts": 0,
+          "questions": 96.7,
+          "rounds": 19.1,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 3
+        },
+        {
+          "star": 12,
+          "stage": "enchanted",
+          "n": 12,
+          "wins": 12,
+          "timeouts": 0,
+          "questions": 121.4,
+          "rounds": 21.3,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 11
+        },
+        {
+          "star": 12,
+          "stage": "optimized",
+          "n": 12,
+          "wins": 12,
+          "timeouts": 0,
+          "questions": 107.3,
+          "rounds": 18.6,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 12,
+          "stage": "strengthened",
+          "n": 12,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 117.3,
+          "rounds": 21.2,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 12,
+          "completeSignatureBattles": 5
+        }
+      ]
+    },
+    {
+      "name": "final",
+      "seed": 61228,
+      "fights": 576,
+      "rows": [
+        {
+          "star": 1,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 11,
+          "timeouts": 0,
+          "questions": 75.3,
+          "rounds": 14.9,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 1,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 16,
+          "timeouts": 0,
+          "questions": 73.4,
+          "rounds": 13.2,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 1,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 52.1,
+          "rounds": 11.9,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 2,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 11,
+          "timeouts": 0,
+          "questions": 71.3,
+          "rounds": 14.4,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 2,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 16,
+          "timeouts": 0,
+          "questions": 66.8,
+          "rounds": 12.7,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 2,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 69.9,
+          "rounds": 15,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 3,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 14,
+          "timeouts": 0,
+          "questions": 69.9,
+          "rounds": 13.1,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 3,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 15,
+          "timeouts": 0,
+          "questions": 60.1,
+          "rounds": 11,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 15
+        },
+        {
+          "star": 3,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 2,
+          "timeouts": 0,
+          "questions": 57.2,
+          "rounds": 11.8,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 15
+        },
+        {
+          "star": 4,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 9,
+          "timeouts": 0,
+          "questions": 60.2,
+          "rounds": 12.6,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 4,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 16,
+          "timeouts": 0,
+          "questions": 63.8,
+          "rounds": 11.7,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 4,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 1,
+          "timeouts": 0,
+          "questions": 53.5,
+          "rounds": 11.9,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 5,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 10,
+          "timeouts": 0,
+          "questions": 88.1,
+          "rounds": 16.6,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 5,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 16,
+          "timeouts": 0,
+          "questions": 83.3,
+          "rounds": 14.7,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 5,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 68.2,
+          "rounds": 13.9,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 6,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 12,
+          "timeouts": 0,
+          "questions": 87.4,
+          "rounds": 16.2,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 6,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 16,
+          "timeouts": 0,
+          "questions": 83.8,
+          "rounds": 14.9,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 6,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 1,
+          "timeouts": 0,
+          "questions": 65,
+          "rounds": 13.8,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 7,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 9,
+          "timeouts": 0,
+          "questions": 75.6,
+          "rounds": 14.6,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 7,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 13,
+          "timeouts": 0,
+          "questions": 78.3,
+          "rounds": 14.6,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 7,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 70.6,
+          "rounds": 15,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 8,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 6,
+          "timeouts": 0,
+          "questions": 110.7,
+          "rounds": 21.4,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 8,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 15,
+          "timeouts": 0,
+          "questions": 109.6,
+          "rounds": 19.9,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 8,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 101.9,
+          "rounds": 19.9,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 9,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 11,
+          "timeouts": 0,
+          "questions": 96.3,
+          "rounds": 17.9,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 9,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 16,
+          "timeouts": 0,
+          "questions": 91.9,
+          "rounds": 16.4,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 9,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 75.3,
+          "rounds": 15.3,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 10,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 13,
+          "timeouts": 0,
+          "questions": 117.9,
+          "rounds": 21.1,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 10,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 16,
+          "timeouts": 0,
+          "questions": 109.3,
+          "rounds": 19.1,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 10,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 1,
+          "timeouts": 0,
+          "questions": 77.9,
+          "rounds": 15.4,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 11,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 11,
+          "timeouts": 0,
+          "questions": 115.8,
+          "rounds": 21.1,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 15
+        },
+        {
+          "star": 11,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 16,
+          "timeouts": 0,
+          "questions": 113.3,
+          "rounds": 19.6,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 16
+        },
+        {
+          "star": 11,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 4,
+          "timeouts": 0,
+          "questions": 102.4,
+          "rounds": 19.6,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 12,
+          "stage": "enchanted",
+          "n": 16,
+          "wins": 10,
+          "timeouts": 0,
+          "questions": 116.6,
+          "rounds": 21,
+          "target": [
+            50,
+            70
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 12
+        },
+        {
+          "star": 12,
+          "stage": "optimized",
+          "n": 16,
+          "wins": 14,
+          "timeouts": 0,
+          "questions": 119,
+          "rounds": 20.9,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 15
+        },
+        {
+          "star": 12,
+          "stage": "strengthened",
+          "n": 16,
+          "wins": 2,
+          "timeouts": 0,
+          "questions": 94.3,
+          "rounds": 17.8,
+          "target": [
+            20,
+            40
+          ],
+          "signatureBattles": 16,
+          "completeSignatureBattles": 6
+        }
+      ]
+    },
+    {
+      "name": "alternate",
+      "seed": 61228,
+      "fights": 96,
+      "rows": [
+        {
+          "star": 1,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 72.8,
+          "rounds": 12.8,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 2,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 61.5,
+          "rounds": 11.3,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 3,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 65.4,
+          "rounds": 11.8,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 4,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 6,
+          "timeouts": 0,
+          "questions": 69.1,
+          "rounds": 12.9,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 5,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 68.6,
+          "rounds": 12.1,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 6,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 78.8,
+          "rounds": 13.8,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 7,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 90.6,
+          "rounds": 16.9,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 8,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 103,
+          "rounds": 17.8,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 9,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 75.1,
+          "rounds": 13.1,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 10,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 101.9,
+          "rounds": 17.5,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 11,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 7,
+          "timeouts": 0,
+          "questions": 95.4,
+          "rounds": 16.9,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 8
+        },
+        {
+          "star": 12,
+          "stage": "optimized",
+          "n": 8,
+          "wins": 8,
+          "timeouts": 0,
+          "questions": 131.5,
+          "rounds": 22.4,
+          "target": [
+            80,
+            95
+          ],
+          "partyMode": "alternate",
+          "signatureBattles": 8,
+          "completeSignatureBattles": 7
+        }
+      ]
+    },
+    {
+      "name": "entry",
+      "seed": 61228,
+      "fights": 144,
+      "rows": [
+        {
+          "star": 1,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 38.7,
+          "rounds": 9,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 1,
+          "stage": "standard",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 51.2,
+          "rounds": 12.2,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 2,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 42.8,
+          "rounds": 10,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 2,
+          "stage": "standard",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 61.5,
+          "rounds": 13.3,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 3,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 51.2,
+          "rounds": 11.3,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 3,
+          "stage": "standard",
+          "n": 6,
+          "wins": 1,
+          "timeouts": 0,
+          "questions": 67.5,
+          "rounds": 14.7,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 4,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 41,
+          "rounds": 9.7,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 4,
+          "stage": "standard",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 54.5,
+          "rounds": 11.8,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 5,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 58.3,
+          "rounds": 11.7,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 5,
+          "stage": "standard",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 53.2,
+          "rounds": 11,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 6,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 47.2,
+          "rounds": 10.2,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 6,
+          "stage": "standard",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 61.2,
+          "rounds": 13.5,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 7,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 58.7,
+          "rounds": 12,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 7,
+          "stage": "standard",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 73.7,
+          "rounds": 15.3,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 8,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 74.2,
+          "rounds": 14.8,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 5,
+          "completeSignatureBattles": 5
+        },
+        {
+          "star": 8,
+          "stage": "standard",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 101.2,
+          "rounds": 19.8,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 9,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 59.8,
+          "rounds": 12,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 9,
+          "stage": "standard",
+          "n": 6,
+          "wins": 1,
+          "timeouts": 0,
+          "questions": 81.8,
+          "rounds": 15.3,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 10,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 58.3,
+          "rounds": 11.7,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 10,
+          "stage": "standard",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 83.7,
+          "rounds": 16.2,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 6
+        },
+        {
+          "star": 11,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 78.8,
+          "rounds": 15.5,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 0
+        },
+        {
+          "star": 11,
+          "stage": "standard",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 98,
+          "rounds": 20,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 3
+        },
+        {
+          "star": 12,
+          "stage": "entry",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 82.5,
+          "rounds": 15.7,
+          "target": [
+            0,
+            5
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 0
+        },
+        {
+          "star": 12,
+          "stage": "standard",
+          "n": 6,
+          "wins": 0,
+          "timeouts": 0,
+          "questions": 74.2,
+          "rounds": 14.3,
+          "target": [
+            5,
+            15
+          ],
+          "signatureBattles": 6,
+          "completeSignatureBattles": 0
+        }
+      ]
+    },
+    {
+      "name": "current-main-observed-actions",
+      "seed": 61229,
+      "fights": 48,
+      "rows": [
+        {
+          "star": 1,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 70.3,
+          "rounds": 13.8,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        },
+        {
+          "star": 2,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 4,
+          "timeouts": 0,
+          "questions": 72.8,
+          "rounds": 13.8,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        },
+        {
+          "star": 3,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 4,
+          "timeouts": 0,
+          "questions": 62.5,
+          "rounds": 11,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        },
+        {
+          "star": 4,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 2,
+          "timeouts": 0,
+          "questions": 58.8,
+          "rounds": 12.3,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        },
+        {
+          "star": 5,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 4,
+          "timeouts": 0,
+          "questions": 83.5,
+          "rounds": 14.5,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        },
+        {
+          "star": 6,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 4,
+          "timeouts": 0,
+          "questions": 88,
+          "rounds": 15.5,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        },
+        {
+          "star": 7,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 79.5,
+          "rounds": 15,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        },
+        {
+          "star": 8,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 102.5,
+          "rounds": 18.3,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        },
+        {
+          "star": 9,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 4,
+          "timeouts": 0,
+          "questions": 92,
+          "rounds": 16.3,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        },
+        {
+          "star": 10,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 3,
+          "timeouts": 0,
+          "questions": 105.5,
+          "rounds": 18.8,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        },
+        {
+          "star": 11,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 4,
+          "timeouts": 0,
+          "questions": 114.3,
+          "rounds": 20.3,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        },
+        {
+          "star": 12,
+          "stage": "optimized",
+          "n": 4,
+          "wins": 4,
+          "timeouts": 0,
+          "questions": 119.3,
+          "rounds": 20.5,
+          "target": [
+            80,
+            95
+          ],
+          "signatureBattles": 4,
+          "completeSignatureBattles": 4
+        }
+      ]
+    }
+  ]
+}

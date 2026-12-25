@@ -5,10 +5,10 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { baseStat, STAT_LABEL } from '../character.js?v=retired-runtime-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=inheritance-trial-1';
+import { loadGameData } from '../gamedata.js?v=champion-combat-2';
 import { GameSession } from '../save.js?v=observed-actions-1';
 import { normalizeSessionGame } from '../game-state.js?v=alchemy-consolidated-1';
-import { seededRng } from '../dungeon.js?v=observed-actions-1';
+import { seededRng } from '../dungeon.js?v=champion-combat-2';
 import {
   calendarOf,
 } from '../town.js?v=alchemy-consolidated-1';
@@ -27,7 +27,7 @@ import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=observed-actions-1';
-import { showReturnNotices } from '../ui/return-notices.js?v=inheritance-trial-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=champion-combat-2';
 import { recoverTownParty } from '../town-recovery.js?v=retired-runtime-1';
 import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
 

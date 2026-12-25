@@ -4,7 +4,7 @@ import {horizonAllowance} from '../horizon-skill-refresh.js?v=retired-runtime-1'
 import {assertExpeditionWeight} from '../equipment-weight.js?v=gear12-1';
 import {activeOnHitStacking} from '../on-hit-status.js?v=status-after-mnd-1';
 import {recoverTownParty} from '../town-recovery.js?v=retired-runtime-1';
-import {loadGameData} from '../gamedata.js?v=inheritance-trial-1';
+import {loadGameData} from '../gamedata.js?v=champion-combat-2';
 import {loadJson} from '../data.js?v=skill-growth-2';
 import {loadLearningCatalog} from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import {Scheduler} from '../srs.js?v=adventure-learning-1';
@@ -19,10 +19,10 @@ import {el,render} from '../dom.js?v=skill-growth-2';
 import {setSceneMusic} from '../battle-music.js?v=battle-evade-1';
 import {installGameShell} from '../ui/game-shell.js?v=study-journal-1';
 import {recordMonsterDefeats} from '../monster-knowledge.js?v=observed-actions-1';
-import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_NAME,INHERITANCE_GATE_VERSION,inheritanceCanChallenge,settleJobArenaVictory,newlyAvailableArenaTiers} from '../arena-jobs.js?v=inheritance-trial-1';
+import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_NAME,INHERITANCE_GATE_VERSION,inheritanceCanChallenge,settleJobArenaVictory,newlyAvailableArenaTiers} from '../arena-jobs.js?v=champion-combat-2';
 
-import {CHAMPION_ARENA_VERSION,championTier,championCanChallenge,settleChampionVictory,activeArenaTier,arenaRunAction} from '../arena-champions.js?v=inheritance-trial-1';
-import {arenaMenu} from '../ui/arena-menu.js?v=inheritance-trial-1';
+import {CHAMPION_ARENA_VERSION,championTier,championCanChallenge,settleChampionVictory,activeArenaTier,arenaRunAction} from '../arena-champions.js?v=champion-combat-2';
+import {arenaMenu} from '../ui/arena-menu.js?v=champion-combat-2';
 import {enableArenaFlee,settleArenaFlee} from '../arena-retreat.js';
 
 const view=document.getElementById('view');

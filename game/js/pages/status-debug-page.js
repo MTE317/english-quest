@@ -1,11 +1,11 @@
-import { loadGameData } from '../gamedata.js?v=inheritance-trial-1';
+import { loadGameData } from '../gamedata.js?v=champion-combat-2';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, loadSettings } from '../storage.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=observed-actions-1';
 import { normalizeGame } from '../game-state.js?v=alchemy-consolidated-1';
-import { allowedDungeons } from '../dungeon.js?v=observed-actions-1';
+import { allowedDungeons } from '../dungeon.js?v=champion-combat-2';
 import { createBattleView } from '../ui/battle-view.js?v=rare-label-1';
 import { createStatusDebugSession } from '../debug-status.js?v=observed-actions-1';
 import { stopSpeech } from '../speech.js?v=battle-evade-1';
