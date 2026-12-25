@@ -46,7 +46,7 @@ test('闘技場v2の5種族・弱点数・全状態異常の有効数と実戦�
     assert.equal(data.monsters.has('job_trial_'+(i+1)),false);
   }
   assert.equal(types.size,5);
-  assert.equal(catalogMonsters(data).filter(m=>m.arenaOnly).length,5);
+  assert.equal(catalogMonsters(data).filter(m=>m.arenaKind==='jobs').length,5);
 });
 
 test('闘技場v2ローダーは不完全な相性・旧プロファイル・重複種族・不正な予告を拒否する',()=>{

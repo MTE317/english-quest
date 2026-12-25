@@ -9,7 +9,7 @@ import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups 
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js?v=astraea-1';
 import { expeditionBattleAp } from '../battle.js?v=retired-runtime-1';
 import { affinityView } from './enemy-affinity-view.js?v=current-battle-2';
-import { monsterSpriteUrl } from './enemy-sprite.js?v=astraea-1';
+import { monsterSpriteUrl } from './enemy-sprite.js?v=champion-arena-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 
@@ -145,7 +145,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
         count>=1&&!normal.length?note('旧行動データの通常攻撃属性を表示。'):null),
       section('属性相性',affinityView(data,groups,known.elements,'element'),known.elements?null:locked('elements')),
       section('状態異常相性',known.statuses?affinityView(data,statusGroups,true,'status'):locked('statuses')),
-      monster.arenaOnly ? section('討伐報酬', note('初回勝利によるジョブ解放のみ')) : section('討伐報酬',
+      monster.arenaOnly ? section('討伐報酬', note(monster.arenaKind==='champion'?'初回勝利報酬のみ（再戦報酬なし）':'初回勝利によるジョブ解放のみ')) : section('討伐報酬',
         !known.stats ? locked('stats') : exp != null || reward || battleAp != null
           ? pairs([['基礎経験値', exp ?? '—'], battleAp != null ? ['戦闘AP', battleAp] : ['基礎AP', reward?.ap ?? '—']])
           : note('基礎報酬の記録なし'),
