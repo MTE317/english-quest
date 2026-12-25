@@ -456,8 +456,10 @@ function recoveryButtons(result, { returnBelowExits = false } = {}) {
     for (const child of choices.children) child.setAttribute('aria-pressed', String(child.dataset.items === String(value)));
   };
   for (const value of [true, false]) {
-    choices.append(button(value ? '道具を使用' : '道具を未使用', () => choose(value),
-      { 'data-items': String(value), 'aria-pressed': String(value === useItems) }));
+    const label = value ? '道具を使用' : '道具を未使用';
+    // The visual checkmark is decorative; the pressed state is announced separately.
+    choices.append(button(label, () => choose(value),
+      { 'data-items': String(value), 'aria-label': label, 'aria-pressed': String(value === useItems) }));
   }
   const controls = el('section', { class: 'ex-recover ex-stack' }, choices,
     button('おまかせ回復', event => {
