@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {CHAMPION_TIERS,CHAMPION_ARENA_VERSION,championCanChallenge,championCleared,installChampionArena,grantChampionVictory,activeArenaTier,arenaRunAction,settleChampionVictory} from '../js/arena-champions.js';
-import {JOB_ARENA_TIERS,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,grantArenaJobs,arenaCanChallenge} from '../js/arena-jobs.js';
+import {JOB_ARENA_TIERS,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,grantArenaJobs,inheritanceCanChallenge} from '../js/arena-jobs.js';
 import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js';
 import {GameSession,BattleSettlementSaveError} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
@@ -52,13 +52,13 @@ test('全12階級は地域の最終ボスのみで独立解放、ジョブ解放
     for(const id of Object.keys(reward.materials))assert.ok(g.discoveredMaterials[id]);
   }
   assert.equal(g.unlockedJobs.length,jobCount);assert.ok(g.gold>gold);
-  assert.equal(arenaCanChallenge(g,JOB_ARENA_TIERS[1].id),false);
+  assert.equal(inheritanceCanChallenge(g,JOB_ARENA_TIERS[1].id),false);
   g.cleared[JOB_ARENA_TIERS[0].gateSiteId]=1;
   grantArenaJobs(data,g,JOB_ARENA_TIERS[0].id);
   normalizeGame(data,g);
   assert.equal(Object.keys(g.championArenaClears).length,12);
   g.cleared[JOB_ARENA_TIERS[1].gateSiteId]=1;
-  assert.ok(arenaCanChallenge(g,JOB_ARENA_TIERS[1].id));
+  assert.ok(inheritanceCanChallenge(g,JOB_ARENA_TIERS[1].id));
 });
 
 test('公開マスターは専用敵12体、別々の12枚の透過画像、行動と同★補正を持つ',()=>{

@@ -1,4 +1,3 @@
-import {grantFixtureArenaJobs} from '../verification/job-arena/fixtures.mjs';
 import { supplyJobMaterials } from '../verification/job-material-fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +7,7 @@ import { makeGear, equipRecommended, canEquip, SLOTS, computeStats, equipmentAtt
 import { changeJob, learnAndEquipSkill, skillWeaponBlock } from '../js/growth.js';
 import { equipmentStatChanges } from '../js/equipment-picker-model.js';
 import { equipmentWeight } from '../js/equipment-weight.js';
-import { JOB_ARENA_TIERS } from '../js/arena-jobs.js';
+import { grantArenaJobs, JOB_ARENA_TIERS } from '../js/arena-jobs.js';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { realGameData } from './helpers.js';
 
@@ -74,7 +73,7 @@ test('転職後に現職スキルを優先すると所持済みの対応武器�
   const bounty = live.skills.get('V2-bounty_hunter-A02');
   learnAndEquipSkill(live, member, thief.id);
   for (const tier of JOB_ARENA_TIERS) {
-    grantFixtureArenaJobs(live, game, tier.id);
+    grantArenaJobs(live, game, tier.id);
     if (tier.jobs.includes('bounty_hunter')) break;
   }
   supplyJobMaterials(live, game, 0, 'bounty_hunter');

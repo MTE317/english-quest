@@ -1,4 +1,3 @@
-import {grantFixtureArenaJobs} from '../job-arena/fixtures.mjs';
 // Seed-paired comparisons. Neither arm rewrites a production file.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,7 +10,7 @@ import {makeEnemy,createBattle} from '../../js/battle.js';
 import {maxHp,maxMp} from '../../js/character.js';
 import {activeWorldEnemyCombatRules} from '../../js/dungeon.js';
 import {pinEnemyStatPreview,encounterStatsForRun} from '../../js/encounter-stat-preview.js';
-import {JOB_ARENA_TIERS} from '../../js/arena-jobs.js';
+import {JOB_ARENA_TIERS,grantArenaJobs} from '../../js/arena-jobs.js';
 import {availableJobs} from '../../js/growth.js';
 const [indexArg='0',shardsArg='1',iterationsArg='4',salt='screen',...sources]=process.argv.slice(2);
 const [index,shards,iterations]=[indexArg,shardsArg,iterationsArg].map(Number);
@@ -58,7 +57,7 @@ function parties(star,stage,arena){
   if(!fixtures.has(key+arena)){
     const p=profiles.find(p=>p.star===star&&p.id===stage);
     const {game}=fixture(d,p,{supplies:'shop'});
-    if(arena)for(const tier of JOB_ARENA_TIERS.slice(0,star-1))grantFixtureArenaJobs(d,game,tier.id);
+    if(arena)for(const tier of JOB_ARENA_TIERS.slice(0,star-1))grantArenaJobs(d,game,tier.id);
     assert(legal(game),'fixture contains locked job');
     fixtures.set(key+arena,{game,profile:'standard',composition:'balanced',partySeed:null,fixture:true});
   }

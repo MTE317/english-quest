@@ -66,8 +66,7 @@ for(const tier of JOB_ARENA_TIERS){
     const trials=prepare(g,jobs).slice(cohort===1?0:2,cohort===1?2:4);
     for(const [j,{draft,learned,gold,ap:spent}] of trials.entries()){
       const next=JOB_ARENA_TIERS[tier.rank]??tier;
-      if(!arenaCanChallenge(g,next.id))continue;
-      assert(arenaCanChallenge(draft,next.id));
+      assert(arenaCanChallenge(g,next.id)&&arenaCanChallenge(draft,next.id));
       const alt=seedFor(seed,'after',j);
       const control=fight(structuredClone(g),next,alt,p.profile);
       const changed=fight(draft,next,alt,p.profile);

@@ -4,7 +4,7 @@ import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
-import {JOB_ARENA_TIERS,JOB_ARENA_NAME,arenaCanChallenge,arenaGateStatus,grantArenaJobs,newlyAvailableArenaTiers,pendingArenaUnlockTiers,queueArenaUnlockNotice,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION} from '../js/arena-jobs.js';
+import {JOB_ARENA_TIERS,JOB_ARENA_NAME,inheritanceCanChallenge,arenaGateStatus,settleJobArenaVictory,grantArenaJobs,INHERITANCE_GATE_VERSION,newlyAvailableArenaTiers,pendingArenaUnlockTiers,queueArenaUnlockNotice,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION} from '../js/arena-jobs.js';
 import {startRun,startNextBattle,chooseWorldBounty,afterBattle,flushPendingLoot,returnToTown,surveyWorldExit,chooseWorldExit} from '../js/dungeon.js';
 import {recoverTownParty} from '../js/town-recovery.js';
 const d=await loadLiveData();
@@ -39,20 +39,20 @@ test('継承の試練は指定5箇所の公開最終戦に結び付き、冒険�
 test('指定ダンジョンの討伐と前階級の両条件、他ボス・観測だけでは解放しない',()=>{
   const g=fresh();
   for(const t of tiers){
-    assert.equal(arenaCanChallenge(g,t.id),false);
-    assert.throws(()=>grantArenaJobs(d,g,t.id));
+    assert.equal(inheritanceCanChallenge(g,t.id),false);
+    assert.throws(()=>settleJobArenaVictory(d,g,{challenge:"arena",arenaTier:t.id,jobArenaVersion:JOB_ARENA_VERSION,jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,inheritanceGateVersion:INHERITANCE_GATE_VERSION,battlesDone:1,battle:null,snapshot:structuredClone(g)}));
     const other=d.worldRoutes.nodes.find(n=>n.rank===t.rank&&n.id!==t.gateSiteId&&n.fixedBattles?.[n.battles]?.boss);
     if(other)g.cleared[other.id]=1;
   }
   (g.catalog??={}).defeats??={};
   for(const t of tiers)g.catalog.defeats[t.gateBossId]=1;
-  assert.ok(tiers.every(t=>!arenaCanChallenge(g,t.id)));
+  assert.ok(tiers.every(t=>!inheritanceCanChallenge(g,t.id)));
   for(const t of [...tiers].reverse())g.cleared[t.gateSiteId]=1;
-  assert.deepEqual(tiers.map(t=>arenaCanChallenge(g,t.id)),[true,false,false,false,false]);
+  assert.deepEqual(tiers.map(t=>inheritanceCanChallenge(g,t.id)),[true,false,false,false,false]);
   for(const [i,t] of tiers.entries()){
     const before=structuredClone(g);
-    assert.ok(arenaCanChallenge(g,t.id));
-    assert.equal(grantArenaJobs(d,g,t.id).length,i===4?6:9);
+    assert.ok(inheritanceCanChallenge(g,t.id));
+    assert.equal(settleJobArenaVictory(d,g,{challenge:"arena",arenaTier:t.id,jobArenaVersion:JOB_ARENA_VERSION,jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,inheritanceGateVersion:INHERITANCE_GATE_VERSION,battlesDone:1,battle:null,snapshot:before}).length,i===4?6:9);
     assert.deepEqual(newlyAvailableArenaTiers(g,before).map(t=>t.id),tiers.slice(i+1,i+2).map(t=>t.id));
     assert.deepEqual(grantArenaJobs(d,g,t.id),[]);
   }
@@ -62,14 +62,15 @@ test('既存制覇・解放済みジョブは維持し、開始済みの旧条�
   const g=fresh(),t=tiers[0];
   g.jobArenaClears={[t.id]:1};
   normalizeGame(d,g);
-  assert.ok(arenaCanChallenge(g,t.id));assert.ok(t.jobs.every(id=>g.unlockedJobs.includes(id)));
-  assert.equal(arenaCanChallenge(g,tiers[1].id),false);
+  assert.ok(inheritanceCanChallenge(g,t.id));assert.ok(t.jobs.every(id=>g.unlockedJobs.includes(id)));
+  assert.equal(inheritanceCanChallenge(g,tiers[1].id),false);
   const x=fresh(),r={challenge:'arena',arenaTier:t.id,jobArenaVersion:JOB_ARENA_VERSION,jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,battlesDone:1,battle:null};
   for(const invalid of [{...r,battlesDone:0},{...r,arenaTier:tiers[1].id},{...r,championArenaVersion:1},{...r,battle:{result:'win'}}])
-    assert.throws(()=>grantArenaJobs(d,x,t.id,{settledRun:invalid}));
-  assert.equal(grantArenaJobs(d,x,t.id,{settledRun:r}).length,9);
-  assert.ok(arenaCanChallenge(x,t.id));
-  assert.equal(arenaCanChallenge(x,tiers[1].id),false);
+    assert.throws(()=>settleJobArenaVictory(d,x,invalid));
+  assert.throws(()=>settleJobArenaVictory(d,x,{...r,inheritanceGateVersion:INHERITANCE_GATE_VERSION,snapshot:structuredClone(x)}));
+  assert.equal(settleJobArenaVictory(d,x,r).length,9);
+  assert.ok(inheritanceCanChallenge(x,t.id));
+  assert.equal(inheritanceCanChallenge(x,tiers[1].id),false);
 });
 
 function clear(s){
@@ -91,15 +92,15 @@ function clearFirstGate(s){
 }
 test('実遠征の最終戦・帰還精算・保存再読込だけで通知、取り消しや再通知は起きない',()=>{
   const storage=new MemoryStorage();let s=new GameSession({storage});s.startNew(fresh());const t=tiers[0];
-  clearFirstGate(s);assert.ok(arenaCanChallenge(s.game,t.id));assert.equal(s.game.pendingArenaUnlocks,undefined);
-  s.rollbackRun(g=>recoverTownParty(d,g));assert.equal(arenaCanChallenge(s.game,t.id),false);
+  clearFirstGate(s);assert.ok(inheritanceCanChallenge(s.game,t.id));assert.equal(s.game.pendingArenaUnlocks,undefined);
+  s.rollbackRun(g=>recoverTownParty(d,g));assert.equal(inheritanceCanChallenge(s.game,t.id),false);
   clearFirstGate(s);s=new GameSession({storage});assert.equal(s.game.pendingArenaUnlocks,undefined);
   const write=storage.setItem.bind(storage);storage.setItem=()=>{throw Error('test storage full');};
   assert.throws(()=>returnToTown(d,s),/保存できなかった/);
   assert.ok(s.run);assert.equal(s.game.pendingArenaUnlocks,undefined);
   storage.setItem=write;
   returnToTown(d,s);s=new GameSession({storage});
-  assert.equal(s.run,null);assert.ok(arenaCanChallenge(s.game,t.id));
+  assert.equal(s.run,null);assert.ok(inheritanceCanChallenge(s.game,t.id));
   assert.deepEqual(s.game.pendingArenaUnlocks,[t.id]);
   assert.deepEqual(pendingArenaUnlockTiers(s.game).map(x=>x.id),[t.id]);
   s.transactTown(g=>{delete g.pendingArenaUnlocks;});

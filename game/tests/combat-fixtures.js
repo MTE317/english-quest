@@ -1,11 +1,10 @@
-import {grantFixtureArenaJobs} from '../verification/job-arena/fixtures.mjs';
 // 旧商品技能を再導入せず、汎用戦闘エンジンの効果キーと装備の相互作用を検証する制御データ。
 // 実際の職業・120技能は jobs-master-* とデータ検証で別途検証する。
 import { readFileSync } from 'node:fs';
 import { parseCsv, splitList } from '../js/csv.js';
 import { createNewGame } from '../js/game-state.js';
 import { starterGearIds, makeGear } from '../js/character.js';
-import { arenaJobsActive, JOB_ARENA_TIERS } from '../js/arena-jobs.js';
+import { arenaJobsActive, grantArenaJobs, JOB_ARENA_TIERS } from '../js/arena-jobs.js';
 
 /** 戦闘エンジンの単体試験用。上級職は闘技場クリア済みの制御データとして作成する。
  * 旧来の初期装備・AP・技能状態を保つため、生成時のみテスト内のデータコピーを使う。
@@ -17,7 +16,7 @@ export function createCombatFixtureGame(data, specs, options) {
     JOB_ARENA_TIERS.findIndex(tier => tier.jobs.includes(spec.job))));
   if (highest < 0) return createNewGame(data, specs, options);
   const game = createNewGame({ ...data, arenaJobProgression: false }, specs, options);
-  for (const tier of JOB_ARENA_TIERS.slice(0, highest + 1)) grantFixtureArenaJobs(data, game, tier.id);
+  for (const tier of JOB_ARENA_TIERS.slice(0, highest + 1)) grantArenaJobs(data, game, tier.id);
   return game;
 }
 

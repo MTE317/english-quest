@@ -3,6 +3,7 @@
 export const JOB_ARENA_VERSION = 1;
 export const JOB_ARENA_BOSS_VERSION = 2;
 export const JOB_ARENA_NAME = '継承の試練';
+export const INHERITANCE_GATE_VERSION = 1;
 const gates = [
   ['map1_well','map1_well_keeper'],
   ['map2_stoneguard_pass','map2_pass_grondel'],
@@ -33,7 +34,13 @@ export function arenaGateStatus(game,id) {
   const previousCleared=tier.rank===1||arenaCleared(game,JOB_ARENA_TIERS[tier.rank-2].id);
   return {cleared,bossDefeated,previousCleared,available:cleared||(bossDefeated&&previousCleared)};
 }
+// Historical controlled comparisons use the original sequence-only predicate.
 export function arenaCanChallenge(game,id) {
+  const state=arenaGateStatus(game,id);
+  return Boolean(state&&(state.cleared||state.previousCleared));
+}
+// Player-facing admission additionally requires the designated adventure clear.
+export function inheritanceCanChallenge(game,id) {
   return arenaGateStatus(game,id)?.available===true;
 }
 // 同一遠征の確定勝利に限り、条件追加前に開始済みの挑戦もそのまま精算する。
@@ -41,10 +48,11 @@ function settledJobArenaRun(run,id) {
   return run?.challenge==='arena'&&run.jobArenaVersion===JOB_ARENA_VERSION&&run.championArenaVersion==null
     &&run.arenaTier===id&&run.battlesDone===1&&!run.battle&&['keep','settle'].includes(arenaBossRunAction(run));
 }
-export function grantArenaJobs(data,game,id,{settledRun=null}={}) {
+// Reward primitive retained for historic controlled fixtures. Live play only
+// invokes it through settleJobArenaVictory after validated admission and victory.
+export function grantArenaJobs(data,game,id) {
   const tier=arenaTier(id);
-  if(!arenaJobsActive(data)||!tier||(!arenaCanChallenge(game,id)&&
-    !(arenaGateStatus(game,id).previousCleared&&settledJobArenaRun(settledRun,id))))throw Error('この階級には挑戦できません。');
+  if(!arenaJobsActive(data)||!tier||!arenaCanChallenge(game,id))throw Error('この階級には挑戦できません。');
   if(arenaCleared(game,id))return [];
   if(tier.jobs.some(j=>!data.jobsById.has(j)||data.jobsById.get(j).skillsReady===false))throw Error('ジョブ報酬の設定が不正です。');
   const opened=new Set(game.unlockedJobs??[]);
@@ -53,10 +61,17 @@ export function grantArenaJobs(data,game,id,{settledRun=null}={}) {
   (game.jobArenaClears??={})[id]=1;
   return newly;
 }
+export function settleJobArenaVictory(data,game,run) {
+  const id=run?.arenaTier;
+  if(!arenaTier(id)||!settledJobArenaRun(run,id))throw Error('勝利記録がありません。');
+  if(run.inheritanceGateVersion!=null&&(run.inheritanceGateVersion!==INHERITANCE_GATE_VERSION||
+    !run.snapshot||!inheritanceCanChallenge(run.snapshot,id)))throw Error('この階級には挑戦できません。');
+  return grantArenaJobs(data,game,id);
+}
 // 帰還確定時の差分だけを通知対象とする。既存セーブの読込で通知を大量に出さない。
 export function newlyAvailableArenaTiers(game,before) {
   if(!before)return [];
-  return JOB_ARENA_TIERS.filter(t=>!arenaCleared(game,t.id)&&arenaCanChallenge(game,t.id)&&!arenaCanChallenge(before,t.id));
+  return JOB_ARENA_TIERS.filter(t=>!arenaCleared(game,t.id)&&inheritanceCanChallenge(game,t.id)&&!inheritanceCanChallenge(before,t.id));
 }
 export function queueArenaUnlockNotice(data,game,before) {
   if(!arenaJobsActive(data))return;
@@ -65,7 +80,7 @@ export function queueArenaUnlockNotice(data,game,before) {
 }
 export function pendingArenaUnlockTiers(game) {
   const pending=Array.isArray(game?.pendingArenaUnlocks)?game.pendingArenaUnlocks:[];
-  return JOB_ARENA_TIERS.filter(t=>pending.includes(t.id)&&!arenaCleared(game,t.id)&&arenaCanChallenge(game,t.id));
+  return JOB_ARENA_TIERS.filter(t=>pending.includes(t.id)&&!arenaCleared(game,t.id)&&inheritanceCanChallenge(game,t.id));
 }
 export function migrateArenaJobs(data,game) {
   if(!arenaJobsActive(data))return;

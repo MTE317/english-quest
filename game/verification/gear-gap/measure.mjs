@@ -1,4 +1,3 @@
-import {grantFixtureArenaJobs} from '../job-arena/fixtures.mjs';
 // Single battles against published formations. No simulated damage modifiers.
 import assert from 'node:assert/strict';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
@@ -9,7 +8,7 @@ import {activeWorldEnemyCombatRules} from '../../js/dungeon.js';
 import {createBattle, makeEnemy} from '../../js/battle.js';
 import {applyEnemyConcepts} from '../../js/enemy-concepts.js';
 import {horizonAllowance} from '../../js/horizon-skill-refresh.js';
-import {JOB_ARENA_TIERS} from '../../js/arena-jobs.js';
+import {JOB_ARENA_TIERS, grantArenaJobs} from '../../js/arena-jobs.js';
 import {runBattle, seedFor} from '../difficulty-step5/replay-combat.mjs';
 
 // Optional profile for the post-skill recheck. Preserve the original S1 mode.
@@ -42,7 +41,7 @@ function party(lv, gear, arena) {
         assert.equal(m.gear[slot]?.star, gear, m.job+' '+slot+' ★'+gear);
       }
     }
-    if (arena) for (const tier of JOB_ARENA_TIERS.slice(0,star-1)) grantFixtureArenaJobs(data,game,tier.id);
+    if (arena) for (const tier of JOB_ARENA_TIERS.slice(0,star-1)) grantArenaJobs(data,game,tier.id);
     parties.set(key,game);
   }
   return structuredClone(parties.get(key));

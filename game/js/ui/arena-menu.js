@@ -1,12 +1,12 @@
 import {el} from '../dom.js?v=skill-growth-2';
 import {sectionTabs} from './section-tabs.js?v=facility-tabs-1';
-import {JOB_ARENA_TIERS,JOB_ARENA_NAME,arenaCleared,arenaCanChallenge,arenaGateStatus} from '../arena-jobs.js?v=inheritance-trial-1';
+import {JOB_ARENA_TIERS,JOB_ARENA_NAME,arenaCleared,inheritanceCanChallenge,arenaGateStatus} from '../arena-jobs.js?v=inheritance-trial-1';
 import {CHAMPION_TIERS,championCleared,championCanChallenge} from '../arena-champions.js?v=inheritance-trial-1';
 
 export function arenaMenu({data,game,active='jobs',disabled=false,onSelect,onStart}){
   const champion=active==='champion',tiers=champion?CHAMPION_TIERS:JOB_ARENA_TIERS;
   const cleared=t=>champion?championCleared(game,t.id):arenaCleared(game,t.id);
-  const available=t=>champion?championCanChallenge(data,game,t.id):arenaCanChallenge(game,t.id);
+  const available=t=>champion?championCanChallenge(data,game,t.id):inheritanceCanChallenge(game,t.id);
   const count=tiers.filter(cleared).length;
   return el('div',{class:'arena-menu'},
     sectionTabs({id:'arena-tab',label:'闘技場のメニュー',tabs:[['jobs',JOB_ARENA_NAME],['champion','覇者への挑戦']],active,panelId:'arena-panel',onSelect}),

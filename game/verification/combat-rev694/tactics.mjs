@@ -1,4 +1,3 @@
-import {grantFixtureArenaJobs} from '../job-arena/fixtures.mjs';
 // STEP4/5. Only current public native tables+engine, with clearly synthetic legal fixture parties.
 import assert from 'node:assert/strict';
 import { loadLiveData } from '../difficulty-design/live-data.mjs';
@@ -8,7 +7,7 @@ import { createBattle, targetKind } from '../../js/battle.js';
 import { activeWorldEnemyCombatRules } from '../../js/dungeon.js';
 import { activeOnHitStacking } from '../../js/on-hit-status.js';
 import { horizonAllowance } from '../../js/horizon-skill-refresh.js';
-import { JOB_ARENA_TIERS } from '../../js/arena-jobs.js';
+import { JOB_ARENA_TIERS, grantArenaJobs } from '../../js/arena-jobs.js';
 import { brew, canBrew } from '../../js/workshop.js';
 import { equipmentWeight } from '../../js/equipment-weight.js';
 import { introTrialRow, INTRO_EQUIPMENT_V1 } from '../../js/intro-equipment-trial.js';
@@ -162,7 +161,7 @@ function rekit(g,i,to,p,rx,mode){
 function fresh(p){
  const {game}=fixture(d,p,{supplies:'starter-budget'});
  // All arena clearance prerequisites conditioned explicitly only in this optimized fixture.
- for(const tier of JOB_ARENA_TIERS)grantFixtureArenaJobs(d,game,tier.id);
+ for(const tier of JOB_ARENA_TIERS)grantArenaJobs(d,game,tier.id);
  assert.equal(availableJobs(d,game).length,50);
  return game;
 }

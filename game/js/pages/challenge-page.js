@@ -19,7 +19,7 @@ import {el,render} from '../dom.js?v=skill-growth-2';
 import {setSceneMusic} from '../battle-music.js?v=total-test-1';
 import {installGameShell} from '../ui/game-shell.js?v=study-journal-1';
 import {recordMonsterDefeats} from '../monster-knowledge.js?v=battle-affinity-preview-1';
-import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_NAME,arenaCanChallenge,grantArenaJobs,newlyAvailableArenaTiers} from '../arena-jobs.js?v=inheritance-trial-1';
+import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_NAME,INHERITANCE_GATE_VERSION,inheritanceCanChallenge,settleJobArenaVictory,newlyAvailableArenaTiers} from '../arena-jobs.js?v=inheritance-trial-1';
 
 import {CHAMPION_ARENA_VERSION,championTier,championCanChallenge,settleChampionVictory,activeArenaTier,arenaRunAction} from '../arena-champions.js?v=inheritance-trial-1';
 import {arenaMenu} from '../ui/arena-menu.js?v=inheritance-trial-1';
@@ -40,7 +40,7 @@ function shuffle(values){
 }
 function start(tier){
   const champion=Boolean(championTier(tier.id));
-  if(champion?!championCanChallenge(data,session.game,tier.id):!arenaCanChallenge(session.game,tier.id))throw Error(champion?'該当★の地域ボスを討伐してください。':'指定の地域ボス討伐と前階級の制覇が必要です。');
+  if(champion?!championCanChallenge(data,session.game,tier.id):!inheritanceCanChallenge(session.game,tier.id))throw Error(champion?'該当★の地域ボスを討伐してください。':'指定の地域ボス討伐と前階級の制覇が必要です。');
   if(session.readOnly||session.run)throw Error('町で挑戦してください。');
   const pool=arenaReviewWords(lex,store).map(w=>w.id);
   if(!pool.length)throw Error('教材を学習してから挑戦してください。');
@@ -48,7 +48,7 @@ function start(tier){
   recoverTownParty(data,session.game);
   if(!partyCanAct(session.game))throw Error('出発できる仲間がいません。');
   const horizonMpBudget=horizonAllowance(data,session.game);
-  session.enterDungeon({challenge:'arena',jobArenaVersion:JOB_ARENA_VERSION,...(champion?{championArenaVersion:CHAMPION_ARENA_VERSION}:{jobArenaBossVersion:JOB_ARENA_BOSS_VERSION}),arenaTier:tier.id,label:champion?tier.name:JOB_ARENA_NAME+' '+tier.name,
+  session.enterDungeon({challenge:'arena',jobArenaVersion:JOB_ARENA_VERSION,...(champion?{championArenaVersion:CHAMPION_ARENA_VERSION}:{jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,inheritanceGateVersion:INHERITANCE_GATE_VERSION}),arenaTier:tier.id,label:champion?tier.name:JOB_ARENA_NAME+' '+tier.name,
     questionPool:shuffle(pool),stoneId:lex.wordsById.get(pool[0]).stoneId,
     onHitStackingGeneration:activeOnHitStacking(data),...(horizonMpBudget&&{horizonMpBudget})}, run=>{
     pinEnemyActionCounts(data,run);
@@ -75,7 +75,7 @@ function completeArena(){
   if(champion)reward=settleChampionVictory(data,session);
   else session.leaveDungeon((game,settledRun)=>{
     const before=structuredClone(game);
-    unlocked=grantArenaJobs(data,game,run.arenaTier,{settledRun});
+    unlocked=settleJobArenaVictory(data,game,settledRun);
     newTiers=newlyAvailableArenaTiers(game,before);
     recoverTownParty(data,game);
   });

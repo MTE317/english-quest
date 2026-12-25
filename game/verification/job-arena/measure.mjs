@@ -1,4 +1,3 @@
-import {grantFixtureArenaJobs,markFixtureArenaGate} from './fixtures.mjs';
 // Spoiler-free aggregate validation using official star-winrate S0-S4 fixtures.
 // CLI: n star hpScale attackScale seedOffset revision accuracy stages (comma separated)
 import {readFileSync} from 'node:fs';
@@ -34,8 +33,7 @@ const mean=(total,n)=>Math.round(total/n*100)/100;
 for(const tier of JOB_ARENA_TIERS.filter(t=>!star||t.rank===star)){
   for(const p of profiles.filter(p=>p.star===tier.rank&&p.stage<5&&stages.has(p.id))){
     const {game:template}=fixture(data,p,{supplies:'shop'});
-    for(const prior of JOB_ARENA_TIERS.slice(0,tier.rank-1))grantFixtureArenaJobs(data,template,prior.id);
-    markFixtureArenaGate(template,tier.id);
+    for(const prior of JOB_ARENA_TIERS.slice(0,tier.rank-1))grantArenaJobs(data,template,prior.id);
     const allowed=new Set(availableJobs(data,template).map(j=>j.id));
     if(template.party.some(m=>!allowed.has(m.job)))throw Error('未解放のジョブが検証編成に含まれます。');
     let wins=0,timeout=0,questionTotal=0,koTotal=0,lossRounds=0,itemTotal=0;
