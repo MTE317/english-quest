@@ -1,4 +1,4 @@
-import { guildHabitatInfo, habitatRefundAmount } from './guild-habitat.js?v=current-battle-1';
+import { guildHabitatInfo, habitatPaidPrice } from './guild-habitat.js?v=current-battle-2';
 import { catalogMonster, monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { RARITY_CRYSTAL_IDS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 
@@ -53,6 +53,23 @@ function row(claimed, key, label, current, total, materials) {
     claimed: claimed.has(key) };
 }
 
+// Separate gold claims preserve previously received materials and credit the
+// former half-price completion payout toward the new observation reward.
+function goldStage(claimed, stage, gold) {
+  const goldKey = stage.key + '-gold';
+  if (!Number.isSafeInteger(gold) || gold <= 0)
+    throw Error('調査報酬のG設定が不正です。');
+  if (stage.claimed && !claimed.has(goldKey)) {
+    return [stage, { ...row(claimed, goldKey, stage.label + '（追加報酬）',
+      stage.total, stage.total, {}), gold, goldKey }];
+  }
+  return [{ ...stage, gold, goldKey }];
+}
+
+export function habitatCompletionMultiplier(rank) {
+  return rank <= 4 ? 3 : rank <= 8 ? 4 : 5;
+}
+
 // Use precisely the existing purchased habitat list and shared monster
 // unlock function. No new encounter/defeat counters, and no hidden IDs in UI.
 export function habitatRewardState(data, game) {
@@ -80,21 +97,15 @@ export function habitatRewardState(data, game) {
     const boss = hasBoss && (game.cleared?.[node.id] ?? 0) > 0;
     metrics.set(node.id, { observe: seen.length === n, boss, complete: complete === n, hasBoss });
     const prefix = 'site:' + node.id + ':';
-    const refundKey = prefix + 'refund';
-    const refundGold = habitatRefundAmount(data, game, node.id);
-    const book = row(claimed, prefix + 'complete', LABELS.complete, complete, n, BOOK_REWARDS[node.rank]);
-    // 新規完成は素材と還元を一緒に受領。旧受取済みは素材を再配布せず、還元だけを一度請求できる。
-    if ((!book.claimed || claimed.has(refundKey)) && refundGold > 0) {
-      book.gold = refundGold;
-      book.refundKey = refundKey;
-    }
+    const paid = habitatPaidPrice(data, game, node.id);
+    const formerRefund = claimed.has(prefix + 'refund') ? Math.floor(paid / 2) : 0;
     const rows = [
-      row(claimed, prefix + 'observe', LABELS.observe, seen.length, n, node.rank <= 6 ? { [EPIC]: 2 } : { [GOLD]: 1 }),
+      ...goldStage(claimed, row(claimed, prefix + 'observe', LABELS.observe, seen.length, n,
+        node.rank <= 6 ? { [EPIC]: 2 } : { [GOLD]: 1 }), paid - formerRefund),
       ...(hasBoss ? [row(claimed, prefix + 'boss', LABELS.boss, Number(boss), 1,
         node.rank <= 6 ? { [GOLD]: node.rank <= 3 ? 1 : 2 } : { [RED]: node.rank <= 9 ? 1 : 2 })] : []),
-      book,
-      ...(book.claimed && !claimed.has(refundKey) && refundGold > 0
-        ? [{ ...row(claimed, refundKey, '調査費還元（受取済みの図鑑）', 1, 1, {}), gold: refundGold, refundKey }] : []),
+      ...goldStage(claimed, row(claimed, prefix + 'complete', LABELS.complete, complete, n,
+        BOOK_REWARDS[node.rank]), paid * habitatCompletionMultiplier(node.rank)),
     ];
     result.sites.set(node.id, rows);
     result.rows.push(...rows);
@@ -134,6 +145,7 @@ export function habitatRewardState(data, game) {
 export function claimHabitatReward(data, game, key) {
   if (game.habitatRewardClaims != null && !Array.isArray(game.habitatRewardClaims))
     throw new Error('調査報酬の受取記録が不正です。');
+  if (game.habitatRewardClaims?.includes(key)) throw new Error('この調査報酬は受取済みです。');
   const reward = habitatRewardState(data, game).rows.find(r => r.key === key);
   if (!reward) throw new Error('受け取れる調査報酬ではありません。');
   if (reward.claimed) throw new Error('この調査報酬は受取済みです。');
@@ -150,15 +162,15 @@ export function claimHabitatReward(data, game, key) {
     return { id, name: material.name, count };
   });
   const gold = reward.gold ?? 0;
-  const refund = gold > 0 && !game.habitatRewardClaims?.includes(reward.refundKey);
-  if (refund && (!Number.isSafeInteger(game.gold) || game.gold < 0 || !Number.isSafeInteger(game.gold + gold)))
-    throw Error('所持金または調査費還元額が不正です。');
+  const grantGold = gold > 0 && !game.habitatRewardClaims?.includes(reward.goldKey);
+  if (grantGold && (!Number.isSafeInteger(game.gold) || game.gold < 0 || !Number.isSafeInteger(game.gold + gold)))
+    throw Error('所持金または調査報酬額が不正です。');
   for (const { id, count } of additions) stock[id] = (stock[id] ?? 0) + count;
-  if (refund) {
+  if (grantGold) {
     game.gold += gold;
     additions.push({ id: 'gold', name: 'ゴールド', count: gold });
   }
   game.habitatRewardClaims = [...(game.habitatRewardClaims ?? []), key,
-    ...(refund && reward.refundKey !== key ? [reward.refundKey] : [])];
+    ...(grantGold && reward.goldKey !== key ? [reward.goldKey] : [])];
   return additions;
 }

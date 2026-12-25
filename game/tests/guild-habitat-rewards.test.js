@@ -6,7 +6,7 @@ import { GameSession } from '../js/save.js';
 import { habitatRewardState, claimHabitatReward } from '../js/guild-habitat-rewards.js';
 import { catalogMonsters } from '../js/monster-catalog.js';
 import { rareSpecies, makeRare } from '../js/rare-species.js';
-import { guildHabitatInfo, habitatPrice, buyGuildHabitat, habitatRefundAmount } from '../js/guild-habitat.js';
+import { guildHabitatInfo, habitatPrice, buyGuildHabitat, habitatPaidPrice } from '../js/guild-habitat.js';
 import { guildHabitatView } from '../js/ui/guild-habitat-view.js';
 
 const data = await loadLiveData();
@@ -79,9 +79,9 @@ test('全123地点・20地域の完成分の素材・還元・総合報酬と重
   }
   for (const [id, n] of Object.entries(expected))
     assert.equal(g.storage.materials[id], (initial[id] ?? 0) + n, id);
-  assert.equal(g.gold, initialGold + 1109850);
+  assert.equal(g.gold, initialGold + 12805300);
   assert.deepEqual(Object.keys(g.storage.materials).filter(id => !Object.hasOwn(initial, id)).sort(), Object.keys(expected).sort());
-  assert.equal(g.habitatRewardClaims.length, state.rows.length + 123);
+  assert.equal(g.habitatRewardClaims.length, state.rows.length + 246);
   assert.equal(new Set(g.habitatRewardClaims).size, g.habitatRewardClaims.length);
   assert.ok(habitatRewardState(data, g).rows.every(r => r.claimed));
 });
@@ -152,7 +152,8 @@ test('現行生息画面で未達成・受取可能・受取済を表示し、MA
   assert.match(rendered.text, /リュミナ平原の調査報酬/);
   assert.match(rendered.text, /最初の5地域の達成報酬/);
   assert.match(rendered.text, /全20地域の達成報酬/);
-  assert.match(rendered.text, /調査費還元/);
+  assert.doesNotMatch(rendered.text, /調査費還元|調査還元/);
+  assert.ok(rendered.all().some(n => n.text === habitatPrice(data,noBoss.id).toLocaleString('ja-JP') + ' G'));
   assert.doesNotMatch(rendered.text, /MAP|ワールドストーン/);
   assert.match(rendered.text, /図鑑 4\/5/);
   assert.match(rendered.text, /未達成/);
@@ -294,7 +295,7 @@ test('同種の観測と5体討伐を全配置先・地域・総合報酬へ反�
   assert.deepEqual(g.habitatRewardClaims,[oldKey,done.world.key]);
 });
 
-test('購入額を保存し、価格が変わっても新規購入額の半額を完成報酬と同時に還元する', () => {
+test('購入額を保存し、価格が変わっても実支払額の全額観測報酬と3倍完成報酬を獲得する', () => {
   const g = fullGame(), id = noBoss.id;
   g.habitatPurchases = [];
   const fees = data.balance.guild_habitat.fees;
@@ -306,7 +307,7 @@ test('購入額を保存し、価格が変わっても新規購入額の半額�
     assert.equal(g.gold,start-401);
     assert.equal(g.habitatPurchasePrices[id],401);
     fees[id] = 1000;
-    assert.equal(habitatRefundAmount(data,g,id),200);
+    assert.equal(habitatPaidPrice(data,g,id),401);
     const storage = new Storage(), session = new GameSession({ storage });
     assert.equal(session.startNew(g),true);
     const reward = find(rowsFor(session.game,id),'complete');
@@ -317,35 +318,83 @@ test('購入額を保存し、価格が変わっても新規購入額の半額�
     storage.fail = false;
     session.transactTown(g=>claimHabitatReward(data,g,reward.key));
     const loaded = new GameSession({storage}); loaded.load();
-    assert.equal(loaded.game.gold,start-401+200);
+    assert.equal(loaded.game.gold,start-401+1203);
     assert.equal(loaded.game.habitatPurchasePrices[id],401);
-    assert.ok(loaded.game.habitatRewardClaims.includes('site:'+id+':refund'));
+    assert.ok(loaded.game.habitatRewardClaims.includes('site:'+id+':complete-gold'));
     assert.throws(()=>loaded.transactTown(g=>claimHabitatReward(data,g,reward.key)),/受取済/);
     assert.throws(()=>loaded.transactTown(g=>claimHabitatReward(data,g,'site:'+id+':refund')),/受け取れる|受取済/);
-    assert.equal(loaded.game.gold,start-201);
+    const observe = find(rowsFor(loaded.game,id),'observe');
+    loaded.transactTown(g=>claimHabitatReward(data,g,observe.key));
+    assert.equal(loaded.game.gold,start+1203);
+    assert.ok(loaded.game.habitatRewardClaims.includes('site:'+id+':observe-gold'));
+    assert.throws(()=>loaded.transactTown(g=>claimHabitatReward(data,g,observe.key)),/受取済/);
   } finally { fees[id] = old; }
 });
 
-test('旧購入・完成報酬受取済みセーブでは還元のみ一回。素材・旧受取記録・購入権を保持する', () => {
-  const g = fullGame(), id = noBoss.id;
-  const completeKey = 'site:'+id+':complete', refundKey = 'site:'+id+':refund';
-  delete g.habitatPurchasePrices;
-  g.habitatRewardClaims = [completeKey, 'world:map1-5:complete'];
-  const before = structuredClone(g);
-  // 旧完成時の記録を尊重するため、追加敵などで現在の完成率が下がっても有効。
-  g.catalog.defeats[noBoss.habitat[0].id] = 0;
-  const reward = find(rowsFor(g,id),'refund');
-  assert.equal(reward.complete,true);
-  assert.equal(reward.gold,Math.floor(habitatPrice(data,id)/2));
-  assert.throws(()=>claimHabitatReward(data,g,completeKey),/受取済/);
-  const delta = claimHabitatReward(data,g,refundKey);
-  assert.deepEqual(delta,[{id:'gold',name:'ゴールド',count:reward.gold}]);
-  assert.deepEqual(g.storage.materials,before.storage.materials);
-  assert.deepEqual(g.habitatPurchases,before.habitatPurchases);
-  assert.equal(g.gold,before.gold+reward.gold);
-  assert.deepEqual(g.habitatRewardClaims,[...before.habitatRewardClaims,refundKey]);
-  assert.throws(()=>claimHabitatReward(data,g,refundKey),/受け取れる|受取済/);
-  assert.equal(find(rowsFor(g,id),'complete').claimed,true);
+test('以前の受取記録に応じてGだけ追加し、半額受取済みなら観測分から差し引く', () => {
+  const id = noBoss.id, prefix = 'site:'+id+':';
+  for (const formerRefund of [false,true]) {
+    const g = fullGame();
+    // Even without a record of the actual price, current v5 saves retain purchase rights.
+    if (formerRefund) g.habitatPurchasePrices = {[id]:401};
+    const price = formerRefund ? 401 : habitatPrice(data,id);
+    g.habitatRewardClaims = [prefix+'observe',prefix+'complete','world:map1-5:complete',
+      ...(formerRefund ? [prefix+'refund'] : [])];
+    const before = structuredClone(g);
+    // Respect previous achievement even if the current monster list changes.
+    const monster=noBoss.habitat[0].id;
+    g.catalog.monsters=g.catalog.monsters.filter(m=>m!==monster);
+    delete g.catalog.defeats[monster];
+    const observe= find(rowsFor(g,id),'observe-gold');
+    const book= find(rowsFor(g,id),'complete-gold');
+    assert.equal(observe.complete,true);
+    assert.equal(observe.gold,price-(formerRefund?Math.floor(price/2):0));
+    assert.equal(book.complete,true);
+    assert.equal(book.gold,price*3);
+    for(const reward of [observe,book]){
+      assert.deepEqual(claimHabitatReward(data,g,reward.key),[{id:'gold',name:'ゴールド',count:reward.gold}]);
+      assert.throws(()=>claimHabitatReward(data,g,reward.key),/受取済/);
+    }
+    assert.deepEqual(g.storage.materials,before.storage.materials);
+    assert.deepEqual(g.habitatPurchases,before.habitatPurchases);
+    assert.equal(g.gold,before.gold+observe.gold+book.gold);
+    assert.deepEqual(g.habitatRewardClaims,[...before.habitatRewardClaims,observe.key,book.key]);
+    for(const kind of ['observe','complete']){
+      assert.equal(find(rowsFor(g,id),kind).claimed,true);
+      assert.equal(find(rowsFor(g,id),kind+'-gold'),undefined);
+      assert.throws(()=>claimHabitatReward(data,g,prefix+kind),/受取済/);
+    }
+  }
+});
+
+test('以前に完成だけ先に受取済みの場合でも観測の素材と差額、完成追加Gを一度ずつ獲得する',()=>{
+  const g=fullGame(), id=noBoss.id, prefix='site:'+id+':';
+  g.habitatRewardClaims=[prefix+'complete',prefix+'refund'];
+  const price=habitatPrice(data,id), initial=g.gold, materials={...g.storage.materials};
+  const rows=rowsFor(g,id);
+  const observe=find(rows,'observe'), book=find(rows,'complete-gold');
+  assert.equal(observe.gold,price-Math.floor(price/2));
+  assert.equal(book.gold,price*3);
+  claimHabitatReward(data,g,book.key);
+  claimHabitatReward(data,g,observe.key);
+  assert.equal(g.gold,initial+observe.gold+book.gold);
+  assert.equal(g.storage.materials[epic],(materials[epic]??0)+2);
+  assert.deepEqual(g.habitatRewardClaims,[prefix+'complete',prefix+'refund',book.key,observe.key,prefix+'observe-gold']);
+});
+
+test('全地点の観測は購入額、完成は難易度に応じた3・4・5倍、ボス・地域・世界はGなし',()=>{
+  const g=fullGame(), state=habitatRewardState(data,g);
+  let observation=0, completion=0;
+  for(const n of nodes){
+    const rows=state.sites.get(n.id), price=habitatPrice(data,n.id);
+    const observe=find(rows,'observe'), book=find(rows,'complete');
+    assert.equal(observe.gold,price,n.id);
+    assert.equal(book.gold,price*(n.rank<=4?3:n.rank<=8?4:5),n.id);
+    assert.equal(find(rows,'boss')?.gold,undefined,n.id);
+    observation+=observe.gold;completion+=book.gold;
+  }
+  assert.equal(observation,2219700);assert.equal(completion,10585600);
+  assert.ok(state.rows.filter(r=>!r.key.startsWith('site:')).every(r=>!r.gold));
 });
 
 test('未完成・未購入・所持金上限超過の還元を拒否し、素材も記録も変更しない',()=>{

@@ -8,7 +8,7 @@ import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, reg
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
 import { DEX_COMBAT, MND_HEALING, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
-import { assertCurrentWorldProgress, ensureWorldJourney } from './world-journey.js?v=current-battle-1';
+import { assertCurrentWorldProgress, ensureWorldJourney } from './world-journey.js?v=current-battle-2';
 import { migrateRecipeProgress } from './recipe-unlocks.js?v=gear12-1';
 import { normalizeAp, refundCommonPassives } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
@@ -17,7 +17,7 @@ import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } f
 import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=retired-runtime-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=town-recovery-1';
-import { ensureGuildRecords } from './guild-points.js?v=current-battle-1';
+import { ensureGuildRecords } from './guild-points.js?v=current-battle-2';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
 import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=retired-runtime-1';

@@ -1,4 +1,4 @@
-import { knownWorldDungeons, worldNode } from './world-journey.js?v=current-battle-1';
+import { knownWorldDungeons, worldNode } from './world-journey.js?v=current-battle-2';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=gear12-1';
 import { rareHabitatId } from './rare-species.js';
 
@@ -14,7 +14,7 @@ export function habitatPrice(data, id) {
   return Number.isSafeInteger(fee) && fee > 0 ? fee : null;
 }
 
-// 購入金額は新規購入時に固定。旧セーブには実支払額がないため改定後の販売額を基準にする。
+// 購入金額は新規購入時に固定。購入金額の記録がない場合は現在の販売額を基準にする。
 function purchasePrices(game) {
   const prices = game.habitatPurchasePrices ?? {};
   if (typeof prices !== 'object' || Array.isArray(prices))
@@ -22,13 +22,13 @@ function purchasePrices(game) {
   return prices;
 }
 
-export function habitatRefundAmount(data, game, id) {
+export function habitatPaidPrice(data, game, id) {
   if (!hasGuildHabitat(game, id)) return 0;
   const prices = purchasePrices(game);
   const fee = Object.hasOwn(prices, id) ? prices[id] : habitatPrice(data, id);
   if (!Number.isSafeInteger(fee) || fee <= 0)
     throw Error('生息情報の購入金額記録が不正です。');
-  return Math.floor(fee / 2);
+  return fee;
 }
 
 export function guildHabitatOffers(data, game) {

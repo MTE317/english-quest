@@ -1,11 +1,11 @@
-import { installRegion } from './world-expansion.js?v=current-battle-1';
+import { installRegion } from './world-expansion.js?v=current-battle-2';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
 import { installAlchemyV2 } from './alchemy-v2.js?v=gear12-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
-import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=current-battle-1';
-import { installStar1Encounters } from './world-star1-encounters.js?v=current-battle-1';
+import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=current-battle-2';
+import { installStar1Encounters } from './world-star1-encounters.js?v=current-battle-2';
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js?v=gear12-1';
 import { validateWeightRules } from './equipment-weight.js?v=gear12-1';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=gear12-1';
@@ -25,7 +25,7 @@ import { installMaterialCraftRecipes } from './craft-access.js?v=gear12-1';
 import { installRecipeUnlocks } from './recipe-unlocks.js?v=gear12-1';
 import { installMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
 import { installEssenceData } from './essences.js?v=gear12-1';
-import { installWorldData } from './world-journey.js?v=current-battle-1';
+import { installWorldData } from './world-journey.js?v=current-battle-2';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=gear12-1';
@@ -144,7 +144,7 @@ const FILES = {
 };
 
 import { installMap1Crafting } from './map1-crafting.js?v=gear12-1';
-import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=current-battle-1';
+import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=current-battle-2';
 
 const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));
 
