@@ -36,9 +36,10 @@ test('出発前の3枠は消費せず、入場できたときだけ各1個を消
   assert.equal(resumed.run.incense.combat.battles,3);
   assert.equal(resumed.run.incense.combat.key,'eres:fire');
   useIncense(data,resumed,'status_guard','継続ダメージ');
-  assert.deepEqual(Object.keys(resumed.run.incense),['combat']);
-  assert.equal(resumed.run.incense.combat.key,'sres:継続ダメージ');
-  assert.equal(resumed.run.incense.combat.value,.4);
+  assert.deepEqual(Object.keys(resumed.run.incense),['combat','combat2']);
+  assert.equal(resumed.run.incense.combat.key,'eres:fire');
+  assert.equal(resumed.run.incense.combat2.key,'sres:継続ダメージ');
+  assert.equal(resumed.run.incense.combat2.value,.4);
   returnToTown(data,resumed,'return_feather');
   const town=new GameSession({storage});
   assert.equal(town.game.worldJourney.lastDeparture.dungeonId,grass.id);
@@ -99,4 +100,60 @@ test('新しい耐性の香は対象にのみ効き、3勝で失効する',async
     afterBattle(data,s);flushPendingLoot(data,s);
   }
   assert.equal(s.run.incense,undefined);
+});
+
+test('戦闘3枠：在庫・対象・攻勢排他・等級を出発前に検証し、5枠を一緒に保存', async()=>{
+  const {incenseBuffs,combatIncenseSlots,startNextBattle,afterBattle,flushPendingLoot,chooseWorldBounty}=await import('../js/dungeon.js');
+  const storage=new MemoryStorage(), s=new GameSession({storage}), game=fresh();
+  Object.assign(game.items,{offense_g1:3,offense_g2:1,element_guard:3,status_guard:3,monster_lure:1});
+  s.startNew(game);
+  const choice=(id,target)=>({id,target});
+  const fire=choice('element_guard','fire'),ice=choice('element_guard','ice'),
+    phys=choice('offense_g1','physical'),magic=choice('offense_g1','magic');
+  const options={dungeonId:grass.id,stoneId:'00',seed:48312};
+  const rejected=[
+    {combat:fire,combat2:fire},
+    {combat:phys,combat2:magic},
+    {combat:choice('offense_g2','physical')},
+    {combat:choice('offense_g1','fire')},
+    {combat4:fire},
+    {combat:fire,combat2:ice,combat3:choice('element_guard','slash'),combat4:choice('element_guard','blunt')}
+  ];
+  const before=structuredClone(s.game.items);
+  for(const guards of rejected){assert.throws(()=>startRun(data,s,{...options,resistanceIncense:guards}));assert.deepEqual(s.game.items,before);assert(!s.run);}
+  s.game.items.element_guard=1;
+  assert.throws(()=>startRun(data,s,{...options,resistanceIncense:{combat:fire,combat2:ice}}),/在庫/);
+  assert.equal(s.game.items.element_guard,1);
+  s.game.items.element_guard=3;
+  const plan={combat:'element_guard',guardTarget:'fire',combat2:'element_guard',guardTarget2:'ice',combat3:'offense_g1',guardTarget3:'physical',reward:'search_g1',target:{category:'armor',kind:null},encounter:'monster_lure'};
+  assert.deepEqual(availableIncense(data,s.game,grass,plan),plan);
+  const duplicate=availableIncense(data,s.game,grass,{...plan,guardTarget2:'fire'});
+  assert.equal(duplicate.combat2,undefined);assert.equal(duplicate.combat3,plan.combat3);
+  startRun(data,s,{...options,...incenseForDeparture(plan)});
+  const r=new GameSession({storage});
+  assert.equal(r.game.items.element_guard,1);assert.equal(r.game.items.offense_g1,2);
+  assert.equal(r.game.items.search_g1,1);assert.equal(r.game.items.monster_lure,undefined);
+  assert.equal(r.run.alchemyReward.family,'search');assert.equal(r.run.alchemyEncounter.key,'monster');
+  assert.deepEqual(Object.keys(combatIncenseSlots(r.run)),['combat','combat2','combat3']);
+  assert.deepEqual(incenseBuffs(r.run,1),{'eres:fire':[.3,9999],'eres:ice':[.3,9999],'odmg:physical':[.15,9999]});
+  assert(!('odmg:physical' in incenseBuffs(r.run,3)));assert.equal(incenseBuffs(r.run,3)['eres:ice'][0],.3);
+  const saved=structuredClone(r.run.incense),count=structuredClone(r.game.items);
+  assert.throws(()=>useIncense(data,r,'status_guard','継続ダメージ'),/3枠/);
+  assert.throws(()=>useIncense(data,r,'offense_g1','magic','combat'),/重複/);
+  assert.throws(()=>useIncense(data,r,'offense_g2','magic','combat3'),/★帯/);
+  assert.deepEqual(r.run.incense,saved);assert.deepEqual(r.game.items,count);
+  useIncense(data,r,'offense_g1','weak','combat3');
+  assert.equal(r.run.incense.combat3.key,'odmg:weak');assert.deepEqual(r.run.incense.combat,saved.combat);
+  useIncense(data,r,'status_guard','継続ダメージ','combat2');
+  assert.equal(r.run.incense.combat2.key,'sres:継続ダメージ');
+  for(let n=3;n>0;n--){
+    startNextBattle(data,r);
+    if(r.run.state==='bounty_choice')chooseWorldBounty(data,r,'skip',r.run.bountyEncounter.instanceId);
+    const b=r.run.battle;
+    assert.deepEqual(b.incenseBuffs,incenseBuffs(r.run,1));
+    assert.equal(r.run.incense.combat3.battles,n);
+    r.updateRun(run=>{run.battle.enemies.forEach(e=>e.hp=0);run.battle.result='win';});
+    afterBattle(data,r);flushPendingLoot(data,r);
+  }
+  assert.equal(r.run.incense,undefined);
 });

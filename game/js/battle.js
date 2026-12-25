@@ -11,7 +11,7 @@ import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPla
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
 import { levelBand } from './encounter-stat-preview.js?v=frostoria-2';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=astraea-1';
-import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects } from './alchemy-v2.js?v=alchemy-consolidated-1';
+import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects, offensiveIncenseMultiplier, OFFENSIVE_INCENSE } from './alchemy-v2.js?v=combat-incense-3';
 import {
   arcanaCureStatus, curedBy, isGeneralAilment, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
 } from './skill-cure-targets.js';
@@ -1338,7 +1338,7 @@ function skillBlock(data, game, b, i, s) {
 const BATTLE_ITEM_EFFECTS = ['heal_hp', 'heal_hp_pct', 'heal_hp_all', 'heal_hp_all_pct', 'heal_mp', 'heal_mp_pct', 'revive_pct', 'cure_status',
   'receive_heal', 'buff_str', 'buff_mag', 'buff_def', 'buff_res', 'buff_spd', 'buff_crt', 'escape', 'inspect_weakness', 'alchemy_buff', 'alchemy_debuff', 'alchemy_attack'];
 // 香（属性よけ・状態異常よけ）は戦闘の外で使い、数戦のあいだ効く（dungeon.js の useIncense）。
-export const INCENSE_EFFECTS = Object.freeze(['resist_elem_all', 'resist_status_all']);
+export const INCENSE_EFFECTS = Object.freeze(['resist_elem_all', 'resist_status_all', OFFENSIVE_INCENSE]);
 
 /** 逃げられる確率。装備の逃走補正は逃げる行動を選ぶ本人の分だけを足す。 */
 export function fleeRate(data, game, b, actor = b.turn?.side === 'ally' ? b.turn.i : null) {
@@ -2320,11 +2320,13 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
       const contribution=
       (pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore,{reaction})
         +(el==='dark'&&base==='mag'&&skill?.kind==='attack'?legendValue(data,m,'darkMagic'):0)
-        +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el)) * equipmentElementFactor(el) * partFactor(el, physical) * finalDamageMultiplier(data,game,b,i,skill,physical ? 'phys' : 'mag');
+        +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el)) * equipmentElementFactor(el) * partFactor(el, physical) * finalDamageMultiplier(data,game,b,i,skill,physical ? 'phys' : 'mag')
+        * offensiveIncenseMultiplier(b,physical,rate(el)>=1.5);
       if(direct&&enemy.f2Arrow)extra+=h*attackBase*criticalFactor*variance*contribution*(elementShares?.get(el)??1/els.length)*arrowBonus(enemy,b.round,el);
       return contribution;
     }, elementShares)
-      : evaluate(f(data, 'ally_damage'), {atk:attackBase*perHitPm, em, df, crit:criticalFactor, r:variance}));
+      : evaluate(f(data, 'ally_damage'), {atk:attackBase*perHitPm, em, df, crit:criticalFactor, r:variance})
+        * offensiveIncenseMultiplier(b,kind==='phys',attackElementMultiplier(els,rate,skill)>=1.5));
     if(extra>0&&Math.round(total*outgoingPenalty)>(enemy.buffs?.barrier?.[0]??0)){delete enemy.f2Arrow;total+=extra;}
 
   }

@@ -1,4 +1,4 @@
-import { returnItems } from '../dungeon.js?v=champion-combat-2';
+import { returnItems } from '../dungeon.js?v=combat-incense-3';
 
 export function expeditionCarry(data, game, run, readOnly = false) {
   const feather = game.items?.return_feather ?? 0;

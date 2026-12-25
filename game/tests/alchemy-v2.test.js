@@ -14,17 +14,17 @@ const data=await loadLiveData();
 const recipe=id=>data.alchemyRecipes.find(r=>r.result===id);
 const fixture=()=>createNewGame(data,defaultPartySpecs(data));
 
-test('公開調合は10系統25種類のみ、同帯素材・合意済み価格・効果・上限',()=>{
+test('公開調合は11系統29種類のみ、同帯素材・合意済み価格・効果・上限',()=>{
  const {items,recipes}=alchemyCatalog();
- assert.equal(items.length,25);assert.equal(recipes.length,25);
- assert.equal(data.alchemyRecipes.length,25);
- assert.equal(new Set(items.map(i=>i.id)).size,25);
- assert.equal(new Set(items.map(i=>i.alchemyV2.family)).size,10);
+ assert.equal(items.length,29);assert.equal(recipes.length,29);
+ assert.equal(data.alchemyRecipes.length,29);
+ assert.equal(new Set(items.map(i=>i.id)).size,29);
+ assert.equal(new Set(items.map(i=>i.alchemyV2.family)).size,11);
  for(const r of recipes){
    assert.equal(r.qty,'1');
    assert.equal(data.items.get(r.result).price,0);
  }
- const costs={search:[250,900,2500,12000],search_precise:[450,1800,4500,22000],reward_essence:[150,500,1600,7500],reward_gold:[250,1000,2500,14000],bounty_lure:[100,500,1200,5000]};
+ const costs={offense:[180,650,2200,10000],search:[250,900,2500,12000],search_precise:[450,1800,4500,22000],reward_essence:[150,500,1600,7500],reward_gold:[250,1000,2500,14000],bounty_lure:[100,500,1200,5000]};
  for(const [family,prices] of Object.entries(costs))prices.forEach((gold,index)=>{
    const id=family+'_g'+(index+1),item=data.items.get(id);
    assert.equal(recipe(id).gold,gold);
@@ -39,6 +39,8 @@ test('公開調合は10系統25種類のみ、同帯素材・合意済み価格�
  assert.equal(data.items.get('reward_powder').value,100);
  assert.equal(alchemyGuardTargets(data,data.items.get('element_guard')).length,12);
  assert.equal(alchemyGuardTargets(data,data.items.get('status_guard')).length,4);
+ assert.equal(alchemyGuardTargets(data,data.items.get('offense_g1')).length,3);
+ assert.equal(recipe('offense_g3').materials,'mana_band_5_8:1|essence_band_3_4:1');
  assert.equal(alchemyCategory(data.items.get('element_guard')),'combat');
  assert.equal(recipe('reward_gold_g4').gold,14000);
  assert.equal(data.items.has('potion'),true);assert.equal(data.items.has('healing_incense'),true);
@@ -66,7 +68,7 @@ test('帯内魔素を1:1で下級から合算、任意エッセンス消費・�
  brew(data,g,feather);assert.equal(g.items.return_feather,11);
 });
 
-test('全25レシピを公開素材から実際に調合できる',()=>{
+test('全29レシピを公開素材から実際に調合できる',()=>{
  for(const r of data.alchemyRecipes){
    const g=fixture();g.gold=r.gold;
    g.storage.materials=Object.fromEntries([...data.materials].filter(([,m])=>m.kind==='mana'||m.essenceGradeVersion===2||m.id==='enchant_powder').map(([id])=>[id,5]));

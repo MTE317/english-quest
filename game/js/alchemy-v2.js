@@ -1,7 +1,7 @@
 import { essenceGrade } from './essence-grades.js?v=essence-refresh-1';
 import { commonWeaponAvailable } from './common-weapon-drops.js';
 import { playerSupport, roundState } from './player-support-rules.js?v=player-support-1';
-// 現行調合：10系統。5系統は対象★帯、5系統は全★共通。
+// 現行調合：11系統。6系統は対象★帯、5系統は全★共通。
 export const ALCHEMY_TIERS = Object.freeze([
   {grade:1,name:'初級',minStar:1,maxStar:2,minEssence:1,maxEssence:1},
   {grade:2,name:'中級',minStar:3,maxStar:4,minEssence:2,maxEssence:2},
@@ -14,7 +14,15 @@ export const alchemyApplies = (info, star) => !!info && (info.minStar == null
 export const alchemyRangeLabel = info => info?.minStar == null
   ? '★'+info?.star : info.grade === 0 ? '全★共通' : '★'+info.minStar+'〜'+info.maxStar;
 const allStars = {grade:0,minStar:1,maxStar:12,minEssence:1,maxEssence:5};
+export const COMBAT_INCENSE_SLOTS = Object.freeze(['combat','combat2','combat3']);
+export const OFFENSIVE_INCENSE = 'offense_incense';
+export const OFFENSIVE_INCENSE_MODES = Object.freeze({
+ physical:Object.freeze({name:'物理攻勢',value:15}),
+ magic:Object.freeze({name:'魔法攻勢',value:15}),
+ weak:Object.freeze({name:'弱点攻勢',value:20}),
+});
 const bands = [
+ ['offense', '攻勢の香', OFFENSIVE_INCENSE, 15, '物理・魔法与ダメージ＋15% または弱点部分＋20%（3戦）',1,'essence',[180,650,2200,10000],'combat',null,3],
  ['search','探索香','alchemy_search',0,'装備カテゴリの抽選重みを増加（出発時に選択）',2,null,[250,900,2500,12000],'reward'],
  ['search_precise','精密探索香','alchemy_search',0,'装備種の抽選重みを増加（出発時に選択）',3,'essence',[450,1800,4500,22000],'reward'],
  ['reward_essence','精霊招きの香','alchemy_reward',20,'エッセンス獲得率＋20pt（上限90%）',2,null,[150,500,1600,7500],'reward','essence'],
@@ -65,7 +73,7 @@ export function installAlchemyV2(data){
  }
  for(const old of data.alchemyRecipes??[])data.items.delete(old.result);
  for(const [id,item] of data.items)if(item.dropIncense||item.alchemyV2||item.effect==='bounty_lure'||item.effect?.startsWith('buff_')||
-   ['receive_heal','alchemy_buff','alchemy_debuff','alchemy_attack','resist_elem_all','resist_status_all'].includes(item.effect))data.items.delete(id);
+   ['receive_heal','alchemy_buff','alchemy_debuff','alchemy_attack','resist_elem_all','resist_status_all',OFFENSIVE_INCENSE].includes(item.effect))data.items.delete(id);
  for(const item of items)data.items.set(item.id,item);
  data.alchemyRecipes=recipes;
  data.materialAlchemyRecipes={};
@@ -106,9 +114,25 @@ export function settleRetiredAlchemy(data,game){
 
 export function alchemyGuardTargets(data,item){
  if(item?.alchemyV2?.slot!=='combat')return [];
+ if(item.effect===OFFENSIVE_INCENSE)return Object.entries(OFFENSIVE_INCENSE_MODES).map(([id,m])=>[id,m.name+' ＋'+m.value+'%']);
  if(item.effect==='resist_elem_all')return [...data.elements.values()].map(e=>[e.id,e.name]);
  if(item.effect==='resist_status_all')return [...new Set([...data.statusEffects.values()].map(e=>e.group))].filter(Boolean).map(group=>[group,group]);
  return [];
+}
+
+// 共通の選択検証。値と排他キーを出発・途中使用・UIで共有する。
+export function combatIncenseEffect(data,item,target){
+ if(!alchemyGuardTargets(data,item).some(([id])=>id===target))throw Error('お香の効果対象を選択してください。');
+ const offense=item.effect===OFFENSIVE_INCENSE;
+ const key=(offense?'odmg':item.effect==='resist_elem_all'?'eres':'sres')+':'+target;
+ return {key,value:(offense?OFFENSIVE_INCENSE_MODES[target].value:item.value)/100,
+   target, exclusive:offense?'offense':key};
+}
+export const incenseExclusive = entry => entry.key?.startsWith('odmg:')?'offense':entry.key;
+// 勝敗・属性補正を変えず、実際に計算された直接ダメージの該当部分だけに乗算。
+export function offensiveIncenseMultiplier(b,physical,weak) {
+ const value=key=>{const x=b.incenseBuffs?.['odmg:'+key];return x?.[1]>0?x[0]:0;};
+ return 1+Math.max(value(physical?'physical':'magic'),weak?value('weak'):0);
 }
 
 export const alchemyEffect = (unit,key) => unit.alchemyEffects?.[key]?.value??0;

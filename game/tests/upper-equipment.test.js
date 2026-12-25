@@ -85,7 +85,7 @@ test('★8〜12の調合・再付与・強化・分解・売却、下級魔素�
     const mana='mana_star_'+star, stone='enhancement_stone_star_'+star;
     assert.equal(stackSellPrice(data,'material',stone),3);
     const recipes=data.alchemyRecipes.filter(r=>alchemyApplies(data.items.get(r.result).alchemyV2,star));
-    assert.equal(recipes.length,10);
+    assert.equal(recipes.length,11);
     for(const recipe of recipes){
       const item=data.items.get(recipe.result);
       assert.ok(Number.isFinite(recipe.gold));
