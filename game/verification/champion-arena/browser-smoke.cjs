@@ -7,7 +7,7 @@ const key='englishQuest.save.v5';
   const packaged=process.env.CHROMIUM_PATH?null:require('@sparticuz/chromium').default;
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??await packaged.executablePath(),args:packaged?.args??['--no-sandbox']});
   try{
-    for(const width of [320,390]){
+    for(const width of [320,390,1280]){
       const page=await browser.newPage({viewport:{width,height:844},isMobile:true,hasTouch:true});
       const errors=[];page.on('pageerror',()=>errors.push('JS error'));
       await page.goto(base+'/game/challenge.html');
@@ -68,6 +68,21 @@ const key='englishQuest.save.v5';
       await page.locator('.arena-tier').first().getByRole('button',{name:'挑戦する'}).click();
       await page.locator('.battle-screen').waitFor({timeout:20000});
       await page.waitForFunction(()=>{const e=document.querySelector('.battle-enemy-sprite');return e?.complete&&e.naturalWidth===72;});
+      const artSizes=await page.evaluate(async()=>{
+        const {monsterSpriteUrl}=await import('/game/js/ui/enemy-sprite.js?v=champion-style-d-1');
+        const sprites=await Promise.all(Array.from({length:12},(_,i)=>new Promise(resolve=>{
+          const img=new Image();img.onload=()=>resolve(img.naturalWidth===72&&img.naturalHeight===72);
+          img.onerror=()=>resolve(false);img.src=monsterSpriteUrl('champion_trial_v1_'+(i+1));
+        })));
+        const screen=document.querySelector('.battle-screen'),sprite=document.querySelector('.battle-enemy-sprite');
+        const normal=sprite.getBoundingClientRect().width;
+        // Exercise the exact same compact class the real responsive question layout uses.
+        screen.classList.add('answering','answering-compact');
+        const compact=sprite.getBoundingClientRect().width;
+        screen.classList.remove('answering','answering-compact');
+        return {normal,compact,loaded:sprites.filter(Boolean).length};
+      });
+      assert.deepEqual(artSizes,{normal:72,compact:45,loaded:12});
       await page.reload();await page.locator('.battle-screen').waitFor({timeout:20000});
       await page.evaluate(key=>{
         const saved=JSON.parse(localStorage.getItem(key));
@@ -82,7 +97,7 @@ const key='englishQuest.save.v5';
       await page.reload();await page.getByRole('tab',{name:'覇者への挑戦',exact:true}).click();
       assert.equal(await page.locator('.arena-tier.is-cleared').count(),1);
       assert.deepEqual(errors,[]);
-      console.log(JSON.stringify({width,layout,jobRows:5,championRows:12,secretBeforeBattle:true,artLoaded:true,resumed:true,settled:true,errors:errors.length}));
+      console.log(JSON.stringify({width,layout,jobRows:5,championRows:12,secretBeforeBattle:true,artSizes,artLoaded:true,resumed:true,settled:true,errors:errors.length}));
       await page.close();
     }
   }finally{await browser.close();}
