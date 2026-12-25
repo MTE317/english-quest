@@ -1,5 +1,5 @@
 import { danceFinish, starChart, companionHp, machine, puppetGuard, ghostPower } from '../job-effect-values.js';
-import { skillEffectMetrics } from './skill-upgrade.js?v=shared-incense-3';
+import { skillEffectMetrics } from './skill-upgrade.js?v=alchemy-bands-4';
 
 // 共通の威力、消費、状態異常、能力補正などは skillDetails が表示する。
 const shared = new Set([

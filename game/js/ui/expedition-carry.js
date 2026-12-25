@@ -1,4 +1,4 @@
-import { returnItems } from '../dungeon.js?v=shared-incense-3';
+import { returnItems } from '../dungeon.js?v=alchemy-bands-4';
 
 export function expeditionCarry(data, game, run, readOnly = false) {
   const feather = game.items?.return_feather ?? 0;

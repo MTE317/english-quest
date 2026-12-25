@@ -4,9 +4,9 @@ import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-re
 import { weaponCategoryFeature } from '../individual-equipment.js?v=gear12-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=retired-runtime-1';
-import { LOOT_FORMULAS } from '../loot.js?v=shared-incense-3';
-import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=shared-incense-3';
-import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=shared-incense-3';
+import { LOOT_FORMULAS } from '../loot.js?v=alchemy-bands-4';
+import { buyItem, itemShopStock, sellGear, sellPrice, unlimitedShopItem } from '../town.js?v=alchemy-bands-4';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=alchemy-bands-4';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=gear12-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { goldText, shopView } from './shop-view.js?v=gear12-1';
@@ -35,7 +35,7 @@ export function itemShopView(data, game, state, act, serviceTabs = []) {
   const entries = itemShopStock(data, game).map(({ item, price }) => {
     const owned = game.items[item.id] ?? 0;
     const category = itemIconKey(item);
-    const room = Math.max(0, LOOT_FORMULAS.item_max - owned);
+    const room = Math.max(0, (unlimitedShopItem(data,item.id)?Number.MAX_SAFE_INTEGER:LOOT_FORMULAS.item_max) - owned);
     const affordable = Math.floor(game.gold / price);
     return {
       id: item.id, name: item.name, description: item.description, owned, price, category, icon: () => itemIcon(item),

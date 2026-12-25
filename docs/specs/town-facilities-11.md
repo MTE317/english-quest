@@ -38,7 +38,7 @@
 | 操作 | 現行で参照する値 |
 | --- | --- |
 | 道具の購入 | [道具マスター](../../data/items.csv)の単価。ランク割引なし。購入価格の丸めは[ゴールド処理](../../game/js/gold.js)。同じ道具は10個まで |
-| 調合 | [調合レシピ](../../data/alchemy_recipes.csv)と[実効素材](../../game/js/individual-equipment.js#L237)。完成数はレシピ単位。調合所Lvによる制限なし |
+| 調合 | [現行調合](alchemy.md)の10系統40品。1回1個生成、帰還の羽は道具屋5,000G。調合所Lvによる制限なし |
 | 復活・HP/MP回復・全状態異常の解除 | 町では全員無料で自動回復。[全滅と町の回復](town-recovery.md)。宿屋と神殿の有料治療は廃止 |
 | 生息情報 | 発見済み地点ごとの固定額。[生息情報](guild-habitat-information.md)を参照。戦闘時に随時再計算しない |
 | 強化・全再付与・数値再抽選・分解・売却 | [工房・売価の正本](equipment-crafting.md)。★別工房基準収入と操作別の比率は [balance.json の `equipment_economy`](../../data/balance.json) |

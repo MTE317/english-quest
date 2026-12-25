@@ -105,10 +105,13 @@ const key = 'englishQuest.save.v5';
         await kind.selectOption('combat');
         assert.equal(await star.inputValue(), '2');
         await button(/^攻勢の香・中級/, false).waitFor();
-        await star.selectOption('0');
-        assert.equal(await star.inputValue(), '0');
-        await button(/^属性結界の香/, false).waitFor();
-        await button(/^浄化の香/, false).waitFor();
+        assert.deepEqual(await star.locator('option').evaluateAll(options => options.map(o => o.value)), ['1','2','3','4']);
+        for (const [grade, label] of [['1','初級'],['3','上級'],['4','特級']]) {
+          await star.selectOption(grade);
+          assert.equal(await star.inputValue(), grade);
+          await button(new RegExp('^属性結界の香・'+label), false).waitFor();
+          await button(new RegExp('^浄化の香・'+label), false).waitFor();
+        }
         assert.equal(await page.getByText(/技巧の薬|基礎威力/).count(), 0);
         await overflow();
       });

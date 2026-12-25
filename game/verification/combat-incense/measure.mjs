@@ -7,7 +7,7 @@ import {apByLevel} from '../gear-gap/earned-ap.mjs';
 import {defaultPartySpecs} from '../../js/game-state.js';
 import {GameSession} from '../../js/save.js';
 import {MemoryStorage} from '../../tests/helpers.js';
-import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,continueRun,chooseWorldBounty,useIncense,combatIncenseSlots} from '../../js/dungeon.js';
+import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,continueRun,chooseWorldBounty,useIncense,combatIncenseSlots,canUseWorldBountyLure} from '../../js/dungeon.js';
 import {ALCHEMY_TIERS,COMBAT_INCENSE_SLOTS} from '../../js/alchemy-v2.js';
 import {brew} from '../../js/workshop.js';
 import {runBattle,seedFor,emptyCost,useInterBattleItems,combinedCost} from '../difficulty-step5/replay-combat.mjs';
@@ -63,10 +63,14 @@ function chooseNodes(star){
 }
 function planFor(node,condition){
  const tier=ALCHEMY_TIERS.find(t=>t.minStar<=node.rank&&node.rank<=t.maxStar), offense={id:'offense_g'+tier.grade,target:'physical'};
- const guards=targets(node),gold={id:'reward_gold_g'+tier.grade},essence={id:'reward_essence_g'+tier.grade};
+ const guards=targets(node).map(p=>({...p,id:p.id+'_g'+tier.grade})),gold={id:'reward_gold_g'+tier.grade},essence={id:'reward_essence_g'+tier.grade};
  if(condition==='2battle+reward')return [offense,guards[0],gold];
- if(condition==='1battle+reward+encounter')return [guards[0],gold,{id:'monster_lure'}];
- if(condition==='reward-only')return [essence,gold,{id:'monster_lure'}];
+ if(condition==='1battle+reward+encounter')return [guards[0],gold,{id:'monster_lure_g'+tier.grade}];
+ if(condition==='reward-only')return [essence,gold,{id:'monster_lure_g'+tier.grade}];
+ if(condition==='powder')return [essence,gold,{id:'reward_powder_g'+tier.grade}];
+ if(condition==='explore')return [guards[0],gold,{id:'search_g'+tier.grade,target:{category:'armor',kind:null}}];
+ if(condition==='precise')return [guards[0],essence,{id:'search_precise_g'+tier.grade,target:{category:'armor',kind:'heavy'}}];
+ if(condition==='bounty')return [guards[0],gold,{id:'bounty_lure_g'+tier.grade}].filter(p=>!p.id.startsWith('bounty_lure')||canUseWorldBountyLure(node));
  if(condition==='guard')return guards.slice(0,1);
  if(condition==='magic'||condition==='weak')return [{...offense,target:condition}];
  return [offense,...guards].slice(0,Number(condition));
@@ -82,21 +86,24 @@ function visit(setup,node,seed,condition){
  const tier=ALCHEMY_TIERS.find(t=>t.minStar<=node.rank&&node.rank<=t.maxStar);
  game.storage.materials['mana_star_'+tier.minStar]=20;
  game.storage.materials['essence_v2_fire_'+tier.minEssence]=20;
+ game.storage.materials.enchant_powder=20;
+ const startPowder=game.storage.materials.enchant_powder;
  const startG=game.gold,startMana=manaCount(game.storage.materials),startEssence=essenceCount(game.storage.materials);
  const batches=Math.ceil(node.battles/3);
  const isCombat=p=>data.items.get(p.id).alchemyV2.slot==='combat';
  for(const item of plan)for(let i=0;i<(isCombat(item)?batches:1);i++)brew(data,game,recipe(item.id));
+ const spentPowder=startPowder-game.storage.materials.enchant_powder;
  const price=startG-game.gold,spentMana=startMana-manaCount(game.storage.materials),spentEssence=startEssence-essenceCount(game.storage.materials);
  const session=new GameSession({storage:new MemoryStorage()});session.startNew(game);
  startRun(data,session,{dungeonId:node.id,worldStoneId:stone.id,stoneId:'00',seed,
   incenseSelection:Object.fromEntries(plan.map((p,i)=>[COMBAT_INCENSE_SLOTS[i],p]))});
- const result={clears:0,battles:0,wins:0,bossWins:0,bossBattles:0,questions:0,winQuestions:0,grossG:0,price,spentMana,spentEssence,used:plan.length,timeout:0,hpRemaining:0,mpRemaining:0,...emptyCost()};
+ const result={clears:0,battles:0,wins:0,bossWins:0,bossBattles:0,questions:0,winQuestions:0,grossG:0,price,spentMana,spentEssence,spentPowder,bountyOffers:0,used:plan.length,timeout:0,hpRemaining:0,mpRemaining:0,...emptyCost()};
  for(let step=0;session.run&&step<node.battles*5+20;step++){
   flushPendingLoot(data,session);
   const r=session.run;
   if(r.state==='cleared'){result.clears=1;returnToTown(data,session);break;}
   if(r.state==='return_point'){continueRun(session);continue;}
-  if(r.state==='bounty_choice'){chooseWorldBounty(data,session,'skip',r.bountyEncounter.instanceId);continue;}
+  if(r.state==='bounty_choice'){result.bountyOffers++;chooseWorldBounty(data,session,'skip',r.bountyEncounter.instanceId);continue;}
   if(!r.battle){
    useInterBattleItems(data,session.game,'standard',result,maxHp);
    for(const [i,p] of plan.entries())if(isCombat(p)&&!combatIncenseSlots(r)[COMBAT_INCENSE_SLOTS[i]]){
@@ -124,6 +131,7 @@ function visit(setup,node,seed,condition){
  result.netG=session.game.gold-startG;
  result.manaNet=manaCount(session.game.storage.materials)-startMana;
  result.essenceNet=essenceCount(session.game.storage.materials)-startEssence;
+ result.powderNet=(session.game.storage.materials.enchant_powder??0)-startPowder;
  result.endingHp=sum(session.game.party,m=>m.hp)/sum(session.game.party,m=>maxHp(data,m));
  return result;
 }
@@ -136,7 +144,7 @@ for(let star=start;star<=end;star++){
   for(const condition of conditions){
    const results=[];
    for(const node of nodes)for(let i=0;i<trials;i++)results.push(visit(game,node,seedFor('incense',salt,star,stage,node.key,i),condition));
-   const sums={};for(const k of ['clears','battles','wins','bossWins','bossBattles','questions','winQuestions','grossG','price','netG','spentMana','spentEssence','manaNet','essenceNet','used','timeout','hpRemaining','mpRemaining','hpSpent','mpSpent','itemsUsed','knockouts','incapacitations'])sums[k]=sum(results,r=>r[k]);
+   const sums={};for(const k of ['clears','battles','wins','bossWins','bossBattles','questions','winQuestions','grossG','price','netG','spentMana','spentEssence','spentPowder','manaNet','essenceNet','powderNet','bountyOffers','used','timeout','hpRemaining','mpRemaining','hpSpent','mpSpent','itemsUsed','knockouts','incapacitations'])sums[k]=sum(results,r=>r[k]);
    console.log(JSON.stringify({star,stage,condition,routes:results.length,...sums}));
   }
  }
