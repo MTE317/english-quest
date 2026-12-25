@@ -19,7 +19,7 @@ import {
 } from '../dungeon.js?v=expedition-save-1';
 import { backpackSummary, addItem } from '../loot.js?v=expedition-save-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
-import { createBattleView } from '../ui/battle-view.js?v=expedition-save-1';
+import { createBattleView } from '../ui/battle-view.js?v=style-d-2';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=expedition-save-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=expedition-save-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';

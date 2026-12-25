@@ -1,6 +1,6 @@
 # 敵ドット絵の制作基準 D
 
-2026-12-16 採用。MAP1 と今後の新規制作に適用する。既存の他地域は順次見直す。
+2026-12-16 採用。2026-12-23 にMAP1〜5の240種を基準に数値を定め、全20地域に適用。
 
 ![Dの5体](../../verification/map1-style-d/reference.png)
 
@@ -12,7 +12,7 @@ English Questの後期16bit風JRPG戦闘スプライト。見本Dの角ばった
 
 ## 採用チェック
 
-| 区分 | PNG・通常時 | 4択時 |
+| 区分 | PNG・通常時 | 4択の省スペース表示 |
 | --- | ---: | ---: |
 | 通常・季節・希少種 | 48 | 30 |
 | 強敵・中ボス | 64 | 40 |
@@ -22,4 +22,17 @@ English Questの後期16bit風JRPG戦闘スプライト。見本Dの角ばった
 
 [MAP1の62種](../../verification/map1-style-d/roster.png) ・ [草原でのサイズ比較（上48px・下30pxの合成見本）](../../verification/map1-style-d/scale.png)
 
-公開版の区分は world_enemy_redesign.json の grade と world_star1_encounters.json の追加分を使用。編成の strong 配列とは異なる。画像と参照の検証は node --test game/tests/map1-style-d.test.js で実行する。
+4択が画面内に収まるときは通常時のサイズを維持。表の寸法は1列表示の上限。2列時は従来どおり通常48px、縮小30pxが上限。
+
+## 納品PNGの判定
+
+MAP1〜5では透明部分を除いて48pxが24〜31色、64・72pxが26〜47色。最小余白は全240種が2px、暗い輪郭の割合は最低89.2%。以下はこの実測をもとにした制作時の許容範囲。
+
+- 非インターレースのRGBA各8bit。完全透明と完全不透明の2値。透明部分のRGBを集計から除く。
+- 48pxは8〜32色、64・72pxは8〜48色。主色ごとの段階数、左上光源、表情は目視で確認する。
+- 不透明な範囲の上下左右の最小余白を2〜4px、全画素に占める不透明部分を15〜75%にする。細い武器・角・触手や浮いたパーツも含める。
+- 上下左右のいずれかが透明な不透明画素を輪郭とし、その88%以上を暗色（R＋G＋Bが240未満）にする。暗い背景でも顔・武器・体が識別できるか縮小表示で確認する。
+- MAP1〜5は `world_enemy_redesign.json` の grade と `world_star1_encounters.json` の追加分、MAP6以降は新規登録時の `world_mapN.json` の role から判定する。編成の strong 配列では判定しない。再登場は元のIDを共用する。
+- 別制作の既存希少種12種は今回の再査定の対象外。共通テストでは48px、透過、占有率、最小余白1px以上、図鑑参照、重複を確認する。闘技場は専用テストで確認する。
+
+[全地域テスト](../../tests/enemy-style-d.test.js) はリポジトリ直下で `node --test game/tests/enemy-style-d.test.js`（Node.js 22）を実行する。[MAP6〜20の査定記録](../../verification/enemy-style-d/README.md)

@@ -828,10 +828,6 @@ body:has(.battle-screen) { background: #10171e; }
   --enemy-art-size: 48px;
   --enemy-question-size: 30px;
 }
-.battle-screen .battle-enemies.single-row .battle-enemy:has(.battle-enemy-sprite[src*="/map2_bounty_"]) {
-  --enemy-art-size: 72px;
-  --enemy-question-size: 45px;
-}
 .battle-screen .battle-enemies.single-row .battle-enemy.boss {
   flex-grow: 1.5;
   max-width: 144px;
@@ -841,14 +837,6 @@ body:has(.battle-screen) { background: #10171e; }
 .battle-screen .battle-enemies.single-row .battle-enemy.midboss {
   flex-grow: 1.3333;
   max-width: 132px;
-  --enemy-art-size: 64px;
-  --enemy-question-size: 40px;
-}
-.battle-screen .battle-enemies.single-row .battle-enemy:has(.battle-enemy-sprite[src*="/map3_bounty_"]) {
-  --enemy-art-size: 72px;
-  --enemy-question-size: 45px;
-}
-.battle-screen .battle-enemies.single-row .battle-enemy:has(.battle-enemy-sprite[src*="/map3_pearl_klav.png"]) {
   --enemy-art-size: 64px;
   --enemy-question-size: 40px;
 }
@@ -926,7 +914,7 @@ body:has(.battle-screen) { background: #10171e; }
 .battle-enemy-dialog .enemy-detail-close { width:100%; min-height:42px; margin:0; }
 @media(max-width:360px) { .enemy-detail-body { padding:10px; gap:8px; } }
 
-/* MAP1・MAP4・MAP5 の強敵・賞金首。敵枠の幅と戦闘上のボス判定はそのまま。 */
+/* 全地域の画像区分に合わせて通常時と4択時の上限を揃える。敵枠の幅と戦闘上のボス判定はそのまま。 */
 .battle-screen .battle-enemies.single-row .battle-enemy:has(.battle-enemy-sprite[data-art-size="64"]) {
   --enemy-art-size: 64px;
   --enemy-question-size: 40px;
