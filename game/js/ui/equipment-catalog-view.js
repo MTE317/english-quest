@@ -1,6 +1,6 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=retired-runtime-1';
-import { dropRefreshPreview } from '../drop-refresh.js?v=retired-runtime-1';
+import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=alchemy-loot-1';
+import { dropRefreshPreview } from '../drop-refresh.js?v=alchemy-loot-1';
 import { introTrialRoute } from '../intro-equipment-trial.js?v=gear12-1';
 import { gearDef, equipmentRequiredLevel, SLOT_LABEL } from '../character.js?v=retired-runtime-1';
 import { definitionWeight } from '../equipment-weight.js?v=gear12-1';
@@ -9,7 +9,7 @@ import { equipmentBaseRows, equipmentEffectRows, equipmentType, rarityLabel } fr
 import { equipmentEffectLine } from './equipment-effect-display.js?v=retired-runtime-1';
 import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
-import { catalogSites } from '../monster-catalog-details.js?v=alchemy-bands-4';
+import { catalogSites } from '../monster-catalog-details.js?v=alchemy-loot-1';
 
 const categories = { weapon:'武器', armor:'防具', accessory:'アクセサリー' };
 const count = rows => rows.filter(row => row.collected).length;

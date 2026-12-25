@@ -1,9 +1,9 @@
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
-import { learningView } from '../ui/skill-learning-view.js?v=alchemy-bands-4';
+import { learningView } from '../ui/skill-learning-view.js?v=alchemy-loot-1';
 import { learningState } from '../skill-learning.js?v=retired-runtime-1';
-import { openSkillDetails } from '../ui/skill-details.js?v=alchemy-bands-4';
-import { loadoutView } from '../ui/skill-loadout-view.js?v=alchemy-bands-4';
+import { openSkillDetails } from '../ui/skill-details.js?v=alchemy-loot-1';
+import { loadoutView } from '../ui/skill-loadout-view.js?v=alchemy-loot-1';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=retired-runtime-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
@@ -16,9 +16,9 @@ import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
 import { storageView } from '../ui/storage-view.js?v=retired-runtime-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=alchemy-bands-4';
+import { loadGameData } from '../gamedata.js?v=alchemy-loot-1';
 import { GameSession } from '../save.js?v=observed-actions-1';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=alchemy-bands-4';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=alchemy-loot-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
@@ -26,8 +26,8 @@ import {
 import {
   availableJobs, effectiveSkill, skillWeaponBlock,
 } from '../growth.js?v=retired-runtime-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=alchemy-bands-4';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=alchemy-bands-4';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=alchemy-loot-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=alchemy-loot-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 

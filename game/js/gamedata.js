@@ -1,9 +1,10 @@
+import { validateDungeonLootProfiles } from './dungeon-loot-profile.js';
 import { installRegion } from './world-expansion.js?v=current-battle-2';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=champion-combat-2';
 import { installChampionArena } from './arena-champions.js?v=champion-combat-2';
-import { installAlchemyV2 } from './alchemy-v2.js?v=alchemy-bands-4';
+import { installAlchemyV2 } from './alchemy-v2.js?v=alchemy-loot-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
 import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=current-battle-2';
 import { installStar1Encounters } from './world-star1-encounters.js?v=current-battle-2';
@@ -11,12 +12,12 @@ import {installIntroEquipmentTrial} from './intro-equipment-trial.js?v=gear12-1'
 import { validateWeightRules } from './equipment-weight.js?v=gear12-1';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=gear12-1';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=gear12-1';
-import { validateDropRefresh } from './drop-refresh.js?v=retired-runtime-1';
+import { validateDropRefresh } from './drop-refresh.js?v=alchemy-loot-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=gear12-1';
-import { installDropRefreshIncense } from './drop-refresh-incense.js?v=alchemy-bands-4';
+import { installDropRefreshIncense } from './drop-refresh-incense.js?v=alchemy-loot-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=gear12-1';
 import { installStartingEquipment } from './starter-equipment.js?v=retired-runtime-1';
-import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installSkillRefresh } from './skill-refresh.js';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';
@@ -355,6 +356,7 @@ export function buildGameData(raw) {
     installRegion(current,raw.worldMap18,18);
     installRegion(current,raw.worldMap19,19);
     installRegion(current,raw.worldMap20,20);
+    if (current.currentBattleOnly) validateDungeonLootProfiles(current);
     return current;
   }
   return live;

@@ -1,5 +1,5 @@
 import { effectiveSkill, learnedSkillLevel, skillMaxLevel } from '../growth.js?v=retired-runtime-1';
-import { skillMp } from '../battle.js?v=alchemy-bands-4';
+import { skillMp } from '../battle.js?v=alchemy-loot-1';
 import { upgradeLabels } from './skill-upgrade-labels.js';
 import { el } from '../dom.js?v=skill-growth-2';
 

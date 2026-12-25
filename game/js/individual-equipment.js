@@ -1,5 +1,5 @@
 import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
-import { AFFIX_V2, canonicalEffectId, isResistanceAffix, usesAffixV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { AFFIX_V2, canonicalEffectId, isResistanceAffix, usesAffixV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 
 export const usesIndividualEquipment = (data,generation=activeAffixGeneration(data)) =>

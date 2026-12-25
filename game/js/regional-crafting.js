@@ -1,4 +1,4 @@
-import { AFFIX_V2 } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { AFFIX_V2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { gearDropPool } from './gear-drop-rules.js?v=gear12-1';
 import { ARMOR_DEFINITION_V1 } from './individual-equipment.js?v=gear12-1';

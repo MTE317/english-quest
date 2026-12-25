@@ -2,8 +2,8 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=current-battle-2';
 import { regionName, worldNode } from '../world-journey.js?v=current-battle-2';
 import { enemySpriteUrl } from './enemy-sprite.js?v=combat-incense-3';
-import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=retired-runtime-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=alchemy-bands-4';
+import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=alchemy-loot-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=alchemy-loot-1';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=current-battle-2';
 import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 
@@ -81,7 +81,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     const dropInfo = dropRefreshSiteInfo(data,id);
     if (!offer.purchased) {
       render(panel, heading, offer.price === null ? el('p', {}, '販売準備中です。')
-        : [el('p', {}, `買い切り ${yen(offer.price)}。生息情報・全階数・${dropInfo ? '入手装備の★と共通装備の内訳' : '討伐レシピの進捗'}を確認できます。未遭遇の敵は「？？？」で表示します。`),
+        : [el('p', {}, `買い切り ${yen(offer.price)}。生息情報・全階数・${dropInfo ? '入手装備の★・出やすい装備・付きやすい効果' : '討伐レシピの進捗'}を確認できます。未遭遇の敵は「？？？」で表示します。`),
           rewardState.regions.size ? el('p', {class:'small muted'}, '全モンスター観測：' + yen(offer.price) + '／全図鑑完成：購入額の3〜5倍') : null,
           el('button', {type:'button', class:'primary', disabled:game.gold<offer.price, onclick:()=>onBuy(id)},
             `生息情報を購入する（${yen(offer.price)}）`),

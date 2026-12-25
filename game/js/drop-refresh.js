@@ -5,10 +5,10 @@ import { NAMED_DROP_GENERATION, namedDropRate, usesNamedRates } from './drop-ref
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ultimate-rarity-2';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
 import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=gear12-1';
-import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { craftAccess } from './craft-access.js?v=gear12-1';
 import { makeGear } from './character.js?v=retired-runtime-1';
-import { rollSet } from './enchantment-roll.js?v=retired-runtime-1';
+import { rollSet } from './enchantment-roll.js?v=alchemy-loot-1';
 import { pickWeighted } from './gear-drop-rules.js?v=gear12-1';
 
 const bodySlots = new Set(['head','body','arm']);
@@ -206,7 +206,8 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,generations) {
   const tier=candidate ? rarityFirstTier(candidate,rng,minimum) : null;
   const slots=tier?.slots ?? rollCraftAffixSlots(data.map1Crafting.affixQuality,rng);
   const mul=config.affixMultiplier;
-  const rolled=rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop',captureQuality:Boolean(tier)});
+  const rolled=rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop',captureQuality:Boolean(tier),
+    dropTheme:!def.unique&&tier?generations.dungeonProfile:null});
   const gear=makeGear(game,def.id,{
     rarity:tier?.rarity,affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:rolled.generation,
     effectSchema:rolled.effectSchema,affixContext:rolled.context,

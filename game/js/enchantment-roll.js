@@ -1,5 +1,5 @@
 import { rarityFirstGear } from './rarity-first.js?v=ultimate-rarity-2';
-import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample, affixNumericRule } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample, affixNumericRule } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=rarity-release-1';

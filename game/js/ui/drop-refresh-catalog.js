@@ -1,9 +1,10 @@
+import { dungeonLootProfile, dungeonLootCategoryWeight, dungeonThemeLabel } from '../dungeon-loot-profile.js';
 import { dropMintDefinition } from '../drop-refresh-lineup.js?v=gear12-1';
 import { namedDropRate } from '../drop-refresh-named.js?v=gear12-1';
 import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=ultimate-rarity-2';
 import { el } from '../dom.js?v=skill-growth-2';
-import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=retired-runtime-1';
+import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=alchemy-loot-1';
 import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=gear12-1';
 
 const CATEGORY_LABELS = { weapon:'武器', armor:'防具', shield:'盾', cloak:'マント', accessory:'装飾品' };
@@ -17,11 +18,13 @@ export function dropRefreshSiteInfo(data, dungeonId) {
   const star = siteRank(data,node);
   const pool = dropRefreshPool(data,star);
   const rush = rarityFirstActive(data) && bossRushCommon(data,node);
+  const profile=dungeonLootProfile(data,dungeonId);
   const totals = new Map();
-  for (const { category, weight } of pool) totals.set(category, (totals.get(category) ?? 0) + weight);
+  for (const { category, weight } of pool) totals.set(category, (totals.get(category) ?? 0) + weight*dungeonLootCategoryWeight(profile,category));
   const sum = [...totals.values()].reduce((a,b) => a+b,0);
   return {
     star,
+    ...(profile?{tendency:{category:profile.category?CATEGORY_LABELS[profile.category]:'特になし（共通比率）',primary:dungeonThemeLabel(data,profile.primary),secondary:dungeonThemeLabel(data,profile.secondary),chance:profile.affixChance}}:{}),
     ...(rush?{rush}:rarityFirstActive(data)?{ordinaryRange:data.balance.loot_refresh.rarityFirst.normalBattleWeights.map((w,i)=>w>0?i+2:null).filter(Boolean)}:{}),
     categories: [...totals].map(([key,value]) => ({ label:CATEGORY_LABELS[key], rate:value/sum })),
   };
@@ -132,6 +135,9 @@ export function showSiteDropRates(info, data) {
   const powder=data&&essenceRefreshActive(data)?data.balance.loot_refresh.essenceRefresh.powder:null;
   const cfg=data&&(rarityFirstActive(data)?data.balance.loot_refresh.rarityFirst:data.balance.loot_refresh);
   return el('div',{class:'small muted'},
+    info.tendency?el('p',{},el('strong',{},'出やすい装備：'+info.tendency.category), ' ／ ',
+      el('strong',{},'付きやすい効果：'+info.tendency.primary+'（主）・'+info.tendency.secondary+'（副）'),
+      '（共通装備の付与枠がある場合、最初の枠に'+fmtRate(info.tendency.chance)+'のテーマ抽選）'):null,
     el('p',{},`入手装備：★${info.star} ／ 共通装備の内訳（探索香なし）：`,
       info.categories.map(({label,rate})=>label+fmtRate(rate)).join('・'),
       info.ordinaryRange?.length?` ／ 通常戦：${info.ordinaryRange[0]}〜${info.ordinaryRange.at(-1)}点`:null),

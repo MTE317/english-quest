@@ -1,4 +1,4 @@
-import { returnItems } from '../dungeon.js?v=alchemy-bands-4';
+import { returnItems } from '../dungeon.js?v=alchemy-loot-1';
 
 export function expeditionCarry(data, game, run, readOnly = false) {
   const feather = game.items?.return_feather ?? 0;
