@@ -1,5 +1,5 @@
 import { MATERIAL_PRIORITIES, materialPriority } from '../material-payment.js?v=auto-1';
-import { GameSession } from '../save.js?v=current-cleanup-1';
+import { GameSession } from '../save.js?v=observed-actions-1';
 import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=adventure-learning-1';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { learningStatistics } from '../learning-stats.js?v=adventure-learning-1';
