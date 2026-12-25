@@ -65,7 +65,7 @@ import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=retired-runtime-1';
 import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=retired-runtime-1';
 import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
-import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
+import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities, learnMonsterAction } from './monster-knowledge.js?v=observed-actions-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
   applySongFinale, scopeMatches, masterCondition, grantProtection, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
   masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity, finishMasterRoundEffects,
@@ -4890,6 +4890,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   if (usesSkillRefresh(data, game)) enemy.lastOpportunityRound = b.round;
   if (enemy.statuses.fear) enemy.statuses.fear.turns = enemyStatusDuration('fear',enemy.boss,false,enemy.statuses.fear.turns);
   const announce = name => onEnemyAction?.(e, name);
+  const observe = skill => learnMonsterAction(game, enemy, skill);
   if(enemy.redesignCharge&&!charge)return;
   const multi = enemyActionCount(enemy) > 1;
   const first = !multi || enemy.multiActionEffects?.round !== b.round;
@@ -4986,6 +4987,11 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
 
   if (enemy.rare) {
     const action=rareTurn(enemy,p=>chance(b,p));
+    const rareKind = {
+      '逃げ出した！':'escape', '傷を癒やした！':'heal', '身をひるがえした！':'buff',
+      '守りを切り替えた！':'buff', '勢いをつけた！':'buff', '守りを固めた！':'buff',
+    }[action];
+    if (rareKind) observe({name:action,kind:rareKind,targets:'self'});
     announce(action);
     log(b,enemy.name+'は'+action);
     finish();
@@ -5086,7 +5092,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   if(redesigned&&skill.kind==='cover'){
     spendEnemySkill(enemy,skill,b.round);enemy.lastSkillId=skill.id;
     enemy.redesignCover={target:selected.friend,expiresRound:b.round+1};
-    announce(skill.name);log(b,enemy.name+'は'+b.enemies[selected.friend].name+'を守る構えを取った');finish({performed:true,physical:true});return;
+    observe(skill);announce(skill.name);log(b,enemy.name+'は'+b.enemies[selected.friend].name+'を守る構えを取った');finish({performed:true,physical:true});return;
   }
   if(redesigned)intent.sweep=skill.targets==='all'||Number(skill.targets)>1;
   if (skill) {
@@ -5116,6 +5122,8 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       log(b,`${enemy.name}の${skill.name}！ ${ally.name}の${ {str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御',spd:'素早さ'}[skill.stat]}が上がった`);
     }
     if (skill.kind !== 'attack' && skill.kind !== 'charge') {
+      observe({...skill, targets: skill.targets ?? skill.target ??
+        (skill.kind === 'heal' ? 'enemySide' : 'self')});
       announce(skill.name);
       finish({performed:true,magic:skill.magic,physical:!skill.magic});
       return;
@@ -5127,7 +5135,11 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     const ward = enemy.tactics === 'ward' && !enemy.buffs?.str && b.round % 3 === 1;
     const disrupt = enemy.tactics === 'disrupt' && b.round % 3 === 2;
     if (friend || ward || disrupt) {
-      announce(ENEMY_TACTIC_NAMES[enemy.tactics]);
+      const name = ENEMY_TACTIC_NAMES[enemy.tactics];
+      observe({name, kind: ward ? 'buff' : disrupt ? 'debuff' : 'heal',
+        targets: ward ? 'self' : disrupt ? 1 : 'enemySide',
+        stat: ward || disrupt ? 'str' : undefined});
+      announce(name);
       enemy.mp -= 3;
       if (ward) {
         putBuff(enemy.buffs ??= {}, 'str', 0.25, 3);
@@ -5165,6 +5177,10 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   if(redesigned&&!charge&&targets.length===1&&lured!=null&&selected.targets.includes(lured))targets[0]=lured;
   const namedAttack = redesigned?skill.name:intent.sweep ? intent.label : skill?.name;
   if (!targets.length) {
+    // ため技の予告や中断は記録しない。発動して届かなかった技は観測済み。
+    if (skill) observe({...skill, name:namedAttack ?? skill.name, targets:skill.targets ?? (intent.sweep ? 'all' : 1)});
+    else observe({name:namedAttack ?? '通常攻撃',kind:'attack',basic:!intent.sweep,
+      element:enemy.attackElement,targets:intent.sweep ? 'all' : 1,status:enemy.status});
     announce(namedAttack ?? '通常攻撃');
     log(b,`${enemy.name}の攻撃は届かなかった`);
     finish();
@@ -5174,7 +5190,11 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   if (!skill && actionMagic && !intent.sweep && Number.isFinite(enemy.mp)) enemy.mp -= 2;
   const attackElement = skill ? skill.element : enemy.attackElement;
   const magicName = actionMagic ? `${data.elements.get(attackElement)?.name ?? ''}魔法` : null;
-  announce(namedAttack ?? magicName ?? '通常攻撃');
+  const actionName = namedAttack ?? magicName ?? '通常攻撃';
+  observe(skill ? {...skill, name:actionName, magic:actionMagic, targets:skill.targets ?? (intent.sweep ? 'all' : 1)} :
+    {name:actionName, kind:'attack', basic:!intent.sweep, magic:actionMagic,
+      element:attackElement, targets:intent.sweep ? 'all' : 1, status:enemy.status});
+  announce(actionName);
   const attackStatuses=redesigned?(skill.ailments??[]):[{id:skill?skill.status:enemy.status,rate:skill?skill.statusRate:enemy.statusRate}].filter(x=>x.id);
   const stanceReactions = [], gearReactions = [];
   const reactions=playerReactions(b);

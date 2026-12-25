@@ -6,9 +6,9 @@ import { baseStat, STAT_LABEL } from '../character.js?v=retired-runtime-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=inheritance-trial-1';
-import { GameSession } from '../save.js?v=current-cleanup-1';
+import { GameSession } from '../save.js?v=observed-actions-1';
 import { normalizeSessionGame } from '../game-state.js?v=alchemy-consolidated-1';
-import { seededRng } from '../dungeon.js?v=inheritance-trial-1';
+import { seededRng } from '../dungeon.js?v=observed-actions-1';
 import {
   calendarOf,
 } from '../town.js?v=alchemy-consolidated-1';
@@ -19,14 +19,14 @@ import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=al
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=champion-arena-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=observed-actions-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=champion-arena-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=observed-actions-1';
 import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=current-battle-2';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=current-battle-2';
+import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=observed-actions-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=inheritance-trial-1';
 import { recoverTownParty } from '../town-recovery.js?v=retired-runtime-1';
 import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';

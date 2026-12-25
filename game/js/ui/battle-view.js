@@ -1,4 +1,4 @@
-import { openSkillDetails } from './skill-details.js?v=retired-runtime-1';
+import { openSkillDetails } from './skill-details.js?v=observed-actions-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=alchemy-consolidated-1';
 import { readCombatFormula } from '../combat-formula.js';
@@ -12,15 +12,15 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=battle-evade-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=alchemy-evade-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=observed-actions-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=retired-runtime-1';
 import { maxHp, maxMp } from '../character.js?v=retired-runtime-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
-import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
+import { monsterKnowledge } from '../monster-knowledge.js?v=observed-actions-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
-import { battleEnemyDetail } from './battle-enemy-detail.js?v=current-battle-2';
-import { affinityView } from './enemy-affinity-view.js?v=current-battle-2';
+import { battleEnemyDetail } from './battle-enemy-detail.js?v=observed-actions-1';
+import { affinityView } from './enemy-affinity-view.js?v=observed-actions-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=battle-evade-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=battle-evade-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
@@ -584,7 +584,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const section=(title,...children)=>el('section',{class:'enemy-detail-section'},el('h4',{},title),children);
     const actionRows=detail.actions.map(action=>el('li',{},
       el('span',{class:'enemy-detail-action-name'},action.name,action.basic?el('small',{},'通常攻撃'):null),
-      el('span',{class:'enemy-detail-action-attribute'},action.attribute)));
+      el('span',{class:'enemy-detail-action-attribute'},[action.kind,action.type,action.attribute==='—'?'':action.attribute,action.target].filter(Boolean).join('・'),
+        action.effect||action.statuses.length?el('small',{},[action.effect,action.statuses.length?action.statuses.join('・')+'付与':''].filter(Boolean).join('・')):null)));
     const hiddenResource=(label,key)=>el('div',{class:'enemy-detail-resource-locked'},el('span',{},label),lockText(key));
     render(encyclopedia,el('div',{class:'battle-encyclopedia-body enemy-detail-body'},
       el('header',{class:'enemy-detail-header'},battleEnemyArt(run.dungeonId,enemy),
@@ -597,7 +598,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         detail.allAffinities?null:lockText('affinities')),
       section('状態異常相性',detail.statuses?affinityView(data,detail.statusGroups,true,'status'):lockText('statuses')),
       section('使用技',actionRows.length?el('ul',{class:'enemy-detail-action-list'},actionRows):null,
-        enemy.rare&&!detail.skills?lockText('skills'):!detail.basic?lockText('basic'):!detail.skills?el('div',{class:'enemy-detail-locked'},'その他の技：'+locked('skills')):null),
+        el('div',{class:'enemy-detail-locked'},actionRows.length?'未確認の技は非表示':'？？？（技を確認すると解放）')),
       el('button',{class:'enemy-detail-close',onclick:()=>encyclopedia.close(),autofocus:true},'閉じる')));
     encyclopedia.showModal();
     encyclopedia.scrollTop=0;

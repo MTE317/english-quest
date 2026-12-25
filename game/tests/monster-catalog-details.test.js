@@ -5,6 +5,7 @@ import { catalogSites, catalogEnemyProfiles, catalogAction, catalogAffinityGroup
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeEnemy, createBattle, battleRewards } from '../js/battle.js';
 import { pinEnemyStatPreview, encounterStatsForRun } from '../js/encounter-stat-preview.js';
+import { learnMonsterAction } from '../js/monster-knowledge.js';
 import { monsterCatalogDetail } from '../js/ui/monster-catalog-view.js';
 
 function installCatalogDom() {
@@ -54,9 +55,12 @@ test('図鑑の行動・能力は公開遠征の現行値と一致し、未遭�
       return monsterCatalogDetail(data,game,monster).filter(Boolean).map(n=>n.textContent).join(' ');
     };
     assert.doesNotMatch(view(0),/花羽の風|しびれ花粉|魔素/);
-    assert.match(view(1),/花羽の風/);
-    assert.doesNotMatch(view(1),/しびれ花粉|魔素/);
-    assert.match(view(2),/しびれ花粉/);
+    assert.doesNotMatch(view(5),/花羽の風|しびれ花粉/);
+    learnMonsterAction(game,p.enemy,p.skills.find(s=>s.basic));
+    assert.match(view(0),/花羽の風/);
+    assert.doesNotMatch(view(2),/しびれ花粉|魔素/);
+    learnMonsterAction(game,p.enemy,p.skills.find(s=>s.name==='しびれ花粉'));
+    assert.match(view(0),/しびれ花粉/);
     assert.doesNotMatch(view(3),/戦闘AP|基礎AP/);
     assert.doesNotMatch(view(4),/魔素/);
     assert.match(view(5),/魔素/);

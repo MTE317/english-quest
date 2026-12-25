@@ -91,3 +91,26 @@ export function hitEffectiveness(multiplier) {
   if (multiplier < 1 - 1e-9) return 'resist';
   return 'normal';
 }
+
+/** 実行した行動の公開情報だけを保存する。技の抽選条件や倍率は記録しない。 */
+export function learnMonsterAction(game, enemy, skill) {
+  if (!enemy.monsterId || !skill?.name) return;
+  if (!game.catalog?.monsters?.includes(enemy.monsterId)) encounterMonsters(game, [enemy]);
+  const attack = ['attack', 'charge'].includes(skill.kind);
+  const action = {
+    name: skill.name, kind: skill.kind, basic: Boolean(skill.basic),
+    ...(attack ? { magic: Boolean(skill.magic), element: Array.isArray(skill.element) ? [...skill.element] : skill.element ?? 'none' } : {}),
+    targets: skill.targets ?? skill.target ?? (skill.sweep ? 'all' : attack ? 1 : null),
+    ...(skill.stat ? { stat: skill.stat } : {}),
+    ailments: [...new Set([...(skill.ailments ?? []).map(a => a.id), skill.status].filter(Boolean))]
+      .sort().map(id => ({ id })),
+  };
+  const actions = ((game.catalog.observedActions ??= {})[enemy.monsterId] ??= []);
+  const key = JSON.stringify(action);
+  if (!actions.some(known => JSON.stringify(known) === key)) actions.push(action);
+}
+
+/** 討伐数・技マスターではなく、実際の観測記録を参照する。 */
+export function observedMonsterActions(game, monster) {
+  return game.catalog?.observedActions?.[monster.monsterId ?? monster.id] ?? [];
+}

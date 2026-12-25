@@ -2,7 +2,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { actionSkills, ultimateSkills, capacity, usedCapacity, effectiveSkill, learnedSkillLevel,
   skillMaxLevel, skillWeaponBlock } from '../growth.js?v=retired-runtime-1';
 import { refreshSkillAvailable } from '../skill-refresh.js';
-import { skillMp } from '../battle.js?v=alchemy-evade-1';
+import { skillMp } from '../battle.js?v=observed-actions-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { moveSkill, replaceSkills, saveLoadout } from '../skill-loadout.js?v=retired-runtime-1';
