@@ -40,6 +40,11 @@ test('公開調合は10系統40種類のみ、同帯素材・合意済み価格�
  assert.equal(data.items.get('element_guard_g1').value,30);
  assert.equal(data.items.get('status_guard_g1').value,40);
  assert.equal(data.items.get('reward_powder_g1').value,100);
+ for(let grade=1;grade<=4;grade++){
+   const item=data.items.get('bounty_lure_g'+grade);
+   assert.equal(item.value,70);
+   assert.match(item.description,/＋70pt（上限80%）/);
+ }
  assert.equal(alchemyGuardTargets(data,data.items.get('element_guard_g1')).length,12);
  assert.equal(alchemyGuardTargets(data,data.items.get('status_guard_g1')).length,4);
  assert.equal(alchemyGuardTargets(data,data.items.get('offense_g1')).length,3);
