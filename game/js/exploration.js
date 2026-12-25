@@ -4,7 +4,7 @@ import { maxHp, maxMp } from './character.js?v=retired-runtime-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
 import { usesMap1Loot } from './map1-crafting.js?v=gear12-1';
 import { monsterPool } from './encounter.js?v=shared-incense-3';
-import { addItem, rollGearDrop } from './loot.js?v=shared-incense-3';
+import { addItem, rollGearDrop } from './loot.js?v=dungeon-loot-1';
 
 export function planExploration(config, dungeonId, route, rng) {
   if (!config) return [];

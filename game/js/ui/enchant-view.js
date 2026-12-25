@@ -3,9 +3,9 @@ import { gearAffixValue, gearDef } from '../character.js?v=retired-runtime-1';
 import { gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=retired-runtime-1';
 import { effectDisplay, effectLabel } from '../equipment-effects.js?v=rarity-release-1';
-import { enchantCost } from '../enchantment-roll.js?v=retired-runtime-1';
+import { enchantCost } from '../enchantment-roll.js?v=dungeon-loot-1';
 import { ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=auto-1';
-import { focusCandidates, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=enchant-b-1';
+import { focusCandidates, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=dungeon-loot-1';
 import { RARITY_FIRST_IDS } from '../rarity-first.js?v=ultimate-rarity-2';
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID } from '../rarity-items.js?v=affix-transfer-1';
 import {

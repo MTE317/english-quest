@@ -6,7 +6,7 @@ import { archiveManaAfterglow, retireManaAfterglow } from './mana-afterglow-reti
 import { syncWeightGeneration, WEIGHT_C } from './equipment-weight.js?v=gear12-1';
 import { recoverTownParty } from './town-recovery.js?v=retired-runtime-1';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=gear12-1';
-import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=dungeon-loot-1';
 import { DEX_COMBAT, MND_HEALING, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { assertCurrentWorldProgress, ensureWorldJourney } from './world-journey.js?v=current-battle-2';

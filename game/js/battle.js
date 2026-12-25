@@ -1,7 +1,7 @@
 import { delayOpeningEscape, rareHit, rareTurn, rareDefeat } from './rare-species.js';
 import { rareRewards } from './rare-rewards.js';
 import {design,skillKey as f2,weaponProfile,proficiency,arrowBonus} from './f2.js';
-import {dropRefreshRole} from './drop-refresh.js?v=retired-runtime-1';
+import {dropRefreshRole} from './drop-refresh.js?v=dungeon-loot-1';
 import { machine as machineBase, puppetGuard, ghostPower } from './job-effect-values.js';
 import { usesGearGap, weaponStarFactor, armorStarFactor } from './early-encounter-balance.js';
 import { statusValueFor, statusBaseRateFor, statusRateCap, enemyStatusDuration, BURN_STR_DOWN, BIND_SPD_DOWN, tauntTarget, reassessEnemyProfile, playerAuthoredRate, STATUS_URGENCY } from './status-balance.js';
@@ -34,7 +34,7 @@ import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weapon
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=gear12-1';
 import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=retired-runtime-1';
-import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=dungeon-loot-1';
 import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';

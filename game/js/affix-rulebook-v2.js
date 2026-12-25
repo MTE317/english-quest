@@ -1,3 +1,4 @@
+import { dungeonThemePool } from './dungeon-loot-profile.js';
 import { ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import {essenceGrade, refreshedEssenceWeight} from './essence-grades.js?v=essence-refresh-1';
 // #288. Generation 2 is never selected by the published generation-0 data.
@@ -313,7 +314,7 @@ export function affixV2CraftRating(data, def, affixes, workshopMultiplier, value
   return { score, rarity: RARITIES[boundaries.filter(threshold => score >= threshold).length] };
 }
 
-export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,material=null, source='drop', craftSlots, captureQuality=false, focusId} = {}) {
+export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,material=null, source='drop', craftSlots, captureQuality=false, focusId, dropTheme} = {}) {
   const { commonCounts, uniqueCounts, uniqueCommonCounts, registry, priorityChance } = data.affixV2;
   const unique = craftSlots == null && (forceUnique || def.unique || def.recipeId || rarity === 'unique');
   const affixes={}, origins={}, positions={};
@@ -343,8 +344,10 @@ export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,mat
   const focused = focusId && pool.find(row => row.id === focusId);
   if (focusId && !focused) throw Error('指定した効果は付与できません。');
   for(let i=0,n=craftSlots ?? uniform(rng,...counts);i<n;i++){
+    const themed = i===0 && source==='drop' && !unique && !def.unique && !material && !focusId
+      ? dungeonThemePool(pool,dropTheme,rng) : null;
     const row = i === 0 && focused && rng() < data.balance.equipment_economy.enchant.full.focusChance
-      ? focused : select(pool,rng,guidance);
+      ? focused : select(themed??pool,rng,guidance);
     if (row.numeric) {
       const basis = affixV2CommonBasis(data,def,row,unique?'unique':rarity);
       const position = rng();

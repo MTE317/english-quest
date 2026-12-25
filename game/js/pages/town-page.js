@@ -5,10 +5,10 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { baseStat, STAT_LABEL } from '../character.js?v=retired-runtime-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=shared-incense-3';
+import { loadGameData } from '../gamedata.js?v=dungeon-loot-1';
 import { GameSession } from '../save.js?v=observed-actions-1';
 import { normalizeSessionGame } from '../game-state.js?v=shared-incense-3';
-import { seededRng } from '../dungeon.js?v=shared-incense-3';
+import { seededRng } from '../dungeon.js?v=dungeon-loot-1';
 import {
   calendarOf,
 } from '../town.js?v=shared-incense-3';
@@ -21,7 +21,7 @@ import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=shared-incense-3';
 import { buyGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=shared-incense-3';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=dungeon-loot-1';
 import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=current-battle-2';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';

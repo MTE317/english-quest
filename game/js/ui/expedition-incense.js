@@ -1,6 +1,6 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { alchemySearchTargets, alchemyGuardTargets, alchemyApplies, alchemyRangeLabel, INCENSE_SLOTS, combatIncenseEffect, incenseExclusive, OFFENSIVE_INCENSE } from '../alchemy-v2.js?v=shared-incense-3';
-import { canUseWorldBountyLure, useIncense, combatIncenseSlots, incenseMatchesStar, selectSharedIncense } from '../dungeon.js?v=shared-incense-3';
+import { canUseWorldBountyLure, useIncense, combatIncenseSlots, incenseMatchesStar, selectSharedIncense } from '../dungeon.js?v=dungeon-loot-1';
 import { button, note, openSheet } from './expedition-ui.js?v=shared-incense-3';
 
 const labels = {combat:'枠1',combat2:'枠2',combat3:'枠3',reward:'探索・報酬',encounter:'遭遇調整'};

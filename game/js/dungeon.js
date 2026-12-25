@@ -1,6 +1,7 @@
+import { activeDungeonLootGeneration } from './dungeon-loot-profile.js';
 import { queueArenaUnlockNotice } from './arena-jobs.js?v=champion-combat-2';
 import { addRareEncounter, rareSpeciesEnabled } from './rare-species.js';
-import { dropRefreshRole } from './drop-refresh.js?v=retired-runtime-1';
+import { dropRefreshRole } from './drop-refresh.js?v=dungeon-loot-1';
 import {activeEnemyConceptRevision} from './enemy-concepts.js';
 import { pinEnemyActionCounts } from './enemy-action-order.js';
 import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun, encounterForAlchemyRun, departureIncenseExclusive, alchemyApplies, combatIncenseEffect, incenseExclusive, COMBAT_INCENSE_SLOTS, settleRetiredAlchemy } from './alchemy-v2.js?v=shared-incense-3';
@@ -12,7 +13,7 @@ import { assertExpeditionWeight } from './equipment-weight.js?v=gear12-1';
 import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=gear12-1';
 import { recoverTownParty } from './town-recovery.js?v=retired-runtime-1';
-import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=dungeon-loot-1';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
 import { crystalDropSnapshot } from './rarity-items.js?v=affix-transfer-1';
 import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=shared-incense-3';
@@ -38,7 +39,7 @@ import { recordMonsterDefeats } from './monster-knowledge.js?v=observed-actions-
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=gear12-1';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=shared-incense-3';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=shared-incense-3';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=dungeon-loot-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=retired-runtime-1';
 import { calendarOf } from './town.js?v=shared-incense-3';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
@@ -399,6 +400,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       ...activeWorldEnemyCombatRules(data),
       ...(rarityFirstActive(data) ? {rarityCrystalDrops:crystalDropSnapshot(data),dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
+        dungeonLootGeneration:activeDungeonLootGeneration(data),
         mndAffixGeneration:randomMndActive(data)?MND_AFFIX_GENERATION:0,
         onHitAffixGeneration:randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0,
         ordinaryRarityWeights:[...(data.balance.loot_refresh.rarityFirst.ordinaryWeights ?? data.balance.loot_refresh.rarityFirst.weights)]} : {}),

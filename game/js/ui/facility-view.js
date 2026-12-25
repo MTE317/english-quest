@@ -4,7 +4,7 @@ import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
 import { enchantView } from './enchant-view.js?v=shared-incense-3';
 import { itemIcon, materialIcon } from './item-icons.js?v=affix-transfer-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=gear12-1';
-import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=enchant-b-1';
+import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=dungeon-loot-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=gear12-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=gear12-1';
@@ -24,7 +24,7 @@ import { craft, brew, brewMaterials, craftAccess, craftNeeds, craftGearStats, ca
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=retired-runtime-1';
 import { availableStones, starStonePlan, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=auto-1';
-import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost } from '../enchantment-roll.js?v=retired-runtime-1';
+import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost } from '../enchantment-roll.js?v=dungeon-loot-1';
 import { armorIcon, equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';

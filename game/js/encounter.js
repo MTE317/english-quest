@@ -1,6 +1,6 @@
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { monsterLurePatternWeight } from './alchemy-v2.js?v=shared-incense-3';
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=dungeon-loot-1';
 // 出てくる敵を決める（ダンジョンと階から）。
 import { makeEnemy } from './battle.js?v=shared-incense-3';
 import { affixSum } from './character.js?v=retired-runtime-1';
