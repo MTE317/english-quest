@@ -1,5 +1,5 @@
-import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=retired-runtime-1';
-import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=retired-runtime-1';
+import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=habitat-gold-2';
+import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=habitat-gold-2';
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=affix-transfer-1';
 import { dropIncenseChoices } from '../drop-refresh-incense.js?v=gear12-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
@@ -16,19 +16,19 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   lateRestStop, restStopGuide, runFloorCount,
   flushPendingLoot,
-} from '../dungeon.js?v=retired-runtime-1';
+} from '../dungeon.js?v=habitat-gold-2';
 import { backpackSummary, addItem } from '../loot.js?v=retired-runtime-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
-import { createBattleView } from '../ui/battle-view.js?v=retired-runtime-1';
+import { createBattleView } from '../ui/battle-view.js?v=habitat-gold-2';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=retired-runtime-1';
-import { expeditionCarry } from '../ui/expedition-carry.js?v=retired-runtime-1';
-import { hasGuildHabitat } from '../guild-habitat.js?v=habitat-economy-1';
+import { expeditionCarry } from '../ui/expedition-carry.js?v=habitat-gold-2';
+import { hasGuildHabitat } from '../guild-habitat.js?v=habitat-gold-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=astraea-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=gear12-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=retired-runtime-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=habitat-gold-2';
 
 import { expeditionScene, expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
@@ -36,8 +36,8 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=retired-runtime-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=astraea-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=retired-runtime-1';
-import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=habitat-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=habitat-gold-2';
+import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=habitat-gold-2';
 
 const view = document.getElementById('view');
 const session = new GameSession();
