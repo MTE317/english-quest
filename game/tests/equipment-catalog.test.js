@@ -4,6 +4,7 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { equipmentCatalogRows } from '../js/ui/drop-refresh-catalog.js';
 import { catalogEquipmentDetails } from '../js/ui/equipment-catalog-view.js';
+import { NAMED_DROP_GENERATION } from '../js/drop-refresh-named.js';
 import { dropRefreshPool } from '../js/drop-refresh.js';
 import { rollBattleLoot } from '../js/loot.js';
 import { equipmentBaseRows, equipmentEffectRows } from '../js/equipment-picker-model.js';
@@ -70,7 +71,7 @@ test('全登録品の図鑑に必要Lv・重量・基礎値を表示し、UIDや
 
 test('★1の地点別の共通装備と固有盾の図鑑値が、同じ場所の最低等級ドロップと一致する', () => {
   const game = fresh();
-  const ruleSnapshot = {...game,worldVersion:2,dropRarityGeneration:1,namedDropGeneration:1,dropLineupGeneration:data.dropRefreshRoleIdentityVersion};
+  const ruleSnapshot = {...game,worldVersion:2,dropRarityGeneration:1,namedDropGeneration:NAMED_DROP_GENERATION,dropLineupGeneration:data.dropRefreshRoleIdentityVersion};
   game.catalog = {gear:['sword_t2','u_old_road_knight_shield']};
   game.worldJourney.seen = ['map1_grassland','map1_old_road'].map(id=>data.worldRoutes.nodes.find(n=>n.id===id).key);
   const entries = allEntries(game);

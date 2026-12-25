@@ -157,7 +157,8 @@ test('賞金首52銘柄は2効果以上、上位の特効偏りを低減し全23
     const d=definitionForInstance(data,gear);
     gear.rarity='rare';gear.dropRarityFill=data.balance.loot_refresh.rarityFirst.gapFill[2];
     const p=equipmentPerformance(data,member,gear,undefined,{includeAptitude:false});
-    return {d,weight:definitionWeight(data,d),hands:d.introEquipmentDefinition?.hands??weaponHandsForGeneration(data,d),...p};
+    return {d,weight:definitionWeight(data,d),hands:d.introEquipmentDefinition?.hands??weaponHandsForGeneration(data,d),...p,
+      fixed:Object.fromEntries(Object.entries(p.fixed).map(([k,v])=>[canonicalEffectId(k),v]))};
   };
   for(const entry of uniqueEntries){
     const named=profile(entry,entry.def);
@@ -166,7 +167,7 @@ test('賞金首52銘柄は2効果以上、上位の特効偏りを低減し全23
       .filter(d=>d.slot===entry.def.slot&&(d.armorWeight??d.kind)===(entry.def.armorWeight??entry.def.kind))
       .map(d=>profile(entry,d)).filter(p=>p.hands===named.hands);
     assert.ok(common.length);
-    const dominates=other=>other.weight<=named.weight&&other.d.addedElement===named.d.addedElement&&
+    const dominates=other=>other.weight<=named.weight&&(other.d.addedElement??null)===(named.d.addedElement??null)&&
       Object.entries(named.base).every(([k,v])=>(other.base[k]??0)>=v)&&
       [...new Set([...Object.keys(other.fixed),...Object.keys(named.fixed)])]
         .every(k=>(other.fixed[k]??0)>=(named.fixed[k]??0));

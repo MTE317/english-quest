@@ -11,6 +11,7 @@ import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPending
   surveyWorldExit, chooseWorldExit, enterWorldFrontier, returnToTown } from '../js/dungeon.js';
 import { makeEncounter, planWorldBounty, makeWorldBountyOffer, floorRow } from '../js/encounter.js';
 import { publicMonsterReward } from '../js/monster-rewards.js';
+import { NAMED_BALANCE } from '../js/named-drop-balance.js';
 import { dropRefreshRole } from '../js/drop-refresh.js';
 import { levelBasedEnemyXp } from '../js/expedition-experience.js';
 import { rollBattleLoot } from '../js/loot.js';
@@ -344,16 +345,22 @@ test(`第${region}地域の固有装備は実際の戦利品にも公開装備�
   for(const [monsterId,role,template,id,name,fixed] of config.namedItems){
     const node=sites.find(n=>n.habitat.some(h=>h.id===monsterId));
     const enemy={monsterId,bounty:role==='bounty',boss:role==='boss'||role==='midboss',rewardProfile:data.rewardProfiles[monsterId]};
-    const loot=rollBattleLoot(data,s.game,node.id,1,[enemy],()=>0,{ruleSnapshot:s.run});
-    const item=loot.gear.find(g=>g.id===id);
-    assert.equal(item?.introEquipmentTrial,1,id);
-    const def=gearDef(data,item), base=data.introEquipmentTrial.rows.get(template);
-    assert.equal(def.name,name);
-    assert.equal(def.star,node.rank);
-    assert.deepEqual(def.introEquipmentDefinition.base,base.base);
-    assert.equal(def.introEquipmentDefinition.weight,base.weight);
-    assert.deepEqual(def.intrinsicEffects,fixed);
-    for(const key of Object.keys(fixed)) assert.ok(!Object.hasOwn(item.affixes,key));
+    const base=data.introEquipmentTrial.rows.get(template);
+    for(const namedDropGeneration of [2,3]){
+      const loot=rollBattleLoot(data,s.game,node.id,1,[enemy],()=>0,{ruleSnapshot:{...s.run,namedDropGeneration}});
+      const item=loot.gear.find(g=>g.id===id);
+      assert.equal(item?.introEquipmentTrial,1,id);
+      const def=gearDef(data,item);
+      assert.equal(def.name,name);
+      assert.equal(def.star,node.rank);
+      assert.deepEqual(def.introEquipmentDefinition.base,base.base);
+      assert.equal(def.introEquipmentDefinition.weight,base.weight);
+      const expected=namedDropGeneration===3?{...NAMED_BALANCE.get(id).fixed}:fixed;
+      if(namedDropGeneration===3&&Object.hasOwn(expected,'MND')&&Object.hasOwn(fixed,'MND'))expected.MND=fixed.MND;
+      assert.deepEqual(def.intrinsicEffects,expected);
+      assert.equal(item.namedBalanceGeneration,namedDropGeneration===3?1:undefined);
+      for(const key of Object.keys(expected)) assert.ok(!Object.hasOwn(item.affixes,key));
+    }
   }
 });
 
