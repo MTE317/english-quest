@@ -317,11 +317,13 @@ function rarityFirstPerformance(data,gear,def,base,fixed) {
   const target=(from,other)=>last ? from+Math.max(0,from-other) : other;
   const config=data.balance.loot_refresh.rarityFirst;
   const rule=(key,fallback)=>Number.isFinite(gear[key])?gear[key]:fallback;
-  const pos=rule('dropRarityFill',0) + (gear.enh??0)*rule('dropRarityEnhance',config?.enhanceGapPerLevel??0);
+  const fill=rule('dropRarityFill',0);
+  const rate=rule('dropRarityEnhance',config?.enhanceGapPerLevel??0);
+  const level=gear.enh??0;
   const accessory=accessoryEnhancementProfile(data,def);
   const resistant=Object.entries(fixed).some(([key,value])=>value>0&&isResistanceAffix(key));
   const spell=(t)=>(data.basicJobRules?.spell_equipment?.base??3)+(data.basicJobRules?.spell_equipment?.per_level??1.8)*t.spellLevelBase;
-  const values=Object.fromEntries(Object.entries(base).map(([key,value])=>{
+  const curves=Object.entries(base).map(([key,value])=>{
     let from,to;
     if(key==='weapon'){
       const ref=star===1?rule('dropRarityStarOneBase',config?.starOneWeaponBase??tier.weaponBase):tier.weaponBase;
@@ -349,8 +351,43 @@ function rarityFirstPerformance(data,gear,def,base,fixed) {
       }else to=armorCohort(data,def,key,star+1);
     }
     const gap=from>0&&to>from ? value*(to-from)/from : 0;
-    return [key,ceilEquipmentValue(value+gap*pos)];
-  }));
+    // Keep the existing rarity and valid growth curves. A positive armor stat
+    // can be absent from the historical cohort (e.g. MP on medium armor).
+    // Use the same ★ armor baseline as shields/cloaks for that stat's
+    // enhancement only, including the final ★12 backward interval.
+    let enhanceGap=gap;
+    if(def.slot!=='weapon' && value>0 && rate>0){
+      if(!(gap>0))enhanceGap=value * Math.max(0,target(tier.armorBase,adjacent.armorBase)-tier.armorBase)/tier.armorBase;
+      // Even a fractional growth curve must yield a visible point by +10.
+      enhanceGap=Math.max(enhanceGap,1/(10*rate));
+    }
+    return {key,value,gap,enhanceGap};
+  });
+  const at=(n,rarityFill=fill)=>Object.fromEntries(curves.map(({key,value,gap,enhanceGap})=>
+    [key,ceilEquipmentValue(value+gap*(rarityFill+rate*n)+(enhanceGap-gap)*rate*n)]));
+  let values=at(level);
+  const preferred=accessory?.stat ?? (def.slot==='weapon'?'weapon':def.slot==='cloak'||def.armorWeight==='light'?'res':'def');
+  const primary=curves.find(c=>c.key===preferred&&c.value>0)?.key ?? curves.find(c=>c.value>0)?.key;
+  // Only one guaranteed point per tier, and only if no displayed base stat
+  // increases. Keep the point through later upgrades; fixed/rolled effects
+  // are not increased. A slope >=1 already guarantees a visible gain.
+  if(primary && level>0 && !curves.some(c=>c.enhanceGap*rate>=1)){
+    // Promotion must not lower a stat because its rounding boundaries differ.
+    // Evaluate the lower rarity floors first, then carry them into this rarity.
+    let lower=[];
+    const fills=[...(config?.gapFill??[]).filter(f=>f<fill),fill];
+    for(const f of fills){
+      const stages=[at(0,f)];
+      for(let n=1;n<=level;n++){
+        const previous=stages[n-1], next=at(n,f);
+        for(const {key} of curves)next[key]=Math.max(previous[key],next[key],lower[n]?.[key]??-Infinity);
+        if(curves.every(({key})=>next[key]===previous[key]))next[primary]++;
+        stages.push(next);
+      }
+      lower=stages;
+    }
+    values=lower[level];
+  }
   return {base:values,fixed:{...fixed,...Object.fromEntries(Object.entries(fixed).filter(([key])=>isFlatEquipmentEffect(key)).map(([key,value])=>[key,ceilEquipmentValue(value)]))},canEnhance:Object.values(base).some(v=>v>0)};
 }
 
