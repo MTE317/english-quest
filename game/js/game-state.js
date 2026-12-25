@@ -1,4 +1,4 @@
-import { hasRetiredAlchemyItems, settleRetiredAlchemy } from './alchemy-v2.js?v=alchemy-consolidated-1';
+import { hasRetiredAlchemyItems, settleRetiredAlchemy } from './alchemy-v2.js?v=combat-incense-3';
 import { arenaJobsActive, migrateArenaJobs } from './arena-jobs.js?v=champion-combat-2';
 import {introTrialActive,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
 import { skillRefreshVersion, usesSkillRefresh } from './skill-refresh.js';

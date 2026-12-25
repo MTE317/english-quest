@@ -1,26 +1,26 @@
-import { openSkillDetails } from './skill-details.js?v=observed-actions-1';
+import { openSkillDetails } from './skill-details.js?v=combat-incense-3';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
-import { battleItemCategory } from '../alchemy-v2.js?v=alchemy-consolidated-1';
+import { battleItemCategory } from '../alchemy-v2.js?v=combat-incense-3';
 import { readCombatFormula } from '../combat-formula.js';
-import { dropIncenseLabel } from '../drop-refresh-incense.js?v=alchemy-consolidated-1';
+import { dropIncenseLabel } from '../drop-refresh-incense.js?v=combat-incense-3';
 import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt } from './enemy-sprite.js?v=champion-style-d-1';
+import { battleEnemyArt } from './enemy-sprite.js?v=combat-incense-3';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=battle-evade-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=observed-actions-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=combat-incense-3';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=retired-runtime-1';
 import { maxHp, maxMp } from '../character.js?v=retired-runtime-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=observed-actions-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
-import { battleEnemyDetail } from './battle-enemy-detail.js?v=observed-actions-1';
-import { affinityView } from './enemy-affinity-view.js?v=observed-actions-1';
+import { battleEnemyDetail } from './battle-enemy-detail.js?v=combat-incense-3';
+import { affinityView } from './enemy-affinity-view.js?v=combat-incense-3';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=battle-evade-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=battle-evade-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
@@ -103,6 +103,7 @@ function buffText(data, key, value) {
   const name = down ? key.slice(5) : key;
   const label = name.startsWith('eres:') ? `${data.elements.get(name.slice(5))?.name ?? name.slice(5)}耐性`
     : name.startsWith('sres:') ? `${name.slice(5)}の状態異常耐性`
+    : name.startsWith('odmg:') ? ({physical:'物理与ダメージ',magic:'魔法与ダメージ',weak:'弱点与ダメージ'}[name.slice(5)] ?? name)
     : BUFF_NAMES[name] ?? name;
   if (name === 'barrier') return `${label} ${Math.round(value)} HP`;
   const number = Math.round((down ? -value : value) * 1000) / 10;
