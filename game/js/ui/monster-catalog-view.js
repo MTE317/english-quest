@@ -7,7 +7,7 @@ import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../m
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=retired-runtime-1';
 import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=current-battle-2';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js?v=astraea-1';
-import { expeditionBattleAp } from '../battle.js?v=battle-evade-1';
+import { expeditionBattleAp } from '../battle.js?v=alchemy-evade-1';
 import { affinityView } from './enemy-affinity-view.js?v=current-battle-2';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=champion-arena-1';
 

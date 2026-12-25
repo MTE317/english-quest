@@ -132,3 +132,7 @@ body:has(.ex-sheet[open]) {overflow:hidden}
   .ex-prep .ex-faces {margin-top:3px}
   .ex-slots button {min-height:69px}
 }
+
+/* Three current incense slots: a full-width guard on small screens. */
+@media (min-width: 640px) { .ex-slots-three { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 639px) { .ex-slots-three > :first-child { grid-column: 1 / -1; } }

@@ -3,7 +3,7 @@ import { roundGold, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { gearDef } from './character.js?v=retired-runtime-1';
-import { addItem } from './loot.js?v=retired-runtime-1';
+import { addItem } from './loot.js?v=alchemy-consolidated-1';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う
@@ -86,6 +86,13 @@ export function parseMaterialNeed(data, text) {
     if (exact) {
       const count = Number(exact[2]);
       if (count < 1 || !Number.isSafeInteger(count)) throw new Error('素材数が不正です。');
+      const band = /^(mana|essence)_band_(\d+)_(\d+)$/.exec(exact[1]);
+      if (band) {
+        const [,kind,min,max]=band, lo=Number(min),hi=Number(max);
+        if(lo<1||hi<lo||hi>(kind==='mana'?12:5))throw Error('素材の等級が不正です。');
+        const label=kind==='mana'?'魔素 ★'+lo+'〜'+hi:'エッセンス 等級'+lo+'〜'+hi;
+        return { text:label+'（種類不問）',bandKind:kind,bandMin:lo,bandMax:hi,count };
+      }
       const anyBasic = /^basic_any_([1-7])$/.exec(exact[1]);
       if (anyBasic) return { text: '★' + anyBasic[1] + 'の基本素材（種類不問）', kind: 'common',
         exactBasicStar: Number(anyBasic[1]), count };
@@ -118,6 +125,11 @@ export function parseMaterialNeed(data, text) {
 export function matchesNeed(data, matId, need) {
   const mat = data.materials.get(matId);
   if (need.id) return Boolean(mat && matId === need.id);
+  if (need.bandKind) {
+    const grade=need.bandKind==='mana'?mat?.rank:mat?.essenceStage;
+    return mat?.kind===need.bandKind&&(need.bandKind==='mana'||mat.essenceGradeVersion===2)
+      &&grade>=need.bandMin&&grade<=need.bandMax;
+  }
   if (need.exactBasicStar) return Boolean(mat?.monsterMaterialV2 && mat.kind === 'common' && mat.rank === need.exactBasicStar);
   if (need.exactGradeV2) return Boolean(mat?.kind === 'essence' && mat.essenceGradeVersion === 2 && mat.essenceStage === need.exactGradeV2);
   if (need.exactStage) return Boolean(mat?.kind === 'essence' && mat.essenceStage === need.exactStage);

@@ -1,4 +1,4 @@
-import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js?v=gear12-1';
+import { ALCHEMY_CATEGORIES, ALCHEMY_TIERS, alchemyCategory, alchemyRangeLabel } from '../alchemy-v2.js?v=alchemy-consolidated-1';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
 import { enchantView } from './enchant-view.js?v=retired-runtime-1';
@@ -9,7 +9,7 @@ import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=gear12-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=gear12-1';
 import { essenceExchangeLimit, exchangeEssences, essenceExchangeCost, canExchangeEssence } from '../essence-exchange.js?v=essence-refresh-1';
-import { matchesNeed } from '../town.js?v=retired-runtime-1';
+import { matchesNeed } from '../town.js?v=alchemy-consolidated-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { sectionTabs } from './section-tabs.js?v=facility-tabs-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
@@ -20,7 +20,7 @@ import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, makeGear, SLOTS, SLOT_LABEL } from '../character.js?v=retired-runtime-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=retired-runtime-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, brewMaterials, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=retired-runtime-1';
+import { craft, brew, brewMaterials, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=alchemy-consolidated-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=retired-runtime-1';
 import { availableStones, starStonePlan, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=auto-1';
@@ -86,7 +86,7 @@ function brewCostRows(data, quote) {
     ...quote.rows.map(need => el('p', { class: 'small ' + (need.missing ? 'error' : '') },
       need.text + ' ×' + need.count + (need.payment ? '（合算 ' + need.available + '個分）' : '（所持 ' + need.available + '）'),
       need.missing ? ' あと' + need.missing + '個分' : '')),
-    !quote.missing && quote.rows.some(row => row.payment)
+    !quote.missing && quote.rows.some(row => row.payment || row.bandKind)
       ? el('p', { class: 'small' }, '消費内訳　' + materialPaymentText(data, quote.payment)) : null,
   ];
 }
@@ -94,7 +94,7 @@ function brewCostRows(data, quote) {
 function alchemyV2View(data,g,act,selection){
   const recipes=availableAlchemyRecipes(data,g);
   const categories=ALCHEMY_CATEGORIES;
-  if(!categories.some(([id])=>id===selection.alchemyCategory))selection.alchemyCategory='buff';
+  if(!categories.some(([id])=>id===selection.alchemyCategory))selection.alchemyCategory='combat';
 
   // Keep native selects mounted while their change event is dispatched. Replacing
   // and focusing the select can reopen the picker on mobile.
@@ -108,8 +108,8 @@ function alchemyV2View(data,g,act,selection){
     refreshList();
   }});
   const controls=el('div',{class:'row'},
-    el('label',{class:'small brew-kind'},'分類 ',categorySelect),
-    el('label',{class:'small brew-star'},'★ ',starSelect));
+    el('label',{class:'small brew-kind'},'用途 ',categorySelect),
+    el('label',{class:'small brew-star'},'等級 ',starSelect));
   const grid=el('div',{class:'shop-grid workshop-grid',role:'group','aria-label':'選択する一覧'});
   const detail=el('section',{class:'shop-detail workshop-detail','aria-label':'選択した内容の詳細'});
   const deck=el('section',{},controls,el('div',{class:'shop-layout workshop-layout'},grid,detail));
@@ -117,9 +117,9 @@ function alchemyV2View(data,g,act,selection){
 
   function refreshStars(){
     rows=recipes.filter(r=>alchemyCategory(data.items.get(r.result))===selection.alchemyCategory);
-    const stars=[...new Set(rows.map(r=>data.items.get(r.result).alchemyV2.star))].sort((a,b)=>a-b);
+    const stars=[...new Set(rows.map(r=>data.items.get(r.result).alchemyV2.grade))].sort((a,b)=>a-b);
     if(!stars.includes(selection.alchemyStar))selection.alchemyStar=stars[0];
-    render(starSelect,stars.map(s=>el('option',{value:String(s),selected:s===selection.alchemyStar},'★'+s)));
+    render(starSelect,stars.map(s=>el('option',{value:String(s),selected:s===selection.alchemyStar},s===0?'全★共通':ALCHEMY_TIERS.find(t=>t.grade===s)?.name+'（'+alchemyRangeLabel(ALCHEMY_TIERS.find(t=>t.grade===s))+'）')));
     starSelect.disabled=stars.length===0;
   }
 
@@ -137,7 +137,7 @@ function alchemyV2View(data,g,act,selection){
     render(detail,
       el('header',{},itemIcon(item),heading(item.name)),
       el('p',{class:'shop-description'},item.description),
-      item.effect==='alchemy_attack'?el('p',{class:'small muted'},'基礎威力：'+item.value):null,
+      el('p',{class:'small muted'},alchemyRangeLabel(item.alchemyV2)),
       ...brewCostRows(data, quote),
       el('p',{class:'small'},'調合費：'+recipe.gold.toLocaleString()+' G（所持 '+g.gold.toLocaleString()+' G）'),
       el('p',{class:'small'},'完成 '+recipe.qty+'個 ／ 所持 '+(g.items[item.id]??0)+'個'),
@@ -145,7 +145,7 @@ function alchemyV2View(data,g,act,selection){
   }
 
   function refreshList(){
-    const filtered=rows.filter(r=>data.items.get(r.result).alchemyV2.star===selection.alchemyStar);
+    const filtered=rows.filter(r=>data.items.get(r.result).alchemyV2.grade===selection.alchemyStar);
     const recipe=filtered.find(r=>r.id===selection.brew)??filtered[0];
     tiles=new Map(filtered.map(r=>{
       const item=data.items.get(r.result),caption='所持 '+(g.items[r.result]??0)+'個';
