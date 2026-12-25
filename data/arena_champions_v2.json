@@ -1,0 +1,1652 @@
+{
+  "version": 2,
+  "bosses": [
+    {
+      "id": "champion_trial_v1_1",
+      "name": "钢俊のヴァルト",
+      "types": [
+        "humanoid"
+      ],
+      "attackElement": "blunt",
+      "weak": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "slash",
+        "fire"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "◎",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "×",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "〇",
+        "weaken": "×",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 13506,
+        "mp": 50,
+        "str": 468,
+        "mag": 311,
+        "res": 30,
+        "spd": 34,
+        "level": 10,
+        "def": 35
+      },
+      "actionCount": 2,
+      "profile": {
+        "version": 2,
+        "level": 10,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_1_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "blunt",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_1_focus",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 30,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "slash",
+            "power": 1.4,
+            "targets": 1,
+            "showTarget": false,
+            "priority": 1,
+            "selector": "highestAttack"
+          },
+          {
+            "id": "champion_trial_v1_1_sweep",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 13,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "slash",
+            "power": 0.51,
+            "targets": 2,
+            "showTarget": false
+          },
+          {
+            "id": "champion_trial_v1_1_pressure",
+            "name": "間合いを詰める",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 25,
+            "mp": 1,
+            "cooldown": 0,
+            "element": "slash",
+            "power": 0.96,
+            "targets": 1,
+            "showTarget": false,
+            "selector": "highestAttack"
+          }
+        ]
+      },
+      "reward": {
+        "gold": 1500,
+        "materials": {
+          "rarity_crystal_epic": 1
+        }
+      }
+    },
+    {
+      "id": "champion_trial_v1_2",
+      "name": "雷爪のラクゼス",
+      "types": [
+        "beast"
+      ],
+      "attackElement": "pierce",
+      "weak": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "thunder",
+        "dark"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "◎",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "×",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "×",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 27448,
+        "mp": 58,
+        "str": 1080,
+        "mag": 756,
+        "res": 44,
+        "spd": 48,
+        "level": 20,
+        "def": 45
+      },
+      "actionCount": 2,
+      "profile": {
+        "version": 2,
+        "level": 20,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_2_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "pierce",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_2_spread",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 30,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "thunder",
+            "power": 0.47,
+            "targets": 3,
+            "showTarget": false,
+            "when": {
+              "targetLacks": "paralysis"
+            },
+            "priority": 1,
+            "ailments": [
+              {
+                "id": "paralysis",
+                "rate": 0.68
+              }
+            ]
+          },
+          {
+            "id": "champion_trial_v1_2_single",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 19,
+            "mp": 3,
+            "cooldown": 0,
+            "element": "thunder",
+            "power": 1.02,
+            "targets": 1,
+            "showTarget": false
+          },
+          {
+            "id": "champion_trial_v1_2_wide",
+            "name": "広域の波動",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 14,
+            "mp": 6,
+            "cooldown": 2,
+            "element": "thunder",
+            "power": 0.45,
+            "targets": "all",
+            "showTarget": false
+          }
+        ]
+      },
+      "reward": {
+        "gold": 3500,
+        "materials": {
+          "rarity_crystal_epic": 1
+        }
+      }
+    },
+    {
+      "id": "champion_trial_v1_3",
+      "name": "封魂のオルネア",
+      "types": [
+        "spirit"
+      ],
+      "attackElement": "fire",
+      "weak": [
+        "light"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "dark",
+        "blunt"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "×",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "×",
+        "silence": "×",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "×",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 32224,
+        "mp": 66,
+        "str": 1346,
+        "mag": 1820,
+        "res": 55,
+        "spd": 65,
+        "level": 30,
+        "def": 52
+      },
+      "actionCount": 2,
+      "profile": {
+        "version": 2,
+        "level": 30,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_3_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "fire",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_3_mark",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 30,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "dark",
+            "power": 0.47,
+            "targets": 2,
+            "showTarget": false,
+            "when": {
+              "targetLacks": "silence"
+            },
+            "priority": 2,
+            "ailments": [
+              {
+                "id": "silence",
+                "rate": 0.82
+              }
+            ]
+          },
+          {
+            "id": "champion_trial_v1_3_follow",
+            "name": "連鎖の一撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 30,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "dark",
+            "power": 1.08,
+            "targets": 1,
+            "showTarget": false,
+            "when": {
+              "targetHasAny": [
+                "silence"
+              ],
+              "afterPlayerCommandSinceAilment": true
+            },
+            "priority": 1,
+            "effect": {
+              "powerIfHitTargetHasAny": {
+                "ailments": [
+                  "silence"
+                ],
+                "multiplier": 1.55
+              }
+            }
+          },
+          {
+            "id": "champion_trial_v1_3_single",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 24,
+            "mp": 3,
+            "cooldown": 0,
+            "element": "dark",
+            "power": 1.0,
+            "targets": 1,
+            "showTarget": false
+          }
+        ]
+      },
+      "reward": {
+        "gold": 6300,
+        "materials": {
+          "rarity_crystal_legendary": 1
+        }
+      }
+    },
+    {
+      "id": "champion_trial_v1_4",
+      "name": "鑼式兵ゼルガン",
+      "types": [
+        "machine"
+      ],
+      "attackElement": "earth",
+      "weak": [
+        "thunder"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "blunt",
+        "wind"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "×",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "◎",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "×",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 44406,
+        "mp": 74,
+        "str": 1658,
+        "mag": 1382,
+        "res": 68,
+        "spd": 78,
+        "level": 40,
+        "def": 76
+      },
+      "actionCount": 3,
+      "profile": {
+        "version": 2,
+        "level": 40,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_4_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "earth",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_4_stance",
+            "name": "攻勢の構え",
+            "kind": "buff",
+            "type": "physical",
+            "magic": false,
+            "targets": "self",
+            "rate": 0.35,
+            "weight": 12,
+            "mp": 4,
+            "cooldown": 3,
+            "showTarget": false,
+            "turns": 3,
+            "stat": "str",
+            "when": {
+              "unbuffedStat": "str"
+            },
+            "priority": 1
+          },
+          {
+            "id": "champion_trial_v1_4_quick",
+            "name": "疾駆の構え",
+            "kind": "buff",
+            "type": "physical",
+            "magic": false,
+            "targets": "self",
+            "rate": 0.3,
+            "weight": 12,
+            "mp": 4,
+            "cooldown": 3,
+            "showTarget": false,
+            "turns": 2,
+            "stat": "spd",
+            "when": {
+              "unbuffedStat": "spd",
+              "fromRound": 2
+            },
+            "priority": 2
+          },
+          {
+            "id": "champion_trial_v1_4_single",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 24,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "blunt",
+            "power": 1.08,
+            "targets": 1,
+            "showTarget": false
+          },
+          {
+            "id": "champion_trial_v1_4_sweep",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 20,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "blunt",
+            "power": 0.6,
+            "targets": 2,
+            "showTarget": false
+          }
+        ]
+      },
+      "reward": {
+        "gold": 12100,
+        "materials": {
+          "rarity_crystal_legendary": 1,
+          "rarity_transfer_crystal": 1
+        }
+      }
+    },
+    {
+      "id": "champion_trial_v1_5",
+      "name": "炎帝竜ラヴァル",
+      "types": [
+        "dragon"
+      ],
+      "attackElement": "blunt",
+      "weak": [
+        "water"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "fire",
+        "earth"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "×",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "×",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 51840,
+        "mp": 82,
+        "str": 2673,
+        "mag": 2754,
+        "res": 74,
+        "spd": 100,
+        "level": 50,
+        "def": 86
+      },
+      "actionCount": 3,
+      "profile": {
+        "version": 2,
+        "level": 50,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_5_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "blunt",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_5_shield",
+            "name": "障壁展開",
+            "kind": "barrier",
+            "type": "magic",
+            "magic": true,
+            "targets": "self",
+            "rate": 0.14,
+            "weight": 12,
+            "mp": 4,
+            "cooldown": 2,
+            "showTarget": false,
+            "turns": 2,
+            "when": {
+              "unbuffedStat": "barrier"
+            },
+            "priority": 1,
+            "maxUses": 3
+          },
+          {
+            "id": "champion_trial_v1_5_strike",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 24,
+            "mp": 3,
+            "cooldown": 0,
+            "element": "fire",
+            "power": 1.15,
+            "targets": 1,
+            "showTarget": false
+          },
+          {
+            "id": "champion_trial_v1_5_sweep",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 20,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "fire",
+            "power": 0.6,
+            "targets": 2,
+            "showTarget": false
+          }
+        ]
+      },
+      "reward": {
+        "gold": 19600,
+        "materials": {
+          "rarity_crystal_legendary": 1
+        }
+      }
+    },
+    {
+      "id": "champion_trial_v1_6",
+      "name": "霧習のミレノア",
+      "types": [
+        "fairy"
+      ],
+      "attackElement": "wind",
+      "weak": [
+        "fire"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "ice",
+        "thunder"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "×",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "◎",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 96447,
+        "mp": 90,
+        "str": 3325,
+        "mag": 3684,
+        "res": 100,
+        "spd": 136,
+        "level": 60,
+        "def": 95
+      },
+      "actionCount": 3,
+      "profile": {
+        "version": 2,
+        "level": 60,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_6_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "wind",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_6_charge",
+            "name": "召滅波",
+            "kind": "charge",
+            "type": "magic",
+            "magic": true,
+            "weight": 30,
+            "mp": 8,
+            "cooldown": 2,
+            "element": "ice",
+            "power": 1.25,
+            "targets": "all",
+            "showTarget": false,
+            "when": {
+              "fromRound": 2
+            },
+            "priority": 1,
+            "release": "endOfNextRound",
+            "chargeGroup": "charge"
+          },
+          {
+            "id": "champion_trial_v1_6_single",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 25,
+            "mp": 3,
+            "cooldown": 0,
+            "element": "ice",
+            "power": 1.0,
+            "targets": 1,
+            "showTarget": false
+          },
+          {
+            "id": "champion_trial_v1_6_sweep",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 15,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "ice",
+            "power": 0.53,
+            "targets": 2,
+            "showTarget": false
+          }
+        ]
+      },
+      "reward": {
+        "gold": 22900,
+        "materials": {
+          "rarity_crystal_artifact": 1
+        }
+      }
+    },
+    {
+      "id": "champion_trial_v1_7",
+      "name": "黒目のモルドレス",
+      "types": [
+        "aberration"
+      ],
+      "attackElement": "ice",
+      "weak": [
+        "light"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "dark",
+        "blunt"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "×",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "◎",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 88391,
+        "mp": 98,
+        "str": 3921,
+        "mag": 4482,
+        "res": 124,
+        "spd": 200,
+        "level": 70,
+        "def": 115
+      },
+      "actionCount": 3,
+      "profile": {
+        "version": 2,
+        "level": 70,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_7_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "ice",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_7_execute",
+            "name": "追い詰める一撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 30,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "dark",
+            "power": 1.42,
+            "targets": 1,
+            "showTarget": false,
+            "when": {
+              "targetHpAtMost": 52
+            },
+            "priority": 1,
+            "selector": "lowestHpRatio"
+          },
+          {
+            "id": "champion_trial_v1_7_hunt",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 33,
+            "mp": 3,
+            "cooldown": 0,
+            "element": "dark",
+            "power": 1.06,
+            "targets": 1,
+            "showTarget": false,
+            "selector": "lowestHpRatio"
+          },
+          {
+            "id": "champion_trial_v1_7_sweep",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 18,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "dark",
+            "power": 0.5,
+            "targets": 3,
+            "showTarget": false
+          }
+        ]
+      },
+      "reward": {
+        "gold": 31000,
+        "materials": {
+          "rarity_crystal_artifact": 1
+        }
+      }
+    },
+    {
+      "id": "champion_trial_v1_8",
+      "name": "光冠獣エルディア",
+      "types": [
+        "divine_beast"
+      ],
+      "attackElement": "fire",
+      "weak": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "light",
+        "pierce"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "◎",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "×",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "×",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 104000,
+        "mp": 106,
+        "str": 4287,
+        "mag": 4452,
+        "res": 156,
+        "spd": 260,
+        "level": 80,
+        "def": 135
+      },
+      "actionCount": 3,
+      "profile": {
+        "version": 2,
+        "level": 80,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_8_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "fire",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_8_heal",
+            "name": "再生の術",
+            "kind": "heal",
+            "type": "magic",
+            "magic": true,
+            "targets": "self",
+            "rate": 0.18,
+            "weight": 12,
+            "mp": 4,
+            "cooldown": 2,
+            "showTarget": false,
+            "when": {
+              "selfHpAtMost": 52
+            },
+            "priority": 1,
+            "maxUses": 2
+          },
+          {
+            "id": "champion_trial_v1_8_sustain",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 28,
+            "mp": 3,
+            "cooldown": 0,
+            "element": "light",
+            "power": 1.05,
+            "targets": 1,
+            "showTarget": false
+          },
+          {
+            "id": "champion_trial_v1_8_sweep",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 19,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "light",
+            "power": 0.58,
+            "targets": 2,
+            "showTarget": false
+          }
+        ]
+      },
+      "reward": {
+        "gold": 45000,
+        "materials": {
+          "rarity_crystal_artifact": 1,
+          "rarity_transfer_crystal": 1
+        }
+      }
+    },
+    {
+      "id": "champion_trial_v1_9",
+      "name": "淵水のカイルバ",
+      "types": [
+        "aquatic"
+      ],
+      "attackElement": "pierce",
+      "weak": [
+        "thunder"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "water",
+        "slash"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "×",
+        "curse": "◎",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "×",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "×",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 102717,
+        "mp": 114,
+        "str": 6003,
+        "mag": 6417,
+        "res": 159,
+        "spd": 300,
+        "level": 90,
+        "def": 155
+      },
+      "actionCount": 3,
+      "profile": {
+        "version": 2,
+        "level": 90,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_9_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "pierce",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_9_drain",
+            "name": "魔力を削ぐ波動",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 30,
+            "mp": 5,
+            "cooldown": 1,
+            "element": "water",
+            "power": 0.4,
+            "targets": 3,
+            "showTarget": false,
+            "when": {
+              "targetLacks": "weaken"
+            },
+            "priority": 1,
+            "ailments": [
+              {
+                "id": "weaken",
+                "rate": 0.72
+              }
+            ]
+          },
+          {
+            "id": "champion_trial_v1_9_strike",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 25,
+            "mp": 3,
+            "cooldown": 0,
+            "element": "water",
+            "power": 1.1,
+            "targets": 1,
+            "showTarget": false
+          },
+          {
+            "id": "champion_trial_v1_9_sweep",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 20,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "water",
+            "power": 0.55,
+            "targets": 2,
+            "showTarget": false
+          }
+        ]
+      },
+      "reward": {
+        "gold": 60000,
+        "materials": {
+          "rarity_crystal_origin": 1
+        }
+      }
+    },
+    {
+      "id": "champion_trial_v1_10",
+      "name": "虚時のリュシム",
+      "types": [
+        "ghost"
+      ],
+      "attackElement": "thunder",
+      "weak": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "wind",
+        "water"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "×",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "◎",
+        "stun": "〇",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "×",
+        "seal": "×",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "×",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 169785,
+        "mp": 122,
+        "str": 6329,
+        "mag": 6816,
+        "res": 178,
+        "spd": 355,
+        "level": 100,
+        "def": 174
+      },
+      "actionCount": 3,
+      "profile": {
+        "version": 2,
+        "level": 100,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_10_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "thunder",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_10_tempo",
+            "name": "力の解放",
+            "kind": "buff",
+            "type": "magic",
+            "magic": true,
+            "targets": "self",
+            "rate": 0.35,
+            "weight": 12,
+            "mp": 4,
+            "cooldown": 0,
+            "showTarget": false,
+            "turns": 8,
+            "stat": "mag",
+            "when": {
+              "fromRound": 4
+            },
+            "priority": 1,
+            "maxUses": 1
+          },
+          {
+            "id": "champion_trial_v1_10_deadline",
+            "name": "激流の一撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 30,
+            "mp": 7,
+            "cooldown": 1,
+            "element": "wind",
+            "power": 0.79,
+            "targets": "all",
+            "showTarget": false,
+            "when": {
+              "fromRound": 7
+            },
+            "priority": 2
+          },
+          {
+            "id": "champion_trial_v1_10_strike",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 25,
+            "mp": 3,
+            "cooldown": 0,
+            "element": "wind",
+            "power": 1.1,
+            "targets": 1,
+            "showTarget": false
+          },
+          {
+            "id": "champion_trial_v1_10_sweep",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 20,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "wind",
+            "power": 0.53,
+            "targets": 2,
+            "showTarget": false
+          }
+        ]
+      },
+      "reward": {
+        "gold": 80000,
+        "materials": {
+          "rarity_crystal_origin": 1
+        }
+      }
+    },
+    {
+      "id": "champion_trial_v1_11",
+      "name": "無明岩神グラオン",
+      "types": [
+        "golem"
+      ],
+      "attackElement": "water",
+      "weak": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "earth",
+        "light"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "×",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "◎",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "×",
+        "confusion": "×",
+        "charm": "×",
+        "taunt": "×",
+        "weaken": "×",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 192060,
+        "mp": 130,
+        "str": 6931,
+        "mag": 7296,
+        "res": 199,
+        "spd": 400,
+        "level": 110,
+        "def": 198
+      },
+      "actionCount": 3,
+      "profile": {
+        "version": 2,
+        "level": 110,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_11_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "water",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_11_physical",
+            "name": "破砕の一撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 34,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "water",
+            "power": 1.2,
+            "targets": 1,
+            "showTarget": false,
+            "when": {
+              "maxPhase": 0
+            }
+          },
+          {
+            "id": "champion_trial_v1_11_magic",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 34,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "earth",
+            "power": 0.85,
+            "targets": 3,
+            "showTarget": false,
+            "when": {
+              "minPhase": 1,
+              "maxPhase": 1
+            }
+          },
+          {
+            "id": "champion_trial_v1_11_final",
+            "name": "転じる一撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 28,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "water",
+            "power": 1.15,
+            "targets": 1,
+            "showTarget": false,
+            "when": {
+              "minPhase": 2
+            }
+          },
+          {
+            "id": "champion_trial_v1_11_finalmagic",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 28,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "earth",
+            "power": 0.62,
+            "targets": 3,
+            "showTarget": false,
+            "when": {
+              "minPhase": 2
+            }
+          }
+        ],
+        "redesignPhaseThresholds": [
+          60,
+          28
+        ]
+      },
+      "reward": {
+        "gold": 105000,
+        "materials": {
+          "rarity_crystal_origin": 1
+        }
+      }
+    },
+    {
+      "id": "champion_trial_v1_12",
+      "name": "終界王ヴェリティス",
+      "types": [
+        "demon"
+      ],
+      "attackElement": "slash",
+      "weak": [
+        "light"
+      ],
+      "strongWeak": [],
+      "resist": [
+        "dark",
+        "blunt"
+      ],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "toxic": "×",
+        "burn": "×",
+        "bleed": "×",
+        "curse": "×",
+        "sleep": "×",
+        "paralysis": "×",
+        "freeze": "×",
+        "stun": "×",
+        "petrify": "×",
+        "bind": "×",
+        "fear": "×",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "×",
+        "weaken": "×",
+        "doom": "×"
+      },
+      "stats": {
+        "hp": 178432,
+        "mp": 138,
+        "str": 7477,
+        "mag": 7917,
+        "res": 225,
+        "spd": 450,
+        "level": 120,
+        "def": 225
+      },
+      "actionCount": 4,
+      "profile": {
+        "version": 2,
+        "level": 120,
+        "role": "boss",
+        "skills": [
+          {
+            "id": "champion_trial_v1_12_basic",
+            "name": "通常攻撃",
+            "kind": "attack",
+            "type": "physical",
+            "magic": false,
+            "weight": 8,
+            "mp": 0,
+            "cooldown": 0,
+            "showTarget": false,
+            "element": "slash",
+            "power": 1,
+            "targets": 1,
+            "basic": true
+          },
+          {
+            "id": "champion_trial_v1_12_trial1",
+            "name": "破断撃",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 30,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "dark",
+            "power": 1.3,
+            "targets": 1,
+            "showTarget": false,
+            "when": {
+              "maxPhase": 0
+            },
+            "priority": 1,
+            "selector": "highestHpRatio"
+          },
+          {
+            "id": "champion_trial_v1_12_trial2",
+            "name": "崩流",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 30,
+            "mp": 3,
+            "cooldown": 1,
+            "element": "dark",
+            "power": 0.67,
+            "targets": 3,
+            "showTarget": false,
+            "when": {
+              "minPhase": 1,
+              "maxPhase": 1
+            },
+            "priority": 1
+          },
+          {
+            "id": "champion_trial_v1_12_trial3",
+            "name": "最終防壁",
+            "kind": "barrier",
+            "type": "magic",
+            "magic": true,
+            "targets": "self",
+            "rate": 0.14,
+            "weight": 12,
+            "mp": 4,
+            "cooldown": 1,
+            "showTarget": false,
+            "turns": 2,
+            "when": {
+              "minPhase": 2,
+              "unbuffedStat": "barrier"
+            },
+            "priority": 1,
+            "maxUses": 1
+          },
+          {
+            "id": "champion_trial_v1_12_end",
+            "name": "召滅波",
+            "kind": "charge",
+            "type": "magic",
+            "magic": true,
+            "weight": 30,
+            "mp": 8,
+            "cooldown": 4,
+            "element": "dark",
+            "power": 1.1,
+            "targets": "all",
+            "showTarget": false,
+            "when": {
+              "minPhase": 2
+            },
+            "priority": 2,
+            "release": "endOfNextRound",
+            "chargeGroup": "charge",
+            "maxUses": 1
+          },
+          {
+            "id": "champion_trial_v1_12_strike",
+            "name": "終わりなき猛攻",
+            "kind": "attack",
+            "type": "magic",
+            "magic": true,
+            "weight": 25,
+            "mp": 3,
+            "cooldown": 0,
+            "element": "dark",
+            "power": 0.76,
+            "targets": 2,
+            "showTarget": false
+          }
+        ],
+        "redesignPhaseThresholds": [
+          72,
+          36
+        ]
+      },
+      "reward": {
+        "gold": 135000,
+        "materials": {
+          "rarity_promotion_crystal": 1,
+          "rarity_transfer_crystal": 1
+        }
+      }
+    }
+  ]
+}

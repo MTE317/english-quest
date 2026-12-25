@@ -1,4 +1,4 @@
-import { queueArenaUnlockNotice } from './arena-jobs.js?v=inheritance-trial-1';
+import { queueArenaUnlockNotice } from './arena-jobs.js?v=champion-combat-2';
 import { addRareEncounter, rareSpeciesEnabled } from './rare-species.js';
 import { dropRefreshRole } from './drop-refresh.js?v=retired-runtime-1';
 import {activeEnemyConceptRevision} from './enemy-concepts.js';

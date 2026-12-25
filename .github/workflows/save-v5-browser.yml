@@ -17,6 +17,7 @@ on:
       - 'game/js/ui/arena-menu.js'
       - 'game/js/pages/challenge-page.js'
       - 'data/arena_champions_v1.json'
+      - 'data/arena_champions_v2.json'
       - 'game/css/arena.css'
       - 'game/challenge.html'
       - 'game/js/guild-habitat*.js'

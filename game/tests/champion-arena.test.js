@@ -80,7 +80,7 @@ test('公開マスターは専用敵12体、別々の12枚の透過画像、行�
 });
 
 test('不正な設定は登録前に拒否し、既存マスターを変更しない',()=>{
-  const config=JSON.parse(readFileSync(new URL('../../data/arena_champions_v1.json',import.meta.url),'utf8'));
+  const config=JSON.parse(readFileSync(new URL('../../data/arena_champions_v2.json',import.meta.url),'utf8'));
   for(const change of [c=>c.bosses.pop(), c=>c.bosses[11].reward.gold=-1,c=>c.bosses[11].actionCount=9,c=>c.bosses[11].weak=[]]){
     const fake={...data,balance:{...data.balance},monsters:new Map([...data.monsters].filter(([,m])=>m.arenaKind!=='champion'))};
     const n=fake.monsters.size,c=structuredClone(config);

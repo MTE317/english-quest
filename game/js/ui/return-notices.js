@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { JOB_ARENA_NAME, pendingArenaUnlockTiers } from '../arena-jobs.js?v=inheritance-trial-1';
+import { JOB_ARENA_NAME, pendingArenaUnlockTiers } from '../arena-jobs.js?v=champion-combat-2';
 import { isRecipeUnlocked } from '../recipe-unlocks.js?v=gear12-1';
 
 export function showReturnNotices(view, data, session) {

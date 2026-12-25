@@ -1,7 +1,7 @@
 import { fieldEnemyHpRate } from './encounter.js?v=observed-actions-1';
 import { knownMonsterAffinities } from './monster-knowledge.js?v=observed-actions-1';
 import { makeEnemy, enemyStatusTier } from './battle.js?v=observed-actions-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=observed-actions-1';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=champion-combat-2';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=frostoria-2';
 
