@@ -287,6 +287,61 @@ const key = 'englishQuest.save.v5';
         assert.deepEqual(town.game.storage.gear, returned.game.storage.gear);
         result.expedition = { answered, gearBanked: ids.length, gold: returned.game.gold - first.game.gold };
       });
+      if (process.env.TEST_CARRY_PANEL === '1') await check('cleared-victory-priority', async () => {
+        // 通常戦のセーブから分離し、最終戦勝利直前の現行セーブを実処理で準備する。
+        const clearedContext = await browser.newContext({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile });
+        try {
+          const clearedPage = await clearedContext.newPage();
+          clearedPage.setDefaultTimeout(15000);
+          await clearedPage.goto(base + '/game/package.json');
+          await clearedPage.evaluate(async () => {
+            const { loadGameData } = await import('/game/js/gamedata.js');
+            const { createNewGame, defaultPartySpecs } = await import('/game/js/game-state.js');
+            const { GameSession } = await import('/game/js/save.js');
+            const flow = await import('/game/js/dungeon.js');
+            const data = await loadGameData(), session = new GameSession();
+            const game = createNewGame(data, defaultPartySpecs(data));
+            delete game.items.return_feather;
+            session.startNew(game);
+            flow.startRun(data, session, { dungeonId: 'map1_grassland', stoneId: '00', seed: 48312, quizState: null });
+            const win = final => {
+              if (!session.run.battle) flow.startNextBattle(data, session);
+              session.run.battle.enemies.forEach(enemy => { enemy.hp = 0; });
+              session.run.battle.result = 'win';
+              if (final) session.save();
+              else { flow.afterBattle(data, session); flow.flushPendingLoot(data, session); }
+            };
+            while (session.run.floor < flow.runFloorCount(data, session.run)) win(false);
+            win(true);
+          });
+          await clearedPage.goto(url('dungeon.html'));
+          const town = clearedPage.getByRole('button', { name: '町に帰る', exact: true });
+          const exits = clearedPage.getByRole('group', { name: 'クリア後の行き先' });
+          await town.waitFor();
+          const victory = clearedPage.locator('.victory-screen');
+          await victory.waitFor();
+          assert.equal(await victory.locator(':scope > :nth-child(2)').evaluate(el => el.matches('.victory-primary-actions')), true);
+          assert.equal(await town.textContent(), '町に帰る');
+          assert.equal(await exits.getByRole('button').count(), 3);
+          const road = await exits.boundingBox(), home = await town.boundingBox();
+          const rewards = await victory.locator('.victory-rewards').boundingBox();
+          const recovery = await victory.locator('.ex-recover').boundingBox();
+          assert.ok(road.y + road.height <= home.y + 1 && home.y + home.height <= rewards.y + 1);
+          assert.ok(home.height >= 44 && road.height < 100, 'clear actions are compact and tappable');
+          assert.ok(rewards.y + rewards.height <= recovery.y + 1);
+          assert.ok(await clearedPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+          await clearedPage.reload();
+          await town.waitFor();
+          assert.equal(await clearedPage.locator('.ex-field.ex-cleared > .victory-primary-actions').count(), 1);
+          const resumed = await town.boundingBox(), resumedRecovery = await clearedPage.locator('.ex-recover').boundingBox();
+          assert.ok(resumed.y + resumed.height <= resumedRecovery.y + 1);
+          await town.click();
+          const dialog = clearedPage.getByRole('dialog', { name: '町に帰りますか？' });
+          await dialog.getByText('羽を使わずに帰還できます。', { exact: true }).waitFor();
+          await dialog.getByRole('button', { name: '無料で帰還' }).click();
+          await clearedPage.waitForFunction(k => !JSON.parse(localStorage.getItem(k)).run, key);
+        } finally { await clearedContext.close(); }
+      });
       if (process.env.TEST_EXPEDITION === '1') for(const region of [6,7]) await check('map-and-art-'+region, async () => {
         await go('dungeon.html');
         await page.locator('.journey-departure').waitFor();
