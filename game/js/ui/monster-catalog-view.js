@@ -5,10 +5,10 @@ import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=loot-catalog-1';
-import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=alchemy-loot-1';
+import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=expedition-save-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js?v=astraea-1';
-import { expeditionBattleAp } from '../battle.js?v=alchemy-loot-1';
-import { affinityView } from './enemy-affinity-view.js?v=alchemy-loot-1';
+import { expeditionBattleAp } from '../battle.js?v=expedition-save-1';
+import { affinityView } from './enemy-affinity-view.js?v=expedition-save-1';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=combat-incense-3';
 
 import { observedMonsterActions } from '../monster-knowledge.js?v=observed-actions-1';

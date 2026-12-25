@@ -1,42 +1,42 @@
-import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=alchemy-loot-1';
-import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=alchemy-loot-1';
+import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=expedition-save-1';
+import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=expedition-save-1';
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=affix-transfer-1';
-import { dropIncenseChoices } from '../drop-refresh-incense.js?v=alchemy-loot-1';
+import { dropIncenseChoices } from '../drop-refresh-incense.js?v=expedition-save-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=alchemy-loot-1';
+import { loadGameData } from '../gamedata.js?v=expedition-save-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
-import { BattleSettlementSaveError, GameSession, isRetiredTrialRun } from '../save.js?v=observed-actions-1';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=alchemy-loot-1';
+import { BattleSettlementSaveError, GameSession, isRetiredTrialRun } from '../save.js?v=expedition-save-1';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=expedition-save-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   lateRestStop, restStopGuide, runFloorCount,
   flushPendingLoot,
-} from '../dungeon.js?v=alchemy-loot-1';
-import { backpackSummary, addItem } from '../loot.js?v=alchemy-loot-1';
+} from '../dungeon.js?v=expedition-save-1';
+import { backpackSummary, addItem } from '../loot.js?v=expedition-save-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
-import { createBattleView } from '../ui/battle-view.js?v=alchemy-loot-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=alchemy-loot-1';
-import { expeditionCarry } from '../ui/expedition-carry.js?v=alchemy-loot-1';
+import { createBattleView } from '../ui/battle-view.js?v=expedition-save-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=expedition-save-1';
+import { expeditionCarry } from '../ui/expedition-carry.js?v=expedition-save-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=astraea-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=champion-combat-2';
 import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=alchemy-loot-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=expedition-save-1';
 
 import { expeditionScene, expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=alchemy-loot-1';
+import { calendarOf } from '../town.js?v=expedition-save-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=current-battle-2';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=alchemy-loot-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=expedition-save-1';
 import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=current-battle-2';
 
 const view = document.getElementById('view');
@@ -469,8 +469,7 @@ function recoveryButtons(result, { returnBelowExits = false } = {}) {
       setTimeout(() => {
         try {
           if (session.run !== run || run.battle || session.readOnly) return;
-          let report;
-          session.update(game => { report = autoRecover(data, game, { useItems: selected }); });
+          const report = session.updateRun((_, game) => autoRecover(data, game, { useItems: selected }));
           refresh();
           openSheet('おまかせ回復の結果').show([
             recoverySummary(report).map(line => el('div', {}, line)),
@@ -502,27 +501,37 @@ function advanceButton(result) {
 function showRun(result = null, { recovered = false } = {}) {
   const run = session.run;
   if (!run) return showDeparture();
-  if (run.worldArrival) {
-    const pack = summary(run), arrival = run.worldArrival;
-    returnToTown(data, session);
-    return showReturned(pack, arrival);
-  }
-  if (run.battle) return battleView().start();
-  if (run.state === 'bounty_choice') {
-    // 旧セーブの発見待ちも自動で戦闘へ。逃走後だけは回復できる通常の戦闘間画面に戻す。
-    if (run.bountyEncounter.state === 'retry') {
-      session.updateRun(current => {
-        current.bounty.state = current.bountyEncounter.state = 'challenge';
-        current.state = 'ready';
-      });
-    } else {
+  // Automatic transitions also need a retry path when storage is full.
+  try {
+    if (run.worldArrival) {
+      const pack = summary(run), arrival = run.worldArrival;
+      returnToTown(data, session);
+      return showReturned(pack, arrival);
+    }
+    if (run.battle) return battleView().start();
+    if (run.state === 'bounty_choice') {
+      // 逃走後だけは回復できる通常の戦闘間画面に戻す。
+      if (run.bountyEncounter.state === 'retry') {
+        session.updateRun(current => {
+          current.bounty.state = current.bountyEncounter.state = 'challenge';
+          current.state = 'ready';
+        });
+        return showRun(result, { recovered });
+      }
       chooseWorldBounty(data, session, 'challenge', run.bountyEncounter.instanceId);
       return battleView().start();
     }
+    if (run.state === 'ready' && run.battlesDone === 0 && !run.worldEntryNotice && !run.bountyEncounter) return beginBattle();
+    if (run.state === 'loot' || run.pendingLoot?.length) {
+      flushPendingLoot(data, session);
+      return showRun(result, { recovered });
+    }
+  } catch (error) {
+    render(view, el('p', { class: 'error', role: 'alert' }, error.message),
+      button('もう一度開く', () => showRun(result, { recovered })));
+    return;
   }
-  if (run.state === 'ready' && run.battlesDone === 0 && !run.worldEntryNotice && !run.bountyEncounter) return beginBattle();
   setSceneMusic('dungeon');
-  if (run.state === 'loot' || run.pendingLoot?.length) { flushPendingLoot(data, session); return showRun(result, { recovered }); }
   if (run.state === 'loot') {
     render(view, explorationNotices(run), lootActions(result));
     return;

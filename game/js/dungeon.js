@@ -4,7 +4,7 @@ import { addRareEncounter, rareSpeciesEnabled } from './rare-species.js';
 import { dropRefreshRole } from './drop-refresh.js?v=alchemy-loot-1';
 import {activeEnemyConceptRevision} from './enemy-concepts.js';
 import { pinEnemyActionCounts } from './enemy-action-order.js';
-import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun, encounterForAlchemyRun, departureIncenseExclusive, alchemyApplies, combatIncenseEffect, incenseExclusive, COMBAT_INCENSE_SLOTS, settleRetiredAlchemy } from './alchemy-v2.js?v=alchemy-loot-1';
+import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun, encounterForAlchemyRun, departureIncenseExclusive, alchemyApplies, combatIncenseEffect, incenseExclusive, COMBAT_INCENSE_SLOTS, settleRetiredAlchemy } from './alchemy-v2.js?v=expedition-save-1';
 import { starStoneId } from './workshop-materials.js?v=auto-1';
 import {pinEnemyStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
 import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=current-battle-2';
@@ -16,7 +16,7 @@ import { recoverTownParty } from './town-recovery.js?v=retired-runtime-1';
 import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
 import { crystalDropSnapshot } from './rarity-items.js?v=affix-transfer-1';
-import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=alchemy-loot-1';
+import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=expedition-save-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=gear12-1';
 import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=retired-runtime-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
@@ -34,17 +34,17 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=alchemy-loot-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=expedition-save-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=observed-actions-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=gear12-1';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=alchemy-loot-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=alchemy-loot-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=expedition-save-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=expedition-save-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=retired-runtime-1';
-import { calendarOf } from './town.js?v=alchemy-loot-1';
+import { calendarOf } from './town.js?v=expedition-save-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=retired-runtime-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=alchemy-loot-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=expedition-save-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 import { recordExpeditionBossXpWins, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=astraea-1';
 
@@ -572,34 +572,36 @@ export function chooseWorldBounty(data,session,choice,instanceId) {
   if (!['challenge','skip'].includes(choice)) throw new Error('賞金首の選択が不正です');
   const run=session.run;
   if (run?.state!=='bounty_choice'||run.bountyEncounter?.instanceId!==instanceId||run.battle) throw new Error('賞金首を選べません');
-  session.updateRun(r=>{
+  const battleData = worldDataForRun(data, run);
+  return session.updateRun((r,game)=>{
     r.bountyEncounter.state=choice==='challenge'?'challenge':'skipped';
     r.bounty.state=r.bountyEncounter.state;
     r.state='ready';
+    return prepareNextBattle(battleData,r,game);
   });
-  return startNextBattle(data,session);
 }
 
-/** 次の戦闘を始める（敵を決めて保存） */
+/** 次の戦闘を始める（敵・乱数・観測記録を一度の保存で確定） */
 export function startNextBattle(data, session) {
-  data = worldDataForRun(data, session.run);
-  const run = session.run;
-  if (run.state !== 'ready') throw new Error('今は戦闘を始められない');
+  const battleData = worldDataForRun(data, session.run);
+  return session.updateRun((run,game)=>prepareNextBattle(battleData,run,game));
+}
+
+function prepareNextBattle(data, run, game) {
+  if (run.state !== 'ready' || run.battle) throw new Error('今は戦闘を始められない');
   delete run.worldEntryNotice;
   const rng = seededRng(run);
   run.explorationNotices = [];
   const scheduled = run.bounty?.floor === run.floor && run.bounty?.battle === run.battleIndex ? run.bounty : null;
   const bounty = scheduled && !scheduled.optional ? scheduled.monsterId : null;
-  const season = data.seasonCalendarRetired ? undefined : (run.worldSeason ?? calendarOf(data, session.game.day).season?.id);
+  const season = data.seasonCalendarRetired ? undefined : (run.worldSeason ?? calendarOf(data, game.day).season?.id);
   if (scheduled?.optional && !run.bountyEncounter) {
     const option=makeWorldBountyOffer(data,run.dungeonId,runFloorRow(data,run),scheduled,season,rng);
     applyEnemyTacticsForRun(run, option.enemies);
-    session.updateRun(r=>{
-      r.bountyEncounter={...option,instanceId:`${r.enteredAt}:${r.worldVisit}:${r.floor}:${scheduled.id}`,state:'offered'};
-      r.bounty.state='offered';
-      (r.presentedBounties ??= []).push(scheduled.id);
-      r.state='bounty_choice';
-    });
+    run.bountyEncounter={...option,instanceId:`${run.enteredAt}:${run.worldVisit}:${run.floor}:${scheduled.id}`,state:'offered'};
+    run.bounty.state='offered';
+    (run.presentedBounties ??= []).push(scheduled.id);
+    run.state='bounty_choice';
     return null;
   }
   const bountyFight=scheduled?.optional && run.bountyEncounter?.state==='challenge';
@@ -608,8 +610,8 @@ export function startNextBattle(data, session) {
     && saved.battleIndex === run.battleIndex;
   const enemies = bountyFight ? structuredClone(run.bountyEncounter.enemies) : retryBoss ? structuredClone(saved.enemies) : makeEncounter(data, run.dungeonId, run.floor, rng, {
     boss: isBossBattle(data, run), season, bountyId: bounty,
-    quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
-    monsterLure: alchemyApplies(encounterForAlchemyRun(run,'monster'),data.dungeons.get(run.dungeonId)?.rank)?session.game:null,
+    quests: game.quests ?? [], rowOverride: runFloorRow(data, run),
+    monsterLure: alchemyApplies(encounterForAlchemyRun(run,'monster'),data.dungeons.get(run.dungeonId)?.rank)?game:null,
   });
   if (!bountyFight && !retryBoss) applyEnemyTacticsForRun(run, enemies);
   const approach=applyScopedBossBasicAttacks(run,enemies);
@@ -635,7 +637,7 @@ export function startNextBattle(data, session) {
   if (!bountyFight && !retryBoss && !bounty && !isBossBattle(data,run)) {
     addRareEncounter(run,enemies,e=>dropRefreshRole(data,e),seededRng(run,'rareRng'));
   }
-  const battle = createBattle(data, session.game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0, horizonMpBudget:run.horizonMpBudget??null });
+  const battle = createBattle(data, game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0, horizonMpBudget:run.horizonMpBudget??null });
   if (!run.levelBasedXp&&approach?.experienceSites?.includes(run.dungeonId)&&
      Number.isFinite(approach.experienceMultiplier)&&approach.experienceMultiplier>1&&approach.experienceMultiplier<=2)
     battle.forestGateExperienceMultiplier=approach.experienceMultiplier;
@@ -645,7 +647,7 @@ export function startNextBattle(data, session) {
     run.bounty.state=run.bountyEncounter.state='fighting';
   }
   // Record the actual site/floor once a battle starts; old saves may lack this detail.
-  const encounteredSites = (session.game.catalog.encounterSites ??= {});
+  const encounteredSites = (game.catalog.encounterSites ??= {});
   if (data.worldRoutes?.nodes?.some(n=>n.id===run.dungeonId)) for(const enemy of enemies) {
     const sites=(encounteredSites[enemy.monsterId]??={});
     const floors=(sites[run.dungeonId]??=[]);
@@ -654,7 +656,7 @@ export function startNextBattle(data, session) {
   const incenseStar=data.dungeons.get(run.dungeonId)?.rank;
   battle.incense = activeIncense(run,incenseStar).map(x=>({...x}));
   battle.incenseBuffs = incenseBuffs(run,incenseStar);
-  session.setBattle(battle);
+  run.battle = structuredClone(battle);
   return battle;
 }
 

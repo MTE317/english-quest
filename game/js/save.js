@@ -13,7 +13,7 @@
 //          battle は保存時点で進行中、または終了が確定した戦闘の状態
 //
 // 全滅をなかったことにさせないための約束（戦闘を作るときに守る）
-// - 戦闘開始時に setBattle() で保存する。公開地図では戦闘中のチェックポイントも保存する
+// - 戦闘開始時に敵の編成と進行をまとめて保存する。公開地図では戦闘中のチェックポイントも保存する
 // - 終了が確定したら保存する。学習記録は別系統で回答ごとに保存する
 // - 全員倒れたら、画面に出す前に wipe() を呼ぶ（その場で保存される）
 import { safeStorage, writeStorage, reportStorageError } from './storage.js?v=adventure-learning-1';
@@ -262,6 +262,7 @@ export class GameSession {
   /** 町にいるときに進み具合を変える：update((game) => { game.gold += 10 }) */
   update(fn) {
     this.#need();
+    if (this.inDungeon) return this.updateRun((_, game) => fn(game));
     fn(this.state.game);
     this.save();
   }
@@ -328,8 +329,27 @@ export class GameSession {
   /** ダンジョンの中の状態を変える（階を進めるなど）：updateRun((run, game) => { run.floor += 1 }) */
   updateRun(fn) {
     this.#needRun();
-    fn(this.state.run, this.state.game);
-    this.save();
+    const current = this.state;
+    // Historical comparison runs intentionally retain their battle-start checkpoint.
+    // All live (world v2 / arena) updates, and all between-battle operations, commit together.
+    if (current.run.battle && !current.run.battle.result && current.run.worldVersion !== 2 && current.run.jobArenaVersion !== 1) {
+      const result = fn(current.run, current.game);
+      this.save();
+      return result;
+    }
+    const check = () => {
+      if (!this.store.isCurrent()) throw new Error('別の画面で更新されました。再読み込みしてから操作してください。');
+    };
+    check();
+    const pending = { ...current, game: clone(current.game), run: clone(current.run) };
+    const result = fn(pending.run, pending.game);
+    pending.savedAt = this.now();
+    check();
+    if (!this.store.write(pending)) {
+      throw new Error('保存できなかったため遠征中の操作を取り消しました。保存を確認してから、もう一度お試しください。');
+    }
+    this.state = pending;
+    return result;
   }
 
   /** 戦闘開始・終了を保存。新地図の戦闘は途中の状態も保存できる。 */

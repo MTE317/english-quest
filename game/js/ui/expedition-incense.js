@@ -1,7 +1,7 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { alchemySearchTargets, alchemyGuardTargets, alchemyApplies, alchemyRangeLabel, INCENSE_SLOTS, combatIncenseEffect, incenseExclusive, OFFENSIVE_INCENSE } from '../alchemy-v2.js?v=alchemy-loot-1';
-import { canUseWorldBountyLure, useIncense, combatIncenseSlots, incenseMatchesStar, selectSharedIncense } from '../dungeon.js?v=alchemy-loot-1';
-import { button, note, openSheet } from './expedition-ui.js?v=alchemy-loot-1';
+import { alchemySearchTargets, alchemyGuardTargets, alchemyApplies, alchemyRangeLabel, INCENSE_SLOTS, previousIncensePlan, combatIncenseEffect, incenseExclusive, OFFENSIVE_INCENSE } from '../alchemy-v2.js?v=expedition-save-1';
+import { canUseWorldBountyLure, useIncense, combatIncenseSlots, incenseMatchesStar, selectSharedIncense } from '../dungeon.js?v=expedition-save-1';
+import { button, note, openSheet } from './expedition-ui.js?v=expedition-save-1';
 
 const labels = {combat:'枠1',combat2:'枠2',combat3:'枠3',reward:'探索・報酬',encounter:'遭遇調整'};
 const categories = [['combat','戦闘補助'],['reward','探索・報酬'],['encounter','遭遇調整']];
@@ -39,21 +39,7 @@ export function availableIncense(data,game,node,plan={}){
   return next;
 }
 export const incenseForDeparture=plan=>({incenseSelection:plan});
-export function previousIncense(last){
-  if(last?.slots)return last.slots;
-  // Existing v5 town saves may contain the former five choices. Keep combat order,
-  // then reward/encounter only where a shared slot remains; never consume automatically.
-  const plan={};
-  for(const key of INCENSE_SLOTS){
-    const chosen=last?.resistance?.[key];
-    if(chosen)plan[key]=typeof chosen==='string'?{id:chosen}:chosen;
-  }
-  for(const [id,target] of [[last?.alchemy?.rewardId,last?.alchemy?.searchTarget],[last?.alchemy?.encounterId,undefined]]){
-    const key=INCENSE_SLOTS.find(k=>!plan[k]);
-    if(key&&id)plan[key]={id,target};
-  }
-  return plan;
-}
+export const previousIncense=previousIncensePlan;
 function duration(item){
   if(family(item)==='combat')return (item.battles??3)+'戦'+'・'+alchemyRangeLabel(item.alchemyV2);
   return item.alchemyV2.key==='bounty'?'今回の入場のみ':'遠征中・'+alchemyRangeLabel(item.alchemyV2);
@@ -107,7 +93,7 @@ function picker(data,session,node,plan,initial,apply){
       button(old?'上書きして焚く':'1個使って焚く',()=>{
         if(session.run!==run||session.readOnly||run.battle)return;
         try{useIncense(data,session,item.id,target,key);sheet.close();apply();}
-        catch(e){sheet.show(e.message);}
+        catch(e){sheet.show(el('p',{class:'error',role:'alert'},e.message),button('選び直す',()=>draw(key)));}
       },{class:'primary',disabled:!choices.length})],button('選び直す',()=>draw(key)));
   }
   function draw(key){

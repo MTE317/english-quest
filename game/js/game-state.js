@@ -1,4 +1,4 @@
-import { hasRetiredAlchemyItems, settleRetiredAlchemy } from './alchemy-v2.js?v=alchemy-loot-1';
+import { needsAlchemySettlement, settleRetiredAlchemy } from './alchemy-v2.js?v=expedition-save-1';
 import { arenaJobsActive, migrateArenaJobs } from './arena-jobs.js?v=champion-combat-2';
 import {introTrialActive,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
 import { skillRefreshVersion, usesSkillRefresh } from './skill-refresh.js';
@@ -373,7 +373,7 @@ export function normalizeSessionGame(data, session) {
   if (!session.run && session.game && !session.readOnly && ((data.balance.equipment_weight?.enabled === true
         && session.game.equipmentWeightGeneration !== WEIGHT_C) || needsPublicEquipment(session.game, data)
         || (data.retiredCommonTree && session.game.party?.some(m => m.common?.length))
-        || hasRetiredAlchemyItems(data,session.game))) {
+        || needsAlchemySettlement(data,session.game))) {
     session.transactTown(game => normalizeGame(data, game));
     return session.game;
   }
