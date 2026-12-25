@@ -19,14 +19,15 @@ import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=al
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=alchemy-loot-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=loot-catalog-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=alchemy-loot-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=loot-catalog-1';
+import { lootCatalogView } from '../ui/loot-catalog-view.js?v=loot-catalog-1';
 import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=current-battle-2';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=alchemy-loot-1';
+import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=loot-catalog-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=champion-combat-2';
 import { recoverTownParty } from '../town-recovery.js?v=retired-runtime-1';
 import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
@@ -46,6 +47,7 @@ let templeJob = null;
 let catalogTab = 'monsters';
 const monsterCatalogSelection = {};
 const equipmentCatalogSelection = {};
+const lootCatalogSelection = {};
 const habitatSelection = {};
 
 const pageParams = new URLSearchParams(window.location.search);
@@ -148,7 +150,10 @@ function guild() {
     document.getElementById(`guild-tab-${id}`)?.focus({ preventScroll: true });
   };
   const content = {
-    catalog, achievements,
+    catalog: () => catalog(id=>{
+      if(id){habitatSelection.dungeon=id;habitatSelection.region=String(data.worldRoutes.nodes.find(node=>node.id===id)?.region??1);}
+      select('habitat');
+    }), achievements,
     habitat: () => guildHabitatView(data, session.game, calendarOf(data, session.game.day).season?.id, habitatSelection,
       id => act(game => buyGuildHabitat(data, game, id) ? '生息情報を購入しました。' : 'すでに購入済みです。'),
       key => act(game => '調査報酬：' + claimHabitatReward(data, game, key)
@@ -280,11 +285,13 @@ function achievements() {
     el('p', { class: 'muted' }, '実績・称号の内容は準備中です。'));
 }
 
-function catalog() {
+function catalog(onHabitat) {
   const tabs = [
     ['monsters', 'モンスター図鑑', '出会ったモンスターの記録は、ここに表示します。'],
     ['items', data.balance?.loot_refresh?.active === true ? '装備図鑑' : 'アイテム図鑑', '武器・防具・道具・素材などの記録は、ここに表示します。'],
   ];
+  if(data.balance?.loot_refresh?.active === true)tabs.push(['loot','戦利品図鑑']);
+  if(!tabs.some(([key])=>key===catalogTab))catalogTab=tabs[0][0];
   const content = el('section', { class: 'panel', id: 'catalog-content', role: 'region', 'aria-label': '図鑑の内容' });
   const nav = el('div', { class: 'district-switch', role: 'group', 'aria-label': '図鑑の種類' });
   function select(id) {
@@ -293,6 +300,7 @@ function catalog() {
     const [, title, description] = tabs.find(([key]) => key === id);
     render(content, id === 'monsters'
       ? monsterCatalogView(data, session.game, monsterCatalogSelection)
+      : id === 'loot' ? lootCatalogView(data, session.game, lootCatalogSelection, onHabitat)
       : data.balance?.loot_refresh?.active === true ? equipmentCatalogView(data, session.game, equipmentCatalogSelection)
       : [el('h2', {}, title), el('p', { class: 'muted' }, description)]);
   }

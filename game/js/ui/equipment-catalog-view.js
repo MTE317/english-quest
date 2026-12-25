@@ -1,5 +1,5 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=alchemy-loot-1';
+import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=loot-catalog-1';
 import { dropRefreshPreview } from '../drop-refresh.js?v=alchemy-loot-1';
 import { introTrialRoute } from '../intro-equipment-trial.js?v=gear12-1';
 import { gearDef, equipmentRequiredLevel, SLOT_LABEL } from '../character.js?v=retired-runtime-1';
