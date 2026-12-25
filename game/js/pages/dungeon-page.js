@@ -16,10 +16,10 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   lateRestStop, restStopGuide, runFloorCount,
   flushPendingLoot,
-} from '../dungeon.js?v=alchemy-consolidated-1';
+} from '../dungeon.js?v=alchemy-evade-1';
 import { backpackSummary, addItem } from '../loot.js?v=alchemy-consolidated-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
-import { createBattleView } from '../ui/battle-view.js?v=alchemy-consolidated-1';
+import { createBattleView } from '../ui/battle-view.js?v=alchemy-evade-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=victory-rewards-first-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=current-battle-2';
 import { hasGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
@@ -27,7 +27,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=astraea-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=gear12-1';
-import { setSceneMusic } from '../battle-music.js?v=total-test-1';
+import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=current-battle-2';
 
 import { expeditionScene, expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
@@ -36,7 +36,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=alchemy-consolidated-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=current-battle-2';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=alchemy-consolidated-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=alchemy-evade-1';
 import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=current-battle-2';
 
 const view = document.getElementById('view');
@@ -457,7 +457,7 @@ function recoveryButtons(result, { returnBelowExits = false } = {}) {
   };
   for (const value of [true, false]) {
     choices.append(button(value ? '道具を使用' : '道具を未使用', () => choose(value),
-      { 'data-items': String(value), 'aria-pressed': String(value === useItems) }));
+      { 'data-items': String(value), 'aria-label': value ? '道具を使用' : '道具を未使用', 'aria-pressed': String(value === useItems) }));
   }
   const controls = el('section', { class: 'ex-recover ex-stack' }, choices,
     button('おまかせ回復', event => {

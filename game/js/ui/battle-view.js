@@ -11,8 +11,8 @@ import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
-import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=alchemy-consolidated-1';
+import { speak, canSpeak, stopSpeech } from '../speech.js?v=battle-evade-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=alchemy-evade-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=retired-runtime-1';
 import { maxHp, maxMp } from '../character.js?v=retired-runtime-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -21,8 +21,8 @@ import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-prev
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
 import { battleEnemyDetail } from './battle-enemy-detail.js?v=current-battle-2';
 import { affinityView } from './enemy-affinity-view.js?v=current-battle-2';
-import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
-import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
+import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=battle-evade-1';
+import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=battle-evade-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { ultimateGauge } from './skill-presentation.js?v=retired-runtime-1';
 import { skillIcon } from './skill-icons.js?v=retired-runtime-1';
@@ -476,6 +476,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   }
 
   function playHits(hits) {
+    // 同時に表示する複数の回避は効果音を重ねない。
+    if (hits.some(hit => hit.evaded)) playBattleEvadeSound();
     const cardFor = ({ side, i }) => (side === 'ally' ? party : enemies).children[i];
     const recoveries = new Map();
     for (const hit of hits) {
@@ -1197,5 +1199,5 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
 // 回復も描画するが、既存のダメージ集計利用者の契約は維持する。
 function collectBattleHits(battle, advance) {
-  return collectHits(battle, advance, { recoveries: true });
+  return collectHits(battle, advance, { recoveries: true, evasions: true });
 }
