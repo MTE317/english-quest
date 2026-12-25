@@ -168,3 +168,14 @@ body:has(.ex-sheet[open]) {overflow:hidden}
 .quest-ui :is(.victory-screen,.ex-field.ex-cleared) details.ex-box > summary {min-height:44px}
 .quest-ui .victory-screen .ex-dock {padding:5px 0 max(5px,env(safe-area-inset-bottom))}
 .quest-ui .victory-screen .ex-dock .primary {min-height:46px;padding:6px 12px}
+
+/* 分岐から初めて到着したダンジョンを、戦闘間画面の先頭で知らせる。 */
+.ex-discovery {
+  display:grid; gap:9px; justify-items:center; min-width:0; padding:12px;
+  border:1px solid #b59353; border-radius:10px;
+  background:linear-gradient(150deg,#263751,#101c32);
+  text-align:center;
+}
+.ex-discovery h2 {margin:0;color:#ffe2a2;font-size:clamp(1.05rem,4vw,1.35rem);line-height:1.45;overflow-wrap:anywhere}
+.ex-discovery img {display:block;width:min(100%,480px);height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:5px;image-rendering:pixelated}
+.ex-discovery small {font-size:.8rem}

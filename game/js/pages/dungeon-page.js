@@ -38,6 +38,7 @@ import { calendarOf } from '../town.js?v=expedition-save-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=current-battle-2';
 import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=expedition-save-1';
 import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=ordis-map-1';
+import { createDungeonDiscovery } from '../ui/dungeon-discovery.js?v=discovery-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -543,9 +544,10 @@ function showRun(result = null, { recovered = false } = {}) {
   const backpack = backpackSummary(run.backpack);
   const frontier = run.worldFrontier && worldDataForRun(data,run).worldRoutes.stones.find(stone=>stone.id===run.worldFrontier);
   const floorLabel = dungeonFloorLabel(run);
+  const discovery = createDungeonDiscovery(run, floorLabel);
   const head = [
-    frontier?.regionName ? el('h2', { class: 'choice-title' }, frontier.regionName)
-      : el('div', { class: 'choice-title' }, dg.name, floorLabel ? el('small', { class: 'muted' }, `　${floorLabel}`) : null),
+    discovery ?? (frontier?.regionName ? el('h2', { class: 'choice-title' }, frontier.regionName)
+      : el('div', { class: 'choice-title' }, dg.name, floorLabel ? el('small', { class: 'muted' }, `　${floorLabel}`) : null)),
     el('div', { class: 'muted small' }, `拾った物 ${backpack}・稼いだお金 ${run.earned.gold}`),
   ];
   let actions = [];
@@ -555,7 +557,7 @@ function showRun(result = null, { recovered = false } = {}) {
   if (run.state === 'ready' || run.state === 'return_point') {
     dock = advanceButton(result);
     actions = [
-      run.worldEntryNotice ? el('p', { class: 'panel', role: 'status' }, run.worldEntryNotice) : null,
+      run.worldEntryNotice && !discovery ? el('p', { class: 'panel', role: 'status' }, run.worldEntryNotice) : null,
       run.state === 'return_point' && (run.worldVersion !== 2 || lateRestStop(run)?.canReturn)
         ? note('帰還ポイントです。羽を使わず町へ帰れます。') : null,
       recoveryButtons(result),
