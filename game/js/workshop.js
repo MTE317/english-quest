@@ -1,7 +1,8 @@
-import { enhancementMana } from './mana.js?v=gear12-1';
+import { enhancementMana, manaPlan } from './mana.js?v=auto-1';
+import { samePayment } from './material-payment.js?v=auto-1';
 import { rarityFirstGear, rarityFirstQuality, validRarityWeights, rarityFirstTier, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=gear12-1';
-import { AFFIX_V2, usesAffixV2, focusCandidates, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots, additionalAffixV2Candidates, rollAdditionalAffixV2, effectFamily, affixV2CommonBasis, affixV2Sample } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { AFFIX_V2, usesAffixV2, focusCandidates, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots, additionalAffixV2Candidates, rollAdditionalAffixV2, effectFamily, affixV2CommonBasis, affixV2Sample } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, AFFIX_TRANSFER_GOLD, crystalQualityPosition, nextGearRarity } from './rarity-items.js?v=affix-transfer-1';
 import { craftAccess } from './craft-access.js?v=gear12-1';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=gear12-1';
@@ -9,15 +10,15 @@ export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=gear12-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=gear12-1';
-import { rollSet, rerollValue, rerollBlockReason, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=enchant-b-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=gear12-1';
+import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=retired-runtime-1';
+import { rollSet, rerollValue, rerollBlockReason, enchantCost, numericEffect } from './enchantment-roll.js?v=alchemy-loot-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=expedition-save-1';
 import { workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';
 import { describeEffect } from './equipment-effects.js?v=rarity-release-1';
 import { equipmentTier, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=rarity-release-1';
-import { STONE_STAGES, STAR_STONES, starStoneActive, starStoneForGear, starStoneId, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=gear12-1';
+import { STONE_STAGES, STAR_STONES, starStoneActive, starStoneForGear, starStoneId, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=auto-1';
 
 function pay(game, gold, materials = {}) {
   if (!Number.isSafeInteger(gold) || gold < 0) throw new Error('支払い金額が不正です。');
@@ -26,13 +27,28 @@ function pay(game, gold, materials = {}) {
   game.gold -= gold;
 }
 
-function typeMaterials(data, game, needs, { essenceId, preferSurplus = false } = {}) {
+function typeMaterials(data, game, needs, { essenceId, preferSurplus = false, preview } = {}) {
   const pool = { ...game.storage.materials };
   const picked = {};
   for (const need of needs) {
+    const material = data.materials.get(need.id);
+    if (material?.kind === 'mana') {
+      const plan = manaPlan(pool, material.rank, need.count);
+      if (preview) preview.push({ ...need, ...plan });
+      if (plan.missing && !preview) throw Error(`素材が足りません（${need.text}）。`);
+      for (const [id, count] of Object.entries(plan.payment)) {
+        pool[id] -= count;
+        picked[id] = (picked[id] ?? 0) + count;
+      }
+      continue;
+    }
     let left = need.count;
     const candidates = Object.entries(pool);
-    if (preferSurplus) candidates.sort(([id,a],[other,b])=>b-a||id.localeCompare(other,'en'));
+    if (need.bandKind) candidates.sort(([a,n],[b,m])=>{
+      const grade=id=>data.materials.get(id)?.[need.bandKind==='mana'?'rank':'essenceStage']??Infinity;
+      return (grade(a)-grade(b))||m-n||a.localeCompare(b,'en');
+    });
+    else if (preferSurplus) candidates.sort(([id,a],[other,b])=>b-a||id.localeCompare(other,'en'));
     for (const [id, n] of candidates) {
       if (!left) break;
       if (n <= 0 || !matchesNeed(data, id, need) || (need.exactStage && essenceId && id !== essenceId)) continue;
@@ -41,21 +57,42 @@ function typeMaterials(data, game, needs, { essenceId, preferSurplus = false } =
       picked[id] = (picked[id] ?? 0) + amount;
       left -= amount;
     }
-    if (left) throw new Error(`素材が足りません（${need.text}）。`);
+    if (preview) preview.push({ ...need, missing: left, available: candidates.reduce((sum, [id,n]) =>
+      matchesNeed(data, id, need) ? sum + n : sum, 0) });
+    else if (left) throw new Error(`素材が足りません（${need.text}）。`);
   }
   return picked;
 }
 
+function currentBrewRecipe(data, recipe) {
+  // 公開調合は現在のレシピ表を正本とする。廃止された帰還の羽などの古い見積りを再使用しない。
+  if (data.alchemyConsolidated) recipe = data.alchemyRecipes.find(r=>r.id===recipe?.id);
+  if (!recipe) return null;
+  return effectiveAlchemyRecipe(data,recipe);
+}
+export function brewMaterials(data, game, recipe) {
+  recipe=currentBrewRecipe(data,recipe);
+  if(!recipe)throw Error('調合レシピを使用できません。');
+  const needs = parseMaterialNeed(data, recipe.materials);
+  // 複数の★を指定するレシピでは、代用範囲が狭い低い★の分を先に確保する。
+  const rank = need => data.materials.get(need.id)?.kind === 'mana' ? data.materials.get(need.id).rank : Infinity;
+  needs.sort((a, b) => rank(a) - rank(b));
+  const rows = [];
+  const payment = typeMaterials(data, game, needs, { preview: rows });
+  const missing = rows.find(row => row.missing);
+  return { rows, payment: missing ? {} : payment, missing };
+}
+
 /** 画面のボタン判定。実行処理と同じ素材の選び方を使う。 */
 export function canBrew(data, game, recipe) {
-  recipe = effectiveAlchemyRecipe(data, recipe);
+  recipe = currentBrewRecipe(data, recipe);
+  if(!recipe)return false;
   const item = data.items.get(recipe?.result);
   const qty = Number(recipe?.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0 ||
       (item.effect !== 'return_town' || !item.alchemyV2) && (game.items[item.id] ?? 0) + qty > 10 || game.gold < Number(recipe.gold)) return false;
   try {
-    typeMaterials(data, game, parseMaterialNeed(data, recipe.materials));
-    return true;
+    return !brewMaterials(data, game, recipe).missing;
   } catch { return false; }
 }
 
@@ -102,13 +139,17 @@ export function availableAlchemyRecipes(data, game) {
   return [...data.alchemyRecipes];
 }
 
-export function brew(data, game, recipe) {
-  recipe = effectiveAlchemyRecipe(data, recipe);
+export function brew(data, game, recipe, expectedPayment) {
+  recipe = currentBrewRecipe(data, recipe);
+  if(!recipe)throw Error('調合レシピを使用できません。');
   const item = data.items.get(recipe.result);
   const qty = Number(recipe.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0) throw new Error('調合レシピを使用できません。');
   if ((item.effect !== 'return_town' || !item.alchemyV2) && (game.items[item.id] ?? 0) + qty > 10) throw new Error('持てる道具は1種類10個までです。');
-  pay(game, Number(recipe.gold), typeMaterials(data, game, parseMaterialNeed(data, recipe.materials)));
+  const { payment, missing } = brewMaterials(data, game, recipe);
+  if (missing) throw Error(`素材が足りません（${missing.text}）。`);
+  if (expectedPayment && !samePayment(payment, expectedPayment)) throw Error('調合の消費内容が変わりました。もう一度確認してください。');
+  pay(game, Number(recipe.gold), payment);
   game.items[item.id] = (game.items[item.id] ?? 0) + qty;
   return `${item.name}を ${qty} 個作った。`;
 }
@@ -132,7 +173,7 @@ export function craft(data, game, def, rng = Math.random, options) {
   def = withCraftFixedEffects(def, stats.craftFixedEffects);
   const quality = recipe?.affixQuality;
   const craftSlots = quality ? rollCraftAffixSlots(quality, rng) : undefined;
-  const mul = facilityValueMul(data, game);
+  const mul = 1;
   const rolled = rollSet(data, def, quality ? 'common' : stats.rarity, rng,
     { forceUnique: stats.crafted, craftSlots, mul, material: guide ? data.essenceDefs.get(guide) : null, source: 'craft' });
   const rating = quality && affixV2CraftRating(data, def, rolled.affixes, mul);
@@ -194,7 +235,7 @@ export function enhanceQuote(data, game, gear) {
   return { def, row, stone, price, odds, unlocked, basicMaterials, mana };
 }
 
-export function enhance(data, game, gear, rng, { lowerBasicCount, expectedStonePayment } = {}) {
+export function enhance(data, game, gear, rng, { lowerBasicCount, expectedStonePayment, expectedManaPayment } = {}) {
   const quote = enhanceQuote(data, game, gear);
   if (!quote?.unlocked) throw new Error(quote?.reason ?? 'この工房での強化上限に達しています。');
   const {def, row, stone, price, odds, basicMaterials} = quote;
@@ -203,7 +244,7 @@ export function enhance(data, game, gear, rng, { lowerBasicCount, expectedStoneP
   if (basicMaterials && !basicPayment) throw new Error('強化に必要な基本素材が足りません。');
   const payment = stonePayment(game, stone);
   if (stone.star) {
-    if (expectedStonePayment && !sameRefund(payment, expectedStonePayment)) throw new Error('強化石の消費内容が変わりました。もう一度確認してください。');
+    if (expectedStonePayment && !samePayment(payment, expectedStonePayment)) throw new Error('強化石の消費内容が変わりました。もう一度確認してください。');
     const history={...gear.enhancePaidStarStones};
     for (const [id,count] of Object.entries(payment)) {
       const total=(history[id] ?? 0)+count;
@@ -212,8 +253,10 @@ export function enhance(data, game, gear, rng, { lowerBasicCount, expectedStoneP
     }
     const { mana } = quote;
     if (mana?.missing) throw Error(`★${mana.star}の魔素があと${mana.missing}個必要です。`);
+    if (expectedManaPayment && !samePayment(mana?.payment, expectedManaPayment))
+      throw Error('魔素の消費内容が変わりました。もう一度確認してください。');
     // 全素材を一括で決済。分解還元の履歴には石だけを記録する。
-    pay(game, price, mana ? { ...payment, [mana.id]: mana.count } : payment);
+    pay(game, price, mana ? { ...payment, ...mana.payment } : payment);
     gear.enhancePaidStarStones=history;
     gear.enh=Number(row.to_level);
     gear.enhanceFailures=0;
@@ -298,14 +341,15 @@ export function dismantle(data, game, gear, rng = Math.random) {
   return `装備を分解し、${bulkDismantleText(disposeGear(data, game, [gear], rng), data)}を得た。`;
 }
 
-/** まとめて分解の対象：所持品（装備中は含まない）から★とレアリティで選ぶ。強化済みは指定したときだけ。 */
-export function bulkDismantleTargets(data, game, { stars = [], rarities = [], includeEnhanced = false } = {}) {
+/** まとめて分解の対象：全件指定は強化済みも含む。装備中・保護中はどの条件でも除外。 */
+export function bulkDismantleTargets(data, game, { all = false, stars = [], rarities = [], includeEnhanced = false } = {}) {
   const starSet = new Set(stars.map(Number)), raritySet = new Set(rarities);
   const equipped = equippedGearUids(game);
   return (game.storage?.gear ?? []).filter((gear) => {
     const def = data.equipment.get(gear.id);
-    if (gear.locked || equipped.has(gear.uid)) return false;
-    if (!def || !starSet.has(Number(def.star ?? 1))) return false;
+    if (!def || gear.locked || equipped.has(gear.uid)) return false;
+    if (all === true) return true;
+    if (!starSet.has(Number(def.star ?? 1))) return false;
     if (!raritySet.has(gearRarity(gear))) return false;
     return includeEnhanced || !(gear.enh > 0);
   });
@@ -356,25 +400,24 @@ export function bulkDismantleYield(data, gears) {
     ...(crystalRolls.length ? {crystalRolls} : {}) };
 }
 
-export function bulkDismantleText({ fragments, powder, craftRefund, stones, crystalRolls, crystals }, data) {
+export function dismantleRewardLines({ fragments, powder, craftRefund, stones, crystalRolls, crystals }, data) {
   const rewards = [...STAR_STONES.filter(({id})=>stones?.[id]).map(({id,name})=>`${name}を${stones[id]}個`), ...STONE_STAGES.filter(({name}) => fragments[name]).map(({name}) => `${name}の欠片${fragments[name]}個`),
     powder ? `エンチャント粉${powder}個` : null,
     ...Object.entries(craftRefund ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + qty + '個'),
     ...Object.entries(crystals ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + 'を' + qty + '個')]
-    .filter(Boolean).join('・');
-  if (!crystalRolls?.length) return rewards;
+    .filter(Boolean);
   const chances = new Map();
-  for (const { id, chance } of crystalRolls) {
+  for (const { id, chance } of crystalRolls ?? []) {
     const label = (data?.materials.get(id)?.name ?? id) + ' ' + (chance * 100) + '%';
     chances.set(label, (chances.get(label) ?? 0) + 1);
   }
   const preview = [...chances].map(([label, count]) => count === 1 ? label : label + '×' + count + '回');
-  return rewards + '（追加抽選：' + preview.join('、') + '）';
+  return { rewards, preview };
 }
 
-function sameRefund(current = {}, expected = {}) {
-  const entries = Object.entries(current);
-  return entries.length === Object.keys(expected).length && entries.every(([id, count]) => expected[id] === count);
+export function bulkDismantleText(result, data) {
+  const { rewards, preview } = dismantleRewardLines(result, data);
+  return rewards.join('・') + (preview.length ? '（追加抽選：' + preview.join('、') + '）' : '');
 }
 
 export function dismantleMany(data, game, filter, expected = null, rng = Math.random) {
@@ -387,7 +430,7 @@ export function dismantleMany(data, game, filter, expected = null, rng = Math.ra
       || now.powder !== expected.powder || STONE_STAGES.some(({name}) =>
         (now.fragments[name] ?? 0) !== (expected.fragments[name] ?? 0))
       || JSON.stringify(now.crystalRolls) !== JSON.stringify(expected.crystalRolls)
-      || !sameRefund(now.craftRefund, expected.craftRefund) || !sameRefund(now.stones, expected.stones)) {
+      || !samePayment(now.craftRefund, expected.craftRefund) || !samePayment(now.stones, expected.stones)) {
       throw new Error('分解の対象か報酬が変わりました。もう一度確認してください。');
     }
   }
@@ -413,7 +456,7 @@ export function qualityCrystalBlockReason(data, gear, stat) {
 export function reroll(data, game, gear, stat, rng, crystalId) {
   const def = definitionForInstance(data,gear);
   if (!def || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
-  const mul=facilityValueMul(data,game,gear.affixGeneration??0);
+  const mul=1;
   let position;
   const ranked = rarityFirstGear(gear);
   if(ranked && (gear.rarity==='common'||gear.affixOrigins?.[stat]!=='common'))throw Error('この効果の数値は再抽選できません。');
@@ -464,7 +507,7 @@ export function promoteGearRarity(data, game, gear, rng = Math.random) {
   if (quote.reason) throw Error(quote.reason);
   if ((game.storage.materials[PROMOTION_CRYSTAL_ID] ?? 0) < 1) throw Error('創世の結晶が足りません。');
   const def = definitionForInstance(data,gear);
-  const mul = facilityValueMul(data,game,gear.affixGeneration);
+  const mul = 1;
   const added = rollAdditionalAffixV2(data,def,Object.keys(gear.affixes ?? {}),rng,mul);
   pay(game,0,{[PROMOTION_CRYSTAL_ID]:1});
   gear.rarity = quote.rarity;
@@ -521,7 +564,7 @@ export function affixTransferOptions(data, game, source, key, target) {
   const basis = row.numeric ? affixV2CommonBasis(data, def, row, 'common') : null;
   const hasPosition = Boolean(basis && basis.max > basis.min);
   if (hasPosition !== (effect.position !== undefined)) return [];
-  const mul = facilityValueMul(data, game, target.affixGeneration);
+  const mul = 1;
   const value = basis ? affixV2Sample(basis, () => effect.position ?? 0, mul) : row.min;
   if (!Number.isFinite(value)) return [];
   const ids = Object.keys(target.affixes);
@@ -616,7 +659,7 @@ export function reforge(data, game, gear, rng = Math.random, crystalId) {
   const def = definitionForInstance(data, gear);
   const tier = quote.target ?? rarityFirstTier({ ...data.balance.loot_refresh.rarityFirst, weights:quote.weights }, rng);
   const rolled = rollSet(data, def, 'common', rng, { generation:AFFIX_V2, craftSlots:tier.slots,
-    captureQuality:true, source:'workshop', mul:facilityValueMul(data, game) });
+    captureQuality:true, source:'workshop', mul:1 });
   pay(game, quote.gold, quote.materials);
   gear.rarity = tier.rarity;
   gear.dropRarityFill = tier.fill;
@@ -642,7 +685,7 @@ export function reenchantSlot(data, game, gear, key, materialId, rng = Math.rand
   const { def, kept, accepts, gold, powder } = options;
   const material = materialId ? data.materials.get(materialId) : null;
   if (materialId && !accepts(material)) throw Error('この枠に使えないエッセンスです。');
-  const mul = facilityValueMul(data, game);
+  const mul = 1;
   const next = rollAdditionalAffixV2(data, def, kept, rng, mul, material);
   pay(game, gold, { [ENCHANT_POWDER_ID]:powder, ...(materialId ? { [materialId]:1 } : {}) });
   replaceCommonAffix(gear, key, next, mul);
@@ -750,7 +793,7 @@ export function enchant(data, game, gear, materialId, rng = Math.random, focusId
     : quality ? Object.keys(gear.affixes ?? {}).length : undefined;
   if (ranked && craftSlots < 0) throw Error('装備レアリティが不正です。');
   if (craftSlots === 0) throw new Error('エンチャントが0枠のため、全再付与できません。');
-  const mul = facilityValueMul(data, game);
+  const mul = 1;
   const rolled = rollSet(data, def, quality || ranked ? 'common' : gear.rarity, rng, {
     forceUnique: Boolean(gear.crafted), craftSlots,
     preferred: material ? enchantFamilies(data, def, material) : [],

@@ -1,10 +1,10 @@
 import { manaMaterialId } from './drop-refresh-materials.js?v=gear12-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
-import { maxHp, maxMp } from './character.js?v=gear12-1';
+import { maxHp, maxMp } from './character.js?v=retired-runtime-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
 import { usesMap1Loot } from './map1-crafting.js?v=gear12-1';
-import { monsterPool } from './encounter.js?v=astraea-1';
-import { addItem, rollGearDrop } from './loot.js?v=astraea-1';
+import { monsterPool } from './encounter.js?v=expedition-save-1';
+import { addItem, rollGearDrop } from './loot.js?v=expedition-save-1';
 
 export function planExploration(config, dungeonId, route, rng) {
   if (!config) return [];

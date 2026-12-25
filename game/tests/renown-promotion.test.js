@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realGameData, MemoryStorage } from './helpers.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
-import { checkRankUp, nextRankStatus } from '../js/town.js';
 import { GameSession } from '../js/save.js';
 import { startRun, startNextBattle, afterBattle, resolveLoot, returnToTown } from '../js/dungeon.js';
 
@@ -14,8 +13,7 @@ test('旧名声の大小に関わらず昇格処理は無効', () => {
   for (const points of [0, 200, 1200, 200000, 999999]) {
     g.rankPoints = points;
     const before = structuredClone(g);
-    assert.deepEqual(checkRankUp(data, g), []);
-    assert.equal(nextRankStatus(data, g), null);
+    normalizeGame(data, g);
     assert.deepEqual(g, before);
   }
 });
@@ -30,24 +28,22 @@ test('旧検証の保存データは昇格せず、再読込で素材・学習�
   s.startNew(g);
   normalizeGame(data, s.game);
   const before = structuredClone(s.game);
-  assert.deepEqual(checkRankUp(data, s.game), []);
+  normalizeGame(data, s.game);
   assert.deepEqual(s.game, before);
   s.save();
   const resumed = new GameSession({ storage });
   normalizeGame(data, resumed.game);
-  assert.deepEqual(checkRankUp(data, resumed.game), []);
+  normalizeGame(data, resumed.game);
   assert.deepEqual(resumed.game, s.game);
   resumed.game.rankPoints = 200000;
-  assert.deepEqual(checkRankUp(data, resumed.game), []);
+  normalizeGame(data, resumed.game);
   assert.equal(resumed.game.rank, 'E+');
-  assert.equal(nextRankStatus(data, resumed.game), null);
   assert.equal(resumed.game.rankPoints, 200000);
 });
 
 test('すでに高いランクの旧セーブは名声が不足していても降格しない', () => {
   const g = fresh(); g.rank = 'A'; g.rankPoints = 0;
   normalizeGame(data, g);
-  assert.deepEqual(checkRankUp(data, g), []);
   assert.equal(g.rank, 'A');
 });
 

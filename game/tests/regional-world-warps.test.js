@@ -71,10 +71,12 @@ test('公開123地点の出発一覧は最初の5地域は各9地点、氷原・
   t.after(() => { globalThis.document = oldDoc; globalThis.Node = oldNode; });
   const collect = (root, pred) => [...(pred(root) ? [root] : []), ...root.children.flatMap(c => collect(c, pred))];
   const game = fresh();
+  delete game.habitatPurchases; // 購入記録のない旧セーブ
   const initial = createJourneyDeparture({data, game, selectedStone: origin});
   assert.match(initial.text, /リュミナ平原の地図/);
   assert.match(initial.text, /リュミナの転移石/);
   assert.doesNotMatch(initial.text, /ヴェルデン/);
+  assert.doesNotMatch(initial.text, /★|[0-9]+(?:戦|階)/);
   game.worldJourney.stones = stones.map(s => s.id);
   game.worldJourney.visited = nodes.map(n => n.key);
   game.worldJourney.seen = [...game.worldJourney.visited];
@@ -87,12 +89,35 @@ test('公開123地点の出発一覧は最初の5地域は各9地点、氷原・
     assert.equal(entries.length, expected.length, stone.id);
     assert.equal(entries.length, stone.region <= 5 ? 9 : [8,19,20].includes(stone.region) ? 4 : stone.region <= 11 || stone.region === 14 ? 6 : 5, stone.id);
     listed.push(...entries.map(n => n.id));
-    const view = createJourneyDeparture({data, game, selectedStone: stone.id, onStone() {}, onDungeon() {}});
+    // 到達済みでも購入は地点ごと。全地点の未購入・購入済みと、同じ地域内での混在を検査する。
+    const show = () => createJourneyDeparture({data, game, selectedStone: stone.id, onStone() {}, onDungeon() {}});
+    game.habitatPurchases = [];
+    const view = show();
+    assert.doesNotMatch(view.text, /★|[0-9]+(?:戦|階)/, stone.id);
+    for (const purchased of [entries.slice(0, 1), entries]) {
+      game.habitatPurchases = purchased.map(n => n.id);
+      const labels = collect(show(), n => n.className === 'ex-rank');
+      assert.deepEqual(labels.map(n => n.text), purchased.map(n => `★${n.rank}　${n.battles}戦`), stone.id);
+    }
     assert.doesNotMatch(view.text, /MAP|ワールドマップ|ワールドストーン/);
     assert.equal(collect(view, n => n.tag === 'h2')[0].text, stone.regionName);
     assert.deepEqual(collect(view, n => n.tag === 'option').map(n => n.text), stones.map(s => s.regionName));
     assert.ok(view.text.includes(stone.name));
     assert.ok(view.text.includes(stone.regionName + 'の地図'));
+    // 全地点・転移石が表示された地域地図で、ノード枠が重複しないことを確認する。
+    const places = collect(view, n => n.tag === 'g' && n.attrs.class?.startsWith('journey-node'));
+    const exits = new Set(expected.flatMap(n => n.exits.map(e => e.to)));
+    assert.equal(places.length, expected.length + stones.filter(s => s === stone || exits.has(s.id)).length);
+    const boxes = [];
+    for (const place of places) {
+      const { x, y, width, height } = place.children.find(n => n.tag === 'rect').attrs;
+      const name = place.children.find(n => n.tag === 'text').text;
+      for (const box of boxes) {
+        assert.ok(x >= box.right || x + width <= box.left || y >= box.bottom || y + height <= box.top,
+          `${stone.regionName}で「${box.name}」と「${name}」が重複`);
+      }
+      boxes.push({ name, left: x, top: y, right: x + width, bottom: y + height });
+    }
     const buttons = collect(view, n => n.className === 'atlas-destination');
     assert.deepEqual(buttons.map(b => b.children[0].text), entries.map(n => n.name), stone.id);
   }

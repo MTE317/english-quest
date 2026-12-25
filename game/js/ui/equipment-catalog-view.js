@@ -1,15 +1,15 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=gear12-1';
-import { dropRefreshPreview } from '../drop-refresh.js?v=gear12-1';
+import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=dungeon-info-icons-1';
+import { dropRefreshPreview } from '../drop-refresh.js?v=alchemy-loot-1';
 import { introTrialRoute } from '../intro-equipment-trial.js?v=gear12-1';
-import { gearDef, equipmentRequiredLevel, SLOT_LABEL } from '../character.js?v=gear12-1';
+import { gearDef, equipmentRequiredLevel, SLOT_LABEL } from '../character.js?v=retired-runtime-1';
 import { definitionWeight } from '../equipment-weight.js?v=gear12-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
-import { equipmentBaseRows, equipmentEffectRows, equipmentType, rarityLabel } from '../equipment-picker-model.js?v=gear12-1';
-import { equipmentEffectLine } from './equipment-effect-display.js?v=gear12-1';
+import { equipmentBaseRows, equipmentEffectRows, equipmentType, rarityLabel } from '../equipment-picker-model.js?v=retired-runtime-1';
+import { equipmentEffectLine } from './equipment-effect-display.js?v=retired-runtime-1';
 import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
-import { catalogSites } from '../monster-catalog-details.js?v=astraea-1';
+import { catalogSites } from '../monster-catalog-details.js?v=expedition-save-1';
 
 const categories = { weapon:'武器', armor:'防具', accessory:'アクセサリー' };
 const count = rows => rows.filter(row => row.collected).length;
@@ -64,7 +64,7 @@ function detailView(data, game, {variants,source}) {
       section('基礎性能', el('dl', {class:'catalog-pairs'}, facts.map(({label,value}) =>
         el('div', {}, el('dt', {}, label), el('dd', {}, value)))),
         note(rarity+'・未強化・ランダム付与なし')),
-      section('固定効果', effects.length ? effects.map(effect => equipmentEffectLine(effect,{fixed:true})) : note('なし')),
+      section('固定効果', item.namedConcept ? note('用途：'+item.namedConcept) : null, effects.length ? effects.map(effect => equipmentEffectLine(effect,{fixed:true})) : note('なし')),
       section('入手先', item.unique ? source ? el('strong', {}, source) : note('モンスター図鑑でドロップ情報を解放すると表示されます。') : null,
         sites.length ? note(sites.join('・')) : !item.unique ? note('★'+item.star+'のダンジョン') : null));
   }

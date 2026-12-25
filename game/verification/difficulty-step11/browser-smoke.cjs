@@ -50,6 +50,14 @@ const key = 'englishQuest.save.v5';
         }
         await overflow();
       });
+      await check('unpaid-dungeon-information', async () => {
+        await go('dungeon.html');
+        const grassland = button(/川沿いの草原/, false);
+        assert.doesNotMatch(await grassland.innerText(), /★|[0-9]+(?:戦|階)/);
+        await grassland.click();
+        assert.doesNotMatch(await page.locator('.ex-prep > .ex-title').innerText(), /★|[0-9]+(?:戦|階)/);
+        await overflow();
+      });
       await check('guild-once-reload', async () => {
         await go('index.html?facility=guild');
         const region = page.getByRole('combobox', { name: '調査する地域' });
@@ -57,16 +65,18 @@ const key = 'englishQuest.save.v5';
         assert.deepEqual(await region.locator('option').allTextContents(), ['リュミナ平原']);
         await page.getByText('リュミナ平原の調査報酬', { exact: true }).waitFor();
         await overflow();
-        const buy = button('生息情報を購入する（600 G）');
+        const buy = button('ダンジョン情報を購入する（300 G）');
         const before = (await state()).game.gold;
+        await page.getByText(/全モンスター観測：300 G／全図鑑完成：購入額の3〜5倍/).waitFor();
         await buy.click();
-        await page.waitForFunction(([k, amount]) => JSON.parse(localStorage.getItem(k)).game.gold === amount, [key, before - 600]);
+        await page.waitForFunction(([k, amount]) => JSON.parse(localStorage.getItem(k)).game.gold === amount, [key, before - 300]);
         assert.equal(await buy.count(), 0);
         await page.reload();
         await page.getByRole('tab', { name: '図鑑', exact: true }).waitFor();
         const { game } = await state();
-        assert.equal(game.gold, before - 600);
+        assert.equal(game.gold, before - 300);
         assert.equal(game.habitatPurchases.filter(x => x === 'map1_grassland').length, 1);
+        assert.equal(game.habitatPurchasePrices.map1_grassland, 300);
         await page.getByRole('tab', { name: '図鑑', exact: true }).click();
         await overflow();
       });
@@ -76,9 +86,11 @@ const key = 'englishQuest.save.v5';
         const tab = name => region.getByRole('tab', { name, exact: true });
         await tab('調合台').click();
         const star = page.locator('.brew-star select');
+        const kind = page.locator('.brew-kind select');
+        await kind.selectOption('reward');
         await star.selectOption('2');
         assert.equal(await star.inputValue(), '2');
-        const item = button(/^技巧の薬 ★2/, false);
+        const item = button(/^財宝の香・中級/, false);
         await (mobile ? item.tap() : item.click());
         assert.equal(await item.getAttribute('aria-pressed'), 'true');
         const before = await page.evaluate(() => scrollY);
@@ -89,10 +101,18 @@ const key = 'englishQuest.save.v5';
         await tab('道具屋').click();
         await tab('調合台').click();
         assert.equal(await star.inputValue(), '2');
-        const kind = page.locator('.brew-kind select');
-        await kind.selectOption('single');
-        await page.getByText('基礎威力：200', { exact: true }).waitFor();
-        assert.equal(await page.getByText(/基礎威力（暫定）/).count(), 0);
+        assert.equal(await kind.inputValue(), 'reward');
+        await kind.selectOption('combat');
+        assert.equal(await star.inputValue(), '2');
+        await button(/^攻勢の香・中級/, false).waitFor();
+        assert.deepEqual(await star.locator('option').evaluateAll(options => options.map(o => o.value)), ['1','2','3','4']);
+        for (const [grade, label] of [['1','初級'],['3','上級'],['4','特級']]) {
+          await star.selectOption(grade);
+          assert.equal(await star.inputValue(), grade);
+          await button(new RegExp('^属性結界の香・'+label), false).waitFor();
+          await button(new RegExp('^浄化の香・'+label), false).waitFor();
+        }
+        assert.equal(await page.getByText(/技巧の薬|基礎威力/).count(), 0);
         await overflow();
       });
       await check('shop-purchase-modal', async () => {
@@ -131,7 +151,7 @@ const key = 'englishQuest.save.v5';
         await page.getByText('得意武器', { exact: true }).waitFor();
         await overflow();
         await go('party.html');
-        await button(/^アルス.*戦士/, false).click();
+        await button('1人目・アルス・戦士').click();
         await button('装備').click();
         await page.getByText(/^装備重量：/).waitFor();
         await button('おまかせ装備').click();
@@ -163,9 +183,16 @@ const key = 'englishQuest.save.v5';
       });
       await check('quiz-and-save-reload', async () => {
         await go('dungeon.html');
+        const grassland = button(/川沿いの草原/, false);
+        assert.match(await grassland.innerText(), /★1\s+3戦/);
+        await grassland.click();
+        assert.match(await page.locator('.ex-prep > .ex-title').innerText(), /★1/);
+        await page.getByRole('heading', { name: '川沿いの草原', exact: true }).waitFor();
+        await overflow();
         await button('出発する').click();
         const attack = button('攻撃');
         await attack.waitFor();
+        assert.equal(await page.locator('.battle-floor').innerText(), '1 / 3階');
         const enemy = page.locator('.battle-enemy[aria-haspopup="dialog"]').first();
         await enemy.click();
         const detail = page.getByRole('dialog').filter({ has: page.locator('.enemy-detail-body') });
@@ -211,20 +238,49 @@ const key = 'englishQuest.save.v5';
         assert.ok(win.run.battlesDone >= 1);
         const ids = win.run.backpack.gear.map(g => g.uid);
         if (process.env.TEST_CARRY_PANEL === '1') {
-          const panel = page.getByRole('region', { name: '帰還の羽', exact: true });
-          const featherStatus = panel.getByText('帰還の羽 1個（使用できます）', { exact: true });
+          // 勝利直後は報酬→回復→仲間の状態。固定の次戦操作は末尾に残す。
+          const victory = page.locator('.victory-screen');
+          await victory.waitFor();
+          const layout = await victory.evaluate(screen => {
+            const rewards = screen.querySelector(':scope > .victory-rewards');
+            const recovery = screen.querySelector('.ex-recover');
+            const party = screen.querySelector(':scope > section.ex-box');
+            return {
+              ordered: rewards === screen.children[1]
+                && rewards.nextElementSibling.contains(recovery)
+                && recovery.getBoundingClientRect().bottom <= party.getBoundingClientRect().top
+                && party.nextElementSibling === screen.querySelector(':scope > .ex-dock'),
+              members: party.querySelectorAll('.ex-member').length,
+            };
+          });
+          assert.deepEqual(layout, { ordered: true, members: 6 });
+          const withItems = page.locator('.ex-recover button[data-items="true"]');
+          const withoutItems = page.locator('.ex-recover button[data-items="false"]');
+          assert.equal(await withItems.getAttribute('aria-label'), '道具を使用');
+          assert.equal(await withoutItems.getAttribute('aria-label'), '道具を未使用');
+          assert.equal(await withItems.getAttribute('aria-pressed'), 'true');
+          await withoutItems.click();
+          assert.equal(await withoutItems.getAttribute('aria-pressed'), 'true');
+          const featherStatus = button('帰還の羽で帰る（所持1個）');
           await featherStatus.waitFor();
-          assert.equal(await panel.getByRole('button', { name: '帰還の羽で帰る', exact: true }).count(), 1);
-          assert.doesNotMatch(await panel.innerText(), /未持ち帰り|遠征中に拾った装備|全滅時に失うもの/);
+          assert.ok(await featherStatus.isEnabled());
+          assert.equal(await closeout.count(), 1);
+          assert.doesNotMatch(await page.locator('.ex-tools').innerText(), /未持ち帰り|遠征中に拾った装備|全滅時に失うもの/);
           await overflow();
           await page.reload();
-          await closeout.waitFor();
           await featherStatus.waitFor();
+          assert.ok(await featherStatus.isEnabled());
+          assert.equal(await withoutItems.getAttribute('aria-pressed'), 'true');
+          await withItems.click();
           assert.deepEqual((await state()).run.backpack, win.run.backpack);
-          result.carry = { checkedAfterReload:true };
+          result.carry = { checkedAfterReload:true, victoryOrder: true };
         }
-        page.once('dialog', d => d.accept());
         await closeout.click();
+        const modal = page.getByRole('dialog', { name: '町に帰りますか？' });
+        await modal.getByRole('button', { name: '探索に戻る' }).click();
+        assert.equal((await state()).game.items.return_feather, first.game.items.return_feather);
+        await closeout.click();
+        await modal.getByRole('button', { name: '使って帰還' }).click();
         await page.waitForFunction(k => !JSON.parse(localStorage.getItem(k)).run, key);
         const returned = await state();
         assert.equal(returned.game.items.return_feather ?? 0, (first.game.items.return_feather ?? 0) - 1);
@@ -236,6 +292,73 @@ const key = 'englishQuest.save.v5';
         assert.equal(town.game.gold, returned.game.gold);
         assert.deepEqual(town.game.storage.gear, returned.game.storage.gear);
         result.expedition = { answered, gearBanked: ids.length, gold: returned.game.gold - first.game.gold };
+      });
+      if (process.env.TEST_CARRY_PANEL === '1') await check('cleared-victory-priority', async () => {
+        // 通常戦のセーブから分離し、最終戦勝利直前の現行セーブを実処理で準備する。
+        const clearedContext = await browser.newContext({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile });
+        try {
+          const clearedPage = await clearedContext.newPage();
+          clearedPage.setDefaultTimeout(15000);
+          await clearedPage.goto(base + '/game/package.json');
+          await clearedPage.evaluate(async () => {
+            const { loadGameData } = await import('/game/js/gamedata.js');
+            const { createNewGame, defaultPartySpecs } = await import('/game/js/game-state.js');
+            const { GameSession } = await import('/game/js/save.js');
+            const flow = await import('/game/js/dungeon.js');
+            const data = await loadGameData(), session = new GameSession();
+            const game = createNewGame(data, defaultPartySpecs(data));
+            delete game.items.return_feather;
+            session.startNew(game);
+            flow.startRun(data, session, { dungeonId: 'map1_grassland', stoneId: '00', seed: 48312, quizState: null });
+            const win = final => {
+              if (!session.run.battle) flow.startNextBattle(data, session);
+              session.run.battle.enemies.forEach(enemy => { enemy.hp = 0; });
+              session.run.battle.result = 'win';
+              if (final) session.save();
+              else { flow.afterBattle(data, session); flow.flushPendingLoot(data, session); }
+            };
+            while (session.run.floor < flow.runFloorCount(data, session.run)) win(false);
+            win(true);
+          });
+          await clearedPage.goto(url('dungeon.html'));
+          const town = clearedPage.getByRole('button', { name: '町に帰る', exact: true });
+          const exits = clearedPage.getByRole('group', { name: 'クリア後の行き先' });
+          await town.waitFor();
+          const victory = clearedPage.locator('.victory-screen');
+          await victory.waitFor();
+          assert.equal(await victory.locator(':scope > :nth-child(2)').evaluate(el => el.matches('.victory-primary-actions')), true);
+          assert.equal(await town.textContent(), '町に帰る');
+          assert.equal(await exits.getByRole('button').count(), 3);
+          const road = await exits.boundingBox(), home = await town.boundingBox();
+          const rewards = await victory.locator('.victory-rewards').boundingBox();
+          const recovery = await victory.locator('.ex-recover').boundingBox();
+          assert.ok(road.y + road.height <= home.y + 1 && home.y + home.height <= rewards.y + 1);
+          assert.ok(home.height >= 44 && road.height < 100, 'clear actions are compact and tappable');
+          assert.ok(rewards.y + rewards.height <= recovery.y + 1);
+          assert.ok(await clearedPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+          await clearedPage.reload();
+          await town.waitFor();
+          assert.equal(await clearedPage.locator('.ex-field.ex-cleared > .victory-primary-actions').count(), 1);
+          const resumed = await town.boundingBox(), resumedRecovery = await clearedPage.locator('.ex-recover').boundingBox();
+          assert.ok(resumed.y + resumed.height <= resumedRecovery.y + 1);
+          await town.click();
+          const dialog = clearedPage.getByRole('dialog', { name: '町に帰りますか？' });
+          await dialog.getByRole('heading', { name: '持ち帰る戦利品' }).waitFor();
+          assert.equal(await dialog.getByText(/羽を使わず/).count(), 0);
+          assert.equal(await dialog.getByRole('button', { name: '無料で帰還', exact: true }).count(), 0);
+          const before = await clearedPage.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+          await dialog.getByRole('button', { name: '町へ戻る', exact: true }).click();
+          await clearedPage.waitForURL(url('index.html'));
+          await clearedPage.getByRole('heading', { name: '冒険者の町' }).waitFor();
+          const returned = await clearedPage.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+          assert.ok(!returned.run);
+          assert.equal(returned.game.items.return_feather ?? 0, before.game.items.return_feather ?? 0);
+          assert.equal(returned.game.gold, before.game.gold);
+          for (const gear of before.run.backpack.gear)
+            assert.equal(returned.game.storage.gear.filter(item => item.uid === gear.uid).length, 1);
+          for (const [id, count] of Object.entries(before.run.backpack.materials))
+            assert.equal(returned.game.storage.materials[id], (before.game.storage.materials[id] ?? 0) + count);
+        } finally { await clearedContext.close(); }
       });
       if (process.env.TEST_EXPEDITION === '1') for(const region of [6,7]) await check('map-and-art-'+region, async () => {
         await go('dungeon.html');

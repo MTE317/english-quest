@@ -4,12 +4,14 @@ import { essenceConversionTarget } from '../essences.js?v=gear12-1';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=gear12-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
-import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=gear12-1';
-import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=astraea-1';
+import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=dungeon-info-icons-1';
+import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=expedition-save-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js?v=astraea-1';
-import { expeditionBattleAp } from '../battle.js?v=astraea-1';
-import { affinityView } from './enemy-affinity-view.js?v=astraea-1';
+import { expeditionBattleAp } from '../battle.js?v=expedition-save-1';
+import { affinityView } from './enemy-affinity-view.js?v=expedition-save-1';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=style-d-2';
+
+import { observedMonsterActions } from '../monster-knowledge.js?v=observed-actions-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 
@@ -51,10 +53,11 @@ const dropRows=items=>items.length?el('ul',{class:'catalog-drop-list'},items.map
 function actionRows(data,skills) {
   return skills.length?el('ul',{class:'catalog-action-list'},skills.map(skill=>{
     const a=catalogAction(data,skill);
+    const effect=[a.effect, a.statuses.length?a.statuses.join('・')+'付与':''].filter(Boolean).join('・');
     return el('li',{},el('strong',{},a.name),el('span',{class:'catalog-action-meta'},
       [a.basic?'通常攻撃':a.kind,a.type,a.element,a.target].filter(Boolean).join('・')),
-      a.statuses.length?el('small',{},a.statuses.join('・')+'付与'):null);
-  })):note('技の詳細記録なし');
+      effect?el('small',{},effect):null);
+  })):note('？？？（技を確認すると解放）');
 }
 
 function rareDetail(data,game,monster,dungeonId) {
@@ -85,6 +88,8 @@ function rareDetail(data,game,monster,dungeonId) {
       section('遭遇記録',pairs([['遭遇',book.rareEncounters?.[id]??0],['討伐',count],['逃走',book.rareEscapes?.[id]??0]]),
         note('逃走は敵が逃げた回数です。報酬は倒して戦闘に勝つと獲得できます。')),
       visits,
+      section('攻撃・使用する技',actionRows(data,observedMonsterActions(game,monster)),
+        note('未確認の技は表示されません。')),
       section('属性相性',affinityView(data,groups,known.elements,'element'),known.elements?null:locked('elements')),
       section('状態異常相性',known.statuses?affinityView(data,statusGroups,true,'status'):locked('statuses')))
   ];
@@ -115,11 +120,6 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
     const exp=enemy&&byLevel
       ? Math.round(levelBasedEnemyXp(data,enemy,site.id,{game})) : reward?.exp;
     const sample=enemy?{lv:enemy.lv,hp:enemy.maxHp,mp:enemy.maxMp,str:enemy.str,mag:enemy.mag,def:enemy.def,res:enemy.res,spd:enemy.spd}:fallback;
-    const baseSkill=profiles[0]?.skills??monster.skillProfile?.skills??[];
-    const normal=baseSkill.filter(s=>s.basic);
-    const fallbackAction={name:'通常攻撃',kind:'attack',basic:true,magic:false,legacyMagicRate:monster.magicRate,element:monster.attackElement,targets:1,status:monster.status};
-    // No authored profile: show only the known base attribute, not invented skill names.
-    const actions=profiles.some(p=>p.skills.length)?profiles.map(p=>({...p,skills:p.skills.length?p.skills:[fallbackAction]})):[{skills:baseSkill.length?baseSkill:[fallbackAction],floors:[]}];
     const stat=(key,label)=>[label,known.stats?(Number.isFinite(sample?.[key])?Math.round(sample[key]):'—'):waiting(count,threshold.stats)];
     const basic=pairs([['HP',known.hp?(sample?.hp??'—'):waiting(count,threshold.hp)],
       ...[['mp','MP'],['str','攻撃'],['mag','魔力'],['def','防御'],['res','魔防'],['spd','素早さ']].map(([key,label])=>stat(key,label))]);
@@ -138,14 +138,11 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
         site&&count>=1?note(site.name+(site.observed?'':'（参考情報・この地点の遭遇記録なし）')):null,
         !site?note(monster.arenaOnly?'闘技場':'地点記録なし・基礎値の参考表示'):null),
       section('基礎能力',basic,note('通常個体の基礎値。強敵補正・戦闘中の変化を除く。')),
-      section('攻撃・使用する技',count<1?note(waiting(count,1)):actions.map((p,i)=>el('div',{},
-        actions.length>1?note('行動パターン '+(i+1)):null,
-        actionRows(data,p.skills.filter(s=>count>=2||s.basic)))),
-        count===1?note('その他の技：'+waiting(count,2)):null,
-        count>=1&&!normal.length?note('旧行動データの通常攻撃属性を表示。'):null),
+      section('攻撃・使用する技',actionRows(data,observedMonsterActions(game,monster)),
+        note('未確認の技は表示されません。')),
       section('属性相性',affinityView(data,groups,known.elements,'element'),known.elements?null:locked('elements')),
       section('状態異常相性',known.statuses?affinityView(data,statusGroups,true,'status'):locked('statuses')),
-      monster.arenaOnly ? section('討伐報酬', note('初回勝利によるジョブ解放のみ')) : section('討伐報酬',
+      monster.arenaOnly ? section('討伐報酬', note(monster.arenaKind==='champion'?'初回勝利報酬のみ（再戦報酬なし）':'初回勝利によるジョブ解放のみ')) : section('討伐報酬',
         !known.stats ? locked('stats') : exp != null || reward || battleAp != null
           ? pairs([['基礎経験値', exp ?? '—'], battleAp != null ? ['戦闘AP', battleAp] : ['基礎AP', reward?.ap ?? '—']])
           : note('基礎報酬の記録なし'),

@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {loadData,sourceFingerprint,rngFor,chooseAction} from '../../../sim/balance.mjs';
 import {realLearningCatalog} from '../../tests/helpers.js';
 import {createNewGame} from '../../js/game-state.js';
-import {applyTrainingAnswer} from '../../js/training.js';
+import {applyTrainingAnswer} from '../legacy-learning/training.js';
 import {xpToNext,maxHp,maxMp,equipFromStorage} from '../../js/character.js';
 import {gearShopStock,buyGear} from '../../js/town.js';
 import {makeEncounter} from '../../js/encounter.js';
@@ -13,7 +13,7 @@ import {createBattle,nextTurn,actionOptions,prepareQuizAction,setPending,resolve
 const baselineSha='0dcf37c757d776b612ed86b731c8d223c1814f92';
 const beforeSource=execFileSync('git',['show',baselineSha+':game/js/training.js'],{encoding:'utf8'});
 const beforeModule=await import('data:text/javascript;base64,'+Buffer.from(beforeSource.replace("'./character.js?v=basic-skill-levels-1'",JSON.stringify(new URL('../../js/character.js?v=basic-skill-levels-1',import.meta.url).href))).toString('base64'));
-const trainingHash=()=>createHash('sha256').update(readFileSync(new URL('../../js/training.js',import.meta.url))).digest('hex');
+const trainingHash=()=>createHash('sha256').update(readFileSync(new URL('../legacy-learning/training.js',import.meta.url))).digest('hex');
 const data=loadData(),fingerprint=sourceFingerprint(),trainingSha256=trainingHash();
 const catalog=realLearningCatalog(),cap=data.balance.player.level_cap,levels=[...new Set([1,5,10,25,50,75,98,99,100,cap-1,cap])].filter(lv=>lv<=cap),jobs=['warrior','knight','black_mage','white_mage','thief','bard'];
 const fresh=lv=>{const g=createNewGame(data,jobs.map(job=>({job,name:job,icon:'human_01'})));g.party.forEach(m=>{m.lv=lv;m.hp=maxHp(data,m);m.mp=maxMp(data,m);});return g;};

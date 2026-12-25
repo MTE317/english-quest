@@ -14,17 +14,20 @@ const current=await loadLiveData();
 const comparison=await loadLiveData({legacyCalendarFixtures:true});
 const fresh=data=>createNewGame(data,defaultPartySpecs(data));
 
-test('固定ラベルと旧CSVで現行・旧遠征のマスターが一致する',()=>{
+test('固定ラベルと旧CSVで現行マスターが一致し、旧世代は比較専用になる',()=>{
   assert.equal(current.seasonCalendarRetired,true);
   assert.deepEqual(current.seasons,comparison.seasons);
   assert.equal(current.seasons.length,4);
-  for(const key of ['worldRoutes','dungeons','dungeonFloors','facilities','monsters','rewardProfiles',
+  for(const key of ['worldRoutes','dungeons','dungeonFloors','facilities','rewardProfiles',
     'worldEnemyRedesign','encounterStatPreview','monsterMaterialDrops','extraNamedDrops','equipment']){
     assert.deepEqual(current[key],comparison[key],key);
   }
-  for(const key of ['seasons','worldRoutes','monsters','rewardProfiles','monsterMaterialDrops']){
-    assert.deepEqual(current.previousEnemyRedesignWorld[key],comparison.previousEnemyRedesignWorld[key],key);
-  }
+  const monsters=data=>[...data.monsters].map(([id,m])=>[id,{...m,dungeons:[...m.dungeons].sort()}]);
+  assert.deepEqual(monsters(current),monsters(comparison));
+  assert.equal(current.previousEnemyRedesignWorld,undefined);
+  assert.equal(current.previousMap1Encounter,undefined);
+  assert.ok(comparison.previousEnemyRedesignWorld);
+  assert.ok(comparison.previousMap1Encounter);
 });
 
 test('通年化済み全602階層の編成・報酬は旧CSV取得時と同一',()=>{
@@ -68,14 +71,17 @@ test('現行遠征の旧日数と季節だけを除去し、戦闘再開・帰�
 });
 
 test('旧世代遠征の季節・日付は精算まで保持する',()=>{
-  const old=current.previousEnemyRedesignWorld,s=new GameSession({storage:new MemoryStorage()});
+  const old=comparison.previousEnemyRedesignWorld,s=new GameSession({storage:new MemoryStorage()});
   const g=fresh(old);g.day=61;s.startNew(g);
   startRun(old,s,{dungeonId:'map1_grassland',stoneId:'00',seed:192});
   const days=[s.game.day,s.run.snapshot.day,s.run.worldSeason];
   assert.ok(days[2]);
-  normalizeGame(current,s.game,s.run);
+  const before=structuredClone(s.state);
+  assert.throws(()=>normalizeGame(current,s.game,s.run),/旧敵編成/);
+  assert.deepEqual(s.state,before);
+  normalizeGame(comparison,s.game,s.run);
   assert.deepEqual([s.game.day,s.run.snapshot.day,s.run.worldSeason],days);
-  assert.equal(worldDataForRun(current,s.run).worldRoutes.encounterRevision,old.worldRoutes.encounterRevision);
+  assert.equal(worldDataForRun(comparison,s.run).worldRoutes.encounterRevision,old.worldRoutes.encounterRevision);
 });
 
 test('闘技場の保存からも旧日時項目のみ除去する',()=>{

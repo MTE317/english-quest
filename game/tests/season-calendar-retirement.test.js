@@ -9,12 +9,13 @@ import {startRun,startNextBattle,chooseWorldBounty,afterBattle,flushPendingLoot,
 import {makeEncounter,makeWorldBountyOffer,planWorldBounty,floorRow} from '../js/encounter.js';
 import {worldDataForRun,worldEntries,currentSeasonId} from '../js/world-journey.js';
 import {dropRefreshNamed,dropRefreshRole} from '../js/drop-refresh.js';
+import {NAMED_BALANCE} from '../js/named-drop-balance.js';
 import {gearDef} from '../js/character.js';
 import {rollBattleLoot} from '../js/loot.js';
 import {dropRefreshMonsterInfo} from '../js/ui/drop-refresh-catalog.js';
 import {calendarOf} from '../js/town.js';
 
-const data=await loadLiveData(),old=data.previousEnemyRedesignWorld;
+const data=await loadLiveData({legacyBattleFixtures:true}),old=data.previousEnemyRedesignWorld;
 const bounties=['wandering_armor','thunderbird'];
 const weights=patterns=>patterns.reduce((r,p)=>(r[p.enemies.length]=(r[p.enemies.length]??0)+p.weight,r),{});
 const fresh=world=>createNewGame(world,defaultPartySpecs(world));
@@ -172,9 +173,14 @@ test('全賞金首の本人枠は地点と同じ★で固有レア以上と共�
     const info=dropRefreshMonsterInfo(data,game,data.monsters.get(id),site.id).rewards[0];
     assert.ok(info.rareMinimum && info.bonusCommon);
     assert.ok(info.named.some(row=>row.id===def.id));
+    assert.deepEqual(def.intrinsicEffects,NAMED_BALANCE.get(def.id).fixed);
+    assert.equal(named.namedBalanceGeneration,1);
     if(!bounties.includes(id))continue;
     assert.equal(info.named[0].rate,1);
-    assert.deepEqual(def.intrinsicEffects,id==='wandering_armor'?{PHYS_CUT:4}:{'ELEM_RES:thunder':15});
+    const [previous]=draw({...session.run,namedDropGeneration:2});
+    assert.equal(previous.id,named.id);
+    assert.equal(previous.namedBalanceGeneration,undefined);
+    assert.deepEqual(gearDef(data,previous).intrinsicEffects,id==='wandering_armor'?{PHYS_CUT:4}:{'ELEM_RES:thunder':15});
     assert.ok(def.excludedCommonIds.every(key=>!Object.hasOwn(named.affixes,key)));
     assert.equal(named.introEquipmentTrial,1);
     assert.deepEqual(dropRefreshNamed(old,id,site.rank),[]);

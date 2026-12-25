@@ -1,3 +1,4 @@
+import { alchemyApplies } from './alchemy-v2.js?v=expedition-save-1';
 // 出発時に消費する探索香。属性よけ等の戦闘用の香とは別枠。
 const effect = 'drop_refresh_incense';
 const accessories = {ring:'指輪', bracelet:'腕輪', necklace:'首飾り', charm:'お守り'};
@@ -74,7 +75,7 @@ export function applyDropIncense(game, run, selected) {
 /** 全種別の元の重みそれぞれに掛け、呼出元で全体を再正規化する。 */
 export function dropIncenseWeight(run, star, category, subtype, armorWeight) {
   const selected = run?.dropIncense;
-  if (!selected || selected.star !== star || selected.category !== category) return 1;
+  if (!selected || !alchemyApplies(selected,star) || selected.category !== category) return 1;
   return !selected.kind || selected.kind === (category === 'armor' ? armorWeight ?? subtype?.split(':')[0] : subtype)
     ? selected.multiplier : 1;
 }

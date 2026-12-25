@@ -14,7 +14,7 @@ import { equipRecommended, equipmentRequiredLevel } from '../js/character.js';
 import { availableStones } from '../js/workshop-materials.js';
 import { enhanceQuote, enhance, dismantle, canBrew, brew } from '../js/workshop.js';
 import { recoverTownParty } from '../js/town-recovery.js';
-import { exchangeMana, MANA_RATIO } from '../js/mana.js';
+import { MANA_RATIO } from '../js/mana.js';
 import { manaMaterialId } from '../js/drop-refresh-materials.js';
 
 const count = (g, star) => g.storage.materials[manaMaterialId(star)] ?? 0;
@@ -55,12 +55,14 @@ function play(data, seed, {useIncense, weaponsOnly = false, short = false}) {
   const storage = new MemoryStorage();
   const session = new GameSession({storage});
   assert.ok(session.startNew(createNewGame(data, defaultPartySpecs(data))));
-  let carried = 0;
+  // ★1の個数に換算して収支を追い、★2での下級自動消費も含める。
+  const balance = game => count(game, 1) + count(game, 2) * MANA_RATIO;
+  let carried = balance(session.game);
   for (const star of [1,2]) {
     const worldStoneId = star === 1 ? data.worldRoutes.startStone : 'map_stone_2';
     assert.ok(session.game.worldJourney.stones.includes(worldStoneId),worldStoneId);
-    const row = {seed, useIncense, weaponsOnly, star, start:count(session.game,star), runs:0, wins:0, wipes:0,
-      income:0, cost:0, brew:0, upgrades:0, steps:{}, max:0, blockedReturns:0, converted:0};
+    const row = {seed, useIncense, weaponsOnly, star, start:balance(session.game), runs:0, wins:0, wipes:0,
+      income:0, cost:0, brew:0, upgrades:0, steps:{}, max:0, blockedReturns:0};
     const recipe = data.alchemyRecipes.find(r => r.result === 'reward_gold_' + star);
     assert.equal(row.start,carried);
     const target = star === 1 ? 66 : (short ? 30 : 130);
@@ -70,12 +72,12 @@ function play(data, seed, {useIncense, weaponsOnly = false, short = false}) {
       const route = star === 1 ? (i < 6 ? ['01'] : ['01','08','map_stone_2']) : ['10'];
       let alchemySelection;
       if (useIncense && i % 2 && canBrew(data,session.game,recipe)) {
-        const before = count(session.game,star);
+        const before = balance(session.game);
         session.transactTown(g => brew(data,g,recipe));
-        row.brew += before - count(session.game,star);
+        row.brew += before - balance(session.game);
         alchemySelection = {rewardId:recipe.result};
       }
-      const before = count(session.game,star);
+      const before = balance(session.game);
       startRun(data,session,{worldStoneId,stoneId:'00',dungeonId:worldNode(data,route.shift()).id,
         seed:seed + 1009*i + star*100000,quizState:{},alchemySelection});
       while (session.run) {
@@ -101,27 +103,23 @@ function play(data, seed, {useIncense, weaponsOnly = false, short = false}) {
         else { assert.equal(result,'lose'); row.wipes++; }
         flushPendingLoot(data,session);
       }
-      row.income += count(session.game,star) - before;
+      row.income += balance(session.game) - before;
       session.transactTown(g => workshop(data,g,row));
     }
-    if (star === 1) {
-      row.converted = Math.max(0, Math.floor((count(session.game,1)-5)/MANA_RATIO));
-      carried = row.converted;
-      if (row.converted) session.transactTown(g => exchangeMana(data,g,1,row.converted));
-    }
-    row.end = count(new GameSession({storage}).game,star);
+    row.end = balance(new GameSession({storage}).game);
+    carried = row.end;
     row.level = session.game.party[0].lv;
     console.log('MANA_RESULT',JSON.stringify(row));
-    assert.equal(row.start+row.income-row.cost-row.brew-row.converted*MANA_RATIO,row.end);
+    assert.equal(row.start+row.income-row.cost*MANA_RATIO**(star-1)-row.brew,row.end);
     assert.ok(row.wins > 0);
     if (!short || star === 1) assert.ok(row.upgrades > 0);
-    if (star === 1 && weaponsOnly) assert.ok(row.converted > 0);
+    if (star === 1 && weaponsOnly) assert.ok(row.end >= MANA_RATIO);
     const n = level => row.steps[level] ?? 0;
     assert.equal(row.cost,n(1)+2*n(3)+3*n(5)+4*n(7)+5*n(10));
   }
 }
 
-test('公開版の新規遠征から戦利品・強化・調合・交換・再読込までの魔素収支', async t => {
+test('公開版の新規遠征から戦利品・強化・調合・自動消費・再読込までの魔素収支', async t => {
   t.mock.method(globalThis,'fetch',async url => {
     try { return new Response(await readFile(new URL(url))); }
     catch (e) { if (e.code === 'ENOENT') return new Response(null,{status:404}); throw e; }

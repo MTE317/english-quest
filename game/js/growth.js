@@ -2,8 +2,8 @@ import {resolveF2} from './f2.js';
 import { equippedUltimateIds, ultimateSlotLimit } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { rankForFacilityLevel } from './facilities.js';
-import { jobMaterials } from './job-materials.js?v=personal-temple-1';
-import { arenaJobsActive } from './arena-jobs.js?v=job-arena-2';
+import { jobMaterials } from './job-materials.js?v=auto-1';
+import { arenaJobsActive } from './arena-jobs.js?v=champion-combat-2';
 import { goldJobUnlockActive, rankJobCandidates, rankJobOffering } from './temple.js?v=town-recovery-1';
 import { retuneSkill } from './skill-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';
@@ -11,7 +11,7 @@ import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skil
 import { refreshSkillAvailable, skillRefreshVersion } from './skill-refresh.js';
 // 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
-import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, equipmentRequiredLevel, SLOTS } from './character.js?v=gear12-1';
+import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, equipmentRequiredLevel, SLOTS } from './character.js?v=retired-runtime-1';
 
 export const GROWTH_FORMULAS = Object.freeze({
   action_capacity: 10, // 通常スキルの枠（スキルの cost の合計。sim の cap_a）
@@ -53,11 +53,6 @@ export function parseBonusText(text) {
 export function jobSkills(data, jobId, member) {
   return [...data.skills.values()].filter((s) => s.job === jobId && refreshSkillAvailable(data, member, s))
     .sort((a, b) => a.path.localeCompare(b.path) || a.stage - b.stage);
-}
-export function jobPaths(data, jobId, member) {
-  const out = new Map();
-  for (const s of jobSkills(data, jobId, member)) { if (!out.has(s.path)) out.set(s.path, []); out.get(s.path).push(s); }
-  return out;
 }
 /** 習得は明示的な記録だけで判定する。ジョブ経験やAP0では自動習得しない。 */
 export function isLearned(member, skill) {
@@ -473,7 +468,7 @@ export function changeJob(data, game, index, jobId, {removeUids = [], materials}
   reconcileOffhand(data, game, m);
   m.hp = Math.min(m.hp, maxHp(data, m));
   m.mp = Math.min(m.mp, maxMp(data, m));
-  for (const {id, need} of payment?.selected ?? []) {
+  for (const {id, need} of payment?.costs ?? []) {
     game.storage.materials[id] -= need;
     if (!game.storage.materials[id]) delete game.storage.materials[id];
   }

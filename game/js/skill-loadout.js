@@ -1,6 +1,6 @@
-import { ensureLoadout, equipSkill } from './growth.js?v=gear12-1';
-import { reconcileOffhand } from './character.js?v=gear12-1';
-import { recoverTownParty } from './town-recovery.js?v=gear12-1';
+import { ensureLoadout, equipSkill } from './growth.js?v=retired-runtime-1';
+import { reconcileOffhand } from './character.js?v=retired-runtime-1';
+import { recoverTownParty } from './town-recovery.js?v=retired-runtime-1';
 
 // 戦闘の actionSkills / ultimateSkills が読む配列だけを並び替える。
 export function moveSkill(data, member, kind, id, step) {

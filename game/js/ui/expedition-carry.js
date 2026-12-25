@@ -1,5 +1,4 @@
-import { el } from '../dom.js?v=skill-growth-2';
-import { returnItems } from '../dungeon.js?v=astraea-1';
+import { returnItems } from '../dungeon.js?v=expedition-save-1';
 
 export function expeditionCarry(data, game, run, readOnly = false) {
   const feather = game.items?.return_feather ?? 0;
@@ -10,12 +9,4 @@ export function expeditionCarry(data, game, run, readOnly = false) {
     : usable ? '使用できます'
     : ['cleared', 'return_point'].includes(run.state) ? '羽を使わず帰還できます' : 'ここでは使えません';
   return { feather, returnIds, featherStatus };
-}
-
-export function createExpeditionCarry(data, game, run, { readOnly, onReturn } = {}) {
-  const { feather, featherStatus, returnIds } = expeditionCarry(data, game, run, readOnly);
-  return el('section', { class:'panel expedition-carry', 'aria-label':'帰還の羽' },
-    el('div', { class:'carry-return' },
-      el('span', { class:'small' }, `帰還の羽 ${feather}個（${featherStatus}）`),
-      returnIds.map(id => el('button', {type:'button', onclick:() => onReturn?.(id)}, `${data.items.get(id).name}で帰る`))));
 }

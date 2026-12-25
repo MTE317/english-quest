@@ -1,13 +1,13 @@
 import { skillConditions } from './skill-conditions.js';
 import {design, RACE_PASSIVE_CAP} from '../f2.js';
-import { jobEffectRows } from './job-effect-rows.js?v=frostoria-2';
+import { jobEffectRows } from './job-effect-rows.js?v=expedition-save-1';
 import { el } from '../dom.js?v=skill-growth-2';
-import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=gear12-1';
-import { skillMp } from '../battle.js?v=astraea-1';
+import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=retired-runtime-1';
+import { skillMp } from '../battle.js?v=expedition-save-1';
 import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
 import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2';
-import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=gear12-1';
-import { skillIcon } from './skill-icons.js?v=gear12-1';
+import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=retired-runtime-1';
+import { skillIcon } from './skill-icons.js?v=retired-runtime-1';
 
 const stats = {
   luk: '運', mag: '魔力', crt: '会心率', crit_dmg: '会心ダメージ', counter_power: '反撃ダメージ',

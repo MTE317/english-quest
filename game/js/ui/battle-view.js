@@ -1,8 +1,8 @@
-import { openSkillDetails } from './skill-details.js?v=frostoria-2';
+import { openSkillDetails } from './skill-details.js?v=expedition-save-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
-import { battleItemCategory } from '../alchemy-v2.js?v=gear12-1';
+import { battleItemCategory } from '../alchemy-v2.js?v=expedition-save-1';
 import { readCombatFormula } from '../combat-formula.js';
-import { dropIncenseLabel } from '../drop-refresh-incense.js?v=gear12-1';
+import { dropIncenseLabel } from '../drop-refresh-incense.js?v=expedition-save-1';
 import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
@@ -11,23 +11,23 @@ import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
-import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=astraea-1';
-import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=gear12-1';
-import { maxHp, maxMp } from '../character.js?v=gear12-1';
+import { speak, canSpeak, stopSpeech } from '../speech.js?v=battle-evade-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=expedition-save-1';
+import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=retired-runtime-1';
+import { maxHp, maxMp } from '../character.js?v=retired-runtime-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
-import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
+import { monsterKnowledge } from '../monster-knowledge.js?v=observed-actions-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
-import { battleEnemyDetail } from './battle-enemy-detail.js?v=astraea-1';
-import { affinityView } from './enemy-affinity-view.js?v=astraea-1';
-import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
-import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
+import { battleEnemyDetail } from './battle-enemy-detail.js?v=expedition-save-1';
+import { affinityView } from './enemy-affinity-view.js?v=expedition-save-1';
+import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=battle-evade-1';
+import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=battle-evade-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
-import { ultimateGauge } from './skill-presentation.js?v=gear12-1';
-import { skillIcon } from './skill-icons.js?v=gear12-1';
+import { ultimateGauge } from './skill-presentation.js?v=retired-runtime-1';
+import { skillIcon } from './skill-icons.js?v=retired-runtime-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=gear12-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=retired-runtime-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-tactics-map5-1';
 
@@ -103,6 +103,7 @@ function buffText(data, key, value) {
   const name = down ? key.slice(5) : key;
   const label = name.startsWith('eres:') ? `${data.elements.get(name.slice(5))?.name ?? name.slice(5)}耐性`
     : name.startsWith('sres:') ? `${name.slice(5)}の状態異常耐性`
+    : name.startsWith('odmg:') ? ({physical:'物理与ダメージ',magic:'魔法与ダメージ',weak:'弱点与ダメージ'}[name.slice(5)] ?? name)
     : BUFF_NAMES[name] ?? name;
   if (name === 'barrier') return `${label} ${Math.round(value)} HP`;
   const number = Math.round((down ? -value : value) * 1000) / 10;
@@ -316,6 +317,12 @@ export function enemyDisplayOrders(enemies) {
   return enemies.map((_, i) => order.indexOf(i));
 }
 
+// 希少種の区別は発光と図鑑に任せ、戦闘画面の頭上には逃走時だけ文字を出す。
+export function battleEnemyMark(enemy) {
+  if (enemy.rare) return enemy.fled ? '逃走' : '';
+  return [enemy.boss ? '👑' : '', enemy.eliteId ? '◆' : ''].filter(Boolean).join(' ');
+}
+
 export function upcomingBattleActors(data, game, battle) {
   if (battle.result) return [];
   const blocked = (unit) => Object.keys(unit.statuses ?? {}).some((id) =>
@@ -476,6 +483,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   }
 
   function playHits(hits) {
+    // 同時に表示する複数の回避は効果音を重ねない。
+    if (hits.some(hit => hit.evaded)) playBattleEvadeSound();
     const cardFor = ({ side, i }) => (side === 'ally' ? party : enemies).children[i];
     const recoveries = new Map();
     for (const hit of hits) {
@@ -582,7 +591,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const section=(title,...children)=>el('section',{class:'enemy-detail-section'},el('h4',{},title),children);
     const actionRows=detail.actions.map(action=>el('li',{},
       el('span',{class:'enemy-detail-action-name'},action.name,action.basic?el('small',{},'通常攻撃'):null),
-      el('span',{class:'enemy-detail-action-attribute'},action.attribute)));
+      el('span',{class:'enemy-detail-action-attribute'},[action.kind,action.type,action.attribute==='—'?'':action.attribute,action.target].filter(Boolean).join('・'),
+        action.effect||action.statuses.length?el('small',{},[action.effect,action.statuses.length?action.statuses.join('・')+'付与':''].filter(Boolean).join('・')):null)));
     const hiddenResource=(label,key)=>el('div',{class:'enemy-detail-resource-locked'},el('span',{},label),lockText(key));
     render(encyclopedia,el('div',{class:'battle-encyclopedia-body enemy-detail-body'},
       el('header',{class:'enemy-detail-header'},battleEnemyArt(run.dungeonId,enemy),
@@ -595,7 +605,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         detail.allAffinities?null:lockText('affinities')),
       section('状態異常相性',detail.statuses?affinityView(data,detail.statusGroups,true,'status'):lockText('statuses')),
       section('使用技',actionRows.length?el('ul',{class:'enemy-detail-action-list'},actionRows):null,
-        enemy.rare&&!detail.skills?lockText('skills'):!detail.basic?lockText('basic'):!detail.skills?el('div',{class:'enemy-detail-locked'},'その他の技：'+locked('skills')):null),
+        el('div',{class:'enemy-detail-locked'},actionRows.length?'未確認の技は非表示':'？？？（技を確認すると解放）')),
       el('button',{class:'enemy-detail-close',onclick:()=>encyclopedia.close(),autofocus:true},'閉じる')));
     encyclopedia.showModal();
     encyclopedia.scrollTop=0;
@@ -655,6 +665,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const affinity = affinities.get(index);
       const affinityLabel = affinityLabelFor(b, affinity);
       const art = battleEnemyArt(run.dungeonId, enemy);
+      const mark = battleEnemyMark(enemy);
       return el('button', {
         style: `order: ${displayOrders[index]}`,
         class: `battle-enemy${enemy.rare?' rare-species':''}${enemy.boss ? (enemy.monsterId === midbossId ? ' boss midboss' : ' boss') : ''}${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
@@ -666,8 +677,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           el('span', { class: 'battle-skill-affinity', 'data-affinity': affinity }, affinityLabel)) : art,
         targetable ? null : el('span', { class: 'battle-inspect', 'aria-hidden': 'true' }, '図鑑'),
         el('span', { class: 'battle-unit-name' }, enemy.name),
-        enemy.rare ? el('span',{class:'battle-enemy-marks','aria-hidden':'true'},enemy.fled?'逃走':'✦ 希少種') :
-        enemy.boss || enemy.eliteId ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.eliteId ? 'エリート（保存済みの戦闘）' : 'ボス' }, [enemy.boss ? '👑' : '', enemy.eliteId ? '◆' : ''].filter(Boolean).join(' ')) : null,
+        mark ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.rare ? null : enemy.eliteId ? 'エリート（保存済みの戦闘）' : 'ボス' }, mark) : null,
         visible.hp ? resource('HP', enemy.hp, enemy.maxHp, 'hp') : null,
         visible.mp && enemy.maxMp != null ? resource('MP', enemy.mp, enemy.maxMp, 'mp') : null,
         enemy.tactics ? el('span', { class: 'battle-intent' }, ENEMY_TACTIC_NAMES[enemy.tactics]) : null,
@@ -799,7 +809,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const empty = isItem ? '道具を持っていません。' : isUltimate ? '奥義を装備していません。' : '使えるスキルがありません。';
       showPanel(isItem ? '道具' : isUltimate ? '奥義' : 'スキル', [
         notice,
-        ...(isItem&&data.balance?.alchemy_v2?.enabled?[el('div',{class:'row'},[['all','すべて'],['heal','回復'],['buff','強化'],['attack','攻撃'],['debuff','弱体'],['other','その他']].map(([id,label])=>el('button',{type:'button','aria-pressed':String(selectedItemCategory===id),onclick:()=>{selectedItemCategory=id;showCommand('item');}},label)))]:[]),
+        ...(isItem&&data.balance?.alchemy_v2?.enabled?[el('div',{class:'row'},(data.alchemyConsolidated?[['all','すべて'],['heal','回復'],['other','その他']]:[['all','すべて'],['heal','回復'],['buff','強化'],['attack','攻撃'],['debuff','弱体'],['other','その他']]).map(([id,label])=>el('button',{type:'button','aria-pressed':String(selectedItemCategory===id),onclick:()=>{selectedItemCategory=id;showCommand('item');}},label)))]:[]),
         choices.length
           ? el('div', { class: 'battle-action-list' }, choices)
           : el('p', { class: 'battle-notice' }, empty),
@@ -1074,7 +1084,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (action.type === 'flee') return '逃亡';
     if (action.type === 'skill') return [data.skills.get(action.skillId).name,
       action.element ? `（${data.elements.get(action.element)?.name ?? action.element}）` : '', action.boost ? '・MP投入' : ''].join('');
-    return data.items.get(action.itemId).name;
+    return data.items.get(action.itemId)?.name ?? '廃止された道具';
   }
 
   function fallbackWord() {
@@ -1197,5 +1207,5 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
 // 回復も描画するが、既存のダメージ集計利用者の契約は維持する。
 function collectBattleHits(battle, advance) {
-  return collectHits(battle, advance, { recoveries: true });
+  return collectHits(battle, advance, { recoveries: true, evasions: true });
 }

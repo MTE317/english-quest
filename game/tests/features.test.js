@@ -6,7 +6,7 @@ import { GameSession } from '../js/save.js';
 import { makeEnemy, createBattle, setPending, resolvePending, skillMp } from '../js/battle.js';
 import { makeGear } from '../js/character.js';
 import { Scheduler } from '../js/srs.js';
-import { recordChant, nextChant } from '../js/chant.js';
+import { recordChant, nextChant } from '../verification/legacy-learning/chant.js';
 import { changeJob } from '../js/growth.js';
 import { craft, enhance, brew, dismantle } from '../js/workshop.js';
 import { unlockJob } from '../js/temple.js';

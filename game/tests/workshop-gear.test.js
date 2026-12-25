@@ -16,9 +16,9 @@ import { weaponHands } from '../js/dual-wield.js';
 import { SLOTS, gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../js/character.js';
 import { equipmentBaseRows } from '../js/equipment-picker-model.js';
 import { isRecipeUnlocked } from '../js/recipe-unlocks.js';
-import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll } from '../js/workshop.js';
+import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText, enchant, enchantDefinition, reroll } from '../js/workshop.js';
 import { stoneRequirement, availableStones, starStoneActive, starStonePlan, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../js/workshop-materials.js';
-import { numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../js/enchantment-roll.js';
+import { numericEffect, rerollBlockReason, enchantCost } from '../js/enchantment-roll.js';
 import { describeEffect, effectDisplay, effectLabel } from '../js/equipment-effects.js';
 import { readCsv, readJson } from './helpers.js';
 
@@ -31,7 +31,7 @@ const workshopSource = catalogSource + source.slice(source.indexOf('export funct
 const nodes = root => [root, ...(root.children ?? []).flatMap(nodes)];
 const text = root => typeof root === 'object' ? (root.children ?? []).map(text).join('') : String(root);
 function view(game, selection = { tab: 'gear' }) {
-  const el = (tag, attrs = {}, ...children) => ({ tag, attrs, children: children.flat(Infinity).filter(c => c != null && c !== false), querySelector: () => null, addEventListener() {} });
+  const el = (tag, attrs = {}, ...children) => ({ tag, attrs, children: children.flat(Infinity).filter(c => c != null && c !== false), querySelector: () => null, addEventListener() {}, showModal() { this.open = true; }, close() { this.open = false; } });
   const context = vm.createContext({
     ...affix, ...individual, ...rarityFirst, essenceWeight, gearAffixValue, gearFixedEffects, equipmentBaseRows, gearRarity, gearRarityLabel, storagePage, STORAGE_PAGE_SIZE, SLOT_LABEL, isRecipeUnlocked, catalogPagination: () => null,
     el, render: (root, ...children) => { root.children = children.flat(Infinity).filter(c => c != null && c !== false); },
@@ -39,9 +39,9 @@ function view(game, selection = { tab: 'gear' }) {
     SLOTS, weaponHands, portraitIcon: () => null, armorIcon: () => null, equipmentIcon: () => null, uiIcon: () => null,
     intrinsicEffectLines: () => [], equipmentAffixRating: () => undefined, effectDisplay, effectLabel, describeEffect,
     equipmentEffectLine: ({label, amount}) => el('span', {}, label, amount),
-    craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll, stoneRequirement, availableStones, starStoneActive, starStonePlan, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
+    craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText, enchant, enchantDefinition, reroll, stoneRequirement, availableStones, starStoneActive, starStonePlan, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
     panel: (...children) => el('details', {}, ...children), option: (label, value) => el('option', { value }, label),
-    enchantFamilies: () => [], facilityLevel, facilityValueMul, uniqueCandidates: () => [],
+    enchantFamilies: () => [], facilityLevel, uniqueCandidates: () => [],
     confirm: () => true,
   });
   vm.runInContext(workshopSource, context);
@@ -107,6 +107,7 @@ test('所持品と装備中の同じ種類を区別し、選び直した所持�
   storedButton.attrs.onclick();
   assert.equal(selection.gear, stored.uid);
   button(root, '分解する').attrs.onclick();
+  button(root, '1個を分解する').attrs.onclick();
   assert.equal(game.storage.gear.length, 0);
   assert.equal(game.party[0].equip.weapon, equipped);
   assert.equal(game.storage.materials.enhancement_stone_1, 10);
@@ -260,6 +261,7 @@ test('まとめて分解：★とレアリティのチップで対象を選び�
   assert.ok(text(root).includes('強化済みの1個は除いています'));
   const worn = game.party[0].equip.weapon;
   button(root, '2個をまとめて分解').attrs.onclick();
+  button(root, '2個を分解する').attrs.onclick();
   assert.deepEqual(game.storage.gear, [keep, plus]);
   assert.equal(game.party[0].equip.weapon, worn);
   assert.equal(game.storage.materials.enhancement_stone_fragment_1, 2);

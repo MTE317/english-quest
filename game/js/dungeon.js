@@ -1,28 +1,30 @@
+import { activeDungeonLootGeneration } from './dungeon-loot-profile.js';
+import { queueArenaUnlockNotice } from './arena-jobs.js?v=champion-combat-2';
 import { addRareEncounter, rareSpeciesEnabled } from './rare-species.js';
-import { dropRefreshRole } from './drop-refresh.js?v=gear12-1';
+import { dropRefreshRole } from './drop-refresh.js?v=alchemy-loot-1';
 import {activeEnemyConceptRevision} from './enemy-concepts.js';
 import { pinEnemyActionCounts } from './enemy-action-order.js';
-import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun } from './alchemy-v2.js?v=gear12-1';
-import { starStoneId } from './workshop-materials.js?v=gear12-1';
+import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun, encounterForAlchemyRun, departureIncenseExclusive, alchemyApplies, combatIncenseEffect, incenseExclusive, COMBAT_INCENSE_SLOTS, settleRetiredAlchemy } from './alchemy-v2.js?v=expedition-save-1';
+import { starStoneId } from './workshop-materials.js?v=auto-1';
 import {pinEnemyStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
-import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=frostoria-2';
-import {horizonAllowance} from './horizon-skill-refresh.js?v=gear12-1';
+import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=current-battle-2';
+import {horizonAllowance} from './horizon-skill-refresh.js?v=retired-runtime-1';
 import { assertExpeditionWeight } from './equipment-weight.js?v=gear12-1';
 import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=gear12-1';
-import { recoverTownParty } from './town-recovery.js?v=gear12-1';
-import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { recoverTownParty } from './town-recovery.js?v=retired-runtime-1';
+import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
 import { crystalDropSnapshot } from './rarity-items.js?v=affix-transfer-1';
-import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=gear12-1';
+import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=expedition-save-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=gear12-1';
-import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=gear12-1';
+import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=retired-runtime-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
 import { usesMap1Loot } from './map1-crafting.js?v=gear12-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=gear12-1';
 import { activeRewardProfile } from './monster-rewards.js?v=gear12-1';
-import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=astraea-1';
-import { explorationBonus } from './guild-habitat-rewards.js?v=astraea-1';
+import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=current-battle-2';
+import { explorationBonus } from './guild-habitat-rewards.js?v=current-battle-2';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -32,17 +34,17 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=astraea-1';
-import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=expedition-save-1';
+import { recordMonsterDefeats } from './monster-knowledge.js?v=observed-actions-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=gear12-1';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=astraea-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=astraea-1';
-import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=gear12-1';
-import { calendarOf } from './town.js?v=gear12-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=expedition-save-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=expedition-save-1';
+import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=retired-runtime-1';
+import { calendarOf } from './town.js?v=expedition-save-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
-import { memberMods } from './growth.js?v=gear12-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=frostoria-2';
+import { memberMods } from './growth.js?v=retired-runtime-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=expedition-save-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 import { recordExpeditionBossXpWins, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=astraea-1';
 
@@ -74,11 +76,6 @@ export function dungeonRegion(dungeon) {
   return ['周辺の街道', '外縁の領域', '遠方の領域', '最果ての領域'][Math.floor((dungeon.rank - 1) / 3)];
 }
 
-/** 同じ★で複数の育成経路を選べる。季節遠征は固有の攻略経路を持つ。 */
-export function canTrainIn(dungeon) {
-  return ['近場', '素材の宝庫'].includes(dungeon.kind);
-}
-
 export function expeditionFee(data, dungeon) {
   if (worldNode(data, dungeon.id)) return data.worldRoutes.expeditionFee;
   const config = data.balance.dungeon ?? {};
@@ -95,10 +92,10 @@ export function allowedStones(lex) {
  * 遠征を始める：入る前の状態を写してから、日数を使う
  * @param quizState QuestionPicker の toState()（出題の状態）
  */
-export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId, alchemySelection }) {
+export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection }) {
   assertExpeditionWeight(data, session.game, session.run);
   recoverTownParty(data, session.game, session.run);
-  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure, dropIncenseId, alchemySelection });
+  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection });
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const dg = data.dungeons.get(dungeonId);
   if (!dg) throw new Error(`ダンジョン ${dungeonId} がない`);
@@ -106,7 +103,7 @@ export function startRun(data, session, { dungeonId, stoneId, quizState, seed, b
   const fee = expeditionFee(data, dg);
   if (session.game.gold < fee) throw new Error(`遠征費 ${fee} G が必要です。`);
   if (bountyLure && !(session.game.items.bounty_lure > 0)) throw new Error('おびき寄せ香を持っていません。');
-  if (dropIncenseId || alchemySelection) throw new Error('この遠征では探索香を使用できません。');
+  if (dropIncenseId || alchemySelection || incenseSelection) throw new Error('この遠征では探索香を使用できません。');
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     pinEnemyActionCounts(data,run);
     run.overlevelDungeonXpRates = data.balance.rewards.overlevel_dungeon_xp?.slice();
@@ -152,7 +149,7 @@ export function canUseWorldBountyLure(node, run) {
 
 function validateWorldBountyLure(game, node, run, enabled) {
   if (!enabled) return;
-  if(run?.alchemyEncounter)throw Error('遭遇調整の香は1枠です');
+  if(run?.alchemySlots||run?.alchemyEncounter)throw Error('この遠征中に遭遇調整の香を追加できません');
   if (!canUseWorldBountyLure(node,run)) throw new Error('この入場では賞金首を抽選できません。');
   if (!(game.items.bounty_lure>0)) throw new Error('おびき寄せ香を持っていません。');
 }
@@ -188,9 +185,10 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
     game.items.bounty_lure -= 1;
     if (!game.items.bounty_lure) delete game.items.bounty_lure;
   }
-  const newLure=run.alchemyEncounter?.key==='bounty'&&!run.alchemyEncounter.used&&run.alchemyEncounter.star===node.rank;
-  if(newLure)run.alchemyEncounter.used=true;
-  const lure=newLure?15:Boolean(node.bounties ? bountyLure : run.bountyLure);
+  const bountyIncense=encounterForAlchemyRun(run,'bounty');
+  const newLure=bountyIncense&&!bountyIncense.used&&alchemyApplies(bountyIncense,node.rank);
+  if(newLure)bountyIncense.used=true;
+  const lure=newLure?bountyIncense.value:Boolean(node.bounties ? bountyLure : run.bountyLure);
   const planSeed=run.rng;
   const bounty=planWorldBounty(data,game,node,seededRng(run),{lure,presented:run.presentedBounties});
   if (bounty) run.bounty=bounty.optional ? {...bounty,visit:run.worldVisit,escortRuleVersion:'local-section-season-v1',
@@ -293,7 +291,49 @@ export function applyScopedBossBasicAttacks(run,enemies) {
   return approach;
 }
 
-function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId, alchemySelection }) {
+
+// Validate all choices before entering the save transaction or consuming anything.
+export function selectSharedIncense(data,game,node,plan={}){
+  const entries={},counts={},exclusive=new Set();
+  for(const [key,selection] of Object.entries(plan)){
+    if(!selection)continue;
+    if(!COMBAT_INCENSE_SLOTS.includes(key))throw Error('お香は全カテゴリ共通で3枠までです。');
+    const {id,target}=selection,item=data.items.get(id),family=item?.alchemyV2?.slot;
+    if(!['combat','reward','encounter'].includes(family))throw Error('使用できないお香です。');
+    if((counts[id]=(counts[id]??0)+1)>(game.items[id]??0))throw Error('お香の在庫が不足しています。');
+    if(!alchemyApplies(item.alchemyV2,node.rank))throw Error('この地点では効果のない★帯のお香です。');
+    let effect,group;
+    if(family==='combat'){
+      effect=incenseChoice(data,item,target,node.rank);
+      group=incenseExclusive(effect);
+    }else{
+      const selected=selectAlchemyExpedition(data,game,family==='reward'
+        ? {rewardId:id,searchTarget:target} : {encounterId:id},node.rank);
+      effect=selected.search??selected.reward??selected.encounter;
+      group=departureIncenseExclusive(item);
+      if(effect.key==='bounty'&&!canUseWorldBountyLure(node))throw Error('対象の賞金首がいません');
+    }
+    if(exclusive.has(group))throw Error('同じ効果または攻勢の香は重複できません。');
+    exclusive.add(group);entries[key]={id,target,family,effect};
+  }
+  return entries;
+}
+// Older callers still use the separate arguments; new departures obey the same three-slot cap.
+function sharedPlanFromLegacy(alchemy,guards){
+  const plan={};
+  for(const [key,selection] of Object.entries(guards??{})){
+    if(selection)plan[key]=typeof selection==='string'?{id:selection}:selection;
+  }
+  for(const [id,target] of [[alchemy?.rewardId,alchemy?.searchTarget],[alchemy?.encounterId,undefined]]){
+    if(!id)continue;
+    const key=COMBAT_INCENSE_SLOTS.find(k=>!plan[k]);
+    if(!key)throw Error('お香は全カテゴリ共通で3枠までです。');
+    plan[key]={id,target};
+  }
+  return plan;
+}
+
+function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection }) {
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const map = ensureWorldJourney(data, session.game);
   const node = worldEntries(data, session.game, worldStoneId).find(n => n.id === dungeonId);
@@ -302,8 +342,25 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   if (session.game.gold < fee) throw new Error('遠征費が足りません');
   validateWorldBountyLure(session.game,node,null,bountyLure);
   if (alchemySelection && (dropIncenseId || bountyLure)) throw Error('新旧の香を同時に使えません');
-  const alchemy=selectAlchemyExpedition(data,session.game,alchemySelection);
-  if(alchemy.encounter?.key==='bounty' && (alchemy.encounter.star!==node.rank||!canUseWorldBountyLure(node,null)))throw Error('対象の賞金首がいません');
+  if(incenseSelection && (alchemySelection||resistanceIncense||dropIncenseId||bountyLure))throw Error('新旧の香を同時に使えません');
+  if(data.alchemyConsolidated&&(dropIncenseId||bountyLure))throw Error('現行のお香を選択してください。');
+  const shared=data.alchemyConsolidated
+    ? selectSharedIncense(data,session.game,node,incenseSelection??sharedPlanFromLegacy(alchemySelection,resistanceIncense))
+    : null;
+  const alchemy=shared?{}:selectAlchemyExpedition(data,session.game,alchemySelection,node.rank);
+  if(alchemy.encounter?.key==='bounty' && (!alchemyApplies(alchemy.encounter,node.rank)||!canUseWorldBountyLure(node,null)))throw Error('対象の賞金首がいません');
+  const guards = Object.entries(shared?{}:resistanceIncense ?? {}).filter(([, selection]) => selection);
+  const selectedEffects=new Set(), counts={};
+  for (const [slot, selection] of guards) {
+    const id=typeof selection==='string'?selection:selection.id;
+    const target=typeof selection==='string'?undefined:selection.target;
+    const item=data.items.get(id), family=incenseSlot(item);
+    if (!family || (family==='combat'?!COMBAT_INCENSE_SLOTS.includes(slot):family!==slot)) throw Error('使用できない戦闘のお香です。');
+    if ((counts[id]=(counts[id]??0)+1)>(session.game.items[id]??0)) throw Error('お香の在庫が不足しています。');
+    const choice=incenseChoice(data,item,target,node.rank);
+    if(family==='combat'&&selectedEffects.has(incenseExclusive(choice)))throw Error('同じ効果または攻勢の香は重複できません。');
+    selectedEffects.add(incenseExclusive(choice));
+  }
   const dropIncense = selectDropIncense(data, session.game, dropIncenseId);
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     pinEnemyStatPreview(data,run);
@@ -313,7 +370,22 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     run.overlevelDungeonXpRates = data.balance.rewards.overlevel_dungeon_xp?.slice();
     const horizonBudget=horizonAllowance(data,game); if(horizonBudget)run.horizonMpBudget=horizonBudget;
     applyDropIncense(game, run, dropIncense);
-    applyAlchemyExpedition(game,run,alchemy);
+    if(shared){
+      run.alchemySlots={};
+      // Lock departure-only slots before burning combat effects, irrespective of selection order.
+      for(const [slot,{id,family,effect}] of Object.entries(shared)){
+        if(family==='combat')continue;
+        run.alchemySlots[slot]=effect;
+        if(effect.category)run.dropIncense=effect;
+        if(--game.items[id]<=0)delete game.items[id];
+      }
+      for(const [slot,{id,target,family}] of Object.entries(shared))
+        if(family==='combat')burnIncense(data,run,game,id,target,slot,node.rank);
+    }else applyAlchemyExpedition(game,run,alchemy);
+    for (const [slot, choice] of guards) burnIncense(data, run, game, typeof choice==='string'?choice:choice.id, choice.target,slot,node.rank);
+    // 入口とお香は出発時の一度だけ記録する。分岐や途中の焚き直しでは更新しない。
+    map.lastDeparture = { worldStoneId, dungeonId, alchemy: structuredClone(alchemySelection ?? {}),
+      resistance: Object.fromEntries(guards), ...(shared?{slots:Object.fromEntries(Object.entries(shared).map(([k,v])=>[k,{id:v.id,target:v.target}]))}:{}) };
     game.gold -= fee;
     if (bountyLure && !node.bounties) {
       game.items.bounty_lure -= 1;
@@ -328,6 +400,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       ...activeWorldEnemyCombatRules(data),
       ...(rarityFirstActive(data) ? {rarityCrystalDrops:crystalDropSnapshot(data),dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
+        dungeonLootGeneration:activeDungeonLootGeneration(data),
         mndAffixGeneration:randomMndActive(data)?MND_AFFIX_GENERATION:0,
         onHitAffixGeneration:randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0,
         ordinaryRarityWeights:[...(data.balance.loot_refresh.rarityFirst.ordinaryWeights ?? data.balance.loot_refresh.rarityFirst.weights)]} : {}),
@@ -499,34 +572,36 @@ export function chooseWorldBounty(data,session,choice,instanceId) {
   if (!['challenge','skip'].includes(choice)) throw new Error('賞金首の選択が不正です');
   const run=session.run;
   if (run?.state!=='bounty_choice'||run.bountyEncounter?.instanceId!==instanceId||run.battle) throw new Error('賞金首を選べません');
-  session.updateRun(r=>{
+  const battleData = worldDataForRun(data, run);
+  return session.updateRun((r,game)=>{
     r.bountyEncounter.state=choice==='challenge'?'challenge':'skipped';
     r.bounty.state=r.bountyEncounter.state;
     r.state='ready';
+    return prepareNextBattle(battleData,r,game);
   });
-  return startNextBattle(data,session);
 }
 
-/** 次の戦闘を始める（敵を決めて保存） */
+/** 次の戦闘を始める（敵・乱数・観測記録を一度の保存で確定） */
 export function startNextBattle(data, session) {
-  data = worldDataForRun(data, session.run);
-  const run = session.run;
-  if (run.state !== 'ready') throw new Error('今は戦闘を始められない');
+  const battleData = worldDataForRun(data, session.run);
+  return session.updateRun((run,game)=>prepareNextBattle(battleData,run,game));
+}
+
+function prepareNextBattle(data, run, game) {
+  if (run.state !== 'ready' || run.battle) throw new Error('今は戦闘を始められない');
   delete run.worldEntryNotice;
   const rng = seededRng(run);
   run.explorationNotices = [];
   const scheduled = run.bounty?.floor === run.floor && run.bounty?.battle === run.battleIndex ? run.bounty : null;
   const bounty = scheduled && !scheduled.optional ? scheduled.monsterId : null;
-  const season = data.seasonCalendarRetired ? undefined : (run.worldSeason ?? calendarOf(data, session.game.day).season?.id);
+  const season = data.seasonCalendarRetired ? undefined : (run.worldSeason ?? calendarOf(data, game.day).season?.id);
   if (scheduled?.optional && !run.bountyEncounter) {
     const option=makeWorldBountyOffer(data,run.dungeonId,runFloorRow(data,run),scheduled,season,rng);
     applyEnemyTacticsForRun(run, option.enemies);
-    session.updateRun(r=>{
-      r.bountyEncounter={...option,instanceId:`${r.enteredAt}:${r.worldVisit}:${r.floor}:${scheduled.id}`,state:'offered'};
-      r.bounty.state='offered';
-      (r.presentedBounties ??= []).push(scheduled.id);
-      r.state='bounty_choice';
-    });
+    run.bountyEncounter={...option,instanceId:`${run.enteredAt}:${run.worldVisit}:${run.floor}:${scheduled.id}`,state:'offered'};
+    run.bounty.state='offered';
+    (run.presentedBounties ??= []).push(scheduled.id);
+    run.state='bounty_choice';
     return null;
   }
   const bountyFight=scheduled?.optional && run.bountyEncounter?.state==='challenge';
@@ -535,8 +610,8 @@ export function startNextBattle(data, session) {
     && saved.battleIndex === run.battleIndex;
   const enemies = bountyFight ? structuredClone(run.bountyEncounter.enemies) : retryBoss ? structuredClone(saved.enemies) : makeEncounter(data, run.dungeonId, run.floor, rng, {
     boss: isBossBattle(data, run), season, bountyId: bounty,
-    quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
-    monsterLure: run.alchemyEncounter?.key==='monster'&&run.alchemyEncounter.star===data.dungeons.get(run.dungeonId)?.rank?session.game:null,
+    quests: game.quests ?? [], rowOverride: runFloorRow(data, run),
+    monsterLure: alchemyApplies(encounterForAlchemyRun(run,'monster'),data.dungeons.get(run.dungeonId)?.rank)?game:null,
   });
   if (!bountyFight && !retryBoss) applyEnemyTacticsForRun(run, enemies);
   const approach=applyScopedBossBasicAttacks(run,enemies);
@@ -562,7 +637,7 @@ export function startNextBattle(data, session) {
   if (!bountyFight && !retryBoss && !bounty && !isBossBattle(data,run)) {
     addRareEncounter(run,enemies,e=>dropRefreshRole(data,e),seededRng(run,'rareRng'));
   }
-  const battle = createBattle(data, session.game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0, horizonMpBudget:run.horizonMpBudget??null });
+  const battle = createBattle(data, game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0, horizonMpBudget:run.horizonMpBudget??null });
   if (!run.levelBasedXp&&approach?.experienceSites?.includes(run.dungeonId)&&
      Number.isFinite(approach.experienceMultiplier)&&approach.experienceMultiplier>1&&approach.experienceMultiplier<=2)
     battle.forestGateExperienceMultiplier=approach.experienceMultiplier;
@@ -572,50 +647,96 @@ export function startNextBattle(data, session) {
     run.bounty.state=run.bountyEncounter.state='fighting';
   }
   // Record the actual site/floor once a battle starts; old saves may lack this detail.
-  const encounteredSites = (session.game.catalog.encounterSites ??= {});
+  const encounteredSites = (game.catalog.encounterSites ??= {});
   if (data.worldRoutes?.nodes?.some(n=>n.id===run.dungeonId)) for(const enemy of enemies) {
     const sites=(encounteredSites[enemy.monsterId]??={});
     const floors=(sites[run.dungeonId]??=[]);
     if(!floors.includes(run.floor)) floors.push(run.floor);
   }
-  battle.incense = Object.values(run.incense ?? {}).filter((x) => x.battles > 0).map((x) => ({ ...x }));
-  battle.incenseBuffs = incenseBuffs(run);
-  session.setBattle(battle);
+  const incenseStar=data.dungeons.get(run.dungeonId)?.rank;
+  battle.incense = activeIncense(run,incenseStar).map(x=>({...x}));
+  battle.incenseBuffs = incenseBuffs(run,incenseStar);
+  run.battle = structuredClone(battle);
   return battle;
 }
 
 // ---------------- 香（遠征中、数戦のあいだ効く） ----------------
-/** 香の効き目の系統。属性よけと状態異常よけは1つずつ同時に効く。 */
-export const incenseSlot = (it) => it?.effect === 'resist_elem_all' ? 'element' : it?.effect === 'resist_status_all' ? 'status' : null;
-
-/** 遠征中に香を焚く。同じ系統の香は後から使ったものに入れ替わる。 */
-export function useIncense(data, session, itemId) {
-  const it = data.items.get(itemId);
-  const slot = incenseSlot(it);
-  if (!slot) throw new Error('香ではありません');
-  if (!session.run) throw new Error('香は遠征中に使います');
-  if (session.run.battle) throw new Error('香は戦闘の外で使います');
-  if (!(session.game.items[itemId] > 0)) throw new Error('持っていない');
-  const [kind, num] = String(it.valueText ?? '').split(':');
-  const battles = Math.max(1, Math.floor(Number(it.battles ?? data.balance.incense?.battles ?? 3)));
-  session.updateRun((run, game) => {
-    game.items[itemId] -= 1;
-    if (game.items[itemId] <= 0) delete game.items[itemId];
-    run.incense ??= {};
-    run.incense[slot] = { itemId, key: `${slot === 'element' ? 'eres' : 'sres'}:${kind}`, value: Number(num) / 100, battles };
-  });
-  return `${it.name}を焚いた（${battles}戦のあいだ効く）`;
+// 現行の戦闘補助は3枠。v5の旧単一枠・以前の耐性2枠も残存効果を保持する。
+export const incenseSlot = it => it?.alchemyV2?.slot==='combat' ? 'combat'
+  : it?.effect==='resist_elem_all' ? 'element' : it?.effect==='resist_status_all' ? 'status' : null;
+export function incenseChoice(data,item,target,star) {
+  const slot=incenseSlot(item);
+  if(!slot)throw Error('香ではありません');
+  if(slot==='combat'){
+    if(!alchemyApplies(item.alchemyV2,star))throw Error('この★帯では効果のない香です。');
+    const {key,value}=combatIncenseEffect(data,item,target);
+    return {key,value,target,minStar:item.alchemyV2.minStar,maxStar:item.alchemyV2.maxStar};
+  }
+  const [kind,num]=String(item.valueText??'').split(':');
+  return {key:`${slot==='element'?'eres':'sres'}:${kind}`,value:Number(num)/100,target:kind};
 }
 
-/** 戦闘に持ちこむ香の効果（キー → [値, ターン]）。ターンは戦闘中に切れないよう長くとる。 */
-export function incenseBuffs(run) {
-  return Object.fromEntries(Object.values(run?.incense ?? {}).filter((x) => x.battles > 0).map((x) => [x.key, [x.value, 9999]]));
+// 旧v5遠征の element/status を空き枠に対応させる。閲覧のみでは保存を書き換えない。
+export function combatIncenseSlots(run) {
+  const result={};
+  for(const slot of COMBAT_INCENSE_SLOTS)if(run?.incense?.[slot]?.battles>0)result[slot]=run.incense[slot];
+  for(const slot of ['element','status']){
+    const entry=run?.incense?.[slot],free=COMBAT_INCENSE_SLOTS.find(k=>!result[k]);
+    if(entry?.battles>0&&free)result[free]=entry;
+  }
+  return result;
+}
+export function incenseMatchesStar(entry,star) {
+  return entry.minStar==null||star==null||(star>=entry.minStar&&star<=entry.maxStar);
+}
+function activeIncense(run,star) {
+  return Object.values(run?.incense??{}).filter(x=>x.battles>0&&incenseMatchesStar(x,star));
+}
+function chooseCombatSlot(current,choice,requested,locked={}) {
+  const same=COMBAT_INCENSE_SLOTS.find(k=>current[k]&&incenseExclusive(current[k])===incenseExclusive(choice));
+  const slot=requested??same??COMBAT_INCENSE_SLOTS.find(k=>!current[k]&&!locked[k]);
+  if(!COMBAT_INCENSE_SLOTS.includes(slot))throw Error('お香は全カテゴリ共通で3枠までです。交換できる戦闘枠を選んでください。');
+  if(locked[slot])throw Error('探索・報酬・遭遇のお香は出発時のみ設定できる枠です。');
+  if(same&&same!==slot)throw Error('同じ効果または攻勢の香は重複できません。');
+  return slot;
 }
 
-/** 画面に出す香の一覧（「炎よけの香：残り2戦」） */
+/** 遠征中、戦闘の外でのみ対象を指定して焚く。空き枠使用または明示的な交換。 */
+export function useIncense(data, session, itemId, target, requestedSlot) {
+  const it=data.items.get(itemId),family=incenseSlot(it);
+  if(!family)throw Error('香ではありません');
+  if(!session.run)throw Error('香は遠征中に使います');
+  if(session.run.alchemySlots&&family!=='combat')throw Error('現行のお香を選択してください。');
+  if(session.run.battle)throw Error('香は戦闘の外で使います');
+  if(!(session.game.items[itemId]>0))throw Error('持っていない');
+  const star=data.dungeons.get(session.run.dungeonId)?.rank;
+  const choice=incenseChoice(data,it,target,star);
+  const slot=family==='combat'?chooseCombatSlot(combatIncenseSlots(session.run),choice,requestedSlot,session.run.alchemySlots):family;
+  session.updateRun((run,game)=>burnIncense(data,run,game,itemId,target,slot,star));
+  return `${it.name}を焚いた（${session.run.incense[slot].battles}戦のあいだ効く）`;
+}
+
+function burnIncense(data,run,game,itemId,target,requestedSlot,star) {
+  const it=data.items.get(itemId),family=incenseSlot(it);
+  const choice=incenseChoice(data,it,target,star);
+  const current=family==='combat'?combatIncenseSlots(run):{...run.incense};
+  const slot=family==='combat'?chooseCombatSlot(current,choice,requestedSlot,run.alchemySlots):family;
+  if(!(game.items[itemId]>0))throw Error('お香の在庫が不足しています。');
+  const battles=Math.max(1,Math.floor(Number(it.battles??data.balance.incense?.battles??3)));
+  if(--game.items[itemId]<=0)delete game.items[itemId];
+  run.incense={...current,[slot]:{itemId,...choice,battles}};
+}
+
+/** 戦闘に持ちこむ香の効果（キー → [値, ターン]）。戦闘中は失効しない。 */
+export function incenseBuffs(run,star) {
+  return Object.fromEntries(activeIncense(run,star).map(x=>[x.key,[x.value,9999]]));
+}
+
+/** 現行効果の一覧。異なる★帯に移っても残り戦闘数は通常どおり消費する。 */
 export function incenseLines(data, run) {
-  return Object.values(run?.incense ?? {}).filter((x) => x.battles > 0)
-    .map((x) => `${data.items.get(x.itemId)?.name ?? x.itemId}：残り${x.battles}戦`);
+  const star=data.dungeons.get(run?.dungeonId)?.rank;
+  return Object.values(run?.incense ?? {}).filter(x=>x.battles>0)
+    .map(x=>`${data.items.get(x.itemId)?.name ?? x.itemId}：残り${x.battles}戦${incenseMatchesStar(x,star)?'':'（対象外）'}`);
 }
 
 /** 戦闘が1つ終わったら（勝利・逃走）香の残りを1減らす。 */
@@ -747,7 +868,7 @@ export function afterBattle(data, session, updateTown) {
       const goldBonus = Math.max(0, ...survivors.map((m) => memberMods(data, m).gold ?? 0));
       loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run });
       const star=data.dungeons.get(run.dungeonId).rank;
-      if(rewardForAlchemyRun(run,star)==='stone'){
+      if(rewardForAlchemyRun(run,star,'stone')){
         run.alchemyStoneWins=(run.alchemyStoneWins??0)+1;
         if(run.alchemyStoneWins%3===0)loot.materials.push({id:starStoneId(star),count:1});
       }
@@ -908,6 +1029,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
       catalog.gear=[...new Set([...(catalog.gear ?? []),...run.backpack.gear.map(item=>item.id)])];
     }
     unloadBackpack(game, run.backpack);
+    settleRetiredAlchemy(data,game);
     recordStoredMaterials(game);
     commitExploration(game, run.explorationRecords);
     recoverTownParty(data, game);
@@ -926,6 +1048,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
       game.cleared[run.dungeonId] = (game.cleared[run.dungeonId] ?? 0) + 1;
     }
     queueRecipeUnlockNotice(data, game, run.snapshot);
+    queueArenaUnlockNotice(data, game, run.snapshot);
   });
 }
 
@@ -940,37 +1063,43 @@ export function returnItems(data, game, run) {
 export const FIELD_ITEM_EFFECTS = ['heal_hp', 'heal_hp_pct', 'heal_hp_all', 'heal_hp_all_pct', 'heal_mp', 'heal_mp_pct', 'revive_pct', 'cure_status'];
 export { INCENSE_EFFECTS };
 
-/**
- * 戦闘の外で道具を使う（問題は出ない。強くなる手段ではなく、減ったものを戻すだけ）
- * @returns 画面に出す文
- */
-export function useItemOutsideBattle(data, game, itemId, index) {
-  const it = data.items.get(itemId);
-  if (!it || !FIELD_ITEM_EFFECTS.includes(it.effect)) throw new Error('ここでは使えない');
-  if (!game.items[itemId]) throw new Error('持っていない');
-  const m = game.party[index];
-  const all = it.effect.startsWith('heal_hp_all');
-  const targets = all ? game.party.filter((x) => x.hp > 0) : [m];
+// 手動使用のプレビューと実行で同じ計算を使う。効果のない対象は消費しない。
+export function fieldItemChange(data, it, member) {
+  if (!member || !FIELD_ITEM_EFFECTS.includes(it?.effect)) return null;
   if (it.effect === 'revive_pct') {
-    if (m.hp > 0) throw new Error('倒れていない');
-    m.hp = Math.max(1, Math.round(maxHp(data, m) * it.value / 100));
-  } else if (it.effect === 'cure_status') {
-    m.persist = (m.persist ?? []).filter((id) => !curedBy(data.statusEffects.get(id), it.name));
-    for (const id of Object.keys(m.persistState ?? {})) if (!m.persist.includes(id)) delete m.persistState[id];
-  } else {
-    if (!all && m.hp <= 0) throw new Error('倒れている');
-    for (const t of targets) {
-      if (it.effect.startsWith('heal_mp')) {
-        const mx = maxMp(data, t);
-        t.mp = Math.min(mx, Math.round(t.mp + (it.effect === 'heal_mp' ? it.value : mx * it.value / 100)));
-      } else {
-        const mx = maxHp(data, t);
-        t.hp = Math.min(mx, Math.round(t.hp + (it.effect.endsWith('_pct') ? mx * it.value / 100 : it.value)));
-      }
-    }
+    return member.hp > 0 ? null : { hp: Math.max(1, Math.round(maxHp(data, member) * it.value / 100)) };
   }
-  game.items[itemId] -= 1;
-  if (game.items[itemId] <= 0) delete game.items[itemId];
-  return `${it.name}を使った`;
+  if (it.effect === 'cure_status') {
+    const before = member.persist ?? [];
+    const persist = before.filter(id => !curedBy(data.statusEffects.get(id), it.name));
+    return persist.length === before.length ? null : { persist };
+  }
+  if (member.hp <= 0) return null;
+  const key = it.effect.startsWith('heal_mp') ? 'mp' : 'hp';
+  const max = key === 'mp' ? maxMp(data, member) : maxHp(data, member);
+  const amount = it.effect.endsWith('_pct') ? max * it.value / 100 : it.value;
+  const after = Math.min(max, Math.round(member[key] + amount));
+  return after > member[key] ? { [key]: after } : null;
 }
 
+export function useItemOutsideBattle(data, game, itemId, index) {
+  const it = data.items.get(itemId);
+  if (!FIELD_ITEM_EFFECTS.includes(it?.effect)) throw new Error('ここでは使えない');
+  if (!(game.items[itemId] > 0)) throw new Error('持っていない');
+  const targets = it.effect.startsWith('heal_hp_all') ? game.party : [game.party[index]];
+  let changed = false;
+  for (const member of targets) {
+    const change = fieldItemChange(data, it, member);
+    if (!change) continue;
+    Object.assign(member, change);
+    if (change.persist) {
+      for (const id of Object.keys(member.persistState ?? {})) {
+        if (!member.persist.includes(id)) delete member.persistState[id];
+      }
+    }
+    changed = true;
+  }
+  if (!changed) throw new Error('効果のある仲間がいません。');
+  if (--game.items[itemId] <= 0) delete game.items[itemId];
+  return `${it.name}を使った`;
+}

@@ -1,16 +1,17 @@
+import { dungeonLootProfileForRun, dungeonLootCategoryWeight } from './dungeon-loot-profile.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { rareDefeat } from './rare-species.js';
 import { rareRewards, addRareCrystals } from './rare-rewards.js';
-import { rewardForAlchemyRun, stochasticExtra } from './alchemy-v2.js?v=gear12-1';
+import { rewardForAlchemyRun, stochasticExtra } from './alchemy-v2.js?v=expedition-save-1';
 import {introTrialRoute} from './intro-equipment-trial.js?v=gear12-1';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=gear12-1';
-import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import {essenceRefreshActive} from './essence-grades.js?v=essence-refresh-1';
 import { rarityFirstForRun } from './rarity-first.js?v=ultimate-rarity-2';
 import { rollRarityCrystals } from './rarity-items.js?v=affix-transfer-1';
 import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=gear12-1';
-import { dropIncenseWeight } from './drop-refresh-incense.js?v=gear12-1';
-import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=gear12-1';
+import { dropIncenseWeight } from './drop-refresh-incense.js?v=expedition-save-1';
+import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=alchemy-loot-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=gear12-1';
 import { savedRareMultiplier, rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
@@ -21,8 +22,8 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear, offhandWeapon } from './character.js?v=gear12-1';
-import { rollSet } from './enchantment-roll.js?v=enchant-b-1';
+import { makeGear, offhandWeapon } from './character.js?v=retired-runtime-1';
+import { rollSet } from './enchantment-roll.js?v=alchemy-loot-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
 import { splitList } from './csv.js?v=skill-growth-2';
 import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=gear12-1';
@@ -76,7 +77,7 @@ const countInRange = (rng, min, max = min) => min === max ? min : min + Math.flo
 export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ruleSnapshot) {
   if (dropRefreshActive(data) && data.worldRoutes?.nodes.some(node=>node.id===dungeonId)) {
     const star=data.dungeons.get(dungeonId).rank;
-    return rollDropRefreshMaterials(data,enemy,star,dropRefreshRole(data,enemy),rng,dropBonus,rewardForAlchemyRun(ruleSnapshot,star)==='essence'?.2:0);
+    return rollDropRefreshMaterials(data,enemy,star,dropRefreshRole(data,enemy),rng,dropBonus,rewardForAlchemyRun(ruleSnapshot,star,'essence')?.2:0);
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId)) return rollMonsterMaterials(data,enemy,rng,dropBonus,usesIntroCrafting(data,ruleSnapshot,dungeonId));
   const dt = data.dropTables.get(dungeonId);
@@ -234,17 +235,6 @@ export function rollStrongEnemyGear(data,game,enemy,rng,generation=0,armorGenera
   return [...gearById.values()].map(({def,chance})=>rollUniqueGear(data,game,def,chance,rng,generation,{armorGeneration})).filter(Boolean);
 }
 
-/** その戦場の1戦あたりの平均の敵数（装備の平均ドロップ数を、敵1体ごとの確率に直すため） */
-export function averageEnemiesPerBattle(data, dungeonId, floor, route = null) {
-  const node = data.worldRoutes?.nodes?.find((n) => n.id === dungeonId);
-  const row = route?.find((r) => r.floor === floor)
-    ?? data.dungeonFloors?.find((r) => r.dungeonId === dungeonId && r.floor === floor);
-  if (!row?.worldEncounter?.formation && !row?.worldFixedEncounter && node?.counts?.length) {
-    return Math.max(1, (node.counts[0] + node.counts[node.counts.length - 1]) / 2);
-  }
-  return Math.max(1, row?.enemiesPerBattle ?? 1);
-}
-
 /**
  * 1回の戦闘に勝ったときの報酬
  * @returns { gold, materials: [{id,count}], gear: [gear] }
@@ -271,14 +261,16 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
   if (site) {
     const star=data.dungeons.get(dungeonId).rank;
     if(essenceRefreshActive(data)&&enemies.length) mats.enchant_powder=refreshBattlePowder(data,enemies.map(e=>dropRefreshRole(data,e)));
-    const reward=rewardForAlchemyRun(ruleSnapshot,star);
-    if(reward==='mana'&&mats['mana_star_'+star])mats['mana_star_'+star]+=stochasticExtra(mats['mana_star_'+star],.5,rng);
-    if(reward==='powder'&&mats.enchant_powder)mats.enchant_powder+=stochasticExtra(mats.enchant_powder,.3,rng);
-    if(reward==='gold')gold=roundGold(data,gold*1.3);
+    const powderReward=rewardForAlchemyRun(ruleSnapshot,star,'powder');
+    if(rewardForAlchemyRun(ruleSnapshot,star,'mana')&&mats['mana_star_'+star])mats['mana_star_'+star]+=stochasticExtra(mats['mana_star_'+star],.5,rng);
+    if(powderReward&&mats.enchant_powder)mats.enchant_powder+=stochasticExtra(mats.enchant_powder,(powderReward.value??30)/100,rng);
+    if(rewardForAlchemyRun(ruleSnapshot,star,'gold'))gold=roundGold(data,gold*1.3);
     const ranked=rarityFirstForRun(data,ruleSnapshot);
-    const weight=({category,kind})=>dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined);
+    const dungeonProfile=ranked?dungeonLootProfileForRun(data,dungeonId,ruleSnapshot):null;
+    const weight=({category,kind})=>dungeonLootCategoryWeight(dungeonProfile,category)*dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined);
     const ordinary=enemies.length>0&&enemies.every(enemy=>['normal','strong'].includes(dropRefreshRole(data,enemy)));
     const generations={
+      dungeonProfile,
       cloakAccessoryTrial:ruleSnapshot?.cloakAccessoryTrial===1,
       introEquipmentTrial:introTrialRoute(ruleSnapshot,dungeonId,star),
       namedGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.namedDropGeneration??0) : NAMED_DROP_GENERATION,

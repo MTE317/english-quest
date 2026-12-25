@@ -8,13 +8,14 @@ import { afterBattle, chooseWorldBounty, flushPendingLoot, startNextBattle, star
 import { floorRow, makeEncounter, makeWorldBountyOffer } from '../js/encounter.js';
 import { nextTurn, resolvePending, setPending } from '../js/battle.js';
 import { equipmentPerformance, gearDef, maxHp } from '../js/character.js';
+import { NAMED_BALANCE } from '../js/named-drop-balance.js';
 import { dropRefreshRole } from '../js/drop-refresh.js';
 import { definitionWeight } from '../js/equipment-weight.js';
 import { rollBattleLoot } from '../js/loot.js';
 import { RARITY_CRYSTAL_IDS, isRarityCrystal } from '../js/rarity-items.js';
 import { worldDataForRun } from '../js/world-journey.js';
 
-const data = (await loadLiveData()).previousEnemyRedesignWorld;
+const data = (await loadLiveData({legacyBattleFixtures:true})).previousEnemyRedesignWorld;
 const meadow = 'map1_grassland', road = 'map1_old_road', well = 'map1_well';
 const knight = 'map1_old_road_knight', shield = 'u_old_road_knight_shield';
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
@@ -201,9 +202,9 @@ test('朽門の騎士は同じ対象へ門砕きを1回。再開後も予告を�
 test('新ボスの素材と共通装備は★1。固有盾は65%で別枠抽選され、性能・重量を保持する', () => {
   const { session } = expedition();
   const foes = makeEncounter(data, road, 3, () => .5, { boss: true });
-  const loot = (roll) => {
+  const loot = (roll, namedDropGeneration=session.run.namedDropGeneration) => {
     const numbers = [0, roll];
-    return rollBattleLoot(data, session.game, road, 3, foes, () => numbers.shift() ?? roll, { ruleSnapshot: session.run });
+    return rollBattleLoot(data, session.game, road, 3, foes, () => numbers.shift() ?? roll, { ruleSnapshot: {...session.run,namedDropGeneration} });
   };
   const success = loot(0);
   assert.deepEqual(success.materials.filter(item => !isRarityCrystal(item.id)), [
@@ -222,6 +223,12 @@ test('新ボスの素材と共通装備は★1。固有盾は65%で別枠抽選�
   const def = gearDef(data, gear);
   assert.equal(definitionWeight(data, def), 3);
   assert.deepEqual(equipmentPerformance(data, null, { ...gear, rarity: 'common', dropRarityFill: 0 }), {
-    base: { def: 6, res: 2, hp: 2 }, fixed: { PHYS_CUT: 3 }, canEnhance: true,
+    base: { def: 6, res: 2, hp: 2 }, fixed: NAMED_BALANCE.get(shield).fixed, canEnhance: true,
+  });
+  const [previous]=loot(0,2).gear;
+  assert.equal(previous.id,shield);
+  assert.equal(previous.namedBalanceGeneration,undefined);
+  assert.deepEqual(equipmentPerformance(data,null,{...previous,rarity:'common',dropRarityFill:0}),{
+    base:{def:6,res:2,hp:2},fixed:{PHYS_CUT:3},canEnhance:true,
   });
 });

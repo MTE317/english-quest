@@ -1,0 +1,290 @@
+{
+  "conditions": {
+    "answersCorrect": 1,
+    "party": "six default jobs",
+    "controlledGear": "rare +3, legal same-star or next lower star at gate level",
+    "preparedGear": "epic/legendary +5, useful affixes",
+    "AP": "measured median by level",
+    "policy": "standard",
+    "seedNamespace": "inheritance-timing",
+    "maxQuestions": 240,
+    "samplePerCell": 16
+  },
+  "rows": [
+    {
+      "star": 1,
+      "phase": "gate",
+      "lv": 7,
+      "gearStar": 1,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 15,
+      "timeouts": 0,
+      "meanQuestions": 48.3
+    },
+    {
+      "star": 1,
+      "phase": "gate",
+      "lv": 7,
+      "gearStar": 1,
+      "encounter": "world",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 13.2
+    },
+    {
+      "star": 1,
+      "phase": "ready",
+      "lv": 7,
+      "gearStar": 1,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 48.3
+    },
+    {
+      "star": 1,
+      "phase": "ready",
+      "lv": 7,
+      "gearStar": 1,
+      "encounter": "world",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 13
+    },
+    {
+      "star": 1,
+      "phase": "prepared",
+      "lv": 7,
+      "gearStar": 1,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 36.4
+    },
+    {
+      "star": 2,
+      "phase": "gate",
+      "lv": 10,
+      "gearStar": 2,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 0,
+      "timeouts": 0,
+      "meanQuestions": 36.1
+    },
+    {
+      "star": 2,
+      "phase": "gate",
+      "lv": 10,
+      "gearStar": 2,
+      "encounter": "world",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 28.3
+    },
+    {
+      "star": 2,
+      "phase": "ready",
+      "lv": 15,
+      "gearStar": 2,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 8,
+      "timeouts": 0,
+      "meanQuestions": 48.9
+    },
+    {
+      "star": 2,
+      "phase": "ready",
+      "lv": 15,
+      "gearStar": 2,
+      "encounter": "world",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 19.9
+    },
+    {
+      "star": 2,
+      "phase": "prepared",
+      "lv": 15,
+      "gearStar": 2,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 14,
+      "timeouts": 0,
+      "meanQuestions": 41.1
+    },
+    {
+      "star": 3,
+      "phase": "gate",
+      "lv": 14,
+      "gearStar": 2,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 0,
+      "timeouts": 0,
+      "meanQuestions": 25.9
+    },
+    {
+      "star": 3,
+      "phase": "gate",
+      "lv": 14,
+      "gearStar": 2,
+      "encounter": "world",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 27.8
+    },
+    {
+      "star": 3,
+      "phase": "ready",
+      "lv": 25,
+      "gearStar": 3,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 2,
+      "timeouts": 0,
+      "meanQuestions": 39
+    },
+    {
+      "star": 3,
+      "phase": "ready",
+      "lv": 25,
+      "gearStar": 3,
+      "encounter": "world",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 12.1
+    },
+    {
+      "star": 3,
+      "phase": "prepared",
+      "lv": 25,
+      "gearStar": 3,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 11,
+      "timeouts": 0,
+      "meanQuestions": 41.4
+    },
+    {
+      "star": 4,
+      "phase": "gate",
+      "lv": 20,
+      "gearStar": 3,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 0,
+      "timeouts": 0,
+      "meanQuestions": 18.5
+    },
+    {
+      "star": 4,
+      "phase": "gate",
+      "lv": 20,
+      "gearStar": 3,
+      "encounter": "world",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 26.7
+    },
+    {
+      "star": 4,
+      "phase": "ready",
+      "lv": 35,
+      "gearStar": 4,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 0,
+      "timeouts": 0,
+      "meanQuestions": 58.9
+    },
+    {
+      "star": 4,
+      "phase": "ready",
+      "lv": 35,
+      "gearStar": 4,
+      "encounter": "world",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 14.8
+    },
+    {
+      "star": 4,
+      "phase": "prepared",
+      "lv": 35,
+      "gearStar": 4,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 14,
+      "timeouts": 0,
+      "meanQuestions": 86.8
+    },
+    {
+      "star": 5,
+      "phase": "gate",
+      "lv": 30,
+      "gearStar": 4,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 0,
+      "timeouts": 0,
+      "meanQuestions": 26.6
+    },
+    {
+      "star": 5,
+      "phase": "gate",
+      "lv": 30,
+      "gearStar": 4,
+      "encounter": "world",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 25.8
+    },
+    {
+      "star": 5,
+      "phase": "ready",
+      "lv": 45,
+      "gearStar": 5,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 1,
+      "timeouts": 0,
+      "meanQuestions": 50.8
+    },
+    {
+      "star": 5,
+      "phase": "ready",
+      "lv": 45,
+      "gearStar": 5,
+      "encounter": "world",
+      "n": 16,
+      "wins": 16,
+      "timeouts": 0,
+      "meanQuestions": 18.8
+    },
+    {
+      "star": 5,
+      "phase": "prepared",
+      "lv": 45,
+      "gearStar": 5,
+      "encounter": "trial",
+      "n": 16,
+      "wins": 13,
+      "timeouts": 0,
+      "meanQuestions": 67.1
+    }
+  ]
+}

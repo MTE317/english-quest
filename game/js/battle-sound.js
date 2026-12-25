@@ -2,6 +2,7 @@ import { loadSettings } from './storage.js?v=adventure-learning-1';
 
 let context;
 let resume;
+let evadeBuffer;
 const buffers = new Map();
 
 function makeHitBuffer(audio, kind) {
@@ -71,6 +72,22 @@ function makeRecoveryBuffer(audio) {
   return buffer;
 }
 
+// 最初の操作で短い回避音を読み込み、以降は既存のAudioContextで再生する。
+function preloadEvadeSound() {
+  evadeBuffer ??= fetch(new URL('../audio/battle-evade.wav', import.meta.url))
+    .then(response => {
+      if (!response.ok) throw new Error('回避音を読み込めませんでした');
+      return response.arrayBuffer();
+    })
+    .then(bytes => context.decodeAudioData(bytes))
+    .catch(() => null);
+  return evadeBuffer;
+}
+
+export function playBattleEvadeSound() {
+  return playEffect('evade');
+}
+
 export function playBattleRecoverySound() {
   return playEffect('recovery');
 }
@@ -82,6 +99,7 @@ export function unlockBattleSound() {
     const Audio = globalThis.AudioContext ?? globalThis.webkitAudioContext;
     if (!Audio) return;
     context ??= new Audio();
+    preloadEvadeSound();
     if (context.state !== 'running' && !resume) {
       resume = context.resume().catch(() => {}).finally(() => { resume = null; });
     }
@@ -95,6 +113,11 @@ async function playEffect(kind, delay = 0) {
     if (loadSettings().effects === 'off') return;
     if (context?.state !== 'running') await resume;
     if (context?.state !== 'running') return;
+    if (kind === 'evade') {
+      const buffer = await preloadEvadeSound();
+      if (!buffer || context.state !== 'running' || loadSettings().effects === 'off') return;
+      buffers.set(kind, buffer);
+    }
     if (!buffers.has(kind)) buffers.set(kind, kind === 'recovery' ? makeRecoveryBuffer(context) : kind === 'button' ? makeButtonBuffer(context) : makeHitBuffer(context, kind));
     const source = context.createBufferSource();
     source.buffer = buffers.get(kind);

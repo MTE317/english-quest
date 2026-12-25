@@ -359,3 +359,35 @@ test('attribute group preserves actual Dark Knight HP payment and signed damage 
   assert.ok(Math.abs(debuffed.damage[0]-.75*enhanced.damage[0])<=1);
   assert.equal(enhanced.rng,debuffed.rng);
 });
+
+test('攻勢の香：実戦の物理・魔法・弱点部分だけを増幅、耐性・無効は維持',()=>{
+  function damage(modeKey, job='warrior', affinity='neutral', mixed=false){
+    const c=scene(job);
+    c.b.combatFormula=mode();
+    c.enemy.immune=[];c.enemy.weak=[];c.enemy.strongWeak=[];c.enemy.resist=[];
+    const element=job==='black_mage'?'fire':'slash';
+    if(affinity==='weak')c.enemy.weak=[element];
+    if(affinity==='strongWeak')c.enemy.strongWeak=[element];
+    if(affinity==='resist')c.enemy.resist=[element];
+    if(affinity==='immune')c.enemy.immune=[element];
+    if(mixed)c.b.allies[0].imbue='thunder';
+    if(modeKey)c.b.incenseBuffs={['odmg:'+modeKey]:[modeKey==='weak'?.2:.15,9999]};
+    let action={type:'attack',target:0};
+    if(job==='black_mage'){
+      const id='black_mage_A01';c.member.learned.push(id);c.member.loadout.actions.push(id);
+      action={type:'skill',skillId:id,target:0};
+    }
+    return hit(c,action)[0].damage;
+  }
+  const ratio=(base,boost,rate)=>assert.ok(Math.abs(boost-base*rate)<=2,base+' -> '+boost+' expected '+rate);
+  ratio(damage(),damage('physical'),1.15);
+  assert.equal(damage(),damage('magic'));assert.equal(damage(),damage('weak'));
+  const mag=damage(null,'black_mage');
+  ratio(mag,damage('magic','black_mage'),1.15);
+  assert.equal(mag,damage('physical','black_mage'));
+  for(const affinity of ['weak','strongWeak'])ratio(damage(null,'warrior',affinity),damage('weak','warrior',affinity),1.2);
+  assert.equal(damage(null,'warrior','resist'),damage('weak','warrior','resist'));
+  assert.equal(damage('magic','black_mage','immune'),0);
+  const mixed=damage(null,'warrior','weak',true),boost=damage('weak','warrior','weak',true);
+  assert.ok(boost>mixed&&boost<mixed*1.2);
+});

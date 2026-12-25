@@ -7,6 +7,7 @@ const sprites = new Map([
   ...['map1_old_road_knight', 'map1_highway_fang_goblin', 'map1_field_great_mantis', 'map1_hill_crown_florula']
     .map(id => [id, new URL('../../assets/enemies/'+id+'.png?v=map1-d-1', import.meta.url).href]),
   ...Array.from({length:5},(_,i)=>['job_trial_'+(i+1),new URL('../../assets/enemies/job_trial_'+(i+1)+'.png',import.meta.url).href]),
+  ...Array.from({length:12},(_,i)=>['champion_trial_v1_'+(i+1),new URL('../../assets/enemies/champion_trial_v1_'+(i+1)+'.png?v=style-d-1',import.meta.url).href]),
   ...Array.from({length:5},(_,i)=>['job_trial_v2_'+(i+1),new URL('../../assets/enemies/job_trial_v2_'+(i+1)+'.png',import.meta.url).href]),
   ['slime', new URL('../../assets/enemies/slime.png?v=map1-d-1', import.meta.url).href],
   ['nut_squirrel', new URL('../../assets/enemies/nut_squirrel.png?v=map1-d-1', import.meta.url).href],
@@ -691,6 +692,7 @@ export function monsterSpriteUrl(monsterId) {
 }
 
 export function enemySpriteUrl(dungeonId, monsterId) {
+  if (/^champion_trial_v1_(?:[1-9]|1[0-2])$/.test(monsterId)) return monsterSpriteUrl(monsterId);
   if (/^job_trial_(?:v2_)?[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
   if (/^map(?:[1-9]|1[0-9]|20)_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
@@ -812,10 +814,11 @@ export function battleEnemyArt(dungeonId, enemy) {
   const icon = enemy.icon ?? '';
   const wrapper = el('span', { class: 'battle-enemy-icon', 'aria-hidden': 'true' });
   const src = enemySpriteUrl(dungeonId, enemy.monsterId);
-  const size = nativeSize[enemy.monsterId] ?? 48;
+  const champion = /^champion_trial_v1_(?:[1-9]|1[0-2])$/.test(enemy.monsterId);
+  const size = champion ? 72 : nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', 'data-art-size': /^map[0-9]+_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
+    class: 'battle-enemy-sprite', 'data-art-size': champion || /^map[0-9]+_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;

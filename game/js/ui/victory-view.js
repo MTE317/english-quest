@@ -1,18 +1,18 @@
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, isRarityCrystal } from '../rarity-items.js?v=affix-transfer-1';
 import { materialIcon } from './item-icons.js?v=affix-transfer-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
-import { gearAffixValue, maxHp, maxMp } from '../character.js?v=gear12-1';
-import { expeditionScene } from './scenery.js?v=astraea-1';
+import { gearAffixValue, maxHp, maxMp } from '../character.js?v=retired-runtime-1';
+import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=rarity-release-1';
-import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=gear12-1';
+import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=retired-runtime-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=gear12-1';
-import { equipmentDetails } from './town-shops.js?v=gear12-1';
+import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=retired-runtime-1';
+import { equipmentDetails } from './town-shops.js?v=expedition-save-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
@@ -117,20 +117,18 @@ export function createLootIcons(data, loot, gearName, game) {
 }
 
 /**
- * 勝利画面。次の行動（次の戦闘へ・道具を使う・おまかせ回復）は報酬より上に置き、
- * 探索の知らせや地図など補足は最後に置く。
+ * 勝利画面。報酬の直下に回復操作を置き、仲間の状態を本文の末尾に置く。
+ * 踏破時だけ行き先・帰還を勝利見出しの直下に置き、次戦への操作は下端に固定。
  */
-export function createVictoryView({ data, game, dungeon, party, result, backpack, totalGold, gearName, floorLabel, actions, primaryActions = [], carry = null, extras = [] }) {
+export function createVictoryView({ data, game, dungeon, party, result, backpack, totalGold, gearName, floorLabel, actions, primaryActions = [], status, dock, extras = [] }) {
   const { loot, growth } = result;
 
-
-  return el('div', { class: `victory-screen scene-${expeditionScene(dungeon.id)}` },
+  return el('div', { class: `victory-screen scene-${expeditionBattleScene(dungeon.id)}` },
     el('header', { class: 'victory-header' },
       el('p', {}, dungeon.name, floorLabel ? `　${floorLabel}` : null),
-      el('h2', { tabindex: '-1' }, '勝利！')),
-    carry,
+      el('h2', { tabindex: '-1' }, '勝利！'),
+      el('strong', {}, `＋${loot.gold} G　装備 ×${loot.gear?.length ?? 0}　素材 ×${(loot.materials ?? []).reduce((n, item) => n + item.count, 0)}`)),
     primaryActions.length ? el('div', { class: 'victory-primary-actions' }, primaryActions) : null,
-    el('div', { class: 'victory-actions' }, actions),
     el('section', { class: 'victory-rewards', 'aria-labelledby': 'victory-rewards-title' },
       el('div', { class: 'victory-rewards-head' },
         el('h3', { id: 'victory-rewards-title' }, '戦闘報酬'),
@@ -140,13 +138,16 @@ export function createVictoryView({ data, game, dungeon, party, result, backpack
       loot.gathered?.length ? el('div', {},
         el('div', { class: 'victory-drops-title' }, '探索で発見'),
         createLootIcons(data, {materials:loot.gathered}, gearName, game)) : null),
-    el('section', { 'aria-labelledby': 'victory-party-title' },
-      el('h3', { id: 'victory-party-title' }, 'パーティーの成長'),
-      el('ul', { class: 'victory-party' }, party.map((member, index) =>
-        memberCard(data, member, growth[index])))),
+    el('div', { class: 'victory-actions' }, actions),
     el('div', { class: 'victory-expedition' },
       el('span', {}, `拾った物 ${backpack}`),
       el('span', {}, `遠征合計 ${totalGold} G`)),
-    extras.some(Boolean) ? el('div', { class: 'victory-actions victory-extras' }, extras) : null);
+    extras.some(Boolean) ? el('div', { class: 'victory-actions victory-extras' }, extras) : null,
+    el('details', { class: 'ex-box' },
+      el('summary', {}, '仲間の成長・獲得AP'),
+      el('ul', { class: 'victory-party' }, party.map((member, index) =>
+        memberCard(data, member, growth[index])))),
+    status,
+    dock);
 }
 

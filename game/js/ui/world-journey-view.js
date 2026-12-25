@@ -1,5 +1,7 @@
+import { expeditionBattleScene } from './scenery.js?v=astraea-1';
+import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { el } from '../dom.js?v=skill-growth-2';
-import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=astraea-1';
+import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=current-battle-2';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -21,6 +23,7 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
   const places = [
     ...graph.nodes.filter(n => regionKeys.has(n.key)),
     ...graph.stones.filter(s => regionStones.has(s.id)).map(s => region === 2 && s.id === 'map_stone_2' ? { ...s, y: -1 }
+      : region === 5 && s.id === 'map_stone_5' ? { ...s, x: 2, y: -1 }
       : region === 6 && s.id === 'map_stone_6' ? { ...s, y: 0 }
       : region === 7 && s.id === 'map_stone_7' ? { ...s, y: 0 }
       : region === 7 && s.id === 'map_stone_10' ? { ...s, x: 0 }
@@ -117,7 +120,7 @@ export function journeyMapDetails(options, className) {
   } }, el('summary', {}, '探索の地図を見る'), map);
 }
 
-export function createJourneyDeparture({ data, game, season, selectedStone, selectedDungeon, onStone, onDungeon, departureAction }) {
+export function createJourneyDeparture({ data, game, season, selectedStone, selectedDungeon, onStone, onDungeon }) {
   const stones = data.worldRoutes.stones.filter(stone => game.worldJourney.stones.includes(stone.id));
   const entries = worldEntries(data, game, selectedStone);
   const region = stones.find(stone => stone.id === selectedStone)?.region;
@@ -130,6 +133,7 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
   const destinationButtons = () => el('div', { class: 'atlas-destinations', role: 'group', 'aria-label': '地域の入口' }, destinations.map(node => {
     const season = warpShardSeasonLabel(data, node);
     const closed = !usable.has(node.key);
+    const scene = expeditionBattleScene(node.id);
     const paths = directions.map(([direction, label]) => {
       const key = `${node.key}:${direction}`;
       // 旧仕様で町に戻った道は、通過記録ではなく調査記録だけが残る。
@@ -141,8 +145,12 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
     return el('button', {
       type: 'button', class: 'atlas-destination', disabled: closed, 'aria-pressed': String(selectedDungeon === node.id),
       'aria-describedby': pathStatusId,
+      style: `--landscape:url("../art/${scene === 'grassland' ? 'map1-grassland' : scene}.webp")`,
       onclick: () => onDungeon(node.id),
     }, el('strong', {}, node.name),
+    hasGuildHabitat(game, node.id)
+      ? el('small', { class: 'ex-rank' }, '★' + node.rank, node.battles ? `　${node.battles}戦` : null)
+      : null,
     el('span', { class: 'journey-paths', 'aria-hidden': 'true' },
       paths.map(({ label, chosen }) => el('span', { class: `journey-path${chosen ? ' is-chosen' : ''}` },
         chosen ? `✓${label}` : label))),
@@ -151,13 +159,11 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
     season || closed ? el('span', {}, `${season}${closed ? '（季節外）' : ''}`) : null);
   }));
   return el('section', { class: 'journey-departure' },
-    el('h2', { class: 'chapter-title' }, regionName(data, region)),
-    el('label', {}, '冒険する地域', el('select', { class: 'select', 'aria-label': '冒険する地域',
+    el('label', { class: 'ex-box ex-lesson' }, '冒険する地域', el('select', { class: 'select', 'aria-label': '冒険する地域',
       onchange: event => onStone(event.target.value),
     }, stones.map(stone => el('option', { value: stone.id, selected: stone.id === selectedStone },
       stone.regionName ?? stone.name)))),
-    departureAction ? el('div', { class: 'panel departure-plan' },
-      el('h3', {}, entries.find(node => node.id === selectedDungeon)?.name ?? '行き先を選択'), departureAction) : null,
+    el('h2', { class: 'chapter-title' }, regionName(data, region)),
     selectedStone !== data.worldRoutes.startStone
       ? el('p', { class: 'muted' }, `${stones.find(s => s.id === selectedStone)?.name}へワープして出発する。`) : null,
     destinations.length ? destinationButtons()

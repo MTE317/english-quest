@@ -26,6 +26,8 @@ class Element {
   set value(v) { this.attrs.value = String(v); }
   get value() { return this.attrs.value ?? this.children.find(n => n.tag === 'option')?.value ?? ''; }
   get textContent() { return this.text + this.children.map(n => n.textContent).join(''); }
+  showModal() { this.open = true; }
+  close() { this.open = false; }
   querySelector() { return null; }
   click() { if (!('disabled' in this.attrs)) this.events.click?.(); }
 }
@@ -155,15 +157,16 @@ test('不足時はボタン無効・表示後の残高不足でも支払いや�
 
 test('強化は従来どおり一生成器、分解は確認後に一度だけ還元する', () => fixture(({game,gear,view,button,calls}) => {
   const gold=game.gold;button(view({tab:'gear',gear:gear.uid}),'強化する').click();assert.equal(calls(),1);assert.equal(gear.enh,1);assert.equal(game.gold,gold-150);assert.equal(game.storage.materials.enhancement_stone_1??0,2);
-  let root=view({tab:'dismantle',gear:gear.uid});globalThis.confirm=()=>false;const before=structuredClone(game);button(root,/^分解する/).click();assert.deepEqual(game,before);
-  const dismantleButton = button(root, /^分解する/);
-  assert.doesNotMatch(dismantleButton.textContent, /エンチャント粉/);
-  globalThis.confirm = message => {
-    assert.doesNotMatch(message, /エンチャント粉/);
-    return true;
-  };
+  const root = view({ tab: 'dismantle', gear: gear.uid });
+  const before = structuredClone(game);
+  const dismantleButton = button(root, '分解する');
+  dismantleButton.click();
+  assert.doesNotMatch(nodes(root).find(n => n.tag === 'dialog').textContent, /エンチャント粉/);
+  button(root, 'キャンセル').click();
+  assert.deepEqual(game, before);
   const fragment = stoneFragmentId(STONE_STAGES.indexOf(dismantleFragment(data, gear)) + 1);
   dismantleButton.click();
+  button(root, '1個を分解する').click();
   assert.equal(game.storage.gear.length, 0);
   assert.equal(game.storage.materials.enchant_powder, 40);
   assert.equal(game.storage.materials[fragment], 1);
@@ -385,7 +388,9 @@ test('旧制作プロファイルでは解放した装備を工房Lv1で素材�
     assert.ok(effectRows.every(row => row.children[0].attrs.class === 'equipment-effect-label'));
     assert.match(gearTab.textContent, /エンチャント\s*3個/);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
-    button(view({ tab: 'dismantle', gear: gear.uid }), /分解する/).click();
+    const salvage = view({ tab: 'dismantle', gear: gear.uid });
+    button(salvage, '分解する').click();
+    button(salvage, '1個を分解する').click();
     assert.equal(game.storage.materials.essence_humanoid_demon_1, undefined);
     assert.equal(game.gold, 2900);
     assert.equal(reload(game).storage.materials.essence_humanoid_demon_1, undefined);
@@ -490,7 +495,7 @@ test('工房の強化・エンチャント・分解タブは操作を分離し�
   assert.deepEqual(game,before);
 }));
 
-test('新調合：分類と★の選択欄を再生成せず、アイテム選択時は一覧とスクロール位置を保持する', () => {
+test('新調合：用途と等級の選択欄を再生成せず、アイテム選択時は一覧とスクロール位置を保持する', () => {
   const {items,recipes}=alchemyCatalog(3);
   const materials=new Map(data.materials);
   for(const r of recipes)for(const part of r.materials.split('|')){
@@ -506,19 +511,20 @@ test('新調合：分類と★の選択欄を再生成せず、アイテム選�
     const getGrid=()=>nodes(root).find(n=>n.attrs.class==='shop-grid workshop-grid');
     const getDetail=()=>nodes(root).find(n=>n.attrs.class==='shop-detail workshop-detail');
     const category=getSelect('brew-kind'),star=getSelect('brew-star'),grid=getGrid(),detail=getDetail();
-    assert.equal(grid.children.length,11);
+    assert.equal(grid.children.length,3);
+    category.events.change({target:{value:"reward"}});
     star.events.change({target:{value:'2'}});
     assert.equal(state.alchemyStar,2);
     assert.equal(getSelect('brew-star'),star);
     assert.equal(getSelect('brew-kind'),category);
     assert.equal(getGrid(),grid);
-    assert.ok(grid.children.every(n=>n.attrs['data-workshop-item'].endsWith('_2')));
-    category.events.change({target:{value:'single'}});
-    assert.equal(state.alchemyCategory,'single');
+    assert.ok(grid.children.every(n=>n.attrs['data-workshop-item'].endsWith('_g2')));
+    category.events.change({target:{value:'reward'}});
+    assert.equal(state.alchemyCategory,'reward');
     assert.equal(getSelect('brew-kind'),category);
     assert.equal(getSelect('brew-star'),star);
     assert.equal(getGrid(),grid);
-    assert.equal(grid.children.length,12);
+    assert.equal(grid.children.length,5);
     const buttons=[...grid.children],last=buttons.at(-1);
     grid.scrollTop=117;
     last.click();
@@ -529,18 +535,18 @@ test('新調合：分類と★の選択欄を再生成せず、アイテム選�
     assert.equal(state.brew,last.attrs['data-workshop-item']);
     assert.equal(last.attrs['aria-pressed'],'true');
     assert.equal(buttons[0].attrs['aria-pressed'],'false');
-    assert.match(detail.textContent,/魔力の結晶 ★2/);
+    assert.match(detail.textContent,/付与師の香・中級/);
     buttons[0].click();
     assert.equal(grid.scrollTop,117);
     assert.equal(buttons[0].attrs['aria-pressed'],'true');
     assert.equal(last.attrs['aria-pressed'],'false');
-    assert.match(detail.textContent,/刃の結晶 ★2/);
-    assert.match(detail.textContent,/基礎威力：200/);
+    assert.match(detail.textContent,/探索香・中級/);
+    assert.match(detail.textContent,/★3〜3/);
     assert.doesNotMatch(detail.textContent,/暫定/);
   },modern);
 });
 
-test('公開版の道具屋で魔素をまとめて交換し、工房で不足表示と消費を確認', async t => {
+test('道具屋から魔素交換を廃止し、工房で合算・不足・確認・キャンセル・実消費を確認', async t => {
   t.mock.method(globalThis, 'fetch', async url => {
     try { return new Response(await readFile(new URL(url))); }
     catch (e) { if (e.code === 'ENOENT') return new Response(null,{status:404}); throw e; }
@@ -549,27 +555,30 @@ test('公開版の道具屋で魔素をまとめて交換し、工房で不足�
   fixture(({game,shop,button,view}) => {
     const item = makeGear(game, 'sword_t4');
     game.storage.gear = [item];
-    game.storage.materials = {mana_star_1:12, enhancement_stone_star_2:2};
+    game.storage.materials = {mana_star_1:4, enhancement_stone_star_1:7, enhancement_stone_star_2:2};
     game.gold = 5000;
     const gearView = () => view({tab:'gear',gear:item.uid});
     const blocked = gearView();
-    assert.match(blocked.textContent,/★2の魔素 1個.*あと1個/);
+    assert.match(blocked.textContent,/魔素 ★2 ×1.*あと1個分/);
     assert.ok('disabled' in button(blocked,'強化する').attrs);
-    const root = shop({});
-    button(root,'魔素交換').click();
-    button(root,'最大').click();
-    assert.match(root.textContent,/12 → 2個.*0 → 2個/);
-    globalThis.confirm = () => false;
-    button(root,'交換する').click();
-    assert.equal(game.storage.materials.mana_star_1,12);
+    const root = shop({mode:'mana'});
+    assert.doesNotMatch(root.textContent,/魔素交換/);
+    button(root,'エッセンス交換');
+    game.storage.materials.mana_star_1 = 12;
+    const ready = gearView();
+    assert.match(ready.textContent,/消費内訳　強化石 ★1 ×6、魔素 ★1 ×5/);
+    globalThis.confirm = message => {
+      assert.match(message,/強化石 ★1 ×6、魔素 ★1 ×5/);
+      return false;
+    };
+    const before = structuredClone(game);
+    button(ready,'強化する').click();
+    assert.deepEqual(game,before);
     globalThis.confirm = () => true;
-    button(root,'交換する').click();
-    assert.equal(game.gold,5000);
-    assert.equal(game.storage.materials.mana_star_1,2);
-    assert.equal(game.storage.materials.mana_star_2,2);
-    button(gearView(),'強化する').click();
+    button(ready,'強化する').click();
     assert.equal(item.enh,1);
-    assert.equal(reload(game).storage.materials.mana_star_2,1);
+    assert.deepEqual(reload(game).storage.materials,
+      {mana_star_1:7, enhancement_stone_star_1:1, enhancement_stone_star_2:2});
   },current);
 });
 
@@ -663,4 +672,44 @@ test('両手武器はサブ枠から選んでも同じ個体だけを一度強�
   const after = view(state);
   const hands = nodes(after).filter(n => ['weapon','offhand'].includes(n.attrs['data-slot']));
   assert.ok(hands.every(n => n.textContent.includes('+1')));
+}));
+
+test('すべて分解は条件とページをまたぎ、保存後の入手分だけを一度表示する', () => fixture(({game, gear, button}) => {
+  const selection = { tab: 'dismantle', bulkStars: [1], bulkRarities: ['common'] };
+  const locked = makeGear(game, gear.id, { rarity: 'epic' });
+  locked.locked = true;
+  game.storage.gear.push(locked);
+  for (let i = 0; i < 50; i++) game.storage.gear.push(makeGear(game, gear.id, { rarity: 'common' }));
+  gear.enh = 2;
+  gear.craftPaidMaterials = { slime_mat: 6 };
+  game.storage.materials.slime_mat = 7;
+  const before = structuredClone(game);
+  const draw = () => workshopView(data, game, (apply, afterSave) => {
+    apply(game);
+    assert.equal(selection.dismantled, undefined);
+    afterSave();
+  }, null, selection);
+  const root = draw();
+  const dialog = nodes(root).find(n => n.tag === 'dialog');
+  const all = button(root, 'すべて分解（51個）');
+  all.click();
+  assert.ok(dialog.open);
+  assert.match(dialog.textContent, /強化済み1個/);
+  button(dialog, 'キャンセル').click();
+  assert.deepEqual(game, before);
+  all.click();
+  const submit = button(dialog, '51個を分解する');
+  submit.click();
+  submit.click();
+  assert.deepEqual(game.storage.gear, [locked]);
+  assert.deepEqual(game.party, before.party);
+  assert.equal(game.storage.materials.slime_mat, 10);
+  const next = draw();
+  const result = nodes(next).find(n => n.tag === 'dialog');
+  assert.match(result.textContent, /装備51個を分解しました/);
+  assert.equal(nodes(result).find(n => n.attrs['data-material'] === 'slime_mat').children.at(-1).textContent, '+3');
+  assert.doesNotMatch(result.textContent, /追加抽選|%/);
+  assert.ok('disabled' in button(next, 'すべて分解（0個）').attrs);
+  assert.doesNotMatch(draw().textContent, /分解完了/);
+  assert.deepEqual(reload(game).storage, game.storage);
 }));

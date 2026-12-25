@@ -1,39 +1,39 @@
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
-import { learningView } from '../ui/skill-learning-view.js?v=astraea-1';
-import { learningState } from '../skill-learning.js?v=unified-skills-1';
-import { openSkillDetails } from '../ui/skill-details.js?v=frostoria-2';
-import { loadoutView } from '../ui/skill-loadout-view.js?v=astraea-1';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=gear12-1';
+import { learningView } from '../ui/skill-learning-view.js?v=expedition-save-1';
+import { learningState } from '../skill-learning.js?v=retired-runtime-1';
+import { openSkillDetails } from '../ui/skill-details.js?v=expedition-save-1';
+import { loadoutView } from '../ui/skill-loadout-view.js?v=expedition-save-1';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=retired-runtime-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
-import { recoverTownParty } from '../town-recovery.js?v=gear12-1';
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=gear12-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=gear12-1';
+import { recoverTownParty } from '../town-recovery.js?v=retired-runtime-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=retired-runtime-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=retired-runtime-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
-import { storageView } from '../ui/storage-view.js?v=personal-temple-1';
+import { storageView } from '../ui/storage-view.js?v=retired-runtime-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-// パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=astraea-1';
-import { GameSession } from '../save.js?v=save-v5-2';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=frostoria-2';
+// パーティーの画面：キャラメイク・スキル・能力値・装備8枠
+import { loadGameData } from '../gamedata.js?v=expedition-save-1';
+import { GameSession } from '../save.js?v=expedition-save-1';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=expedition-save-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=gear12-1';
+} from '../character.js?v=retired-runtime-1';
 import {
   availableJobs, effectiveSkill, skillWeaponBlock,
-} from '../growth.js?v=gear12-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=frostoria-2';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=frostoria-2';
+} from '../growth.js?v=retired-runtime-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=expedition-save-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=expedition-save-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 
-import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=gear12-1';
+import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=retired-runtime-1';
 
-import { setSceneMusic } from '../battle-music.js?v=total-test-1';
+import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
 
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
@@ -162,10 +162,9 @@ function showCreate() {
       el('h2', { class: 'chapter-title' }, `${specs.length}人のパーティーを作る`),
       el('p', { class: 'muted' }, '仲間を選ぶと、名前・ジョブ・見た目を変更できます。この編成のまま出発もできます。'),
       el('p', { class: 'small muted' }, `全員が★1の武器と胴装備を身につけて出発します。片手武器の仲間には銅の盾も支給します。技能は未修得です。各自のAP ${data.basicJobRules?.starting_ap ?? 30}で技能を覚え、支度金 ${data.balance.new_game?.gold ?? 0} G は道具や鍛冶などに使えます。`),
-      session.loadStatus === 'retired' ? el('p', { class: 'panel small' }, '保存形式を更新しました。ゲームは新しく開始し、学習記録・学習日誌・設定は引き継ぎます。古いゲーム画面は閉じてください。') : null,
       roster, editor,
       el('button', { class: 'primary', onclick: () => {
-        if ((session.hasSave || session.loadStatus === 'broken' || session.loadStatus === 'retired') &&
+        if ((session.hasSave || session.loadStatus === 'broken') &&
             !confirm('いまのセーブを上書きして、はじめから始めます。よろしいですか？（学習記録は消えません）')) return;
         const firstParty = !session.game?.party;
         const party = specs.map((m, i) => ({ ...m, name: m.name.trim() || `${i + 1}人目` }));
@@ -178,33 +177,10 @@ function showCreate() {
   window.scrollTo(0, 0);
 }
 
-// ---------------- 仲間の一覧 ----------------
-function bar(cur, max, cls) {
-  return el('div', { class: `meter ${cls}` }, el('span', { style: `width:${Math.max(0, Math.min(100, (cur / max) * 100))}%` }));
-}
-
 function showParty() {
   partyTab = 'members';
   renderPartyTabs();
-  const g = session.game;
-  render(view,
-    session.inDungeon ? el('div', { class: 'panel small error' }, 'ダンジョンの中では装備を変えられません。') : null,
-    el('div', { class: 'muted small' }, `お金 ${g.gold}・所持品の装備 ${g.storage.gear.length}個`),
-    el('h2', { class: 'chapter-title' }, `冒険中の仲間（${g.party.length}人）`),
-    el('p', { class: 'muted small' }, '仲間を選ぶと、装備・能力・スキルを確認できます。'),
-    el('ul', { class: 'choice-list party-roster' },
-      g.party.map((m, i) => {
-        const st = computeStats(data, m);
-        return el('li', {},
-          el('button', { class: 'roster-card', onclick: () => showMember(i) },
-            memberBanner(m, { compact: true }),
-            el('div', { class: 'roster-resources' },
-              el('div', {}, el('span', {}, `HP　${m.hp} / ${st.hp}`), bar(m.hp, st.hp, 'hp')),
-              el('div', {}, el('span', {}, `MP　${m.mp} / ${st.mp}`), bar(m.mp, st.mp, 'mp')))));
-      })),
-    new URLSearchParams(location.search).has('debug') ? debugTools() : null,
-  );
-  window.scrollTo(0, 0);
+  showSkills(0);
 }
 
 // ---------------- 1人の詳しい画面 ----------------
@@ -221,16 +197,15 @@ function memberAp(member) {
   return el('b', { class: 'member-ap', 'aria-live': 'polite' }, `所持AP　${member.ap}`);
 }
 
-function memberBanner(member, { compact = false, ap } = {}) {
-  return el('div', { class: `equipment-banner${compact ? ' equipment-banner-compact' : ''}` },
-    compact ? el('span', { class: 'equipment-portrait', 'aria-hidden': 'true' }, portraitIcon(member.icon, { small: true })) : null,
+function memberBanner(member, { ap } = {}) {
+  return el('div', { class: 'equipment-banner' },
     el('div', {}, el('strong', {}, member.name),
       el('span', { class: 'muted small' }, jobName(member.job)),
       el('span', { class: 'member-level small' }, `Lv ${member.lv}`)),
-    compact ? null : ap ?? memberAp(member));
+    ap ?? memberAp(member));
 }
 
-/** 詳細画面からも、一覧と同じ並びのまま全員を選べる。 */
+/** パーティーの並び順で仲間を切り替える。 */
 function memberSwitcher(index, select = showMember) {
   return el('div', { class: 'party-member-switch', role: 'group', 'aria-label': '確認する仲間' },
     session.game.party.map((member, i) => el('button', {
@@ -263,7 +238,6 @@ function memberNavigation(index, active, switchMember, {
   skillMode = 'learn', ap, onSkillLearn = () => showSkills(index), onSkillSet = () => showLoadout(index),
 } = {}) {
   return [
-    el('button', { class: 'ghost member-back', onclick: showParty }, '← パーティーの一覧へ'),
     memberSwitcher(index, switchMember ?? (next => showMember(next, active))),
     memberBanner(session.game.party[index], { ap }),
     el('div', { class: 'member-main-tabs', role: 'group', 'aria-label': 'キャラクターのメニュー' },
@@ -567,6 +541,7 @@ function showSkills(index, focus, returnToSet) {
     }),
     returnToSet ? el('button', { class: 'ghost sl-back', onclick: returnToSet }, '‹ セットに戻る') : null,
     learningView(data, session, index, state, { detailsButton: skillDetailsButton, jobName, ap, openSet }),
+    new URLSearchParams(location.search).has('debug') ? debugTools() : null,
     refund ? el('details', { class: 'small panel' },
       el('summary', {}, `旧スキルのAP返還履歴（${refund.ap}AP）`),
       el('p', {}, '廃止した共通スキルの習得費用を返還しました。通常とパッシブの容量は各15です。'),

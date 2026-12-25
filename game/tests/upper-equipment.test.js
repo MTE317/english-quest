@@ -1,4 +1,4 @@
-import { selectAlchemyExpedition,applyAlchemyExpedition } from '../js/alchemy-v2.js';
+import { selectAlchemyExpedition,applyAlchemyExpedition,alchemyApplies } from '../js/alchemy-v2.js';
 import { readFileSync } from 'node:fs';
 import { parseCsv } from '../js/csv.js';
 import { equipmentWeight } from '../js/equipment-weight.js';
@@ -12,7 +12,7 @@ import { weaponHands } from '../js/dual-wield.js';
 import { dropRefreshPool,dropRefreshBrandWeight,dropRefreshPreview,rollOrdinaryBattleGear } from '../js/drop-refresh.js';
 import { brew,dismantle,enhance,enhanceQuote,enchant } from '../js/workshop.js';
 import { stackSellPrice } from '../js/shop-selling.js';
-import { exchangeMana } from '../js/mana.js';
+import { manaPlan } from '../js/mana.js';
 import { dropRefreshSiteInfo,equipmentCatalogRows } from '../js/ui/drop-refresh-catalog.js';
 import { catalogEquipmentDetails } from '../js/ui/equipment-catalog-view.js';
 import { seededRng } from './helpers.js';
@@ -76,7 +76,7 @@ test('既存データは町で★12へ更新し、★7防具の既存補正と�
   assert.deepEqual(dropRefreshPool(data,13),[]);
 });
 
-test('★8〜12の調合・再付与・強化・分解・売却、公開された地点間の魔素交換と図鑑',()=>{
+test('★8〜12の調合・再付与・強化・分解・売却、下級魔素の換算と図鑑',()=>{
   const game=fresh();
   game.gold=1e9;
   const staged={...data,worldRoutes:{...data.worldRoutes,nodes:[...data.worldRoutes.nodes]}};
@@ -84,21 +84,23 @@ test('★8〜12の調合・再付与・強化・分解・売却、公開され�
     const stock=game.storage.materials;
     const mana='mana_star_'+star, stone='enhancement_stone_star_'+star;
     assert.equal(stackSellPrice(data,'material',stone),3);
-    const recipes=data.alchemyRecipes.filter(r=>data.items.get(r.result).alchemyV2.star===star);
-    assert.equal(recipes.length,65);
+    const recipes=data.alchemyRecipes.filter(r=>alchemyApplies(data.items.get(r.result).alchemyV2,star));
+    assert.equal(recipes.length,10);
     for(const recipe of recipes){
       const item=data.items.get(recipe.result);
-      assert.ok(Number.isFinite(item.value)&&Number.isFinite(recipe.gold));
-      for(const need of recipe.materials.split('|')){
-        const [id,count]=need.split(':');
-        stock[id.replace('essence_v2_any_','essence_v2_fire_')]=Number(count);
-      }
+      assert.ok(Number.isFinite(recipe.gold));
+      stock[mana]=5;
+      stock['essence_v2_fire_'+Math.min(5,Math.ceil(star/2))]=5;
+      stock.enchant_powder=5;
+      const before=game.items[item.id]??0;
       brew(data,game,recipe);
-      assert.equal(game.items[item.id],+recipe.qty);
+      assert.equal(game.items[item.id],before+Number(recipe.qty));
     }
     const rng=seededRng(star);
     const [gear]=rollOrdinaryBattleGear(data,game,star,rng,r=>Number(r.kind==='sword'),profile);
-    stock[mana]=15;stock[stone]=54;stock.enchant_powder=10;
+    // 直前の★で分解した石を別に保管し、この★だけで10段分の必要数を検証する。
+    delete stock['enhancement_stone_star_'+(star-1)];
+    stock[mana]=14;stock['mana_star_'+(star-1)]=5;stock[stone]=54;stock.enchant_powder=10;
     game.storage.gear.push(gear);
     for(let n=0;n<10;n++){
       assert.equal(enhanceQuote(data,game,gear).stone.id,stone);
@@ -112,16 +114,14 @@ test('★8〜12の調合・再付与・強化・分解・売却、公開され�
     assert.ok(game.storage.materials[stone]>0);
     const id='site'+star;
     staged.worldRoutes.nodes.push({id,key:id,name:id,rank:star});
-    game.storage.materials['mana_star_'+(star-1)]=5;
-    exchangeMana(staged,game,star-1,1);
-    assert.equal(game.storage.materials[mana],1);
+    assert.equal(game.storage.materials['mana_star_'+(star-1)],undefined);
     game.catalog={gear:[gear.id]};
     const row=equipmentCatalogRows(staged,game).find(r=>r.star===star);
     assert.equal(row.entries.length,84+({8:27,9:24,10:25,11:16,12:25}[star]??0));
     const details=catalogEquipmentDetails(staged,game,row.entries.find(e=>e.collected));
     assert.equal(details.variants[0].level,(star-1)*10);
   }
-  assert.throws(()=>exchangeMana(staged,game,12,1),/交換できない/);
+  assert.throws(()=>manaPlan(game.storage.materials,13,1),/等級/);
 });
 
 test('吹雪の双関だけで中ボス・ボスの既存報酬の後に追加抽選し、固有品と素材を保つ',()=>{
@@ -173,15 +173,15 @@ test('50職×5段階の装備例が現行の重量上限・必要Lv・片手盾�
   }
 });
 
-test('★9の精密探索香が連戦の追加枠にも効き、別の★の香は効かない',()=>{
+test('特級の精密探索香が★9連戦の追加枠にも効き、上級は効かない',()=>{
   const game=fresh();
   const {data:d,fight}=rushFixture(data);
   function swords(star){
     game.dropIncense=null;
     game.alchemyReward=null;
-    const rewardId='search_precise_'+star;
+    const rewardId='search_precise_g'+(star>=9?4:3);
     game.items[rewardId]=1;
-    const selection=selectAlchemyExpedition(d,game,{rewardId,searchTarget:{category:'weapon',kind:'sword'}});
+    const selection=selectAlchemyExpedition(d,game,{rewardId,searchTarget:{category:'weapon',kind:'sword'}},star);
     applyAlchemyExpedition(game,game,selection);
     const rng=seededRng(729);
     let total=0;
@@ -192,4 +192,5 @@ test('★9の精密探索香が連戦の追加枠にも効き、別の★の香�
     return total;
   }
   assert.ok(swords(9)>swords(8)*3);
+  assert.equal(swords(9),swords(10));
 });

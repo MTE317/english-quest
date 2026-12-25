@@ -15,7 +15,7 @@ import { realGameData, realLexicon, readJson, readCsv, MemoryStorage, T0 } from 
 import { planExploration } from '../js/exploration.js';
 import { buildWorldMap } from '../js/world-map.js';
 import { acceptQuest, canReport, makeBoard, reportQuest } from '../verification/legacy-town/legacy-town.mjs';
-import { checkRankUp, sellGear } from '../js/town.js';
+import { sellGear } from '../js/town.js';
 import { QuestionPicker } from '../js/picker.js';
 import { Scheduler } from '../js/srs.js';
 import { LearningStore } from '../js/storage.js';
@@ -357,6 +357,7 @@ test('全滅で宝箱の道具を失い、盗んだ素材にも持ち帰り規�
   const win = finishWithoutTurns(local, session);
   assert.ok(win.loot.materials.some(({ id }) => id === stolen));
   assert.equal(session.game.items.potion, 4);
+  session.game.party[0].hp = 1; // 満タンでは消費しないので、負傷した状態で宝箱の薬を使う。
   session.update((game) => useItemOutsideBattle(local, game, 'potion', 0));
   assert.equal(session.game.items.potion, 3);
   assert.equal(session.run.acquiredItems.potion, 1);

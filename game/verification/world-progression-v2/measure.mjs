@@ -12,7 +12,7 @@ import { facilityLevel } from '../../js/facilities.js';
 import { canCraft, craft, craftAccess } from '../../js/workshop.js';
 import { conversionPreview, convertMaterials } from '../../js/essences.js';
 import { drawStudyReward, recordStudy } from '../../js/study-journal.js';
-import { applyTrainingAnswer } from '../../js/training.js';
+import { applyTrainingAnswer } from '../legacy-learning/training.js';
 import { awardCompositionSet, availableStoneStages } from '../../js/workshop-materials.js';
 import { equipSkill, learnSkill, upgradeSkill, learnBlock, equipBlock, upgradeSkillBlock, jobChangeFee, changeJob } from '../../js/growth.js';
 import { maxHp, maxMp, computeStats, canEquip, gearDef, makeGear, equipFromStorage } from '../../js/character.js';

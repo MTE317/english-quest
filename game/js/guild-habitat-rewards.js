@@ -1,4 +1,4 @@
-import { guildHabitatInfo } from './guild-habitat.js?v=frostoria-2';
+import { guildHabitatInfo, habitatPaidPrice } from './guild-habitat.js?v=dungeon-info-icons-1';
 import { catalogMonster, monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { RARITY_CRYSTAL_IDS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 
@@ -26,12 +26,12 @@ const BOOK_REWARDS = Object.freeze({
   4: { [GOLD]: 3, [TRANSFER]: 2 },
   5: { [GOLD]: 3, [RED]: 1, [TRANSFER]: 2 },
   6: { [GOLD]: 3, [RED]: 2, [TRANSFER]: 2 },
-  7: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
-  8: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
+  7: { [RED]: 3, [RAINBOW]: 1, [TRANSFER]: 2 },
+  8: { [RED]: 3, [RAINBOW]: 1, [TRANSFER]: 2 },
   9: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
   10: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
-  11: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
-  12: { [RED]: 3, [RAINBOW]: 2, [TRANSFER]: 2 },
+  11: { [RED]: 3, [RAINBOW]: 3, [TRANSFER]: 2 },
+  12: { [RED]: 3, [RAINBOW]: 3, [TRANSFER]: 2 },
 });
 const LABELS = { observe: '全モンスター観測', boss: 'ボス初討伐', complete: '全図鑑完成' };
 const MAP_LABELS = { observe: '全観測', boss: '全ボス討伐', complete: '全図鑑完成' };
@@ -53,10 +53,27 @@ function row(claimed, key, label, current, total, materials) {
     claimed: claimed.has(key) };
 }
 
+// Separate gold claims preserve previously received materials and credit the
+// former half-price completion payout toward the new observation reward.
+function goldStage(claimed, stage, gold) {
+  const goldKey = stage.key + '-gold';
+  if (!Number.isSafeInteger(gold) || gold <= 0)
+    throw Error('調査報酬のG設定が不正です。');
+  if (stage.claimed && !claimed.has(goldKey)) {
+    return [stage, { ...row(claimed, goldKey, stage.label + '（追加報酬）',
+      stage.total, stage.total, {}), gold, goldKey }];
+  }
+  return [{ ...stage, gold, goldKey }];
+}
+
+export function habitatCompletionMultiplier(rank) {
+  return rank <= 4 ? 3 : rank <= 8 ? 4 : 5;
+}
+
 // Use precisely the existing purchased habitat list and shared monster
 // unlock function. No new encounter/defeat counters, and no hidden IDs in UI.
 export function habitatRewardState(data, game) {
-  const result = { sites: new Map(), regions: new Map(), world: null, rows: [] };
+  const result = { sites: new Map(), regions: new Map(), world: null, worldAll: null, rows: [] };
   if (!habitatRewardsActive(data)) return result;
   const claimed = new Set(Array.isArray(game.habitatRewardClaims) ? game.habitatRewardClaims : []);
   const nodes = data.worldRoutes.nodes.filter(n => !n.pending && REGION_IDS.includes(Number(n.region ?? 1))
@@ -80,15 +97,20 @@ export function habitatRewardState(data, game) {
     const boss = hasBoss && (game.cleared?.[node.id] ?? 0) > 0;
     metrics.set(node.id, { observe: seen.length === n, boss, complete: complete === n, hasBoss });
     const prefix = 'site:' + node.id + ':';
+    const paid = habitatPaidPrice(data, game, node.id);
+    const formerRefund = claimed.has(prefix + 'refund') ? Math.floor(paid / 2) : 0;
     const rows = [
-      row(claimed, prefix + 'observe', LABELS.observe, seen.length, n, { [EPIC]: 2 }),
-      ...(hasBoss ? [row(claimed, prefix + 'boss', LABELS.boss, Number(boss), 1, { [GOLD]: node.rank <= 3 ? 1 : 2 })] : []),
-      row(claimed, prefix + 'complete', LABELS.complete, complete, n, BOOK_REWARDS[node.rank]),
+      ...goldStage(claimed, row(claimed, prefix + 'observe', LABELS.observe, seen.length, n,
+        node.rank <= 6 ? { [EPIC]: 2 } : { [GOLD]: 1 }), paid - formerRefund),
+      ...(hasBoss ? [row(claimed, prefix + 'boss', LABELS.boss, Number(boss), 1,
+        node.rank <= 6 ? { [GOLD]: node.rank <= 3 ? 1 : 2 } : { [RED]: node.rank <= 9 ? 1 : 2 })] : []),
+      ...goldStage(claimed, row(claimed, prefix + 'complete', LABELS.complete, complete, n,
+        BOOK_REWARDS[node.rank]), paid * habitatCompletionMultiplier(node.rank)),
     ];
     result.sites.set(node.id, rows);
     result.rows.push(...rows);
   }
-  const regionComplete = [];
+  const regionComplete = [], allRegionComplete = [];
   for (const region of REGION_IDS) {
     const sites = nodes.filter(n => Number(n.region ?? 1) === region);
     if (!sites.length) continue;
@@ -103,12 +125,18 @@ export function habitatRewardState(data, game) {
     ];
     result.regions.set(region, rows);
     result.rows.push(...rows);
+    allRegionComplete.push(rows.at(-1).complete);
     if (ORIGINAL_REGIONS.includes(region)) regionComplete.push(rows.at(-1).complete);
   }
   if (regionComplete.length === ORIGINAL_REGIONS.length) {
     result.world = row(claimed, 'world:map1-5:complete', '最初の5地域の図鑑完成',
       regionComplete.filter(Boolean).length, ORIGINAL_REGIONS.length, { [PROMOTION_CRYSTAL_ID]: 1 });
     result.rows.push(result.world);
+  }
+  if (allRegionComplete.length === REGION_IDS.length) {
+    result.worldAll = row(claimed, 'world:map1-20:complete', '全20地域の図鑑完成',
+      allRegionComplete.filter(Boolean).length, REGION_IDS.length, { [PROMOTION_CRYSTAL_ID]: 3 });
+    result.rows.push(result.worldAll);
   }
   return result;
 }
@@ -117,6 +145,7 @@ export function habitatRewardState(data, game) {
 export function claimHabitatReward(data, game, key) {
   if (game.habitatRewardClaims != null && !Array.isArray(game.habitatRewardClaims))
     throw new Error('調査報酬の受取記録が不正です。');
+  if (game.habitatRewardClaims?.includes(key)) throw new Error('この調査報酬は受取済みです。');
   const reward = habitatRewardState(data, game).rows.find(r => r.key === key);
   if (!reward) throw new Error('受け取れる調査報酬ではありません。');
   if (reward.claimed) throw new Error('この調査報酬は受取済みです。');
@@ -132,7 +161,16 @@ export function claimHabitatReward(data, game, key) {
       throw new Error('調査報酬の素材設定または所持数が不正です。');
     return { id, name: material.name, count };
   });
+  const gold = reward.gold ?? 0;
+  const grantGold = gold > 0 && !game.habitatRewardClaims?.includes(reward.goldKey);
+  if (grantGold && (!Number.isSafeInteger(game.gold) || game.gold < 0 || !Number.isSafeInteger(game.gold + gold)))
+    throw Error('所持金または調査報酬額が不正です。');
   for (const { id, count } of additions) stock[id] = (stock[id] ?? 0) + count;
-  game.habitatRewardClaims = [...(game.habitatRewardClaims ?? []), key];
+  if (grantGold) {
+    game.gold += gold;
+    additions.push({ id: 'gold', name: 'ゴールド', count: gold });
+  }
+  game.habitatRewardClaims = [...(game.habitatRewardClaims ?? []), key,
+    ...(grantGold && reward.goldKey !== key ? [reward.goldKey] : [])];
   return additions;
 }

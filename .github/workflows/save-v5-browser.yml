@@ -1,15 +1,32 @@
-name: Save v5 learning carry browser
+name: Save v5 current-format browser
 on:
   workflow_dispatch:
   pull_request:
     paths:
       - 'game/js/save*.js'
-      - 'game/js/legacy-learning-carry.js'
+      - 'game/js/alchemy-v2.js'
+      - 'game/js/ui/expedition-incense.js'
+      - 'scripts/verify-alchemy-consolidation.cjs'
       - 'game/js/storage.js'
       - 'game/js/pages/party-page.js'
       - 'game/js/pages/town-page.js'
       - 'game/js/pages/save-page.js'
       - 'game/verification/save-v5/**'
+      - 'game/verification/champion-arena/**'
+      - 'game/js/arena-*.js'
+      - 'game/js/ui/arena-menu.js'
+      - 'game/js/pages/challenge-page.js'
+      - 'data/arena_champions_v1.json'
+      - 'data/arena_champions_v2.json'
+      - 'game/css/arena.css'
+      - 'game/challenge.html'
+      - 'game/js/guild-habitat*.js'
+      - 'game/js/ui/guild-habitat-view.js'
+      - 'game/verification/guild-habitat/rewards-browser.cjs'
+      - 'game/verification/guild-habitat/loot-catalog-browser.cjs'
+      - 'game/js/ui/loot-catalog-view.js'
+      - 'game/js/ui/drop-refresh-catalog.js'
+      - 'game/css/town.css'
       - '.github/workflows/save-v5-browser.yml'
 jobs:
   browser:
@@ -22,7 +39,7 @@ jobs:
           node-version: '22'
       - name: Install Chromium test dependencies
         run: npm install --prefix "$RUNNER_TEMP/eq-save-v5" --no-audit --no-fund playwright-core@1.65.2 @sparticuz/chromium@158.0.0
-      - name: Check desktop and mobile cutover
+      - name: Check desktop and mobile current-format save
         shell: bash
         run: |
           python3 -m http.server 8769 --bind 127.0.0.1 > "$RUNNER_TEMP/eq-save-v5-http.log" 2>&1 &
@@ -33,3 +50,7 @@ jobs:
             sleep 1
           done
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/save-v5/browser-cutover.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/rewards-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/loot-catalog-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/champion-arena/browser-smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node scripts/verify-alchemy-consolidation.cjs

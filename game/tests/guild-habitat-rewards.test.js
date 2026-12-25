@@ -6,7 +6,7 @@ import { GameSession } from '../js/save.js';
 import { habitatRewardState, claimHabitatReward } from '../js/guild-habitat-rewards.js';
 import { catalogMonsters } from '../js/monster-catalog.js';
 import { rareSpecies, makeRare } from '../js/rare-species.js';
-import { guildHabitatInfo } from '../js/guild-habitat.js';
+import { guildHabitatInfo, habitatPrice, buyGuildHabitat, habitatPaidPrice } from '../js/guild-habitat.js';
 import { guildHabitatView } from '../js/ui/guild-habitat-view.js';
 
 const data = await loadLiveData();
@@ -58,18 +58,20 @@ test('ボス報酬は現地点の最終戦勝利が必要で、別地点の図�
   assert.equal(find(rowsFor(g, noBoss.id), 'boss'), undefined);
 });
 
-test('全123地点・20地域の完成分の固定報酬は希少素材のみ。全件の合計・重複請求禁止を検証', () => {
+test('全123地点・20地域の完成分の素材・還元・総合報酬と重複請求禁止を検証', () => {
   const g = fullGame();
   const state = habitatRewardState(data, g);
   assert.equal(state.sites.size, 123);
   assert.equal(state.regions.size, 20);
   assert.equal(state.world.complete, true);
-  assert.equal(state.rows.length, 371);
+  assert.equal(state.rows.length, 372);
+  assert.equal(state.worldAll.complete, true);
+  assert.equal(state.worldAll.total, 20);
   const initialGold = g.gold;
   const initial = { ...g.storage.materials };
-  const expected = { rarity_crystal_epic: 332, rarity_crystal_legendary: 316,
-    rarity_crystal_artifact: 235, rarity_crystal_origin: 177,
-    rarity_transfer_crystal: 258, rarity_promotion_crystal: 1 };
+  const expected = { rarity_crystal_epic: 206, rarity_crystal_legendary: 299,
+    rarity_crystal_artifact: 292, rarity_crystal_origin: 171,
+    rarity_transfer_crystal: 258, rarity_promotion_crystal: 4 };
   for (const r of state.rows) {
     assert.equal(r.complete, true, r.key);
     claimHabitatReward(data, g, r.key);
@@ -77,9 +79,10 @@ test('全123地点・20地域の完成分の固定報酬は希少素材のみ。
   }
   for (const [id, n] of Object.entries(expected))
     assert.equal(g.storage.materials[id], (initial[id] ?? 0) + n, id);
-  assert.equal(g.gold, initialGold);
+  assert.equal(g.gold, initialGold + 12805300);
   assert.deepEqual(Object.keys(g.storage.materials).filter(id => !Object.hasOwn(initial, id)).sort(), Object.keys(expected).sort());
-  assert.equal(g.habitatRewardClaims.length, state.rows.length);
+  assert.equal(g.habitatRewardClaims.length, state.rows.length + 246);
+  assert.equal(new Set(g.habitatRewardClaims).size, g.habitatRewardClaims.length);
   assert.ok(habitatRewardState(data, g).rows.every(r => r.claimed));
 });
 
@@ -148,6 +151,9 @@ test('現行生息画面で未達成・受取可能・受取済を表示し、MA
   assert.match(rendered.text, /ダンジョンの調査報酬/);
   assert.match(rendered.text, /リュミナ平原の調査報酬/);
   assert.match(rendered.text, /最初の5地域の達成報酬/);
+  assert.match(rendered.text, /全20地域の達成報酬/);
+  assert.doesNotMatch(rendered.text, /調査費還元|調査還元/);
+  assert.ok(rendered.all().some(n => n.text === habitatPrice(data,noBoss.id).toLocaleString('ja-JP') + ' G'));
   assert.doesNotMatch(rendered.text, /MAP|ワールドストーン/);
   assert.match(rendered.text, /図鑑 4\/5/);
   assert.match(rendered.text, /未達成/);
@@ -197,6 +203,8 @@ test('氷原・樹海・塩原の完成報酬は独立し、最初の5地域の�
   const before=habitatRewardState(data,game);
   assert.equal(before.world.total,5);
   assert.equal(before.world.complete,true);
+  assert.equal(before.worldAll.complete,false);
+  assert.throws(()=>claimHabitatReward(data,game,before.worldAll.key),/達成/);
   assert.equal(find(before.regions.get(6),'complete').complete,false);
   assert.equal(find(before.regions.get(7),'complete').complete,false);
   claimHabitatReward(data,game,before.world.key);
@@ -285,4 +293,133 @@ test('同種の観測と5体討伐を全配置先・地域・総合報酬へ反�
   assert.throws(()=>claimHabitatReward(data,g,oldKey),/受取済/);
   claimHabitatReward(data,g,done.world.key);
   assert.deepEqual(g.habitatRewardClaims,[oldKey,done.world.key]);
+});
+
+test('購入額を保存し、価格が変わっても実支払額の全額観測報酬と3倍完成報酬を獲得する', () => {
+  const g = fullGame(), id = noBoss.id;
+  g.habitatPurchases = [];
+  const fees = data.balance.guild_habitat.fees;
+  const old = fees[id];
+  const start = g.gold;
+  try {
+    fees[id] = 401;
+    assert.equal(buyGuildHabitat(data,g,id),true);
+    assert.equal(g.gold,start-401);
+    assert.equal(g.habitatPurchasePrices[id],401);
+    fees[id] = 1000;
+    assert.equal(habitatPaidPrice(data,g,id),401);
+    const storage = new Storage(), session = new GameSession({ storage });
+    assert.equal(session.startNew(g),true);
+    const reward = find(rowsFor(session.game,id),'complete');
+    const before = structuredClone(session.game);
+    storage.fail = true;
+    assert.throws(()=>session.transactTown(g=>claimHabitatReward(data,g,reward.key)),/保存/);
+    assert.deepEqual(session.game,before);
+    storage.fail = false;
+    session.transactTown(g=>claimHabitatReward(data,g,reward.key));
+    const loaded = new GameSession({storage}); loaded.load();
+    assert.equal(loaded.game.gold,start-401+1203);
+    assert.equal(loaded.game.habitatPurchasePrices[id],401);
+    assert.ok(loaded.game.habitatRewardClaims.includes('site:'+id+':complete-gold'));
+    assert.throws(()=>loaded.transactTown(g=>claimHabitatReward(data,g,reward.key)),/受取済/);
+    assert.throws(()=>loaded.transactTown(g=>claimHabitatReward(data,g,'site:'+id+':refund')),/受け取れる|受取済/);
+    const observe = find(rowsFor(loaded.game,id),'observe');
+    loaded.transactTown(g=>claimHabitatReward(data,g,observe.key));
+    assert.equal(loaded.game.gold,start+1203);
+    assert.ok(loaded.game.habitatRewardClaims.includes('site:'+id+':observe-gold'));
+    assert.throws(()=>loaded.transactTown(g=>claimHabitatReward(data,g,observe.key)),/受取済/);
+  } finally { fees[id] = old; }
+});
+
+test('以前の受取記録に応じてGだけ追加し、半額受取済みなら観測分から差し引く', () => {
+  const id = noBoss.id, prefix = 'site:'+id+':';
+  for (const formerRefund of [false,true]) {
+    const g = fullGame();
+    // Even without a record of the actual price, current v5 saves retain purchase rights.
+    if (formerRefund) g.habitatPurchasePrices = {[id]:401};
+    const price = formerRefund ? 401 : habitatPrice(data,id);
+    g.habitatRewardClaims = [prefix+'observe',prefix+'complete','world:map1-5:complete',
+      ...(formerRefund ? [prefix+'refund'] : [])];
+    const before = structuredClone(g);
+    // Respect previous achievement even if the current monster list changes.
+    const monster=noBoss.habitat[0].id;
+    g.catalog.monsters=g.catalog.monsters.filter(m=>m!==monster);
+    delete g.catalog.defeats[monster];
+    const observe= find(rowsFor(g,id),'observe-gold');
+    const book= find(rowsFor(g,id),'complete-gold');
+    assert.equal(observe.complete,true);
+    assert.equal(observe.gold,price-(formerRefund?Math.floor(price/2):0));
+    assert.equal(book.complete,true);
+    assert.equal(book.gold,price*3);
+    for(const reward of [observe,book]){
+      assert.deepEqual(claimHabitatReward(data,g,reward.key),[{id:'gold',name:'ゴールド',count:reward.gold}]);
+      assert.throws(()=>claimHabitatReward(data,g,reward.key),/受取済/);
+    }
+    assert.deepEqual(g.storage.materials,before.storage.materials);
+    assert.deepEqual(g.habitatPurchases,before.habitatPurchases);
+    assert.equal(g.gold,before.gold+observe.gold+book.gold);
+    assert.deepEqual(g.habitatRewardClaims,[...before.habitatRewardClaims,observe.key,book.key]);
+    for(const kind of ['observe','complete']){
+      assert.equal(find(rowsFor(g,id),kind).claimed,true);
+      assert.equal(find(rowsFor(g,id),kind+'-gold'),undefined);
+      assert.throws(()=>claimHabitatReward(data,g,prefix+kind),/受取済/);
+    }
+  }
+});
+
+test('以前に完成だけ先に受取済みの場合でも観測の素材と差額、完成追加Gを一度ずつ獲得する',()=>{
+  const g=fullGame(), id=noBoss.id, prefix='site:'+id+':';
+  g.habitatRewardClaims=[prefix+'complete',prefix+'refund'];
+  const price=habitatPrice(data,id), initial=g.gold, materials={...g.storage.materials};
+  const rows=rowsFor(g,id);
+  const observe=find(rows,'observe'), book=find(rows,'complete-gold');
+  assert.equal(observe.gold,price-Math.floor(price/2));
+  assert.equal(book.gold,price*3);
+  claimHabitatReward(data,g,book.key);
+  claimHabitatReward(data,g,observe.key);
+  assert.equal(g.gold,initial+observe.gold+book.gold);
+  assert.equal(g.storage.materials[epic],(materials[epic]??0)+2);
+  assert.deepEqual(g.habitatRewardClaims,[prefix+'complete',prefix+'refund',book.key,observe.key,prefix+'observe-gold']);
+});
+
+test('全地点の観測は購入額、完成は難易度に応じた3・4・5倍、ボス・地域・世界はGなし',()=>{
+  const g=fullGame(), state=habitatRewardState(data,g);
+  let observation=0, completion=0;
+  for(const n of nodes){
+    const rows=state.sites.get(n.id), price=habitatPrice(data,n.id);
+    const observe=find(rows,'observe'), book=find(rows,'complete');
+    assert.equal(observe.gold,price,n.id);
+    assert.equal(book.gold,price*(n.rank<=4?3:n.rank<=8?4:5),n.id);
+    assert.equal(find(rows,'boss')?.gold,undefined,n.id);
+    observation+=observe.gold;completion+=book.gold;
+  }
+  assert.equal(observation,2219700);assert.equal(completion,10585600);
+  assert.ok(state.rows.filter(r=>!r.key.startsWith('site:')).every(r=>!r.gold));
+});
+
+test('未完成・未購入・所持金上限超過の還元を拒否し、素材も記録も変更しない',()=>{
+  const g=fullGame(), id=noBoss.id, key='site:'+id+':complete';
+  g.catalog.defeats[noBoss.habitat[0].id]=4;
+  const before=structuredClone(g);
+  assert.throws(()=>claimHabitatReward(data,g,key),/達成/);
+  assert.deepEqual(g,before);
+  g.catalog.defeats[noBoss.habitat[0].id]=5;
+  g.gold=Number.MAX_SAFE_INTEGER;
+  const large=structuredClone(g);
+  assert.throws(()=>claimHabitatReward(data,g,key),/所持金/);
+  assert.deepEqual(g,large);
+  g.habitatPurchases=g.habitatPurchases.filter(x=>x!==id);
+  assert.throws(()=>claimHabitatReward(data,g,key),/受け取れる/);
+  assert.throws(()=>claimHabitatReward(data,g,'site:'+id+':refund'),/受け取れる/);
+});
+
+test('★7〜12の観測・ボス・全図鑑報酬は承認済みの段階別素材になっている',()=>{
+  const g=fullGame(), state=habitatRewardState(data,g);
+  const red='rarity_crystal_artifact', rainbow='rarity_crystal_origin', transfer='rarity_transfer_crystal';
+  for(const n of nodes.filter(n=>n.rank>=7)){
+    const rows=state.sites.get(n.id), boss=find(rows,'boss');
+    assert.deepEqual(find(rows,'observe').materials,{[gold]:1});
+    if(boss) assert.deepEqual(boss.materials,{[red]:n.rank<=9?1:2});
+    assert.deepEqual(find(rows,'complete').materials,{[red]:3,[rainbow]:n.rank<=8?1:n.rank<=10?2:3,[transfer]:2});
+  }
 });

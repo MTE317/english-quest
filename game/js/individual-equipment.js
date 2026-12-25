@@ -1,5 +1,6 @@
+import { namedBalanceDefinition } from './named-drop-balance.js?v=named-balance-1';
 import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
-import { AFFIX_V2, canonicalEffectId, isResistanceAffix, usesAffixV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { AFFIX_V2, canonicalEffectId, isResistanceAffix, usesAffixV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 
 export const usesIndividualEquipment = (data,generation=activeAffixGeneration(data)) =>
@@ -230,7 +231,8 @@ export function definitionForInstance(data, gear) {
         excludedCommonIds:[...new Set([...(base.excludedCommonIds??[]),'ELEMENT:'+gear.dropLineupElement])],
       }:{})}
     : base;
-  return def && gear.starterIssued ? {...def,name:def.name+'（初期装備）'} : def;
+  const reviewed=namedBalanceDefinition(def,gear.namedBalanceGeneration);
+  return reviewed && gear.starterIssued ? {...reviewed,name:reviewed.name+'（初期装備）'} : reviewed;
 }
 
 function resolvedDefinitionForInstance(data, gear) {

@@ -3,10 +3,10 @@ import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=affix-tra
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=gear12-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=gear12-1';
-import { LOOT_FORMULAS } from '../loot.js?v=astraea-1';
-import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=gear12-1';
-import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=gear12-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=retired-runtime-1';
+import { LOOT_FORMULAS } from '../loot.js?v=expedition-save-1';
+import { buyItem, itemShopStock, sellGear, sellPrice, unlimitedShopItem } from '../town.js?v=expedition-save-1';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=expedition-save-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=gear12-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { goldText, shopView } from './shop-view.js?v=gear12-1';
@@ -20,7 +20,7 @@ const itemCategories = [
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
-import { equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=gear12-1';
+import { equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=retired-runtime-1';
 import { equipmentPercentDisplay } from '../equipment-effects.js?v=rarity-release-1';
 
 const statLabels = {
@@ -35,7 +35,7 @@ export function itemShopView(data, game, state, act, serviceTabs = []) {
   const entries = itemShopStock(data, game).map(({ item, price }) => {
     const owned = game.items[item.id] ?? 0;
     const category = itemIconKey(item);
-    const room = Math.max(0, LOOT_FORMULAS.item_max - owned);
+    const room = Math.max(0, (unlimitedShopItem(data,item.id)?Number.MAX_SAFE_INTEGER:LOOT_FORMULAS.item_max) - owned);
     const affordable = Math.floor(game.gold / price);
     return {
       id: item.id, name: item.name, description: item.description, owned, price, category, icon: () => itemIcon(item),

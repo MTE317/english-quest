@@ -1,0 +1,170 @@
+/* 出発・戦闘間の共通レイアウト。戦闘画面や町のパネルには適用しない。 */
+.quest-ui .app:has(.journey-departure,.ex-prep,.ex-field,.victory-screen) {max-width:850px; padding:10px 12px 16px}
+.quest-ui .app:has(.ex-prep,.journey-departure) .page-heading {min-height:128px; margin:0 0 10px; padding:14px; image-rendering:pixelated}
+.quest-ui .app:has(.ex-field,.victory-screen)>.page-heading, .quest-ui:has(.ex-field) .game-mast {display:none}
+.ex-stack,.ex-box,.ex-info,.ex-member,.ex-team,.ex-faces,.ex-recover,.ex-slots,.ex-line,.ex-stock,.ex-tools,.ex-tabs,.ex-sheet,.victory-screen>* {min-width:0; overflow-wrap:anywhere}
+.ex-stack {display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.ex-box,.ex-recover {background:linear-gradient(120deg,#1c2d48,#12213a); border:1px solid var(--line); padding:12px; border-radius:10px}
+.ex-title,.ex-title h3,.ex-name,.ex-repeat,.ex-stock span,.ex-tools button,.ex-sheet header,.ex-sheet footer {display:flex;align-items:center;gap:7px}
+.ex-title,.ex-repeat,.ex-sheet header,.ex-name {justify-content:space-between}
+.ex-title h3,.ex-sheet h2 {font-size:1rem;margin:0}
+.ex-title .pixel-icon {zoom:.78}
+.ex-note {display:block;color:var(--muted);font-size:.78rem;font-weight:450;line-height:1.45}
+.quest-ui .ex-title .ex-link {background:none; box-shadow:none; margin:0; padding:4px 0; min-height:36px; width:auto; font-size:.82rem; border:0; color:var(--accent);white-space:nowrap}
+.quest-ui .ex-lesson {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;font-weight:bold;font-size:.88rem}
+.ex-lesson .select {min-width:0;min-height:44px;width:100%;margin:0;color:var(--accent)}
+.quest-ui .ex-repeat {width:100%;text-align:left; padding:10px 14px; color:#ffe4aa;background:linear-gradient(125deg,#423536,#1c263d);border:1px solid #b59353;margin:0 0 10px}
+.ex-repeat .ex-note {color:#f4dca8}
+.journey-departure .chapter-title {margin:14px 0 10px;font-size:1.1rem}
+.quest-ui .journey-departure .atlas-destination {
+  gap:4px; text-align:left; justify-content:flex-end; min-height:122px; padding:10px;
+  color:white; text-shadow:0 1px 4px #06111e; image-rendering:pixelated; margin:0;
+  background:linear-gradient(0deg,#071324 1%,#101b2ebb 46%,#0713240a),var(--landscape) center/cover;
+}
+.atlas-destination strong {font-size:.94rem;overflow-wrap:anywhere}
+.atlas-destination .ex-rank {color:#ffdc90;font-weight:700}
+.journey-departure .journey-path {background:#09152bd1}
+.journey-departure details {margin-top:12px}
+.journey-departure .atlas-destination:focus-visible,.journey-departure .atlas-destination:hover {border-color:var(--accent)}
+.ex-slots,.ex-team {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ex-slots button,.ex-line {display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;text-align:left;margin:0;padding:9px 7px;line-height:1.45;font-size:.87rem}
+.ex-slots button {background:#0e1e35;min-height:76px}
+.ex-slots button[aria-pressed=true],.ex-sheet button[aria-pressed=true] {border-color:#b69452;background:linear-gradient(130deg,#433938,#252941);color:#ffe0a0}
+.ex-line {grid-template-columns:auto minmax(0,1fr) auto;width:100%}
+.ex-box .ex-line {border-top:1px solid #ffffff20;padding:7px 0}
+.ex-line>div {min-width:0}
+.ex-line .ex-note {max-width:100%}
+.ex-stock,.ex-tools {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:6px}
+.ex-stock span {font-size:.84rem;gap:3px;justify-content:center}
+.ex-stock .item-pixel-icon,.ex-tools .item-pixel-icon {zoom:.78}
+.ex-faces {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;margin-top:7px;gap:4px}
+.ex-faces .ex-name {justify-content:center}
+.ex-member {font-size:.84rem}
+.ex-team {margin-top:8px;gap:13px 18px}
+.ex-team .ex-member {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px}
+.ex-member .pixel-portrait {width:40px;height:40px}
+.ex-info {display:grid;gap:3px}
+.ex-name strong {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-meter {display:grid;grid-template-columns:17px minmax(0,1fr) auto;gap:4px;align-items:center;font-size:11px;line-height:1.15;font-variant-numeric:tabular-nums;color:#9fe2c6}
+.ex-meter b {min-width:3ch;text-align:right}
+.ex-meter span {height:6px;background:#071221;border-radius:2px;overflow:hidden}
+.ex-meter i {display:block;height:100%;background:#62d7a3}
+.ex-meter.blue {color:#a4d5ff}
+.ex-meter.blue i {background:#79bbff}
+.ex-meter.red i {background:#ff8777}
+.ex-meter.gold i {background:#f8cb73}
+.ex-exp {color:var(--accent);font-size:.75rem;white-space:nowrap;font-weight:bold}
+.ex-condition {color:#ffb0aa;font-size:.76rem}
+.quest-ui .ex-town-return {
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;
+  margin:8px 0 0;border-color:#b4975f;color:#ffe1a3;background:linear-gradient(#3d3940,#262737);
+}
+.ex-tools {margin:0}
+.ex-tools button {margin:0;font-size:.88rem;justify-content:center;padding:6px;gap:5px}
+.ex-recover {background:#102536;border-color:#345967;padding:7px;gap:7px}
+.ex-tabs {display:flex;gap:6px}
+.ex-tabs button {flex:1 1 0;min-width:0;padding:6px 3px;min-height:42px;margin:0;font-size:.84rem}
+.quest-ui .ex-recover .ex-tabs [aria-pressed=true] {color:#abf7d6;border-color:#5ab391;background:#1b4746}
+.ex-recover [aria-pressed=true]::before {content:'✓ '}
+.quest-ui .ex-recover .auto-recovery {min-height:48px;margin:0;background:linear-gradient(#337667,#21524b);color:#e5fff3;border-color:#519987;font-size:1rem}
+.ex-dock {position:sticky;bottom:0;z-index:3;text-align:center;padding:10px 0 max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b1527 12px)}
+.ex-dock .primary {margin:2px 0 0;width:100%;min-height:50px;font-size:1.06rem;letter-spacing:.06em}
+.ex-dock small {display:block}
+.quest-ui .victory-screen {gap:10px;grid-template-columns:minmax(0,1fr);--result-panel:#15243c;--result-line:#3a506c}
+.quest-ui .victory-header {padding:12px;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:6px;background:linear-gradient(90deg,#0c182edd,#0c182e63),var(--scene) center/cover;image-rendering:pixelated}
+.quest-ui .victory-header p {font-size:1rem;color:#fff;grid-column:1/-1}
+.quest-ui .victory-header h2 {justify-content:flex-start;font-size:1.4rem;gap:0}
+.victory-header strong {font-size:.82rem;text-shadow:0 1px 3px #000}
+.victory-header h2::before,.victory-header h2::after {display:none}
+.ex-sheet {color:var(--text);background:#13223a;border:1px solid #617795;border-radius:14px;width:min(490px,100%);max-width:100%;max-height:90dvh;overscroll-behavior:contain;padding:0;box-shadow:0 14px 60px #030a18ac}
+.ex-sheet::backdrop {background:#040c1ccc;backdrop-filter:blur(2px)}
+body:has(.ex-sheet[open]) {overflow:hidden}
+.ex-sheet header,.ex-sheet footer {position:sticky;z-index:2;background:#182942;padding:10px 14px}
+.ex-sheet header {top:0;border-bottom:1px solid var(--line)}
+.ex-sheet h2 {font:700 1.1rem var(--serif)}
+.ex-sheet header button {width:40px;min-height:40px;font-size:1.35rem;padding:0;background:none;border:0}
+.ex-sheet footer {bottom:0;border-top:1px solid var(--line);padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.ex-sheet footer button {flex:1}
+.ex-sheet>.ex-stack {padding:14px}
+.ex-sheet button,.ex-sheet p,.ex-sheet .panel {margin:0}
+.ex-sheet .ex-line {font-size:.89rem;min-height:54px}
+.ex-sheet .ex-tabs button {font-size:.77rem;line-height:1.35}
+.ex-sheet .pixel-portrait {flex-shrink:0}
+.ex-sheet .victory-loot-groups {--result-panel:#112037;--result-ink:var(--text);--result-dim:var(--muted);--result-line:var(--line)}
+.ex-burner {display:inline-block;width:28px;height:32px;flex:none;background:currentColor;color:#ffda83;clip-path:polygon(40% 0,60% 0,60% 8%,46% 8%,46% 15%,60% 15%,60% 24%,40% 24%,40% 15%,32% 15%,32% 8%,40% 8%,40% 0,40% 32%,80% 32%,80% 40%,65% 40%,65% 47%,98% 47%,98% 64%,82% 64%,82% 75%,72% 75%,72% 90%,57% 90%,57% 82%,43% 82%,43% 90%,28% 90%,28% 75%,18% 75%,18% 64%,2% 64%,2% 47%,35% 47%,35% 40%,20% 40%,20% 32%,40% 32%);background:linear-gradient(currentColor 0 53%,#fff3c1 53% 60%,currentColor 60% 69%,#a96a48 69% 79%,currentColor 79%)}
+.ex-burner.encounter {color:#fe93ae}
+.ex-burner.element {color:#81dbfb}
+.ex-burner.status {color:#c79aff}
+@media(min-width:720px) {
+  .ex-team {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ex-prep {max-width:670px;margin:auto}
+  .journey-departure .atlas-destinations {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+  .ex-sheet {margin:auto 0 0;border-radius:14px 14px 0 0}
+  .ex-sheet>.ex-stack {padding:11px}
+  .ex-box {padding:9px 10px}
+  .ex-title h3 {font-size:.91rem}
+  .ex-team {gap:10px 12px}
+  .ex-stock span,.ex-member,.ex-slots button {font-size:.77rem}
+  .ex-slots button {gap:5px;padding:7px 5px}
+  .ex-slots .ex-note {font-size:.7rem}
+  .ex-member .pixel-portrait {width:34px;height:34px}
+  .ex-faces .ex-name {font-size:.69rem}
+  .ex-sheet .expedition-party {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:365px) {
+  .quest-ui .app:has(.journey-departure,.ex-prep,.ex-field,.victory-screen) {padding-inline:7px}
+  .ex-member .pixel-portrait {width:28px;height:28px}
+  .ex-team {gap:9px}
+  .ex-stock span,.ex-tools button,.ex-tabs button,.ex-title .ex-link {font-size:.72rem}
+  .ex-exp,.ex-faces .ex-name {font-size:.63rem}
+  .ex-stock .item-pixel-icon,.ex-tools .item-pixel-icon {zoom:.63}
+  .ex-burner {width:21px;height:25px}
+}
+@media(max-width:600px) {
+  .quest-ui .app:has(.ex-prep) .page-heading {min-height:92px;display:flex;flex-direction:row-reverse;align-items:end;justify-content:space-between;padding:10px}
+  .quest-ui .app:has(.ex-prep) .page-heading h1 {font-size:1.32rem;overflow-wrap:anywhere}
+  .quest-ui .app:has(.ex-prep) .page-heading .back {font-size:.78rem;flex-shrink:0}
+  .ex-prep.ex-stack,.ex-prep .ex-stack {gap:6px}
+  .ex-prep .ex-title .ex-link {min-height:32px}
+  .ex-prep .ex-faces {margin-top:3px}
+  .ex-slots button {min-height:69px}
+}
+
+/* Three current incense slots: a full-width guard on small screens. */
+@media (min-width: 640px) { .ex-slots-three { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 639px) { .ex-slots-three > :nth-child(3) { grid-column: 1 / -1; } }
+.ex-incense-tabs {flex-wrap:wrap}
+.ex-incense-tabs button {flex:1 1 29%}
+
+/* 勝利・踏破後だけ縦の余白を抑える。ドット絵とタップ領域は確保する。 */
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) {gap:6px}
+.quest-ui .victory-header {padding:8px 10px;gap:3px}
+.quest-ui .victory-header p {font-size:.9rem}
+.victory-header strong {font-size:.78rem}
+.victory-primary-actions {display:grid;gap:5px;min-width:0}
+.victory-primary-actions .panel {margin:0;padding:6px 10px}
+.victory-primary-actions .panel :is(h3,p) {margin:0}
+.victory-primary-actions .journey-exits {gap:5px}
+.victory-primary-actions .journey-exits button {min-height:72px;margin:0;padding:6px 4px;gap:3px;justify-content:center;line-height:1.3}
+.quest-ui .victory-primary-actions .ex-town-return {min-height:44px;margin:0;padding:6px 10px}
+.quest-ui .victory-primary-actions .primary {min-height:44px;margin:0;padding:6px 10px}
+.victory-screen .victory-rewards {padding:7px 9px}
+.victory-screen .victory-rewards-head {padding-bottom:3px}
+.victory-screen .victory-loot-groups {gap:4px}
+.victory-screen :is(.victory-loot-box,.victory-loot-detail) {padding:5px}
+.victory-screen .result-icon-grid {gap:5px;margin:4px 0}
+.victory-screen .result-icon-tile {padding:5px 3px;gap:3px}
+.victory-screen .result-item-icon {min-height:32px}
+.victory-screen .victory-loot-detail p {margin:2px 0}
+.victory-screen .victory-actions {gap:5px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .ex-recover {padding:5px;gap:5px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .ex-tabs button {min-height:44px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .auto-recovery {min-height:44px;padding:6px 10px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .ex-tools button {min-height:44px;padding:5px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .ex-box {padding:6px 8px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .ex-team {margin-top:4px;gap:6px 10px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) details.ex-box > summary {min-height:44px}
+.quest-ui .victory-screen .ex-dock {padding:5px 0 max(5px,env(safe-area-inset-bottom))}
+.quest-ui .victory-screen .ex-dock .primary {min-height:46px;padding:6px 12px}

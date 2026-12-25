@@ -1,6 +1,6 @@
 // Public world v4. Archive v3 unchanged so already-started expeditions can end
 // under their original rules. Real-world learning dates are not game-calendar dates.
-import { installWorldData } from './world-journey.js?v=astraea-1';
+import { installWorldData } from './world-journey.js?v=current-battle-2';
 
 // Archived v3 expeditions and existing seeded comparison scripts need stable labels/order,
 // not a live calendar master. Match the original CSV exactly.
@@ -95,7 +95,7 @@ function yearRoundEscorts(previous, nodes) {
 
 export function retireSeasonCalendar(previous) {
   if (!previous.worldEnemyRedesign || previous.worldRoutes?.nodes.length!==45) return previous;
-  const data={...previous,seasonCalendarRetired:true,previousEnemyRedesignWorld:previous,
+  const data={...previous,seasonCalendarRetired:true,...(!previous.currentBattleOnly ? {previousEnemyRedesignWorld:previous} : {}),
     monsters:new Map([...previous.monsters].map(([id,m])=>[id,{...m,dungeons:[...m.dungeons]}])),
     materials:new Map(previous.materials), rewardProfiles:{...previous.rewardProfiles},
     balance:{...previous.balance,enemy_action_counts:{...previous.balance.enemy_action_counts}},

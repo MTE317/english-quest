@@ -46,6 +46,10 @@ export function assertCurrentWorldProgress(data, game, run) {
       throw Error('この地図記録は現行ワールドマップに対応していません。');
     }
   }
+  if (data.currentBattleOnly && run?.worldVersion === 2 && run.worldLayout &&
+      run.worldEncounterRevision !== data.worldRoutes.encounterRevision) {
+    throw Error('この遠征はv5公開前の旧敵編成、または未対応の敵編成です。');
+  }
   if (run?.worldVersion === 1 || (run?.worldVersion === 2 && !run.worldLayout)) {
     throw Error('この遠征は廃止されたワールドマップの進行です。');
   }
@@ -54,6 +58,7 @@ export function assertCurrentWorldProgress(data, game, run) {
 /** 旧遠征の定義は帰還まで固定し、帰還後のみ新しい地図を使う。 */
 export function worldDataForRun(data, run) {
   assertCurrentWorldProgress(data, null, run);
+  if (data.currentBattleOnly) return enemyActionDataForRun(encounterStatsForRun(data,run),run);
   if(run?.worldLayout==='map1' && data.previousEnemyRedesignWorld && run.worldEncounterRevision!==data.worldRoutes.encounterRevision) {
     const previous=data.previousEnemyRedesignWorld;
     return worldDataForRun(data.encounterStatPreview

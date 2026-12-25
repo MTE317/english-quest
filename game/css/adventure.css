@@ -135,15 +135,7 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .recruit-fields { display: grid; grid-template-columns: 1.3fr 1fr .8fr; gap: 10px; }
 .recruit-fields label { min-width: 0; color: var(--muted); font-size: .9rem; }
 .job-note { margin: 4px 0 0; padding-top: 8px; color: #d7c69f; border-top: 1px solid var(--line); font-size: .88rem; }
-.party-roster { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
-.party-roster li,.party-roster button { margin: 0; }
-.roster-card { padding: 12px; height: 100%; background: linear-gradient(130deg,#22344a,#152238); }
-.roster-card .equipment-banner { border: 0; padding: 0; background: none; gap: 8px; }
-.roster-card .equipment-banner > div { min-width: 0; }
 .equipment-banner { background: linear-gradient(125deg,#2d3c50,#172438); }
-.equipment-portrait { border-radius: 6px; background: #142032; }
-.roster-resources { display: grid; gap: 5px; margin-top: 9px; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.roster-resources .meter { background: #0c1421; margin: 0; height: 5px; }
 .departure-plan { padding: clamp(13px,3vw,24px); }
 .expedition-party { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; padding: 8px; }
 .expedition-party .expedition-member { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 7px; background: #0f1d31; border: 1px solid var(--line); }
@@ -253,10 +245,6 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 @media (max-width: 430px) {
   .recruit-fields { grid-template-columns: minmax(0,1.3fr) minmax(0,.8fr); }
   .recruit-fields label:first-child { grid-column: 1 / -1; }
-  .party-roster { grid-template-columns: 1fr; }
-  .roster-card { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: center; gap: 10px; }
-  .roster-resources { margin: 0; }
-  .roster-card .equipment-portrait { flex-basis: 37px; height: 42px; font-size: 1.35rem; }
   .quest-ui .study-tabs button,.district-switch button { font-size: .83rem; }
 }
 @media (prefers-reduced-motion: reduce) {

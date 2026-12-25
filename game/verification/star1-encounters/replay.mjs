@@ -9,7 +9,7 @@ import { buyItem } from '../../js/town.js';
 import { afterBattle, chooseWorldBounty, flushPendingLoot, returnToTown, startNextBattle, startRun, travelWorldExit } from '../../js/dungeon.js';
 import { nextTurn, resolvePending, setPending } from '../../js/battle.js';
 
-const current = await loadLiveData();
+const current = await loadLiveData({legacyBattleFixtures:true});
 const meadow = 'map1_grassland', well = 'map1_well', road = 'map1_old_road';
 const paths = { [meadow]: 'left', [well]: 'forward', [road]: 'forward' };
 const runs = Number(process.argv[2] ?? 12);

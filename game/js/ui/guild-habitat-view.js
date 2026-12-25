@@ -1,10 +1,10 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=frostoria-2';
-import { regionName, worldNode } from '../world-journey.js?v=astraea-1';
+import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=dungeon-info-icons-1';
+import { regionName, worldNode } from '../world-journey.js?v=current-battle-2';
 import { enemySpriteUrl } from './enemy-sprite.js?v=style-d-2';
-import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=gear12-1';
+import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=dungeon-info-icons-1';
 import { monsterCatalogDetail } from './monster-catalog-view.js?v=style-d-2';
-import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=astraea-1';
+import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=current-battle-2';
 import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
@@ -18,8 +18,11 @@ function rewardRow(data, reward, onClaim, unit) {
         el('strong', {}, reward.label),
         el('small', {}, reward.current + '/' + reward.total + (reward.label === 'ボス初討伐' ? '' : unit))),
       el('progress', { max: reward.total, value: reward.current, 'aria-label': reward.label + 'の進捗' }),
-      el('div', { class: 'habitat-reward-items' }, Object.entries(reward.materials).map(([id, count]) =>
-        el('span', {}, (data.materials.get(id)?.name ?? id) + ' ×' + count))),
+      el('div', { class: 'habitat-reward-items' }, [
+        ...Object.entries(reward.materials).map(([id, count]) =>
+          el('span', {}, (data.materials.get(id)?.name ?? id) + ' ×' + count)),
+        ...(reward.gold ? [el('span', {}, yen(reward.gold))] : []),
+      ]),
       reward.key === EXPLORATION_REWARD ? el('p', { class: 'small' }, EXPLORATION_TEXT) : null),
     ready && onClaim
       ? el('button', { type: 'button', class: 'primary habitat-claim', 'aria-label': reward.label + 'の報酬を受け取る',
@@ -41,21 +44,22 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     const rows = rewardState.regions.get(Number(state.region));
     if (!rows) { render(regionPanel); return; }
     const region = state.region;
-    const ready = [...rows, ...(rewardState.world ? [rewardState.world] : [])].filter(r => r.complete && !r.claimed).length;
+    const ready = [...rows, ...[rewardState.world, rewardState.worldAll].filter(Boolean)].filter(r => r.complete && !r.claimed).length;
     const open = state.rewardMapOpen?.[region] ?? ready > 0;
     render(regionPanel, el('details', { class: 'habitat-reward-details', open,
       ontoggle: event => { (state.rewardMapOpen ??= {})[region] = event.currentTarget.open; } },
       el('summary', {}, el('strong', {}, regionName(data, region) + 'の調査報酬'),
         ready ? el('span', { class: 'habitat-reward-badge' }, '受取可能 ' + ready + '件') : null),
-      el('p', { class: 'small muted' }, '購入済みの生息情報で達成した地点が集計対象です。'),
+      el('p', { class: 'small muted' }, '購入済みのダンジョン情報で達成した地点が集計対象です。'),
       rewardGroup(data, rows, onClaim, regionName(data, region) + 'の達成報酬'),
-      rewardState.world ? rewardGroup(data, [rewardState.world], onClaim, '最初の5地域の達成報酬', '地域') : null));
+      rewardState.world ? rewardGroup(data, [rewardState.world], onClaim, '最初の5地域の達成報酬', '地域') : null,
+      rewardState.worldAll ? rewardGroup(data, [rewardState.worldAll], onClaim, '全20地域の達成報酬', '地域') : null));
   }
   const regionOf = offer => String(worldNode(data, offer.id)?.region ?? 1);
   const regions = [...new Set(offers.map(regionOf))].sort((a, b) => Number(a) - Number(b));
   const selected = offers.find(offer => offer.id === state.dungeon);
   if (!regions.includes(state.region)) state.region = selected ? regionOf(selected) : regions[0];
-  const dungeonSelect = el('select', { class: 'select', 'aria-label': '生息情報のダンジョン',
+  const dungeonSelect = el('select', { class: 'select', 'aria-label': 'ダンジョン情報のダンジョン',
     onchange: event => select(event.target.value) });
   const regionSelect = el('select', { class: 'select', 'aria-label': '調査する地域', onchange: event => {
     state.region = event.target.value; fillDungeons();
@@ -77,9 +81,10 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     const dropInfo = dropRefreshSiteInfo(data,id);
     if (!offer.purchased) {
       render(panel, heading, offer.price === null ? el('p', {}, '販売準備中です。')
-        : [el('p', {}, `買い切り ${yen(offer.price)}。生息情報・全階数・${dropInfo ? '入手装備の★と共通装備の内訳' : '討伐レシピの進捗'}を確認できます。未遭遇の敵は「？？？」で表示します。`),
+        : [el('p', {}, `買い切り ${yen(offer.price)}。生息モンスター・全階数・${dropInfo ? '入手装備の★・出やすい装備・付きやすい効果' : '討伐レシピの進捗'}を確認できます。未遭遇の敵は「？？？」で表示します。`),
+          rewardState.regions.size ? el('p', {class:'small muted'}, '全モンスター観測：' + yen(offer.price) + '／全図鑑完成：購入額の3〜5倍') : null,
           el('button', {type:'button', class:'primary', disabled:game.gold<offer.price, onclick:()=>onBuy(id)},
-            `生息情報を購入する（${yen(offer.price)}）`),
+            `ダンジョン情報を購入する（${yen(offer.price)}）`),
           game.gold<offer.price ? el('p', {class:'small error'}, '所持金が足りません。') : null]);
       return;
     }
@@ -111,17 +116,19 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
         })() : null));
     }));
     render(panel, heading,
-      el('p', {class:'habitat-summary'}, el('strong', {}, `全${floors}階`),
-        dropInfo ? null : el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
+      dropInfo ? null : el('p', {class:'habitat-summary'}, el('strong', {}, `全${floors}階`),
+        el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
       showSiteDropRates(dropInfo,data),
       el('p', {class:'small muted'}, data.seasonCalendarRetired ? '購入済み。出現を保証するものではありません。' : '購入済み。対象季節でも出現を保証するものではありません。'),
+      siteRewards && !Object.hasOwn(game.habitatPurchasePrices ?? {}, id)
+        ? el('p', {class:'small muted'}, '購入額の記録がない場合、現在の販売価格を報酬の基準にします。') : null,
       siteRewards ? rewardGroup(data, siteRewards, onClaim, 'ダンジョンの調査報酬', '種') : null,
       grid, details);
   };
   if (offers.length) fillDungeons();
   return el('section', {class:'panel guild-habitat','aria-labelledby':'guild-habitat-title'},
-    el('h3', {id:'guild-habitat-title'}, 'ダンジョンの生息情報'),
-    el('p', {class:'small muted'}, '発見したダンジョンの生息情報を購入できます。出会った敵は、場所を問わず一覧に反映されます。'),
+    el('h3', {id:'guild-habitat-title'}, 'ダンジョン情報'),
+    el('p', {class:'small muted'}, '発見済みのダンジョン情報を購入できます。出会った敵は、場所を問わず一覧に反映されます。'),
     offers.length ? [el('div', { class: 'guild-habitat-selectors' },
       el('label', {}, '調査する地域', regionSelect), el('label', {}, 'ダンジョン', dungeonSelect)), regionPanel, panel] : el('p',{},'購入できるダンジョンはまだありません。'));
 }

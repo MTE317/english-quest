@@ -75,25 +75,32 @@ test('出発時の能力版を維持し、旧版の遠征でも次の戦闘は�
 });
 
 test('武器、胴・頭・腕の不足を独立に補正。未装備は★1、上位装備の相殺なし', () => {
-  assert.deepEqual([1,2,3,4,undefined].map(star => weaponStarFactor(star,1)), [1,1,.02,.02,1]);
-  assert.equal(weaponStarFactor(3,undefined), .02);
+  assert.equal(weaponStarFactor(3,undefined), .45);
   assert.equal(weaponStarFactor(3,4), 1);
-  assert.equal(armorStarFactor(3), 4.5);
-  assert.equal(armorStarFactor(2,1,1,1), 1);
+  assert.equal(armorStarFactor(3), 1.8);
+  assert.equal(armorStarFactor(4), 3);
+  assert.equal(armorStarFactor(12), 4);
   assert.equal(armorStarFactor(3,2,4,3), 1);
-  assert.equal(armorStarFactor(3,1,3,3), 3 ** (1.2-1));
-  assert.equal(armorStarFactor(4,1,1,1), 4.5);
+  assert.equal(armorStarFactor(3,1,4,4), armorStarFactor(3,1,3,3));
+  assert.equal(armorStarFactor(5,undefined,5,5), armorStarFactor(5,1,5,5));
+  assert.equal(armorStarFactor(12,1,12,12), armorStarFactor(12,8,12,12));
   for (const star of [1,2,3,4,5]) {
     const enemy = makeEnemy(data, 'job_trial_v2_'+star, {boss:true,lv:star*10-5});
     assert.equal(enemy.gearGapStar, star > 1 ? star : undefined);
   }
 });
 
-test('防具の加重不足1までは等倍、全3部位が2★不足したときだけ最大補正', () => {
-  for (const body of [1,2,3]) for (const head of [1,2,3]) for (const arm of [1,2,3]) {
-    const gap = (3*(3-body) + (3-head) + (3-arm)) / 5;
-    const interpolated = 3 ** Math.max(0, gap - 1);
-    assert.equal(armorStarFactor(3,body,head,arm), gap === 2 ? 4.5 : interpolated);
+test('混在防具は胴60%・頭腕各20%で不足度を求め、各区間を幾何補間する', () => {
+  // ★5なら全125通りで不足0〜4を網羅する。実装とは別に対数の加重平均で検算。
+  const factors = [1, 1, 1.8, 3, 4];
+  for (let body=1; body<=5; body++) for (let head=1; head<=5; head++) for (let arm=1; arm<=5; arm++) {
+    const gap = 5 - (3*body + head + arm) / 5;
+    const lo = Math.floor(gap), hi = Math.ceil(gap);
+    const t = gap - lo;
+    const expected = Math.exp((1-t)*Math.log(factors[lo]) + t*Math.log(factors[hi]));
+    const actual = armorStarFactor(5,body,head,arm);
+    assert.ok(Math.abs(actual - expected) < 1e-12, [body,head,arm].join('/'));
+    if (gap<=1) assert.equal(actual,1);
   }
 });
 
@@ -120,7 +127,7 @@ test('闘技場の実戦で★1装備の通常攻撃と被弾に不足補正を�
   }
   const [outgoing,incoming] = exchange(1);
   assert.ok(outgoing > 100 && incoming > 100);
-  for (const [star,weapon,armor] of [[2,1,1],[3,.02,4.5],[4,.02,4.5]]) {
+  for (const [star,weapon,armor] of [[2,1,1],[3,.45,1.8],[4,.20,3],[5,.05,4],[12,.05,4]]) {
     const [dealt,taken] = exchange(star);
     assert.ok(Math.abs(dealt - outgoing*weapon) <= 1);
     assert.ok(Math.abs(taken - incoming*armor) <= (1+armor)/2);
@@ -142,12 +149,12 @@ test('不正な能力版や上書き項目を拒否する', () => {
   assert.throws(() => installEarlyEncounterBalance(clean), /配置別の敵能力版が不正/);
 });
 
-test('★1〜12の装備不足は2段階で頭打ち。範囲外は等倍', () => {
+test('★1〜12の装備不足は4段階で頭打ち。範囲外は等倍', () => {
   for (let star=1; star<=12; star++) {
     for (let gear=1; gear<=12; gear++) {
-      const gap = Math.max(0,Math.min(2,star-gear));
-      assert.equal(weaponStarFactor(star,gear), [1,1,.02][gap]);
-      assert.equal(armorStarFactor(star,gear,gear,gear), [1,1,4.5][gap]);
+      const gap = Math.max(0,Math.min(4,star-gear));
+      assert.equal(weaponStarFactor(star,gear), [1,1,.45,.20,.05][gap]);
+      assert.equal(armorStarFactor(star,gear,gear,gear), [1,1,1.8,3,4][gap]);
     }
   }
   for (const star of [undefined,null,0,2.5,13]) {
@@ -171,7 +178,7 @@ test('出発時に装備差の適用範囲を固定し、従来の★2〜3と旧
   }
 });
 
-test('未配置の★8〜12もダンジョンの配置★と闘技場の階級を参照する', () => {
+test('★8〜12もダンジョンの配置★と闘技場の階級を参照する', () => {
   for (let rank=8; rank<=12; rank++) {
     const dungeons = new Map(data.dungeons);
     dungeons.set('future',{...dungeons.get('map1_grassland'),rank});

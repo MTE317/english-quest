@@ -1,19 +1,19 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { gearAffixValue, gearDef } from '../character.js?v=gear12-1';
+import { gearAffixValue, gearDef } from '../character.js?v=retired-runtime-1';
 import { gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { equipmentBaseRows } from '../equipment-picker-model.js?v=gear12-1';
+import { equipmentBaseRows } from '../equipment-picker-model.js?v=retired-runtime-1';
 import { effectDisplay, effectLabel } from '../equipment-effects.js?v=rarity-release-1';
-import { enchantCost } from '../enchantment-roll.js?v=enchant-b-1';
-import { ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=gear12-1';
-import { focusCandidates, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=enchant-b-1';
+import { enchantCost } from '../enchantment-roll.js?v=alchemy-loot-1';
+import { ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=auto-1';
+import { focusCandidates, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=alchemy-loot-1';
 import { RARITY_FIRST_IDS } from '../rarity-first.js?v=ultimate-rarity-2';
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID } from '../rarity-items.js?v=affix-transfer-1';
 import {
   enchant, enchantFamilies, reroll, qualityCrystalBlockReason, singleSlotOptions, reenchantSlot,
   promotionQuote, promoteGearRarity, reforgeQuote, reforge, transferSourceBlockReason,
   transferableAffixKeys, affixTransferOptions, affixTransferQuote, transferAffix,
-} from '../workshop.js?v=crystal-reforge-1';
-import { equipmentAffixRating } from './equipment-effect-display.js?v=gear12-1';
+} from '../workshop.js?v=expedition-save-1';
+import { equipmentAffixRating } from './equipment-effect-display.js?v=retired-runtime-1';
 import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { spriteIcon } from './item-icons.js?v=affix-transfer-1';
 

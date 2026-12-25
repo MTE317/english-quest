@@ -2,7 +2,7 @@ import { danceFinish } from './job-effect-values.js';
 import { playerSupport } from './player-support-rules.js?v=player-support-1';
 import { playerReactions } from './player-reaction-rules.js';
 import { supportCureIds } from './skill-cure-targets.js';
-import { activeField, grantMasterEffect, passiveRules } from './job-combat.js?v=gear12-1';
+import { activeField, grantMasterEffect, passiveRules } from './job-combat.js?v=retired-runtime-1';
 
 export const supportRule=skill=>skill?.effect?.rules?.support_refresh;
 const passives=(data,m)=>m.skillRefreshVersion>=4?passiveRules(data,m).filter(p=>p.support_refresh):[];

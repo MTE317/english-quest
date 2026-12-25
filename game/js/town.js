@@ -1,9 +1,9 @@
-import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
+import { roundGold, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 // 町の基本：暦・各施設・取引。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { gearDef } from './character.js?v=gear12-1';
-import { addItem } from './loot.js?v=astraea-1';
+import { gearDef } from './character.js?v=retired-runtime-1';
+import { addItem } from './loot.js?v=expedition-save-1';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う
@@ -26,37 +26,27 @@ export function calendarOf(data, day) {
   };
 }
 
-/** 会費の段階：踏破したダンジョンのいちばん高い★（sim と同じ） */
-export function feeTier(data, game) {
-  const ranks = Object.keys(game.cleared ?? {}).map((id) => data.dungeons.get(id)?.rank ?? 1);
-  return Math.max(1, ...ranks);
-}
-/** 廃止済みランクAPI。旧検証からの呼び出しを受けても進行に影響しない。 */
-export function nextRankStatus() { return null; }
-
-// 旧呼び出し元との互換用。昇格・通知は発生しない。
-export function checkRankUp() { return []; }
-export function queueRankUpNotice(data, game) {
-  delete game.pendingRankUp;
-  delete game.pendingRankUpFrom;
-}
-
 // ---------------- 店 ----------------
-export const discount = () => 0;
-const priceWith = (data, game, p) => roundGold(data, p * (1 - discount(data, game)));
 
-/** 道具屋の品ぞろえ：販売元が店の全商品。現行の帰還の羽は調合限定。 */
+/** 道具屋の品ぞろえ：販売元が店の全商品。現行の帰還の羽は5,000Gで販売。 */
 export function itemShopStock(data, game) {
   return [...data.items.values()].filter((it) => it.source === '店' && it.price > 0
-    && (data.worldRoutes?.version !== 2 || it.effect !== 'return_town'))
-    .map((it) => ({ item: it, price: priceWith(data, game, it.price) }));
+    && (data.worldRoutes?.version !== 2 || it.effect !== 'return_town' || data.alchemyConsolidated))
+    .map((it) => ({ item: it, price: roundGold(data, it.price) }));
 }
+export const unlimitedShopItem = (data,id) => data.alchemyConsolidated===true && id==='return_feather';
 export function buyItem(data, game, itemId, count = 1) {
+  if(!Number.isSafeInteger(count)||count<1)throw Error('購入数が不正です');
   const e = itemShopStock(data, game).find((x) => x.item.id === itemId);
   if (!e) throw new Error('売っていない');
   const room = Math.min(count, Math.floor(game.gold / e.price));
   if (room <= 0) throw new Error('お金が足りない');
-  const left = addItem(game, itemId, room);
+  const left = unlimitedShopItem(data,itemId) ? 0 : addItem(game, itemId, room);
+  if(unlimitedShopItem(data,itemId)){
+    const total=(game.items[itemId]??0)+room;
+    if(!Number.isSafeInteger(total))throw Error('所持数が不正です');
+    game.items[itemId]=total;
+  }
   const bought = room - left;
   if (bought <= 0) throw new Error('これ以上持てない');
   game.gold -= bought * e.price;
@@ -103,6 +93,13 @@ export function parseMaterialNeed(data, text) {
     if (exact) {
       const count = Number(exact[2]);
       if (count < 1 || !Number.isSafeInteger(count)) throw new Error('素材数が不正です。');
+      const band = /^(mana|essence)_band_(\d+)_(\d+)$/.exec(exact[1]);
+      if (band) {
+        const [,kind,min,max]=band, lo=Number(min),hi=Number(max);
+        if(lo<1||hi<lo||hi>(kind==='mana'?12:5))throw Error('素材の等級が不正です。');
+        const label=kind==='mana'?'魔素 ★'+lo+'〜'+hi:'エッセンス 等級'+lo+'〜'+hi;
+        return { text:label+'（種類不問）',bandKind:kind,bandMin:lo,bandMax:hi,count };
+      }
       const anyBasic = /^basic_any_([1-7])$/.exec(exact[1]);
       if (anyBasic) return { text: '★' + anyBasic[1] + 'の基本素材（種類不問）', kind: 'common',
         exactBasicStar: Number(anyBasic[1]), count };
@@ -135,6 +132,11 @@ export function parseMaterialNeed(data, text) {
 export function matchesNeed(data, matId, need) {
   const mat = data.materials.get(matId);
   if (need.id) return Boolean(mat && matId === need.id);
+  if (need.bandKind) {
+    const grade=need.bandKind==='mana'?mat?.rank:mat?.essenceStage;
+    return mat?.kind===need.bandKind&&(need.bandKind==='mana'||mat.essenceGradeVersion===2)
+      &&grade>=need.bandMin&&grade<=need.bandMax;
+  }
   if (need.exactBasicStar) return Boolean(mat?.monsterMaterialV2 && mat.kind === 'common' && mat.rank === need.exactBasicStar);
   if (need.exactGradeV2) return Boolean(mat?.kind === 'essence' && mat.essenceGradeVersion === 2 && mat.essenceStage === need.exactGradeV2);
   if (need.exactStage) return Boolean(mat?.kind === 'essence' && mat.essenceStage === need.exactStage);

@@ -1,21 +1,23 @@
-import { installRegion } from './world-expansion.js?v=astraea-1';
+import { validateDungeonLootProfiles } from './dungeon-loot-profile.js';
+import { installRegion } from './world-expansion.js?v=current-battle-2';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
-import { installArenaJobs } from './arena-jobs.js?v=job-arena-2';
-import { installAlchemyV2 } from './alchemy-v2.js?v=gear12-1';
+import { installArenaJobs } from './arena-jobs.js?v=champion-combat-2';
+import { installChampionArena } from './arena-champions.js?v=champion-combat-2';
+import { installAlchemyV2 } from './alchemy-v2.js?v=expedition-save-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
-import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=frostoria-2';
-import { installStar1Encounters } from './world-star1-encounters.js?v=frostoria-2';
+import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=current-battle-2';
+import { installStar1Encounters } from './world-star1-encounters.js?v=current-battle-2';
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js?v=gear12-1';
 import { validateWeightRules } from './equipment-weight.js?v=gear12-1';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=gear12-1';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=gear12-1';
-import { validateDropRefresh } from './drop-refresh.js?v=gear12-1';
+import { validateDropRefresh, validateNamedDropBalance } from './drop-refresh.js?v=alchemy-loot-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=gear12-1';
-import { installDropRefreshIncense } from './drop-refresh-incense.js?v=gear12-1';
+import { installDropRefreshIncense } from './drop-refresh-incense.js?v=expedition-save-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=gear12-1';
-import { installStartingEquipment } from './starter-equipment.js?v=gear12-1';
-import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { installStartingEquipment } from './starter-equipment.js?v=retired-runtime-1';
+import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installSkillRefresh } from './skill-refresh.js';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';
@@ -25,7 +27,7 @@ import { installMaterialCraftRecipes } from './craft-access.js?v=gear12-1';
 import { installRecipeUnlocks } from './recipe-unlocks.js?v=gear12-1';
 import { installMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
 import { installEssenceData } from './essences.js?v=gear12-1';
-import { installWorldData } from './world-journey.js?v=astraea-1';
+import { installWorldData } from './world-journey.js?v=current-battle-2';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=gear12-1';
@@ -33,7 +35,7 @@ import { denominateGoldData } from './gold.js?v=skill-growth-2';
 // ゲームで使う data/ のファイルをまとめて読み、ID で引ける形にする。
 import { loadCsv, loadJson, loadOptional } from './data.js?v=skill-growth-2';
 import { toNumber, splitList } from './csv.js?v=skill-growth-2';
-import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-materials.js?v=gear12-1';
+import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-materials.js?v=auto-1';
 
 const EQUIPMENT_TRIAL_FILES = {
   star2EquipmentTrial: 'star2_equipment_trial.json',
@@ -144,7 +146,7 @@ const FILES = {
 };
 
 import { installMap1Crafting } from './map1-crafting.js?v=gear12-1';
-import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=frostoria-2';
+import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=current-battle-2';
 
 const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));
 
@@ -273,7 +275,7 @@ export function buildGameData(raw) {
     facilityRanks: raw.facilityRanks ?? [],
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
-  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, laterMaps, raw.currentWorldOnly), raw.monsterStats), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
+  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, laterMaps, raw.currentWorldOnly, raw.currentBattleOnly), raw.monsterStats), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
   installEquipmentRulebook(data, raw.equipmentRules);
   installCombatRulebook(data, raw.combatRules);
   data.legacyEquipmentAffixes = raw.legacyEquipmentAffixes;
@@ -323,7 +325,7 @@ export function buildGameData(raw) {
   installMaterialCraftRecipes(installMonsterMaterialDrops(world, raw.monsterMaterialDrops),raw.materialCraftRecipes);
   installRecipeUnlocks(world, raw.recipeUnlocks);
   installDropRefreshMaterials(world);
-  installDropRefreshIncense(world);
+  if (world.balance.alchemy_v2?.enabled !== true) installDropRefreshIncense(world);
   installAlchemyV2(world);
   if (world.balance.loot_refresh?.active === true && fullWorld && world.monsterMaterialDrops) {
     installDropRefreshLineup(world);
@@ -354,6 +356,10 @@ export function buildGameData(raw) {
     installRegion(current,raw.worldMap18,18);
     installRegion(current,raw.worldMap19,19);
     installRegion(current,raw.worldMap20,20);
+    if (current.currentBattleOnly) {
+      validateDungeonLootProfiles(current);
+      validateNamedDropBalance(current);
+    }
     return current;
   }
   return live;
@@ -489,7 +495,8 @@ function buildBattleData(raw) {
 }
 
 /** 両方のダンジョン定義を登録し、旧遠征の再開時だけ旧接続を参照できるようにする。 */
-function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWorldOnly = false) {
+function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWorldOnly = false, currentBattleOnly = false) {
+  if (currentBattleOnly) data.currentBattleOnly = true;
   if (currentWorldOnly) {
     if (!map1 || laterMaps.length !== 4) throw Error('現行ワールドマップのデータが揃っていません');
     data.currentWorldOnly = true;
@@ -502,7 +509,7 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWor
   }
   if (map1) {
     if (!currentWorldOnly) data.previousWorldRoutes = data.worldRoutes;
-    if (map1.previousEncounterNodes) {
+    if (!currentBattleOnly && map1.previousEncounterNodes) {
       // 同じダンジョンIDを引き継ぐため、旧遠征の表だけ別の辞書に保存する。
       const old = { ...data, dungeons: new Map(data.dungeons), dropTables: new Map(data.dropTables),
         dungeonFloors: [...data.dungeonFloors] };
@@ -529,8 +536,8 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWor
 
 const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false } = {}) {
-  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures]);
+export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false } = {}) {
+  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
       // 公開版は★1〜7の個別表と★8〜12の統合表。旧試遊は指定した範囲だけ読む。
@@ -602,14 +609,24 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         if (raw.worldEnemyRedesign) Object.assign(raw, Object.fromEntries(await Promise.all(
           Object.entries(LEGACY_OPTIONAL_EQUIPMENT_FILES).map(readMaster))));
       }
+      // v5導入時点で戦闘世代・装備世代・敵編成v4は公開済み。旧世代の辞書は明示比較のみ。
+      raw.currentBattleOnly = publishEquipment && !legacyBattleFixtures && !legacyWorldFixtures
+        && !legacyCalendarFixtures && !legacyEquipmentFixtures && !legacySkillFixtures
+        && raw.currentEquipmentOnly && raw.currentSkillCatalogOnly;
       // 旧ブラウザのキャッシュが残っていても互換性のないマスターを返さない。
       // 新しい敵データはファイル名で世代を固定する。
-      const arena = await loadJson('arena_job_bosses_v2.json');
+      const [arena, champions] = await Promise.all([loadJson('arena_job_bosses_v2.json'),loadJson('arena_champions_v2.json')]);
       const data = buildGameData(raw);
       if (calendarRetired && !legacyWorldFixtures && !legacyCalendarFixtures && !data.seasonCalendarRetired) {
         throw Error('季節廃止後の現行ワールドを構成できません');
       }
-      return validateEnemyActionCounts(installArenaJobs(data, arena.data));
+      if (raw.currentBattleOnly && (data.worldRoutes?.encounterRevision !== 'world-enemy-v4'
+        || data.combatRulebook?.activeGeneration !== 1 || data.combatRulebook.healing?.activeGeneration !== 1
+        || data.equipmentRules?.activeHandsGeneration !== 1 || data.equipmentRules?.activeAffixGeneration !== 2
+        || data.equipmentRules?.activeArmorGeneration !== 1 || data.balance.equipment_weight?.enabled !== true)) {
+        throw Error('現行の戦闘・装備規則を構成できません');
+      }
+      return validateEnemyActionCounts(installChampionArena(installArenaJobs(data, arena.data), champions.data));
     })();
     cached.set(cacheKey, loading);
     loading.catch(() => cached.delete(cacheKey));

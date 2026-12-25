@@ -4,7 +4,7 @@ import { skillRefreshJobGrades, skillRefreshVersion } from './skill-refresh.js';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { rarityFirstGear } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=gear12-1';
-import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=enchant-b-1';
+import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { design, equippedProficiency } from './f2.js';
 import { roleScore, skillProfile } from './recommendation-roles.js';
@@ -15,7 +15,7 @@ import { shieldRecommendationBonus, skillEquipmentBlock } from './skill-equipmen
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { accessoryEnhancementProfile, ceilEquipmentValue, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
   equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=rarity-release-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock, jobSkills } from './growth.js?v=gear12-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock, jobSkills } from './growth.js?v=retired-runtime-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;
@@ -182,7 +182,12 @@ export function gearEffects(gear, def = null, data = null, member = null) {
     out[runtimeKey] = (out[runtimeKey] ?? 0) + gearAffixValue(data, gear, def, member, key, value);
   }
   for (const source of [legacyEnchantTotals(gear), gearFixedEffects(data, gear, def, member)]) {
-    for (const [key, value] of Object.entries(source)) out[key] = (out[key] ?? 0) + equipmentEffectValue(key, value);
+    for (const [key, value] of Object.entries(source)) {
+      // The reviewed fixed identities use the canonical ID; combat still reads
+      // aggregate status resistance through its runtime alias. Legacy gear is unchanged.
+      const runtimeKey=gear.namedBalanceGeneration===1 && key==='ALL_STATUS_RES' ? 'STATUS_RES' : key;
+      out[runtimeKey] = (out[runtimeKey] ?? 0) + equipmentEffectValue(key, value);
+    }
   }
   return out;
 }

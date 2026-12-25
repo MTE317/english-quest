@@ -7,6 +7,7 @@ import { decodeSprite, measureSprite } from '../verification/enemy-style-d/png.m
 import { battleEnemyArt, enemySpriteUrl, monsterSpriteUrl } from '../js/ui/enemy-sprite.js';
 import { rareSpecies } from '../js/rare-species.js';
 import { catalogMonsters } from '../js/monster-catalog.js';
+import { CHAMPION_TIERS } from '../js/arena-champions.js';
 
 const read = name => JSON.parse(readFileSync(new URL('../../data/'+name+'.json',import.meta.url),'utf8'));
 const sizeByGrade = {normal:48, seasonal:48, rare:48, strong:64, midboss:64,
@@ -29,7 +30,9 @@ test('全地域の画像区分・図鑑・再登場先の戦闘表示・PNGの�
     for (const [id,m] of Object.entries(read('world_map'+region).enemies)) add(id,m.role);
   }
   for (const {id} of rareSpecies) add(id,'rare');
-  assert.deepEqual(new Set(catalogMonsters(data).map(m=>m.id).filter(id=>!id.startsWith('job_trial_'))), new Set(grades.keys()));
+  // 闘技場は job-arena-v2-art / champion-style-d で個別検査する。
+  const champions = new Set(CHAMPION_TIERS.map(tier=>tier.enemyId));
+  assert.deepEqual(new Set(catalogMonsters(data).map(m=>m.id).filter(id=>!id.startsWith('job_trial_') && !champions.has(id))), new Set(grades.keys()));
 
   const prior = globalThis.document;
   t.after(()=>{ if (prior===undefined) delete globalThis.document; else globalThis.document = prior; });

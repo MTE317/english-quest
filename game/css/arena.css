@@ -1,0 +1,31 @@
+.arena-menu { display:grid; gap:10px; padding-bottom:16px; }
+.arena-menu .section-tabs { margin:0; }
+.arena-menu .section-tabs button[aria-selected=true] { color:#ffe3a3; background:#2b3546; border-color:#9e8050; }
+.arena-panel,.arena-list { display:grid; gap:8px; }
+.arena-summary,.arena-tier { background:linear-gradient(145deg,#19273b,#111c2d); border:1px solid #3d4a60; border-radius:7px; }
+.arena-summary { padding:12px; }
+.arena-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.arena-heading h2,.arena-tier-title h3 { margin:0; }
+.arena-heading h2 { font-size:1.1rem; }
+.arena-count { color:#f5d58c; font-variant-numeric:tabular-nums; }
+.arena-summary progress { width:100%; height:8px; accent-color:#d4a757; margin:9px 0 5px; }
+.arena-summary p { margin:5px 0 0; line-height:1.45; }
+.arena-free { color:#a4bfaf; }
+.arena-tier { padding:10px; display:grid; grid-template-columns:40px minmax(0,1fr) auto; align-items:center; gap:10px; }
+.arena-tier-badge { border:1px solid #9b8150; background:#302b2c; color:#efce85; border-radius:5px; display:grid; place-content:center; text-align:center; height:48px; font-size:.72rem; line-height:1; gap:4px; }
+.arena-tier-badge strong { font-size:1.15rem; font-variant-numeric:tabular-nums; }
+.arena-tier-title { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.arena-tier-title h3 { font-size:1rem; }
+.arena-state { color:#c1d2e9; font-size:.72rem; white-space:nowrap; }
+.arena-tier-body p { margin:4px 0; }
+.arena-tier button { margin:0; min-width:76px; min-height:44px; padding:7px 10px; font-size:.85rem; }
+.arena-tier.is-cleared { border-color:#50765e; }
+.arena-tier.is-cleared .arena-state { color:#9cddb0; }
+.arena-tier.is-locked { background:#141d2d; }
+.arena-tier.is-locked .arena-tier-badge { color:#8492a8; background:#1c2534; border-color:#48566d; }
+.arena-tier.is-locked .arena-state { color:#9ba9bb; }
+@media(max-width:360px) { .arena-tier { gap:7px; padding:8px; grid-template-columns:34px minmax(0,1fr) auto; } .arena-tier button { min-width:64px; padding:6px; } }
+
+.arena-requirements { margin:4px 0; line-height:1.35; overflow-wrap:anywhere; }
+.arena-tier .arena-requirements p { margin:2px 0; }
+.arena-gate-met { color:#9cddb0; }

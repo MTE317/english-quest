@@ -21,10 +21,6 @@ export function sovereignMagicAction(unit,skill){
     : [...new Set(original)];
   return {elements:elements.length?elements:['none'],switched:elementSwitch(unit.sovereignLastMagic,override??current)};
 }
-export function sovereignDefense(target,element,passives,partyPassive=0){
-  const memory=target.sovereignLastMagic?.includes(element)?sovereignValue(passives,'historyResist'):0;
-  return {elementResist:memory,physicalCut:sovereignPhysical(element)?partyPassive+sovereignEffects(target,'sovereignPhysicalCut'):0};
-}
 export function sovereignSupportBlock(game,b,i,skill,target,ctx){
   const r=sovereignRule(skill);
   if(!r)return '';

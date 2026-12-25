@@ -80,16 +80,16 @@ test('出発時の世代を再開後も使用し、旧遠征の現物と固有�
   assert.ok(!excluded(rewards[1]));
 });
 
-test('精密探索香の選択肢と出発時の検証は、香の★の共通武器種に一致する', () => {
+test('精密探索香の選択肢と出発時の検証は、出発地点の★の共通武器種に一致する', () => {
   const game = fresh();
   for (const star of [1,2,3]) {
-    const rewardId = 'search_precise_'+star;
+    const rewardId = 'search_precise_g'+(star<=2?1:2);
     game.items[rewardId] = 1;
     const allowed = dropRefreshPool(data,star).filter(weapon).map(row=>row.kind);
     const choices = alchemySearchTargets(data,true,star).filter(([c])=>c==='weapon');
     assert.deepEqual(new Set(choices.map(([,k])=>k)),new Set(allowed));
     for (const kind of data.weaponTypes.keys()) {
-      const select = () => selectAlchemyExpedition(data,game,{rewardId,searchTarget:{category:'weapon',kind}});
+      const select = () => selectAlchemyExpedition(data,game,{rewardId,searchTarget:{category:'weapon',kind}},star);
       if (allowed.includes(kind)) assert.equal(select().search.multiplier,10);
       else assert.throws(select,/精密探索対象/);
       assert.equal(game.items[rewardId],1);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
-import {JOB_ARENA_TIERS,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,installArenaJobs,arenaBossRunAction,grantArenaJobs,arenaCleared} from '../js/arena-jobs.js';
+import {JOB_ARENA_TIERS,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,installArenaJobs,arenaBossRunAction,grantArenaJobs,settleJobArenaVictory,arenaCleared} from '../js/arena-jobs.js';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
 import {makeEnemy,createBattle,nextTurn,enemyStatusChance,elementMul,finishBattle,actionOptions,setPending,resolvePending} from '../js/battle.js';
 import {redesignChoices,advanceRedesignPhase} from '../js/enemy-actions-v2.js';
@@ -46,7 +46,7 @@ test('闘技場v2の5種族・弱点数・全状態異常の有効数と実戦�
     assert.equal(data.monsters.has('job_trial_'+(i+1)),false);
   }
   assert.equal(types.size,5);
-  assert.equal(catalogMonsters(data).filter(m=>m.arenaOnly).length,5);
+  assert.equal(catalogMonsters(data).filter(m=>m.arenaKind==='jobs').length,5);
 });
 
 test('闘技場v2ローダーは不完全な相性・旧プロファイル・重複種族・不正な予告を拒否する',()=>{
@@ -143,7 +143,7 @@ test('旧ボス途中の保存は損失なく戻し、確定済み勝利は旧�
   s=new GameSession({storage});assert.equal(arenaBossRunAction(s.run),'settle-battle');
   s.endBattle((g,r)=>{finishBattle(data,g,r.battle);recordMonsterDefeats(g,r.battle.enemies);});
   s=new GameSession({storage});assert.equal(arenaBossRunAction(s.run),'settle');
-  s.leaveDungeon(g=>{grantArenaJobs(data,g,t.id);recoverTownParty(data,g);});
+  s.leaveDungeon((g,r)=>{settleJobArenaVictory(data,g,r);recoverTownParty(data,g);});
   assert.ok(arenaCleared(s.game,t.id));assert.equal(s.game.catalog.defeats['job_trial_'+t.rank],1);
   assert.equal(s.game.catalog.defeats[t.enemyId],undefined);
   assert.deepEqual(grantArenaJobs(data,s.game,t.id),[]);

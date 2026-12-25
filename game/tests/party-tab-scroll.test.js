@@ -9,6 +9,19 @@ const end = source.indexOf('function jobAptitudeChart(', start);
 const allNodes = root => Array.isArray(root) ? root.flatMap(allNodes)
   : root && typeof root === 'object' ? [root, ...allNodes(root.children ?? [])] : [];
 
+test('仲間タブは一覧を経由せず先頭の仲間の習得・強化を開く', () => {
+  const calls = [];
+  const context = vm.createContext({
+    partyTab: 'storage',
+    renderPartyTabs: () => calls.push(context.partyTab),
+    showSkills: index => calls.push(index),
+  });
+  const entry = source.indexOf('function showParty(');
+  vm.runInContext(source.slice(entry, source.indexOf('function gearLabel(', entry)), context);
+  context.showParty();
+  assert.deepEqual(calls, ['members', 0]);
+});
+
 for (const active of ['skills', 'equipment', 'abilities']) {
   test(`${active}から各タブへ切り替えてもスクロール位置を保持する`, () => {
     const calls = [], focused = [];

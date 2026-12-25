@@ -1,4 +1,6 @@
-import { JOB_ARENA_TIERS, arenaJobsActive } from './arena-jobs.js?v=job-arena-2';
+import { manaPlan } from './mana.js?v=auto-1';
+import { samePayment } from './material-payment.js?v=auto-1';
+import { JOB_ARENA_TIERS, arenaJobsActive } from './arena-jobs.js?v=champion-combat-2';
 import { hasVisitedJob } from './ap.js?v=skill-growth-2';
 import { manaMaterialId, DROP_REFRESH_MAX_STAR } from './drop-refresh-materials.js?v=gear12-1';
 import { essenceGrade, essenceGradeId, essenceGradeNames } from './essence-grades.js?v=essence-refresh-1';
@@ -44,7 +46,8 @@ export function jobMaterials(data, game, member, jobId, choice = {}) {
     if (!Number.isSafeInteger(owned) || owned < 0) throw Error('転職素材の所持数が不正です。');
     return { id, name: data.materials.get(id).name, need, owned, enough: owned >= need };
   };
-  const mana = [row(manaMaterialId(rank), manaCount)];
+  const plan = manaPlan(game.storage.materials, rank, manaCount);
+  const mana = [{ ...row(plan.id, manaCount), available: plan.available, enough: !plan.missing }];
   for (let s = rank + 1; s <= DROP_REFRESH_MAX_STAR; s++) {
     const id = manaMaterialId(s);
     if (game.storage.materials[id]) mana.push(row(id, manaCount));
@@ -62,5 +65,11 @@ export function jobMaterials(data, game, member, jobId, choice = {}) {
     essences.find(e => e.id === (choice.essenceId ?? preferred.id)),
   ];
   if (selected.some(m => !m)) throw Error('転職に使う素材を選び直してください。');
-  return { mana, essences, selected, ready: selected.every(m => m.enough) };
+  // 上位代用は従来どおり明示した1種類だけ。自動選択は要求★を上限にする。
+  const [source, essence] = selected;
+  const manaPayment = source === mana[0] ? plan.payment : { [source.id]: manaCount };
+  if (choice.expectedManaPayment && !samePayment(manaPayment, choice.expectedManaPayment))
+    throw Error('魔素の消費内容が変わりました。もう一度確認してください。');
+  const costs = [...Object.entries(manaPayment).map(([id, need]) => row(id, need)), essence];
+  return { mana, essences, selected, manaPayment, costs, ready: selected.every(m => m.enough) };
 }

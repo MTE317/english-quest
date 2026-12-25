@@ -10,10 +10,9 @@ import {worldDestinationInfo} from '../js/world-journey.js';
 const data=await loadLiveData();
 const page=name=>readFileSync(new URL('../js/pages/'+name+'-page.js',import.meta.url),'utf8');
 
-test('仲間一覧に廃止された日付を参照する表示がなく、出発と出口の空の日数欄も描画しない',()=>{
+test('パーティー画面に廃止された日付を参照する表示がなく、出発と出口の空の日数欄も描画しない',()=>{
   assert.equal(data.seasonCalendarRetired,true);
   assert.doesNotMatch(page('party'),/\b(?:g|game)\.day\b|日目/);
-  assert.match(page('party'),/お金 \$\{g\.gold\}・所持品の装備/);
   assert.match(page('dungeon'),/detail \? el\('small', \{\}, detail\) : null/);
   assert.match(page('dungeon'),/detail \? el\('p', \{\}, detail\) : null/);
   for(const node of data.worldRoutes.nodes)assert.equal(worldDestinationInfo(data,node),node.pending?'未公開':'');
@@ -49,6 +48,11 @@ test('公開123地点の地図・出発画面・購入済み生息情報に季�
   for(const n of nodes){
     const rendered=guildHabitatView(data,g,undefined,{dungeon:n.id,region:String(n.region??1)},()=>{});
     assert.match(rendered.text,/購入済み。出現を保証するものではありません。/);
+    assert.match(rendered.text,/出やすい装備：.*エンチャント傾向.*主テーマ.+副テーマ.+/,n.id);
     assert.doesNotMatch(rendered.text,noSeason,n.id);
   }
+  g.habitatPurchases=[];
+  const n=nodes[0];
+  const locked=guildHabitatView(data,g,undefined,{dungeon:n.id,region:String(n.region??1)},()=>{});
+  assert.doesNotMatch(locked.text,/出やすい装備：|エンチャント傾向|共通装備の内訳/);
 });

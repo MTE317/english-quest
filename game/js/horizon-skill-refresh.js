@@ -1,7 +1,7 @@
 import { starChart, companionHp } from './job-effect-values.js';
 import {createBattleMpBudget,bindBattleMpBudget,deliverBattleMp,generationBudgetBlock} from './battle-mp-budget.js';
-import {maxHp,maxMp} from './character.js?v=gear12-1';
-import {grantMasterEffect,passiveRules,ruleNumber} from './job-combat.js?v=gear12-1';
+import {maxHp,maxMp} from './character.js?v=retired-runtime-1';
+import {grantMasterEffect,passiveRules,ruleNumber} from './job-combat.js?v=retired-runtime-1';
 import {usesSkillRefresh,skillRefreshVersion} from './skill-refresh.js';
 
 export const horizonRule=s=>s?.effect?.rules?.horizon;
