@@ -182,7 +182,12 @@ export function gearEffects(gear, def = null, data = null, member = null) {
     out[runtimeKey] = (out[runtimeKey] ?? 0) + gearAffixValue(data, gear, def, member, key, value);
   }
   for (const source of [legacyEnchantTotals(gear), gearFixedEffects(data, gear, def, member)]) {
-    for (const [key, value] of Object.entries(source)) out[key] = (out[key] ?? 0) + equipmentEffectValue(key, value);
+    for (const [key, value] of Object.entries(source)) {
+      // The reviewed fixed identities use the canonical ID; combat still reads
+      // aggregate status resistance through its runtime alias. Legacy gear is unchanged.
+      const runtimeKey=gear.namedBalanceGeneration===1 && key==='ALL_STATUS_RES' ? 'STATUS_RES' : key;
+      out[runtimeKey] = (out[runtimeKey] ?? 0) + equipmentEffectValue(key, value);
+    }
   }
   return out;
 }

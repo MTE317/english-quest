@@ -1,3 +1,4 @@
+import { BOUNTY_NAMED_EPIC_RATE } from '../named-drop-balance.js?v=named-balance-1';
 import { DUNGEON_LOOT_CATEGORIES, dungeonLootProfile, dungeonLootCategoryWeight, dungeonThemeLabel } from '../dungeon-loot-profile.js';
 import { dropMintDefinition } from '../drop-refresh-lineup.js?v=gear12-1';
 import { namedDropRate } from '../drop-refresh-named.js?v=gear12-1';
@@ -66,6 +67,7 @@ export function dropRefreshMonsterInfo(data, game, monster, dungeonId) {
     return {
       star,
       rareMinimum:ranked&&named.length>0,
+      ...(ranked&&role==='bounty'&&named.length?{bountyEpicRate:BOUNTY_NAMED_EPIC_RATE}:{}),
       bonusCommon:ranked&&named.length>0&&['boss','bounty'].includes(role),
       commonFallback:ranked&&role==='midboss'&&named.length>0&&rate<equipmentChance,
       extraNamed:Boolean(extra),
@@ -85,10 +87,10 @@ export function dropRefreshMonsterDropText(data, info) {
     return (data.materials.get(id)?.name ?? id) + quantity + '（' + fmtRate(chance) + '）';
   };
   const rates = info.role === 'normal' ? '（強敵個体は別）' : '';
-  const lines = info.rewards.map(({star,materials,named,steal,bonusCommon,rareMinimum,commonFallback,extraNamed}) =>
+  const lines = info.rewards.map(({star,materials,named,steal,bonusCommon,rareMinimum,commonFallback,extraNamed,bountyEpicRate}) =>
     `★${star}：${materials.map(displayMaterial).join('・')} ／ `
     + (named.length ? (extraNamed?'別枠・敵1体あたりの固有装備 ':'固有装備 ') + named.map(({name,rate}) => name + '（' + fmtRate(rate) + '）').join('・') : '共通装備')
-    + (rareMinimum ? '（レア以上）' : '') + (bonusCommon ? ' ＋ 共通装備1点' : '') + (commonFallback ? '（外れた場合は共通装備1点）' : '') + ' ／ 盗品候補：' + steal);
+    + (rareMinimum ? '（レア以上'+(bountyEpicRate?'・エピック以上'+fmtRate(bountyEpicRate):'')+'）' : '') + (bonusCommon ? ' ＋ 共通装備1点' : '') + (commonFallback ? '（外れた場合は共通装備1点）' : '') + ' ／ 盗品候補：' + steal);
   return [info.ordinary ? `通常戦：共通装備${info.ordinary[0]}〜${info.ordinary.at(-1)}点／ボス等の取り巻き：${fmtRate(info.equipmentChance)}` : `装備ドロップ：${fmtRate(info.equipmentChance)}${rates}`, ...lines,
     ...(info.battlePowder?['粉は戦闘単位で確定：通常1・強敵2・中ボス3・ボス/賞金首5（最も高い分類を1回）']:[]),
     ...(!lines.length ? ['魔素と装備の★は出現ダンジョンに対応します。'] : [])].join(' ／ ');
@@ -178,7 +180,7 @@ export function showSiteDropRates(info, data) {
     tendency ? el('p',{},'付与枠がある共通装備の最初の1枠のみ、'+fmtRate(tendency.chance)+'でテーマ抽選。両方の候補がある場合は主'+fmtRate(tendency.primaryShare)+'・副'+fmtRate(1-tendency.primaryShare)+'。片方に候補がなければもう一方、両方なければ通常抽選。固有装備・工房の再付与は対象外。') : null,
     info.rush?el('p',{},`連戦の追加報酬：中ボス戦 共通装備${info.rush.midboss}点／ボス戦 ${info.rush.boss}点。探索香が有効です。`):null,
     cfg&&ordinary?el('p',{},'ボス等の取り巻き：通常敵 '+fmtRate(cfg.equipmentChance.normal)+'・強敵 '+fmtRate(cfg.equipmentChance.strong)+'（敵別抽選）'):null,
-    cfg&&data&&rarityFirstActive(data)?el('p',{},'中ボス：固有抽選外れで共通装備。ボス・賞金首：共通装備に固有装備を追加抽選。'):null,
+    cfg&&data&&rarityFirstActive(data)?el('p',{},'中ボス：固有抽選外れで共通装備。ボス・賞金首：共通装備に固有装備を追加抽選。賞金首の固有装備はエピック以上'+fmtRate(BOUNTY_NAMED_EPIC_RATE)+'。'):null,
     powder?el('p',{},'エンチャント粉（戦闘単位・最上位分類1回）：通常 '+powder.normal+'／強敵 '+powder.strong+'／中ボス '+powder.midboss+'／ボス・賞金首 '+powder.bounty):null,
   ].filter(Boolean);
   return el('section',{class:'site-loot-card','aria-label':'戦利品傾向'},

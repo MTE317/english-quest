@@ -3,8 +3,8 @@
 // cause the same species to drop equipment at a different tier.
 import { armorAcquisitionDefinition, individualDefinition } from './individual-equipment.js?v=gear12-1';
 
-export const NAMED_DROP_GENERATION = 2;
-export const usesNamedRates = generation => generation === 1 || generation === 2;
+export const NAMED_DROP_GENERATION = 3;
+export const usesNamedRates = generation => generation === 1 || generation === 2 || generation === NAMED_DROP_GENERATION;
 export const NAMED_DROP_RATES = Object.freeze({
   normal: .05, strong: .10, seasonal: .20, midboss: .45, boss: .65, bounty: 1,
 });

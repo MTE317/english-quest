@@ -64,7 +64,7 @@ function detailView(data, game, {variants,source}) {
       section('基礎性能', el('dl', {class:'catalog-pairs'}, facts.map(({label,value}) =>
         el('div', {}, el('dt', {}, label), el('dd', {}, value)))),
         note(rarity+'・未強化・ランダム付与なし')),
-      section('固定効果', effects.length ? effects.map(effect => equipmentEffectLine(effect,{fixed:true})) : note('なし')),
+      section('固定効果', item.namedConcept ? note('用途：'+item.namedConcept) : null, effects.length ? effects.map(effect => equipmentEffectLine(effect,{fixed:true})) : note('なし')),
       section('入手先', item.unique ? source ? el('strong', {}, source) : note('モンスター図鑑でドロップ情報を解放すると表示されます。') : null,
         sites.length ? note(sites.join('・')) : !item.unique ? note('★'+item.star+'のダンジョン') : null));
   }
