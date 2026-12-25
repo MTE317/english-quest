@@ -300,12 +300,13 @@ function map1ExitChoices(routes, run) {
     })));
 }
 
-function settleFromButton(run, item = null) {
+function settleFromButton(run, item = null, { direct = false } = {}) {
   if (session.run !== run) return;
   try {
     const pack = summary(run);
     returnToTown(data, session, item);
-    showReturned(pack);
+    if (direct) location.replace('index.html');
+    else showReturned(pack);
   } catch (error) {
     alert(error.message);
   }
@@ -421,17 +422,18 @@ let useItems = loadSettings().fieldRecoveryItems !== false;
 
 function confirmReturn(run, id) {
   const free = !id;
+  const cleared = free && run.state === 'cleared';
   const pack = summary(run);
   const sheet = openSheet('町に帰りますか？');
   sheet.show([
-    el('p', {}, free ? '羽を使わずに帰還できます。' :
+    cleared ? null : el('p', {}, free ? '羽を使わずに帰還できます。' :
       `${data.items.get(id).name}を1個使います（残り${session.game.items[id] - 1}個）。この地点の攻略は途中で終了します。`),
     el('h3', {}, '持ち帰る戦利品'), el('strong', {}, pack.gold + ' G'),
     createLootIcons(data, pack, gearName, session.game),
-  ], [button('探索に戻る', sheet.close), button(free ? '無料で帰還' : '使って帰還', () => {
+  ], [button('探索に戻る', sheet.close), button(cleared ? '町へ戻る' : free ? '無料で帰還' : '使って帰還', () => {
     if (advancing || session.readOnly || run !== session.run || run.battle) return;
     sheet.close();
-    settleFromButton(run, id);
+    settleFromButton(run, id, { direct: cleared });
   }, { class: 'primary' })]);
 }
 
