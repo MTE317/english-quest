@@ -59,7 +59,6 @@
   display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;
   margin:8px 0 0;border-color:#b4975f;color:#ffe1a3;background:linear-gradient(#3d3940,#262737);
 }
-.ex-town-return small {border:1px solid #b4975f88;border-radius:5px;padding:2px 6px;font-size:.74rem;line-height:1.35}
 .ex-tools {margin:0}
 .ex-tools button {margin:0;font-size:.88rem;justify-content:center;padding:6px;gap:5px}
 .ex-recover {background:#102536;border-color:#345967;padding:7px;gap:7px}
@@ -136,3 +135,34 @@ body:has(.ex-sheet[open]) {overflow:hidden}
 /* Three current incense slots: a full-width guard on small screens. */
 @media (min-width: 640px) { .ex-slots-three { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media (max-width: 639px) { .ex-slots-three > :first-child { grid-column: 1 / -1; } }
+
+/* 勝利・踏破後だけ縦の余白を抑える。ドット絵とタップ領域は確保する。 */
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) {gap:6px}
+.quest-ui .victory-header {padding:8px 10px;gap:3px}
+.quest-ui .victory-header p {font-size:.9rem}
+.victory-header strong {font-size:.78rem}
+.victory-primary-actions {display:grid;gap:5px;min-width:0}
+.victory-primary-actions .panel {margin:0;padding:6px 10px}
+.victory-primary-actions .panel :is(h3,p) {margin:0}
+.victory-primary-actions .journey-exits {gap:5px}
+.victory-primary-actions .journey-exits button {min-height:72px;margin:0;padding:6px 4px;gap:3px;justify-content:center;line-height:1.3}
+.quest-ui .victory-primary-actions .ex-town-return {min-height:44px;margin:0;padding:6px 10px}
+.quest-ui .victory-primary-actions .primary {min-height:44px;margin:0;padding:6px 10px}
+.victory-screen .victory-rewards {padding:7px 9px}
+.victory-screen .victory-rewards-head {padding-bottom:3px}
+.victory-screen .victory-loot-groups {gap:4px}
+.victory-screen :is(.victory-loot-box,.victory-loot-detail) {padding:5px}
+.victory-screen .result-icon-grid {gap:5px;margin:4px 0}
+.victory-screen .result-icon-tile {padding:5px 3px;gap:3px}
+.victory-screen .result-item-icon {min-height:32px}
+.victory-screen .victory-loot-detail p {margin:2px 0}
+.victory-screen .victory-actions {gap:5px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .ex-recover {padding:5px;gap:5px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .ex-tabs button {min-height:44px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .auto-recovery {min-height:44px;padding:6px 10px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .ex-tools button {min-height:44px;padding:5px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .ex-box {padding:6px 8px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) .ex-team {margin-top:4px;gap:6px 10px}
+.quest-ui :is(.victory-screen,.ex-field.ex-cleared) details.ex-box > summary {min-height:44px}
+.quest-ui .victory-screen .ex-dock {padding:5px 0 max(5px,env(safe-area-inset-bottom))}
+.quest-ui .victory-screen .ex-dock .primary {min-height:46px;padding:6px 12px}
