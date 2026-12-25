@@ -1,3 +1,4 @@
+import {grantFixtureArenaJobs,markFixtureArenaGate} from '../job-arena/fixtures.mjs';
 // Paired STEP6 expeditions and arena job rewards. All runtime changes are process-local.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -48,7 +49,8 @@ const sites=live.worldRoutes.nodes.filter(s=>!s.pending&&live.dungeonFloors.some
 function arena(data,p,tier,seed,accuracy){
   const g=structuredClone(p.game);
   // Prerequisites are seeded as prior clears solely to isolate each tier; never grant its own jobs before combat.
-  for(const prior of JOB_ARENA_TIERS.slice(0,tier.rank-1))grantArenaJobs(data,g,prior.id);
+  for(const prior of JOB_ARENA_TIERS.slice(0,tier.rank-1))grantFixtureArenaJobs(data,g,prior.id);
+  markFixtureArenaGate(g,tier.id);
   assert(arenaCanChallenge(g,tier.id));
   const legal=new Set(availableJobs(data,g).map(x=>x.id));
   if(g.party.some(m=>!legal.has(m.job)))return {unobserved:true,reason:'snapshot jobs unavailable in this tier'};

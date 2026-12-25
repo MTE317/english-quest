@@ -1,8 +1,9 @@
+import {grantFixtureArenaJobs} from '../verification/job-arena/fixtures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
-import { JOB_ARENA_TIERS, grantArenaJobs } from '../js/arena-jobs.js';
+import { JOB_ARENA_TIERS } from '../js/arena-jobs.js';
 import { jobMaterials } from '../js/job-materials.js';
 import { changeJobAndRecommend, changeJob, jobChangeFee } from '../js/growth.js';
 import { GameSession } from '../js/save.js';
@@ -11,7 +12,7 @@ import { MemoryStorage } from './helpers.js';
 const data = await loadLiveData();
 const base = createNewGame(data, defaultPartySpecs(data));
 base.gold = 10000;
-for (const tier of JOB_ARENA_TIERS) grantArenaJobs(data, base, tier.id);
+for (const tier of JOB_ARENA_TIERS) grantFixtureArenaJobs(data, base, tier.id);
 const fresh = () => structuredClone(base);
 
 test('全42職の階級・素材・2系統を照合し、どちらを選んでも初回だけ徴収する', () => {

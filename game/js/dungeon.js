@@ -1,3 +1,4 @@
+import { queueArenaUnlockNotice } from './arena-jobs.js?v=inheritance-trial-1';
 import { addRareEncounter, rareSpeciesEnabled } from './rare-species.js';
 import { dropRefreshRole } from './drop-refresh.js?v=retired-runtime-1';
 import {activeEnemyConceptRevision} from './enemy-concepts.js';
@@ -932,6 +933,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
       game.cleared[run.dungeonId] = (game.cleared[run.dungeonId] ?? 0) + 1;
     }
     queueRecipeUnlockNotice(data, game, run.snapshot);
+    queueArenaUnlockNotice(data, game, run.snapshot);
   });
 }
 

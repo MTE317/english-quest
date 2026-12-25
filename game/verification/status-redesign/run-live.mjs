@@ -1,3 +1,4 @@
+import {grantFixtureArenaJobs} from '../job-arena/fixtures.mjs';
 // Run on the production branch, no experimental patches or runtime flags.
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
@@ -13,7 +14,7 @@ import {commonAffixV2Candidates,affixV2CommonBasis,affixV2Sample,effectFamily} f
 import {dropRefreshPool} from '../../js/drop-refresh.js';
 import {activeWorldEnemyCombatRules} from '../../js/dungeon.js';
 import {pinEnemyStatPreview,encounterStatsForRun} from '../../js/encounter-stat-preview.js';
-import {JOB_ARENA_TIERS,grantArenaJobs} from '../../js/arena-jobs.js';
+import {JOB_ARENA_TIERS} from '../../js/arena-jobs.js';
 import {applyEnemyConcepts} from '../../js/enemy-concepts.js';
 import {equipmentWeight} from '../../js/equipment-weight.js';
 import {reassessEnemyProfile, statusBaseRateFor, STATUS_URGENCY} from '../../js/status-balance.js';
@@ -174,7 +175,7 @@ if(mode==='battleB'||mode==='allSites'||mode==='earlyCure'){
   for(const e of s.foes)for(const a of (e.skillProfile?.skills??[]).flatMap(x=>x.ailments??(x.status?[{id:x.status,rate:x.statusRate}]:[])))tally[a.id]=(tally[a.id]??0)+a.rate;
   const id=Object.keys(tally).filter(x=>ids.includes(x)).sort((a,b)=>tally[b]-tally[a])[0]??'poison';
   for(const kit of (mode==='earlyCure'?['standard']:mode==='allSites'?['standard','resist']:['standard','resist','stun']))for(const accuracy of (mode==='earlyCure'?[requestedAccuracy]:mode==='allSites'?[.8,.95]:[.8]))for(let j=0;j<n;j++){
-   const g0=baseGame(s.star,s.role==='arena'?3:2);if(s.role==='arena')for(const prior of JOB_ARENA_TIERS.slice(0,s.star-1))grantArenaJobs(d,g0,prior.id);
+   const g0=baseGame(s.star,s.role==='arena'?3:2);if(s.role==='arena')for(const prior of JOB_ARENA_TIERS.slice(0,s.star-1))grantFixtureArenaJobs(d,g0,prior.id);
    const setup=specialized(g0,s.star,kit==='inflict'?'poison':kit==='stun'?'stun':id,kit==='stun'?'inflict':kit,true);
    const seed=seedFor('native',s.site,s.role,j,accuracy);
    for(const cure of (mode==='earlyCure'?[true,false]:[true])){const g=structuredClone(g0);

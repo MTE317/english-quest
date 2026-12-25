@@ -1,6 +1,6 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { alchemySearchTargets } from '../alchemy-v2.js?v=gear12-1';
-import { canUseWorldBountyLure, incenseSlot, useIncense } from '../dungeon.js?v=current-battle-2';
+import { canUseWorldBountyLure, incenseSlot, useIncense } from '../dungeon.js?v=inheritance-trial-1';
 import { button, note, openSheet } from './expedition-ui.js?v=current-battle-2';
 
 const slots = { reward: '探索・報酬', encounter: '遭遇調整', element: '属性耐性', status: '状態異常耐性' };

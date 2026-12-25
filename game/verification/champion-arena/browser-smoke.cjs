@@ -14,17 +14,47 @@ const key='englishQuest.save.v5';
       await page.getByText('先にパーティーを作ってください。',{exact:true}).waitFor({timeout:30000});
       const {gold}=await page.evaluate(async()=>{
         const [{loadGameData},{createNewGame,defaultPartySpecs},{GameSession},{loadLearningCatalog},{LearningStore}]=await Promise.all([
-          import('/game/js/gamedata.js?v=champion-arena-1'),import('/game/js/game-state.js?v=current-battle-2'),import('/game/js/save.js?v=current-cleanup-1'),import('/game/js/learning-catalog.js?v=battle-vocabulary-examples-2'),import('/game/js/storage.js?v=adventure-learning-1')]);
+          import('/game/js/gamedata.js?v=inheritance-trial-1'),import('/game/js/game-state.js?v=current-battle-2'),import('/game/js/save.js?v=current-cleanup-1'),import('/game/js/learning-catalog.js?v=battle-vocabulary-examples-2'),import('/game/js/storage.js?v=adventure-learning-1')]);
         const data=await loadGameData(),g=createNewGame(data,defaultPartySpecs(data));
-        const node=data.worldRoutes.nodes.find(n=>n.rank===1&&!n.pending&&n.fixedBattles?.[n.battles]?.boss);
-        g.cleared[node.id]=1;
+        // First render an untouched new player. The gate is added after verifying locked state.
         const s=new GameSession();if(!s.startNew(g))throw Error('fixture write failed');
         const lex=(await loadLearningCatalog()).lexicon,store=new LearningStore();
         for(const word of lex.words.slice(0,20))store.set(word.id,{s:2,d:5,last:1,due:2,correct:4,wrong:0,streak:4,stage:'learned'});
         return {gold:g.gold};
       });
-      await page.reload();await page.getByRole('tab',{name:'ジョブ解放',exact:true}).waitFor({timeout:30000});
+      await page.reload();await page.getByRole('tab',{name:'継承の試練',exact:true}).waitFor({timeout:30000});
       assert.equal(await page.locator('.arena-tier').count(),5);
+      assert.equal(await page.locator('.arena-tier button:not([disabled])').count(),0);
+      assert.match(await page.locator('.arena-tier').first().innerText(),/街道の井戸/);
+      await page.evaluate(key=>{
+        const saved=JSON.parse(localStorage.getItem(key));
+        saved.game.cleared.map1_well=1;
+        saved.game.pendingArenaUnlocks=['job_arena_1'];
+        localStorage.setItem(key,JSON.stringify(saved));
+      },key);
+      await page.goto(base+'/game/index.html');
+      await page.getByRole('dialog',{name:'継承の試練 解放！'}).waitFor({timeout:30000});
+      await page.getByRole('dialog',{name:'継承の試練 解放！'}).getByRole('button',{name:'閉じる',exact:true}).click();
+      await page.goto(base+'/game/challenge.html');
+      await page.getByRole('tab',{name:'継承の試練',exact:true}).waitFor({timeout:30000});
+      assert.equal(await page.locator('.arena-tier button:not([disabled])').count(),1);
+      const jobLayout=await page.evaluate(()=>({
+        fits:document.documentElement.scrollWidth<=innerWidth+1,
+        rows:[...document.querySelectorAll('.arena-tier')].every(n=>n.scrollWidth<=n.clientWidth+1),
+      }));
+      assert.ok(jobLayout.fits&&jobLayout.rows);
+      await page.locator('.arena-tier').first().getByRole('button',{name:'挑戦する'}).click();
+      await page.locator('.battle-screen').waitFor({timeout:20000});
+      await page.evaluate(key=>{
+        const saved=JSON.parse(localStorage.getItem(key));
+        saved.run.battle.enemies.forEach(e=>{e.hp=0;});saved.run.battle.result='win';
+        localStorage.setItem(key,JSON.stringify(saved));
+      },key);
+      await page.reload();
+      await page.getByText(/勝利！.*を解放しました。/).waitFor({timeout:30000});
+      assert.equal(await page.locator('.arena-tier.is-cleared').count(),1);
+      assert.equal(await page.locator('.arena-tier').nth(1).getByRole('button').isDisabled(),true);
+
       await page.getByRole('tab',{name:'覇者への挑戦',exact:true}).click();
       assert.equal(await page.locator('.arena-tier').count(),12);
       assert.equal(await page.locator('.arena-tier img').count(),0);

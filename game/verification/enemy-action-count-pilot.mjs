@@ -1,3 +1,4 @@
+import {grantFixtureArenaJobs} from './job-arena/fixtures.mjs';
 // 一次査定候補だけの小標本・同条件ペア比較。数値・報酬・配置は一切変更しない。
 // node game/verification/enemy-action-count-pilot.mjs [seeds=4]
 import assert from 'node:assert/strict';
@@ -7,7 +8,7 @@ import {fixture,profiles,spec,prepareBenchmarkEnemies} from './star-winrate/meas
 import {makeEnemy,createBattle,nextTurn,prepareQuizAction,actionOptions,setPending,resolvePending,targetKind} from '../js/battle.js';
 import {activeWorldEnemyCombatRules} from '../js/dungeon.js';
 import {pinEnemyStatPreview,encounterStatsForRun} from '../js/encounter-stat-preview.js';
-import {JOB_ARENA_TIERS,grantArenaJobs} from '../js/arena-jobs.js';
+import {JOB_ARENA_TIERS} from '../js/arena-jobs.js';
 import {chooseAction,rngFor} from '../../sim/balance.mjs';
 
 const n=Number(process.argv[2]??4);
@@ -24,7 +25,7 @@ function template(star,stage,arena){
     const p=profiles.find(p=>p.star===star&&p.id===stage);
     assert(p,'fixture missing '+key);
     const {game}=fixture(d,p,{supplies:'shop'});
-    if(arena)for(const tier of JOB_ARENA_TIERS.slice(0,star-1))grantArenaJobs(d,game,tier.id);
+    if(arena)for(const tier of JOB_ARENA_TIERS.slice(0,star-1))grantFixtureArenaJobs(d,game,tier.id);
     cache.set(key,game);
   }
   return structuredClone(cache.get(key));

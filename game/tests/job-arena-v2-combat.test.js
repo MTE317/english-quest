@@ -143,7 +143,7 @@ test('旧ボス途中の保存は損失なく戻し、確定済み勝利は旧�
   s=new GameSession({storage});assert.equal(arenaBossRunAction(s.run),'settle-battle');
   s.endBattle((g,r)=>{finishBattle(data,g,r.battle);recordMonsterDefeats(g,r.battle.enemies);});
   s=new GameSession({storage});assert.equal(arenaBossRunAction(s.run),'settle');
-  s.leaveDungeon(g=>{grantArenaJobs(data,g,t.id);recoverTownParty(data,g);});
+  s.leaveDungeon((g,r)=>{grantArenaJobs(data,g,t.id,{settledRun:r});recoverTownParty(data,g);});
   assert.ok(arenaCleared(s.game,t.id));assert.equal(s.game.catalog.defeats['job_trial_'+t.rank],1);
   assert.equal(s.game.catalog.defeats[t.enemyId],undefined);
   assert.deepEqual(grantArenaJobs(data,s.game,t.id),[]);

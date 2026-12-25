@@ -1,10 +1,11 @@
+import {grantFixtureArenaJobs} from '../verification/job-arena/fixtures.mjs';
 import { supplyJobMaterials } from '../verification/job-material-fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { changeJob, learnAndEquipSkill, skillWeaponBlock } from '../js/growth.js';
-import { JOB_ARENA_TIERS, grantArenaJobs } from '../js/arena-jobs.js';
+import { JOB_ARENA_TIERS } from '../js/arena-jobs.js';
 import { makeGear, equipRecommended, computeStats, equipmentAttackPreview, SLOTS } from '../js/character.js';
 import { JOB_ROLES, skillProfile, roleScore } from '../js/recommendation-roles.js';
 import { AFFIX_V2 } from '../js/affix-rulebook-v2.js';
@@ -13,7 +14,7 @@ const data=await loadLiveData();
 function fixture(job) {
   const game=createNewGame(data,defaultPartySpecs(data));
   game.gold=1e6;
-  for(const tier of JOB_ARENA_TIERS) grantArenaJobs(data,game,tier.id);
+  for(const tier of JOB_ARENA_TIERS) grantFixtureArenaJobs(data,game,tier.id);
   const member=game.party[0];
   member.lv=55;
   member.ap=500;

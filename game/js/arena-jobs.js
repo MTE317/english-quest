@@ -2,6 +2,14 @@
 // 保存・報酬のプロトコルとは独立した敵データの改訂番号。
 export const JOB_ARENA_VERSION = 1;
 export const JOB_ARENA_BOSS_VERSION = 2;
+export const JOB_ARENA_NAME = '継承の試練';
+const gates = [
+  ['map1_well','map1_well_keeper'],
+  ['map2_stoneguard_pass','map2_pass_grondel'],
+  ['map2_forest_king_gate','map2_gate_sylvan'],
+  ['map3_ocean_palace','map3_palace_neptos'],
+  ['map1_castle','map1_castle_lord'],
+];
 const groups = [
   ['paladin','berserker','samurai','gladiator','warrior_monk','elementalist','shrine_maiden','dancer','apothecary'],
   ['dark_knight','ninja','assassin','dragoon','gunner','spellblade','witch','strategist','cook'],
@@ -12,17 +20,31 @@ const groups = [
 export const JOB_ARENA_TIERS = Object.freeze(groups.map((jobs,i)=>Object.freeze({
   id: 'job_arena_'+(i+1), rank:i+1, name:'★'+(i+1)+'級',
   recommendedLevel:5+10*i, jobs:Object.freeze(jobs), enemyId:'job_trial_v2_'+(i+1),
+  gateSiteId:gates[i][0],gateBossId:gates[i][1],
 })));
 export function arenaJobsActive(data) { return data.arenaJobProgression === true; }
 export function arenaTier(id) { return JOB_ARENA_TIERS.find(t=>t.id===id); }
 export function arenaCleared(game,id) { return game.jobArenaClears?.[id]>0; }
-export function arenaCanChallenge(game,id) {
+export function arenaGateStatus(game,id) {
   const tier=arenaTier(id);
-  return Boolean(tier&&(tier.rank===1||arenaCleared(game,JOB_ARENA_TIERS[tier.rank-2].id)));
+  if(!tier)return null;
+  const cleared=arenaCleared(game,id);
+  const bossDefeated=Number(game.cleared?.[tier.gateSiteId]??0)>0;
+  const previousCleared=tier.rank===1||arenaCleared(game,JOB_ARENA_TIERS[tier.rank-2].id);
+  return {cleared,bossDefeated,previousCleared,available:cleared||(bossDefeated&&previousCleared)};
 }
-export function grantArenaJobs(data,game,id) {
+export function arenaCanChallenge(game,id) {
+  return arenaGateStatus(game,id)?.available===true;
+}
+// 同一遠征の確定勝利に限り、条件追加前に開始済みの挑戦もそのまま精算する。
+function settledJobArenaRun(run,id) {
+  return run?.challenge==='arena'&&run.jobArenaVersion===JOB_ARENA_VERSION&&run.championArenaVersion==null
+    &&run.arenaTier===id&&run.battlesDone===1&&!run.battle&&['keep','settle'].includes(arenaBossRunAction(run));
+}
+export function grantArenaJobs(data,game,id,{settledRun=null}={}) {
   const tier=arenaTier(id);
-  if(!arenaJobsActive(data)||!tier||!arenaCanChallenge(game,id))throw Error('この階級には挑戦できません。');
+  if(!arenaJobsActive(data)||!tier||(!arenaCanChallenge(game,id)&&
+    !(arenaGateStatus(game,id).previousCleared&&settledJobArenaRun(settledRun,id))))throw Error('この階級には挑戦できません。');
   if(arenaCleared(game,id))return [];
   if(tier.jobs.some(j=>!data.jobsById.has(j)||data.jobsById.get(j).skillsReady===false))throw Error('ジョブ報酬の設定が不正です。');
   const opened=new Set(game.unlockedJobs??[]);
@@ -30,6 +52,20 @@ export function grantArenaJobs(data,game,id) {
   game.unlockedJobs=[...new Set([...opened,...tier.jobs])];
   (game.jobArenaClears??={})[id]=1;
   return newly;
+}
+// 帰還確定時の差分だけを通知対象とする。既存セーブの読込で通知を大量に出さない。
+export function newlyAvailableArenaTiers(game,before) {
+  if(!before)return [];
+  return JOB_ARENA_TIERS.filter(t=>!arenaCleared(game,t.id)&&arenaCanChallenge(game,t.id)&&!arenaCanChallenge(before,t.id));
+}
+export function queueArenaUnlockNotice(data,game,before) {
+  if(!arenaJobsActive(data))return;
+  const added=newlyAvailableArenaTiers(game,before).map(t=>t.id);
+  if(added.length)game.pendingArenaUnlocks=[...new Set([...(Array.isArray(game.pendingArenaUnlocks)?game.pendingArenaUnlocks:[]),...added])];
+}
+export function pendingArenaUnlockTiers(game) {
+  const pending=Array.isArray(game?.pendingArenaUnlocks)?game.pendingArenaUnlocks:[];
+  return JOB_ARENA_TIERS.filter(t=>pending.includes(t.id)&&!arenaCleared(game,t.id)&&arenaCanChallenge(game,t.id));
 }
 export function migrateArenaJobs(data,game) {
   if(!arenaJobsActive(data))return;
@@ -123,6 +159,12 @@ export function validateArenaBoss(data,row,tier){
 }
 
 export function installArenaJobs(data, config) {
+  for(const tier of JOB_ARENA_TIERS){
+    const site=data.worldRoutes?.nodes.find(n=>n.id===tier.gateSiteId);
+    if(!site||site.pending||site.rank!==tier.rank||site.bossId!==tier.gateBossId||
+      site.fixedBattles?.[site.battles]?.boss!==tier.gateBossId||!data.monsters.has(tier.gateBossId))
+      throw Error('闘技場の指定ボス解放条件が不正です：'+tier.id);
+  }
   const ids=JOB_ARENA_TIERS.flatMap(t=>t.jobs);
   const additional=data.jobs.filter(j=>j.tier!=='base'&&j.skillsReady!==false).map(j=>j.id);
   if(ids.length!==42||new Set(ids).size!==42||additional.length!==42||additional.some(id=>!ids.includes(id)))

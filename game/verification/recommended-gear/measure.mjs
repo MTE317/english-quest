@@ -1,3 +1,4 @@
+import {grantFixtureArenaJobs} from '../job-arena/fixtures.mjs';
 import { supplyJobMaterials } from '../job-material-fixture.mjs';
 // Run from the repository root. Set CHARACTER to the baseline checkout's game/js/character.js.
 import assert from 'node:assert/strict';
@@ -7,7 +8,7 @@ import {formations,prepareBenchmarkEnemies,spec} from '../star-winrate/measure.m
 import {rngFor,chooseAction} from '../../../sim/balance.mjs';
 import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {changeJob,learnBlock,learnAndEquipSkill,jobSkills,skillWeaponBlock,upgradeSkill,upgradeSkillBlock} from '../../js/growth.js';
-import {JOB_ARENA_TIERS,grantArenaJobs} from '../../js/arena-jobs.js';
+import {JOB_ARENA_TIERS} from '../../js/arena-jobs.js';
 import {canEquip,gearDef,maxHp,maxMp} from '../../js/character.js';
 import {equipmentWeight} from '../../js/equipment-weight.js';
 import {rollBattleLoot} from '../../js/loot.js';
@@ -58,7 +59,7 @@ assert(fixtures.length);
 function setup(ids,index) {
   const g=createNewGame(d,defaultPartySpecs(d));
   g.gold=1e6;
-  for(const tier of JOB_ARENA_TIERS.slice(0,star-1))grantArenaJobs(d,g,tier.id);
+  for(const tier of JOB_ARENA_TIERS.slice(0,star-1))grantFixtureArenaJobs(d,g,tier.id);
   for(const [i,m] of g.party.entries()){
     m.lv=star*10-(index%2?2:5);
     m.ap=spec.ap[star-1][2];

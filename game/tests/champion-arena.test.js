@@ -53,9 +53,11 @@ test('全12階級は地域の最終ボスのみで独立解放、ジョブ解放
   }
   assert.equal(g.unlockedJobs.length,jobCount);assert.ok(g.gold>gold);
   assert.equal(arenaCanChallenge(g,JOB_ARENA_TIERS[1].id),false);
+  g.cleared[JOB_ARENA_TIERS[0].gateSiteId]=1;
   grantArenaJobs(data,g,JOB_ARENA_TIERS[0].id);
   normalizeGame(data,g);
   assert.equal(Object.keys(g.championArenaClears).length,12);
+  g.cleared[JOB_ARENA_TIERS[1].gateSiteId]=1;
   assert.ok(arenaCanChallenge(g,JOB_ARENA_TIERS[1].id));
 });
 

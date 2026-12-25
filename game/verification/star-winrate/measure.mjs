@@ -1,3 +1,4 @@
+import {grantFixtureArenaJobs} from '../job-arena/fixtures.mjs';
 import { supplyJobMaterials } from '../job-material-fixture.mjs';
 // Verification only. Never imported by browser gameplay.
 import assert from 'node:assert/strict';
@@ -23,7 +24,7 @@ import {makeEncounter,makeWorldBountyOffer} from '../../js/encounter.js';
 import {createBattle,nextTurn,prepareQuizAction,actionOptions,setPending,resolvePending,finishBattle,battleRewards,targetKind} from '../../js/battle.js';
 import {applyEnemyTacticsForRun} from '../../js/enemy-tactics-rollout.js';
 import {activeWorldEnemyCombatRules,applyScopedBossBasicAttacks,recoverAfterBattle} from '../../js/dungeon.js';
-import {JOB_ARENA_TIERS,grantArenaJobs} from '../../js/arena-jobs.js';
+import {JOB_ARENA_TIERS} from '../../js/arena-jobs.js';
 import {chooseAction,prepareNextBattle,rngFor} from '../../../sim/balance.mjs';
 
 export const spec=JSON.parse(readFileSync(new URL('spec.json',import.meta.url),'utf8'));
@@ -115,7 +116,7 @@ export function fixture(d,p,{fixedGrowth=false,supplies="shop"}={}){
   const specs = defaultPartySpecs(d).map((member, i) => ({ ...member, job: spec.jobs[i] }));
   const g = createNewGame(d, specs.map((m,i)=>d.jobsById.get(m.job)?.tier==='base'?m:defaultPartySpecs(d)[i]));
   if(specs.some((s,i)=>s.job!==g.party[i].job)){
-    for(const tier of JOB_ARENA_TIERS)grantArenaJobs(d,g,tier.id);
+    for(const tier of JOB_ARENA_TIERS)grantFixtureArenaJobs(d,g,tier.id);
     for(const [i,s] of specs.entries())if(s.job!==g.party[i].job){
       g.party[i].equip=Object.fromEntries(Object.keys(g.party[i].equip).map(slot=>[slot,null]));
       supplyJobMaterials(d,g,i,s.job);

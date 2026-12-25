@@ -1,3 +1,4 @@
+import {grantFixtureArenaJobs} from './job-arena/fixtures.mjs';
 // 個別コンセプト改訂前後の小標本・同一seed比較。正式な難易度査定ではない。
 // node game/verification/enemy-concepts-pilot.mjs [seeds=4]
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import {makeEnemy,createBattle,nextTurn,prepareQuizAction,actionOptions,setPendi
 import {activeWorldEnemyCombatRules} from '../js/dungeon.js';
 import {applyEnemyConcepts} from '../js/enemy-concepts.js';
 import {pinEnemyStatPreview,encounterStatsForRun} from '../js/encounter-stat-preview.js';
-import {JOB_ARENA_TIERS,grantArenaJobs} from '../js/arena-jobs.js';
+import {JOB_ARENA_TIERS} from '../js/arena-jobs.js';
 import {chooseAction,rngFor} from '../../sim/balance.mjs';
 
 const n=Number(process.argv[2]??4);
@@ -30,7 +31,7 @@ function template(star,stage,arena){
     const p=profiles.find(p=>p.star===star&&p.id===stage);
     assert(p,'fixture missing '+key);
     const {game}=fixture(d,p,{supplies:'shop'});
-    if(arena)for(const tier of JOB_ARENA_TIERS.slice(0,star-1))grantArenaJobs(d,game,tier.id);
+    if(arena)for(const tier of JOB_ARENA_TIERS.slice(0,star-1))grantFixtureArenaJobs(d,game,tier.id);
     cache.set(key,game);
   }
   return structuredClone(cache.get(key));

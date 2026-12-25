@@ -1,8 +1,8 @@
 import { installRegion } from './world-expansion.js?v=current-battle-2';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
-import { installArenaJobs } from './arena-jobs.js?v=champion-arena-1';
-import { installChampionArena } from './arena-champions.js?v=champion-arena-1';
+import { installArenaJobs } from './arena-jobs.js?v=inheritance-trial-1';
+import { installChampionArena } from './arena-champions.js?v=inheritance-trial-1';
 import { installAlchemyV2 } from './alchemy-v2.js?v=gear12-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
 import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=current-battle-2';

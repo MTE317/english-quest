@@ -1,3 +1,4 @@
+import {grantFixtureArenaJobs,markFixtureArenaGate} from '../job-arena/fixtures.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadLiveData } from '../difficulty-design/live-data.mjs';
@@ -26,8 +27,9 @@ function trial(p,tier,seed,revision){
   if(g.jobArenaClears?.[tier.id])return null;
   if(!naturallyOpen && scope==='native-open')return null;
   if(!naturallyOpen){
-    for(const prior of JOB_ARENA_TIERS.slice(0,tier.rank-1))grantArenaJobs(data,g,prior.id);
+    for(const prior of JOB_ARENA_TIERS.slice(0,tier.rank-1))grantFixtureArenaJobs(data,g,prior.id);
   }
+  markFixtureArenaGate(g,tier.id);
   assert(arenaCanChallenge(g,tier.id));
   const legal=new Set(availableJobs(data,g).map(j=>j.id));
   if(g.party.some(m=>!legal.has(m.job)))return null;

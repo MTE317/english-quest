@@ -1,3 +1,4 @@
+import {grantFixtureArenaJobs} from '../job-arena/fixtures.mjs';
 import assert from 'node:assert/strict';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {liveStats} from '../difficulty-step6/profiles.mjs';
@@ -7,7 +8,7 @@ import {activeWorldEnemyCombatRules} from '../../js/dungeon.js';
 import {createBattle,makeEnemy,battleRewards} from '../../js/battle.js';
 import {applyEnemyConcepts} from '../../js/enemy-concepts.js';
 import {horizonAllowance} from '../../js/horizon-skill-refresh.js';
-import {JOB_ARENA_TIERS,grantArenaJobs} from '../../js/arena-jobs.js';
+import {JOB_ARENA_TIERS} from '../../js/arena-jobs.js';
 import {maxHp,maxMp,canEquip,gearDef,equipmentRequiredLevel} from '../../js/character.js';
 import {equipmentWeight} from '../../js/equipment-weight.js';
 import {runBattle,seedFor} from '../difficulty-step5/replay-combat.mjs';
@@ -99,7 +100,7 @@ for(const [idx,b] of targets.entries()){
       console.log(JSON.stringify({kind:'ineligible',star,role,site:node.id,idx,tag,lv,tier,quality})); continue;
     }
     const witness=fixtureFor(lv,tier,swap,quality);
-    if(role==='arena')for(const t of JOB_ARENA_TIERS.slice(0,star-1))grantArenaJobs(d,witness,t.id);
+    if(role==='arena')for(const t of JOB_ARENA_TIERS.slice(0,star-1))grantFixtureArenaJobs(d,witness,t.id);
     const summary=Object.fromEntries(variants.map(([x])=>[x,{n:0,wins:0,blocked:0,timeouts:0,questions:[],hp:[],mp:[],ko:[],enemyActions:[],guards:[],items:[]}]));
     for(let rep=0;rep<reps;rep++){
       const seed=seedFor('night13-fixed',salt,star,node.id,role,idx,tag,quality,rep);

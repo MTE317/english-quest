@@ -1,8 +1,16 @@
 import { el } from '../dom.js?v=skill-growth-2';
+import { JOB_ARENA_NAME, pendingArenaUnlockTiers } from '../arena-jobs.js?v=inheritance-trial-1';
 import { isRecipeUnlocked } from '../recipe-unlocks.js?v=gear12-1';
 
 export function showReturnNotices(view, data, session) {
   if (session.inDungeon || session.readOnly || view.querySelector('.return-notice-dialog[open]')) return;
+  const trials=pendingArenaUnlockTiers(session.game);
+  if(trials.length){
+    showNotice(view,session,'arena-unlock-title',JOB_ARENA_NAME+' 解放！',[
+      el('p',{},trials.map(t=>t.name).join('・')+'に挑戦できるようになりました。'),
+    ],game=>{delete game.pendingArenaUnlocks;},()=>showReturnNotices(view,data,session));
+    return;
+  }
   if (data.balance?.loot_refresh?.active === true) return;
   const recipes = (session.game?.pendingRecipeUnlocks ?? [])
     .filter(id => isRecipeUnlocked(data, session.game, id))

@@ -2,7 +2,7 @@ import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=current-
 // セーブの確認と通常画面への移動。仮戦闘・仮の報酬付与は廃止。
 import { GameSession, isRetiredTrialRun } from '../save.js?v=current-cleanup-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
-import { loadGameData } from '../gamedata.js?v=champion-arena-1';
+import { loadGameData } from '../gamedata.js?v=inheritance-trial-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const view = document.getElementById('view');

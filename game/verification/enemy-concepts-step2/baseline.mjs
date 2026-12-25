@@ -28,7 +28,7 @@ assert.equal(liveSites.length,45);
 assert.equal(initial.party.length,6);
 assert.ok(arenaJobsActive(data)&&dropRefreshActive(data));
 assert.equal(JOB_ARENA_TIERS.length,5);
-assert.equal(arenaCanChallenge(initial,JOB_ARENA_TIERS[0].id),true);
+assert.equal(arenaCanChallenge(initial,JOB_ARENA_TIERS[0].id),false);
 for(const t of JOB_ARENA_TIERS.slice(1))assert.equal(arenaCanChallenge(initial,t.id),false);
 assert.ok(JOB_ARENA_TIERS.every(t=>t.jobs.every(j=>!unlocked.has(j))), 'New saves must not start with arena reward jobs');
 const counts=Object.fromEntries([1,2,3,4].map(n=>[n,0]));
