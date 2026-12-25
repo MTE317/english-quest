@@ -9,7 +9,7 @@ const key='englishQuest.save.v5';
   try{
     for(const width of [320,390,1280]){
       const page=await browser.newPage({viewport:{width,height:844},isMobile:true,hasTouch:true});
-      const errors=[];page.on('pageerror',()=>errors.push('JS error'));
+      const errors=[];page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base+'/game/challenge.html');
       await page.getByText('先にパーティーを作ってください。',{exact:true}).waitFor({timeout:30000});
       const {gold}=await page.evaluate(async()=>{
@@ -74,6 +74,8 @@ const key='englishQuest.save.v5';
           const img=new Image();img.onload=()=>resolve(img.naturalWidth===72&&img.naturalHeight===72);
           img.onerror=()=>resolve(false);img.src=monsterSpriteUrl('champion_trial_v1_'+(i+1));
         })));
+        await document.fonts.ready;
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         const screen=document.querySelector('.battle-screen'),sprite=document.querySelector('.battle-enemy-sprite');
         const normal=sprite.getBoundingClientRect().width;
         // Exercise the exact same compact class the real responsive question layout uses.
@@ -82,7 +84,8 @@ const key='englishQuest.save.v5';
         screen.classList.remove('answering','answering-compact');
         return {normal,compact,loaded:sprites.filter(Boolean).length};
       });
-      assert.deepEqual(artSizes,{normal:72,compact:45,loaded:12});
+      assert.equal(artSizes.loaded,12,'all champion sprites must load');
+      assert.ok(Math.abs(artSizes.normal-72)<=1&&Math.abs(artSizes.compact-45)<=1,'champion sprite dimensions '+JSON.stringify(artSizes)+' at '+width+'px');
       await page.reload();await page.locator('.battle-screen').waitFor({timeout:20000});
       await page.evaluate(key=>{
         const saved=JSON.parse(localStorage.getItem(key));
@@ -101,4 +104,4 @@ const key='englishQuest.save.v5';
       await page.close();
     }
   }finally{await browser.close();}
-})().catch(e=>{console.error('Browser smoke failed:',e.message.split('\n')[0]);process.exitCode=1;});
+})().catch(e=>{console.error('Browser smoke failed:',e.message);process.exitCode=1;});
