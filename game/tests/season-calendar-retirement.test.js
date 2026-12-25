@@ -14,7 +14,7 @@ import {rollBattleLoot} from '../js/loot.js';
 import {dropRefreshMonsterInfo} from '../js/ui/drop-refresh-catalog.js';
 import {calendarOf} from '../js/town.js';
 
-const data=await loadLiveData(),old=data.previousEnemyRedesignWorld;
+const data=await loadLiveData({legacyBattleFixtures:true}),old=data.previousEnemyRedesignWorld;
 const bounties=['wandering_armor','thunderbird'];
 const weights=patterns=>patterns.reduce((r,p)=>(r[p.enemies.length]=(r[p.enemies.length]??0)+p.weight,r),{});
 const fresh=world=>createNewGame(world,defaultPartySpecs(world));

@@ -14,7 +14,7 @@ import { rollBattleLoot } from '../js/loot.js';
 import { RARITY_CRYSTAL_IDS, isRarityCrystal } from '../js/rarity-items.js';
 import { worldDataForRun } from '../js/world-journey.js';
 
-const data = (await loadLiveData()).previousEnemyRedesignWorld;
+const data = (await loadLiveData({legacyBattleFixtures:true})).previousEnemyRedesignWorld;
 const meadow = 'map1_grassland', road = 'map1_old_road', well = 'map1_well';
 const knight = 'map1_old_road_knight', shield = 'u_old_road_knight_shield';
 const fresh = () => createNewGame(data, defaultPartySpecs(data));

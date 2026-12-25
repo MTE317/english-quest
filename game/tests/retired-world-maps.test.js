@@ -34,7 +34,8 @@ test('公開版は旧2地図20地点を登録せず、現行123地点602戦闘�
   const rows=data=>data.dungeonFloors.filter(f=>currentIds.has(f.dungeonId));
   assert.equal(rows(current).length,602);
   assert.deepEqual(rows(current),rows(historical));
-  assert.deepEqual(catalogMonsters(current),catalogMonsters(historical).map(m=>({...m,dungeons:m.dungeons.filter(id=>!oldIds.has(id))})));
+  const monsters=data=>catalogMonsters(data).map(m=>({...m,dungeons:m.dungeons.filter(id=>!oldIds.has(id)).sort()}));
+  assert.deepEqual(monsters(current),monsters(historical));
   assert.deepEqual(current.rewardProfiles,historical.rewardProfiles);
 });
 
@@ -112,7 +113,8 @@ test('旧地図の進行を現行へ誤変換しない。現行の敵世代の�
   assert.throws(()=>worldDataForRun(current,{worldVersion:1,dungeonId:'world_a'}),/廃止された/);
   assert.throws(()=>worldDataForRun(current,{worldVersion:2,dungeonId:'region1_a'}),/廃止された/);
   // 世代固定は、最新の戦闘調整が入っても既存の遠征を再開するために必要。
-  const previous=current.previousEnemyRedesignWorld;
-  assert.equal(worldDataForRun(current,{worldVersion:2,worldLayout:'map1',worldEncounterRevision:previous.worldRoutes.encounterRevision}).worldRoutes.encounterRevision,
-    previous.worldRoutes.encounterRevision);
+  const previous=historical.previousEnemyRedesignWorld;
+  const oldRun={worldVersion:2,worldLayout:'map1',worldEncounterRevision:previous.worldRoutes.encounterRevision};
+  assert.throws(()=>worldDataForRun(current,oldRun),/旧敵編成/);
+  assert.equal(worldDataForRun(historical,oldRun).worldRoutes.encounterRevision,previous.worldRoutes.encounterRevision);
 });

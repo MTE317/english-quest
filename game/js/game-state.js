@@ -6,9 +6,9 @@ import { syncWeightGeneration, WEIGHT_C } from './equipment-weight.js?v=gear12-1
 import { recoverTownParty } from './town-recovery.js?v=retired-runtime-1';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=gear12-1';
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=enchant-b-1';
-import { DEX_COMBAT, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
+import { DEX_COMBAT, MND_HEALING, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
-import { assertCurrentWorldProgress, ensureWorldJourney } from './world-journey.js?v=astraea-1';
+import { assertCurrentWorldProgress, ensureWorldJourney } from './world-journey.js?v=current-battle-2';
 import { migrateRecipeProgress } from './recipe-unlocks.js?v=gear12-1';
 import { normalizeAp, refundCommonPassives } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
@@ -17,7 +17,7 @@ import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } f
 import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=retired-runtime-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=town-recovery-1';
-import { ensureGuildRecords } from './guild-points.js?v=frostoria-2';
+import { ensureGuildRecords } from './guild-points.js?v=current-battle-2';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
 import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=retired-runtime-1';
@@ -81,6 +81,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     game.notices = ['初期装備を身につけています。技能画面でAPを使って技能を修得し、装備を新しくしたいときは鍛冶を利用しましょう。'];
   }
   issueStartingEquipment(data, game);
+  if (data.currentBattleOnly) initializeCurrentBattleRules(game);
   return normalizeGame(data, game, null, { expandParty: partySize === PARTY_SIZE });
 }
 
@@ -97,9 +98,55 @@ function needsPublicEquipment(game, data) {
     game.cloakAccessoryTrial !== INTRO_EQUIPMENT_V1);
 }
 
+// v5初版（#762）から公開済みの固定世代。装備個体の付与値・遠征時点の
+// ★上限や後続の戦闘調整のスナップショットは別契約なので変更しない。
+const CURRENT_MEMBER_RULES = Object.freeze({
+  combatRulesGeneration: DEX_COMBAT, individualWeaponRules: true,
+  equipmentRulesGeneration: 1, equipmentWeightGeneration: WEIGHT_C,
+});
+const CURRENT_GAME_RULES = Object.freeze({
+  ...CURRENT_MEMBER_RULES, healingRulesGeneration: MND_HEALING,
+  affixRulesGeneration: AFFIX_V2, armorRulesGeneration: ARMOR_DEFINITION_V1,
+});
+const CURRENT_BATTLE_RULES = Object.freeze({
+  combatRulesGeneration: DEX_COMBAT, individualWeaponRules: true,
+  healingRulesGeneration: MND_HEALING, affixRulesGeneration: AFFIX_V2,
+});
+
+function initializeCurrentBattleRules(game) {
+  Object.assign(game, CURRENT_GAME_RULES);
+  for (const member of game.party) Object.assign(member, CURRENT_MEMBER_RULES);
+}
+
+// 旧世代の比較は明示fixtureのみ。読込前に全体を検査し、混在した状態を
+// 現行式で勝手に再計算・補償したり、元セーブを書き換えたりしない。
+function assertCurrentBattleRules(game, run) {
+  const check = (state, rules) => {
+    if (!state || Object.entries(rules).some(([key, value]) => state[key] !== value)) {
+      throw Error('この進行データは現行v5の戦闘・装備規則に対応していません。');
+    }
+  };
+  for (const state of [game, run?.snapshot].filter(Boolean)) {
+    check(state, CURRENT_GAME_RULES);
+    for (const member of state.party ?? []) check(member, CURRENT_MEMBER_RULES);
+  }
+  if (run) {
+    check(run, CURRENT_GAME_RULES);
+    if (run.battle) check(run.battle, CURRENT_BATTLE_RULES);
+  }
+}
+
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
   assertCurrentWorldProgress(data, game, run);
+  if (data.currentSkillCatalogOnly) {
+    // v5の現行セーブを維持する。刷新前の進行を旧技能なしで変換・補償はしない。
+    if (game.skillRefreshVersion !== data.skillRefresh.version || (game.party ?? []).some(member =>
+      member.skillRefreshVersion !== data.skillRefresh.version || !data.jobsById.has(member.job))) {
+      throw Error('この進行データは現行の刷新技能に対応していません。初期化して開始してください。');
+    }
+  }
+  if (data.currentBattleOnly) assertCurrentBattleRules(game, run);
   if (data.currentWorldOnly) {
     // 廃止した訓練場の報酬用記録。実際の学習日誌・SRS・詠唱や取得済みEXP/APとは別。
     for (const key of ['xpPerQuestion','trainingRewardDay','trainingRewardIds']) delete game[key];
@@ -119,13 +166,6 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   if (skillRefreshVersion(game) && !usesSkillRefresh(data, game)) {
     throw new Error('このセーブを開くには刷新技能の試遊設定が必要です');
   }
-  if (data.currentSkillCatalogOnly) {
-    // v5の現行セーブを維持する。刷新前の進行を旧技能なしで変換・補償はしない。
-    if (game.skillRefreshVersion !== data.skillRefresh.version || (game.party ?? []).some(member =>
-      member.skillRefreshVersion !== data.skillRefresh.version || !data.jobsById.has(member.job))) {
-      throw Error('この進行データは現行の刷新技能に対応していません。初期化して開始してください。');
-    }
-  }
   registerActiveIndividualAdditions(data);
   if (!run && worldMigration) {
     if (armorDefinitionActive(data)) game.armorRulesGeneration = ARMOR_DEFINITION_V1;
@@ -135,7 +175,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     (game.party ?? []).some(m => Object.values(m.equip ?? {}).some(g => g?.armorRulesGeneration === ARMOR_DEFINITION_V1));
   if (hasArmorV1 || game.armorRulesGeneration === ARMOR_DEFINITION_V1 || run?.armorRulesGeneration === ARMOR_DEFINITION_V1)
     registerArmorAdditions(data);
-  const equipmentMigrated = syncEquipmentGeneration(data, game, run, { town: !run && worldMigration });
+  const equipmentMigrated = !data.currentBattleOnly && syncEquipmentGeneration(data, game, run, { town: !run && worldMigration });
   // セーブ初期化を前提に、廃止済みの依頼・融資は精算せず保存状態から除く。
   // 旧ランクを明示して読み込む検証 fixture の依頼データだけは引き続き利用できる。
   for (const key of ['chains', 'retiredQuestChains', 'questRetirementVersion', 'loan', 'overdue']) delete game[key];
@@ -273,7 +313,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   // 稼いだ装備や負傷・全滅の反映後、一つの町セーブにだけ廃止補償を適用する。
   if (!run && worldMigration && !data.currentEquipmentOnly) migrateRetiredGearShop(data, game);
   const handsMode = activeHandsGeneration(data);
-  if (handsMode && !run && worldMigration) syncEquipmentGeneration(data, game, null, { town: true }); // 新しく加わった仲間にも適用
+  if (!data.currentBattleOnly && handsMode && !run && worldMigration) syncEquipmentGeneration(data, game, null, { town: true }); // 新しく加わった仲間にも適用
   for (const member of game.party ?? []) {
     const sub = member.equip?.offhand;
     if (handsMode && (run || !worldMigration)) continue; // 進行中と全滅復元用の写しに新しい装備変更を適用しない
@@ -288,26 +328,28 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   // 入場時の写しも返還済みにし、全滅で旧能力が復活したり二重返還されたりしないようにする。
   // 戦闘中の能力値は毎回 game.party から算出されるため、行動順や進行の記録は変えない。
   if (run?.snapshot && run.snapshot !== game) normalizeGame(data, run.snapshot, null, { expandParty: false, worldMigration: false });
-  if (run?.individualWeaponRules===true && usesIndividualEquipment(data,AFFIX_V2)) {
+  if (!data.currentBattleOnly && run?.individualWeaponRules===true && usesIndividualEquipment(data,AFFIX_V2)) {
     for(const m of game.party??[])m.individualWeaponRules=true;
   }
   if (!run && worldMigration) {
-    if (usesAffixV2(data)) game.affixRulesGeneration=AFFIX_V2;
-    const useIndividual=usesIndividualEquipment(data);
-    const useDex=data.combatRulebook?.activeGeneration===DEX_COMBAT;
-    if(useIndividual)game.individualWeaponRules=true;
-    if(useDex)game.combatRulesGeneration=DEX_COMBAT;
-    if (activeHealingGeneration(data)) game.healingRulesGeneration = activeHealingGeneration(data);
-    // Adopt only at town. Losing an old category MP bonus clamps the current
-    // amount before the common town recovery at the end of normalization.
-    for(const m of game.party??[]){
-      const changed=(useDex && m.combatRulesGeneration!==DEX_COMBAT)||
-        (useIndividual && m.individualWeaponRules!==true);
-      if(useDex)m.combatRulesGeneration=DEX_COMBAT;
-      if(useIndividual)m.individualWeaponRules=true;
-      if(!changed)continue;
-      if(Number.isFinite(m.hp))m.hp=Math.min(m.hp,maxHp(data,m));
-      if(Number.isFinite(m.mp))m.mp=Math.min(m.mp,maxMp(data,m));
+    if (!data.currentBattleOnly) {
+      if (usesAffixV2(data)) game.affixRulesGeneration=AFFIX_V2;
+      const useIndividual=usesIndividualEquipment(data);
+      const useDex=data.combatRulebook?.activeGeneration===DEX_COMBAT;
+      if(useIndividual)game.individualWeaponRules=true;
+      if(useDex)game.combatRulesGeneration=DEX_COMBAT;
+      if (activeHealingGeneration(data)) game.healingRulesGeneration = activeHealingGeneration(data);
+      // Adopt only at town. Losing an old category MP bonus clamps the current
+      // amount before the common town recovery at the end of normalization.
+      for(const m of game.party??[]){
+        const changed=(useDex && m.combatRulesGeneration!==DEX_COMBAT)||
+          (useIndividual && m.individualWeaponRules!==true);
+        if(useDex)m.combatRulesGeneration=DEX_COMBAT;
+        if(useIndividual)m.individualWeaponRules=true;
+        if(!changed)continue;
+        if(Number.isFinite(m.hp))m.hp=Math.min(m.hp,maxHp(data,m));
+        if(Number.isFinite(m.mp))m.mp=Math.min(m.mp,maxMp(data,m));
+      }
     }
     ensureWorldJourney(data, game);
   }
@@ -316,7 +358,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     game.introEquipmentTrialMaxStar = data.introEquipmentTrial.maxStar;
     game.cloakAccessoryTrial = INTRO_EQUIPMENT_V1;
   }
-  syncWeightGeneration(data, game, run, { town: !run && weightMigration });
+  if (!data.currentBattleOnly) syncWeightGeneration(data, game, run, { town: !run && weightMigration });
   if (!data.currentEquipmentOnly) migrateRecipeProgress(data, game);
   // 遠征の復元用スナップショットは町の現在値ではない。
   if (worldMigration) recoverTownParty(data, game, run);
@@ -353,6 +395,7 @@ function expandLegacyParty(data, game) {
   while (game.party.length < PARTY_SIZE) {
     const index = game.party.length;
     const member = createMember(data, game, recruits[index], index);
+    if (data.currentBattleOnly) Object.assign(member, CURRENT_MEMBER_RULES);
     let idIndex = index + 1;
     while (ids.has(`m${idIndex}`)) idIndex += 1;
     member.id = `m${idIndex}`;

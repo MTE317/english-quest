@@ -11,7 +11,7 @@ import { GameSession } from '../js/save.js';
 import { worldDataForRun } from '../js/world-journey.js';
 import { MemoryStorage, seededRng } from './helpers.js';
 
-const live = (await loadLiveData()).previousEnemyRedesignWorld;
+const live = (await loadLiveData({legacyBattleFixtures:true})).previousEnemyRedesignWorld;
 const supply = measureSupply(live);
 const grassland = 'map1_grassland';
 const formerEliteSeed = 2619514552;

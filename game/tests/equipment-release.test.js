@@ -11,6 +11,7 @@ import {MemoryStorage,seededRng} from './helpers.js';
 
 const data=await loadLiveData();
 const oldData=await loadLiveData({publishEquipment:false});
+const comparison=await loadLiveData({legacyBattleFixtures:true});
 const config={dungeonId:'map1_grassland',stoneId:'00',worldStoneId:'map_stone_origin',seed:192};
 const fresh=d=>createNewGame(d,defaultPartySpecs(d));
 function sessionFor(game) {
@@ -35,23 +36,24 @@ test('公開設定で1348件の定義と重量が有効になり、新規6人の
   assert(loot.gear.some(g=>g.introEquipmentTrial===1));
 });
 
-test('町の既存装備をそのまま残し、進行中の遠征には公開設定を遡及しない',()=>{
+test('v5以前の装備試遊は比較専用で、公開版では移行せず拒否する',()=>{
   const game=fresh(oldData), before=structuredClone(game.party[0].equip.weapon);
   const {session,storage}=sessionFor(game);
   startRun(oldData,session,config);
   const existingRun=new GameSession({storage});
-  normalizeSessionGame(data,existingRun);
+  assert.throws(()=>normalizeSessionGame(data,existingRun),/現行v5/);
+  normalizeSessionGame(comparison,existingRun);
   assert.equal(existingRun.run.introEquipmentTrial,undefined);
   assert.equal(existingRun.run.snapshot.introEquipmentTrial,undefined);
   assert.equal(existingRun.game.introEquipmentTrial,undefined);
   assert.equal(equipmentWeight(data,existingRun.game.party[0]),null);
   existingRun.rollbackRun();
-  normalizeSessionGame(data,existingRun);
+  normalizeSessionGame(comparison,existingRun);
   const town=new GameSession({storage});
   assert.equal(town.game.introEquipmentTrialMaxStar,12);
   assert.equal(town.game.cloakAccessoryTrial,1);
   assert.deepEqual(town.game.party[0].equip.weapon,before);
   assert.equal(gearDef(data,before).introEquipmentDefinition,undefined);
-  startRun(data,town,config);
+  startRun(comparison,town,config);
   assert.equal(town.run.introEquipmentTrialMaxStar,12);
 });
