@@ -1,8 +1,8 @@
 import { openSkillDetails } from './skill-details.js?v=retired-runtime-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
-import { battleItemCategory } from '../alchemy-v2.js?v=gear12-1';
+import { battleItemCategory } from '../alchemy-v2.js?v=alchemy-consolidated-1';
 import { readCombatFormula } from '../combat-formula.js';
-import { dropIncenseLabel } from '../drop-refresh-incense.js?v=gear12-1';
+import { dropIncenseLabel } from '../drop-refresh-incense.js?v=alchemy-consolidated-1';
 import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
@@ -12,7 +12,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=battle-evade-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=battle-evade-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=alchemy-evade-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=retired-runtime-1';
 import { maxHp, maxMp } from '../character.js?v=retired-runtime-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -801,7 +801,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const empty = isItem ? '道具を持っていません。' : isUltimate ? '奥義を装備していません。' : '使えるスキルがありません。';
       showPanel(isItem ? '道具' : isUltimate ? '奥義' : 'スキル', [
         notice,
-        ...(isItem&&data.balance?.alchemy_v2?.enabled?[el('div',{class:'row'},[['all','すべて'],['heal','回復'],['buff','強化'],['attack','攻撃'],['debuff','弱体'],['other','その他']].map(([id,label])=>el('button',{type:'button','aria-pressed':String(selectedItemCategory===id),onclick:()=>{selectedItemCategory=id;showCommand('item');}},label)))]:[]),
+        ...(isItem&&data.balance?.alchemy_v2?.enabled?[el('div',{class:'row'},(data.alchemyConsolidated?[['all','すべて'],['heal','回復'],['other','その他']]:[['all','すべて'],['heal','回復'],['buff','強化'],['attack','攻撃'],['debuff','弱体'],['other','その他']]).map(([id,label])=>el('button',{type:'button','aria-pressed':String(selectedItemCategory===id),onclick:()=>{selectedItemCategory=id;showCommand('item');}},label)))]:[]),
         choices.length
           ? el('div', { class: 'battle-action-list' }, choices)
           : el('p', { class: 'battle-notice' }, empty),
@@ -1076,7 +1076,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (action.type === 'flee') return '逃亡';
     if (action.type === 'skill') return [data.skills.get(action.skillId).name,
       action.element ? `（${data.elements.get(action.element)?.name ?? action.element}）` : '', action.boost ? '・MP投入' : ''].join('');
-    return data.items.get(action.itemId).name;
+    return data.items.get(action.itemId)?.name ?? '廃止された道具';
   }
 
   function fallbackWord() {

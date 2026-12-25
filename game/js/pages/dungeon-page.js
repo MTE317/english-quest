@@ -1,7 +1,7 @@
 import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=current-battle-2';
-import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=current-battle-2';
+import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=alchemy-consolidated-1';
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=affix-transfer-1';
-import { dropIncenseChoices } from '../drop-refresh-incense.js?v=gear12-1';
+import { dropIncenseChoices } from '../drop-refresh-incense.js?v=alchemy-consolidated-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
 import { loadGameData } from '../gamedata.js?v=inheritance-trial-1';
@@ -11,15 +11,15 @@ import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
 import { BattleSettlementSaveError, GameSession, isRetiredTrialRun } from '../save.js?v=current-cleanup-1';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=current-battle-2';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=alchemy-consolidated-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   lateRestStop, restStopGuide, runFloorCount,
   flushPendingLoot,
 } from '../dungeon.js?v=inheritance-trial-1';
-import { backpackSummary, addItem } from '../loot.js?v=retired-runtime-1';
+import { backpackSummary, addItem } from '../loot.js?v=alchemy-consolidated-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-evade-1';
+import { createBattleView } from '../ui/battle-view.js?v=alchemy-evade-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=victory-rewards-first-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=current-battle-2';
 import { hasGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
@@ -34,7 +34,7 @@ import { expeditionScene, expeditionBattleScene } from '../ui/scenery.js?v=astra
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=retired-runtime-1';
+import { calendarOf } from '../town.js?v=alchemy-consolidated-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=current-battle-2';
 import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=inheritance-trial-1';
 import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=current-battle-2';
@@ -456,10 +456,8 @@ function recoveryButtons(result, { returnBelowExits = false } = {}) {
     for (const child of choices.children) child.setAttribute('aria-pressed', String(child.dataset.items === String(value)));
   };
   for (const value of [true, false]) {
-    const label = value ? '道具を使用' : '道具を未使用';
-    // The visual checkmark is decorative; the pressed state is announced separately.
-    choices.append(button(label, () => choose(value),
-      { 'data-items': String(value), 'aria-label': label, 'aria-pressed': String(value === useItems) }));
+    choices.append(button(value ? '道具を使用' : '道具を未使用', () => choose(value),
+      { 'data-items': String(value), 'aria-label': value ? '道具を使用' : '道具を未使用', 'aria-pressed': String(value === useItems) }));
   }
   const controls = el('section', { class: 'ex-recover ex-stack' }, choices,
     button('おまかせ回復', event => {

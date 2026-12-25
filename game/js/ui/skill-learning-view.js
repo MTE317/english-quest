@@ -2,7 +2,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 import { capacity, usedCapacity, isJobMastered, isLearned, skillMaxLevel, effectiveSkill,
   refreshUltimateTraining } from '../growth.js?v=retired-runtime-1';
-import { skillMp } from '../battle.js?v=battle-evade-1';
+import { skillMp } from '../battle.js?v=alchemy-evade-1';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { replaceSkills, saveLoadout } from '../skill-loadout.js?v=retired-runtime-1';
 import { learningCatalog, learningEntry, filterLearning, trainSkill } from '../skill-learning.js?v=retired-runtime-1';

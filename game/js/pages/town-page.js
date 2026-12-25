@@ -7,15 +7,15 @@ import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from 
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=inheritance-trial-1';
 import { GameSession } from '../save.js?v=current-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=current-battle-2';
+import { normalizeSessionGame } from '../game-state.js?v=alchemy-consolidated-1';
 import { seededRng } from '../dungeon.js?v=inheritance-trial-1';
 import {
   calendarOf,
-} from '../town.js?v=retired-runtime-1';
+} from '../town.js?v=alchemy-consolidated-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=retired-runtime-1';
 import { jobPaymentView } from '../ui/job-materials-view.js?v=auto-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=retired-runtime-1';
+import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=alchemy-consolidated-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
