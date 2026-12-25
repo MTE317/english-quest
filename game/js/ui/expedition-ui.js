@@ -1,6 +1,6 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { maxHp, maxMp } from '../character.js?v=retired-runtime-1';
-import { fieldItemChange, FIELD_ITEM_EFFECTS, useItemOutsideBattle } from '../dungeon.js?v=alchemy-loot-1';
+import { fieldItemChange, FIELD_ITEM_EFFECTS, useItemOutsideBattle } from '../dungeon.js?v=expedition-save-1';
 import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
@@ -89,8 +89,8 @@ function preview(data, member, change) {
 }
 
 export function showFieldItems(data, session, refresh) {
-  const game = session.game;
-  const run = session.run;
+  let game = session.game;
+  let run = session.run;
   let changed = false;
   const sheet = openSheet('道具を使う', () => { if (changed && run === session.run) refresh(); });
   const usable = () => session.run === run && !run.battle && !session.readOnly;
@@ -113,7 +113,9 @@ export function showFieldItems(data, session, refresh) {
     function use(index) {
       if (!usable() || !(game.items[it.id] > 0)) return;
       try {
-        session.update(g => useItemOutsideBattle(data, g, it.id, index));
+        session.updateRun((_, g) => useItemOutsideBattle(data, g, it.id, index));
+        game = session.game;
+        run = session.run;
         changed = true;
         targets(it, tab, (all ? '全員' : game.party[index].name) + 'に' + it.name + 'を使いました。');
       } catch (error) { targets(it, tab, error.message); }

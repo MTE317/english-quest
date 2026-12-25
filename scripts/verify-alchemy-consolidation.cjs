@@ -82,6 +82,76 @@ const root=path.resolve(__dirname,'..'),base='http://english-quest.test';
    assert.equal(result.game.items.status_guard_g1,1);
    await page.reload();
    assert.equal((await saved()).run.incense.combat2.key,'odmg:weak');assert.equal(result.run.alchemySlots.combat3.key,'monster');
+   // Current-format settings can outlive the former item IDs, even after inventory migration.
+   await page.goto(base+'/fixture');
+   await page.evaluate(async()=>{
+    const {loadGameData}=await import('/game/js/gamedata.js');
+    const {createNewGame,defaultPartySpecs}=await import('/game/js/game-state.js');
+    const {GameSession}=await import('/game/js/save.js');
+    const data=await loadGameData(),game=createNewGame(data,defaultPartySpecs(data));
+    game.items={...game.items,element_guard_g1:2,status_guard_g1:1,search_g1:1,potion:8};
+    game.worldJourney.lastDeparture={dungeonId:'map1_grassland',worldStoneId:'map_stone_1',
+      resistance:{element:'eres_fire_1',status:'sres_dot_1'},alchemy:{rewardId:'search_1',searchTarget:{category:'weapon',kind:null}}};
+    new GameSession().startNew(game);
+   });
+   await page.goto(base+'/game/dungeon.html');
+   await page.getByRole('button',{name:/川沿いの草原/}).click();
+   await page.getByRole('button',{name:'前回のお香を呼び出す'}).click();
+   await page.getByRole('heading',{name:/お香の準備.*3 \/ 3/}).waitFor();
+   assert.equal((await saved()).game.worldJourney.lastDeparture.slots.combat.target,'fire');
+   assert.equal((await saved()).game.items.element_guard_g1,2);
+
+   // Prepare a between-battle checkpoint; inject quota failure only for the v5 save.
+   await page.goto(base+'/fixture');
+   await page.evaluate(async()=>{
+    const {loadGameData}=await import('/game/js/gamedata.js');
+    const {GameSession}=await import('/game/js/save.js');
+    const {startRun}=await import('/game/js/dungeon.js');
+    const data=await loadGameData(),s=new GameSession();
+    startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',seed:48312});
+    s.updateRun((r,g)=>{r.worldEntryNotice='保存確認';g.party[0].hp=1;g.party[1].hp=1;});
+   });
+   await page.goto(base+'/game/dungeon.html');
+   await page.getByRole('button',{name:'お香',exact:true}).click();
+   await page.getByRole('button',{name:/属性結界の香/}).click();
+   await page.locator('label').filter({hasText:'耐性の対象'}).locator('select').selectOption('fire');
+   const failSave=async enabled=>page.evaluate(fail=>{
+    if(!window.originalSetItem)window.originalSetItem=Storage.prototype.setItem;
+    Storage.prototype.setItem=fail?function(key,value){
+      if(key==='englishQuest.save.v5')throw new DOMException('test quota','QuotaExceededError');
+      return window.originalSetItem.call(this,key,value);
+    }:window.originalSetItem;
+   },enabled);
+   const before=await saved();
+   await failSave(true);
+   await page.getByRole('button',{name:'1個使って焚く'}).click();
+   await page.getByRole('dialog').getByRole('alert').filter({hasText:'保存できなかった'}).waitFor();
+   assert.deepEqual(await saved(),before);
+   await failSave(false);
+   await page.getByRole('button',{name:'選び直す'}).click();
+   await page.getByRole('button',{name:/属性結界の香/}).click();
+   await page.locator('label').filter({hasText:'耐性の対象'}).locator('select').selectOption('fire');
+   await page.getByRole('button',{name:'1個使って焚く'}).click();
+   await page.getByRole('heading',{name:'発動中のお香'}).waitFor();
+   assert.equal((await saved()).game.items.element_guard_g1,1);
+   await page.getByRole('button',{name:'道具を使う'}).click();
+   await page.getByRole('button',{name:/回復薬.*×/}).click();
+   const party=(await saved()).game.party;
+   const target=i=>page.getByRole('dialog').getByRole('button').filter({hasText:party[i].name});
+   const beforeHeal=await saved();
+   await failSave(true);
+   await target(0).click();
+   await page.getByRole('dialog').getByRole('status').filter({hasText:'保存できなかった'}).waitFor();
+   assert.deepEqual(await saved(),beforeHeal);
+   await failSave(false);
+   await target(0).click();
+   await target(1).click();
+   await page.getByRole('dialog').getByRole('button',{name:'閉じる'}).click();
+   assert.equal((await saved()).game.items.potion,beforeHeal.game.items.potion-2);
+   await page.reload();
+   await page.getByRole('heading',{name:'発動中のお香'}).waitFor();
+   assert.equal((await saved()).game.items.element_guard_g1,1);
+   assert.equal((await saved()).game.items.potion,beforeHeal.game.items.potion-2);
    assert.deepEqual(errors,[]);
    await context.close();
    console.log('alchemy browser '+width+'px: pass');

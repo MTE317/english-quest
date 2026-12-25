@@ -104,8 +104,57 @@ function retiredAlchemyItem(id,sharedGrade=1){
  if(m&&formerGold[Number(m[2])-1])return {gold:Math.floor(formerGold[Number(m[2])-1]/(m[1].startsWith('attack_')?3:2))};
  return null;
 }
-export const hasRetiredAlchemyItems=(data,game)=>data.alchemyConsolidated===true&&Object.keys(game.items??{}).some(id=>!data.items.has(id)&&retiredAlchemyItem(id));
+// v5の出発記録は、所持品とは独立に正規化する。以前の耐性2枠または
+// 戦闘3枠＋報酬・遭遇の記録は、戦闘枠を優先して共通3枠に収める。
+export function previousIncensePlan(last){
+ if(last?.slots)return last.slots;
+ const plan={};
+ const put=choice=>{
+  const slot=INCENSE_SLOTS.find(key=>!plan[key]);
+  if(slot&&choice)plan[slot]=typeof choice==='string'?{id:choice}:choice;
+ };
+ for(const key of INCENSE_SLOTS){
+  const choice=last?.resistance?.[key];
+  if(choice)plan[key]=typeof choice==='string'?{id:choice}:choice;
+ }
+ for(const key of ['element','status'])put(last?.resistance?.[key]);
+ for(const [id,target] of [[last?.alchemy?.rewardId,last?.alchemy?.searchTarget],[last?.alchemy?.encounterId,undefined]]){
+  if(id)put({id,...(target===undefined?{}:{target})});
+ }
+ return plan;
+}
+const formerStatusTargets={dot:'継続ダメージ',lock:'行動を封じる',limit:'行動を制限',weak:'弱体化'};
+function currentDeparturePlan(data,game){
+ const last=game.worldJourney?.lastDeparture;
+ if(!data.alchemyConsolidated||!last||(!last.slots&&!last.resistance&&!last.alchemy))return null;
+ const grade=reachedAlchemyGrade(data,game),plan={};
+ const previous=previousIncensePlan(last);
+ for(const key of INCENSE_SLOTS){
+  const raw=previous[key],choice=typeof raw==='string'?{id:raw}:raw;
+  if(!choice?.id)continue;
+  if(data.items.get(choice.id)?.alchemyV2){plan[key]=choice;continue;}
+  const retired=retiredAlchemyItem(choice.id,grade);
+  if(!retired?.to||!data.items.get(retired.to)?.alchemyV2)continue;
+  const element=/^eres_([a-z]+)_\d+$/.exec(choice.id);
+  const status=/^sres_([a-z]+)_\d+$/.exec(choice.id);
+  if(status&&!formerStatusTargets[status[1]])continue;
+  const target=element?.[1]??formerStatusTargets[status?.[1]]??choice.target;
+  plan[key]={id:retired.to,...(target===undefined?{}:{target})};
+ }
+ return last.slots&&JSON.stringify(last.slots)===JSON.stringify(plan)?null:plan;
+}
+export const hasRetiredAlchemyItems=(data,game)=>data.alchemyConsolidated===true&&Object.entries(game.items??{}).some(([id,n])=>
+ !data.items.has(id)&&Number.isSafeInteger(n)&&n>0&&retiredAlchemyItem(id));
+export const needsAlchemySettlement=(data,game)=>hasRetiredAlchemyItems(data,game)||currentDeparturePlan(data,game)!==null;
 export function settleRetiredAlchemy(data,game){
+ if(!data.alchemyConsolidated)return;
+ const plan=currentDeparturePlan(data,game);
+ if(plan!==null){
+  const departure=game.worldJourney.lastDeparture;
+  departure.slots=plan;
+  delete departure.alchemy;
+  delete departure.resistance;
+ }
  if(!hasRetiredAlchemyItems(data,game))return;
  const sharedGrade=reachedAlchemyGrade(data,game);
  let converted=0,gold=0;
@@ -118,15 +167,7 @@ export function settleRetiredAlchemy(data,game){
   else continue;
   delete game.items[id];
  }
- // 前回設定のIDも同じ変換先にする。遠征中の既使用効果は変更しない。
- const departure=game.worldJourney?.lastDeparture;
- for(const slots of [departure?.slots,departure?.resistance]){
-  for(const choice of Object.values(slots??{})){
-   if(choice&&typeof choice==='object'&&formerShared.has(choice.id))choice.id+='_g'+sharedGrade;
-  }
- }
- if(formerShared.has(departure?.alchemy?.rewardId))departure.alchemy.rewardId+='_g'+sharedGrade;
- if(formerShared.has(departure?.alchemy?.encounterId))departure.alchemy.encounterId+='_g'+sharedGrade;
+ if(!converted&&!gold)return;
  game.gold+=gold;
  game.notices??=[];
  game.notices.push('調合の整理：お香'+converted+'個を新しい種類に統合し、廃止品の調合費相当'+gold.toLocaleString()+'Gを返還しました。');

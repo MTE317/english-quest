@@ -1,8 +1,8 @@
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=alchemy-loot-1';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=expedition-save-1';
 // セーブの確認と通常画面への移動。仮戦闘・仮の報酬付与は廃止。
-import { GameSession, isRetiredTrialRun } from '../save.js?v=observed-actions-1';
+import { GameSession, isRetiredTrialRun } from '../save.js?v=expedition-save-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
-import { loadGameData } from '../gamedata.js?v=alchemy-loot-1';
+import { loadGameData } from '../gamedata.js?v=expedition-save-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const view = document.getElementById('view');
