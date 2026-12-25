@@ -29,7 +29,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=current-battle-2';
 import { showReturnNotices } from '../ui/return-notices.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=retired-runtime-1';
-import { setSceneMusic } from '../battle-music.js?v=total-test-1';
+import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';
 

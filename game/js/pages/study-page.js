@@ -7,7 +7,7 @@ import { GameSession } from '../save.js?v=current-cleanup-1';
 import { normalizeSessionGame } from '../game-state.js?v=current-battle-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
-import { setSceneMusic } from '../battle-music.js?v=total-test-1';
+import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
   studyBuckets, bucketStart, studyRewardLabel } from '../study-journal.js?v=gear12-1';
 
