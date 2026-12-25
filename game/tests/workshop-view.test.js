@@ -511,7 +511,7 @@ test('新調合：用途と等級の選択欄を再生成せず、アイテム�
     const getGrid=()=>nodes(root).find(n=>n.attrs.class==='shop-grid workshop-grid');
     const getDetail=()=>nodes(root).find(n=>n.attrs.class==='shop-detail workshop-detail');
     const category=getSelect('brew-kind'),star=getSelect('brew-star'),grid=getGrid(),detail=getDetail();
-    assert.equal(grid.children.length,2);
+    assert.equal(grid.children.length,3);
     category.events.change({target:{value:"reward"}});
     star.events.change({target:{value:'2'}});
     assert.equal(state.alchemyStar,2);
@@ -524,7 +524,7 @@ test('新調合：用途と等級の選択欄を再生成せず、アイテム�
     assert.equal(getSelect('brew-kind'),category);
     assert.equal(getSelect('brew-star'),star);
     assert.equal(getGrid(),grid);
-    assert.equal(grid.children.length,4);
+    assert.equal(grid.children.length,5);
     const buttons=[...grid.children],last=buttons.at(-1);
     grid.scrollTop=117;
     last.click();
@@ -535,7 +535,7 @@ test('新調合：用途と等級の選択欄を再生成せず、アイテム�
     assert.equal(state.brew,last.attrs['data-workshop-item']);
     assert.equal(last.attrs['aria-pressed'],'true');
     assert.equal(buttons[0].attrs['aria-pressed'],'false');
-    assert.match(detail.textContent,/財宝の香・中級/);
+    assert.match(detail.textContent,/付与師の香・中級/);
     buttons[0].click();
     assert.equal(grid.scrollTop,117);
     assert.equal(buttons[0].attrs['aria-pressed'],'true');
