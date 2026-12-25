@@ -10,7 +10,7 @@ class TestNode {
 }
 
 for (const cleared of [false, true]) {
-  test(`勝利画面: ${cleared ? '踏破時' : '通常戦'}も報酬→回復→仲間の状態の順に並ぶ`, t => {
+  test(`勝利画面: ${cleared ? '踏破時は行き先が最上部' : '通常戦は報酬が最上部'}、回復・仲間の状態が後に並ぶ`, t => {
     const old = { Node: globalThis.Node, document: globalThis.document };
     Object.assign(globalThis, {
       Node: TestNode,
@@ -32,12 +32,12 @@ for (const cleared of [false, true]) {
     const content = view.children;
     const byClass = name => content.findIndex(node => node.attrs.class === name);
     assert.equal(content[0].attrs.class, 'victory-header');
-    assert.equal(byClass('victory-rewards'), 1);
-    assert.equal(byClass('victory-actions'), 2);
-    assert.equal(content[2].children[0], recovery);
+    assert.equal(byClass('victory-rewards'), cleared ? 2 : 1);
+    assert.equal(byClass('victory-actions'), cleared ? 3 : 2);
+    assert.equal(content[byClass('victory-actions')].children[0], recovery);
     if (cleared) {
-      assert.equal(byClass('victory-primary-actions'), 3);
-      assert.deepEqual(content[3].children, [exits, town]);
+      assert.equal(byClass('victory-primary-actions'), 1);
+      assert.deepEqual(content[1].children, [exits, town]);
     } else {
       assert.equal(byClass('victory-primary-actions'), -1);
     }

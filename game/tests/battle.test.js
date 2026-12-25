@@ -438,3 +438,41 @@ test('蘇生道具は復活したHPを回復演出として返す', () => {
   const events = collectBattleHits(b, () => resolvePending(data, game, b, true), { recoveries: true });
   assert.deepEqual(events, [{ target: { side: 'ally', i: 1 }, recovery: game.party[1].hp, resource: 'HP' }]);
 });
+
+test('回避演出は実際の回避判定だけを取得し、従来のダメージ集計・セーブは変えない', () => {
+  const fixture = realGameData();
+  fixture.balance.battle_formulas = { ...fixture.balance.battle_formulas, evasion_cap: 1 };
+  const run = (evasions, sureHit = false, blind = false) => {
+    const game = equippedGame(fixture, party);
+    const enemy = makeEnemy(fixture, 'goblin', { lv: 1 });
+    enemy.skillProfile = null;
+    enemy.magicRate = 0;
+    enemy.statusRate = 0;
+    enemy.sureHit = sureHit;
+    const b = createBattle(fixture, game, { enemies: [enemy], seed: blind ? 2 : 317 });
+    b.round = 1;
+    b.partyBuffs.eva = [1, 3];
+    b.queue = [{ side: 'enemy', i: 0 }, { side: 'ally', i: 0 }];
+    if (blind) b.enemies[0].statuses.blind = { turns: 2 };
+    const before = game.party.map(m => m.hp);
+    const events = collectBattleHits(b, () => nextTurn(fixture, game, b), { evasions });
+    return { events, game, b, before };
+  };
+  const dodged = run(true);
+  assert.ok(dodged.b.log.some(text => text.includes('ひらりとかわした')));
+  assert.equal(dodged.events.filter(e => e.evaded).length, 1);
+  const event = dodged.events.find(e => e.evaded);
+  assert.equal(event.target.side, 'ally');
+  assert.deepEqual(dodged.game.party.map(m => m.hp), dodged.before);
+  assert.deepEqual(collectBattleHits(dodged.b, () => {}, { evasions: true }), []);
+  assert.ok(!JSON.stringify(dodged.b).includes('"evaded"'));
+  const legacy = run(false);
+  assert.deepEqual(legacy.events, []);
+  assert.deepEqual(legacy.b, dodged.b);
+  const hit = run(true, true);
+  assert.ok(hit.events.some(e => e.damage > 0));
+  assert.ok(!hit.events.some(e => e.evaded));
+  const miss = run(true, false, true);
+  assert.ok(miss.b.log.some(text => text.includes('攻撃ははずれた')));
+  assert.deepEqual(miss.events, []);
+});

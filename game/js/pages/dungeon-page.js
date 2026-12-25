@@ -19,15 +19,15 @@ import {
 } from '../dungeon.js?v=current-battle-2';
 import { backpackSummary, addItem } from '../loot.js?v=retired-runtime-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
-import { createBattleView } from '../ui/battle-view.js?v=champion-arena-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=victory-rewards-first-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-evade-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=compact-victory-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=current-battle-2';
 import { hasGuildHabitat } from '../guild-habitat.js?v=current-battle-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=astraea-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=gear12-1';
-import { setSceneMusic } from '../battle-music.js?v=total-test-1';
+import { setSceneMusic } from '../battle-music.js?v=battle-evade-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=current-battle-2';
 
 import { expeditionScene, expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
@@ -554,13 +554,13 @@ function showRun(result = null, { recovered = false } = {}) {
     primaryActions = journeyExitActions(run);
     const returnBelowExits = run.worldVersion === 2 && !run.worldFrontier;
     if (returnBelowExits) {
-      primaryActions.push(button(['町に帰る', el('small', {}, '羽不要')], () => confirmReturn(run, null), {
+      primaryActions.push(button('町に帰る', () => confirmReturn(run, null), {
         class: 'ex-town-return', disabled: session.readOnly, 'aria-label': '町に帰る', 'aria-description': '帰還の羽は不要です',
       }));
     }
     actions = recoveryButtons(result, { returnBelowExits });
   } else if (run.state === 'cleared') {
-    actions = [
+    primaryActions = [
       el('div', { class: 'panel small' }, run.training ? '育成探索を完了した！' : '最後の戦闘を終えた！ 道具なしで町へ帰れます。'),
       el('button', { class: 'primary', onclick: () => { settleFromButton(run); } }, '町に帰る'),
     ];
@@ -584,7 +584,10 @@ function showRun(result = null, { recovered = false } = {}) {
     if (!recovered) view.querySelector('h2').focus({ preventScroll: true });
   } else {
     const escaped = result?.result === 'fled' ? el('div', { class: 'panel small' }, '逃げ切った。同じ戦闘から再挑戦します。') : null;
-    render(view, el('div', { class: 'ex-stack ex-field' }, head, escaped, status, primaryActions, actions, notices, map, dock));
+    render(view, run.state === 'cleared'
+      ? el('div', { class: 'ex-stack ex-field ex-cleared' }, head,
+        el('div', { class: 'victory-primary-actions' }, primaryActions), actions, notices, map, status)
+      : el('div', { class: 'ex-stack ex-field' }, head, escaped, status, primaryActions, actions, notices, map, dock));
   }
   if (!recovered) window.scrollTo(0, 0);
 }
