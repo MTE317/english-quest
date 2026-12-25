@@ -37,7 +37,7 @@ import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=expedition-save-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=current-battle-2';
 import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=expedition-save-1';
-import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=current-battle-2';
+import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=ordis-map-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
