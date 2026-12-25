@@ -162,6 +162,14 @@ test('タブ・未解放・挑戦可能・制覇表示、DOMにも未遭遇の�
     assert.ok(!champ.textContent.includes(m.name));
     assert.deepEqual(monsterCatalogDetail(data,g,m),[]);
   }
-  const art=battleEnemyArt(undefined,{monsterId:CHAMPION_TIERS[0].enemyId});
-  assert.equal(art.children[0].attrs.width,'72');
+  for(const tier of CHAMPION_TIERS){
+    const art=battleEnemyArt(undefined,{monsterId:tier.enemyId});
+    assert.equal(art.children[0].attrs.width,'72');
+    assert.equal(art.children[0].attrs.height,'72');
+    assert.equal(art.children[0].attrs['data-art-size'],'72');
+    assert.match(art.children[0].attrs.src,/\?v=style-d-1$/);
+  }
+  const inheritanceArt=battleEnemyArt(undefined,{monsterId:'job_trial_v2_1'});
+  assert.equal(inheritanceArt.children[0].attrs['data-art-size'],undefined);
+
 });
