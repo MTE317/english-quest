@@ -1,8 +1,8 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { DUNGEON_LOOT_CATEGORIES } from '../dungeon-loot-profile.js';
-import { guildHabitatOffers } from '../guild-habitat.js?v=current-battle-2';
+import { guildHabitatOffers } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { regionName, worldNode } from '../world-journey.js?v=current-battle-2';
-import { dropRefreshSiteInfo, showSiteDropRates, lootCategoryIcon, lootThemeChip } from './drop-refresh-catalog.js?v=loot-catalog-1';
+import { dropRefreshSiteInfo, showSiteDropRates, lootCategoryIcon, lootThemeChip } from './drop-refresh-catalog.js?v=dungeon-info-icons-1';
 
 const ALL = 'all';
 const fmtRate = n => (Math.round(n*1000)/10)+'%';
@@ -51,8 +51,8 @@ export function lootCatalogView(data,game,state,onHabitat) {
   const rows=lootCatalogRows(data,game);
   if(!rows.length) return el('section',{class:'loot-catalog','aria-label':'戦利品図鑑'},
     el('h3',{},'戦利品図鑑'),
-    el('p',{class:'muted'},'購入済みの生息情報がありません。生息情報を購入すると、装備やエンチャントの傾向を検索できます。'),
-    onHabitat ? el('button',{type:'button',class:'primary',onclick:()=>onHabitat()},'生息情報へ') : null);
+    el('p',{class:'muted'},'購入済みのダンジョン情報がありません。ダンジョン情報を購入すると、装備やエンチャントの傾向を検索できます。'),
+    onHabitat ? el('button',{type:'button',class:'primary',onclick:()=>onHabitat()},'ダンジョン情報へ') : null);
   const stars=[...new Set(rows.map(row=>row.info.star))].sort((a,b)=>a-b).map(star=>({value:String(star),label:'★'+star}));
   const categories=Object.entries(DUNGEON_LOOT_CATEGORIES).map(([value,label])=>({value,label}));
   const themes=lootCatalogThemeOptions(rows);
@@ -88,7 +88,7 @@ export function lootCatalogView(data,game,state,onHabitat) {
       return el('article',{class:'loot-catalog-result'+(open?' is-open':'')},button,
         el('div',{id:detailId,class:'loot-catalog-result-detail',hidden:!open},
           open ? [showSiteDropRates(info,data),
-            onHabitat ? el('button',{type:'button',class:'ghost loot-catalog-habitat-link',onclick:()=>onHabitat(id)},'この地点の生息情報を見る') : null] : null));
+            onHabitat ? el('button',{type:'button',class:'ghost loot-catalog-habitat-link',onclick:()=>onHabitat(id)},'この地点のダンジョン情報を見る') : null] : null));
     }) : el('p',{class:'muted loot-catalog-empty'},'条件に一致する購入済み地点はありません。'));
     if(focusId) buttons.get(focusId)?.focus({preventScroll:true});
   }
