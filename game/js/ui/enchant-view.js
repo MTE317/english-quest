@@ -12,7 +12,7 @@ import {
   enchant, enchantFamilies, reroll, qualityCrystalBlockReason, singleSlotOptions, reenchantSlot,
   promotionQuote, promoteGearRarity, reforgeQuote, reforge, transferSourceBlockReason,
   transferableAffixKeys, affixTransferOptions, affixTransferQuote, transferAffix,
-} from '../workshop.js?v=combat-incense-3';
+} from '../workshop.js?v=shared-incense-3';
 import { equipmentAffixRating } from './equipment-effect-display.js?v=retired-runtime-1';
 import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { spriteIcon } from './item-icons.js?v=affix-transfer-1';

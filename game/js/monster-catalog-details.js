@@ -1,7 +1,7 @@
-import { fieldEnemyHpRate } from './encounter.js?v=combat-incense-3';
+import { fieldEnemyHpRate } from './encounter.js?v=shared-incense-3';
 import { knownMonsterAffinities } from './monster-knowledge.js?v=observed-actions-1';
-import { makeEnemy, enemyStatusTier } from './battle.js?v=combat-incense-3';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=combat-incense-3';
+import { makeEnemy, enemyStatusTier } from './battle.js?v=shared-incense-3';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=shared-incense-3';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=frostoria-2';
 

@@ -75,7 +75,7 @@ fs.mkdirSync(out, { recursive: true });
       const state = () => page.evaluate(async () => {
         const { GameSession } = await import('/game/js/save.js?v=study-journal-1');
         const { game, run } = new GameSession();
-        return { items: game.items, last: game.worldJourney.lastDeparture, incense: run?.incense, reward: run?.alchemyReward };
+        return { items: game.items, last: game.worldJourney.lastDeparture, incense: run?.incense, reward: run?.alchemySlots?.combat };
       });
       const region = page.getByRole('combobox', { name: '冒険する地域' });
       await region.waitFor();
@@ -101,7 +101,7 @@ fs.mkdirSync(out, { recursive: true });
       await firstEntrance.click();
       await click('設定する ›');
       await page.getByRole('button', { name: /財宝の香/ }).click();
-      await click('戦闘補助');
+      await click('枠2');
       await page.getByRole('button', { name: /属性結界の香/ }).click();
       await page.locator('label').filter({hasText:'耐性の対象'}).locator('select').selectOption('fire');
       await snapshot('incense');
@@ -114,7 +114,7 @@ fs.mkdirSync(out, { recursive: true });
       const started = await state();
       assert.equal(started.items.element_guard, 2);
       assert.equal(started.items.reward_gold_g1, 1);
-      assert.equal(started.incense.combat.battles, 3);
+      assert.equal(started.incense.combat2.battles, 3);
       assert.equal(started.reward.id, 'reward_gold_g1');
       assert.equal(started.last.dungeonId, 'map1_grassland');
 

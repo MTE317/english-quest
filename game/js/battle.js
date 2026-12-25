@@ -11,7 +11,7 @@ import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPla
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
 import { levelBand } from './encounter-stat-preview.js?v=frostoria-2';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=astraea-1';
-import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects, offensiveIncenseMultiplier, OFFENSIVE_INCENSE } from './alchemy-v2.js?v=combat-incense-3';
+import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects, offensiveIncenseMultiplier, OFFENSIVE_INCENSE } from './alchemy-v2.js?v=shared-incense-3';
 import {
   arcanaCureStatus, curedBy, isGeneralAilment, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
 } from './skill-cure-targets.js';

@@ -12,7 +12,7 @@ import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=ra
 import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=retired-runtime-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=retired-runtime-1';
-import { equipmentDetails } from './town-shops.js?v=combat-incense-3';
+import { equipmentDetails } from './town-shops.js?v=shared-incense-3';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
