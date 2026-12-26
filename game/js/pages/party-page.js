@@ -1,3 +1,5 @@
+import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
+import { debugHref } from '../storage.js?v=step7-safe-learning-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
 import { learningView } from '../ui/skill-learning-view.js?v=expedition-save-1';
@@ -16,7 +18,7 @@ import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
 import { storageView } from '../ui/storage-view.js?v=retired-runtime-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=expedition-save-1';
+import { loadGameData } from '../gamedata.js?v=step7-load-1';
 import { GameSession } from '../save.js?v=expedition-save-1';
 import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=expedition-save-1';
 import {
@@ -35,7 +37,7 @@ import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill
 
 import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
+import { installGameShell } from '../ui/game-shell.js?v=step7-debug-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';
@@ -43,7 +45,7 @@ import { skillRefreshJobGrades } from '../skill-refresh.js';
 
 const view = document.getElementById('view');
 setSceneMusic('facility');
-const session = new GameSession();
+const session = new GameSession({storage:safeStorage()});
 installGameShell('party', session);
 session.installAutoSave(window);
 let data;
@@ -170,7 +172,7 @@ function showCreate() {
         const party = specs.map((m, i) => ({ ...m, name: m.name.trim() || `${i + 1}人目` }));
         if (!session.startNew(createNewGame(data, party))) { alert(session.loadError ?? 'セーブを確認できません。別の画面を閉じ、再読み込みしてください。'); return; }
         learningStates.clear();
-        if (firstParty) return window.location.replace('index.html');
+        if (firstParty) return window.location.replace(debugHref('index.html'));
         showParty();
       } }, `この${specs.length}人で冒険をはじめる`),
       session.game?.party ? el('button', { class: 'ghost', onclick: showParty }, 'やめる') : null));

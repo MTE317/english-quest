@@ -9,7 +9,8 @@ import { skillCuresPetrify } from '../skill-cure-targets.js';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
 import { battleEnemyArt } from './enemy-sprite.js?v=style-d-2';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
-import { now } from '../storage.js?v=adventure-learning-1';
+import { now, newAnswerId, withLearningLock } from '../storage.js?v=step7-safe-learning-1';
+import { battleCheckpoint } from '../battle-checkpoint.js';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=regional-battle-1';
@@ -415,29 +416,32 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   }
 
   let defeatSaved = false;
-  function saveProgress() {
-    if (!b.result) {
-      if ((run.worldVersion === 2 || run.jobArenaVersion === 1)) session.save();
-      return true;
-    }
-    if (b.result === 'lose' && onDefeat) {
-      if (!defeatSaved) {
-        try {
-          // Keep the completed defeat authoritative across reloads before attempting settlement.
-          if ((run.worldVersion === 2 || run.jobArenaVersion === 1) && !session.save()) throw new Error('敗北を保存できなかったため、遠征を終了していません。');
+  const persistentBattle = run.worldVersion === 2 || run.jobArenaVersion === 1;
+  function pauseForSave(error, retry, stale = false) {
+    stopSpeech();
+    drawField(null);
+    panel.inert = false;
+    showPanel('保存を確認してください', [
+      el('p', { role: 'alert' }, stale ? '別の画面で進行が更新されました。最後に保存された状態を読み直してください。' : error.message),
+      stale ? el('button', { class: 'primary', onclick: () => location.reload() }, '再読み込み')
+        : el('button', { class: 'primary', onclick: retry }, '保存を再試行'),
+    ]);
+  }
+  function checkpoint(next) {
+    // Retry only the save/settlement, never the action that produced it.
+    return battleCheckpoint({
+      persist: () => {
+        if (defeatSaved) return true;
+        if ((persistentBattle || b.result) && !session.save()) return false;
+        if (b.result === 'lose' && onDefeat) {
           onDefeat();
           defeatSaved = true;
-        } catch (error) {
-          showPanel('帰還できませんでした', [
-            el('p', { role: 'alert' }, error.message),
-            el('p', {}, '空き容量を確認してください。別の画面で進行した場合は、この画面を再読み込みしてください。'),
-            el('button', { class: 'primary', onclick: () => loop() }, '帰還を再試行'),
-          ]);
-          return false;
         }
-      }
-    } else session.save();
-    return true;
+        return true;
+      },
+      isCurrent: () => defeatSaved || session.store.isCurrent(),
+      next, onFailure: pauseForSave,
+    });
   }
 
   async function loop(previousHits = []) {
@@ -449,22 +453,23 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       }))
       : [];
     const hits = Array.isArray(previousHits) ? [...previousHits, ...nextHits] : nextHits;
-    if (saveProgress() === false) return;
-    if (b.result) {
-      if (hits.length || enemyActions.length) {
-        drawField(null);
-        panel.inert = true;
-        const popups = [...playHits(hits), ...playEnemyActions(enemyActions)];
-        await Promise.allSettled(popups.flatMap((popup) =>
-          popup.getAnimations().map((animation) => animation.finished)));
+    return checkpoint(async () => {
+      if (b.result) {
+        if (hits.length || enemyActions.length) {
+          drawField(null);
+          panel.inert = true;
+          const popups = [...playHits(hits), ...playEnemyActions(enemyActions)];
+          await Promise.allSettled(popups.flatMap((popup) =>
+            popup.getAnimations().map((animation) => animation.finished)));
+        }
+        if (screen.isConnected) return onEnd(b.result);
+        return;
       }
-      if (screen.isConnected) return onEnd(b.result);
-      return;
-    }
-    if (b.pending) return showQuestion();
-    showCommand();
-    playHits(hits);
-    playEnemyActions(enemyActions);
+      if (b.pending) return showQuestion();
+      showCommand();
+      playHits(hits);
+      playEnemyActions(enemyActions);
+    });
   }
 
   function playEnemyActions(actions) {
@@ -1044,7 +1049,19 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (!enemyTargets) screen.querySelector('button.targetable').focus({ preventScroll: true });
   }
 
+  let asking = false;
   function ask(action) {
+    if (asking) return;
+    asking = true;
+    panel.inert = true;
+    return withLearningLock(() => {
+      asking = false;
+      panel.inert = false;
+      if (persistentBattle && !session.store.isCurrent()) return pauseForSave(new Error(), null, true);
+      return prepareQuestion(action);
+    }).catch(error => { asking = false; panel.inert = false; pauseForSave(error, null, true); });
+  }
+  function prepareQuestion(action) {
     if (action.type === 'skill' && action.skillId) {
       const skill = data.skills.get(action.skillId);
       const reason = skillEquipmentBlock(data, g.party[b.turn.i], skill);
@@ -1067,15 +1084,13 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const dir = questionDirection(run.direction ?? settings.direction ?? DIRECTION.EN_JA);
       const q = makePracticeQuestion(next.word, lex, { direction: dir, format: run.challenge ? 'meaning' : settings.format ?? 'meaning' });
       question = {
-        wordId: next.word.id, reason: next.reason, format: q.format, deadline: run.timeLimit ? Date.now() + 1000 * run.timeLimit : null, direction: q.direction, prompt: q.prompt, choices: q.choices, answerIndex: q.answerIndex,
+        answerId: newAnswerId(), wordId: next.word.id, reason: next.reason, format: q.format, deadline: run.timeLimit ? Date.now() + 1000 * run.timeLimit : null, direction: q.direction, prompt: q.prompt, choices: q.choices, answerIndex: q.answerIndex,
       };
     }
     setPending(b, action, question);
     delete b.reservedQuestion;
     run.quiz = picker.toState();
-    if ((run.worldVersion === 2 || run.jobArenaVersion === 1)) session.save();
-    showQuestion();
-    playHits(hits);
+    return checkpoint(() => { showQuestion(); playHits(hits); });
   }
 
   function actionLabel(action) {
@@ -1095,6 +1110,10 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
   function showQuestion() {
     const { actor, action, question: q } = b.pending;
+    if (!q.answerId) {
+      q.answerId = newAnswerId();
+      return checkpoint(showQuestion);
+    }
     const word = lex.wordsById.get(q.wordId);
     if (!word) {
       // 保存された問題の項目が教材から消えていたら、同じ行動のまま問題だけ選び直す。
@@ -1129,22 +1148,42 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       if (!active || b.pending?.question !== q || !panel.isConnected) return;
       if (q.deadline && Date.now() >= q.deadline) return answer(-1);
       if (!cancelBattleQuestion(b)) return;
-      if ((run.worldVersion === 2 || run.jobArenaVersion === 1)) session.save();
       active = false;
       clearTimeout(timeout);
       stopSpeech();
-      showCommand();
+      checkpoint(showCommand);
     }
-    function answer(index) {
+    function answer(index, existing = null) {
       if (!active || b.pending?.question !== q || !panel.isConnected) return;
       active = false;
       clearTimeout(timeout);
-      const timedOut = index < 0 || (q.deadline && Date.now() >= q.deadline);
-      if (timedOut) run.timedOut = true;
-      const correct = !timedOut && index === q.answerIndex;
+      stopSpeech();
       const time = now();
-      const rec = scheduler.review(store.get(word.id), correct, time);
-      store.recordAnswer(word.id, rec, scheduler.dayOf(time), correct, { retryGap: scheduler.retryGap });
+      const timedOut = index < 0 || (q.deadline && Date.now() >= q.deadline);
+      const attempt = existing ?? { id:q.answerId, correct:!timedOut && index===q.answerIndex,
+        time, index:timedOut ? -1 : index };
+      panel.inert = true;
+      function commit() {
+        return withLearningLock(() => {
+          if (persistentBattle && !session.store.isCurrent()) {
+            pauseForSave(new Error(), null, true);
+            return;
+          }
+          // If the combat checkpoint failed and the page was reopened, the
+          // durable learning receipt preserves the original answer.
+          let receipt;
+          try { receipt = store.reviewAnswer(word.id, scheduler, attempt); }
+          catch (error) { pauseForSave(error, commit); return; }
+          commitAnswer(receipt);
+        }).catch(error => pauseForSave(error, null, true));
+      }
+      return commit();
+    }
+    function commitAnswer(receipt) {
+      const { correct, index } = receipt;
+      const timedOut = index < 0;
+      if (timedOut) run.timedOut = true;
+      panel.inert = false;
       picker.report(word.id, correct);
       run.quiz = picker.toState();
       const rewards = (b.learningRewards ??= { answers: 0, total: 0 });
@@ -1152,25 +1191,27 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       rewards.answers += 1;
       rewards.total += correct ? weights[q.reason] ?? 1 : 1;
       const hits = collectBattleHits(b, () => resolvePending(data, g, b, correct));
-      if (saveProgress() === false) return;
-
-      drawField(actor, {}, action);
-      showPanel(title, [
-        el('div', { class: `battle-result ${correct ? 'good' : 'bad'}`, role: 'status' },
-          el('strong', {}, correct ? '正解！' : `正解は「${q.choices[q.answerIndex].text}」`),
-          el('span', {}, `${word.en} ＝ ${word.ja}`),
-          timedOut ? el('span', {}, '時間切れ') : correct ? null : el('span', { class: 'battle-result-choice' }, `選んだ答え　${q.choices[index].text}`),
-          example ? el('div', { class: 'battle-result-example' }, exampleSentence(),
-            el('div', { class: 'battle-example-translation', lang: 'ja' }, example.ja)) : null),
-        el('div', { class: 'battle-result-actions' },
-          pronounce(voice.answer, speechOptions), el('button', { class: 'battle-next', onclick: loop }, '次へ')),
-        speechStatus,
-      ], { focus: false });
-      focusPanel(panel.querySelector('.battle-next'));
-      playHits(hits);
-      if (!isEn) speak(voice.answer, speechOptions);
+      return checkpoint(() => {
+        drawField(actor, {}, action);
+        showPanel(title, [
+          el('div', { class: `battle-result ${correct ? 'good' : 'bad'}`, role: 'status' },
+            el('strong', {}, correct ? '正解！' : `正解は「${q.choices[q.answerIndex].text}」`),
+            el('span', {}, `${word.en} ＝ ${word.ja}`),
+            timedOut ? el('span', {}, '時間切れ') : correct ? null : el('span', { class: 'battle-result-choice' }, `選んだ答え　${q.choices[index].text}`),
+            example ? el('div', { class: 'battle-result-example' }, exampleSentence(),
+              el('div', { class: 'battle-example-translation', lang: 'ja' }, example.ja)) : null),
+          el('div', { class: 'battle-result-actions' },
+            pronounce(voice.answer, speechOptions), el('button', { class: 'battle-next', onclick: loop }, '次へ')),
+          speechStatus,
+        ], { focus: false });
+        focusPanel(panel.querySelector('.battle-next'));
+        playHits(hits);
+        if (!isEn) speak(voice.answer, speechOptions);
+      });
     }
 
+    const receipt = store.receipt(q.answerId);
+    if (receipt) return answer(receipt.index, receipt);
     showPanel(title, [
       el('div', { class: 'battle-question' },
         el('div', { class: 'battle-prompt-wrap' }, el('small', {}, instruction),

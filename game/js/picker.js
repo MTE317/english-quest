@@ -1,6 +1,6 @@
 // 冒険の単語4択。期限到来の復習と新規を混ぜ、誤答は3問後に優先する。
 // 日次の新規枠・初回出題ID・誤答の待ち時間は LearningStore で遠征をまたいで保持する。
-import { loadSettings } from './storage.js?v=adventure-learning-1';
+import { loadSettings } from './storage.js?v=step7-safe-learning-1';
 
 export const REASON = Object.freeze({ DUE: 'due', RETRY: 'retry', NEW: 'new', PRACTICE: 'practice' });
 export const REASON_LABEL = Object.freeze({

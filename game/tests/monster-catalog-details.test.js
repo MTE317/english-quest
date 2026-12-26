@@ -64,7 +64,8 @@ test('図鑑の行動・能力は公開遠征の現行値と一致し、未遭�
     assert.doesNotMatch(view(3),/戦闘AP|基礎AP/);
     assert.doesNotMatch(view(4),/魔素/);
     assert.match(view(5),/魔素/);
-    assert.doesNotMatch(view(5),/盗品候補|共通装備|エンチャント粉/);
+    assert.doesNotMatch(view(5),/盗品候補/);
+    assert.match(view(5),/共通装備2〜4点.*エンチャント粉/);
   } finally {
     globalThis.Node=previous.Node;
     globalThis.document=previous.document;

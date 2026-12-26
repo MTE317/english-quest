@@ -536,3 +536,8 @@ body:has(.guild-view) {
   .site-loot-rate-value { font-size: .75rem; }
   .site-loot-theme-chip { gap: .2rem; padding: .2rem; }
 }
+
+/* Monster catalog filters: only disclosed data, paged on small screens. */
+.monster-catalog .catalog-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:.5rem;align-items:end;margin-bottom:.5rem}
+.monster-catalog .catalog-filters label{min-width:0}
+.monster-catalog .catalog-filters input[type=search]{width:100%;box-sizing:border-box}

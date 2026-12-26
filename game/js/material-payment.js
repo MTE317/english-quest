@@ -1,4 +1,4 @@
-import { loadSettings } from './storage.js?v=adventure-learning-1';
+import { loadSettings } from './storage.js?v=step7-safe-learning-1';
 
 export const MATERIAL_PRIORITIES = [
   ['lower', '下級優先'], ['same', '同級優先'], ['exact', '同級のみ'],

@@ -1,12 +1,13 @@
-import { loadGameData } from '../gamedata.js?v=expedition-save-1';
+import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
+import { loadGameData } from '../gamedata.js?v=step7-load-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
+import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
-import { LearningStore, loadSettings } from '../storage.js?v=adventure-learning-1';
+import { LearningStore, loadSettings } from '../storage.js?v=step7-safe-learning-1';
 import { GameSession } from '../save.js?v=expedition-save-1';
-import { normalizeGame } from '../game-state.js?v=expedition-save-1';
+import { normalizeGame, createNewGame, defaultPartySpecs } from '../game-state.js?v=expedition-save-1';
 import { allowedDungeons } from '../dungeon.js?v=expedition-save-1';
-import { createBattleView } from '../ui/battle-view.js?v=regional-battle-1';
+import { createBattleView } from '../ui/battle-view.js?v=step7-checkpoint-1';
 import { createStatusDebugSession } from '../debug-status.js?v=expedition-save-1';
 import { stopSpeech } from '../speech.js?v=regional-battle-1';
 import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
@@ -18,11 +19,10 @@ const view = document.getElementById('view');
 (async () => {
   try {
     // 元のセーブは読み取るだけ。テスト用コピーにだけ正規化をかける。
-    const original = new GameSession();
+    const original = new GameSession({storage:safeStorage()});
     if (original.readOnly) throw new Error('このセーブは新しいバージョンのため使用できません。');
-    if (!original.game?.party?.length) throw new Error('先にパーティーを作ってください。');
-    const [data, srsFile, catalog] = await Promise.all([loadGameData(), loadJson('srs.json'), loadLearningCatalog()]);
-    const baseline = structuredClone(original.game);
+    const [data, srsFile, catalog] = await Promise.all([loadGameData(), loadJson('srs.json'), loadWordCatalog()]);
+    const baseline = original.game?.party?.length ? structuredClone(original.game) : createNewGame(data,defaultPartySpecs(data));
     normalizeGame(data, baseline);
     const lex = catalog.lexicon;
     const scheduler = new Scheduler(srsFile.data);

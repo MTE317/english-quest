@@ -8,7 +8,9 @@
 </head>
 <body>
   <main class="app">
-    <header class="bar"><a class="back" href="index.html">← 町へ</a><h1>開発用メニュー</h1></header>
+    <header class="bar"><a class="back" href="index.html">← 通常の町へ</a><h1>開発用メニュー</h1></header>
+    <p class="muted small">開発用セーブ・学習記録のみ使用します。通常プレイには影響しません。</p>
+    <a class="btn" href="index.html?debug=1">テスト用の町を開く</a>
     <a class="btn" href="party.html?debug">パーティーの動作確認</a>
     <a class="btn" href="dungeon.html?debug">遠征の動作確認</a>
     <div class="row">
@@ -19,12 +21,12 @@
     <a class="btn" href="battle-debug.html?enemies=8&amp;weakness">弱点・耐性の戦闘テスト（8体）</a>
     <a class="btn" href="status-debug.html">全員の状態異常を試す</a>
     <a class="btn" href="quiz.html">ルーンの問題（動作確認）</a>
-    <a class="btn" href="save.html">セーブの確認</a>
+    <a class="btn" href="save.html?debug=1">セーブの確認</a>
     <a class="btn" href="data.html">データ確認</a>
     <p id="save-status" class="muted small"></p>
     <section class="panel">
       <h2>パーティーの育成（開発用）</h2>
-      <p class="small muted">町にいるときだけ使えます。確認後、現在のセーブに反映します。</p>
+      <p class="small muted">町にいるときだけ使えます。確認後、開発用セーブに反映します。</p>
       <button id="debug-party-max" type="button" disabled>全員を上限Lv・AP999に設定</button>
       <p id="debug-party-status" class="small" role="status"></p>
     </section>
@@ -38,8 +40,8 @@
   </main>
   <script type="module">
     import { GameSession } from './js/save.js?v=expedition-save-1';
-    import { LearningStore, safeStorage, setDebugDayOffset } from './js/storage.js?v=adventure-learning-1';
-    import { loadGameData } from './js/gamedata.js?v=expedition-save-1';
+    import { LearningStore, safeStorage, setDebugDayOffset } from './js/storage.js?v=step7-safe-learning-1';
+    import { loadGameData } from './js/gamedata.js?v=step7-load-1';
     import { canDebugParty, confirmDebugParty, debugPartyLabel } from './js/debug-party.js?v=retired-runtime-1';
     const boost = document.getElementById('debug-party-max');
     const boostStatus = document.getElementById('debug-party-status');
@@ -73,7 +75,7 @@
       if (!confirm(`${target}を初期化しますか？ 消去したデータは元に戻せません。ほかに開いているゲームのタブがあれば、閉じてから実行してください。`)) return;
       try {
         if (!storage) throw new Error('ブラウザーの保存領域を使用できません。');
-        s.deleteSave({ includeLearning });
+        if (!s.deleteSave({ includeLearning })) throw new Error('開発用セーブを初期化できませんでした。');
         if (includeLearning) {
           new LearningStore(storage).clear();
           setDebugDayOffset(0, storage);
