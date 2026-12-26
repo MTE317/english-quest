@@ -39,7 +39,7 @@ test('再鍛造の境界・0枠からの昇格・降格・価格・補正・旧�
   const g = setup(), item = drop(g,0), def = enchantDefinition(data,item);
   assert.equal(item.rarity,'common');
   assert.throws(()=>enchant(data,g,item,null), /0枠/);
-  assert.deepEqual(['reforge','full','single','value'].map(mode=>enchantCost(data,def,mode)),[375,525,750,180]);
+  assert.deepEqual(['reforge','full','single','value'].map(mode=>enchantCost(data,def,mode)),[360,360,540,135]);
   const {uid,id} = item;
   item.enh = 5;
   for (const [r,n] of [[0,1],[.53999,1],[.54,2],[.80,3],[.93,4],[.95,4],[.98,5],[.997,6],[.1,1]]) {
@@ -50,7 +50,7 @@ test('再鍛造の境界・0枠からの昇格・降格・価格・補正・旧�
     assert.equal(item.rarity,RARITY_FIRST_IDS[n]);
     assert.equal(item.dropRarityFill,data.balance.loot_refresh.rarityFirst.gapFill[n]);
     assert.deepEqual([item.uid,item.id,item.enh],[uid,id,5]);
-    assert.deepEqual([gold-g.gold,powder-g.storage.materials.enchant_powder],[375,3]);
+    assert.deepEqual([gold-g.gold,powder-g.storage.materials.enchant_powder],[360,3]);
     checkSlots(item,n);
   }
   assert.throws(()=>reenchantSlot(data,g,item,Object.keys(item.affixes)[0]),/全再付与/);
@@ -124,8 +124,8 @@ test('旧セーブの所持品・装備中の枠制限を無料で解除し、�
   const next=Object.keys(gear.affixes)[1], value=gear.affixes[next];
   reenchantSlot(data,game,gear,first,null,draw(.3));
   assert.equal(gear.affixes[next],value);
-  assert.equal(game.gold,5000000-2*750);
-  assert.equal(game.storage.materials.enchant_powder,990);
+  assert.equal(game.gold,5000000-2*540);
+  assert.equal(game.storage.materials.enchant_powder,992);
   assert.equal(gear.rerollAffixKey,undefined);
   checkSlots(gear,3);
 });
@@ -140,8 +140,8 @@ test('個別再付与後も保存・数値再抽選・昇格・移植で表示�
   const restored=new GameSession({storage});
   restored.load(data);
   const game=restored.game, gear=game.storage.gear.find(x=>x.uid===item.uid);
-  assert.equal(game.gold,5000000-750);
-  assert.equal(game.storage.materials.enchant_powder,995);
+  assert.equal(game.gold,5000000-540);
+  assert.equal(game.storage.materials.enchant_powder,996);
   const [first]=Object.keys(gear.affixes);
   assert.equal(gear.rerollAffixKey,undefined);
   assert.deepEqual(Object.keys(gear.affixes),[first,...kept]);

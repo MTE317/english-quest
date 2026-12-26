@@ -1,3 +1,4 @@
+import { worldEconomyActive } from './world-economy.js';
 import { roundGold } from './gold.js?v=skill-growth-2';
 
 export const STACK_SELL_RULES = Object.freeze({
@@ -16,6 +17,15 @@ export function stackSellPrice(data, kind, id) {
   const material = data.materials.get(id);
   if (!material) throw new Error('素材が見つからない');
   if (material.kind === 'rarity_crystal') throw Error('魔晶石・創世の結晶・継承の結晶は売却できません。');
+  if (worldEconomyActive(data)) {
+    const sale = data.balance.world_economy.sale;
+    const price = material.kind === 'mana' ? sale.manaByStar[material.rank-1]
+      : material.essenceGradeVersion === 2 ? sale.essenceByGrade[material.essenceStage-1] : null;
+    if (material.kind === 'mana' || material.essenceGradeVersion === 2) {
+      if (!Number.isSafeInteger(price) || price <= 0) throw Error('公開素材の売価が未設定：'+id);
+      return price;
+    }
+  }
   const sale = data.balance?.equipment_economy?.sale;
   const rates = sale?.workshopResale;
   if (rates && material.kind === 'workshop') {

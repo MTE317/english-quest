@@ -24,7 +24,7 @@ test('公開調合は10系統40種類のみ、同帯素材・合意済み価格�
    assert.equal(r.qty,'1');
    assert.equal(data.items.get(r.result).price,0);
  }
- const costs={offense:[180,650,2200,10000],search:[250,900,2500,12000],search_precise:[450,1800,4500,22000],reward_essence:[150,500,1600,7500],reward_gold:[250,1000,2500,14000],bounty_lure:[100,500,1200,5000],element_guard:[150,400,1050,4500],status_guard:[200,500,1400,5500],reward_powder:[300,450,700,1000],monster_lure:[150,300,700,2000]};
+ const costs={offense:[160,500,1700,6500],search:[220,700,2200,7500],search_precise:[350,1200,3900,14000],reward_essence:[130,420,1400,4800],reward_gold:[250,900,2800,9500],bounty_lure:[150,500,1500,6500],element_guard:[150,400,1250,4500],status_guard:[180,500,1500,5000],reward_powder:[250,400,700,1300],monster_lure:[130,300,700,2200]};
  for(const [family,prices] of Object.entries(costs))prices.forEach((gold,index)=>{
    const id=family+'_g'+(index+1),item=data.items.get(id);
    assert.equal(recipe(id).gold,gold);
@@ -50,7 +50,7 @@ test('公開調合は10系統40種類のみ、同帯素材・合意済み価格�
  assert.equal(alchemyGuardTargets(data,data.items.get('offense_g1')).length,3);
  assert.equal(recipe('offense_g3').materials,'mana_band_5_8:1|essence_band_3_4:1');
  assert.equal(alchemyCategory(data.items.get('element_guard_g1')),'combat');
- assert.equal(recipe('reward_gold_g4').gold,14000);
+ assert.equal(recipe('reward_gold_g4').gold,9500);
  assert.equal(data.items.has('potion'),true);assert.equal(data.items.has('healing_incense'),true);
  for(const id of data.items.keys())assert.doesNotMatch(id,/^(buff_|debuff_|attack_|eres_|sres_|resist_|reward_mana|reward_stone|drop_incense_)/);
 });
@@ -67,7 +67,7 @@ test('帯内魔素を1:1で下級から合算、任意エッセンス消費・�
  assert.throws(()=>brew(data,g,r,quote.payment),/消費内容/);assert.deepEqual(g,before);
  g.storage.materials.mana_star_5=1;
  brew(data,g,r,quote.payment);
- assert.equal(g.gold,5500);assert.equal(g.items.search_precise_g3,1);
+ assert.equal(g.gold,6100);assert.equal(g.items.search_precise_g3,1);
  assert.equal(g.storage.materials.mana_star_4,30);assert.equal(g.storage.materials.mana_star_9,10);
  assert.equal(canBrew(data,g,r),false);
  assert.equal(canBrew(data,g,recipe('element_guard_g3')),true);
@@ -196,7 +196,7 @@ test('旧帰還の羽レシピや改変した見積りでは公開調合を実�
  const before=structuredClone(g);
  assert.equal(canBrew(data,g,old),false);assert.throws(()=>brew(data,g,old),/レシピ/);assert.deepEqual(g,before);
  const altered={...recipe('search_g1'),gold:0};
- brew(data,g,altered);assert.equal(g.gold,100000-250);
+ brew(data,g,altered);assert.equal(g.gold,100000-220);
 });
 test('全40品の出発判定は対象★帯のみ。開始済み共通効果は保存した範囲を維持',async()=>{
  const {selectSharedIncense,incenseBuffs}=await import('../js/dungeon.js');

@@ -2940,6 +2940,44 @@
     "battle_gold_multiplier": 1.2,
     "_battle_gold_note": "戦闘で入るゴールドの倍率。2026-11-29 にクエスト報酬の廃止分と強化費用を補うため1.0から1.2へ"
   },
+  "world_economy": {
+    "version": 1,
+    "_note": "公開ワールドの表示G基準。標準5戦分を1単位とする。旧economy.csvやテンプレート倍率は非公開比較用。",
+    "referenceGoldByStar": [1800, 3600, 6500, 12000, 20000, 27000, 47000, 68000, 100000, 130000, 235000, 305000],
+    "referenceBattles": 5,
+    "extraEnemyWeight": 0.12,
+    "roleWeights": {"normal":1,"strong":1.22,"midboss":1.65,"boss":2.2,"bounty":1.8},
+    "bountyPrizeRatio": 0.75,
+    "workshop": {
+      "goldIncomeRatios": [0.055, 0.075, 0.10, 0.14, 0.19, 0.27, 0.34, 0.43, 0.53, 0.65],
+      "stoneCosts": [2,2,3,3,4,5,6,7,8,10],
+      "manaMilestones": {"1":1,"3":1,"5":2,"7":4,"10":5},
+      "enchant": {"reforge":{"goldIncomeRatio":0.20},"full":{"powder":3,"goldIncomeRatio":0.20},"single":{"powder":4,"goldIncomeRatio":0.30},"value":{"goldIncomeRatio":0.075}}
+    },
+    "sale": {
+      "manaByStar": [30,50,80,120,200,300,450,650,950,1450,2250,3450],
+      "essenceByGrade": [90,240,600,1350,2850]
+    },
+    "alchemyPrices": {
+      "offense":[160,500,1700,6500],
+      "search":[220,700,2200,7500],
+      "search_precise":[350,1200,3900,14000],
+      "reward_essence":[130,420,1400,4800],
+      "reward_gold":[250,900,2800,9500],
+      "bounty_lure":[150,500,1500,6500],
+      "element_guard":[150,400,1250,4500],
+      "status_guard":[180,500,1500,5000],
+      "reward_powder":[250,400,700,1300],
+      "monster_lure":[130,300,700,2200]
+    },
+    "jobMaterialsByRank": [
+      {"manaCount":2,"essenceCount":1},
+      {"manaCount":2,"essenceCount":1},
+      {"manaCount":3,"essenceCount":1},
+      {"manaCount":3,"essenceCount":2},
+      {"manaCount":4,"essenceCount":2}
+    ]
+  },
   "equipment_economy": {
     "manaMilestones": { "1": 1, "3": 2, "5": 3, "7": 4, "10": 5 },
     "starStones": { "enabled": true, "lowerRatio": 3, "costs": [2,3,4,4,5,5,6,7,8,10], "salvage": {"common":1,"uncommon":1,"rare":2,"epic":2,"legendary":3,"artifact":3,"origin":5,"unique":2} },

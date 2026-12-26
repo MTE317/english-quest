@@ -1,3 +1,4 @@
+import { worldEconomyActive, worldEnemyGold } from './world-economy.js';
 import { dungeonLootProfileForRun, dungeonLootCategoryWeight } from './dungeon-loot-profile.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { rareDefeat } from './rare-species.js';
@@ -58,8 +59,10 @@ export function goldRewardBudget(data, dungeonId, route = null) {
 }
 
 /** 倒した敵1体ぶんのお金 */
-export function goldForEnemy(data, dungeonId, enemy, rng, route = null) {
+export function goldForEnemy(data, dungeonId, enemy, rng, route = null, battleEnemies = [enemy]) {
   const dg = data.dungeons.get(dungeonId);
+  if (worldEconomyActive(data) && data.worldRoutes.nodes.some(node => node.id === dungeonId))
+    return roundGold(data, worldEnemyGold(data,dg.rank,enemy,battleEnemies) * between(rng, LOOT_FORMULAS.gold_rand));
   const dt = data.dropTables.get(dungeonId);
   const econ = data.economy.get(dg.rank);
   const formula = data.balance.loot?.gold_per_enemy ?? LOOT_FORMULAS.gold_per_enemy;
@@ -254,7 +257,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     })));
   const materialBonus = dropBonus + daggerMul - 1;
   for (const e of enemies) {
-    gold += goldForEnemy(data, dungeonId, e, rng, route);
+    gold += goldForEnemy(data, dungeonId, e, rng, route, enemies);
     for (const m of materialsForEnemy(data, dungeonId, e, rng, materialBonus, ruleSnapshot)) mats[m.id] = (mats[m.id] ?? 0) + m.count;
   }
   const site = dropRefreshActive(data) && data.worldRoutes?.nodes.find(node=>node.id===dungeonId);

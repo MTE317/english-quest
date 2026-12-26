@@ -77,8 +77,8 @@ test('工房の強化・比較表示・戦闘・現在のセーブ再読込は�
   const m=game.party[0];
   const gear={...preview('medium_body_t2'),uid:game.nextUid++,affixes:{},affixPositions:{}};
   m.equip.body=gear;game.gold=1e8;
-  game.storage.materials.enhancement_stone_star_1=54;
-  game.storage.materials.mana_star_1=15;
+  game.storage.materials.enhancement_stone_star_1=50;
+  game.storage.materials.mana_star_1=13;
   const storage=new MemoryStorage(), session=new GameSession({storage});
   session.startNew(game);
   const effects=equipmentEffectRows(data,m,gear);
@@ -99,7 +99,7 @@ test('工房の強化・比較表示・戦闘・現在のセーブ再読込は�
   const member=reloaded.game.party[0],item=member.equip.body;
   assert.equal(item.uid,gear.uid);
   assert.equal(item.enh,10);
-  assert.deepEqual(item.enhancePaidStarStones,{enhancement_stone_star_1:54});
+  assert.deepEqual(item.enhancePaidStarStones,{enhancement_stone_star_1:50});
   const stats=computeStats(data,member);
   const battle=createBattle(data,reloaded.game,{enemies:[makeEnemy(data,'slime',{lv:1})],seed:5});
   const actual=battleStats(data,reloaded.game,battle,0);

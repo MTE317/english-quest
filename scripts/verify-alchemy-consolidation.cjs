@@ -41,14 +41,14 @@ const root=path.resolve(__dirname,'..'),base='http://english-quest.test';
    await page.getByRole('button',{name:/攻勢の香・初級、所持/}).click();
    await page.getByRole('button',{name:'調合する',exact:true}).click();
    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('englishQuest.save.v5')).game.items.offense_g1===1);
-   assert.equal((await saved()).game.gold,9670);
+   assert.equal((await saved()).game.gold,9690);
    await page.goto(base+'/game/index.html?facility=items&tab=buy');
    await page.getByRole('group',{name:'商品カテゴリ'}).getByRole('button',{name:'道具',exact:true}).click();
    await page.getByRole('button',{name:/帰還の羽、所持/}).click();
    await page.getByRole('button',{name:'1個買う',exact:true}).click();
    await page.getByRole('button',{name:'確定する',exact:true}).click();
    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('englishQuest.save.v5')).game.items.return_feather===2);
-   assert.equal((await saved()).game.gold,4670);
+   assert.equal((await saved()).game.gold,4690);
 
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    await page.goto(base+'/game/dungeon.html');

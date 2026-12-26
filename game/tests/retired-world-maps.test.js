@@ -1,3 +1,4 @@
+import {installWorldEconomy} from '../js/world-economy.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
@@ -12,7 +13,8 @@ import { LEARNING_KEY } from '../js/storage.js';
 import { MemoryStorage, seededRng } from './helpers.js';
 
 const current = await loadLiveData();
-const historical = await loadLiveData({legacyWorldFixtures:true});
+// Compare retirement behavior under identical economy rules; STEP5 has its own price tests.
+const historical = installWorldEconomy(await loadLiveData({legacyWorldFixtures:true}));
 const currentIds = new Set(current.worldRoutes.nodes.map(n=>n.id));
 const oldIds = new Set([...historical.legacyWorldRoutes.nodes,...historical.previousWorldRoutes.nodes].map(n=>n.id));
 const fresh = data => createNewGame(data,defaultPartySpecs(data));

@@ -259,6 +259,13 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0
       ],
       "essenceWeights": [
@@ -271,34 +278,62 @@
         "stone": 1,
         "powder": 5,
         "essence": 1
-      }
+      },
+      "legacyStoneWeights": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     "star2": {
       "stoneWeights": [
+        30,
+        70,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "essenceWeights": [
+        85,
+        15,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 1,
+        "powder": 6,
+        "essence": 2
+      },
+      "legacyStoneWeights": [
         40,
         35,
         25,
         0,
         0
-      ],
-      "essenceWeights": [
-        85,
-        15,
-        0,
-        0
-      ],
-      "base": {
-        "stone": 1,
-        "powder": 6,
-        "essence": 2
-      }
+      ]
     },
     "star3": {
       "stoneWeights": [
+        5,
         25,
-        30,
-        30,
-        15,
+        70,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0
       ],
       "essenceWeights": [
@@ -311,15 +346,29 @@
         "stone": 1,
         "powder": 6,
         "essence": 2
-      }
+      },
+      "legacyStoneWeights": [
+        25,
+        30,
+        30,
+        15,
+        0
+      ]
     },
     "star4": {
       "stoneWeights": [
-        15,
-        20,
-        30,
+        0,
+        5,
         25,
-        10
+        70,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ],
       "essenceWeights": [
         40,
@@ -331,15 +380,29 @@
         "stone": 2,
         "powder": 8,
         "essence": 2
-      }
+      },
+      "legacyStoneWeights": [
+        15,
+        20,
+        30,
+        25,
+        10
+      ]
     },
     "star5": {
       "stoneWeights": [
-        15,
-        20,
-        30,
+        0,
+        0,
+        5,
         25,
-        10
+        70,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ],
       "essenceWeights": [
         40,
@@ -351,15 +414,29 @@
         "stone": 2,
         "powder": 8,
         "essence": 2
-      }
+      },
+      "legacyStoneWeights": [
+        15,
+        20,
+        30,
+        25,
+        10
+      ]
     },
     "star6": {
       "stoneWeights": [
-        15,
-        20,
-        30,
+        0,
+        0,
+        0,
+        5,
         25,
-        10
+        70,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ],
       "essenceWeights": [
         40,
@@ -371,15 +448,29 @@
         "stone": 2,
         "powder": 8,
         "essence": 2
-      }
+      },
+      "legacyStoneWeights": [
+        15,
+        20,
+        30,
+        25,
+        10
+      ]
     },
     "star7": {
       "stoneWeights": [
-        10,
-        15,
+        0,
+        0,
+        0,
+        0,
+        5,
         25,
-        30,
-        20
+        70,
+        0,
+        0,
+        0,
+        0,
+        0
       ],
       "essenceWeights": [
         20,
@@ -391,15 +482,29 @@
         "stone": 2,
         "powder": 10,
         "essence": 3
-      }
+      },
+      "legacyStoneWeights": [
+        10,
+        15,
+        25,
+        30,
+        20
+      ]
     },
     "star8": {
       "stoneWeights": [
-        10,
-        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
         25,
-        30,
-        20
+        70,
+        0,
+        0,
+        0,
+        0
       ],
       "essenceWeights": [
         20,
@@ -411,15 +516,29 @@
         "stone": 2,
         "powder": 10,
         "essence": 3
-      }
+      },
+      "legacyStoneWeights": [
+        10,
+        15,
+        25,
+        30,
+        20
+      ]
     },
     "star9": {
       "stoneWeights": [
-        10,
-        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
         25,
-        30,
-        20
+        70,
+        0,
+        0,
+        0
       ],
       "essenceWeights": [
         20,
@@ -431,15 +550,29 @@
         "stone": 2,
         "powder": 10,
         "essence": 3
-      }
+      },
+      "legacyStoneWeights": [
+        10,
+        15,
+        25,
+        30,
+        20
+      ]
     },
     "star10": {
       "stoneWeights": [
-        10,
-        10,
-        20,
-        30,
-        30
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        25,
+        70,
+        0,
+        0
       ],
       "essenceWeights": [
         10,
@@ -451,15 +584,29 @@
         "stone": 3,
         "powder": 12,
         "essence": 3
-      }
+      },
+      "legacyStoneWeights": [
+        10,
+        10,
+        20,
+        30,
+        30
+      ]
     },
     "star11": {
       "stoneWeights": [
-        10,
-        10,
-        20,
-        30,
-        30
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        25,
+        70,
+        0
       ],
       "essenceWeights": [
         10,
@@ -471,15 +618,29 @@
         "stone": 3,
         "powder": 12,
         "essence": 3
-      }
+      },
+      "legacyStoneWeights": [
+        10,
+        10,
+        20,
+        30,
+        30
+      ]
     },
     "star12": {
       "stoneWeights": [
-        10,
-        10,
-        15,
-        30,
-        35
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        25,
+        70
       ],
       "essenceWeights": [
         10,
@@ -491,7 +652,14 @@
         "stone": 3,
         "powder": 15,
         "essence": 4
-      }
+      },
+      "legacyStoneWeights": [
+        10,
+        10,
+        15,
+        30,
+        35
+      ]
     }
   }
 }

@@ -9,7 +9,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
-  studyBuckets, bucketStart, studyRewardLabel } from '../study-journal.js?v=gear12-1';
+  studyBuckets, bucketStart, studyRewardLabel, studyStoneWeights } from '../study-journal.js?v=gear12-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -115,7 +115,7 @@ function rewardPanel(status) {
     }, el('strong', {}, label), el('small', {}, `${table.base[kind]}〜${table.base[kind] * 5}個`), el('span', {}, '1回引く')))),
     el('details', {}, el('summary', {}, '抽選確率を見る'),
       el('p', {}, config.tiers.map(tier => `${tier.name} ${tier.weight}%（数量×${tier.multiplier}）`).join(' ／ ')),
-      el('p', {}, '強化石：' + table.stoneWeights.map((weight, i) => `${starStoneActive(data)?'★'+(i+1):'第'+(i+1)+'段階'} ${weight}%`).join(' ／ ')),
+      el('p', {}, '強化石：' + studyStoneWeights(data,table).map((weight, i) => weight ? `${starStoneActive(data)?'★'+(i+1):'第'+(i+1)+'段階'} ${weight}%` : null).filter(Boolean).join(' ／ ')),
       el('p', {}, 'エッセンス：' + studyEssenceWeights(data,table).map((weight, i) => `${essenceRefreshActive(data)?'エッセンス'+essenceGradeNames[i]:data.essences.stages[i].name} ${weight}%`).join(' ／ ')),
       el('p', {}, `エッセンスの系統は全${data.essences.families.length}種類から均等に抽選します。等級と数量は別々に抽選します。`)),
     journalOf(session.game).draws.length ? el('details', {}, el('summary', {}, '最近の獲得素材'),
