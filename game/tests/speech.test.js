@@ -12,7 +12,8 @@ async function setup(t, voices = []) {
   synthesis.voices = voices;
   synthesis.calls = [];
   synthesis.paused = false;
-  synthesis.getVoices = () => synthesis.voices;
+  synthesis.voiceReads = 0;
+  synthesis.getVoices = () => { synthesis.voiceReads++; return synthesis.voices; };
   synthesis.speak = u => synthesis.calls.push(['speak', u]);
   synthesis.cancel = () => synthesis.calls.push(['cancel']);
   synthesis.resume = () => { synthesis.paused = false; synthesis.calls.push(['resume']); };
@@ -22,7 +23,7 @@ async function setup(t, voices = []) {
   Object.defineProperty(globalThis, 'window', { configurable: true, value: window });
   const speech = await import(`../js/speech.js?test=${++imports}`);
   t.after(() => {
-    speech.stopSpeech();
+    window.dispatchEvent(new Event('pagehide'));
     if (previous) Object.defineProperty(globalThis, 'window', previous);
     else delete globalThis.window;
   });
@@ -102,4 +103,82 @@ test('英語音声を利用できない環境でもエラーを通知してゲ�
   delete h.window.speechSynthesis;
   h.speech.speak('test', { onError: e => errors.push(e) });
   assert.deepEqual(errors, ['synthesis-failed', 'unavailable']);
+});
+
+function userClick(h, trusted = true) {
+  const event = new Event('click');
+  Object.defineProperty(event, 'isTrusted', { value: trusted });
+  h.window.dispatchEvent(event);
+}
+
+test('初回の通常操作で無音の準備を行い、非同期ロック解放後の最初の英文を再生できる', async t => {
+  const h = await setup(t, [local]);
+  assert.equal(h.synthesis.voiceReads, 1, 'ページの読み込み時点から音声一覧を取得');
+  let gesture = false;
+  let permitted = false;
+  const errors = [];
+  h.synthesis.speak = u => {
+    h.synthesis.calls.push(['speak', u]);
+    if (gesture) permitted = true;
+    if (!permitted) u.emit('error', 'not-allowed');
+    else { u.emit('start'); u.emit('end'); }
+  };
+  userClick(h, false);
+  assert.equal(h.utterances().length, 0);
+  gesture = true;
+  userClick(h);
+  gesture = false;
+  // 戦闘の withLearningLock と同様に、クリック処理の外で問題が確定する。
+  await new Promise(resolve => setImmediate(resolve));
+  let starts = 0;
+  h.speech.speak('The first battle question.', { onError: e => errors.push(e), onStart: () => starts++ });
+  userClick(h);
+  h.speech.speak('The next question.');
+  assert.deepEqual(h.utterances().map(u => [u.text, u.volume]),
+    [['ready', 0], ['The first battle question.', 1], ['The next question.', 1]]);
+  assert.equal(starts, 1);
+  assert.deepEqual(errors, []);
+});
+
+test('準備中の重複操作は発話を増やさず、失敗時は次の通常操作で再試行する', async t => {
+  const h = await setup(t);
+  userClick(h);
+  userClick(h);
+  const warm = h.utterances()[0];
+  assert.equal(h.utterances().length, 1);
+  assert.equal(warm.volume, 0);
+  warm.emit('error', 'synthesis-failed');
+  h.synthesis.voices = [local];
+  userClick(h);
+  const retry = h.utterances()[1];
+  assert.equal(retry.voice, local);
+  retry.emit('start');
+  retry.emit('end');
+  userClick(h);
+  assert.equal(h.utterances().length, 2);
+  h.speech.speak('question');
+  h.utterances()[2].emit('error', 'not-allowed');
+  userClick(h);
+  assert.equal(h.utterances()[3].volume, 0);
+});
+
+test('音声一覧の通知が最初の発話エラーより先でも、英語音声で再試行する', async t => {
+  const h = await setup(t);
+  h.speech.speak('first');
+  h.synthesis.voices = [local];
+  h.synthesis.dispatchEvent(new Event('voiceschanged'));
+  h.utterances()[0].emit('error', 'synthesis-failed');
+  assert.equal(h.utterances().length, 2);
+  assert.equal(h.utterances()[1].voice, local);
+});
+
+test('準備中にページを離れたら取り消し、復帰後の操作で新たに準備する', async t => {
+  const h = await setup(t, [local]);
+  userClick(h);
+  const stale = h.utterances()[0];
+  h.window.dispatchEvent(new Event('pagehide'));
+  assert.equal(h.synthesis.calls.at(-1)[0], 'cancel');
+  stale.emit('end');
+  userClick(h);
+  assert.equal(h.utterances().length, 2);
 });

@@ -20,7 +20,7 @@ import {
 } from '../dungeon.js?v=step9-debug-cleanup-1';
 import { backpackSummary } from '../loot.js?v=step9-debug-cleanup-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=step9-debug-cleanup-1';
-import { createBattleView } from '../ui/battle-view.js?v=step9-debug-cleanup-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-speech-init-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=step9-debug-cleanup-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=step9-debug-cleanup-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
