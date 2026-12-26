@@ -278,7 +278,7 @@
               "1": 50,
               "2": 50
             },
-            "strong": [],
+            "strong": ["map8_garm"],
             "lowSupport": [],
             "patterns": [
               { "id": "61a-1", "count": 1, "weight": 10, "enemies": ["map8_garm"], "seasonal_variants": {} },
@@ -1372,7 +1372,7 @@
     "map8_garm": {
       "name": "石晶のガルム",
       "types": ["golem"],
-      "role": "normal",
+      "role": "strong",
       "tactic": "護衛",
       "weak": ["water", "blunt"],
       "resist": ["slash", "pierce"],
@@ -1387,12 +1387,12 @@
       },
       "profiles": {
         "8": {
-          "level": 74,
-          "hp": 8100,
-          "str": 3910,
-          "mag": 2350,
-          "def": 154,
-          "res": 83,
+          "level": 78,
+          "hp": 9315,
+          "str": 4223,
+          "mag": 2538,
+          "def": 162,
+          "res": 87,
           "spd": 356,
           "mp": 38,
           "actionCount": 2
@@ -2202,7 +2202,7 @@
     ],
     [
       "map8_garm",
-      "normal",
+      "strong",
       "necklace_t16",
       "map8_named_garm_necklace",
       "塩晶の首飾り",

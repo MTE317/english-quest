@@ -317,7 +317,7 @@
           "counts": [1,2],
           "formation": {
             "counts": {"1":36,"2":64},
-            "strong": [],
+            "strong": ["map14_orti"],
             "lowSupport": [],
             "patterns": [
               {"id":"94b-1","count":1,"weight":9,"enemies":["map14_rines"],"seasonal_variants":{}},
@@ -820,14 +820,14 @@
     "map14_orti": {
       "name": "雷文のオルティ",
       "types": ["golem"],
-      "role": "normal",
+      "role": "strong",
       "tactic": "狙撃",
       "weak": ["earth"],
       "resist": ["pierce"],
       "strongWeak": [],
       "immune": ["thunder"],
       "statusAffinity": {"blind":"◎","fear":"△","bleed":"×"},
-      "profiles": {"9":{"level":87,"hp":8960,"str":5303,"mag":3288,"def":143,"res":112,"spd":452,"mp":43,"actionCount":2}},
+      "profiles": {"9":{"level":88,"hp":10304,"str":5727,"mag":3551,"def":150,"res":118,"spd":452,"mp":43,"actionCount":2}},
       "actions": [
         {"id":"basic","name":"雷の字","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
         {"id":"signature","name":"雷文の狙撃","kind":"attack","type":"physical","element":"thunder","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},

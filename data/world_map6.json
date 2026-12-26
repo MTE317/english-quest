@@ -187,7 +187,7 @@
               "1": 35,
               "2": 65
             },
-            "strong": [],
+            "strong": ["map6_turim"],
             "lowSupport": [],
             "patterns": [
               { "id": "47a-1", "count": 1, "weight": 12, "enemies": [ "map6_serau" ], "seasonal_variants": {} },
@@ -1196,7 +1196,7 @@
       "types": [
         "beast"
       ],
-      "role": "normal",
+      "role": "strong",
       "tactic": "重戦士",
       "weak": [
         "fire",
@@ -1213,12 +1213,12 @@
       },
       "profiles": {
         "6": {
-          "level": 56,
-          "hp": 4840,
-          "str": 2110,
-          "mag": 1410,
-          "def": 74,
-          "res": 61,
+          "level": 58,
+          "hp": 5566,
+          "str": 2279,
+          "mag": 1523,
+          "def": 78,
+          "res": 64,
           "spd": 298,
           "mp": 26,
           "actionCount": 1

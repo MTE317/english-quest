@@ -117,7 +117,7 @@
           "counts": [1,2],
           "formation": {
             "counts": {"1":43,"2":57},
-            "strong": [],
+            "strong": ["map20_molvi"],
             "lowSupport": [],
             "patterns": [
               {"id":"121b-1","count":1,"weight":11,"enemies":["map20_nexa"],"seasonal_variants":{}},
@@ -382,14 +382,14 @@
     "map20_molvi": {
       "name": "異星のモルヴィ",
       "types": ["aberration"],
-      "role": "normal",
+      "role": "strong",
       "tactic": "魔法",
       "weak": ["ice"],
       "resist": ["light","dark"],
       "strongWeak": [],
       "immune": ["thunder"],
       "statusAffinity": {"silence":"◎","paralysis":"×","fear":"△"},
-      "profiles": {"11":{"level":107,"hp":13100,"str":4100,"mag":6720,"def":147,"res":196,"spd":532,"mp":64,"actionCount":2}},
+      "profiles": {"11":{"level":108,"hp":15065,"str":4428,"mag":7258,"def":154,"res":206,"spd":532,"mp":64,"actionCount":2}},
       "actions": [
         {"id":"basic","name":"雷火","kind":"attack","type":"magic","element":"thunder","targets":1,"power":0.86,"weight":46,"mp":0,"cooldown":0},
         {"id":"signature","name":"星の放電","kind":"attack","type":"magic","element":"thunder","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},

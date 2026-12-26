@@ -46,4 +46,4 @@
 - **旧システム**：[全体概要](../game-overview.md)、[旧チェックリスト](../checklist.md)、[戦闘・職の旧設計](game-system.md)、[学習施設](learning-rank.md)、[依頼と経済](quests-economy.md)、[エンドゲーム](endgame.md)。旧冒険者ランク・名声、JP、月会費、訓練、昇格試験、依頼掲示板、旧武器熟練度は新規プレイの根拠にしない。
 - [過去の実装台帳](../implementation-ledger.md) と [棚卸しの差分・検証](../verification/current-spec-audit-20261208.md)。
 
-- **STEP4追加設計（未採用）**：[MAP6〜20 希少種34地点・強敵12種の候補](../design/step4-rare-strong-expansion-20261226.md)。現行実装には未反映。
+- **STEP4追加設計（採用）**：[MAP6〜20 希少種34地点・強敵12種](../design/step4-rare-strong-expansion-20261226.md)。実戦計測により希少種のHPを調整し正式反映。

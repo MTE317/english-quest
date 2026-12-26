@@ -256,7 +256,7 @@ test('全123地点の生息枠で希少種を1枠ずつ加え、未観測なら�
     assert.deepEqual(hidden, slots.map((s,i)=>i===index ? {...s,encounteredId:null} : s));
     assert.deepEqual(hidden[index], {seasonNames:'通年',inSeason:true,encounteredId:null,hasLockedRecipe:false});
   }
-  assert.equal(added,22);
+  assert.equal(added,56);
   assert.equal(observed.size,12);
 });
 

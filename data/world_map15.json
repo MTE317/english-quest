@@ -235,7 +235,7 @@
           "counts": [1,2],
           "formation": {
             "counts": {"1":36,"2":64},
-            "strong": [],
+            "strong": ["map15_magnil"],
             "lowSupport": [],
             "patterns": [
               {"id":"99b-1","count":1,"weight":12,"enemies":["map15_garne"],"seasonal_variants":{}},
@@ -885,14 +885,14 @@
     "map15_magnil": {
       "name": "磁輪盾マグニル",
       "types": ["machine"],
-      "role": "normal",
+      "role": "strong",
       "tactic": "護衛",
       "weak": ["water"],
       "resist": ["slash"],
       "strongWeak": [],
       "immune": ["thunder"],
       "statusAffinity": {"blind":"◎","stun":"◎","bleed":"×"},
-      "profiles": {"9":{"level":86,"hp":10014,"str":4939,"mag":3062,"def":166,"res":112,"spd":383,"mp":43,"actionCount":2}},
+      "profiles": {"9":{"level":88,"hp":11516,"str":5334,"mag":3307,"def":174,"res":118,"spd":383,"mp":43,"actionCount":2}},
       "actions": [
         {"id":"basic","name":"雷輪撃","kind":"attack","type":"physical","element":"thunder","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
         {"id":"signature","name":"磁輪打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},

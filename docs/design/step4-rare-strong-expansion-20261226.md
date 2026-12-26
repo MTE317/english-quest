@@ -1,6 +1,6 @@
-# STEP4：MAP6〜20の希少種・強敵の追加設計（未採用）
+# STEP4：MAP6〜20の希少種・強敵の追加設計（採用）
 
-現行マスターを入力にした候補選定。**本PRでは希少種・強敵の設定を有効化しない。** ゴールド収支の旧テンプレート差は次の経済精査に留保し、倍率・価格は変更しない。
+以下は候補選定時の設計記録。正式実装では全34地点・12強敵を採用し、希少種のHPを実戦により調整した。ゴールド収支の旧テンプレート差は次の経済精査に留保し、倍率・価格は変更しない。実装・検証結果は [検証記録](../../game/verification/step4-expansion/README.md) を参照。
 
 ## ⑤ 希少種
 
@@ -23,7 +23,7 @@ MAP6〜20のうち、強敵入り通常編成があるのは3地域（再登場�
 
 ## 具体データと実装時の合格基準
 
-[機械可読候補表（地点、★、種別、数値、期待値）](../../game/verification/step4-world-consistency/expansion-plan.json) は [生成スクリプト](../../game/verification/step4-world-consistency/expansion-plan.mjs) から再現可能。現行マスターを変更しない。候補表はネタバレを含むためゲーム内には公開しない。
+[機械可読候補表（地点、★、種別、数値、期待値）](../../game/verification/step4-world-consistency/expansion-plan.json) は [生成スクリプト](../../game/verification/step4-world-consistency/expansion-plan.mjs) から再現可能。候補生成時点のマスターを変更しない。候補表はネタバレを含むためゲーム内には公開しない。
 
 実装承認後は次を行う。
 

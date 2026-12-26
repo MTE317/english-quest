@@ -41,7 +41,7 @@ function sessionFor(site, game=newGame(), storage=new MemoryStorage()) {
 }
 
 test('配置、出現率境界、8体上限、戦闘番号単位の再抽選防止',()=>{
-  assert.equal(sites.length,22);
+  assert.equal(sites.length,56);
   assert.equal(rareSpecies.length,12);
   const ids=new Set();
   for (const node of data.worldRoutes.nodes) {

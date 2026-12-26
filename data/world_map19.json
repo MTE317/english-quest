@@ -52,7 +52,7 @@
           "counts": [1,3],
           "formation": {
             "counts": {"1":40,"2":54,"3":6},
-            "strong": [],
+            "strong": ["map19_margo"],
             "lowSupport": [],
             "patterns": [
               {"id":"116b-1","count":1,"weight":10,"enemies":["map19_gald"],"seasonal_variants":{}},
@@ -272,14 +272,14 @@
     "map19_margo": {
       "name": "鉄鎚のマルゴ",
       "types": ["giant"],
-      "role": "normal",
+      "role": "strong",
       "tactic": "重戦士",
       "weak": ["wind"],
       "resist": ["earth","blunt","slash"],
       "strongWeak": [],
       "immune": [],
       "statusAffinity": {"blind":"◎","stun":"△","fear":"△"},
-      "profiles": {"11":{"level":106,"hp":16470,"str":6900,"mag":4260,"def":218,"res":140,"spd":465,"mp":49,"actionCount":2}},
+      "profiles": {"11":{"level":108,"hp":18941,"str":7452,"mag":4601,"def":229,"res":147,"spd":465,"mp":49,"actionCount":2}},
       "actions": [
         {"id":"basic","name":"鎚打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
         {"id":"signature","name":"鉄塊落とし","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.28,"weight":34,"mp":3,"cooldown":1},
