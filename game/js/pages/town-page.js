@@ -141,7 +141,7 @@ function showHome(g) {
       { detail, action: heroAction(run.challenge ? 'challenge.html' : 'dungeon.html', '冒険を続ける') }));
     return;
   }
-  const header = sceneHeader(null, 'town', {
+  const header = sceneHeader('冒険者の町', 'town', {
     status: statusBar(g, { showPartyLevel: true }),
   });
   header.classList.add('town-home-hero');
@@ -329,11 +329,11 @@ function draw() {
   view.classList.toggle('guild-view', !!inFacility && facility.id === 'guild');
   setSceneMusic(inFacility ? (facility.id === 'guild' ? 'tavern' : 'facility') : 'town');
   if (session.readOnly) {
-    render(view, sceneHeader(null, 'town'), el('p', { class: 'panel' }, 'このセーブは、より新しいバージョンのゲームで作成されています。'), townUtilityLinks());
+    render(view, sceneHeader('冒険者の町', 'town'), el('p', { class: 'panel' }, 'このセーブは、より新しいバージョンのゲームで作成されています。'), townUtilityLinks());
     return;
   }
   if (!g?.party) {
-    render(view, sceneHeader(null, 'town', {
+    render(view, sceneHeader('冒険者の町', 'town', {
       detail: '仲間を編成してダンジョンへ。英語の4択に正解すると、仲間が攻撃やスキルを繰り出します。',
       action: heroAction('party.html', 'パーティーを作る'),
     }), session.loadStatus === 'broken'

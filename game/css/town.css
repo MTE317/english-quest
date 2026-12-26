@@ -532,6 +532,7 @@ body:has(.guild-view) {
   min-height: clamp(270px, 30vw, 365px);
   padding: 14px 20px;
 }
+.quest-ui .town-home-hero .scene-copy { margin-bottom: 8px; }
 .quest-ui .town-home-hero .town-status { margin-top: 0; }
 .quest-ui .town-utility-links {
   justify-content: center;
@@ -544,14 +545,14 @@ body:has(.guild-view) {
     /* 上部55px・メイン上余白12px・固定タブ68px・補助メニュー上余白8px。
        余った高さはメニュー下の空間にし、補助リンクは初期表示のタブの裏へ。 */
     display: grid;
-    grid-template-rows: minmax(92px, clamp(255px, 43svh, 365px)) auto minmax(0, 1fr);
+    grid-template-rows: minmax(144px, clamp(255px, 43svh, 365px)) auto minmax(0, 1fr);
     height: calc(100svh - 143px - env(safe-area-inset-bottom));
     min-height: min-content;
   }
   /* 補助リンクが固定タブの半透明背景を透けて見えないようにする。 */
   .quest-ui:has(.town-primary-menu) .travel-nav { background: #101c30; }
   .quest-ui .scene-header.town-home-hero {
-    min-height: 92px;
+    min-height: 144px;
     padding: 10px;
   }
   .quest-ui .town-facility-directory { margin-top: 8px; }
