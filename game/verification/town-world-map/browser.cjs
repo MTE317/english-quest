@@ -18,6 +18,7 @@ const saveKey = 'englishQuest.save.v5';
       await page.goto(base + '/game/index.html');
       await page.getByRole('link', {name:'パーティーを作る', exact:false}).waitFor();
       assert.equal(await page.locator('#facility-list').count(), 0);
+      assert.equal(await page.getByRole('heading',{name:'冒険者の町',exact:true}).count(),1);
       const levels = width === 320 ? [1, 1, 1, 1, 1, 1] : width === 390 ? [12, 12, 13, 13, 13, 14] : [120, 120, 120, 120, 120, 120];
       const destination = await page.evaluate(async levels => {
         const {loadGameData} = await import('./js/gamedata.js?v=step7-load-1');
@@ -44,7 +45,8 @@ const saveKey = 'englishQuest.save.v5';
       assert.equal(await page.locator('.scene-header a[href="dungeon.html"]').count(),0);
       assert.equal(await page.locator('.scene-header a[href="party.html"]').count(),0);
       assert.equal(await page.getByRole('heading',{name:'施設案内',exact:true}).count(),0);
-      assert.equal(await page.getByText('冒険者の町',{exact:true}).count(),0);
+      const townTitle = page.getByRole('heading',{name:'冒険者の町',exact:true});
+      assert.equal(await townTitle.count(),1);
       const nav = page.getByRole('navigation', {name:'冒険メニュー'});
       assert.deepEqual((await nav.getByRole('link').allTextContents()).map(s=>s.trim()), ['町','パーティー','工房','ワールドマップ']);
       assert.deepEqual(await nav.getByRole('link').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),
@@ -89,6 +91,10 @@ const saveKey = 'englishQuest.save.v5';
       }
       assert.equal(await page.evaluate(()=>scrollY),0);
       const status = page.locator('.scene-header .town-status');
+      const titleBox = await townTitle.boundingBox(), statusBox = await status.boundingBox();
+      assert.ok(titleBox.y >= hero.y && titleBox.y+titleBox.height <= statusBox.y, 'town title is inside scenery and above status');
+      assert.ok(titleBox.x >= hero.x && titleBox.x+titleBox.width <= hero.x+hero.width, 'town title fits within scenery');
+      assert.ok(statusBox.y+statusBox.height <= hero.y+hero.height, 'status fits within scenery');
       assert.deepEqual(await status.locator('dt').allTextContents(),['所持金','パーティーLv']);
       assert.deepEqual(await status.locator('dd').allTextContents(),['10,000 G','Lv.'+Math.floor(levels.reduce((a,b)=>a+b,0)/levels.length)]);
       const goldBox=await status.locator('div').nth(0).boundingBox(), levelBox=await status.locator('div').nth(1).boundingBox();
