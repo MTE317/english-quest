@@ -1,3 +1,5 @@
+import { currentMonsterRole } from './enemy-placement-role.js';
+import { fixedBossIds } from './world-fixed-bosses.js';
 import { guildHabitatInfo, habitatPaidPrice } from './guild-habitat.js?v=dungeon-info-icons-1';
 import { catalogMonster, monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { RARITY_CRYSTAL_IDS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
@@ -44,8 +46,9 @@ export function habitatRewardsActive(data) {
 
 // Only an actual final fixed boss counts; mid-bosses and roaming bounties
 // are included in the habitat book but do not get separate boss-clear rewards.
-function hasFinalBoss(node) {
-  return Boolean(node.fixedBattles ? node.fixedBattles[node.battles]?.boss : node.bossId);
+function hasFinalBoss(data,node) {
+  const ids=node.fixedBattles?fixedBossIds(node.fixedBattles[node.battles]):[node.bossId].filter(Boolean);
+  return ids.some(id=>currentMonsterRole(data,id)==='boss');
 }
 
 function row(claimed, key, label, current, total, materials) {
@@ -81,7 +84,7 @@ export function habitatRewardState(data, game) {
   const metrics = new Map();
   for (const node of nodes) {
     const info = guildHabitatInfo(data, game, node.id);
-    const hasBoss = hasFinalBoss(node);
+    const hasBoss = hasFinalBoss(data,node);
     if (!info || !info.slots.length) {
       metrics.set(node.id, { observe: false, boss: false, complete: false, hasBoss });
       continue;

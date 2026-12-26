@@ -349,7 +349,7 @@
   },
   "guestProfiles": {
     "eq3_sealed_golem": {"6":{"level":57,"hp":5380,"str":2750,"mag":1690,"def":151,"res":71,"spd":277,"mp":33,"actionCount":1}},
-    "map4_melt_volk": {"6":{"level":55,"hp":5160,"str":2790,"mag":1840,"def":143,"res":74,"spd":286,"mp":34,"actionCount":1}}
+    "map4_melt_volk": {"6":{"level":58,"hp":5160,"str":2790,"mag":1840,"def":143,"res":74,"spd":286,"mp":34,"actionCount":1}}
   },
   "enemies": {
     "map12_cram": {

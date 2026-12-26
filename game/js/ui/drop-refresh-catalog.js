@@ -30,7 +30,7 @@ export function dropRefreshSiteInfo(data, dungeonId) {
     ...(profile?{tendency:{category:profile.category?CATEGORY_LABELS[profile.category]:'特になし（共通比率）',
       categoryKey:profile.category, primary:dungeonThemeLabel(data,profile.primary), secondary:dungeonThemeLabel(data,profile.secondary),
       primaryKey:profile.primary, secondaryKey:profile.secondary, chance:profile.affixChance, primaryShare:profile.primaryShare}}:{}),
-    ...(rush?{rush}:rarityFirstActive(data)?{ordinaryRange:data.balance.loot_refresh.rarityFirst.normalBattleWeights.map((w,i)=>w>0?i+2:null).filter(Boolean)}:{}),
+    ...(rush?{rush}:rarityFirstActive(data)&&node.sections?.length!==0?{ordinaryRange:data.balance.loot_refresh.rarityFirst.normalBattleWeights.map((w,i)=>w>0?i+2:null).filter(Boolean)}:{}),
     categories: [...totals].map(([key,value]) => ({ key, label:CATEGORY_LABELS[key], rate:value/sum })),
   };
 }

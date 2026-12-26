@@ -12,7 +12,7 @@ import {installIntroEquipmentTrial} from './intro-equipment-trial.js?v=gear12-1'
 import { validateWeightRules } from './equipment-weight.js?v=gear12-1';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=gear12-1';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=gear12-1';
-import { validateDropRefresh, validateNamedDropBalance, snapshotLegacyDropCraft } from './drop-refresh.js?v=alchemy-loot-1';
+import { validateDropRefresh, validateNamedDropBalance, validateBossRushCoverage, snapshotLegacyDropCraft } from './drop-refresh.js?v=alchemy-loot-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=gear12-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=expedition-save-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=gear12-1';
@@ -362,6 +362,7 @@ export function buildGameData(raw) {
     installRegion(current,raw.worldMap20,20);
     if (current.currentBattleOnly) {
       validateDungeonLootProfiles(current);
+      validateBossRushCoverage(current);
       validateNamedDropBalance(current);
       // Templates are construction inputs, not playable or discoverable locations.
       const ids = new Set(current.worldRoutes.nodes.map(node => node.id));

@@ -124,7 +124,7 @@ test('★8〜12の調合・再付与・強化・分解・売却、下級魔素�
   assert.throws(()=>manaPlan(game.storage.materials,13,1),/等級/);
 });
 
-test('吹雪の双関だけで中ボス・ボスの既存報酬の後に追加抽選し、固有品と素材を保つ',()=>{
+test('吹雪の双関で中ボス・ボスの既存報酬の後に追加抽選し、固有品と素材を保つ',()=>{
   const game=fresh();
   const {data:d,node,fight}=rushFixture(data);
   const rule=d.balance.loot_refresh.bossRushCommon[node.key];

@@ -6,7 +6,7 @@ import { enemyTacticsSitesV4, enemyTacticsActionsV4 } from './enemy-tactics-map2
 import { enemyTacticsSitesV3, enemyTacticsActionsV3 } from './enemy-tactics-map1-complete.js?v=1';
 import { enemyTacticsSitesV2, enemyTacticsActionsV2 } from './enemy-tactics-map1-woods-road-hill.js?v=1';
 // MAP1第1弾。設計原本 #526 / #522 / #520。戦闘生成後の行動テーブルだけを置換する。
-export const currentEnemyTacticsRevision = 7;
+export const currentEnemyTacticsRevision = 8;
 export const enemyTacticsSitesV1 = {
   "map1_grassland": [
     "slime",
@@ -81,35 +81,47 @@ export const enemyTacticsActionsV1 = {
   ],
 };
 
+// All historical tables are still the provenance of the published tactics.
+const tables=[
+  [enemyTacticsSitesV1,enemyTacticsActionsV1],
+  [enemyTacticsSitesV2,enemyTacticsActionsV2],
+  [enemyTacticsSitesV3,enemyTacticsActionsV3],
+  [enemyTacticsSitesV4,enemyTacticsActionsV4],
+  [enemyTacticsSitesV5,enemyTacticsActionsV5],
+  [enemyTacticsSitesV6,enemyTacticsActionsV6],
+  [enemyTacticsSitesV7,enemyTacticsActionsV7],
+];
+const actionsFor=(row,id)=>row[1][id]??enemyTacticsActionsV1[id]??enemyTacticsActionsV2[id];
+// Use only IDs actually assigned by the reviewed site tables. Later
+// reviewed definitions take precedence; explicit site scopes stay intact.
+const currentSpeciesActions=new Map();
+for(const row of tables) for(const ids of Object.values(row[0])) for(const id of ids) {
+  const actions=actionsFor(row,id);
+  if(actions) currentSpeciesActions.set(id,actions);
+}
+
 export function applyEnemyTacticsForRun(run, enemies) {
-  // 旧遠征の保存にこの値はない。対象外地点では同一の敵IDでも従来行動。
   const revision=run.enemyTacticsRevision;
   if (!Number.isInteger(revision) || revision < 1 || revision > currentEnemyTacticsRevision) return;
   const id=run.dungeonId;
-  const tables=[
-    [enemyTacticsSitesV1,enemyTacticsActionsV1],
-    [enemyTacticsSitesV2,enemyTacticsActionsV2],
-    [enemyTacticsSitesV3,enemyTacticsActionsV3],
-    [enemyTacticsSitesV4,enemyTacticsActionsV4],
-    [enemyTacticsSitesV5,enemyTacticsActionsV5],
-    [enemyTacticsSitesV6,enemyTacticsActionsV6],
-    [enemyTacticsSitesV7,enemyTacticsActionsV7],
-  ];
   const row=tables.slice(0,revision).find(([sites])=>sites[id]);
-  if (!row) return;
-  const ids=row[0][id];
+  const current=revision===currentEnemyTacticsRevision;
+  if (!row&&!current) return; // only historical comparison uses the old scope.
   for (const enemy of enemies) {
-    if (!ids.includes(enemy.monsterId) || enemy.skillProfile?.version !== 2) continue;
-    // Newly promoted bounties have their own authored v4 profile.
+    if (enemy.skillProfile?.version!==2) continue;
+    // Promoted bounty variants have their own authored v4 profile.
     if (run.worldEncounterRevision === 'world-enemy-v4' && enemy.bounty && ['wandering_armor','thunderbird'].includes(enemy.monsterId)) continue;
-    const skills=(row[1][enemy.monsterId] ?? enemyTacticsActionsV1[enemy.monsterId] ?? enemyTacticsActionsV2[enemy.monsterId]).map((action, i) => {
-      const a = structuredClone(action);
-      return {...a, id: enemy.monsterId + '_' + a.id, basic: i === 0, magic: a.type === 'magic',
-        ...(a.kind === 'heal' ? {rate: a.rate ?? a.effect?.maxHpRate} : {}),
-        ...(a.kind === 'buff' ? {stat: a.stat ?? a.effect?.stat, rate: a.rate ?? a.effect?.rate, turns: a.turns ?? a.effect?.duration} : {})};
+    const local=row?.[0][id]?.includes(enemy.monsterId);
+    const authored=local?actionsFor(row,enemy.monsterId):current?currentSpeciesActions.get(enemy.monsterId):null;
+    if (!authored) continue;
+    const skills=authored.map((action,i)=>{
+      const a=structuredClone(action);
+      return {...a,id:enemy.monsterId+'_'+a.id,basic:i===0,magic:a.type==='magic',
+        ...(a.kind==='heal'?{rate:a.rate??a.effect?.maxHpRate}:{}),
+        ...(a.kind==='buff'?{stat:a.stat??a.effect?.stat,rate:a.rate??a.effect?.rate,turns:a.turns??a.effect?.duration}:{})};
     });
     const phases=skills.find(s=>s.basic)?.phaseThresholds;
-    enemy.skillProfile={...enemy.skillProfile,skills,...(phases ? {redesignPhaseThresholds:phases} : {})};
+    enemy.skillProfile={...enemy.skillProfile,skills,...(phases?{redesignPhaseThresholds:phases}:{})};
   }
   applyEnemyConcepts(run,enemies);
 }

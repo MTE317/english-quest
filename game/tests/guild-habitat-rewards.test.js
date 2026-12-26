@@ -4,6 +4,7 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { habitatRewardState, claimHabitatReward } from '../js/guild-habitat-rewards.js';
+import { currentMonsterRole } from '../js/enemy-placement-role.js';
 import { catalogMonsters } from '../js/monster-catalog.js';
 import { rareSpecies, makeRare } from '../js/rare-species.js';
 import { guildHabitatInfo, habitatPrice, buyGuildHabitat, habitatPaidPrice } from '../js/guild-habitat.js';
@@ -24,7 +25,7 @@ const fullGame = () => {
 };
 const rowsFor = (g, id) => habitatRewardState(data, g).sites.get(id);
 const find = (rows, kind) => rows.find(r => r.key.endsWith(':' + kind));
-const bossNode = nodes.find(n => n.fixedBattles?.[n.battles]?.boss);
+const bossNode = nodes.find(n => currentMonsterRole(data,n.fixedBattles?.[n.battles]?.boss)==='boss');
 const noBoss = nodes.find(n => !n.fixedBattles?.[n.battles]?.boss);
 
 test('購入済みの現行出現候補だけを観測・5体討伐の対象にし、未購入の報酬は請求できない', () => {
@@ -64,12 +65,12 @@ test('全123地点・20地域の完成分の素材・還元・総合報酬と重
   assert.equal(state.sites.size, 123);
   assert.equal(state.regions.size, 20);
   assert.equal(state.world.complete, true);
-  assert.equal(state.rows.length, 372);
+  assert.equal(state.rows.length, 370);
   assert.equal(state.worldAll.complete, true);
   assert.equal(state.worldAll.total, 20);
   const initialGold = g.gold;
   const initial = { ...g.storage.materials };
-  const expected = { rarity_crystal_epic: 206, rarity_crystal_legendary: 299,
+  const expected = { rarity_crystal_epic: 206, rarity_crystal_legendary: 296,
     rarity_crystal_artifact: 292, rarity_crystal_origin: 171,
     rarity_transfer_crystal: 258, rarity_promotion_crystal: 4 };
   for (const r of state.rows) {

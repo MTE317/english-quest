@@ -1,0 +1,110 @@
+[
+  {
+    "site": "map7_spore_woods",
+    "id": "map1_valley_weaver"
+  },
+  {
+    "site": "map8_salt_plain",
+    "id": "mud_slime"
+  },
+  {
+    "site": "map8_salt_plain",
+    "id": "skeleton"
+  },
+  {
+    "site": "map9_drift_beach",
+    "id": "harpy"
+  },
+  {
+    "site": "map9_drift_beach",
+    "id": "map3_shore_kail"
+  },
+  {
+    "site": "map9_tidal_canal",
+    "id": "map3_shore_kail"
+  },
+  {
+    "site": "map9_tidal_canal",
+    "id": "map3_coral_cerula"
+  },
+  {
+    "site": "map9_tidal_canal",
+    "id": "map3_tide_nera"
+  },
+  {
+    "site": "map9_tidal_canal",
+    "id": "map3_pearl_niad"
+  },
+  {
+    "site": "map8_salt_crypt",
+    "id": "map3_moon_wisp"
+  },
+  {
+    "site": "map6_glacier_trail",
+    "id": "map3_palace_glacien"
+  },
+  {
+    "site": "map11_pulsing_shell",
+    "id": "map3_trench_moray"
+  },
+  {
+    "site": "map7_wind_glade",
+    "id": "map4_cloud_safir"
+  },
+  {
+    "site": "map10_frozen_lake",
+    "id": "eq3_coolant_slime"
+  },
+  {
+    "site": "map12_wind_gate",
+    "id": "map4_melt_volk"
+  },
+  {
+    "site": "map6_azure_cave",
+    "id": "map3_trench_reference_mola"
+  },
+  {
+    "site": "map10_frozen_lake",
+    "id": "map3_trench_reference_mola"
+  },
+  {
+    "site": "map11_pulsing_shell",
+    "id": "map5_foundry_riol"
+  },
+  {
+    "site": "map13_lost_ruins",
+    "id": "map5_core_zenith"
+  },
+  {
+    "site": "map16_inverted_mesa",
+    "id": "eq3_sealed_dragon"
+  },
+  {
+    "site": "map6_crystal_mine",
+    "id": "eq3_sealed_golem"
+  },
+  {
+    "site": "map12_wind_gate",
+    "id": "eq3_sealed_golem"
+  },
+  {
+    "site": "map14_archive_court",
+    "id": "eq3_sealed_spirit"
+  },
+  {
+    "site": "map10_black_chapel",
+    "id": "map5_null_lyssa"
+  },
+  {
+    "site": "map7_insect_nest",
+    "id": "eq3_sealed_moth"
+  },
+  {
+    "site": "map15_mutant_waste",
+    "id": "eq3_sealed_moth"
+  },
+  {
+    "site": "map11_predator_house",
+    "id": "eq3_sealed_tree"
+  }
+]

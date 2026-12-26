@@ -1,3 +1,4 @@
+import { currentEncounterRole } from './enemy-placement-role.js';
 import { BOUNTY_NAMED_RARITY_WEIGHTS, NAMED_BALANCE, namedBalanceActive, namedBalanceFor, namedBalanceDefinition, NAMED_BALANCE_GENERATION } from './named-drop-balance.js?v=named-balance-1';
 import { WEAPON_LINEUP, commonWeaponAvailable } from './common-weapon-drops.js';
 import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
@@ -42,6 +43,7 @@ const usable = def => def && !def.affixV2Unavailable && !def.starterIssued
 const definition = (data,id) => armorAcquisitionDefinition(data,id) ?? individualDefinition(data,id);
 export const dropRefreshActive = data => data.balance?.loot_refresh?.active === true;
 export function dropRefreshRole(data,enemy) {
+  if (data.currentBattleOnly) return currentEncounterRole(data,enemy);
   const role = data.monsterMaterialDrops?.drops.get(enemy.monsterId)?.role ?? enemy.rewardProfile?.role;
   if (enemy.bounty || role === 'bounty') return 'bounty';
   if (role === 'midboss') return 'midboss';
@@ -158,9 +160,23 @@ export function rollRareGear(data,game,star,rng,weight,generations,weights) {
 // 通常戦のない連戦地点だけに、固有枠と独立した共通装備を戦闘単位で追加。
 export function bossRushCommon(data,node) {
   const rule=data.balance.loot_refresh.bossRushCommon?.[node.key];
-  return rule && rule.region===node.region && rule.star===node.rank && !node.pending ? rule : null;
+  return rule && rule.region===node.region && rule.star===node.rank && !node.pending && node.sections?.length===0 ? rule : null;
 }
 
+// Run after all published regions have been assembled. A new fixed-only
+// site must explicitly define its shared reward; no ordinary-battle fallback.
+export function validateBossRushCoverage(data) {
+  const entries=data.balance.loot_refresh.bossRushCommon??{};
+  const nodes=data.worldRoutes.nodes.filter(node=>!node.pending);
+  for(const node of nodes) {
+    if (node.sections?.length===0 && !bossRushCommon(data,node))
+      throw Error('連戦の共通装備設定がありません：'+node.id);
+  }
+  for(const key of Object.keys(entries)) {
+    const node=nodes.find(n=>n.key===key);
+    if(!node||!bossRushCommon(data,node))throw Error('連戦の報酬対象が不正です：'+key);
+  }
+}
 export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,generations={},count) {
   const rule=data.balance.loot_refresh.rarityFirst;
   if (generations.lineupGeneration === undefined)
