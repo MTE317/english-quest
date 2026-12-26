@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { playDungeonEntrance } from '../js/ui/dungeon-entrance.js';
+import { playDungeonEntrance, afterDungeonEntrance } from '../js/ui/dungeon-entrance.js';
 
 function setup(t, reduced = false) {
   const keys = ['document', 'window', 'matchMedia', 'requestAnimationFrame', 'cancelAnimationFrame'];
@@ -32,11 +32,16 @@ function setup(t, reduced = false) {
 
 test('入場は暗転後に一度だけ開始し、演出が終わると操作を戻す', async t => {
   const { app, locked, body, nodes } = setup(t);
-  let entered = 0;
+  let entered = 0, startedAudio = 0;
   const run = playDungeonEntrance('木漏れ日の森', () => {
     entered++;
     assert.equal(app.inert, true);
     assert.equal(nodes[0].classList.contains('closed'), true);
+    afterDungeonEntrance(() => {
+      assert.equal(app.inert, false);
+      assert.equal(body.children.length, 2);
+      startedAudio++;
+    });
   });
   assert.equal(app.inert, true);
   assert.equal(entered, 0);
@@ -44,14 +49,17 @@ test('入場は暗転後に一度だけ開始し、演出が終わると操作�
   assert.equal(playDungeonEntrance('別の場所', () => { entered += 10; }), run);
   await new Promise(resolve => setTimeout(resolve, 800));
   assert.equal(entered, 0, '足音の途中ではまだ戦闘を開始しない');
+  assert.equal(startedAudio, 0);
   assert.equal(nodes[0].classList.contains('closed'), false);
   await new Promise(resolve => setTimeout(resolve, 600));
   assert.equal(nodes[0].classList.contains('named'), true);
   assert.equal(nodes[0].classList.contains('reveal'), false);
   await new Promise(resolve => setTimeout(resolve, 700));
   assert.equal(nodes[0].classList.contains('reveal'), false, 'ダンジョン名の短縮後も読み取る時間を確保する');
+  assert.equal(startedAudio, 0, '暗転中はBGMを開始しない');
   await run;
   assert.equal(entered, 1);
+  assert.equal(startedAudio, 1);
   assert.equal(body.children.length, 2);
   assert.equal(app.inert, false);
   assert.equal(locked.inert, true);

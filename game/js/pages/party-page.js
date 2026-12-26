@@ -35,7 +35,7 @@ import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 
 import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=step9-debug-cleanup-1';
 
-import { setSceneMusic } from '../battle-music.js?v=victory-overlay-1';
+import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';
