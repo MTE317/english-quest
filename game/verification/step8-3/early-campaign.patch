@@ -1,0 +1,16 @@
+--- game/verification/step8-natural/campaign.mjs	2026-12-26 13:34:25.539473645 +0900
++++ game/verification/step8-3/early-campaign.mjs	2026-12-26 14:27:48.257074967 +0900
+@@ -5 +5,2 @@
+-import {SingleWriterLearningStore} from './single-writer.mjs';
++import {SingleWriterLearningStore} from '../step8-natural/single-writer.mjs';
++import {currentEncounterRole} from '../../js/enemy-placement-role.js';
+@@ -41,0 +43,6 @@
++const variant=process.env.REVIVE_VARIANT??'current';
++if(variant==='three'){
++  const prior=data.items.get('revive_salts');
++  data.items.set('hi_revive_salts',{...prior,id:'hi_revive_salts',name:'上気付け薬',description:'戦闘不能の味方をHP30%で起こす'});
++  data.items.set(prior.id,{...prior,price:300,value:10,description:'戦闘不能の味方をHP10%で起こす'});
++}
+@@ -245 +252 @@
+-  const kind=arena?'arena':b.encounterKind==='bounty'?'bounty':b.enemies.some(e=>e.boss&&!e.bounty)?(run.floor===worldNode(data,run.dungeonId).battles&&finalBoss(worldNode(data,run.dungeonId))?'boss':'midboss'):b.enemies.some(e=>data.monsters.get(e.monsterId)?.role==='strong')?'strong':'normal';
++  const kind=arena?'arena':b.encounterKind==='bounty'?'bounty':b.enemies.some(e=>e.boss&&!e.bounty)?(run.floor===worldNode(data,run.dungeonId).battles&&finalBoss(worldNode(data,run.dungeonId))?'boss':'midboss'):b.enemies.some(e=>currentEncounterRole(data,e)==='strong')?'strong':'normal';
