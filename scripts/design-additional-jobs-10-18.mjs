@@ -8,7 +8,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const baseCommit='a3190d0c382d62ef765e184bffa864689a6709f0';
 const rules=JSON.parse(fs.readFileSync(path.join(root,'data/basic_job_rules.json'),'utf8'));
 const roster=parseCsv(fs.readFileSync(path.join(root,'data/jobs_mid.csv'),'utf8')).rows;
-const existing=parseCsv(fs.readFileSync(path.join(root,'data/skills.csv'),'utf8')).rows;
+const existing=parseCsv(fs.readFileSync(path.join(root,'data/legacy/skills.csv'),'utf8')).rows;
 const implementedJobs=['assassin','bounty_hunter','dragoon'];
 const comparisonExisting=existing.filter(skill=>!implementedJobs.includes(skill.job));
 const jobs=[];let job;

@@ -8,7 +8,7 @@ const entries = [
   ['sword_saint', null, null],
 ];
 const allTypes = entries.map(row => row[2]).filter(Boolean);
-const file = new URL('../data/skills.csv', import.meta.url);
+const file = new URL('../data/legacy/skills.csv', import.meta.url);
 const { header, rows } = parseCsv(readFileSync(file, 'utf8'));
 for (const [job, name, kind] of entries) {
   const description = kind

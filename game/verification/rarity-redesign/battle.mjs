@@ -13,7 +13,7 @@ import { makeEncounter } from '../../js/encounter.js';
 import { chooseAction, rngFor } from '../../../sim/balance.mjs';
 import { rollAffixV2 } from '../../js/affix-rulebook-v2.js';
 
-const input = () => ({ ...loadRaw(), materialCraftRecipes:readJson('material_craft_recipes_v2.json'), recipeUnlocks:readJson('recipe_unlocks.json') });
+const input = () => ({ ...loadRaw(), materialCraftRecipes:readJson('material_craft_recipes_v2.json'), recipeUnlocks:readJson('legacy/recipe_unlocks.json') });
 const baseline = buildGameData(input());
 const jobs = ['warrior','knight','white_mage','thief','hunter','black_mage'];
 const weapon = ['sword','sword','staff','dagger','bow','tome'];

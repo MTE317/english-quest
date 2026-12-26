@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const read = name => JSON.parse(readFileSync(new URL('../../../data/' + name, import.meta.url)));
 const route = read('world_enemy_redesign.json').nodes.map1_valley;
-const unlocks = read('recipe_unlocks.json').sitesByStar;
+const unlocks = read('legacy/recipe_unlocks.json').sitesByStar;
 const materials = new Map(read('monster_material_drops_v2.json').monsters.map(([id,role,star]) => [id,{role,star}]));
 const floors = route.sections.flatMap(section => section.floorNumbers.map(floor => ({floor,formation:section.formation})));
 assert.deepEqual(floors.map(({floor})=>floor), [1,2,3,4,5,6,7,8]);

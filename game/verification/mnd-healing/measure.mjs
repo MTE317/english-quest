@@ -10,7 +10,7 @@ import { makeGear, gearDef, aptitudeMul, maxHp, maxMp } from '../../js/character
 import { craft } from '../../js/workshop.js';
 import { actionOptions, collectBattleHits, createBattle, makeEnemy, nextTurn, prepareQuizAction, resolvePending, setPending, skillMp } from '../../js/battle.js';
 
-const data = buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')});
+const data = buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
 const cases = [
   { site:'map1_well', level:4, rank:'E', star:1, enh:2, low:'staff_t1', high:'cr1_staff', armor:['affinity_cr1_light_body'] },
   { site:'map3_ocean_palace', level:20, rank:'D+', star:4, enh:5, low:'staff_t8', high:'craft_staff_s4', armor:[] },

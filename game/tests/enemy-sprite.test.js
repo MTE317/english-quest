@@ -53,7 +53,7 @@ test('画像のない敵または画像取得が失敗した場合は元の絵�
 });
 
 test('初期地域の通常敵とボスプールをすべてカバーする', () => {
-  const config = JSON.parse(readFileSync(new URL('../../data/world_region1.json', import.meta.url), 'utf-8'));
+  const config = JSON.parse(readFileSync(new URL('../../data/legacy/world_region1.json', import.meta.url), 'utf-8'));
   for (const node of config.nodes) {
     const id = node.id;
     for (const section of node.sections) {

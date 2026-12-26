@@ -17,11 +17,8 @@ const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, path]) =>
 for (const [k, file] of Object.entries({
   worldEnemyRedesign: 'world_enemy_redesign.json', map1Crafting: 'map1_crafting.json',
   monsterMaterialDrops: 'monster_material_drops_v2.json', materialCraftRecipes: 'material_craft_recipes_v2.json',
-  recipeUnlocks: 'recipe_unlocks.json',
+  recipeUnlocks: 'legacy/recipe_unlocks.json',
 })) raw[k] = readJson(file);
-const expansion = readJson('extra_game_data.json');
-for (const key of ['uniques', 'monsters', 'dungeons', 'dungeonFloors', 'dropTables', 'materials'])
-  if (Array.isArray(expansion[key])) raw[key] = [...(raw[key] ?? []), ...expansion[key]];
 const data = buildGameData(raw);
 const fresh = createNewGame(data, defaultPartySpecs(data));
 const sampleN = Number(process.argv[2] ?? 48);

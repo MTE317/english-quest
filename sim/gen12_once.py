@@ -78,7 +78,7 @@ NEW_DUN = [
 OLD_KIND = {"mossy_cave": "標準", "sunlit_forest": "近場", "ruined_fort": "標準", "misty_marsh": "素材の宝庫",
             "howling_canyon": "標準", "ancient_library": "深層", "sunken_temple": "標準", "clockwork_mine": "近場",
             "obsidian_volcano": "標準", "frozen_peak": "深層"}
-old_d = R("dungeons.csv")
+old_d = R("legacy/dungeons.csv")
 dungeons = []
 for r in old_d:
     r["kind"] = OLD_KIND[r["id"]]; dungeons.append(r)
@@ -267,10 +267,10 @@ for d in dungeons:
     dr_rows.append(dict(dungeon_id=d["id"], gear_drop_rate_per_battle=0.30, material_rate_per_enemy=round(0.55 * mm, 3),
                         rare_material_rate=round(0.06 * rm, 3), gold_share_of_run_income=round(0.55 * float(d["income_mul"]), 4),
                         boss_gold_mul=4, boss_gear_drop=1.0, bounty_chance_per_run=0.08))
-W("dungeons.csv", ["id", "rank", "name", "kind", "days", "floors", "enemy_lv_floor1", "item_lv_min", "item_lv_max", "return_point_floor",
+W("legacy/dungeons.csv", ["id", "rank", "name", "kind", "days", "floors", "enemy_lv_floor1", "item_lv_min", "item_lv_max", "return_point_floor",
                    "boss_id", "enemy_mul", "income_mul", "character"], dungeons)
-W("dungeon_floors.csv", list(fl_rows[0].keys()), fl_rows)
-W("drop_tables.csv", list(dr_rows[0].keys()), dr_rows)
+W("legacy/dungeon_floors.csv", list(fl_rows[0].keys()), fl_rows)
+W("legacy/drop_tables.csv", list(dr_rows[0].keys()), dr_rows)
 
 # ================================================================ 装備（24段階）
 MATNAME = ["銅", "鉄", "硬鉄", "鋼", "青鋼", "銀", "白銀", "黒鉄", "魔鋼", "月鋼", "星鉄", "晶鋼", "竜鱗", "竜骨", "霊銀", "天鋼",
@@ -327,12 +327,12 @@ fac = R("facility_ranks.csv"); lf = fac[-1]
 for k in range(6, 13):
     fac.append(dict(rank=k, invest_cost=int(round(float(lf["invest_cost"]) * 1.7 ** (k - 5), -1)), enhance_cap=10, craft_item_lv=12 + 10 * (k - 1)))
 W("facility_ranks.csv", list(fac[0].keys()), fac)
-inn = R("inn_rooms.csv")
+inn = R("legacy/inn_rooms.csv")
 for k in range(6, 13):
     hp = min(30, 15 + (k - 5) * 2); mp = hp; sr = min(50, 30 + (k - 5) * 3)
     inn.append(dict(inn_rank=k, max_hp_pct=hp, max_mp_pct=mp, first_battle_spd_pct=20, status_resist_pct=sr,
                     description=f"次の遠征のあいだ最大HP+{hp}%・最大MP+{mp}%、最初の戦闘だけSPD+20%、状態異常にかかる確率-{sr}%"))
-W("inn_rooms.csv", list(inn[0].keys()), inn)
+W("legacy/inn_rooms.csv", list(inn[0].keys()), inn)
 
 # ================================================================ 冒険者ランク（★ごとに本ランクと＋、最後にS）
 TITLES = [("見習い", "Apprentice", "駆け出し", "Novice"), ("一人前", "Journeyman", "熟練", "Adept"), ("歴戦", "Veteran", "精鋭", "Elite"),
@@ -355,7 +355,7 @@ for k in STARS:
     pts += 4 + 2 * k
 ranks.append(dict(id="S", title="伝説", title_en="Legend", points_required=pts, max_dungeon_rank=12, needs_boss_clear=1, needs_exam=1,
                   quest_bonus=0.35, shop_discount=0.25, perk="称号「伝説」・最終試験に合格した証"))
-W("adventurer_ranks.csv", ["id", "title", "title_en", "points_required", "max_dungeon_rank", "needs_boss_clear", "needs_exam", "quest_bonus", "shop_discount", "perk"], ranks)
+W("legacy/adventurer_ranks.csv", ["id", "title", "title_en", "points_required", "max_dungeon_rank", "needs_boss_clear", "needs_exam", "quest_bonus", "shop_discount", "perk"], ranks)
 
 # ================================================================ クエスト（★ごと）・賞金首・連続クエスト
 qs = []
@@ -366,7 +366,7 @@ for k in STARS:
     for b in [m for m in new_m if m["role"] == "bounty" and m["dungeon_rank"] == k]:
         qs.append(dict(id=f"q_{b['id']}", type="bounty", rank=k, target=b["id"], count_min=1, count_max=1, reward_gold_pct_of_run_income=120,
                        reward_item=f"u_{b['id']}（確定ではない）", rank_points=5))
-W("quests.csv", ["id", "type", "rank", "target", "count_min", "count_max", "reward_gold_pct_of_run_income", "reward_item", "rank_points"], qs)
+W("legacy/quests.csv", ["id", "type", "rank", "target", "count_min", "count_max", "reward_gold_pct_of_run_income", "reward_item", "rank_points"], qs)
 CH = ["消えた行商人", "古い地図の謎", "村を襲う影", "竜の卵", "失われた歌", "壊れた灯台", "呪われた指輪", "星の欠片", "迷子の妖精", "鍛冶師の頼み",
       "王家の使い", "忘れられた神殿"]
 chains = []
@@ -377,10 +377,10 @@ for k in STARS:
                  f"gather:★{k}の素材:3", f"boss:{ds[(j+4)%5]['boss_id']}"]
         chains.append(dict(id=f"chain_{k:02d}_{j+1}", star=k, title=f"{t}（★{k}）", steps="|".join(steps[: 3 + (k > 4) + (k > 8)]),
                            reward=f"お金（遠征{2 + k // 3}回分）|★{k}のまれな素材3|ギルドポイント{4 + k}"))
-W("quest_chains.csv", ["id", "star", "title", "steps", "reward"], chains)
+W("legacy/quest_chains.csv", ["id", "star", "title", "steps", "reward"], chains)
 
 # ================================================================ スキルツリー5段目・ジョブを極める
-sk = R("skills.csv"); SF = list(sk[0].keys())
+sk = R("legacy/skills.csv"); SF = list(sk[0].keys())
 S5 = {  # (job, path): (name, kind, mp, effect)
  ("warrior", "剣技"): ("刃の極意", "passive", 0, {"mod": {"wdmg": [["剣", "大剣", "斧"], 0.15]}}),
  ("warrior", "守り"): ("不動の構え", "passive", 0, {"mod": {"def": 0.15, "hp": 0.05}}),
@@ -423,7 +423,7 @@ for (job, path), (nm, kd, mp, ef) in S5.items():
     pi = next(r["id"] for r in sk if r["job"] == job and r["path"] == path and r["stage"] == "4").split("_p")[1].split("_")[0]
     sk.append(dict(id=f"{job}_p{pi}_s5", job=job, path=path, stage=5, name=nm, kind=kd, cost=3 if kd == "passive" else 4, mp=mp,
                    ap_to_learn=45, is_final=0, element="", effect_json=json.dumps(ef, ensure_ascii=False)))
-W("skills.csv", SF, sk)
+W("legacy/skills.csv", SF, sk)
 JM = {"warrior": "STR+3%", "knight": "DEF+3%", "black_mage": "MAG+3%", "white_mage": "回復量+5%", "thief": "会心率+2%", "monk": "HP+4%",
       "hunter": "弱点へのダメージ+5%", "bard": "MP+5%", "elementalist": "RES+3%", "gunner": "会心ダメージ+8%", "dancer": "SPD+3%",
       "spellblade": "STRとMAG+2%", "hexer": "状態異常にかける確率+5%", "apothecary": "道具の効果+8%"}

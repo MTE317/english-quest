@@ -14,7 +14,7 @@ const data = realGameData({ world: true });
 const game = createNewGame(data, defaultPartySpecs(data));
 ensureWorldJourney(data, game);
 const oldSlots = Number(args.get('old-slots') ?? 12);
-const newSlots = Number(readCsv('backpack.csv').rows[0].slots);
+const newSlots = Number(readCsv('legacy/backpack.csv').rows[0].slots);
 
 function measure(nodeId, mode) {
   const dt = data.dropTables.get(nodeId);

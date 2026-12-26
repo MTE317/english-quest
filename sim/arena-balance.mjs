@@ -11,7 +11,7 @@ import { loadData, prepareParty, fight, rngFor, PROFILES, sourceFingerprint } fr
 const readData = (name) => readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8').replace(/^\uFEFF/, '');
 function arenaFingerprint() {
   const hash = createHash('sha256').update(sourceFingerprint());
-  for (const file of ['data/arena.json', 'data/arena_tiers.csv', 'data/arena_battles.csv', 'sim/arena-balance.mjs']) {
+  for (const file of ['data/legacy/arena.json', 'data/legacy/arena_tiers.csv', 'data/legacy/arena_battles.csv', 'sim/arena-balance.mjs']) {
     hash.update(file).update(readFileSync(new URL(`../${file}`, import.meta.url)));
   }
   return hash.digest('hex');
@@ -21,9 +21,9 @@ const percentile = (values, fraction) => values.length
   ? [...values].sort((a, b) => a - b)[Math.min(values.length - 1, Math.floor(values.length * fraction))] : null;
 
 export function loadArenaData(data) {
-  const config = JSON.parse(readData('arena.json'));
-  const tiers = parseCsv(readData('arena_tiers.csv')).rows.map((row) => ({ ...row, rank: Number(row.rank) }));
-  const rows = parseCsv(readData('arena_battles.csv')).rows;
+  const config = JSON.parse(readData('legacy/arena.json'));
+  const tiers = parseCsv(readData('legacy/arena_tiers.csv')).rows.map((row) => ({ ...row, rank: Number(row.rank) }));
+  const rows = parseCsv(readData('legacy/arena_battles.csv')).rows;
   const matches = new Map();
   if (tiers.length !== config.tiers) throw new Error('闘技場の階級数が設定と一致しません。');
   for (const tier of tiers) {

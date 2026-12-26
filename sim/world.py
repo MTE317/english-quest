@@ -7,7 +7,7 @@ from core import T, Char, Enemy, rnd, APT
 import battle as B
 
 SEASONS = ["春", "夏", "秋", "冬"]
-EGRADE = {int(r["grade"]): float(r["gold"]) for r in db.R(f"{db.D}/enchant_grades.csv")} if hasattr(db, "R") else {}
+EGRADE = {int(r["grade"]): float(r["gold"]) for r in db.R(f"{db.D}/legacy/enchant_grades.csv")} if hasattr(db, "R") else {}
 STOCK = {
     1: {"回復薬": 3, "魔力の水": 2, "帰還の羽": 1},
     2: {"上回復薬": 2, "回復薬": 2, "魔力の水": 3, "気付け薬": 1, "万能薬": 1, "帰還の羽": 1},

@@ -17,7 +17,7 @@ const data=loadData({ rules:'legacy', worldLayout:'map5'});
 const fresh=()=>{const g=createNewGame(data,defaultPartySpecs(data));g.storage.materials={};g.gold=1e7;return g;};
 
 test('土と風はボス前の通年経路で集まり、序盤専用レシピの鍵は13地点に存在する',()=>{
- const routes=JSON.parse(readFileSync(new URL('../../data/world_routes.json',import.meta.url),'utf8'));
+ const routes=JSON.parse(readFileSync(new URL('../../data/legacy/world_routes.json',import.meta.url),'utf8'));
  for(const [key,materialId,target] of [['B','m01_001_mat','earth'],['F','mud_slime_mat','earth'],['F','wisp_dragonfly_mat','wind']]){
   const node=routes.nodes.find(n=>n.key===key),m=data.materials.get(materialId),monster=data.monsters.get(m.sourceMonster);
   assert.ok(node.pool.includes(monster.id));assert.equal(monster.season,'all');assert.ok(node.weights[monster.id]>0);

@@ -88,7 +88,7 @@ const writeCsv = (path, header, rows) => {
   const cell = v => /[",\r\n]/.test(String(v??'')) ? '"'+String(v).replaceAll('"','""')+'"' : String(v??'');
   fs.writeFileSync(new URL(path,root),'\uFEFF'+[header.join(','),...rows.map(r=>header.map(k=>cell(r[k])).join(','))].join('\n')+'\n');
 };
-const current = csv('data/skills.csv');
+const current = csv('data/legacy/skills.csv');
 const rows = current.rows.filter(row => (!implementedJobs.includes(row.job) || JSON.parse(row.effect_json || '{}').dual_wield_types));
 const selected = [...spec.jobs.filter(job => implementedJobs.includes(job.id) && !tacticalJobs.includes(job.id) && !specialistJobs.includes(job.id)), ...tacticalSpec.jobs, ...specialistSpec.jobs, ...pursuitJumpSpec.jobs, ...firearmSeaArcaneSpec.jobs.filter(job => [...firearmSeaArcaneJobs,...arcaneJobs].includes(job.id)), ...mysticSpecs, ...natureSpecs.jobs, ...companionSpecs.jobs, ...commandSpecs.jobs, ...craftSpecs.jobs, ...civicSpecs.jobs, ...legendarySpecs, ...finalLegendarySpecs];
 const weaponNames = { '刀':'katana', '剣':'sword', '大剣':'greatsword', '槍':'spear', '斧':'axe', '鎌':'scythe', '短剣':'dagger' };
@@ -119,7 +119,7 @@ for (const job of selected) for (const s of job.skills) {
   rows.push({id:s.id,job:job.id,path:final?'奥義':s.type==='passive'?'パッシブ':'アクティブ',stage:Number(s.id.slice(-2)),
     name:s.name,kind:plan.kind,cost:final?0:s.cost,mp,ap_to_learn:ap,is_final:final?1:0,element:effect.element??'',effect_json:JSON.stringify(effect)});
 }
-writeCsv('data/skills.csv',current.header,rows);
+writeCsv('data/legacy/skills.csv',current.header,rows);
 const roster = csv('data/jobs_mid.csv');
 for (const row of roster.rows) if (implementedJobs.includes(row.id)) { row.skills_ready='1'; row.unlock=legendaryJobs.includes(row.id)?'神殿Lv10で解放（暫定）':civicJobs.includes(row.id)?'神殿Lv9で解放':craftJobs.includes(row.id)?'神殿Lv8で解放':[...companionJobs,...commandJobs].includes(row.id)?'神殿Lv7で解放':[...mysticJobs,...natureJobs].includes(row.id)?'神殿Lv6で解放':'初期解放（条件は後日設定）'; }
 writeCsv('data/jobs_mid.csv',roster.header,roster.rows);

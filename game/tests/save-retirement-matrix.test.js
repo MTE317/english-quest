@@ -9,7 +9,7 @@ import { LEARNING_KEY, SAVE_KEY } from '../js/storage.js';
 import { makeGear } from '../js/character.js';
 import { startRun,startNextBattle } from '../js/dungeon.js';
 
-const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')});
+const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const site=data.worldRoutes.nodes[0].id;
 const reopen=storage=>new GameSession({storage});

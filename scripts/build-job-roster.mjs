@@ -66,7 +66,7 @@ const armorProfiles = {
 };
 const magical = new Set(['staff','tome','instrument','fan']);
 const oldApt = new Map(parseCsv(read('data/job_weapon_aptitude.csv')).rows.map(row => [row.job_id,row]));
-const implemented = new Set(parseCsv(read('data/skills.csv')).rows.filter(row=>JSON.parse(row.effect_json||'{}').master).map(row=>row.job));
+const implemented = new Set(parseCsv(read('data/legacy/skills.csv')).rows.filter(row=>JSON.parse(row.effect_json||'{}').master).map(row=>row.job));
 const previousUnlocks = new Map(parseCsv(read('data/job_unlocks.csv')).rows.map(row=>[row.job_id,row]));
 const rows = baseline.map((row, index) => {
   const [, section, name, role, s, a, main, support, reference, style, ultimate] = row;

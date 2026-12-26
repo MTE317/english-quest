@@ -167,7 +167,7 @@ test('段階変化はHPに応じて一方向に進み、回復で巻き戻らな
 
 
 test('旧版キャッシュと現行版の敵マスターを別URLで提供し、検証済みの戦闘設定を保持する',()=>{
-  const legacy=readFileSync(new URL('../../data/arena_job_bosses.json',import.meta.url));
+  const legacy=readFileSync(new URL('../../data/legacy/arena_job_bosses.json',import.meta.url));
   const archived=readFileSync(new URL('../verification/job-arena/legacy-v1.json',import.meta.url));
   const current=readFileSync(new URL('../../data/arena_job_bosses_v2.json',import.meta.url));
   const results=JSON.parse(readFileSync(new URL('../verification/job-arena/tier-balance.json',import.meta.url),'utf8'));

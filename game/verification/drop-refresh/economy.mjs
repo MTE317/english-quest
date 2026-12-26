@@ -13,7 +13,7 @@ import { bulkDismantleYield } from '../../js/workshop.js';
 
 const sampleCount=Number(process.argv[2]??600);
 if (!Number.isSafeInteger(sampleCount) || sampleCount<10) throw Error('試行は10以上');
-const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
+const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 raw.balance.loot_refresh.active=true;
 const data=buildGameData(raw);
 const party=createNewGame(data,defaultPartySpecs(data)).party;

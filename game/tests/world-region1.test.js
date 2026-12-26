@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { realGameData } from './helpers.js';
 
 const read = name => JSON.parse(readFileSync(new URL('../../data/' + name, import.meta.url)));
-const cfg = read('world_region1.json');
-const old = read('world_routes.json');
+const cfg = read('legacy/world_region1.json');
+const old = read('legacy/world_routes.json');
 const data = realGameData();
 const nodes = new Map(cfg.nodes.map(n => [n.key, n]));
 const stones = new Map(cfg.stones.map(s => [s.id, s]));

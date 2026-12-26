@@ -19,7 +19,7 @@ def tune(did):
 if __name__=="__main__":
     with Pool(2) as p: res=p.map(tune,list(TGT))
     for r in res: print(r)
-    P="../data/dungeons.csv"; rows=list(csv.DictReader(open(P,encoding="utf-8-sig")))
+    P="../data/legacy/dungeons.csv"; rows=list(csv.DictReader(open(P,encoding="utf-8-sig")))
     mm={d:m for d,m,c in res}
     for r in rows: r["enemy_mul"]=f"{mm[r['id']]:.2f}"
     with open(P,"w",newline="",encoding="utf-8-sig") as f:

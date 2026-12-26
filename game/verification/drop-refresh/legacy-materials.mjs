@@ -7,7 +7,7 @@ import { readJson } from '../../tests/helpers.js';
 import { loadRaw } from '../monster-materials-v2/supply.mjs';
 
 const raw = { ...loadRaw(), materialCraftRecipes: readJson('material_craft_recipes_v2.json'),
-  recipeUnlocks: readJson('recipe_unlocks.json') };
+  recipeUnlocks: readJson('legacy/recipe_unlocks.json') };
 raw.balance.loot_refresh.active = true;
 const data = buildGameData(raw);
 const legacy = [...data.materials.values()].filter(m => m.sourceMonster || m.kind === 'gathering');

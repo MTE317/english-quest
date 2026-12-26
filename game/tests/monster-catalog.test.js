@@ -33,7 +33,7 @@ test('入門を含む61ダンジョンで通常・季節エンカウントし、
   }
 });
 test('13階級・65戦と固有装備・交換リストの参照が有効',()=>{
-  const data=realGameData(),tiers=readCsv('arena_tiers.csv').rows,battles=readCsv('arena_battles.csv').rows,shop=readCsv('arena_shop.csv').rows;
+  const data=realGameData(),tiers=readCsv('legacy/arena_tiers.csv').rows,battles=readCsv('legacy/arena_battles.csv').rows,shop=readCsv('legacy/arena_shop.csv').rows;
   assert.equal(tiers.length,13);assert.equal(battles.length,65);assert.equal(shop.length,13);
   for(const t of tiers){
     assert.ok(data.equipment.has(t.gear_id));

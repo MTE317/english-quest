@@ -14,7 +14,7 @@ import { knownCraftMaterialSources } from '../js/craft-material-sources.js';
 import { GameSession } from '../js/save.js';
 import { startRun, startNextBattle, afterBattle, returnToTown, chooseWorldExit } from '../js/dungeon.js';
 
-const cfg = readJson('material_craft_recipes_v2.json'), rulebook = readJson('recipe_unlocks.json');
+const cfg = readJson('material_craft_recipes_v2.json'), rulebook = readJson('legacy/recipe_unlocks.json');
 const raw = loadRaw();
 const data = buildGameData({...raw,materialCraftRecipes:cfg,recipeUnlocks:rulebook});
 const fresh = () => createNewGame(data, defaultPartySpecs(data));

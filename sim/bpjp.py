@@ -4,7 +4,7 @@ import world12, world, core, db
 from world import JOB_SWITCH, UPPER_ALIAS, JOBS, TIER, MAT, ADV
 from multiprocessing import Pool
 T = core.T
-BP = [dict(t=int(r["tier"]), slots=int(r["slots"]), gold=int(r["gold"]), shop=int(r["shop_rank"])) for r in csv.DictReader(open(os.path.join(db.D, "backpack.csv"), encoding="utf-8-sig"))]
+BP = [dict(t=int(r["tier"]), slots=int(r["slots"]), gold=int(r["gold"]), shop=int(r["shop_rank"])) for r in csv.DictReader(open(os.path.join(db.D, "legacy/backpack.csv"), encoding="utf-8-sig"))]
 JP_DAY = {15: 110, 30: 240, 60: 500}
 JP_COST = {"基本": 80, "中級": 200, "上級": 500}
 class G(world12.Game12):

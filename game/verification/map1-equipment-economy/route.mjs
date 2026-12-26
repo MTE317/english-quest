@@ -13,11 +13,8 @@ const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([k,path])=>
   [k,path.endsWith('.json') ? readJson(path) : readCsv(path).rows]));
 for (const [k,path] of Object.entries({worldEnemyRedesign:'world_enemy_redesign.json',
   map1Crafting:'map1_crafting.json',monsterMaterialDrops:'monster_material_drops_v2.json',
-  materialCraftRecipes:'material_craft_recipes_v2.json',recipeUnlocks:'recipe_unlocks.json'}))
+  materialCraftRecipes:'material_craft_recipes_v2.json',recipeUnlocks:'legacy/recipe_unlocks.json'}))
   raw[k]=readJson(path);
-const extra=readJson('extra_game_data.json');
-for (const k of ['uniques','monsters','dungeons','dungeonFloors','dropTables','materials'])
-  if (Array.isArray(extra[k])) raw[k]=[...(raw[k]??[]),...extra[k]];
 const data=buildGameData(raw);
 const initial=()=>createNewGame(data,defaultPartySpecs(data));
 const ids=s=>worldEntries(data,s.game).map(n=>n.id);

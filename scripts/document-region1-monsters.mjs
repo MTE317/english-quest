@@ -55,7 +55,7 @@ console.log('地域1の39種の一覧を更新');
 const names=ids=>ids.map(id=>{const m=data.monsters.get(id);return `${m.name}Lv${m.fixedStats.level}`;}).join('、')||'—';
 write('region1-encounters.md',`# 地域1の出現配置
 
-2026-11-28。39種すべてに出現場所を割り当てる。正本は[world_routes.json](../data/world_routes.json)。敵Lv・能力・技は固定で、ダンジョンLvによる個体の強化はしない。すべて3戦、通常1〜2体、G・Kの3戦目はボス1体。
+2026-11-28。39種すべてに出現場所を割り当てる。正本は[world_routes.json](../data/legacy/world_routes.json)。敵Lv・能力・技は固定で、ダンジョンLvによる個体の強化はしない。すべて3戦、通常1〜2体、G・Kの3戦目はボス1体。
 
 | 地点 | 通年の通常敵 | 季節の追加敵 | 最終戦ボス |
 | --- | --- | --- | --- |

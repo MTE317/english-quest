@@ -15,7 +15,7 @@ import {enchantPowderCost} from '../../js/workshop-materials.js';
 import {jobChangeFee} from '../../js/growth.js';
 
 const raw=loadRaw();
-const data=buildGameData({...raw,materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')});
+const data=buildGameData({...raw,materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const party=fresh().party;
 const raidCount=[1,3,5,10,20,50,100];

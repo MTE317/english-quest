@@ -6,7 +6,7 @@ const specs=['physical','magic'].flatMap(name=>JSON.parse(readFileSync(new URL('
 
 const read = name => readFileSync(new URL(`../../data/${name}`,import.meta.url),'utf8').replace(/^\uFEFF/,'');
 const basicIds=new Set(specs.map(skill=>skill.id));
-const rows = parseCsv(read('skills.csv')).rows.filter(s=>basicIds.has(s.id));
+const rows = parseCsv(read('legacy/skills.csv')).rows.filter(s=>basicIds.has(s.id));
 const skills = new Map(rows.map(s=>[s.id,{...s,effect:JSON.parse(s.effect_json)}]));
 const levels = s => [s.effect,...s.effect.levels.map(e=>e.effect)];
 const weapons = new Set(parseCsv(read('weapon_types.csv')).rows.map(w=>w.id).concat('none'));
@@ -134,7 +134,7 @@ test('仮仕様と旧技能の返還カタログを独立データとして保�
   assert.deepEqual(rules.capacity,{actions:10,passives:10});
   assert.equal(rules.ultimate.gauge_max,100);
   assert.equal(rules.ultimate.capacity_cost,0);
-  const migration=JSON.parse(read('skill_migration.json'));
+  const migration=JSON.parse(read('legacy/skill_migration.json'));
   assert.equal(migration.version,1);
   assert.ok(migration.retired_skills.length>100);
   assert.ok(migration.retired_skills.some(s=>s.id==='warrior_p1_s1'&&s.ap===10&&s.levels.length===2));

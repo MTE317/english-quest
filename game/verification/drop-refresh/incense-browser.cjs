@@ -11,7 +11,7 @@ const activeBalance = balance => ({ ...balance, loot_refresh:{ ...balance.loot_r
   const { GameSession } = await import('../../js/save.js');
   const { SAVE_V4_KEY,SAVE_KEY } = await import('../../js/storage.js');
   const data = buildGameData({ ...loadRaw(), balance:activeBalance(readJson('balance.json')),
-    materialCraftRecipes:readJson('material_craft_recipes_v2.json'), recipeUnlocks:readJson('recipe_unlocks.json') });
+    materialCraftRecipes:readJson('material_craft_recipes_v2.json'), recipeUnlocks:readJson('legacy/recipe_unlocks.json') });
   const keys = [SAVE_V4_KEY,SAVE_KEY];
   const mod = process.env.CHROMIUM_PATH ? null : require('@sparticuz/chromium').default;
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH||await mod.executablePath(),args:mod?.args??['--no-sandbox']});

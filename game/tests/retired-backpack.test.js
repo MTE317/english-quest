@@ -15,10 +15,10 @@ const fresh = () => createNewGame(data, defaultPartySpecs(data));
 
 test('公開マスターには旧容量表がなく、旧比較用CSVだけを保持する', async () => {
   const manifest = JSON.parse(await readFile(new URL('../../data/manifest.json', import.meta.url), 'utf8'));
-  assert.equal(manifest.includes('backpack.csv'), false);
+  assert.equal(manifest.includes('legacy/backpack.csv'), false);
   assert.deepEqual(data.backpackTiers, []);
-  assert.equal(GAME_FILES.backpack, 'backpack.csv');
-  assert.ok((await readFile(new URL('../../data/backpack.csv', import.meta.url), 'utf8')).length > 0);
+  assert.equal(GAME_FILES.backpack, 'legacy/backpack.csv');
+  assert.ok((await readFile(new URL('../../data/legacy/backpack.csv', import.meta.url), 'utf8')).length > 0);
   const game = fresh();
   assert.equal(Object.hasOwn(game, 'backpackTier'), false);
   game.backpackTier = 10;

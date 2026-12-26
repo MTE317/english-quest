@@ -15,7 +15,7 @@ import {DEX_COMBAT, stagedWeaponBalance} from '../../js/combat-rulebook.js';
 import {commonAffixV2Candidates, affixV2CommonBasis, derivedAffixV2Value} from '../../js/affix-rulebook-v2.js';
 import {dropRefreshPool} from '../../js/drop-refresh.js';
 
-const raw = {...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
+const raw = {...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 const data = buildGameData(raw);
 const out = process.argv[2] ?? '/tmp/eq-rarity-stats';
 mkdirSync(out,{recursive:true});

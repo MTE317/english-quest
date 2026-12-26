@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parseCsv } from '../game/js/csv.js';
 export function buildShieldSkills() {
-  const file = new URL('../data/skills.csv', import.meta.url);
+  const file = new URL('../data/legacy/skills.csv', import.meta.url);
   const {header,rows} = parseCsv(readFileSync(file,'utf8'));
   const all=['small_shield','shield','great_shield'];
   const bonus=(path,types=all)=>({[path]:Object.fromEntries(types.map(t=>[t,.05]))});

@@ -12,7 +12,7 @@ import { manaPlan } from '../js/mana.js';
 import { saveSettings } from '../js/storage.js';
 import { GameSession } from '../js/save.js';
 
-const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
+const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 raw.balance.loot_refresh.active=true;
 const data=buildGameData(raw);
 const fresh=()=>{const g=createNewGame(data,defaultPartySpecs(data));g.rank='S';g.gold=100000;return g;};

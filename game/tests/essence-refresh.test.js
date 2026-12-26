@@ -9,7 +9,7 @@ import {exchangeEssences} from '../js/essence-exchange.js';
 import {effectiveAlchemyRecipe} from '../js/individual-equipment.js';
 import {rollBattleLoot} from '../js/loot.js';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
-const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
+const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 raw.balance.loot_refresh.active=true;
 const data=buildGameData(raw);
 const id=(grade,family='beast_dragon')=>essenceGradeId(family,grade);

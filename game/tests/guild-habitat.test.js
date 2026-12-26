@@ -94,7 +94,7 @@ test('権威データにある通常・ボス・賞金首を同じ枠にし、�
 
 test('旧購入記録で討伐レシピの全件数と匿名の目印を表示し、別地点の討伐も反映する', () => {
   const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),
-    recipeUnlocks:readJson('recipe_unlocks.json')});
+    recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
   const game=createNewGame(data,defaultPartySpecs(data));
   game.worldJourney.seen.push('02');
   game.habitatPurchases=[GRASSLAND,WELL];

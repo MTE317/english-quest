@@ -22,7 +22,7 @@ for(const [key,file] of Object.entries(GAME_FILES)){
 const old=buildGameData(before),data=buildGameData(after);
 assert.equal(data.monsters.size,1024);
 const targets=new Set(['mossy_cave','sunlit_forest']);
-const arena=readFileSync(new URL('../../../data/arena_battles.csv',import.meta.url),'utf8');
+const arena=readFileSync(new URL('../../../data/legacy/arena_battles.csv',import.meta.url),'utf8');
 for(const c of changes.monsters){
  const m=data.monsters.get(c.id);
  assert(m.dungeons.every(id=>targets.has(id)),c.id+' shared dungeon');

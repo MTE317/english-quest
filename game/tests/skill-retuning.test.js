@@ -14,7 +14,7 @@ import { startRun } from '../js/dungeon.js';
 
 const old = loadData({ rules:'legacy', worldLayout:'map5'});
 const proposal = readJson('../docs/design/skill-balance-audit-20261206/retuning-proposal.json');
-const cfg = readJson('skill_retuning.json');
+const cfg = readJson('legacy/skill_retuning.json');
 const newData = () => {
   const d = structuredClone(old);
   installCombatRulebook(d, {...readJson('combat_rules.json'), activeGeneration:1});
