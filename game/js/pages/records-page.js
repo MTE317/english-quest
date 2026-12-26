@@ -11,7 +11,7 @@ import { DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=step7-debug-1';
+import { installGameShell } from '../ui/game-shell.js?v=town-nav-1';
 
 const view = document.getElementById('view');
 const session = new GameSession({storage:safeStorage()});

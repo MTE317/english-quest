@@ -7,7 +7,7 @@ import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=expedition-save-1';
 import { normalizeSessionGame } from '../game-state.js?v=expedition-save-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { installGameShell } from '../ui/game-shell.js?v=step7-debug-1';
+import { installGameShell } from '../ui/game-shell.js?v=town-nav-1';
 import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
   studyBuckets, bucketStart, studyRewardLabel, studyStoneWeights } from '../study-journal.js?v=gear12-1';

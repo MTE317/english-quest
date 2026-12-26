@@ -18,7 +18,7 @@ import {arenaReviewWords} from '../study.js?v=retired-runtime-1';
 import {createBattleView} from '../ui/battle-view.js?v=step7-checkpoint-1';
 import {el,render} from '../dom.js?v=skill-growth-2';
 import {setSceneMusic} from '../battle-music.js?v=regional-battle-1';
-import {installGameShell} from '../ui/game-shell.js?v=step7-debug-1';
+import {installGameShell} from '../ui/game-shell.js?v=town-nav-1';
 import {recordMonsterDefeats} from '../monster-knowledge.js?v=observed-actions-1';
 import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_NAME,INHERITANCE_GATE_VERSION,inheritanceCanChallenge,settleJobArenaVictory,newlyAvailableArenaTiers} from '../arena-jobs.js?v=champion-combat-2';
 

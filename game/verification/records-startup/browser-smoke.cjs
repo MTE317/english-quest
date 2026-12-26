@@ -7,7 +7,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
  const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  const base=process.env.BASE_URL??'http://127.0.0.1:8768',key='englishQuest.save.v2';
  await page.goto(base+'/game/index.html');await page.evaluate(({key,game})=>localStorage.setItem(key,JSON.stringify({version:1,savedAt:Date.now(),game,run:null})),{key,game});await page.reload();
- await page.getByText('冒険者の町',{exact:true}).waitFor();console.log('町 起動');
+ await page.locator('#facility-list').waitFor();console.log('町 起動');
  for(const [mode,label] of [['phrases','通常の英作文'],['chunks','チャンク集中']]){
   await page.goto(base+'/game/study.html?mode='+mode);await page.locator('.training-start-button').click();await page.getByRole('button',{name:'答えを見る',exact:true}).waitFor();
   assert((await page.locator('body').innerText()).includes(label));assert.equal(await page.locator('.chant-card').getByText(/^チャンク：/).count(),mode==='chunks'?1:0);

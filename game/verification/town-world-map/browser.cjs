@@ -11,14 +11,15 @@ const saveKey = 'englishQuest.save.v5';
   });
   try {
     for (const width of [320, 390, 1000]) {
-      const context = await browser.newContext({viewport: {width, height: 844}});
+      const height = width === 320 ? 568 : 844;
+      const context = await browser.newContext({viewport: {width, height}, isMobile: width < 500, hasTouch: width < 500, reducedMotion: 'reduce'});
       const page = await context.newPage(), errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(base + '/game/index.html');
       await page.getByRole('link', {name:'パーティーを作る', exact:false}).waitFor();
       assert.equal(await page.locator('#facility-list').count(), 0);
       const levels = width === 320 ? [1, 1, 1, 1, 1, 1] : width === 390 ? [12, 12, 13, 13, 13, 14] : [120, 120, 120, 120, 120, 120];
-      await page.evaluate(async levels => {
+      const destination = await page.evaluate(async levels => {
         const {loadGameData} = await import('./js/gamedata.js?v=step7-load-1');
         const {GameSession} = await import('./js/save.js');
         const {createNewGame, defaultPartySpecs} = await import('./js/game-state.js');
@@ -26,6 +27,8 @@ const saveKey = 'englishQuest.save.v5';
         const game = createNewGame(data, defaultPartySpecs(data));
         game.party.forEach((member, i) => { member.lv = levels[i]; });
         if (!new GameSession().startNew(game)) throw Error('fixture save failed');
+        const stone = data.worldRoutes.stones.find(s => s.id === data.worldRoutes.startStone);
+        return data.worldRoutes.nodes.find(n => n.key === stone.entries[0]).name;
       }, levels);
       await page.reload();
       const list = page.locator('#facility-list');
@@ -41,6 +44,16 @@ const saveKey = 'englishQuest.save.v5';
       assert.equal(await page.locator('.scene-header a[href="dungeon.html"]').count(),0);
       assert.equal(await page.locator('.scene-header a[href="party.html"]').count(),0);
       assert.equal(await page.getByRole('heading',{name:'施設案内',exact:true}).count(),0);
+      assert.equal(await page.getByText('冒険者の町',{exact:true}).count(),0);
+      const nav = page.getByRole('navigation', {name:'冒険メニュー'});
+      assert.deepEqual((await nav.getByRole('link').allTextContents()).map(s=>s.trim()), ['町','パーティー','工房','ワールドマップ']);
+      assert.deepEqual(await nav.getByRole('link').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),
+        ['index.html','party.html','index.html?facility=workshop','dungeon.html']);
+      assert.equal(await nav.locator('[aria-current="page"]').textContent(),'町');
+      const utility = page.getByRole('navigation',{name:'補助メニュー'});
+      assert.deepEqual(await utility.getByRole('link').allTextContents(),['手帳','デバッグメニュー']);
+      assert.deepEqual(await utility.getByRole('link').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),['records.html','debug.html']);
+      assert.equal(await page.locator('.game-mast a[href="debug.html"]').count(),0);
       assert.equal(await page.getByRole('region',{name:'施設案内',exact:true}).count(),1);
       assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href'))),[
         'dungeon.html', 'party.html', 'index.html?facility=guild', 'index.html?facility=temple',
@@ -51,6 +64,13 @@ const saveKey = 'englishQuest.save.v5';
         assert.ok(boxes[i].x > boxes[i-1].x && boxes[i].y === boxes[start].y);
       }
       assert.ok(boxes[4].y > boxes[0].y && boxes[4].x === boxes[0].x);
+      const utilityBox = await utility.boundingBox();
+      const navBox = await nav.boundingBox();
+      assert.ok(utilityBox.y >= Math.max(...boxes.map(b=>b.y+b.height)));
+      const visibleBottom = width < 500 ? navBox.y : height;
+      assert.ok(boxes.every(b=>b.y >= 0 && b.y+b.height<=visibleBottom), '8 facilities fit above the bottom nav');
+      assert.ok(utilityBox.y + utilityBox.height <= visibleBottom, 'utility links fit above bottom nav');
+      assert.equal(await page.evaluate(()=>scrollY),0);
       const status = page.locator('.scene-header .town-status');
       assert.deepEqual(await status.locator('dt').allTextContents(),['所持金','パーティーLv']);
       assert.deepEqual(await status.locator('dd').allTextContents(),['10,000 G','Lv.'+Math.floor(levels.reduce((a,b)=>a+b,0)/levels.length)]);
@@ -75,7 +95,10 @@ const saveKey = 'englishQuest.save.v5';
       await map.click();
       await page.waitForURL('**/game/dungeon.html');
       await page.getByRole('heading',{name:'ワールドマップ',exact:true}).waitFor();
-      await page.locator('.page-heading a[href="index.html"]').click();
+      assert.equal(await nav.locator('[aria-current="page"]').textContent(),'ワールドマップ');
+      assert.ok(await nav.isVisible());
+      assert.ok(await nav.locator('.pixel-icon--world-map').isVisible());
+      await nav.getByRole('link',{name:'町',exact:true}).click();
       await list.waitFor();
       const after = await snapshot();
       assert.deepEqual(after.game.party,before.game.party);
@@ -83,8 +106,39 @@ const saveKey = 'englishQuest.save.v5';
       assert.deepEqual(after.game.storage,before.game.storage);
       assert.equal(after.run,null);
       assert.equal(await status.locator('dd').nth(1).textContent(),'Lv.'+Math.floor(levels.reduce((a,b)=>a+b,0)/levels.length));
+      if (width === 320) {
+        await nav.getByRole('link',{name:'パーティー',exact:true}).click();
+        await page.waitForURL('**/game/party.html');
+        assert.equal(await nav.locator('[aria-current="page"]').textContent(),'パーティー');
+        await nav.getByRole('link',{name:'工房',exact:true}).click();
+        await page.getByRole('heading',{name:'工房',exact:true}).waitFor();
+        assert.equal(await nav.locator('[aria-current="page"]').textContent(),'工房');
+        await nav.getByRole('link',{name:'町',exact:true}).click();
+        await list.waitFor();
+        await utility.getByRole('link',{name:'手帳',exact:true}).click();
+        await page.getByRole('heading',{name:'英語学習の統計'}).waitFor();
+        await nav.getByRole('link',{name:'町',exact:true}).click();
+        await list.waitFor();
+        const normalSave = await snapshot();
+        await utility.getByRole('link',{name:'デバッグメニュー',exact:true}).click();
+        await page.getByRole('heading',{name:'開発用メニュー'}).waitFor();
+        const debugSave = await snapshot();
+        assert.deepEqual(debugSave.game,normalSave.game);
+        assert.deepEqual(debugSave.run,normalSave.run);
+        await page.getByRole('link',{name:'← 通常の町へ'}).click();
+        await list.waitFor();
+        await nav.getByRole('link',{name:'ワールドマップ',exact:true}).click();
+        await page.getByRole('combobox',{name:'冒険する地域'}).waitFor();
+        await page.getByRole('button',{name:new RegExp(destination)}).click();
+        await page.getByRole('button',{name:'出発する',exact:true}).click();
+        await page.waitForFunction(k=>!!JSON.parse(localStorage.getItem(k)).run,saveKey);
+        await page.locator('.travel-nav').waitFor({state:'hidden'});
+        await page.reload();
+        await page.locator('.battle-screen').waitFor({timeout:15000});
+        assert.equal(await page.locator('.travel-nav').isVisible(),false);
+      }
       assert.deepEqual(errors,[]);
-      console.log(width+'px: 施設の順序・見出し/主ボタン廃止・パーティーLv・地図の表示・帰還・セーブ維持を確認');
+      console.log(width+'×'+height+': 施設8つと補助メニューの初期表示・共通タブ・Lv・セーブ維持を確認');
       await context.close();
     }
   } finally { await browser.close(); }
