@@ -3943,7 +3943,12 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     ...(rules.counter.targeted ? {target} : {}) };
   if (rules.status_resist) for (const t of targets.length ? targets : [actor]) grantMasterEffect(b, t, skill.id, { statusResist: {...rules.status_resist}, remaining: rules.status_resist.turns });
   if (rules.next_mp_save) grantMasterEffect(b, actor, `${skill.id}:mp`, { nextMpSave: rules.next_mp_save, remaining: rules.next_mp_save.turns });
-  if (rules.next_damage) grantMasterEffect(b, actor, `${skill.id}:damage`, { nextDamage: rules.next_damage, remaining: rules.next_damage.turns });
+  if (rules.next_damage) {
+    // 自発攻撃限定の準備は正答係数も他の準備効果と同じように反映する。
+    const nextDamage = rules.next_damage.voluntaryOnly
+      ? {...rules.next_damage, rate: rules.next_damage.rate * cm} : rules.next_damage;
+    grantMasterEffect(b, actor, `${skill.id}:damage`, { nextDamage, remaining: nextDamage.turns });
+  }
   if (rules.inspect && chance(b, cm)) masterInspect(data, game, b, target, rules.inspect.count);
   if (rules.steal && skill.kind === 'utility') masterSteal(data, game, b, actor, target, rules.steal, cm);
   if (rules.party_target_damage && b.enemies[target] && chance(b, cm)) {

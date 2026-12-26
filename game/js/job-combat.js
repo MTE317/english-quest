@@ -170,7 +170,7 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   if (skill?.effect?.base === 'mag' && a.advancedAction?.executed && !reactionSkill(skill)) rate += a.advancedAction.cloneFocus ?? 0;
   if (skill?.effect?.rules?.covered_attack_bonus) rate += Math.max(a.masterCover?.45:0,a.lastCoverClock!=null && a.lastCoverClock>=(a.previousActionClock??-1)?skill.effect.rules.covered_attack_bonus/(skill.effect.m||1):0);
   for (const effect of Object.values(a.masterEffects ?? {})) {
-    if (effect.nextDamage && (!effect.nextDamage.nextDirect || !reaction && b.voluntaryActor===actor) && nextDamageMatches(skill, effect.nextDamage)) rate += effect.nextDamage.rate;
+    if (effect.nextDamage && (!(effect.nextDamage.nextDirect || effect.nextDamage.voluntaryOnly) || !reaction && b.voluntaryActor===actor) && nextDamageMatches(skill, effect.nextDamage)) rate += effect.nextDamage.rate;
     if (masterTags(skill).includes('qigong')) rate += effect.qigongDamage ?? 0;
     if (skill?.effect?.base === 'mag' && effect.magicDamage && (!effect.magicDamage.normalOnly || directMagic(skill))
       && effect.magicDamage.elements.some(element => elements.includes(element))) rate += effect.magicDamage.rate;

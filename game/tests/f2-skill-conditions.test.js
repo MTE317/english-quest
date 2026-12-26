@@ -169,7 +169,7 @@ test('詳細と強化比較は効果の単位・対象・固定HP・条件を区
   assert.equal(crit.rows.会心率, undefined);
   assert.equal(crit.preview.rows[0].before, '+0.3倍');
   assert.equal(read('samurai-P07',5).rows.通常攻撃の会心ダメージ倍率, '+0.45倍');
-  assert.equal(read('apothecary-A09').rows.次の処方の回復倍率, '1.5倍');
+  assert.equal(read('apothecary-A09').rows.次の処方の回復倍率, '1.65倍');
   assert.equal(read('apothecary-A09').rows.次の召喚の倍率, undefined);
   assert.equal(read('alchemist-A05').rows.基本持続, '解除されるまで');
   assert.equal(read('pirate-A04').rows['初巡の補正後（耐性なし）'], '60%');

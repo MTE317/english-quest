@@ -27,6 +27,8 @@ const orderLabels = {
 };
 function labelFor(key, skill) {
   const rules = skill.effect.rules;
+  if (key === 'next_damage.rate' && rules?.next_damage?.weaponOnly) return '次の武器攻撃の強化';
+  if (key === 'next_damage.rate' && rules?.next_damage?.tag === 'gunshot') return '次の銃技の強化';
   if (key === 'arcana_prep.m' && rules.arcana_prep.kind === 'prescription') return '次の処方の回復倍率';
   if (key === 'm' && ['heal', 'heal_all'].includes(skill.kind)) return '基本回復量';
   if (['f2RescueShield','f2SelfShield'].includes(key)) return '発動時の障壁（最大HP比）';

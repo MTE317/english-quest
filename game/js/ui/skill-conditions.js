@@ -184,7 +184,9 @@ export function skillConditions(data, skill, battle, { add, percent }) {
     ['属性付与', r.enchant], ['呪印', garden?.mark], ['亡霊', r.soul_ghost], ['挑発', r.stagecraft?.lure],
   ]) if (effect?.turns) add(name + 'の持続', effect.turns + '行動');
   if (r.stagecraft?.stanceTurns) add('防御型の持続', r.stagecraft.stanceTurns + '行動');
-  if (r.next_damage || r.encourage) add('攻撃強化の期限', '次の1行動まで');
+  if (r.next_damage?.voluntaryOnly)
+    add('攻撃強化の期限', `次の自分の${r.next_damage.turns}行動以内・対象攻撃1回`);
+  else if (r.next_damage || r.encourage) add('攻撃強化の期限', '次の1行動まで');
   if (r.stagecraft?.shieldTurns) add('障壁の持続', r.stagecraft.shieldTurns + '行動');
   if (r.regen) add('継続回復の発動', '行動' + (r.regen.trigger === 'start' ? '開始時' : '終了時') + '・計' + r.regen.turns + '回');
   if (support?.regen) add('継続回復の回数', support.turns + '回');

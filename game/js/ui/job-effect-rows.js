@@ -5,6 +5,7 @@ import { skillEffectMetrics } from './skill-upgrade.js?v=expedition-save-1';
 const shared = new Set([
   'm', 'accuracy', 'crt', 'defign', 'st.1', 'frac', 'counter.m', 'regen.m', 'first_spd',
   'condition_damage.0.rate', 'condition_cut.0.rate', 'endure.hp_frac', 'mp_save.0.rate', 'status_rate.0.rate',
+  'next_damage.rate', // 次の攻撃強化はskillDetailsで表示。
   'rate', // 聖者の蘇生率は sovereign.revive と同じ。
 ]);
 
