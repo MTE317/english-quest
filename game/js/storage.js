@@ -77,6 +77,8 @@ export function withLearningLock(fn) {
       tx.onabort=()=>{db.close();reject(tx.error??new Error('学習記録をロックできませんでした。'));};
     };
   });
+  // Never silently overwrite browser records without a cross-context mutex.
+  if (typeof window !== 'undefined') return Promise.reject(new Error('このブラウザーでは学習記録を安全に保存できません。別のブラウザーでお試しください。'));
   // In-memory tests and environments without cross-context storage.
   return Promise.resolve().then(fn);
 }

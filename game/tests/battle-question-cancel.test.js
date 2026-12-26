@@ -10,7 +10,7 @@ const cut = (start, end) => source.slice(source.indexOf(start), source.indexOf(e
 const uiCode = cut('  let asking = false;', '  function actionLabel(action)')
   + cut('  function showQuestion()', '  function pronounce(text, options)');
 function harness({ timed = false, review = false, example, direction = 'en-ja', format } = {}) {
-  let clock = 1000, nextTimer = 1, currentPanel;
+  let clock = 1000, nextTimer = 1, currentPanel, retrySave, failSave = false;
   const timers = new Map(), receipts = new Map();
   let answerId=0;
   const calls = { draws: 0, questions: 0, reviews: 0, answers: 0, resolves: 0, saves: 0, commands: 0, bleed: 0, stops: 0 };
@@ -33,7 +33,10 @@ function harness({ timed = false, review = false, example, direction = 'en-ja', 
     session: {save() { calls.saves++; return true; }, store:{isCurrent:()=>true}},
     persistentBattle:true,newAnswerId:()=>String(++answerId),
     withLearningLock:fn=>Promise.resolve().then(fn),
-    checkpoint(next){calls.saves++;return next();},
+    checkpoint(next,beforeSave){
+      const attempt=()=>{calls.saves++;beforeSave?.();if(failSave){retrySave=attempt;return;}return next();};
+      return attempt();
+    },
     pauseForSave(error){throw error;},
     questionDirection: direction => direction, DIRECTION: { EN_JA: 'en-ja' },
     questionSpeech: () => ({ prompt: 'test', answer: 'test' }),
@@ -59,6 +62,7 @@ function harness({ timed = false, review = false, example, direction = 'en-ja', 
   });
   vm.runInContext(uiCode, ctx);
   return { ctx, calls, timers, time: value => { clock = value; }, panel: () => currentPanel,
+    failSave: () => {failSave=true;}, retrySave: () => {failSave=false;return retrySave();},
     answers: () => currentPanel.content.find(node => node?.attrs.class === 'battle-answers').children };
 }
 
@@ -169,4 +173,17 @@ test('盾条件を満たさない操作は出題・出血・保存・資源処�
  const h=harness();h.ctx.data.skills=new Map([['shield-test',{effect:{offhand_types:['shield']}}]]);
  const before=JSON.stringify(h.ctx.g);await h.ctx.ask({type:'skill',skillId:'shield-test'});
  assert.equal(h.calls.draws,0);assert.equal(h.calls.questions,0);assert.equal(h.calls.bleed,0);assert.equal(h.ctx.b.pending,null);assert.equal(JSON.stringify(h.ctx.g),before);assert.equal(h.panel().title,'装備条件');
+});
+
+test('時間制限付きの初回出題の保存失敗中は制限時間を消費しない', async () => {
+  const h = harness({ timed: true });
+  h.failSave();
+  await h.ctx.ask({ type: 'attack' });
+  assert.equal(h.panel(), undefined);
+  h.time(21000);
+  await h.retrySave();
+  assert.equal(h.ctx.b.pending.question.deadline, 31000);
+  assert.equal(h.calls.questions, 1);
+  assert.equal(h.timers.size, 1);
+  assert.equal(h.calls.resolves, 0);
 });

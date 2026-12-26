@@ -190,7 +190,6 @@ function draw() {
   const cards = [['累計', status.total], ['今日', studyBuckets(entries, 'day', localDate(), 1)[0].minutes],
     ['今週', studyBuckets(entries, 'week', localDate(), 1)[0].minutes], ['今月', studyBuckets(entries, 'month', localDate(), 1)[0].minutes]];
   render(view, el('div', { class: 'study-journal' },
-    el('h1', { class: 'chapter-title' }, '学習日誌'),
     el('p', { class: 'muted' }, '現実で学んだ時間を、冒険の力に。'),
     message ? el('p', { class: isError ? 'panel error' : 'panel', role: isError ? 'alert' : 'status' }, message) : null,
     tabBar(),

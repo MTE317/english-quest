@@ -423,15 +423,16 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     panel.inert = false;
     showPanel('保存を確認してください', [
       el('p', { role: 'alert' }, stale ? '別の画面で進行が更新されました。最後に保存された状態を読み直してください。' : error.message),
-      stale ? el('button', { class: 'primary', onclick: () => location.reload() }, '再読み込み')
+      (stale || !retry) ? el('button', { class: 'primary', onclick: () => location.reload() }, '再読み込み')
         : el('button', { class: 'primary', onclick: retry }, '保存を再試行'),
     ]);
   }
-  function checkpoint(next) {
+  function checkpoint(next, beforeSave) {
     // Retry only the save/settlement, never the action that produced it.
     return battleCheckpoint({
       persist: () => {
         if (defeatSaved) return true;
+        beforeSave?.();
         if ((persistentBattle || b.result) && !session.save()) return false;
         if (b.result === 'lose' && onDefeat) {
           onDefeat();
@@ -1059,7 +1060,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       panel.inert = false;
       if (persistentBattle && !session.store.isCurrent()) return pauseForSave(new Error(), null, true);
       return prepareQuestion(action);
-    }).catch(error => { asking = false; panel.inert = false; pauseForSave(error, null, true); });
+    }).catch(error => { asking = false; panel.inert = false; pauseForSave(error, null, !session.store.isCurrent()); });
   }
   function prepareQuestion(action) {
     if (action.type === 'skill' && action.skillId) {
@@ -1073,6 +1074,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const hits = collectBattleHits(b, () => { ready = prepareQuizAction(data, g, b); });
     if (!ready) return loop(hits);
     let question = b.reservedQuestion;
+    const newlyDrawn = !question;
     if (!question) {
       const review = run.questionPool?.length ? run.questionPool : null;
       let next = review?.length
@@ -1090,7 +1092,10 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     setPending(b, action, question);
     delete b.reservedQuestion;
     run.quiz = picker.toState();
-    return checkpoint(() => { showQuestion(); playHits(hits); });
+    // A save failure before the first display must not cost the player time.
+    // A reserved or restored question keeps its original deadline.
+    return checkpoint(() => { showQuestion(); playHits(hits); },
+      newlyDrawn && run.timeLimit ? () => { question.deadline = Date.now() + 1000 * run.timeLimit; } : undefined);
   }
 
   function actionLabel(action) {
@@ -1175,7 +1180,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           try { receipt = store.reviewAnswer(word.id, scheduler, attempt); }
           catch (error) { pauseForSave(error, commit); return; }
           commitAnswer(receipt);
-        }).catch(error => pauseForSave(error, null, true));
+        }).catch(error => pauseForSave(error, null, !session.store.isCurrent()));
       }
       return commit();
     }

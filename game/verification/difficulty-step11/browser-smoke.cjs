@@ -214,6 +214,8 @@ const key = 'englishQuest.save.v5';
         await answers.first().waitFor();
         assert.deepEqual((await state()).run.battle.pending.question, before.battle.pending.question);
         await answers.nth(before.battle.pending.question.answerIndex).click();
+        // Answer persistence uses an asynchronous cross-tab lock. Wait for the durable result.
+        await page.locator('.battle-result').waitFor();
         await overflow();
       });
       if (process.env.TEST_EXPEDITION === '1') await check('battle-reward-and-feather-return', async () => {
@@ -227,6 +229,7 @@ const key = 'englishQuest.save.v5';
           else if (await out.first().isVisible()) {
             const pending = (await state()).run.battle.pending;
             await out.nth(pending.question.answerIndex).click();
+            await page.locator('.battle-result').waitFor();
             answered++;
           } else if (await target.isVisible()) await target.click();
           else if (await button('攻撃').isVisible()) await button('攻撃').click();
