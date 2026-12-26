@@ -60,3 +60,19 @@ test('旧闘技場は自動敗退・勝利精算せず、初期化以外の書�
   assert.deepEqual(s.state,before);assert.equal(storage.getItem(SAVE_KEY),raw);
   assert.ok(s.deleteSave());
 });
+
+test('公開画面は旧独立遠征を再開対象にせず、現行遠征・闘技場は再開候補にする', async () => {
+  const {canResumeWorldExpedition,canResumePublicRun}=await import('../js/ui/current-run-view.js');
+  for (const run of [null,{dungeonId:'trial_dungeon'}, {dungeonId:'mossy_cave',backpack:{}},
+    {worldVersion:1,worldLayout:'map1',backpack:{}},{worldVersion:2,backpack:{}},
+    {worldVersion:2,worldLayout:'map1',backpack:{},training:true}]) {
+    assert.equal(canResumeWorldExpedition(run),false);
+    assert.equal(canResumePublicRun(run),false);
+  }
+  const s=new GameSession({storage:new MemoryStorage()});s.startNew(fresh());
+  startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',seed:201});
+  assert.equal(canResumeWorldExpedition(s.run),true);
+  assert.equal(canResumePublicRun(s.run),true);
+  assert.equal(canResumeWorldExpedition({challenge:'arena'}),false);
+  assert.equal(canResumePublicRun({challenge:'arena'}),true);
+});

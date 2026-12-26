@@ -25,4 +25,4 @@
 - 受注済みの旧特殊探索は、過去の条件を満たしていれば報告できる。新規受注は現行公開範囲のみ。
 - 24地域・68ダンジョンの配分と正式な世界解放グラフは、先行版のプレイ検証後に再設計する。
 
-実装箇所：`game/js/world-map.js`、`game/js/dungeon.js`、`game/js/ui/world-map-view.js`、`game/js/town.js`。
+当時の実装箇所（旧一覧表示の world-map-view.js はSTEP9-2で削除。現行は[遠征仕様](dungeon-flow-ui.md)）：`game/js/world-map.js`、`game/js/dungeon.js`、`game/js/ui/world-map-view.js`、`game/js/town.js`。

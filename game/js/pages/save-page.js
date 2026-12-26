@@ -1,7 +1,8 @@
+import { canResumePublicRun } from '../ui/current-run-view.js?v=step9-ui-2';
 import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
 import { normalizeSessionGame } from '../game-state.js?v=step9-save-1';
 // セーブの確認と通常画面への移動。仮戦闘・仮の報酬付与は廃止。
-import { GameSession, isRetiredTrialRun } from '../save.js?v=step9-save-1';
+import { GameSession } from '../save.js?v=step9-save-1';
 import { LearningStore, isDebugPage } from '../storage.js?v=step7-safe-learning-1';
 import { loadGameData } from '../gamedata.js?v=step9-save-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -55,7 +56,7 @@ function draw() {
     parts.push(el('p', {class:'error'}, progressError));
   } else if (!session.inDungeon) {
     parts.push(el('a', { class: 'btn primary', href: 'index.html' }, '町へ'));
-  } else if (isRetiredTrialRun(session.run) || session.run.training || (!session.run.challenge && !session.run.backpack)) {
+  } else if (!canResumePublicRun(session.run)) {
     parts.push(el('p', {class:'error'}, 'この旧遠征は再開できません。セーブの中身を確認し、必要なら学習記録を残してセーブを消してください。'));
   } else {
     parts.push(el('a', { class: 'btn', href: session.run.challenge ? 'challenge.html' : 'dungeon.html' }, '冒険を再開'));
@@ -83,7 +84,7 @@ function draw() {
     data = await loadGameData();
     // 廃止・無効遠征は確認するだけで書き換えない。削除は明示操作で保存する。
     const run = session.run;
-    if (session.game && !session.readOnly && (!run || (run.challenge || run.backpack) && !run.training && !isRetiredTrialRun(run))) {
+    if (session.game && !session.readOnly && (!run || canResumePublicRun(run))) {
       try { normalizeSessionGame(data, session); session.save(); }
       catch (error) { progressError = error.message; }
     }

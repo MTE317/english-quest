@@ -11,15 +11,11 @@ import { loadGameData } from '../gamedata.js?v=step9-save-1';
 import { GameSession } from '../save.js?v=step9-save-1';
 import { normalizeSessionGame } from '../game-state.js?v=step9-save-1';
 import { seededRng } from '../dungeon.js?v=step9-save-1';
-import {
-  calendarOf,
-} from '../town.js?v=step9-save-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=step9-save-1';
 import { jobPaymentView } from '../ui/job-materials-view.js?v=step9-save-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=step9-save-1';
+import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=step9-ui-2';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
-import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=step9-save-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
@@ -74,7 +70,7 @@ const facilityCards = [
   { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
   { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
   { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
-  { id: 'workshop', name: '工房', icon: 'workshop', get detail() { return data?.balance?.loot_refresh?.active === true ? '装備の強化・エンチャント・分解' : '装備の制作・強化・分解'; },
+  { id: 'workshop', name: '工房', icon: 'workshop', detail: '装備の強化・エンチャント・分解',
     show: () => workshopView(data, session.game, act, rng, workshopSelection) },
   { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・調合・エッセンス交換', show: items },
   { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝利で転職先が増える' },
@@ -98,13 +94,11 @@ function act(fn, afterSave) {
 }
 
 function statusBar(g, { showPartyLevel = false } = {}) {
-  const cal = calendarOf(data, g.day);
   // 個別Lvから表示専用のパーティーLvを算出する。セーブには追加しない。
   const partyLv = g.party.length ? Math.floor(g.party.reduce((sum, member) => sum + member.lv, 0) / g.party.length) : null;
   return el('dl', { class: 'town-status' },
     el('div', {}, el('dt', {}, '所持金'), el('dd', {}, `${g.gold.toLocaleString('ja-JP')} G`)),
-    showPartyLevel ? el('div', { title: '仲間全員の平均Lv（小数点以下切り捨て）' }, el('dt', {}, 'パーティーLv'), el('dd', {}, partyLv == null ? '—' : 'Lv.' + partyLv)) : null,
-    data.seasonCalendarRetired ? null : el('div', {}, el('dt', {}, '日付'), el('dd', {}, `${cal.season?.name ?? ''} ${cal.dayOfMonth}日`)));
+    showPartyLevel ? el('div', { title: '仲間全員の平均Lv（小数点以下切り捨て）' }, el('dt', {}, 'パーティーLv'), el('dd', {}, partyLv == null ? '—' : 'Lv.' + partyLv)) : null);
 }
 
 function townCard({ href, id, name, icon }) {
@@ -162,7 +156,7 @@ function guild() {
       if(id){habitatSelection.dungeon=id;habitatSelection.region=String(data.worldRoutes.nodes.find(node=>node.id===id)?.region??1);}
       select('habitat');
     }), achievements,
-    habitat: () => guildHabitatView(data, session.game, calendarOf(data, session.game.day).season?.id, habitatSelection,
+    habitat: () => guildHabitatView(data, session.game, undefined, habitatSelection,
       id => act(game => buyGuildHabitat(data, game, id) ? 'ダンジョン情報を購入しました。' : 'すでに購入済みです。'),
       key => act(game => '調査報酬：' + claimHabitatReward(data, game, key)
         .map(item => item.id === 'gold' ? item.count.toLocaleString('ja-JP') + ' G' : item.name + ' ×' + item.count).join('、') + 'を受け取りました。' +
@@ -295,22 +289,20 @@ function achievements() {
 
 function catalog(onHabitat) {
   const tabs = [
-    ['monsters', 'モンスター図鑑', '出会ったモンスターの記録は、ここに表示します。'],
-    ['items', data.balance?.loot_refresh?.active === true ? '装備図鑑' : 'アイテム図鑑', '武器・防具・道具・素材などの記録は、ここに表示します。'],
+    ['monsters', 'モンスター図鑑'],
+    ['items', '装備図鑑'],
+    ['loot','戦利品図鑑'],
   ];
-  if(data.balance?.loot_refresh?.active === true)tabs.push(['loot','戦利品図鑑']);
   if(!tabs.some(([key])=>key===catalogTab))catalogTab=tabs[0][0];
   const content = el('section', { class: 'panel', id: 'catalog-content', role: 'region', 'aria-label': '図鑑の内容' });
   const nav = el('div', { class: 'district-switch', role: 'group', 'aria-label': '図鑑の種類' });
   function select(id) {
     catalogTab = id;
     for (const button of nav.children) button.setAttribute('aria-pressed', String(button.dataset.catalog === id));
-    const [, title, description] = tabs.find(([key]) => key === id);
     render(content, id === 'monsters'
       ? monsterCatalogView(data, session.game, monsterCatalogSelection)
       : id === 'loot' ? lootCatalogView(data, session.game, lootCatalogSelection, onHabitat)
-      : data.balance?.loot_refresh?.active === true ? equipmentCatalogView(data, session.game, equipmentCatalogSelection)
-      : [el('h2', {}, title), el('p', { class: 'muted' }, description)]);
+      : equipmentCatalogView(data, session.game, equipmentCatalogSelection));
   }
   for (const [id, label] of tabs) {
     nav.append(el('button', {
@@ -353,10 +345,6 @@ function draw() {
 function refresh() {
   if (session.game && !session.readOnly) {
     normalizeSessionGame(data, session);
-    if (session.game.party && !session.inDungeon) {
-      delete session.game.pendingRankUp;
-      delete session.game.pendingRankUpFrom;
-    }
     if (session.inDungeon || session.store.isCurrent()) session.save();
   }
   draw();

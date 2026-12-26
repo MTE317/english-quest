@@ -152,42 +152,7 @@ body:has(.guild-view) {
 
 /* 工房の3窓口を共通のアイコン一覧と詳細で操作する。 */
 .quest-ui .workshop-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.quest-ui .workshop-tabs-with-craft { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.workshop-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.workshop-filters > label, .workshop-filters select { min-width: 0; }
 .workshop-grid { max-height: 32rem; }
-.workshop-craft-section {
-  margin-top: 12px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg);
-}
-.workshop-craft-section h3 { margin: 0 0 4px; color: var(--accent); font-size: .95rem; }
-.workshop-craft-section > p, .workshop-craft-section > details { margin: 4px 0; }
-.workshop-craft-section .equipment-effect-line + .equipment-effect-line { margin-top: 2px; }
-.workshop-recipe-pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: .85rem;
-}
-.workshop-recipe-pagination button {
-  width: 36px;
-  min-height: 36px;
-  margin: 0;
-  padding: 0;
-  border-radius: 8px;
-  font-size: 1rem;
-}
-.workshop-recipe-pagination span {
-  min-width: 4rem;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
 @media (max-width: 650px) {
   .workshop-grid { max-height: 20rem; }
   .quest-ui .workshop-tabs button { font-size: .8rem; padding-inline: 4px; }

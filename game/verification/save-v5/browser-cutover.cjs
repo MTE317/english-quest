@@ -270,19 +270,27 @@ async function checkMemberNavigation(page) {
       await page.getByRole('link',{name:'町へ',exact:true}).waitFor();
       assert.equal(await page.getByRole('button',{name:/ダンジョンに入る（仮）|戦闘を始める（仮）/}).count(),0);
       const town=await state();
-      await page.evaluate(async()=>{
-        const {GameSession}=await import(new URL('js/save.js?v=current-cleanup-1',location.href).href);
-        const s=new GameSession();
-        s.enterDungeon({dungeonId:'trial_dungeon',stoneId:null});
-        s.game.gold+=1000;s.game.party[0].xp+=30;s.game.storage.materials.trial_mat=1;
-        s.setBattle({turn:1,enemyHp:30});s.save();
-      });
-      const mock=await state();
-      await page.goto(base+'/game/dungeon.html');
-      await page.waitForURL('**/game/save.html');
-      await page.getByText(/この旧遠征は再開できません/).waitFor();
-      assert.equal(await page.getByRole('button',{name:'仮戦闘を取り消す'}).count(),0);
-      assert.deepEqual(await state(),mock);
+      let mock;
+      for (const legacyRun of [
+        {dungeonId:'trial_dungeon',stoneId:null},
+        {dungeonId:'mossy_cave',stoneId:'00',backpack:{gear:[],materials:{}}},
+      ]) {
+        await page.evaluate(async ({town,legacyRun,key})=>{
+          localStorage.setItem(key,JSON.stringify(town));
+          const {GameSession}=await import(new URL('js/save.js?v=current-cleanup-1',location.href).href);
+          const s=new GameSession();
+          s.enterDungeon(legacyRun);
+          s.game.gold+=1000;s.game.party[0].xp+=30;s.game.storage.materials.trial_mat=1;
+          s.setBattle({turn:1,enemyHp:30});s.save();
+        },{town,legacyRun,key});
+        mock=await state();
+        await page.goto(base+'/game/dungeon.html');
+        await page.waitForURL('**/game/save.html');
+        await page.getByText(/この旧遠征は再開できません/).waitFor();
+        assert.equal(await page.getByRole('button',{name:'仮戦闘を取り消す'}).count(),0);
+        assert.equal(await page.getByRole('link',{name:'冒険を再開'}).count(),0);
+        assert.deepEqual(await state(),mock);
+      }
       await page.getByText('ゲーム進行の初期化',{exact:true}).click();
       const reset=page.getByRole('button',{name:'セーブを消す',exact:true});
       acceptDialogs=false;
