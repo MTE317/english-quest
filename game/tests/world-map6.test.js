@@ -436,7 +436,7 @@ test('氷原の後半へ全5経路から進み、以前の遠征でも新規の�
     const prior={...s.run.enemyStatRevisions};
     go(s,direction);
     assert.equal(s.run.dungeonId,node.id);
-    assert.deepEqual(s.run.enemyStatRevisions,{...prior,[node.rank]:1});
+    assert.deepEqual(s.run.enemyStatRevisions,{...prior,[node.rank]:data.encounterStatPreview.active[node.rank]});
     startNextBattle(data,s);
     const saved=new GameSession({storage});
     normalizeGame(data,saved.game,saved.run);
@@ -1460,7 +1460,7 @@ test('ユグドラの両入口で旧遠征からも★11・12に進み、神獣�
     assert.equal(stone,'map_stone_17');
     assert.deepEqual(entry(s.game,stone),['106']);
     enterWorldFrontier(data,s,'map17_sacred_garden',s.run.worldVisit);
-    assert.equal(s.run.enemyStatRevisions[11],1);
+    assert.equal(s.run.enemyStatRevisions[11],data.encounterStatPreview.active[11]);
     clear(s);
     go(s,branch);
     assert.equal(s.run.dungeonId,worldNode(data,key).id);
@@ -1474,7 +1474,7 @@ test('ユグドラの両入口で旧遠征からも★11・12に進み、神獣�
       assert.equal(s.run.dungeonId,'map17_origin_tree');
       clear(s);
     }
-    assert.equal(s.run.enemyStatRevisions[12],1);
+    assert.equal(s.run.enemyStatRevisions[12],data.encounterStatPreview.active[12]);
     returnToTown(data,s);
     assert.ok(entry(new GameSession({storage}).game,stone).includes(key));
   }

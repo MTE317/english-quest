@@ -12,7 +12,10 @@ import { MemoryStorage } from './helpers.js';
 const data = await loadLiveData();
 const run = {};
 pinEnemyStatPreview(data, run);
-const current = encounterStatsForRun(data, run);
+const published = encounterStatsForRun(data, run);
+// This historical test covers the preceding ★1〜7 revision, not the new published balance.
+const historicalRevisions = {1:5,2:5,3:7,4:4,5:5,6:6,7:6,8:1,9:1,10:1,11:1,12:1};
+const current = encounterStatsForRun(data, {...run,enemyStatRevisions:historicalRevisions});
 const preAdjustment = {1:4,2:4,3:6,4:3,5:4,6:5,7:5};
 const prior = encounterStatsForRun(data, {gearGapVersion:1, enemyStatRevisions:preAdjustment});
 const pre790 = {1:4, 2:4, 3:6, 4:2, 5:3, 6:3, 7:3};
@@ -56,17 +59,17 @@ test('旧エリート指定は配置★ごとの通常能力・行動数に影�
 });
 
 test('出発時の能力版を維持し、旧版の遠征でも次の戦闘は通常個体になる', () => {
-  for (const revision of [3,4,5]) {
+  for (const revision of [3,4,5,6]) {
     const storage = new MemoryStorage(), session = new GameSession({storage});
     session.startNew(createNewGame(data, defaultPartySpecs(data)));
     startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',worldStoneId:'map_stone_origin',seed:37});
-    assert.deepEqual([1,2,3].map(n => session.run.enemyStatRevisions[n]), [5,5,7]);
-    if (revision < 5) session.updateRun(r => { r.enemyStatRevisions[1] = revision; });
+    assert.deepEqual([1,2,3].map(n => session.run.enemyStatRevisions[n]), [6,6,8]);
+    if (revision < 6) session.updateRun(r => { r.enemyStatRevisions[1] = revision; });
     const restored = new GameSession({storage});
     const enemies = startNextBattle(data,restored).enemies;
     assert.ok(enemies.every(e => !e.eliteId));
     const first = enemies.find(e => e.monsterId === 'slime');
-    const expected = makeEnemy(({3: previous, 4: v10b, 5: current})[revision], 'slime', {dungeonId:'map1_grassland'});
+    const expected = makeEnemy(({3: previous, 4: v10b, 5: current, 6: published})[revision], 'slime', {dungeonId:'map1_grassland'});
     assert.equal(first.lv, 1);
     assert.equal(first.actionCount, expected.actionCount);
     assert.equal(first.maxHp, expected.maxHp);
@@ -208,7 +211,7 @@ test('★4へ出発し、戦闘前と戦闘中に再読込しても装備差の�
     assert.ok(battle.enemies.length);
     for (const e of battle.enemies) {
       assert.equal(e.gearGapStar, version===0 ? undefined : 4);
-      const expected = makeEnemy(version===2 ? current : beforeLate,e.monsterId,{dungeonId:'map4_ash_foothills'});
+      const expected = makeEnemy(version===2 ? published : beforeLate,e.monsterId,{dungeonId:'map4_ash_foothills'});
       assert.equal(e.maxHp,expected.maxHp);
       assert.equal(e.actionCount,expected.actionCount);
     }
@@ -245,7 +248,7 @@ test('#792時点の★4〜7の全154配置でLv・MP・技・報酬・相性・�
 });
 
 test('同★・1★差の配置改訂は新しい遠征だけに適用し、対象外の配置を維持する', () => {
-  assert.deepEqual(run.enemyStatRevisions,{1:5,2:5,3:7,4:4,5:5,6:6,7:6,8:1,9:1,10:1,11:1,12:1});
+  assert.deepEqual(run.enemyStatRevisions,{1:6,2:6,3:8,4:5,5:6,6:7,7:7,8:2,9:2,10:2,11:2,12:2});
   for (const tier of [1,2,3,4,5]) {
     const id = 'job_trial_v2_' + tier;
     assert.deepEqual(makeEnemy(current,id),makeEnemy(prior,id));
@@ -253,7 +256,7 @@ test('同★・1★差の配置改訂は新しい遠征だけに適用し、対�
   for (const [star, rows] of prior.encounterStatsByStar) {
     const change = data.balance.late_encounter_updates.find(x =>
       x.star === star && x.baseRevision === preAdjustment[star]);
-    assert.equal(change.revision, run.enemyStatRevisions[star]);
+    assert.equal(change.revision, historicalRevisions[star]);
     assert.ok(!('elites' in change));
     for (const id of Object.keys(change.profiles)) {
       assert.notEqual(data.monsterMaterialDrops.drops.get(id)?.role, 'normal', id);

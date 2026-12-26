@@ -1,3 +1,4 @@
+import { installWorldDifficulty } from './world-difficulty.js';
 import { installWorldEconomy } from './world-economy.js';
 import { validateDungeonLootProfiles } from './dungeon-loot-profile.js';
 import { installRegion } from './world-expansion.js?v=current-battle-2';
@@ -59,6 +60,7 @@ export const LEGACY_OPTIONAL_EQUIPMENT_FILES = Object.freeze({ recipeUnlocks: 'r
 
 const FILES = {
   balance: 'balance.json',
+  worldDifficulty: 'world_difficulty.json',
   essences: 'essences.json',
   worldMap1: 'world_map1.json',
   worldMap2: 'world_map2.json',
@@ -366,6 +368,7 @@ export function buildGameData(raw) {
       validateBossRushCoverage(current);
       validateNamedDropBalance(current);
       installWorldEconomy(current);
+      installWorldDifficulty(current,raw.worldDifficulty);
       // Templates are construction inputs, not playable or discoverable locations.
       const ids = new Set(current.worldRoutes.nodes.map(node => node.id));
       current.worldSourceTemplates = {

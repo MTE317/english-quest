@@ -1,3 +1,4 @@
+import { hasPublishedDifficultyPlacement } from './world-difficulty.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 // 出てくる敵を決める（ダンジョンと階から）。
@@ -66,9 +67,9 @@ export function makeWorldBountyOffer(data,dungeonId,row,option,season,rng) {
     enemies:distinguishNames([main,...escorts.map(id=>makeEnemy(data,id,{dungeonId}))])};
 }
 
-// 配置先の★で通常・強敵戦だけ調整する。固定戦や賞金首の護衛は元のHPを使う。
+// 公開配置版はHPをマスターに統合済み。旧遠征の固定済み版だけ従来補正を保持。
 export function fieldEnemyHpRate(data, star) {
-  return data.worldEnemyRedesign && star >= 5 && star <= 7 ? 0.92 : 1;
+  return !hasPublishedDifficultyPlacement(data,star) && data.worldEnemyRedesign && star >= 5 && star <= 7 ? 0.92 : 1;
 }
 
 export function makeEncounter(data,dungeonId,floor,rng,options={}) {

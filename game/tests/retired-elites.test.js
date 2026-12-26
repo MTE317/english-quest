@@ -19,6 +19,7 @@ test('全公開地点の道中編成は元の種・能力・報酬区分を使�
     const { dungeonId } = row;
     sites.add(dungeonId);
     const rank = data.dungeons.get(dungeonId).rank;
+    assert.equal(fieldEnemyHpRate(data,rank),1);
     for (const pattern of formation.patterns) {
       // 各候補を必ず選ばせ、旧オプションと最小乱数を渡しても変化しないことを検査。
       const only = { ...formation, counts: { [pattern.count]: 1 }, patterns: [pattern] };

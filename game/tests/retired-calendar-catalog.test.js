@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+import {installWorldDifficulty} from '../js/world-difficulty.js';
 import {installWorldEconomy} from '../js/world-economy.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,8 +14,9 @@ import {LEARNING_KEY} from '../js/storage.js';
 import {MemoryStorage,seededRng} from './helpers.js';
 
 const current=await loadLiveData();
-// Compare retirement behavior under identical economy rules; STEP5 has its own price tests.
-const comparison=installWorldEconomy(await loadLiveData({legacyCalendarFixtures:true}));
+// Compare retirement behavior under identical economy and difficulty rules.
+const difficulty=JSON.parse(readFileSync(new URL('../../data/world_difficulty.json',import.meta.url),'utf8'));
+const comparison=installWorldDifficulty(installWorldEconomy(await loadLiveData({legacyCalendarFixtures:true})),difficulty);
 const fresh=data=>createNewGame(data,defaultPartySpecs(data));
 
 test('固定ラベルと旧CSVで現行マスターが一致し、旧世代は比較専用になる',()=>{
