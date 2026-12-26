@@ -1,16 +1,16 @@
-import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
+import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import {essenceRefreshActive,essenceGradeNames,studyEssenceWeights} from '../essence-grades.js?v=essence-refresh-1';
-import {starStoneActive} from '../workshop-materials.js?v=auto-1';
-import { spriteIcon } from '../ui/item-icons.js?v=affix-transfer-1';
-import { loadGameData } from '../gamedata.js?v=step9-save-1';
+import {starStoneActive} from '../workshop-materials.js?v=step9-debug-cleanup-1';
+import { spriteIcon } from '../ui/item-icons.js?v=step9-debug-cleanup-1';
+import { loadGameData } from '../gamedata.js?v=step9-debug-cleanup-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { GameSession } from '../save.js?v=step9-save-1';
-import { normalizeSessionGame } from '../game-state.js?v=step9-save-1';
-import { el, render } from '../dom.js?v=skill-growth-2';
-import { installGameShell } from '../ui/game-shell.js?v=town-nav-1';
-import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
+import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
+import { normalizeSessionGame } from '../game-state.js?v=step9-debug-cleanup-1';
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
+import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
+import { setSceneMusic } from '../battle-music.js?v=step9-debug-cleanup-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
-  studyBuckets, bucketStart, studyRewardLabel, studyStoneWeights } from '../study-journal.js?v=gear12-1';
+  studyBuckets, bucketStart, studyRewardLabel, studyStoneWeights } from '../study-journal.js?v=step9-debug-cleanup-1';
 
 const view = document.getElementById('view');
 const session = new GameSession({storage:safeStorage()});

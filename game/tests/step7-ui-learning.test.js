@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {MemoryStorage, readJson, T0} from './helpers.js';
-import {LearningStore,LEARNING_KEY,withLearningLock,scopedDebugStorage,isDebugPage,debugHref,setDebugDayOffset,getDebugDayOffset} from '../js/storage.js';
+import {LearningStore,LEARNING_KEY,withLearningLock,safeStorage} from '../js/storage.js';
 import {Scheduler} from '../js/srs.js';
 import {battleCheckpoint} from '../js/battle-checkpoint.js';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
@@ -62,21 +62,28 @@ test('失敗した戦闘保存の再試行は、処理済みのダメージ・�
     onFailure:(e,r,stale)=>assert(stale)});
 });
 
-test('開発用保存と日時操作は通常の保存・学習を変更しない',()=>{
-  const base=new MemoryStorage(),dev=scopedDebugStorage(base);
-  base.setItem('englishQuest.save.v5','normal');base.setItem(LEARNING_KEY,'normal-learning');
-  dev.setItem('englishQuest.save.v5','test');dev.setItem(LEARNING_KEY,'test-learning');
-  setDebugDayOffset(7,dev);
-  assert.equal(getDebugDayOffset(base),0);
-  assert.equal(getDebugDayOffset(dev),7);
-  dev.removeItem('englishQuest.save.v5');new LearningStore(dev).clear();
-  assert.equal(base.getItem('englishQuest.save.v5'),'normal');
-  assert.equal(base.getItem(LEARNING_KEY),'normal-learning');
-  const loc={href:'https://example.test/game/index.html?debug=1'};
-  assert.ok(isDebugPage(loc)); assert.ok(isDebugPage({href:'https://example.test/game/quiz.html'}));
-  assert.ok(!isDebugPage({href:'https://example.test/game/save.html'}));
-  assert.equal(debugHref('party.html?tab=storage',loc),'https://example.test/game/party.html?tab=storage&debug=1');
+test('明示した保存先はテスト用として利用でき、通常プレイは旧開発用キーを参照しない',()=>{
+  const memory=new MemoryStorage();
+  memory.setItem('englishQuest.save.v5','normal');
+  memory.setItem('englishQuest.dev.englishQuest.save.v5','old-dev');
+  memory.setItem('englishQuest.debug.dayOffset','7');
+  const previousStorage=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  const previousLocation=Object.getOwnPropertyDescriptor(globalThis,'location');
+  Object.defineProperty(globalThis,'localStorage',{value:memory,configurable:true});
+  Object.defineProperty(globalThis,'location',{value:{href:'https://example.test/game/index.html?debug=1'},configurable:true});
+  try {
+    assert.equal(safeStorage(),memory);
+    assert.equal(safeStorage().getItem('englishQuest.save.v5'),'normal');
+    assert.equal(safeStorage(new MemoryStorage()).getItem('englishQuest.save.v5'),null);
+    assert.equal(memory.getItem('englishQuest.dev.englishQuest.save.v5'),'old-dev');
+    assert.equal(memory.getItem('englishQuest.debug.dayOffset'),'7');
+  } finally {
+    for(const [key,descriptor] of [['localStorage',previousStorage],['location',previousLocation]]) {
+      if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];
+    }
+  }
 });
+
 
 const data=await loadLiveData();
 

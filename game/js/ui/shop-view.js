@@ -1,6 +1,6 @@
 import { storagePage } from '../storage-list.js?v=gear12-1';
-import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
-import { el, render } from '../dom.js?v=skill-growth-2';
+import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 
 export const goldText = (price) => `${price.toLocaleString('ja-JP')} G`;
 

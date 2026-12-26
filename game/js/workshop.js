@@ -1,5 +1,5 @@
-import { enhancementMana, manaPlan } from './mana.js?v=auto-1';
-import { samePayment } from './material-payment.js?v=auto-1';
+import { enhancementMana, manaPlan } from './mana.js?v=step9-debug-cleanup-1';
+import { samePayment } from './material-payment.js?v=step9-debug-cleanup-1';
 import { rarityFirstGear, rarityFirstQuality, validRarityWeights, rarityFirstTier, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=gear12-1';
 import { AFFIX_V2, usesAffixV2, focusCandidates, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots, additionalAffixV2Candidates, rollAdditionalAffixV2, effectFamily, affixV2CommonBasis, affixV2Sample } from './affix-rulebook-v2.js?v=alchemy-loot-1';
@@ -10,15 +10,15 @@ export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=gear12-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=step9-save-1';
+import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=step9-debug-cleanup-1';
 import { rollSet, rerollValue, rerollBlockReason, enchantCost, numericEffect } from './enchantment-roll.js?v=alchemy-loot-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=step9-save-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=step9-debug-cleanup-1';
 import { workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';
 import { describeEffect } from './equipment-effects.js?v=rarity-release-1';
 import { equipmentTier, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=rarity-release-1';
-import { STONE_STAGES, STAR_STONES, starStoneActive, starStoneForGear, starStoneId, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=auto-1';
+import { STONE_STAGES, STAR_STONES, starStoneActive, starStoneForGear, starStoneId, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=step9-debug-cleanup-1';
 
 function pay(game, gold, materials = {}) {
   if (!Number.isSafeInteger(gold) || gold < 0) throw new Error('支払い金額が不正です。');

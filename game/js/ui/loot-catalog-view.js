@@ -1,8 +1,8 @@
-import { el, render } from '../dom.js?v=skill-growth-2';
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { DUNGEON_LOOT_CATEGORIES } from '../dungeon-loot-profile.js';
 import { guildHabitatOffers } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { regionName, worldNode } from '../world-journey.js?v=current-battle-2';
-import { dropRefreshSiteInfo, showSiteDropRates, lootCategoryIcon, lootThemeChip } from './drop-refresh-catalog.js?v=step9-save-1';
+import { dropRefreshSiteInfo, showSiteDropRates, lootCategoryIcon, lootThemeChip } from './drop-refresh-catalog.js?v=step9-debug-cleanup-1';
 
 const ALL = 'all';
 const fmtRate = n => (Math.round(n*1000)/10)+'%';

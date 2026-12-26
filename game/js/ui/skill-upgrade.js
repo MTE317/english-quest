@@ -1,7 +1,7 @@
-import { effectiveSkill, learnedSkillLevel, skillMaxLevel } from '../growth.js?v=step9-save-1';
-import { skillMp } from '../battle.js?v=step9-save-1';
+import { effectiveSkill, learnedSkillLevel, skillMaxLevel } from '../growth.js?v=step9-debug-cleanup-1';
+import { skillMp } from '../battle.js?v=step9-debug-cleanup-1';
 import { upgradeLabels } from './skill-upgrade-labels.js';
-import { el } from '../dom.js?v=skill-growth-2';
+import { el } from '../dom.js?v=step9-debug-cleanup-1';
 
 // 攻撃・回復等の式に使う強さは、係数を直接見せず同じ技能のLv1を100%とする。
 const relative = new Set([

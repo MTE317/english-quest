@@ -1,16 +1,15 @@
 import { canResumePublicRun } from '../ui/current-run-view.js?v=step9-ui-2';
-import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
-import { normalizeSessionGame } from '../game-state.js?v=step9-save-1';
+import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
+import { normalizeSessionGame } from '../game-state.js?v=step9-debug-cleanup-1';
 // セーブの確認と通常画面への移動。仮戦闘・仮の報酬付与は廃止。
-import { GameSession } from '../save.js?v=step9-save-1';
-import { LearningStore, isDebugPage } from '../storage.js?v=step7-safe-learning-1';
-import { loadGameData } from '../gamedata.js?v=step9-save-1';
-import { el, render } from '../dom.js?v=skill-growth-2';
+import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
+import { LearningStore } from '../storage.js?v=step9-debug-cleanup-1';
+import { loadGameData } from '../gamedata.js?v=step9-debug-cleanup-1';
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 
 const view = document.getElementById('view');
 const session = new GameSession({storage:safeStorage()});
 const learning = new LearningStore();
-if (isDebugPage()) { const back=document.getElementById('save-back'); back.href='debug.html'; back.textContent='← 開発用メニュー'; }
 
 let data;
 let progressError = null;
@@ -57,7 +56,7 @@ function draw() {
   } else if (!session.inDungeon) {
     parts.push(el('a', { class: 'btn primary', href: 'index.html' }, '町へ'));
   } else if (!canResumePublicRun(session.run)) {
-    parts.push(el('p', {class:'error'}, 'この旧遠征は再開できません。セーブの中身を確認し、必要なら学習記録を残してセーブを消してください。'));
+    parts.push(el('p', {class:'error'}, 'この旧遠征は再開できません。進み具合を確認し、必要なら学習記録を残してセーブを消してください。'));
   } else {
     parts.push(el('a', { class: 'btn', href: session.run.challenge ? 'challenge.html' : 'dungeon.html' }, '冒険を再開'));
   }
@@ -67,8 +66,8 @@ function draw() {
     el('div', { class: 'muted small' }, '読み込み直すと、最後に保存した状態から始まる。戦闘の途中なら同じ戦闘の続きから。'),
     el('button', { onclick: () => location.reload() }, '読み込み直す'),
     el('details', { class: 'panel' },
-      el('summary', {}, isDebugPage() ? 'セーブの中身' : 'ゲーム進行の初期化'),
-      isDebugPage() ? el('pre', { class: 'json' }, JSON.stringify(session.state, null, 1)) : el('p', {class:'small muted'}, '英語学習の記録は保持します。ゲームの進行だけを消去します。'),
+      el('summary', {}, 'ゲーム進行の初期化'),
+      el('p', {class:'small muted'}, '英語学習の記録は保持します。ゲームの進行だけを消去します。'),
       el('div', { class: 'muted small' }, `大きさ：${session.store.byteSize()}文字`),
       el('button', {
         class: 'ghost error',

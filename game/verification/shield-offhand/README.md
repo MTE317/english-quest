@@ -36,6 +36,7 @@ PORT=8774 node scripts/serve.cjs
 # 別シェルから実行。playwright-core と Chromium の実行ファイルを用意。
 CHROMIUM_PATH=/path/to/chromium node game/verification/shield-offhand/browser-smoke.cjs
 BASE_URL=http://127.0.0.1:8774 CHROMIUM_PATH=/path/to/chromium \
+  # 旧総合チェックは整理前の固定コミット f758c612ea9a08b510fdaea3ae1f8088a0193431 で実行
   node game/verification/comprehensive-audit/browser-smoke.cjs
 ```
 

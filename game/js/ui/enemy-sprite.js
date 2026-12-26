@@ -1,4 +1,4 @@
-import { el } from '../dom.js?v=skill-growth-2';
+import { el } from '../dom.js?v=step9-debug-cleanup-1';
 
 // 専用画像がある敵だけ登録する。対象外・素材のない敵は今までの絵文字表示を保つ。
 const sprites = new Map([

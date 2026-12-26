@@ -1,5 +1,5 @@
 import { JOB_ARENA_VERSION, JOB_ARENA_BOSS_VERSION, arenaBossRunAction, arenaTier, validateArenaBoss, registerArenaBoss } from './arena-jobs.js?v=champion-combat-2';
-import { recoverTownParty } from './town-recovery.js?v=step9-save-1';
+import { recoverTownParty } from './town-recovery.js?v=step9-debug-cleanup-1';
 import { RARITY_CRYSTAL_IDS } from './rarity-items.js?v=affix-transfer-1';
 
 // 保存・報酬契約とは独立した敵マスター世代。既存戦闘は保存済み行動・能力を維持する。

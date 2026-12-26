@@ -1,47 +1,46 @@
 import { journeyTargetStar } from '../destination-star.js';
-import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
-import { debugHref } from '../storage.js?v=step7-safe-learning-1';
+import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
-import { learningView } from '../ui/skill-learning-view.js?v=step9-save-1';
-import { learningState } from '../skill-learning.js?v=step9-save-1';
-import { openSkillDetails } from '../ui/skill-details.js?v=step9-save-1';
-import { loadoutView } from '../ui/skill-loadout-view.js?v=step9-save-1';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=step9-save-1';
-import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
+import { learningView } from '../ui/skill-learning-view.js?v=step9-debug-cleanup-1';
+import { learningState } from '../skill-learning.js?v=step9-debug-cleanup-1';
+import { openSkillDetails } from '../ui/skill-details.js?v=step9-debug-cleanup-1';
+import { loadoutView } from '../ui/skill-loadout-view.js?v=step9-debug-cleanup-1';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=step9-debug-cleanup-1';
+import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=step9-debug-cleanup-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
-import { recoverTownParty } from '../town-recovery.js?v=step9-save-1';
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=step9-save-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=step9-save-1';
+import { recoverTownParty } from '../town-recovery.js?v=step9-debug-cleanup-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=step9-debug-cleanup-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=step9-debug-cleanup-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
-import { storageView } from '../ui/storage-view.js?v=step9-save-1';
-import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
+import { storageView } from '../ui/storage-view.js?v=step9-debug-cleanup-1';
+import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=step9-save-1';
-import { GameSession } from '../save.js?v=step9-save-1';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=step9-save-1';
+import { loadGameData } from '../gamedata.js?v=step9-debug-cleanup-1';
+import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=step9-debug-cleanup-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
-  aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=step9-save-1';
+  aptitudeGrade, xpToNext, levelCap,
+} from '../character.js?v=step9-debug-cleanup-1';
 import {
   availableJobs, effectiveSkill, skillWeaponBlock,
-} from '../growth.js?v=step9-save-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=step9-save-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=step9-save-1';
-import { el, render, stars } from '../dom.js?v=skill-growth-2';
+} from '../growth.js?v=step9-debug-cleanup-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=step9-debug-cleanup-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=step9-debug-cleanup-1';
+import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 
-import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=step9-save-1';
+import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=step9-debug-cleanup-1';
 
-import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
+import { setSceneMusic } from '../battle-music.js?v=step9-debug-cleanup-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=town-nav-1';
-import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
-import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
-import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';
+import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
+import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';
+import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=step9-debug-cleanup-1';
+import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { skillRefreshJobGrades } from '../skill-refresh.js';
 
 const view = document.getElementById('view');
@@ -174,7 +173,7 @@ function showCreate() {
         const party = specs.map((m, i) => ({ ...m, name: m.name.trim() || `${i + 1}人目` }));
         if (!session.startNew(createNewGame(data, party))) { alert(session.loadError ?? 'セーブを確認できません。別の画面を閉じ、再読み込みしてください。'); return; }
         learningStates.clear();
-        if (firstParty) return window.location.replace(debugHref('index.html'));
+        if (firstParty) return window.location.replace('index.html');
         showParty();
       } }, `この${specs.length}人で冒険をはじめる`),
       session.game?.party ? el('button', { class: 'ghost', onclick: showParty }, 'やめる') : null));
@@ -556,7 +555,6 @@ function showSkills(index, focus, returnToSet) {
     }),
     returnToSet ? el('button', { class: 'ghost sl-back', onclick: returnToSet }, '‹ セットに戻る') : null,
     learningView(data, session, index, state, { detailsButton: skillDetailsButton, jobName, ap, openSet }),
-    new URLSearchParams(location.search).has('debug') ? debugTools() : null,
 
   );
   if (!focus) {
@@ -589,27 +587,6 @@ function showSlot(index, slot, container, refresh) {
   }));
 }
 
-// ---------------- 動作確認用 ----------------
-function debugTools() {
-  if (session.inDungeon) return null;
-  return el('details', { class: 'panel' },
-    el('summary', {}, '動作確認用'),
-    el('p', { class: 'muted small' }, 'ここのボタンは動作確認のためだけのものです（本番のゲームにはありません）。'),
-    el('button', {
-      onclick: () => {
-        updateParty((game) => {
-          // ★1・★2 の装備を1つずつ所持品へ
-          for (const def of data.equipment.values()) if (def.star >= 1 && def.star <= 2 && !def.starterIssued) game.storage.gear.push(makeGear(game, def.id));
-        });
-        showParty();
-      },
-    }, '所持品に★1〜★2の装備を1つずつ入れる'),
-    el('button', {
-      onclick: () => { updateParty((game) => { for (const m of game.party) gainXp(data, m, 100); }); showParty(); },
-    }, '全員に経験値+100'),
-  );
-}
-
 (async () => {
   try {
     data = await loadGameData();
@@ -619,7 +596,7 @@ function debugTools() {
     }
     else showCreate();
   } catch (e) {
-    render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`), session.loadStatus === 'unsupported' ? el('a', {class:'btn', href:debugHref('save.html')}, 'セーブ管理へ') : null);
+    render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`), session.loadStatus === 'unsupported' ? el('a', {class:'btn', href:'save.html'}, 'セーブ管理へ') : null);
     console.error(e);
   }
 })();

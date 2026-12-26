@@ -1,4 +1,4 @@
-const { chromium } = require('playwright');
+const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:8767';
 
@@ -9,6 +9,14 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8767';
   });
   try {
     const page = await browser.newPage({ viewport: { width: 320, height: 844 }, hasTouch: true, isMobile: true });
+    // Only Playwright serves this page. Production has no battle debug route.
+    await page.route('**/game/__battle-test.html', route => route.fulfill({
+      contentType: 'text/html',
+      body: `<!doctype html><html lang="ja"><head><meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        ${['style','battle','adventure','pixel-ui','skill-details'].map(name=>'<link rel="stylesheet" href="css/'+name+'.css">').join('')}
+        </head><body><main class="app"><div id="view"></div></main></body></html>`,
+    }));
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const sprite = page.locator('.battle-enemy-sprite').first();
@@ -18,7 +26,18 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8767';
 
     for (const count of [5, 8]) {
       await page.setViewportSize({ width: 320, height: count === 5 ? 568 : 844 });
-      await page.goto(`${base}/game/battle-debug.html?enemies=${count}`);
+      await page.goto(`${base}/game/__battle-test.html`);
+      await page.evaluate(async count => {
+        const [{loadGameData},{loadJson},{loadWordCatalog},{Scheduler},{LearningStore,loadSettings},{createBattleView},{createEnemyCountDebugSession}] = await Promise.all([
+          import('./js/gamedata.js'), import('./js/data.js'), import('./js/learning-catalog.js'), import('./js/srs.js'),
+          import('./js/storage.js'), import('./js/ui/battle-view.js'), import('./tests/fixtures/debug-battle.js'),
+        ]);
+        const [data,srsFile,{lexicon:lex}] = await Promise.all([loadGameData(),loadJson('srs.json'),loadWordCatalog()]);
+        const stoneId=lex.stones.find(stone=>stone.id==='00')?.id??lex.stones[0].id;
+        const session=createEnemyCountDebugSession(data,{count,stoneId});
+        createBattleView({view:document.getElementById('view'),data,lex,session,scheduler:new Scheduler(srsFile.data),
+          store:new LearningStore(session.store.storage),settings:loadSettings(),onEnd:()=>{}}).start();
+      }, count);
       await sprite.evaluate(img => img.decode());
       const normalWidth = await spriteWidth();
       await page.getByRole('button', { name: '攻撃', exact: true }).tap();

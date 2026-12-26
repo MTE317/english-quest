@@ -74,21 +74,27 @@ const saveKey='englishQuest.save.v5',learningKey='englishQuest.learning.v2';
     await inject(null);await retry.click();await result.waitFor();
     assert.equal(await daily(),2);assert.equal((await state()).run.battle.learningRewards.answers,2);
     console.log('PASS battle question, learning and combat save failure/retry/reload');
-    // Two pages share the same origin, but dev data is namespaced.
-    const normalRaw=await page.evaluate(k=>localStorage.getItem(k),saveKey);
+    // The retained menu is static: it must not load game masters or touch storage.
     const other=await context.newPage();other.on('pageerror',e=>errors.push(e.message));
-    await other.goto(base+'/game/debug.html');
-    await other.getByText('開発用セーブ・学習記録のみ使用します。',{exact:false}).waitFor();
-    const dev=await other.evaluate(async()=>{
-      const {safeStorage,setDebugDayOffset,LearningStore,LEARNING_KEY}=await import('./js/storage.js?v=step7-safe-learning-1');
-      const s=safeStorage();s.setItem('englishQuest.save.v5','sandbox-test');
-      setDebugDayOffset(7,s);new LearningStore(s).clear();
-      return {value:s.getItem('englishQuest.save.v5'),normal:localStorage.getItem('englishQuest.save.v5'),offset:localStorage.getItem('englishQuest.debug.dayOffset'),dev:localStorage.getItem('englishQuest.dev.'+LEARNING_KEY)};
+    await page.evaluate(()=>{
+      localStorage.setItem('englishQuest.dev.englishQuest.save.v5','retired-dev-save');
+      localStorage.setItem('englishQuest.debug.dayOffset','7');
     });
-    assert.equal(dev.value,'sandbox-test');assert.equal(dev.normal,normalRaw);assert.equal(dev.offset,null);assert.ok(dev.dev);
+    const storageSnapshot=p=>p.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+    const beforeMenu=await storageSnapshot(page);
+    const menuRequests=[];
+    const capture=r=>menuRequests.push(new URL(r.url()).pathname);
+    other.on('request',capture);
+    await other.goto(base+'/game/debug.html');
+    await other.getByRole('heading',{name:'開発用メニュー'}).waitFor();
+    assert.equal(await other.getByRole('link',{name:'セーブの確認・初期化'}).getAttribute('href'),'save.html');
+    assert.equal(await other.locator('button,script').count(),0);
+    assert.ok(menuRequests.every(path=>!path.endsWith('.js')&&!path.startsWith('/data/')));
+    assert.deepEqual(await storageSnapshot(other),beforeMenu);
+    other.off('request',capture);
     await other.goto(base+'/game/records.html');
     await other.getByRole('heading',{name:'英語学習の統計'}).waitFor();
-    // A standard page has no debug link; live record refresh on a second tab.
+    // Live record refresh on a second tab.
     await page.goto(base+'/game/records.html');
     await page.getByRole('heading',{name:'英語学習の統計'}).waitFor();
     const submit=(p,id,correct)=>p.evaluate(async({id,correct})=>{
@@ -109,7 +115,7 @@ const saveKey='englishQuest.save.v5',learningKey='englishQuest.learning.v2';
     const record=await other.evaluate(k=>JSON.parse(localStorage.getItem(k)).words['step7-concurrent-test'],learningKey);
     assert.equal(record[4],1);assert.equal(record[5],1);
     assert.deepEqual(errors,[]);
-    console.log('PASS developer namespace, concurrent learning and live records refresh');
+    console.log('PASS static maintenance menu, concurrent learning and live records refresh');
     await context.close();
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

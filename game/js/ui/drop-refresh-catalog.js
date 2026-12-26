@@ -4,11 +4,11 @@ import { dropMintDefinition } from '../drop-refresh-lineup.js?v=gear12-1';
 import { namedDropRate } from '../drop-refresh-named.js?v=gear12-1';
 import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=ultimate-rarity-2';
-import { el } from '../dom.js?v=skill-growth-2';
-import { spriteIcon } from './item-icons.js?v=affix-transfer-1';
-import { statusIconId } from './effect-icons.js?v=battle-effect-icons-1';
-import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=step9-save-1';
-import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=gear12-1';
+import { el } from '../dom.js?v=step9-debug-cleanup-1';
+import { spriteIcon } from './item-icons.js?v=step9-debug-cleanup-1';
+import { statusIconId } from './effect-icons.js?v=step9-debug-cleanup-1';
+import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=step9-debug-cleanup-1';
+import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=step9-debug-cleanup-1';
 
 const CATEGORY_LABELS = DUNGEON_LOOT_CATEGORIES;
 const fmtRate = value => (Math.round(value * 1000) / 10) + '%';

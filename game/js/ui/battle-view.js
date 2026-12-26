@@ -1,36 +1,36 @@
-import { openSkillDetails } from './skill-details.js?v=step9-save-1';
+import { openSkillDetails } from './skill-details.js?v=step9-debug-cleanup-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
 import { readCombatFormula } from '../combat-formula.js';
 import { dropIncenseLabel } from '../drop-refresh-incense.js?v=step9-save-1';
-import { itemIcon } from './item-icons.js?v=affix-transfer-1';
+import { itemIcon } from './item-icons.js?v=step9-debug-cleanup-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 import { skillCuresPetrify } from '../skill-cure-targets.js';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt } from './enemy-sprite.js?v=style-d-2';
+import { battleEnemyArt } from './enemy-sprite.js?v=step9-debug-cleanup-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
-import { now, newAnswerId, withLearningLock } from '../storage.js?v=step7-safe-learning-1';
+import { newAnswerId, withLearningLock } from '../storage.js?v=step9-debug-cleanup-1';
 import { battleCheckpoint } from '../battle-checkpoint.js';
-import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
+import { QuestionPicker, REASON_LABEL } from '../picker.js?v=step9-debug-cleanup-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
-import { speak, canSpeak, stopSpeech } from '../speech.js?v=regional-battle-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=step9-save-1';
-import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=step9-save-1';
-import { maxHp, maxMp } from '../character.js?v=step9-save-1';
-import { el, render } from '../dom.js?v=skill-growth-2';
+import { speak, canSpeak, stopSpeech } from '../speech.js?v=step9-debug-cleanup-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=step9-debug-cleanup-1';
+import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=step9-debug-cleanup-1';
+import { maxHp, maxMp } from '../character.js?v=step9-debug-cleanup-1';
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=observed-actions-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
-import { battleEnemyDetail } from './battle-enemy-detail.js?v=step9-save-1';
-import { affinityView } from './enemy-affinity-view.js?v=step9-save-1';
-import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=regional-battle-1';
-import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=battle-evade-1';
-import { portraitIcon } from './portrait.js?v=skill-growth-2';
-import { ultimateGauge } from './skill-presentation.js?v=step9-save-1';
-import { skillIcon } from './skill-icons.js?v=step9-save-1';
+import { battleEnemyDetail } from './battle-enemy-detail.js?v=step9-debug-cleanup-1';
+import { affinityView } from './enemy-affinity-view.js?v=step9-debug-cleanup-1';
+import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=step9-debug-cleanup-1';
+import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=step9-debug-cleanup-1';
+import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
+import { ultimateGauge } from './skill-presentation.js?v=step9-debug-cleanup-1';
+import { skillIcon } from './skill-icons.js?v=step9-debug-cleanup-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=step9-save-1';
-import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=step9-debug-cleanup-1';
+import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=step9-debug-cleanup-1';
 import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-tactics-map5-1';
 
 const TARGET_PROMPT = {
@@ -368,7 +368,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   const g = session.game;
   const picker = new QuestionPicker({
     lex, store, scheduler, stoneId: run.quiz?.stoneId ?? run.stoneId ?? lex.stones[0].id,
-    nowMs: now(), state: run.quiz ?? null,
+    nowMs: Date.now(), state: run.quiz ?? null,
   });
   const enemies = el('div', { class: `battle-enemies${b.enemies.length <= 5 ? ' single-row' : ''}`, 'data-count': b.enemies.length, 'aria-label': '敵', role: 'group' });
   const party = el('div', { id: 'battle-party', class: 'battle-party', 'data-count': g.party.length, 'aria-label': `味方${g.party.length}人`, role: 'group' });
@@ -1081,7 +1081,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const review = run.questionPool?.length ? run.questionPool : null;
       let next = review?.length
         ? { word: lex.wordsById.get(review[(run.challengeQuestions ?? 0) % review.length]), reason: 'practice' }
-        : picker.next(now());
+        : picker.next(Date.now());
       if (review?.length) run.challengeQuestions = (run.challengeQuestions ?? 0) + 1;
       // 教材の更新で項目がなくなった・選んだ教材が空の場合も、戦闘を止めずに別の英語を出す。
       if (!next?.word) next = { word: fallbackWord(), reason: 'practice' };
@@ -1165,7 +1165,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       active = false;
       clearTimeout(timeout);
       stopSpeech();
-      const time = now();
+      const time = Date.now();
       const timedOut = index < 0 || (q.deadline && Date.now() >= q.deadline);
       const attempt = existing ?? { id:q.answerId, correct:!timedOut && index===q.answerIndex,
         time, index:timedOut ? -1 : index };

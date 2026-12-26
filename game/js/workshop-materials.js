@@ -1,4 +1,4 @@
-import { materialPriority, tierPayment } from './material-payment.js?v=auto-1';
+import { materialPriority, tierPayment } from './material-payment.js?v=step9-debug-cleanup-1';
 
 // 工房で使う学習報酬素材。石の種類は装備★ではなく強化先の値で決める。
 // 新方式は旧段階石と別ID。旧在庫を破壊的に変換しない。

@@ -1,11 +1,11 @@
-import { itemIcon, materialIcon } from './item-icons.js?v=affix-transfer-1';
+import { itemIcon, materialIcon } from './item-icons.js?v=step9-debug-cleanup-1';
 import { gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
-import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
+import { equipmentIcon } from './equipment-icons.js?v=step9-debug-cleanup-1';
+import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { effectDisplay } from '../equipment-effects.js?v=rarity-release-1';
-import { gearAffixValue } from '../character.js?v=step9-save-1';
-import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=step9-save-1';
+import { gearAffixValue } from '../character.js?v=step9-debug-cleanup-1';
+import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=step9-debug-cleanup-1';
 import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=gear12-1';
 
 // 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。

@@ -1,17 +1,17 @@
 import { usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
-import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=affix-transfer-1';
+import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=step9-debug-cleanup-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=gear12-1';
-import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=step9-save-1';
-import { LOOT_FORMULAS } from '../loot.js?v=step9-save-1';
-import { buyItem, itemShopStock, sellGear, sellPrice, unlimitedShopItem } from '../town.js?v=step9-save-1';
-import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=step9-save-1';
+import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=step9-debug-cleanup-1';
+import { LOOT_FORMULAS } from '../loot.js?v=step9-debug-cleanup-1';
+import { buyItem, itemShopStock, sellGear, sellPrice, unlimitedShopItem } from '../town.js?v=step9-debug-cleanup-1';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=step9-debug-cleanup-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=gear12-1';
-import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { goldText, shopView } from './shop-view.js?v=gear12-1';
-import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
-import { portraitIcon } from './portrait.js?v=skill-growth-2';
+import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
+import { goldText, shopView } from './shop-view.js?v=step9-debug-cleanup-1';
+import { equipmentIcon } from './equipment-icons.js?v=step9-debug-cleanup-1';
+import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 
 const itemCategories = [
   { id: 'hp', label: 'HP回復' }, { id: 'mp', label: 'MP回復' },
@@ -20,7 +20,7 @@ const itemCategories = [
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
-import { equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=step9-save-1';
+import { equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=step9-debug-cleanup-1';
 import { equipmentPercentDisplay } from '../equipment-effects.js?v=rarity-release-1';
 
 const statLabels = {

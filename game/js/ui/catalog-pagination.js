@@ -1,4 +1,4 @@
-import { el } from '../dom.js?v=skill-growth-2';
+import { el } from '../dom.js?v=step9-debug-cleanup-1';
 
 /** 画面共通のページ操作。ページ移動は表示だけを変更する。 */
 export function catalogPagination(page, label, goto) {

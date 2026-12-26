@@ -1,13 +1,13 @@
-import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=frostoria-2';
+import { pinEnemyStatPreview, encounterStatsForRun } from '../../js/encounter-stat-preview.js';
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
-import { GameSession } from './save.js?v=step9-save-1';
-import { createBattle, makeEnemy } from './battle.js?v=step9-save-1';
-import { floorRow, makeEncounter } from './encounter.js?v=step9-save-1';
-import { seededRng } from './dungeon.js?v=step9-save-1';
-import { maxHp, maxMp } from './character.js?v=step9-save-1';
-import { createNewGame, defaultPartySpecs } from './game-state.js?v=step9-save-1';
-import { learnAndEquipSkill, upgradeSkill } from './growth.js?v=step9-save-1';
-import { learnMonsterElements } from './monster-knowledge.js?v=observed-actions-1';
+import { GameSession } from '../../js/save.js';
+import { createBattle, makeEnemy } from '../../js/battle.js';
+import { floorRow, makeEncounter } from '../../js/encounter.js';
+import { seededRng } from '../../js/dungeon.js';
+import { maxHp, maxMp } from '../../js/character.js';
+import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
+import { learnAndEquipSkill, upgradeSkill } from '../../js/growth.js';
+import { learnMonsterElements } from '../../js/monster-knowledge.js';
 
 export function createDebugBattleSession(data, sourceGame, { dungeonId, stoneId, seed = 317, enemies }) {
   if (!sourceGame?.party?.length) throw new Error('先にパーティーを作ってください。');

@@ -1,43 +1,42 @@
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=step9-ui-2';
-import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
-import { debugHref } from '../storage.js?v=step7-safe-learning-1';
-import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=step9-save-1';
-import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=step9-save-1';
-import { itemIcon, materialIcon } from '../ui/item-icons.js?v=affix-transfer-1';
-import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
+import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
+import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=step9-debug-cleanup-1';
+import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=step9-debug-cleanup-1';
+import { itemIcon, materialIcon } from '../ui/item-icons.js?v=step9-debug-cleanup-1';
+import { equipmentIcon } from '../ui/equipment-icons.js?v=step9-debug-cleanup-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=step9-save-1';
+import { loadGameData } from '../gamedata.js?v=step9-debug-cleanup-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
-import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=step7-safe-learning-1';
-import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
-import { BattleSettlementSaveError, GameSession } from '../save.js?v=step9-save-1';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=step9-save-1';
+import { LearningStore, loadSettings, saveSettings } from '../storage.js?v=step9-debug-cleanup-1';
+import { QuestionPicker } from '../picker.js?v=step9-debug-cleanup-1';
+import { BattleSettlementSaveError, GameSession } from '../save.js?v=step9-debug-cleanup-1';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=step9-debug-cleanup-1';
 import {
   allowedStones, startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown, continueRun, resolveLoot,
   runFloorCount,
   flushPendingLoot,
-} from '../dungeon.js?v=step9-save-1';
-import { backpackSummary, addItem } from '../loot.js?v=step9-save-1';
-import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=step9-save-1';
-import { createBattleView } from '../ui/battle-view.js?v=step9-save-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=step9-save-1';
-import { expeditionCarry } from '../ui/expedition-carry.js?v=step9-save-1';
+} from '../dungeon.js?v=step9-debug-cleanup-1';
+import { backpackSummary } from '../loot.js?v=step9-debug-cleanup-1';
+import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=step9-debug-cleanup-1';
+import { createBattleView } from '../ui/battle-view.js?v=step9-debug-cleanup-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=step9-debug-cleanup-1';
+import { expeditionCarry } from '../ui/expedition-carry.js?v=step9-debug-cleanup-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
-import { el, render } from '../dom.js?v=skill-growth-2';
-import { showReturnNotices } from '../ui/return-notices.js?v=champion-combat-2';
-import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=step9-save-1';
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=step9-debug-cleanup-1';
+import { setSceneMusic } from '../battle-music.js?v=step9-debug-cleanup-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=step9-debug-cleanup-1';
 
 import { expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
-import { installGameShell } from '../ui/game-shell.js?v=town-nav-1';
-import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
-import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
+import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
+import { portraitIcon } from '../ui/portrait.js?v=step9-debug-cleanup-1';
+import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=step9-debug-cleanup-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=current-battle-2';
-import { travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=step9-save-1';
-import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=ordis-map-1';
-import { createDungeonDiscovery } from '../ui/dungeon-discovery.js?v=discovery-1';
+import { travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=step9-debug-cleanup-1';
+import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=step9-debug-cleanup-1';
+import { createDungeonDiscovery } from '../ui/dungeon-discovery.js?v=step9-debug-cleanup-1';
 
 const view = document.getElementById('view');
 const session = new GameSession({storage:safeStorage()});
@@ -118,7 +117,7 @@ function showJourneyDeparture(message) {
     render(view, alerts, previousButton(game), createJourneyDeparture({
       data, game, selectedStone: state.stoneId,
       onStone: id => prepare(id, null), onDungeon: id => prepare(state.stoneId, id),
-    }), new URLSearchParams(location.search).has('debug') ? debugTools() : null);
+    }));
     return;
   }
   const lessons = allowedStones(lex);
@@ -133,7 +132,7 @@ function showJourneyDeparture(message) {
     advancing = true;
     depart.disabled = true;
     try {
-      const picker = new QuestionPicker({ lex, store, scheduler, stoneId: state.lessonId, nowMs: now() });
+      const picker = new QuestionPicker({ lex, store, scheduler, stoneId: state.lessonId, nowMs: Date.now() });
       const incense = incenseForDeparture(state.plan);
       startRun(data, session, { dungeonId: node.id, worldStoneId: state.stoneId, stoneId: state.lessonId,
         quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0,
@@ -194,7 +193,7 @@ function settleFromButton(run, item = null, { direct = false } = {}) {
   try {
     const pack = summary(run);
     returnToTown(data, session, item);
-    if (direct) location.replace(debugHref('index.html'));
+    if (direct) location.replace('index.html');
     else showReturned(pack);
   } catch (error) {
     alert(error.message);
@@ -229,23 +228,6 @@ function journeyExitActions(run) {
     !frontier && run.warpShardGained ? el('p', { class: 'panel', role: 'status' },
       `転移石の欠片を手に入れた。次は町から${worldNode(routes, run.dungeonId).name}へ直接出発できる。`) : null,
     frontier ? entryActions : map1ExitChoices(routes, run)];
-}
-
-function debugTools() {
-  return el('details', { class: 'panel' },
-    el('summary', {}, '動作確認用'),
-    el('a', { class: 'btn', href: 'status-debug.html' }, '全員の状態異常を試す'),
-    el('p', { class: 'muted small' }, '動作確認専用です。通常の遠征・報酬には影響しません。'),
-    el('button', {
-      onclick: () => {
-        session.update((game) => { for (const id of ['potion', 'ether', 'revive_salts', 'antidote', 'panacea', 'return_feather']) if (data.items.has(id) && (id !== 'return_feather' || data.worldRoutes?.layout === 'map1' || data.worldRoutes?.version !== 2)) addItem(game, id, 3); });
-        showDeparture('道具を足した');
-      },
-    }, '道具を3つずつ足す'),
-    el('button', {
-      onclick: () => { session.update((game) => { for (const m of game.party) { m.hp = maxHp(data, m); m.mp = maxMp(data, m); m.persist = []; delete m.persistState; } }); showDeparture('全員を全回復した'); },
-    }, '全員を全回復'),
-  );
 }
 
 // ---------------- ダンジョンの中 ----------------
@@ -569,9 +551,9 @@ function battleView() {
 
 (async () => {
   try {
-    if (session.run?.challenge) { location.replace(debugHref('challenge.html')); return; }
+    if (session.run?.challenge) { location.replace('challenge.html'); return; }
     if (session.inDungeon && !canResumeWorldExpedition(session.run)) {
-      location.replace(debugHref('save.html')); return;
+      location.replace('save.html'); return;
     }
     const [gd, srsFile, catalog] = await Promise.all([
       loadGameData(), loadJson('srs.json'), loadWordCatalog(),
@@ -589,7 +571,7 @@ function battleView() {
       showReturnNotices(view, data, session);
     }
   } catch (e) {
-    render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`), session.loadStatus === 'unsupported' ? el('a', {class:'btn', href:debugHref('save.html')}, 'セーブ管理へ') : null);
+    render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`), session.loadStatus === 'unsupported' ? el('a', {class:'btn', href:'save.html'}, 'セーブ管理へ') : null);
     console.error(e);
   }
 })();
