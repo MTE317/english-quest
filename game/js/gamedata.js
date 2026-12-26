@@ -1,3 +1,4 @@
+import { installWorldEconomy } from './world-economy.js';
 import { validateDungeonLootProfiles } from './dungeon-loot-profile.js';
 import { installRegion } from './world-expansion.js?v=current-battle-2';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
@@ -364,6 +365,7 @@ export function buildGameData(raw) {
       validateDungeonLootProfiles(current);
       validateBossRushCoverage(current);
       validateNamedDropBalance(current);
+      installWorldEconomy(current);
       // Templates are construction inputs, not playable or discoverable locations.
       const ids = new Set(current.worldRoutes.nodes.map(node => node.id));
       current.worldSourceTemplates = {

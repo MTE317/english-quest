@@ -35,7 +35,7 @@ test('魔晶石3個で装備等級を指定。通常再鍛造で同じ等級を�
     assert.deepEqual(quote.materials,{enchant_powder:3,[id]:3});
     assert.equal(quote.weights[slots],100);
     assert.equal(quote.up,100);
-    if (star === 1) assert.equal(quote.gold,375);
+    if (star === 1) assert.equal(quote.gold,360);
     const control = structuredClone(g);
     const rng = seededRng(123);
     let first = true;
@@ -73,9 +73,9 @@ test('異種混用・対象外・残高不足・不正な指定を拒否し、�
   stock.enchant_powder = 2;
   reject(origin,/素材/);
   stock.enchant_powder = 3;
-  g.gold = 374;
+  g.gold = 359;
   reject(origin,/お金/);
-  g.gold = 375;
+  g.gold = 360;
   item.starterIssued = true;
   reject(origin,/再鍛造/);
   delete item.starterIssued;

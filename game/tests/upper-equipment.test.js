@@ -100,7 +100,7 @@ test('★8〜12の調合・再付与・強化・分解・売却、下級魔素�
     const [gear]=rollOrdinaryBattleGear(data,game,star,rng,r=>Number(r.kind==='sword'),profile);
     // 直前の★で分解した石を別に保管し、この★だけで10段分の必要数を検証する。
     delete stock['enhancement_stone_star_'+(star-1)];
-    stock[mana]=14;stock['mana_star_'+(star-1)]=5;stock[stone]=54;stock.enchant_powder=10;
+    stock[mana]=12;stock['mana_star_'+(star-1)]=5;stock[stone]=50;stock.enchant_powder=10;
     game.storage.gear.push(gear);
     for(let n=0;n<10;n++){
       assert.equal(enhanceQuote(data,game,gear).stone.id,stone);

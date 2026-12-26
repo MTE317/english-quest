@@ -19,8 +19,8 @@ test('全42職の階級・素材・2系統を照合し、どちらを選んで�
   for (const {rank, jobs: ids} of JOB_ARENA_TIERS) for (const id of ids) {
     jobs++;
     const quote = jobMaterials(data, base, base.party[0], id);
-    const count = [2,3,4,4,5][rank-1];
-    const essenceCount = rank <= 2 ? 1 : 2;
+    const count = [2,2,3,3,4][rank-1];
+    const essenceCount = rank <= 3 ? 1 : 2;
     assert.equal(quote.mana[0].id, 'mana_star_' + rank);
     assert.equal(quote.mana[0].need, count);
     assert.equal(quote.essences.length, 2);
@@ -47,11 +47,11 @@ test('同じ伝説職でも6人それぞれが初回分を支払い、残高ゼ�
   const g = fresh();
   const startingJobs = g.party.map(m => m.job);
   g.gold = 3000;
-  g.storage.materials = {mana_star_5:30, essence_v2_light_3:12};
+  g.storage.materials = {mana_star_5:24, essence_v2_light_3:12};
   for (let i = 0; i < 6; i++) {
     assert.equal(changeJobAndRecommend(data,g,i,'hero'), 500);
     assert.equal(g.gold, 500 * (5-i));
-    assert.equal(g.storage.materials.mana_star_5 ?? 0, 5 * (5-i));
+    assert.equal(g.storage.materials.mana_star_5 ?? 0, 4 * (5-i));
     assert.equal(g.storage.materials.essence_v2_light_3 ?? 0, 2 * (5-i));
   }
   normalizeGame(data,g);
@@ -112,9 +112,9 @@ test('下位・別系統・在庫不足・所持金不足では転職履歴・�
   reject();
   g.gold = 500;
   g.storage.materials.mana_star_4 = 4;
-  g.storage.materials.mana_star_5 = 4;
+  g.storage.materials.mana_star_5 = 3;
   reject();
-  g.storage.materials.mana_star_5 = 5;
+  g.storage.materials.mana_star_5 = 4;
   g.storage.materials.essence_v2_light_3 = 1;
   g.storage.materials.essence_v2_thunder_3 = 1;
   reject();
@@ -145,7 +145,7 @@ test('初回転職は下級を合算して同級を補い、内訳変更・上�
   g.storage.materials = {mana_star_3:6, mana_star_4:4, mana_star_5:5, mana_star_6:9, essence_v2_light_3:2};
   const q = jobMaterials(data,g,g.party[0],'hero');
   assert.ok(q.ready);
-  assert.deepEqual(q.manaPayment,{mana_star_3:5,mana_star_4:4,mana_star_5:4});
+  assert.deepEqual(q.manaPayment,{mana_star_3:5,mana_star_4:4,mana_star_5:3});
   const choice = {expectedManaPayment:q.manaPayment};
   g.storage.materials.mana_star_3 = 4;
   const before = structuredClone(g);
@@ -153,7 +153,7 @@ test('初回転職は下級を合算して同級を補い、内訳変更・上�
   assert.deepEqual(g,before);
   g.storage.materials.mana_star_3 = 6;
   changeJobAndRecommend(data,g,0,'hero',choice);
-  assert.deepEqual(g.storage.materials,{mana_star_3:1,mana_star_5:1,mana_star_6:9});
+  assert.deepEqual(g.storage.materials,{mana_star_3:1,mana_star_5:2,mana_star_6:9});
   g.storage.materials.essence_v2_light_3 = 2;
   assert.throws(() => changeJobAndRecommend(data,g,1,'hero'),/足りません/);
 });

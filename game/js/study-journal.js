@@ -65,6 +65,7 @@ function weighted(weights, rng) {
   for (let i = 0; i < weights.length; i++) { remaining -= weights[i]; if (remaining < 0) return i; }
   throw new Error('抽選テーブルが不正です。');
 }
+export const studyStoneWeights = (data, table) => starStoneActive(data) ? table.stoneWeights : (table.legacyStoneWeights ?? table.stoneWeights);
 export function drawStudyReward(game, data, config, kind, rng = Math.random) {
   if (!['stone', 'powder', 'essence'].includes(kind)) throw new Error('ガチャを選択してください。');
   const status = journalStatus(game, config, data);
@@ -74,7 +75,7 @@ export function drawStudyReward(game, data, config, kind, rng = Math.random) {
   const tier = config.tiers[weighted(config.tiers.map(row => row.weight), rng)];
   let id = 'enchant_powder';
   if (kind === 'stone') {
-    const stage=weighted(table.stoneWeights,rng)+1;
+    const stage=weighted(studyStoneWeights(data,table),rng)+1;
     id=starStoneActive(data)?starStoneId(stage):`enhancement_stone_${stage}`;
   }
   if (kind === 'essence') {

@@ -1,3 +1,4 @@
+import { worldEconomyActive } from './world-economy.js';
 import { manaPlan } from './mana.js?v=auto-1';
 import { samePayment } from './material-payment.js?v=auto-1';
 import { JOB_ARENA_TIERS, arenaJobsActive } from './arena-jobs.js?v=champion-combat-2';
@@ -40,7 +41,7 @@ export function jobMaterials(data, game, member, jobId, choice = {}) {
   const tier = JOB_ARENA_TIERS.find(t => t.jobs.includes(jobId));
   if (!tier) return null;
   const rank = tier.rank, grade = essenceGrade(rank);
-  const { manaCount, essenceCount } = costsByRank[rank];
+  const { manaCount, essenceCount } = worldEconomyActive(data) ? data.balance.world_economy.jobMaterialsByRank[rank-1] : costsByRank[rank];
   const row = (id, need) => {
     const owned = game.storage.materials[id] ?? 0;
     if (!Number.isSafeInteger(owned) || owned < 0) throw Error('転職素材の所持数が不正です。');

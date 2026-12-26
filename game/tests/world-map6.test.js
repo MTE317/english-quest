@@ -338,33 +338,35 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
 });
 
 test(`第${region}地域の賞金首は指定階でのみ登場し、再読込後も報奨金と固有品を二重取得できない`,()=>{
-  for(const [key,floors,prize,itemId] of region===20?[
-    ['121',[2,4],120000,'map20_named_xenova_dagger']
+  for(const [key,floors,itemId] of region===20?[
+    ['121',[2,4],'map20_named_xenova_dagger']
   ]:region===19?[
-    ['117',[2,4],160000,'map19_named_galvis_heavy_body']
+    ['117',[2,4],'map19_named_galvis_heavy_body']
   ]:region===18?[
-    ['111',[2,4],120000,'map18_named_rigva_sword'],['114',[2,4],160000,'map18_named_vernas_staff']
+    ['111',[2,4],'map18_named_rigva_sword'],['114',[2,4],'map18_named_vernas_staff']
   ]:region===17?[
-    ['106',[2,4],120000,'map17_named_alegria_necklace'],
-    ['109',[2,4],160000,'map17_named_fernard_necklace']
+    ['106',[2,4],'map17_named_alegria_necklace'],
+    ['109',[2,4],'map17_named_fernard_necklace']
   ]:region===16?[
-    ['101',[2,4],36000,'map16_named_gargano_necklace']
+    ['101',[2,4],'map16_named_gargano_necklace']
   ]:region===15?[
-    ['98',[3,5],68000,'map15_named_beligana_necklace']
+    ['98',[3,5],'map15_named_beligana_necklace']
   ]:region===14?[
-    ['90',[2,4],36000,'map14_named_lufelis_staff'],['92',[2,4],50000,'map14_named_maldia_ring']
+    ['90',[2,4],'map14_named_lufelis_staff'],['92',[2,4],'map14_named_maldia_ring']
   ]:region===13?[
-    ['85',[2,4],26000,'map13_named_chronom_gun'],['89',[2,4],90000,'map13_named_orvas_scythe']
+    ['85',[2,4],'map13_named_chronom_gun'],['89',[2,4],'map13_named_orvas_scythe']
   ]:region===12?[
-    ['80',[2,4],26000,'map12_named_baldona_great_shield'],['82',[2,4],50000,'map12_named_askaro_bow']
+    ['80',[2,4],'map12_named_baldona_great_shield'],['82',[2,4],'map12_named_askaro_bow']
   ]:region===11?[
-    ['74',[2,4],18000,'map11_named_grave_great_shield'],['77',[2,4],50000,'map11_named_gloria_spear']
-  ]:region===10?[['68',[2,4],18000,'map10_named_vilmi_ring']]:region===9?[
-    ['62',[2,3],7500,'map9_named_calvi_bow'],['65',[2,4],36000,'map9_named_reivo_sword']
-  ]:region===8?[['59',[2,4],7500,'map8_named_forno_cloak']]:region===7?[
-    ['52',[2,4],12000,'map7_named_ragam_heavy'],['54',[2,4],36000,'map7_named_faremia_charm']
-  ]:[['46',[2,4],12000,'map6_named_valro_fang'],['49',[3,5],50000,'map6_named_guld_armor']]){
+    ['74',[2,4],'map11_named_grave_great_shield'],['77',[2,4],'map11_named_gloria_spear']
+  ]:region===10?[['68',[2,4],'map10_named_vilmi_ring']]:region===9?[
+    ['62',[2,3],'map9_named_calvi_bow'],['65',[2,4],'map9_named_reivo_sword']
+  ]:region===8?[['59',[2,4],'map8_named_forno_cloak']]:region===7?[
+    ['52',[2,4],'map7_named_ragam_heavy'],['54',[2,4],'map7_named_faremia_charm']
+  ]:[['46',[2,4],'map6_named_valro_fang'],['49',[3,5],'map6_named_guld_armor']]){
     const node=worldNode(data,key), option=node.bounties[0];
+    const prize=Math.round(.75*data.balance.world_economy.referenceGoldByStar[(option.rewardStar??node.rank)-1]/5)*5;
+    assert.equal(option.rewardGold,prize);assert.equal(data.rewardProfiles[option.id].gold,prize);
     assert.equal(planWorldBounty(data,fresh(),node,()=>.08),null);
     assert.equal(planWorldBounty(data,fresh(),node,()=>.22,{lure:15}).id,option.id);
     for (const floor of floors) {

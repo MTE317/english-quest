@@ -63,23 +63,23 @@ function play(data, seed, {useIncense, weaponsOnly = false, short = false}) {
     assert.ok(session.game.worldJourney.stones.includes(worldStoneId),worldStoneId);
     const row = {seed, useIncense, weaponsOnly, star, start:balance(session.game), runs:0, wins:0, wipes:0,
       income:0, cost:0, brew:0, upgrades:0, steps:{}, max:0, blockedReturns:0};
-    const recipe = data.alchemyRecipes.find(r => r.result === 'reward_gold_' + star);
+    const recipe = data.alchemyRecipes.find(r => r.result === 'reward_gold_g1');
     assert.equal(row.start,carried);
     const target = star === 1 ? 66 : (short ? 30 : 130);
     while (row.wins < target && row.runs < 40) {
       const i = row.runs++;
       // 最初は草原を周回。★2では水門の遺跡で帰還し、必要Lv前の装備を保管する。
       const route = star === 1 ? (i < 6 ? ['01'] : ['01','08','map_stone_2']) : ['10'];
-      let alchemySelection;
+      let incenseSelection;
       if (useIncense && i % 2 && canBrew(data,session.game,recipe)) {
         const before = balance(session.game);
         session.transactTown(g => brew(data,g,recipe));
         row.brew += before - balance(session.game);
-        alchemySelection = {rewardId:recipe.result};
+        incenseSelection = {combat:{id:recipe.result}};
       }
       const before = balance(session.game);
       startRun(data,session,{worldStoneId,stoneId:'00',dungeonId:worldNode(data,route.shift()).id,
-        seed:seed + 1009*i + star*100000,quizState:{},alchemySelection});
+        seed:seed + 1009*i + star*100000,quizState:{},incenseSelection});
       while (session.run) {
         if (session.run.state === 'cleared') {
           const to = route.shift();
@@ -115,7 +115,7 @@ function play(data, seed, {useIncense, weaponsOnly = false, short = false}) {
     if (!short || star === 1) assert.ok(row.upgrades > 0);
     if (star === 1 && weaponsOnly) assert.ok(row.end >= MANA_RATIO);
     const n = level => row.steps[level] ?? 0;
-    assert.equal(row.cost,n(1)+2*n(3)+3*n(5)+4*n(7)+5*n(10));
+    assert.equal(row.cost,n(1)+n(3)+2*n(5)+4*n(7)+5*n(10));
   }
 }
 
