@@ -69,7 +69,7 @@ test('通常戦がある★1〜12の配置先別に通常戦の実HPと図鑑の
       for (const e of makeEncounter(live, node.id, floor, seededRng(45))) {
         const raw = makeEnemy(live, e.monsterId, {dungeonId:node.id});
         const profile = catalogEnemyProfiles(data, data.monsters.get(e.monsterId), site)[0];
-        assert.equal(e.maxHp, node.rank >= 5 && node.rank <= 7 ? Math.round(raw.maxHp * .92) : raw.maxHp);
+        assert.equal(e.maxHp, raw.maxHp);
         assert.equal(profile.enemy.maxHp, e.maxHp, e.monsterId);
         stars.add(node.rank);
       }

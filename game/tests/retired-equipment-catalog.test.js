@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+import {installWorldDifficulty} from '../js/world-difficulty.js';
 import {installWorldEconomy} from '../js/world-economy.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,8 +15,9 @@ import {GameSession} from '../js/save.js';
 import {LEARNING_KEY} from '../js/storage.js';
 import {MemoryStorage,seededRng} from './helpers.js';
 
-// Compare retirement behavior under identical economy rules; STEP5 has its own price tests.
-const current=await loadLiveData(),legacy=installWorldEconomy(await loadLiveData({legacyEquipmentFixtures:true}));
+// Compare retirement behavior under identical economy and difficulty rules.
+const difficulty=JSON.parse(readFileSync(new URL('../../data/world_difficulty.json',import.meta.url),'utf8'));
+const current=await loadLiveData(),legacy=installWorldDifficulty(installWorldEconomy(await loadLiveData({legacyEquipmentFixtures:true})),difficulty);
 const fresh=data=>createNewGame(data,defaultPartySpecs(data));
 const oldFields=['runeEffects','runeRetirement','equipmentTransition','introRecipeGeneration','pendingRecipeUnlocks'];
 

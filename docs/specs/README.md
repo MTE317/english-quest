@@ -17,7 +17,7 @@
 | エッセンスの段階、入手・交換・用途 | [素材とエッセンス](../essence-materials.md) |
 | 分解、強化石の還元と魔晶石の追加抽選 | [装備分解](stone-fragments.md) |
 | 精神力と回復・回復装備 | [MNDと回復](mnd-healing.md) |
-| ★1〜7の敵能力・★1〜12の装備差 | [戦闘と育成](combat-and-jobs.md#配置別の敵能力と装備差) |
+| ★1〜12の敵能力・装備差・必要XP | [戦闘と育成](combat-and-jobs.md#配置別の敵能力と装備差) |
 | 敵ドット絵の制作・検査 | [制作基準D](../../game/assets/enemies/STYLE.md) |
 | 敵の複数回行動・行動順・状態異常 | [敵の複数回行動（分散方式）](enemy-multi-action.md) |
 | 味方の護衛・反撃・加護破壊・異常予防 | [プレイヤーの反応回数](player-reactions.md) |

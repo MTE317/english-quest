@@ -96,7 +96,9 @@ test('廃止された育成遠征を現行に変換せず、旧比較の計測�
   assert.throws(()=>normalizeGame(current,s.game,s.run),/育成遠征/);
   assert.throws(()=>worldDataForRun(current,s.run),/育成遠征/);
   assert.deepEqual(s.state,before);
-  assert.doesNotThrow(()=>worldDataForRun(historical,s.run));
+  // The independent historical fixture uses its own archived revision IDs.
+  const archived={...s.run,enemyStatRevisions:historical.encounterStatPreview.active};
+  assert.doesNotThrow(()=>worldDataForRun(historical,archived));
   const g=fresh(historical);addOldTraining(g);
   normalizeGame(historical,g);
   assert.equal(g.xpPerQuestion,100);

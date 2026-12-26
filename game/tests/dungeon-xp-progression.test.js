@@ -27,16 +27,22 @@ function rewardFixture(node,enemies,levels=[1,1,1,1,1,1]){
  return {g,b,raw:base.reduce((sum,r)=>sum+r.exp,0),ap:base.reduce((sum,r)=>sum+r.ap,0)};
 }
 
-test('公開経験値曲線は適正敵6〜14体でLv2〜10、Lv119では20体',()=>{
+test('公開経験値曲線は序盤の必要XPを維持しLv50〜119を平滑化する',()=>{
  let total=0;
  for(let lv=1;lv<levelCap(data);lv++){
   const count=lv<=10?lv+5:15+Math.floor((lv-11)/20);
-  if(lv<10||lv>=60)assert.equal(xpToNext(data,lv),(10+2*lv)*count);
+  if(lv<10)assert.equal(xpToNext(data,lv),(10+2*lv)*count);
+  if(lv>=50)assert.ok(xpToNext(data,lv)>=xpToNext(data,lv-1)&&xpToNext(data,lv)-xpToNext(data,lv-1)<=70);
   if(lv<10)total+=count;
  }
  assert.equal(total,90);
  assert.deepEqual([10,20,30,40,50].map(start=>Array.from({length:10},(_,i)=>xpToNext(data,start+i)).reduce((a,b)=>a+b,0)),
-  [7020,11870,14885,17691,26914]);
+  [7020,11870,14885,17691,
+   21872]);
+ assert.equal(xpToNext(data,49),1927);
+ assert.equal(xpToNext(data,59),2400);
+ assert.equal(xpToNext(data,60),2440);
+ assert.equal(xpToNext(data,119),4960);
 });
 
 test('旧遠征の★1–7の通常戦/正式ボス戦倍率を固定',()=>{
@@ -155,7 +161,7 @@ test('★2の中ボスと最終ボスは別々に初回精算し、全滅・再�
  b=start(bosses[0]);
  const replay=battleRewards(data,session.game,b,{dungeonId});
  const midboss=b.enemies.find(e=>e.monsterId===bosses[0].id);
- assert.equal(levelBasedEnemyXp(data,midboss,dungeonId,{game:session.game}),levelBasedEnemyXp(data,midboss,dungeonId)*.55);
+ assert.equal(levelBasedEnemyXp(data,midboss,dungeonId,{game:session.game}),levelBasedEnemyXp(data,midboss,dungeonId)*.75);
  assert.ok(replay.xp[0]<battleRewards(data,session.game,b,{dungeonId,campaignXpBalance:false}).xp[0]);
  assert.deepEqual(win(),{xp:replay.xp[0],ap:replay.ap[0],levels:0});
  b=start(bosses[1]);
@@ -164,7 +170,7 @@ test('★2の中ボスと最終ボスは別々に初回精算し、全滅・再�
  assert.deepEqual(session.game.catalog.expeditionBossXpWins[dungeonId],bosses.map(row=>row.id));
  const older=party(); older.cleared={[dungeonId]:1};
  const boss=b.enemies.find(e=>e.monsterId===bosses[1].id);
- assert.equal(levelBasedEnemyXp(data,boss,dungeonId,{game:older}),levelBasedEnemyXp(data,boss,dungeonId)*.42);
+ assert.equal(levelBasedEnemyXp(data,boss,dungeonId,{game:older}),levelBasedEnemyXp(data,boss,dungeonId)*.65);
 });
 
 test('実際の勝利精算でXPとAPを更新し、戦利品・所持金は同一、セーブ再開で二重払いしない',()=>{

@@ -1,3 +1,4 @@
+import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=frostoria-2';
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
 import { GameSession } from './save.js?v=expedition-save-1';
 import { createBattle, makeEnemy } from './battle.js?v=expedition-save-1';
@@ -26,8 +27,12 @@ export function createDebugBattleSession(data, sourceGame, { dungeonId, stoneId,
     member.mp = maxMp(data, member);
   }
   session.enterDungeon({ dungeonId, stoneId });
-  const formation = enemies ?? makeEncounter(data, dungeonId, 1, seededRng({ rng: seed }));
-  session.setBattle(createBattle(data, session.game, { enemies: formation, seed, firstBattle: true }));
+  // Debug encounters use the same published placement as a fresh expedition.
+  const pin = {};
+  pinEnemyStatPreview(data,pin);
+  const live = encounterStatsForRun(data,pin);
+  const formation = enemies ?? makeEncounter(live, dungeonId, 1, seededRng({ rng: seed }));
+  session.setBattle(createBattle(live, session.game, { enemies: formation, seed, firstBattle: true }));
   return session;
 }
 
