@@ -1,5 +1,5 @@
 import { loadSettings } from './storage.js?v=step9-debug-cleanup-1';
-import './battle-sound.js?v=step9-debug-cleanup-1';
+import { prepareBattleVictorySound, playBattleVictorySound, stopBattleVictorySound } from './battle-sound.js?v=victory-overlay-1';
 
 const regionalTracks = Object.fromEntries(Array.from({ length: 20 }, (_, i) => {
   const key = 'battle-map' + String(i + 1).padStart(2, '0');
@@ -7,7 +7,7 @@ const regionalTracks = Object.fromEntries(Array.from({ length: 20 }, (_, i) => {
 }));
 const tracks = {
   town: 'town-square', tavern: 'guild-tavern', facility: 'town-facility', dungeon: 'dungeon-depths',
-  battle: 'english-quest-battle', victory: 'english-quest-victory',
+  battle: 'english-quest-battle',
   ...regionalTracks,
 };
 const revision = 'music-suite-1';
@@ -15,12 +15,11 @@ const regionalRevision = 'regional-battle-1';
 const isRegionalBattle = scene => Object.hasOwn(regionalTracks, scene);
 const isBattle = scene => scene === 'battle' || isRegionalBattle(scene);
 const positionKey = `englishQuest.musicPositions.${revision}`;
-const isScene = (scene) => Object.hasOwn(tracks, scene) && scene !== 'victory';
+const isScene = (scene) => Object.hasOwn(tracks, scene);
 let positions = readPositions();
 let player;
 let current;
 let destination = 'town';
-let fanfare = false;
 let speechPlaying = false;
 let pendingPosition = null;
 
@@ -67,14 +66,12 @@ function createPlayer() {
   player.preload = 'metadata';
   player.addEventListener('loadedmetadata', restorePosition);
   player.addEventListener('canplay', restorePosition);
-  player.addEventListener('ended', () => {
-    if (!fanfare || current !== 'victory') return;
-    fanfare = false;
-    select(destination);
-  });
   // 地域音源を取得できなくても、既存の共通曲で戦闘を続けられる。
   player.addEventListener('error', () => {
-    if (player.error && isRegionalBattle(current)) setSceneMusic('battle');
+    if (player.error && isRegionalBattle(current)) {
+      destination = 'battle';
+      select(destination);
+    }
   });
   // 自動再生が制限される場合は、ページでの操作時に再試行する。
   globalThis.document?.addEventListener('click', play, { capture: true });
@@ -87,27 +84,25 @@ function createPlayer() {
     // 戻る操作では、別ページで進んだ同じ曲の再生位置を受け取る。
     positions = { ...positions, ...readPositions() };
     if (isScene(current)) pendingPosition = positions[current] ?? 0;
-    fanfare = false;
     select(destination);
   });
   return true;
 }
 
-function select(scene, restart = false) {
+function select(scene) {
   if (loadSettings().music === 'off') {
     rememberPosition();
     player?.pause();
-    fanfare = false;
     return;
   }
   if (!createPlayer()) return;
-  if (current !== scene || restart) {
+  if (current !== scene) {
     rememberPosition();
     player.pause();
     current = scene;
-    pendingPosition = scene === 'victory' ? 0 : positions[scene] ?? 0;
-    player.loop = scene !== 'victory';
-    player.volume = scene === 'victory' ? 0.15 : isBattle(scene) ? 0.3 : 0.23;
+    pendingPosition = positions[scene] ?? 0;
+    player.loop = true;
+    player.volume = isBattle(scene) ? 0.3 : 0.23;
     player.src = new URL(`../audio/${tracks[scene]}.mp3?v=${isRegionalBattle(scene) ? regionalRevision : revision}`, import.meta.url).href;
   }
   player.muted = speechPlaying && !isBattle(current);
@@ -117,7 +112,8 @@ function select(scene, restart = false) {
 export function setSceneMusic(scene) {
   if (!isScene(scene)) return;
   destination = scene;
-  if (!fanfare || loadSettings().music === 'off') select(scene);
+  stopBattleVictorySound();
+  select(scene);
 }
 
 // 出発時の転移石や難度ではなく、現在戦っている地点の所属地域を正本から求める。
@@ -134,15 +130,21 @@ export function battleMusicScene(data, run) {
 }
 
 export function startBattleMusic(data, run) {
-  fanfare = false;
   setSceneMusic(battleMusicScene(data, run));
+  prepareBattleVictorySound();
 }
 
-export function finishBattleMusic(result) {
-  destination = result === 'lose' ? 'town' : 'dungeon';
-  fanfare = result === 'win' && loadSettings().music !== 'off';
-  // ファンファーレだけは毎回先頭から鳴らし、通常の曲は続きから再開する。
-  select(fanfare ? 'victory' : destination, fanfare);
+export function finishBattleMusic(result, data, run) {
+  if (result === 'win') {
+    // 通常の勝利ではソースを切り替えない。精算前の勝利セーブを読み直した場合も
+    // 現在地点の戦闘曲を選び、勝利音は独立したSEとして一度だけ重ねる。
+    if (!isBattle(destination)) destination = battleMusicScene(data, run);
+    select(destination);
+    prepareBattleVictorySound();
+    void playBattleVictorySound();
+    return;
+  }
+  setSceneMusic(result === 'lose' ? 'town' : 'dungeon');
 }
 
 export function setSpeechPlaying(playing) {

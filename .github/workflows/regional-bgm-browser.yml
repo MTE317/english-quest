@@ -6,12 +6,14 @@ on:
       - '.github/workflows/regional-bgm-browser.yml'
       - 'game/audio/regions/**'
       - 'game/js/battle-music.js'
+      - 'game/js/battle-sound.js'
       - 'game/js/ui/battle-view.js'
       - 'game/js/speech.js'
       - 'game/js/pages/dungeon-page.js'
       - 'game/dungeon.html'
       - 'game/verification/regional-bgm/browser-smoke.cjs'
       - 'game/verification/battle-audio/cold-start.cjs'
+      - 'game/verification/battle-audio/victory-overlay.cjs'
 
 jobs:
   browser:
@@ -37,3 +39,5 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/eq-regional-bgm/node_modules" node game/verification/regional-bgm/browser-smoke.cjs
       - name: Verify cold-start battle speech without test playback
         run: NODE_PATH="$RUNNER_TEMP/eq-regional-bgm/node_modules" node game/verification/battle-audio/cold-start.cjs
+      - name: Verify victory keeps battle music and plays one-shot SE
+        run: NODE_PATH="$RUNNER_TEMP/eq-regional-bgm/node_modules" node game/verification/battle-audio/victory-overlay.cjs

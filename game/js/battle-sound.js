@@ -3,6 +3,10 @@ import { loadSettings } from './storage.js?v=step9-debug-cleanup-1';
 let context;
 let resume;
 let evadeBuffer;
+let victoryPrepared = false;
+let victoryBuffer;
+let victorySource;
+let victoryRequest = 0;
 const buffers = new Map();
 
 function makeHitBuffer(audio, kind) {
@@ -84,6 +88,60 @@ function preloadEvadeSound() {
   return evadeBuffer;
 }
 
+// 勝利演出は戦闘BGMと独立した1回限りの効果音。既存の短い音源を再利用する。
+function preloadVictorySound() {
+  victoryBuffer ??= fetch(new URL('../audio/english-quest-victory.mp3?v=music-suite-1', import.meta.url))
+    .then(response => {
+      if (!response.ok) throw new Error('勝利音を読み込めませんでした');
+      return response.arrayBuffer();
+    })
+    .then(bytes => context.decodeAudioData(bytes))
+    .catch(() => null);
+  return victoryBuffer;
+}
+
+export function prepareBattleVictorySound() {
+  victoryPrepared = true;
+  try {
+    if (context && loadSettings().effects !== 'off') preloadVictorySound();
+  } catch {}
+}
+
+export function stopBattleVictorySound() {
+  victoryRequest++;
+  if (!victorySource) return;
+  const source = victorySource;
+  victorySource = null;
+  try { source.stop(); } catch {}
+}
+
+export async function playBattleVictorySound() {
+  stopBattleVictorySound();
+  if (loadSettings().effects === 'off') return;
+  const request = victoryRequest;
+  try {
+    if (context?.state !== 'running') await resume;
+    if (context?.state !== 'running' || request !== victoryRequest) return;
+    const buffer = await preloadVictorySound();
+    if (!buffer || context.state !== 'running' || request !== victoryRequest || loadSettings().effects === 'off') return;
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    source.buffer = buffer;
+    gain.gain.value = 0.15;
+    source.connect(gain);
+    gain.connect(context.destination);
+    victorySource = source;
+    source.onended = () => {
+      if (victorySource === source) victorySource = null;
+      source.disconnect();
+      gain.disconnect();
+    };
+    source.start();
+  } catch {
+    // 音源の取得失敗や自動再生制限でゲーム進行を止めない。
+  }
+}
+
 export function playBattleEvadeSound() {
   return playEffect('evade');
 }
@@ -100,6 +158,7 @@ export function unlockBattleSound() {
     if (!Audio) return;
     context ??= new Audio();
     preloadEvadeSound();
+    if (victoryPrepared) preloadVictorySound();
     if (context.state !== 'running' && !resume) {
       resume = context.resume().catch(() => {}).finally(() => { resume = null; });
     }
@@ -148,3 +207,6 @@ if (typeof document !== 'undefined') {
   });
 }
 
+
+// 遷移・戻る操作で遅れて勝利SEが鳴らないようにする。
+globalThis.window?.addEventListener?.('pagehide', stopBattleVictorySound);

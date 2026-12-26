@@ -20,13 +20,13 @@ import {
 } from '../dungeon.js?v=step9-debug-cleanup-1';
 import { backpackSummary } from '../loot.js?v=step9-debug-cleanup-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=step9-debug-cleanup-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-speech-init-1';
+import { createBattleView } from '../ui/battle-view.js?v=victory-overlay-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=step9-debug-cleanup-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=step9-debug-cleanup-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=step9-debug-cleanup-1';
-import { setSceneMusic } from '../battle-music.js?v=step9-debug-cleanup-1';
+import { setSceneMusic } from '../battle-music.js?v=victory-overlay-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=step9-debug-cleanup-1';
 
 import { expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
@@ -377,7 +377,8 @@ function showRun(result = null, { recovered = false } = {}) {
       button('もう一度開く', () => showRun(result, { recovered })));
     return;
   }
-  setSceneMusic('dungeon');
+  // 勝利画面の回復や戦利品確認で再描画しても戦闘BGMを維持する。
+  if (result?.result !== 'win') setSceneMusic('dungeon');
   if (run.state === 'loot') {
     render(view, explorationNotices(run), lootActions(result));
     return;

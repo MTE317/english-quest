@@ -15,9 +15,9 @@ import {normalizeSessionGame} from '../game-state.js?v=step9-debug-cleanup-1';
 import {createBattle,makeEnemy,finishBattle} from '../battle.js?v=step9-debug-cleanup-1';
 import {partyCanAct} from '../character.js?v=step9-debug-cleanup-1';
 import {arenaReviewWords} from '../study.js?v=retired-runtime-1';
-import {createBattleView} from '../ui/battle-view.js?v=battle-speech-init-1';
+import {createBattleView} from '../ui/battle-view.js?v=victory-overlay-1';
 import {el,render} from '../dom.js?v=step9-debug-cleanup-1';
-import {setSceneMusic} from '../battle-music.js?v=step9-debug-cleanup-1';
+import {setSceneMusic} from '../battle-music.js?v=victory-overlay-1';
 import {installGameShell} from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import {recordMonsterDefeats} from '../monster-knowledge.js?v=observed-actions-1';
 import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_NAME,INHERITANCE_GATE_VERSION,inheritanceCanChallenge,settleJobArenaVictory,newlyAvailableArenaTiers} from '../arena-jobs.js?v=champion-combat-2';
@@ -67,7 +67,7 @@ function startBattle(){
     horizonMpBudget:run.horizonMpBudget??null}));
   draw();
 }
-function completeArena(){
+function completeArena({keepBattleMusic=false}={}){
   const run=session.run;
   if(run.jobArenaVersion!==JOB_ARENA_VERSION||run.battlesDone!==1||run.battle)throw Error('勝利記録がありません。');
   const champion=run.championArenaVersion===CHAMPION_ARENA_VERSION;
@@ -83,7 +83,7 @@ function completeArena(){
   activeTab=champion?'champion':'jobs';
   message=champion?(reward?'制覇！ 初回報酬：'+reward.gold.toLocaleString('ja-JP')+' G・'+Object.entries(reward.materials).map(([id,n])=>data.materials.get(id).name+' ×'+n).join('・'):'勝利！ 初回報酬は獲得済みです。'):unlocked.length?'勝利！ '+unlocked.map(id=>data.jobsById.get(id).name).join('・')+'を解放しました。':'勝利！ この階級のジョブは解放済みです。';
   if(newTiers.length)message+=' '+JOB_ARENA_NAME+' '+newTiers.map(t=>t.name).join('・')+'に挑戦できるようになりました。';
-  draw();
+  draw({keepBattleMusic});
 }
 function settleDefeat(){
   session.rollbackRun(game=>recoverTownParty(data,game));
@@ -107,9 +107,9 @@ function endBattle(result){
     recordMonsterDefeats(game,run.battle.enemies);
     // 通常遠征の経験値・AP・ドロップ精算は呼ばない。
   });
-  try{completeArena();}catch(error){message=error.message;render(view,el('p',{role:'alert'},message),button('精算を再試行',draw));}
+  try{completeArena({keepBattleMusic:true});}catch(error){message=error.message;render(view,el('p',{role:'alert'},message),button('精算を再試行',()=>draw()));}
 }
-function draw(){
+function draw({keepBattleMusic=false}={}){
   if(session.game&&!session.readOnly&&!session.inDungeon){normalizeSessionGame(data,session);session.save();}
   const game=session.game,run=session.run;
   if(run?.championArenaVersion===CHAMPION_ARENA_VERSION)activeTab='champion';
@@ -118,10 +118,10 @@ function draw(){
       el('a',{href:game?.party?'dungeon.html':'party.html',class:'btn'},game?.party?'ダンジョンへ':'パーティーを作る'));return;
   }
   if(run?.battle){createBattleView({view,data,lex,store,scheduler,session,onDefeat:settleDefeat,onEnd:endBattle}).start();return;}
-  setSceneMusic(run?'dungeon':'facility');
+  if(!keepBattleMusic)setSceneMusic(run?'dungeon':'facility');
   const banner=message?el('p',{role:'status'},message):null;
   if(run){
-    if(run.battlesDone===1){try{completeArena();}catch(error){render(view,el('p',{role:'alert'},error.message),button('精算を再試行',draw));}return;}
+    if(run.battlesDone===1){try{completeArena();}catch(error){render(view,el('p',{role:'alert'},error.message),button('精算を再試行',()=>draw()));}return;}
     render(view,banner,el('h2',{},run.label),button('戦闘開始',startBattle),
       button('挑戦を中止',()=>{session.rollbackRun(game=>recoverTownParty(data,game));message='挑戦を中止しました。';draw();}));return;
   }

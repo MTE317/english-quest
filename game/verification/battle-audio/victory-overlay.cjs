@@ -1,0 +1,131 @@
+// 実際の勝利画面・実音源デコード・BGM/SEの並行再生を確認する。
+// CHROMIUM_PATH=... node game/verification/battle-audio/victory-overlay.cjs
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const root = path.resolve(__dirname, '../../..');
+const base = 'http://127.0.0.1';
+const mime = {'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.csv':'text/plain','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.wav':'audio/wav'};
+const saveKey = 'englishQuest.save.v5';
+
+(async () => {
+  const packaged = process.env.CHROMIUM_PATH ? null : require('@sparticuz/chromium').default;
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH ?? await packaged.executablePath(),
+    args: [...(packaged?.args ?? ['--no-sandbox']), '--autoplay-policy=no-user-gesture-required'],
+  });
+  try {
+    for (const [music,effects] of [['on','on'],['on','off'],['off','on']]) {
+      const context = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+      const page = await context.newPage();
+      page.setDefaultTimeout(12000);
+      const errors = [];
+      page.on('pageerror',error=>errors.push(error.message));
+      await page.addInitScript(() => {
+        // モックではなく実際の再生要素とWeb Audioの開始・終了を観測する。
+        const OriginalAudio = window.Audio;
+        window.audioPlayers = [];
+        window.Audio = function(...args) {
+          const player = new OriginalAudio(...args);
+          player.pauseCount = 0;
+          const pause = player.pause.bind(player);
+          player.pause = () => { player.pauseCount++; return pause(); };
+          audioPlayers.push(player);
+          return player;
+        };
+        window.Audio.prototype = OriginalAudio.prototype;
+        window.victoryStarts = [];
+        window.victoryEnds = 0;
+        const native = AudioBufferSourceNode.prototype.start;
+        AudioBufferSourceNode.prototype.start = function(...args) {
+          if (this.buffer?.duration > 3 && this.buffer.duration < 4) {
+            victoryStarts.push({duration:this.buffer.duration,bgmPlaying:audioPlayers.some(p=>p.src.includes('/regions/battle-map01.mp3')&&!p.paused)});
+            this.addEventListener('ended',()=>{victoryEnds++;},{once:true});
+          }
+          return native.apply(this,args);
+        };
+      });
+      // テスト用の独立したブラウザとローカルファイルだけを利用する。
+      await page.route('**/*', async route => {
+        const pathname = new URL(route.request().url()).pathname;
+        if (pathname === '/game/victory-fixture.html') return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Fixture</title>'});
+        const file = path.resolve(root,'.'+decodeURIComponent(pathname));
+        if (!file.startsWith(root+path.sep)||!fs.existsSync(file)) return route.fulfill({status:404});
+        const ext = path.extname(file);
+        const contentType = mime[ext] || 'application/octet-stream';
+        const range = route.request().headers().range?.match(/^bytes=(\d+)-(\d*)$/);
+        if (range && ['.mp3','.wav'].includes(ext)) {
+          const buffer = fs.readFileSync(file), start = Number(range[1]), end = Math.min(range[2] ? Number(range[2]) : buffer.length-1,buffer.length-1);
+          if (start>end) return route.fulfill({status:416});
+          return route.fulfill({status:206,contentType,headers:{'accept-ranges':'bytes','content-range':`bytes ${start}-${end}/${buffer.length}`},body:buffer.subarray(start,end+1)});
+        }
+        return route.fulfill({path:file,contentType});
+      });
+      await page.goto(base+'/game/victory-fixture.html');
+      await page.evaluate(async ({music,effects})=>{
+        const {loadGameData}=await import('/game/js/gamedata.js');
+        const {createNewGame,defaultPartySpecs}=await import('/game/js/game-state.js');
+        const {GameSession}=await import('/game/js/save.js');
+        const {startRun,startNextBattle}=await import('/game/js/dungeon.js');
+        const data=await loadGameData(), session=new GameSession();
+        if (!session.startNew(createNewGame(data,defaultPartySpecs(data)))) throw Error('fixture setup failed');
+        const node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
+        const worldStoneId=data.worldRoutes.stones.find(s=>s.region===(node.region??1)).id;
+        startRun(data,session,{dungeonId:node.id,worldStoneId,stoneId:'00',seed:317});
+        session.run.direction='en2ja';
+        startNextBattle(data,session);
+        const battle=session.run.battle;
+        battle.turn={side:'ally',i:0};
+        battle.enemies.forEach((enemy,index)=>enemy.hp=index===0?1:0);
+        if(!session.save())throw Error('fixture save failed');
+        localStorage.setItem('englishQuest.settings.v1',JSON.stringify({music,effects,direction:'en2ja',format:'meaning'}));
+      },{music,effects});
+      await page.goto(base+'/game/dungeon.html');
+      const attack=page.getByRole('button',{name:'攻撃',exact:true}), target=page.locator('.battle-targets button').first(), choices=page.locator('.battle-answers button');
+      await attack.waitFor();
+      if(music==='on') {
+        await page.waitForFunction(()=>audioPlayers.some(p=>p.src.includes('/regions/battle-map01.mp3')&&!p.paused&&p.readyState>=2));
+        await page.evaluate(()=>{window.battlePlayer=audioPlayers.find(p=>p.src.includes('/regions/battle-map01.mp3'));battlePlayer.currentTime=10;window.pauseBefore=battlePlayer.pauseCount;});
+        await page.waitForFunction(()=>!battlePlayer.seeking&&battlePlayer.currentTime>=10);
+      }
+      const victory=page.locator('.victory-screen');
+      for(let i=0;i<6 && !(await victory.count());i++){
+        await attack.tap();
+        await target.or(choices.first()).waitFor();
+        if(await target.isVisible())await target.tap();
+        await choices.first().waitFor();
+        const answer=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).run.battle.pending.question.answerIndex,saveKey);
+        await choices.nth(answer).tap();
+        await page.locator('.battle-result').waitFor();
+        await page.getByRole('button',{name:'次へ',exact:true}).tap();
+        await victory.or(attack).first().waitFor();
+      }
+      await victory.waitFor();
+      if(effects==='on'){
+        await page.waitForFunction(()=>victoryStarts.length===1);
+        assert.equal(await page.evaluate(()=>victoryStarts[0].bgmPlaying),music==='on');
+      }else assert.deepEqual(await page.evaluate(()=>victoryStarts),[]);
+      if(music==='on'){
+        assert.ok(await page.evaluate(()=>audioPlayers.length===1&&!battlePlayer.paused&&battlePlayer.loop&&battlePlayer.pauseCount===pauseBefore&&battlePlayer.currentTime>=10));
+      }else assert.equal(await page.evaluate(()=>audioPlayers.length),0);
+      await page.getByRole('button',{name:'おまかせ回復',exact:true}).tap();
+      await page.getByText('おまかせ回復の結果',{exact:true}).waitFor();
+      if(effects==='on')await page.waitForFunction(()=>victoryEnds===1);
+      assert.equal(await page.evaluate(()=>victoryStarts.length),effects==='on'?1:0);
+      if(music==='on'){
+        assert.ok(await page.evaluate(()=>!battlePlayer.paused&&battlePlayer.pauseCount===pauseBefore&&battlePlayer.currentTime>=10));
+      }
+      // 回復結果を閉じ、同一地域の次の戦闘に進んでも曲をリセットしない。
+      await page.getByRole('dialog').getByRole('button',{name:'閉じる',exact:true}).tap();
+      await page.getByRole('button',{name:'先へ進む',exact:true}).tap();
+      await page.locator('.battle-screen').waitFor();
+      assert.equal(await page.evaluate(()=>victoryStarts.length),effects==='on'?1:0);
+      if(music==='on')
+        assert.ok(await page.evaluate(()=>!battlePlayer.paused&&battlePlayer.pauseCount===pauseBefore&&battlePlayer.currentTime>=10));
+      assert.deepEqual(errors,[]);
+      console.log(`BGM ${music} / SE ${effects}: 勝利画面・回復・次戦・一度限りの勝利SE OK`);
+      await context.close();
+    }
+  }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

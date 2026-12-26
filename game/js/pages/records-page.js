@@ -9,7 +9,7 @@ import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { dayToString } from '../srs.js?v=adventure-learning-1';
 import { DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { setSceneMusic } from '../battle-music.js?v=step9-debug-cleanup-1';
+import { setSceneMusic } from '../battle-music.js?v=victory-overlay-1';
 
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 
@@ -49,8 +49,8 @@ async function show() {
     el('p', { class: 'muted small' }, '下級優先は低い★から、同級優先は必要な★から使います。同級のみでは下級を使いません。'),
     el('p', { class: 'muted small' }, '魔素は5個、強化石は3個で1つ上の★の1個分。複数の★を合算し、余りは残します。上位素材は自動で使いません。'),
     el('h2', {}, '音の設定'),
-    control('BGM・勝利ファンファーレ', 'music', [['on', 'オン'], ['off', 'オフ']]),
-    control('ボタン・戦闘の効果音', 'effects', [['on', 'オン'], ['off', 'オフ']]),
+    control('BGM', 'music', [['on', 'オン'], ['off', 'オフ']]),
+    control('ボタン・戦闘・勝利の効果音', 'effects', [['on', 'オン'], ['off', 'オフ']]),
     el('h2', {}, 'セーブ管理'),
     el('a', {class:'btn',href:'save.html'}, 'ゲーム進行の確認・初期化'));
   function log() {
