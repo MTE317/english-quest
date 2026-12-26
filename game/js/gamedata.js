@@ -580,7 +580,10 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         return [key, f];
       };
       const core = Promise.all(Object.entries(FILES).filter(([key]) => key !== 'introEquipmentTrial').map(readMaster));
-      const [entries, trial] = await Promise.all([core, intro]);
+      // Arena masters are independent of the release switches and can load with core.
+      const [entries, trial, arena, champions] = await Promise.all([
+        core, intro, loadJson('arena_job_bosses_v2.json'), loadJson('arena_champions_v2.json'),
+      ]);
       const raw = { ...Object.fromEntries(entries), ...trial };
       // Ver.15の全50職公開を境に、旧技能・旧AP返還・旧調整マスターを切り離す。
       // 旧版の試遊設定だけ明示的に旧マスターを使い、現行公開版は欠損時に失敗させる。
@@ -604,10 +607,14 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         const world = await loadOptional('world_enemy_redesign.json');
         if (world) {
           raw.worldEnemyRedesign = world.data;
-          raw.worldStar1Encounters = (await loadOptional('world_star1_encounters.json'))?.data;
-          raw.map1Crafting = (await loadJson('map1_crafting.json')).data;
-          raw.monsterMaterialDrops = (await loadJson('monster_material_drops_v2.json')).data;
-          raw.materialCraftRecipes = (await loadJson('material_craft_recipes_v2.json')).data;
+          const [star1, crafting, drops, recipes] = await Promise.all([
+            loadOptional('world_star1_encounters.json'), loadJson('map1_crafting.json'),
+            loadJson('monster_material_drops_v2.json'), loadJson('material_craft_recipes_v2.json'),
+          ]);
+          raw.worldStar1Encounters = star1?.data;
+          raw.map1Crafting = crafting.data;
+          raw.monsterMaterialDrops = drops.data;
+          raw.materialCraftRecipes = recipes.data;
         }
       }
       // The browser selects the release profile. Direct buildGameData callers can replay
@@ -641,7 +648,6 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       }
       // 旧ブラウザのキャッシュが残っていても互換性のないマスターを返さない。
       // 新しい敵データはファイル名で世代を固定する。
-      const [arena, champions] = await Promise.all([loadJson('arena_job_bosses_v2.json'),loadJson('arena_champions_v2.json')]);
       const data = buildGameData(raw);
       if (calendarRetired && !legacyWorldFixtures && !legacyCalendarFixtures && !data.seasonCalendarRetired) {
         throw Error('季節廃止後の現行ワールドを構成できません');

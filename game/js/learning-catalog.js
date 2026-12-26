@@ -40,11 +40,11 @@ function requireCount(rows, target, label) {
 }
 
 // Nodeのユニットテストとブラウザローダーで同じバリデーションを実行する。
-export function buildLearningCatalog(raw) {
-  const { words: wordRows, battleExamples, regionalBattleExamples, phrases: phraseRows, chunks: chunkRows,
-    categories: categoryRows, wordCategories: wordLinks, phraseCategories: phraseLinks } = raw;
+export function buildLearningCatalog(raw, {wordOnly=false}={}) {
+  const { words: wordRows, battleExamples, regionalBattleExamples, phrases: phraseRows=[], chunks: chunkRows=[],
+    categories: categoryRows, wordCategories: wordLinks, phraseCategories: phraseLinks=[] } = raw;
   for (const [key, expected] of Object.entries(LEARNING_V1_COUNTS)) {
-    requireCount(raw[key], expected, key);
+    if(!wordOnly || !['phrases','chunks'].includes(key)) requireCount(raw[key], expected, key);
   }
   const wordIds = uniqueIds(wordRows, 'word_id', '単語');
   const exampleRows = [...battleExamples, ...regionalBattleExamples];
@@ -153,7 +153,7 @@ export function buildLearningCatalog(raw) {
   });
   const phrasesById = new Map(phrases.map((p) => [p.id, p]));
   for (const word of words) {
-    if (word.sourcePhraseId && !phrasesById.has(word.sourcePhraseId)) {
+    if (!wordOnly && word.sourcePhraseId && !phrasesById.has(word.sourcePhraseId)) {
       throw new Error(`単語の出典例文が不明：${word.id}`);
     }
   }
@@ -186,7 +186,7 @@ export function buildLearningCatalog(raw) {
   // ただし独立セットは生成せず、00からすべての教材を自由に学習する。
   const sWords = words.filter((word) => word.mainId === '00' && word.priority === 'S').length;
   const sPhrases = phrases.filter((phrase) => phrase.mainId === '00' && phrase.priority === 'S').length;
-  if (sWords !== 300 || sPhrases !== 120) {
+  if (sWords !== 300 || (!wordOnly && sPhrases !== 120)) {
     throw new Error('教材v1.0の優先度Sメタデータが300語／120文と一致しません。');
   }
   return {
@@ -202,6 +202,19 @@ export function buildLearningCatalog(raw) {
   };
 }
 
+let wordCatalogPromise = null;
+export function loadWordCatalog() {
+  if(!wordCatalogPromise) {
+    const entries=Object.entries(LEARNING_V1_FILES).filter(([key])=>!['phrases','chunks','phraseCategories'].includes(key));
+    wordCatalogPromise=Promise.all(entries.map(async ([key,name])=>{
+      const f=await loadCsv(name);
+      if(f.errors?.length)throw new Error(`${name} にCSVエラー：${f.errors[0]}`);
+      return [key,f.rows];
+    })).then(pairs=>buildLearningCatalog(Object.fromEntries(pairs),{wordOnly:true}))
+      .catch(error=>{wordCatalogPromise=null;throw error;});
+  }
+  return wordCatalogPromise;
+}
 let catalogPromise = null;
 export function loadLearningCatalog() {
   if (!catalogPromise) {

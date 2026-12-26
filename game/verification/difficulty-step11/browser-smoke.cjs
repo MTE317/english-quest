@@ -214,6 +214,8 @@ const key = 'englishQuest.save.v5';
         await answers.first().waitFor();
         assert.deepEqual((await state()).run.battle.pending.question, before.battle.pending.question);
         await answers.nth(before.battle.pending.question.answerIndex).click();
+        // Answer persistence uses an asynchronous cross-tab lock. Wait for the durable result.
+        await page.locator('.battle-result').waitFor();
         await overflow();
       });
       if (process.env.TEST_EXPEDITION === '1') await check('battle-reward-and-feather-return', async () => {
@@ -222,11 +224,15 @@ const key = 'englishQuest.save.v5';
         const out = page.locator('.battle-answers button');
         let answered = 1;
         for (let clicks = 0; clicks < 150 && !(await closeout.isVisible()); clicks++) {
+          // The question/answer panel is inert while the shared learning lock is held.
+          await page.waitForFunction(() => !document.querySelector('.battle-controls')?.inert);
+          if (await closeout.isVisible()) break;
           const target = page.locator('.battle-enemy.targetable').first();
           if (await button('次へ').isVisible()) await button('次へ').click();
           else if (await out.first().isVisible()) {
             const pending = (await state()).run.battle.pending;
             await out.nth(pending.question.answerIndex).click();
+            await page.locator('.battle-result').waitFor();
             answered++;
           } else if (await target.isVisible()) await target.click();
           else if (await button('攻撃').isVisible()) await button('攻撃').click();

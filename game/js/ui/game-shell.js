@@ -1,7 +1,7 @@
 import { el } from '../dom.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { installErrorBanner } from './error-banner.js?v=total-test-1';
-import { requestPersistentStorage } from '../storage.js?v=adventure-learning-1';
+import { requestPersistentStorage, isDebugPage } from '../storage.js?v=step7-safe-learning-1';
 
 const destinations = [
   ['town', '町', 'temple', 'index.html'],
@@ -25,7 +25,7 @@ export function installGameShell(page, session) {
   const mast = el('header', { class: 'game-mast' }, el('div', { class: 'mast-inner' },
     el('a', { class: 'game-brand', href: 'index.html', 'aria-label': 'English Quest・町へ' },
       el('span', { class: 'compass', 'aria-hidden': 'true' }, '✦'), 'English Quest'),
-    nav, journal));
+    nav, journal, isDebugPage() ? el('a', {class:'journal-link',href:'debug.html'}, '開発用セーブ') : null));
   document.body.prepend(mast);
   function syncNavigation() {
     const canTravel = !!session.game?.party && !session.readOnly && !session.inDungeon &&

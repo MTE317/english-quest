@@ -65,6 +65,21 @@ function category(it) {
   return it.effect === 'cure_status' ? '治療' : '蘇生';
 }
 
+export function supplySummary(data, items) {
+  const groups = [
+    ['HP回復','potion', it => it.effect.startsWith('heal_hp')],
+    ['MP回復','ether', it => it.effect.startsWith('heal_mp')],
+    ['状態異常治療','panacea', it => it.effect === 'cure_status'],
+    ['蘇生','revive_salts', it => it.effect.startsWith('revive')],
+    ['帰還の羽','return_feather', it => it.id === 'return_feather'],
+  ];
+  return groups.map(([label,id,accept]) => ({label, icon:data.items.get(id),
+    count:Object.entries(items).reduce((sum,[key,n]) => {
+      const item=data.items.get(key);
+      return sum+(n>0 && item && accept(item)?n:0);
+    },0)}));
+}
+
 export function supplies(data, session) {
   const game = session.game;
   const entries = Object.keys(game.items).filter(id => game.items[id] > 0 && data.items.has(id));
@@ -74,10 +89,8 @@ export function supplies(data, session) {
         const item = data.items.get(id);
         return el('div', { class: 'ex-line' }, itemIcon(item), el('div', {}, item.name, note(item.description)), '×' + game.items[id]);
       }) : '道具を持っていません。'), { class: 'ex-link' })),
-    el('div', { class: 'ex-stock' }, ['potion', 'ether', 'return_feather'].map(id => {
-      const it = data.items.get(id);
-      return it ? el('span', {}, itemIcon(it), it.name, ' ×' + (game.items[id] ?? 0)) : null;
-    })));
+    el('div', { class: 'ex-stock' }, supplySummary(data, game.items).map(({label,icon,count}) =>
+      el('span', {}, icon ? itemIcon(icon) : null, label, ' ×' + count))));
 }
 
 function preview(data, member, change) {

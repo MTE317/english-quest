@@ -24,10 +24,66 @@ function unpack(a) {
   };
 }
 
+// The developer sandbox has its own save, learning history, settings and clock.
+const DEBUG_PREFIX = 'englishQuest.dev.';
+export function isDebugPage(location = globalThis.location) {
+  if (!location?.href) return false;
+  const url = new URL(location.href);
+  return url.searchParams.has('debug') || /\/(?:debug|battle-debug|status-debug|quiz|data)\.html$/.test(url.pathname);
+}
+export function debugHref(href, location = globalThis.location) {
+  if (!isDebugPage(location)) return href;
+  const url = new URL(href, location.href);
+  if (url.origin !== new URL(location.href).origin || !/\.html$/.test(url.pathname)) return href;
+  url.searchParams.set('debug', '1');
+  return url.href;
+}
+export function scopedDebugStorage(storage) {
+  return {
+    getItem: key => storage.getItem(DEBUG_PREFIX + key),
+    setItem: (key, value) => storage.setItem(DEBUG_PREFIX + key, value),
+    removeItem: key => storage.removeItem(DEBUG_PREFIX + key),
+  };
+}
 export function safeStorage(storage) {
   if (storage) return storage;
-  try { return globalThis.localStorage ?? null; } catch { return null; }
+  try {
+    const local = globalThis.localStorage;
+    return local && isDebugPage() ? scopedDebugStorage(local) : local ?? null;
+  } catch { return null; }
 }
+
+export function newAnswerId() {
+  return globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+}
+// Web Locks serializes the read-review-write sequence across browser tabs.
+export function withLearningLock(fn) {
+  const locks = globalThis.navigator?.locks;
+  if (locks?.request) return locks.request('englishQuest.learning.write', fn);
+  // Older browsers can use an IndexedDB readwrite transaction as a mutex.
+  // No learning data is stored there; the sole authoritative record is localStorage.
+  if (globalThis.indexedDB) return new Promise((resolve,reject)=>{
+    const request=globalThis.indexedDB.open('englishQuest.learningLock',1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('mutex');
+    request.onerror=()=>reject(request.error);
+    request.onsuccess=()=>{
+      const db=request.result;
+      const tx=db.transaction('mutex','readwrite');
+      let result, failure;
+      tx.objectStore('mutex').get('write').onsuccess=()=>{
+        try { result=fn(); } catch(error) { failure=error; }
+      };
+      tx.oncomplete=()=>{db.close();failure?reject(failure):resolve(result);};
+      tx.onabort=()=>{db.close();reject(tx.error??new Error('学習記録をロックできませんでした。'));};
+    };
+  });
+  // Never silently overwrite browser records without a cross-context mutex.
+  if (typeof window !== 'undefined') return Promise.reject(new Error('このブラウザーでは学習記録を安全に保存できません。別のブラウザーでお試しください。'));
+  // In-memory tests and environments without cross-context storage.
+  return Promise.resolve().then(fn);
+}
+const MAX_ANSWER_RECEIPTS = 256;
+
 
 /** 読み込めなかった学習記録の写し（上書きで失わないように残す） */
 export const LEARNING_BROKEN_KEY = `${LEARNING_KEY}.broken`;
@@ -91,6 +147,7 @@ export class LearningStore {
     this.introduced = new Map(); // 学習日 → 初回出題した単語ID（未回答でも保持）
     this.daily = new Map(); // 学習の日付 → { answered, correct }
     this.archive = {};
+    this.answerReceipts = new Map();
     this.resetAt = 0; // 「学習記録をすべて消す」をした時刻。ほかの画面にも消去を伝える。
     this.pending = emptyPending(); // まだ保存できていない、この画面での変更
     this.saveError = null;
@@ -102,6 +159,7 @@ export class LearningStore {
     this.daily.clear();
     this.introduced.clear();
     this.archive = {};
+    this.answerReceipts = new Map();
     this.resetAt = 0;
   }
   /** 保存領域の学習記録を読む。壊れていたら写しを残して null。 */
@@ -130,6 +188,7 @@ export class LearningStore {
     for (const [day, ids] of Object.entries(obj.introduced ?? {})) {
       this.introduced.set(Number(day), new Set(ids));
     }
+    this.#mergeReceipts(obj);
     this.#mergeArchive(obj);
     this.resetAt = Math.max(this.resetAt, Number(obj.resetAt) || 0);
   }
@@ -189,7 +248,17 @@ export class LearningStore {
       for (const id of ids) merged.add(id);
       this.introduced.set(Number(day), merged);
     }
+    this.#mergeReceipts(latest);
     this.#mergeArchive(latest);
+  }
+  #mergeReceipts(stored) {
+    for (const receipt of stored.answerReceipts ?? []) {
+      if (typeof receipt?.id === 'string' && typeof receipt.correct === 'boolean' && Number.isFinite(receipt.time)) {
+        if (!this.answerReceipts.has(receipt.id)) this.answerReceipts.set(receipt.id, receipt);
+      }
+    }
+    const recent = [...this.answerReceipts.values()].sort((a,b) => a.time-b.time).slice(-MAX_ANSWER_RECEIPTS);
+    this.answerReceipts = new Map(recent.map(r => [r.id, r]));
   }
   #mergeArchive(stored) {
     for (const key of ARCHIVED_LEARNING_KEYS) {
@@ -208,6 +277,7 @@ export class LearningStore {
     for (const [day, t] of this.daily) daily[day] = [t.answered, t.correct];
     return JSON.stringify({
       v: 2, words, introduced: Object.fromEntries([...this.introduced].map(([day, ids]) => [day, [...ids]])), everLearned: [...this.everLearned], daily, ...this.archive,
+      ...(this.answerReceipts.size ? { answerReceipts: [...this.answerReceipts.values()] } : {}),
       ...(this.resetAt ? { resetAt: this.resetAt } : {}),
     });
   }
@@ -242,8 +312,27 @@ export class LearningStore {
     this.daily.set(day, { answered: t.answered + 1, correct: t.correct + (correct ? 1 : 0) });
     const delta = this.pending.daily.get(day) ?? { answered: 0, correct: 0 };
     this.pending.daily.set(day, { answered: delta.answered + 1, correct: delta.correct + (correct ? 1 : 0) });
-    this.save();
+    return this.save();
   }
+  /** 最新の記録を取得し、回答IDにつき一度だけFSRSと日別集計を反映する。呼出側はwithLearningLock内で実行する。 */
+  reviewAnswer(id, scheduler, { id: answerId, correct, time, index }) {
+    // A failed write must never leave a locally applied answer to be applied again.
+    this.refresh();
+    const previous = this.answerReceipts.get(answerId);
+    if (previous) {
+      if (previous.wordId !== id) throw new Error('回答IDが一致しません。');
+      return previous;
+    }
+    const receipt = {id: answerId, wordId: id, correct, time, index};
+    this.answerReceipts.set(answerId, receipt);
+    const rec = scheduler.review(this.get(id), correct, time);
+    if (!this.recordAnswer(id, rec, scheduler.dayOf(time), correct, {retryGap: scheduler.retryGap})) {
+      this.load();
+      throw new Error('学習記録を保存できませんでした。');
+    }
+    return receipt;
+  }
+  receipt(id) { this.refresh(); return this.answerReceipts.get(id) ?? null; }
   /** 初回表示を記録する。帰還・再読込・教材変更でも日次枠を戻さない。 */
   markIntroduced(id, day, save = true) {
     if (this.words.has(id) || this.wasIntroduced(id)) return;
@@ -292,7 +381,7 @@ export function setDebugDayOffset(days, storage) {
 }
 /** いまの時刻（動作確認用のずらしを含む） */
 export function now(storage) {
-  return Date.now() + getDebugDayOffset(storage) * 86400000;
+  return Date.now() + (storage || isDebugPage() ? getDebugDayOffset(storage) : 0) * 86400000;
 }
 
 const SETTINGS_KEY = 'englishQuest.settings.v1';

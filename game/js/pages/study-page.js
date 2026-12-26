@@ -1,18 +1,19 @@
+import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
 import {essenceRefreshActive,essenceGradeNames,studyEssenceWeights} from '../essence-grades.js?v=essence-refresh-1';
 import {starStoneActive} from '../workshop-materials.js?v=auto-1';
 import { spriteIcon } from '../ui/item-icons.js?v=affix-transfer-1';
-import { loadGameData } from '../gamedata.js?v=expedition-save-1';
+import { loadGameData } from '../gamedata.js?v=step7-load-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=expedition-save-1';
 import { normalizeSessionGame } from '../game-state.js?v=expedition-save-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
+import { installGameShell } from '../ui/game-shell.js?v=step7-debug-1';
 import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
   studyBuckets, bucketStart, studyRewardLabel, studyStoneWeights } from '../study-journal.js?v=gear12-1';
 
 const view = document.getElementById('view');
-const session = new GameSession();
+const session = new GameSession({storage:safeStorage()});
 installGameShell('study', session);
 session.installAutoSave(window);
 setSceneMusic('facility');
@@ -189,7 +190,6 @@ function draw() {
   const cards = [['累計', status.total], ['今日', studyBuckets(entries, 'day', localDate(), 1)[0].minutes],
     ['今週', studyBuckets(entries, 'week', localDate(), 1)[0].minutes], ['今月', studyBuckets(entries, 'month', localDate(), 1)[0].minutes]];
   render(view, el('div', { class: 'study-journal' },
-    el('h1', { class: 'chapter-title' }, '学習日誌'),
     el('p', { class: 'muted' }, '現実で学んだ時間を、冒険の力に。'),
     message ? el('p', { class: isError ? 'panel error' : 'panel', role: isError ? 'alert' : 'status' }, message) : null,
     tabBar(),

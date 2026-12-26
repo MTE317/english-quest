@@ -1,7 +1,8 @@
+import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
 import { MATERIAL_PRIORITIES, materialPriority } from '../material-payment.js?v=auto-1';
 import { GameSession } from '../save.js?v=expedition-save-1';
-import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=adventure-learning-1';
-import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
+import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=step7-safe-learning-1';
+import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { learningStatistics } from '../learning-stats.js?v=adventure-learning-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
@@ -10,15 +11,15 @@ import { DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
+import { installGameShell } from '../ui/game-shell.js?v=step7-debug-1';
 
 const view = document.getElementById('view');
-const session = new GameSession();
+const session = new GameSession({storage:safeStorage()});
 installGameShell('records', session);
 const store = new LearningStore();
 
 async function show() {
-  const [learningCatalog, srs] = await Promise.all([loadLearningCatalog(), loadJson('srs.json')]);
+  const [learningCatalog, srs] = await Promise.all([loadWordCatalog(), loadJson('srs.json')]);
   const game = session.game;
   const settings = loadSettings();
   settings.manaPriority = materialPriority('manaPriority', settings);
@@ -49,8 +50,12 @@ async function show() {
     el('p', { class: 'muted small' }, '魔素は5個、強化石は3個で1つ上の★の1個分。複数の★を合算し、余りは残します。上位素材は自動で使いません。'),
     el('h2', {}, '音の設定'),
     control('BGM・勝利ファンファーレ', 'music', [['on', 'オン'], ['off', 'オフ']]),
-    control('ボタン・戦闘の効果音', 'effects', [['on', 'オン'], ['off', 'オフ']]));
+    control('ボタン・戦闘の効果音', 'effects', [['on', 'オン'], ['off', 'オフ']]),
+    el('h2', {}, 'セーブ管理'),
+    el('a', {class:'btn',href:'save.html'}, 'ゲーム進行の確認・初期化'));
   function log() {
+    store.refresh();
+    settings.newDailyLimit=String(scheduler.dailyNewLimit(loadSettings().newDailyLimit));
     const stats = learningStatistics(learningCatalog, store, game, scheduler, scheduler.dayOf(now()));
     const wordsAnswered = stats.days.reduce((sum, row) => sum + row.words, 0);
     const recent = stats.days.slice(0, 14);
@@ -93,7 +98,9 @@ async function show() {
   }
   const nav = el('div', { class: 'district-switch', role: 'group', 'aria-label': '手帳のページ' });
   const body = el('div');
+  let currentPage;
   function open(id) {
+    currentPage=id;
     Array.from(nav.children).forEach((button, i) => button.setAttribute('aria-pressed', String(pages[i][0] === id)));
     render(body, { log, settings: settingsPanel }[id]());
   }
@@ -103,6 +110,11 @@ async function show() {
   } }, name)));
   open(initialPage);
   render(view, nav, body);
+  const refreshLog=()=>{ if(currentPage==='log'&&!document.hidden) open('log'); };
+  window.addEventListener('storage',refreshLog);
+  window.addEventListener('focus',refreshLog);
+  window.addEventListener('pageshow',refreshLog);
+  document.addEventListener('visibilitychange',refreshLog);
 }
 
 setSceneMusic('facility');

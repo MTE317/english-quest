@@ -12,6 +12,12 @@ on:
       - 'game/js/ui/expedition-incense.js'
       - 'scripts/verify-alchemy-consolidation.cjs'
       - 'game/js/storage.js'
+      - 'game/js/battle-checkpoint.js'
+      - 'game/js/ui/battle-view.js'
+      - 'game/js/ui/monster-catalog-view.js'
+      - 'game/js/learning-catalog.js'
+      - 'game/js/pages/records-page.js'
+      - 'game/verification/step7/**'
       - 'game/js/pages/party-page.js'
       - 'game/js/pages/town-page.js'
       - 'game/js/pages/save-page.js'
@@ -58,3 +64,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/loot-catalog-browser.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/champion-arena/browser-smoke.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node scripts/verify-alchemy-consolidation.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/step7/browser.cjs

@@ -1,8 +1,8 @@
 // 動作確認用：ルーンストーンを選んで10問解く画面
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
+import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler, STAGE_LABEL, dayToString } from '../srs.js?v=adventure-learning-1';
-import { LearningStore, loadSettings, now, getDebugDayOffset, setDebugDayOffset } from '../storage.js?v=adventure-learning-1';
+import { LearningStore, loadSettings, now, getDebugDayOffset, setDebugDayOffset, newAnswerId, withLearningLock } from '../storage.js?v=step7-safe-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makeQuestion, questionSpeech, DIRECTION, DIRECTION_LABEL } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=regional-battle-1';
@@ -120,15 +120,15 @@ function startTest() {
     const dir = direction === MIXED
       ? (Math.random() < 0.5 ? DIRECTION.EN_JA : DIRECTION.JA_EN)
       : direction;
-    const rec = store.get(next.word.id);
     const q = makeQuestion(next.word, lex, { direction: dir });
-    showQuestion(q, next.reason, results.length + 1, (correct) => {
-      const newRec = scheduler.review(rec, correct, now());
-      store.recordAnswer(next.word.id, newRec, scheduler.dayOf(now()), correct);
-      picker.report(next.word.id, correct);
-      results.push({ word: next.word, correct, rec: newRec, reason: next.reason });
+    const id=newAnswerId();
+    showQuestion(q, next.reason, results.length + 1, (correct) => withLearningLock(()=>{
+      store.reviewAnswer(next.word.id,scheduler,{id,correct,time:now(),index:correct?q.answerIndex:-1});
+      const newRec=store.get(next.word.id);
+      picker.report(next.word.id,correct);
+      results.push({word:next.word,correct,rec:newRec,reason:next.reason});
       return newRec;
-    }, askNext);
+    }),askNext);
   };
   askNext();
 }
@@ -141,7 +141,7 @@ function showQuestion(q, reason, number, onAnswer, onNext) {
   let answered = false;
 
   const buttons = q.choices.map((c, i) => el('button', {
-    onclick: () => {
+    onclick: async () => {
       if (answered) return;
       answered = true;
       const correct = i === q.answerIndex;
@@ -150,7 +150,14 @@ function showQuestion(q, reason, number, onAnswer, onNext) {
         if (j === q.answerIndex) b.classList.add('correct');
         else if (j === i) b.classList.add('wrong');
       });
-      const rec = onAnswer(correct);
+      let rec;
+      try { rec=await onAnswer(correct); }
+      catch (error) {
+        feedback.textContent=error.message;
+        answered=false;
+        buttons.forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+        return;
+      }
       const today = scheduler.dayOf(now());
       feedback.className = `feedback ${correct ? 'good' : 'bad'}`;
       feedback.textContent = correct ? '正解！ ルーンが輝いた' : `ざんねん… 正解は「${q.choices[q.answerIndex].text}」`;
@@ -215,7 +222,7 @@ function showResult(results) {
 
 (async () => {
   try {
-    const [srs, catalog] = await Promise.all([loadJson('srs.json'), loadLearningCatalog()]);
+    const [srs, catalog] = await Promise.all([loadJson('srs.json'), loadWordCatalog()]);
     scheduler = new Scheduler(srs.data);
     lex = catalog.lexicon;
     store = new LearningStore();

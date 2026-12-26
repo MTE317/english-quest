@@ -263,6 +263,7 @@ async function checkMemberNavigation(page) {
       },{studyJournal,chants});
       await page.goto(base+'/game/study.html');
       await page.getByRole('heading',{name:'学習日誌',exact:true}).waitFor();
+      await page.getByRole('tablist',{name:'学習日誌のメニュー'}).waitFor();
       saved=await state();assert.deepEqual(saved.game.studyJournal,studyJournal);
       // The old save viewer must no longer create a real-save mock expedition.
       await page.goto(base+'/game/save.html');

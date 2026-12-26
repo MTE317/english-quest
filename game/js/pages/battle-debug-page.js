@@ -1,10 +1,10 @@
 import { COMBAT_FORMULA_MODES } from '../combat-formula.js';
-import { loadGameData } from '../gamedata.js?v=expedition-save-1';
+import { loadGameData } from '../gamedata.js?v=step7-load-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
+import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
-import { LearningStore, loadSettings } from '../storage.js?v=adventure-learning-1';
-import { createBattleView } from '../ui/battle-view.js?v=regional-battle-1';
+import { LearningStore, loadSettings } from '../storage.js?v=step7-safe-learning-1';
+import { createBattleView } from '../ui/battle-view.js?v=step7-checkpoint-1';
 import { createEnemyCountDebugSession } from '../debug-battle.js?v=expedition-save-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
@@ -16,7 +16,7 @@ const resultLabels = { win: '勝利', lose: '全滅', flee: '逃走' };
 
 try {
   const [data, srsFile, { lexicon: lex }] = await Promise.all([
-    loadGameData(), loadJson('srs.json'), loadLearningCatalog(),
+    loadGameData(), loadJson('srs.json'), loadWordCatalog(),
   ]);
   const stoneId = lex.stones.find(stone => stone.id === '00')?.id ?? lex.stones[0].id;
   const session = createEnemyCountDebugSession(data, { count, stoneId, weaknessPreview });

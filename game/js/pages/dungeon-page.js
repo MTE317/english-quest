@@ -1,14 +1,16 @@
-import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=expedition-save-1';
+import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
+import { debugHref } from '../storage.js?v=step7-safe-learning-1';
+import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=step7-supplies-1';
 import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=expedition-save-1';
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=affix-transfer-1';
 import { dropIncenseChoices } from '../drop-refresh-incense.js?v=expedition-save-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=expedition-save-1';
+import { loadGameData } from '../gamedata.js?v=step7-load-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
+import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
-import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
+import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=step7-safe-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
 import { BattleSettlementSaveError, GameSession, isRetiredTrialRun } from '../save.js?v=expedition-save-1';
 import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=expedition-save-1';
@@ -19,7 +21,7 @@ import {
 } from '../dungeon.js?v=expedition-save-1';
 import { backpackSummary, addItem } from '../loot.js?v=expedition-save-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=retired-runtime-1';
-import { createBattleView } from '../ui/battle-view.js?v=regional-battle-1';
+import { createBattleView } from '../ui/battle-view.js?v=step7-checkpoint-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=expedition-save-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=expedition-save-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
@@ -31,7 +33,7 @@ import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=expedition-save-1';
 
 import { expeditionScene, expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
-import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
+import { installGameShell } from '../ui/game-shell.js?v=step7-debug-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=expedition-save-1';
@@ -41,7 +43,7 @@ import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-v
 import { createDungeonDiscovery } from '../ui/dungeon-discovery.js?v=discovery-1';
 
 const view = document.getElementById('view');
-const session = new GameSession();
+const session = new GameSession({storage:safeStorage()});
 installGameShell('dungeon', session);
 if (!session.run || (session.run.backpack && !session.run.training && !isRetiredTrialRun(session.run))) session.installAutoSave(window);
 let data; let lex; let scheduler; let store; let srs;
@@ -304,7 +306,7 @@ function settleFromButton(run, item = null, { direct = false } = {}) {
   try {
     const pack = summary(run);
     returnToTown(data, session, item);
-    if (direct) location.replace('index.html');
+    if (direct) location.replace(debugHref('index.html'));
     else showReturned(pack);
   } catch (error) {
     alert(error.message);
@@ -710,12 +712,12 @@ function battleView() {
 
 (async () => {
   try {
-    if (session.run?.challenge) { location.replace('challenge.html'); return; }
+    if (session.run?.challenge) { location.replace(debugHref('challenge.html')); return; }
     if (isRetiredTrialRun(session.run) || session.run?.training || (session.inDungeon && !session.run.backpack)) {
-      location.replace('save.html'); return;
+      location.replace(debugHref('save.html')); return;
     }
     const [gd, srsFile, catalog] = await Promise.all([
-      loadGameData(), loadJson('srs.json'), loadLearningCatalog(),
+      loadGameData(), loadJson('srs.json'), loadWordCatalog(),
     ]);
     data = gd;
     srs = srsFile.data;

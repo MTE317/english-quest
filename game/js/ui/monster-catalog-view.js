@@ -6,10 +6,11 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=dungeon-info-icons-1';
 import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=expedition-save-1';
-import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from '../expedition-experience.js?v=astraea-1';
+import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
 import { expeditionBattleAp } from '../battle.js?v=expedition-save-1';
 import { affinityView } from './enemy-affinity-view.js?v=expedition-save-1';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=style-d-2';
+import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 
 import { observedMonsterActions } from '../monster-knowledge.js?v=observed-actions-1';
 
@@ -95,6 +96,37 @@ function rareDetail(data,game,monster,dungeonId) {
   ];
 }
 
+export function catalogExperienceRows(data, enemy, site) {
+  const base = Math.round(levelBasedEnemyXp(data,enemy,site.id,{campaignBalance:false}));
+  const first = Math.round(levelBasedEnemyXp(data,enemy,site.id));
+  const replayGame = {catalog:{},cleared:{}};
+  recordExpeditionBossXpWins(data,replayGame,site.id,[enemy]);
+  const replay = Math.round(levelBasedEnemyXp(data,enemy,site.id,{game:replayGame}));
+  const rows = [['基礎経験値',base]];
+  if (enemy.boss && !enemy.bounty) rows.push(['初回討伐',first],['再戦',replay]);
+  else if (first !== base) rows.push(['遠征時の基準',first]);
+  return rows;
+}
+const pct = value => Math.round(value*1000)/10+'%';
+export function catalogDropNotes(data, info, rr) {
+  if (!info || !rr) return [];
+  const notes=[];
+  if (info.ordinary?.length) {
+    notes.push('通常戦：共通装備'+info.ordinary[0]+'〜'+info.ordinary.at(-1)+'点（戦闘単位）');
+    notes.push('ボス等の取り巻き：装備抽選 '+pct(info.equipmentChance)+'（敵1体）');
+  } else {
+    notes.push('装備抽選 '+pct(info.equipmentChance)+'（敵1体）');
+    if (rr.bonusCommon) notes.push('共通装備1点、固有抽選成功時は固有装備も追加');
+    else if(rr.commonFallback) notes.push('固有抽選に外れると共通装備1点');
+    else if(!rr.named.length) notes.push('共通装備');
+  }
+  if(rr.extraNamed) notes.push('固有装備は共通装備とは独立した抽選');
+  if(rr.bountyEpicRate!=null) notes.push('固有装備が出た場合：エピック以上 '+pct(rr.bountyEpicRate));
+  const powder=data.balance.loot_refresh?.essenceRefresh?.powder;
+  if(info.battlePowder && powder && powder[info.role]!=null) notes.push('エンチャント粉 '+powder[info.role]+'個（戦闘単位・最上位分類のみ）');
+  return notes;
+}
+
 export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeonId} = {}) {
   if (!game.catalog?.monsters?.includes(monster.id)) return [];
   if (monster.isRare) return rareDetail(data,game,monster,dungeonId);
@@ -117,8 +149,8 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
     const battleAp = !monster.arenaOnly && useEncounterAp
       ? expeditionBattleAp(data, [enemy ?? {monsterId:monster.id, boss:monster.isBoss, bounty:monster.role==='bounty'}])
       : null;
-    const exp=enemy&&byLevel
-      ? Math.round(levelBasedEnemyXp(data,enemy,site.id,{game})) : reward?.exp;
+    const xpRows=enemy&&byLevel ? catalogExperienceRows(data,enemy,site) : [['基礎経験値',reward?.exp??'—']];
+    const exp=enemy&&byLevel?xpRows[0][1]:reward?.exp;
     const sample=enemy?{lv:enemy.lv,hp:enemy.maxHp,mp:enemy.maxMp,str:enemy.str,mag:enemy.mag,def:enemy.def,res:enemy.res,spd:enemy.spd}:fallback;
     const stat=(key,label)=>[label,known.stats?(Number.isFinite(sample?.[key])?Math.round(sample[key]):'—'):waiting(count,threshold.stats)];
     const basic=pairs([['HP',known.hp?(sample?.hp??'—'):waiting(count,threshold.hp)],
@@ -144,12 +176,13 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
       section('状態異常相性',known.statuses?affinityView(data,statusGroups,true,'status'):locked('statuses')),
       monster.arenaOnly ? section('討伐報酬', note(monster.arenaKind==='champion'?'初回勝利報酬のみ（再戦報酬なし）':'初回勝利によるジョブ解放のみ')) : section('討伐報酬',
         !known.stats ? locked('stats') : exp != null || reward || battleAp != null
-          ? pairs([['基礎経験値', exp ?? '—'], battleAp != null ? ['戦闘AP', battleAp] : ['基礎AP', reward?.ap ?? '—']])
+          ? pairs([...xpRows, battleAp != null ? ['戦闘AP', battleAp] : ['基礎AP', reward?.ap ?? '—']])
           : note('基礎報酬の記録なし'),
         known.stats && battleAp != null ? note('APは敵の中で最も高い区分を1戦につき1回付与。戦闘不能・石化中の仲間は対象外です。') : null,
-        known.stats && (exp != null || reward) ? note('実際の獲得量は戦闘条件により変動。') : null),
+        known.stats && (exp != null || reward) ? note('基礎経験値は遠征補正前。各仲間のLv・装備・回答条件によって実際の獲得量は変動。') : null),
       section('ドロップアイテム',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
-        known.drops&&rr?note('敵1体あたりの基礎ドロップ率。'):null),
+        known.drops&&rr?note('敵1体あたりの基礎ドロップ率（戦闘報酬は別）。'):null,
+        known.drops&&rr?catalogDropNotes(data,dropInfo,rr).map(note):null),
       section('固有装備',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別の固有装備は未確認です。'):dropRows(namedRows)),
       known.drops&&!refresh&&loot?section('通常素材の変換先',revealedEssenceDrops(data,game,monster,loot).filter(r=>r.material).map(({material,essence})=>note(material.name+' → '+essence.name))):null
     );
@@ -167,49 +200,83 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
   ];
 }
 
+export const MONSTER_PAGE_SIZE=48;
 export function monsterCatalogView(data, game, state) {
   const monsters = catalogMonsters(data);
   const encountered = new Set(game.catalog?.monsters ?? []);
-  // Build options and matches from disclosed drops only, never unencountered monsters.
-  const discoveredEssences=new Map(monsters.filter(m=>encountered.has(m.id)).map(m=>[m.id,revealedMonsterEssenceIds(data,game,m)]));
+  // Compute only unlocked facts; filtering never derives options from unseen enemies.
+  const discovered = monsters.filter(m=>encountered.has(m.id));
+  const discoveredEssences=new Map(discovered.map(m=>[m.id,revealedMonsterEssenceIds(data,game,m)]));
   const essenceOptions=[...new Set([...discoveredEssences.values()].flatMap(ids=>[...ids]))]
     .map(id=>data.essenceDefs?.get(id)??data.materials.get(id)).filter(Boolean).sort((a,b)=>a.essenceStage-b.essenceStage||a.name.localeCompare(b.name,'ja'));
+  const nodes = new Map((data.worldRoutes?.nodes??[]).map(n=>[n.id,n]));
+  const knownSites=new Map(discovered.map(m=>{
+    if(!(game.catalog?.defeats?.[m.id]>0))return [m.id,[]];
+    const ids=new Set([...Object.keys(game.catalog?.encounterSites?.[m.id]??{}),...catalogSites(data,game,m).map(s=>s.id)]);
+    return [m.id,[...ids].map(id=>nodes.get(id)).filter(n=>n&&!n.pending)];
+  }));
+  const stars=[...new Set([...knownSites.values()].flat().map(n=>n.rank))].filter(Boolean).sort((a,b)=>a-b);
+  const regions=[...new Set([...knownSites.values()].flat().map(n=>n.region??1))].sort((a,b)=>a-b);
   if(!essenceOptions.some(e=>e.id===state.essence))state.essence='';
-  const visible=state.essence ? monsters.filter(m=>discoveredEssences.get(m.id)?.has(state.essence)):monsters;
-  const selected = visible.find(m => m.id === state.selected && encountered.has(m.id))
-    ?? visible.find(m => encountered.has(m.id));
-  state.selected = selected?.id ?? null;
+  if(!stars.includes(Number(state.star)))state.star='';
+  if(!regions.includes(Number(state.region)))state.region='';
   const grid = el('div', { class: 'shop-grid monster-catalog-grid', role: 'group', 'aria-label': 'モンスター一覧' });
   const panel = el('section', { class: 'shop-detail', 'aria-label': 'モンスターの詳細' });
+  const pages=el('div');
+  const total=el('p',{class:'small muted','aria-live':'polite'});
   const buttons = new Map();
   function select(monster) {
     state.selected = monster.id;
     for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === monster.id));
     render(panel, monsterCatalogDetail(data, game, monster));
   }
-  render(grid, visible.map(monster => {
-    const seen = encountered.has(monster.id);
-    const button = el('button', {
-      type: 'button', class: 'shop-slot', disabled: !seen,
-      'aria-pressed': String(selected?.id === monster.id),
-      'aria-label': seen ? `${monster.name}・討伐${game.catalog?.defeats?.[monster.id] ?? 0}体` : '未発見のモンスター',
-      onclick: () => select(monster),
-    }, catalogPortrait(seen ? monster : null),
-    el('span', { class: 'shop-slot-name' }, seen ? monster.name : '未発見'));
-    buttons.set(monster.id, button);
-    return button;
-  }));
-  if (selected) select(selected);
-  else render(panel, el('p', { class: 'muted' }, 'ダンジョンで出会ったモンスターの情報がここに記録されます。'));
-  const output=el('section', { class: 'monster-catalog' },
-    essenceOptions.length ? el('label',{class:'small'},'判明したエッセンスで絞る',
-      el('select',{class:'select',onchange:event=>{
-        state.essence=event.target.value;const value=state.essence;
-        const next=monsterCatalogView(data,game,state);output.replaceWith(next);
-        const select=next.querySelector('select');if(select){select.value=value;select.focus();}
-      }},el('option',{value:''},'すべて'),essenceOptions.map(essence=>
-        el('option',{value:essence.id,selected:essence.id===state.essence},essence.name)))):null,
-    el('p', { class: 'small muted' }, `発見 ${monsters.filter(m => encountered.has(m.id)).length} / ${monsters.length}種`),
-    el('div', { class: 'shop-layout' }, grid, panel));
-  return output;
+  function draw() {
+    const query=String(state.query??'').trim().toLocaleLowerCase('ja');
+    // Known entries first, followed by anonymous placeholders. The known-only
+    // filters never reveal undiscovered regions, names or drops.
+    const visible=[...discovered,...monsters.filter(m=>!encountered.has(m.id))].filter(m=>{
+      const seen=encountered.has(m.id);
+      if((state.discoveredOnly||query||state.essence||state.star||state.region)&&!seen)return false;
+      if(query&&!m.name.toLocaleLowerCase('ja').includes(query))return false;
+      if(state.essence&&!discoveredEssences.get(m.id)?.has(state.essence))return false;
+      if((state.star||state.region)&&!knownSites.get(m.id)?.some(n=>
+        (!state.star||n.rank===Number(state.star))&&(!state.region||(n.region??1)===Number(state.region))))return false;
+      return true;
+    });
+    const pageCount=Math.max(1,Math.ceil(visible.length/MONSTER_PAGE_SIZE));
+    const selectedIndex=visible.findIndex(m=>m.id===state.selected&&encountered.has(m.id));
+    const page=Math.max(0,Math.min(pageCount-1,Number.isInteger(state.page)?state.page:selectedIndex<0?0:Math.floor(selectedIndex/MONSTER_PAGE_SIZE)));
+    state.page=page;
+    const window=visible.slice(page*MONSTER_PAGE_SIZE,(page+1)*MONSTER_PAGE_SIZE);
+    const selected=window.find(m=>m.id===state.selected&&encountered.has(m.id))??window.find(m=>encountered.has(m.id));
+    state.selected=selected?.id??null;
+    buttons.clear();
+    render(grid,window.map(monster=>{
+      const seen=encountered.has(monster.id);
+      const button=el('button',{type:'button',class:'shop-slot',disabled:!seen,
+        'aria-pressed':String(selected?.id===monster.id),
+        'aria-label':seen?`${monster.name}・討伐${game.catalog?.defeats?.[monster.id]??0}体`:'未発見のモンスター',
+        onclick:()=>select(monster)},catalogPortrait(seen?monster:null),
+        el('span',{class:'shop-slot-name'},seen?monster.name:'未発見'));
+      buttons.set(monster.id,button);
+      return button;
+    }));
+    total.textContent=`発見 ${discovered.length} / ${monsters.length}種　表示対象 ${visible.length}種`;
+    render(pages,catalogPagination({page,pages:pageCount},'モンスター一覧のページ',index=>{state.page=index;draw();}));
+    if(selected)select(selected);
+    else render(panel,el('p',{class:'muted'},visible.length?'ダンジョンで出会ったモンスターの情報がここに記録されます。':'条件に合うモンスターがいません。'));
+  }
+  const filter=(key,value)=>{state[key]=value;state.page=0;draw();};
+  const selectFilter=(key,label,options)=>el('label',{class:'small'},label,
+    el('select',{class:'select',onchange:e=>filter(key,e.target.value)},
+      el('option',{value:''},'すべて'),options.map(({value,label})=>el('option',{value,selected:state[key]===String(value)},label))));
+  const controls=el('div',{class:'catalog-filters'},
+    el('label',{class:'small'},'名前で検索',el('input',{type:'search',value:state.query??'',placeholder:'発見済みの名前',oninput:e=>filter('query',e.target.value)})),
+    el('label',{class:'small'},el('input',{type:'checkbox',checked:state.discoveredOnly,onchange:e=>filter('discoveredOnly',e.target.checked)}),'発見済みのみ'),
+    stars.length?selectFilter('star','★',stars.map(n=>({value:String(n),label:'★'+n}))):null,
+    regions.length?selectFilter('region','地域',regions.map(n=>({value:String(n),label:'MAP '+n}))):null,
+    essenceOptions.length?selectFilter('essence','判明したエッセンスで絞る',essenceOptions.map(e=>({value:e.id,label:e.name}))):null);
+  draw();
+  return el('section',{class:'monster-catalog'},controls,total,pages,
+    el('div',{class:'shop-layout'},grid,panel));
 }
