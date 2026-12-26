@@ -26,7 +26,7 @@ import { buyGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { guildHabitatView } from '../ui/guild-habitat-view.js?v=style-d-2';
 import { lootCatalogView } from '../ui/loot-catalog-view.js?v=dungeon-info-icons-1';
 import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=current-battle-2';
-import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
+import { uiIcon } from '../ui/pixel-icons.js?v=world-map-card-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=dungeon-info-icons-1';
@@ -72,6 +72,7 @@ const rng = () => seededRng({ rng: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 
 const facilityGroups = [
   { title: '冒険の準備', cards: [
     { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
+    { href: 'dungeon.html', name: 'ワールドマップ', icon: 'world-map', detail: '冒険先を選ぶ' },
     { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
     { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
   ] },
@@ -136,9 +137,7 @@ function showHome(g) {
     return;
   }
   render(view, sceneHeader('冒険者の町', 'town', {
-    action: el('div', { class: 'town-hero-actions' },
-      heroAction('dungeon.html', '冒険先を選ぶ'),
-      heroAction('party.html', 'パーティー')), status: statusBar(g),
+    action: heroAction('party.html', 'パーティー'), status: statusBar(g),
   }), facilityDirectory());
 }
 

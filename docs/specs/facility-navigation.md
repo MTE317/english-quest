@@ -30,7 +30,7 @@
 
 ## 導線・互換
 
-- 町の施設案内から独立した宿屋・所持品・図鑑・実績／称号カードを除き、計8項目にする。
+- 町の施設案内から独立した宿屋・所持品・図鑑・実績／称号カードを除き、計8項目にする（ワールドマップをギルド酒場の右隣に配置し、既存の冒険先選択に遷移する。町のヘッダーではパーティーだけを表示する）。
 - `index.html?facility=inn` はギルドのダンジョン情報へ案内する。旧 `facility=guild&tab=inn`・`tab=fame`・`facility=manage` もダンジョン情報を表示する。神殿の旧回復タブはジョブチェンジを表示する。
 - `index.html?facility=catalog` と `index.html?facility=achievements` はギルド内の該当タブへ案内する。
 - `index.html?facility=storage` は `party.html?tab=storage` へ案内する。

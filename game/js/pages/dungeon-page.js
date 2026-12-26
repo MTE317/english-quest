@@ -212,7 +212,7 @@ function showJourneyDeparture(message) {
   const node = entries.find(n => n.id === state.dungeonId);
   const heading = document.querySelector('.page-heading');
   heading.className = 'bar page-heading scene-' + expeditionBattleScene(node?.id ?? entries[0]?.id);
-  heading.querySelector('h1').textContent = node?.name ?? '冒険先を選ぶ';
+  heading.querySelector('h1').textContent = node?.name ?? 'ワールドマップ';
   const alerts = [
     message ? el('p', { role: 'status', class: 'panel' }, message) : null,
     !partyCanAct(game) ? el('p', { class: 'panel error' }, '出発できる仲間がいません。') : null,

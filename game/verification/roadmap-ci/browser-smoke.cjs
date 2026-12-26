@@ -25,7 +25,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
       await page.goto(base + '/game/index.html');
       await page.getByRole('link', { name: 'パーティーを作る' }).click();
       await btn('この6人で冒険をはじめる').click();
-      await page.getByRole('link', { name: '冒険先を選ぶ' }).click();
+      await page.getByRole('link', { name: 'ワールドマップ' }).click();
       await btn('出発する').click();
       await page.locator('.dungeon-entrance').waitFor({ state: 'detached' });
       let answered = 0, reloadedDuring = false, reloadedVictory = false;

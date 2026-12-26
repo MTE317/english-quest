@@ -29,7 +29,7 @@ const saveKey='englishQuest.save.v4', oldKey='englishQuest.save.v2', learnKey='e
    await page.goto(base+'/game/index.html');
    await page.getByRole('link',{name:'パーティーを作る',exact:true}).click();
    await btn(page,'この6人で冒険をはじめる').click();
-   await page.getByRole('link',{name:'冒険先を選ぶ',exact:true}).waitFor();
+   await page.getByRole('link',{name:'ワールドマップ',exact:true}).waitFor();
    const created=await state(page);
    assert.deepEqual([created.version,created.game.equipmentRulesGeneration,created.game.affixRulesGeneration,created.game.combatRulesGeneration],[4,1,2,1]);
    assert.equal(created.game.party.length,6);

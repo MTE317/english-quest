@@ -20,6 +20,13 @@
   vertical-align: middle;
 }
 
+/* 地図は既存アトラスのセル配置を変えず、専用32px PNGで表示する。 */
+.pixel-icon--world-map {
+  background-image: url('../art/ui/world-map.png');
+  background-size: 100% 100%;
+  background-position: center;
+}
+
 .pixel-portrait {
   display: inline-block;
   flex: 0 0 64px;

@@ -37,6 +37,10 @@ on:
       - 'game/js/ui/loot-catalog-view.js'
       - 'game/js/ui/drop-refresh-catalog.js'
       - 'game/css/town.css'
+      - 'game/css/pixel-ui.css'
+      - 'game/js/ui/pixel-icons.js'
+      - 'game/art/ui/world-map.png'
+      - 'game/verification/town-world-map/**'
       - '.github/workflows/save-v5-browser.yml'
 jobs:
   browser:
@@ -65,3 +69,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/champion-arena/browser-smoke.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node scripts/verify-alchemy-consolidation.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/step7/browser.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/town-world-map/browser.cjs
