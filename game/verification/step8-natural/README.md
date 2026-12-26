@@ -32,3 +32,28 @@ TRIALS=20 node game/verification/step5-economy/site-audit.mjs
 ```
 
 最後の2コマンドは全★についての条件付き全勝XP/報酬検査。現行マスターの比較基準に使うが、勝利を仮定したモデルであり、通し実戦の代替ではない。
+
+## STEP8-2：実績の集計と追加診断
+
+`STEP8-2.md` が判断用の追補、`results/step8-2-generated.md` は4条件の実績から機械集計した全★表。`RESULTS.md` はSTEP8-1時点の履歴として残している。以下で再集計できる。
+
+```sh
+node game/verification/step8-natural/summarize.mjs
+```
+
+- `step8-2-stages.csv`: ★別に勝敗・質問数・素材・G・装備・AP・転職を集計。
+- `step8-2-sites.csv` / `step8-2-regions.csv`: 実際の遠征経路から地点別の立入・踏破・最後の地点での全滅/撤退を集計。地点勝率と同一ではない。
+- `phase-boundaries.json`: STEP8-2開始以降に観測できた★の終了直後の町の状態。開始前の★1〜4の等級別残高を事後に推測していない。`step8-2-material-boundaries.csv` は等級別の実測残高。
+- `ap-budget.json`: 町の保存実績について、現職・全経験済み職の未習得/未強化スキルを最大まで購入するのに要するAP合計。実支出や同時装備を意味しない。
+- `step8-2-enchant-budget.csv`: 現行の全再付与・個別再付与・数値再抽選の単価と、仮に同★の6武器に10回ずつ個別再付与する費用。実際の支出ではない。素材のうちGと粉だけの回数上限。
+- `step8-2-gap-boundaries.csv`: 実測した各★の終了時装備について、次★へ持ち越した場合の現行武器係数・防具係数（被ダメージそのものではなく補正係数）。
+- `step8-2-role-classification.json`: 旧分類との相違。旧分類を用いたログの通常/強敵だけで判断せず、道中戦を合算して比較する。
+- `gear-counterfactual.json`: お香なしの★7第8遠征後の保存状態を複製し、残存する★5武器に対し、実際に所持する★6武器の強化・おすすめ適用を試した診断。自然育成の元の状態を変更していない。候補6件の試行であり、全武器・全職を網羅するものではない。
+
+```sh
+gzip -dc game/verification/step8-natural/checkpoints/gear-counterfactual-source.json.gz > /tmp/eq-step8-gear.json
+node game/verification/step8-natural/gear-counterfactual.mjs /tmp/eq-step8-gear.json 6
+node game/verification/step8-natural/ap-budget.mjs game/verification/step8-natural/checkpoints/adaptive-{1,0.9,0.8,none}.json.gz
+# 各実行を step8-adaptive-{1,0.9,0.8,none}.state.json と命名する場合
+python game/verification/step8-natural/capture-boundaries.py /path/to/campaign-working-directory
+```

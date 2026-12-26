@@ -1,0 +1,582 @@
+[
+  {
+    "case": 1,
+    "star": 11,
+    "completed": false,
+    "totalQuestions": 14804,
+    "party": [
+      {
+        "lv": 101,
+        "job": "warrior",
+        "ap": 10652,
+        "activeJobOutstanding": 1440,
+        "experiencedJobOutstanding": 1440,
+        "jobs": [
+          {
+            "job": "warrior",
+            "count": 17,
+            "learned": 17,
+            "maxed": 15,
+            "maxOutstanding": 1440,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 101,
+        "job": "paladin",
+        "ap": 12904,
+        "activeJobOutstanding": 6840,
+        "experiencedJobOutstanding": 10680,
+        "jobs": [
+          {
+            "job": "paladin",
+            "count": 16,
+            "learned": 16,
+            "maxed": 4,
+            "maxOutstanding": 6840,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "knight",
+            "count": 16,
+            "learned": 10,
+            "maxed": 10,
+            "maxOutstanding": 3840,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 101,
+        "job": "ninja",
+        "ap": 10496,
+        "activeJobOutstanding": 6860,
+        "experiencedJobOutstanding": 8890,
+        "jobs": [
+          {
+            "job": "ninja",
+            "count": 15,
+            "learned": 15,
+            "maxed": 2,
+            "maxOutstanding": 6860,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "thief",
+            "count": 19,
+            "learned": 17,
+            "maxed": 14,
+            "maxOutstanding": 2030,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 101,
+        "job": "white_mage",
+        "ap": 9668,
+        "activeJobOutstanding": 2980,
+        "experiencedJobOutstanding": 2980,
+        "jobs": [
+          {
+            "job": "white_mage",
+            "count": 22,
+            "learned": 22,
+            "maxed": 17,
+            "maxOutstanding": 2980,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 101,
+        "job": "strategist",
+        "ap": 10506,
+        "activeJobOutstanding": 7700,
+        "experiencedJobOutstanding": 11620,
+        "jobs": [
+          {
+            "job": "strategist",
+            "count": 17,
+            "learned": 17,
+            "maxed": 3,
+            "maxOutstanding": 7700,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "bard",
+            "count": 19,
+            "learned": 18,
+            "maxed": 12,
+            "maxOutstanding": 3920,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 101,
+        "job": "elementalist",
+        "ap": 9762,
+        "activeJobOutstanding": 7700,
+        "experiencedJobOutstanding": 14910,
+        "jobs": [
+          {
+            "job": "elementalist",
+            "count": 21,
+            "learned": 21,
+            "maxed": 7,
+            "maxOutstanding": 7700,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "black_mage",
+            "count": 21,
+            "learned": 10,
+            "maxed": 10,
+            "maxOutstanding": 7210,
+            "equippedOutstanding": 0
+          }
+        ]
+      }
+    ],
+    "totalAP": 63988,
+    "totalActiveOutstanding": 33520,
+    "totalExperiencedOutstanding": 50520
+  },
+  {
+    "case": 0.9,
+    "star": 11,
+    "completed": false,
+    "totalQuestions": 17322,
+    "party": [
+      {
+        "lv": 107,
+        "job": "warrior",
+        "ap": 11380,
+        "activeJobOutstanding": 1440,
+        "experiencedJobOutstanding": 1440,
+        "jobs": [
+          {
+            "job": "warrior",
+            "count": 17,
+            "learned": 17,
+            "maxed": 15,
+            "maxOutstanding": 1440,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 107,
+        "job": "paladin",
+        "ap": 14296,
+        "activeJobOutstanding": 6440,
+        "experiencedJobOutstanding": 10930,
+        "jobs": [
+          {
+            "job": "paladin",
+            "count": 16,
+            "learned": 16,
+            "maxed": 5,
+            "maxOutstanding": 6440,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "knight",
+            "count": 16,
+            "learned": 9,
+            "maxed": 9,
+            "maxOutstanding": 4490,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 107,
+        "job": "ninja",
+        "ap": 11254,
+        "activeJobOutstanding": 6860,
+        "experiencedJobOutstanding": 8890,
+        "jobs": [
+          {
+            "job": "ninja",
+            "count": 15,
+            "learned": 15,
+            "maxed": 2,
+            "maxOutstanding": 6860,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "thief",
+            "count": 19,
+            "learned": 17,
+            "maxed": 14,
+            "maxOutstanding": 2030,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 107,
+        "job": "white_mage",
+        "ap": 11002,
+        "activeJobOutstanding": 2980,
+        "experiencedJobOutstanding": 2980,
+        "jobs": [
+          {
+            "job": "white_mage",
+            "count": 22,
+            "learned": 22,
+            "maxed": 17,
+            "maxOutstanding": 2980,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 107,
+        "job": "strategist",
+        "ap": 11642,
+        "activeJobOutstanding": 7700,
+        "experiencedJobOutstanding": 11620,
+        "jobs": [
+          {
+            "job": "strategist",
+            "count": 17,
+            "learned": 17,
+            "maxed": 3,
+            "maxOutstanding": 7700,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "bard",
+            "count": 19,
+            "learned": 18,
+            "maxed": 12,
+            "maxOutstanding": 3920,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 107,
+        "job": "elementalist",
+        "ap": 10866,
+        "activeJobOutstanding": 7220,
+        "experiencedJobOutstanding": 14950,
+        "jobs": [
+          {
+            "job": "elementalist",
+            "count": 21,
+            "learned": 21,
+            "maxed": 8,
+            "maxOutstanding": 7220,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "black_mage",
+            "count": 21,
+            "learned": 9,
+            "maxed": 9,
+            "maxOutstanding": 7730,
+            "equippedOutstanding": 0
+          }
+        ]
+      }
+    ],
+    "totalAP": 70440,
+    "totalActiveOutstanding": 32640,
+    "totalExperiencedOutstanding": 50810
+  },
+  {
+    "case": 0.8,
+    "star": 11,
+    "completed": false,
+    "totalQuestions": 19703,
+    "party": [
+      {
+        "lv": 104,
+        "job": "warrior",
+        "ap": 11124,
+        "activeJobOutstanding": 1440,
+        "experiencedJobOutstanding": 1440,
+        "jobs": [
+          {
+            "job": "warrior",
+            "count": 17,
+            "learned": 17,
+            "maxed": 15,
+            "maxOutstanding": 1440,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 104,
+        "job": "paladin",
+        "ap": 13643,
+        "activeJobOutstanding": 7480,
+        "experiencedJobOutstanding": 10600,
+        "jobs": [
+          {
+            "job": "paladin",
+            "count": 16,
+            "learned": 16,
+            "maxed": 2,
+            "maxOutstanding": 7480,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "knight",
+            "count": 16,
+            "learned": 12,
+            "maxed": 11,
+            "maxOutstanding": 3120,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 104,
+        "job": "ninja",
+        "ap": 10974,
+        "activeJobOutstanding": 6860,
+        "experiencedJobOutstanding": 8890,
+        "jobs": [
+          {
+            "job": "ninja",
+            "count": 15,
+            "learned": 15,
+            "maxed": 2,
+            "maxOutstanding": 6860,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "thief",
+            "count": 19,
+            "learned": 17,
+            "maxed": 14,
+            "maxOutstanding": 2030,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 104,
+        "job": "white_mage",
+        "ap": 10493,
+        "activeJobOutstanding": 2980,
+        "experiencedJobOutstanding": 2980,
+        "jobs": [
+          {
+            "job": "white_mage",
+            "count": 22,
+            "learned": 22,
+            "maxed": 17,
+            "maxOutstanding": 2980,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 104,
+        "job": "strategist",
+        "ap": 11092,
+        "activeJobOutstanding": 7700,
+        "experiencedJobOutstanding": 11620,
+        "jobs": [
+          {
+            "job": "strategist",
+            "count": 17,
+            "learned": 17,
+            "maxed": 3,
+            "maxOutstanding": 7700,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "bard",
+            "count": 19,
+            "learned": 18,
+            "maxed": 12,
+            "maxOutstanding": 3920,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 104,
+        "job": "elementalist",
+        "ap": 10454,
+        "activeJobOutstanding": 8180,
+        "experiencedJobOutstanding": 14740,
+        "jobs": [
+          {
+            "job": "elementalist",
+            "count": 21,
+            "learned": 21,
+            "maxed": 6,
+            "maxOutstanding": 8180,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "black_mage",
+            "count": 21,
+            "learned": 14,
+            "maxed": 12,
+            "maxOutstanding": 6560,
+            "equippedOutstanding": 0
+          }
+        ]
+      }
+    ],
+    "totalAP": 67780,
+    "totalActiveOutstanding": 34640,
+    "totalExperiencedOutstanding": 50270
+  },
+  {
+    "case": "100-none",
+    "star": 10,
+    "completed": false,
+    "totalQuestions": 14544,
+    "party": [
+      {
+        "lv": 99,
+        "job": "warrior",
+        "ap": 12812,
+        "activeJobOutstanding": 1440,
+        "experiencedJobOutstanding": 1440,
+        "jobs": [
+          {
+            "job": "warrior",
+            "count": 17,
+            "learned": 17,
+            "maxed": 15,
+            "maxOutstanding": 1440,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 99,
+        "job": "paladin",
+        "ap": 15400,
+        "activeJobOutstanding": 6840,
+        "experiencedJobOutstanding": 10680,
+        "jobs": [
+          {
+            "job": "paladin",
+            "count": 16,
+            "learned": 16,
+            "maxed": 4,
+            "maxOutstanding": 6840,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "knight",
+            "count": 16,
+            "learned": 10,
+            "maxed": 10,
+            "maxOutstanding": 3840,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 99,
+        "job": "ninja",
+        "ap": 13022,
+        "activeJobOutstanding": 6860,
+        "experiencedJobOutstanding": 8890,
+        "jobs": [
+          {
+            "job": "ninja",
+            "count": 15,
+            "learned": 15,
+            "maxed": 2,
+            "maxOutstanding": 6860,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "thief",
+            "count": 19,
+            "learned": 17,
+            "maxed": 14,
+            "maxOutstanding": 2030,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 99,
+        "job": "white_mage",
+        "ap": 12230,
+        "activeJobOutstanding": 2980,
+        "experiencedJobOutstanding": 2980,
+        "jobs": [
+          {
+            "job": "white_mage",
+            "count": 22,
+            "learned": 22,
+            "maxed": 17,
+            "maxOutstanding": 2980,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 99,
+        "job": "strategist",
+        "ap": 13200,
+        "activeJobOutstanding": 7700,
+        "experiencedJobOutstanding": 11620,
+        "jobs": [
+          {
+            "job": "strategist",
+            "count": 17,
+            "learned": 17,
+            "maxed": 3,
+            "maxOutstanding": 7700,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "bard",
+            "count": 19,
+            "learned": 18,
+            "maxed": 12,
+            "maxOutstanding": 3920,
+            "equippedOutstanding": 0
+          }
+        ]
+      },
+      {
+        "lv": 99,
+        "job": "elementalist",
+        "ap": 12564,
+        "activeJobOutstanding": 7700,
+        "experiencedJobOutstanding": 14910,
+        "jobs": [
+          {
+            "job": "elementalist",
+            "count": 21,
+            "learned": 21,
+            "maxed": 7,
+            "maxOutstanding": 7700,
+            "equippedOutstanding": 0
+          },
+          {
+            "job": "black_mage",
+            "count": 21,
+            "learned": 10,
+            "maxed": 10,
+            "maxOutstanding": 7210,
+            "equippedOutstanding": 0
+          }
+        ]
+      }
+    ],
+    "totalAP": 79228,
+    "totalActiveOutstanding": 33520,
+    "totalExperiencedOutstanding": 50520
+  }
+]
