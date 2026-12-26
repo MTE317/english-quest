@@ -229,3 +229,22 @@
 @media (prefers-reduced-motion: reduce) {
   .quest-ui :is(.facility-grid .town-card):active { transform: none; }
 }
+
+/* 4つの共通タブは小型スマホでも1行のラベルで揃える。 */
+@media (max-width: 700px) {
+  .quest-ui .travel-nav a {
+    font-size: clamp(.65rem, 3.2vw, .78rem);
+    white-space: nowrap;
+  }
+}
+
+/* 出発準備の固定操作欄は、共通タブより上に置いて操作を妨げない。 */
+@media (max-width: 700px) {
+  html:has(body.has-travel) { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .quest-ui.has-travel[data-page='dungeon'] .app {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .quest-ui.has-travel[data-page='dungeon'] .ex-dock {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}

@@ -33,7 +33,7 @@ import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=expedition-save-1';
 
 import { expeditionScene, expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
-import { installGameShell } from '../ui/game-shell.js?v=step7-debug-1';
+import { installGameShell } from '../ui/game-shell.js?v=town-nav-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=expedition-save-1';
@@ -44,7 +44,7 @@ import { createDungeonDiscovery } from '../ui/dungeon-discovery.js?v=discovery-1
 
 const view = document.getElementById('view');
 const session = new GameSession({storage:safeStorage()});
-installGameShell('dungeon', session);
+const syncNavigation = installGameShell('dungeon', session);
 if (!session.run || (session.run.backpack && !session.run.training && !isRetiredTrialRun(session.run))) session.installAutoSave(window);
 let data; let lex; let scheduler; let store; let srs;
 let advancing = false;
@@ -84,6 +84,7 @@ function partyPanel() {
 
 // ---------------- 行き先を選ぶ（町） ----------------
 function showDeparture(message = null) {
+  syncNavigation();
   setSceneMusic('dungeon');
   if (session.game && !session.readOnly && !session.inDungeon) {
     normalizeSessionGame(data, session);
@@ -146,6 +147,7 @@ function showDeparture(message = null) {
         const picker = new QuestionPicker({ lex, store, scheduler, stoneId: st.stoneId, nowMs: now() });
         startRun(data, session, { dungeonId: st.dungeonId, stoneId: st.stoneId, quizState: picker.toState(),
           seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0, bountyLure: lure.checked });
+        syncNavigation();
         await playDungeonEntrance(data.dungeons.get(st.dungeonId).name, () => showRun());
       } catch (error) {
         console.error(error);
@@ -243,6 +245,7 @@ function showJourneyDeparture(message) {
         quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0,
         ...(alchemy ? incense : { resistanceIncense: {},
           bountyLure: Boolean(state.bountyLure), dropIncenseId: state.dropIncenseId }) });
+      syncNavigation();
       Object.assign(state, { dungeonId: null, plan: {}, bountyLure: false, dropIncenseId: '' });
       await playDungeonEntrance(node.name, () => showRun());
     } catch (error) {
@@ -499,6 +502,7 @@ function advanceButton(result) {
 }
 
 function showRun(result = null, { recovered = false } = {}) {
+  syncNavigation();
   const run = session.run;
   if (!run) return showDeparture();
   // Automatic transitions also need a retry path when storage is full.
