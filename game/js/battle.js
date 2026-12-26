@@ -304,6 +304,17 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false 
       if (enemy.skillProfile && !data.encounterStatPreview) enemy.skillProfile.level = lv; // keep the authored tactics unchanged in the versioned preview
     }
   }
+  // STEP8-3: 特定の地域ボスだけを調整する。同じ敵の他地点・闘技場には波及させない。
+  const siteTuning = data.currentBattleOnly && boss && (
+    dungeonId === 'map6_ice_arena' && monsterId === 'map6_dorgan' ? [.85, .90]
+      : dungeonId === 'map19_last_arena' && monsterId === 'map19_arvel' ? [.80, .90] : null);
+  if (siteTuning) {
+    const [hpRate, attackRate] = siteTuning;
+    enemy.hp = enemy.maxHp = Math.max(1, Math.round(enemy.maxHp * hpRate));
+    enemy.str = Math.max(1, Math.round(enemy.str * attackRate));
+    enemy.mag = Math.max(1, Math.round(enemy.mag * attackRate));
+    if (enemy.baseStats) Object.assign(enemy.baseStats, { hp: enemy.maxHp, str: enemy.str, mag: enemy.mag });
+  }
   // 闘技場は階級、遠征は配置先の★。敵能力の上書きがない地点にも適用する。
   const applyDungeonGap = dg?.worldKey && (data.gearGapVersion === 1 ||
     (placement && data.encounterCombatByStar?.has(star)));

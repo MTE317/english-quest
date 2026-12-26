@@ -1,3 +1,4 @@
+import { weaponStarFactor, armorStarFactor } from '../early-encounter-balance.js';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { SLOTS, SLOT_LABEL, gearDef } from '../character.js?v=retired-runtime-1';
 import { equipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
@@ -26,7 +27,15 @@ function gearName(data, gear) {
   return def.name + (gear.enh ? ' +' + gear.enh : '') + '（★' + def.star + '・' + rarityLabel(data, rarityOf(gear)) + '）';
 }
 
-function summaryContent(data, before, after, enabled, blocked) {
+function summaryContent(data, before, after, enabled, blocked, targetStar) {
+  const star = (member, slot) => member.equip[slot] ? gearDef(data, member.equip[slot]).star : 1;
+  const factors = member => ({
+    weapon: weaponStarFactor(targetStar, star(member, 'weapon')),
+    armor: armorStarFactor(targetStar, star(member,'body'), star(member,'head'), star(member,'arm')),
+  });
+  const old = targetStar != null ? factors(before) : {}, next = targetStar != null ? factors(after) : {};
+  const multiplier = value => Number(value.toFixed(2))+'倍';
+  const warning = next.weapon < 1 || next.armor > 1 || next.weapon < old.weapon || next.armor > old.armor;
   const rows = equipmentStatChanges(data, structuredClone(before), structuredClone(after), { roundAttack: true });
   const changes = SLOTS.filter(slot => before.equip[slot]?.uid !== after.equip[slot]?.uid);
   const beforeWeight = equipmentWeight(data, before), afterWeight = equipmentWeight(data, after);
@@ -36,6 +45,11 @@ function summaryContent(data, before, after, enabled, blocked) {
       el('span', {}, '変更装備 ', el('strong', {}, changes.length + '枠')),
       el('span', { class: 'gain' }, '上昇 ', el('strong', {}, rows.filter(row => row.to > row.from).length)),
       el('span', { class: 'loss' }, '低下 ', el('strong', {}, rows.filter(row => row.to < row.from).length))),
+    targetStar != null ? el('div',{class:warning?'equipment-warning small':'small'},
+      el('strong',{},'対象★'+targetStar),
+      el('p',{},'直接攻撃補正：'+multiplier(old.weapon)+' → '+multiplier(next.weapon)),
+      el('p',{},'被ダメージ補正（胴・頭・腕）：'+multiplier(old.armor)+' → '+multiplier(next.armor)),
+      warning ? el('p',{},'★不足・補正悪化に注意してください。回復魔法の威力には攻撃補正を適用しません。') : null) : null,
     blocked.length ? el('div', { class: 'equipment-warning', role: 'status' },
       el('strong', {}, '使えなくなる技能'), el('ul', {}, blocked.map(name => el('li', {}, name)))) : null,
     el('h3', {}, 'ステータスの変化'),
@@ -56,7 +70,7 @@ function summaryContent(data, before, after, enabled, blocked) {
 }
 
 /** おまかせ装備の候補を確認し、確定できた場合のみ結果に切り替える。 */
-export function openRecommendedEquipmentDialog({ data, before, after, enabled = [], blocked = [], source, focusAfter, onApply, onApplied }) {
+export function openRecommendedEquipmentDialog({ data, before, after, enabled = [], blocked = [], source, focusAfter, onApply, onApplied, targetStar = null }) {
   const scroll = { x: window.scrollX, y: window.scrollY };
   const oldOverflow = document.documentElement.style.overflow;
   let restored = false;
@@ -73,7 +87,7 @@ export function openRecommendedEquipmentDialog({ data, before, after, enabled = 
   const heading = el('h2', { id: 'recommendation-result-title' }, onApply ? 'おまかせ装備の確認' : 'おまかせ装備の結果');
   const error = el('p', { class: 'error small', role: 'alert' });
   const body = el('div', { class: 'equipment-dialog-body recommendation-body' },
-    summaryContent(data, before, after, enabled, blocked), error);
+    summaryContent(data, before, after, enabled, blocked, targetStar), error);
   const closeButton = el('button', { type: 'button', onclick: close }, onApply ? 'キャンセル' : '閉じる');
   const applyButton = onApply ? el('button', { type: 'button', class: 'primary', onclick: () => {
     applyButton.setAttribute('disabled', '');
@@ -86,7 +100,7 @@ export function openRecommendedEquipmentDialog({ data, before, after, enabled = 
       return;
     }
     heading.textContent = 'おまかせ装備の結果';
-    render(body, summaryContent(data, before, actual, enabled, blocked));
+    render(body, summaryContent(data, before, actual, enabled, blocked, targetStar));
     body.scrollTop = 0;
     closeButton.textContent = '閉じる';
     render(actions, closeButton);

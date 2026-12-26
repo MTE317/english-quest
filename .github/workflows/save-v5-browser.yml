@@ -41,6 +41,7 @@ on:
       - 'game/js/ui/pixel-icons.js'
       - 'game/art/ui/world-map.png'
       - 'game/verification/town-world-map/**'
+      - 'game/verification/step8-4/browser.cjs'
       - '.github/workflows/save-v5-browser.yml'
 jobs:
   browser:
@@ -70,3 +71,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node scripts/verify-alchemy-consolidation.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/step7/browser.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/town-world-map/browser.cjs
+          BASE_URL=http://127.0.0.1:8769 NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/step8-4/browser.cjs

@@ -12,7 +12,6 @@ const validMaterial = (data,id) => {
   return item && item.kind==='common' && ['fire','ice','thunder'].includes(item.element);
 };
 const healingItems = new Set(['potion','hi_potion','x_potion','elixir','grand_elixir']);
-const reviveItems = new Set(['revive_salts','life_drop']);
 const apothecaryTargets = new Map([
   ['apothecary_A01',[]], ['apothecary_A02',medicineCureIds('apothecary_A02')], ['apothecary_A03',medicineCureIds('apothecary_A03')],
   ['apothecary_A06',[]], ['apothecary_A08',[]], ['apothecary_A09',medicineCureIds('apothecary_A09')],
@@ -38,7 +37,7 @@ export function trioItems(data,game,skill) {
   const kind=skill.effect?.rules?.trio_items;
   if(kind==='material')return Object.entries(game.storage?.materials??{}).filter(([id,n])=>n>0&&validMaterial(data,id))
     .map(([id,n])=>({id,name:data.materials.get(id).name,count:n}));
-  const allowed=kind==='heal'?healingItems:kind==='revive'?reviveItems:null;
+  const allowed=kind==='heal'?healingItems:kind==='revive'?[...data.items.values()].filter(item=>item.effect==='revive_pct').map(item=>item.id):null;
   return allowed?[...allowed].filter(id=>(game.items?.[id]??0)>0)
     .map(id=>({id,name:data.items.get(id)?.name??id,count:game.items[id]})):[];
 }

@@ -708,7 +708,7 @@ export function equipmentAttackPreview(data, member, stats = computeStats(data, 
 
 // Reuse only within one recommendation. Skill conditions and shield bonuses
 // depend on the hands. A rolled effect's value depends on the item and wearer.
-function makeRoleEvaluator(data, member, skills) {
+function makeRoleEvaluator(data, member, skills, targetStar) {
   const hands = new Map(), gearValues = new Map();
   return () => {
     const {weapon,offhand} = member.equip;
@@ -717,6 +717,7 @@ function makeRoleEvaluator(data, member, skills) {
       const ready = skills.map(s=>effectiveSkill(data,member,s)).filter(s=>!skillEquipmentBlock(data,member,s));
       const kind = data.equipment.get(weapon?.id)?.kind;
       hands.set(key, {
+        targetStar,
         profile: skillProfile(ready, kind ?? 'none', data.weaponTypes.get(kind)?.name),
         shield: shieldRecommendationBonus(data,member,ready),
         weapon: data.weaponTypes.get(kind),
@@ -792,7 +793,8 @@ function equipmentSkillAvailability(data, member) {
 }
 
 /** 現在装備と所持品から選ぶ。転職時は専用モードで新しい職を優先する。 */
-export function equipRecommended(data, game, member, { prioritizeJobSkills = false, forJobChange = false } = {}) {
+export function equipRecommended(data, game, member, { prioritizeJobSkills = false, forJobChange = false, targetStar = null } = {}) {
+  if (targetStar !== null && (!Number.isInteger(targetStar) || targetStar < 1 || targetStar > 12)) throw Error('対象★が不正です。');
   const before = { ...member.equip };
   // 旧セーブやスキル変更後の不適合は固定枠より優先して返却する。
   ensureLoadout(data, member);
@@ -832,7 +834,7 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
   let best = { ...original };
   probe.equip = best;
   const evaluate = modern
-    ? makeRoleEvaluator(data,probe,evaluationSkills)
+    ? makeRoleEvaluator(data,probe,evaluationSkills,targetStar)
     : () => legacyRecommendationScore(data,probe,profile) + shieldRecommendationBonus(data,probe,skills);
   const enabledPriority = () => {
     if (!preferredSkills.length) return 0;

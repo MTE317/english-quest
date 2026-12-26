@@ -1,0 +1,37 @@
+--- game/verification/step8-natural/campaign.mjs	2026-12-26 13:34:25.539473645 +0900
++++ game/verification/step8-4/campaign.mjs	2026-12-26 14:50:09.570929204 +0900
+@@ -5 +5,2 @@
+-import {SingleWriterLearningStore} from './single-writer.mjs';
++import {SingleWriterLearningStore} from '../step8-natural/single-writer.mjs';
++import {currentEncounterRole} from '../../js/enemy-placement-role.js';
+@@ -12 +13 @@
+-import {runBattle,seedFor,useInterBattleItems,emptyCost} from '../difficulty-step5/replay-combat.mjs';
++import {runBattle,seedFor,useInterBattleItems,emptyCost} from '../step8-3/replay-candidate.mjs';
+@@ -17 +18 @@
+-import {enhanceQuote,enhance,dismantle,canBrew,brew,promotionQuote,promoteGearRarity,reforgeQuote,reforge} from '../../js/workshop.js';
++import {enhanceQuote,enhance,dismantle,canBrew,brew,brewManaReserve,promotionQuote,promoteGearRarity,reforgeQuote,reforge} from '../../js/workshop.js';
+@@ -163 +164 @@
+-      equipRecommended(data,g,m);
++      equipRecommended(data,g,m,{targetStar:star});
+@@ -178 +179 @@
+-      const desired=[{effects:['heal_hp','heal_hp_pct'],amount:5,max:hp*.6},{effects:['heal_mp','heal_mp_pct'],amount:5,max:mp*.65},{effects:['revive_pct'],amount:2,max:100}];
++      const desired=[{effects:['heal_hp','heal_hp_pct'],amount:5,max:hp*.6},{effects:['heal_mp','heal_mp_pct'],amount:5,max:mp*.65}];
+@@ -188,0 +190,6 @@
++      // Buy distinct field/battle supplies with the same finite budget. No free items.
++      for(const [id,amount] of [['revive_salts',2],['hi_revive_salts',1],['life_drop',star>=3?2:1]]){
++        const opt=shop.find(x=>x.item.id===id);
++        const n=Math.min(amount-(g.items[id]??0),Math.floor((budget-spent)/opt.price),Math.floor((g.gold-500)/opt.price));
++        if(n>0){const old=g.gold;buyItem(data,g,id,n);spent+=old-g.gold;}
++      }
+@@ -232,0 +240,2 @@
++        const reserve=brewManaReserve(data,g,r,node.rank);
++        if(family==='reward_essence'&&reserve?.low){row.brewBlocked++;continue;}
+@@ -245 +254 @@
+-  const kind=arena?'arena':b.encounterKind==='bounty'?'bounty':b.enemies.some(e=>e.boss&&!e.bounty)?(run.floor===worldNode(data,run.dungeonId).battles&&finalBoss(worldNode(data,run.dungeonId))?'boss':'midboss'):b.enemies.some(e=>data.monsters.get(e.monsterId)?.role==='strong')?'strong':'normal';
++  const kind=arena?'arena':b.encounterKind==='bounty'?'bounty':b.enemies.some(e=>e.boss&&!e.bounty)?(run.floor===worldNode(data,run.dungeonId).battles&&finalBoss(worldNode(data,run.dungeonId))?'boss':'midboss'):b.enemies.some(e=>currentEncounterRole(data,e)==='strong')?'strong':'normal';
+@@ -251 +260 @@
+-    result=runBattle(bdata,g,b,seedFor(seed,expeditionIndex,++globalBattle),accuracy,profile,{maxQuestions:360,onAction:({correct,skillId,blocked,type})=>{
++    result=runBattle(bdata,g,b,seedFor(seed,expeditionIndex,++globalBattle),accuracy,profile,{recoveryPolicy:true,maxQuestions:360,onAction:({correct,skillId,blocked,type})=>{
+@@ -306 +315 @@
+-    if(recoveryMode==='full')autoRecover(data,game,{useItems:true});
++    if(recoveryMode==='full'||ratios.alive<6)autoRecover(data,game,{useItems:true});
