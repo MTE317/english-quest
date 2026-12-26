@@ -93,41 +93,64 @@ test('長いBGMは町・施設・探索・戦闘を往復しても各曲の続�
   player.currentTime = 48;
   music.startBattleMusic();
   player.currentTime = 65;
+  const battleChanges = player.sourceChanges;
+  const battlePlayCalls = player.playCalls;
   music.finishBattleMusic('win');
-  assert.equal(player.loop, false);
-  assert.equal(player.currentTime, 0);
-  player.finish();
+  assert.match(player.src, /english-quest-battle/);
+  assert.equal(player.loop, true);
+  assert.equal(player.currentTime, 65);
+  assert.equal(player.sourceChanges, battleChanges);
+  assert.equal(player.playCalls, battlePlayCalls);
+  assert.equal(player.paused, false);
+  player.currentTime = 70;
+  music.setSceneMusic('dungeon');
   assert.match(player.src, /dungeon-depths/);
   assert.equal(player.currentTime, 48);
   assert.equal(player.loop, true);
   music.startBattleMusic();
-  assert.equal(player.currentTime, 65);
+  assert.equal(player.currentTime, 70);
   assert.equal(players.length, 1, '音声要素を場面ごとに増やさない');
 });
 
-test('勝利演出中に町・施設へ移動すると、演出後にその場面へ戻り、次の勝利は先頭から鳴る', async (t) => {
+test('勝利後も同じ戦闘曲が流れ、次戦・町・施設への移動時だけ曲を切り替える', async (t) => {
   const { music, players } = await setup(t);
   music.setSceneMusic('facility');
   const player = players[0];
   player.currentTime = 25;
   music.startBattleMusic();
+  player.currentTime = 14;
   music.finishBattleMusic('win');
-  player.currentTime = 2;
+  assert.match(player.src, /english-quest-battle/);
+  assert.equal(player.currentTime, 14);
+  assert.equal(player.loop, true);
+  player.currentTime = 20;
+  music.startBattleMusic();
+  assert.equal(player.currentTime, 20);
+  music.finishBattleMusic('win');
   music.setSceneMusic('town');
+  assert.match(player.src, /town-square/);
   music.setSceneMusic('facility');
-  assert.match(player.src, /victory/);
-  player.finish();
   assert.match(player.src, /town-facility/);
   assert.equal(player.currentTime, 25);
-  music.startBattleMusic();
-  music.finishBattleMusic('win');
-  assert.equal(player.currentTime, 0);
-  assert.equal(player.loop, false);
-  assert.equal(player.duration, 3.448);
   music.startBattleMusic();
   music.finishBattleMusic('lose');
   assert.match(player.src, /town-square/);
   assert.equal(player.loop, true);
+});
+
+test('勝利セーブ再開時も現在地域の戦闘BGMを復元し、敗北・逃走は従来の場面曲へ戻る', async (t) => {
+  const session = new MemoryStorage();
+  session.setItem(positionKey, JSON.stringify({'battle-map06': 22}));
+  const { music, players } = await setup(t, {session});
+  const data = {worldRoutes:{layout:'map1',nodes:[{id:'a',region:6}]}};
+  const run = {dungeonId:'a'};
+  music.finishBattleMusic('win', data, run);
+  const player = players[0];
+  assert.match(player.src, /battle-map06/);
+  assert.equal(player.currentTime, 22);
+  assert.equal(player.loop, true);
+  music.finishBattleMusic('fled', data, run);
+  assert.match(player.src, /dungeon-depths/);
 });
 
 test('BGMオフは勝利演出中でも停止し、再びオンにした場面の続きから復帰する', async (t) => {
@@ -177,10 +200,11 @@ test('英語読み上げ中は戦闘BGMのみ音量を維持し、他の場面�
   assert.equal(player.muted, false);
   assert.equal(player.volume, 0.3);
 
-  // 勝利ファンファーレや探索中の読み上げは従来どおりミュートする。
+  // 勝利後も戦闘BGMの音量を維持し、探索へ移ったときにミュートする。
   music.finishBattleMusic('win');
-  assert.equal(player.muted, true);
-  player.finish();
+  assert.equal(player.muted, false);
+  assert.equal(player.volume, 0.3);
+  music.setSceneMusic('dungeon');
   assert.equal(player.muted, true);
   music.setSpeechPlaying(false);
   assert.equal(player.muted, false);
@@ -323,8 +347,9 @@ test('地域をまたぐ遠征では現在地点の曲に替え、各地域の�
   assert.equal(player.sourceChanges, sourceChanges);
   assert.equal(player.currentTime, 35);
   music.finishBattleMusic('win');
-  assert.match(player.src, /english-quest-victory/);
-  player.finish();
+  assert.match(player.src, /battle-map01/);
+  assert.equal(player.currentTime, 35);
+  music.setSceneMusic('dungeon');
   assert.match(player.src, /dungeon-depths/);
   // 出発時の転移石はそのままでも、地域をまたいだ先の曲を選択する。
   run.dungeonId = 'glacier';
