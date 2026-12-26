@@ -1,0 +1,191 @@
+{
+  "legacyMismatches": [
+    {
+      "id": "map1_valley_ironboar",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map3_pearl_klav",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map4_obsid_sord",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map4_flame_ignel",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map4_melt_volk",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map4_ridge_throm",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map4_den_rhodra",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map4_den_ohrun",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map4_future_berio",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map5_trans_orx",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map5_alloy_bruk",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map1_hill_crown_florula",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map1_highway_fang_goblin",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    },
+    {
+      "id": "map1_field_great_mantis",
+      "legacyRole": "normal",
+      "currentRole": "strong"
+    }
+  ],
+  "affected": [
+    {
+      "site": "map1_hill",
+      "star": 1,
+      "region": 1,
+      "ids": [
+        "map1_hill_crown_florula"
+      ]
+    },
+    {
+      "site": "map1_highway",
+      "star": 1,
+      "region": 1,
+      "ids": [
+        "map1_highway_fang_goblin"
+      ]
+    },
+    {
+      "site": "map1_field",
+      "star": 1,
+      "region": 1,
+      "ids": [
+        "map1_field_great_mantis"
+      ]
+    },
+    {
+      "site": "map1_valley",
+      "star": 3,
+      "region": 1,
+      "ids": [
+        "map1_valley_ironboar"
+      ]
+    },
+    {
+      "site": "map3_pearl_cove",
+      "star": 3,
+      "region": 3,
+      "ids": [
+        "map3_pearl_klav"
+      ]
+    },
+    {
+      "site": "map4_obsidian_crags",
+      "star": 4,
+      "region": 4,
+      "ids": [
+        "map4_obsid_sord"
+      ]
+    },
+    {
+      "site": "map4_scorching_ascent",
+      "star": 5,
+      "region": 4,
+      "ids": [
+        "map4_flame_ignel"
+      ]
+    },
+    {
+      "site": "map4_meltcrystal_cavern",
+      "star": 5,
+      "region": 4,
+      "ids": [
+        "map4_melt_volk"
+      ]
+    },
+    {
+      "site": "map4_thundercrest",
+      "star": 5,
+      "region": 4,
+      "ids": [
+        "map4_ridge_throm"
+      ]
+    },
+    {
+      "site": "map4_primeval_dragon_den",
+      "star": 6,
+      "region": 4,
+      "ids": [
+        "map4_den_rhodra",
+        "map4_den_ohrun"
+      ]
+    },
+    {
+      "site": "map5_transport",
+      "star": 5,
+      "region": 5,
+      "ids": [
+        "map5_trans_orx"
+      ]
+    },
+    {
+      "site": "map5_alloy_vault",
+      "star": 5,
+      "region": 5,
+      "ids": [
+        "map4_melt_volk",
+        "map5_alloy_bruk"
+      ]
+    },
+    {
+      "site": "map5_sector_zero",
+      "star": 7,
+      "region": 5,
+      "ids": [
+        "map4_future_berio"
+      ]
+    },
+    {
+      "site": "map12_wind_gate",
+      "star": 6,
+      "region": 12,
+      "ids": [
+        "map4_melt_volk"
+      ]
+    }
+  ],
+  "impact": "metrics normal/strong only; no combat or reward changes"
+}

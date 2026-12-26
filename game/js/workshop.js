@@ -83,6 +83,19 @@ export function brewMaterials(data, game, recipe) {
   return { rows, payment: missing ? {} : payment, missing };
 }
 
+// 調合は妨げない。支払い後に、対象★で強化に使える魔素が12個分残るかを表示する。
+export function brewManaReserve(data, game, recipe, targetStar, quote = brewMaterials(data, game, recipe)) {
+  if (quote.missing) return null;
+  const current = currentBrewRecipe(data, recipe);
+  const band = data.items.get(current?.result)?.alchemyV2;
+  if (!band || !Number.isInteger(targetStar) || targetStar < band.minStar || targetStar > band.maxStar) return null;
+  const stock = { ...game.storage.materials };
+  for (const [id, count] of Object.entries(quote.payment)) stock[id] -= count;
+  const recommended = 12;
+  const { available } = manaPlan(stock, targetStar, recommended);
+  return { targetStar, available, recommended, low: available < recommended };
+}
+
 /** 画面のボタン判定。実行処理と同じ素材の選び方を使う。 */
 export function canBrew(data, game, recipe) {
   recipe = currentBrewRecipe(data, recipe);

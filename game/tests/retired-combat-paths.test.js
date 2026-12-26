@@ -1,3 +1,4 @@
+import { expectedSiteBossTuning } from './step8-placement-fixture.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -27,7 +28,7 @@ test('現行602階層×2 seedの編成・戦闘開始・行動・EXP/AP/Gを旧�
     const opts={boss,season:'all',elites:true};
     const ga=structuredClone(a),gb=structuredClone(b);
     const ea=makeEncounter(current,dungeonId,floor,seededRng(seed),opts);
-    const eb=makeEncounter(historical,dungeonId,floor,seededRng(seed),opts);
+    const eb=expectedSiteBossTuning(dungeonId,makeEncounter(historical,dungeonId,floor,seededRng(seed),opts));
     const at=dungeonId+':'+floor+':'+seed;
     assert.deepEqual(ea,eb,at);
     const ba=createBattle(current,ga,{enemies:ea,seed});

@@ -1,3 +1,4 @@
+import { journeyTargetStar } from '../destination-star.js';
 import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
 import { debugHref } from '../storage.js?v=step7-safe-learning-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
@@ -52,6 +53,7 @@ let data;
 const learningStates = new Map();
 const storageSelection = {};
 const equipmentSelection = new Map();
+let requestedRecommendationStar;
 const partyNavigation = document.getElementById('party-navigation');
 let partyTab = new URLSearchParams(location.search).get('tab') === 'storage' ? 'storage' : 'members';
 
@@ -385,6 +387,8 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
     reason && skill.job === m.job && skill.kind !== 'passive');
   const offWeapon = skillAvailability.filter(({ skill, reason }) =>
     !reason && skill.job === m.job && skill.kind !== 'passive' && equippedProficiency(data, m, skill) < 1);
+  const lastTargetStar = journeyTargetStar(data, session.game, session.run?.dungeonId);
+  const targetStar = requestedRecommendationStar === undefined ? lastTargetStar : requestedRecommendationStar;
   function recommendEquipment(prioritizeJobSkills = false, source) {
     recommendationError.textContent = '';
     const focusAfter = () => view.querySelector('[data-recommend-equipment]');
@@ -393,7 +397,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
       if (weighted) {
         const after = structuredClone(session.game);
         const candidate = after.party[index];
-        equipRecommended(data, after, candidate, { prioritizeJobSkills });
+        equipRecommended(data, after, candidate, { prioritizeJobSkills, targetStar });
         const changes = SLOTS.filter(slot => candidate.equip[slot]?.uid !== m.equip[slot]?.uid);
         const priorReasons = new Map(skillAvailability.map(({ skill, reason }) => [skill.id, reason]));
         const changedSkills = skillStatuses(candidate).filter(({ skill, reason }) =>
@@ -410,7 +414,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
           return;
         }
         const blocked = changedSkills.filter(({ reason }) => reason).map(({ skill, reason }) => `${skill.name}（${reason}）`);
-        openRecommendedEquipmentDialog({ data, before, after: candidate, enabled, blocked, source, focusAfter,
+        openRecommendedEquipmentDialog({ data, before, after: candidate, enabled, blocked, source, focusAfter, targetStar,
           onApply: () => {
             updateParty(game => {
               game.party[index] = candidate;
@@ -440,6 +444,16 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
       el('button', { type: 'button', disabled: session.inDungeon || session.readOnly,
         'aria-haspopup': 'dialog', 'data-recommend-equipment': 'true',
         onclick: event => recommendEquipment(false, event.currentTarget) }, 'おまかせ装備')),
+    weighted ? el('label', { class: 'small' }, 'おまかせ装備の対象★ ',
+      el('select', { class: 'select', 'aria-label': 'おまかせ装備の対象★', disabled: session.inDungeon || session.readOnly,
+        onchange: event => {
+          requestedRecommendationStar = event.target.value === '' ? null : Number(event.target.value);
+          showMember(index, 'equipment', null, { scroll: false });
+          view.querySelector('select[aria-label="おまかせ装備の対象★"]')?.focus({preventScroll:true});
+        } },
+        el('option', { value: '', selected: targetStar == null }, 'Lvから推定'),
+        Array.from({length:12},(_,i)=>el('option',{value:String(i+1), selected:targetStar===i+1},
+          '★'+(i+1)+(lastTargetStar===i+1?'（前回の行先）':''))))) : null,
     blockedJobSkills.length ? el('p', { class: 'equipment-warning small' },
       `現在の装備で使えない現職の技能：${blockedJobSkills.map(({ skill, reason }) => `${skill.name}（${reason}）`).join('、')}`) : null,
     offWeapon.length ? el('p', { class: 'small' },

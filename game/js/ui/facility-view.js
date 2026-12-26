@@ -1,3 +1,4 @@
+import { journeyTargetStar, levelTargetStar } from '../destination-star.js';
 import { ALCHEMY_CATEGORIES, ALCHEMY_TIERS, alchemyCategory, alchemyRangeLabel } from '../alchemy-v2.js?v=step9-save-1';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
@@ -16,7 +17,7 @@ import { equipmentBaseRows } from '../equipment-picker-model.js?v=step9-save-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, SLOTS, SLOT_LABEL } from '../character.js?v=step9-save-1';
 import { itemShopView } from './town-shops.js?v=step9-save-1';
-import { brew, brewMaterials, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=step9-save-1';
+import { brew, brewMaterials, brewManaReserve, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=step9-save-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=step9-save-1';
 import { availableStones, starStonePlan, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=auto-1';
@@ -110,6 +111,13 @@ function alchemyV2View(data,g,act,selection){
       return;
     }
     const quote = brewMaterials(data, g, recipe);
+    const band = item.alchemyV2;
+    const journeyStar = journeyTargetStar(data, g);
+    const preferred = journeyStar != null && journeyStar >= band.minStar && journeyStar <= band.maxStar
+      ? journeyStar : Math.max(band.minStar, Math.min(band.maxStar, levelTargetStar(g)));
+    const target = selection.brewReserveStar >= band.minStar && selection.brewReserveStar <= band.maxStar
+      ? selection.brewReserveStar : preferred;
+    const reserve = brewManaReserve(data, g, recipe, target, quote);
     // Only the details change on an item click. The grid, its scrollTop and
     // the clicked/focused button stay intact, including on narrow screens.
     render(detail,
@@ -117,7 +125,15 @@ function alchemyV2View(data,g,act,selection){
       el('p',{class:'shop-description'},item.description),
       el('p',{class:'small muted'},alchemyRangeLabel(item.alchemyV2)),
       ...brewCostRows(data, quote),
-      el('p',{class:'small'},'調合費：'+recipe.gold.toLocaleString()+' G（所持 '+g.gold.toLocaleString()+' G）'),
+      select('強化用魔素を確認する★ ', Array.from({length:band.maxStar-band.minStar+1},(_,i) =>
+        [String(band.minStar+i),'★'+(band.minStar+i)]), value => {
+        selection.brewReserveStar=Number(value); showRecipe(recipe);
+        detail.querySelector('.brew-reserve select')?.focus({preventScroll:true});
+      }, String(target), 'brew-reserve'),
+      reserve ? el('p',{class:reserve.low?'equipment-warning small':'small',role:'status'},
+        `調合後の★${reserve.targetStar}魔素換算：${reserve.available}個（強化用の推奨予備 ${reserve.recommended}個）`,
+        reserve.low ? '。強化用魔素が不足する可能性があります。調合は可能です。' : '') : null,
+      el('p',{class:'small'},'調合費：' +recipe.gold.toLocaleString()+' G（所持 '+g.gold.toLocaleString()+' G）'),
       el('p',{class:'small'},'完成 '+recipe.qty+'個 ／ 所持 '+(g.items[item.id]??0)+'個'),
       btn('調合する',()=>act(game=>brew(data,game,recipe,quote.payment)),!canBrew(data,g,recipe)));
   }

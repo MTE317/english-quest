@@ -850,7 +850,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const chooseBoost = (selected, resourceTargets) => {
       const reasons = { ...entry.targetReasons, ...resourceTargets, ally: entry.allyTargetReasons };
       if ((skill.effect.rules?.trio_items||skill.effect.rules?.civic_items) && !selected.itemId) return showPanel(`${skill.name}の品物`,[
-        el('div',{class:'battle-action-list'},[...entry.itemChoices,...entry.civicItems].map(item=>listChoice(item.name,`×${item.count}`,null,
+        el('div',{class:'battle-action-list'},[...entry.itemChoices,...entry.civicItems].map(item=>listChoice(item.name,`×${item.count}`,data.items.get(item.id)?.effect==='revive_pct'?data.items.get(item.id).description:null,
           ()=>chooseBoost({...selected,itemId:item.id})))),
       ],{back});
       if (entry.optionalClone && selected.consumeClone==null) return showPanel(`${skill.name}の分身`,[

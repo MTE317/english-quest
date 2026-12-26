@@ -1,3 +1,4 @@
+import { expectedSiteBossTuning } from './step8-placement-fixture.js';
 import {readFileSync} from 'node:fs';
 import {installWorldDifficulty} from '../js/world-difficulty.js';
 import {installWorldEconomy} from '../js/world-economy.js';
@@ -47,7 +48,7 @@ test('通年化済み全602階層の編成・報酬は旧CSV取得時と同一',
     const {dungeonId,floor,lastBattleIsBoss:boss}=row;
     const opts={boss,elites:true};
     const a=makeEncounter(current,dungeonId,floor,seededRng(seed),opts);
-    const b=makeEncounter(comparison,dungeonId,floor,seededRng(seed),opts);
+    const b=expectedSiteBossTuning(dungeonId,makeEncounter(comparison,dungeonId,floor,seededRng(seed),opts));
     assert.deepEqual(a,b,dungeonId+':'+floor);
     assert.deepEqual(rollBattleLoot(current,structuredClone(games[0]),dungeonId,floor,a,seededRng(seed)),
       rollBattleLoot(comparison,structuredClone(games[1]),dungeonId,floor,b,seededRng(seed)),dungeonId+':'+floor);

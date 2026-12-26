@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "start",
+    "id": "revive_salts",
+    "price": 300,
+    "maxHp": 171,
+    "fieldHp": 17,
+    "battleHp": 17,
+    "minimumFullHpCost": 600,
+    "minimumFullHpActions": 3,
+    "trioRecognized": true,
+    "civicRecognized": true
+  },
+  {
+    "stage": "start",
+    "id": "hi_revive_salts",
+    "price": 1000,
+    "maxHp": 171,
+    "fieldHp": 51,
+    "battleHp": 51,
+    "minimumFullHpCost": 1150,
+    "minimumFullHpActions": 2,
+    "trioRecognized": false,
+    "civicRecognized": false
+  },
+  {
+    "stage": "start",
+    "id": "life_drop",
+    "price": 5000,
+    "maxHp": 171,
+    "fieldHp": 171,
+    "battleHp": 171,
+    "minimumFullHpCost": 5000,
+    "minimumFullHpActions": 1,
+    "trioRecognized": true,
+    "civicRecognized": true
+  },
+  {
+    "stage": "late",
+    "id": "revive_salts",
+    "price": 300,
+    "maxHp": 3992,
+    "fieldHp": 399,
+    "battleHp": null,
+    "minimumFullHpCost": 3150,
+    "minimumFullHpActions": 11,
+    "trioRecognized": true,
+    "civicRecognized": true
+  },
+  {
+    "stage": "late",
+    "id": "hi_revive_salts",
+    "price": 1000,
+    "maxHp": 3992,
+    "fieldHp": 1198,
+    "battleHp": null,
+    "minimumFullHpCost": 3250,
+    "minimumFullHpActions": 9,
+    "trioRecognized": false,
+    "civicRecognized": false
+  },
+  {
+    "stage": "late",
+    "id": "life_drop",
+    "price": 5000,
+    "maxHp": 3992,
+    "fieldHp": 3992,
+    "battleHp": null,
+    "minimumFullHpCost": 5000,
+    "minimumFullHpActions": 1,
+    "trioRecognized": true,
+    "civicRecognized": true
+  }
+]
