@@ -2,16 +2,16 @@ import {resolveF2} from './f2.js';
 import { equippedUltimateIds, ultimateSlotLimit } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { rankForFacilityLevel } from './facilities.js';
-import { jobMaterials } from './job-materials.js?v=auto-1';
+import { jobMaterials } from './job-materials.js?v=step9-save-1';
 import { arenaJobsActive } from './arena-jobs.js?v=champion-combat-2';
 import { goldJobUnlockActive, rankJobCandidates, rankJobOffering } from './temple.js?v=town-recovery-1';
 import { retuneSkill } from './skill-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';
-import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skill-growth-2';
+import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=step9-save-1';
 import { refreshSkillAvailable, skillRefreshVersion } from './skill-refresh.js';
 // 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
-import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, equipmentRequiredLevel, SLOTS } from './character.js?v=retired-runtime-1';
+import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, equipmentRequiredLevel, SLOTS } from './character.js?v=step9-save-1';
 
 export const GROWTH_FORMULAS = Object.freeze({
   action_capacity: 10, // 通常スキルの枠（スキルの cost の合計。sim の cap_a）
@@ -250,7 +250,7 @@ export function ensureLoadout(data, member) {
   return member.loadout;
 }
 export function capacity(data, member) {
-  if (data.retiredCommonTree) return { actions: 15, passives: 15 };
+  if (data.commonPassivesRetired) return { actions: 15, passives: 15 };
   const m = commonMods(data, member);
   const refresh = skillRefreshVersion(member) ? data.skillRefresh?.capacity : null;
   return {
@@ -326,7 +326,7 @@ export function visibleCommonPassives(data, member) {
   return data.commonTree.filter(node => !isCommonRetired(node) || previous.has(node.id));
 }
 export function commonBlock(data, member, node) {
-  if (data.retiredCommonTree || !node) return 'その共通パッシブはない';
+  if (data.commonPassivesRetired || !node) return 'その共通パッシブはない';
   if (isCommonRetired(node)) return '習得受付終了';
   if ((member.common ?? []).includes(node.id)) return '覚えている';
   if (member.lv < node.level) return `Lv${node.level}から`;
@@ -383,7 +383,7 @@ export function memberMods(data, member) {
       else if (typeof v === 'number') out[k] = (out[k] ?? 0) + v;
     }
   }
-  if (!data.retiredCommonTree) add(out, commonMods(data, member));
+  if (!data.commonPassivesRetired) add(out, commonMods(data, member));
   out.regen = (out.regen ?? 0) + affixSum(member, 'REGEN', data, {includeFixed:false}) / 100;
   if (affixSum(member, 'ENDURE', data, {includeFixed:false}) > 0) out.endure = 1;
   // マスター状態は実績用。装着枠の外から常時能力を加算しない。

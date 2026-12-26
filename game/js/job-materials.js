@@ -2,7 +2,7 @@ import { worldEconomyActive } from './world-economy.js';
 import { manaPlan } from './mana.js?v=auto-1';
 import { samePayment } from './material-payment.js?v=auto-1';
 import { JOB_ARENA_TIERS, arenaJobsActive } from './arena-jobs.js?v=champion-combat-2';
-import { hasVisitedJob } from './ap.js?v=skill-growth-2';
+import { hasVisitedJob } from './ap.js?v=step9-save-1';
 import { manaMaterialId, DROP_REFRESH_MAX_STAR } from './drop-refresh-materials.js?v=gear12-1';
 import { essenceGrade, essenceGradeId, essenceGradeNames } from './essence-grades.js?v=essence-refresh-1';
 

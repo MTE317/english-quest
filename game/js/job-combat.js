@@ -6,16 +6,16 @@ import { playerReactions, canPlayerCover, canPlayerCounter, recordPlayerCounter,
 import {industryBlock,finishIndustryOpportunity} from './industry-skill-refresh.js?v=player-support-1';
 import {soulCondition,finishSoulAction} from './soul-skill-refresh.js';
 import {tacticsCondition, tacticsHealBonus, finishTacticsOpportunity} from './tactics-skill-refresh.js';
-import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js?v=retired-runtime-1';
+import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js?v=step9-save-1';
 import { gardenBeast, gardenMaxHp, gardenRule, gardenValue } from './garden-skill-refresh.js?v=player-support-1';
 import { directStagecraftAttack, stagecraftRule, stagecraftValue, tickStagecraft } from './stagecraft-skill-refresh.js?v=player-reactions-1';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
-import { generatedShieldAmount } from './affix-combat-v2.js?v=retired-runtime-1';
+import { generatedShieldAmount } from './affix-combat-v2.js?v=step9-save-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { skillCuresPetrify } from './skill-cure-targets.js';
 // 職業の技能効果。数値は技能マスタ、蓄積は戦闘オブジェクトへ保存する。
-import { effectiveSkill } from './growth.js?v=retired-runtime-1';
-import { gearDef, maxHp, maxMp } from './character.js?v=retired-runtime-1';
+import { effectiveSkill } from './growth.js?v=step9-save-1';
+import { gearDef, maxHp, maxMp } from './character.js?v=step9-save-1';
 import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
 
 export const masterTags = (skill) => skill?.effect?.tags ?? [];

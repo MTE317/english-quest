@@ -5,8 +5,8 @@ import { installRegion } from './world-expansion.js?v=current-battle-2';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=champion-combat-2';
-import { installChampionArena } from './arena-champions.js?v=champion-combat-2';
-import { installAlchemyV2 } from './alchemy-v2.js?v=expedition-save-1';
+import { installChampionArena } from './arena-champions.js?v=step9-save-1';
+import { installAlchemyV2 } from './alchemy-v2.js?v=step9-save-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
 import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=current-battle-2';
 import { installStar1Encounters } from './world-star1-encounters.js?v=current-battle-2';
@@ -14,11 +14,11 @@ import {installIntroEquipmentTrial} from './intro-equipment-trial.js?v=gear12-1'
 import { validateWeightRules } from './equipment-weight.js?v=gear12-1';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=gear12-1';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=gear12-1';
-import { validateDropRefresh, validateNamedDropBalance, validateBossRushCoverage, snapshotLegacyDropCraft } from './drop-refresh.js?v=alchemy-loot-1';
+import { validateDropRefresh, validateNamedDropBalance, validateBossRushCoverage, snapshotLegacyDropCraft } from './drop-refresh.js?v=step9-save-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=gear12-1';
-import { installDropRefreshIncense } from './drop-refresh-incense.js?v=expedition-save-1';
+import { installDropRefreshIncense } from './drop-refresh-incense.js?v=step9-save-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=gear12-1';
-import { installStartingEquipment } from './starter-equipment.js?v=retired-runtime-1';
+import { installStartingEquipment } from './starter-equipment.js?v=step9-save-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installSkillRefresh } from './skill-refresh.js';
@@ -50,7 +50,7 @@ const EQUIPMENT_TRIAL_FILES = {
 };
 
 // 旧技能は比較用のマスター。全職刷新済みの公開版では取得しない。
-const LEGACY_SKILL_FILES = Object.freeze({ skills: 'skills.csv', skillMigration: 'skill_migration.json', skillRetuning: 'skill_retuning.json' });
+const LEGACY_SKILL_FILES = Object.freeze({ skills: 'skills.csv', skillMigration: 'skill_migration.json', skillRetuning: 'skill_retuning.json', commonTree: 'common_tree.csv' });
 const LEGACY_WORLD_FILES = Object.freeze({ worldRoutes: 'world_routes.json', worldRegion1: 'world_region1.json',
   dungeons: 'dungeons.csv', dungeonFloors: 'dungeon_floors.csv', dropTables: 'drop_tables.csv' });
 const LEGACY_CALENDAR_FILES = Object.freeze({ seasons: 'seasons.csv' });
@@ -136,7 +136,6 @@ const FILES = {
   affixes: 'affixes.csv',
   uniques: 'uniques.csv',
   facilities: 'facilities.csv',
-  commonTree: 'common_tree.csv',
   jobMastery: 'job_mastery.csv',
   jobUnlocks: 'job_unlocks.csv',
   recipes: 'recipes.csv',
@@ -304,9 +303,9 @@ export function buildGameData(raw) {
   }
   installSkillRulebook(data, raw.skillRetuning);
   installSkillRefresh(data, raw.warriorSkillRefresh, raw.basicJobSkillRefresh, raw.earlyAdditionalSkillRefresh, raw.supportAdditionalSkillRefresh, raw.disciplineSkillRefresh, raw.arcanaSkillRefresh, raw.tacticsAdditionalSkillRefresh, raw.seaSteelSkillRefresh, raw.gardenSkillRefresh, raw.soulSkillRefresh, raw.horizonSkillRefresh, raw.stagecraftSkillRefresh, raw.industrySkillRefresh, raw.legendFirstSkillRefresh, raw.sovereignSkillRefresh);
-  // Ver.15 以降は旧ツリーを返還台帳としてだけ使う。旧版の比較用データはそのまま。
+  // Ver.15 以降は共通ツリーそのものを読み込まない。旧比較のみ旧表を利用する。
   if (data.skillRefresh?.version >= 15 && raw.currentSkillCatalogOnly !== false) {
-    data.retiredCommonTree = byId(data.commonTree ?? []);
+    data.commonPassivesRetired = true;
     data.commonTree = [];
   }
   if (raw.currentSkillCatalogOnly) {
@@ -492,8 +491,8 @@ function buildBattleData(raw) {
     ...(raw.seasons ? {seasons: raw.seasons.map((r) => ({ id: r.id, name: r.name, monthInYear: toNumber(r.month_in_year, 1) })).sort((a, b) => a.monthInYear - b.monthInYear)} : {}),
     ...(raw.facilities ? {facilities: raw.facilities.map((r) => ({ id: r.id, name: r.name, role: r.role, maxRank: toNumber(r.max_rank, Infinity) }))} : {}),
   };
-  const growth = raw.commonTree ? {
-    commonTree: raw.commonTree.map((r) => ({ id: r.id, name: r.name, level: toNumber(r.level, 1), points: toNumber(r.points, 1), apToLearn: toNumber(r.ap_to_learn, toNumber(r.points, 1) * 10), kind: r.kind, effect: r.effect })),
+  const growth = raw.jobMastery ? {
+    commonTree: (raw.commonTree ?? []).map((r) => ({ id: r.id, name: r.name, level: toNumber(r.level, 1), points: toNumber(r.points, 1), apToLearn: toNumber(r.ap_to_learn, toNumber(r.points, 1) * 10), kind: r.kind, effect: r.effect })),
     jobMastery: raw.jobMastery.map((r) => ({ job: r.job, condition: r.condition, bonus: r.bonus_all_jobs })),
   } : {};
   return {

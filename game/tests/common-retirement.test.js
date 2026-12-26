@@ -16,7 +16,7 @@ const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const retired = ['vit1','vit2','vit3','str1','mag1','guard','explore','cap1','cap2','mana2'];
 const afterglow = 'V2-black_mage-P10';
 
-test('現行50職の容量は15。旧IDは直接指定しても発動・再購入できず、本人だけに旧価格で返す', () => {
+test('現行50職の容量は15。旧IDは発動・再購入・AP返還されない', () => {
   const game = fresh(), [m, other] = game.party;
   Object.assign(m, { lv: 30, ap: 80, common: [...retired, 'vit1', 'learn', 'mana_afterglow', 'unknown'] });
   other.common = ['guard','mana2'];
@@ -27,69 +27,40 @@ test('現行50職の容量は15。旧IDは直接指定しても発動・再購�
   for (let i=0;i<2;i++) {
     normalizeGame(data,game);
     assert.deepEqual(m.common,[]);
-    assert.deepEqual(game.party.map(p=>p.ap),[210,50,20,20,20,20]);
+    assert.deepEqual(game.party.map(p=>p.ap),[80,20,20,20,20,20]);
   }
-  assert.equal(m.commonPassiveRefund.ap,130);
-  assert.equal(other.commonPassiveRefund.ap,30);
-  assert.equal(game.party[2].commonPassiveRefund,undefined);
+  assert.equal(m.commonPassiveRefund,undefined);
+  assert.equal(other.commonPassiveRefund,undefined);
 });
 
-test('町で返還の保存に失敗したら旧状態を保ち、再試行後は古いIDが混じっても重複しない', () => {
+test('現行AP残高は町で再読込しても返還・加算しない', () => {
   const game=fresh(),storage=new MemoryStorage(),open=()=>new GameSession({storage});
   game.party[0].common=['vit2','mana2'];
-  const session=open();
-  assert.ok(session.startNew(game));
-  const write=storage.setItem;
-  storage.setItem=()=>{throw Error('容量不足');};
-  assert.throws(()=>normalizeSessionGame(data,session),/保存/);
-  assert.equal(session.game.party[0].ap,20);
-  assert.deepEqual(session.game.party[0].common,['vit2','mana2']);
-  storage.setItem=write;
+  const session=open();assert.ok(session.startNew(game));
   normalizeSessionGame(data,session);
-  const again=open();
-  assert.equal(again.game.party[0].ap,50);
-  again.game.party[0].common=['vit2','mana2'];
-  normalizeSessionGame(data,again);
-  assert.equal(again.game.party[0].ap,50);
-  assert.deepEqual(again.game.party[0].common,[]);
+  assert.equal(session.game.party[0].ap,20);
+  assert.deepEqual(session.game.party[0].common,[]);
+  assert.ok(session.save());
+  const again=open();normalizeSessionGame(data,again);
+  assert.equal(again.game.party[0].ap,20);
 });
 
-test('旧ポイント使用分と未使用分を分離する。再読込・全滅でも返還は一度だけ', () => {
-  const storage = new MemoryStorage(), open = () => new GameSession({storage});
-  const game = fresh(), m = game.party[0];
+test('旧AP形式は変換せず、現行の遠征・全滅では育成済みAPを維持する', () => {
+  const game=fresh(),m=game.party[0];
   Object.assign(m,{apVersion:0,ap:{warrior:7},lv:5,common:['vit1','cap1']});
-  normalizeGame(data,game);
-  assert.equal(m.ap,47); // 7 + 未使用1pt + 旧購入額30
-  const session=open(), expedition=fresh();
-  expedition.party[0].ap=47;
-  session.startNew(expedition);
+  const before=structuredClone(game);
+  assert.throws(()=>normalizeGame(data,game),/現行v5の進行形式/);
+  assert.deepEqual(game,before);
+  const storage=new MemoryStorage(),session=new GameSession({storage});
+  session.startNew(fresh());
   startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:21});
   startNextBattle(data,session);
-  for (const g of [session.game,session.run.snapshot]) {
-    g.party[0].common=['vit2','cap2'];
-    g.party[0].hp=99999;
-    g.party[1].common=['vit1'];
-    g.party[1].hp=0;
-  }
-  session.game.party[0].ap+=12;
-  assert.ok(session.save());
-  const resumed=open();
+  session.game.party[0].ap+=12;assert.ok(session.save());
+  const resumed=new GameSession({storage});
   normalizeSessionGame(data,resumed);
-  assert.equal(resumed.game.party[0].ap,89);
-  assert.equal(resumed.run.snapshot.party[0].ap,77);
-  for (const g of [resumed.game,resumed.run.snapshot]) {
-    assert.equal(g.party[0].hp,maxHp(data,g.party[0]));
-    assert.equal(g.party[1].hp,0);
-    assert.deepEqual(g.party[0].common,[]);
-  }
-  assert.ok(resumed.save());
-  const again=open();
-  normalizeSessionGame(data,again);
-  again.wipe(g=>normalizeGame(data,g));
-  const town=open();
-  normalizeSessionGame(data,town);
-  assert.equal(town.game.party[0].ap,89);
-  assert.equal(town.game.party[1].ap,30);
+  assert.equal(resumed.game.party[0].ap,32);assert.equal(resumed.run.snapshot.party[0].ap,20);
+  resumed.wipe(g=>normalizeGame(data,g));
+  assert.equal(new GameSession({storage}).game.party[0].ap,32);
 });
 
 test('16から15への変更で超えた技能だけを外し、強化Lv・奥義・習得を保持する', () => {
@@ -107,8 +78,8 @@ test('16から15への変更で超えた技能だけを外し、強化Lv・奥�
   assert.deepEqual(m.loadout,{actions:actions.slice(0,-1),passives:passives.slice(0,-1),ultimate});
   assert.deepEqual(m.learned,[...actions,...passives,...ultimate]);
   assert.equal(m.skillLevels[passives.at(-1)],3);
-  assert.equal(m.ap,60);
-  assert.deepEqual(m.commonPassiveRefund.removed,[actions.at(-1),passives.at(-1)].map(id=>data.skills.get(id).name));
+  assert.equal(m.ap,20);
+  assert.equal(m.commonPassiveRefund,undefined);
 });
 
 test('魔力の余韻は黒魔道士で習得し、継承・装着して生存した勝者だけが5%回復する', () => {

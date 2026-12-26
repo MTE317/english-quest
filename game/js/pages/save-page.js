@@ -1,9 +1,10 @@
+import { canResumePublicRun } from '../ui/current-run-view.js?v=step9-ui-2';
 import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=expedition-save-1';
+import { normalizeSessionGame } from '../game-state.js?v=step9-save-1';
 // セーブの確認と通常画面への移動。仮戦闘・仮の報酬付与は廃止。
-import { GameSession, isRetiredTrialRun } from '../save.js?v=expedition-save-1';
+import { GameSession } from '../save.js?v=step9-save-1';
 import { LearningStore, isDebugPage } from '../storage.js?v=step7-safe-learning-1';
-import { loadGameData } from '../gamedata.js?v=step7-load-1';
+import { loadGameData } from '../gamedata.js?v=step9-save-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const view = document.getElementById('view');
@@ -12,6 +13,7 @@ const learning = new LearningStore();
 if (isDebugPage()) { const back=document.getElementById('save-back'); back.href='debug.html'; back.textContent='← 開発用メニュー'; }
 
 let data;
+let progressError = null;
 
 const fmt = (ms) => (ms ? new Date(ms).toLocaleString('ja-JP') : '—');
 
@@ -50,22 +52,11 @@ function draw() {
     parts.push(el('div', { class: 'muted small' }, `前回の全滅：${w.dungeonId ?? '挑戦'}（${fmt(w.at)}）`));
   }
 
-  if (!session.inDungeon) {
+  if (progressError) {
+    parts.push(el('p', {class:'error'}, progressError));
+  } else if (!session.inDungeon) {
     parts.push(el('a', { class: 'btn primary', href: 'index.html' }, '町へ'));
-  } else if (isRetiredTrialRun(session.run)) {
-    const error = el('p', { class: 'error small', role: 'alert', hidden: true });
-    parts.push(
-      el('p', {}, '廃止された仮戦闘が残っています。取り消すと開始直前のゲーム進行に戻り、学習記録は維持されます。'),
-      el('button', { class: 'primary', disabled: session.readOnly, onclick: () => {
-        if (!confirm('仮戦闘を取り消して、開始直前の状態に戻りますか？')) return;
-        try {
-          session.rollbackRun(town => normalizeGame(data, town));
-          draw();
-        } catch (e) { error.textContent = e.message; error.hidden = false; }
-      } }, '仮戦闘を取り消す'),
-      error,
-    );
-  } else if (session.run.training || (!session.run.challenge && !session.run.backpack)) {
+  } else if (!canResumePublicRun(session.run)) {
     parts.push(el('p', {class:'error'}, 'この旧遠征は再開できません。セーブの中身を確認し、必要なら学習記録を残してセーブを消してください。'));
   } else {
     parts.push(el('a', { class: 'btn', href: session.run.challenge ? 'challenge.html' : 'dungeon.html' }, '冒険を再開'));
@@ -81,7 +72,7 @@ function draw() {
       el('div', { class: 'muted small' }, `大きさ：${session.store.byteSize()}文字`),
       el('button', {
         class: 'ghost error',
-        onclick: () => { if (confirm('セーブを消します（学習記録は消えません）。よろしいですか？')) { if (!session.deleteSave()) alert('セーブを消せませんでした。学習記録と元のセーブを保持しています。'); draw(); } },
+        onclick: () => { if (confirm('セーブを消します（学習記録は消えません）。よろしいですか？')) { if (!session.deleteSave()) alert('セーブを消せませんでした。学習記録と元のセーブを保持しています。'); else progressError = null; draw(); } },
       }, 'セーブを消す'),
     ),
   );
@@ -91,10 +82,11 @@ function draw() {
 (async () => {
   try {
     data = await loadGameData();
-    // 廃止・無効遠征は確認するだけで書き換えない。削除や取消は明示操作で保存する。
+    // 廃止・無効遠征は確認するだけで書き換えない。削除は明示操作で保存する。
     const run = session.run;
-    if (session.game && !session.readOnly && (!run || (run.challenge || run.backpack) && !run.training && !isRetiredTrialRun(run))) {
-      normalizeSessionGame(data, session); session.save();
+    if (session.game && !session.readOnly && (!run || canResumePublicRun(run))) {
+      try { normalizeSessionGame(data, session); session.save(); }
+      catch (error) { progressError = error.message; }
     }
     draw();
   } catch (e) {

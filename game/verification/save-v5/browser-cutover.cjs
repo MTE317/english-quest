@@ -270,25 +270,37 @@ async function checkMemberNavigation(page) {
       await page.getByRole('link',{name:'町へ',exact:true}).waitFor();
       assert.equal(await page.getByRole('button',{name:/ダンジョンに入る（仮）|戦闘を始める（仮）/}).count(),0);
       const town=await state();
-      await page.evaluate(async()=>{
-        const {GameSession}=await import(new URL('js/save.js?v=current-cleanup-1',location.href).href);
-        const s=new GameSession();
-        s.enterDungeon({dungeonId:'trial_dungeon',stoneId:null});
-        s.game.gold+=1000;s.game.party[0].xp+=30;s.game.storage.materials.trial_mat=1;
-        s.setBattle({turn:1,enemyHp:30});s.save();
-      });
-      const mock=await state();
-      await page.goto(base+'/game/dungeon.html');
-      await page.waitForURL('**/game/save.html');
-      const cancel=page.getByRole('button',{name:'仮戦闘を取り消す'});
-      await cancel.waitFor();
-      assert.deepEqual(await state(),mock);
+      let mock;
+      for (const legacyRun of [
+        {dungeonId:'trial_dungeon',stoneId:null},
+        {dungeonId:'mossy_cave',stoneId:'00',backpack:{gear:[],materials:{}}},
+      ]) {
+        await page.evaluate(async ({town,legacyRun,key})=>{
+          localStorage.setItem(key,JSON.stringify(town));
+          const {GameSession}=await import(new URL('js/save.js?v=current-cleanup-1',location.href).href);
+          const s=new GameSession();
+          s.enterDungeon(legacyRun);
+          s.game.gold+=1000;s.game.party[0].xp+=30;s.game.storage.materials.trial_mat=1;
+          s.setBattle({turn:1,enemyHp:30});s.save();
+        },{town,legacyRun,key});
+        mock=await state();
+        await page.goto(base+'/game/dungeon.html');
+        await page.waitForURL('**/game/save.html');
+        await page.getByText(/この旧遠征は再開できません/).waitFor();
+        assert.equal(await page.getByRole('button',{name:'仮戦闘を取り消す'}).count(),0);
+        assert.equal(await page.getByRole('link',{name:'冒険を再開'}).count(),0);
+        assert.deepEqual(await state(),mock);
+      }
+      await page.getByText('ゲーム進行の初期化',{exact:true}).click();
+      const reset=page.getByRole('button',{name:'セーブを消す',exact:true});
       acceptDialogs=false;
-      await cancel.click();
+      await reset.click();
       assert.deepEqual(await state(),mock);
       acceptDialogs=true;
-      await cancel.click();
-      await page.getByRole('link',{name:'町へ',exact:true}).waitFor();
+      await reset.click();
+      await page.getByRole('link',{name:'パーティーを作ってはじめる'}).click();
+      await page.getByRole('button',{name:'この6人で冒険をはじめる'}).click();
+      await page.waitForURL('**/game/index.html');
       const restored=await state();
       assert.equal(restored.run,null);assert.equal(restored.game.gold,town.game.gold);
       assert.deepEqual(restored.game.party,town.game.party);
@@ -403,7 +415,7 @@ async function checkMemberNavigation(page) {
       assert.equal(upgraded.ap,0);
       assert.equal(upgraded.skillLevels['V2-warrior-A01'],2);
       assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),learning);
-      // Simulate a pre-retirement v5 save. View the receipt and check persistence.
+      // 廃止済み共通スキルが残っていてもAPを返還せず、履歴UIを表示しない。
       await page.evaluate(async () => {
         const { GameSession } = await import('./js/save.js?v=current-cleanup-1');
         const session = new GameSession();
@@ -412,12 +424,11 @@ async function checkMemberNavigation(page) {
       });
       await page.reload();
       await warrior.waitFor();
-      await page.getByText('旧スキルのAP返還履歴（50AP）', {exact:true}).click();
-      await page.getByText(/通常とパッシブの容量は各15/).waitFor();
-      assert.equal((await state()).game.party[0].ap, 50);
+      assert.equal(await page.getByText(/旧スキルのAP返還履歴/).count(),0);
+      assert.equal((await state()).game.party[0].ap, 0);
       assert.deepEqual((await state()).game.party[0].common, []);
       const skillDetails = await checkAllJobDetails(page, warrior, state);
-      assert.equal((await state()).game.party[0].ap, 50);
+      assert.equal((await state()).game.party[0].ap, 0);
       await checkLearningFlow(page, warrior, state, width);
       assert.deepEqual(errors,[]);
       console.log(JSON.stringify({width,skillDetails,learningFlow:'pass',currentOnly:'pass',skillUpgrade:'pass',learning:'preserved',journal:'preserved',retiredMockCombat:'pass',errors}));

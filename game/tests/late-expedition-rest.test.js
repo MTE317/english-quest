@@ -65,49 +65,26 @@ test('全7旧休息地点でも新旧遠征とも自動回復・無料帰還を�
   }
 });
 
-test('既に休息済みのv5帰還ポイントは回復を取り消さず羽による帰還に移行する', () => {
+test('旧休息地点の遠征は変換せず、原本を保持して初期化できる', () => {
   const {s,storage} = setup('45',3,true);
-  win(s);
-  s.updateRun((r,g)=>{
-    r.state='return_point';
-    g.party[0].hp=Math.min(maxHp(data,g.party[0]),g.party[0].hp+100);
-    g.party[0].mp=Math.min(maxMp(data,g.party[0]),g.party[0].mp+10);
-    g.items.return_feather=2;
-  });
-  const site=s.run.dungeonId, party=structuredClone(s.game.party), carried=structuredClone(s.run.backpack);
-  const restored=new GameSession({storage});
-  normalizeSessionGame(data,restored);
-  assert.equal(restored.run.state,'ready');
-  assert.equal(restored.run.lateRestVersion,undefined);
-  assert.deepEqual(restored.game.party,party);
-  assert.deepEqual(restored.run.backpack,carried);
-  assert.deepEqual(new GameSession({storage}).run,restored.run);
-  assert.throws(()=>returnToTown(data,restored),/踏破後/);
-  returnToTown(data,restored,'return_feather');
-  assert.equal(restored.run,null);
-  assert.equal(restored.game.items.return_feather,1);
-  assert.ok(!restored.game.cleared?.[site]);
-  for(const {uid} of carried.gear) assert.equal(restored.game.storage.gear.filter(x=>x.uid===uid).length,1);
+  win(s);s.updateRun(r=>{r.state='return_point';});
+  const restored=new GameSession({storage}),before=structuredClone(restored.state);
+  assert.throws(()=>normalizeSessionGame(data,restored),/休息のある旧遠征/);
+  assert.deepEqual(restored.state,before);assert.equal(restored.save(),false);
+  assert.deepEqual(new GameSession({storage}).state,before);
+  assert.ok(restored.deleteSave());assert.equal(new GameSession({storage}).hasSave,false);
 });
 
-test('旧休息後の保留戦利品・戦闘中のセーブは消失・重複しない', () => {
-  const {s,storage} = setup('45',3,true);
-  const battle = structuredClone(s.run.battle);
-  s.save();
-  const resumed=new GameSession({storage});
-  normalizeSessionGame(data,resumed);
-  assert.deepEqual(resumed.run.battle,battle);
-  win(resumed);
-  resumed.updateRun(r=>{
-    r.state='loot'; r.afterLoot='return_point';
-    r.pendingLoot=[{type:'material',id:'enchant_powder',count:3}];
-  });
-  const reloaded=new GameSession({storage});
-  normalizeSessionGame(data,reloaded);
+test('現行の休息なし遠征は戦闘中・保留戦利品から再開し、二重取得しない', () => {
+  const {s,storage} = setup('45',3);
+  const battle=structuredClone(s.run.battle);s.save();
+  const resumed=new GameSession({storage});normalizeSessionGame(data,resumed);
+  assert.deepEqual(resumed.run.battle,battle);win(resumed);
+  resumed.updateRun(r=>{r.state='loot';r.afterLoot='ready';r.pendingLoot=[{type:'material',id:'enchant_powder',count:3}];});
+  const reloaded=new GameSession({storage});normalizeSessionGame(data,reloaded);
   const before=reloaded.run.backpack.materials.enchant_powder??0;
-  flushPendingLoot(data,reloaded); flushPendingLoot(data,reloaded);
-  assert.equal(reloaded.run.state,'ready');
-  assert.equal(reloaded.run.backpack.materials.enchant_powder,before+3);
+  flushPendingLoot(data,reloaded);flushPendingLoot(data,reloaded);
+  assert.equal(reloaded.run.state,'ready');assert.equal(reloaded.run.backpack.materials.enchant_powder,before+3);
   assert.throws(()=>returnToTown(data,reloaded),/踏破後/);
 });
 

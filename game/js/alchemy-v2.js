@@ -81,96 +81,9 @@ export function installAlchemyV2(data){
  return data;
 }
 
-// v5の所持品のみ町で一度精算。遠征中の写しや戦闘結果は変えない。
-const formerGold=[600,1200,2400,3600,6000,7500,10500,15000,21000,30000,40000,50000];
-const formerShared = new Set(['element_guard','status_guard','reward_powder','monster_lure']);
-function reachedAlchemyGrade(data,game){
- const visited=new Set(game.worldJourney?.visited??[]);
- const nodes=(data.worldRoutes?.nodes??[]).filter(n=>visited.has(n.key)||game.cleared?.[n.id]>0);
- const star=Math.max(1,...nodes.map(n=>n.rank??1));
- return ALCHEMY_TIERS.find(t=>alchemyApplies(t,Math.min(star,data.balance?.alchemy_v2?.maxStar??12)))?.grade??1;
-}
-function retiredAlchemyItem(id,sharedGrade=1){
- if(formerShared.has(id))return {to:id+'_g'+sharedGrade};
- const oldShared=/^(eres_[a-z]+|sres_[a-z]+|reward_powder|monster_lure)_(\d+)$/.exec(id);
- if(oldShared){
-  const family=oldShared[1].startsWith('eres_')?'element_guard':oldShared[1].startsWith('sres_')?'status_guard':oldShared[1];
-  const tier=ALCHEMY_TIERS.find(t=>alchemyApplies(t,Number(oldShared[2])));
-  return tier?{to:family+'_g'+tier.grade}:null;
- }
- let m=/^(search_precise|search|reward_essence|reward_gold|bounty_lure)_(\d+)$/.exec(id);
- if(m){const tier=ALCHEMY_TIERS.find(t=>alchemyApplies(t,Number(m[2])));return tier?{to:m[1]+'_g'+tier.grade}:null;}
- m=/^(buff_[a-z]+|debuff_[a-z]+|attack_(?:single|aoe)_[a-z]+|reward_(?:mana|stone))_(\d+)$/.exec(id);
- if(m&&formerGold[Number(m[2])-1])return {gold:Math.floor(formerGold[Number(m[2])-1]/(m[1].startsWith('attack_')?3:2))};
- return null;
-}
-// v5の出発記録は、所持品とは独立に正規化する。以前の耐性2枠または
-// 戦闘3枠＋報酬・遭遇の記録は、戦闘枠を優先して共通3枠に収める。
+// 出発設定は現行の共通3枠だけを読み込む。旧設定の組替えや返金は行わない。
 export function previousIncensePlan(last){
- if(last?.slots)return last.slots;
- const plan={};
- const put=choice=>{
-  const slot=INCENSE_SLOTS.find(key=>!plan[key]);
-  if(slot&&choice)plan[slot]=typeof choice==='string'?{id:choice}:choice;
- };
- for(const key of INCENSE_SLOTS){
-  const choice=last?.resistance?.[key];
-  if(choice)plan[key]=typeof choice==='string'?{id:choice}:choice;
- }
- for(const key of ['element','status'])put(last?.resistance?.[key]);
- for(const [id,target] of [[last?.alchemy?.rewardId,last?.alchemy?.searchTarget],[last?.alchemy?.encounterId,undefined]]){
-  if(id)put({id,...(target===undefined?{}:{target})});
- }
- return plan;
-}
-const formerStatusTargets={dot:'継続ダメージ',lock:'行動を封じる',limit:'行動を制限',weak:'弱体化'};
-function currentDeparturePlan(data,game){
- const last=game.worldJourney?.lastDeparture;
- if(!data.alchemyConsolidated||!last||(!last.slots&&!last.resistance&&!last.alchemy))return null;
- const grade=reachedAlchemyGrade(data,game),plan={};
- const previous=previousIncensePlan(last);
- for(const key of INCENSE_SLOTS){
-  const raw=previous[key],choice=typeof raw==='string'?{id:raw}:raw;
-  if(!choice?.id)continue;
-  if(data.items.get(choice.id)?.alchemyV2){plan[key]=choice;continue;}
-  const retired=retiredAlchemyItem(choice.id,grade);
-  if(!retired?.to||!data.items.get(retired.to)?.alchemyV2)continue;
-  const element=/^eres_([a-z]+)_\d+$/.exec(choice.id);
-  const status=/^sres_([a-z]+)_\d+$/.exec(choice.id);
-  if(status&&!formerStatusTargets[status[1]])continue;
-  const target=element?.[1]??formerStatusTargets[status?.[1]]??choice.target;
-  plan[key]={id:retired.to,...(target===undefined?{}:{target})};
- }
- return last.slots&&JSON.stringify(last.slots)===JSON.stringify(plan)?null:plan;
-}
-export const hasRetiredAlchemyItems=(data,game)=>data.alchemyConsolidated===true&&Object.entries(game.items??{}).some(([id,n])=>
- !data.items.has(id)&&Number.isSafeInteger(n)&&n>0&&retiredAlchemyItem(id));
-export const needsAlchemySettlement=(data,game)=>hasRetiredAlchemyItems(data,game)||currentDeparturePlan(data,game)!==null;
-export function settleRetiredAlchemy(data,game){
- if(!data.alchemyConsolidated)return;
- const plan=currentDeparturePlan(data,game);
- if(plan!==null){
-  const departure=game.worldJourney.lastDeparture;
-  departure.slots=plan;
-  delete departure.alchemy;
-  delete departure.resistance;
- }
- if(!hasRetiredAlchemyItems(data,game))return;
- const sharedGrade=reachedAlchemyGrade(data,game);
- let converted=0,gold=0;
- for(const [id,n] of Object.entries(game.items)){
-  if(data.items.has(id))continue;
-  const old=retiredAlchemyItem(id,sharedGrade);
-  if(!old||!Number.isSafeInteger(n)||n<1)continue;
-  if(old.to&&data.items.has(old.to)){game.items[old.to]=(game.items[old.to]??0)+n;converted+=n;}
-  else if(old.gold)gold+=old.gold*n;
-  else continue;
-  delete game.items[id];
- }
- if(!converted&&!gold)return;
- game.gold+=gold;
- game.notices??=[];
- game.notices.push('調合の整理：お香'+converted+'個を新しい種類に統合し、廃止品の調合費相当'+gold.toLocaleString()+'Gを返還しました。');
+ return last?.slots ?? {};
 }
 
 export function alchemyGuardTargets(data,item){

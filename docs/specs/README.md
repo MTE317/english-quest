@@ -1,6 +1,6 @@
 # English Quest 現行仕様索引
 
-現行仕様の要約と今回の整理範囲は [現行リリース仕様](current-release.md)（#866反映済みmainを基準）を参照。現在の取得方式は[戦闘報酬](drop-rewards.md)、神殿の料金は[町と職](town-facilities-11.md)を正本とする。[旧セーブ処理の棚卸し](current-rules-save-audit.md)と[2026-12-08の記録](../verification/current-spec-audit-20261208.md)は時点付きの履歴。
+現行仕様の要約と今回の整理範囲は [現行リリース仕様](current-release.md)（STEP9-1の保存整理・STEP9-2の旧画面削除を含む）を参照。現在の取得方式は[戦闘報酬](drop-rewards.md)、神殿の料金は[町と職](town-facilities-11.md)を正本とする。[旧セーブ処理の棚卸し](current-rules-save-audit.md)と[2026-12-08の記録](../verification/current-spec-audit-20261208.md)は時点付きの履歴。
 
 ## 現行仕様
 

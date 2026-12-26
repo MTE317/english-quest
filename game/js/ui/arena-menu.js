@@ -1,7 +1,7 @@
 import {el} from '../dom.js?v=skill-growth-2';
 import {sectionTabs} from './section-tabs.js?v=facility-tabs-1';
 import {JOB_ARENA_TIERS,JOB_ARENA_NAME,arenaCleared,inheritanceCanChallenge,arenaGateStatus} from '../arena-jobs.js?v=champion-combat-2';
-import {CHAMPION_TIERS,championCleared,championCanChallenge} from '../arena-champions.js?v=champion-combat-2';
+import {CHAMPION_TIERS,championCleared,championCanChallenge} from '../arena-champions.js?v=step9-save-1';
 
 export function arenaMenu({data,game,active='jobs',disabled=false,onSelect,onStart}){
   const champion=active==='champion',tiers=champion?CHAMPION_TIERS:JOB_ARENA_TIERS;

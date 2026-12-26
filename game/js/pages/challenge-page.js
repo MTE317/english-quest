@@ -1,30 +1,30 @@
 import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
 import {activeEnemyConceptRevision,applyEnemyConcepts} from '../enemy-concepts.js';
 import {pinEnemyActionCounts,enemyActionDataForRun} from '../enemy-action-order.js';
-import {horizonAllowance} from '../horizon-skill-refresh.js?v=retired-runtime-1';
+import {horizonAllowance} from '../horizon-skill-refresh.js?v=step9-save-1';
 import {assertExpeditionWeight} from '../equipment-weight.js?v=gear12-1';
 import {activeOnHitStacking} from '../on-hit-status.js?v=status-after-mnd-1';
-import {recoverTownParty} from '../town-recovery.js?v=retired-runtime-1';
-import {loadGameData} from '../gamedata.js?v=step7-load-1';
+import {recoverTownParty} from '../town-recovery.js?v=step9-save-1';
+import {loadGameData} from '../gamedata.js?v=step9-save-1';
 import {loadJson} from '../data.js?v=skill-growth-2';
 import {loadWordCatalog} from '../learning-catalog.js?v=step7-word-only-1';
 import {Scheduler} from '../srs.js?v=adventure-learning-1';
 import {LearningStore} from '../storage.js?v=step7-safe-learning-1';
-import {GameSession} from '../save.js?v=expedition-save-1';
-import {normalizeSessionGame} from '../game-state.js?v=expedition-save-1';
-import {createBattle,makeEnemy,finishBattle} from '../battle.js?v=expedition-save-1';
-import {partyCanAct} from '../character.js?v=retired-runtime-1';
+import {GameSession} from '../save.js?v=step9-save-1';
+import {normalizeSessionGame} from '../game-state.js?v=step9-save-1';
+import {createBattle,makeEnemy,finishBattle} from '../battle.js?v=step9-save-1';
+import {partyCanAct} from '../character.js?v=step9-save-1';
 import {arenaReviewWords} from '../study.js?v=retired-runtime-1';
-import {createBattleView} from '../ui/battle-view.js?v=step7-checkpoint-1';
+import {createBattleView} from '../ui/battle-view.js?v=step9-save-1';
 import {el,render} from '../dom.js?v=skill-growth-2';
 import {setSceneMusic} from '../battle-music.js?v=regional-battle-1';
 import {installGameShell} from '../ui/game-shell.js?v=town-nav-1';
 import {recordMonsterDefeats} from '../monster-knowledge.js?v=observed-actions-1';
 import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_NAME,INHERITANCE_GATE_VERSION,inheritanceCanChallenge,settleJobArenaVictory,newlyAvailableArenaTiers} from '../arena-jobs.js?v=champion-combat-2';
 
-import {CHAMPION_ARENA_VERSION,championTier,championCanChallenge,settleChampionVictory,activeArenaTier,arenaRunAction} from '../arena-champions.js?v=champion-combat-2';
-import {arenaMenu} from '../ui/arena-menu.js?v=champion-combat-2';
-import {enableArenaFlee,settleArenaFlee} from '../arena-retreat.js';
+import {CHAMPION_ARENA_VERSION,championTier,championCanChallenge,settleChampionVictory,activeArenaTier} from '../arena-champions.js?v=step9-save-1';
+import {arenaMenu} from '../ui/arena-menu.js?v=step9-save-1';
+import {settleArenaFlee} from '../arena-retreat.js';
 
 const view=document.getElementById('view');
 const session=new GameSession({storage:safeStorage()});
@@ -134,18 +134,7 @@ function draw(){
   const [gd,learning,srs]=await Promise.all([loadGameData(),loadWordCatalog(),loadJson('srs.json')]);
   data=gd;lex=learning.lexicon;scheduler=new Scheduler(srs.data);
   if(session.game&&!session.readOnly){
-    const migration=arenaRunAction(session.run);
-    if(migration==='rollback'){
-      session.rollbackRun(game=>recoverTownParty(data,game));message='闘技場のリニューアルに伴い、挑戦前の状態に戻りました。';
-    }else if(migration==='settle-battle'){
-      // 保存済みの旧ボス勝利は破棄しない。新ボス図鑑とは別の旧IDで記録し、通常どおり解放を精算する。
-      session.endBattle((game,run)=>{
-        finishBattle(data,game,run.battle);
-        recordMonsterDefeats(game,run.battle.enemies);
-      });
-    }
-    enableArenaFlee(session.run);
     normalizeSessionGame(data,session);session.save();
   }
   draw();
-})().catch(error=>render(view,el('p',{class:'error'},error.message)));
+})().catch(error=>render(view,el('p',{class:'error'},error.message),session.loadStatus==='unsupported'?el('a',{class:'btn',href:'save.html'},'セーブ管理へ'):null));

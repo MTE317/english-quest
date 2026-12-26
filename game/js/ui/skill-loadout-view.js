@@ -1,13 +1,13 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { actionSkills, ultimateSkills, capacity, usedCapacity, effectiveSkill, learnedSkillLevel,
-  skillMaxLevel, skillWeaponBlock } from '../growth.js?v=retired-runtime-1';
+  skillMaxLevel, skillWeaponBlock } from '../growth.js?v=step9-save-1';
 import { refreshSkillAvailable } from '../skill-refresh.js';
-import { skillMp } from '../battle.js?v=expedition-save-1';
+import { skillMp } from '../battle.js?v=step9-save-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
-import { moveSkill, replaceSkills, saveLoadout } from '../skill-loadout.js?v=retired-runtime-1';
-import { skillCategory, skillLoadoutKind, equippedSkillIds, skillWeaponText } from './skill-presentation.js?v=retired-runtime-1';
-import { skillIcon } from './skill-icons.js?v=retired-runtime-1';
+import { moveSkill, replaceSkills, saveLoadout } from '../skill-loadout.js?v=step9-save-1';
+import { skillCategory, skillLoadoutKind, equippedSkillIds, skillWeaponText } from './skill-presentation.js?v=step9-save-1';
+import { skillIcon } from './skill-icons.js?v=step9-save-1';
 
 const kinds = { actions: 'アクティブ', passives: 'パッシブ', ultimate: '奥義' };
 const cost = s => s.isFinal ? 1 : s.cost;
