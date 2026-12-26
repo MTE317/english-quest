@@ -24,6 +24,15 @@ test('全★・全銘柄・全7等級の基礎値は毎段階必ず1項目以上
     }
     assert.ok(defs.size);
     for(const def of defs.values()){
+      const minted=dropRefreshPreview(data,def,profile);
+      assert.equal(minted.introEquipmentTrial,1,def.id+' current profile');
+      if(def.slot!=='weapon'){
+        for(const enh of [0,10]){
+          const low=performance({...minted,enh}).base;
+          const high=performance({...minted,enh,rarity:'origin',dropRarityFill:data.balance.loot_refresh.rarityFirst.gapFill.at(-1)}).base;
+          for(const [k,v] of Object.entries(low))assert.ok(v>0?high[k]>v:high[k]===v,def.id+' '+k+' rarity +'+enh);
+        }
+      }
       let lower=[];
       for(const fill of data.balance.loot_refresh.rarityFirst.gapFill.slice(def.unique?2:0)){
         const gear={...dropRefreshPreview(data,def,profile),dropRarityFill:fill};
@@ -51,12 +60,12 @@ test('全★・全銘柄・全7等級の基礎値は毎段階必ず1項目以上
   }
 });
 
-test('旧比較表にない中装HP/MP・軽装HPは強化対象。未強化・基礎0・既存の正常な増分は維持',()=>{
+test('現行表の中装HP/MP・軽装HPと主能力を同時に強化する。未強化・基礎0を維持',()=>{
   const medium=preview('medium_body_t2'), light=preview('light_body_t2'), heavy=preview('heavy_body_t2');
   assert.deepEqual(performance(medium).base,{def:7,res:7,hp:5,mp:1});
   assert.deepEqual(performance(light).base,{def:4,res:8,hp:3,mp:2});
-  assert.deepEqual(performance({...medium,enh:10}).base,{def:12,res:12,hp:8,mp:2});
-  assert.deepEqual(performance({...light,enh:10}).base,{def:7,res:15,hp:5,mp:4});
+  assert.deepEqual(performance({...medium,enh:10}).base,{def:13,res:11,hp:8,mp:2});
+  assert.deepEqual(performance({...light,enh:10}).base,{def:7,res:16,hp:5,mp:4});
   assert.deepEqual(performance({...heavy,enh:10}).base,{def:16,res:8,hp:15,mp:0});
   const ring=preview('ring_t2');
   assert.equal(performance(ring).base.str,4);

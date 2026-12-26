@@ -47,7 +47,7 @@ test('release config stays off; only fresh opt-in save starts with #506 weight; 
   assert.equal(s.run.equipmentWeightGeneration,1);
   assert.throws(()=>normalizeGame({...data,introEquipmentTrial:{...data.introEquipmentTrial,enabled:false}},structuredClone(preview)),/試遊設定/);
 });
-test('actual ordinary pools and named Well reward use #507 only on both scoped routes, not other ★1 routes',()=>{
+test('all ★1 routes use the same enabled equipment cohort; disabled profiles remain disabled',()=>{
   const pool=dropRefreshPool(data,1).flatMap(r=>r.defs).filter(d=>['weapon','shield','head','body','arm'].includes(d.slot));
   const actual=sample('map1_grassland');
   assert.equal(pool.length,76);assert(pool.every(d=>data.introEquipmentTrial.rows.has(d.id)));
@@ -63,7 +63,7 @@ test('actual ordinary pools and named Well reward use #507 only on both scoped r
   assert.equal(sample('map1_well',[boss]).get('u_well_maul').introEquipmentTrial,1);
   const bounty={monsterId:'map1_bounty_almiraj',bounty:true};
   assert.equal(sample('map1_grassland',[bounty]).get('u_bounty_almiraj_new').introEquipmentTrial,1);
-  assert([...sample('map1_woods').values()].every(g=>!g.introEquipmentTrial));
+  assert([...sample('map1_woods').values()].every(g=>g.introEquipmentTrial===1 || !data.introEquipmentTrial.rows.has(g.id)));
   assert(!roll(legacy,'map1_grassland',15).gear.some(g=>g.introEquipmentTrial));
 });
 test('authored common +0, heavier shield and preserved drop UID feed native battle stats and equipment checks',()=>{

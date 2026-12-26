@@ -36,6 +36,7 @@
     "shield": {
       "id": "u_old_road_knight_shield",
       "name": "旧道守りの盾",
+      "weight": 3,
       "base": {"DEF": 6, "RES": 2, "HP": 2},
       "fixed": {"PHYS_CUT": 3}
     }

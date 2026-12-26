@@ -1,5 +1,12 @@
 {
   "columns": ["star","id","name","template","slot","kind","weight","hands","base","fixed","element","brandWeight"],
+  "healingStaffMnd": [
+    [8,"staff_2h_s8",[9,23,37]],
+    [9,"staff_2h_s9",[10,26,42]],
+    [10,"staff_2h_s10",[11,29,47]],
+    [11,"staff_2h_s11",[12,32,52]],
+    [12,"staff_2h_s12",[13,35,57]]
+  ],
   "items": [
     [8,"sword_t16","天鋼の剣","sword_t16","weapon","sword",3,1,{"weapon":413},{},null,1],
     [8,"sword_t15","天鋼・護衛の剣","sword_t16","weapon","sword",3,1,{"weapon":388},{"WEAPON_SKILL_DMG":9},null,0.5],

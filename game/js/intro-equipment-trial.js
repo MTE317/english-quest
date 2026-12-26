@@ -1,9 +1,8 @@
-// Isolated opt-in: capture the generation at fresh start and mark every actual drop.
-const routeIds=new Set(['map1_grassland','map1_well']);
+// 公開装備は全地点で同じ銘柄・★の性能表を使う。
 export const INTRO_EQUIPMENT_V1=1;
 export const introTrialActive=data=>data.introEquipmentTrial?.enabled===true;
-export const introTrialRoute=(run,id,star)=>run?.introEquipmentTrial===INTRO_EQUIPMENT_V1
-  && (star===1 ? routeIds.has(id) : star>=2 && star<=(run.introEquipmentTrialMaxStar??1));
+export const introTrialRoute=(run,_id,star)=>run?.introEquipmentTrial===INTRO_EQUIPMENT_V1
+  && star>=1 && star<=(run.introEquipmentTrialMaxStar??1);
 export const introTrialRow=(data,id)=>data.introEquipmentTrial?.rows.get(id);
 export const introArmor=(gear,def)=>gear?.introEquipmentTrial===INTRO_EQUIPMENT_V1&&def?.slot!=='weapon';
 
@@ -40,8 +39,32 @@ export function installIntroEquipmentTrial(data,packed,upper=[],cloth=null,upper
       rows.set(id,{star,name,weight,hands:null,base,fixed,decor:true});
     }
   }
+  if(upperEquipment)installUpperHealingStaffMnd(data,upperEquipment,rows);
   if(packed.publicRelease && (maxStar!==packed.maxStar || cloth?.enabled!==true)) throw Error('公開装備の定義が揃っていません');
   if(maxStar>0)data.introEquipmentTrial={enabled:true,rows,maxStar,decor:cloth?.enabled===true,publicRelease:packed.publicRelease===true};
+}
+
+// 上位回復杖は制作レシピを持たないため、公開装備表自身で強化曲線を定義する。
+function installUpperHealingStaffMnd(data,packed,rows){
+  const profiles=data.healingStaffMnd ??= new Map();
+  const expected=new Set(packed.items.filter(([,id,,,,kind,,,,fixed])=>
+    kind==='staff' && fixed?.MND>0).map(([,id])=>id));
+  for(const [star,id,values] of packed.healingStaffMnd??[]){
+    const row=rows.get(id);
+    if(!expected.delete(id)||profiles.has(id)||row?.star!==star||values?.length!==3
+        ||values[0]!==row.fixed.MND||!values.every((v,i)=>Number.isSafeInteger(v)&&v>(values[i-1]??0)))
+      throw Error('上位回復杖のMND強化設定が不正：'+id);
+    profiles.set(id,values);
+  }
+  if(expected.size)throw Error('上位回復杖のMND強化設定が不足：'+[...expected].join(','));
+}
+
+// 地域マスターが追加する銘柄も同じ検証・性能表へ登録する。
+export function registerIntroEquipmentRow(data,star,row){
+  if(!data.introEquipmentTrial)return;
+  const rows=new Map(data.introEquipmentTrial.rows);
+  validateCohort(data,{version:INTRO_EQUIPMENT_V1,enabled:true,items:[row]},star,rows);
+  data.introEquipmentTrial={...data.introEquipmentTrial,rows};
 }
 
 function validateCohort(data,packed,star,rows){

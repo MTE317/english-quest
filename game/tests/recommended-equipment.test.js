@@ -222,14 +222,14 @@ for (const locked of [false,true]) test(`重量制の精霊術士：合法な胴
     assert.equal(member.equip.arm?.uid, 52);
     assert.equal(weight.total, 11);
     const {def,res,hp,mp} = computeStats(preview, member);
-    assert.deepEqual({def,res,hp,mp}, {def:45,res:71,hp:239,mp:71});
+    assert.deepEqual({def,res,hp,mp}, {def:45,res:70,hp:239,mp:71});
   } else {
     assert.equal(member.equip.body, null);
     assert.equal(member.equip.head, null);
     assert.equal(member.equip.arm?.uid, 52);
     assert.equal(weight.total, 9);
     const {def,res,hp,mp} = computeStats(preview, member);
-    assert.deepEqual({def,res,hp,mp}, {def:41,res:63,hp:239,mp:69});
+    assert.deepEqual({def,res,hp,mp}, {def:41,res:62,hp:239,mp:69});
     assert.ok(storage.gear.some(g => g.uid === 56), '固定された空欄に胴防具を追加しない');
   }
   assert.ok(protectedSkills.every(skill => !skillWeaponBlock(preview, member, skill)));

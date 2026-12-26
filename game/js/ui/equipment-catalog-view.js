@@ -23,7 +23,7 @@ function typeName(data, def) {
   return equipmentType(data,def);
 }
 
-// ★1の同一IDでも入手地点によって性能が異なる。未発見地点や未解放の敵情報は公開しない。
+// 同じ銘柄は全入手地点で同じ性能。未発見地点や未解放の敵情報は公開しない。
 export function catalogEquipmentDetails(data, game, entry) {
   if (!entry.collected) return null;
   const {def,monster,locations} = entry;
@@ -33,22 +33,15 @@ export function catalogEquipmentDetails(data, game, entry) {
   const known = monster
     ? disclosed ? catalogSites(data,game,monster).filter(site => site.star === def.star) : []
     : locations.filter(node => seen.has(node.key) || game.cleared?.[node.id] > 0);
-  const groups = new Map();
-  for (const site of known.length ? known : locations.slice(0,1)) {
-    const trial = introTrialRoute(game,site.id,def.star);
-    if (!groups.has(trial)) groups.set(trial, []);
-    if (known.length) groups.get(trial).push(site.name);
-  }
   const member = game.party[0];
-  const variants = [...groups].map(([introEquipmentTrial,sites]) => {
-    const gear = dropRefreshPreview(data,def,{introEquipmentTrial,cloakAccessoryTrial:game.cloakAccessoryTrial});
-    const item = gearDef(data,gear);
-    return {
-      item, sites, rarity:rarityLabel(data,gear.rarity),
-      base:equipmentBaseRows(data,member,gear), effects:equipmentEffectRows(data,member,gear),
-      weight:definitionWeight(data,item), level:equipmentRequiredLevel(item,data),
-    };
-  });
+  const introEquipmentTrial = introTrialRoute(game, null, def.star);
+  const gear = dropRefreshPreview(data,def,{introEquipmentTrial,cloakAccessoryTrial:game.cloakAccessoryTrial});
+  const item = gearDef(data,gear);
+  const variants = [{
+    item, sites:known.map(site=>site.name), rarity:rarityLabel(data,gear.rarity),
+    base:equipmentBaseRows(data,member,gear), effects:equipmentEffectRows(data,member,gear),
+    weight:definitionWeight(data,item), level:equipmentRequiredLevel(item,data),
+  }];
   return { variants, source:disclosed && known.length ? monster.name : null };
 }
 
@@ -69,12 +62,7 @@ function detailView(data, game, {variants,source}) {
         sites.length ? note(sites.join('・')) : !item.unique ? note('★'+item.star+'のダンジョン') : null));
   }
   show(variants[0]);
-  return [header,
-    variants.length > 1 ? el('label', {class:'catalog-site-picker'}, '入手地点ごとの性能',
-      el('select', {class:'select', onchange:event => show(variants[event.target.value])},
-        variants.map(({sites},i) => el('option', {value:i}, sites[0]+(sites.length>1 ? ' ほか'+(sites.length-1)+'地点' : ''))))) : null,
-    body,
-  ];
+  return [header, body];
 }
 
 export function equipmentCatalogView(data, game, state) {

@@ -40,7 +40,7 @@ const entries=data.worldRoutes.nodes.flatMap(node=>node.habitat.flatMap(({id})=>
   });
 }));
 function generations(entry,version=NAMED_DROP_GENERATION){
-  return {introEquipmentTrial:entry.node.rank>=2||['map1_grassland','map1_well'].includes(entry.node.id),
+  return {introEquipmentTrial:true,
     cloakAccessoryTrial:true,namedGeneration:version,lineupGeneration:data.dropRefreshRoleIdentityVersion,
     mndGeneration:1,onHitGeneration:1};
 }
