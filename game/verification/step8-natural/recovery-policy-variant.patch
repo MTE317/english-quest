@@ -1,0 +1,21 @@
+--- campaign.mjs
++++ recovery-variant.mjs
+@@ -174,12 +174,15 @@
+     });
+     track(row,'shop',g,()=>{
+       const shop=itemShopStock(data,g),hp=avg(g.party.map(m=>maxHp(data,m))),mp=avg(g.party.map(m=>maxMp(data,m)));
+-      const budget=Math.min(g.gold*.28,star<=2?3000:star*4500);let spent=0;
++      const budget=Math.min(g.gold*.28,star<=2?3000:star*9000);let spent=0;
+       const desired=[{effects:['heal_hp','heal_hp_pct'],amount:5,max:hp*.6},{effects:['heal_mp','heal_mp_pct'],amount:5,max:mp*.65},{effects:['revive_pct'],amount:2,max:100}];
+       const value=(it,max)=>it.effect.endsWith('_pct')?it.value/100*max:it.value;
+       for(const q of desired){
+-        const opts=shop.filter(x=>q.effects.includes(x.item.effect)).sort((a,b)=>Math.min(b.item.value===null?0:value(b.item,q.max),q.max)/b.price-Math.min(value(a.item,q.max),q.max)/a.price);
+-        let held=Object.entries(g.items).filter(([id])=>q.effects.includes(data.items.get(id)?.effect)).reduce((s,[,n])=>s+n,0);
++        // Diagnostic: reserve strong consumables per kind; retain all old inventory.
++        const capacity=q.effects.includes('heal_hp')?hp:q.effects.includes('heal_mp')?mp:100;
++        const score=x=>Math.min(value(x.item,capacity),q.max);
++        const opts=shop.filter(x=>q.effects.includes(x.item.effect)).sort((a,b)=>score(b)-score(a)||a.price-b.price).slice(0,1);
++        let held=opts.reduce((n,x)=>n+(g.items[x.item.id]??0),0);
+         for(const opt of opts){
+           if(held>=q.amount)break;const n=Math.min(q.amount-held,Math.floor((budget-spent)/opt.price),Math.floor((g.gold-500)/opt.price));
+           if(n<=0)continue;
