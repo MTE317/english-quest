@@ -203,7 +203,7 @@
           "counts": [1,2],
           "formation": {
             "counts": {"1":35,"2":65},
-            "strong": [],
+            "strong": ["map11_polune"],
             "lowSupport": [],
             "patterns": [
               {"id":"77a-1","count":1,"weight":9,"enemies":["map11_verdi"],"seasonal_variants":{}},
@@ -894,14 +894,14 @@
     "map11_polune": {
       "name": "弾種のポルーネ",
       "types": ["plant"],
-      "role": "normal",
+      "role": "strong",
       "tactic": "狙撃",
       "weak": ["fire"],
       "resist": ["earth","pierce"],
       "strongWeak": [],
       "immune": [],
       "statusAffinity": {"blind":"★","fear":"△","bind":"×"},
-      "profiles": {"8":{"level":74,"hp":6880,"str":4160,"mag":2579,"def":120,"res":95,"spd":396,"mp":41,"actionCount":2}},
+      "profiles": {"8":{"level":78,"hp":7912,"str":4493,"mag":2785,"def":126,"res":100,"spd":396,"mp":41,"actionCount":2}},
       "actions": [
         {"id":"basic","name":"種弾","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
         {"id":"signature","name":"穿ち種","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},
@@ -1283,7 +1283,7 @@
     ["map11_rimux","normal","charm_t10","map11_named_rimux_charm","水針のお守り",{"HIT":6}],
     ["map11_vermil","normal","cloak_t12","map11_named_vermil_cloak","血絹の外套",{"VS_STATUS:bleed":12}],
     ["map11_narvi","normal","dagger_t14","map11_named_narvi_dagger","流鰭の短剣",{"FIRST_SPD":9}],
-    ["map11_polune","normal","bow_t16","map11_named_polune_bow","弾種の弓",{"HIT":7}],
+    ["map11_polune","strong","bow_t16","map11_named_polune_bow","弾種の弓",{"HIT":7}],
     ["map11_zelios","normal","bracelet_t18","map11_named_zelios_bracelet","玻膜の腕輪",{"RES":12}],
     ["map11_carnos","normal","ring_t20","map11_named_carnos_ring","節翼の指輪",{"ELEM_RES:wind":12}],
     ["map11_grave","bounty","great_shield_t5","map11_named_grave_great_shield","外殻蟹の大盾",{"ELEM_RES:water":15}],

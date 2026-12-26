@@ -293,7 +293,7 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
     map11_named_rimux_charm:.05,
     map11_named_vermil_cloak:.05,
     map11_named_narvi_dagger:.05,
-    map11_named_polune_bow:.05,
+    map11_named_polune_bow:.1,
     map11_named_zelios_bracelet:.05,
     map11_named_carnos_ring:.05,
     map11_named_grave_great_shield:1,
@@ -317,13 +317,13 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
     map10_named_fiora_dagger:.45,
     map10_named_seivan_greatsword:.65
   }:region===9?{
-    map9_named_lagoon_charm:.05,map9_named_merula_ring:.05,map9_named_albar_cloak:.05,
+    map9_named_lagoon_charm:.05,map9_named_merula_ring:.05,map9_named_albar_cloak:.1,
     map9_named_nork_bracelet:.05,map9_named_ariela_necklace:.05,map9_named_legato_ring:.05,
     map9_named_calvi_bow:1,map9_named_ecrio_shield:.65,map9_named_reivo_sword:1,
     map9_named_aldo_spear:.45,map9_named_aqueris_staff:.65,map9_named_spinor_spear:.65
   }:region===8?{
     map8_named_razek_charm:.05,map8_named_ravik_dagger:.05,map8_named_krum_bracelet:.05,
-    map8_named_garm_necklace:.05,map8_named_forno_cloak:1,map8_named_salvan_staff:.65,
+    map8_named_garm_necklace:.1,map8_named_forno_cloak:1,map8_named_salvan_staff:.65,
     map8_named_cavalry_spear:.45,map8_named_terragal_armor:.65
   }:region===7?{
     map7_named_milne_charm:.05,map7_named_film_ring:.05,map7_named_nemura_necklace:.05,

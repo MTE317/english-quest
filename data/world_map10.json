@@ -158,7 +158,7 @@
           "counts": [1,2],
           "formation": {
             "counts": {"1":38,"2":62},
-            "strong": [],
+            "strong": ["map10_zelna"],
             "lowSupport": [],
             "patterns": [
               {"id":"70b-1","count":1,"weight":10,"enemies":["map10_negl"],"seasonal_variants":{}},
@@ -578,14 +578,14 @@
     "map10_zelna": {
       "name": "虚面のゼルナ",
       "types": ["aberration"],
-      "role": "normal",
+      "role": "strong",
       "tactic": "重戦士",
       "weak": ["light"],
       "resist": ["dark","blunt"],
       "strongWeak": [],
       "immune": [],
       "statusAffinity": {"confusion":"×","blind":"★","bind":"△"},
-      "profiles": {"7":{"level":62,"hp":6600,"str":3440,"mag":2133,"def":117,"res":85,"spd":315,"mp":35,"actionCount":2}},
+      "profiles": {"7":{"level":68,"hp":7590,"str":3715,"mag":2304,"def":123,"res":89,"spd":315,"mp":35,"actionCount":2}},
       "actions": [
         {"id":"basic","name":"虚面打ち","kind":"attack","type":"physical","element":"dark","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
         {"id":"signature","name":"虚ろな拳","kind":"attack","type":"physical","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},

@@ -226,7 +226,7 @@
               "1": 40,
               "2": 60
             },
-            "strong": [],
+            "strong": ["map7_milache"],
             "lowSupport": [],
             "patterns": [
               { "id": "54a-1", "count": 1, "weight": 14, "enemies": ["map7_lyche"], "seasonal_variants": {} },
@@ -2004,7 +2004,7 @@
     "map7_milache": {
       "name": "惑粉のミラシェ",
       "types": ["fairy"],
-      "role": "normal",
+      "role": "strong",
       "tactic": "妨害",
       "weak": ["dark", "pierce"],
       "resist": ["wind", "light"],
@@ -2018,12 +2018,12 @@
       },
       "profiles": {
         "7": {
-          "level": 65,
-          "hp": 4810,
-          "str": 1780,
-          "mag": 3600,
-          "def": 57,
-          "res": 115,
+          "level": 68,
+          "hp": 5532,
+          "str": 1922,
+          "mag": 3888,
+          "def": 60,
+          "res": 121,
           "spd": 403,
           "mp": 43,
           "actionCount": 2

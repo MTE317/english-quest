@@ -180,7 +180,7 @@
               "2": 56,
               "3": 4
             },
-            "strong": [],
+            "strong": ["map9_albar"],
             "lowSupport": [],
             "patterns": [
               { "id": "64a-1", "count": 1, "weight": 14, "enemies": ["map9_zephari"], "seasonal_variants": {} },
@@ -1751,7 +1751,7 @@
     "map9_albar": {
       "name": "風乗りのアルバル",
       "types": ["bird"],
-      "role": "normal",
+      "role": "strong",
       "tactic": "回復",
       "weak": ["pierce"],
       "resist": ["water", "wind"],
@@ -1764,12 +1764,12 @@
       },
       "profiles": {
         "6": {
-          "level": 53,
-          "hp": 4150,
-          "str": 1690,
-          "mag": 2560,
-          "def": 68,
-          "res": 86,
+          "level": 58,
+          "hp": 4773,
+          "str": 1825,
+          "mag": 2765,
+          "def": 71,
+          "res": 90,
           "spd": 318,
           "mp": 39,
           "actionCount": 1
@@ -2957,7 +2957,7 @@
     ],
     [
       "map9_albar",
-      "normal",
+      "strong",
       "cloak_t12",
       "map9_named_albar_cloak",
       "風乗りの羽衣",

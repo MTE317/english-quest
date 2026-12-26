@@ -292,7 +292,7 @@
           "counts": [1,2],
           "formation": {
             "counts": {"1":33,"2":67},
-            "strong": [],
+            "strong": ["map17_norgal"],
             "lowSupport": [],
             "patterns": [
               {"id":"110a-1","count":1,"weight":7,"enemies":["map17_alves"],"seasonal_variants":{}},
@@ -911,14 +911,14 @@
     "map17_norgal": {
       "name": "地脈のノルガル",
       "types": ["giant"],
-      "role": "normal",
+      "role": "strong",
       "tactic": "重戦士",
       "weak": ["ice"],
       "resist": ["earth"],
       "strongWeak": [],
       "immune": ["blunt"],
       "statusAffinity": {"blind":"◎","stun":"×"},
-      "profiles": {"12":{"level":114,"hp":20029,"str":7731,"mag":4793,"def":246,"res":162,"spd":533,"mp":55,"actionCount":2}},
+      "profiles": {"12":{"level":118,"hp":23033,"str":8349,"mag":5176,"def":258,"res":170,"spd":533,"mp":55,"actionCount":2}},
       "actions": [
         {"id":"basic","name":"地脈打ち","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.97,"weight":46,"mp":0,"cooldown":0},
         {"id":"signature","name":"断層の拳","kind":"attack","type":"physical","element":"none","targets":1,"power":1.12,"weight":34,"mp":3,"cooldown":1},

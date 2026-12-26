@@ -117,7 +117,7 @@
           "counts": [1,3],
           "formation": {
             "counts": {"1":34,"2":56,"3":10},
-            "strong": [],
+            "strong": ["map18_dolme"],
             "lowSupport": [],
             "patterns": [
               {"id":"112b-1","count":1,"weight":12,"enemies":["map18_dolme"],"seasonal_variants":{}},
@@ -446,14 +446,14 @@
     "map18_dolme": {
       "name": "墓盾のドルメ",
       "types": ["undead"],
-      "role": "normal",
+      "role": "strong",
       "tactic": "護衛",
       "weak": ["light"],
       "resist": ["pierce","slash","dark"],
       "strongWeak": [],
       "immune": [],
       "statusAffinity": {"burn":"◎","poison":"×","bleed":"×"},
-      "profiles": {"11":{"level":105,"hp":16470,"str":6710,"mag":4190,"def":224,"res":140,"spd":455,"mp":49,"actionCount":2}},
+      "profiles": {"11":{"level":108,"hp":18941,"str":7247,"mag":4525,"def":235,"res":147,"spd":455,"mp":49,"actionCount":2}},
       "actions": [
         {"id":"basic","name":"墓石打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.97,"weight":44,"mp":0,"cooldown":0},
         {"id":"signature","name":"墓碑の重圧","kind":"attack","type":"physical","element":"dark","targets":1,"power":1.12,"weight":28,"mp":3,"cooldown":1},
