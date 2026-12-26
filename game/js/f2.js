@@ -36,6 +36,12 @@ export function resolveF2(s,level){
   if(p.detail)e.description=p.detail;
   if(p.fixed)e.element=p.fixed.length===1?p.fixed[0]:undefined;
   const r=e.rules={...e.rules};
+  // 準備技の強化段階はF2マスターで管理する。既存の命中・会心効果は維持。
+  if(p.nextDamage){
+    const {rates,...scope}=p.nextDamage;
+    r.next_damage={...scope,rate:rates[k],voluntaryOnly:true};
+  }
+  if(p.arcanaPrep)r.arcana_prep={kind:p.arcanaPrep.kind,m:p.arcanaPrep.multipliers[k]};
   if(j==='V2-warrior-A07')r.attack_after={rate:.7,debuff:{def:.1},turns:2};
   if(j==='V2-thief-P09')r.condition_damage=r.condition_damage.map(v=>({...v,when:'target_acted'}));
   if(j==='V2-bard-A08')e.element='earth';

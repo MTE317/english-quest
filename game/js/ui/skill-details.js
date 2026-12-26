@@ -106,7 +106,9 @@ export function skillDetails(data, member, skill, battle = null) {
   change('初巡の素早さ', r.first_spd);
   change('弱点属性のダメージ', r.weak_attribute_damage);
   if (!e.additional) change('弱点・大弱点へのダメージ', r.weak_damage);
-  change('次の攻撃ダメージ', r.next_damage?.rate ?? r.encourage?.rate);
+  const nextDamageLabel = r.next_damage?.weaponOnly ? '次の武器攻撃ダメージ'
+    : r.next_damage?.tag === 'gunshot' ? '次の銃技ダメージ' : '次の攻撃ダメージ';
+  change(nextDamageLabel, r.next_damage?.rate ?? r.encourage?.rate);
   change('標的へのダメージ', r.party_target_damage?.rate);
   change('魔法ダメージ', r.mp_boost?.damage);
   change('追加消費MP', r.mp_boost?.mp_ratio, '%', true);
