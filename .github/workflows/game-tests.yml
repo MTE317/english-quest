@@ -34,3 +34,5 @@ jobs:
       - name: Run game unit and integration tests
         working-directory: game
         run: npm test
+      - name: Validate STEP8 natural campaign evidence
+        run: node --test game/verification/step8-5/results.test.mjs

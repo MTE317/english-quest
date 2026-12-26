@@ -1,0 +1,21 @@
+--- game/verification/step8-3/transactions.mjs	2026-12-26 14:28:57.405344488 +0900
++++ game/verification/step8-5/transactions.mjs	2026-12-26 15:17:05.612508000 +0900
+@@ -11,7 +11,7 @@
+ import {rngFor} from '../../../sim/balance.mjs';
+ import {seedFor} from '../difficulty-step5/replay-combat.mjs';
+ const data=await loadLiveData();
+-const cases=['1','0.9','0.8','none'];
++const cases=(process.env.CASES??'1-standard,.9-standard,.8-standard,1-none').split(',');
+ const stock=g=>({gold:g.gold,powder:g.storage.materials.enchant_powder??0,mana:Object.entries(g.storage.materials).filter(([k])=>k.startsWith('mana_star_')).reduce((s,[,n])=>s+n,0),essence:Object.entries(g.storage.materials).filter(([k])=>k.startsWith('essence_v2_')).reduce((s,[,n])=>s+n,0)});
+ const delta=(a,b)=>Object.fromEntries(Object.entries(a).map(([k,n])=>[k,n-b[k]]));
+ const wants={
+@@ -32,7 +32,8 @@
+ };
+ const out=[];
+ for(const c of cases){
+- const cp=JSON.parse(gunzipSync(await readFile(new URL('../step8-natural/checkpoints/adaptive-'+c+'.json.gz',import.meta.url))));
++ const cp=JSON.parse(await readFile(process.env.BOUNDARY_DIR+'/'+c+'/star12.state','utf8'));
++ if(cp.star!==13||cp.row!==null)throw Error('Not a completed ★12 checkpoint');
+  const orig=JSON.parse(Object.fromEntries(cp.gameStorage)['englishQuest.save.v5']).game;
+  // Enchant up to 10 real attempts per weapon, then up to five numeric rerolls.
+  const g=structuredClone(orig),start=stock(g),ench=[];

@@ -1,0 +1,34 @@
+--- campaign.mjs
++++ continuation-variant.mjs
+@@ -126,7 +126,11 @@
+     // Success at the current level is preferred to burning an entire expedition on repeated wipe.
+     return s;
+   };
+-  return entries.sort((a,b)=>score(a)-score(b)||a.id.localeCompare(b.id)).map(n=>({node:n,...paths.get(n.key)}))[0];
++  // Continuation: at or above the stage's level goal, target an eligible
++  // uncleared regional boss through real reachable paths, instead of indefinitely
++  // preferring low-XP safety routes after failures. Never bypass world gates.
++  const bossTargets=wantBoss&&lev>=targetLevel?entries.filter(n=>finalBoss(n)&&!cleared(n)):[];
++  return (bossTargets.length?bossTargets:entries).sort((a,b)=>score(a)-score(b)||a.id.localeCompare(b.id)).map(n=>({node:n,...paths.get(n.key)}))[0];
+ }
+ const jobPlans=[['paladin',1],['elementalist',5],['ninja',2],['strategist',4],['druid',3],['hero',0]];
+ const jobDone=new Set(restored?.jobDone);
+@@ -174,12 +178,15 @@
+     });
+     track(row,'shop',g,()=>{
+       const shop=itemShopStock(data,g),hp=avg(g.party.map(m=>maxHp(data,m))),mp=avg(g.party.map(m=>maxMp(data,m)));
+-      const budget=Math.min(g.gold*.28,star<=2?3000:star*4500);let spent=0;
++      const budget=Math.min(g.gold*.28,star<=2?3000:star*9000);let spent=0;
+       const desired=[{effects:['heal_hp','heal_hp_pct'],amount:5,max:hp*.6},{effects:['heal_mp','heal_mp_pct'],amount:5,max:mp*.65},{effects:['revive_pct'],amount:2,max:100}];
+       const value=(it,max)=>it.effect.endsWith('_pct')?it.value/100*max:it.value;
+       for(const q of desired){
+-        const opts=shop.filter(x=>q.effects.includes(x.item.effect)).sort((a,b)=>Math.min(b.item.value===null?0:value(b.item,q.max),q.max)/b.price-Math.min(value(a.item,q.max),q.max)/a.price);
+-        let held=Object.entries(g.items).filter(([id])=>q.effects.includes(data.items.get(id)?.effect)).reduce((s,[,n])=>s+n,0);
++        // Diagnostic: reserve strong consumables per kind; retain all old inventory.
++        const capacity=q.effects.includes('heal_hp')?hp:q.effects.includes('heal_mp')?mp:100;
++        const score=x=>Math.min(value(x.item,capacity),q.max);
++        const opts=shop.filter(x=>q.effects.includes(x.item.effect)).sort((a,b)=>score(b)-score(a)||a.price-b.price).slice(0,1);
++        let held=opts.reduce((n,x)=>n+(g.items[x.item.id]??0),0);
+         for(const opt of opts){
+           if(held>=q.amount)break;const n=Math.min(q.amount-held,Math.floor((budget-spent)/opt.price),Math.floor((g.gold-500)/opt.price));
+           if(n<=0)continue;

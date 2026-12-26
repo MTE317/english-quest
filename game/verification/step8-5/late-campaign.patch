@@ -1,0 +1,31 @@
+--- campaign.mjs
++++ late-campaign.mjs
+@@ -127,7 +127,8 @@
+     // Success at the current level is preferred to burning an entire expedition on repeated wipe.
+     return s;
+   };
+-  return entries.sort((a,b)=>score(a)-score(b)||a.id.localeCompare(b.id)).map(n=>({node:n,...paths.get(n.key)}))[0];
++  const bossTargets=process.env.FINISH_ROUTE==='1'&&star>=11&&wantBoss&&lev>=targetLevel?entries.filter(n=>finalBoss(n)&&!cleared(n)):[];
++  return (bossTargets.length?bossTargets:entries).sort((a,b)=>score(a)-score(b)||a.id.localeCompare(b.id)).map(n=>({node:n,...paths.get(n.key)}))[0];
+ }
+ const jobPlans=[['paladin',1],['elementalist',5],['ninja',2],['strategist',4],['druid',3],['hero',0]];
+ const jobDone=new Set(restored?.jobDone);
+@@ -175,12 +176,15 @@
+     });
+     track(row,'shop',g,()=>{
+       const shop=itemShopStock(data,g),hp=avg(g.party.map(m=>maxHp(data,m))),mp=avg(g.party.map(m=>maxMp(data,m)));
+-      const budget=Math.min(g.gold*.28,star<=2?3000:star*4500);let spent=0;
++      const upper=process.env.SUPPLY_UPPER==='1'&&star>=11;
++      const budget=Math.min(g.gold*.28,star<=2?3000:star*(upper?9000:4500));let spent=0;
+       const desired=[{effects:['heal_hp','heal_hp_pct'],amount:5,max:hp*.6},{effects:['heal_mp','heal_mp_pct'],amount:5,max:mp*.65}];
+       const value=(it,max)=>it.effect.endsWith('_pct')?it.value/100*max:it.value;
+       for(const q of desired){
+-        const opts=shop.filter(x=>q.effects.includes(x.item.effect)).sort((a,b)=>Math.min(b.item.value===null?0:value(b.item,q.max),q.max)/b.price-Math.min(value(a.item,q.max),q.max)/a.price);
+-        let held=Object.entries(g.items).filter(([id])=>q.effects.includes(data.items.get(id)?.effect)).reduce((s,[,n])=>s+n,0);
++        const capacity=q.effects.includes('heal_hp')?hp:mp;
++        const candidates=shop.filter(x=>q.effects.includes(x.item.effect));
++        const opts=upper?candidates.sort((a,b)=>Math.min(value(b.item,capacity),q.max)-Math.min(value(a.item,capacity),q.max)||a.price-b.price).slice(0,1):candidates.sort((a,b)=>Math.min(b.item.value===null?0:value(b.item,q.max),q.max)/b.price-Math.min(value(a.item,q.max),q.max)/a.price);
++        let held=upper?opts.reduce((n,x)=>n+(g.items[x.item.id]??0),0):Object.entries(g.items).filter(([id])=>q.effects.includes(data.items.get(id)?.effect)).reduce((s,[,n])=>s+n,0);
+         for(const opt of opts){
+           if(held>=q.amount)break;const n=Math.min(q.amount-held,Math.floor((budget-spent)/opt.price),Math.floor((g.gold-500)/opt.price));
+           if(n<=0)continue;
