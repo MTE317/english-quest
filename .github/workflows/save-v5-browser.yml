@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - 'game/js/save*.js'
+      - 'game/js/game-state.js'
+      - 'game/js/gamedata.js'
+      - 'game/js/dungeon.js'
+      - 'game/js/pages/dungeon-page.js'
       - 'game/js/alchemy-v2.js'
       - 'game/js/ui/expedition-incense.js'
       - 'scripts/verify-alchemy-consolidation.cjs'

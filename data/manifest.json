@@ -8,9 +8,6 @@
   "basic_job_rules.json",
   "chant.json",
   "common_tree.csv",
-  "drop_tables.csv",
-  "dungeon_floors.csv",
-  "dungeons.csv",
   "economy_by_rank.csv",
   "elements.csv",
   "enchant_overrides.csv",
@@ -53,5 +50,6 @@
   "uniques.csv",
   "weapon_types.csv",
   "monster_stats.csv",
-  "monster_skills.json"
+  "monster_skills.json",
+  "world_source_templates.json"
 ]

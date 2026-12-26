@@ -12,7 +12,7 @@ import {installIntroEquipmentTrial} from './intro-equipment-trial.js?v=gear12-1'
 import { validateWeightRules } from './equipment-weight.js?v=gear12-1';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=gear12-1';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=gear12-1';
-import { validateDropRefresh, validateNamedDropBalance } from './drop-refresh.js?v=alchemy-loot-1';
+import { validateDropRefresh, validateNamedDropBalance, snapshotLegacyDropCraft } from './drop-refresh.js?v=alchemy-loot-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=gear12-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=expedition-save-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=gear12-1';
@@ -49,7 +49,8 @@ const EQUIPMENT_TRIAL_FILES = {
 
 // 旧技能は比較用のマスター。全職刷新済みの公開版では取得しない。
 const LEGACY_SKILL_FILES = Object.freeze({ skills: 'skills.csv', skillMigration: 'skill_migration.json', skillRetuning: 'skill_retuning.json' });
-const LEGACY_WORLD_FILES = Object.freeze({ worldRoutes: 'world_routes.json', worldRegion1: 'world_region1.json' });
+const LEGACY_WORLD_FILES = Object.freeze({ worldRoutes: 'world_routes.json', worldRegion1: 'world_region1.json',
+  dungeons: 'dungeons.csv', dungeonFloors: 'dungeon_floors.csv', dropTables: 'drop_tables.csv' });
 const LEGACY_CALENDAR_FILES = Object.freeze({ seasons: 'seasons.csv' });
 const LEGACY_EQUIPMENT_FILES = Object.freeze({ kokuinSlots: 'kokuin_slots.csv' });
 // 全地域の旧制作を比較する場合のみ。部分地図のGAME_FILES契約には追加しない。
@@ -126,9 +127,7 @@ const FILES = {
   legendFirstSkillRefresh: 'legend_first_skill_refresh.json',
   sovereignSkillRefresh: 'sovereign_skill_refresh.json',
   items: 'items.csv',
-  dungeons: 'dungeons.csv',
-  dungeonFloors: 'dungeon_floors.csv',
-  dropTables: 'drop_tables.csv',
+  worldSourceTemplates: 'world_source_templates.json',
   economy: 'economy_by_rank.csv',
   materials: 'materials.csv',
   affixes: 'affixes.csv',
@@ -170,6 +169,10 @@ export function buildGameData(raw) {
       monsterSkills: { ...raw.monsterSkills, map1Monsters: { ...raw.monsterSkills?.map1Monsters,
         ...Object.fromEntries(enemies.map(enemy => [enemy.monster.id, enemy.skills])) } },
     };
+  }
+  // Public world assembly uses just the source templates, never old playable floors.
+  if (raw.currentBattleOnly && raw.worldSourceTemplates) {
+    raw = {...raw, dungeons:raw.worldSourceTemplates.dungeons, dungeonFloors:[], dropTables:raw.worldSourceTemplates.dropTables};
   }
   raw = structuredClone(raw); // 通貨換算で呼出元のCSV/JSONを変更しない。
   const STATS = ['hp', 'mp', 'str', 'mag', 'def', 'res', 'spd', 'luk'];
@@ -333,6 +336,7 @@ export function buildGameData(raw) {
   }
   installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial,raw.star4EquipmentTrial,raw.star5EquipmentTrial,raw.star6EquipmentTrial,raw.star7EquipmentTrial],raw.cloakAccessoryTrial,raw.upperEquipment);
   installStartingEquipment(world);
+  if (world.currentEquipmentOnly) snapshotLegacyDropCraft(world);
   validateDropRefresh(world);
   const finalWorld=raw.worldStar1Encounters ? installStar1Encounters(world, raw.worldStar1Encounters) : world;
   // Dungeon-star revisions only apply to the complete world with public enemy roles.
@@ -359,6 +363,15 @@ export function buildGameData(raw) {
     if (current.currentBattleOnly) {
       validateDungeonLootProfiles(current);
       validateNamedDropBalance(current);
+      // Templates are construction inputs, not playable or discoverable locations.
+      const ids = new Set(current.worldRoutes.nodes.map(node => node.id));
+      current.worldSourceTemplates = {
+        dungeons: new Map([...current.dungeons].filter(([id]) => !ids.has(id))),
+        dropTables: new Map([...current.dropTables].filter(([id]) => !ids.has(id))),
+      };
+      current.dungeons = new Map([...current.dungeons].filter(([id]) => ids.has(id)));
+      current.dropTables = new Map([...current.dropTables].filter(([id]) => ids.has(id)));
+      current.dungeonFloors = current.dungeonFloors.filter(row => ids.has(row.dungeonId));
     }
     return current;
   }
@@ -613,6 +626,13 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       raw.currentBattleOnly = publishEquipment && !legacyBattleFixtures && !legacyWorldFixtures
         && !legacyCalendarFixtures && !legacyEquipmentFixtures && !legacySkillFixtures
         && raw.currentEquipmentOnly && raw.currentSkillCatalogOnly;
+      // Explicit comparisons retain the complete old tables, even if they use
+      // current map geometry with an old combat/equipment/skill profile.
+      if (!raw.currentBattleOnly && !legacyWorldFixtures) {
+        const {dungeons, dungeonFloors, dropTables} = LEGACY_WORLD_FILES;
+        Object.assign(raw, Object.fromEntries(await Promise.all(
+          Object.entries({dungeons, dungeonFloors, dropTables}).map(readMaster))));
+      }
       // 旧ブラウザのキャッシュが残っていても互換性のないマスターを返さない。
       // 新しい敵データはファイル名で世代を固定する。
       const [arena, champions] = await Promise.all([loadJson('arena_job_bosses_v2.json'),loadJson('arena_champions_v2.json')]);

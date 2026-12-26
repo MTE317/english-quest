@@ -6,7 +6,7 @@ import {activeEnemyConceptRevision} from './enemy-concepts.js';
 import { pinEnemyActionCounts } from './enemy-action-order.js';
 import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun, encounterForAlchemyRun, departureIncenseExclusive, alchemyApplies, combatIncenseEffect, incenseExclusive, COMBAT_INCENSE_SLOTS, settleRetiredAlchemy } from './alchemy-v2.js?v=expedition-save-1';
 import { starStoneId } from './workshop-materials.js?v=auto-1';
-import {pinEnemyStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
+import {pinEnemyStatPreview, pinEnemyStatsForSite} from './encounter-stat-preview.js?v=frostoria-2';
 import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=current-battle-2';
 import {horizonAllowance} from './horizon-skill-refresh.js?v=retired-runtime-1';
 import { assertExpeditionWeight } from './equipment-weight.js?v=gear12-1';
@@ -56,10 +56,6 @@ export function seededRng(obj, key = 'rng') {
   };
 }
 
-export function currentRank(data, game) {
-  return data.ranks?.find((r) => r.id === game.rank) ?? data.ranks?.[0]; // 旧検証用
-}
-
 /** 公開対象の地域だけを公開。ランクではなく踏破によって新しい冒険先を発見する。 */
 export function allowedDungeons(data, game) {
   if (data.worldRoutes && game.worldJourney) return knownWorldDungeons(data, game);
@@ -68,12 +64,6 @@ export function allowedDungeons(data, game) {
     .filter((dungeon) => isTrialDungeonUnlocked(game, dungeon.id)
       && explorationEntryAllowed(data.balance.dungeon?.exploration, game, dungeon.id))
     .sort((a, b) => a.rank - b.rank);
-}
-
-/** 地図の地域は★3段階ずつ。季節遠征は別枠に置く。 */
-export function dungeonRegion(dungeon) {
-  if (dungeon.kind.includes('季節')) return '季節の遠征';
-  return ['周辺の街道', '外縁の領域', '遠方の領域', '最果ての領域'][Math.floor((dungeon.rank - 1) / 3)];
 }
 
 export function expeditionFee(data, dungeon) {
@@ -158,12 +148,7 @@ const usesDropRefreshRewards = (data, dungeonId) => data.balance.loot_refresh?.a
   && data.worldRoutes?.nodes.some(node => node.id === dungeonId);
 
 function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
-  // 公開前に出発した遠征でも、新しく入る★帯に限って配置版を記録する。
-  const revision = data.encounterStatPreview?.active[node.rank];
-  if (node.region >= 6 && node.rank >= 8 && revision) {
-    run.enemyStatRevisions ??= {};
-    run.enemyStatRevisions[node.rank] ??= revision;
-  }
+  pinEnemyStatsForSite(data, run, node);
   run.dungeonId = node.id;
   run.floor = 1;
   run.battleIndex = 0;
@@ -393,7 +378,6 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     }
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision,
-      lateRestVersion: 1,
       ...(rareSpeciesEnabled(data)
         ? {rareVersion:1,rareRng:Math.imul((seed>>>0)^0xa175d3b9,0x9e3779b1)>>>0} : {}),
       worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
@@ -572,8 +556,9 @@ export function chooseWorldBounty(data,session,choice,instanceId) {
   if (!['challenge','skip'].includes(choice)) throw new Error('賞金首の選択が不正です');
   const run=session.run;
   if (run?.state!=='bounty_choice'||run.bountyEncounter?.instanceId!==instanceId||run.battle) throw new Error('賞金首を選べません');
-  const battleData = worldDataForRun(data, run);
   return session.updateRun((r,game)=>{
+    pinEnemyStatsForSite(data, r, worldNode(data, r.dungeonId));
+    const battleData = worldDataForRun(data, r);
     r.bountyEncounter.state=choice==='challenge'?'challenge':'skipped';
     r.bounty.state=r.bountyEncounter.state;
     r.state='ready';
@@ -583,8 +568,10 @@ export function chooseWorldBounty(data,session,choice,instanceId) {
 
 /** 次の戦闘を始める（敵・乱数・観測記録を一度の保存で確定） */
 export function startNextBattle(data, session) {
-  const battleData = worldDataForRun(data, session.run);
-  return session.updateRun((run,game)=>prepareNextBattle(battleData,run,game));
+  return session.updateRun((run,game)=>{
+    pinEnemyStatsForSite(data, run, worldNode(data, run.dungeonId));
+    return prepareNextBattle(worldDataForRun(data, run), run, game);
+  });
 }
 
 function prepareNextBattle(data, run, game) {
@@ -917,34 +904,6 @@ export function afterBattle(data, session, updateTown) {
 }
 
 /** 次の戦闘へ進める（階の終わり・帰還ポイント・いちばん奥） */
-// キーは休息後に挑む戦闘番号。出発済みの遠征には追加しない。
-const lateRestStops = new Map([
-  ['map4_primeval_dragon_den', {
-    floors: [3, 5, 7, 9],
-    guide: '2戦ごとに休息。最終戦の直前は回復量が増えます。',
-  }],
-  ['map5_sector_zero', {
-    floors: [4, 7, 10], returnFloor: 4,
-    guide: '3戦目と6戦目の後、最終戦の直前に休息。3戦目の後は羽なしで町へ帰れます。',
-  }],
-]);
-
-export function restStopGuide(dungeonId) {
-  return lateRestStops.get(dungeonId)?.guide ?? '';
-}
-
-export function lateRestStop(run) {
-  if (run.worldVersion !== 2 || run.lateRestVersion !== 1 || run.battleIndex !== 0) return null;
-  const stops = lateRestStops.get(run.dungeonId);
-  if (!stops?.floors.includes(run.floor)) return null;
-  const last = run.floor === stops.floors.at(-1);
-  return {
-    hp: last ? 50 : 35,
-    mp: last ? 40 : 25,
-    canReturn: run.floor === stops.returnFloor,
-  };
-}
-
 function advance(data, game, run) {
   const row = runFloorRow(data, run);
   run.battleIndex += 1;
@@ -961,17 +920,7 @@ function advance(data, game, run) {
       if (!run.worldVersion) resolveExploration(data, game, run, row.floor, calendarOf(data, game.day).season?.id, seededRng, receiveLoot);
       run.floor += 1;
       run.battleIndex = 0;
-      // 勝利の精算と同時に一度だけ回復。逃走・画面再表示・セーブ再開では再適用しない。
-      const rest = lateRestStop(run);
-      if (rest) {
-        for (const m of game.party) {
-          if (m.hp <= 0) continue;
-          const hp = maxHp(data, m), mp = maxMp(data, m);
-          m.hp = Math.min(hp, m.hp + Math.round(hp * rest.hp / 100));
-          m.mp = Math.min(mp, m.mp + Math.round(mp * rest.mp / 100));
-        }
-      }
-      run.state = row.returnPointAfter || rest?.canReturn ? 'return_point' : 'ready';
+      run.state = run.worldVersion !== 2 && row.returnPointAfter ? 'return_point' : 'ready';
     }
   } else run.state = 'ready';
   if (run.pendingLoot.length) { run.afterLoot = run.state; run.state = 'loot'; }
@@ -1009,8 +958,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
   const run = session.run;
   if (!run) throw new Error('遠征中ではありません');
   if (run.battle) throw new Error('戦闘中は帰還できません');
-  const atStop = run.state === 'return_point' && lateRestStop(run)?.canReturn;
-  if (run.worldVersion === 2 && (useItem ? !data.balance?.alchemy_v2?.enabled && run.worldLayout !== 'map1' : run.state !== 'cleared' && !atStop)) {
+  if (run.worldVersion === 2 && (useItem ? !data.balance?.alchemy_v2?.enabled && run.worldLayout !== 'map1' : run.state !== 'cleared')) {
     throw new Error('踏破後にだけ町へ帰還できます');
   }
   if (run.worldVersion === 1 && !useItem && !run.worldArrival) throw new Error('町への出口か帰還の道具が必要です');

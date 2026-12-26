@@ -4,7 +4,8 @@ import { realGameData } from './helpers.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';
 import { enhance, enchant, enchantCandidates, enchantFamilies, dismantle, dismantlePowder } from '../js/workshop.js';
-import { STONE_STAGES, stoneRequirement, availableStoneStages, awardCompositionSet } from '../js/workshop-materials.js';
+import { STONE_STAGES, stoneRequirement } from '../js/workshop-materials.js';
+import { availableStoneStages, awardCompositionSet } from '../verification/legacy-learning/workshop-rewards.js';
 
 const data = realGameData();
 const fresh = () => createNewGame(data, defaultPartySpecs(data));

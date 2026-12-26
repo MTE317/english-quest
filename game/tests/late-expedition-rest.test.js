@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
-import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../js/game-state.js';
 import { maxHp, maxMp } from '../js/character.js';
 import { GameSession } from '../js/save.js';
 import { MemoryStorage } from './helpers.js';
 import {
-  startRun, startNextBattle, afterBattle, returnToTown, continueRun, lateRestStop,
+  startRun, startNextBattle, afterBattle, returnToTown, continueRun, flushPendingLoot,
 } from '../js/dungeon.js';
 
 const data = await loadLiveData();
@@ -23,7 +23,7 @@ function setup(key, floor, legacy = false) {
   s.startNew(game);
   startRun(data, s, { dungeonId:node.id, worldStoneId, stoneId:'00', seed:481 });
   s.updateRun(r => {
-    if (legacy) delete r.lateRestVersion;
+    if (legacy) r.lateRestVersion = 1;
     delete r.bounty;
     r.floor = floor;
   });
@@ -43,61 +43,72 @@ function win(s) {
   afterBattle(data, s);
 }
 
-test('休息は対象2地点の勝利時だけ。戦闘不能・旧遠征・他の地点には加算しない', () => {
-  for (const [key,floor,hp,mp] of [
-    ['36',2,35,25], ['36',4,35,25], ['36',6,35,25], ['36',8,50,40],
-    ['45',3,35,25], ['45',6,35,25], ['45',9,50,40],
-    ['36',3,0,0], ['43',3,0,0], ['45',2,0,0],
+test('全7旧休息地点でも新旧遠征とも自動回復・無料帰還を行わない', () => {
+  for (const [key,floor] of [
+    ['36',2], ['36',4], ['36',6], ['36',8], ['45',3], ['45',6], ['45',9],
+    ['36',3], ['43',3], ['45',2],
   ]) {
     const {s} = setup(key,floor);
     const prev = setup(key,floor,true).s;
-    win(s);
-    win(prev);
-    const [hurt,down,full] = s.game.party;
-    assert.equal(hurt.hp, prev.game.party[0].hp + Math.round(maxHp(data,hurt)*hp/100));
-    assert.equal(hurt.mp, prev.game.party[0].mp + Math.round(maxMp(data,hurt)*mp/100));
-    assert.equal(down.hp,0);
-    assert.equal(full.hp,maxHp(data,full));
-    assert.equal(full.mp,maxMp(data,full));
+    assert.equal(s.run.lateRestVersion,undefined);
+    win(s); win(prev);
+    assert.deepEqual(s.game.party,prev.game.party);
+    assert.equal(s.game.party[0].hp,1);
+    assert.equal(s.game.party[0].mp,0);
+    assert.equal(s.game.party[1].hp,0);
+    assert.equal(s.run.state,'ready');
     assert.equal(prev.run.state,'ready');
-    assert.equal(s.run.state,key === '45' && floor === 3 ? 'return_point' : 'ready');
     assert.deepEqual(s.run.earned,prev.run.earned);
     assert.deepEqual(s.run.backpack,prev.run.backpack);
     assert.equal(s.run.rng,prev.run.rng);
-    assert.throws(() => returnToTown(data,prev));
+    assert.throws(() => returnToTown(data,s),/踏破後/);
   }
 });
 
-test('零号3戦目の帰還は羽を消費せず戦利品を保持し、踏破扱いにしない', () => {
-  const {s,storage} = setup('45',3);
-  const site = s.run.dungeonId;
+test('既に休息済みのv5帰還ポイントは回復を取り消さず羽による帰還に移行する', () => {
+  const {s,storage} = setup('45',3,true);
   win(s);
-  const carried = s.run.backpack.gear.map(x => x.uid);
-  assert.ok(carried.length);
-  const feathers = s.game.items.return_feather;
-  const restored = new GameSession({storage});
-  assert.ok(lateRestStop(restored.run).canReturn);
-  returnToTown(data,restored);
+  s.updateRun((r,g)=>{
+    r.state='return_point';
+    g.party[0].hp=Math.min(maxHp(data,g.party[0]),g.party[0].hp+100);
+    g.party[0].mp=Math.min(maxMp(data,g.party[0]),g.party[0].mp+10);
+    g.items.return_feather=2;
+  });
+  const site=s.run.dungeonId, party=structuredClone(s.game.party), carried=structuredClone(s.run.backpack);
+  const restored=new GameSession({storage});
+  normalizeSessionGame(data,restored);
+  assert.equal(restored.run.state,'ready');
+  assert.equal(restored.run.lateRestVersion,undefined);
+  assert.deepEqual(restored.game.party,party);
+  assert.deepEqual(restored.run.backpack,carried);
+  assert.deepEqual(new GameSession({storage}).run,restored.run);
+  assert.throws(()=>returnToTown(data,restored),/踏破後/);
+  returnToTown(data,restored,'return_feather');
   assert.equal(restored.run,null);
-  assert.equal(restored.game.items.return_feather,feathers);
+  assert.equal(restored.game.items.return_feather,1);
   assert.ok(!restored.game.cleared?.[site]);
-  for (const uid of carried) assert.equal(restored.game.storage.gear.filter(x=>x.uid===uid).length,1);
+  for(const {uid} of carried.gear) assert.equal(restored.game.storage.gear.filter(x=>x.uid===uid).length,1);
 });
 
-test('先へ進むと無料帰還は終了し、逃走・再読込で休息は繰り返されない', () => {
-  const {s,storage} = setup('45',3);
-  win(s);
-  const hp = s.game.party[0].hp;
-  continueRun(s);
-  assert.throws(() => returnToTown(data,s));
-  startNextBattle(data,s);
-  s.run.battle.result = 'fled';
-  afterBattle(data,s);
-  const restored = new GameSession({storage});
-  assert.equal(restored.run.state,'ready');
-  assert.equal(restored.run.floor,4);
-  assert.equal(restored.game.party[0].hp,hp);
-  assert.throws(() => returnToTown(data,restored));
+test('旧休息後の保留戦利品・戦闘中のセーブは消失・重複しない', () => {
+  const {s,storage} = setup('45',3,true);
+  const battle = structuredClone(s.run.battle);
+  s.save();
+  const resumed=new GameSession({storage});
+  normalizeSessionGame(data,resumed);
+  assert.deepEqual(resumed.run.battle,battle);
+  win(resumed);
+  resumed.updateRun(r=>{
+    r.state='loot'; r.afterLoot='return_point';
+    r.pendingLoot=[{type:'material',id:'enchant_powder',count:3}];
+  });
+  const reloaded=new GameSession({storage});
+  normalizeSessionGame(data,reloaded);
+  const before=reloaded.run.backpack.materials.enchant_powder??0;
+  flushPendingLoot(data,reloaded); flushPendingLoot(data,reloaded);
+  assert.equal(reloaded.run.state,'ready');
+  assert.equal(reloaded.run.backpack.materials.enchant_powder,before+3);
+  assert.throws(()=>returnToTown(data,reloaded),/踏破後/);
 });
 
 test('敵能力版5は強敵3体・中ボス2体だけを差し替え、旧版4も再開可能', () => {

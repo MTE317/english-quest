@@ -8,7 +8,7 @@ import { makeEncounter } from '../../js/encounter.js';
 import { goldForEnemy } from '../../js/loot.js';
 import { rollMonsterMaterials } from '../../js/monster-material-drops.js';
 import { currentSeasonId, worldEntries } from '../../js/world-journey.js';
-import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from '../../js/guild-points.js';
+import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from '../legacy-town/guild-points.js';
 import { recordRecipeArrival, recordRecipeVictory, isRecipeUnlocked } from '../../js/recipe-unlocks.js';
 import { matchesNeed, parseMaterialNeed } from '../../js/town.js';
 import { recordMonsterDefeats } from '../../js/monster-knowledge.js';

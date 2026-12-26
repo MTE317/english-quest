@@ -148,6 +148,13 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     }
   }
   if (data.currentBattleOnly) assertCurrentBattleRules(game, run);
+  // Rest is retired for all public expeditions. Do not reverse recovery already
+  // settled in a v5 save, touch active battles or discard pending loot.
+  if (run?.worldVersion === 2) {
+    delete run.lateRestVersion;
+    if (run.state === 'return_point') run.state = 'ready';
+    if (run.afterLoot === 'return_point') run.afterLoot = 'ready';
+  }
   if (data.currentWorldOnly) {
     // 廃止した訓練場の報酬用記録。実際の学習日誌・SRS・詠唱や取得済みEXP/APとは別。
     for (const key of ['xpPerQuestion','trainingRewardDay','trainingRewardIds']) delete game[key];
@@ -370,6 +377,12 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
 // Town adoption is atomic: on quota, backup or competing-session failure the
 // original in-memory and persisted equipment remain playable with the old rules.
 export function normalizeSessionGame(data, session) {
+  const run = session.run;
+  if (!session.readOnly && run?.worldVersion === 2 && (Object.hasOwn(run, 'lateRestVersion')
+      || run.state === 'return_point' || run.afterLoot === 'return_point')) {
+    session.updateRun((r, game) => normalizeGame(data, game, r));
+    return session.game;
+  }
   if (!session.run && session.game && !session.readOnly && ((data.balance.equipment_weight?.enabled === true
         && session.game.equipmentWeightGeneration !== WEIGHT_C) || needsPublicEquipment(session.game, data)
         || (data.retiredCommonTree && session.game.party?.some(m => m.common?.length))

@@ -51,6 +51,11 @@ test('旧ファイルが存在しない公開環境でも現行ゲームを構�
   assert.equal(data.ranks.length, 0);
   assert.equal(data.backpackTiers.length, 0);
   assert.equal(data.worldRoutes.nodes.length, 123);
+  assert.equal(data.dungeons.size,123);
+  assert.equal(data.dropTables.size,123);
+  assert.equal(data.dungeonFloors.length,602);
+  assert.ok(data.dungeonFloors.every(row=>data.dungeons.has(row.dungeonId)));
+  assert.ok(fetched.includes('world_source_templates.json'));
   assert.equal(data.seasonCalendarRetired, true);
   assert.ok(data.facilities.length > 0);
   assert.equal(data.currentEquipmentOnly,true);

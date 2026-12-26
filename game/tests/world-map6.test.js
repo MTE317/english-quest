@@ -16,7 +16,7 @@ import { dropRefreshRole } from '../js/drop-refresh.js';
 import { levelBasedEnemyXp } from '../js/expedition-experience.js';
 import { rollBattleLoot } from '../js/loot.js';
 import { gearDef } from '../js/character.js';
-import { pinEnemyStatPreview } from '../js/encounter-stat-preview.js';
+import { pinEnemyStatPreview, pinEnemyStatsForSite } from '../js/encounter-stat-preview.js';
 import { dropRefreshMonsterInfo } from '../js/ui/drop-refresh-catalog.js';
 import { enemySpriteUrl } from '../js/ui/enemy-sprite.js';
 import { expeditionBattleScene } from '../js/ui/scenery.js';
@@ -91,6 +91,62 @@ test('風鳴りの山道から氷原へ続行し、戦闘再開・分岐・帰�
     assert.deepEqual(entry(saved.game),['46',key]);
     assert.equal(saved.game.cleared[node.id],1);
   }
+});
+
+// Use the actual first v5 release's archived revisions rather than inventing
+// old profiles; enter MAP6 via normal game operations and save/reload.
+const earlyV5=JSON.parse(readFileSync(new URL('./fixtures/v5-first-release-run.json',import.meta.url),'utf8')).run;
+test('初期v5の遠征から後発の同★地域へ移動しても配置版・行動数・装備差が欠落しない',()=>{
+  const {storage,session:s}=begin('11');
+  s.updateRun(r=>{
+    r.enemyStatRevisions={...earlyV5.enemyStatRevisions};
+    delete r.gearGapVersion;
+  });
+  clear(s);
+  go(s,'forward');
+  enterWorldFrontier(data,s,sites[0].id,s.run.worldVisit);
+  assert.deepEqual(s.run.enemyStatRevisions,earlyV5.enemyStatRevisions);
+  assert.equal(s.run.enemyStatSiteRevisions[sites[0].id],data.encounterStatPreview.active[4]);
+  startNextBattle(data,s);
+  const resumed=new GameSession({storage});
+  assert.deepEqual(resumed.run.battle,s.run.battle);
+  assert.ok(resumed.run.battle.enemies.every(e=>e.star===4&&e.gearGapStar===4));
+  // All later same-star placements must resolve to the active stats, even when
+  // the old star revision has some guest species but lacks newly authored ones.
+  for (const node of data.worldRoutes.nodes.filter(n=>n.region>=6&&n.rank<=7)){
+    const run={...earlyV5,dungeonId:node.id,enemyStatRevisions:{...earlyV5.enemyStatRevisions}};
+    pinEnemyStatsForSite(data,run,node);
+    const live=worldDataForRun(data,run);
+    const fresh={...earlyV5,dungeonId:node.id,enemyActionCounts:{...data.balance.enemy_action_counts}};
+    pinEnemyStatPreview(data,fresh);
+    const current=worldDataForRun(data,fresh);
+    assert.deepEqual(run.enemyStatRevisions,earlyV5.enemyStatRevisions);
+    for (const {id} of node.habitat){
+      assert.deepEqual(live.encounterStatsByStar.get(node.rank).get(id),
+        data.encounterStatPreview.revisions.get(node.rank+':'+data.encounterStatPreview.active[node.rank]).get(id),node.id+':'+id);
+      const oldEnemy=makeEnemy(live,id,{dungeonId:node.id}),newEnemy=makeEnemy(current,id,{dungeonId:node.id});
+      for(const key of ['lv','hp','mp','str','mag','def','res','spd','actionCount','star','gearGapStar'])
+        assert.equal(oldEnemy[key],newEnemy[key],node.id+':'+id+':'+key);
+    }
+    // Moving back to an older site selects the original ★ revision.
+    run.dungeonId='map1_grassland';
+    assert.equal(worldDataForRun(data,run).encounterStatsByStar.get(node.rank),
+      data.encounterStatPreview.revisions.get(node.rank+':'+earlyV5.enemyStatRevisions[node.rank]));
+  }
+});
+test('修正前に後発地域へ到着していたv5も次戦から補正し、保存済み戦闘は変えない',()=>{
+  const {storage,session:s}=begin('46');
+  startNextBattle(data,s);
+  s.updateRun(r=>{r.enemyStatRevisions={...earlyV5.enemyStatRevisions};delete r.gearGapVersion;});
+  const battle=structuredClone(s.run.battle);
+  const resumed=new GameSession({storage});
+  normalizeGame(data,resumed.game,resumed.run);
+  assert.deepEqual(resumed.run.battle,battle);
+  win(resumed);
+  resumed.updateRun(r=>{delete r.bounty;});
+  startNextBattle(data,resumed);
+  assert.ok(resumed.run.battle.enemies.every(e=>e.star===4&&e.gearGapStar===4));
+  assert.equal(new GameSession({storage}).run.enemyStatSiteRevisions[sites[0].id],data.encounterStatPreview.active[4]);
 });
 
 for (const [region,monsterCount,patternCount] of [[6,25,97],[7,34,112],[8,22,72],[9,30,106],[10,37,106],[11,29,110],[12,27,100],[13,25,72],[14,34,116],[15,30,94],[16,26,82],[17,30,101],[18,31,98],[19,21,63],[20,28,84]]) {

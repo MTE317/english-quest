@@ -67,6 +67,15 @@ async function checkAllJobDetails(page, warrior, state) {
 
 // テスト用の仲間だけを容量いっぱいにして、習得から交換・強化・保存復帰までを操作する。
 async function checkLearningFlow(page, warrior, state, width) {
+  // Skill-balance revisions change AP costs; verify the live master, the label,
+  // the exact debit, and save persistence rather than hard-coded retired prices.
+  const costs = await page.evaluate(async () => {
+    const { loadGameData } = await import('./js/gamedata.js?v=champion-combat-2');
+    const data = await loadGameData();
+    const slash = data.skills.get('V2-warrior-A02');
+    return {slash:slash.apToLearn, upgrades:slash.effect.levels.map(row=>row.ap),
+      crush:data.skills.get('V2-warrior-A03').apToLearn, ultimate:data.skills.get('V2-warrior-U01').apToLearn};
+  });
   await page.evaluate(async () => {
     const { GameSession } = await import('./js/save.js?v=current-cleanup-1');
     const session = new GameSession(), m = session.game.party[0];
@@ -90,11 +99,11 @@ async function checkLearningFlow(page, warrior, state, width) {
   const before = await order();
   assert.equal(await page.locator('.learning [data-mode], .learning input[type="search"]').count(), 0);
   assert.equal(before.length, 8);
-  assert.equal(await slash.locator('.sl-price b').textContent(), '120 AP');
+  assert.equal(await slash.locator('.sl-price b').textContent(), costs.slash + ' AP');
   assert.match(await slash.innerText(), /未習得/);
   await learn('A02');
   assert.deepEqual(await order(), before);
-  assert.equal(await slash.locator('.sl-price b').textContent(), '35 AP');
+  assert.equal(await slash.locator('.sl-price b').textContent(), costs.upgrades[0] + ' AP');
   assert.equal(await slash.locator('.sl-level').textContent(), 'Lv1');
   assert.equal(await slash.locator('.sl-equipped').textContent(), '装備中');
   assert.match(await detail.innerText(), /自動セットしました/);
@@ -103,7 +112,7 @@ async function checkLearningFlow(page, warrior, state, width) {
   await learn('A03');
   assert.match(await detail.innerText(), /入れ替えが必要/);
   const learned = (await state()).game.party[0];
-  assert.equal(learned.ap, 1860);
+  assert.equal(learned.ap, 2000 - costs.slash - costs.crush);
   assert.ok(learned.learned.includes('V2-warrior-A03'));
   assert.equal(learned.loadout.actions.at(-1), 'V2-warrior-A02');
   await detail.getByRole('button', { name: '入れ替える' }).click();
@@ -159,7 +168,7 @@ async function checkLearningFlow(page, warrior, state, width) {
   const final = (await state()).game.party[0];
   assert.equal(await page.locator('.sl-row.selected .sl-price').textContent(), '習得済み');
   assert.equal(final.skillLevels['V2-warrior-A02'], 5);
-  assert.equal(final.ap, 840);
+  assert.equal(final.ap, 2000 - costs.slash - costs.crush - costs.ultimate - costs.upgrades.reduce((sum, ap) => sum + ap, 0));
   assert.deepEqual(final.loadout.ultimate, ['V2-warrior-U01']);
   assert.deepEqual(final.loadout.actions, ['V2-warrior-A03', ...learned.loadout.actions.slice(1)]);
   await page.reload();
