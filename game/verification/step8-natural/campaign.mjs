@@ -118,7 +118,7 @@ function pickRoute(g,star){
     if(bossDone&&boss)s+=4;
     if(routePolicy==='adaptive'){
       // Close to zero XP, rank a new viable enemy band ahead of an easy grind.
-      // A failure penalty decays after leveling so a boss is retried with a stronger party.
+      // Extra boss priority at higher levels offsets some previous-failure penalty.
       s-=Math.min(4,tries*.30);
       s+=Math.max(0,lev-routeLvl(n)-2)*4;
       if(wantBoss&&finalBoss(n)&&!cleared(n))s-=Math.min(18,Math.max(0,lev-(targetLevel-3))*5);
