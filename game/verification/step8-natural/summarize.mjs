@@ -8,7 +8,7 @@ import {currentMonsterRole} from '../../js/enemy-placement-role.js';
 import {weaponStarFactor,armorStarFactor} from '../../js/early-encounter-balance.js';
 import {enchantCost} from '../../js/enchantment-roll.js';
 import {enchantPowderCost} from '../../js/workshop-materials.js';
-export const CASES=[['adaptive-1','100% お香あり'],['adaptive-0.9','90% お香あり'],['adaptive-0.8','80% お香あり'],['adaptive-none','100% お香なし']];
+export const CASES=[['adaptive-1','100% お香あり'],['adaptive-0.9','90% お香あり（★11終了準備から変更）'],['adaptive-0.8','80% お香あり（★11途中から変更）'],['adaptive-none','100% お香なし']];
 const sum=(items,fn)=>items.reduce((s,x)=>s+fn(x),0);
 const by=(row,kind,field)=>row.flow[kind]?.[field]??0;
 const metric=(row,kind)=>row.battleKinds[kind]??{battles:0,wins:0,questions:0,winQuestions:0,lossQuestions:0,mp:0,hp:0,ko:0};
@@ -98,7 +98,7 @@ const format=n=>n===null?'—':Number.isFinite(n)?n.toLocaleString('ja-JP'):Stri
 const mdRow=values=>'| '+values.map(format).join(' | ')+' |';
 const mdHeader=x=>[mdRow(x),mdRow(x.map((_,i)=>i===0?'---':'---:'))].join('\n');
 export function renderReport(cases,stamp){
-  const lines=[`# STEP8-2 自然育成・4条件比較（${stamp}）`,'','基準：PR #900 マージ後の main、seed 317、現在配置敵レベル優先の経路、同じ標準戦闘AI・回復/強化方針。お香なしは正答率100%。記録された完了★だけを集計。ゲーム数値は変更していない。単一シード・異なる探索経路であり、各勝率を独立試行の厳密な推定とは扱わない。遠征戦数は闘技場を除き、問題数は闘技場を含む。','','## 全体集計','',mdHeader(['条件','完了★','Lv','遠征','勝/戦','全滅','撤退','回答','実正答率','残高G','魔素','石','粉','闘技場勝/戦'])];
+  const lines=[`# STEP8-2 自然育成・4条件比較（${stamp}）`,'','基準：PR #900 マージ後の main、seed 317、現在配置敵レベル優先の経路、標準戦闘AI。お香なしは正答率100%。★1〜10は同じ回復・購入・強化方針。後半は80%条件の★11第5遠征後から強回復道具方針を採用、80/90%の★12は合法なボス優先経路を併用（90%の★11地域ボス勝利は変更前）。詳細はSTEP8-2.md。記録された完了★だけを集計。ゲーム数値は変更していない。単一シード・異なる探索経路であり、各勝率を独立試行の厳密な推定とは扱わない。遠征戦数は闘技場を除き、問題数は闘技場を含む。','','## 全体集計','',mdHeader(['条件','完了★','Lv','遠征','勝/戦','全滅','撤退','回答','実正答率','残高G','魔素','石','粉','闘技場勝/戦'])];
   for(const c of cases){const a=c.summary.filter(x=>x.stop==='stage-complete'),last=a.at(-1);if(!last)continue;lines.push(mdRow([c.label,last.star,last.endLevel,sum(a,r=>r.runs),`${sum(a,r=>r.wins)}/${sum(a,r=>r.battles)}`,sum(a,r=>r.wipes),sum(a,r=>r.retreats),sum(a,r=>r.questions),`${ratio(sum(a,r=>r.correct),sum(a,r=>r.questions))}%`,last.endGold,last.endMana,last.endStone,last.endPowder,`${sum(a,r=>r.arenaWins)}/${sum(a,r=>r.arenaBattles)}`]));}
   for(const c of cases){
     lines.push('',`## ${c.label}`,'','### 難易度と育成','',mdHeader(['★','遠征','勝/戦','全滅','撤退','回答','道中勝/戦','道中勝利問数','ボス勝/戦','ボス勝利問数','闘技場勝/戦','同★武器/6','武器平均+','未使用AP']));

@@ -1,14 +1,14 @@
 [
   {
     "case": 1,
-    "star": 11,
-    "completed": false,
-    "totalQuestions": 14804,
+    "star": 13,
+    "completed": true,
+    "totalQuestions": 19179,
     "party": [
       {
-        "lv": 101,
+        "lv": 120,
         "job": "warrior",
-        "ap": 10652,
+        "ap": 15590,
         "activeJobOutstanding": 1440,
         "experiencedJobOutstanding": 1440,
         "jobs": [
@@ -23,9 +23,9 @@
         ]
       },
       {
-        "lv": 101,
+        "lv": 120,
         "job": "paladin",
-        "ap": 12904,
+        "ap": 17860,
         "activeJobOutstanding": 6840,
         "experiencedJobOutstanding": 10680,
         "jobs": [
@@ -48,9 +48,9 @@
         ]
       },
       {
-        "lv": 101,
+        "lv": 120,
         "job": "ninja",
-        "ap": 10496,
+        "ap": 15200,
         "activeJobOutstanding": 6860,
         "experiencedJobOutstanding": 8890,
         "jobs": [
@@ -73,9 +73,9 @@
         ]
       },
       {
-        "lv": 101,
+        "lv": 120,
         "job": "white_mage",
-        "ap": 9668,
+        "ap": 14378,
         "activeJobOutstanding": 2980,
         "experiencedJobOutstanding": 2980,
         "jobs": [
@@ -90,9 +90,9 @@
         ]
       },
       {
-        "lv": 101,
+        "lv": 120,
         "job": "strategist",
-        "ap": 10506,
+        "ap": 15378,
         "activeJobOutstanding": 7700,
         "experiencedJobOutstanding": 11620,
         "jobs": [
@@ -115,9 +115,9 @@
         ]
       },
       {
-        "lv": 101,
+        "lv": 120,
         "job": "elementalist",
-        "ap": 9762,
+        "ap": 14514,
         "activeJobOutstanding": 7700,
         "experiencedJobOutstanding": 14910,
         "jobs": [
@@ -140,20 +140,20 @@
         ]
       }
     ],
-    "totalAP": 63988,
+    "totalAP": 92920,
     "totalActiveOutstanding": 33520,
     "totalExperiencedOutstanding": 50520
   },
   {
     "case": 0.9,
-    "star": 11,
-    "completed": false,
-    "totalQuestions": 17322,
+    "star": 13,
+    "completed": true,
+    "totalQuestions": 21552,
     "party": [
       {
-        "lv": 107,
+        "lv": 120,
         "job": "warrior",
-        "ap": 11380,
+        "ap": 15746,
         "activeJobOutstanding": 1440,
         "experiencedJobOutstanding": 1440,
         "jobs": [
@@ -168,9 +168,9 @@
         ]
       },
       {
-        "lv": 107,
+        "lv": 120,
         "job": "paladin",
-        "ap": 14296,
+        "ap": 18932,
         "activeJobOutstanding": 6440,
         "experiencedJobOutstanding": 10930,
         "jobs": [
@@ -193,9 +193,9 @@
         ]
       },
       {
-        "lv": 107,
+        "lv": 120,
         "job": "ninja",
-        "ap": 11254,
+        "ap": 15506,
         "activeJobOutstanding": 6860,
         "experiencedJobOutstanding": 8890,
         "jobs": [
@@ -218,9 +218,9 @@
         ]
       },
       {
-        "lv": 107,
+        "lv": 120,
         "job": "white_mage",
-        "ap": 11002,
+        "ap": 15152,
         "activeJobOutstanding": 2980,
         "experiencedJobOutstanding": 2980,
         "jobs": [
@@ -235,9 +235,9 @@
         ]
       },
       {
-        "lv": 107,
+        "lv": 120,
         "job": "strategist",
-        "ap": 11642,
+        "ap": 16158,
         "activeJobOutstanding": 7700,
         "experiencedJobOutstanding": 11620,
         "jobs": [
@@ -260,9 +260,9 @@
         ]
       },
       {
-        "lv": 107,
+        "lv": 120,
         "job": "elementalist",
-        "ap": 10866,
+        "ap": 15046,
         "activeJobOutstanding": 7220,
         "experiencedJobOutstanding": 14950,
         "jobs": [
@@ -285,20 +285,20 @@
         ]
       }
     ],
-    "totalAP": 70440,
+    "totalAP": 96540,
     "totalActiveOutstanding": 32640,
     "totalExperiencedOutstanding": 50810
   },
   {
     "case": 0.8,
-    "star": 11,
-    "completed": false,
-    "totalQuestions": 19703,
+    "star": 13,
+    "completed": true,
+    "totalQuestions": 22835,
     "party": [
       {
-        "lv": 104,
+        "lv": 120,
         "job": "warrior",
-        "ap": 11124,
+        "ap": 13626,
         "activeJobOutstanding": 1440,
         "experiencedJobOutstanding": 1440,
         "jobs": [
@@ -313,9 +313,9 @@
         ]
       },
       {
-        "lv": 104,
+        "lv": 120,
         "job": "paladin",
-        "ap": 13643,
+        "ap": 16301,
         "activeJobOutstanding": 7480,
         "experiencedJobOutstanding": 10600,
         "jobs": [
@@ -338,9 +338,9 @@
         ]
       },
       {
-        "lv": 104,
+        "lv": 120,
         "job": "ninja",
-        "ap": 10974,
+        "ap": 13392,
         "activeJobOutstanding": 6860,
         "experiencedJobOutstanding": 8890,
         "jobs": [
@@ -363,9 +363,9 @@
         ]
       },
       {
-        "lv": 104,
+        "lv": 120,
         "job": "white_mage",
-        "ap": 10493,
+        "ap": 12995,
         "activeJobOutstanding": 2980,
         "experiencedJobOutstanding": 2980,
         "jobs": [
@@ -380,9 +380,9 @@
         ]
       },
       {
-        "lv": 104,
+        "lv": 120,
         "job": "strategist",
-        "ap": 11092,
+        "ap": 13762,
         "activeJobOutstanding": 7700,
         "experiencedJobOutstanding": 11620,
         "jobs": [
@@ -405,9 +405,9 @@
         ]
       },
       {
-        "lv": 104,
+        "lv": 120,
         "job": "elementalist",
-        "ap": 10454,
+        "ap": 12962,
         "activeJobOutstanding": 8180,
         "experiencedJobOutstanding": 14740,
         "jobs": [
@@ -430,20 +430,20 @@
         ]
       }
     ],
-    "totalAP": 67780,
+    "totalAP": 83038,
     "totalActiveOutstanding": 34640,
     "totalExperiencedOutstanding": 50270
   },
   {
     "case": "100-none",
-    "star": 10,
-    "completed": false,
-    "totalQuestions": 14544,
+    "star": 13,
+    "completed": true,
+    "totalQuestions": 20083,
     "party": [
       {
-        "lv": 99,
+        "lv": 120,
         "job": "warrior",
-        "ap": 12812,
+        "ap": 18518,
         "activeJobOutstanding": 1440,
         "experiencedJobOutstanding": 1440,
         "jobs": [
@@ -458,9 +458,9 @@
         ]
       },
       {
-        "lv": 99,
+        "lv": 120,
         "job": "paladin",
-        "ap": 15400,
+        "ap": 21292,
         "activeJobOutstanding": 6840,
         "experiencedJobOutstanding": 10680,
         "jobs": [
@@ -483,9 +483,9 @@
         ]
       },
       {
-        "lv": 99,
+        "lv": 120,
         "job": "ninja",
-        "ap": 13022,
+        "ap": 18404,
         "activeJobOutstanding": 6860,
         "experiencedJobOutstanding": 8890,
         "jobs": [
@@ -508,9 +508,9 @@
         ]
       },
       {
-        "lv": 99,
+        "lv": 120,
         "job": "white_mage",
-        "ap": 12230,
+        "ap": 17600,
         "activeJobOutstanding": 2980,
         "experiencedJobOutstanding": 2980,
         "jobs": [
@@ -525,9 +525,9 @@
         ]
       },
       {
-        "lv": 99,
+        "lv": 120,
         "job": "strategist",
-        "ap": 13200,
+        "ap": 18864,
         "activeJobOutstanding": 7700,
         "experiencedJobOutstanding": 11620,
         "jobs": [
@@ -550,9 +550,9 @@
         ]
       },
       {
-        "lv": 99,
+        "lv": 120,
         "job": "elementalist",
-        "ap": 12564,
+        "ap": 18030,
         "activeJobOutstanding": 7700,
         "experiencedJobOutstanding": 14910,
         "jobs": [
@@ -575,7 +575,7 @@
         ]
       }
     ],
-    "totalAP": 79228,
+    "totalAP": 112708,
     "totalActiveOutstanding": 33520,
     "totalExperiencedOutstanding": 50520
   }

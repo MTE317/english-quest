@@ -1,4 +1,4 @@
-# STEP8 — 自然育成通しプレイ（途中経過・再開可能）
+# STEP8 — 自然育成通しプレイ（STEP8-2・4条件★1〜12完了）
 
 検証基準は PR #900 マージ後の `main` (`ade7284be4131471541127644d1b58dfeb40038a`、tree `9d31d543a633b6f30911f5d79f6ecba7f3ec4c41`)。本ディレクトリは検証のみ。ゲームの戦闘・報酬・成長・装備・調合・学習設定を変更していない。`RESULTS.md` は保存時点での結果であり、未完の★を完了扱いしない。
 
@@ -56,4 +56,22 @@ node game/verification/step8-natural/gear-counterfactual.mjs /tmp/eq-step8-gear.
 node game/verification/step8-natural/ap-budget.mjs game/verification/step8-natural/checkpoints/adaptive-{1,0.9,0.8,none}.json.gz
 # 各実行を step8-adaptive-{1,0.9,0.8,none}.state.json と命名する場合
 python game/verification/step8-natural/capture-boundaries.py /path/to/campaign-working-directory
+```
+
+
+### 後半における合法な回復・経路方針の分岐
+
+全条件の★1〜10は同じ購入/回復方針。80%の★11は第5遠征後の実際の町セーブを複製して `recovery-policy-variant.patch` の強回復道具購入方針を比較した。元条件の未完★11第84遠征後の保存は `baseline-0.8-interrupted.json.gz`、強回復方針の突破結果は `recovery-variant-star11.jsonl` と `recovery-variant-star11-complete.json.gz`。採用する80%系列は元の★1〜10と強回復方針の★11（第1〜5遠征は同一）、続く★12の実績を連結。90%の★11の第61遠征後に方針を切り替えたが、地域ボスは既に元方針で突破していた。第61遠征直後の保存と、切替後の町準備・闘技場からの集計を区別する。80/90%の★12には `continuation-policy.patch` を用いる。どちらも実際の合法な購入・出発・戦闘・攻略先の選択であり、元ゲームは変更しない。
+
+```sh
+# 必ずコピーした検証用保存のみを使用する。
+patch -o game/verification/step8-natural/.recovery-variant.mjs \
+  game/verification/step8-natural/campaign.mjs < game/verification/step8-natural/recovery-policy-variant.patch
+patch -o game/verification/step8-natural/.continuation-variant.mjs \
+  game/verification/step8-natural/campaign.mjs < game/verification/step8-natural/continuation-policy.patch
+node game/verification/step8-natural/recovery-comparison.mjs \
+  game/verification/step8-natural/checkpoints/recovery-variant-source.json.gz \
+  game/verification/step8-natural/checkpoints/baseline-0.8-interrupted.json.gz \
+  game/verification/step8-natural/results/baseline-0.8-through10.jsonl \
+  game/verification/step8-natural/results/recovery-variant-star11.jsonl
 ```

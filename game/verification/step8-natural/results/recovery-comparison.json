@@ -1,0 +1,44 @@
+{
+  "star": 11,
+  "sourceRuns": 5,
+  "sourceQuestions": 18518,
+  "policy": "same checkpoint/seed; change shop budget and preference for high-absolute-heal items; natural paths can diverge; baseline was interrupted, not a clear",
+  "baseline": {
+    "completed": false,
+    "runs": 79,
+    "clears": 39,
+    "wipes": 34,
+    "retreats": 8,
+    "questions": 4137,
+    "wins": 275,
+    "battles": 309,
+    "shopGold": 255100,
+    "endGold": 15590720,
+    "endLevel": 110,
+    "itemsUsed": {
+      "revive_salts": 145,
+      "potion": 355,
+      "ether": 9,
+      "mana_s": 15
+    }
+  },
+  "strongerStock": {
+    "completed": true,
+    "runs": 30,
+    "clears": 27,
+    "wipes": 4,
+    "retreats": 1,
+    "questions": 1721,
+    "wins": 124,
+    "battles": 128,
+    "shopGold": 380000,
+    "endGold": 11760265,
+    "endLevel": 110,
+    "itemsUsed": {
+      "ether": 2,
+      "life_drop": 55,
+      "mana_l": 5,
+      "vital_l": 5
+    }
+  }
+}
