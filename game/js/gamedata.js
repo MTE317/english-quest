@@ -29,7 +29,8 @@ import { installMaterialCraftRecipes } from './craft-access.js?v=gear12-1';
 import { installRecipeUnlocks } from './recipe-unlocks.js?v=gear12-1';
 import { installMonsterMaterialDrops } from './monster-material-drops.js?v=step9-debug-cleanup-1';
 import { installEssenceData } from './essences.js?v=gear12-1';
-import { installWorldData } from './world-journey.js?v=current-battle-2';
+import { installWorldData } from './world-journey.js?v=d-route-1';
+import { installWorldDiscovery } from './world-discovery.js?v=d-route-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=step9-debug-cleanup-1';
@@ -368,6 +369,7 @@ export function buildGameData(raw) {
       validateNamedDropBalance(current);
       installWorldEconomy(current);
       installWorldDifficulty(current,raw.worldDifficulty);
+      installWorldDiscovery(current);
       // Templates are construction inputs, not playable or discoverable locations.
       const ids = new Set(current.worldRoutes.nodes.map(node => node.id));
       current.worldSourceTemplates = {

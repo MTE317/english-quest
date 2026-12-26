@@ -65,6 +65,7 @@ test('始まりのストーン・地域別出発・すべての方向選択・�
   assert.deepEqual(allowedDungeons(current,{}),[]);
   g.worldJourney.stones=current.worldRoutes.stones.map(s=>s.id);
   g.worldJourney.visited=current.worldRoutes.nodes.map(n=>n.key);
+  g.worldJourney.seen=[...g.worldJourney.visited];
   for(const stone of current.worldRoutes.stones){
     assert.deepEqual(worldEntries(current,g,stone.id),worldEntries(historical,g,stone.id));
   }
@@ -116,13 +117,13 @@ test('旧地図の進行を現行へ誤変換しない。現行の敵世代の�
   const game=fresh(current);
   game.worldJourney={version:1,stones:['legacy']};
   const before=structuredClone(game);
-  assert.throws(()=>normalizeGame(current,game),/現行ワールドマップに対応していません/);
+  assert.throws(()=>normalizeGame(current,game),/初期化/);
   assert.deepEqual(game,before);
-  assert.throws(()=>worldDataForRun(current,{worldVersion:1,dungeonId:'world_a'}),/廃止された/);
-  assert.throws(()=>worldDataForRun(current,{worldVersion:2,dungeonId:'region1_a'}),/廃止された/);
+  assert.throws(()=>worldDataForRun(current,{worldVersion:1,dungeonId:'world_a'}),/初期化/);
+  assert.throws(()=>worldDataForRun(current,{worldVersion:2,dungeonId:'region1_a'}),/初期化/);
   // 世代固定は、最新の戦闘調整が入っても既存の遠征を再開するために必要。
   const previous=historical.previousEnemyRedesignWorld;
   const oldRun={worldVersion:2,worldLayout:'map1',worldEncounterRevision:previous.worldRoutes.encounterRevision};
-  assert.throws(()=>worldDataForRun(current,oldRun),/旧敵編成/);
+  assert.throws(()=>worldDataForRun(current,oldRun),/初期化/);
   assert.equal(worldDataForRun(historical,oldRun).worldRoutes.encounterRevision,previous.worldRoutes.encounterRevision);
 });

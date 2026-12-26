@@ -40,6 +40,14 @@ export function worldNode(data, id) {
 /** 旧地図の進行を誤って現行地図に変換せず、正本に手を加える前に拒否する。 */
 export function assertCurrentWorldProgress(data, game, run) {
   if (!data.currentWorldOnly) return;
+  if (data.worldDiscovery) {
+    for (const map of [game?.worldJourney, run?.snapshot?.worldJourney]) {
+      if (map && map.discoveryVersion !== data.worldDiscovery.version)
+        throw Error('現行v5の新しい探索方式に対応していないセーブです。セーブ管理から初期化してください。');
+    }
+    if (run?.worldVersion && run.worldDiscoveryVersion !== data.worldDiscovery.version)
+      throw Error('旧探索方式の遠征です。セーブ管理から初期化してください。');
+  }
   if (run?.training) throw Error('この育成遠征は廃止された旧戦闘仕様です。');
   for (const map of [game?.worldJourney, run?.snapshot?.worldJourney]) {
     if (map && (map.version !== data.worldRoutes.version || map.layout !== data.worldRoutes.layout)) {
@@ -244,6 +252,17 @@ function migrateRegion1(data, game) {
 export function ensureWorldJourney(data, game) {
   if (!data.worldRoutes) return null;
   const layout = data.worldRoutes.layout;
+  if (data.worldDiscovery) {
+    assertCurrentWorldProgress(data, game, null);
+    const map = game.worldJourney ??= {
+      version:data.worldRoutes.version, layout, discoveryVersion:data.worldDiscovery.version,
+      stones:[data.worldRoutes.startStone], seen:[], visited:[], exits:[], paths:[],
+    };
+    for (const stone of data.worldRoutes.stones.filter(s => map.stones.includes(s.id))) {
+      for (const key of stone.entries) if (!map.seen.includes(key)) map.seen.push(key);
+    }
+    return map;
+  }
   if (data.currentWorldOnly && game.worldJourney) {
     const map = game.worldJourney;
     assertCurrentWorldProgress(data, game, null);
@@ -313,6 +332,12 @@ export function ensureWorldJourney(data, game) {
 
 export function worldEntries(data, game, stoneId = data.worldRoutes?.startStone, { includeWarps = true } = {}) {
   if (!game.worldJourney?.stones.includes(stoneId)) return [];
+  if (data.worldDiscovery) {
+    const stone = data.worldRoutes.stones.find(s => s.id === stoneId);
+    if (!stone) return [];
+    return data.worldRoutes.nodes.filter(n => !n.pending && (n.region ?? 1) === stone.region
+      && (stone.entries.includes(n.key) || (includeWarps && game.worldJourney.seen.includes(n.key))));
+  }
   const season = !data.seasonCalendarRetired && data.worldRoutes.version === 2
     ? currentSeasonId(data, { day: (game.day ?? 1) + data.worldRoutes.expeditionDays }) : null;
   const entries = (data.worldRoutes.stones.find(s => s.id === stoneId)?.entries ?? []).map(key => worldNode(data, key))
@@ -332,6 +357,7 @@ export function currentSeasonId(data, game) {
 /** 現行地図では実入場済みの地点へ、その地域の解放済みストーンから直接出発できる。
  *  旧地図の欠片と季節制限は従来の始まりのストーンで扱う。 */
 export function warpShardEntries(data, game, { includeOutOfSeason = false, stoneId = data.worldRoutes.startStone } = {}) {
+  if (data.worldDiscovery) return []; // 発見済み地点はworldEntriesから直接出発
   const routes = data.worldRoutes;
   const redesigned = routes.version === 2;
   const stone = routes.stones.find(s => s.id === stoneId);
@@ -355,6 +381,7 @@ export function warpShardSeasonLabel(data, node) {
 
 /** 欠片の地点を踏破したら、欠片を手に入れる（地図の記録と一緒に全滅で巻き戻る）。 */
 export function gainWarpShard(data, game, run) {
+  if (data.worldDiscovery) return false;
   const node = worldNode(data, run.dungeonId);
   if (!node?.warpShard) return false;
   const map = ensureWorldJourney(data, game);
@@ -395,6 +422,7 @@ export function exitChoices(data, game, run, season) {
 }
 
 export function revealWorldExits(data, game, run) {
+  if (data.worldDiscovery) throw Error('現行の発見は踏破精算時のみ行います。');
   const node = worldNode(data, run.dungeonId);
   const map = ensureWorldJourney(data, game);
   for (const exit of node.exits) {
@@ -406,6 +434,23 @@ export function revealWorldExits(data, game, run) {
 
 export function worldGraph(data, game, season) {
   const map = ensureWorldJourney(data, game);
+  if (data.worldDiscovery) {
+    const nodes = data.worldRoutes.nodes.filter(n => !n.pending && map.seen.includes(n.key));
+    const stones = data.worldRoutes.stones.filter(s => map.stones.includes(s.id));
+    const edges = stones.flatMap(s => s.entries.map(key => ({
+      id:`${s.id}:${key}`, from:s.id, to:key, label:'入口', open:true, passed:(game.cleared?.[worldNode(data,key)?.id] ?? 0) > 0,
+    })));
+    for (const node of nodes) for (const exit of node.exits) {
+      const id = `${node.key}:${exit.to}`;
+      if (!map.exits.includes(id)) continue;
+      const target = nodes.find(n => n.key === exit.to);
+      if (target || stones.some(s => s.id === exit.to)) edges.push({
+        id, from:node.key, to:exit.to, label:'発見済み', open:true,
+        passed:target ? (game.cleared?.[target.id] ?? 0) > 0 : true,
+      });
+    }
+    return {nodes, stones, edges, map};
+  }
   const visibleStones = new Set(map.stones);
   const edges = [];
   const start = data.worldRoutes.startStone;

@@ -125,21 +125,20 @@ test('公開123地点の出発一覧は最初の5地域は各9地点、氷原・
   assert.equal(new Set(listed).size, 123);
 });
 
-test('MAP解放と実入場の条件を維持し、遠征中の続行入口は従来どおり', () => {
+test('地域解放と発見だけで出発でき、未発見・別MAPからは出発不可', () => {
   const game = fresh();
   const stone = published.find(s => s.region === 2);
   const extra = regionalNodes(stone).find(n => !stone.entries.includes(n.key));
-  game.worldJourney.seen.push(extra.key); // 発見だけでは未解放
+  game.worldJourney.seen.push(extra.key);
   assert.deepEqual(worldEntries(data, game, stone.id), []);
   game.worldJourney.stones.push(stone.id);
-  assert.deepEqual(worldEntries(data, game, stone.id).map(n => n.key), stone.entries);
-  game.worldJourney.visited.push(extra.key);
   assert.ok(worldEntries(data, game, stone.id).includes(extra));
+  assert.ok(!game.worldJourney.visited.includes(extra.key));
   assert.ok(!worldEntries(data, game, origin).includes(extra));
   assert.deepEqual(worldEntries(data, game, stone.id, { includeWarps: false }).map(n => n.key), stone.entries);
 });
 
-test('旧MAP1集中ワープの保存記録を維持し、再読込後は所属MAPからのみ出発できる', () => {
+test('すべての地域で発見済み未踏破の地点は所属MAPからのみ直接出発できる', () => {
   for (const stone of published.filter(s => s.region > 1)) {
     const storage = new MemoryStorage();
     let session = new GameSession({storage});
@@ -147,15 +146,13 @@ test('旧MAP1集中ワープの保存記録を維持し、再読込後は所属M
     const entry = worldNode(data, stone.entries[0]);
     const extra = regionalNodes(stone).find(n => !stone.entries.includes(n.key));
     game.worldJourney.stones.push(stone.id);
-    game.worldJourney.visited.push(entry.key, extra.key);
-    game.worldJourney.paths.push(`${origin}:${entry.key}`, `${origin}:${extra.key}`);
+    game.worldJourney.seen.push(entry.key, extra.key);
     session.startNew(game);
     session = new GameSession({storage});
     const graph = worldGraph(data, session.game);
     for (const node of [entry, extra]) {
-      assert.ok(graph.edges.some(e => e.from === stone.id && e.to === node.key && e.passed));
+      assert.ok(graph.nodes.some(n=>n.key===node.key&&!n.unknown));
       assert.ok(!graph.edges.some(e => e.from === origin && e.to === node.key));
-      assert.ok(session.game.worldJourney.paths.includes(`${origin}:${node.key}`));
     }
     assert.throws(() => startRun(data, session, { dungeonId: extra.id, worldStoneId: origin, stoneId: '00', seed: 123 }), /出発できる入口/);
     assert.equal(session.run, null);
@@ -163,6 +160,6 @@ test('旧MAP1集中ワープの保存記録を維持し、再読込後は所属M
     session = new GameSession({storage});
     assert.equal(session.run.dungeonId, extra.id);
     assert.equal(session.run.worldStoneId, stone.id);
-    assert.ok(session.game.worldJourney.paths.includes(`${stone.id}:${extra.key}`));
+    assert.ok(session.game.worldJourney.visited.includes(extra.key));
   }
 });

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
-import { startRun, travelWorldExit } from '../js/dungeon.js';
+import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPendingLoot, returnToTown } from '../js/dungeon.js';
 import { rollBattleLoot } from '../js/loot.js';
 import { gearDef } from '../js/character.js';
 import { sellPrice } from '../js/town.js';
@@ -142,15 +142,21 @@ test('探索香と地点倍率の積を再正規化、固有品・工房・旧�
   try{assert.deepEqual(drawOld(),before);}finally{data.balance.loot_refresh.dungeonProfiles=old;}
 });
 
-test('新遠征で世代を保存し、再開・隣の地点への移動でその地点の傾向を使用',()=>{
+test('新遠征で世代を保存し、再開・発見後の新遠征でその地点の傾向を使用',()=>{
   const storage=new MemoryStorage(),session=new GameSession({storage});
   session.startNew(fresh());
   startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:198});
   const reopened=new GameSession({storage});
   assert.equal(reopened.run.dungeonLootGeneration,1);
   assert.equal(dungeonLootProfileForRun(data,reopened.run.dungeonId,reopened.run).category,null);
-  reopened.updateRun(r=>{r.state='cleared';r.battle=null;});
-  travelWorldExit(data,reopened,'left',reopened.run.worldVisit);
+  while(reopened.run.state==='ready'){
+    startNextBattle(data,reopened);
+    if(reopened.run.state==='bounty_choice')chooseWorldBounty(data,reopened,'skip',reopened.run.bountyEncounter.instanceId);
+    reopened.run.battle.enemies.forEach(e=>{e.hp=0;});reopened.run.battle.result='win';
+    afterBattle(data,reopened);flushPendingLoot(data,reopened);
+  }
+  returnToTown(data,reopened);
+  startRun(data,reopened,{dungeonId:'map1_well',stoneId:'00',seed:198});
   assert.equal(reopened.run.dungeonId,'map1_well');
   assert.equal(reopened.run.dungeonLootGeneration,1);
   assert.equal(dungeonLootProfileForRun(data,reopened.run.dungeonId,reopened.run).category,'armor');

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs,normalizeGame,normalizeSessionGame} from '../js/game-state.js';
-import {afterBattle,flushPendingLoot,startNextBattle,chooseWorldBounty,returnToTown} from '../js/dungeon.js';
+import {startRun,afterBattle,flushPendingLoot,startNextBattle,chooseWorldBounty,returnToTown} from '../js/dungeon.js';
 import {GameSession} from '../js/save.js';
 import {SAVE_KEY,LEARNING_KEY} from '../js/storage.js';
 import {MemoryStorage} from './helpers.js';
@@ -21,7 +21,11 @@ test('公開版はv5初版から固定の世代を新規作成時に保持し、
   assert.equal(current.previousEnemyRedesignWorld,undefined);
   assert.equal(current.previousMap1Encounter,undefined);
   assert.ok(comparison.previousEnemyRedesignWorld);
-  assert.deepEqual(fresh(current),fresh(comparison));
+  const now=fresh(current),previous=fresh(comparison);
+  assert.equal(now.worldJourney.discoveryVersion,1);
+  delete now.worldJourney.discoveryVersion;
+  delete previous.worldJourney.shards;
+  assert.deepEqual(now,previous);
 });
 
 test('現行公開版では旧4人編成を6人に自動変換しない',()=>{
@@ -33,41 +37,22 @@ test('現行公開版では旧4人編成を6人に自動変換しない',()=>{
   assert.equal(game.party.length,6);
 });
 
-test('v5初版の実セーブを読み込み、★7遠征をそのまま再開し報酬・帰還・学習を保持',()=>{
+test('旧探索方式のv5実セーブは移行せず初期化でき、学習を維持する',()=>{
   const storage=new MemoryStorage();
   storage.setItem(SAVE_KEY,original);
   const learning=JSON.stringify({v:2,words:{x:[1,2,3,4,1,0,1,1,1]}});
   storage.setItem(LEARNING_KEY,learning);
-  const session=new GameSession({storage,now:()=>1000});
-  const battle=structuredClone(session.run.battle);
-  const before=structuredClone(session.game);
-  const expected=JSON.parse(original);
-  normalizeGame(comparison,expected.game,expected.run);
-  normalizeSessionGame(current,session);
-  assert.deepEqual(session.game,expected.game);
-  assert.deepEqual(session.run,expected.run);
-  assert.deepEqual(session.run.battle,battle);
-  assert.equal(session.run.introEquipmentTrialMaxStar,7);
-  assert.equal(session.game.gold,before.gold);
-  assert.deepEqual(session.game.party.map(m=>m.equip),before.party.map(m=>m.equip));
-  while(session.run.state==='ready'||session.run.battle){
-    if(!session.run.battle)startNextBattle(current,session);
-    if(session.run.state==='bounty_choice')chooseWorldBounty(current,session,'skip',session.run.bountyEncounter.instanceId);
-    session.run.battle.enemies.forEach(e=>{e.hp=0;});
-    session.run.battle.result='win';
-    afterBattle(current,session);
-    flushPendingLoot(current,session);
-  }
-  assert.equal(session.run.state,'cleared');
-  returnToTown(current,session);
-  const saved=new GameSession({storage});
-  assert.equal(saved.run,null);
-  assert.equal(saved.game.cleared.map1_grassland,1);
-  normalizeSessionGame(current,saved);
-  assert.equal(saved.game.introEquipmentTrialMaxStar,12);
+  const session=new GameSession({storage});
+  const before=structuredClone(session.state);
+  assert.throws(()=>normalizeSessionGame(current,session),/初期化/);
+  assert.deepEqual(session.state,before);
+  assert.equal(storage.getItem(SAVE_KEY),original);
+  assert.equal(session.save(),false);
+  assert.ok(session.deleteSave());
+  assert.ok(session.startNew(fresh(current)));
+  assert.equal(session.game.worldJourney.discoveryVersion,1);
   assert.equal(storage.getItem(LEARNING_KEY),learning);
 });
-
 test('旧世代が混入した場合は変更や書き戻しをする前に拒否する',()=>{
   for(const change of [
     s=>{s.game.combatRulesGeneration=0;},
@@ -77,7 +62,11 @@ test('旧世代が混入した場合は変更や書き戻しをする前に拒�
     s=>{s.run.battle.healingRulesGeneration=0;},
     s=>{s.run.worldEncounterRevision='world-enemy-v3';},
   ]){
-    const storage=new MemoryStorage(),bad=JSON.parse(original);
+    const storage=new MemoryStorage(),session=new GameSession({storage});
+    session.startNew(fresh(current));
+    startRun(current,session,{dungeonId:"map1_grassland",stoneId:"00",seed:192});
+    startNextBattle(current,session);
+    const bad=structuredClone(session.state);
     change(bad);
     storage.setItem(SAVE_KEY,JSON.stringify(bad));
     const raw=storage.getItem(SAVE_KEY),before=structuredClone(bad);

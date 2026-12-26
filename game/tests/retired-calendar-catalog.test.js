@@ -87,7 +87,7 @@ test('旧世代遠征の季節・日付は精算まで保持する',()=>{
   const days=[s.game.day,s.run.snapshot.day,s.run.worldSeason];
   assert.ok(days[2]);
   const before=structuredClone(s.state);
-  assert.throws(()=>normalizeGame(current,s.game,s.run),/旧敵編成/);
+  assert.throws(()=>normalizeGame(current,s.game,s.run),/新しい探索方式/);
   assert.deepEqual(s.state,before);
   normalizeGame(comparison,s.game,s.run);
   assert.deepEqual([s.game.day,s.run.snapshot.day,s.run.worldSeason],days);

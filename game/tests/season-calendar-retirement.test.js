@@ -80,7 +80,7 @@ function win(session){
 for(const id of bounties)test(id+'：抽選・遭遇・再読込・逃走・再戦・報酬・帰還',()=>{
   const site=data.worldRoutes.nodes.find(n=>n.bounties.some(b=>b.id===id));
   const storage=new MemoryStorage(),session=new GameSession({storage});
-  const g=fresh(data); g.gold=1000000;g.worldJourney.visited.push(site.key);
+  const g=fresh(data); g.gold=1000000;g.worldJourney.visited.push(site.key);g.worldJourney.seen.push(site.key);
   const stone=data.worldRoutes.stones.find(s=>s.region===(site.region??1)).id;
   if(!g.worldJourney.stones.includes(stone))g.worldJourney.stones.push(stone);
   session.startNew(g);

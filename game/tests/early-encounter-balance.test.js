@@ -200,7 +200,7 @@ test('★4へ出発し、戦闘前と戦闘中に再読込しても装備差の�
     const session = new GameSession({storage});
     const game = createNewGame(data,defaultPartySpecs(data));
     game.worldJourney.stones.push('map_stone_4');
-    game.worldJourney.visited.push('28');
+    game.worldJourney.visited.push('28');game.worldJourney.seen.push('28');
     session.startNew(game);
     startRun(data,session,{dungeonId:'map4_ash_foothills',worldStoneId:'map_stone_4',stoneId:'00',seed:37});
     if (version<2) session.updateRun(r=>{

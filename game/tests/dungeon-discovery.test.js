@@ -1,47 +1,45 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dungeonDiscovery, createDungeonDiscovery } from '../js/ui/dungeon-discovery.js';
+import { dungeonDiscoveries, createDungeonDiscoveries } from '../js/ui/dungeon-discovery.js';
 import { readFileSync } from 'node:fs';
 
-test('ダンジョン初発見では名前と固有画像を使い、再訪・転移石・戦闘中は表示しない', () => {
-  const run = {state:'ready',dungeonId:'map1_grassland',worldEntryNotice:'「草原」を発見した。'};
-  assert.deepEqual(dungeonDiscovery(run), {name:'草原',title:'「草原」を発見した！',image:'art/map1-grassland.webp'});
-  assert.equal(dungeonDiscovery({...run, dungeonId:'map20_void_core'}).image,'art/map20-void-core.webp');
-  for (const patch of [
-    {worldEntryNotice:'「草原」に到着した。'}, {worldEntryNotice:undefined},
-    {worldFrontier:'map_stone_2'}, {battle:{}}, {state:'cleared'},
-    {worldEntryNotice:'新たな地域「地方」を発見した！転移石へのワープを解放した。'},
-  ]) assert.equal(dungeonDiscovery({...run,...patch}),null);
+const data={worldRoutes:{
+  nodes:[{key:'01',id:'map1_grassland',name:'草原'},{key:'08',id:'map1_highway',name:'古い街道'},
+    {key:'10',id:'map2_sluice_ruins',name:'水門の遺跡'}],
+  stones:[{id:'map_stone_2',regionName:'ヴェルデン地方',entries:['10']}],
+}};
+const run={state:'cleared',cleared:true,worldDiscoveries:[{key:'08'},{stoneId:'map_stone_2'}]};
+test('踏破結果の複数発見・地域名と入口画像を表示し、戦闘中・途中・発見ゼロでは表示しない',()=>{
+  const cards=dungeonDiscoveries(data,run);
+  assert.equal(cards.length,2);
+  assert.equal(cards[0].title,'「古い街道」を発見した！');
+  assert.equal(cards[0].image,'art/map1-highway.webp');
+  assert.equal(cards[1].title,'新たな地域「ヴェルデン地方」を発見した！');
+  assert.equal(cards[1].entry,'水門の遺跡');
+  for(const patch of [{state:'ready'},{battle:{}},{cleared:false},{worldDiscoveries:[]}])
+    assert.deepEqual(dungeonDiscoveries(data,{...run,...patch}),[]);
 });
-
-test('初発見カードは見出し、対応する画像、開示済みの階層だけを順に表示する', () => {
-  const oldDocument=globalThis.document, oldNode=globalThis.Node;
-  class StubNode {
-    constructor(tag,text) {this.tag=tag;this.text=text;this.children=[];this.attrs={};}
-    setAttribute(key,value) {this.attrs[key]=value;}
-    append(child) {this.children.push(child);}
+test('発見カードは見出しと画像を表示し、未購入の★や階層を公開しない',()=>{
+  const oldDocument=globalThis.document,oldNode=globalThis.Node;
+  class StubNode{
+    constructor(tag,text){this.tag=tag;this.text=text;this.children=[];this.attrs={};}
+    setAttribute(key,value){this.attrs[key]=value;}
+    append(child){this.children.push(child);}
   }
   globalThis.Node=StubNode;
   globalThis.document={createElement:tag=>new StubNode(tag),createTextNode:text=>new StubNode('#text',text)};
-  try {
-    const run={state:'ready',dungeonId:'map1_old_road',worldEntryNotice:'「古い街道」を発見した。'};
-    const card=createDungeonDiscovery(run,null);
-    assert.equal(card.attrs.role,'status');
-    assert.deepEqual(card.children.map(x=>x.tag),['h2','img']);
-    assert.equal(card.children[0].children[0].text,'「古い街道」を発見した！');
-    assert.equal(card.children[1].attrs.src,'art/map1-old-road.webp');
-    assert.equal(card.children[1].attrs.alt,'古い街道の風景');
-    assert.equal(createDungeonDiscovery(run,'1 / 2階').children[2].children[0].text,'1 / 2階');
-    assert.equal(createDungeonDiscovery({...run,worldEntryNotice:undefined}),null);
-  } finally {
-    if(oldDocument===undefined)delete globalThis.document;else globalThis.document=oldDocument;
-    if(oldNode===undefined)delete globalThis.Node;else globalThis.Node=oldNode;
-  }
+  try{
+    const view=createDungeonDiscoveries(data,run);
+    assert.equal(view.attrs.role,'status');
+    assert.equal(view.children.length,2);
+    assert.deepEqual(view.children[0].children.map(x=>x.tag),['h3','img']);
+    assert.equal(view.children[0].children[1].attrs.src,'art/map1-highway.webp');
+    assert.equal(createDungeonDiscoveries(data,{...run,worldDiscoveries:[]}),null);
+  }finally{globalThis.document=oldDocument;globalThis.Node=oldNode;}
 });
-
-test('戦闘間画面で発見カードを最上部に配置し、同じ通知を下に重複させない', () => {
+test('公開画面の踏破結果は町への帰還と発見カードだけで、方向選択しない',()=>{
   const source=readFileSync(new URL('../js/pages/dungeon-page.js',import.meta.url),'utf8');
-  assert.match(source,/const head = \[\s*discovery \?\?/);
-  assert.match(source,/run\.worldEntryNotice && !discovery \?/);
-  assert.match(source,/class: 'ex-stack ex-field' \}, head, escaped, status/);
+  assert.match(source,/primaryActions = clearedActions\(run\)/);
+  assert.match(source,/createDungeonDiscoveries\(data, run\)/);
+  assert.doesNotMatch(source,/travelWorldExit|enterWorldFrontier|journey-exits/);
 });

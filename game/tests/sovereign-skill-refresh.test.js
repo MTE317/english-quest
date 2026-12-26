@@ -81,7 +81,7 @@ test('the public game loads all 850 skills and applies the refreshed rules to a 
   assert(jobSkills(published, 'thief', thief).some(skill => skill.id === 'V2-thief-A01'));
 
   const existing = newGame(released);
-  assert.throws(()=>normalizeGame(published, existing),/現行の刷新技能に対応していません/);
+  assert.throws(()=>normalizeGame(published, existing),/新しい探索方式/);
   const historical = await loadLiveData({legacySkillFixtures:true});
   normalizeGame(historical, existing);
   const existingThief = existing.party.find(member => member.job === 'thief');

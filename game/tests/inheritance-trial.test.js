@@ -87,8 +87,8 @@ function clear(s){
 function clearFirstGate(s){
   startRun(d,s,{dungeonId:'map1_grassland',stoneId:'00',seed:48312,quizState:{asked:0}});
   clear(s);
-  surveyWorldExit(d,s,'left',s.run.worldVisit);
-  chooseWorldExit(d,s,'left',s.run.worldVisit);
+  returnToTown(d,s);
+  startRun(d,s,{dungeonId:tiers[0].gateSiteId,stoneId:'00',seed:48312,quizState:{asked:0}});
   assert.equal(s.run.dungeonId,tiers[0].gateSiteId);
   clear(s);
 }

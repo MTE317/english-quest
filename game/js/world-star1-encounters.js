@@ -1,4 +1,4 @@
-import { installWorldData } from './world-journey.js?v=current-battle-2';
+import { installWorldData } from './world-journey.js?v=d-route-1';
 import { registerIntroEquipmentRow } from './intro-equipment-trial.js?v=gear12-1';
 
 export const STAR1_ENCOUNTER_REVISION = 'world-enemy-v3';

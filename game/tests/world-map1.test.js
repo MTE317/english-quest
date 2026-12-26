@@ -44,8 +44,8 @@ test('★1のボス戦を保存再開すると、出発時の超過Lv補正で�
   const {session, storage} = fixture(live);
   start(session, '01', live);
   clear(session, live);
-  surveyWorldExit(live, session, 'left', session.run.worldVisit);
-  chooseWorldExit(live, session, 'left', session.run.worldVisit);
+  returnToTown(live, session);
+  start(session, '02', live);
   win(session, live);
   win(session, live);
   startNextBattle(live, session);

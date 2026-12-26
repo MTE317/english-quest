@@ -105,17 +105,17 @@ test('敵の編成・希少種・観測と乱数の確定は保存失敗後の�
   assert.throws(()=>startNextBattle(data,s),/今は戦闘を始められない/);
 });
 
-test('出口選択・旧帰還地点の継続・保留戦利品の整理は保存失敗で進まず、再試行は一度だけ',()=>{
+test('踏破後の連続遠征を拒否し、帰還・保留戦利品の整理は保存失敗で進まず、再試行は一度だけ',()=>{
   const f=fixture(),{session:s,storage}=f;
   clear(s);
   const visit=s.run.worldVisit,move=()=>travelWorldExit(data,s,'forward',visit);
-  rollback(f,move); move();
-  assert.equal(s.run.worldVisit,visit+1);
-  assert.equal(s.game.worldJourney.paths.filter(p=>p===node.key+':forward').length,1);
-  assert.throws(move,/出口を選べません/);
-  s.updateRun(r=>{r.state='return_point';});
-  rollback(f,()=>continueRun(s));continueRun(s);
-  assert.equal(s.run.state,'ready');
+  assert.throws(move,/踏破後は町へ帰還/);
+  assert.equal(s.run.worldVisit,visit);
+  const found=structuredClone(s.game.worldJourney.seen);
+  rollback(f,()=>returnToTown(data,s));
+  returnToTown(data,s);
+  assert.deepEqual(s.game.worldJourney.seen,found);
+  startRun(data,s,{dungeonId:data.worldRoutes.nodes.find(n=>n.key==='08').id,stoneId:'00',seed:123});
   const id='enchant_powder',before=s.run.backpack.materials[id]??0;
   s.updateRun(r=>{r.state='loot';r.afterLoot='ready';r.pendingLoot=[{type:'material',id,count:3}];});
   rollback(f,()=>flushPendingLoot(data,s));flushPendingLoot(data,s);flushPendingLoot(data,s);
