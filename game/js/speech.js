@@ -2,6 +2,8 @@
 import { setSpeechPlaying } from './battle-music.js?v=step9-debug-cleanup-1';
 
 let activeSpeech;
+let warmup;
+let unlocked = false;
 export function canSpeak() {
   return typeof window !== 'undefined' && Boolean(window.speechSynthesis) &&
     typeof window.SpeechSynthesisUtterance === 'function';
@@ -39,6 +41,42 @@ function preferPlaybackSession() {
     if (session && (session.type === 'auto' || !session.type)) session.type = 'playback';
   } catch {
     // 対応していないブラウザでは何もしない。
+  }
+}
+
+// 出題・回答は学習記録のロック取得後に実行されるため、最初の speak が
+// ユーザー操作から外れる場合がある。通常のクリック中に無音の短い発話で
+// Web Speech API を準備しておく（BGM/効果音の有無には依存しない）。
+function unlockSpeech(event) {
+  if (!event.isTrusted || unlocked || warmup || activeSpeech || !canSpeak()) return;
+  const synthesis = window.speechSynthesis;
+  try {
+    preferPlaybackSession();
+    if (synthesis.paused) synthesis.resume();
+    const u = new window.SpeechSynthesisUtterance('ready');
+    u.lang = 'en-US';
+    u.volume = 0;
+    u.rate = 2;
+    const voice = englishVoices(synthesis)[0];
+    if (voice) u.voice = voice;
+    let timer;
+    const request = { finish };
+    warmup = request; // 終了までは GC されないよう発話オブジェクトを保持する。
+    request.utterance = u;
+    function finish(success = false) {
+      if (warmup !== request) return;
+      clearTimeout(timer);
+      warmup = null;
+      if (success) unlocked = true;
+    }
+    u.addEventListener('start', () => { if (warmup === request) unlocked = true; }, { once: true });
+    u.addEventListener('end', () => finish(true), { once: true });
+    u.addEventListener('error', () => finish(), { once: true });
+    timer = setTimeout(() => finish(), 2000);
+    synthesis.speak(u);
+  } catch {
+    warmup?.finish();
+    // 準備できなくても戦闘を止めない。次の操作で再試行できる。
   }
 }
 
@@ -90,9 +128,12 @@ export function speak(text, { onError, onStart } = {}) {
     if (voice) u.voice = voice;
     request.utterance = u;
     attempts++;
+    let started = false;
     const current = () => activeSpeech === request && request.utterance === u;
     u.addEventListener('start', () => {
       if (!current()) return;
+      started = true;
+      unlocked = true;
       setSpeechPlaying(true);
       onStart?.();
     }, { once: true });
@@ -100,10 +141,13 @@ export function speak(text, { onError, onStart } = {}) {
     u.addEventListener('error', event => {
       if (!current()) return;
       const error = event.error ?? 'synthesis-failed';
+      if (error === 'not-allowed') unlocked = false;
       if (attempts < 2 && ['voice-unavailable', 'language-unavailable', 'synthesis-unavailable', 'synthesis-failed', 'network'].includes(error)) {
         if (voice) failedVoices.add(voice.voiceURI ?? voice.name);
-        if (voices.some(v => !failedVoices.has(v.voiceURI ?? v.name))) return start();
-        if (!voices.length) {
+        // 初回の要求からエラーまでの間に一覧が入った場合も見逃さない。
+        const available = englishVoices(synthesis);
+        if (available.some(v => !failedVoices.has(v.voiceURI ?? v.name))) return start();
+        if (!available.length) {
           // 起動直後は英語音声一覧がまだ空の場合がある。新しい一覧が来たら1回だけ再試行。
           waitingForVoice = true;
           retryTimer = setTimeout(() => finish(error), 1500);
@@ -114,7 +158,7 @@ export function speak(text, { onError, onStart } = {}) {
     }, { once: true });
     // 終了イベントが来ない場合（Safariの既知の不具合）でも、BGMの消音や次の再生を止めたままにしない。
     clearTimeout(watchdog);
-    watchdog = setTimeout(() => { if (current()) finish(); }, 4000 + text.length * 180);
+    watchdog = setTimeout(() => { if (current()) finish(started ? undefined : 'synthesis-failed'); }, 4000 + text.length * 180);
     try {
       preferPlaybackSession();
       if (synthesis.paused) synthesis.resume();
@@ -125,4 +169,15 @@ export function speak(text, { onError, onStart } = {}) {
   try { start(); } catch { finish('synthesis-failed'); }
 }
 
-if (typeof window !== 'undefined') window.addEventListener('pagehide', stopSpeech);
+if (typeof window !== 'undefined') {
+  // 一覧が非同期で読み込まれるブラウザに対して、ページ初期化時から取得を始める。
+  try { if (canSpeak()) window.speechSynthesis.getVoices(); } catch {}
+  window.addEventListener('click', unlockSpeech, { capture: true });
+  window.addEventListener('pagehide', () => {
+    const wasWarming = Boolean(warmup);
+    warmup?.finish();
+    unlocked = false;
+    if (activeSpeech) stopSpeech();
+    else if (wasWarming) window.speechSynthesis?.cancel();
+  });
+}
