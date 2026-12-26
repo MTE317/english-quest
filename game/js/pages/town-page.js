@@ -26,7 +26,7 @@ import { buyGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { guildHabitatView } from '../ui/guild-habitat-view.js?v=style-d-2';
 import { lootCatalogView } from '../ui/loot-catalog-view.js?v=dungeon-info-icons-1';
 import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=current-battle-2';
-import { uiIcon } from '../ui/pixel-icons.js?v=world-map-card-1';
+import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=dungeon-info-icons-1';
@@ -112,8 +112,12 @@ function statusBar(g) {
 }
 
 function townCard({ href, id, name, icon }) {
+  // The world map has its own PNG rather than a cell in the shared atlas.
+  const cardIcon = icon === 'world-map'
+    ? el('span', { class: 'pixel-icon pixel-icon--world-map', 'aria-hidden': 'true' })
+    : uiIcon(icon);
   return el('a', { class: 'town-card', href: href ?? facilityLink(id) },
-    el('span', { class: 'town-card-icon', 'aria-hidden': 'true' }, uiIcon(icon)),
+    el('span', { class: 'town-card-icon', 'aria-hidden': 'true' }, cardIcon),
     el('span', {}, el('strong', {}, name)));
 }
 
