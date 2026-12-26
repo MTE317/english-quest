@@ -1,0 +1,242 @@
+{
+  "star": 7,
+  "stageRuns": 8,
+  "seed": 317,
+  "condition": {
+    "seed": 317,
+    "accuracy": 1,
+    "profile": "standard",
+    "incenseMode": "none",
+    "recoveryMode": "efficient",
+    "maxRuns": 110,
+    "routePolicy": "adaptive",
+    "batchLearning": true
+  },
+  "target": 6,
+  "originalGold": 1851930,
+  "originalMana": 115,
+  "originalStone": 276,
+  "results": [
+    {
+      "job": "white_mage",
+      "lv": 61,
+      "old": {
+        "uid": 1488,
+        "id": "w5_staff_heal",
+        "star": 5,
+        "kind": "staff",
+        "rarity": "legendary",
+        "enh": 5
+      },
+      "noInvestment": {
+        "uid": 1488,
+        "id": "w5_staff_heal",
+        "star": 5,
+        "kind": "staff",
+        "rarity": "legendary",
+        "enh": 5
+      },
+      "legalCandidateCount": 9,
+      "trials": [
+        {
+          "initial": {
+            "uid": 1908,
+            "id": "scythe_t12",
+            "star": 6,
+            "kind": "scythe",
+            "rarity": "epic",
+            "enh": 0
+          },
+          "enhanced": {
+            "uid": 1908,
+            "id": "scythe_t12",
+            "star": 6,
+            "kind": "scythe",
+            "rarity": "epic",
+            "enh": 5
+          },
+          "selected": {
+            "uid": 1488,
+            "id": "w5_staff_heal",
+            "star": 5,
+            "kind": "staff",
+            "rarity": "legendary",
+            "enh": 5
+          },
+          "attempts": 5,
+          "spend": {
+            "gold": 15120,
+            "mana": 4,
+            "stone": 14
+          },
+          "adopted": false
+        },
+        {
+          "initial": {
+            "uid": 1899,
+            "id": "whip_t12",
+            "star": 6,
+            "kind": "whip",
+            "rarity": "rare",
+            "enh": 0
+          },
+          "enhanced": {
+            "uid": 1899,
+            "id": "whip_t12",
+            "star": 6,
+            "kind": "whip",
+            "rarity": "rare",
+            "enh": 5
+          },
+          "selected": {
+            "uid": 1488,
+            "id": "w5_staff_heal",
+            "star": 5,
+            "kind": "staff",
+            "rarity": "legendary",
+            "enh": 5
+          },
+          "attempts": 5,
+          "spend": {
+            "gold": 15120,
+            "mana": 4,
+            "stone": 14
+          },
+          "adopted": false
+        },
+        {
+          "initial": {
+            "uid": 1927,
+            "id": "axe_t12",
+            "star": 6,
+            "kind": "axe",
+            "rarity": "uncommon",
+            "enh": 2
+          },
+          "enhanced": {
+            "uid": 1927,
+            "id": "axe_t12",
+            "star": 6,
+            "kind": "axe",
+            "rarity": "uncommon",
+            "enh": 5
+          },
+          "selected": {
+            "uid": 1488,
+            "id": "w5_staff_heal",
+            "star": 5,
+            "kind": "staff",
+            "rarity": "legendary",
+            "enh": 5
+          },
+          "attempts": 3,
+          "spend": {
+            "gold": 11610,
+            "mana": 3,
+            "stone": 10
+          },
+          "adopted": false
+        },
+        {
+          "initial": {
+            "uid": 1919,
+            "id": "cr_solignis",
+            "star": 6,
+            "kind": "fist",
+            "rarity": "uncommon",
+            "enh": 0
+          },
+          "enhanced": {
+            "uid": 1919,
+            "id": "cr_solignis",
+            "star": 6,
+            "kind": "fist",
+            "rarity": "uncommon",
+            "enh": 5
+          },
+          "selected": {
+            "uid": 1488,
+            "id": "w5_staff_heal",
+            "star": 5,
+            "kind": "staff",
+            "rarity": "legendary",
+            "enh": 5
+          },
+          "attempts": 5,
+          "spend": {
+            "gold": 15120,
+            "mana": 4,
+            "stone": 14
+          },
+          "adopted": false
+        },
+        {
+          "initial": {
+            "uid": 1922,
+            "id": "craft_instrument_s6",
+            "star": 6,
+            "kind": "instrument",
+            "rarity": "uncommon",
+            "enh": 0
+          },
+          "enhanced": {
+            "uid": 1922,
+            "id": "craft_instrument_s6",
+            "star": 6,
+            "kind": "instrument",
+            "rarity": "uncommon",
+            "enh": 5
+          },
+          "selected": {
+            "uid": 1488,
+            "id": "w5_staff_heal",
+            "star": 5,
+            "kind": "staff",
+            "rarity": "legendary",
+            "enh": 5
+          },
+          "attempts": 5,
+          "spend": {
+            "gold": 15120,
+            "mana": 4,
+            "stone": 14
+          },
+          "adopted": false
+        },
+        {
+          "initial": {
+            "uid": 2293,
+            "id": "whip_t12",
+            "star": 6,
+            "kind": "whip",
+            "rarity": "uncommon",
+            "enh": 0
+          },
+          "enhanced": {
+            "uid": 2293,
+            "id": "whip_t12",
+            "star": 6,
+            "kind": "whip",
+            "rarity": "uncommon",
+            "enh": 5
+          },
+          "selected": {
+            "uid": 1488,
+            "id": "w5_staff_heal",
+            "star": 5,
+            "kind": "staff",
+            "rarity": "legendary",
+            "enh": 5
+          },
+          "attempts": 5,
+          "spend": {
+            "gold": 15120,
+            "mana": 4,
+            "stone": 14
+          },
+          "adopted": false
+        }
+      ]
+    }
+  ]
+}

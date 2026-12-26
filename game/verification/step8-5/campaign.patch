@@ -1,0 +1,46 @@
+--- step8-4/campaign.mjs
++++ step8-5/campaign.mjs
+@@ -161,7 +161,7 @@
+         const s=data.skills.get(id);if(s&&!upgradeSkillBlock(data,m,s)){upgradeSkill(data,m,id);row.skillUpgrades++;}
+       }
+       row.apSpent+=prior-m.ap;
+-      equipRecommended(data,g,m,{targetStar:star});
++      equipRecommended(data,g,m,process.env.RECOMMEND==="default"?{}:{targetStar:star});
+     }
+     track(row,'salvage',g,()=>{
+       let weaponKept=0,n=0;
+@@ -188,7 +188,7 @@
+         }
+       }
+       // Buy distinct field/battle supplies with the same finite budget. No free items.
+-      for(const [id,amount] of [['revive_salts',2],['hi_revive_salts',1],['life_drop',star>=3?2:1]]){
++      for(const [id,amount] of [['revive_salts',2],['hi_revive_salts',1],['life_drop',process.env.LIFE_BUDGET==='reserve100k'&&g.gold<100000?0:star>=3?2:1]]){
+         const opt=shop.find(x=>x.item.id===id);
+         const n=Math.min(amount-(g.items[id]??0),Math.floor((budget-spent)/opt.price),Math.floor((g.gold-500)/opt.price));
+         if(n>0){const old=g.gold;buyItem(data,g,id,n);spent+=old-g.gold;}
+@@ -257,7 +257,7 @@
+   globalThis.__championMemo=process.env.MEMO!=='0';
+   let result;
+   try{
+-    result=runBattle(bdata,g,b,seedFor(seed,expeditionIndex,++globalBattle),accuracy,profile,{recoveryPolicy:true,maxQuestions:360,onAction:({correct,skillId,blocked,type})=>{
++    result=runBattle(bdata,g,b,seedFor(seed,expeditionIndex,++globalBattle),accuracy,profile,{recoveryPolicy:process.env.BATTLE_RECOVERY!=="original"&&process.env.COMBAT_RECOVERY!=="original",maxQuestions:360,onAction:({correct,skillId,blocked,type})=>{
+       const time=clock();let selection;
+       if(arena){const i=(run.challengeQuestions??0)%run.questionPool.length;run.challengeQuestions=(run.challengeQuestions??0)+1;selection={word:lex.wordsById.get(run.questionPool[i]),reason:'practice'};}
+       else selection=picker.next(time);
+@@ -312,7 +312,7 @@
+   if(recoveryMode==='efficient'&&ratios.hp>=.82&&ratios.mp>=.45&&ratios.alive===6)return;
+   const beforeItems={...g.items};
+   session.updateRun((_,game)=>{
+-    if(recoveryMode==='full'||ratios.alive<6)autoRecover(data,game,{useItems:true});
++    if(recoveryMode==='full'||(ratios.alive<6&&process.env.BATTLE_RECOVERY!=='original'&&process.env.FIELD_RECOVERY!=='original'))autoRecover(data,game,{useItems:true});
+     else {
+       // Use magic when injured, then threshold-based finite supplies; prevent
+       // spending an ether after every small loss solely to fill the entire bar.
+@@ -384,6 +384,7 @@
+   if(batchLearning)assert(store.flush());
+   const saved={version:1,config,star,row,gameStorage:[...gameStorage.m],learningStorage:[...learningStorage.m],failure:[...failure],attempts:[...attempts],arenaAttempts:[...arenaAttempts],jobDone:[...jobDone],totalQuestions,totalCorrect,expeditionIndex,globalBattle};
+   await writeFile(stateFile+'.tmp',JSON.stringify(saved));await rename(stateFile+'.tmp',stateFile);
++  if(row===null&&process.env.BOUNDARY_DIR)await writeFile(process.env.BOUNDARY_DIR+'/star'+(star-1)+'.state',JSON.stringify(saved));
+ }
+ for(let star=restored?.star??1;star<=lastStar;star++){
+   const g=session.game,row=restored?.star===star&&restored.row?restored.row:{star,seed,accuracy,profile,incenseMode,recoveryMode,start:stock(g),startLevel:level(g),startStones:g.worldJourney.stones.length,runs:0,clears:0,wipes:0,retreats:0,battles:0,wins:0,questions:0,correct:0,gross:0,upgrades:0,promotions:0,reforges:0,skillsLearned:0,skillUpgrades:0,apSpent:0,jobChanges:[],jobBlocked:0,blockGold:0,blockMana:0,blockStone:0,brewCount:0,brewBlocked:0,incense:{},guildBuys:0,guildClaims:0,sold:0,dismantled:0,bountyOffers:0,bounties:0,arenas:[],blockedActions:0,timeouts:0,itemsUsed:{},battleKinds:{},skillUse:{},learningReasons:{},flow:{},siteClears:{},paths:{},expHistory:[]};

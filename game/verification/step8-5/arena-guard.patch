@@ -1,0 +1,24 @@
+--- arena.mjs
++++ arena-guard.mjs
+@@ -27,7 +27,7 @@
+  assert.equal(cp.star,13);assert.equal(cp.row,null);const accuracy=cp.config.accuracy;
+  const orig=JSON.parse(Object.fromEntries(cp.gameStorage)['englishQuest.save.v5']).game;
+  assert(championCanChallenge(data,orig,tier.id));
+- for(const mode of ['natural','supplies','trained']){
++ for(const mode of ['supplies']){
+   const prepared=structuredClone(orig);let upgrades=0,skills=0,shop=0,trainingGold=0;
+   const beforeAP=prepared.party.reduce((n,m)=>n+m.ap,0);
+   if(mode==='trained'){
+@@ -67,10 +67,10 @@
+     const foes=[makeEnemy(enemyActionDataForRun(data,run),tier.enemyId,{lv:120,boss:true})];applyEnemyConcepts(run,foes);
+     const b=createBattle(data,g,{enemies:foes,seed,canFlee:true,onHitStackingGeneration:activeOnHitStacking(data),horizonMpBudget:horizonAllowance(data,g)??null});
+     globalThis.__championMemo=true;
+-    const r=runBattle(data,g,b,seed,accuracy,mode==='natural'?'standard':'expert',{maxQuestions:360,recoveryPolicy:true});
++    const r=runBattle(data,g,b,seed,accuracy,mode==='natural'?'standard':'expert',{maxQuestions:360,recoveryPolicy:true,priorityDiagnostic:{guardOnVisibleWarning:true}});
+     globalThis.__championMemo=false;
+     wins+=Number(r.outcome==='win');
+-    console.log(JSON.stringify({case:c,accuracy,mode,seed,outcome:r.outcome,questions:r.questions,rounds:r.rounds,knockouts:r.knockouts,remainingBossPct:Math.round(100*b.enemies[0].hp/b.enemies[0].maxHp),items:r.itemCounts,shop,trainingGold,upgrades,skills,apSpent:beforeAP-prepared.party.reduce((n,m)=>n+m.ap,0)}));
++    console.log(JSON.stringify({case:c,accuracy,mode,seed,outcome:r.outcome,questions:r.questions,rounds:r.rounds,knockouts:r.knockouts,remainingBossPct:Math.round(100*b.enemies[0].hp/b.enemies[0].maxHp),items:r.itemCounts,visibleWarningInputs:r.visibleWarningInputs,warningGuardReplacements:r.warningGuardReplacements,shop,trainingGold,upgrades,skills,apSpent:beforeAP-prepared.party.reduce((n,m)=>n+m.ap,0)}));
+   }
+   console.error(c,mode,wins+'/'+seeds.length,'shop',shop,'training',trainingGold,upgrades,skills);
+  }

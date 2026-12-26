@@ -1,0 +1,31 @@
+--- game/verification/difficulty-step5/replay-combat.mjs	2026-12-26 09:35:04.698717440 +0900
++++ game/verification/step8-3/replay-candidate.mjs	2026-12-26 14:30:01.782338637 +0900
+@@ -3 +3 @@
+-import { maxMp } from '../../js/character.js';
++import { maxHp, maxMp } from '../../js/character.js';
+@@ -59 +59 @@
+-export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null,onAction=null,onStatusEnter=null}={}) {
++export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null,onAction=null,onStatusEnter=null,recoveryPolicy=false}={}) {
+@@ -134,0 +135,22 @@
++    }
++    if(recoveryPolicy && action.type!=='redesignGuard'){
++      const available=raw.items.filter(x=>!x.reason).map(x=>x.item);
++      const dead=g.party.findIndex(m=>m.hp<=0&&!b.allies[g.party.indexOf(m)].statuses.petrify);
++      const pick=(effects,target,cap)=>{
++        const missing=cap-(effects.includes('heal_mp')?g.party[target].mp:g.party[target].hp);
++        const value=it=>it.effect==='revive_pct'?it.value:Math.min(missing,it.effect.endsWith('_pct')?cap*it.value/100:it.value);
++        return available.filter(it=>effects.includes(it.effect)).sort((a,b)=>value(b)-value(a)||a.price-b.price)[0];
++      };
++      if(dead>=0 && action.type==='item' && data.items.get(action.itemId)?.effect==='revive_pct'){
++        const it=pick(['revive_pct'],dead,maxHp(data,g.party[dead]));
++        if(it)action={type:'item',itemId:it.id,target:dead};
++      } else if(action.type==='attack'||(action.type==='item'&&data.items.get(action.itemId)?.effect.startsWith('heal_hp'))){
++        const weak=g.party.map((m,j)=>({j,ratio:m.hp/maxHp(data,m)})).filter(x=>x.ratio>0&&!b.allies[x.j].statuses.petrify).sort((a,b)=>a.ratio-b.ratio)[0];
++        if(weak?.ratio<.25){
++          const it=pick(['heal_hp','heal_hp_pct'],weak.j,maxHp(data,g.party[weak.j]));
++          if(it)action={type:'item',itemId:it.id,target:weak.j};
++        }else if(action.type==='attack'&&g.party[i].mp<maxMp(data,g.party[i])*.15){
++          const it=pick(['heal_mp','heal_mp_pct'],i,maxMp(data,g.party[i]));
++          if(it&&it.value>0)action={type:'item',itemId:it.id,target:i};
++        }
++      }

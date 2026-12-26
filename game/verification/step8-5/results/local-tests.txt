@@ -1,0 +1,29 @@
+235 browser modules linked successfully
+✔ a native overlevel win with zero EXP does not level an imported legacy remainder (20.759154ms)
+ℹ tests 2559
+ℹ suites 0
+ℹ pass 2559
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 338066.764476
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1868.938303
+✔ visible warning guard counterfactual contains two independent six-seed comparisons (1.050878ms)
+✔ late upper-supply policy compares the same real ★10 state without modifying production (24.738626ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 265.194786
+Initial evidence check found a duplicate target key in the report object; renamed target tier field to targetStar, regenerated evidence, and reran successfully. No game code or campaign state changed.
