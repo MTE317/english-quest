@@ -1,23 +1,24 @@
 import { el } from '../dom.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { installErrorBanner } from './error-banner.js?v=total-test-1';
-import { requestPersistentStorage, isDebugPage } from '../storage.js?v=step7-safe-learning-1';
+import { requestPersistentStorage } from '../storage.js?v=step7-safe-learning-1';
 
 const destinations = [
   ['town', '町', 'temple', 'index.html'],
-  ['party', '仲間', 'party', 'party.html'],
-  ['study', '学習日誌', 'catalog', 'study.html'],
-  ['records', '手帳', 'catalog', 'records.html'],
+  ['party', 'パーティー', 'party', 'party.html'],
+  ['workshop', '工房', 'workshop', 'index.html?facility=workshop'],
+  ['dungeon', 'ワールドマップ', 'world-map', 'dungeon.html'],
 ];
 
 export function installGameShell(page, session) {
   // 例外で画面が止まったように見せず、再読み込みの手段を出す。
   installErrorBanner();
   requestPersistentStorage();
+  const active = page === 'town' && new URLSearchParams(location.search).get('facility') === 'workshop' ? 'workshop' : page;
   const nav = el('nav', { class: 'travel-nav', 'aria-label': '冒険メニュー' },
     destinations.map(([id, label, mark, href]) => el('a', {
-      href, 'aria-current': id === page ? 'page' : null,
-    }, uiIcon(mark), label)));
+      href, 'aria-current': id === active ? 'page' : null,
+    }, mark === 'world-map' ? el('span', { class: 'pixel-icon pixel-icon--world-map', 'aria-hidden': 'true' }) : uiIcon(mark), label)));
   const journal = el('a', { class: 'journal-link', href: 'records.html?tab=settings' },
     uiIcon('catalog'), ' 記録と設定');
   document.body.classList.add('quest-ui');
@@ -25,11 +26,11 @@ export function installGameShell(page, session) {
   const mast = el('header', { class: 'game-mast' }, el('div', { class: 'mast-inner' },
     el('a', { class: 'game-brand', href: 'index.html', 'aria-label': 'English Quest・町へ' },
       el('span', { class: 'compass', 'aria-hidden': 'true' }, '✦'), 'English Quest'),
-    nav, journal, isDebugPage() ? el('a', {class:'journal-link',href:'debug.html'}, '開発用セーブ') : null));
+    nav, journal));
   document.body.prepend(mast);
   function syncNavigation() {
     const canTravel = !!session.game?.party && !session.readOnly && !session.inDungeon &&
-      page !== 'dungeon' && page !== 'challenge';
+      page !== 'challenge';
     nav.hidden = !canTravel;
     journal.hidden = canTravel;
     document.body.classList.toggle('has-travel', canTravel);
@@ -41,13 +42,14 @@ export function installGameShell(page, session) {
     if (page === 'town') syncNavigation();
     else window.location.reload();
   });
+  return syncNavigation;
 }
 
 export function sceneHeader(title, scene, { detail, action, returnToTown = false, status } = {}) {
   return el('header', { class: `scene-header scene-${scene}` },
     returnToTown ? el('a', { class: 'scene-back', href: 'index.html' }, '町に戻る') : null,
-    el('div', { class: 'scene-copy' },
-      el('h1', {}, title), detail ? el('p', {}, detail) : null, action),
+    title || detail || action ? el('div', { class: 'scene-copy' },
+      title ? el('h1', {}, title) : null, detail ? el('p', {}, detail) : null, action) : null,
     status);
 }
 

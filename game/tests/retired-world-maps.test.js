@@ -1,3 +1,4 @@
+import { expectedSiteBossTuning } from './step8-placement-fixture.js';
 import {installWorldEconomy} from '../js/world-economy.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -51,7 +52,7 @@ test('全602戦闘階層で同じ2 seedの編成・戦利品が一致する',()=
     const {dungeonId,floor,lastBattleIsBoss:boss}=row;
     const opt={boss,season:'all',elites:true};
     const a=makeEncounter(current,dungeonId,floor,seededRng(seed),opt);
-    const b=makeEncounter(historical,dungeonId,floor,seededRng(seed),opt);
+    const b=expectedSiteBossTuning(dungeonId,makeEncounter(historical,dungeonId,floor,seededRng(seed),opt));
     assert.deepEqual(a,b,dungeonId+':'+floor);
     assert.deepEqual(rollBattleLoot(current,fresh(current),dungeonId,floor,a,seededRng(seed)),
       rollBattleLoot(historical,fresh(historical),dungeonId,floor,b,seededRng(seed)),dungeonId+':'+floor);

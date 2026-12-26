@@ -25,7 +25,7 @@ const key = 'englishQuest.save.v2';
    await page.goto(base+'/game/index.html');
    await page.getByRole('link',{name:'パーティーを作る',exact:true}).tap();
    await btn('この6人で冒険をはじめる').tap();
-   await page.getByRole('link',{name:'ワールドマップ',exact:true}).tap();
+   await page.locator('#facility-list').getByRole('link',{name:'ワールドマップ',exact:true}).tap();
    await page.getByRole('heading',{name:'ワールドマップ 1'}).waitFor();
    const list=page.getByRole('group',{name:'地域の入口'});
    const plan=page.locator('.departure-plan');

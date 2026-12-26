@@ -103,7 +103,8 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
   const heal = preview.heal * (healing || (role==='healer' ? 1 : 0));
   // 対象★が未指定のときは従来のLv推定・評価幅。指定時は戦闘係数を使う。
   const band = context.targetStar ?? Math.ceil(member.lv/10);
-  const star = slot => data.equipment.get(member.equip[slot]?.id)?.star ?? 1;
+  const star = slot => context.targetStar != null && context.starForGear
+    ? context.starForGear(member.equip[slot]) : data.equipment.get(member.equip[slot]?.id)?.star ?? 1;
   const weaponFactor = weaponStarFactor(band,star('weapon'));
   const armorFactor = armorStarFactor(band,star('body'),star('head'),star('arm'));
   const weaponWeight = context.targetStar != null ? weaponFactor : Math.max(.12, weaponFactor);

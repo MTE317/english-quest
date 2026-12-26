@@ -709,7 +709,7 @@ export function equipmentAttackPreview(data, member, stats = computeStats(data, 
 // Reuse only within one recommendation. Skill conditions and shield bonuses
 // depend on the hands. A rolled effect's value depends on the item and wearer.
 function makeRoleEvaluator(data, member, skills, targetStar) {
-  const hands = new Map(), gearValues = new Map();
+  const hands = new Map(), gearValues = new Map(), gearStars = new Map();
   return () => {
     const {weapon,offhand} = member.equip;
     const key = (weapon?.uid ?? '') + '/' + (offhand?.id ?? '');
@@ -718,6 +718,11 @@ function makeRoleEvaluator(data, member, skills, targetStar) {
       const kind = data.equipment.get(weapon?.id)?.kind;
       hands.set(key, {
         targetStar,
+        starForGear: gear => {
+          if (!gear) return 1;
+          if (!gearStars.has(gear)) gearStars.set(gear, gearDef(data,gear).star);
+          return gearStars.get(gear);
+        },
         profile: skillProfile(ready, kind ?? 'none', data.weaponTypes.get(kind)?.name),
         shield: shieldRecommendationBonus(data,member,ready),
         weapon: data.weaponTypes.get(kind),

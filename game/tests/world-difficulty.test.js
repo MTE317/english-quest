@@ -1,3 +1,4 @@
+import { expectedSiteBossRates } from './step8-placement-fixture.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
@@ -36,7 +37,12 @@ test('全12★の配置版は完全、旧版は保持、技・行動数・Lv・M
     const before=makeEnemy(old,id,{dungeonId:node.id}),after=makeEnemy(live,id,{dungeonId:node.id});
     for(const key of ['lv','mp','maxMp','skillProfile','actionCount','gearGapStar','rewardProfile','statusAffinity','weak','resist','immune'])
      assert.deepEqual(after[key],before[key],node.id+'/'+id+'/'+key);
-    assert.equal(after.maxHp,current.get(id).hp);
+    const [hp,atk]=expectedSiteBossRates(node.id,id);
+    assert.equal(after.maxHp,Math.round(current.get(id).hp*hp));
+    if(hp!==1) {
+      assert.equal(after.str,Math.round(current.get(id).str*atk));
+      assert.equal(after.mag,Math.round(current.get(id).mag*atk));
+    }
    }
   }
  }

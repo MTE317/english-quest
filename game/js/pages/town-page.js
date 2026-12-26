@@ -34,7 +34,7 @@ import { showReturnNotices } from '../ui/return-notices.js?v=champion-combat-2';
 import { recoverTownParty } from '../town-recovery.js?v=retired-runtime-1';
 import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 
-import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=step7-debug-1';
+import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=town-nav-1';
 
 const view = document.getElementById('view');
 const session = new GameSession({storage:safeStorage()});
@@ -127,6 +127,12 @@ function facilityDirectory() {
     el('div', { class: 'town-grid facility-grid', id: 'facility-list' }, facilityCards.map(townCard)));
 }
 
+function townUtilityLinks() {
+  return el('nav', { class: 'town-footer town-utility-links', 'aria-label': '補助メニュー' },
+    el('a', { href: 'records.html' }, '手帳'),
+    el('a', { href: 'debug.html' }, 'デバッグメニュー'));
+}
+
 function showHome(g) {
   if (session.inDungeon) {
     const run = session.run;
@@ -135,9 +141,11 @@ function showHome(g) {
       { detail, action: heroAction(run.challenge ? 'challenge.html' : 'dungeon.html', '冒険を続ける') }));
     return;
   }
-  render(view, sceneHeader('冒険者の町', 'town', {
+  const header = sceneHeader(null, 'town', {
     status: statusBar(g, { showPartyLevel: true }),
-  }), facilityDirectory());
+  });
+  header.classList.add('town-home-hero');
+  render(view, header, facilityDirectory(), townUtilityLinks());
 }
 
 function guild() {
@@ -321,16 +329,16 @@ function draw() {
   view.classList.toggle('guild-view', !!inFacility && facility.id === 'guild');
   setSceneMusic(inFacility ? (facility.id === 'guild' ? 'tavern' : 'facility') : 'town');
   if (session.readOnly) {
-    render(view, sceneHeader('冒険者の町', 'town'), el('p', { class: 'panel' }, 'このセーブは、より新しいバージョンのゲームで作成されています。'));
+    render(view, sceneHeader(null, 'town'), el('p', { class: 'panel' }, 'このセーブは、より新しいバージョンのゲームで作成されています。'), townUtilityLinks());
     return;
   }
   if (!g?.party) {
-    render(view, sceneHeader('冒険者の町', 'town', {
+    render(view, sceneHeader(null, 'town', {
       detail: '仲間を編成してダンジョンへ。英語の4択に正解すると、仲間が攻撃やスキルを繰り出します。',
       action: heroAction('party.html', 'パーティーを作る'),
     }), session.loadStatus === 'broken'
       ? el('p', { class: 'panel error', role: 'alert' }, 'セーブを読み込めませんでした。元のデータは自動で上書きしていません。')
-      : null);
+      : null, townUtilityLinks());
     return;
   }
   if (!facility || session.inDungeon) return showHome(g);

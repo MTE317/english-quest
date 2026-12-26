@@ -38,7 +38,7 @@ import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill
 
 import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=step7-debug-1';
+import { installGameShell } from '../ui/game-shell.js?v=town-nav-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';

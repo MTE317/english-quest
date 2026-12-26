@@ -52,7 +52,7 @@ const modes = [
    await page.goto(base + '/game/index.html');
    await page.getByRole('link',{name:'パーティーを作る',exact:true}).tap();
    await page.getByRole('button',{name:'この6人で冒険をはじめる',exact:true}).tap();
-   await page.getByRole('link',{name:'ワールドマップ',exact:true}).tap();
+   await page.locator('#facility-list').getByRole('link',{name:'ワールドマップ',exact:true}).tap();
    if (fixture) {
      // 対象地点に到達済みのテストデータを合成し、通常の到達ワープ操作を確認する。
      await page.getByRole('button',{name:/川沿いの草原/}).waitFor();
