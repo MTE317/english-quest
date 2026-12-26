@@ -145,7 +145,7 @@ function showHome(g) {
     status: statusBar(g, { showPartyLevel: true }),
   });
   header.classList.add('town-home-hero');
-  render(view, header, facilityDirectory(), townUtilityLinks());
+  render(view, el('div', { class: 'town-primary-menu' }, header, facilityDirectory()), townUtilityLinks());
 }
 
 function guild() {

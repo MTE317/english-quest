@@ -10,8 +10,8 @@ const saveKey = 'englishQuest.save.v5';
     args: packaged?.args ?? ['--no-sandbox'],
   });
   try {
-    for (const width of [320, 390, 1000]) {
-      const height = width === 320 ? 568 : 844;
+    for (const width of [320, 375, 390, 1000]) {
+      const height = width === 320 ? 568 : width === 375 ? 667 : 844;
       const context = await browser.newContext({viewport: {width, height}, isMobile: width < 500, hasTouch: width < 500, reducedMotion: 'reduce'});
       const page = await context.newPage(), errors = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -69,7 +69,24 @@ const saveKey = 'englishQuest.save.v5';
       assert.ok(utilityBox.y >= Math.max(...boxes.map(b=>b.y+b.height)));
       const visibleBottom = width < 500 ? navBox.y : height;
       assert.ok(boxes.every(b=>b.y >= 0 && b.y+b.height<=visibleBottom), '8 facilities fit above the bottom nav');
-      assert.ok(utilityBox.y + utilityBox.height <= visibleBottom, 'utility links fit above bottom nav');
+      const hero = await page.locator('.town-home-hero').boundingBox();
+      if (width < 500) {
+        assert.ok(hero.height >= (width === 320 ? 216 : 255), 'town scenery is enlarged');
+        assert.equal(await nav.evaluate(node=>getComputedStyle(node).backgroundColor), 'rgb(16, 28, 48)', 'bottom nav is opaque');
+        assert.ok(utilityBox.y >= visibleBottom - 1 && utilityBox.y <= visibleBottom + 2, 'utility links start immediately underneath the bottom nav');
+        // Scrolling exposes the secondary links above the fixed nav, rather than making them inaccessible.
+        await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+        const scrolled = await utility.boundingBox();
+        assert.ok(scrolled.y >= 0 && scrolled.y+scrolled.height <= visibleBottom, 'utility links accessible after scrolling');
+        assert.ok(await utility.getByRole('link').evaluateAll(nodes => nodes.every(node => {
+          const r=node.getBoundingClientRect();
+          return node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+        })));
+        await page.evaluate(()=>window.scrollTo(0,0));
+      } else {
+        assert.ok(hero.height >= 270, 'desktop scenery returns to original height');
+        assert.ok(utilityBox.y + utilityBox.height <= visibleBottom, 'desktop utility links remain directly available');
+      }
       assert.equal(await page.evaluate(()=>scrollY),0);
       const status = page.locator('.scene-header .town-status');
       assert.deepEqual(await status.locator('dt').allTextContents(),['所持金','パーティーLv']);
@@ -89,7 +106,7 @@ const saveKey = 'englishQuest.save.v5';
       assert.ok(asset.url.endsWith('/game/art/ui/world-map.png'));
       assert.deepEqual([asset.w,asset.h,asset.render],[32,32,'pixelated']);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      if (process.env.RESULT_DIR) await page.screenshot({path:process.env.RESULT_DIR+'/town-'+width+'.png',fullPage:true});
+      if (process.env.RESULT_DIR) await page.screenshot({path:process.env.RESULT_DIR+'/town-'+width+'.png',fullPage:false});
       const snapshot = () => page.evaluate(key=>JSON.parse(localStorage.getItem(key)),saveKey);
       const before = await snapshot();
       await map.click();
@@ -138,7 +155,7 @@ const saveKey = 'englishQuest.save.v5';
         assert.equal(await page.locator('.travel-nav').isVisible(),false);
       }
       assert.deepEqual(errors,[]);
-      console.log(width+'×'+height+': 施設8つと補助メニューの初期表示・共通タブ・Lv・セーブ維持を確認');
+      console.log(width+'×'+height+': 背景の拡大・8施設の初期表示・補助メニューの導線・共通タブ・セーブ維持を確認');
       await context.close();
     }
   } finally { await browser.close(); }
