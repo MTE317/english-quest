@@ -527,9 +527,9 @@ body:has(.guild-view) {
 .monster-catalog .catalog-filters label{min-width:0}
 .monster-catalog .catalog-filters input[type=search]{width:100%;box-sizing:border-box}
 
-/* 町ホームだけ背景をコンパクトにし、施設8つを初期画面に収める。 */
+/* 町ホームは背景を元の高さに戻し、スマホでは8施設を固定タブの手前に収める。 */
 .quest-ui .scene-header.town-home-hero {
-  min-height: clamp(152px, 19vw, 232px);
+  min-height: clamp(270px, 30vw, 365px);
   padding: 14px 20px;
 }
 .quest-ui .town-home-hero .town-status { margin-top: 0; }
@@ -540,8 +540,18 @@ body:has(.guild-view) {
 }
 .quest-ui .town-utility-links a { font-size: .78rem; min-height: 44px; }
 @media (max-width: 700px) {
+  .quest-ui.has-travel .town-primary-menu {
+    /* 上部55px・メイン上余白12px・固定タブ68px・補助メニュー上余白8px。
+       余った高さはメニュー下の空間にし、補助リンクは初期表示のタブの裏へ。 */
+    display: grid;
+    grid-template-rows: minmax(92px, clamp(255px, 43svh, 365px)) auto minmax(0, 1fr);
+    height: calc(100svh - 143px - env(safe-area-inset-bottom));
+    min-height: min-content;
+  }
+  /* 補助リンクが固定タブの半透明背景を透けて見えないようにする。 */
+  .quest-ui:has(.town-primary-menu) .travel-nav { background: #101c30; }
   .quest-ui .scene-header.town-home-hero {
-    min-height: clamp(92px, calc(100svh - 420px - env(safe-area-inset-bottom)), 232px);
+    min-height: 92px;
     padding: 10px;
   }
   .quest-ui .town-facility-directory { margin-top: 8px; }
