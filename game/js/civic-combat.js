@@ -10,12 +10,11 @@ const passive=(data,member,id)=>passiveRules(data,member).find(x=>x.skill.id===i
 const living=(game,b)=>game.party.flatMap((m,i)=>m.hp>0&&!b.allies[i].statuses?.petrify?[i]:[]);
 const enemies=b=>b.enemies.flatMap((e,i)=>e.hp>0?[i]:[]);
 const healingIds=['potion','hi_potion','x_potion','elixir','grand_elixir'];
-const reviveIds=['revive_salts','life_drop'];
 const mark=(b,enemy,owner)=>b.enemies[enemy]?.civicMarks?.[owner];
 const ownerEffects=(b,target,owner)=>Object.values(b.allies[target].masterEffects??{}).some(e=>e.source===owner&&e.shield>0&&e.skillId?.startsWith('merchant_'));
 
 export function civicItems(data,game,skill){
-  const ids=skill.effect?.rules?.civic_items==='heal'?healingIds:skill.effect?.rules?.civic_items==='revive'?reviveIds:[];
+  const ids=skill.effect?.rules?.civic_items==='heal'?healingIds:skill.effect?.rules?.civic_items==='revive'?[...data.items.values()].filter(item=>item.effect==='revive_pct').map(item=>item.id):[];
   return ids.filter(id=>(game.items?.[id]??0)>0&&data.items.has(id)).map(id=>({id,name:data.items.get(id).name,count:game.items[id]}));
 }
 export function initCivic(data,game,b,actor){

@@ -82,6 +82,12 @@ test('商人の道具は明示選択で1個だけ消費し、補給札不足な�
   c.b=JSON.parse(JSON.stringify(c.b));c.ally=c.b.allies[0];
   act(c,'merchant_A08',1,{itemId:'revive_salts'});
   assert.equal(c.game.items.revive_salts,2);assert.ok(c.game.party[1].hp>0);
+  for (const [id, rate] of [['hi_revive_salts', .3], ['life_drop', 1]]) {
+    c.game.items[id]=1;c.game.party[1].hp=0;
+    act(c,'merchant_A08',1,{itemId:id});
+    assert.equal(c.game.items[id]??0,0);
+    assert.equal(c.game.party[1].hp,Math.round(maxHp(data,c.game.party[1])*rate));
+  }
 });
 
 test('料理は完成まで1行動を要し、取り分・味の変更・一戦2回上限を保持する',()=>{

@@ -13,7 +13,7 @@
 // - 戦闘ごとに用意される資源（補給札・皿・薬効・契約・奇跡・勇気など）や「1戦1回」の技能は使わない。
 //   仮の戦闘は毎回新しく作るので、戦闘の外で使うと資源や回数制限が毎回戻ってしまうため。
 // - 戦闘の外で魔法を唱えても、術者の状態異常の残り回数は減らさない（唱えて異常を消す抜け道を作らない）。
-// - 蘇生・治療の道具は手持ちから安い順に使う。HP・MPの道具は今の道具屋で買える物だけを使い、
+// - 蘇生道具は手持ちの回復手段と回復後の不足・費用を比較し、治療は安い順に使う。HP・MPの道具は今の道具屋で買える物だけを使い、
 //   効き目の半分以上が無駄になる時は使わない（宝箱などで得た上位品は温存する）。
 import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, actionOptions, targetKind } from './battle.js?v=expedition-save-1';
 import { maxHp, maxMp } from './character.js?v=retired-runtime-1';
@@ -345,6 +345,61 @@ function confirm(data, game, phase, before, candidate, caps) {
 
 const best = list => list.sort((a, b) => b.gain / b.cost - a.gain / a.cost || b.gain - a.gain || a.cost - b.cost)[0] ?? null;
 
+// 蘇生後に対象をどれだけ回復できるかを、手持ちの回復魔法の実測予測と
+// 現在補充可能な道具だけで見積もる。購入・MP生成・道具の実消費はしない。
+// 複数の蘇生候補のHP不足を最優先し、同じ回復見込みなら総費用を比較する。
+function reviveEstimate(data, candidate, skills, memo, caps, stocked) {
+  const { sim, target, cost } = candidate;
+  const cap = caps[target].hp;
+  let missing = cap - sim.party[target].hp;
+  let total = cost;
+  // 同一術者のMPを複数技能に重複して数えない。対象に届く実際の回復だけを評価。
+  const capacities = new Map();
+  for (const { caster, entry, effects } of skills) {
+    if (!effects.hp || !canAct(sim.party[caster])) continue;
+    for (const action of skillActions(data, sim, caster, entry, 'hp')) {
+      if (action.target != null && action.target !== target && caster !== target) continue;
+      const prediction = predict(data, sim, caster, action, 'hp', memo);
+      if (!prediction) continue;
+      const potential = (prediction.members[target]?.heal ?? 0)
+        * Math.floor(sim.party[caster].mp / prediction.cost);
+      capacities.set(caster, Math.max(capacities.get(caster) ?? 0, potential));
+    }
+  }
+  for (const amount of capacities.values()) missing = Math.max(0, missing - amount);
+  // 有限在庫。通常の回復と同じ無駄判定で、効率順に残りを埋める。
+  const items = Object.entries(sim.items ?? {}).flatMap(([id, count]) => {
+    const item = data.items.get(id);
+    if (!item || !stocked.has(id) || ITEM_PHASE[item.effect] !== 'hp' || count <= 0) return [];
+    const effect = item.effect.replace('_all', '');
+    const heal = effect === 'heal_hp_pct' ? Math.round(cap * item.value / 100) : item.value;
+    return heal > 0 ? [{ heal, count, price: Math.max(1, item.price ?? 1) }] : [];
+  }).sort((a,b) => b.heal/b.price-a.heal/a.price || a.price-b.price);
+  if (!(sim.party[target].persist ?? []).some(id => data.statusEffects.get(id)?.kind === 'noheal')) {
+    for (const { heal, count, price } of items) {
+      for (let n = 0; n < count && missing > 0; n++) {
+        const gain = Math.min(heal, missing);
+        if (gain < heal * itemMinUse(data)) break;
+        missing -= gain;
+        total += price;
+      }
+    }
+  }
+  return { missing: missing <= cap * .05 ? 0 : missing / cap, total };
+}
+
+function bestRevive(data, game, candidates, skills, caps) {
+  if (candidates.length <= 1) return candidates[0] ?? null;
+  const stocked = new Set(itemShopStock(data, game).map(({ item }) => item.id));
+  // 蘇生候補で状態が違うため、通常の回復予測キャッシュとは分離。
+  const memo = new Map();
+  const scored = candidates.map(candidate => ({ candidate,
+    ...reviveEstimate(data, candidate, skills, memo, caps, stocked) }));
+  scored.sort((a,b) => a.missing-b.missing || a.total-b.total || a.candidate.cost-b.candidate.cost
+    || a.candidate.target-b.candidate.target);
+  return scored[0].candidate;
+}
+
 function describeChanges(data, before, after) {
   const parts = [];
   before.party.forEach((member, index) => {
@@ -399,7 +454,10 @@ export function autoRecover(data, game, { maxSteps = AUTO_RECOVERY_MAX_STEPS, us
       const magic = magicCandidates(data, game, phase, skills, memo, caps)
         .sort((a, b) => b.gain / b.cost - a.gain / a.cost || b.gain - a.gain || a.cost - b.cost);
       for (const candidate of magic) if ((choice = confirm(data, game, phase, before, candidate, caps))) break;
-      if (useItems) choice ??= best(itemCandidates(data, game, phase, before, caps));
+      if (useItems && !choice) {
+        const items = itemCandidates(data, game, phase, before, caps);
+        choice = phase === 'revive' ? bestRevive(data, game, items, skills, caps) : best(items);
+      }
       if (!choice) break;
       const snapshot = { party: structuredClone(game.party) };
       applyRecovery(game, choice.sim);

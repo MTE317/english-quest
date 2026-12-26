@@ -101,12 +101,15 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
   const fallback = role==='caster' ? preview.spell : normal;
   const attack = best ? .25*normal + .75*best : fallback;
   const heal = preview.heal * (healing || (role==='healer' ? 1 : 0));
-  // 行き先はLvからの推定。2★不足時も推薦は従来の評価幅に留める。
-  // 戦闘用の極端な減衰を使うと、使える魔導書より素手を優先することがある。
-  const band = Math.ceil(member.lv/10);
-  const star = slot => data.equipment.get(member.equip[slot]?.id)?.star ?? 1;
-  const weaponWeight = Math.max(.12, weaponStarFactor(band,star('weapon')));
-  const armorPenalty = Math.min(3, armorStarFactor(band,star('body'),star('head'),star('arm')));
+  // 対象★が未指定のときは従来のLv推定・評価幅。指定時は戦闘係数を使う。
+  const band = context.targetStar ?? Math.ceil(member.lv/10);
+  const star = slot => context.targetStar != null && context.starForGear
+    ? context.starForGear(member.equip[slot]) : data.equipment.get(member.equip[slot]?.id)?.star ?? 1;
+  const weaponFactor = weaponStarFactor(band,star('weapon'));
+  const armorFactor = armorStarFactor(band,star('body'),star('head'),star('arm'));
+  const weaponWeight = context.targetStar != null ? weaponFactor : Math.max(.12, weaponFactor);
+  // 指定時は実戦の係数。指定なしは従来の探索幅を維持する。
+  const armorPenalty = context.targetStar != null ? armorFactor : Math.min(3, armorFactor);
   const durability = (st.def+st.res+st.hp/5) / armorPenalty;
   let damage = rate('WEAK_DMG')*.25 + rate('FIRST_HIT')*.2 + rate('NORMAL_SKILL')*.15
     + rate('VS_DEBUFFED')*(debuff ? .55 : .15);

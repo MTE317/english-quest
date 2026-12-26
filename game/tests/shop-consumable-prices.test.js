@@ -10,13 +10,13 @@ const prices = {
   healing_incense:2200, grand_incense:10000,
   vital_s:300, vital_m:1500, vital_l:5000, vital_all:3500,
   ether:600, hi_ether:1800, x_ether:4800, mana_s:400, mana_m:1800, mana_l:4500,
-  revive_salts:1000, life_drop:5000, antidote:100, blood_salve:150,
+  revive_salts:300, hi_revive_salts:1000, life_drop:5000, antidote:100, blood_salve:150,
   numb_remedy:150, eye_drops:150, wake_herb:200, throat_drop:200, courage_nut:200,
   purify_draught:500, awaken_draught:500, clarity_draught:600, panacea:1500,
   smoke_ball:300, reveal_talisman:200, return_feather:5000,
 };
 
-test('公開道具屋の全33品の新価格・購入控除・売却単価が一致する', async () => {
+test('公開道具屋の全34品の新価格・購入控除・売却単価が一致する', async () => {
   const data = await loadLiveData();
   const fresh = () => createNewGame(data, defaultPartySpecs(data));
   const stock = itemShopStock(data, fresh());

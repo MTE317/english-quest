@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { el, render } from '../js/dom.js';
+import { weaponStarFactor, armorStarFactor } from '../js/early-encounter-balance.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const model = read('../js/equipment-picker-model.js');
@@ -81,6 +82,7 @@ test('候補確認・キャンセル・保存失敗・適用結果・スクロ�
       SLOTS: ['weapon', 'offhand'], SLOT_LABEL: { weapon: '武器', offhand: 'サブ装備' },
       gearDef: (_data, gear) => ({ name: gear.id, star: 1 }),
       rarityOf: () => 'rare', rarityLabel: () => 'レア',
+      weaponStarFactor, armorStarFactor,
       equipmentWeight: (_data, member) => ({ total: member.weight, cap: 12, ok: true }),
       weightLabel: weight => weight.total + ' / ' + weight.cap,
     });
@@ -88,12 +90,14 @@ test('候補確認・キャンセル・保存失敗・適用結果・スクロ�
     const source = el('button', {}, 'おまかせ装備'), next = el('button', {}, 'おまかせ装備'); source.isConnected = true;
     let calls = 0, fail = true;
     const actual = structuredClone(after); actual.stats.hp = 125;
-    const opts = { data: {}, before, after, blocked: ['盾技（盾が必要）'], enabled: ['両手技'], source, focusAfter: () => next,
+    const opts = { data: {}, before, after, targetStar: 3, blocked: ['盾技（盾が必要）'], enabled: ['両手技'], source, focusAfter: () => next,
       onApply() { calls++; if (fail) throw Error('保存失敗'); source.isConnected = false; return actual; } };
     ctx.openRecommendedEquipmentDialog(opts);
     let dialog = document.body.children[0];
     assert.equal(document.documentElement.style.overflow, 'hidden');
     assert.match(dialog.textContent, /おまかせ装備の確認/);
+    assert.match(dialog.textContent, /対象★3/);
+    assert.match(dialog.textContent, /直接攻撃補正/);
     assert.match(dialog.textContent, /最大HP100124\+24/);
     assert.match(dialog.textContent, /7\.5%9\.2%\+1\.7pt/);
     assert.match(dialog.textContent, /DEF1512-3/);
@@ -134,7 +138,7 @@ test('仲間画面では推薦候補のプレビューだけで装備・所持�
   const session = { game }, original = structuredClone(game);
   let dialog, updates = 0, renders = 0;
   const ctx = vm.createContext({ structuredClone, data: {}, m: game.party[0], index: 0, session,
-    weighted: true, SLOTS: ['weapon', 'offhand'], skillAvailability: [], skillStatuses: () => [], blockedJobSkills: [],
+    weighted: true, targetStar: 3, SLOTS: ['weapon', 'offhand'], skillAvailability: [], skillStatuses: () => [], blockedJobSkills: [],
     recommendationError: { textContent: '' }, view: { querySelector: () => null },
     equipRecommended: (_data, candidateGame, candidate) => {
       candidate.equip = structuredClone(after.equip);
@@ -150,6 +154,7 @@ test('仲間画面では推薦候補のプレビューだけで装備・所持�
   assert.equal(updates, 0);
   assert.equal(renders, 0);
   assert.equal(dialog.after.equip.weapon.uid, 2);
+  assert.equal(dialog.targetStar,3);
   const applied = dialog.onApply();
   assert.equal(updates, 1);
   assert.equal(renders, 0);
@@ -186,7 +191,7 @@ test('現職の技が既に使えても、得意武器への変更なら適用�
   const availability = [{skill,reason:''}];
   let dialog;
   const ctx = vm.createContext({
-    structuredClone, data:{}, m:game.party[0], index:0, session:{game}, weighted:true,
+    structuredClone, data:{}, m:game.party[0], index:0, session:{game}, weighted:true, targetStar:3,
     SLOTS:['weapon','offhand'], skillAvailability:availability, skillStatuses:()=>availability,
     blockedJobSkills:[], offWeapon:availability, skillWeaponBlock:()=> '',
     equippedProficiency:(_,member)=>member.equip.weapon.id==='greatsword' ? 1 : .9,
