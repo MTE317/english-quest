@@ -135,13 +135,15 @@ export function startBattleMusic(data, run) {
 }
 
 export function finishBattleMusic(result, data, run) {
-  if (result === 'win') {
-    // 通常の勝利ではソースを切り替えない。精算前の勝利セーブを読み直した場合も
-    // 現在地点の戦闘曲を選び、勝利音は独立したSEとして一度だけ重ねる。
+  if (result === 'win' || result === 'fled') {
+    // 勝利・逃走ではソースを切り替えない。精算前のセーブを読み直した場合も
+    // 現在地点の戦闘曲を選ぶ。勝利時だけ独立したSEを一度重ねる。
     if (!isBattle(destination)) destination = battleMusicScene(data, run);
     select(destination);
-    prepareBattleVictorySound();
-    void playBattleVictorySound();
+    if (result === 'win') {
+      prepareBattleVictorySound();
+      void playBattleVictorySound();
+    } else stopBattleVictorySound();
     return;
   }
   setSceneMusic(result === 'lose' ? 'town' : 'dungeon');

@@ -15,9 +15,9 @@ import {normalizeSessionGame} from '../game-state.js?v=step9-debug-cleanup-1';
 import {createBattle,makeEnemy,finishBattle} from '../battle.js?v=step9-debug-cleanup-1';
 import {partyCanAct} from '../character.js?v=step9-debug-cleanup-1';
 import {arenaReviewWords} from '../study.js?v=retired-runtime-1';
-import {createBattleView} from '../ui/battle-view.js?v=victory-overlay-1';
+import {createBattleView} from '../ui/battle-view.js?v=flee-bgm-1';
 import {el,render} from '../dom.js?v=step9-debug-cleanup-1';
-import {setSceneMusic} from '../battle-music.js?v=victory-overlay-1';
+import {setSceneMusic} from '../battle-music.js?v=flee-bgm-1';
 import {installGameShell} from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import {recordMonsterDefeats} from '../monster-knowledge.js?v=observed-actions-1';
 import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_NAME,INHERITANCE_GATE_VERSION,inheritanceCanChallenge,settleJobArenaVictory,newlyAvailableArenaTiers} from '../arena-jobs.js?v=champion-combat-2';
@@ -98,7 +98,7 @@ function endBattle(result){
       return;
     }
     message='逃亡しました。挑戦前の状態に戻りました。';
-    draw();return;
+    draw({keepBattleMusic:true});return;
   }
   if(result!=='win'){draw();return;}
   if(session.run.battle?.result!=='win')throw Error('戦闘はまだ終わっていません。');

@@ -1,4 +1,4 @@
-// 実際の勝利画面・実音源デコード・BGM/SEの並行再生を確認する。
+// 実際の勝利・逃走画面・実音源デコード・BGM/SEの並行再生を確認する。
 // CHROMIUM_PATH=... node game/verification/battle-audio/victory-overlay.cjs
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -16,7 +16,7 @@ const saveKey = 'englishQuest.save.v5';
     args: [...(packaged?.args ?? ['--no-sandbox']), '--autoplay-policy=no-user-gesture-required'],
   });
   try {
-    for (const [music,effects] of [['on','on'],['on','off'],['off','on']]) {
+    for (const [music,effects,result='win'] of [['on','on'],['on','off'],['off','on'],['on','on','fled']]) {
       const context = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
       const page = await context.newPage();
       page.setDefaultTimeout(12000);
@@ -89,9 +89,10 @@ const saveKey = 'englishQuest.save.v5';
         await page.evaluate(()=>{window.battlePlayer=audioPlayers.find(p=>p.src.includes('/regions/battle-map01.mp3'));battlePlayer.currentTime=10;window.pauseBefore=battlePlayer.pauseCount;});
         await page.waitForFunction(()=>!battlePlayer.seeking&&battlePlayer.currentTime>=10);
       }
-      const victory=page.locator('.victory-screen');
-      for(let i=0;i<6 && !(await victory.count());i++){
-        await attack.tap();
+      const resultScreen=result==='win'?page.locator('.victory-screen'):page.getByText('逃げ切った。同じ戦闘から再挑戦します。',{exact:true});
+      const command=result==='win'?attack:page.getByRole('button',{name:'逃亡',exact:true});
+      for(let i=0;i<6 && !(await resultScreen.count());i++){
+        await command.tap();
         await target.or(choices.first()).waitFor();
         if(await target.isVisible())await target.tap();
         await choices.first().waitFor();
@@ -99,10 +100,11 @@ const saveKey = 'englishQuest.save.v5';
         await choices.nth(answer).tap();
         await page.locator('.battle-result').waitFor();
         await page.getByRole('button',{name:'次へ',exact:true}).tap();
-        await victory.or(attack).first().waitFor();
+        await resultScreen.or(attack).first().waitFor();
       }
-      await victory.waitFor();
-      if(effects==='on'){
+      await resultScreen.waitFor();
+      const expectVictorySound=result==='win'&&effects==='on';
+      if(expectVictorySound){
         await page.waitForFunction(()=>victoryStarts.length===1);
         assert.equal(await page.evaluate(()=>victoryStarts[0].bgmPlaying),music==='on');
       }else assert.deepEqual(await page.evaluate(()=>victoryStarts),[]);
@@ -111,20 +113,20 @@ const saveKey = 'englishQuest.save.v5';
       }else assert.equal(await page.evaluate(()=>audioPlayers.length),0);
       await page.getByRole('button',{name:'おまかせ回復',exact:true}).tap();
       await page.getByText('おまかせ回復の結果',{exact:true}).waitFor();
-      if(effects==='on')await page.waitForFunction(()=>victoryEnds===1);
-      assert.equal(await page.evaluate(()=>victoryStarts.length),effects==='on'?1:0);
+      if(expectVictorySound)await page.waitForFunction(()=>victoryEnds===1);
+      assert.equal(await page.evaluate(()=>victoryStarts.length),expectVictorySound?1:0);
       if(music==='on'){
         assert.ok(await page.evaluate(()=>!battlePlayer.paused&&battlePlayer.pauseCount===pauseBefore&&battlePlayer.currentTime>=10));
       }
       // 回復結果を閉じ、同一地域の次の戦闘に進んでも曲をリセットしない。
       await page.getByRole('dialog').getByRole('button',{name:'閉じる',exact:true}).tap();
-      await page.getByRole('button',{name:'先へ進む',exact:true}).tap();
+      await page.getByRole('button',{name:result==='win'?'先へ進む':'再挑戦する',exact:true}).tap();
       await page.locator('.battle-screen').waitFor();
-      assert.equal(await page.evaluate(()=>victoryStarts.length),effects==='on'?1:0);
+      assert.equal(await page.evaluate(()=>victoryStarts.length),expectVictorySound?1:0);
       if(music==='on')
         assert.ok(await page.evaluate(()=>!battlePlayer.paused&&battlePlayer.pauseCount===pauseBefore&&battlePlayer.currentTime>=10));
       assert.deepEqual(errors,[]);
-      console.log(`BGM ${music} / SE ${effects}: 勝利画面・回復・次戦・一度限りの勝利SE OK`);
+      console.log(`BGM ${music} / SE ${effects}: ${result==='win'?'勝利画面・回復・次戦・一度限りの勝利SE':'逃走画面・回復・再挑戦・勝利SEなし'} OK`);
       await context.close();
     }
   }finally{await browser.close();}

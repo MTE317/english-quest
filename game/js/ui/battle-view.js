@@ -13,7 +13,7 @@ import { newAnswerId, withLearningLock } from '../storage.js?v=step9-debug-clean
 import { battleCheckpoint } from '../battle-checkpoint.js';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=step9-debug-cleanup-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
-import { speak, canSpeak, stopSpeech } from '../speech.js?v=victory-overlay-1';
+import { speak, canSpeak, stopSpeech } from '../speech.js?v=flee-bgm-1';
 import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=step9-debug-cleanup-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=step9-debug-cleanup-1';
 import { maxHp, maxMp } from '../character.js?v=step9-debug-cleanup-1';
@@ -23,7 +23,7 @@ import { monsterKnowledge } from '../monster-knowledge.js?v=observed-actions-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
 import { battleEnemyDetail } from './battle-enemy-detail.js?v=step9-debug-cleanup-1';
 import { affinityView } from './enemy-affinity-view.js?v=step9-debug-cleanup-1';
-import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=victory-overlay-1';
+import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=flee-bgm-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=victory-overlay-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { ultimateGauge } from './skill-presentation.js?v=step9-debug-cleanup-1';

@@ -138,7 +138,7 @@ test('勝利後も同じ戦闘曲が流れ、次戦・町・施設への移動�
   assert.equal(player.loop, true);
 });
 
-test('勝利セーブ再開時も現在地域の戦闘BGMを復元し、敗北・逃走は従来の場面曲へ戻る', async (t) => {
+test('勝利セーブ再開時も現在地域の戦闘BGMを復元し、逃走・再挑戦でも維持する', async (t) => {
   const session = new MemoryStorage();
   session.setItem(positionKey, JSON.stringify({'battle-map06': 22}));
   const { music, players } = await setup(t, {session});
@@ -149,8 +149,35 @@ test('勝利セーブ再開時も現在地域の戦闘BGMを復元し、敗北�
   assert.match(player.src, /battle-map06/);
   assert.equal(player.currentTime, 22);
   assert.equal(player.loop, true);
+  const changes = player.sourceChanges, plays = player.playCalls;
+  player.currentTime = 26;
   music.finishBattleMusic('fled', data, run);
+  assert.match(player.src, /battle-map06/);
+  assert.equal(player.currentTime, 26);
+  assert.equal(player.sourceChanges, changes);
+  assert.equal(player.playCalls, plays);
+  assert.equal(player.paused, false);
+  music.startBattleMusic(data, run);
+  assert.equal(player.currentTime, 26);
+  assert.equal(player.sourceChanges, changes);
+  music.setSceneMusic('dungeon');
   assert.match(player.src, /dungeon-depths/);
+});
+
+test('逃走結果の再開時も地域戦闘曲を復元し、敗北では町に切り替える', async (t) => {
+  const session = new MemoryStorage();
+  session.setItem(positionKey, JSON.stringify({'battle-map06': 34}));
+  const { music, players } = await setup(t, {session});
+  const data = {worldRoutes:{layout:'map1',nodes:[{id:'a',region:6}]}};
+  const run = {dungeonId:'a'};
+  music.finishBattleMusic('fled', data, run);
+  const player = players[0];
+  assert.match(player.src, /battle-map06/);
+  assert.equal(player.currentTime, 34);
+  assert.equal(player.loop, true);
+  assert.equal(player.paused, false);
+  music.finishBattleMusic('lose', data, run);
+  assert.match(player.src, /town-square/);
 });
 
 test('BGMオフは勝利演出中でも停止し、再びオンにした場面の続きから復帰する', async (t) => {
