@@ -25,3 +25,13 @@ Run `node game/verification/step1-runtime-audit/snapshot.mjs` against the baseli
 Replay the late dungeon routes at both revisions with the same actual battle engine, seed, correct-answer rate (100%), policy (standard), job, supplies and gear settings:
 `LATE_TRIALS=12 LATE_MODES=after,full node game/verification/gear-gap/late-route.mjs`.
 The historical "after" label uses active stats and default stage-1 preparation; "full" uses same-star +5 equipment. No enemy stats, XP, items, or reward rates are retuned as a side effect of this rest removal.
+
+### Observed paired run (12 seeds per row, 48 expeditions per revision)
+| Site | Preparation | Clear before → after | Battles won/played before → after |
+|---|---|---|---|
+| ★6 (#36) | Standard | 0/12 → 0/12 | 13/25 → 11/23 |
+| ★6 (#36) | Same ★ +5 | 0/12 → 0/12 | 37/49 → 32/44 |
+| ★7 (#45) | Standard | 0/12 → 0/12 | 49/61 → 51/63 |
+| ★7 (#45) | Same ★ +5 | 2/12 → 0/12 | 77/87 → 61/73 |
+
+These are matched test seeds, not population win-rate estimates. Both routes were already very difficult for the tested party. No compensating stat nerfs have been made; further balancing is a separate decision. Also verified all 171 same-star habitat placements across 27 later sites: all base combat stats, action counts and star/gear-gap markers match freshly generated enemies.

@@ -117,10 +117,16 @@ test('初期v5の遠征から後発の同★地域へ移動しても配置版・
     const run={...earlyV5,dungeonId:node.id,enemyStatRevisions:{...earlyV5.enemyStatRevisions}};
     pinEnemyStatsForSite(data,run,node);
     const live=worldDataForRun(data,run);
+    const fresh={...earlyV5,dungeonId:node.id,enemyActionCounts:{...data.balance.enemy_action_counts}};
+    pinEnemyStatPreview(data,fresh);
+    const current=worldDataForRun(data,fresh);
     assert.deepEqual(run.enemyStatRevisions,earlyV5.enemyStatRevisions);
     for (const {id} of node.habitat){
       assert.deepEqual(live.encounterStatsByStar.get(node.rank).get(id),
         data.encounterStatPreview.revisions.get(node.rank+':'+data.encounterStatPreview.active[node.rank]).get(id),node.id+':'+id);
+      const oldEnemy=makeEnemy(live,id,{dungeonId:node.id}),newEnemy=makeEnemy(current,id,{dungeonId:node.id});
+      for(const key of ['lv','hp','mp','str','mag','def','res','spd','actionCount','star','gearGapStar'])
+        assert.equal(oldEnemy[key],newEnemy[key],node.id+':'+id+':'+key);
     }
     // Moving back to an older site selects the original ★ revision.
     run.dungeonId='map1_grassland';
