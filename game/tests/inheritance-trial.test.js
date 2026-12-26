@@ -58,10 +58,12 @@ test('指定ダンジョンの討伐と前階級の両条件、他ボス・観�
   }
 });
 
-test('既存制覇・解放済みジョブは維持し、開始済みの旧条件戦の勝利だけを精算できる',()=>{
+test('現行の制覇・解放済みジョブは維持し、旧転職歴を自動解放しない',()=>{
   const g=fresh(),t=tiers[0];
-  g.jobArenaClears={[t.id]:1};
+  g.cleared[t.gateSiteId]=1;grantArenaJobs(d,g,t.id);
+  const unrelated=tiers[1].jobs[0];g.party[0].visitedJobs.push(unrelated);
   normalizeGame(d,g);
+  assert.ok(!g.unlockedJobs.includes(unrelated));
   assert.ok(inheritanceCanChallenge(g,t.id));assert.ok(t.jobs.every(id=>g.unlockedJobs.includes(id)));
   assert.equal(inheritanceCanChallenge(g,tiers[1].id),false);
   const x=fresh(),r={challenge:'arena',arenaTier:t.id,jobArenaVersion:JOB_ARENA_VERSION,jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,battlesDone:1,battle:null};
