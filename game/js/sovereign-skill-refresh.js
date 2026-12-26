@@ -26,10 +26,19 @@ export function sovereignSupportBlock(game,b,i,skill,target,ctx){
   if(!r)return '';
   const allies=game.party, up=t=>allies[t]?.hp>0&&!ctx.petrified(t);
   const down=t=>allies[t]?.hp===0&&!ctx.petrified(t);
-  if(r.target==='ally'&&target!=null){
-    if(r.cure?!allies[target]?.hp:!up(target))return '生存中の味方を選ぶ';
-    if(r.cure&&!ctx.curable(target).length)return '治療できる状態異常がない';
-    if((r.elementShield||r.shield)&&!ctx.shieldRoom(target))return '防護は上限に達している';
+  if(r.target==='ally'){
+    const targetBlock=t=>{
+      if(r.cure?!(allies[t]?.hp>0):!up(t))return '生存中の味方を選ぶ';
+      if(r.cure&&!ctx.curable(t).length)return '治療できる状態異常がない';
+      if((r.elementShield||r.shield)&&!ctx.shieldRoom(t))return '防護は上限に達している';
+      return '';
+    };
+    if(target!=null){
+      const reason=targetBlock(target);
+      if(reason)return reason;
+    }else if(!allies.some((_,t)=>!targetBlock(t))){
+      return r.cure?'治療できる状態異常がない':r.elementShield||r.shield?'防護を付与できる味方がいない':'対象にできる味方がいない';
+    }
   }
   if(r.revive&&!r.healLiving){
     if(r.target==='party'&&!allies.some((_,t)=>down(t)))return '蘇生できる味方がいない';

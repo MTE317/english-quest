@@ -70,3 +70,21 @@ export function skillCureStatuses(data, skill) {
   }
   return [...new Set(explicitIds)].map(id => data.statusEffects?.get(id)).filter(Boolean);
 }
+
+// 石化中は行動できないが、石化を解除できる技能の治療対象にはなれる。
+// 回復・補助などの別効果にはこの例外を広げない。
+export const skillCuresPetrify = (data, skill) =>
+  Boolean(skill && skillCureStatuses(data, skill).some(status => status.id === 'petrify'));
+
+// 現行の治療専用技能に限る。治療に加えて独立した強化・回復を行う技能は
+// 治療対象がいなくてもその別効果を使える。
+export const currentPureCure = skill => Boolean(skill?.f2Plan &&
+  !skill.effect?.rules?.cure_prevention &&
+  (['cure', 'cure_all'].includes(skill.kind) || skill.effect?.rules?.sovereign?.cure));
+
+export function cureRecipientBlock(data, skill, member, statuses = {}) {
+  if (!(member?.hp > 0)) return '生存している味方を選んでください';
+  const ids = skillCureStatuses(data, skill).map(status => status.id);
+  if (statuses.petrify && !ids.includes('petrify')) return '石化を治療できない';
+  return ids.some(id => statuses[id]) ? '' : '治療できる状態異常がない';
+}
