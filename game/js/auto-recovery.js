@@ -17,6 +17,8 @@
 //   効き目の半分以上が無駄になる時は使わない（宝箱などで得た上位品は温存する）。
 import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, actionOptions, targetKind } from './battle.js?v=expedition-save-1';
 import { maxHp, maxMp } from './character.js?v=retired-runtime-1';
+import { effectiveSkill } from './growth.js?v=retired-runtime-1';
+import { skillCuresPetrify } from './skill-cure-targets.js';
 import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=expedition-save-1';
 import { itemShopStock } from './town.js?v=expedition-save-1';
 
@@ -109,7 +111,7 @@ function castInField(data, game, caster, action) {
   const start = b.log.length;
   try {
     setPending(b, action, {});
-    resolvePending(data, sim, b, true);
+    if (resolvePending(data, sim, b, true).blocked) return null;
   } catch {
     return null;
   }
@@ -149,8 +151,9 @@ function skillActions(data, game, caster, entry, phase) {
   const needs = index => {
     const member = game.party[index];
     if (phase === 'revive') return member.hp <= 0 && !petrified(member);
+    if (phase === 'cure') return member.hp > 0 && (member.persist ?? []).length > 0
+      && (!petrified(member) || skillCuresPetrify(data, entry.skill));
     if (!canAct(member)) return false;
-    if (phase === 'cure') return (member.persist ?? []).length > 0;
     return member.hp < maxHp(data, member);
   };
   const targets = game.party.map((_, index) => index).filter(needs);
@@ -242,26 +245,42 @@ function probeRecoverySkills(data, game) {
     Object.assign(probe.party[caster], { hp: 1, mp: maxMp(data, probe.party[caster]), persist: [...casterStatuses] });
     if (hurt != null) Object.assign(probe.party[hurt], { hp: 1, persist: [...targetStatuses] });
     if (down != null) probe.party[down].hp = 0;
-    for (const entry of fieldSkillEntries(data, probe, caster)) {
-      const base = { type: 'skill', skillId: entry.skill.id, ...(entry.elements?.length ? { element: entry.elements[0] } : {}) };
-      const kind = targetKind(data, base, probe.party[caster]);
-      const action = kind === 'ally' ? (hurt != null ? { ...base, target: hurt } : null)
-        : kind === 'ko_ally' ? (down != null ? { ...base, target: down } : null)
-          : kind === 'ko_allies' ? (down != null ? { ...base, targets: [down] } : null)
-            : { ...base, target: null };
-      // 段階ごとに試す技能を絞るため、回復・治療・蘇生のどれが起きたかを記録する。
-      const effects = { revive: false, cure: false, hp: false };
-      const note = sim => sim?.party.forEach((m, index) => {
-        const before = probe.party[index];
-        if (before.hp <= 0 && m.hp > 0) effects.revive = true;
-        else if (before.hp > 0 && m.hp > before.hp) effects.hp = true;
-        if ((before.persist ?? []).some(id => !(m.persist ?? []).includes(id))) effects.cure = true;
-      });
-      note(action && castInField(data, probe, caster, action));
-      // 対象を選べる技能は、術者自身を対象にした場合も確かめる（自分だけを治す技能など）。
-      if (kind === 'ally') note(castInField(data, probe, caster, { ...base, target: caster }));
-      if (effects.revive || effects.cure || effects.hp) result.push({ caster, skill: entry.skill, entry, effects });
+    const found = new Map();
+    function check(probe, stoneOnly = false) {
+      for (const entry of fieldSkillEntries(data, probe, caster)) {
+        if (stoneOnly && !skillCuresPetrify(data, entry.skill)) continue;
+        const base = { type: 'skill', skillId: entry.skill.id, ...(entry.elements?.length ? { element: entry.elements[0] } : {}) };
+        const kind = targetKind(data, base, probe.party[caster]);
+        const action = kind === 'ally' ? (hurt != null ? { ...base, target: hurt } : null)
+          : kind === 'ko_ally' ? (down != null ? { ...base, target: down } : null)
+            : kind === 'ko_allies' ? (down != null ? { ...base, targets: [down] } : null)
+              : { ...base, target: null };
+        // 段階ごとに試す技能を絞るため、回復・治療・蘇生のどれが起きたかを記録する。
+        const effects = found.get(entry.skill.id)?.effects ?? { revive: false, cure: false, hp: false };
+        const note = sim => sim?.party.forEach((m, index) => {
+          const before = probe.party[index];
+          if (before.hp <= 0 && m.hp > 0) effects.revive = true;
+          else if (before.hp > 0 && m.hp > before.hp) effects.hp = true;
+          if ((before.persist ?? []).some(id => !(m.persist ?? []).includes(id))) effects.cure = true;
+        });
+        note(action && castInField(data, probe, caster, action));
+        // 対象を選べる技能は、術者自身を対象にした場合も確かめる（自分だけを治す技能など）。
+        if (kind === 'ally' && !stoneOnly) note(castInField(data, probe, caster, { ...base, target: caster }));
+        if (effects.revive || effects.cure || effects.hp) found.set(entry.skill.id, { caster, skill: entry.skill, entry, effects });
+      }
     }
+    check(probe);
+    // 石化専用の治療は、通常状態異常を付けた試し打ちでは見つからない。
+    // 対応する装着技能がある術者だけ別の対象で実際に治せるかを調べる。
+    if (hurt != null && (member.loadout?.actions ?? []).some(id => {
+      const skill = data.skills.get(id);
+      return skill && skillCuresPetrify(data, effectiveSkill(data, member, skill));
+    })) {
+      const stoneProbe = { ...probe, party: structuredClone(probe.party) };
+      stoneProbe.party[hurt].persist = ['petrify'];
+      check(stoneProbe, true);
+    }
+    result.push(...found.values());
   });
   return result;
 }

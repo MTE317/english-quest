@@ -12,6 +12,7 @@ import { directStagecraftAttack, stagecraftRule, stagecraftValue, tickStagecraft
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 import { generatedShieldAmount } from './affix-combat-v2.js?v=retired-runtime-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
+import { skillCuresPetrify } from './skill-cure-targets.js';
 // 職業の技能効果。数値は技能マスタ、蓄積は戦闘オブジェクトへ保存する。
 import { effectiveSkill } from './growth.js?v=retired-runtime-1';
 import { gearDef, maxHp, maxMp } from './character.js?v=retired-runtime-1';
@@ -693,7 +694,8 @@ export function advancedTargetBlock(data, game, b, actor, skill, target, action)
   const declaredTarget = rule.legendary?.target ?? rule.legendary_final?.target;
   const partyTarget = ['ally_buff','heal','cure'].includes(skill.kind) && skill.effect.tgt!=='self'
     && (declaredTarget == null || declaredTarget === 'ally');
-  if (partyTarget && (!game.party[target] || game.party[target].hp<=0 || b.allies[target].statuses.petrify)) return '生存している対象を選んでください';
+  if (partyTarget && (!game.party[target] || game.party[target].hp<=0
+    || b.allies[target].statuses.petrify && !skillCuresPetrify(data, skill))) return '生存している対象を選んでください';
   if (rule.move_blessing && (!ownedBlessing(b,actor,action.sourceTarget) || action.sourceTarget===target
     || !game.party[action.sourceTarget]?.hp || b.allies[action.sourceTarget].statuses.petrify)) return '加護の移動元と別の移動先を選んでください';
   if (action.consumeBlessing && rule.optional_blessing && !ownedBlessing(b,actor)) return '消費できる自分の加護がない';

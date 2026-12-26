@@ -43,6 +43,7 @@ export function resolveF2(s,level){
   }
   if(p.arcanaPrep)r.arcana_prep={kind:p.arcanaPrep.kind,m:p.arcanaPrep.multipliers[k]};
   if(j==='V2-warrior-A07')r.attack_after={rate:.7,debuff:{def:.1},turns:2};
+  if(j==='V2-monk-A08')r.cure_prevention={statuses:['fear','sleep','confusion','charm'],rate:.2,turns:2};
   if(j==='V2-thief-P09')r.condition_damage=r.condition_damage.map(v=>({...v,when:'target_acted'}));
   if(j==='V2-bard-A08')e.element='earth';
   if(j==='V2-assassin-A01')e.defign=.15;

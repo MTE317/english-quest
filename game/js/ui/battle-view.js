@@ -5,6 +5,7 @@ import { readCombatFormula } from '../combat-formula.js';
 import { dropIncenseLabel } from '../drop-refresh-incense.js?v=expedition-save-1';
 import { itemIcon } from './item-icons.js?v=affix-transfer-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
+import { skillCuresPetrify } from '../skill-cure-targets.js';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
 import { battleEnemyArt } from './enemy-sprite.js?v=style-d-2';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
@@ -992,7 +993,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     } else {
       indices = g.party.flatMap((target, index) => target.hp > 0
         && !targetReasons.ally?.[index]
-        && !(skill?.effect.master && b.allies[index].statuses?.petrify && !rule.cure_statuses?.includes('petrify') && !rule.sovereign?.cure)
+        && !(skill?.effect.master && b.allies[index].statuses?.petrify && !skillCuresPetrify(data,skill))
         && (!(skill?.effect.rules?.order_front||skill?.effect.rules?.order_speed)||b.queue.some(u=>u.side==='ally'&&u.i===index))
         && !(skill?.effect.rules?.decoy_move && b.allies[b.turn.i].decoy?.target===index)
         && !(skill?.effect.rules?.move_blessing && index===action.sourceTarget)
