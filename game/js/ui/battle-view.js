@@ -13,7 +13,7 @@ import { newAnswerId, withLearningLock } from '../storage.js?v=step9-debug-clean
 import { battleCheckpoint } from '../battle-checkpoint.js';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=step9-debug-cleanup-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
-import { speak, canSpeak, stopSpeech } from '../speech.js?v=flee-bgm-1';
+import { speak, canSpeak, stopSpeech } from '../speech.js?v=final-bgm-1';
 import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=step9-debug-cleanup-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=step9-debug-cleanup-1';
 import { maxHp, maxMp } from '../character.js?v=step9-debug-cleanup-1';
@@ -23,7 +23,8 @@ import { monsterKnowledge } from '../monster-knowledge.js?v=observed-actions-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
 import { battleEnemyDetail } from './battle-enemy-detail.js?v=step9-debug-cleanup-1';
 import { affinityView } from './enemy-affinity-view.js?v=step9-debug-cleanup-1';
-import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=flee-bgm-1';
+import { startBattleMusic } from '../battle-music.js?v=final-bgm-1';
+import { afterDungeonEntrance } from './dungeon-entrance.js?v=final-bgm-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=victory-overlay-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { ultimateGauge } from './skill-presentation.js?v=step9-debug-cleanup-1';
@@ -362,7 +363,7 @@ function battleLogText(line) {
     .replace('（次の巡から全体攻撃が強化）', '');
 }
 
-export function createBattleView({ view, data, lex, scheduler, store, session, onDefeat, onEnd: finishBattle, settings = {}, floorLabel = null }) {
+export function createBattleView({ view, data, lex, scheduler, store, session, onDefeat, onEnd: finishBattle, settings = {}, floorLabel = null, freshBattle = false }) {
   const run = session.run;
   const b = run.battle;
   const g = session.game;
@@ -409,11 +410,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     party,
     encyclopedia, logDialog, allyDialog);
   screen.addEventListener('click', unlockBattleSound, { capture: true });
-
-  function onEnd(result) {
-    finishBattleMusic(result, data, run);
-    finishBattle(result);
-  }
 
   let defeatSaved = false;
   const persistentBattle = run.worldVersion === 2 || run.jobArenaVersion === 1;
@@ -463,7 +459,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           await Promise.allSettled(popups.flatMap((popup) =>
             popup.getAnimations().map((animation) => animation.finished)));
         }
-        if (screen.isConnected) return onEnd(b.result);
+        if (screen.isConnected) return finishBattle(b.result);
         return;
       }
       if (b.pending) return showQuestion();
@@ -1243,9 +1239,12 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     start() {
       if (window.navigator?.userActivation?.isActive) unlockBattleSound();
       render(view, screen);
-      if (!b.result) startBattleMusic(data, run);
       window.scrollTo(0, 0);
-      loop();
+      afterDungeonEntrance(() => {
+        if (!screen.isConnected) return;
+        if (!b.result) startBattleMusic(data, run, { fresh: freshBattle });
+        loop();
+      });
     },
   };
 }

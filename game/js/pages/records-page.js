@@ -9,7 +9,7 @@ import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { dayToString } from '../srs.js?v=adventure-learning-1';
 import { DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { setSceneMusic } from '../battle-music.js?v=flee-bgm-1';
+import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 

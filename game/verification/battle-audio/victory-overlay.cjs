@@ -1,4 +1,4 @@
-// 実際の勝利・逃走画面・実音源デコード・BGM/SEの並行再生を確認する。
+// 実際の途中勝利・逃走・最終勝利画面でBGM継続・停止・勝利SEを確認する。
 // CHROMIUM_PATH=... node game/verification/battle-audio/victory-overlay.cjs
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -16,7 +16,7 @@ const saveKey = 'englishQuest.save.v5';
     args: [...(packaged?.args ?? ['--no-sandbox']), '--autoplay-policy=no-user-gesture-required'],
   });
   try {
-    for (const [music,effects,result='win'] of [['on','on'],['on','off'],['off','on'],['on','on','fled']]) {
+    for (const [music,effects,result='win',final=false] of [['on','on'],['on','on','fled'],['on','on','win',true],['on','off','win',true],['off','on','win',true]]) {
       const context = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
       const page = await context.newPage();
       page.setDefaultTimeout(12000);
@@ -63,24 +63,28 @@ const saveKey = 'englishQuest.save.v5';
         return route.fulfill({path:file,contentType});
       });
       await page.goto(base+'/game/victory-fixture.html');
-      await page.evaluate(async ({music,effects})=>{
+      await page.evaluate(async ({music,effects,final})=>{
         const {loadGameData}=await import('/game/js/gamedata.js');
         const {createNewGame,defaultPartySpecs}=await import('/game/js/game-state.js');
         const {GameSession}=await import('/game/js/save.js');
-        const {startRun,startNextBattle}=await import('/game/js/dungeon.js');
+        const {startRun,startNextBattle,runFloorCount,runFloorRow}=await import('/game/js/dungeon.js');
         const data=await loadGameData(), session=new GameSession();
         if (!session.startNew(createNewGame(data,defaultPartySpecs(data)))) throw Error('fixture setup failed');
         const node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
         const worldStoneId=data.worldRoutes.stones.find(s=>s.region===(node.region??1)).id;
         startRun(data,session,{dungeonId:node.id,worldStoneId,stoneId:'00',seed:317});
         session.run.direction='en2ja';
+        if(final){
+          session.run.floor=runFloorCount(data,session.run);
+          session.run.battleIndex=runFloorRow(data,session.run).battles-1;
+        }
         startNextBattle(data,session);
         const battle=session.run.battle;
         battle.turn={side:'ally',i:0};
         battle.enemies.forEach((enemy,index)=>enemy.hp=index===0?1:0);
         if(!session.save())throw Error('fixture save failed');
         localStorage.setItem('englishQuest.settings.v1',JSON.stringify({music,effects,direction:'en2ja',format:'meaning'}));
-      },{music,effects});
+      },{music,effects,final});
       await page.goto(base+'/game/dungeon.html');
       const attack=page.getByRole('button',{name:'攻撃',exact:true}), target=page.locator('.battle-targets button').first(), choices=page.locator('.battle-answers button');
       await attack.waitFor();
@@ -103,30 +107,38 @@ const saveKey = 'englishQuest.save.v5';
         await resultScreen.or(attack).first().waitFor();
       }
       await resultScreen.waitFor();
-      const expectVictorySound=result==='win'&&effects==='on';
+      assert.equal(await page.evaluate(key=>Boolean(JSON.parse(localStorage.getItem(key)).run.cleared),saveKey),final);
+      const expectVictorySound=final&&effects==='on';
       if(expectVictorySound){
         await page.waitForFunction(()=>victoryStarts.length===1);
-        assert.equal(await page.evaluate(()=>victoryStarts[0].bgmPlaying),music==='on');
+        assert.equal(await page.evaluate(()=>victoryStarts[0].bgmPlaying),false,'勝利SEの前に戦闘BGMを止める');
       }else assert.deepEqual(await page.evaluate(()=>victoryStarts),[]);
       if(music==='on'){
-        assert.ok(await page.evaluate(()=>audioPlayers.length===1&&!battlePlayer.paused&&battlePlayer.loop&&battlePlayer.pauseCount===pauseBefore&&battlePlayer.currentTime>=10));
+        assert.ok(await page.evaluate(final=>audioPlayers.length===1&&battlePlayer.paused===final&&battlePlayer.loop&&(final?battlePlayer.pauseCount>pauseBefore:battlePlayer.pauseCount===pauseBefore)&&battlePlayer.currentTime>=10,final));
       }else assert.equal(await page.evaluate(()=>audioPlayers.length),0);
       await page.getByRole('button',{name:'おまかせ回復',exact:true}).tap();
       await page.getByText('おまかせ回復の結果',{exact:true}).waitFor();
       if(expectVictorySound)await page.waitForFunction(()=>victoryEnds===1);
       assert.equal(await page.evaluate(()=>victoryStarts.length),expectVictorySound?1:0);
       if(music==='on'){
-        assert.ok(await page.evaluate(()=>!battlePlayer.paused&&battlePlayer.pauseCount===pauseBefore&&battlePlayer.currentTime>=10));
+        assert.ok(await page.evaluate(final=>battlePlayer.paused===final&&(final?battlePlayer.pauseCount>pauseBefore:battlePlayer.pauseCount===pauseBefore)&&battlePlayer.currentTime>=10,final));
       }
-      // 回復結果を閉じ、同一地域の次の戦闘に進んでも曲をリセットしない。
       await page.getByRole('dialog').getByRole('button',{name:'閉じる',exact:true}).tap();
-      await page.getByRole('button',{name:result==='win'?'先へ進む':'再挑戦する',exact:true}).tap();
-      await page.locator('.battle-screen').waitFor();
-      assert.equal(await page.evaluate(()=>victoryStarts.length),expectVictorySound?1:0);
-      if(music==='on')
-        assert.ok(await page.evaluate(()=>!battlePlayer.paused&&battlePlayer.pauseCount===pauseBefore&&battlePlayer.currentTime>=10));
+      if(final){
+        assert.equal(await page.evaluate(()=>audioPlayers.every(p=>p.paused)),true);
+        assert.equal(await page.evaluate(()=>victoryStarts.length),expectVictorySound?1:0);
+        await page.reload();
+        await page.getByRole('button',{name:'町に帰る',exact:true}).waitFor();
+        assert.equal(await page.evaluate(()=>audioPlayers.every(p=>p.paused)&&victoryStarts.length===0),true,'踏破済みセーブで再生し直さない');
+      }else{
+        // 回復結果を閉じ、同一地域の次の戦闘に進んでも曲をリセットしない。
+        await page.getByRole('button',{name:result==='win'?'先へ進む':'再挑戦する',exact:true}).tap();
+        await attack.waitFor();
+        assert.equal(await page.evaluate(()=>victoryStarts.length),0);
+        if(music==='on')assert.ok(await page.evaluate(()=>!battlePlayer.paused&&battlePlayer.pauseCount===pauseBefore&&battlePlayer.currentTime>=10));
+      }
       assert.deepEqual(errors,[]);
-      console.log(`BGM ${music} / SE ${effects}: ${result==='win'?'勝利画面・回復・次戦・一度限りの勝利SE':'逃走画面・回復・再挑戦・勝利SEなし'} OK`);
+      console.log(`BGM ${music} / SE ${effects}: ${final?'最終勝利・BGM停止・勝利SEのみ・再読込':result==='win'?'途中勝利・回復・次戦・勝利SEなし':'逃走・回復・再挑戦・勝利SEなし'} OK`);
       await context.close();
     }
   }finally{await browser.close();}

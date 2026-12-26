@@ -20,19 +20,19 @@ import {
 } from '../dungeon.js?v=step9-debug-cleanup-1';
 import { backpackSummary } from '../loot.js?v=step9-debug-cleanup-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=step9-debug-cleanup-1';
-import { createBattleView } from '../ui/battle-view.js?v=flee-bgm-1';
+import { createBattleView } from '../ui/battle-view.js?v=final-bgm-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=step9-debug-cleanup-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=step9-debug-cleanup-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=step9-debug-cleanup-1';
-import { setSceneMusic } from '../battle-music.js?v=flee-bgm-1';
+import { setSceneMusic, stopSceneMusic, finishBattleMusic } from '../battle-music.js?v=final-bgm-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=step9-debug-cleanup-1';
 
 import { expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import { portraitIcon } from '../ui/portrait.js?v=step9-debug-cleanup-1';
-import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=step9-debug-cleanup-1';
+import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=final-bgm-1';
 import { frontierNotice, worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=current-battle-2';
 import { travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=step9-debug-cleanup-1';
 import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=step9-debug-cleanup-1';
@@ -365,7 +365,7 @@ function showRun(result = null, { recovered = false } = {}) {
         return showRun(result, { recovered });
       }
       chooseWorldBounty(data, session, 'challenge', run.bountyEncounter.instanceId);
-      return battleView().start();
+      return battleView({ freshBattle: true }).start();
     }
     if (run.state === 'ready' && run.battlesDone === 0 && !run.worldEntryNotice && !run.bountyEncounter) return beginBattle();
     if (run.state === 'loot' || run.pendingLoot?.length) {
@@ -377,8 +377,12 @@ function showRun(result = null, { recovered = false } = {}) {
       button('もう一度開く', () => showRun(result, { recovered })));
     return;
   }
-  // 勝利・逃走画面の回復や戦利品確認で再描画しても戦闘BGMを維持する。
-  if (result?.result !== 'win' && result?.result !== 'fled') setSceneMusic('dungeon');
+  // 途中勝利・逃走は戦闘曲を維持し、踏破画面の再描画は無音のまま。
+  // 踏破確定済みのセーブ読み込みでは勝利SEを再生し直さない。
+  if (result?.result !== 'win' && result?.result !== 'fled') {
+    if (run.cleared) stopSceneMusic();
+    else setSceneMusic('dungeon');
+  }
   if (run.state === 'loot') {
     render(view, explorationNotices(run), lootActions(result));
     return;
@@ -504,7 +508,7 @@ async function moveToNextBattle() {
 }
 
 function beginBattle() {
-  if (startNextBattle(data, session)) battleView().start();
+  if (startNextBattle(data, session)) battleView({ freshBattle: true }).start();
   else showRun();
 }
 
@@ -523,18 +527,21 @@ function settleBattleResult() {
       el('button', { class: 'primary', onclick: settleBattleResult }, '戦闘結果の保存を再試行'));
     return;
   }
+  // 精算の結果（実際の踏破フラグ）で最後の勝利を判定する。
+  finishBattleMusic(result.result, data, session.run, { finalVictory: Boolean(session.run?.cleared) });
   showRun(result);
 }
 
-function battleView() {
+function battleView({ freshBattle = false } = {}) {
   let defeat;
   return createBattleView({
-    view, data, lex, scheduler, store, session,
+    view, data, lex, scheduler, store, session, freshBattle,
     floorLabel: dungeonFloorLabel(session.run),
     settings: loadSettings(),
     onDefeat: () => { defeat = afterBattle(data, session, (game) => normalizeGame(data, game, null, { weightMigration: false })); },
     onEnd: (result) => {
       if (result === 'lose') {
+        finishBattleMusic(result, data);
         render(view,
           el('h2', {}, defeat.wiped ? 'パーティーは全滅した…' : '遠征に失敗した…'),
           defeat.wiped ? [

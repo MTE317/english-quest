@@ -180,6 +180,46 @@ test('逃走結果の再開時も地域戦闘曲を復元し、敗北では町�
   assert.match(player.src, /town-square/);
 });
 
+test('踏破確定時はBGMを停止し、画面操作・復帰・音源エラーでも再開しない', async (t) => {
+  const { music, players, document, window } = await setup(t);
+  const data = {worldRoutes:{layout:'map1',nodes:[{id:'a',region:6},{id:'b',region:6}]}};
+  music.startBattleMusic(data, {dungeonId:'a'});
+  const player = players[0];
+  player.currentTime = 25;
+  music.finishBattleMusic('win', data, {dungeonId:'a'}, {finalVictory:true});
+  const plays = player.playCalls, changes = player.sourceChanges;
+  assert.equal(player.paused, true);
+  document.emit('click');
+  window.emit('pagehide');
+  window.emit('pageshow', {persisted:true});
+  player.error = {code:4};
+  player.emit('error');
+  assert.equal(player.paused, true);
+  assert.equal(player.playCalls, plays);
+  assert.equal(player.sourceChanges, changes);
+  music.startBattleMusic(data, {dungeonId:'b'}, {fresh:true});
+  assert.equal(player.paused, false);
+  assert.equal(player.currentTime, 0, '次の地点はイントロから');
+  player.currentTime = 7;
+  music.finishBattleMusic('win');
+  music.startBattleMusic(data, {dungeonId:'b'}, {fresh:true});
+  assert.equal(player.currentTime, 7, '同一地点の連戦は継続');
+});
+
+test('新規入場は記憶された地域曲の位置を使わず、戦闘セーブ再開では保持する', async (t) => {
+  const session = new MemoryStorage();
+  session.setItem(positionKey, JSON.stringify({'battle-map06': 34}));
+  const { music, players } = await setup(t, {session});
+  const data = {worldRoutes:{layout:'map1',nodes:[{id:'a',region:6}]}};
+  music.setSceneMusic('dungeon');
+  music.startBattleMusic(data, {dungeonId:'a'}, {fresh:true});
+  assert.equal(players[0].currentTime, 0);
+  players[0].currentTime = 12;
+  music.setSceneMusic('dungeon');
+  music.startBattleMusic(data, {dungeonId:'a'});
+  assert.equal(players[0].currentTime, 12);
+});
+
 test('BGMオフは勝利演出中でも停止し、再びオンにした場面の続きから復帰する', async (t) => {
   const { music, players, settings, document } = await setup(t);
   music.setSceneMusic('facility');
@@ -195,7 +235,7 @@ test('BGMオフは勝利演出中でも停止し、再びオンにした場面�
   assert.equal(player.currentTime, 50);
   assert.equal(player.paused, false);
   music.startBattleMusic();
-  music.finishBattleMusic('win');
+  music.finishBattleMusic('win', undefined, undefined, {finalVictory:true});
   settings.setItem(settingsKey, JSON.stringify({ music: 'off' }));
   music.setSceneMusic('facility');
   assert.equal(player.paused, true);
