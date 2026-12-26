@@ -72,6 +72,7 @@ const rng = () => seededRng({ rng: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 
 const facilityGroups = [
   { title: '冒険の準備', cards: [
     { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
+    { href: 'dungeon.html', name: 'ワールドマップ', icon: 'world-map', detail: '冒険先を選ぶ' },
     { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
     { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
   ] },
@@ -111,8 +112,12 @@ function statusBar(g) {
 }
 
 function townCard({ href, id, name, icon }) {
+  // The world map has its own PNG rather than a cell in the shared atlas.
+  const cardIcon = icon === 'world-map'
+    ? el('span', { class: 'pixel-icon pixel-icon--world-map', 'aria-hidden': 'true' })
+    : uiIcon(icon);
   return el('a', { class: 'town-card', href: href ?? facilityLink(id) },
-    el('span', { class: 'town-card-icon', 'aria-hidden': 'true' }, uiIcon(icon)),
+    el('span', { class: 'town-card-icon', 'aria-hidden': 'true' }, cardIcon),
     el('span', {}, el('strong', {}, name)));
 }
 
@@ -136,9 +141,7 @@ function showHome(g) {
     return;
   }
   render(view, sceneHeader('冒険者の町', 'town', {
-    action: el('div', { class: 'town-hero-actions' },
-      heroAction('dungeon.html', '冒険先を選ぶ'),
-      heroAction('party.html', 'パーティー')), status: statusBar(g),
+    action: heroAction('party.html', 'パーティー'), status: statusBar(g),
   }), facilityDirectory());
 }
 

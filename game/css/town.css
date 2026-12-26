@@ -145,7 +145,7 @@ body:has(.guild-view) {
   .quest-ui #facility-list { gap: 5px; }
   .quest-ui #facility-list .town-card { min-height: 92px; padding: 8px 3px; gap: 4px; }
   .quest-ui #facility-list .town-card-icon { width: 32px; height: 36px; }
-  .quest-ui #facility-list .town-card strong { font-size: .75rem; line-height: 1.4; }
+  .quest-ui #facility-list .town-card strong { font-size: .75rem; line-height: 1.4; text-wrap: balance; }
   .quest-ui #facility-list .town-card-detail { display: none; }
 }
 
@@ -190,22 +190,6 @@ body:has(.guild-view) {
 @media (max-width: 650px) {
   .workshop-grid { max-height: 20rem; }
   .quest-ui .workshop-tabs button { font-size: .8rem; padding-inline: 4px; }
-}
-
-/* 町の主要操作をスマホでも横並びにする。 */
-.town-hero-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 18px;
-}
-.quest-ui .town-hero-actions .hero-action {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 10px 8px;
-  gap: 6px;
-  font-size: .9rem;
 }
 
 /* 工房：まとめて分解（指で押しやすいチップ） */
