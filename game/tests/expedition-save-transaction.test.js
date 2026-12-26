@@ -105,7 +105,7 @@ test('敵の編成・希少種・観測と乱数の確定は保存失敗後の�
   assert.throws(()=>startNextBattle(data,s),/今は戦闘を始められない/);
 });
 
-test('出口選択・休息地点の継続・保留戦利品の整理は保存失敗で進まず、再試行は一度だけ',()=>{
+test('出口選択・旧帰還地点の継続・保留戦利品の整理は保存失敗で進まず、再試行は一度だけ',()=>{
   const f=fixture(),{session:s,storage}=f;
   clear(s);
   const visit=s.run.worldVisit,move=()=>travelWorldExit(data,s,'forward',visit);
@@ -121,6 +121,26 @@ test('出口選択・休息地点の継続・保留戦利品の整理は保存�
   rollback(f,()=>flushPendingLoot(data,s));flushPendingLoot(data,s);flushPendingLoot(data,s);
   assert.equal(s.run.backpack.materials[id],before+3);
   assert.equal(new GameSession({storage}).run.backpack.materials[id],before+3);
+});
+
+test('廃止済み休息地点のv5正規化は保存失敗時に巻き戻し、再試行で回復済みHP・戦利品を維持',()=>{
+  const f=fixture(),{session:s,storage}=f;
+  s.updateRun((r,g)=>{
+    r.lateRestVersion=1;
+    r.state='loot';r.afterLoot='return_point';
+    r.pendingLoot=[{type:'material',id:'enchant_powder',count:3}];
+    g.party[0].hp=41;g.party[0].mp=5;
+  });
+  const migrate=()=>normalizeSessionGame(data,s);
+  rollback(f,migrate);
+  migrate();
+  const saved=new GameSession({storage});
+  assert.equal(saved.run.afterLoot,'ready');
+  assert.equal(saved.run.lateRestVersion,undefined);
+  assert.equal(saved.game.party[0].hp,41);assert.equal(saved.game.party[0].mp,5);
+  assert.deepEqual(saved.run.pendingLoot,[{type:'material',id:'enchant_powder',count:3}]);
+  flushPendingLoot(data,saved);flushPendingLoot(data,saved);
+  assert.equal(saved.run.backpack.materials.enchant_powder,3);
 });
 
 test('古いタブ・途中例外は遠征データを書き換えない',()=>{

@@ -14,7 +14,7 @@ import { BattleSettlementSaveError, GameSession, isRetiredTrialRun } from '../sa
 import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=expedition-save-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
-  lateRestStop, restStopGuide, runFloorCount,
+  runFloorCount,
   flushPendingLoot,
 } from '../dungeon.js?v=expedition-save-1';
 import { backpackSummary, addItem } from '../loot.js?v=expedition-save-1';
@@ -230,7 +230,6 @@ function showJourneyDeparture(message) {
   } }, lessons.map(s => el('option', { value: s.id, selected: s.id === state.lessonId }, s.name)));
   const alchemy = data.balance?.alchemy_v2?.enabled;
   const purchased = hasGuildHabitat(game, node.id);
-  const guide = restStopGuide(node.id);
   const depart = button('出発する', async () => {
     if (advancing || session.inDungeon) return;
     advancing = true;
@@ -255,7 +254,6 @@ function showJourneyDeparture(message) {
   render(view, alerts, el('div', { class: 'ex-prep ex-stack' },
     el('div', { class: 'ex-title' }, el('strong', {}, stone.regionName ?? stone.name, purchased ? '　★' + node.rank : null),
       button('行き先変更 ›', () => prepare(stone.id, null), { class: 'ex-link' })),
-    guide ? note(purchased ? guide : '途中で休息できる地点があります。') : null,
     el('label', { class: 'ex-box ex-lesson' }, '学習する教材', lessonSelect),
     prepareIncense(data, session, node, state),
     !alchemy ? [dropIncenseField(game, state), canLure ? el('label', {},
@@ -381,9 +379,6 @@ function debugTools() {
     el('button', {
       onclick: () => { session.update((game) => { for (const m of game.party) { m.hp = maxHp(data, m); m.mp = maxMp(data, m); m.persist = []; delete m.persistState; } }); showDeparture('全員を全回復した'); },
     }, '全員を全回復'),
-    el('button', {
-      onclick: () => { session.update((game) => { const i = data.ranks.findIndex((r) => r.id === game.rank); game.rank = data.ranks[Math.min(i + 1, data.ranks.length - 1)].id; }); showDeparture('ランクを1つ上げた'); },
-    }, 'ランクを1つ上げる'),
   );
 }
 
@@ -441,7 +436,7 @@ function confirmReturn(run, id) {
 function fieldReturnButtons(run) {
   const { feather, returnIds } = expeditionCarry(data, session.game, run, session.readOnly);
   const free = run.worldVersion !== 1 && (run.state === 'cleared' || (run.state === 'return_point' &&
-    (run.worldVersion !== 2 || lateRestStop(run)?.canReturn)));
+    run.worldVersion !== 2));
   return free ? button([itemIcon('return_town'), '無料帰還'], () => confirmReturn(run, null), { disabled: session.readOnly })
     : (returnIds.length ? returnIds : ['return_feather']).map(id => button([itemIcon('return_town'),
       id === 'return_feather' ? '帰還 ×' + feather : data.items.get(id).name], () => confirmReturn(run, id),
@@ -558,7 +553,7 @@ function showRun(result = null, { recovered = false } = {}) {
     dock = advanceButton(result);
     actions = [
       run.worldEntryNotice && !discovery ? el('p', { class: 'panel', role: 'status' }, run.worldEntryNotice) : null,
-      run.state === 'return_point' && (run.worldVersion !== 2 || lateRestStop(run)?.canReturn)
+      run.state === 'return_point' && run.worldVersion !== 2
         ? note('帰還ポイントです。羽を使わず町へ帰れます。') : null,
       recoveryButtons(result),
     ];
@@ -582,12 +577,7 @@ function showRun(result = null, { recovered = false } = {}) {
     data: routes, game: g, season: run.worldSeason,
     currentKey: run.worldFrontier ?? worldNode(routes, run.dungeonId).key,
   }, 'journey-map-toggle') : null;
-  const rest = lateRestStop(run);
   const notices = [explorationNotices(run)];
-  if (rest && (run.state === 'return_point' || result?.result === 'win')) {
-    notices.push(el('p', { class: 'panel small', role: 'status' },
-      `休息をとった。戦闘不能でない仲間のHPが最大値の${rest.hp}%、MPが${rest.mp}%回復した。`));
-  }
   if (result?.result === 'win') {
     render(view, createVictoryView({
       data, game: g, dungeon: dg, party: g.party, result, backpack,

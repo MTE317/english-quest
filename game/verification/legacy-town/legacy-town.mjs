@@ -1,6 +1,7 @@
 // 廃止した掲示板とバッグ拡張の検証用。公開ゲームからは読み込まない。
 import { roundGold, goldScale } from '../../js/gold.js';
-import { allowedDungeons, currentRank } from '../../js/dungeon.js';
+import { allowedDungeons } from '../../js/dungeon.js';
+import { currentRank } from './rank.js';
 import { monsterPool } from '../../js/encounter.js';
 import { calendarOf, matchesNeed, parseMaterialNeed } from '../../js/town.js';
 

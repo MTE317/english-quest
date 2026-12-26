@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { loadLiveData } from '../difficulty-design/live-data.mjs';
 import { gearDef } from '../../js/character.js';
 import { gearRarity } from '../../js/equipment-scaling.js';
-import { availableStones, availableStoneStages } from '../../js/workshop-materials.js';
+import { availableStones } from '../../js/workshop-materials.js';
+import { availableStoneStages } from '../legacy-learning/workshop-rewards.js';
 import { dismantle, enhance, enhanceQuote } from '../../js/workshop.js';
 import { sellGear } from '../../js/town.js';
 

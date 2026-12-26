@@ -28,7 +28,7 @@ import { chooseAction } from '../../../sim/balance.mjs';
 import { guildHabitatOffers, buyGuildHabitat } from '../../js/guild-habitat.js';
 import { publicMonsterReward } from '../../js/monster-rewards.js';
 import { facilityLevel, workshopEnhanceCap } from '../../js/facilities.js';
-import { guildPointBase } from '../../js/guild-points.js';
+import { guildPointBase } from '../legacy-town/guild-points.js';
 import { recoverTownParty } from '../../js/town-recovery.js';
 import { rerollBlockReason } from '../../js/enchantment-roll.js';
 import { LOOT_FORMULAS } from '../../js/loot.js';

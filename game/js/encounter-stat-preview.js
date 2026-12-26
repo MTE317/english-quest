@@ -42,11 +42,39 @@ export function pinEnemyStatPreview(data,run) {
   if (active && Object.keys(active).length) run.enemyStatRevisions={...active};
 }
 
+// A v5 expedition may reach a site published after departure, even at a ★
+// already pinned. Only that site's missing-placement case adopts a new version;
+// previously accessible sites and materialized boss/bounty/battle snapshots stay fixed.
+export function pinEnemyStatsForSite(data, run, node) {
+  if (!node || run.worldVersion !== 2 || !data.encounterStatPreview || !(node.region >= 6)) return;
+  const { active, revisions } = data.encounterStatPreview;
+  const star = node.rank, revision = active[star];
+  if (!revision) return;
+  run.enemyStatRevisions ??= {};
+  if (star >= 8 && run.enemyStatRevisions[star] == null) {
+    run.enemyStatRevisions[star] = revision;
+  }
+  const pinned = run.enemyStatSiteRevisions?.[node.id] ?? run.enemyStatRevisions[star];
+  const rows = revisions.get(star + ':' + pinned);
+  if (pinned != null && !rows) throw Error(`この遠征を再開するには★${star}の敵能力試遊版${pinned}が必要です`);
+  if (node.habitat?.some(({id}) => !rows?.has(id))) {
+    const current = revisions.get(star + ':' + revision);
+    if (node.habitat.some(({id}) => !current?.has(id))) throw Error(`配置能力が不足しています：${node.id}`);
+    (run.enemyStatSiteRevisions ??= {})[node.id] = revision;
+  }
+}
+
 export function encounterStatsForRun(data, run) {
   data = { ...data, gearGapVersion: run?.gearGapVersion };
   if (!run?.enemyStatRevisions) return data.encounterStatPreview ? {...data,encounterStatsByStar:undefined, encounterCombatByStar:undefined} : data;
   const tables=new Map(), combat=new Map();
-  for(const [star,rev] of Object.entries(run.enemyStatRevisions)) {
+  const selected = {...run.enemyStatRevisions};
+  const siteRevision = run.enemyStatSiteRevisions?.[run.dungeonId];
+  if (siteRevision != null) {
+    const node = data.worldRoutes?.nodes.find(n => n.id === run.dungeonId);
+    if (node) selected[node.rank] = siteRevision;
+  }
+  for(const [star,rev] of Object.entries(selected)) {
     const rows=data.encounterStatPreview?.revisions.get(star+':'+rev);
     if (!rows) throw Error(`この遠征を再開するには★${star}の敵能力試遊版${rev}が必要です`);
     tables.set(Number(star),rows);

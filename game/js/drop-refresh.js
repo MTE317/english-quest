@@ -16,6 +16,22 @@ const bodySlots = new Set(['head','body','arm']);
 const categories = ['weapon','armor','shield','cloak','accessory'];
 const roles = ['normal','strong','midboss','boss','bounty'];
 const cache = new WeakMap();
+// Materialize only historical mint metadata at assembly time. Current drop
+// identities are authored by intro/upper equipment, not the retired craft table.
+export function snapshotLegacyDropCraft(data) {
+  const recipes = new Map();
+  for (const base of data.equipment.values()) {
+    const def = definition(data, base.id);
+    const recipe = craftAccess(data, def)?.recipe;
+    if (recipe) recipes.set(base.id, Object.freeze({
+      weaponBase: recipe.weaponBase, baseMultiplier: recipe.baseMultiplier,
+      fixedEffects: recipe.fixedEffects && Object.freeze({...recipe.fixedEffects}),
+    }));
+  }
+  data.legacyDropCraft = recipes;
+}
+const legacyDropRecipe = (data, def) => data.legacyDropCraft
+  ? data.legacyDropCraft.get(def.id) : craftAccess(data, def)?.recipe;
 const usesV2Identities = generation => generation === 2 || generation === WEAPON_LINEUP;
 const uniform = (rows,rng) => rows[Math.floor(rng()*rows.length)];
 const nameCategory = def => bodySlots.has(def.slot) ? 'armor' : def.slot;
@@ -39,13 +55,16 @@ export function dropRefreshPool(data,star,lineupGeneration=data.dropRefreshRoleI
   const advanced=usesV2Identities(lineupGeneration) && data.dropRefreshLineupAdditionStars?.has(star);
   const key=star+':'+Boolean(advanced)+':'+(lineupGeneration === WEAPON_LINEUP);
   if (pools.has(key)) return pools.get(key);
+  const publicLineup = data.currentEquipmentOnly && lineupGeneration === data.dropRefreshRoleIdentityVersion;
   const byCategory=new Map(categories.map(category=>[category,new Map()]));
   for (const base of data.equipment.values()) {
     if (base.star!==star) continue;
     const def=definition(data,base.id);
     const reissued=advanced && data.dropRefreshLineupAdditions?.has(base.id);
     if ((!reissued && !usable(def)) || def?.unique) continue;
-    if (!reissued && !def.armorStatus && !def.individualStatus && !craftAccess(data,def) && !def.source?.includes('ドロップ')) continue;
+    if (publicLineup) {
+      if (!introTrialRow(data,def.id)) continue;
+    } else if (!reissued && !def.armorStatus && !def.individualStatus && !legacyDropRecipe(data,def) && !def.source?.includes('ドロップ')) continue;
     // 先に種別を絞ると、残った武器種で武器枠の重みを等分できる。
     if (def.slot === 'weapon' && !commonWeaponAvailable(star, def.kind, lineupGeneration)) continue;
     const map=byCategory.get(nameCategory(def));
@@ -154,14 +173,14 @@ export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,gener
 
 function dropProfile(data,star,def,candidate,{lineupGeneration=0,onHitGeneration=0,mndGeneration=0,introEquipmentTrial=false,cloakAccessoryTrial=false,namedGeneration=0}={}) {
   if (!def) throw new Error(`★${star}の装備候補がありません。`);
-  const recipe=craftAccess(data,def)?.recipe;
+  const row=candidate&&introEquipmentTrial?introTrialRow(data,def.id):null;
+  const trial=row?.decor&&!cloakAccessoryTrial ? null : row;
+  const recipe=trial ? undefined : legacyDropRecipe(data,def);
   const identity=candidate?data.dropRefreshFixedIdentity?.get(def.id):undefined;
   const roleIdentity=candidate ? data.dropRefreshLineups?.get(lineupGeneration)?.get(def.id) : undefined;
   const fixed=roleIdentity?.fixed ? {...identity,...recipe?.fixedEffects,...roleIdentity.fixed}
     : identity ? {...identity,...recipe?.fixedEffects} : recipe?.fixedEffects;
   const standard=withCraftFixedEffects(dropMintDefinition(data,def,candidate?lineupGeneration:0),fixed);
-  const row=candidate&&introEquipmentTrial?introTrialRow(data,def.id):null;
-  const trial=row?.decor&&!cloakAccessoryTrial ? null : row;
   const original=trial?introTrialDefinition(standard,trial):standard;
   const namedBalanceGeneration=candidate && namedBalanceActive(namedGeneration) && namedBalanceFor(def) ? NAMED_BALANCE_GENERATION : undefined;
   const source=namedBalanceDefinition(original,namedBalanceGeneration);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadData } from '../../../sim/balance.mjs';
-import { guildPointBase } from '../../js/guild-points.js';
+import { guildPointBase } from '../legacy-town/guild-points.js';
 
 const data=loadData({worldLayout:'map5'});
 const [output,...files]=process.argv.slice(2);

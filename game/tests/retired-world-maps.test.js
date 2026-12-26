@@ -24,8 +24,13 @@ test('公開版は旧2地図20地点を登録せず、現行123地点602戦闘�
   assert.equal(oldIds.size,20);
   assert.deepEqual(current.worldRoutes,historical.worldRoutes);
   assert.equal(currentIds.size,123);
-  assert.equal(current.dungeons.size,historical.dungeons.size-20);
-  assert.equal(current.dungeonFloors.length,historical.dungeonFloors.length-66);
+  assert.equal(current.dungeons.size,123);
+  assert.equal(current.dungeonFloors.length,602);
+  assert.equal(current.dropTables.size,123);
+  const legacySourceIds=[...historical.dungeons.keys()].filter(id=>!currentIds.has(id)&&!oldIds.has(id));
+  assert.equal(legacySourceIds.length,61);
+  assert.ok(legacySourceIds.every(id=>!current.dungeons.has(id)&&!current.dropTables.has(id)));
+  assert.equal(current.worldSourceTemplates.dungeons.size,22);
   assert.ok([...oldIds].every(id=>!current.dungeons.has(id)&&!current.dropTables.has(id)));
   for(const id of currentIds){
     assert.deepEqual(current.dungeons.get(id),historical.dungeons.get(id));
@@ -66,7 +71,7 @@ test('始まりのストーン・地域別出発・すべての方向選択・�
   }
   const s=new GameSession({storage:new MemoryStorage()});
   s.startNew(fresh(current));
-  assert.throws(()=>startRun(current,s,{dungeonId:'windward_plain',stoneId:'00',seed:1}),/まだ発見していません/);
+  assert.throws(()=>startRun(current,s,{dungeonId:'windward_plain',stoneId:'00',seed:1}),/ダンジョン windward_plain がない/);
   assert.equal(s.run,null);
 });
 

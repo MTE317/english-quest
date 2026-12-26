@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realGameData } from './helpers.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
-import { guildPointBase, ensureGuildRecords, awardBattleGuildPoints, awardFirstClear } from '../js/guild-points.js';
+import { guildPointBase, ensureGuildRecords, awardBattleGuildPoints, awardFirstClear } from '../verification/legacy-town/guild-points.js';
 import { planWorldBounty } from '../js/encounter.js';
 import { MONSTER_UNLOCK_THRESHOLDS } from '../js/monster-catalog.js';
 import { worldNode } from '../js/world-journey.js';

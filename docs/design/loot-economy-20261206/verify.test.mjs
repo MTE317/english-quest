@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data,nodes,proposal,sample,newDropView,rngFor,shards,sale,attemptExpectation,enhancement} from './model.mjs';
 import {createNewGame,defaultPartySpecs} from '../../../game/js/game-state.js';
-import {awardCompositionSet} from '../../../game/js/workshop-materials.js';
+import {awardCompositionSet} from '../../../game/verification/legacy-learning/workshop-rewards.js';
 import {makeWorldBountyOffer,planWorldBounty} from '../../../game/js/encounter.js';
 import {enhance,dismantle} from '../../../game/js/workshop.js';
 import {makeGear} from '../../../game/js/character.js';

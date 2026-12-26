@@ -18,10 +18,14 @@ test('固定ラベルと旧CSVで現行マスターが一致し、旧世代は�
   assert.equal(current.seasonCalendarRetired,true);
   assert.deepEqual(current.seasons,comparison.seasons);
   assert.equal(current.seasons.length,4);
-  for(const key of ['worldRoutes','dungeons','dungeonFloors','facilities','rewardProfiles',
+  for(const key of ['worldRoutes','facilities','rewardProfiles',
     'worldEnemyRedesign','encounterStatPreview','monsterMaterialDrops','extraNamedDrops','equipment']){
     assert.deepEqual(current[key],comparison[key],key);
   }
+  const ids=new Set(current.worldRoutes.nodes.map(n=>n.id));
+  assert.deepEqual(current.dungeons,new Map([...comparison.dungeons].filter(([id])=>ids.has(id))));
+  assert.deepEqual(current.dropTables,new Map([...comparison.dropTables].filter(([id])=>ids.has(id))));
+  assert.deepEqual(current.dungeonFloors,comparison.dungeonFloors.filter(f=>ids.has(f.dungeonId)));
   const monsters=data=>[...data.monsters].map(([id,m])=>[id,{...m,dungeons:[...m.dungeons].sort()}]);
   assert.deepEqual(monsters(current),monsters(comparison));
   assert.equal(current.previousEnemyRedesignWorld,undefined);

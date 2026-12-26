@@ -1,6 +1,6 @@
 import {data,nodes,proposal,rarities,sum,mean,stats,csv,resources,directMaterials,sale,shards,enhanceCost,enchantCost,rngFor} from './model.mjs';
 import {parseAmounts} from '../../../game/js/csv.js';
-import {guildPointBase} from '../../../game/js/guild-points.js';
+import {guildPointBase} from '../../../game/verification/legacy-town/guild-points.js';
 import {facilityUnlocks} from '../../../game/js/workshop.js';
 import {stackSellPrice} from '../../../game/js/shop-selling.js';
 import {convertMaterials} from '../../../game/js/essences.js';
