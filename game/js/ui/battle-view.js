@@ -1055,6 +1055,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (asking) return;
     asking = true;
     panel.inert = true;
+    // Disarm target choices as soon as an action is selected, not after waiting for another tab.
+    drawField(null);
     return withLearningLock(() => {
       asking = false;
       panel.inert = false;

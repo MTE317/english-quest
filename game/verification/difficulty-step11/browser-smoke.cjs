@@ -224,6 +224,9 @@ const key = 'englishQuest.save.v5';
         const out = page.locator('.battle-answers button');
         let answered = 1;
         for (let clicks = 0; clicks < 150 && !(await closeout.isVisible()); clicks++) {
+          // The question/answer panel is inert while the shared learning lock is held.
+          await page.waitForFunction(() => !document.querySelector('.battle-controls')?.inert);
+          if (await closeout.isVisible()) break;
           const target = page.locator('.battle-enemy.targetable').first();
           if (await button('次へ').isVisible()) await button('次へ').click();
           else if (await out.first().isVisible()) {
