@@ -2,7 +2,7 @@ import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import {introArmor} from './intro-equipment-trial.js?v=gear12-1';
 import { skillRefreshJobGrades, skillRefreshVersion } from './skill-refresh.js';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
-import { rarityFirstGear } from './rarity-first.js?v=ultimate-rarity-2';
+import { rarityFirstGear, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=gear12-1';
 import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
@@ -302,7 +302,10 @@ function armorCohort(data, def, stat, star) {
   if(!cache.has(key)){
     const values=[...(data.armorEquipment?.definitions?.values()??[])].filter(d=>
       d.star===star && d.slot===def.slot && (d.slot==='shield'?d.kind:d.armorWeight??'')===group &&
-      d.armorStatus==='public' && !d.unique).map(d=>d.armorBaseStatsV1?.[stat] ?? d.armorBaseStatsV1?.[stat.toUpperCase()]).filter(x=>x>0).sort((a,b)=>a-b);
+      !d.unique && (d.armorStatus==='public' || (data.currentEquipmentOnly&&data.dropRefreshLineupAdditions?.has(d.id))))
+      .map(d=>data.currentEquipmentOnly
+        ? data.introEquipmentTrial?.rows.get(d.id)?.base[stat]
+        : d.armorBaseStatsV1?.[stat] ?? d.armorBaseStatsV1?.[stat.toUpperCase()]).filter(x=>x>0).sort((a,b)=>a-b);
     cache.set(key,values.length ? (values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2 : 0);
   }
   return cache.get(key);
@@ -336,29 +339,35 @@ function rarityFirstPerformance(data,gear,def,base,fixed) {
       from=accessory.base;
       const profile=data.balance.accessory_enhancement[def.kind];
       to=target(from,profile.base[last?star-2:star]);
-      if(!to&&star===7)to=from+Math.max(0,from-(profile.base[star-2]??from));
+      if(!to&&!data.currentEquipmentOnly&&star===7)to=from+Math.max(0,from-(profile.base[star-2]??from));
       if(!def.introEquipmentDefinition?.decor) value=resistant?Math.max(1,Math.floor(from*accessory.rule.resistanceStatMultiplier)):from;
       // 旧個体は従来どおり。第2世代の装飾だけ、個体に保存された銘柄係数を使う。
       if(!def.introEquipmentDefinition?.decor) value *= rule('dropLineupAccessoryMultiplier',1);
-    } else if(def.slot==='shield'||def.introEquipmentDefinition?.decor||!def.armorBaseStatsV1){
+    } else if(def.slot==='shield'||def.introEquipmentDefinition?.decor||(!data.currentEquipmentOnly&&!def.armorBaseStatsV1)){
       from=tier.armorBase;to=target(from,adjacent.armorBase);
     } else {
-      // ★7は既存個体・再入手品ともに公開時の★6→7の差を維持する。
+      // 公開版は★1〜12の現行個別表の同部位・重量区分の中央値を比較する。
+      // ★7で外挿するのは上位表がなかった履歴検証データだけ。
       from=armorCohort(data,def,key,star);
-      if(star===7||last){
+      if(last||(!data.currentEquipmentOnly&&star===7)){
         const previous=armorCohort(data,def,key,star-1)||from;
         to=from+Math.max(0,from-previous);
       }else to=armorCohort(data,def,key,star+1);
     }
-    const gap=from>0&&to>from ? value*(to-from)/from : 0;
-    // Keep the existing rarity and valid growth curves. A positive armor stat
-    // can be absent from the historical cohort (e.g. MP on medium armor).
-    // Use the same ★ armor baseline as shields/cloaks for that stat's
-    // enhancement only, including the final ★12 backward interval.
+    let gap=from>0&&to>from ? value*(to-from)/from : 0;
+    const armorStat=def.slot!=='weapon' && value>0;
+    const sharedGap=()=>value * Math.max(0,target(tier.armorBase,adjacent.armorBase)-tier.armorBase)/tier.armorBase;
+    // 正の副能力も等級補正の対象。次★の中央値が同値・未定義なら共通防具★差で補完し、
+    // 最低→最高等級で整数化後も最低1上昇させる。基礎0は維持する。
+    if(data.currentEquipmentOnly&&armorStat){
+      if(!(gap>0))gap=sharedGap();
+      const minFill=def.unique?config?.gapFill?.[RARITY_FIRST_IDS.indexOf(config.namedMinimum)]??0:0;
+      const fillSpan=config?.gapFill?.at(-1)-minFill;
+      if(fillSpan>0)gap=Math.max(gap,1/fillSpan);
+    }
     let enhanceGap=gap;
-    if(def.slot!=='weapon' && value>0 && rate>0){
-      if(!(gap>0))enhanceGap=value * Math.max(0,target(tier.armorBase,adjacent.armorBase)-tier.armorBase)/tier.armorBase;
-      // Even a fractional growth curve must yield a visible point by +10.
+    if(armorStat && rate>0){
+      if(!(gap>0))enhanceGap=sharedGap();
       enhanceGap=Math.max(enhanceGap,1/(10*rate));
     }
     return {key,value,gap,enhanceGap};

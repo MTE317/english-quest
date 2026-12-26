@@ -1,4 +1,5 @@
 import { installWorldData } from './world-journey.js?v=current-battle-2';
+import { registerIntroEquipmentRow } from './intro-equipment-trial.js?v=gear12-1';
 
 export const STAR1_ENCOUNTER_REVISION = 'world-enemy-v3';
 
@@ -33,7 +34,7 @@ function registerEnemy(data, site, authored, isBoss) {
   }
 }
 
-function registerShield(data, bossId, { id, name, base, fixed }) {
+function registerShield(data, bossId, { id, name, base, fixed, weight }) {
   const shield = {
     id, name, slot: 'shield', kind: 'shield', star: 1, itemLv: 3, hands: 1,
     unique: true, source: bossId, armorStatus: 'public', armorClassification: 'unique',
@@ -43,6 +44,8 @@ function registerShield(data, bossId, { id, name, base, fixed }) {
   data.equipment.set(id, shield);
   data.armorEquipment.definitions.set(id, shield);
   data.armorEquipment.drops.set(bossId, { total: .65, candidates: [[id, 1]] });
+  registerIntroEquipmentRow(data,1,[id,'shield','shield',weight,null,
+    Object.fromEntries(Object.entries(base).map(([k,v])=>[k.toLowerCase(),v])),fixed,null]);
 }
 
 function oldRoadSections(formations) {

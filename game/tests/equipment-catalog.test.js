@@ -69,7 +69,7 @@ test('全登録品の図鑑に必要Lv・重量・基礎値を表示し、UIDや
   assert.deepEqual(game,before);
 });
 
-test('★1の地点別の共通装備と固有盾の図鑑値が、同じ場所の最低等級ドロップと一致する', () => {
+test('★1の全地点の共通装備と固有盾の図鑑値が、単一の最低等級ドロップ定義と一致する', () => {
   const game = fresh();
   const ruleSnapshot = {...game,worldVersion:2,dropRarityGeneration:1,namedDropGeneration:NAMED_DROP_GENERATION,dropLineupGeneration:data.dropRefreshRoleIdentityVersion};
   game.catalog = {gear:['sword_t2','u_old_road_knight_shield']};
@@ -81,6 +81,7 @@ test('★1の地点別の共通装備と固有盾の図鑑値が、同じ場所�
     for (const gear of loot.gear) {
       const entry = entries.find(row=>row.def.id===gear.id);
       const {variants} = catalogEquipmentDetails(data,game,entry);
+      assert.equal(variants.length,1);
       const variant = entry.def.unique ? variants[0] : variants.find(v=>v.sites.includes(data.dungeons.get(dungeon).name));
       const plain = {...gear,affixes:{}};
       assert.equal(variant.item.name,gearDef(data,gear).name);

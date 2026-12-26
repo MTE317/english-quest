@@ -64,13 +64,13 @@ test('★8〜12全420銘柄を実際に抽選し、固定効果・6枠・重量�
   }
 });
 
-test('既存データは町で★12へ更新し、★7防具の既存補正＋最低上昇保証と★12の最終差分を保つ',()=>{
+test('町の公開上限は★12、★7防具は★8の現行定義との差と最低上昇保証、★12は最終差分を使う',()=>{
   const game=fresh();
   game.introEquipmentTrialMaxStar=7;
   normalizeGame(data,game);
   assert.equal(game.introEquipmentTrialMaxStar,12);
   const max=id=>equipmentPerformance(data,game.party[0],{...preview(id),dropRarityFill:1.2,enh:10}).base;
-  assert.deepEqual(max('heavy_body_t14'),{def:89,res:44,hp:78,mp:0});
+  assert.deepEqual(max('heavy_body_t14'),{def:88,res:44,hp:79,mp:0});
   assert.equal(max('sword_t24').weapon,1480);
   assert.equal(max('ring_t24').str,145);
   assert.deepEqual(dropRefreshPool(data,13),[]);
