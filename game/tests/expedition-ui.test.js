@@ -164,7 +164,7 @@ test('共通3枠：戦闘3個も可能、在庫・対象・攻勢排他・等級
   assert.equal(r.run.incense,undefined);
 });
 
-test('探索・報酬と遭遇だけで3枠、同じ効果の重複は拒否。旧5枠の設定は最大3枠に復元',()=>{
+test('探索・報酬と遭遇だけで3枠、同じ効果の重複は拒否。過去の5枠設定は復元しない',()=>{
   const storage=new MemoryStorage(),s=new GameSession({storage}),g=fresh();
   Object.assign(g.items,{reward_gold_g1:2,reward_essence_g1:1,search_precise_g1:1,monster_lure_g1:1});
   s.startNew(g);
@@ -186,7 +186,8 @@ test('探索・報酬と遭遇だけで3枠、同じ効果の重複は拒否。�
   assert.equal(r.game.items.reward_essence_g1,undefined);
   assert.equal(r.game.items.monster_lure_g1,undefined);
   const old={resistance:{combat:{id:'element_guard_g1',target:'fire'},combat2:{id:'status_guard_g1',target:'継続ダメージ'},combat3:{id:'element_guard_g1',target:'ice'}},alchemy:{rewardId:'search_g1',searchTarget:search.target,encounterId:'bounty_lure_g1'}};
-  assert.deepEqual(previousIncense(old),old.resistance);
+  assert.deepEqual(previousIncense(old),{});
+  assert.deepEqual(previousIncense(r.game.worldJourney.lastDeparture),plan);
 });
 
 test('遭遇の異なる2種類も併用でき、賞金首の使用済み枠も途中で戦闘枠にはできない',()=>{

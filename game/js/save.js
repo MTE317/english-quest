@@ -136,12 +136,6 @@ export class SaveStore {
         (data.run.snapshot!=null&&!hasGameShape(data.run.snapshot)))))
         throw new Error('セーブの進み具合または遠征の形式が不正です。');
       restorePackedSnapshot(data);
-      // 遠征を取り消した場合も、旧セーブの個別再付与制限を残さない。
-      for (const game of [data.game, data.run?.snapshot]) {
-        for (const gear of game?.storage?.gear ?? []) delete gear?.rerollAffixKey;
-        for (const member of game?.party ?? [])
-          for (const gear of Object.values(member?.equip ?? {})) delete gear?.rerollAffixKey;
-      }
       this.lastVersion=SAVE_VERSION;
       return {status:'ok',data};
     } catch(e) {
@@ -229,9 +223,15 @@ export class GameSession {
   }
 
   #persist() {
-    if (!this.state || this.readOnly) return false;
+    if (!this.state || this.readOnly || this.loadStatus === 'unsupported') return false;
     this.state.savedAt = this.now();
     return this.store.write(this.state);
+  }
+
+  // 旧仕様で再開できないと判定された進行は自動保存しない。明示削除は許可する。
+  blockProgressSave(error) {
+    this.loadError = error.message;
+    this.loadStatus = 'unsupported';
   }
 
   /** はじめから（いまのセーブは上書きされる。学習記録は消えない） */
@@ -484,7 +484,7 @@ export class GameSession {
 
   #need() {
     if (!this.state) throw new Error('セーブがない（はじめから始める）');
-    if (this.readOnly) throw new Error('新しい版のセーブなので変えられない');
+    if (this.readOnly || this.loadStatus === 'unsupported') throw new Error('このセーブは再開できないため変更できません。');
   }
 
   #needRun() {

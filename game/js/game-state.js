@@ -1,27 +1,27 @@
-import { needsAlchemySettlement, settleRetiredAlchemy } from './alchemy-v2.js?v=expedition-save-1';
+import { activeArenaTier } from './arena-champions.js?v=step9-save-1';
 import { arenaJobsActive, migrateArenaJobs } from './arena-jobs.js?v=champion-combat-2';
 import {introTrialActive,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
 import { skillRefreshVersion, usesSkillRefresh } from './skill-refresh.js';
 import { archiveManaAfterglow, retireManaAfterglow } from './mana-afterglow-retirement.js?v=ultimate-rarity-2';
 import { syncWeightGeneration, WEIGHT_C } from './equipment-weight.js?v=gear12-1';
-import { recoverTownParty } from './town-recovery.js?v=retired-runtime-1';
+import { recoverTownParty } from './town-recovery.js?v=step9-save-1';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=gear12-1';
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, MND_HEALING, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { assertCurrentWorldProgress, ensureWorldJourney } from './world-journey.js?v=current-battle-2';
 import { migrateRecipeProgress } from './recipe-unlocks.js?v=gear12-1';
-import { normalizeAp, refundCommonPassives } from './ap.js?v=skill-growth-2';
+import { normalizeAp } from './ap.js?v=step9-save-1';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
-import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=retired-runtime-1';
-import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=retired-runtime-1';
+import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=step9-save-1';
+import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=step9-save-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { ensureGuildRecords } from './guild-points.js?v=current-battle-2';
-import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
+import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=step9-save-1';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
-import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=retired-runtime-1';
+import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=step9-save-1';
 import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=auto-1';
 
 export const PARTY_SIZE = 6;
@@ -137,8 +137,7 @@ function assertCurrentBattleRules(game, run) {
   }
 }
 
-export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
-  if (!game) return game;
+function assertGameProgress(data, game, run) {
   assertCurrentWorldProgress(data, game, run);
   if (data.currentSkillCatalogOnly) {
     // v5の現行セーブを維持する。刷新前の進行を旧技能なしで変換・補償はしない。
@@ -147,14 +146,33 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
       throw Error('この進行データは現行の刷新技能に対応していません。初期化して開始してください。');
     }
   }
-  if (data.currentBattleOnly) assertCurrentBattleRules(game, run);
-  // Rest is retired for all public expeditions. Do not reverse recovery already
-  // settled in a v5 save, touch active battles or discard pending loot.
-  if (run?.worldVersion === 2) {
-    delete run.lateRestVersion;
-    if (run.state === 'return_point') run.state = 'ready';
-    if (run.afterLoot === 'return_point') run.afterLoot = 'ready';
+  if (data.currentBattleOnly) {
+    assertCurrentBattleRules(game, run);
+    // 公開版は現行の6人編成・AP残高・G単位と休息なしの遠征のみ対応。
+    // 過去の比較テストの少人数編成は明示fixtureで扱う。
+    for (const state of [game, run?.snapshot].filter(Boolean)) {
+      if (state.party?.length !== PARTY_SIZE || state.goldVersion !== goldVersion(data)
+          || state.party.some(m => m.apVersion !== 1 || !Number.isFinite(m.ap))) {
+        throw Error('現行v5の進行形式ではありません。セーブ管理から初期化してください。');
+      }
+      const last = state.worldJourney?.lastDeparture;
+      if (data.alchemyConsolidated && (Object.keys(state.items ?? {}).some(id => !data.items.has(id))
+          || (last && !last.slots && (Object.keys(last.alchemy ?? {}).length || Object.keys(last.resistance ?? {}).length)))) {
+        throw Error('廃止された道具・お香の設定があります。セーブ管理から初期化してください。');
+      }
+      const materials = state.storage?.materials ?? {};
+      if (Object.hasOwn(materials, 'enhancement_stone') || Object.keys(STONE_FRAGMENT_BY_RARITY).concat('unique').some(r => Object.hasOwn(materials, 'fragment_'+r)))
+        throw Error('旧素材形式には対応していません。セーブ管理から初期化してください。');
+    }
+    if (run?.challenge && !activeArenaTier(run)) throw Error('旧闘技場には対応していません。セーブ管理から初期化してください。');
+    if (run?.state === 'return_point' || run?.afterLoot === 'return_point' || run?.lateRestVersion != null)
+      throw Error('休息のある旧遠征には対応していません。セーブ管理から初期化してください。');
   }
+}
+
+export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
+  if (!game) return game;
+  assertGameProgress(data, game, run);
   if (data.currentWorldOnly) {
     // 廃止した訓練場の報酬用記録。実際の学習日誌・SRS・詠唱や取得済みEXP/APとは別。
     for (const key of ['xpPerQuestion','trainingRewardDay','trainingRewardIds']) delete game[key];
@@ -191,7 +209,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     for (const key of ['quests', 'board', 'specialQuest', 'questBoardByArea', 'questBoardUsed', 'questBoardArea', 'explorationStories']) delete game[key];
     if (game.worldJourney) delete game.worldJourney.archivedQuests;
   }
-  migrateGold(data, game, run);
+  if (!data.currentBattleOnly) migrateGold(data, game, run);
   // 現行版は始まりのストーンから発見を記録し、旧試遊の既得権を作らない。
   if (data.currentWorldOnly) {
     delete game.legacyRouteAccess;
@@ -208,24 +226,25 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   }
   game.storage = game.storage ?? { gear: [], materials: {} };
   game.storage.materials ??= {};
-  // 旧セーブの共通強化石は最初の段階へ1:1で移し、再読込で重複させない。
-  const legacyStones = Number(game.storage.materials.enhancement_stone ?? 0);
-  if (legacyStones > 0) game.storage.materials[STONE_STAGES[0].id] =
-    (game.storage.materials[STONE_STAGES[0].id] ?? 0) + legacyStones;
-  delete game.storage.materials.enhancement_stone;
-  // 廃止したレアリティ別の欠片は、対応する強化石の欠片として引き継ぐ。
-  for (const [rarity, stage] of Object.entries({ ...STONE_FRAGMENT_BY_RARITY, unique: 5 })) {
-    const oldId = `fragment_${rarity}`;
-    const count = Number(game.storage.materials[oldId] ?? 0);
-    if (count > 0) {
-      const newId = stoneFragmentId(stage);
-      game.storage.materials[newId] = (game.storage.materials[newId] ?? 0) + count;
+  if (!data.currentBattleOnly) {
+    // 旧セーブの共通強化石は最初の段階へ1:1で移し、再読込で重複させない。
+    const legacyStones = Number(game.storage.materials.enhancement_stone ?? 0);
+    if (legacyStones > 0) game.storage.materials[STONE_STAGES[0].id] =
+      (game.storage.materials[STONE_STAGES[0].id] ?? 0) + legacyStones;
+    delete game.storage.materials.enhancement_stone;
+    // 廃止したレアリティ別の欠片は、対応する強化石の欠片として引き継ぐ。
+    for (const [rarity, stage] of Object.entries({ ...STONE_FRAGMENT_BY_RARITY, unique: 5 })) {
+      const oldId = `fragment_${rarity}`;
+      const count = Number(game.storage.materials[oldId] ?? 0);
+      if (count > 0) {
+        const newId = stoneFragmentId(stage);
+        game.storage.materials[newId] = (game.storage.materials[newId] ?? 0) + count;
+      }
+      delete game.storage.materials[oldId];
     }
-    delete game.storage.materials[oldId];
   }
   recordStoredMaterials(game);
   game.items = game.items ?? {};
-  if (!run && worldMigration) settleRetiredAlchemy(data,game);
   // 旧セーブは以前の初期解放ジョブを維持する。新規セーブは神殿Lvで開く。
   if (!arenaJobsActive(data) && game.templeUnlockVersion !== 1) {
     game.unlockedJobs ??= [];
@@ -278,7 +297,8 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     delete game.templeUnlockVersion;
     delete game.rankJobOfferingVersion;
   } else migrateRankJobOfferings(data, game);
-  migrateArenaJobs(data, game);
+  if (data.currentBattleOnly && arenaJobsActive(data)) game.jobArenaClears ??= {};
+  else migrateArenaJobs(data, game);
   // 公開版では旧ランクをジョブの既得権確認に使った後、保存状態から除去する。
   if (!data.ranks?.length) {
     for (const key of ['rank', 'rankPoints', 'guildRecords', 'pendingRankUp', 'pendingRankUpFrom']) delete game[key];
@@ -296,8 +316,10 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   for (const m of game.party ?? []) {
     m.persist = m.persist ?? []; normalizeAp(data, m);
     m.learned = m.learned ?? []; m.common = m.common ?? [];
-    const refund = refundCommonPassives(data, m);
-    const equipped = refund ? [...(m.loadout?.actions ?? []), ...(m.loadout?.passives ?? [])] : [];
+    if (data.commonPassivesRetired) {
+      m.common = [];
+      delete m.commonPassiveRefund;
+    }
     if (data.currentSkillCatalogOnly) cleanRetiredJobSkillFields(data, m);
     else retireManaAfterglow(data, m);
     // 廃止した武器熟練度は初期化・加算しない。旧セーブの mastery は未参照のまま保持する。
@@ -305,12 +327,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     if (data.skills) { normalizeSkillLevels(data, m); ensureLoadout(data, m); }
     if (!data.currentEquipmentOnly) for (const gear of Object.values(m.equip ?? {})) alignCraftedEffects(data, gear);
     m.ultimateGauge = Math.max(0, Math.min(data.basicJobRules?.ultimate?.gauge_max ?? 100, Number(m.ultimateGauge) || 0));
-    if (refund) {
-      m.commonPassiveRefund.removed = equipped
-        .filter(id => !m.loadout.actions.includes(id) && !m.loadout.passives.includes(id))
-        .map(id => data.skills.get(id)?.name).filter(Boolean);
-    }
-    if (refund || equipmentMigrated || retiredMembers.has(m) || (masterChanged && masterChangedMembers.has(m))) {
+    if (equipmentMigrated || retiredMembers.has(m) || (masterChanged && masterChangedMembers.has(m))) {
       // 現在値は回復させず、新上限だけを適用する。戦闘不能の HP 0 も維持する。
       if (Number.isFinite(m.hp)) m.hp = Math.min(m.hp, maxHp(data, m));
       if (Number.isFinite(m.mp)) m.mp = Math.min(m.mp, maxMp(data, m));
@@ -318,7 +335,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   }
   if (!data.currentEquipmentOnly) for (const gear of game.storage.gear ?? []) alignCraftedEffects(data, gear);
   // 旧4人の遠征は最後まで同じ人数で続ける。戦闘の配列や行動順、全滅前の写しを変えない。
-  if (expandParty && !run) expandLegacyParty(data, game);
+  if (!data.currentBattleOnly && expandParty && !run) expandLegacyParty(data, game);
   // 稼いだ装備や負傷・全滅の反映後、一つの町セーブにだけ廃止補償を適用する。
   if (!run && worldMigration && !data.currentEquipmentOnly) migrateRetiredGearShop(data, game);
   const handsMode = activeHandsGeneration(data);
@@ -377,16 +394,17 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
 // Town adoption is atomic: on quota, backup or competing-session failure the
 // original in-memory and persisted equipment remain playable with the old rules.
 export function normalizeSessionGame(data, session) {
-  const run = session.run;
-  if (!session.readOnly && run?.worldVersion === 2 && (Object.hasOwn(run, 'lateRestVersion')
-      || run.state === 'return_point' || run.afterLoot === 'return_point')) {
-    session.updateRun((r, game) => normalizeGame(data, game, r));
-    return session.game;
+  // Reject unsupported current-release shapes before any write or mutation,
+  // including the atomic equipment-generation adoption path.
+  if (session.game && data.currentBattleOnly) {
+    try { assertGameProgress(data, session.game, session.run); }
+    catch (error) {
+      session.blockProgressSave(error);
+      throw error;
+    }
   }
   if (!session.run && session.game && !session.readOnly && ((data.balance.equipment_weight?.enabled === true
-        && session.game.equipmentWeightGeneration !== WEIGHT_C) || needsPublicEquipment(session.game, data)
-        || (data.retiredCommonTree && session.game.party?.some(m => m.common?.length))
-        || needsAlchemySettlement(data,session.game))) {
+        && session.game.equipmentWeightGeneration !== WEIGHT_C) || needsPublicEquipment(session.game, data))) {
     session.transactTown(game => normalizeGame(data, game));
     return session.game;
   }

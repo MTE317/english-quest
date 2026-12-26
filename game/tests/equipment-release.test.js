@@ -40,8 +40,9 @@ test('v5以前の装備試遊は比較専用で、公開版では移行せず拒
   const game=fresh(oldData), before=structuredClone(game.party[0].equip.weapon);
   const {session,storage}=sessionFor(game);
   startRun(oldData,session,config);
+  const rejected=new GameSession({storage});
+  assert.throws(()=>normalizeSessionGame(data,rejected),/現行v5/);
   const existingRun=new GameSession({storage});
-  assert.throws(()=>normalizeSessionGame(data,existingRun),/現行v5/);
   normalizeSessionGame(comparison,existingRun);
   assert.equal(existingRun.run.introEquipmentTrial,undefined);
   assert.equal(existingRun.run.snapshot.introEquipmentTrial,undefined);

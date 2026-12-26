@@ -107,7 +107,7 @@ test('対象指定は同等級以上の対応効果だけ。先行10%と外れ�
   assert.equal(g.storage.materials[soul],undefined);
 });
 
-test('旧セーブの所持品・装備中の枠制限を無料で解除し、枠を変えても毎回同額', () => {
+test('廃止した枠制限は再読込で変換せず、残存値があっても枠を変えて毎回同額', () => {
   const g=setup(), item=drop(g), worn=g.party[0].equip.weapon;
   const [first,second]=Object.keys(item.affixes);
   const original=structuredClone(item);
@@ -117,8 +117,8 @@ test('旧セーブの所持品・装備中の枠制限を無料で解除し、�
   new GameSession({storage}).startNew(g);
   const game=new GameSession({storage}).game;
   const gear=game.storage.gear.find(x=>x.uid===item.uid);
-  assert.deepEqual(gear,original);
-  assert.equal(game.party[0].equip.weapon.rerollAffixKey,undefined);
+  assert.deepEqual(gear,{...original,rerollAffixKey:first});
+  assert.equal(game.party[0].equip.weapon.rerollAffixKey,'old');
   reenchantSlot(data,game,gear,second,null,draw(.1));
   assert.equal(gear.affixes[first],original.affixes[first]);
   const next=Object.keys(gear.affixes)[1], value=gear.affixes[next];

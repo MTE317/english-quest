@@ -1,5 +1,5 @@
-import {gearDef,maxHp,offhandWeapon} from './character.js?v=retired-runtime-1';
-import {grantMasterEffect,masterTags,passiveRules} from './job-combat.js?v=retired-runtime-1';
+import {gearDef,maxHp,offhandWeapon} from './character.js?v=step9-save-1';
+import {grantMasterEffect,masterTags,passiveRules} from './job-combat.js?v=step9-save-1';
 
 export const legendFirst=s=>s?.effect?.rules?.legendFirst;
 const passives=(data,m)=>m.skillRefreshVersion>=14?passiveRules(data,m).flatMap(rule=>rule.legendFirst?[rule.legendFirst]:[]):[];

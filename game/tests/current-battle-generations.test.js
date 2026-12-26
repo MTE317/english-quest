@@ -24,12 +24,13 @@ test('公開版はv5初版から固定の世代を新規作成時に保持し、
   assert.deepEqual(fresh(current),fresh(comparison));
 });
 
-test('少人数の検証用v5を町で6人に拡張しても再読込できる',()=>{
-  const game=fresh(current);
-  game.party.length=4;
-  normalizeGame(current,game);
+test('現行公開版では旧4人編成を6人に自動変換しない',()=>{
+  const game=fresh(current);game.party.length=4;
+  const before=structuredClone(game);
+  assert.throws(()=>normalizeGame(current,game),/現行v5の進行形式/);
+  assert.deepEqual(game,before);
+  assert.doesNotThrow(()=>normalizeGame(comparison,game));
   assert.equal(game.party.length,6);
-  assert.doesNotThrow(()=>normalizeGame(current,game));
 });
 
 test('v5初版の実セーブを読み込み、★7遠征をそのまま再開し報酬・帰還・学習を保持',()=>{

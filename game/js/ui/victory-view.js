@@ -1,7 +1,7 @@
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, isRarityCrystal } from '../rarity-items.js?v=affix-transfer-1';
 import { materialIcon } from './item-icons.js?v=affix-transfer-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
-import { gearAffixValue, maxHp, maxMp } from '../character.js?v=retired-runtime-1';
+import { gearAffixValue, maxHp, maxMp } from '../character.js?v=step9-save-1';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
@@ -9,10 +9,10 @@ import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=rarity-release-1';
-import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=retired-runtime-1';
+import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=step9-save-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=retired-runtime-1';
-import { equipmentDetails } from './town-shops.js?v=expedition-save-1';
+import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=step9-save-1';
+import { equipmentDetails } from './town-shops.js?v=step9-save-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;

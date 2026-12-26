@@ -1,4 +1,4 @@
-import { normalizeAp } from './ap.js?v=skill-growth-2';
+import { normalizeAp } from './ap.js?v=step9-save-1';
 import { refreshSkillAvailable } from './skill-refresh.js';
 
 export const JOB_MASTER_VERSION = 1;

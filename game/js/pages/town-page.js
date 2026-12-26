@@ -3,35 +3,35 @@ import { debugHref } from '../storage.js?v=step7-safe-learning-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
 import { equipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
-import { availableAp } from '../ap.js?v=skill-growth-2';
-import { baseStat, STAT_LABEL } from '../character.js?v=retired-runtime-1';
+import { availableAp } from '../ap.js?v=step9-save-1';
+import { baseStat, STAT_LABEL } from '../character.js?v=step9-save-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=step7-load-1';
-import { GameSession } from '../save.js?v=expedition-save-1';
-import { normalizeSessionGame } from '../game-state.js?v=expedition-save-1';
-import { seededRng } from '../dungeon.js?v=expedition-save-1';
+import { loadGameData } from '../gamedata.js?v=step9-save-1';
+import { GameSession } from '../save.js?v=step9-save-1';
+import { normalizeSessionGame } from '../game-state.js?v=step9-save-1';
+import { seededRng } from '../dungeon.js?v=step9-save-1';
 import {
   calendarOf,
-} from '../town.js?v=expedition-save-1';
-import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=retired-runtime-1';
-import { jobPaymentView } from '../ui/job-materials-view.js?v=auto-1';
+} from '../town.js?v=step9-save-1';
+import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=step9-save-1';
+import { jobPaymentView } from '../ui/job-materials-view.js?v=step9-save-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=expedition-save-1';
+import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=step9-save-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=affix-transfer-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=affix-transfer-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=step7-catalog-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=step9-save-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=style-d-2';
-import { lootCatalogView } from '../ui/loot-catalog-view.js?v=dungeon-info-icons-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=step9-save-1';
+import { lootCatalogView } from '../ui/loot-catalog-view.js?v=step9-save-1';
 import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=current-battle-2';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=dungeon-info-icons-1';
+import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=step9-save-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=champion-combat-2';
-import { recoverTownParty } from '../town-recovery.js?v=retired-runtime-1';
+import { recoverTownParty } from '../town-recovery.js?v=step9-save-1';
 import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=town-nav-1';
@@ -384,7 +384,7 @@ function refresh() {
       refresh();
     });
   } catch (e) {
-    render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`));
+    render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`), session.loadStatus === 'unsupported' ? el('a', {class:'btn', href:debugHref('save.html')}, 'セーブ管理へ') : null);
     console.error(e);
   }
 })();

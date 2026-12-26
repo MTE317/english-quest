@@ -133,6 +133,6 @@ test('セーブ確認画面に仮戦闘・仮報酬の生成経路を公開し�
   const save=readFileSync(new URL('../js/pages/save-page.js',import.meta.url),'utf8');
   const dungeon=readFileSync(new URL('../js/pages/dungeon-page.js',import.meta.url),'utf8');
   assert.doesNotMatch(save,/session\.(?:enterDungeon|setBattle|endBattle|wipe)\(|trial_mat|gainXp/);
-  assert.match(save,/confirm\(/);assert.match(save,/session\.rollbackRun\(/);
+  assert.match(save,/confirm\(/);assert.doesNotMatch(save,/session\.rollbackRun\(/);assert.match(save,/session\.deleteSave\(/);
   assert.match(dungeon,/isRetiredTrialRun\(session.run\)/);
 });

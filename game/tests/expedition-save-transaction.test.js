@@ -123,24 +123,12 @@ test('出口選択・旧帰還地点の継続・保留戦利品の整理は保�
   assert.equal(new GameSession({storage}).run.backpack.materials[id],before+3);
 });
 
-test('廃止済み休息地点のv5正規化は保存失敗時に巻き戻し、再試行で回復済みHP・戦利品を維持',()=>{
-  const f=fixture(),{session:s,storage}=f;
-  s.updateRun((r,g)=>{
-    r.lateRestVersion=1;
-    r.state='loot';r.afterLoot='return_point';
-    r.pendingLoot=[{type:'material',id:'enchant_powder',count:3}];
-    g.party[0].hp=41;g.party[0].mp=5;
-  });
-  const migrate=()=>normalizeSessionGame(data,s);
-  rollback(f,migrate);
-  migrate();
-  const saved=new GameSession({storage});
-  assert.equal(saved.run.afterLoot,'ready');
-  assert.equal(saved.run.lateRestVersion,undefined);
-  assert.equal(saved.game.party[0].hp,41);assert.equal(saved.game.party[0].mp,5);
-  assert.deepEqual(saved.run.pendingLoot,[{type:'material',id:'enchant_powder',count:3}]);
-  flushPendingLoot(data,saved);flushPendingLoot(data,saved);
-  assert.equal(saved.run.backpack.materials.enchant_powder,3);
+test('旧休息地点は移行せず、保存済みHP・戦利品の変更も自動保存もしない',()=>{
+  const {session:s,storage}=fixture();
+  s.updateRun((r,g)=>{r.lateRestVersion=1;r.state='loot';r.afterLoot='return_point';r.pendingLoot=[{type:'material',id:'enchant_powder',count:3}];g.party[0].hp=41;});
+  const raw=storage.getItem(SAVE_KEY),before=structuredClone(s.state);
+  assert.throws(()=>normalizeSessionGame(data,s),/休息のある旧遠征/);
+  assert.equal(s.save(),false);assert.deepEqual(s.state,before);assert.equal(storage.getItem(SAVE_KEY),raw);
 });
 
 test('古いタブ・途中例外は遠征データを書き換えない',()=>{
@@ -157,58 +145,41 @@ test('古いタブ・途中例外は遠征データを書き換えない',()=>{
   assert.equal(storage.getItem(SAVE_KEY),raw);
 });
 
-test('現行v5の旧耐性2枠と探索設定を所持品とともに正規化・対象も復元',()=>{
-  const f=fixture({departure:false,prepare:g=>{
+test('旧耐性2枠・探索設定は現在の枠に変換しない',()=>{
+  const {session:s,storage}=fixture({departure:false,prepare:g=>{
     Object.assign(g.items,{eres_fire_1:1,sres_dot_1:1,search_1:1});
-    g.worldJourney.lastDeparture={dungeonId:node.id,worldStoneId:'map_stone_1',
-      resistance:{element:'eres_fire_1',status:'sres_dot_1'},alchemy:{rewardId:'search_1',searchTarget:{category:'weapon',kind:null}}};
+    g.worldJourney.lastDeparture={dungeonId:node.id,resistance:{element:'eres_fire_1',status:'sres_dot_1'}};
   }});
-  const {session:s,storage}=f;
-  rollback(f,()=>normalizeSessionGame(data,s));
-  normalizeSessionGame(data,s);
-  const plan={combat:{id:'element_guard_g1',target:'fire'},combat2:{id:'status_guard_g1',target:'継続ダメージ'},
-    combat3:{id:'search_g1',target:{category:'weapon',kind:null}}};
+  const raw=storage.getItem(SAVE_KEY),before=structuredClone(s.state);
+  assert.throws(()=>normalizeSessionGame(data,s),/廃止された道具・お香/);
+  assert.deepEqual(previousIncense(s.game.worldJourney.lastDeparture),{});
+  assert.equal(s.save(),false);assert.deepEqual(s.state,before);assert.equal(storage.getItem(SAVE_KEY),raw);
+});
+
+test('現行の共通3枠だけを再読込・在庫と★帯の制約も維持',()=>{
+  const plan={combat:{id:'element_guard_g1',target:'ice'},combat2:{id:'status_guard_g1',target:'行動を封じる'},combat3:{id:'offense_g1',target:'magic'}};
+  const {session:s,storage}=fixture({departure:false,prepare:g=>{
+    g.items.status_guard_g1=1;g.worldJourney.lastDeparture={dungeonId:node.id,slots:plan};
+  }});
+  normalizeSessionGame(data,s);assert.ok(s.save());
   const reloaded=new GameSession({storage});
   assert.deepEqual(previousIncense(reloaded.game.worldJourney.lastDeparture),plan);
   assert.deepEqual(availableIncense(data,reloaded.game,node,plan),plan);
-  assert.equal(reloaded.game.items.search_g1,1);
-  const before=structuredClone(reloaded.state);
-  normalizeSessionGame(data,reloaded);
-  assert.deepEqual(reloaded.state,before);
-});
-
-test('所持品が精算済み・消費済みでも前回設定を移行、共通3枠・在庫/★帯の制約を維持',()=>{
-  const {session:s,storage}=fixture({departure:false,prepare:g=>{
-    g.items.status_guard_g1=1;
-    g.worldJourney.lastDeparture={dungeonId:node.id,resistance:{combat:{id:'element_guard',target:'ice'},combat2:{id:'sres_lock_1'},combat3:{id:'offense_g1',target:'magic'}},
-      alchemy:{rewardId:'reward_gold_1',encounterId:'monster_lure_1'}};
-  }});
-  const gold=s.game.gold,notices=structuredClone(s.game.notices),items=structuredClone(s.game.items);
-  normalizeSessionGame(data,s);
-  const plan=previousIncense(new GameSession({storage}).game.worldJourney.lastDeparture);
-  assert.deepEqual(plan,{combat:{id:'element_guard_g1',target:'ice'},combat2:{id:'status_guard_g1',target:'行動を封じる'},combat3:{id:'offense_g1',target:'magic'}});
-  assert.equal(s.game.gold,gold);assert.deepEqual(s.game.notices,notices);assert.deepEqual(s.game.items,items);
-  const missing={...s.game,items:{status_guard_g1:1}};
-  assert.deepEqual(availableIncense(data,missing,node,plan),{combat2:plan.combat2});
+  assert.deepEqual(availableIncense(data,{...s.game,items:{status_guard_g1:1}},node,plan),{combat2:plan.combat2});
   assert.deepEqual(availableIncense(data,s.game,{...node,rank:12},plan),{});
 });
 
-test('開始済みv5の効果・前回設定・入場時の写しは遠征中に変更しない',()=>{
+test('開始済み現行v5の効果・前回設定・入場時の写しは遠征中も変更しない',()=>{
   const {session:s,storage}=fixture();
-  s.updateRun((r,g)=>{
-    r.incense={combat:{itemId:'element_guard',key:'eres:fire',value:.3,battles:2,target:'fire',minStar:1,maxStar:12}};
-    g.worldJourney.lastDeparture={dungeonId:node.id,resistance:{element:'eres_fire_1'}};
-    g.items.eres_fire_1=1;
-  });
+  useIncense(data,s,'element_guard_g1','fire','combat');
   const resumed=new GameSession({storage}),before=structuredClone(resumed.run.incense),last=structuredClone(resumed.game.worldJourney.lastDeparture),snapshot=structuredClone(resumed.run.snapshot);
   normalizeSessionGame(data,resumed);
   assert.deepEqual(resumed.run.incense,before);
   assert.deepEqual(resumed.game.worldJourney.lastDeparture,last);
-  assert.equal(resumed.game.items.eres_fire_1,1);
+  assert.equal(resumed.game.items.element_guard_g1,1);
   assert.deepEqual(resumed.run.snapshot.worldJourney,snapshot.worldJourney);
   clear(resumed);returnToTown(data,resumed);normalizeSessionGame(data,resumed);
-  assert.equal(resumed.game.items.eres_fire_1,undefined);
-  assert.deepEqual(resumed.game.worldJourney.lastDeparture.slots,{combat:{id:'element_guard_g1',target:'fire'}});
+  assert.equal(resumed.game.items.element_guard_g1,1);
 });
 
 test('賞金首の提示と挑戦・見送りは乱数・選択・戦闘開始を一括確定',()=>{

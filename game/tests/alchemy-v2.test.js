@@ -1,3 +1,4 @@
+import { SAVE_KEY } from '../js/save-format.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {alchemyCatalog,alchemyApplies,alchemyGuardTargets,alchemyCategory,putAlchemyEffect,alchemyEffect,tickAlchemyEffects,stochasticExtra,rewardForAlchemyRun,selectAlchemyExpedition,applyAlchemyExpedition,monsterLurePatternWeight} from '../js/alchemy-v2.js';
@@ -133,17 +134,16 @@ test('魔物寄せは新地域の通常敵にも有効、未討伐・1～4討伐
  g.catalog.defeats.b=5;assert.equal(monsterLurePatternWeight(d,g,{enemies:['b']}),1);
 });
 
-test('v5町セーブだけを一度精算：存続品は1:1、廃止品は旧調合費の個数割を返還',()=>{
- const g=fixture(),session=new GameSession({storage:new MemoryStorage()});
- Object.assign(g.items,{search_1:3,search_2:8,eres_fire_4:2,monster_lure_9:1,buff_str_1:2,attack_single_fire_1:3,reward_mana_1:1});
- const initial=g.gold;
- session.startNew(g);normalizeSessionGame(data,session);
- assert.equal(session.game.items.search_g1,11);
- assert.equal(session.game.items.element_guard_g2,2);
- assert.equal(session.game.items.monster_lure_g4,1);
- assert.equal(session.game.items.buff_str_1,undefined);
- assert.equal(session.game.gold,initial+1500);
- normalizeSessionGame(data,session);assert.equal(session.game.gold,initial+1500);
+test('廃止された調合品は変換も返金もせず、明示初期化を案内する',()=>{
+ const g=fixture(),storage=new MemoryStorage(),session=new GameSession({storage});
+ Object.assign(g.items,{search_1:3,eres_fire_4:2,buff_str_1:2,attack_single_fire_1:3,reward_mana_1:1});
+ session.startNew(g);
+ const before=structuredClone(session.state),raw=storage.getItem(SAVE_KEY);
+ assert.throws(()=>normalizeSessionGame(data,session),/廃止された道具・お香/);
+ assert.deepEqual(session.state,before);assert.equal(session.save(),false);
+ assert.equal(storage.getItem(SAVE_KEY),raw);
+ assert.ok(session.deleteSave());assert.ok(session.startNew(fixture()));
+ assert.equal(session.game.gold,fixture().gold);
 });
 
 test('適用済み旧効果の残り戦闘は維持（比較・進行中v5用）',()=>{
@@ -165,20 +165,16 @@ test('混合交換：同等級3個を1個へ、異等級は拒否',async()=>{
  assert.deepEqual(game.storage.materials,{c:1,d:1});
 });
 
-test('現行v5の共通香は到達済みの最高★帯に1:1で統合・羽の在庫とGは維持',()=>{
- const game=fixture(),session=new GameSession({storage:new MemoryStorage()});
- const node=data.worldRoutes.nodes.find(n=>n.rank===8);
- game.worldJourney.visited.push(node.key);
- Object.assign(game.items,{element_guard:4,status_guard:3,reward_powder:2,monster_lure:1,return_feather:11});
- const gold=game.gold;
- session.startNew(game);normalizeSessionGame(data,session);
- for(const [family,count] of Object.entries({element_guard:4,status_guard:3,reward_powder:2,monster_lure:1})){
-  assert.equal(session.game.items[family],undefined);
-  assert.equal(session.game.items[family+'_g3'],count);
- }
- assert.equal(session.game.items.return_feather,11);assert.equal(session.game.gold,gold);
- normalizeSessionGame(data,session);assert.equal(session.game.items.element_guard_g3,4);
+test('現行4等級のお香・羽・Gは保存再開で変化しない',()=>{
+ const game=fixture(),storage=new MemoryStorage(),session=new GameSession({storage});
+ Object.assign(game.items,{element_guard_g3:4,status_guard_g3:3,reward_powder_g3:2,monster_lure_g3:1,return_feather:11});
+ session.startNew(game);
+ const resumed=new GameSession({storage});
+ normalizeSessionGame(data,resumed);
+ assert.deepEqual(resumed.game.items,game.items);assert.equal(resumed.game.gold,game.gold);
+ assert.ok(resumed.save());
 });
+
 test('新4系統は同★帯の素材のみ、他帯から代用しない',()=>{
  const g=fixture();g.gold=1e6;
  g.storage.materials={mana_star_4:30,mana_star_9:30,essence_v2_fire_2:30,essence_v2_ice_5:30,enchant_powder:10};

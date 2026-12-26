@@ -2,38 +2,38 @@ import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
 import { debugHref } from '../storage.js?v=step7-safe-learning-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
-import { learningView } from '../ui/skill-learning-view.js?v=expedition-save-1';
-import { learningState } from '../skill-learning.js?v=retired-runtime-1';
-import { openSkillDetails } from '../ui/skill-details.js?v=expedition-save-1';
-import { loadoutView } from '../ui/skill-loadout-view.js?v=expedition-save-1';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=retired-runtime-1';
+import { learningView } from '../ui/skill-learning-view.js?v=step9-save-1';
+import { learningState } from '../skill-learning.js?v=step9-save-1';
+import { openSkillDetails } from '../ui/skill-details.js?v=step9-save-1';
+import { loadoutView } from '../ui/skill-loadout-view.js?v=step9-save-1';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=step9-save-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=affix-transfer-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
-import { recoverTownParty } from '../town-recovery.js?v=retired-runtime-1';
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=retired-runtime-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=retired-runtime-1';
+import { recoverTownParty } from '../town-recovery.js?v=step9-save-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=step9-save-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=step9-save-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
-import { storageView } from '../ui/storage-view.js?v=retired-runtime-1';
+import { storageView } from '../ui/storage-view.js?v=step9-save-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=step7-load-1';
-import { GameSession } from '../save.js?v=expedition-save-1';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=expedition-save-1';
+import { loadGameData } from '../gamedata.js?v=step9-save-1';
+import { GameSession } from '../save.js?v=step9-save-1';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=step9-save-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=retired-runtime-1';
+} from '../character.js?v=step9-save-1';
 import {
   availableJobs, effectiveSkill, skillWeaponBlock,
-} from '../growth.js?v=retired-runtime-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=expedition-save-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=expedition-save-1';
+} from '../growth.js?v=step9-save-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=step9-save-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=step9-save-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 
-import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=retired-runtime-1';
+import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=step9-save-1';
 
 import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
 
@@ -521,7 +521,6 @@ function showLoadout(index, kind = 'actions', selected, browsing = false, states
 // ---------------- スキル習得・強化 ----------------
 function showSkills(index, focus, returnToSet) {
   const member = session.game.party[index];
-  const refund = member.commonPassiveRefund;
   const ap = memberAp(member);
   const state = focus ? learningState(member, focus) : learningStates.get(member.id) ?? learningState(member);
   if (!focus) learningStates.set(member.id, state);
@@ -544,10 +543,7 @@ function showSkills(index, focus, returnToSet) {
     returnToSet ? el('button', { class: 'ghost sl-back', onclick: returnToSet }, '‹ セットに戻る') : null,
     learningView(data, session, index, state, { detailsButton: skillDetailsButton, jobName, ap, openSet }),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null,
-    refund ? el('details', { class: 'small panel' },
-      el('summary', {}, `旧スキルのAP返還履歴（${refund.ap}AP）`),
-      el('p', {}, '廃止した共通スキルの習得費用を返還しました。通常とパッシブの容量は各15です。'),
-      refund.removed.length ? el('p', {}, `移行時に容量超過で外した技能は「${refund.removed.join('」「')}」です。習得状態は維持されています。`) : null) : null,
+
   );
   if (!focus) {
     // 縦画面でも仲間切替と候補が一緒に見える位置から始める。
@@ -609,7 +605,7 @@ function debugTools() {
     }
     else showCreate();
   } catch (e) {
-    render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`));
+    render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`), session.loadStatus === 'unsupported' ? el('a', {class:'btn', href:debugHref('save.html')}, 'セーブ管理へ') : null);
     console.error(e);
   }
 })();

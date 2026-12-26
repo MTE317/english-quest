@@ -1,6 +1,6 @@
 import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
 import { MATERIAL_PRIORITIES, materialPriority } from '../material-payment.js?v=auto-1';
-import { GameSession } from '../save.js?v=expedition-save-1';
+import { GameSession } from '../save.js?v=step9-save-1';
 import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=step7-safe-learning-1';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { learningStatistics } from '../learning-stats.js?v=adventure-learning-1';

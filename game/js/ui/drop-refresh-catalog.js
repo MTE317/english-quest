@@ -7,7 +7,7 @@ import { rarityFirstActive } from '../rarity-first.js?v=ultimate-rarity-2';
 import { el } from '../dom.js?v=skill-growth-2';
 import { spriteIcon } from './item-icons.js?v=affix-transfer-1';
 import { statusIconId } from './effect-icons.js?v=battle-effect-icons-1';
-import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=alchemy-loot-1';
+import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=step9-save-1';
 import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=gear12-1';
 
 const CATEGORY_LABELS = DUNGEON_LOOT_CATEGORIES;

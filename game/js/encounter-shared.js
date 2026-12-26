@@ -1,4 +1,4 @@
-import { monsterLurePatternWeight } from './alchemy-v2.js?v=expedition-save-1';
+import { monsterLurePatternWeight } from './alchemy-v2.js?v=step9-save-1';
 export function drawWeighted(entries, rng, weight) {
   if (!entries.length) throw new Error('有効な敵編成がありません');
   let pick = rng() * entries.reduce((sum,entry)=>sum+weight(entry),0);
