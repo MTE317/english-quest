@@ -1,3 +1,4 @@
+import { currentEncounterRole } from './enemy-placement-role.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { evaluate } from './expr.js?v=skill-growth-2';
 
@@ -8,6 +9,7 @@ export function usesLevelBasedExpeditionXp(data, dungeonId) {
 }
 
 function battleRewardRole(data, enemy, dungeonId) {
+  if (data.currentBattleOnly) return currentEncounterRole(data,enemy);
   if (enemy.bounty) return 'bounty';
   const role = data.monsterMaterialDrops?.drops.get(enemy.monsterId)?.role;
   if (enemy.boss) {

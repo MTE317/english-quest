@@ -1,6 +1,7 @@
 // 季節廃止後の地図に追加。旧45地点の素材・制作・過去の遠征用マスターは再構成しない。
 import { installWorldData } from './world-journey.js?v=current-battle-2';
 import { registerNamedDrops } from './drop-refresh-named.js?v=gear12-1';
+import { currentMonsterRole } from './enemy-placement-role.js';
 import { levelBand } from './encounter-stat-preview.js?v=frostoria-2';
 import { essenceGrade, essenceGradeId } from './essence-grades.js?v=essence-refresh-1';
 
@@ -73,8 +74,9 @@ export function installRegion(data, config, region) {
   preview.active = Object.freeze(active);
   for (const [id,profiles] of Object.entries(config.guestProfiles ?? {})) {
     const guest = data.monsters.get(id);
-    if (guest?.role !== 'normal') throw Error('再登場する敵が不正です：' + id);
-    addProfiles(data,id,guest.role,profiles);
+    const role=currentMonsterRole(data,id);
+    if (!guest || !['normal','strong'].includes(role)) throw Error('再登場する敵が不正です：' + id);
+    addProfiles(data,id,role,profiles);
   }
   for (const [id,cfg] of Object.entries(enemies)) addMonster(data,id,cfg,config.icon ?? '❄️');
   for (const node of nodes) {

@@ -45,3 +45,5 @@
 - **地域・配置の履歴**：[MAP1〜5導入台帳](equipment-and-world-progression-20261206.md)、[MAP1初版](world-map1-implementation.md)、[MAP2〜5の設計](world-map-regions-2-5.md)、[地図と接続の再設計](world-map-expansion.md)、[先行の7地点](world-region1.md)、[旧ワールドストーン](world-journey.md)。現在の敵編成は [STEP6の反映記録](../design/world-enemy-redesign-step6-20261207/README.md) と [実装データ](../../data/world_enemy_redesign.json) を優先。
 - **旧システム**：[全体概要](../game-overview.md)、[旧チェックリスト](../checklist.md)、[戦闘・職の旧設計](game-system.md)、[学習施設](learning-rank.md)、[依頼と経済](quests-economy.md)、[エンドゲーム](endgame.md)。旧冒険者ランク・名声、JP、月会費、訓練、昇格試験、依頼掲示板、旧武器熟練度は新規プレイの根拠にしない。
 - [過去の実装台帳](../implementation-ledger.md) と [棚卸しの差分・検証](../verification/current-spec-audit-20261208.md)。
+
+- **STEP4追加設計（未採用）**：[MAP6〜20 希少種34地点・強敵12種の候補](../design/step4-rare-strong-expansion-20261226.md)。現行実装には未反映。

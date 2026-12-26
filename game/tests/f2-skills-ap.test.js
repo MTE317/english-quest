@@ -9,6 +9,7 @@ import { readCombatFormula } from '../js/combat-formula.js';
 import { weaponHands } from '../js/dual-wield.js';
 import { catalog } from '../js/f2-data.js';
 import { design, equippedProficiency } from '../js/f2.js';
+import { currentMonsterRole } from '../js/enemy-placement-role.js';
 
 const data = await loadLiveData();
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
@@ -35,7 +36,11 @@ test('★1〜7のAPは混成戦の最高区分で1回だけ付与し、戦闘不
   game.party[0].hp = 0;
   for (let rank = 1; rank <= 7; rank++) {
     const dungeonId = data.worldRoutes.nodes.find(node => node.rank === rank && data.dungeons.has(node.id)).id;
-    const enemy = role => ({...makeEnemy(data, 'slime'), monsterId:'test-'+role, rewardProfile:{role}});
+    const enemy = role => {
+      const id = data.worldRoutes.nodes.flatMap(n=>n.habitat).find(({id})=>currentMonsterRole(data,id)===role)?.id;
+      assert(id, role);
+      return makeEnemy(data,id);
+    };
     for (const [role,ap] of Object.entries({normal:12,strong:18,midboss:24,boss:36,bounty:36})) {
       const enemies = [enemy('normal'), enemy(role), enemy(role)];
       const b = createBattle(data, game, {enemies, seed:9});

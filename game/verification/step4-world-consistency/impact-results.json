@@ -1,0 +1,1092 @@
+{
+  "before": [
+    {
+      "star": 1,
+      "lv": 6,
+      "ap": 100,
+      "healerMnd": 69,
+      "healerMp": 92,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 22.125,
+      "hp": 0.5,
+      "mp": 0.794,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map8_salt_plain",
+        "id": "mud_slime"
+      },
+      "star": 2,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9,
+      "hp": 0.984,
+      "mp": 0.899,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map8_salt_plain",
+        "id": "skeleton"
+      },
+      "star": 2,
+      "samples": 4,
+      "wins": 4,
+      "questions": 13.75,
+      "hp": 0.888,
+      "mp": 0.865,
+      "timeouts": 0
+    },
+    {
+      "star": 2,
+      "lv": 16,
+      "ap": 300,
+      "healerMnd": 128,
+      "healerMp": 109,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 26.875,
+      "hp": 0.467,
+      "mp": 0.763,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map9_drift_beach",
+        "id": "harpy"
+      },
+      "star": 3,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9,
+      "hp": 0.951,
+      "mp": 0.868,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map9_drift_beach",
+        "id": "map3_shore_kail"
+      },
+      "star": 3,
+      "samples": 4,
+      "wins": 4,
+      "questions": 10,
+      "hp": 0.962,
+      "mp": 0.848,
+      "timeouts": 0
+    },
+    {
+      "star": 3,
+      "lv": 26,
+      "ap": 550,
+      "healerMnd": 209,
+      "healerMp": 128,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 19.625,
+      "hp": 0.456,
+      "mp": 0.763,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map7_spore_woods",
+        "id": "map1_valley_weaver"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 6,
+      "hp": 0.973,
+      "mp": 0.931,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map9_tidal_canal",
+        "id": "map3_shore_kail"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 7.75,
+      "hp": 0.995,
+      "mp": 0.929,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map9_tidal_canal",
+        "id": "map3_coral_cerula"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 7,
+      "hp": 0.93,
+      "mp": 0.93,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map9_tidal_canal",
+        "id": "map3_tide_nera"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 5.75,
+      "hp": 0.951,
+      "mp": 0.947,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map9_tidal_canal",
+        "id": "map3_pearl_niad"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9.5,
+      "hp": 0.927,
+      "mp": 0.9,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map8_salt_crypt",
+        "id": "map3_moon_wisp"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 6.5,
+      "hp": 0.927,
+      "mp": 0.93,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map6_glacier_trail",
+        "id": "map3_palace_glacien"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 5.25,
+      "hp": 0.919,
+      "mp": 0.95,
+      "timeouts": 0
+    },
+    {
+      "star": 4,
+      "lv": 36,
+      "ap": 850,
+      "healerMnd": 296,
+      "healerMp": 160,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 17.75,
+      "hp": 0.459,
+      "mp": 0.804,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map11_pulsing_shell",
+        "id": "map3_trench_moray"
+      },
+      "star": 5,
+      "samples": 4,
+      "wins": 4,
+      "questions": 5.25,
+      "hp": 0.967,
+      "mp": 0.959,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map7_wind_glade",
+        "id": "map4_cloud_safir"
+      },
+      "star": 5,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9.5,
+      "hp": 0.984,
+      "mp": 0.897,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map11_pulsing_shell",
+        "id": "map5_foundry_riol"
+      },
+      "star": 5,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9.5,
+      "hp": 0.93,
+      "mp": 0.917,
+      "timeouts": 0
+    },
+    {
+      "star": 5,
+      "lv": 46,
+      "ap": 1250,
+      "healerMnd": 382,
+      "healerMp": 245,
+      "samples": 8,
+      "wins": 5,
+      "normalWins": 4,
+      "bossWins": 1,
+      "questions": 25.75,
+      "hp": 0.569,
+      "mp": 0.732,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map10_frozen_lake",
+        "id": "eq3_coolant_slime"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 8,
+      "hp": 0.942,
+      "mp": 0.944,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map12_wind_gate",
+        "id": "map4_melt_volk"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 11.75,
+      "hp": 0.964,
+      "mp": 0.885,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map6_azure_cave",
+        "id": "map3_trench_reference_mola"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9.75,
+      "hp": 0.968,
+      "mp": 0.915,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map10_frozen_lake",
+        "id": "map3_trench_reference_mola"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9.5,
+      "hp": 0.954,
+      "mp": 0.914,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map13_lost_ruins",
+        "id": "map5_core_zenith"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 8.75,
+      "hp": 0.968,
+      "mp": 0.911,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map12_wind_gate",
+        "id": "eq3_sealed_golem"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9,
+      "hp": 0.933,
+      "mp": 0.957,
+      "timeouts": 0
+    },
+    {
+      "star": 6,
+      "lv": 56,
+      "ap": 1700,
+      "healerMnd": 450,
+      "healerMp": 291,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 15.375,
+      "hp": 0.468,
+      "mp": 0.9,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map16_inverted_mesa",
+        "id": "eq3_sealed_dragon"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9,
+      "hp": 0.959,
+      "mp": 0.916,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map6_crystal_mine",
+        "id": "eq3_sealed_golem"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 11,
+      "hp": 0.87,
+      "mp": 0.906,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map14_archive_court",
+        "id": "eq3_sealed_spirit"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 11.75,
+      "hp": 0.924,
+      "mp": 0.92,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map10_black_chapel",
+        "id": "map5_null_lyssa"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 12,
+      "hp": 0.868,
+      "mp": 0.879,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map7_insect_nest",
+        "id": "eq3_sealed_moth"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9.25,
+      "hp": 0.941,
+      "mp": 0.913,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map15_mutant_waste",
+        "id": "eq3_sealed_moth"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 7.25,
+      "hp": 0.906,
+      "mp": 0.918,
+      "timeouts": 0
+    },
+    {
+      "star": 7,
+      "lv": 66,
+      "ap": 2150,
+      "healerMnd": 515,
+      "healerMp": 242,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 21.25,
+      "hp": 0.47,
+      "mp": 0.792,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map11_predator_house",
+        "id": "eq3_sealed_tree"
+      },
+      "star": 8,
+      "samples": 4,
+      "wins": 4,
+      "questions": 16.5,
+      "hp": 0.839,
+      "mp": 0.776,
+      "timeouts": 0
+    },
+    {
+      "star": 8,
+      "lv": 76,
+      "ap": 2700,
+      "healerMnd": 589,
+      "healerMp": 228,
+      "samples": 8,
+      "wins": 7,
+      "normalWins": 4,
+      "bossWins": 3,
+      "questions": 55.5,
+      "hp": 0.667,
+      "mp": 0.568,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "star": 9,
+      "lv": 86,
+      "ap": 3200,
+      "healerMnd": 686,
+      "healerMp": 307,
+      "samples": 8,
+      "wins": 6,
+      "normalWins": 4,
+      "bossWins": 2,
+      "questions": 32.875,
+      "hp": 0.675,
+      "mp": 0.708,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "star": 10,
+      "lv": 96,
+      "ap": 3700,
+      "healerMnd": 736,
+      "healerMp": 367,
+      "samples": 8,
+      "wins": 8,
+      "normalWins": 4,
+      "bossWins": 4,
+      "questions": 49.625,
+      "hp": 0.778,
+      "mp": 0.672,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "star": 11,
+      "lv": 106,
+      "ap": 4200,
+      "healerMnd": 810,
+      "healerMp": 469,
+      "samples": 8,
+      "wins": 8,
+      "normalWins": 4,
+      "bossWins": 4,
+      "questions": 47.125,
+      "hp": 0.825,
+      "mp": 0.686,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "star": 12,
+      "lv": 116,
+      "ap": 4700,
+      "healerMnd": 919,
+      "healerMp": 330,
+      "samples": 8,
+      "wins": 8,
+      "normalWins": 4,
+      "bossWins": 4,
+      "questions": 45.75,
+      "hp": 0.867,
+      "mp": 0.622,
+      "timeouts": 0,
+      "blocked": 0
+    }
+  ],
+  "after": [
+    {
+      "star": 1,
+      "lv": 6,
+      "ap": 100,
+      "healerMnd": 69,
+      "healerMp": 92,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 22.125,
+      "hp": 0.5,
+      "mp": 0.794,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map8_salt_plain",
+        "id": "mud_slime"
+      },
+      "star": 2,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9,
+      "hp": 0.984,
+      "mp": 0.899,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map8_salt_plain",
+        "id": "skeleton"
+      },
+      "star": 2,
+      "samples": 4,
+      "wins": 4,
+      "questions": 13.75,
+      "hp": 0.888,
+      "mp": 0.865,
+      "timeouts": 0
+    },
+    {
+      "star": 2,
+      "lv": 16,
+      "ap": 300,
+      "healerMnd": 128,
+      "healerMp": 109,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 26.875,
+      "hp": 0.467,
+      "mp": 0.763,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map9_drift_beach",
+        "id": "harpy"
+      },
+      "star": 3,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9,
+      "hp": 0.951,
+      "mp": 0.868,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map9_drift_beach",
+        "id": "map3_shore_kail"
+      },
+      "star": 3,
+      "samples": 4,
+      "wins": 4,
+      "questions": 10,
+      "hp": 0.962,
+      "mp": 0.848,
+      "timeouts": 0
+    },
+    {
+      "star": 3,
+      "lv": 26,
+      "ap": 550,
+      "healerMnd": 209,
+      "healerMp": 128,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 19.625,
+      "hp": 0.456,
+      "mp": 0.763,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map7_spore_woods",
+        "id": "map1_valley_weaver"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 6,
+      "hp": 0.973,
+      "mp": 0.931,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map9_tidal_canal",
+        "id": "map3_shore_kail"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 7.75,
+      "hp": 0.995,
+      "mp": 0.929,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map9_tidal_canal",
+        "id": "map3_coral_cerula"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 7,
+      "hp": 0.93,
+      "mp": 0.93,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map9_tidal_canal",
+        "id": "map3_tide_nera"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 5.75,
+      "hp": 0.951,
+      "mp": 0.947,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map9_tidal_canal",
+        "id": "map3_pearl_niad"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9.75,
+      "hp": 0.927,
+      "mp": 0.903,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map8_salt_crypt",
+        "id": "map3_moon_wisp"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 6.5,
+      "hp": 0.927,
+      "mp": 0.93,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map6_glacier_trail",
+        "id": "map3_palace_glacien"
+      },
+      "star": 4,
+      "samples": 4,
+      "wins": 4,
+      "questions": 5.25,
+      "hp": 0.919,
+      "mp": 0.95,
+      "timeouts": 0
+    },
+    {
+      "star": 4,
+      "lv": 36,
+      "ap": 850,
+      "healerMnd": 296,
+      "healerMp": 160,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 17.75,
+      "hp": 0.459,
+      "mp": 0.804,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map11_pulsing_shell",
+        "id": "map3_trench_moray"
+      },
+      "star": 5,
+      "samples": 4,
+      "wins": 4,
+      "questions": 5.25,
+      "hp": 0.967,
+      "mp": 0.96,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map7_wind_glade",
+        "id": "map4_cloud_safir"
+      },
+      "star": 5,
+      "samples": 4,
+      "wins": 4,
+      "questions": 8.75,
+      "hp": 0.969,
+      "mp": 0.9,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map11_pulsing_shell",
+        "id": "map5_foundry_riol"
+      },
+      "star": 5,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9.25,
+      "hp": 0.919,
+      "mp": 0.91,
+      "timeouts": 0
+    },
+    {
+      "star": 5,
+      "lv": 46,
+      "ap": 1250,
+      "healerMnd": 382,
+      "healerMp": 245,
+      "samples": 8,
+      "wins": 5,
+      "normalWins": 4,
+      "bossWins": 1,
+      "questions": 25.75,
+      "hp": 0.569,
+      "mp": 0.732,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map10_frozen_lake",
+        "id": "eq3_coolant_slime"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 8,
+      "hp": 0.942,
+      "mp": 0.944,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map12_wind_gate",
+        "id": "map4_melt_volk"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 12,
+      "hp": 0.969,
+      "mp": 0.884,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map6_azure_cave",
+        "id": "map3_trench_reference_mola"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9.75,
+      "hp": 0.968,
+      "mp": 0.915,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map10_frozen_lake",
+        "id": "map3_trench_reference_mola"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9.5,
+      "hp": 0.954,
+      "mp": 0.914,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map13_lost_ruins",
+        "id": "map5_core_zenith"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 8.75,
+      "hp": 0.914,
+      "mp": 0.909,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map12_wind_gate",
+        "id": "eq3_sealed_golem"
+      },
+      "star": 6,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9,
+      "hp": 0.933,
+      "mp": 0.957,
+      "timeouts": 0
+    },
+    {
+      "star": 6,
+      "lv": 56,
+      "ap": 1700,
+      "healerMnd": 450,
+      "healerMp": 291,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 15.375,
+      "hp": 0.468,
+      "mp": 0.9,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map16_inverted_mesa",
+        "id": "eq3_sealed_dragon"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9,
+      "hp": 0.959,
+      "mp": 0.916,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map6_crystal_mine",
+        "id": "eq3_sealed_golem"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 12.25,
+      "hp": 0.945,
+      "mp": 0.9,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map14_archive_court",
+        "id": "eq3_sealed_spirit"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 10.5,
+      "hp": 0.926,
+      "mp": 0.899,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map10_black_chapel",
+        "id": "map5_null_lyssa"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 11.5,
+      "hp": 0.95,
+      "mp": 0.866,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map7_insect_nest",
+        "id": "eq3_sealed_moth"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 9.25,
+      "hp": 0.941,
+      "mp": 0.913,
+      "timeouts": 0
+    },
+    {
+      "target": {
+        "site": "map15_mutant_waste",
+        "id": "eq3_sealed_moth"
+      },
+      "star": 7,
+      "samples": 4,
+      "wins": 4,
+      "questions": 7.5,
+      "hp": 0.928,
+      "mp": 0.917,
+      "timeouts": 0
+    },
+    {
+      "star": 7,
+      "lv": 66,
+      "ap": 2150,
+      "healerMnd": 515,
+      "healerMp": 242,
+      "samples": 8,
+      "wins": 4,
+      "normalWins": 4,
+      "bossWins": 0,
+      "questions": 21.25,
+      "hp": 0.47,
+      "mp": 0.792,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "target": {
+        "site": "map11_predator_house",
+        "id": "eq3_sealed_tree"
+      },
+      "star": 8,
+      "samples": 4,
+      "wins": 4,
+      "questions": 15,
+      "hp": 0.93,
+      "mp": 0.8,
+      "timeouts": 0
+    },
+    {
+      "star": 8,
+      "lv": 76,
+      "ap": 2700,
+      "healerMnd": 589,
+      "healerMp": 228,
+      "samples": 8,
+      "wins": 7,
+      "normalWins": 4,
+      "bossWins": 3,
+      "questions": 55.5,
+      "hp": 0.667,
+      "mp": 0.568,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "star": 9,
+      "lv": 86,
+      "ap": 3200,
+      "healerMnd": 686,
+      "healerMp": 307,
+      "samples": 8,
+      "wins": 6,
+      "normalWins": 4,
+      "bossWins": 2,
+      "questions": 32.875,
+      "hp": 0.675,
+      "mp": 0.708,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "star": 10,
+      "lv": 96,
+      "ap": 3700,
+      "healerMnd": 736,
+      "healerMp": 367,
+      "samples": 8,
+      "wins": 8,
+      "normalWins": 4,
+      "bossWins": 4,
+      "questions": 49.625,
+      "hp": 0.778,
+      "mp": 0.672,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "star": 11,
+      "lv": 106,
+      "ap": 4200,
+      "healerMnd": 810,
+      "healerMp": 469,
+      "samples": 8,
+      "wins": 8,
+      "normalWins": 4,
+      "bossWins": 4,
+      "questions": 47.125,
+      "hp": 0.825,
+      "mp": 0.686,
+      "timeouts": 0,
+      "blocked": 0
+    },
+    {
+      "star": 12,
+      "lv": 116,
+      "ap": 4700,
+      "healerMnd": 919,
+      "healerMp": 330,
+      "samples": 8,
+      "wins": 8,
+      "normalWins": 4,
+      "bossWins": 4,
+      "questions": 45.75,
+      "hp": 0.867,
+      "mp": 0.622,
+      "timeouts": 0,
+      "blocked": 0
+    }
+  ]
+}
