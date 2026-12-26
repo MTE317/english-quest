@@ -1,5 +1,5 @@
 // 季節廃止後の地図に追加。旧45地点の素材・制作・過去の遠征用マスターは再構成しない。
-import { installWorldData } from './world-journey.js?v=current-battle-2';
+import { installWorldData } from './world-journey.js?v=d-route-1';
 import { registerNamedDrops } from './drop-refresh-named.js?v=gear12-1';
 import { currentMonsterRole } from './enemy-placement-role.js';
 import { levelBand } from './encounter-stat-preview.js?v=frostoria-2';

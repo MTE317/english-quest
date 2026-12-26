@@ -5,8 +5,8 @@ import { MemoryStorage } from './helpers.js';
 import { loadGameData } from '../js/gamedata.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
-import { startRun, startNextBattle, afterBattle, chooseWorldBounty, travelWorldExit, returnToTown, flushPendingLoot } from '../js/dungeon.js';
-import { worldNode, worldDataForRun, exitChoices } from '../js/world-journey.js';
+import { startRun, startNextBattle, afterBattle, chooseWorldBounty, returnToTown, flushPendingLoot } from '../js/dungeon.js';
+import { worldNode, worldDataForRun } from '../js/world-journey.js';
 import { nextTurn, prepareQuizAction, setPending, resolvePending } from '../js/battle.js';
 import { chooseAction } from '../../sim/balance.mjs';
 import { jobSkills, learnBlock, learnAndEquipSkill } from '../js/growth.js';
@@ -69,7 +69,8 @@ function play(data, seed, {useIncense, weaponsOnly = false, short = false}) {
     while (row.wins < target && row.runs < 40) {
       const i = row.runs++;
       // 最初は草原を周回。★2では水門の遺跡で帰還し、必要Lv前の装備を保管する。
-      const route = star === 1 ? (i < 6 ? ['01'] : ['01','08','map_stone_2']) : ['10'];
+      const targetKey = star === 1 ? (i < 6 || !session.game.worldJourney.seen.includes('08') ? '01'
+        : !session.game.worldJourney.stones.includes('map_stone_2') || i % 2 ? '08' : '01') : '10';
       let incenseSelection;
       if (useIncense && i % 2 && canBrew(data,session.game,recipe)) {
         const before = balance(session.game);
@@ -78,14 +79,11 @@ function play(data, seed, {useIncense, weaponsOnly = false, short = false}) {
         incenseSelection = {combat:{id:recipe.result}};
       }
       const before = balance(session.game);
-      startRun(data,session,{worldStoneId,stoneId:'00',dungeonId:worldNode(data,route.shift()).id,
+      startRun(data,session,{worldStoneId,stoneId:'00',dungeonId:worldNode(data,targetKey).id,
         seed:seed + 1009*i + star*100000,quizState:{},incenseSelection});
       while (session.run) {
         if (session.run.state === 'cleared') {
-          const to = route.shift();
-          const exit = to && exitChoices(data,session.game,session.run).find(x => x.to === to && x.open);
-          if (exit) travelWorldExit(data,session,exit.direction,session.run.worldVisit);
-          else returnToTown(data,session);
+          returnToTown(data,session);
           continue;
         }
         startNextBattle(data,session);

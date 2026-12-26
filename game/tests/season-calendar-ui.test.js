@@ -13,8 +13,7 @@ const page=name=>readFileSync(new URL('../js/pages/'+name+'-page.js',import.meta
 test('パーティー画面に廃止された日付を参照する表示がなく、出発と出口の空の日数欄も描画しない',()=>{
   assert.equal(data.seasonCalendarRetired,true);
   assert.doesNotMatch(page('party'),/\b(?:g|game)\.day\b|日目/);
-  assert.match(page('dungeon'),/detail \? el\('small', \{\}, detail\) : null/);
-  assert.match(page('dungeon'),/detail \? el\('p', \{\}, detail\) : null/);
+  assert.doesNotMatch(page('dungeon'),/journey-exits|map1ExitChoices|enterWorldFrontier/);
   for(const node of data.worldRoutes.nodes)assert.equal(worldDestinationInfo(data,node),node.pending?'未公開':'');
 });
 
@@ -37,7 +36,7 @@ test('公開123地点の地図・出発画面・購入済み生息情報に季�
   g.worldJourney.seen=nodes.map(n=>n.key);
   g.worldJourney.visited=[...g.worldJourney.seen];
   g.worldJourney.stones=data.worldRoutes.stones.map(s=>s.id);
-  g.worldJourney.exits=nodes.flatMap(n=>n.exits.map(e=>n.key+':'+e.direction));
+  g.worldJourney.exits=nodes.flatMap(n=>n.exits.map(e=>n.key+':'+e.to));
   g.habitatPurchases=nodes.map(n=>n.id);
   g.catalog={monsters:[...data.monsters.keys()]};
   const noSeason=/対象季節|季節外|通年|[春夏秋冬]のみ|所要日数|undefined日目/;

@@ -18,7 +18,7 @@ function setup(key, floor, legacy = false) {
   const node = data.worldRoutes.nodes.find(n => n.key === key);
   const worldStoneId = 'map_stone_' + node.region;
   game.worldJourney.stones.push(worldStoneId);
-  game.worldJourney.visited.push(key);
+  game.worldJourney.visited.push(key);game.worldJourney.seen.push(key);
   for (const m of game.party) m.lv = 70;
   s.startNew(game);
   startRun(data, s, { dungeonId:node.id, worldStoneId, stoneId:'00', seed:481 });

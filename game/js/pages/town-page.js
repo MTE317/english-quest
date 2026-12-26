@@ -6,10 +6,10 @@ import { availableAp } from '../ap.js?v=step9-save-1';
 import { baseStat, STAT_LABEL } from '../character.js?v=step9-debug-cleanup-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=step9-debug-cleanup-1';
+import { loadGameData } from '../gamedata.js?v=d-route-1';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=step9-debug-cleanup-1';
-import { seededRng } from '../dungeon.js?v=step9-debug-cleanup-1';
+import { normalizeSessionGame } from '../game-state.js?v=d-route-1';
+import { seededRng } from '../dungeon.js?v=d-route-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=step9-debug-cleanup-1';
 import { jobPaymentView } from '../ui/job-materials-view.js?v=step9-debug-cleanup-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';

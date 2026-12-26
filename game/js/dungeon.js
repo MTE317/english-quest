@@ -23,7 +23,8 @@ import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=step9-de
 import { usesMap1Loot } from './map1-crafting.js?v=step9-debug-cleanup-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=gear12-1';
 import { activeRewardProfile } from './monster-rewards.js?v=step9-debug-cleanup-1';
-import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=current-battle-2';
+import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=d-route-1';
+import { discoverAfterClear } from './world-discovery.js?v=d-route-1';
 import { explorationBonus } from './guild-habitat-rewards.js?v=current-battle-2';
 import { gainAp } from './ap.js?v=step9-save-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
@@ -33,7 +34,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'ready'        … 次の戦闘の前
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
-//   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
+//   'cleared'      … 最終戦を終えた（現行は発見結果と帰還）
 import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=step9-debug-cleanup-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=observed-actions-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=gear12-1';
@@ -382,6 +383,8 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       ...(rareSpeciesEnabled(data)
         ? {rareVersion:1,rareRng:Math.imul((seed>>>0)^0xa175d3b9,0x9e3779b1)>>>0} : {}),
       worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
+      ...(data.worldDiscovery ? {worldDiscoveryVersion:data.worldDiscovery.version,
+        discoveryRng:Math.imul((seed>>>0) ^ 0x4d2c6df9, 0x9e3779b1)>>>0} : {}),
       ...activeWorldEnemyCombatRules(data),
       ...(rarityFirstActive(data) ? {rarityCrystalDrops:crystalDropSnapshot(data),dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
@@ -409,6 +412,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
 /** 道を選べるのは、この遠征で現在のダンジョンを踏破したあとだけ。 */
 function checkedWorldExit(data, session, direction, expectedVisit, { allowPending = false } = {}) {
   const run = session.run;
+  if (data.worldDiscovery) throw Error('踏破後は町へ帰還してください。');
   if (!run?.worldVersion || run.battle || run.state !== 'cleared' || run.pendingLoot.length
     || run.worldFrontier || expectedVisit !== run.worldVisit) throw new Error('現在は出口を選べません');
   const exit = exitChoices(data, session.game, run, run.worldSeason).find(e => e.direction === direction);
@@ -505,6 +509,7 @@ export function chooseWorldExit(data, session, direction, expectedVisit, {bounty
 export function enterWorldFrontier(data, session, dungeonId, expectedVisit) {
   data = worldDataForRun(data, session.run);
   const run = session.run;
+  if (data.worldDiscovery) throw Error('踏破後は町へ帰還してください。');
   if (!run?.worldFrontier || run.state !== 'cleared' || run.battle || run.pendingLoot?.length
     || run.worldVisit !== expectedVisit) throw new Error('現在は地域の入口を選べません');
   const node = worldEntries(data, session.game, run.worldFrontier, { includeWarps: data.worldRoutes.layout !== 'map1' }).find(n => n.id === dungeonId);
@@ -914,8 +919,11 @@ function advance(data, game, run) {
       if (run.worldVersion) {
         const clears = run.worldVersion === 2 ? (game.cleared ??= {}) : run.worldClears;
         clears[run.dungeonId] = (clears[run.dungeonId] ?? 0) + 1;
-        if (!data.worldRoutes.layout) revealWorldExits(data, game, run);
-        if (gainWarpShard(data, game, run)) run.warpShardGained = worldNode(data, run.dungeonId).key;
+        if (data.worldDiscovery) discoverAfterClear(data, game, run, seededRng(run,'discoveryRng'));
+        else {
+          if (!data.worldRoutes.layout) revealWorldExits(data, game, run);
+          if (gainWarpShard(data, game, run)) run.warpShardGained = worldNode(data, run.dungeonId).key;
+        }
       }
     } else {
       if (!run.worldVersion) resolveExploration(data, game, run, row.floor, calendarOf(data, game.day).season?.id, seededRng, receiveLoot);
