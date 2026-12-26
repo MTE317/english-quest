@@ -17,28 +17,45 @@ const saveKey = 'englishQuest.save.v5';
       await page.goto(base + '/game/index.html');
       await page.getByRole('link', {name:'パーティーを作る', exact:false}).waitFor();
       assert.equal(await page.locator('#facility-list').count(), 0);
-      await page.evaluate(async () => {
+      const levels = width === 320 ? [1, 1, 1, 1, 1, 1] : width === 390 ? [12, 12, 13, 13, 13, 14] : [120, 120, 120, 120, 120, 120];
+      await page.evaluate(async levels => {
         const {loadGameData} = await import('./js/gamedata.js?v=step7-load-1');
         const {GameSession} = await import('./js/save.js');
         const {createNewGame, defaultPartySpecs} = await import('./js/game-state.js');
         const data = await loadGameData();
-        if (!new GameSession().startNew(createNewGame(data, defaultPartySpecs(data)))) throw Error('fixture save failed');
-      });
+        const game = createNewGame(data, defaultPartySpecs(data));
+        game.party.forEach((member, i) => { member.lv = levels[i]; });
+        if (!new GameSession().startNew(game)) throw Error('fixture save failed');
+      }, levels);
       await page.reload();
       const list = page.locator('#facility-list');
       await list.waitFor();
       const links = list.getByRole('link');
       assert.deepEqual((await links.allTextContents()).map(s => s.trim()), [
-        'ギルド酒場', 'ワールドマップ', 'パーティー', '神殿',
-        '道具屋', '工房', '学習日誌', '闘技場',
+        'ワールドマップ', 'パーティー', 'ギルド酒場', '神殿',
+        '工房', '道具屋', '闘技場', '学習日誌',
       ]);
       const map = list.getByRole('link', {name:'ワールドマップ', exact:true});
       assert.equal(await map.getAttribute('href'), 'dungeon.html');
       assert.equal(await page.getByRole('link',{name:'冒険先を選ぶ',exact:true}).count(),0);
       assert.equal(await page.locator('.scene-header a[href="dungeon.html"]').count(),0);
-      assert.equal(await page.locator('.scene-header a[href="party.html"]').count(),1);
-      const guildBox = await links.first().boundingBox(), mapBox = await map.boundingBox();
-      assert.ok(mapBox.x > guildBox.x && mapBox.y === guildBox.y);
+      assert.equal(await page.locator('.scene-header a[href="party.html"]').count(),0);
+      assert.equal(await page.getByRole('heading',{name:'施設案内',exact:true}).count(),0);
+      assert.equal(await page.getByRole('region',{name:'施設案内',exact:true}).count(),1);
+      assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href'))),[
+        'dungeon.html', 'party.html', 'index.html?facility=guild', 'index.html?facility=temple',
+        'index.html?facility=workshop', 'index.html?facility=items', 'challenge.html', 'study.html',
+      ]);
+      const boxes = await Promise.all(Array.from({length:8},(_,i)=>links.nth(i).boundingBox()));
+      for(const start of [0,4]) for(let i=start+1;i<start+4;i++){
+        assert.ok(boxes[i].x > boxes[i-1].x && boxes[i].y === boxes[start].y);
+      }
+      assert.ok(boxes[4].y > boxes[0].y && boxes[4].x === boxes[0].x);
+      const status = page.locator('.scene-header .town-status');
+      assert.deepEqual(await status.locator('dt').allTextContents(),['所持金','パーティーLv']);
+      assert.deepEqual(await status.locator('dd').allTextContents(),['10,000 G','Lv.'+Math.floor(levels.reduce((a,b)=>a+b,0)/levels.length)]);
+      const goldBox=await status.locator('div').nth(0).boundingBox(), levelBox=await status.locator('div').nth(1).boundingBox();
+      assert.ok(levelBox.x > goldBox.x && levelBox.y === goldBox.y);
       const icon = map.locator('.pixel-icon--world-map');
       assert.equal(await icon.getAttribute('aria-hidden'),'true');
       const asset = await icon.evaluate(async node => {
@@ -65,8 +82,9 @@ const saveKey = 'englishQuest.save.v5';
       assert.equal(after.game.gold,before.game.gold);
       assert.deepEqual(after.game.storage,before.game.storage);
       assert.equal(after.run,null);
+      assert.equal(await status.locator('dd').nth(1).textContent(),'Lv.'+Math.floor(levels.reduce((a,b)=>a+b,0)/levels.length));
       assert.deepEqual(errors,[]);
-      console.log(width+'px: 施設案内の順序・地図の表示・冒険先選択・町への帰還・セーブ維持を確認');
+      console.log(width+'px: 施設の順序・見出し/主ボタン廃止・パーティーLv・地図の表示・帰還・セーブ維持を確認');
       await context.close();
     }
   } finally { await browser.close(); }
