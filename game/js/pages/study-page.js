@@ -8,7 +8,7 @@ import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
 import { normalizeSessionGame } from '../game-state.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
-import { setSceneMusic } from '../battle-music.js?v=victory-overlay-1';
+import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
   studyBuckets, bucketStart, studyRewardLabel, studyStoneWeights } from '../study-journal.js?v=step9-debug-cleanup-1';
 

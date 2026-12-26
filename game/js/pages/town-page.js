@@ -27,7 +27,7 @@ import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=step9-debug-cleanup-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=step9-debug-cleanup-1';
 import { recoverTownParty } from '../town-recovery.js?v=step9-debug-cleanup-1';
-import { setSceneMusic } from '../battle-music.js?v=victory-overlay-1';
+import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 

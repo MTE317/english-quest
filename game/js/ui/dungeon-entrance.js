@@ -9,6 +9,12 @@ export function playDungeonEntrance(name, enter) {
   return active;
 }
 
+// 暗転中に作った戦闘画面の開始音・操作は、演出を取り除いてから実行する。
+export function afterDungeonEntrance(callback) {
+  if (active) void active.then(callback, () => {});
+  else callback();
+}
+
 async function runEntrance(name, enter) {
   unlockFootsteps();
   const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

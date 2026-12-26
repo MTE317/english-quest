@@ -8,6 +8,8 @@ on:
       - 'game/js/battle-music.js'
       - 'game/js/battle-sound.js'
       - 'game/js/ui/battle-view.js'
+      - 'game/js/ui/dungeon-entrance.js'
+      - 'game/js/pages/challenge-page.js'
       - 'game/js/speech.js'
       - 'game/js/pages/dungeon-page.js'
       - 'game/dungeon.html'
@@ -26,7 +28,7 @@ jobs:
           node-version: '22'
       - name: Install browser test dependencies
         run: npm install --prefix "$RUNNER_TEMP/eq-regional-bgm" --no-audit --no-fund playwright-core@1.65.2 @sparticuz/chromium@158.0.0
-      - name: Verify real regional playback, loop and battle reload
+      - name: Verify regional intro after entrance, loop and battle reload
         shell: bash
         run: |
           python3 -m http.server 8778 --bind 127.0.0.1 > "$RUNNER_TEMP/eq-bgm-http.log" 2>&1 &
@@ -39,5 +41,5 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/eq-regional-bgm/node_modules" node game/verification/regional-bgm/browser-smoke.cjs
       - name: Verify cold-start battle speech without test playback
         run: NODE_PATH="$RUNNER_TEMP/eq-regional-bgm/node_modules" node game/verification/battle-audio/cold-start.cjs
-      - name: Verify victory keeps battle music and plays one-shot SE
+      - name: Verify intermediate victory and flee continue BGM; final victory stops BGM and plays SE
         run: NODE_PATH="$RUNNER_TEMP/eq-regional-bgm/node_modules" node game/verification/battle-audio/victory-overlay.cjs

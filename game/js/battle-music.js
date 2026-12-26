@@ -53,7 +53,7 @@ function restorePosition() {
 }
 
 function play() {
-  if (!player || loadSettings().music === 'off') return;
+  if (!isScene(destination) || !player || loadSettings().music === 'off') return;
   restorePosition();
   if (!player.paused) return;
   try { player.play()?.catch(() => {}); } catch {}
@@ -68,7 +68,7 @@ function createPlayer() {
   player.addEventListener('canplay', restorePosition);
   // 地域音源を取得できなくても、既存の共通曲で戦闘を続けられる。
   player.addEventListener('error', () => {
-    if (player.error && isRegionalBattle(current)) {
+    if (player.error && destination === current && isRegionalBattle(current)) {
       destination = 'battle';
       select(destination);
     }
@@ -90,6 +90,7 @@ function createPlayer() {
 }
 
 function select(scene) {
+  if (!isScene(scene)) return;
   if (loadSettings().music === 'off') {
     rememberPosition();
     player?.pause();
@@ -116,6 +117,14 @@ export function setSceneMusic(scene) {
   select(scene);
 }
 
+// クリア画面ではユーザー操作やページ復帰によってBGMが再開しないようにする。
+export function stopSceneMusic() {
+  destination = null;
+  rememberPosition();
+  player?.pause();
+  stopBattleVictorySound();
+}
+
 // 出発時の転移石や難度ではなく、現在戦っている地点の所属地域を正本から求める。
 export function battleMusicScene(data, run) {
   if (run?.challenge || run?.training || !run?.dungeonId) return 'battle';
@@ -129,19 +138,31 @@ export function battleMusicScene(data, run) {
   return 'battle-map' + String(region).padStart(2, '0');
 }
 
-export function startBattleMusic(data, run) {
-  setSceneMusic(battleMusicScene(data, run));
+export function startBattleMusic(data, run, { fresh = false } = {}) {
+  const scene = battleMusicScene(data, run);
+  // 新規戦闘で場面を切り替えるときはイントロから。同じ曲の連戦・逃走再戦や
+  // 戦闘途中のセーブ再開は位置を維持する。
+  if (fresh && destination !== scene) {
+    positions[scene] = 0;
+    if (current === scene) pendingPosition = 0;
+  }
+  setSceneMusic(scene);
   prepareBattleVictorySound();
 }
 
-export function finishBattleMusic(result, data, run) {
-  if (result === 'win') {
-    // 通常の勝利ではソースを切り替えない。精算前の勝利セーブを読み直した場合も
-    // 現在地点の戦闘曲を選び、勝利音は独立したSEとして一度だけ重ねる。
-    if (!isBattle(destination)) destination = battleMusicScene(data, run);
-    select(destination);
+export function finishBattleMusic(result, data, run, { finalVictory = false } = {}) {
+  if (result === 'win' && finalVictory) {
+    // ダンジョン踏破・闘技場制覇の確定時のみ、BGMを止めてSEを一度鳴らす。
+    stopSceneMusic();
     prepareBattleVictorySound();
     void playBattleVictorySound();
+    return;
+  }
+  if (result === 'win' || result === 'fled') {
+    // 途中勝利・逃走ではソースを切り替えない。精算前のセーブ再開にも対応。
+    if (!isBattle(destination)) destination = battleMusicScene(data, run);
+    select(destination);
+    stopBattleVictorySound();
     return;
   }
   setSceneMusic(result === 'lose' ? 'town' : 'dungeon');
