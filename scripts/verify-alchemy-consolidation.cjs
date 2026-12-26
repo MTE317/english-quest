@@ -82,7 +82,7 @@ const root=path.resolve(__dirname,'..'),base='http://english-quest.test';
    assert.equal(result.game.items.status_guard_g1,1);
    await page.reload();
    assert.equal((await saved()).run.incense.combat2.key,'odmg:weak');assert.equal(result.run.alchemySlots.combat3.key,'monster');
-   // Current-format settings can outlive the former item IDs, even after inventory migration.
+   // 現行の共通3枠の出発設定だけを再利用する。
    await page.goto(base+'/fixture');
    await page.evaluate(async()=>{
     const {loadGameData}=await import('/game/js/gamedata.js');
@@ -91,7 +91,7 @@ const root=path.resolve(__dirname,'..'),base='http://english-quest.test';
     const data=await loadGameData(),game=createNewGame(data,defaultPartySpecs(data));
     game.items={...game.items,element_guard_g1:2,status_guard_g1:1,search_g1:1,potion:8};
     game.worldJourney.lastDeparture={dungeonId:'map1_grassland',worldStoneId:'map_stone_1',
-      resistance:{element:'eres_fire_1',status:'sres_dot_1'},alchemy:{rewardId:'search_1',searchTarget:{category:'weapon',kind:null}}};
+      slots:{combat:{id:'element_guard_g1',target:'fire'},combat2:{id:'status_guard_g1',target:'継続ダメージ'},combat3:{id:'search_g1',target:{category:'weapon',kind:null}}}};
     new GameSession().startNew(game);
    });
    await page.goto(base+'/game/dungeon.html');
