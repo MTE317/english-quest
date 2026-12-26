@@ -69,25 +69,18 @@ const guildTabs = [['habitat', 'ダンジョン情報'],
 let guildTab = legacyGuildTab ?? (guildTabs.some(([id]) => id === pageParams.get('tab')) ? pageParams.get('tab') : 'habitat');
 const rng = () => seededRng({ rng: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0 });
 
-const facilityGroups = [
-  { title: '冒険の準備', cards: [
-    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
-    { href: 'dungeon.html', name: 'ワールドマップ', icon: 'world-map', detail: '冒険先を選ぶ' },
-    { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
-    { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
-  ] },
-  { title: '買い物・強化', cards: [
-    { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・調合・エッセンス交換', show: items },
-    { id: 'workshop', name: '工房', icon: 'workshop', get detail() { return data?.balance?.loot_refresh?.active === true ? '装備の強化・エンチャント・分解' : '装備の制作・強化・分解'; },
-      show: () => workshopView(data, session.game, act, rng, workshopSelection) },
-    { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
-  ] },
-  { title: '挑戦', cards: [
-    { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝利で転職先が増える' },
-  ] },
+const facilityCards = [
+  { href: 'dungeon.html', name: 'ワールドマップ', icon: 'world-map', detail: '冒険先を選ぶ' },
+  { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
+  { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
+  { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
+  { id: 'workshop', name: '工房', icon: 'workshop', get detail() { return data?.balance?.loot_refresh?.active === true ? '装備の強化・エンチャント・分解' : '装備の制作・強化・分解'; },
+    show: () => workshopView(data, session.game, act, rng, workshopSelection) },
+  { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・調合・エッセンス交換', show: items },
+  { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝利で転職先が増える' },
+  { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
 ];
-const facility = facilityGroups.flatMap(({ cards }) => cards)
-  .find((card) => card.id === requestedFacility);
+const facility = facilityCards.find((card) => card.id === requestedFacility);
 
 function facilityLink(id) {
   return guildAliases.has(id) ? `index.html?facility=guild&tab=${id}` : `index.html?facility=${id}`;
@@ -104,10 +97,13 @@ function act(fn, afterSave) {
   draw();
 }
 
-function statusBar(g) {
+function statusBar(g, { showPartyLevel = false } = {}) {
   const cal = calendarOf(data, g.day);
+  // 個別Lvから表示専用のパーティーLvを算出する。セーブには追加しない。
+  const partyLv = g.party.length ? Math.floor(g.party.reduce((sum, member) => sum + member.lv, 0) / g.party.length) : null;
   return el('dl', { class: 'town-status' },
     el('div', {}, el('dt', {}, '所持金'), el('dd', {}, `${g.gold.toLocaleString('ja-JP')} G`)),
+    showPartyLevel ? el('div', { title: '仲間全員の平均Lv（小数点以下切り捨て）' }, el('dt', {}, 'パーティーLv'), el('dd', {}, partyLv == null ? '—' : 'Lv.' + partyLv)) : null,
     data.seasonCalendarRetired ? null : el('div', {}, el('dt', {}, '日付'), el('dd', {}, `${cal.season?.name ?? ''} ${cal.dayOfMonth}日`)));
 }
 
@@ -127,9 +123,8 @@ function heroAction(href, label) {
 }
 
 function facilityDirectory() {
-  return el('section', {}, el('h2', { class: 'chapter-title' }, '施設案内'),
-    el('div', { class: 'town-grid facility-grid', id: 'facility-list' },
-      facilityGroups.flatMap(({ cards }) => cards).map(townCard)));
+  return el('section', { class: 'town-facility-directory', 'aria-label': '施設案内' },
+    el('div', { class: 'town-grid facility-grid', id: 'facility-list' }, facilityCards.map(townCard)));
 }
 
 function showHome(g) {
@@ -141,7 +136,7 @@ function showHome(g) {
     return;
   }
   render(view, sceneHeader('冒険者の町', 'town', {
-    action: heroAction('party.html', 'パーティー'), status: statusBar(g),
+    status: statusBar(g, { showPartyLevel: true }),
   }), facilityDirectory());
 }
 
