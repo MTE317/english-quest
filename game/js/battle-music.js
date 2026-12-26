@@ -1,5 +1,5 @@
-import { loadSettings, isDebugPage } from './storage.js?v=step7-safe-learning-1';
-import './battle-sound.js?v=battle-evade-1';
+import { loadSettings } from './storage.js?v=step9-debug-cleanup-1';
+import './battle-sound.js?v=step9-debug-cleanup-1';
 
 const regionalTracks = Object.fromEntries(Array.from({ length: 20 }, (_, i) => {
   const key = 'battle-map' + String(i + 1).padStart(2, '0');
@@ -14,7 +14,7 @@ const revision = 'music-suite-1';
 const regionalRevision = 'regional-battle-1';
 const isRegionalBattle = scene => Object.hasOwn(regionalTracks, scene);
 const isBattle = scene => scene === 'battle' || isRegionalBattle(scene);
-const positionKey = `${isDebugPage()?'englishQuest.dev.':''}englishQuest.musicPositions.${revision}`;
+const positionKey = `englishQuest.musicPositions.${revision}`;
 const isScene = (scene) => Object.hasOwn(tracks, scene) && scene !== 'victory';
 let positions = readPositions();
 let player;

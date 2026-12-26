@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realGameData } from './helpers.js';
-import { createEnemyCountDebugSession } from '../js/debug-battle.js';
+import { createEnemyCountDebugSession } from './fixtures/debug-battle.js';
 import { enemySpriteUrl } from '../js/ui/enemy-sprite.js';
 
 const data = realGameData({ world: 'map1' });

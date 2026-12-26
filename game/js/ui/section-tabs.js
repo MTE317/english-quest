@@ -1,4 +1,4 @@
-import { el } from '../dom.js?v=skill-growth-2';
+import { el } from '../dom.js?v=step9-debug-cleanup-1';
 
 /** 各画面の主タブ。左右キー・Home/Endでも切り替えられる。 */
 export function sectionTabs({ id, label, tabs, active, panelId, onSelect }) {

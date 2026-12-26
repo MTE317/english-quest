@@ -1,4 +1,4 @@
-import { el } from '../dom.js?v=skill-growth-2';
+import { el } from '../dom.js?v=step9-debug-cleanup-1';
 
 // 45 individual 32×32px cells in a single transparent 256×192 PNG.
 // Row-major order. Keep this list in sync with art/items/item-icons.png.

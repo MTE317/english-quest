@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realGameData } from './helpers.js';
 import { createNewGame } from '../js/game-state.js';
-import { createStatusDebugSession, applyPartyDebugStatus } from '../js/debug-status.js';
+import { createStatusDebugSession, applyPartyDebugStatus } from './fixtures/debug-status.js';
 import { nextTurn } from '../js/battle.js';
 import { maxHp, maxMp } from '../js/character.js';
 import { LearningStore } from '../js/storage.js';

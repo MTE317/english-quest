@@ -1,6 +1,6 @@
 import {essenceRefreshActive,essenceGrade,essenceGradeId,installEssenceGrades} from './essence-grades.js?v=essence-refresh-1';
-import { STAR_STONES, starStoneActive } from './workshop-materials.js?v=auto-1';
-import { materialCandidates, rollMonsterMaterials } from './monster-material-drops.js?v=gear12-1';
+import { STAR_STONES, starStoneActive } from './workshop-materials.js?v=step9-debug-cleanup-1';
+import { materialCandidates, rollMonsterMaterials } from './monster-material-drops.js?v=step9-debug-cleanup-1';
 
 export const DROP_REFRESH_MAX_STAR = 12;
 export const manaMaterialId = star => `mana_star_${star}`;

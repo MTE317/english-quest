@@ -7,7 +7,7 @@ import { battleEnemyDetail } from '../js/ui/battle-enemy-detail.js';
 import { catalogEnemyProfiles, enemyAffinityGroups } from '../js/monster-catalog-details.js';
 import { pinEnemyStatPreview, encounterStatsForRun } from '../js/encounter-stat-preview.js';
 import { makeEncounter } from '../js/encounter.js';
-import { createEnemyCountDebugSession } from '../js/debug-battle.js';
+import { createEnemyCountDebugSession } from './fixtures/debug-battle.js';
 import { elementMul, enemyStatusChance, makeEnemy, skillAffinityTargets } from '../js/battle.js';
 import { seededRng } from './helpers.js';
 

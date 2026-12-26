@@ -1,4 +1,4 @@
-import { el } from '../dom.js?v=skill-growth-2';
+import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 
 // 発見記録は方向選択時に保存され、最初の戦闘開始時に消える。

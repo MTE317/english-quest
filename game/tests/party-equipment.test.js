@@ -76,7 +76,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
       section('function gearLabel(', 'function memberBanner('),
       section('function showMember(', 'function shieldSkillStatus('),
       section('function shieldSkillStatus(', '// ---------------- スキル装備・取り外し'),
-      section('const attackPreviewLabels', '// ---------------- 動作確認用'),
+      section('const attackPreviewLabels', '(async () => {'),
     ].join('\n');
     const context = vm.createContext({
       weaponHands, recoverTownParty, ...weight, ...character, ...combat, gearRarity, gearRarityLabel, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
@@ -243,7 +243,7 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
       section('function updateParty(', 'function renderPartyTabs('),
       section('function gearLabel(', 'function memberBanner('),
       section('function skillDetailsButton(', 'function showSkills('),
-      section('const attackPreviewLabels', '// ---------------- 動作確認用'),
+      section('const attackPreviewLabels', '(async () => {'),
     ].join('\n'),context);
     context.showLoadout(0,'passives','gladiator_P06');
     let preview;

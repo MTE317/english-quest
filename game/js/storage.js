@@ -5,7 +5,6 @@
 
 export const LEARNING_KEY = 'englishQuest.learning.v2';
 export { SAVE_KEY } from './save-format.js?v=save-v5-1';
-const DEBUG_DAY_OFFSET_KEY = 'englishQuest.debug.dayOffset';
 
 // 1語ぶんの記録は配列で保存して小さくする（15,000語で1MB未満にするため）
 // [s, d, last, due, correct, wrong, streak, streakDay, stage, grade, retryAfter?, retryDay?]
@@ -24,32 +23,11 @@ function unpack(a) {
   };
 }
 
-// The developer sandbox has its own save, learning history, settings and clock.
-const DEBUG_PREFIX = 'englishQuest.dev.';
-export function isDebugPage(location = globalThis.location) {
-  if (!location?.href) return false;
-  const url = new URL(location.href);
-  return url.searchParams.has('debug') || /\/(?:debug|battle-debug|status-debug|quiz|data)\.html$/.test(url.pathname);
-}
-export function debugHref(href, location = globalThis.location) {
-  if (!isDebugPage(location)) return href;
-  const url = new URL(href, location.href);
-  if (url.origin !== new URL(location.href).origin || !/\.html$/.test(url.pathname)) return href;
-  url.searchParams.set('debug', '1');
-  return url.href;
-}
-export function scopedDebugStorage(storage) {
-  return {
-    getItem: key => storage.getItem(DEBUG_PREFIX + key),
-    setItem: (key, value) => storage.setItem(DEBUG_PREFIX + key, value),
-    removeItem: key => storage.removeItem(DEBUG_PREFIX + key),
-  };
-}
 export function safeStorage(storage) {
   if (storage) return storage;
   try {
     const local = globalThis.localStorage;
-    return local && isDebugPage() ? scopedDebugStorage(local) : local ?? null;
+    return local ?? null;
   } catch { return null; }
 }
 
@@ -367,21 +345,6 @@ export class LearningStore {
     this.resetAt = Date.now();
     if (this.storage) writeStorage(this.storage, LEARNING_KEY, this.#serialize(), 'learning');
   }
-}
-
-// ---- 動作確認用：日付をずらす ----
-export function getDebugDayOffset(storage) {
-  try { return Number(safeStorage(storage)?.getItem(DEBUG_DAY_OFFSET_KEY) ?? 0) || 0; } catch { return 0; }
-}
-export function setDebugDayOffset(days, storage) {
-  const s = safeStorage(storage);
-  if (!s) return;
-  if (days) s.setItem(DEBUG_DAY_OFFSET_KEY, String(days));
-  else s.removeItem(DEBUG_DAY_OFFSET_KEY);
-}
-/** いまの時刻（動作確認用のずらしを含む） */
-export function now(storage) {
-  return Date.now() + (storage || isDebugPage() ? getDebugDayOffset(storage) : 0) * 86400000;
 }
 
 const SETTINGS_KEY = 'englishQuest.settings.v1';

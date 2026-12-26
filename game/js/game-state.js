@@ -1,10 +1,10 @@
-import { activeArenaTier } from './arena-champions.js?v=step9-save-1';
+import { activeArenaTier } from './arena-champions.js?v=step9-debug-cleanup-1';
 import { arenaJobsActive, migrateArenaJobs } from './arena-jobs.js?v=champion-combat-2';
 import {introTrialActive,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
 import { skillRefreshVersion, usesSkillRefresh } from './skill-refresh.js';
 import { archiveManaAfterglow, retireManaAfterglow } from './mana-afterglow-retirement.js?v=ultimate-rarity-2';
 import { syncWeightGeneration, WEIGHT_C } from './equipment-weight.js?v=gear12-1';
-import { recoverTownParty } from './town-recovery.js?v=step9-save-1';
+import { recoverTownParty } from './town-recovery.js?v=step9-debug-cleanup-1';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=gear12-1';
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, MND_HEALING, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
@@ -14,15 +14,15 @@ import { migrateRecipeProgress } from './recipe-unlocks.js?v=gear12-1';
 import { normalizeAp } from './ap.js?v=step9-save-1';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
-import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=step9-save-1';
-import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=step9-save-1';
+import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=step9-debug-cleanup-1';
+import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=step9-debug-cleanup-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { ensureGuildRecords } from './guild-points.js?v=current-battle-2';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=step9-save-1';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
-import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=step9-save-1';
-import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=auto-1';
+import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=step9-debug-cleanup-1';
+import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=step9-debug-cleanup-1';
 
 export const PARTY_SIZE = 6;
 

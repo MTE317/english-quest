@@ -72,7 +72,7 @@ const root = path.resolve(__dirname, '..'), base = 'http://english-quest.test';
       }
       for (const url of ['party.html?tab=storage', 'index.html', 'index.html?facility=guild',
         'index.html?facility=temple', 'index.html?facility=items', 'index.html?facility=manage',
-        'dungeon.html', 'challenge.html', 'records.html', 'records.html?tab=settings', 'save.html', 'quiz.html']) await visit(url);
+        'dungeon.html', 'challenge.html', 'records.html', 'records.html?tab=settings', 'save.html', 'debug.html']) await visit(url);
       await visit('index.html?facility=workshop');
       for (const name of ['制作', '装備強化・分解']) {
         await page.getByRole('button', { name, exact: true }).click();

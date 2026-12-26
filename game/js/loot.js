@@ -10,20 +10,20 @@ import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomO
 import {essenceRefreshActive} from './essence-grades.js?v=essence-refresh-1';
 import { rarityFirstForRun } from './rarity-first.js?v=ultimate-rarity-2';
 import { rollRarityCrystals } from './rarity-items.js?v=affix-transfer-1';
-import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=gear12-1';
+import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=step9-save-1';
-import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=step9-save-1';
+import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=step9-debug-cleanup-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=gear12-1';
-import { savedRareMultiplier, rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=gear12-1';
-import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=gear12-1';
+import { savedRareMultiplier, rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=step9-debug-cleanup-1';
+import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=step9-debug-cleanup-1';
 import { regionalCraftMaterial, usesRegionalCraftingLoot, regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=gear12-1';
-import { activeRewardProfile, savedPrefixReward } from './monster-rewards.js?v=gear12-1';
+import { activeRewardProfile, savedPrefixReward } from './monster-rewards.js?v=step9-debug-cleanup-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear, offhandWeapon } from './character.js?v=step9-save-1';
+import { makeGear, offhandWeapon } from './character.js?v=step9-debug-cleanup-1';
 import { rollSet } from './enchantment-roll.js?v=alchemy-loot-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
 import { splitList } from './csv.js?v=skill-growth-2';

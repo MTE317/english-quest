@@ -9,7 +9,7 @@ import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeig
 import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=gear12-1';
 import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { craftAccess } from './craft-access.js?v=gear12-1';
-import { makeGear } from './character.js?v=step9-save-1';
+import { makeGear } from './character.js?v=step9-debug-cleanup-1';
 import { rollSet } from './enchantment-roll.js?v=alchemy-loot-1';
 import { pickWeighted } from './gear-drop-rules.js?v=gear12-1';
 

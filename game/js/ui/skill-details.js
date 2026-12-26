@@ -1,13 +1,13 @@
 import { skillConditions } from './skill-conditions.js';
 import {design, RACE_PASSIVE_CAP} from '../f2.js';
-import { jobEffectRows } from './job-effect-rows.js?v=step9-save-1';
-import { el } from '../dom.js?v=skill-growth-2';
-import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=step9-save-1';
-import { skillMp } from '../battle.js?v=step9-save-1';
+import { jobEffectRows } from './job-effect-rows.js?v=step9-debug-cleanup-1';
+import { el } from '../dom.js?v=step9-debug-cleanup-1';
+import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=step9-debug-cleanup-1';
+import { skillMp } from '../battle.js?v=step9-debug-cleanup-1';
 import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
 import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2';
-import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=step9-save-1';
-import { skillIcon } from './skill-icons.js?v=step9-save-1';
+import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=step9-debug-cleanup-1';
+import { skillIcon } from './skill-icons.js?v=step9-debug-cleanup-1';
 
 const stats = {
   luk: '運', mag: '魔力', crt: '会心率', crit_dmg: '会心ダメージ', counter_power: '反撃ダメージ',

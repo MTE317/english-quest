@@ -1,7 +1,7 @@
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
 import { shieldConditionText, SHIELD_NAMES } from '../skill-equipment.js?v=shield-skills-1';
-import { refreshUltimateTraining } from '../growth.js?v=step9-save-1';
+import { refreshUltimateTraining } from '../growth.js?v=step9-debug-cleanup-1';
 // 習得・装備・戦闘の画面で共通に使う、技能の分類と表示。
 export function skillCategory(skill) {
   if (skill.isFinal) return '奥義';

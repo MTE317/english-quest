@@ -1,12 +1,12 @@
 import { usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
-import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentEffectLine, equipmentJobList } from './equipment-effect-display.js?v=step9-save-1';
-import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=step9-save-1';
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
+import { equipmentEffectLine, equipmentJobList } from './equipment-effect-display.js?v=step9-debug-cleanup-1';
+import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=step9-debug-cleanup-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=gear12-1';
-import { equipmentIcon } from './equipment-icons.js?v=affix-transfer-1';
-import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
+import { equipmentIcon } from './equipment-icons.js?v=step9-debug-cleanup-1';
+import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
-  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=step9-save-1';
+  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=step9-debug-cleanup-1';
 
 const title = (data,gear) => gear ? gearDef(data,gear).name+(gear.enh ? ` +${gear.enh}`:'') : '未装備';
 const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear), data) ?? uiIcon('gear') : uiIcon('gear');

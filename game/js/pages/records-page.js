@@ -1,17 +1,17 @@
-import { safeStorage } from '../storage.js?v=step7-safe-learning-1';
-import { MATERIAL_PRIORITIES, materialPriority } from '../material-payment.js?v=auto-1';
-import { GameSession } from '../save.js?v=step9-save-1';
-import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=step7-safe-learning-1';
+import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
+import { MATERIAL_PRIORITIES, materialPriority } from '../material-payment.js?v=step9-debug-cleanup-1';
+import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
+import { LearningStore, loadSettings, saveSettings } from '../storage.js?v=step9-debug-cleanup-1';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { learningStatistics } from '../learning-stats.js?v=adventure-learning-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { dayToString } from '../srs.js?v=adventure-learning-1';
 import { DIRECTION } from '../quiz.js?v=quiz-choice-v2';
-import { el, render } from '../dom.js?v=skill-growth-2';
-import { setSceneMusic } from '../battle-music.js?v=regional-battle-1';
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
+import { setSceneMusic } from '../battle-music.js?v=step9-debug-cleanup-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=town-nav-1';
+import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 
 const view = document.getElementById('view');
 const session = new GameSession({storage:safeStorage()});
@@ -56,7 +56,7 @@ async function show() {
   function log() {
     store.refresh();
     settings.newDailyLimit=String(scheduler.dailyNewLimit(loadSettings().newDailyLimit));
-    const stats = learningStatistics(learningCatalog, store, game, scheduler, scheduler.dayOf(now()));
+    const stats = learningStatistics(learningCatalog, store, game, scheduler, scheduler.dayOf(Date.now()));
     const wordsAnswered = stats.days.reduce((sum, row) => sum + row.words, 0);
     const recent = stats.days.slice(0, 14);
     const fact = (label, value) => el('div', {},
@@ -87,7 +87,7 @@ async function show() {
       el('h3', {}, '回答履歴'),
       el('div', { class: 'route-facts' }, [
         ['単語4択', wordsAnswered + '問'],
-        ['今日の新規単語', store.introducedCount(scheduler.dayOf(now())) + ' / ' + settings.newDailyLimit + '語'],
+        ['今日の新規単語', store.introducedCount(scheduler.dayOf(Date.now())) + ' / ' + settings.newDailyLimit + '語'],
       ].map(([label, value]) => fact(label, value))),
       recent.length ? el('ul', { class: 'journal-days' }, recent.map((row) => el('li', {},
         el('span', {}, dayToString(row.day)),

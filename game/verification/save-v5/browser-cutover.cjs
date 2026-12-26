@@ -266,7 +266,10 @@ async function checkMemberNavigation(page) {
       await page.getByRole('tablist',{name:'学習日誌のメニュー'}).waitFor();
       saved=await state();assert.deepEqual(saved.game.studyJournal,studyJournal);
       // The old save viewer must no longer create a real-save mock expedition.
-      await page.goto(base+'/game/save.html');
+      // The town link stays; the menu now opens the ordinary save manager.
+      await page.goto(base+'/game/debug.html');
+      await page.getByRole('link',{name:'セーブの確認・初期化'}).click();
+      await page.waitForURL('**/game/save.html');
       await page.getByRole('link',{name:'町へ',exact:true}).waitFor();
       assert.equal(await page.getByRole('button',{name:/ダンジョンに入る（仮）|戦闘を始める（仮）/}).count(),0);
       const town=await state();

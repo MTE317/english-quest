@@ -1,4 +1,4 @@
-import { el } from '../dom.js?v=skill-growth-2';
+import { el } from '../dom.js?v=step9-debug-cleanup-1';
 
 // 状態異常20種、能力7種の上下、職業の特殊効果1種。素材も表示も32px。
 export const STATUS_ICON_IDS = Object.freeze([
