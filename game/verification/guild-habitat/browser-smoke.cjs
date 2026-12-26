@@ -16,7 +16,7 @@ const grassland = 'map1_grassland';
   const { startRun, startNextBattle } = await import('../../js/dungeon.js');
   const chrome = process.env.CHROMIUM_PATH ? null : require('@sparticuz/chromium').default;
   const data = buildGameData({ ...loadRaw(), materialCraftRecipes: readJson('material_craft_recipes_v2.json'),
-    recipeUnlocks: readJson('recipe_unlocks.json') });
+    recipeUnlocks: readJson('legacy/recipe_unlocks.json') });
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? await chrome.executablePath(),
     args: chrome?.args ?? ['--no-sandbox'] });
   try {

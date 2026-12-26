@@ -198,7 +198,7 @@ async function main() {
   const output = arg('--output', '/tmp/calibrated-balance-patch.json');
   const reportPath = arg('--report', '/tmp/calibration-report.json');
   const data = loadData();
-  const sources = ['sim/balance.mjs', 'sim/party-fixtures.mjs', 'game/js/battle.js', 'data/balance.json', 'data/monsters.csv', 'data/skills.csv', 'data/weapon_types.csv'];
+  const sources = ['sim/balance.mjs', 'sim/party-fixtures.mjs', 'game/js/battle.js', 'data/balance.json', 'data/monsters.csv', 'data/legacy/skills.csv', 'data/weapon_types.csv'];
   const fingerprints = Object.fromEntries(sources.map((name) => [name,
     createHash('sha256').update(readFileSync(new URL(`../${name}`, import.meta.url))).digest('hex')]));
   const results = [];

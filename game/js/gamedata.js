@@ -50,13 +50,13 @@ const EQUIPMENT_TRIAL_FILES = {
 };
 
 // 旧技能は比較用のマスター。全職刷新済みの公開版では取得しない。
-const LEGACY_SKILL_FILES = Object.freeze({ skills: 'skills.csv', skillMigration: 'skill_migration.json', skillRetuning: 'skill_retuning.json', commonTree: 'common_tree.csv' });
-const LEGACY_WORLD_FILES = Object.freeze({ worldRoutes: 'world_routes.json', worldRegion1: 'world_region1.json',
-  dungeons: 'dungeons.csv', dungeonFloors: 'dungeon_floors.csv', dropTables: 'drop_tables.csv' });
-const LEGACY_CALENDAR_FILES = Object.freeze({ seasons: 'seasons.csv' });
-const LEGACY_EQUIPMENT_FILES = Object.freeze({ kokuinSlots: 'kokuin_slots.csv' });
+const LEGACY_SKILL_FILES = Object.freeze({ skills: 'legacy/skills.csv', skillMigration: 'legacy/skill_migration.json', skillRetuning: 'legacy/skill_retuning.json', commonTree: 'legacy/common_tree.csv' });
+const LEGACY_WORLD_FILES = Object.freeze({ worldRoutes: 'legacy/world_routes.json', worldRegion1: 'legacy/world_region1.json',
+  dungeons: 'legacy/dungeons.csv', dungeonFloors: 'legacy/dungeon_floors.csv', dropTables: 'legacy/drop_tables.csv' });
+const LEGACY_CALENDAR_FILES = Object.freeze({ seasons: 'legacy/seasons.csv' });
+const LEGACY_EQUIPMENT_FILES = Object.freeze({ kokuinSlots: 'legacy/kokuin_slots.csv' });
 // 全地域の旧制作を比較する場合のみ。部分地図のGAME_FILES契約には追加しない。
-export const LEGACY_OPTIONAL_EQUIPMENT_FILES = Object.freeze({ recipeUnlocks: 'recipe_unlocks.json' });
+export const LEGACY_OPTIONAL_EQUIPMENT_FILES = Object.freeze({ recipeUnlocks: 'legacy/recipe_unlocks.json' });
 
 const FILES = {
   balance: 'balance.json',
@@ -671,11 +671,11 @@ export const LEGACY_COMPARISON_FILES = Object.freeze({
   ...LEGACY_WORLD_FILES,
   ...LEGACY_CALENDAR_FILES,
   ...LEGACY_EQUIPMENT_FILES,
-  backpack: 'backpack.csv',
-  ranks: 'adventurer_ranks.csv',
-  enchantGrades: 'enchant_grades.csv',
-  quests: 'quests.csv',
-  questTypes: 'quest_types.csv',
+  backpack: 'legacy/backpack.csv',
+  ranks: 'legacy/adventurer_ranks.csv',
+  enchantGrades: 'legacy/enchant_grades.csv',
+  quests: 'legacy/quests.csv',
+  questTypes: 'legacy/quest_types.csv',
 });
 // 公開ロードの必須表と、検証用に追加する旧表を区別する。
 // GAME_FILES は既存比較・生成スクリプトの入力契約として維持する。

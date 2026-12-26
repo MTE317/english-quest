@@ -13,7 +13,7 @@ import { readJson } from './helpers.js';
 const raw = loadRaw();
 raw.balance = { ...raw.balance, loot_refresh:{...raw.balance.loot_refresh,active:false} };
 raw.materialCraftRecipes = readJson('material_craft_recipes_v2.json');
-raw.recipeUnlocks = readJson('recipe_unlocks.json');
+raw.recipeUnlocks = readJson('legacy/recipe_unlocks.json');
 const data = buildGameData(raw);
 // These view models use the same data as the integration build. Opt into the staging flag after build.
 data.balance.loot_refresh = { ...data.balance.loot_refresh, active:true };

@@ -119,7 +119,7 @@ const build=function build(worlds,masterFiles,dropCsv,balance,essences,plan,sha)
 const worlds=Array.from({length:5},(_,i)=>JSON.parse(read('data/world_map'+(i+1)+'.json')));
 const masters=Array.from({length:5},(_,i)=>JSON.parse(read('docs/design/world-enemy-redesign-step3-20261207/enemy-master-map'+(i+1)+'.json')));
 const plan=fs.readFileSync(path.join(here,'section-plan.txt'),'utf8');
-const result=build(worlds,masters,read('data/drop_tables.csv'),JSON.parse(read('data/balance.json')),JSON.parse(read('data/essences.json')),plan,'b82c0f3dedcf1347a52c4eae426dc54efe788542');
+const result=build(worlds,masters,read('data/legacy/drop_tables.csv'),JSON.parse(read('data/balance.json')),JSON.parse(read('data/essences.json')),plan,'b82c0f3dedcf1347a52c4eae426dc54efe788542');
 console.log(JSON.stringify(result.summary,null,2));
 if(result.summary.errors.length)process.exitCode=1;
 if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(result,null,2)+'\n');

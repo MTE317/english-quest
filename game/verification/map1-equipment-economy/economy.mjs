@@ -23,7 +23,7 @@ import { readJson, seededRng } from '../../tests/helpers.js';
 import { loadRaw } from '../monster-materials-v2/supply.mjs';
 
 const raw = loadRaw();
-const data = buildGameData({...raw, materialCraftRecipes:readJson('material_craft_recipes_v2.json'), recipeUnlocks:readJson('recipe_unlocks.json')});
+const data = buildGameData({...raw, materialCraftRecipes:readJson('material_craft_recipes_v2.json'), recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
 const initial = createNewGame(data, defaultPartySpecs(data));
 const fresh = () => structuredClone(initial);
 const journal = readJson('study_rewards.json');

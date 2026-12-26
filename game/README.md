@@ -91,9 +91,9 @@ python3 -m http.server 8000
 
 ### 廃止済み依頼・銀行の整理
 
-`data/quest_chains.csv` は旧ブラウザーのキャッシュに残ったデータローダー向けに、見出しだけの空ファイルとして残す。削除すると旧ローダーの必須読み込みが404となり、町の起動が止まる。現行のマニフェストと `GAME_FILES` には追加しない。セーブ初期化を前提とし、旧連続クエストの進行精算・ギルド依頼の保証金返還・銀行の廃止通知は削除した。公開版は廃止データを生成せず、混入時も旧報酬を加算せずに除去する。旧ランクを直接読み込む比較用 fixture は現行プレイではない。ゲーム保存の初期化実行や学習履歴の削除は行わない。
+`data/quest_chains.csv` は見出しだけの空ファイルだったため削除した。現行クライアントではロード・移行・精算しない。セーブ初期化はプレイヤーが必要に応じて行う。学習履歴は削除しない。
 
-`tests/retired-quests.test.js` で空CSV、新規ゲーム、旧項目の混入、戦闘中再開・復元元・全滅・学習履歴の保護を確認する。
+`tests/retired-quests.test.js` で空CSVの廃止、新規ゲーム、旧項目の混入、戦闘中再開・復元元・全滅・学習履歴の保護を確認する。
 
 ```
 cd game
@@ -110,7 +110,7 @@ node --test tests/*.test.js  # recipes.test.js（171件・制作・戦闘の回�
 
 ### 旧コンテンツ形式（履歴）
 
-現在の闘技場は `arena_job_bosses_v2.json` を使用する。以下のCSVは旧闘技場の比較用で現行の公開条件ではない。
+現在の闘技場は `arena_job_bosses_v2.json` を使用する。以下のCSV（`data/legacy/`）は旧闘技場の比較用で現行の公開条件ではない。
 `rank` が1〜12なら同じ★の冒険者ランク、13ならSランクが必要。
 
 | ファイル | 列 |
@@ -119,9 +119,9 @@ node --test tests/*.test.js  # recipes.test.js（171件・制作・戦闘の回�
 | `arena_battles.csv` | `id,tier_id,battle,enemies`（`battle` は1〜5、`enemies` は `monster_id:Lv|monster_id:Lv`） |
 | `arena_shop.csv` | `id,gear_id,medals` |
 
-旧拡張形式の `data/extra_game_data.json` は公開ローダーからの読み込みを廃止した。ファイルは空のまま旧比較・旧クライアント用に残す。追加コンテンツは現行の地域・装備・技能ごとのマスターと検査処理へ登録し、この旧ファイルに追加しない。教材は `data/learning/v1/` が正本。
+旧拡張形式の `data/extra_game_data.json` は公開ローダーからの読み込み廃止後、空のまま残っていたので削除した。追加コンテンツは現行の地域・装備・技能ごとのマスターと検査処理へ登録し、この旧ファイルに追加しない。教材は `data/learning/v1/` が正本。
 
-旧ランク・旧依頼・宿屋・旧闘技場・旧付与等の表は過去の比較用であり、データ閲覧の `data/manifest.json` には登録しない。 `game/js/gamedata.js` の `PUBLIC_CORE_FILES` は通常起動時の基本マスター、`LEGACY_COMPARISON_FILES` は旧式の比較入力、`GAME_FILES` は従来の検証互換一覧（試遊装備の表も含む）。条件付きで取得する現行追加ファイルは `loadGameData` を参照する。[旧マスター整理](../docs/design/legacy-cleanup-masters-20261219.md)。公開版の全50職刷新後は旧技能マスター・返還表・調整表も取得しない。旧比較のみに `loadGameData({legacySkillFixtures:true})` を指定する。[旧技能整理](../docs/design/legacy-cleanup-skills-20261219.md)。
+旧ランク・旧依頼・宿屋・旧闘技場・旧付与等の表は `data/legacy/` に移した過去の比較用データであり、データ閲覧の `data/manifest.json` には登録しない。 `game/js/gamedata.js` の `PUBLIC_CORE_FILES` は通常起動時の基本マスター、`LEGACY_COMPARISON_FILES` は旧式の比較入力、`GAME_FILES` は従来の検証互換一覧（試遊装備の表も含む）。条件付きで取得する現行追加ファイルは `loadGameData` を参照する。[旧マスター整理](../docs/design/legacy-cleanup-masters-20261219.md)。公開版の全50職刷新後は旧技能マスター・返還表・調整表も取得しない。旧比較のみに `loadGameData({legacySkillFixtures:true})` を指定する。[旧技能整理](../docs/design/legacy-cleanup-skills-20261219.md)。
 
 
 旧13地点・先行7地点の地図マスターは公開版では取得しない。旧版比較は `loadGameData({legacyWorldFixtures:true})` を指定する。[旧地図整理](../docs/design/legacy-cleanup-world-20261219.md)。
@@ -132,7 +132,7 @@ node --test tests/*.test.js  # recipes.test.js（171件・制作・戦闘の回�
 
 ## 戦闘中の保存
 
-戦闘中の出題・回答・取り消しではゲームを保存しない。途中で閉じたり別アプリへ切り替えたりした場合も、再読み込み後は戦闘開始時のHP・MP・道具・敵・出題進行から再開する。学習記録は別途、回答ごとに保存する。勝利・逃走・全滅が確定した時点では結果を保存する。旧版で保存済みの戦闘途中データは、その保存地点から再開し、その後は新しい保存方式を適用する。
+戦闘中の出題・回答・取り消しではゲームを保存しない。途中で閉じたり別アプリへ切り替えたりした場合も、再読み込み後は戦闘開始時のHP・MP・道具・敵・出題進行から再開する。学習記録は別途、回答ごとに保存する。勝利・逃走・全滅が確定した時点では結果を保存する。現行形式に対応しない遠征は移行せず、新規開始を案内する。
 
 ### 廃止済み仮戦闘・訓練の整理
 

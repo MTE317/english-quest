@@ -15,7 +15,7 @@ import { bulkDismantleYield, craft, enchant, reroll } from '../js/workshop.js';
 import { sellPrice } from '../js/town.js';
 import { goldJobUnlockFee, unlockJob } from '../js/temple.js';
 
-const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
+const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 assert.equal(raw.balance.loot_refresh.rarityFirst.enabled,true);
 raw.balance.loot_refresh.active=true;
 const data=buildGameData(raw);

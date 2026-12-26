@@ -8,7 +8,7 @@ import { definitionForInstance } from '../js/individual-equipment.js';
 import { equipmentBaseMultiplier, gearRarity } from '../js/equipment-scaling.js';
 import { AFFIX_V2 } from '../js/affix-rulebook-v2.js';
 
-const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
+const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 const data=buildGameData(raw);
 
 test('刷新の装備は敵分類ごとに1回判定し、通常15%・強敵30%・中ボス60%・ボス賞金首は確定',()=>{

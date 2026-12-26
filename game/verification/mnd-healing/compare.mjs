@@ -8,7 +8,7 @@ import { changeJob } from '../../js/growth.js';
 import { createBattle, makeEnemy, resolvePending, setPending, skillMp } from '../../js/battle.js';
 import { craft } from '../../js/workshop.js';
 
-const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')});
+const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
 data.balance.battle_formulas.ally_rand=[1,1];
 const levels=[1,9,15,22,29,36,43];
 const whiteWeapon=['cr1_staff','cr2_staff','w3_staff_heal','craft_staff_s4','w5_staff_heal','mnd_staff_s6','mnd_staff_s7'];

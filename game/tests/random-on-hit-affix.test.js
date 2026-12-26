@@ -16,7 +16,7 @@ import { enchant, enchantDefinition, reroll } from '../js/workshop.js';
 import { craftAccess } from '../js/craft-access.js';
 import { withCraftFixedEffects } from '../js/individual-equipment.js';
 
-const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
+const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 raw.balance.loot_refresh.active=true;
 const data=buildGameData(raw);
 const beforePublishing={...data,affixV2:{...data.affixV2,onHitStacking:{...data.affixV2.onHitStacking,enabled:false}}};

@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { loadCsv } from '../js/data.js';
+import { existsSync } from 'node:fs';
 import { GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
@@ -32,12 +31,8 @@ function assertClean(game) {
 const rewards = game => structuredClone({gold: game.gold, materials: game.storage.materials,
   gear: game.storage.gear, items: game.items, notices: game.notices});
 
-test('旧ブラウザー用の空CSVは維持するが、現在のゲームローダーとマスターは依頼を持たない', async t => {
-  t.mock.method(globalThis, 'fetch', async url => new Response(await readFile(new URL(url)), { status: 200 }));
-  const result = await loadCsv('quest_chains.csv');
-  assert.deepEqual(result.header, ['id', 'star', 'title', 'steps', 'reward']);
-  assert.deepEqual(result.rows, []);
-  assert.deepEqual(result.errors, []);
+test('廃止済み依頼の空CSVは削除し、現在のローダーとマスターは依頼を持たない', () => {
+  assert.equal(existsSync(new URL('../../data/quest_chains.csv',import.meta.url)),false);
   assert.equal(GAME_FILES.questChains, undefined);
   assert.equal(data.questChains, undefined);
   assert.equal(data.ranks.length, 0);

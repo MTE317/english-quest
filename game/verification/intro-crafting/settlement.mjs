@@ -10,7 +10,7 @@ import { MemoryStorage,readJson } from '../../tests/helpers.js';
 const count=Number(process.argv[2]??120);
 assert.ok(Number.isSafeInteger(count) && count>0);
 const source=readJson('material_craft_recipes_v2.json');
-const recipeUnlocks=readJson('recipe_unlocks.json');
+const recipeUnlocks=readJson('legacy/recipe_unlocks.json');
 const ids=Object.keys(source.introCrafting.recipes).filter(id=>!['katana_t2','whip_t2'].includes(id));
 const commonWeapons=['sword_t2','spear_t2','staff_t2','dagger_t2','bow_t2','tome_t2'];
 const results=[];

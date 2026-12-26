@@ -419,7 +419,7 @@ function dungeonTrials() {
 }
 
 export function generateReport({ smokeOnly = false } = {}) {
-  const sourceFiles = ['data/jobs.csv', 'data/jobs_mid.csv', 'data/jobs_advanced.csv', 'data/skills.csv',
+  const sourceFiles = ['data/jobs.csv', 'data/jobs_mid.csv', 'data/jobs_advanced.csv', 'data/legacy/skills.csv',
     'data/basic_job_rules.json', 'data/balance.json', 'data/weapon_types.csv', 'data/job_weapon_aptitude.csv',
     'game/js/gamedata.js', 'game/js/character.js', 'game/js/growth.js', 'game/js/battle.js', 'game/js/job-combat.js',
     'game/js/game-state.js', 'game/js/dungeon.js', 'game/js/encounter.js', 'game/verification/jobs-master/measure.mjs'];

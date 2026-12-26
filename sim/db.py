@@ -13,7 +13,7 @@ JOB_MASTER = bool(MASTER_RULES)
 
 ELEM = {r["id"]: r["name"] for r in R(f"{D}/elements.csv")}
 ELEM_ID = {v: k for k, v in ELEM.items()}
-SEASON = {r["id"]: r["name"] for r in R(f"{D}/seasons.csv")}
+SEASON = {r["id"]: r["name"] for r in R(f"{D}/legacy/seasons.csv")}
 TYPES = {r["id"]: r["name"] for r in R(f"{D}/monster_types.csv")}
 STATUS = {r["id"]: dict(r, value=f(r["value"]), turns=int(r["turns"]), persists=r["persists_after_battle"] == "1") for r in R(f"{D}/status_effects.csv")}
 STATUS_BY_NAME = {v["name"]: v for v in STATUS.values()}
@@ -97,7 +97,7 @@ def _skill(r, jobname):
         s["st"] = (n, s["st"][1])
     if s["k"] == "passive" and "mod" not in s: s["mod"] = {}
     return s
-SKILLS = [_skill(r, JID[r["job"]]) for r in R(f"{D}/skills.csv") if r["job"] != "common"]
+SKILLS = [_skill(r, JID[r["job"]]) for r in R(f"{D}/legacy/skills.csv") if r["job"] != "common"]
 if not JOB_MASTER and os.path.exists(f"{SEC}/upper_skills.csv"):
     SKILLS += [_skill(r, JID[r["job"]]) for r in R(f"{SEC}/upper_skills.csv")]
 BY_JOB = {}
@@ -118,14 +118,14 @@ for r in R(f"{D}/monsters.csv"):
              boss=r["is_boss"] == "1", mat=(r["material_common"], r["material_rare"]))
     MONSTERS.append(m); MON_BY_ID[r["id"]] = m
 DUNGEONS = {}
-for r in R(f"{D}/dungeons.csv"):
+for r in R(f"{D}/legacy/dungeons.csv"):
     DUNGEONS[r["id"]] = dict(id=r["id"], rank=int(r["rank"]), name=r["name"], days=int(r["days"]), floors=int(r["floors"]), el=int(r["enemy_lv_floor1"]),
                              ilvl=(int(r["item_lv_min"]), int(r["item_lv_max"])), rp=int(r["return_point_floor"]) if r["return_point_floor"] else None,
                              boss=r["boss_id"], income=f(r["income_mul"], 1), emul=f(r.get("enemy_mul") or "", 1), floor_rows=[], drop=None, kind=r.get("kind", "標準"))
-for r in R(f"{D}/dungeon_floors.csv"):
+for r in R(f"{D}/legacy/dungeon_floors.csv"):
     DUNGEONS[r["dungeon_id"]]["floor_rows"].append(dict(floor=int(r["floor"]), lv=int(r["enemy_level"]), battles=int(r["battles"]),
                                                        n=int(r["enemies_per_battle"]), boss=r["last_battle_is_boss"] == "1", rp=r["return_point_after"] == "1"))
-for r in R(f"{D}/drop_tables.csv"):
+for r in R(f"{D}/legacy/drop_tables.csv"):
     DUNGEONS[r["dungeon_id"]]["drop"] = dict(gear=f(r["gear_drop_rate_per_battle"]), mat=f(r["material_rate_per_enemy"]), rare=f(r["rare_material_rate"]),
                                              gold=f(r["gold_share_of_run_income"]), boss_gold=f(r["boss_gold_mul"]), boss_gear=f(r["boss_gear_drop"]))
 BY_RANK = {}
@@ -141,8 +141,8 @@ def pool(did, season):
 ITEMS = {r["name"]: dict(id=r["id"], price=int(r["price"] or 0), rank=int(r["shop_rank"] or 99), effect=r["effect"], value=r["value"], target=r["target"]) for r in R(f"{D}/items.csv")}
 ECON = {int(r["dungeon_rank"]): {k: f(v) for k, v in r.items()} for r in R(f"{D}/economy_by_rank.csv")}
 FAC = {int(r["rank"]): {k: f(v) for k, v in r.items()} for r in R(f"{D}/facility_ranks.csv")}
-INN = {int(r["inn_rank"]): {k: f(v) for k, v in r.items() if k != "description"} for r in R(f"{D}/inn_rooms.csv")}
-ADV = [dict(id=r["id"], title=r["title"], pts=int(r["points_required"]), maxr=int(r["max_dungeon_rank"]), boss=r["needs_boss_clear"] == "1", exam=r.get("needs_exam", "0") == "1", cap=int(r.get("level_cap") or 99), qb=f(r.get("quest_bonus", "")), disc=f(r.get("shop_discount", ""))) for r in R(f"{D}/adventurer_ranks.csv")]
+INN = {int(r["inn_rank"]): {k: f(v) for k, v in r.items() if k != "description"} for r in R(f"{D}/legacy/inn_rooms.csv")}
+ADV = [dict(id=r["id"], title=r["title"], pts=int(r["points_required"]), maxr=int(r["max_dungeon_rank"]), boss=r["needs_boss_clear"] == "1", exam=r.get("needs_exam", "0") == "1", cap=int(r.get("level_cap") or 99), qb=f(r.get("quest_bonus", "")), disc=f(r.get("shop_discount", ""))) for r in R(f"{D}/legacy/adventurer_ranks.csv")]
 RAR = [dict(id=r["id"], name=r["name"], w=f(r["drop_weight_pct"]), n=int(r["random_effects"])) for r in R(f"{D}/rarities.csv")]
 ENH = [f(r["success_rate"]) for r in R(f"{D}/enhance_rates.csv")]
 AFFIX = {}
@@ -157,4 +157,4 @@ for r in UPPER:
     else:
         d_, c = r["unlock_detail"].split(":"); UNLOCKS[r["name"]] = dict(method="発見", mats=[], dungeon=d_, chance=float(c))
 TARGETS = R(f"{D}/targets.csv")
-QUESTS = R(f"{D}/quests.csv")
+QUESTS = R(f"{D}/legacy/quests.csv")

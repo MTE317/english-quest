@@ -12,7 +12,7 @@ import { equipmentEffectRows,equipmentProjection } from '../js/equipment-picker-
 import { changeJob } from '../js/growth.js';
 import { GameSession } from '../js/save.js';
 
-const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')});
+const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
 function gameWithRecipes(){
   const specs=defaultPartySpecs(data);specs[0].job='white_mage';
   const g=createNewGame(data,specs);

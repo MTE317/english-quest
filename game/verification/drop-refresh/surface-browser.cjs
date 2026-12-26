@@ -10,7 +10,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8862';
   const {rollDropRefreshGearSet}=await import('../../js/drop-refresh.js');
   const {GameSession}=await import('../../js/save.js');
   const {SAVE_V4_KEY,SAVE_KEY}=await import('../../js/storage.js');
-  const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
+  const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
   raw.balance.loot_refresh.active=true;
   raw.balance.loot_refresh.rarityFirst.enabled=true;
   const data=buildGameData(raw), g=createNewGame(data,defaultPartySpecs(data));

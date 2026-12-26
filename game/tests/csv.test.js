@@ -53,7 +53,7 @@ test('manifest.json のファイルがすべて読めて、列の数がそろっ
 });
 
 test('skills.csv の effect_json（"" を含む）が JSON として読める', () => {
-  const { rows } = readCsv('skills.csv');
+  const { rows } = readCsv('legacy/skills.csv');
   for (const r of rows) if (r.effect_json) JSON.parse(r.effect_json);
 });
 

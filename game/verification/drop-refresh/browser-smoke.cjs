@@ -15,7 +15,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8788';
   if(override!=null)raw.balance.loot_refresh.rarityFirst.enabled=override==='1';
   const ranked=raw.balance.loot_refresh.rarityFirst.enabled;
   raw.materialCraftRecipes=readJson('material_craft_recipes_v2.json');
-  raw.recipeUnlocks=readJson('recipe_unlocks.json');
+  raw.recipeUnlocks=readJson('legacy/recipe_unlocks.json');
   const data=buildGameData(raw);
   assert.ok(data.items.has('drop_incense_sword_1'),'実装済みの調合アイテムを試験する');
   function fixture(seed) {

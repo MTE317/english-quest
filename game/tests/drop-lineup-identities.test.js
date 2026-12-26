@@ -14,7 +14,7 @@ import { enchant, reroll } from '../js/workshop.js';
 import { equipmentBaseRows, equipmentEffectRows } from '../js/equipment-picker-model.js';
 
 const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),
-  recipeUnlocks:readJson('recipe_unlocks.json')};
+  recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 assert.equal(raw.balance.loot_refresh.publish,true); // Same gate as loadGameData.
 raw.balance.loot_refresh.active=true;
 const data=buildGameData(raw);

@@ -48,7 +48,7 @@ test('保存された戦闘を変更せず、同じ種と乱数で次の抽選�
 test('敵数・出現比率・単独候補・季節の設定ミスを読み込み時に検出',()=>{
  for(const change of [n=>n.counts=[1,9],n=>n.weights.slime=0,n=>n.soloMonsters=['missing'],
   n=>{n.pool=['pollen_bug'];n.weights={pollen_bug:1};},n=>n.pool.push('slime')]){
-  const config=readJson('world_routes.json');change(config.nodes[0]);
+  const config=readJson('legacy/world_routes.json');change(config.nodes[0]);
   assert.throws(()=>installWorldData(realGameData(),config),/出現設定/);
  }
 });

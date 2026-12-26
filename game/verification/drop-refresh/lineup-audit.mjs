@@ -21,7 +21,7 @@ const roleOf=(data,id)=>{
 
 export function buildLineupAuditData() {
   const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),
-    recipeUnlocks:readJson('recipe_unlocks.json')};
+    recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
   raw.balance.loot_refresh.active=true;
   return buildGameData(raw);
 }

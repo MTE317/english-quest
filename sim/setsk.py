@@ -1,5 +1,5 @@
 import csv, json, sys
-P="../data/skills.csv"
+P="../data/legacy/skills.csv"
 def apply(ch):
     rows=list(csv.DictReader(open(P,encoding="utf-8-sig")))
     for r in rows:

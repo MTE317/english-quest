@@ -18,7 +18,7 @@ import { feeTier } from '../legacy-town/legacy-town.mjs';
 import { drawStudyReward, journalStatus, recordStudy } from '../../js/study-journal.js';
 import { chooseAction } from '../../../sim/balance.mjs';
 import { rerollBlockReason } from '../../js/enchantment-roll.js';
-const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
+const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 raw.balance.loot_refresh.active=true;
 raw.balance.loot_refresh.rarityFirst.enabled=true;
 const data=buildGameData(raw);

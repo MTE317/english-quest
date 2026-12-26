@@ -10,7 +10,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8769';
   const {startRun,startNextBattle,afterBattle,returnToTown}=await import('../../js/dungeon.js');
   const {SAVE_V4_KEY,SAVE_KEY}=await import('../../js/storage.js');
   const cfg=readJson('material_craft_recipes_v2.json');
-  const data=buildGameData({...loadRaw(),materialCraftRecipes:cfg,recipeUnlocks:readJson('recipe_unlocks.json')});
+  const data=buildGameData({...loadRaw(),materialCraftRecipes:cfg,recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
   const keys=[SAVE_V4_KEY,SAVE_KEY];
   function fixture(rank='E') {
     const storage=new MemoryStorage(), s=new GameSession({storage});

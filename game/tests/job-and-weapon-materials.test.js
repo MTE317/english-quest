@@ -139,7 +139,7 @@ test('盾は節目でも基本素材が不要で、★1武器は同じ★の基�
 
 test('公開MAP1〜5の通常経路に、納品と★1〜7の武器強化に必要な基本素材がある', () => {
   const current = buildGameData({ ...loadRaw(), materialCraftRecipes: readJson('material_craft_recipes_v2.json'),
-    recipeUnlocks: readJson('recipe_unlocks.json') });
+    recipeUnlocks: readJson('legacy/recipe_unlocks.json') });
   const supply = measureSupply(current);
   const bySeasonAndStar = new Set(supply.flatMap(row => Object.entries(row.supply)
     .filter(([id, count]) => count > 0 && current.monsterMaterialDrops.materials.get(id)?.kind === 'common')

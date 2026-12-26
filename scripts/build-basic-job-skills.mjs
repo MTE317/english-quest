@@ -210,9 +210,9 @@ const rules = {
   stacking:{same_skill:'strongest_refresh',different_skills:'add_to_cap',duration:'target_action_opportunities',skip_consumes_duration:true,application_action_consumes_duration:false,extra_actions:false},
   notes:['MP・AP・容量・ゲージは実装用の仮値。技能効果とLv成長は設計文書を正とする。','奥義専用枠は通常容量0、MP0、ゲージ100消費。正解行動20、敵の直接攻撃被弾5。奥義自体と連鎖効果ではゲージを増やさない。','術装備補助はstaff/tome/instrument/fanの武器Lvと適性のみ。銃等の物理武器威力を一般魔法と回復へ加算しない。'],
 };
-const currentCsv=fs.readFileSync(new URL('../data/skills.csv',import.meta.url),'utf8');
+const currentCsv=fs.readFileSync(new URL('../data/legacy/skills.csv',import.meta.url),'utf8');
 const current=parseCsv(currentCsv).rows;
-const migrationUrl=new URL('../data/skill_migration.json',import.meta.url);
+const migrationUrl=new URL('../data/legacy/skill_migration.json',import.meta.url);
 if(!fs.existsSync(migrationUrl)){
   const retired=current.filter(r=>r.job!=='common'&&!JSON.parse(r.effect_json||'{}').master).map(r=>({id:r.id,job:r.job,name:r.name,ap:Number(r.ap_to_learn),levels:JSON.parse(r.effect_json||'{}').levels??[]}));
   fs.writeFileSync(migrationUrl,JSON.stringify({version:1,retired_skills:retired},null,2)+'\n');
@@ -241,7 +241,7 @@ for(const spec of specs){
 for(const r of current.filter(r=>r.job==='common'||JSON.parse(r.effect_json||'{}').additional||JSON.parse(r.effect_json||'{}').dual_wield_types))rows.push(r);
 const cols=['id','job','path','stage','name','kind','cost','mp','ap_to_learn','is_final','element','effect_json'];
 const cell=v=>{const t=String(v??'');return /[",\n\r]/.test(t)?'"'+t.replaceAll('"','""')+'"':t};
-fs.writeFileSync(new URL('../data/skills.csv',import.meta.url),'\uFEFF'+cols.join(',')+'\n'+rows.map(r=>cols.map(c=>cell(r[c])).join(',')).join('\n')+'\n');
+fs.writeFileSync(new URL('../data/legacy/skills.csv',import.meta.url),'\uFEFF'+cols.join(',')+'\n'+rows.map(r=>cols.map(c=>cell(r[c])).join(',')).join('\n')+'\n');
 const previousRules=JSON.parse(fs.readFileSync(new URL('../data/basic_job_rules.json',import.meta.url),'utf8'));
 if(previousRules.protection)rules.protection=previousRules.protection;
 fs.writeFileSync(new URL('../data/basic_job_rules.json',import.meta.url),JSON.stringify(rules,null,2)+'\n');

@@ -8,7 +8,7 @@ import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
 import { readJson } from './helpers.js';
 
 const raw = {...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),
-  recipeUnlocks:readJson('recipe_unlocks.json')};
+  recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 raw.balance.loot_refresh.active = true;
 const data = buildGameData(raw);
 

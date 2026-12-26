@@ -18,7 +18,7 @@ import { MemoryStorage,readJson,seededRng } from './helpers.js';
 
 const raw=loadRaw();
 const data=buildGameData({...raw,materialCraftRecipes:readJson('material_craft_recipes_v2.json'),
-  recipeUnlocks:readJson('recipe_unlocks.json')});
+  recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
 const base=buildGameData({...raw,monsterMaterialDrops:null});
 const newGame=()=>createNewGame(data,defaultPartySpecs(data));
 const v2={monsterMaterialDropVersion:1};

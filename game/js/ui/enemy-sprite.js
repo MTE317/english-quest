@@ -6,7 +6,6 @@ const sprites = new Map([
     .map(key=>['rare_'+key,new URL('../../assets/enemies/rare_'+key+'.png?v=rare-d-1',import.meta.url).href]),
   ...['map1_old_road_knight', 'map1_highway_fang_goblin', 'map1_field_great_mantis', 'map1_hill_crown_florula']
     .map(id => [id, new URL('../../assets/enemies/'+id+'.png?v=map1-d-1', import.meta.url).href]),
-  ...Array.from({length:5},(_,i)=>['job_trial_'+(i+1),new URL('../../assets/enemies/job_trial_'+(i+1)+'.png',import.meta.url).href]),
   ...Array.from({length:12},(_,i)=>['champion_trial_v1_'+(i+1),new URL('../../assets/enemies/champion_trial_v1_'+(i+1)+'.png?v=style-d-1',import.meta.url).href]),
   ...Array.from({length:5},(_,i)=>['job_trial_v2_'+(i+1),new URL('../../assets/enemies/job_trial_v2_'+(i+1)+'.png',import.meta.url).href]),
   ['slime', new URL('../../assets/enemies/slime.png?v=map1-d-1', import.meta.url).href],
@@ -693,7 +692,7 @@ export function monsterSpriteUrl(monsterId) {
 
 export function enemySpriteUrl(dungeonId, monsterId) {
   if (/^champion_trial_v1_(?:[1-9]|1[0-2])$/.test(monsterId)) return monsterSpriteUrl(monsterId);
-  if (/^job_trial_(?:v2_)?[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
+  if (/^job_trial_v2_[1-5]$/.test(monsterId)) return monsterSpriteUrl(monsterId);
   if (/^map(?:[1-9]|1[0-9]|20)_/.test(dungeonId ?? '')) return monsterSpriteUrl(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }

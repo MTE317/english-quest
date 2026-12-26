@@ -5,7 +5,7 @@ import { craftAccess, craftNeeds } from '../../js/workshop.js';
 import { matchesNeed } from '../../js/town.js';
 import { aptitudeMul } from '../../js/character.js';
 
-const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')});
+const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
 const byRegion=measureSupply(data);
 const rows=[];
 for(let star=1;star<=7;star++){

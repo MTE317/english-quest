@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { battleEnemyArt, enemySpriteUrl, monsterSpriteUrl } from '../js/ui/enemy-sprite.js';
 
-test('闘技場の新ボス5体は専用72px透過画像を持ち、旧敵の参照も保持する', t => {
+test('闘技場の新ボス5体は専用72px透過画像を持ち、廃止済み旧敵の参照は持たない', t => {
   const candidate = JSON.parse(readFileSync(new URL('../../docs/design/job-arena-v2-candidate.json', import.meta.url), 'utf8'));
   const ids = Array.from({length:5}, (_,i) => 'job_trial_v2_'+(i+1));
   assert.deepEqual(candidate.bosses.map(b => b.id), ids);
@@ -32,8 +32,9 @@ test('闘技場の新ボス5体は専用72px透過画像を持ち、旧敵の参
     img.listeners.error();
     assert.equal(wrapper.textContent,'◆');
     const oldId='job_trial_'+(i+1);
-    assert.equal(new URL(enemySpriteUrl(undefined,oldId)).pathname.split('/').at(-1),oldId+'.png');
-    assert.notEqual(enemySpriteUrl(undefined,oldId),url);
+    assert.equal(enemySpriteUrl(undefined,oldId),undefined);
+    assert.equal(monsterSpriteUrl(oldId),undefined);
+    assert.equal(existsSync(new URL('../assets/enemies/'+oldId+'.png',import.meta.url)),false);
   }
   assert.equal(enemySpriteUrl(undefined,'job_trial_v2_6'),undefined);
 });
