@@ -86,3 +86,45 @@ balance parameters are modified by that policy change.
 `campaign-checkpoints.json.gz` contains the synthetic town checkpoints and
 prior JSONL rows, so later validation can resume without injecting progression.
 See `docs/adventure-effects-v4-step5b.md` for exact scope and reproduction.
+
+## STEP5 continuation: reserve / tactics / paid scouting
+
+The main three chains resume the original town saves, rather than reinjecting
+levels/gear. Use `CAMPAIGN_POLICY=baseline|reserve` to compare spending policies;
+reserve protects 3/5 tier-matching mana from enhancements until an expedition
+effect can spend it. `CAMPAIGN_TACTICS=standard|adaptive|prepared|scout` selects
+the original heuristic, native boss preparation/cheap farming, role-aware
+preparation, or paid return-feather scouting. The scout tactic banks actual
+higher-rank gear via the native return procedure, without marking a clear.
+Policy transitions are in the saved log metadata; they are experimental,
+not part of the release gameplay. See the STEP5c report for the caveats.
+
+Extract the newest three real simulated town checkpoints and complete expedition
+logs, with the appropriate accuracy and seed retained:
+
+```sh
+python - <<'PY'
+import gzip, json, pathlib
+b=json.load(gzip.open('game/verification/adventure-v4/campaign-continuation-checkpoints.json.gz','rt'))
+for row in b['cases']:
+    c=row['checkpoint']; k=round(c['accuracy']*100)
+    pathlib.Path(f'/tmp/eq-v4-next-{k}.json').write_text(json.dumps(c))
+    pathlib.Path(f'/tmp/eq-v4-next-{k}.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in row['trips']))
+PY
+CAMPAIGN_POLICY=reserve CAMPAIGN_TACTICS=scout MAX_TRIPS=220 CHECKPOINT=/tmp/eq-v4-next-80.json node game/verification/adventure-v4/campaign.mjs .8 a >> /tmp/eq-v4-next-80.jsonl
+```
+
+Native arena/job probe (fork the input, output to a different file), and
+isolated, non-settling boss comparison:
+
+```sh
+CAMPAIGN_JOB_TARGET=ninja node game/verification/adventure-v4/campaign-job-probe.mjs /tmp/input-town.json /tmp/job-town.json
+node game/verification/adventure-v4/campaign-boss-probe.mjs /tmp/input-town.json map2_windward_trail 2
+```
+
+`campaign-continuation-summary.json` records observed progression and comparisons;
+`campaign-continuation-probes.json.gz` records the independent forks, including
+job/boss probe inputs/results. The first actual paladin change belongs to the
+100% campaign; the second-tier forks and isolated boss draws do not. The old
+affix comparison uses the fixed earned gear rarity/level/IDs/enhancement, not a
+full old-system progression. See docs/adventure-effects-v4-step5c.md.
