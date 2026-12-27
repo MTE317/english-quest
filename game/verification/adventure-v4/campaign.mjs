@@ -3,7 +3,7 @@
 // No level, gear, unlock or material injection. Policy is deterministic and
 // imperfect, not an optimal playthrough. No optional arena/job changes.
 import assert from 'node:assert/strict';
-import {writeFileSync,readFileSync,existsSync} from 'node:fs';
+import {writeFileSync,readFileSync,existsSync,renameSync} from 'node:fs';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {GameSession} from '../../js/save.js';
@@ -12,7 +12,7 @@ import {discoveryCandidates} from '../../js/world-discovery.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,chooseWorldBounty,continueRun,returnToTown,returnItems} from '../../js/dungeon.js';
 import {adventureContextV4,quoteAdventureEffectsV4} from '../../js/adventure-effects-v4.js';
 import {installAdventureRewardsV4} from '../../js/adventure-rewards-v4.js';
-import {gearDef,canEquip,equipFromStorage,computeStats,maxHp,maxMp,equipmentRequiredLevel} from '../../js/character.js';
+import {gearDef,canEquip,equipFromStorage,maxHp,equipmentRequiredLevel} from '../../js/character.js';
 import {jobSkills,learnBlock,learnAndEquipSkill,upgradeSkillBlock,upgradeSkill} from '../../js/growth.js';
 import {enhanceQuote,enhance,dismantle} from '../../js/workshop.js';
 import {buyItem,itemShopStock,sellGear} from '../../js/town.js';
@@ -30,7 +30,7 @@ const accuracy=Number(process.argv[2]??1), seedTag=process.argv[3]??'a';
 const limit=Number(process.env.MAX_TRIPS??220), checkpoint=process.env.CHECKPOINT;
 // Set ADVANCE_POLICY_AFTER to reproduce the exploratory run's initial conservative routing.
 const adaptAt=Number(process.env.ADVANCE_POLICY_AFTER??0);
-assert(accuracy>0&&accuracy<=1&&Number.isInteger(limit));
+assert(accuracy>0&&accuracy<=1&&Number.isInteger(limit)&&limit>0&&Number.isInteger(adaptAt)&&adaptAt>=0);
 class Storage{m=new Map();getItem(k){return this.m.get(k)??null;}setItem(k,v){this.m.set(k,String(v));}removeItem(k){this.m.delete(k);}}
 const session=new GameSession({storage:new Storage(),now:()=>1700000000000});
 let trip=0,losses={},cooldowns={},last={},totals={battles:0,wins:0,defeats:0,retreats:0,clears:0,questions:0,correct:0,lootGold:0,shop:0,enhance:0,effects:0,habitat:0,claims:0,sales:0,gearLoot:0,dismantled:0,enhancements:0,paidEffects:0,materialLoot:{},materialSpend:{},materialDelta:{},itemUse:{},effectCounts:{}};
@@ -177,7 +177,7 @@ function selection(g,node){
  }
  return {chosen,quote};
 }
-function persist(){if(checkpoint)writeFileSync(checkpoint,JSON.stringify({accuracy,seedTag,trip,losses,cooldowns,last,totals,game:session.game}));}
+function persist(){if(checkpoint){const tmp=`${checkpoint}.tmp`;writeFileSync(tmp,JSON.stringify({accuracy,seedTag,trip,losses,cooldowns,last,totals,game:session.game}));renameSync(tmp,checkpoint);}}
 function status(){
  const g=session.game;const reached=Math.max(0,...d.worldRoutes.nodes.filter(n=>g.cleared?.[n.id]>0).map(n=>n.rank));
  return {reached,lvs:g.party.map(m=>m.lv),gold:g.gold,weapon:g.party.map(m=>({star:rank(m.equip.weapon),rarity:m.equip.weapon?.rarity,enh:m.equip.weapon?.enh})),materials:materials(),discovered:g.worldJourney.seen.length,regions:g.worldJourney.stones.length};
@@ -219,9 +219,7 @@ for(;trip<limit;){
   const battle=session.run.battle,bd=worldDataForRun(d,session.run);
   assert(battle);
   const battleSeed=seedFor(seed,battles,battle.enemies.map(e=>e.monsterId).join(','));
-  globalThis.__championMemo=true;
   const result=runBattle(bd,session.game,battle,battleSeed,accuracy,'standard',{maxQuestions:180});
-  globalThis.__championMemo=false;
   q+=result.questions;correct+=result.correct;battles++;maxBattle=Math.max(maxBattle,result.questions);inc('battles',1);inc('questions',result.questions);inc('correct',result.correct);
   for(const [id,n] of Object.entries(result.itemCounts))add(used,id,n);
   if(result.outcome==='timeout'){

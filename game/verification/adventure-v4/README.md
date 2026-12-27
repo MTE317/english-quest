@@ -56,3 +56,33 @@ node game/verification/adventure-v4/summarize.mjs \
   and loot is not paid into the combat fixture; not progression from ★1 to ★12.
 - Status: actual maximum-roll Origin weapon and two accessories, current
   affinity tier and boss rate engine; assumes no competing proc status.
+
+## Natural campaign (STEP5 second phase)
+
+`campaign.mjs` starts a fresh game with the default six jobs, activates V4 only in
+its in-memory data, and calls the native expedition and battle settlement APIs.
+Level, XP, AP, gear, materials, discovery and gold are earned rather than injected.
+The heuristic equips owned legal gear, learns skills, buys supplies, enhances and
+dismantles owned gear, buys affordable guild information, and quotes up to three
+additional effects. Native loss/retreat paths apply. This is a synthetic-answer
+RPG test, not a browser/manual run; it does not play the learning catalog, change
+jobs, use the arena, accept bounties, or represent optimized player decisions.
+
+Fresh run, with a trip budget and a resumable town checkpoint (outside the repo):
+
+```sh
+MAX_TRIPS=220 CHECKPOINT=/tmp/eq-campaign-100.json node game/verification/adventure-v4/campaign.mjs 1 a > /tmp/eq-campaign-100.jsonl
+```
+
+Resume using the same checkpoint, accuracy/seed, and a larger cumulative
+`MAX_TRIPS` (append to JSONL). The watchdog reports unfinished battles as blocked,
+not as losses. `ADVANCE_POLICY_AFTER=N` reproduces the exploratory run's first N
+trips with the initial conservative level-based routing; subsequent trips scout
+visible one-star-higher nodes according to actual party and weapon level. The
+recorded cases changed routing after 39/38/36 expeditions respectively. No game
+balance parameters are modified by that policy change.
+
+`campaign-summary.json` records the observed snapshots; the compressed
+`campaign-checkpoints.json.gz` contains the synthetic town checkpoints and
+prior JSONL rows, so later validation can resume without injecting progression.
+See `docs/adventure-effects-v4-step5b.md` for exact scope and reproduction.
