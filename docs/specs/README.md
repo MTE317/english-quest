@@ -1,6 +1,6 @@
 # English Quest 現行仕様索引
 
-現行仕様の要約と今回の整理範囲は [現行リリース仕様](current-release.md)（STEP9-1の保存整理・STEP9-2の旧画面削除を含む）を参照。現在の取得方式は[戦闘報酬](drop-rewards.md)、神殿の料金は[町と職](town-facilities-11.md)を正本とする。[旧セーブ処理の棚卸し](current-rules-save-audit.md)と[2026-12-08の記録](../verification/current-spec-audit-20261208.md)は時点付きの履歴。
+現行仕様の要約と今回の整理範囲は [現行リリース仕様](current-release.md)（V4の装備厳選・冒険追加効果への切替、STEP9の旧仕様整理を含む）を参照。現在の取得方式は[戦闘報酬](drop-rewards.md)、神殿の料金は[町と職](town-facilities-11.md)を正本とする。[旧セーブ処理の棚卸し](current-rules-save-audit.md)と[2026-12-08の記録](../verification/current-spec-audit-20261208.md)は時点付きの履歴。
 
 ## 現行仕様
 
@@ -11,9 +11,9 @@
 | 1遠征1地点、踏破後の発見と地域解放、戦利品、帰還 | [地域名と遠征画面](dungeon-flow-ui.md) · [旧地図整理](../design/legacy-cleanup-world-20261219.md) |
 | 全20地域の戦闘BGM・音量・ループ・再生位置 | [BGMの仕様と検証](../../game/audio/README.md) ・ [戦闘BGMの選択](dungeon-flow-ui.md#戦闘bgm) |
 | 全滅の損失・町の完全回復・宿屋廃止 | [全滅と町の回復](town-recovery.md) |
-| 調合（10系統・40品） | [調合](alchemy.md) |
-| 戦闘報酬・地点別ドロップと付与傾向・賞金首の固有装備・魔素・探索香 | [ドロップ仕様](drop-rewards.md) · [ダンジョン情報・戦利品図鑑](guild-habitat-information.md) |
-| 0〜6枠、固定効果、再鍛造と魔晶石による等級指定、全・個別再付与、強化、売却 | [装備・工房・エンチャント](equipment-crafting.md) |
+| 冒険追加効果・素材の直接消費・共通3枠 | [V4現行リリース](current-release.md#v4装備厳選と冒険追加効果) · [STEP5d検証](../adventure-effects-v4-step5d.md) |
+| 戦闘報酬・地点別ドロップと付与傾向・賞金首の固有装備・魔素・V4装備探索 | [ドロップ仕様](drop-rewards.md) · [ダンジョン情報・戦利品図鑑](guild-habitat-information.md) |
+| 装備のドロップ時付与・43系統・レアリティ別数値・強化・分解（再付与なし） | [V4現行リリース](current-release.md#v4装備厳選と冒険追加効果) |
 | エッセンスの段階、入手・交換・用途 | [素材とエッセンス](../essence-materials.md) |
 | 分解、強化石の還元と魔晶石の追加抽選 | [装備分解](stone-fragments.md) |
 | 精神力と回復・回復装備 | [MNDと回復](mnd-healing.md) |
@@ -34,6 +34,8 @@
 画面や金額が変わるPRでは該当する主ページを更新する。数値表はリンクした `data/`、その数値を実際に使う処理は `game/js/`、実行例は `game/tests/` と `game/verification/` を確認する。CSVには旧版・移行用の列が残る場合があるので、参照元だけで現行仕様とは判定しない。
 
 ## 設計案と履歴
+
+- **V4以前（履歴）**：[旧調合](alchemy.md)・[旧再付与・移植](equipment-crafting.md)。V4の現行仕様より優先しない。
 
 - [旧実装整理台帳](../design/legacy-retirement-audit-20261219.md) · [第4弾：旧容量・仕様書整理](../design/legacy-cleanup-backpack-20261219.md) · [第5弾：公開・旧比較マスターの分離](../design/legacy-cleanup-masters-20261219.md)
 

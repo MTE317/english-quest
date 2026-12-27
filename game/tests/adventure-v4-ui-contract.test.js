@@ -12,6 +12,7 @@ import {RETIRED_ADVENTURE_MATERIALS_V4,STAR_LUCK_MATERIALS} from '../js/adventur
 // Exercise the real loader (not an already-loaded master modified after validation).
 const previousFetch=globalThis.fetch;
 globalThis.fetch=async url=>{
+  assert.ok(!String(url).endsWith('/alchemy_recipes.csv'),'V4 must not fetch retired recipes');
   let text=await readFile(new URL(url),'utf8');
   if(String(url).endsWith('/balance.json')){
     const json=JSON.parse(text.replace(/^\uFEFF/,''));
@@ -28,6 +29,10 @@ test('active loader retires all seven materials, all old alchemy products and cr
   for(const id of RETIRED_ADVENTURE_MATERIALS_V4)assert.equal(data.materials.has(id),false,id);
   for(const row of STAR_LUCK_MATERIALS)assert.equal(data.materials.get(row.id).name,row.name);
   assert.equal(data.alchemyRecipes.length,0);
+  assert.equal(data.balance.alchemy_v2.enabled,false);
+  assert.notEqual(data.alchemyConsolidated,true);
+  assert.equal(data.items.get('return_feather').price,5000);
+  assert.equal(fresh().items.return_feather,1);
   assert.ok([...data.items.values()].every(row=>!row.alchemyV2&&!row.dropIncense&&row.effect!=='bounty_lure'));
   const game=fresh();assert.equal(game.adventureDesignVersion,4);
   const old=structuredClone(game);delete old.adventureDesignVersion;

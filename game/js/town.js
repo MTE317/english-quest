@@ -1,3 +1,4 @@
+import { affixV4Active } from './affix-design-v4.js';
 import { roundGold, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 // 町の基本：暦・各施設・取引。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
@@ -31,10 +32,10 @@ export function calendarOf(data, day) {
 /** 道具屋の品ぞろえ：販売元が店の全商品。現行の帰還の羽は5,000Gで販売。 */
 export function itemShopStock(data, game) {
   return [...data.items.values()].filter((it) => it.source === '店' && it.price > 0
-    && (data.worldRoutes?.version !== 2 || it.effect !== 'return_town' || data.alchemyConsolidated))
+    && (data.worldRoutes?.version !== 2 || it.effect !== 'return_town' || data.alchemyConsolidated || affixV4Active(data)))
     .map((it) => ({ item: it, price: roundGold(data, it.price) }));
 }
-export const unlimitedShopItem = (data,id) => data.alchemyConsolidated===true && id==='return_feather';
+export const unlimitedShopItem = (data,id) => (affixV4Active(data)||data.alchemyConsolidated===true) && id==='return_feather';
 export function buyItem(data, game, itemId, count = 1) {
   if(!Number.isSafeInteger(count)||count<1)throw Error('購入数が不正です');
   const e = itemShopStock(data, game).find((x) => x.item.id === itemId);

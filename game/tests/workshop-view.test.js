@@ -5,7 +5,8 @@ import { readFile } from 'node:fs/promises';
 import { itemShopWithWorkbench, workshopView } from '../verification/legacy-adventure-v3/facility-view.js';
 import { itemShopWithWorkbench as currentShop, workshopView as currentWorkshop } from '../js/ui/facility-view.js';
 import { realGameData, MemoryStorage } from './helpers.js';
-import { loadGameData } from '../js/gamedata.js';
+// Independent public loader instance; the historical fixture loader caches V3.
+import { loadGameData } from '../js/gamedata.js?profile=adventure-v4-workshop';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';

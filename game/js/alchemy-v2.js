@@ -63,7 +63,6 @@ export function retireAlchemyProducts(data){
  data.alchemyRecipes=[];
  data.materialAlchemyRecipes={};
  installReturnFeather(data);
- data.alchemyConsolidated=true;
  return data;
 }
 function installReturnFeather(data){

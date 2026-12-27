@@ -1,3 +1,4 @@
+import { affixV4Active } from '../affix-design-v4.js';
 import { openSkillDetails } from './skill-details.js?v=step9-debug-cleanup-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
@@ -795,7 +796,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const isUltimate = sub === 'ultimate';
       const skillEntries = isUltimate ? opts.ultimates : opts.skills;
       const choices = isItem
-        ? opts.items.filter(({item,reason})=>!data.balance?.alchemy_v2?.enabled||(!reason&&(selectedItemCategory==='all'||battleItemCategory(item)===selectedItemCategory))).map(({ item, count, reason }) => listChoice(item.name, `×${count}`, reason || (item.alchemyV2&&['alchemy_buff','alchemy_debuff'].includes(item.effect)&&!playerSupport(b)?item.description.replace(/付与巡＋\d+巡/,'4行動'):item.description),
+        ? opts.items.filter(({item,reason})=>!(affixV4Active(data)||data.balance?.alchemy_v2?.enabled)||(!reason&&(selectedItemCategory==='all'||battleItemCategory(item)===selectedItemCategory))).map(({ item, count, reason }) => listChoice(item.name, `×${count}`, reason || (item.alchemyV2&&['alchemy_buff','alchemy_debuff'].includes(item.effect)&&!playerSupport(b)?item.description.replace(/付与巡＋\d+巡/,'4行動'):item.description),
           () => choose({ type: 'item', itemId: item.id }), reason, itemIcon(item)))
         : skillEntries.map(entry => {
           const skill = effectiveSkill(data, member, entry.skill);
@@ -812,7 +813,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const empty = isItem ? '道具を持っていません。' : isUltimate ? '奥義を装備していません。' : '使えるスキルがありません。';
       showPanel(isItem ? '道具' : isUltimate ? '奥義' : 'スキル', [
         notice,
-        ...(isItem&&data.balance?.alchemy_v2?.enabled?[el('div',{class:'row'},(data.alchemyConsolidated?[['all','すべて'],['heal','回復'],['other','その他']]:[['all','すべて'],['heal','回復'],['buff','強化'],['attack','攻撃'],['debuff','弱体'],['other','その他']]).map(([id,label])=>el('button',{type:'button','aria-pressed':String(selectedItemCategory===id),onclick:()=>{selectedItemCategory=id;showCommand('item');}},label)))]:[]),
+        ...(isItem&&(affixV4Active(data)||data.balance?.alchemy_v2?.enabled)?[el('div',{class:'row'},((affixV4Active(data)||data.alchemyConsolidated)?[['all','すべて'],['heal','回復'],['other','その他']]:[['all','すべて'],['heal','回復'],['buff','強化'],['attack','攻撃'],['debuff','弱体'],['other','その他']]).map(([id,label])=>el('button',{type:'button','aria-pressed':String(selectedItemCategory===id),onclick:()=>{selectedItemCategory=id;showCommand('item');}},label)))]:[]),
         choices.length
           ? el('div', { class: 'battle-action-list' }, choices)
           : el('p', { class: 'battle-notice' }, empty),

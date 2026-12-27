@@ -72,7 +72,15 @@ const root=path.resolve(__dirname,'..'),base='http://english-quest.test';
    assert.equal(result.game.gold,before.game.gold-result.run.expeditionFee-result.run.adventurePaidV4.gold);
    for(const [id,n] of Object.entries(result.run.adventurePaidV4.materials))assert.equal(result.game.storage.materials[id]??0,before.game.storage.materials[id]-n);
    assert.deepEqual(result.game.items,before.game.items);
-   await page.reload();
+   // Departure automatically starts the first battle. Use a deterministic
+   // between-battle checkpoint to exercise the field payment contract separately.
+   await page.goto(base+'/fixture');
+   await page.evaluate(async()=>{
+    const {GameSession}=await import('/game/js/save.js');
+    const s=new GameSession();
+    s.updateRun(r=>{delete r.battle;r.state='ready';r.battlesDone=1;r.battleIndex=1;});
+   });
+   await page.goto(base+'/game/dungeon.html');
    await page.getByRole('button',{name:'追加効果',exact:true}).waitFor();
    await page.getByRole('button',{name:'追加効果',exact:true}).click();
    await page.getByRole('button',{name:'枠3：未設定'}).click();

@@ -70,7 +70,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     ...(data.introCrafting && !data.currentEquipmentOnly ? { introRecipeGeneration: 1 } : {}),
     ...(data.monsterMaterialDrops && !arenaJobsActive(data) ? { rankJobOfferingVersion: JOB_OFFERING_VERSION } : {}),
   };
-  if(data.balance?.alchemy_v2?.enabled)game.items.return_feather=1;
+  if(affixV4Active(data)||data.balance?.alchemy_v2?.enabled)game.items.return_feather=1;
   else if (data.worldRoutes?.version === 2 && data.worldRoutes.layout !== 'map1') delete game.items.return_feather;
   game.party = partySpecs.map((spec, i) => createMember(data, game, spec, i));
   if (data.basicJobRules) {
@@ -160,7 +160,7 @@ function assertGameProgress(data, game, run) {
       }
       if(affixV4Active(data)&&state.adventureDesignVersion!==4)throw Error('新しい装備厳選方式ではセーブの初期化が必要です。セーブ管理から初期化してください。');
       const last = state.worldJourney?.lastDeparture;
-      if (data.alchemyConsolidated && (Object.keys(state.items ?? {}).some(id => !data.items.has(id))
+      if ((affixV4Active(data)||data.alchemyConsolidated) && (Object.keys(state.items ?? {}).some(id => !data.items.has(id))
           || (last && !last.slots && (Object.keys(last.alchemy ?? {}).length || Object.keys(last.resistance ?? {}).length)))) {
         throw Error('廃止された道具・お香の設定があります。セーブ管理から初期化してください。');
       }
