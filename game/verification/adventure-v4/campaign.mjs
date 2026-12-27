@@ -24,7 +24,7 @@ import {habitatRewardState,claimHabitatReward} from '../../js/guild-habitat-rewa
 import {RARITY_FIRST_IDS} from '../../js/rarity-first.js';
 import {runBattle,seedFor,useInterBattleItems,emptyCost} from '../difficulty-step5/replay-combat.mjs';
 import {rngFor,prepareNextBattle} from '../../../sim/balance.mjs';
-const d=await loadLiveData();
+const d=await loadLiveData({adventureV4:false});
 d.balance.loot_refresh.adventureV4={enabled:true};
 installAdventureRewardsV4(d);
 const accuracy=Number(process.argv[2]??1), seedTag=process.argv[3]??'a';
@@ -38,7 +38,22 @@ const tactics=process.env.CAMPAIGN_TACTICS??'standard';
 assert(['baseline','reserve'].includes(policy)&&['standard','adaptive','prepared','scout'].includes(tactics));
 const prepared=['prepared','scout'].includes(tactics);
 const scout=tactics==='scout';
+// Optional repeated scouting until the next-star weapon coverage is adequate.
+// Default one trip retains the earlier verification policy.
+const scoutLimit=Number(process.env.CAMPAIGN_SCOUT_LIMIT??1);
+assert(Number.isSafeInteger(scoutLimit)&&scoutLimit>=1&&scoutLimit<=8);
+const needsScout=(g,star)=>scout&&(totals.scoutsByStar?.[star]??0)<scoutLimit&&
+  (scoutLimit===1||g.party.filter(m=>rank(m.equip.weapon)>=star).length<5);
 const advancedTactics=tactics!=='standard';
+// Stock-only faster heuristic for the long-running progression check. Prefer
+// a farm at the highest cleared star, postpone advancing until its gear can
+// be equipped, and avoid spending on low-value farming expeditions.
+const progression=process.env.CAMPAIGN_PROGRESSION==='1';
+const recommendationEvery=Number(process.env.CAMPAIGN_RECOMMEND_EVERY??1);
+const earlyAdvanceMargin=Number(process.env.CAMPAIGN_EARLY_ADVANCE_MARGIN??0);
+const repeatClearedRank=process.env.CAMPAIGN_REPEAT_CLEARED_RANK==='1';
+assert(Number.isSafeInteger(earlyAdvanceMargin)&&earlyAdvanceMargin>=0&&earlyAdvanceMargin<=5);
+assert(Number.isSafeInteger(recommendationEvery)&&recommendationEvery>=1);
 const manaBands=[[1,2],[3,4],[5,8],[9,12]];
 function preservesAdventureMana(g,star,payment){
  const band=adventureBand(star),[lo,hi]=manaBands[band],reserve=band===0?3:5;
@@ -82,7 +97,7 @@ function score(m,slot,gear){
  return value+bonus;
 }
 function equip(g){
- if(prepared){
+ if(prepared&&trip%recommendationEvery===0){
   const maxClear=Math.max(1,...d.worldRoutes.nodes.filter(n=>g.cleared?.[n.id]>0).map(n=>n.rank));
   const targetStar=Math.min(12,maxClear+1);
   const armorWeight=m=>['body','head','arm'].reduce((n,slot)=>n+rank(m.equip[slot])*(slot==='body'?3:1),0);
@@ -168,7 +183,13 @@ function siteChoice(g){
  const level=Math.min(...g.party.map(m=>m.lv)),avg=g.party.reduce((n,m)=>n+m.lv,0)/g.party.length;
  const equippedMin=Math.min(...g.party.map(m=>rank(m.equip.weapon)));
  const maxClear=Math.max(0,...accessible.filter(x=>g.cleared?.[x.node.id]>0).map(x=>x.node.rank));
- const rankCap=Math.max(1,Math.min(12,trip<adaptAt?Math.floor(level/10)+1:12,maxClear+1,equippedMin+1));
+ const weaponRanks=g.party.map(m=>rank(m.equip.weapon)).sort((a,b)=>a-b);
+ const naturalRankCap=Math.max(1,Math.min(12,trip<adaptAt?Math.floor(level/10)+1:12,maxClear+1,
+  (progression?weaponRanks[1]:equippedMin)+1,progression?Math.floor((level+(weaponRanks[1]>=maxClear?earlyAdvanceMargin:0))/10)+1:12));
+ // A previously cleared rank is legitimate repeatable content. Do not stall
+ // below its equipment requirement solely because the party has not equipped
+ // its dropped gear yet. The one-star weapon limit still applies.
+ const rankCap=repeatClearedRank?Math.max(naturalRankCap,Math.min(maxClear,weaponRanks[1]+1)):naturalRankCap;
  const eligible=accessible.filter(({node})=>node.rank<=rankCap);
  assert(eligible.length);
  const viable=eligible.filter(({node})=>node.level<=avg+3&&!(cooldowns[node.id]>trip));
@@ -178,8 +199,9 @@ function siteChoice(g){
   // Rebuild a small reserve on a known successful route after expensive
   // defeats, rather than repeatedly attempting frontier bosses while broke.
   const affordableFarm=eligible.filter(x=>(g.cleared?.[x.node.id]??0)>0&&!(cooldowns[x.node.id]>trip));
-  const threshold=scout&&!(totals.scoutsByStar?.[maxClear+1])?Math.max(9500,(maxClear+1)*2300):prepared?Math.max(5000,(maxClear+1)*2300):Math.max(2800,maxClear*1300);
+  const threshold=needsScout(g,maxClear+1)?Math.max(9500,(maxClear+1)*2300):prepared?Math.max(5000,(maxClear+1)*2300):Math.max(2800,maxClear*1300);
   if(g.gold<threshold&&affordableFarm.length)candidates=affordableFarm;
+  else if(progression&&rankCap<=maxClear&&affordableFarm.length)candidates=affordableFarm;
   else if(scout&&g.gold>=threshold){
    // Once the budget is ready, actually attempt the next visible rank.
    // Otherwise the long frontier penalty can trap the policy in safe farms.
@@ -200,10 +222,22 @@ function siteChoice(g){
    -(prepared?node.battles*32+Object.keys(node.fixedBattles??{}).length*38:0)
    -powerPenalty-Math.min(6,defeated)*(advancedTactics?55:12)-(last[node.id]===trip-1?8:0)-(boss&&!frontier&&!fresh?45:0);
  };
+ if(progression&&candidates.some(x=>g.cleared?.[x.node.id]>0)&&
+  !candidates.some(x=>x.node.rank>maxClear)){
+  const known=candidates.filter(x=>g.cleared?.[x.node.id]>0);
+  // Keep exploring uncompleted frontier nodes if an actual discovery is
+  // needed, rather than trapping play in a previously cleared side route.
+  const frontier=candidates.filter(({node})=>!(g.cleared?.[node.id]>0)&&
+   discoveryCandidates(d,g,node,{bossDefeated:true}).some(c=>c.conditions&&(c.kind==='main'||c.kind==='region')));
+  if(rankCap>maxClear&&frontier.length&&g.gold>=Math.max(7000,maxClear*2300))candidates=frontier;
+  else if(known.length){const top=Math.max(...known.map(x=>x.node.rank));candidates=known.filter(x=>x.node.rank===top);}
+ }
  return candidates.sort((a,b)=>points(b)-points(a)||(trip<adaptAt?a.node.level-b.node.level:b.node.level-a.node.level)||a.node.id.localeCompare(b.node.id))[0];
 }
 function selection(g,node){
  const ctx=adventureContextV4(d,g,node.id), desired=[];
+ if(progression&&g.cleared?.[node.id]>0&&g.gold<Math.max(12000,node.rank*2800))
+  return {chosen:[],quote:quoteAdventureEffectsV4(g,ctx,[])};
  const weakest=[...g.party].sort((a,b)=>score(a,'weapon',a.equip.weapon)-score(b,'weapon',b.equip.weapon)||a.lv-b.lv)[0],kind=preferredKind[weakest.job];
  const tough=!(g.cleared?.[node.id]>0)&&(node.level>=Math.min(...g.party.map(m=>m.lv))||losses[node.id]>0);
  if(tough)desired.push({key:'offense',target:'physical'});
@@ -256,7 +290,7 @@ for(;trip<limit;){
  const {stone,node}=siteChoice(g);const star=node.rank;
  clearBag(g,star,rng);
  const clearedStar=Math.max(0,...d.worldRoutes.nodes.filter(n=>g.cleared?.[n.id]>0).map(n=>n.rank));
- let scoutPlan=scout&&star>clearedStar&&!(totals.scoutsByStar?.[star]);
+ let scoutPlan=star>clearedStar&&needsScout(g,star);
  if(scoutPlan&&!(g.items.return_feather>0)){
   const price=itemShopStock(d,g).find(x=>x.item.id==='return_feather')?.price;
   if(!price||g.gold-price<2500)scoutPlan=false;
@@ -279,7 +313,7 @@ for(;trip<limit;){
   if(session.run.state==='bounty_choice'){chooseWorldBounty(d,session,'skip',session.run.bountyEncounter.instanceId);continue;}
   assert.equal(session.run.state,'ready');
   // A planned scouting expedition legitimately banks earned higher-star gear
-  // before a frontier boss using a purchased return feather. One per star;
+  // before a frontier boss using a purchased return feather. Bounded per star;
   // do not label this as a clear or grant any unlock.
   if(scoutPlan&&!session.run.battle&&won>=2&&
     session.run.backpack?.gear?.some(item=>rank(item)>=star)&&returnItems(d,session.game,session.run).includes('return_feather')){
@@ -329,7 +363,7 @@ for(;trip<limit;){
  const matDelta=diff(firstMat,materials());for(const [id,n] of Object.entries(matDelta))add(totals.materialDelta,id,n);
  trip++;
  const s=status();
- console.log(JSON.stringify({type:'trip',trip,accuracy,policy,tactics,site:node.id,star,outcome,q,correct,battles,won,maxBattle,lootGold,spentEffects:quote.gold+fieldGold,fieldGold,effects:[...chosen.map(e=>e.key),...(fieldGold?['offense_refresh']:[])],...(advancedTactics?{diagnostics}:{}),goldDelta:s.gold-firstGold,itemUse:used,materialDelta:matDelta,...s}));
+ console.log(JSON.stringify({type:'trip',trip,accuracy,policy,tactics,progression,recommendationEvery,earlyAdvanceMargin,repeatClearedRank,site:node.id,star,outcome,q,correct,battles,won,maxBattle,lootGold,spentEffects:quote.gold+fieldGold,fieldGold,effects:[...chosen.map(e=>e.key),...(fieldGold?['offense_refresh']:[])],...(advancedTactics?{diagnostics}:{}),goldDelta:s.gold-firstGold,itemUse:used,materialDelta:matDelta,...s}));
  persist();
  if(s.reached===12)break;
 }

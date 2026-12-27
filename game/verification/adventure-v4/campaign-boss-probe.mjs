@@ -24,7 +24,7 @@ import {rngFor} from '../../../sim/balance.mjs';
 
 const [file,site='map2_windward_trail',drawCount='2']=process.argv.slice(2);
 const saved=JSON.parse(readFileSync(file,'utf8'));
-const old=liveStats(await loadLiveData()),v4=liveStats(await loadLiveData());
+const old=liveStats(await loadLiveData({adventureV4:false})),v4=liveStats(await loadLiveData({adventureV4:false}));
 v4.balance.loot_refresh.adventureV4={enabled:true};installAdventureRewardsV4(v4);
 const node=old.worldRoutes.nodes.find(n=>n.id===site);assert(node);
 const draws=Number(drawCount),row=formations(old,node,1,917).boss[0];assert(row,'boss formation missing');

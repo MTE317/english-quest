@@ -21,7 +21,7 @@ import {rngFor,prepareNextBattle} from '../../../sim/balance.mjs';
 import {gainAp} from '../../js/ap.js';
 import {makeEncounter} from '../../js/encounter.js';
 import {recordExpeditionBossXpWins} from '../../js/expedition-experience.js';
-const old=liveStats(await loadLiveData()), v4=liveStats(await loadLiveData());
+const old=liveStats(await loadLiveData({adventureV4:false})), v4=liveStats(await loadLiveData({adventureV4:false}));
 v4.balance.loot_refresh.adventureV4={enabled:true};installAdventureRewardsV4(v4);
 spec.jobs=defaultPartySpecs(old).map(m=>m.job);
 const cfg={S1:{stage:1,rarities:[[0,100]],enh:[0],useful:0},S2:{stage:2,rarities:[[2,100]],enh:[3],useful:.7},S3:{stage:3,rarities:[[3,70],[4,30]],enh:[5],useful:1}};

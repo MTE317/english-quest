@@ -8,7 +8,7 @@ import {installAdventureRewardsV4} from '../../js/adventure-rewards-v4.js';
 import {challengeJobArena,affordableJobChange,nextArenaTier} from './campaign-jobs.mjs';
 import {seedFor} from '../difficulty-step5/replay-combat.mjs';
 const [input,output]=process.argv.slice(2);assert(input&&output&&input!==output);
-const saved=JSON.parse(readFileSync(input,'utf8')),data=await loadLiveData();
+const saved=JSON.parse(readFileSync(input,'utf8')),data=await loadLiveData({adventureV4:false});
 data.balance.loot_refresh.adventureV4={enabled:true};installAdventureRewardsV4(data);
 class Storage{m=new Map();getItem(k){return this.m.get(k)??null;}setItem(k,v){this.m.set(k,String(v));}removeItem(k){this.m.delete(k);}}
 const session=new GameSession({storage:new Storage(),now:()=>1700000000000});session.startNew(saved.game);

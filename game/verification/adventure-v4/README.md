@@ -128,3 +128,39 @@ job/boss probe inputs/results. The first actual paladin change belongs to the
 100% campaign; the second-tier forks and isolated boss draws do not. The old
 affix comparison uses the fixed earned gear rarity/level/IDs/enhancement, not a
 full old-system progression. See docs/adventure-effects-v4-step5c.md.
+
+## STEP5d controlled full-expedition comparison / earned continuation
+
+The full expedition rows use fixed star-specific S2/S3 fixtures and actually
+buy supplies and settle all loot. No simulated results replace an organic
+campaign. Run from the root:
+
+```sh
+for s in '1 4 7 10' '2 5 8 11' '3 6 9 12'; do
+  node game/verification/adventure-v4/stage-expedition.mjs $s
+done
+STAGE_SEED=b STAGE_MODES=old:90,new:90,support:90 node game/verification/adventure-v4/stage-expedition.mjs 4 5 6 8 9 10 12
+STAGE_GEAR=3 STAGE_MODES=new:90,support:100 node game/verification/adventure-v4/stage-expedition.mjs 4 5 6 8 9 10 12
+node game/verification/adventure-v4/affix-stat-probe.mjs 1 4 5 6 9 12
+```
+
+The rejected 2x lower-rarity stat fallback weight is recorded in
+`rejected-core-weight.patch` and its sampled result logs only. It is not
+a gameplay change. Compare with the matching original S2 seed/accuracy.
+The verifier explicitly forces V3 for comparison data before enabling V4
+in memory, so both modes are reproducible even when the release flag is on.
+
+Resume from settled town checkpoints in campaign-final-checkpoints.json.gz
+using the same extraction snippet above (replace the archive name). Latest
+test-only policy:
+
+```sh
+CAMPAIGN_POLICY=reserve CAMPAIGN_TACTICS=scout CAMPAIGN_SCOUT_LIMIT=4 \
+CAMPAIGN_PROGRESSION=1 CAMPAIGN_RECOMMEND_EVERY=8 \
+CAMPAIGN_EARLY_ADVANCE_MARGIN=5 CAMPAIGN_REPEAT_CLEARED_RANK=1 \
+MAX_TRIPS=600 CHECKPOINT=/tmp/eq-v4-next-80.json \
+node game/verification/adventure-v4/campaign.mjs .8 a >> /tmp/eq-v4-next-80.jsonl
+```
+
+The latest snapshot is **not** ★12 earned progression. See
+`docs/adventure-effects-v4-step5d.md` for the outstanding release gate.

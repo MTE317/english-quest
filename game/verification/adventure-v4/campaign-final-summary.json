@@ -1,0 +1,980 @@
+[
+  {
+    "accuracy": 1,
+    "trip": 242,
+    "reached": 5,
+    "levels": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+    ],
+    "gold": 499440,
+    "weapons": [
+      {
+        "star": 5,
+        "rarity": "legendary",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "artifact",
+        "enh": 2
+      },
+      {
+        "star": 5,
+        "rarity": "epic",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "epic",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "artifact",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "epic",
+        "enh": 0
+      }
+    ],
+    "materials": {
+      "essence_v2_thunder_1": 21,
+      "essence_v2_wing_bug_1": 7,
+      "essence_v2_life_1": 45,
+      "essence_v2_fire_1": 3,
+      "essence_v2_humanoid_demon_1": 18,
+      "essence_v2_ice_1": 9,
+      "essence_v2_beast_dragon_1": 8,
+      "essence_v2_wind_1": 11,
+      "essence_v2_machine_1": 26,
+      "essence_v2_water_2": 1,
+      "essence_v2_water_1": 3,
+      "essence_v2_soul_1": 1,
+      "essence_v2_spirit_1": 18,
+      "essence_v2_earth_1": 3,
+      "essence_v2_wing_bug_2": 109,
+      "essence_v2_machine_2": 2,
+      "star_luck_crystal_1": 17,
+      "essence_v2_ice_2": 52,
+      "enhancement_stone_star_4": 1246,
+      "essence_v2_beast_dragon_2": 55,
+      "enhancement_stone_star_1": 14,
+      "essence_v2_machine_3": 6,
+      "essence_v2_wing_bug_3": 2,
+      "essence_v2_soul_3": 6,
+      "enhancement_stone_star_5": 168,
+      "star_luck_crystal_3": 3,
+      "essence_v2_ice_3": 6,
+      "enhancement_stone_star_2": 119,
+      "mana_star_4": 1,
+      "star_luck_crystal_2": 7,
+      "enhancement_stone_star_3": 96,
+      "essence_v2_wind_3": 3,
+      "essence_v2_light_3": 3,
+      "enhancement_stone_star_6": 8,
+      "mana_star_6": 2
+    },
+    "totals": {
+      "battles": 878,
+      "wins": 844,
+      "defeats": 34,
+      "retreats": 18,
+      "clears": 190,
+      "questions": 7315,
+      "correct": 7315,
+      "lootGold": 1416340,
+      "shop": 451750,
+      "enhance": 164050,
+      "effects": 182160,
+      "habitat": 34400,
+      "claims": 6000,
+      "sales": 4570,
+      "gearLoot": 2489,
+      "dismantled": 2167,
+      "enhancements": 469,
+      "paidEffects": 240,
+      "materialLoot": {
+        "mana_star_1": 135,
+        "essence_v2_thunder_1": 22,
+        "essence_v2_wing_bug_1": 14,
+        "essence_v2_life_1": 48,
+        "essence_v2_fire_1": 3,
+        "star_luck_crystal_1": 57,
+        "essence_v2_humanoid_demon_1": 18,
+        "essence_v2_ice_1": 9,
+        "essence_v2_beast_dragon_1": 16,
+        "essence_v2_dark_1": 1,
+        "essence_v2_wind_1": 22,
+        "mana_star_2": 171,
+        "essence_v2_machine_1": 27,
+        "mana_star_3": 161,
+        "essence_v2_water_2": 2,
+        "essence_v2_beast_dragon_2": 84,
+        "essence_v2_wind_2": 3,
+        "essence_v2_water_1": 3,
+        "essence_v2_soul_1": 2,
+        "essence_v2_spirit_1": 18,
+        "star_luck_crystal_2": 46,
+        "essence_v2_wing_bug_2": 115,
+        "essence_v2_earth_1": 3,
+        "essence_v2_spirit_2": 16,
+        "essence_v2_machine_2": 4,
+        "mana_star_4": 179,
+        "essence_v2_ice_2": 52,
+        "mana_star_5": 48,
+        "essence_v2_machine_3": 8,
+        "essence_v2_wing_bug_3": 7,
+        "essence_v2_soul_3": 6,
+        "star_luck_crystal_3": 10,
+        "essence_v2_ice_3": 6,
+        "essence_v2_light_3": 5,
+        "essence_v2_wind_3": 5,
+        "mana_star_6": 8
+      },
+      "materialSpend": {
+        "mana_star_1": 127,
+        "enhancement_stone_star_1": 896,
+        "essence_v2_wing_bug_1": 5,
+        "essence_v2_life_1": 1,
+        "essence_v2_beast_dragon_1": 8,
+        "star_luck_crystal_1": 48,
+        "mana_star_2": 165,
+        "enhancement_stone_star_2": 1293,
+        "mana_star_3": 144,
+        "essence_v2_beast_dragon_2": 25,
+        "essence_v2_wind_1": 11,
+        "essence_v2_wind_2": 2,
+        "essence_v2_wing_bug_2": 3,
+        "enhancement_stone_star_3": 462,
+        "mana_star_4": 178,
+        "star_luck_crystal_2": 51,
+        "mana_star_5": 48,
+        "essence_v2_spirit_2": 12,
+        "enhancement_stone_star_4": 73,
+        "essence_v2_light_3": 2,
+        "star_luck_crystal_3": 8,
+        "essence_v2_wing_bug_3": 4,
+        "essence_v2_wind_3": 2,
+        "mana_star_6": 5
+      },
+      "materialDelta": {
+        "mana_star_1": 0,
+        "essence_v2_thunder_1": 21,
+        "essence_v2_wing_bug_1": 7,
+        "essence_v2_life_1": 46,
+        "enhancement_stone_star_1": 14,
+        "essence_v2_fire_1": 3,
+        "star_luck_crystal_1": 17,
+        "essence_v2_humanoid_demon_1": 18,
+        "essence_v2_ice_1": 9,
+        "essence_v2_beast_dragon_1": 8,
+        "essence_v2_wind_1": 11,
+        "mana_star_2": 0,
+        "enhancement_stone_star_2": 119,
+        "essence_v2_machine_1": 26,
+        "mana_star_3": 2,
+        "essence_v2_water_2": 1,
+        "essence_v2_beast_dragon_2": 55,
+        "essence_v2_wind_2": 0,
+        "essence_v2_water_1": 3,
+        "essence_v2_soul_1": 1,
+        "essence_v2_spirit_1": 18,
+        "star_luck_crystal_2": 7,
+        "essence_v2_earth_1": 3,
+        "essence_v2_spirit_2": 0,
+        "essence_v2_wing_bug_2": 109,
+        "essence_v2_machine_2": 2,
+        "enhancement_stone_star_3": 96,
+        "mana_star_4": 1,
+        "essence_v2_ice_2": 52,
+        "enhancement_stone_star_4": 1246,
+        "mana_star_5": 0,
+        "essence_v2_machine_3": 6,
+        "essence_v2_wing_bug_3": 2,
+        "essence_v2_soul_3": 6,
+        "enhancement_stone_star_5": 168,
+        "star_luck_crystal_3": 3,
+        "essence_v2_ice_3": 6,
+        "essence_v2_light_3": 3,
+        "essence_v2_wind_3": 3,
+        "mana_star_6": 2,
+        "enhancement_stone_star_6": 8
+      },
+      "itemUse": {
+        "potion": 297,
+        "revive_salts": 93,
+        "ether": 171,
+        "numb_remedy": 3,
+        "return_feather": 18,
+        "hi_potion": 169,
+        "throat_drop": 2,
+        "hi_revive_salts": 23,
+        "panacea": 7,
+        "wake_herb": 1,
+        "x_potion": 25,
+        "hi_ether": 4
+      },
+      "effectCounts": {
+        "precise": 31,
+        "enchant": 44,
+        "offense": 9,
+        "search": 91,
+        "rarity": 43,
+        "offense_refresh": 22
+      },
+      "featherSpend": 85000,
+      "scouts": 16,
+      "scoutsByStar": {
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4
+      }
+    },
+    "byStar": {
+      "1": {
+        "clear": 32,
+        "loss": 7
+      },
+      "2": {
+        "clear": 50,
+        "loss": 8,
+        "retreat": 1
+      },
+      "3": {
+        "loss": 17,
+        "scout": 4,
+        "clear": 21
+      },
+      "4": {
+        "scout": 4,
+        "clear": 71
+      },
+      "5": {
+        "retreat": 1,
+        "scout": 4,
+        "clear": 16,
+        "loss": 1
+      },
+      "6": {
+        "scout": 4,
+        "loss": 1
+      }
+    },
+    "firstClear": {
+      "1": {
+        "trip": 1,
+        "site": "map1_grassland",
+        "questions": 30,
+        "level": 2
+      },
+      "2": {
+        "trip": 40,
+        "site": "map2_sluice_ruins",
+        "questions": 78,
+        "level": 10
+      },
+      "3": {
+        "trip": 111,
+        "site": "map2_windward_trail",
+        "questions": 58,
+        "level": 25
+      },
+      "4": {
+        "trip": 145,
+        "site": "map6_glacier_trail",
+        "questions": 22,
+        "level": 32
+      },
+      "5": {
+        "trip": 166,
+        "site": "map4_cloudcrest_ridge",
+        "questions": 27,
+        "level": 38
+      },
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null,
+      "10": null,
+      "11": null,
+      "12": null
+    },
+    "goldReconciled": true,
+    "phases": [
+      {
+        "policy": "(False, None, 0, False)",
+        "start": 91,
+        "end": 100
+      },
+      {
+        "policy": "(True, 8, 0, False)",
+        "start": 101,
+        "end": 159
+      },
+      {
+        "policy": "(True, 8, 5, False)",
+        "start": 160,
+        "end": 221
+      },
+      {
+        "policy": "(True, 8, 5, True)",
+        "start": 222,
+        "end": 242
+      }
+    ]
+  },
+  {
+    "accuracy": 0.9,
+    "trip": 242,
+    "reached": 5,
+    "levels": [
+      46,
+      46,
+      46,
+      46,
+      46,
+      46
+    ],
+    "gold": 512845,
+    "weapons": [
+      {
+        "star": 5,
+        "rarity": "epic",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "epic",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "rare",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "rare",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "legendary",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "epic",
+        "enh": 0
+      }
+    ],
+    "materials": {
+      "essence_v2_thunder_1": 22,
+      "essence_v2_wing_bug_1": 12,
+      "essence_v2_life_1": 52,
+      "essence_v2_fire_1": 3,
+      "essence_v2_humanoid_demon_1": 10,
+      "essence_v2_ice_1": 8,
+      "essence_v2_beast_dragon_1": 2,
+      "essence_v2_wind_1": 20,
+      "essence_v2_earth_1": 9,
+      "essence_v2_machine_1": 31,
+      "essence_v2_soul_1": 4,
+      "essence_v2_water_2": 2,
+      "essence_v2_water_1": 5,
+      "essence_v2_spirit_1": 24,
+      "essence_v2_wing_bug_2": 100,
+      "essence_v2_spirit_2": 8,
+      "mana_star_2": 1,
+      "star_luck_crystal_1": 19,
+      "enhancement_stone_star_4": 1071,
+      "essence_v2_beast_dragon_2": 53,
+      "enhancement_stone_star_1": 1,
+      "essence_v2_ice_2": 42,
+      "enhancement_stone_star_2": 6,
+      "essence_v2_ice_3": 9,
+      "enhancement_stone_star_5": 133,
+      "essence_v2_wing_bug_3": 8,
+      "essence_v2_soul_3": 9,
+      "essence_v2_wind_3": 6,
+      "star_luck_crystal_2": 4,
+      "enhancement_stone_star_3": 34,
+      "star_luck_crystal_3": 3,
+      "essence_v2_light_3": 1,
+      "essence_v2_machine_3": 1,
+      "mana_star_5": 1,
+      "essence_v2_fire_3": 4,
+      "essence_v2_beast_dragon_3": 1
+    },
+    "totals": {
+      "battles": 895,
+      "wins": 856,
+      "defeats": 39,
+      "retreats": 13,
+      "clears": 190,
+      "questions": 7846,
+      "correct": 7066,
+      "lootGold": 1355460,
+      "shop": 395800,
+      "enhance": 151130,
+      "effects": 148330,
+      "habitat": 30300,
+      "claims": 5700,
+      "sales": 4675,
+      "gearLoot": 2545,
+      "dismantled": 2123,
+      "enhancements": 426,
+      "paidEffects": 215,
+      "materialLoot": {
+        "mana_star_1": 129,
+        "essence_v2_thunder_1": 23,
+        "essence_v2_wing_bug_1": 20,
+        "essence_v2_life_1": 55,
+        "essence_v2_fire_1": 3,
+        "star_luck_crystal_1": 48,
+        "essence_v2_beast_dragon_1": 12,
+        "essence_v2_humanoid_demon_1": 11,
+        "essence_v2_ice_1": 8,
+        "essence_v2_wind_1": 26,
+        "essence_v2_earth_1": 12,
+        "mana_star_2": 200,
+        "essence_v2_machine_1": 32,
+        "essence_v2_soul_1": 7,
+        "essence_v2_wind_2": 16,
+        "mana_star_3": 195,
+        "star_luck_crystal_2": 32,
+        "essence_v2_water_2": 2,
+        "essence_v2_beast_dragon_2": 85,
+        "essence_v2_water_1": 5,
+        "essence_v2_spirit_1": 24,
+        "essence_v2_spirit_2": 16,
+        "essence_v2_wing_bug_2": 105,
+        "mana_star_4": 170,
+        "essence_v2_ice_2": 42,
+        "mana_star_5": 44,
+        "essence_v2_ice_3": 9,
+        "essence_v2_wing_bug_3": 9,
+        "essence_v2_soul_3": 9,
+        "star_luck_crystal_3": 7,
+        "essence_v2_wind_3": 7,
+        "essence_v2_light_3": 4,
+        "essence_v2_machine_3": 2,
+        "essence_v2_fire_3": 4,
+        "essence_v2_beast_dragon_3": 1
+      },
+      "materialSpend": {
+        "mana_star_1": 122,
+        "enhancement_stone_star_1": 857,
+        "essence_v2_wing_bug_1": 5,
+        "essence_v2_life_1": 2,
+        "star_luck_crystal_1": 46,
+        "essence_v2_beast_dragon_1": 10,
+        "mana_star_2": 187,
+        "enhancement_stone_star_2": 1496,
+        "essence_v2_wind_2": 9,
+        "mana_star_3": 165,
+        "enhancement_stone_star_3": 456,
+        "essence_v2_wind_1": 6,
+        "essence_v2_beast_dragon_2": 25,
+        "essence_v2_earth_1": 3,
+        "star_luck_crystal_2": 39,
+        "mana_star_4": 170,
+        "mana_star_5": 37,
+        "essence_v2_wing_bug_2": 1,
+        "enhancement_stone_star_4": 34,
+        "star_luck_crystal_3": 4,
+        "essence_v2_spirit_2": 1,
+        "essence_v2_light_3": 2,
+        "essence_v2_wind_3": 1
+      },
+      "materialDelta": {
+        "mana_star_1": 0,
+        "essence_v2_thunder_1": 22,
+        "essence_v2_wing_bug_1": 12,
+        "essence_v2_life_1": 52,
+        "enhancement_stone_star_1": 1,
+        "essence_v2_fire_1": 3,
+        "star_luck_crystal_1": 19,
+        "essence_v2_beast_dragon_1": 2,
+        "essence_v2_humanoid_demon_1": 10,
+        "essence_v2_ice_1": 8,
+        "essence_v2_wind_1": 20,
+        "essence_v2_earth_1": 9,
+        "mana_star_2": 1,
+        "essence_v2_machine_1": 31,
+        "enhancement_stone_star_2": 6,
+        "essence_v2_soul_1": 4,
+        "essence_v2_wind_2": 0,
+        "mana_star_3": 0,
+        "star_luck_crystal_2": 4,
+        "essence_v2_water_2": 2,
+        "essence_v2_water_1": 5,
+        "essence_v2_beast_dragon_2": 53,
+        "essence_v2_spirit_1": 24,
+        "enhancement_stone_star_3": 34,
+        "essence_v2_wing_bug_2": 100,
+        "essence_v2_spirit_2": 8,
+        "mana_star_4": 0,
+        "enhancement_stone_star_4": 1071,
+        "essence_v2_ice_2": 42,
+        "mana_star_5": 1,
+        "essence_v2_ice_3": 9,
+        "enhancement_stone_star_5": 133,
+        "essence_v2_wing_bug_3": 8,
+        "essence_v2_soul_3": 9,
+        "star_luck_crystal_3": 3,
+        "essence_v2_wind_3": 6,
+        "essence_v2_light_3": 1,
+        "essence_v2_machine_3": 1,
+        "essence_v2_fire_3": 4,
+        "essence_v2_beast_dragon_3": 1
+      },
+      "itemUse": {
+        "potion": 334,
+        "revive_salts": 98,
+        "ether": 197,
+        "hi_potion": 186,
+        "antidote": 1,
+        "numb_remedy": 5,
+        "return_feather": 13,
+        "throat_drop": 2,
+        "hi_revive_salts": 11,
+        "panacea": 9,
+        "wake_herb": 1
+      },
+      "effectCounts": {
+        "precise": 26,
+        "enchant": 31,
+        "rarity": 37,
+        "offense": 17,
+        "search": 87,
+        "offense_refresh": 17
+      },
+      "featherSpend": 60000,
+      "scouts": 12,
+      "scoutsByStar": {
+        "3": 4,
+        "4": 4,
+        "5": 4
+      }
+    },
+    "byStar": {
+      "1": {
+        "clear": 31,
+        "loss": 7
+      },
+      "2": {
+        "clear": 59,
+        "loss": 10
+      },
+      "3": {
+        "loss": 18,
+        "retreat": 1,
+        "scout": 4,
+        "clear": 20
+      },
+      "4": {
+        "scout": 4,
+        "clear": 65
+      },
+      "5": {
+        "loss": 4,
+        "scout": 4,
+        "clear": 15
+      }
+    },
+    "firstClear": {
+      "1": {
+        "trip": 1,
+        "site": "map1_grassland",
+        "questions": 31,
+        "level": 2
+      },
+      "2": {
+        "trip": 39,
+        "site": "map2_sluice_ruins",
+        "questions": 58,
+        "level": 10
+      },
+      "3": {
+        "trip": 106,
+        "site": "map2_windward_trail",
+        "questions": 57,
+        "level": 26
+      },
+      "4": {
+        "trip": 155,
+        "site": "map6_glacier_trail",
+        "questions": 28,
+        "level": 32
+      },
+      "5": {
+        "trip": 175,
+        "site": "map4_cloudcrest_ridge",
+        "questions": 44,
+        "level": 38
+      },
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null,
+      "10": null,
+      "11": null,
+      "12": null
+    },
+    "goldReconciled": true,
+    "phases": [
+      {
+        "policy": "(False, None, 0, False)",
+        "start": 85,
+        "end": 91
+      },
+      {
+        "policy": "(True, 8, 0, False)",
+        "start": 92,
+        "end": 168
+      },
+      {
+        "policy": "(True, 8, 5, False)",
+        "start": 169,
+        "end": 223
+      },
+      {
+        "policy": "(True, 8, 5, True)",
+        "start": 224,
+        "end": 242
+      }
+    ]
+  },
+  {
+    "accuracy": 0.8,
+    "trip": 201,
+    "reached": 5,
+    "levels": [
+      46,
+      46,
+      46,
+      46,
+      46,
+      46
+    ],
+    "gold": 203235,
+    "weapons": [
+      {
+        "star": 5,
+        "rarity": "epic",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "artifact",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "epic",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "artifact",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "epic",
+        "enh": 0
+      },
+      {
+        "star": 5,
+        "rarity": "rare",
+        "enh": 0
+      }
+    ],
+    "materials": {
+      "essence_v2_thunder_1": 19,
+      "essence_v2_wing_bug_1": 16,
+      "essence_v2_life_1": 52,
+      "essence_v2_fire_1": 5,
+      "essence_v2_humanoid_demon_1": 12,
+      "essence_v2_ice_1": 7,
+      "essence_v2_dark_1": 1,
+      "essence_v2_soul_1": 2,
+      "essence_v2_machine_1": 3,
+      "star_luck_crystal_1": 5,
+      "essence_v2_wind_1": 35,
+      "essence_v2_wind_2": 100,
+      "essence_v2_spirit_1": 1,
+      "essence_v2_water_2": 19,
+      "essence_v2_beast_dragon_2": 159,
+      "essence_v2_water_1": 10,
+      "enhancement_stone_star_3": 770,
+      "essence_v2_wing_bug_2": 6,
+      "mana_star_2": 4,
+      "essence_v2_machine_2": 4,
+      "enhancement_stone_star_4": 215,
+      "essence_v2_fire_2": 4,
+      "essence_v2_soul_3": 8,
+      "essence_v2_ice_3": 8,
+      "enhancement_stone_star_5": 199,
+      "essence_v2_wing_bug_3": 3,
+      "essence_v2_light_3": 9,
+      "essence_v2_humanoid_demon_2": 2,
+      "enhancement_stone_star_2": 59,
+      "star_luck_crystal_2": 1,
+      "star_luck_crystal_3": 2,
+      "enhancement_stone_star_1": 2,
+      "mana_star_4": 2,
+      "essence_v2_thunder_3": 2,
+      "essence_v2_wind_3": 2,
+      "mana_star_5": 3,
+      "essence_v2_machine_3": 2
+    },
+    "totals": {
+      "battles": 833,
+      "wins": 793,
+      "defeats": 40,
+      "retreats": 10,
+      "clears": 151,
+      "questions": 8081,
+      "correct": 6406,
+      "lootGold": 1192710,
+      "shop": 499750,
+      "enhance": 149210,
+      "effects": 175320,
+      "habitat": 26700,
+      "claims": 1200,
+      "sales": 3695,
+      "gearLoot": 2420,
+      "dismantled": 1998,
+      "enhancements": 410,
+      "paidEffects": 264,
+      "materialLoot": {
+        "mana_star_1": 153,
+        "essence_v2_thunder_1": 26,
+        "essence_v2_wing_bug_1": 23,
+        "essence_v2_life_1": 55,
+        "essence_v2_earth_1": 13,
+        "star_luck_crystal_1": 34,
+        "essence_v2_fire_1": 5,
+        "essence_v2_humanoid_demon_1": 12,
+        "essence_v2_ice_1": 7,
+        "essence_v2_beast_dragon_1": 9,
+        "mana_star_2": 156,
+        "essence_v2_wind_1": 43,
+        "essence_v2_machine_1": 5,
+        "essence_v2_dark_1": 1,
+        "essence_v2_soul_1": 3,
+        "essence_v2_wind_2": 131,
+        "mana_star_3": 409,
+        "star_luck_crystal_2": 14,
+        "essence_v2_spirit_1": 1,
+        "essence_v2_beast_dragon_2": 207,
+        "essence_v2_water_2": 23,
+        "essence_v2_water_1": 10,
+        "essence_v2_wing_bug_2": 7,
+        "essence_v2_machine_2": 4,
+        "mana_star_4": 60,
+        "essence_v2_fire_2": 5,
+        "mana_star_5": 47,
+        "essence_v2_soul_3": 8,
+        "essence_v2_ice_3": 8,
+        "essence_v2_wing_bug_3": 11,
+        "essence_v2_light_3": 10,
+        "essence_v2_wind_3": 5,
+        "essence_v2_humanoid_demon_2": 2,
+        "star_luck_crystal_3": 2,
+        "essence_v2_thunder_3": 2,
+        "essence_v2_machine_3": 2
+      },
+      "materialSpend": {
+        "mana_star_1": 145,
+        "enhancement_stone_star_1": 920,
+        "essence_v2_wing_bug_1": 6,
+        "essence_v2_earth_1": 13,
+        "essence_v2_beast_dragon_1": 9,
+        "star_luck_crystal_1": 36,
+        "mana_star_2": 146,
+        "enhancement_stone_star_2": 1072,
+        "essence_v2_life_1": 2,
+        "essence_v2_thunder_1": 6,
+        "essence_v2_wind_2": 22,
+        "mana_star_3": 381,
+        "essence_v2_wind_1": 7,
+        "essence_v2_beast_dragon_2": 33,
+        "star_luck_crystal_2": 24,
+        "enhancement_stone_star_3": 568,
+        "mana_star_4": 53,
+        "mana_star_5": 41,
+        "essence_v2_light_3": 1,
+        "essence_v2_wing_bug_3": 7,
+        "essence_v2_wind_3": 3
+      },
+      "materialDelta": {
+        "mana_star_1": 0,
+        "essence_v2_thunder_1": 19,
+        "essence_v2_wing_bug_1": 16,
+        "essence_v2_life_1": 52,
+        "enhancement_stone_star_1": 2,
+        "essence_v2_earth_1": 0,
+        "star_luck_crystal_1": 5,
+        "essence_v2_fire_1": 5,
+        "essence_v2_humanoid_demon_1": 12,
+        "essence_v2_ice_1": 7,
+        "essence_v2_beast_dragon_1": 0,
+        "mana_star_2": 4,
+        "essence_v2_dark_1": 1,
+        "essence_v2_soul_1": 2,
+        "enhancement_stone_star_2": 59,
+        "essence_v2_machine_1": 3,
+        "essence_v2_wind_1": 35,
+        "essence_v2_wind_2": 100,
+        "mana_star_3": 0,
+        "star_luck_crystal_2": 1,
+        "essence_v2_spirit_1": 1,
+        "essence_v2_water_2": 19,
+        "essence_v2_beast_dragon_2": 159,
+        "essence_v2_water_1": 10,
+        "enhancement_stone_star_3": 770,
+        "essence_v2_wing_bug_2": 6,
+        "essence_v2_machine_2": 4,
+        "mana_star_4": 2,
+        "enhancement_stone_star_4": 215,
+        "essence_v2_fire_2": 4,
+        "mana_star_5": 3,
+        "essence_v2_soul_3": 8,
+        "essence_v2_ice_3": 8,
+        "enhancement_stone_star_5": 199,
+        "essence_v2_wing_bug_3": 3,
+        "essence_v2_light_3": 9,
+        "essence_v2_wind_3": 2,
+        "essence_v2_humanoid_demon_2": 2,
+        "star_luck_crystal_3": 2,
+        "essence_v2_thunder_3": 2,
+        "essence_v2_machine_3": 2
+      },
+      "itemUse": {
+        "potion": 377,
+        "revive_salts": 130,
+        "ether": 218,
+        "numb_remedy": 6,
+        "return_feather": 10,
+        "hi_potion": 272,
+        "antidote": 3,
+        "hi_revive_salts": 38,
+        "panacea": 16,
+        "wake_herb": 1
+      },
+      "effectCounts": {
+        "precise": 58,
+        "enchant": 95,
+        "offense": 14,
+        "rarity": 26,
+        "search": 71
+      },
+      "featherSpend": 45000,
+      "scouts": 9,
+      "scoutsByStar": {
+        "3": 1,
+        "4": 4,
+        "5": 4
+      }
+    },
+    "byStar": {
+      "1": {
+        "clear": 33,
+        "loss": 8
+      },
+      "2": {
+        "loss": 10,
+        "retreat": 1,
+        "clear": 51
+      },
+      "3": {
+        "loss": 9,
+        "scout": 1,
+        "clear": 33
+      },
+      "4": {
+        "loss": 9,
+        "scout": 4,
+        "clear": 15
+      },
+      "5": {
+        "loss": 4,
+        "scout": 4,
+        "clear": 19
+      }
+    },
+    "firstClear": {
+      "1": {
+        "trip": 1,
+        "site": "map1_grassland",
+        "questions": 29,
+        "level": 2
+      },
+      "2": {
+        "trip": 44,
+        "site": "map2_sluice_ruins",
+        "questions": 59,
+        "level": 11
+      },
+      "3": {
+        "trip": 84,
+        "site": "map1_valley",
+        "questions": 90,
+        "level": 22
+      },
+      "4": {
+        "trip": 145,
+        "site": "map4_ash_foothills",
+        "questions": 50,
+        "level": 30
+      },
+      "5": {
+        "trip": 169,
+        "site": "map4_cloudcrest_ridge",
+        "questions": 47,
+        "level": 37
+      },
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null,
+      "10": null,
+      "11": null,
+      "12": null
+    },
+    "goldReconciled": true,
+    "phases": [
+      {
+        "policy": "(False, None, 0, False)",
+        "start": 91,
+        "end": 102
+      },
+      {
+        "policy": "(True, 8, 0, False)",
+        "start": 103,
+        "end": 138
+      },
+      {
+        "policy": "(True, 8, 5, False)",
+        "start": 139,
+        "end": 176
+      },
+      {
+        "policy": "(True, 8, 5, True)",
+        "start": 177,
+        "end": 201
+      }
+    ]
+  }
+]
