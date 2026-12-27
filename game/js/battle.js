@@ -35,6 +35,7 @@ import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weapon
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=gear12-1';
 import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=step9-debug-cleanup-1';
+import { AFFIX_V4_STACK_LIMITS, isAffixV4Gear, memberHasAffixV4, rollSkillProcV4 } from './affix-design-v4.js';
 import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
@@ -147,13 +148,25 @@ function speciesDamageFactor(data, member, enemy) {
   for (const type of enemy.types ?? []) {
     const key = 'TYPE_RES:' + type;
     const rule = data.affixV2?.registry.get(key);
-    if (rule) best = Math.max(best, Math.min(rule.cap, battleAffix(data, member, key)));
+    if (rule) best = Math.max(best, Math.min(memberHasAffixV4(member)?AFFIX_V4_STACK_LIMITS.TYPE_RES:rule.cap, battleAffix(data, member, key)));
   }
   return 1 - best / 100;
 }
 
 const battleGearEffects = (data, member, gear) => gearEffects(gear,
   gear.effectSchema === AFFIX_V2 ? definitionForInstance(data,gear) : null, data, member);
+
+// V4 random on-hit rows belong exclusively to direct skill attacks. A
+// named weapon's authored fixed on-hit effect and native traits remain intact.
+function normalAttackGearEffects(data,member,gear) {
+  const effects=battleGearEffects(data,member,gear);
+  if(isAffixV4Gear(gear))for(const [key,value] of Object.entries(gear.affixes??{})){
+    if(!key.startsWith('STATUS_ON_HIT:'))continue;
+    effects[key]=(effects[key]??0)-value;
+    if(!(effects[key]>0))delete effects[key];
+  }
+  return effects;
+}
 
 const ENEMY_ABILITY_KEYS = ['str', 'mag', 'def', 'res', 'spd'];
 const DEX_PLAYER_ABILITY_KEYS = ['str', 'dex', 'mag', 'def', 'res', 'spd'];
@@ -2230,7 +2243,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if (modernAffixes) {
     const down=Object.keys(enemy.alchemyEffects??{}).length||Object.keys(enemy.debuffs).length||Object.keys(enemy.masterDebuffs??{}).length ? equipmentRate(data,m,'VS_STATUS:statdown') : 0;
     const bestStatus=Math.min(affixBattleLimit(data,'maxStatusPct'),Math.max(0,down,debuffedDamage,...statusRates));
-    const bestType=Math.min(affixBattleLimit(data,'maxTypePct'),Math.max(0,...typeDamage));
+    const bestType=Math.min(memberHasAffixV4(m)?AFFIX_V4_STACK_LIMITS.TYPE_BONUS/100:affixBattleLimit(data,'maxTypePct'),Math.max(0,...typeDamage));
     const bestElement=Math.min(affixBattleLimit(data,'maxTypePct'),elementDamage);
     const specific=directBonus ? cappedEquipmentRate(data,m,directBonus) : 0;
     const commonAffix = bestStatus+bestType+specific+actionBonus;
@@ -2545,6 +2558,10 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   const tacticsBefore = Object.values(a.masterEffects??{}).some(e=>e.tacticsExploit||e.tacticsStatusCrit)
     ? b.enemies.map(e=>({statuses:{...e.statuses},debuffs:{...e.debuffs},masterDebuffs:{...e.masterDebuffs}})) : [];
   const finishAttack = () => {
+    // Resolve at most one extra V4 ailment across this action's primary hits,
+    // before any follow-up attacks. Natural attacks transformed into a proxy
+    // skill and reaction/trap/follow-up skills are not eligible.
+    if(!selectedNormal)tryV4SkillProc(data,game,b,i,skill,cm,primaryTarget,primaryHits);
     if(a.advancedAction?.executed&&directStagecraftAttack(skill))delete a.stagecraftMomentum;
     if((a.seaPrep||a.seaNextAttack||a.seaOwnKillClock!=null)&&a.advancedAction?.executed && b.voluntaryActor===i
       && !masterTags(skill).some(t=>['reaction','trap','followup'].includes(t))) {
@@ -2727,7 +2744,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
         if (status) inflictByActor(data, game, b, i, e, [status.name, offhandTrait.chance], cm);
       }
       if (!modernAffixes && r2.landed && b.enemies[e].hp > 0) {
-        for (const [key, value] of Object.entries(battleGearEffects(data,m,m.equip.offhand))) {
+        for (const [key, value] of Object.entries(normalAttackGearEffects(data,m,m.equip.offhand))) {
           if (!key.startsWith('STATUS_ON_HIT:')) continue;
           const status = data.statusEffects.get(key.slice('STATUS_ON_HIT:'.length));
           if (status) inflictByActor(data, game, b, i, e, [status.name, Math.min(0.5, value / 100)], cm);
@@ -2749,7 +2766,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     }
     // 専用武器の追加状態異常は本体の命中時だけ発動する。
     if (!modernAffixes && !skill && r.landed && b.enemies[e].hp > 0 && m.equip.weapon) {
-      for (const [key, value] of Object.entries(battleGearEffects(data,m,m.equip.weapon))) {
+      for (const [key, value] of Object.entries(normalAttackGearEffects(data,m,m.equip.weapon))) {
         if (!key.startsWith('STATUS_ON_HIT:')) continue;
         const status = data.statusEffects.get(key.slice('STATUS_ON_HIT:'.length));
         if (status) inflictByActor(data, game, b, i, e, [status.name, Math.min(0.5, value / 100)], cm);
@@ -2772,7 +2789,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
         if(!gear || !landed)continue;
         const trait=weaponTraits(data,gear,b).normal_status;
         if(trait)offer(trait.id,trait.chance);
-        for(const [id,value] of Object.entries(battleGearEffects(data,m,gear)))
+        for(const [id,value] of Object.entries(normalAttackGearEffects(data,m,gear)))
           if(id.startsWith('STATUS_ON_HIT:'))offer(id.slice(14),value/100);
       }
       if (r.landed || secondLanded) for(const gear of [m.equip.accessory1,m.equip.accessory2]) {
@@ -2780,7 +2797,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
         const def=definitionForInstance(data,gear);
         if(def.introEquipmentDefinition?.decor&&selectedNormal) for(const [id,value] of Object.entries(def.intrinsicEffects??{}))
           if(id.startsWith('STATUS_ON_HIT:')) offer(id.slice(14),value/100);
-        if (!gear.affixContext?.onHitAffixGeneration || gear.effectSchema!==AFFIX_V2) continue;
+        if (isAffixV4Gear(gear)||!gear.affixContext?.onHitAffixGeneration || gear.effectSchema!==AFFIX_V2) continue;
         for(const [id,value] of Object.entries(gear.affixes??{}))
           if(gear.affixOrigins?.[id]==='common' && randomOnHitCandidate(data,def,id)) offer(id.slice(14),value/100);
       }
@@ -3010,6 +3027,16 @@ function inflictEnemy(data, b, e, [name, rate], cm, statRate = 0, source = {}) {
   if (key === 'poison' && enemy.statuses.toxic) return false;
   const p = enemyStatusChance(data, enemy, b.round, key, statusBaseRateFor(data,key,rate) * cm * (1 + statRate), control);
   if (!chance(b, p)) { log(b, `${enemy.name}には効かなかった`); return false; }
+  return applyLandedEnemyStatus(data,b,e,name,source);
+}
+
+function applyLandedEnemyStatus(data,b,e,name,source={}) {
+  const enemy=b.enemies[e],alias=STATUS_ALIASES[name];
+  const st=data.statusByName.get(name)??data.statusEffects.get(name);
+  if(!st&&!alias)return false;
+  const key=st?.id??'statdown',control=Boolean(st&&CONTROL_KINDS.has(st.kind));
+  if(key==='poison'&&enemy.statuses.toxic)return false;
+  enemy.statusHits??={};
   enemy.statusHits[key] = (enemy.statusHits[key] ?? 0) + 1;
   if (alias) {
     for (const [k, v] of Object.entries(alias.debuff)) putBuff(enemy.debuffs, k, v, alias.turns);
@@ -3032,6 +3059,33 @@ function inflictEnemy(data, b, e, [name, rate], cm, statRate = 0, source = {}) {
     log(b, `${enemy.name}は${st.name}になった`);
   }
   return true;
+}
+
+/** V4 extra ailments are independent of a skill's authored ailment roll.
+ *  A successful selection uses the same enemy resistance, duration, immunity
+ *  and landed-state application as other ailments, without a second RNG roll.
+ */
+export function tryV4SkillProc(data,game,b,actor,skill,cm,primaryTarget,hits) {
+  const member=game.party[actor],ally=b.allies[actor];
+  if(cm!==1||b.voluntaryActor!==actor||skill?.kind!=='attack'
+    ||masterTags(skill).some(tag=>['reaction','trap','followup'].includes(tag))
+    ||skill.effect?.rules?.companion_attack||skill.effect?.rules?.proxy_attack
+    ||ally.v4ProcClock===b.actionClock||!memberHasAffixV4(member))return false;
+  const target=skill.effect?.tgt==='random'
+    ? hits.find(hit=>hit.damage>0&&b.enemies[hit.target]?.hp>0)?.target : primaryTarget;
+  if(target==null||!hits.some(hit=>hit.target===target&&hit.damage>0)||!(b.enemies[target]?.hp>0))return false;
+  const enemy=b.enemies[target],weapons=[member.equip.weapon,offhandWeapon(data,member)].filter(isAffixV4Gear),
+    accessories=[member.equip.accessory1,member.equip.accessory2].filter(isAffixV4Gear);
+  ally.v4ProcClock=b.actionClock;
+  const selected=rollSkillProcV4(weapons,accessories,(id,rate)=>{
+    if(id==='poison'&&enemy.statuses.toxic)return 0;
+    const st=data.statusEffects.get(id);
+    return st?enemyStatusChance(data,enemy,b.round,id,rate,CONTROL_KINDS.has(st.kind)):0;
+  },()=>rand(b));
+  if(!selected)return false;
+  const potency=1+Math.min(f(data,'dot_power_cap'),(memberMods(data,member).dot_power??0)
+    +(battleAffix(data,member,'DOT_POWER')+battleAffix(data,member,'DOT_POWER:'+selected))/100);
+  return applyLandedEnemyStatus(data,b,target,selected,{actor,potency});
 }
 
 /** 弱い強化で強い強化を上書きしたり、弱い技で強い効果だけを延長しない。 */

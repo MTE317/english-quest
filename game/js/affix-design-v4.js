@@ -3,6 +3,15 @@
 import { ADVENTURE_DESIGN_V4 as design } from './adventure-design-v4-data.js';
 import { RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
 
+// A snapshot is pinned at departure; the published feature switch stays off
+// until the direct payment, rewards and UI migrations are finished.
+export const AFFIX_DESIGN_V4 = 4;
+export const affixV4Active = data => data.balance?.loot_refresh?.adventureV4?.enabled === true;
+export const affixV4ForRun = (data,run) => run?.worldVersion
+  ? run.affixDesignVersion === AFFIX_DESIGN_V4 : affixV4Active(data);
+export const isAffixV4Gear = gear => gear?.affixContext?.designVersion === AFFIX_DESIGN_V4;
+export const memberHasAffixV4 = member => Object.values(member?.equip??{}).some(isAffixV4Gear);
+export const AFFIX_V4_GROUP_NAMES = Object.freeze({dot:'継続ダメージ',lock:'行動封じ',limit:'行動制限',weak:'弱体化'});
 export const AFFIX_V4_COUNTS = Object.freeze([1,1,2,3,4,5,6]);
 const categories = Object.freeze({weapon:2,armor:2,shield:4,cloak:3,accessory:3});
 export const V4_THEME_NAMES = Object.freeze({P:'物理攻撃',M:'魔法・属性',T:'状態異常',R:'種族',D:'防御・耐久',H:'回復・支援・継戦'});
@@ -148,7 +157,7 @@ export const AFFIX_V4_STACK_LIMITS = Object.freeze({TYPE_BONUS:100,TYPE_RES:40,S
 export function groupAffixForStatusV4(affixes,f,status) {
   if(!['VS_STATUS','STATUS_RES'].includes(f))throw Error('グループ評価の種類が不正です。');
   const group=groupOf(status);
-  return (group?affixes[f+':'+group]??0:0)+(affixes[f+':'+status]??0);
+  return (group&&group!==status?affixes[f+':'+group]??0:0)+(affixes[f+':'+status]??0);
 }
 
 // One proc opportunity per qualifying skill attack: strongest weapon source,

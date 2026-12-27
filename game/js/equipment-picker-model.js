@@ -1,3 +1,4 @@
+import { isAffixV4Gear } from './affix-design-v4.js';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { definitionWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, equipmentAttackPreview, equipmentPerformance,
@@ -57,17 +58,17 @@ export function equipmentBaseRows(data, member, gear) {
 export function equipmentEffectRows(data, member, gear) {
   if (!gear) return [];
   const def = gearDef(data, gear), rows = [];
-  const add = (group, key, value, rarity) => {
+  const add = (group, key, value, rarity, v4=false) => {
     const applied = equipmentEffectValue(key, value);
     const intrinsic = group === '固定相性';
-    rows.push({ id: group + ':' + key, group, key, value: applied, rarity, ...effectDisplay(data, key, applied, { intrinsic }) });
+    rows.push({ id: group + ':' + key, group, key, value: applied, rarity, ...effectDisplay(data, key, applied, { intrinsic,v4 }) });
   };
   if (def.addedElement) add('専用効果','ELEMENT:'+def.addedElement,1);
   for (const [key,value] of Object.entries(gearFixedEffects(data, gear, def, member))) add(key.startsWith('ELEM_RES:')?'固定相性':'専用効果',key,value);
   // 実際に適用される両手補正を含める。固定効果と個体効果を二重計上しない。
   for (const [key,raw] of Object.entries(gear.affixes ?? {})) {
     const value = gearAffixValue(data, gear, def, member, key, raw);
-    add(gear.affixOrigins?.[key] === 'unique' ? '固有付与' : '共通付与',key,value,affixDisplayRating(data,def,gear,key));
+    add(gear.affixOrigins?.[key] === 'unique' ? '固有付与' : '共通付与',key,value,affixDisplayRating(data,def,gear,key),isAffixV4Gear(gear));
     const limit = data.affixV2?.randomMnd?.maximumBaseShare;
     if (key === 'MND' && gear.affixContext?.mndAffixGeneration && limit != null) {
       rows.at(-1).note = `ランダムMNDの合計は現在の職とLvの基礎MNDの${equipmentPercentDisplay(limit * 100)}%まで。固定効果は別枠`;

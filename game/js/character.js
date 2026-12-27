@@ -4,6 +4,7 @@ import { skillRefreshJobGrades, skillRefreshVersion } from './skill-refresh.js';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { rarityFirstGear, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=gear12-1';
+import { AFFIX_V4_STACK_LIMITS, isAffixV4Gear, memberHasAffixV4, groupAffixForStatusV4 } from './affix-design-v4.js';
 import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { design, equippedProficiency } from './f2.js';
@@ -160,6 +161,12 @@ function grade(data, member, stat, generation) {
 }
 
 export function gearAffixValue(data, gear, def, member, key, raw) {
+  if(isAffixV4Gear(gear)){
+    // V4 values are already scaled at mint, never by the V2 rarity or
+    // workshop multipliers. f2.weaponProfile applies the same 8/12% in combat.
+    if(key.startsWith('ELEMENT:')&&data&&def?.slot==='weapon'&&weaponHands(data,def,member?.equipmentRulesGeneration)===2)return 12;
+    return key==='MND'?ceilEquipmentValue(raw):equipmentEffectValue(key,raw);
+  }
   const value = gear.effectSchema === AFFIX_V2 && data?.affixV2
     ? derivedAffixV2Value(data, gear.affixContext?.onHitAffixGeneration && key.startsWith('STATUS_ON_HIT:')
       ? {...def,onHitAffixGeneration:gear.affixContext.onHitAffixGeneration} : def, member, key, raw)
@@ -196,7 +203,17 @@ export function affixSum(member, key, data, { includeFixed = true } = {}) {
   let v = 0;
   for (const gear of Object.values(member.equip ?? {})) if (gear) {
     const def=data ? definitionForInstance(data,gear):null;
-    v += gearEffects(gear, includeFixed || gear.effectSchema===AFFIX_V2 ? def : null, data, member)[key] ?? 0;
+    const effects=gearEffects(gear, includeFixed || gear.effectSchema===AFFIX_V2 ? def : null, data, member);
+    const [family,target]=key.split(':');
+    v += isAffixV4Gear(gear)&&target&&['STATUS_RES','VS_STATUS'].includes(family)
+      ? groupAffixForStatusV4(effects,family,target) : effects[key]??0;
+  }
+  if(memberHasAffixV4(member)){
+    const [family,target]=key.split(':');
+    // ALL_STATUS_RES has the existing runtime alias STATUS_RES.
+    const cap=family==='STATUS_RES'&&!target?AFFIX_V4_STACK_LIMITS.ALL_STATUS_RES
+      : AFFIX_V4_STACK_LIMITS[family];
+    if(cap!==undefined)v=Math.min(v,cap);
   }
   return v;
 }
@@ -513,14 +530,15 @@ export function equipmentHealingBonus(data, member, modern) {
 /** ランダムMNDだけを現在の職・Lvの基礎MNDで制限する。固定杖は既存の別口。 */
 export function equippedRandomMnd(data, member, baseMnd) {
   const ceiling = Math.floor(baseMnd * (data.affixV2?.randomMnd?.maximumBaseShare ?? 0));
-  let amount = 0;
+  let amount = 0, v4Amount=0;
   for (const gear of Object.values(member.equip ?? {})) {
     if (gear?.effectSchema !== AFFIX_V2 || gear.affixOrigins?.MND !== 'common'
         || !Number.isFinite(gear.affixes?.MND) || gear.affixes.MND <= 0) continue;
     const def = definitionForInstance(data, gear);
-    if (randomMndCandidate(data, def)) amount += gearAffixValue(data, gear, def, member, 'MND', gear.affixes.MND);
+    if(isAffixV4Gear(gear))v4Amount+=gearAffixValue(data,gear,def,member,'MND',gear.affixes.MND);
+    else if (randomMndCandidate(data, def)) amount += gearAffixValue(data, gear, def, member, 'MND', gear.affixes.MND);
   }
-  return Math.min(ceiling, amount);
+  return Math.min(ceiling, amount)+v4Amount;
 }
 
 /** 鎌術だけに使う術装備補助。通常の鎌の物理威力は加算しない。 */

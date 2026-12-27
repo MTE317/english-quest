@@ -11,6 +11,8 @@ import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERA
 import { craftAccess } from './craft-access.js?v=gear12-1';
 import { makeGear } from './character.js?v=step9-debug-cleanup-1';
 import { rollSet } from './enchantment-roll.js?v=alchemy-loot-1';
+import { rollCommonAffixesV4, AFFIX_DESIGN_V4 } from './affix-design-v4.js';
+import { adventureRarityWeights } from './adventure-effects-v4.js';
 import { pickWeighted } from './gear-drop-rules.js?v=gear12-1';
 
 const bodySlots = new Set(['head','body','arm']);
@@ -135,7 +137,7 @@ export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier
   // accompanying common drop, escorts and all other enemy classes keep theirs.
   const namedRule = candidate && namedDef && role==='bounty' && namedBalanceActive(generations.namedGeneration)
     ? {...candidate,weights:BOUNTY_NAMED_RARITY_WEIGHTS} : candidate;
-  const result=[makeDrop(data,game,star,rng,def,namedRule,namedDef?candidate?.namedMinimum:undefined,generations)];
+  const result=[makeDrop(data,game,star,rng,def,namedRule,namedDef?candidate?.namedMinimum:undefined,namedDef?{...generations,namedDedicated:true}:generations)];
   // The second item is from the regular pool. Incense never weights the named roll.
   if(candidate&&bonusCommon&&namedDef&&['boss','bounty'].includes(role)){
     result.push(makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0),candidate,undefined,generations));
@@ -148,13 +150,13 @@ export function rollExtraNamedGear(data,game,enemy,star,rng,generations) {
   const target=data.extraNamedDrops?.get(enemy.monsterId+':'+star);
   if(!target || !['normal','strong'].includes(dropRefreshRole(data,enemy)) || rng()>=namedDropRate(target.role,enemy.monsterId)) return null;
   const rule=data.balance.loot_refresh.rarityFirst;
-  return makeDrop(data,game,star,rng,target.def,rule,rule.namedMinimum,generations);
+  return makeDrop(data,game,star,rng,target.def,rule,rule.namedMinimum,{...generations,namedDedicated:true});
 }
 
 export function rollRareGear(data,game,star,rng,weight,generations,weights) {
   const rule={...data.balance.loot_refresh.rarityFirst,weights};
   return Array.from({length:3},()=>makeDrop(data,game,star,rng,
-    selectDropRefreshCommon(data,star,rng,weight,generations.lineupGeneration),rule,'epic',generations));
+    selectDropRefreshCommon(data,star,rng,generations.affixDesignVersion===AFFIX_DESIGN_V4?()=>1:weight,generations.lineupGeneration),rule,'epic',{...generations,rareDedicated:true}));
 }
 
 // 通常戦のない連戦地点だけに、固有枠と独立した共通装備を戦闘単位で追加。
@@ -246,19 +248,29 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,generations) {
   const config=data.balance.loot_refresh;
   const profile=dropProfile(data,star,def,candidate,generations);
   const {selected}=profile;
-  const tier=candidate ? rarityFirstTier(candidate,rng,minimum) : null;
+  const v4=Boolean(candidate&&generations.affixDesignVersion===AFFIX_DESIGN_V4);
+  const shared=!def.unique&&!generations.namedDedicated&&!generations.rareDedicated;
+  const rule=v4&&shared&&generations.rarityBoost
+    ? {...candidate,weights:adventureRarityWeights(star,true,candidate.weights)} : candidate;
+  const tier=rule ? rarityFirstTier(rule,rng,minimum) : null;
   const slots=tier?.slots ?? rollCraftAffixSlots(data.map1Crafting.affixQuality,rng);
   const mul=config.affixMultiplier;
-  const rolled=rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop',captureQuality:Boolean(tier),
-    dropTheme:!def.unique&&tier?generations.dungeonProfile:null});
+  // Named identity/fixed effects and dedicated rarity are retained, but their
+  // random common portion uses the same immutable rarity-based range.
+  const rolled=v4
+    ? {...rollCommonAffixesV4(selected,tier.rarity,rng,{profile:shared?generations.dungeonProfileV4:null,
+        focusId:shared?generations.focusId:null}),generation:AFFIX_V2,effectSchema:AFFIX_V2,
+        context:{source:'drop',designVersion:AFFIX_DESIGN_V4}}
+    : rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop',captureQuality:Boolean(tier),
+        dropTheme:!def.unique&&tier?generations.dungeonProfile:null});
   const gear=makeGear(game,def.id,{
     rarity:tier?.rarity,affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:rolled.generation,
     effectSchema:rolled.effectSchema,affixContext:rolled.context,
     armorRulesGeneration:def.armorStatus ? ARMOR_DEFINITION_V1 : undefined,
   });
   applyDropProfile(gear,tier,profile);
-  if(tier)gear.affixPositions=rolled.positions;
-  else gear.craftRating=affixV2CraftRating(data,selected,gear.affixes,mul);
+  if(tier&&!v4)gear.affixPositions=rolled.positions;
+  else if(!tier)gear.craftRating=affixV2CraftRating(data,selected,gear.affixes,mul);
   return gear;
 }
 

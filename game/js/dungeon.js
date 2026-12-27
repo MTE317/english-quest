@@ -14,6 +14,7 @@ import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=gear12-1';
 import { recoverTownParty } from './town-recovery.js?v=step9-debug-cleanup-1';
 import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=alchemy-loot-1';
+import { AFFIX_DESIGN_V4, affixV4Active } from './affix-design-v4.js';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
 import { crystalDropSnapshot } from './rarity-items.js?v=affix-transfer-1';
 import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=step9-save-1';
@@ -389,6 +390,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       ...(rarityFirstActive(data) ? {rarityCrystalDrops:crystalDropSnapshot(data),dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
         dungeonLootGeneration:activeDungeonLootGeneration(data),
+        ...(affixV4Active(data)?{affixDesignVersion:AFFIX_DESIGN_V4}:{}),
         mndAffixGeneration:randomMndActive(data)?MND_AFFIX_GENERATION:0,
         onHitAffixGeneration:randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0,
         ordinaryRarityWeights:[...(data.balance.loot_refresh.rarityFirst.ordinaryWeights ?? data.balance.loot_refresh.rarityFirst.weights)]} : {}),

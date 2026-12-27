@@ -57,7 +57,7 @@ export function adventureSearchMatches(row,target,precise=false) {
   if(!precise) return true;
   if(row.category==='armor'){
     const weight=row.def?.armorWeight??row.kind?.split(':')[0];
-    return weight===target.kind&&(!target.part||row.def?.slot===target.part);
+    return weight===target.kind&&(!target.part||(row.def?.slot??row.kind?.split(':')[1])===target.part);
   }
   return row.kind===target.kind;
 }
