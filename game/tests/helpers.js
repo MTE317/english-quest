@@ -37,7 +37,7 @@ export function readRankJobRulesJson(name) {
 
 export function readLegacyRulesJson(name) {
   const data=readJson(name);
-  if(name==='balance.json')return readRankJobRulesJson(name);
+  if(name==='balance.json'){const config=readRankJobRulesJson(name);return {...config,loot_refresh:{...config.loot_refresh,adventureV4:{enabled:false}}};}
   if(name==='equipment_rules.json')return {...data,activeHandsGeneration:0,activeAffixGeneration:0};
   if(name==='combat_rules.json')return {...data,activeGeneration:0};
   return data;
@@ -45,7 +45,7 @@ export function readLegacyRulesJson(name) {
 
 export function realGameData({ world = false, rankJobRules = false } = {}) {
   return buildGameData({
-    balance: (rankJobRules?readRankJobRulesJson:readJson)('balance.json'),
+    balance: (()=>{const config=(rankJobRules?readRankJobRulesJson:readJson)('balance.json');return {...config,loot_refresh:{...config.loot_refresh,adventureV4:{enabled:false}}};})(),
     essences: readJson('essences.json'),
     alchemyRecipes: readCsv('alchemy_recipes.csv').rows,
     worldRoutes: world ? readJson('legacy/world_routes.json') : undefined,
@@ -102,4 +102,5 @@ export function realGameData({ world = false, rankJobRules = false } = {}) {
     jobUnlocks: readCsv('job_unlocks.csv').rows,
   });
 }
+
 

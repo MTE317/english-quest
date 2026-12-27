@@ -8,7 +8,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8769';
   const {GameSession}=await import('../../js/save.js');
   const {MemoryStorage}=await import('../../tests/helpers.js');
   const {SAVE_KEY}=await import('../../js/storage.js');
-  const data=await loadLiveData(),nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
+  const data=await loadLiveData({adventureV4:false}),nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
   const ids=['map1_grassland','map1_highway','map4_scorching_ascent'];
   const fresh=()=>createNewGame(data,defaultPartySpecs(data));
   const chromiumPackage=process.env.CHROMIUM_PATH?null:require('@sparticuz/chromium');
@@ -20,6 +20,12 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8769';
       const page=await context.newPage();page.setDefaultTimeout(20000);
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
       const url=base+'/game/index.html?facility=guild&tab=catalog';
+      // Historical catalog UI contract, for V3 only.
+      await context.route('**/data/balance.json',async route=>{
+        const response=await route.fetch(),config=JSON.parse((await response.text()).replace(/^\uFEFF/,''));
+        config.loot_refresh.adventureV4={enabled:false};
+        await route.fulfill({response,json:config});
+      });
       await context.route(base+'/fixture',route=>route.fulfill({contentType:'text/html',body:'<!doctype html>'}));
       async function seed(g){
         const storage=new MemoryStorage(),session=new GameSession({storage});

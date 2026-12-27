@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'data/balance.json'
       - '.github/workflows/regional-bgm-browser.yml'
       - 'game/audio/regions/**'
       - 'game/js/battle-music.js'

@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { itemShopWithWorkbench, workshopView } from '../js/ui/facility-view.js';
 import { realGameData, MemoryStorage } from './helpers.js';
 import { loadGameData } from '../js/gamedata.js';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';
 import { loadData } from '../../sim/balance.mjs';
@@ -60,7 +61,7 @@ test('現行の道具屋と工房に旧制作・旧調合・通常素材変換�
     try { return new Response(await readFile(new URL(url))); }
     catch (e) { if (e.code === 'ENOENT') return new Response(null,{status:404}); throw e; }
   });
-  const current = await loadGameData();
+  const current = await loadLiveData({adventureV4:false});
   fixture(({game,view,shop,button}) => {
     const before = structuredClone(game);
     // A stale selection is ignored, never opens the deleted crafting page.
@@ -95,7 +96,7 @@ test('現行調合台でお香を1回作り、費用・素材・所持数を保�
     try { return new Response(await readFile(new URL(url))); }
     catch (e) { if (e.code === 'ENOENT') return new Response(null,{status:404}); throw e; }
   });
-  const current = await loadGameData();
+  const current = await loadLiveData({adventureV4:false});
   fixture(({game,shop,button}) => {
     // First select the actual current recipe, then grant only its exact quoted payment.
     const state={mode:'alchemy',alchemyCategory:'combat',alchemyStar:1};

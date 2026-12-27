@@ -7,7 +7,7 @@ import {lootCatalogRows,lootCatalogThemeOptions,filterLootCatalogRows,lootCatalo
 import {dropRefreshSiteInfo,showSiteDropRates,lootThemeArt,lootThemeChip} from '../js/ui/drop-refresh-catalog.js';
 import {guildHabitatView} from '../js/ui/guild-habitat-view.js';
 
-const data=await loadLiveData(), nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
+const data=await loadLiveData({adventureV4:false}), nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
 const purchased=['map1_grassland','map1_highway','map4_scorching_ascent'];
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const gameWith=ids=>{

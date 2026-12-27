@@ -18,6 +18,8 @@ const root=path.resolve(__dirname,'..'),base='http://english-quest.test';
     const file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
     if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return route.fulfill({status:404,body:'Not found'});
     const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.csv':'text/csv','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg'};
+    // Archived alchemy contract: explicitly select V3 in the test fixture.
+    if(url.pathname.endsWith('/data/balance.json')){const config=JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));config.loot_refresh.adventureV4={enabled:false};return route.fulfill({contentType:'application/json',body:JSON.stringify(config)});}
     return route.fulfill({contentType:types[path.extname(file)]||'application/octet-stream',body:fs.readFileSync(file)});
    });
    const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('englishQuest.save.v5')));

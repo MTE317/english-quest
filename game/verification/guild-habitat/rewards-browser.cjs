@@ -53,7 +53,7 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
       await site.getByRole('button',{name:'全図鑑完成の報酬を受け取る'}).click();
       const received=await snap();
       assert.equal(received.gold,initial+900);
-      assert.equal(received.storage.materials.rarity_crystal_epic,(purchased.storage.materials.rarity_crystal_epic??0)+6);
+      assert.equal(received.storage.materials.star_luck_crystal_1,(purchased.storage.materials.star_luck_crystal_1??0)+6);
       assert.ok(received.habitatRewardClaims.includes(prefix+'observe-gold'));
       assert.ok(received.habitatRewardClaims.includes(prefix+'complete-gold'));
       await page.reload();

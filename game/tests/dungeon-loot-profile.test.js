@@ -15,7 +15,7 @@ import { dropRefreshSiteInfo } from '../js/ui/drop-refresh-catalog.js';
 import { dungeonLootProfile, dungeonLootProfileForRun, dungeonLootCategoryWeight, dungeonThemeMatches, dungeonThemePool, validateDungeonLootProfiles } from '../js/dungeon-loot-profile.js';
 import { MemoryStorage, seededRng } from './helpers.js';
 
-const data=await loadLiveData();
+const data=await loadLiveData({adventureV4:false});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const category=def=>['head','body','arm'].includes(def.slot)?'armor':def.slot;
 const sites=data.worldRoutes.nodes.filter(n=>!n.pending);

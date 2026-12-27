@@ -7,17 +7,27 @@ import {loadLearningCatalog} from '../../js/learning-catalog.js';
 // transport is replaced; no network or localStorage are used. Historical
 // comparisons must explicitly opt into legacyBattleFixtures (or the relevant
 // legacy catalog flag); the default loads the public v5-only data.
-async function withDataFiles(load) {
+async function withDataFiles(load, adventureV4) {
   const old = globalThis.fetch;
   globalThis.fetch = async input => {
     const url = new URL(input);
     assert(url.href.startsWith(new URL('../../../data/', import.meta.url).href), url.href);
-    try { return new Response(await readFile(url), {status:200}); }
+    try {
+      const body=await readFile(url);
+      // Explicit historical verification fixture only; the public loader
+      // continues to read the repository's actual publish configuration.
+      if(adventureV4!==undefined&&url.pathname.endsWith('/balance.json')){
+        const config=JSON.parse(body.toString('utf8').replace(/^\uFEFF/,''));
+        config.loot_refresh.adventureV4={enabled:adventureV4===true};
+        return new Response(JSON.stringify(config),{status:200});
+      }
+      return new Response(body,{status:200});
+    }
     catch (error) { if (error.code==='ENOENT') return new Response(null,{status:404}); throw error; }
   };
   try { return await load(); }
   finally { globalThis.fetch = old; }
 }
 
-export const loadLiveData = (options) => withDataFiles(() => loadGameData(options));
+export const loadLiveData = ({adventureV4,...options}={}) => withDataFiles(() => loadGameData(options),adventureV4);
 export const loadLiveLearning = () => withDataFiles(loadLearningCatalog);
