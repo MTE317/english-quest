@@ -116,7 +116,9 @@ export function installIndividualEquipment(data, packed, {fullWorld=false}={}) {
     const def=definitions.get(row.id);
     return def?.recipeId===row.id&&Boolean(def.uniquePool)&&!['weapon','shield'].includes(def.slot);
   });
-  const alchemyMaterials=materialOverrides(data,rule?.alchemy,data.alchemyRecipes??[],row=>data.items.has(row.result),true);
+  // V4 does not load the retired recipe master or its old material adjustments.
+  const alchemyMaterials=data.currentBattleOnly && data.balance?.loot_refresh?.adventureV4?.enabled === true
+    ? new Map() : materialOverrides(data,rule?.alchemy,data.alchemyRecipes??[],row=>data.items.has(row.result),true);
   data.individualEquipment={definitions,additions,archive,recipes,drops,profiles,blocked,craftMaterials,alchemyMaterials};
   // Old public data and its half-finished expedition remain unchanged at generation 0.
   registerActiveIndividualAdditions(data);
