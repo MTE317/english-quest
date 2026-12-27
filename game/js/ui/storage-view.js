@@ -1,3 +1,4 @@
+import { isAffixV4Gear } from '../affix-design-v4.js';
 import { itemIcon, materialIcon } from './item-icons.js?v=step9-debug-cleanup-1';
 import { gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -54,7 +55,7 @@ export function storageView(data, game, state, { onProtect } = {}) {
       const effects = entry.gear ? [
         ...intrinsicEffectLines(data, entry.def, entry.gear, game),
         ...Object.entries(entry.gear.affixes ?? {}).map(([key, value]) =>
-          equipmentEffectLine(effectDisplay(data, key, gearAffixValue(data, entry.gear, entry.def, game, key, value)), {
+          equipmentEffectLine(effectDisplay(data, key, gearAffixValue(data, entry.gear, entry.def, game, key, value),{v4:isAffixV4Gear(entry.gear)}), {
             prefix: entry.gear.affixOrigins?.[key] === 'unique' ? '固有：' : '',
             rating: equipmentAffixRating(data, entry.def, entry.gear, key),
           })),
@@ -82,7 +83,7 @@ export function storageView(data, game, state, { onProtect } = {}) {
           'aria-pressed':'false','aria-label':entry.name+'、'+entry.description+'、所持'+entry.owned+'個',
           onclick:()=>select(entry)},icon(entry),el('span',{class:'shop-slot-name'},entry.name),
           el('span',{class:entry.gear?'shop-slot-count rarity-star':'shop-slot-count'},entry.gear ? '★'+entry.rank+(entry.gear.locked?'・保護中':'')
-            : mode==='materials'?(entry.def?.kind==='rarity_crystal'?'★共通':'★'+entry.rank):''),
+            : mode==='materials'?(entry.def?.kind==='rarity_crystal'?(entry.id.startsWith('star_luck_crystal_')?'★'+entry.def.minStar+'〜'+entry.def.maxStar:'★共通'):'★'+entry.rank):''),
           entry.gear?null:el('span',{class:'shop-slot-count'},'×'+entry.owned));
         buttons.set(entry.id,button);return button;
       }));

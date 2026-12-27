@@ -59,3 +59,52 @@ test('picker can show legal requirements even when it cannot quote or charge the
   assert.deepEqual(game,before);
   assert.throws(()=>adventureRequirementsV4(ctx,[{key:'rarity'}]),/踏破済み/);
 });
+
+test('new star-luck crystal inventory description reports the actual star band and purpose',async()=>{
+  const {storageEntries}=await import('../js/storage-list.js');
+  const game=fresh();game.storage.materials.star_luck_crystal_3=2;
+  const row=storageEntries(data,game,'materials').find(e=>e.id==='star_luck_crystal_3');
+  assert.match(row.description,/★5〜8.*レアリティ上昇.*売却不可/);
+  assert.doesNotMatch(row.description,/工房|共通/);
+});
+
+test('departure UI draft selection does not spend inventory, blocks an unaffordable or uncleared effect',async t=>{
+  const {departureAdventureV4}=await import('../js/ui/adventure-effects-view.js');
+  class NodeFixture{
+    constructor(tag,text=''){this.tag=tag;this.textContent=text;this.attrs={};this.children=[];this.events={};}
+    append(...nodes){this.children.push(...nodes);}
+    setAttribute(k,v){this.attrs[k]=v;}
+    addEventListener(k,v){this.events[k]=v;}
+    replaceChildren(...nodes){this.children=nodes;}
+    showModal(){}
+    close(){this.events.close?.();}
+    remove(){}
+    get text(){return this.textContent+this.children.map(n=>n.text).join('');}
+    all(){return [this,...this.children.flatMap(n=>n.all())];}
+  }
+  const doc=globalThis.document,Node=globalThis.Node,body=new NodeFixture('body');
+  globalThis.Node=NodeFixture;globalThis.document={body,createElement:tag=>new NodeFixture(tag),createTextNode:text=>new NodeFixture('',String(text))};
+  t.after(()=>{globalThis.document=doc;globalThis.Node=Node;});
+  const game=fresh(),node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland'),session={game,readOnly:false},state={};
+  game.gold=10000;game.storage.materials.mana_star_1=10;game.storage.materials.essence_v2_earth_1=1;
+  const old=structuredClone(game);
+  let ui=departureAdventureV4(data,session,node,state,()=>{ui=departureAdventureV4(data,session,node,state,()=>{});});
+  assert.equal(ui.quote.gold,0);
+  ui.panel.all().find(n=>n.attrs['aria-label']==='追加効果 枠1').events.click();
+  const dialog=body.all().find(n=>n.tag==='dialog');
+  const choose=key=>dialog.all().find(n=>n.attrs['aria-label']==='追加効果の種類').events.change({target:{value:key}});
+  choose('rarity');
+  assert.equal(dialog.all().find(n=>n.tag==='button'&&n.text==='設定する').attrs.disabled,'');
+  choose('enchant');
+  assert.ok(dialog.all().some(n=>n.tag==='optgroup'));
+  const target=dialog.all().find(n=>n.tag==='option'&&n.text==='STR');
+  dialog.all().find(n=>n.attrs['aria-label']==='対象').events.change({target:{value:target.attrs.value}});
+  dialog.all().find(n=>n.tag==='button'&&n.text==='設定する').events.click();
+  assert.deepEqual(state.adventureSelection,[{key:'enchant',target:'STR'}]);
+  assert.equal(ui.quote.materials.essence_v2_earth_1,1);
+  assert.deepEqual(game,old);
+  game.storage.materials.essence_v2_earth_1=0;
+  ui=departureAdventureV4(data,session,node,state,()=>{});
+  assert.equal(ui.quote,null);
+  assert.match(ui.panel.text,/不足/);
+});
