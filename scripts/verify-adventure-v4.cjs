@@ -42,7 +42,7 @@ const root=path.resolve(__dirname,'..'),base='http://english-quest.test';
    await page.goto(base+'/game/dungeon.html');
    await page.getByRole('button',{name:/川沿いの草原/}).click();
    const select=async (i,key,targetText)=>{
-     await page.getByRole('button',{name:'追加効果 枠'+i,exact:true}).click();
+     await page.getByRole('button',{name:`追加効果 枠${i} 空き枠に追加`,exact:true}).click();
      await page.getByLabel('追加効果の種類').selectOption(key);
      if(targetText)await page.getByLabel('対象',{exact:true}).selectOption({label:targetText});
      await page.getByRole('button',{name:'設定する',exact:true}).click();
