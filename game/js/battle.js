@@ -205,7 +205,7 @@ export function allyStatusChance(data, game, b, i, id, rate, stats = battleStats
   const group = st?.group ?? '弱体化';
   const resist = clamp(stats.statusResist + battleAffix(data,game.party[i], `STATUS_RES:${id}`, data) / 100
     + bval(b.partyBuffs, 'sres:すべて') + bval(b.incenseBuffs ?? {}, 'sres:すべて')
-    + bval(b.partyBuffs, 'sres:' + group) + bval(b.incenseBuffs ?? {}, 'sres:' + group) + partyPassive(data, game, b, 'party_sres')
+     + bval(b.partyBuffs, 'sres:' + group) + bval(b.incenseBuffs ?? {}, 'sres:' + group) + bval(b.incenseBuffs ?? {}, 'sresv4:' + id) + partyPassive(data, game, b, 'party_sres')
     + masterStatusResist(data, game, b, i, id), 0, f(data, 'status_resist_cap'));
   if (st && memberMods(data, game.party[i]).nopoison && st.kind.startsWith('dot') && st.cure.includes('毒消し')) return 0;
   const shrine = mysticPassive(data, game.party[i], 'shrine_maiden_P04');

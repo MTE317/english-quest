@@ -3,7 +3,7 @@
 import { ADVENTURE_DESIGN_V4 as design } from './adventure-design-v4-data.js';
 import { essenceGrade, essenceGradeId } from './essence-grades.js?v=essence-refresh-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
-import { dropRefreshPool } from './drop-refresh.js';
+import { dropRefreshPool } from './drop-refresh.js?v=step9-debug-cleanup-1';
 import { affixV4Candidates } from './affix-design-v4.js';
 
 const price = Object.freeze({
@@ -183,4 +183,46 @@ export function payAdventureEffectsV4(game,context,selection,expected,options) {
     materials[id]-=n;if(!materials[id])delete materials[id];
   }
   return {game:{...game,gold:game.gold-actual.gold,storage:{...game.storage,materials}},effects:actual.slots};
+}
+
+// Effects are purchased for this site only. Combat slots use the existing
+// three-battle counter; expedition-only effects cannot be replaced in the field.
+export const ADVENTURE_COMBAT_KEYS_V4=Object.freeze(['offense','element_guard','status_guard']);
+export const isAdventureCombatV4=entry=>ADVENTURE_COMBAT_KEYS_V4.includes(entry?.key);
+export const ADVENTURE_SLOTS_V4=Object.freeze(['combat','combat2','combat3']);
+export function activeAdventureEffectsV4(run,siteId){
+  return run?.affixDesignVersion===4&&run.adventureSiteV4===siteId ? run.adventureEffectsV4??[] : [];
+}
+export const adventureEffectV4=(run,siteId,key)=>activeAdventureEffectsV4(run,siteId).find(e=>e.key===key);
+export function adventureCombatEntryV4(entry,star){
+  const [minStar,maxStar]=bands[adventureBand(star)];
+  const type=entry.key==='offense'?'odmg':entry.key==='element_guard'?'eres':'sresv4';
+  const target=entry.target==='weakness'&&entry.key==='offense'?'weak':entry.target;
+  const value=entry.key==='offense'?(target==='weak'?.20:.15):entry.key==='element_guard'?.30:.40;
+  return {key:type+':'+target,value,target,minStar,maxStar,battles:3,adventureV4:true};
+}
+export function adventureCombatBuffsV4(entry){
+  if(!entry.key.startsWith('sresv4:'))return [[entry.key,[entry.value,9999]]];
+  return (design.statusGroups[entry.target]??[]).map(id=>['sresv4:'+id,[entry.value,9999]]);
+}
+export function commitAdventurePaymentV4(game,run,context,selection,expected,options){
+  const {game:paid,effects}=payAdventureEffectsV4(game,context,selection,expected,options);
+  game.gold=paid.gold;
+  game.storage.materials=paid.storage.materials;
+  const ledger=run.adventurePaidV4??={gold:0,materials:{}};
+  ledger.gold+=expected.gold;
+  for(const [id,count] of Object.entries(expected.materials))add(ledger.materials,id,count);
+  return effects;
+}
+// On a defeat rollback the town snapshot predates any purchases. Preserve
+// those charges rather than giving a free expedition; earned gold lost to
+// defeat never turns into a negative balance.
+export function retainAdventurePaymentV4(town,run){
+  const ledger=run.adventurePaidV4;
+  if(!ledger)return;
+  town.gold=Math.max(0,town.gold-ledger.gold);
+  for(const [id,count] of Object.entries(ledger.materials)){
+    const left=Math.max(0,(town.storage.materials[id]??0)-count);
+    if(left)town.storage.materials[id]=left;else delete town.storage.materials[id];
+  }
 }

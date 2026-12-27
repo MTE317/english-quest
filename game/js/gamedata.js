@@ -5,6 +5,7 @@ import { installRegion } from './world-expansion.js?v=current-battle-2';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=champion-combat-2';
+import { installAdventureRewardsV4 } from './adventure-rewards-v4.js';
 import { installChampionArena } from './arena-champions.js?v=step9-debug-cleanup-1';
 import { installAlchemyV2 } from './alchemy-v2.js?v=step9-save-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
@@ -380,7 +381,7 @@ export function buildGameData(raw) {
       current.dropTables = new Map([...current.dropTables].filter(([id]) => ids.has(id)));
       current.dungeonFloors = current.dungeonFloors.filter(row => ids.has(row.dungeonId));
     }
-    return current;
+    return installAdventureRewardsV4(current);
   }
   return live;
 }

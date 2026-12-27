@@ -1,3 +1,5 @@
+import { affixV4Active } from './affix-design-v4.js';
+import { starLuckRewardV4 } from './adventure-rewards-v4.js';
 import { currentMonsterRole } from './enemy-placement-role.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { guildHabitatInfo, habitatPaidPrice } from './guild-habitat.js?v=dungeon-info-icons-1';
@@ -140,6 +142,22 @@ export function habitatRewardState(data, game) {
     result.worldAll = row(claimed, 'world:map1-20:complete', '全20地域の図鑑完成',
       allRegionComplete.filter(Boolean).length, REGION_IDS.length, { [PROMOTION_CRYSTAL_ID]: 3 });
     result.rows.push(result.worldAll);
+  }
+  if(affixV4Active(data))for(const stage of result.rows){
+    if(!Object.keys(stage.materials).length)continue; // gold-only corrections
+    const [scope,id,type]=stage.key.split(':');
+    let covered,count;
+    if(scope==='site'){
+      covered=nodes.filter(n=>n.id===id);
+      count={observe:2,boss:3,complete:6}[type];
+    }else if(scope==='map'){
+      covered=nodes.filter(n=>Number(n.region??1)===Number(id)&&(type!=='boss'||metrics.get(n.id).hasBoss));
+      count={observe:3,boss:6,complete:9}[type];
+    }else if(scope==='world'){
+      covered=id==='map1-5'?nodes.filter(n=>ORIGINAL_REGIONS.includes(Number(n.region??1))):nodes;
+      count=id==='map1-5'?9:18;
+    }
+    if(covered?.length&&count)stage.materials=starLuckRewardV4(Math.max(...covered.map(n=>n.rank)),count);
   }
   return result;
 }

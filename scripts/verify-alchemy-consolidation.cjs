@@ -109,7 +109,7 @@ const root=path.resolve(__dirname,'..'),base='http://english-quest.test';
     const {startRun}=await import('/game/js/dungeon.js');
     const data=await loadGameData(),s=new GameSession();
     startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',seed:48312});
-    s.updateRun((r,g)=>{r.worldEntryNotice='保存確認';g.party[0].hp=1;g.party[1].hp=1;});
+    s.updateRun((r,g)=>{r.battlesDone=1;r.battleIndex=1;g.party[0].hp=1;g.party[1].hp=1;});
    });
    await page.goto(base+'/game/dungeon.html');
    await page.getByRole('button',{name:'お香',exact:true}).click();

@@ -315,7 +315,13 @@ export class GameSession {
       acquiredItems: {},
       battle: null,
     };
-    initialize?.(this.state.run, this.state.game);
+    try { initialize?.(this.state.run, this.state.game); }
+    catch(error) {
+      this.state.game=this.state.run.snapshot;
+      this.state.run=null;
+      this.state.savedAt=savedAt;
+      throw error;
+    }
     if (!this.save()) {
       // The initial expedition checkpoint includes a full town snapshot. If
       // it will not fit, do not charge supplies or leave an unsaved expedition.

@@ -1,3 +1,5 @@
+import { affixV4Active } from './affix-design-v4.js';
+import { starLuckCrystalId } from './adventure-effects-v4.js';
 import { QUALITY_CRYSTALS, TRANSFER_CRYSTAL_ID, PROMOTION_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 
 const materials = [...Object.keys(QUALITY_CRYSTALS), TRANSFER_CRYSTAL_ID, PROMOTION_CRYSTAL_ID];
@@ -35,6 +37,7 @@ export function addRareCrystals(star,mats,rng) {
 }
 
 export function crystalRows(data,star) {
+  if(affixV4Active(data))return [{name:data.materials.get(starLuckCrystalId(star)).name,detail:'×2',chance:1}];
   return rareRewards(star).crystal.map((weight,i)=>({
     name:data.materials.get(materials[i]).name, detail:'×'+counts[i], chance:weight/100,
   }));
