@@ -11,7 +11,8 @@ import {dropRefreshPool,dropRefreshRole} from '../js/drop-refresh.js';
 import {crystalDropSnapshot,RARITY_CRYSTAL_IDS} from '../js/rarity-items.js?v=affix-transfer-1';
 import {bulkDismantleYield,availableAlchemyRecipes} from '../js/workshop.js';
 import {makeGear} from '../js/character.js';
-import {habitatRewardState} from '../js/guild-habitat-rewards.js';
+import {rareHabitatId} from '../js/rare-species.js';
+import {habitatRewardState,claimHabitatReward} from '../js/guild-habitat-rewards.js';
 import {ADVENTURE_DESIGN_V4} from '../js/adventure-design-v4-data.js';
 import {essenceGradeId,essenceGrade} from '../js/essence-grades.js?v=essence-refresh-1';
 import {refreshEssenceRow} from '../js/drop-refresh-materials.js?v=step9-debug-cleanup-1';
@@ -127,4 +128,45 @@ test('図鑑の地点・MAP・全体報酬は最高★帯の晶石へ一度だ�
   assert.ok(state.rows.length>10);
   for(const row of state.rows)for(const id of Object.keys(row.materials))assert.ok(id.startsWith('star_luck_crystal_'));
   assert.deepEqual(state.worldAll.materials,{star_luck_crystal_4:18});
+});
+
+test('V4図鑑報酬を実際に受け取り、旧晶石を配らず重複受取も拒否',()=>{
+  const g=createNewGame(data,defaultPartySpecs(data));
+  const node=data.worldRoutes.nodes.find(n=>n.id===site);
+  g.habitatPurchases=[site];
+  g.catalog??={};g.catalog.monsters=[...node.habitat.map(row=>row.id)];
+  const rare=rareHabitatId(data,site);if(rare)g.catalog.monsters.push(rare);
+  const reward=habitatRewardState(data,g).rows.find(row=>row.key===`site:${site}:observe`);
+  assert.ok(reward.complete);
+  const prior=g.gold;
+  assert.ok(claimHabitatReward(data,g,reward.key).some(row=>row.id===starLuckCrystalId(1)));
+  assert.equal(g.storage.materials[starLuckCrystalId(1)],2);
+  assert.equal(g.gold,prior+reward.gold);
+  assert.throws(()=>claimHabitatReward(data,g,reward.key),/受取済み/);
+});
+
+test('V4の全4帯・MAP/世界完了報酬を受け取れる',()=>{
+  const g=createNewGame(data,defaultPartySpecs(data)),nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
+  g.worldJourney.seen=nodes.map(n=>n.key);
+  g.habitatPurchases=nodes.map(n=>n.id);
+  g.cleared=Object.fromEntries(nodes.map(n=>[n.id,1]));
+  const ids=new Set(nodes.flatMap(n=>[...n.habitat.map(row=>row.id),rareHabitatId(data,n.id)].filter(Boolean)));
+  g.catalog={monsters:[...ids],defeats:Object.fromEntries([...ids].map(id=>[id,5]))};
+  const targets=[1,3,5,9].map(star=>`site:${nodes.find(n=>n.rank===star).id}:complete`);
+  targets.push('map:20:complete','world:map1-20:complete');
+  for(const key of targets){
+    const row=habitatRewardState(data,g).rows.find(r=>r.key===key);
+    assert.ok(row?.complete,key);
+    const expected=Object.entries(row.materials);
+    const before={...g.storage.materials};
+    const awards=claimHabitatReward(data,g,key);
+    for(const [id,count] of expected){
+      assert.ok(id.startsWith('star_luck_crystal_'));
+      assert.equal(g.storage.materials[id],(before[id]??0)+count);
+      assert.ok(awards.some(a=>a.id===id&&a.count===count));
+    }
+    assert.throws(()=>claimHabitatReward(data,g,key),/受取済み/);
+  }
+  assert.ok([...Array(4)].every((_,i)=>g.storage.materials['star_luck_crystal_'+(i+1)]>0));
+  assert.ok(Object.keys(g.storage.materials).every(id=>!RARITY_CRYSTAL_IDS.includes(id)));
 });

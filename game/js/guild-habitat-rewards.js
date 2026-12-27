@@ -177,7 +177,8 @@ export function claimHabitatReward(data, game, key) {
   const additions = Object.entries(reward.materials).map(([id, count]) => {
     const material = data.materials.get(id);
     const before = stock[id] ?? 0;
-    if (!material || !RARITY_CRYSTAL_IDS.includes(id) || !Number.isSafeInteger(count) || count <= 0
+    const validCrystal = affixV4Active(data) ? STAR_LUCK_MATERIALS.some(row => row.id === id) : RARITY_CRYSTAL_IDS.includes(id);
+    if (!material || !validCrystal || !Number.isSafeInteger(count) || count <= 0
       || !Number.isSafeInteger(before) || before < 0 || !Number.isSafeInteger(before + count))
       throw new Error('調査報酬の素材設定または所持数が不正です。');
     return { id, name: material.name, count };
