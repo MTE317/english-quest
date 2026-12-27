@@ -67,6 +67,6 @@ test('強敵12種は各地域の専用編成に1体のみ、抽選重み・Lv・
     assert.equal(expeditionBattleAp(data,foes),18);
     foes.forEach(x=>x.hp=0);
     const g=createNewGame(data,defaultPartySpecs(data)),loot=rollBattleLoot(data,g,node.id,row.floor,foes,()=>.5);
-    assert.equal(loot.materials.find(x=>x.id==='enchant_powder')?.count,2);
+    assert.equal(loot.materials.find(x=>x.id==='enchant_powder'),undefined);
   }
 });

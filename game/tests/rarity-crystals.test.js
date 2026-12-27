@@ -17,7 +17,7 @@ import { reroll, enchant, promoteGearRarity, promotionQuote, qualityCrystalBlock
 import { stackSellStock, sellStack } from '../js/shop-selling.js';
 import { withEnchantUI } from './enchant-view-helpers.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const gameForTest = () => { const g=createNewGame(data,defaultPartySpecs(data));g.gold=100000;return g; };
 const enemy={monsterId:'slime'};
 const draw=(...seq)=>()=>seq.shift()??.42;

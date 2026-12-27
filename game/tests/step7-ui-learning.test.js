@@ -110,7 +110,7 @@ test('全★の図鑑経験値は初回・再戦の実行時補正と一致し�
   assert.equal(checked,97);assert.equal(changes,95);
 });
 
-test('賞金首の固有装備当選時レアリティと戦闘単位の粉を現行値で説明',()=>{
+test('賞金首の固有装備当選時レアリティを説明し、廃止した粉は表示しない',()=>{
   let found=0;
   for(const node of data.worldRoutes.nodes)for(const h of node.habitat??[]){
     const m=data.monsters.get(h.id);if(m?.role!=='bounty')continue;
@@ -118,7 +118,7 @@ test('賞金首の固有装備当選時レアリティと戦闘単位の粉を�
     if(rr?.bountyEpicRate==null)continue;
     const notes=catalogDropNotes(data,info,rr).join(' ');
     assert.match(notes,/固有装備が出た場合：エピック以上 45%/);
-    assert.match(notes,new RegExp('エンチャント粉 '+data.balance.loot_refresh.essenceRefresh.powder.bounty+'個'));
+    assert.doesNotMatch(notes,/エンチャント粉/);
     found++;
   }
   assert.ok(found>0);

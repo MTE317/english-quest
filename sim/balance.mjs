@@ -15,12 +15,13 @@ import { makeEncounter, planBounty } from '../game/js/encounter.js';
 import { rollBattleLoot } from '../game/js/loot.js';
 import { recoverAfterBattle, useItemOutsideBattle } from '../game/js/dungeon.js';
 
-export function loadData({ worldLayout = 'map1', rules = 'configured', armorPreview = null } = {}) {
+export function loadData({ worldLayout = 'map1', rules = 'configured', armorPreview = null, adventureV4 = undefined } = {}) {
   if(!['configured','legacy'].includes(rules))throw Error('Unknown rules fixture: '+rules);
   const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) => {
     const s = readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8').replace(/^\uFEFF/, '');
     return [key, name.endsWith('.json') ? JSON.parse(s) : parseCsv(s).rows];
   }));
+  if (adventureV4!==undefined) raw.balance={...raw.balance,loot_refresh:{...raw.balance.loot_refresh,adventureV4:{enabled:adventureV4===true}}};
   if (rules==='legacy') {
     raw.equipmentRules={...raw.equipmentRules,activeHandsGeneration:0,activeAffixGeneration:0,activeArmorGeneration:0};
     raw.combatRules={...raw.combatRules,activeGeneration:0};

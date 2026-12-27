@@ -9,7 +9,7 @@ import {startRun,startNextBattle,useIncense,useItemOutsideBattle,afterBattle,flu
 import {autoRecover} from '../js/auto-recovery.js';
 import {availableIncense,previousIncense} from '../js/ui/expedition-incense.js';
 
-const data=await loadLiveData();
+const data=await loadLiveData({adventureV4:false});
 const node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
 class QuotaStorage extends MemoryStorage {
   fail=false;

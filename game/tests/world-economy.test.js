@@ -43,13 +43,12 @@ test('全123地点・12★の公開報酬はテンプレートから独立、敵
   }
  }
 });
-test('現行の戦闘精算に新報酬、財宝香は1.3倍のみ適用する',()=>{
+test('現行の戦闘精算に新報酬を適用し、財宝香は公開しない',()=>{
  const n=data.worldRoutes.nodes[0],pat=n.sections[0].formation.patterns[0];
  const enemies=pat.enemies.map(id=>makeEnemy(data,id,{dungeonId:n.id}));
  const g=fresh(),r=rollBattleLoot(data,g,n.id,1,enemies,()=>.5);
  assert.equal(r.gold,enemies.reduce((sum,e)=>sum+roundGold(data,worldEnemyGold(data,n.rank,e,enemies)),0));
- const boosted=rollBattleLoot(data,g,n.id,1,enemies,()=>.5,{ruleSnapshot:{alchemyReward:{...data.items.get('reward_gold_g1').alchemyV2,value:30}}});
- assert.equal(boosted.gold,roundGold(data,r.gold*1.3));
+ assert.equal(data.items.has('reward_gold_g1'),false);
 });
 test('賞金首全配置で表示賞金と確定固定賞金が一致し、同一IDの値は一致する',()=>{
  let placements=0;const seen=new Map();

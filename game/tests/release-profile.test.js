@@ -10,8 +10,9 @@ import {GameSession,SAVE_VERSION} from '../js/save.js';
 import {SAVE_KEY,LEARNING_KEY} from '../js/storage.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown} from '../js/dungeon.js';
 
-const configured=loadData({worldLayout:'map5'});
-const legacy=loadData({worldLayout:'map5',rules:'legacy'});
+// Historical combat/equipment/recipe release contract, not V4.
+const configured=loadData({worldLayout:'map5',adventureV4:false});
+const legacy=loadData({worldLayout:'map5',rules:'legacy',adventureV4:false});
 const party=d=>createNewGame(d,defaultPartySpecs(d));
 
 test('release file values activate DEX, equipment and recipes together in the actual data loader',()=>{
@@ -62,4 +63,15 @@ test('a configured release finishes an earlier-rule expedition before activating
  assert.equal(next.game.storage.gear.filter(e=>e.uid===keep.uid).length,1);
  assert.deepEqual(next.game.storage.gear.find(e=>e.uid===keep.uid),keep);
  assert.equal(storage.getItem(LEARNING_KEY),'{"v":2,"words":{}}');
+});
+
+// Actual live loader must activate V4, not merely carry the JSON flag.
+test('public live loader activates V4 and retires alchemy and powder',async()=>{
+ const {loadLiveData}=await import('../verification/difficulty-design/live-data.mjs');
+ const data=await loadLiveData(),game=party(data);
+ assert.equal(data.balance.loot_refresh.adventureV4.enabled,true);
+ assert.equal(game.adventureDesignVersion,4);
+ assert.equal(data.alchemyRecipes.length,0);
+ assert.equal(data.materials.has('enchant_powder'),false);
+ assert.equal(data.materials.has('star_luck_crystal_1'),true);
 });

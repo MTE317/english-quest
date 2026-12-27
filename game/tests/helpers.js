@@ -35,6 +35,11 @@ export function readRankJobRulesJson(name) {
   return name==='balance.json' ? {...data,job_change:{...data.job_change,gold_unlock:{...data.job_change.gold_unlock,active:false}}} : data;
 }
 
+// Historical adventure V3 contracts use only the former adventure flag.
+export const v3AdventureBalance = config => ({...config,loot_refresh:{...config.loot_refresh,adventureV4:{enabled:false}}});
+export const readV3AdventureJson = name => name==='balance.json' ? v3AdventureBalance(readJson(name)) : readJson(name);
+export const v3AdventureRaw = raw => ({...raw,balance:v3AdventureBalance(raw.balance)});
+
 export function readLegacyRulesJson(name) {
   const data=readJson(name);
   if(name==='balance.json'){const config=readRankJobRulesJson(name);return {...config,loot_refresh:{...config.loot_refresh,adventureV4:{enabled:false}}};}

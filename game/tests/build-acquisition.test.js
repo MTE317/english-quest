@@ -10,7 +10,7 @@ import { learnSkill, equipSkill, isLearned, upgradeSkill, learnedSkillLevel } fr
 import { createBattle, makeEnemy, setPending, resolvePending } from '../js/battle.js';
 import { parseAmounts } from '../js/csv.js';
 import { uniqueCandidates, candidates } from '../js/enchantment-roll.js';
-import { readCsv, readJson, seededRng } from './helpers.js';
+import { readCsv, readV3AdventureJson as readJson, seededRng } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
   [key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows])));
@@ -100,6 +100,3 @@ test('新マスターの状態付与8技能は前提LvとAPを払い、装備し
     assert.ok(applied, `${skill.name}: ${status.name}`);
   }
 });
-
-
-

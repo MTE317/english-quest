@@ -13,7 +13,7 @@ import { adaptEquipmentEffectDefinition, installEquipmentRulebook } from '../js/
 import { uniqueCandidates, rollSet, rerollValue, rerollBlockReason } from '../js/enchantment-roll.js';
 import { enchant } from '../js/workshop.js';
 
-const zero=loadData({ rules:'legacy', worldLayout:'map5'});
+const zero=loadData({adventureV4:false, rules:'legacy', worldLayout:'map5'});
 const staged=()=>structuredClone(zero);
 const one=()=>{const d=staged();d.equipmentRules.activeHandsGeneration=1;return d;};
 const fresh=()=>createNewGame(zero,defaultPartySpecs(zero));

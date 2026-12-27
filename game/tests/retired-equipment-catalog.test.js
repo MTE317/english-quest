@@ -17,7 +17,7 @@ import {MemoryStorage,seededRng} from './helpers.js';
 
 // Compare retirement behavior under identical economy and difficulty rules.
 const difficulty=JSON.parse(readFileSync(new URL('../../data/world_difficulty.json',import.meta.url),'utf8'));
-const current=await loadLiveData(),legacy=installWorldDifficulty(installWorldEconomy(await loadLiveData({legacyEquipmentFixtures:true})),difficulty);
+const current=await loadLiveData({adventureV4:false}),legacy=installWorldDifficulty(installWorldEconomy(await loadLiveData({adventureV4:false,legacyEquipmentFixtures:true})),difficulty);
 const fresh=data=>createNewGame(data,defaultPartySpecs(data));
 const oldFields=['runeEffects','runeRetirement','equipmentTransition','introRecipeGeneration','pendingRecipeUnlocks'];
 

@@ -215,7 +215,7 @@ test('新規ボスの行動は戦闘中の実観測まで図鑑に開示され�
   assert.ok(observedMonsterActions(g,e).every(a=>observed.includes(a.name)),'実発動された行動のみ開示する');
 });
 
-test('旧世代の保存済み戦闘・確定済み報酬権利は新マスター配信後も保持する',()=>{
+test('保存済み戦闘・確定済み勝利権利と新方式の報酬を保持する',()=>{
   const g=fresh(),tier=CHAMPION_TIERS[0],storage=new MemoryStorage();
   g.cleared[data.worldRoutes.nodes.find(n=>!n.pending&&n.rank===tier.rank&&n.fixedBattles?.[n.battles]?.boss).id]=1;
   let s=new GameSession({storage});s.startNew(g);
@@ -231,6 +231,6 @@ test('旧世代の保存済み戦闘・確定済み報酬権利は新マスタ�
   s.run.battle.enemies[0].hp=0;s.run.battle.result='win';s.save();
   s.endBattle((game,run)=>finishBattle(data,game,run.battle));
   const reward=settleChampionVictory(data,s);
-  assert.ok(JSON.stringify(reward)===JSON.stringify(v1.bosses[0].reward));assert.equal(s.run,null);
+  assert.deepEqual(reward,{...v1.bosses[0].reward,materials:{star_luck_crystal_1:3}});assert.equal(s.run,null);
   assert.equal(s.game.championArenaClears[tier.id],1);
 });

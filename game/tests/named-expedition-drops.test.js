@@ -12,7 +12,7 @@ import { dropRefreshPool } from '../js/drop-refresh.js';
 import { enchant, reroll } from '../js/workshop.js';
 import { dropRefreshMonsterDropText, dropRefreshMonsterInfo } from '../js/ui/drop-refresh-catalog.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const game = () => createNewGame(data,defaultPartySpecs(data));
 const run = {worldVersion:2,dropRarityGeneration:1,namedDropGeneration:1};
 const old = {...run,namedDropGeneration:undefined};

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildGameData } from '../js/gamedata.js';
 import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
-import { MemoryStorage, readJson, seededRng } from './helpers.js';
+import {v3AdventureRaw,  MemoryStorage, readJson, seededRng } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { startRun } from '../js/dungeon.js';
 import { GameSession } from '../js/save.js';
@@ -13,7 +13,7 @@ import { equipmentRate } from '../js/affix-combat-v2.js';
 import { enchant, reroll } from '../js/workshop.js';
 import { equipmentBaseRows, equipmentEffectRows } from '../js/equipment-picker-model.js';
 
-const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),
+const raw={...v3AdventureRaw(loadRaw()),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),
   recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 assert.equal(raw.balance.loot_refresh.publish,true); // Same gate as loadGameData.
 raw.balance.loot_refresh.active=true;

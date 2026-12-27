@@ -12,7 +12,7 @@ import { craft, enhance, brew, dismantle } from '../js/workshop.js';
 import { unlockJob } from '../js/temple.js';
 import { makeEncounter, monsterPool } from '../js/encounter.js';
 import { makePracticeQuestion, DIRECTION } from '../js/quiz.js';
-import { MemoryStorage, T0, readCsv, readJson, realLexicon } from './helpers.js';
+import { MemoryStorage, T0, readCsv, readV3AdventureJson as readJson, realLexicon } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
   [key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows])));

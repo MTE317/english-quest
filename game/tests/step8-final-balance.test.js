@@ -16,7 +16,7 @@ import { journeyTargetStar } from '../js/destination-star.js';
 import { assertExpeditionWeight } from '../js/equipment-weight.js';
 import { seededRng } from './helpers.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const items = [['revive_salts', 10, 300], ['hi_revive_salts', 30, 1000], ['life_drop', 100, 5000]];
 test('三段階の蘇生は購入・携帯・遠征中・戦闘中・商人/薬師の道具選択に共通', () => {
