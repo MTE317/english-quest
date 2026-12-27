@@ -1,0 +1,58 @@
+# STEP5 — V4 native-engine verification
+Run from the repository root (Node 24). The published balance config is not
+modified by this verification; it loads independent V3/V4 masters and enables
+V4 in memory. Seeded samples, not an organic progression save.
+
+```sh
+mkdir -p /tmp/eq-v4
+for starset in '1 2 3' '4 5 6' '7 8 9' '10 11 12'; do
+  tag=${starset%% *}
+  RUN_ROWS=1 SAMPLES=24 node game/verification/adventure-v4/loot.mjs $starset \
+    >/tmp/eq-v4/loot-$tag.jsonl 2>/tmp/eq-v4/ledger-$tag.jsonl
+  DRAWS=1 node game/verification/adventure-v4/combat.mjs $starset \
+    >/tmp/eq-v4/combat-$tag.jsonl
+  ROUTE=1 node game/verification/adventure-v4/combat.mjs $starset \
+    >/tmp/eq-v4/route-$tag.jsonl
+done
+node game/verification/adventure-v4/ledger.mjs /tmp/eq-v4/ledger-*.jsonl >/tmp/eq-v4/ledger.jsonl
+node game/verification/adventure-v4/status.mjs >/tmp/eq-v4/status.jsonl
+# Targeted follow-up route samples, both old and new.
+for star in 8 10; do
+  for seed in a b; do
+    ROUTE=1 ROUTE_SEED=$seed node game/verification/adventure-v4/combat.mjs $star \
+      >/tmp/eq-v4/extra-$star-$seed.jsonl
+  done
+done
+node game/verification/adventure-v4/summarize.mjs \
+  "$(echo /tmp/eq-v4/loot-*.jsonl | tr ' ' ',')" /tmp/eq-v4/ledger.jsonl \
+  "$(echo /tmp/eq-v4/combat-*.jsonl | tr ' ' ',')" \
+  "$(echo /tmp/eq-v4/route-*.jsonl | tr ' ' ',')" \
+  "$(echo /tmp/eq-v4/extra-*.jsonl | tr ' ' ',')" > /tmp/eq-v4/summary.json
+```
+
+- Loot: all 123 published sites, 24 seeded clears per site per mode. Actual
+  formation, reward, common gear, affix, material and salvage engines.
+  Counts condition on every fight being won; exclude roaming bounty substitution,
+  rare species, one-off catalog/arena rewards and the cost of consumables.
+  No additional-compensation or G multipliers. Sword + STR + Epic-or-higher is
+  an example criterion, not a universal item-quality score.
+- Ledger: identical sampled reward rows, real quote/debit with no invented
+  starting stock. 24 clears per star; site round-robin. Targeted searches only
+  when affordable; rarity only after the same site's first clear. Disassemble
+  non-matching common gear. Job materials use live costs; trial availability
+  is assumed at that star and six job unlock payments requested per tier.
+  Job unlock battle, job change, shop, enhancement, death, rare encounters and
+  catalog progression are not simulated. Gold balances therefore are gross
+  combat rewards less specified payments, not a full play economy.
+- Combat: initial six jobs/level/AP/base gear/rarity/enhancement fixed; old
+  random common affixes without old theme assistance vs new random common
+  affixes with the site's profile. Same seed and enemy formation, 100% quiz
+  accuracy. S1 common +0, S2 rare +3, S3 70% Epic/30% Legendary +5. Offense
+  additional third comparison S2 physical +15%; no defense/encounter effects
+  in this experiment. Finite stock, native action/combat. Each case is a draw,
+  not a precise win-rate estimate.
+- Route: S2 gear fixture at each star, one representative site per star, native
+  fights carry HP/MP/XP/AP and inter-battle item use. Equipment is not upgraded
+  and loot is not paid into the combat fixture; not progression from ★1 to ★12.
+- Status: actual maximum-roll Origin weapon and two accessories, current
+  affinity tier and boss rate engine; assumes no competing proc status.
