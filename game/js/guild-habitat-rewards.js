@@ -1,5 +1,5 @@
 import { affixV4Active } from './affix-design-v4.js';
-import { starLuckRewardV4 } from './adventure-rewards-v4.js';
+import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js';
 import { currentMonsterRole } from './enemy-placement-role.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { guildHabitatInfo, habitatPaidPrice } from './guild-habitat.js?v=dungeon-info-icons-1';
@@ -43,7 +43,7 @@ const MAP_LABELS = { observe: '全観測', boss: '全ボス討伐', complete: '�
 export function habitatRewardsActive(data) {
   return data.seasonCalendarRetired === true && data.balance?.loot_refresh?.active === true
     && data.worldRoutes?.version === 2
-    && RARITY_CRYSTAL_IDS.every(id => data.materials?.has(id));
+    && (affixV4Active(data)?STAR_LUCK_MATERIALS.every(row=>data.materials?.has(row.id)):RARITY_CRYSTAL_IDS.every(id => data.materials?.has(id)));
 }
 
 // Only an actual final fixed boss counts; mid-bosses and roaming bounties

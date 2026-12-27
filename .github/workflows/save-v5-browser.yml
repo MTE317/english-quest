@@ -10,6 +10,8 @@ on:
       - 'game/js/pages/dungeon-page.js'
       - 'game/js/alchemy-v2.js'
       - 'game/js/ui/expedition-incense.js'
+      - 'game/js/ui/adventure-effects-view.js'
+      - 'scripts/verify-adventure-v4.cjs'
       - 'scripts/verify-alchemy-consolidation.cjs'
       - 'game/js/storage.js'
       - 'game/js/battle-checkpoint.js'
@@ -69,6 +71,8 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/loot-catalog-browser.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/champion-arena/browser-smoke.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node scripts/verify-alchemy-consolidation.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node scripts/verify-adventure-v4.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/step7/browser.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/town-world-map/browser.cjs
           BASE_URL=http://127.0.0.1:8769 NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/step8-4/browser.cjs
+

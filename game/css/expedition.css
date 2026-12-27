@@ -183,3 +183,10 @@ body:has(.ex-sheet[open]) {overflow:hidden}
 .ex-discoveries {display:grid;gap:8px;min-width:0}
 .ex-discovery {min-width:0}
 .journey-discovery-status {padding:3px 7px;border-radius:4px;background:#152331;border:1px solid #7a8799;color:#f5ead5;font-size:.78rem}
+
+/* Direct adventure payment: keep costs aligned and let long localized names wrap. */
+.adventure-v4 .ex-line {grid-template-columns:auto minmax(0,1fr) auto}
+.adventure-v4 .ex-line.adventure-v4-total {grid-template-columns:minmax(0,1fr) auto}
+.adventure-v4 button {text-align:left;min-height:42px;overflow-wrap:anywhere}
+.adventure-v4 select,.ex-sheet select {max-width:100%;min-width:0}
+.adventure-v4 .ex-box {padding:8px}

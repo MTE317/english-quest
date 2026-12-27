@@ -1,3 +1,5 @@
+import { affixV4Active } from './affix-design-v4.js';
+import { RETIRED_ADVENTURE_MATERIALS_V4 } from './adventure-rewards-v4.js';
 import { activeArenaTier } from './arena-champions.js?v=step9-debug-cleanup-1';
 import { arenaJobsActive, migrateArenaJobs } from './arena-jobs.js?v=champion-combat-2';
 import {introTrialActive,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
@@ -53,6 +55,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     ...(!data.seasonCalendarRetired ? {day: start.day ?? 1} : {}),
     gold: start.gold ?? 0,
     goldVersion: goldVersion(data),
+    ...(affixV4Active(data)?{adventureDesignVersion:4}:{}),
     nextUid: 1,
     ...(introTrialActive(data)?{introEquipmentTrial:INTRO_EQUIPMENT_V1,equipmentWeightGeneration:WEIGHT_C,...(data.introEquipmentTrial.decor&&{cloakAccessoryTrial:INTRO_EQUIPMENT_V1}),...(data.introEquipmentTrial.maxStar>1&&{introEquipmentTrialMaxStar:data.introEquipmentTrial.maxStar})}:{}),
     ...(data.skillRefresh ? { skillRefreshVersion: data.skillRefresh.version } : {}),
@@ -155,15 +158,19 @@ function assertGameProgress(data, game, run) {
           || state.party.some(m => m.apVersion !== 1 || !Number.isFinite(m.ap))) {
         throw Error('現行v5の進行形式ではありません。セーブ管理から初期化してください。');
       }
+      if(affixV4Active(data)&&state.adventureDesignVersion!==4)throw Error('新しい装備厳選方式ではセーブの初期化が必要です。セーブ管理から初期化してください。');
       const last = state.worldJourney?.lastDeparture;
       if (data.alchemyConsolidated && (Object.keys(state.items ?? {}).some(id => !data.items.has(id))
           || (last && !last.slots && (Object.keys(last.alchemy ?? {}).length || Object.keys(last.resistance ?? {}).length)))) {
         throw Error('廃止された道具・お香の設定があります。セーブ管理から初期化してください。');
       }
       const materials = state.storage?.materials ?? {};
+      if(affixV4Active(data)&&(RETIRED_ADVENTURE_MATERIALS_V4.some(id=>Object.hasOwn(materials,id))||last?.slots||last?.alchemy||last?.resistance))
+        throw Error('旧エンチャント・冒険追加効果の形式には対応していません。セーブ管理から初期化してください。');
       if (Object.hasOwn(materials, 'enhancement_stone') || Object.keys(STONE_FRAGMENT_BY_RARITY).concat('unique').some(r => Object.hasOwn(materials, 'fragment_'+r)))
         throw Error('旧素材形式には対応していません。セーブ管理から初期化してください。');
     }
+    if (affixV4Active(data)&&run?.worldVersion&&run.affixDesignVersion!==4)throw Error('旧方式の遠征には対応していません。セーブ管理から初期化してください。');
     if (run?.challenge && !activeArenaTier(run)) throw Error('旧闘技場には対応していません。セーブ管理から初期化してください。');
     if (run?.state === 'return_point' || run?.afterLoot === 'return_point' || run?.lateRestVersion != null)
       throw Error('休息のある旧遠征には対応していません。セーブ管理から初期化してください。');

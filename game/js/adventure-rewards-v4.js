@@ -6,11 +6,12 @@ export const STAR_LUCK_MATERIALS=Object.freeze(BANDS.map(([minStar,maxStar],i)=>
   id:'star_luck_crystal_'+(i+1),name:'星運の魔晶石（'+['初級','中級','上級','特級'][i]+'）',
   kind:'rarity_crystal',rank:minStar,minStar,maxStar,
 })));
+export const RETIRED_ADVENTURE_MATERIALS_V4=Object.freeze(['enchant_powder','rarity_crystal_epic','rarity_crystal_legendary','rarity_crystal_artifact','rarity_crystal_origin','rarity_promotion_crystal','rarity_transfer_crystal']);
 export function installAdventureRewardsV4(data){
   if(affixV4Active(data)){
     for(const row of STAR_LUCK_MATERIALS)data.materials.set(row.id,{...row});
-    // Keep the old material IDs internally for validation of retired data,
-    // but do not expose any old alchemy product or recipe to the live game.
+    // Configured legacy crystal rates are still used as internal reward weights.
+    for(const id of RETIRED_ADVENTURE_MATERIALS_V4)data.materials.delete(id);
     for(const [id,item] of data.items)if(item.alchemyV2||item.dropIncense||item.effect==='bounty_lure')data.items.delete(id);
     data.alchemyRecipes=[];
     data.materialAlchemyRecipes={};

@@ -1,0 +1,186 @@
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
+import { button, note, openSheet } from './expedition-ui.js?v=step9-debug-cleanup-1';
+import { ADVENTURE_DESIGN_V4 as design } from '../adventure-design-v4-data.js';
+import { AFFIX_V4_GROUP_NAMES, V4_THEME_NAMES, affixV4Candidates, dungeonProfileV4 } from '../affix-design-v4.js';
+import { adventureContextV4, adventureRequirementsV4, quoteAdventureEffectsV4, adventureSearchMatches,
+  adventureSearchMultiplier, adventureBand, starLuckCrystalId, STAR_LUCK_WEIGHTS, ADVENTURE_SLOTS_V4, ADVENTURE_COMBAT_KEYS_V4 } from '../adventure-effects-v4.js';
+import { updateAdventureCombatV4 } from '../dungeon.js?v=d-route-1';
+import { effectLabel } from '../equipment-effects.js?v=rarity-release-1';
+import { essenceGrade, essenceGradeId } from '../essence-grades.js?v=essence-refresh-1';
+import { manaMaterialId } from '../drop-refresh-materials.js?v=step9-debug-cleanup-1';
+import { DUNGEON_LOOT_CATEGORIES as categories } from '../dungeon-loot-profile.js';
+import { jobMaterials } from '../job-materials.js?v=step9-debug-cleanup-1';
+import { materialIcon } from './item-icons.js?v=step9-debug-cleanup-1';
+
+const labels={search:'装備探索',precise:'詳細装備探索',enchant:'エンチャント指定',rarity:'レアリティ上昇',
+  bounty:'賞金首探索',monster:'魔物探索',essence_gain:'エッセンス収集',offense:'攻勢',
+  element_guard:'属性結界',status_guard:'状態異常結界'};
+const armor={heavy:'重装',medium:'中装',light:'軽装'},parts={head:'頭',body:'胴',arm:'腕'};
+const kinds={small_shield:'小盾',great_shield:'大盾',buckler:'小盾',round_shield:'円盾',kite_shield:'凧盾',tower_shield:'大盾',ring:'指輪',bracelet:'腕輪',necklace:'首飾り',charm:'お守り',small:'小盾',large:'大盾',shield:'盾'};
+const offensive={physical:'物理',magic:'魔法',weakness:'弱点'};
+const bandRanges=[[1,2],[3,4],[5,8],[9,12]];
+const rawStock=game=>game.storage?.materials??{};
+const stringKey=x=>JSON.stringify(x);
+const matName=(data,id)=>data.materials.get(id)?.name??id;
+function targetLabel(data,key,target){
+  if(key==='search'||key==='precise'){
+    const {category,kind,part}=target;
+    const name=category==='weapon'?data.weaponTypes.get(kind)?.name:
+      category==='armor'?armor[kind]:kinds[kind];
+    return [categories[category],kind?(name??kind):null,part?parts[part]:null].filter(Boolean).join('・');
+  }
+  if(key==='enchant')return effectLabel(data,target,{v4:true});
+  if(key==='offense')return offensive[target];
+  if(key==='element_guard')return data.elements.get(target)?.name??target;
+  if(key==='status_guard')return AFFIX_V4_GROUP_NAMES[target];
+  return '';
+}
+function entryLabel(data,e){return labels[e.key]+(e.target===undefined?'':'：'+targetLabel(data,e.key,e.target));}
+function detail(ctx,e){
+  if(e.key==='search'||e.key==='precise')return '対象の抽選重み ×'+adventureSearchMultiplier(e.target,e.key==='precise');
+  if(e.key==='enchant'){
+    const matched=dungeonProfileV4(ctx.siteId)?.theme===design.families[design.targets[e.target].family].theme;
+    return '最初の付与枠 '+(matched?'65%／エピック以上80%':'50%／エピック以上65%')+'（対象装備のみ）';
+  }
+  return ({rarity:'共通装備のエピック以上 '+STAR_LUCK_WEIGHTS[adventureBand(ctx.star)].slice(3).reduce((a,b)=>a+b,0)+'%・踏破済み限定',bounty:'賞金首の遭遇率 +70pt（上限80%）',monster:'未討伐の通常敵5倍・討伐5回未満の通常敵3倍（編成重み）',
+    essence_gain:'エッセンス抽選 +20pt（上限90%）',offense:(e.target==='weakness'?'弱点 +20%':'ダメージ +15%')+'・3戦',
+    element_guard:'耐性 +30pt・3戦',status_guard:'耐性 +40pt・3戦'})[e.key];
+}
+function options(data,ctx,key,others){
+  if(key==='search'||key==='precise'){
+    const rows=ctx.pool, unique=new Map();
+    for(const row of rows){
+      const category=row.category;
+      if(key==='search')unique.set(category,{category});
+      else if(category!=='cloak'){
+        const kind=category==='armor'?(row.def.armorWeight??row.kind.split(':')[0]):row.kind;
+        const t={category,kind};unique.set(stringKey(t),t);
+        if(category==='armor'&&parts[row.def.slot]){
+          const p={...t,part:row.def.slot};unique.set(stringKey(p),p);
+        }
+      }
+    }
+    return [...unique.values()];
+  }
+  if(key==='enchant'){
+    const search=others.find(e=>e.key==='search'||e.key==='precise');
+    const rows=search?ctx.pool.filter(row=>adventureSearchMatches(row,search.target,search.key==='precise')):ctx.pool;
+    return [...new Set(rows.flatMap(row=>affixV4Candidates(row.def).map(t=>t.id)))];
+  }
+  if(key==='offense')return Object.keys(offensive);
+  if(key==='element_guard')return Object.keys(design.otherEffects.element_guard);
+  if(key==='status_guard')return Object.keys(design.statusGroups);
+  return [undefined];
+}
+function quoteOptions(data,game){
+  // Reserve one currently unlocked, not-yet-visited job's essence payment
+  // per material. This is advice, not a restriction on the player's choice.
+  const reserve={};
+  for(const member of game.party??[])for(const id of game.unlockedJobs??[]){
+    const cost=jobMaterials(data,game,member,id);
+    for(const {id:material,need} of cost?.essences??[])reserve[material]=Math.max(reserve[material]??0,need);
+  }
+  return {reserve};
+}
+function quotePreview(data,game,ctx,selection,{departure=false}={}){
+  const options=quoteOptions(data,game);
+  const stock=rawStock(game);
+  let requirements,quote,error;
+  try{requirements=adventureRequirementsV4(ctx,selection);quote=quoteAdventureEffectsV4(game,ctx,selection,options);
+    if(departure&&game.gold<quote.gold+data.worldRoutes.expeditionFee)throw Error('遠征費と追加効果の合計ゴールドが不足しています。');
+  }catch(e){error=e.message;quote=null;}
+  const [lo,hi]=bandRanges[adventureBand(ctx.star)];
+  const manaIds=Array.from({length:hi-lo+1},(_,i)=>manaMaterialId(lo+i));
+  const manaStock=manaIds.reduce((n,id)=>n+(stock[id]??0),0);
+  const manaCost=requirements?.reduce((n,r)=>n+r.mana,0)??0;
+  const gold=requirements?.reduce((n,r)=>n+r.gold,0);
+  const crystal=requirements?.reduce((n,r)=>n+r.crystal,0)??0;
+  const crystalId=starLuckCrystalId(ctx.star);
+  const lines=[gold===undefined?null:el('div',{class:'ex-line adventure-v4-total'},'追加効果費用',el('strong',{},gold.toLocaleString()+' G')),
+    departure?note('遠征費 '+data.worldRoutes.expeditionFee.toLocaleString()+' G ／ 所持 '+game.gold.toLocaleString()+' G'):note('所持 '+game.gold.toLocaleString()+' G'),
+    manaCost?note('対象等級帯の魔素：'+manaCost+'個 ／ 所持 '+manaStock+'個'):null,
+    crystal?note(matName(data,crystalId)+'：'+crystal+'個 ／ 所持 '+(stock[crystalId]??0)+'個'):null,
+    ...(!quote?(requirements??[]).filter(r=>r.options.length).map(r=>note(entryLabel(data,r)+'：'+r.options.map(f=>{const id=essenceGradeId(f,essenceGrade(ctx.star));return matName(data,id)+'（'+(stock[id]??0)+'個）';}).join(' または ')+' ×1')):[]),
+    ...(quote?Object.entries(quote.materials).map(([id,n])=>el('div',{class:'ex-line'},materialIcon(data.materials.get(id),id),el('span',{},matName(data,id)),el('strong',{},n+'個 / '+(stock[id]??0)+'個'))):[]),
+    manaCost&&manaStock-manaCost<12?note('装備強化用の魔素が12個未満になります。'):null,
+    requirements?.some(r=>r.options.length)?note('エッセンスは転職にも使用します。'):null,
+    quote?.warnings.length?note('転職用の目安を下回る素材：'+quote.warnings.map(id=>matName(data,id)).join('・')):null,
+    error?el('p',{class:'error',role:'alert'},error):null];
+  return {quote,error,options,view:el('div',{class:'ex-box ex-stack adventure-v4','aria-label':'消費内容'},lines)};
+}
+function editEffect(data,game,ctx,others,initial,apply,{field=false,overwrite=false,blocked=()=>false}={}){
+  const sheet=openSheet(field?'戦闘追加効果':'追加効果の選択');
+  let key=initial?.key??(field?'offense':'search'),target=initial?.target,essence=initial?.essence;
+  const keys=field?ADVENTURE_COMBAT_KEYS_V4:Object.keys(labels);
+  function draw(){
+    const targets=options(data,ctx,key,others).filter(t=>{
+      const e={key,...(t===undefined?{}:{target:t})};
+      try{adventureRequirementsV4(ctx,[...others,e]);return !blocked(e);}catch{return false;}
+    });
+    if(!targets.some(t=>stringKey(t)===stringKey(target))){target=targets[0];essence=undefined;}
+    const selected=targets.length?{key,...(target===undefined?{}:{target}),...(essence?{essence}:{})}:null;
+    let requirement;
+    if(selected)try{requirement=adventureRequirementsV4(ctx,[{key,...(target===undefined?{}:{target})}])[0];}catch{}
+    if(essence&&!requirement?.options.includes(essence)){essence=undefined;if(selected)delete selected.essence;}
+    const full=selected?[...others,selected]:others;
+    const preview=quotePreview(data,game,ctx,full,{departure:!field});
+    const chooseTarget=(t,i)=>el('option',{value:String(i),selected:stringKey(t)===stringKey(target)},targetLabel(data,key,t));
+    const targetOptions=key==='enchant'?Object.entries(V4_THEME_NAMES).map(([theme,name])=>el('optgroup',{label:name},
+      targets.map((t,i)=>design.families[design.targets[t].family].theme===theme?chooseTarget(t,i):null))):targets.map(chooseTarget);
+    sheet.show([el('label',{},'効果',el('select',{class:'select','aria-label':'追加効果の種類',onchange:e=>{key=e.target.value;target=undefined;essence=undefined;draw();}},
+      keys.map(k=>el('option',{value:k,selected:k===key},labels[k])))),
+      targets.length&&target!==undefined?el('label',{},'対象',el('select',{class:'select','aria-label':'対象',onchange:e=>{target=targets[Number(e.target.value)];essence=undefined;draw();}},targetOptions)):null,
+      !targets.length?note('この地点・他の枠との組み合わせでは選択できません。'):null,
+      selected?note(detail(ctx,selected)):null,
+      requirement?.options.length?el('label',{},'使用エッセンス',el('select',{class:'select','aria-label':'使用エッセンス',onchange:e=>{essence=e.target.value||undefined;draw();}},[
+        el('option',{value:'',selected:!essence},'自動選択'),
+        ...requirement.options.map(f=>{const id=essenceGradeId(f,essenceGrade(ctx.star));return el('option',{value:f,selected:essence===f},matName(data,id)+'（所持 '+(rawStock(game)[id]??0)+'）');})])):null,
+      overwrite?note('現在の戦闘効果を上書きします。'):null,preview.view],
+      [!field&&initial?button('枠を空にする',()=>{sheet.close();apply(null);}):null,
+      button(field?'素材を消費して発動':'設定する',()=>{try{apply(selected,preview.quote,preview.options);sheet.close();}catch(e){sheet.show(el('p',{role:'alert',class:'error'},e.message),button('選び直す',draw));}},
+        {class:'primary',disabled:!selected||(field&&!preview.quote)})]);
+  }
+  draw();
+}
+export function departureAdventureV4(data,session,node,state,onChange){
+  const ctx=adventureContextV4(data,session.game,node.id);
+  const entries=state.adventureSelection??=[];
+  const preview=quotePreview(data,session.game,ctx,entries,{departure:true});
+  const last=session.game.worldJourney?.lastDeparture?.adventureSelection;
+  const panel=el('section',{class:'ex-box ex-stack adventure-v4','aria-label':'冒険追加効果'},
+    el('div',{class:'ex-title'},el('strong',{},'冒険追加効果（'+entries.length+'/3）'),
+      last?.length?button('前回の設定',()=>{state.adventureSelection=structuredClone(last);onChange();},{class:'ex-link'}):null),
+    note('出発時に素材・ゴールドを消費。探索・報酬は入場時に固定、戦闘効果は3戦。'),
+    ...ADVENTURE_SLOTS_V4.map((slot,i)=>button(entries[i]?entryLabel(data,entries[i]):'枠'+(i+1)+'：未設定',
+      ()=>{const others=entries.filter((_,j)=>j!==i);editEffect(data,session.game,ctx,others,entries[i],e=>{
+        const next=[...entries];if(e){next[i]=e;state.adventureSelection=next.filter(Boolean);}else{next.splice(i,1);state.adventureSelection=next;}onChange();
+      });},{disabled:session.readOnly,'aria-label':'追加効果 枠'+(i+1)})),preview.view);
+  return {panel,quote:preview.quote,options:preview.options,selection:entries};
+}
+export function fieldAdventureV4(data,session,refresh){
+  const run=session.run,ctx=adventureContextV4(data,session.game,run.dungeonId);
+  const locked=run.adventureLockedSlotsV4??[];
+  function open(){
+    const sheet=openSheet('冒険追加効果');
+    sheet.show(ADVENTURE_SLOTS_V4.map((slot,i)=>{
+      const fixed=run.adventureEffectsV4?.[locked.indexOf(slot)];
+      if(locked.includes(slot))return el('div',{class:'ex-box'},'枠'+(i+1)+'：'+entryLabel(data,fixed),note(run.adventureSiteV4===run.dungeonId?'出発時固定':'出発時固定・対象外'));
+      const current=run.incense?.[slot];
+      return button('枠'+(i+1)+'：'+(current?entryLabel(data,combatEntry(current))+'（残り'+current.battles+'戦）':'未設定'),()=>{
+        sheet.close();editEffect(data,session.game,ctx,[],current?combatEntry(current):null,(e,q,options)=>{
+          if(session.readOnly||session.run!==run)throw Error('遠征状態が変わりました。');
+          updateAdventureCombatV4(data,session,slot,e,q,options);refresh();
+        },{field:true,overwrite:current?.battles>0,blocked:e=>Object.entries(run.incense??{}).some(([k,v])=>k!==slot&&v.battles>0&&combatEntry(v).key===e.key&&(e.key==='offense'||combatEntry(v).target===e.target))});
+      },{disabled:session.readOnly||!!run.battle||!['ready','return_point'].includes(run.state)});
+    }));
+  }
+  const active=ADVENTURE_SLOTS_V4.map(slot=>{
+    const fixed=locked.includes(slot)?run.adventureEffectsV4[locked.indexOf(slot)]:null;
+    const combat=run.incense?.[slot];return fixed?entryLabel(data,fixed)+(run.adventureSiteV4===run.dungeonId?'（出発時固定）':'（対象外）'):combat?.battles>0?entryLabel(data,combatEntry(combat))+'（残り'+combat.battles+'戦）':null;
+  }).filter(Boolean);
+  return {icon:null,open,panel:active.length?el('div',{class:'ex-box ex-stack'},el('strong',{},'効果発動中'),active.map(note)):null};
+}
+function combatEntry(x){
+  return {key:x.key.startsWith('odmg:')?'offense':x.key.startsWith('eres:')?'element_guard':'status_guard',
+    target:x.target==='weak'?'weakness':x.target};
+}

@@ -33,7 +33,7 @@ export function installChampionArena(data,config) {
       !Number.isSafeInteger(row.reward?.gold)||row.reward.gold<=0||
       !row.reward.materials||Object.keys(row.reward.materials).length===0||
       Object.entries(row.reward.materials).some(([id,count])=>!RARITY_CRYSTAL_IDS.includes(id)||
-        !data.materials.has(id)||!Number.isSafeInteger(count)||count<=0))throw Error('覇者への挑戦の報酬・行動設定が不正です。');
+        (!affixV4Active(data)&&!data.materials.has(id))||!Number.isSafeInteger(count)||count<=0))throw Error('覇者への挑戦の報酬・行動設定が不正です。');
     rewards.set(tier.id,structuredClone(row.reward));
   }
   // 全階級の検証後にのみマスターを変更する。

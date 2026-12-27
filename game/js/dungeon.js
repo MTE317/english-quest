@@ -14,7 +14,7 @@ import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=gear12-1';
 import { recoverTownParty } from './town-recovery.js?v=step9-debug-cleanup-1';
 import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=alchemy-loot-1';
-import { AFFIX_DESIGN_V4, affixV4Active } from './affix-design-v4.js';
+import { AFFIX_DESIGN_V4, affixV4Active, AFFIX_V4_GROUP_NAMES } from './affix-design-v4.js';
 import { adventureContextV4, quoteAdventureEffectsV4, commitAdventurePaymentV4, retainAdventurePaymentV4,
   adventureEffectV4, isAdventureCombatV4, adventureCombatEntryV4, adventureCombatBuffsV4,
   ADVENTURE_SLOTS_V4 } from './adventure-effects-v4.js';
@@ -788,7 +788,7 @@ export function incenseBuffs(run,star) {
 export function incenseLines(data, run) {
   const star=data.dungeons.get(run?.dungeonId)?.rank;
   return Object.values(run?.incense ?? {}).filter(x=>x.battles>0)
-    .map(x=>`${data.items.get(x.itemId)?.name ?? x.itemId}：残り${x.battles}戦${incenseMatchesStar(x,star)?'':'（対象外）'}`);
+    .map(x=>`${x.adventureV4?(x.key.startsWith('odmg:')?'攻勢':x.key.startsWith('eres:')?(data.elements.get(x.target)?.name??x.target)+'結界':(AFFIX_V4_GROUP_NAMES[x.target]??x.target)+'結界'):(data.items.get(x.itemId)?.name ?? x.itemId)}：残り${x.battles}戦${incenseMatchesStar(x,star)?'':'（対象外）'}`);
 }
 
 /** 戦闘が1つ終わったら（勝利・逃走）香の残りを1減らす。 */

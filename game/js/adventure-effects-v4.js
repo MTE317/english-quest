@@ -226,3 +226,6 @@ export function retainAdventurePaymentV4(town,run){
     if(left)town.storage.materials[id]=left;else delete town.storage.materials[id];
   }
 }
+
+// Read-only picker requirements, including options even when inventory cannot pay.
+export const adventureRequirementsV4 = (context,selection) => normalizedSelection(selection,context);
