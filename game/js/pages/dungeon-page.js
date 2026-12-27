@@ -1,4 +1,4 @@
-import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js';
+import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=adventure-effects-ui-1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=step9-debug-cleanup-1';
