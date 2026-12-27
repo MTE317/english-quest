@@ -1,3 +1,4 @@
+import { affixV4Active } from '../js/affix-design-v4.js';
 import { playerSupport } from '../js/player-support-rules.js';
 import { battleItemCategory } from '../js/alchemy-v2.js';
 import test from 'node:test';
@@ -37,7 +38,7 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     const start = source.indexOf('  function command('), end = source.indexOf('  function chooseTarget(', start);
     const code = source.slice(start, end).replace(/^  const battleMp = .*;$/m, '');
     const context = vm.createContext({
-      playerSupport, battleItemCategory, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, skillSummary, describeSkillEffect: () => '', skillIcon, itemIcon,
+      playerSupport, battleItemCategory, affixV4Active, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, skillSummary, describeSkillEffect: () => '', skillIcon, itemIcon,
       data: { skills: new Map([first, second, ultimate, secondUltimate, thirdUltimate].map(skill => [skill.id, skill])), elements: new Map() },
       g: { party: [member] }, b: { turn: { i: 0 }, enemies: [{ hp: 1 }] }, actionOptions: () => opts,
       drawField() {}, battleMp: skill => skill.mp,
@@ -115,6 +116,15 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     assert.equal(actionList()[0].children[0].textContent,'火炎の結晶 ★1');
     actionList()[0].events.click();
     assert.deepEqual(selection,{type:'item',itemId:'attack_single_fire_1',sub:'item'});
+    // Published V4 no longer depends on the retired alchemy flag for the item menu.
+    context.data.balance={loot_refresh:{adventureV4:{enabled:true}},alchemy_v2:{enabled:false}};
+    opts.items.pop();
+    controls[4].events.click();
+    const v4Filters=panel.contents.find(node=>node?.className==='row');
+    assert.deepEqual(v4Filters.children.map(n=>n.textContent),['すべて','回復','その他']);
+    v4Filters.children[1].events.click();
+    assert.equal(actionList().length,1);
+    assert.equal(actionList()[0].children[0].textContent,'回復薬');
     // The details button is a sibling of the command, even when casting is disabled.
     context.data.jobsById = new Map([['warrior', {name:'戦士'}]]);
     second.job = 'warrior';
