@@ -1,0 +1,658 @@
+{
+  "date": "2026-12-27",
+  "scope": "Native campaign; paused at settled town checkpoints (all 3 incomplete, V4 flag remains off in published data).",
+  "cases": [
+    {
+      "accuracy": 1,
+      "seedTag": "a",
+      "advancePolicyAfter": 39,
+      "complete": false,
+      "reached": 2,
+      "levels": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "firstStar2Clear": 40,
+      "initialGold": 10000,
+      "gold": 2630,
+      "minGoldAtTown": 1300,
+      "weapon": [
+        {
+          "star": 2,
+          "rarity": "rare",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "uncommon",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "common",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "epic",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "epic",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "epic",
+          "enh": 3
+        }
+      ],
+      "materials": {
+        "essence_v2_thunder_1": 21,
+        "essence_v2_wing_bug_1": 8,
+        "essence_v2_life_1": 35,
+        "essence_v2_fire_1": 3,
+        "star_luck_crystal_1": 1,
+        "essence_v2_humanoid_demon_1": 7,
+        "essence_v2_ice_1": 9,
+        "essence_v2_beast_dragon_1": 12,
+        "enhancement_stone_star_1": 1,
+        "essence_v2_wind_1": 4,
+        "enhancement_stone_star_2": 46,
+        "essence_v2_machine_1": 3,
+        "mana_star_3": 3,
+        "essence_v2_water_2": 1,
+        "essence_v2_beast_dragon_2": 2,
+        "essence_v2_wind_2": 1,
+        "essence_v2_water_1": 1
+      },
+      "discovered": 14,
+      "regions": 4,
+      "totals": {
+        "battles": 193,
+        "wins": 175,
+        "defeats": 18,
+        "retreats": 1,
+        "clears": 39,
+        "questions": 1775,
+        "correct": 1775,
+        "lootGold": 91620,
+        "shop": 39750,
+        "enhance": 21790,
+        "effects": 8810,
+        "habitat": 3900,
+        "claims": 1800,
+        "sales": 0,
+        "gearLoot": 525,
+        "dismantled": 379,
+        "enhancements": 202,
+        "paidEffects": 40,
+        "materialLoot": {
+          "mana_star_1": 135,
+          "essence_v2_thunder_1": 22,
+          "essence_v2_wing_bug_1": 10,
+          "essence_v2_life_1": 37,
+          "essence_v2_fire_1": 3,
+          "star_luck_crystal_1": 28,
+          "essence_v2_humanoid_demon_1": 7,
+          "essence_v2_ice_1": 9,
+          "essence_v2_beast_dragon_1": 16,
+          "essence_v2_dark_1": 1,
+          "essence_v2_wind_1": 4,
+          "mana_star_2": 30,
+          "essence_v2_machine_1": 4,
+          "mana_star_3": 9,
+          "essence_v2_water_2": 2,
+          "essence_v2_beast_dragon_2": 5,
+          "essence_v2_wind_2": 2,
+          "essence_v2_water_1": 1
+        },
+        "materialSpend": {
+          "mana_star_1": 127,
+          "enhancement_stone_star_1": 659,
+          "essence_v2_wing_bug_1": 1,
+          "essence_v2_life_1": 1,
+          "essence_v2_beast_dragon_1": 4,
+          "star_luck_crystal_1": 28,
+          "mana_star_2": 28,
+          "enhancement_stone_star_2": 1,
+          "mana_star_3": 2,
+          "essence_v2_beast_dragon_2": 2
+        },
+        "materialDelta": {
+          "mana_star_1": 0,
+          "essence_v2_thunder_1": 21,
+          "essence_v2_wing_bug_1": 8,
+          "essence_v2_life_1": 35,
+          "enhancement_stone_star_1": 1,
+          "essence_v2_fire_1": 3,
+          "star_luck_crystal_1": 1,
+          "essence_v2_humanoid_demon_1": 7,
+          "essence_v2_ice_1": 9,
+          "essence_v2_beast_dragon_1": 12,
+          "essence_v2_wind_1": 4,
+          "mana_star_2": 0,
+          "enhancement_stone_star_2": 46,
+          "essence_v2_machine_1": 3,
+          "mana_star_3": 3,
+          "essence_v2_water_2": 1,
+          "essence_v2_beast_dragon_2": 2,
+          "essence_v2_wind_2": 1,
+          "essence_v2_water_1": 1
+        },
+        "itemUse": {
+          "potion": 85,
+          "revive_salts": 27,
+          "ether": 26,
+          "numb_remedy": 1,
+          "return_feather": 1,
+          "hi_potion": 4
+        },
+        "effectCounts": {
+          "precise": 12,
+          "enchant": 3,
+          "offense": 5,
+          "search": 6,
+          "rarity": 14
+        }
+      },
+      "byStar": {
+        "1": {
+          "trips": 39,
+          "clears": 32,
+          "losses": 7,
+          "retreats": 0,
+          "battles": 126,
+          "wins": 119,
+          "questions": 968,
+          "correct": 968,
+          "grossBattleGold": 47480,
+          "effectGold": 7410,
+          "actualGoldDelta": -615,
+          "effectTrips": 32,
+          "effects": {
+            "precise": 12,
+            "enchant": 3,
+            "offense": 3,
+            "search": 6,
+            "rarity": 12
+          }
+        },
+        "2": {
+          "trips": 15,
+          "clears": 7,
+          "losses": 7,
+          "retreats": 1,
+          "battles": 56,
+          "wins": 49,
+          "questions": 671,
+          "correct": 671,
+          "grossBattleGold": 33650,
+          "effectGold": 400,
+          "actualGoldDelta": 75,
+          "effectTrips": 2,
+          "effects": {
+            "rarity": 2
+          }
+        },
+        "3": {
+          "trips": 4,
+          "clears": 0,
+          "losses": 4,
+          "retreats": 0,
+          "battles": 11,
+          "wins": 7,
+          "questions": 136,
+          "correct": 136,
+          "grossBattleGold": 10490,
+          "effectGold": 1000,
+          "actualGoldDelta": -6830,
+          "effectTrips": 2,
+          "effects": {
+            "offense": 2
+          }
+        }
+      }
+    },
+    {
+      "accuracy": 0.9,
+      "seedTag": "a",
+      "advancePolicyAfter": 38,
+      "complete": false,
+      "reached": 2,
+      "levels": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "firstStar2Clear": 39,
+      "initialGold": 10000,
+      "gold": 1930,
+      "minGoldAtTown": 1510,
+      "weapon": [
+        {
+          "star": 2,
+          "rarity": "rare",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "epic",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "epic",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "artifact",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "epic",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "epic",
+          "enh": 3
+        }
+      ],
+      "materials": {
+        "essence_v2_thunder_1": 22,
+        "essence_v2_wing_bug_1": 6,
+        "essence_v2_life_1": 34,
+        "essence_v2_fire_1": 3,
+        "essence_v2_humanoid_demon_1": 5,
+        "essence_v2_ice_1": 8,
+        "essence_v2_beast_dragon_1": 6,
+        "star_luck_crystal_1": 6,
+        "essence_v2_wind_1": 3,
+        "enhancement_stone_star_1": 17,
+        "essence_v2_earth_1": 3,
+        "essence_v2_machine_1": 4,
+        "essence_v2_soul_1": 2,
+        "enhancement_stone_star_2": 25,
+        "essence_v2_wind_2": 2,
+        "mana_star_3": 5,
+        "star_luck_crystal_2": 1,
+        "essence_v2_water_2": 1,
+        "essence_v2_water_1": 1
+      },
+      "discovered": 13,
+      "regions": 4,
+      "totals": {
+        "battles": 178,
+        "wins": 163,
+        "defeats": 15,
+        "retreats": 0,
+        "clears": 37,
+        "questions": 1695,
+        "correct": 1495,
+        "lootGold": 81270,
+        "shop": 38050,
+        "enhance": 21440,
+        "effects": 7330,
+        "habitat": 3000,
+        "claims": 900,
+        "sales": 0,
+        "gearLoot": 495,
+        "dismantled": 359,
+        "enhancements": 193,
+        "paidEffects": 36,
+        "materialLoot": {
+          "mana_star_1": 129,
+          "essence_v2_thunder_1": 23,
+          "essence_v2_wing_bug_1": 8,
+          "essence_v2_life_1": 36,
+          "essence_v2_fire_1": 3,
+          "star_luck_crystal_1": 20,
+          "essence_v2_beast_dragon_1": 12,
+          "essence_v2_humanoid_demon_1": 6,
+          "essence_v2_ice_1": 8,
+          "essence_v2_wind_1": 3,
+          "essence_v2_earth_1": 3,
+          "mana_star_2": 35,
+          "essence_v2_machine_1": 5,
+          "essence_v2_soul_1": 3,
+          "essence_v2_wind_2": 4,
+          "mana_star_3": 9,
+          "star_luck_crystal_2": 2,
+          "essence_v2_water_2": 1,
+          "essence_v2_beast_dragon_2": 1,
+          "essence_v2_water_1": 1
+        },
+        "materialSpend": {
+          "mana_star_1": 122,
+          "enhancement_stone_star_1": 581,
+          "essence_v2_wing_bug_1": 1,
+          "essence_v2_life_1": 1,
+          "star_luck_crystal_1": 22,
+          "essence_v2_beast_dragon_1": 6,
+          "mana_star_2": 29,
+          "enhancement_stone_star_2": 23
+        },
+        "materialDelta": {
+          "mana_star_1": 0,
+          "essence_v2_thunder_1": 22,
+          "essence_v2_wing_bug_1": 6,
+          "essence_v2_life_1": 34,
+          "enhancement_stone_star_1": 17,
+          "essence_v2_fire_1": 3,
+          "star_luck_crystal_1": 6,
+          "essence_v2_beast_dragon_1": 6,
+          "essence_v2_humanoid_demon_1": 5,
+          "essence_v2_ice_1": 8,
+          "essence_v2_wind_1": 3,
+          "essence_v2_earth_1": 3,
+          "mana_star_2": 0,
+          "essence_v2_machine_1": 4,
+          "enhancement_stone_star_2": 25,
+          "essence_v2_soul_1": 2,
+          "essence_v2_wind_2": 2,
+          "mana_star_3": 5,
+          "star_luck_crystal_2": 1,
+          "essence_v2_water_2": 1,
+          "essence_v2_water_1": 1
+        },
+        "itemUse": {
+          "potion": 88,
+          "revive_salts": 26,
+          "ether": 26,
+          "hi_potion": 1,
+          "antidote": 1
+        },
+        "effectCounts": {
+          "precise": 12,
+          "enchant": 5,
+          "rarity": 11,
+          "offense": 3,
+          "search": 5
+        }
+      },
+      "byStar": {
+        "1": {
+          "trips": 38,
+          "clears": 31,
+          "losses": 7,
+          "retreats": 0,
+          "battles": 123,
+          "wins": 116,
+          "questions": 987,
+          "correct": 867,
+          "grossBattleGold": 45990,
+          "effectGold": 6730,
+          "actualGoldDelta": -1095,
+          "effectTrips": 29,
+          "effects": {
+            "precise": 12,
+            "enchant": 5,
+            "rarity": 8,
+            "offense": 3,
+            "search": 5
+          }
+        },
+        "2": {
+          "trips": 13,
+          "clears": 6,
+          "losses": 7,
+          "retreats": 0,
+          "battles": 50,
+          "wins": 43,
+          "questions": 650,
+          "correct": 574,
+          "grossBattleGold": 29180,
+          "effectGold": 600,
+          "actualGoldDelta": -4495,
+          "effectTrips": 3,
+          "effects": {
+            "rarity": 3
+          }
+        },
+        "3": {
+          "trips": 1,
+          "clears": 0,
+          "losses": 1,
+          "retreats": 0,
+          "battles": 5,
+          "wins": 4,
+          "questions": 58,
+          "correct": 54,
+          "grossBattleGold": 6100,
+          "effectGold": 0,
+          "actualGoldDelta": -2480,
+          "effectTrips": 0,
+          "effects": {}
+        }
+      }
+    },
+    {
+      "accuracy": 0.8,
+      "seedTag": "a",
+      "advancePolicyAfter": 36,
+      "complete": false,
+      "reached": 2,
+      "levels": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "firstStar2Clear": 44,
+      "initialGold": 10000,
+      "gold": 2820,
+      "minGoldAtTown": 1425,
+      "weapon": [
+        {
+          "star": 2,
+          "rarity": "common",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "rare",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "common",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "common",
+          "enh": 2
+        },
+        {
+          "star": 2,
+          "rarity": "epic",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "uncommon",
+          "enh": 3
+        }
+      ],
+      "materials": {
+        "essence_v2_thunder_1": 25,
+        "essence_v2_wing_bug_1": 7,
+        "essence_v2_life_1": 29,
+        "essence_v2_fire_1": 5,
+        "essence_v2_humanoid_demon_1": 10,
+        "essence_v2_ice_1": 7,
+        "essence_v2_beast_dragon_1": 1,
+        "essence_v2_dark_1": 1,
+        "essence_v2_soul_1": 1,
+        "enhancement_stone_star_2": 14,
+        "essence_v2_machine_1": 2,
+        "enhancement_stone_star_1": 80,
+        "star_luck_crystal_1": 2,
+        "essence_v2_wind_1": 1,
+        "essence_v2_wind_2": 1,
+        "mana_star_3": 2,
+        "star_luck_crystal_2": 1
+      },
+      "discovered": 13,
+      "regions": 4,
+      "totals": {
+        "battles": 162,
+        "wins": 149,
+        "defeats": 13,
+        "retreats": 1,
+        "clears": 36,
+        "questions": 1598,
+        "correct": 1268,
+        "lootGold": 68960,
+        "shop": 33750,
+        "enhance": 19190,
+        "effects": 8320,
+        "habitat": 1500,
+        "claims": 600,
+        "sales": 0,
+        "gearLoot": 465,
+        "dismantled": 358,
+        "enhancements": 189,
+        "paidEffects": 41,
+        "materialLoot": {
+          "mana_star_1": 153,
+          "essence_v2_thunder_1": 26,
+          "essence_v2_wing_bug_1": 9,
+          "essence_v2_life_1": 30,
+          "essence_v2_earth_1": 1,
+          "star_luck_crystal_1": 11,
+          "essence_v2_fire_1": 5,
+          "essence_v2_humanoid_demon_1": 10,
+          "essence_v2_ice_1": 7,
+          "essence_v2_beast_dragon_1": 9,
+          "mana_star_2": 17,
+          "essence_v2_wind_1": 2,
+          "essence_v2_machine_1": 3,
+          "essence_v2_dark_1": 1,
+          "essence_v2_soul_1": 1,
+          "essence_v2_wind_2": 2,
+          "mana_star_3": 3,
+          "star_luck_crystal_2": 2
+        },
+        "materialSpend": {
+          "mana_star_1": 145,
+          "enhancement_stone_star_1": 512,
+          "essence_v2_wing_bug_1": 1,
+          "essence_v2_earth_1": 1,
+          "essence_v2_beast_dragon_1": 8,
+          "star_luck_crystal_1": 14,
+          "mana_star_2": 15,
+          "enhancement_stone_star_2": 12
+        },
+        "materialDelta": {
+          "mana_star_1": 0,
+          "essence_v2_thunder_1": 25,
+          "essence_v2_wing_bug_1": 7,
+          "essence_v2_life_1": 29,
+          "enhancement_stone_star_1": 80,
+          "essence_v2_earth_1": 0,
+          "star_luck_crystal_1": 2,
+          "essence_v2_fire_1": 5,
+          "essence_v2_humanoid_demon_1": 10,
+          "essence_v2_ice_1": 7,
+          "essence_v2_beast_dragon_1": 1,
+          "mana_star_2": 0,
+          "essence_v2_dark_1": 1,
+          "essence_v2_soul_1": 1,
+          "enhancement_stone_star_2": 14,
+          "essence_v2_machine_1": 2,
+          "essence_v2_wind_1": 1,
+          "essence_v2_wind_2": 1,
+          "mana_star_3": 2,
+          "star_luck_crystal_2": 1
+        },
+        "itemUse": {
+          "potion": 77,
+          "revive_salts": 23,
+          "ether": 23,
+          "numb_remedy": 1,
+          "return_feather": 1,
+          "hi_potion": 1
+        },
+        "effectCounts": {
+          "precise": 15,
+          "enchant": 5,
+          "offense": 5,
+          "rarity": 7,
+          "search": 9
+        }
+      },
+      "byStar": {
+        "1": {
+          "trips": 41,
+          "clears": 33,
+          "losses": 8,
+          "retreats": 0,
+          "battles": 130,
+          "wins": 122,
+          "questions": 1134,
+          "correct": 890,
+          "grossBattleGold": 48330,
+          "effectGold": 8320,
+          "actualGoldDelta": -6535,
+          "effectTrips": 35,
+          "effects": {
+            "precise": 15,
+            "enchant": 5,
+            "offense": 5,
+            "rarity": 7,
+            "search": 9
+          }
+        },
+        "2": {
+          "trips": 8,
+          "clears": 3,
+          "losses": 4,
+          "retreats": 1,
+          "battles": 29,
+          "wins": 25,
+          "questions": 424,
+          "correct": 346,
+          "grossBattleGold": 17650,
+          "effectGold": 0,
+          "actualGoldDelta": 1255,
+          "effectTrips": 0,
+          "effects": {}
+        },
+        "3": {
+          "trips": 1,
+          "clears": 0,
+          "losses": 1,
+          "retreats": 0,
+          "battles": 3,
+          "wins": 2,
+          "questions": 40,
+          "correct": 32,
+          "grossBattleGold": 2980,
+          "effectGold": 0,
+          "actualGoldDelta": -1900,
+          "effectTrips": 0,
+          "effects": {}
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Per-trip town gold deltas reconcile to original gold. Gross battle loot/material totals include pre-defeat recorded rewards and are not net income. MaterialLoot does not count dismantling output. Stock and materialDelta represent actual settled inventory.",
+    "Additional-effect field refresh and job changes, arena and bounties are not selected by this policy. Synthetic answers, no actual learning catalog progression.",
+    "The first policy was revised only in the verifier after 39/38/36 trips; balance data unchanged."
+  ]
+}

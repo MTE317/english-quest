@@ -1,3 +1,4 @@
+import { affixV4Active, isAffixV4Gear } from '../js/affix-design-v4.js';
 import * as rarityFirst from '../js/rarity-first.js';
 import { readLegacyRulesJson } from './helpers.js';
 import { facilityLevel } from '../js/facilities.js';
@@ -33,7 +34,7 @@ const text = root => typeof root === 'object' ? (root.children ?? []).map(text).
 function view(game, selection = { tab: 'gear' }) {
   const el = (tag, attrs = {}, ...children) => ({ tag, attrs, children: children.flat(Infinity).filter(c => c != null && c !== false), querySelector: () => null, addEventListener() {}, showModal() { this.open = true; }, close() { this.open = false; } });
   const context = vm.createContext({
-    ...affix, ...individual, ...rarityFirst, essenceWeight, gearAffixValue, gearFixedEffects, equipmentBaseRows, gearRarity, gearRarityLabel, storagePage, STORAGE_PAGE_SIZE, SLOT_LABEL, isRecipeUnlocked, catalogPagination: () => null,
+    ...affix, ...individual, ...rarityFirst, affixV4Active, isAffixV4Gear, essenceWeight, gearAffixValue, gearFixedEffects, equipmentBaseRows, gearRarity, gearRarityLabel, storagePage, STORAGE_PAGE_SIZE, SLOT_LABEL, isRecipeUnlocked, catalogPagination: () => null,
     el, render: (root, ...children) => { root.children = children.flat(Infinity).filter(c => c != null && c !== false); },
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
     SLOTS, weaponHands, portraitIcon: () => null, armorIcon: () => null, equipmentIcon: () => null, uiIcon: () => null,

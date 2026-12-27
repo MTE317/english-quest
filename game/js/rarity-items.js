@@ -1,3 +1,4 @@
+import { affixV4Active } from './affix-design-v4.js';
 import { RARITY_FIRST_IDS, rarityFirstQualityRange } from './rarity-first.js?v=ultimate-rarity-2';
 
 export const PROMOTION_CRYSTAL_ID = 'rarity_promotion_crystal';
@@ -26,7 +27,7 @@ export function validCrystalDropRates(rates) {
 export function crystalDropSnapshot(data) {
   const rates = data.balance?.loot_refresh?.rarityCrystalDrops;
   if (!rates) return undefined;
-  if (!validCrystalDropRates(rates) || !Object.hasOwn(rates, TRANSFER_CRYSTAL_ID) || RARITY_CRYSTAL_IDS.some(id => !data.materials.has(id)))
+  if (!validCrystalDropRates(rates) || !Object.hasOwn(rates, TRANSFER_CRYSTAL_ID) || (!affixV4Active(data)&&RARITY_CRYSTAL_IDS.some(id => !data.materials.has(id))))
     throw Error('魔晶石の戦利品設定が不正です。');
   return Object.fromEntries(RARITY_CRYSTAL_IDS.map(id => [id, [...rates[id]]]));
 }

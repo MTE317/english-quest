@@ -11,6 +11,8 @@ import {essenceRefreshActive} from './essence-grades.js?v=essence-refresh-1';
 import { rarityFirstForRun } from './rarity-first.js?v=ultimate-rarity-2';
 import { rollRarityCrystals } from './rarity-items.js?v=affix-transfer-1';
 import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
+import { affixV4ForRun, AFFIX_DESIGN_V4, dungeonProfileV4, dungeonGearWeightV4 } from './affix-design-v4.js';
+import { adventureSearchWeight, adventureEffectV4, activeAdventureEffectsV4, convertStarLuckDrops, starLuckCrystalId } from './adventure-effects-v4.js';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=step9-save-1';
 import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=step9-debug-cleanup-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
@@ -80,7 +82,9 @@ const countInRange = (rng, min, max = min) => min === max ? min : min + Math.flo
 export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ruleSnapshot) {
   if (dropRefreshActive(data) && data.worldRoutes?.nodes.some(node=>node.id===dungeonId)) {
     const star=data.dungeons.get(dungeonId).rank;
-    return rollDropRefreshMaterials(data,enemy,star,dropRefreshRole(data,enemy),rng,dropBonus,rewardForAlchemyRun(ruleSnapshot,star,'essence')?.2:0);
+    const v4=affixV4ForRun(data,ruleSnapshot);
+    const boost=v4?Boolean(adventureEffectV4(ruleSnapshot,dungeonId,'essence_gain')):Boolean(rewardForAlchemyRun(ruleSnapshot,star,'essence'));
+    return rollDropRefreshMaterials(data,enemy,star,dropRefreshRole(data,enemy),rng,dropBonus,boost?.2:0,v4);
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId)) return rollMonsterMaterials(data,enemy,rng,dropBonus,usesIntroCrafting(data,ruleSnapshot,dungeonId));
   const dt = data.dropTables.get(dungeonId);
@@ -263,17 +267,24 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
   const site = dropRefreshActive(data) && data.worldRoutes?.nodes.find(node=>node.id===dungeonId);
   if (site) {
     const star=data.dungeons.get(dungeonId).rank;
-    if(essenceRefreshActive(data)&&enemies.length) mats.enchant_powder=refreshBattlePowder(data,enemies.map(e=>dropRefreshRole(data,e)));
-    const powderReward=rewardForAlchemyRun(ruleSnapshot,star,'powder');
-    if(rewardForAlchemyRun(ruleSnapshot,star,'mana')&&mats['mana_star_'+star])mats['mana_star_'+star]+=stochasticExtra(mats['mana_star_'+star],.5,rng);
-    if(powderReward&&mats.enchant_powder)mats.enchant_powder+=stochasticExtra(mats.enchant_powder,(powderReward.value??30)/100,rng);
-    if(rewardForAlchemyRun(ruleSnapshot,star,'gold'))gold=roundGold(data,gold*1.3);
     const ranked=rarityFirstForRun(data,ruleSnapshot);
-    const dungeonProfile=ranked?dungeonLootProfileForRun(data,dungeonId,ruleSnapshot):null;
-    const weight=({category,kind})=>dungeonLootCategoryWeight(dungeonProfile,category)*dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined);
+    const v4=ranked&&affixV4ForRun(data,ruleSnapshot);
+    if(!v4&&essenceRefreshActive(data)&&enemies.length) mats.enchant_powder=refreshBattlePowder(data,enemies.map(e=>dropRefreshRole(data,e)));
+    const powderReward=!v4&&rewardForAlchemyRun(ruleSnapshot,star,'powder');
+    if(!v4&&rewardForAlchemyRun(ruleSnapshot,star,'mana')&&mats['mana_star_'+star])mats['mana_star_'+star]+=stochasticExtra(mats['mana_star_'+star],.5,rng);
+    if(powderReward&&mats.enchant_powder)mats.enchant_powder+=stochasticExtra(mats.enchant_powder,(powderReward.value??30)/100,rng);
+    if(!v4&&rewardForAlchemyRun(ruleSnapshot,star,'gold'))gold=roundGold(data,gold*1.3);
+    const profileV4=v4?dungeonProfileV4(dungeonId):null;
+    const dungeonProfile=ranked&&!v4?dungeonLootProfileForRun(data,dungeonId,ruleSnapshot):null;
+    const selected=v4?activeAdventureEffectsV4(ruleSnapshot,dungeonId):[];
+    const search=selected.find(e=>e.key==='search'||e.key==='precise');
+    const weight=row=>v4?dungeonGearWeightV4(profileV4,row.category)*adventureSearchWeight(row,search)
+      : dungeonLootCategoryWeight(dungeonProfile,row.category)*dropIncenseWeight(ruleSnapshot,star,row.category,row.kind,row.category==='armor'?row.kind.split(':')[0]:undefined);
     const ordinary=enemies.length>0&&enemies.every(enemy=>['normal','strong'].includes(dropRefreshRole(data,enemy)));
     const generations={
       dungeonProfile,
+      ...(v4?{affixDesignVersion:AFFIX_DESIGN_V4,dungeonProfileV4:profileV4,
+        focusId:selected.find(e=>e.key==='enchant')?.target,rarityBoost:selected.some(e=>e.key==='rarity')}:{}),
       cloakAccessoryTrial:ruleSnapshot?.cloakAccessoryTrial===1,
       introEquipmentTrial:introTrialRoute(ruleSnapshot,dungeonId,star),
       namedGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.namedDropGeneration??0) : NAMED_DROP_GENERATION,
@@ -289,9 +300,15 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       const named=rollExtraNamedGear(data,game,enemy,star,rng,generations);
       if (named) gear.push(named);
     }
-    if (ranked) for (const id of rollRarityCrystals(ruleSnapshot, enemies.map(e=>dropRefreshRole(data,e)),rng))
-      mats[id] = (mats[id] ?? 0) + 1;
-    if (special?.rare.reward==='crystal') addRareCrystals(star,mats,rng);
+    if(ranked){
+      const ids=rollRarityCrystals(ruleSnapshot,enemies.map(e=>dropRefreshRole(data,e)),rng);
+      if(v4)for(const [id,count] of Object.entries(convertStarLuckDrops(star,ids)))mats[id]=(mats[id]??0)+count;
+      else for(const id of ids)mats[id]=(mats[id]??0)+1;
+    }
+    if(special?.rare.reward==='crystal'){
+      if(v4){const id=starLuckCrystalId(star);mats[id]=(mats[id]??0)+2;}
+      else addRareCrystals(star,mats,rng);
+    }
     if (special?.rare.reward==='equipment') {
       gear.push(...rollRareGear(data,game,star,rng,weight,generations,rareRewards(star).weights));
     }

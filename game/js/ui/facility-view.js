@@ -1,3 +1,4 @@
+import { affixV4Active, isAffixV4Gear } from '../affix-design-v4.js';
 import { journeyTargetStar, levelTargetStar } from '../destination-star.js';
 import { ALCHEMY_CATEGORIES, ALCHEMY_TIERS, alchemyCategory, alchemyRangeLabel } from '../alchemy-v2.js?v=step9-save-1';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
@@ -238,7 +239,7 @@ function essenceExchangeView(data, g, act, essences, owned) {
 }
 
 export function itemShopWithWorkbench(data, game, selection, act) {
-  const tabs = [['shop','道具屋'], ['alchemy','調合台'],
+  const tabs = [['shop','道具屋'], ...(!affixV4Active(data)?[['alchemy','調合台']]:[]),
     ['essence','エッセンス交換']];
   const deck = el('section', { class: 'shop-view item-shop-services', 'aria-label': '道具屋の施設' });
   const isTrade = mode => mode === 'buy' || mode === 'sell';
@@ -369,7 +370,7 @@ export function workshopView(data, g, act, rng, selection) {
   }
 
   function redraw(focusPage) {
-    const tabs = [ ['gear', '装備強化'], ['enchant', 'エンチャント'], ['dismantle', '分解']];
+    const tabs = [ ['gear', '装備強化'], ...(!affixV4Active(data)?[['enchant', 'エンチャント']]:[]), ['dismantle', '分解']];
     if (!tabs.some(([id]) => id === selection.tab)) selection.tab = tabs[0][0];
     const switcher = el('div', { class: 'district-switch workshop-tabs', role: 'group', 'aria-label': '工房の窓口' },
       tabs.map(([id, title]) => el('button', { type: 'button', 'data-workshop-tab': id,
@@ -481,7 +482,7 @@ export function workshopView(data, g, act, rng, selection) {
 
   function showDismantleResult({ count, rewards }) {
     // 魔晶石は当選した分だけ先頭に。強化石は★順でまとめる。
-    const crystal = id => id.startsWith('rarity_crystal_');
+    const crystal = id => id.startsWith('rarity_crystal_')||id.startsWith('star_luck_crystal_');
     rewards.sort(([a], [b]) => Number(crystal(b)) - Number(crystal(a)) || a.localeCompare(b, 'ja', { numeric: true }));
     dialogContent('分解完了', [
       el('p', { class: 'dismantle-total' }, '装備', el('strong', {}, count), '個を分解しました'),
@@ -611,8 +612,8 @@ export function workshopView(data, g, act, rng, selection) {
       fixedEffects.length ? el('div', { class: 'small' }, fixedEffects) : null,
       el('p', { class: 'small' }, `エンチャント ${stats.length}個`, stats.length ? null : '：なし'),
       stats.length ? el('div', { class: 'small' }, stats.map(([key, raw]) => {
-        const effect = effectDisplay(data, key, effectValue(key, raw));
-        const original = effectDisplay(data, key, raw).amount;
+        const effect = effectDisplay(data, key, effectValue(key, raw), {v4:isAffixV4Gear(item)});
+        const original = effectDisplay(data, key, raw, {v4:isAffixV4Gear(item)}).amount;
         const origin = item.affixOrigins?.[key];
         const prefix = item.craftRating || origin === 'common' ? '' : origin === 'unique' ? '固有 ' : '旧方式 ';
         return equipmentEffectLine(effect, {

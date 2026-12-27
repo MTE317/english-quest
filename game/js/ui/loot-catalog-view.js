@@ -6,8 +6,8 @@ import { dropRefreshSiteInfo, showSiteDropRates, lootCategoryIcon, lootThemeChip
 
 const ALL = 'all';
 const fmtRate = n => (Math.round(n*1000)/10)+'%';
-const themeOrder = ['element','status','species','role'];
-const themeGroupNames = {element:'属性',status:'状態異常',species:'種族',role:'その他の効果'};
+const themeOrder = ['family','element','status','species','role'];
+const themeGroupNames = {family:'エンチャント系統',element:'属性',status:'状態異常',species:'種族',role:'その他の効果'};
 
 // This is also the disclosure boundary: even filter options are derived only
 // from purchased, discovered, published sites, never from the master list.
@@ -23,7 +23,7 @@ export function lootCatalogRows(data, game) {
 export function lootCatalogThemeOptions(rows) {
   const themes = new Map();
   for (const {info:{tendency:t}} of rows) {
-    themes.set(t.primaryKey,t.primary); themes.set(t.secondaryKey,t.secondary);
+    themes.set(t.primaryKey,t.primary); if(t.secondaryKey)themes.set(t.secondaryKey,t.secondary);
   }
   return themeOrder.map(group=>({
     label:themeGroupNames[group],
@@ -81,8 +81,8 @@ export function lootCatalogView(data,game,state,onHabitat) {
         el('div',{class:'loot-catalog-result-tags'},
           el('span',{class:'loot-catalog-category-chip'+(category?' is-favored':'')},
             category?lootCategoryIcon(category):null,category?t.category+' '+fmtRate(rate):'部位補正なし'),
-          lootThemeChip(t.primaryKey,t.primary,'主'),
-          lootThemeChip(t.secondaryKey,t.secondary,'副')),
+          lootThemeChip(t.primaryKey,t.primary,t.v4?null:'主'),
+          t.v4?null:lootThemeChip(t.secondaryKey,t.secondary,'副')),
         el('span',{class:'loot-catalog-expand small'},open?'閉じる ▴':'詳細 ▾'));
       buttons.set(id,button);
       return el('article',{class:'loot-catalog-result'+(open?' is-open':'')},button,

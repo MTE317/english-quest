@@ -10,6 +10,9 @@ export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=gear12-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
+import { isAffixV4Gear, affixV4Active } from './affix-design-v4.js';
+import { starLuckCrystalId } from './adventure-effects-v4.js';
+import { STAR_LUCK_DISMANTLE_CHANCE } from './adventure-rewards-v4.js';
 import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=step9-debug-cleanup-1';
 import { rollSet, rerollValue, rerollBlockReason, enchantCost, numericEffect } from './enchantment-roll.js?v=alchemy-loot-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=step9-debug-cleanup-1';
@@ -65,6 +68,7 @@ function typeMaterials(data, game, needs, { essenceId, preferSurplus = false, pr
 }
 
 function currentBrewRecipe(data, recipe) {
+  if(affixV4Active(data))return null;
   // 公開調合は現在のレシピ表を正本とする。廃止された帰還の羽などの古い見積りを再使用しない。
   if (data.alchemyConsolidated) recipe = data.alchemyRecipes.find(r=>r.id===recipe?.id);
   if (!recipe) return null;
@@ -381,8 +385,9 @@ export function bulkDismantleYield(data, gears) {
       const counts=data.balance.equipment_economy.starStones.salvage;
       const rarity = gearRarity(gear);
       stones[id]=(stones[id] ?? 0)+(counts[rarity] ?? 1);
-      const crystal = crystalByRarity.get(rarity);
-      const chance = data.balance.equipment_economy.dismantle?.crystalChance?.[rarity];
+      const v4=affixV4Active(data)||isAffixV4Gear(gear);
+      const crystal = v4?starLuckCrystalId(star):crystalByRarity.get(rarity);
+      const chance = v4?STAR_LUCK_DISMANTLE_CHANCE[rarity]:data.balance.equipment_economy.dismantle?.crystalChance?.[rarity];
       if (crystal && chance > 0 && data.materials.has(crystal)) {
         crystalRolls.push({ id: crystal, chance });
       }
@@ -460,6 +465,7 @@ function clampEquippedVitals(data, game, gear) {
 }
 
 export function qualityCrystalBlockReason(data, gear, stat) {
+  if(affixV4Active(data)||isAffixV4Gear(gear))return '新エンチャントの数値は固定されています。';
   if (!rarityFirstGear(gear) || gear.effectSchema !== AFFIX_V2) return '新方式のドロップ装備のみ使用できます。';
   if (gear.rarity === 'common' || gear.affixOrigins?.[stat] !== 'common') return 'この効果の数値は再抽選できません。';
   const def = definitionForInstance(data,gear);
@@ -467,6 +473,7 @@ export function qualityCrystalBlockReason(data, gear, stat) {
 }
 
 export function reroll(data, game, gear, stat, rng, crystalId) {
+  if(affixV4Active(data)||isAffixV4Gear(gear))throw Error('新エンチャントの数値は再抽選できません。');
   const def = definitionForInstance(data,gear);
   if (!def || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
   const mul=1;
@@ -497,6 +504,7 @@ export function reroll(data, game, gear, stat, rng, crystalId) {
 }
 
 export function promotionQuote(data, gear) {
+  if(affixV4Active(data)||isAffixV4Gear(gear))return {reason:'新方式の装備は昇格できません。'};
   if (!rarityFirstGear(gear) || gear.effectSchema !== AFFIX_V2 || !gear.dropRefresh)
     return { reason:'新方式のドロップ装備のみ昇格できます。' };
   const def = definitionForInstance(data,gear);
@@ -535,6 +543,7 @@ export function promoteGearRarity(data, game, gear, rng = Math.random) {
 
 // 新方式のドロップ装備だけを対象とし、再鍛造に限り0枠も許可。
 function rankedDropDefinition(data, gear, allowEmpty = false) {
+  if(affixV4Active(data)||isAffixV4Gear(gear))return;
   if (!rarityFirstGear(gear) || gear.effectSchema !== AFFIX_V2 || !gear.dropRefresh || gear.starterIssued) return;
   const count = RARITY_FIRST_IDS.indexOf(gear.rarity), ids = Object.keys(gear.affixes ?? {});
   if (count < (allowEmpty ? 0 : 1) || count !== ids.length || new Set(ids.map(effectFamily)).size !== count
@@ -693,6 +702,7 @@ export function singleSlotOptions(data, gear, key) {
 }
 
 export function reenchantSlot(data, game, gear, key, materialId, rng = Math.random) {
+  if(affixV4Active(data)||isAffixV4Gear(gear))throw Error('新エンチャントは再付与できません。');
   const options = singleSlotOptions(data, gear, key);
   if (options.reason) throw Error(options.reason);
   const { def, kept, accepts, gold, powder } = options;
@@ -793,6 +803,7 @@ export function enchantDefinition(data, gear) {
 }
 
 export function enchant(data, game, gear, materialId, rng = Math.random, focusId) {
+  if(affixV4Active(data)||isAffixV4Gear(gear))throw Error('新エンチャントは再付与できません。');
   const def = enchantDefinition(data, gear);
   const material = materialId ? data.materials.get(materialId) : null;
   if (!def) throw new Error('装備がありません。');

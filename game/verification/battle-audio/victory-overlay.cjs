@@ -116,14 +116,19 @@ const saveKey = 'englishQuest.save.v5';
       if(music==='on'){
         assert.ok(await page.evaluate(final=>audioPlayers.length===1&&battlePlayer.paused===final&&battlePlayer.loop&&(final?battlePlayer.pauseCount>pauseBefore:battlePlayer.pauseCount===pauseBefore)&&battlePlayer.currentTime>=10,final));
       }else assert.equal(await page.evaluate(()=>audioPlayers.length),0);
-      await page.getByRole('button',{name:'おまかせ回復',exact:true}).tap();
-      await page.getByText('おまかせ回復の結果',{exact:true}).waitFor();
+      // A completed expedition returns to town for free recovery; only intermediate
+      // victories and escaped fights expose field recovery.
+      if(final)assert.equal(await page.getByRole('button',{name:'おまかせ回復',exact:true}).count(),0);
+      else{
+        await page.getByRole('button',{name:'おまかせ回復',exact:true}).tap();
+        await page.getByText('おまかせ回復の結果',{exact:true}).waitFor();
+      }
       if(expectVictorySound)await page.waitForFunction(()=>victoryEnds===1);
       assert.equal(await page.evaluate(()=>victoryStarts.length),expectVictorySound?1:0);
       if(music==='on'){
         assert.ok(await page.evaluate(final=>battlePlayer.paused===final&&(final?battlePlayer.pauseCount>pauseBefore:battlePlayer.pauseCount===pauseBefore)&&battlePlayer.currentTime>=10,final));
       }
-      await page.getByRole('dialog').getByRole('button',{name:'閉じる',exact:true}).tap();
+      if(!final)await page.getByRole('dialog').getByRole('button',{name:'閉じる',exact:true}).tap();
       if(final){
         assert.equal(await page.evaluate(()=>audioPlayers.every(p=>p.paused)),true);
         assert.equal(await page.evaluate(()=>victoryStarts.length),expectVictorySound?1:0);

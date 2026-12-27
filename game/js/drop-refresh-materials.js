@@ -92,13 +92,13 @@ export function refreshBattlePowder(data,roles) {
   return Math.max(0,...roles.map(role=>data.balance.loot_refresh.essenceRefresh.powder[role]??0));
 }
 
-export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0, essenceBonus=0) {
+export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0, essenceBonus=0, v4=false) {
   const mana = manaCandidate(data, star, role);
   const manaDrops = mana.chance === 1 || (mana.chance > 0 && rng() < mana.chance)
     ? [{ id: mana.id, count: mana.min }] : [];
   if(essenceRefreshActive(data)){
     const row=refreshEssenceRow(data,enemy.monsterId,star,role);
-    const cap=data.balance.loot_refresh.essenceRefresh.maxChance;
+    const cap=v4&&essenceBonus>0?.9:data.balance.loot_refresh.essenceRefresh.maxChance;
     return [...manaDrops,...(row&&rng()<Math.min(cap,row.chance*Math.max(0,1+bonus)+essenceBonus)?[{id:row.id,count:row.min}]:[])];
   }
   return [

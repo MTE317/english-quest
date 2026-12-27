@@ -1,3 +1,4 @@
+import { affixV4Active } from '../affix-design-v4.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=step9-debug-cleanup-1';
@@ -336,7 +337,7 @@ function draw() {
 
   document.title = `${facility.name} - English Quest`;
   const scene = { guild: 'tavern', temple: 'temple', workshop: 'forge' }[facility.id] ?? 'town';
-  render(view, sceneHeader(facility.name, scene, { detail: facility.detail, returnToTown: true, status: statusBar(g) }),
+  render(view, sceneHeader(facility.name, scene, { detail: affixV4Active(data)&&facility.id==='workshop'?'装備の強化・分解':affixV4Active(data)&&facility.id==='items'?'道具の購入・所持品の売却・エッセンス交換':facility.detail, returnToTown: true, status: statusBar(g) }),
     flash?.text ? el('div', { class: `action-feedback ${flash.ok ? '' : 'error'}`, role: 'status' }, flash.text, el('button', { 'aria-label': '通知を閉じる', onclick: (e) => { flash = null; e.currentTarget.parentNode.remove(); } }, '×')) : null,
     facility.show());
 }

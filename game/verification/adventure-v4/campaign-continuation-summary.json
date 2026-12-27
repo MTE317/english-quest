@@ -1,0 +1,2605 @@
+{
+  "date": "2026-12-27",
+  "scope": "Continuation of organic V4 campaign, still not complete; three main chains and explicitly separated comparison/probe branches. Game balance/production flag unchanged.",
+  "main": [
+    {
+      "accuracy": 1,
+      "startingTrip": 58,
+      "endTrip": 90,
+      "reached": 2,
+      "level": 23,
+      "gold": 6795,
+      "weapon": [
+        {
+          "star": 2,
+          "rarity": "rare",
+          "enh": 3
+        },
+        {
+          "star": 3,
+          "rarity": "legendary",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "epic",
+          "enh": 0
+        },
+        {
+          "star": 2,
+          "rarity": "epic",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "legendary",
+          "enh": 3
+        },
+        {
+          "star": 3,
+          "rarity": "legendary",
+          "enh": 3
+        }
+      ],
+      "materials": {
+        "essence_v2_thunder_1": 21,
+        "essence_v2_wing_bug_1": 6,
+        "essence_v2_life_1": 41,
+        "essence_v2_fire_1": 3,
+        "essence_v2_humanoid_demon_1": 14,
+        "essence_v2_ice_1": 9,
+        "essence_v2_beast_dragon_1": 8,
+        "essence_v2_wind_1": 7,
+        "enhancement_stone_star_2": 158,
+        "essence_v2_machine_1": 14,
+        "essence_v2_water_2": 1,
+        "essence_v2_wind_2": 1,
+        "essence_v2_water_1": 2,
+        "essence_v2_soul_1": 1,
+        "essence_v2_spirit_1": 9,
+        "star_luck_crystal_2": 1,
+        "essence_v2_earth_1": 2,
+        "essence_v2_spirit_2": 3,
+        "essence_v2_wing_bug_2": 1,
+        "essence_v2_beast_dragon_2": 2,
+        "mana_star_3": 2,
+        "essence_v2_machine_2": 1,
+        "mana_star_2": 2
+      },
+      "complete": false,
+      "continuation": {
+        "trips": 32,
+        "clears": 22,
+        "losses": 9,
+        "retreats": 0,
+        "scouts": 1,
+        "battles": 119,
+        "wins": 110,
+        "questions": 1119,
+        "correct": 1119,
+        "grossBattleGold": 92620,
+        "effectGold": 8810,
+        "effectTrips": 25,
+        "fieldGold": 2000,
+        "goldDelta": 4665,
+        "byStar": {
+          "2": {
+            "clear": 22,
+            "loss": 1
+          },
+          "3": {
+            "loss": 8,
+            "scout": 1
+          }
+        }
+      },
+      "all": {
+        "trips": 90,
+        "clears": 61,
+        "losses": 27,
+        "retreats": 1,
+        "scouts": 1,
+        "battles": 312,
+        "wins": 285,
+        "questions": 2894,
+        "correct": 2894,
+        "grossBattleGold": 184240,
+        "effectGold": 17620,
+        "effectTrips": 61,
+        "fieldGold": 2000,
+        "goldDelta": -2705,
+        "byStar": {
+          "1": {
+            "clear": 32,
+            "loss": 7
+          },
+          "2": {
+            "clear": 29,
+            "loss": 8,
+            "retreat": 1
+          },
+          "3": {
+            "loss": 12,
+            "scout": 1
+          }
+        }
+      },
+      "phases": [
+        {
+          "name": "reserve-1",
+          "start": 58,
+          "end": 63,
+          "trips": 5,
+          "clears": 3,
+          "losses": 2,
+          "retreats": 0,
+          "scouts": 0,
+          "battles": 21,
+          "wins": 19,
+          "questions": 249,
+          "correct": 249,
+          "grossBattleGold": 15070,
+          "effectGold": 970,
+          "effectTrips": 3,
+          "fieldGold": 0,
+          "goldDelta": -175,
+          "byStar": {
+            "2": {
+              "clear": 3,
+              "loss": 1
+            },
+            "3": {
+              "loss": 1
+            }
+          }
+        },
+        {
+          "name": "job-campaign-1",
+          "start": 63,
+          "end": 72,
+          "trips": 9,
+          "clears": 5,
+          "losses": 4,
+          "retreats": 0,
+          "scouts": 0,
+          "battles": 34,
+          "wins": 30,
+          "questions": 321,
+          "correct": 321,
+          "grossBattleGold": 26570,
+          "effectGold": 2800,
+          "effectTrips": 8,
+          "fieldGold": 2000,
+          "goldDelta": 1935,
+          "byStar": {
+            "2": {
+              "clear": 5
+            },
+            "3": {
+              "loss": 4
+            }
+          }
+        },
+        {
+          "name": "prepared-1",
+          "start": 72,
+          "end": 77,
+          "trips": 5,
+          "clears": 4,
+          "losses": 1,
+          "retreats": 0,
+          "scouts": 0,
+          "battles": 18,
+          "wins": 17,
+          "questions": 170,
+          "correct": 170,
+          "grossBattleGold": 13890,
+          "effectGold": 1590,
+          "effectTrips": 4,
+          "fieldGold": 0,
+          "goldDelta": 3015,
+          "byStar": {
+            "2": {
+              "clear": 4
+            },
+            "3": {
+              "loss": 1
+            }
+          }
+        },
+        {
+          "name": "scout-1",
+          "start": 77,
+          "end": 90,
+          "trips": 13,
+          "clears": 10,
+          "losses": 2,
+          "retreats": 0,
+          "scouts": 1,
+          "battles": 46,
+          "wins": 44,
+          "questions": 379,
+          "correct": 379,
+          "grossBattleGold": 37090,
+          "effectGold": 3450,
+          "effectTrips": 10,
+          "fieldGold": 0,
+          "goldDelta": -110,
+          "byStar": {
+            "2": {
+              "clear": 10
+            },
+            "3": {
+              "scout": 1,
+              "loss": 2
+            }
+          }
+        }
+      ],
+      "firstStar3Clear": null,
+      "scoutEvents": [
+        {
+          "type": "trip",
+          "trip": 81,
+          "accuracy": 1,
+          "policy": "reserve",
+          "tactics": "scout",
+          "site": "map2_windward_trail",
+          "star": 3,
+          "outcome": "scout",
+          "q": 16,
+          "correct": 16,
+          "battles": 2,
+          "won": 2,
+          "maxBattle": 12,
+          "lootGold": 2380,
+          "spentEffects": 0,
+          "fieldGold": 0,
+          "effects": [],
+          "diagnostics": [
+            {
+              "boss": false,
+              "outcome": "win",
+              "questions": 12,
+              "hpBefore": 4300,
+              "hpMax": 4300,
+              "mpBefore": 671,
+              "mpMax": 671,
+              "endingKnockouts": 0
+            },
+            {
+              "boss": false,
+              "outcome": "win",
+              "questions": 4,
+              "hpBefore": 4265,
+              "hpMax": 4300,
+              "mpBefore": 564,
+              "mpMax": 671,
+              "endingKnockouts": 0
+            }
+          ],
+          "goldDelta": -4895,
+          "itemUse": {
+            "revive_salts": 1,
+            "potion": 1,
+            "return_feather": 1
+          },
+          "materialDelta": {
+            "mana_star_2": -3,
+            "mana_star_3": 1,
+            "essence_v2_wing_bug_2": 1,
+            "essence_v2_beast_dragon_2": 1
+          },
+          "reached": 2,
+          "lvs": [
+            21,
+            21,
+            21,
+            21,
+            21,
+            21
+          ],
+          "gold": 4655,
+          "weapon": [
+            {
+              "star": 2,
+              "rarity": "rare",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "epic",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "rare",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "epic",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "legendary",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "epic",
+              "enh": 3
+            }
+          ],
+          "materials": {
+            "essence_v2_thunder_1": 21,
+            "essence_v2_wing_bug_1": 5,
+            "essence_v2_life_1": 37,
+            "essence_v2_fire_1": 3,
+            "essence_v2_humanoid_demon_1": 11,
+            "essence_v2_ice_1": 9,
+            "essence_v2_beast_dragon_1": 8,
+            "essence_v2_wind_1": 9,
+            "enhancement_stone_star_2": 118,
+            "essence_v2_machine_1": 12,
+            "essence_v2_water_2": 1,
+            "essence_v2_wind_2": 1,
+            "essence_v2_water_1": 1,
+            "essence_v2_soul_1": 1,
+            "essence_v2_spirit_1": 7,
+            "star_luck_crystal_2": 1,
+            "essence_v2_earth_1": 1,
+            "essence_v2_spirit_2": 1,
+            "star_luck_crystal_1": 1,
+            "mana_star_2": 1,
+            "mana_star_3": 1,
+            "essence_v2_wing_bug_2": 1,
+            "essence_v2_beast_dragon_2": 1
+          },
+          "discovered": 16,
+          "regions": 4
+        }
+      ],
+      "jobProbe": {
+        "arena": {
+          "tier": "job_arena_1",
+          "outcome": "win",
+          "questions": 21,
+          "correct": 21,
+          "unlocked": [
+            "paladin",
+            "berserker",
+            "samurai",
+            "gladiator",
+            "warrior_monk",
+            "elementalist",
+            "shrine_maiden",
+            "dancer",
+            "apothecary"
+          ]
+        },
+        "checks": [
+          {
+            "index": 1,
+            "id": "paladin",
+            "fee": 500,
+            "mana": [
+              {
+                "id": "mana_star_1",
+                "name": "魔素 ★1",
+                "need": 2,
+                "owned": 0,
+                "enough": false,
+                "available": 0
+              },
+              {
+                "id": "mana_star_3",
+                "name": "魔素 ★3",
+                "need": 2,
+                "owned": 4,
+                "enough": true
+              }
+            ],
+            "essences": [
+              {
+                "id": "essence_v2_light_1",
+                "name": "光のエッセンスⅠ",
+                "need": 1,
+                "owned": 0,
+                "enough": false
+              },
+              {
+                "id": "essence_v2_life_1",
+                "name": "生命のエッセンスⅠ",
+                "need": 1,
+                "owned": 35,
+                "enough": true
+              }
+            ],
+            "ready": true
+          }
+        ],
+        "change": {
+          "index": 1,
+          "previous": "knight",
+          "job": "paladin",
+          "fee": 500,
+          "materials": {
+            "mana_star_3": 2,
+            "essence_v2_life_1": 1
+          },
+          "weapon": "sword"
+        }
+      },
+      "featherSpend": 5000,
+      "totals": {
+        "battles": 312,
+        "wins": 285,
+        "defeats": 27,
+        "retreats": 2,
+        "clears": 61,
+        "questions": 2894,
+        "correct": 2894,
+        "lootGold": 184240,
+        "shop": 74400,
+        "enhance": 36990,
+        "effects": 17620,
+        "habitat": 5100,
+        "claims": 4200,
+        "sales": 2675,
+        "gearLoot": 847,
+        "dismantled": 589,
+        "enhancements": 277,
+        "paidEffects": 82,
+        "materialLoot": {
+          "mana_star_1": 135,
+          "essence_v2_thunder_1": 22,
+          "essence_v2_wing_bug_1": 12,
+          "essence_v2_life_1": 44,
+          "essence_v2_fire_1": 3,
+          "star_luck_crystal_1": 46,
+          "essence_v2_humanoid_demon_1": 14,
+          "essence_v2_ice_1": 9,
+          "essence_v2_beast_dragon_1": 16,
+          "essence_v2_dark_1": 1,
+          "essence_v2_wind_1": 13,
+          "mana_star_2": 113,
+          "essence_v2_machine_1": 15,
+          "mana_star_3": 23,
+          "essence_v2_water_2": 2,
+          "essence_v2_beast_dragon_2": 11,
+          "essence_v2_wind_2": 2,
+          "essence_v2_water_1": 2,
+          "essence_v2_soul_1": 2,
+          "essence_v2_spirit_1": 9,
+          "star_luck_crystal_2": 2,
+          "essence_v2_wing_bug_2": 3,
+          "essence_v2_earth_1": 2,
+          "essence_v2_spirit_2": 4,
+          "essence_v2_machine_2": 2
+        },
+        "materialSpend": {
+          "mana_star_1": 127,
+          "enhancement_stone_star_1": 755,
+          "essence_v2_wing_bug_1": 4,
+          "essence_v2_life_1": 1,
+          "essence_v2_beast_dragon_1": 8,
+          "star_luck_crystal_1": 48,
+          "mana_star_2": 105,
+          "enhancement_stone_star_2": 168,
+          "mana_star_3": 9,
+          "essence_v2_beast_dragon_2": 6,
+          "essence_v2_wind_1": 6
+        },
+        "materialDelta": {
+          "mana_star_1": 0,
+          "essence_v2_thunder_1": 21,
+          "essence_v2_wing_bug_1": 6,
+          "essence_v2_life_1": 42,
+          "enhancement_stone_star_1": 0,
+          "essence_v2_fire_1": 3,
+          "star_luck_crystal_1": 0,
+          "essence_v2_humanoid_demon_1": 14,
+          "essence_v2_ice_1": 9,
+          "essence_v2_beast_dragon_1": 8,
+          "essence_v2_wind_1": 7,
+          "mana_star_2": 2,
+          "enhancement_stone_star_2": 158,
+          "essence_v2_machine_1": 14,
+          "mana_star_3": 4,
+          "essence_v2_water_2": 1,
+          "essence_v2_beast_dragon_2": 2,
+          "essence_v2_wind_2": 1,
+          "essence_v2_water_1": 2,
+          "essence_v2_soul_1": 1,
+          "essence_v2_spirit_1": 9,
+          "star_luck_crystal_2": 1,
+          "essence_v2_earth_1": 2,
+          "essence_v2_spirit_2": 3,
+          "essence_v2_wing_bug_2": 1,
+          "essence_v2_machine_2": 1
+        },
+        "itemUse": {
+          "potion": 140,
+          "revive_salts": 36,
+          "ether": 43,
+          "numb_remedy": 3,
+          "return_feather": 2,
+          "hi_potion": 14,
+          "throat_drop": 2
+        },
+        "effectCounts": {
+          "precise": 14,
+          "enchant": 14,
+          "offense": 7,
+          "search": 19,
+          "rarity": 24,
+          "offense_refresh": 4
+        },
+        "featherSpend": 5000,
+        "scouts": 1,
+        "scoutsByStar": {
+          "3": 1
+        }
+      }
+    },
+    {
+      "accuracy": 0.9,
+      "startingTrip": 52,
+      "endTrip": 84,
+      "reached": 2,
+      "level": 24,
+      "gold": 5100,
+      "weapon": [
+        {
+          "star": 3,
+          "rarity": "uncommon",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "artifact",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "epic",
+          "enh": 3
+        },
+        {
+          "star": 3,
+          "rarity": "epic",
+          "enh": 3
+        },
+        {
+          "star": 2,
+          "rarity": "legendary",
+          "enh": 3
+        },
+        {
+          "star": 3,
+          "rarity": "epic",
+          "enh": 3
+        }
+      ],
+      "materials": {
+        "essence_v2_thunder_1": 22,
+        "essence_v2_wing_bug_1": 5,
+        "essence_v2_life_1": 42,
+        "essence_v2_fire_1": 3,
+        "essence_v2_humanoid_demon_1": 5,
+        "essence_v2_ice_1": 8,
+        "essence_v2_beast_dragon_1": 2,
+        "essence_v2_wind_1": 8,
+        "essence_v2_earth_1": 3,
+        "essence_v2_machine_1": 16,
+        "essence_v2_soul_1": 4,
+        "essence_v2_wind_2": 5,
+        "star_luck_crystal_2": 3,
+        "essence_v2_water_2": 2,
+        "essence_v2_water_1": 4,
+        "essence_v2_beast_dragon_2": 4,
+        "essence_v2_spirit_1": 11,
+        "essence_v2_wing_bug_2": 1,
+        "enhancement_stone_star_2": 69,
+        "enhancement_stone_star_1": 1,
+        "enhancement_stone_star_3": 2,
+        "mana_star_3": 2,
+        "essence_v2_spirit_2": 1,
+        "mana_star_2": 5
+      },
+      "complete": false,
+      "continuation": {
+        "trips": 32,
+        "clears": 20,
+        "losses": 10,
+        "retreats": 1,
+        "scouts": 1,
+        "battles": 129,
+        "wins": 119,
+        "questions": 1303,
+        "correct": 1172,
+        "grossBattleGold": 109560,
+        "effectGold": 10520,
+        "effectTrips": 25,
+        "fieldGold": 500,
+        "goldDelta": 3170,
+        "byStar": {
+          "2": {
+            "loss": 3,
+            "clear": 20
+          },
+          "3": {
+            "loss": 7,
+            "retreat": 1,
+            "scout": 1
+          }
+        }
+      },
+      "all": {
+        "trips": 84,
+        "clears": 57,
+        "losses": 25,
+        "retreats": 1,
+        "scouts": 1,
+        "battles": 307,
+        "wins": 282,
+        "questions": 2998,
+        "correct": 2667,
+        "grossBattleGold": 190830,
+        "effectGold": 17850,
+        "effectTrips": 57,
+        "fieldGold": 500,
+        "goldDelta": -4900,
+        "byStar": {
+          "1": {
+            "clear": 31,
+            "loss": 7
+          },
+          "2": {
+            "clear": 26,
+            "loss": 10
+          },
+          "3": {
+            "loss": 8,
+            "retreat": 1,
+            "scout": 1
+          }
+        }
+      },
+      "phases": [
+        {
+          "name": "reserve-9",
+          "start": 52,
+          "end": 66,
+          "trips": 14,
+          "clears": 6,
+          "losses": 7,
+          "retreats": 1,
+          "scouts": 0,
+          "battles": 65,
+          "wins": 58,
+          "questions": 771,
+          "correct": 681,
+          "grossBattleGold": 59550,
+          "effectGold": 4220,
+          "effectTrips": 11,
+          "fieldGold": 0,
+          "goldDelta": 1525,
+          "byStar": {
+            "2": {
+              "loss": 3,
+              "clear": 6
+            },
+            "3": {
+              "loss": 4,
+              "retreat": 1
+            }
+          }
+        },
+        {
+          "name": "prepared-9",
+          "start": 66,
+          "end": 72,
+          "trips": 6,
+          "clears": 5,
+          "losses": 1,
+          "retreats": 0,
+          "scouts": 0,
+          "battles": 21,
+          "wins": 20,
+          "questions": 153,
+          "correct": 143,
+          "grossBattleGold": 15490,
+          "effectGold": 3170,
+          "effectTrips": 6,
+          "fieldGold": 500,
+          "goldDelta": 405,
+          "byStar": {
+            "2": {
+              "clear": 5
+            },
+            "3": {
+              "loss": 1
+            }
+          }
+        },
+        {
+          "name": "scout-9",
+          "start": 72,
+          "end": 84,
+          "trips": 12,
+          "clears": 9,
+          "losses": 2,
+          "retreats": 0,
+          "scouts": 1,
+          "battles": 43,
+          "wins": 41,
+          "questions": 379,
+          "correct": 348,
+          "grossBattleGold": 34520,
+          "effectGold": 3130,
+          "effectTrips": 8,
+          "fieldGold": 0,
+          "goldDelta": 1240,
+          "byStar": {
+            "2": {
+              "clear": 9
+            },
+            "3": {
+              "scout": 1,
+              "loss": 2
+            }
+          }
+        }
+      ],
+      "firstStar3Clear": null,
+      "scoutEvents": [
+        {
+          "type": "trip",
+          "trip": 77,
+          "accuracy": 0.9,
+          "policy": "reserve",
+          "tactics": "scout",
+          "site": "map2_windward_trail",
+          "star": 3,
+          "outcome": "scout",
+          "q": 20,
+          "correct": 16,
+          "battles": 2,
+          "won": 2,
+          "maxBattle": 11,
+          "lootGold": 2390,
+          "spentEffects": 0,
+          "fieldGold": 0,
+          "effects": [],
+          "diagnostics": [
+            {
+              "boss": false,
+              "outcome": "win",
+              "questions": 9,
+              "hpBefore": 4995,
+              "hpMax": 4995,
+              "mpBefore": 690,
+              "mpMax": 690,
+              "endingKnockouts": 0
+            },
+            {
+              "boss": false,
+              "outcome": "win",
+              "questions": 11,
+              "hpBefore": 4995,
+              "hpMax": 4995,
+              "mpBefore": 598,
+              "mpMax": 690,
+              "endingKnockouts": 0
+            }
+          ],
+          "goldDelta": -5280,
+          "itemUse": {
+            "return_feather": 1
+          },
+          "materialDelta": {
+            "enhancement_stone_star_2": 6,
+            "mana_star_2": -2,
+            "mana_star_3": 1
+          },
+          "reached": 2,
+          "lvs": [
+            23,
+            23,
+            23,
+            23,
+            23,
+            23
+          ],
+          "gold": 4850,
+          "weapon": [
+            {
+              "star": 2,
+              "rarity": "epic",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "artifact",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "epic",
+              "enh": 3
+            },
+            {
+              "star": 3,
+              "rarity": "epic",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "legendary",
+              "enh": 3
+            },
+            {
+              "star": 3,
+              "rarity": "epic",
+              "enh": 3
+            }
+          ],
+          "materials": {
+            "essence_v2_thunder_1": 22,
+            "essence_v2_wing_bug_1": 6,
+            "essence_v2_life_1": 37,
+            "essence_v2_fire_1": 3,
+            "essence_v2_humanoid_demon_1": 5,
+            "essence_v2_ice_1": 8,
+            "essence_v2_beast_dragon_1": 2,
+            "star_luck_crystal_1": 1,
+            "essence_v2_wind_1": 5,
+            "essence_v2_earth_1": 2,
+            "essence_v2_machine_1": 14,
+            "essence_v2_soul_1": 4,
+            "essence_v2_wind_2": 5,
+            "star_luck_crystal_2": 3,
+            "essence_v2_water_2": 2,
+            "essence_v2_water_1": 3,
+            "essence_v2_beast_dragon_2": 5,
+            "essence_v2_spirit_1": 9,
+            "essence_v2_wing_bug_2": 1,
+            "enhancement_stone_star_2": 49,
+            "enhancement_stone_star_1": 1,
+            "enhancement_stone_star_3": 2,
+            "mana_star_3": 1
+          },
+          "discovered": 16,
+          "regions": 4
+        }
+      ],
+      "jobProbe": null,
+      "featherSpend": 5000,
+      "totals": {
+        "battles": 307,
+        "wins": 282,
+        "defeats": 25,
+        "retreats": 2,
+        "clears": 57,
+        "questions": 2998,
+        "correct": 2667,
+        "lootGold": 190830,
+        "shop": 74350,
+        "enhance": 38180,
+        "effects": 17850,
+        "habitat": 4800,
+        "claims": 3900,
+        "sales": 2560,
+        "gearLoot": 860,
+        "dismantled": 567,
+        "enhancements": 262,
+        "paidEffects": 81,
+        "materialLoot": {
+          "mana_star_1": 129,
+          "essence_v2_thunder_1": 23,
+          "essence_v2_wing_bug_1": 13,
+          "essence_v2_life_1": 44,
+          "essence_v2_fire_1": 3,
+          "star_luck_crystal_1": 34,
+          "essence_v2_beast_dragon_1": 12,
+          "essence_v2_humanoid_demon_1": 6,
+          "essence_v2_ice_1": 8,
+          "essence_v2_wind_1": 9,
+          "essence_v2_earth_1": 6,
+          "mana_star_2": 108,
+          "essence_v2_machine_1": 17,
+          "essence_v2_soul_1": 7,
+          "essence_v2_wind_2": 16,
+          "mana_star_3": 45,
+          "star_luck_crystal_2": 4,
+          "essence_v2_water_2": 2,
+          "essence_v2_beast_dragon_2": 12,
+          "essence_v2_water_1": 4,
+          "essence_v2_spirit_1": 11,
+          "essence_v2_spirit_2": 5,
+          "essence_v2_wing_bug_2": 2
+        },
+        "materialSpend": {
+          "mana_star_1": 122,
+          "enhancement_stone_star_1": 701,
+          "essence_v2_wing_bug_1": 5,
+          "essence_v2_life_1": 1,
+          "star_luck_crystal_1": 44,
+          "essence_v2_beast_dragon_1": 10,
+          "mana_star_2": 91,
+          "enhancement_stone_star_2": 250,
+          "essence_v2_wind_2": 4,
+          "mana_star_3": 26,
+          "enhancement_stone_star_3": 6,
+          "essence_v2_wind_1": 1,
+          "essence_v2_beast_dragon_2": 3,
+          "essence_v2_earth_1": 3
+        },
+        "materialDelta": {
+          "mana_star_1": 0,
+          "essence_v2_thunder_1": 22,
+          "essence_v2_wing_bug_1": 5,
+          "essence_v2_life_1": 42,
+          "enhancement_stone_star_1": 1,
+          "essence_v2_fire_1": 3,
+          "star_luck_crystal_1": 0,
+          "essence_v2_beast_dragon_1": 2,
+          "essence_v2_humanoid_demon_1": 5,
+          "essence_v2_ice_1": 8,
+          "essence_v2_wind_1": 8,
+          "essence_v2_earth_1": 3,
+          "mana_star_2": 5,
+          "essence_v2_machine_1": 16,
+          "enhancement_stone_star_2": 69,
+          "essence_v2_soul_1": 4,
+          "essence_v2_wind_2": 5,
+          "mana_star_3": 2,
+          "star_luck_crystal_2": 3,
+          "essence_v2_water_2": 2,
+          "essence_v2_water_1": 4,
+          "essence_v2_beast_dragon_2": 4,
+          "essence_v2_spirit_1": 11,
+          "enhancement_stone_star_3": 2,
+          "essence_v2_wing_bug_2": 1,
+          "essence_v2_spirit_2": 1
+        },
+        "itemUse": {
+          "potion": 135,
+          "revive_salts": 35,
+          "ether": 43,
+          "hi_potion": 17,
+          "antidote": 1,
+          "numb_remedy": 5,
+          "return_feather": 2,
+          "throat_drop": 2
+        },
+        "effectCounts": {
+          "precise": 12,
+          "enchant": 17,
+          "rarity": 22,
+          "offense": 9,
+          "search": 20,
+          "offense_refresh": 1
+        },
+        "featherSpend": 5000,
+        "scouts": 1,
+        "scoutsByStar": {
+          "3": 1
+        }
+      }
+    },
+    {
+      "accuracy": 0.8,
+      "startingTrip": 50,
+      "endTrip": 90,
+      "reached": 3,
+      "level": 22,
+      "gold": 7275,
+      "weapon": [
+        {
+          "star": 3,
+          "rarity": "common",
+          "enh": 3
+        },
+        {
+          "star": 3,
+          "rarity": "common",
+          "enh": 3
+        },
+        {
+          "star": 3,
+          "rarity": "common",
+          "enh": 3
+        },
+        {
+          "star": 3,
+          "rarity": "uncommon",
+          "enh": 3
+        },
+        {
+          "star": 3,
+          "rarity": "rare",
+          "enh": 3
+        },
+        {
+          "star": 3,
+          "rarity": "epic",
+          "enh": 3
+        }
+      ],
+      "materials": {
+        "essence_v2_thunder_1": 19,
+        "essence_v2_wing_bug_1": 10,
+        "essence_v2_life_1": 43,
+        "essence_v2_fire_1": 5,
+        "essence_v2_humanoid_demon_1": 12,
+        "essence_v2_ice_1": 7,
+        "essence_v2_dark_1": 1,
+        "essence_v2_soul_1": 2,
+        "enhancement_stone_star_2": 144,
+        "essence_v2_machine_1": 3,
+        "star_luck_crystal_1": 1,
+        "essence_v2_wind_1": 12,
+        "essence_v2_wind_2": 5,
+        "mana_star_3": 7,
+        "star_luck_crystal_2": 2,
+        "essence_v2_spirit_1": 1,
+        "essence_v2_water_2": 2,
+        "essence_v2_earth_1": 5,
+        "essence_v2_beast_dragon_2": 7,
+        "essence_v2_water_1": 8,
+        "enhancement_stone_star_3": 7,
+        "mana_star_2": 3,
+        "enhancement_stone_star_1": 2
+      },
+      "complete": false,
+      "continuation": {
+        "trips": 40,
+        "clears": 28,
+        "losses": 11,
+        "retreats": 0,
+        "scouts": 1,
+        "battles": 131,
+        "wins": 120,
+        "questions": 1356,
+        "correct": 1082,
+        "grossBattleGold": 105390,
+        "effectGold": 11690,
+        "effectTrips": 30,
+        "fieldGold": 0,
+        "goldDelta": 4455,
+        "byStar": {
+          "2": {
+            "loss": 6,
+            "clear": 27
+          },
+          "3": {
+            "loss": 4,
+            "scout": 1,
+            "clear": 1
+          },
+          "4": {
+            "loss": 1
+          }
+        }
+      },
+      "all": {
+        "trips": 90,
+        "clears": 64,
+        "losses": 24,
+        "retreats": 1,
+        "scouts": 1,
+        "battles": 293,
+        "wins": 269,
+        "questions": 2954,
+        "correct": 2350,
+        "grossBattleGold": 174350,
+        "effectGold": 20010,
+        "effectTrips": 65,
+        "fieldGold": 0,
+        "goldDelta": -2725,
+        "byStar": {
+          "1": {
+            "clear": 33,
+            "loss": 8
+          },
+          "2": {
+            "loss": 10,
+            "retreat": 1,
+            "clear": 30
+          },
+          "3": {
+            "loss": 5,
+            "scout": 1,
+            "clear": 1
+          },
+          "4": {
+            "loss": 1
+          }
+        }
+      },
+      "phases": [
+        {
+          "name": "reserve-8",
+          "start": 50,
+          "end": 62,
+          "trips": 12,
+          "clears": 3,
+          "losses": 9,
+          "retreats": 0,
+          "scouts": 0,
+          "battles": 41,
+          "wins": 32,
+          "questions": 488,
+          "correct": 379,
+          "grossBattleGold": 27950,
+          "effectGold": 810,
+          "effectTrips": 4,
+          "fieldGold": 0,
+          "goldDelta": -1045,
+          "byStar": {
+            "2": {
+              "loss": 6,
+              "clear": 3
+            },
+            "3": {
+              "loss": 3
+            }
+          }
+        },
+        {
+          "name": "prepared-8",
+          "start": 62,
+          "end": 72,
+          "trips": 10,
+          "clears": 10,
+          "losses": 0,
+          "retreats": 0,
+          "scouts": 0,
+          "battles": 30,
+          "wins": 30,
+          "questions": 305,
+          "correct": 248,
+          "grossBattleGold": 22010,
+          "effectGold": 3440,
+          "effectTrips": 9,
+          "fieldGold": 0,
+          "goldDelta": 10540,
+          "byStar": {
+            "2": {
+              "clear": 10
+            }
+          }
+        },
+        {
+          "name": "scout-8",
+          "start": 72,
+          "end": 90,
+          "trips": 18,
+          "clears": 15,
+          "losses": 2,
+          "retreats": 0,
+          "scouts": 1,
+          "battles": 60,
+          "wins": 58,
+          "questions": 563,
+          "correct": 455,
+          "grossBattleGold": 55430,
+          "effectGold": 7440,
+          "effectTrips": 17,
+          "fieldGold": 0,
+          "goldDelta": -5040,
+          "byStar": {
+            "2": {
+              "clear": 14
+            },
+            "3": {
+              "scout": 1,
+              "loss": 1,
+              "clear": 1
+            },
+            "4": {
+              "loss": 1
+            }
+          }
+        }
+      ],
+      "firstStar3Clear": 84,
+      "scoutEvents": [
+        {
+          "type": "trip",
+          "trip": 76,
+          "accuracy": 0.8,
+          "policy": "reserve",
+          "tactics": "scout",
+          "site": "map1_valley",
+          "star": 3,
+          "outcome": "scout",
+          "q": 27,
+          "correct": 19,
+          "battles": 2,
+          "won": 2,
+          "maxBattle": 14,
+          "lootGold": 3690,
+          "spentEffects": 500,
+          "fieldGold": 0,
+          "effects": [
+            "offense"
+          ],
+          "diagnostics": [
+            {
+              "boss": false,
+              "outcome": "win",
+              "questions": 13,
+              "hpBefore": 4006,
+              "hpMax": 4006,
+              "mpBefore": 592,
+              "mpMax": 592,
+              "endingKnockouts": 0
+            },
+            {
+              "boss": false,
+              "outcome": "win",
+              "questions": 14,
+              "hpBefore": 3711,
+              "hpMax": 4006,
+              "mpBefore": 436,
+              "mpMax": 592,
+              "endingKnockouts": 0
+            }
+          ],
+          "goldDelta": -6150,
+          "itemUse": {
+            "return_feather": 1
+          },
+          "materialDelta": {
+            "enhancement_stone_star_2": 4,
+            "enhancement_stone_star_1": -1,
+            "essence_v2_wind_2": 2,
+            "mana_star_3": 2,
+            "essence_v2_water_2": 1,
+            "mana_star_2": -3
+          },
+          "reached": 2,
+          "lvs": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "gold": 7455,
+          "weapon": [
+            {
+              "star": 2,
+              "rarity": "artifact",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "legendary",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "epic",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "epic",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "artifact",
+              "enh": 3
+            },
+            {
+              "star": 2,
+              "rarity": "rare",
+              "enh": 2
+            }
+          ],
+          "materials": {
+            "essence_v2_thunder_1": 19,
+            "essence_v2_wing_bug_1": 10,
+            "essence_v2_life_1": 34,
+            "essence_v2_fire_1": 5,
+            "essence_v2_humanoid_demon_1": 12,
+            "essence_v2_ice_1": 7,
+            "essence_v2_dark_1": 1,
+            "essence_v2_soul_1": 2,
+            "enhancement_stone_star_2": 117,
+            "essence_v2_machine_1": 3,
+            "enhancement_stone_star_1": 1,
+            "star_luck_crystal_1": 1,
+            "essence_v2_wind_1": 9,
+            "essence_v2_wind_2": 5,
+            "mana_star_3": 10,
+            "star_luck_crystal_2": 1,
+            "essence_v2_spirit_1": 1,
+            "essence_v2_water_2": 2,
+            "essence_v2_earth_1": 6,
+            "essence_v2_beast_dragon_2": 1,
+            "essence_v2_water_1": 3
+          },
+          "discovered": 14,
+          "regions": 4
+        }
+      ],
+      "jobProbe": null,
+      "featherSpend": 10000,
+      "totals": {
+        "battles": 293,
+        "wins": 269,
+        "defeats": 24,
+        "retreats": 2,
+        "clears": 64,
+        "questions": 2954,
+        "correct": 2350,
+        "lootGold": 174350,
+        "shop": 77050,
+        "enhance": 38155,
+        "effects": 20010,
+        "habitat": 2100,
+        "claims": 1200,
+        "sales": 2730,
+        "gearLoot": 824,
+        "dismantled": 595,
+        "enhancements": 256,
+        "paidEffects": 94,
+        "materialLoot": {
+          "mana_star_1": 153,
+          "essence_v2_thunder_1": 26,
+          "essence_v2_wing_bug_1": 17,
+          "essence_v2_life_1": 46,
+          "essence_v2_earth_1": 7,
+          "star_luck_crystal_1": 14,
+          "essence_v2_fire_1": 5,
+          "essence_v2_humanoid_demon_1": 12,
+          "essence_v2_ice_1": 7,
+          "essence_v2_beast_dragon_1": 9,
+          "mana_star_2": 102,
+          "essence_v2_wind_1": 20,
+          "essence_v2_machine_1": 5,
+          "essence_v2_dark_1": 1,
+          "essence_v2_soul_1": 3,
+          "essence_v2_wind_2": 13,
+          "mana_star_3": 39,
+          "star_luck_crystal_2": 3,
+          "essence_v2_spirit_1": 1,
+          "essence_v2_beast_dragon_2": 12,
+          "essence_v2_water_2": 2,
+          "essence_v2_water_1": 8
+        },
+        "materialSpend": {
+          "mana_star_1": 145,
+          "enhancement_stone_star_1": 800,
+          "essence_v2_wing_bug_1": 6,
+          "essence_v2_earth_1": 2,
+          "essence_v2_beast_dragon_1": 9,
+          "star_luck_crystal_1": 20,
+          "mana_star_2": 93,
+          "enhancement_stone_star_2": 176,
+          "essence_v2_life_1": 2,
+          "essence_v2_thunder_1": 6,
+          "essence_v2_wind_2": 4,
+          "mana_star_3": 19,
+          "essence_v2_wind_1": 7,
+          "essence_v2_beast_dragon_2": 1
+        },
+        "materialDelta": {
+          "mana_star_1": 0,
+          "essence_v2_thunder_1": 19,
+          "essence_v2_wing_bug_1": 10,
+          "essence_v2_life_1": 43,
+          "enhancement_stone_star_1": 2,
+          "essence_v2_earth_1": 5,
+          "star_luck_crystal_1": 1,
+          "essence_v2_fire_1": 5,
+          "essence_v2_humanoid_demon_1": 12,
+          "essence_v2_ice_1": 7,
+          "essence_v2_beast_dragon_1": 0,
+          "mana_star_2": 3,
+          "essence_v2_dark_1": 1,
+          "essence_v2_soul_1": 2,
+          "enhancement_stone_star_2": 144,
+          "essence_v2_machine_1": 3,
+          "essence_v2_wind_1": 12,
+          "essence_v2_wind_2": 5,
+          "mana_star_3": 7,
+          "star_luck_crystal_2": 2,
+          "essence_v2_spirit_1": 1,
+          "essence_v2_water_2": 2,
+          "essence_v2_beast_dragon_2": 7,
+          "essence_v2_water_1": 8,
+          "enhancement_stone_star_3": 7
+        },
+        "itemUse": {
+          "potion": 130,
+          "revive_salts": 33,
+          "ether": 45,
+          "numb_remedy": 2,
+          "return_feather": 2,
+          "hi_potion": 12,
+          "antidote": 2,
+          "hi_revive_salts": 1
+        },
+        "effectCounts": {
+          "precise": 27,
+          "enchant": 28,
+          "offense": 9,
+          "rarity": 10,
+          "search": 20
+        },
+        "featherSpend": 10000,
+        "scouts": 1,
+        "scoutsByStar": {
+          "3": 1
+        }
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "name": "baseline-1",
+      "trips": 12,
+      "clears": 7,
+      "losses": 5,
+      "retreats": 0,
+      "scouts": 0,
+      "battles": 56,
+      "wins": 51,
+      "questions": 589,
+      "correct": 589,
+      "grossBattleGold": 43920,
+      "effectGold": 1050,
+      "effectTrips": 3,
+      "fieldGold": 0,
+      "goldDelta": 1040,
+      "byStar": {
+        "2": {
+          "clear": 7,
+          "loss": 3
+        },
+        "3": {
+          "loss": 2
+        }
+      },
+      "startTrip": 58,
+      "endTrip": 70,
+      "gold": 3670,
+      "level": 21,
+      "reached": 2,
+      "materials": {
+        "essence_v2_thunder_1": 21,
+        "essence_v2_wing_bug_1": 8,
+        "essence_v2_life_1": 35,
+        "essence_v2_fire_1": 3,
+        "essence_v2_humanoid_demon_1": 8,
+        "essence_v2_ice_1": 9,
+        "essence_v2_beast_dragon_1": 12,
+        "essence_v2_wind_1": 4,
+        "enhancement_stone_star_2": 29,
+        "essence_v2_machine_1": 10,
+        "mana_star_3": 7,
+        "essence_v2_water_2": 1,
+        "essence_v2_beast_dragon_2": 4,
+        "essence_v2_water_1": 1,
+        "essence_v2_soul_1": 2,
+        "essence_v2_spirit_1": 4,
+        "enhancement_stone_star_1": 1,
+        "star_luck_crystal_1": 3,
+        "essence_v2_wing_bug_2": 1
+      }
+    },
+    {
+      "name": "reserve-1",
+      "trips": 12,
+      "clears": 4,
+      "losses": 8,
+      "retreats": 0,
+      "scouts": 0,
+      "battles": 52,
+      "wins": 44,
+      "questions": 562,
+      "correct": 562,
+      "grossBattleGold": 43120,
+      "effectGold": 1120,
+      "effectTrips": 4,
+      "fieldGold": 0,
+      "goldDelta": -195,
+      "byStar": {
+        "2": {
+          "clear": 4,
+          "loss": 2
+        },
+        "3": {
+          "loss": 6
+        }
+      },
+      "startTrip": 58,
+      "endTrip": 70,
+      "gold": 2435,
+      "level": 22,
+      "reached": 2,
+      "materials": {
+        "essence_v2_thunder_1": 21,
+        "essence_v2_wing_bug_1": 8,
+        "essence_v2_life_1": 35,
+        "essence_v2_fire_1": 3,
+        "star_luck_crystal_1": 9,
+        "essence_v2_humanoid_demon_1": 8,
+        "essence_v2_ice_1": 9,
+        "essence_v2_beast_dragon_1": 9,
+        "essence_v2_wind_1": 3,
+        "enhancement_stone_star_2": 30,
+        "essence_v2_machine_1": 5,
+        "mana_star_3": 12,
+        "essence_v2_water_2": 1,
+        "essence_v2_beast_dragon_2": 5,
+        "essence_v2_wind_2": 1,
+        "essence_v2_water_1": 1,
+        "essence_v2_soul_1": 3,
+        "essence_v2_spirit_2": 1
+      }
+    },
+    {
+      "name": "reserve-9",
+      "trips": 14,
+      "clears": 6,
+      "losses": 7,
+      "retreats": 1,
+      "scouts": 0,
+      "battles": 65,
+      "wins": 58,
+      "questions": 771,
+      "correct": 681,
+      "grossBattleGold": 59550,
+      "effectGold": 4220,
+      "effectTrips": 11,
+      "fieldGold": 0,
+      "goldDelta": 1525,
+      "byStar": {
+        "2": {
+          "loss": 3,
+          "clear": 6
+        },
+        "3": {
+          "loss": 4,
+          "retreat": 1
+        }
+      },
+      "startTrip": 52,
+      "endTrip": 66,
+      "gold": 3455,
+      "level": 22,
+      "reached": 2,
+      "materials": {
+        "essence_v2_thunder_1": 22,
+        "essence_v2_wing_bug_1": 7,
+        "essence_v2_life_1": 34,
+        "essence_v2_fire_1": 3,
+        "essence_v2_humanoid_demon_1": 5,
+        "essence_v2_ice_1": 8,
+        "essence_v2_beast_dragon_1": 3,
+        "star_luck_crystal_1": 15,
+        "essence_v2_wind_1": 3,
+        "essence_v2_earth_1": 3,
+        "essence_v2_machine_1": 11,
+        "essence_v2_soul_1": 4,
+        "essence_v2_wind_2": 7,
+        "mana_star_3": 6,
+        "star_luck_crystal_2": 3,
+        "essence_v2_water_2": 2,
+        "essence_v2_water_1": 2,
+        "essence_v2_beast_dragon_2": 4,
+        "essence_v2_spirit_1": 5,
+        "mana_star_2": 1,
+        "essence_v2_wing_bug_2": 1
+      }
+    },
+    {
+      "name": "reserve-8",
+      "trips": 12,
+      "clears": 3,
+      "losses": 9,
+      "retreats": 0,
+      "scouts": 0,
+      "battles": 41,
+      "wins": 32,
+      "questions": 488,
+      "correct": 379,
+      "grossBattleGold": 27950,
+      "effectGold": 810,
+      "effectTrips": 4,
+      "fieldGold": 0,
+      "goldDelta": -1045,
+      "byStar": {
+        "2": {
+          "loss": 6,
+          "clear": 3
+        },
+        "3": {
+          "loss": 3
+        }
+      },
+      "startTrip": 50,
+      "endTrip": 62,
+      "gold": 1775,
+      "level": 18,
+      "reached": 2,
+      "materials": {
+        "essence_v2_thunder_1": 25,
+        "essence_v2_wing_bug_1": 7,
+        "essence_v2_life_1": 30,
+        "essence_v2_fire_1": 5,
+        "essence_v2_humanoid_demon_1": 12,
+        "essence_v2_ice_1": 7,
+        "essence_v2_dark_1": 1,
+        "essence_v2_soul_1": 2,
+        "enhancement_stone_star_2": 25,
+        "essence_v2_machine_1": 3,
+        "enhancement_stone_star_1": 21,
+        "star_luck_crystal_1": 4,
+        "essence_v2_wind_1": 1,
+        "essence_v2_wind_2": 3,
+        "mana_star_3": 8,
+        "star_luck_crystal_2": 1,
+        "essence_v2_spirit_1": 1,
+        "essence_v2_water_2": 1,
+        "essence_v2_earth_1": 1,
+        "essence_v2_beast_dragon_2": 1
+      }
+    },
+    {
+      "name": "prepared-8",
+      "trips": 15,
+      "clears": 15,
+      "losses": 0,
+      "retreats": 0,
+      "scouts": 0,
+      "battles": 45,
+      "wins": 45,
+      "questions": 442,
+      "correct": 351,
+      "grossBattleGold": 32310,
+      "effectGold": 5090,
+      "effectTrips": 14,
+      "fieldGold": 0,
+      "goldDelta": 13930,
+      "byStar": {
+        "2": {
+          "clear": 15
+        }
+      },
+      "startTrip": 62,
+      "endTrip": 77,
+      "gold": 15705,
+      "level": 19,
+      "reached": 2,
+      "materials": {
+        "essence_v2_thunder_1": 17,
+        "essence_v2_wing_bug_1": 10,
+        "essence_v2_life_1": 35,
+        "essence_v2_fire_1": 5,
+        "essence_v2_humanoid_demon_1": 12,
+        "essence_v2_ice_1": 7,
+        "essence_v2_dark_1": 1,
+        "essence_v2_soul_1": 2,
+        "enhancement_stone_star_2": 132,
+        "essence_v2_machine_1": 3,
+        "enhancement_stone_star_1": 2,
+        "star_luck_crystal_1": 1,
+        "essence_v2_wind_1": 12,
+        "essence_v2_wind_2": 3,
+        "mana_star_3": 8,
+        "star_luck_crystal_2": 1,
+        "essence_v2_spirit_1": 1,
+        "essence_v2_water_2": 1,
+        "essence_v2_earth_1": 6,
+        "essence_v2_beast_dragon_2": 1,
+        "essence_v2_water_1": 3,
+        "mana_star_2": 4
+      }
+    }
+  ],
+  "jobProbes": [
+    {
+      "name": "job-1",
+      "result": {
+        "accuracy": 1,
+        "trip": 63,
+        "arena": {
+          "tier": "job_arena_1",
+          "outcome": "win",
+          "questions": 21,
+          "correct": 21,
+          "unlocked": [
+            "paladin",
+            "berserker",
+            "samurai",
+            "gladiator",
+            "warrior_monk",
+            "elementalist",
+            "shrine_maiden",
+            "dancer",
+            "apothecary"
+          ]
+        },
+        "checks": [
+          {
+            "index": 1,
+            "id": "paladin",
+            "fee": 500,
+            "mana": [
+              {
+                "id": "mana_star_1",
+                "name": "魔素 ★1",
+                "need": 2,
+                "owned": 0,
+                "enough": false,
+                "available": 0
+              },
+              {
+                "id": "mana_star_3",
+                "name": "魔素 ★3",
+                "need": 2,
+                "owned": 4,
+                "enough": true
+              }
+            ],
+            "essences": [
+              {
+                "id": "essence_v2_light_1",
+                "name": "光のエッセンスⅠ",
+                "need": 1,
+                "owned": 0,
+                "enough": false
+              },
+              {
+                "id": "essence_v2_life_1",
+                "name": "生命のエッセンスⅠ",
+                "need": 1,
+                "owned": 35,
+                "enough": true
+              }
+            ],
+            "ready": true
+          }
+        ],
+        "change": {
+          "index": 1,
+          "previous": "knight",
+          "job": "paladin",
+          "fee": 500,
+          "materials": {
+            "mana_star_3": 2,
+            "essence_v2_life_1": 1
+          },
+          "weapon": "sword"
+        },
+        "gold": 1955,
+        "materials": {
+          "essence_v2_thunder_1": 21,
+          "essence_v2_wing_bug_1": 8,
+          "essence_v2_life_1": 34,
+          "essence_v2_fire_1": 3,
+          "star_luck_crystal_1": 6,
+          "essence_v2_humanoid_demon_1": 8,
+          "essence_v2_ice_1": 9,
+          "essence_v2_beast_dragon_1": 10,
+          "essence_v2_wind_1": 3,
+          "enhancement_stone_star_2": 29,
+          "essence_v2_machine_1": 4,
+          "mana_star_3": 2,
+          "essence_v2_water_2": 1,
+          "essence_v2_beast_dragon_2": 3,
+          "essence_v2_wind_2": 1,
+          "essence_v2_water_1": 1,
+          "essence_v2_soul_1": 1
+        }
+      }
+    },
+    {
+      "name": "job-2",
+      "result": {
+        "accuracy": 1,
+        "trip": 80,
+        "arena": {
+          "tier": "job_arena_2",
+          "outcome": "win",
+          "questions": 35,
+          "correct": 35,
+          "unlocked": [
+            "dark_knight",
+            "ninja",
+            "assassin",
+            "dragoon",
+            "gunner",
+            "spellblade",
+            "witch",
+            "strategist",
+            "cook"
+          ]
+        },
+        "checks": [
+          {
+            "index": 5,
+            "id": "elementalist",
+            "fee": 500,
+            "mana": [
+              {
+                "id": "mana_star_1",
+                "name": "魔素 ★1",
+                "need": 2,
+                "owned": 0,
+                "enough": false,
+                "available": 0
+              },
+              {
+                "id": "mana_star_2",
+                "name": "魔素 ★2",
+                "need": 2,
+                "owned": 4,
+                "enough": true
+              }
+            ],
+            "essences": [
+              {
+                "id": "essence_v2_spirit_1",
+                "name": "精霊のエッセンスⅠ",
+                "need": 1,
+                "owned": 7,
+                "enough": true
+              },
+              {
+                "id": "essence_v2_ice_1",
+                "name": "氷のエッセンスⅠ",
+                "need": 1,
+                "owned": 9,
+                "enough": true
+              },
+              {
+                "id": "essence_v2_spirit_2",
+                "name": "精霊のエッセンスⅡ",
+                "need": 1,
+                "owned": 1,
+                "enough": true
+              }
+            ],
+            "ready": true
+          }
+        ],
+        "change": {
+          "index": 5,
+          "previous": "black_mage",
+          "job": "elementalist",
+          "fee": 500,
+          "materials": {
+            "mana_star_2": 2,
+            "essence_v2_spirit_2": 1
+          },
+          "weapon": "staff"
+        },
+        "gold": 9050,
+        "materials": {
+          "essence_v2_thunder_1": 21,
+          "essence_v2_wing_bug_1": 5,
+          "essence_v2_life_1": 37,
+          "essence_v2_fire_1": 3,
+          "essence_v2_humanoid_demon_1": 11,
+          "essence_v2_ice_1": 9,
+          "essence_v2_beast_dragon_1": 8,
+          "essence_v2_wind_1": 9,
+          "enhancement_stone_star_2": 118,
+          "essence_v2_machine_1": 12,
+          "essence_v2_water_2": 1,
+          "essence_v2_wind_2": 1,
+          "essence_v2_water_1": 1,
+          "essence_v2_soul_1": 1,
+          "essence_v2_spirit_1": 7,
+          "star_luck_crystal_2": 1,
+          "essence_v2_earth_1": 1,
+          "star_luck_crystal_1": 1,
+          "mana_star_2": 2
+        }
+      }
+    },
+    {
+      "name": "job-2-ninja",
+      "result": {
+        "accuracy": 1,
+        "trip": 80,
+        "arena": {
+          "tier": "job_arena_2",
+          "outcome": "win",
+          "questions": 35,
+          "correct": 35,
+          "unlocked": [
+            "dark_knight",
+            "ninja",
+            "assassin",
+            "dragoon",
+            "gunner",
+            "spellblade",
+            "witch",
+            "strategist",
+            "cook"
+          ]
+        },
+        "checks": [
+          {
+            "index": 2,
+            "id": "ninja",
+            "fee": 500,
+            "mana": [
+              {
+                "id": "mana_star_2",
+                "name": "魔素 ★2",
+                "need": 2,
+                "owned": 4,
+                "enough": true,
+                "available": 4
+              }
+            ],
+            "essences": [
+              {
+                "id": "essence_v2_wind_1",
+                "name": "風のエッセンスⅠ",
+                "need": 1,
+                "owned": 9,
+                "enough": true
+              },
+              {
+                "id": "essence_v2_dark_1",
+                "name": "闇のエッセンスⅠ",
+                "need": 1,
+                "owned": 0,
+                "enough": false
+              },
+              {
+                "id": "essence_v2_wind_2",
+                "name": "風のエッセンスⅡ",
+                "need": 1,
+                "owned": 1,
+                "enough": true
+              }
+            ],
+            "ready": true
+          }
+        ],
+        "change": {
+          "index": 2,
+          "previous": "thief",
+          "job": "ninja",
+          "fee": 500,
+          "materials": {
+            "mana_star_2": 2,
+            "essence_v2_wind_1": 1
+          },
+          "weapon": "dagger"
+        },
+        "gold": 9050,
+        "materials": {
+          "essence_v2_thunder_1": 21,
+          "essence_v2_wing_bug_1": 5,
+          "essence_v2_life_1": 37,
+          "essence_v2_fire_1": 3,
+          "essence_v2_humanoid_demon_1": 11,
+          "essence_v2_ice_1": 9,
+          "essence_v2_beast_dragon_1": 8,
+          "essence_v2_wind_1": 8,
+          "enhancement_stone_star_2": 118,
+          "essence_v2_machine_1": 12,
+          "essence_v2_water_2": 1,
+          "essence_v2_wind_2": 1,
+          "essence_v2_water_1": 1,
+          "essence_v2_soul_1": 1,
+          "essence_v2_spirit_1": 7,
+          "star_luck_crystal_2": 1,
+          "essence_v2_earth_1": 1,
+          "essence_v2_spirit_2": 1,
+          "star_luck_crystal_1": 1,
+          "mana_star_2": 2
+        }
+      }
+    }
+  ],
+  "bossProbe": [
+    {
+      "site": "map2_windward_trail",
+      "trip": 88,
+      "accuracy": 1,
+      "seed": 2675594136,
+      "mode": "earned",
+      "rerolled": 0,
+      "stats": [
+        {
+          "job": "warrior",
+          "lv": 23,
+          "hp": 935,
+          "mp": 84,
+          "def": 192,
+          "res": 161,
+          "weapon": 2
+        },
+        {
+          "job": "paladin",
+          "lv": 23,
+          "hp": 1238,
+          "mp": 100,
+          "def": 348,
+          "res": 255,
+          "weapon": 3
+        },
+        {
+          "job": "thief",
+          "lv": 23,
+          "hp": 626,
+          "mp": 119,
+          "def": 114,
+          "res": 129,
+          "weapon": 2
+        },
+        {
+          "job": "white_mage",
+          "lv": 23,
+          "hp": 642,
+          "mp": 140,
+          "def": 148,
+          "res": 267,
+          "weapon": 2
+        },
+        {
+          "job": "bard",
+          "lv": 23,
+          "hp": 654,
+          "mp": 134,
+          "def": 70,
+          "res": 138,
+          "weapon": 2
+        },
+        {
+          "job": "black_mage",
+          "lv": 23,
+          "hp": 548,
+          "mp": 107,
+          "def": 129,
+          "res": 212,
+          "weapon": 3
+        }
+      ],
+      "enemies": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 13663,
+          "str": 961,
+          "mag": 1022,
+          "def": 46,
+          "res": 63,
+          "gearGapStar": 3
+        }
+      ],
+      "outcome": "loss",
+      "questions": 25,
+      "correct": 25,
+      "endingKnockouts": 6,
+      "hpRemainingPct": 0,
+      "mpRemainingPct": 68.71345029239767,
+      "enemyRemaining": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 5440
+        }
+      ],
+      "lastLog": [
+        "ヴァルストームの風刃！ シェラに 303のダメージ",
+        "ヴァルストームの風刃！ リタに 322のダメージ",
+        "リタは倒れた",
+        "シェラの雷鳴！",
+        "弱点！ヴァルストームに 794のダメージ",
+        "ヴァルストームの疾風の急降下！ シェラに 564のダメージ",
+        "シェラは倒れた",
+        "パーティは全滅した…"
+      ]
+    },
+    {
+      "site": "map2_windward_trail",
+      "trip": 88,
+      "accuracy": 1,
+      "seed": 2675594136,
+      "mode": "old-affixes",
+      "rerolled": 45,
+      "stats": [
+        {
+          "job": "warrior",
+          "lv": 23,
+          "hp": 888,
+          "mp": 84,
+          "def": 200,
+          "res": 108,
+          "weapon": 2
+        },
+        {
+          "job": "paladin",
+          "lv": 23,
+          "hp": 1237,
+          "mp": 89,
+          "def": 295,
+          "res": 243,
+          "weapon": 3
+        },
+        {
+          "job": "thief",
+          "lv": 23,
+          "hp": 544,
+          "mp": 114,
+          "def": 107,
+          "res": 117,
+          "weapon": 2
+        },
+        {
+          "job": "white_mage",
+          "lv": 23,
+          "hp": 698,
+          "mp": 121,
+          "def": 138,
+          "res": 248,
+          "weapon": 2
+        },
+        {
+          "job": "bard",
+          "lv": 23,
+          "hp": 601,
+          "mp": 113,
+          "def": 71,
+          "res": 148,
+          "weapon": 2
+        },
+        {
+          "job": "black_mage",
+          "lv": 23,
+          "hp": 548,
+          "mp": 126,
+          "def": 105,
+          "res": 199,
+          "weapon": 3
+        }
+      ],
+      "enemies": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 13663,
+          "str": 961,
+          "mag": 1022,
+          "def": 46,
+          "res": 63,
+          "gearGapStar": 3
+        }
+      ],
+      "outcome": "loss",
+      "questions": 15,
+      "correct": 15,
+      "endingKnockouts": 6,
+      "hpRemainingPct": 0,
+      "mpRemainingPct": 79.90726429675425,
+      "enemyRemaining": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 10987
+        }
+      ],
+      "lastLog": [
+        "ヴァルストームに 480のダメージ",
+        "アルスはHPを23吸収した",
+        "アルスの攻撃が癒しとなり、コレットのHPが 33 回復",
+        "ヴァルストームの風刃！ コレットに 251のダメージ",
+        "コレットは倒れた",
+        "ヴァルストームの風刃！ アルスに 670のダメージ",
+        "アルスは倒れた",
+        "パーティは全滅した…"
+      ]
+    },
+    {
+      "site": "map2_windward_trail",
+      "trip": 88,
+      "accuracy": 1,
+      "seed": 2675594136,
+      "mode": "v4-affixes",
+      "rerolled": 45,
+      "stats": [
+        {
+          "job": "warrior",
+          "lv": 23,
+          "hp": 1002,
+          "mp": 115,
+          "def": 219,
+          "res": 136,
+          "weapon": 2
+        },
+        {
+          "job": "paladin",
+          "lv": 23,
+          "hp": 1328,
+          "mp": 107,
+          "def": 329,
+          "res": 259,
+          "weapon": 3
+        },
+        {
+          "job": "thief",
+          "lv": 23,
+          "hp": 627,
+          "mp": 129,
+          "def": 108,
+          "res": 144,
+          "weapon": 2
+        },
+        {
+          "job": "white_mage",
+          "lv": 23,
+          "hp": 622,
+          "mp": 132,
+          "def": 133,
+          "res": 261,
+          "weapon": 2
+        },
+        {
+          "job": "bard",
+          "lv": 23,
+          "hp": 621,
+          "mp": 107,
+          "def": 63,
+          "res": 144,
+          "weapon": 2
+        },
+        {
+          "job": "black_mage",
+          "lv": 23,
+          "hp": 616,
+          "mp": 127,
+          "def": 101,
+          "res": 218,
+          "weapon": 3
+        }
+      ],
+      "enemies": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 13663,
+          "str": 961,
+          "mag": 1022,
+          "def": 46,
+          "res": 63,
+          "gearGapStar": 3
+        }
+      ],
+      "outcome": "win",
+      "questions": 43,
+      "correct": 43,
+      "endingKnockouts": 3,
+      "hpRemainingPct": 22.176079734219268,
+      "mpRemainingPct": 48.81450488145049,
+      "enemyRemaining": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 0
+        }
+      ],
+      "lastLog": [
+        "ヴァルストームの風刃！ リタに 471のダメージ",
+        "ヴァルストームの風刃！ リタに 425のダメージ",
+        "ヴァルストームの風刃！ シェラに 335のダメージ",
+        "リタの攻撃！",
+        "ヴァルストームに 160のダメージ",
+        "ヴァルストームを倒した！",
+        "リタのMPが 11 回復",
+        "敵をすべて倒した！"
+      ]
+    },
+    {
+      "site": "map2_windward_trail",
+      "trip": 88,
+      "accuracy": 1,
+      "seed": 2692371755,
+      "mode": "earned",
+      "rerolled": 0,
+      "stats": [
+        {
+          "job": "warrior",
+          "lv": 23,
+          "hp": 935,
+          "mp": 84,
+          "def": 192,
+          "res": 161,
+          "weapon": 2
+        },
+        {
+          "job": "paladin",
+          "lv": 23,
+          "hp": 1238,
+          "mp": 100,
+          "def": 348,
+          "res": 255,
+          "weapon": 3
+        },
+        {
+          "job": "thief",
+          "lv": 23,
+          "hp": 626,
+          "mp": 119,
+          "def": 114,
+          "res": 129,
+          "weapon": 2
+        },
+        {
+          "job": "white_mage",
+          "lv": 23,
+          "hp": 642,
+          "mp": 140,
+          "def": 148,
+          "res": 267,
+          "weapon": 2
+        },
+        {
+          "job": "bard",
+          "lv": 23,
+          "hp": 654,
+          "mp": 134,
+          "def": 70,
+          "res": 138,
+          "weapon": 2
+        },
+        {
+          "job": "black_mage",
+          "lv": 23,
+          "hp": 548,
+          "mp": 107,
+          "def": 129,
+          "res": 212,
+          "weapon": 3
+        }
+      ],
+      "enemies": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 13663,
+          "str": 961,
+          "mag": 1022,
+          "def": 46,
+          "res": 63,
+          "gearGapStar": 3
+        }
+      ],
+      "outcome": "loss",
+      "questions": 16,
+      "correct": 16,
+      "endingKnockouts": 6,
+      "hpRemainingPct": 0,
+      "mpRemainingPct": 81.72514619883042,
+      "enemyRemaining": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 9255
+        }
+      ],
+      "lastLog": [
+        "ヴァルストームの風刃！ リタに 356のダメージ",
+        "ヴァルストームの風刃！ アルスに 415のダメージ",
+        "アルスは倒れた",
+        "ヴァルストームの風刃！ リタに 332のダメージ",
+        "リタは倒れた",
+        "ヴァルストームの風刃！ バルトに 419のダメージ",
+        "バルトは倒れた",
+        "パーティは全滅した…"
+      ]
+    },
+    {
+      "site": "map2_windward_trail",
+      "trip": 88,
+      "accuracy": 1,
+      "seed": 2692371755,
+      "mode": "old-affixes",
+      "rerolled": 45,
+      "stats": [
+        {
+          "job": "warrior",
+          "lv": 23,
+          "hp": 939,
+          "mp": 107,
+          "def": 199,
+          "res": 105,
+          "weapon": 2
+        },
+        {
+          "job": "paladin",
+          "lv": 23,
+          "hp": 1254,
+          "mp": 91,
+          "def": 294,
+          "res": 243,
+          "weapon": 3
+        },
+        {
+          "job": "thief",
+          "lv": 23,
+          "hp": 563,
+          "mp": 135,
+          "def": 108,
+          "res": 116,
+          "weapon": 2
+        },
+        {
+          "job": "white_mage",
+          "lv": 23,
+          "hp": 571,
+          "mp": 130,
+          "def": 138,
+          "res": 237,
+          "weapon": 2
+        },
+        {
+          "job": "bard",
+          "lv": 23,
+          "hp": 602,
+          "mp": 98,
+          "def": 69,
+          "res": 138,
+          "weapon": 2
+        },
+        {
+          "job": "black_mage",
+          "lv": 23,
+          "hp": 708,
+          "mp": 92,
+          "def": 127,
+          "res": 202,
+          "weapon": 3
+        }
+      ],
+      "enemies": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 13663,
+          "str": 961,
+          "mag": 1022,
+          "def": 46,
+          "res": 63,
+          "gearGapStar": 3
+        }
+      ],
+      "outcome": "loss",
+      "questions": 17,
+      "correct": 17,
+      "endingKnockouts": 6,
+      "hpRemainingPct": 0,
+      "mpRemainingPct": 71.05666156202145,
+      "enemyRemaining": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 11803
+        }
+      ],
+      "lastLog": [
+        "ヴァルストームの風刃の拡散！ コレットに 247のダメージ",
+        "コレットは倒れた",
+        "ヴァルストームの風刃の拡散！ リタに 438のダメージ",
+        "ヴァルストームの風刃の拡散！ アルスに 517のダメージ",
+        "アルスは倒れた",
+        "ヴァルストームの風刃！ リタに 466のダメージ",
+        "リタは倒れた",
+        "パーティは全滅した…"
+      ]
+    },
+    {
+      "site": "map2_windward_trail",
+      "trip": 88,
+      "accuracy": 1,
+      "seed": 2692371755,
+      "mode": "v4-affixes",
+      "rerolled": 45,
+      "stats": [
+        {
+          "job": "warrior",
+          "lv": 23,
+          "hp": 982,
+          "mp": 128,
+          "def": 191,
+          "res": 142,
+          "weapon": 2
+        },
+        {
+          "job": "paladin",
+          "lv": 23,
+          "hp": 1296,
+          "mp": 98,
+          "def": 286,
+          "res": 255,
+          "weapon": 3
+        },
+        {
+          "job": "thief",
+          "lv": 23,
+          "hp": 597,
+          "mp": 127,
+          "def": 109,
+          "res": 139,
+          "weapon": 2
+        },
+        {
+          "job": "white_mage",
+          "lv": 23,
+          "hp": 571,
+          "mp": 135,
+          "def": 153,
+          "res": 257,
+          "weapon": 2
+        },
+        {
+          "job": "bard",
+          "lv": 23,
+          "hp": 609,
+          "mp": 120,
+          "def": 84,
+          "res": 161,
+          "weapon": 2
+        },
+        {
+          "job": "black_mage",
+          "lv": 23,
+          "hp": 651,
+          "mp": 157,
+          "def": 115,
+          "res": 191,
+          "weapon": 3
+        }
+      ],
+      "enemies": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 13663,
+          "str": 961,
+          "mag": 1022,
+          "def": 46,
+          "res": 63,
+          "gearGapStar": 3
+        }
+      ],
+      "outcome": "loss",
+      "questions": 24,
+      "correct": 24,
+      "endingKnockouts": 6,
+      "hpRemainingPct": 0,
+      "mpRemainingPct": 74.11764705882354,
+      "enemyRemaining": [
+        {
+          "id": "map2_trail_valstorm",
+          "hp": 6903
+        }
+      ],
+      "lastLog": [
+        "ヴァルストームに 464のダメージ",
+        "ヴァルストームの風刃！ オーウェンに 417のダメージ",
+        "オーウェンは倒れた",
+        "バルトはひらりとかわした",
+        "バルトはひらりとかわした",
+        "ヴァルストームの風刃！ バルトに 402のダメージ",
+        "バルトは倒れた",
+        "パーティは全滅した…"
+      ]
+    }
+  ],
+  "notes": [
+    "Main 100% case has an actual 500G job change at trip 63 recorded separately from per-expedition deltas. Arena battle questions and separate comparison branches are NOT added to main expedition totals.",
+    "100% job-2 alternatives are separate forks; neither is merged into the main chain.",
+    "The 80% scouting phase changed its routing policy after trip 75 to force a next-rank attempt once the budget was ready.",
+    "Gross battle rewards include unbanked amounts before defeats; net town gold is authoritative.",
+    "All data are synthetic verification-only game states, not the user’s saves."
+  ]
+}

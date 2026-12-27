@@ -1,3 +1,5 @@
+import { affixV4Active } from './affix-design-v4.js';
+import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js';
 import { currentMonsterRole } from './enemy-placement-role.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { guildHabitatInfo, habitatPaidPrice } from './guild-habitat.js?v=dungeon-info-icons-1';
@@ -41,7 +43,7 @@ const MAP_LABELS = { observe: '全観測', boss: '全ボス討伐', complete: '�
 export function habitatRewardsActive(data) {
   return data.seasonCalendarRetired === true && data.balance?.loot_refresh?.active === true
     && data.worldRoutes?.version === 2
-    && RARITY_CRYSTAL_IDS.every(id => data.materials?.has(id));
+    && (affixV4Active(data)?STAR_LUCK_MATERIALS.every(row=>data.materials?.has(row.id)):RARITY_CRYSTAL_IDS.every(id => data.materials?.has(id)));
 }
 
 // Only an actual final fixed boss counts; mid-bosses and roaming bounties
@@ -141,6 +143,22 @@ export function habitatRewardState(data, game) {
       allRegionComplete.filter(Boolean).length, REGION_IDS.length, { [PROMOTION_CRYSTAL_ID]: 3 });
     result.rows.push(result.worldAll);
   }
+  if(affixV4Active(data))for(const stage of result.rows){
+    if(!Object.keys(stage.materials).length)continue; // gold-only corrections
+    const [scope,id,type]=stage.key.split(':');
+    let covered,count;
+    if(scope==='site'){
+      covered=nodes.filter(n=>n.id===id);
+      count={observe:2,boss:3,complete:6}[type];
+    }else if(scope==='map'){
+      covered=nodes.filter(n=>Number(n.region??1)===Number(id)&&(type!=='boss'||metrics.get(n.id).hasBoss));
+      count={observe:3,boss:6,complete:9}[type];
+    }else if(scope==='world'){
+      covered=id==='map1-5'?nodes.filter(n=>ORIGINAL_REGIONS.includes(Number(n.region??1))):nodes;
+      count=id==='map1-5'?9:18;
+    }
+    if(covered?.length&&count)stage.materials=starLuckRewardV4(Math.max(...covered.map(n=>n.rank)),count);
+  }
   return result;
 }
 
@@ -159,7 +177,8 @@ export function claimHabitatReward(data, game, key) {
   const additions = Object.entries(reward.materials).map(([id, count]) => {
     const material = data.materials.get(id);
     const before = stock[id] ?? 0;
-    if (!material || !RARITY_CRYSTAL_IDS.includes(id) || !Number.isSafeInteger(count) || count <= 0
+    const validCrystal = affixV4Active(data) ? STAR_LUCK_MATERIALS.some(row => row.id === id) : RARITY_CRYSTAL_IDS.includes(id);
+    if (!material || !validCrystal || !Number.isSafeInteger(count) || count <= 0
       || !Number.isSafeInteger(before) || before < 0 || !Number.isSafeInteger(before + count))
       throw new Error('調査報酬の素材設定または所持数が不正です。');
     return { id, name: material.name, count };

@@ -1,3 +1,4 @@
+import { AFFIX_V4_GROUP_NAMES } from './affix-design-v4.js';
 import { equipmentEffectValue } from './equipment-scaling.js?v=rarity-release-1';
 
 // 専用制作装備の固定効果を日本語で表示する
@@ -26,14 +27,14 @@ const PERCENTS = new Set([
   'FIRST_HIT', 'NORMAL_SKILL', 'EVA_COUNTER', 'CRIT_MP', 'ATTACK_HEAL', 'OVERHEAL_SHIELD', 'REGEN', 'NORMAL_ALL',
 ]);
 /** 固定効果・ランダム効果・エンチャントで共通の日本語表記。 */
-export function effectLabel(data, key) {
-  if (key.startsWith('STATUS_ON_HIT:')) return `通常攻撃で${data.statusEffects?.get(key.slice(14))?.name ?? key.slice(14)}`;
+export function effectLabel(data, key, {v4=false}={}) {
+  if (key.startsWith('STATUS_ON_HIT:')) return `${v4?'攻撃スキルで':'通常攻撃で'}${data.statusEffects?.get(key.slice(14))?.name ?? key.slice(14)}`;
   if (key.startsWith('VS_STATUS:')) {
     const id = key.slice(10);
-    return `${id === 'statdown' ? '能力ダウン' : data.statusEffects?.get(id)?.name ?? id}状態への特効`;
+    return `${id === 'statdown' ? '能力ダウン' : AFFIX_V4_GROUP_NAMES[id]??data.statusEffects?.get(id)?.name ?? id}状態への特効`;
   }
   if (key.startsWith('STATUS_RATE:')) return `${data.statusEffects?.get(key.slice(12))?.name ?? key.slice(12)}付与率`;
-  if (key.startsWith('STATUS_RES:')) return `${data.statusEffects?.get(key.slice(11))?.name ?? key.slice(11)}耐性`;
+  if (key.startsWith('STATUS_RES:')) return `${AFFIX_V4_GROUP_NAMES[key.slice(11)]??data.statusEffects?.get(key.slice(11))?.name ?? key.slice(11)}耐性`;
   if (key.startsWith('DOT_POWER:')) return `${data.statusEffects?.get(key.slice(10))?.name ?? key.slice(10)}の継続ダメージ`;
   if (key.startsWith('TYPE_RES:')) {
     const id = key.slice(9);
@@ -51,8 +52,9 @@ export function effectLabel(data, key) {
 }
 export const equipmentPercentDisplay = value => Math.round(value * 10) / 10;
 
-export function effectDisplay(data, key, value, { intrinsic = false } = {}) {
-  const label = effectLabel(data, key);
+export function effectDisplay(data, key, value, { intrinsic = false, v4=false } = {}) {
+  const label = effectLabel(data, key,{v4});
+  if(v4&&key.startsWith('ELEMENT:'))return {label,amount:`+${equipmentPercentDisplay(value)}%`};
   if (key.startsWith('ELEMENT:') || key === 'ENDURE') return { label };
   if (intrinsic && key.startsWith('ELEM_RES:')) {
     const id = key.slice('ELEM_RES:'.length);
@@ -69,7 +71,7 @@ export function effectDisplay(data, key, value, { intrinsic = false } = {}) {
   const note = key === 'FIRST_HIT'  ? '戦闘で最初の攻撃行動'
     : key === 'NORMAL_SKILL' ? '正解して通常攻撃が命中した後、次の行動が攻撃技能なら有効。他の行動で解除'
     : key === 'EVA_COUNTER' ? '物理攻撃を回避した時・一巡に一回まで'
-    : key.startsWith('TYPE_RES:') ? `該当種族からの直接ダメージを軽減。合計上限${data.affixV2.registry.get(key).cap}%・複数種族は最大値・属性耐性と乗算`
+    : key.startsWith('TYPE_RES:') ? `該当種族からの直接ダメージを軽減。合計上限${v4?40:data.affixV2.registry.get(key).cap}%・複数種族は最大値・属性耐性と乗算`
     : key.startsWith('VS_STATUS:') ? `直接ダメージ${['sleep', 'freeze'].includes(key.slice(10)) ? '・状態解除前に判定' : ''}`
     : '';
   const percentage = PERCENTS.has(key) || key.startsWith('STATUS_ON_HIT:') || key.startsWith('特効:')

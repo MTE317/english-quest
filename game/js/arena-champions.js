@@ -1,3 +1,5 @@
+import { affixV4Active } from './affix-design-v4.js';
+import { starLuckRewardV4 } from './adventure-rewards-v4.js';
 import { JOB_ARENA_VERSION, JOB_ARENA_BOSS_VERSION, arenaBossRunAction, arenaTier, validateArenaBoss, registerArenaBoss } from './arena-jobs.js?v=champion-combat-2';
 import { recoverTownParty } from './town-recovery.js?v=step9-debug-cleanup-1';
 import { RARITY_CRYSTAL_IDS } from './rarity-items.js?v=affix-transfer-1';
@@ -31,7 +33,7 @@ export function installChampionArena(data,config) {
       !Number.isSafeInteger(row.reward?.gold)||row.reward.gold<=0||
       !row.reward.materials||Object.keys(row.reward.materials).length===0||
       Object.entries(row.reward.materials).some(([id,count])=>!RARITY_CRYSTAL_IDS.includes(id)||
-        !data.materials.has(id)||!Number.isSafeInteger(count)||count<=0))throw Error('覇者への挑戦の報酬・行動設定が不正です。');
+        (!affixV4Active(data)&&!data.materials.has(id))||!Number.isSafeInteger(count)||count<=0))throw Error('覇者への挑戦の報酬・行動設定が不正です。');
     rewards.set(tier.id,structuredClone(row.reward));
   }
   // 全階級の検証後にのみマスターを変更する。
@@ -48,8 +50,10 @@ export function installChampionArena(data,config) {
 export function grantChampionVictory(data,game,id){
   if(!championCanChallenge(data,game,id))throw Error('この階級には挑戦できません。');
   if(championCleared(game,id))return null;
-  const reward=data.championArenaRewards.get(id);
-  if(!reward)throw Error('初回報酬の設定が不正です。');
+  const original=data.championArenaRewards.get(id);
+  if(!original)throw Error('初回報酬の設定が不正です。');
+  const tier=championTier(id);
+  const reward=affixV4Active(data)?{...original,materials:starLuckRewardV4(tier.rank,tier.rank===12?6:3)}:original;
   (game.championArenaClears??={})[id]=1;
   game.gold+=reward.gold;
   const stock=(game.storage??={gear:[],materials:{}}).materials??={};

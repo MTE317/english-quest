@@ -1,3 +1,4 @@
+import { affixV4Active, dungeonProfileV4, dungeonGearWeightV4, V4_THEME_NAMES } from '../affix-design-v4.js';
 import { BOUNTY_NAMED_EPIC_RATE } from '../named-drop-balance.js?v=named-balance-1';
 import { DUNGEON_LOOT_CATEGORIES, dungeonLootProfile, dungeonLootCategoryWeight, dungeonThemeLabel } from '../dungeon-loot-profile.js';
 import { dropMintDefinition } from '../drop-refresh-lineup.js?v=gear12-1';
@@ -21,13 +22,14 @@ export function dropRefreshSiteInfo(data, dungeonId) {
   const star = siteRank(data,node);
   const pool = dropRefreshPool(data,star);
   const rush = rarityFirstActive(data) && bossRushCommon(data,node);
-  const profile=dungeonLootProfile(data,dungeonId);
+  const v4=affixV4Active(data);
+  const profile=v4?dungeonProfileV4(dungeonId):dungeonLootProfile(data,dungeonId);
   const totals = new Map();
-  for (const { category, weight } of pool) totals.set(category, (totals.get(category) ?? 0) + weight*dungeonLootCategoryWeight(profile,category));
+  for (const { category, weight } of pool) totals.set(category, (totals.get(category) ?? 0) + weight*(v4?dungeonGearWeightV4(profile,category):dungeonLootCategoryWeight(profile,category)));
   const sum = [...totals.values()].reduce((a,b) => a+b,0);
   return {
     star, floors:node.battles,
-    ...(profile?{tendency:{category:profile.category?CATEGORY_LABELS[profile.category]:'特になし（共通比率）',
+    ...(profile&&v4?{tendency:{v4:true,category:profile.category?CATEGORY_LABELS[profile.category]:'特になし（共通比率）',categoryKey:profile.category,primary:V4_THEME_NAMES[profile.theme],primaryKey:'family:'+profile.theme,chance:profile.affixChance}}:profile?{tendency:{category:profile.category?CATEGORY_LABELS[profile.category]:'特になし（共通比率）',
       categoryKey:profile.category, primary:dungeonThemeLabel(data,profile.primary), secondary:dungeonThemeLabel(data,profile.secondary),
       primaryKey:profile.primary, secondaryKey:profile.secondary, chance:profile.affixChance, primaryShare:profile.primaryShare}}:{}),
     ...(rush?{rush}:rarityFirstActive(data)&&node.sections?.length!==0?{ordinaryRange:data.balance.loot_refresh.rarityFirst.normalBattleWeights.map((w,i)=>w>0?i+2:null).filter(Boolean)}:{}),
@@ -78,7 +80,7 @@ export function dropRefreshMonsterInfo(data, game, monster, dungeonId) {
   });
   const ordinaryWeights=ranked&&['normal','strong'].includes(role)?data.balance.loot_refresh.rarityFirst.normalBattleWeights:null;
   const ordinary=ordinaryWeights?.map((w,i)=>w>0?i+2:null).filter(Boolean);
-  return { role, equipmentChance, rewards, ...(essenceRefreshActive(data)?{battlePowder:true}:{}), ...(ordinary?{ordinary}:{}) };
+  return { role, equipmentChance, rewards, ...(essenceRefreshActive(data)&&!affixV4Active(data)?{battlePowder:true}:{}), ...(ordinary?{ordinary}:{}) };
 }
 
 export function dropRefreshMonsterDropText(data, info) {
@@ -147,6 +149,7 @@ const ROLE_ART = Object.freeze({heal:'skills/healing',speed:'effects/spd-up',
 
 export function lootThemeArt(key) {
   const [kind,id] = String(key??'').split(':');
+  if(kind==='family')return ({P:'skills/physical-slash',M:'skills/magic-fire',T:'effects/poison',R:'loot-themes/species-beast',D:'loot-themes/role-magicCut',H:'skills/healing'})[id]??'effects/job-special';
   if (kind === 'element' && PHYSICAL_ELEMENTS.has(id)) return 'skills/physical-'+id;
   if (kind === 'element' && MAGIC_ELEMENTS.has(id)) return 'skills/magic-'+id;
   if (kind === 'status' && statusIconId(id)) return 'effects/'+id;
@@ -164,7 +167,7 @@ function themeIcon(key) {
 export function lootThemeChip(key,label,priority) {
   return el('span', {class:'site-loot-theme-chip','data-theme':key},
     el('span', {class:'site-loot-theme-icon','data-theme':key}, themeIcon(key)),
-    el('span', {class:'site-loot-theme-text'}, el('small',{},priority), el('strong',{},label)));
+    el('span', {class:'site-loot-theme-text'}, priority?el('small',{},priority):null, el('strong',{},label)));
 }
 
 export function lootCategoryIcon(key) { return spriteIcon(CATEGORY_SPRITES[key]); }
@@ -173,12 +176,12 @@ export function lootCategoryIcon(key) { return spriteIcon(CATEGORY_SPRITES[key])
 export function showSiteDropRates(info, data) {
   if (!info) return null;
   const {tendency} = info;
-  const powder=data&&essenceRefreshActive(data)?data.balance.loot_refresh.essenceRefresh.powder:null;
+  const powder=data&&essenceRefreshActive(data)&&!affixV4Active(data)?data.balance.loot_refresh.essenceRefresh.powder:null;
   const cfg=data&&(rarityFirstActive(data)?data.balance.loot_refresh.rarityFirst:data.balance.loot_refresh);
   const ordinary = info.ordinaryRange?.length ? '通常戦 '+info.ordinaryRange[0]+'〜'+info.ordinaryRange.at(-1)+'点' : null;
   const details = [
-    tendency ? el('p',{},'付与枠がある共通装備の最初の1枠のみ、'+fmtRate(tendency.chance)+'でテーマ抽選。両方の候補がある場合は主'+fmtRate(tendency.primaryShare)+'・副'+fmtRate(1-tendency.primaryShare)+'。片方に候補がなければもう一方、両方なければ通常抽選。固有装備・工房の再付与は対象外。') : null,
-    info.rush?el('p',{},`連戦の追加報酬：中ボス戦 共通装備${info.rush.midboss}点／ボス戦 ${info.rush.boss}点。探索香が有効です。`):null,
+    tendency?.v4?el('p',{},'共通装備の最初の1枠のみ40%でテーマ抽選。候補がなければ通常抽選。固有装備は対象外。'):tendency ? el('p',{},'付与枠がある共通装備の最初の1枠のみ、'+fmtRate(tendency.chance)+'でテーマ抽選。両方の候補がある場合は主'+fmtRate(tendency.primaryShare)+'・副'+fmtRate(1-tendency.primaryShare)+'。片方に候補がなければもう一方、両方なければ通常抽選。固有装備・工房の再付与は対象外。') : null,
+    info.rush?el('p',{},`連戦の追加報酬：中ボス戦 共通装備${info.rush.midboss}点／ボス戦 ${info.rush.boss}点。${tendency?.v4?'装備探索':'探索香'}が有効です。`):null,
     cfg&&ordinary?el('p',{},'ボス等の取り巻き：通常敵 '+fmtRate(cfg.equipmentChance.normal)+'・強敵 '+fmtRate(cfg.equipmentChance.strong)+'（敵別抽選）'):null,
     cfg&&data&&rarityFirstActive(data)?el('p',{},'中ボス：固有抽選外れで共通装備。ボス・賞金首：共通装備に固有装備を追加抽選。賞金首の固有装備はエピック以上'+fmtRate(BOUNTY_NAMED_EPIC_RATE)+'。'):null,
     powder?el('p',{},'エンチャント粉（戦闘単位・最上位分類1回）：通常 '+powder.normal+'／強敵 '+powder.strong+'／中ボス '+powder.midboss+'／ボス・賞金首 '+powder.bounty):null,
@@ -189,7 +192,7 @@ export function showSiteDropRates(info, data) {
       ordinary ? el('span',{},ordinary) : info.rush ? el('span',{},'ボス連戦') : null),
     el('h5',{},'装備ドロップ傾向'),
     tendency ? el('p',{class:'site-loot-caption small muted'},'出やすい装備：'+tendency.category) : null,
-    el('ul',{class:'site-loot-rates','aria-label':'共通装備の内訳（探索香なし）'},info.categories.map(({key,label,rate})=>{
+    el('ul',{class:'site-loot-rates','aria-label':tendency?.v4?'共通装備の内訳（追加効果なし）':'共通装備の内訳（探索香なし）'},info.categories.map(({key,label,rate})=>{
       const favored = tendency?.categoryKey===key;
       return el('li',{class:'site-loot-rate'+(favored?' is-favored':''),'data-category':key},
         el('span',{class:'site-loot-rate-label'},lootCategoryIcon(key),el('span',{},label)),
@@ -197,12 +200,12 @@ export function showSiteDropRates(info, data) {
         el('strong',{class:'site-loot-rate-value'},fmtRate(rate)),
         favored ? el('span',{class:'site-loot-favored'},'優遇') : null);
     })),
-    el('p',{class:'small muted site-loot-caption'},'共通装備の内訳（探索香なし）'),
+    el('p',{class:'small muted site-loot-caption'},tendency?.v4?'共通装備の内訳（追加効果なし）':'共通装備の内訳（探索香なし）'),
     tendency ? el('div',{class:'site-loot-affixes'},
       el('h5',{},'エンチャント傾向'),
       el('div',{class:'site-loot-themes'},
-        lootThemeChip(tendency.primaryKey,tendency.primary,'主テーマ'),
-        lootThemeChip(tendency.secondaryKey,tendency.secondary,'副テーマ'))) : null,
+        lootThemeChip(tendency.primaryKey,tendency.primary,tendency.v4?null:'主テーマ'),
+        tendency.v4?null:lootThemeChip(tendency.secondaryKey,tendency.secondary,'副テーマ'))) : null,
     details.length ? el('details',{class:'site-loot-rules'},
       el('summary',{},'詳しい抽選仕様'),details) : null);
 }
