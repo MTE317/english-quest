@@ -15,7 +15,7 @@ import { stackSellStock, sellStack } from '../js/shop-selling.js';
 import { withEnchantUI } from './enchant-view-helpers.js';
 import { materialIconKey } from '../js/ui/item-icons.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const gameForTest = () => {
   const g=createNewGame(data,defaultPartySpecs(data));
   g.gold=100000;g.storage.gear=[];g.storage.materials[TRANSFER_CRYSTAL_ID]=10;

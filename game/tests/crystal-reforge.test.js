@@ -8,7 +8,7 @@ import { enchantDefinition, reforgeQuote, reforge } from '../js/workshop.js';
 import { MemoryStorage, seededRng } from './helpers.js';
 import { withEnchantUI } from './enchant-view-helpers.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const epic = 'rarity_crystal_epic', origin = 'rarity_crystal_origin';
 const tiers = [['epic',3,.81], ['legendary',4,.94], ['artifact',5,.99], ['origin',6,.999]];
 

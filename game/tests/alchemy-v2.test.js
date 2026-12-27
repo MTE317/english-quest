@@ -11,7 +11,7 @@ import {MemoryStorage,seededRng} from './helpers.js';
 import {makeEnemy} from '../js/battle.js';
 import {rollBattleLoot,materialsForEnemy} from '../js/loot.js';
 import {roundGold} from '../js/gold.js';
-const data=await loadLiveData();
+const data=await loadLiveData({adventureV4:false});
 const recipe=id=>data.alchemyRecipes.find(r=>r.result===id);
 const fixture=()=>createNewGame(data,defaultPartySpecs(data));
 

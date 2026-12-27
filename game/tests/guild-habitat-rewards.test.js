@@ -10,7 +10,7 @@ import { rareSpecies, makeRare } from '../js/rare-species.js';
 import { guildHabitatInfo, habitatPrice, buyGuildHabitat, habitatPaidPrice } from '../js/guild-habitat.js';
 import { guildHabitatView } from '../js/ui/guild-habitat-view.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const nodes = data.worldRoutes.nodes.filter(n => !n.pending);
 const epic = 'rarity_crystal_epic', gold = 'rarity_crystal_legendary';
 const makeGame = () => createNewGame(data, defaultPartySpecs(data));

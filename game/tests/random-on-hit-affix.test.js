@@ -3,7 +3,7 @@ import { activeOnHitStacking, normalOnHitRates } from '../js/on-hit-status.js';
 import assert from 'node:assert/strict';
 import { buildGameData } from '../js/gamedata.js';
 import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
-import { readJson, MemoryStorage, seededRng } from './helpers.js';
+import {v3AdventureRaw,  readJson, MemoryStorage, seededRng } from './helpers.js';
 import { AFFIX_V2, commonAffixV2Candidates, commonAffixV2Preview, affixV2Material } from '../js/affix-rulebook-v2.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { canEquip, gearAffixValue, gearDef, makeGear, maxHp, maxMp } from '../js/character.js';
@@ -16,7 +16,7 @@ import { enchant, enchantDefinition, reroll } from '../js/workshop.js';
 import { craftAccess } from '../js/craft-access.js';
 import { withCraftFixedEffects } from '../js/individual-equipment.js';
 
-const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
+const raw={...v3AdventureRaw(loadRaw()),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 raw.balance.loot_refresh.active=true;
 const data=buildGameData(raw);
 const beforePublishing={...data,affixV2:{...data.affixV2,onHitStacking:{...data.affixV2.onHitStacking,enabled:false}}};

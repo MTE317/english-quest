@@ -91,14 +91,17 @@ test('新固有の遠征世代は保存され、帰還確定または全滅で�
   }
 });
 
-test('新固有品の固定効果は再付与と数値再抽選でも固定のまま',()=>{
+test('V4固有品の固定効果は再付与・数値再抽選の拒否後も変更されない',()=>{
   const g=game();
-  const gear=roll(grass,squirrel,()=>0).find(unique);
+  const gear=roll(grass,squirrel,()=>0,{...run,affixDesignVersion:4}).find(unique);
+  assert.equal(gear.affixContext.designVersion,4);
   g.storage.gear.push(gear);
-  g.gold=1_000_000;g.storage.materials.enchant_powder=99;
+  g.gold=1_000_000;
   const fixed={...definitionForInstance(data,gear).intrinsicEffects};
-  enchant(data,g,gear,null,()=>.42);
-  reroll(data,g,gear,Object.keys(gear.affixes)[0],()=>.53);
+  const before=structuredClone(g);
+  assert.throws(()=>enchant(data,g,gear,null,()=>.42),/再付与できません/);
+  assert.throws(()=>reroll(data,g,gear,Object.keys(gear.affixes)[0],()=>.53),/再抽選できません/);
+  assert.deepEqual(g,before);
   assert.deepEqual(definitionForInstance(data,gear).intrinsicEffects,fixed);
   assert.ok(Object.keys(gear.affixes).every(id=>!Object.hasOwn(fixed,id)));
   assert.equal(gear.rarity,'rare');

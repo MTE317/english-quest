@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildGameData } from '../js/gamedata.js';
 import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
-import { readJson, MemoryStorage, seededRng } from './helpers.js';
+import {v3AdventureRaw,  readJson, MemoryStorage, seededRng } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { startRun } from '../js/dungeon.js';
 import { GameSession } from '../js/save.js';
@@ -15,7 +15,7 @@ import { bulkDismantleYield, craft, enchant, reroll } from '../js/workshop.js';
 import { sellPrice } from '../js/town.js';
 import { goldJobUnlockFee, unlockJob } from '../js/temple.js';
 
-const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
+const raw={...v3AdventureRaw(loadRaw()),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 assert.equal(raw.balance.loot_refresh.rarityFirst.enabled,true);
 raw.balance.loot_refresh.active=true;
 const data=buildGameData(raw);

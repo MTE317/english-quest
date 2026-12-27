@@ -12,7 +12,7 @@ import { dropRefreshCollectionRows } from '../js/ui/drop-refresh-catalog.js';
 import { alchemySearchTargets, selectAlchemyExpedition } from '../js/alchemy-v2.js';
 import { MemoryStorage, seededRng } from './helpers.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const weapon = row => row.category === 'weapon';
 const blocked = {1:['gun','whip','scythe'], 2:['whip']};

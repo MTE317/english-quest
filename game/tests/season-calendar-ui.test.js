@@ -47,7 +47,8 @@ test('公開123地点の地図・出発画面・購入済み生息情報に季�
   for(const n of nodes){
     const rendered=guildHabitatView(data,g,undefined,{dungeon:n.id,region:String(n.region??1)},()=>{});
     assert.match(rendered.text,/購入済み。出現を保証するものではありません。/);
-    assert.match(rendered.text,/出やすい装備：.*エンチャント傾向.*主テーマ.+副テーマ.+/,n.id);
+    assert.match(rendered.text,/出やすい装備：.*エンチャント傾向.+/,n.id);
+    assert.doesNotMatch(rendered.text,/主テーマ|副テーマ/,n.id);
     assert.doesNotMatch(rendered.text,noSeason,n.id);
   }
   g.habitatPurchases=[];

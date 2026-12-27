@@ -11,7 +11,7 @@ import { enchantCost } from '../js/enchantment-roll.js';
 import { enchant, enchantDefinition, reforgeQuote, reforge, reenchantSlot, singleSlotOptions,
   promoteGearRarity, reroll, transferAffix, affixTransferOptions } from '../js/workshop.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const beast = 'essence_v2_beast_dragon_1', dragon = 'TYPE_BONUS:dragon';
 const draw = (...seq) => () => seq.shift() ?? .42;
 function setup() {

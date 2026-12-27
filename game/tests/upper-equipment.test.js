@@ -17,7 +17,7 @@ import { dropRefreshSiteInfo,equipmentCatalogRows } from '../js/ui/drop-refresh-
 import { catalogEquipmentDetails } from '../js/ui/equipment-catalog-view.js';
 import { seededRng } from './helpers.js';
 
-const data=await loadLiveData();
+const data=await loadLiveData({adventureV4:false});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const profile={introEquipmentTrial:true,cloakAccessoryTrial:true};
 const preview=id=>dropRefreshPreview(data,data.equipment.get(id),profile);

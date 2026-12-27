@@ -1,9 +1,7 @@
-import { affixV4Active } from '../affix-design-v4.js';
 import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=step9-debug-cleanup-1';
-import { fieldIncense, prepareIncense, incenseForDeparture } from '../ui/expedition-incense.js?v=step9-debug-cleanup-1';
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=step9-debug-cleanup-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=step9-debug-cleanup-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
@@ -130,32 +128,31 @@ function showJourneyDeparture(message) {
     saveSettings({ ...loadSettings(), lessonId: state.lessonId });
   } }, lessons.map(s => el('option', { value: s.id, selected: s.id === state.lessonId }, s.name)));
   const purchased = hasGuildHabitat(game, node.id);
-  const v4=affixV4Active(data);
-  const adventure=v4?departureAdventureV4(data,session,node,state,()=>showJourneyDeparture()):null;
+  const adventure=departureAdventureV4(data,session,node,state,()=>showJourneyDeparture());
   const depart = button('出発する', async () => {
     if (advancing || session.inDungeon) return;
     advancing = true;
     depart.disabled = true;
     try {
       const picker = new QuestionPicker({ lex, store, scheduler, stoneId: state.lessonId, nowMs: Date.now() });
-      const incense = v4?{adventureSelection:adventure.selection,adventureQuote:adventure.quote,adventureQuoteOptions:adventure.options}:incenseForDeparture(state.plan);
+      const incense = {adventureSelection:adventure.selection,adventureQuote:adventure.quote,adventureQuoteOptions:adventure.options};
       startRun(data, session, { dungeonId: node.id, worldStoneId: state.stoneId, stoneId: state.lessonId,
         quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0,
         ...incense });
       syncNavigation();
-      Object.assign(state, { dungeonId: null, plan: {}, adventureSelection: [] });
+      Object.assign(state, { dungeonId: null, adventureSelection: [] });
       await playDungeonEntrance(node.name, () => showRun());
     } catch (error) {
       render(view, el('p', { role: 'alert', class: 'error' }, error.message),
         button('続ける', () => session.inDungeon ? showRun() : showDeparture()));
     } finally { advancing = false; }
-  }, { class: 'primary', disabled: !state.lessonId || !partyCanAct(game) || session.readOnly || (v4&&!adventure.quote) });
+  }, { class: 'primary', disabled: !state.lessonId || !partyCanAct(game) || session.readOnly || !adventure.quote });
   const stone = data.worldRoutes.stones.find(s => s.id === state.stoneId);
   render(view, alerts, el('div', { class: 'ex-prep ex-stack' },
     el('div', { class: 'ex-title' }, el('strong', {}, stone.regionName ?? stone.name, purchased ? '　★' + node.rank : null),
       button('行き先変更 ›', () => prepare(stone.id, null), { class: 'ex-link' })),
     el('label', { class: 'ex-box ex-lesson' }, '学習する教材', lessonSelect),
-    v4?adventure.panel:prepareIncense(data, session, node, state),
+    adventure.panel,
     partyStatus(data, game.party, partyPanel, { preparing: true }), supplies(data, session),
     el('div', { class: 'ex-dock' }, depart)));
 }
@@ -249,8 +246,7 @@ function fieldReturnButtons(run) {
 function recoveryButtons(result) {
   const run = session.run;
   const refresh = () => showRun(result, { recovered: true });
-  const v4=run.affixDesignVersion===4;
-  const incense = v4?fieldAdventureV4(data,session,refresh):fieldIncense(data, session, data.dungeons.get(run.dungeonId), refresh);
+  const incense = fieldAdventureV4(data,session,refresh);
   const choices = el('div', { class: 'ex-tabs', role: 'group', 'aria-label': 'おまかせ回復の方法' });
   const choose = value => {
     useItems = value;
@@ -284,7 +280,7 @@ function recoveryButtons(result) {
     }, { class: 'auto-recovery', disabled: session.readOnly }));
   return [controls, el('div', { class: 'ex-tools' },
     button([itemIcon('heal_hp'), '道具'], () => showFieldItems(data, session, refresh), { 'aria-label': '道具を使う' }),
-    button([incense.icon, v4?'追加効果':'お香'], incense.open), fieldReturnButtons(run)), incense.panel];
+    button([incense.icon, '追加効果'], incense.open), fieldReturnButtons(run)), incense.panel];
 }
 
 function advanceButton(result) {
@@ -523,9 +519,3 @@ function battleView({ freshBattle = false } = {}) {
     console.error(e);
   }
 })();
-
-
-
-
-
-

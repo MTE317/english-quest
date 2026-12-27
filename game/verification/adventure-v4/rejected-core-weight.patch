@@ -1,0 +1,24 @@
+--- a/game/js/affix-design-v4.js
++++ b/game/js/affix-design-v4.js
+@@ -13,6 +13,7 @@
+ export const memberHasAffixV4 = member => Object.values(member?.equip??{}).some(isAffixV4Gear);
+ export const AFFIX_V4_GROUP_NAMES = Object.freeze({dot:'継続ダメージ',lock:'行動封じ',limit:'行動制限',weak:'弱体化'});
+ export const AFFIX_V4_COUNTS = Object.freeze([1,1,2,3,4,5,6]);
++const coreUsefulFamilies=new Set(["STR","DEX","MAG","MND","HP","MP","DEF","RES","SPD"]);
+ const categories = Object.freeze({weapon:2,armor:2,shield:4,cloak:3,accessory:3});
+ export const V4_THEME_NAMES = Object.freeze({P:'物理攻撃',M:'魔法・属性',T:'状態異常',R:'種族',D:'防御・耐久',H:'回復・支援・継戦'});
+ const category = slot => ['head','body','arm'].includes(slot)?'armor':slot;
+@@ -143,7 +144,12 @@
+       if(!selected&&profile&&pool.some(row=>row.theme===profile.theme)&&rng()<.4)
+         selected=themedDraw(pool,profile.theme,category(def.slot),rng);
+     }
+-    selected??=drawFamily(pool,rng);
++    // Common through Rare: make an ordinary fallback less likely to be
++    // exclusively situational. The explicit theme and paid target branches
++    // above retain their exact chances; all numeric ranges/caps stay intact.
++    selected??=drawFamily(pool,rng,RARITY_FIRST_IDS.indexOf(rarity)<=2
++      ? Object.fromEntries(familyPool(pool).map(g=>[g.family,g.weight*(coreUsefulFamilies.has(g.family)?2:1)]))
++      : undefined);
+     affixes[selected.id]=sampleAffixV4(def,selected.id,rarity,rng);
+     origins[selected.id]='common';
+     pool=pool.filter(row=>row.family!==selected.family);

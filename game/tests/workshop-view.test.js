@@ -2,9 +2,12 @@ import { alchemyCatalog } from '../js/alchemy-v2.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { itemShopWithWorkbench, workshopView } from '../js/ui/facility-view.js';
+import { itemShopWithWorkbench, workshopView } from '../verification/legacy-adventure-v3/facility-view.js';
+import { itemShopWithWorkbench as currentShop, workshopView as currentWorkshop } from '../js/ui/facility-view.js';
 import { realGameData, MemoryStorage } from './helpers.js';
-import { loadGameData } from '../js/gamedata.js';
+// Independent public loader instance; the historical fixture loader caches V3.
+import { loadGameData } from '../js/gamedata.js?profile=adventure-v4-workshop';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';
 import { loadData } from '../../sim/balance.mjs';
@@ -43,9 +46,10 @@ function fixture(fn, dataForView = data, seed = 167) {
     game.storage.gear.push(gear);
     let generators = 0;
     const factory = () => { generators++; return seededRng({ rng: seed }); };
-    const view = selection => workshopView(dataForView, game, f => f(game), factory, selection);
+    const activeV4 = dataForView.balance?.loot_refresh?.adventureV4?.enabled === true;
+    const view = selection => (activeV4 ? currentWorkshop : workshopView)(dataForView, game, f => f(game), factory, selection);
     const button = (root, text) => { const b = nodes(root).find(n => n.tag === 'button' && (typeof text === 'string' ? n.textContent === text : text.test(n.textContent))); assert.ok(b, String(text)); return b; };
-    const shop = selection => itemShopWithWorkbench(dataForView, game, selection, f => f(game));
+    const shop = selection => (activeV4 ? currentShop : itemShopWithWorkbench)(dataForView, game, selection, f => f(game));
     fn({ game, gear, view, shop, button, calls: () => generators });
   } finally { Object.assign(globalThis, saved); }
 }
@@ -60,7 +64,7 @@ test('現行の道具屋と工房に旧制作・旧調合・通常素材変換�
     try { return new Response(await readFile(new URL(url))); }
     catch (e) { if (e.code === 'ENOENT') return new Response(null,{status:404}); throw e; }
   });
-  const current = await loadGameData();
+  const current = await loadLiveData({adventureV4:false});
   fixture(({game,view,shop,button}) => {
     const before = structuredClone(game);
     // A stale selection is ignored, never opens the deleted crafting page.
@@ -95,7 +99,7 @@ test('現行調合台でお香を1回作り、費用・素材・所持数を保�
     try { return new Response(await readFile(new URL(url))); }
     catch (e) { if (e.code === 'ENOENT') return new Response(null,{status:404}); throw e; }
   });
-  const current = await loadGameData();
+  const current = await loadLiveData({adventureV4:false});
   fixture(({game,shop,button}) => {
     // First select the actual current recipe, then grant only its exact quoted payment.
     const state={mode:'alchemy',alchemyCategory:'combat',alchemyStar:1};
@@ -445,3 +449,23 @@ test('すべて分解は条件とページをまたぎ、保存後の入手分�
   assert.doesNotMatch(draw().textContent, /分解完了/);
   assert.deepEqual(reload(game).storage, game.storage);
 }));
+
+test('V4の公開画面に調合・再付与の操作や旧タブを残さない', async t => {
+  t.mock.method(globalThis, 'fetch', async url => {
+    try { return new Response(await readFile(new URL(url))); }
+    catch (e) { if (e.code === 'ENOENT') return new Response(null,{status:404}); throw e; }
+  });
+  const current = await loadGameData();
+  assert.equal(current.balance.loot_refresh.adventureV4.enabled,true);
+  fixture(({game,view,shop}) => {
+    delete game.storage.materials.enchant_powder;
+    const before=structuredClone(game);
+    const state={tab:'enchant'};
+    const root=view(state);
+    assert.equal(state.tab,'gear');
+    assert.deepEqual(nodes(root).filter(n=>n.attrs['data-workshop-tab']).map(n=>n.textContent),['装備強化','分解']);
+    const store=shop({mode:'alchemy'});
+    assert.deepEqual(nodes(store).filter(n=>n.attrs.role==='tab').map(n=>n.textContent),['道具屋','エッセンス交換']);
+    assert.deepEqual(game,before);
+  },current);
+});

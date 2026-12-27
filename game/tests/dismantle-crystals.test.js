@@ -8,7 +8,7 @@ import { GameSession } from '../js/save.js';
 import { MemoryStorage } from './helpers.js';
 import { bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, dismantle, dismantleMany, reforge } from '../js/workshop.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const rates = [
   ['epic', 'rarity_crystal_epic', '紫紺の魔晶石', .15, 2],
   ['legendary', 'rarity_crystal_legendary', '黄金の魔晶石', .15, 3],

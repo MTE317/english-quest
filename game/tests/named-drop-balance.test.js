@@ -19,13 +19,8 @@ import { enchant, reroll } from '../js/workshop.js';
 import { dropRefreshMonsterInfo, dropRefreshMonsterDropText } from '../js/ui/drop-refresh-catalog.js';
 import { catalogEquipmentDetails } from '../js/ui/equipment-catalog-view.js';
 
-const originalFetch=globalThis.fetch;
-globalThis.fetch=async url=>{
-  try {return new Response(await readFile(new URL(url)));}
-  catch {return new Response('',{status:404});}
-};
-let data;
-try { data=await loadGameData(); } finally { globalThis.fetch=originalFetch; }
+const {loadLiveData}=await import('../verification/difficulty-design/live-data.mjs');
+const data=await loadLiveData({adventureV4:false});
 const ordinaryRole=role=>['normal','strong'].includes(role);
 const entries=data.worldRoutes.nodes.flatMap(node=>node.habitat.flatMap(({id})=>{
   const monster=data.monsters.get(id);

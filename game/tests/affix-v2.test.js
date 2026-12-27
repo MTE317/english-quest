@@ -12,7 +12,7 @@ import { startRun } from '../js/dungeon.js';
 import { GameSession } from '../js/save.js';
 import { MemoryStorage, readJson } from './helpers.js';
 
-const zero=loadData({ rules:'legacy', worldLayout:'map5'});
+const zero=loadData({adventureV4:false, rules:'legacy', worldLayout:'map5'});
 const stage=()=>{const data=structuredClone(zero);data.equipmentRules.activeAffixGeneration=2;return data;};
 const town=data=>createNewGame(data,defaultPartySpecs(data));
 const sum=(xs,fn)=>xs.reduce((n,x)=>n+fn(x),0);
@@ -22,7 +22,7 @@ test('new data installs 57 families, but generation zero rolls old shapes and re
   assert.equal(zero.equipmentRules.activeAffixGeneration,0);
   assert.equal(zero.affixV2.families.length,57);
   assert.equal(zero.affixV2.registry.size,201);
-  assert.equal(loadData({worldLayout:'region1'}).affixV2.registry.size,201);
+  assert.equal(loadData({adventureV4:false,worldLayout:'region1'}).affixV2.registry.size,201);
   const old=rollSet(zero,zero.equipment.get('sword_t1'),'common',rngFor(1));
   assert.deepEqual(Object.keys(old),['affixes','origins']);
 });

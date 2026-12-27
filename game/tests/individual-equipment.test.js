@@ -15,7 +15,7 @@ import { essenceConversionTarget } from '../js/essences.js';
 import { GameSession } from '../js/save.js';
 import { startRun } from '../js/dungeon.js';
 
-const zero=loadData({ rules:'legacy', worldLayout:'map5'}), packed=readJson('individual_equipment_v2.json');
+const zero=loadData({adventureV4:false, rules:'legacy', worldLayout:'map5'}), packed=readJson('individual_equipment_v2.json');
 const stage=()=>{
   const d=structuredClone(zero);
   d.equipmentRules.activeHandsGeneration=1;d.equipmentRules.activeAffixGeneration=2;

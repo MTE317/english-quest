@@ -13,7 +13,7 @@ import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-stat
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { GameSession } from '../js/save.js';
 import { canCraft, craft, craftAccess, enchant, reroll } from '../js/workshop.js';
-import { MemoryStorage, readCsv, readJson, seededRng } from './helpers.js';
+import { MemoryStorage, readCsv, readV3AdventureJson as readJson, seededRng } from './helpers.js';
 
 const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, path]) => [
   key, path.endsWith('.json') ? readJson(path) : readCsv(path).rows,

@@ -12,7 +12,7 @@ import { equipmentEffectRows, equipmentProjection } from '../js/equipment-picker
 import { enchant, enchantCandidates, reroll } from '../js/workshop.js';
 import { ENCHANT_POWDER_ID } from '../js/workshop-materials.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const initial = () => createNewGame(data, defaultPartySpecs(data));
 const site = 'map1_grassland';
 const slime = {monsterId:'slime'};

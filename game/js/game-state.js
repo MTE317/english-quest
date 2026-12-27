@@ -70,7 +70,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     ...(data.introCrafting && !data.currentEquipmentOnly ? { introRecipeGeneration: 1 } : {}),
     ...(data.monsterMaterialDrops && !arenaJobsActive(data) ? { rankJobOfferingVersion: JOB_OFFERING_VERSION } : {}),
   };
-  if(data.balance?.alchemy_v2?.enabled)game.items.return_feather=1;
+  if(affixV4Active(data)||data.balance?.alchemy_v2?.enabled)game.items.return_feather=1;
   else if (data.worldRoutes?.version === 2 && data.worldRoutes.layout !== 'map1') delete game.items.return_feather;
   game.party = partySpecs.map((spec, i) => createMember(data, game, spec, i));
   if (data.basicJobRules) {
@@ -160,7 +160,7 @@ function assertGameProgress(data, game, run) {
       }
       if(affixV4Active(data)&&state.adventureDesignVersion!==4)throw Error('新しい装備厳選方式ではセーブの初期化が必要です。セーブ管理から初期化してください。');
       const last = state.worldJourney?.lastDeparture;
-      if (data.alchemyConsolidated && (Object.keys(state.items ?? {}).some(id => !data.items.has(id))
+      if ((affixV4Active(data)||data.alchemyConsolidated) && (Object.keys(state.items ?? {}).some(id => !data.items.has(id))
           || (last && !last.slots && (Object.keys(last.alchemy ?? {}).length || Object.keys(last.resistance ?? {}).length)))) {
         throw Error('廃止された道具・お香の設定があります。セーブ管理から初期化してください。');
       }
@@ -170,7 +170,7 @@ function assertGameProgress(data, game, run) {
       if (Object.hasOwn(materials, 'enhancement_stone') || Object.keys(STONE_FRAGMENT_BY_RARITY).concat('unique').some(r => Object.hasOwn(materials, 'fragment_'+r)))
         throw Error('旧素材形式には対応していません。セーブ管理から初期化してください。');
     }
-    if (affixV4Active(data)&&run?.worldVersion&&run.affixDesignVersion!==4)throw Error('旧方式の遠征には対応していません。セーブ管理から初期化してください。');
+    if (affixV4Active(data)&&run?.worldVersion&&(run.affixDesignVersion!==4||['alchemySlots','alchemyReward','alchemyEncounter','dropIncense'].some(key=>run[key]!=null)||run.bountyLure===true))throw Error('旧方式の遠征には対応していません。セーブ管理から初期化してください。');
     if (run?.challenge && !activeArenaTier(run)) throw Error('旧闘技場には対応していません。セーブ管理から初期化してください。');
     if (run?.state === 'return_point' || run?.afterLoot === 'return_point' || run?.lateRestVersion != null)
       throw Error('休息のある旧遠征には対応していません。セーブ管理から初期化してください。');
@@ -574,6 +574,3 @@ function alignCraftedEffects(data, gear) {
   // 旧セーブの未移行制作品だけ補正する。新仕様の抽選結果は保持する。
   gear.affixes = { ...(def.fixedEffects ?? {}) };
 }
-
-
-

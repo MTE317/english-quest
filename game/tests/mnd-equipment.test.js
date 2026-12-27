@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGameData } from '../js/gamedata.js';
 import { loadRaw,measureSupply } from '../verification/monster-materials-v2/supply.mjs';
-import { MemoryStorage,readJson,seededRng } from './helpers.js';
+import {v3AdventureRaw,  MemoryStorage,readJson,seededRng } from './helpers.js';
 import { createNewGame,defaultPartySpecs,normalizeGame } from '../js/game-state.js';
 import { craft,craftAccess,enhance,enchant,reroll } from '../js/workshop.js';
 import { definitionForInstance } from '../js/individual-equipment.js';
@@ -12,7 +12,7 @@ import { equipmentEffectRows,equipmentProjection } from '../js/equipment-picker-
 import { changeJob } from '../js/growth.js';
 import { GameSession } from '../js/save.js';
 
-const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
+const data=buildGameData({...v3AdventureRaw(loadRaw()),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
 function gameWithRecipes(){
   const specs=defaultPartySpecs(data);specs[0].job='white_mage';
   const g=createNewGame(data,specs);

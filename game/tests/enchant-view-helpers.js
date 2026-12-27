@@ -1,4 +1,4 @@
-import { workshopView } from '../js/ui/facility-view.js';
+import { workshopView } from '../verification/legacy-adventure-v3/facility-view.js';
 
 export function withEnchantUI(data, game, item, check, transact) {
   class Element {

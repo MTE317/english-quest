@@ -80,39 +80,19 @@ const key = 'englishQuest.save.v5';
         await page.getByRole('tab', { name: '図鑑', exact: true }).click();
         await overflow();
       });
-      await check('shop-alchemy-selection', async () => {
+      await check('shop-direct-adventure-cutover', async () => {
         await go('index.html?facility=items');
         const region = page.getByRole('region', { name: '道具屋の施設' });
         const tab = name => region.getByRole('tab', { name, exact: true });
-        await tab('調合台').click();
-        const star = page.locator('.brew-star select');
-        const kind = page.locator('.brew-kind select');
-        await kind.selectOption('reward');
-        await star.selectOption('2');
-        assert.equal(await star.inputValue(), '2');
-        const item = button(/^財宝の香・中級/, false);
-        await (mobile ? item.tap() : item.click());
-        assert.equal(await item.getAttribute('aria-pressed'), 'true');
-        const before = await page.evaluate(() => scrollY);
-        await item.click();
-        const after = await page.evaluate(() => scrollY);
-        assert.ok(Math.abs(before - after) <= 2, 'reselecting moves the page');
+        await tab('道具屋').waitFor();
+        const before = (await state()).game;
+        assert.equal(await tab('調合台').count(),0);
         await tab('エッセンス交換').click();
+        await page.getByText(/同等級の混合交換/).waitFor();
         await tab('道具屋').click();
-        await tab('調合台').click();
-        assert.equal(await star.inputValue(), '2');
-        assert.equal(await kind.inputValue(), 'reward');
-        await kind.selectOption('combat');
-        assert.equal(await star.inputValue(), '2');
-        await button(/^攻勢の香・中級/, false).waitFor();
-        assert.deepEqual(await star.locator('option').evaluateAll(options => options.map(o => o.value)), ['1','2','3','4']);
-        for (const [grade, label] of [['1','初級'],['3','上級'],['4','特級']]) {
-          await star.selectOption(grade);
-          assert.equal(await star.inputValue(), grade);
-          await button(new RegExp('^属性結界の香・'+label), false).waitFor();
-          await button(new RegExp('^浄化の香・'+label), false).waitFor();
-        }
-        assert.equal(await page.getByText(/技巧の薬|基礎威力/).count(), 0);
+        await button(/^回復薬[、×]/, false).waitFor();
+        assert.equal((await state()).game.gold,before.gold);
+        assert.deepEqual((await state()).game.items,before.items);
         await overflow();
       });
       await check('shop-purchase-modal', async () => {
@@ -138,7 +118,7 @@ const key = 'englishQuest.save.v5';
         await go('index.html?facility=workshop');
         await button('装備強化').waitFor();
         assert.equal(await button('制作').count(), 0);
-        await button('エンチャント').click();
+        assert.equal(await button('エンチャント').count(),0);
         await button('分解').click();
         await overflow();
       });
@@ -436,3 +416,4 @@ const key = 'englishQuest.save.v5';
   console.log(JSON.stringify(results, null, 2));
   if (results.some(r => r.checks.some(c => !c.ok) || r.errors.length || r.failedResponses.length)) process.exitCode = 1;
 })().catch(e => { console.error(e); process.exitCode = 1; });
+

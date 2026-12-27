@@ -4,7 +4,7 @@ import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {skillProcRatesV4,affixV4Range} from '../../js/affix-design-v4.js';
 import {enemyStatusChance} from '../../js/battle.js';
 import {ADVENTURE_DESIGN_V4 as design} from '../../js/adventure-design-v4-data.js';
-const d=await loadLiveData();
+const d=await loadLiveData({adventureV4:false});
 for(const id of Object.keys(design.procCaps)){
  const gear=slot=>{
   const {range,scale}=affixV4Range({star:12,slot},'STATUS_ON_HIT:'+id,'origin');

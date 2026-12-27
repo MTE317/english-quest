@@ -18,7 +18,7 @@ import {ADVENTURE_DESIGN_V4} from '../../js/adventure-design-v4-data.js';
 import {essenceGrade,essenceGradeId} from '../../js/essence-grades.js';
 import {rngFor} from '../../../sim/balance.mjs';
 import {seedFor} from '../difficulty-step5/replay-combat.mjs';
-const base=liveStats(await loadLiveData()), d=liveStats(await loadLiveData());
+const base=liveStats(await loadLiveData({adventureV4:false})), d=liveStats(await loadLiveData({adventureV4:false}));
 d.balance.loot_refresh.adventureV4={enabled:true};installAdventureRewardsV4(d);
 const config=base.balance.loot_refresh;
 const snapshot={worldVersion:d.worldRoutes.version,dropRarityGeneration:1,dropLineupGeneration:d.dropRefreshRoleIdentityVersion,

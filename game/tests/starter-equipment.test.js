@@ -112,7 +112,7 @@ test('基本8職の同職6人で片手武器だけに★1盾を支給し、保�
         assert.deepEqual(gear.affixPositions, {});
         assert.equal(live.equipment.get(gear.id).star, 1);
         assert.equal(enhanceQuote(live, resumed.game, gear).unlocked, true);
-        assert.throws(() => enchant(live, resumed.game, gear), /0枠/);
+        assert.throws(() => enchant(live, resumed.game, gear), /再付与できません/);
       }
       assert.equal(member.hp, maxHp(live, member));
       assert.equal(member.mp, maxMp(live, member));

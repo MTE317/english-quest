@@ -12,7 +12,7 @@ import { installWorldEnemyRedesign } from '../js/world-enemy-redesign.js';
 import { exitChoices } from '../js/world-journey.js';
 import { readJson } from './helpers.js';
 
-const data = installWorldEnemyRedesign(loadData({ worldLayout: 'map5' }), readJson('world_enemy_redesign.json'));
+const data = installWorldEnemyRedesign(loadData({adventureV4:false, worldLayout: 'map5' }), readJson('world_enemy_redesign.json'));
 const rows = [...data.armorEquipment.definitions.values()].filter(def => def.fixedResistanceOnly && def.star >= 3);
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 

@@ -13,7 +13,7 @@ import { convertMaterials } from '../js/essences.js';
 import { canCraft, craft, canBrew, brew } from '../js/workshop.js';
 import { exitChoices, worldEntries, worldNode } from '../js/world-journey.js';
 
-const data=loadData({worldLayout:'map5'});
+const data=loadData({adventureV4:false,worldLayout:'map5'});
 const map5=data.worldRoutes.nodes.filter(n=>n.region===5);
 const node=key=>worldNode(data,key);
 function fixture({unlocked=true}={}){
@@ -191,7 +191,7 @@ test('40/44/45固定ボスから逃げても戦闘を飛ばせない。公開遠
 
 test('全40通常戦は固定Lv/個別報酬で最大2体。異形・機械・悪魔・補助種族を通年供給',()=>{
   const reusedIds=new Set(['map4_obsid_quarn','map4_melt_shara','map4_melt_volk','map1_castle_knight','map4_future_berio']);
-  const previous=loadData({worldLayout:'map4'});
+  const previous=loadData({adventureV4:false,worldLayout:'map4'});
   for(const id of reusedIds){
     const a=data.monsters.get(id), old=previous.monsters.get(id);
     assert.deepEqual([a.fixedStats,a.baseExp,a.baseAp,a.skillProfile,a.materialCommon],

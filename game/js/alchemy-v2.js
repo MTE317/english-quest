@@ -55,6 +55,22 @@ export function alchemyCatalog(maxStar=12) {
  return {items,recipes};
 }
 
+// Shared retirement of obsolete catalog entries. V4 never creates the V3 items.
+export function retireAlchemyProducts(data){
+ for(const old of data.alchemyRecipes??[])data.items.delete(old.result);
+ for(const [id,item] of data.items)if(item.dropIncense||item.alchemyV2||item.effect==='bounty_lure'||item.effect?.startsWith('buff_')||
+   ['receive_heal','alchemy_buff','alchemy_debuff','alchemy_attack','resist_elem_all','resist_status_all',OFFENSIVE_INCENSE].includes(item.effect))data.items.delete(id);
+ data.alchemyRecipes=[];
+ data.materialAlchemyRecipes={};
+ installReturnFeather(data);
+ return data;
+}
+function installReturnFeather(data){
+ // この時点ではG単位の換算済み。表示価格5,000Gをそのまま設定する。
+ data.items.set('return_feather',{id:'return_feather',name:'帰還の羽',effect:'return_town',target:'party',
+   description:'戦闘の合間に使うと戦利品を持ち帰って町に戻る',source:'店',shopRank:1,price:5000});
+}
+
 export function installAlchemyV2(data){
  if(data.balance?.alchemy_v2?.enabled!==true)return data;
  if(data.balance?.loot_refresh?.active!==true||data.balance.loot_refresh.essenceRefresh?.enabled!==true)throw Error('新調合には新素材が必要');
@@ -68,13 +84,8 @@ export function installAlchemyV2(data){
    }
   }else if(!data.materials.has(id))throw Error('新調合素材が未登録：'+id);
  }
- for(const old of data.alchemyRecipes??[])data.items.delete(old.result);
- for(const [id,item] of data.items)if(item.dropIncense||item.alchemyV2||item.effect==='bounty_lure'||item.effect?.startsWith('buff_')||
-   ['receive_heal','alchemy_buff','alchemy_debuff','alchemy_attack','resist_elem_all','resist_status_all',OFFENSIVE_INCENSE].includes(item.effect))data.items.delete(id);
+ retireAlchemyProducts(data);
  for(const item of items)data.items.set(item.id,item);
- // この時点ではG単位の換算済み。表示価格5,000Gをそのまま設定する。
- data.items.set('return_feather',{id:'return_feather',name:'帰還の羽',effect:'return_town',target:'party',
-   description:'戦闘の合間に使うと戦利品を持ち帰って町に戻る',source:'店',shopRank:1,price:5000});
  data.alchemyRecipes=recipes;
  data.materialAlchemyRecipes={};
  data.alchemyConsolidated=true;

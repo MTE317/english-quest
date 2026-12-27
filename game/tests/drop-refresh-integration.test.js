@@ -10,9 +10,9 @@ import { NAMED_BALANCE } from '../js/named-drop-balance.js';
 import { definitionForInstance } from '../js/individual-equipment.js';
 import { canCraft,craft,enchant } from '../js/workshop.js';
 import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
-import { MemoryStorage,readJson,seededRng } from './helpers.js';
+import {v3AdventureRaw,  MemoryStorage,readJson,seededRng } from './helpers.js';
 
-const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
+const raw={...v3AdventureRaw(loadRaw()),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')};
 raw.balance.loot_refresh.active=true;
 const data=buildGameData(raw);
 

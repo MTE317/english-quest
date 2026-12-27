@@ -7,7 +7,7 @@ import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=champion-combat-2';
 import { installAdventureRewardsV4 } from './adventure-rewards-v4.js';
 import { installChampionArena } from './arena-champions.js?v=step9-debug-cleanup-1';
-import { installAlchemyV2 } from './alchemy-v2.js?v=step9-save-1';
+import { installAlchemyV2, retireAlchemyProducts } from './alchemy-v2.js?v=step9-save-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
 import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=current-battle-2';
 import { installStar1Encounters } from './world-star1-encounters.js?v=current-battle-2';
@@ -332,8 +332,13 @@ export function buildGameData(raw) {
   installMaterialCraftRecipes(installMonsterMaterialDrops(world, raw.monsterMaterialDrops),raw.materialCraftRecipes);
   installRecipeUnlocks(world, raw.recipeUnlocks);
   installDropRefreshMaterials(world);
-  if (world.balance.alchemy_v2?.enabled !== true) installDropRefreshIncense(world);
-  installAlchemyV2(world);
+  if (world.balance.loot_refresh?.adventureV4?.enabled === true && world.currentBattleOnly) {
+    retireAlchemyProducts(world);
+    world.balance = {...world.balance, alchemy_v2: {...world.balance.alchemy_v2, enabled:false, publish:false}};
+  } else {
+    if (world.balance.alchemy_v2?.enabled !== true) installDropRefreshIncense(world);
+    installAlchemyV2(world);
+  }
   if (world.balance.loot_refresh?.active === true && fullWorld && world.monsterMaterialDrops) {
     installDropRefreshLineup(world);
     installExtraNamedDrops(world);
@@ -581,7 +586,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         const f = name.endsWith('.json') ? (await loadJson(name)).data : (await loadCsv(name)).rows;
         return [key, f];
       };
-      const core = Promise.all(Object.entries(FILES).filter(([key]) => key !== 'introEquipmentTrial').map(readMaster));
+      const core = Promise.all(Object.entries(FILES).filter(([key]) => key !== 'introEquipmentTrial' && key !== 'alchemyRecipes').map(readMaster));
       // Arena masters are independent of the release switches and can load with core.
       const [entries, trial, arena, champions] = await Promise.all([
         core, intro, loadJson('arena_job_bosses_v2.json'), loadJson('arena_champions_v2.json'),
@@ -641,6 +646,9 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       raw.currentBattleOnly = publishEquipment && !legacyBattleFixtures && !legacyWorldFixtures
         && !legacyCalendarFixtures && !legacyEquipmentFixtures && !legacySkillFixtures
         && raw.currentEquipmentOnly && raw.currentSkillCatalogOnly;
+      // Only archived V3 / historical fixture profiles read the old recipe master.
+      raw.alchemyRecipes = raw.currentBattleOnly && raw.balance.loot_refresh?.adventureV4?.enabled === true
+        ? [] : (await readMaster(['alchemyRecipes', FILES.alchemyRecipes]))[1];
       // Explicit comparisons retain the complete old tables, even if they use
       // current map geometry with an old combat/equipment/skill profile.
       if (!raw.currentBattleOnly && !legacyWorldFixtures) {
@@ -684,6 +692,3 @@ export const LEGACY_COMPARISON_FILES = Object.freeze({
 // GAME_FILES は既存比較・生成スクリプトの入力契約として維持する。
 export const PUBLIC_CORE_FILES = Object.freeze({ ...FILES });
 export const GAME_FILES = { ...FILES, ...EQUIPMENT_TRIAL_FILES, ...LEGACY_COMPARISON_FILES };
-
-
-

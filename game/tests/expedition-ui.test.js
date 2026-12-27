@@ -7,10 +7,10 @@ import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { startRun, useIncense, fieldItemChange, useItemOutsideBattle, returnToTown } from '../js/dungeon.js';
 import { worldNode } from '../js/world-journey.js';
 import { bountyProbability, planWorldBounty } from '../js/encounter.js';
-import { availableIncense, incenseForDeparture, previousIncense } from '../js/ui/expedition-incense.js';
+import { availableIncense, incenseForDeparture, previousIncense } from '../verification/legacy-adventure-v3/expedition-incense.js';
 import { sharedExperience } from '../js/ui/expedition-ui.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const grass = worldNode(data, '01');
 function fresh() {
   const game = createNewGame(data, defaultPartySpecs(data));

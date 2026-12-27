@@ -18,7 +18,6 @@ const root=path.resolve(__dirname,'..'),base='http://english-quest.test';
     const file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
     if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return route.fulfill({status:404,body:'Not found'});
     const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.csv':'text/csv','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg'};
-    if(url.pathname.endsWith('/data/balance.json')){const config=JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));config.loot_refresh.adventureV4={enabled:true};return route.fulfill({contentType:'application/json',body:JSON.stringify(config)});}
     return route.fulfill({contentType:types[path.extname(file)]||'application/octet-stream',body:fs.readFileSync(file)});
    });
    const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('englishQuest.save.v5')));
@@ -29,7 +28,7 @@ const root=path.resolve(__dirname,'..'),base='http://english-quest.test';
     const {GameSession}=await import('/game/js/save.js');
     const {ADVENTURE_DESIGN_V4}=await import('/game/js/adventure-design-v4-data.js');
     const data=await loadGameData(),game=createNewGame(data,defaultPartySpecs(data));
-    if(data.materials.has('enchant_powder')||data.items.has('offense_g1')||!data.materials.has('star_luck_crystal_1'))throw Error('retired/new material registry mismatch');
+    if(data.balance.loot_refresh.adventureV4?.enabled!==true||data.materials.has('enchant_powder')||data.items.has('offense_g1')||!data.materials.has('star_luck_crystal_1'))throw Error('retired/new material registry mismatch');
     game.gold=10000;game.storage.materials.mana_star_1=10;
     for(const f of Object.keys(ADVENTURE_DESIGN_V4.essenceNames))game.storage.materials['essence_v2_'+f+'_1']=10;
     new GameSession().startNew(game);

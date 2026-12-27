@@ -7,11 +7,11 @@ import { rankJobOfferingQuote, unlockJob } from '../js/temple.js';
 import { effectiveAlchemyRecipe } from '../js/individual-equipment.js';
 import { brew, canBrew, enhance, enhanceQuote } from '../js/workshop.js';
 import { makeGear } from '../js/character.js';
-import { readJson } from './helpers.js';
+import {v3AdventureRaw,  readJson } from './helpers.js';
 import { loadRaw, measureSupply } from '../verification/monster-materials-v2/supply.mjs';
 
 function dataForRefresh(active = true) {
-  const raw = loadRaw();
+  const raw = v3AdventureRaw(loadRaw());
   raw.balance = { ...raw.balance, loot_refresh: { ...raw.balance.loot_refresh, active } };
   const data = buildGameData({ ...raw, materialCraftRecipes: readJson('material_craft_recipes_v2.json') });
   // このヘルパーを単独でテストする場合も、gamedataへ組み込んだ場合も同じ条件。

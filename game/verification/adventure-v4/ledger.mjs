@@ -11,7 +11,7 @@ import {JOB_ARENA_TIERS} from '../../js/arena-jobs.js';
 import {jobMaterials} from '../../js/job-materials.js';
 import {ADVENTURE_DESIGN_V4} from '../../js/adventure-design-v4-data.js';
 import {essenceGrade,essenceGradeId} from '../../js/essence-grades.js';
-const d=await loadLiveData();d.balance.loot_refresh.adventureV4={enabled:true};installAdventureRewardsV4(d);
+const d=await loadLiveData({adventureV4:false});d.balance.loot_refresh.adventureV4={enabled:true};installAdventureRewardsV4(d);
 const sample=new Map();
 for(const path of process.argv.slice(2))for(const line of (await readFile(path,'utf8')).trim().split('\n')){
  const row=JSON.parse(line);sample.set([row.site,row.mode,row.i].join('/'),row);

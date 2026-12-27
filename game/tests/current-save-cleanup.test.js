@@ -8,7 +8,7 @@ import { LEARNING_KEY } from '../js/storage.js';
 import { MemoryStorage } from './helpers.js';
 import { startRun, startNextBattle } from '../js/dungeon.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({adventureV4:false});
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 
 test('旧G・旧AP・少人数・旧強化石は変換せず、自動保存を止める。明示初期化は学習を保持する', () => {
