@@ -7,7 +7,7 @@ import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=champion-combat-2';
 import { installAdventureRewardsV4 } from './adventure-rewards-v4.js';
 import { installChampionArena } from './arena-champions.js?v=step9-debug-cleanup-1';
-import { installAlchemyV2 } from './alchemy-v2.js?v=step9-save-1';
+import { installAlchemyV2, retireAlchemyProducts } from './alchemy-v2.js?v=step9-save-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
 import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=current-battle-2';
 import { installStar1Encounters } from './world-star1-encounters.js?v=current-battle-2';
@@ -332,8 +332,12 @@ export function buildGameData(raw) {
   installMaterialCraftRecipes(installMonsterMaterialDrops(world, raw.monsterMaterialDrops),raw.materialCraftRecipes);
   installRecipeUnlocks(world, raw.recipeUnlocks);
   installDropRefreshMaterials(world);
-  if (world.balance.alchemy_v2?.enabled !== true) installDropRefreshIncense(world);
-  installAlchemyV2(world);
+  if (world.balance.loot_refresh?.adventureV4?.enabled === true && world.currentBattleOnly) {
+    retireAlchemyProducts(world);
+  } else {
+    if (world.balance.alchemy_v2?.enabled !== true) installDropRefreshIncense(world);
+    installAlchemyV2(world);
+  }
   if (world.balance.loot_refresh?.active === true && fullWorld && world.monsterMaterialDrops) {
     installDropRefreshLineup(world);
     installExtraNamedDrops(world);
@@ -684,6 +688,3 @@ export const LEGACY_COMPARISON_FILES = Object.freeze({
 // GAME_FILES は既存比較・生成スクリプトの入力契約として維持する。
 export const PUBLIC_CORE_FILES = Object.freeze({ ...FILES });
 export const GAME_FILES = { ...FILES, ...EQUIPMENT_TRIAL_FILES, ...LEGACY_COMPARISON_FILES };
-
-
-

@@ -1,21 +1,22 @@
-import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { gearAffixValue, gearDef } from '../character.js?v=step9-debug-cleanup-1';
-import { gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { equipmentBaseRows } from '../equipment-picker-model.js?v=step9-debug-cleanup-1';
-import { effectDisplay, effectLabel } from '../equipment-effects.js?v=rarity-release-1';
-import { enchantCost } from '../enchantment-roll.js?v=alchemy-loot-1';
-import { ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=step9-debug-cleanup-1';
-import { focusCandidates, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=alchemy-loot-1';
-import { RARITY_FIRST_IDS } from '../rarity-first.js?v=ultimate-rarity-2';
-import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID } from '../rarity-items.js?v=affix-transfer-1';
+// Archived V3 UI for explicitly historical comparison tests only.
+import { el, render } from '../../js/dom.js?v=step9-debug-cleanup-1';
+import { gearAffixValue, gearDef } from '../../js/character.js?v=step9-debug-cleanup-1';
+import { gearRarityLabel } from '../../js/equipment-scaling.js?v=rarity-release-1';
+import { equipmentBaseRows } from '../../js/equipment-picker-model.js?v=step9-debug-cleanup-1';
+import { effectDisplay, effectLabel } from '../../js/equipment-effects.js?v=rarity-release-1';
+import { enchantCost } from '../../js/enchantment-roll.js?v=alchemy-loot-1';
+import { ENCHANT_POWDER_ID, enchantPowderCost } from '../../js/workshop-materials.js?v=step9-debug-cleanup-1';
+import { focusCandidates, commonAffixV2Preview } from '../../js/affix-rulebook-v2.js?v=alchemy-loot-1';
+import { RARITY_FIRST_IDS } from '../../js/rarity-first.js?v=ultimate-rarity-2';
+import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID } from '../../js/rarity-items.js?v=affix-transfer-1';
 import {
   enchant, enchantFamilies, reroll, qualityCrystalBlockReason, singleSlotOptions, reenchantSlot,
   promotionQuote, promoteGearRarity, reforgeQuote, reforge, transferSourceBlockReason,
   transferableAffixKeys, affixTransferOptions, affixTransferQuote, transferAffix,
-} from '../workshop.js?v=step9-debug-cleanup-1';
-import { equipmentAffixRating } from './equipment-effect-display.js?v=step9-debug-cleanup-1';
-import { equipmentIcon } from './equipment-icons.js?v=step9-debug-cleanup-1';
-import { spriteIcon } from './item-icons.js?v=step9-debug-cleanup-1';
+} from '../../js/workshop.js?v=step9-debug-cleanup-1';
+import { equipmentAffixRating } from '../../js/ui/equipment-effect-display.js?v=step9-debug-cleanup-1';
+import { equipmentIcon } from '../../js/ui/equipment-icons.js?v=step9-debug-cleanup-1';
+import { spriteIcon } from '../../js/ui/item-icons.js?v=step9-debug-cleanup-1';
 
 const box = (className, ...children) => el('div', { class: className }, children);
 const text = (...children) => el('span', {}, children);

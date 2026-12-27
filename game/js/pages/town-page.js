@@ -1,4 +1,3 @@
-import { affixV4Active } from '../affix-design-v4.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=step9-debug-cleanup-1';
@@ -51,7 +50,7 @@ const habitatSelection = {};
 const pageParams = new URLSearchParams(window.location.search);
 const guildAliases = new Set(['inn', 'catalog', 'achievements']);
 const facilityParam = pageParams.get('facility');
-if (facilityParam === 'items' && ['buy','sell','alchemy','essence'].includes(pageParams.get('tab'))) itemShopSelection.mode = pageParams.get('tab');
+if (facilityParam === 'items' && ['buy','sell','essence'].includes(pageParams.get('tab'))) itemShopSelection.mode = pageParams.get('tab');
 const returnMember = Number(pageParams.get('member'));
 const returnJob = pageParams.get('job');
 if (facilityParam === 'temple' && Number.isSafeInteger(returnMember) && returnJob) {
@@ -70,9 +69,9 @@ const facilityCards = [
   { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
   { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
   { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
-  { id: 'workshop', name: '工房', icon: 'workshop', detail: '装備の強化・エンチャント・分解',
+  { id: 'workshop', name: '工房', icon: 'workshop', detail: '装備の強化・分解',
     show: () => workshopView(data, session.game, act, rng, workshopSelection) },
-  { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・調合・エッセンス交換', show: items },
+  { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・エッセンス交換', show: items },
   { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝利で転職先が増える' },
   { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
 ];
@@ -337,7 +336,7 @@ function draw() {
 
   document.title = `${facility.name} - English Quest`;
   const scene = { guild: 'tavern', temple: 'temple', workshop: 'forge' }[facility.id] ?? 'town';
-  render(view, sceneHeader(facility.name, scene, { detail: affixV4Active(data)&&facility.id==='workshop'?'装備の強化・分解':affixV4Active(data)&&facility.id==='items'?'道具の購入・所持品の売却・エッセンス交換':facility.detail, returnToTown: true, status: statusBar(g) }),
+  render(view, sceneHeader(facility.name, scene, { detail: facility.detail, returnToTown: true, status: statusBar(g) }),
     flash?.text ? el('div', { class: `action-feedback ${flash.ok ? '' : 'error'}`, role: 'status' }, flash.text, el('button', { 'aria-label': '通知を閉じる', onclick: (e) => { flash = null; e.currentTarget.parentNode.remove(); } }, '×')) : null,
     facility.show());
 }
@@ -376,6 +375,3 @@ function refresh() {
     console.error(e);
   }
 })();
-
-
-

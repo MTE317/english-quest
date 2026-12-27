@@ -1,15 +1,10 @@
-import { affixV4Active, isAffixV4Gear } from '../affix-design-v4.js';
-import { journeyTargetStar, levelTargetStar } from '../destination-star.js';
-import { ALCHEMY_CATEGORIES, ALCHEMY_TIERS, alchemyCategory, alchemyRangeLabel } from '../alchemy-v2.js?v=step9-save-1';
+import { isAffixV4Gear } from '../affix-design-v4.js';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
-import { enchantView } from './enchant-view.js?v=step9-debug-cleanup-1';
-import { itemIcon, materialIcon } from './item-icons.js?v=step9-debug-cleanup-1';
+import { materialIcon } from './item-icons.js?v=step9-debug-cleanup-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
-import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=alchemy-loot-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=gear12-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
-import { essenceWeight } from '../essences.js?v=gear12-1';
 import { essenceExchangeLimit, exchangeEssences, essenceExchangeCost, canExchangeEssence } from '../essence-exchange.js?v=essence-refresh-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { sectionTabs } from './section-tabs.js?v=step9-debug-cleanup-1';
@@ -18,18 +13,16 @@ import { equipmentBaseRows } from '../equipment-picker-model.js?v=step9-debug-cl
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, SLOTS, SLOT_LABEL } from '../character.js?v=step9-debug-cleanup-1';
 import { itemShopView } from './town-shops.js?v=step9-debug-cleanup-1';
-import { brew, brewMaterials, brewManaReserve, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=step9-debug-cleanup-1';
-import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
+import { enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText } from '../workshop.js?v=step9-debug-cleanup-1';
+import { effectDisplay, effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=step9-debug-cleanup-1';
-import { availableStones, starStonePlan, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=step9-debug-cleanup-1';
-import { numericEffect, rerollBlockReason, enchantCost } from '../enchantment-roll.js?v=alchemy-loot-1';
+import { availableStones, starStonePlan, stoneFragmentId, STONE_STAGES } from '../workshop-materials.js?v=step9-debug-cleanup-1';
 import { armorIcon, equipmentIcon } from './equipment-icons.js?v=step9-debug-cleanup-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 
 const heading = (text) => el('h2', {}, text);
 const btn = (text, onclick, disabled = false) => el('button', { onclick, disabled }, text);
-const panel = (title, ...body) => el('details', { class: 'panel small' }, el('summary', {}, title), body);
 const option = (label, value) => el('option', { value }, label);
 const materialPaymentText = (data, materials) => Object.entries(materials)
   .map(([id, count]) => `${data.materials.get(id).name} ×${count}`).join('、');
@@ -59,104 +52,6 @@ function workshopCatalog(entries, selectedId, choose, details, empty, pagination
   return el('div', { class: 'shop-layout workshop-layout' },
     pagination ? el('div', {}, grid, pagination) : grid,
     el('section', { class: 'shop-detail workshop-detail', 'aria-label': '選択した内容の詳細' }, details));
-}
-
-function brewCostRows(data, quote) {
-  return [
-    ...quote.rows.map(need => el('p', { class: 'small ' + (need.missing ? 'error' : '') },
-      need.text + ' ×' + need.count + (need.payment ? '（合算 ' + need.available + '個分）' : '（所持 ' + need.available + '）'),
-      need.missing ? ' あと' + need.missing + '個分' : '')),
-    !quote.missing && quote.rows.some(row => row.payment || row.bandKind)
-      ? el('p', { class: 'small' }, '消費内訳　' + materialPaymentText(data, quote.payment)) : null,
-  ];
-}
-
-function alchemyV2View(data,g,act,selection){
-  const recipes=availableAlchemyRecipes(data,g);
-  const categories=ALCHEMY_CATEGORIES;
-  if(!categories.some(([id])=>id===selection.alchemyCategory))selection.alchemyCategory='combat';
-
-  // Keep native selects mounted while their change event is dispatched. Replacing
-  // and focusing the select can reopen the picker on mobile.
-  const categorySelect=el('select',{class:'select',onchange:e=>{
-    selection.alchemyCategory=e.target.value;
-    refreshStars();
-    refreshList();
-  }},categories.map(([id,name])=>el('option',{value:id,selected:id===selection.alchemyCategory},name)));
-  const starSelect=el('select',{class:'select',onchange:e=>{
-    selection.alchemyStar=Number(e.target.value);
-    refreshList();
-  }});
-  const controls=el('div',{class:'row'},
-    el('label',{class:'small brew-kind'},'用途 ',categorySelect),
-    el('label',{class:'small brew-star'},'等級 ',starSelect));
-  const grid=el('div',{class:'shop-grid workshop-grid',role:'group','aria-label':'選択する一覧'});
-  const detail=el('section',{class:'shop-detail workshop-detail','aria-label':'選択した内容の詳細'});
-  const deck=el('section',{},controls,el('div',{class:'shop-layout workshop-layout'},grid,detail));
-  let rows=[],tiles=new Map();
-
-  function refreshStars(){
-    rows=recipes.filter(r=>alchemyCategory(data.items.get(r.result))===selection.alchemyCategory);
-    const stars=[...new Set(rows.map(r=>data.items.get(r.result).alchemyV2.grade))].sort((a,b)=>a-b);
-    if(!stars.includes(selection.alchemyStar))selection.alchemyStar=stars[0];
-    render(starSelect,stars.map(s=>el('option',{value:String(s),selected:s===selection.alchemyStar},ALCHEMY_TIERS.find(t=>t.grade===s)?.name+'（'+alchemyRangeLabel(ALCHEMY_TIERS.find(t=>t.grade===s))+'）')));
-    starSelect.disabled=stars.length===0;
-  }
-
-  function showRecipe(recipe){
-    selection.brew=recipe?.id;
-    for(const [id,tile] of tiles)tile.setAttribute('aria-pressed',String(id===selection.brew));
-    const item=recipe&&data.items.get(recipe.result);
-    if(!item){
-      render(detail,el('p',{class:'muted'},'作れるレシピがありません。'));
-      return;
-    }
-    const quote = brewMaterials(data, g, recipe);
-    const band = item.alchemyV2;
-    const journeyStar = journeyTargetStar(data, g);
-    const preferred = journeyStar != null && journeyStar >= band.minStar && journeyStar <= band.maxStar
-      ? journeyStar : Math.max(band.minStar, Math.min(band.maxStar, levelTargetStar(g)));
-    const target = selection.brewReserveStar >= band.minStar && selection.brewReserveStar <= band.maxStar
-      ? selection.brewReserveStar : preferred;
-    const reserve = brewManaReserve(data, g, recipe, target, quote);
-    // Only the details change on an item click. The grid, its scrollTop and
-    // the clicked/focused button stay intact, including on narrow screens.
-    render(detail,
-      el('header',{},itemIcon(item),heading(item.name)),
-      el('p',{class:'shop-description'},item.description),
-      el('p',{class:'small muted'},alchemyRangeLabel(item.alchemyV2)),
-      ...brewCostRows(data, quote),
-      select('強化用魔素を確認する★ ', Array.from({length:band.maxStar-band.minStar+1},(_,i) =>
-        [String(band.minStar+i),'★'+(band.minStar+i)]), value => {
-        selection.brewReserveStar=Number(value); showRecipe(recipe);
-        detail.querySelector('.brew-reserve select')?.focus({preventScroll:true});
-      }, String(target), 'brew-reserve'),
-      reserve ? el('p',{class:reserve.low?'equipment-warning small':'small',role:'status'},
-        `調合後の★${reserve.targetStar}魔素換算：${reserve.available}個（強化用の推奨予備 ${reserve.recommended}個）`,
-        reserve.low ? '。強化用魔素が不足する可能性があります。調合は可能です。' : '') : null,
-      el('p',{class:'small'},'調合費：' +recipe.gold.toLocaleString()+' G（所持 '+g.gold.toLocaleString()+' G）'),
-      el('p',{class:'small'},'完成 '+recipe.qty+'個 ／ 所持 '+(g.items[item.id]??0)+'個'),
-      btn('調合する',()=>act(game=>brew(data,game,recipe,quote.payment)),!canBrew(data,g,recipe)));
-  }
-
-  function refreshList(){
-    const filtered=rows.filter(r=>data.items.get(r.result).alchemyV2.grade===selection.alchemyStar);
-    const recipe=filtered.find(r=>r.id===selection.brew)??filtered[0];
-    tiles=new Map(filtered.map(r=>{
-      const item=data.items.get(r.result),caption='所持 '+(g.items[r.result]??0)+'個';
-      return [r.id,el('button',{type:'button',class:'shop-slot','data-workshop-item':r.id,
-        'aria-pressed':String(r.id===recipe?.id),'aria-label':item.name+'、'+caption,
-        onclick:()=>showRecipe(r)},
-        el('span',{class:'shop-item-icon','aria-hidden':'true'},itemIcon(item)),
-        el('span',{class:'shop-slot-name'},item.name),
-        el('span',{class:'shop-slot-count'},caption))];
-    }));
-    render(grid,[...tiles.values()]);
-    showRecipe(recipe);
-  }
-  refreshStars();
-  refreshList();
-  return deck;
 }
 
 function essenceServicesView(data, g, act) {
@@ -239,7 +134,7 @@ function essenceExchangeView(data, g, act, essences, owned) {
 }
 
 export function itemShopWithWorkbench(data, game, selection, act) {
-  const tabs = [['shop','道具屋'], ...(!affixV4Active(data)?[['alchemy','調合台']]:[]),
+  const tabs = [['shop','道具屋'],
     ['essence','エッセンス交換']];
   const deck = el('section', { class: 'shop-view item-shop-services', 'aria-label': '道具屋の施設' });
   const isTrade = mode => mode === 'buy' || mode === 'sell';
@@ -255,7 +150,6 @@ export function itemShopWithWorkbench(data, game, selection, act) {
       draw(true);
     };
     const content = active === 'shop' ? itemShopView(data, game, trade, act)
-      : active === 'alchemy' ? alchemyV2View(data, game, act, selection)
       : essenceServicesView(data, game, act);
       render(deck, sectionTabs({ id:'item-shop-tab', label:'道具屋の施設', tabs, active,
       panelId:'item-shop-content', onSelect:choose }),
@@ -284,7 +178,7 @@ export function workshopView(data, g, act, rng, selection) {
     return matches[0];
   };
   const deck = el('section', { class: 'workshop-view' });
-  const usesPicker = () => ['gear', 'enchant'].includes(selection.tab);
+  const usesPicker = () => selection.tab === 'gear';
   const iconCatalog = (entries, selectedId, choose, details, empty, pagination) => workshopCatalog(
     entries, selectedId, id => {
       choose(id);
@@ -365,12 +259,12 @@ export function workshopView(data, g, act, rng, selection) {
       item ? el('span', { class: 'enhance-rarity' }, `★${def?.star ?? '?'}　${label}`) : null));
     }));
     return el('div', { class: 'shop-layout workshop-layout' }, slots,
-      el('section', { class: 'shop-detail workshop-detail', id: 'enhance-detail', 'aria-label': selection.tab === 'gear' ? '強化内容' : 'エンチャント内容' },
+      el('section', { class: 'shop-detail workshop-detail', id: 'enhance-detail', 'aria-label': '強化内容' },
         gear ? gearOptions(gear) : '対象の装備がありません。'));
   }
 
   function redraw(focusPage) {
-    const tabs = [ ['gear', '装備強化'], ...(!affixV4Active(data)?[['enchant', 'エンチャント']]:[]), ['dismantle', '分解']];
+    const tabs = [ ['gear', '装備強化'], ['dismantle', '分解']];
     if (!tabs.some(([id]) => id === selection.tab)) selection.tab = tabs[0][0];
     const switcher = el('div', { class: 'district-switch workshop-tabs', role: 'group', 'aria-label': '工房の窓口' },
       tabs.map(([id, title]) => el('button', { type: 'button', 'data-workshop-tab': id,
@@ -553,11 +447,6 @@ export function workshopView(data, g, act, rng, selection) {
     const fixedEffects = intrinsicEffectLines(data, definition, item, subject);
     const effectValue = (key, raw) => gearAffixValue(data, item, definition, owner ?? g, key, raw);
     const baseRows = equipmentBaseRows(data, subject, item);
-    if (selection.tab === 'enchant' && rarityFirstGear(item)) {
-      return enchantView({ data, game: g, item, act, rng, selection, resolve: confirmedGear(item), gearEntries,
-        details: el('details', { class: 'small enhance-properties' }, el('summary', {}, '装備詳細'),
-          baseRows.map(row => el('p', {}, row.label + ' ' + row.value)), fixedEffects, equipmentJobList(data, definition, g)) });
-    }
     const upgrade = enhanceQuote(data, g, item);
     const fixed = gearFixedEffects(data, item, definition, subject);
     const visibleGains = level => {
@@ -661,11 +550,6 @@ export function workshopView(data, g, act, rng, selection) {
         stonePlan && upgrade.stone.star > 1 ? el('p', {}, '強化石は3個、魔素は5個で1つ上の★の1個分です。') : null,
         mana ? el('p', {}, '使用した魔素は分解しても戻りません。') : null),
     ];
-    const hasNumber=key=>item.effectSchema===AFFIX_V2
-      ? data.affixV2?.registry.get(key)?.numeric===true:numericEffect(key);
-    const price = enchantCost(data, definition, 'value');
-    const powder = enchantPowderCost(data, 'value');
-    const affordable = g.gold >= price && (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) >= powder;
     return [
       icon ? el('p', { class: 'gear-with-icon' },
         icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
@@ -674,21 +558,6 @@ export function workshopView(data, g, act, rng, selection) {
       selection.tab === 'dismantle' ? (inStorage && item.locked ? el('p',{class:'small muted'},'保護中の装備は分解できません。パーティーの所持品で保護を解除できます。')
         : inStorage ? [el('p', { class: 'small muted' }, '入手予定　', salvage || 'なし'),
           el('button', { 'aria-haspopup': 'dialog', onclick: () => confirmDismantle([item]) }, '分解する')] : el('p', { class: 'small muted' }, '装備中のアイテムは分解できません。分解する場合は装備を外してください。')) : null,
-      ...(selection.tab === 'enchant' ? [
-      enchantForm(item, enchantDefinition(data, item) ?? definition),
-      stats.some(([key]) => hasNumber(key)) ? panel('② 数値だけ再抽選',
-        el('p', { class: 'small muted' }, `選んだ効果の種類は変わりません。${price} G・粉${powder}個。数値が下がることもあります。`),
-        stats.filter(([key]) => hasNumber(key)).map(([key, value]) => {
-          const reason = rerollBlockReason(data, definition, item, key);
-          const effective = describeEffect(data, key, effectValue(key, value));
-          const original = effectDisplay(data, key, value).amount;
-          const description = effective + (effective !== describeEffect(data, key, value) ? `（元の数値 ${original}）` : '');
-          return el('div', {},
-            btn(`${description} の数値を引き直す`,
-              () => act(game => reroll(data, game, currentGear(game, item.uid), key, rng())), !affordable || Boolean(reason)),
-            reason ? el('p', { class: 'small muted' }, reason) : null);
-        })) : null,
-      ] : []),
     ];
   }
 
@@ -699,62 +568,6 @@ export function workshopView(data, g, act, rng, selection) {
       if (JSON.stringify(gear) !== snapshot) throw Error('装備が変わりました。もう一度確認してください。');
       return gear;
     };
-  }
-
-  // 旧セーブの制作・旧抽選方式の装備には当時の候補と再評価のルールを残す。
-  function enchantForm(item, def) {
-    const craftSlots = item.craftRating ? Object.keys(item.affixes ?? {}).length : undefined;
-    if (craftSlots === 0) return panel('① 全再付与', el('p', { class: 'small muted' }, 'エンチャントが0枠のため、全再付与できません。'));
-    const modern=usesAffixV2(data);
-    if(modern&&def.affixV2Unavailable)return panel('① 全再付与',el('p',{class:'small muted'},'旧装備の効果を保持するため、全再付与はできません。'));
-    if(modern&&!item.craftRating&&(item.rarity==='unique'||item.crafted||def.unique||def.recipeId)&&!def.uniquePool)
-      return panel('① 全再付与',el('p',{class:'small muted'},'この装備の固有候補は準備中です。既存効果は保持されます。'));
-    const mats = [...data.materials.values()].filter(m =>
-      g.storage.materials[m.id] > 0 && (!dropRefresh || data.essenceDefs?.has(m.id)) &&
-      enchantFamilies(data, def, m).length);
-    const materialSelect = el('select', { class: 'select' },
-      option('追加しない（全候補から抽選）', ''), mats.map((m) => option(`${m.name}（所持${g.storage.materials[m.id]}個）`, m.id)));
-    const price = enchantCost(data, def);
-    const powder = enchantPowderCost(data);
-    const preview = el('p', { class: 'small muted' });
-    const resolve = confirmedGear(item);
-    const insufficient = g.gold < price || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < powder;
-    const submit = btn('すべて再抽選する', () => {
-      const id = materialSelect.value;
-      act(game => enchant(data, game, resolve(game), id, rng()));
-    }, insufficient);
-    const showPreview = () => {
-      const material = data.materials.get(materialSelect.value);
-      const preferred = material ? enchantFamilies(data, def, material) : [];
-      const count = 1;
-      const shortage = material && (g.storage.materials[material.id] ?? 0) < count;
-      submit.disabled = insufficient ||
-        Boolean(shortage || (material && !preferred.length));
-      // Show the newly available proc and MND before the list truncates at five effects.
-      // Display order is independent of the actual weighted roll.
-      const preferredDisplay = [
-        ...preferred.filter(id => id.startsWith('STATUS_ON_HIT:')),
-        ...preferred.filter(id => id === 'MND'),
-        ...preferred.filter(id => id !== 'MND' && !id.startsWith('STATUS_ON_HIT:')),
-      ];
-      const guide=modern?affixV2Material(data,def,material):null;
-      const probabilities=modern&&(item.craftRating||!def.uniquePool&&!item.crafted)?commonAffixV2Preview(data,def,material):[];
-      const relevant=probabilities.filter(row=>!material||row.preferred).sort((a,b)=>b.probability-a.probability).slice(0,5);
-      const direction=guide?.priority?'最初の有効枠だけ65%で優先。残りは通常抽選'
-        : `抽選重み${guide?.weight??essenceWeight(data, def, material)}倍・確定ではありません`;
-      render(preview,
-        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。${item.craftRating ? `現在の${craftSlots}枠の効果をすべて引き直し、レアリティを再判定します。`
-          : (modern ? '固定相性を除いた抽選効果' : '現在の効果') + 'は消え、個数も引き直します。'}`,
-        material ? el('span', {}, ` ${material.name}を${count}個消費。${shortage ? '所持数が足りません。' : ''}`) : null,
-        preferred.length ? el('span', {}, ` ${material.name}で出やすい効果：${preferredDisplay.slice(0, 5)
-          .map((id) => effectLabel(data, id)).join('、')}${preferred.length > 5 ? ` ほか${preferred.length - 5}種` : ''}（${direction}）`) : null,
-        relevant.length ? el('span', {}, ` 共通効果が1枠以上ある場合の初回：${relevant.map(row=>`${effectLabel(data,row.id)} ${(row.probability*100).toFixed(1)}%`).join('、')}`) : null);
-    };
-    materialSelect.addEventListener('change', showPreview);
-    showPreview();
-    return panel('① 全再付与',
-      el('label', {}, dropRefresh ? '追加エッセンス（任意）' : '追加エッセンス／レア・ボス素材（任意・1個）', materialSelect),
-      preview, submit);
   }
 
   redraw();

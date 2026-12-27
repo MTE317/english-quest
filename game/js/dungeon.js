@@ -371,7 +371,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     if(family==='combat'&&selectedEffects.has(incenseExclusive(choice)))throw Error('同じ効果または攻勢の香は重複できません。');
     selectedEffects.add(incenseExclusive(choice));
   }
-  const dropIncense = selectDropIncense(data, session.game, dropIncenseId);
+  const dropIncense = v4 ? null : selectDropIncense(data, session.game, dropIncenseId);
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     pinEnemyStatPreview(data,run);
     pinEnemyActionCounts(data,run);
