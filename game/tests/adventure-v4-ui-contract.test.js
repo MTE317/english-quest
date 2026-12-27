@@ -73,8 +73,7 @@ test('new star-luck crystal inventory description reports the actual star band a
   assert.doesNotMatch(row.description,/工房|共通/);
 });
 
-test('departure UI draft selection does not spend inventory, blocks an unaffordable or uncleared effect',async t=>{
-  const {departureAdventureV4}=await import('../js/ui/adventure-effects-view.js');
+function mockDom(t) {
   class NodeFixture{
     constructor(tag,text=''){this.tag=tag;this.textContent=text;this.attrs={};this.children=[];this.events={};}
     append(...nodes){this.children.push(...nodes);}
@@ -90,12 +89,19 @@ test('departure UI draft selection does not spend inventory, blocks an unafforda
   const doc=globalThis.document,Node=globalThis.Node,body=new NodeFixture('body');
   globalThis.Node=NodeFixture;globalThis.document={body,createElement:tag=>new NodeFixture(tag),createTextNode:text=>new NodeFixture('',String(text))};
   t.after(()=>{globalThis.document=doc;globalThis.Node=Node;});
+  return body;
+}
+
+test('departure UI draft selection does not spend inventory, blocks an unaffordable or uncleared effect',async t=>{
+  const {departureAdventureV4}=await import('../js/ui/adventure-effects-view.js');
+  const body = mockDom(t);
   const game=fresh(),node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland'),session={game,readOnly:false},state={};
   game.gold=10000;game.storage.materials.mana_star_1=10;game.storage.materials.essence_v2_earth_1=1;
   const old=structuredClone(game);
   let ui=departureAdventureV4(data,session,node,state,()=>{ui=departureAdventureV4(data,session,node,state,()=>{});});
   assert.equal(ui.quote.gold,0);
-  ui.panel.all().find(n=>n.attrs['aria-label']==='追加効果 枠1').events.click();
+  assert.match(ui.panel.text,/出発時の合計/);
+  ui.panel.all().find(n=>n.attrs['aria-label']==='追加効果 枠1 空き枠に追加').events.click();
   const dialog=body.all().find(n=>n.tag==='dialog');
   const choose=key=>dialog.all().find(n=>n.attrs['aria-label']==='追加効果の種類').events.change({target:{value:key}});
   choose('rarity');
@@ -107,9 +113,34 @@ test('departure UI draft selection does not spend inventory, blocks an unafforda
   dialog.all().find(n=>n.tag==='button'&&n.text==='設定する').events.click();
   assert.deepEqual(state.adventureSelection,[{key:'enchant',target:'STR'}]);
   assert.equal(ui.quote.materials.essence_v2_earth_1,1);
+  assert.match(ui.panel.text,/エンチャント指定 ／ STR/);
+  assert.match(ui.panel.text,new RegExp((data.worldRoutes.expeditionFee+ui.quote.gold).toLocaleString()+' G'));
+  assert.equal(ui.panel.all().filter(n=>n.tag==='strong'&&n.text==='必要 1 ／ 所持 1').length,1);
   assert.deepEqual(game,old);
   game.storage.materials.essence_v2_earth_1=0;
   ui=departureAdventureV4(data,session,node,state,()=>{});
   assert.equal(ui.quote,null);
   assert.match(ui.panel.text,/不足/);
+});
+
+test('field UI shows duration, distinguishes fixed slots and leaves expired slots available', async t => {
+  const {fieldAdventureV4} = await import('../js/ui/adventure-effects-view.js');
+  const body = mockDom(t);
+  const game = fresh();
+  const run = {
+    state: 'ready', dungeonId: 'map1_grassland', adventureSiteV4: 'map1_grassland',
+    adventureLockedSlotsV4: ['combat2'], adventureEffectsV4: [{key:'bounty'}],
+    incense: {combat:{key:'odmg:physical',target:'physical',battles:2},combat3:{key:'odmg:magic',target:'magic',battles:0}},
+  };
+  const session = {game,run,readOnly:false};
+  const ui = fieldAdventureV4(data,session,()=>{});
+  assert.match(ui.panel.text,/攻勢 ／ 物理.*残り 2 戦/);
+  assert.match(ui.panel.text,/賞金首探索.*出発時固定/);
+  assert.doesNotMatch(ui.panel.text,/魔法|残り 0 戦/);
+  ui.open();
+  const dialog = body.all().find(n=>n.tag==='dialog');
+  assert.ok(dialog.all().some(n=>n.tag==='button'&&n.attrs['aria-label']==='追加効果 枠3 空き枠に追加'));
+  assert.ok(!dialog.all().some(n=>n.tag==='button'&&n.text.includes('賞金首探索')));
+  run.adventureSiteV4 = 'another-site';
+  assert.match(fieldAdventureV4(data,session,()=>{}).panel.text,/賞金首探索.*対象外/);
 });
