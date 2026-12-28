@@ -1,0 +1,975 @@
+{
+  "case": "discovery-retry-decay8-i",
+  "baselineSHA": "e0b3ab77a3144aa5bc10478431086e456a0f8592",
+  "accuracy": 0.7,
+  "actualAccuracy": 0.6964314679643147,
+  "completed": true,
+  "trip": 382,
+  "battles": 1557,
+  "questions": 24660,
+  "wipes": 188,
+  "map20Attempts": 9,
+  "map20BossReached": 8,
+  "map20DirectQuestions": 1539,
+  "map20DirectBattleCount": 77,
+  "map20Wipes": 8,
+  "map20DrawnGear": 186,
+  "map20RetainedGear": 22,
+  "map20GoldLost": 3696900,
+  "map20FirstLast": [
+    {
+      "trip": 333,
+      "outcome": "loss",
+      "startLvs": [
+        113,
+        113,
+        113,
+        113,
+        113,
+        113
+      ],
+      "startWeaponStars": [
+        12,
+        12,
+        12,
+        12,
+        11,
+        12
+      ],
+      "startGold": 718095,
+      "q": 181,
+      "correct": 115,
+      "battles": 9,
+      "won": 8,
+      "lootGold": 476600,
+      "drawnGear": 22,
+      "retainedGear": 0,
+      "itemUse": {
+        "x_ether": 4,
+        "elixir": 8,
+        "panacea": 1,
+        "life_drop": 4,
+        "mana_l": 4
+      },
+      "effects": [],
+      "spentTown": {
+        "shop": 13800,
+        "enhance": 158600,
+        "habitat": 72000,
+        "sales": 0,
+        "claims": 0
+      },
+      "earnedParty": [
+        {
+          "job": "warrior",
+          "lv": 114,
+          "xp": 1464,
+          "ap": 5053,
+          "equipped": {
+            "weapon": {
+              "star": 12,
+              "rarity": "artifact",
+              "enh": 5
+            },
+            "offhand": null,
+            "head": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 3
+            },
+            "body": {
+              "star": 11,
+              "rarity": "artifact",
+              "enh": 5
+            },
+            "arm": {
+              "star": 12,
+              "rarity": "common",
+              "enh": 0
+            },
+            "cloak": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 0
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "uncommon",
+              "enh": 0
+            },
+            "accessory2": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 0
+            }
+          },
+          "actions": [
+            "V2-warrior-A01",
+            "V2-warrior-A03",
+            "V2-warrior-A04",
+            "V2-warrior-A05",
+            "V2-warrior-A08",
+            "V2-warrior-A02",
+            "V2-warrior-A06"
+          ],
+          "passives": [
+            "V2-warrior-P02",
+            "V2-warrior-P04",
+            "V2-warrior-P05",
+            "V2-warrior-P01",
+            "V2-warrior-P03",
+            "V2-warrior-P06",
+            "V2-warrior-P07"
+          ],
+          "ultimate": [
+            "V2-warrior-U01"
+          ]
+        },
+        {
+          "job": "knight",
+          "lv": 114,
+          "xp": 1464,
+          "ap": 7031,
+          "equipped": {
+            "weapon": {
+              "star": 12,
+              "rarity": "common",
+              "enh": 5
+            },
+            "offhand": {
+              "star": 12,
+              "rarity": "common",
+              "enh": 2
+            },
+            "head": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 3
+            },
+            "body": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 3
+            },
+            "arm": {
+              "star": 12,
+              "rarity": "common",
+              "enh": 2
+            },
+            "cloak": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 0
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "common",
+              "enh": 2
+            },
+            "accessory2": {
+              "star": 11,
+              "rarity": "rare",
+              "enh": 0
+            }
+          },
+          "actions": [
+            "V2-knight-A01",
+            "V2-knight-A03",
+            "V2-knight-A07",
+            "V2-knight-A06",
+            "V2-knight-A02",
+            "V2-knight-A04"
+          ],
+          "passives": [
+            "V2-knight-P02",
+            "V2-knight-P01",
+            "V2-knight-P03",
+            "V2-knight-P06",
+            "V2-knight-P04"
+          ],
+          "ultimate": [
+            "V2-knight-U01"
+          ]
+        },
+        {
+          "job": "thief",
+          "lv": 114,
+          "xp": 1464,
+          "ap": 5925,
+          "equipped": {
+            "weapon": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 4
+            },
+            "offhand": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 0
+            },
+            "head": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 1
+            },
+            "body": {
+              "star": 12,
+              "rarity": "rare",
+              "enh": 1
+            },
+            "arm": {
+              "star": 12,
+              "rarity": "uncommon",
+              "enh": 3
+            },
+            "cloak": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 0
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "common",
+              "enh": 2
+            },
+            "accessory2": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 0
+            }
+          },
+          "actions": [
+            "V2-thief-A01",
+            "V2-thief-A02",
+            "V2-thief-A04",
+            "V2-thief-A06",
+            "V2-thief-A08",
+            "V2-thief-A05",
+            "V2-thief-A07",
+            "V2-thief-A09"
+          ],
+          "passives": [
+            "V2-thief-P01",
+            "V2-thief-P04",
+            "V2-thief-P03",
+            "V2-thief-P05",
+            "V2-thief-P06",
+            "V2-thief-P08",
+            "V2-thief-P09"
+          ],
+          "ultimate": [
+            "V2-thief-U01"
+          ]
+        },
+        {
+          "job": "white_mage",
+          "lv": 114,
+          "xp": 1464,
+          "ap": 2559,
+          "equipped": {
+            "weapon": {
+              "star": 12,
+              "rarity": "uncommon",
+              "enh": 3
+            },
+            "offhand": {
+              "star": 12,
+              "rarity": "common",
+              "enh": 2
+            },
+            "head": {
+              "star": 12,
+              "rarity": "rare",
+              "enh": 0
+            },
+            "body": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 1
+            },
+            "arm": {
+              "star": 12,
+              "rarity": "common",
+              "enh": 0
+            },
+            "cloak": {
+              "star": 12,
+              "rarity": "artifact",
+              "enh": 2
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 2
+            },
+            "accessory2": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 0
+            }
+          },
+          "actions": [
+            "V2-white_mage-A01",
+            "V2-white_mage-A03",
+            "V2-white_mage-A10",
+            "V2-white_mage-A07",
+            "V2-white_mage-A13",
+            "V2-white_mage-A05",
+            "V2-white_mage-A08",
+            "V2-white_mage-A02",
+            "V2-white_mage-A04"
+          ],
+          "passives": [
+            "V2-white_mage-P01",
+            "V2-white_mage-P02",
+            "V2-white_mage-P03",
+            "V2-white_mage-P04",
+            "V2-white_mage-P05",
+            "V2-white_mage-P06",
+            "V2-white_mage-P08"
+          ],
+          "ultimate": [
+            "V2-white_mage-U01"
+          ]
+        },
+        {
+          "job": "bard",
+          "lv": 114,
+          "xp": 1464,
+          "ap": 3685,
+          "equipped": {
+            "weapon": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 5
+            },
+            "offhand": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 0
+            },
+            "head": {
+              "star": 11,
+              "rarity": "rare",
+              "enh": 1
+            },
+            "body": {
+              "star": 12,
+              "rarity": "uncommon",
+              "enh": 0
+            },
+            "arm": {
+              "star": 12,
+              "rarity": "uncommon",
+              "enh": 0
+            },
+            "cloak": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 0
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "uncommon",
+              "enh": 2
+            },
+            "accessory2": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 0
+            }
+          },
+          "actions": [
+            "V2-bard-A01",
+            "V2-bard-A05",
+            "V2-bard-A08",
+            "V2-bard-A02",
+            "V2-bard-A03"
+          ],
+          "passives": [
+            "V2-bard-P05",
+            "V2-bard-P04",
+            "V2-bard-P01",
+            "V2-bard-P02",
+            "V2-bard-P03",
+            "V2-bard-P06"
+          ],
+          "ultimate": [
+            "V2-bard-U01"
+          ]
+        },
+        {
+          "job": "black_mage",
+          "lv": 114,
+          "xp": 1464,
+          "ap": 1515,
+          "equipped": {
+            "weapon": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 0
+            },
+            "offhand": null,
+            "head": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 2
+            },
+            "body": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 4
+            },
+            "arm": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 2
+            },
+            "cloak": {
+              "star": 11,
+              "rarity": "artifact",
+              "enh": 0
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 0
+            },
+            "accessory2": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 0
+            }
+          },
+          "actions": [
+            "V2-black_mage-A01",
+            "V2-black_mage-A02",
+            "V2-black_mage-A03",
+            "V2-black_mage-A08",
+            "V2-black_mage-A10",
+            "V2-black_mage-A04",
+            "V2-black_mage-A05",
+            "V2-black_mage-A09"
+          ],
+          "passives": [
+            "V2-black_mage-P06",
+            "V2-black_mage-P04",
+            "V2-black_mage-P05",
+            "V2-black_mage-P07",
+            "V2-black_mage-P08",
+            "V2-black_mage-P09",
+            "V2-black_mage-P01"
+          ],
+          "ultimate": [
+            "V2-black_mage-U01"
+          ]
+        }
+      ],
+      "boss": {
+        "role": "boss",
+        "outcome": "loss",
+        "questions": 24,
+        "correct": 15,
+        "rounds": 7,
+        "hpBefore": 20778,
+        "hpAfter": 0,
+        "mpBefore": 631,
+        "mpAfter": 406,
+        "hpSpent": 33031,
+        "mpSpent": 291,
+        "hpMax": 20778,
+        "mpMax": 2209,
+        "knockouts": 8,
+        "endingKnockouts": 6,
+        "enemyActions": 16,
+        "itemCounts": {
+          "life_drop": 1,
+          "elixir": 1
+        },
+        "blocked": 0,
+        "learning": {
+          "due": 15,
+          "retry": 9
+        }
+      }
+    },
+    {
+      "trip": 382,
+      "outcome": "clear",
+      "startLvs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "startWeaponStars": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "startGold": 1427405,
+      "q": 194,
+      "correct": 142,
+      "battles": 9,
+      "won": 9,
+      "lootGold": 625000,
+      "drawnGear": 22,
+      "retainedGear": 22,
+      "itemUse": {
+        "elixir": 8,
+        "x_potion": 6,
+        "x_ether": 4,
+        "hi_revive_salts": 3,
+        "life_drop": 3,
+        "hi_ether": 4,
+        "mana_l": 3
+      },
+      "effects": [
+        "offense"
+      ],
+      "spentTown": {
+        "shop": 56000,
+        "enhance": 197855,
+        "habitat": 0,
+        "sales": 0,
+        "claims": 0
+      },
+      "earnedParty": [
+        {
+          "job": "warrior",
+          "lv": 120,
+          "xp": 0,
+          "ap": 8371,
+          "equipped": {
+            "weapon": {
+              "star": 12,
+              "rarity": "artifact",
+              "enh": 5
+            },
+            "offhand": null,
+            "head": {
+              "star": 12,
+              "rarity": "rare",
+              "enh": 5
+            },
+            "body": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 4
+            },
+            "arm": {
+              "star": 11,
+              "rarity": "rare",
+              "enh": 2
+            },
+            "cloak": {
+              "star": 11,
+              "rarity": "artifact",
+              "enh": 1
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 5
+            },
+            "accessory2": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 0
+            }
+          },
+          "actions": [
+            "V2-warrior-A01",
+            "V2-warrior-A03",
+            "V2-warrior-A04",
+            "V2-warrior-A05",
+            "V2-warrior-A08",
+            "V2-warrior-A02",
+            "V2-warrior-A06"
+          ],
+          "passives": [
+            "V2-warrior-P02",
+            "V2-warrior-P04",
+            "V2-warrior-P05",
+            "V2-warrior-P01",
+            "V2-warrior-P03",
+            "V2-warrior-P06",
+            "V2-warrior-P07"
+          ],
+          "ultimate": [
+            "V2-warrior-U01"
+          ]
+        },
+        {
+          "job": "knight",
+          "lv": 120,
+          "xp": 0,
+          "ap": 10385,
+          "equipped": {
+            "weapon": {
+              "star": 12,
+              "rarity": "artifact",
+              "enh": 5
+            },
+            "offhand": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 0
+            },
+            "head": {
+              "star": 12,
+              "rarity": "artifact",
+              "enh": 4
+            },
+            "body": {
+              "star": 11,
+              "rarity": "artifact",
+              "enh": 5
+            },
+            "arm": {
+              "star": 12,
+              "rarity": "artifact",
+              "enh": 4
+            },
+            "cloak": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 1
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "rare",
+              "enh": 0
+            },
+            "accessory2": {
+              "star": 12,
+              "rarity": "artifact",
+              "enh": 2
+            }
+          },
+          "actions": [
+            "V2-knight-A01",
+            "V2-knight-A03",
+            "V2-knight-A07",
+            "V2-knight-A06",
+            "V2-knight-A02",
+            "V2-knight-A04"
+          ],
+          "passives": [
+            "V2-knight-P02",
+            "V2-knight-P01",
+            "V2-knight-P03",
+            "V2-knight-P06",
+            "V2-knight-P04"
+          ],
+          "ultimate": [
+            "V2-knight-U01"
+          ]
+        },
+        {
+          "job": "thief",
+          "lv": 120,
+          "xp": 0,
+          "ap": 9243,
+          "equipped": {
+            "weapon": {
+              "star": 12,
+              "rarity": "origin",
+              "enh": 5
+            },
+            "offhand": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 5
+            },
+            "head": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 3
+            },
+            "body": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 5
+            },
+            "arm": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 5
+            },
+            "cloak": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 1
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 0
+            },
+            "accessory2": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 1
+            }
+          },
+          "actions": [
+            "V2-thief-A01",
+            "V2-thief-A02",
+            "V2-thief-A04",
+            "V2-thief-A06",
+            "V2-thief-A08",
+            "V2-thief-A05",
+            "V2-thief-A07",
+            "V2-thief-A09"
+          ],
+          "passives": [
+            "V2-thief-P01",
+            "V2-thief-P04",
+            "V2-thief-P03",
+            "V2-thief-P05",
+            "V2-thief-P06",
+            "V2-thief-P08",
+            "V2-thief-P09"
+          ],
+          "ultimate": [
+            "V2-thief-U01"
+          ]
+        },
+        {
+          "job": "white_mage",
+          "lv": 120,
+          "xp": 0,
+          "ap": 5877,
+          "equipped": {
+            "weapon": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 5
+            },
+            "offhand": null,
+            "head": {
+              "star": 11,
+              "rarity": "epic",
+              "enh": 2
+            },
+            "body": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 5
+            },
+            "arm": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 5
+            },
+            "cloak": {
+              "star": 12,
+              "rarity": "artifact",
+              "enh": 3
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "origin",
+              "enh": 0
+            },
+            "accessory2": {
+              "star": 12,
+              "rarity": "rare",
+              "enh": 2
+            }
+          },
+          "actions": [
+            "V2-white_mage-A01",
+            "V2-white_mage-A03",
+            "V2-white_mage-A10",
+            "V2-white_mage-A07",
+            "V2-white_mage-A13",
+            "V2-white_mage-A05",
+            "V2-white_mage-A08",
+            "V2-white_mage-A02",
+            "V2-white_mage-A04"
+          ],
+          "passives": [
+            "V2-white_mage-P01",
+            "V2-white_mage-P02",
+            "V2-white_mage-P03",
+            "V2-white_mage-P04",
+            "V2-white_mage-P05",
+            "V2-white_mage-P06",
+            "V2-white_mage-P08"
+          ],
+          "ultimate": [
+            "V2-white_mage-U01"
+          ]
+        },
+        {
+          "job": "bard",
+          "lv": 120,
+          "xp": 0,
+          "ap": 7003,
+          "equipped": {
+            "weapon": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 5
+            },
+            "offhand": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 2
+            },
+            "head": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 5
+            },
+            "body": {
+              "star": 12,
+              "rarity": "artifact",
+              "enh": 5
+            },
+            "arm": {
+              "star": 11,
+              "rarity": "legendary",
+              "enh": 1
+            },
+            "cloak": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 1
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 3
+            },
+            "accessory2": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 1
+            }
+          },
+          "actions": [
+            "V2-bard-A01",
+            "V2-bard-A05",
+            "V2-bard-A08",
+            "V2-bard-A02",
+            "V2-bard-A03"
+          ],
+          "passives": [
+            "V2-bard-P05",
+            "V2-bard-P04",
+            "V2-bard-P01",
+            "V2-bard-P02",
+            "V2-bard-P03",
+            "V2-bard-P06"
+          ],
+          "ultimate": [
+            "V2-bard-U01"
+          ]
+        },
+        {
+          "job": "black_mage",
+          "lv": 120,
+          "xp": 0,
+          "ap": 4797,
+          "equipped": {
+            "weapon": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 4
+            },
+            "offhand": null,
+            "head": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 5
+            },
+            "body": {
+              "star": 12,
+              "rarity": "artifact",
+              "enh": 5
+            },
+            "arm": {
+              "star": 12,
+              "rarity": "legendary",
+              "enh": 5
+            },
+            "cloak": {
+              "star": 12,
+              "rarity": "rare",
+              "enh": 1
+            },
+            "accessory1": {
+              "star": 12,
+              "rarity": "epic",
+              "enh": 2
+            },
+            "accessory2": {
+              "star": 12,
+              "rarity": "artifact",
+              "enh": 1
+            }
+          },
+          "actions": [
+            "V2-black_mage-A01",
+            "V2-black_mage-A02",
+            "V2-black_mage-A03",
+            "V2-black_mage-A08",
+            "V2-black_mage-A10",
+            "V2-black_mage-A04",
+            "V2-black_mage-A05",
+            "V2-black_mage-A09"
+          ],
+          "passives": [
+            "V2-black_mage-P06",
+            "V2-black_mage-P04",
+            "V2-black_mage-P05",
+            "V2-black_mage-P07",
+            "V2-black_mage-P08",
+            "V2-black_mage-P09",
+            "V2-black_mage-P01"
+          ],
+          "ultimate": [
+            "V2-black_mage-U01"
+          ]
+        }
+      ],
+      "boss": {
+        "role": "boss",
+        "outcome": "win",
+        "questions": 66,
+        "correct": 47,
+        "rounds": 12,
+        "hpBefore": 21483,
+        "hpAfter": 10675,
+        "mpBefore": 1471,
+        "mpAfter": 865,
+        "hpSpent": 44069,
+        "mpSpent": 964,
+        "hpMax": 23316,
+        "mpMax": 2703,
+        "knockouts": 5,
+        "endingKnockouts": 0,
+        "enemyActions": 26,
+        "itemCounts": {
+          "elixir": 4,
+          "life_drop": 2,
+          "x_potion": 1
+        },
+        "blocked": 0,
+        "learning": {
+          "due": 42,
+          "retry": 18,
+          "practice": 6
+        }
+      }
+    }
+  ]
+}
