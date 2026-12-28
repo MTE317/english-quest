@@ -811,10 +811,10 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
   map5_bounty_gearwulf: 72, map5_bounty_voldrant: 72, map5_bounty_asmod: 72, map5_bounty_nullox: 72,
 };
 
-export function battleEnemyArt(dungeonId, enemy) {
+export function battleEnemyArt(dungeonId, enemy, { fallbackOnly = false } = {}) {
   const icon = enemy.icon ?? '';
   const wrapper = el('span', { class: 'battle-enemy-icon', 'aria-hidden': 'true' });
-  const src = enemySpriteUrl(dungeonId, enemy.monsterId);
+  const src = fallbackOnly ? undefined : enemySpriteUrl(dungeonId, enemy.monsterId);
   const champion = /^champion_trial_v1_(?:[1-9]|1[0-2])$/.test(enemy.monsterId);
   const size = champion ? 72 : nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
@@ -823,4 +823,34 @@ export function battleEnemyArt(dungeonId, enemy) {
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;
+}
+
+// 暗転中に、実際に表示する敵画像だけのデコードを待つ。
+// 画像が遅い・壊れている場合も入場を長引かせず、この戦闘では絵文字を維持する。
+export async function prepareEntranceEnemyArt(root, enemies, fallbackIndices, timeoutMs = 1200) {
+  const pending = new Map();
+  for (const [index, card] of Array.from(root.children).entries()) {
+    const image = card.querySelector('.battle-enemy-sprite');
+    if (image) pending.set(index, { image, wrapper: image.parentElement });
+  }
+  if (!pending.size) return;
+
+  const decoded = Promise.all(Array.from(pending, async ([index, { image }]) => {
+    try {
+      await image.decode();
+      pending.delete(index);
+    } catch {
+      // 既存のエラー時表示を残すため、失敗した画像はフォールバック対象にする。
+    }
+  }));
+  let timer;
+  try {
+    await Promise.race([decoded, new Promise(resolve => { timer = setTimeout(resolve, timeoutMs); })]);
+  } finally {
+    clearTimeout(timer);
+  }
+  for (const [index, { wrapper }] of pending) {
+    fallbackIndices.add(index);
+    wrapper.textContent = enemies[index].icon ?? '';
+  }
 }

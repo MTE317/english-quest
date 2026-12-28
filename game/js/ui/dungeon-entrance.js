@@ -1,18 +1,22 @@
 import { unlockFootsteps, playDungeonFootstep } from '../dungeon-footsteps.js?v=step9-debug-cleanup-1';
 
 let active = null;
+let preparations = [];
 
 // 入場の連打を防ぎ、暗転中にだけゲーム画面を切り替える。
 export function playDungeonEntrance(name, enter) {
   if (active) return active;
-  active = runEntrance(name, enter).finally(() => { active = null; });
+  active = runEntrance(name, enter).finally(() => { active = null; preparations = []; });
   return active;
 }
 
 // 暗転中に作った戦闘画面の開始音・操作は、演出を取り除いてから実行する。
-export function afterDungeonEntrance(callback) {
-  if (active) void active.then(callback, () => {});
-  else callback();
+export function afterDungeonEntrance(callback, { prepare } = {}) {
+  if (active) {
+    // 描画などの準備は暗転中に済ませ、操作・音・戦闘進行は従来どおり終了後。
+    if (prepare) preparations.push(prepare());
+    void active.then(callback, () => {});
+  } else callback();
 }
 
 async function runEntrance(name, enter) {
@@ -57,7 +61,8 @@ async function runEntrance(name, enter) {
     overlay.classList.add('named');
     await wait(130);
     await enter();
-    await wait(1260);
+    // 準備とダンジョン名の表示時間を並行させる。準備側には時間上限を設ける。
+    await Promise.all([wait(1260), ...preparations]);
     overlay.classList.add('reveal');
     await wait(reduced ? 120 : 340);
   } finally {

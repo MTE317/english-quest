@@ -32,7 +32,7 @@ function setup(t, reduced = false) {
 
 test('入場は暗転後に一度だけ開始し、演出が終わると操作を戻す', async t => {
   const { app, locked, body, nodes } = setup(t);
-  let entered = 0, startedAudio = 0;
+  let entered = 0, startedAudio = 0, prepared = false;
   const run = playDungeonEntrance('木漏れ日の森', () => {
     entered++;
     assert.equal(app.inert, true);
@@ -40,8 +40,15 @@ test('入場は暗転後に一度だけ開始し、演出が終わると操作�
     afterDungeonEntrance(() => {
       assert.equal(app.inert, false);
       assert.equal(body.children.length, 2);
+      assert.equal(prepared, true);
       startedAudio++;
-    });
+    }, { prepare: async () => {
+      assert.equal(app.inert, true);
+      assert.equal(nodes[0].classList.contains('named'), true);
+      await new Promise(resolve => setTimeout(resolve, 100));
+      assert.equal(nodes[0].classList.contains('reveal'), false);
+      prepared = true;
+    } });
   });
   assert.equal(app.inert, true);
   assert.equal(entered, 0);
@@ -55,6 +62,7 @@ test('入場は暗転後に一度だけ開始し、演出が終わると操作�
   assert.equal(nodes[0].classList.contains('named'), true);
   assert.equal(nodes[0].classList.contains('reveal'), false);
   await new Promise(resolve => setTimeout(resolve, 700));
+  assert.equal(prepared, true, '暗転中に描画準備が完了する');
   assert.equal(nodes[0].classList.contains('reveal'), false, 'ダンジョン名の短縮後も読み取る時間を確保する');
   assert.equal(startedAudio, 0, '暗転中はBGMを開始しない');
   await run;
@@ -81,4 +89,10 @@ test('戦闘画面の開始に失敗しても暗転や操作ロックを残さ�
   assert.equal(body.children.length, 2);
   await playDungeonEntrance('洞窟', () => {});
   assert.equal(app.inert, false);
+});
+
+test('入場演出がない場合は待たずに開始し、暗転専用の準備は実行しない', () => {
+  let started = false;
+  afterDungeonEntrance(() => { started = true; }, { prepare: () => assert.fail('暗転中だけ実行する') });
+  assert.equal(started, true);
 });
