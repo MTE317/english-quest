@@ -1,0 +1,14 @@
+✔ A登録164種・旧魔素を拒否・新規セーブのみ (47.53579ms)
+✔ 123地点と★1〜6の全27装備・34刻印・20宝珠の産地・抽選候補 (11.920179ms)
+✔ 全★20宝珠の価格・個数・不足時の拒否・3枠決済 (148.259221ms)
+✔ 希少種同族刻印を取り消し、格下補正は宝珠だけ、図鑑初回選択は地点限定 (10.788052ms)
+✔ 実際の遠征精算で宝珠初回配布・再踏破・分解経路を確認 (291.042596ms)
+✔ current paid jewel effects feed the real status chance and offense multiplier independently (78.704514ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3174.868693
