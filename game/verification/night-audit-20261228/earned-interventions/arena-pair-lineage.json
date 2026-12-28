@@ -1,0 +1,9 @@
+{
+  "sourceArchive": "../fresh-snapshots/discovery-fresh100-discovery-frontier-holdout-k-158-235800",
+  "sourceTrip": 158,
+  "sourceBattles": 602,
+  "sourceQuestions": 7139,
+  "seedTag": "frontier-holdout-k",
+  "sourceSHA256": "850d2c9f20232e2833fde8ce7c3e63fe2b6305965e90bc6288edb235a4dbcb93",
+  "branch": "dependent earned state; do not count as independent"
+}

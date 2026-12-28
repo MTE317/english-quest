@@ -573,7 +573,7 @@ function WeaponAttack(f){
 const out=[];
 for(const skill of all.filter(s=>(!only.length||only.includes(s.job))&&(!onlyIds.size||onlyIds.has(s.id)))){
   const max=skillMaxLevel(skill), levels=[];
-  for(const level of new Set([1,max])){
+  for(const level of (process.env.EQ13_LEVELS==='intermediate'?Array.from({length:Math.max(0,max-2)},(_,i)=>i+2):new Set([1,max]))){
     const attempts=[];
     for(const seed of extra==='6'&&['V2-dancer-P04','V2-alchemist-P05'].includes(skill.id)?Array.from({length:72},(_,i)=>3109+i*123617):['4','5','6'].includes(extra)?[41,2027,930217,206139,606507,15281,...Array.from({length:12},(_,i)=>10009+i*710713)]:supplemental?[41,2027,930217,206139,606507,15281]:[41,2027,930217]){
       const row=setup(skill,level,{seed});

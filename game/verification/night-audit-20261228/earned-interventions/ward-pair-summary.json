@@ -1,0 +1,625 @@
+{
+  "pairs": 6,
+  "pairedIdenticalPreBoss": 6,
+  "wardApplied": 6,
+  "controlClear": 1,
+  "wardClear": 5,
+  "convertedLossToClear": 4,
+  "convertedClearToLoss": 0,
+  "pairData": [
+    {
+      "seed": 1,
+      "control": {
+        "result": "loss",
+        "wardProbe": {
+          "arm": "control",
+          "seed": "1",
+          "arrived": true,
+          "applied": false,
+          "fieldGoldBefore": 100735,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          }
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "loss",
+          "questions": 31,
+          "correct": 22,
+          "rounds": 10,
+          "hpBefore": 16750,
+          "hpAfter": 0,
+          "mpBefore": 1253,
+          "mpAfter": 879,
+          "hpSpent": 17217,
+          "mpSpent": 415,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 7,
+          "endingKnockouts": 6,
+          "enemyActions": 23,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "practice": 11,
+            "retry": 9,
+            "due": 11
+          }
+        },
+        "directQuestions": 64,
+        "goldDelta": 0,
+        "retainedGear": 0,
+        "lootGold": 87800,
+        "itemUse": {}
+      },
+      "ward": {
+        "result": "clear",
+        "wardProbe": {
+          "arm": "ward",
+          "seed": "1",
+          "arrived": true,
+          "applied": true,
+          "fieldGoldBefore": 100735,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          },
+          "fieldGoldAfter": 94735
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "win",
+          "questions": 44,
+          "correct": 32,
+          "rounds": 8,
+          "hpBefore": 16750,
+          "hpAfter": 15755,
+          "mpBefore": 1253,
+          "mpAfter": 706,
+          "hpSpent": 13903,
+          "mpSpent": 588,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 2,
+          "endingKnockouts": 0,
+          "enemyActions": 17,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "practice": 11,
+            "retry": 12,
+            "due": 21
+          }
+        },
+        "directQuestions": 77,
+        "goldDelta": 126900,
+        "retainedGear": 16,
+        "lootGold": 132900,
+        "itemUse": {}
+      }
+    },
+    {
+      "seed": 2,
+      "control": {
+        "result": "loss",
+        "wardProbe": {
+          "arm": "control",
+          "seed": "2",
+          "arrived": true,
+          "applied": false,
+          "fieldGoldBefore": 96335,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          }
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "loss",
+          "questions": 18,
+          "correct": 14,
+          "rounds": 6,
+          "hpBefore": 16750,
+          "hpAfter": 0,
+          "mpBefore": 844,
+          "mpAfter": 689,
+          "hpSpent": 16750,
+          "mpSpent": 184,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 6,
+          "endingKnockouts": 6,
+          "enemyActions": 14,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "practice": 4,
+            "due": 12,
+            "retry": 2
+          }
+        },
+        "directQuestions": 62,
+        "goldDelta": 0,
+        "retainedGear": 0,
+        "lootGold": 83400,
+        "itemUse": {}
+      },
+      "ward": {
+        "result": "clear",
+        "wardProbe": {
+          "arm": "ward",
+          "seed": "2",
+          "arrived": true,
+          "applied": true,
+          "fieldGoldBefore": 96335,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          },
+          "fieldGoldAfter": 90335
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "win",
+          "questions": 48,
+          "correct": 36,
+          "rounds": 9,
+          "hpBefore": 16750,
+          "hpAfter": 13910,
+          "mpBefore": 844,
+          "mpAfter": 514,
+          "hpSpent": 13987,
+          "mpSpent": 530,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 1,
+          "endingKnockouts": 0,
+          "enemyActions": 18,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "practice": 4,
+            "due": 32,
+            "retry": 12
+          }
+        },
+        "directQuestions": 92,
+        "goldDelta": 113400,
+        "retainedGear": 17,
+        "lootGold": 119400,
+        "itemUse": {}
+      }
+    },
+    {
+      "seed": 3,
+      "control": {
+        "result": "loss",
+        "wardProbe": {
+          "arm": "control",
+          "seed": "3",
+          "arrived": true,
+          "applied": false,
+          "fieldGoldBefore": 95335,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          }
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "loss",
+          "questions": 28,
+          "correct": 18,
+          "rounds": 8,
+          "hpBefore": 16750,
+          "hpAfter": 0,
+          "mpBefore": 956,
+          "mpAfter": 757,
+          "hpSpent": 16750,
+          "mpSpent": 257,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 6,
+          "endingKnockouts": 6,
+          "enemyActions": 21,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "practice": 2,
+            "due": 17,
+            "retry": 9
+          }
+        },
+        "directQuestions": 74,
+        "goldDelta": 0,
+        "retainedGear": 0,
+        "lootGold": 82400,
+        "itemUse": {}
+      },
+      "ward": {
+        "result": "loss",
+        "wardProbe": {
+          "arm": "ward",
+          "seed": "3",
+          "arrived": true,
+          "applied": true,
+          "fieldGoldBefore": 95335,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          },
+          "fieldGoldAfter": 89335
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "loss",
+          "questions": 30,
+          "correct": 20,
+          "rounds": 8,
+          "hpBefore": 16750,
+          "hpAfter": 0,
+          "mpBefore": 956,
+          "mpAfter": 744,
+          "hpSpent": 16750,
+          "mpSpent": 299,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 6,
+          "endingKnockouts": 6,
+          "enemyActions": 21,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "practice": 2,
+            "due": 19,
+            "retry": 9
+          }
+        },
+        "directQuestions": 76,
+        "goldDelta": -6000,
+        "retainedGear": 0,
+        "lootGold": 82400,
+        "itemUse": {}
+      }
+    },
+    {
+      "seed": 4,
+      "control": {
+        "result": "clear",
+        "wardProbe": {
+          "arm": "control",
+          "seed": "4",
+          "arrived": true,
+          "applied": false,
+          "fieldGoldBefore": 93035,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          }
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "win",
+          "questions": 40,
+          "correct": 33,
+          "rounds": 8,
+          "hpBefore": 15954,
+          "hpAfter": 10081,
+          "mpBefore": 1193,
+          "mpAfter": 591,
+          "hpSpent": 18843,
+          "mpSpent": 643,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 6,
+          "endingKnockouts": 2,
+          "enemyActions": 15,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "retry": 9,
+            "practice": 12,
+            "due": 19
+          }
+        },
+        "directQuestions": 72,
+        "goldDelta": 126700,
+        "retainedGear": 12,
+        "lootGold": 126700,
+        "itemUse": {}
+      },
+      "ward": {
+        "result": "clear",
+        "wardProbe": {
+          "arm": "ward",
+          "seed": "4",
+          "arrived": true,
+          "applied": true,
+          "fieldGoldBefore": 93035,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          },
+          "fieldGoldAfter": 87035
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "win",
+          "questions": 40,
+          "correct": 33,
+          "rounds": 8,
+          "hpBefore": 15954,
+          "hpAfter": 12750,
+          "mpBefore": 1193,
+          "mpAfter": 616,
+          "hpSpent": 19452,
+          "mpSpent": 618,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 5,
+          "endingKnockouts": 0,
+          "enemyActions": 19,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "retry": 9,
+            "practice": 12,
+            "due": 19
+          }
+        },
+        "directQuestions": 72,
+        "goldDelta": 120700,
+        "retainedGear": 12,
+        "lootGold": 126700,
+        "itemUse": {}
+      }
+    },
+    {
+      "seed": 5,
+      "control": {
+        "result": "loss",
+        "wardProbe": {
+          "arm": "control",
+          "seed": "5",
+          "arrived": true,
+          "applied": false,
+          "fieldGoldBefore": 99135,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          }
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "loss",
+          "questions": 54,
+          "correct": 34,
+          "rounds": 13,
+          "hpBefore": 16750,
+          "hpAfter": 0,
+          "mpBefore": 1187,
+          "mpAfter": 481,
+          "hpSpent": 31150,
+          "mpSpent": 778,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 10,
+          "endingKnockouts": 6,
+          "enemyActions": 33,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "practice": 8,
+            "retry": 21,
+            "due": 25
+          }
+        },
+        "directQuestions": 88,
+        "goldDelta": 0,
+        "retainedGear": 0,
+        "lootGold": 86200,
+        "itemUse": {}
+      },
+      "ward": {
+        "result": "clear",
+        "wardProbe": {
+          "arm": "ward",
+          "seed": "5",
+          "arrived": true,
+          "applied": true,
+          "fieldGoldBefore": 99135,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          },
+          "fieldGoldAfter": 93135
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "win",
+          "questions": 54,
+          "correct": 34,
+          "rounds": 10,
+          "hpBefore": 16750,
+          "hpAfter": 16750,
+          "mpBefore": 1187,
+          "mpAfter": 523,
+          "hpSpent": 12680,
+          "mpSpent": 734,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 2,
+          "endingKnockouts": 0,
+          "enemyActions": 20,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "practice": 8,
+            "retry": 21,
+            "due": 25
+          }
+        },
+        "directQuestions": 88,
+        "goldDelta": 123600,
+        "retainedGear": 14,
+        "lootGold": 129600,
+        "itemUse": {}
+      }
+    },
+    {
+      "seed": 6,
+      "control": {
+        "result": "loss",
+        "wardProbe": {
+          "arm": "control",
+          "seed": "6",
+          "arrived": true,
+          "applied": false,
+          "fieldGoldBefore": 85835,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          }
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "loss",
+          "questions": 43,
+          "correct": 25,
+          "rounds": 10,
+          "hpBefore": 16750,
+          "hpAfter": 0,
+          "mpBefore": 914,
+          "mpAfter": 445,
+          "hpSpent": 25270,
+          "mpSpent": 551,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 8,
+          "endingKnockouts": 6,
+          "enemyActions": 22,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "retry": 18,
+            "practice": 2,
+            "due": 23
+          }
+        },
+        "directQuestions": 87,
+        "goldDelta": 0,
+        "retainedGear": 0,
+        "lootGold": 72900,
+        "itemUse": {}
+      },
+      "ward": {
+        "result": "clear",
+        "wardProbe": {
+          "arm": "ward",
+          "seed": "6",
+          "arrived": true,
+          "applied": true,
+          "fieldGoldBefore": 85835,
+          "bankedGold": 12935,
+          "stock": 9,
+          "payment": {
+            "gold": 6000,
+            "materials": {
+              "adventure_jewel_ward_blunt": 4
+            }
+          },
+          "fieldGoldAfter": 79835
+        },
+        "boss": {
+          "role": "boss",
+          "outcome": "win",
+          "questions": 55,
+          "correct": 35,
+          "rounds": 10,
+          "hpBefore": 16750,
+          "hpAfter": 13990,
+          "mpBefore": 914,
+          "mpAfter": 436,
+          "hpSpent": 17399,
+          "mpSpent": 620,
+          "hpMax": 16750,
+          "mpMax": 1887,
+          "knockouts": 3,
+          "endingKnockouts": 0,
+          "enemyActions": 21,
+          "itemCounts": {},
+          "blocked": 0,
+          "learning": {
+            "retry": 22,
+            "practice": 2,
+            "due": 31
+          }
+        },
+        "directQuestions": 99,
+        "goldDelta": 110100,
+        "retainedGear": 13,
+        "lootGold": 116100,
+        "itemUse": {}
+      }
+    }
+  ],
+  "controlTotals": {
+    "directQuestions": 447,
+    "retainedGear": 12,
+    "goldDelta": 126700,
+    "bossHpSpentMedian": 18030.0,
+    "bossQuestionsMedian": 35.5
+  },
+  "wardTotals": {
+    "directQuestions": 504,
+    "retainedGear": 72,
+    "goldDelta": 588700,
+    "bossHpSpentMedian": 15368.5,
+    "bossQuestionsMedian": 46.0
+  }
+}
