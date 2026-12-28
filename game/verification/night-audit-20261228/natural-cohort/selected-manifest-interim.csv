@@ -57,3 +57,8 @@ combat-70-j,combat-discovery70-j,.7,shared-discovery,discovery-retry-decay8-.7-c
 economy-80-e-retention-control,economy-discovery80-e,.8,shared-discovery+retention-control-dependent,retention-control-.8-economy-discovery80-e-trip409.tar.gz,,diagnostic-cap,399
 economy-80-e-retention,economy-discovery80-e,.8,shared-discovery+retention-dependent,retention-current-tier-.8-economy-discovery80-e-trip409.tar.gz,,diagnostic-cap,399
 economy-80-e-recommend,economy-discovery80-e,.8,shared-discovery+recommend-every-trip-dependent,recommend-every-trip-.8-economy-discovery80-e-trip409.tar.gz,,diagnostic-cap,399
+natural-n-final,discovery-frontier-holdout-n,1,shared-discovery+final-objective,discovery-fresh100-discovery-frontier-holdout-n-map20-304-011131.tar.gz,,clear,266
+economy-90-f,economy-discovery90-f,.9,shared-discovery,economy-discovery90-f-trip294.tar.gz,,clear,0
+economy-80-f,economy-discovery80-f,.8,shared-discovery,economy-discovery80-f-trip410.tar.gz,,battle-cap,0
+exploration-90-g,exploration-discovery90-g,.9,shared-discovery,exploration-discovery90-g-final261.tar.gz,,clear,0
+browser-80-g,browser-discovery80-g,.8,shared-discovery,browser-discovery80-g-final352.tar.gz,,clear,0

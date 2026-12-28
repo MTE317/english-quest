@@ -26,7 +26,7 @@ def report(cohorts,stars):
    clear=[r for r in rows if keep[r['series']]['map20_clear']=='True']
    d={'accuracy':a,'terminal_starts':totals[a],'map20_clears':clear_totals[a],'star':star,
       'entered_star_observed_n':len(rows),'entered_among_final_clear_n':len(clear)}
-   for key in ['entry_level','first_trip','before_first_battles','before_first_questions','trips','battles','wins','questions','trip_questions_median','trip_questions_p90','actual_wipe_true','net_gold','gross_gold','gross_party_xp','gross_party_ap','drawn_gear','banked_gear','dismantled','paid_effect_gold']:
+   for key in ['entry_level','first_trip','before_first_battles','before_first_questions','trips','battles','wins','questions','trip_questions_median','trip_questions_p90','actual_wipe_true','net_gold','gross_gold','gross_party_xp','gross_party_ap','implied_ap_spent','entry_party_ap','end_party_ap','drawn_gear','banked_gear','dismantled','paid_effect_gold']+[source+'_'+family for source in ['material_loot','material_spend','dismantle_materials','material_delta','end_material'] for family in ['enhancement_stones','jewels','equipment_stones','imprint_stones','star_luck']]:
     d[key+'_median'],d[key+'_observed_n']=med(rows,key)
    ret=[float(r['banked_gear'])/float(r['drawn_gear']) for r in rows if r['drawn_gear'] and float(r['drawn_gear'])>0 and r['banked_gear'] and int(r['drawn_gear_observed_trips'])==int(r['trips']) and int(r['banked_gear_observed_trips'])==int(r['trips'])]
    d['gear_retention_median']=statistics.median(ret) if ret else None;d['gear_retention_observed_n']=len(ret)

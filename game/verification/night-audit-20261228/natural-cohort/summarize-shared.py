@@ -30,7 +30,7 @@ def summarize(path):
             assert (row['status']=='clear') == (row['map20_clear']=='True'), row['series']
             groups[float(row['accuracy'])].append(row)
     result=[]
-    keys=('battles','questions','actual_wipe_true','trips','end_level','end_gold','drawn_gear','banked_gear','learning_mastered_current')
+    keys=('battles','questions','actual_wipe_true','trips','end_level','end_gold','drawn_gear','banked_gear','learning_mastered_current','gross_party_ap','implied_ap_spent','end_party_ap','material_loot_enhancement_stones','dismantle_materials_enhancement_stones','material_spend_enhancement_stones','material_loot_jewels','material_spend_jewels','material_loot_imprint_stones','material_spend_imprint_stones','material_loot_equipment_stones','material_spend_equipment_stones','material_loot_star_luck','material_spend_star_luck','end_material_enhancement_stones','end_material_jewels','end_material_equipment_stones','end_material_imprint_stones','end_material_star_luck')
     for accuracy, rows in sorted(groups.items(),reverse=True):
         assert len({r['initial_seed'] for r in rows}) == len(rows), 'Dependent replay included'
         clear=[r for r in rows if r['map20_clear']=='True']

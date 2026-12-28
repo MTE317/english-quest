@@ -3,130 +3,358 @@
   "groups": [
     {
       "accuracy": 1.0,
-      "n_independent": 9,
-      "map20_clear": 7,
+      "n_independent": 10,
+      "map20_clear": 8,
       "battle_censored": 2,
-      "regional12": 9,
-      "observed_clear_fraction": 0.7777777777777778,
+      "regional12": 10,
+      "observed_clear_fraction": 0.8,
       "wilson95_within_cap": [
-        0.45258896910699736,
-        0.9367748928821513
+        0.49016247153665027,
+        0.943317848545623
       ],
       "observed_exposure": {
         "battles": {
-          "n": 9,
-          "median": 1160.0,
+          "n": 10,
+          "median": 1225.0,
           "min": 1012.0,
           "max": 1605.0
         },
         "questions": {
-          "n": 9,
-          "median": 15752.0,
+          "n": 10,
+          "median": 16712.5,
           "min": 12582.0,
           "max": 22060.0
         },
         "actual_wipe_true": {
-          "n": 9,
-          "median": 113.0,
+          "n": 10,
+          "median": 111.0,
           "min": 73.0,
           "max": 170.0
         },
         "trips": {
-          "n": 9,
-          "median": 286.0,
+          "n": 10,
+          "median": 295.0,
           "min": 242.0,
           "max": 393.0
         },
         "end_level": {
-          "n": 9,
-          "median": 115.0,
+          "n": 10,
+          "median": 117.5,
           "min": 113.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 9,
-          "median": 3832910.0,
+          "n": 10,
+          "median": 4243145.0,
           "min": 2542710.0,
           "max": 13608180.0
         },
         "drawn_gear": {
-          "n": 9,
-          "median": 3110.0,
+          "n": 10,
+          "median": 3302.5,
           "min": 2731.0,
           "max": 4274.0
         },
         "banked_gear": {
-          "n": 9,
-          "median": 2221.0,
+          "n": 10,
+          "median": 2225.0,
           "min": 1948.0,
           "max": 2872.0
         },
         "learning_mastered_current": {
-          "n": 9,
-          "median": 498.0,
+          "n": 10,
+          "median": 529.0,
           "min": 220.0,
           "max": 750.0
+        },
+        "gross_party_ap": {
+          "n": 10,
+          "median": 90243.0,
+          "min": 73536.0,
+          "max": 132120.0
+        },
+        "implied_ap_spent": {
+          "n": 10,
+          "median": 57560.0,
+          "min": 57080.0,
+          "max": 57560.0
+        },
+        "end_party_ap": {
+          "n": 10,
+          "median": 32803.0,
+          "min": 16576.0,
+          "max": 74680.0
+        },
+        "material_loot_enhancement_stones": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dismantle_materials_enhancement_stones": {
+          "n": 10,
+          "median": 5501.5,
+          "min": 4617.0,
+          "max": 6459.0
+        },
+        "material_spend_enhancement_stones": {
+          "n": 10,
+          "median": 5489.5,
+          "min": 4608.0,
+          "max": 6333.0
+        },
+        "material_loot_jewels": {
+          "n": 10,
+          "median": 168.5,
+          "min": 127.0,
+          "max": 233.0
+        },
+        "material_spend_jewels": {
+          "n": 10,
+          "median": 7.0,
+          "min": 0.0,
+          "max": 12.0
+        },
+        "material_loot_imprint_stones": {
+          "n": 10,
+          "median": 565.5,
+          "min": 464.0,
+          "max": 725.0
+        },
+        "material_spend_imprint_stones": {
+          "n": 10,
+          "median": 44.5,
+          "min": 22.0,
+          "max": 61.0
+        },
+        "material_loot_equipment_stones": {
+          "n": 10,
+          "median": 431.5,
+          "min": 358.0,
+          "max": 561.0
+        },
+        "material_spend_equipment_stones": {
+          "n": 10,
+          "median": 38.5,
+          "min": 20.0,
+          "max": 50.0
+        },
+        "material_loot_star_luck": {
+          "n": 10,
+          "median": 119.0,
+          "min": 75.0,
+          "max": 169.0
+        },
+        "material_spend_star_luck": {
+          "n": 10,
+          "median": 111.0,
+          "min": 75.0,
+          "max": 151.0
+        },
+        "end_material_enhancement_stones": {
+          "n": 10,
+          "median": 19.5,
+          "min": 9.0,
+          "max": 464.0
+        },
+        "end_material_jewels": {
+          "n": 10,
+          "median": 147.5,
+          "min": 110.0,
+          "max": 192.0
+        },
+        "end_material_equipment_stones": {
+          "n": 10,
+          "median": 358.5,
+          "min": 286.0,
+          "max": 449.0
+        },
+        "end_material_imprint_stones": {
+          "n": 10,
+          "median": 468.0,
+          "min": 364.0,
+          "max": 573.0
+        },
+        "end_material_star_luck": {
+          "n": 10,
+          "median": 25.5,
+          "min": 1.0,
+          "max": 37.0
         }
       },
       "clear_only": {
         "battles": {
-          "n": 7,
-          "median": 1129.0,
+          "n": 8,
+          "median": 1144.5,
           "min": 1012.0,
           "max": 1397.0
         },
         "questions": {
-          "n": 7,
-          "median": 15417.0,
+          "n": 8,
+          "median": 15584.5,
           "min": 12582.0,
           "max": 17923.0
         },
         "actual_wipe_true": {
-          "n": 7,
-          "median": 109.0,
+          "n": 8,
+          "median": 107.5,
           "min": 73.0,
           "max": 162.0
         },
         "trips": {
-          "n": 7,
-          "median": 280.0,
+          "n": 8,
+          "median": 283.0,
           "min": 242.0,
           "max": 338.0
         },
         "end_level": {
-          "n": 7,
+          "n": 8,
           "median": 115.0,
           "min": 113.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 7,
-          "median": 3803340.0,
+          "n": 8,
+          "median": 3818125.0,
           "min": 2542710.0,
           "max": 13608180.0
         },
         "drawn_gear": {
-          "n": 7,
-          "median": 3007.0,
+          "n": 8,
+          "median": 3058.5,
           "min": 2731.0,
           "max": 3870.0
         },
         "banked_gear": {
-          "n": 7,
-          "median": 2216.0,
+          "n": 8,
+          "median": 2218.5,
           "min": 1948.0,
           "max": 2872.0
         },
         "learning_mastered_current": {
-          "n": 7,
-          "median": 473.0,
+          "n": 8,
+          "median": 485.5,
           "min": 220.0,
           "max": 604.0
+        },
+        "gross_party_ap": {
+          "n": 8,
+          "median": 82434.0,
+          "min": 73536.0,
+          "max": 99180.0
+        },
+        "implied_ap_spent": {
+          "n": 8,
+          "median": 57560.0,
+          "min": 57080.0,
+          "max": 57560.0
+        },
+        "end_party_ap": {
+          "n": 8,
+          "median": 24994.0,
+          "min": 16576.0,
+          "max": 41740.0
+        },
+        "material_loot_enhancement_stones": {
+          "n": 8,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dismantle_materials_enhancement_stones": {
+          "n": 8,
+          "median": 5374.5,
+          "min": 4617.0,
+          "max": 6459.0
+        },
+        "material_spend_enhancement_stones": {
+          "n": 8,
+          "median": 5360.5,
+          "min": 4608.0,
+          "max": 6093.0
+        },
+        "material_loot_jewels": {
+          "n": 8,
+          "median": 162.5,
+          "min": 127.0,
+          "max": 188.0
+        },
+        "material_spend_jewels": {
+          "n": 8,
+          "median": 7.0,
+          "min": 0.0,
+          "max": 12.0
+        },
+        "material_loot_imprint_stones": {
+          "n": 8,
+          "median": 541.5,
+          "min": 464.0,
+          "max": 627.0
+        },
+        "material_spend_imprint_stones": {
+          "n": 8,
+          "median": 43.0,
+          "min": 22.0,
+          "max": 57.0
+        },
+        "material_loot_equipment_stones": {
+          "n": 8,
+          "median": 396.0,
+          "min": 358.0,
+          "max": 487.0
+        },
+        "material_spend_equipment_stones": {
+          "n": 8,
+          "median": 35.5,
+          "min": 20.0,
+          "max": 45.0
+        },
+        "material_loot_star_luck": {
+          "n": 8,
+          "median": 113.5,
+          "min": 75.0,
+          "max": 154.0
+        },
+        "material_spend_star_luck": {
+          "n": 8,
+          "median": 101.0,
+          "min": 75.0,
+          "max": 150.0
+        },
+        "end_material_enhancement_stones": {
+          "n": 8,
+          "median": 14.5,
+          "min": 9.0,
+          "max": 464.0
+        },
+        "end_material_jewels": {
+          "n": 8,
+          "median": 141.5,
+          "min": 110.0,
+          "max": 163.0
+        },
+        "end_material_equipment_stones": {
+          "n": 8,
+          "median": 336.0,
+          "min": 286.0,
+          "max": 402.0
+        },
+        "end_material_imprint_stones": {
+          "n": 8,
+          "median": 441.0,
+          "min": 364.0,
+          "max": 521.0
+        },
+        "end_material_star_luck": {
+          "n": 8,
+          "median": 25.5,
+          "min": 6.0,
+          "max": 37.0
         }
       },
       "clear_only_answer_hours_at_30s": {
-        "n": 7,
-        "median": 128.475,
+        "n": 8,
+        "median": 129.87083333333334,
         "min": 104.85,
         "max": 149.35833333333332
       },
@@ -139,7 +367,8 @@
         "discovery-frontier-holdout-s",
         "discovery-frontier-holdout-l",
         "discovery-frontier-holdout-t",
-        "discovery-frontier-holdout-m"
+        "discovery-frontier-holdout-m",
+        "discovery-frontier-holdout-n"
       ],
       "cap_series": [
         "natural-i-final",
@@ -148,131 +377,359 @@
     },
     {
       "accuracy": 0.9,
-      "n_independent": 8,
-      "map20_clear": 5,
+      "n_independent": 10,
+      "map20_clear": 7,
       "battle_censored": 3,
-      "regional12": 7,
-      "observed_clear_fraction": 0.625,
+      "regional12": 9,
+      "observed_clear_fraction": 0.7,
       "wilson95_within_cap": [
-        0.3057423946026341,
-        0.8631557141763988
+        0.3967781474611528,
+        0.8922087325936959
       ],
       "observed_exposure": {
         "battles": {
-          "n": 8,
-          "median": 1516.5,
-          "min": 1080.0,
+          "n": 10,
+          "median": 1410.5,
+          "min": 1070.0,
           "max": 1606.0
         },
         "questions": {
-          "n": 8,
-          "median": 20465.5,
-          "min": 14776.0,
+          "n": 10,
+          "median": 19310.5,
+          "min": 14559.0,
           "max": 23536.0
         },
         "actual_wipe_true": {
-          "n": 8,
+          "n": 10,
           "median": 155.0,
           "min": 112.0,
           "max": 226.0
         },
         "trips": {
-          "n": 8,
-          "median": 360.5,
-          "min": 274.0,
+          "n": 10,
+          "median": 343.5,
+          "min": 261.0,
           "max": 387.0
         },
         "end_level": {
-          "n": 8,
-          "median": 118.5,
+          "n": 10,
+          "median": 116.5,
           "min": 97.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 8,
-          "median": 3070402.5,
+          "n": 10,
+          "median": 2422665.0,
           "min": 1663975.0,
           "max": 11179880.0
         },
         "drawn_gear": {
-          "n": 8,
-          "median": 3928.0,
-          "min": 2893.0,
+          "n": 10,
+          "median": 3691.0,
+          "min": 2829.0,
           "max": 4298.0
         },
         "banked_gear": {
-          "n": 8,
-          "median": 2403.0,
-          "min": 2020.0,
+          "n": 10,
+          "median": 2133.0,
+          "min": 1739.0,
           "max": 3209.0
         },
         "learning_mastered_current": {
-          "n": 8,
-          "median": 369.5,
-          "min": 348.0,
+          "n": 10,
+          "median": 360.0,
+          "min": 313.0,
           "max": 416.0
+        },
+        "gross_party_ap": {
+          "n": 10,
+          "median": 97820.5,
+          "min": 71787.0,
+          "max": 130626.0
+        },
+        "implied_ap_spent": {
+          "n": 10,
+          "median": 57560.0,
+          "min": 57080.0,
+          "max": 57560.0
+        },
+        "end_party_ap": {
+          "n": 10,
+          "median": 40380.5,
+          "min": 14827.0,
+          "max": 73186.0
+        },
+        "material_loot_enhancement_stones": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dismantle_materials_enhancement_stones": {
+          "n": 10,
+          "median": 5212.0,
+          "min": 4016.0,
+          "max": 7855.0
+        },
+        "material_spend_enhancement_stones": {
+          "n": 10,
+          "median": 5185.5,
+          "min": 4002.0,
+          "max": 7564.0
+        },
+        "material_loot_jewels": {
+          "n": 10,
+          "median": 188.5,
+          "min": 132.0,
+          "max": 235.0
+        },
+        "material_spend_jewels": {
+          "n": 10,
+          "median": 9.5,
+          "min": 0.0,
+          "max": 32.0
+        },
+        "material_loot_imprint_stones": {
+          "n": 10,
+          "median": 563.0,
+          "min": 425.0,
+          "max": 697.0
+        },
+        "material_spend_imprint_stones": {
+          "n": 10,
+          "median": 40.0,
+          "min": 19.0,
+          "max": 56.0
+        },
+        "material_loot_equipment_stones": {
+          "n": 10,
+          "median": 430.0,
+          "min": 328.0,
+          "max": 542.0
+        },
+        "material_spend_equipment_stones": {
+          "n": 10,
+          "median": 37.5,
+          "min": 21.0,
+          "max": 59.0
+        },
+        "material_loot_star_luck": {
+          "n": 10,
+          "median": 97.0,
+          "min": 83.0,
+          "max": 141.0
+        },
+        "material_spend_star_luck": {
+          "n": 10,
+          "median": 87.5,
+          "min": 74.0,
+          "max": 153.0
+        },
+        "end_material_enhancement_stones": {
+          "n": 10,
+          "median": 35.0,
+          "min": 10.0,
+          "max": 682.0
+        },
+        "end_material_jewels": {
+          "n": 10,
+          "median": 153.5,
+          "min": 114.0,
+          "max": 213.0
+        },
+        "end_material_equipment_stones": {
+          "n": 10,
+          "median": 331.0,
+          "min": 251.0,
+          "max": 461.0
+        },
+        "end_material_imprint_stones": {
+          "n": 10,
+          "median": 439.0,
+          "min": 318.0,
+          "max": 611.0
+        },
+        "end_material_star_luck": {
+          "n": 10,
+          "median": 16.0,
+          "min": 4.0,
+          "max": 34.0
         }
       },
       "clear_only": {
         "battles": {
-          "n": 5,
-          "median": 1338.0,
-          "min": 1080.0,
+          "n": 7,
+          "median": 1269.0,
+          "min": 1070.0,
           "max": 1550.0
         },
         "questions": {
-          "n": 5,
-          "median": 18286.0,
-          "min": 14776.0,
+          "n": 7,
+          "median": 17151.0,
+          "min": 14559.0,
           "max": 20924.0
         },
         "actual_wipe_true": {
-          "n": 5,
+          "n": 7,
           "median": 153.0,
           "min": 112.0,
           "max": 226.0
         },
         "trips": {
-          "n": 5,
-          "median": 334.0,
-          "min": 274.0,
+          "n": 7,
+          "median": 303.0,
+          "min": 261.0,
           "max": 387.0
         },
         "end_level": {
-          "n": 5,
-          "median": 117.0,
+          "n": 7,
+          "median": 116.0,
           "min": 114.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 5,
-          "median": 2418450.0,
+          "n": 7,
+          "median": 2304730.0,
           "min": 1663975.0,
           "max": 3713925.0
         },
         "drawn_gear": {
-          "n": 5,
-          "median": 3496.0,
-          "min": 2893.0,
+          "n": 7,
+          "median": 3295.0,
+          "min": 2829.0,
           "max": 3970.0
         },
         "banked_gear": {
-          "n": 5,
-          "median": 2059.0,
-          "min": 2020.0,
+          "n": 7,
+          "median": 2055.0,
+          "min": 1739.0,
           "max": 2599.0
         },
         "learning_mastered_current": {
-          "n": 5,
-          "median": 358.0,
-          "min": 348.0,
+          "n": 7,
+          "median": 352.0,
+          "min": 313.0,
           "max": 387.0
+        },
+        "gross_party_ap": {
+          "n": 7,
+          "median": 86976.0,
+          "min": 71787.0,
+          "max": 104136.0
+        },
+        "implied_ap_spent": {
+          "n": 7,
+          "median": 57560.0,
+          "min": 57080.0,
+          "max": 57560.0
+        },
+        "end_party_ap": {
+          "n": 7,
+          "median": 29536.0,
+          "min": 14827.0,
+          "max": 46696.0
+        },
+        "material_loot_enhancement_stones": {
+          "n": 7,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dismantle_materials_enhancement_stones": {
+          "n": 7,
+          "median": 4920.0,
+          "min": 4016.0,
+          "max": 6353.0
+        },
+        "material_spend_enhancement_stones": {
+          "n": 7,
+          "median": 4887.0,
+          "min": 4002.0,
+          "max": 6314.0
+        },
+        "material_loot_jewels": {
+          "n": 7,
+          "median": 182.0,
+          "min": 132.0,
+          "max": 193.0
+        },
+        "material_spend_jewels": {
+          "n": 7,
+          "median": 10.0,
+          "min": 2.0,
+          "max": 16.0
+        },
+        "material_loot_imprint_stones": {
+          "n": 7,
+          "median": 500.0,
+          "min": 425.0,
+          "max": 646.0
+        },
+        "material_spend_imprint_stones": {
+          "n": 7,
+          "median": 41.0,
+          "min": 19.0,
+          "max": 53.0
+        },
+        "material_loot_equipment_stones": {
+          "n": 7,
+          "median": 408.0,
+          "min": 328.0,
+          "max": 516.0
+        },
+        "material_spend_equipment_stones": {
+          "n": 7,
+          "median": 37.0,
+          "min": 25.0,
+          "max": 48.0
+        },
+        "material_loot_star_luck": {
+          "n": 7,
+          "median": 93.0,
+          "min": 83.0,
+          "max": 141.0
+        },
+        "material_spend_star_luck": {
+          "n": 7,
+          "median": 82.0,
+          "min": 74.0,
+          "max": 125.0
+        },
+        "end_material_enhancement_stones": {
+          "n": 7,
+          "median": 16.0,
+          "min": 10.0,
+          "max": 39.0
+        },
+        "end_material_jewels": {
+          "n": 7,
+          "median": 142.0,
+          "min": 114.0,
+          "max": 162.0
+        },
+        "end_material_equipment_stones": {
+          "n": 7,
+          "median": 322.0,
+          "min": 251.0,
+          "max": 426.0
+        },
+        "end_material_imprint_stones": {
+          "n": 7,
+          "median": 419.0,
+          "min": 318.0,
+          "max": 534.0
+        },
+        "end_material_star_luck": {
+          "n": 7,
+          "median": 18.0,
+          "min": 7.0,
+          "max": 34.0
         }
       },
       "clear_only_answer_hours_at_30s": {
-        "n": 5,
-        "median": 152.38333333333333,
-        "min": 123.13333333333334,
+        "n": 7,
+        "median": 142.925,
+        "min": 121.325,
         "max": 174.36666666666667
       },
       "seed_labels": [
@@ -283,7 +740,9 @@
         "economy-discovery90-d",
         "exploration-discovery90-e",
         "economy-discovery90-e",
-        "exploration-discovery90-f"
+        "exploration-discovery90-f",
+        "economy-discovery90-f",
+        "exploration-discovery90-g"
       ],
       "cap_series": [
         "exploration-90-d",
@@ -293,130 +752,358 @@
     },
     {
       "accuracy": 0.8,
-      "n_independent": 8,
-      "map20_clear": 4,
-      "battle_censored": 4,
-      "regional12": 7,
+      "n_independent": 10,
+      "map20_clear": 5,
+      "battle_censored": 5,
+      "regional12": 8,
       "observed_clear_fraction": 0.5,
       "wilson95_within_cap": [
-        0.2152160622138829,
-        0.7847839377861171
+        0.23659309051256927,
+        0.7634069094874307
       ],
       "observed_exposure": {
         "battles": {
-          "n": 8,
+          "n": 10,
           "median": 1584.5,
           "min": 1166.0,
           "max": 1605.0
         },
         "questions": {
-          "n": 8,
-          "median": 23310.5,
+          "n": 10,
+          "median": 22281.5,
           "min": 16589.0,
           "max": 25526.0
         },
         "actual_wipe_true": {
-          "n": 8,
+          "n": 10,
           "median": 157.0,
           "min": 109.0,
           "max": 266.0
         },
         "trips": {
-          "n": 8,
+          "n": 10,
           "median": 390.0,
           "min": 291.0,
           "max": 415.0
         },
         "end_level": {
-          "n": 8,
+          "n": 10,
           "median": 120.0,
           "min": 94.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 8,
+          "n": 10,
           "median": 4659687.5,
           "min": 13905.0,
           "max": 13147765.0
         },
         "drawn_gear": {
-          "n": 8,
-          "median": 4113.0,
+          "n": 10,
+          "median": 4052.5,
           "min": 3142.0,
           "max": 4468.0
         },
         "banked_gear": {
-          "n": 8,
-          "median": 2685.5,
+          "n": 10,
+          "median": 2669.5,
           "min": 1613.0,
           "max": 3282.0
         },
         "learning_mastered_current": {
-          "n": 8,
-          "median": 274.0,
+          "n": 10,
+          "median": 276.5,
           "min": 253.0,
           "max": 334.0
+        },
+        "gross_party_ap": {
+          "n": 10,
+          "median": 108669.0,
+          "min": 79597.0,
+          "max": 126643.0
+        },
+        "implied_ap_spent": {
+          "n": 10,
+          "median": 57560.0,
+          "min": 57560.0,
+          "max": 57560.0
+        },
+        "end_party_ap": {
+          "n": 10,
+          "median": 51229.0,
+          "min": 22157.0,
+          "max": 69203.0
+        },
+        "material_loot_enhancement_stones": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dismantle_materials_enhancement_stones": {
+          "n": 10,
+          "median": 6437.0,
+          "min": 3926.0,
+          "max": 7839.0
+        },
+        "material_spend_enhancement_stones": {
+          "n": 10,
+          "median": 6213.5,
+          "min": 3916.0,
+          "max": 7315.0
+        },
+        "material_loot_jewels": {
+          "n": 10,
+          "median": 202.0,
+          "min": 178.0,
+          "max": 254.0
+        },
+        "material_spend_jewels": {
+          "n": 10,
+          "median": 5.5,
+          "min": 0.0,
+          "max": 18.0
+        },
+        "material_loot_imprint_stones": {
+          "n": 10,
+          "median": 645.0,
+          "min": 494.0,
+          "max": 784.0
+        },
+        "material_spend_imprint_stones": {
+          "n": 10,
+          "median": 53.5,
+          "min": 33.0,
+          "max": 57.0
+        },
+        "material_loot_equipment_stones": {
+          "n": 10,
+          "median": 494.0,
+          "min": 363.0,
+          "max": 609.0
+        },
+        "material_spend_equipment_stones": {
+          "n": 10,
+          "median": 33.0,
+          "min": 17.0,
+          "max": 64.0
+        },
+        "material_loot_star_luck": {
+          "n": 10,
+          "median": 120.0,
+          "min": 98.0,
+          "max": 184.0
+        },
+        "material_spend_star_luck": {
+          "n": 10,
+          "median": 132.0,
+          "min": 52.0,
+          "max": 180.0
+        },
+        "end_material_enhancement_stones": {
+          "n": 10,
+          "median": 51.0,
+          "min": 7.0,
+          "max": 606.0
+        },
+        "end_material_jewels": {
+          "n": 10,
+          "median": 169.5,
+          "min": 145.0,
+          "max": 217.0
+        },
+        "end_material_equipment_stones": {
+          "n": 10,
+          "median": 404.5,
+          "min": 293.0,
+          "max": 523.0
+        },
+        "end_material_imprint_stones": {
+          "n": 10,
+          "median": 520.0,
+          "min": 392.0,
+          "max": 668.0
+        },
+        "end_material_star_luck": {
+          "n": 10,
+          "median": 8.5,
+          "min": 0.0,
+          "max": 32.0
         }
       },
       "clear_only": {
         "battles": {
-          "n": 4,
-          "median": 1444.5,
+          "n": 5,
+          "median": 1413.0,
           "min": 1166.0,
           "max": 1568.0
         },
         "questions": {
-          "n": 4,
-          "median": 22065.0,
+          "n": 5,
+          "median": 21628.0,
           "min": 16589.0,
           "max": 25526.0
         },
         "actual_wipe_true": {
-          "n": 4,
-          "median": 152.5,
+          "n": 5,
+          "median": 143.0,
           "min": 109.0,
           "max": 166.0
         },
         "trips": {
-          "n": 4,
-          "median": 351.5,
+          "n": 5,
+          "median": 352.0,
           "min": 291.0,
           "max": 415.0
         },
         "end_level": {
-          "n": 4,
-          "median": 119.5,
+          "n": 5,
+          "median": 120.0,
           "min": 119.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 4,
-          "median": 2697332.5,
+          "n": 5,
+          "median": 2807565.0,
           "min": 909040.0,
-          "max": 6511810.0
+          "max": 10264995.0
         },
         "drawn_gear": {
-          "n": 4,
-          "median": 3763.5,
+          "n": 5,
+          "median": 3731.0,
           "min": 3142.0,
           "max": 4274.0
         },
         "banked_gear": {
-          "n": 4,
-          "median": 2469.5,
+          "n": 5,
+          "median": 2546.0,
           "min": 2273.0,
           "max": 3021.0
         },
         "learning_mastered_current": {
-          "n": 4,
-          "median": 269.5,
+          "n": 5,
+          "median": 273.0,
           "min": 253.0,
           "max": 334.0
+        },
+        "gross_party_ap": {
+          "n": 5,
+          "median": 104148.0,
+          "min": 79597.0,
+          "max": 126643.0
+        },
+        "implied_ap_spent": {
+          "n": 5,
+          "median": 57560.0,
+          "min": 57560.0,
+          "max": 57560.0
+        },
+        "end_party_ap": {
+          "n": 5,
+          "median": 46708.0,
+          "min": 22157.0,
+          "max": 69203.0
+        },
+        "material_loot_enhancement_stones": {
+          "n": 5,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dismantle_materials_enhancement_stones": {
+          "n": 5,
+          "median": 6074.0,
+          "min": 5498.0,
+          "max": 7248.0
+        },
+        "material_spend_enhancement_stones": {
+          "n": 5,
+          "median": 5920.0,
+          "min": 5484.0,
+          "max": 7161.0
+        },
+        "material_loot_jewels": {
+          "n": 5,
+          "median": 198.0,
+          "min": 180.0,
+          "max": 254.0
+        },
+        "material_spend_jewels": {
+          "n": 5,
+          "median": 13.0,
+          "min": 0.0,
+          "max": 18.0
+        },
+        "material_loot_imprint_stones": {
+          "n": 5,
+          "median": 638.0,
+          "min": 494.0,
+          "max": 784.0
+        },
+        "material_spend_imprint_stones": {
+          "n": 5,
+          "median": 52.0,
+          "min": 33.0,
+          "max": 57.0
+        },
+        "material_loot_equipment_stones": {
+          "n": 5,
+          "median": 493.0,
+          "min": 363.0,
+          "max": 609.0
+        },
+        "material_spend_equipment_stones": {
+          "n": 5,
+          "median": 35.0,
+          "min": 33.0,
+          "max": 39.0
+        },
+        "material_loot_star_luck": {
+          "n": 5,
+          "median": 122.0,
+          "min": 98.0,
+          "max": 184.0
+        },
+        "material_spend_star_luck": {
+          "n": 5,
+          "median": 120.0,
+          "min": 97.0,
+          "max": 180.0
+        },
+        "end_material_enhancement_stones": {
+          "n": 5,
+          "median": 14.0,
+          "min": 7.0,
+          "max": 255.0
+        },
+        "end_material_jewels": {
+          "n": 5,
+          "median": 162.0,
+          "min": 149.0,
+          "max": 217.0
+        },
+        "end_material_equipment_stones": {
+          "n": 5,
+          "median": 403.0,
+          "min": 294.0,
+          "max": 523.0
+        },
+        "end_material_imprint_stones": {
+          "n": 5,
+          "median": 520.0,
+          "min": 402.0,
+          "max": 668.0
+        },
+        "end_material_star_luck": {
+          "n": 5,
+          "median": 18.0,
+          "min": 6.0,
+          "max": 32.0
         }
       },
       "clear_only_answer_hours_at_30s": {
-        "n": 4,
-        "median": 183.875,
+        "n": 5,
+        "median": 180.23333333333332,
         "min": 138.24166666666667,
         "max": 212.71666666666667
       },
@@ -428,13 +1115,16 @@
         "economy-discovery80-d",
         "combat-discovery80-h",
         "economy-discovery80-e",
-        "combat-discovery80-k"
+        "combat-discovery80-k",
+        "economy-discovery80-f",
+        "browser-discovery80-g"
       ],
       "cap_series": [
         "economy-80-b",
         "combat-80-h",
         "economy-80-e",
-        "combat-80-k"
+        "combat-80-k",
+        "economy-80-f"
       ]
     },
     {
@@ -502,6 +1192,120 @@
           "median": 501.0,
           "min": 448.0,
           "max": 529.0
+        },
+        "gross_party_ap": {
+          "n": 11,
+          "median": 110136.0,
+          "min": 88428.0,
+          "max": 120174.0
+        },
+        "implied_ap_spent": {
+          "n": 11,
+          "median": 57560.0,
+          "min": 57560.0,
+          "max": 57560.0
+        },
+        "end_party_ap": {
+          "n": 11,
+          "median": 52696.0,
+          "min": 30988.0,
+          "max": 62734.0
+        },
+        "material_loot_enhancement_stones": {
+          "n": 11,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dismantle_materials_enhancement_stones": {
+          "n": 11,
+          "median": 5905.0,
+          "min": 4961.0,
+          "max": 6956.0
+        },
+        "material_spend_enhancement_stones": {
+          "n": 11,
+          "median": 5897.0,
+          "min": 4949.0,
+          "max": 6941.0
+        },
+        "material_loot_jewels": {
+          "n": 11,
+          "median": 197.0,
+          "min": 148.0,
+          "max": 229.0
+        },
+        "material_spend_jewels": {
+          "n": 11,
+          "median": 4.0,
+          "min": 2.0,
+          "max": 28.0
+        },
+        "material_loot_imprint_stones": {
+          "n": 11,
+          "median": 603.0,
+          "min": 525.0,
+          "max": 661.0
+        },
+        "material_spend_imprint_stones": {
+          "n": 11,
+          "median": 42.0,
+          "min": 18.0,
+          "max": 59.0
+        },
+        "material_loot_equipment_stones": {
+          "n": 11,
+          "median": 461.0,
+          "min": 395.0,
+          "max": 514.0
+        },
+        "material_spend_equipment_stones": {
+          "n": 11,
+          "median": 36.0,
+          "min": 23.0,
+          "max": 55.0
+        },
+        "material_loot_star_luck": {
+          "n": 11,
+          "median": 115.0,
+          "min": 64.0,
+          "max": 144.0
+        },
+        "material_spend_star_luck": {
+          "n": 11,
+          "median": 116.0,
+          "min": 71.0,
+          "max": 139.0
+        },
+        "end_material_enhancement_stones": {
+          "n": 11,
+          "median": 12.0,
+          "min": 7.0,
+          "max": 382.0
+        },
+        "end_material_jewels": {
+          "n": 11,
+          "median": 158.0,
+          "min": 122.0,
+          "max": 190.0
+        },
+        "end_material_equipment_stones": {
+          "n": 11,
+          "median": 351.0,
+          "min": 292.0,
+          "max": 404.0
+        },
+        "end_material_imprint_stones": {
+          "n": 11,
+          "median": 479.0,
+          "min": 412.0,
+          "max": 518.0
+        },
+        "end_material_star_luck": {
+          "n": 11,
+          "median": 13.0,
+          "min": 0.0,
+          "max": 39.0
         }
       },
       "clear_only": {
@@ -558,6 +1362,120 @@
           "median": 500.0,
           "min": 487.0,
           "max": 513.0
+        },
+        "gross_party_ap": {
+          "n": 2,
+          "median": 95772.0,
+          "min": 88428.0,
+          "max": 103116.0
+        },
+        "implied_ap_spent": {
+          "n": 2,
+          "median": 57560.0,
+          "min": 57560.0,
+          "max": 57560.0
+        },
+        "end_party_ap": {
+          "n": 2,
+          "median": 38332.0,
+          "min": 30988.0,
+          "max": 45676.0
+        },
+        "material_loot_enhancement_stones": {
+          "n": 2,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dismantle_materials_enhancement_stones": {
+          "n": 2,
+          "median": 5689.0,
+          "min": 5454.0,
+          "max": 5924.0
+        },
+        "material_spend_enhancement_stones": {
+          "n": 2,
+          "median": 5673.5,
+          "min": 5441.0,
+          "max": 5906.0
+        },
+        "material_loot_jewels": {
+          "n": 2,
+          "median": 174.0,
+          "min": 148.0,
+          "max": 200.0
+        },
+        "material_spend_jewels": {
+          "n": 2,
+          "median": 6.0,
+          "min": 2.0,
+          "max": 10.0
+        },
+        "material_loot_imprint_stones": {
+          "n": 2,
+          "median": 572.5,
+          "min": 525.0,
+          "max": 620.0
+        },
+        "material_spend_imprint_stones": {
+          "n": 2,
+          "median": 46.5,
+          "min": 44.0,
+          "max": 49.0
+        },
+        "material_loot_equipment_stones": {
+          "n": 2,
+          "median": 437.0,
+          "min": 395.0,
+          "max": 479.0
+        },
+        "material_spend_equipment_stones": {
+          "n": 2,
+          "median": 39.0,
+          "min": 36.0,
+          "max": 42.0
+        },
+        "material_loot_star_luck": {
+          "n": 2,
+          "median": 94.0,
+          "min": 64.0,
+          "max": 124.0
+        },
+        "material_spend_star_luck": {
+          "n": 2,
+          "median": 99.0,
+          "min": 82.0,
+          "max": 116.0
+        },
+        "end_material_enhancement_stones": {
+          "n": 2,
+          "median": 15.5,
+          "min": 13.0,
+          "max": 18.0
+        },
+        "end_material_jewels": {
+          "n": 2,
+          "median": 140.5,
+          "min": 122.0,
+          "max": 159.0
+        },
+        "end_material_equipment_stones": {
+          "n": 2,
+          "median": 341.0,
+          "min": 292.0,
+          "max": 390.0
+        },
+        "end_material_imprint_stones": {
+          "n": 2,
+          "median": 445.5,
+          "min": 412.0,
+          "max": 479.0
+        },
+        "end_material_star_luck": {
+          "n": 2,
+          "median": 11.0,
+          "min": 7.0,
+          "max": 15.0
         }
       },
       "clear_only_answer_hours_at_30s": {

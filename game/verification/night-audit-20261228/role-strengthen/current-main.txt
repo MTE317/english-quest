@@ -1,0 +1,1 @@
+a6c40a5cf0ff78ee1cf87ffbebcee81503f5e12f Merge pull request #942 from MTE317/fix/battle-entrance-test-contracts-20261228
