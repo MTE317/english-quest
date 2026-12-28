@@ -1,3 +1,4 @@
+import { stoneV3Active, STONE_MATERIALS, guildStoneReward, guildStoneChoices } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js';
 import { currentMonsterRole } from './enemy-placement-role.js';
@@ -43,7 +44,7 @@ const MAP_LABELS = { observe: '全観測', boss: '全ボス討伐', complete: '�
 export function habitatRewardsActive(data) {
   return data.seasonCalendarRetired === true && data.balance?.loot_refresh?.active === true
     && data.worldRoutes?.version === 2
-    && (affixV4Active(data)?STAR_LUCK_MATERIALS.every(row=>data.materials?.has(row.id)):RARITY_CRYSTAL_IDS.every(id => data.materials?.has(id)));
+    && (affixV4Active(data)?(stoneV3Active(data)?STONE_MATERIALS:STAR_LUCK_MATERIALS).every(row=>data.materials?.has(row.id)):RARITY_CRYSTAL_IDS.every(id => data.materials?.has(id)));
 }
 
 // Only an actual final fixed boss counts; mid-bosses and roaming bounties
@@ -157,13 +158,16 @@ export function habitatRewardState(data, game) {
       covered=id==='map1-5'?nodes.filter(n=>ORIGINAL_REGIONS.includes(Number(n.region??1))):nodes;
       count=id==='map1-5'?9:18;
     }
-    if(covered?.length&&count)stage.materials=starLuckRewardV4(Math.max(...covered.map(n=>n.rank)),count);
+    if(stoneV3Active(data)){
+      const reward=guildStoneReward(stage.key,game.storage?.materials);
+      if(reward){stage.materials=reward;stage.choices=guildStoneChoices(stage.key);}
+    }else if(covered?.length&&count)stage.materials=starLuckRewardV4(Math.max(...covered.map(n=>n.rank)),count);
   }
   return result;
 }
 
 /** Called exclusively inside the existing atomic town transaction. */
-export function claimHabitatReward(data, game, key) {
+export function claimHabitatReward(data, game, key, choice) {
   if (game.habitatRewardClaims != null && !Array.isArray(game.habitatRewardClaims))
     throw new Error('調査報酬の受取記録が不正です。');
   if (game.habitatRewardClaims?.includes(key)) throw new Error('この調査報酬は受取済みです。');
@@ -174,10 +178,13 @@ export function claimHabitatReward(data, game, key) {
   const stock = game.storage?.materials;
   if (!stock || typeof stock !== 'object' || Array.isArray(stock))
     throw new Error('素材の所持情報が不正です。');
-  const additions = Object.entries(reward.materials).map(([id, count]) => {
+  const selected=choice!==undefined&&stoneV3Active(data)?guildStoneReward(key,stock,choice):reward.materials;
+  if(!selected)throw Error('調査報酬が不正です。');
+  if(choice!==undefined&&(!reward.choices?.includes(choice)))throw Error('選択できない調査報酬です。');
+  const additions = Object.entries(selected).map(([id, count]) => {
     const material = data.materials.get(id);
     const before = stock[id] ?? 0;
-    const validCrystal = affixV4Active(data) ? STAR_LUCK_MATERIALS.some(row => row.id === id) : RARITY_CRYSTAL_IDS.includes(id);
+    const validCrystal = affixV4Active(data) ? (stoneV3Active(data)?STONE_MATERIALS:STAR_LUCK_MATERIALS).some(row => row.id === id) : RARITY_CRYSTAL_IDS.includes(id);
     if (!material || !validCrystal || !Number.isSafeInteger(count) || count <= 0
       || !Number.isSafeInteger(before) || before < 0 || !Number.isSafeInteger(before + count))
       throw new Error('調査報酬の素材設定または所持数が不正です。');

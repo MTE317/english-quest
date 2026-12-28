@@ -12,6 +12,8 @@ const yen = n => `${n.toLocaleString('ja-JP')} G`;
 
 function rewardRow(data, reward, onClaim, unit) {
   const ready = reward.complete && !reward.claimed;
+  const choice=ready&&reward.choices?.length?el('select',{class:'select','aria-label':reward.label+'の報酬素材'},
+    reward.choices.map(id=>el('option',{value:id,selected:Object.hasOwn(reward.materials,id)},data.materials.get(id)?.name??id))):null;
   const status = reward.claimed ? '受取済' : ready ? '受け取る' : '未達成';
   return el('li', { class: 'habitat-reward-row' + (ready ? ' reward-ready' : '') + (reward.claimed ? ' reward-received' : '') },
     el('div', { class: 'habitat-reward-main' },
@@ -22,12 +24,13 @@ function rewardRow(data, reward, onClaim, unit) {
       el('div', { class: 'habitat-reward-items' }, [
         ...Object.entries(reward.materials).map(([id, count]) =>
           el('span', {}, (data.materials.get(id)?.name ?? id) + ' ×' + count)),
+        ...(choice?[choice]:[]),
         ...(reward.gold ? [el('span', {}, yen(reward.gold))] : []),
       ]),
       reward.key === EXPLORATION_REWARD ? el('p', { class: 'small' }, affixV4Active(data)?EXPLORATION_TEXT.replace('・粉',''):EXPLORATION_TEXT) : null),
     ready && onClaim
       ? el('button', { type: 'button', class: 'primary habitat-claim', 'aria-label': reward.label + 'の報酬を受け取る',
-        onclick: () => onClaim(reward.key) }, status)
+        onclick: () => onClaim(reward.key,choice?.value) }, status)
       : el('span', { class: 'habitat-reward-status' }, status));
 }
 
@@ -82,7 +85,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     const dropInfo = dropRefreshSiteInfo(data,id);
     if (!offer.purchased) {
       render(panel, heading, offer.price === null ? el('p', {}, '販売準備中です。')
-        : [el('p', {}, `買い切り ${yen(offer.price)}。生息モンスター・全階数・${dropInfo ? '入手装備の★・出やすい装備・付きやすい効果' : '討伐レシピの進捗'}を確認できます。未遭遇の敵は「？？？」で表示します。`),
+        : [el('p', {}, `買い切り ${yen(offer.price)}。生息モンスター・全階数・${dropInfo ? '入手装備の★・出やすい装備・素材・付きやすい効果' : '討伐レシピの進捗'}を確認できます。未遭遇の敵は「？？？」で表示します。`),
           rewardState.regions.size ? el('p', {class:'small muted'}, '全モンスター観測：' + yen(offer.price) + '／全図鑑完成：購入額の3〜5倍') : null,
           el('button', {type:'button', class:'primary', disabled:game.gold<offer.price, onclick:()=>onBuy(id)},
             `ダンジョン情報を購入する（${yen(offer.price)}）`),

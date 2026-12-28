@@ -11,7 +11,7 @@ import { adventureBand, adventureContextV4, quoteAdventureEffectsV4, payAdventur
 import { RARITY_FIRST_IDS } from '../js/rarity-first.js?v=ultimate-rarity-2';
 import { essenceGrade, essenceGradeId } from '../js/essence-grades.js?v=essence-refresh-1';
 
-const data=await loadLiveData();
+const data=await loadLiveData({adventureStonesV3:false});
 const nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
 const gear=(id,v)=>({affixes:{['STATUS_ON_HIT:'+id]:v}});
 const game=(materials={},gold=100000,cleared={})=>({gold,storage:{materials},cleared});

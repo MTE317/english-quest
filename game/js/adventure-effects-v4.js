@@ -1,5 +1,6 @@
 // V4 direct-expedition payment engine. The caller must commit the returned state
 // together with expedition creation; quoting never mutates or consumes inventory.
+import { stoneV3Active, stoneOptions, stoneEffectCost, stoneGrade, STONE_V3 } from './adventure-stones-v3.js';
 import { ADVENTURE_DESIGN_V4 as design } from './adventure-design-v4-data.js';
 import { essenceGrade, essenceGradeId } from './essence-grades.js?v=essence-refresh-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
@@ -25,7 +26,7 @@ export function adventureContextV4(data,game,siteId) {
   const node=data.worldRoutes.nodes.find(n=>n.id===siteId&&!n.pending);
   need(node,'遠征先が存在しません。');
   const pool=dropRefreshPool(data,node.rank).flatMap(row=>row.defs.map(def=>({category:row.category,kind:row.kind,def})));
-  return {star:node.rank,siteId,pool,cleared:(game.cleared?.[siteId]??0)>0,
+  return {star:node.rank,siteId,pool,stoneV3:stoneV3Active(data),cleared:(game.cleared?.[siteId]??0)>0,
     hasBounty:!node.bounties||node.bounties.length>0};
 }
 export function adventureBand(star) {
@@ -48,7 +49,7 @@ export function convertStarLuckDrops(star,ids) {
   return count?{[id]:count}:{};
 }
 export const adventureRarityWeights = (star, rarityBoost, ordinaryWeights, isCommon=true) =>
-  rarityBoost&&isCommon ? STAR_LUCK_WEIGHTS[adventureBand(star)] : ordinaryWeights;
+  rarityBoost!==false&&rarityBoost!=null&&isCommon ? (Number.isInteger(rarityBoost)?STONE_V3.boost[rarityBoost]:STAR_LUCK_WEIGHTS[adventureBand(star)]) : ordinaryWeights;
 export const adventureEssenceChance = (chance,enabled) => enabled?Math.min(.9,chance+.2):chance;
 
 // The drop pool adapter supplies concrete common definitions only, not named/rare loot.
@@ -63,24 +64,25 @@ export function adventureSearchMatches(row,target,precise=false) {
 }
 export function adventureSearchMultiplier(target,precise=false) {
   if(!precise)return ({weapon:2,armor:2,shield:5,cloak:5,accessory:3})[target.category];
-  return ({weapon:15,armor:target.part?12:7,shield:10,accessory:12})[target.category];
+  return ({weapon:15,armor:target.part?12:7,shield:10,accessory:12,cloak:5})[target.category];
 }
 export function adventureSearchWeight(row,search) {
   return search&&adventureSearchMatches(row,search.target,search.key==='precise')
     ? adventureSearchMultiplier(search.target,search.key==='precise') : 1;
 }
-function validateSearch(entry,rows) {
+function validateSearch(entry,rows,v3=false) {
   const {target,key}=entry;
   need(target&&categories.includes(target.category),'装備探索の対象を指定してください。');
+  if(v3)need(key==='precise'&&!target.part&&Object.hasOwn(STONE_V3.equipNames,target.kind)&&STONE_V3.kindCategory[target.kind]===target.category,'装備の種類を指定してください。');
   if(key==='precise'){
-    need(target.category!=='cloak'&&typeof target.kind==='string'&&target.kind.length>0,'詳細探索の対象が不正です。');
+    need((v3||target.category!=='cloak')&&typeof target.kind==='string'&&target.kind.length>0,'詳細探索の対象が不正です。');
     need(!target.part||(target.category==='armor'&&['head','body','arm'].includes(target.part)),'防具部位が不正です。');
   }else need(target.kind==null&&target.part==null,'大分類探索に個別の対象を指定できません。');
   need(rows.some(row=>adventureSearchMatches(row,target,key==='precise')),'この地点に対象の共通装備がありません。');
 }
 
 function normalizedSelection(selection,context) {
-  const {star,siteId,pool,cleared=false,hasBounty=false}=context;
+  const {star,siteId,pool,cleared=false,hasBounty=false,stoneV3=false}=context;
   const band=adventureBand(star);
   need(design.sites[siteId]?.[0]===star,'遠征先が不正です。');
   need(Array.isArray(pool)&&pool.length>0,'共通装備候補がありません。');
@@ -95,7 +97,7 @@ function normalizedSelection(selection,context) {
     const exclusive=['search','precise'].includes(key)?'search':(['element_guard','status_guard'].includes(key)?key+':'+target:key);
     need(!unique.has(exclusive),'同じ冒険追加効果を重複して選択できません。');unique.add(exclusive);
     let options=[],mana=1,crystal=0;
-    if(key==='search'||key==='precise'){validateSearch(entry,pool);mana=band===0?1:2;}
+    if(key==='search'||key==='precise'){validateSearch(entry,pool,stoneV3);mana=band===0?1:2;}
     else if(key==='enchant'){
       need(typeof target==='string'&&own(design.targets,target),'指定するエンチャントが不正です。');
       options=design.targets[target].essences;
@@ -107,9 +109,15 @@ function normalizedSelection(selection,context) {
       if(key==='element_guard')need(own(design.otherEffects.element_guard,target),'属性結界の対象が不正です。');
       options=key==='element_guard'?design.otherEffects.element_guard[target]:design.otherEffects[key];
     }
+    let stones=null;
+    if(stoneV3&&['search','precise','enchant','rarity'].includes(key)){
+      stones=stoneOptions(key,target);
+      if(entry.stone!==undefined){need(stones.includes(entry.stone),'指定素材が不正です。');stones=[entry.stone];}
+      need(essence===undefined,'専用素材を使用してください。');options=[];mana=0;crystal=0;
+    }else need(entry.stone===undefined,'この効果は専用素材を使用できません。');
     if(essence!==undefined)need(options.includes(essence),'この効果には指定素材を使えません。');
     result.push({key,...(target===undefined?{}:{target}),options:essence===undefined?options:[essence],
-      ...(essence===undefined?{}:{essence}),gold:price[key][band],mana,crystal});
+      ...(essence===undefined?{}:{essence}),gold:stones?stoneEffectCost(star,key,target?.kind):price[key][band],mana,crystal,...(stones?{stones}:{})});
   }
   const search=result.find(e=>e.key==='search'||e.key==='precise');
   const enchant=result.find(e=>e.key==='enchant');
@@ -164,11 +172,17 @@ export function quoteAdventureEffectsV4(game,context,selection,{reserve={}}={}) 
   need(!remaining,'対象等級帯の魔素が不足しています。');
   const crystal=entries.reduce((n,e)=>n+e.crystal,0),crystalId=starLuckCrystalId(star);
   need((stock[crystalId]??0)>=crystal,'星運の魔晶石が不足しています。');add(materialPayment,crystalId,crystal);
+  const paidStones=entries.map(e=>{
+    if(!e.stones)return null;
+    const id=e.stones.find(id=>(stock[id]??0)>(materialPayment[id]??0));
+    need(id,'対応する装備魔石・刻印石・星運の魔晶石が不足しています。');
+    add(materialPayment,id,1);return id;
+  });
   const assigned=assignEssences(entries,stock,reserve,essenceGrade(star));
   for(const [id,count] of Object.entries(assigned.used))add(materialPayment,id,count);
   const warnings=Object.keys(materialPayment).filter(id=>(stock[id]??0)-materialPayment[id]<(reserve[id]??0));
   return {siteId:context.siteId,star,gold:golden,materials:materialPayment,warnings,
-    slots:entries.map(({key,target},i)=>({key,...(target===undefined?{}:{target}),...(assigned.chosen[i]?{essenceId:assigned.chosen[i]}:{})}))};
+    slots:entries.map(({key,target},i)=>({key,...(target===undefined?{}:{target}),...(assigned.chosen[i]?{essenceId:assigned.chosen[i]}:{}),...(paidStones[i]?{stoneId:paidStones[i],...(stoneGrade(paidStones[i])>=0?{stoneGrade:stoneGrade(paidStones[i])}:{})}:{})}))};
 }
 const stable = o => JSON.stringify(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)));
 // Returns a NEW game value. The integration must store run+game in one save transaction.

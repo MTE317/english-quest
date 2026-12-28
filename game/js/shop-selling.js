@@ -16,7 +16,7 @@ export function stackSellPrice(data, kind, id) {
   if (kind !== 'material') throw new Error('売却できない種類');
   const material = data.materials.get(id);
   if (!material) throw new Error('素材が見つからない');
-  if (material.kind === 'rarity_crystal') throw Error(id.startsWith('star_luck_crystal_')?'星運の魔晶石は売却できません。':'魔晶石・創世の結晶・継承の結晶は売却できません。');
+  if (material.kind === 'rarity_crystal') throw Error(material.stoneType?'冒険追加効果の素材は売却できません。':id.startsWith('star_luck_crystal_')?'星運の魔晶石は売却できません。':'魔晶石・創世の結晶・継承の結晶は売却できません。');
   if (worldEconomyActive(data)) {
     const sale = data.balance.world_economy.sale;
     const price = material.kind === 'mana' ? sale.manaByStar[material.rank-1]

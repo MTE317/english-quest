@@ -1,3 +1,4 @@
+import { stoneV3Active, rollBattleStones } from './adventure-stones-v3.js';
 import { worldEconomyActive, worldEnemyGold } from './world-economy.js';
 import { dungeonLootProfileForRun, dungeonLootCategoryWeight } from './dungeon-loot-profile.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
@@ -269,6 +270,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     const star=data.dungeons.get(dungeonId).rank;
     const ranked=rarityFirstForRun(data,ruleSnapshot);
     const v4=ranked&&affixV4ForRun(data,ruleSnapshot);
+    const stoneV3=v4&&stoneV3Active(data)&&(!ruleSnapshot?.worldVersion||ruleSnapshot.adventureStonesV3===true);
     if(!v4&&essenceRefreshActive(data)&&enemies.length) mats.enchant_powder=refreshBattlePowder(data,enemies.map(e=>dropRefreshRole(data,e)));
     const powderReward=!v4&&rewardForAlchemyRun(ruleSnapshot,star,'powder');
     if(!v4&&rewardForAlchemyRun(ruleSnapshot,star,'mana')&&mats['mana_star_'+star])mats['mana_star_'+star]+=stochasticExtra(mats['mana_star_'+star],.5,rng);
@@ -284,7 +286,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     const generations={
       dungeonProfile,
       ...(v4?{affixDesignVersion:AFFIX_DESIGN_V4,dungeonProfileV4:profileV4,
-        focusId:selected.find(e=>e.key==='enchant')?.target,rarityBoost:selected.some(e=>e.key==='rarity')}:{}),
+        focusId:selected.find(e=>e.key==='enchant')?.target,focusGrade:selected.find(e=>e.key==='enchant')?.stoneGrade,rarityBoost:stoneV3?(selected.find(e=>e.key==='rarity')?.stoneGrade??false):selected.some(e=>e.key==='rarity')}:{}),
       cloakAccessoryTrial:ruleSnapshot?.cloakAccessoryTrial===1,
       introEquipmentTrial:introTrialRoute(ruleSnapshot,dungeonId,star),
       namedGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.namedDropGeneration??0) : NAMED_DROP_GENERATION,
@@ -300,12 +302,16 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       const named=rollExtraNamedGear(data,game,enemy,star,rng,generations);
       if (named) gear.push(named);
     }
-    if(ranked){
+    if(stoneV3){
+      const defeated=enemies.filter(e=>!e.fled&&(e.hp==null||e.hp<=0)).map(e=>({id:e.monsterId,role:dropRefreshRole(data,e)}));
+      const rare=special?{id:special.monsterId,reward:special.rare.reward}:null;
+      for(const [id,count] of Object.entries(rollBattleStones(dungeonId,star,defeated,rng,rare)))mats[id]=(mats[id]??0)+count;
+    }else if(ranked){
       const ids=rollRarityCrystals(ruleSnapshot,enemies.map(e=>dropRefreshRole(data,e)),rng);
       if(v4)for(const [id,count] of Object.entries(convertStarLuckDrops(star,ids)))mats[id]=(mats[id]??0)+count;
       else for(const id of ids)mats[id]=(mats[id]??0)+1;
     }
-    if(special?.rare.reward==='crystal'){
+    if(!stoneV3&&special?.rare.reward==='crystal'){
       if(v4){const id=starLuckCrystalId(star);mats[id]=(mats[id]??0)+2;}
       else addRareCrystals(star,mats,rng);
     }

@@ -1,3 +1,4 @@
+import { stoneV3Active, luckStone } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { starLuckRewardV4 } from './adventure-rewards-v4.js';
 import { JOB_ARENA_VERSION, JOB_ARENA_BOSS_VERSION, arenaBossRunAction, arenaTier, validateArenaBoss, registerArenaBoss } from './arena-jobs.js?v=champion-combat-2';
@@ -53,7 +54,7 @@ export function grantChampionVictory(data,game,id){
   const original=data.championArenaRewards.get(id);
   if(!original)throw Error('初回報酬の設定が不正です。');
   const tier=championTier(id);
-  const reward=affixV4Active(data)?{...original,materials:starLuckRewardV4(tier.rank,tier.rank===12?6:3)}:original;
+  const reward=affixV4Active(data)?{...original,materials:stoneV3Active(data)?{[luckStone(tier.rank<=4?0:tier.rank<=9?1:2)]:tier.rank===12?6:3}:starLuckRewardV4(tier.rank,tier.rank===12?6:3)}:original;
   (game.championArenaClears??={})[id]=1;
   game.gold+=reward.gold;
   const stock=(game.storage??={gear:[],materials:{}}).materials??={};

@@ -4,7 +4,7 @@ import { essenceConversionTarget } from '../essences.js?v=gear12-1';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
-import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=step9-debug-cleanup-1';
+import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=step9-debug-cleanup-1';
 import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=step9-debug-cleanup-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
 import { expeditionBattleAp } from '../battle.js?v=step9-debug-cleanup-1';
@@ -80,7 +80,7 @@ function rareDetail(data,game,monster,dungeonId) {
     return [section('★'+e.star+' '+data.dungeons.get(site).name,
       known.hp ? pairs([['Lv',e.lv],['HP',e.hp]]) : locked('hp'),
       known.stats ? pairs([['MP',e.mp],['攻撃',e.str],['魔力',e.mag],['防御',e.def],['魔防',e.res],['素早さ',e.spd]]) : locked('stats'),
-      el('h4',{},'討伐報酬'),known.drops?prize:locked('drops'))];
+      el('h4',{},'討伐報酬'),known.drops?[prize,stoneProfileView(data,id,true)]:locked('drops'))];
   });
   return [
     el('header',{},catalogPortrait(monster,64),el('div',{},el('h2',{},monster.name),
@@ -183,6 +183,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
       section('ドロップアイテム',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
         known.drops&&rr?note('敵1体あたりの基礎ドロップ率（戦闘報酬は別）。'):null,
         known.drops&&rr?catalogDropNotes(data,dropInfo,rr).map(note):null),
+      known.drops&&!monster.arenaOnly?stoneProfileView(data,monster.id,true):null,
       section('固有装備',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別の固有装備は未確認です。'):dropRows(namedRows)),
       known.drops&&!refresh&&loot?section('通常素材の変換先',revealedEssenceDrops(data,game,monster,loot).filter(r=>r.material).map(({material,essence})=>note(material.name+' → '+essence.name))):null
     );

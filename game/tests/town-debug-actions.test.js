@@ -42,8 +42,8 @@ test('material grants are additive, current-grade only, and saved', () => {
   assert.equal(normal.filter(id=>id.startsWith('enhancement_stone_star_')).length,12);
   assert.ok(normal.some(id=>id.startsWith('essence_v2_')));
   assert.ok(normal.every(id=>/^(mana_star_|enhancement_stone_star_|essence_v2_)/.test(id)));
-  assert.equal(rare.length,4);
-  assert.ok(rare.every(id=>id.startsWith('star_luck_crystal_')));
+  assert.equal(rare.length,132);
+  assert.ok(rare.every(id=>/^(star_luck_|equipment_stone_|imprint_stone_)/.test(id)));
   session.transactTown(g => {g.storage.materials[normal[0]]=7;});
   applyTownDebugAction(data,session,'materials');
   applyTownDebugAction(data,session,'rare');

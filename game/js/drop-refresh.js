@@ -250,8 +250,8 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,generations) {
   const {selected}=profile;
   const v4=Boolean(candidate&&generations.affixDesignVersion===AFFIX_DESIGN_V4);
   const shared=!def.unique&&!generations.namedDedicated&&!generations.rareDedicated;
-  const rule=v4&&shared&&generations.rarityBoost
-    ? {...candidate,weights:adventureRarityWeights(star,true,candidate.weights)} : candidate;
+  const rule=v4&&shared&&(generations.rarityBoost===true||Number.isInteger(generations.rarityBoost))
+    ? {...candidate,weights:adventureRarityWeights(star,generations.rarityBoost,candidate.weights)} : candidate;
   const tier=rule ? rarityFirstTier(rule,rng,minimum) : null;
   const slots=tier?.slots ?? rollCraftAffixSlots(data.map1Crafting.affixQuality,rng);
   const mul=config.affixMultiplier;
@@ -259,7 +259,7 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,generations) {
   // random common portion uses the same immutable rarity-based range.
   const rolled=v4
     ? {...rollCommonAffixesV4(selected,tier.rarity,rng,{profile:shared?generations.dungeonProfileV4:null,
-        focusId:shared?generations.focusId:null}),generation:AFFIX_V2,effectSchema:AFFIX_V2,
+        focusId:shared?generations.focusId:null,focusGrade:shared?generations.focusGrade:null}),generation:AFFIX_V2,effectSchema:AFFIX_V2,
         context:{source:'drop',designVersion:AFFIX_DESIGN_V4}}
     : rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop',captureQuality:Boolean(tier),
         dropTheme:!def.unique&&tier?generations.dungeonProfile:null});

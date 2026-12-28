@@ -14,7 +14,7 @@ import {pinEnemyActionCounts} from '../js/enemy-action-order.js';
 import {observedMonsterActions} from '../js/monster-knowledge.js';
 const master=name=>JSON.parse(readFileSync(new URL('../../data/'+name,import.meta.url),'utf8'));
 const v1=master('arena_champions_v1.json'),v2=master('arena_champions_v2.json'),jobs=master('arena_job_bosses_v2.json');
-const data=await loadLiveData();
+const data=await loadLiveData({adventureStonesV3:false});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const skillBy=(e,key)=>e.skillProfile.skills.find(s=>s.id===e.monsterId+'_'+key);
 function encounter(rank){
