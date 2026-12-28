@@ -1,6 +1,8 @@
 import { design, proficiency } from './f2.js';
 import { attackReference, referenceEquipment } from './combat-formula.js';
 import { armorStarFactor, weaponStarFactor } from './early-encounter-balance.js';
+import { ADVENTURE_DESIGN_V4 } from './adventure-design-v4-data.js';
+import { AFFIX_V4_STACK_LIMITS, memberHasAffixV4 } from './affix-design-v4.js';
 // Recommendation only. These priorities never change battle stats or equipment eligibility.
 // Each row gives the relative value of offense, healing, durability, speed, MP and control.
 const roles = {
@@ -79,7 +81,13 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
   const role = JOB_ROLES[member.job] ?? 'fighter';
   const [offense, restore, guard, speed, mana, control] = roles[role];
   const {attacks, statuses, elements, healing, partyBuff, debuff, shield} = profile;
-  const rate = key => Math.min(data.affixV2?.registry.get(key)?.cap ?? 100, effects[key] ?? 0) / 100;
+  const v4 = memberHasAffixV4(member);
+  const rate = key => {
+    const [family,target] = key.split(':');
+    const cap = v4 ? (family === 'STATUS_RES' && !target
+      ? AFFIX_V4_STACK_LIMITS.ALL_STATUS_RES : AFFIX_V4_STACK_LIMITS[family]) : undefined;
+    return Math.min(cap ?? data.affixV2?.registry.get(key)?.cap ?? 100, effects[key] ?? 0) / 100;
+  };
   const physical = 1 + rate('DEF_PIERCE')*.35 + rate('HIT')*.25
     + st.crit*(.5 + rate('CRIT_DMG'));
   const magic = 1 + rate('RES_PIERCE')*.35;
@@ -118,7 +126,12 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
     const [family,id] = key.split(':');
     if (family==='ELEM_DMG' && (elements.has(id) || weapon?.elements?.includes(id) || element===id || effects['ELEMENT:'+id])) damage+=rate(key)*.5;
     if (family==='TYPE_BONUS') damage+=rate(key)*.12;
-    if (family==='VS_STATUS') damage+=rate(key)*(statuses.has(id) ? .55 : .1);
+    if (family==='VS_STATUS') {
+      // V4 targets are groups, while the equipped skill profile contains
+      // individual ailments. Read the same membership as the combat engine.
+      const matches = statuses.has(id) || v4 && ADVENTURE_DESIGN_V4.statusGroups[id]?.some(status=>statuses.has(status));
+      damage+=rate(key)*(matches ? .55 : .1);
+    }
     if (family==='STATUS_ON_HIT') utility+=rate(key)*control*.5;
     if (family==='STATUS_RATE' && (id ? statuses.has(id) : statuses.size)) utility+=rate(key)*control;
     if (family==='DOT_POWER' && (id ? statuses.has(id) && dot.has(id) : [...statuses].some(s=>dot.has(s))))

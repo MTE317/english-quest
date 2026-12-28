@@ -96,3 +96,38 @@ test('武器種限定のパッシブと防護・継続ダメージの対象を�
   const shield=scorer(member,[barrier]);
   assert.ok(shield({SHIELD_POWER:20})>shield({}));
 });
+
+test('V4 grouped ailment synergy is evaluated using individual statuses of the loaded skills',()=>{
+  const {game,member}=fixture('thief');
+  learnAndEquipSkill(data,member,'V2-thief-A04');
+  member.equipmentLocks=Object.fromEntries(SLOTS.map(slot=>[slot,slot!=='weapon']));
+  game.storage.gear=[];
+  const options={rarity:'rare',effectSchema:AFFIX_V2,affixContext:{designVersion:4},affixOrigins:{STR:'common'}};
+  member.equip.weapon=makeGear(game,'dagger_t2',{...options,affixes:{STR:4,'VS_STATUS:lock':6}});
+  const poison=makeGear(game,'dagger_t2',{...options,affixes:{STR:4,'VS_STATUS:dot':4}});
+  game.storage.gear.push(poison);
+  const loadout=structuredClone(member.loadout);
+  equipRecommended(data,game,member,{targetStar:1});
+  assert.equal(member.equip.weapon.uid,poison.uid);
+  assert.deepEqual(member.loadout,loadout);
+  assert.equal(equipRecommended(data,game,member,{targetStar:1}),0);
+});
+
+test('V4 species resistance recommendation values rolls above legacy cap 20 up to combat cap 40',()=>{
+  const {game,member}=fixture('knight');
+  member.equipmentLocks=Object.fromEntries(SLOTS.map(slot=>[slot,slot!=='body']));
+  game.storage.gear=[];
+  const gear=(slot,rate)=>makeGear(game,'heavy_'+slot+'_t2',{rarity:'origin',effectSchema:AFFIX_V2,
+    affixContext:{designVersion:4},affixes:{'TYPE_RES:beast':rate},affixOrigins:{'TYPE_RES:beast':'common'}});
+  member.equip.head=gear('head',11);member.equip.arm=gear('arm',11);member.equip.body=gear('body',10);
+  const better=gear('body',13);game.storage.gear.push(better);
+  const score=scorer(member,[]);
+  assert.ok(score({'TYPE_RES:beast':35})>score({'TYPE_RES:beast':32}));
+  assert.equal(score({'TYPE_RES:beast':40}),score({'TYPE_RES:beast':50}));
+  equipRecommended(data,game,member,{targetStar:1});
+  assert.equal(member.equip.body.uid,better.uid);
+  // Existing historic fixtures still use their own registry caps.
+  for(const item of Object.values(member.equip).filter(Boolean))delete item.affixContext;
+  const legacy=scorer(member,[]);
+  assert.equal(legacy({'TYPE_RES:beast':20}),legacy({'TYPE_RES:beast':35}));
+});
