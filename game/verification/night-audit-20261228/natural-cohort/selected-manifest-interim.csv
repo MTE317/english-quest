@@ -48,3 +48,4 @@ combat-80-h,combat-discovery80-h,.8,shared-discovery,discovery-retry-decay8-.8-c
 natural-t-final,discovery-frontier-holdout-t,1,shared-discovery+final-objective,discovery-fresh100-discovery-frontier-holdout-t-map20-243-003606.tar.gz,,clear,232
 economy-90-e,economy-discovery90-e,.9,shared-discovery,economy-discovery90-e-trip274.tar.gz,,clear,0
 browser-70-f,browser-discovery70-f,.7,shared-discovery,browser-discovery70-f-final397.tar.gz,,battle-cap,0
+economy-80-e,economy-discovery80-e,.8,shared-discovery,economy-discovery80-e-trip399.tar.gz,,battle-cap,0

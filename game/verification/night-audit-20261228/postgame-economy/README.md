@@ -39,3 +39,6 @@ python earned-economic-summary.py /path/to/six-terminal-archives/*.tar.gz > earn
 node final-earned-upgrade-readiness.mjs /path/to/game-checkout /path/to/extracted/*.checkpoint.json > final-earned-upgrade-readiness-bcd.json
 ```
 Use only those six paths, not earlier snapshots or dependent forks. Quote affordability is individual, not simultaneous. Current engine source and cohort policy are pinned in archive metadata.
+
+## Updated 80%/90% e cohort (00:45 JST)
+The eight comparable terminal b/c/d/e cohorts are now in `cohort-summary-bcde.json`, `earned-economic-summary-bcde.json.gz`, `final-earned-upgrade-readiness-bcde.json`. Use their eight terminal archive paths in current natural-cohort manifest (checkpoint b5811b59d73c3862be8ac4143c6b67a579408c53). 80% 2/4 final clear, two caps (one undiscovered solved ★12 farm; one genuine attrition ★9 completed / ★10 entered). The latter reached 1,603 battles, 266 actual wipes, 13,905G, 40.61% gear retention overall, 51 of last 60 trips lost, zero individual next-tier stone-affordable upgrades. 90% 3/4 final clear, one undiscovered cap. All five actual final-clear endpoints have zero individually stone-ready next upgrades despite G; the two solved farm caps have ample reserves. This separates combat attrition and route-search cap; no blanket pricing or supply adjustment.

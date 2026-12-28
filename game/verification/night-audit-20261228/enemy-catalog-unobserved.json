@@ -1,0 +1,815 @@
+{
+  "map1_castle_lord": [
+    "黒冠の断罪"
+  ],
+  "m04_007": [
+    "骨盾の構え"
+  ],
+  "cave_bat": [
+    "洞鳴きの癒し",
+    "目くらましの羽音"
+  ],
+  "map1_valley_wisp": [
+    "風を縫う羽"
+  ],
+  "map19_regva": [
+    "紅蓮の大太刀"
+  ],
+  "map19_sein": [
+    "蒼天貫き"
+  ],
+  "map19_dolk": [
+    "破城の一打",
+    "金剛の守り"
+  ],
+  "glowmoss_sprite": [
+    "癒やしの光"
+  ],
+  "eq3_shadow_scout": [
+    "影縫いの矢"
+  ],
+  "wolf_pup": [
+    "牙の一撃"
+  ],
+  "map2_reservoir_varnaga": [
+    "追毒水牙"
+  ],
+  "map3_drowned_serag": [
+    "呪痕の刃"
+  ],
+  "map3_drowned_ossia": [
+    "沈骨の守り"
+  ],
+  "eq3_moon_guard": [
+    "月獣の加護"
+  ],
+  "map3_palace_pyra": [
+    "火弾の拡散"
+  ],
+  "map3_palace_vespa": [
+    "護王の突進"
+  ],
+  "map4_cloud_zeon": [
+    "星角の狙撃"
+  ],
+  "map4_sky_solfer": [
+    "日輪の一閃"
+  ],
+  "map5_auto_veklon": [
+    "攻撃同期"
+  ],
+  "map5_trans_voltis": [
+    "搬送レール射撃"
+  ],
+  "eq3_auto_ranger": [
+    "貫通矢"
+  ],
+  "map5_core_vohld": [
+    "侵蝕パルス・残滓"
+  ],
+  "map5_core_naxel": [
+    "中枢修復"
+  ],
+  "map7_verk": [
+    "飛び込み"
+  ],
+  "map7_solma": [
+    "菌殻の盾"
+  ],
+  "map7_kurga": [
+    "食い破り"
+  ],
+  "map9_albar": [
+    "恵みの上昇風"
+  ],
+  "map14_ignia": [
+    "焔天の大書"
+  ],
+  "map14_glacia": [
+    "氷の槌"
+  ],
+  "map18_zalvan": [
+    "黒冠の加護"
+  ],
+  "map18_dolve": [
+    "骨刃の嵐"
+  ],
+  "map19_valt": [
+    "薄刃の矢雨"
+  ],
+  "eq3_sun_bloom": [
+    "陽花の癒し"
+  ],
+  "map1_valley_greymane": [
+    "追い咬み"
+  ],
+  "map1_castle_wraith": [
+    "嘆き声"
+  ],
+  "fort_bandit": [
+    "足止めの槍"
+  ],
+  "owl_sage": [
+    "賢羽の癒やし"
+  ],
+  "map3_pearl_niad": [
+    "真珠の水輪"
+  ],
+  "map3_moon_nimbis": [
+    "月雷の拘束・拡散"
+  ],
+  "map3_trench_meruk": [
+    "深淵の囁き"
+  ],
+  "map3_trench_moray": [
+    "深海の追牙"
+  ],
+  "map4_ash_hound": [
+    "焦痕噛み"
+  ],
+  "iron_worm": [
+    "地中からの噛み砕き"
+  ],
+  "map4_melt_kryot": [
+    "冷却晶の壁"
+  ],
+  "eq3_star_fairy": [
+    "星の雫"
+  ],
+  "map5_auto_trixel": [
+    "自律精密射撃"
+  ],
+  "map5_auto_plating": [
+    "装甲介入"
+  ],
+  "map5_alloy_jargo": [
+    "合金壁"
+  ],
+  "eq3_lab_vine": [
+    "猛毒蔓棘"
+  ],
+  "eq3_sealed_golem": [
+    "禁衛の巨盾"
+  ],
+  "map5_null_zenrak": [
+    "異光の穿孔"
+  ],
+  "eq3_sealed_tree": [
+    "古樹の再生"
+  ],
+  "map6_lunak": [
+    "霜の息"
+  ],
+  "map6_fenri": [
+    "雪煙の氷粒"
+  ],
+  "map6_pilra": [
+    "霜粒の吐息"
+  ],
+  "map6_grade": [
+    "晶盾の護り"
+  ],
+  "map6_valg": [
+    "氷気の放射",
+    "氷鎧の結晶化"
+  ],
+  "map6_ardock": [
+    "凍盤の庇い"
+  ],
+  "map6_shurei": [
+    "氷柱の穿光"
+  ],
+  "map6_belgar": [
+    "岩砕きの掌打",
+    "白熊の冷気"
+  ],
+  "map6_gorad": [
+    "長柄の横薙ぎ"
+  ],
+  "map6_dargo": [
+    "岩鎚の返し"
+  ],
+  "map7_nemura": [
+    "夢傘の波紋"
+  ],
+  "map7_ratine": [
+    "芽吹きの嵐"
+  ],
+  "map7_meloa": [
+    "養分分け"
+  ],
+  "map7_figra": [
+    "糸塊落とし"
+  ],
+  "map7_zolte": [
+    "根の波"
+  ],
+  "map7_borma": [
+    "地走り"
+  ],
+  "map7_grao": [
+    "汚泥落とし"
+  ],
+  "map8_sarna": [
+    "夜の帳",
+    "虚ろな吐息"
+  ],
+  "map8_minel": [
+    "灯し直し",
+    "迷いの灯"
+  ],
+  "map8_krum": [
+    "斬り払い"
+  ],
+  "map8_noxa": [
+    "黒い残像"
+  ],
+  "map8_garem": [
+    "地盤震わせ",
+    "封印の光"
+  ],
+  "map8_orda": [
+    "石骸落とし"
+  ],
+  "map8_alphes": [
+    "落晶"
+  ],
+  "map9_rivan": [
+    "二刀渡り"
+  ],
+  "map9_nagua": [
+    "鳴り牙"
+  ],
+  "map9_varik": [
+    "牙の乱舞"
+  ],
+  "map9_levim": [
+    "潮刀の払い"
+  ],
+  "map9_ariela": [
+    "環潮の癒し"
+  ],
+  "map10_mirek": [
+    "影写し"
+  ],
+  "map10_mariam": [
+    "繋ぎ直す鏡"
+  ],
+  "map10_ristia": [
+    "交差する光",
+    "翼刃斬"
+  ],
+  "map10_luciam": [
+    "陽光の盾"
+  ],
+  "map10_noxiam": [
+    "月の氷槍",
+    "月蝕の審判"
+  ],
+  "map10_tiel": [
+    "癒やしの光冠"
+  ],
+  "map10_refia": [
+    "閃羽突き"
+  ],
+  "map10_selefa": [
+    "鳴り響く鈴"
+  ],
+  "map11_granne": [
+    "根の覆い"
+  ],
+  "map11_zelios": [
+    "玻膜の守り"
+  ],
+  "map11_carne": [
+    "養分の雫"
+  ],
+  "map11_borm": [
+    "熱水の弾け"
+  ],
+  "map12_torg": [
+    "岩砕き"
+  ],
+  "map12_zava": [
+    "乱れ斬り"
+  ],
+  "map12_phirant": [
+    "飛刃"
+  ],
+  "map12_rugos": [
+    "砂岩突き"
+  ],
+  "map13_merx": [
+    "時針の雨"
+  ],
+  "map13_orc": [
+    "時骸の乱斬"
+  ],
+  "map13_procros": [
+    "雷光の連槍"
+  ],
+  "map13_retrocros": [
+    "凍針打ち",
+    "逆時の盾"
+  ],
+  "map13_shelv": [
+    "亡鎧の守り"
+  ],
+  "map14_kalda": [
+    "光の筆跡"
+  ],
+  "map14_libna": [
+    "禁言の句"
+  ],
+  "map14_astel": [
+    "星の連字"
+  ],
+  "map14_erine": [
+    "癒やしの詩"
+  ],
+  "map14_orti": [
+    "雷の走り書き"
+  ],
+  "map14_lamias": [
+    "稲妻の刻印"
+  ],
+  "map15_borgas": [
+    "地錬の盾"
+  ],
+  "map15_barne": [
+    "火炎の牙"
+  ],
+  "map15_drem": [
+    "焔殻の火球"
+  ],
+  "map15_kaldan": [
+    "風切り羽"
+  ],
+  "map16_vern": [
+    "黒翼の波"
+  ],
+  "map16_valsia": [
+    "鱗の乱撃"
+  ],
+  "map17_gratia": [
+    "樹皮の盾撃"
+  ],
+  "map17_arcelis": [
+    "凍てつく霧",
+    "紋章の光"
+  ],
+  "map17_ilva": [
+    "命の湧水"
+  ],
+  "map17_boldor": [
+    "森踏み"
+  ],
+  "map17_yuric": [
+    "再生の花蜜"
+  ],
+  "map18_volmea": [
+    "深泥の障壁"
+  ],
+  "map19_gald": [
+    "連鎖放電"
+  ],
+  "map19_rovan": [
+    "重ね斬り",
+    "陣払い"
+  ],
+  "map19_grantze": [
+    "城壁の構え"
+  ],
+  "map19_serik": [
+    "二連投槍"
+  ],
+  "map19_zelva": [
+    "刃の旋風"
+  ],
+  "map20_zelnak": [
+    "異孔の波動"
+  ],
+  "map20_zephir": [
+    "惑星の残像"
+  ],
+  "map20_argna": [
+    "雷鳴の尾"
+  ],
+  "map20_lunea": [
+    "星粉の幕"
+  ],
+  "map1_bounty_oberon": [
+    "花の祝福"
+  ],
+  "map4_cloud_lumiel": [
+    "雲上の癒光"
+  ],
+  "map17_valk": [
+    "原牙の貫き"
+  ],
+  "m01_001": [
+    "追毒の牙"
+  ],
+  "map1_well_keeper": [
+    "井戸水はね",
+    "水脈の奔流"
+  ],
+  "map1_old_road_knight": [
+    "門砕き"
+  ],
+  "m01_006": [
+    "月のしずく"
+  ],
+  "map1_castle_mordred": [
+    "城門の断撃"
+  ],
+  "map2_reservoir_aquaguard": [
+    "水門の盾"
+  ],
+  "rock_troll": [
+    "岩腕振り下ろし"
+  ],
+  "map2_gate_sylvan": [
+    "生命の芽吹き"
+  ],
+  "map3_drowned_neval": [
+    "沈街の槍",
+    "牽制射"
+  ],
+  "map3_city_neris": [
+    "沈都の闇波"
+  ],
+  "map3_moon_aurea": [
+    "月光の祝福"
+  ],
+  "map3_palace_silex": [
+    "王宮の槍盾"
+  ],
+  "map3_palace_brass": [
+    "青銅の守護"
+  ],
+  "map3_palace_neptos": [
+    "海王の大津波",
+    "潮流弾"
+  ],
+  "map4_spring_lumi": [
+    "星花の露"
+  ],
+  "map4_spring_aster": [
+    "星泉の再生"
+  ],
+  "map4_canopy_caeloth": [
+    "天蓋の星嵐"
+  ],
+  "map4_den_ryuzan": [
+    "原竜の天変"
+  ],
+  "map5_foundry_castor": [
+    "鋳型シールド"
+  ],
+  "map5_tower_volkrax": [
+    "塔上の電磁射",
+    "牽制射"
+  ],
+  "map5_lab_zemorg": [
+    "侵蝕の裂爪"
+  ],
+  "map4_future_berio": [
+    "火弾の拡散"
+  ],
+  "map5_null_orthez": [
+    "封骸の破壊拳"
+  ],
+  "map5_null_azravel": [
+    "零界の刻印",
+    "零界の終焉"
+  ],
+  "map6_elvi": [
+    "白霜の飛礫"
+  ],
+  "map6_seiran": [
+    "吹雪の広がり"
+  ],
+  "map6_rivel": [
+    "氷冠の大旋回"
+  ],
+  "map6_golgas": [
+    "岩拳の大薙ぎ"
+  ],
+  "map6_lugna": [
+    "氷岩の防壁",
+    "盾縁の一撃"
+  ],
+  "map6_dorgan": [
+    "武王の旋回打",
+    "砕氷の震天撃"
+  ],
+  "map7_milne": [
+    "毒粉散らし"
+  ],
+  "map7_velgaza": [
+    "千針天衝",
+    "穿ち角"
+  ],
+  "map7_molzea": [
+    "圧縮水槌"
+  ],
+  "map8_salvan": [
+    "塩骸の葬列",
+    "霊廟の黒霧"
+  ],
+  "map8_morne": [
+    "泥の波"
+  ],
+  "map8_cavalry": [
+    "埋葬騎兵の守り",
+    "葬送突撃"
+  ],
+  "map8_terragal": [
+    "岩塩の嵐",
+    "石化の眼差し"
+  ],
+  "map9_lagoon": [
+    "水しぶき"
+  ],
+  "map9_merula": [
+    "しびれ触手"
+  ],
+  "map9_zephari": [
+    "長羽突き"
+  ],
+  "map9_aldo": [
+    "水槍",
+    "礁穿ちの突進"
+  ],
+  "map9_aqueris": [
+    "大海嘯",
+    "深潮の奔流",
+    "逆巻く潮"
+  ],
+  "map9_zald": [
+    "槍柱"
+  ],
+  "map9_spinor": [
+    "万槍貫き",
+    "槍の雨"
+  ],
+  "map10_glichet": [
+    "凍れる飛沫"
+  ],
+  "map10_negrad": [
+    "黒炎の雨"
+  ],
+  "map10_elphine": [
+    "天冠の光"
+  ],
+  "map10_fiora": [
+    "千刃の剣舞",
+    "幻鏡斬"
+  ],
+  "map10_seivan": [
+    "天地裂鏡斬"
+  ],
+  "map11_luvora": [
+    "怒涛の逆流"
+  ],
+  "map11_centra": [
+    "熱水の波",
+    "融合の業火"
+  ],
+  "map12_barava": [
+    "渦巻く咆哮"
+  ],
+  "map12_volca": [
+    "雷晶の守り"
+  ],
+  "map12_volnia": [
+    "雷雲"
+  ],
+  "map12_aerion": [
+    "天穹の大嵐"
+  ],
+  "map13_lexa": [
+    "歯車挟み"
+  ],
+  "map13_enros": [
+    "停止の波"
+  ],
+  "map13_alvi": [
+    "刻印雷"
+  ],
+  "map13_tonerio": [
+    "天空の雷獄"
+  ],
+  "map14_lumiard": [
+    "天光の咆哮"
+  ],
+  "map14_verna": [
+    "祭文の守り"
+  ],
+  "map14_garone": [
+    "抹消の雷砲",
+    "雷の掃射"
+  ],
+  "map14_eldris": [
+    "光の奔流"
+  ],
+  "map15_grana": [
+    "岩根崩し"
+  ],
+  "map15_carva": [
+    "鋼角乱舞"
+  ],
+  "map15_zorken": [
+    "大地の圧壊",
+    "岩盤の槍"
+  ],
+  "map15_axion": [
+    "高圧雷撃"
+  ],
+  "map15_verdona": [
+    "溶岩の角",
+    "灼熱の羽音",
+    "炉殻大噴火"
+  ],
+  "map16_balkran": [
+    "地殻の障壁",
+    "衛兵の盾撃"
+  ],
+  "map16_dolvan": [
+    "天墜の一撃"
+  ],
+  "map16_noctalis": [
+    "黒翼の嵐"
+  ],
+  "map16_regna": [
+    "連鎖雷"
+  ],
+  "map17_valgar": [
+    "大地砕き",
+    "獣王の鉄槌"
+  ],
+  "map17_ergo": [
+    "根の囲い"
+  ],
+  "map17_filga": [
+    "万年雪の嵐"
+  ],
+  "map17_ilmera": [
+    "巨根落とし",
+    "源樹の樹皮"
+  ],
+  "map17_arcelion": [
+    "生命の夜明け"
+  ],
+  "map18_elmuda": [
+    "冥府の大燈",
+    "消えゆく光"
+  ],
+  "map18_zolmadia": [
+    "滅界の黒刃"
+  ],
+  "map19_volde": [
+    "陣地防衛"
+  ],
+  "map20_avel": [
+    "千の幻影"
+  ],
+  "map20_arachno": [
+    "針の雨"
+  ],
+  "map20_nocte": [
+    "怯えの残響"
+  ],
+  "map20_ornesia": [
+    "天を裂く雷"
+  ],
+  "map20_elnagis": [
+    "星海の吐息"
+  ],
+  "map1_bounty_grimgar": [
+    "血牙の追い討ち"
+  ],
+  "map2_bounty_gald": [
+    "晶殻落とし"
+  ],
+  "thunderbird": [
+    "轟雷の翼"
+  ],
+  "map3_bounty_barl": [
+    "血潮の追牙"
+  ],
+  "map3_bounty_caelum": [
+    "潮翼の追い風"
+  ],
+  "map4_bounty_obsidurn": [
+    "黒晶地震"
+  ],
+  "map4_bounty_stellar": [
+    "星爪の祝光"
+  ],
+  "map5_bounty_asmod": [
+    "侵蝕の断罪",
+    "牽制の斬撃"
+  ],
+  "map6_valro": [
+    "凍牙の吐息",
+    "氷原の猛襲"
+  ],
+  "map6_guld": [
+    "凍嶺の風息"
+  ],
+  "map7_ragam": [
+    "角払い"
+  ],
+  "map7_faremia": [
+    "夢惑いの鱗粉",
+    "残像の風"
+  ],
+  "map8_forno": [
+    "亡者の行列"
+  ],
+  "map9_reivo": [
+    "荒波一刀"
+  ],
+  "map10_vilmi": [
+    "偽りの姿",
+    "千変万化"
+  ],
+  "map11_grave": [
+    "外殻の大波",
+    "大鋏の護り",
+    "甲殻の構え"
+  ],
+  "map11_gloria": [
+    "捕食花の大潮"
+  ],
+  "map12_baldona": [
+    "岩門の構え",
+    "巨像の護り"
+  ],
+  "map13_chronom": [
+    "連続放電"
+  ],
+  "map13_orvas": [
+    "乱れ斬り"
+  ],
+  "map14_lufelis": [
+    "守護の障壁"
+  ],
+  "map14_maldia": [
+    "重層結界"
+  ],
+  "map15_beligana": [
+    "灼印",
+    "焦土"
+  ],
+  "map16_gargano": [
+    "逆岩突進"
+  ],
+  "map17_alegria": [
+    "暁天の突進"
+  ],
+  "map17_fernard": [
+    "永霜の咆哮"
+  ],
+  "map18_rigva": [
+    "曠野断ち",
+    "死兵の進撃"
+  ],
+  "map19_galvis": [
+    "陣崩し"
+  ],
+  "map20_xenova": [
+    "星を呑む顎"
+  ],
+  "job_trial_v2_2": [
+    "牙の猛襲"
+  ],
+  "job_trial_v2_4": [
+    "王の再生",
+    "黒冠の障壁"
+  ],
+  "job_trial_v2_5": [
+    "星界の審判",
+    "星群",
+    "星辰の護り",
+    "終星"
+  ],
+  "champion_trial_v1_8": [
+    "再生の術"
+  ],
+  "champion_trial_v1_10": [
+    "激流の一撃"
+  ],
+  "champion_trial_v1_11": [
+    "崩流",
+    "破断撃",
+    "転じる一撃"
+  ],
+  "champion_trial_v1_12": [
+    "召滅波",
+    "崩流",
+    "最終防壁"
+  ]
+}

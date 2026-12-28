@@ -1,0 +1,31 @@
+{
+  "type": "summary",
+  "catalogIds": 698,
+  "sourceCoverage": 698,
+  "formations": 452,
+  "desired": 698,
+  "tested": 698,
+  "activeWithAnnouncedAction": 698,
+  "withoutAction": [],
+  "failed": 0,
+  "declaredNames": 2051,
+  "declaredObserved": 1744,
+  "observedNames": 1843,
+  "scope": "guard-only 6-round cap, legal source formations, no difficulty or all conditions claim",
+  "questions": 15491,
+  "announcedActionCount": 4872,
+  "blocked": 0,
+  "outcomes": {
+    "None": 448,
+    "lose": 4
+  },
+  "kindCounts": {
+    "fixed": 88,
+    "ordinary": 290,
+    "bounty": 45,
+    "rare": 12,
+    "arena": 17
+  },
+  "missingDeclaredNames": 307,
+  "missingMonsterIds": 253
+}

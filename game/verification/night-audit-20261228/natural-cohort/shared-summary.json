@@ -290,67 +290,67 @@
     },
     {
       "accuracy": 0.8,
-      "n_independent": 6,
+      "n_independent": 7,
       "map20_clear": 4,
-      "battle_censored": 2,
+      "battle_censored": 3,
       "regional12": 6,
-      "observed_clear_fraction": 0.6666666666666666,
+      "observed_clear_fraction": 0.5714285714285714,
       "wilson95_within_cap": [
-        0.29999331513839955,
-        0.9032285888942164
+        0.2504583645276634,
+        0.8417801447485258
       ],
       "observed_exposure": {
         "battles": {
-          "n": 6,
-          "median": 1522.0,
+          "n": 7,
+          "median": 1568.0,
           "min": 1166.0,
           "max": 1605.0
         },
         "questions": {
-          "n": 6,
-          "median": 23310.5,
+          "n": 7,
+          "median": 22502.0,
           "min": 16589.0,
           "max": 25526.0
         },
         "actual_wipe_true": {
-          "n": 6,
-          "median": 155.5,
+          "n": 7,
+          "median": 160.0,
           "min": 109.0,
-          "max": 166.0
+          "max": 266.0
         },
         "trips": {
-          "n": 6,
-          "median": 368.5,
+          "n": 7,
+          "median": 385.0,
           "min": 291.0,
           "max": 415.0
         },
         "end_level": {
-          "n": 6,
+          "n": 7,
           "median": 120.0,
-          "min": 119.0,
+          "min": 94.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 6,
-          "median": 4659687.5,
-          "min": 909040.0,
+          "n": 7,
+          "median": 2807565.0,
+          "min": 13905.0,
           "max": 11804730.0
         },
         "drawn_gear": {
-          "n": 6,
-          "median": 4031.5,
+          "n": 7,
+          "median": 3972.0,
           "min": 3142.0,
           "max": 4428.0
         },
         "banked_gear": {
-          "n": 6,
-          "median": 2685.5,
-          "min": 2273.0,
+          "n": 7,
+          "median": 2546.0,
+          "min": 1613.0,
           "max": 3240.0
         },
         "learning_mastered_current": {
-          "n": 6,
-          "median": 274.0,
+          "n": 7,
+          "median": 275.0,
           "min": 253.0,
           "max": 334.0
         }
@@ -423,11 +423,13 @@
         "economy-discovery80-c",
         "combat-discovery80-f",
         "economy-discovery80-d",
-        "combat-discovery80-h"
+        "combat-discovery80-h",
+        "economy-discovery80-e"
       ],
       "cap_series": [
         "economy-80-b",
-        "combat-80-h"
+        "combat-80-h",
+        "economy-80-e"
       ]
     },
     {
