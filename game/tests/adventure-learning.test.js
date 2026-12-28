@@ -62,6 +62,28 @@ test('未回答の初回表示も枠を使い、再表示・別タブで二重�
   assert.notEqual(returned.reason, REASON.NEW);
 });
 
+test('新規枠の保存失敗時は未記録の単語を表示せず、復旧後に同じ初回枠を一度だけ使用', () => {
+  const memory = new MemoryStorage();
+  const set = memory.setItem.bind(memory);
+  let block = true;
+  memory.setItem = (key, value) => {
+    if (block && key === LEARNING_KEY) throw Error('injected learning write failure');
+    set(key, value);
+  };
+  const store = new LearningStore(memory);
+  const picker = create(store);
+  const initial = picker.toState();
+  assert.throws(() => picker.next(), /学習記録を保存できませんでした/);
+  assert.deepEqual(picker.toState(), initial);
+  assert.equal(store.introducedCount(day), 0);
+  assert.equal(new LearningStore(memory).introducedCount(day), 0);
+  block = false;
+  const q = picker.next();
+  assert.equal(q.reason, REASON.NEW);
+  assert.equal(q.word.id, lex.wordsByStone.get('00')[0].id);
+  assert.equal(new LearningStore(memory).introducedCount(day), 1);
+});
+
 test('古いタブも上限到達を取り込み、新しい教材から上限を超えて出さない', () => {
   const memory = new MemoryStorage();
   const old = new LearningStore(memory), current = new LearningStore(memory);
