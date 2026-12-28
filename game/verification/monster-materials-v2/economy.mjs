@@ -12,7 +12,7 @@ import { actionOptions,nextTurn,prepareQuizAction,resolvePending,setPending } fr
 import { stackSellPrice } from '../../js/shop-selling.js';
 import { sellPrice } from '../../js/town.js?v=return-rank-1';
 import { matchesNeed } from '../legacy-town/material-needs.js';
-import { exchangeEssences,essenceExchangeLimit } from '../../js/essence-exchange.js';
+import { exchangeEssences,essenceExchangeLimit } from '../legacy-town/essence-exchange.js';
 import { recordStudy,drawStudyReward } from '../../js/study-journal.js';
 import { MemoryStorage,readJson,seededRng } from '../../tests/helpers.js';
 import { chooseAction } from '../../../sim/balance.mjs';

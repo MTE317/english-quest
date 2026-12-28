@@ -17,7 +17,7 @@
 
 新IDと旧IDは分離。旧在庫は消去・変換せず、旧等級の下限★を新等級へ対応させて全再付与に使用可能（旧I/II/III/IV→新I/II/IV/V相当）。旧同段階同士の系統交換は3対1、新旧間・旧等級の昇格は対象外。換算補償は別途判断。
 
-正本：[設定](../data/balance.json) の `loot_refresh.essenceRefresh`・[系統](../data/essences.json)・[敵別の系統](../data/monster_material_drops_v2.json)・[新等級](../game/js/essence-grades.js)・[交換](../game/js/essence-exchange.js)・[戦闘報酬](specs/drop-rewards.md)・[工房](specs/equipment-crafting.md)。
+正本：[設定](../data/balance.json) の `loot_refresh.essenceRefresh`・[系統](../data/essences.json)・[敵別の系統](../data/monster_material_drops_v2.json)・[新等級](../game/js/essence-grades.js)・[交換](../game/verification/legacy-town/essence-exchange.js)・[戦闘報酬](specs/drop-rewards.md)・[工房](specs/equipment-crafting.md)。
 
 ## 旧方式（互換・履歴）
 
@@ -31,6 +31,6 @@
 - 道具屋の「エッセンス交換」で、同種のエッセンス2個を同段階の別種1個へ交換する。元と先は異なる種類を選び、複数組の一括交換も可。段階は変えられない。通常素材5個からの変換は廃止。保存済みの通常素材やエッセンスは自動変換しない。
 - 入手したエッセンスは制作・調合に使う。装備の製作・再付与の候補を絞る効果は[工房の仕様](specs/equipment-crafting.md)を参照。調合の品・必要Lv・素材・完成数は [調合レシピ](../data/alchemy_recipes.csv) と [適用順](../game/js/individual-equipment.js#L237) が正本。道具は1種類10個まで。
 
-**正本**：[種類・段階・交換費](../data/essences.json) · [敵別ドロップ設定](../data/monster_material_drops_v2.json) · [交換処理](../game/js/essence-exchange.js)。
+**正本**：[種類・段階・交換費](../data/essences.json) · [敵別ドロップ設定](../data/monster_material_drops_v2.json) · [交換処理](../game/verification/legacy-town/essence-exchange.js)。
 
 旧5対1変換、受注・昇級用取り置き、旧調合と序盤素材の狙いは[導入当時の文書](https://github.com/MTE317/english-quest/blob/2ed3116c01b80bda36ebf897b0dbfc33b0a43c74/docs/essence-materials.md)に保存。新規プレイの手順には使わない。

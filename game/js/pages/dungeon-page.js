@@ -4,7 +4,7 @@ import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=town-step5-1';
 import { itemIcon } from '../ui/item-icons.js?v=material-detail-1';
 // 現行遠征：発見済み地点から出発 → 戦闘 → 踏破・発見結果 → 町へ
-import { loadGameData } from '../gamedata.js?v=town-step5-1';
+import { loadGameData } from '../gamedata.js?v=load-assets-step6-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';

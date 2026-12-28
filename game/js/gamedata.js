@@ -575,24 +575,38 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         if (!Number.isInteger(maxStar) || maxStar < 1 || (maxStar > 7 && maxStar !== 12)) throw Error('装備試遊の★指定が不正です');
         const keys = Array.from({length:Math.min(maxStar,7)-1}, (_, i) => `star${i+2}EquipmentTrial`);
         if (config.decorators === true) keys.push('cloakAccessoryTrial');
-        const cohorts = await Promise.all(keys.map(async key => {
+        const [cohorts, upperEquipment] = await Promise.all([Promise.all(keys.map(async key => {
           const {data: cohort} = await loadJson(EQUIPMENT_TRIAL_FILES[key]);
           if (!publicRelease && cohort.enabled !== true) throw Error(`${EQUIPMENT_TRIAL_FILES[key]} が試遊用に有効化されていません`);
           return [key, {...cohort, enabled: true}];
-        }));
-        const upperEquipment = maxStar === 12 ? (await loadJson('upper_equipment.json')).data : null;
+        })), maxStar === 12 ? loadJson('upper_equipment.json').then(file => file.data) : null]);
         return { introEquipmentTrial: {...config, enabled:true, publicRelease}, upperEquipment, ...Object.fromEntries(cohorts) };
       });
       const readMaster = async ([key, name]) => {
         const f = name.endsWith('.json') ? (await loadJson(name)).data : (await loadCsv(name)).rows;
         return [key, f];
       };
-      const core = Promise.all(Object.entries(FILES).filter(([key]) => key !== 'introEquipmentTrial' && key !== 'alchemyRecipes' && key !== 'jobMastery').map(readMaster));
-      // Arena masters are independent of the release switches and can load with core.
-      const [entries, trial, arena, champions] = await Promise.all([
-        core, intro, loadJson('arena_job_bosses_v2.json'), loadJson('arena_champions_v2.json'),
+      const masters = new Map(Object.entries(FILES)
+        .filter(([key]) => key !== 'introEquipmentTrial' && key !== 'alchemyRecipes' && key !== 'jobMastery')
+        .map(entry => [entry[0], readMaster(entry)]));
+      // MAP5 の存在確認後、他の大きなマスターの完了を待たず現行世界の依存表を取得する。
+      const world = masters.get('worldMap5').then(async ([, map5]) => {
+        if (!map5) return {};
+        const redesign = await loadOptional('world_enemy_redesign.json');
+        if (!redesign) return {};
+        const [star1, crafting, drops] = await Promise.all([
+          loadOptional('world_star1_encounters.json'), loadJson('map1_crafting.json'),
+          loadJson('monster_material_drops_v2.json'),
+        ]);
+        return {worldEnemyRedesign: redesign.data, worldStar1Encounters: star1?.data,
+          map1Crafting: crafting.data, monsterMaterialDrops: drops.data};
+      });
+      // All failures, including the independent world branch, are observed by the same Promise.all.
+      const [entries, trial, arena, champions, worldMasters] = await Promise.all([
+        Promise.all(masters.values()), intro, loadJson('arena_job_bosses_v2.json'),
+        loadJson('arena_champions_v2.json'), world,
       ]);
-      const raw = { ...Object.fromEntries(entries), ...trial };
+      const raw = { ...Object.fromEntries(entries), ...trial, ...worldMasters };
       // Ver.15の全50職公開を境に、旧技能・旧AP返還・旧調整マスターを切り離す。
       // 旧版の試遊設定だけ明示的に旧マスターを使い、現行公開版は欠損時に失敗させる。
       raw.currentSkillCatalogOnly = !legacySkillFixtures && raw.warriorSkillRefresh?.publish === true;
@@ -610,19 +624,6 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         Object.entries(LEGACY_CALENDAR_FILES).map(readMaster))));
       if (raw.introEquipmentTrial.publicRelease) {
         raw.balance = {...raw.balance, equipment_weight: {...raw.balance.equipment_weight, enabled:true}};
-      }
-      if (raw.worldMap5) {
-        const world = await loadOptional('world_enemy_redesign.json');
-        if (world) {
-          raw.worldEnemyRedesign = world.data;
-          const [star1, crafting, drops] = await Promise.all([
-            loadOptional('world_star1_encounters.json'), loadJson('map1_crafting.json'),
-            loadJson('monster_material_drops_v2.json'),
-          ]);
-          raw.worldStar1Encounters = star1?.data;
-          raw.map1Crafting = crafting.data;
-          raw.monsterMaterialDrops = drops.data;
-        }
       }
       // The browser selects the release profile. Direct buildGameData callers can replay
       // historical configurations or explicitly opt in to test the replacement rules.

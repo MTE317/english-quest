@@ -13,7 +13,7 @@ import {STONE_V3,stoneEquipmentKind} from '../js/adventure-stones-v3.js';
 import {dropRefreshNamed,dropRefreshPool} from '../js/drop-refresh.js';
 import {affixV4Candidates} from '../js/affix-design-v4.js';
 import {craftAccess} from '../js/craft-access.js';
-import {exchangeMixedEssences,exchangeEssences} from '../js/essence-exchange.js';
+import {exchangeMixedEssences,exchangeEssences} from '../verification/legacy-town/essence-exchange.js';
 const d=await loadLiveData({materialCleanup:true,materialEconomyA:false}),nodes=d.worldRoutes.nodes, fresh=()=>createNewGame(d,defaultPartySpecs(d));
 const config=JSON.parse(readFileSync(new URL('../../data/study_rewards.json',import.meta.url)));
 test('公開素材156種のみ、未知旧在庫・旧セーブ・廃止済み交換・製作を拒否',()=>{

@@ -6,7 +6,7 @@ import { availableAp } from '../ap.js?v=step9-save-1';
 import { baseStat, STAT_LABEL } from '../character.js?v=battle-step3-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=town-step5-1';
+import { loadGameData } from '../gamedata.js?v=load-assets-step6-1';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
 import { normalizeSessionGame } from '../game-state.js?v=town-step5-1';
 import { seededRng } from '../dungeon.js?v=town-step5-1';

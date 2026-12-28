@@ -5,7 +5,7 @@ import {loadRaw} from '../verification/monster-materials-v2/supply.mjs';
 import {readJson} from './helpers.js';
 import {essenceGradeId,refreshedEssenceWeight,studyEssenceWeights} from '../js/essence-grades.js';
 import {rollDropRefreshMaterials,dropRefreshMaterialCandidates,refreshBattlePowder} from '../js/drop-refresh-materials.js';
-import {exchangeEssences} from '../js/essence-exchange.js';
+import {exchangeEssences} from '../verification/legacy-town/essence-exchange.js';
 import {effectiveAlchemyRecipe} from '../js/individual-equipment.js';
 import {rollBattleLoot} from '../js/loot.js';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';

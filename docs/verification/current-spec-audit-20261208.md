@@ -9,7 +9,7 @@
 | 領域 | 正本と照合した実装 | 更新の根拠 |
 | --- | --- | --- |
 | 装備・工房 | [工房画面](../../game/js/ui/facility-view.js)→[公開判定と素材上書き](../../game/js/craft-access.js)→[支払いと制作](../../game/js/workshop.js)、[付与・引きの評価](../../game/js/affix-rulebook-v2.js) | #349 防具世代1、#398/#400 6枠評価、#402 旧固有の表示、#403 固定効果/HP・MP、#408/#410 解放条件廃止、#412 現行素材 |
-| 敵・経済 | [報酬分岐](../../game/js/loot.js)→[敵別5枠](../../game/js/monster-material-drops.js)、[交換](../../game/js/essence-exchange.js)、[売価と工房費](../../data/balance.json)の `equipment_economy` | #359 銀行と売値、#360 費用、#411 設計と #412 実装、[材料と製作のテスト](../../game/tests/monster-materials-v2.test.js) |
+| 敵・経済 | [報酬分岐](../../game/js/loot.js)→[敵別5枠](../../game/js/monster-material-drops.js)、[交換](../../game/verification/legacy-town/essence-exchange.js)、[売価と工房費](../../data/balance.json)の `equipment_economy` | #359 銀行と売値、#360 費用、#411 設計と #412 実装、[材料と製作のテスト](../../game/tests/monster-materials-v2.test.js) |
 | 戦闘・育成 | [攻撃力・武技力などの算出](../../game/js/character.js)、[戦闘設定](../../data/combat_rules.json)、[神殿から呼ぶ転職](../../game/js/growth.js) | #306 DEX世代1、#320 熟練度廃止、#356 初回転職、#360 解放ランク別料金、#373/#382 技能、#384 武器基礎値 |
 | 冒険・学習 | [出発・戦闘・到着](../../game/js/pages/dungeon-page.js)、[名声](../../game/js/guild-points.js)、[学習日誌画面](../../game/js/pages/study-page.js)、[出題](../../game/js/picker.js)・[復習](../../game/js/srs.js) | #308 学習日誌、#328 単語復習、#330 名声、#357 出発一覧、#370 敵編成、#381 画面上の難度表示 |
 
