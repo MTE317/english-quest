@@ -73,18 +73,36 @@ test('MAP1は3本同時発見、元以外では抽選せず、発見済みは二
   modelClear(g,'02',()=>.39);
   assert.ok(g.worldJourney.seen.includes('03'));
 });
-test('MAP17の50%は独立判定。0件も許可し、同一接続を5回以上外しても自動解放しない',()=>{
+test('MAP17の50%は独立判定、メインのみ失敗ごとに+10pt、6回目確定',()=>{
   const g=minimal();g.worldJourney.stones.push('map_stone_17');g.worldJourney.seen.push('106');
-  for(let i=0;i<9;i++)assert.deepEqual(modelClear(g,'106',()=>.99).worldDiscoveries,[]);
+  for(let i=0;i<5;i++){
+    assert.deepEqual(modelClear(g,'106',()=>.99).worldDiscoveries,[]);
+    assert.equal(g.worldJourney.discoveryMisses['106:107'],i+1);
+    assert.equal(g.worldJourney.discoveryMisses['106:108'],i+1);
+    assert.equal(g.worldJourney.discoveryMisses['106:109'],undefined);
+    assert.equal(discoveryCandidates(data,g,byKey.get('106'),{bossDefeated:true}).find(c=>c.target?.key==='107').rate,60+i*10);
+  }
+  const r=modelClear(g,'106',()=>.99);
+  assert.deepEqual(new Set(r.worldDiscoveries.map(x=>x.key)),new Set(['107','108']));
+  assert.deepEqual(g.worldJourney.discoveryMisses,{});
   assert.equal(discoveryStatus(data,g,byKey.get('106')),'未発見の道あり');
-  const draws=[.49,.5,.99];
-  const r=modelClear(g,'106',()=>draws.shift());
-  assert.equal(r.worldDiscoveries.length,1);
-  assert.ok(['107','108'].includes(r.worldDiscoveries[0].key));
-  const found=r.worldDiscoveries[0].key;
-  modelClear(g,'106',()=>0);
-  assert.ok(g.worldJourney.seen.includes('107')&&g.worldJourney.seen.includes('108')&&g.worldJourney.seen.includes('109'));
-  assert.equal(g.worldJourney.seen.filter(k=>k===found).length,1);
+  assert.equal(discoveryCandidates(data,g,byKey.get('106'),{bossDefeated:true})[0].rate,25);
+  modelClear(g,'106',()=>0);assert.ok(g.worldJourney.seen.includes('109'));
+});
+test('ダンジョン探索+30ptは該当遠征の条件達成済みの接続だけに適用し、メイン救済と加算する',()=>{
+  const g=minimal();g.worldJourney.stones.push('map_stone_17');g.worldJourney.seen.push('106');
+  const n=byKey.get('106');
+  modelClear(g,'106',()=>.99);
+  const r={dungeonId:n.id,worldDiscoveryVersion:1,cleared:true,state:'cleared',bossDefeated:true,
+    affixDesignVersion:4,adventureSiteV4:n.id,adventureEffectsV4:[{key:'discovery'}]};
+  const draws=[.89,.90,.54];
+  discoverAfterClear(data,g,r,()=>draws.shift());
+  assert.deepEqual(new Set(r.worldDiscoveries.map(x=>x.key)),new Set(['107','109']));
+  assert.equal(g.worldJourney.discoveryMisses['106:108'],2);
+  const before=structuredClone(g);discoverAfterClear(data,g,r,()=>{throw Error('二重精算');});assert.deepEqual(g,before);
+  const next={...r,adventureSiteV4:'elsewhere'};delete next.worldDiscoveries;
+  discoverAfterClear(data,g,next,()=>.75);assert.deepEqual(next.worldDiscoveries,[]);
+  assert.equal(g.worldJourney.discoveryMisses['106:108'],3);
 });
 test('特殊★差のサブ・隠しは別地点の踏破で自動解放せず元地点を再踏破。最終ボス条件も維持',()=>{
   const g=minimal();

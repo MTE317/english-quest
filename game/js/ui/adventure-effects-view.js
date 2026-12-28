@@ -6,17 +6,17 @@ import { ADVENTURE_DESIGN_V4 as design } from '../adventure-design-v4-data.js';
 import { AFFIX_V4_GROUP_NAMES, V4_THEME_NAMES, affixV4Candidates, dungeonProfileV4 } from '../affix-design-v4.js';
 import { adventureContextV4, adventureRequirementsV4, quoteAdventureEffectsV4, adventureSearchMatches,
   adventureSearchMultiplier, ADVENTURE_SLOTS_V4, ADVENTURE_COMBAT_KEYS_V4 } from '../adventure-effects-v4.js';
-import { incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=d-route-1';
+import { incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=exploration-1';
 import { effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { DUNGEON_LOOT_CATEGORIES as categories } from '../dungeon-loot-profile.js';
 import { materialIcon, spriteIcon } from './item-icons.js?v=material-icons-a-1';
 
 const labels={precise:'装備探索',enchant:'エンチャント指定',rarity:'レアリティ上昇',
-  bounty:'賞金首探索',offense:'攻勢',
+  monster:'魔物探索',discovery:'ダンジョン探索',bounty:'賞金首探索',offense:'攻勢',
   element_guard:'属性結界',status_guard:'状態異常結界'};
 const effectGroups = [
   { name: '報酬', tone: 'loot', keys: ['precise', 'enchant', 'rarity'] },
-  { name: '探索', tone: 'search', keys: ['bounty'] },
+  { name: '探索', tone: 'search', keys: ['monster','discovery','bounty'] },
   { name: '戦闘', tone: 'combat', keys: ADVENTURE_COMBAT_KEYS_V4 },
 ];
 // In the current material economy each effect uses one of the approved shared material families.
@@ -52,7 +52,7 @@ function detail(ctx,e,showDuration=true){
     const matched=dungeonProfileV4(ctx.siteId)?.theme===design.families[design.targets[e.target].family].theme;
     return '最初の付与枠 '+(e.stone||e.stoneId?Math.round(100*stoneFocusChance(stoneGrade(e.stone??e.stoneId),matched))+'%':(matched?'40／60／80%':'30／50／70%'))+'（対象装備のみ）';
   }
-  const value = ({rarity:'共通装備のエピック以上 '+(e.stone||e.stoneId?STONE_V3.boost[stoneGrade(e.stone??e.stoneId)].slice(3).reduce((a,b)=>a+b,0)+'%':'25／38／50%')+'・踏破済み限定',bounty:'遭遇率 +70pt ／ 上限80%',offense:e.target==='weakness'?'弱点 +20%':'ダメージ +15%',
+  const value = ({rarity:'共通装備のエピック以上 '+(e.stone||e.stoneId?STONE_V3.boost[stoneGrade(e.stone??e.stoneId)].slice(3).reduce((a,b)=>a+b,0)+'%':'25／38／50%')+'・踏破済み限定',monster:'未遭遇の編成 ×5・未討伐 ×3',discovery:'踏破時の発見率 +30pt ／ 上限100%',bounty:'遭遇率 +70pt ／ 上限80%',offense:e.target==='weakness'?'弱点 +20%':'ダメージ +15%',
     element_guard:'耐性 +30pt',status_guard:'耐性 +40pt'})[e.key];
   return showDuration && ADVENTURE_COMBAT_KEYS_V4.includes(e.key) ? `${value}・3戦` : value;
 }
@@ -61,7 +61,7 @@ function effectInfo(data, ctx, entry, state, action = '') {
   const target = entry?.target === undefined ? '' : targetLabel(data, entry.key, entry.target);
   return [
     el('span', { class: 'adventure-v4-icon', 'data-tone': group?.tone, 'aria-hidden': 'true' },
-      entry ? spriteIcon(materialEffectSprites[entry.key]) : '+'),
+      entry ? (entry.key==='monster'?'🐾':entry.key==='discovery'?'🧭':spriteIcon(materialEffectSprites[entry.key])) : '+'),
     el('span', { class: 'adventure-v4-copy' },
       el('strong', {}, entry ? labels[entry.key] : '空き枠', target ? el('span', {class:'adventure-v4-target'}, ` ／ ${target}`) : null),
       entry && state?.tone !== 'inactive' ? el('small', {}, detail(ctx, entry, state?.tone !== 'active')) : null),
@@ -183,7 +183,7 @@ export function departureAdventureV4(data,session,node,state,onChange){
   const panel=el('section',{class:'ex-box ex-stack adventure-v4','aria-label':'冒険追加効果'},
     el('div',{class:'ex-title'},el('h3',{},el('span',{class:'ex-burner','aria-hidden':'true'}),'冒険追加効果',
       el('small',{class:'adventure-v4-count'},`${entries.length} / ${ADVENTURE_SLOTS_V4.length}`)),
-      last?.length?button('前回の設定',()=>{state.adventureSelection=structuredClone(last);onChange();},{class:'ex-link',disabled:session.readOnly}):null),
+      last?.length?button('前回の設定',()=>{state.adventureSelection=structuredClone(last).filter(e=>e.key!=='monster'||ctx.hasMonster).filter(e=>e.key!=='discovery'||ctx.hasDiscovery);onChange();},{class:'ex-link',disabled:session.readOnly}):null),
     el('div',{class:'adventure-v4-slots'},ADVENTURE_SLOTS_V4.map((_,i)=>{
       const entry = entries[i];
       const kind = effectGroups.find(({keys})=>keys.includes(entry?.key));

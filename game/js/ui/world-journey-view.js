@@ -2,7 +2,7 @@ import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=d-route-1';
-import { discoveryStatus } from '../world-discovery.js?v=d-route-1';
+import { discoveryStatus } from '../world-discovery.js?v=exploration-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);

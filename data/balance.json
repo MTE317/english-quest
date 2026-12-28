@@ -26,6 +26,8 @@
     ],
     "sub": 40,
     "hidden": 25,
+    "mainMissBonus": 10,
+    "explorationBonus": 30,
     "kindByKey": {
       "01": "main",
       "02": "main",

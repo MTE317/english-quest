@@ -1,3 +1,5 @@
+import { EXPLORATION_FEES, hasExplorationMonsters } from './exploration-effects.js';
+import { hasDiscoveryBoost } from './world-discovery.js?v=exploration-1';
 import { materialAActive, jewelPayment } from './material-economy-a.js';
 import { materialCleanupActive } from "./material-cleanup.js";
 // V4 direct-expedition payment engine. The caller must commit the returned state
@@ -12,7 +14,7 @@ import { affixV4Candidates } from './affix-design-v4.js';
 const price = Object.freeze({
   search:[180,700,2200,7500], precise:[250,1200,3900,14000],
   enchant:[150,650,2000,7500], rarity:[200,800,2500,8500],
-  bounty:[150,500,1500,6500], monster:[130,300,700,2200],
+  bounty:[150,500,1500,6500], monster:[130,300,700,2200], discovery:[0,0,0,0],
   essence_gain:[130,420,1400,4800], offense:[160,500,1700,6500],
   element_guard:[150,400,1250,4500], status_guard:[180,500,1500,5000],
 });
@@ -29,6 +31,7 @@ export function adventureContextV4(data,game,siteId) {
   need(node,'遠征先が存在しません。');
   const pool=dropRefreshPool(data,node.rank).flatMap(row=>row.defs.map(def=>({category:row.category,kind:row.kind,def})));
   return {star:node.rank,siteId,pool,stoneV3:stoneV3Active(data),materialCleanup:materialCleanupActive(data),materialEconomyA:materialAActive(data),cleared:(game.cleared?.[siteId]??0)>0,
+    hasMonster:materialAActive(data)&&hasExplorationMonsters(data,game,siteId), hasDiscovery:materialAActive(data)&&hasDiscoveryBoost(data,game,node),
     hasBounty:!node.bounties||node.bounties.length>0};
 }
 export function adventureBand(star) {
@@ -84,7 +87,7 @@ function validateSearch(entry,rows,v3=false) {
 }
 
 function normalizedSelection(selection,context) {
-  const {star,siteId,pool,cleared=false,hasBounty=false,stoneV3=false,materialCleanup=false,materialEconomyA=false}=context;
+  const {star,siteId,pool,cleared=false,hasBounty=false,hasMonster=false,hasDiscovery=false,stoneV3=false,materialCleanup=false,materialEconomyA=false}=context;
   const band=adventureBand(star);
   need(design.sites[siteId]?.[0]===star,'遠征先が不正です。');
   need(Array.isArray(pool)&&pool.length>0,'共通装備候補がありません。');
@@ -94,10 +97,11 @@ function normalizedSelection(selection,context) {
     need(entry&&own(price,entry.key),'冒険追加効果が不正です。');
     const {key,essence}=entry;
     if(materialCleanup)need(key!=='essence_gain'&&essence===undefined,'廃止された冒険追加効果・素材です。');
-    if(materialEconomyA)need(key!=='monster','廃止された冒険追加効果です。');
+    if(key==='discovery')need(materialEconomyA&&hasDiscovery,'この地点には発見率を上げられる道がありません。');
+    if(materialEconomyA&&key==='monster')need(hasMonster,'この地点には未遭遇・未討伐の対象がいません。');
     const target=entry.target&&typeof entry.target==='object'?{category:entry.target.category,
       ...(entry.target.kind===undefined?{}:{kind:entry.target.kind}),...(entry.target.part===undefined?{}:{part:entry.target.part})}:entry.target;
-    if(['rarity','bounty','monster','essence_gain'].includes(key))need(target===undefined,'この効果に対象指定はありません。');
+    if(['rarity','bounty','monster','discovery','essence_gain'].includes(key))need(target===undefined,'この効果に対象指定はありません。');
     const exclusive=['search','precise'].includes(key)?'search':(['element_guard','status_guard'].includes(key)?key+':'+target:key);
     need(!unique.has(exclusive),'同じ冒険追加効果を重複して選択できません。');unique.add(exclusive);
     let options=[],mana=1,crystal=0;
@@ -120,10 +124,11 @@ function normalizedSelection(selection,context) {
       need(essence===undefined,'専用素材を使用してください。');options=[];mana=0;crystal=0;
     }else need(entry.stone===undefined,'この効果は専用素材を使用できません。');
     const jewel=materialEconomyA&&['offense','element_guard','status_guard','bounty'].includes(key)?jewelPayment(star,key,target):null;
-    if(jewel)mana=0;
+    const exploration=materialEconomyA&&own(EXPLORATION_FEES,key);
+    if(jewel||exploration)mana=0;
     if(essence!==undefined)need(options.includes(essence),'この効果には指定素材を使えません。');
     result.push({key,...(target===undefined?{}:{target}),options:essence===undefined?options:[essence],
-      ...(essence===undefined?{}:{essence}),gold:jewel?jewel.gold:stones?stoneEffectCost(star,key,target?.kind):price[key][band],mana,crystal,...(jewel?{jewel}:{}),...(stones?{stones}:{})});
+      ...(essence===undefined?{}:{essence}),gold:exploration?EXPLORATION_FEES[key][star-1]:jewel?jewel.gold:stones?stoneEffectCost(star,key,target?.kind):price[key][band],mana,crystal,...(jewel?{jewel}:{}),...(stones?{stones}:{})});
   }
   const search=result.find(e=>e.key==='search'||e.key==='precise');
   const enchant=result.find(e=>e.key==='enchant');

@@ -1,3 +1,4 @@
+import { explorationPatternWeight } from './exploration-effects.js';
 import { monsterLurePatternWeight } from './alchemy-v2.js?v=step9-save-1';
 export function drawWeighted(entries, rng, weight) {
   if (!entries.length) throw new Error('有効な敵編成がありません');
@@ -19,5 +20,5 @@ export function distinguishNames(enemies) {
 
 export function chooseAuthoredFormation(formation,rng,data,monsterLure) {
   const count=Number(drawWeighted(Object.entries(formation.counts),rng,([,weight])=>weight)[0]);
-  return drawWeighted(formation.patterns.filter(p=>p.count===count),rng,p=>p.weight*(monsterLure?monsterLurePatternWeight(data,monsterLure,p):1));
+  return drawWeighted(formation.patterns.filter(p=>p.count===count),rng,p=>p.weight*(monsterLure?(data.materialCleanupVersion===2?explorationPatternWeight(data,monsterLure,p):monsterLurePatternWeight(data,monsterLure,p)):1));
 }
