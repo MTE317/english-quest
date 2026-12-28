@@ -1,8 +1,8 @@
-import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=exploration-3';
+import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=material-detail-1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=battle-step3-1';
-import { itemIcon } from '../ui/item-icons.js?v=material-icons-a-1';
+import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=material-detail-1';
+import { itemIcon } from '../ui/item-icons.js?v=material-detail-1';
 // 現行遠征：発見済み地点から出発 → 戦闘 → 踏破・発見結果 → 町へ
 import { loadGameData } from '../gamedata.js?v=exploration-3';
 import { loadJson } from '../data.js?v=skill-growth-2';
@@ -19,8 +19,8 @@ import {
 } from '../dungeon.js?v=exploration-3';
 import { backpackSummary } from '../loot.js?v=battle-step3-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=battle-step3-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-step3-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=battle-step3-1';
+import { createBattleView } from '../ui/battle-view.js?v=material-detail-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=material-detail-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=battle-step3-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';

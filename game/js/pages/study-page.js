@@ -1,5 +1,6 @@
+import { luckStone } from '../adventure-stones-v3.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=material-icons-a-1';
+import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=material-detail-1';
 import { loadGameData } from '../gamedata.js?v=exploration-3';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
@@ -111,12 +112,13 @@ function rewardPanel(status) {
           return `${reward.name} ×${reward.count}を獲得しました。`;
         }, () => {}, () => showReward(reward));
       },
-    }, el('strong', {}, label), el('small', {}, studyMaterialRange(data,table,kind)), el('span', {}, '1回引く')))),
+    }, el('strong', {}, kind==='luck'?spriteIcon('star-luck-crystal'):null,label), el('small', {}, studyMaterialRange(data,table,kind)), el('span', {}, '1回引く')))),
     el('details', {}, el('summary', {}, '抽選確率を見る'),
       el('p',{},'ゴールド：報酬★の基準収入の10%。星運の魔晶石は1個。'),
-      el('p',{},'星運の魔晶石：'+studyGradeWeights(rank,'luck').map((w,i)=>['下級','中級','上級'][i]+' '+w+'%').join(' ／ '))),
+      el('p',{},'星運の魔晶石：',studyGradeWeights(rank,'luck').map((w,i)=>el('span',{},i?' ／ ':null,materialIcon(luckStone(i)),['下級','中級','上級'][i]+' '+w+'%')))),
     journalOf(session.game).draws.length ? el('details', {}, el('summary', {}, '最近の獲得素材'),
       journalOf(session.game).draws.slice(-10).reverse().map(row => el('p', { class: 'small' },
+        data.materials.has(row.id)?materialIcon(data.materials.get(row.id),row.id):null,
         `${new Date(row.at).toLocaleString('ja-JP')} ／ ${row.name} ×${row.count}（${studyRewardLabel(row.rank)}・${row.tier}）`))) : null);
 }
 function historyPanel(entries) {

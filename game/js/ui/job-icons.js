@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { weaponIcon } from './weapon-icons.js?v=material-icons-a-1';
+import { weaponIcon } from './weapon-icons.js?v=material-detail-1';
 
 // 承認済みB案。ジョブIDと個別の背景透過PNGを対応させる。
 const jobIds = new Set([

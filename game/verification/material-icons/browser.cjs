@@ -10,6 +10,7 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
   const {SAVE_KEY} = await import('../../js/storage.js');
   const {recordStudy} = await import('../../js/study-journal.js');
   const {materialIconKey,MATERIAL_SPRITES} = await import('../../js/ui/item-icons.js');
+  const {equipStone,imprintStone,luckStone}=await import('../../js/adventure-stones-v3.js');
   const data=await loadLiveData(),g=createNewGame(data,defaultPartySpecs(data));
   for(const k of data.materials.keys())g.storage.materials[k]=10;
   const config=readJson('study_rewards.json');
@@ -38,11 +39,11 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
             render:css.imageRendering,position:css.backgroundPosition,sizeBg:css.backgroundSize};
         });
         assert.match(sprite.url,/material-icons\.png/);
-        assert.deepEqual(sprite.dimensions,[160,32]);
+        assert.deepEqual(sprite.dimensions,[320,288]);
         assert.deepEqual(sprite.size,['32px','32px']);
         assert.equal(sprite.render,'pixelated');
-        assert.equal(sprite.sizeBg,'160px 32px');
-        assert.equal(sprite.position,(-32*MATERIAL_SPRITES.indexOf(key))+'px 0px');
+        assert.equal(sprite.sizeBg,'320px 288px');
+        assert.equal(sprite.position,(-32*(MATERIAL_SPRITES.indexOf(key)%10))+'px '+(-32*Math.floor(MATERIAL_SPRITES.indexOf(key)/10))+'px');
       };
       await page.goto(base+'/game/index.html?facility=guild&tab=habitat');
       const area=page.getByRole('region',{name:'ダンジョン情報'});
@@ -56,17 +57,22 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
         await loaded(section.locator('h6 [data-item-icon="'+key+'"]'),key);
         for(const row of await rows.all()){
           assert.equal(await row.locator('[data-item-icon]').count(),1);
-          await loaded(row.locator('[data-item-icon="'+key+'"]'),key);
+          const family=await row.getAttribute('data-material-family');
+          const specific=materialIconKey(label==='装備魔石'?equipStone(family):imprintStone(family,0));
+          await loaded(row.locator('[data-item-icon="'+specific+'"]'),specific);
         }
       }
-      for(const key of MATERIAL_SPRITES.slice(2,4))await loaded(group.locator('[data-item-icon="'+key+'"]'),key);
+      const jewel=group.locator('.site-material-extra[data-material-id]');
+      const jewelKey=materialIconKey(await jewel.getAttribute('data-material-id'));
+      await loaded(jewel.locator('[data-item-icon]'),jewelKey);
+      await loaded(group.locator('[data-item-icon="star-luck-crystal"]'),'star-luck-crystal');
       assert.equal(await group.locator('img').count(),0);
       await noOverflow();
       await page.goto(base+'/game/party.html?tab=storage');
       const inventory=page.getByRole('group',{name:'所持品一覧'});
       await inventory.waitFor();
       const search=page.getByRole('searchbox',{name:'名前検索'});
-      for(const key of MATERIAL_SPRITES){
+      for(const key of [equipStone('sword'),equipStone('bow'),materialIconKey(imprintStone('warrior',0)),'adventure_jewel_off_physical','adventure_jewel_ward_fire',...Array.from({length:3},(_,i)=>luckStone(i)),'enhancement-stone']){
         const [id,def]=[...data.materials].find(([id,def])=>materialIconKey(def,id)===key);
         await search.fill(def.name);
         await loaded(inventory.locator('[data-item-icon="'+key+'"]').first(),key);
@@ -74,10 +80,29 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
       }
       await page.goto(base+'/game/study.html?tab=gacha');
       await page.locator('#study-gacha-luck').click();
-      await loaded(page.getByRole('dialog').locator('[data-item-icon="star-luck-crystal"]'),'star-luck-crystal');
+      const draw=page.getByRole('dialog').locator('[data-item-icon^="star_luck_"]');
+      await draw.waitFor();
+      const drawKey=await draw.getAttribute('data-item-icon');
+      assert.ok([luckStone(0),luckStone(1),luckStone(2)].includes(drawKey));
+      await loaded(draw,drawKey);
+      await noOverflow();
+      await page.goto(base+'/game/dungeon.html');
+      await page.getByRole('button',{name:/川沿いの草原/}).click();
+      await page.getByRole('button',{name:'追加効果 枠1 空き枠に追加',exact:true}).click();
+      await page.getByLabel('追加効果の種類').selectOption('precise');
+      await page.getByLabel('対象',{exact:true}).selectOption({label:'武器・剣'});
+      const dialog=page.getByRole('dialog',{name:'追加効果の選択'});
+      await dialog.locator('.adventure-v4-row [data-item-icon="equipment_stone_sword"]').waitFor();
+      await page.getByLabel('追加効果の種類').selectOption('element_guard');
+      await page.getByLabel('対象',{exact:true}).selectOption({label:'炎'});
+      await dialog.locator('.adventure-v4-row [data-item-icon="adventure_jewel_ward_fire"]').waitFor();
+      await page.getByLabel('対象',{exact:true}).selectOption({label:'氷'});
+      await dialog.locator('.adventure-v4-row [data-item-icon="adventure_jewel_ward_ice"]').waitFor();
+      await page.getByRole('button',{name:'設定する',exact:true}).click();
+      await page.locator('.adventure-v4-slots [data-item-icon="adventure_jewel_ward_ice"]').waitFor();
       await noOverflow();
       assert.deepEqual(errors,[]);
-      console.log(width+'px: dungeon material icons, all five inventory categories, and study reward sprite decoded; no page errors or horizontal overflow');
+      console.log(width+'px: dungeon material icons, representative individual inventory sprites, and study reward sprite decoded; no page errors or horizontal overflow');
       await context.close();
     }
   } finally {await browser.close();}
