@@ -10,7 +10,7 @@ const key = 'englishQuest.save.v5';
     args: [...(packaged?.args ?? ['--no-sandbox']), '--autoplay-policy=no-user-gesture-required'],
   });
   try {
-    for (const [region, width, slowArt = false] of [[1, 390], [6, 390], [20, 1280], [1, 390, true]]) {
+    for (const [region, width, slowArt = false] of [[1, 320], [1, 390], [6, 390], [20, 1280], [1, 390, true]]) {
       const context = await browser.newContext({ viewport: { width, height: 900 } });
       try {
         // Keep the real HTMLAudioElement/decoder and instrument its constructor.
@@ -19,6 +19,19 @@ const key = 'englishQuest.save.v5';
           window.testAudioPlayers = [];
           window.bgmStarts = [];
           window.entranceReveals = [];
+          window.readEntranceLayout = () => {
+            const rect = selector => {
+              const r = document.querySelector(selector).getBoundingClientRect();
+              return { top: r.top + scrollY, height: r.height };
+            };
+            const panel = rect('.battle-controls'), party = rect('.battle-party');
+            return {panel, party, stage: rect('.battle-stage'), log: rect('.battle-log'),
+              controls: [...document.querySelectorAll('.battle-commands .battle-command')].map(button => {
+                const r = button.getBoundingClientRect();
+                return { top: r.top + scrollY - panel.top, left: r.left, width: r.width, height: r.height };
+              }),
+            };
+          };
           // フェードが始まる瞬間のDOMを記録する。終了後の描画ではこの検証を通過できない。
           new MutationObserver(() => {
             if (entranceReveals.length || !document.querySelector('.dungeon-entrance.reveal')) return;
@@ -29,11 +42,23 @@ const key = 'englishQuest.save.v5';
               const img = icon?.querySelector('img');
               return { sprite: !!img, ready: img ? img.complete && img.naturalWidth > 0 : !!icon?.textContent.trim() };
             });
+            const panel = document.querySelector('.battle-controls');
+            const allies = [...document.querySelectorAll('.battle-party .battle-ally')];
+            window.entranceButtons = [...panel.querySelectorAll('.battle-commands .battle-command')];
+            const locked = panel.inert && !!panel.closest('main[inert]');
+            const names = entranceButtons.map(button => button.querySelector('.battle-command-icon').dataset.commandIcon);
             entranceReveals.push({
               art, expected: battle?.enemies.length, round: battle?.round, turn: battle?.turn,
-              allies: document.querySelectorAll('.battle-party .battle-ally').length,
+              allies: allies.length,
+              statusReady: allies.every(ally => ally.querySelector('.pixel-portrait') && ally.querySelector('.battle-unit-name') &&
+                ['hp','mp','ultimate'].every(kind => ally.querySelector('.battle-resource.'+kind+' .battle-meter'))),
+              locked, names, layout: readEntranceLayout(),
+              // 実際のCSSアトラスもフェード開始前に読み込まれていることを確認する。
+              commandArt: performance.getEntriesByType('resource').some(entry => /\/assets\/battle-commands\.png(?:\?|$)/.test(entry.name) && entry.responseEnd > 0),
               bgm: bgmStarts.length,
             });
+            // inert中はDOMを直接押しても初回の学習問題を開始しない。
+            entranceButtons[0]?.click();
           }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
           window.Audio = function (...args) {
             const audio = new NativeAudio(...args);
@@ -88,6 +113,11 @@ const key = 'englishQuest.save.v5';
         assert.equal(reveal.art.length, reveal.expected, '暗転解除前にすべての敵を表示する');
         assert.ok(reveal.art.every(art => art.ready), '暗転解除前に画像または代替表示を準備する');
         assert.equal(reveal.allies, 6, '仲間も暗転解除前に表示する');
+        assert.equal(reveal.statusReady, true, '顔・名前・HP/MP/EXゲージの全カードが準備済み');
+        assert.equal(reveal.locked, true, '演出中はコマンド操作をロック');
+        assert.deepEqual(reveal.names, ['attack','guard','skill','ultimate','item','flee'],
+          '暗転解除時に実際の6コマンドが揃う');
+        assert.equal(reveal.commandArt, true, 'コマンド画像アトラスの取得がフェード前に完了する');
         assert.equal(reveal.round, 0, '暗転中は戦闘進行を始めない');
         assert.equal(reveal.turn, null);
         assert.equal(reveal.bgm, 0, '暗転中はBGMを開始しない');
@@ -101,11 +131,36 @@ const key = 'englishQuest.save.v5';
         assert.equal(first.entrance,false,'入場演出中に戦闘曲を流さない');
         assert.ok(first.time<1,'記憶された18秒ではなく曲の冒頭から再生: '+first.time);
         assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).run.dungeonId, key), destination.id);
+        await page.waitForFunction(() => {
+          const panel = document.querySelector('.battle-controls');
+          return panel && !panel.inert && document.querySelector('.battle-party .battle-ally.active');
+        });
+        const ready = await page.evaluate(() => ({
+          layout: readEntranceLayout(),
+          sameCommands: entranceButtons.every((button,index) => button === document.querySelectorAll('.battle-commands .battle-command')[index]),
+          pending: JSON.parse(localStorage.getItem('englishQuest.save.v5')).run.battle.pending,
+        }));
+        assert.equal(ready.sameCommands, true, '初回手番で作り直さず暗転中の実際のボタンを利用する');
+        assert.equal(ready.pending, null, '演出中の入力で問題を開始していない');
+        const close = (actual, expected, label) => assert.ok(Math.abs(actual-expected) < 1.1, label + ': ' + actual + ' / ' + expected);
+        close(ready.layout.panel.height, reveal.layout.panel.height, 'コマンド欄の高さを維持');
+        close(ready.layout.party.top - ready.layout.panel.top, reveal.layout.party.top - reveal.layout.panel.top,
+          'コマンドと仲間欄の相対座標を維持');
+        // 初回の敵行動・予告の追加で戦場自体が変化する場合以外、仲間欄の位置も動かない。
+        close(ready.layout.party.top-reveal.layout.party.top,
+          ready.layout.stage.height-reveal.layout.stage.height + ready.layout.log.height-reveal.layout.log.height,
+          '画面上部の実際の変化以外で仲間欄を移動させない');
+        ready.layout.controls.forEach((r,index)=>Object.keys(r).forEach(key=>close(r[key],reveal.layout.controls[index][key],
+          'コマンド'+index+'の'+key)));
+        console.log('MAP'+region+' / '+width+'px: 6 commands and all ally meters present before reveal, same command DOM and stable layout after reveal');
         if (slowArt) {
           assert.equal(await page.locator('.battle-enemies .battle-enemy-sprite').count(), 0,
             '初回コマンド描画でも遅延画像が現れない');
+          // 実際のプレイヤー操作で攻撃を開始できることまで確認する。
+          await page.getByRole('button',{name:'攻撃',exact:true}).click();
+          await page.locator('.battle-target-prompt, .battle-answers, .battle-targets').first().waitFor();
           assert.deepEqual(errors, []);
-          console.log('Slow enemy art: fallback before reveal and BGM after entrance OK');
+          console.log('Slow enemy art: fallback before reveal, command unlocked and BGM after entrance OK');
           continue;
         }
         // Force the real audio element to the join and verify native repeat.
