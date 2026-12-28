@@ -53,3 +53,6 @@ EQ13_SKILL_IDS='V2-white_mage-A03,V2-white_mage-A10,V2-white_mage-A11,V2-white_m
 EQ13_PASSIVE_CONTEXTS=4 EQ13_SKILL_IDS='<IDをカンマ区切り>' node game/verification/night-audit-20261228/skill-probe-current.mjs '<job id>'
 EQ13_PASSIVE_CONTEXTS=6 EQ13_SKILL_IDS='<IDをカンマ区切り>' node game/verification/night-audit-20261228/skill-probe-current.mjs '<job id>'
 ```
+
+### 最後の9技能（再現確認 21:47 JST）
+[専用passive発動検証](../night-audit-passives/README.md) に残9技能16 endpointの実発動・native recovery証拠を追加。作業機再プロビジョニングで当初ローカル生データが消失したため、既存公開ベースと保存済み検証コードを用いて再構築・再計測し、16条件すべて同じ結果を得た。統合集計 **850/850 ID、1,568/1,568 初回・最大Lv endpoint（901アクティブ・奥義、667passive）で効果観測**。すべての3,698育成段階で効果を発動したという意味ではない。また特殊条件の全組合せや全性能の妥当性は別課題。

@@ -81,10 +81,10 @@ V2-archaeologist-P01,archaeologist,passive,1,effect-observed,base,V2-archaeologi
 V2-archaeologist-P01,archaeologist,passive,5,effect-observed,base,V2-archaeologist-A05,
 V2-archaeologist-P02,archaeologist,passive,1,effect-observed,base,,
 V2-archaeologist-P02,archaeologist,passive,5,effect-observed,base,,
-V2-archaeologist-P03,archaeologist,passive,1,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-archaeologist-P03,archaeologist,passive,5,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-archaeologist-P04,archaeologist,passive,1,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-archaeologist-P04,archaeologist,passive,5,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-archaeologist-P03,archaeologist,passive,1,effect-observed,dedicated-passive,actual outgoing HP loss,A01 real analysis; A03 weakness
+V2-archaeologist-P03,archaeologist,passive,5,effect-observed,dedicated-passive,actual outgoing HP loss,A01 real analysis; A03 weakness
+V2-archaeologist-P04,archaeologist,passive,1,effect-observed,dedicated-passive,actual incoming HP loss,A01 real analysis; enemy direct attack
+V2-archaeologist-P04,archaeologist,passive,5,effect-observed,dedicated-passive,actual incoming HP loss,A01 real analysis; enemy direct attack
 V2-archaeologist-P05,archaeologist,passive,1,effect-observed,base,V2-archaeologist-A05,
 V2-archaeologist-P05,archaeologist,passive,5,effect-observed,base,V2-archaeologist-A05,
 V2-archaeologist-U01,archaeologist,ultimate,1,effect-observed,base,,
@@ -264,8 +264,8 @@ V2-berserker-P01,berserker,passive,1,effect-observed,base,V2-berserker-A01,
 V2-berserker-P01,berserker,passive,5,effect-observed,base,V2-berserker-A01,
 V2-berserker-P02,berserker,passive,1,effect-observed,base,,
 V2-berserker-P02,berserker,passive,5,effect-observed,base,,
-V2-berserker-P03,berserker,passive,1,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-berserker-P03,berserker,passive,5,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-berserker-P03,berserker,passive,1,effect-observed,dedicated-passive,actual outgoing damage,single-target A01 + two-handed weapon
+V2-berserker-P03,berserker,passive,5,effect-observed,dedicated-passive,actual outgoing damage,single-target A01 + two-handed weapon
 V2-berserker-P04,berserker,passive,1,effect-observed,context4,matched actual enemy hit: magic,
 V2-berserker-P04,berserker,passive,5,effect-observed,context4,matched actual enemy hit: magic,
 V2-berserker-P05,berserker,passive,1,effect-observed,base,,
@@ -310,7 +310,7 @@ V2-black_mage-P08,black_mage,passive,1,effect-observed,base,V2-black_mage-A03,
 V2-black_mage-P08,black_mage,passive,5,effect-observed,base,V2-black_mage-A03,
 V2-black_mage-P09,black_mage,passive,1,effect-observed,base,V2-black_mage-A01,
 V2-black_mage-P09,black_mage,passive,5,effect-observed,base,V2-black_mage-A01,
-V2-black_mage-P10,black_mage,passive,1,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-black_mage-P10,black_mage,passive,1,effect-observed,dedicated-passive,native recoverAfterBattle call,surviving member at MP0 immediately after victory
 V2-black_mage-U01,black_mage,ultimate,1,effect-observed,base,,
 V2-bounty_hunter-A01,bounty_hunter,debuff,1,effect-observed,base,,
 V2-bounty_hunter-A02,bounty_hunter,attack,1,effect-observed,base,,
@@ -714,8 +714,8 @@ V2-hero-P02,hero,passive,1,effect-observed,base,,
 V2-hero-P02,hero,passive,5,effect-observed,base,,
 V2-hero-P03,hero,passive,1,effect-observed,context4,matched actual enemy hit: magic,
 V2-hero-P03,hero,passive,5,effect-observed,context4,matched actual enemy hit: magic,
-V2-hero-P04,hero,passive,1,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-hero-P04,hero,passive,5,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-hero-P04,hero,passive,1,effect-observed,dedicated-passive,actual other-ally lethal rescue + ward,two sequential enemy direct lethal attacks
+V2-hero-P04,hero,passive,5,effect-observed,dedicated-passive,actual other-ally lethal rescue + ward,two sequential enemy direct lethal attacks
 V2-hero-P05,hero,passive,1,effect-observed,context4,matched normal attack under context,
 V2-hero-P05,hero,passive,5,effect-observed,context4,matched normal attack under context,
 V2-hero-P06,hero,passive,1,effect-observed,context4,matched normal attack under context,
@@ -859,8 +859,8 @@ V2-machinist-P02,machinist,passive,1,effect-observed,context4,V2-machinist-A05,
 V2-machinist-P02,machinist,passive,5,effect-observed,context4,V2-machinist-A05,
 V2-machinist-P03,machinist,passive,1,effect-observed,base,V2-machinist-A01,
 V2-machinist-P03,machinist,passive,5,effect-observed,base,V2-machinist-A01,
-V2-machinist-P04,machinist,passive,1,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-machinist-P04,machinist,passive,5,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-machinist-P04,machinist,passive,1,effect-observed,dedicated-passive,actual machine autoattack damage,A01 deployed; next round start
+V2-machinist-P04,machinist,passive,5,effect-observed,dedicated-passive,actual machine autoattack damage,A01 deployed; next round start
 V2-machinist-P05,machinist,passive,1,effect-observed,base,V2-machinist-A06,
 V2-machinist-P05,machinist,passive,5,effect-observed,base,V2-machinist-A06,
 V2-machinist-P06,machinist,passive,1,effect-observed,base,V2-machinist-A08,
@@ -974,8 +974,8 @@ V2-ninja-A07,ninja,self_buff,1,effect-observed,base,,
 V2-ninja-A07,ninja,self_buff,5,effect-observed,base,,
 V2-ninja-A08,ninja,attack,1,effect-observed,base,,
 V2-ninja-A08,ninja,attack,5,effect-observed,base,,
-V2-ninja-P01,ninja,passive,1,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-ninja-P01,ninja,passive,5,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-ninja-P01,ninja,passive,1,effect-observed,dedicated-passive,actual clone-spending follow-up,A01 clone created; A08 consumes it
+V2-ninja-P01,ninja,passive,5,effect-observed,dedicated-passive,actual clone-spending follow-up,A01 clone created; A08 consumes it
 V2-ninja-P02,ninja,passive,1,effect-observed,base,,
 V2-ninja-P02,ninja,passive,5,effect-observed,base,,
 V2-ninja-P03,ninja,passive,1,effect-observed,base,V2-ninja-A04,
@@ -1130,13 +1130,13 @@ V2-puppeteer-P01,puppeteer,passive,1,effect-observed,base,V2-puppeteer-A01,
 V2-puppeteer-P01,puppeteer,passive,5,effect-observed,base,V2-puppeteer-A01,
 V2-puppeteer-P02,puppeteer,passive,1,effect-observed,base,,
 V2-puppeteer-P02,puppeteer,passive,5,effect-observed,base,,
-V2-puppeteer-P03,puppeteer,passive,1,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-puppeteer-P03,puppeteer,passive,5,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-puppeteer-P03,puppeteer,passive,1,effect-observed,dedicated-passive,actual incoming puppet HP,"A01 summoned, A04 targeted guard; physical attack"
+V2-puppeteer-P03,puppeteer,passive,5,effect-observed,dedicated-passive,actual incoming puppet HP,"A01 summoned, A04 targeted guard; physical attack"
 V2-puppeteer-P04,puppeteer,passive,1,effect-observed,base,V2-puppeteer-A02,
 V2-puppeteer-P04,puppeteer,passive,5,effect-observed,base,V2-puppeteer-A02,
 V2-puppeteer-P05,puppeteer,passive,1,effect-observed,base,V2-puppeteer-A05,
 V2-puppeteer-P05,puppeteer,passive,5,effect-observed,base,V2-puppeteer-A05,
-V2-puppeteer-P06,puppeteer,passive,1,not-tested,base,,needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-puppeteer-P06,puppeteer,passive,1,effect-observed,dedicated-passive,actual autonomous guard,A01 summoned; ally HP29%; no explicit guard
 V2-puppeteer-U01,puppeteer,ultimate,1,effect-observed,base,,
 V2-sage-A01,sage,attack,1,effect-observed,base,,
 V2-sage-A01,sage,attack,5,effect-observed,base,,
