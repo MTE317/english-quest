@@ -1,7 +1,7 @@
 import { materialAActive, guildMaterialA } from './material-economy-a.js';
 import { stoneV3Active, STONE_MATERIALS, guildStoneReward, guildStoneChoices } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
-import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js';
+import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js?v=battle-step3-1';
 import { currentMonsterRole } from './enemy-placement-role.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { guildHabitatInfo, habitatPaidPrice } from './guild-habitat.js?v=dungeon-info-icons-1';

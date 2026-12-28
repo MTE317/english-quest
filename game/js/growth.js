@@ -12,7 +12,7 @@ import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=step
 import { refreshSkillAvailable, skillRefreshVersion } from './skill-refresh.js';
 // 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
-import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, equipmentRequiredLevel, SLOTS } from './character.js?v=step9-debug-cleanup-1';
+import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, equipmentRequiredLevel, SLOTS } from './character.js?v=battle-step3-1';
 
 export const GROWTH_FORMULAS = Object.freeze({
   action_capacity: 10, // 通常スキルの枠（スキルの cost の合計。sim の cap_a）
@@ -312,11 +312,6 @@ export function actionSkills(data, member) {
 export function ultimateSkills(data, member) {
   const lo = ensureLoadout(data, member);
   return lo.ultimate.map(id => data.skills.get(id)).filter(Boolean).map(skill => effectiveSkill(data, member, skill));
-}
-
-/** 旧呼出元向け。複数選択が必要な処理は ultimateSkills を使う。 */
-export function ultimateSkill(data, member) {
-  return ultimateSkills(data, member)[0] ?? null;
 }
 
 // ---------------- 共通ツリー ----------------

@@ -1,6 +1,6 @@
 import { stoneV3Active, STONE_MATERIALS } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
-import { starLuckCrystalId } from './adventure-effects-v4.js';
+import { starLuckCrystalId } from './adventure-effects-v4.js?v=battle-step3-1';
 const BANDS=Object.freeze([[1,2],[3,4],[5,8],[9,12]]);
 export const STAR_LUCK_DISMANTLE_CHANCE=Object.freeze({epic:.05,legendary:.08,artifact:.12,origin:.15});
 export const STAR_LUCK_MATERIALS=Object.freeze(BANDS.map(([minStar,maxStar],i)=>Object.freeze({
