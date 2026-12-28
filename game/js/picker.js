@@ -49,8 +49,15 @@ export class QuestionPicker {
       this.mixCredit = 0;
     }
     this.restoreRetries();
+    const previousMixCredit = this.mixCredit;
     const pick = (id, reason) => {
-      if (reason === REASON.NEW) this.store.markIntroduced(id, today);
+      // 初回表示の日次枠を保存できないなら問題をまだ表示しない。
+      // 画面の保存エラー経路で再読込できるよう未確定の状態を戻す。
+      if (reason === REASON.NEW && !this.store.markIntroduced(id, today)) {
+        this.store.load();
+        this.mixCredit = previousMixCredit;
+        throw new Error('学習記録を保存できませんでした。');
+      }
       this.asked++;
       this.lastAskedAt.set(id, this.asked);
       return { word: this.lex.wordsById.get(id), reason };

@@ -46,6 +46,13 @@ const saveKey='englishQuest.save.v5',learningKey='englishQuest.learning.v2';
       if(await target.isVisible())await target.click();
     };
     await attack.waitFor();
+    // 新規語の初回表示は学習記録に保存できた時だけ許可する。
+    await inject(learningKey);
+    await ask();await blocked.waitFor();assert.equal(await answers.count(),0);
+    assert.equal(await daily(),0);
+    assert.equal((await state()).run.battle.pending,null);
+    assert.equal(await page.evaluate(k=>Object.values(JSON.parse(localStorage.getItem(k)||'{}').introduced??{}).flat().length,learningKey),0);
+    await page.getByRole('button',{name:'再読み込み',exact:true}).click();await attack.waitFor();
     await inject(saveKey);
     await ask();await blocked.waitFor();assert.equal(await answers.count(),0);
     const beforeQuestion=await state();assert.equal(beforeQuestion.run.battle.pending,null);

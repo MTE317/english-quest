@@ -313,14 +313,14 @@ export class LearningStore {
   receipt(id) { this.refresh(); return this.answerReceipts.get(id) ?? null; }
   /** 初回表示を記録する。帰還・再読込・教材変更でも日次枠を戻さない。 */
   markIntroduced(id, day, save = true) {
-    if (this.words.has(id) || this.wasIntroduced(id)) return;
+    if (this.words.has(id) || this.wasIntroduced(id)) return true;
     const ids = this.introduced.get(day) ?? new Set();
     ids.add(id);
     this.introduced.set(day, ids);
     const pending = this.pending.introduced.get(day) ?? new Set();
     pending.add(id);
     this.pending.introduced.set(day, pending);
-    if (save) this.save();
+    return !save || this.save();
   }
   wasIntroduced(id) { return [...this.introduced.values()].some(ids => ids.has(id)); }
   introducedCount(day) { return this.introduced.get(day)?.size ?? 0; }
