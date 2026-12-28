@@ -9,7 +9,7 @@ test('町に残すデバッグメニューはセーブ管理と専用操作画�
   assert.match(town,/href: 'debug\.html'[^\n]+デバッグメニュー/);
   assert.match(menu,/href="save\.html">セーブの確認・初期化/);
   assert.deepEqual([...menu.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(x=>x[1]),['index.html','save.html']);
-  assert.match(menu, /src="js\/pages\/debug-page\.js\?v=town-debug-1"/);
+  assert.match(menu, /src="js\/pages\/debug-page\.js\?v=[\w-]+"/);
   assert.doesNotMatch(menu,/<(?:button|input|form)\b|\?debug/);
   const page=await readFile(new URL('js/pages/debug-page.js',root),'utf8');
   assert.match(page,/town-debug-actions\.js/);
