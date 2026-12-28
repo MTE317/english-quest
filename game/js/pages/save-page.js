@@ -1,3 +1,4 @@
+import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { canResumePublicRun } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { normalizeSessionGame } from '../game-state.js?v=town-step5-1';
@@ -18,29 +19,24 @@ const fmt = (ms) => (ms ? new Date(ms).toLocaleString('ja-JP') : '—');
 
 function summary() {
   const g = session.game;
-  const mats = Object.entries(g.storage.materials).map(([id, n]) => `${id}×${n}`).join('、') || 'なし';
+  const mats = Object.entries(g.storage?.materials ?? {}).map(([id, n]) => `${id}×${n}`).join('、') || 'なし';
   return el('div', { class: 'panel small' },
     el('div', {}, `お金：${g.gold}`),
     el('div', {}, `素材：${mats}`),
-    el('div', {}, `所持品の装備：${g.storage.gear.length}個`),
-    el('div', {}, `レベル：${g.party.map((m) => `${m.name} Lv${m.lv}`).join('、')}`),
+    el('div', {}, `所持品の装備：${g.storage?.gear?.length ?? 0}個`),
+    el('div', {}, `レベル：${(g.party ?? []).map((m) => `${m.name} Lv${m.lv}`).join('、')}`),
   );
 }
 
 function draw() {
   const parts = [];
-  if (session.loadStatus === 'broken') {
-    parts.push(el('div', { class: 'panel error small' }, `セーブが壊れていたので読めなかった（${session.loadError}）。中身は別の場所に残してある。`));
-  }
-  if (session.loadStatus === 'newer') {
-    parts.push(el('div', { class: 'panel error small' }, '新しい版のゲームで保存されたセーブなので、上書きしない。'));
-  }
+  if (showBlockedSave(view, session, {management:true})) return;
   parts.push(el('div', { class: 'panel small' },
     el('div', {}, session.hasSave ? `セーブあり（最後に保存：${fmt(session.state.savedAt)}）` : 'セーブなし'),
     el('div', { class: 'muted' }, `学習記録：${learning.size}語（全滅しても消えない）`),
   ));
 
-  if (!session.hasSave || !session.game.party) {
+  if (!session.hasSave || !session.game?.party) {
     parts.push(el('a', { class: 'btn primary', href: 'party.html' }, 'パーティーを作ってはじめる'));
     return render(view, parts);
   }
@@ -80,6 +76,7 @@ function draw() {
 
 (async () => {
   try {
+    if (showBlockedSave(view, session, {management:true})) return;
     data = await loadGameData();
     // 廃止・無効遠征は確認するだけで書き換えない。削除は明示操作で保存する。
     const run = session.run;

@@ -1,3 +1,4 @@
+import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { materialIcon } from '../ui/item-icons.js?v=material-detail-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import {activeEnemyConceptRevision,applyEnemyConcepts} from '../enemy-concepts.js';
@@ -134,6 +135,7 @@ function draw({keepBattleMusic=false,freshBattle=false}={}){
     }}));
 }
 (async()=>{
+  if(showBlockedSave(view,session))return;
   const [gd,learning,srs]=await Promise.all([loadGameData(),loadWordCatalog(),loadJson('srs.json')]);
   data=gd;lex=learning.lexicon;scheduler=new Scheduler(srs.data);
   if(session.game&&!session.readOnly){

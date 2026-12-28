@@ -1,3 +1,4 @@
+import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { journeyTargetStar } from '../destination-star.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
@@ -589,6 +590,7 @@ function showSlot(index, slot, container, refresh) {
 
 (async () => {
   try {
+    if (showBlockedSave(view, session)) return;
     data = await loadGameData();
     if (session.game?.party && !session.readOnly) { normalizeSessionGame(data, session); session.save(); }
     if (session.hasSave && session.game?.party) {
