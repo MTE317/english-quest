@@ -1,0 +1,121 @@
+{
+  "width": 390,
+  "status": "clear-return",
+  "answers": 39,
+  "winScreens": 3,
+  "seed": 840260302,
+  "timings": {
+    "noSaveTown": 4176.906929000001,
+    "createPartyTown": 8535.973781999997,
+    "openJourney": 6559.897710000005,
+    "departToBattle": 1879.5236559999976,
+    "departToEnabled": 3478.0120779999997,
+    "commandToFirstPrompt": 782.6606800000009,
+    "pendingReloadToPrompt": 5772.170796999999,
+    "answerToResult": 452.12340699999913,
+    "gold": {
+      "beforeGold": 11320,
+      "runGold": null,
+      "afterGold": 11320
+    }
+  },
+  "resourceSnapshots": {
+    "town": {
+      "groups": {
+        "other": {
+          "count": 11,
+          "transfer": 0,
+          "decoded": 0
+        },
+        "script": {
+          "count": 182,
+          "transfer": 0,
+          "decoded": 0
+        },
+        "master": {
+          "count": 97,
+          "transfer": 0,
+          "decoded": 0
+        },
+        "audio": {
+          "count": 1,
+          "transfer": 0,
+          "decoded": 0
+        }
+      },
+      "count": 291,
+      "uniquePaths": 291,
+      "duplicateRequests": 0,
+      "heap": {
+        "used": 64000000,
+        "total": 116000000
+      }
+    },
+    "journey": {
+      "groups": {
+        "other": {
+          "count": 14,
+          "transfer": 0,
+          "decoded": 0
+        },
+        "script": {
+          "count": 203,
+          "transfer": 0,
+          "decoded": 0
+        },
+        "master": {
+          "count": 103,
+          "transfer": 0,
+          "decoded": 0
+        }
+      },
+      "count": 320,
+      "uniquePaths": 320,
+      "duplicateRequests": 0,
+      "heap": {
+        "used": 64000000,
+        "total": 116000000
+      }
+    },
+    "battle": {
+      "groups": {
+        "other": {
+          "count": 17,
+          "transfer": 0,
+          "decoded": 0
+        },
+        "script": {
+          "count": 203,
+          "transfer": 0,
+          "decoded": 0
+        },
+        "master": {
+          "count": 103,
+          "transfer": 0,
+          "decoded": 0
+        },
+        "audio": {
+          "count": 3,
+          "transfer": 0,
+          "decoded": 0
+        },
+        "asset": {
+          "count": 3,
+          "transfer": 0,
+          "decoded": 0
+        }
+      },
+      "count": 329,
+      "uniquePaths": 329,
+      "duplicateRequests": 0,
+      "heap": {
+        "used": 64000000,
+        "total": 116000000
+      }
+    }
+  },
+  "bytes": {
+    "save": 12902,
+    "learn": 5406
+  }
+}

@@ -1,0 +1,10 @@
+MAP1 / 320px: 6 commands and all ally meters present before reveal, same command DOM and stable layout after reveal
+MAP1: intro after entrance, native playback, repeat, reload position, same saved dungeon OK
+MAP1 / 390px: 6 commands and all ally meters present before reveal, same command DOM and stable layout after reveal
+MAP1: intro after entrance, native playback, repeat, reload position, same saved dungeon OK
+MAP6 / 390px: 6 commands and all ally meters present before reveal, same command DOM and stable layout after reveal
+MAP6: intro after entrance, native playback, repeat, reload position, same saved dungeon OK
+MAP20 / 1280px: 6 commands and all ally meters present before reveal, same command DOM and stable layout after reveal
+MAP20: intro after entrance, native playback, repeat, reload position, same saved dungeon OK
+MAP1 / 390px: 6 commands and all ally meters present before reveal, same command DOM and stable layout after reveal
+Slow enemy art: fallback before reveal, command unlocked and BGM after entrance OK

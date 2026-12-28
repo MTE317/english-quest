@@ -35,3 +35,13 @@ node game/verification/difficulty-step13/skill-probe.mjs warrior > /tmp/eq-night
 
 ## 判定と残作業
 `checklist.csv` は73項目の監査台帳。未実行・未確認は「未検証」とし、関連テストの成功だけで全体合格とはしない。各分野の追加再現コード、生データ・要約は順次追加する。
+
+### 技能の初回・最大Lv発動プローブ（21:23 JST時点）
+全50職850技能、1,568 endpoint contexts。旧 `difficulty-step13/skill-probe.mjs` を現行ローダーで再実行、全職の結果を保存（1職は時間切れのため同一条件再試行、最終50/50）。元の治療fixtureは新しい cure 5技能に対応する異常がなかった。`skill-probe-current.mjs` 内で現行の治療可能異常を対象に付け、実際の除去を確認した7 endpointを追加し、単に行動ログを発動の証拠としない。同じ技能の初期結果と追加結果は重複計上しない。
+- 全901アクティブ・奥義 endpoint で効果観測。passive 667 endpoints のうち427効果観測、240条件不足。全スキルで723件全endpoint、726件1以上で観測。未検証passiveの専用条件再検証を継続中。
+- 個別の現行マスター値・装着可否と発動を区別。現行機構の正常動作のサンプルであり、全効果・全組み合わせ・スキル性能の優劣を保証しない。
+- `skill-probe-initial.json.gz` は全技能のraw、`skill-effect-endpoints.csv` は治療補足計測を反映した初回台帳（追加passiveは別記）。
+
+```
+EQ13_SKILL_IDS='V2-white_mage-A03,V2-white_mage-A10,V2-white_mage-A11,V2-white_mage-A13,V2-ascetic-A05' node game/verification/night-audit-20261228/skill-probe-current.mjs
+```

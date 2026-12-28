@@ -1,0 +1,3 @@
+{"size":0,"iterations":100,"median":0.8068809999999758,"p90":19.36466700000028,"max":59.41635899999983,"bytesBefore":62,"bytesAfter":10927,"heapBefore":32594320,"heapAfter":38107392}
+{"size":800,"iterations":100,"median":17.204412000000048,"p90":43.887501999999586,"max":98.04395300000033,"bytesBefore":43261,"bytesAfter":52541,"heapBefore":40157608,"heapAfter":50134928}
+{"size":1600,"iterations":100,"median":15.501678000000538,"p90":36.68762699999934,"max":69.56616500000018,"bytesBefore":85661,"bytesAfter":94477,"heapBefore":52972800,"heapAfter":44234680}
