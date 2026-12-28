@@ -8,44 +8,51 @@
     "routePrep": "frontier",
     "branchLineage": null,
     "status": "running_or_interrupted",
-    "tripCount": 97,
-    "questions": 4065,
-    "correct": 4065,
-    "battles": 329,
-    "wins": 284,
+    "tripCount": 180,
+    "questions": 8789,
+    "correct": 8789,
+    "battles": 697,
+    "wins": 640,
     "outcomes": {
-      "clear": 51,
-      "loss": 45,
+      "clear": 122,
+      "loss": 57,
       "retreat": 1
     },
-    "maxEnteredStar": 5,
-    "highestClearedStar": 4,
-    "highestRegionalBossStar": 4,
+    "maxEnteredStar": 9,
+    "highestClearedStar": 9,
+    "highestRegionalBossStar": 8,
     "endgameMainCleared": false,
     "lastLv": [
-      36,
-      36,
-      36,
-      36,
-      36,
-      36
+      79,
+      79,
+      79,
+      79,
+      79,
+      79
     ],
-    "lastGold": 19525,
+    "lastGold": 121795,
     "introduced": 807,
-    "mastered": 0,
+    "mastered": 89,
     "distinctSeen": 807,
-    "virtualLearningDays": 23,
-    "assumedAnswerMinutesOnly": 2032.5,
+    "virtualLearningDays": 49,
+    "assumedAnswerMinutesOnly": 4394.5,
     "slotsUsed": {
-      "discovery": 37,
-      "enchant": 12,
-      "rarity": 23,
-      "offense": 2
+      "discovery": 45,
+      "enchant": 37,
+      "rarity": 73,
+      "offense": 2,
+      "precise": 8
+    },
+    "entrySlotHistogram": {
+      "0": 47,
+      "1": 103,
+      "2": 28,
+      "3": 2
     },
     "learningReasons": {
       "new": 807,
-      "practice": 1871,
-      "due": 1387
+      "practice": 5142,
+      "due": 2840
     },
     "byStar": {
       "1": {
@@ -159,7 +166,21 @@
             }
           }
         },
-        "goldNet": -7020,
+        "goldNet": -4495,
+        "townFlows": {
+          "shop": 14100,
+          "enhance": 3955,
+          "habitat": 1200,
+          "sales": 0,
+          "claims": 300
+        },
+        "awardedXp": 5070,
+        "awardedAp": 3600,
+        "entrySlotHistogram": {
+          "0": 7,
+          "1": 10,
+          "2": 3
+        },
         "equipmentFlows": {
           "retainedGear": {
             "coveredTrips": 0,
@@ -337,7 +358,21 @@
             }
           }
         },
-        "goldNet": 2085,
+        "goldNet": 3730,
+        "townFlows": {
+          "shop": 20850,
+          "enhance": 14145,
+          "habitat": 1200,
+          "sales": 145,
+          "claims": 0
+        },
+        "awardedXp": 30420,
+        "awardedAp": 5148,
+        "entrySlotHistogram": {
+          "2": 1,
+          "1": 19,
+          "0": 9
+        },
         "equipmentFlows": {
           "retainedGear": {
             "coveredTrips": 0,
@@ -554,7 +589,21 @@
             }
           }
         },
-        "goldNet": 2870,
+        "goldNet": 18220,
+        "townFlows": {
+          "shop": 39200,
+          "enhance": 25670,
+          "habitat": 1000,
+          "sales": 0,
+          "claims": 0
+        },
+        "awardedXp": 65064,
+        "awardedAp": 5854,
+        "entrySlotHistogram": {
+          "0": 6,
+          "1": 11,
+          "2": 5
+        },
         "equipmentFlows": {
           "retainedGear": {
             "coveredTrips": 11,
@@ -613,27 +662,27 @@
           26,
           26
         ],
-        "trips": 25,
+        "trips": 26,
         "outcomes": {
           "loss": 18,
           "retreat": 1,
-          "clear": 6
+          "clear": 7
         },
-        "battleCount": 94,
-        "wins": 76,
-        "questions": 1587,
-        "questionsTripMedian": 54,
+        "battleCount": 98,
+        "wins": 80,
+        "questions": 1677,
+        "questionsTripMedian": 57.0,
         "questionsTripP90": 97,
-        "lootGold": 212460,
-        "effectsGold": 8500,
-        "endGold": 19525,
+        "lootGold": 224240,
+        "effectsGold": 9300,
+        "endGold": 23660,
         "endLvs": [
-          36,
-          36,
-          36,
-          36,
-          36,
-          36
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
         ],
         "endWeapon": [
           {
@@ -649,7 +698,7 @@
           {
             "star": 4,
             "rarity": "uncommon",
-            "enh": 2
+            "enh": 3
           },
           {
             "star": 4,
@@ -657,9 +706,9 @@
             "enh": 3
           },
           {
-            "star": 3,
-            "rarity": "artifact",
-            "enh": 3
+            "star": 4,
+            "rarity": "uncommon",
+            "enh": 0
           },
           {
             "star": 4,
@@ -696,11 +745,11 @@
           "equipment_stone_fist": 2,
           "imprint_stone_element_slash_low": 5,
           "adventure_jewel_bounty": 3,
-          "equipment_stone_whip": 9,
-          "imprint_stone_element_pierce_low": 13,
+          "equipment_stone_whip": 10,
+          "imprint_stone_element_pierce_low": 14,
           "equipment_stone_cloak": 3,
           "adventure_jewel_ward_pierce": 3,
-          "imprint_stone_element_thunder_low": 9,
+          "imprint_stone_element_thunder_low": 11,
           "imprint_stone_element_fire_low": 4,
           "equipment_stone_heavy": 1,
           "equipment_stone_necklace": 3,
@@ -708,102 +757,115 @@
           "imprint_stone_element_ice_low": 1,
           "imprint_stone_curse_low": 5,
           "imprint_stone_element_light_low": 5,
-          "star_luck_low": 2,
+          "star_luck_low": 1,
           "equipment_stone_charm": 6,
           "adventure_jewel_ward_none": 3,
           "imprint_stone_race_undead_low": 1,
           "equipment_stone_axe": 2,
           "imprint_stone_element_wind_low": 2,
           "imprint_stone_race_insect_low": 1,
-          "equipment_stone_sword": 15,
+          "equipment_stone_sword": 16,
           "adventure_jewel_status_dot": 2,
           "equipment_stone_staff": 1,
           "imprint_stone_element_blunt_low": 4,
-          "adventure_jewel_ward_thunder": 8,
+          "adventure_jewel_ward_thunder": 10,
           "imprint_stone_bless_low": 1,
           "adventure_jewel_status_lock": 1,
-          "star_luck_mid": 3,
+          "star_luck_mid": 4,
           "star_luck_high": 1,
           "enhancement_stone_star_1": 1,
           "enhancement_stone_star_2": 1,
           "enhancement_stone_star_4": 1
         },
         "inventoryByClass": {
-          "imprint": 106,
-          "equip": 90,
-          "jewel": 36,
+          "imprint": 109,
+          "equip": 92,
+          "jewel": 38,
           "luck": 6,
           "strength": 3
         },
         "materialFlowsByClass": {
           "materialLoot": {
-            "coveredTrips": 25,
+            "coveredTrips": 26,
             "counts": {
-              "imprint": 33,
-              "jewel": 15,
-              "equip": 26,
-              "luck": 7
+              "imprint": 36,
+              "jewel": 17,
+              "equip": 28,
+              "luck": 8
             }
           },
           "materialSpend": {
-            "coveredTrips": 25,
+            "coveredTrips": 26,
             "counts": {
-              "strength": 263,
-              "luck": 5
+              "strength": 268,
+              "luck": 6
             }
           },
           "dismantleMaterials": {
-            "coveredTrips": 25,
+            "coveredTrips": 26,
             "counts": {
-              "strength": 265,
+              "strength": 270,
               "luck": 1
             }
           },
           "materialDelta": {
-            "coveredTrips": 25,
+            "coveredTrips": 26,
             "counts": {
               "strength": 2,
-              "imprint": 24,
+              "imprint": 27,
               "luck": 3,
-              "equip": 22,
-              "jewel": 9
+              "equip": 24,
+              "jewel": 11
             }
           }
         },
-        "goldNet": 8400,
+        "goldNet": 11925,
+        "townFlows": {
+          "shop": 45200,
+          "enhance": 26290,
+          "habitat": 0,
+          "sales": 2595,
+          "claims": 0
+        },
+        "awardedXp": 85686,
+        "awardedAp": 7146,
+        "entrySlotHistogram": {
+          "1": 16,
+          "0": 10
+        },
         "equipmentFlows": {
           "retainedGear": {
-            "coveredTrips": 25,
-            "count": 72
+            "coveredTrips": 26,
+            "count": 81
           },
           "drawnGear": {
-            "coveredTrips": 25,
-            "count": 218
+            "coveredTrips": 26,
+            "count": 227
           },
           "dismantledGear": {
-            "coveredTrips": 25,
-            "count": 93
+            "coveredTrips": 26,
+            "count": 97
           }
         },
         "itemUse": {
-          "hi_potion": 47,
-          "ether": 10,
+          "hi_potion": 49,
+          "ether": 13,
           "return_feather": 1,
           "numb_remedy": 1,
-          "hi_revive_salts": 5
+          "hi_revive_salts": 7
         },
         "trueWipesKnown": 18,
         "lossesWithUnknownWipeStatus": 0,
         "battlesByRole": {
           "boss": {
-            "n": 16,
-            "wins": 6,
-            "questions": 675,
-            "qMedian": 49.0,
+            "n": 17,
+            "wins": 7,
+            "questions": 732,
+            "qMedian": 56,
             "qP90": 72,
-            "knockouts": 86,
-            "hpSpent": 115334,
-            "mpSpent": 5763
+            "knockouts": 87,
+            "hpSpent": 119785,
+            "mpSpent": 6258
           },
           "bounty": {
             "n": 1,
@@ -826,14 +888,14 @@
             "mpSpent": 1362
           },
           "normal": {
-            "n": 72,
-            "wins": 66,
-            "questions": 737,
-            "qMedian": 10.0,
+            "n": 75,
+            "wins": 69,
+            "questions": 770,
+            "qMedian": 10,
             "qP90": 16,
-            "knockouts": 47,
-            "hpSpent": 105823,
-            "mpSpent": 9374
+            "knockouts": 48,
+            "hpSpent": 108919,
+            "mpSpent": 9862
           }
         }
       },
@@ -848,65 +910,66 @@
           36,
           36
         ],
-        "trips": 1,
+        "trips": 22,
         "outcomes": {
-          "loss": 1
+          "loss": 1,
+          "clear": 21
         },
-        "battleCount": 2,
-        "wins": 1,
-        "questions": 52,
-        "questionsTripMedian": 52,
-        "questionsTripP90": 52,
-        "lootGold": 4220,
-        "effectsGold": 750,
-        "endGold": 10665,
+        "battleCount": 86,
+        "wins": 85,
+        "questions": 882,
+        "questionsTripMedian": 35.5,
+        "questionsTripP90": 51,
+        "lootGold": 357000,
+        "effectsGold": 22700,
+        "endGold": 130940,
         "endLvs": [
-          36,
-          36,
-          36,
-          36,
-          36,
-          36
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
         ],
         "endWeapon": [
           {
-            "star": 4,
+            "star": 5,
+            "rarity": "legendary",
+            "enh": 5
+          },
+          {
+            "star": 5,
+            "rarity": "legendary",
+            "enh": 5
+          },
+          {
+            "star": 5,
+            "rarity": "common",
+            "enh": 5
+          },
+          {
+            "star": 5,
+            "rarity": "rare",
+            "enh": 5
+          },
+          {
+            "star": 5,
             "rarity": "epic",
-            "enh": 4
+            "enh": 5
           },
           {
-            "star": 4,
-            "rarity": "origin",
-            "enh": 3
-          },
-          {
-            "star": 4,
-            "rarity": "uncommon",
-            "enh": 2
-          },
-          {
-            "star": 4,
-            "rarity": "uncommon",
-            "enh": 3
-          },
-          {
-            "star": 3,
-            "rarity": "artifact",
-            "enh": 3
-          },
-          {
-            "star": 4,
-            "rarity": "uncommon",
-            "enh": 3
+            "star": 5,
+            "rarity": "epic",
+            "enh": 5
           }
         ],
         "lastMaterialStock": {
           "imprint_stone_race_humanoid_low": 1,
-          "imprint_stone_race_plant_low": 11,
+          "imprint_stone_race_plant_low": 22,
           "equipment_stone_bow": 9,
           "equipment_stone_light": 13,
           "adventure_jewel_status_limit": 8,
-          "imprint_stone_guard_low": 2,
+          "imprint_stone_guard_low": 26,
           "equipment_stone_medium": 2,
           "adventure_jewel_ward_ice": 2,
           "equipment_stone_shield": 2,
@@ -929,126 +992,1152 @@
           "equipment_stone_fist": 2,
           "imprint_stone_element_slash_low": 5,
           "adventure_jewel_bounty": 3,
-          "equipment_stone_whip": 9,
-          "imprint_stone_element_pierce_low": 12,
+          "equipment_stone_whip": 23,
+          "imprint_stone_element_pierce_low": 14,
           "equipment_stone_cloak": 3,
           "adventure_jewel_ward_pierce": 3,
-          "imprint_stone_element_thunder_low": 9,
+          "imprint_stone_element_thunder_low": 11,
           "imprint_stone_element_fire_low": 4,
-          "equipment_stone_heavy": 1,
+          "equipment_stone_heavy": 10,
           "equipment_stone_necklace": 3,
           "adventure_jewel_ward_fire": 1,
           "imprint_stone_element_ice_low": 1,
           "imprint_stone_curse_low": 5,
           "imprint_stone_element_light_low": 5,
-          "star_luck_low": 2,
           "equipment_stone_charm": 6,
           "adventure_jewel_ward_none": 3,
           "imprint_stone_race_undead_low": 1,
           "equipment_stone_axe": 2,
           "imprint_stone_element_wind_low": 2,
           "imprint_stone_race_insect_low": 1,
-          "equipment_stone_sword": 12,
+          "equipment_stone_sword": 15,
           "adventure_jewel_status_dot": 2,
           "equipment_stone_staff": 1,
           "imprint_stone_element_blunt_low": 4,
-          "adventure_jewel_ward_thunder": 7,
+          "adventure_jewel_ward_thunder": 22,
           "imprint_stone_bless_low": 1,
           "adventure_jewel_status_lock": 1,
-          "star_luck_mid": 3,
-          "star_luck_high": 1,
-          "enhancement_stone_star_1": 1,
-          "enhancement_stone_star_3": 2,
-          "enhancement_stone_star_2": 1,
-          "enhancement_stone_star_4": 1
+          "enhancement_stone_star_1": 2,
+          "imprint_stone_guard_mid": 6,
+          "enhancement_stone_star_2": 2,
+          "enhancement_stone_star_4": 1,
+          "star_luck_mid": 1,
+          "star_luck_low": 1
         },
         "inventoryByClass": {
-          "imprint": 105,
-          "equip": 87,
-          "jewel": 35,
-          "luck": 6,
-          "strength": 5
+          "imprint": 150,
+          "equip": 113,
+          "jewel": 50,
+          "strength": 5,
+          "luck": 2
         },
         "materialFlowsByClass": {
           "materialLoot": {
-            "coveredTrips": 1,
-            "counts": {}
+            "coveredTrips": 22,
+            "counts": {
+              "imprint": 41,
+              "equip": 22,
+              "jewel": 12,
+              "luck": 10
+            }
           },
           "materialSpend": {
-            "coveredTrips": 1,
+            "coveredTrips": 22,
             "counts": {
-              "strength": 137
+              "strength": 571,
+              "luck": 14,
+              "equip": 1
             }
           },
           "dismantleMaterials": {
-            "coveredTrips": 1,
+            "coveredTrips": 22,
             "counts": {
-              "strength": 137,
+              "strength": 573,
               "luck": 2
             }
           },
           "materialDelta": {
-            "coveredTrips": 1,
+            "coveredTrips": 22,
             "counts": {
-              "luck": 2,
-              "strength": 0
+              "luck": -2,
+              "strength": 2,
+              "imprint": 41,
+              "equip": 21,
+              "jewel": 12
             }
           }
         },
-        "goldNet": -15720,
+        "goldNet": 91560,
+        "townFlows": {
+          "shop": 71100,
+          "enhance": 167420,
+          "habitat": 4500,
+          "sales": 0,
+          "claims": 4500
+        },
+        "awardedXp": 89808,
+        "awardedAp": 6192,
+        "entrySlotHistogram": {
+          "1": 15,
+          "0": 6,
+          "2": 1
+        },
         "equipmentFlows": {
           "retainedGear": {
-            "coveredTrips": 1,
-            "count": 0
+            "coveredTrips": 22,
+            "count": 251
           },
           "drawnGear": {
-            "coveredTrips": 1,
-            "count": 2
+            "coveredTrips": 22,
+            "count": 253
           },
           "dismantledGear": {
-            "coveredTrips": 1,
-            "count": 30
+            "coveredTrips": 22,
+            "count": 252
           }
         },
         "itemUse": {
-          "hi_potion": 4
+          "hi_potion": 51,
+          "ether": 27,
+          "hi_revive_salts": 16
         },
         "trueWipesKnown": 1,
         "lossesWithUnknownWipeStatus": 0,
         "battlesByRole": {
           "bounty": {
-            "n": 1,
-            "wins": 0,
-            "questions": 36,
-            "qMedian": 36,
-            "qP90": 36,
-            "knockouts": 7,
-            "hpSpent": 9201,
-            "mpSpent": 353
+            "n": 2,
+            "wins": 1,
+            "questions": 96,
+            "qMedian": 48.0,
+            "qP90": 60,
+            "knockouts": 12,
+            "hpSpent": 21783,
+            "mpSpent": 939
           },
           "normal": {
-            "n": 1,
-            "wins": 1,
-            "questions": 16,
-            "qMedian": 16,
-            "qP90": 16,
-            "knockouts": 2,
-            "hpSpent": 1906,
-            "mpSpent": 277
+            "n": 84,
+            "wins": 84,
+            "questions": 786,
+            "qMedian": 9.0,
+            "qP90": 14,
+            "knockouts": 19,
+            "hpSpent": 93663,
+            "mpSpent": 11340
           }
         }
       },
       "6": {
-        "status": "unmeasured"
+        "status": "observed",
+        "firstTrip": 120,
+        "entryLvs": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "trips": 18,
+        "outcomes": {
+          "clear": 18
+        },
+        "battleCount": 90,
+        "wins": 90,
+        "questions": 1035,
+        "questionsTripMedian": 57.5,
+        "questionsTripP90": 69,
+        "lootGold": 497370,
+        "effectsGold": 31450,
+        "endGold": 71380,
+        "endLvs": [
+          62,
+          62,
+          62,
+          62,
+          62,
+          62
+        ],
+        "endWeapon": [
+          {
+            "star": 7,
+            "rarity": "origin",
+            "enh": 5
+          },
+          {
+            "star": 7,
+            "rarity": "epic",
+            "enh": 5
+          },
+          {
+            "star": 7,
+            "rarity": "legendary",
+            "enh": 5
+          },
+          {
+            "star": 7,
+            "rarity": "origin",
+            "enh": 3
+          },
+          {
+            "star": 7,
+            "rarity": "artifact",
+            "enh": 5
+          },
+          {
+            "star": 7,
+            "rarity": "legendary",
+            "enh": 5
+          }
+        ],
+        "lastMaterialStock": {
+          "imprint_stone_race_humanoid_low": 1,
+          "imprint_stone_race_plant_low": 22,
+          "equipment_stone_bow": 18,
+          "equipment_stone_light": 13,
+          "adventure_jewel_status_limit": 8,
+          "imprint_stone_guard_low": 26,
+          "equipment_stone_medium": 2,
+          "adventure_jewel_ward_ice": 2,
+          "equipment_stone_shield": 2,
+          "imprint_stone_race_aberration_low": 1,
+          "imprint_stone_race_bird_low": 4,
+          "equipment_stone_small_shield": 3,
+          "imprint_stone_element_water_low": 12,
+          "equipment_stone_spear": 3,
+          "imprint_stone_race_spirit_low": 1,
+          "imprint_stone_race_machine_low": 5,
+          "equipment_stone_great_shield": 4,
+          "equipment_stone_scythe": 11,
+          "imprint_stone_element_dark_low": 4,
+          "equipment_stone_ring": 8,
+          "adventure_jewel_off_weakness": 4,
+          "imprint_stone_race_beast_low": 11,
+          "adventure_jewel_off_physical": 1,
+          "equipment_stone_gun": 3,
+          "imprint_stone_race_dragon_low": 3,
+          "equipment_stone_fist": 2,
+          "imprint_stone_element_slash_low": 17,
+          "adventure_jewel_bounty": 3,
+          "equipment_stone_whip": 27,
+          "imprint_stone_element_pierce_low": 14,
+          "equipment_stone_cloak": 3,
+          "adventure_jewel_ward_pierce": 3,
+          "imprint_stone_element_thunder_low": 11,
+          "imprint_stone_element_fire_low": 5,
+          "equipment_stone_heavy": 10,
+          "equipment_stone_necklace": 3,
+          "adventure_jewel_ward_fire": 1,
+          "imprint_stone_element_ice_low": 1,
+          "imprint_stone_curse_low": 5,
+          "imprint_stone_element_light_low": 5,
+          "equipment_stone_charm": 6,
+          "adventure_jewel_ward_none": 3,
+          "imprint_stone_race_undead_low": 1,
+          "equipment_stone_axe": 2,
+          "imprint_stone_element_wind_low": 2,
+          "imprint_stone_race_insect_low": 14,
+          "equipment_stone_sword": 20,
+          "adventure_jewel_status_dot": 2,
+          "imprint_stone_element_blunt_low": 11,
+          "adventure_jewel_ward_thunder": 22,
+          "adventure_jewel_status_lock": 1,
+          "imprint_stone_guard_mid": 6,
+          "adventure_jewel_ward_blunt": 9,
+          "adventure_jewel_ward_earth": 6,
+          "equipment_stone_fan": 11,
+          "imprint_stone_race_aquatic_low": 5,
+          "imprint_stone_element_slash_mid": 3,
+          "imprint_stone_race_insect_mid": 4,
+          "imprint_stone_element_blunt_mid": 3,
+          "imprint_stone_race_aquatic_mid": 3,
+          "enhancement_stone_star_2": 2,
+          "enhancement_stone_star_3": 2,
+          "equipment_stone_katana": 11,
+          "imprint_stone_race_demon_mid": 1,
+          "imprint_stone_warrior_low": 2,
+          "imprint_stone_race_demon_low": 4,
+          "enhancement_stone_star_5": 2,
+          "imprint_stone_warrior_mid": 2,
+          "star_luck_low": 1,
+          "star_luck_mid": 1
+        },
+        "inventoryByClass": {
+          "imprint": 209,
+          "equip": 162,
+          "jewel": 65,
+          "strength": 6,
+          "luck": 2
+        },
+        "materialFlowsByClass": {
+          "materialLoot": {
+            "coveredTrips": 18,
+            "counts": {
+              "equip": 34,
+              "imprint": 50,
+              "jewel": 11,
+              "luck": 10
+            }
+          },
+          "materialSpend": {
+            "coveredTrips": 18,
+            "counts": {
+              "strength": 597,
+              "luck": 11,
+              "equip": 2,
+              "imprint": 3
+            }
+          },
+          "dismantleMaterials": {
+            "coveredTrips": 18,
+            "counts": {
+              "strength": 596,
+              "luck": 3
+            }
+          },
+          "materialDelta": {
+            "coveredTrips": 18,
+            "counts": {
+              "equip": 32,
+              "imprint": 47,
+              "strength": -1,
+              "jewel": 11,
+              "luck": 2
+            }
+          }
+        },
+        "goldNet": 100300,
+        "townFlows": {
+          "shop": 191400,
+          "enhance": 222220,
+          "habitat": 12000,
+          "sales": 0,
+          "claims": 60000
+        },
+        "awardedXp": 120810,
+        "awardedAp": 6732,
+        "entrySlotHistogram": {
+          "1": 12,
+          "2": 3,
+          "0": 3
+        },
+        "equipmentFlows": {
+          "retainedGear": {
+            "coveredTrips": 18,
+            "count": 271
+          },
+          "drawnGear": {
+            "coveredTrips": 18,
+            "count": 271
+          },
+          "dismantledGear": {
+            "coveredTrips": 18,
+            "count": 252
+          }
+        },
+        "itemUse": {
+          "hi_potion": 7,
+          "x_potion": 37,
+          "hi_ether": 40,
+          "hi_revive_salts": 25,
+          "panacea": 1,
+          "ether": 1
+        },
+        "trueWipesKnown": 0,
+        "lossesWithUnknownWipeStatus": 0,
+        "battlesByRole": {
+          "normal": {
+            "n": 83,
+            "wins": 83,
+            "questions": 916,
+            "qMedian": 10,
+            "qP90": 16,
+            "knockouts": 21,
+            "hpSpent": 117641,
+            "mpSpent": 13820
+          },
+          "strong": {
+            "n": 7,
+            "wins": 7,
+            "questions": 119,
+            "qMedian": 18,
+            "qP90": 22,
+            "knockouts": 6,
+            "hpSpent": 25300,
+            "mpSpent": 2004
+          }
+        }
       },
       "7": {
-        "status": "unmeasured"
+        "status": "observed",
+        "firstTrip": 136,
+        "entryLvs": [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        "trips": 26,
+        "outcomes": {
+          "loss": 6,
+          "clear": 20
+        },
+        "battleCount": 103,
+        "wins": 97,
+        "questions": 1296,
+        "questionsTripMedian": 52.0,
+        "questionsTripP90": 68,
+        "lootGold": 914650,
+        "effectsGold": 77050,
+        "endGold": 86090,
+        "endLvs": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "endWeapon": [
+          {
+            "star": 7,
+            "rarity": "origin",
+            "enh": 5
+          },
+          {
+            "star": 7,
+            "rarity": "legendary",
+            "enh": 5
+          },
+          {
+            "star": 7,
+            "rarity": "legendary",
+            "enh": 5
+          },
+          {
+            "star": 7,
+            "rarity": "epic",
+            "enh": 2
+          },
+          {
+            "star": 7,
+            "rarity": "artifact",
+            "enh": 5
+          },
+          {
+            "star": 7,
+            "rarity": "epic",
+            "enh": 2
+          }
+        ],
+        "lastMaterialStock": {
+          "imprint_stone_race_humanoid_low": 1,
+          "imprint_stone_race_plant_low": 22,
+          "equipment_stone_bow": 18,
+          "equipment_stone_light": 13,
+          "adventure_jewel_status_limit": 8,
+          "imprint_stone_guard_low": 26,
+          "equipment_stone_medium": 2,
+          "adventure_jewel_ward_ice": 2,
+          "equipment_stone_shield": 2,
+          "imprint_stone_race_aberration_low": 1,
+          "imprint_stone_race_bird_low": 4,
+          "equipment_stone_small_shield": 3,
+          "imprint_stone_element_water_low": 12,
+          "equipment_stone_spear": 3,
+          "imprint_stone_race_spirit_low": 1,
+          "imprint_stone_race_machine_low": 5,
+          "equipment_stone_great_shield": 4,
+          "equipment_stone_scythe": 11,
+          "imprint_stone_element_dark_low": 4,
+          "equipment_stone_ring": 8,
+          "adventure_jewel_off_weakness": 4,
+          "imprint_stone_race_beast_low": 11,
+          "adventure_jewel_off_physical": 1,
+          "equipment_stone_gun": 3,
+          "imprint_stone_race_dragon_low": 3,
+          "equipment_stone_fist": 2,
+          "imprint_stone_element_slash_low": 17,
+          "adventure_jewel_bounty": 3,
+          "equipment_stone_whip": 27,
+          "imprint_stone_element_pierce_low": 14,
+          "equipment_stone_cloak": 3,
+          "adventure_jewel_ward_pierce": 3,
+          "imprint_stone_element_thunder_low": 11,
+          "imprint_stone_element_fire_low": 5,
+          "equipment_stone_heavy": 12,
+          "equipment_stone_necklace": 6,
+          "adventure_jewel_ward_fire": 1,
+          "imprint_stone_element_ice_low": 1,
+          "imprint_stone_curse_low": 5,
+          "imprint_stone_element_light_low": 5,
+          "equipment_stone_charm": 6,
+          "adventure_jewel_ward_none": 3,
+          "imprint_stone_race_undead_low": 1,
+          "equipment_stone_axe": 8,
+          "imprint_stone_element_wind_low": 8,
+          "imprint_stone_race_insect_low": 14,
+          "equipment_stone_sword": 20,
+          "adventure_jewel_status_dot": 2,
+          "imprint_stone_element_blunt_low": 24,
+          "adventure_jewel_ward_thunder": 22,
+          "adventure_jewel_status_lock": 1,
+          "imprint_stone_guard_mid": 6,
+          "adventure_jewel_ward_blunt": 9,
+          "adventure_jewel_ward_earth": 6,
+          "equipment_stone_fan": 12,
+          "imprint_stone_race_aquatic_low": 5,
+          "imprint_stone_element_slash_mid": 3,
+          "imprint_stone_race_insect_mid": 4,
+          "imprint_stone_element_blunt_mid": 5,
+          "imprint_stone_race_aquatic_mid": 3,
+          "enhancement_stone_star_2": 2,
+          "enhancement_stone_star_3": 2,
+          "equipment_stone_katana": 11,
+          "imprint_stone_race_demon_mid": 1,
+          "imprint_stone_race_demon_low": 4,
+          "enhancement_stone_star_5": 2,
+          "imprint_stone_bless_low": 2,
+          "imprint_stone_element_fire_mid": 1,
+          "imprint_stone_bless_mid": 1,
+          "adventure_jewel_ward_wind": 2,
+          "imprint_stone_element_wind_mid": 1
+        },
+        "inventoryByClass": {
+          "imprint": 231,
+          "equip": 174,
+          "jewel": 67,
+          "strength": 6
+        },
+        "materialFlowsByClass": {
+          "materialLoot": {
+            "coveredTrips": 26,
+            "counts": {
+              "equip": 33,
+              "imprint": 53,
+              "luck": 6,
+              "jewel": 8
+            }
+          },
+          "materialSpend": {
+            "coveredTrips": 26,
+            "counts": {
+              "strength": 808,
+              "imprint": 17,
+              "luck": 15,
+              "equip": 1
+            }
+          },
+          "dismantleMaterials": {
+            "coveredTrips": 26,
+            "counts": {
+              "strength": 810,
+              "luck": 5
+            }
+          },
+          "materialDelta": {
+            "coveredTrips": 26,
+            "counts": {
+              "strength": 2,
+              "luck": -4,
+              "imprint": 34,
+              "equip": 29,
+              "jewel": 6
+            }
+          }
+        },
+        "goldNet": -145150,
+        "townFlows": {
+          "shop": 316400,
+          "enhance": 479760,
+          "habitat": 30500,
+          "sales": 0,
+          "claims": 14000
+        },
+        "awardedXp": 147882,
+        "awardedAp": 6948,
+        "entrySlotHistogram": {
+          "0": 3,
+          "2": 11,
+          "1": 12
+        },
+        "equipmentFlows": {
+          "retainedGear": {
+            "coveredTrips": 26,
+            "count": 260
+          },
+          "drawnGear": {
+            "coveredTrips": 26,
+            "count": 314
+          },
+          "dismantledGear": {
+            "coveredTrips": 26,
+            "count": 280
+          }
+        },
+        "itemUse": {
+          "x_potion": 129,
+          "hi_ether": 14,
+          "hi_revive_salts": 60,
+          "hi_potion": 1
+        },
+        "trueWipesKnown": 6,
+        "lossesWithUnknownWipeStatus": 0,
+        "battlesByRole": {
+          "boss": {
+            "n": 6,
+            "wins": 1,
+            "questions": 155,
+            "qMedian": 23.0,
+            "qP90": 47,
+            "knockouts": 60,
+            "hpSpent": 111641,
+            "mpSpent": 1789
+          },
+          "normal": {
+            "n": 97,
+            "wins": 96,
+            "questions": 1141,
+            "qMedian": 10,
+            "qP90": 19,
+            "knockouts": 72,
+            "hpSpent": 322921,
+            "mpSpent": 17021
+          }
+        }
       },
       "8": {
-        "status": "unmeasured"
+        "status": "observed",
+        "firstTrip": 164,
+        "entryLvs": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "trips": 13,
+        "outcomes": {
+          "loss": 4,
+          "clear": 9
+        },
+        "battleCount": 66,
+        "wins": 62,
+        "questions": 1180,
+        "questionsTripMedian": 100,
+        "questionsTripP90": 123,
+        "lootGold": 1017200,
+        "effectsGold": 42700,
+        "endGold": 200365,
+        "endLvs": [
+          76,
+          76,
+          76,
+          76,
+          76,
+          76
+        ],
+        "endWeapon": [
+          {
+            "star": 8,
+            "rarity": "common",
+            "enh": 5
+          },
+          {
+            "star": 8,
+            "rarity": "rare",
+            "enh": 5
+          },
+          {
+            "star": 8,
+            "rarity": "epic",
+            "enh": 4
+          },
+          {
+            "star": 8,
+            "rarity": "rare",
+            "enh": 1
+          },
+          {
+            "star": 8,
+            "rarity": "epic",
+            "enh": 5
+          },
+          {
+            "star": 8,
+            "rarity": "epic",
+            "enh": 3
+          }
+        ],
+        "lastMaterialStock": {
+          "imprint_stone_race_humanoid_low": 1,
+          "imprint_stone_race_plant_low": 22,
+          "equipment_stone_bow": 18,
+          "equipment_stone_light": 13,
+          "adventure_jewel_status_limit": 8,
+          "imprint_stone_guard_low": 26,
+          "equipment_stone_medium": 2,
+          "adventure_jewel_ward_ice": 2,
+          "equipment_stone_shield": 3,
+          "imprint_stone_race_aberration_low": 1,
+          "imprint_stone_race_bird_low": 4,
+          "equipment_stone_small_shield": 3,
+          "imprint_stone_element_water_low": 12,
+          "equipment_stone_spear": 8,
+          "imprint_stone_race_spirit_low": 6,
+          "imprint_stone_race_machine_low": 5,
+          "equipment_stone_great_shield": 12,
+          "equipment_stone_scythe": 11,
+          "imprint_stone_element_dark_low": 4,
+          "equipment_stone_ring": 8,
+          "adventure_jewel_off_weakness": 4,
+          "imprint_stone_race_beast_low": 11,
+          "adventure_jewel_off_physical": 1,
+          "equipment_stone_gun": 3,
+          "imprint_stone_race_dragon_low": 3,
+          "equipment_stone_fist": 2,
+          "imprint_stone_element_slash_low": 17,
+          "adventure_jewel_bounty": 3,
+          "equipment_stone_whip": 30,
+          "imprint_stone_element_pierce_low": 14,
+          "equipment_stone_cloak": 3,
+          "adventure_jewel_ward_pierce": 3,
+          "imprint_stone_element_thunder_low": 17,
+          "imprint_stone_element_fire_low": 5,
+          "equipment_stone_heavy": 12,
+          "equipment_stone_necklace": 7,
+          "adventure_jewel_ward_fire": 1,
+          "imprint_stone_element_ice_low": 1,
+          "imprint_stone_curse_low": 5,
+          "imprint_stone_element_light_low": 5,
+          "equipment_stone_charm": 6,
+          "adventure_jewel_ward_none": 3,
+          "imprint_stone_race_undead_low": 1,
+          "equipment_stone_axe": 7,
+          "imprint_stone_element_wind_low": 8,
+          "imprint_stone_race_insect_low": 16,
+          "equipment_stone_sword": 20,
+          "adventure_jewel_status_dot": 2,
+          "imprint_stone_element_blunt_low": 27,
+          "adventure_jewel_ward_thunder": 22,
+          "adventure_jewel_status_lock": 1,
+          "imprint_stone_guard_mid": 6,
+          "adventure_jewel_ward_blunt": 11,
+          "adventure_jewel_ward_earth": 7,
+          "equipment_stone_fan": 12,
+          "imprint_stone_race_aquatic_low": 5,
+          "imprint_stone_element_slash_mid": 3,
+          "imprint_stone_race_insect_mid": 4,
+          "imprint_stone_element_blunt_mid": 7,
+          "imprint_stone_race_aquatic_mid": 3,
+          "equipment_stone_katana": 11,
+          "imprint_stone_race_demon_mid": 1,
+          "imprint_stone_race_demon_low": 4,
+          "imprint_stone_element_fire_mid": 1,
+          "adventure_jewel_ward_wind": 2,
+          "imprint_stone_element_wind_mid": 1,
+          "star_luck_mid": 3,
+          "star_luck_low": 3,
+          "imprint_stone_race_fairy_mid": 4,
+          "imprint_stone_race_fairy_low": 4,
+          "adventure_jewel_ward_slash": 6,
+          "imprint_stone_race_spirit_mid": 2,
+          "enhancement_stone_star_5": 2,
+          "enhancement_stone_star_1": 1,
+          "enhancement_stone_star_3": 2,
+          "enhancement_stone_star_4": 1,
+          "equipment_stone_dagger": 2,
+          "imprint_stone_element_thunder_mid": 1,
+          "enhancement_stone_star_8": 1,
+          "enhancement_stone_star_7": 1
+        },
+        "inventoryByClass": {
+          "imprint": 257,
+          "equip": 193,
+          "jewel": 76,
+          "luck": 6,
+          "strength": 8
+        },
+        "materialFlowsByClass": {
+          "materialLoot": {
+            "coveredTrips": 13,
+            "counts": {
+              "imprint": 36,
+              "equip": 23,
+              "jewel": 9,
+              "luck": 5
+            }
+          },
+          "materialSpend": {
+            "coveredTrips": 13,
+            "counts": {
+              "strength": 535,
+              "luck": 8,
+              "imprint": 4,
+              "equip": 1
+            }
+          },
+          "dismantleMaterials": {
+            "coveredTrips": 13,
+            "counts": {
+              "strength": 537,
+              "luck": 9
+            }
+          },
+          "materialDelta": {
+            "coveredTrips": 13,
+            "counts": {
+              "equip": 19,
+              "strength": 2,
+              "luck": 6,
+              "imprint": 26,
+              "jewel": 9
+            }
+          }
+        },
+        "goldNet": 114275,
+        "townFlows": {
+          "shop": 232200,
+          "enhance": 334625,
+          "habitat": 40000,
+          "sales": 0,
+          "claims": 27000
+        },
+        "awardedXp": 161040,
+        "awardedAp": 5292,
+        "entrySlotHistogram": {
+          "1": 7,
+          "3": 2,
+          "2": 2,
+          "0": 2
+        },
+        "equipmentFlows": {
+          "retainedGear": {
+            "coveredTrips": 13,
+            "count": 124
+          },
+          "drawnGear": {
+            "coveredTrips": 13,
+            "count": 176
+          },
+          "dismantledGear": {
+            "coveredTrips": 13,
+            "count": 141
+          }
+        },
+        "itemUse": {
+          "x_potion": 90,
+          "hi_revive_salts": 37,
+          "hi_ether": 25,
+          "ether": 3,
+          "vital_m": 2,
+          "mana_m": 5
+        },
+        "trueWipesKnown": 4,
+        "lossesWithUnknownWipeStatus": 0,
+        "battlesByRole": {
+          "boss": {
+            "n": 8,
+            "wins": 5,
+            "questions": 316,
+            "qMedian": 43.0,
+            "qP90": 48,
+            "knockouts": 46,
+            "hpSpent": 136556,
+            "mpSpent": 3352
+          },
+          "bounty": {
+            "n": 1,
+            "wins": 1,
+            "questions": 48,
+            "qMedian": 48,
+            "qP90": 48,
+            "knockouts": 6,
+            "hpSpent": 16750,
+            "mpSpent": 558
+          },
+          "midboss": {
+            "n": 3,
+            "wins": 3,
+            "questions": 100,
+            "qMedian": 33,
+            "qP90": 37,
+            "knockouts": 9,
+            "hpSpent": 32375,
+            "mpSpent": 1238
+          },
+          "normal": {
+            "n": 50,
+            "wins": 49,
+            "questions": 666,
+            "qMedian": 14.0,
+            "qP90": 18,
+            "knockouts": 19,
+            "hpSpent": 201865,
+            "mpSpent": 11417
+          },
+          "strong": {
+            "n": 4,
+            "wins": 4,
+            "questions": 50,
+            "qMedian": 12.0,
+            "qP90": 15,
+            "knockouts": 4,
+            "hpSpent": 14921,
+            "mpSpent": 860
+          }
+        }
       },
       "9": {
-        "status": "unmeasured"
+        "status": "observed",
+        "firstTrip": 177,
+        "entryLvs": [
+          76,
+          76,
+          76,
+          76,
+          76,
+          76
+        ],
+        "trips": 4,
+        "outcomes": {
+          "clear": 2,
+          "loss": 2
+        },
+        "battleCount": 21,
+        "wins": 19,
+        "questions": 293,
+        "questionsTripMedian": 79.5,
+        "questionsTripP90": 81,
+        "lootGold": 398600,
+        "effectsGold": 36000,
+        "endGold": 121795,
+        "endLvs": [
+          79,
+          79,
+          79,
+          79,
+          79,
+          79
+        ],
+        "endWeapon": [
+          {
+            "star": 8,
+            "rarity": "common",
+            "enh": 5
+          },
+          {
+            "star": 8,
+            "rarity": "rare",
+            "enh": 5
+          },
+          {
+            "star": 8,
+            "rarity": "epic",
+            "enh": 5
+          },
+          {
+            "star": 8,
+            "rarity": "rare",
+            "enh": 2
+          },
+          {
+            "star": 8,
+            "rarity": "epic",
+            "enh": 5
+          },
+          {
+            "star": 8,
+            "rarity": "epic",
+            "enh": 4
+          }
+        ],
+        "lastMaterialStock": {
+          "imprint_stone_race_humanoid_low": 1,
+          "imprint_stone_race_plant_low": 22,
+          "equipment_stone_bow": 18,
+          "equipment_stone_light": 13,
+          "adventure_jewel_status_limit": 8,
+          "imprint_stone_guard_low": 28,
+          "equipment_stone_medium": 2,
+          "adventure_jewel_ward_ice": 2,
+          "equipment_stone_shield": 5,
+          "imprint_stone_race_aberration_low": 1,
+          "imprint_stone_race_bird_low": 4,
+          "equipment_stone_small_shield": 3,
+          "imprint_stone_element_water_low": 12,
+          "equipment_stone_spear": 8,
+          "imprint_stone_race_spirit_low": 6,
+          "imprint_stone_race_machine_low": 5,
+          "equipment_stone_great_shield": 12,
+          "equipment_stone_scythe": 11,
+          "imprint_stone_element_dark_low": 4,
+          "equipment_stone_ring": 8,
+          "adventure_jewel_off_weakness": 4,
+          "imprint_stone_race_beast_low": 11,
+          "adventure_jewel_off_physical": 1,
+          "equipment_stone_gun": 3,
+          "imprint_stone_race_dragon_low": 3,
+          "equipment_stone_fist": 2,
+          "imprint_stone_element_slash_low": 17,
+          "adventure_jewel_bounty": 3,
+          "equipment_stone_whip": 30,
+          "imprint_stone_element_pierce_low": 15,
+          "equipment_stone_cloak": 3,
+          "adventure_jewel_ward_pierce": 3,
+          "imprint_stone_element_thunder_low": 17,
+          "imprint_stone_element_fire_low": 5,
+          "equipment_stone_heavy": 12,
+          "equipment_stone_necklace": 7,
+          "adventure_jewel_ward_fire": 1,
+          "imprint_stone_element_ice_low": 1,
+          "imprint_stone_curse_low": 5,
+          "imprint_stone_element_light_low": 5,
+          "equipment_stone_charm": 6,
+          "adventure_jewel_ward_none": 3,
+          "imprint_stone_race_undead_low": 1,
+          "equipment_stone_axe": 4,
+          "imprint_stone_element_wind_low": 8,
+          "imprint_stone_race_insect_low": 16,
+          "equipment_stone_sword": 20,
+          "adventure_jewel_status_dot": 2,
+          "imprint_stone_element_blunt_low": 27,
+          "adventure_jewel_ward_thunder": 22,
+          "adventure_jewel_status_lock": 1,
+          "imprint_stone_guard_mid": 7,
+          "adventure_jewel_ward_blunt": 11,
+          "adventure_jewel_ward_earth": 7,
+          "equipment_stone_fan": 12,
+          "imprint_stone_race_aquatic_low": 5,
+          "imprint_stone_element_slash_mid": 3,
+          "imprint_stone_race_insect_mid": 4,
+          "imprint_stone_element_blunt_mid": 7,
+          "imprint_stone_race_aquatic_mid": 3,
+          "equipment_stone_katana": 11,
+          "imprint_stone_race_demon_mid": 1,
+          "imprint_stone_race_demon_low": 4,
+          "imprint_stone_element_fire_mid": 1,
+          "adventure_jewel_ward_wind": 2,
+          "imprint_stone_element_wind_mid": 1,
+          "star_luck_mid": 4,
+          "star_luck_low": 2,
+          "imprint_stone_race_fairy_mid": 4,
+          "imprint_stone_race_fairy_low": 4,
+          "adventure_jewel_ward_slash": 6,
+          "imprint_stone_race_spirit_mid": 2,
+          "enhancement_stone_star_1": 1,
+          "enhancement_stone_star_4": 1,
+          "equipment_stone_dagger": 2,
+          "imprint_stone_element_thunder_mid": 1,
+          "enhancement_stone_star_7": 2,
+          "enhancement_stone_star_6": 2,
+          "star_luck_high": 1,
+          "imprint_stone_race_divine_beast_low": 2,
+          "enhancement_stone_star_9": 26,
+          "imprint_stone_race_beast_mid": 1
+        },
+        "inventoryByClass": {
+          "imprint": 264,
+          "equip": 192,
+          "jewel": 76,
+          "luck": 7,
+          "strength": 32
+        },
+        "materialFlowsByClass": {
+          "materialLoot": {
+            "coveredTrips": 4,
+            "counts": {
+              "imprint": 10,
+              "equip": 3,
+              "luck": 1
+            }
+          },
+          "materialSpend": {
+            "coveredTrips": 4,
+            "counts": {
+              "imprint": 1,
+              "strength": 198,
+              "equip": 3,
+              "luck": 1
+            }
+          },
+          "dismantleMaterials": {
+            "coveredTrips": 4,
+            "counts": {
+              "strength": 222,
+              "luck": 2
+            }
+          },
+          "materialDelta": {
+            "coveredTrips": 4,
+            "counts": {
+              "imprint": 7,
+              "equip": -1,
+              "luck": 1,
+              "strength": 24
+            }
+          }
+        },
+        "goldNet": -78570,
+        "townFlows": {
+          "shop": 183700,
+          "enhance": 88570,
+          "habitat": 0,
+          "sales": 0,
+          "claims": 13000
+        },
+        "awardedXp": 50262,
+        "awardedAp": 1356,
+        "entrySlotHistogram": {
+          "2": 2,
+          "0": 1,
+          "1": 1
+        },
+        "equipmentFlows": {
+          "retainedGear": {
+            "coveredTrips": 4,
+            "count": 30
+          },
+          "drawnGear": {
+            "coveredTrips": 4,
+            "count": 56
+          },
+          "dismantledGear": {
+            "coveredTrips": 4,
+            "count": 42
+          }
+        },
+        "itemUse": {
+          "elixir": 21,
+          "life_drop": 8,
+          "x_ether": 8
+        },
+        "trueWipesKnown": 2,
+        "lossesWithUnknownWipeStatus": 0,
+        "battlesByRole": {
+          "boss": {
+            "n": 2,
+            "wins": 0,
+            "questions": 41,
+            "qMedian": 20.5,
+            "qP90": 25,
+            "knockouts": 19,
+            "hpSpent": 45317,
+            "mpSpent": 596
+          },
+          "normal": {
+            "n": 19,
+            "wins": 19,
+            "questions": 252,
+            "qMedian": 13,
+            "qP90": 22,
+            "knockouts": 11,
+            "hpSpent": 85098,
+            "mpSpent": 4341
+          }
+        }
       },
       "10": {
         "status": "unmeasured"
@@ -1060,16 +2149,16 @@
         "status": "unmeasured"
       }
     },
-    "lootGold": 406350,
-    "spentEffects": 20340,
-    "awardedXp": 183918,
-    "awardedAp": 21388,
+    "lootGold": 3598730,
+    "spentEffects": 230290,
+    "awardedXp": 756042,
+    "awardedAp": 48268,
     "spentTown": {
-      "shop": 118150,
-      "enhance": 79385,
-      "habitat": 3400,
+      "shop": 1114150,
+      "enhance": 1362655,
+      "habitat": 90400,
       "sales": 2740,
-      "claims": 300
+      "claims": 118800
     }
   },
   {
@@ -1087,45 +2176,51 @@
       "recovery": "remote-947-capped-screening"
     },
     "status": "running_or_interrupted",
-    "tripCount": 93,
-    "questions": 3417,
-    "correct": 3417,
-    "battles": 336,
-    "wins": 330,
+    "tripCount": 197,
+    "questions": 8168,
+    "correct": 8168,
+    "battles": 750,
+    "wins": 744,
     "outcomes": {
-      "clear": 86,
+      "clear": 190,
       "retreat": 1,
       "loss": 6
     },
-    "maxEnteredStar": 3,
-    "highestClearedStar": 3,
-    "highestRegionalBossStar": 2,
+    "maxEnteredStar": 5,
+    "highestClearedStar": 5,
+    "highestRegionalBossStar": 4,
     "endgameMainCleared": false,
     "lastLv": [
-      22,
-      22,
-      22,
-      22,
-      22,
-      22
+      42,
+      42,
+      42,
+      42,
+      42,
+      42
     ],
-    "lastGold": 63100,
+    "lastGold": 296675,
     "introduced": 807,
-    "mastered": 0,
+    "mastered": 87,
     "distinctSeen": 807,
-    "virtualLearningDays": 19,
-    "assumedAnswerMinutesOnly": 1708.5,
+    "virtualLearningDays": 46,
+    "assumedAnswerMinutesOnly": 4084.0,
     "slotsUsed": {
-      "rarity": 50,
-      "enchant": 12,
-      "discovery": 11,
-      "precise": 4,
-      "offense": 2
+      "rarity": 101,
+      "enchant": 32,
+      "discovery": 24,
+      "precise": 14,
+      "offense": 3
+    },
+    "entrySlotHistogram": {
+      "0": 61,
+      "1": 103,
+      "2": 28,
+      "3": 5
     },
     "learningReasons": {
       "new": 807,
-      "practice": 1475,
-      "due": 1135
+      "practice": 4776,
+      "due": 2585
     },
     "byStar": {
       "1": {
@@ -1274,7 +2369,21 @@
             }
           }
         },
-        "goldNet": 220,
+        "goldNet": -1475,
+        "townFlows": {
+          "shop": 45750,
+          "enhance": 19575,
+          "habitat": 2200,
+          "sales": 0,
+          "claims": 2400
+        },
+        "awardedXp": 27504,
+        "awardedAp": 12888,
+        "entrySlotHistogram": {
+          "0": 17,
+          "1": 23,
+          "2": 7
+        },
         "equipmentFlows": {
           "retainedGear": {
             "coveredTrips": 47,
@@ -1351,26 +2460,26 @@
           14,
           14
         ],
-        "trips": 45,
+        "trips": 47,
         "outcomes": {
-          "clear": 42,
+          "clear": 44,
           "loss": 3
         },
-        "battleCount": 184,
-        "wins": 181,
-        "questions": 1755,
+        "battleCount": 192,
+        "wins": 189,
+        "questions": 1819,
         "questionsTripMedian": 39,
         "questionsTripP90": 61,
-        "lootGold": 147700,
-        "effectsGold": 7730,
-        "endGold": 63100,
+        "lootGold": 154150,
+        "effectsGold": 8130,
+        "endGold": 65335,
         "endLvs": [
-          22,
-          22,
-          22,
-          22,
-          22,
-          22
+          23,
+          23,
+          23,
+          23,
+          23,
+          23
         ],
         "endWeapon": [
           {
@@ -1416,7 +2525,7 @@
           "imprint_stone_race_bird_low": 2,
           "imprint_stone_race_giant_low": 3,
           "imprint_stone_race_aberration_low": 11,
-          "imprint_stone_guard_low": 33,
+          "imprint_stone_guard_low": 34,
           "adventure_jewel_ward_water": 6,
           "equipment_stone_greatsword": 3,
           "equipment_stone_hammer": 3,
@@ -1441,19 +2550,19 @@
           "imprint_stone_race_machine_low": 5,
           "imprint_stone_race_dragon_low": 2,
           "equipment_stone_great_shield": 5,
-          "adventure_jewel_off_physical": 13,
+          "adventure_jewel_off_physical": 14,
           "imprint_stone_race_beast_low": 5,
           "equipment_stone_ring": 4,
           "adventure_jewel_off_weakness": 3,
           "imprint_stone_race_undead_low": 8,
-          "adventure_jewel_status_dot": 9,
+          "adventure_jewel_status_dot": 10,
           "equipment_stone_heavy": 6,
-          "equipment_stone_staff": 15,
-          "imprint_stone_race_ghost_low": 32,
+          "equipment_stone_staff": 16,
+          "imprint_stone_race_ghost_low": 35,
           "equipment_stone_gun": 3,
           "equipment_stone_fist": 4,
-          "imprint_stone_element_slash_low": 16,
-          "equipment_stone_katana": 22,
+          "imprint_stone_element_slash_low": 18,
+          "equipment_stone_katana": 24,
           "equipment_stone_scythe": 7,
           "imprint_stone_element_dark_low": 6,
           "adventure_jewel_ward_light": 3,
@@ -1461,88 +2570,102 @@
           "imprint_stone_race_fairy_low": 1,
           "imprint_stone_element_earth_low": 2,
           "equipment_stone_bracelet": 2,
-          "enhancement_stone_star_2": 93,
+          "enhancement_stone_star_2": 107,
           "enhancement_stone_star_1": 1,
           "star_luck_mid": 1
         },
         "inventoryByClass": {
-          "imprint": 202,
-          "equip": 150,
-          "jewel": 73,
-          "strength": 94,
+          "imprint": 208,
+          "equip": 153,
+          "jewel": 75,
+          "strength": 108,
           "luck": 1
         },
         "materialFlowsByClass": {
           "materialLoot": {
-            "coveredTrips": 45,
+            "coveredTrips": 47,
             "counts": {
-              "imprint": 115,
-              "equip": 77,
-              "jewel": 30,
-              "luck": 20
+              "imprint": 121,
+              "equip": 80,
+              "jewel": 32,
+              "luck": 22
             }
           },
           "materialSpend": {
-            "coveredTrips": 45,
+            "coveredTrips": 47,
             "counts": {
-              "strength": 857,
+              "strength": 886,
               "equip": 3,
               "imprint": 2,
-              "luck": 27,
+              "luck": 29,
               "jewel": 4
             }
           },
           "dismantleMaterials": {
-            "coveredTrips": 45,
+            "coveredTrips": 47,
             "counts": {
-              "strength": 953,
+              "strength": 996,
               "luck": 4
             }
           },
           "materialDelta": {
-            "coveredTrips": 45,
+            "coveredTrips": 47,
             "counts": {
-              "equip": 73,
-              "imprint": 111,
-              "strength": 96,
-              "jewel": 26,
+              "equip": 76,
+              "imprint": 117,
+              "strength": 110,
+              "jewel": 28,
               "luck": -3
             }
           }
         },
-        "goldNet": 55035,
+        "goldNet": 50660,
+        "townFlows": {
+          "shop": 42750,
+          "enhance": 44150,
+          "habitat": 4200,
+          "sales": 0,
+          "claims": 5200
+        },
+        "awardedXp": 32256,
+        "awardedAp": 16416,
+        "entrySlotHistogram": {
+          "2": 5,
+          "1": 33,
+          "0": 9
+        },
         "equipmentFlows": {
           "retainedGear": {
-            "coveredTrips": 45,
-            "count": 493
+            "coveredTrips": 47,
+            "count": 513
           },
           "drawnGear": {
-            "coveredTrips": 45,
-            "count": 528
+            "coveredTrips": 47,
+            "count": 548
           },
           "dismantledGear": {
-            "coveredTrips": 45,
-            "count": 474
+            "coveredTrips": 47,
+            "count": 494
           }
         },
         "itemUse": {
-          "ether": 38,
-          "potion": 78,
-          "revive_salts": 23,
+          "ether": 39,
+          "potion": 81,
+          "revive_salts": 24,
           "hi_potion": 3
         },
         "trueWipesKnown": 3,
         "lossesWithUnknownWipeStatus": 0,
         "battlesByRole": {
           "boss": {
-            "n": 18,
-            "wins": 15,
-            "questions": 575,
-            "qMedian": 31.0,
+            "n": 19,
+            "wins": 16,
+            "questions": 602,
+            "qMedian": 31,
             "qP90": 42,
             "knockouts": 44,
-            "hpSpent": 61069,
-            "mpSpent": 4223
+            "hpSpent": 62654,
+            "mpSpent": 4455
           },
           "bounty": {
             "n": 2,
@@ -1565,14 +2688,14 @@
             "mpSpent": 621
           },
           "normal": {
-            "n": 161,
-            "wins": 161,
-            "questions": 1052,
-            "qMedian": 7,
+            "n": 168,
+            "wins": 168,
+            "questions": 1089,
+            "qMedian": 6.0,
             "qP90": 10,
-            "knockouts": 3,
-            "hpSpent": 40389,
-            "mpSpent": 12506
+            "knockouts": 4,
+            "hpSpent": 42923,
+            "mpSpent": 12983
           }
         }
       },
@@ -1587,54 +2710,54 @@
           18,
           18
         ],
-        "trips": 1,
+        "trips": 44,
         "outcomes": {
-          "clear": 1
+          "clear": 44
         },
-        "battleCount": 8,
-        "wins": 8,
-        "questions": 118,
-        "questionsTripMedian": 118,
-        "questionsTripP90": 118,
-        "lootGold": 14130,
-        "effectsGold": 520,
-        "endGold": 24145,
+        "battleCount": 173,
+        "wins": 173,
+        "questions": 1956,
+        "questionsTripMedian": 43.0,
+        "questionsTripP90": 65,
+        "lootGold": 274020,
+        "effectsGold": 14270,
+        "endGold": 60935,
         "endLvs": [
-          20,
-          20,
-          20,
-          20,
-          20,
-          20
+          33,
+          33,
+          33,
+          33,
+          33,
+          33
         ],
         "endWeapon": [
           {
-            "star": 2,
-            "rarity": "rare",
-            "enh": 3
-          },
-          {
-            "star": 2,
-            "rarity": "artifact",
-            "enh": 2
-          },
-          {
-            "star": 2,
+            "star": 4,
             "rarity": "epic",
             "enh": 3
           },
           {
-            "star": 2,
-            "rarity": "origin",
-            "enh": 2
+            "star": 4,
+            "rarity": "common",
+            "enh": 3
           },
           {
-            "star": 2,
-            "rarity": "artifact",
-            "enh": 2
+            "star": 3,
+            "rarity": "epic",
+            "enh": 3
           },
           {
-            "star": 2,
+            "star": 3,
+            "rarity": "epic",
+            "enh": 3
+          },
+          {
+            "star": 3,
+            "rarity": "legendary",
+            "enh": 3
+          },
+          {
+            "star": 3,
             "rarity": "epic",
             "enh": 3
           }
@@ -1643,15 +2766,15 @@
           "imprint_stone_race_humanoid_low": 2,
           "imprint_stone_race_plant_low": 5,
           "equipment_stone_bow": 5,
-          "equipment_stone_light": 3,
+          "equipment_stone_light": 8,
           "adventure_jewel_status_limit": 3,
-          "equipment_stone_small_shield": 3,
+          "equipment_stone_small_shield": 13,
           "adventure_jewel_ward_ice": 6,
           "equipment_stone_shield": 9,
           "imprint_stone_race_bird_low": 2,
           "imprint_stone_race_giant_low": 3,
           "imprint_stone_race_aberration_low": 11,
-          "imprint_stone_guard_low": 1,
+          "imprint_stone_guard_low": 34,
           "adventure_jewel_ward_water": 6,
           "equipment_stone_greatsword": 3,
           "equipment_stone_hammer": 3,
@@ -1660,118 +2783,687 @@
           "equipment_stone_medium": 2,
           "equipment_stone_instrument": 6,
           "imprint_stone_element_wind_low": 5,
-          "equipment_stone_cloak": 1,
+          "equipment_stone_cloak": 14,
           "adventure_jewel_status_weak": 2,
-          "equipment_stone_charm": 2,
+          "equipment_stone_charm": 14,
           "adventure_jewel_off_magic": 2,
-          "imprint_stone_race_insect_low": 2,
+          "imprint_stone_race_insect_low": 4,
           "equipment_stone_sword": 27,
-          "imprint_stone_element_pierce_low": 38,
+          "imprint_stone_element_pierce_low": 43,
           "adventure_jewel_status_lock": 24,
-          "equipment_stone_dagger": 7,
+          "equipment_stone_dagger": 15,
           "imprint_stone_race_amorphous_low": 12,
-          "imprint_stone_element_water_low": 6,
-          "equipment_stone_spear": 4,
+          "imprint_stone_element_water_low": 13,
+          "equipment_stone_spear": 6,
           "imprint_stone_race_spirit_low": 4,
           "imprint_stone_race_machine_low": 5,
           "imprint_stone_race_dragon_low": 2,
-          "equipment_stone_great_shield": 5,
-          "adventure_jewel_off_physical": 5,
+          "equipment_stone_great_shield": 6,
+          "adventure_jewel_off_physical": 12,
           "imprint_stone_race_beast_low": 5,
           "equipment_stone_ring": 4,
-          "adventure_jewel_off_weakness": 3,
-          "imprint_stone_race_undead_low": 1,
-          "adventure_jewel_status_dot": 1,
-          "equipment_stone_heavy": 1,
-          "equipment_stone_staff": 2,
-          "imprint_stone_race_ghost_low": 5,
-          "equipment_stone_gun": 2,
+          "adventure_jewel_off_weakness": 4,
+          "imprint_stone_race_undead_low": 8,
+          "adventure_jewel_status_dot": 10,
+          "equipment_stone_heavy": 11,
+          "equipment_stone_staff": 15,
+          "imprint_stone_race_ghost_low": 35,
+          "equipment_stone_gun": 3,
+          "equipment_stone_fist": 13,
+          "imprint_stone_element_slash_low": 24,
+          "equipment_stone_katana": 26,
+          "equipment_stone_scythe": 7,
+          "imprint_stone_element_dark_low": 6,
+          "adventure_jewel_ward_light": 3,
+          "equipment_stone_axe": 6,
+          "imprint_stone_race_fairy_low": 1,
+          "imprint_stone_element_earth_low": 6,
+          "equipment_stone_bracelet": 2,
+          "equipment_stone_whip": 6,
+          "adventure_jewel_bounty": 5,
+          "equipment_stone_tome": 6,
+          "imprint_stone_element_light_low": 20,
+          "adventure_jewel_ward_blunt": 1,
+          "imprint_stone_race_divine_beast_low": 1,
+          "imprint_stone_element_fire_low": 8,
+          "imprint_stone_curse_low": 2,
+          "adventure_jewel_ward_pierce": 6,
+          "imprint_stone_element_ice_low": 2,
+          "equipment_stone_fan": 3,
+          "imprint_stone_element_thunder_low": 9,
+          "adventure_jewel_ward_none": 12,
           "star_luck_mid": 1,
-          "star_luck_low": 2,
-          "equipment_stone_fist": 4,
-          "imprint_stone_element_slash_low": 4
+          "equipment_stone_necklace": 7,
+          "imprint_stone_warrior_low": 2,
+          "adventure_jewel_ward_earth": 1,
+          "imprint_stone_race_aquatic_low": 4,
+          "star_luck_high": 3,
+          "enhancement_stone_star_1": 2,
+          "adventure_jewel_ward_thunder": 5,
+          "imprint_stone_bless_low": 7,
+          "imprint_stone_element_blunt_low": 11,
+          "enhancement_stone_star_3": 21,
+          "enhancement_stone_star_2": 1
         },
         "inventoryByClass": {
-          "imprint": 115,
-          "equip": 93,
-          "jewel": 54,
-          "luck": 3
+          "imprint": 298,
+          "equip": 240,
+          "jewel": 104,
+          "luck": 4,
+          "strength": 24
+        },
+        "materialFlowsByClass": {
+          "materialLoot": {
+            "coveredTrips": 44,
+            "counts": {
+              "luck": 18,
+              "equip": 92,
+              "imprint": 103,
+              "jewel": 33
+            }
+          },
+          "materialSpend": {
+            "coveredTrips": 44,
+            "counts": {
+              "strength": 1363,
+              "equip": 3,
+              "luck": 19,
+              "imprint": 9
+            }
+          },
+          "dismantleMaterials": {
+            "coveredTrips": 44,
+            "counts": {
+              "strength": 1241,
+              "luck": 4
+            }
+          },
+          "materialDelta": {
+            "coveredTrips": 44,
+            "counts": {
+              "equip": 89,
+              "imprint": 94,
+              "jewel": 33,
+              "strength": -122,
+              "luck": 3
+            }
+          }
+        },
+        "goldNet": 745,
+        "townFlows": {
+          "shop": 163200,
+          "enhance": 90705,
+          "habitat": 12300,
+          "sales": 0,
+          "claims": 7200
+        },
+        "awardedXp": 83406,
+        "awardedAp": 16176,
+        "entrySlotHistogram": {
+          "1": 19,
+          "2": 7,
+          "3": 1,
+          "0": 17
+        },
+        "equipmentFlows": {
+          "retainedGear": {
+            "coveredTrips": 44,
+            "count": 497
+          },
+          "drawnGear": {
+            "coveredTrips": 44,
+            "count": 497
+          },
+          "dismantledGear": {
+            "coveredTrips": 44,
+            "count": 483
+          }
+        },
+        "itemUse": {
+          "hi_potion": 142,
+          "numb_remedy": 2,
+          "potion": 4,
+          "ether": 23,
+          "revive_salts": 2,
+          "hi_revive_salts": 55,
+          "panacea": 1
+        },
+        "trueWipesKnown": 0,
+        "lossesWithUnknownWipeStatus": 0,
+        "battlesByRole": {
+          "boss": {
+            "n": 11,
+            "wins": 11,
+            "questions": 413,
+            "qMedian": 39,
+            "qP90": 41,
+            "knockouts": 20,
+            "hpSpent": 50213,
+            "mpSpent": 3096
+          },
+          "bounty": {
+            "n": 2,
+            "wins": 2,
+            "questions": 69,
+            "qMedian": 34.5,
+            "qP90": 38,
+            "knockouts": 10,
+            "hpSpent": 16170,
+            "mpSpent": 664
+          },
+          "midboss": {
+            "n": 1,
+            "wins": 1,
+            "questions": 30,
+            "qMedian": 30,
+            "qP90": 30,
+            "knockouts": 3,
+            "hpSpent": 5796,
+            "mpSpent": 217
+          },
+          "normal": {
+            "n": 159,
+            "wins": 159,
+            "questions": 1444,
+            "qMedian": 8,
+            "qP90": 17,
+            "knockouts": 44,
+            "hpSpent": 142278,
+            "mpSpent": 16016
+          }
+        }
+      },
+      "4": {
+        "status": "observed",
+        "firstTrip": 121,
+        "entryLvs": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "trips": 58,
+        "outcomes": {
+          "clear": 58
+        },
+        "battleCount": 237,
+        "wins": 237,
+        "questions": 2818,
+        "questionsTripMedian": 33.5,
+        "questionsTripP90": 106,
+        "lootGold": 642110,
+        "effectsGold": 41190,
+        "endGold": 296675,
+        "endLvs": [
+          42,
+          42,
+          42,
+          42,
+          42,
+          42
+        ],
+        "endWeapon": [
+          {
+            "star": 4,
+            "rarity": "legendary",
+            "enh": 4
+          },
+          {
+            "star": 5,
+            "rarity": "uncommon",
+            "enh": 3
+          },
+          {
+            "star": 4,
+            "rarity": "artifact",
+            "enh": 4
+          },
+          {
+            "star": 4,
+            "rarity": "rare",
+            "enh": 3
+          },
+          {
+            "star": 4,
+            "rarity": "artifact",
+            "enh": 4
+          },
+          {
+            "star": 4,
+            "rarity": "artifact",
+            "enh": 3
+          }
+        ],
+        "lastMaterialStock": {
+          "imprint_stone_race_humanoid_low": 2,
+          "imprint_stone_race_plant_low": 5,
+          "equipment_stone_bow": 5,
+          "equipment_stone_light": 13,
+          "adventure_jewel_status_limit": 3,
+          "equipment_stone_small_shield": 14,
+          "adventure_jewel_ward_ice": 6,
+          "equipment_stone_shield": 12,
+          "imprint_stone_race_bird_low": 34,
+          "imprint_stone_race_giant_low": 3,
+          "imprint_stone_race_aberration_low": 11,
+          "imprint_stone_guard_low": 36,
+          "adventure_jewel_ward_water": 6,
+          "equipment_stone_greatsword": 3,
+          "equipment_stone_hammer": 10,
+          "adventure_jewel_ward_slash": 26,
+          "imprint_stone_race_golem_low": 2,
+          "equipment_stone_medium": 4,
+          "equipment_stone_instrument": 4,
+          "imprint_stone_element_wind_low": 6,
+          "equipment_stone_cloak": 14,
+          "adventure_jewel_status_weak": 2,
+          "equipment_stone_charm": 15,
+          "adventure_jewel_off_magic": 2,
+          "imprint_stone_race_insect_low": 7,
+          "equipment_stone_sword": 35,
+          "imprint_stone_element_pierce_low": 47,
+          "adventure_jewel_status_lock": 37,
+          "equipment_stone_dagger": 21,
+          "imprint_stone_race_amorphous_low": 12,
+          "imprint_stone_element_water_low": 13,
+          "equipment_stone_spear": 6,
+          "imprint_stone_race_spirit_low": 4,
+          "imprint_stone_race_machine_low": 5,
+          "imprint_stone_race_dragon_low": 34,
+          "equipment_stone_great_shield": 6,
+          "adventure_jewel_off_physical": 12,
+          "imprint_stone_race_beast_low": 5,
+          "equipment_stone_ring": 4,
+          "adventure_jewel_off_weakness": 4,
+          "imprint_stone_race_undead_low": 11,
+          "adventure_jewel_status_dot": 13,
+          "equipment_stone_heavy": 11,
+          "equipment_stone_staff": 14,
+          "imprint_stone_race_ghost_low": 35,
+          "equipment_stone_gun": 3,
+          "equipment_stone_fist": 17,
+          "imprint_stone_element_slash_low": 24,
+          "equipment_stone_katana": 26,
+          "equipment_stone_scythe": 8,
+          "imprint_stone_element_dark_low": 18,
+          "adventure_jewel_ward_light": 3,
+          "equipment_stone_axe": 44,
+          "imprint_stone_race_fairy_low": 5,
+          "imprint_stone_element_earth_low": 11,
+          "equipment_stone_bracelet": 2,
+          "equipment_stone_whip": 9,
+          "adventure_jewel_bounty": 8,
+          "equipment_stone_tome": 5,
+          "imprint_stone_element_light_low": 20,
+          "adventure_jewel_ward_blunt": 1,
+          "imprint_stone_race_divine_beast_low": 1,
+          "imprint_stone_element_fire_low": 22,
+          "imprint_stone_curse_low": 6,
+          "adventure_jewel_ward_pierce": 6,
+          "imprint_stone_element_ice_low": 2,
+          "equipment_stone_fan": 3,
+          "imprint_stone_element_thunder_low": 11,
+          "adventure_jewel_ward_none": 14,
+          "equipment_stone_necklace": 9,
+          "adventure_jewel_ward_earth": 1,
+          "imprint_stone_race_aquatic_low": 14,
+          "adventure_jewel_ward_thunder": 7,
+          "imprint_stone_element_blunt_low": 15,
+          "imprint_stone_race_demon_mid": 1,
+          "imprint_stone_race_demon_low": 1,
+          "enhancement_stone_star_5": 2,
+          "enhancement_stone_star_4": 424,
+          "enhancement_stone_star_2": 2,
+          "enhancement_stone_star_3": 2
+        },
+        "inventoryByClass": {
+          "imprint": 423,
+          "equip": 317,
+          "jewel": 151,
+          "strength": 430
+        },
+        "materialFlowsByClass": {
+          "materialLoot": {
+            "coveredTrips": 58,
+            "counts": {
+              "luck": 18,
+              "equip": 85,
+              "imprint": 135,
+              "jewel": 47
+            }
+          },
+          "materialSpend": {
+            "coveredTrips": 58,
+            "counts": {
+              "strength": 1272,
+              "jewel": 2,
+              "equip": 7,
+              "luck": 30,
+              "imprint": 11
+            }
+          },
+          "dismantleMaterials": {
+            "coveredTrips": 58,
+            "counts": {
+              "strength": 1715,
+              "luck": 11
+            }
+          },
+          "materialDelta": {
+            "coveredTrips": 58,
+            "counts": {
+              "jewel": 45,
+              "equip": 78,
+              "strength": 443,
+              "luck": -1,
+              "imprint": 124
+            }
+          }
+        },
+        "goldNet": 249285,
+        "townFlows": {
+          "shop": 173900,
+          "enhance": 162735,
+          "habitat": 22500,
+          "sales": 0,
+          "claims": 7500
+        },
+        "awardedXp": 93918,
+        "awardedAp": 21894,
+        "entrySlotHistogram": {
+          "3": 4,
+          "2": 8,
+          "1": 28,
+          "0": 18
+        },
+        "equipmentFlows": {
+          "retainedGear": {
+            "coveredTrips": 58,
+            "count": 728
+          },
+          "drawnGear": {
+            "coveredTrips": 58,
+            "count": 728
+          },
+          "dismantledGear": {
+            "coveredTrips": 58,
+            "count": 730
+          }
+        },
+        "itemUse": {
+          "hi_potion": 163,
+          "hi_revive_salts": 34,
+          "wake_herb": 1,
+          "ether": 64,
+          "panacea": 1
+        },
+        "trueWipesKnown": 0,
+        "lossesWithUnknownWipeStatus": 0,
+        "battlesByRole": {
+          "boss": {
+            "n": 5,
+            "wins": 5,
+            "questions": 171,
+            "qMedian": 34,
+            "qP90": 40,
+            "knockouts": 2,
+            "hpSpent": 33979,
+            "mpSpent": 1596
+          },
+          "bounty": {
+            "n": 3,
+            "wins": 3,
+            "questions": 124,
+            "qMedian": 43,
+            "qP90": 43,
+            "knockouts": 8,
+            "hpSpent": 19380,
+            "mpSpent": 1163
+          },
+          "midboss": {
+            "n": 2,
+            "wins": 2,
+            "questions": 48,
+            "qMedian": 24.0,
+            "qP90": 25,
+            "knockouts": 3,
+            "hpSpent": 6491,
+            "mpSpent": 452
+          },
+          "normal": {
+            "n": 227,
+            "wins": 227,
+            "questions": 2475,
+            "qMedian": 9,
+            "qP90": 29,
+            "knockouts": 32,
+            "hpSpent": 281536,
+            "mpSpent": 30995
+          }
+        }
+      },
+      "5": {
+        "status": "observed",
+        "firstTrip": 160,
+        "entryLvs": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          38
+        ],
+        "trips": 1,
+        "outcomes": {
+          "clear": 1
+        },
+        "battleCount": 4,
+        "wins": 4,
+        "questions": 31,
+        "questionsTripMedian": 31,
+        "questionsTripP90": 31,
+        "lootGold": 16600,
+        "effectsGold": 2350,
+        "endGold": 100315,
+        "endLvs": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          38
+        ],
+        "endWeapon": [
+          {
+            "star": 4,
+            "rarity": "legendary",
+            "enh": 4
+          },
+          {
+            "star": 4,
+            "rarity": "artifact",
+            "enh": 4
+          },
+          {
+            "star": 4,
+            "rarity": "legendary",
+            "enh": 1
+          },
+          {
+            "star": 4,
+            "rarity": "rare",
+            "enh": 4
+          },
+          {
+            "star": 4,
+            "rarity": "artifact",
+            "enh": 4
+          },
+          {
+            "star": 4,
+            "rarity": "legendary",
+            "enh": 4
+          }
+        ],
+        "lastMaterialStock": {
+          "imprint_stone_race_humanoid_low": 2,
+          "imprint_stone_race_plant_low": 5,
+          "equipment_stone_bow": 5,
+          "equipment_stone_light": 13,
+          "adventure_jewel_status_limit": 3,
+          "equipment_stone_small_shield": 13,
+          "adventure_jewel_ward_ice": 6,
+          "equipment_stone_shield": 9,
+          "imprint_stone_race_bird_low": 22,
+          "imprint_stone_race_giant_low": 3,
+          "imprint_stone_race_aberration_low": 11,
+          "imprint_stone_guard_low": 34,
+          "adventure_jewel_ward_water": 6,
+          "equipment_stone_greatsword": 3,
+          "equipment_stone_hammer": 3,
+          "adventure_jewel_ward_slash": 5,
+          "imprint_stone_race_golem_low": 2,
+          "equipment_stone_medium": 2,
+          "equipment_stone_instrument": 6,
+          "imprint_stone_element_wind_low": 6,
+          "equipment_stone_cloak": 14,
+          "adventure_jewel_status_weak": 2,
+          "equipment_stone_charm": 15,
+          "adventure_jewel_off_magic": 2,
+          "imprint_stone_race_insect_low": 7,
+          "equipment_stone_sword": 29,
+          "imprint_stone_element_pierce_low": 43,
+          "adventure_jewel_status_lock": 25,
+          "equipment_stone_dagger": 21,
+          "imprint_stone_race_amorphous_low": 12,
+          "imprint_stone_element_water_low": 13,
+          "equipment_stone_spear": 6,
+          "imprint_stone_race_spirit_low": 4,
+          "imprint_stone_race_machine_low": 5,
+          "imprint_stone_race_dragon_low": 2,
+          "equipment_stone_great_shield": 6,
+          "adventure_jewel_off_physical": 12,
+          "imprint_stone_race_beast_low": 5,
+          "equipment_stone_ring": 4,
+          "adventure_jewel_off_weakness": 4,
+          "imprint_stone_race_undead_low": 8,
+          "adventure_jewel_status_dot": 10,
+          "equipment_stone_heavy": 11,
+          "equipment_stone_staff": 13,
+          "imprint_stone_race_ghost_low": 35,
+          "equipment_stone_gun": 3,
+          "equipment_stone_fist": 17,
+          "imprint_stone_element_slash_low": 24,
+          "equipment_stone_katana": 26,
+          "equipment_stone_scythe": 7,
+          "imprint_stone_element_dark_low": 6,
+          "adventure_jewel_ward_light": 3,
+          "equipment_stone_axe": 14,
+          "imprint_stone_race_fairy_low": 1,
+          "imprint_stone_element_earth_low": 11,
+          "equipment_stone_bracelet": 2,
+          "equipment_stone_whip": 6,
+          "adventure_jewel_bounty": 8,
+          "equipment_stone_tome": 5,
+          "imprint_stone_element_light_low": 20,
+          "adventure_jewel_ward_blunt": 1,
+          "imprint_stone_race_divine_beast_low": 1,
+          "imprint_stone_element_fire_low": 8,
+          "imprint_stone_curse_low": 2,
+          "adventure_jewel_ward_pierce": 6,
+          "imprint_stone_element_ice_low": 2,
+          "equipment_stone_fan": 3,
+          "imprint_stone_element_thunder_low": 9,
+          "adventure_jewel_ward_none": 12,
+          "equipment_stone_necklace": 7,
+          "adventure_jewel_ward_earth": 1,
+          "imprint_stone_race_aquatic_low": 14,
+          "adventure_jewel_ward_thunder": 5,
+          "imprint_stone_element_blunt_low": 11,
+          "imprint_stone_race_demon_mid": 1,
+          "imprint_stone_race_demon_low": 1
+        },
+        "inventoryByClass": {
+          "imprint": 330,
+          "equip": 263,
+          "jewel": 111
         },
         "materialFlowsByClass": {
           "materialLoot": {
             "coveredTrips": 1,
             "counts": {
-              "luck": 1,
-              "equip": 5,
-              "imprint": 6,
-              "jewel": 2
+              "imprint": 3,
+              "equip": 2
             }
           },
           "materialSpend": {
             "coveredTrips": 1,
             "counts": {
-              "strength": 159,
+              "strength": 148,
               "equip": 1
             }
           },
           "dismantleMaterials": {
             "coveredTrips": 1,
             "counts": {
-              "strength": 156,
-              "luck": 2
+              "strength": 146
             }
           },
           "materialDelta": {
             "coveredTrips": 1,
             "counts": {
-              "equip": 4,
-              "imprint": 6,
-              "jewel": 2,
-              "strength": -3,
-              "luck": 3
+              "imprint": 3,
+              "equip": 1,
+              "strength": -2
             }
           }
         },
-        "goldNet": 6150,
+        "goldNet": -12540,
+        "townFlows": {
+          "shop": 2400,
+          "enhance": 18390,
+          "habitat": 6000,
+          "sales": 0,
+          "claims": 0
+        },
+        "awardedXp": 5826,
+        "awardedAp": 288,
+        "entrySlotHistogram": {
+          "2": 1
+        },
         "equipmentFlows": {
           "retainedGear": {
             "coveredTrips": 1,
-            "count": 23
+            "count": 13
           },
           "drawnGear": {
             "coveredTrips": 1,
-            "count": 23
+            "count": 13
           },
           "dismantledGear": {
             "coveredTrips": 1,
-            "count": 34
+            "count": 32
           }
         },
         "itemUse": {
-          "hi_potion": 4,
-          "numb_remedy": 1,
-          "potion": 1
+          "hi_potion": 3
         },
         "trueWipesKnown": 0,
         "lossesWithUnknownWipeStatus": 0,
         "battlesByRole": {
           "normal": {
-            "n": 8,
-            "wins": 8,
-            "questions": 118,
-            "qMedian": 15.0,
-            "qP90": 21,
-            "knockouts": 0,
-            "hpSpent": 8460,
-            "mpSpent": 833
+            "n": 4,
+            "wins": 4,
+            "questions": 31,
+            "qMedian": 8.0,
+            "qP90": 10,
+            "knockouts": 1,
+            "hpSpent": 4647,
+            "mpSpent": 489
           }
         }
-      },
-      "4": {
-        "status": "unmeasured"
-      },
-      "5": {
-        "status": "unmeasured"
       },
       "6": {
         "status": "unmeasured"
@@ -1796,24 +3488,24 @@
       }
     },
     "postFork": {
-      "trips": 63,
-      "questions": 2508,
-      "battles": 243,
+      "trips": 167,
+      "questions": 7259,
+      "battles": 657,
       "outcomes": {
-        "clear": 60,
+        "clear": 164,
         "loss": 3
       }
     },
-    "lootGold": 232160,
-    "spentEffects": 12460,
-    "awardedXp": 72216,
-    "awardedAp": 29160,
+    "lootGold": 1157210,
+    "spentEffects": 70150,
+    "awardedXp": 242910,
+    "awardedAp": 67662,
     "spentTown": {
-      "shop": 90600,
-      "enhance": 65970,
-      "habitat": 7500,
+      "shop": 428000,
+      "enhance": 335555,
+      "habitat": 47200,
       "sales": 0,
-      "claims": 9400
+      "claims": 22300
     }
   }
 ]
