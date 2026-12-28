@@ -33,9 +33,10 @@ test('闘技場v2の5種族・弱点数・全状態異常の有効数と実戦�
     assert.equal(Object.keys(e.statusAffinity).length,data.statusEffects.size);
     assert.equal(Object.values(e.statusAffinity).filter(x=>x==='〇'||x==='◎'||x==='★').length,[5,4,4,3,3][i]);
     for(const [id] of data.statusEffects){
-      const allowed=e.statusAffinity[id]!=='×';
-      assert.equal(enemyStatusChance(data,e,2,id,.5,false)>0,allowed,'通常の付与率');
-      assert.equal(enemyStatusChance(data,e,2,id,.5,true)>0,allowed,'制御異常の付与率');
+      // #940でボスの挑発耐性・無効は実戦時だけ解除される。マスターの他異常の相性は引き続き厳密に検証する。
+      const allowed=id==='taunt'||e.statusAffinity[id]!=='×';
+      assert.equal(enemyStatusChance(data,e,2,id,.5,false)>0,allowed,`${e.monsterId}/${id}: 通常の付与率`);
+      assert.equal(enemyStatusChance(data,e,2,id,.5,true)>0,allowed,`${e.monsterId}/${id}: 制御異常の付与率`);
     }
     for(const [id] of data.elements){
       const multiplier=elementMul(data,e,id);
