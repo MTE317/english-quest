@@ -1,7 +1,7 @@
 import { delayOpeningEscape, rareHit, rareTurn, rareDefeat } from './rare-species.js';
-import { rareRewards } from './rare-rewards.js';
+import { rareRewards } from './rare-rewards.js?v=battle-step3-1';
 import {design,skillKey as f2,weaponProfile,proficiency,arrowBonus} from './f2.js';
-import {dropRefreshRole} from './drop-refresh.js?v=step9-debug-cleanup-1';
+import {dropRefreshRole} from './drop-refresh.js?v=battle-step3-1';
 import { machine as machineBase, puppetGuard, ghostPower } from './job-effect-values.js';
 import { usesGearGap, weaponStarFactor, armorStarFactor } from './early-encounter-balance.js';
 import { statusValueFor, statusBaseRateFor, statusRateCap, enemyStatusDuration, BURN_STR_DOWN, BIND_SPD_DOWN, tauntTarget, reassessEnemyProfile, playerAuthoredRate, STATUS_URGENCY } from './status-balance.js';
@@ -17,15 +17,15 @@ import {
   currentPureCure, cureRecipientBlock, skillCuresPetrify,
 } from './skill-cure-targets.js';
 import {legendFirst,legendValue,legendTarget,legendTargetBlock,legendBlock,firstLegendMpSave,firstLegendMpCost,
-  legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js?v=step9-debug-cleanup-1';
+  legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js?v=battle-step3-1';
 import {industryRule,industryMachine,repairable,industryGuardActive,industryTargetBlock,transformIndustry,industryDamage,industryPart,industryPartyDamage,industryPartyAccuracy,resolveIndustrySupport,industryAffinity,finishIndustryEnemy} from './industry-skill-refresh.js?v=player-support-1';
 import {soulCondition,soulSkillMultiplier,soulOutgoingBonus,beginSoulAction,finishSoulEnemy,grantSoul,canGhostStrike} from './soul-skill-refresh.js';
 import {horizonRule,horizonChoices,horizonTarget,horizonBlock,horizonTargetBlock,horizonAtRound,horizonAtAlly,
-  horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js?v=step9-debug-cleanup-1';
+  horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js?v=battle-step3-1';
 import {tacticsOffense,tacticsCut,tacticsEvasion,tacticsEvadeCounter,consumeTacticsGuard,tacticsAttackSpent,consumeTacticsHeal,finishTacticsEnemy} from './tactics-skill-refresh.js';
 import { applySupportSkill, supportElementAffinity, supportElementPart, supportEntry, supportFieldResist,
   supportMpRate, supportPrevented, supportRule, supportSkillBlock, supportSkillPower, supportStatusRate,
-  supportTargetBlock } from './support-skill-refresh.js?v=step9-debug-cleanup-1';
+  supportTargetBlock } from './support-skill-refresh.js?v=battle-step3-1';
 import { battleMpBudgetActive, deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
 import { applyGardenSkill, gardenBeast, gardenBlock, gardenMaxHp, gardenRule, gardenTargetKind, gardenValue, usefulGardenTarget } from './garden-skill-refresh.js?v=player-support-1';
@@ -34,8 +34,8 @@ import { activeDevice, applyStagecraft, directStagecraftAttack, stagecraftBlock,
 import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=gear12-1';
-import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=step9-debug-cleanup-1';
-import { AFFIX_V4_STACK_LIMITS, isAffixV4Gear, memberHasAffixV4, rollSkillProcV4 } from './affix-design-v4.js';
+import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=battle-step3-1';
+import { affixV4Active, AFFIX_V4_STACK_LIMITS, isAffixV4Gear, memberHasAffixV4, rollSkillProcV4 } from './affix-design-v4.js';
 import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
@@ -53,19 +53,19 @@ import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill,
 //
 // 式・効果の上限は data/balance.json から読む。BATTLE_FORMULAS は旧データ向けの既定値。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=step9-debug-cleanup-1';
+import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=battle-step3-1';
 import { natureResources, natureBlock, natureTargetBlock, natureMpSave, natureEvasion, natureIncomingCut,
-  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=step9-debug-cleanup-1';
+  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=battle-step3-1';
 import { legendaryTarget, legendaryBlock, legendaryTargetBlock, legendaryMpSave, legendaryAttackBonus, legendaryAccuracy,
  legendaryAttackUsed, legendaryIncomingCut, legendaryElementCut, legendaryAfterDamage, legendaryOnCover, legendaryOnHit,
- clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=step9-debug-cleanup-1';
+ clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=battle-step3-1';
 import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplier,finalIncomingCut,finalBeforeFatal,
- finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=step9-debug-cleanup-1';
+ finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=battle-step3-1';
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
-  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=step9-debug-cleanup-1';
+  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=battle-step3-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=step9-debug-cleanup-1';
-import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=step9-debug-cleanup-1';
+import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=battle-step3-1';
+import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=battle-step3-1';
 import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities, learnMonsterAction } from './monster-knowledge.js?v=observed-actions-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
@@ -79,7 +79,7 @@ import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiv
   notePrimaryKill, recordSelfSupport, applySpecialistRules,
   activeMark, preparePursuitAttack, pursuitAccuracy, conditionalTargetCrit, pursuitDefIgnore, pursuitStatusBonus,
   recordPrimaryHits, preparationSnapshot, recordPreparation, applyPursuitJumpRules, isAirborne, landingAction,
-  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=step9-debug-cleanup-1';
+  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=battle-step3-1';
 
 /** balance.json にまだ式がないもの（sim と同じ） */
 export const BATTLE_FORMULAS = Object.freeze({
@@ -342,6 +342,9 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false 
 }
 
 // ---------------- 戦闘を始める ----------------
+const carriesBetweenBattles = (data, id, state) => id !== 'stun' && id !== 'taunt' &&
+  data.statusEffects.has(id) && !state?.battleOnly;
+
 /**
  * @param enemies makeEnemy で作った敵の配列
  * @param seed 乱数の種（整数）
@@ -361,7 +364,7 @@ export function createBattle(data, game, { enemies, seed = Date.now(), canFlee =
     ...(usesMndHealing(data, { healingRulesGeneration }) ? { healingRulesGeneration } : {}),
     v: 1, rng: seed >>> 0, round: 0, queue: [], turn: null, result: null, canFlee, firstBattle,
     allies: game.party.map((m) => ({
-      statuses: Object.fromEntries((m.persist ?? []).filter((id) => data.statusEffects.has(id) && id !== 'stun' && id !== 'taunt').map((id) => [id, { turns: data.statusEffects.get(id).turns, n: 1, ...m.persistState?.[id],
+      statuses: Object.fromEntries((m.persist ?? []).filter(id => carriesBetweenBattles(data, id, m.persistState?.[id])).map((id) => [id, { turns: data.statusEffects.get(id).turns, n: 1, ...m.persistState?.[id],
         ...(id === 'weaken' && m.persistState?.[id]?.turns === 99 ? { turns: data.statusEffects.get(id).turns } : {}) }])),
       buffs: {}, masterEffects: {}, imbue: null, loaded: 0, weaponEnchant: null, jobOpportunities: 0, once: [], endured: false,
       firstAttackUsed: false, normalSkillReady: false, evadeCounterRound: -1, anger: 0,
@@ -1376,8 +1379,19 @@ function skillBlock(data, game, b, i, s) {
   return '';
 }
 
-const BATTLE_ITEM_EFFECTS = ['heal_hp', 'heal_hp_pct', 'heal_hp_all', 'heal_hp_all_pct', 'heal_mp', 'heal_mp_pct', 'revive_pct', 'cure_status',
-  'receive_heal', 'buff_str', 'buff_mag', 'buff_def', 'buff_res', 'buff_spd', 'buff_crt', 'escape', 'inspect_weakness', 'alchemy_buff', 'alchemy_debuff', 'alchemy_attack'];
+const CURRENT_BATTLE_ITEM_EFFECTS = new Set(['heal_hp', 'heal_hp_pct', 'heal_hp_all', 'heal_hp_all_pct',
+  'heal_mp', 'heal_mp_pct', 'revive_pct', 'cure_status', 'escape', 'inspect_weakness']);
+const LEGACY_BATTLE_ITEM_EFFECTS = new Set(['receive_heal', 'buff_str', 'buff_mag', 'buff_def', 'buff_res',
+  'buff_spd', 'buff_crt', 'alchemy_buff', 'alchemy_debuff', 'alchemy_attack']);
+const currentBattleItems = data => data.currentBattleOnly && affixV4Active(data);
+function battleItemBlock(data, game, b, actor, item) {
+  if (!item || !(game.items?.[item.id] > 0)) return 'この道具は使えません';
+  if (!CURRENT_BATTLE_ITEM_EFFECTS.has(item.effect) &&
+      (currentBattleItems(data) || !LEGACY_BATTLE_ITEM_EFFECTS.has(item.effect)))
+    return !currentBattleItems(data) && INCENSE_EFFECTS.includes(item.effect) ? '香は戦闘の外で焚く' : '戦闘では使えない';
+  if (item.effect === 'escape' && (b.allies[actor].beast || fleeRate(data, game, b, actor) <= 0)) return '逃げられない';
+  return '';
+}
 // 香（属性よけ・状態異常よけ）は戦闘の外で使い、数戦のあいだ効く（dungeon.js の useIncense）。
 export const INCENSE_EFFECTS = Object.freeze(['resist_elem_all', 'resist_status_all', OFFENSIVE_INCENSE]);
 
@@ -1487,8 +1501,10 @@ export function actionOptions(data, game, b, i) {
       || (noAlly && !supportRule(s) && !tacticsTarget && !temple5Heal && !merchantTarget && !legendaryAlly && !sovereignTarget(s) ? 'MPを渡せる味方がいない' : '') || (noMode ? '選べる型がない' : ''), targetReasons, allyTargetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
       hpCost: hpPayment(data,game,b,i,s), optionalBlessing: Boolean(s.effect.rules?.optional_blessing && ownedBlessing(b,i)),
       optionalClone: Boolean(s.effect.rules?.optional_clone && cloneCount(b.allies[i])),
-      optionalCourage: historical && s.id==='hero_A05' && (b.allies[i].heroCourage??0)>0,
-      optionalHaki: historical && s.id==='overlord_A08' && (b.allies[i].overlordHaki??0)>0,
+      ...(!data.currentSkillCatalogOnly ? {
+        optionalCourage: historical && s.id==='hero_A05' && (b.allies[i].heroCourage??0)>0,
+        optionalHaki: historical && s.id==='overlord_A08' && (b.allies[i].overlordHaki??0)>0,
+      } : {}),
       itemChoices: trioItems(data, game, s),
       civicItems: civicItems(data, game, s),
       natureChoices: [...natureResources(b,i,s,data),...trioResourceChoices(data,b,i,s),...horizonChoices(game,b,i,s)],
@@ -1498,9 +1514,7 @@ export function actionOptions(data, game, b, i) {
   const ultimates = ultimateSkills(data, game.party[i]).map(skill => ({ ...entry(skill), gauge: game.party[i].ultimateGauge ?? 0, max: ultimateRules(data).gauge_max ?? 100 }));
   const items = Object.entries(game.items ?? {}).filter(([, n]) => n > 0).map(([id, count]) => {
     const item = data.items.get(id);
-    const ok = item && BATTLE_ITEM_EFFECTS.includes(item.effect);
-    if (item?.effect === 'escape' && (b.allies[i].beast || fleeRate(data, game, b, i) <= 0)) return { item, count, reason: '逃げられない' };
-    return { item, count, reason: ok ? '' : INCENSE_EFFECTS.includes(item.effect) ? '香は戦闘の外で焚く' : '戦闘では使えない' };
+    return { item, count, reason: battleItemBlock(data, game, b, i, item) };
   }).filter((x) => x.item);
   const flee = fleeRate(data, game, b, i);
   return { landing: landingAction(b,i), skills, ultimates, ultimate: ultimates[0] ?? null, // 旧単一奥義参照用
@@ -1521,7 +1535,9 @@ export function targetKind(data, action, member = null, battle = null) {
     if (it.effect === 'alchemy_attack' || it.effect === 'alchemy_debuff') return it.target === 'enemies' ? 'enemies' : 'enemy';
     return it.target === 'ally' ? 'ally' : 'allies';
   }
-  const s = member ? effectiveSkill(data, member, data.skills.get(action.skillId)) : data.skills.get(action.skillId);
+  const authored = data.skills.get(action.skillId);
+  if (!authored) return 'none'; // 更新前の予約済み技能は対象を描画せず実行時に拒否する。
+  const s = member ? effectiveSkill(data, member, authored) : authored;
   const tgt = s.effect.tgt;
   if (sovereignTarget(s)) return sovereignTarget(s);
   if (stagecraftTarget(s)) return stagecraftTarget(s);
@@ -1625,6 +1641,12 @@ export function resolvePending(data, game, b, correct) {
   const i = p.actor;
   const m = game.party[i];
   const a = b.allies[i];
+  if (currentBattleItems(data) && p.action.type === 'item') {
+    const item = data.items.get(p.action.itemId);
+    const reason = battleItemBlock(data, game, b, i, item) ||
+      (item?.effect === 'inspect_weakness' && !enemyCanAct(b.enemies[p.action.target] ?? {hp:0}) ? '調べられる敵がいない' : '');
+    if (reason) { b.pending = null; return { blocked: reason }; }
+  }
   const forcedTarget = forcedTauntTarget(data,b,i,p.action,m);
   if (forcedTarget != null) p.action = {...p.action,target:forcedTarget};
   if (p.action.type === 'skill') {
@@ -5571,7 +5593,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
 export function finishBattle(data, game, b) {
   game.party.forEach((m, i) => {
     const ally = b.allies[i];
-    m.persist = Object.keys(ally.statuses).filter((id) => id !== 'stun' && id !== 'taunt' && data.statusEffects.has(id) && !ally.statuses[id].battleOnly);
+    m.persist = Object.keys(ally.statuses).filter(id => carriesBetweenBattles(data, id, ally.statuses[id]));
     m.persistState = Object.fromEntries(m.persist.map((id) => [id, { ...ally.statuses[id] }]));
     ally.statuses = structuredClone(m.persistState);
     ally.buffs = {};

@@ -2,38 +2,38 @@ import { journeyTargetStar } from '../destination-star.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
-import { learningView } from '../ui/skill-learning-view.js?v=step9-debug-cleanup-1';
-import { learningState } from '../skill-learning.js?v=step9-debug-cleanup-1';
-import { openSkillDetails } from '../ui/skill-details.js?v=step9-debug-cleanup-1';
-import { loadoutView } from '../ui/skill-loadout-view.js?v=step9-debug-cleanup-1';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=step9-debug-cleanup-1';
+import { learningView } from '../ui/skill-learning-view.js?v=battle-step3-1';
+import { learningState } from '../skill-learning.js?v=battle-step3-1';
+import { openSkillDetails } from '../ui/skill-details.js?v=battle-step3-1';
+import { loadoutView } from '../ui/skill-loadout-view.js?v=battle-step3-1';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=battle-step3-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-icons-a-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
-import { recoverTownParty } from '../town-recovery.js?v=step9-debug-cleanup-1';
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=material-icons-a-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=step9-debug-cleanup-1';
+import { recoverTownParty } from '../town-recovery.js?v=battle-step3-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=battle-step3-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=battle-step3-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
-import { storageView } from '../ui/storage-view.js?v=material-icons-a-1';
+import { storageView } from '../ui/storage-view.js?v=battle-step3-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=exploration-1';
+import { loadGameData } from '../gamedata.js?v=exploration-3';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=d-route-1';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=battle-step3-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap,
-} from '../character.js?v=step9-debug-cleanup-1';
+} from '../character.js?v=battle-step3-1';
 import {
   availableJobs, effectiveSkill, skillWeaponBlock,
-} from '../growth.js?v=step9-debug-cleanup-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=step9-debug-cleanup-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=step9-debug-cleanup-1';
+} from '../growth.js?v=battle-step3-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=battle-step3-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=battle-step3-1';
 import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 
-import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=step9-debug-cleanup-1';
+import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=battle-step3-1';
 
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 

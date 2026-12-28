@@ -6,8 +6,8 @@ import { installRegion } from './world-expansion.js?v=current-battle-2';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=champion-combat-2';
-import { installAdventureRewardsV4 } from './adventure-rewards-v4.js';
-import { installChampionArena } from './arena-champions.js?v=step9-debug-cleanup-1';
+import { installAdventureRewardsV4 } from './adventure-rewards-v4.js?v=battle-step3-1';
+import { installChampionArena } from './arena-champions.js?v=battle-step3-1';
 import { installAlchemyV2, retireAlchemyProducts } from './alchemy-v2.js?v=step9-save-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
 import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=current-battle-2';
@@ -16,11 +16,11 @@ import {installIntroEquipmentTrial} from './intro-equipment-trial.js?v=gear12-1'
 import { validateWeightRules } from './equipment-weight.js?v=gear12-1';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=gear12-1';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=gear12-1';
-import { validateDropRefresh, validateNamedDropBalance, validateBossRushCoverage, snapshotLegacyDropCraft } from './drop-refresh.js?v=step9-debug-cleanup-1';
+import { validateDropRefresh, validateNamedDropBalance, validateBossRushCoverage, snapshotLegacyDropCraft } from './drop-refresh.js?v=battle-step3-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=step9-save-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=gear12-1';
-import { installStartingEquipment } from './starter-equipment.js?v=step9-debug-cleanup-1';
+import { installStartingEquipment } from './starter-equipment.js?v=battle-step3-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installSkillRefresh } from './skill-refresh.js';
@@ -32,7 +32,7 @@ import { installRecipeUnlocks } from './recipe-unlocks.js?v=gear12-1';
 import { installMonsterMaterialDrops } from './monster-material-drops.js?v=step9-debug-cleanup-1';
 import { installEssenceData } from './essences.js?v=gear12-1';
 import { installWorldData } from './world-journey.js?v=d-route-1';
-import { installWorldDiscovery } from './world-discovery.js?v=exploration-1';
+import { installWorldDiscovery } from './world-discovery.js?v=exploration-3';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=step9-debug-cleanup-1';
@@ -587,7 +587,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         const f = name.endsWith('.json') ? (await loadJson(name)).data : (await loadCsv(name)).rows;
         return [key, f];
       };
-      const core = Promise.all(Object.entries(FILES).filter(([key]) => key !== 'introEquipmentTrial' && key !== 'alchemyRecipes').map(readMaster));
+      const core = Promise.all(Object.entries(FILES).filter(([key]) => key !== 'introEquipmentTrial' && key !== 'alchemyRecipes' && key !== 'jobMastery').map(readMaster));
       // Arena masters are independent of the release switches and can load with core.
       const [entries, trial, arena, champions] = await Promise.all([
         core, intro, loadJson('arena_job_bosses_v2.json'), loadJson('arena_champions_v2.json'),
@@ -596,9 +596,9 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       // Ver.15の全50職公開を境に、旧技能・旧AP返還・旧調整マスターを切り離す。
       // 旧版の試遊設定だけ明示的に旧マスターを使い、現行公開版は欠損時に失敗させる。
       raw.currentSkillCatalogOnly = !legacySkillFixtures && raw.warriorSkillRefresh?.publish === true;
-      if (raw.currentSkillCatalogOnly) raw.skills = [];
+      if (raw.currentSkillCatalogOnly) { raw.skills = []; raw.jobMastery = []; }
       else Object.assign(raw, Object.fromEntries(await Promise.all(
-        Object.entries(LEGACY_SKILL_FILES).map(readMaster))));
+        Object.entries({...LEGACY_SKILL_FILES, jobMastery:FILES.jobMastery}).map(readMaster))));
       // 公開版はMAP1〜5を合成し、季節廃止後にMAP6〜8を追加する。旧地図の比較は明示的なfixtureのみ。
       raw.currentWorldOnly = !legacyWorldFixtures;
       if (legacyWorldFixtures) Object.assign(raw, Object.fromEntries(await Promise.all(
@@ -695,5 +695,5 @@ export const LEGACY_COMPARISON_FILES = Object.freeze({
 });
 // 公開ロードの必須表と、検証用に追加する旧表を区別する。
 // GAME_FILES は既存比較・生成スクリプトの入力契約として維持する。
-export const PUBLIC_CORE_FILES = Object.freeze({ ...FILES });
+export const PUBLIC_CORE_FILES = Object.freeze(Object.fromEntries(Object.entries(FILES).filter(([key]) => key !== 'jobMastery')));
 export const GAME_FILES = { ...FILES, ...EQUIPMENT_TRIAL_FILES, ...LEGACY_COMPARISON_FILES };

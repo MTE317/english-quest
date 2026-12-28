@@ -6,7 +6,7 @@ import { makeGear, maxHp, maxMp } from '../js/character.js';
 import {
   jobSkills, learnBlock, learnSkill, upgradeSkill, effectiveSkill, learnedSkillLevel,
   usedSkillLevel, memberMods, capacity, usedCapacity, equipSkill, unequipSkill,
-  equipBlock, ultimateSkill, actionSkills, changeJob, availableJobs, skillWeaponBlock,
+  equipBlock, ultimateSkills, actionSkills, changeJob, availableJobs, skillWeaponBlock,
 } from '../js/growth.js';
 
 const data = realGameData();
@@ -87,7 +87,7 @@ test('奥義は非奥義10種類で解禁し、別枠を他職へ継承できる
   const before = usedCapacity(data, member);
   equipSkill(data, member, ultimate.id);
   assert.deepEqual(usedCapacity(data, member), before);
-  assert.equal(ultimateSkill(data, member).id, ultimate.id);
+  assert.equal(ultimateSkills(data, member)[0].id, ultimate.id);
   assert.ok(!actionSkills(data, member).some((skill) => skill.isFinal));
   const other = data.skills.get('knight_U01');
   member.learned.push(other.id);
@@ -95,7 +95,7 @@ test('奥義は非奥義10種類で解禁し、別枠を他職へ継承できる
   equipSkill(data, member, other.id);
   changeJob(data, game, 0, 'knight');
   assert.deepEqual(member.loadout.ultimate, [ultimate.id, other.id]);
-  assert.equal(ultimateSkill(data, member).id, ultimate.id);
+  assert.equal(ultimateSkills(data, member)[0].id, ultimate.id);
   assert.ok(usedCapacity(data, member).actions <= capacity(data, member).actions);
 });
 
@@ -123,7 +123,7 @@ test('保存した専用奥義枠の選択は、旧形式の通常枠に混ざ�
   const member = fresh().party[0];
   member.learned = ['warrior_U01', 'knight_U01'];
   member.loadout = { actions: ['warrior_U01'], passives: [], ultimate: 'knight_U01' };
-  assert.equal(ultimateSkill(data, member).id, 'knight_U01');
+  assert.equal(ultimateSkills(data, member)[0].id, 'knight_U01');
   assert.deepEqual(member.loadout.ultimate, ['knight_U01', 'warrior_U01']);
   assert.deepEqual(member.loadout.actions, []);
 });

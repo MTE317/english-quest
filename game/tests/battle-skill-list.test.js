@@ -1,4 +1,3 @@
-import { affixV4Active } from '../js/affix-design-v4.js';
 import { playerSupport } from '../js/player-support-rules.js';
 import { battleItemCategory } from '../js/alchemy-v2.js';
 import test from 'node:test';
@@ -32,13 +31,13 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     const entries = [{ skill: first, reason: '' }, { skill: second, reason: 'MPが足りない' }];
     const opts = { skills: entries, ultimates: [ultimate, secondUltimate, thirdUltimate].map(skill => ({ skill, reason: 'EXが足りない', gauge: 20, max: 100, elements: ['fire'] })),
       flee: { reason: '', rate: .4 },
-      items: [{ item: { id: 'potion', name: '回復薬', effect: 'heal_hp:50', description: 'HPを回復する。' }, count: 2, reason: '' }] };
+      items: [{ item: { id: 'potion', name: '回復薬', effect: 'heal_hp', description: 'HPを回復する。' }, count: 2, reason: '' }] };
     let panel, selection;
     const source = readFileSync(new URL('../js/ui/battle-view.js', import.meta.url), 'utf8');
     const start = source.indexOf('  function command('), end = source.indexOf('  function chooseTarget(', start);
     const code = source.slice(start, end).replace(/^  const battleMp = .*;$/m, '');
     const context = vm.createContext({
-      playerSupport, battleItemCategory, affixV4Active, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, skillSummary, describeSkillEffect: () => '', skillIcon, itemIcon,
+      playerSupport, battleItemCategory, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, skillSummary, describeSkillEffect: () => '', skillIcon, itemIcon,
       data: { skills: new Map([first, second, ultimate, secondUltimate, thirdUltimate].map(skill => [skill.id, skill])), elements: new Map() },
       g: { party: [member] }, b: { turn: { i: 0 }, enemies: [{ hp: 1 }] }, actionOptions: () => opts,
       drawField() {}, battleMp: skill => skill.mp,
@@ -105,25 +104,19 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     assert.equal(itemSprite.attrs['data-item-icon'], 'hp');
     assert.equal(itemSprite.attrs['aria-hidden'], 'true');
 
-    context.data.balance={alchemy_v2:{enabled:true}};
-    opts.items.push({item:{id:'attack_single_fire_1',name:'火炎の結晶 ★1',effect:'alchemy_attack',description:'敵単体に炎属性ダメージ'},count:3,reason:''});
+    opts.items.push({item:{id:'return_feather',name:'帰還の羽',effect:'return_town',description:'戦闘外専用'},count:3,reason:'戦闘では使えない'});
+    opts.items.push({item:{id:'smoke_ball',name:'煙玉',effect:'escape',description:'逃走'},count:3,reason:''});
     controls[4].events.click();
     const filters=panel.contents.find(node=>node?.className==='row');
     assert.ok(filters);
-    assert.deepEqual(filters.children.map(n=>n.textContent),['すべて','回復','強化','攻撃','弱体','その他']);
-    filters.children[3].events.click();
+    assert.deepEqual(filters.children.map(n=>n.textContent),['すべて','回復','その他']);
+    assert.equal(actionList().length,2);
+    filters.children[2].events.click();
     assert.equal(actionList().length,1);
-    assert.equal(actionList()[0].children[0].textContent,'火炎の結晶 ★1');
+    assert.equal(actionList()[0].children[0].textContent,'煙玉');
     actionList()[0].events.click();
-    assert.deepEqual(selection,{type:'item',itemId:'attack_single_fire_1',sub:'item'});
-    // Published V4 no longer depends on the retired alchemy flag for the item menu.
-    context.data.balance={loot_refresh:{adventureV4:{enabled:true}},alchemy_v2:{enabled:false}};
-    opts.items.pop();
-    controls[4].events.click();
-    const v4Filters=panel.contents.find(node=>node?.className==='row');
-    assert.deepEqual(v4Filters.children.map(n=>n.textContent),['すべて','回復','その他']);
-    v4Filters.children[1].events.click();
-    assert.equal(actionList().length,1);
+    assert.deepEqual(selection,{type:'item',itemId:'smoke_ball',sub:'item'});
+    filters.children[1].events.click();
     assert.equal(actionList()[0].children[0].textContent,'回復薬');
     // The details button is a sibling of the command, even when casting is disabled.
     context.data.jobsById = new Map([['warrior', {name:'戦士'}]]);

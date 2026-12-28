@@ -1,5 +1,5 @@
 import { EXPLORATION_FEES, hasExplorationMonsters } from './exploration-effects.js';
-import { hasDiscoveryBoost } from './world-discovery.js?v=exploration-1';
+import { hasDiscoveryBoost } from './world-discovery.js?v=exploration-3';
 import { materialAActive, jewelPayment } from './material-economy-a.js';
 import { materialCleanupActive } from "./material-cleanup.js";
 // V4 direct-expedition payment engine. The caller must commit the returned state
@@ -8,7 +8,7 @@ import { stoneV3Active, stoneOptions, stoneEffectCost, stoneGrade, STONE_V3 } fr
 import { ADVENTURE_DESIGN_V4 as design } from './adventure-design-v4-data.js';
 import { essenceGrade, essenceGradeId } from './essence-grades.js?v=essence-refresh-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
-import { dropRefreshPool } from './drop-refresh.js?v=step9-debug-cleanup-1';
+import { dropRefreshPool } from './drop-refresh.js?v=battle-step3-1';
 import { affixV4Candidates } from './affix-design-v4.js';
 
 const price = Object.freeze({

@@ -1,8 +1,8 @@
 // Historical comparison only. The published world never falls through
 // to CSV/seasonal/old fixed-stat encounter selection.
 import { fixedBossIds } from './world-fixed-bosses.js';
-import { makeEnemy } from './battle.js?v=step9-debug-cleanup-1';
-import { drawWeighted, distinguishNames, chooseAuthoredFormation } from './encounter-shared.js?v=exploration-1';
+import { makeEnemy } from './battle.js?v=battle-step3-1';
+import { drawWeighted, distinguishNames, chooseAuthoredFormation } from './encounter-shared.js?v=exploration-3';
 /** そのダンジョンにふだん出るモンスター */
 export function monsterPool(data, dungeonId, season, { legacy = false } = {}) {
   const world = data.worldRoutes?.nodes.find(node => node.id === dungeonId);
