@@ -1,10 +1,9 @@
-import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=material-step1-1';
+import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=expedition-step2-1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=material-icons-a-1';
-import { itemIcon, materialIcon } from '../ui/item-icons.js?v=material-icons-a-1';
-import { equipmentIcon } from '../ui/equipment-icons.js?v=material-icons-a-1';
-// ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
+import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=expedition-step2-1';
+import { itemIcon } from '../ui/item-icons.js?v=material-icons-a-1';
+// 現行遠征：発見済み地点から出発 → 戦闘 → 踏破・発見結果 → 町へ
 import { loadGameData } from '../gamedata.js?v=material-step1-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
@@ -14,20 +13,20 @@ import { QuestionPicker } from '../picker.js?v=step9-debug-cleanup-1';
 import { BattleSettlementSaveError, GameSession } from '../save.js?v=step9-debug-cleanup-1';
 import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=d-route-1';
 import {
-  allowedStones, startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown, continueRun, resolveLoot,
+  allowedStones, startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown,
   runFloorCount,
   flushPendingLoot,
-} from '../dungeon.js?v=d-route-1';
+} from '../dungeon.js?v=expedition-step2-1';
 import { backpackSummary } from '../loot.js?v=step9-debug-cleanup-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=step9-debug-cleanup-1';
-import { createBattleView } from '../ui/battle-view.js?v=material-icons-a-1';
+import { createBattleView } from '../ui/battle-view.js?v=expedition-step2-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=material-icons-a-1';
-import { expeditionCarry } from '../ui/expedition-carry.js?v=step9-debug-cleanup-1';
+import { expeditionCarry } from '../ui/expedition-carry.js?v=expedition-step2-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=step9-debug-cleanup-1';
 import { setSceneMusic, stopSceneMusic, finishBattleMusic } from '../battle-music.js?v=final-bgm-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=step9-debug-cleanup-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=expedition-step2-1';
 
 import { expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
@@ -190,44 +189,19 @@ function dungeonFloorLabel(run) {
   return total ? `${run.floor} / ${total}階` : null;
 }
 
-function explorationNotices(run) {
-  const notices = run.explorationNotices ?? [];
-  if (!notices.length) return null;
-  const labels = { chest: '宝箱', gather: '採集', rest: '休憩', discover: '隠し通路の発見', investigate: '調査地点' };
-  return el('div', { class: 'panel small', role: 'status' }, notices.map((notice) => {
-    const destinationId = notice.discovery?.startsWith('dungeon:') ? notice.discovery.slice('dungeon:'.length) : null;
-    const destinationName = data.dungeons.get(destinationId)?.name;
-    const rewards = [
-      notice.gold ? `${notice.gold} G` : null,
-      ...(notice.materials ?? []).map(({ id, count }) => `${data.materials.get(id)?.name ?? id}×${count}`),
-      ...(notice.gear ?? []).map(gearName),
-      notice.item ? data.items.get(notice.item)?.name : null,
-    ].filter(Boolean);
-    const message = {
-      chest: rewards.join(' ／ '),
-      gather: rewards.join(' ／ ') || '持ち帰れる素材はなかった。',
-      rest: `HP +${notice.hp} ／ MP +${notice.mp}`,
-      discover: destinationName ? `「${destinationName}」への手がかりを見つけた。` : '新しい場所への手がかりを見つけた。',
-      investigate: '調査の手がかりを記録した。',
-    }[notice.type];
-    return el('div', {}, el('b', {}, notice.first ? '初回の宝箱' : labels[notice.type]), '　', message);
-  }));
-}
-
 // ---------------- 道具を使う・おまかせ回復 ----------------
 let useItems = loadSettings().fieldRecoveryItems !== false;
 
 function confirmReturn(run, id) {
-  const free = !id;
-  const cleared = free && run.state === 'cleared';
+  const cleared = !id && run.state === 'cleared';
   const pack = summary(run);
   const sheet = openSheet('町に帰りますか？');
   sheet.show([
-    cleared ? null : el('p', {}, free ? '羽を使わずに帰還できます。' :
+    cleared ? null : el('p', {},
       `${data.items.get(id).name}を1個使います（残り${session.game.items[id] - 1}個）。この地点の攻略は途中で終了します。`),
     el('h3', {}, '持ち帰る戦利品'), el('strong', {}, pack.gold + ' G'),
     createLootIcons(data, pack, gearName, session.game),
-  ], [button('探索に戻る', sheet.close), button(cleared ? '町へ戻る' : free ? '無料で帰還' : '使って帰還', () => {
+  ], [button('探索に戻る', sheet.close), button(cleared ? '町へ戻る' : '使って帰還', () => {
     if (advancing || session.readOnly || run !== session.run || run.battle) return;
     sheet.close();
     settleFromButton(run, id, { direct: cleared });
@@ -236,11 +210,8 @@ function confirmReturn(run, id) {
 
 function fieldReturnButtons(run) {
   const { feather, returnIds } = expeditionCarry(data, session.game, run, session.readOnly);
-  const free = run.state === 'cleared';
-  return free ? button([itemIcon('return_town'), '無料帰還'], () => confirmReturn(run, null), { disabled: session.readOnly })
-    : (returnIds.length ? returnIds : ['return_feather']).map(id => button([itemIcon('return_town'),
-      id === 'return_feather' ? '帰還 ×' + feather : data.items.get(id).name], () => confirmReturn(run, id),
-    { disabled: !returnIds.includes(id), 'aria-label': id === 'return_feather' ? `帰還の羽で帰る（所持${feather}個）` : null }));
+  return button([itemIcon('return_town'), '帰還 ×' + feather], () => confirmReturn(run, 'return_feather'),
+    { disabled: !returnIds.includes('return_feather'), 'aria-label': `帰還の羽で帰る（所持${feather}個）` });
 }
 
 function recoveryButtons(result) {
@@ -315,11 +286,12 @@ function showRun(result = null, { recovered = false } = {}) {
       chooseWorldBounty(data, session, 'challenge', run.bountyEncounter.instanceId);
       return battleView({ freshBattle: true }).start();
     }
-    if (run.state === 'ready' && run.battlesDone === 0 && !run.bountyEncounter) return beginBattle();
     if (run.state === 'loot' || run.pendingLoot?.length) {
       flushPendingLoot(data, session);
       return showRun(result, { recovered });
     }
+    if (run.state === 'ready' && run.battlesDone === 0 && !run.bountyEncounter) return beginBattle();
+    if (!['ready','cleared'].includes(run.state)) throw Error('現行の遠征状態ではありません。セーブ管理を確認してください。');
   } catch (error) {
     render(view, el('p', { class: 'error', role: 'alert' }, error.message),
       button('もう一度開く', () => showRun(result, { recovered })));
@@ -330,10 +302,6 @@ function showRun(result = null, { recovered = false } = {}) {
   if (result?.result !== 'win' && result?.result !== 'fled') {
     if (run.cleared) stopSceneMusic();
     else setSceneMusic('dungeon');
-  }
-  if (run.state === 'loot') {
-    render(view, explorationNotices(run), lootActions(result));
-    return;
   }
   const dg = data.dungeons.get(run.dungeonId);
   const g = session.game;
@@ -356,22 +324,21 @@ function showRun(result = null, { recovered = false } = {}) {
   }
   const routes = worldDataForRun(data, run);
   const map = journeyMapDetails({
-    data: routes, game: g, season: run.worldSeason,
+    data: routes, game: g,
     currentKey: worldNode(routes, run.dungeonId).key,
   }, 'journey-map-toggle');
-  const notices = [explorationNotices(run)];
   if (result?.result === 'win') {
     render(view, createVictoryView({
       data, game: g, dungeon: dg, party: g.party, result, backpack,
-      totalGold: run.earned.gold, gearName, floorLabel, primaryActions, actions, status, dock, extras: [notices, map],
+      totalGold: run.earned.gold, gearName, floorLabel, primaryActions, actions, status, dock, extras: [map],
     }));
     if (!recovered) view.querySelector('h2').focus({ preventScroll: true });
   } else {
     const escaped = result?.result === 'fled' ? el('div', { class: 'panel small' }, '逃げ切った。同じ戦闘から再挑戦します。') : null;
     render(view, run.state === 'cleared'
       ? el('div', { class: 'ex-stack ex-field ex-cleared' }, head,
-        el('div', { class: 'victory-primary-actions' }, primaryActions), actions, notices, map, status)
-      : el('div', { class: 'ex-stack ex-field' }, head, escaped, status, primaryActions, actions, notices, map, dock));
+        el('div', { class: 'victory-primary-actions' }, primaryActions), actions, map, status)
+      : el('div', { class: 'ex-stack ex-field' }, head, escaped, status, primaryActions, actions, map, dock));
   }
   if (!recovered) window.scrollTo(0, 0);
 }
@@ -381,20 +348,18 @@ function summary(run) {
     materials: Object.entries(run.backpack.materials).map(([id, count]) => ({ id, count })) };
 }
 
-function showReturned(pack, arrival) {
+function showReturned(pack) {
   setSceneMusic('town');
   const heading = document.querySelector('.page-heading');
   heading.className = 'bar page-heading scene-town';
   heading.querySelector('h1').textContent = '冒険者の町';
   normalizeSessionGame(data, session);
   session.save();
-  const arrivalNotice = arrival?.stoneId ? arrival.message?.replace(/町に(?:到着|帰還)した。$/, '') : '';
   render(view,
     el('div', { class: 'row' },
       el('a', { class: 'btn primary', href: 'index.html' }, '町へ'),
       el('button', { type: 'button', onclick: () => { showDeparture(); window.scrollTo(0, 0); } }, '冒険先一覧へ')),
-    data.worldRoutes ? previousButton(session.game) : null,
-    arrivalNotice ? el('p', { role: 'status', class: 'panel' }, arrivalNotice) : null,
+    previousButton(session.game),
     el('div', { class: 'panel small' },
       el('div', {}, `稼いだお金：${pack.gold}`),
       pack.gear?.length ? [
@@ -408,32 +373,14 @@ function showReturned(pack, arrival) {
   showReturnNotices(view, data, session);
 }
 
-function lootActions(result) {
-  const run = session.run;
-  const entry = run.pendingLoot[0];
-  const label = entry.type === 'gear' ? gearName(entry.gear) : `${data.materials.get(entry.id)?.name}×${entry.count}`;
-  return [
-    el('h2', {}, 'バックパックがいっぱい'),
-    el('div', { class: 'panel' }, '拾った物：', entry.type === 'gear' ? equipmentIcon(data.equipment.get(entry.gear.id), data) : materialIcon(data.materials.get(entry.id), entry.id), el('b', {}, label)),
-    el('p', { class: 'muted small' }, '中の何かと入れ替えるか、あきらめるかを選んでください。'),
-    el('ul', { class: 'choice-list' },
-      run.backpack.gear.map((x) => el('li', {}, el('button', { onclick: () => { resolveLoot(data, session, { type: 'gear', uid: x.uid }); showRun(result); } }, `捨てる：${gearName(x)}`))),
-      Object.entries(run.backpack.materials).map(([id, n]) => el('li', {}, el('button', { onclick: () => { resolveLoot(data, session, { type: 'material', id }); showRun(result); } }, `捨てる：${data.materials.get(id)?.name}×${n}`)))),
-    el('button', { class: 'ghost', onclick: () => { resolveLoot(data, session, null); showRun(result); } }, 'あきらめる'),
-  ];
-}
-
 // ---------------- 戦闘 ----------------
 async function moveToNextBattle() {
   const run = session.run;
-  if (advancing || !run || run.battle || !['ready', 'return_point'].includes(run.state)) return;
+  if (advancing || !run || run.battle || run.state !== 'ready') return;
   advancing = true;
   try {
     const name = data.dungeons.get(run.dungeonId).name;
-    await playDungeonEntrance(name, () => {
-      if (run.state === 'return_point') continueRun(session);
-      beginBattle();
-    });
+    await playDungeonEntrance(name, () => { if (session.run === run) beginBattle(); });
   } catch (error) {
     console.error(error);
     render(view, el('p', { class: 'error', role: 'alert' }, `移動に失敗：${error.message}`),
