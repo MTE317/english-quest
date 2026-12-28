@@ -94,7 +94,7 @@ function mockDom(t) {
 }
 
 test('departure UI draft selection does not spend inventory, blocks an unaffordable or uncleared effect',async t=>{
-  const {departureAdventureV4}=await import('../js/ui/adventure-effects-view.js');
+  const {departureAdventureV4}=await import('../verification/legacy-adventure-v3/adventure-effects-view-v4.js');
   const body = mockDom(t);
   const game=fresh(),node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland'),session={game,readOnly:false},state={};
   game.gold=10000;game.storage.materials.mana_star_1=10;game.storage.materials.essence_v2_earth_1=1;
@@ -125,7 +125,7 @@ test('departure UI draft selection does not spend inventory, blocks an unafforda
 });
 
 test('field UI shows duration, distinguishes fixed slots and leaves expired slots available', async t => {
-  const {fieldAdventureV4} = await import('../js/ui/adventure-effects-view.js');
+  const {fieldAdventureV4} = await import('../verification/legacy-adventure-v3/adventure-effects-view-v4.js');
   const body = mockDom(t);
   const game = fresh();
   const run = {

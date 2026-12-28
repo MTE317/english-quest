@@ -22,7 +22,6 @@ async function show() {
   const [learningCatalog, srs] = await Promise.all([loadWordCatalog(), loadJson('srs.json')]);
   const game = session.game;
   const settings = loadSettings();
-  settings.manaPriority = materialPriority('manaPriority', settings);
   settings.stonePriority = materialPriority('stonePriority', settings);
   const scheduler = new Scheduler(srs.data);
   settings.newDailyLimit = String(scheduler.dailyNewLimit(settings.newDailyLimit));
@@ -44,10 +43,9 @@ async function show() {
     control('翻訳の方向', 'direction', [[DIRECTION.EN_JA, '英→日'], [DIRECTION.JA_EN, '日→英'], ['mixed', '混ぜる']]),
     control('出題形式', 'format', [['meaning', '意味の4択'], ['mixed', '意味・空欄・場面を混ぜる'], ['cloze', '空欄を優先'], ['situation', '場面を優先']]),
     el('h2', {}, '素材の消費優先順位'),
-    control('魔素（強化・調合・転職）', 'manaPriority', MATERIAL_PRIORITIES),
     control('強化石（強化）', 'stonePriority', MATERIAL_PRIORITIES),
     el('p', { class: 'muted small' }, '下級優先は低い★から、同級優先は必要な★から使います。同級のみでは下級を使いません。'),
-    el('p', { class: 'muted small' }, '魔素は5個、強化石は3個で1つ上の★の1個分。複数の★を合算し、余りは残します。上位素材は自動で使いません。'),
+    el('p', { class: 'muted small' }, '強化石は3個で1つ上の★の1個分。複数の★を合算し、余りは残します。上位素材は自動で使いません。'),
     el('h2', {}, '音の設定'),
     control('BGM', 'music', [['on', 'オン'], ['off', 'オフ']]),
     control('ボタン・戦闘・勝利の効果音', 'effects', [['on', 'オン'], ['off', 'オフ']]),

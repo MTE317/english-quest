@@ -22,7 +22,7 @@ import { bulkDismantleTargets, bulkDismantleYield, canCraft, craft, craftAccess,
 import { MemoryStorage, readCsv, readV3AdventureJson as readJson, seededRng } from './helpers.js';
 
 import { conversionPreview, convertMaterials, essenceConversionTarget, genericCraftNeed } from '../js/essences.js';
-import { knownCraftMaterialSources } from '../js/craft-material-sources.js';
+import { knownCraftMaterialSources } from '../verification/legacy-adventure-v3/craft-material-sources.js';
 
 const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) => [
   key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows,

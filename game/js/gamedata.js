@@ -1,4 +1,4 @@
-import { installMaterialCleanup } from './material-cleanup.js';
+import { installMaterialCleanup, materialAConfigured } from './material-cleanup.js';
 import { installWorldDifficulty } from './world-difficulty.js';
 import { installWorldEconomy } from './world-economy.js';
 import { validateDungeonLootProfiles } from './dungeon-loot-profile.js';
@@ -346,7 +346,7 @@ export function buildGameData(raw) {
   }
   installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial,raw.star4EquipmentTrial,raw.star5EquipmentTrial,raw.star6EquipmentTrial,raw.star7EquipmentTrial],raw.cloakAccessoryTrial,raw.upperEquipment);
   installStartingEquipment(world);
-  if (world.currentEquipmentOnly) snapshotLegacyDropCraft(world);
+  if (world.currentEquipmentOnly && !materialAConfigured(world)) snapshotLegacyDropCraft(world);
   validateDropRefresh(world);
   const finalWorld=raw.worldStar1Encounters ? installStar1Encounters(world, raw.worldStar1Encounters) : world;
   // Dungeon-star revisions only apply to the complete world with public enemy roles.
@@ -615,14 +615,13 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         const world = await loadOptional('world_enemy_redesign.json');
         if (world) {
           raw.worldEnemyRedesign = world.data;
-          const [star1, crafting, drops, recipes] = await Promise.all([
+          const [star1, crafting, drops] = await Promise.all([
             loadOptional('world_star1_encounters.json'), loadJson('map1_crafting.json'),
-            loadJson('monster_material_drops_v2.json'), loadJson('material_craft_recipes_v2.json'),
+            loadJson('monster_material_drops_v2.json'),
           ]);
           raw.worldStar1Encounters = star1?.data;
           raw.map1Crafting = crafting.data;
           raw.monsterMaterialDrops = drops.data;
-          raw.materialCraftRecipes = recipes.data;
         }
       }
       // The browser selects the release profile. Direct buildGameData callers can replay
@@ -647,6 +646,11 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       raw.currentBattleOnly = publishEquipment && !legacyBattleFixtures && !legacyWorldFixtures
         && !legacyCalendarFixtures && !legacyEquipmentFixtures && !legacySkillFixtures
         && raw.currentEquipmentOnly && raw.currentSkillCatalogOnly;
+      // Only historical profiles need the retired crafting recipes. The equipment
+      // identities still use the map1 crafting definition master above.
+      if (raw.worldEnemyRedesign && !materialAConfigured(raw)) {
+        raw.materialCraftRecipes = (await loadJson('material_craft_recipes_v2.json')).data;
+      }
       // Only archived V3 / historical fixture profiles read the old recipe master.
       raw.alchemyRecipes = raw.currentBattleOnly && raw.balance.loot_refresh?.adventureV4?.enabled === true
         ? [] : (await readMaster(['alchemyRecipes', FILES.alchemyRecipes]))[1];
