@@ -125,10 +125,15 @@ test('native hexer debuff does not expire on four enemy actions or a speed-order
 test('retired alchemy items cannot be used in current combat; existing v5 effects retain full-round expiry',()=>{
   const f=fixture();f.game.items.buff_str_1=1;f.game.items.debuff_def_1=1;
   assert(!data.items.has('buff_str_1'));assert(!data.items.has('debuff_def_1'));
-  action(f,0,{type:'item',itemId:'buff_str_1'}); // already pending before the update
-  assert.equal(f.game.items.buff_str_1,1);assert(!f.b.allies[0].alchemyEffects?.str);
-  action(f,0,{type:'item',itemId:'debuff_def_1',target:0});
-  assert.equal(f.game.items.debuff_def_1,1);assert(!f.foe.alchemyEffects?.def);
+  f.b.turn={...ally(0),bleedProcessed:true};
+  for(const id of ['buff_str_1','debuff_def_1']){
+    const before=structuredClone({game:f.game,battle:f.b});
+    setPending(f.b,{type:'item',itemId:id,target:0},{answerIndex:0}); // already pending before the update
+    assert.equal(resolvePending(data,f.game,f.b,true).blocked,'この道具は使えません');
+    assert.deepEqual({game:f.game,battle:f.b},before);
+  }
+  assert(!f.b.allies[0].alchemyEffects?.str);
+  assert(!f.foe.alchemyEffects?.def);
   putAlchemyEffect(f.b.allies[0],'str',.1,4,false,f.b);
   putAlchemyEffect(f.foe,'def',.1,4,false,f.b);
   tickAlchemyEffects(f.b.allies[0]);tickAlchemyEffects(f.foe);
