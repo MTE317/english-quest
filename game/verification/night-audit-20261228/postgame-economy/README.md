@@ -1,0 +1,29 @@
+# Earned final-state investment sensitivity (2026-12-28 22:29 JST)
+Baseline current production e0b3ab77a3144aa5bc10478431086e456a0f8592 (#942 changes only tests). Input is the actual synthetic fresh-start 100% MAP20 completion lineage (1,055 battles, 13,961 questions, Lv117, trip249); exact compressed input remains in `game/verification/night-audit-natural/results/map20-complete-checkpoints.json.gz`. No user save or production data was modified. Counterfactuals are disposable copies of this earned snapshot only; not three independent natural campaigns.
+
+All 45 equipped items are ★12. Liquid 2,747,580G, 61 stored spare items, held 1★12 and 1★11 enhancement stone plus very small lower-star stock. All 45 otherwise valid next upgrades are blocked by stones, zero by G alone. Native `enhanceQuote`, `starStonePlan`, `enhance`, `dismantle` (seed 91283) execute legal payments and salvage; no extra stones or G. Keep 10% liquid reserve. Balanced mode prioritizes weapon/armor, then other slots per pass; weapon-only mode sacrifices same spare gear but invests only in weapons.
+
+|Arm|Disassembled|Upgrade increments|G spent|G remaining|6 weapon enhancements|
+|---|---:|---:|---:|---:|---|
+|Current|0|0|0|2,747,580|5,5,5,5,2,5|
+|Existing stones only|0|0|0|2,747,580|5,5,5,5,2,5|
+|All spare items, balanced|61|36|1,014,165|1,733,415|6,6,6,6,3,6|
+|All spare items, weapon only|61|20|2,040,450|707,130|9,9,8,8,5,8|
+
+After extreme disassembly all 45 next upgrades still stone-blocked. Sacrificing entire spare inventory is not a recommended general player policy (alternative jobs/builds lose access to those pieces). The normal campaign policy capped enhancement at +5 and retained useful spare gear, so unused G is partly a policy/cap choice, and partly actually stone-limited. Do not increase prices simply to reduce liquid balances.
+
+## Same-state battle sensitivity
+12 matched enemy/combat seeds per arm at 100% and 80% accuracy, actual final boss, native current engine using standard action selection and explicit taunt diagnostic; HP/MP restored as in town, actual earned items, no free inventory. 72 battle rows, not an expedition or independently earned state. Same initial seed streams can diverge as actions differ. Small sample; not universal strength estimates.
+
+|Accuracy|Current wins / median Q|Balanced after sacrifice|Weapon-only after sacrifice|
+|---|---|---|---|
+|100%|9/12, 46.5|8/12, 46.5|9/12, 45.5|
+|80%|4/12, 50|4/12, 50|4/12, 50|
+
+No robust win-rate gain despite expensive extra investment. Preserve existing rates pending larger paired samples and other gear/route/role optimizations. Not evidence enhancement has no value: fixed late boss, one earned party, small sample, only extra levels beyond actual progression, retained item constraints and mixed RNG effects.
+
+Reproduce from repository root:
+```sh
+BATTLE_DIAGNOSTIC=1 node --import ./game/verification/champion-arena/memoize.mjs game/verification/night-audit-20261228/postgame-economy/earned-upgrade.mjs game/verification/night-audit-natural/results/map20-complete-checkpoints.json.gz
+```
+Raw JSONL includes investment next-step blockers and all individual battle results. No names or tactics in the summary; raw internal identifiers are developer evidence.
