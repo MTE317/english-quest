@@ -11,6 +11,7 @@
 | 1遠征1地点、踏破後の発見と地域解放、戦利品、帰還 | [地域名と遠征画面](dungeon-flow-ui.md) · [旧地図整理](../design/legacy-cleanup-world-20261219.md) |
 | 全20地域の戦闘BGM・音量・ループ・再生位置 | [BGMの仕様と検証](../../game/audio/README.md) ・ [戦闘BGMの選択](dungeon-flow-ui.md#戦闘bgm) |
 | 全滅の損失・町の完全回復・宿屋廃止 | [全滅と町の回復](town-recovery.md) |
+| 素材経済A・実際の産地・宝珠消費 | [現行仕様](material-economy-a.md) |
 | 冒険追加効果・素材の直接消費・共通3枠 | [V4現行リリース](current-release.md#v4装備厳選と冒険追加効果) · [STEP5d検証](../adventure-effects-v4-step5d.md) |
 | 戦闘報酬・地点別ドロップと付与傾向・賞金首の固有装備・魔素・V4装備探索 | [ドロップ仕様](drop-rewards.md) · [ダンジョン情報・戦利品図鑑](guild-habitat-information.md) |
 | 装備のドロップ時付与・43系統・レアリティ別数値・強化・分解（再付与なし） | [V4現行リリース](current-release.md#v4装備厳選と冒険追加効果) |

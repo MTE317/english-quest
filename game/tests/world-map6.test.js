@@ -193,8 +193,7 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
         assert.equal(m.skillProfile.skills.reduce((v,a)=>v+a.weight,0),100);
       }
       const info=dropRefreshMonsterInfo(data,game,m,n.id).rewards[0];
-      assert.ok(info.materials.some(r=>r.id==='mana_star_'+n.rank));
-      assert.ok(info.materials.every(r=>r.id==='mana_star_'+n.rank));
+      assert.deepEqual(info.materials,[]);
       if(id.startsWith(prefix))for(const item of info.named)named.set(item.id,item.rate);
     }
   }

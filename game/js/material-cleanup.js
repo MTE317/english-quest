@@ -1,7 +1,8 @@
+import { JEWEL_MATERIALS } from './material-economy-a.js';
 // Current-format public material economy. All historical recipes and fixture
 // tables are assembled before this cutover; none are exposed as live stock.
 import { stoneV3Active, STONE_MATERIALS } from './adventure-stones-v3.js';
-export const materialCleanupActive = data => data?.materialCleanupVersion===1;
+export const materialCleanupActive = data => [1,2].includes(data?.materialCleanupVersion);
 const currentIds = new Set([
   ...Array.from({length:12},(_,i)=>'mana_star_'+(i+1)),
   ...Array.from({length:12},(_,i)=>'enhancement_stone_star_'+(i+1)),
@@ -10,11 +11,14 @@ const currentIds = new Set([
 // Partial compensation for lost essence resale income, without changing prices
 // or bounty prizes. Baseline all-clear assessment: 738 expeditions.
 export const CLEANUP_GOLD_BY_STAR=Object.freeze([1.14,1.04,1.08,1.04,1.06,1.04,1.06,1.04,1.07,1.05,1.03,1.02]);
-export const currentMaterialId = id => currentIds.has(id);
+export const currentMaterialId = (id,version=2) => version===1?currentIds.has(id):(currentIds.has(id)&&!id.startsWith("mana_star_"))||JEWEL_MATERIALS.some(x=>x.id===id);
 export function installMaterialCleanup(data) {
   if(!data.currentBattleOnly||!stoneV3Active(data)||data.balance.loot_refresh.materialCleanupV1!==true)return data;
-  for(const id of currentIds)if(!data.materials.has(id))throw Error('現行素材が未登録：'+id);
-  data.materials=new Map([...data.materials].filter(([id])=>currentMaterialId(id)));
+  const a=data.balance.loot_refresh.materialEconomyA===true;
+  const ids=new Set(currentIds);
+  if(a){for(const id of ids)if(id.startsWith("mana_star_"))ids.delete(id);for(const def of JEWEL_MATERIALS){data.materials.set(def.id,def);ids.add(def.id);}}
+  for(const id of ids)if(!data.materials.has(id))throw Error('現行素材が未登録：'+id);
+  data.materials=new Map([...data.materials].filter(([id])=>ids.has(id)));
   data.essenceDefs=new Map();
   delete data.essences;
   // Old fixed pools included a now-useless drop modifier. Replace only that
@@ -33,6 +37,6 @@ export function installMaterialCleanup(data) {
   // Keep the historical source tables for explicit comparison fixtures;
   // disable old public acquisition and payment rules after installation.
   data.balance={...data.balance,loot_refresh:{...data.balance.loot_refresh,essenceRefresh:{enabled:false}}};
-  data.materialCleanupVersion=1;
+  data.materialCleanupVersion=a?2:1;
   return data;
 }

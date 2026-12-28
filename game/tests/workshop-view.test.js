@@ -41,7 +41,7 @@ function fixture(fn, dataForView = data, seed = 167) {
   Object.assign(globalThis, { Node: Element, document: { createElement: t => new Element(t), createTextNode: s => new Element('', String(s)) }, confirm: () => true });
   try {
     const game = createNewGame(dataForView, defaultPartySpecs(dataForView));
-    game.storage.gear = []; game.storage.materials = dataForView.materialCleanupVersion===1?{}:{ essence_life_1: 1, enchant_powder: 40, enhancement_stone_1: 3 };
+    game.storage.gear = []; game.storage.materials = [1,2].includes(dataForView.materialCleanupVersion)?{}:{ essence_life_1: 1, enchant_powder: 40, enhancement_stone_1: 3 };
     const gear = makeGear(game, 'greatsword_t1', { rarity: 'epic', affixes: { STR: 5, MAG: 3 }, affixOrigins: { STR: 'common', MAG: 'common' } });
     game.storage.gear.push(gear);
     let generators = 0;
@@ -291,20 +291,21 @@ test('道具屋から魔素交換を廃止し、工房で合算・不足・確�
   fixture(({game,shop,button,view}) => {
     const item = makeGear(game, 'sword_t4');
     game.storage.gear = [item];
-    game.storage.materials = {mana_star_1:4, enhancement_stone_star_1:7, enhancement_stone_star_2:2};
+    game.storage.materials = {enhancement_stone_star_1:4, enhancement_stone_star_2:0};
     game.gold = 5000;
     const gearView = () => view({tab:'gear',gear:item.uid});
     const blocked = gearView();
-    assert.match(blocked.textContent,/魔素 ★2 ×1.*あと1個分/);
+    assert.match(blocked.textContent,/強化石.*あと/);
     assert.ok('disabled' in button(blocked,'強化する').attrs);
     const root = shop({mode:'mana'});
     assert.doesNotMatch(root.textContent,/魔素交換/);
     assert.doesNotMatch(root.textContent,/エッセンス交換/);
-    game.storage.materials.mana_star_1 = 12;
+    game.storage.materials.enhancement_stone_star_1 = 7;
+    game.storage.materials.enhancement_stone_star_2 = 2;
     const ready = gearView();
-    assert.match(ready.textContent,/消費内訳　強化石 ★1 ×6、魔素 ★1 ×5/);
+    assert.match(ready.textContent,/消費内訳　強化石 ★1 ×6/);
     globalThis.confirm = message => {
-      assert.match(message,/強化石 ★1 ×6、魔素 ★1 ×5/);
+      assert.match(message,/強化石 ★1 ×6/);
       return false;
     };
     const before = structuredClone(game);
@@ -314,7 +315,7 @@ test('道具屋から魔素交換を廃止し、工房で合算・不足・確�
     button(ready,'強化する').click();
     assert.equal(item.enh,1);
     assert.deepEqual(reload(game).storage.materials,
-      {mana_star_1:7, enhancement_stone_star_1:1, enhancement_stone_star_2:2});
+      {enhancement_stone_star_1:1, enhancement_stone_star_2:2});
   },current);
 });
 

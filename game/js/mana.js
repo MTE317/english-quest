@@ -1,3 +1,4 @@
+import { materialAActive } from './material-economy-a.js';
 import { manaMaterialId } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
 import { materialPriority, tierPayment } from './material-payment.js?v=step9-debug-cleanup-1';
 
@@ -10,6 +11,7 @@ export function manaPlan(stock, star, count) {
 }
 
 export function enhancementMana(data, game, star, target) {
+  if(materialAActive(data))return null;
   const count = data.balance.equipment_economy.manaMilestones[target];
   return count === undefined ? null : manaPlan(game.storage.materials, star, count);
 }

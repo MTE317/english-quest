@@ -1,3 +1,4 @@
+import { materialAActive, MATERIAL_A_CONFIG } from './material-economy-a.js';
 import { materialCleanupActive } from './material-cleanup.js';
 import { STONE_V3, equipStone, imprintStone, luckStone } from './adventure-stones-v3.js';
 import {essenceRefreshActive,essenceGradeId,studyEssenceWeights} from './essence-grades.js?v=essence-refresh-1';
@@ -76,9 +77,11 @@ const STUDY_GRADE_WEIGHTS={
 const studyBand=star=>star<=2?0:star<=4?1:star<=8?2:3;
 const ticketStar=rank=>Math.max(1,Math.min(12,Number(/^star(\d+)$/.exec(rank)?.[1])||1));
 export function studyMaterialKinds(data) {
+ if(materialAActive(data))return [['gold','ゴールド'],['luck','星運の魔晶石']];
  return materialCleanupActive(data)?STUDY_REWARDS_CURRENT:[['stone','強化石'],['powder','エンチャント粉'],['essence','エッセンス']];
 }
 export function studyMaterialRange(data, table, kind) {
+ if(materialAActive(data)&&kind==='gold')return '報酬★に応じた固定G';
  if(materialCleanupActive(data)&&kind!=='stone')return kind==='luck'?'1個':'1〜3個';
  return table.base[kind]+'〜'+table.base[kind]*5+'個';
 }
@@ -91,6 +94,11 @@ export function drawStudyReward(game, data, config, kind, rng = Math.random) {
   if (!status.available) throw new Error('ガチャ回数がありません。');
   const table = config.ranks[status.rank];
   if (!table) throw new Error('報酬ランクを確認できません。');
+  if(materialAActive(data)&&kind==='gold'){
+    const count=Math.round(MATERIAL_A_CONFIG.referenceGoldByStar[ticketStar(status.rank)-1]*.1);
+    const result={id:'gold',name:'ゴールド',count,tier:'固定',rank:status.rank,kind,at:new Date().toISOString()};
+    game.gold+=count;game.studyJournal.draws.push(result);return result;
+  }
   const tier = config.tiers[weighted(config.tiers.map(row => row.weight), rng)];
   let id = 'enchant_powder', count=table.base[kind]*tier.multiplier;
   if (kind === 'stone') {

@@ -1,3 +1,4 @@
+import { materialAActive, guildMaterialA } from './material-economy-a.js';
 import { stoneV3Active, STONE_MATERIALS, guildStoneReward, guildStoneChoices } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js';
@@ -13,7 +14,7 @@ export const EXPLORATION_TEXT = `探索の心得（パーティー永続） 戦�
 
 // 受取済みの記録そのものを参照し、旧セーブでも素材の再請求なしで有効化する。
 export function explorationBonus(game) {
-  return game.materialCleanupVersion!==1 && Array.isArray(game.habitatRewardClaims) && game.habitatRewardClaims.includes(EXPLORATION_REWARD)
+  return ![1,2].includes(game.materialCleanupVersion) && Array.isArray(game.habitatRewardClaims) && game.habitatRewardClaims.includes(EXPLORATION_REWARD)
     ? EXPLORATION_RATE : 0;
 }
 
@@ -159,6 +160,7 @@ export function habitatRewardState(data, game) {
       count=id==='map1-5'?9:18;
     }
     if(stoneV3Active(data)){
+      if(materialAActive(data)){const reward=guildMaterialA(stage.key,game.storage?.materials);if(reward){stage.materials=reward.materials;stage.choices=reward.choices;}continue;}
       const reward=guildStoneReward(stage.key,game.storage?.materials);
       if(reward){stage.materials=reward;stage.choices=guildStoneChoices(stage.key);}
     }else if(covered?.length&&count)stage.materials=starLuckRewardV4(Math.max(...covered.map(n=>n.rank)),count);
@@ -178,7 +180,7 @@ export function claimHabitatReward(data, game, key, choice) {
   const stock = game.storage?.materials;
   if (!stock || typeof stock !== 'object' || Array.isArray(stock))
     throw new Error('素材の所持情報が不正です。');
-  const selected=choice!==undefined&&stoneV3Active(data)?guildStoneReward(key,stock,choice):reward.materials;
+  const selected=choice!==undefined&&stoneV3Active(data)?(materialAActive(data)?guildMaterialA(key,stock,choice)?.materials:guildStoneReward(key,stock,choice)):reward.materials;
   if(!selected)throw Error('調査報酬が不正です。');
   if(choice!==undefined&&(!reward.choices?.includes(choice)))throw Error('選択できない調査報酬です。');
   const additions = Object.entries(selected).map(([id, count]) => {

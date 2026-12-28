@@ -14,11 +14,11 @@ import {dropRefreshNamed,dropRefreshPool} from '../js/drop-refresh.js';
 import {affixV4Candidates} from '../js/affix-design-v4.js';
 import {craftAccess} from '../js/craft-access.js';
 import {exchangeMixedEssences,exchangeEssences} from '../js/essence-exchange.js';
-const d=await loadLiveData(),nodes=d.worldRoutes.nodes, fresh=()=>createNewGame(d,defaultPartySpecs(d));
+const d=await loadLiveData({materialCleanup:true,materialEconomyA:false}),nodes=d.worldRoutes.nodes, fresh=()=>createNewGame(d,defaultPartySpecs(d));
 const config=JSON.parse(readFileSync(new URL('../../data/study_rewards.json',import.meta.url)));
 test('公開素材156種のみ、未知旧在庫・旧セーブ・廃止済み交換・製作を拒否',()=>{
  assert(materialCleanupActive(d));assert.equal(d.materials.size,156);assert.equal(d.essenceDefs.size,0);assert(!d.essences);
- assert([...d.materials.keys()].every(currentMaterialId));
+ assert([...d.materials.keys()].every(id=>currentMaterialId(id,1)));
  const g=fresh();normalizeGame(d,g);
  const old=structuredClone(g);delete old.materialCleanupVersion;assert.throws(()=>normalizeGame(d,old),/初期化/);
  const polluted=structuredClone(g);polluted.storage.materials.essence_v2_fire_1=1;assert.throws(()=>normalizeGame(d,polluted),/初期化/);

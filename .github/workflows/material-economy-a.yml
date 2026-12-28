@@ -1,0 +1,56 @@
+name: Material Economy A Verification
+on:
+  pull_request:
+    paths:
+      - 'game/js/material-economy-a*'
+      - 'game/verification/material-economy-a/**'
+      - '.github/workflows/material-economy-a.yml'
+  workflow_dispatch:
+jobs:
+  economy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test game/tests/material-economy-a.test.js
+      - run: node game/verification/material-economy-a/economy.mjs | tee economy.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: material-economy
+          path: economy.jsonl
+  settlement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -o pipefail
+          SAMPLES_PER_SITE=1 node game/verification/material-economy-a/settlement.mjs | tee settlement.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: material-settlement
+          path: settlement.jsonl
+  difficulty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        star: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -o pipefail
+          FIRST_STAR=${{ matrix.star }} LAST_STAR=${{ matrix.star }} TRIALS=2 node game/verification/material-economy-a/measure.mjs | tee difficulty.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: difficulty-star-${{ matrix.star }}
+          path: difficulty.jsonl

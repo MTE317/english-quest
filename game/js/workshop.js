@@ -1,3 +1,4 @@
+import { materialAActive } from './material-economy-a.js';
 import { stoneV3Active, stoneSalvageRolls, pickStone } from './adventure-stones-v3.js';
 import { enhancementMana, manaPlan } from './mana.js?v=step9-debug-cleanup-1';
 import { samePayment } from './material-payment.js?v=step9-debug-cleanup-1';
@@ -390,7 +391,7 @@ export function bulkDismantleYield(data, gears) {
       const v4=affixV4Active(data)||isAffixV4Gear(gear);
       const crystal = v4?starLuckCrystalId(star):crystalByRarity.get(rarity);
       const chance = v4?STAR_LUCK_DISMANTLE_CHANCE[rarity]:data.balance.equipment_economy.dismantle?.crystalChance?.[rarity];
-      if(stoneV3Active(data))crystalRolls.push(...stoneSalvageRolls(definitionForInstance(data,gear),gear,rarity));
+      if(stoneV3Active(data))crystalRolls.push(...stoneSalvageRolls(definitionForInstance(data,gear),gear,rarity).filter(row=>!materialAActive(data)||row.id.startsWith("star_luck_")));
       else if (crystal && chance > 0 && data.materials.has(crystal)) {
         crystalRolls.push({ id: crystal, chance });
       }

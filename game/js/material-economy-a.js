@@ -1,0 +1,70 @@
+import { MATERIAL_A_SITES as sites, MATERIAL_A_JEWELS as jewels, MATERIAL_A_CONFIG as C } from './material-economy-a-data.js';
+import { equipStone, imprintStone, luckStone, STONE_V3, pickStone } from './adventure-stones-v3.js';
+export { C as MATERIAL_A_CONFIG };
+export const materialAActive = data => data?.materialCleanupVersion===2;
+export const materialASite = id => sites[id]??null;
+export const jewelId = family => 'adventure_jewel_'+family.replace(':','_');
+export const JEWEL_MATERIALS=Object.entries(jewels).map(([family,name])=>({id:jewelId(family),name,kind:'rarity_crystal',stoneType:'jewel',rank:1,description:'冒険追加効果に使用（全★共通・売却不可）'}));
+export const jewelFamily = (key,target) => key==='offense'?'off:'+target:key==='element_guard'?'ward:'+target:key==='status_guard'?'status:'+target:key==='bounty'?'bounty':null;
+export function jewelPayment(star,key,target){
+  const family=jewelFamily(key,target);
+  if(!Object.hasOwn(jewels,family))throw Error('宝珠の指定が不正です。');
+  return {id:jewelId(family),count:C.jewelCosts[star-1]+(key==='bounty'?C.bountyJewelExtra:0),gold:(key==='bounty'?C.bountyJewelFeeByStar:C.jewelFeeByStar)[star-1]};
+}
+export function jewelMultiplier(data,game,star){
+  const highest=Math.max(0,...data.worldRoutes.nodes.filter(n=>!n.pending&&data.worldDiscovery?.kindByKey[n.key]==='main'&&(game.cleared?.[n.id]??0)>0).map(n=>n.rank));
+  return highest-star>=5?.25:highest-star>=3?.65:1;
+}
+const add=(out,id,n=1)=>{out[id]=(out[id]??0)+n;};
+const grade=(weights,rng)=>pickStone(weights.map((w,i)=>[i,w]),rng);
+const imprintGrade=(star,role,rng)=>grade(C.imprintGrade[star<=4?0:star<=8?1:2][role],rng);
+const luckGrade=(star,role,rng)=>grade(C.oldLuckGrade[star<=2?0:star<=4?1:star<=8?2:3][role],rng);
+export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=null,multiplier=1}={}){
+  const p=sites[site], out={};if(!p)return out;
+  const role=Math.max(-1,...enemies.map(e=>C.roleOrder.indexOf(e.role)));
+  if(role>=0){
+    if(rng()<C.perBattle.equipment[role])add(out,equipStone(pickStone(p.equip,rng)));
+    if(rng()<C.perBattle.imprint[role])for(let i=0;i<C.perBattle.imprintQuantity[role];i++){
+      const family=pickStone(p.imprint,rng);
+      if(family!=='race:'+rareType)add(out,imprintStone(family,imprintGrade(star,role,rng)));
+    }
+    if(rng()<C.perBattle.jewel[role]*multiplier&&!(role===4&&p.jewel==='bounty'))add(out,jewelId(p.jewel));
+    if(rng()<C.oldLuckRates[role])for(let i=0;i<(role===4?2:1);i++)add(out,luckStone(luckGrade(star,role,rng)));
+  }
+  if(rare?.reward==='crystal')for(let i=0;i<2;i++)add(out,luckStone(luckGrade(star,5,rng)));
+  return out;
+}
+export function validFirstMaterialChoice(site,choice){
+  const p=sites[site];return !!p&&p.equip.some(([id])=>id===choice?.kind)&&p.imprint.some(([id])=>id===choice?.family);
+}
+export function rollClearMaterialA(site,star,first,rng,choice,multiplier=1){
+  const p=sites[site],out={};if(!p)return out;
+  if(rng()<C.clear.equipment)add(out,equipStone(pickStone(p.equip,rng)));
+  if(rng()<C.clear.imprint)add(out,imprintStone(pickStone(p.imprint,rng),imprintGrade(star,1,rng)));
+  if(rng()<C.clear.jewel*multiplier)add(out,jewelId(p.jewel));
+  if(first){
+    if(choice&&!validFirstMaterialChoice(site,choice))throw Error('この地点の初踏破素材を選択してください。');
+    add(out,equipStone(choice?.kind??p.equip[0][0]));
+    add(out,imprintStone(choice?.family??p.imprint[0][0],0));
+    if(site===C.clear.tutorialOnly.siteId)add(out,jewelId(C.clear.tutorialOnly.jewel),C.clear.tutorialOnly.count);
+  }
+  return out;
+}
+export function guildMaterialA(key,stock={},choice){
+  const p=STONE_V3.guild[({'world:map1-5:complete':'world:first5','world:map1-20:complete':'world:all20'})[key]??key];
+  if(!p)return null;
+  const [scope,id]=key.split(':'),site=scope==='site'?sites[id]:null;
+  const [e,im,l]=p, out={};
+  const choices=site&&e<0?[...site.equip.map(([k])=>equipStone(k)),...site.imprint.map(([f])=>imprintStone(f,0))]:[];
+  const least=ids=>ids.reduce((best,k)=>(stock[k]??0)+(out[k]??0)<(stock[best]??0)+(out[best]??0)?k:best,ids[0]);
+  if(choice!==undefined&&!choices.includes(choice))throw Error('この調査報酬では選べない素材です。');
+  if(site){
+    if(e<0)add(out,choice??least(choices));
+    else{
+      for(let i=0;i<e;i++)add(out,least(site.equip.map(([k])=>equipStone(k))));
+      for(const g of im)add(out,least(site.imprint.map(([f])=>imprintStone(f,Math.min(g,site.star<=4?0:site.star<=8?1:2)))));
+    }
+  }
+  for(const g of l)add(out,luckStone(g));
+  return {materials:out,choices};
+}
