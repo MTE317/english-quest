@@ -70,3 +70,7 @@ node game/verification/night-audit-runtime/normalization-benchmark.mjs
 - A08/A09: 上記固定勝利スモークで通常・賞金首経路、重複精算拒否、帰還、現行素材ID/正整数を検査。失敗時の原本保持は単体・回帰テスト。全乱数種・全購入組合せ・全滅経路の全網羅ではない。
 - A10: ギルド素材表示と抽選候補の回帰テスト。全実UI、スマホ実機・物理端末での視認性は未検証。
 - E47: 現行発見規則の全20地域123地点到達テスト100シード成功（戦闘勝利を抽象化した探索のみ）。現実の自然育成による全地点踏破は主張しない。
+
+## First-clear reward audit, same v5 save
+
+Run `node game/verification/night-audit-runtime/clear-rewards.mjs`. Controlled same-site/seed 112, new party, forced battle defeat then two forced-win clears, exact public reward/save/return engine. Reopens before every battle and settlement, forces a quota/write failure on first final victory, verifies rollback of original state, retries after reopen, rejects duplicate settlement, and reconciles every received material with town storage after returning. First-clear count after defeat = 0; first successful clear = 1; repeat = 2. First material selection remains available after defeat and unavailable after clear. Tutorial jewel first result 3 vs repeat 1 (ordinary random clear reward 1 in both; tutorial guarantees only first). First selected equipment stone and imprint added only first clear. Departure UI labels initial selector 初踏破報酬 and hides it after first clear; victory displays shared generic 踏破報酬 because normal repeat-clear drops can also occur. No payout duplication reproduced. A clearer separation of guaranteed initial vs randomized recurring reward in display is a possible UX improvement, not an incorrect payout. Failure injection warning expected. Does not measure natural fight difficulty.

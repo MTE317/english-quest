@@ -1,0 +1,3 @@
+{"case":"defeat-before-first","clears":0,"firstChoiceAvailable":true}
+{"case":"first-clear-after-defeat","clears":1,"firstChoiceAvailable":false,"settlementFailureRolledBack":true,"clearBonuses":{"equipment_stone_bow":2,"imprint_stone_race_plant_low":1,"adventure_jewel_status_limit":3,"imprint_stone_race_humanoid_low":1},"walletVerified":true}
+{"case":"repeat-clear","clears":2,"firstChoiceAvailable":false,"settlementFailureRolledBack":false,"clearBonuses":{"equipment_stone_bow":1,"imprint_stone_race_plant_low":1,"adventure_jewel_status_limit":1},"walletVerified":true}
