@@ -40,3 +40,8 @@ browser-70-e,browser-discovery70-e,.7,shared-discovery,browser-discovery70-e-fin
 economy-80-d,economy-discovery80-d,.8,shared-discovery,economy-discovery80-d-trip351.tar.gz,,clear,0
 economy-90-d,economy-discovery90-d,.9,shared-discovery,economy-discovery90-d-trip368.tar.gz,,battle-cap,0
 natural-s-final,discovery-frontier-holdout-s,1,shared-discovery+final-objective,discovery-fresh100-discovery-frontier-holdout-s-268-001423.tar.gz,,clear,0
+exploration-90-e,exploration-discovery90-e,.9,shared-discovery,exploration-discovery90-e-final303.tar.gz,,clear,0
+natural-l-final,discovery-frontier-holdout-l,1,shared-discovery+final-objective,discovery-fresh100-discovery-frontier-holdout-l-map20-280-002549.tar.gz,,clear,272
+runtime-k-final,70-frontier-holdout-k,.7,shared-discovery,discovery-retry-decay8-k-418.tar.gz,,battle-cap,0
+combat-70-g,combat-discovery70-g,.7,shared-discovery,discovery-retry-decay8-.7-combat-discovery70-g-trip386.tar.gz,,battle-cap,0
+combat-80-h,combat-discovery80-h,.8,shared-discovery,discovery-retry-decay8-.8-combat-discovery80-h-trip385.tar.gz,,battle-cap,0
