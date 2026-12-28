@@ -91,6 +91,7 @@ export function allowedStones(lex) {
  * @param quizState QuestionPicker の toState()（出題の状態）
  */
 export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions }) {
+  if(publicDiscoveryExpedition(data)&&!worldNode(data,dungeonId))throw Error('この冒険先はまだ発見していません。');
   assertExpeditionWeight(data, session.game, session.run);
   recoverTownParty(data, session.game, session.run);
   if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions });
@@ -152,12 +153,15 @@ function validateWorldBountyLure(game, node, run, enabled) {
   if (!(game.items.bounty_lure>0)) throw new Error('おびき寄せ香を持っていません。');
 }
 
+const publicDiscoveryExpedition = data => data.currentBattleOnly && data.worldDiscovery && materialAActive(data);
+
 const usesDropRefreshRewards = (data, dungeonId) => data.balance.loot_refresh?.active === true
   && data.worldRoutes?.nodes.some(node => node.id === dungeonId);
 
 function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   pinEnemyStatsForSite(data, run, node);
-  if(run.affixDesignVersion===AFFIX_DESIGN_V4&&run.adventureSiteV4!==node.id){
+  const current=publicDiscoveryExpedition(data);
+  if(!current&&run.affixDesignVersion===AFFIX_DESIGN_V4&&run.adventureSiteV4!==node.id){
     run.adventureSiteV4=node.id;
     run.adventureEffectsV4=[];
     delete run.stoneFirstClear;
@@ -173,8 +177,10 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   run.state = 'ready';
   run.cleared = false;
   run.bossDefeated = false;
-  run.explorationPlan = [];
-  run.explorationNotices = [];
+  if(!current){
+    run.explorationPlan = [];
+    run.explorationNotices = [];
+  }
   run.worldVisit = (run.worldVisit ?? 0) + 1;
   delete run.bounty;
   delete run.bountyEncounter;
@@ -183,11 +189,11 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   delete run.worldSurvey;
   delete run.worldEntryNotice;
   // 公開MAP1の香は対象地点への入場1回のみ。旧遠征は元の遠征全体ルールを保持。
-  if (node.bounties && bountyLure) {
+  if (!current && node.bounties && bountyLure) {
     game.items.bounty_lure -= 1;
     if (!game.items.bounty_lure) delete game.items.bounty_lure;
   }
-  const bountyIncense=encounterForAlchemyRun(run,'bounty');
+  const bountyIncense=current?null:encounterForAlchemyRun(run,'bounty');
   const newLure=bountyIncense&&!bountyIncense.used&&alchemyApplies(bountyIncense,node.rank);
   const v4Lure=adventureEffectV4(run,node.id,'bounty');
   if(newLure)bountyIncense.used=true;
@@ -199,7 +205,7 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   const map = ensureWorldJourney(data, game);
   if (!map.visited.includes(node.key)) map.visited.push(node.key);
   if (!map.seen.includes(node.key)) map.seen.push(node.key);
-  recordRecipeArrival(data, game, node.id);
+  if(!current)recordRecipeArrival(data, game, node.id);
 }
 
 // Snapshot the route experiment at departure, like loot generations. Old
@@ -336,6 +342,34 @@ function sharedPlanFromLegacy(alchemy,guards){
   return plan;
 }
 
+// Historical departure profiles still exercise the full incense contract; the
+// public V4 material payment path never prepares these removed consumables.
+function prepareLegacyDeparture(data,session,node,{bountyLure,dropIncenseId,alchemySelection,resistanceIncense,incenseSelection}){
+  validateWorldBountyLure(session.game,node,null,bountyLure);
+  if (alchemySelection && (dropIncenseId || bountyLure)) throw Error('新旧の香を同時に使えません');
+  if(incenseSelection && (alchemySelection||resistanceIncense||dropIncenseId||bountyLure))throw Error('新旧の香を同時に使えません');
+  if(data.alchemyConsolidated&&(dropIncenseId||bountyLure))throw Error('現行のお香を選択してください。');
+  const shared=data.alchemyConsolidated
+    ? selectSharedIncense(data,session.game,node,incenseSelection??sharedPlanFromLegacy(alchemySelection,resistanceIncense))
+    : null;
+  const alchemy=shared?{}:selectAlchemyExpedition(data,session.game,alchemySelection,node.rank);
+  if(alchemy.encounter?.key==='bounty' && (!alchemyApplies(alchemy.encounter,node.rank)||!canUseWorldBountyLure(node,null)))throw Error('対象の賞金首がいません');
+  const guards = Object.entries(shared?{}:resistanceIncense ?? {}).filter(([, selection]) => selection);
+  const selectedEffects=new Set(), counts={};
+  for (const [slot, selection] of guards) {
+    const id=typeof selection==='string'?selection:selection.id;
+    const target=typeof selection==='string'?undefined:selection.target;
+    const item=data.items.get(id), family=incenseSlot(item);
+    if (!family || (family==='combat'?!COMBAT_INCENSE_SLOTS.includes(slot):family!==slot)) throw Error('使用できない戦闘のお香です。');
+    if ((counts[id]=(counts[id]??0)+1)>(session.game.items[id]??0)) throw Error('お香の在庫が不足しています。');
+    const choice=incenseChoice(data,item,target,node.rank);
+    if(family==='combat'&&selectedEffects.has(incenseExclusive(choice)))throw Error('同じ効果または攻勢の香は重複できません。');
+    selectedEffects.add(incenseExclusive(choice));
+  }
+  const dropIncense = selectDropIncense(data, session.game, dropIncenseId);
+  return {shared,alchemy,guards,dropIncense};
+}
+
 function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions }) {
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const v4=affixV4Active(data);
@@ -358,28 +392,9 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   if(v4&&selection.length&&!adventureQuote)throw Error('出発前に消費素材を確認してください。');
   // Check the exact preview before enterDungeon mutates the session.
   if(v4&&adventureQuote)commitAdventurePaymentV4(structuredClone(session.game),{},ctx,selection,adventureQuote,adventureQuoteOptions);
-  validateWorldBountyLure(session.game,node,null,bountyLure);
-  if (alchemySelection && (dropIncenseId || bountyLure)) throw Error('新旧の香を同時に使えません');
-  if(incenseSelection && (alchemySelection||resistanceIncense||dropIncenseId||bountyLure))throw Error('新旧の香を同時に使えません');
-  if(data.alchemyConsolidated&&(dropIncenseId||bountyLure))throw Error('現行のお香を選択してください。');
-  const shared=!v4&&data.alchemyConsolidated
-    ? selectSharedIncense(data,session.game,node,incenseSelection??sharedPlanFromLegacy(alchemySelection,resistanceIncense))
-    : null;
-  const alchemy=v4||shared?{}:selectAlchemyExpedition(data,session.game,alchemySelection,node.rank);
-  if(alchemy.encounter?.key==='bounty' && (!alchemyApplies(alchemy.encounter,node.rank)||!canUseWorldBountyLure(node,null)))throw Error('対象の賞金首がいません');
-  const guards = Object.entries(v4||shared?{}:resistanceIncense ?? {}).filter(([, selection]) => selection);
-  const selectedEffects=new Set(), counts={};
-  for (const [slot, selection] of guards) {
-    const id=typeof selection==='string'?selection:selection.id;
-    const target=typeof selection==='string'?undefined:selection.target;
-    const item=data.items.get(id), family=incenseSlot(item);
-    if (!family || (family==='combat'?!COMBAT_INCENSE_SLOTS.includes(slot):family!==slot)) throw Error('使用できない戦闘のお香です。');
-    if ((counts[id]=(counts[id]??0)+1)>(session.game.items[id]??0)) throw Error('お香の在庫が不足しています。');
-    const choice=incenseChoice(data,item,target,node.rank);
-    if(family==='combat'&&selectedEffects.has(incenseExclusive(choice)))throw Error('同じ効果または攻勢の香は重複できません。');
-    selectedEffects.add(incenseExclusive(choice));
-  }
-  const dropIncense = v4 ? null : selectDropIncense(data, session.game, dropIncenseId);
+  const current=publicDiscoveryExpedition(data);
+  const legacy=v4?null:prepareLegacyDeparture(data,session,node,{bountyLure,dropIncenseId,alchemySelection,resistanceIncense,incenseSelection});
+  const {shared,alchemy,guards=[],dropIncense}=legacy??{};
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     pinEnemyStatPreview(data,run);
     pinEnemyActionCounts(data,run);
@@ -428,22 +443,21 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       worldEncounterRevision: data.worldRoutes.encounterRevision,
       ...(rareSpeciesEnabled(data)
         ? {rareVersion:1,rareRng:Math.imul((seed>>>0)^0xa175d3b9,0x9e3779b1)>>>0} : {}),
-      worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
+      worldStoneId, expeditionFee: fee, ...(!current?{worldClears:{},bountyLure}:{}),
       ...(data.worldDiscovery ? {worldDiscoveryVersion:data.worldDiscovery.version,
         discoveryRng:Math.imul((seed>>>0) ^ 0x4d2c6df9, 0x9e3779b1)>>>0} : {}),
       ...activeWorldEnemyCombatRules(data),
-      ...(rarityFirstActive(data) ? {rarityCrystalDrops:crystalDropSnapshot(data),dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
+      ...(rarityFirstActive(data) ? {...(!current?{rarityCrystalDrops:crystalDropSnapshot(data),dungeonLootGeneration:activeDungeonLootGeneration(data)}:{}),dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
-        dungeonLootGeneration:activeDungeonLootGeneration(data),
         ...(v4?{affixDesignVersion:AFFIX_DESIGN_V4}:{}),
         mndAffixGeneration:randomMndActive(data)?MND_AFFIX_GENERATION:0,
         onHitAffixGeneration:randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0,
         ordinaryRarityWeights:[...(data.balance.loot_refresh.rarityFirst.ordinaryWeights ?? data.balance.loot_refresh.rarityFirst.weights)]} : {}),
-      ...(data.monsterMaterialDrops ? { monsterMaterialDropVersion: data.monsterMaterialDrops.version } : {}),
-      ...(data.introCrafting ? { introCraftingVersion: data.introCrafting.version } : {}),
-      ...(data.map1Crafting ? { map1CraftingVersion: data.map1Crafting.version } : {}),
-      ...(data.regionalCrafting ? { regionalCraftingVersion: data.regionalCrafting.version, regionalEssenceVersion: data.regionalCrafting.essenceVersion } : {}),
-      layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
+      ...(!current&&data.monsterMaterialDrops ? { monsterMaterialDropVersion: data.monsterMaterialDrops.version } : {}),
+      ...(!current&&data.introCrafting ? { introCraftingVersion: data.introCrafting.version } : {}),
+      ...(!current&&data.map1Crafting ? { map1CraftingVersion: data.map1Crafting.version } : {}),
+      ...(!current&&data.regionalCrafting ? { regionalCraftingVersion: data.regionalCrafting.version, regionalEssenceVersion: data.regionalCrafting.essenceVersion } : {}),
+      ...(!current?{layoutVersion:2,introRouteVersion:1}:{}), backpack: { gear: [], materials: {} },
       earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0 });
     if (data.seasonCalendarRetired) delete game.day;
     else {
@@ -573,6 +587,8 @@ export function enterWorldFrontier(data, session, dungeonId, expectedVisit) {
 
 export function runRoute(data, run) {
   if (Array.isArray(run.route) && run.route.length) return run.route;
+  if(publicDiscoveryExpedition(data)&&run.worldDiscoveryVersion===data.worldDiscovery.version)
+    throw Error('遠征ルートの保存情報がありません。セーブ管理を確認してください。');
   const legacy = run.layoutVersion == null && (run.snapshot || run.battleIndex != null)
     ? data.balance.dungeon?.legacy_layout?.[run.dungeonId] : null;
   if (legacy) {
@@ -596,7 +612,10 @@ export function runRoute(data, run) {
 export function runFloorCount(data, run) { return runRoute(data, run).length; }
 
 export function runFloorRow(data, run) {
-  return runRoute(data, run).find((row) => row.floor === run.floor) ?? floorRow(data, run.dungeonId, run.floor);
+  const row=runRoute(data, run).find(row=>row.floor===run.floor);
+  if(!row&&publicDiscoveryExpedition(data)&&run.worldDiscoveryVersion===data.worldDiscovery.version)
+    throw Error('遠征の階層情報が不正です。セーブ管理を確認してください。');
+  return row ?? floorRow(data, run.dungeonId, run.floor);
 }
 
 export function isBossBattle(data, run) {
@@ -629,9 +648,10 @@ export function startNextBattle(data, session) {
 
 function prepareNextBattle(data, run, game) {
   if (run.state !== 'ready' || run.battle) throw new Error('今は戦闘を始められない');
-  delete run.worldEntryNotice;
+  const current=publicDiscoveryExpedition(data);
+  if(!current)delete run.worldEntryNotice;
   const rng = seededRng(run);
-  run.explorationNotices = [];
+  if(!current)run.explorationNotices = [];
   const scheduled = run.bounty?.floor === run.floor && run.bounty?.battle === run.battleIndex ? run.bounty : null;
   const bounty = scheduled && !scheduled.optional ? scheduled.monsterId : null;
   const season = data.seasonCalendarRetired ? undefined : (run.worldSeason ?? calendarOf(data, game.day).season?.id);
@@ -651,7 +671,7 @@ function prepareNextBattle(data, run, game) {
   const enemies = bountyFight ? structuredClone(run.bountyEncounter.enemies) : retryBoss ? structuredClone(saved.enemies) : makeEncounter(data, run.dungeonId, run.floor, rng, {
     boss: isBossBattle(data, run), season, bountyId: bounty,
     quests: game.quests ?? [], rowOverride: runFloorRow(data, run),
-    monsterLure: adventureEffectV4(run,run.dungeonId,'monster')||alchemyApplies(encounterForAlchemyRun(run,'monster'),data.dungeons.get(run.dungeonId)?.rank)?game:null,
+    monsterLure: !current&&(adventureEffectV4(run,run.dungeonId,'monster')||alchemyApplies(encounterForAlchemyRun(run,'monster'),data.dungeons.get(run.dungeonId)?.rank))?game:null,
   });
   if (!bountyFight && !retryBoss) applyEnemyTacticsForRun(run, enemies);
   const approach=applyScopedBossBasicAttacks(run,enemies);
@@ -759,7 +779,7 @@ export function useIncense(data, session, itemId, target, requestedSlot) {
 
 export function updateAdventureCombatV4(data,session,slot,entry,expected,options){
   const check=(run)=>{
-    if(run?.affixDesignVersion!==AFFIX_DESIGN_V4||run.battle||!['ready','return_point'].includes(run.state))
+    if(run?.affixDesignVersion!==AFFIX_DESIGN_V4||run.battle||run.pendingLoot?.length||!(publicDiscoveryExpedition(data)?run.state==='ready':['ready','return_point'].includes(run.state)))
       throw Error('戦闘の合間にのみ追加効果を変更できます。');
     if(!ADVENTURE_SLOTS_V4.includes(slot)||run.adventureLockedSlotsV4?.includes(slot)||!isAdventureCombatV4(entry))
       throw Error('出発時固定の枠は変更できません。');
@@ -846,7 +866,7 @@ export function returnAfterDefeat(data, session, updateTown) {
     retainAdventurePaymentV4(town,session.run);
     if (data.seasonCalendarRetired) delete town.day;
     updateTown?.(town);
-    queueRecipeUnlockNotice(data, town, snapshot);
+    if(!publicDiscoveryExpedition(data))queueRecipeUnlockNotice(data, town, snapshot);
     recoverTownParty(data, town);
   };
   finishBattle(battleData, game, battle);
@@ -884,7 +904,7 @@ export function afterBattle(data, session, updateTown) {
   if (!b || !['win', 'fled', 'lose'].includes(b.result)) throw new Error('戦闘はまだ終わっていません');
   if (b.result === 'lose') {
     const wiped = returnAfterDefeat(recipeData, session, town => {
-      migrateRecipeProgress(recipeData, town);
+      if(!publicDiscoveryExpedition(recipeData))migrateRecipeProgress(recipeData, town);
       recordMonsterDefeats(town, b.encounterKind==='bounty' ? b.enemies.filter(e=>!e.bounty) : b.enemies);
       updateTown?.(town);
     });
@@ -894,14 +914,14 @@ export function afterBattle(data, session, updateTown) {
   let loot = null;
   session.endBattle((g, run) => {
     const b = run.battle;
-    migrateRecipeProgress(recipeData, g);
+    if(!publicDiscoveryExpedition(recipeData))migrateRecipeProgress(recipeData, g);
     finishBattle(data, g, b);
     spendIncense(run);
     delete run.guildPoints;
     delete run.rankUps;
     if (b.result === 'win') {
       recordMonsterDefeats(g, b.enemies);
-      if (run.worldVersion === 2 && run.worldLayout === recipeData.recipeUnlocks?.layout && !run.training)
+      if (!publicDiscoveryExpedition(recipeData) && run.worldVersion === 2 && run.worldLayout === recipeData.recipeUnlocks?.layout && !run.training)
         recordRecipeVictory(recipeData, g, b.enemies);
       const r = battleRewards(data, g, b, {
         dungeonId: run.training || (run.dungeonId === 'howling_canyon' && !run.canyonRouteVersion) ? undefined : run.dungeonId,
@@ -1046,13 +1066,20 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
   const run = session.run;
   if (!run) throw new Error('遠征中ではありません');
   if (run.battle) throw new Error('戦闘中は帰還できません');
-  if (run.worldVersion === 2 && (useItem ? !affixV4Active(data) && !data.balance?.alchemy_v2?.enabled && run.worldLayout !== 'map1' : run.state !== 'cleared')) {
-    throw new Error('踏破後にだけ町へ帰還できます');
+  if(publicDiscoveryExpedition(data)){
+    if(run.state==='loot'||run.pendingLoot?.length)throw Error('拾った物を先に整理してください');
+    if(useItem){
+      if(!returnItems(data,session.game,run).includes(useItem))throw Error('ここでは帰還の道具を使えません');
+    }else if(run.state!=='cleared')throw Error('踏破後にだけ町へ帰還できます');
+  }else{
+    if (run.worldVersion === 2 && (useItem ? !affixV4Active(data) && !data.balance?.alchemy_v2?.enabled && run.worldLayout !== 'map1' : run.state !== 'cleared')) {
+      throw new Error('踏破後にだけ町へ帰還できます');
+    }
+    if (run.worldVersion === 1 && !useItem && !run.worldArrival) throw new Error('町への出口か帰還の道具が必要です');
+    if (run.state === 'loot') throw new Error('拾った物を先に整理してください');
+    if (useItem && !returnItems(data, session.game, run).includes(useItem)) throw new Error('ここでは帰還の道具を使えません');
+    if (!useItem && !['return_point', 'cleared'].includes(run.state)) throw new Error('ここからは帰れない（帰還ポイントか帰還の道具が必要）');
   }
-  if (run.worldVersion === 1 && !useItem && !run.worldArrival) throw new Error('町への出口か帰還の道具が必要です');
-  if (run.state === 'loot') throw new Error('拾った物を先に整理してください');
-  if (useItem && !returnItems(data, session.game, run).includes(useItem)) throw new Error('ここでは帰還の道具を使えません');
-  if (!useItem && !['return_point', 'cleared'].includes(run.state)) throw new Error('ここからは帰れない（帰還ポイントか帰還の道具が必要）');
   session.leaveDungeon((game, run) => {
     if (data.seasonCalendarRetired) delete game.day;
     beforeSettlement?.(game);
@@ -1066,7 +1093,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
     }
     unloadBackpack(game, run.backpack);
     recordStoredMaterials(game);
-    commitExploration(game, run.explorationRecords);
+    if(!publicDiscoveryExpedition(data))commitExploration(game, run.explorationRecords);
     recoverTownParty(data, game);
     // EXP/問は廃止した訓練場の報酬基準。現行遠征は保存しない。
     if (!data.currentWorldOnly) {
@@ -1082,13 +1109,18 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
       game.cleared = game.cleared ?? {};
       game.cleared[run.dungeonId] = (game.cleared[run.dungeonId] ?? 0) + 1;
     }
-    queueRecipeUnlockNotice(data, game, run.snapshot);
+    if(!publicDiscoveryExpedition(data))queueRecipeUnlockNotice(data, game, run.snapshot);
     queueArenaUnlockNotice(data, game, run.snapshot);
   });
 }
 
 /** 帰還の道具（items.csv の effect が return_town） */
 export function returnItems(data, game, run) {
+  if(publicDiscoveryExpedition(data)){
+    return run?.worldVersion===2&&run.state==='ready'&&!run.battle&&!run.pendingLoot?.length
+      &&data.items.get('return_feather')?.effect==='return_town'&&game.items?.return_feather>0
+      ? ['return_feather'] : [];
+  }
   if (run?.worldVersion === 2 && ((!affixV4Active(data) && !data.balance?.alchemy_v2?.enabled && run.worldLayout !== 'map1') || run.state !== 'ready' || run.battle || run.pendingLoot?.length)) return [];
   if (!run && data.worldRoutes?.version === 2) return [];
   return Object.keys(game.items ?? {}).filter((id) => data.items.get(id)?.effect === 'return_town' && game.items[id] > 0);

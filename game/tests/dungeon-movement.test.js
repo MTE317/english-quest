@@ -20,7 +20,6 @@ function setup(state = 'ready') {
       enter = callback;
       return new Promise(resolve => { finish = resolve; });
     },
-    continueRun(session) { session.run.state = 'ready'; },
     beginBattle() { assert.equal(run.state, 'ready'); run.battle = {}; starts++; },
     console: { error() {} }, render() {}, el() {}, view: {}, showRun() {},
   };
@@ -29,8 +28,8 @@ function setup(state = 'ready') {
     starts: () => starts, transitions: () => transitions };
 }
 
-for (const state of ['ready', 'return_point']) test(`${state}から暗転後に次戦を一度だけ開始する`, async () => {
-  const game = setup(state);
+test('readyから暗転後に次戦を一度だけ開始する', async () => {
+  const game = setup();
   const moving = game.move();
   await game.move();
   assert.equal(game.transitions(), 1);
@@ -52,4 +51,21 @@ test('移動演出が失敗しても次の操作を受け付ける', async () =>
   await game.move();
   assert.equal(retried, true);
   assert.equal(game.starts(), 1);
+});
+
+test('廃止済みの帰還ポイントから次戦を開始しない', async () => {
+  const game = setup('return_point');
+  await game.move();
+  assert.equal(game.transitions(), 0);
+  assert.equal(game.starts(), 0);
+});
+
+test('暗転中に遠征が変わったときは新しい遠征の戦闘を開始しない', async () => {
+  const game = setup();
+  const moving = game.move();
+  game.scope.session.run = { ...game.run };
+  game.enter();
+  game.finish();
+  await moving;
+  assert.equal(game.starts(), 0);
 });
