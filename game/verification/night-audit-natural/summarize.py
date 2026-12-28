@@ -34,6 +34,7 @@ def aggregate(path):
         'effectMode':rows[0].get('effectMode'),
         'recoveryPolicy':rows[-1].get('recoveryPolicy','threshold'),
         'routePrep':rows[-1].get('routePrep','frontier'),
+        'branchLineage':rows[-1].get('branchLineage'),
         'status': ('blocked' if blocked else ending.get('cutoff','complete') if ending else 'running_or_interrupted'),
         'tripCount':len(rows),
         'questions':sum(x['q'] for x in rows),
@@ -53,9 +54,15 @@ def aggregate(path):
         'virtualLearningDays':ceil(sum(x['q'] for x in rows)/180),
         'assumedAnswerMinutesOnly':sum(x['q'] for x in rows)*.5,
         'slotsUsed':dict(Counter(e for row in rows for e in row.get('effects',[]))),
+        'entrySlotHistogram':dict(Counter(sum(e!='offense_refresh' for e in row.get('effects',[])) for row in rows)),
         'learningReasons':dict(Counter(k for row in rows for battle in row['diagnostics'] for k,n in battle.get('learning',{}).items() for _ in range(n))),
         'byStar':{},
     }
+    lineage=result['branchLineage']
+    if lineage:
+        post=[r for r in rows if r['trip']>lineage['sourceTrip']]
+        result['postFork']={'trips':len(post),'questions':sum(r['q'] for r in post),'battles':sum(r['battles'] for r in post),
+            'outcomes':dict(Counter(r['outcome'] for r in post))}
     for key in ('lootGold','spentEffects','awardedXp','awardedAp'):
         result[key]=sum(row.get(key,0) for row in rows)
     result['spentTown']={}
@@ -86,6 +93,8 @@ def aggregate(path):
             flow[key]={'coveredTrips':coverage,'counts':dict(agg)}
         inventory=Counter()
         for id,n in group[-1]['materials'].items():inventory[category(id)]+=n
+        townFlow=Counter()
+        for row in group:townFlow.update(row.get('spentTown',{}))
         result['byStar'][star]={
             'status':'observed', 'firstTrip':group[0]['trip'], 'entryLvs':group[0].get('startLvs'),
             'trips':len(group),'outcomes':dict(Counter(r['outcome'] for r in group)),
@@ -100,7 +109,10 @@ def aggregate(path):
             'endWeapon':group[-1]['weapon'],
             'lastMaterialStock':group[-1]['materials'],
             'inventoryByClass':dict(inventory),'materialFlowsByClass':flow,
-            'goldNet':group[-1]['gold']-group[0]['startGold'],
+            'goldNet':sum(r['goldDelta'] for r in group),
+            'townFlows':dict(townFlow),
+            'awardedXp':sum(r.get('awardedXp',0) for r in group),'awardedAp':sum(r.get('awardedAp',0) for r in group),
+            'entrySlotHistogram':dict(Counter(sum(e!='offense_refresh' for e in row.get('effects',[])) for row in group)),
             'equipmentFlows':{k:{'coveredTrips':sum(k in r for r in group),'count':sum(r.get(k,0) for r in group)} for k in ('retainedGear','drawnGear','dismantledGear')},
             'itemUse':dict(Counter(id for row in group for id,n in row.get('itemUse',{}).items() for _ in range(n))),
             'trueWipesKnown':sum(row.get('wiped') is True for row in group),
