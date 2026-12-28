@@ -8,7 +8,7 @@ import {startRun,startNextBattle,afterBattle,chooseWorldBounty,flushPendingLoot,
 import {adventureContextV4,quoteAdventureEffectsV4} from '../js/adventure-effects-v4.js';
 import {materialASite,rollClearMaterialA,jewelId,MATERIAL_A_CONFIG} from '../js/material-economy-a.js';
 import {equipStone,imprintStone} from '../js/adventure-stones-v3.js';
-import {chooseAuthoredFormation} from '../js/encounter-shared.js';
+import {chooseAuthoredFormation,formationKey} from '../js/encounter-shared.js';
 
 const data=await loadLiveData();
 assert.equal(data.currentBattleOnly,true);
@@ -74,11 +74,14 @@ for(const [site,floor] of [['map1_grassland',1],['map1_hill',3]])test(`現行ラ
  while(s.run.floor<floor){next(s);win(s);}
  const row=runFloorRow(data,s.run);assert(!row.worldFixedEncounter);
  const before=structuredClone({earned:s.run.earned,backpack:s.run.backpack,cleared:s.game.cleared});
- const observed=new Set();
+ const observed=new Set();let previous=null;
  for(let attempt=0;attempt<12;attempt++){
   // An optional bounty offer uses its own random draws. Resolve it before verifying ordinary encounters.
   if(s.run.bounty?.floor===floor&&!s.run.bountyEncounter){next(s);flee(s);s=reload(storage);}
-  const state={rng:s.run.rng},expected=chooseAuthoredFormation(row.worldEncounter.formation,seededRng(state),data,null);
+  const state={rng:s.run.rng},avoid=s.run.retryFormation;
+  const expected=chooseAuthoredFormation(row.worldEncounter.formation,seededRng(state),data,null,avoid);
+  if(previous)assert.equal(avoid,previous);
+  const key=formationKey(expected.enemies);if(avoid)assert.notEqual(key,avoid);previous=key;
   next(s);assert.equal(s.run.battle.enemies[0].formationId,expected.id);
   assert.notEqual(s.run.rng,state.rng);observed.add(expected.id);
   for(const e of s.run.battle.enemies){assert.equal(e.hp,e.maxHp);assert.equal(e.mp,e.maxMp);e.hp=1;}
