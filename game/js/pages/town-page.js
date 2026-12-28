@@ -24,6 +24,7 @@ import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';
 import { portraitIcon } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=town-step5-1';
+import { enchantCatalogView } from '../ui/enchant-catalog-view.js';
 import { showReturnNotices } from '../ui/return-notices.js?v=step9-debug-cleanup-1';
 import { recoverTownParty } from '../town-recovery.js?v=battle-step3-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
@@ -43,6 +44,7 @@ let templeJob = null;
 let catalogTab = 'monsters';
 const monsterCatalogSelection = {};
 const equipmentCatalogSelection = {};
+const enchantCatalogSelection = {};
 const lootCatalogSelection = {};
 const habitatSelection = {};
 
@@ -280,6 +282,7 @@ function catalog(onHabitat) {
   const tabs = [
     ['monsters', 'モンスター図鑑'],
     ['items', '装備図鑑'],
+    ['enchant','エンチャント図鑑'],
     ['loot','戦利品図鑑'],
   ];
   if(!tabs.some(([key])=>key===catalogTab))catalogTab=tabs[0][0];
@@ -290,6 +293,7 @@ function catalog(onHabitat) {
     for (const button of nav.children) button.setAttribute('aria-pressed', String(button.dataset.catalog === id));
     render(content, id === 'monsters'
       ? monsterCatalogView(data, session.game, monsterCatalogSelection)
+      : id === 'enchant' ? enchantCatalogView(data, session.game, enchantCatalogSelection, onHabitat)
       : id === 'loot' ? lootCatalogView(data, session.game, lootCatalogSelection, onHabitat)
       : equipmentCatalogView(data, session.game, equipmentCatalogSelection));
   }

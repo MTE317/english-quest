@@ -556,3 +556,31 @@ body:has(.guild-view) {
 
 /* Shared material illustrations, with the actual subtype and grade in the text. */
 .habitat-material-label { display:inline-flex; align-items:center; gap:.2rem; }
+
+/* Guild enchantment reference: compact category selector, bounded list and
+   readable detail panel on small screens. */
+.enchant-catalog .enchant-catalog-themes { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.enchant-catalog-family { margin-top: .55rem; }
+.enchant-catalog-choice { display: grid; gap: .2rem; min-width: 0; font-size: .85rem; color: var(--muted); }
+.enchant-catalog-choice select { width: 100%; min-height: 44px; }
+.enchant-catalog-count { text-align: right; margin: .35rem 0; }
+.enchant-catalog-layout { display: grid; gap: .65rem; min-width: 0; }
+.enchant-catalog-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: start;
+  gap: .3rem; max-height: 15rem; overflow-y: auto; min-width: 0; padding: 2px; }
+.quest-ui .enchant-catalog-item { display: flex; align-items: center; gap: .3rem; text-align: left;
+  margin: 0; min-height: 44px; min-width: 0; padding: .25rem; font-size: .85rem; overflow-wrap: anywhere; }
+.quest-ui .enchant-catalog-item[aria-pressed=true] { border-color: var(--pixel-gold); color: #ffe2a0; background: #29384d; }
+.enchant-catalog-item > :first-child, .enchant-catalog-material > :first-child, .enchant-catalog-title > :first-child { flex-shrink: 0; }
+.enchant-catalog-title, .enchant-catalog-material { display: flex; align-items: center; gap: .5rem; }
+.enchant-catalog-title h2 { margin: 0; font-size: 1.15rem; }
+.enchant-catalog-slots { display: flex; flex-wrap: wrap; gap: .3rem; }
+.enchant-catalog-slots span { border: 1px solid var(--line); padding: .15rem .4rem; border-radius: 4px; font-size: .85rem; }
+.enchant-catalog-ranges { margin-top: .35rem; }
+.enchant-catalog-ranges > div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: .3rem; }
+.enchant-catalog-ranges dd { text-align: right; font-variant-numeric: tabular-nums; }
+.enchant-catalog-amount { display: block; }
+.quest-ui .enchant-catalog-site { display: block; width: 100%; text-align: left; margin: .3rem 0 0; min-height: 44px; }
+@media (min-width: 651px) {
+  .enchant-catalog-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; }
+  .enchant-catalog-list { grid-template-columns: 1fr; max-height: 34rem; }
+}
