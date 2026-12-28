@@ -99,7 +99,7 @@ export const BATTLE_FORMULAS = Object.freeze({
   turn_rand: [0.9, 1.1],
   taunt_weight: 4,
   boss_status_mul: 0.75, // 毒・出血・弱体化をボス攻略にも使えるようにする
-  boss_taunt_mul: 0.95, // 挑発は行動を封じず、タンクに攻撃を誘導する
+  boss_taunt_mul: 0.90, // 挑発は行動を封じず、タンクに攻撃を誘導する
   boss_control_mul: 0.45,
   boss_dot_mul: 0.65,
   boss_status_immune: ['petrify', 'doom'],
@@ -231,8 +231,10 @@ export function enemyStatusChance(data, enemy, round, id, rate, control = false)
   let p = rate * (STATUS_TIERS[tier] ?? 1);
   if (enemy.rare && id==='bind' && tier==='〇') p*=.75;
   if (enemy.boss) {
-    if (id === 'taunt') p *= f(data, 'boss_taunt_mul');
-    else if (control) {
+    // 専用挑発は装備・相性次第で確定。全異常の共通95%上限を適用しない。
+    // 攻撃スキルの追加付与は別途 rollSkillProcV4 で合算95%に制限する。
+    if (id === 'taunt') return clamp(p * f(data, 'boss_taunt_mul'), 0, 1);
+    if (control) {
       if ((enemy.controlGuardUntil ?? 0) >= round && enemy.controlGuardUntil > 0) return 0;
       p *= f(data, 'boss_control_mul') * 0.5 ** (enemy.statusHits?.[id] ?? 0);
     } else p *= f(data, 'boss_status_mul');
