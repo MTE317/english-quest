@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { realGameData } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';
-import { enchant, enchantCandidates, enchantFamilies } from '../js/workshop.js';
+import { enchant, enchantCandidates, enchantFamilies } from '../verification/legacy-adventure-v3/workshop.js';
 import { describeEffect } from '../js/equipment-effects.js';
 import { allyStatusChance, allyElementMultiplier, createBattle, makeEnemy, setPending, resolvePending } from '../js/battle.js';
 

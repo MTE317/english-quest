@@ -12,7 +12,7 @@ import { GameSession } from '../js/save.js';
 import { startRun, startNextBattle } from '../js/dungeon.js';
 import { rollBattleLoot } from '../js/loot.js';
 import { dropRefreshPool, rollDropRefreshGearSet } from '../js/drop-refresh.js';
-import { enchant, enchantDefinition, reroll } from '../js/workshop.js';
+import { enchant, enchantDefinition, reroll } from '../verification/legacy-adventure-v3/workshop.js';
 import { craftAccess } from '../js/craft-access.js';
 import { withCraftFixedEffects } from '../js/individual-equipment.js';
 

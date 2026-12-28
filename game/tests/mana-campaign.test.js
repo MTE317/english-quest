@@ -12,7 +12,7 @@ import { chooseAction } from '../../sim/balance.mjs';
 import { jobSkills, learnBlock, learnAndEquipSkill } from '../js/growth.js';
 import { equipRecommended, equipmentRequiredLevel } from '../js/character.js';
 import { availableStones } from '../js/workshop-materials.js';
-import { enhanceQuote, enhance, dismantle, canBrew, brew } from '../js/workshop.js';
+import { enhanceQuote, enhance, dismantle, canBrew, brew } from '../verification/legacy-adventure-v3/workshop.js';
 import { recoverTownParty } from '../js/town-recovery.js';
 import { MANA_RATIO } from '../js/mana.js';
 import { manaMaterialId } from '../js/drop-refresh-materials.js';

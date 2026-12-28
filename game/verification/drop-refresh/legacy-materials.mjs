@@ -2,7 +2,7 @@
 import { buildGameData } from '../../js/gamedata.js';
 import { dropRefreshPool, dropRefreshNamed } from '../../js/drop-refresh.js';
 import { stackSellPrice } from '../../js/shop-selling.js';
-import { enchantFamilies } from '../../js/workshop.js';
+import { enchantFamilies } from '../legacy-adventure-v3/workshop.js';
 import { readJson } from '../../tests/helpers.js';
 import { loadRaw } from '../monster-materials-v2/supply.mjs';
 

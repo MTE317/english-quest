@@ -5,7 +5,7 @@ import {MemoryStorage} from './helpers.js';
 import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js';
 import {memberCombatGeneration} from '../js/combat-rulebook.js';
 import {makeGear,computeStats} from '../js/character.js';
-import {craftAccess,canBrew} from '../js/workshop.js';
+import {craftAccess,canBrew} from '../verification/legacy-adventure-v3/workshop.js';
 import {GameSession,SAVE_VERSION} from '../js/save.js';
 import {SAVE_KEY,LEARNING_KEY} from '../js/storage.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown} from '../js/dungeon.js';

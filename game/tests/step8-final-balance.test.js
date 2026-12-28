@@ -9,7 +9,7 @@ import { useItemOutsideBattle } from '../js/dungeon.js';
 import { createBattle, makeEnemy, setPending, resolvePending } from '../js/battle.js';
 import { civicItems } from '../js/civic-combat.js';
 import { trioItems } from '../js/trio-combat.js';
-import { brewMaterials, brewManaReserve, brew, canBrew } from '../js/workshop.js';
+import { brewMaterials, brewManaReserve, brew, canBrew } from '../verification/legacy-adventure-v3/workshop.js';
 import { pinEnemyStatPreview, pinEnemyStatsForSite, encounterStatsForRun } from '../js/encounter-stat-preview.js';
 import { makeEncounter } from '../js/encounter.js';
 import { journeyTargetStar } from '../js/destination-star.js';

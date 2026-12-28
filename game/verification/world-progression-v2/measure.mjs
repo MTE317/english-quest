@@ -9,7 +9,7 @@ import { GameSession } from '../../js/save.js';
 import { buyItem, itemShopStock, stayInn, revive, reviveCost, sellGear } from '../../js/town.js';
 import { cureAtTemple } from '../../js/temple.js';
 import { facilityLevel } from '../../js/facilities.js';
-import { canCraft, craft, craftAccess } from '../../js/workshop.js';
+import { canCraft, craft, craftAccess } from '../legacy-adventure-v3/workshop.js';
 import { conversionPreview, convertMaterials } from '../../js/essences.js';
 import { drawStudyReward, recordStudy } from '../../js/study-journal.js';
 import { applyTrainingAnswer } from '../legacy-learning/training.js';

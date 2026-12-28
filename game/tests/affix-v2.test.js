@@ -5,7 +5,7 @@ import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-stat
 import { affixSum, gearEffects, makeGear } from '../js/character.js';
 import { rollSet, rerollBlockReason } from '../js/enchantment-roll.js';
 import { affixV2Material, commonAffixV2Candidates, commonAffixV2Preview, effectFamily } from '../js/affix-rulebook-v2.js';
-import { enchant, reroll } from '../js/workshop.js';
+import { enchant, reroll } from '../verification/legacy-adventure-v3/workshop.js';
 import { essenceConversionTarget, convertMaterials } from '../js/essences.js';
 import { rollGearDrop } from '../js/loot.js';
 import { startRun } from '../js/dungeon.js';

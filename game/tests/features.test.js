@@ -8,7 +8,7 @@ import { makeGear } from '../js/character.js';
 import { Scheduler } from '../js/srs.js';
 import { recordChant, nextChant } from '../verification/legacy-learning/chant.js';
 import { changeJob } from '../js/growth.js';
-import { craft, enhance, brew, dismantle } from '../js/workshop.js';
+import { craft, enhance, brew, dismantle } from '../verification/legacy-adventure-v3/workshop.js';
 import { unlockJob } from '../js/temple.js';
 import { makeEncounter, monsterPool } from '../js/encounter.js';
 import { makePracticeQuestion, DIRECTION } from '../js/quiz.js';

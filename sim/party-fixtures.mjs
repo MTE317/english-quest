@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { createNewGame } from '../game/js/game-state.js';
 import { maxHp, maxMp, canEquip, equipFromStorage, affixSum, SLOTS } from '../game/js/character.js';
 import { equipSkill, learnSkill, isLearned, capacity, usedCapacity, commonBlock, learnCommon, changeJob } from '../game/js/growth.js';
-import { craft, enhance, enchant, enchantFamilies } from '../game/js/workshop.js';
+import { craft, enhance, enchant, enchantFamilies } from '../game/verification/legacy-adventure-v3/workshop.js';
 import { parseAmounts } from '../game/js/csv.js';
 
 // 既存12編成のID・比較条件を残し、開発カタログの36編成を追加する。

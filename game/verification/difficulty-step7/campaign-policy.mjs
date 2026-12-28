@@ -1,7 +1,8 @@
 // Verification only. All changes to inventory use the same APIs as the game.
 import { itemShopStock,buyItem } from '../../js/town.js';
 import { isBossBattle,useIncense,useItemOutsideBattle } from '../../js/dungeon.js';
-import { brew,canBrew,availableAlchemyRecipes } from '../../js/workshop.js';
+const oldWorkshop = await import('../../js/workshop.js');
+const { brew,canBrew,availableAlchemyRecipes } = oldWorkshop.brew ? oldWorkshop : await import('../legacy-adventure-v3/workshop.js');
 import { maxHp,maxMp } from '../../js/character.js';
 
 export const focus=Object.freeze({

@@ -8,7 +8,7 @@ import { activeWorldEnemyCombatRules } from '../../js/dungeon.js';
 import { activeOnHitStacking } from '../../js/on-hit-status.js';
 import { horizonAllowance } from '../../js/horizon-skill-refresh.js';
 import { JOB_ARENA_TIERS, grantArenaJobs } from '../../js/arena-jobs.js';
-import { brew, canBrew } from '../../js/workshop.js';
+import { brew, canBrew } from '../legacy-adventure-v3/workshop.js';
 import { equipmentWeight } from '../../js/equipment-weight.js';
 import { introTrialRow, INTRO_EQUIPMENT_V1 } from '../../js/intro-equipment-trial.js';
 import { craftAccess } from '../../js/craft-access.js';

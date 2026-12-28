@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {buildGameData,GAME_FILES} from '../js/gamedata.js';
 import {readCsv,readJson,seededRng,MemoryStorage} from './helpers.js';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
-import {craft,canCraft,enchant,reroll} from '../js/workshop.js';
+import {craft,canCraft,enchant,reroll} from '../verification/legacy-adventure-v3/workshop.js';
 import {makeGear,weaponPower,spellPower,scytheSpellPower,armorPieceValue,computeStats} from '../js/character.js';
 import {equipmentBaseMultiplier} from '../js/equipment-scaling.js';
 import {uniqueCandidates} from '../js/enchantment-roll.js';

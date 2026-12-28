@@ -1,7 +1,7 @@
 import {data,master,csv} from './fixture.mjs';
 import {sellPrice} from '../../../game/js/town.js';
 import {dismantleFragment,dismantleFragmentCount} from '../../../game/js/workshop-materials.js';
-import {dismantlePowder} from '../../../game/js/workshop.js';
+import {dismantlePowder} from '../../../game/verification/legacy-adventure-v3/workshop.js';
 const rows=[];
 const decimal=n=>Math.round(n*1e6)/1e6;
 for(const g of master.filter(g=>['u_almiraj_pin','u_morla_veil','u_bulk_bark','u_baruk_cinder','u_orthez_shroud'].includes(g.id))){

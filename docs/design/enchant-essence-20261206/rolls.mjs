@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {data,csv,put,rngFor,stats,family} from './common.mjs';
 import {P,pool,draw,count,value,prefers} from './model.mjs';
 import {candidates,rollSet} from '../../../game/js/enchantment-roll.js';
-import {enchantFamilies} from '../../../game/js/workshop.js';
+import {enchantFamilies} from '../../../game/verification/legacy-adventure-v3/workshop.js';
 const rows=[],distribution=[],first=[],weaponRows=[],scaleRows=[],counts=[];
 const full=Number(process.env.EQ_ROLL_N??100000), broad=Math.min(full,10000);let seed=20261206;
 // Every slot, essence and tier gap; rare equipment. Selected weapon comparisons use >=100k.

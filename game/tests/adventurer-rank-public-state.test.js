@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { realGameData } from './helpers.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { workshopEnhanceCap } from '../js/facilities.js';
-import { availableAlchemyRecipes } from '../js/workshop.js';
+import { availableAlchemyRecipes } from '../verification/legacy-adventure-v3/workshop.js';
 import { itemShopStock } from '../js/town.js';
 test('公開データは旧ランク表なしで初期化・保存整理・全陳列できる', () => {
   const data = {...realGameData({world:true}), ranks: []};

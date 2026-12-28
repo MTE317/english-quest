@@ -4,7 +4,7 @@ import { buildGameData } from '../js/gamedata.js';
 import { loadRaw,measureSupply } from '../verification/monster-materials-v2/supply.mjs';
 import {v3AdventureRaw,  MemoryStorage,readJson,seededRng } from './helpers.js';
 import { createNewGame,defaultPartySpecs,normalizeGame } from '../js/game-state.js';
-import { craft,craftAccess,enhance,enchant,reroll } from '../js/workshop.js';
+import { craft,craftAccess,enhance,enchant,reroll } from '../verification/legacy-adventure-v3/workshop.js';
 import { definitionForInstance } from '../js/individual-equipment.js';
 import { baseStat,computeStats,equipmentAttackPreview,makeGear,maxHp } from '../js/character.js';
 import { battleStats,createBattle,makeEnemy,resolvePending,setPending,skillMp } from '../js/battle.js';

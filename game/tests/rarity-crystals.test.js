@@ -13,7 +13,7 @@ import { enchantCost } from '../js/enchantment-roll.js';
 import { enchantPowderCost } from '../js/workshop-materials.js';
 import { rarityFirstQuality, RARITY_FIRST_IDS } from '../js/rarity-first.js';
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, RARITY_CRYSTAL_IDS, crystalDropSnapshot, crystalQualityPosition, rollRarityCrystals } from '../js/rarity-items.js';
-import { reroll, enchant, promoteGearRarity, promotionQuote, qualityCrystalBlockReason } from '../js/workshop.js';
+import { reroll, enchant, promoteGearRarity, promotionQuote, qualityCrystalBlockReason } from '../verification/legacy-adventure-v3/workshop.js';
 import { stackSellStock, sellStack } from '../js/shop-selling.js';
 import { withEnchantUI } from './enchant-view-helpers.js';
 

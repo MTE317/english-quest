@@ -17,7 +17,7 @@ import { weaponHands } from '../js/dual-wield.js';
 import { SLOTS, gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../js/character.js';
 import { equipmentBaseRows } from '../js/equipment-picker-model.js';
 import { isRecipeUnlocked } from '../js/recipe-unlocks.js';
-import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText, enchant, enchantDefinition, reroll } from '../js/workshop.js';
+import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText, enchant, enchantDefinition, reroll } from '../verification/legacy-adventure-v3/workshop.js';
 import { stoneRequirement, availableStones, starStoneActive, starStonePlan, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../js/workshop-materials.js';
 import { numericEffect, rerollBlockReason, enchantCost } from '../js/enchantment-roll.js';
 import { describeEffect, effectDisplay, effectLabel } from '../js/equipment-effects.js';

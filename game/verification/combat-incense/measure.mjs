@@ -9,7 +9,7 @@ import {GameSession} from '../../js/save.js';
 import {MemoryStorage} from '../../tests/helpers.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,continueRun,chooseWorldBounty,useIncense,combatIncenseSlots,canUseWorldBountyLure} from '../../js/dungeon.js';
 import {ALCHEMY_TIERS,COMBAT_INCENSE_SLOTS} from '../../js/alchemy-v2.js';
-import {brew} from '../../js/workshop.js';
+import {brew} from '../legacy-adventure-v3/workshop.js';
 import {runBattle,seedFor,emptyCost,useInterBattleItems,combinedCost} from '../difficulty-step5/replay-combat.mjs';
 import {maxHp,maxMp} from '../../js/character.js';
 

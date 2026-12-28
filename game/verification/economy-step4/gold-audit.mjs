@@ -16,7 +16,7 @@ import {snapshotRewardProfile} from '../../js/monster-rewards.js';
 import {buyItem, itemShopStock, sellGear, sellPrice} from '../../js/town.js';
 import {sellGearMany, bulkSellQuote, bulkSellTargets} from '../../js/bulk-gear-selling.js';
 import {sellStack, stackSellPrice} from '../../js/shop-selling.js';
-import {enhanceQuote, enhance, dismantle, availableAlchemyRecipes} from '../../js/workshop.js';
+import {enhanceQuote, enhance, dismantle, availableAlchemyRecipes} from '../legacy-adventure-v3/workshop.js';
 import {enchantCost} from '../../js/enchantment-roll.js';
 import {roundEquipmentGold} from '../../js/gold.js';
 import {goldJobUnlockFee} from '../../js/temple.js';

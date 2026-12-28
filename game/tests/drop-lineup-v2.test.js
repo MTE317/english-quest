@@ -8,7 +8,7 @@ import { equipmentPerformance, gearDef, weaponPower } from '../js/character.js';
 import { equipmentBaseRows, equipmentEffectRows } from '../js/equipment-picker-model.js';
 import { returnToTown, startRun } from '../js/dungeon.js';
 import { GameSession } from '../js/save.js';
-import { enchant, reroll, dismantle, enhance } from '../js/workshop.js';
+import { enchant, reroll, dismantle, enhance } from '../verification/legacy-adventure-v3/workshop.js';
 import { starStoneId } from '../js/workshop-materials.js';
 import { sellGear, sellPrice } from '../js/town.js';
 import { storageEntries } from '../js/storage-list.js';

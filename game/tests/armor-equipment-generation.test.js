@@ -4,7 +4,7 @@ import { loadData } from '../../sim/balance.mjs';
 import { allyElementMultiplier, allyStatusChance, battleStats, createBattle, makeEnemy } from '../js/battle.js';
 import { ARMOR_DEFINITION_V1, definitionForInstance } from '../js/individual-equipment.js';
 import { aptitudeMul, computeStats, gearDef, individualArmorBaseStats, makeGear, maxHp, maxMp } from '../js/character.js';
-import { craftAccess } from '../js/workshop.js';
+import { craftAccess } from '../verification/legacy-adventure-v3/workshop.js';
 import { equipmentBaseRows } from '../js/equipment-picker-model.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
@@ -157,7 +157,7 @@ test('★1〜7の装飾品は基礎能力が毎段階伸び、耐性は戦闘と
 
 test('新世代で初期配布と工房を有効にし、町で全再付与した1個だけ世代を切り替える', async () => {
   const active = loadData({adventureV4:false, worldLayout: 'map5', armorPreview: true });
-  const { canCraft, craft, craftAccess, enchant } = await import('../js/workshop.js');
+  const { canCraft, craft, craftAccess, enchant } = await import('../verification/legacy-adventure-v3/workshop.js');
   const { seededRng } = await import('./helpers.js');
   const game = createNewGame(active, defaultPartySpecs(active));
   assert.equal(game.armorRulesGeneration, 1);
@@ -214,7 +214,7 @@ test('旧遠征の開始世代・残HPと既存装備は再開/全滅で不変�
 
 test('全再付与の保存失敗は旧装備・G・粉を保持し、再試行後は旧刻印を含まない上限だけを適用する', async () => {
   const active = loadData({adventureV4:false, worldLayout: 'map5', armorPreview: true });
-  const { enchant, enchantDefinition } = await import('../js/workshop.js');
+  const { enchant, enchantDefinition } = await import('../verification/legacy-adventure-v3/workshop.js');
   const { enchantCost } = await import('../js/enchantment-roll.js');
   const { enchantPowderCost } = await import('../js/workshop-materials.js');
   const { seededRng } = await import('./helpers.js');

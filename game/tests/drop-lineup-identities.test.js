@@ -10,7 +10,7 @@ import { dropRefreshPool, rollOrdinaryBattleGear, rollDropRefreshGearSet } from 
 import { rollBattleLoot } from '../js/loot.js';
 import { equipmentPerformance, gearDef, weaponPower } from '../js/character.js';
 import { equipmentRate } from '../js/affix-combat-v2.js';
-import { enchant, reroll } from '../js/workshop.js';
+import { enchant, reroll } from '../verification/legacy-adventure-v3/workshop.js';
 import { equipmentBaseRows, equipmentEffectRows } from '../js/equipment-picker-model.js';
 
 const raw={...v3AdventureRaw(loadRaw()),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),

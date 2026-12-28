@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { buildGameData } from '../../js/gamedata.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { GameSession } from '../../js/save.js';
-import { canCraft } from '../../js/workshop.js';
+import { canCraft } from '../legacy-adventure-v3/workshop.js';
 import { startRun,startNextBattle,afterBattle,returnToTown,chooseWorldBounty } from '../../js/dungeon.js';
 import { loadRaw } from '../monster-materials-v2/supply.mjs';
 import { MemoryStorage,readJson } from '../../tests/helpers.js';

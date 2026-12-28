@@ -12,7 +12,7 @@ import { normalizeSessionGame } from '../game-state.js?v=battle-step3-1';
 import { seededRng } from '../dungeon.js?v=battle-step3-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, skillWeaponBlock } from '../growth.js?v=battle-step3-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=battle-step3-1';
+import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=equipment-step4-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=material-icons-a-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=battle-step3-1';
@@ -243,12 +243,12 @@ function temple() {
     const costs = feeLabel;
     if (!confirm(`${member.name}を${selected.name}に転職しますか？（${costs}）\n全装備を外して固定枠を解除し、新しいジョブのおまかせ装備を実行します。${levelWarning ? '\n'+levelWarning : ''}`)) return;
     act(gg => {
-      const paid = changeJobAndRecommend(data, gg, index, selected.id);
+      changeJobAndRecommend(data, gg, index, selected.id);
       const changed = gg.party[index];
       const weight = equipmentWeight(data, changed);
       const ids = [...(changed.loadout?.actions ?? []), ...(changed.loadout?.passives ?? []), ...equippedUltimateIds(changed)].filter(Boolean);
       const blocked = [...new Set(ids)].map(id => data.skills.get(id)).filter(skill => skill && skillWeaponBlock(data, changed, skill)).map(skill => skill.name);
-      return [`${member.name}は${selected.name}になった${paid ? `（-${costs}）` : ''}。装備を自動で変更しました。`,
+      return [`${member.name}は${selected.name}になった。装備を自動で変更しました。`,
         weight ? `装備重量：${weightLabel(weight)}` : '', blocked.length ? `装備条件を満たさない技能：${blocked.join('、')}` : ''].filter(Boolean);
     });
   } }, current ? '現在のジョブ' : `このジョブに転職する（${feeLabel}）`);

@@ -6,7 +6,7 @@ import { makeGear } from '../js/character.js';
 import { rollExtraNamedGear } from '../js/drop-refresh.js';
 import { GameSession } from '../js/save.js';
 import { MemoryStorage } from './helpers.js';
-import { bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, dismantle, dismantleMany, reforge } from '../js/workshop.js';
+import { bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, dismantle, dismantleMany, reforge } from '../verification/legacy-adventure-v3/workshop.js';
 
 const data = await loadLiveData({adventureV4:false});
 const rates = [

@@ -9,7 +9,7 @@ import {equipmentPerformance, gearDef, canEquip, affixSum} from '../../js/charac
 import {equipmentTier, ceilEquipmentValue, equipmentBaseMultiplier} from '../../js/equipment-scaling.js';
 import {armorAcquisitionDefinition, individualDefinition, ARMOR_DEFINITION_V1} from '../../js/individual-equipment.js';
 import {craftAccess} from '../../js/craft-access.js';
-import {craftGearStats} from '../../js/workshop.js';
+import {craftGearStats} from '../legacy-adventure-v3/workshop.js';
 import {activeHandsGeneration, weaponHandsForGeneration} from '../../js/equipment-rulebook.js';
 import {DEX_COMBAT, stagedWeaponBalance} from '../../js/combat-rulebook.js';
 import {commonAffixV2Candidates, affixV2CommonBasis, derivedAffixV2Value} from '../../js/affix-rulebook-v2.js';

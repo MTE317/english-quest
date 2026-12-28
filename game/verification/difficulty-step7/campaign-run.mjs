@@ -82,7 +82,7 @@ const hooks=[
  [" a.censor=a.halt"," a.step7=qa7.ledger;\n a.censor=a.halt"],
 ];
 body=body.replace(anchor,[
- 'body='+JSON.stringify("import { createAcceptance } from '../difficulty-step6-acceptance/natural-observe.mjs';\nimport { step7Policy, focus } from '../difficulty-step7/campaign-policy.mjs';\nimport { compositionSpecs } from '../difficulty-step5/snapshot-catalog.mjs';\nimport { affordableWorkshopRoll } from '../difficulty-step7/workshop-budget.mjs';\nimport { enchantDefinition } from '../../js/workshop.js';\nimport { definitionForInstance } from '../../js/individual-equipment.js';\n")+'+body;',
+ 'body='+JSON.stringify("import { createAcceptance } from '../difficulty-step6-acceptance/natural-observe.mjs';\nimport { step7Policy, focus } from '../difficulty-step7/campaign-policy.mjs';\nimport { compositionSpecs } from '../difficulty-step5/snapshot-catalog.mjs';\nimport { affordableWorkshopRoll } from '../difficulty-step7/workshop-budget.mjs';\nconst historicalWorkshop = await import('../../js/workshop.js');\nconst { enchantDefinition } = historicalWorkshop.enchantDefinition ? historicalWorkshop : await import('../legacy-adventure-v3/workshop.js');\nimport { definitionForInstance } from '../../js/individual-equipment.js';\n")+'+body;',
  ...hooks.map(([a,b])=>"edit("+JSON.stringify(a)+","+JSON.stringify(b)+");"),
  anchor
 ].join('\n'));

@@ -5,7 +5,7 @@ import { installDropRefreshMaterials, rollDropRefreshMaterials, dropRefreshMater
 import { basicMaterialLabel, basicMaterialStock, basicMaterialPayment } from '../js/basic-materials.js';
 import { rankJobOfferingQuote, unlockJob } from '../js/temple.js';
 import { effectiveAlchemyRecipe } from '../js/individual-equipment.js';
-import { brew, canBrew, enhance, enhanceQuote } from '../js/workshop.js';
+import { brew, canBrew, enhance, enhanceQuote } from '../verification/legacy-adventure-v3/workshop.js';
 import { makeGear } from '../js/character.js';
 import {v3AdventureRaw,  readJson } from './helpers.js';
 import { loadRaw, measureSupply } from '../verification/monster-materials-v2/supply.mjs';

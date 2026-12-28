@@ -10,7 +10,7 @@ import { createNewGame,defaultPartySpecs,normalizeGame } from '../js/game-state.
 import { equipmentPerformance,gearDef,canEquip } from '../js/character.js';
 import { weaponHands } from '../js/dual-wield.js';
 import { dropRefreshPool,dropRefreshBrandWeight,dropRefreshPreview,rollOrdinaryBattleGear } from '../js/drop-refresh.js';
-import { brew,dismantle,enhance,enhanceQuote,enchant } from '../js/workshop.js';
+import { brew,dismantle,enhance,enhanceQuote,enchant } from '../verification/legacy-adventure-v3/workshop.js';
 import { stackSellPrice } from '../js/shop-selling.js';
 import { manaPlan } from '../js/mana.js';
 import { dropRefreshSiteInfo,equipmentCatalogRows } from '../js/ui/drop-refresh-catalog.js';

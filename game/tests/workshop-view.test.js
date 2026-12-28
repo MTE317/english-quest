@@ -11,7 +11,7 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';
 import { loadData } from '../../sim/balance.mjs';
-import { brewMaterials, enhance, enhanceQuote } from '../js/workshop.js';
+import { brewMaterials, enhance, enhanceQuote } from '../verification/legacy-adventure-v3/workshop.js';
 import { seededRng } from '../js/dungeon.js';
 import { GameSession } from '../js/save.js';
 import { rarityRange, enchantCost } from '../js/enchantment-roll.js';
@@ -484,5 +484,22 @@ test('素材経済Aの公開画面に調合・再付与・交換・旧レシピ�
       assert.equal(selection.trade.mode,'sell');
     }
     assert.deepEqual(game,before);
+  },current);
+});
+
+test('現行工房は古い強化確認ボタンから同一装備を二重に強化しない', async () => {
+  const current=await loadLiveData();
+  fixture(({game,gear,view,button,calls})=>{
+    game.gold=1e8;
+    game.storage.materials.enhancement_stone_star_1=100;
+    const root=view({tab:'gear',gear:gear.uid});
+    const go=button(root,'強化する');
+    assert.ok(!('disabled' in go.attrs));
+    go.click();
+    assert.equal(gear.enh,1);
+    const saved=structuredClone(game),rng=calls();
+    assert.throws(()=>go.click(),/装備が変わりました/);
+    assert.deepEqual(game,saved);
+    assert.equal(calls(),rng);
   },current);
 });

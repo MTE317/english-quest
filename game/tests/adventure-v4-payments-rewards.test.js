@@ -9,7 +9,7 @@ import {installAdventureRewardsV4,STAR_LUCK_MATERIALS} from '../js/adventure-rew
 import {rollBattleLoot} from '../js/loot.js';
 import {dropRefreshPool,dropRefreshRole} from '../js/drop-refresh.js';
 import {crystalDropSnapshot,RARITY_CRYSTAL_IDS} from '../js/rarity-items.js?v=affix-transfer-1';
-import {bulkDismantleYield,availableAlchemyRecipes} from '../js/workshop.js';
+import {bulkDismantleYield,availableAlchemyRecipes} from '../verification/legacy-adventure-v3/workshop.js';
 import {makeGear} from '../js/character.js';
 import {rareHabitatId} from '../js/rare-species.js';
 import {habitatRewardState,claimHabitatReward} from '../js/guild-habitat-rewards.js';

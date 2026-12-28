@@ -20,7 +20,7 @@ import { actionOptions, nextTurn, prepareQuizAction, resolvePending, setPending 
 import { aptitudeGrade, canEquip, computeStats, equipRecommended, gearDef, maxHp, maxMp, SLOTS } from '../../js/character.js';
 import { availableJobs, jobSkills, changeJob, commonBlock, learnCommon, equipBlock, equipSkill, jobChangeFee, learnAndEquipSkill, learnBlock, learnedSkillLevel, usedSkillLevel, unequipSkill, upgradeSkill, upgradeSkillBlock } from '../../js/growth.js';
 import { goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';
-import { availableAlchemyRecipes, brew, canBrew, dismantle, enhance, enhanceQuote, enchant, reroll } from '../../js/workshop.js';
+import { availableAlchemyRecipes, brew, canBrew, dismantle, enhance, enhanceQuote, enchant, reroll } from '../legacy-adventure-v3/workshop.js';
 import { availableStones } from '../../js/workshop-materials.js';
 import { buyItem, itemShopStock, sellGear, sellPrice } from '../../js/town.js';
 import { drawStudyReward, journalStatus, recordStudy } from '../../js/study-journal.js';

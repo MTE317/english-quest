@@ -12,7 +12,7 @@ import { chooseAction, rngFor } from '../../../sim/balance.mjs';
 import { jobSkills,learnBlock,learnAndEquipSkill,changeJobAndRecommend,jobChangeFee } from '../../js/growth.js';
 import { equipRecommended,equipmentRequiredLevel,maxHp } from '../../js/character.js';
 import { availableStones } from '../../js/workshop-materials.js';
-import { enhanceQuote,enhance,dismantle,canBrew,brew } from '../../js/workshop.js';
+import { enhanceQuote,enhance,dismantle,canBrew,brew } from '../legacy-adventure-v3/workshop.js';
 import { recoverTownParty } from '../../js/town-recovery.js';
 import { buyItem,itemShopStock,sellGear } from '../../js/town.js';
 import { JOB_ARENA_TIERS,grantArenaJobs } from '../../js/arena-jobs.js';

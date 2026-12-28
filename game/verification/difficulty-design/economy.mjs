@@ -9,7 +9,7 @@ import {battleRewards} from '../../js/battle.js';
 import {fixedBattleRewards} from '../../js/monster-rewards.js';
 import {xpToNext,makeGear} from '../../js/character.js';
 import {rollBattleLoot} from '../../js/loot.js';
-import {bulkDismantleYield,enhanceQuote,availableAlchemyRecipes} from '../../js/workshop.js';
+import {bulkDismantleYield,enhanceQuote,availableAlchemyRecipes} from '../legacy-adventure-v3/workshop.js';
 import {enchantCost} from '../../js/enchantment-roll.js';
 import {enchantPowderCost,starStoneId} from '../../js/workshop-materials.js';
 import {sellPrice,reviveCost} from '../../js/town.js';

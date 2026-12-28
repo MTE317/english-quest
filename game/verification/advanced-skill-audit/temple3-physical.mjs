@@ -4,7 +4,7 @@ import {readCsv,readJson} from '../../tests/helpers.js';
 import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {makeGear,maxHp,maxMp,canEquip,equipFromStorage} from '../../js/character.js';
 import {effectiveSkill,equipSkill,jobSkills,learnSkill,upgradeSkill,skillMaxLevel,changeJob,jobChangeFee} from '../../js/growth.js';
-import {craft,canCraft} from '../../js/workshop.js';
+import {craft,canCraft} from '../legacy-adventure-v3/workshop.js';
 import {convertMaterials} from '../../js/essences.js';
 import {actionOptions,createBattle,makeEnemy,nextTurn,setPending,resolvePending,skillMp} from '../../js/battle.js';
 

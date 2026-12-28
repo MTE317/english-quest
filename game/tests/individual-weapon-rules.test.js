@@ -9,7 +9,7 @@ import {individualWeaponRules, installIndividualEquipment, weaponCategoryFeature
 import {computeStats, equipmentAttackPreview, gearDef, makeGear, maxHp, maxMp, weaponPower, spellPower} from '../js/character.js';
 import {createBattle, makeEnemy, resolvePending, setPending, skillMp} from '../js/battle.js';
 import {rollBattleLoot} from '../js/loot.js';
-import {craft} from '../js/workshop.js';
+import {craft} from '../verification/legacy-adventure-v3/workshop.js';
 
 const raw=loadData({worldLayout:'map5'});
 function fixture(job,weapon,affixes={},normal=true) {

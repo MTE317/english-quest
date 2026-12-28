@@ -3,7 +3,7 @@
 import {readFile} from 'node:fs/promises';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {ALCHEMY_TIERS} from '../../js/alchemy-v2.js';
-import {canBrew,brew,brewMaterials,brewManaReserve} from '../../js/workshop.js';
+import {canBrew,brew,brewMaterials,brewManaReserve} from '../legacy-adventure-v3/workshop.js';
 import {manaPlan} from '../../js/mana.js';
 const source=JSON.parse(await readFile(new URL('../step8-natural/results/phase-boundaries.json',import.meta.url)));
 const data=await loadLiveData();

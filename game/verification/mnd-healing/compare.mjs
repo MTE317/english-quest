@@ -6,7 +6,7 @@ import { createNewGame,defaultPartySpecs } from '../../js/game-state.js';
 import { makeGear, maxHp, maxMp, spellPower, computeStats, canEquip } from '../../js/character.js';
 import { changeJob } from '../../js/growth.js';
 import { createBattle, makeEnemy, resolvePending, setPending, skillMp } from '../../js/battle.js';
-import { craft } from '../../js/workshop.js';
+import { craft } from '../legacy-adventure-v3/workshop.js';
 
 const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')});
 data.balance.battle_formulas.ally_rand=[1,1];

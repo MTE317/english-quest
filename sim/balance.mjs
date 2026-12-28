@@ -53,7 +53,7 @@ export function applyBalancePatch(target, patch) {
 export function sourceFingerprint() {
   const files = [...Object.values(GAME_FILES).map(name => `data/${name}`),
     'game/js/battle.js', 'game/js/character.js', 'game/js/growth.js', 'game/js/dungeon.js',
-    'game/js/encounter.js', 'game/js/loot.js', 'game/js/workshop.js', 'game/js/game-state.js',
+    'game/js/encounter.js', 'game/js/loot.js', 'game/js/workshop.js', 'game/verification/legacy-adventure-v3/workshop.js', 'game/js/game-state.js',
     'game/js/gamedata.js', 'game/js/combat-rulebook.js', 'game/js/equipment-rulebook.js',
     'game/js/affix-combat-v2.js', 'game/js/affix-rulebook-v2.js', 'game/js/individual-equipment.js',
     'game/js/save.js', 'sim/build-catalog.json', 'sim/party-fixtures.mjs', 'sim/balance.mjs'];

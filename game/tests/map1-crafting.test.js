@@ -18,7 +18,7 @@ import { materialsForEnemy, rollBattleLoot } from '../js/loot.js';
 import { knownMap1MaterialSources } from '../js/map1-crafting.js';
 import { monsterLootSummary, snapshotRewardProfile } from '../js/monster-rewards.js';
 import { GameSession } from '../js/save.js';
-import { bulkDismantleTargets, bulkDismantleYield, canCraft, craft, craftAccess, dismantle, dismantleMany, enchant, reroll } from '../js/workshop.js';
+import { bulkDismantleTargets, bulkDismantleYield, canCraft, craft, craftAccess, dismantle, dismantleMany, enchant, reroll } from '../verification/legacy-adventure-v3/workshop.js';
 import { MemoryStorage, readCsv, readV3AdventureJson as readJson, seededRng } from './helpers.js';
 
 import { conversionPreview, convertMaterials, essenceConversionTarget, genericCraftNeed } from '../js/essences.js';

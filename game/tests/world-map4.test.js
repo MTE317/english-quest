@@ -9,7 +9,7 @@ import { floorRow, makeEncounter, makeWorldBountyOffer, planWorldBounty } from '
 import { materialsForEnemy, rollBattleLoot } from '../js/loot.js';
 import { snapshotRewardProfile } from '../js/monster-rewards.js';
 import { convertMaterials } from '../js/essences.js';
-import { canCraft, craft } from '../js/workshop.js';
+import { canCraft, craft } from '../verification/legacy-adventure-v3/workshop.js';
 import { exitChoices, worldEntries, worldNode } from '../js/world-journey.js';
 
 const data=loadData({ rules:'legacy', worldLayout:'map4'});

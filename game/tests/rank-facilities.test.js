@@ -7,7 +7,7 @@ import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { questRankPoints } from '../verification/legacy-town/legacy-town.mjs';
 import { itemShopStock, buyItem } from '../js/town.js';
-import { availableAlchemyRecipes, brew, canBrew } from '../js/workshop.js';
+import { availableAlchemyRecipes, brew, canBrew } from '../verification/legacy-adventure-v3/workshop.js';
 import { readCsv, readJson } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>

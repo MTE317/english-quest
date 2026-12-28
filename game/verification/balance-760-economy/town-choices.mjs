@@ -1,7 +1,7 @@
 import { canEquip, gearDef, SLOTS } from '../../js/character.js';
 import { rarityFirstGear, RARITY_FIRST_IDS } from '../../js/rarity-first.js';
 import { enchantCost } from '../../js/enchantment-roll.js';
-import { availableAlchemyRecipes, canBrew, enchantDefinition, enhanceQuote } from '../../js/workshop.js';
+import { availableAlchemyRecipes, canBrew, enchantDefinition, enhanceQuote } from '../legacy-adventure-v3/workshop.js';
 import { availableStones, ENCHANT_POWDER_ID, enchantPowderCost } from '../../js/workshop-materials.js';
 
 const n=k=>Number(k)||0;

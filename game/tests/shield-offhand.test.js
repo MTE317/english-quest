@@ -8,7 +8,7 @@ import { aptitudeGrade, aptitudeMul, canEquip, computeStats, equipFromStorage, e
 import { allyElementMultiplier, createBattle, makeEnemy, setPending, resolvePending } from '../js/battle.js';
 import { changeJob } from '../js/growth.js';
 import { GameSession } from '../js/save.js';
-import { canCraft, craft, craftAccess, dismantle, enchant, enhance, reroll } from '../js/workshop.js';
+import { canCraft, craft, craftAccess, dismantle, enchant, enhance, reroll } from '../verification/legacy-adventure-v3/workshop.js';
 import { equipmentBaseMultiplier, equipmentTier } from '../js/equipment-scaling.js';
 import { uniqueCandidates } from '../js/enchantment-roll.js';
 import { describeIntrinsicEffects } from '../js/equipment-effects.js';

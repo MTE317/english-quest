@@ -11,7 +11,7 @@ import { startRun, returnToTown, returnAfterDefeat } from '../js/dungeon.js';
 import { weaponHands } from '../js/dual-wield.js';
 import { adaptEquipmentEffectDefinition, installEquipmentRulebook } from '../js/equipment-rulebook.js';
 import { uniqueCandidates, rollSet, rerollValue, rerollBlockReason } from '../js/enchantment-roll.js';
-import { enchant } from '../js/workshop.js';
+import { enchant } from '../verification/legacy-adventure-v3/workshop.js';
 
 const zero=loadData({adventureV4:false, rules:'legacy', worldLayout:'map5'});
 const staged=()=>structuredClone(zero);

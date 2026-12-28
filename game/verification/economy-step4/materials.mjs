@@ -8,7 +8,7 @@ import {createNewGame, defaultPartySpecs} from '../../js/game-state.js';
 import {gearDef, makeGear} from '../../js/character.js';
 import {rollBattleLoot} from '../../js/loot.js';
 import {dropRefreshPool} from '../../js/drop-refresh.js';
-import {enhanceQuote, enhance, dismantle, enchant, reroll, enchantDefinition, enchantFamilies, canBrew, brew} from '../../js/workshop.js';
+import {enhanceQuote, enhance, dismantle, enchant, reroll, enchantDefinition, enchantFamilies, canBrew, brew} from '../legacy-adventure-v3/workshop.js';
 import {starStoneId, starStonePlan, ENCHANT_POWDER_ID} from '../../js/workshop-materials.js';
 import {alchemyCategory} from '../../js/alchemy-v2.js';
 import {itemShopStock, sellGear} from '../../js/town.js';

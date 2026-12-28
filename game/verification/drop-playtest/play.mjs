@@ -11,7 +11,7 @@ import { actionOptions, nextTurn, prepareQuizAction, resolvePending, setPending 
 import { aptitudeGrade, canEquip, equipRecommended, gearDef, maxHp, maxMp, SLOTS } from '../../js/character.js';
 import { availableJobs, changeJob, learnAndEquipSkill, learnBlock } from '../../js/growth.js';
 import { goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';
-import { availableAlchemyRecipes, brew, canBrew, dismantle, enhance, enhanceQuote, enchant, reroll } from '../../js/workshop.js';
+import { availableAlchemyRecipes, brew, canBrew, dismantle, enhance, enhanceQuote, enchant, reroll } from '../legacy-adventure-v3/workshop.js';
 import { availableStones } from '../../js/workshop-materials.js';
 import { revive, reviveCost, sellGear, sellPrice, stayInn } from '../../js/town.js';
 import { feeTier } from '../legacy-town/legacy-town.mjs';

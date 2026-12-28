@@ -7,7 +7,7 @@ import { loadRaw } from '../monster-materials-v2/supply.mjs';
 import { readJson, seededRng } from '../../tests/helpers.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { makeGear, gearDef, aptitudeMul, maxHp, maxMp } from '../../js/character.js';
-import { craft } from '../../js/workshop.js';
+import { craft } from '../legacy-adventure-v3/workshop.js';
 import { actionOptions, collectBattleHits, createBattle, makeEnemy, nextTurn, prepareQuizAction, resolvePending, setPending, skillMp } from '../../js/battle.js';
 
 const data = buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')});

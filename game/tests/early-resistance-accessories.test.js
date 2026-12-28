@@ -8,7 +8,7 @@ import { parseAmounts } from '../js/csv.js';
 import { describeIntrinsicEffects } from '../js/equipment-effects.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
-import { canCraft, craft, craftAccess, enchant, enchantFamilies } from '../js/workshop.js';
+import { canCraft, craft, craftAccess, enchant, enchantFamilies } from '../verification/legacy-adventure-v3/workshop.js';
 import { installWorldEnemyRedesign } from '../js/world-enemy-redesign.js';
 import { MemoryStorage, readJson } from './helpers.js';
 

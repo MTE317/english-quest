@@ -10,7 +10,7 @@ import { equipmentBaseRows } from '../equipment-picker-model.js?v=battle-step3-1
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, SLOTS, SLOT_LABEL } from '../character.js?v=battle-step3-1';
 import { itemShopView } from './town-shops.js?v=battle-step3-1';
-import { enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText } from '../workshop.js?v=battle-step3-1';
+import { enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText } from '../workshop.js?v=equipment-step4-1';
 import { effectDisplay, effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=battle-step3-1';
 import { starStonePlan } from '../workshop-materials.js?v=step9-debug-cleanup-1';
@@ -338,6 +338,7 @@ export function workshopView(data, g, act, rng, selection) {
     const effectValue = (key, raw) => gearAffixValue(data, item, definition, owner ?? g, key, raw);
     const baseRows = equipmentBaseRows(data, subject, item);
     const upgrade = enhanceQuote(data, g, item);
+    const resolveUpgrade = confirmedGear(item);
     const fixed = gearFixedEffects(data, item, definition, subject);
     const visibleGains = level => {
       const next = { ...item, enh:level };
@@ -404,7 +405,7 @@ export function workshopView(data, g, act, rng, selection) {
         : upgrade?.stone && g.gold < upgrade.price ? el('p', { class: 'small error' }, `あと${upgrade.price - g.gold} G必要です。`) : null,
       btn('強化する', () => {
         if (substitute && !confirm(`下級素材を含め、${breakdown}を消費しますか？`)) return;
-        act((game) => enhance(data, game, currentGear(game, item.uid), rng(),
+        act((game) => enhance(data, game, resolveUpgrade(game), rng(),
           { expectedStonePayment: stonePlan?.payment }));
       },
         !upgrade?.unlocked || !stonePlan || g.gold < upgrade.price || Boolean(stonePlan.missing)),

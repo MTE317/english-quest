@@ -8,7 +8,7 @@ import { loadLiveData } from '../difficulty-design/live-data.mjs';
 import { describeSnapshot, readRows } from './ledger.mjs';
 import { detectCandidate, packParty } from './snapshot-catalog.mjs';
 import { canEquip, equipFromStorage, gearDef } from '../../js/character.js';
-import { dismantle, enhance, enhanceQuote, reroll } from '../../js/workshop.js';
+import { dismantle, enhance, enhanceQuote, reroll } from '../legacy-adventure-v3/workshop.js';
 import { availableStones, ENCHANT_POWDER_ID, enchantPowderCost } from '../../js/workshop-materials.js';
 import { rerollBlockReason } from '../../js/enchantment-roll.js';
 

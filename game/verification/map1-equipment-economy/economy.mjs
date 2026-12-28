@@ -13,7 +13,7 @@ import { recordRecipeArrival, recordRecipeVictory, isRecipeUnlocked } from '../.
 import { matchesNeed, parseMaterialNeed } from '../../js/town.js';
 import { recordMonsterDefeats } from '../../js/monster-knowledge.js';
 import { catalogMonsters, monsterUnlocks } from '../../js/monster-catalog.js';
-import { craftAccess, craftNeeds, enhanceQuote } from '../../js/workshop.js';
+import { craftAccess, craftNeeds, enhanceQuote } from '../legacy-adventure-v3/workshop.js';
 import { effectiveAlchemyRecipe } from '../../js/individual-equipment.js';
 import { rankJobOfferingQuote } from '../../js/temple.js';
 import { jobChangeFee } from '../../js/growth.js';

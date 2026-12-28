@@ -7,7 +7,7 @@ import { matchesNeed, parseMaterialNeed } from '../../js/town.js';
 import { snapshotRewardProfile, activeRewardProfile } from '../../js/monster-rewards.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { essenceConversionTarget } from '../../js/essences.js';
-import { craftAccess } from '../../js/workshop.js';
+import { craftAccess } from '../legacy-adventure-v3/workshop.js';
 import { effectiveAlchemyRecipe, individualDefinition } from '../../js/individual-equipment.js';
 
 const data=loadData({worldLayout:'map5'});

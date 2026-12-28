@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { craft, canCraft, craftAccess } from '../js/workshop.js';
+import { craft, canCraft, craftAccess } from '../verification/legacy-adventure-v3/workshop.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { parseAmounts } from '../js/csv.js';
 import { realGameData, seededRng } from './helpers.js';

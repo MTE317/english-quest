@@ -11,7 +11,7 @@ import { dropRefreshNamed, dropRefreshPool, rollDropRefreshGearSet } from '../js
 import { equipmentPerformance, gearDef, weaponPower } from '../js/character.js';
 import { affixDisplayRating } from '../js/affix-display-rating.js';
 import { rollBattleLoot } from '../js/loot.js';
-import { bulkDismantleYield, craft, enchant, reroll } from '../js/workshop.js';
+import { bulkDismantleYield, craft, enchant, reroll } from '../verification/legacy-adventure-v3/workshop.js';
 import { sellPrice } from '../js/town.js';
 import { goldJobUnlockFee, unlockJob } from '../js/temple.js';
 

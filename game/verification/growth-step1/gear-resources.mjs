@@ -5,7 +5,7 @@ import {fixture,formations,profiles} from '../star-winrate/measure.mjs';
 import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {gearDef,makeGear} from '../../js/character.js';
 import {definitionWeight} from '../../js/equipment-weight.js';
-import {canCraft,enhanceQuote} from '../../js/workshop.js';
+import {canCraft,enhanceQuote} from '../legacy-adventure-v3/workshop.js';
 import {enchantCost} from '../../js/enchantment-roll.js';
 import {enchantPowderCost,starStoneId} from '../../js/workshop-materials.js';
 import {dropRefreshPool} from '../../js/drop-refresh.js';

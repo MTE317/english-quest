@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { workshopEnhanceCap, facilityLevel } from '../js/facilities.js';
 import { itemShopStock } from '../js/town.js';
-import { availableAlchemyRecipes } from '../js/workshop.js';
+import { availableAlchemyRecipes } from '../verification/legacy-adventure-v3/workshop.js';
 import { studyRewardKey, recordStudy, journalStatus } from '../js/study-journal.js';
 test('rank-independent facility access', () => {
   const data = { ranks: [{id:'E', facilityCap:1}], balance:{}, items:new Map([['p',{id:'p',source:'店',price:100,shopRank:11}]]), alchemyRecipes:[{id:'a',workshop_rank:11}] };

@@ -4,7 +4,7 @@ import { readCsv, readJson } from '../../tests/helpers.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { equipFromStorage, gearDef, maxHp, maxMp } from '../../js/character.js';
 import { makeEncounter } from '../../js/encounter.js';
-import { craft } from '../../js/workshop.js';
+import { craft } from '../legacy-adventure-v3/workshop.js';
 import { fight, rngFor } from '../../../sim/balance.mjs';
 
 const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, path]) =>
