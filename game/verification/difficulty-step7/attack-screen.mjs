@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {actionOptions,collectBattleHits,createBattle,elementMul,resolvePending,setPending,targetKind} from '../../js/battle.js';
 import {maxHp,maxMp} from '../../js/character.js';
-import {exchangeEssences,exchangeMixedEssences} from '../../js/essence-exchange.js';
+import {exchangeEssences,exchangeMixedEssences} from '../legacy-town/essence-exchange.js';
 const oldWorkshop = await import('../../js/workshop.js');
 const {brew,canBrew} = oldWorkshop.brew ? oldWorkshop : await import('../legacy-adventure-v3/workshop.js');
 import {loadLiveData} from '../difficulty-design/live-data.mjs';

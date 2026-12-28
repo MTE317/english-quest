@@ -10,7 +10,7 @@ const {loadLiveData}=await load('game/verification/difficulty-design/live-data.m
 const {readSnapshots}=await load('game/verification/difficulty-step5/replay.mjs');
 const workshop=await load('game/js/workshop.js');
 const {canBrew,brew}=workshop.canBrew?workshop:await load('game/verification/legacy-adventure-v3/workshop.js');
-const {exchangeEssences,exchangeMixedEssences}=await load('game/js/essence-exchange.js');
+const {exchangeEssences,exchangeMixedEssences}=await load('game/verification/legacy-town/essence-exchange.js');
 const data=await loadLiveData();
 const all=readSnapshots(process.argv[2]).filter(s=>s.star===7&&['S2','S3'].includes(s.stage)&&!s.diary&&s.composition==='balanced');
 const grouped=new Map();

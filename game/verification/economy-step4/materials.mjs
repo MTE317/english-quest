@@ -12,7 +12,7 @@ import {enhanceQuote, enhance, dismantle, enchant, reroll, enchantDefinition, en
 import {starStoneId, starStonePlan, ENCHANT_POWDER_ID} from '../../js/workshop-materials.js';
 import {alchemyCategory} from '../../js/alchemy-v2.js';
 import {itemShopStock, sellGear} from '../../js/town.js';
-import {essenceExchangeCost,exchangeMixedEssences} from '../../js/essence-exchange.js';
+import {essenceExchangeCost,exchangeMixedEssences} from '../legacy-town/essence-exchange.js';
 import {rngFor} from '../../../sim/balance.mjs';
 
 const data=await loadLiveData(), N=2000, seeds=12, horizon=40;

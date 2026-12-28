@@ -1,7 +1,7 @@
 import { luckStone } from '../adventure-stones-v3.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=material-detail-1';
-import { loadGameData } from '../gamedata.js?v=town-step5-1';
+import { loadGameData } from '../gamedata.js?v=load-assets-step6-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
 import { normalizeSessionGame } from '../game-state.js?v=town-step5-1';

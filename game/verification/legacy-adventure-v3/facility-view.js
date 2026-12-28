@@ -2,7 +2,7 @@
 import { affixV4Active, isAffixV4Gear } from '../../js/affix-design-v4.js';
 import { journeyTargetStar, levelTargetStar } from '../../js/destination-star.js';
 import { ALCHEMY_CATEGORIES, ALCHEMY_TIERS, alchemyCategory, alchemyRangeLabel } from '../../js/alchemy-v2.js?v=step9-save-1';
-import { exchangeMixedEssences } from '../../js/essence-exchange.js?v=essence-refresh-1';
+import { exchangeMixedEssences } from '../legacy-town/essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear } from '../../js/rarity-first.js?v=ultimate-rarity-2';
 import { enchantView } from './enchant-view.js?v=step9-debug-cleanup-1';
 import { itemIcon, materialIcon } from '../../js/ui/item-icons.js?v=step9-debug-cleanup-1';
@@ -11,7 +11,7 @@ import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '..
 import { storagePage, STORAGE_PAGE_SIZE } from '../../js/storage-list.js?v=gear12-1';
 import { catalogPagination } from '../../js/ui/catalog-pagination.js?v=step9-debug-cleanup-1';
 import { essenceWeight } from '../../js/essences.js?v=gear12-1';
-import { essenceExchangeLimit, exchangeEssences, essenceExchangeCost, canExchangeEssence } from '../../js/essence-exchange.js?v=essence-refresh-1';
+import { essenceExchangeLimit, exchangeEssences, essenceExchangeCost, canExchangeEssence } from '../legacy-town/essence-exchange.js?v=essence-refresh-1';
 import { el, render } from '../../js/dom.js?v=step9-debug-cleanup-1';
 import { sectionTabs } from '../../js/ui/section-tabs.js?v=step9-debug-cleanup-1';
 import { gearRarity, gearRarityLabel } from '../../js/equipment-scaling.js?v=rarity-release-1';

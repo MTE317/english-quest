@@ -155,7 +155,7 @@ test('適用済み旧効果の残り戦闘は維持（比較・進行中v5用）
 });
 
 test('混合交換：同等級3個を1個へ、異等級は拒否',async()=>{
- const {exchangeMixedEssences}=await import('../js/essence-exchange.js');
+ const {exchangeMixedEssences}=await import('../verification/legacy-town/essence-exchange.js');
  const def=(id,grade)=>({id,name:id,essenceGradeVersion:2,essenceStage:grade});
  const data={balance:{loot_refresh:{active:true,essenceRefresh:{enabled:true}}},essenceDefs:new Map([['a',def('a',1)],['b',def('b',1)],['c',def('c',1)],['d',def('d',2)]])};
  const game={storage:{materials:{a:2,b:1,d:1}}};
