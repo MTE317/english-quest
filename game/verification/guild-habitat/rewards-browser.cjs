@@ -15,8 +15,8 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
   const packaged=process.env.CHROMIUM_PATH?null:require('@sparticuz/chromium').default;
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??await packaged.executablePath(),args:packaged?.args??['--no-sandbox']});
   try {
-    for(const width of [320,390]){
-      const context=await browser.newContext({viewport:{width,height:820},hasTouch:true,isMobile:true});
+    for(const width of [320,390,1280]){
+      const context=await browser.newContext({viewport:{width,height:820},hasTouch:width<500,isMobile:width<500});
       const page=await context.newPage();page.setDefaultTimeout(20000);
       const errs=[];page.on('pageerror',e=>errs.push(e.message));
       const guild=base+'/game/index.html?facility=guild&tab=habitat';
@@ -38,6 +38,27 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
       await area.getByText(/全モンスター観測：300 G／全図鑑完成：購入額の3〜5倍/).waitFor();
       await buy.click();
       await area.getByRole('list',{name:'生息モンスター一覧'}).waitFor();
+      const hiddenDetails=/勝利時の抽選率・等級|詳しい抽選仕様|設計上の産地期待値|発見済みのダンジョン情報を購入できます|出現を保証するものではありません/;
+      const materials=area.locator('.site-material-tendency');
+      await materials.waitFor();
+      assert.equal(await materials.locator('.site-material-group').count(),2);
+      assert.equal(await materials.locator('.site-material-row').count(),4);
+      assert.equal(await materials.locator('.site-material-extra').count(),2);
+      assert.doesNotMatch(await area.innerText(),hiddenDetails);
+      await materials.locator('.site-material-art').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+      assert.equal(await materials.evaluate(el=>el.scrollWidth<=el.clientWidth),true,width+'px habitat materials overflow');
+      const materialText=await materials.innerText();
+      await page.getByRole('tab',{name:'図鑑',exact:true}).click();
+      await page.getByRole('button',{name:'戦利品図鑑',exact:true}).click();
+      const catalog=page.getByRole('region',{name:'戦利品図鑑',exact:true});
+      await catalog.locator('.loot-catalog-result-button').first().click();
+      const catalogMaterials=catalog.locator('.site-material-tendency');
+      await catalogMaterials.waitFor();
+      assert.equal(await catalogMaterials.innerText(),materialText);
+      assert.doesNotMatch(await catalog.innerText(),hiddenDetails);
+      assert.equal(await catalogMaterials.evaluate(el=>el.scrollWidth<=el.clientWidth),true,width+'px catalog materials overflow');
+      await page.getByRole('tab',{name:'ダンジョン情報',exact:true}).click();
+      await materials.waitFor();
       let purchased=await snap();
       assert.equal(purchased.gold,initial-300);
       assert.equal(purchased.habitatPurchasePrices[id],300);
