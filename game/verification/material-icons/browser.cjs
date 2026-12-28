@@ -49,7 +49,18 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
       await area.getByRole('button',{name:'ダンジョン情報を購入する（300 G）',exact:true}).click();
       const group=area.getByRole('region',{name:'冒険素材のドロップ傾向'});
       await group.waitFor();
-      for(const key of MATERIAL_SPRITES.slice(0,4))await loaded(group.locator('[data-item-icon="'+key+'"]'),key);
+      for(const [label,key] of [['装備魔石','equipment-magic-stone'],['刻印石','imprint-stone']]){
+        const section=group.getByRole('region',{name:label+'の内訳'});
+        const rows=section.locator('.site-material-row');
+        assert.ok(await rows.count()>0);
+        await loaded(section.locator('h6 [data-item-icon="'+key+'"]'),key);
+        for(const row of await rows.all()){
+          assert.equal(await row.locator('[data-item-icon]').count(),1);
+          await loaded(row.locator('[data-item-icon="'+key+'"]'),key);
+        }
+      }
+      for(const key of MATERIAL_SPRITES.slice(2,4))await loaded(group.locator('[data-item-icon="'+key+'"]'),key);
+      assert.equal(await group.locator('img').count(),0);
       await noOverflow();
       await page.goto(base+'/game/party.html?tab=storage');
       const inventory=page.getByRole('group',{name:'所持品一覧'});

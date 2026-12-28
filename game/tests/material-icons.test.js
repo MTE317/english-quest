@@ -106,12 +106,18 @@ test('all 123 site previews use four distinct material family graphics and keep 
   const sites=data.worldRoutes.nodes.filter(n=>!n.pending);assert.equal(sites.length,123);
   for(const site of sites){
     const p=materialASite(site.id),v=stoneProfileView(data,site.id);
-    assert.deepEqual(icons(v).filter(k=>MATERIAL_SPRITES.includes(k)),MATERIAL_SPRITES.slice(0,4),site.id);
-    for(const [pairs,names,suffix] of [[p.equip,STONE_V3.equipNames,'の魔石'],[p.imprint,STONE_V3.imprintNames,'の刻印石']]){
+    assert.deepEqual(icons(v),[
+      ...Array(1+p.equip.filter(([,w])=>w>0).length).fill('equipment-magic-stone'),
+      ...Array(1+p.imprint.filter(([,w])=>w>0).length).fill('imprint-stone'),
+      'adventure-jewel','star-luck-crystal',
+    ],site.id);
+    assert.equal(v.all().filter(n=>n.tag==='img').length,0,site.id);
+    for(const [pairs,names,suffix,icon] of [[p.equip,STONE_V3.equipNames,'の魔石','equipment-magic-stone'],[p.imprint,STONE_V3.imprintNames,'の刻印石','imprint-stone']]){
       const sum=pairs.reduce((n,[,w])=>n+w,0);
       for(const [k,w] of pairs.filter(([,w])=>w>0)){
         const row=v.all().find(n=>n.attrs['data-material-family']===k);
         assert.ok(row.text.includes(names[k]+suffix),site.id);
+        assert.deepEqual(icons(row),[icon],site.id+':'+k);
         assert.ok(Math.abs(row.all().find(n=>n.tag==='progress').attrs.value-100*w/sum)<1e-9,site.id);
       }
     }

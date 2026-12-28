@@ -181,13 +181,7 @@ export function stoneSiteInfo(data,id){
   const p=siteStoneProfile(id),src=siteStoneSources(id);if(!p||!src)return null;
   return {p,src};
 }
-const MATERIAL_EQUIP_SPRITES = {
-  light:'light-body', medium:'medium-body', heavy:'heavy-body',
-  ring:'accessory', bracelet:'accessory', necklace:'accessory', charm:'accessory',
-};
-const IMPRINT_FAMILY_THEMES = {warrior:'family:P',spell:'family:M',curse:'family:T',guard:'family:D',bless:'family:H'};
-
-function materialTendencyGroup(title,pairs,names,suffix,iconFor,materialSprite) {
+function materialTendencyGroup(title,pairs,names,suffix,materialSprite) {
   const total=pairs.reduce((sum,[,weight])=>sum+weight,0);
   const ordered=pairs.filter(([,weight])=>weight>0).sort((a,b)=>b[1]-a[1]);
   return el('section',{class:'site-material-group','aria-label':title+'の内訳'},
@@ -195,7 +189,7 @@ function materialTendencyGroup(title,pairs,names,suffix,iconFor,materialSprite) 
     el('ul',{class:'site-material-list'},ordered.map(([key,weight])=>{
       const rate=weight/total, label=(names[key]??key)+suffix;
       return el('li',{class:'site-material-row'+(weight===ordered[0][1]?' is-primary':''),'data-material-family':key},
-        iconFor(key),
+        spriteIcon(materialSprite,'site-material-icon'),
         el('div',{class:'site-material-row-body'},
           el('div',{class:'site-material-row-heading'},el('span',{},label),el('strong',{},fmtRate(rate))),
           el('progress',{max:100,value:rate*100,'aria-label':label+'の内訳 '+fmtRate(rate)})));
@@ -207,10 +201,8 @@ function materialTendencyView(data,p,jewel=null,legacy=false) {
     el('h5',{},'冒険素材のドロップ傾向'),
     el('p',{class:'site-loot-caption small muted'},legacy?'割合は地点由来の素材候補の内訳です。':'割合は各素材種別の入手時の内訳です。'),
     el('div',{class:'site-material-grid'},
-      materialTendencyGroup('装備魔石',p.equip,STONE_V3.equipNames,'の魔石',
-        key=>spriteIcon(MATERIAL_EQUIP_SPRITES[key]??key,'site-material-icon'),'equipment-magic-stone'),
-      materialTendencyGroup('刻印石',p.imprint,STONE_V3.imprintNames,'の刻印石',
-        key=>themeIcon(IMPRINT_FAMILY_THEMES[key]??key.replace(/^race:/,'species:'),'site-material-art'),'imprint-stone')),
+      materialTendencyGroup('装備魔石',p.equip,STONE_V3.equipNames,'の魔石','equipment-magic-stone'),
+      materialTendencyGroup('刻印石',p.imprint,STONE_V3.imprintNames,'の刻印石','imprint-stone')),
     el('div',{class:'site-material-extras'},
       jewel ? el('div',{class:'site-material-extra','data-material-id':jewel},
         spriteIcon('adventure-jewel','site-material-icon'),
