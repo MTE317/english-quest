@@ -74,3 +74,14 @@ arbitrarily constructed gear, level, discovery or unlock data are accepted.
 Checkout SHA and dependencies are recorded at execution; verification-only
 commits alter checkout SHA, so compare engine tree hashes and runner hash
 for equivalent engine/runner when starting a **new** campaign.
+
+## Initial evidence
+
+`baseline-screen.json` records all 16 fresh-save cells, eight trips each,
+single seed `screen-a`, pinned production checkout `de44096b`. All exited
+normally without blocked actions. All were still on the ★1 cleared band:
+this is a runner acceptance screen, not the ★1–12 balancing baseline.
+The paired checkpoint check (2 then 4 trips versus 4 uninterrupted with
+standard / 90% / resume-a) matched the entire summary except wall time;
+an advanced-profile resume was rejected. The long, multi-seed endgame
+cohort remains necessary before STEP3 numerical changes.
