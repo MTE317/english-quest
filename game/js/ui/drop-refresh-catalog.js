@@ -1,5 +1,5 @@
 import { materialAActive, materialASite, jewelId, MATERIAL_A_CONFIG as A } from '../material-economy-a.js';
-import { stoneV3Active, siteStoneSources, siteStoneProfile, enemyStoneProfile, STONE_V3, STONE_ROLES, GRADE_NAMES } from '../adventure-stones-v3.js';
+import { equipStone, imprintStone, stoneV3Active, siteStoneSources, siteStoneProfile, enemyStoneProfile, STONE_V3, STONE_ROLES, GRADE_NAMES } from '../adventure-stones-v3.js';
 import { affixV4Active, dungeonProfileV4, dungeonGearWeightV4, V4_THEME_NAMES } from '../affix-design-v4.js';
 import { BOUNTY_NAMED_EPIC_RATE } from '../named-drop-balance.js?v=named-balance-1';
 import { DUNGEON_LOOT_CATEGORIES, dungeonLootProfile, dungeonLootCategoryWeight, dungeonThemeLabel } from '../dungeon-loot-profile.js';
@@ -8,7 +8,7 @@ import { namedDropRate } from '../drop-refresh-named.js?v=gear12-1';
 import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=ultimate-rarity-2';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { spriteIcon } from './item-icons.js?v=step9-debug-cleanup-1';
+import { materialIcon, spriteIcon } from './item-icons.js?v=step9-debug-cleanup-1';
 import { statusIconId } from './effect-icons.js?v=step9-debug-cleanup-1';
 import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=step9-debug-cleanup-1';
 import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=step9-debug-cleanup-1';
@@ -186,13 +186,20 @@ export function stoneProfileView(data,id,monster=false){
   if(materialAActive(data)){
     if(monster)return el('p',{class:'small muted'},'装備魔石・刻印石・宝珠は敵個別ではなく、ダンジョンごとの勝利時抽選です。');
     const p=materialASite(id);if(!p)return null;
-    const fmt=(pairs,names)=>pairs.map(([k,w])=>names[k]+' '+w+'%').join(' ／ ');
+    const sourceRow=(ids,label,weight)=>el('div',{class:'site-material-source'},
+      el('span',{class:'site-material-icons'},ids.map(id=>materialIcon(id))),
+      el('span',{class:'site-material-label'},label),
+      weight===undefined?null:el('strong',{},weight+'%'));
+    const imprintGrades=p.star<=4?1:p.star<=8?2:3;
     const roles=['通常敵','強敵','中ボス','ボス','賞金首'];
     return el('div',{class:'site-loot-affixes'},
       el('h5',{},'冒険素材のドロップ傾向'),
-      el('p',{},'装備魔石：'+fmt(p.equip,STONE_V3.equipNames)),
-      el('p',{},'刻印石：'+fmt(p.imprint,STONE_V3.imprintNames)),
-      el('p',{},data.materials.get(jewelId(p.jewel)).name),
+      el('div',{class:'site-material-group'},el('h6',{},'装備魔石'),
+        p.equip.map(([k,w])=>sourceRow([equipStone(k)],STONE_V3.equipNames[k]+'の魔石',w))),
+      el('div',{class:'site-material-group'},el('h6',{},'刻印石'),
+        p.imprint.map(([k,w])=>sourceRow(Array.from({length:imprintGrades},(_,g)=>imprintStone(k,g)),STONE_V3.imprintNames[k],w))),
+      el('div',{class:'site-material-group'},el('h6',{},'宝珠'),
+        sourceRow([jewelId(p.jewel)],data.materials.get(jewelId(p.jewel)).name)),
       el('details',{},el('summary',{},'勝利時の抽選率・等級'),
         ...roles.map((label,i)=>el('div',{class:'site-loot-caption small'},label+'：装備 '+fmtRate(A.perBattle.equipment[i])+'／刻印 '+fmtRate(A.perBattle.imprint[i])+(i===4?'（2個）':'')+'／宝珠 '+fmtRate(i===4&&p.jewel==='bounty'?0:A.perBattle.jewel[i])+'／星運 '+fmtRate(A.oldLuckRates[i]),
         el('p',{class:'small muted'},A.imprintGrade[p.star<=4?0:p.star<=8?1:2][i].map((w,g)=>GRADE_NAMES[g]+' '+Math.round(w*100)+'%').join('／')))),

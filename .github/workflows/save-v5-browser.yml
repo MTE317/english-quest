@@ -36,6 +36,12 @@ on:
       - 'game/js/guild-habitat*.js'
       - 'game/js/ui/guild-habitat-view.js'
       - 'game/verification/guild-habitat/rewards-browser.cjs'
+      - 'game/verification/material-icons/**'
+      - 'game/art/items/material-icons.png'
+      - 'game/js/ui/material-icon-atlas.js'
+      - 'game/js/ui/item-icons.js'
+      - 'game/js/pages/study-page.js'
+      - 'game/css/study-journal.css'
       - 'game/verification/guild-habitat/loot-catalog-browser.cjs'
       - 'game/js/ui/loot-catalog-view.js'
       - 'game/js/ui/drop-refresh-catalog.js'
@@ -69,6 +75,7 @@ jobs:
           done
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/save-v5/browser-cutover.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/rewards-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/material-icons/browser.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/loot-catalog-browser.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/champion-arena/browser-smoke.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node scripts/verify-alchemy-consolidation.cjs

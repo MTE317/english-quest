@@ -1,5 +1,5 @@
-import { materialASite } from '../material-economy-a.js';
-import { stoneV3Active, STONE_V3, stoneGrade, stoneFocusChance, siteStoneProfile, GRADE_NAMES } from '../adventure-stones-v3.js';
+import { materialASite, jewelFamily, jewelId } from '../material-economy-a.js';
+import { stoneV3Active, equipStone, imprintStone, STONE_V3, stoneGrade, stoneFocusChance, siteStoneProfile, GRADE_NAMES } from '../adventure-stones-v3.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet } from './expedition-ui.js?v=step9-debug-cleanup-1';
 import { ADVENTURE_DESIGN_V4 as design } from '../adventure-design-v4-data.js';
@@ -60,12 +60,22 @@ function detail(ctx,e,showDuration=true){
     element_guard:'耐性 +30pt',status_guard:'耐性 +40pt'})[e.key];
   return showDuration && ADVENTURE_COMBAT_KEYS_V4.includes(e.key) ? `${value}・3戦` : value;
 }
+function entryIcon(ctx, entry) {
+  if(ctx.materialEconomyA){
+    const family=jewelFamily(entry.key,entry.target);
+    if(family)return materialIcon(jewelId(family));
+    if(entry.stoneId||entry.stone)return materialIcon(entry.stoneId??entry.stone);
+    if(entry.key==='precise'&&entry.target?.kind)return materialIcon(equipStone(entry.target.kind));
+    if(entry.key==='enchant')return spriteIcon('stone');
+  }
+  return spriteIcon(effectSprites[entry.key]);
+}
 function effectInfo(data, ctx, entry, state, action = '') {
   const group = effectGroups.find(({ keys }) => keys.includes(entry?.key));
   const target = entry?.target === undefined ? '' : targetLabel(data, entry.key, entry.target);
   return [
     el('span', { class: 'adventure-v4-icon', 'data-tone': group?.tone, 'aria-hidden': 'true' },
-      entry ? spriteIcon(effectSprites[entry.key]) : '+'),
+      entry ? entryIcon(ctx,entry) : '+'),
     el('span', { class: 'adventure-v4-copy' },
       el('strong', {}, entry ? labels[entry.key] : '空き枠', target ? el('span', {class:'adventure-v4-target'}, ` ／ ${target}`) : null),
       entry && state?.tone !== 'inactive' ? el('small', {}, detail(ctx, entry, state?.tone !== 'active')) : null),
@@ -137,7 +147,10 @@ function quotePreview(data,game,ctx,selection,{departure=false}={}){
     !quote&&manaCost?materialLine(manaIds[0],`魔素（★${lo}〜${hi}）`,manaCost,manaStock):null,
     ...(!quote?(requirements??[]).filter(r=>r.jewel).map(r=>materialLine(r.jewel.id,matName(data,r.jewel.id),r.jewel.count,stock[r.jewel.id]??0)):[]),
     !quote&&crystal?materialLine(crystalId,matName(data,crystalId),crystal,stock[crystalId]??0):null,
-    ...(!quote?(requirements??[]).filter(r=>r.stones?.length).map(r=>note(entryLabel(data,r)+'：'+r.stones.map(id=>matName(data,id)+'（'+(stock[id]??0)+'個）').join(' または ')+' ×1')):[]),
+    ...(!quote?(requirements??[]).filter(r=>r.stones?.length).map(r=>ctx.materialEconomyA
+      ? el('div',{},note(entryLabel(data,r)+'：いずれか1個'),
+        r.stones.map(id=>materialLine(id,matName(data,id),1,stock[id]??0)))
+      : note(entryLabel(data,r)+'：'+r.stones.map(id=>matName(data,id)+'（'+(stock[id]??0)+'個）').join(' または ')+' ×1')):[]),
     ...(!quote?(requirements??[]).filter(r=>r.options.length).map(r=>note(entryLabel(data,r)+'：'+r.options.map(f=>{const id=essenceGradeId(f,essenceGrade(ctx.star));return matName(data,id)+'（'+(stock[id]??0)+'個）';}).join(' または ')+' ×1')):[]),
     ...(quote?Object.entries(quote.materials).map(([id,n])=>materialLine(id,matName(data,id),n,stock[id]??0)):[]),
     manaCost&&manaStock-manaCost<12?note('装備強化用の魔素が12個未満になります。'):null,
@@ -208,6 +221,10 @@ export function departureAdventureV4(data,session,node,state,onChange){
       el('select',{class:'select','aria-label':label,onchange:e=>{state.firstStoneChoice={...firstStoneChoice,[key]:e.target.value};onChange();}},
       choices.map(id=>el('option',{value:id,selected:firstStoneChoice[key]===id},names[id]))));
     firstPanel=el('details',{class:'adventure-v4-payment'},el('summary',{},'初踏破報酬：'+STONE_V3.equipNames[kind]+'の魔石・'+STONE_V3.imprintNames[family]+'の下級刻印石'),
+      ctx.materialEconomyA?el('div',{class:'ex-line'},
+        materialIcon(equipStone(kind)),el('span',{},STONE_V3.equipNames[kind]+'の魔石 ×1')):null,
+      ctx.materialEconomyA?el('div',{class:'ex-line'},
+        materialIcon(imprintStone(family,0)),el('span',{},STONE_V3.imprintNames[family]+'の下級刻印石 ×1')):null,
       select('装備魔石','kind',kinds,STONE_V3.equipNames),
       select('刻印石','family',families,STONE_V3.imprintNames));
   }

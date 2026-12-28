@@ -528,7 +528,7 @@ export function workshopView(data, g, act, rng, selection) {
       stonePlan ? [
         el('p', { class: 'small enhance-cost' }, el('strong', {}, `費用　${upgrade.price.toLocaleString('ja-JP')} G`),
           el('span', { class: 'muted' }, '成功率 100%')),
-        el('p', { class: 'small enhance-material' }, `${upgrade.stone.name} ×${upgrade.stone.count}`,
+        el('p', { class: 'small enhance-material' }, el('span',{class:'gear-with-icon'}, materialIcon(data.materials.get(upgrade.stone.id),upgrade.stone.id), `${upgrade.stone.name} ×${upgrade.stone.count}`),
           el('span', { class: 'muted' }, `合算 ${stonePlan.available}個分`)),
         stonePlan.missing ? el('p', { class: 'error small' }, `強化石があと${stonePlan.missing}個分足りません。`) : null,
       ] : upgrade?.stone ? el('p', { class: 'small muted' }, (() => {

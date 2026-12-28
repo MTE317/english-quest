@@ -3,7 +3,7 @@ import { materialCleanupActive } from '../material-cleanup.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import {essenceRefreshActive,essenceGradeNames,studyEssenceWeights} from '../essence-grades.js?v=essence-refresh-1';
 import {starStoneActive} from '../workshop-materials.js?v=step9-debug-cleanup-1';
-import { spriteIcon } from '../ui/item-icons.js?v=step9-debug-cleanup-1';
+import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=step9-debug-cleanup-1';
 import { loadGameData } from '../gamedata.js?v=d-route-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
@@ -181,11 +181,11 @@ function showReward(reward) {
     },
   }, el('p', { class: 'study-reward-tier' }, reward.tier),
     el('h2', { id: 'study-reward-title' }, '素材を獲得！'),
-    el('div', { class: 'study-reward-symbol', 'aria-hidden': 'true' }, spriteIcon(reward.kind)),
+    el('div', { class: 'study-reward-symbol', 'aria-hidden': 'true' }, reward.id==='gold'?spriteIcon('gold'):materialIcon(data.materials.get(reward.id),reward.id)),
     el('p', { class: 'study-reward-name', id: 'study-reward-description' }, reward.name),
     el('strong', { class: 'study-reward-count' }, `×${reward.count}`),
     el('p', { class: 'muted small' }, `${studyRewardLabel(reward.rank)} の報酬`),
-    el('p', { class: 'small' }, '所持品に追加しました。'),
+    el('p', { class: 'small' }, reward.id==='gold'?'所持金に追加しました。':'所持品に追加しました。'),
     el('button', { type: 'button', class: 'primary', autofocus: true, onclick: close }, '閉じる'));
   document.body.append(dialog);
   dialog.showModal();
