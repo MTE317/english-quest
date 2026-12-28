@@ -124,7 +124,6 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
       dropInfo ? null : el('p', {class:'habitat-summary'}, el('strong', {}, `全${floors}階`),
         el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
       showSiteDropRates(dropInfo,data),
-      el('p', {class:'small muted'}, data.seasonCalendarRetired ? '購入済み。出現を保証するものではありません。' : '購入済み。対象季節でも出現を保証するものではありません。'),
       siteRewards && !Object.hasOwn(game.habitatPurchasePrices ?? {}, id)
         ? el('p', {class:'small muted'}, '購入額の記録がない場合、現在の販売価格を報酬の基準にします。') : null,
       siteRewards ? rewardGroup(data, siteRewards, onClaim, 'ダンジョンの調査報酬', '種') : null,
@@ -133,7 +132,6 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
   if (offers.length) fillDungeons();
   return el('section', {class:'panel guild-habitat','aria-labelledby':'guild-habitat-title'},
     el('h3', {id:'guild-habitat-title'}, 'ダンジョン情報'),
-    el('p', {class:'small muted'}, '発見済みのダンジョン情報を購入できます。出会った敵は、場所を問わず一覧に反映されます。'),
     offers.length ? [el('div', { class: 'guild-habitat-selectors' },
       el('label', {}, '調査する地域', regionSelect), el('label', {}, 'ダンジョン', dungeonSelect)), regionPanel, panel] : el('p',{},'購入できるダンジョンはまだありません。'));
 }

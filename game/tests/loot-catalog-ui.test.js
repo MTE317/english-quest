@@ -8,6 +8,7 @@ import {dropRefreshSiteInfo,showSiteDropRates,lootThemeArt,lootThemeChip} from '
 import {guildHabitatView} from '../js/ui/guild-habitat-view.js';
 
 const data=await loadLiveData({adventureV4:false}), nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
+const HIDDEN_DETAILS=/勝利時の抽選率・等級|詳しい抽選仕様|設計上の産地期待値|発見済みのダンジョン情報を購入できます|出現を保証するものではありません|踏破：装備40%/;
 const purchased=['map1_grassland','map1_highway','map4_scorching_ascent'];
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const gameWith=ids=>{
@@ -84,7 +85,8 @@ test('購入済みの検索・詳細展開・生息情報への移動・空表�
   assert.ok(card);
   assert.equal(card.all().filter(n=>n.tag==='progress').length,5);
   assert.equal(byClass(card,'is-favored').length,1);
-  assert.match(card.text,/15%でテーマ抽選.*主80%・副20%/);
+  assert.doesNotMatch(card.text,HIDDEN_DETAILS);
+  assert.equal(card.all().filter(n=>n.tag==='details').length,0);
   byClass(view,'loot-catalog-habitat-link')[0].events.click();
   assert.equal(target,'map4_scorching_ascent');
   control('装備の★').events.change({target:{value:'1'}});
@@ -104,6 +106,7 @@ test('生息情報と戦利品図鑑の詳細カードは同じ値を表示し�
   assert.equal(card.text,showSiteDropRates(dropRefreshSiteInfo(data,id),data).text);
   assert.ok(view.all().some(n=>n.tag==='h3'&&n.text==='ダンジョン情報'));
   assert.doesNotMatch(view.text,/ダンジョンの生息情報/);
+  assert.doesNotMatch(view.text,HIDDEN_DETAILS);
   assert.deepEqual(byClass(card,'site-loot-theme-art').map(n=>n.attrs.src),
     byClass(showSiteDropRates(dropRefreshSiteInfo(data,id),data),'site-loot-theme-art').map(n=>n.attrs.src));
   assert.equal(card.all().filter(n=>n.tag==='progress').length,5);
@@ -146,3 +149,4 @@ test('全マスターの属性・状態異常・種族・役割に固有の32px�
   assert.equal(active.size,52);
   assert.equal(lootThemeArt('unknown:future'),'effects/job-special');
 });
+
