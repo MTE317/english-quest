@@ -2,7 +2,7 @@ import { materialCleanupActive } from "../material-cleanup.js";
 import { isAffixV4Gear } from '../affix-design-v4.js';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
-import { materialIcon } from './item-icons.js?v=step9-debug-cleanup-1';
+import { materialIcon } from './item-icons.js?v=material-icons-a-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=gear12-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
@@ -13,12 +13,12 @@ import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-re
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=step9-debug-cleanup-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, SLOTS, SLOT_LABEL } from '../character.js?v=step9-debug-cleanup-1';
-import { itemShopView } from './town-shops.js?v=step9-debug-cleanup-1';
+import { itemShopView } from './town-shops.js?v=material-icons-a-1';
 import { enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText } from '../workshop.js?v=step9-debug-cleanup-1';
 import { effectDisplay, effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=step9-debug-cleanup-1';
 import { availableStones, starStonePlan, stoneFragmentId, STONE_STAGES } from '../workshop-materials.js?v=step9-debug-cleanup-1';
-import { armorIcon, equipmentIcon } from './equipment-icons.js?v=step9-debug-cleanup-1';
+import { armorIcon, equipmentIcon } from './equipment-icons.js?v=material-icons-a-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 
@@ -528,7 +528,7 @@ export function workshopView(data, g, act, rng, selection) {
       stonePlan ? [
         el('p', { class: 'small enhance-cost' }, el('strong', {}, `費用　${upgrade.price.toLocaleString('ja-JP')} G`),
           el('span', { class: 'muted' }, '成功率 100%')),
-        el('p', { class: 'small enhance-material' }, `${upgrade.stone.name} ×${upgrade.stone.count}`,
+        el('p', { class: 'small enhance-material' }, el('span',{class:'gear-with-icon'}, materialIcon(data.materials.get(upgrade.stone.id),upgrade.stone.id), `${upgrade.stone.name} ×${upgrade.stone.count}`),
           el('span', { class: 'muted' }, `合算 ${stonePlan.available}個分`)),
         stonePlan.missing ? el('p', { class: 'error small' }, `強化石があと${stonePlan.missing}個分足りません。`) : null,
       ] : upgrade?.stone ? el('p', { class: 'small muted' }, (() => {

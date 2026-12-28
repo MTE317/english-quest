@@ -1,5 +1,5 @@
 import { usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
-import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=step9-debug-cleanup-1';
+import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=material-icons-a-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=gear12-1';
 import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
@@ -10,7 +10,7 @@ import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selli
 import { stackSellStock, sellStack } from '../shop-selling.js?v=gear12-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { goldText, shopView } from './shop-view.js?v=step9-debug-cleanup-1';
-import { equipmentIcon } from './equipment-icons.js?v=step9-debug-cleanup-1';
+import { equipmentIcon } from './equipment-icons.js?v=material-icons-a-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 
 const itemCategories = [

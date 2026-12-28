@@ -7,15 +7,15 @@ import { learningState } from '../skill-learning.js?v=step9-debug-cleanup-1';
 import { openSkillDetails } from '../ui/skill-details.js?v=step9-debug-cleanup-1';
 import { loadoutView } from '../ui/skill-loadout-view.js?v=step9-debug-cleanup-1';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=step9-debug-cleanup-1';
-import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=step9-debug-cleanup-1';
+import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-icons-a-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=step9-debug-cleanup-1';
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=step9-debug-cleanup-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=material-icons-a-1';
 import { equipmentEffectRows } from '../equipment-picker-model.js?v=step9-debug-cleanup-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
-import { storageView } from '../ui/storage-view.js?v=step9-debug-cleanup-1';
+import { storageView } from '../ui/storage-view.js?v=material-icons-a-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=d-route-1';
@@ -39,7 +39,7 @@ import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';
-import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=step9-debug-cleanup-1';
+import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=material-icons-a-1';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { skillRefreshJobGrades } from '../skill-refresh.js';
 

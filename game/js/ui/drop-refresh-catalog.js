@@ -8,7 +8,7 @@ import { namedDropRate } from '../drop-refresh-named.js?v=gear12-1';
 import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=ultimate-rarity-2';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { spriteIcon } from './item-icons.js?v=step9-debug-cleanup-1';
+import { spriteIcon } from './item-icons.js?v=material-icons-a-1';
 import { statusIconId } from './effect-icons.js?v=step9-debug-cleanup-1';
 import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=step9-debug-cleanup-1';
 import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=step9-debug-cleanup-1';
@@ -187,11 +187,11 @@ const MATERIAL_EQUIP_SPRITES = {
 };
 const IMPRINT_FAMILY_THEMES = {warrior:'family:P',spell:'family:M',curse:'family:T',guard:'family:D',bless:'family:H'};
 
-function materialTendencyGroup(title,pairs,names,suffix,iconFor) {
+function materialTendencyGroup(title,pairs,names,suffix,iconFor,materialSprite) {
   const total=pairs.reduce((sum,[,weight])=>sum+weight,0);
   const ordered=pairs.filter(([,weight])=>weight>0).sort((a,b)=>b[1]-a[1]);
   return el('section',{class:'site-material-group','aria-label':title+'の内訳'},
-    el('h6',{},title),
+    el('h6',{},spriteIcon(materialSprite,'site-material-icon'),title),
     el('ul',{class:'site-material-list'},ordered.map(([key,weight])=>{
       const rate=weight/total, label=(names[key]??key)+suffix;
       return el('li',{class:'site-material-row'+(weight===ordered[0][1]?' is-primary':''),'data-material-family':key},
@@ -208,15 +208,15 @@ function materialTendencyView(data,p,jewel=null,legacy=false) {
     el('p',{class:'site-loot-caption small muted'},legacy?'割合は地点由来の素材候補の内訳です。':'割合は各素材種別の入手時の内訳です。'),
     el('div',{class:'site-material-grid'},
       materialTendencyGroup('装備魔石',p.equip,STONE_V3.equipNames,'の魔石',
-        key=>spriteIcon(MATERIAL_EQUIP_SPRITES[key]??key,'site-material-icon')),
+        key=>spriteIcon(MATERIAL_EQUIP_SPRITES[key]??key,'site-material-icon'),'equipment-magic-stone'),
       materialTendencyGroup('刻印石',p.imprint,STONE_V3.imprintNames,'の刻印石',
-        key=>themeIcon(IMPRINT_FAMILY_THEMES[key]??key.replace(/^race:/,'species:'),'site-material-art'))),
+        key=>themeIcon(IMPRINT_FAMILY_THEMES[key]??key.replace(/^race:/,'species:'),'site-material-art'),'imprint-stone')),
     el('div',{class:'site-material-extras'},
       jewel ? el('div',{class:'site-material-extra','data-material-id':jewel},
-        spriteIcon('stone','site-material-icon'),
+        spriteIcon('adventure-jewel','site-material-icon'),
         el('div',{},el('small',{},'地点の宝珠'),el('strong',{},data.materials.get(jewel)?.name??'宝珠'))) : null,
       el('div',{class:'site-material-extra'},
-        spriteIcon('stone','site-material-icon'),
+        spriteIcon('star-luck-crystal','site-material-icon'),
         el('div',{},el('small',{},'共通素材'),el('strong',{},'星運の魔晶石')))));
 }
 

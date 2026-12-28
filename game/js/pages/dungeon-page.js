@@ -1,9 +1,9 @@
-import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=adventure-effects-ui-1';
+import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=material-icons-a-1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=step9-debug-cleanup-1';
-import { itemIcon, materialIcon } from '../ui/item-icons.js?v=step9-debug-cleanup-1';
-import { equipmentIcon } from '../ui/equipment-icons.js?v=step9-debug-cleanup-1';
+import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=material-icons-a-1';
+import { itemIcon, materialIcon } from '../ui/item-icons.js?v=material-icons-a-1';
+import { equipmentIcon } from '../ui/equipment-icons.js?v=material-icons-a-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
 import { loadGameData } from '../gamedata.js?v=d-route-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
@@ -20,8 +20,8 @@ import {
 } from '../dungeon.js?v=d-route-1';
 import { backpackSummary } from '../loot.js?v=step9-debug-cleanup-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=step9-debug-cleanup-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-entrance-art-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=step9-debug-cleanup-1';
+import { createBattleView } from '../ui/battle-view.js?v=material-icons-a-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=material-icons-a-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=step9-debug-cleanup-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
