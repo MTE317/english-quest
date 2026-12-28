@@ -1,3 +1,4 @@
+import { materialAActive } from './material-economy-a.js';
 import { materialCleanupActive } from "./material-cleanup.js";
 import {essenceRefreshActive,essenceGrade,essenceGradeId,installEssenceGrades} from './essence-grades.js?v=essence-refresh-1';
 import { STAR_STONES, starStoneActive } from './workshop-materials.js?v=step9-debug-cleanup-1';
@@ -95,6 +96,7 @@ export function refreshBattlePowder(data,roles) {
 }
 
 export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0, essenceBonus=0, v4=false) {
+  if(materialAActive(data))return [];
   const mana = manaCandidate(data, star, role);
   const manaDrops = mana.chance === 1 || (mana.chance > 0 && rng() < mana.chance)
     ? [{ id: mana.id, count: mana.min }] : [];
@@ -112,6 +114,7 @@ export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0
 
 /** 図鑑に示す候補は実際の抽選と同じ（装備などによるエッセンス補正を含まない基礎率）。 */
 export function dropRefreshMaterialCandidates(data, monsterId, star, role) {
+  if(materialAActive(data))return [];
   const mana = manaCandidate(data, star, role);
   if(materialCleanupActive(data))return [mana];
   if(essenceRefreshActive(data)){

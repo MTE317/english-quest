@@ -78,7 +78,6 @@ test('工房の強化・比較表示・戦闘・現在のセーブ再読込は�
   const gear={...preview('medium_body_t2'),uid:game.nextUid++,affixes:{},affixPositions:{}};
   m.equip.body=gear;game.gold=1e8;
   game.storage.materials.enhancement_stone_star_1=50;
-  game.storage.materials.mana_star_1=13;
   const storage=new MemoryStorage(), session=new GameSession({storage});
   session.startNew(game);
   const effects=equipmentEffectRows(data,m,gear);

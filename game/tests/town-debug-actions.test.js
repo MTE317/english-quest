@@ -38,12 +38,12 @@ test('debug levels and AP apply to the whole party and persist without exceeding
 test('material grants are additive, current-grade only, and saved', () => {
   const {session,storage} = setup();
   const normal = debugMaterialIds(data,'normal'), rare = debugMaterialIds(data,'rare');
-  assert.equal(normal.filter(id=>id.startsWith('mana_star_')).length,12);
+  assert.equal(normal.filter(id=>id.startsWith('mana_star_')).length,0);
   assert.equal(normal.filter(id=>id.startsWith('enhancement_stone_star_')).length,12);
-  assert.equal(normal.length,24);
+  assert.equal(normal.length,12);
   assert.ok(normal.every(id=>/^(mana_star_|enhancement_stone_star_)/.test(id)));
-  assert.equal(rare.length,132);
-  assert.ok(rare.every(id=>/^(star_luck_|equipment_stone_|imprint_stone_)/.test(id)));
+  assert.equal(rare.length,152);
+  assert.ok(rare.every(id=>/^(star_luck_|equipment_stone_|imprint_stone_|adventure_jewel_)/.test(id)));
   session.transactTown(g => {g.storage.materials[normal[0]]=7;});
   applyTownDebugAction(data,session,'materials');
   applyTownDebugAction(data,session,'rare');

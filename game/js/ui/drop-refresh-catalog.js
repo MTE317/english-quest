@@ -1,3 +1,4 @@
+import { materialAActive, materialASite, jewelId, MATERIAL_A_CONFIG as A } from '../material-economy-a.js';
 import { stoneV3Active, siteStoneSources, siteStoneProfile, enemyStoneProfile, STONE_V3, STONE_ROLES, GRADE_NAMES } from '../adventure-stones-v3.js';
 import { affixV4Active, dungeonProfileV4, dungeonGearWeightV4, V4_THEME_NAMES } from '../affix-design-v4.js';
 import { BOUNTY_NAMED_EPIC_RATE } from '../named-drop-balance.js?v=named-balance-1';
@@ -182,6 +183,23 @@ export function stoneSiteInfo(data,id){
 }
 export function stoneProfileView(data,id,monster=false){
   if(!stoneV3Active(data))return null;
+  if(materialAActive(data)){
+    if(monster)return el('p',{class:'small muted'},'装備魔石・刻印石・宝珠は敵個別ではなく、ダンジョンごとの勝利時抽選です。');
+    const p=materialASite(id);if(!p)return null;
+    const fmt=(pairs,names)=>pairs.map(([k,w])=>names[k]+' '+w+'%').join(' ／ ');
+    const roles=['通常敵','強敵','中ボス','ボス','賞金首'];
+    return el('div',{class:'site-loot-affixes'},
+      el('h5',{},'冒険素材のドロップ傾向'),
+      el('p',{},'装備魔石：'+fmt(p.equip,STONE_V3.equipNames)),
+      el('p',{},'刻印石：'+fmt(p.imprint,STONE_V3.imprintNames)),
+      el('p',{},data.materials.get(jewelId(p.jewel)).name),
+      el('details',{},el('summary',{},'勝利時の抽選率・等級'),
+        ...roles.map((label,i)=>el('div',{class:'site-loot-caption small'},label+'：装備 '+fmtRate(A.perBattle.equipment[i])+'／刻印 '+fmtRate(A.perBattle.imprint[i])+(i===4?'（2個）':'')+'／宝珠 '+fmtRate(i===4&&p.jewel==='bounty'?0:A.perBattle.jewel[i])+'／星運 '+fmtRate(A.oldLuckRates[i]),
+        el('p',{class:'small muted'},A.imprintGrade[p.star<=4?0:p.star<=8?1:2][i].map((w,g)=>GRADE_NAMES[g]+' '+Math.round(w*100)+'%').join('／')))),
+        el('p',{class:'small muted'},'勝利1回につき最高位の敵区分で抽選。希少種は魔晶石型のみ星運2個を別枠で獲得。同種族特攻の刻印石は希少種遭遇時のみ抽選対象外になる場合があります。')),
+      el('p',{},'踏破：装備40%／刻印50%／宝珠20%。初踏破は地点内の装備魔石・下級刻印石を各1個追加。'),
+      el('p',{class:'small muted'},'宝珠は踏破済みメイン地点の最高★との差が3〜4で65%、5以上で25%の抽選率になります。'));
+  }
   const p=monster?enemyStoneProfile(id):siteStoneProfile(id);
   if(!p)return null;
   const fmt=(pairs,names)=>pairs.map(([k,w])=>names[k]+' '+fmtRate(w)).join(' ／ ');

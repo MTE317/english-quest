@@ -11,7 +11,7 @@ export const equipStone = k=>'equipment_stone_'+k;
 export const imprintStone = (k,g)=>'imprint_stone_'+k.replace(':','_')+'_'+GRADES[g];
 export const luckStone = g=>'star_luck_'+GRADES[g];
 export const stoneGrade = id => GRADES.findIndex(g=>id?.endsWith('_'+g));
-export const isAdventureStone = id => /^(equipment_stone_|imprint_stone_|star_luck_(low|mid|high)$)/.test(id??'');
+export const isAdventureStone = id => /^(equipment_stone_|imprint_stone_|adventure_jewel_|star_luck_(low|mid|high)$)/.test(id??'');
 export const stoneFamily = id => S.targetFamily[id];
 export const STONE_MATERIALS = Object.freeze([
  ...Object.entries(S.equipNames).map(([k,name])=>({id:equipStone(k),name:name+'の魔石',kind:'rarity_crystal',rank:1,stoneType:'equip',description:'全★共通・装備探索に使用（売却不可）'})),

@@ -16,7 +16,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8784';
     const {makeGear}=await import('./js/character.js');
     const d=await loadGameData(),g=createNewGame(d,defaultPartySpecs(d));
     const m=g.party[0];m.lv=30;
-    g.gold=10000;g.storage.materials.mana_star_1=12;
+    g.gold=10000;g.storage.materials.enhancement_stone_star_1=12;
     // A real, legal stronger version of the same weapon guarantees a comparison candidate.
     const better=makeGear(g,'sword_t5',{enh:5,rarity:'rare'});
     g.storage.gear.push(better);

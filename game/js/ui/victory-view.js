@@ -64,8 +64,8 @@ function iconGrid(entries, label) {
       el('span', { class: 'result-item-count' }, entry.countLabel ?? ('×' + entry.count)))));
 }
 export function createLootIcons(data, loot, gearName, game) {
-  const gear = loot.gear ?? [], materials = loot.materials ?? [];
-  if (!gear.length && !materials.length) return el('p', { class: 'victory-empty' }, 'なし');
+  const gear = loot.gear ?? [], clearMaterials=loot.clearMaterials??[], materials = (loot.materials ?? []).map(m=>({...m,count:m.count-(clearMaterials.find(x=>x.id===m.id)?.count??0)})).filter(m=>m.count>0);
+  if (!gear.length && !materials.length && !clearMaterials.length) return el('p', { class: 'victory-empty' }, 'なし');
   const detail = el('section', { class: 'victory-loot-detail', 'aria-label': '獲得装備の性能', 'aria-live': 'polite' },
     el('p', { class: 'muted small' }, '装備のアイコンを選ぶと性能を表示します。'));
   const buttons = [];
@@ -112,7 +112,9 @@ export function createLootIcons(data, loot, gearName, game) {
       materials.length ? iconGrid([...materials].sort((a,b)=>Number(isRarityCrystal(b.id))-Number(isRarityCrystal(a.id))).map(({ id, count }) => ({
         name: data.materials.get(id)?.name ?? id, count, icon: () => materialIcon(data.materials.get(id), id),
         rarity: id === PROMOTION_CRYSTAL_ID ? 'origin' : id === TRANSFER_CRYSTAL_ID ? 'legendary' : QUALITY_CRYSTALS[id],
-      })), '獲得素材一覧') : null),
+      })), '獲得素材一覧') : null,
+      clearMaterials.length?el('h4',{},'踏破報酬'):null,
+      clearMaterials.length?iconGrid(clearMaterials.map(({id,count})=>({name:data.materials.get(id)?.name??id,count,icon:()=>materialIcon(data.materials.get(id),id)})),'踏破報酬一覧'):null),
     gear.length ? detail : null);
 }
 

@@ -1,3 +1,4 @@
+import { materialAActive } from '../material-economy-a.js';
 import { materialCleanupActive } from '../material-cleanup.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import {essenceRefreshActive,essenceGradeNames,studyEssenceWeights} from '../essence-grades.js?v=essence-refresh-1';
@@ -116,9 +117,9 @@ function rewardPanel(status) {
       },
     }, el('strong', {}, label), el('small', {}, studyMaterialRange(data,table,kind)), el('span', {}, '1回引く')))),
     el('details', {}, el('summary', {}, '抽選確率を見る'),
-      el('p', {}, config.tiers.map(tier => `${tier.name} ${tier.weight}%（数量×${tier.multiplier}）`).join(' ／ ')),
-      el('p', {}, '強化石：' + studyStoneWeights(data,table).map((weight, i) => weight ? `${starStoneActive(data)?'★'+(i+1):'第'+(i+1)+'段階'} ${weight}%` : null).filter(Boolean).join(' ／ ')),
-      materialCleanupActive(data)?[
+      !materialAActive(data)?el('p', {}, config.tiers.map(tier => `${tier.name} ${tier.weight}%（数量×${tier.multiplier}）`).join(' ／ ')):null,
+      !materialAActive(data)?el('p', {}, '強化石：' + studyStoneWeights(data,table).map((weight, i) => weight ? `${starStoneActive(data)?'★'+(i+1):'第'+(i+1)+'段階'} ${weight}%` : null).filter(Boolean).join(' ／ ')):null,
+      materialAActive(data)?[el('p',{},'ゴールド：報酬★の基準収入の10%。星運の魔晶石は1個。'),el('p',{},'星運の魔晶石：'+studyGradeWeights(rank,'luck').map((w,i)=>['下級','中級','上級'][i]+' '+w+'%').join(' ／ '))]:materialCleanupActive(data)?[
         el('p',{},'装備魔石：報酬★で入手可能な装備種から均等に抽選。刻印石は全34系統から均等に抽選。'),
         el('p',{},'装備魔石・刻印石の数量は最大3個。星運の魔晶石は常に1個。'),
         ...[['imprint','刻印石'],['luck','星運の魔晶石']].map(([kind,label])=>el('p',{},label+'：'+studyGradeWeights(rank,kind).map((w,i)=>['下級','中級','上級'][i]+' '+w+'%').join(' ／ ')))

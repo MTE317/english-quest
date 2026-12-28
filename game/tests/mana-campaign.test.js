@@ -117,9 +117,9 @@ function play(data, seed, {useIncense, weaponsOnly = false, short = false}) {
   }
 }
 
-test('公開版の新規遠征から戦利品・強化・調合・自動消費・再読込までの魔素収支', async t => {
+test('比較用V1の新規遠征から戦利品・強化・調合・自動消費・再読込までの魔素収支', async t => {
   t.mock.method(globalThis,'fetch',async url => {
-    try { return new Response(await readFile(new URL(url))); }
+    try { const body=await readFile(new URL(url));if(new URL(url).pathname.endsWith("/balance.json")){const config=JSON.parse(body.toString("utf8").replace(/^\uFEFF/,""));config.loot_refresh.materialEconomyA=false;return new Response(JSON.stringify(config));}return new Response(body); }
     catch (e) { if (e.code === 'ENOENT') return new Response(null,{status:404}); throw e; }
   });
   const data = await loadGameData();

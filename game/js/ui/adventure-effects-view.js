@@ -1,3 +1,4 @@
+import { materialASite } from '../material-economy-a.js';
 import { stoneV3Active, STONE_V3, stoneGrade, stoneFocusChance, siteStoneProfile, GRADE_NAMES } from '../adventure-stones-v3.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet } from './expedition-ui.js?v=step9-debug-cleanup-1';
@@ -134,6 +135,7 @@ function quotePreview(data,game,ctx,selection,{departure=false}={}){
       departure && gold !== undefined && gold > 0 ? `追加効果 ${formatGold(gold)}` : null,
       `所持 ${formatGold(game.gold)}`].filter(Boolean).join(' ／ ')),
     !quote&&manaCost?materialLine(manaIds[0],`魔素（★${lo}〜${hi}）`,manaCost,manaStock):null,
+    ...(!quote?(requirements??[]).filter(r=>r.jewel).map(r=>materialLine(r.jewel.id,matName(data,r.jewel.id),r.jewel.count,stock[r.jewel.id]??0)):[]),
     !quote&&crystal?materialLine(crystalId,matName(data,crystalId),crystal,stock[crystalId]??0):null,
     ...(!quote?(requirements??[]).filter(r=>r.stones?.length).map(r=>note(entryLabel(data,r)+'：'+r.stones.map(id=>matName(data,id)+'（'+(stock[id]??0)+'個）').join(' または ')+' ×1')):[]),
     ...(!quote?(requirements??[]).filter(r=>r.options.length).map(r=>note(entryLabel(data,r)+'：'+r.options.map(f=>{const id=essenceGradeId(f,essenceGrade(ctx.star));return matName(data,id)+'（'+(stock[id]??0)+'個）';}).join(' または ')+' ×1')):[]),
@@ -168,7 +170,7 @@ function editEffect(data,game,ctx,others,initial,apply,{field=false,overwrite=fa
     }):targets.map(chooseTarget);
     const chooseEffect = k => el('option', { value: k, selected: k === key }, labels[k]);
     const effectOptions = field ? ADVENTURE_COMBAT_KEYS_V4.map(chooseEffect) : effectGroups.map(({ name, keys }) =>
-      el('optgroup', { label: name }, keys.filter(k=>(!ctx.stoneV3||k!=='search')&&(!ctx.materialCleanup||k!=='essence_gain')).map(chooseEffect)));
+      el('optgroup', { label: name }, keys.filter(k=>(!ctx.stoneV3||k!=='search')&&(!ctx.materialCleanup||k!=='essence_gain')&&(!ctx.materialEconomyA||k!=='monster')).map(chooseEffect)));
     sheet.show([el('label',{class:'adventure-v4-control'},'効果',el('select',{class:'select','aria-label':'追加効果の種類',onchange:e=>{key=e.target.value;target=undefined;essence=undefined;stone=undefined;draw();}},
       effectOptions)),
       targets.length&&target!==undefined?el('label',{class:'adventure-v4-control'},'対象',el('select',{class:'select','aria-label':'対象',onchange:e=>{target=targets[Number(e.target.value)];essence=undefined;stone=undefined;draw();}},targetOptions)):null,
@@ -194,18 +196,20 @@ export function departureAdventureV4(data,session,node,state,onChange){
   const last=session.game.worldJourney?.lastDeparture?.adventureSelection;
   let firstPanel=null;
   if(ctx.stoneV3&&!ctx.cleared){
-    const profile=siteStoneProfile(node.id);
+    const profile=ctx.materialEconomyA?materialASite(node.id):siteStoneProfile(node.id);
+    const kinds=ctx.materialEconomyA?profile.equip.map(([id])=>id):STONE_V3.kindsByStar[ctx.star];
+    const families=ctx.materialEconomyA?profile.imprint.map(([id])=>id):Object.keys(STONE_V3.imprintNames);
     const prev=state.firstStoneChoice??{};
-    const kind=STONE_V3.kindsByStar[ctx.star].includes(prev.kind)?prev.kind:profile.equip[0][0];
-    const family=Object.hasOwn(STONE_V3.imprintNames,prev.family)?prev.family:profile.imprint[0][0];
+    const kind=kinds.includes(prev.kind)?prev.kind:profile.equip[0][0];
+    const family=families.includes(prev.family)?prev.family:profile.imprint[0][0];
     const firstStoneChoice={kind,family};
     if(preview.quote)preview.quote.firstStoneChoice=firstStoneChoice;
     const select=(label,key,choices,names)=>el('label',{class:'adventure-v4-control'},label,
       el('select',{class:'select','aria-label':label,onchange:e=>{state.firstStoneChoice={...firstStoneChoice,[key]:e.target.value};onChange();}},
       choices.map(id=>el('option',{value:id,selected:firstStoneChoice[key]===id},names[id]))));
     firstPanel=el('details',{class:'adventure-v4-payment'},el('summary',{},'初踏破報酬：'+STONE_V3.equipNames[kind]+'の魔石・'+STONE_V3.imprintNames[family]+'の下級刻印石'),
-      select('装備魔石','kind',STONE_V3.kindsByStar[ctx.star],STONE_V3.equipNames),
-      select('刻印石','family',Object.keys(STONE_V3.imprintNames),STONE_V3.imprintNames));
+      select('装備魔石','kind',kinds,STONE_V3.equipNames),
+      select('刻印石','family',families,STONE_V3.imprintNames));
   }
   const panel=el('section',{class:'ex-box ex-stack adventure-v4','aria-label':'冒険追加効果'},
     el('div',{class:'ex-title'},el('h3',{},el('span',{class:'ex-burner','aria-hidden':'true'}),'冒険追加効果',

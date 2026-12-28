@@ -14,7 +14,7 @@ import {habitatRewardState,claimHabitatReward} from '../js/guild-habitat-rewards
 import {guildHabitatInfo,buyGuildHabitat} from '../js/guild-habitat.js';
 import {STONE_V3 as S,STONE_MATERIALS,stoneV3Active,equipStone,imprintStone,luckStone,stoneEquipmentKind,rollClearStones,rollBattleStones,stoneSalvageRolls,guildStoneReward,guildStoneChoices,isAdventureStone} from '../js/adventure-stones-v3.js';
 
-const data=await loadLiveData(), nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
+const data=await loadLiveData({materialCleanup:true,materialEconomyA:false}), nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const rng=(seed=77)=>()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
 const snapshot={worldVersion:2,affixDesignVersion:4,adventureStonesV3:true,dropRarityGeneration:1,dropLineupGeneration:data.dropRefreshRoleIdentityVersion,namedDropGeneration:2,mndAffixGeneration:1,onHitAffixGeneration:1,ordinaryRarityWeights:data.balance.loot_refresh.rarityFirst.ordinaryWeights};

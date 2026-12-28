@@ -1,4 +1,6 @@
-# 戦闘報酬・装備ドロップ・魔素
+# 戦闘報酬・装備ドロップ
+
+**現行の素材抽選は [素材経済A](material-economy-a.md) が優先。以下の旧素材率・魔素・エッセンス記述は比較用履歴。**
 
 [現行仕様索引](README.md) · [装備と工房](equipment-crafting.md) · [変更前の制作・採取仕様](https://github.com/MTE317/english-quest/blob/62666457776f31010179cae57d952d2ab2faf99e/docs/specs/equipment-crafting.md)
 

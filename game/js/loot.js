@@ -1,3 +1,4 @@
+import { materialAActive, rollBattleMaterialA } from './material-economy-a.js';
 import { materialCleanupActive } from "./material-cleanup.js";
 import { stoneV3Active, rollBattleStones } from './adventure-stones-v3.js';
 import { worldEconomyActive, worldEnemyGold } from './world-economy.js';
@@ -249,6 +250,7 @@ export function rollStrongEnemyGear(data,game,enemy,rng,generation=0,armorGenera
  * @returns { gold, materials: [{id,count}], gear: [gear] }
  */
 export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dropBonus = 0, route = null, affixGeneration = game.affixRulesGeneration ?? 0, ruleSnapshot = game } = {}) {
+  const rareType=enemies.find(e=>e.rare)?.types?.[0];
   const special=rareDefeat(enemies);
   enemies=enemies.filter(e=>!e.rare);
   let gold = 0;
@@ -306,7 +308,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     if(stoneV3){
       const defeated=enemies.filter(e=>!e.fled&&(e.hp==null||e.hp<=0)).map(e=>({id:e.monsterId,role:dropRefreshRole(data,e)}));
       const rare=special?{id:special.monsterId,reward:special.rare.reward}:null;
-      for(const [id,count] of Object.entries(rollBattleStones(dungeonId,star,defeated,rng,rare)))mats[id]=(mats[id]??0)+count;
+      for(const [id,count] of Object.entries(materialAActive(data)?rollBattleMaterialA(dungeonId,star,defeated,rng,{rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1}):rollBattleStones(dungeonId,star,defeated,rng,rare)))mats[id]=(mats[id]??0)+count;
     }else if(ranked){
       const ids=rollRarityCrystals(ruleSnapshot,enemies.map(e=>dropRefreshRole(data,e)),rng);
       if(v4)for(const [id,count] of Object.entries(convertStarLuckDrops(star,ids)))mats[id]=(mats[id]??0)+count;

@@ -23,7 +23,7 @@ test('公開版はv5初版から固定の世代を新規作成時に保持し、
   assert.ok(comparison.previousEnemyRedesignWorld);
   const now=fresh(current),previous=fresh(comparison);
   assert.equal(now.worldJourney.discoveryVersion,1);
-  assert.equal(now.materialCleanupVersion,1);
+  assert.equal(now.materialCleanupVersion,2);
   delete now.materialCleanupVersion;
   delete now.worldJourney.discoveryVersion;
   delete previous.worldJourney.shards;
