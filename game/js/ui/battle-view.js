@@ -8,7 +8,7 @@ import { itemIcon } from './item-icons.js?v=step9-debug-cleanup-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 import { skillCuresPetrify } from '../skill-cure-targets.js';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt } from './enemy-sprite.js?v=step9-debug-cleanup-1';
+import { battleEnemyArt, prepareEntranceEnemyArt } from './enemy-sprite.js?v=battle-entrance-art-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { newAnswerId, withLearningLock } from '../storage.js?v=step9-debug-cleanup-1';
 import { battleCheckpoint } from '../battle-checkpoint.js';
@@ -25,7 +25,7 @@ import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
 import { battleEnemyDetail } from './battle-enemy-detail.js?v=step9-debug-cleanup-1';
 import { affinityView } from './enemy-affinity-view.js?v=step9-debug-cleanup-1';
 import { startBattleMusic } from '../battle-music.js?v=final-bgm-1';
-import { afterDungeonEntrance } from './dungeon-entrance.js?v=final-bgm-1';
+import { afterDungeonEntrance } from './dungeon-entrance.js?v=battle-entrance-art-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=victory-overlay-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { ultimateGauge } from './skill-presentation.js?v=step9-debug-cleanup-1';
@@ -372,6 +372,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     lex, store, scheduler, stoneId: run.quiz?.stoneId ?? run.stoneId ?? lex.stones[0].id,
     nowMs: Date.now(), state: run.quiz ?? null,
   });
+  const entranceArtFallbacks = new Set();
   const enemies = el('div', { class: `battle-enemies${b.enemies.length <= 5 ? ' single-row' : ''}`, 'data-count': b.enemies.length, 'aria-label': '敵', role: 'group' });
   const party = el('div', { id: 'battle-party', class: 'battle-party', 'data-count': g.party.length, 'aria-label': `味方${g.party.length}人`, role: 'group' });
   const latest = el('span', { id: 'battle-log-latest', class: 'battle-log-latest' });
@@ -621,7 +622,13 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     cards.forEach((card, index) => {
       const old = root.children[index];
       if (!old) root.append(card);
-      else if (card.classList.contains('targetable') || !old.isEqualNode(card)) old.replaceWith(card);
+      else if (card.classList.contains('targetable') || !old.isEqualNode(card)) {
+        // 最初の行動でカードのHP・予告などが変化しても、準備済みの敵画像は使い回す。
+        const oldArt = old.querySelector('.battle-enemy-icon');
+        const newArt = card.querySelector('.battle-enemy-icon');
+        if (oldArt && newArt && oldArt.isEqualNode(newArt)) newArt.replaceWith(oldArt);
+        old.replaceWith(card);
+      }
     });
     while (root.children.length > cards.length) root.lastElementChild.remove();
   }
@@ -668,7 +675,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         ? intent.cue : '';
       const affinity = affinities.get(index);
       const affinityLabel = affinityLabelFor(b, affinity);
-      const art = battleEnemyArt(run.dungeonId, enemy);
+      const art = battleEnemyArt(run.dungeonId, enemy, { fallbackOnly: entranceArtFallbacks.has(index) });
       const mark = battleEnemyMark(enemy);
       return el('button', {
         style: `order: ${displayOrders[index]}`,
@@ -1245,7 +1252,11 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         if (!screen.isConnected) return;
         if (!b.result) startBattleMusic(data, run, { fresh: freshBattle });
         loop();
-      });
+      }, { prepare: () => {
+        // 戦闘の初回ターンは進めず、確定済みの編成を暗転中に描画する。
+        drawField(null);
+        return prepareEntranceEnemyArt(enemies, b.enemies, entranceArtFallbacks);
+      } });
     },
   };
 }
