@@ -90,18 +90,16 @@ test('全★の魔素、全系統5等級のエッセンスは旧収入を参照�
   assert.equal(sellStack(data,g,'material',id,2),2*price);assert.equal(g.gold-before,2*price);
  }
 });
-test('学習ガチャ全★：同★70%、前★25%、前々★5%、上位★は出ない',()=>{
+test('学習報酬全★：強化石を廃止し基準G10%または星運のみ',()=>{
  const config=readJson('study_rewards.json');
- for(let star=1;star<=12;star++){
-  const table=config.ranks['star'+star],weights=studyStoneWeights(data,table);
-  assert.equal(weights.length,12);assert.equal(weights.reduce((a,b)=>a+b,0),100);
-  assert.equal(weights[star-1],star===1?100:70);
-  for(const [r,tier] of [[0,Math.max(1,star-2)],[.07,Math.max(1,star-1)],[.99999,star]]){
-   const g=fresh();recordStudy(g,config,{date:'2026-12-26',category:config.categories[0],minutes:60},'2026-12-26',data);
-   g.studyJournal.ticketRanks[0]='star'+star;
-   const result=drawStudyReward(g,data,config,'stone',()=>r);
-   assert.equal(result.id,'enhancement_stone_star_'+tier);
-  }
+ for(let star=1;star<=12;star++)for(const kind of ['gold','luck']){
+  const g=fresh();recordStudy(g,config,{date:'2026-12-26',category:config.categories[0],minutes:60},'2026-12-26',data);
+  g.studyJournal.ticketRanks[0]='star'+star;
+  assert.throws(()=>drawStudyReward(g,data,config,'stone',()=>0),/選択/);
+  const before=g.gold,result=drawStudyReward(g,data,config,kind,()=>0);
+  if(kind==='gold'){assert.equal(result.count,Math.round(worldReferenceGold(data,star)*.1));assert.equal(g.gold,before+result.count);}
+  else{assert.equal(result.id,'star_luck_low');assert.equal(result.count,1);assert.equal(g.storage.materials[result.id],1);}
+  assert.equal(g.studyJournal.draws.length,1);
  }
 });
 test('ギルド料金・完成倍率の計算は新戦闘収入とは独立',()=>{
