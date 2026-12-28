@@ -7,7 +7,7 @@ import {loadLearningCatalog} from '../../js/learning-catalog.js';
 // transport is replaced; no network or localStorage are used. Historical
 // comparisons must explicitly opt into legacyBattleFixtures (or the relevant
 // legacy catalog flag); the default loads the public v5-only data.
-async function withDataFiles(load, adventureV4, adventureStonesV3) {
+async function withDataFiles(load, adventureV4, adventureStonesV3, materialCleanup) {
   const old = globalThis.fetch;
   globalThis.fetch = async input => {
     const url = new URL(input);
@@ -16,10 +16,11 @@ async function withDataFiles(load, adventureV4, adventureStonesV3) {
       const body=await readFile(url);
       // Explicit historical verification fixture only; the public loader
       // continues to read the repository's actual publish configuration.
-      if((adventureV4!==undefined||adventureStonesV3!==undefined)&&url.pathname.endsWith('/balance.json')){
+      if((adventureV4!==undefined||adventureStonesV3!==undefined||materialCleanup!==undefined)&&url.pathname.endsWith('/balance.json')){
         const config=JSON.parse(body.toString('utf8').replace(/^\uFEFF/,''));
         if(adventureV4!==undefined)config.loot_refresh.adventureV4={enabled:adventureV4===true};
         if(adventureStonesV3!==undefined||adventureV4!==undefined)config.loot_refresh.adventureStonesV3=adventureStonesV3===true;
+        if(materialCleanup!==undefined||adventureV4!==undefined||adventureStonesV3!==undefined)config.loot_refresh.materialCleanupV1=materialCleanup===true;
         return new Response(JSON.stringify(config),{status:200});
       }
       return new Response(body,{status:200});
@@ -30,5 +31,5 @@ async function withDataFiles(load, adventureV4, adventureStonesV3) {
   finally { globalThis.fetch = old; }
 }
 
-export const loadLiveData = ({adventureV4,adventureStonesV3,...options}={}) => withDataFiles(() => loadGameData(options),adventureV4,adventureStonesV3);
+export const loadLiveData = ({adventureV4,adventureStonesV3,materialCleanup,...options}={}) => withDataFiles(() => loadGameData(options),adventureV4,adventureStonesV3,materialCleanup);
 export const loadLiveLearning = () => withDataFiles(loadLearningCatalog);

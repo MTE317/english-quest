@@ -168,7 +168,7 @@ function editEffect(data,game,ctx,others,initial,apply,{field=false,overwrite=fa
     }):targets.map(chooseTarget);
     const chooseEffect = k => el('option', { value: k, selected: k === key }, labels[k]);
     const effectOptions = field ? ADVENTURE_COMBAT_KEYS_V4.map(chooseEffect) : effectGroups.map(({ name, keys }) =>
-      el('optgroup', { label: name }, keys.filter(k=>!ctx.stoneV3||k!=='search').map(chooseEffect)));
+      el('optgroup', { label: name }, keys.filter(k=>(!ctx.stoneV3||k!=='search')&&(!ctx.materialCleanup||k!=='essence_gain')).map(chooseEffect)));
     sheet.show([el('label',{class:'adventure-v4-control'},'効果',el('select',{class:'select','aria-label':'追加効果の種類',onchange:e=>{key=e.target.value;target=undefined;essence=undefined;stone=undefined;draw();}},
       effectOptions)),
       targets.length&&target!==undefined?el('label',{class:'adventure-v4-control'},'対象',el('select',{class:'select','aria-label':'対象',onchange:e=>{target=targets[Number(e.target.value)];essence=undefined;stone=undefined;draw();}},targetOptions)):null,

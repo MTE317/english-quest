@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "./material-cleanup.js";
 import { worldEconomyActive } from './world-economy.js';
 import { manaPlan } from './mana.js?v=step9-debug-cleanup-1';
 import { samePayment } from './material-payment.js?v=step9-debug-cleanup-1';
@@ -37,7 +38,7 @@ const families = {
 
 /** 表示と確定で同じ在庫規則を使う。選択値から個数や系統を受け取らない。 */
 export function jobMaterials(data, game, member, jobId, choice = {}) {
-  if (!arenaJobsActive(data) || hasVisitedJob(member, jobId)) return null;
+  if (materialCleanupActive(data) || !arenaJobsActive(data) || hasVisitedJob(member, jobId)) return null;
   const tier = JOB_ARENA_TIERS.find(t => t.jobs.includes(jobId));
   if (!tier) return null;
   const rank = tier.rank, grade = essenceGrade(rank);

@@ -1,3 +1,5 @@
+import { materialCleanupActive } from './material-cleanup.js';
+import { STONE_V3, equipStone, imprintStone, luckStone } from './adventure-stones-v3.js';
 import {essenceRefreshActive,essenceGradeId,studyEssenceWeights} from './essence-grades.js?v=essence-refresh-1';
 import {starStoneActive,starStoneId} from './workshop-materials.js?v=step9-debug-cleanup-1';
 // 現実の学習時間と報酬台帳。ゲーム内の日付・名声・単語習熟度とは独立。
@@ -66,17 +68,46 @@ function weighted(weights, rng) {
   throw new Error('抽選テーブルが不正です。');
 }
 export const studyStoneWeights = (data, table) => starStoneActive(data) ? table.stoneWeights : (table.legacyStoneWeights ?? table.stoneWeights);
+export const STUDY_REWARDS_CURRENT=[['stone','強化石'],['equipment','装備魔石'],['imprint','刻印石'],['luck','星運の魔晶石']];
+const STUDY_GRADE_WEIGHTS={
+ imprint:[[90,9,1],[82,16,2],[70,25,5],[55,35,10]],
+ luck:[[95,4.5,.5],[90,9,1],[82,16,2],[70,25,5]],
+};
+const studyBand=star=>star<=2?0:star<=4?1:star<=8?2:3;
+const ticketStar=rank=>Math.max(1,Math.min(12,Number(/^star(\d+)$/.exec(rank)?.[1])||1));
+export function studyMaterialKinds(data) {
+ return materialCleanupActive(data)?STUDY_REWARDS_CURRENT:[['stone','強化石'],['powder','エンチャント粉'],['essence','エッセンス']];
+}
+export function studyMaterialRange(data, table, kind) {
+ if(materialCleanupActive(data)&&kind!=='stone')return kind==='luck'?'1個':'1〜3個';
+ return table.base[kind]+'〜'+table.base[kind]*5+'個';
+}
+export function studyGradeWeights(rank, kind) {
+ return STUDY_GRADE_WEIGHTS[kind]?.[studyBand(ticketStar(rank))]??[];
+}
 export function drawStudyReward(game, data, config, kind, rng = Math.random) {
-  if (!['stone', 'powder', 'essence'].includes(kind)) throw new Error('ガチャを選択してください。');
+  if (!studyMaterialKinds(data).some(([id])=>id===kind)) throw new Error('ガチャを選択してください。');
   const status = journalStatus(game, config, data);
   if (!status.available) throw new Error('ガチャ回数がありません。');
   const table = config.ranks[status.rank];
   if (!table) throw new Error('報酬ランクを確認できません。');
   const tier = config.tiers[weighted(config.tiers.map(row => row.weight), rng)];
-  let id = 'enchant_powder';
+  let id = 'enchant_powder', count=table.base[kind]*tier.multiplier;
   if (kind === 'stone') {
     const stage=weighted(studyStoneWeights(data,table),rng)+1;
     id=starStoneActive(data)?starStoneId(stage):`enhancement_stone_${stage}`;
+  }
+  if(materialCleanupActive(data)&&kind!=='stone'){
+    const star=ticketStar(status.rank);
+    count=kind==='luck'?1:Math.min(3,tier.multiplier);
+    if(kind==='equipment'){
+      const kinds=STONE_V3.kindsByStar[star];
+      id=equipStone(kinds[weighted(kinds.map(()=>1),rng)]);
+    }else if(kind==='imprint'){
+      const families=Object.keys(STONE_V3.imprintNames);
+      const family=families[weighted(families.map(()=>1),rng)];
+      id=imprintStone(family,weighted(studyGradeWeights(status.rank,kind),rng));
+    }else id=luckStone(weighted(studyGradeWeights(status.rank,kind),rng));
   }
   if (kind === 'essence') {
     const families = data.essences.families;
@@ -86,8 +117,8 @@ export function drawStudyReward(game, data, config, kind, rng = Math.random) {
   }
   const material = data.materials.get(id);
   if (!material) throw new Error('報酬素材が見つかりません。');
-  const result = { id, name: material.name, count: table.base[kind] * tier.multiplier,
-    tier: tier.name, rank: status.rank, kind, at: new Date().toISOString() };
+  const result = { id, name: material.name, count,
+    tier: materialCleanupActive(data)&&kind==='luck'?'等級抽選':tier.name, rank: status.rank, kind, at: new Date().toISOString() };
   game.storage.materials[id] = (game.storage.materials[id] ?? 0) + result.count;
   game.studyJournal.draws.push(result);
   return result;

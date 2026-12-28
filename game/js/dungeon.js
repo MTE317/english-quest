@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "./material-cleanup.js";
 import { stoneV3Active, rollClearStones, STONE_V3 } from './adventure-stones-v3.js';
 import { activeDungeonLootGeneration } from './dungeon-loot-profile.js';
 import { queueArenaUnlockNotice } from './arena-jobs.js?v=champion-combat-2';
@@ -923,8 +924,8 @@ export function afterBattle(data, session, updateTown) {
       });
       recoverAfterBattle(data, g);
       const survivors = g.party.filter((m) => m.hp > 0);
-      const partyDropBonus = !run.training && run.worldVersion === 2 ? explorationBonus(g) : 0;
-      const dropBonus = partyDropBonus + Math.max(0, ...survivors.map((m) => (memberMods(data, m).drop ?? 0) + (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'DROP'):equipmentRate(data,m,'DROP'))));
+      const partyDropBonus = !materialCleanupActive(data)&&!run.training && run.worldVersion === 2 ? explorationBonus(g) : 0;
+      const dropBonus = materialCleanupActive(data)?0:partyDropBonus + Math.max(0, ...survivors.map((m) => (memberMods(data, m).drop ?? 0) + (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'DROP'):equipmentRate(data,m,'DROP'))));
       const goldBonus = Math.max(0, ...survivors.map((m) => memberMods(data, m).gold ?? 0));
       loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run });
       const star=data.dungeons.get(run.dungeonId).rank;

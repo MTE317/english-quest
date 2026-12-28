@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "./material-cleanup.js";
 import {essenceRefreshActive,essenceGrade,essenceGradeId,installEssenceGrades} from './essence-grades.js?v=essence-refresh-1';
 import { STAR_STONES, starStoneActive } from './workshop-materials.js?v=step9-debug-cleanup-1';
 import { materialCandidates, rollMonsterMaterials } from './monster-material-drops.js?v=step9-debug-cleanup-1';
@@ -81,6 +82,7 @@ function manaCandidate(data, star, role) {
 }
 
 export function refreshEssenceRow(data,monsterId,star,role) {
+  if(materialCleanupActive(data))return null;
   const old=data.monsterMaterialDrops?.drops.get(monsterId);
   const family=data.monsters.get(monsterId)?.essenceFamily ?? data.essenceDefs?.get(old?.essence)?.essenceFamily;
   if(!family)return null;
@@ -96,6 +98,7 @@ export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0
   const mana = manaCandidate(data, star, role);
   const manaDrops = mana.chance === 1 || (mana.chance > 0 && rng() < mana.chance)
     ? [{ id: mana.id, count: mana.min }] : [];
+  if(materialCleanupActive(data))return manaDrops;
   if(essenceRefreshActive(data)){
     const row=refreshEssenceRow(data,enemy.monsterId,star,role);
     const cap=v4&&essenceBonus>0?.9:data.balance.loot_refresh.essenceRefresh.maxChance;
@@ -110,6 +113,7 @@ export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0
 /** 図鑑に示す候補は実際の抽選と同じ（装備などによるエッセンス補正を含まない基礎率）。 */
 export function dropRefreshMaterialCandidates(data, monsterId, star, role) {
   const mana = manaCandidate(data, star, role);
+  if(materialCleanupActive(data))return [mana];
   if(essenceRefreshActive(data)){
     const row=refreshEssenceRow(data,monsterId,star,role);
     return [mana,...(row?[row]:[])];

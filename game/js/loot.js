@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "./material-cleanup.js";
 import { stoneV3Active, rollBattleStones } from './adventure-stones-v3.js';
 import { worldEconomyActive, worldEnemyGold } from './world-economy.js';
 import { dungeonLootProfileForRun, dungeonLootCategoryWeight } from './dungeon-loot-profile.js';
@@ -84,7 +85,7 @@ export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ru
   if (dropRefreshActive(data) && data.worldRoutes?.nodes.some(node=>node.id===dungeonId)) {
     const star=data.dungeons.get(dungeonId).rank;
     const v4=affixV4ForRun(data,ruleSnapshot);
-    const boost=v4?Boolean(adventureEffectV4(ruleSnapshot,dungeonId,'essence_gain')):Boolean(rewardForAlchemyRun(ruleSnapshot,star,'essence'));
+    const boost=materialCleanupActive(data)?false:v4?Boolean(adventureEffectV4(ruleSnapshot,dungeonId,'essence_gain')):Boolean(rewardForAlchemyRun(ruleSnapshot,star,'essence'));
     return rollDropRefreshMaterials(data,enemy,star,dropRefreshRole(data,enemy),rng,dropBonus,boost?.2:0,v4);
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId)) return rollMonsterMaterials(data,enemy,rng,dropBonus,usesIntroCrafting(data,ruleSnapshot,dungeonId));

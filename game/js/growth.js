@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "./material-cleanup.js";
 import {resolveF2} from './f2.js';
 import { equippedUltimateIds, ultimateSlotLimit } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
@@ -401,6 +402,7 @@ export function availableJobs(data, game) {
 }
 
 export function jobChangeFee(data, member, jobId) {
+  if(materialCleanupActive(data))return 0;
   if (hasVisitedJob(member, jobId)) return 0;
   const prices = data.balance?.job_change;
   if (arenaJobsActive(data) || goldJobUnlockActive(data)) return prices.gold_unlock.first_fee;

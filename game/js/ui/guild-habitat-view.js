@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "../material-cleanup.js";
 import { affixV4Active } from '../affix-design-v4.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=dungeon-info-icons-1';
@@ -27,7 +28,7 @@ function rewardRow(data, reward, onClaim, unit) {
         ...(choice?[choice]:[]),
         ...(reward.gold ? [el('span', {}, yen(reward.gold))] : []),
       ]),
-      reward.key === EXPLORATION_REWARD ? el('p', { class: 'small' }, affixV4Active(data)?EXPLORATION_TEXT.replace('・粉',''):EXPLORATION_TEXT) : null),
+      !materialCleanupActive(data)&&reward.key === EXPLORATION_REWARD ? el('p', { class: 'small' }, affixV4Active(data)?EXPLORATION_TEXT.replace('・粉',''):EXPLORATION_TEXT) : null),
     ready && onClaim
       ? el('button', { type: 'button', class: 'primary habitat-claim', 'aria-label': reward.label + 'の報酬を受け取る',
         onclick: () => onClaim(reward.key,choice?.value) }, status)

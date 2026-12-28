@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "../material-cleanup.js";
 import { loadGameData } from '../gamedata.js?v=d-route-1';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
 import { normalizeSessionGame } from '../game-state.js?v=d-route-1';
@@ -29,7 +30,7 @@ function draw() {
       el('div', {class:'row', style:'flex-wrap:wrap;gap:8px'}, buttons('growth'))),
     el('section', {class:'panel'},
       el('h2', {}, '素材入手'),
-      el('p', {class:'small muted'}, `通常素材：魔素・強化石・エッセンス（${debugMaterialIds(data,'normal').length}種類）`),
+      el('p', {class:'small muted'}, `通常素材：魔素・強化石（${debugMaterialIds(data,'normal').length}種類）`),
       el('p', {class:'small muted'}, `希少素材：装備魔石・刻印石・星運の魔晶石（${debugMaterialIds(data,'rare').length}種類）`),
       el('div', {class:'row', style:'flex-wrap:wrap;gap:8px'}, buttons('materials'))),
     flash ? el('p', {class:flash.ok?'panel':'panel error', role:'status'}, flash.text) : null);
