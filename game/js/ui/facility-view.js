@@ -1,6 +1,6 @@
 import { isAffixV4Gear } from '../affix-design-v4.js';
 import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
-import { materialIcon } from './item-icons.js?v=material-icons-a-1';
+import { materialIcon } from './item-icons.js?v=material-detail-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=gear12-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
@@ -14,7 +14,7 @@ import { enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, 
 import { effectDisplay, effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=battle-step3-1';
 import { starStonePlan } from '../workshop-materials.js?v=step9-debug-cleanup-1';
-import { armorIcon, equipmentIcon } from './equipment-icons.js?v=material-icons-a-1';
+import { armorIcon, equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 

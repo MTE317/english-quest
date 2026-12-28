@@ -3,7 +3,7 @@ import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { equipmentEffectLine, equipmentJobList } from './equipment-effect-display.js?v=battle-step3-1';
 import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=battle-step3-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=gear12-1';
-import { equipmentIcon } from './equipment-icons.js?v=material-icons-a-1';
+import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
   equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=battle-step3-1';

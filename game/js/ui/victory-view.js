@@ -1,11 +1,11 @@
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, isRarityCrystal } from '../rarity-items.js?v=affix-transfer-1';
-import { materialIcon } from './item-icons.js?v=material-icons-a-1';
+import { materialIcon } from './item-icons.js?v=material-detail-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
 import { gearAffixValue, maxHp, maxMp } from '../character.js?v=battle-step3-1';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
-import { equipmentIcon } from './equipment-icons.js?v=material-icons-a-1';
+import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 
 import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=rarity-release-1';

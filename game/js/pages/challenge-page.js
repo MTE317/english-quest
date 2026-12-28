@@ -1,3 +1,4 @@
+import { materialIcon } from '../ui/item-icons.js?v=material-detail-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import {activeEnemyConceptRevision,applyEnemyConcepts} from '../enemy-concepts.js';
 import {pinEnemyActionCounts,enemyActionDataForRun} from '../enemy-action-order.js';
@@ -81,7 +82,7 @@ function completeArena(){
     recoverTownParty(data,game);
   });
   activeTab=champion?'champion':'jobs';
-  message=champion?(reward?'制覇！ 初回報酬：'+reward.gold.toLocaleString('ja-JP')+' G・'+Object.entries(reward.materials).map(([id,n])=>data.materials.get(id).name+' ×'+n).join('・'):'勝利！ 初回報酬は獲得済みです。'):unlocked.length?'勝利！ '+unlocked.map(id=>data.jobsById.get(id).name).join('・')+'を解放しました。':'勝利！ この階級のジョブは解放済みです。';
+  message=champion?(reward?['制覇！ 初回報酬：'+reward.gold.toLocaleString('ja-JP')+' G',...Object.entries(reward.materials).map(([id,n])=>el('span',{},'・',materialIcon(data.materials.get(id),id),data.materials.get(id).name+' ×'+n))]:'勝利！ 初回報酬は獲得済みです。'):unlocked.length?'勝利！ '+unlocked.map(id=>data.jobsById.get(id).name).join('・')+'を解放しました。':'勝利！ この階級のジョブは解放済みです。';
   if(newTiers.length)message+=' '+JOB_ARENA_NAME+' '+newTiers.map(t=>t.name).join('・')+'に挑戦できるようになりました。';
   finishBattleMusic('win',data,run,{finalVictory:true});
   draw({keepBattleMusic:true});

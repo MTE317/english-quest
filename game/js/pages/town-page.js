@@ -1,6 +1,6 @@
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
-import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-icons-a-1';
+import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { equipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { availableAp } from '../ap.js?v=step9-save-1';
 import { baseStat, STAT_LABEL } from '../character.js?v=battle-step3-1';
@@ -13,7 +13,7 @@ import { seededRng } from '../dungeon.js?v=town-step5-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, skillWeaponBlock } from '../growth.js?v=battle-step3-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=town-step5-1';
-import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=material-icons-a-1';
+import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=material-detail-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=town-step5-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=town-step5-1';

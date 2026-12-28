@@ -1,0 +1,790 @@
+{
+  "columns": 10,
+  "rows": 9,
+  "pixelSha256": "4c2f0e6fefc1e3e340b5ae312d3b5de0608c8c258a7939ec9f783b749347e89c",
+  "cells": [
+    {
+      "key": "equipment-magic-stone",
+      "approvedId": "equipment_stone_general",
+      "materialIds": [],
+      "pixelSha256": "28275027e311386937a38aacc74fbdc0540de31d4f2577fe1dc729dbf8e53f1e"
+    },
+    {
+      "key": "imprint-stone",
+      "approvedId": null,
+      "materialIds": [],
+      "pixelSha256": "ca3218c026c7e103842f176b69c32c06ed52bb7d98900009e0263eef718c9e4d"
+    },
+    {
+      "key": "adventure-jewel",
+      "approvedId": null,
+      "materialIds": [],
+      "pixelSha256": "c9fa00135db407d0c9e8a41111e708ebb59277cba711a2ddc085e77be152f93e"
+    },
+    {
+      "key": "star-luck-crystal",
+      "approvedId": null,
+      "materialIds": [],
+      "pixelSha256": "eba85922f5edfb1a1514cb224fbeef4cc467ab2f01ed1aca8aff506921a1a3cb"
+    },
+    {
+      "key": "enhancement-stone",
+      "approvedId": null,
+      "materialIds": [
+        "enhancement_stone_star_1",
+        "enhancement_stone_star_2",
+        "enhancement_stone_star_3",
+        "enhancement_stone_star_4",
+        "enhancement_stone_star_5",
+        "enhancement_stone_star_6",
+        "enhancement_stone_star_7",
+        "enhancement_stone_star_8",
+        "enhancement_stone_star_9",
+        "enhancement_stone_star_10",
+        "enhancement_stone_star_11",
+        "enhancement_stone_star_12"
+      ],
+      "pixelSha256": "2f4232ff9f6c1dbd7a6574d3f7d5a1b48dad4d5828b74cc397915be7fc1d9b65"
+    },
+    {
+      "key": "equipment_stone_sword",
+      "approvedId": "equipment_stone_sword",
+      "materialIds": [
+        "equipment_stone_sword"
+      ],
+      "pixelSha256": "a3530c12515b0ae9ecf331ced2ba697660f7e1a707f3be5aad398d60220991db"
+    },
+    {
+      "key": "equipment_stone_greatsword",
+      "approvedId": "equipment_stone_greatsword",
+      "materialIds": [
+        "equipment_stone_greatsword"
+      ],
+      "pixelSha256": "534fb6e8ddc6d3e27a25839c0af46410185882705fed151fca08a073864aee68"
+    },
+    {
+      "key": "equipment_stone_katana",
+      "approvedId": "equipment_stone_katana",
+      "materialIds": [
+        "equipment_stone_katana"
+      ],
+      "pixelSha256": "400f333aa82f0dedf3c05dbb09308427806baaf4b2b78b2ada82296368302bce"
+    },
+    {
+      "key": "equipment_stone_dagger",
+      "approvedId": "equipment_stone_dagger",
+      "materialIds": [
+        "equipment_stone_dagger"
+      ],
+      "pixelSha256": "f69ecbe965136f44ff4ab103c1e05945279a2a66e39404a2969a730f4ea8ef0f"
+    },
+    {
+      "key": "equipment_stone_axe",
+      "approvedId": "equipment_stone_axe",
+      "materialIds": [
+        "equipment_stone_axe"
+      ],
+      "pixelSha256": "1aa57795abaa0723aca66bd5d4857ae56cca0d1d4859fe0215ba8b7fd5135376"
+    },
+    {
+      "key": "equipment_stone_spear",
+      "approvedId": "equipment_stone_spear",
+      "materialIds": [
+        "equipment_stone_spear"
+      ],
+      "pixelSha256": "7fc9f46af173a3d95f9f4b954bf4f4d73e758346ad7f64000e951c5cd85f49fe"
+    },
+    {
+      "key": "equipment_stone_bow",
+      "approvedId": "equipment_stone_bow",
+      "materialIds": [
+        "equipment_stone_bow"
+      ],
+      "pixelSha256": "b2b5d7443c5d1b8a297b104997785caf7dcf746e345bc4cf9a9f896c4b2753d6"
+    },
+    {
+      "key": "equipment_stone_hammer",
+      "approvedId": "equipment_stone_hammer",
+      "materialIds": [
+        "equipment_stone_hammer"
+      ],
+      "pixelSha256": "2f2c0e3efb2dded9bf090bf95cbbbb51e773455c3d9bace46731b9343863d48e"
+    },
+    {
+      "key": "equipment_stone_fist",
+      "approvedId": "equipment_stone_fist",
+      "materialIds": [
+        "equipment_stone_fist"
+      ],
+      "pixelSha256": "a98b83353cb6d727d25fb14582c320ec25b7a32e15ff7e375ba4a7642425af40"
+    },
+    {
+      "key": "equipment_stone_staff",
+      "approvedId": "equipment_stone_staff",
+      "materialIds": [
+        "equipment_stone_staff"
+      ],
+      "pixelSha256": "d7d20d1e77fb4d8725e9822a5b9be40e09b63ccfdc7611abf66dc28a9cf389e1"
+    },
+    {
+      "key": "equipment_stone_tome",
+      "approvedId": "equipment_stone_tome",
+      "materialIds": [
+        "equipment_stone_tome"
+      ],
+      "pixelSha256": "8be57fc5066729a1dd8e6c760e88b289caca2ab9ae98ab8c05b18da0326c45bd"
+    },
+    {
+      "key": "equipment_stone_instrument",
+      "approvedId": "equipment_stone_instrument",
+      "materialIds": [
+        "equipment_stone_instrument"
+      ],
+      "pixelSha256": "b2217ff3d3d99b2bd2d4e5c37ef9d5783309ba5b69d76469c04eb31921ef8f2f"
+    },
+    {
+      "key": "equipment_stone_gun",
+      "approvedId": "equipment_stone_gun",
+      "materialIds": [
+        "equipment_stone_gun"
+      ],
+      "pixelSha256": "a0253c561c4951a96732810185554b240c76a47f9ad049a3cb023579f1a0fe53"
+    },
+    {
+      "key": "equipment_stone_whip",
+      "approvedId": "equipment_stone_whip",
+      "materialIds": [
+        "equipment_stone_whip"
+      ],
+      "pixelSha256": "f9c543e5ac24597f2d0b1570ed02397fb6efa50c598a06a9ef3b8bce58332e8b"
+    },
+    {
+      "key": "equipment_stone_scythe",
+      "approvedId": "equipment_stone_scythe",
+      "materialIds": [
+        "equipment_stone_scythe"
+      ],
+      "pixelSha256": "741ccca390551e6fefe627504e4b27191aeb12bd709608646d21961ede5e3c23"
+    },
+    {
+      "key": "equipment_stone_fan",
+      "approvedId": "equipment_stone_fan",
+      "materialIds": [
+        "equipment_stone_fan"
+      ],
+      "pixelSha256": "a8a27f203e9c6b7f5941edea3c7e9cc14255a26f76725fd78110459cdcdeda14"
+    },
+    {
+      "key": "equipment_stone_light",
+      "approvedId": "equipment_stone_light",
+      "materialIds": [
+        "equipment_stone_light"
+      ],
+      "pixelSha256": "a0a90ef7f32eefacbedfb6aa3a5f289851b4068482aa6281b542360d7ae91c62"
+    },
+    {
+      "key": "equipment_stone_medium",
+      "approvedId": "equipment_stone_medium",
+      "materialIds": [
+        "equipment_stone_medium"
+      ],
+      "pixelSha256": "51844653ee304c8e96ef1f3ee749f3c97a0e85442295c2499f23e232fe0f4184"
+    },
+    {
+      "key": "equipment_stone_heavy",
+      "approvedId": "equipment_stone_heavy",
+      "materialIds": [
+        "equipment_stone_heavy"
+      ],
+      "pixelSha256": "a59bd9d9c5cd864e810ab3fc295d763ed05eabcdcc41ecd31099ae56ba5ee599"
+    },
+    {
+      "key": "equipment_stone_small_shield",
+      "approvedId": "equipment_stone_small_shield",
+      "materialIds": [
+        "equipment_stone_small_shield"
+      ],
+      "pixelSha256": "23fdd83da4999dfb327d29cc8646ea57ac0b1a9ae6e6214fe7910035cc2e5a38"
+    },
+    {
+      "key": "equipment_stone_shield",
+      "approvedId": "equipment_stone_shield",
+      "materialIds": [
+        "equipment_stone_shield"
+      ],
+      "pixelSha256": "dca95cf992e824f12153b2040747c851bc41cf019df42d2602f8e3391efd7453"
+    },
+    {
+      "key": "equipment_stone_great_shield",
+      "approvedId": "equipment_stone_great_shield",
+      "materialIds": [
+        "equipment_stone_great_shield"
+      ],
+      "pixelSha256": "0c0301f9818a0a06c85ff707dd4c8cd1173f37f3b11fcedb471989971aad8b2e"
+    },
+    {
+      "key": "equipment_stone_cloak",
+      "approvedId": "equipment_stone_cloak",
+      "materialIds": [
+        "equipment_stone_cloak"
+      ],
+      "pixelSha256": "6233117ef6664c643d0d25e190de5ae0fa2d9bd8c9122e2d32149d016c304782"
+    },
+    {
+      "key": "equipment_stone_ring",
+      "approvedId": "equipment_stone_ring",
+      "materialIds": [
+        "equipment_stone_ring"
+      ],
+      "pixelSha256": "a86d8694e80d7bd7191c7c3405e43d2d387893d3004bdba00291abd9cd810b37"
+    },
+    {
+      "key": "equipment_stone_bracelet",
+      "approvedId": "equipment_stone_bracelet",
+      "materialIds": [
+        "equipment_stone_bracelet"
+      ],
+      "pixelSha256": "59ea4ac1dbb4f1ab1d174319264cc1bae2cba5dc3115e24a4fcbb29591e82428"
+    },
+    {
+      "key": "equipment_stone_necklace",
+      "approvedId": "equipment_stone_necklace",
+      "materialIds": [
+        "equipment_stone_necklace"
+      ],
+      "pixelSha256": "cc6f52e61db19573241d3fbdfa572b8705d5c8d1a72138b1a7b88204a9982970"
+    },
+    {
+      "key": "equipment_stone_charm",
+      "approvedId": "equipment_stone_charm",
+      "materialIds": [
+        "equipment_stone_charm"
+      ],
+      "pixelSha256": "305b67d9d1edf610aac931b0b07ab2594a7f1fed7b726755c1ff59560b97f329"
+    },
+    {
+      "key": "imprint_stone_warrior",
+      "approvedId": "imprint_stone_warrior",
+      "materialIds": [
+        "imprint_stone_warrior_low",
+        "imprint_stone_warrior_mid",
+        "imprint_stone_warrior_high"
+      ],
+      "pixelSha256": "bcedb55cf57d786a38e4b637d7bca51482e45159cbbe6fbc70e1d66b7bab616a"
+    },
+    {
+      "key": "imprint_stone_spell",
+      "approvedId": "imprint_stone_spell",
+      "materialIds": [
+        "imprint_stone_spell_low",
+        "imprint_stone_spell_mid",
+        "imprint_stone_spell_high"
+      ],
+      "pixelSha256": "af9371ab36012be38d3e03abcf3f2ea8a361bb992d46942e51e7b2a6673be50c"
+    },
+    {
+      "key": "imprint_stone_curse",
+      "approvedId": "imprint_stone_curse",
+      "materialIds": [
+        "imprint_stone_curse_low",
+        "imprint_stone_curse_mid",
+        "imprint_stone_curse_high"
+      ],
+      "pixelSha256": "e821021fca2ddc504ff67af4df0ac3a3abfa3666518e021536d9086e5e63dbcb"
+    },
+    {
+      "key": "imprint_stone_guard",
+      "approvedId": "imprint_stone_guard",
+      "materialIds": [
+        "imprint_stone_guard_low",
+        "imprint_stone_guard_mid",
+        "imprint_stone_guard_high"
+      ],
+      "pixelSha256": "622db690cd8efb5f91406675fc79531b3a69507c8fe210b155043e0af77c16f6"
+    },
+    {
+      "key": "imprint_stone_bless",
+      "approvedId": "imprint_stone_bless",
+      "materialIds": [
+        "imprint_stone_bless_low",
+        "imprint_stone_bless_mid",
+        "imprint_stone_bless_high"
+      ],
+      "pixelSha256": "607aea0654de0f5ac2387e9ace0e467005f84c5d612993149856c858a222b9a0"
+    },
+    {
+      "key": "imprint_stone_element_slash",
+      "approvedId": "imprint_stone_element_slash",
+      "materialIds": [
+        "imprint_stone_element_slash_low",
+        "imprint_stone_element_slash_mid",
+        "imprint_stone_element_slash_high"
+      ],
+      "pixelSha256": "d477a2ea9e0555cc42e0b4e968bdd141aab89acdcb613aaa06aa7a036f5a9571"
+    },
+    {
+      "key": "imprint_stone_element_pierce",
+      "approvedId": "imprint_stone_element_pierce",
+      "materialIds": [
+        "imprint_stone_element_pierce_low",
+        "imprint_stone_element_pierce_mid",
+        "imprint_stone_element_pierce_high"
+      ],
+      "pixelSha256": "235b31c8fb7acde77f14c659dac264e7d46231fc9b2cb18cba32c2305f8e79ba"
+    },
+    {
+      "key": "imprint_stone_element_blunt",
+      "approvedId": "imprint_stone_element_blunt",
+      "materialIds": [
+        "imprint_stone_element_blunt_low",
+        "imprint_stone_element_blunt_mid",
+        "imprint_stone_element_blunt_high"
+      ],
+      "pixelSha256": "ecb87fa967f9947972fdb5300eac92e25a968bbb9233ab0091ad4697b713eab0"
+    },
+    {
+      "key": "imprint_stone_element_fire",
+      "approvedId": "imprint_stone_element_fire",
+      "materialIds": [
+        "imprint_stone_element_fire_low",
+        "imprint_stone_element_fire_mid",
+        "imprint_stone_element_fire_high"
+      ],
+      "pixelSha256": "7ed37b574747ed1fc5dd87e77605c31dbacf73801f6fa566556741a646248026"
+    },
+    {
+      "key": "imprint_stone_element_ice",
+      "approvedId": "imprint_stone_element_ice",
+      "materialIds": [
+        "imprint_stone_element_ice_low",
+        "imprint_stone_element_ice_mid",
+        "imprint_stone_element_ice_high"
+      ],
+      "pixelSha256": "59dc6c0c4782d233009837da3c81229c4557ac4cd0fd0d862157c896a4b0988f"
+    },
+    {
+      "key": "imprint_stone_element_wind",
+      "approvedId": "imprint_stone_element_wind",
+      "materialIds": [
+        "imprint_stone_element_wind_low",
+        "imprint_stone_element_wind_mid",
+        "imprint_stone_element_wind_high"
+      ],
+      "pixelSha256": "53651317314297195b8b58e2a3a36f24b23871fadccce30ae31f4920986695c6"
+    },
+    {
+      "key": "imprint_stone_element_earth",
+      "approvedId": "imprint_stone_element_earth",
+      "materialIds": [
+        "imprint_stone_element_earth_low",
+        "imprint_stone_element_earth_mid",
+        "imprint_stone_element_earth_high"
+      ],
+      "pixelSha256": "2dddf727c40e81927d7b1884fef3f195a86c266d1dad742281c0248f6ae903d4"
+    },
+    {
+      "key": "imprint_stone_element_thunder",
+      "approvedId": "imprint_stone_element_thunder",
+      "materialIds": [
+        "imprint_stone_element_thunder_low",
+        "imprint_stone_element_thunder_mid",
+        "imprint_stone_element_thunder_high"
+      ],
+      "pixelSha256": "415dc85a156f51330505ff5029ba67b2c491fa8cf9a961b72a8f6479fc827f81"
+    },
+    {
+      "key": "imprint_stone_element_water",
+      "approvedId": "imprint_stone_element_water",
+      "materialIds": [
+        "imprint_stone_element_water_low",
+        "imprint_stone_element_water_mid",
+        "imprint_stone_element_water_high"
+      ],
+      "pixelSha256": "48e6a0f8ec2bbb09b8fbbde0857e8cdf3c623a543de3d09f15f6aafe09ed1042"
+    },
+    {
+      "key": "imprint_stone_element_light",
+      "approvedId": "imprint_stone_element_light",
+      "materialIds": [
+        "imprint_stone_element_light_low",
+        "imprint_stone_element_light_mid",
+        "imprint_stone_element_light_high"
+      ],
+      "pixelSha256": "de66b9a30ea1ec21fec98cd0d5d04156ba93b5f08e93d1fa11259829d8fbc8cd"
+    },
+    {
+      "key": "imprint_stone_element_dark",
+      "approvedId": "imprint_stone_element_dark",
+      "materialIds": [
+        "imprint_stone_element_dark_low",
+        "imprint_stone_element_dark_mid",
+        "imprint_stone_element_dark_high"
+      ],
+      "pixelSha256": "042e45362458243d01a66d5f254a73850daec3ed3c3bc03f2aca58f1a5203c7f"
+    },
+    {
+      "key": "imprint_stone_race_amorphous",
+      "approvedId": "imprint_stone_race_amorphous",
+      "materialIds": [
+        "imprint_stone_race_amorphous_low",
+        "imprint_stone_race_amorphous_mid",
+        "imprint_stone_race_amorphous_high"
+      ],
+      "pixelSha256": "0e37c233b8290b60bb9b47576616d82b2a2d18fc4701ce5539e4ce7f7989cae4"
+    },
+    {
+      "key": "imprint_stone_race_beast",
+      "approvedId": "imprint_stone_race_beast",
+      "materialIds": [
+        "imprint_stone_race_beast_low",
+        "imprint_stone_race_beast_mid",
+        "imprint_stone_race_beast_high"
+      ],
+      "pixelSha256": "703a80763ec0692bfc355724592f6f46bcfd62a8f37fc5d4ff0566cacbeb41fe"
+    },
+    {
+      "key": "imprint_stone_race_humanoid",
+      "approvedId": "imprint_stone_race_humanoid",
+      "materialIds": [
+        "imprint_stone_race_humanoid_low",
+        "imprint_stone_race_humanoid_mid",
+        "imprint_stone_race_humanoid_high"
+      ],
+      "pixelSha256": "d48577624efd50bc23d12d2c3890e937c9b38b910e3c648ea067bfa422dd7d70"
+    },
+    {
+      "key": "imprint_stone_race_bird",
+      "approvedId": "imprint_stone_race_bird",
+      "materialIds": [
+        "imprint_stone_race_bird_low",
+        "imprint_stone_race_bird_mid",
+        "imprint_stone_race_bird_high"
+      ],
+      "pixelSha256": "4b9a09350f8a2bfe7f138b0fa7d1cb15d5d660fea6e4b443358c4a7838aea01e"
+    },
+    {
+      "key": "imprint_stone_race_insect",
+      "approvedId": "imprint_stone_race_insect",
+      "materialIds": [
+        "imprint_stone_race_insect_low",
+        "imprint_stone_race_insect_mid",
+        "imprint_stone_race_insect_high"
+      ],
+      "pixelSha256": "9cff744ab6f77bfa4f60de3fa2c596edc21526ca950970fbee966d3bfb4ba2f0"
+    },
+    {
+      "key": "imprint_stone_race_spirit",
+      "approvedId": "imprint_stone_race_spirit",
+      "materialIds": [
+        "imprint_stone_race_spirit_low",
+        "imprint_stone_race_spirit_mid",
+        "imprint_stone_race_spirit_high"
+      ],
+      "pixelSha256": "ea00e81bfa61938887c05fceb3d8d6162f4ea65edd3cdaca491baee67cf106aa"
+    },
+    {
+      "key": "imprint_stone_race_plant",
+      "approvedId": "imprint_stone_race_plant",
+      "materialIds": [
+        "imprint_stone_race_plant_low",
+        "imprint_stone_race_plant_mid",
+        "imprint_stone_race_plant_high"
+      ],
+      "pixelSha256": "4c9c4df30b0b74ba7860cf3f6934700045b4fe69415b24a4c7d1f247723b1207"
+    },
+    {
+      "key": "imprint_stone_race_undead",
+      "approvedId": "imprint_stone_race_undead",
+      "materialIds": [
+        "imprint_stone_race_undead_low",
+        "imprint_stone_race_undead_mid",
+        "imprint_stone_race_undead_high"
+      ],
+      "pixelSha256": "24cabc3852add02e6278093bf7b78b168b74ccfc1102558c11d669aa319457c2"
+    },
+    {
+      "key": "imprint_stone_race_golem",
+      "approvedId": "imprint_stone_race_golem",
+      "materialIds": [
+        "imprint_stone_race_golem_low",
+        "imprint_stone_race_golem_mid",
+        "imprint_stone_race_golem_high"
+      ],
+      "pixelSha256": "3907eda12c1e3eecc54477916b07c0514f917a78e1f07023655380b17fbc6908"
+    },
+    {
+      "key": "imprint_stone_race_ghost",
+      "approvedId": "imprint_stone_race_ghost",
+      "materialIds": [
+        "imprint_stone_race_ghost_low",
+        "imprint_stone_race_ghost_mid",
+        "imprint_stone_race_ghost_high"
+      ],
+      "pixelSha256": "1504e105e9d19e56d0770f61bac4629afc7adaf8a98dba15c5a9b5876bcba124"
+    },
+    {
+      "key": "imprint_stone_race_giant",
+      "approvedId": "imprint_stone_race_giant",
+      "materialIds": [
+        "imprint_stone_race_giant_low",
+        "imprint_stone_race_giant_mid",
+        "imprint_stone_race_giant_high"
+      ],
+      "pixelSha256": "6d51c0440d0d83e84f0e43f738bfab64eadc91469f7c436ec132a58984fdb184"
+    },
+    {
+      "key": "imprint_stone_race_aquatic",
+      "approvedId": "imprint_stone_race_aquatic",
+      "materialIds": [
+        "imprint_stone_race_aquatic_low",
+        "imprint_stone_race_aquatic_mid",
+        "imprint_stone_race_aquatic_high"
+      ],
+      "pixelSha256": "8b43a11af86daeede36b77c73c0e70be7064d4779b9d7aab6eb45d94fc1dd469"
+    },
+    {
+      "key": "imprint_stone_race_demon",
+      "approvedId": "imprint_stone_race_demon",
+      "materialIds": [
+        "imprint_stone_race_demon_low",
+        "imprint_stone_race_demon_mid",
+        "imprint_stone_race_demon_high"
+      ],
+      "pixelSha256": "97ee92e0675756e0a40d4e634b57de872dbe94e37cad59830b1ec0c706ecd5f3"
+    },
+    {
+      "key": "imprint_stone_race_machine",
+      "approvedId": "imprint_stone_race_machine",
+      "materialIds": [
+        "imprint_stone_race_machine_low",
+        "imprint_stone_race_machine_mid",
+        "imprint_stone_race_machine_high"
+      ],
+      "pixelSha256": "aa80559a257756881901ba302667e009b400814e7ec1929fa13704bbbf2a75c7"
+    },
+    {
+      "key": "imprint_stone_race_fairy",
+      "approvedId": "imprint_stone_race_fairy",
+      "materialIds": [
+        "imprint_stone_race_fairy_low",
+        "imprint_stone_race_fairy_mid",
+        "imprint_stone_race_fairy_high"
+      ],
+      "pixelSha256": "deae7bb38bd1fb2326b1ffa7afc5c52f8c92747cb1769589be25c0917810c9e3"
+    },
+    {
+      "key": "imprint_stone_race_dragon",
+      "approvedId": "imprint_stone_race_dragon",
+      "materialIds": [
+        "imprint_stone_race_dragon_low",
+        "imprint_stone_race_dragon_mid",
+        "imprint_stone_race_dragon_high"
+      ],
+      "pixelSha256": "3381d693218cd3d68cf59c73df30d5b1a0a208b52f2ed630a904667b49d829e9"
+    },
+    {
+      "key": "imprint_stone_race_aberration",
+      "approvedId": "imprint_stone_race_aberration",
+      "materialIds": [
+        "imprint_stone_race_aberration_low",
+        "imprint_stone_race_aberration_mid",
+        "imprint_stone_race_aberration_high"
+      ],
+      "pixelSha256": "c1728ad9c80ac8bf70452a0eee04c4a49986fd919bea953f724cc8367ef3e87e"
+    },
+    {
+      "key": "imprint_stone_race_divine_beast",
+      "approvedId": "imprint_stone_race_divine_beast",
+      "materialIds": [
+        "imprint_stone_race_divine_beast_low",
+        "imprint_stone_race_divine_beast_mid",
+        "imprint_stone_race_divine_beast_high"
+      ],
+      "pixelSha256": "f64c2d4737ad81c1ab1d415d7f438107fb08b5f5a200340c49cadd5983ea3085"
+    },
+    {
+      "key": "adventure_jewel_off_physical",
+      "approvedId": "adventure_jewel_off_physical",
+      "materialIds": [
+        "adventure_jewel_off_physical"
+      ],
+      "pixelSha256": "18a93a676f0e2b7d0be1279cce539df9d45a144b40269b344b1b751fcf86a851"
+    },
+    {
+      "key": "adventure_jewel_off_magic",
+      "approvedId": "adventure_jewel_off_magic",
+      "materialIds": [
+        "adventure_jewel_off_magic"
+      ],
+      "pixelSha256": "47d7c090d2007e9b343f4d7aa650a4f0056d10e42fac78ce6e4c0969b4708817"
+    },
+    {
+      "key": "adventure_jewel_off_weakness",
+      "approvedId": "adventure_jewel_off_weakness",
+      "materialIds": [
+        "adventure_jewel_off_weakness"
+      ],
+      "pixelSha256": "38e7acbf3c6f9751ee005bd3d0a27140ebe095a6bdbb0d57adab6f4d84a85ba7"
+    },
+    {
+      "key": "adventure_jewel_ward_slash",
+      "approvedId": "adventure_jewel_ward_slash",
+      "materialIds": [
+        "adventure_jewel_ward_slash"
+      ],
+      "pixelSha256": "f808cc6b267284831159573f7732fb136cf2c0192147a06b1fe7fbc874ee12df"
+    },
+    {
+      "key": "adventure_jewel_ward_pierce",
+      "approvedId": "adventure_jewel_ward_pierce",
+      "materialIds": [
+        "adventure_jewel_ward_pierce"
+      ],
+      "pixelSha256": "12691fafa1704f9c2cd7e43d77ef51c3ab40a3a0808f9f2ae8b7b710e41e700d"
+    },
+    {
+      "key": "adventure_jewel_ward_blunt",
+      "approvedId": "adventure_jewel_ward_blunt",
+      "materialIds": [
+        "adventure_jewel_ward_blunt"
+      ],
+      "pixelSha256": "4c48c0c5e93b6283f4340db809fbc99a60293728e80f4078e145051046c1cf9e"
+    },
+    {
+      "key": "adventure_jewel_ward_fire",
+      "approvedId": "adventure_jewel_ward_fire",
+      "materialIds": [
+        "adventure_jewel_ward_fire"
+      ],
+      "pixelSha256": "e6f92151304a2947bb4192bdc5e21847491328b5fdbd3dd1918505ea60e51c66"
+    },
+    {
+      "key": "adventure_jewel_ward_ice",
+      "approvedId": "adventure_jewel_ward_ice",
+      "materialIds": [
+        "adventure_jewel_ward_ice"
+      ],
+      "pixelSha256": "02fc269cbb4967bb8eb9eb4fb490010a4b47e41c8aa9cf9bf02e27eb9ee8eb12"
+    },
+    {
+      "key": "adventure_jewel_ward_wind",
+      "approvedId": "adventure_jewel_ward_wind",
+      "materialIds": [
+        "adventure_jewel_ward_wind"
+      ],
+      "pixelSha256": "c8f284ab6b9c60f5c86da49330bdc4de74cbfaf134edb03f9db4b8fab5ab3479"
+    },
+    {
+      "key": "adventure_jewel_ward_earth",
+      "approvedId": "adventure_jewel_ward_earth",
+      "materialIds": [
+        "adventure_jewel_ward_earth"
+      ],
+      "pixelSha256": "ee27f9e7f628053e32b6f64d0614a4c4f47d90982ddcf9691645eb8aaae57c0c"
+    },
+    {
+      "key": "adventure_jewel_ward_thunder",
+      "approvedId": "adventure_jewel_ward_thunder",
+      "materialIds": [
+        "adventure_jewel_ward_thunder"
+      ],
+      "pixelSha256": "35cc86716fc86d4dbe37f1646bcf8a567255c3edf80e243bcd9f695491c4a22e"
+    },
+    {
+      "key": "adventure_jewel_ward_water",
+      "approvedId": "adventure_jewel_ward_water",
+      "materialIds": [
+        "adventure_jewel_ward_water"
+      ],
+      "pixelSha256": "616ff572c9178cb60d0e2852db718e3340e2cbe1bed645f6d8da75dd9e298c1d"
+    },
+    {
+      "key": "adventure_jewel_ward_light",
+      "approvedId": "adventure_jewel_ward_light",
+      "materialIds": [
+        "adventure_jewel_ward_light"
+      ],
+      "pixelSha256": "9bed1711f0273d1e376128ebfd0209d5650dd93a2dcdd1da1b2f9375348b779d"
+    },
+    {
+      "key": "adventure_jewel_ward_dark",
+      "approvedId": "adventure_jewel_ward_dark",
+      "materialIds": [
+        "adventure_jewel_ward_dark"
+      ],
+      "pixelSha256": "abeee5e01f10704e80ba626897d6f4dad4b2e30c7ad323c55033cdf75017444c"
+    },
+    {
+      "key": "adventure_jewel_ward_none",
+      "approvedId": "adventure_jewel_ward_none",
+      "materialIds": [
+        "adventure_jewel_ward_none"
+      ],
+      "pixelSha256": "f4bed956b95f7aee3c2a2fcc20c9c04a9cda09bbf8d59d73a459d837becb3632"
+    },
+    {
+      "key": "adventure_jewel_status_dot",
+      "approvedId": "adventure_jewel_status_dot",
+      "materialIds": [
+        "adventure_jewel_status_dot"
+      ],
+      "pixelSha256": "219ac9f7dabdca4d60571d89df8cdfff402da0b5ce8f26c4673fa4e41dbbdbc5"
+    },
+    {
+      "key": "adventure_jewel_status_lock",
+      "approvedId": "adventure_jewel_status_lock",
+      "materialIds": [
+        "adventure_jewel_status_lock"
+      ],
+      "pixelSha256": "c4eea82ddce27c094cd06bfa0f4b1934c54e526133907cb75b523036463417f8"
+    },
+    {
+      "key": "adventure_jewel_status_limit",
+      "approvedId": "adventure_jewel_status_limit",
+      "materialIds": [
+        "adventure_jewel_status_limit"
+      ],
+      "pixelSha256": "b57da31662497bec79fa8d5072886028707ca045e29d1498952b62056c947d38"
+    },
+    {
+      "key": "adventure_jewel_status_weak",
+      "approvedId": "adventure_jewel_status_weak",
+      "materialIds": [
+        "adventure_jewel_status_weak"
+      ],
+      "pixelSha256": "7eac1d746ff97e4d70f5d81ff4ea2bd40b98e1760330d6c52c3c8b76ec855f92"
+    },
+    {
+      "key": "adventure_jewel_bounty",
+      "approvedId": "adventure_jewel_bounty",
+      "materialIds": [
+        "adventure_jewel_bounty"
+      ],
+      "pixelSha256": "b95ae538aafdd91b54e512810fb53cee8bd3d270a0223dd1eb989d927757be6e"
+    },
+    {
+      "key": "star_luck_low",
+      "approvedId": "star_luck_low",
+      "materialIds": [
+        "star_luck_low"
+      ],
+      "pixelSha256": "a8c6e679d76e98c5785c43af1a62977d910d4903426fc71b53b244f155217094"
+    },
+    {
+      "key": "star_luck_mid",
+      "approvedId": "star_luck_mid",
+      "materialIds": [
+        "star_luck_mid"
+      ],
+      "pixelSha256": "5d7061ec9d4805c292c69e71f57e2d88b3c6ecf769342be373be38f4fd1f6284"
+    },
+    {
+      "key": "star_luck_high",
+      "approvedId": "star_luck_high",
+      "materialIds": [
+        "star_luck_high"
+      ],
+      "pixelSha256": "d0e2f686e5cb024ea1bbfb67bd297cb4f0071307e6c0e88a872aab059803d28c"
+    }
+  ]
+}

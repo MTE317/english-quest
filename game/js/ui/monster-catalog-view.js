@@ -1,10 +1,12 @@
+import { stoneV3Active, luckStone } from '../adventure-stones-v3.js';
+import { materialIcon } from './item-icons.js?v=material-detail-1';
 import { makeRare } from '../rare-species.js';
 import { rareRewards, crystalRows } from '../rare-rewards.js?v=battle-step3-1';
 import { essenceConversionTarget } from '../essences.js?v=gear12-1';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
-import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=battle-step3-1';
+import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=material-detail-1';
 import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=town-step5-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
 import { expeditionBattleAp } from '../battle.js?v=battle-step3-1';
@@ -49,8 +51,8 @@ const section=(label,...children)=>el('section',{class:'catalog-section'},el('h3
 const note=value=>el('p',{class:'small muted catalog-note'},value);
 const rate=value=>value==null?'—':(Math.round(value*1000)/10)+'%';
 const pairs=items=>el('dl',{class:'catalog-pairs'},items.map(([label,value])=>el('div',{},el('dt',{},label),el('dd',{},value))));
-const dropRows=items=>items.length?el('ul',{class:'catalog-drop-list'},items.map(({name,detail,chance})=>
-  el('li',{},el('span',{},name,detail?el('small',{class:'muted'},detail):null),el('strong',{},rate(chance))))):note('なし');
+const dropRows=items=>items.length?el('ul',{class:'catalog-drop-list'},items.map(({name,detail,chance,id})=>
+  el('li',{},el('span',{},id?materialIcon(id):null,name,detail?el('small',{class:'muted'},detail):null),el('strong',{},rate(chance))))):note('なし');
 function actionRows(data,skills) {
   return skills.length?el('ul',{class:'catalog-action-list'},skills.map(skill=>{
     const a=catalogAction(data,skill);
@@ -73,7 +75,7 @@ function rareDetail(data,game,monster,dungeonId) {
     if (e?.monsterId!==id) return [];
     const {weights,ap}=rareRewards(e.star);
     const prize=e.rare.reward==='ap' ? note('対象の仲間ごとに ＋'+ap+' AP') :
-      e.rare.reward==='crystal' ? [note('独立に2回抽選（重複あり）'),dropRows(crystalRows(data,e.star))] :
+      e.rare.reward==='crystal' ? [note('独立に2回抽選（重複あり）'),dropRows(crystalRows(data,e.star).map((row,i)=>({...row,id:stoneV3Active(data)?luckStone(i):undefined})))] :
       [note('同★の共通装備を3点。各枠エピック以上。'),
         dropRows(['エピック','レジェンダリー','アーティファクト','オリジン']
           .map((name,i)=>({name,chance:weights[i+3]/100})))];
@@ -159,7 +161,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
     const refresh=data.balance?.loot_refresh?.active===true;
     const loot=known.drops&&!refresh?monsterLootSummary(data,monster,dungeonId):null;
     const rr=dropInfo?.rewards?.find(r=>r.star===site?.star);
-    const materialRows=(rr?.materials??loot?.materials??[]).map(m=>({name:data.materials.get(m.id)?.name??m.id,
+    const materialRows=(rr?.materials??loot?.materials??[]).map(m=>({id:m.id,name:data.materials.get(m.id)?.name??m.id,
       detail:m.max>1?'×'+(m.min===m.max?m.min:m.min+'〜'+m.max):null,chance:m.chance}));
     const namedRows=(rr?.named??[]).map(n=>({name:n.name,detail:rr.rareMinimum?'レア以上':null,chance:n.rate}));
     if(loot)for(const id of loot.unique??[])if(data.equipment.has(id))namedRows.push({name:data.equipment.get(id).name});

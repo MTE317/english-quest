@@ -11,20 +11,110 @@ export const ITEM_SPRITES = Object.freeze([
   'material','essence','stone','powder','revive',
 ]);
 const atlas = new URL('../../art/items/item-icons.png?v=item-pixel-2', import.meta.url);
-// Approved design A: five shared 32×32 material sprites in a separate 160×32 atlas.
-// All material subtypes and grades share their category's illustration.
+// 85 approved detailed sprites and four retained category/enhancement sprites.
+// Row-major order; see art/items/material-icons-manifest.json for source pixel hashes.
+export const MATERIAL_ATLAS_COLUMNS = 10;
 export const MATERIAL_SPRITES = Object.freeze([
-  'equipment-magic-stone','imprint-stone','adventure-jewel','star-luck-crystal','enhancement-stone',
+  'equipment-magic-stone',
+  'imprint-stone',
+  'adventure-jewel',
+  'star-luck-crystal',
+  'enhancement-stone',
+  'equipment_stone_sword',
+  'equipment_stone_greatsword',
+  'equipment_stone_katana',
+  'equipment_stone_dagger',
+  'equipment_stone_axe',
+  'equipment_stone_spear',
+  'equipment_stone_bow',
+  'equipment_stone_hammer',
+  'equipment_stone_fist',
+  'equipment_stone_staff',
+  'equipment_stone_tome',
+  'equipment_stone_instrument',
+  'equipment_stone_gun',
+  'equipment_stone_whip',
+  'equipment_stone_scythe',
+  'equipment_stone_fan',
+  'equipment_stone_light',
+  'equipment_stone_medium',
+  'equipment_stone_heavy',
+  'equipment_stone_small_shield',
+  'equipment_stone_shield',
+  'equipment_stone_great_shield',
+  'equipment_stone_cloak',
+  'equipment_stone_ring',
+  'equipment_stone_bracelet',
+  'equipment_stone_necklace',
+  'equipment_stone_charm',
+  'imprint_stone_warrior',
+  'imprint_stone_spell',
+  'imprint_stone_curse',
+  'imprint_stone_guard',
+  'imprint_stone_bless',
+  'imprint_stone_element_slash',
+  'imprint_stone_element_pierce',
+  'imprint_stone_element_blunt',
+  'imprint_stone_element_fire',
+  'imprint_stone_element_ice',
+  'imprint_stone_element_wind',
+  'imprint_stone_element_earth',
+  'imprint_stone_element_thunder',
+  'imprint_stone_element_water',
+  'imprint_stone_element_light',
+  'imprint_stone_element_dark',
+  'imprint_stone_race_amorphous',
+  'imprint_stone_race_beast',
+  'imprint_stone_race_humanoid',
+  'imprint_stone_race_bird',
+  'imprint_stone_race_insect',
+  'imprint_stone_race_spirit',
+  'imprint_stone_race_plant',
+  'imprint_stone_race_undead',
+  'imprint_stone_race_golem',
+  'imprint_stone_race_ghost',
+  'imprint_stone_race_giant',
+  'imprint_stone_race_aquatic',
+  'imprint_stone_race_demon',
+  'imprint_stone_race_machine',
+  'imprint_stone_race_fairy',
+  'imprint_stone_race_dragon',
+  'imprint_stone_race_aberration',
+  'imprint_stone_race_divine_beast',
+  'adventure_jewel_off_physical',
+  'adventure_jewel_off_magic',
+  'adventure_jewel_off_weakness',
+  'adventure_jewel_ward_slash',
+  'adventure_jewel_ward_pierce',
+  'adventure_jewel_ward_blunt',
+  'adventure_jewel_ward_fire',
+  'adventure_jewel_ward_ice',
+  'adventure_jewel_ward_wind',
+  'adventure_jewel_ward_earth',
+  'adventure_jewel_ward_thunder',
+  'adventure_jewel_ward_water',
+  'adventure_jewel_ward_light',
+  'adventure_jewel_ward_dark',
+  'adventure_jewel_ward_none',
+  'adventure_jewel_status_dot',
+  'adventure_jewel_status_lock',
+  'adventure_jewel_status_limit',
+  'adventure_jewel_status_weak',
+  'adventure_jewel_bounty',
+  'star_luck_low',
+  'star_luck_mid',
+  'star_luck_high',
 ]);
-const materialAtlas = new URL('../../art/items/material-icons.png?v=material-a-approved-1', import.meta.url);
+export const MATERIAL_ATLAS_ROWS = Math.ceil(MATERIAL_SPRITES.length / MATERIAL_ATLAS_COLUMNS);
+const materialAtlas = new URL('../../art/items/material-icons.png?v=material-detail-1', import.meta.url);
 export function spriteIcon(key, className = 'equipment-icon') {
   const materialIndex = MATERIAL_SPRITES.indexOf(key);
   const isMaterial = materialIndex >= 0;
   const index = isMaterial ? materialIndex : ITEM_SPRITES.indexOf(key);
   if (index < 0) return null;
   const sheet = isMaterial ? materialAtlas : atlas;
-  const columns = isMaterial ? MATERIAL_SPRITES.length : 8;
-  const rows = isMaterial ? 1 : 6;
+  const columns = isMaterial ? MATERIAL_ATLAS_COLUMNS : 8;
+  const rows = isMaterial ? MATERIAL_ATLAS_ROWS : 6;
   return el('span', {
     class: className + ' item-pixel-icon',
     'data-item-icon': key,
@@ -47,6 +137,9 @@ export const itemIcon = item => spriteIcon(itemIconKey(item));
 export function materialIconKey(material, fallbackId = '') {
   const id = typeof material === 'string' ? material : material?.id ?? fallbackId;
   if (id === 'enchant_powder') return 'powder';
+  if (MATERIAL_SPRITES.includes(id)) return id;
+  const imprint = id.replace(/_(low|mid|high)$/, '');
+  if (id.startsWith('imprint_stone_') && MATERIAL_SPRITES.includes(imprint)) return imprint;
   if (id.startsWith('equipment_stone_')) return 'equipment-magic-stone';
   if (id.startsWith('imprint_stone_')) return 'imprint-stone';
   if (id.startsWith('adventure_jewel_')) return 'adventure-jewel';
