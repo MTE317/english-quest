@@ -56,8 +56,10 @@ function ensureAction(data,g,b,options,action) {
   return action;
 }
 
-export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null,onAction=null,onStatusEnter=null,onHit=null}={}) {
+export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null,onAction=null,onStatusEnter=null,onHit=null,answerCorrelation=0}={}) {
   const answers=rngFor(seed^0x5f3759df);
+  if(!Number.isFinite(answerCorrelation)||answerCorrelation<0||answerCorrelation>=1)throw new Error("answerCorrelation must be in [0,1)");
+  let previousAnswer=null,wrongRun=0,longestWrongRun=0;
   const cost=emptyCost(), advanced=profile!=='beginner', expert=profile==='expert';
   const entry=remaining(data,g,b);
   const extra={guardWindows:0,alchemyAttempts:0,alchemyUsed:0};
@@ -165,7 +167,11 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
     if(openingOrder&&b.round===1)openingOrder.push({side:'ally',slot:i,action:action.type});
     firstInputStarted=true;
     setPending(b,action,{wordId:'step5-verification-only'});
-    const ok=answers()<accuracy;
+    // Stationary Markov alternatives: P(correct|prev correct)=p+(1-p)rho,
+    // P(correct|prev wrong)=p(1-rho). Default rho=0 is precisely original iid.
+    const p=previousAnswer===null?accuracy:accuracy+answerCorrelation*(Number(previousAnswer)-accuracy);
+    const ok=answers()<p;previousAnswer=ok;
+    wrongRun=ok?0:wrongRun+1;longestWrongRun=Math.max(longestWrongRun,wrongRun);
     const alchemyBefore=cost.alchemyUsed, priorAction=onAction?b.allies[i].advancedAction:null;
     const result=observe(()=>resolvePending(data,g,b,ok),action.type==='item'||action.type==='skill');
     if(result?.blocked){
@@ -181,7 +187,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
     extra.alchemyUsed+=cost.alchemyUsed-alchemyBefore;
   }
   const ending=remaining(data,g,b);
-  return {...cost,enemyActions,...(priorityDiagnostic?{enemiesBeforeFirstAlly,openingOrder,beforeFirstInputHpLost,beforeFirstInputKnockouts,beforeFirstInputHpLostPct:entry.hpMax?100*beforeFirstInputHpLost/entry.hpMax:null,visibleWarningInputs,warningGuardReplacements}:{}),rounds:b.round,questions,correct,
+  return {...cost,enemyActions,...(priorityDiagnostic?{enemiesBeforeFirstAlly,openingOrder,beforeFirstInputHpLost,beforeFirstInputKnockouts,beforeFirstInputHpLostPct:entry.hpMax?100*beforeFirstInputHpLost/entry.hpMax:null,visibleWarningInputs,warningGuardReplacements}:{}),rounds:b.round,questions,correct,longestWrongRun,
     outcome:b.result==='win'?'win':b.result==='lose'?'loss':b.result==='fled'?'fled':'timeout',
     initialDamagePct:entry.hpMax?100*initialHpLost/entry.hpMax:null,initialHpLost,
     hpBefore:entry.hp,hpAfter:ending.hp,hpMax:ending.hpMax,mpBefore:entry.mp,mpAfter:ending.mp,mpMax:ending.mpMax,
