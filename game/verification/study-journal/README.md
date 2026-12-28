@@ -1,26 +1,19 @@
-# 学習日誌のブラウザ確認
+# 学習日誌・保護セーブのブラウザ確認（現行A／STEP7）
 
-`browser-smoke.cjs` は独立した Chromium コンテキストにテスト用パーティーを作成し、次を確認する。
+`browser-smoke.cjs` は幅320、390、1280pxの独立したChromiumコンテキストで、新規パーティーを実画面から作成して検証する。旧エンチャント粉・旧強化石抽選の確認は廃止した。
 
-- スマホ幅390px・デスクトップ幅1280pxで横方向のはみ出しなし
-- 7種類の学習内容、15分増減、30分・1時間セット
-- 60分登録 → ガチャ1回 → 粉受取 → 回数消費
-- 週別・月別のグラフ、時間編集後の不足分調整、再読み込みでの保持
-- 町の施設・ナビゲーションが学習日誌に置き換わり、訓練場リンクがない
-- 3タブの表示分離、キーボード切り替え、選択タブの再読み込み維持、未送信入力の保持
-- ガチャ結果モーダルの素材表示、閉じる・Escape、保存失敗時に表示も消費もしないこと
-- ページ内JavaScriptエラーなし
+- 学習日誌の7分類、15分増減、60分×3回の登録と2種類の現行報酬（固定G・星運1個）。
+- Gの表記と所持金加算、魔晶石の専用アイコンと素材増加。保存失敗時はチケット・所持数・報酬を変更せず、結果ダイアログを開かない。
+- リロード、Escape、週・月グラフ、履歴を減らした場合の受取済み報酬維持と不足分調整、手帳の統計と設定の保存。
+- ページの横はみ出し、JSエラー、HTTP失敗を検査。町の画面表示までの時間とデータ要求数を記録（CIの端末・ネットワーク条件の参考値でありSafari実機の計測ではない）。
+- 破損・未来版セーブを新規パーティー、町、遠征、闘技場、学習日誌、セーブ管理の直接URLから開いても、マスターの要求・上書き・初期化や新規開始の誤案内がないことを確認する。
 
-実行例（リポジトリ直下でHTTPサーバーを起動、別ターミナルで実行）：
+CI: `.github/workflows/final-step7-browser.yml`。ローカル再現はリポジトリ直下でHTTPサーバーを立ち上げ、下記を実行する。
 
 ```sh
-python -m http.server 8765
+python3 -m http.server 8769
+# 別ターミナル
+NODE_PATH=/path/to/node_modules CHROMIUM_PATH=/path/to/chromium node game/verification/study-journal/browser-smoke.cjs
 ```
 
-```sh
-PLAYWRIGHT_PATH=/path/to/playwright CHROMIUM_PATH=/path/to/chromium node game/verification/study-journal/browser-smoke.cjs
-```
-
-通常のPlaywrightをインストール済みなら2つのパスは省略可。BASE_URLでサーバーURLを指定できる。画像は `/tmp/study-journal-mobile.png` と `/tmp/study-journal-desktop.png` に出力。
-
-2026-12-06：上記操作をChromiumで確認済み。iPhone Safari実機は未確認。
+これらはテスト用セーブだけを操作する。現行v5の正常な初期化、遠征継続と取引、既存の学習情報保護は従来のCIも併用する。

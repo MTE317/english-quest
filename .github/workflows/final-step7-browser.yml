@@ -1,0 +1,35 @@
+name: STEP7 current game journal and save browser
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'game/js/pages/**'
+      - 'game/js/ui/save-access.js'
+      - 'game/js/study-journal.js'
+      - 'game/js/save*.js'
+      - 'game/css/study-journal.css'
+      - 'game/css/records.css'
+      - 'game/verification/study-journal/**'
+      - '.github/workflows/final-step7-browser.yml'
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test dependencies
+        run: npm install --prefix "$RUNNER_TEMP/eq-final-step7" --no-audit --no-fund playwright-core@1.65.2 @sparticuz/chromium@158.0.0
+      - name: Verify fresh game, learning journal and blocked saves
+        shell: bash
+        run: |
+          python3 -m http.server 8769 --bind 127.0.0.1 > "$RUNNER_TEMP/eq-final-step7-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8769/game/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/eq-final-step7/node_modules" node game/verification/study-journal/browser-smoke.cjs

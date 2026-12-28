@@ -1,3 +1,4 @@
+import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=town-step5-1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
@@ -442,6 +443,7 @@ function battleView({ freshBattle = false } = {}) {
 
 (async () => {
   try {
+    if (showBlockedSave(view, session)) return;
     if (session.run?.challenge) { location.replace('challenge.html'); return; }
     if (session.inDungeon && !canResumeWorldExpedition(session.run)) {
       location.replace('save.html'); return;
