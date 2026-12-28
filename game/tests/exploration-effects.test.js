@@ -90,24 +90,30 @@ test('実遠征で2枠を購入・セーブ再開・踏破精算、帰還',()=>{
 });
 
 test('公開遠征の実戦で魔物探索が編成抽選に渡される（旧処理削除後も有効）',()=>{
- const g=fresh(),n=data.worldRoutes.nodes.find(n=>n.key==='02');
- g.worldJourney.seen.push(n.key);g.gold=100000;
- const row=data.dungeonFloors.find(r=>r.dungeonId===n.id&&r.floor===1);
- // Mark one enemy kind defeated so some authored formations remain preferred.
- const ids=[...new Set(row.worldEncounter.formation.patterns.flatMap(p=>p.enemies))];
- for(const id of ids){
-  const game=structuredClone(g);game.catalog={monsters:[id],defeats:{[id]:1}};
-  if(!hasExplorationMonsters(data,game,n.id))continue;
-  for(let seed=1;seed<=100;seed++){
-   const session=new GameSession({storage:new MemoryStorage()});session.startNew(structuredClone(game));
-   const selected=[{key:'monster'}],q=quoteAdventureEffectsV4(session.game,adventureContextV4(data,session.game,n.id),selected);
-   startRun(data,session,{dungeonId:n.id,seed,adventureSelection:selected,adventureQuote:q});
-   if(session.run.bounty?.floor===1)continue;
-   const expected=makeEncounter(data,n.id,1,runRng({...session.run}),{rowOverride:row,monsterLure:session.game})[0].formationId;
-   const ordinary=makeEncounter(data,n.id,1,runRng({...session.run}),{rowOverride:row})[0].formationId;
-   if(expected===ordinary)continue;
-   startNextBattle(data,session);assert.equal(session.run.battle.enemies[0].formationId,expected);
-   return;
+ for(const n of data.worldRoutes.nodes){
+  const row=data.dungeonFloors.find(r=>r.dungeonId===n.id&&r.floor===1),formation=row?.worldEncounter?.formation;
+  if(!formation||row.worldFixedEncounter)continue;
+  for(const p of formation.patterns){
+   const game=fresh();game.catalog={monsters:[...new Set(p.enemies)],defeats:Object.fromEntries(p.enemies.map(id=>[id,1]))};
+   const weights=formation.patterns.filter(x=>x.count===p.count).map(x=>explorationPatternWeight(data,game,x));
+   if(!weights.some(w=>w>1)||!weights.includes(1))continue;
+   for(let i=1;i<=100;i++){
+    const seed=Math.imul(i,2654435761)>>>0;
+    const expected=makeEncounter(data,n.id,1,runRng({rng:seed}),{rowOverride:row,monsterLure:game})[0].formationId;
+    const ordinary=makeEncounter(data,n.id,1,runRng({rng:seed}),{rowOverride:row})[0].formationId;
+    if(expected===ordinary)continue;
+    const stone=data.worldRoutes.stones.find(x=>x.region===(n.region??1));
+    if(!game.worldJourney.stones.includes(stone.id))game.worldJourney.stones.push(stone.id);
+    if(!game.worldJourney.seen.includes(n.key))game.worldJourney.seen.push(n.key);
+    game.gold=1000000;
+    const session=new GameSession({storage:new MemoryStorage()});session.startNew(game);
+    const selected=[{key:'monster'}],q=quoteAdventureEffectsV4(session.game,adventureContextV4(data,session.game,n.id),selected);
+    startRun(data,session,{dungeonId:n.id,worldStoneId:stone.id,seed,adventureSelection:selected,adventureQuote:q});
+    // Fix the test RNG AFTER departure's independent bounty-plan draw.
+    session.run.rng=seed;session.run.bounty=null;session.save();
+    startNextBattle(data,session);assert.equal(session.run.battle.enemies[0].formationId,expected);
+    return;
+   }
   }
  }
  assert.fail('重みの差を観測できる公開編成がありません');
