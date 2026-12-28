@@ -1,0 +1,842 @@
+[
+  {
+    "site": "02",
+    "star": 1,
+    "draws": 10000,
+    "encounteredExpeditions": 1513,
+    "totalRare": 1575,
+    "eligibleBattles": 20000,
+    "conditional": 0.07875,
+    "rate": 0.1513,
+    "ci95": [
+      0.14441061673384462,
+      0.15845718372986514
+    ],
+    "theoretical": 0.15359999999999996
+  },
+  {
+    "site": "06",
+    "star": 1,
+    "draws": 10000,
+    "encounteredExpeditions": 2152,
+    "totalRare": 2316,
+    "eligibleBattles": 29028,
+    "conditional": 0.07978503513848698,
+    "rate": 0.2152,
+    "ci95": [
+      0.2072554788484719,
+      0.2233632466234654
+    ],
+    "theoretical": 0.21454079999999998
+  },
+  {
+    "site": "13",
+    "star": 1,
+    "draws": 10000,
+    "encounteredExpeditions": 2774,
+    "totalRare": 3125,
+    "eligibleBattles": 39048,
+    "conditional": 0.08002970702724851,
+    "rate": 0.2774,
+    "ci95": [
+      0.2687116825041228,
+      0.2862592735705023
+    ],
+    "theoretical": 0.27737753600000004
+  },
+  {
+    "site": "05",
+    "star": 2,
+    "draws": 10000,
+    "encounteredExpeditions": 2797,
+    "totalRare": 3146,
+    "eligibleBattles": 40000,
+    "conditional": 0.07865,
+    "rate": 0.2797,
+    "ci95": [
+      0.27098854428011226,
+      0.28858064540200773
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "16",
+    "star": 2,
+    "draws": 10000,
+    "encounteredExpeditions": 2222,
+    "totalRare": 2401,
+    "eligibleBattles": 30000,
+    "conditional": 0.08003333333333333,
+    "rate": 0.2222,
+    "ci95": [
+      0.2141594833693353,
+      0.23045386612541255
+    ],
+    "theoretical": 0.22131199999999995
+  },
+  {
+    "site": "17",
+    "star": 2,
+    "draws": 10000,
+    "encounteredExpeditions": 2882,
+    "totalRare": 3232,
+    "eligibleBattles": 40000,
+    "conditional": 0.0808,
+    "rate": 0.2882,
+    "ci95": [
+      0.2794055023128905,
+      0.297157159396928
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "19",
+    "star": 3,
+    "draws": 10000,
+    "encounteredExpeditions": 2238,
+    "totalRare": 2435,
+    "eligibleBattles": 30000,
+    "conditional": 0.08116666666666666,
+    "rate": 0.2238,
+    "ci95": [
+      0.21573801451255648,
+      0.2320741061874052
+    ],
+    "theoretical": 0.22131199999999995
+  },
+  {
+    "site": "22",
+    "star": 3,
+    "draws": 10000,
+    "encounteredExpeditions": 2792,
+    "totalRare": 3152,
+    "eligibleBattles": 40000,
+    "conditional": 0.0788,
+    "rate": 0.2792,
+    "ci95": [
+      0.27049354988795926,
+      0.2880760237925315
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "23",
+    "star": 3,
+    "draws": 10000,
+    "encounteredExpeditions": 1352,
+    "totalRare": 1437,
+    "eligibleBattles": 17974,
+    "conditional": 0.0799488149549349,
+    "rate": 0.1352,
+    "ci95": [
+      0.12863806191971475,
+      0.1420421032915308
+    ],
+    "theoretical": 0.13640894438400009
+  },
+  {
+    "site": "24",
+    "star": 4,
+    "draws": 10000,
+    "encounteredExpeditions": 2817,
+    "totalRare": 3194,
+    "eligibleBattles": 40000,
+    "conditional": 0.07985,
+    "rate": 0.2817,
+    "ci95": [
+      0.2729686569937599,
+      0.2905989966948775
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "25",
+    "star": 4,
+    "draws": 10000,
+    "encounteredExpeditions": 2293,
+    "totalRare": 2491,
+    "eligibleBattles": 30000,
+    "conditional": 0.08303333333333333,
+    "rate": 0.2293,
+    "ci95": [
+      0.22116552756580277,
+      0.23764236915208148
+    ],
+    "theoretical": 0.22131199999999995
+  },
+  {
+    "site": "28",
+    "star": 4,
+    "draws": 10000,
+    "encounteredExpeditions": 2845,
+    "totalRare": 3208,
+    "eligibleBattles": 40000,
+    "conditional": 0.0802,
+    "rate": 0.2845,
+    "ci95": [
+      0.2757411759877939,
+      0.2934243273099676
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "31",
+    "star": 5,
+    "draws": 10000,
+    "encounteredExpeditions": 2878,
+    "totalRare": 3219,
+    "eligibleBattles": 40000,
+    "conditional": 0.080475,
+    "rate": 0.2878,
+    "ci95": [
+      0.27900932399628714,
+      0.29675364491222794
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "32",
+    "star": 5,
+    "draws": 10000,
+    "encounteredExpeditions": 2716,
+    "totalRare": 3034,
+    "eligibleBattles": 37895,
+    "conditional": 0.08006333289352158,
+    "rate": 0.2716,
+    "ci95": [
+      0.26297131774035737,
+      0.28040409271536765
+    ],
+    "theoretical": 0.26972488826880003
+  },
+  {
+    "site": "33",
+    "star": 5,
+    "draws": 10000,
+    "encounteredExpeditions": 1899,
+    "totalRare": 2052,
+    "eligibleBattles": 25450,
+    "conditional": 0.0806286836935167,
+    "rate": 0.1899,
+    "ci95": [
+      0.18233222437375549,
+      0.19770593141573808
+    ],
+    "theoretical": 0.19084159999999994
+  },
+  {
+    "site": "34",
+    "star": 5,
+    "draws": 10000,
+    "encounteredExpeditions": 1504,
+    "totalRare": 1578,
+    "eligibleBattles": 20000,
+    "conditional": 0.0789,
+    "rate": 0.1504,
+    "ci95": [
+      0.1435281575988366,
+      0.15754033406194043
+    ],
+    "theoretical": 0.15359999999999996
+  },
+  {
+    "site": "35",
+    "star": 6,
+    "draws": 10000,
+    "encounteredExpeditions": 2843,
+    "totalRare": 3206,
+    "eligibleBattles": 40000,
+    "conditional": 0.08015,
+    "rate": 0.2843,
+    "ci95": [
+      0.27554312501078426,
+      0.2932225318863255
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "38",
+    "star": 5,
+    "draws": 10000,
+    "encounteredExpeditions": 2172,
+    "totalRare": 2345,
+    "eligibleBattles": 30000,
+    "conditional": 0.07816666666666666,
+    "rate": 0.2172,
+    "ci95": [
+      0.2092277041179504,
+      0.2253894853605042
+    ],
+    "theoretical": 0.22131199999999995
+  },
+  {
+    "site": "39",
+    "star": 5,
+    "draws": 10000,
+    "encounteredExpeditions": 3408,
+    "totalRare": 4030,
+    "eligibleBattles": 50000,
+    "conditional": 0.0806,
+    "rate": 0.3408,
+    "ci95": [
+      0.33157291261474425,
+      0.3501493524664791
+    ],
+    "theoretical": 0.34091847679999987
+  },
+  {
+    "site": "42",
+    "star": 6,
+    "draws": 10000,
+    "encounteredExpeditions": 2233,
+    "totalRare": 2409,
+    "eligibleBattles": 30000,
+    "conditional": 0.0803,
+    "rate": 0.2233,
+    "ci95": [
+      0.21524470487233574,
+      0.2315677998259966
+    ],
+    "theoretical": 0.22131199999999995
+  },
+  {
+    "site": "43",
+    "star": 6,
+    "draws": 10000,
+    "encounteredExpeditions": 3440,
+    "totalRare": 3989,
+    "eligibleBattles": 50000,
+    "conditional": 0.07978,
+    "rate": 0.344,
+    "ci95": [
+      0.3347508653003617,
+      0.3533689421912892
+    ],
+    "theoretical": 0.34091847679999987
+  },
+  {
+    "site": "45",
+    "star": 7,
+    "draws": 10000,
+    "encounteredExpeditions": 4635,
+    "totalRare": 6022,
+    "eligibleBattles": 74064,
+    "conditional": 0.08130805789587384,
+    "rate": 0.4635,
+    "ci95": [
+      0.45374220918402863,
+      0.4732858226970307
+    ],
+    "theoretical": 0.4593856500823418
+  },
+  {
+    "site": "46",
+    "star": 4,
+    "draws": 10000,
+    "encounteredExpeditions": 2885,
+    "totalRare": 3265,
+    "eligibleBattles": 40000,
+    "conditional": 0.081625,
+    "rate": 0.2885,
+    "ci95": [
+      0.27970264158434766,
+      0.2974597897264484
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "48",
+    "star": 7,
+    "draws": 10000,
+    "encounteredExpeditions": 2835,
+    "totalRare": 3187,
+    "eligibleBattles": 40000,
+    "conditional": 0.079675,
+    "rate": 0.2835,
+    "ci95": [
+      0.27475094245557796,
+      0.29241532883892485
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "52",
+    "star": 4,
+    "draws": 10000,
+    "encounteredExpeditions": 2839,
+    "totalRare": 3225,
+    "eligibleBattles": 40000,
+    "conditional": 0.080625,
+    "rate": 0.2839,
+    "ci95": [
+      0.27514702945989467,
+      0.2928189346359117
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "55",
+    "star": 7,
+    "draws": 10000,
+    "encounteredExpeditions": 3366,
+    "totalRare": 3966,
+    "eligibleBattles": 50000,
+    "conditional": 0.07932,
+    "rate": 0.3366,
+    "ci95": [
+      0.3274025648761169,
+      0.3459229257914201
+    ],
+    "theoretical": 0.34091847679999987
+  },
+  {
+    "site": "57",
+    "star": 10,
+    "draws": 10000,
+    "encounteredExpeditions": 3900,
+    "totalRare": 4733,
+    "eligibleBattles": 60000,
+    "conditional": 0.07888333333333333,
+    "rate": 0.39,
+    "ci95": [
+      0.3804842590410063,
+      0.3996002206005425
+    ],
+    "theoretical": 0.3936449986559999
+  },
+  {
+    "site": "58",
+    "star": 2,
+    "draws": 10000,
+    "encounteredExpeditions": 2171,
+    "totalRare": 2347,
+    "eligibleBattles": 30000,
+    "conditional": 0.07823333333333334,
+    "rate": 0.2171,
+    "ci95": [
+      0.209129086197142,
+      0.22528818008098672
+    ],
+    "theoretical": 0.22131199999999995
+  },
+  {
+    "site": "60",
+    "star": 4,
+    "draws": 10000,
+    "encounteredExpeditions": 2780,
+    "totalRare": 3167,
+    "eligibleBattles": 40000,
+    "conditional": 0.079175,
+    "rate": 0.278,
+    "ci95": [
+      0.2693056187094257,
+      0.28686487656715465
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "62",
+    "star": 3,
+    "draws": 10000,
+    "encounteredExpeditions": 2216,
+    "totalRare": 2387,
+    "eligibleBattles": 30000,
+    "conditional": 0.07956666666666666,
+    "rate": 0.2216,
+    "ci95": [
+      0.21356757909181887,
+      0.22984623120097378
+    ],
+    "theoretical": 0.22131199999999995
+  },
+  {
+    "site": "65",
+    "star": 7,
+    "draws": 10000,
+    "encounteredExpeditions": 2903,
+    "totalRare": 3283,
+    "eligibleBattles": 40000,
+    "conditional": 0.082075,
+    "rate": 0.2903,
+    "ci95": [
+      0.2814855765694701,
+      0.2992754723471916
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "66",
+    "star": 8,
+    "draws": 10000,
+    "encounteredExpeditions": 3418,
+    "totalRare": 3992,
+    "eligibleBattles": 50000,
+    "conditional": 0.07984,
+    "rate": 0.3418,
+    "ci95": [
+      0.33256597239259666,
+      0.35115552469188527
+    ],
+    "theoretical": 0.34091847679999987
+  },
+  {
+    "site": "69",
+    "star": 6,
+    "draws": 10000,
+    "encounteredExpeditions": 2179,
+    "totalRare": 2388,
+    "eligibleBattles": 30000,
+    "conditional": 0.0796,
+    "rate": 0.2179,
+    "ci95": [
+      0.20991804909709935,
+      0.22609860278363633
+    ],
+    "theoretical": 0.22131199999999995
+  },
+  {
+    "site": "72",
+    "star": 9,
+    "draws": 10000,
+    "encounteredExpeditions": 3325,
+    "totalRare": 3934,
+    "eligibleBattles": 50000,
+    "conditional": 0.07868,
+    "rate": 0.3325,
+    "ci95": [
+      0.32333230069498364,
+      0.3417963387591929
+    ],
+    "theoretical": 0.34091847679999987
+  },
+  {
+    "site": "73",
+    "star": 10,
+    "draws": 10000,
+    "encounteredExpeditions": 3409,
+    "totalRare": 4000,
+    "eligibleBattles": 50000,
+    "conditional": 0.08,
+    "rate": 0.3409,
+    "ci95": [
+      0.33167221652472567,
+      0.3502499717568235
+    ],
+    "theoretical": 0.34091847679999987
+  },
+  {
+    "site": "74",
+    "star": 5,
+    "draws": 10000,
+    "encounteredExpeditions": 2773,
+    "totalRare": 3107,
+    "eligibleBattles": 40000,
+    "conditional": 0.077675,
+    "rate": 0.2773,
+    "ci95": [
+      0.26861269504509255,
+      0.28615833782920674
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "76",
+    "star": 7,
+    "draws": 10000,
+    "encounteredExpeditions": 2149,
+    "totalRare": 2329,
+    "eligibleBattles": 30000,
+    "conditional": 0.07763333333333333,
+    "rate": 0.2149,
+    "ci95": [
+      0.20695966932395476,
+      0.22305928654700496
+    ],
+    "theoretical": 0.22131199999999995
+  },
+  {
+    "site": "79",
+    "star": 10,
+    "draws": 10000,
+    "encounteredExpeditions": 4449,
+    "totalRare": 5635,
+    "eligibleBattles": 70000,
+    "conditional": 0.0805,
+    "rate": 0.4449,
+    "ci95": [
+      0.4351828721442771,
+      0.45465944447617135
+    ],
+    "theoretical": 0.4421533987635199
+  },
+  {
+    "site": "81",
+    "star": 7,
+    "draws": 10000,
+    "encounteredExpeditions": 2877,
+    "totalRare": 3242,
+    "eligibleBattles": 40000,
+    "conditional": 0.08105,
+    "rate": 0.2877,
+    "ci95": [
+      0.2789102807358458,
+      0.2966527649723434
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "84",
+    "star": 10,
+    "draws": 10000,
+    "encounteredExpeditions": 3378,
+    "totalRare": 3981,
+    "eligibleBattles": 50000,
+    "conditional": 0.07962,
+    "rate": 0.3378,
+    "ci95": [
+      0.32859400959708795,
+      0.34713055947435945
+    ],
+    "theoretical": 0.34091847679999987
+  },
+  {
+    "site": "85",
+    "star": 6,
+    "draws": 10000,
+    "encounteredExpeditions": 2916,
+    "totalRare": 3286,
+    "eligibleBattles": 40000,
+    "conditional": 0.08215,
+    "rate": 0.2916,
+    "ci95": [
+      0.28277335739677056,
+      0.30058669312412745
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "87",
+    "star": 8,
+    "draws": 10000,
+    "encounteredExpeditions": 2763,
+    "totalRare": 3116,
+    "eligibleBattles": 40000,
+    "conditional": 0.0779,
+    "rate": 0.2763,
+    "ci95": [
+      0.267622850502531,
+      0.2851489503685096
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "91",
+    "star": 8,
+    "draws": 10000,
+    "encounteredExpeditions": 2871,
+    "totalRare": 3252,
+    "eligibleBattles": 40000,
+    "conditional": 0.0813,
+    "rate": 0.2871,
+    "ci95": [
+      0.278316032262982,
+      0.296047474243252
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "93",
+    "star": 9,
+    "draws": 10000,
+    "encounteredExpeditions": 2919,
+    "totalRare": 3284,
+    "eligibleBattles": 40000,
+    "conditional": 0.0821,
+    "rate": 0.2919,
+    "ci95": [
+      0.2830705501172702,
+      0.3008892700046053
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "95",
+    "star": 10,
+    "draws": 10000,
+    "encounteredExpeditions": 3512,
+    "totalRare": 4103,
+    "eligibleBattles": 50000,
+    "conditional": 0.08206,
+    "rate": 0.3512,
+    "ci95": [
+      0.34190296445388285,
+      0.3606113134612305
+    ],
+    "theoretical": 0.34091847679999987
+  },
+  {
+    "site": "97",
+    "star": 8,
+    "draws": 10000,
+    "encounteredExpeditions": 2863,
+    "totalRare": 3194,
+    "eligibleBattles": 40000,
+    "conditional": 0.07985,
+    "rate": 0.2863,
+    "ci95": [
+      0.27752373058471486,
+      0.2952403903189122
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "100",
+    "star": 10,
+    "draws": 10000,
+    "encounteredExpeditions": 3982,
+    "totalRare": 4900,
+    "eligibleBattles": 60000,
+    "conditional": 0.08166666666666667,
+    "rate": 0.3982,
+    "ci95": [
+      0.3886462992870383,
+      0.4078318827812314
+    ],
+    "theoretical": 0.3936449986559999
+  },
+  {
+    "site": "101",
+    "star": 7,
+    "draws": 10000,
+    "encounteredExpeditions": 2832,
+    "totalRare": 3195,
+    "eligibleBattles": 40000,
+    "conditional": 0.079875,
+    "rate": 0.2832,
+    "ci95": [
+      0.27445388281759536,
+      0.29211261887592993
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "104",
+    "star": 9,
+    "draws": 10000,
+    "encounteredExpeditions": 3466,
+    "totalRare": 4080,
+    "eligibleBattles": 50000,
+    "conditional": 0.0816,
+    "rate": 0.3466,
+    "ci95": [
+      0.33733329642571097,
+      0.3559845142744126
+    ],
+    "theoretical": 0.34091847679999987
+  },
+  {
+    "site": "107",
+    "star": 11,
+    "draws": 10000,
+    "encounteredExpeditions": 3435,
+    "totalRare": 4022,
+    "eligibleBattles": 50000,
+    "conditional": 0.08044,
+    "rate": 0.3435,
+    "ci95": [
+      0.33425427928037393,
+      0.35286591220964786
+    ],
+    "theoretical": 0.34091847679999987
+  },
+  {
+    "site": "109",
+    "star": 12,
+    "draws": 10000,
+    "encounteredExpeditions": 2881,
+    "totalRare": 3258,
+    "eligibleBattles": 40000,
+    "conditional": 0.08145,
+    "rate": 0.2881,
+    "ci95": [
+      0.2793064569428412,
+      0.29705628156665154
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "111",
+    "star": 11,
+    "draws": 10000,
+    "encounteredExpeditions": 2811,
+    "totalRare": 3187,
+    "eligibleBattles": 40000,
+    "conditional": 0.079675,
+    "rate": 0.2811,
+    "ci95": [
+      0.27237460052218426,
+      0.28999351396449785
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "114",
+    "star": 12,
+    "draws": 10000,
+    "encounteredExpeditions": 2776,
+    "totalRare": 3134,
+    "eligibleBattles": 40000,
+    "conditional": 0.07835,
+    "rate": 0.2776,
+    "ci95": [
+      0.2689096590587833,
+      0.28646114341649365
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "117",
+    "star": 12,
+    "draws": 10000,
+    "encounteredExpeditions": 2829,
+    "totalRare": 3209,
+    "eligibleBattles": 40000,
+    "conditional": 0.080225,
+    "rate": 0.2829,
+    "ci95": [
+      0.27415682799782276,
+      0.2918099040947249
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "120",
+    "star": 11,
+    "draws": 10000,
+    "encounteredExpeditions": 2873,
+    "totalRare": 3255,
+    "eligibleBattles": 40000,
+    "conditional": 0.081375,
+    "rate": 0.2873,
+    "ci95": [
+      0.2785141129738345,
+      0.29624923993305124
+    ],
+    "theoretical": 0.2836070399999999
+  },
+  {
+    "site": "123",
+    "star": 12,
+    "draws": 10000,
+    "encounteredExpeditions": 4497,
+    "totalRare": 5680,
+    "eligibleBattles": 70000,
+    "conditional": 0.08114285714285714,
+    "rate": 0.4497,
+    "ci95": [
+      0.439971063207817,
+      0.45946756702827296
+    ],
+    "theoretical": 0.4421533987635199
+  }
+]

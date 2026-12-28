@@ -1,6 +1,6 @@
 // STEP5 verification only. No player or enemy values are created or tuned here.
 import { actionOptions, battleMaxHp, collectBattleHits, enemyIntent, nextTurn, prepareQuizAction, resolvePending, setPending, targetKind } from '../../js/battle.js';
-import { maxMp } from '../../js/character.js';
+import { maxMp, maxHp } from '../../js/character.js';
 import { useItemOutsideBattle } from '../../js/dungeon.js';
 import { chooseAction, rngFor } from '../../../sim/balance.mjs';
 import { branchAction } from '../growth-step2/branches-policy.mjs';
@@ -56,8 +56,10 @@ function ensureAction(data,g,b,options,action) {
   return action;
 }
 
-export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null,onAction=null,onStatusEnter=null}={}) {
+export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null,onAction=null,onStatusEnter=null,onHit=null,answerCorrelation=0}={}) {
   const answers=rngFor(seed^0x5f3759df);
+  if(!Number.isFinite(answerCorrelation)||answerCorrelation<0||answerCorrelation>=1)throw new Error("answerCorrelation must be in [0,1)");
+  let previousAnswer=null,wrongRun=0,longestWrongRun=0;
   const cost=emptyCost(), advanced=profile!=='beginner', expert=profile==='expert';
   const entry=remaining(data,g,b);
   const extra={guardWindows:0,alchemyAttempts:0,alchemyUsed:0};
@@ -70,7 +72,8 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
     const prior=b.log.slice();
     const statuses=onStatusEnter?[b.allies,b.enemies].map(side=>side.map(unit=>new Set(Object.keys(unit.statuses??{})))):null;
     let result;
-    for (const hit of collectBattleHits(b,()=>{result=fn();})) {
+    for (const hit of collectBattleHits(b,()=>{result=fn();},{recoveries:Boolean(onHit),evasions:Boolean(onHit)})) {
+      if(onHit)onHit(hit);
       if (hit.target.side!=='enemy'||hit.source?.side!=='ally')continue;
       if (['weak','strongWeak'].includes(hit.effectiveness))cost.weaknessHits++;
       if (['resist','immune'].includes(hit.effectiveness))cost.resistedHits++;
@@ -112,6 +115,15 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
       if(ultimate)action=ultimate;
     }
     action=ensureAction(data,g,b,options,action)??{type:'attack',target:firstLive(b)};
+    if((priorityDiagnostic?.explicitTaunt||priorityDiagnostic?.selectiveTaunt) && !['item','landing'].includes(action.type) &&
+       !['heal','heal_all','revive','cure','cure_all'].includes(data.skills.get(action.skillId)?.kind) &&
+       g.party[i].hp >= battleMaxHp(data,g,b,i)*(priorityDiagnostic.selectiveTaunt?.85:.60)) {
+      const taunt=options.skills.find(x=>x.skill.id==='V2-knight-A06'&&!x.reason);
+      const boss=b.enemies.findIndex(e=>e.hp>0&&e.boss&&!e.statuses?.taunt&&(!priorityDiagnostic.selectiveTaunt||!enemyIntent(data,e,b.round).warning));
+      const allyInDanger=!priorityDiagnostic.selectiveTaunt||g.party.some((m,j)=>j!==i&&m.hp>0&&m.hp<battleMaxHp(data,g,b,j)*.75);
+      if(taunt&&boss>=0&&allyInDanger)action=ensureAction(data,g,b,options,{type:'skill',skillId:taunt.skill.id,target:boss})??action;
+    }
+
     // Opt-in STEP6 controlled policy tests. Ordinary STEP5 calls use the unchanged action above.
     if(priorityDiagnostic?.guardOpening&&b.round===1&&b.enemies.some(e=>e.boss&&!e.bounty)&&['attack','skill'].includes(action.type)){
       const skill=action.skillId&&data.skills.get(action.skillId);
@@ -133,10 +145,33 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
       if(boss>=0&&(!skill||['attack','fixed_damage','delayed'].includes(skill.kind)))
         action=ensureAction(data,g,b,options,{...action,target:boss})??action;
     }
+    if(priorityDiagnostic?.modernRecovery && action.type!=='landing'){
+      const it=options.items.filter(x=>!x.reason).map(x=>x.item),alive=g.party.map((m,j)=>({m,j,h:maxHp(data,m),p:maxMp(data,m)})).filter(v=>v.m.hp>0);
+      const urgent=alive.sort((a,b)=>a.m.hp/a.h-b.m.hp/b.h)[0];
+      const healSkill=['heal','heal_all','revive','cure','cure_all'].includes(data.skills.get(action.skillId)?.kind);
+      const healItem=action.type==='item'&&['revive_pct','cure_status'].includes(data.items.get(action.itemId)?.effect);
+      if(urgent&&!healSkill&&!healItem){
+        let candidates=[];
+        if(urgent.m.hp/urgent.h<.32||alive.filter(v=>v.m.hp/v.h<.6).length>=3){
+          for(const item of it){
+            if(item.effect==='heal_hp'||item.effect==='heal_hp_pct')candidates.push({score:Math.min(urgent.h-urgent.m.hp,item.effect.endsWith('_pct')?urgent.h*item.value/100:item.value),action:{type:'item',itemId:item.id,target:urgent.j}});
+            else if(item.effect==='heal_hp_all'||item.effect==='heal_hp_all_pct')candidates.push({score:alive.reduce((n,v)=>n+Math.min(v.h-v.m.hp,item.effect.endsWith('_pct')?v.h*item.value/100:item.value),0),action:{type:'item',itemId:item.id,target:i}});
+          }
+        }
+        if(!candidates.length&&['white_mage','black_mage','bard'].includes(g.party[i].job)&&g.party[i].mp/maxMp(data,g.party[i])<.15){
+          for(const item of it.filter(x=>['heal_mp','heal_mp_pct'].includes(x.effect)))candidates.push({score:Math.min(maxMp(data,g.party[i])-g.party[i].mp,item.effect.endsWith('_pct')?maxMp(data,g.party[i])*item.value/100:item.value),action:{type:'item',itemId:item.id,target:i}});
+        }
+        if(candidates.length)action=ensureAction(data,g,b,options,candidates.sort((a,b)=>b.score-a.score||a.action.itemId.localeCompare(b.action.itemId))[0].action)??action;
+      }
+    }
     if(openingOrder&&b.round===1)openingOrder.push({side:'ally',slot:i,action:action.type});
     firstInputStarted=true;
     setPending(b,action,{wordId:'step5-verification-only'});
-    const ok=answers()<accuracy;
+    // Stationary Markov alternatives: P(correct|prev correct)=p+(1-p)rho,
+    // P(correct|prev wrong)=p(1-rho). Default rho=0 is precisely original iid.
+    const p=previousAnswer===null?accuracy:accuracy+answerCorrelation*(Number(previousAnswer)-accuracy);
+    const ok=answers()<p;previousAnswer=ok;
+    wrongRun=ok?0:wrongRun+1;longestWrongRun=Math.max(longestWrongRun,wrongRun);
     const alchemyBefore=cost.alchemyUsed, priorAction=onAction?b.allies[i].advancedAction:null;
     const result=observe(()=>resolvePending(data,g,b,ok),action.type==='item'||action.type==='skill');
     if(result?.blocked){
@@ -152,7 +187,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
     extra.alchemyUsed+=cost.alchemyUsed-alchemyBefore;
   }
   const ending=remaining(data,g,b);
-  return {...cost,enemyActions,...(priorityDiagnostic?{enemiesBeforeFirstAlly,openingOrder,beforeFirstInputHpLost,beforeFirstInputKnockouts,beforeFirstInputHpLostPct:entry.hpMax?100*beforeFirstInputHpLost/entry.hpMax:null,visibleWarningInputs,warningGuardReplacements}:{}),rounds:b.round,questions,correct,
+  return {...cost,enemyActions,...(priorityDiagnostic?{enemiesBeforeFirstAlly,openingOrder,beforeFirstInputHpLost,beforeFirstInputKnockouts,beforeFirstInputHpLostPct:entry.hpMax?100*beforeFirstInputHpLost/entry.hpMax:null,visibleWarningInputs,warningGuardReplacements}:{}),rounds:b.round,questions,correct,longestWrongRun,
     outcome:b.result==='win'?'win':b.result==='lose'?'loss':b.result==='fled'?'fled':'timeout',
     initialDamagePct:entry.hpMax?100*initialHpLost/entry.hpMax:null,initialHpLost,
     hpBefore:entry.hp,hpAfter:ending.hp,hpMax:ending.hpMax,mpBefore:entry.mp,mpAfter:ending.mp,mpMax:ending.mpMax,

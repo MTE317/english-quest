@@ -1,0 +1,28 @@
+✔ 戦闘の状態表示に障壁の残りHPと次の技能強化を含め、戦闘状態を変更しない (8.992586ms)
+✔ 障壁を消費し終えた時・効果終了時・戦闘不能時は有効な障壁として表示しない (0.433665ms)
+✔ 準備効果が消えたら技能強化表示も消え、既存の状態異常名は残る (0.307627ms)
+✔ 1〜5体のボスを中央寄りに表示し、敵の配列とDOMインデックスは変更しない (2.094675ms)
+✔ 次の行動は現在の行動列から、行動可能な味方と敵を最大3件表示する (1.416631ms)
+✔ ため中の敵は通常枠を飛ばし、実行できる巡末の行動だけを続けて表示する (0.640393ms)
+✔ 希少種の頭上ラベルを非表示にし、逃走・ボス・エリートの表示は維持する (0.42032ms)
+✔ fresh launch uses real paid changes and all 47 new skills accept AP and equipment (1155.037117ms)
+✔ single meteor is reserved once; acceleration consumes it without damaging the other enemy (379.50506ms)
+✔ heal reservation fires before only the chosen ally action; redirect changes a target not the snapshot (78.281488ms)
+✔ pet command requires companion; actual battle uses caster-scaled companion HP and awarded single pursuit (27.190598ms)
+✔ merchant generation settles against one shared expedition budget and transfers debit only the actual recipient gain (91.982248ms)
+✔ real pending quiz consumes executioner preparation and applies the next weapon attack bonus (37.488633ms)
+✔ budgeted generation drains only the last available MP and blocks another use even after reload (30.226238ms)
+✔ merchant ticket previews half cost and survives a zero-MP normal attack, then consumes once (24.861638ms)
+✔ all 25 active skills and 3 ultimate skills reach native turn resolution (519.7621ms)
+✔ next-round meteor resolves once before anybody receives a new action (16.443509ms)
+✔ companion guard takes only one real hit per round and can guard again in the next (45.529836ms)
+✔ 公開版商人A01: 補給できない味方を戦闘対象選択前に除外し、有効な補給対象は維持する (195.407691ms)
+✔ 公開版商人A02: 補給できない味方を戦闘対象選択前に除外し、有効な補給対象は維持する (88.079445ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17812.79018

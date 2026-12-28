@@ -1,0 +1,56 @@
+{
+  "words": 1600,
+  "reviewedPosOverrides": 808,
+  "exclusionGroups": 252,
+  "meaningQuestions": 204800,
+  "practiceQuestions": 19200,
+  "checkedPairs": 1344000,
+  "choiceCountErrors": 0,
+  "answerErrors": 0,
+  "semanticConflicts": 0,
+  "samePosChoices": 611586,
+  "sameKindChoices": 612534,
+  "sameDifficultyChoices": 560315,
+  "otherStoneChoices": 538555,
+  "totalDistractors": 614400,
+  "answerPositions": [
+    51248,
+    51305,
+    51224,
+    51023
+  ],
+  "uniqueCombinationsSum": 204417,
+  "minUniqueCombinations": 25,
+  "minDiversity": [
+    {
+      "id": "EQ00-B-W198",
+      "word": "whereas",
+      "direction": "en2ja",
+      "familiar": true
+    },
+    {
+      "id": "EQ00-B-W198",
+      "word": "whereas",
+      "direction": "ja2en",
+      "familiar": false
+    }
+  ],
+  "modes": {
+    "meaning": 18910,
+    "cloze": 143,
+    "situation": 147
+  },
+  "trials": 32,
+  "averageUniqueCombinations": 31.94,
+  "samePosRate": "99.54%",
+  "sameKindRate": "99.70%",
+  "sameDifficultyRate": "91.20%",
+  "otherStoneRate": "87.66%"
+}
+viabilityの例: [
+  [ '実行可能性', 'システムの統合', '偏り', '上位への報告・対応依頼' ],
+  [ '実行可能性', '離職率・入れ替わり', '推論', '暗号化' ],
+  [ '再発', '実行可能性', '不測の事態への備え', '格差・不平等' ],
+  [ '不測の事態への備え', '差異・ばらつき', '引き継ぎ', '実行可能性' ],
+  [ '文書化・資料', '脆弱性', '実行可能性', '対策' ]
+]

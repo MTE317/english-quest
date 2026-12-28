@@ -1,0 +1,135 @@
+{
+  "checked_at_jst": "2026-12-29T01:27:00+09:00",
+  "main": {
+    "sha": "a6c40a5cf0ff78ee1cf87ffbebcee81503f5e12f",
+    "game_tests": "2682/2682",
+    "run": 52290717103
+  },
+  "combined_local": {
+    "six_fixes": "2695/2695",
+    "modules": 241,
+    "comparison": "same new-game seed 60 expeditions/196 battles, 16 tracked fields exact"
+  },
+  "pull_requests": [
+    {
+      "pr": "943",
+      "head": "9d371a450b1bd82c978011ad14ce55334711fe93",
+      "runs": [
+        {
+          "id": 52291394869,
+          "name": "Regional Battle BGM Browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52291395017,
+          "name": "Save v5 current-format browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52291394856,
+          "name": "STEP7 current game journal and save browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52291394906,
+          "name": "Game Tests",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": "944",
+      "head": "3c2db95b7829489644ab2c66577c60cdf1790e88",
+      "runs": [
+        {
+          "id": 52291405901,
+          "name": "Save v5 current-format browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52291405899,
+          "name": "Game Tests",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": "945",
+      "head": "80ba194397eb2ddaacbb9b5b3d08ee0e2a9b84e1",
+      "runs": [
+        {
+          "id": 52291488738,
+          "name": "Game Tests",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": "946",
+      "head": "ae55aed9cd0484030e6fdde5bbb103f0d545eb26",
+      "runs": []
+    },
+    {
+      "pr": "948",
+      "head": "ce73c5839c7e5ecfad6b2acbea6b1aba0ff3f29c",
+      "runs": [
+        {
+          "id": 52292388734,
+          "name": "Game Tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52292388877,
+          "name": "Save v5 current-format browser",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": "949",
+      "head": "05a314b13c21d6b30144c6e38db6a7674d5a7ee6",
+      "runs": [
+        {
+          "id": 52294030265,
+          "name": "Game Tests",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": "950",
+      "head": "dc3241cfc58a2a6881a92c5c2c3574734f447427",
+      "runs": [
+        {
+          "id": 52296622350,
+          "name": "Game Tests",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "previous_evidence_check": {
+    "pr": "947",
+    "head": "242efbf11df6088dc3de3a93a465769c9fa3e8c4",
+    "runs": [
+      {
+        "id": 52333851267,
+        "name": "Game Tests",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "note": "All listed fix PR heads open, mergeable, nonmerged. #946 doc-only CI not triggered; related local tests. Final evidence head itself checked after commit in PR metadata, so no self-referential SHA."
+}

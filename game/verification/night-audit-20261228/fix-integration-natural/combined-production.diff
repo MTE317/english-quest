@@ -1,0 +1,214 @@
+diff --git a/game/js/battle.js b/game/js/battle.js
+index 49d6a4f..908b8de 100644
+--- a/game/js/battle.js
++++ b/game/js/battle.js
+@@ -1488,6 +1488,13 @@ export function actionOptions(data, game, b, i) {
+       game.party.forEach((_,t)=>{allyTargetReasons[t]=supportTargetBlock(data,game,b,i,s,t,supportContext);});
+     if (currentPureCure(s) && s.kind !== 'cure_all' && !['all', 'self'].includes(s.effect.tgt))
+       game.party.forEach((_,t)=>{allyTargetReasons[t]=pureCureBlock(data,game,b,i,s,t);});
++    // 単体MP供給の実行条件を対象選択にも共有する。満タンの味方や譲渡元自身を
++    // 選んでから問題に答えて失敗することを防ぐ（MP計算・消費条件は変更しない）。
++    const horizon=horizonRule(s);
++    if(horizon?.target==='ally'&&['generate','transfer'].includes(horizon.mp)){
++      const fee=skillMp(data,game.party[i],s,{battle:b,actor:i});
++      game.party.forEach((_,target)=>{allyTargetReasons[target] ||= horizonTargetBlock(data,game,b,i,s,{target},fee);});
++    }
+     const curesPetrify = skillCuresPetrify(data,s);
+     const noAlly = Object.keys(allyTargetReasons).length && game.party.every((member, index) => member.hp <= 0 || (b.allies[index].statuses?.petrify && !curesPetrify) || allyTargetReasons[index]);
+     const steal = s.kind === 'utility' && s.effect.rules?.steal;
+diff --git a/game/js/dungeon.js b/game/js/dungeon.js
+index 101497d..857e864 100644
+--- a/game/js/dungeon.js
++++ b/game/js/dungeon.js
+@@ -920,7 +920,7 @@ export function afterBattle(data, session, updateTown) {
+     delete run.guildPoints;
+     delete run.rankUps;
+     if (b.result === 'win') {
+-      recordMonsterDefeats(g, b.enemies);
++      recordMonsterDefeats(g, b.enemies, {won:true});
+       if (!publicDiscoveryExpedition(recipeData) && run.worldVersion === 2 && run.worldLayout === recipeData.recipeUnlocks?.layout && !run.training)
+         recordRecipeVictory(recipeData, g, b.enemies);
+       const r = battleRewards(data, g, b, {
+diff --git a/game/js/game-state.js b/game/js/game-state.js
+index 1409b60..3c37069 100644
+--- a/game/js/game-state.js
++++ b/game/js/game-state.js
+@@ -418,9 +418,30 @@ export function normalizeSessionGame(data, session) {
+   }
+   if (!session.run && session.game && !session.readOnly && ((data.balance.equipment_weight?.enabled === true
+         && session.game.equipmentWeightGeneration !== WEIGHT_C) || needsPublicEquipment(session.game, data))) {
+-    session.transactTown(game => normalizeGame(data, game));
++    session.transactTown(game => {
++      try { return normalizeGame(data, game); }
++      catch (error) {
++        if (data.currentBattleOnly) session.blockProgressSave(error);
++        throw error;
++      }
++    });
+     return session.game;
+   }
++  // A structurally readable save can still contain invalid nested state.
++  // Normalize the live game and its expedition snapshot together, on a copy.
++  // If any later validation/normalization throws, do not let pagehide or
++  // visibilitychange persist a partly modified original.
++  if (data.currentBattleOnly && session.game) {
++    try {
++      const pending = structuredClone(session.state);
++      normalizeGame(data, pending.game, pending.run);
++      session.state = pending;
++      return session.game;
++    } catch (error) {
++      session.blockProgressSave(error);
++      throw error;
++    }
++  }
+   return normalizeGame(data, session.game, session.run);
+ }
+ 
+diff --git a/game/js/loot.js b/game/js/loot.js
+index 334fdfe..cb50003 100644
+--- a/game/js/loot.js
++++ b/game/js/loot.js
+@@ -306,7 +306,8 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
+       if (named) gear.push(named);
+     }
+     if(stoneV3){
+-      const defeated=enemies.filter(e=>!e.fled&&(e.hp==null||e.hp<=0)).map(e=>({id:e.monsterId,role:dropRefreshRole(data,e)}));
++      // Survival is not a reward exclusion when petrification won the battle.
++      const defeated=enemies.filter(e=>!e.fled&&(e.hp==null||e.hp<=0||e.statuses?.petrify)).map(e=>({id:e.monsterId,role:dropRefreshRole(data,e)}));
+       const rare=special?{id:special.monsterId,reward:special.rare.reward}:null;
+       for(const [id,count] of Object.entries(materialAActive(data)?rollBattleMaterialA(dungeonId,star,defeated,rng,{rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1}):rollBattleStones(dungeonId,star,defeated,rng,rare)))mats[id]=(mats[id]??0)+count;
+     }else if(ranked){
+diff --git a/game/js/monster-knowledge.js b/game/js/monster-knowledge.js
+index 5a4e5ea..c6de4be 100644
+--- a/game/js/monster-knowledge.js
++++ b/game/js/monster-knowledge.js
+@@ -16,10 +16,10 @@ export function encounterMonsters(game, enemies) {
+   }
+ }
+ 
+-/** 戦闘を終えた時点で倒れていた個体だけを、種別ごとに数える。 */
+-export function recordMonsterDefeats(game, enemies) {
++/** HP0の個体を数える。勝利時は石化による行動不能も討伐に含む。 */
++export function recordMonsterDefeats(game, enemies, {won=false}={}) {
+   const defeats = ((game.catalog ??= {}).defeats ??= {});
+-  for (const enemy of enemies) if (enemy.monsterId && enemy.hp <= 0) {
++  for (const enemy of enemies) if (enemy.monsterId && (enemy.hp <= 0 || (won && enemy.statuses?.petrify))) {
+     if (enemy.fled) {
+       const escaped=game.catalog.rareEscapes??={};
+       escaped[enemy.monsterId]=(escaped[enemy.monsterId]??0)+1;
+diff --git a/game/js/pages/challenge-page.js b/game/js/pages/challenge-page.js
+index 12d53bf..906b9e9 100644
+--- a/game/js/pages/challenge-page.js
++++ b/game/js/pages/challenge-page.js
+@@ -108,7 +108,7 @@ function endBattle(result){
+   if(session.run.battle?.result!=='win')throw Error('戦闘はまだ終わっていません。');
+   session.endBattle((game,run)=>{
+     finishBattle(data,game,run.battle);
+-    recordMonsterDefeats(game,run.battle.enemies);
++    recordMonsterDefeats(game,run.battle.enemies,{won:true});
+     // 通常遠征の経験値・AP・ドロップ精算は呼ばない。
+   });
+   try{completeArena();}catch(error){message=error.message;render(view,el('p',{role:'alert'},message),button('精算を再試行',()=>draw()));}
+diff --git a/game/js/picker.js b/game/js/picker.js
+index 435f85e..3e79b57 100644
+--- a/game/js/picker.js
++++ b/game/js/picker.js
+@@ -49,8 +49,15 @@ export class QuestionPicker {
+       this.mixCredit = 0;
+     }
+     this.restoreRetries();
++    const previousMixCredit = this.mixCredit;
+     const pick = (id, reason) => {
+-      if (reason === REASON.NEW) this.store.markIntroduced(id, today);
++      // 初回表示の日次枠を保存できないなら問題をまだ表示しない。
++      // 画面の保存エラー経路で再読込できるよう未確定の状態を戻す。
++      if (reason === REASON.NEW && !this.store.markIntroduced(id, today)) {
++        this.store.load();
++        this.mixCredit = previousMixCredit;
++        throw new Error('学習記録を保存できませんでした。');
++      }
+       this.asked++;
+       this.lastAskedAt.set(id, this.asked);
+       return { word: this.lex.wordsById.get(id), reason };
+diff --git a/game/js/recommendation-roles.js b/game/js/recommendation-roles.js
+index bc2573b..1c6c176 100644
+--- a/game/js/recommendation-roles.js
++++ b/game/js/recommendation-roles.js
+@@ -1,6 +1,8 @@
+ import { design, proficiency } from './f2.js';
+ import { attackReference, referenceEquipment } from './combat-formula.js';
+ import { armorStarFactor, weaponStarFactor } from './early-encounter-balance.js';
++import { ADVENTURE_DESIGN_V4 } from './adventure-design-v4-data.js';
++import { AFFIX_V4_STACK_LIMITS, memberHasAffixV4 } from './affix-design-v4.js';
+ // Recommendation only. These priorities never change battle stats or equipment eligibility.
+ // Each row gives the relative value of offense, healing, durability, speed, MP and control.
+ const roles = {
+@@ -79,7 +81,13 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
+   const role = JOB_ROLES[member.job] ?? 'fighter';
+   const [offense, restore, guard, speed, mana, control] = roles[role];
+   const {attacks, statuses, elements, healing, partyBuff, debuff, shield} = profile;
+-  const rate = key => Math.min(data.affixV2?.registry.get(key)?.cap ?? 100, effects[key] ?? 0) / 100;
++  const v4 = memberHasAffixV4(member);
++  const rate = key => {
++    const [family,target] = key.split(':');
++    const cap = v4 ? (family === 'STATUS_RES' && !target
++      ? AFFIX_V4_STACK_LIMITS.ALL_STATUS_RES : AFFIX_V4_STACK_LIMITS[family]) : undefined;
++    return Math.min(cap ?? data.affixV2?.registry.get(key)?.cap ?? 100, effects[key] ?? 0) / 100;
++  };
+   const physical = 1 + rate('DEF_PIERCE')*.35 + rate('HIT')*.25
+     + st.crit*(.5 + rate('CRIT_DMG'));
+   const magic = 1 + rate('RES_PIERCE')*.35;
+@@ -118,7 +126,12 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
+     const [family,id] = key.split(':');
+     if (family==='ELEM_DMG' && (elements.has(id) || weapon?.elements?.includes(id) || element===id || effects['ELEMENT:'+id])) damage+=rate(key)*.5;
+     if (family==='TYPE_BONUS') damage+=rate(key)*.12;
+-    if (family==='VS_STATUS') damage+=rate(key)*(statuses.has(id) ? .55 : .1);
++    if (family==='VS_STATUS') {
++      // V4 targets are groups, while the equipped skill profile contains
++      // individual ailments. Read the same membership as the combat engine.
++      const matches = statuses.has(id) || v4 && ADVENTURE_DESIGN_V4.statusGroups[id]?.some(status=>statuses.has(status));
++      damage+=rate(key)*(matches ? .55 : .1);
++    }
+     if (family==='STATUS_ON_HIT') utility+=rate(key)*control*.5;
+     if (family==='STATUS_RATE' && (id ? statuses.has(id) : statuses.size)) utility+=rate(key)*control;
+     if (family==='DOT_POWER' && (id ? statuses.has(id) && dot.has(id) : [...statuses].some(s=>dot.has(s))))
+diff --git a/game/js/srs.js b/game/js/srs.js
+index 716bafa..48410f8 100644
+--- a/game/js/srs.js
++++ b/game/js/srs.js
+@@ -36,8 +36,11 @@ export const STAGE_LABEL = Object.freeze({ new: '未解読', learning: '学習
+ 
+ /** ローカル時間の日付の通し番号（1970-01-01 = 0）。boundaryHour 時より前は前の日として数える */
+ export function dayIndex(ms, boundaryHour = 0) {
+-  const d = new Date(ms - boundaryHour * 3600000);
+-  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY_MS);
++  const d = new Date(ms);
++  // 日付は端末の壁時計で切り替える。夏時間をまたぐ日に経過時間を
++  // 4時間引くと、実際の午前4時より1時間ずれてしまう。
++  const localHour = d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600 + d.getMilliseconds() / 3600000;
++  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() - Number(localHour < boundaryHour)) / DAY_MS);
+ }
+ 
+ /** 日付の通し番号 → 'YYYY-MM-DD' */
+diff --git a/game/js/storage.js b/game/js/storage.js
+index f1022ae..9d2964c 100644
+--- a/game/js/storage.js
++++ b/game/js/storage.js
+@@ -313,14 +313,14 @@ export class LearningStore {
+   receipt(id) { this.refresh(); return this.answerReceipts.get(id) ?? null; }
+   /** 初回表示を記録する。帰還・再読込・教材変更でも日次枠を戻さない。 */
+   markIntroduced(id, day, save = true) {
+-    if (this.words.has(id) || this.wasIntroduced(id)) return;
++    if (this.words.has(id) || this.wasIntroduced(id)) return true;
+     const ids = this.introduced.get(day) ?? new Set();
+     ids.add(id);
+     this.introduced.set(day, ids);
+     const pending = this.pending.introduced.get(day) ?? new Set();
+     pending.add(id);
+     this.pending.introduced.set(day, pending);
+-    if (save) this.save();
++    return !save || this.save();
+   }
+   wasIntroduced(id) { return [...this.introduced.values()].some(ids => ids.has(id)); }
+   introducedCount(day) { return this.introduced.get(day)?.size ?? 0; }

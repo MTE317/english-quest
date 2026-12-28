@@ -1,0 +1,48 @@
+保存に失敗した save Error: QuotaExceededError
+    at BlockStorage.setItem (file:///tmp/eq-jewel-audit/game/tests/champion-arena.test.js:94:103)
+    at writeStorage (file:///tmp/eq-jewel-audit/game/js/storage.js?v=step9-debug-cleanup-1:84:13)
+    at SaveStore.write (file:///tmp/eq-jewel-audit/game/js/save.js:151:9)
+    at GameSession.endBattle (file:///tmp/eq-jewel-audit/game/js/save.js:390:21)
+    at finish (file:///tmp/eq-jewel-audit/game/tests/champion-arena.test.js:37:5)
+    at file:///tmp/eq-jewel-audit/game/tests/champion-arena.test.js:106:21
+    at getActual (node:assert:611:5)
+    at strict.throws (node:assert:759:24)
+    at TestContext.<anonymous> (file:///tmp/eq-jewel-audit/game/tests/champion-arena.test.js:106:10)
+    at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+保存に失敗した save Error: QuotaExceededError
+    at BlockStorage.setItem (file:///tmp/eq-jewel-audit/game/tests/champion-arena.test.js:94:103)
+    at writeStorage (file:///tmp/eq-jewel-audit/game/js/storage.js?v=step9-debug-cleanup-1:84:13)
+    at SaveStore.write (file:///tmp/eq-jewel-audit/game/js/save.js:151:9)
+    at GameSession.leaveDungeon (file:///tmp/eq-jewel-audit/game/js/save.js:401:21)
+    at settleChampionVictory (file:///tmp/eq-jewel-audit/game/js/arena-champions.js:103:11)
+    at file:///tmp/eq-jewel-audit/game/tests/champion-arena.test.js:109:40
+    at getActual (node:assert:611:5)
+    at strict.throws (node:assert:759:24)
+    at TestContext.<anonymous> (file:///tmp/eq-jewel-audit/game/tests/champion-arena.test.js:109:29)
+    at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+✔ 全12階級は地域の最終ボスのみで独立解放、ジョブ解放戦には影響しない (28.920328ms)
+✔ 公開マスターは専用敵12体、別々の12枚の透過画像、行動と同★補正を持つ (6.804396ms)
+✔ 不正な設定は登録前に拒否し、既存マスターを変更しない (8.046726ms)
+✔ 開始・勝利・保存失敗・再読込・再戦で報酬を一度だけ精算 (26.204866ms)
+✔ 敗北・逃亡・中止は挑戦前の資産を維持、世代不整合は再開しない (9.002372ms)
+✔ タブ・未解放・挑戦可能・制覇表示、DOMにも未遭遇の敵情報を載せない (7.373289ms)
+✔ 公開版は初期8職、闘技場の順番以外では解放できない (20.592229ms)
+✔ 旧セーブの購入済み職は維持するが旧闘技場クリアでは進めない (22.790433ms)
+✔ 1戦専用ボスは図鑑に登録され、専用画像・行動データを持つ (4.414546ms)
+✔ 途中保存・勝利後再開・初回報酬のみの精算と敗北ロールバック (13.262166ms)
+✔ 現行v5の町・戦闘中・復元元から廃止済み職解放マーカーだけを整理する (40.3016ms)
+✔ 闘技場v2の5種族・弱点数・全状態異常の有効数と実戦係数が一致する (11.340932ms)
+✔ 闘技場v2ローダーは不完全な相性・旧プロファイル・重複種族・不正な予告を拒否する (12.827802ms)
+✔ 全ボスの全24行動が条件成立時に実戦エンジンで動作する (306.294915ms)
+✔ 旧ボス途中の保存は損失なく戻し、確定済み勝利は旧図鑑で精算して解放を保持する (9.302583ms)
+✔ 段階変化はHPに応じて一方向に進み、回復で巻き戻らない (0.575693ms)
+✔ 旧版キャッシュと現行版の敵マスターを別URLで提供し、検証済みの戦闘設定を保持する (1.41161ms)
+✔ 闘技場で逃亡の実行・失敗・保存再開と無報酬帰還ができる (15.195388ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3143.405329

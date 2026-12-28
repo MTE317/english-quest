@@ -1,0 +1,165 @@
+[
+  {
+    "knockouts": 52,
+    "endingKnockouts": 20,
+    "hpSpent": 224747,
+    "mpSpent": 10406,
+    "enemyActions": 297,
+    "blocked": 0,
+    "tag": "control",
+    "delta": {
+      "battles": 54,
+      "wins": 52,
+      "questions": 636,
+      "correct": 636,
+      "clears": 10,
+      "defeats": 2,
+      "retreats": 0,
+      "lootGold": 726600,
+      "effects": 42500,
+      "shop": 162400,
+      "enhance": 365645,
+      "habitat": 16000,
+      "claims": 0,
+      "sales": 0,
+      "gearLoot": 154,
+      "dismantled": 127
+    },
+    "newJobSkillUses": {},
+    "endLevel": 75,
+    "goldBefore": 146950,
+    "goldAfter": 144505,
+    "arenaQuestions": 0,
+    "arenaProbe": null,
+    "actualQuestionTotal": 636,
+    "outcomes": {
+      "clear": 10,
+      "loss": 2
+    },
+    "firstSite": "map12_hollow_cliffs",
+    "firstQ": 37,
+    "firstOutcome": "clear"
+  },
+  {
+    "knockouts": 55,
+    "endingKnockouts": 17,
+    "hpSpent": 248703,
+    "mpSpent": 10754,
+    "enemyActions": 327,
+    "blocked": 0,
+    "tag": "unlock-transfer",
+    "delta": {
+      "battles": 54,
+      "wins": 53,
+      "questions": 690,
+      "correct": 690,
+      "clears": 11,
+      "defeats": 1,
+      "retreats": 0,
+      "lootGold": 758700,
+      "effects": 42500,
+      "shop": 198000,
+      "enhance": 397565,
+      "habitat": 45000,
+      "claims": 0,
+      "sales": 0,
+      "gearLoot": 155,
+      "dismantled": 139
+    },
+    "newJobSkillUses": {
+      "V2-paladin-A01": 16
+    },
+    "endLevel": 76,
+    "goldBefore": 146950,
+    "goldAfter": 169985,
+    "arenaQuestions": 20,
+    "arenaProbe": {
+      "policy": "unlock-transfer",
+      "sourceTrip": 158,
+      "sourceQuestions": 7139,
+      "attempts": [
+        {
+          "tier": 1,
+          "outcome": "win",
+          "questions": 4,
+          "correct": 4,
+          "rounds": 1,
+          "knockouts": 0,
+          "itemCounts": {},
+          "reviewPool": 807,
+          "newJobs": 9
+        },
+        {
+          "tier": 2,
+          "outcome": "win",
+          "questions": 16,
+          "correct": 16,
+          "rounds": 3,
+          "knockouts": 0,
+          "itemCounts": {},
+          "reviewPool": 807,
+          "newJobs": 9
+        }
+      ],
+      "transfer": {
+        "index": 1,
+        "fee": 0,
+        "from": "knight",
+        "to": "paladin",
+        "apBefore": 387,
+        "apAfter": 187,
+        "weaponBefore": 7,
+        "weaponAfter": 7,
+        "equippedNew": [
+          "V2-paladin-A01",
+          "V2-paladin-A02",
+          "V2-paladin-A06",
+          "V2-paladin-P02",
+          "V2-paladin-P03",
+          "V2-paladin-P04"
+        ],
+        "loadout": {
+          "actions": [
+            "V2-knight-A01",
+            "V2-knight-A03",
+            "V2-knight-A07",
+            "V2-knight-A06",
+            "V2-paladin-A01",
+            "V2-paladin-A02",
+            "V2-paladin-A06"
+          ],
+          "passives": [
+            "V2-knight-P02",
+            "V2-knight-P01",
+            "V2-knight-P03",
+            "V2-paladin-P02",
+            "V2-paladin-P03",
+            "V2-paladin-P04"
+          ],
+          "ultimate": [
+            "V2-knight-U01"
+          ]
+        },
+        "used": {
+          "actions": 14,
+          "passives": 15
+        },
+        "capacity": {
+          "actions": 15,
+          "passives": 15
+        }
+      },
+      "goldBefore": 146950,
+      "goldAfter": 146950,
+      "arenaQuestions": 20
+    },
+    "actualQuestionTotal": 710,
+    "outcomes": {
+      "clear": 11,
+      "loss": 1
+    },
+    "firstSite": "map12_hollow_cliffs",
+    "firstQ": 36,
+    "firstOutcome": "clear"
+  }
+]

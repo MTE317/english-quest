@@ -1,0 +1,11 @@
+--- game/verification/night-audit-natural/discovery-frontier.mjs	2026-12-28 23:28:04.063443879 +0900
++++ game/verification/night-audit-natural/discovery-endgame-focus.mjs	2026-12-28 23:28:04.109577490 +0900
+@@ -296,7 +296,7 @@
+  // star is legally eligible, spend some effort exploring actual known exits.
+  // Native discovery picks and conditions are unchanged. Budget/Lv/cooldown
+  // still limit selection; no automated discovery or extra rewards.
+- const stalled=trip-discoveryProgress.trip>=discoveryStallTrips;
++ const stalled=trip-discoveryProgress.trip>=discoveryStallTrips || (avg>=120 && stopTarget==="map20-main" && !g.worldJourney.seen.includes(d.worldRoutes.nodes.find(n=>n.id==="map20_void_core")?.key));
+  if(stalled&&!eligible.some(x=>x.node.rank>maxClear)&&g.gold>=Math.max(4000,maxClear*1500)){
+   const viable=pool.filter(({node})=>{
+    const boss=Boolean(node.bossId||Object.keys(node.fixedBattles??{}).length);
