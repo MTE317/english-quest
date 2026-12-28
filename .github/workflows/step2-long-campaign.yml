@@ -1,0 +1,182 @@
+name: STEP2 long organic campaign
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/step2-long-campaign.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  BASE_SHA: f6ff56c30a18431e440d42fd6a198c705b7843df
+  MAX_TRIPS: '600'
+  MAX_BATTLES: '5000'
+  MAX_BATTLE_QUESTIONS: '400'
+  EFFECTS: standard
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        profile: [beginner, standard, advanced, completionist]
+        accuracy: ['1', '0.9', '0.8', '0.7']
+        seed: [long-a, long-b]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f6ff56c30a18431e440d42fd6a198c705b7843df
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact pinned production and runner revision
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$BASE_SHA"
+          test -z "$(git status --porcelain)"
+          node --test game/tests/step2-simulation-policy.test.js
+      - name: New game to MAP20 main clear or explicit cap
+        env:
+          PROFILE: ${{ matrix.profile }}
+          ACCURACY: ${{ matrix.accuracy }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/eq-out"
+          export CHECKPOINT="$RUNNER_TEMP/eq-out/checkpoint.json"
+          node --version > "$RUNNER_TEMP/eq-out/node-version.txt"
+          env | grep -E '^(BASE_SHA|PROFILE|ACCURACY|SEED|MAX_TRIPS|MAX_BATTLES|MAX_BATTLE_QUESTIONS|EFFECTS)=' | sort > "$RUNNER_TEMP/eq-out/config.txt"
+          set +e
+          timeout --signal=TERM --kill-after=30s 165m node --max-old-space-size=4096 game/verification/step2-simulation/campaign.mjs "$ACCURACY" "$SEED" > "$RUNNER_TEMP/eq-out/trace.jsonl" 2> "$RUNNER_TEMP/eq-out/stderr.txt" &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do
+            sleep 30 &
+            sleeper=$!
+            wait "$sleeper"
+            if test -s "$CHECKPOINT"; then
+              python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); t=d["totals"]; print("Committed trip",d["trip"],"battles",t["battles"],"questions",t["questions"],"clears",t["clears"],flush=True)' "$CHECKPOINT"
+            fi
+          done
+          wait "$pid"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/eq-out/exit-code.txt"
+          # Time-limited observation is censored, not a gameplay loss or success.
+          if test "$rc" != 0 && test "$rc" != 124; then exit "$rc"; fi
+      - name: Produce auditable per-star and per-role summary
+        if: always()
+        env:
+          PROFILE: ${{ matrix.profile }}
+          ACCURACY: ${{ matrix.accuracy }}
+          SEED: ${{ matrix.seed }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os,json,pathlib,collections
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"eq-out"
+          p.mkdir(exist_ok=True)
+          def read(name,default=None):
+              f=p/name
+              return json.loads(f.read_text()) if f.exists() else default
+          rc=int((p/"exit-code.txt").read_text()) if (p/"exit-code.txt").exists() else None
+          cp=read("checkpoint.json",{})
+          rows=[]
+          invalid=0
+          if (p/"trace.jsonl").exists():
+              for line in (p/"trace.jsonl").read_text().splitlines():
+                  try: rows.append(json.loads(line))
+                  except json.JSONDecodeError: invalid+=1
+          # Only checkpoint-committed whole expeditions are credited.
+          trips=[r for r in rows if r.get("type")=="trip" and r["trip"]<=cp.get("trip",0)]
+          final=next((r for r in reversed(rows) if r.get("type")=="summary"),{})
+          watchdog=next((r for r in reversed(rows) if r.get("type")=="blocked"),{})
+          bystar={}
+          cumul={"battles":0,"questions":0}
+          for r in trips:
+              star=str(r["star"])
+              a=bystar.setdefault(star,{"trips":0,"clears":0,"losses":0,"retreats":0,"scouts":0,"wipes":0,"battles":0,"wins":0,"questions":0,"correct":0,"blockedActions":0,"awardedAp":0,"awardedXp":0,"goldDelta":0,"lootGold":0,"spentEffects":0,"drawnGear":0,"retainedGear":0,"roles":{},"town":{},"materials":{},"materialLoot":{},"materialSpend":{},"itemUse":{},"firstAttempt":None,"firstClear":None,"lastParty":None})
+              a["trips"]+=1
+              for outcome,key in [("clear","clears"),("loss","losses"),("retreat","retreats"),("scout","scouts")]:
+                  a[key]+=int(r["outcome"]==outcome)
+              a["wipes"]+=int(bool(r.get("wiped")))
+              for k,v in [("battles","battles"),("wins","won"),("questions","q"),("correct","correct"),("awardedAp","awardedAp"),("awardedXp","awardedXp"),("goldDelta","goldDelta"),("lootGold","lootGold"),("spentEffects","spentEffects"),("drawnGear","drawnGear"),("retainedGear","retainedGear")]:
+                  a[k]+=r.get(v,0)
+              for k,v in [("town","spentTown"),("materials","materialDelta"),("materialLoot","materialLoot"),("materialSpend","materialSpend"),("itemUse","itemUse")]:
+                  for id,n in r.get(v,{}).items(): a[k][id]=a[k].get(id,0)+n
+              if a["firstAttempt"] is None: a["firstAttempt"]={"trip":r["trip"],"questionsBefore":cumul["questions"],"battlesBefore":cumul["battles"],"levels":r["startLvs"],"weaponStars":r["startWeaponStars"],"gold":r["startGold"]}
+              cumul["questions"]+=r["q"]
+              cumul["battles"]+=r["battles"]
+              if a["firstClear"] is None and r["outcome"]=="clear": a["firstClear"]={"trip":r["trip"],"questions":cumul["questions"],"battles":cumul["battles"],"levels":r["lvs"],"weapons":r["weapon"],"gold":r["gold"]}
+              a["lastParty"]={"levels":r["lvs"],"weapons":r["weapon"],"gold":r["gold"],"ap":sum(m["ap"] for m in r["earnedParty"])}
+              for b in r["diagnostics"]:
+                  d=a["roles"].setdefault(b["role"],{"battles":0,"wins":0,"questions":0,"correct":0,"knockouts":0,"blockedActions":0})
+                  d["battles"]+=1
+                  d["wins"]+=int(b["outcome"]=="win")
+                  for key in ["questions","correct","knockouts"]: d[key]+=b.get(key,0)
+                  blocked=b.get("blocked",0)
+                  d["blockedActions"]+=blocked
+                  a["blockedActions"]+=blocked
+          last=trips[-1] if trips else {}
+          totals=cp.get("totals",{})
+          status=final.get("cutoff") if rc==0 and final else ("wall_time_limit" if rc==124 else "watchdog" if watchdog else "engine_error" if rc is not None else "setup_or_interrupted")
+          # A trace cannot silently omit a persisted trip (nor count a partial one).
+          consistent=len(trips)==cp.get("trip",0) and cumul["battles"]==totals.get("battles",0) and cumul["questions"]==totals.get("questions",0) and all(r["trip"]==i+1 for i,r in enumerate(trips))
+          result={"baselineSHA":os.environ["BASE_SHA"],"profile":os.environ["PROFILE"],"accuracy":float(os.environ["ACCURACY"]),"seed":os.environ["SEED"],"effects":os.environ["EFFECTS"],"exitCode":rc,"status":status,"complete":bool(final.get("complete")) and rc==0,"trip":cp.get("trip",0),"reachedClearedStar":last.get("reached",0),"highestAttemptedStar":max((r["star"] for r in trips),default=0),"finalBossStar":last.get("finalBossStar",0),"discovered":last.get("discovered",0),"regions":last.get("regions",0),"levels":last.get("lvs",[]),"gold":last.get("gold"),"runnerConfig":cp.get("config"),"totals":totals,"stars":bystar,"consistent":consistent,"invalidTraceLines":invalid,"watchdog":bool(watchdog)}
+          (p/"cell-summary.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps({k:v for k,v in result.items() if k not in ("totals","stars","runnerConfig")}))
+          if not consistent or invalid or (rc==0 and not final) or totals.get("blockedActions",0)>0: raise SystemExit(1)
+          PY
+      - name: Preserve full traces and restartable checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: step2-long-${{ matrix.seed }}-${{ matrix.profile }}-${{ matrix.accuracy }}
+          path: ${{ runner.temp }}/eq-out/
+          retention-days: 30
+          if-no-files-found: error
+  aggregate:
+    if: always()
+    needs: campaign
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: step2-long-*
+          path: cell-artifacts
+      - name: Aggregate all 32 cells without excluding missing or censored outcomes
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,itertools,collections,os
+          profiles=["beginner","standard","advanced","completionist"]
+          accs=[1,.9,.8,.7]
+          seeds=["long-a","long-b"]
+          cells={}
+          for p in pathlib.Path("cell-artifacts").rglob("cell-summary.json"):
+              r=json.loads(p.read_text()); key=(r["seed"],r["profile"],r["accuracy"])
+              assert key not in cells
+              cells[key]=r
+          expected=list(itertools.product(seeds,profiles,accs))
+          missing=[{"seed":s,"profile":p,"accuracy":a} for s,p,a in expected if (s,p,a) not in cells]
+          rows=[cells[k] for k in expected if k in cells]
+          result={"expected":len(expected),"received":len(rows),"missing":missing,"complete":sum(r["complete"] for r in rows),"statuses":dict(collections.Counter(r["status"] for r in rows)),"cells":rows}
+          pathlib.Path("aggregate.json").write_text(json.dumps(result,indent=2)+"\n")
+          lines=["# STEP2 campaign outcome",f"Received {len(rows)}/{len(expected)}; MAP20 clear: {result['complete']}. Missing and capped cells are not clears.","","| Seed | Profile | Accuracy | Last cleared ★ | Attempts | Battles | Questions | Status |","|---|---|---:|---:|---:|---:|---:|---|"]
+          for k in expected:
+              r=cells.get(k); s,p,a=k
+              lines.append(f"| {s} | {p} | {a:.0%} | {r['reachedClearedStar'] if r else '-'} | {r['trip'] if r else '-'} | {r['totals'].get('battles',0) if r else '-'} | {r['totals'].get('questions',0) if r else '-'} | {r['status'] if r else 'missing'} |")
+          lines.append("")
+          pathlib.Path("aggregate.md").write_text("\n".join(lines))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write("\n".join(lines))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: step2-long-aggregate
+          path: |
+            aggregate.json
+            aggregate.md
+          retention-days: 30
+          if-no-files-found: error
