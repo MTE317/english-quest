@@ -18,7 +18,25 @@ export function distinguishNames(enemies) {
 }
 
 
-export function chooseAuthoredFormation(formation,rng,data,monsterLure) {
-  const count=Number(drawWeighted(Object.entries(formation.counts),rng,([,weight])=>weight)[0]);
-  return drawWeighted(formation.patterns.filter(p=>p.count===count),rng,p=>p.weight*(monsterLure?(data.materialCleanupVersion===2?explorationPatternWeight(data,monsterLure,p):monsterLurePatternWeight(data,monsterLure,p)):1));
+// Compare species and multiplicities, not IDs or display order of patterns.
+export const formationKey = ids => JSON.stringify([...ids].sort());
+
+export function chooseAuthoredFormation(formation,rng,data,monsterLure,avoidKey) {
+  const weight=p=>p.weight*(monsterLure?(data.materialCleanupVersion===2?explorationPatternWeight(data,monsterLure,p):monsterLurePatternWeight(data,monsterLure,p)):1);
+  let patterns=formation.patterns;
+  let counts=Object.entries(formation.counts);
+  if (avoidKey) {
+    const alternatives=patterns.filter(p=>formationKey(p.enemies)!==avoidKey && weight(p)>0 && formation.counts[p.count]>0);
+    if (alternatives.length) {
+      // Condition the original two-stage distribution on a different composition.
+      counts=counts.map(([count,w])=>{
+        const total=rows=>rows.filter(p=>p.count===Number(count)).reduce((sum,p)=>sum+weight(p),0);
+        const all=total(patterns);
+        return [count,all>0?w*total(alternatives)/all:0];
+      }).filter(([,w])=>w>0);
+      patterns=alternatives;
+    }
+  }
+  const count=Number(drawWeighted(counts,rng,([,w])=>w)[0]);
+  return drawWeighted(patterns.filter(p=>p.count===count),rng,weight);
 }

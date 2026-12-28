@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realGameData, MemoryStorage } from './helpers.js';
-import { createNewGame, normalizeGame } from '../js/game-state.js';
+import { createNewGame, normalizeGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
+import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
+import {formationKey,chooseAuthoredFormation} from '../js/encounter-shared.js';
 import { startRun, startNextBattle, afterBattle, chooseWorldExit, returnToTown } from '../js/dungeon.js';
 
 const world = realGameData({ world: true });
@@ -161,4 +163,76 @@ test('更新前に開始したボス戦のセーブでも、逃走後は同じ�
   assert.equal(boss.monsterId, bossId);
   assert.equal(boss.hp, boss.maxHp);
   assert.equal(boss.mp, boss.maxMp);
+});
+
+// Public authored encounters use two-stage weighted formations, not the historical pools above.
+const live = await loadLiveData();
+
+test('現行通常戦は同じ敵構成を除外し、逃走後の保存再開でも毎回別編成を抽選する',()=>{
+  const storage=new MemoryStorage();
+  let session=new GameSession({storage});
+  session.startNew(createNewGame(live,defaultPartySpecs(live)));
+  startRun(live,session,{dungeonId:'map1_grassland',stoneId:'00',seed:37});
+  session.updateRun(run=>{delete run.bounty;});
+  const patterns=session.run.route[0].worldEncounter.formation.patterns;
+  assert.ok(new Set(patterns.map(p=>formationKey(p.enemies))).size>1);
+  const earned=structuredClone(session.run.earned);
+  let previous;
+  for(let i=0;i<15;i++){
+    const rng=session.run.rng;
+    startNextBattle(live,session);
+    const b=session.run.battle;
+    const key=formationKey(patterns.find(p=>p.id===b.enemies[0].formationId).enemies);
+    assert.notEqual(key,previous);
+    assert.notEqual(session.run.rng,rng);
+    assert.equal(session.run.retryFormation,undefined);
+    const saved=structuredClone(b);
+    session=new GameSession({storage});
+    session.load(live);
+    assert.deepEqual(session.run.battle,saved);
+    flee(live,session);
+    assert.equal(session.run.retryFormation,key);
+    assert.equal(session.run.floor,1);
+    assert.equal(session.run.battleIndex,0);
+    assert.deepEqual(session.run.earned,earned);
+    session=new GameSession({storage});
+    session.load(live);
+    assert.equal(session.run.retryFormation,key);
+    previous=key;
+  }
+  win(live,session);
+  assert.equal(session.run.retryFormation,undefined);
+  assert.equal(session.run.floor,2);
+});
+
+test('再抽選は同種・同数で並び順だけ違う編成も除外し、候補1種では元の抽選に戻る',()=>{
+  const patterns=[{id:'a',count:2,enemies:['a','b'],weight:10},
+    {id:'b',count:2,enemies:['b','a'],weight:10},
+    {id:'c',count:1,enemies:['c'],weight:1}];
+  const f={counts:{1:1,2:100},patterns};
+  const key=formationKey(['a','b']);
+  assert.equal(chooseAuthoredFormation(f,()=>.99,live,null,key).id,'c');
+  assert.equal(chooseAuthoredFormation({...f,counts:{2:100},patterns:patterns.slice(0,2)},()=>0,live,null,key).id,'a');
+});
+
+test('現行固定戦は再抽選対象外で逃走後も同じ編成を全回復して再戦する',()=>{
+  // Use an actual public fixed-boss route, keeping all other rules of the public release.
+  const storage=new MemoryStorage(), s=new GameSession({storage});
+  s.startNew(createNewGame(live,defaultPartySpecs(live)));
+  startRun(live,s,{dungeonId:'map1_grassland',stoneId:'00',seed:37});
+  const row=live.dungeonFloors.find(r=>r.worldFixedEncounter&&r.dungeonId==='map1_grassland')
+    ?? live.dungeonFloors.find(r=>r.worldFixedEncounter);
+  s.updateRun(run=>{
+    run.dungeonId=row.dungeonId;
+    run.route=live.dungeonFloors.filter(r=>r.dungeonId===row.dungeonId);
+    run.floor=row.floor;
+    delete run.bounty;
+  });
+  startNextBattle(live,s);
+  const original=structuredClone(s.run.battle.enemies);
+  s.run.battle.enemies[0].hp=1;
+  flee(live,s);
+  assert.equal(s.run.retryFormation,undefined);
+  startNextBattle(live,s);
+  assert.deepEqual(s.run.battle.enemies,original);
 });

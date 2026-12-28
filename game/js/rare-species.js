@@ -124,7 +124,7 @@ export function rareDefeat(enemies) {
   return enemies.find(e=>e.rare && !e.fled && e.hp<=0);
 }
 
-// 通常編成と戦闘の乱数列は消費しない。再読み込み・同じ戦闘番号での逃げ直しで再抽選しない。
+// 通常編成と戦闘の乱数列は消費しない。同じ遭遇中の再抽選は防ぎ、現行の逃走精算時のみ枠を解除する。
 export function addRareEncounter(run,enemies,roleOf,random) {
   if (run.rareVersion!==1 || !sites.has(run.dungeonId) || run.training || !enemies.length ||
       enemies.some(e=>e.rare || e.boss || e.bounty || roleOf(e)!=='normal')) return;

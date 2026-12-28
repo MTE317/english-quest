@@ -245,3 +245,25 @@ test('混成戦から再開した希少種が逃げても観測は成立し、�
     assert.equal(restored.game.catalog.rareEncounters[id],1);
   }
 });
+
+test('現行通常戦の逃走精算後は希少種も次の遭遇で再抽選する',()=>{
+  const s=sessionFor(siteFor('ap'));
+  const formation=s.run.route.find(r=>r.floor===s.run.floor).worldEncounter.formation;
+  const first=formation.patterns.find(p=>p.id===s.run.battle.enemies[0].formationId);
+  assert.ok(first);
+  s.run.battle.result='fled';
+  afterBattle(data,s);
+  assert.equal(s.run.rareSlot,undefined);
+  // Single normal composition fixture: ensure the rarity draw, rather than a strong
+  // enemy formation's exclusion rule, determines whether the rare appears again.
+  s.updateRun(run=>{
+    const f=run.route.find(r=>r.floor===run.floor).worldEncounter.formation;
+    f.patterns=[first];
+    f.counts={[first.count]:1};
+    run.rareRng=1972;
+  });
+  const before=s.run.rareRng;
+  startNextBattle(data,s);
+  assert.notEqual(s.run.rareRng,before);
+  assert.ok(s.run.battle.enemies.at(-1).rare);
+});
