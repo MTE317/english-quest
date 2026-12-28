@@ -41,7 +41,7 @@ function fixture(fn, dataForView = data, seed = 167) {
   Object.assign(globalThis, { Node: Element, document: { createElement: t => new Element(t), createTextNode: s => new Element('', String(s)) }, confirm: () => true });
   try {
     const game = createNewGame(dataForView, defaultPartySpecs(dataForView));
-    game.storage.gear = []; game.storage.materials = { essence_life_1: 1, enchant_powder: 40, enhancement_stone_1: 3 };
+    game.storage.gear = []; game.storage.materials = dataForView.materialCleanupVersion===1?{}:{ essence_life_1: 1, enchant_powder: 40, enhancement_stone_1: 3 };
     const gear = makeGear(game, 'greatsword_t1', { rarity: 'epic', affixes: { STR: 5, MAG: 3 }, affixOrigins: { STR: 'common', MAG: 'common' } });
     game.storage.gear.push(gear);
     let generators = 0;
@@ -299,7 +299,7 @@ test('道具屋から魔素交換を廃止し、工房で合算・不足・確�
     assert.ok('disabled' in button(blocked,'強化する').attrs);
     const root = shop({mode:'mana'});
     assert.doesNotMatch(root.textContent,/魔素交換/);
-    button(root,'エッセンス交換');
+    assert.doesNotMatch(root.textContent,/エッセンス交換/);
     game.storage.materials.mana_star_1 = 12;
     const ready = gearView();
     assert.match(ready.textContent,/消費内訳　強化石 ★1 ×6、魔素 ★1 ×5/);
@@ -465,7 +465,7 @@ test('V4の公開画面に調合・再付与の操作や旧タブを残さない
     assert.equal(state.tab,'gear');
     assert.deepEqual(nodes(root).filter(n=>n.attrs['data-workshop-tab']).map(n=>n.textContent),['装備強化','分解']);
     const store=shop({mode:'alchemy'});
-    assert.deepEqual(nodes(store).filter(n=>n.attrs.role==='tab').map(n=>n.textContent),['道具屋','エッセンス交換']);
+    assert.deepEqual(nodes(store).filter(n=>n.attrs.role==='tab').map(n=>n.textContent),[]);
     assert.deepEqual(game,before);
   },current);
 });

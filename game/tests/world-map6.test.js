@@ -194,7 +194,7 @@ test(`第${region}地域の通常${patternCount}編成をすべて実抽選し�
       }
       const info=dropRefreshMonsterInfo(data,game,m,n.id).rewards[0];
       assert.ok(info.materials.some(r=>r.id==='mana_star_'+n.rank));
-      assert.ok(info.materials.some(r=>data.essenceDefs.get(r.id)?.essenceStage===Math.min(5,Math.ceil(n.rank/2))));
+      assert.ok(info.materials.every(r=>r.id==='mana_star_'+n.rank));
       if(id.startsWith(prefix))for(const item of info.named)named.set(item.id,item.rate);
     }
   }
