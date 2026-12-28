@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Scheduler, STAGE, dayIndex } from '../js/srs.js';
+import { Scheduler, STAGE, dayIndex, dayToString } from '../js/srs.js';
 import { LearningStore, LEARNING_KEY, SAVE_KEY } from '../js/storage.js';
 import { GameSession } from '../js/save.js';
 import { readJson, MemoryStorage, DAY, T0 } from './helpers.js';
@@ -136,4 +136,22 @@ test('dayIndex は（切り替わりの時刻を指定しなければ）0時で�
   const b = new Date(2026, 10, 21, 23, 59).getTime();
   assert.equal(dayIndex(a), dayIndex(b));
   assert.equal(dayIndex(b + 2 * 60000), dayIndex(a) + 1);
+});
+
+
+test('夏時間切替日も端末の午前4時で学習日が切り替わる', () => {
+  const previous = process.env.TZ;
+  process.env.TZ = 'America/New_York';
+  try {
+    for (const [month, date, before, after] of [
+      [2, 14, '2027-03-13', '2027-03-14'], // spring forward
+      [10, 7, '2027-11-06', '2027-11-07'], // fall back
+    ]) {
+      assert.equal(dayToString(dayIndex(new Date(2027, month, date, 3, 59).getTime(), 4)), before);
+      assert.equal(dayToString(dayIndex(new Date(2027, month, date, 4, 0).getTime(), 4)), after);
+    }
+  } finally {
+    if (previous === undefined) delete process.env.TZ;
+    else process.env.TZ = previous;
+  }
 });

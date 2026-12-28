@@ -36,8 +36,11 @@ export const STAGE_LABEL = Object.freeze({ new: '未解読', learning: '学習�
 
 /** ローカル時間の日付の通し番号（1970-01-01 = 0）。boundaryHour 時より前は前の日として数える */
 export function dayIndex(ms, boundaryHour = 0) {
-  const d = new Date(ms - boundaryHour * 3600000);
-  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY_MS);
+  const d = new Date(ms);
+  // 日付は端末の壁時計で切り替える。夏時間をまたぐ日に経過時間を
+  // 4時間引くと、実際の午前4時より1時間ずれてしまう。
+  const localHour = d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600 + d.getMilliseconds() / 3600000;
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() - Number(localHour < boundaryHour)) / DAY_MS);
 }
 
 /** 日付の通し番号 → 'YYYY-MM-DD' */
