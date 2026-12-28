@@ -59,3 +59,30 @@ browser tests use actual Chromium UI except explicitly injected storage failure,
 - Exact victory-overlay の5ケース（途中勝利/逃走時継続、最終勝利時停止・専用SE、BGM/SE off、再読込）成功。
 - 390px新規実UIの最初から帰還まで成功、3戦39正答、出発後に問題を再読込して同じ選択肢とanswer receipt、初回回答後と帰還後にも再読込、学習履歴39問・セーブ状態不変、コンソール/HTTPエラー0。自然の初期編成・実際に獲得した報酬のみ。実際の経過時間はCPU共有のため参考値。
 - 120日100%正答で全語接触 30/60/90分 = 日67/35/24、120日目の現在習得1591/1546/1303（全習得未達、期間打切り）。この逆転はこの教材選択と正答モデルでの数値であり、実使用での習熟の逆転を主張するものではない。
+
+## 追加感度・独立シード検証
+同じ45日・18秒/問仮定で現行90%,70%も実施。現在習得/初出語：
+
+|分/日|90%|70%|
+|---:|---:|---:|
+|30|495/1006|161/544|
+|60|533/1600|256/939|
+|90|573/1600|380/1332|
+
+候補Aを独立シード（+10000）・80%で再確認：60分 現行512/1354→候補541/1425、90分 現行567/1600→候補752/1600。1回目と違うシードでも同方向だが人為的な正誤モデルと少数系列のため一般化しない。
+```sh
+DAYS=45 BATCHED=1 ACCURACIES=.9,.7 node game/verification/night-audit-browser/learning-scheduling.mjs
+DAYS=45 BATCHED=1 ACCURACIES=.8 MINUTES=60,90 SEED_OFFSET=10000 node game/verification/night-audit-browser/learning-scheduling.mjs
+DAYS=45 BATCHED=1 ACCURACIES=.8 MINUTES=60,90 SEED_OFFSET=10000 SCHEDULED_ANCHOR=1 node game/verification/night-audit-browser/learning-scheduling.mjs
+BASE_URL=http://127.0.0.1:8769 NODE_PATH=/tmp/eq-browser/node_modules node game/verification/night-audit-browser/enchant-catalog-browser.cjs
+```
+
+追加 browser tests (exact CI-equivalent dependencies):
+- save-v5/browser-cutover.cjs: 390/1280pxで全850技能の詳細・習得・強化、旧保存を明示移行しない、学習/日誌維持、廃止開発模擬戦のガード、エラー0。
+- study-journal/browser-smoke.cjs: 320/390/1280px、空セーブ時のマスターデータ取得なし、記録・報酬・履歴・編集と引当、書込失敗、統計設定。破損/将来形式の保存を6画面で保護。
+- guild-habitat/rewards-browser.cjs: 320/390/1280px、購入・観測/完成報酬・既受取済み報酬から差額のみ再精算、再読込、横幅。
+- enchant-catalog-browser.cjs: 新規現行v5、320/390/1280pxで全144種類×★1/12=288表示/幅、カテゴリ/系統、3刻印石、効果範囲、有料未購入地点の非開示。実際の保存game/run変更なし、横幅超過とJS/HTTPエラー0。閲覧遷移の自動保存ではsavedAtメタデータは更新され得る。
+
+追加の新規実ゲーム導線 (同じ exact Chromium)：320px/1280pxの2独立シードで3戦ずつ、35/32正答で帰還完了。実際の学習ID・報酬を保存から取得し、帰還後に学習累計、装備UID（9/8件）、獲得G（1,210/1,320G）の一度だけの反映、再読込整合を確認。書き込み注入なし、overflow/HTTP/JSエラーなし。双方で新規問題→再読込同一問題→回答→再読込→連戦→無料帰還。320px/1280pxの初回出発→操作可能は3.40/3.04秒、保存再読込→問題は2.87/11.21秒（ホスト共有負荷の参考値のみ）。旧ハーネスの描画待ち競合で1件打切り後、修正再試行した。
+- material-icons/browser.cjs 320/390px、ダンジョン・所持品・日誌報酬代表素材アイコンdecode/横幅合格。
+- guild-habitat/loot-catalog-browser.cjs 320/390/1280px、検索・詳細・購入済み限定・保存/横幅合格。ただしこれは旧V3フラグ指定テストであり、現行V4の証明にはしない（現行は別の enchant-catalog-browser.cjs）。

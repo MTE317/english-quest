@@ -1,0 +1,5 @@
+{"width":320,"checks":"no-save zero data requests, new game, journal gold/material, transaction rollback, history/edit/debt, records/settings, overflow","townLoad":{"ms":3000,"dataRequests":58}}
+{"width":390,"checks":"no-save zero data requests, new game, journal gold/material, transaction rollback, history/edit/debt, records/settings, overflow","townLoad":{"ms":4168,"dataRequests":58}}
+{"width":1280,"checks":"no-save zero data requests, new game, journal gold/material, transaction rollback, history/edit/debt, records/settings, overflow","townLoad":{"ms":2827,"dataRequests":58}}
+PASS broken save is protected on all six progress pages
+PASS future save is protected on all six progress pages
