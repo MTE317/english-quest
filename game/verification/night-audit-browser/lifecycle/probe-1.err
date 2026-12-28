@@ -1,0 +1,42 @@
+locator.click: Timeout 35000ms exceeded.
+Call log:
+[2m  - waiting for locator('.battle-next')[22m
+[2m    - locator resolved to <button class="battle-next">次へ</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is inert[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is inert[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    4 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is inert[22m
+[2m    - retrying click action[22m
+[2m      - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m  - element was detached from the DOM, retrying[22m
+
+    at /tmp/eq-browser-lifecycle/lifecycle-probe.cjs:76:37 {
+  log: [
+    "  - waiting for locator('.battle-next')",
+    '    - locator resolved to <button class="battle-next">次へ</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is inert',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is inert',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    4 × waiting for element to be visible, enabled and stable',
+    '      - element is inert',
+    '    - retrying click action',
+    '      - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '  - element was detached from the DOM, retrying'
+  ],
+  name: 'TimeoutError'
+}

@@ -1,0 +1,3 @@
+Error: Timed out: Boolean(document.querySelector('.battle-controls:not([inert]) .battle-commands')&& !document.querySelector('.dungeon-entrance'))
+    at retry (/tmp/eq-browser-lifecycle/lifecycle-raw-cdp.cjs:65:140)
+    at async /tmp/eq-browser-lifecycle/lifecycle-raw-cdp.cjs:55:5

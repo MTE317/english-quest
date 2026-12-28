@@ -38,3 +38,5 @@ Reproduce in repo root:
 node --import ./game/verification/champion-arena/memoize.mjs game/verification/nightly-20261228/earned-arena.mjs game/verification/nightly-20261228/earned-arena-results/checkpoints > raw.jsonl
 ```
 Current production gameplay unchanged.
+
+Related native suites: 18/18 successful with the already-merged #942 test correction from a6c40a5cf0ff78ee1cf87ffbebcee81503f5e12f (same production paths). On exact #941 the suite was 17/18 with actual images present; sole failure was stale raw taunt-affinity expectation corrected by #942, no new bug or duplicate change.
