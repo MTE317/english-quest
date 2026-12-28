@@ -1,3 +1,4 @@
+import { blockedSaveMessage } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
@@ -313,17 +314,17 @@ function draw() {
   view.classList.toggle('facility-view', !!inFacility);
   view.classList.toggle('guild-view', !!inFacility && facility.id === 'guild');
   setSceneMusic(inFacility ? (facility.id === 'guild' ? 'tavern' : 'facility') : 'town');
-  if (session.readOnly) {
-    render(view, sceneHeader('冒険者の町', 'town'), el('p', { class: 'panel' }, 'このセーブは、より新しいバージョンのゲームで作成されています。'), townUtilityLinks());
+  const blocked = blockedSaveMessage(session);
+  if (blocked) {
+    render(view, sceneHeader('冒険者の町', 'town'), el('p', { class: 'panel error', role:'alert' }, blocked),
+      el('a',{class:'btn',href:'save.html'},'セーブ管理へ'), townUtilityLinks());
     return;
   }
   if (!g?.party) {
     render(view, sceneHeader('冒険者の町', 'town', {
       detail: '仲間を編成してダンジョンへ。英語の4択に正解すると、仲間が攻撃やスキルを繰り出します。',
       action: heroAction('party.html', 'パーティーを作る'),
-    }), session.loadStatus === 'broken'
-      ? el('p', { class: 'panel error', role: 'alert' }, 'セーブを読み込めませんでした。元のデータは自動で上書きしていません。')
-      : null, townUtilityLinks());
+    }), townUtilityLinks());
     return;
   }
   if (!facility || session.inDungeon) return showHome(g);
@@ -355,6 +356,7 @@ function refresh() {
       url.searchParams.set('facility', 'guild'); url.searchParams.set('tab', legacyGuildTab);
       history.replaceState(null, '', url);
     }
+    if (blockedSaveMessage(session)) { draw(); return; }
     data = await loadGameData();
     refresh();
     if (location.hash === '#job-payment') document.getElementById('job-payment')?.scrollIntoView({block:'nearest'});

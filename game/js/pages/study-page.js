@@ -1,3 +1,4 @@
+import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { luckStone } from '../adventure-stones-v3.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=material-detail-1';
@@ -24,6 +25,7 @@ const initialTab = new URLSearchParams(location.search).get('tab');
 let activeTab = tabs.some(([id]) => id === initialTab) ? initialTab : 'journal';
 let period = 'day', anchor = localDate(), historyLimit = 20;
 const colors = ['#74b9ff', '#a29bfe', '#55efc4', '#ffeaa7', '#fdcb6e', '#fd79a8', '#b2bec3'];
+const rewardAmount = reward => reward.id === 'gold' ? `${reward.count.toLocaleString('ja-JP')} G` : `×${reward.count}`;
 const time = minutes => `${Math.floor(minutes / 60)}時間${minutes % 60}分`;
 function act(fn, onSuccess = () => {}, afterDraw = () => {}) {
   let succeeded = false;
@@ -109,17 +111,17 @@ function rewardPanel(status) {
         let reward;
         act(game => {
           reward = drawStudyReward(game, data, config, kind);
-          return reward.id==='gold'?`${reward.count.toLocaleString('ja-JP')} Gを獲得しました。`:`${reward.name} ×${reward.count}を獲得しました。`;
+          return reward.id==='gold'?`${rewardAmount(reward)}を獲得しました。`:`${reward.name} ${rewardAmount(reward)}を獲得しました。`;
         }, () => {}, () => showReward(reward));
       },
     }, el('strong', {}, kind==='luck'?spriteIcon('star-luck-crystal'):null,label), el('small', {}, studyMaterialRange(data,table,kind,rank)), el('span', {}, '1回引く')))),
     el('details', {}, el('summary', {}, '抽選確率を見る'),
       el('p',{},'ゴールド：報酬★の基準収入の10%。星運の魔晶石は1個。'),
       el('p',{},'星運の魔晶石：',studyGradeWeights(rank,'luck').map((w,i)=>el('span',{},i?' ／ ':null,materialIcon(luckStone(i)),['下級','中級','上級'][i]+' '+w+'%')))),
-    journalOf(session.game).draws.length ? el('details', {}, el('summary', {}, '最近の獲得素材'),
+    journalOf(session.game).draws.length ? el('details', {}, el('summary', {}, '最近の報酬'),
       journalOf(session.game).draws.slice(-10).reverse().map(row => el('p', { class: 'small' },
         data.materials.has(row.id)?materialIcon(data.materials.get(row.id),row.id):null,
-        `${new Date(row.at).toLocaleString('ja-JP')} ／ ${row.name} ×${row.count}（${studyRewardLabel(row.rank)}・${row.tier}）`))) : null);
+        `${new Date(row.at).toLocaleString('ja-JP')} ／ ${row.name} ${rewardAmount(row)}（${studyRewardLabel(row.rank)}・${row.tier}）`))) : null);
 }
 function historyPanel(entries) {
   return el('section', { class: 'panel study-card' }, el('h2', {}, '学習履歴'),
@@ -171,9 +173,9 @@ function showReward(reward) {
     },
   }, el('p', { class: 'study-reward-tier' }, reward.tier),
     el('h2', { id: 'study-reward-title' }, reward.id==='gold'?'ゴールドを獲得！':'素材を獲得！'),
-    el('div', { class: 'study-reward-symbol', 'aria-hidden': 'true' }, data.materials.has(reward.id)?materialIcon(data.materials.get(reward.id),reward.id):spriteIcon(reward.kind)),
+    el('div', { class: 'study-reward-symbol', 'aria-hidden': 'true' }, reward.id==='gold'?'G':data.materials.has(reward.id)?materialIcon(data.materials.get(reward.id),reward.id):spriteIcon(reward.kind)),
     el('p', { class: 'study-reward-name', id: 'study-reward-description' }, reward.name),
-    el('strong', { class: 'study-reward-count' }, reward.id==='gold'?`${reward.count.toLocaleString('ja-JP')} G`:`×${reward.count}`),
+    el('strong', { class: 'study-reward-count' }, rewardAmount(reward)),
     el('p', { class: 'muted small' }, `${studyRewardLabel(reward.rank)} の報酬`),
     el('p', { class: 'small' }, reward.id==='gold'?'所持金に追加しました。':'所持品に追加しました。'),
     el('button', { type: 'button', class: 'primary', autofocus: true, onclick: close }, '閉じる'));
@@ -201,6 +203,7 @@ function draw() {
 }
 (async () => {
   try {
+    if (showBlockedSave(view, session)) return;
     const [gd, rewards] = await Promise.all([loadGameData(), loadJson('study_rewards.json')]);
     data = gd; config = rewards.data;
     if (session.game && !session.readOnly && !session.inDungeon) normalizeSessionGame(data, session);
