@@ -13,7 +13,7 @@ export const EXPLORATION_TEXT = `探索の心得（パーティー永続） 戦�
 
 // 受取済みの記録そのものを参照し、旧セーブでも素材の再請求なしで有効化する。
 export function explorationBonus(game) {
-  return Array.isArray(game.habitatRewardClaims) && game.habitatRewardClaims.includes(EXPLORATION_REWARD)
+  return game.materialCleanupVersion!==1 && Array.isArray(game.habitatRewardClaims) && game.habitatRewardClaims.includes(EXPLORATION_REWARD)
     ? EXPLORATION_RATE : 0;
 }
 
