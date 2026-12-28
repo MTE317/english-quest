@@ -418,8 +418,29 @@ export function normalizeSessionGame(data, session) {
   }
   if (!session.run && session.game && !session.readOnly && ((data.balance.equipment_weight?.enabled === true
         && session.game.equipmentWeightGeneration !== WEIGHT_C) || needsPublicEquipment(session.game, data))) {
-    session.transactTown(game => normalizeGame(data, game));
+    session.transactTown(game => {
+      try { return normalizeGame(data, game); }
+      catch (error) {
+        if (data.currentBattleOnly) session.blockProgressSave(error);
+        throw error;
+      }
+    });
     return session.game;
+  }
+  // A structurally readable save can still contain invalid nested state.
+  // Normalize the live game and its expedition snapshot together, on a copy.
+  // If any later validation/normalization throws, do not let pagehide or
+  // visibilitychange persist a partly modified original.
+  if (data.currentBattleOnly && session.game) {
+    try {
+      const pending = structuredClone(session.state);
+      normalizeGame(data, pending.game, pending.run);
+      session.state = pending;
+      return session.game;
+    } catch (error) {
+      session.blockProgressSave(error);
+      throw error;
+    }
   }
   return normalizeGame(data, session.game, session.run);
 }
