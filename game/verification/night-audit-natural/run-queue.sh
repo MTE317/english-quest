@@ -37,6 +37,19 @@ PY2
 # Campaign queue: two workers only, early policy diagnosis prioritized.
 # Optional second argument extends 100/80 arms from earned checkpoints to
 # cumulative 300 trips. Never run the first and second queues concurrently.
+if [[ "${2:-}" == progressive-extend ]]; then
+  ( run_case native-1-a 1 a "${LONG_TRIPS:-500}" standard threshold frontier ) &
+  (
+    if [[ -f "$OUT/progressive-route-1-a.checkpoint.json" ]]; then
+      run_case progressive-route-1-a 1 a "${LONG_TRIPS:-500}" standard threshold progressive
+    else
+      BRANCH_FROM="$OUT/prepared-branch-source/prepared-route-1-a.checkpoint.json" MAX_TRIPS="${LONG_TRIPS:-500}" MAX_BATTLES="${LONG_BATTLES:-1600}" MEMO=1 EFFECTS=standard RECOVERY_POLICY=threshold ROUTE_PREP=progressive CAMPAIGN_TACTICS=standard CAMPAIGN_RECOMMEND_EVERY=3 CHECKPOINT="$OUT/progressive-route-1-a.checkpoint.json" node --import ./game/verification/champion-arena/memoize.mjs game/verification/night-audit-natural/campaign.mjs 1 a >> "$OUT/progressive-route-1-a.jsonl" 2>> "$OUT/progressive-route-1-a.stderr"
+      echo "$?" > "$OUT/progressive-route-1-a.exit"
+    fi
+  ) &
+  wait
+  exit
+fi
 if [[ "${2:-}" == prepared-extend ]]; then
   ( run_case native-1-a 1 a "${LONG_TRIPS:-500}" standard threshold frontier ) &
   ( run_case prepared-route-1-a 1 a "${LONG_TRIPS:-500}" standard threshold prepared ) &

@@ -34,6 +34,7 @@ def aggregate(path):
         'effectMode':rows[0].get('effectMode'),
         'recoveryPolicy':rows[-1].get('recoveryPolicy','threshold'),
         'routePrep':rows[-1].get('routePrep','frontier'),
+        'branchLineage':rows[-1].get('branchLineage'),
         'status': ('blocked' if blocked else ending.get('cutoff','complete') if ending else 'running_or_interrupted'),
         'tripCount':len(rows),
         'questions':sum(x['q'] for x in rows),
@@ -56,6 +57,11 @@ def aggregate(path):
         'learningReasons':dict(Counter(k for row in rows for battle in row['diagnostics'] for k,n in battle.get('learning',{}).items() for _ in range(n))),
         'byStar':{},
     }
+    lineage=result['branchLineage']
+    if lineage:
+        post=[r for r in rows if r['trip']>lineage['sourceTrip']]
+        result['postFork']={'trips':len(post),'questions':sum(r['q'] for r in post),'battles':sum(r['battles'] for r in post),
+            'outcomes':dict(Counter(r['outcome'] for r in post))}
     for key in ('lootGold','spentEffects','awardedXp','awardedAp'):
         result[key]=sum(row.get(key,0) for row in rows)
     result['spentTown']={}

@@ -145,3 +145,39 @@ the two longer priority extensions. `screening-trips.jsonl.gz` preserves
 the actual generated rows and `screening-checkpoints.json.gz` contains only
 the synthetic, earned town state plus verification-only learning storage.
 They are developer evidence, not user data or the latest ongoing results.
+
+### Recovered progressive branch after cloud reprovisioning, Dec 28
+At 21:44 JST the computer disconnected and was reprovisioned. Local
+post-screening raw outputs were not recoverable. The existing remote
+#947 audit branch preserved the capped screening checkpoint archive.
+Recovered exact checkpoint from that archive; no game/XP/gear resources
+are modified. Standard100 resumes its own trip60 at Lv24 (196 battles,
+1975 questions). Progressive100 forks its own **archived prepared trip30**
+at Lv11 (93 battles,909 questions,4970G), not the lost later trip105.
+The latter distinction matters: prior observations of higher progress
+from the lost run are not mixed into this new trajectory.
+
+The progressive scout policy offers a known next-star ordinary route when
+five of six current-tier weapons are held, party Lv is within 2 of the
+current cleared-tier upper band, and town G >= max(8000,★×2500). The
+placed enemy mean level must be within +5, tightened by prior losses up
+to three. If no suitable normal site exists, a fixed boss may be tried
+within +2, tightened on prior losses. Eligibility, cooldown and fallback
+are all native route choices using earned assets. A checkpoint stores
+`branchLineage` metadata; shared prefix is not independent evidence.
+
+For the recovered fork, restore archived checkpoint and trip log, copy
+prepared checkpoint to `prepared-branch-source/` and copy its trip rows
+into `progressive-route-1-a.jsonl`. Resume with exactly two worker slots:
+
+```sh
+LONG_TRIPS=500 LONG_BATTLES=1600 bash game/verification/night-audit-natural/run-queue.sh /path/to/results progressive-extend
+python game/verification/night-audit-natural/snapshot.py /path/to/results /new/snapshot/dir
+```
+
+The snapshot script reads durable town checkpoints first, then exposes
+exact raw rows up to each checkpoint, validates their battle/question
+cumulative counts, and emits compressed rows, compressed generated
+checkpoints, and compact aggregate. An active snapshot is not a complete
+campaign. File evidence is safe to preserve remotely; it contains only
+artificial game sessions with legally earned resources.
