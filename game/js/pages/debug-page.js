@@ -1,6 +1,6 @@
-import { loadGameData } from '../gamedata.js?v=exploration-3';
+import { loadGameData } from '../gamedata.js?v=town-step5-1';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=battle-step3-1';
+import { normalizeSessionGame } from '../game-state.js?v=town-step5-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { DEBUG_ACTIONS, applyTownDebugAction, debugMaterialIds } from '../town-debug-actions.js?v=battle-step3-1';
 

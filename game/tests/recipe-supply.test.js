@@ -7,7 +7,7 @@ import { materialsForEnemy } from '../js/loot.js';
 import { makeEncounter } from '../js/encounter.js';
 import { snapshotRewardProfile } from '../js/monster-rewards.js';
 import { convertMaterials, essenceConversionTarget } from '../js/essences.js';
-import { parseMaterialNeed, matchesNeed } from '../js/town.js';
+import { parseMaterialNeed, matchesNeed } from '../verification/legacy-town/material-needs.js';
 import { canBrew, brew, canCraft, craft, craftAccess } from '../verification/legacy-adventure-v3/workshop.js';
 import { readJson } from './helpers.js';
 

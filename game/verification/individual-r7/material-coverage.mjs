@@ -3,7 +3,7 @@ import { snapshotRewardProfile } from '../../js/monster-rewards.js';
 import { materialsForEnemy } from '../../js/loot.js';
 import { essenceConversionTarget } from '../../js/essences.js';
 import { effectiveAlchemyRecipe, individualDefinition, individualRecipe } from '../../js/individual-equipment.js';
-import { matchesNeed, parseMaterialNeed } from '../../js/town.js';
+import { matchesNeed, parseMaterialNeed } from '../legacy-town/material-needs.js';
 
 const data=loadData({worldLayout:'map5'});
 data.equipmentRules.activeAffixGeneration=2;

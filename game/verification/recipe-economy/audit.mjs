@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { loadData } from '../../../sim/balance.mjs';
 import { materialsForEnemy } from '../../js/loot.js';
-import { matchesNeed, parseMaterialNeed } from '../../js/town.js';
+import { matchesNeed, parseMaterialNeed } from '../legacy-town/material-needs.js';
 import * as monsterRewards from '../../js/monster-rewards.js';
 
 export function auditRecipes(data) {

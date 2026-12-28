@@ -1,5 +1,5 @@
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
-import { hasGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
+import { hasGuildHabitat } from '../guild-habitat.js?v=town-step5-1';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=d-route-1';
 import { discoveryStatus } from '../world-discovery.js?v=exploration-3';

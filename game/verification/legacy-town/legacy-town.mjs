@@ -3,7 +3,8 @@ import { roundGold, goldScale } from '../../js/gold.js';
 import { allowedDungeons } from '../../js/dungeon.js';
 import { currentRank } from './rank.js';
 import { monsterPool } from '../../js/encounter.js';
-import { calendarOf, matchesNeed, parseMaterialNeed } from '../../js/town.js';
+import { calendarOf } from '../../js/town.js';
+import { matchesNeed, parseMaterialNeed } from './material-needs.js';
 
 // ---------------- ギルド：クエスト ----------------
 const questRules = (data) => data.balance.quest_board ?? {};

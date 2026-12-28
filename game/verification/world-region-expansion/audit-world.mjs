@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { loadData } from '../../../sim/balance.mjs';
 import { materialsForEnemy } from '../../js/loot.js';
-import { matchesNeed, parseMaterialNeed } from '../../js/town.js';
+import { matchesNeed, parseMaterialNeed } from '../legacy-town/material-needs.js';
 import { snapshotRewardProfile } from '../../js/monster-rewards.js';
 
 const layout=process.env.EQ_WORLD_LAYOUT??'map5';

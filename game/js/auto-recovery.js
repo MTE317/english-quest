@@ -19,8 +19,8 @@ import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, acti
 import { maxHp, maxMp } from './character.js?v=battle-step3-1';
 import { effectiveSkill } from './growth.js?v=battle-step3-1';
 import { skillCuresPetrify } from './skill-cure-targets.js';
-import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=exploration-3';
-import { itemShopStock } from './town.js?v=battle-step3-1';
+import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=town-step5-1';
+import { itemShopStock } from './town.js?v=town-step5-1';
 
 export const AUTO_RECOVERY_MAX_STEPS = 200;
 export const PHASES = ['revive', 'cure', 'hp', 'mp'];

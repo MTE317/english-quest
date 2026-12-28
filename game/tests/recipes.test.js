@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame } from '../js/game-state.js';
 import { craft, brew, canCraft, canBrew } from '../verification/legacy-adventure-v3/workshop.js';
-import { parseMaterialNeed, matchesNeed } from '../js/town.js';
+import { parseMaterialNeed, matchesNeed } from '../verification/legacy-town/material-needs.js';
 import { canEquip, computeStats, gearEffects, makeGear, maxHp } from '../js/character.js';
 import { equipmentEffectValue } from '../js/equipment-scaling.js';
 import { createBattle, makeEnemy, setPending, resolvePending, skillMp, battleStats } from '../js/battle.js';

@@ -7,7 +7,7 @@ import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=champion-combat-2';
 import { installAdventureRewardsV4 } from './adventure-rewards-v4.js?v=battle-step3-1';
-import { installChampionArena } from './arena-champions.js?v=battle-step3-1';
+import { installChampionArena } from './arena-champions.js?v=town-step5-1';
 import { installAlchemyV2, retireAlchemyProducts } from './alchemy-v2.js?v=step9-save-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=frostoria-2';
 import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=current-battle-2';

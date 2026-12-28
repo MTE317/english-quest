@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { loadData, rngFor } from '../../../sim/balance.mjs';
 import { makeEncounter, makeWorldBountyOffer, planWorldBounty } from '../../js/encounter.js';
 import { rollBattleLoot, materialsForEnemy } from '../../js/loot.js';
-import { matchesNeed, parseMaterialNeed } from '../../js/town.js';
+import { matchesNeed, parseMaterialNeed } from '../legacy-town/material-needs.js';
 import { snapshotRewardProfile, activeRewardProfile } from '../../js/monster-rewards.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { essenceConversionTarget } from '../../js/essences.js';

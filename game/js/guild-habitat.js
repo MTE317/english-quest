@@ -58,7 +58,26 @@ function slotOrder(value) {
 
 export function guildHabitatInfo(data, game, dungeonId, currentSeason) {
   if (!guildHabitatOffers(data,game).some(offer => offer.id === dungeonId && offer.purchased)) return null;
+  return buildHabitatInfo(data,game,dungeonId,new Set(game.catalog?.monsters ?? []),currentSeason);
+}
+
+// 一括集計は購入・発見の照合と遭遇済み集合の生成を一度で済ませる。
+export function guildHabitatInfos(data,game,currentSeason) {
+  const encountered = new Set(game.catalog?.monsters ?? []);
+  return new Map(guildHabitatOffers(data,game).filter(o=>o.purchased)
+    .map(o=>[o.id,buildHabitatInfo(data,game,o.id,encountered,currentSeason)]));
+}
+
+function buildHabitatInfo(data,game,dungeonId,encountered,currentSeason) {
   const node = worldNode(data,dungeonId);
+  if (data.materialCleanupVersion === 2 && data.currentWorldOnly && data.seasonCalendarRetired) {
+    const ids = new Set((node.habitat ?? []).map(row=>row.id).filter(id=>data.monsters.has(id)));
+    const rareId = !node.pending && rareHabitatId(data,dungeonId);
+    if (rareId) ids.add(rareId);
+    const slots = [...ids].sort((a,b)=>slotOrder(dungeonId+':'+a)-slotOrder(dungeonId+':'+b)||a.localeCompare(b))
+      .map(id=>({seasonNames:'通年',inSeason:true,encounteredId:encountered.has(id)?id:null,hasLockedRecipe:false}));
+    return {floors:node.battles,recipes:{unlocked:0,total:0},slots};
+  }
   const source = node.habitat ?? [...(node.sections ? node.sections.flatMap(section=>section.pool) : node.pool ?? []), node.bossId]
     .filter(id=>id && data.monsters.has(id)).map(id=>({id,season:data.monsters.get(id).season || 'all'}));
   const available = new Map();
@@ -79,7 +98,6 @@ export function guildHabitatInfo(data, game, dungeonId, currentSeason) {
     if (isRecipeUnlocked(data, game, equipmentId)) recipes.unlocked += 1;
     else lockedRecipeMonsters.add(rule.monster);
   }
-  const encountered = new Set(game.catalog?.monsters ?? []);
   const slots = [...available].sort(([a],[b]) => slotOrder(dungeonId + ':' + a) - slotOrder(dungeonId + ':' + b) || a.localeCompare(b))
     .map(([id,seasonSet]) => {
       const all = seasonSet.has('all') || (seasons.length > 0 && seasons.every(s=>seasonSet.has(s.id)));

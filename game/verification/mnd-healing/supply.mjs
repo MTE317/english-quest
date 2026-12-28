@@ -2,7 +2,7 @@ import { buildGameData } from '../../js/gamedata.js';
 import { loadRaw, measureSupply } from '../monster-materials-v2/supply.mjs';
 import { readJson } from '../../tests/helpers.js';
 import { craftAccess, craftNeeds } from '../legacy-adventure-v3/workshop.js';
-import { matchesNeed } from '../../js/town.js';
+import { matchesNeed } from '../legacy-town/material-needs.js';
 import { aptitudeMul } from '../../js/character.js';
 
 const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('legacy/recipe_unlocks.json')});

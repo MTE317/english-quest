@@ -7,7 +7,7 @@ import { materialCandidates, monsterMaterialRows, rollMonsterMaterials } from '.
 import { monsterLootSummary } from '../js/monster-rewards.js?v=comprehensive-audit-1';
 import { rollBattleLoot, materialsForEnemy } from '../js/loot.js?v=individual-weapon-rules-1';
 import { canCraft, craft, craftAccess, craftNeeds } from '../verification/legacy-adventure-v3/workshop.js?v=regional-craft-quality-1';
-import { matchesNeed } from '../js/town.js?v=return-rank-1';
+import { matchesNeed } from '../verification/legacy-town/material-needs.js';
 import { startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown } from '../js/dungeon.js?v=return-rank-1';
 import { stealableIds } from '../js/battle.js?v=battle-commands-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';

@@ -2,7 +2,7 @@ import { materialCleanupActive } from "./material-cleanup.js";
 import { stoneV3Active } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { RETIRED_ADVENTURE_MATERIALS_V4 } from './adventure-rewards-v4.js?v=battle-step3-1';
-import { activeArenaTier } from './arena-champions.js?v=battle-step3-1';
+import { activeArenaTier } from './arena-champions.js?v=town-step5-1';
 import { arenaJobsActive, migrateArenaJobs } from './arena-jobs.js?v=champion-combat-2';
 import {introTrialActive,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js?v=gear12-1';
 import { skillRefreshVersion, usesSkillRefresh } from './skill-refresh.js';
