@@ -29,7 +29,7 @@ const root=path.resolve(__dirname,'..'),base='http://english-quest.test';
     const data=await loadGameData(),game=createNewGame(data,defaultPartySpecs(data));
     if(game.adventureDesignVersion!==4)throw Error('V4 must be the public default');
     game.gold=20000;
-    for(const [id,row] of data.materials)if(id==='mana_star_1'||id==='equipment_stone_sword')game.storage.materials[id]=20;
+    for(const [id,row] of data.materials)if(id.startsWith('adventure_jewel_')||id==='equipment_stone_sword')game.storage.materials[id]=20;
     new GameSession().startNew(game);
    });
    await page.goto(base+'/game/index.html?facility=items&tab=alchemy');
