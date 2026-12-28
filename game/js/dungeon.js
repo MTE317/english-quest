@@ -20,7 +20,7 @@ import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomO
 import { AFFIX_DESIGN_V4, affixV4Active, AFFIX_V4_GROUP_NAMES } from './affix-design-v4.js';
 import { adventureContextV4, quoteAdventureEffectsV4, commitAdventurePaymentV4, retainAdventurePaymentV4,
   adventureEffectV4, isAdventureCombatV4, adventureCombatEntryV4, adventureCombatBuffsV4,
-  ADVENTURE_SLOTS_V4 } from './adventure-effects-v4.js?v=battle-step3-1';
+  ADVENTURE_SLOTS_V4 } from './adventure-effects-v4.js?v=exploration-3';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
 import { crystalDropSnapshot } from './rarity-items.js?v=affix-transfer-1';
 import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=step9-save-1';
@@ -31,7 +31,7 @@ import { usesMap1Loot } from './map1-crafting.js?v=step9-debug-cleanup-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=gear12-1';
 import { activeRewardProfile } from './monster-rewards.js?v=step9-debug-cleanup-1';
 import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=d-route-1';
-import { discoverAfterClear } from './world-discovery.js?v=d-route-1';
+import { discoverAfterClear } from './world-discovery.js?v=exploration-3';
 import { explorationBonus } from './guild-habitat-rewards.js?v=battle-step3-1';
 import { gainAp } from './ap.js?v=step9-save-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
@@ -46,7 +46,7 @@ import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } f
 import { recordMonsterDefeats } from './monster-knowledge.js?v=observed-actions-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=gear12-1';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=battle-step3-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=exploration-3';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=battle-step3-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=battle-step3-1';
 import { calendarOf } from './town.js?v=battle-step3-1';
@@ -671,7 +671,7 @@ function prepareNextBattle(data, run, game) {
   const enemies = bountyFight ? structuredClone(run.bountyEncounter.enemies) : retryBoss ? structuredClone(saved.enemies) : makeEncounter(data, run.dungeonId, run.floor, rng, {
     boss: isBossBattle(data, run), season, bountyId: bounty,
     quests: game.quests ?? [], rowOverride: runFloorRow(data, run),
-    monsterLure: !current&&(adventureEffectV4(run,run.dungeonId,'monster')||alchemyApplies(encounterForAlchemyRun(run,'monster'),data.dungeons.get(run.dungeonId)?.rank))?game:null,
+    monsterLure: (adventureEffectV4(run,run.dungeonId,'monster')||(!current&&alchemyApplies(encounterForAlchemyRun(run,'monster'),data.dungeons.get(run.dungeonId)?.rank)))?game:null,
   });
   if (!bountyFight && !retryBoss) applyEnemyTacticsForRun(run, enemies);
   const approach=applyScopedBossBasicAttacks(run,enemies);

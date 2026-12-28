@@ -19,3 +19,11 @@
 
 正本: `game/js/material-economy-a-data.js`、`game/js/material-economy-a.js`。旧比較用ルールは明示的なfixtureに限る。
 検証: `game/tests/material-economy-a.test.js`、`game/verification/material-economy-a/measure.mjs`。
+
+## 探索系追加効果（復活・追加）
+
+探索の選択肢は「魔物探索」「ダンジョン探索」「賞金首探索」。前二者はゴールドのみで出発時に1枠ずつ購入（重複不可・現地で追加不可）。賞金首の費用・素材・遭遇率は変更しない。
+
+- 魔物探索：ランダム戦闘の通常・強敵の未遭遇編成は重み5倍、遭遇済み未討伐編成は3倍、討伐済みは1倍。編成内の最大倍率を使用し、敵数の抽選・固定戦・賞金首・希少種の抽選は変更しない。遭遇・討伐情報は戦闘ごとに更新し、対象のいない地点は選択不可。
+- ダンジョン探索：踏破時の発見率+30pt（上限100%）。条件未達成の接続・発見済み・確定発見には影響せず、利用価値のある接続がない地点は選択不可。メインの失敗回数救済+10ptと加算する。
+- 価格は [探索効果の費用](../../game/js/exploration-effects.js) を正本とする。[全123地点の収支検証](../../game/verification/difficulty-design/exploration-fees.csv) は公開敵編成・戦闘Gの式で30シード相当の周回を再現した結果（任意の賞金首・売却・回復費・学習収入は含めない）。再実行：`node game/verification/difficulty-design/exploration-fees.mjs`。

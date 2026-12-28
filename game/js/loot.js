@@ -15,7 +15,7 @@ import { rarityFirstForRun } from './rarity-first.js?v=ultimate-rarity-2';
 import { rollRarityCrystals } from './rarity-items.js?v=affix-transfer-1';
 import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
 import { affixV4ForRun, AFFIX_DESIGN_V4, dungeonProfileV4, dungeonGearWeightV4 } from './affix-design-v4.js';
-import { adventureSearchWeight, adventureEffectV4, activeAdventureEffectsV4, convertStarLuckDrops, starLuckCrystalId } from './adventure-effects-v4.js?v=battle-step3-1';
+import { adventureSearchWeight, adventureEffectV4, activeAdventureEffectsV4, convertStarLuckDrops, starLuckCrystalId } from './adventure-effects-v4.js?v=exploration-3';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=step9-save-1';
 import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=battle-step3-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';

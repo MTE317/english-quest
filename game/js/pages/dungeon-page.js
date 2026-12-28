@@ -1,10 +1,10 @@
-import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=battle-step3-1';
+import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=exploration-3';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=battle-step3-1';
 import { itemIcon } from '../ui/item-icons.js?v=material-icons-a-1';
 // 現行遠征：発見済み地点から出発 → 戦闘 → 踏破・発見結果 → 町へ
-import { loadGameData } from '../gamedata.js?v=battle-step3-1';
+import { loadGameData } from '../gamedata.js?v=exploration-3';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
@@ -16,7 +16,7 @@ import {
   allowedStones, startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown,
   runFloorCount,
   flushPendingLoot,
-} from '../dungeon.js?v=battle-step3-1';
+} from '../dungeon.js?v=exploration-3';
 import { backpackSummary } from '../loot.js?v=battle-step3-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=battle-step3-1';
 import { createBattleView } from '../ui/battle-view.js?v=battle-step3-1';
@@ -33,7 +33,7 @@ import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import { portraitIcon } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=battle-entrance-art-1';
 import { worldNode, ensureWorldJourney, worldEntries, worldDataForRun } from '../world-journey.js?v=d-route-1';
-import { discoveryStatus } from '../world-discovery.js?v=d-route-1';
+import { discoveryStatus } from '../world-discovery.js?v=exploration-3';
 import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=d-route-1';
 import { createDungeonDiscoveries } from '../ui/dungeon-discovery.js?v=d-route-1';
 

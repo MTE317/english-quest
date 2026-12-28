@@ -57,7 +57,7 @@ test('全★20宝珠の価格・個数・不足時の拒否・3枠決済',()=>{
   const trio=[{key:'offense',target:'physical'},{key:'element_guard',target:'fire'},{key:'status_guard',target:'limit'}];
   for(const p of trio){const c=jewelPayment(star,p.key,p.target);g.storage.materials[c.id]=c.count;}
   const q=quoteAdventureEffectsV4(g,ctx,trio);assert.equal(Object.values(q.materials).reduce((a,b)=>a+b,0),3*C.jewelCosts[star-1]);
-  assert.throws(()=>quoteAdventureEffectsV4(g,ctx,[{key:'monster'}]),/廃止/);
+  assert.deepEqual(quoteAdventureEffectsV4(g,{...ctx,hasMonster:true},[{key:'monster'}]).materials,{});
  }
 });
 test('希少種同族刻印を取り消し、格下補正は宝珠だけ、図鑑初回選択は地点限定',()=>{

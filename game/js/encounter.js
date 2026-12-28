@@ -6,10 +6,10 @@ import { makeEnemy } from './battle.js?v=battle-step3-1';
 import { affixSum } from './character.js?v=battle-step3-1';
 import { memberMods } from './growth.js?v=battle-step3-1';
 
-import { drawWeighted, distinguishNames, chooseAuthoredFormation } from './encounter-shared.js?v=step9-save-1';
+import { drawWeighted, distinguishNames, chooseAuthoredFormation } from './encounter-shared.js?v=exploration-3';
 import { monsterPool as legacyMonsterPool, encounterWeights as legacyEncounterWeights,
-  legacyPlanBounty, legacyPlanWorldBounty, legacyMakeWorldBountyOffer, legacyMakeEncounter } from './encounter-legacy.js?v=battle-step3-1';
-export { bossEscorts } from './encounter-legacy.js?v=battle-step3-1';
+  legacyPlanBounty, legacyPlanWorldBounty, legacyMakeWorldBountyOffer, legacyMakeEncounter } from './encounter-legacy.js?v=exploration-3';
+export { bossEscorts } from './encounter-legacy.js?v=exploration-3';
 
 export function monsterPool(data,dungeonId,season,options={}) {
   if (!data.currentBattleOnly) return legacyMonsterPool(data,dungeonId,season,options);

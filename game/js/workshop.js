@@ -13,7 +13,7 @@ import { genericCraftNeed, essenceWeight } from './essences.js?v=gear12-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { isAffixV4Gear, affixV4Active } from './affix-design-v4.js';
-import { starLuckCrystalId } from './adventure-effects-v4.js?v=battle-step3-1';
+import { starLuckCrystalId } from './adventure-effects-v4.js?v=exploration-3';
 import { STAR_LUCK_DISMANTLE_CHANCE } from './adventure-rewards-v4.js?v=battle-step3-1';
 import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=battle-step3-1';
 import { rollSet, rerollValue, rerollBlockReason, enchantCost, numericEffect } from './enchantment-roll.js?v=alchemy-loot-1';

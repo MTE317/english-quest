@@ -1,6 +1,6 @@
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=material-icons-a-1';
-import { loadGameData } from '../gamedata.js?v=battle-step3-1';
+import { loadGameData } from '../gamedata.js?v=exploration-3';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
 import { normalizeSessionGame } from '../game-state.js?v=battle-step3-1';
