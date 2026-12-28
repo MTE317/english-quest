@@ -7,6 +7,7 @@ import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 import { skillCuresPetrify } from '../skill-cure-targets.js';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
 import { battleEnemyArt, prepareEntranceEnemyArt } from './enemy-sprite.js?v=battle-entrance-art-1';
+import { prepareEntranceCssArt } from './battle-entrance-visuals.js?v=battle-entrance-layout-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { newAnswerId, withLearningLock } from '../storage.js?v=step9-debug-cleanup-1';
 import { battleCheckpoint } from '../battle-checkpoint.js';
@@ -623,9 +624,9 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const old = root.children[index];
       if (!old) root.append(card);
       else if (card.classList.contains('targetable') || !old.isEqualNode(card)) {
-        // 最初の行動でカードのHP・予告などが変化しても、準備済みの敵画像は使い回す。
-        const oldArt = old.querySelector('.battle-enemy-icon');
-        const newArt = card.querySelector('.battle-enemy-icon');
+        // 最初の行動でHP・予告・手番などが変化しても、準備済みの敵画像や仲間の肖像は使い回す。
+        const oldArt = old.querySelector('.battle-enemy-icon, .battle-ally-icon');
+        const newArt = card.querySelector('.battle-enemy-icon, .battle-ally-icon');
         if (oldArt && newArt && oldArt.isEqualNode(newArt)) newArt.replaceWith(oldArt);
         old.replaceWith(card);
       }
@@ -772,11 +773,41 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (focus) focusPanel(heading, answers);
   }
 
+  function setCommandAvailability(button, label, detail, disabled = false) {
+    button.disabled = disabled;
+    button.setAttribute('aria-label', disabled && detail ? `${label}：${detail}` : label);
+    button.title = detail ? `${label}：${detail}` : label;
+  }
+
   function command(icon, label, onclick, { detail, disabled = false, showLabel = false } = {}) {
-    const title = disabled && detail ? `${label}：${detail}` : label;
-    return el('button', { type: 'button', class: 'battle-command', 'aria-label': title, title: detail ? `${label}：${detail}` : title, onclick, disabled },
+    const button = el('button', { type: 'button', class: 'battle-command', onclick },
       el('span', { class: 'battle-command-icon', 'data-command-icon': icon, 'aria-hidden': 'true' }),
       showLabel ? el('span', { class: 'battle-command-copy' }, label, detail ? el('small', {}, detail) : null) : null);
+    setCommandAvailability(button, label, detail, disabled);
+    return button;
+  }
+
+  // 入場中も通常のコマンドそのものを配置できる。手番・保存が確定するまでは操作を受け付けない。
+  function mainCommandBar(choose, fleeReason = '') {
+    const ready = handler => () => {
+      if (panel.inert || !b.turn || b.pending || b.result) return;
+      handler();
+    };
+    return el('div', { class: 'battle-commands' },
+      command('attack', '攻撃', ready(() => choose({ type: 'attack' }))),
+      command('guard', '防御', ready(() => choose({ type: 'redesignGuard' })), {detail:playerSupport(b)?'次巡終了まで、正解：被害60%・異常／弱体付与率50%軽減、不正解：被害30%・付与率25%軽減':'次巡終了まで直接被害を軽減'}),
+      command('skill', 'スキル', ready(() => showCommand('skill'))),
+      command('ultimate', '奥義', ready(() => showCommand('ultimate'))),
+      command('item', '道具', ready(() => showCommand('item'))),
+      command('flee', '逃亡', ready(() => choose({ type: 'flee' })), { detail: fleeReason, disabled: !!fleeReason }));
+  }
+
+  let entranceCommands = null;
+  function prepareEntranceCommands() {
+    if (b.pending || b.result) return;
+    panel.inert = true;
+    entranceCommands = mainCommandBar(action => chooseTarget(action, null));
+    showPanel('戦闘開始', entranceCommands, {focus: false});
   }
 
   const battleMp = skill => skillMp(data, g.party[b.turn.i], skill, { battle: b, actor: b.turn.i });
@@ -790,6 +821,22 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const choose = (action) => chooseTarget(action, sub);
     const back = () => showCommand();
     const notice = message ? el('p', { class: 'battle-notice', role: 'status' }, message) : null;
+    if (entranceCommands) {
+      const prepared = entranceCommands;
+      entranceCommands = null;
+      // 初回の手番を確定した後、暗転中に配置したボタンと高さをそのまま維持する。
+      // 保存失敗や特殊コマンドに遷移した場合は通常の描画経路へ戻す。
+      if (prepared.parentElement === panel && !opts.landing && !sub && !notice) {
+        const heading = panel.querySelector('#battle-controls-title');
+        heading.textContent = `${member.name}の番`;
+        const flee = prepared.querySelector('[data-command-icon="flee"]').closest('button');
+        setCommandAvailability(flee, '逃亡', opts.flee.reason, !!opts.flee.reason);
+        panel.inert = false;
+        focusPanel(heading);
+        return;
+      }
+      panel.inert = false;
+    }
     if (opts.landing) {
       showPanel(`${member.name}の番`,[notice,el('p',{class:'battle-notice'},'跳躍から着地して攻撃する。追加のMP消費なし。'),
         el('div',{class:'battle-commands battle-commands-single'}, command('skill', '着地攻撃', () => ask(opts.landing), {
@@ -828,13 +875,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       return;
     }
 
-    showPanel(`${member.name}の番`, [notice, el('div', { class: 'battle-commands' },
-      command('attack', '攻撃', () => choose({ type: 'attack' })),
-      command('guard', '防御', () => choose({ type: 'redesignGuard' }), {detail:playerSupport(b)?'次巡終了まで、正解：被害60%・異常／弱体付与率50%軽減、不正解：被害30%・付与率25%軽減':'次巡終了まで直接被害を軽減'}),
-      command('skill', 'スキル', () => showCommand('skill')),
-      command('ultimate', '奥義', () => showCommand('ultimate')),
-      command('item', '道具', () => showCommand('item')),
-      command('flee', '逃亡', () => choose({ type: 'flee' }), { detail: opts.flee.reason, disabled: !!opts.flee.reason }))]);
+    showPanel(`${member.name}の番`, [notice, mainCommandBar(choose, opts.flee.reason)]);
   }
 
   function listChoice(name, amount, detail, onclick, reason, icon = null) {
@@ -1248,7 +1289,12 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       }, { prepare: () => {
         // 戦闘の初回ターンは進めず、確定済みの編成を暗転中に描画する。
         drawField(null);
-        return prepareEntranceEnemyArt(enemies, b.enemies, entranceArtFallbacks);
+        prepareEntranceCommands();
+        // 敵画像と、今表示される背景・肖像・コマンドのCSS画像だけを並行準備する。
+        return Promise.all([
+          prepareEntranceEnemyArt(enemies, b.enemies, entranceArtFallbacks),
+          prepareEntranceCssArt(screen),
+        ]);
       } });
     },
   };
