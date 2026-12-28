@@ -1488,6 +1488,13 @@ export function actionOptions(data, game, b, i) {
       game.party.forEach((_,t)=>{allyTargetReasons[t]=supportTargetBlock(data,game,b,i,s,t,supportContext);});
     if (currentPureCure(s) && s.kind !== 'cure_all' && !['all', 'self'].includes(s.effect.tgt))
       game.party.forEach((_,t)=>{allyTargetReasons[t]=pureCureBlock(data,game,b,i,s,t);});
+    // 単体MP供給の実行条件を対象選択にも共有する。満タンの味方や譲渡元自身を
+    // 選んでから問題に答えて失敗することを防ぐ（MP計算・消費条件は変更しない）。
+    const horizon=horizonRule(s);
+    if(horizon?.target==='ally'&&['generate','transfer'].includes(horizon.mp)){
+      const fee=skillMp(data,game.party[i],s,{battle:b,actor:i});
+      game.party.forEach((_,target)=>{allyTargetReasons[target] ||= horizonTargetBlock(data,game,b,i,s,{target},fee);});
+    }
     const curesPetrify = skillCuresPetrify(data,s);
     const noAlly = Object.keys(allyTargetReasons).length && game.party.every((member, index) => member.hp <= 0 || (b.allies[index].statuses?.petrify && !curesPetrify) || allyTargetReasons[index]);
     const steal = s.kind === 'utility' && s.effect.rules?.steal;
