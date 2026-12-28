@@ -2,6 +2,9 @@
 // Controlled gear/levels; guard-only player actions so enemies have opportunities.
 // This is a runtime smoke, not natural progression, balance, or complete skill coverage.
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {redesignChoices,advanceRedesignPhase} from '../../js/enemy-actions-v2.js';
+import {reassessEnemyProfile} from '../../js/status-balance.js';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {catalogMonsters} from '../../js/monster-catalog.js';
 import {makeEncounter,makeWorldBountyOffer} from '../../js/encounter.js';
@@ -79,6 +82,93 @@ while(target.size){
  assert(best,'missing uncovered candidates');
  for(const e of best.foes)target.delete(e.monsterId);
  picked.push(best);
+}
+// Optional conditional follow-up: preserve the real chosen action definition and
+// its availability checks, give it selection priority only in a disposable battle.
+// Construct explicitly synthetic state to exercise the author's conditional branch.
+// No inference about normal trigger frequency or natural progression.
+if(process.env.CONDITIONAL_FILE){
+ const unresolved=JSON.parse(readFileSync(process.env.CONDITIONAL_FILE,'utf8'));
+ // Guarantee each already-authored positive-weight escort count in the
+ // follow-up. The basic smoke used three draws; uncommon escort counts may
+ // have been missed. Restrict the existing count draw only, not escort IDs.
+ for(const node of sites)for(const option of node.bounties??[])for(const floor of option.floors??[]){
+  const row=floors.find(r=>r.dungeonId===node.id&&r.floor===floor);
+  for(const [count,weight] of Object.entries(option.escortCounts))if(weight>0){
+   const o={...option,escortCounts:{[count]:weight}};
+   const foe=makeWorldBountyOffer(d,node.id,row,o,'all',random(1700+Number(count))).enemies;
+   add(foe,{site:node.id,star:node.rank,floor,kind:'bounty-escort-control',formation:option.id});
+  }
+ }
+ const cache=new Map(), previewCache=new Map();
+ const actual=(c)=>{if(!cache.has(c.key))cache.set(c.key,prepareBenchmarkEnemies(c.foes,{...rules,dungeonId:c.meta.site,floor:c.meta.floor}));return cache.get(c.key);};
+ const preview=(c)=>{if(!previewCache.has(c.key)){const foes=structuredClone(actual(c));for(const e of foes)reassessEnemyProfile(e,d.monsters.get(e.monsterId)?.rank);previewCache.set(c.key,foes);}return previewCache.get(c.key);};
+ const wanted=Object.entries(unresolved).flatMap(([id,names])=>names.map(name=>({id,name})));
+ const limit=Number(process.env.CONDITIONAL_LIMIT??wanted.length),offset=Number(process.env.CONDITIONAL_OFFSET??0);
+ let ok=0,notEligible=0,notFound=0,errors=0,processed=0;
+ for(const {id,name} of wanted.slice(offset,offset+limit)){
+  processed++;const options=source.get(id)??[], matching=[];
+  for(const c of options){const prepared=preview(c),i=prepared.findIndex(e=>e.monsterId===id&&e.skillProfile?.skills?.some(s=>s.name===name));if(i<0)continue;const sk=prepared[i].skillProfile.skills.find(s=>s.name===name);matching.push({c,i,sk,number:prepared.length});}
+  if(!matching.length){notFound++;console.log(JSON.stringify({type:'conditional',id,name,outcome:'no-profile-source'}));continue;}
+  matching.sort((a,b)=>b.number-a.number);
+  let attempts=[],hit=null;
+  // Repeated patterns from the same site/companion arrangement do not improve the condition.
+  const unique=new Map();for(const x of matching){const k=x.c.meta.site+'|'+actual(x.c).map(e=>e.monsterId).join('|');if(!unique.has(k))unique.set(k,x);}
+  for(const {c,i,sk} of [...unique.values()].slice(0,12)){
+   try{
+    const g=party(Math.max(1,Math.min(12,c.meta.star))),b=createBattle(d,g,{enemies:structuredClone(actual(c)),seed:410080+processed,canFlee:false}),e=b.enemies[i];
+    const w=sk.when??{},minPhase=w.minPhase??0,maxPhase=w.maxPhase??Infinity;
+    b.round=Math.max(1,w.fromRound??1);b.redesignPlayerActions=10;
+    e.redesignPhase=minPhase;
+    const thresholds=e.skillProfile.redesignPhaseThresholds??[];
+    const phaseHp=minPhase?thresholds[minPhase-1]??100:100;
+    e.hp=Math.max(1,Math.floor(e.maxHp*Math.min(phaseHp,w.selfHpAtMost??100)/100));advanceRedesignPhase(e);
+    if(e.redesignPhase>maxPhase){attempts.push({site:c.meta.site,why:'fixture phase constraint',phase:e.redesignPhase,when:w});continue;}
+    const out=w.outputAtLeast??sk.outputCost??0;
+    if(out>0)e.buffs.coreOutput=[out,9999];
+    if(['heal','cover','buff','barrier','resource'].includes(sk.kind)){
+     for(const u of b.enemies){
+      if(sk.kind==='heal'||w.targetHpAtMost!==undefined)u.hp=Math.max(1,Math.floor(u.maxHp*(w.targetHpAtMost??40)/100));
+      if(w.unbuffedStat)delete u.buffs[w.unbuffedStat];
+      if(w.targetNotBuffed)delete u.buffs[w.targetNotBuffed];
+     }
+    }else{
+     const m=g.party[0],a=b.allies[0];m.hp=Math.max(1,Math.floor(maxHp(d,m)*(w.targetHpAtMost??100)/100));
+     const status=w.targetHas??w.targetHasAny?.find(s=>s!=='petrify')??w.targetHasAny?.[0]??w.afterPlayerActionSinceStatus;
+     if(status){a.statuses[status]={turns:3,n:1,actor:0};a.redesignStatusClock={[status]:0};}
+     if(w.targetLacks)delete a.statuses[w.targetLacks];
+    }
+    const eligible=g.party.flatMap((m,j)=>m.hp>0&&!b.allies[j].statuses.petrify?[j]:[]);
+    const choices=redesignChoices(d,g,b,i,eligible,maxHp),choice=choices.find(x=>x.skill.id===sk.id||x.skill.name===name);
+    if(!choice){attempts.push({site:c.meta.site,kind:sk.kind,why:'not eligible with constructed state',when:w,mp:e.mp,skillMp:sk.mp,phase:e.redesignPhase,existingFriends:b.enemies.length-1,choices:choices.map(x=>x.skill.id)});continue;}
+    // Priority changes only the verification fixture's selection, not the
+    // requirements, resource consumption, effect parameters or definition.
+    e.skillProfile.skills=e.skillProfile.skills.map(s=>{
+     const priority=s.id===sk.id?1:0;
+     return {...s,priority,priorityOnce:false,...(s.phaseVariants?{phaseVariants:Object.fromEntries(Object.entries(s.phaseVariants).map(([k,v])=>[k,{...v,priority,priorityOnce:false}]))}:{})};
+    });
+    const events=[],before={mp:e.mp,hp:g.party.map(x=>x.hp),enemyHp:b.enemies.map(x=>x.hp)};
+    const onEnemyAction=(j,n)=>events.push({j,name:n,round:b.round});
+    b.queue=[{side:'enemy',i},{side:'ally',i:5}];b.turn=null;
+    nextTurn(d,g,b,{onEnemyAction});
+    const charged=e.redesignCharge?.skill?.id===sk.id;
+    if(charged&&!b.result){
+     b.round=e.redesignCharge.round;b.turn=null;b.pending=null;b.queue=[];
+     nextTurn(d,g,b,{onEnemyAction});
+    }
+    const actualExecution=events.some(x=>x.j===i&&x.name===choice.skill.name)&&e.lastSkillId===choice.skill.id;
+    for(const m of g.party)assert(Number.isFinite(m.hp)&&m.hp>=0&&Number.isFinite(m.mp)&&m.mp>=0);
+    for(const u of b.enemies)for(const k of ['hp','maxHp','str','mag','def','res','spd','mp','maxMp'])assert(Number.isFinite(u[k])&&u[k]>=0,id+' '+k);
+    const record={site:c.meta.site,formation:c.meta.formation,skill:sk.id,kind:sk.kind,when:w,seed:410080+processed,actualChoice:choice.skill.id,actualName:choice.skill.name,lastSkill:e.lastSkillId,charged,events,before,after:{mp:e.mp,hp:g.party.map(x=>x.hp),enemyHp:b.enemies.map(x=>x.hp),playerStatus:b.allies.map(x=>Object.keys(x.statuses)),enemyBuffs:e.buffs,cover:e.redesignCover??null}};
+    if(actualExecution){hit=record;break;}
+    attempts.push({...record,why:'choice eligible; announcement/lastSkill not confirmed'});
+   }catch(err){attempts.push({site:c.meta.site,why:'runtime exception',error:err.stack});errors++;}
+  }
+  if(hit){ok++;console.log(JSON.stringify({type:'conditional',id,name,outcome:'executed',...hit}));}
+  else{notEligible++;console.log(JSON.stringify({type:'conditional',id,name,outcome:'unresolved',attempts}));}
+ }
+ console.log(JSON.stringify({type:'conditional-summary',requested:wanted.length,offset,processed,executed:ok,unresolved:notEligible,notFound,exceptions:errors,scope:'synthetic legal source formation conditions; test selection priority only; not normal trigger-frequency evidence'}));
+ process.exit(0);
 }
 for(const c of picked){
  const meta=c.meta, star=Math.max(1,Math.min(12,meta.star)),g=party(star), seed=Number(78001+index*97);index++;

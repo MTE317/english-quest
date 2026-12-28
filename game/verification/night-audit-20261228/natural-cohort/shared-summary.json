@@ -3,130 +3,130 @@
   "groups": [
     {
       "accuracy": 1.0,
-      "n_independent": 8,
-      "map20_clear": 6,
+      "n_independent": 9,
+      "map20_clear": 7,
       "battle_censored": 2,
-      "regional12": 8,
-      "observed_clear_fraction": 0.75,
+      "regional12": 9,
+      "observed_clear_fraction": 0.7777777777777778,
       "wilson95_within_cap": [
-        0.40927543031017727,
-        0.9285207872478887
+        0.45258896910699736,
+        0.9367748928821513
       ],
       "observed_exposure": {
         "battles": {
-          "n": 8,
-          "median": 1258.0,
+          "n": 9,
+          "median": 1160.0,
           "min": 1012.0,
           "max": 1605.0
         },
         "questions": {
-          "n": 8,
-          "median": 16548.5,
+          "n": 9,
+          "median": 15752.0,
           "min": 12582.0,
           "max": 22060.0
         },
         "actual_wipe_true": {
-          "n": 8,
-          "median": 115.0,
+          "n": 9,
+          "median": 113.0,
           "min": 73.0,
           "max": 170.0
         },
         "trips": {
-          "n": 8,
-          "median": 304.0,
+          "n": 9,
+          "median": 286.0,
           "min": 242.0,
           "max": 393.0
         },
         "end_level": {
-          "n": 8,
+          "n": 9,
           "median": 115.0,
           "min": 113.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 8,
-          "median": 3818125.0,
+          "n": 9,
+          "median": 3832910.0,
           "min": 2542710.0,
           "max": 13608180.0
         },
         "drawn_gear": {
-          "n": 8,
-          "median": 3294.5,
+          "n": 9,
+          "median": 3110.0,
           "min": 2731.0,
           "max": 4274.0
         },
         "banked_gear": {
-          "n": 8,
-          "median": 2225.0,
+          "n": 9,
+          "median": 2221.0,
           "min": 1948.0,
           "max": 2872.0
         },
         "learning_mastered_current": {
-          "n": 8,
-          "median": 529.0,
+          "n": 9,
+          "median": 498.0,
           "min": 220.0,
           "max": 750.0
         }
       },
       "clear_only": {
         "battles": {
-          "n": 6,
-          "median": 1124.0,
+          "n": 7,
+          "median": 1129.0,
           "min": 1012.0,
           "max": 1397.0
         },
         "questions": {
-          "n": 6,
-          "median": 15116.5,
+          "n": 7,
+          "median": 15417.0,
           "min": 12582.0,
           "max": 17923.0
         },
         "actual_wipe_true": {
-          "n": 6,
-          "median": 107.5,
+          "n": 7,
+          "median": 109.0,
           "min": 73.0,
           "max": 162.0
         },
         "trips": {
-          "n": 6,
-          "median": 274.0,
+          "n": 7,
+          "median": 280.0,
           "min": 242.0,
           "max": 338.0
         },
         "end_level": {
-          "n": 6,
+          "n": 7,
           "median": 115.0,
           "min": 113.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 6,
-          "median": 3789040.0,
+          "n": 7,
+          "median": 3803340.0,
           "min": 2542710.0,
           "max": 13608180.0
         },
         "drawn_gear": {
-          "n": 6,
-          "median": 2996.5,
+          "n": 7,
+          "median": 3007.0,
           "min": 2731.0,
           "max": 3870.0
         },
         "banked_gear": {
-          "n": 6,
-          "median": 2214.5,
+          "n": 7,
+          "median": 2216.0,
           "min": 1948.0,
           "max": 2872.0
         },
         "learning_mastered_current": {
-          "n": 6,
-          "median": 471.5,
+          "n": 7,
+          "median": 473.0,
           "min": 220.0,
           "max": 604.0
         }
       },
       "clear_only_answer_hours_at_30s": {
-        "n": 6,
-        "median": 125.97083333333333,
+        "n": 7,
+        "median": 128.475,
         "min": 104.85,
         "max": 149.35833333333332
       },
@@ -138,7 +138,8 @@
         "discovery-frontier-holdout-k",
         "discovery-frontier-holdout-s",
         "discovery-frontier-holdout-l",
-        "discovery-frontier-holdout-t"
+        "discovery-frontier-holdout-t",
+        "discovery-frontier-holdout-m"
       ],
       "cap_series": [
         "natural-i-final",

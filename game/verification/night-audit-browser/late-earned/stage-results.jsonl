@@ -1,0 +1,14 @@
+{"width": 390, "stage": "inventory", "ms": 20044, "counts": [48, 48, 28], "gear": 40, "star12": 32, "star12weapons": 11, "overflow": {"width": 390, "scrollWidth": 390}, "unchanged": true}
+{"width": 390, "stage": "compareEquip", "ms": 6145, "uid": 2440, "rows": 27, "previous": 2344, "unchangedOnCancel": true, "reload": true, "overflow": {"width": 390, "scrollWidth": 390}}
+{"width": 390, "stage": "upgrade", "ms": 689, "blocked": "No eligible stored gear with earned stones"}
+{"width": 390, "stage": "journal", "ms": 446, "stats": ["学習した日数", "133日", "累積回答", "23888問"], "overflow": {"width": 390, "scrollWidth": 390}}
+{"width": 1280, "stage": "inventory", "ms": 21198, "counts": [48, 48, 28], "gear": 40, "star12": 32, "star12weapons": 11, "overflow": {"width": 1280, "scrollWidth": 1280}, "unchanged": true}
+{"width": 1280, "stage": "compareEquip", "ms": 10834, "uid": 2440, "rows": 27, "previous": 2344, "unchangedOnCancel": true, "reload": true, "overflow": {"width": 1280, "scrollWidth": 1280}}
+{"width": 1280, "stage": "upgrade", "ms": 763, "blocked": "No eligible stored gear with earned stones"}
+{"width": 1280, "stage": "journal", "ms": 421, "stats": ["学習した日数", "133日", "累積回答", "23888問"], "overflow": {"width": 1280, "scrollWidth": 1280}}
+{"width": 390, "stage": "upgrade", "ms": 14657, "uid": 2275, "from": 0, "to": 1, "price": 8390, "payment": {"enhancement_stone_star_12": 2}, "overflow": {"width": 390, "scrollWidth": 390}, "reload": true}
+{"width": 390, "stage": "journal", "ms": 431, "stats": ["学習した日数", "133日", "累積回答", "23888問"], "overflow": {"width": 390, "scrollWidth": 390}}
+{"width": 390, "stage": "catalogs", "ms": 3621, "firstPage": 48, "lastPage": 26, "unknownHidden": true, "scroll": {"h": 286, "scroll": 1150}, "affixThemes": 6, "overflow": {"width": 390, "scrollWidth": 390}, "unchanged": true}
+{"width": 1280, "stage": "upgrade", "ms": 17810, "uid": 2275, "from": 0, "to": 1, "price": 8390, "payment": {"enhancement_stone_star_12": 2}, "overflow": {"width": 1280, "scrollWidth": 1280}, "reload": true}
+{"width": 1280, "stage": "journal", "ms": 893, "stats": ["学習した日数", "133日", "累積回答", "23888問"], "overflow": {"width": 1280, "scrollWidth": 1280}}
+{"width": 1280, "stage": "catalogs", "ms": 5602, "firstPage": 48, "lastPage": 26, "unknownHidden": true, "scroll": {"h": 478, "scroll": 1501}, "affixThemes": 6, "overflow": {"width": 1280, "scrollWidth": 1280}, "unchanged": true}

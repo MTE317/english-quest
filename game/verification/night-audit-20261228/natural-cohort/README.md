@@ -9,11 +9,11 @@ python game/verification/night-audit-20261228/natural-cohort/aggregate.py select
 
 Outputs: cohorts.csv, by-star.csv, cohorts.json (detailed party level/gear, G, resource flows, paid effects, learning current label, and post-fork metrics). The per-star net G sums actual trip deltas rather than last balance minus first across non-contiguous trips. Repeated within-series battles are not independent samples. Human elapsed time not measured.
 
-## Interim selection as of 00:52 JST (December 29)
-The selected manifest contains 50 stages and 40 distinct initial seed labels. It is deliberately not a win-rate denominator (includes capped/partial control/fork pairs and the paired no-effect seed). For the frozen shared discovery policy only, terminal samples documented here are 100% 6 clears/8 starts (two undiscovered final caps; the 100% cohorts target first regional ★12 then continue toward the final), 90% 5/7, 80% 4/7, and 70% 2/9. These are small independent-seed samples, not population estimates; the observation window is capped, so a nonclear is not proof of inability.
+## Interim selection as of 00:56 JST (December 29)
+The selected manifest contains 51 stages and 41 distinct initial seed labels. It is deliberately not a win-rate denominator (includes capped/partial control/fork pairs and the paired no-effect seed). For the frozen shared discovery policy only, terminal samples documented here are 100% 7 clears/9 starts (two undiscovered final caps; the 100% cohorts target first regional ★12 then continue toward the final), 90% 5/7, 80% 4/7, and 70% 2/9. These are small independent-seed samples, not population estimates; the observation window is capped, so a nonclear is not proof of inability.
 Earlier policy and dependent forks are separated.
 
-To reproduce these artifacts, checkout audit checkpoint branch commit b5811b59d73c3862be8ac4143c6b67a579408c53 into a separate local checkout. The archive base directory is `game/verification/night-audit-natural/results/recovery-checkpoints/`. Copy `../noeffect-navigation-diagnostic/focused.jsonl.gz` from the audit evidence checkout to a temporary copy of that directory as `noeffect-focus-suffix.jsonl.gz` (do not edit checkpoint originals). Then run:
+To reproduce these artifacts, checkout audit checkpoint branch commit 6aca36ba82188b78031a455587b22b38ba70c61f into a separate local checkout. The archive base directory is `game/verification/night-audit-natural/results/recovery-checkpoints/`. Copy `../noeffect-navigation-diagnostic/focused.jsonl.gz` from the audit evidence checkout to a temporary copy of that directory as `noeffect-focus-suffix.jsonl.gz` (do not edit checkpoint originals). Then run:
 ```sh
 python aggregate.py selected-manifest-interim.csv /tmp/eq-interim --archive-root /path/to/copied/recovery-checkpoints
 python summarize-shared.py /tmp/eq-interim/cohorts.csv /tmp/eq-interim/shared-summary.json

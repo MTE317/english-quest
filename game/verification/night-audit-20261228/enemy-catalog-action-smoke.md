@@ -7,3 +7,15 @@ Of 2,051 unique monster × declared action-name endpoints in the tested contextu
 node game/verification/night-audit-20261228/enemy-catalog-action-smoke.mjs > enemy-catalog-action-smoke.jsonl
 ```
 Raw compressed file, summary and explicit unobserved set retained. Candidate next step is independent conditional action testing without changing game data; unobserved during guard-only conditions alone does not prove failure.
+
+## Conditional follow-up: all 307 remaining declared names exercised (00:55 JST)
+
+The follow-up uses the actual source formation (for bounties, any positive-weight authored escort count), current contextual skill profile including `reassessEnemyProfile`, explicit synthetic conditions for HP/phase/resource/status/companions, and **actual `redesignChoices` availability checks**. Only the chosen action's priority changes inside the disposable battle; its resource consumption, required conditions, effects, cooldowns, scopes and targets remain intact. Execution requires the selected skill ID as lastSkill and actual announcement; charged actions release through the native end-round path and are not counted merely because their cue appeared. Numerical integrity is checked.
+
+Initial 307-name attempt observed 301, five unresolved because three bounty seed draws happened to include no escorts, and one name lookup missed a current status reassessment rename. This was a test-fixture omission, not a bug. Restricting the existing positively weighted escort-count draw and previewing the actual post-reassessment name resolved all six under the current engine. No invented companions, enemy master change or action power change. Full repeat on the updated source: 307/307 executed, 0 unresolved, 0 exceptions.
+
+```sh
+CONDITIONAL_FILE=game/verification/night-audit-20261228/enemy-catalog-unobserved.json node game/verification/night-audit-20261228/enemy-catalog-action-smoke.mjs > conditional.jsonl
+```
+
+All 2,051 unique monster × declared action-name endpoints in the tested contextual profiles now have execution evidence (1,744 normal guard-only + 307 isolated conditional). Not a claim every action *ID*, phase/source variant, natural frequency, targeting permutation or combination was exhaustively executed. Initial and supplemental logs show fixture improvement, final raw records reproduce the final runnable algorithm.

@@ -1,0 +1,20 @@
+# Late earned-state UI audit (verification only)
+
+Production source/data: main e0b3ab77a3144aa5bc10478431086e456a0f8592 (#941), byte-for-byte game/js and data comparison against a6c40a5cf0ff78ee1cf87ffbebcee81503f5e12f (#942 test-only change). Served audit checkout 70e6301, no production edits. Exact synthetic earned fixture: independent 70% discovery-retry-decay8 campaign browser-discovery70-f, trip 397, 1,602 battles, 23,888 actual engine-recorded answers, Lv117, cleared ★12 but no MAP20 completion. No user's personal save or production origin accessed. Fixture SHA256 uncompressed `9fd00658773a874ab0ccec30c813e74e1864ceb2208222024fa6dc5cb173b0ce`. Each script starts a disposable browser context from this identical checkpoint; no invented resources and no cross-context sharing. Actual UI manipulations in an isolated origin only.
+
+## Reproduce
+
+With full current repo checkout, serve root e.g. `python -m http.server 18769 --bind 127.0.0.1`; use playwright-core 1.65.2 and @sparticuz/chromium 158.0.1 (headless Chromium 158.0.8127.0). Set NODE_PATH to module directory, unzip `earned-fixture.json.gz` to disposable JSON. Run each of `inventory-compare.cjs`, `upgrade-catalogs.cjs`, `paid-return.cjs` passing that JSON path. These variants isolate the successfully exercised stages: original exploratory harness attempts stopped at pending notice or selector mismatch, corrected on retry. Inspect JSONL stage/error output; failures are logged rather than silently counted. No main changes.
+
+## Scope
+
+- At both 390x844 mobile-emulated and 1280x844 desktop Chromium: real inventory 124 positive materials (48/48/28 pagination), sorted labels match model exactly, 40 gear, 32 ★12 including 11 weapons. No state mutation from these UI filters.
+- Real equip comparison shows 27 rows, weight and current/new effects. Cancel unchanged; actual commit switched UID 2344→2440, original returned to storage, no duplicate UID, identical state after reload.
+- Initially no stored gear had an affordable legal upgrade despite 2,440,420G. Actually dismantled one non-equipped common ★12 accessory UID2245, yielding one ★12 stone. Then actual upgrade UID2275 +0→+1 cost exactly 8,390 G and two ★12 stones, state persisted. Demonstrates the stone constraint and operation correctness in this particular earned fixture, not aggregate economy recommendation.
+- Learning history 23,888 answers and 133 virtual study days shown; no mutation from views. Virtual days from campaign, not human study.
+- Monster catalog actually lists 698 public+catalog entries, including unseen anonymous placeholders: 48 first page, 26 last page, unseen disabled; discovered-only hides them. On-screen grid client/scroll height 286/1150 mobile; 478/1501 desktop. Six affix themes representative detail at ★12, no invalid finite-value labels, read-only state unchanged.
+- All checked views width equals viewport, zero horizontal document overflow. Timings in stage-results.jsonl are wall time including multi-step automation, network and repeated model load, not isolated UI latency, not physical mobile-device performance. Earlier fresh browser and long-session tests already cover initial prompt/audio/lifecycle; this extension uses accumulated state.
+- Paid V4 enchant is a departure selection, not retired workshop direct reenchant. Paid-return test uses accessible early expedition from actual late save and one owned imprint (not a late-game difficulty sample). It verifies quote/settlement/reload, not exact randomized affix drop frequency or all high-grade payment combinations.
+- Test scripts use exact quiz answer key for functional UI test only; not human learning retention. No real phone/Safari or physical sound output. No game logic or balance changes.
+
+Paid-return completed at both sizes: 90G and one actual mid-grade spell imprint were deducted once on departure; no deduction at setup. 3 battles each, 7 and 8 answers (random encounter), pending question persisted on reload, returned loot UID(s) once and no duplicate gold, town reload stable. Browser page and failed local HTTP response logs empty. No horizontal overflow.
