@@ -97,3 +97,23 @@ test('実際の出発・保存・報酬精算・帰還でV3をピンし、初踏
  returnToTown(data,session);assert.equal(session.game.cleared[site],1);
  assert.ok(session.game.storage.materials[equipStone('sword')]>=2);assert.ok(session.game.storage.materials[imprintStone('warrior',0)]>=1);
 });
+
+test('実装の勝利素材抽選がV3の種類別確率と3等級比率に収束する',()=>{
+ const n=nodes.find(n=>n.rank===1),id=n.habitat.find(h=>S.enemy[h.id]).id,rand=rng(113);
+ const N=12000;
+ for(const [i,role] of ['normal','strong','midboss','boss','bounty','rare'].entries()){
+  let eq=0,im=0,lk=0;const grades=[0,0,0];
+  for(let j=0;j<N;j++){
+   const drops=rollBattleStones(n.id,1,role==='rare'?[]:[{id,role}],rand,role==='rare'?{id,reward:'crystal'}:null);
+   for(const [k,v] of Object.entries(drops)){
+    if(k.startsWith('equipment_stone_'))eq+=v;
+    if(k.startsWith('imprint_stone_')){im+=v;grades[['low','mid','high'].findIndex(g=>k.endsWith('_'+g))]+=v;}
+    if(k.startsWith('star_luck_'))lk+=v;
+   }
+  }
+  assert.ok(Math.abs(eq/N-S.battleRates.equip[i])<.025,role+' equip');
+  assert.ok(Math.abs(im/N-S.battleRates.imprint[i]*(role==='bounty'?2:1))<.04,role+' imprint');
+  assert.ok(Math.abs(lk/N-S.battleRates.luck[i]*(['rare','bounty'].includes(role)?2:1))<.04,role+' luck');
+  for(let g=0;g<3;g++)assert.ok(Math.abs(grades[g]/im-S.grade[0][i][g]/100)<.035,role+' grade '+g);
+ }
+});

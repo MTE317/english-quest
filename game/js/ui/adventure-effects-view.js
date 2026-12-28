@@ -35,6 +35,7 @@ const matName=(data,id)=>data.materials.get(id)?.name??id;
 function targetLabel(data,key,target){
   if(key==='search'||key==='precise'){
     const {category,kind,part}=target;
+    if(category==='cloak'&&kind)return categories[category];
     const name=category==='cloak'?'マント':category==='weapon'?data.weaponTypes.get(kind)?.name:
       category==='armor'?armor[kind]:kinds[kind];
     return [categories[category],kind?(name??kind):null,part?parts[part]:null].filter(Boolean).join('・');

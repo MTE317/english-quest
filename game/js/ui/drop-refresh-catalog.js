@@ -186,6 +186,17 @@ export function stoneProfileView(data,id,monster=false){
   if(!p)return null;
   const fmt=(pairs,names)=>pairs.map(([k,w])=>names[k]+' '+fmtRate(w)).join(' ／ ');
   const src=monster?null:siteStoneSources(id);
+  const n=monster?null:worldNodes(data).find(n=>n.id===id);
+  const star=n?siteRank(data,n):0, band=star<=2?0:star<=4?1:star<=8?2:3;
+  const roles=['通常敵','強敵','中ボス','ボス','賞金首','希少種'];
+  const gradeText=i=>STONE_V3.grade[band][i].map((w,g)=>GRADE_NAMES[g]+' '+w+'%').join('／');
+  const odds=star?el('details',{},el('summary',{},'勝利時の抽選率・等級'),
+    ...roles.map((label,i)=>el('div',{class:'site-loot-caption small'},
+      el('strong',{},label+'：'),
+      '装備 '+fmtRate(STONE_V3.battleRates.equip[i])+'／刻印 '+fmtRate(STONE_V3.battleRates.imprint[i])+(i===4?'（2個）':'')+
+      '／星運 '+(i===5?'魔晶石型のみ2個確定':fmtRate(STONE_V3.battleRates.luck[i])+(i===4?'（2個）':'')),
+      el('p',{class:'small muted'},gradeText(i)))),
+    el('p',{class:'small muted'},'通常戦は勝利ごとに最上位の敵区分を1回抽選。希少種は別枠。刻印石・星運の等級比率は当選後に適用。')):null;
   return el('div',{class:'site-loot-affixes'},
     el('h5',{},monster?'冒険素材（敵固有候補）':'冒険素材のドロップ傾向'),
     el('p',{},'装備魔石：'+fmt(p.equip,STONE_V3.equipNames)),
@@ -197,7 +208,7 @@ export function stoneProfileView(data,id,monster=false){
       ...src.equip.map(([k,v])=>el('div',{class:'site-loot-caption small'},STONE_V3.equipNames[k]+' '+v.toFixed(3)+'個')),
       el('strong',{},'刻印石'),
       ...src.imprint.map(([k,v])=>el('div',{class:'site-loot-caption small'},STONE_V3.imprintNames[k]+' '+v.toFixed(3)+'個'))):null,
-    monster?null:el('p',{class:'small muted'},'星運の魔晶石：下級・中級・上級。勝利時の抽選・魔晶石型希少種・装備分解・図鑑報酬で入手。'));
+    odds,monster?null:el('p',{class:'small muted'},'星運の魔晶石：下級・中級・上級。勝利時の抽選・魔晶石型希少種・装備分解・図鑑報酬で入手。'));
 }
 export function showSiteDropRates(info, data) {
   if (!info) return null;
