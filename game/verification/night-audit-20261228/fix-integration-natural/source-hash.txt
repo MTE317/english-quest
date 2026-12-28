@@ -1,0 +1,2 @@
+443c7e4779467a693bb9575cfbd6226a4837a072240fc06a09aef8dae929a9ab  game/verification/night-audit-natural/campaign.mjs
+4ab45ff870a7d998a60860abe52f73cdc043115dde23e162256e42a5a246a22c  game/verification/night-audit-natural/replay-combat.mjs
