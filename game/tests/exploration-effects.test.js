@@ -4,9 +4,10 @@ import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs,normalizeSessionGame} from '../js/game-state.js';
 import {adventureContextV4,quoteAdventureEffectsV4,payAdventureEffectsV4} from '../js/adventure-effects-v4.js';
 import {EXPLORATION_FEES,explorationPatternWeight,hasExplorationMonsters} from '../js/exploration-effects.js';
+import {makeEncounter} from '../js/encounter.js';
 import {chooseAuthoredFormation} from '../js/encounter-shared.js';
 import {GameSession} from '../js/save.js';
-import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,chooseWorldBounty} from '../js/dungeon.js';
+import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,chooseWorldBounty,seededRng as runRng} from '../js/dungeon.js';
 import {MemoryStorage,seededRng} from './helpers.js';
 import {jewelPayment} from '../js/material-economy-a.js';
 import {hasDiscoveryBoost} from '../js/world-discovery.js';
@@ -86,4 +87,28 @@ test('実遠征で2枠を購入・セーブ再開・踏破精算、帰還',()=>{
  flushPendingLoot(data,s);assert.equal(s.run.state,'cleared');assert(Array.isArray(s.run.worldDiscoveries));
  const found=structuredClone(s.run.worldDiscoveries);s=new GameSession({storage});assert.deepEqual(s.run.worldDiscoveries,found);
  returnToTown(data,s);assert.equal(s.run,null);assert.equal(s.game.cleared[n.id],1);
+});
+
+test('公開遠征の実戦で魔物探索が編成抽選に渡される（旧処理削除後も有効）',()=>{
+ const g=fresh(),n=data.worldRoutes.nodes.find(n=>n.key==='02');
+ g.worldJourney.seen.push(n.key);g.gold=100000;
+ const row=data.dungeonFloors.find(r=>r.dungeonId===n.id&&r.floor===1);
+ // Mark one enemy kind defeated so some authored formations remain preferred.
+ const ids=[...new Set(row.worldEncounter.formation.patterns.flatMap(p=>p.enemies))];
+ for(const id of ids){
+  const game=structuredClone(g);game.catalog={monsters:[id],defeats:{[id]:1}};
+  if(!hasExplorationMonsters(data,game,n.id))continue;
+  for(let seed=1;seed<=100;seed++){
+   const session=new GameSession({storage:new MemoryStorage()});session.startNew(structuredClone(game));
+   const selected=[{key:'monster'}],q=quoteAdventureEffectsV4(session.game,adventureContextV4(data,session.game,n.id),selected);
+   startRun(data,session,{dungeonId:n.id,seed,adventureSelection:selected,adventureQuote:q});
+   if(session.run.bounty?.floor===1)continue;
+   const expected=makeEncounter(data,n.id,1,runRng({...session.run}),{rowOverride:row,monsterLure:session.game})[0].formationId;
+   const ordinary=makeEncounter(data,n.id,1,runRng({...session.run}),{rowOverride:row})[0].formationId;
+   if(expected===ordinary)continue;
+   startNextBattle(data,session);assert.equal(session.run.battle.enemies[0].formationId,expected);
+   return;
+  }
+ }
+ assert.fail('重みの差を観測できる公開編成がありません');
 });

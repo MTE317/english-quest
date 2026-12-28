@@ -1,12 +1,12 @@
 import { materialASite } from '../material-economy-a.js';
 import { STONE_V3, stoneGrade, stoneFocusChance } from '../adventure-stones-v3.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { button, note, openSheet } from './expedition-ui.js?v=material-icons-a-1';
+import { button, note, openSheet } from './expedition-ui.js?v=expedition-step2-1';
 import { ADVENTURE_DESIGN_V4 as design } from '../adventure-design-v4-data.js';
 import { AFFIX_V4_GROUP_NAMES, V4_THEME_NAMES, affixV4Candidates, dungeonProfileV4 } from '../affix-design-v4.js';
 import { adventureContextV4, adventureRequirementsV4, quoteAdventureEffectsV4, adventureSearchMatches,
   adventureSearchMultiplier, ADVENTURE_SLOTS_V4, ADVENTURE_COMBAT_KEYS_V4 } from '../adventure-effects-v4.js';
-import { incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=exploration-1';
+import { incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=exploration-2';
 import { effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { DUNGEON_LOOT_CATEGORIES as categories } from '../dungeon-loot-profile.js';
 import { materialIcon, spriteIcon } from './item-icons.js?v=material-icons-a-1';
@@ -217,7 +217,7 @@ export function fieldAdventureV4(data,session,refresh){
           if(session.readOnly||session.run!==run)throw Error('遠征状態が変わりました。');
           updateAdventureCombatV4(data,session,slot,e,q,options);refresh();
         },{field:true,overwrite:!!entry,blocked:e=>Object.entries(run.incense??{}).some(([k,v])=>k!==slot&&v.battles>0&&combatEntry(v).key===e.key&&(e.key==='offense'||combatEntry(v).target===e.target))});
-      },{class:'adventure-v4-row',disabled:session.readOnly||!!run.battle||!['ready','return_point'].includes(run.state),
+      },{class:'adventure-v4-row',disabled:session.readOnly||!!run.battle||run.state!=='ready'||!!run.pendingLoot?.length,
         'aria-label':`追加効果 枠${i+1} ${entry?`${entryLabel(data,entry)} ${state.label} 変更`:'空き枠に追加'}`});
     })));
   }
