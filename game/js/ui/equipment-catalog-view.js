@@ -9,7 +9,7 @@ import { equipmentBaseRows, equipmentEffectRows, equipmentType, rarityLabel } fr
 import { equipmentEffectLine } from './equipment-effect-display.js?v=battle-step3-1';
 import { equipmentIcon } from './equipment-icons.js?v=material-icons-a-1';
 import { monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
-import { catalogSites } from '../monster-catalog-details.js?v=battle-step3-1';
+import { catalogSites } from '../monster-catalog-details.js?v=town-step5-1';
 
 const categories = { weapon:'武器', armor:'防具', accessory:'アクセサリー' };
 const count = rows => rows.filter(row => row.collected).length;

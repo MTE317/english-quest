@@ -1,14 +1,14 @@
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=material-icons-a-1';
-import { loadGameData } from '../gamedata.js?v=exploration-3';
+import { loadGameData } from '../gamedata.js?v=town-step5-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=battle-step3-1';
+import { normalizeSessionGame } from '../game-state.js?v=town-step5-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
-  studyBuckets, bucketStart, studyRewardLabel, studyMaterialKinds, studyMaterialRange, studyGradeWeights } from '../study-journal.js?v=step9-debug-cleanup-1';
+  studyBuckets, bucketStart, studyRewardLabel, studyMaterialKinds, studyMaterialRange, studyGradeWeights } from '../study-journal.js?v=town-step5-1';
 
 const view = document.getElementById('view');
 const session = new GameSession({storage:safeStorage()});
@@ -108,10 +108,10 @@ function rewardPanel(status) {
         let reward;
         act(game => {
           reward = drawStudyReward(game, data, config, kind);
-          return `${reward.name} ×${reward.count}を獲得しました。`;
+          return reward.id==='gold'?`${reward.count.toLocaleString('ja-JP')} Gを獲得しました。`:`${reward.name} ×${reward.count}を獲得しました。`;
         }, () => {}, () => showReward(reward));
       },
-    }, el('strong', {}, label), el('small', {}, studyMaterialRange(data,table,kind)), el('span', {}, '1回引く')))),
+    }, el('strong', {}, label), el('small', {}, studyMaterialRange(data,table,kind,rank)), el('span', {}, '1回引く')))),
     el('details', {}, el('summary', {}, '抽選確率を見る'),
       el('p',{},'ゴールド：報酬★の基準収入の10%。星運の魔晶石は1個。'),
       el('p',{},'星運の魔晶石：'+studyGradeWeights(rank,'luck').map((w,i)=>['下級','中級','上級'][i]+' '+w+'%').join(' ／ '))),
@@ -168,12 +168,12 @@ function showReward(reward) {
       (trigger && !trigger.disabled ? trigger : document.getElementById('study-tab-gacha'))?.focus();
     },
   }, el('p', { class: 'study-reward-tier' }, reward.tier),
-    el('h2', { id: 'study-reward-title' }, '素材を獲得！'),
+    el('h2', { id: 'study-reward-title' }, reward.id==='gold'?'ゴールドを獲得！':'素材を獲得！'),
     el('div', { class: 'study-reward-symbol', 'aria-hidden': 'true' }, data.materials.has(reward.id)?materialIcon(data.materials.get(reward.id),reward.id):spriteIcon(reward.kind)),
     el('p', { class: 'study-reward-name', id: 'study-reward-description' }, reward.name),
-    el('strong', { class: 'study-reward-count' }, `×${reward.count}`),
+    el('strong', { class: 'study-reward-count' }, reward.id==='gold'?`${reward.count.toLocaleString('ja-JP')} G`:`×${reward.count}`),
     el('p', { class: 'muted small' }, `${studyRewardLabel(reward.rank)} の報酬`),
-    el('p', { class: 'small' }, '所持品に追加しました。'),
+    el('p', { class: 'small' }, reward.id==='gold'?'所持金に追加しました。':'所持品に追加しました。'),
     el('button', { type: 'button', class: 'primary', autofocus: true, onclick: close }, '閉じる'));
   document.body.append(dialog);
   dialog.showModal();

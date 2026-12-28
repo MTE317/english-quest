@@ -1,3 +1,4 @@
+import { materialAActive } from './material-economy-a.js';
 import { stoneV3Active, luckStone } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { starLuckRewardV4 } from './adventure-rewards-v4.js?v=battle-step3-1';
@@ -13,6 +14,7 @@ export const CHAMPION_TIERS = Object.freeze(Array.from({length:12},(_,i)=>Object
 })));
 export const championTier = id => CHAMPION_TIERS.find(t=>t.id===id);
 export const championCleared = (game,id) => game.championArenaClears?.[id]===1;
+const championLuckReward = tier => ({[luckStone(tier.rank<=4?0:tier.rank<=9?1:2)]:tier.rank===12?6:3});
 const finalBoss = node => Boolean(node.fixedBattles ? node.fixedBattles[node.battles]?.boss : node.bossId);
 export function championCanChallenge(data,game,id) {
   const tier=championTier(id);
@@ -35,7 +37,10 @@ export function installChampionArena(data,config) {
       !row.reward.materials||Object.keys(row.reward.materials).length===0||
       Object.entries(row.reward.materials).some(([id,count])=>!RARITY_CRYSTAL_IDS.includes(id)||
         (!affixV4Active(data)&&!data.materials.has(id))||!Number.isSafeInteger(count)||count<=0))throw Error('覇者への挑戦の報酬・行動設定が不正です。');
-    rewards.set(tier.id,structuredClone(row.reward));
+    const reward=materialAActive(data)?{gold:row.reward.gold,materials:championLuckReward(tier)}:structuredClone(row.reward);
+    if(materialAActive(data)&&Object.keys(reward.materials).some(id=>!data.materials.has(id)))
+      throw Error('現行覇者報酬の素材がありません。');
+    rewards.set(tier.id,reward);
   }
   // 全階級の検証後にのみマスターを変更する。
   data.balance.enemy_action_counts={...data.balance.enemy_action_counts};
@@ -54,13 +59,24 @@ export function grantChampionVictory(data,game,id){
   const original=data.championArenaRewards.get(id);
   if(!original)throw Error('初回報酬の設定が不正です。');
   const tier=championTier(id);
-  const reward=affixV4Active(data)?{...original,materials:stoneV3Active(data)?{[luckStone(tier.rank<=4?0:tier.rank<=9?1:2)]:tier.rank===12?6:3}:starLuckRewardV4(tier.rank,tier.rank===12?6:3)}:original;
+  const reward=!materialAActive(data)&&affixV4Active(data)?{...original,materials:stoneV3Active(data)?championLuckReward(tier):starLuckRewardV4(tier.rank,tier.rank===12?6:3)}:original;
+  const stock=game.storage?.materials??{};
+  const nextGold=game.gold+reward.gold;
+  if(!Number.isSafeInteger(game.gold)||game.gold<0||!Number.isSafeInteger(reward.gold)||reward.gold<=0||!Number.isSafeInteger(nextGold))
+    throw Error('覇者報酬の所持金が不正です。');
+  const additions=Object.entries(reward.materials).map(([id,count])=>{
+    const before=stock[id]??0;
+    if(!data.materials.has(id)||!Number.isSafeInteger(count)||count<=0||!Number.isSafeInteger(before)||before<0||!Number.isSafeInteger(before+count))
+      throw Error('覇者報酬の素材または所持数が不正です。');
+    return [id,before+count];
+  });
+  // 全報酬の検証後にだけ初回勝利・資産を確定する。
   (game.championArenaClears??={})[id]=1;
-  game.gold+=reward.gold;
-  const stock=(game.storage??={gear:[],materials:{}}).materials??={};
+  game.gold=nextGold;
+  (game.storage??={gear:[],materials:{}}).materials??=stock;
   const discovered=game.discoveredMaterials??={};
-  for(const [material,count] of Object.entries(reward.materials)){
-    stock[material]=(stock[material]??0)+count;
+  for(const [material,count] of additions){
+    stock[material]=count;
     discovered[material]=true;
   }
   return structuredClone(reward);

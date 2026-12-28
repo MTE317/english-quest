@@ -32,7 +32,7 @@ import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-craftin
 import { activeRewardProfile } from './monster-rewards.js?v=step9-debug-cleanup-1';
 import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=d-route-1';
 import { discoverAfterClear } from './world-discovery.js?v=exploration-3';
-import { explorationBonus } from './guild-habitat-rewards.js?v=battle-step3-1';
+import { explorationBonus } from './guild-habitat-rewards.js?v=town-step5-1';
 import { gainAp } from './ap.js?v=step9-save-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -49,7 +49,7 @@ import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-ta
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=exploration-3';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=battle-step3-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=battle-step3-1';
-import { calendarOf } from './town.js?v=battle-step3-1';
+import { calendarOf } from './town.js?v=town-step5-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=battle-step3-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=battle-step3-1';

@@ -10,7 +10,7 @@ import { rollMonsterMaterials } from '../../js/monster-material-drops.js';
 import { currentSeasonId, worldEntries } from '../../js/world-journey.js';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from '../legacy-town/guild-points.js';
 import { recordRecipeArrival, recordRecipeVictory, isRecipeUnlocked } from '../../js/recipe-unlocks.js';
-import { matchesNeed, parseMaterialNeed } from '../../js/town.js';
+import { matchesNeed, parseMaterialNeed } from '../legacy-town/material-needs.js';
 import { recordMonsterDefeats } from '../../js/monster-knowledge.js';
 import { catalogMonsters, monsterUnlocks } from '../../js/monster-catalog.js';
 import { craftAccess, craftNeeds, enhanceQuote } from '../legacy-adventure-v3/workshop.js';

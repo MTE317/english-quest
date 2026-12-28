@@ -8,7 +8,7 @@ import { monsterPool } from '../js/encounter.js';
 import { materialsForEnemy } from '../js/loot.js';
 import { enchantFamilies, canCraft, craft } from '../verification/legacy-adventure-v3/workshop.js';
 import { reportQuest } from '../verification/legacy-town/legacy-town.mjs';
-import { matchesNeed, parseMaterialNeed } from '../js/town.js';
+import { matchesNeed, parseMaterialNeed } from '../verification/legacy-town/material-needs.js';
 import { stackSellPrice } from '../js/shop-selling.js';
 import { makeGear } from '../js/character.js';
 const data = realGameData({ world: true });

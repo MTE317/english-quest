@@ -13,7 +13,7 @@ import { parseAmounts, splitList } from '../../js/csv.js?v=skill-growth-2';
 import { isAffixV4Gear, affixV4Active } from '../../js/affix-design-v4.js';
 import { gearAffixValue, makeGear, maxHp, maxMp } from '../../js/character.js?v=battle-step3-1';
 import { rollSet, rerollValue, rerollBlockReason, enchantCost, numericEffect } from '../../js/enchantment-roll.js?v=alchemy-loot-1';
-import { matchesNeed, parseMaterialNeed } from '../../js/town.js?v=battle-step3-1';
+import { matchesNeed, parseMaterialNeed } from '../legacy-town/material-needs.js';
 import { consumeMaterials } from '../../js/temple.js?v=town-recovery-1';
 import { describeEffect } from '../../js/equipment-effects.js?v=rarity-release-1';
 import { gearRarityLabel } from '../../js/equipment-scaling.js?v=rarity-release-1';

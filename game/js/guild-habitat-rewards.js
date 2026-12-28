@@ -4,7 +4,7 @@ import { affixV4Active } from './affix-design-v4.js';
 import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js?v=battle-step3-1';
 import { currentMonsterRole } from './enemy-placement-role.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
-import { guildHabitatInfo, habitatPaidPrice } from './guild-habitat.js?v=dungeon-info-icons-1';
+import { guildHabitatInfos, habitatPaidPrice } from './guild-habitat.js?v=town-step5-1';
 import { catalogMonster, monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { RARITY_CRYSTAL_IDS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 
@@ -86,8 +86,17 @@ export function habitatRewardState(data, game) {
   const nodes = data.worldRoutes.nodes.filter(n => !n.pending && REGION_IDS.includes(Number(n.region ?? 1))
     && Object.hasOwn(BOOK_REWARDS, n.rank));
   const metrics = new Map();
+  const infos = guildHabitatInfos(data,game);
+  const current = materialAActive(data);
+  // 現行Aでは旧魔晶石の仮報酬を経由しない。金額補正・受取キーは共通。
+  const stageRow = (key,label,progress,total,legacyMaterials) => {
+    if (!current) return row(claimed,key,label,progress,total,legacyMaterials);
+    const reward = guildMaterialA(key,game.storage?.materials);
+    if (!reward) throw Error('現行調査報酬の設定がありません。');
+    return {...row(claimed,key,label,progress,total,reward.materials),choices:reward.choices};
+  };
   for (const node of nodes) {
-    const info = guildHabitatInfo(data, game, node.id);
+    const info = infos.get(node.id);
     const hasBoss = hasFinalBoss(data,node);
     if (!info || !info.slots.length) {
       metrics.set(node.id, { observe: false, boss: false, complete: false, hasBoss });
@@ -107,11 +116,11 @@ export function habitatRewardState(data, game) {
     const paid = habitatPaidPrice(data, game, node.id);
     const formerRefund = claimed.has(prefix + 'refund') ? Math.floor(paid / 2) : 0;
     const rows = [
-      ...goldStage(claimed, row(claimed, prefix + 'observe', LABELS.observe, seen.length, n,
+      ...goldStage(claimed, stageRow(prefix + 'observe', LABELS.observe, seen.length, n,
         node.rank <= 6 ? { [EPIC]: 2 } : { [GOLD]: 1 }), paid - formerRefund),
-      ...(hasBoss ? [row(claimed, prefix + 'boss', LABELS.boss, Number(boss), 1,
+      ...(hasBoss ? [stageRow(prefix + 'boss', LABELS.boss, Number(boss), 1,
         node.rank <= 6 ? { [GOLD]: node.rank <= 3 ? 1 : 2 } : { [RED]: node.rank <= 9 ? 1 : 2 })] : []),
-      ...goldStage(claimed, row(claimed, prefix + 'complete', LABELS.complete, complete, n,
+      ...goldStage(claimed, stageRow(prefix + 'complete', LABELS.complete, complete, n,
         BOOK_REWARDS[node.rank]), paid * habitatCompletionMultiplier(node.rank)),
     ];
     result.sites.set(node.id, rows);
@@ -125,9 +134,9 @@ export function habitatRewardState(data, game) {
     const count = (list, kind) => list.filter(n => metrics.get(n.id)[kind]).length;
     const prefix = 'map:' + region + ':';
     const rows = [
-      row(claimed, prefix + 'observe', MAP_LABELS.observe, count(sites, 'observe'), sites.length, { [TRANSFER]: 3 }),
-      ...(bosses.length ? [row(claimed, prefix + 'boss', MAP_LABELS.boss, count(bosses, 'boss'), bosses.length, { [GOLD]: 3 })] : []),
-      row(claimed, prefix + 'complete', MAP_LABELS.complete, count(sites, 'complete'), sites.length,
+      stageRow(prefix + 'observe', MAP_LABELS.observe, count(sites, 'observe'), sites.length, { [TRANSFER]: 3 }),
+      ...(bosses.length ? [stageRow(prefix + 'boss', MAP_LABELS.boss, count(bosses, 'boss'), bosses.length, { [GOLD]: 3 })] : []),
+      stageRow(prefix + 'complete', MAP_LABELS.complete, count(sites, 'complete'), sites.length,
         { [region <= 3 ? RED : RAINBOW]: 3 }),
     ];
     result.regions.set(region, rows);
@@ -136,16 +145,16 @@ export function habitatRewardState(data, game) {
     if (ORIGINAL_REGIONS.includes(region)) regionComplete.push(rows.at(-1).complete);
   }
   if (regionComplete.length === ORIGINAL_REGIONS.length) {
-    result.world = row(claimed, 'world:map1-5:complete', '最初の5地域の図鑑完成',
+    result.world = stageRow('world:map1-5:complete', '最初の5地域の図鑑完成',
       regionComplete.filter(Boolean).length, ORIGINAL_REGIONS.length, { [PROMOTION_CRYSTAL_ID]: 1 });
     result.rows.push(result.world);
   }
   if (allRegionComplete.length === REGION_IDS.length) {
-    result.worldAll = row(claimed, 'world:map1-20:complete', '全20地域の図鑑完成',
+    result.worldAll = stageRow('world:map1-20:complete', '全20地域の図鑑完成',
       allRegionComplete.filter(Boolean).length, REGION_IDS.length, { [PROMOTION_CRYSTAL_ID]: 3 });
     result.rows.push(result.worldAll);
   }
-  if(affixV4Active(data))for(const stage of result.rows){
+  if(!current&&affixV4Active(data))for(const stage of result.rows){
     if(!Object.keys(stage.materials).length)continue; // gold-only corrections
     const [scope,id,type]=stage.key.split(':');
     let covered,count;
@@ -160,7 +169,6 @@ export function habitatRewardState(data, game) {
       count=id==='map1-5'?9:18;
     }
     if(stoneV3Active(data)){
-      if(materialAActive(data)){const reward=guildMaterialA(stage.key,game.storage?.materials);if(reward){stage.materials=reward.materials;stage.choices=reward.choices;}continue;}
       const reward=guildStoneReward(stage.key,game.storage?.materials);
       if(reward){stage.materials=reward;stage.choices=guildStoneChoices(stage.key);}
     }else if(covered?.length&&count)stage.materials=starLuckRewardV4(Math.max(...covered.map(n=>n.rank)),count);
