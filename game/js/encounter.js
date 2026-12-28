@@ -92,7 +92,7 @@ export function makeEncounter(data,dungeonId,floor,rng,options={}) {
   }
   const formation=row.worldEncounter?.formation;
   if(!formation||options.boss)throw Error('現行の戦闘編成がありません：'+dungeonId+' '+floor);
-  const chosen=chooseAuthoredFormation(formation,rng,data,options.monsterLure);
+  const chosen=chooseAuthoredFormation(formation,rng,data,options.monsterLure,options.avoidFormation);
   const hp=fieldEnemyHpRate(data,node.rank);
   const enemies=distinguishNames(chosen.enemies.map(id=>{
     const enemy=makeEnemy(data,id,{dungeonId});

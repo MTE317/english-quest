@@ -46,6 +46,7 @@ import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } f
 import { recordMonsterDefeats } from './monster-knowledge.js?v=observed-actions-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=gear12-1';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';
+import { formationKey } from './encounter-shared.js?v=exploration-3';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=perf-step8-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=perf-step8-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=perf-step8-1';
@@ -186,6 +187,7 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   delete run.bountyEncounter;
   delete run.warpShardGained;
   delete run.bossEncounter;
+  delete run.retryFormation;
   delete run.worldSurvey;
   delete run.worldEntryNotice;
   // 公開MAP1の香は対象地点への入場1回のみ。旧遠征は元の遠征全体ルールを保持。
@@ -671,8 +673,10 @@ function prepareNextBattle(data, run, game) {
   const enemies = bountyFight ? structuredClone(run.bountyEncounter.enemies) : retryBoss ? structuredClone(saved.enemies) : makeEncounter(data, run.dungeonId, run.floor, rng, {
     boss: isBossBattle(data, run), season, bountyId: bounty,
     quests: game.quests ?? [], rowOverride: runFloorRow(data, run),
+    avoidFormation: run.retryFormation,
     monsterLure: (adventureEffectV4(run,run.dungeonId,'monster')||(!current&&alchemyApplies(encounterForAlchemyRun(run,'monster'),data.dungeons.get(run.dungeonId)?.rank)))?game:null,
   });
+  delete run.retryFormation;
   if (!bountyFight && !retryBoss) applyEnemyTacticsForRun(run, enemies);
   const approach=applyScopedBossBasicAttacks(run,enemies);
   if (usesDropRefreshRewards(data, run.dungeonId)) {
@@ -997,10 +1001,21 @@ export function afterBattle(data, session, updateTown) {
       if (b.encounterKind==='bounty') {
         run.bounty.state=run.bountyEncounter.state='retry';
         run.state='bounty_choice';
-      } else run.state='ready';
+      } else {
+        run.state='ready';
+        const row=runFloorRow(data,run);
+        if (data.currentBattleOnly && !row.worldFixedEncounter && !run.bossEncounter) {
+          const patterns=row.worldEncounter?.formation?.patterns;
+          const previous=patterns?.find(p=>p.id===b.enemies[0]?.formationId);
+          if (previous) run.retryFormation=formationKey(previous.enemies);
+          // 希少種も逃走後は新規遭遇として判定する。戦闘中の再読込では再抽選しない。
+          delete run.rareSlot;
+        }
+      }
       run.cleared = false;
     } else {
       delete run.bossEncounter;
+      delete run.retryFormation;
       advance(data, g, run);
     }
     if (run.cleared) delete run.bounty;
