@@ -13,6 +13,10 @@ import { itemIcon } from '../js/ui/item-icons.js';
 class TestNode {
   constructor(tag, text = '') { this.tag = tag; this.text = text; this.attrs = {}; this.children = []; this.events = {}; }
   setAttribute(key, value) { this.attrs[key] = String(value); }
+  set disabled(value) { if (value) this.attrs.disabled = ''; else delete this.attrs.disabled; }
+  get disabled() { return 'disabled' in this.attrs; }
+  set title(value) { this.attrs.title = String(value); }
+  get title() { return this.attrs.title; }
   addEventListener(type, callback) { this.events[type] = callback; }
   append(child) { this.children.push(child); }
   get textContent() { return this.text + this.children.map(child => child.textContent).join(''); }
@@ -34,12 +38,13 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
       items: [{ item: { id: 'potion', name: '回復薬', effect: 'heal_hp', description: 'HPを回復する。' }, count: 2, reason: '' }] };
     let panel, selection;
     const source = readFileSync(new URL('../js/ui/battle-view.js', import.meta.url), 'utf8');
-    const start = source.indexOf('  function command('), end = source.indexOf('  function chooseTarget(', start);
+    const start = source.indexOf('  function setCommandAvailability('), end = source.indexOf('  function chooseTarget(', start);
     const code = source.slice(start, end).replace(/^  const battleMp = .*;$/m, '');
     const context = vm.createContext({
       playerSupport, battleItemCategory, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, skillSummary, describeSkillEffect: () => '', skillIcon, itemIcon,
       data: { skills: new Map([first, second, ultimate, secondUltimate, thirdUltimate].map(skill => [skill.id, skill])), elements: new Map() },
       g: { party: [member] }, b: { turn: { i: 0 }, enemies: [{ hp: 1 }] }, actionOptions: () => opts,
+      panel: { inert: false },
       drawField() {}, battleMp: skill => skill.mp,
       chooseTarget: (action, sub) => { selection = { ...action, sub }; },
       showPanel: (title, contents, options) => { panel = { title, contents, options }; },
@@ -52,6 +57,16 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     assert.deepEqual(controls.map(button => button.children[0].attrs['data-command-icon']), ['attack', 'guard', 'skill', 'ultimate', 'item', 'flee']);
     assert.ok(controls.every(button => button.children[0].attrs['aria-hidden'] === 'true'));
     assert.ok(!('disabled' in controls[1].attrs));
+    // 入場中・初回手番未確定の状態ではクリックしても操作しない。
+    context.panel.inert = true;
+    controls[1].events.click();
+    assert.equal(selection, undefined);
+    context.panel.inert = false;
+    const initialTurn = context.b.turn;
+    context.b.turn = null;
+    controls[1].events.click();
+    assert.equal(selection, undefined);
+    context.b.turn = initialTurn;
     controls[1].events.click();
     assert.equal(selection.type, 'redesignGuard');
     const actionList = () => panel.contents.find(node => node?.className === 'battle-action-list').children;
