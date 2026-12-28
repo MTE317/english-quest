@@ -65,3 +65,14 @@ Matched initial five trips from same checkpoint:
 - Bounded 20 extra trips (25 total since fork), exit0 at cumulative trip420/Lv96; 78 fights/1104Q,65 wins,13 true wipes/11 paid scout returns/1 clear. 188 drawn/77 retained (including actual high-tier gear),11 feathers55000G. Final5/6 equipped weapons★10, prior all★9. Native attack sum4338, maxHP17423, maxMP2113, current G31375, inventory19. Still ★10 site/boss not yet clear, and extension has no matching 25-trip control. This is positive retention and preparation evidence, **not** proof of eventual completion or a production balance recommendation. Stopped at bounded cap.
 
 Developer reproduction: `retention-current-tier-.7-combat-discovery70-c-trip400.tar.gz` and `...-trip420.tar.gz` include patch, exact source SHA and lineage. Native power comparison script `power-check-holdout.mjs` uses `computeStats/maxHp/maxMp`, paired checkpoint-derived `stats.jsonl` (trip400) archived separately. No user save or data. 
+
+## Further independent same-shared-policy replication
+
+| Fresh shared seed | Final status | Trips | Fights | True wipes | Clears | Q | Lv | Entered★ / cleared★ / regional boss★ | G |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|
+| 80% combat-discovery80-f | MAP20 main clear |415|1568|166|248|25526|120|12 / 12 / 12|6511810|
+| 70% combat-discovery70-e | Battle cap |417|1602|239|177|23148|96|10 / 9 / 9|66795|
+
+Both independent starts use unchanged exact shared b918fe2b variant, cap500/1600 and actual map20-main criterion. 80-f clear under cap, no fork. 70-e stopped at cap rather than extend, following user's evidence scope. First22 ★9 expeditions all failed/zero gear carried in both independent 70-c and70-e. 70-e nevertheless eventually cleared★9; its full★9 totals 114 trips,101 wipes/13 clears,992 drawn/183 retained; ★10 11 expeditions all wipes/88 drawn/0 retained. 80-f ★9 totals104 trips,24 wipes/80 clears,1026 drawn/849 retained; ★10 12 trips,10 wipes/2 clears,186 drawn/44 retained. At least two low-accuracy fresh seeds replicate gear-retention pressure under this policy; no claim impossible human play or universal accuracy outcome. Count independent results from other agents (including failed/capped runs) before any cohort success rate; ours are not a universal sample.
+
+Raw exact archives: `discovery-retry-decay8-.8-combat-discovery80-f-trip415.tar.gz`; `discovery-retry-decay8-.7-combat-discovery70-e-trip417.tar.gz`. Summaries in `80f-clear-70e-cap-summary.json`.
