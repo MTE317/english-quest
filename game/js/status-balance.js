@@ -12,6 +12,7 @@ export function statusBaseRateFor(data,id,rate) {
   return rate;
 }
 export function statusRateCap(id,boss) {
+  if(id==='taunt' && boss) return .90;
   if(id==='fear') return boss ? .35 : .60;
   if(id==='stun') return boss ? .40 : .75;
   return 1;

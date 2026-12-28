@@ -8,7 +8,7 @@ import { catalogEnemyProfiles, enemyAffinityGroups } from '../js/monster-catalog
 import { pinEnemyStatPreview, encounterStatsForRun } from '../js/encounter-stat-preview.js';
 import { makeEncounter } from '../js/encounter.js';
 import { createEnemyCountDebugSession } from './fixtures/debug-battle.js';
-import { elementMul, enemyStatusChance, makeEnemy, skillAffinityTargets } from '../js/battle.js';
+import { elementMul, enemyStatusChance, enemyStatusTier, makeEnemy, skillAffinityTargets } from '../js/battle.js';
 import { seededRng } from './helpers.js';
 
 const data = await loadLiveData();
@@ -33,7 +33,7 @@ test('希少種を含む公開698種で属性の重複・無属性の補正が�
         assert.ok(normal > 0, monster.id);
         assert.equal(enemyStatusChance(data, e, 1, id, .1), 2 * normal, monster.id);
       }
-      if (tier === '×') assert.equal(enemyStatusChance(data, e, 1, id, .1), 0);
+      if (enemyStatusTier(data, e, id) === '×') assert.equal(enemyStatusChance(data, e, 1, id, .1), 0);
     }
     if (monster.arenaKind === "champion" || data.monsters?.get?.(monster.id)?.arenaKind === "champion" || monster.id.startsWith("champion_trial_v1_")) continue;
     const status = Object.values(e.statusAffinity);
@@ -94,7 +94,7 @@ test('全公開種で図鑑と敵詳細の基礎相性を戦闘計算と照合�
     }
     for (const [id,status] of data.statusEffects) {
       const key = Object.keys(rates).find(k=>detail.statusGroups[k].includes(status.name));
-      const base = enemy.boss ? data.balance.battle_formulas.boss_status_mul : 1;
+      const base = enemy.boss ? data.balance.battle_formulas[id==='taunt'?'boss_taunt_mul':'boss_status_mul'] : 1;
       const bindRate = enemy.rare && id==='bind' && key==='normal' ? .75 : 1;
       assert.equal(rates[key] * .1 * base * bindRate, enemyStatusChance(data, enemy, 1, id, .1), monster.id+' '+id);
     }
