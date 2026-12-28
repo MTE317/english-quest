@@ -45,3 +45,11 @@ node game/verification/difficulty-step13/skill-probe.mjs warrior > /tmp/eq-night
 ```
 EQ13_SKILL_IDS='V2-white_mage-A03,V2-white_mage-A10,V2-white_mage-A11,V2-white_mage-A13,V2-ascetic-A05' node game/verification/night-audit-20261228/skill-probe-current.mjs
 ```
+
+### 追加passive文脈試験（21:38 JST）
+初回で未観測の127技能について `EQ13_PASSIVE_CONTEXTS=4`、さらに残37技能について `=6` を使用し、専用条件・異なる固定seedで再試験。実際の技能・通常攻撃・被弾・装備取引等のnative経路で差を測る。既存 fixture の条件を利用し、戦力を配る自然育成ではない。重複キーは同一技能ID+Lvを1回として、効果観測を優先。全1,568 endpoint中1,552効果観測（アクティブ・奥義901/901、passive651/667）、841/850技能の全検査endpointで観測。残9技能16 endpointは専用機構の条件追加が必要であり、不発と断定しない。raw: `passive-probe-supplemental.json.gz`（context4/6別）、統合結果は `skill-effect-endpoints.csv`。回帰テストの通過や発動確認とは別に、同投資での比較や全Lv、全装備/継承との組合せ性能査定は未完了。
+
+```
+EQ13_PASSIVE_CONTEXTS=4 EQ13_SKILL_IDS='<IDをカンマ区切り>' node game/verification/night-audit-20261228/skill-probe-current.mjs '<job id>'
+EQ13_PASSIVE_CONTEXTS=6 EQ13_SKILL_IDS='<IDをカンマ区切り>' node game/verification/night-audit-20261228/skill-probe-current.mjs '<job id>'
+```

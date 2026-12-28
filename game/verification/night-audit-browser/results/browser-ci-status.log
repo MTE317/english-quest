@@ -1,0 +1,30 @@
+2026-12-28T21:12:15+09:00 START game/verification/step7/browser.cjs
+2026-12-28T21:14:00+09:00 EXIT 0 game/verification/step7/browser.cjs
+2026-12-28T21:14:00+09:00 START game/verification/night-audit-browser/fresh-expedition.cjs
+2026-12-28T21:15:49+09:00 EXIT 1 game/verification/night-audit-browser/fresh-expedition.cjs
+2026-12-28T21:15:49+09:00 START game/verification/regional-bgm/browser-smoke.cjs
+2026-12-28T21:18:27+09:00 EXIT 0 game/verification/regional-bgm/browser-smoke.cjs
+2026-12-28T21:18:28+09:00 START game/verification/battle-audio/cold-start.cjs
+2026-12-28T21:18:50+09:00 EXIT 0 game/verification/battle-audio/cold-start.cjs
+2026-12-28T21:18:50+09:00 START game/verification/battle-audio/victory-overlay.cjs
+2026-12-28T21:21:28+09:00 EXIT 0 game/verification/battle-audio/victory-overlay.cjs
+2026-12-28T21:21:28+09:00 START game/verification/save-v5/browser-cutover.cjs
+2026-12-28T21:24:04+09:00 EXIT 0 game/verification/save-v5/browser-cutover.cjs
+2026-12-28T21:24:04+09:00 START game/verification/study-journal/browser-smoke.cjs
+2026-12-28T21:26:32+09:00 EXIT 0 game/verification/study-journal/browser-smoke.cjs
+2026-12-28T21:26:32+09:00 START game/verification/guild-habitat/rewards-browser.cjs
+2026-12-28T21:28:13+09:00 EXIT 0 game/verification/guild-habitat/rewards-browser.cjs
+2026-12-28T21:28:13+09:00 START game/verification/guild-habitat/loot-catalog-browser.cjs
+2026-12-28T21:29:19+09:00 EXIT 0 game/verification/guild-habitat/loot-catalog-browser.cjs
+2026-12-28T21:29:19+09:00 START game/verification/material-icons/browser.cjs
+2026-12-28T21:30:18+09:00 EXIT 0 game/verification/material-icons/browser.cjs
+2026-12-28T21:30:18+09:00 START game/verification/champion-arena/browser-smoke.cjs
+2026-12-28T21:31:39+09:00 EXIT 0 game/verification/champion-arena/browser-smoke.cjs
+2026-12-28T21:31:39+09:00 START scripts/verify-alchemy-consolidation.cjs
+2026-12-28T21:32:54+09:00 EXIT 0 scripts/verify-alchemy-consolidation.cjs
+2026-12-28T21:32:54+09:00 START scripts/verify-adventure-v4.cjs
+2026-12-28T21:33:43+09:00 EXIT 0 scripts/verify-adventure-v4.cjs
+2026-12-28T21:33:43+09:00 START game/verification/town-world-map/browser.cjs
+2026-12-28T21:34:44+09:00 EXIT 0 game/verification/town-world-map/browser.cjs
+2026-12-28T21:34:44+09:00 START game/verification/step8-4/browser.cjs
+2026-12-28T21:35:27+09:00 EXIT 0 game/verification/step8-4/browser.cjs

@@ -1,74 +1,74 @@
 id,項目,判定,根拠
-01,大規模変更間の競合、処理漏れ、機能退行,不合格,#941 baseline CI 2 failures; #942 test-only fix green; save and material defects separately reproduced (#943/#944)
-02,廃止済み機能、旧素材、旧UI、不要な公開処理の残存,要改善,"current A loader 164 materials, retired paths isolated; four spec pages mixed old/current, #946 docs correction; exhaustive dead-code review pending"
-03,マスターデータのID、参照、重複、数値範囲、表示名,要改善,123 active dungeon refs and active catalog 698 matched; 850 skill/AP records checked; not all stat/label ranges verified
-04,新規開始、保存、再開、初期化、保存失敗、破損データ保護,不合格,"malformed nested current-v5 save can overwrite original on failed normalization; #944 candidate tested 54/54, real 390px town reproduction protection"
-05,戦闘の行動順、複数回行動、対象選択、戦闘不能、終了判定,未検証,着手前／担当結果と照合後に更新
-06,スキル・状態異常・耐性・解除・重複・効果時間・発動条件,未検証,着手前／担当結果と照合後に更新
-07,装備、強化、分解、売却、おまかせ装備、能力値反映,未検証,workshop tests pass; individual gear effects audit in progress
-08,探索、分岐、発見、救済、踏破、帰還、中断・再開,要改善,"forced-win 123×3=369 plus 56 bounty routes saved/reopened/returned, 42 discovery tests; natural route under study"
-09,素材・報酬の取得と消費、抽選、二重取得、負数、更新失敗,不合格,"petrification victory material and bestiary excluded; #943 three added regressions, 15 related pass; other forced-win duplicate/UID/material checks pass"
-10,UI・ギルド図鑑・ダンジョン情報と実際の効果・ドロップの一致,未検証,着手前／担当結果と照合後に更新
-11,出題、正誤判定、初回音声、復習、学習記録,不合格,"DST day-boundary mismatch reproduced #945 (JST unaffected), quiz audit 224000 no invalid choices; physical speech not confirmed"
-12,初期表示、戦闘画面の敵・仲間・問題の表示タイミング、BGM/SE、ロード、メモリ,要改善,"native browser M1/M6 entrance stable; M20 reached layout, later timeout; audio on actual phone, long memory not verified"
-13,★1〜12の勝率、難易度曲線、★境界の逆転,未検証,着手前／担当結果と照合後に更新
-14,通常敵・強敵・中ボス・ボス・賞金首・闘技場ごとの勝率,未検証,着手前／担当結果と照合後に更新
-15,現行全ダンジョンの難易度比較（過去の123地点は現行数を再確認）,未検証,着手前／担当結果と照合後に更新
-16,レベル差による戦闘難易度,未検証,着手前／担当結果と照合後に更新
-17,装備★差による難易度補正,未検証,着手前／担当結果と照合後に更新
-18,レアリティ、強化、エンチャントの効果と成長実感,未検証,着手前／担当結果と照合後に更新
-19,英語正答率100%、90%、80%、70%での攻略性,未検証,着手前／担当結果と照合後に更新
-20,冒険追加効果なし・1枠・2枠・3枠の費用対効果と難易度,未検証,着手前／担当結果と照合後に更新
-21,ボス挑発の付与率・上限・装備特化・耐性と勝率への影響,未検証,着手前／担当結果と照合後に更新
-22,属性・種族特効・状態異常・弱点を利用する戦略性,未検証,着手前／担当結果と照合後に更新
-23,問題数、ターン数、戦闘時間、長期戦の発生原因,未検証,着手前／担当結果と照合後に更新
-24,連戦でのHP・MP、蘇生、回復アイテム、撤退率、踏破率,未検証,着手前／担当結果と照合後に更新
-25,全50職の役割別性能（現行数・解放条件を確認）,未検証,50 jobs legal catalog/AP fixture; real role effectiveness not yet complete
-26,パーティー編成の多様性、特定編成の過度な優位性,未検証,着手前／担当結果と照合後に更新
-27,全スキルのMP・習得AP・強化AP・威力・追加効果,要改善,"all850 legal individual max-level learn/equip, 3698 levels, AP total461000; active/passive effect tests ongoing; no balance conclusion"
-28,パッシブの容量と効果、必須級・死に効果,要改善,"all individual skill fits, capacity15/15; combinations and actual firing incomplete"
-29,タンク・ヒーラー・妨害・支援・物理火力・魔法火力の有用性,未検証,着手前／担当結果と照合後に更新
-30,武器種別の性能差、得意武器、片手・両手の選択価値,未検証,着手前／担当結果と照合後に更新
-31,防具・盾・防御・回避・耐性・強化の選択価値,未検証,着手前／担当結果と照合後に更新
-32,エンチャントの有用性、組み合わせ、過剰効果、図鑑との整合,未検証,着手前／担当結果と照合後に更新
-33,固有装備の性能と入手難易度、同★通常装備との差,未検証,着手前／担当結果と照合後に更新
-34,装備厳選の必要投資、成功確率、入手までの周回数と成長効果,未検証,着手前／担当結果と照合後に更新
-35,★ごとのゴールド収支と累積残高,未検証,着手前／担当結果と照合後に更新
-36,全現行素材の入手・消費・累積在庫（敵種・★・等級別）,未検証,着手前／担当結果と照合後に更新
-37,素材の過剰供給・慢性的不足・無価値化,未検証,着手前／担当結果と照合後に更新
-38,装備魔石・刻印石と厳選に必要な周回数,未検証,着手前／担当結果と照合後に更新
-39,宝珠の希少性と冒険追加効果への使用頻度,未検証,着手前／担当結果と照合後に更新
-40,星運の魔晶石とレアリティ上昇の投資価値,未検証,着手前／担当結果と照合後に更新
-41,装備強化の素材、ゴールド、上昇量、段階別効率,未検証,着手前／担当結果と照合後に更新
-42,回復・蘇生・帰還アイテムの価格、使用頻度、必要量,未検証,着手前／担当結果と照合後に更新
-43,APの稼ぎ方、自然獲得量、習得・強化支出,要改善,per-skill costs AP computed by native learn/upgrade; natural AP supply/spend ongoing
-44,経験値曲線、レベル上昇、必要戦闘数・周回数,未検証,着手前／担当結果と照合後に更新
-45,ダンジョンごとの金策・経験値・装備・素材効率,未検証,着手前／担当結果と照合後に更新
-46,無限稼ぎ、二重換金、資源負数、資金や素材不足による進行不能,未検証,着手前／担当結果と照合後に更新
-47,全20ワールドの解放・接続・分岐、進行不能、難易度逆転,要改善,"20 worlds,123 sites and all-active catalog reachable in no-loss model, real progression still under measurement"
-48,ダンジョンの発見率、発見までの周回数の分布,要改善,actual discovery 10000 histories each representative rate; no-loss simulation 300/300 per arm; natural clear cost not established
-49,メイン発見救済の発動・リセット・上限と有用性,合格,"42 current exploration regression checks incl discovery save-failure retry and reset; representative main50 10k histories max6 successes until discovery, paid max3"
-50,魔物探索効果が未遭遇の敵発見に寄与しているか,要改善,"121 sites×300 paired observation histories, all wins, mean clears -0.971; actual affordability not measured"
-51,ダンジョン探索効果の費用対効果、救済との相互作用,要改善,"paid discovery no-loss model; median full clears 177→142, median155850G fee; net actual affordability not established"
-52,賞金首・希少種の遭遇率、強さ、報酬との釣り合い,要改善,56 bounty sites 560k draws per arm 8.024→77.985%; 56 rare sites per 10k full-clear MC; battle strength and actual loot kept incomplete
-53,ダンジョンごとの敵構成・属性・報酬・厳選上の個性,未検証,着手前／担当結果と照合後に更新
-54,図鑑コンプリート可能性、未登録・到達不能な項目,要改善,active catalog 698/698 IDs represented in reachable placements; completing all kills/items not simulated
-55,闘技場、装備厳選、職業育成などのやり込み動機,未検証,着手前／担当結果と照合後に更新
-56,★別の出題数、戦闘あたり問題数、想定学習時間,未検証,着手前／担当結果と照合後に更新
-57,1日30・60・90分プレイの進行速度・日数,未検証,着手前／担当結果と照合後に更新
-58,現行全教材に接触・習得するまでの想定時間,未検証,着手前／担当結果と照合後に更新
-59,出題の偏り、未出題問題、教材カテゴリ間の偏り,要改善,224000 questions actual choice generation 0 invalid; actual RPG exposure distribution not yet complete
-60,苦手問題の復習頻度と学習記録の整合性,不合格,"DST mismatch (#945), SRS projection ongoing; JST no regression observed"
-61,正答率低下によるペナルティと攻略可能性,未検証,着手前／担当結果と照合後に更新
-62,RPG操作・素材周回・厳選が学習時間を圧迫していないか,未検証,着手前／担当結果と照合後に更新
-63,学習による達成感とRPGの成長・報酬の連動,未検証,着手前／担当結果と照合後に更新
-64,現行実ゲームとシミュレーターの計算式・戦闘ロジックの一致,要改善,"public loader uses same data, native engine. Legacy fixture disabled V4; new natural harness implemented, exact parity smoke 7 battles/77 answers, not full"
-65,旧仕様・旧データ・旧ルールの混入,不合格,historical harness uses retired mana/essence/old skills and routes; new verification-only approach underway
-66,味方と敵の行動判断が実戦に近いか,要改善,AI lacked live taunt and percentage recovery; new opt-in policies compared; player behavior differs
-67,実際には入手不可能な装備・スキル・素材を用いていないか,要改善,"isolated fixed kits labeled, natural harness validates resources; full progression not yet covered"
-68,乱数シード・コードSHA・設定による再現性,合格,"baseline SHA, current data, fixed seeds and reproducible local commands; checkpoint per case"
-69,試行回数の十分性と誤差範囲,要改善,"10k+ discovery/material draws, small natural and battle pilot; expanding independent seeds"
-70,平均・中央値・分位点・外れ値の評価,要改善,MC mean/median/p90/p95 and Wilson; natural outcome pending
-71,変更前後の同条件比較・対照実験,要改善,"paired exploration, gear, battle smoke, recovery heuristics; not full candidate coverage"
-72,将来の改修で再実行できる検証コマンド・記録形式,要改善,"current run scripts + raw/checkpoint paths, migration into PR in progress"
-73,既存テストのカバレッジと重大な検証漏れ,要改善,"CI #942 2682/2682; coverage gaps incl full natural, real phone, role firing and long memory"
+01,大規模変更間の競合、処理漏れ、機能退行,不合格,開始mainのCI2件失敗は#942で別作業修正済み。実行不具合は#943/944/948/949に分離、未マージ。
+02,廃止済み機能、旧素材、旧UI、不要な公開処理の残存,要改善,164現行素材、旧魔素/エッセンス公開経路は無し。#946現行/旧資料を分離。全死コードは未網羅。
+03,マスターデータのID、参照、重複、数値範囲、表示名,合格,現行active catalog 698、123地点602戦闘階層の参照、50職850技能AP整合、装備/素材/UIDを実行プローブ。対象型以外の全表示名目視は未実施。
+04,新規開始、保存、再開、初期化、保存失敗、破損データ保護,不合格,#944現行v5内部異常の正規化失敗→自動上書き再現。修正後54回帰・CI、390px実例。正常保存/再開は全サイズブラウザ通過。
+05,戦闘の行動順、複数回行動、対象選択、戦闘不能、終了判定,要改善,全地点固定戦/連戦、台帳と回帰通過。全モンスター全行動条件の網羅は未達。
+06,スキル・状態異常・耐性・解除・重複・効果時間・発動条件,要改善,"850 skill 1568 endpoint,1552 observed, remaining 9 passive16 endpoints need targeted context. #950 invalid MP recipient select fixed candidate. Boss taunt and #943 distinct."
+07,装備、強化、分解、売却、おまかせ装備、能力値反映,不合格,#949おすすめ装備の状態グループ/耐性上限の評価不一致2件。対象31テスト・CI成功。5775支払検査、全43系統144表示。
+08,探索、分岐、発見、救済、踏破、帰還、中断・再開,合格,全123×3と56賞金首の制御勝利で保存再開/精算、探索42+追加1、900成功仮定ルート到達、実ブラウザ出発/帰還。自然勝率は別。
+09,素材・報酬の取得と消費、抽選、二重取得、負数、更新失敗,不合格,#943石化勝利の素材・討伐記録不整合、関連15 CI成功。その他固定勝利・再踏破・決済5775件で重複/負数不検出。
+10,UI・ギルド図鑑・ダンジョン情報と実際の効果・ドロップの一致,要改善,144 variants×2★×3表示幅・図鑑/ギルド現行UI通過。#946旧仕様書との矛盾修正、全個別説明の人間査定未達。
+11,出題、正誤判定、初回音声、復習、学習記録,不合格,#948新規出題保存失敗、#945 DST境界、両CI成功。224000四択0異常; SRS学習進捗逆転候補。物理端末音声不明。
+12,初期表示、戦闘画面の敵・仲間・問題の表示タイミング、BGM/SE、ロード、メモリ,要改善,正規Chromium320/390/1280 初回戦3件、BGM/SE/再開、初回読上げAPI、表示安定/エラー0。実機/長時間メモリ未測定。
+13,★1〜12の勝率、難易度曲線、★境界の逆転,要改善,固定kit auto-bounty246遠征、158踏破、全★/単戦2888一次スクリーニング。★10のS2困難、S3改善。自然通し継続。
+14,通常敵・強敵・中ボス・ボス・賞金首・闘技場ごとの勝率,要改善,通常/強敵/中ボス/ボス/賞金首・闘技場17階級を固定条件検証。全個体の役割・100試行を網羅せず。
+15,現行全ダンジョンの難易度比較（過去の123地点は現行数を再確認）,合格,全123地点、2seed/site current auto-bounty246遠征と2888単戦。スクリーニングの範囲、勝率精度は★ごとに限定。
+16,レベル差による戦闘難易度,要改善,4代表★3/6/9/12で±5帯 midpoint 105単戦、通常15/15各、ボス4/20→4/20→11/20。全地点・敵個体との厳密Lv差未網羅。
+17,装備★差による難易度補正,要改善,"12地点496 distinct, same/1/2★lower×100/90/80/70。通常は2★下も高勝率、ボスは2★下0/20各。現行係数維持。"
+18,レアリティ、強化、エンチャントの効果と成長実感,要改善,V4合法固定rare+3→epic+5 late78 pairs、★10 6/20→15/20; 同時変数2つ。+5前★対0当★ median70/743逆転。
+19,英語正答率100%、90%、80%、70%での攻略性,要改善,固定同条件496単戦4正答率、late auto 100/80 78pairs。自然100/90/80/70は途中またはcap。連続誤答未検証。
+20,冒険追加効果なし・1枠・2枠・3枠の費用対効果と難易度,要改善,装備絞込/刻印/星運の198k抽選、実支払5775、発見支援MC。自然0/1/2枠、3枠未使用。現行★12の等予算戦闘0–3枠追加未実施。
+21,ボス挑発の付与率・上限・装備特化・耐性と勝率への影響,合格,対応ボス付与率/上限の回帰、pre/post 580 matched、関連352勝233/352両側; selective holdout +10/352、固定AI限定。
+22,属性・種族特効・状態異常・弱点を利用する戦略性,要改善,種族/属性/異常効果の個別対照、144affixのreader/UI、66 action/profile、28直接reader、18事前付与状態。未発火32等あり。
+23,問題数、ターン数、戦闘時間、長期戦の発生原因,要改善,全123固定連戦と単戦で出題数/ターン分布、自然途中の出題数。現実操作時間と物理端末未測定。
+24,連戦でのHP・MP、蘇生、回復アイテム、撤退率、踏破率,要改善,全123実エンジン連戦、HP/MP/回復/帰還記録; 246 auto+246 skip区別、自然追試中。
+25,全50職の役割別性能（現行数・解放条件を確認）,要改善,"All50 role substitution1176 native battle draws including holdout; role sample all50 used at least one skill on boss, relative efficacy not universal. Merchant recipient defect #950."
+26,パーティー編成の多様性、特定編成の過度な優位性,要改善,4編成各21＋全50職slot置換、holdout role/standard。上位互換・全継承比較は未証明。
+27,全スキルのMP・習得AP・強化AP・威力・追加効果,要改善,850技能の3698段階AP/MP/容量・850習得装着; 1552/1568 endpoint効果観測、841/850技能全endpoint確認; 残9 passiveと個別費用対効果は未確定。
+28,パッシブの容量と効果、必須級・死に効果,要改善,個別容量15/15、passive651/667 endpoint観測、9技能の専用条件残。構成の必須/死に効果評価未網羅。
+29,タンク・ヒーラー・妨害・支援・物理火力・魔法火力の有用性,要改善,全50職 role 1176固定単戦、heldout role policy差あり。専用挑発選択・回復/支援のAIは人間最適と別。
+30,武器種別の性能差、得意武器、片手・両手の選択価値,要改善,実装の装備重量/必要Lv、武器装着条件、合法V4 mint; 全武器/片手両手の等予算対照未達。
+31,防具・盾・防御・回避・耐性・強化の選択価値,要改善,同装備品質・星差比較、種族耐性の推薦修正、ダメージ対照。全防具/盾/回避の最適化未網羅。
+32,エンチャントの有用性、組み合わせ、過剰効果、図鑑との整合,要改善,43系統144全★入手/UI/数値reader、66 action/profile、28 stat/resist reader、18事前付与、32 reader-only。#949評価修正。
+33,固有装備の性能と入手難易度、同★通常装備との差,未検証,固有装備の入手候補・確定枠・レア抽選は検証。各固有品と同★通常品の個別性能・実取得難度の比較は未実施。
+34,装備厳選の必要投資、成功確率、入手までの周回数と成長効果,要改善,198000実mint抽選+20宝珠等の費用アクセスMC、自然の厳選費・回収期間は途中。
+35,★ごとのゴールド収支と累積残高,要改善,"61,500全勝model、5775取引、自然各★収支継続。全滅、強化、探索の実費を分離。"
+36,全現行素材の入手・消費・累積在庫（敵種・★・等級別）,要改善,全164について現行マスター・資源用途、600k直接素材抽選、route供給。自然★4以降未完。
+37,素材の過剰供給・慢性的不足・無価値化,要改善,低等級過剰/宝珠不足候補、全勝で0.58–1.28個/遠征、24–53%ゼロ。自然での慢性不足判定は未達。
+38,装備魔石・刻印石と厳選に必要な周回数,要改善,全20宝珠・装備魔石/刻印石源by★3、等級・費用実測、到達/発見を別扱い。
+39,宝珠の希少性と冒険追加効果への使用頻度,要改善,3戦3枠開始6/9/12個、全勝供給より高消費。実自然では3枠ゼロ。意図した希少性を尊重。
+40,星運の魔晶石とレアリティ上昇の投資価値,要改善,星運の等級別、抽選と厳選上昇率検証。実自然の投資回収未完。
+41,装備強化の素材、ゴールド、上昇量、段階別効率,合格,現行強化石2/2/3/3/4/5/6/7/8/10合計50、価格・分解候補、実支払5775の対象、docs修正。効率の最適性は別評価。
+42,回復・蘇生・帰還アイテムの価格、使用頻度、必要量,要改善,有限購入の回復/蘇生/帰還、固定レイトMP/HP消費、AI回復A/B16。自然必要消耗と物理プレイ未確定。
+43,APの稼ぎ方、自然獲得量、習得・強化支出,要改善,全850育成費用・50職、AP収支は自然進行中。
+44,経験値曲線、レベル上昇、必要戦闘数・周回数,要改善,現行経験値固定で実際のSRS補正・EXP/AP利用自然シム。★12生育完走が未確認。
+45,ダンジョンごとの金策・経験値・装備・素材効率,要改善,123地点の全勝gross報酬/探索効率、固定戦闘出題数。実取得帰還/経済/学習時間の効率は自然と照合中。
+46,無限稼ぎ、二重換金、資源負数、資金や素材不足による進行不能,要改善,5775決済負数不整合なし、重複精算拒否、#943素材漏れ修正。無限稼ぎ全経路・破産回復未網羅。
+47,全20ワールドの解放・接続・分岐、進行不能、難易度逆転,合格,900/900成功仮定の20世界123地点到達、地域/source gating検証。自然攻略の勝敗とは区別。
+48,ダンジョンの発見率、発見までの周回数の分布,合格,発見各10k履歴、300×3無戦闘モデル、p90/p95。任意隠しの長期化はP2候補。
+49,メイン発見救済の発動・リセット・上限と有用性,合格,42+1探索回帰と発見救済、ログ保存失敗/retry; main50 max6成功周回。
+50,魔物探索効果が未遭遇の敵発見に寄与しているか,合格,121地点×300 paired 全勝観測履歴、平均必要踏破0.971減。実際の購入価値は別。
+51,ダンジョン探索効果の費用対効果、救済との相互作用,要改善,常時/再訪購入/なし900成功仮定ルート。median177→142/157、費用155850/79560G。自然実費不明。
+52,賞金首・希少種の遭遇率、強さ、報酬との釣り合い,要改善,賞金首56×10k×2 8.024→77.985%、希少種56×10k 8.019% eligible。勝利/確保/経済は別。
+53,ダンジョンごとの敵構成・属性・報酬・厳選上の個性,要改善,全123 authored特徴・材料候補・全 active IDs 構造照合、198k抽選。個々の人間による攻略価値未査定。
+54,図鑑コンプリート可能性、未登録・到達不能な項目,合格,全698 active catalog対象が現行設定上到達可能、未発見表示 leakage なし。全項目実討伐/収集は未実施。
+55,闘技場、装備厳選、職業育成などのやり込み動機,要改善,17階級の固定kit査定、実装の解放/初回勝利のブラウザ/回帰。自然解放、終盤厳選動機は追加。
+56,★別の出題数、戦闘あたり問題数、想定学習時間,要改善,全地点固定と自然出題数、学習のみの予測。人間操作時間は未測定。
+57,1日30・60・90分プレイの進行速度・日数,未検証,30/60/90分SRS投影のみ。RPG操作・出題実測の時間配分を含む実進行日数は未検証。
+58,現行全教材に接触・習得するまでの想定時間,要改善,1600語接触/学習状態のモデル推定、基準120d100%で接触全1600・習得未達; 真の習得とは別。
+59,出題の偏り、未出題問題、教材カテゴリ間の偏り,合格,現行224000択一/1344000候補対、無効0; スケジューリングで未出題数/再出題記録。
+60,苦手問題の復習頻度と学習記録の整合性,不合格,DST境界と初回出題保存失敗を修正候補。頻繁な正答練習ほど習得表示が遅い逆転再現、A/B候補別。
+61,正答率低下によるペナルティと攻略可能性,要改善,固定4正答率、自然4正答率一部、実験で正誤反映。連続誤答と学習/RPG方針の交互作用未網羅。
+62,RPG操作・素材周回・厳選が学習時間を圧迫していないか,未検証,出題数と反復周回モデルはあるが実プレイヤーの操作時間・周回による学習時間圧迫の比率は未検証。
+63,学習による達成感とRPGの成長・報酬の連動,未検証,SRS/EXP報酬連動の処理は使用。学習達成感とRPG成長のユーザー評価は未検証。
+64,現行実ゲームとシミュレーターの計算式・戦闘ロジックの一致,要改善,公開loadGameData直接、native戦闘/セーブ/報酬、cache parity14 pairedおよび7戦77問。旧比較とUI差（bounty skip）修正; 自然方策未最適。
+65,旧仕様・旧データ・旧ルールの混入,要改善,旧realGameData/v4OFF・旧mana/essence・旧route・学習倍率不一致を検出し現行harness作成。旧資料は履歴。
+66,味方と敵の行動判断が実戦に近いか,要改善,"旧AI専用taunt0, %回復欠落、auto bounty誤り; policy A/B・holdoutとnatural回帰; AIは人間代替ではない。"
+67,実際には入手不可能な装備・スキル・素材を用いていないか,合格,固定法の合法装備/重量/必要Lv/予算明示、自然は実資産のみでassert。孤立解放skill fixtureは別集計。
+68,乱数シード・コードSHA・設定による再現性,合格,SHA e0b3ab77 / #942 tests-only、明示seed・入力・run commands、per-route checkpointとblob hash、計測再現済み。
+69,試行回数の十分性と誤差範囲,要改善,MC多試行、主要ボス100/condition・holdout。全地点/全方策十分な規模ではない、信頼区間記載。
+70,平均・中央値・分位点・外れ値の評価,合格,"主要MC, route, boss/skillの分母・平均中央値/p90/p95・Wilson・打切りを明示。"
+71,変更前後の同条件比較・対照実験,合格,同seed: taunt前後580、selective holdout352、recovery16、rare/loot/探索・現行SRS別案。自然 policy分岐は非独立と明記。
+72,将来の改修で再実行できる検証コマンド・記録形式,合格,全検証run scripts・SHA・生データ・チェックポイントをレビュー用PR #947に追加。
+73,既存テストのカバレッジと重大な検証漏れ,要改善,#942 full2682/2682 + PR追加回帰、今後の coverage gaps は本台帳。実機・自然★12・全個体/組合せ未網羅。
