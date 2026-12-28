@@ -5,7 +5,7 @@ Sources may be a directory or .tar.gz of a named checkpoint. Paths are relative 
 An archive can contain many trajectories; case_file is required if multiple caseFile labels exist.
 Missing telemetry is reported with field coverage, never inferred as zero."""
 import argparse,csv,gzip,json,pathlib,statistics,tarfile,collections
-P=argparse.ArgumentParser();P.add_argument('manifest');P.add_argument('outdir');args=P.parse_args()
+P=argparse.ArgumentParser();P.add_argument('manifest');P.add_argument('outdir');P.add_argument('--archive-root',type=pathlib.Path);args=P.parse_args()
 manifest=pathlib.Path(args.manifest);out=pathlib.Path(args.outdir);out.mkdir(parents=True,exist_ok=True)
 
 def read_archive(path):
@@ -27,7 +27,6 @@ def load_rows(path,case):
     if case:records=[r for r in records if r.get('caseFile')==case]
     rows=[r for r in records if r.get('type')=='trip']
     if not rows:raise ValueError(f'{path}: no rows')
-    assert [r['trip'] for r in rows]==list(range(1,len(rows)+1)),(path, rows[0]['trip'],rows[-1]['trip'],len(rows))
     return rows
 def observed_sum(rows,key,subkey=None):
     values=[]
@@ -69,8 +68,11 @@ def stats(rows):
 detail=[];seen=set()
 for m in csv.DictReader(manifest.open(newline='')):
     key=m['series'];assert key not in seen;seen.add(key)
-    path=pathlib.Path(m['archive']);path=path if path.is_absolute() else manifest.parent/path
-    rows=load_rows(path,m.get('case_file',''));full=stats(rows)
+    paths=[pathlib.Path(p) for p in m['archive'].split('|')]
+    paths=[p if p.is_absolute() else (args.archive_root or manifest.parent)/p for p in paths]
+    rows=[r for path in paths for r in load_rows(path,m.get('case_file',''))]
+    assert [r['trip'] for r in rows]==list(range(1,len(rows)+1)),(paths, rows[0]['trip'],rows[-1]['trip'],len(rows))
+    full=stats(rows)
     fork=int(m.get('fork_trip') or 0);assert 0<=fork<len(rows)
     # Accuracy and actual seed tag consistently preserved across the raw lineage.
     assert all(abs(r['accuracy']-float(m['accuracy']))<1e-9 for r in rows),(key,'accuracy mismatch')
