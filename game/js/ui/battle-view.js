@@ -1,9 +1,7 @@
-import { affixV4Active } from '../affix-design-v4.js';
-import { openSkillDetails } from './skill-details.js?v=step9-debug-cleanup-1';
+import { openSkillDetails } from './skill-details.js?v=battle-step3-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
 import { readCombatFormula } from '../combat-formula.js';
-import { dropIncenseLabel } from '../drop-refresh-incense.js?v=step9-save-1';
 import { itemIcon } from './item-icons.js?v=material-icons-a-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 import { skillCuresPetrify } from '../skill-cure-targets.js';
@@ -15,23 +13,23 @@ import { battleCheckpoint } from '../battle-checkpoint.js';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=step9-debug-cleanup-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=final-bgm-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=step9-debug-cleanup-1';
-import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=step9-debug-cleanup-1';
-import { maxHp, maxMp } from '../character.js?v=step9-debug-cleanup-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=battle-step3-1';
+import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=battle-step3-1';
+import { maxHp, maxMp } from '../character.js?v=battle-step3-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=observed-actions-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
-import { battleEnemyDetail } from './battle-enemy-detail.js?v=expedition-step2-1';
-import { affinityView } from './enemy-affinity-view.js?v=expedition-step2-1';
+import { battleEnemyDetail } from './battle-enemy-detail.js?v=battle-step3-1';
+import { affinityView } from './enemy-affinity-view.js?v=battle-step3-1';
 import { startBattleMusic } from '../battle-music.js?v=final-bgm-1';
 import { afterDungeonEntrance } from './dungeon-entrance.js?v=battle-entrance-art-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=victory-overlay-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
-import { ultimateGauge } from './skill-presentation.js?v=step9-debug-cleanup-1';
-import { skillIcon } from './skill-icons.js?v=step9-debug-cleanup-1';
+import { ultimateGauge } from './skill-presentation.js?v=battle-step3-1';
+import { skillIcon } from './skill-icons.js?v=battle-step3-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=step9-debug-cleanup-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=battle-step3-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=step9-debug-cleanup-1';
 import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-tactics-map5-1';
 
@@ -407,7 +405,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         upcoming),
       enemies),
     log,
-    run.dropIncense ? el('div', { class: 'muted small incense-status', role: 'status' }, dropIncenseLabel(run)) : null,
     panel,
     party,
     encyclopedia, logDialog, allyDialog);
@@ -803,8 +800,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const isUltimate = sub === 'ultimate';
       const skillEntries = isUltimate ? opts.ultimates : opts.skills;
       const choices = isItem
-        ? opts.items.filter(({item,reason})=>!(affixV4Active(data)||data.balance?.alchemy_v2?.enabled)||(!reason&&(selectedItemCategory==='all'||battleItemCategory(item)===selectedItemCategory))).map(({ item, count, reason }) => listChoice(item.name, `×${count}`, reason || (item.alchemyV2&&['alchemy_buff','alchemy_debuff'].includes(item.effect)&&!playerSupport(b)?item.description.replace(/付与巡＋\d+巡/,'4行動'):item.description),
-          () => choose({ type: 'item', itemId: item.id }), reason, itemIcon(item)))
+        ? opts.items.filter(({item,reason})=>!reason&&(selectedItemCategory==='all'||battleItemCategory(item)===selectedItemCategory)).map(({ item, count }) => listChoice(item.name, `×${count}`, item.description,
+          () => choose({ type: 'item', itemId: item.id }), '', itemIcon(item)))
         : skillEntries.map(entry => {
           const skill = effectiveSkill(data, member, entry.skill);
           const level = skillMaxLevel(entry.skill) > 1 ? ` Lv${learnedSkillLevel(member, entry.skill)}` : '';
@@ -820,7 +817,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const empty = isItem ? '道具を持っていません。' : isUltimate ? '奥義を装備していません。' : '使えるスキルがありません。';
       showPanel(isItem ? '道具' : isUltimate ? '奥義' : 'スキル', [
         notice,
-        ...(isItem&&(affixV4Active(data)||data.balance?.alchemy_v2?.enabled)?[el('div',{class:'row'},((affixV4Active(data)||data.alchemyConsolidated)?[['all','すべて'],['heal','回復'],['other','その他']]:[['all','すべて'],['heal','回復'],['buff','強化'],['attack','攻撃'],['debuff','弱体'],['other','その他']]).map(([id,label])=>el('button',{type:'button','aria-pressed':String(selectedItemCategory===id),onclick:()=>{selectedItemCategory=id;showCommand('item');}},label)))]:[]),
+        ...(isItem?[el('div',{class:'row'},[['all','すべて'],['heal','回復'],['other','その他']].map(([id,label])=>el('button',{type:'button','aria-pressed':String(selectedItemCategory===id),onclick:()=>{selectedItemCategory=id;showCommand('item');}},label)))]:[]),
         choices.length
           ? el('div', { class: 'battle-action-list' }, choices)
           : el('p', { class: 'battle-notice' }, empty),
@@ -868,16 +865,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         el('div',{class:'battle-action-list'},
           listChoice('加護を残す',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,consumeBlessing:false})),
           listChoice('加護を消費する',`MP ${battleMp(skill)}`,'威力が上がる',()=>chooseBoost({...selected,consumeBlessing:true}))),
-      ],{back});
-      if (entry.optionalCourage && selected.spendCourage == null) return showPanel(`${skill.name}の勇気`,[
-        el('div',{class:'battle-action-list'},
-          listChoice('勇気を残す',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,spendCourage:false})),
-          listChoice('勇気を1消費',`MP ${battleMp(skill)}`,'防護が強くなる',()=>chooseBoost({...selected,spendCourage:true}))),
-      ],{back});
-      if (entry.optionalHaki && selected.spendHaki == null) return showPanel(`${skill.name}の覇気`,[
-        el('div',{class:'battle-action-list'},
-          listChoice('覇気を残す',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,spendHaki:false})),
-          listChoice('覇気を1消費',`MP ${battleMp(skill)}`,'防護が強くなる',()=>chooseBoost({...selected,spendHaki:true}))),
       ],{back});
       if (!entry.boost) return chooseTarget(selected, sub, reasons);
       const baseMp = battleMp(skill);
@@ -1071,6 +1058,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   function prepareQuestion(action) {
     if (action.type === 'skill' && action.skillId) {
       const skill = data.skills.get(action.skillId);
+      if (!skill) return showCommand(null, 'このスキルは使えません');
       const reason = skillEquipmentBlock(data, g.party[b.turn.i], skill);
       if (reason) return showPanel('装備条件', [el('p', {}, `現在の装備では使用できません：${reason}`)], {
         back: () => showCommand(skill.isFinal ? 'ultimate' : 'skill'),
@@ -1109,7 +1097,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (action.type === 'landing') return '跳躍槍・着地攻撃';
     if (action.type === 'redesignGuard') return '防御';
     if (action.type === 'flee') return '逃亡';
-    if (action.type === 'skill') return [data.skills.get(action.skillId).name,
+    if (action.type === 'skill') return [data.skills.get(action.skillId)?.name ?? '廃止されたスキル',
       action.element ? `（${data.elements.get(action.element)?.name ?? action.element}）` : '', action.boost ? '・MP投入' : ''].join('');
     return data.items.get(action.itemId)?.name ?? '廃止された道具';
   }
@@ -1201,7 +1189,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const weights = data.balance.rewards?.learning_weights ?? { due: 1.2, new: 1.2, retry: 1, practice: 0.8 };
       rewards.answers += 1;
       rewards.total += correct ? weights[q.reason] ?? 1 : 1;
-      const hits = collectBattleHits(b, () => resolvePending(data, g, b, correct));
+      let resolution;
+      const hits = collectBattleHits(b, () => { resolution = resolvePending(data, g, b, correct); });
       return checkpoint(() => {
         drawField(actor, {}, action);
         showPanel(title, [
@@ -1211,6 +1200,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
             timedOut ? el('span', {}, '時間切れ') : correct ? null : el('span', { class: 'battle-result-choice' }, `選んだ答え　${q.choices[index].text}`),
             example ? el('div', { class: 'battle-result-example' }, exampleSentence(),
               el('div', { class: 'battle-example-translation', lang: 'ja' }, example.ja)) : null),
+          resolution?.blocked ? el('p', { class: 'battle-notice', role: 'status' }, resolution.blocked) : null,
           el('div', { class: 'battle-result-actions' },
             pronounce(voice.answer, speechOptions), el('button', { class: 'battle-next', onclick: loop }, '次へ')),
           speechStatus,

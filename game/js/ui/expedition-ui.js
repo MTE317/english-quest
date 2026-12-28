@@ -1,6 +1,6 @@
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { maxHp, maxMp } from '../character.js?v=step9-debug-cleanup-1';
-import { fieldItemChange, FIELD_ITEM_EFFECTS, useItemOutsideBattle } from '../dungeon.js?v=expedition-step2-1';
+import { maxHp, maxMp } from '../character.js?v=battle-step3-1';
+import { fieldItemChange, FIELD_ITEM_EFFECTS, useItemOutsideBattle } from '../dungeon.js?v=battle-step3-1';
 import { itemIcon } from './item-icons.js?v=material-icons-a-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';

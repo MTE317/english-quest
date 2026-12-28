@@ -68,6 +68,8 @@ test('旧ファイルが存在しない公開環境でも現行ゲームを構�
   assert.equal(data.dungeonFloors.length,602);
   assert.ok(data.dungeonFloors.every(row=>data.dungeons.has(row.dungeonId)));
   assert.ok(fetched.includes('world_source_templates.json'));
+  assert.ok(!fetched.includes('job_mastery.csv'));
+  assert.deepEqual(data.jobMastery, []);
   assert.equal(data.seasonCalendarRetired, true);
   assert.ok(data.facilities.length > 0);
   assert.equal(data.currentEquipmentOnly,true);

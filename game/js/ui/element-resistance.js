@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { allyElementResistances, ELEMENT_RESISTANCE } from '../element-resistance.js?v=step9-debug-cleanup-1';
+import { allyElementResistances, ELEMENT_RESISTANCE } from '../element-resistance.js?v=battle-step3-1';
 
 export function elementResistancePanel(data, game, index) {
   const rows = allyElementResistances(data, game, index);

@@ -1,9 +1,9 @@
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=material-icons-a-1';
-import { loadGameData } from '../gamedata.js?v=material-step1-1';
+import { loadGameData } from '../gamedata.js?v=battle-step3-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=d-route-1';
+import { normalizeSessionGame } from '../game-state.js?v=battle-step3-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';

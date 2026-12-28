@@ -5,7 +5,7 @@ import {
   learnBlock, learnSkill, isLearned, jobSkills, ensureLoadout, equipBlock, equipSkill,
   unequipSkill, capacity, usedCapacity, actionSkills, learnCommon, commonBlock,
   memberMods, parseBonusText, isJobMastered,
-  changeJob, availableJobs, ultimateSkill,
+  changeJob, availableJobs, ultimateSkills,
 } from '../js/growth.js';
 import { computeStats, maxHp, canEquip, makeGear, equipFromStorage, gainXp, weaponPower } from '../js/character.js';
 import { realGameData } from './helpers.js';
@@ -20,7 +20,7 @@ test('新規開始では入口技能も未修得で、通常枠・奥義枠は�
   const member = fresh().party[0];
   assert.ok(jobSkills(data, 'warrior').every((skill) => !isLearned(member, skill) && skill.apToLearn > 0));
   assert.deepEqual(actionSkills(data, member), []);
-  assert.equal(ultimateSkill(data, member), null);
+  assert.equal(ultimateSkills(data, member).length, 0);
 });
 
 test('旧形式の混在枠を通常・パッシブ・奥義の枠へ分離し重複を取り除く', () => {
@@ -77,7 +77,7 @@ test('覚えた他職技能と奥義を持ち出せ、通常容量と奥義枠�
   member.learned.push(ultimate.id);
   const used = usedCapacity(data, member);
   equipSkill(data, member, ultimate.id);
-  assert.equal(ultimateSkill(data, member).id, ultimate.id);
+  assert.equal(ultimateSkills(data, member)[0].id, ultimate.id);
   assert.deepEqual(usedCapacity(data, member), used);
   unequipSkill(data, game, member, fire.id);
   assert.deepEqual(actionSkills(data, member), []);

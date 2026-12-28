@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realGameData } from './helpers.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
-import { changeJob, effectiveSkill, equipSkill, learnBlock, learnSkill, jobSkills, ultimateSkill, upgradeSkill } from '../js/growth.js';
+import { changeJob, effectiveSkill, equipSkill, learnBlock, learnSkill, jobSkills, ultimateSkills, upgradeSkill } from '../js/growth.js';
 import { legendarySpecs } from '../../scripts/legendary-jobs-01-03-plans.mjs';
 import { finalLegendarySpecs } from '../../scripts/legendary-jobs-04-06-plans.mjs';
 
@@ -60,7 +60,7 @@ test('習得操作で伝説6職の全技能へ到達し、同職10種類を覚�
     for(const s of all.filter(s=>!s.isFinal))teach(s);
     teach(fin);equipSkill(data,m,fin.id);
     const save=normalizeGame(data,structuredClone(g)).party[0];
-    assert.equal(ultimateSkill(data,save).id,fin.id);
+    assert.equal(ultimateSkills(data,save)[0].id,fin.id);
     assert.deepEqual(new Set(save.learned),new Set(all.map(s=>s.id)));
   }
 });
