@@ -1,0 +1,857 @@
+{
+  "series": [
+    {
+      "seed": "economy-discovery80-b",
+      "accuracy": 0.8,
+      "status": "battle_limit",
+      "map20": false,
+      "regional12": true,
+      "trips": 402,
+      "battles": 1605,
+      "wins": 1454,
+      "wipes": 151,
+      "questions": 24918,
+      "correct": 19928,
+      "clears": 250,
+      "level": 120,
+      "maxClearedStar": 12,
+      "maxBossStar": 12,
+      "gold": 10661185,
+      "battleGrossG": 37724530,
+      "shopG": 5376100,
+      "strengthG": 13968840,
+      "effectsG": 1580920,
+      "habitatG": 901100,
+      "claimsG": 1358700,
+      "salesG": 5485,
+      "drawnGear": 4428,
+      "bankedGear": 3240,
+      "gearRetention": 0.7317073170731707,
+      "dismantled": 3137,
+      "enhancements": 1669,
+      "stoneSpent": 7315,
+      "stoneHeld": 524,
+      "star12StoneHeld": 511,
+      "jewelSpent": 6,
+      "jewelHeld": 214,
+      "paidEffects": 342,
+      "firstRegional12": {
+        "trips": 343,
+        "battles": 1332,
+        "questions": 19664,
+        "lv": 116
+      },
+      "byStar": {
+        "1": {
+          "trips": 28,
+          "wipes": 7,
+          "medianTownGold": 3610.0,
+          "gearDrawn": 227,
+          "gearBanked": 184,
+          "gearRetention": 0.8105726872246696
+        },
+        "2": {
+          "trips": 25,
+          "wipes": 15,
+          "medianTownGold": 2860,
+          "gearDrawn": 206,
+          "gearBanked": 109,
+          "gearRetention": 0.529126213592233
+        },
+        "3": {
+          "trips": 29,
+          "wipes": 13,
+          "medianTownGold": 7015,
+          "gearDrawn": 289,
+          "gearBanked": 199,
+          "gearRetention": 0.6885813148788927
+        },
+        "4": {
+          "trips": 33,
+          "wipes": 28,
+          "medianTownGold": 2545,
+          "gearDrawn": 240,
+          "gearBanked": 57,
+          "gearRetention": 0.2375
+        },
+        "5": {
+          "trips": 37,
+          "wipes": 18,
+          "medianTownGold": 19005,
+          "gearDrawn": 309,
+          "gearBanked": 219,
+          "gearRetention": 0.7087378640776699
+        },
+        "6": {
+          "trips": 55,
+          "wipes": 11,
+          "medianTownGold": 37225,
+          "gearDrawn": 643,
+          "gearBanked": 536,
+          "gearRetention": 0.833592534992224
+        },
+        "7": {
+          "trips": 14,
+          "wipes": 8,
+          "medianTownGold": 30822.5,
+          "gearDrawn": 181,
+          "gearBanked": 78,
+          "gearRetention": 0.430939226519337
+        },
+        "8": {
+          "trips": 26,
+          "wipes": 1,
+          "medianTownGold": 97395.0,
+          "gearDrawn": 326,
+          "gearBanked": 321,
+          "gearRetention": 0.9846625766871165
+        },
+        "9": {
+          "trips": 29,
+          "wipes": 24,
+          "medianTownGold": 35030,
+          "gearDrawn": 308,
+          "gearBanked": 62,
+          "gearRetention": 0.2012987012987013
+        },
+        "10": {
+          "trips": 36,
+          "wipes": 14,
+          "medianTownGold": 147860.0,
+          "gearDrawn": 374,
+          "gearBanked": 271,
+          "gearRetention": 0.7245989304812834
+        },
+        "11": {
+          "trips": 18,
+          "wipes": 1,
+          "medianTownGold": 528607.5,
+          "gearDrawn": 259,
+          "gearBanked": 244,
+          "gearRetention": 0.9420849420849421
+        },
+        "12": {
+          "trips": 72,
+          "wipes": 11,
+          "medianTownGold": 2977080.0,
+          "gearDrawn": 1066,
+          "gearBanked": 960,
+          "gearRetention": 0.900562851782364
+        }
+      }
+    },
+    {
+      "seed": "economy-discovery90-b",
+      "accuracy": 0.9,
+      "status": "map20_main_clear",
+      "map20": true,
+      "regional12": true,
+      "trips": 334,
+      "battles": 1338,
+      "wins": 1181,
+      "wipes": 157,
+      "questions": 18286,
+      "correct": 16479,
+      "clears": 176,
+      "level": 117,
+      "maxClearedStar": 12,
+      "maxBossStar": 12,
+      "gold": 2418450,
+      "battleGrossG": 19938500,
+      "shopG": 3955100,
+      "strengthG": 6723555,
+      "effectsG": 879600,
+      "habitatG": 863400,
+      "claimsG": 543000,
+      "salesG": 4195,
+      "drawnGear": 3496,
+      "bankedGear": 2207,
+      "gearRetention": 0.6312929061784897,
+      "dismantled": 2118,
+      "enhancements": 1160,
+      "stoneSpent": 5410,
+      "stoneHeld": 37,
+      "star12StoneHeld": 0,
+      "jewelSpent": 12,
+      "jewelHeld": 151,
+      "paidEffects": 267,
+      "firstRegional12": {
+        "trips": 319,
+        "battles": 1254,
+        "questions": 17012,
+        "lv": 109
+      },
+      "byStar": {
+        "1": {
+          "trips": 30,
+          "wipes": 9,
+          "medianTownGold": 2877.5,
+          "gearDrawn": 230,
+          "gearBanked": 182,
+          "gearRetention": 0.7913043478260869
+        },
+        "2": {
+          "trips": 26,
+          "wipes": 15,
+          "medianTownGold": 2907.5,
+          "gearDrawn": 230,
+          "gearBanked": 122,
+          "gearRetention": 0.5304347826086957
+        },
+        "3": {
+          "trips": 17,
+          "wipes": 10,
+          "medianTownGold": 8240,
+          "gearDrawn": 203,
+          "gearBanked": 117,
+          "gearRetention": 0.5763546798029556
+        },
+        "4": {
+          "trips": 25,
+          "wipes": 15,
+          "medianTownGold": 7045,
+          "gearDrawn": 221,
+          "gearBanked": 121,
+          "gearRetention": 0.5475113122171946
+        },
+        "5": {
+          "trips": 47,
+          "wipes": 27,
+          "medianTownGold": 8735,
+          "gearDrawn": 439,
+          "gearBanked": 250,
+          "gearRetention": 0.5694760820045558
+        },
+        "6": {
+          "trips": 25,
+          "wipes": 19,
+          "medianTownGold": 12880,
+          "gearDrawn": 249,
+          "gearBanked": 74,
+          "gearRetention": 0.2971887550200803
+        },
+        "7": {
+          "trips": 26,
+          "wipes": 9,
+          "medianTownGold": 47032.5,
+          "gearDrawn": 288,
+          "gearBanked": 201,
+          "gearRetention": 0.6979166666666666
+        },
+        "8": {
+          "trips": 25,
+          "wipes": 11,
+          "medianTownGold": 66435,
+          "gearDrawn": 311,
+          "gearBanked": 196,
+          "gearRetention": 0.6302250803858521
+        },
+        "9": {
+          "trips": 62,
+          "wipes": 26,
+          "medianTownGold": 127705.0,
+          "gearDrawn": 779,
+          "gearBanked": 520,
+          "gearRetention": 0.6675224646983312
+        },
+        "10": {
+          "trips": 17,
+          "wipes": 10,
+          "medianTownGold": 105620,
+          "gearDrawn": 77,
+          "gearBanked": 53,
+          "gearRetention": 0.6883116883116883
+        },
+        "11": {
+          "trips": 17,
+          "wipes": 2,
+          "medianTownGold": 807985,
+          "gearDrawn": 206,
+          "gearBanked": 184,
+          "gearRetention": 0.8932038834951457
+        },
+        "12": {
+          "trips": 17,
+          "wipes": 4,
+          "medianTownGold": 1952530,
+          "gearDrawn": 263,
+          "gearBanked": 187,
+          "gearRetention": 0.7110266159695817
+        }
+      }
+    },
+    {
+      "seed": "economy-discovery80-c",
+      "accuracy": 0.8,
+      "status": "map20_main_clear",
+      "map20": true,
+      "regional12": true,
+      "trips": 352,
+      "battles": 1413,
+      "wins": 1270,
+      "wipes": 143,
+      "questions": 22502,
+      "correct": 17868,
+      "clears": 208,
+      "level": 119,
+      "maxClearedStar": 12,
+      "maxBossStar": 12,
+      "gold": 2587100,
+      "battleGrossG": 23409520,
+      "shopG": 5632650,
+      "strengthG": 7440790,
+      "effectsG": 1147600,
+      "habitatG": 1019100,
+      "claimsG": 1295600,
+      "salesG": 2880,
+      "drawnGear": 3718,
+      "bankedGear": 2546,
+      "gearRetention": 0.6847767616998386,
+      "dismantled": 2461,
+      "enhancements": 1352,
+      "stoneSpent": 6548,
+      "stoneHeld": 7,
+      "star12StoneHeld": 0,
+      "jewelSpent": 5,
+      "jewelHeld": 189,
+      "paidEffects": 300,
+      "firstRegional12": {
+        "trips": 332,
+        "battles": 1299,
+        "questions": 20289,
+        "lv": 109
+      },
+      "byStar": {
+        "1": {
+          "trips": 21,
+          "wipes": 8,
+          "medianTownGold": 3065,
+          "gearDrawn": 177,
+          "gearBanked": 128,
+          "gearRetention": 0.7231638418079096
+        },
+        "2": {
+          "trips": 32,
+          "wipes": 13,
+          "medianTownGold": 3425.0,
+          "gearDrawn": 305,
+          "gearBanked": 214,
+          "gearRetention": 0.7016393442622951
+        },
+        "3": {
+          "trips": 21,
+          "wipes": 11,
+          "medianTownGold": 6365,
+          "gearDrawn": 207,
+          "gearBanked": 119,
+          "gearRetention": 0.5748792270531401
+        },
+        "4": {
+          "trips": 30,
+          "wipes": 22,
+          "medianTownGold": 5032.5,
+          "gearDrawn": 258,
+          "gearBanked": 100,
+          "gearRetention": 0.3875968992248062
+        },
+        "5": {
+          "trips": 38,
+          "wipes": 19,
+          "medianTownGold": 15365.0,
+          "gearDrawn": 326,
+          "gearBanked": 221,
+          "gearRetention": 0.6779141104294478
+        },
+        "6": {
+          "trips": 25,
+          "wipes": 9,
+          "medianTownGold": 36840,
+          "gearDrawn": 297,
+          "gearBanked": 231,
+          "gearRetention": 0.7777777777777778
+        },
+        "7": {
+          "trips": 42,
+          "wipes": 17,
+          "medianTownGold": 46275.0,
+          "gearDrawn": 444,
+          "gearBanked": 309,
+          "gearRetention": 0.6959459459459459
+        },
+        "8": {
+          "trips": 23,
+          "wipes": 12,
+          "medianTownGold": 100370,
+          "gearDrawn": 307,
+          "gearBanked": 162,
+          "gearRetention": 0.5276872964169381
+        },
+        "9": {
+          "trips": 67,
+          "wipes": 12,
+          "medianTownGold": 260740,
+          "gearDrawn": 784,
+          "gearBanked": 669,
+          "gearRetention": 0.8533163265306123
+        },
+        "10": {
+          "trips": 15,
+          "wipes": 10,
+          "medianTownGold": 944115,
+          "gearDrawn": 67,
+          "gearBanked": 32,
+          "gearRetention": 0.47761194029850745
+        },
+        "11": {
+          "trips": 16,
+          "wipes": 1,
+          "medianTownGold": 1539967.5,
+          "gearDrawn": 196,
+          "gearBanked": 184,
+          "gearRetention": 0.9387755102040817
+        },
+        "12": {
+          "trips": 22,
+          "wipes": 9,
+          "medianTownGold": 2291405.0,
+          "gearDrawn": 350,
+          "gearBanked": 177,
+          "gearRetention": 0.5057142857142857
+        }
+      }
+    },
+    {
+      "seed": "economy-discovery90-c",
+      "accuracy": 0.9,
+      "status": "map20_main_clear",
+      "map20": true,
+      "regional12": true,
+      "trips": 353,
+      "battles": 1483,
+      "wins": 1330,
+      "wipes": 153,
+      "questions": 20924,
+      "correct": 18826,
+      "clears": 199,
+      "level": 120,
+      "maxClearedStar": 12,
+      "maxBossStar": 12,
+      "gold": 3713925,
+      "battleGrossG": 24068810,
+      "shopG": 5120250,
+      "strengthG": 8263470,
+      "effectsG": 1219060,
+      "habitatG": 969300,
+      "claimsG": 1503100,
+      "salesG": 6155,
+      "drawnGear": 3886,
+      "bankedGear": 2599,
+      "gearRetention": 0.6688111168296449,
+      "dismantled": 2499,
+      "enhancements": 1418,
+      "stoneSpent": 6314,
+      "stoneHeld": 39,
+      "star12StoneHeld": 1,
+      "jewelSpent": 16,
+      "jewelHeld": 156,
+      "paidEffects": 323,
+      "firstRegional12": {
+        "trips": 333,
+        "battles": 1370,
+        "questions": 18705,
+        "lv": 113
+      },
+      "byStar": {
+        "1": {
+          "trips": 19,
+          "wipes": 6,
+          "medianTownGold": 3245,
+          "gearDrawn": 155,
+          "gearBanked": 119,
+          "gearRetention": 0.7677419354838709
+        },
+        "2": {
+          "trips": 30,
+          "wipes": 15,
+          "medianTownGold": 3122.5,
+          "gearDrawn": 260,
+          "gearBanked": 170,
+          "gearRetention": 0.6538461538461539
+        },
+        "3": {
+          "trips": 31,
+          "wipes": 12,
+          "medianTownGold": 7055,
+          "gearDrawn": 343,
+          "gearBanked": 219,
+          "gearRetention": 0.6384839650145773
+        },
+        "4": {
+          "trips": 33,
+          "wipes": 27,
+          "medianTownGold": 3150,
+          "gearDrawn": 247,
+          "gearBanked": 70,
+          "gearRetention": 0.2834008097165992
+        },
+        "5": {
+          "trips": 56,
+          "wipes": 31,
+          "medianTownGold": 11212.5,
+          "gearDrawn": 515,
+          "gearBanked": 315,
+          "gearRetention": 0.6116504854368932
+        },
+        "6": {
+          "trips": 37,
+          "wipes": 9,
+          "medianTownGold": 37080,
+          "gearDrawn": 489,
+          "gearBanked": 404,
+          "gearRetention": 0.8261758691206544
+        },
+        "7": {
+          "trips": 28,
+          "wipes": 13,
+          "medianTownGold": 44510.0,
+          "gearDrawn": 301,
+          "gearBanked": 180,
+          "gearRetention": 0.5980066445182725
+        },
+        "8": {
+          "trips": 20,
+          "wipes": 12,
+          "medianTownGold": 51937.5,
+          "gearDrawn": 253,
+          "gearBanked": 110,
+          "gearRetention": 0.43478260869565216
+        },
+        "9": {
+          "trips": 39,
+          "wipes": 9,
+          "medianTownGold": 235730,
+          "gearDrawn": 574,
+          "gearBanked": 455,
+          "gearRetention": 0.7926829268292683
+        },
+        "10": {
+          "trips": 13,
+          "wipes": 8,
+          "medianTownGold": 283530,
+          "gearDrawn": 57,
+          "gearBanked": 30,
+          "gearRetention": 0.5263157894736842
+        },
+        "11": {
+          "trips": 18,
+          "wipes": 4,
+          "medianTownGold": 905317.5,
+          "gearDrawn": 218,
+          "gearBanked": 179,
+          "gearRetention": 0.8211009174311926
+        },
+        "12": {
+          "trips": 29,
+          "wipes": 7,
+          "medianTownGold": 2052965,
+          "gearDrawn": 474,
+          "gearBanked": 348,
+          "gearRetention": 0.7341772151898734
+        }
+      }
+    }
+  ],
+  "cohorts": {
+    "0.8": {
+      "n": 2,
+      "map20Clears": 1,
+      "regional12": 2,
+      "censoredOrUnfinished": 1,
+      "statuses": {
+        "battle_limit": 1,
+        "map20_main_clear": 1
+      },
+      "observedMedians": {
+        "trips": 377.0,
+        "battles": 1509.0,
+        "questions": 23710.0,
+        "wipes": 147.0,
+        "gold": 6624142.5,
+        "battleGrossG": 30567025.0,
+        "shopG": 5504375.0,
+        "strengthG": 10704815.0,
+        "effectsG": 1364260.0,
+        "drawnGear": 4073.0,
+        "bankedGear": 2893.0,
+        "gearRetention": 0.7082420393865047,
+        "dismantled": 2799.0,
+        "enhancements": 1510.5,
+        "stoneSpent": 6931.5,
+        "stoneHeld": 265.5,
+        "star12StoneHeld": 255.5,
+        "jewelSpent": 5.5,
+        "jewelHeld": 201.5,
+        "paidEffects": 321.0
+      },
+      "clearOnlyMedians": {
+        "trips": 352,
+        "battles": 1413,
+        "questions": 22502,
+        "wipes": 143,
+        "gold": 2587100,
+        "battleGrossG": 23409520,
+        "shopG": 5632650,
+        "strengthG": 7440790,
+        "effectsG": 1147600,
+        "drawnGear": 3718,
+        "bankedGear": 2546,
+        "gearRetention": 0.6847767616998386,
+        "dismantled": 2461,
+        "enhancements": 1352,
+        "stoneSpent": 6548,
+        "stoneHeld": 7,
+        "star12StoneHeld": 0,
+        "jewelSpent": 5,
+        "jewelHeld": 189,
+        "paidEffects": 300
+      },
+      "regional12Median": {
+        "trips": 337.5,
+        "battles": 1315.5,
+        "questions": 19976.5,
+        "lv": 112.5
+      },
+      "byStarMedians": {
+        "1": {
+          "n": 2,
+          "trips": 24.5,
+          "wipes": 7.5,
+          "medianTownGold": 3337.5,
+          "gearRetention": 0.7668682645162896
+        },
+        "2": {
+          "n": 2,
+          "trips": 28.5,
+          "wipes": 14.0,
+          "medianTownGold": 3142.5,
+          "gearRetention": 0.6153827789272641
+        },
+        "3": {
+          "n": 2,
+          "trips": 25.0,
+          "wipes": 12.0,
+          "medianTownGold": 6690.0,
+          "gearRetention": 0.6317302709660164
+        },
+        "4": {
+          "n": 2,
+          "trips": 31.5,
+          "wipes": 25.0,
+          "medianTownGold": 3788.75,
+          "gearRetention": 0.31254844961240313
+        },
+        "5": {
+          "n": 2,
+          "trips": 37.5,
+          "wipes": 18.5,
+          "medianTownGold": 17185.0,
+          "gearRetention": 0.6933259872535589
+        },
+        "6": {
+          "n": 2,
+          "trips": 40.0,
+          "wipes": 10.0,
+          "medianTownGold": 37032.5,
+          "gearRetention": 0.8056851563850009
+        },
+        "7": {
+          "n": 2,
+          "trips": 28.0,
+          "wipes": 12.5,
+          "medianTownGold": 38548.75,
+          "gearRetention": 0.5634425862326415
+        },
+        "8": {
+          "n": 2,
+          "trips": 24.5,
+          "wipes": 6.5,
+          "medianTownGold": 98882.5,
+          "gearRetention": 0.7561749365520274
+        },
+        "9": {
+          "n": 2,
+          "trips": 48.0,
+          "wipes": 18.0,
+          "medianTownGold": 147885.0,
+          "gearRetention": 0.5273075139146568
+        },
+        "10": {
+          "n": 2,
+          "trips": 25.5,
+          "wipes": 12.0,
+          "medianTownGold": 545987.5,
+          "gearRetention": 0.6011054353898955
+        },
+        "11": {
+          "n": 2,
+          "trips": 17.0,
+          "wipes": 1.0,
+          "medianTownGold": 1034287.5,
+          "gearRetention": 0.9404302261445119
+        },
+        "12": {
+          "n": 2,
+          "trips": 47.0,
+          "wipes": 10.0,
+          "medianTownGold": 2634242.5,
+          "gearRetention": 0.7031385687483248
+        }
+      }
+    },
+    "0.9": {
+      "n": 2,
+      "map20Clears": 2,
+      "regional12": 2,
+      "censoredOrUnfinished": 0,
+      "statuses": {
+        "map20_main_clear": 2
+      },
+      "observedMedians": {
+        "trips": 343.5,
+        "battles": 1410.5,
+        "questions": 19605.0,
+        "wipes": 155.0,
+        "gold": 3066187.5,
+        "battleGrossG": 22003655.0,
+        "shopG": 4537675.0,
+        "strengthG": 7493512.5,
+        "effectsG": 1049330.0,
+        "drawnGear": 3691.0,
+        "bankedGear": 2403.0,
+        "gearRetention": 0.6500520115040673,
+        "dismantled": 2308.5,
+        "enhancements": 1289.0,
+        "stoneSpent": 5862.0,
+        "stoneHeld": 38.0,
+        "star12StoneHeld": 0.5,
+        "jewelSpent": 14.0,
+        "jewelHeld": 153.5,
+        "paidEffects": 295.0
+      },
+      "clearOnlyMedians": {
+        "trips": 343.5,
+        "battles": 1410.5,
+        "questions": 19605.0,
+        "wipes": 155.0,
+        "gold": 3066187.5,
+        "battleGrossG": 22003655.0,
+        "shopG": 4537675.0,
+        "strengthG": 7493512.5,
+        "effectsG": 1049330.0,
+        "drawnGear": 3691.0,
+        "bankedGear": 2403.0,
+        "gearRetention": 0.6500520115040673,
+        "dismantled": 2308.5,
+        "enhancements": 1289.0,
+        "stoneSpent": 5862.0,
+        "stoneHeld": 38.0,
+        "star12StoneHeld": 0.5,
+        "jewelSpent": 14.0,
+        "jewelHeld": 153.5,
+        "paidEffects": 295.0
+      },
+      "regional12Median": {
+        "trips": 326.0,
+        "battles": 1312.0,
+        "questions": 17858.5,
+        "lv": 111.0
+      },
+      "byStarMedians": {
+        "1": {
+          "n": 2,
+          "trips": 24.5,
+          "wipes": 7.5,
+          "medianTownGold": 3061.25,
+          "gearRetention": 0.7795231416549789
+        },
+        "2": {
+          "n": 2,
+          "trips": 28.0,
+          "wipes": 15.0,
+          "medianTownGold": 3015.0,
+          "gearRetention": 0.5921404682274247
+        },
+        "3": {
+          "n": 2,
+          "trips": 24.0,
+          "wipes": 11.0,
+          "medianTownGold": 7647.5,
+          "gearRetention": 0.6074193224087665
+        },
+        "4": {
+          "n": 2,
+          "trips": 29.0,
+          "wipes": 21.0,
+          "medianTownGold": 5097.5,
+          "gearRetention": 0.4154560609668969
+        },
+        "5": {
+          "n": 2,
+          "trips": 51.5,
+          "wipes": 29.0,
+          "medianTownGold": 9973.75,
+          "gearRetention": 0.5905632837207244
+        },
+        "6": {
+          "n": 2,
+          "trips": 31.0,
+          "wipes": 14.0,
+          "medianTownGold": 24980.0,
+          "gearRetention": 0.5616823120703673
+        },
+        "7": {
+          "n": 2,
+          "trips": 27.0,
+          "wipes": 11.0,
+          "medianTownGold": 45771.25,
+          "gearRetention": 0.6479616555924695
+        },
+        "8": {
+          "n": 2,
+          "trips": 22.5,
+          "wipes": 11.5,
+          "medianTownGold": 59186.25,
+          "gearRetention": 0.5325038445407522
+        },
+        "9": {
+          "n": 2,
+          "trips": 50.5,
+          "wipes": 17.5,
+          "medianTownGold": 181717.5,
+          "gearRetention": 0.7301026957637997
+        },
+        "10": {
+          "n": 2,
+          "trips": 15.0,
+          "wipes": 9.0,
+          "medianTownGold": 194575.0,
+          "gearRetention": 0.6073137388926863
+        },
+        "11": {
+          "n": 2,
+          "trips": 17.5,
+          "wipes": 3.0,
+          "medianTownGold": 856651.25,
+          "gearRetention": 0.8571524004631692
+        },
+        "12": {
+          "n": 2,
+          "trips": 23.0,
+          "wipes": 5.5,
+          "medianTownGold": 2002747.5,
+          "gearRetention": 0.7226019155797276
+        }
+      }
+    }
+  }
+}

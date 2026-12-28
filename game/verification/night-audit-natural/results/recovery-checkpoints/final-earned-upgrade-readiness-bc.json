@@ -1,0 +1,274 @@
+[
+  {
+    "seed": "economy-discovery80-b",
+    "trip": 402,
+    "lv": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
+    ],
+    "gold": 10661185,
+    "discoveredSites": 71,
+    "discoveredRegions": 14,
+    "targetDiscovered": false,
+    "targetLegal": false,
+    "targetAttempts": [],
+    "gearCount": 44,
+    "gearStars": {
+      "12": 44
+    },
+    "enhancements": {
+      "2": 1,
+      "4": 2,
+      "5": 41
+    },
+    "stones": {
+      "enhancement_stone_star_1": 1,
+      "enhancement_stone_star_2": 1,
+      "enhancement_stone_star_4": 2,
+      "enhancement_stone_star_3": 1,
+      "enhancement_stone_star_7": 1,
+      "enhancement_stone_star_6": 2,
+      "enhancement_stone_star_12": 511,
+      "enhancement_stone_star_10": 1,
+      "enhancement_stone_star_8": 4
+    },
+    "quotes": 44,
+    "individualAffordable": 44,
+    "sumNextGold": 2008425,
+    "sumNextStonesByStar": {
+      "12": {
+        "count": 44,
+        "stones": 216,
+        "gold": 2008425
+      }
+    }
+  },
+  {
+    "seed": "economy-discovery90-b",
+    "trip": 334,
+    "lv": [
+      117,
+      117,
+      117,
+      117,
+      117,
+      117
+    ],
+    "gold": 2418450,
+    "discoveredSites": 72,
+    "discoveredRegions": 13,
+    "targetDiscovered": true,
+    "targetLegal": true,
+    "targetAttempts": [
+      {
+        "trip": 327,
+        "outcome": "loss",
+        "questions": 111
+      },
+      {
+        "trip": 330,
+        "outcome": "loss",
+        "questions": 122
+      },
+      {
+        "trip": 334,
+        "outcome": "clear",
+        "questions": 125
+      }
+    ],
+    "gearCount": 45,
+    "gearStars": {
+      "11": 14,
+      "12": 31
+    },
+    "enhancements": {
+      "0": 17,
+      "1": 10,
+      "2": 5,
+      "3": 5,
+      "4": 1,
+      "5": 7
+    },
+    "stones": {
+      "enhancement_stone_star_2": 2,
+      "enhancement_stone_star_1": 2,
+      "enhancement_stone_star_3": 1,
+      "enhancement_stone_star_6": 1,
+      "enhancement_stone_star_4": 1,
+      "enhancement_stone_star_7": 2,
+      "enhancement_stone_star_10": 1,
+      "enhancement_stone_star_8": 22,
+      "enhancement_stone_star_9": 5
+    },
+    "quotes": 45,
+    "individualAffordable": 0,
+    "sumNextGold": 895605,
+    "sumNextStonesByStar": {
+      "11": {
+        "count": 14,
+        "stones": 42,
+        "gold": 257340
+      },
+      "12": {
+        "count": 31,
+        "stones": 81,
+        "gold": 638265
+      }
+    }
+  },
+  {
+    "seed": "economy-discovery80-c",
+    "trip": 352,
+    "lv": [
+      119,
+      119,
+      119,
+      119,
+      119,
+      119
+    ],
+    "gold": 2587100,
+    "discoveredSites": 65,
+    "discoveredRegions": 14,
+    "targetDiscovered": true,
+    "targetLegal": true,
+    "targetAttempts": [
+      {
+        "trip": 340,
+        "outcome": "loss",
+        "questions": 215
+      },
+      {
+        "trip": 343,
+        "outcome": "loss",
+        "questions": 155
+      },
+      {
+        "trip": 347,
+        "outcome": "loss",
+        "questions": 162
+      },
+      {
+        "trip": 352,
+        "outcome": "clear",
+        "questions": 223
+      }
+    ],
+    "gearCount": 46,
+    "gearStars": {
+      "11": 12,
+      "12": 34
+    },
+    "enhancements": {
+      "0": 16,
+      "1": 9,
+      "2": 10,
+      "3": 4,
+      "5": 7
+    },
+    "stones": {
+      "enhancement_stone_star_1": 1,
+      "enhancement_stone_star_2": 2,
+      "enhancement_stone_star_3": 1,
+      "enhancement_stone_star_4": 1,
+      "enhancement_stone_star_9": 1,
+      "enhancement_stone_star_8": 1
+    },
+    "quotes": 46,
+    "individualAffordable": 0,
+    "sumNextGold": 941925,
+    "sumNextStonesByStar": {
+      "11": {
+        "count": 12,
+        "stones": 31,
+        "gold": 142780
+      },
+      "12": {
+        "count": 34,
+        "stones": 96,
+        "gold": 799145
+      }
+    }
+  },
+  {
+    "seed": "economy-discovery90-c",
+    "trip": 353,
+    "lv": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
+    ],
+    "gold": 3713925,
+    "discoveredSites": 66,
+    "discoveredRegions": 13,
+    "targetDiscovered": true,
+    "targetLegal": true,
+    "targetAttempts": [
+      {
+        "trip": 335,
+        "outcome": "loss",
+        "questions": 198
+      },
+      {
+        "trip": 338,
+        "outcome": "loss",
+        "questions": 171
+      },
+      {
+        "trip": 342,
+        "outcome": "loss",
+        "questions": 169
+      },
+      {
+        "trip": 347,
+        "outcome": "loss",
+        "questions": 123
+      },
+      {
+        "trip": 353,
+        "outcome": "clear",
+        "questions": 157
+      }
+    ],
+    "gearCount": 44,
+    "gearStars": {
+      "12": 44
+    },
+    "enhancements": {
+      "0": 6,
+      "1": 12,
+      "2": 6,
+      "3": 4,
+      "4": 4,
+      "5": 12
+    },
+    "stones": {
+      "enhancement_stone_star_1": 2,
+      "enhancement_stone_star_2": 1,
+      "enhancement_stone_star_3": 1,
+      "enhancement_stone_star_4": 1,
+      "enhancement_stone_star_6": 17,
+      "enhancement_stone_star_9": 2,
+      "enhancement_stone_star_8": 1,
+      "enhancement_stone_star_5": 13,
+      "enhancement_stone_star_12": 1
+    },
+    "quotes": 44,
+    "individualAffordable": 0,
+    "sumNextGold": 1169720,
+    "sumNextStonesByStar": {
+      "12": {
+        "count": 44,
+        "stones": 142,
+        "gold": 1169720
+      }
+    }
+  }
+]
