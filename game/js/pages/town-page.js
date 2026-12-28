@@ -1,4 +1,3 @@
-import { materialCleanupActive } from "../material-cleanup.js";
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-icons-a-1';
@@ -7,25 +6,24 @@ import { availableAp } from '../ap.js?v=step9-save-1';
 import { baseStat, STAT_LABEL } from '../character.js?v=step9-debug-cleanup-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=d-route-1';
+import { loadGameData } from '../gamedata.js?v=material-step1-1';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
 import { normalizeSessionGame } from '../game-state.js?v=d-route-1';
 import { seededRng } from '../dungeon.js?v=d-route-1';
-import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, jobChangeFee, skillWeaponBlock } from '../growth.js?v=step9-debug-cleanup-1';
-import { jobPaymentView } from '../ui/job-materials-view.js?v=step9-debug-cleanup-1';
+import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, skillWeaponBlock } from '../growth.js?v=step9-debug-cleanup-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=material-icons-a-1';
+import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=material-step1-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=material-icons-a-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=dungeon-material-common-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=material-step1-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=dungeon-info-icons-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=dungeon-material-common-1';
-import { lootCatalogView } from '../ui/loot-catalog-view.js?v=dungeon-material-common-1';
-import { claimHabitatReward, EXPLORATION_REWARD } from '../guild-habitat-rewards.js?v=current-battle-2';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=material-step1-1';
+import { lootCatalogView } from '../ui/loot-catalog-view.js?v=material-step1-1';
+import { claimHabitatReward } from '../guild-habitat-rewards.js?v=current-battle-2';
 import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';
 import { portraitIcon } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=dungeon-material-common-1';
+import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=material-step1-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=step9-debug-cleanup-1';
 import { recoverTownParty } from '../town-recovery.js?v=step9-debug-cleanup-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
@@ -51,7 +49,7 @@ const habitatSelection = {};
 const pageParams = new URLSearchParams(window.location.search);
 const guildAliases = new Set(['inn', 'catalog', 'achievements']);
 const facilityParam = pageParams.get('facility');
-if (facilityParam === 'items' && ['buy','sell','essence'].includes(pageParams.get('tab'))) itemShopSelection.mode = pageParams.get('tab');
+if (facilityParam === 'items' && ['buy','sell'].includes(pageParams.get('tab'))) itemShopSelection.mode = pageParams.get('tab');
 const returnMember = Number(pageParams.get('member'));
 const returnJob = pageParams.get('job');
 if (facilityParam === 'temple' && Number.isSafeInteger(returnMember) && returnJob) {
@@ -159,8 +157,7 @@ function guild() {
     habitat: () => guildHabitatView(data, session.game, undefined, habitatSelection,
       id => act(game => buyGuildHabitat(data, game, id) ? 'ダンジョン情報を購入しました。' : 'すでに購入済みです。'),
       (key, choice) => act(game => '調査報酬：' + claimHabitatReward(data, game, key, choice)
-        .map(item => item.id === 'gold' ? item.count.toLocaleString('ja-JP') + ' G' : item.name + ' ×' + item.count).join('、') + 'を受け取りました。' +
-        (!materialCleanupActive(data) && key === EXPLORATION_REWARD ? '探索の心得がパーティー全員に有効になりました。' : ''))),
+        .map(item => item.id === 'gold' ? item.count.toLocaleString('ja-JP') + ' G' : item.name + ' ×' + item.count).join('、') + 'を受け取りました。')),
   }[guildTab];
   return [sectionTabs({ id: 'guild-tab', label: 'ギルドの窓口', tabs: guildTabs, active: guildTab,
     panelId: 'guild-content', onSelect: select }),
@@ -215,8 +212,7 @@ function temple() {
     ?? jobs.find(job => job.id === member.job) ?? jobs[0];
   templeJob = selected?.id ?? null;
   const current = selected?.id === member.job;
-  const fee = selected ? jobChangeFee(data, member, selected.id) : 0;
-  const feeLabel = fee ? `${fee.toLocaleString('ja-JP')} G` : '無料';
+  const feeLabel = '無料';
   const chooseMember = el('div', { class: 'temple-members', role: 'group', 'aria-label': '転職する仲間' },
     g.party.map((m, i) => el('button', {
       type: 'button', 'aria-pressed': String(i === templeMember),
@@ -229,7 +225,7 @@ function temple() {
     el('strong', {}, m.name), el('small', {}, data.jobsById.get(m.job).name))));
   const grid = el('div', { class: 'shop-grid temple-job-grid', role: 'group', 'aria-label': '転職できるジョブ' },
     jobs.map(job => {
-      const status = job.id === member.job ? '現在のジョブ' : jobChangeFee(data, member, job.id) ? '初回' : '無料';
+      const status = job.id === member.job ? '現在のジョブ' : '無料';
       return el('button', {
         type: 'button', class: 'shop-slot', 'aria-pressed': String(job.id === selected?.id),
         'aria-label': `${job.name}・${status}`,
@@ -242,13 +238,12 @@ function temple() {
     }));
   const levelWarnings = !current && selected ? jobChangeEquipmentLevelWarnings(data, member) : [];
   const levelWarning = levelWarnings.length ? `必要Lvに達していないため、転職後は次の装備を付け直せません：${levelWarnings.map(({name,required})=>`${name}（Lv${required}）`).join('、')}` : '';
-  const choice = {};
-  const submit = el('button', { class: 'primary', disabled: current || g.gold < fee, onclick: () => {
+  const submit = el('button', { class: 'primary', disabled: current || !selected, onclick: () => {
     const index = templeMember;
-    const costs = [feeLabel, choice.breakdown].filter(Boolean).join('、');
+    const costs = feeLabel;
     if (!confirm(`${member.name}を${selected.name}に転職しますか？（${costs}）\n全装備を外して固定枠を解除し、新しいジョブのおまかせ装備を実行します。${levelWarning ? '\n'+levelWarning : ''}`)) return;
     act(gg => {
-      const paid = changeJobAndRecommend(data, gg, index, selected.id, choice);
+      const paid = changeJobAndRecommend(data, gg, index, selected.id);
       const changed = gg.party[index];
       const weight = equipmentWeight(data, changed);
       const ids = [...(changed.loadout?.actions ?? []), ...(changed.loadout?.passives ?? []), ...equippedUltimateIds(changed)].filter(Boolean);
@@ -257,10 +252,6 @@ function temple() {
         weight ? `装備重量：${weightLabel(weight)}` : '', blocked.length ? `装備条件を満たさない技能：${blocked.join('、')}` : ''].filter(Boolean);
     });
   } }, current ? '現在のジョブ' : `このジョブに転職する（${feeLabel}）`);
-  const exchangeUrl = 'index.html?facility=items&tab=essence&member=' + templeMember + '&job=' + encodeURIComponent(templeJob);
-  const paymentView = !materialCleanupActive(data)&&!current && selected
-    ? jobPaymentView(data, g, member, selected.id, fee, exchangeUrl, submit, choice) : null;
-  if (choice.manaId) submit.textContent = 'このジョブに転職する（' + feeLabel + '＋素材）';
   const detail = selected ? el('section', { id: 'job-payment', class: 'shop-detail temple-job-detail', 'aria-label': '選んだジョブ' },
     el('header', {}, templeJobIcon(selected), el('h2', {}, selected.name)),
     el('p', { class: 'shop-description' }, selected.role),
@@ -270,14 +261,12 @@ function temple() {
     el('p', { class: 'small' }, `残りAP（全ジョブ共通）：${availableAp(data, member)}`),
     !current ? el('p', { class: 'small muted' }, '転職時にすべての装備を外し、装備枠の固定を解除して、新しいジョブに適した装備へ自動で変更します。') : null,
     levelWarning ? el('p', { class: 'small' }, levelWarning) : null,
-    paymentView,
     submit,
-    g.gold < fee ? el('p', { class: 'error small' }, '転職に必要なゴールドが足りません。') : null,
     templeJobStats(member, selected)) : null;
   return [
     el('h2', {}, '転職する仲間'),
     chooseMember,
-    materialCleanupActive(data)?el('p',{class:'muted small'},'転職は無料です。',el('a',{href:'challenge.html'},'闘技場'),'で解放したジョブを選べます。習得スキル・セット済みスキル・APは残ります。'):el('p', { class: 'muted small' }, '仲間ごとに各職の初回は500 G、経験済みの職は無料です。', el('a', { href: 'challenge.html' }, '闘技場'), 'で増えた職には初回のみ魔素とエッセンスも必要です。習得スキル・セット済みスキル・APは残ります。'),
+    el('p',{class:'muted small'},'転職は無料です。',el('a',{href:'challenge.html'},'闘技場'),'で解放したジョブを選べます。習得スキル・セット済みスキル・APは残ります。'),
     el('div', { class: 'shop-layout temple-job-layout' }, grid, detail),
   ];
 }

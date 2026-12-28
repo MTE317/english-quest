@@ -1,5 +1,5 @@
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=dungeon-material-common-1';
+import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=material-step1-1';
 import { dropRefreshPreview } from '../drop-refresh.js?v=step9-debug-cleanup-1';
 import { introTrialRoute } from '../intro-equipment-trial.js?v=gear12-1';
 import { gearDef, equipmentRequiredLevel, SLOT_LABEL } from '../character.js?v=step9-debug-cleanup-1';

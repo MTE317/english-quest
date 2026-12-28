@@ -1,5 +1,5 @@
-import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { jobMaterials } from '../job-materials.js?v=step9-debug-cleanup-1';
+import { el } from '../../js/dom.js?v=step9-debug-cleanup-1';
+import { jobMaterials } from '../../js/job-materials.js?v=step9-debug-cleanup-1';
 
 /** 支払欄だけを更新し、職業一覧のスクロール位置を保つ。 */
 export function jobPaymentView(data, game, member, jobId, fee, exchangeUrl, submit, choice) {

@@ -2,6 +2,8 @@ import { JEWEL_MATERIALS } from './material-economy-a.js';
 // Current-format public material economy. All historical recipes and fixture
 // tables are assembled before this cutover; none are exposed as live stock.
 import { stoneV3Active, STONE_MATERIALS } from './adventure-stones-v3.js';
+export const materialAConfigured = data => data.currentBattleOnly && stoneV3Active(data)
+  && data.balance.loot_refresh.materialCleanupV1===true && data.balance.loot_refresh.materialEconomyA===true;
 export const materialCleanupActive = data => [1,2].includes(data?.materialCleanupVersion);
 const currentIds = new Set([
   ...Array.from({length:12},(_,i)=>'mana_star_'+(i+1)),

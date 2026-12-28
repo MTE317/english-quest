@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { affixV2CraftRating, effectFamily } from '../js/affix-rulebook-v2.js';
 import { skillMp } from '../js/battle.js';
 import { gearDef, makeGear, scytheSpellPower, spellPower, weaponPower } from '../js/character.js';
-import { knownCraftMaterialSources } from '../js/craft-material-sources.js';
+import { knownCraftMaterialSources } from '../verification/legacy-adventure-v3/craft-material-sources.js';
 import { parseAmounts } from '../js/csv.js';
 import { describeEffect } from '../js/equipment-effects.js';
 import { weaponHandsForGeneration } from '../js/equipment-rulebook.js';

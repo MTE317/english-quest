@@ -46,10 +46,10 @@ function fixture(fn, dataForView = data, seed = 167) {
     game.storage.gear.push(gear);
     let generators = 0;
     const factory = () => { generators++; return seededRng({ rng: seed }); };
-    const activeV4 = dataForView.balance?.loot_refresh?.adventureV4?.enabled === true;
-    const view = selection => (activeV4 ? currentWorkshop : workshopView)(dataForView, game, f => f(game), factory, selection);
+    const activeA = dataForView.materialCleanupVersion === 2;
+    const view = selection => (activeA ? currentWorkshop : workshopView)(dataForView, game, f => f(game), factory, selection);
     const button = (root, text) => { const b = nodes(root).find(n => n.tag === 'button' && (typeof text === 'string' ? n.textContent === text : text.test(n.textContent))); assert.ok(b, String(text)); return b; };
-    const shop = selection => (activeV4 ? currentShop : itemShopWithWorkbench)(dataForView, game, selection, f => f(game));
+    const shop = selection => (activeA ? currentShop : itemShopWithWorkbench)(dataForView, game, selection, f => f(game));
     fn({ game, gear, view, shop, button, calls: () => generators });
   } finally { Object.assign(globalThis, saved); }
 }
@@ -451,22 +451,38 @@ test('すべて分解は条件とページをまたぎ、保存後の入手分�
   assert.deepEqual(reload(game).storage, game.storage);
 }));
 
-test('V4の公開画面に調合・再付与の操作や旧タブを残さない', async t => {
+test('素材経済Aの公開画面に調合・再付与・交換・旧レシピを残さない', async t => {
+  const requested=[];
   t.mock.method(globalThis, 'fetch', async url => {
+    requested.push(new URL(url).pathname);
     try { return new Response(await readFile(new URL(url))); }
     catch (e) { if (e.code === 'ENOENT') return new Response(null,{status:404}); throw e; }
   });
-  const current = await loadGameData();
-  assert.equal(current.balance.loot_refresh.adventureV4.enabled,true);
-  fixture(({game,view,shop}) => {
+  const {loadGameData: uncachedLoader}=await import('../js/gamedata.js?profile=material-public-cleanup');
+  const current = await uncachedLoader();
+  assert.equal(current.materialCleanupVersion,2);
+  assert.equal(current.materials.size,164);
+  assert.ok(!requested.some(path=>path.endsWith('/material_craft_recipes_v2.json')||path.endsWith('/alchemy_recipes.csv')));
+  for(const key of ['materialCraftRecipes','introCrafting','legacyDropCraft'])
+    assert.equal(current[key],undefined,key);
+  assert.deepEqual(current.materialAlchemyRecipes,{});
+  assert(requested.some(path=>path.endsWith('/balance.json')));
+  fixture(({game,view,shop,button}) => {
     delete game.storage.materials.enchant_powder;
     const before=structuredClone(game);
     const state={tab:'enchant'};
     const root=view(state);
     assert.equal(state.tab,'gear');
     assert.deepEqual(nodes(root).filter(n=>n.attrs['data-workshop-tab']).map(n=>n.textContent),['装備強化','分解']);
-    const store=shop({mode:'alchemy'});
-    assert.deepEqual(nodes(store).filter(n=>n.attrs.role==='tab').map(n=>n.textContent),[]);
+    for(const mode of ['alchemy','essence','mana']){
+      const selection={mode,trade:{mode}};
+      const store=shop(selection);
+      assert.equal(selection.trade.mode,'buy');
+      assert.deepEqual(nodes(store).filter(n=>n.attrs.role==='tab').map(n=>n.textContent),[]);
+      assert.doesNotMatch(store.textContent,/調合台|エッセンス交換|魔素交換/);
+      button(store,'売る').click();
+      assert.equal(selection.trade.mode,'sell');
+    }
     assert.deepEqual(game,before);
   },current);
 });

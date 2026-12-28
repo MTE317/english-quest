@@ -1,14 +1,10 @@
-import { materialCleanupActive } from "../material-cleanup.js";
 import { isAffixV4Gear } from '../affix-design-v4.js';
-import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
 import { materialIcon } from './item-icons.js?v=material-icons-a-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=gear12-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
-import { essenceExchangeLimit, exchangeEssences, essenceExchangeCost, canExchangeEssence } from '../essence-exchange.js?v=essence-refresh-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { sectionTabs } from './section-tabs.js?v=step9-debug-cleanup-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=step9-debug-cleanup-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
@@ -17,22 +13,14 @@ import { itemShopView } from './town-shops.js?v=material-icons-a-1';
 import { enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText } from '../workshop.js?v=step9-debug-cleanup-1';
 import { effectDisplay, effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=step9-debug-cleanup-1';
-import { availableStones, starStonePlan, stoneFragmentId, STONE_STAGES } from '../workshop-materials.js?v=step9-debug-cleanup-1';
+import { starStonePlan } from '../workshop-materials.js?v=step9-debug-cleanup-1';
 import { armorIcon, equipmentIcon } from './equipment-icons.js?v=material-icons-a-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 
-const heading = (text) => el('h2', {}, text);
 const btn = (text, onclick, disabled = false) => el('button', { onclick, disabled }, text);
-const option = (label, value) => el('option', { value }, label);
 const materialPaymentText = (data, materials) => Object.entries(materials)
   .map(([id, count]) => `${data.materials.get(id).name} ×${count}`).join('、');
-
-function select(label, choices, onChange, state, className = '') {
-  return el('label', { class: `small ${className}`.trim() }, label,
-    el('select', { class: 'select', onchange: (e) => onChange(e.target.value) },
-      choices.map(([id, name]) => el('option', { value: id, selected: state === id }, name))));
-}
 
 function focusSelectedRecipe(deck) {
   deck.querySelector('.workshop-grid [aria-pressed="true"]')?.focus({ preventScroll: true });
@@ -55,116 +43,12 @@ function workshopCatalog(entries, selectedId, choose, details, empty, pagination
     el('section', { class: 'shop-detail workshop-detail', 'aria-label': '選択した内容の詳細' }, details));
 }
 
-function essenceServicesView(data, g, act) {
-  const essences = [...(data.essenceDefs?.values() ?? [])];
-  const owned = essences.filter(m => g.storage.materials[m.id] > 0);
-  return el('section', {},
-    mixedEssenceView(data,g,act,essences),
-    essences.length && data.essences.exchangeCost ? essenceExchangeView(data, g, act, essences, owned) : null,
-    heading('エッセンスの所持数'),
-    ...owned.map(m => el('p', { class: 'small' }, m.name + ' ×' + g.storage.materials[m.id])),
-    !owned.length ? el('p', { class: 'muted' }, 'まだエッセンスを持っていません。') : null);
-}
-
-function mixedEssenceView(data,g,act,essences){
-  const deck=el('section',{class:'panel'});
-  const available=essences.filter(m=>m.essenceGradeVersion===2);
-  let grade=1,target='',payment={};
-  function draw(){
-    const candidates=available.filter(m=>m.essenceStage===grade);
-    const sources=candidates.filter(m=>m.id!==target&&(g.storage.materials[m.id]??0)>0);
-    const total=Object.values(payment).reduce((n,v)=>n+v,0);
-    render(deck,heading('同等級の混合交換'),
-      select('等級 ',[1,2,3,4,5].map(n=>[String(n),['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'][n-1]]),v=>{grade=Number(v);target='';payment={};draw();},String(grade)),
-      select('交換先 ',[['','選択'],...candidates.map(m=>[m.id,m.name])],v=>{target=v;payment={};draw();},target),
-      target?el('div',{},sources.map(m=>el('div',{class:'row'},el('span',{},m.name+'（所持 '+g.storage.materials[m.id]+'）'),btn('−',()=>{payment[m.id]--;draw();},!(payment[m.id]>0)),el('span',{},String(payment[m.id]??0)),btn('+',()=>{payment[m.id]=(payment[m.id]??0)+1;draw();},total>=3||(payment[m.id]??0)>=g.storage.materials[m.id])))):null,
-      el('p',{class:'small','aria-live':'polite'},'消費 '+total+' / 3 個'),
-      btn('1個交換する',()=>act(game=>exchangeMixedEssences(data,game,{targetId:target,sources:Object.entries(payment).filter(([,count])=>count>0).map(([id,count])=>({id,count}))})),!target||total!==3));
-  }
-  draw();return deck;
-}
-function essenceExchangeView(data, g, act, essences, owned) {
-  const cost = essenceExchangeCost(data);
-  const sources = owned.filter(m => essenceExchangeLimit(data, g, m.id) > 0);
-  const fields = el('div');
-  const section = el('section', { class: 'panel' }, heading('エッセンス交換'),
-    el('p', { class: 'small' }, data.balance?.loot_refresh?.active && data.balance.loot_refresh.essenceRefresh?.enabled ? `同じ種類のエッセンス${cost}個を、同じ段階の別系統、または新等級の同系統1段上のエッセンス1個に交換できます（旧等級は同段階のみ）。無料。` : `同じ種類のエッセンス${cost}個を、同じ段階の別のエッセンス1個に交換できます。無料。`),
-    fields);
-  if (!sources.length) {
-    render(fields, el('p', { class: 'small muted' }, `同じ種類のエッセンスが${cost}個以上必要です。`));
-    return section;
-  }
-
-  const sourceChoices = sources.map(m => [m.id, `${m.name}（所持 ${g.storage.materials[m.id]}個）`]);
-  function draw(sourceId, focusSource = false) {
-    const source = data.essenceDefs.get(sourceId);
-    const max = essenceExchangeLimit(data, g, sourceId);
-    const targets = essences.filter(m => canExchangeEssence(data,source,m));
-    const targetChoices = [['', '選んでください'], ...targets.map(m =>
-      [m.id, `${m.name}（所持 ${g.storage.materials[m.id] ?? 0}個）`])];
-    const preview = el('p', { class: 'small', 'aria-live': 'polite' });
-    let targetId = '', count = 1;
-    const exchange = btn('交換する', () => {
-      if (confirm(`${preview.textContent}。この内容で交換しますか？`)) {
-        act(game => exchangeEssences(data, game, { sourceId, targetId, count }));
-      }
-    }, true);
-
-    function updatePreview() {
-      const target = data.essenceDefs.get(targetId);
-      const validCount = Number.isSafeInteger(count) && count >= 1 && count <= max;
-      exchange.disabled = !target || !validCount;
-      render(preview, !target ? '交換先を選んでください。'
-        : !validCount ? `獲得数は1〜${max}個で入力してください。`
-          : `消費 ${source.name} ×${count * cost} ／ 獲得 ${target.name} ×${count}`);
-    }
-
-    const sourceField = select('交換元', sourceChoices, id => draw(id, true), sourceId);
-    render(fields, sourceField,
-      select('交換先', targetChoices, id => { targetId = id; updatePreview(); }, targetId),
-      el('label', { class: 'small' }, `獲得数（最大 ${max}個）`,
-        el('input', { class: 'select', type: 'number', min: 1, max, step: 1, value: 1,
-          oninput: e => { count = Number(e.target.value); updatePreview(); } })),
-      preview, exchange);
-    updatePreview();
-    if (focusSource) sourceField.querySelector('select')?.focus({ preventScroll: true });
-  }
-
-  draw(sources[0].id);
-  return section;
-}
-
+// The public shop only buys and sells. Historical exchange UI lives under
+// verification/legacy-adventure-v3, never in the town module graph.
 export function itemShopWithWorkbench(data, game, selection, act) {
-  if(materialCleanupActive(data)){
-    const trade=selection.trade??={};
-    if(!['buy','sell'].includes(trade.mode))trade.mode=['buy','sell'].includes(selection.mode)?selection.mode:'buy';
-    return el('section',{class:'shop-view item-shop-services','aria-label':'道具屋の施設'},itemShopView(data,game,trade,act));
-  }
-  const tabs = [['shop','道具屋'],
-    ['essence','エッセンス交換']];
-  const deck = el('section', { class: 'shop-view item-shop-services', 'aria-label': '道具屋の施設' });
-  const isTrade = mode => mode === 'buy' || mode === 'sell';
-  // Keep the previous trade mode, selected item, category and page when visiting another service.
   const trade = selection.trade ??= {};
-  if (!isTrade(trade.mode) && isTrade(selection.mode)) trade.mode = selection.mode;
-  trade.mode = isTrade(trade.mode) ? trade.mode : 'buy';
-  const current = () => tabs.some(([id]) => id === selection.mode) ? selection.mode : 'shop';
-  function draw(focus = false) {
-    const active = current();
-    const choose = id => {
-      selection.mode = id === 'shop' ? trade.mode : id;
-      draw(true);
-    };
-    const content = active === 'shop' ? itemShopView(data, game, trade, act)
-      : essenceServicesView(data, game, act);
-      render(deck, sectionTabs({ id:'item-shop-tab', label:'道具屋の施設', tabs, active,
-      panelId:'item-shop-content', onSelect:choose }),
-      el('section', { id:'item-shop-content', role:'tabpanel', 'aria-labelledby':'item-shop-tab-'+active,
-        class:'item-shop-service-content' }, content));
-    if (focus) deck.querySelector('#item-shop-tab-'+active)?.focus({preventScroll:true});
-  }
-  draw();
-  return deck;
+  if (!['buy','sell'].includes(trade.mode)) trade.mode = ['buy','sell'].includes(selection.mode) ? selection.mode : 'buy';
+  return el('section', {class:'shop-view item-shop-services','aria-label':'道具屋の施設'}, itemShopView(data, game, trade, act));
 }
 
 export function workshopView(data, g, act, rng, selection) {
@@ -478,28 +362,8 @@ export function workshopView(data, g, act, rng, selection) {
     }
     const stonePlan=upgrade?.stone?.star ? starStonePlan(g,upgrade.stone) : null;
     const stonePlanText=stonePlan ? materialPaymentText(data,stonePlan.payment) : '';
-    const mana = upgrade?.mana;
-    const manaText = mana ? materialPaymentText(data, mana.payment) : '';
-    const breakdown = [stonePlanText, manaText].filter(Boolean).join('、');
-    const substitute = (stonePlan && Object.keys(stonePlan.payment).some(id => id !== upgrade.stone.id))
-      || (mana && Object.keys(mana.payment).some(id => id !== mana.id));
-    const basic = upgrade?.basicMaterials;
-    let basicPayment = basic?.options[0];
-    const paymentText = el('p', { class: 'small' }, basicPayment
-      ? `成功時に消費：${materialPaymentText(data, basicPayment.materials)}` : null);
-    const basicMaterialName = dropRefresh ? '魔素' : '基本素材';
-    const basicMaterials = basic ? el('div', { class: 'small' },
-      el('p', {}, `★${basic.star}の${basicMaterialName} ${basic.count}個（所持${basic.owned}個）`,
-        basic.star > 1 ? ` ／ ★${basic.star - 1}の${basicMaterialName}2個で1個分を代用（所持${basic.lowerOwned}個）` : null),
-      basic.options.length > 1 ? el('label', {}, '使う' + basicMaterialName + ' ',
-        el('select', { onchange: event => {
-          basicPayment = basic.options[Number(event.target.value)];
-          render(paymentText, `成功時に消費：${materialPaymentText(data, basicPayment.materials)}`);
-        } }, basic.options.map(({ sameCount, lowerCount }, i) => option([
-          sameCount ? `★${basic.star} ×${sameCount}` : null,
-          lowerCount ? `★${basic.star - 1} ×${lowerCount}` : null,
-        ].filter(Boolean).join(' ＋ '), i)))) : null,
-      basicPayment ? paymentText : el('p', { class: 'error' }, `強化に必要な${basicMaterialName}が足りません。`)) : null;
+    const breakdown = stonePlanText;
+    const substitute = stonePlan && Object.keys(stonePlan.payment).some(id => id !== upgrade.stone.id);
     const rarity = gearRarity(item);
     const rarityLabel = gearRarityLabel(data, rarity);
     const properties = [
@@ -531,30 +395,21 @@ export function workshopView(data, g, act, rng, selection) {
         el('p', { class: 'small enhance-material' }, el('span',{class:'gear-with-icon'}, materialIcon(data.materials.get(upgrade.stone.id),upgrade.stone.id), `${upgrade.stone.name} ×${upgrade.stone.count}`),
           el('span', { class: 'muted' }, `合算 ${stonePlan.available}個分`)),
         stonePlan.missing ? el('p', { class: 'error small' }, `強化石があと${stonePlan.missing}個分足りません。`) : null,
-      ] : upgrade?.stone ? el('p', { class: 'small muted' }, (() => {
-        const stone = upgrade.stone;
-        return `+${item.enh + 1}：${upgrade.price} G・成功率${Math.round(upgrade.odds * 100)}% ／ ${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;
-      })()) : el('p', { class: 'small muted' }, upgrade?.reason ?? '強化上限 +10'),
-      mana ? el('p', { class: 'small enhance-material' }, `魔素 ★${mana.star} ×${mana.count}`,
-        el('span', { class: mana.missing ? 'error' : 'muted' },
-          `合算 ${mana.available}個分` + (mana.missing ? `・あと${mana.missing}個分` : ''))) : null,
-      stonePlan && !stonePlan.missing && !mana?.missing
+      ] : el('p', { class: 'small muted' }, upgrade?.reason ?? '強化上限 +10'),
+      stonePlan && !stonePlan.missing
         ? el('p', { class: 'small' }, '消費内訳　' + breakdown) : null,
       stonePlan && upgrade.stone.star > 1
         ? el('a', { class: 'small', href: 'records.html?tab=settings' }, '素材の消費優先順位を設定') : null,
-      basicMaterials,
       upgrade?.stone && !upgrade.unlocked ? el('p', { class: 'small error' }, 'この工房での強化上限に達しています。')
         : upgrade?.stone && g.gold < upgrade.price ? el('p', { class: 'small error' }, `あと${upgrade.price - g.gold} G必要です。`) : null,
       btn('強化する', () => {
         if (substitute && !confirm(`下級素材を含め、${breakdown}を消費しますか？`)) return;
         act((game) => enhance(data, game, currentGear(game, item.uid), rng(),
-          { lowerBasicCount: basicPayment?.lowerCount, expectedStonePayment: stonePlan?.payment, expectedManaPayment: mana?.payment }));
+          { expectedStonePayment: stonePlan?.payment }));
       },
-        !upgrade?.unlocked || g.gold < upgrade.price || (stonePlan?.available ?? availableStones(g, upgrade.stone)) < upgrade.stone.count
-        || Boolean(mana?.missing) || Boolean(basic && !basicPayment)),
+        !upgrade?.unlocked || !stonePlan || g.gold < upgrade.price || Boolean(stonePlan.missing)),
       el('details', { class: 'small enhance-properties' }, el('summary', {}, `装備詳細　★${definition.star}・${rarityLabel}`), properties,
-        stonePlan && upgrade.stone.star > 1 ? el('p', {}, '強化石は3個、魔素は5個で1つ上の★の1個分です。') : null,
-        mana ? el('p', {}, '使用した魔素は分解しても戻りません。') : null),
+        stonePlan && upgrade.stone.star > 1 ? el('p', {}, '強化石は3個で1つ上の★の1個分です。') : null),
     ];
     return [
       icon ? el('p', { class: 'gear-with-icon' },

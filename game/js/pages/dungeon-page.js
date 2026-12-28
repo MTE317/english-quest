@@ -1,11 +1,11 @@
-import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=material-icons-a-1';
+import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=material-step1-1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=material-icons-a-1';
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=material-icons-a-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=material-icons-a-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=d-route-1';
+import { loadGameData } from '../gamedata.js?v=material-step1-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';

@@ -77,7 +77,7 @@ export function dropRefreshMonsterInfo(data, game, monster, dungeonId) {
       commonFallback:ranked&&role==='midboss'&&named.length>0&&rate<equipmentChance,
       extraNamed:Boolean(extra),
       materials: dropRefreshMaterialCandidates(data,monster.id,star,role),
-      steal: role==='bounty' ? 'なし' : `魔素 ★${star}`,
+      steal: materialAActive(data)||role==='bounty' ? 'なし' : `魔素 ★${star}`,
       named: named.map(({def,weight})=>({ id:def.id, name:dropMintDefinition(data,def,data.dropRefreshRoleIdentityVersion).name, rate:rate*weight/totalWeight })),
     };
   });
@@ -98,7 +98,7 @@ export function dropRefreshMonsterDropText(data, info) {
     + (rareMinimum ? '（レア以上'+(bountyEpicRate?'・エピック以上'+fmtRate(bountyEpicRate):'')+'）' : '') + (bonusCommon ? ' ＋ 共通装備1点' : '') + (commonFallback ? '（外れた場合は共通装備1点）' : '') + ' ／ 盗品候補：' + steal);
   return [info.ordinary ? `通常戦：共通装備${info.ordinary[0]}〜${info.ordinary.at(-1)}点／ボス等の取り巻き：${fmtRate(info.equipmentChance)}` : `装備ドロップ：${fmtRate(info.equipmentChance)}${rates}`, ...lines,
     ...(info.battlePowder?['粉は戦闘単位で確定：通常1・強敵2・中ボス3・ボス/賞金首5（最も高い分類を1回）']:[]),
-    ...(!lines.length ? ['魔素と装備の★は出現ダンジョンに対応します。'] : [])].join(' ／ ');
+    ...(!lines.length ? [materialAActive(data)?'装備の★は出現ダンジョンに対応します。':'魔素と装備の★は出現ダンジョンに対応します。'] : [])].join(' ／ ');
 }
 
 // 公開地点の抽選候補だけを数える。同じ装備が複数の地点で出ても図鑑は1枠。
