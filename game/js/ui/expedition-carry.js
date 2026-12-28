@@ -1,4 +1,4 @@
-import { returnItems } from '../dungeon.js?v=town-step5-1';
+import { returnItems } from '../dungeon.js?v=perf-step8-1';
 
 export function expeditionCarry(data, game, run, readOnly = false) {
   const feather = game.items?.return_feather ?? 0;

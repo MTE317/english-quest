@@ -149,14 +149,24 @@ export function bucketStart(date, period) {
 }
 export function studyBuckets(entries, period, anchor = localDate(), count = 7) {
   const end = parseDate(bucketStart(anchor, period));
-  return Array.from({ length: count }, (_, index) => {
+  const buckets = Array.from({ length: count }, (_, index) => {
     const d = new Date(end);
     const offset = index - count + 1;
     if (period === 'month') d.setMonth(d.getMonth() + offset); else d.setDate(d.getDate() + offset * (period === 'week' ? 7 : 1));
-    const key = localDate(d);
-    const matching = entries.filter(row => bucketStart(row.date, period) === key);
-    return { date: key, minutes: matching.reduce((sum, row) => sum + row.minutes, 0),
-      categories: Object.fromEntries([...new Set(matching.map(row => row.category))].map(category =>
-        [category, matching.filter(row => row.category === category).reduce((sum, row) => sum + row.minutes, 0)])) };
+    return { date: localDate(d), minutes: 0, categories: {} };
   });
+  const index = new Map(buckets.map(bucket => [bucket.date, bucket]));
+  if (!index.size) return buckets;
+  // Accumulate each entry once instead of parsing its date for every bucket.
+  const totals = new Map(buckets.map(bucket => [bucket.date, new Map()]));
+  for (const row of entries) {
+    const key = bucketStart(row.date, period);
+    const bucket = index.get(key);
+    if (!bucket) continue;
+    bucket.minutes += row.minutes;
+    const categories = totals.get(key);
+    categories.set(row.category, (categories.get(row.category) ?? 0) + row.minutes);
+  }
+  for (const bucket of buckets) bucket.categories = Object.fromEntries(totals.get(bucket.date));
+  return buckets;
 }

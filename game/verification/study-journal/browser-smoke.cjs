@@ -19,12 +19,24 @@ const key = 'englishQuest.save.v5';
       const tab=name=>page.getByRole('tab',{name,exact:true});
       const available=n=>page.getByRole('heading',{name:'素材ガチャ：'+n+'回',exact:true}).waitFor();
       const overflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
-      await go('index.html');
+      const noSaveRequests=[];
+      const collectNoSave=r=>{if(new URL(r.url()).pathname.startsWith('/data/'))noSaveRequests.push(r.url());};
+      page.on('request',collectNoSave);
+      for(const path of ['save.html','study.html','challenge.html','dungeon.html','index.html']){
+        await go(path);
+        await page.getByRole('link',{name:/パーティーを作/}).waitFor();
+      }
+      page.off('request',collectNoSave);
+      assert.deepEqual(noSaveRequests,[],'empty saves must not fetch game data');
+      // Simulate the persisted pageshow path on a parked no-save town document.
+      const parked=width===390?await context.newPage():null;
+      if(parked){await parked.goto(base+'/game/index.html');await parked.getByRole('link',{name:/パーティーを作る/}).waitFor();}
       await page.getByRole('link',{name:/パーティーを作る/}).click();
       await btn('この6人で冒険をはじめる').click();
       await page.waitForURL('**/game/index.html');
       await page.locator('#facility-list').waitFor();
       assert.equal((await state()).game.party.length,6);
+      if(parked){await parked.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));await parked.locator('#facility-list').waitFor();await parked.close();}
       const townLoad=await page.evaluate(()=>({ms:Math.round(performance.now()),dataRequests:performance.getEntriesByType("resource").filter(r=>new URL(r.name).pathname.startsWith("/data/")).length}));
       await page.locator('#facility-list').getByRole('link',{name:'学習日誌',exact:true}).click();
       await btn('記録する').waitFor();
@@ -119,7 +131,7 @@ const key = 'englishQuest.save.v5';
       await overflow();
       assert.deepEqual(errors,[]);
       assert.deepEqual(failed,[]);
-      console.log(JSON.stringify({width,checks:'new game, journal gold/material, transaction rollback, history/edit/debt, records/settings, overflow',townLoad}));
+      console.log(JSON.stringify({width,checks:'no-save zero data requests, new game, journal gold/material, transaction rollback, history/edit/debt, records/settings, overflow',townLoad}));
       await context.close();
     }
 
