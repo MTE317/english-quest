@@ -27,3 +27,15 @@ Reproduce from repository root:
 BATTLE_DIAGNOSTIC=1 node --import ./game/verification/champion-arena/memoize.mjs game/verification/night-audit-20261228/postgame-economy/earned-upgrade.mjs game/verification/night-audit-natural/results/map20-complete-checkpoints.json.gz
 ```
 Raw JSONL includes investment next-step blockers and all individual battle results. No names or tactics in the summary; raw internal identifiers are developer evidence.
+
+## Actual earned independent shared-policy cohorts, 00:17 JST
+Six fresh 80%/90% starts (three per accuracy, b/c/d) are documented in `cohort-summary-bcd.json`, `earned-economic-summary-bcd.json.gz`, and `final-earned-upgrade-readiness-bcd.json`. All six reach a regional ★12 boss clear; each accuracy has two actual final-map clears and one final location not yet discovered at the battle cap. Four actual final clears have 0 next-step enhanced items affordable by available tier stones, despite 0.909–3.714M G; two censored late repeats have 294/511 ★12 stones and all individual quotes affordable, overwhelmingly +5-policy-capped. This is not evidence for an unconditional price or supply change.
+
+Reproduce from the exact archived `economy-discovery{80,90}-{b,c,d}-trip*.tar.gz` terminal paths in the natural-cohort manifest, in checkpoint branch commit 6c9fc892fb2269201986be05e40ffb99f270f965:
+```sh
+python cohort-summary.py /path/to/six-terminal-archives/*.tar.gz > cohort-summary-bcd.json
+python earned-economic-summary.py /path/to/six-terminal-archives/*.tar.gz > earned-economic-summary-bcd.json
+# Extract the six archives independently, preserving matching .checkpoint.json and .jsonl files.
+node final-earned-upgrade-readiness.mjs /path/to/game-checkout /path/to/extracted/*.checkpoint.json > final-earned-upgrade-readiness-bcd.json
+```
+Use only those six paths, not earlier snapshots or dependent forks. Quote affordability is individual, not simultaneous. Current engine source and cohort policy are pinned in archive metadata.

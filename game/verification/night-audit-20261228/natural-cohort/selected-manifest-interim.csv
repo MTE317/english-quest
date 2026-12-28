@@ -33,3 +33,10 @@ combat-70-e,combat-discovery70-e,.7,shared-discovery,discovery-retry-decay8-.7-c
 browser-70-d,browser-discovery70-d,.7,shared-discovery,browser-discovery70-d-final414.tar.gz,,battle-cap,0
 economy-progressive-e,e,.7,progressive,progressive-.7-holdout-e-trip389.tar.gz,,battle-cap,0
 economy-progressive-f,f,1,progressive,progressive-1-holdout-f-trip387.tar.gz,,battle-cap,0
+natural-k-final,discovery-frontier-holdout-k,1,shared-discovery+final-objective,discovery-fresh100-discovery-frontier-holdout-k-map20-242-000433.tar.gz,,clear,234
+combat-f-final,combat-discovery80-f,.8,shared-discovery,discovery-retry-decay8-.8-combat-discovery80-f-trip415.tar.gz,,clear,0
+exploration-90-d,exploration-discovery90-d,.9,shared-discovery,exploration-discovery90-d-final383.tar.gz,,battle-cap,0
+browser-70-e,browser-discovery70-e,.7,shared-discovery,browser-discovery70-e-final416.tar.gz,,battle-cap,0
+economy-80-d,economy-discovery80-d,.8,shared-discovery,economy-discovery80-d-trip351.tar.gz,,clear,0
+economy-90-d,economy-discovery90-d,.9,shared-discovery,economy-discovery90-d-trip368.tar.gz,,battle-cap,0
+natural-s-final,discovery-frontier-holdout-s,1,shared-discovery+final-objective,discovery-fresh100-discovery-frontier-holdout-s-268-001423.tar.gz,,clear,0
