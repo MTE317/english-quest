@@ -1,0 +1,5925 @@
+[
+  {
+    "archive": "progressive-.7-holdout-e-trip389.tar.gz",
+    "seed": "e",
+    "accuracy": 0.7,
+    "sourceTrip": null,
+    "dependentFork": false,
+    "route": "progressive",
+    "target": "first-regional-12",
+    "exit": "0",
+    "stop": "battle_limit",
+    "full": {
+      "trips": 389,
+      "outcomes": {
+        "clear": 347,
+        "loss": 41,
+        "retreat": 1
+      },
+      "actualWipes": 41,
+      "battles": 1600,
+      "wins": 1559,
+      "questions": 21507,
+      "correct": 15050,
+      "entryLv": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "lastLv": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        63
+      ],
+      "enteredStar": 7,
+      "clearStar": 7,
+      "bossStar": 6,
+      "startGold": 10000,
+      "endGold": 2033505,
+      "medianTownGold": 49870,
+      "minTownGold": 3050,
+      "grossBattleGold": 5975385,
+      "townOperations": {
+        "shop": 1487400,
+        "enhance": 1689340,
+        "habitat": 128300,
+        "sales": 0,
+        "claims": 108700
+      },
+      "paidEffectGold": 326140,
+      "effectCounts": {
+        "rarity": 188,
+        "enchant": 31,
+        "discovery": 49,
+        "precise": 42,
+        "offense": 8
+      },
+      "grossAwardedPartyXp": 498018,
+      "grossAwardedPartyAp": 133824,
+      "gearDrawn": 4551,
+      "gearBanked": 4156,
+      "gearRetention": 0.9132058888156449,
+      "gearDismantled": 4092,
+      "materialSpent": {
+        "adventure_jewel_": 16,
+        "enhancement_stone_": 7456,
+        "equipment_stone_": 42,
+        "imprint_stone_": 31,
+        "star_luck_": 188
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 230,
+        "enhancement_stone_": 1511,
+        "equipment_stone_": 614,
+        "imprint_stone_": 769,
+        "star_luck_": 0
+      },
+      "itemUse": {
+        "potion": 217,
+        "ether": 251,
+        "revive_salts": 69,
+        "hi_potion": 646,
+        "throat_drop": 3,
+        "hi_revive_salts": 180,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "panacea": 13,
+        "x_potion": 213,
+        "antidote": 1,
+        "hi_ether": 149,
+        "mana_m": 4,
+        "vital_m": 2
+      },
+      "discoveredFirst": 4,
+      "discoveredLast": 68,
+      "regionsFirst": 1,
+      "regionsLast": 12
+    },
+    "byStar": {
+      "1": {
+        "firstEntryTrip": 1,
+        "previousBattles": 0,
+        "previousQuestions": 0,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 44,
+        "outcomes": {
+          "clear": 39,
+          "loss": 5
+        },
+        "actualWipes": 5,
+        "battles": 136,
+        "wins": 131,
+        "questions": 1870,
+        "correct": 1314,
+        "entryLv": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "lastLv": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "enteredStar": 1,
+        "clearStar": 2,
+        "bossStar": 1,
+        "startGold": 10000,
+        "endGold": 10410,
+        "medianTownGold": 5470.0,
+        "minTownGold": 3270,
+        "grossBattleGold": 65780,
+        "townOperations": {
+          "shop": 43650,
+          "enhance": 16180,
+          "habitat": 2200,
+          "sales": 0,
+          "claims": 2100
+        },
+        "paidEffectGold": 3810,
+        "effectCounts": {
+          "rarity": 20,
+          "enchant": 9,
+          "discovery": 5
+        },
+        "grossAwardedPartyXp": 24036,
+        "grossAwardedPartyAp": 11460,
+        "gearDrawn": 360,
+        "gearBanked": 335,
+        "gearRetention": 0.9305555555555556,
+        "gearDismantled": 285,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 438,
+          "equipment_stone_": 0,
+          "imprint_stone_": 9,
+          "star_luck_": 20
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 23,
+          "enhancement_stone_": 0,
+          "equipment_stone_": 71,
+          "imprint_stone_": 80,
+          "star_luck_": 1
+        },
+        "itemUse": {
+          "potion": 88,
+          "ether": 32,
+          "revive_salts": 29
+        },
+        "discoveredFirst": 4,
+        "discoveredLast": 14,
+        "regionsFirst": 1,
+        "regionsLast": 4
+      },
+      "2": {
+        "firstEntryTrip": 44,
+        "previousBattles": 133,
+        "previousQuestions": 1817,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 45,
+        "outcomes": {
+          "clear": 39,
+          "loss": 6
+        },
+        "actualWipes": 6,
+        "battles": 178,
+        "wins": 172,
+        "questions": 2218,
+        "correct": 1574,
+        "entryLv": [
+          13,
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "lastLv": [
+          23,
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "enteredStar": 2,
+        "clearStar": 2,
+        "bossStar": 2,
+        "startGold": 8000,
+        "endGold": 12295,
+        "medianTownGold": 7050,
+        "minTownGold": 3050,
+        "grossBattleGold": 133560,
+        "townOperations": {
+          "shop": 51550,
+          "enhance": 42635,
+          "habitat": 3600,
+          "sales": 0,
+          "claims": 5700
+        },
+        "paidEffectGold": 7580,
+        "effectCounts": {
+          "discovery": 7,
+          "rarity": 24,
+          "precise": 6,
+          "offense": 2
+        },
+        "grossAwardedPartyXp": 34680,
+        "grossAwardedPartyAp": 13992,
+        "gearDrawn": 482,
+        "gearBanked": 421,
+        "gearRetention": 0.8734439834024896,
+        "gearDismantled": 354,
+        "materialSpent": {
+          "adventure_jewel_": 4,
+          "enhancement_stone_": 758,
+          "equipment_stone_": 6,
+          "imprint_stone_": 0,
+          "star_luck_": 24
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 42,
+          "enhancement_stone_": 4,
+          "equipment_stone_": 128,
+          "imprint_stone_": 167,
+          "star_luck_": 1
+        },
+        "itemUse": {
+          "ether": 34,
+          "revive_salts": 38,
+          "potion": 127,
+          "throat_drop": 2
+        },
+        "discoveredFirst": 14,
+        "discoveredLast": 18,
+        "regionsFirst": 4,
+        "regionsLast": 4
+      },
+      "3": {
+        "firstEntryTrip": 60,
+        "previousBattles": 190,
+        "previousQuestions": 2466,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "trips": 46,
+        "outcomes": {
+          "loss": 9,
+          "clear": 36,
+          "retreat": 1
+        },
+        "actualWipes": 9,
+        "battles": 184,
+        "wins": 175,
+        "questions": 2560,
+        "correct": 1765,
+        "entryLv": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "lastLv": [
+          33,
+          33,
+          33,
+          33,
+          33,
+          33
+        ],
+        "enteredStar": 3,
+        "clearStar": 4,
+        "bossStar": 3,
+        "startGold": 12000,
+        "endGold": 12610,
+        "medianTownGold": 11792.5,
+        "minTownGold": 4500,
+        "grossBattleGold": 260865,
+        "townOperations": {
+          "shop": 119600,
+          "enhance": 80795,
+          "habitat": 6500,
+          "sales": 0,
+          "claims": 2900
+        },
+        "paidEffectGold": 15530,
+        "effectCounts": {
+          "offense": 6,
+          "precise": 7,
+          "discovery": 6,
+          "rarity": 16,
+          "enchant": 3
+        },
+        "grossAwardedPartyXp": 87210,
+        "grossAwardedPartyAp": 14418,
+        "gearDrawn": 515,
+        "gearBanked": 415,
+        "gearRetention": 0.8058252427184466,
+        "gearDismantled": 458,
+        "materialSpent": {
+          "adventure_jewel_": 12,
+          "enhancement_stone_": 1093,
+          "equipment_stone_": 7,
+          "imprint_stone_": 3,
+          "star_luck_": 16
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 70,
+          "enhancement_stone_": 1,
+          "equipment_stone_": 200,
+          "imprint_stone_": 246,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "hi_potion": 170,
+          "potion": 2,
+          "revive_salts": 2,
+          "ether": 28,
+          "hi_revive_salts": 2,
+          "numb_remedy": 1,
+          "return_feather": 1
+        },
+        "discoveredFirst": 16,
+        "discoveredLast": 31,
+        "regionsFirst": 4,
+        "regionsLast": 7
+      },
+      "4": {
+        "firstEntryTrip": 114,
+        "previousBattles": 411,
+        "previousQuestions": 5238,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "trips": 51,
+        "outcomes": {
+          "clear": 48,
+          "loss": 3
+        },
+        "actualWipes": 3,
+        "battles": 206,
+        "wins": 203,
+        "questions": 3065,
+        "correct": 2144,
+        "entryLv": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "lastLv": [
+          43,
+          43,
+          43,
+          43,
+          43,
+          43
+        ],
+        "enteredStar": 4,
+        "clearStar": 5,
+        "bossStar": 4,
+        "startGold": 12080,
+        "endGold": 159320,
+        "medianTownGold": 41060,
+        "minTownGold": 11975,
+        "grossBattleGold": 580840,
+        "townOperations": {
+          "shop": 204000,
+          "enhance": 168075,
+          "habitat": 17500,
+          "sales": 0,
+          "claims": 20500
+        },
+        "paidEffectGold": 30070,
+        "effectCounts": {
+          "discovery": 7,
+          "precise": 7,
+          "enchant": 3,
+          "rarity": 23
+        },
+        "grossAwardedPartyXp": 93150,
+        "grossAwardedPartyAp": 20982,
+        "gearDrawn": 594,
+        "gearBanked": 565,
+        "gearRetention": 0.9511784511784511,
+        "gearDismantled": 559,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 1283,
+          "equipment_stone_": 7,
+          "imprint_stone_": 3,
+          "star_luck_": 23
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 93,
+          "enhancement_stone_": 138,
+          "equipment_stone_": 283,
+          "imprint_stone_": 376,
+          "star_luck_": 1
+        },
+        "itemUse": {
+          "hi_potion": 183,
+          "wake_herb": 1,
+          "ether": 66,
+          "hi_revive_salts": 44,
+          "panacea": 1
+        },
+        "discoveredFirst": 27,
+        "discoveredLast": 41,
+        "regionsFirst": 6,
+        "regionsLast": 9
+      },
+      "5": {
+        "firstEntryTrip": 153,
+        "previousBattles": 564,
+        "previousQuestions": 7341,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "trips": 48,
+        "outcomes": {
+          "clear": 40,
+          "loss": 8
+        },
+        "actualWipes": 8,
+        "battles": 195,
+        "wins": 187,
+        "questions": 3546,
+        "correct": 2498,
+        "entryLv": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          38
+        ],
+        "lastLv": [
+          54,
+          54,
+          54,
+          54,
+          54,
+          54
+        ],
+        "enteredStar": 5,
+        "clearStar": 6,
+        "bossStar": 5,
+        "startGold": 59240,
+        "endGold": 147575,
+        "medianTownGold": 81057.5,
+        "minTownGold": 35960,
+        "grossBattleGold": 904530,
+        "townOperations": {
+          "shop": 334400,
+          "enhance": 383045,
+          "habitat": 52000,
+          "sales": 0,
+          "claims": 25500
+        },
+        "paidEffectGold": 75400,
+        "effectCounts": {
+          "discovery": 16,
+          "precise": 10,
+          "enchant": 11,
+          "rarity": 26
+        },
+        "grossAwardedPartyXp": 121752,
+        "grossAwardedPartyAp": 16590,
+        "gearDrawn": 542,
+        "gearBanked": 477,
+        "gearRetention": 0.8800738007380073,
+        "gearDismantled": 482,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 1413,
+          "equipment_stone_": 10,
+          "imprint_stone_": 11,
+          "star_luck_": 26
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 130,
+          "enhancement_stone_": 4,
+          "equipment_stone_": 359,
+          "imprint_stone_": 476,
+          "star_luck_": 3
+        },
+        "itemUse": {
+          "hi_potion": 293,
+          "ether": 85,
+          "hi_revive_salts": 99,
+          "throat_drop": 1,
+          "panacea": 8
+        },
+        "discoveredFirst": 35,
+        "discoveredLast": 59,
+        "regionsFirst": 7,
+        "regionsLast": 12
+      },
+      "6": {
+        "firstEntryTrip": 212,
+        "previousBattles": 808,
+        "previousQuestions": 11512,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "trips": 154,
+        "outcomes": {
+          "clear": 144,
+          "loss": 10
+        },
+        "actualWipes": 10,
+        "battles": 697,
+        "wins": 687,
+        "questions": 8182,
+        "correct": 5707,
+        "entryLv": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "lastLv": [
+          63,
+          63,
+          63,
+          63,
+          63,
+          63
+        ],
+        "enteredStar": 6,
+        "clearStar": 7,
+        "bossStar": 6,
+        "startGold": 58070,
+        "endGold": 2033505,
+        "medianTownGold": 525422.5,
+        "minTownGold": 4695,
+        "grossBattleGold": 3992390,
+        "townOperations": {
+          "shop": 719800,
+          "enhance": 970905,
+          "habitat": 46500,
+          "sales": 0,
+          "claims": 52000
+        },
+        "paidEffectGold": 188200,
+        "effectCounts": {
+          "discovery": 7,
+          "precise": 11,
+          "rarity": 79,
+          "enchant": 5
+        },
+        "grossAwardedPartyXp": 127554,
+        "grossAwardedPartyAp": 56094,
+        "gearDrawn": 2045,
+        "gearBanked": 1930,
+        "gearRetention": 0.9437652811735942,
+        "gearDismantled": 1932,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 2277,
+          "equipment_stone_": 11,
+          "imprint_stone_": 5,
+          "star_luck_": 79
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 230,
+          "enhancement_stone_": 1511,
+          "equipment_stone_": 614,
+          "imprint_stone_": 769,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "x_potion": 207,
+          "hi_revive_salts": 35,
+          "ether": 6,
+          "antidote": 1,
+          "hi_ether": 149,
+          "panacea": 4,
+          "mana_m": 4,
+          "vital_m": 2
+        },
+        "discoveredFirst": 56,
+        "discoveredLast": 68,
+        "regionsFirst": 11,
+        "regionsLast": 12
+      },
+      "7": {
+        "firstEntryTrip": 252,
+        "previousBattles": 977,
+        "previousQuestions": 14333,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "trips": 1,
+        "outcomes": {
+          "clear": 1
+        },
+        "actualWipes": 0,
+        "battles": 4,
+        "wins": 4,
+        "questions": 66,
+        "correct": 48,
+        "entryLv": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "lastLv": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "enteredStar": 7,
+        "clearStar": 7,
+        "bossStar": 6,
+        "startGold": 75990,
+        "endGold": 65755,
+        "medianTownGold": 65755,
+        "minTownGold": 65755,
+        "grossBattleGold": 37420,
+        "townOperations": {
+          "shop": 14400,
+          "enhance": 27705,
+          "habitat": 0,
+          "sales": 0,
+          "claims": 0
+        },
+        "paidEffectGold": 5550,
+        "effectCounts": {
+          "discovery": 1,
+          "precise": 1
+        },
+        "grossAwardedPartyXp": 9636,
+        "grossAwardedPartyAp": 288,
+        "gearDrawn": 13,
+        "gearBanked": 13,
+        "gearRetention": 1.0,
+        "gearDismantled": 22,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 194,
+          "equipment_stone_": 1,
+          "imprint_stone_": 0,
+          "star_luck_": 0
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 137,
+          "enhancement_stone_": 3,
+          "equipment_stone_": 391,
+          "imprint_stone_": 514,
+          "star_luck_": 11
+        },
+        "itemUse": {
+          "x_potion": 6
+        },
+        "discoveredFirst": 68,
+        "discoveredLast": 68,
+        "regionsFirst": 12,
+        "regionsLast": 12
+      }
+    },
+    "last60": {
+      "trips": 60,
+      "outcomes": {
+        "clear": 60
+      },
+      "actualWipes": 0,
+      "battles": 270,
+      "wins": 270,
+      "questions": 2919,
+      "correct": 2013,
+      "entryLv": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        63
+      ],
+      "lastLv": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        63
+      ],
+      "enteredStar": 6,
+      "clearStar": 7,
+      "bossStar": 6,
+      "startGold": 865135,
+      "endGold": 2033505,
+      "medianTownGold": 1456147.5,
+      "minTownGold": 882830,
+      "grossBattleGold": 1566490,
+      "townOperations": {
+        "shop": 166600,
+        "enhance": 180220,
+        "habitat": 0,
+        "sales": 0,
+        "claims": 0
+      },
+      "paidEffectGold": 51300,
+      "effectCounts": {
+        "rarity": 27
+      },
+      "grossAwardedPartyXp": 1350,
+      "grossAwardedPartyAp": 21492,
+      "gearDrawn": 803,
+      "gearBanked": 803,
+      "gearRetention": 1.0,
+      "gearDismantled": 802,
+      "materialSpent": {
+        "adventure_jewel_": 0,
+        "enhancement_stone_": 328,
+        "equipment_stone_": 0,
+        "imprint_stone_": 0,
+        "star_luck_": 27
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 230,
+        "enhancement_stone_": 1511,
+        "equipment_stone_": 614,
+        "imprint_stone_": 769,
+        "star_luck_": 0
+      },
+      "itemUse": {
+        "x_potion": 52,
+        "hi_ether": 41,
+        "hi_revive_salts": 1
+      },
+      "discoveredFirst": 68,
+      "discoveredLast": 68,
+      "regionsFirst": 12,
+      "regionsLast": 12
+    }
+  },
+  {
+    "archive": "progressive-1-holdout-f-trip387.tar.gz",
+    "seed": "f",
+    "accuracy": 1,
+    "sourceTrip": null,
+    "dependentFork": false,
+    "route": "progressive",
+    "target": "first-regional-12",
+    "exit": "0",
+    "stop": "battle_limit",
+    "full": {
+      "trips": 387,
+      "outcomes": {
+        "clear": 371,
+        "loss": 15,
+        "retreat": 1
+      },
+      "actualWipes": 15,
+      "battles": 1602,
+      "wins": 1587,
+      "questions": 16713,
+      "correct": 16713,
+      "entryLv": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "lastLv": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        63
+      ],
+      "enteredStar": 7,
+      "clearStar": 7,
+      "bossStar": 6,
+      "startGold": 10000,
+      "endGold": 2530875,
+      "medianTownGold": 252210,
+      "minTownGold": 5625,
+      "grossBattleGold": 6259330,
+      "townOperations": {
+        "shop": 1157100,
+        "enhance": 2033135,
+        "habitat": 158800,
+        "sales": 0,
+        "claims": 108900
+      },
+      "paidEffectGold": 358030,
+      "effectCounts": {
+        "enchant": 54,
+        "rarity": 209,
+        "discovery": 48,
+        "precise": 23,
+        "offense": 4
+      },
+      "grossAwardedPartyXp": 497058,
+      "grossAwardedPartyAp": 139116,
+      "gearDrawn": 4679,
+      "gearBanked": 4519,
+      "gearRetention": 0.9658046591151955,
+      "gearDismantled": 4462,
+      "materialSpent": {
+        "adventure_jewel_": 9,
+        "enhancement_stone_": 8491,
+        "equipment_stone_": 23,
+        "imprint_stone_": 54,
+        "star_luck_": 209
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 264,
+        "enhancement_stone_": 1699,
+        "equipment_stone_": 647,
+        "imprint_stone_": 816,
+        "star_luck_": 0
+      },
+      "itemUse": {
+        "ether": 185,
+        "potion": 115,
+        "revive_salts": 48,
+        "hi_potion": 552,
+        "return_feather": 1,
+        "hi_revive_salts": 187,
+        "wake_herb": 1,
+        "panacea": 14,
+        "numb_remedy": 1,
+        "throat_drop": 1,
+        "x_potion": 156,
+        "antidote": 1,
+        "hi_ether": 89,
+        "vital_m": 2
+      },
+      "discoveredFirst": 4,
+      "discoveredLast": 75,
+      "regionsFirst": 1,
+      "regionsLast": 14
+    },
+    "byStar": {
+      "1": {
+        "firstEntryTrip": 1,
+        "previousBattles": 0,
+        "previousQuestions": 0,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 43,
+        "outcomes": {
+          "clear": 41,
+          "loss": 2
+        },
+        "actualWipes": 2,
+        "battles": 131,
+        "wins": 129,
+        "questions": 1272,
+        "correct": 1272,
+        "entryLv": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "lastLv": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "enteredStar": 1,
+        "clearStar": 2,
+        "bossStar": 1,
+        "startGold": 10000,
+        "endGold": 22570,
+        "medianTownGold": 9625,
+        "minTownGold": 5625,
+        "grossBattleGold": 61950,
+        "townOperations": {
+          "shop": 29550,
+          "enhance": 16865,
+          "habitat": 2200,
+          "sales": 0,
+          "claims": 2100
+        },
+        "paidEffectGold": 3090,
+        "effectCounts": {
+          "enchant": 7,
+          "rarity": 16,
+          "discovery": 3,
+          "precise": 1
+        },
+        "grossAwardedPartyXp": 23238,
+        "grossAwardedPartyAp": 11562,
+        "gearDrawn": 352,
+        "gearBanked": 343,
+        "gearRetention": 0.9744318181818182,
+        "gearDismantled": 296,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 452,
+          "equipment_stone_": 1,
+          "imprint_stone_": 7,
+          "star_luck_": 16
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 28,
+          "enhancement_stone_": 0,
+          "equipment_stone_": 67,
+          "imprint_stone_": 78,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "ether": 19,
+          "potion": 57,
+          "revive_salts": 23
+        },
+        "discoveredFirst": 4,
+        "discoveredLast": 14,
+        "regionsFirst": 1,
+        "regionsLast": 4
+      },
+      "2": {
+        "firstEntryTrip": 32,
+        "previousBattles": 95,
+        "previousQuestions": 823,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 23,
+        "outcomes": {
+          "clear": 18,
+          "loss": 5
+        },
+        "actualWipes": 5,
+        "battles": 93,
+        "wins": 88,
+        "questions": 1000,
+        "correct": 1000,
+        "entryLv": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "lastLv": [
+          22,
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "enteredStar": 2,
+        "clearStar": 2,
+        "bossStar": 2,
+        "startGold": 15735,
+        "endGold": 12875,
+        "medianTownGold": 23290,
+        "minTownGold": 11465,
+        "grossBattleGold": 72730,
+        "townOperations": {
+          "shop": 26850,
+          "enhance": 18005,
+          "habitat": 3600,
+          "sales": 0,
+          "claims": 2400
+        },
+        "paidEffectGold": 4570,
+        "effectCounts": {
+          "discovery": 5,
+          "precise": 5,
+          "enchant": 10,
+          "rarity": 5,
+          "offense": 1
+        },
+        "grossAwardedPartyXp": 25278,
+        "grossAwardedPartyAp": 7392,
+        "gearDrawn": 262,
+        "gearBanked": 196,
+        "gearRetention": 0.7480916030534351,
+        "gearDismantled": 164,
+        "materialSpent": {
+          "adventure_jewel_": 2,
+          "enhancement_stone_": 389,
+          "equipment_stone_": 5,
+          "imprint_stone_": 10,
+          "star_luck_": 5
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 35,
+          "enhancement_stone_": 2,
+          "equipment_stone_": 97,
+          "imprint_stone_": 109,
+          "star_luck_": 3
+        },
+        "itemUse": {
+          "ether": 21,
+          "potion": 57,
+          "revive_salts": 23,
+          "hi_potion": 3
+        },
+        "discoveredFirst": 14,
+        "discoveredLast": 18,
+        "regionsFirst": 4,
+        "regionsLast": 4
+      },
+      "3": {
+        "firstEntryTrip": 58,
+        "previousBattles": 182,
+        "previousQuestions": 1764,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "trips": 48,
+        "outcomes": {
+          "loss": 4,
+          "retreat": 1,
+          "clear": 43
+        },
+        "actualWipes": 4,
+        "battles": 195,
+        "wins": 191,
+        "questions": 2241,
+        "correct": 2241,
+        "entryLv": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "lastLv": [
+          33,
+          33,
+          33,
+          33,
+          33,
+          33
+        ],
+        "enteredStar": 3,
+        "clearStar": 4,
+        "bossStar": 3,
+        "startGold": 28525,
+        "endGold": 49710,
+        "medianTownGold": 29507.5,
+        "minTownGold": 8320,
+        "grossBattleGold": 302620,
+        "townOperations": {
+          "shop": 160000,
+          "enhance": 88580,
+          "habitat": 11000,
+          "sales": 0,
+          "claims": 10900
+        },
+        "paidEffectGold": 19110,
+        "effectCounts": {
+          "precise": 7,
+          "offense": 2,
+          "discovery": 7,
+          "rarity": 21,
+          "enchant": 11
+        },
+        "grossAwardedPartyXp": 95190,
+        "grossAwardedPartyAp": 16170,
+        "gearDrawn": 564,
+        "gearBanked": 528,
+        "gearRetention": 0.9361702127659575,
+        "gearDismantled": 525,
+        "materialSpent": {
+          "adventure_jewel_": 4,
+          "enhancement_stone_": 1045,
+          "equipment_stone_": 7,
+          "imprint_stone_": 11,
+          "star_luck_": 21
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 68,
+          "enhancement_stone_": 46,
+          "equipment_stone_": 180,
+          "imprint_stone_": 201,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "hi_potion": 144,
+          "ether": 32,
+          "return_feather": 1,
+          "potion": 1,
+          "revive_salts": 2,
+          "hi_revive_salts": 33,
+          "wake_herb": 1,
+          "panacea": 2,
+          "numb_remedy": 1
+        },
+        "discoveredFirst": 16,
+        "discoveredLast": 32,
+        "regionsFirst": 4,
+        "regionsLast": 8
+      },
+      "4": {
+        "firstEntryTrip": 95,
+        "previousBattles": 347,
+        "previousQuestions": 3472,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "trips": 69,
+        "outcomes": {
+          "clear": 69
+        },
+        "actualWipes": 0,
+        "battles": 280,
+        "wins": 280,
+        "questions": 3090,
+        "correct": 3090,
+        "entryLv": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "lastLv": [
+          43,
+          43,
+          43,
+          43,
+          43,
+          43
+        ],
+        "enteredStar": 4,
+        "clearStar": 5,
+        "bossStar": 4,
+        "startGold": 35325,
+        "endGold": 352600,
+        "medianTownGold": 121400,
+        "minTownGold": 46605,
+        "grossBattleGold": 770450,
+        "townOperations": {
+          "shop": 199600,
+          "enhance": 183130,
+          "habitat": 19500,
+          "sales": 0,
+          "claims": 4500
+        },
+        "paidEffectGold": 42240,
+        "effectCounts": {
+          "discovery": 8,
+          "precise": 4,
+          "enchant": 10,
+          "rarity": 36
+        },
+        "grossAwardedPartyXp": 97602,
+        "grossAwardedPartyAp": 28578,
+        "gearDrawn": 829,
+        "gearBanked": 829,
+        "gearRetention": 1.0,
+        "gearDismantled": 831,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 1340,
+          "equipment_stone_": 4,
+          "imprint_stone_": 10,
+          "star_luck_": 36
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 112,
+          "enhancement_stone_": 486,
+          "equipment_stone_": 295,
+          "imprint_stone_": 347,
+          "star_luck_": 2
+        },
+        "itemUse": {
+          "hi_revive_salts": 54,
+          "hi_potion": 193,
+          "panacea": 3,
+          "ether": 53
+        },
+        "discoveredFirst": 28,
+        "discoveredLast": 45,
+        "regionsFirst": 7,
+        "regionsLast": 10
+      },
+      "5": {
+        "firstEntryTrip": 132,
+        "previousBattles": 487,
+        "previousQuestions": 5093,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "trips": 51,
+        "outcomes": {
+          "clear": 50,
+          "loss": 1
+        },
+        "actualWipes": 1,
+        "battles": 209,
+        "wins": 208,
+        "questions": 2861,
+        "correct": 2861,
+        "entryLv": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          38
+        ],
+        "lastLv": [
+          54,
+          54,
+          54,
+          54,
+          54,
+          54
+        ],
+        "enteredStar": 5,
+        "clearStar": 6,
+        "bossStar": 5,
+        "startGold": 114640,
+        "endGold": 351070,
+        "medianTownGold": 258060,
+        "minTownGold": 98330,
+        "grossBattleGold": 951300,
+        "townOperations": {
+          "shop": 227300,
+          "enhance": 562950,
+          "habitat": 62000,
+          "sales": 0,
+          "claims": 14500
+        },
+        "paidEffectGold": 72450,
+        "effectCounts": {
+          "discovery": 15,
+          "enchant": 6,
+          "precise": 3,
+          "rarity": 36
+        },
+        "grossAwardedPartyXp": 120258,
+        "grossAwardedPartyAp": 19290,
+        "gearDrawn": 614,
+        "gearBanked": 604,
+        "gearRetention": 0.9837133550488599,
+        "gearDismantled": 603,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 2217,
+          "equipment_stone_": 3,
+          "imprint_stone_": 6,
+          "star_luck_": 36
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 147,
+          "enhancement_stone_": 5,
+          "equipment_stone_": 391,
+          "imprint_stone_": 474,
+          "star_luck_": 1
+        },
+        "itemUse": {
+          "hi_potion": 208,
+          "ether": 58,
+          "panacea": 4,
+          "hi_revive_salts": 65,
+          "throat_drop": 1,
+          "x_potion": 4,
+          "hi_ether": 1
+        },
+        "discoveredFirst": 39,
+        "discoveredLast": 62,
+        "regionsFirst": 8,
+        "regionsLast": 13
+      },
+      "6": {
+        "firstEntryTrip": 204,
+        "previousBattles": 785,
+        "previousQuestions": 8584,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "trips": 152,
+        "outcomes": {
+          "clear": 149,
+          "loss": 3
+        },
+        "actualWipes": 3,
+        "battles": 690,
+        "wins": 687,
+        "questions": 6201,
+        "correct": 6201,
+        "entryLv": [
+          49,
+          49,
+          49,
+          49,
+          49,
+          49
+        ],
+        "lastLv": [
+          63,
+          63,
+          63,
+          63,
+          63,
+          63
+        ],
+        "enteredStar": 6,
+        "clearStar": 7,
+        "bossStar": 6,
+        "startGold": 260370,
+        "endGold": 2530875,
+        "medianTownGold": 995765.0,
+        "minTownGold": 214460,
+        "grossBattleGold": 4063130,
+        "townOperations": {
+          "shop": 509000,
+          "enhance": 1120975,
+          "habitat": 52000,
+          "sales": 0,
+          "claims": 69000
+        },
+        "paidEffectGold": 208200,
+        "effectCounts": {
+          "discovery": 9,
+          "rarity": 95,
+          "precise": 2,
+          "enchant": 10
+        },
+        "grossAwardedPartyXp": 126252,
+        "grossAwardedPartyAp": 55836,
+        "gearDrawn": 2047,
+        "gearBanked": 2008,
+        "gearRetention": 0.9809477283829995,
+        "gearDismantled": 2010,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 2766,
+          "equipment_stone_": 2,
+          "imprint_stone_": 10,
+          "star_luck_": 95
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 264,
+          "enhancement_stone_": 1699,
+          "equipment_stone_": 647,
+          "imprint_stone_": 816,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "panacea": 5,
+          "x_potion": 146,
+          "antidote": 1,
+          "hi_ether": 87,
+          "hi_revive_salts": 34,
+          "hi_potion": 4,
+          "ether": 2,
+          "vital_m": 2
+        },
+        "discoveredFirst": 56,
+        "discoveredLast": 75,
+        "regionsFirst": 10,
+        "regionsLast": 14
+      },
+      "7": {
+        "firstEntryTrip": 257,
+        "previousBattles": 1009,
+        "previousQuestions": 11504,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "trips": 1,
+        "outcomes": {
+          "clear": 1
+        },
+        "actualWipes": 0,
+        "battles": 4,
+        "wins": 4,
+        "questions": 48,
+        "correct": 48,
+        "entryLv": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "lastLv": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "enteredStar": 7,
+        "clearStar": 7,
+        "bossStar": 6,
+        "startGold": 392605,
+        "endGold": 370955,
+        "medianTownGold": 370955,
+        "minTownGold": 370955,
+        "grossBattleGold": 37150,
+        "townOperations": {
+          "shop": 4800,
+          "enhance": 42630,
+          "habitat": 8500,
+          "sales": 0,
+          "claims": 5500
+        },
+        "paidEffectGold": 8370,
+        "effectCounts": {
+          "discovery": 1,
+          "offense": 1,
+          "precise": 1
+        },
+        "grossAwardedPartyXp": 9240,
+        "grossAwardedPartyAp": 288,
+        "gearDrawn": 11,
+        "gearBanked": 11,
+        "gearRetention": 1.0,
+        "gearDismantled": 33,
+        "materialSpent": {
+          "adventure_jewel_": 3,
+          "enhancement_stone_": 282,
+          "equipment_stone_": 1,
+          "imprint_stone_": 0,
+          "star_luck_": 0
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 161,
+          "enhancement_stone_": 6,
+          "equipment_stone_": 435,
+          "imprint_stone_": 537,
+          "star_luck_": 13
+        },
+        "itemUse": {
+          "hi_revive_salts": 1,
+          "x_potion": 6,
+          "hi_ether": 1
+        },
+        "discoveredFirst": 75,
+        "discoveredLast": 75,
+        "regionsFirst": 14,
+        "regionsLast": 14
+      }
+    },
+    "last60": {
+      "trips": 60,
+      "outcomes": {
+        "clear": 60
+      },
+      "actualWipes": 0,
+      "battles": 270,
+      "wins": 270,
+      "questions": 2267,
+      "correct": 2267,
+      "entryLv": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        63
+      ],
+      "lastLv": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        63
+      ],
+      "enteredStar": 6,
+      "clearStar": 7,
+      "bossStar": 6,
+      "startGold": 1302800,
+      "endGold": 2530875,
+      "medianTownGold": 1934315.0,
+      "minTownGold": 1321335,
+      "grossBattleGold": 1580090,
+      "townOperations": {
+        "shop": 115400,
+        "enhance": 164415,
+        "habitat": 0,
+        "sales": 0,
+        "claims": 0
+      },
+      "paidEffectGold": 72200,
+      "effectCounts": {
+        "rarity": 38
+      },
+      "grossAwardedPartyXp": 996,
+      "grossAwardedPartyAp": 22032,
+      "gearDrawn": 803,
+      "gearBanked": 803,
+      "gearRetention": 1.0,
+      "gearDismantled": 806,
+      "materialSpent": {
+        "adventure_jewel_": 0,
+        "enhancement_stone_": 356,
+        "equipment_stone_": 0,
+        "imprint_stone_": 0,
+        "star_luck_": 38
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 264,
+        "enhancement_stone_": 1699,
+        "equipment_stone_": 647,
+        "imprint_stone_": 816,
+        "star_luck_": 0
+      },
+      "itemUse": {
+        "x_potion": 35,
+        "hi_ether": 30,
+        "hi_revive_salts": 2
+      },
+      "discoveredFirst": 75,
+      "discoveredLast": 75,
+      "regionsFirst": 14,
+      "regionsLast": 14
+    }
+  },
+  {
+    "archive": "economy-frontier80-a-trip318.tar.gz",
+    "seed": "economy-frontier80-a",
+    "accuracy": 0.8,
+    "sourceTrip": null,
+    "dependentFork": false,
+    "route": "frontier",
+    "target": "first-regional-12",
+    "exit": "130",
+    "stop": "intentional_stalled_cutoff",
+    "full": {
+      "trips": 318,
+      "outcomes": {
+        "clear": 208,
+        "loss": 109,
+        "retreat": 1
+      },
+      "actualWipes": 109,
+      "battles": 1296,
+      "wins": 1187,
+      "questions": 17979,
+      "correct": 14335,
+      "entryLv": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "lastLv": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "enteredStar": 9,
+      "clearStar": 9,
+      "bossStar": 9,
+      "startGold": 10000,
+      "endGold": 4323810,
+      "medianTownGold": 21167.5,
+      "minTownGold": 830,
+      "grossBattleGold": 15125400,
+      "townOperations": {
+        "shop": 4004200,
+        "enhance": 4691965,
+        "habitat": 56800,
+        "sales": 3760,
+        "claims": 139700
+      },
+      "paidEffectGold": 811360,
+      "effectCounts": {
+        "discovery": 58,
+        "enchant": 36,
+        "rarity": 131,
+        "precise": 19,
+        "offense": 4
+      },
+      "grossAwardedPartyXp": 1070562,
+      "grossAwardedPartyAp": 97932,
+      "gearDrawn": 3481,
+      "gearBanked": 2651,
+      "gearRetention": 0.7615627693191611,
+      "gearDismantled": 2562,
+      "materialSpent": {
+        "adventure_jewel_": 8,
+        "enhancement_stone_": 4851,
+        "equipment_stone_": 19,
+        "imprint_stone_": 36,
+        "star_luck_": 131
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 168,
+        "enhancement_stone_": 855,
+        "equipment_stone_": 378,
+        "imprint_stone_": 495,
+        "star_luck_": 0
+      },
+      "itemUse": {
+        "potion": 120,
+        "ether": 48,
+        "revive_salts": 22,
+        "numb_remedy": 2,
+        "hi_potion": 209,
+        "return_feather": 1,
+        "wake_herb": 1,
+        "hi_revive_salts": 75,
+        "x_potion": 256,
+        "hi_ether": 26,
+        "mana_m": 2,
+        "vital_m": 2,
+        "elixir": 365,
+        "life_drop": 216,
+        "x_ether": 88
+      },
+      "discoveredFirst": 4,
+      "discoveredLast": 40,
+      "regionsFirst": 1,
+      "regionsLast": 7
+    },
+    "byStar": {
+      "1": {
+        "firstEntryTrip": 1,
+        "previousBattles": 0,
+        "previousQuestions": 0,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 24,
+        "outcomes": {
+          "clear": 16,
+          "loss": 8
+        },
+        "actualWipes": 8,
+        "battles": 72,
+        "wins": 64,
+        "questions": 719,
+        "correct": 570,
+        "entryLv": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "lastLv": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "enteredStar": 1,
+        "clearStar": 1,
+        "bossStar": 0,
+        "startGold": 10000,
+        "endGold": 5040,
+        "medianTownGold": 2992.5,
+        "minTownGold": 1400,
+        "grossBattleGold": 29000,
+        "townOperations": {
+          "shop": 17100,
+          "enhance": 3985,
+          "habitat": 1500,
+          "sales": 0,
+          "claims": 600
+        },
+        "paidEffectGold": 1030,
+        "effectCounts": {
+          "discovery": 5,
+          "enchant": 4,
+          "rarity": 1,
+          "precise": 1
+        },
+        "grossAwardedPartyXp": 6732,
+        "grossAwardedPartyAp": 4884,
+        "gearDrawn": 199,
+        "gearBanked": 157,
+        "gearRetention": 0.7889447236180904,
+        "gearDismantled": 77,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 88,
+          "equipment_stone_": 1,
+          "imprint_stone_": 4,
+          "star_luck_": 1
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 11,
+          "enhancement_stone_": 1,
+          "equipment_stone_": 28,
+          "imprint_stone_": 25,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "potion": 43,
+          "ether": 7,
+          "revive_salts": 9
+        },
+        "discoveredFirst": 4,
+        "discoveredLast": 11,
+        "regionsFirst": 1,
+        "regionsLast": 4
+      },
+      "2": {
+        "firstEntryTrip": 11,
+        "previousBattles": 29,
+        "previousQuestions": 328,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 26,
+        "outcomes": {
+          "loss": 13,
+          "clear": 13
+        },
+        "actualWipes": 13,
+        "battles": 90,
+        "wins": 77,
+        "questions": 1166,
+        "correct": 939,
+        "entryLv": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "lastLv": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "enteredStar": 2,
+        "clearStar": 2,
+        "bossStar": 0,
+        "startGold": 3270,
+        "endGold": 5590,
+        "medianTownGold": 2907.5,
+        "minTownGold": 830,
+        "grossBattleGold": 54590,
+        "townOperations": {
+          "shop": 18600,
+          "enhance": 10325,
+          "habitat": 1200,
+          "sales": 160,
+          "claims": 0
+        },
+        "paidEffectGold": 3730,
+        "effectCounts": {
+          "discovery": 12,
+          "enchant": 8,
+          "offense": 2,
+          "rarity": 2,
+          "precise": 1
+        },
+        "grossAwardedPartyXp": 31614,
+        "grossAwardedPartyAp": 5412,
+        "gearDrawn": 232,
+        "gearBanked": 144,
+        "gearRetention": 0.6206896551724138,
+        "gearDismantled": 123,
+        "materialSpent": {
+          "adventure_jewel_": 4,
+          "enhancement_stone_": 181,
+          "equipment_stone_": 1,
+          "imprint_stone_": 8,
+          "star_luck_": 2
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 21,
+          "enhancement_stone_": 0,
+          "equipment_stone_": 47,
+          "imprint_stone_": 49,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "revive_salts": 11,
+          "potion": 67,
+          "ether": 10,
+          "numb_remedy": 1
+        },
+        "discoveredFirst": 7,
+        "discoveredLast": 16,
+        "regionsFirst": 3,
+        "regionsLast": 4
+      },
+      "3": {
+        "firstEntryTrip": 46,
+        "previousBattles": 144,
+        "previousQuestions": 1731,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          2,
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "trips": 29,
+        "outcomes": {
+          "loss": 9,
+          "clear": 19,
+          "retreat": 1
+        },
+        "actualWipes": 9,
+        "battles": 103,
+        "wins": 94,
+        "questions": 1420,
+        "correct": 1151,
+        "entryLv": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "lastLv": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
+        ],
+        "enteredStar": 3,
+        "clearStar": 4,
+        "bossStar": 3,
+        "startGold": 3655,
+        "endGold": 8975,
+        "medianTownGold": 7755,
+        "minTownGold": 1475,
+        "grossBattleGold": 145050,
+        "townOperations": {
+          "shop": 38400,
+          "enhance": 29245,
+          "habitat": 2100,
+          "sales": 0,
+          "claims": 1100
+        },
+        "paidEffectGold": 7360,
+        "effectCounts": {
+          "offense": 2,
+          "discovery": 9,
+          "precise": 3,
+          "rarity": 7
+        },
+        "grossAwardedPartyXp": 64914,
+        "grossAwardedPartyAp": 6624,
+        "gearDrawn": 276,
+        "gearBanked": 216,
+        "gearRetention": 0.782608695652174,
+        "gearDismantled": 199,
+        "materialSpent": {
+          "adventure_jewel_": 4,
+          "enhancement_stone_": 403,
+          "equipment_stone_": 3,
+          "imprint_stone_": 0,
+          "star_luck_": 7
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 42,
+          "enhancement_stone_": 1,
+          "equipment_stone_": 86,
+          "imprint_stone_": 116,
+          "star_luck_": 6
+        },
+        "itemUse": {
+          "potion": 10,
+          "revive_salts": 2,
+          "hi_potion": 50,
+          "ether": 10,
+          "return_feather": 1
+        },
+        "discoveredFirst": 16,
+        "discoveredLast": 30,
+        "regionsFirst": 4,
+        "regionsLast": 6
+      },
+      "4": {
+        "firstEntryTrip": 69,
+        "previousBattles": 226,
+        "previousQuestions": 2663,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "trips": 37,
+        "outcomes": {
+          "loss": 32,
+          "clear": 5
+        },
+        "actualWipes": 32,
+        "battles": 125,
+        "wins": 93,
+        "questions": 1833,
+        "correct": 1436,
+        "entryLv": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "lastLv": [
+          42,
+          42,
+          42,
+          42,
+          42,
+          42
+        ],
+        "enteredStar": 4,
+        "clearStar": 5,
+        "bossStar": 3,
+        "startGold": 11590,
+        "endGold": 10675,
+        "medianTownGold": 2420,
+        "minTownGold": 1450,
+        "grossBattleGold": 220610,
+        "townOperations": {
+          "shop": 36600,
+          "enhance": 20385,
+          "habitat": 0,
+          "sales": 1025,
+          "claims": 0
+        },
+        "paidEffectGold": 9690,
+        "effectCounts": {
+          "discovery": 13,
+          "precise": 4
+        },
+        "grossAwardedPartyXp": 85890,
+        "grossAwardedPartyAp": 6324,
+        "gearDrawn": 269,
+        "gearBanked": 58,
+        "gearRetention": 0.21561338289962825,
+        "gearDismantled": 95,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 251,
+          "equipment_stone_": 4,
+          "imprint_stone_": 0,
+          "star_luck_": 0
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 47,
+          "enhancement_stone_": 5,
+          "equipment_stone_": 92,
+          "imprint_stone_": 127,
+          "star_luck_": 6
+        },
+        "itemUse": {
+          "hi_potion": 62,
+          "numb_remedy": 1
+        },
+        "discoveredFirst": 22,
+        "discoveredLast": 30,
+        "regionsFirst": 5,
+        "regionsLast": 6
+      },
+      "5": {
+        "firstEntryTrip": 116,
+        "previousBattles": 386,
+        "previousQuestions": 5113,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          3,
+          3,
+          4,
+          4,
+          4,
+          4
+        ],
+        "trips": 33,
+        "outcomes": {
+          "loss": 20,
+          "clear": 13
+        },
+        "actualWipes": 20,
+        "battles": 126,
+        "wins": 106,
+        "questions": 1595,
+        "correct": 1265,
+        "entryLv": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
+        ],
+        "lastLv": [
+          51,
+          51,
+          51,
+          51,
+          51,
+          51
+        ],
+        "enteredStar": 5,
+        "clearStar": 6,
+        "bossStar": 5,
+        "startGold": 14305,
+        "endGold": 31755,
+        "medianTownGold": 11075,
+        "minTownGold": 1430,
+        "grossBattleGold": 430530,
+        "townOperations": {
+          "shop": 74000,
+          "enhance": 108085,
+          "habitat": 0,
+          "sales": 2575,
+          "claims": 0
+        },
+        "paidEffectGold": 18850,
+        "effectCounts": {
+          "discovery": 11,
+          "precise": 3,
+          "enchant": 3,
+          "rarity": 2
+        },
+        "grossAwardedPartyXp": 100380,
+        "grossAwardedPartyAp": 8172,
+        "gearDrawn": 331,
+        "gearBanked": 173,
+        "gearRetention": 0.5226586102719033,
+        "gearDismantled": 160,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 401,
+          "equipment_stone_": 3,
+          "imprint_stone_": 3,
+          "star_luck_": 2
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 58,
+          "enhancement_stone_": 2,
+          "equipment_stone_": 112,
+          "imprint_stone_": 167,
+          "star_luck_": 8
+        },
+        "itemUse": {
+          "hi_potion": 94,
+          "wake_herb": 1,
+          "ether": 15,
+          "hi_revive_salts": 5
+        },
+        "discoveredFirst": 30,
+        "discoveredLast": 37,
+        "regionsFirst": 6,
+        "regionsLast": 7
+      },
+      "6": {
+        "firstEntryTrip": 143,
+        "previousBattles": 487,
+        "previousQuestions": 6323,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "trips": 24,
+        "outcomes": {
+          "loss": 9,
+          "clear": 15
+        },
+        "actualWipes": 9,
+        "battles": 106,
+        "wins": 97,
+        "questions": 1428,
+        "correct": 1150,
+        "entryLv": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "lastLv": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          65
+        ],
+        "enteredStar": 6,
+        "clearStar": 7,
+        "bossStar": 5,
+        "startGold": 22545,
+        "endGold": 36150,
+        "medianTownGold": 28465.0,
+        "minTownGold": 4425,
+        "grossBattleGold": 558770,
+        "townOperations": {
+          "shop": 118000,
+          "enhance": 184380,
+          "habitat": 0,
+          "sales": 0,
+          "claims": 0
+        },
+        "paidEffectGold": 29550,
+        "effectCounts": {
+          "discovery": 4,
+          "precise": 4,
+          "rarity": 8,
+          "enchant": 1
+        },
+        "grossAwardedPartyXp": 120132,
+        "grossAwardedPartyAp": 7668,
+        "gearDrawn": 297,
+        "gearBanked": 196,
+        "gearRetention": 0.6599326599326599,
+        "gearDismantled": 180,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 433,
+          "equipment_stone_": 4,
+          "imprint_stone_": 1,
+          "star_luck_": 8
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 68,
+          "enhancement_stone_": 6,
+          "equipment_stone_": 151,
+          "imprint_stone_": 218,
+          "star_luck_": 11
+        },
+        "itemUse": {
+          "hi_revive_salts": 7,
+          "x_potion": 54,
+          "ether": 6,
+          "hi_potion": 3
+        },
+        "discoveredFirst": 32,
+        "discoveredLast": 39,
+        "regionsFirst": 6,
+        "regionsLast": 7
+      },
+      "7": {
+        "firstEntryTrip": 165,
+        "previousBattles": 582,
+        "previousQuestions": 7638,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "trips": 22,
+        "outcomes": {
+          "loss": 11,
+          "clear": 11
+        },
+        "actualWipes": 11,
+        "battles": 85,
+        "wins": 74,
+        "questions": 1197,
+        "correct": 933,
+        "entryLv": [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        "lastLv": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "enteredStar": 7,
+        "clearStar": 7,
+        "bossStar": 5,
+        "startGold": 25660,
+        "endGold": 50755,
+        "medianTownGold": 39507.5,
+        "minTownGold": 5750,
+        "grossBattleGold": 707350,
+        "townOperations": {
+          "shop": 133600,
+          "enhance": 231015,
+          "habitat": 0,
+          "sales": 0,
+          "claims": 0
+        },
+        "paidEffectGold": 33850,
+        "effectCounts": {
+          "precise": 1,
+          "discovery": 2,
+          "rarity": 9,
+          "enchant": 2
+        },
+        "grossAwardedPartyXp": 137952,
+        "grossAwardedPartyAp": 4992,
+        "gearDrawn": 236,
+        "gearBanked": 143,
+        "gearRetention": 0.6059322033898306,
+        "gearDismantled": 163,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 410,
+          "equipment_stone_": 1,
+          "imprint_stone_": 2,
+          "star_luck_": 9
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 70,
+          "enhancement_stone_": 7,
+          "equipment_stone_": 152,
+          "imprint_stone_": 221,
+          "star_luck_": 11
+        },
+        "itemUse": {
+          "x_potion": 72,
+          "hi_revive_salts": 16,
+          "hi_ether": 1
+        },
+        "discoveredFirst": 39,
+        "discoveredLast": 39,
+        "regionsFirst": 7,
+        "regionsLast": 7
+      },
+      "8": {
+        "firstEntryTrip": 195,
+        "previousBattles": 703,
+        "previousQuestions": 9303,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "trips": 29,
+        "outcomes": {
+          "loss": 3,
+          "clear": 26
+        },
+        "actualWipes": 3,
+        "battles": 119,
+        "wins": 116,
+        "questions": 1328,
+        "correct": 1056,
+        "entryLv": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "lastLv": [
+          84,
+          84,
+          84,
+          84,
+          84,
+          84
+        ],
+        "enteredStar": 8,
+        "clearStar": 9,
+        "bossStar": 9,
+        "startGold": 65015,
+        "endGold": 180630,
+        "medianTownGold": 138590,
+        "minTownGold": 20915,
+        "grossBattleGold": 1618000,
+        "townOperations": {
+          "shop": 345800,
+          "enhance": 714895,
+          "habitat": 29000,
+          "sales": 0,
+          "claims": 0
+        },
+        "paidEffectGold": 77300,
+        "effectCounts": {
+          "discovery": 2,
+          "rarity": 16,
+          "enchant": 14,
+          "precise": 1
+        },
+        "grossAwardedPartyXp": 182904,
+        "grossAwardedPartyAp": 8424,
+        "gearDrawn": 352,
+        "gearBanked": 327,
+        "gearRetention": 0.9289772727272727,
+        "gearDismantled": 290,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 705,
+          "equipment_stone_": 1,
+          "imprint_stone_": 14,
+          "star_luck_": 16
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 93,
+          "enhancement_stone_": 7,
+          "equipment_stone_": 203,
+          "imprint_stone_": 266,
+          "star_luck_": 1
+        },
+        "itemUse": {
+          "x_potion": 114,
+          "hi_revive_salts": 31,
+          "hi_ether": 20,
+          "mana_m": 2,
+          "vital_m": 2
+        },
+        "discoveredFirst": 39,
+        "discoveredLast": 40,
+        "regionsFirst": 7,
+        "regionsLast": 7
+      },
+      "9": {
+        "firstEntryTrip": 213,
+        "previousBattles": 778,
+        "previousQuestions": 10294,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "trips": 94,
+        "outcomes": {
+          "loss": 4,
+          "clear": 90
+        },
+        "actualWipes": 4,
+        "battles": 470,
+        "wins": 466,
+        "questions": 7293,
+        "correct": 5835,
+        "entryLv": [
+          76,
+          76,
+          76,
+          76,
+          76,
+          76
+        ],
+        "lastLv": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95
+        ],
+        "enteredStar": 9,
+        "clearStar": 9,
+        "bossStar": 9,
+        "startGold": 135720,
+        "endGold": 4323810,
+        "medianTownGold": 1164880.0,
+        "minTownGold": 57250,
+        "grossBattleGold": 11361500,
+        "townOperations": {
+          "shop": 3222100,
+          "enhance": 3389650,
+          "habitat": 23000,
+          "sales": 0,
+          "claims": 138000
+        },
+        "paidEffectGold": 630000,
+        "effectCounts": {
+          "enchant": 4,
+          "precise": 1,
+          "rarity": 86
+        },
+        "grossAwardedPartyXp": 340044,
+        "grossAwardedPartyAp": 45432,
+        "gearDrawn": 1289,
+        "gearBanked": 1237,
+        "gearRetention": 0.9596586501163693,
+        "gearDismantled": 1275,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 1979,
+          "equipment_stone_": 1,
+          "imprint_stone_": 4,
+          "star_luck_": 86
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 168,
+          "enhancement_stone_": 855,
+          "equipment_stone_": 378,
+          "imprint_stone_": 495,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "elixir": 365,
+          "hi_ether": 5,
+          "hi_revive_salts": 16,
+          "x_potion": 16,
+          "life_drop": 216,
+          "x_ether": 88
+        },
+        "discoveredFirst": 40,
+        "discoveredLast": 40,
+        "regionsFirst": 7,
+        "regionsLast": 7
+      }
+    },
+    "last60": {
+      "trips": 60,
+      "outcomes": {
+        "clear": 60
+      },
+      "actualWipes": 0,
+      "battles": 300,
+      "wins": 300,
+      "questions": 4267,
+      "correct": 3429,
+      "entryLv": [
+        92,
+        92,
+        92,
+        92,
+        92,
+        92
+      ],
+      "lastLv": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "enteredStar": 9,
+      "clearStar": 9,
+      "bossStar": 9,
+      "startGold": 785100,
+      "endGold": 4323810,
+      "medianTownGold": 2169230.0,
+      "minTownGold": 758030,
+      "grossBattleGold": 7358400,
+      "townOperations": {
+        "shop": 1767200,
+        "enhance": 1646490,
+        "habitat": 0,
+        "sales": 0,
+        "claims": 0
+      },
+      "paidEffectGold": 406000,
+      "effectCounts": {
+        "rarity": 58
+      },
+      "grossAwardedPartyXp": 54684,
+      "grossAwardedPartyAp": 29664,
+      "gearDrawn": 821,
+      "gearBanked": 821,
+      "gearRetention": 1.0,
+      "gearDismantled": 821,
+      "materialSpent": {
+        "adventure_jewel_": 0,
+        "enhancement_stone_": 830,
+        "equipment_stone_": 0,
+        "imprint_stone_": 0,
+        "star_luck_": 58
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 168,
+        "enhancement_stone_": 855,
+        "equipment_stone_": 378,
+        "imprint_stone_": 495,
+        "star_luck_": 0
+      },
+      "itemUse": {
+        "elixir": 182,
+        "life_drop": 131,
+        "x_ether": 64
+      },
+      "discoveredFirst": 40,
+      "discoveredLast": 40,
+      "regionsFirst": 7,
+      "regionsLast": 7
+    },
+    "matchedControl303to318": {
+      "trips": 15,
+      "outcomes": {
+        "clear": 15
+      },
+      "actualWipes": 0,
+      "battles": 75,
+      "wins": 75,
+      "questions": 968,
+      "correct": 787,
+      "entryLv": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "lastLv": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "enteredStar": 9,
+      "clearStar": 9,
+      "bossStar": 9,
+      "startGold": 3209110,
+      "endGold": 4323810,
+      "medianTownGold": 3782710,
+      "minTownGold": 3297610,
+      "grossBattleGold": 1813400,
+      "townOperations": {
+        "shop": 373200,
+        "enhance": 227500,
+        "habitat": 0,
+        "sales": 0,
+        "claims": 0
+      },
+      "paidEffectGold": 98000,
+      "effectCounts": {
+        "rarity": 14
+      },
+      "grossAwardedPartyXp": 0,
+      "grossAwardedPartyAp": 7560,
+      "gearDrawn": 209,
+      "gearBanked": 209,
+      "gearRetention": 1.0,
+      "gearDismantled": 211,
+      "materialSpent": {
+        "adventure_jewel_": 0,
+        "enhancement_stone_": 116,
+        "equipment_stone_": 0,
+        "imprint_stone_": 0,
+        "star_luck_": 14
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 168,
+        "enhancement_stone_": 855,
+        "equipment_stone_": 378,
+        "imprint_stone_": 495,
+        "star_luck_": 0
+      },
+      "itemUse": {
+        "x_ether": 13,
+        "life_drop": 20,
+        "elixir": 50
+      },
+      "discoveredFirst": 40,
+      "discoveredLast": 40,
+      "regionsFirst": 7,
+      "regionsLast": 7,
+      "baselineDiscovered": 40,
+      "baselineRegions": 7,
+      "baselineClearStar": 9
+    }
+  },
+  {
+    "archive": "economy-frontier90-a-trip321.tar.gz",
+    "seed": "economy-frontier90-a",
+    "accuracy": 0.9,
+    "sourceTrip": null,
+    "dependentFork": false,
+    "route": "frontier",
+    "target": "first-regional-12",
+    "exit": "130",
+    "stop": "intentional_stalled_cutoff",
+    "full": {
+      "trips": 321,
+      "outcomes": {
+        "clear": 244,
+        "loss": 76,
+        "retreat": 1
+      },
+      "actualWipes": 76,
+      "battles": 1581,
+      "wins": 1505,
+      "questions": 21883,
+      "correct": 19661,
+      "entryLv": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "lastLv": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "enteredStar": 8,
+      "clearStar": 8,
+      "bossStar": 8,
+      "startGold": 10000,
+      "endGold": 8031610,
+      "medianTownGold": 58905,
+      "minTownGold": 415,
+      "grossBattleGold": 16757570,
+      "townOperations": {
+        "shop": 2977950,
+        "enhance": 4033430,
+        "habitat": 31100,
+        "sales": 4290,
+        "claims": 136400
+      },
+      "paidEffectGold": 720220,
+      "effectCounts": {
+        "discovery": 39,
+        "enchant": 118,
+        "rarity": 195,
+        "precise": 26
+      },
+      "grossAwardedPartyXp": 865092,
+      "grossAwardedPartyAp": 134912,
+      "gearDrawn": 4163,
+      "gearBanked": 3585,
+      "gearRetention": 0.8611578188806149,
+      "gearDismantled": 3485,
+      "materialSpent": {
+        "adventure_jewel_": 0,
+        "enhancement_stone_": 5625,
+        "equipment_stone_": 26,
+        "imprint_stone_": 118,
+        "star_luck_": 195
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 236,
+        "enhancement_stone_": 1765,
+        "equipment_stone_": 537,
+        "imprint_stone_": 613,
+        "star_luck_": 60
+      },
+      "itemUse": {
+        "potion": 132,
+        "ether": 44,
+        "revive_salts": 31,
+        "return_feather": 1,
+        "throat_drop": 1,
+        "hi_potion": 188,
+        "numb_remedy": 3,
+        "hi_revive_salts": 381,
+        "wake_herb": 1,
+        "panacea": 2,
+        "x_potion": 954,
+        "hi_ether": 324,
+        "mana_m": 46,
+        "vital_m": 10
+      },
+      "discoveredFirst": 4,
+      "discoveredLast": 28,
+      "regionsFirst": 1,
+      "regionsLast": 5
+    },
+    "byStar": {
+      "1": {
+        "firstEntryTrip": 1,
+        "previousBattles": 0,
+        "previousQuestions": 0,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 24,
+        "outcomes": {
+          "clear": 16,
+          "loss": 8
+        },
+        "actualWipes": 8,
+        "battles": 73,
+        "wins": 65,
+        "questions": 641,
+        "correct": 586,
+        "entryLv": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "lastLv": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "enteredStar": 1,
+        "clearStar": 1,
+        "bossStar": 0,
+        "startGold": 10000,
+        "endGold": 7370,
+        "medianTownGold": 3587.5,
+        "minTownGold": 415,
+        "grossBattleGold": 28300,
+        "townOperations": {
+          "shop": 17250,
+          "enhance": 4150,
+          "habitat": 1200,
+          "sales": 0,
+          "claims": 300
+        },
+        "paidEffectGold": 1030,
+        "effectCounts": {
+          "discovery": 4,
+          "enchant": 5,
+          "rarity": 2
+        },
+        "grossAwardedPartyXp": 5604,
+        "grossAwardedPartyAp": 4512,
+        "gearDrawn": 209,
+        "gearBanked": 159,
+        "gearRetention": 0.7607655502392344,
+        "gearDismantled": 86,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 91,
+          "equipment_stone_": 0,
+          "imprint_stone_": 5,
+          "star_luck_": 2
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 7,
+          "enhancement_stone_": 6,
+          "equipment_stone_": 31,
+          "imprint_stone_": 27,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "potion": 36,
+          "ether": 8,
+          "revive_salts": 11
+        },
+        "discoveredFirst": 4,
+        "discoveredLast": 7,
+        "regionsFirst": 1,
+        "regionsLast": 3
+      },
+      "2": {
+        "firstEntryTrip": 11,
+        "previousBattles": 30,
+        "previousQuestions": 360,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 31,
+        "outcomes": {
+          "loss": 13,
+          "retreat": 1,
+          "clear": 17
+        },
+        "actualWipes": 13,
+        "battles": 102,
+        "wins": 89,
+        "questions": 1309,
+        "correct": 1169,
+        "entryLv": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "lastLv": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "enteredStar": 2,
+        "clearStar": 2,
+        "bossStar": 0,
+        "startGold": 3470,
+        "endGold": 8320,
+        "medianTownGold": 4165,
+        "minTownGold": 1035,
+        "grossBattleGold": 65310,
+        "townOperations": {
+          "shop": 25700,
+          "enhance": 14945,
+          "habitat": 2400,
+          "sales": 615,
+          "claims": 3000
+        },
+        "paidEffectGold": 2790,
+        "effectCounts": {
+          "discovery": 12,
+          "rarity": 6,
+          "enchant": 1
+        },
+        "grossAwardedPartyXp": 34428,
+        "grossAwardedPartyAp": 5856,
+        "gearDrawn": 258,
+        "gearBanked": 192,
+        "gearRetention": 0.7441860465116279,
+        "gearDismantled": 163,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 283,
+          "equipment_stone_": 0,
+          "imprint_stone_": 1,
+          "star_luck_": 6
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 16,
+          "enhancement_stone_": 1,
+          "equipment_stone_": 66,
+          "imprint_stone_": 71,
+          "star_luck_": 2
+        },
+        "itemUse": {
+          "potion": 90,
+          "revive_salts": 15,
+          "ether": 13,
+          "return_feather": 1,
+          "throat_drop": 1,
+          "numb_remedy": 2
+        },
+        "discoveredFirst": 7,
+        "discoveredLast": 12,
+        "regionsFirst": 3,
+        "regionsLast": 3
+      },
+      "3": {
+        "firstEntryTrip": 47,
+        "previousBattles": 142,
+        "previousQuestions": 1566,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "trips": 19,
+        "outcomes": {
+          "loss": 7,
+          "clear": 12
+        },
+        "actualWipes": 7,
+        "battles": 69,
+        "wins": 62,
+        "questions": 873,
+        "correct": 779,
+        "entryLv": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "lastLv": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "enteredStar": 3,
+        "clearStar": 4,
+        "bossStar": 3,
+        "startGold": 5355,
+        "endGold": 5850,
+        "medianTownGold": 7445,
+        "minTownGold": 2665,
+        "grossBattleGold": 89660,
+        "townOperations": {
+          "shop": 30600,
+          "enhance": 24980,
+          "habitat": 1000,
+          "sales": 500,
+          "claims": 600
+        },
+        "paidEffectGold": 5800,
+        "effectCounts": {
+          "discovery": 9,
+          "enchant": 2,
+          "rarity": 5,
+          "precise": 2
+        },
+        "grossAwardedPartyXp": 57468,
+        "grossAwardedPartyAp": 6488,
+        "gearDrawn": 199,
+        "gearBanked": 140,
+        "gearRetention": 0.7035175879396985,
+        "gearDismantled": 150,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 369,
+          "equipment_stone_": 2,
+          "imprint_stone_": 2,
+          "star_luck_": 5
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 22,
+          "enhancement_stone_": 1,
+          "equipment_stone_": 98,
+          "imprint_stone_": 95,
+          "star_luck_": 4
+        },
+        "itemUse": {
+          "hi_potion": 47,
+          "revive_salts": 5,
+          "potion": 6,
+          "numb_remedy": 1,
+          "ether": 4
+        },
+        "discoveredFirst": 12,
+        "discoveredLast": 25,
+        "regionsFirst": 3,
+        "regionsLast": 5
+      },
+      "4": {
+        "firstEntryTrip": 73,
+        "previousBattles": 238,
+        "previousQuestions": 2738,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "trips": 29,
+        "outcomes": {
+          "loss": 24,
+          "clear": 5
+        },
+        "actualWipes": 24,
+        "battles": 104,
+        "wins": 80,
+        "questions": 1465,
+        "correct": 1321,
+        "entryLv": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "lastLv": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "enteredStar": 4,
+        "clearStar": 5,
+        "bossStar": 3,
+        "startGold": 8850,
+        "endGold": 12760,
+        "medianTownGold": 1805,
+        "minTownGold": 1505,
+        "grossBattleGold": 193560,
+        "townOperations": {
+          "shop": 16200,
+          "enhance": 19035,
+          "habitat": 0,
+          "sales": 1535,
+          "claims": 0
+        },
+        "paidEffectGold": 5000,
+        "effectCounts": {
+          "discovery": 8,
+          "enchant": 1,
+          "rarity": 1
+        },
+        "grossAwardedPartyXp": 82944,
+        "grossAwardedPartyAp": 6132,
+        "gearDrawn": 237,
+        "gearBanked": 60,
+        "gearRetention": 0.25316455696202533,
+        "gearDismantled": 69,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 183,
+          "equipment_stone_": 0,
+          "imprint_stone_": 1,
+          "star_luck_": 1
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 30,
+          "enhancement_stone_": 23,
+          "equipment_stone_": 116,
+          "imprint_stone_": 115,
+          "star_luck_": 8
+        },
+        "itemUse": {
+          "hi_potion": 29,
+          "ether": 2
+        },
+        "discoveredFirst": 18,
+        "discoveredLast": 26,
+        "regionsFirst": 4,
+        "regionsLast": 5
+      },
+      "5": {
+        "firstEntryTrip": 102,
+        "previousBattles": 340,
+        "previousQuestions": 4220,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        "trips": 29,
+        "outcomes": {
+          "loss": 11,
+          "clear": 18
+        },
+        "actualWipes": 11,
+        "battles": 102,
+        "wins": 91,
+        "questions": 1014,
+        "correct": 915,
+        "entryLv": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "lastLv": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "enteredStar": 5,
+        "clearStar": 5,
+        "bossStar": 3,
+        "startGold": 11460,
+        "endGold": 40840,
+        "medianTownGold": 21920,
+        "minTownGold": 2210,
+        "grossBattleGold": 379040,
+        "townOperations": {
+          "shop": 101800,
+          "enhance": 151670,
+          "habitat": 0,
+          "sales": 1640,
+          "claims": 0
+        },
+        "paidEffectGold": 39150,
+        "effectCounts": {
+          "discovery": 5,
+          "precise": 16,
+          "rarity": 7
+        },
+        "grossAwardedPartyXp": 95454,
+        "grossAwardedPartyAp": 7248,
+        "gearDrawn": 268,
+        "gearBanked": 214,
+        "gearRetention": 0.7985074626865671,
+        "gearDismantled": 210,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 546,
+          "equipment_stone_": 16,
+          "imprint_stone_": 0,
+          "star_luck_": 7
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 36,
+          "enhancement_stone_": 2,
+          "equipment_stone_": 123,
+          "imprint_stone_": 147,
+          "star_luck_": 11
+        },
+        "itemUse": {
+          "hi_potion": 105,
+          "ether": 13,
+          "hi_revive_salts": 17,
+          "wake_herb": 1,
+          "panacea": 2
+        },
+        "discoveredFirst": 25,
+        "discoveredLast": 26,
+        "regionsFirst": 5,
+        "regionsLast": 5
+      },
+      "6": {
+        "firstEntryTrip": 133,
+        "previousBattles": 450,
+        "previousQuestions": 5302,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "trips": 23,
+        "outcomes": {
+          "clear": 23
+        },
+        "actualWipes": 0,
+        "battles": 115,
+        "wins": 115,
+        "questions": 1415,
+        "correct": 1280,
+        "entryLv": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "lastLv": [
+          61,
+          61,
+          61,
+          61,
+          61,
+          61
+        ],
+        "enteredStar": 6,
+        "clearStar": 7,
+        "bossStar": 3,
+        "startGold": 40840,
+        "endGold": 41925,
+        "medianTownGold": 51970,
+        "minTownGold": 33725,
+        "grossBattleGold": 650810,
+        "townOperations": {
+          "shop": 231800,
+          "enhance": 302920,
+          "habitat": 5500,
+          "sales": 0,
+          "claims": 27500
+        },
+        "paidEffectGold": 48250,
+        "effectCounts": {
+          "discovery": 1,
+          "precise": 3,
+          "rarity": 20,
+          "enchant": 2
+        },
+        "grossAwardedPartyXp": 164526,
+        "grossAwardedPartyAp": 8784,
+        "gearDrawn": 352,
+        "gearBanked": 352,
+        "gearRetention": 1.0,
+        "gearDismantled": 291,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 644,
+          "equipment_stone_": 3,
+          "imprint_stone_": 2,
+          "star_luck_": 20
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 60,
+          "enhancement_stone_": 18,
+          "equipment_stone_": 158,
+          "imprint_stone_": 207,
+          "star_luck_": 4
+        },
+        "itemUse": {
+          "hi_revive_salts": 24,
+          "x_potion": 65,
+          "ether": 4,
+          "hi_potion": 6,
+          "hi_ether": 31,
+          "mana_m": 2
+        },
+        "discoveredFirst": 28,
+        "discoveredLast": 28,
+        "regionsFirst": 5,
+        "regionsLast": 5
+      },
+      "7": {
+        "firstEntryTrip": 146,
+        "previousBattles": 515,
+        "previousQuestions": 6151,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "trips": 47,
+        "outcomes": {
+          "clear": 43,
+          "loss": 4
+        },
+        "actualWipes": 4,
+        "battles": 183,
+        "wins": 179,
+        "questions": 2369,
+        "correct": 2132,
+        "entryLv": [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        "lastLv": [
+          82,
+          82,
+          82,
+          82,
+          82,
+          82
+        ],
+        "enteredStar": 7,
+        "clearStar": 8,
+        "bossStar": 8,
+        "startGold": 49405,
+        "endGold": 1171570,
+        "medianTownGold": 138590,
+        "minTownGold": 12895,
+        "grossBattleGold": 2022020,
+        "townOperations": {
+          "shop": 586600,
+          "enhance": 885185,
+          "habitat": 8000,
+          "sales": 0,
+          "claims": 40000
+        },
+        "paidEffectGold": 145500,
+        "effectCounts": {
+          "rarity": 40,
+          "precise": 2,
+          "enchant": 19
+        },
+        "grossAwardedPartyXp": 142134,
+        "grossAwardedPartyAp": 13344,
+        "gearDrawn": 553,
+        "gearBanked": 530,
+        "gearRetention": 0.9584086799276673,
+        "gearDismantled": 496,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 1194,
+          "equipment_stone_": 2,
+          "imprint_stone_": 19,
+          "star_luck_": 40
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 127,
+          "enhancement_stone_": 5,
+          "equipment_stone_": 292,
+          "imprint_stone_": 359,
+          "star_luck_": 5
+        },
+        "itemUse": {
+          "hi_revive_salts": 72,
+          "x_potion": 171,
+          "hi_ether": 13,
+          "hi_potion": 1,
+          "vital_m": 2
+        },
+        "discoveredFirst": 28,
+        "discoveredLast": 28,
+        "regionsFirst": 5,
+        "regionsLast": 5
+      },
+      "8": {
+        "firstEntryTrip": 174,
+        "previousBattles": 632,
+        "previousQuestions": 7633,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "trips": 119,
+        "outcomes": {
+          "loss": 9,
+          "clear": 110
+        },
+        "actualWipes": 9,
+        "battles": 833,
+        "wins": 824,
+        "questions": 12797,
+        "correct": 11479,
+        "entryLv": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "lastLv": [
+          85,
+          85,
+          85,
+          85,
+          85,
+          85
+        ],
+        "enteredStar": 8,
+        "clearStar": 8,
+        "bossStar": 8,
+        "startGold": 123670,
+        "endGold": 8031610,
+        "medianTownGold": 2847220,
+        "minTownGold": 50870,
+        "grossBattleGold": 13328870,
+        "townOperations": {
+          "shop": 1968000,
+          "enhance": 2630545,
+          "habitat": 13000,
+          "sales": 0,
+          "claims": 65000
+        },
+        "paidEffectGold": 472700,
+        "effectCounts": {
+          "enchant": 88,
+          "precise": 3,
+          "rarity": 114
+        },
+        "grossAwardedPartyXp": 282534,
+        "grossAwardedPartyAp": 82548,
+        "gearDrawn": 2087,
+        "gearBanked": 1938,
+        "gearRetention": 0.928605654048874,
+        "gearDismantled": 2020,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 2315,
+          "equipment_stone_": 3,
+          "imprint_stone_": 88,
+          "star_luck_": 114
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 236,
+          "enhancement_stone_": 1765,
+          "equipment_stone_": 537,
+          "imprint_stone_": 613,
+          "star_luck_": 60
+        },
+        "itemUse": {
+          "x_potion": 718,
+          "hi_revive_salts": 268,
+          "vital_m": 8,
+          "hi_ether": 280,
+          "mana_m": 44
+        },
+        "discoveredFirst": 28,
+        "discoveredLast": 28,
+        "regionsFirst": 5,
+        "regionsLast": 5
+      }
+    },
+    "last60": {
+      "trips": 60,
+      "outcomes": {
+        "clear": 60
+      },
+      "actualWipes": 0,
+      "battles": 420,
+      "wins": 420,
+      "questions": 5918,
+      "correct": 5347,
+      "entryLv": [
+        84,
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "lastLv": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "enteredStar": 8,
+      "clearStar": 8,
+      "bossStar": 8,
+      "startGold": 2767940,
+      "endGold": 8031610,
+      "medianTownGold": 5365525.0,
+      "minTownGold": 2847220,
+      "grossBattleGold": 6844800,
+      "townOperations": {
+        "shop": 782400,
+        "enhance": 582730,
+        "habitat": 0,
+        "sales": 0,
+        "claims": 52000
+      },
+      "paidEffectGold": 268000,
+      "effectCounts": {
+        "rarity": 60,
+        "enchant": 59
+      },
+      "grossAwardedPartyXp": 11988,
+      "grossAwardedPartyAp": 43200,
+      "gearDrawn": 1059,
+      "gearBanked": 1059,
+      "gearRetention": 1.0,
+      "gearDismantled": 1060,
+      "materialSpent": {
+        "adventure_jewel_": 0,
+        "enhancement_stone_": 419,
+        "equipment_stone_": 0,
+        "imprint_stone_": 59,
+        "star_luck_": 60
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 236,
+        "enhancement_stone_": 1765,
+        "equipment_stone_": 537,
+        "imprint_stone_": 613,
+        "star_luck_": 60
+      },
+      "itemUse": {
+        "x_potion": 302,
+        "hi_revive_salts": 93,
+        "hi_ether": 74,
+        "mana_m": 2
+      },
+      "discoveredFirst": 28,
+      "discoveredLast": 28,
+      "regionsFirst": 5,
+      "regionsLast": 5
+    },
+    "matchedControl303to318": {
+      "trips": 15,
+      "outcomes": {
+        "clear": 15
+      },
+      "actualWipes": 0,
+      "battles": 105,
+      "wins": 105,
+      "questions": 1501,
+      "correct": 1346,
+      "entryLv": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "lastLv": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "enteredStar": 8,
+      "clearStar": 8,
+      "bossStar": 8,
+      "startGold": 6407030,
+      "endGold": 7768270,
+      "medianTownGold": 7116950,
+      "minTownGold": 6492550,
+      "grossBattleGold": 1719800,
+      "townOperations": {
+        "shop": 182600,
+        "enhance": 108460,
+        "habitat": 0,
+        "sales": 0,
+        "claims": 0
+      },
+      "paidEffectGold": 67500,
+      "effectCounts": {
+        "rarity": 15,
+        "enchant": 15
+      },
+      "grossAwardedPartyXp": 0,
+      "grossAwardedPartyAp": 10800,
+      "gearDrawn": 258,
+      "gearBanked": 258,
+      "gearRetention": 1.0,
+      "gearDismantled": 260,
+      "materialSpent": {
+        "adventure_jewel_": 0,
+        "enhancement_stone_": 84,
+        "equipment_stone_": 0,
+        "imprint_stone_": 15,
+        "star_luck_": 15
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 232,
+        "enhancement_stone_": 1719,
+        "equipment_stone_": 530,
+        "imprint_stone_": 606,
+        "star_luck_": 56
+      },
+      "itemUse": {
+        "x_potion": 80,
+        "hi_revive_salts": 23,
+        "hi_ether": 3
+      },
+      "discoveredFirst": 28,
+      "discoveredLast": 28,
+      "regionsFirst": 5,
+      "regionsLast": 5,
+      "baselineDiscovered": 28,
+      "baselineRegions": 5,
+      "baselineClearStar": 8
+    }
+  },
+  {
+    "archive": "discovery-retry8-economy-frontier80-a-trip318.tar.gz",
+    "seed": "economy-frontier80-a",
+    "accuracy": 0.8,
+    "sourceTrip": 303,
+    "dependentFork": true,
+    "route": "frontier",
+    "target": "first-regional-12",
+    "exit": "0",
+    "stop": "trip_limit",
+    "full": {
+      "trips": 318,
+      "outcomes": {
+        "clear": 208,
+        "loss": 109,
+        "retreat": 1
+      },
+      "actualWipes": 109,
+      "battles": 1295,
+      "wins": 1186,
+      "questions": 17955,
+      "correct": 14309,
+      "entryLv": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "lastLv": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "enteredStar": 10,
+      "clearStar": 10,
+      "bossStar": 9,
+      "startGold": 10000,
+      "endGold": 4189100,
+      "medianTownGold": 21167.5,
+      "minTownGold": 830,
+      "grossBattleGold": 14988280,
+      "townOperations": {
+        "shop": 3955700,
+        "enhance": 4708835,
+        "habitat": 104300,
+        "sales": 3760,
+        "claims": 148700
+      },
+      "paidEffectGold": 802080,
+      "effectCounts": {
+        "discovery": 59,
+        "enchant": 36,
+        "rarity": 128,
+        "precise": 19,
+        "offense": 6
+      },
+      "grossAwardedPartyXp": 1076346,
+      "grossAwardedPartyAp": 97644,
+      "gearDrawn": 3483,
+      "gearBanked": 2653,
+      "gearRetention": 0.7616996841803043,
+      "gearDismantled": 2588,
+      "materialSpent": {
+        "adventure_jewel_": 15,
+        "enhancement_stone_": 4937,
+        "equipment_stone_": 19,
+        "imprint_stone_": 36,
+        "star_luck_": 128
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 164,
+        "enhancement_stone_": 960,
+        "equipment_stone_": 385,
+        "imprint_stone_": 506,
+        "star_luck_": 7
+      },
+      "itemUse": {
+        "potion": 120,
+        "ether": 48,
+        "revive_salts": 22,
+        "numb_remedy": 2,
+        "hi_potion": 209,
+        "return_feather": 1,
+        "wake_herb": 1,
+        "hi_revive_salts": 75,
+        "x_potion": 263,
+        "hi_ether": 26,
+        "mana_m": 2,
+        "vital_m": 2,
+        "elixir": 350,
+        "life_drop": 210,
+        "x_ether": 86
+      },
+      "discoveredFirst": 4,
+      "discoveredLast": 44,
+      "regionsFirst": 1,
+      "regionsLast": 8
+    },
+    "byStar": {
+      "1": {
+        "firstEntryTrip": 1,
+        "previousBattles": 0,
+        "previousQuestions": 0,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 24,
+        "outcomes": {
+          "clear": 16,
+          "loss": 8
+        },
+        "actualWipes": 8,
+        "battles": 72,
+        "wins": 64,
+        "questions": 719,
+        "correct": 570,
+        "entryLv": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "lastLv": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "enteredStar": 1,
+        "clearStar": 1,
+        "bossStar": 0,
+        "startGold": 10000,
+        "endGold": 5040,
+        "medianTownGold": 2992.5,
+        "minTownGold": 1400,
+        "grossBattleGold": 29000,
+        "townOperations": {
+          "shop": 17100,
+          "enhance": 3985,
+          "habitat": 1500,
+          "sales": 0,
+          "claims": 600
+        },
+        "paidEffectGold": 1030,
+        "effectCounts": {
+          "discovery": 5,
+          "enchant": 4,
+          "rarity": 1,
+          "precise": 1
+        },
+        "grossAwardedPartyXp": 6732,
+        "grossAwardedPartyAp": 4884,
+        "gearDrawn": 199,
+        "gearBanked": 157,
+        "gearRetention": 0.7889447236180904,
+        "gearDismantled": 77,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 88,
+          "equipment_stone_": 1,
+          "imprint_stone_": 4,
+          "star_luck_": 1
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 11,
+          "enhancement_stone_": 1,
+          "equipment_stone_": 28,
+          "imprint_stone_": 25,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "potion": 43,
+          "ether": 7,
+          "revive_salts": 9
+        },
+        "discoveredFirst": 4,
+        "discoveredLast": 11,
+        "regionsFirst": 1,
+        "regionsLast": 4
+      },
+      "2": {
+        "firstEntryTrip": 11,
+        "previousBattles": 29,
+        "previousQuestions": 328,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 26,
+        "outcomes": {
+          "loss": 13,
+          "clear": 13
+        },
+        "actualWipes": 13,
+        "battles": 90,
+        "wins": 77,
+        "questions": 1166,
+        "correct": 939,
+        "entryLv": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "lastLv": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "enteredStar": 2,
+        "clearStar": 2,
+        "bossStar": 0,
+        "startGold": 3270,
+        "endGold": 5590,
+        "medianTownGold": 2907.5,
+        "minTownGold": 830,
+        "grossBattleGold": 54590,
+        "townOperations": {
+          "shop": 18600,
+          "enhance": 10325,
+          "habitat": 1200,
+          "sales": 160,
+          "claims": 0
+        },
+        "paidEffectGold": 3730,
+        "effectCounts": {
+          "discovery": 12,
+          "enchant": 8,
+          "offense": 2,
+          "rarity": 2,
+          "precise": 1
+        },
+        "grossAwardedPartyXp": 31614,
+        "grossAwardedPartyAp": 5412,
+        "gearDrawn": 232,
+        "gearBanked": 144,
+        "gearRetention": 0.6206896551724138,
+        "gearDismantled": 123,
+        "materialSpent": {
+          "adventure_jewel_": 4,
+          "enhancement_stone_": 181,
+          "equipment_stone_": 1,
+          "imprint_stone_": 8,
+          "star_luck_": 2
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 21,
+          "enhancement_stone_": 0,
+          "equipment_stone_": 47,
+          "imprint_stone_": 49,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "revive_salts": 11,
+          "potion": 67,
+          "ether": 10,
+          "numb_remedy": 1
+        },
+        "discoveredFirst": 7,
+        "discoveredLast": 16,
+        "regionsFirst": 3,
+        "regionsLast": 4
+      },
+      "3": {
+        "firstEntryTrip": 46,
+        "previousBattles": 144,
+        "previousQuestions": 1731,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          2,
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "trips": 29,
+        "outcomes": {
+          "loss": 9,
+          "clear": 19,
+          "retreat": 1
+        },
+        "actualWipes": 9,
+        "battles": 103,
+        "wins": 94,
+        "questions": 1420,
+        "correct": 1151,
+        "entryLv": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "lastLv": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
+        ],
+        "enteredStar": 3,
+        "clearStar": 4,
+        "bossStar": 3,
+        "startGold": 3655,
+        "endGold": 8975,
+        "medianTownGold": 7755,
+        "minTownGold": 1475,
+        "grossBattleGold": 145050,
+        "townOperations": {
+          "shop": 38400,
+          "enhance": 29245,
+          "habitat": 2100,
+          "sales": 0,
+          "claims": 1100
+        },
+        "paidEffectGold": 7360,
+        "effectCounts": {
+          "offense": 2,
+          "discovery": 9,
+          "precise": 3,
+          "rarity": 7
+        },
+        "grossAwardedPartyXp": 64914,
+        "grossAwardedPartyAp": 6624,
+        "gearDrawn": 276,
+        "gearBanked": 216,
+        "gearRetention": 0.782608695652174,
+        "gearDismantled": 199,
+        "materialSpent": {
+          "adventure_jewel_": 4,
+          "enhancement_stone_": 403,
+          "equipment_stone_": 3,
+          "imprint_stone_": 0,
+          "star_luck_": 7
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 42,
+          "enhancement_stone_": 1,
+          "equipment_stone_": 86,
+          "imprint_stone_": 116,
+          "star_luck_": 6
+        },
+        "itemUse": {
+          "potion": 10,
+          "revive_salts": 2,
+          "hi_potion": 50,
+          "ether": 10,
+          "return_feather": 1
+        },
+        "discoveredFirst": 16,
+        "discoveredLast": 30,
+        "regionsFirst": 4,
+        "regionsLast": 6
+      },
+      "4": {
+        "firstEntryTrip": 69,
+        "previousBattles": 226,
+        "previousQuestions": 2663,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "trips": 37,
+        "outcomes": {
+          "loss": 32,
+          "clear": 5
+        },
+        "actualWipes": 32,
+        "battles": 125,
+        "wins": 93,
+        "questions": 1833,
+        "correct": 1436,
+        "entryLv": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "lastLv": [
+          42,
+          42,
+          42,
+          42,
+          42,
+          42
+        ],
+        "enteredStar": 4,
+        "clearStar": 5,
+        "bossStar": 3,
+        "startGold": 11590,
+        "endGold": 10675,
+        "medianTownGold": 2420,
+        "minTownGold": 1450,
+        "grossBattleGold": 220610,
+        "townOperations": {
+          "shop": 36600,
+          "enhance": 20385,
+          "habitat": 0,
+          "sales": 1025,
+          "claims": 0
+        },
+        "paidEffectGold": 9690,
+        "effectCounts": {
+          "discovery": 13,
+          "precise": 4
+        },
+        "grossAwardedPartyXp": 85890,
+        "grossAwardedPartyAp": 6324,
+        "gearDrawn": 269,
+        "gearBanked": 58,
+        "gearRetention": 0.21561338289962825,
+        "gearDismantled": 95,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 251,
+          "equipment_stone_": 4,
+          "imprint_stone_": 0,
+          "star_luck_": 0
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 47,
+          "enhancement_stone_": 5,
+          "equipment_stone_": 92,
+          "imprint_stone_": 127,
+          "star_luck_": 6
+        },
+        "itemUse": {
+          "hi_potion": 62,
+          "numb_remedy": 1
+        },
+        "discoveredFirst": 22,
+        "discoveredLast": 30,
+        "regionsFirst": 5,
+        "regionsLast": 6
+      },
+      "5": {
+        "firstEntryTrip": 116,
+        "previousBattles": 386,
+        "previousQuestions": 5113,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          3,
+          3,
+          4,
+          4,
+          4,
+          4
+        ],
+        "trips": 33,
+        "outcomes": {
+          "loss": 20,
+          "clear": 13
+        },
+        "actualWipes": 20,
+        "battles": 126,
+        "wins": 106,
+        "questions": 1595,
+        "correct": 1265,
+        "entryLv": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
+        ],
+        "lastLv": [
+          51,
+          51,
+          51,
+          51,
+          51,
+          51
+        ],
+        "enteredStar": 5,
+        "clearStar": 6,
+        "bossStar": 5,
+        "startGold": 14305,
+        "endGold": 31755,
+        "medianTownGold": 11075,
+        "minTownGold": 1430,
+        "grossBattleGold": 430530,
+        "townOperations": {
+          "shop": 74000,
+          "enhance": 108085,
+          "habitat": 0,
+          "sales": 2575,
+          "claims": 0
+        },
+        "paidEffectGold": 18850,
+        "effectCounts": {
+          "discovery": 11,
+          "precise": 3,
+          "enchant": 3,
+          "rarity": 2
+        },
+        "grossAwardedPartyXp": 100380,
+        "grossAwardedPartyAp": 8172,
+        "gearDrawn": 331,
+        "gearBanked": 173,
+        "gearRetention": 0.5226586102719033,
+        "gearDismantled": 160,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 401,
+          "equipment_stone_": 3,
+          "imprint_stone_": 3,
+          "star_luck_": 2
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 58,
+          "enhancement_stone_": 2,
+          "equipment_stone_": 112,
+          "imprint_stone_": 167,
+          "star_luck_": 8
+        },
+        "itemUse": {
+          "hi_potion": 94,
+          "wake_herb": 1,
+          "ether": 15,
+          "hi_revive_salts": 5
+        },
+        "discoveredFirst": 30,
+        "discoveredLast": 37,
+        "regionsFirst": 6,
+        "regionsLast": 7
+      },
+      "6": {
+        "firstEntryTrip": 143,
+        "previousBattles": 487,
+        "previousQuestions": 6323,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "trips": 25,
+        "outcomes": {
+          "loss": 9,
+          "clear": 16
+        },
+        "actualWipes": 9,
+        "battles": 110,
+        "wins": 101,
+        "questions": 1445,
+        "correct": 1162,
+        "entryLv": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "lastLv": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95
+        ],
+        "enteredStar": 6,
+        "clearStar": 9,
+        "bossStar": 9,
+        "startGold": 22545,
+        "endGold": 4150100,
+        "medianTownGold": 28540,
+        "minTownGold": 4425,
+        "grossBattleGold": 581170,
+        "townOperations": {
+          "shop": 130600,
+          "enhance": 196380,
+          "habitat": 5500,
+          "sales": 0,
+          "claims": 0
+        },
+        "paidEffectGold": 30650,
+        "effectCounts": {
+          "discovery": 5,
+          "precise": 4,
+          "rarity": 8,
+          "enchant": 1
+        },
+        "grossAwardedPartyXp": 120132,
+        "grossAwardedPartyAp": 7956,
+        "gearDrawn": 310,
+        "gearBanked": 209,
+        "gearRetention": 0.6741935483870968,
+        "gearDismantled": 194,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 439,
+          "equipment_stone_": 4,
+          "imprint_stone_": 1,
+          "star_luck_": 8
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 165,
+          "enhancement_stone_": 834,
+          "equipment_stone_": 382,
+          "imprint_stone_": 503,
+          "star_luck_": 3
+        },
+        "itemUse": {
+          "hi_revive_salts": 7,
+          "x_potion": 54,
+          "ether": 6,
+          "hi_potion": 3
+        },
+        "discoveredFirst": 32,
+        "discoveredLast": 44,
+        "regionsFirst": 6,
+        "regionsLast": 8
+      },
+      "7": {
+        "firstEntryTrip": 165,
+        "previousBattles": 582,
+        "previousQuestions": 7638,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "trips": 23,
+        "outcomes": {
+          "loss": 11,
+          "clear": 12
+        },
+        "actualWipes": 11,
+        "battles": 91,
+        "wins": 80,
+        "questions": 1259,
+        "correct": 985,
+        "entryLv": [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        "lastLv": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95
+        ],
+        "enteredStar": 7,
+        "clearStar": 9,
+        "bossStar": 9,
+        "startGold": 25660,
+        "endGold": 3256170,
+        "medianTownGold": 39890,
+        "minTownGold": 5750,
+        "grossBattleGold": 779230,
+        "townOperations": {
+          "shop": 155600,
+          "enhance": 231015,
+          "habitat": 9000,
+          "sales": 0,
+          "claims": 9000
+        },
+        "paidEffectGold": 36670,
+        "effectCounts": {
+          "precise": 1,
+          "discovery": 2,
+          "rarity": 9,
+          "enchant": 2,
+          "offense": 1
+        },
+        "grossAwardedPartyXp": 137952,
+        "grossAwardedPartyAp": 5640,
+        "gearDrawn": 250,
+        "gearBanked": 157,
+        "gearRetention": 0.628,
+        "gearDismantled": 181,
+        "materialSpent": {
+          "adventure_jewel_": 3,
+          "enhancement_stone_": 410,
+          "equipment_stone_": 1,
+          "imprint_stone_": 2,
+          "star_luck_": 9
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 151,
+          "enhancement_stone_": 627,
+          "equipment_stone_": 352,
+          "imprint_stone_": 469,
+          "star_luck_": 5
+        },
+        "itemUse": {
+          "x_potion": 72,
+          "hi_revive_salts": 16,
+          "hi_ether": 1,
+          "x_ether": 1,
+          "elixir": 3
+        },
+        "discoveredFirst": 39,
+        "discoveredLast": 41,
+        "regionsFirst": 7,
+        "regionsLast": 8
+      },
+      "8": {
+        "firstEntryTrip": 195,
+        "previousBattles": 703,
+        "previousQuestions": 9303,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "trips": 29,
+        "outcomes": {
+          "loss": 3,
+          "clear": 26
+        },
+        "actualWipes": 3,
+        "battles": 119,
+        "wins": 116,
+        "questions": 1328,
+        "correct": 1056,
+        "entryLv": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "lastLv": [
+          84,
+          84,
+          84,
+          84,
+          84,
+          84
+        ],
+        "enteredStar": 8,
+        "clearStar": 9,
+        "bossStar": 9,
+        "startGold": 65015,
+        "endGold": 180630,
+        "medianTownGold": 138590,
+        "minTownGold": 20915,
+        "grossBattleGold": 1618000,
+        "townOperations": {
+          "shop": 345800,
+          "enhance": 714895,
+          "habitat": 29000,
+          "sales": 0,
+          "claims": 0
+        },
+        "paidEffectGold": 77300,
+        "effectCounts": {
+          "discovery": 2,
+          "rarity": 16,
+          "enchant": 14,
+          "precise": 1
+        },
+        "grossAwardedPartyXp": 182904,
+        "grossAwardedPartyAp": 8424,
+        "gearDrawn": 352,
+        "gearBanked": 327,
+        "gearRetention": 0.9289772727272727,
+        "gearDismantled": 290,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 705,
+          "equipment_stone_": 1,
+          "imprint_stone_": 14,
+          "star_luck_": 16
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 93,
+          "enhancement_stone_": 7,
+          "equipment_stone_": 203,
+          "imprint_stone_": 266,
+          "star_luck_": 1
+        },
+        "itemUse": {
+          "x_potion": 114,
+          "hi_revive_salts": 31,
+          "hi_ether": 20,
+          "mana_m": 2,
+          "vital_m": 2
+        },
+        "discoveredFirst": 39,
+        "discoveredLast": 40,
+        "regionsFirst": 7,
+        "regionsLast": 7
+      },
+      "9": {
+        "firstEntryTrip": 213,
+        "previousBattles": 778,
+        "previousQuestions": 10294,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "trips": 91,
+        "outcomes": {
+          "loss": 4,
+          "clear": 87
+        },
+        "actualWipes": 4,
+        "battles": 455,
+        "wins": 451,
+        "questions": 7148,
+        "correct": 5714,
+        "entryLv": [
+          76,
+          76,
+          76,
+          76,
+          76,
+          76
+        ],
+        "lastLv": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95
+        ],
+        "enteredStar": 9,
+        "clearStar": 9,
+        "bossStar": 9,
+        "startGold": 135720,
+        "endGold": 4158900,
+        "medianTownGold": 1094130,
+        "minTownGold": 57250,
+        "grossBattleGold": 11021500,
+        "townOperations": {
+          "shop": 3119700,
+          "enhance": 3385020,
+          "habitat": 23000,
+          "sales": 0,
+          "claims": 138000
+        },
+        "paidEffectGold": 609000,
+        "effectCounts": {
+          "enchant": 4,
+          "precise": 1,
+          "rarity": 83
+        },
+        "grossAwardedPartyXp": 340044,
+        "grossAwardedPartyAp": 43920,
+        "gearDrawn": 1253,
+        "gearBanked": 1201,
+        "gearRetention": 0.9584996009577015,
+        "gearDismantled": 1234,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 1997,
+          "equipment_stone_": 1,
+          "imprint_stone_": 4,
+          "star_luck_": 83
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 164,
+          "enhancement_stone_": 815,
+          "equipment_stone_": 379,
+          "imprint_stone_": 499,
+          "star_luck_": 1
+        },
+        "itemUse": {
+          "elixir": 344,
+          "hi_ether": 5,
+          "hi_revive_salts": 16,
+          "x_potion": 23,
+          "life_drop": 210,
+          "x_ether": 85
+        },
+        "discoveredFirst": 40,
+        "discoveredLast": 41,
+        "regionsFirst": 7,
+        "regionsLast": 8
+      },
+      "10": {
+        "firstEntryTrip": 318,
+        "previousBattles": 1291,
+        "previousQuestions": 17913,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "trips": 1,
+        "outcomes": {
+          "clear": 1
+        },
+        "actualWipes": 0,
+        "battles": 4,
+        "wins": 4,
+        "questions": 42,
+        "correct": 31,
+        "entryLv": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95
+        ],
+        "lastLv": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95
+        ],
+        "enteredStar": 10,
+        "clearStar": 10,
+        "bossStar": 9,
+        "startGold": 4150100,
+        "endGold": 4189100,
+        "medianTownGold": 4189100,
+        "minTownGold": 4189100,
+        "grossBattleGold": 108600,
+        "townOperations": {
+          "shop": 19300,
+          "enhance": 9500,
+          "habitat": 33000,
+          "sales": 0,
+          "claims": 0
+        },
+        "paidEffectGold": 7800,
+        "effectCounts": {
+          "offense": 1
+        },
+        "grossAwardedPartyXp": 5784,
+        "grossAwardedPartyAp": 288,
+        "gearDrawn": 11,
+        "gearBanked": 11,
+        "gearRetention": 1.0,
+        "gearDismantled": 35,
+        "materialSpent": {
+          "adventure_jewel_": 4,
+          "enhancement_stone_": 62,
+          "equipment_stone_": 0,
+          "imprint_stone_": 0,
+          "star_luck_": 0
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 164,
+          "enhancement_stone_": 960,
+          "equipment_stone_": 385,
+          "imprint_stone_": 506,
+          "star_luck_": 7
+        },
+        "itemUse": {
+          "elixir": 3
+        },
+        "discoveredFirst": 44,
+        "discoveredLast": 44,
+        "regionsFirst": 8,
+        "regionsLast": 8
+      }
+    },
+    "last60": {
+      "trips": 60,
+      "outcomes": {
+        "clear": 60
+      },
+      "actualWipes": 0,
+      "battles": 299,
+      "wins": 299,
+      "questions": 4243,
+      "correct": 3403,
+      "entryLv": [
+        92,
+        92,
+        92,
+        92,
+        92,
+        92
+      ],
+      "lastLv": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "enteredStar": 10,
+      "clearStar": 10,
+      "bossStar": 9,
+      "startGold": 785100,
+      "endGold": 4189100,
+      "medianTownGold": 2169230.0,
+      "minTownGold": 758030,
+      "grossBattleGold": 7221280,
+      "townOperations": {
+        "shop": 1718700,
+        "enhance": 1663360,
+        "habitat": 47500,
+        "sales": 0,
+        "claims": 9000
+      },
+      "paidEffectGold": 396720,
+      "effectCounts": {
+        "rarity": 55,
+        "offense": 2,
+        "discovery": 1
+      },
+      "grossAwardedPartyXp": 60468,
+      "grossAwardedPartyAp": 29376,
+      "gearDrawn": 823,
+      "gearBanked": 823,
+      "gearRetention": 1.0,
+      "gearDismantled": 847,
+      "materialSpent": {
+        "adventure_jewel_": 7,
+        "enhancement_stone_": 916,
+        "equipment_stone_": 0,
+        "imprint_stone_": 0,
+        "star_luck_": 55
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 164,
+        "enhancement_stone_": 960,
+        "equipment_stone_": 385,
+        "imprint_stone_": 506,
+        "star_luck_": 7
+      },
+      "itemUse": {
+        "elixir": 167,
+        "life_drop": 125,
+        "x_ether": 62,
+        "x_potion": 7
+      },
+      "discoveredFirst": 40,
+      "discoveredLast": 44,
+      "regionsFirst": 7,
+      "regionsLast": 8
+    },
+    "postFork": {
+      "trips": 15,
+      "outcomes": {
+        "clear": 15
+      },
+      "actualWipes": 0,
+      "battles": 74,
+      "wins": 74,
+      "questions": 944,
+      "correct": 761,
+      "entryLv": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "lastLv": [
+        95,
+        95,
+        95,
+        95,
+        95,
+        95
+      ],
+      "enteredStar": 10,
+      "clearStar": 10,
+      "bossStar": 9,
+      "startGold": 3209110,
+      "endGold": 4189100,
+      "medianTownGold": 3765100,
+      "minTownGold": 3256170,
+      "grossBattleGold": 1676280,
+      "townOperations": {
+        "shop": 324700,
+        "enhance": 244370,
+        "habitat": 47500,
+        "sales": 0,
+        "claims": 9000
+      },
+      "paidEffectGold": 88720,
+      "effectCounts": {
+        "offense": 2,
+        "rarity": 11,
+        "discovery": 1
+      },
+      "grossAwardedPartyXp": 5784,
+      "grossAwardedPartyAp": 7272,
+      "gearDrawn": 211,
+      "gearBanked": 211,
+      "gearRetention": 1.0,
+      "gearDismantled": 237,
+      "materialSpent": {
+        "adventure_jewel_": 7,
+        "enhancement_stone_": 202,
+        "equipment_stone_": 0,
+        "imprint_stone_": 0,
+        "star_luck_": 11
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 164,
+        "enhancement_stone_": 960,
+        "equipment_stone_": 385,
+        "imprint_stone_": 506,
+        "star_luck_": 7
+      },
+      "itemUse": {
+        "x_ether": 11,
+        "elixir": 35,
+        "life_drop": 14,
+        "x_potion": 7
+      },
+      "discoveredFirst": 41,
+      "discoveredLast": 44,
+      "regionsFirst": 8,
+      "regionsLast": 8,
+      "baselineDiscovered": 40,
+      "baselineRegions": 7,
+      "baselineClearStar": 9
+    }
+  },
+  {
+    "archive": "discovery-retry8-economy-frontier90-a-trip318.tar.gz",
+    "seed": "economy-frontier90-a",
+    "accuracy": 0.9,
+    "sourceTrip": 303,
+    "dependentFork": true,
+    "route": "frontier",
+    "target": "first-regional-12",
+    "exit": "0",
+    "stop": "trip_limit",
+    "full": {
+      "trips": 318,
+      "outcomes": {
+        "clear": 241,
+        "loss": 76,
+        "retreat": 1
+      },
+      "actualWipes": 76,
+      "battles": 1553,
+      "wins": 1477,
+      "questions": 21451,
+      "correct": 19271,
+      "entryLv": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "lastLv": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "enteredStar": 8,
+      "clearStar": 8,
+      "bossStar": 8,
+      "startGold": 10000,
+      "endGold": 7638120,
+      "medianTownGold": 58432.5,
+      "minTownGold": 415,
+      "grossBattleGold": 16220990,
+      "townOperations": {
+        "shop": 2920150,
+        "enhance": 3961690,
+        "habitat": 43100,
+        "sales": 4290,
+        "claims": 142900
+      },
+      "paidEffectGold": 701170,
+      "effectCounts": {
+        "discovery": 40,
+        "enchant": 115,
+        "rarity": 190,
+        "precise": 26
+      },
+      "grossAwardedPartyXp": 865092,
+      "grossAwardedPartyAp": 131960,
+      "gearDrawn": 4103,
+      "gearBanked": 3525,
+      "gearRetention": 0.8591274677065561,
+      "gearDismantled": 3428,
+      "materialSpent": {
+        "adventure_jewel_": 0,
+        "enhancement_stone_": 5585,
+        "equipment_stone_": 26,
+        "imprint_stone_": 115,
+        "star_luck_": 190
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 233,
+        "enhancement_stone_": 1701,
+        "equipment_stone_": 531,
+        "imprint_stone_": 604,
+        "star_luck_": 58
+      },
+      "itemUse": {
+        "potion": 132,
+        "ether": 44,
+        "revive_salts": 31,
+        "return_feather": 1,
+        "throat_drop": 1,
+        "hi_potion": 196,
+        "numb_remedy": 3,
+        "hi_revive_salts": 379,
+        "wake_herb": 1,
+        "panacea": 2,
+        "x_potion": 920,
+        "hi_ether": 321,
+        "mana_m": 46,
+        "vital_m": 10
+      },
+      "discoveredFirst": 4,
+      "discoveredLast": 30,
+      "regionsFirst": 1,
+      "regionsLast": 6
+    },
+    "byStar": {
+      "1": {
+        "firstEntryTrip": 1,
+        "previousBattles": 0,
+        "previousQuestions": 0,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 24,
+        "outcomes": {
+          "clear": 16,
+          "loss": 8
+        },
+        "actualWipes": 8,
+        "battles": 73,
+        "wins": 65,
+        "questions": 641,
+        "correct": 586,
+        "entryLv": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "lastLv": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "enteredStar": 1,
+        "clearStar": 1,
+        "bossStar": 0,
+        "startGold": 10000,
+        "endGold": 7370,
+        "medianTownGold": 3587.5,
+        "minTownGold": 415,
+        "grossBattleGold": 28300,
+        "townOperations": {
+          "shop": 17250,
+          "enhance": 4150,
+          "habitat": 1200,
+          "sales": 0,
+          "claims": 300
+        },
+        "paidEffectGold": 1030,
+        "effectCounts": {
+          "discovery": 4,
+          "enchant": 5,
+          "rarity": 2
+        },
+        "grossAwardedPartyXp": 5604,
+        "grossAwardedPartyAp": 4512,
+        "gearDrawn": 209,
+        "gearBanked": 159,
+        "gearRetention": 0.7607655502392344,
+        "gearDismantled": 86,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 91,
+          "equipment_stone_": 0,
+          "imprint_stone_": 5,
+          "star_luck_": 2
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 7,
+          "enhancement_stone_": 6,
+          "equipment_stone_": 31,
+          "imprint_stone_": 27,
+          "star_luck_": 0
+        },
+        "itemUse": {
+          "potion": 36,
+          "ether": 8,
+          "revive_salts": 11
+        },
+        "discoveredFirst": 4,
+        "discoveredLast": 7,
+        "regionsFirst": 1,
+        "regionsLast": 3
+      },
+      "2": {
+        "firstEntryTrip": 11,
+        "previousBattles": 30,
+        "previousQuestions": 360,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 31,
+        "outcomes": {
+          "loss": 13,
+          "retreat": 1,
+          "clear": 17
+        },
+        "actualWipes": 13,
+        "battles": 102,
+        "wins": 89,
+        "questions": 1309,
+        "correct": 1169,
+        "entryLv": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "lastLv": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "enteredStar": 2,
+        "clearStar": 2,
+        "bossStar": 0,
+        "startGold": 3470,
+        "endGold": 8320,
+        "medianTownGold": 4165,
+        "minTownGold": 1035,
+        "grossBattleGold": 65310,
+        "townOperations": {
+          "shop": 25700,
+          "enhance": 14945,
+          "habitat": 2400,
+          "sales": 615,
+          "claims": 3000
+        },
+        "paidEffectGold": 2790,
+        "effectCounts": {
+          "discovery": 12,
+          "rarity": 6,
+          "enchant": 1
+        },
+        "grossAwardedPartyXp": 34428,
+        "grossAwardedPartyAp": 5856,
+        "gearDrawn": 258,
+        "gearBanked": 192,
+        "gearRetention": 0.7441860465116279,
+        "gearDismantled": 163,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 283,
+          "equipment_stone_": 0,
+          "imprint_stone_": 1,
+          "star_luck_": 6
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 16,
+          "enhancement_stone_": 1,
+          "equipment_stone_": 66,
+          "imprint_stone_": 71,
+          "star_luck_": 2
+        },
+        "itemUse": {
+          "potion": 90,
+          "revive_salts": 15,
+          "ether": 13,
+          "return_feather": 1,
+          "throat_drop": 1,
+          "numb_remedy": 2
+        },
+        "discoveredFirst": 7,
+        "discoveredLast": 12,
+        "regionsFirst": 3,
+        "regionsLast": 3
+      },
+      "3": {
+        "firstEntryTrip": 47,
+        "previousBattles": 142,
+        "previousQuestions": 1566,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "trips": 19,
+        "outcomes": {
+          "loss": 7,
+          "clear": 12
+        },
+        "actualWipes": 7,
+        "battles": 69,
+        "wins": 62,
+        "questions": 873,
+        "correct": 779,
+        "entryLv": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "lastLv": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "enteredStar": 3,
+        "clearStar": 4,
+        "bossStar": 3,
+        "startGold": 5355,
+        "endGold": 5850,
+        "medianTownGold": 7445,
+        "minTownGold": 2665,
+        "grossBattleGold": 89660,
+        "townOperations": {
+          "shop": 30600,
+          "enhance": 24980,
+          "habitat": 1000,
+          "sales": 500,
+          "claims": 600
+        },
+        "paidEffectGold": 5800,
+        "effectCounts": {
+          "discovery": 9,
+          "enchant": 2,
+          "rarity": 5,
+          "precise": 2
+        },
+        "grossAwardedPartyXp": 57468,
+        "grossAwardedPartyAp": 6488,
+        "gearDrawn": 199,
+        "gearBanked": 140,
+        "gearRetention": 0.7035175879396985,
+        "gearDismantled": 150,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 369,
+          "equipment_stone_": 2,
+          "imprint_stone_": 2,
+          "star_luck_": 5
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 22,
+          "enhancement_stone_": 1,
+          "equipment_stone_": 98,
+          "imprint_stone_": 95,
+          "star_luck_": 4
+        },
+        "itemUse": {
+          "hi_potion": 47,
+          "revive_salts": 5,
+          "potion": 6,
+          "numb_remedy": 1,
+          "ether": 4
+        },
+        "discoveredFirst": 12,
+        "discoveredLast": 25,
+        "regionsFirst": 3,
+        "regionsLast": 5
+      },
+      "4": {
+        "firstEntryTrip": 73,
+        "previousBattles": 238,
+        "previousQuestions": 2738,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "trips": 29,
+        "outcomes": {
+          "loss": 24,
+          "clear": 5
+        },
+        "actualWipes": 24,
+        "battles": 104,
+        "wins": 80,
+        "questions": 1465,
+        "correct": 1321,
+        "entryLv": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "lastLv": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "enteredStar": 4,
+        "clearStar": 5,
+        "bossStar": 3,
+        "startGold": 8850,
+        "endGold": 12760,
+        "medianTownGold": 1805,
+        "minTownGold": 1505,
+        "grossBattleGold": 193560,
+        "townOperations": {
+          "shop": 16200,
+          "enhance": 19035,
+          "habitat": 0,
+          "sales": 1535,
+          "claims": 0
+        },
+        "paidEffectGold": 5000,
+        "effectCounts": {
+          "discovery": 8,
+          "enchant": 1,
+          "rarity": 1
+        },
+        "grossAwardedPartyXp": 82944,
+        "grossAwardedPartyAp": 6132,
+        "gearDrawn": 237,
+        "gearBanked": 60,
+        "gearRetention": 0.25316455696202533,
+        "gearDismantled": 69,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 183,
+          "equipment_stone_": 0,
+          "imprint_stone_": 1,
+          "star_luck_": 1
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 30,
+          "enhancement_stone_": 23,
+          "equipment_stone_": 116,
+          "imprint_stone_": 115,
+          "star_luck_": 8
+        },
+        "itemUse": {
+          "hi_potion": 29,
+          "ether": 2
+        },
+        "discoveredFirst": 18,
+        "discoveredLast": 26,
+        "regionsFirst": 4,
+        "regionsLast": 5
+      },
+      "5": {
+        "firstEntryTrip": 102,
+        "previousBattles": 340,
+        "previousQuestions": 4220,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        "trips": 30,
+        "outcomes": {
+          "loss": 11,
+          "clear": 19
+        },
+        "actualWipes": 11,
+        "battles": 105,
+        "wins": 94,
+        "questions": 1047,
+        "correct": 944,
+        "entryLv": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "lastLv": [
+          85,
+          85,
+          85,
+          85,
+          85,
+          85
+        ],
+        "enteredStar": 5,
+        "clearStar": 8,
+        "bossStar": 8,
+        "startGold": 11460,
+        "endGold": 6401380,
+        "medianTownGold": 22590.0,
+        "minTownGold": 2210,
+        "grossBattleGold": 394470,
+        "townOperations": {
+          "shop": 111000,
+          "enhance": 162550,
+          "habitat": 6500,
+          "sales": 1640,
+          "claims": 6500
+        },
+        "paidEffectGold": 40150,
+        "effectCounts": {
+          "discovery": 5,
+          "precise": 16,
+          "rarity": 7,
+          "enchant": 1
+        },
+        "grossAwardedPartyXp": 95454,
+        "grossAwardedPartyAp": 7608,
+        "gearDrawn": 274,
+        "gearBanked": 220,
+        "gearRetention": 0.8029197080291971,
+        "gearDismantled": 231,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 556,
+          "equipment_stone_": 16,
+          "imprint_stone_": 1,
+          "star_luck_": 7
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 216,
+          "enhancement_stone_": 1367,
+          "equipment_stone_": 494,
+          "imprint_stone_": 568,
+          "star_luck_": 46
+        },
+        "itemUse": {
+          "hi_potion": 105,
+          "ether": 13,
+          "hi_revive_salts": 17,
+          "wake_herb": 1,
+          "panacea": 2
+        },
+        "discoveredFirst": 25,
+        "discoveredLast": 29,
+        "regionsFirst": 5,
+        "regionsLast": 6
+      },
+      "6": {
+        "firstEntryTrip": 133,
+        "previousBattles": 450,
+        "previousQuestions": 5302,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "trips": 24,
+        "outcomes": {
+          "clear": 24
+        },
+        "actualWipes": 0,
+        "battles": 119,
+        "wins": 119,
+        "questions": 1436,
+        "correct": 1299,
+        "entryLv": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "lastLv": [
+          85,
+          85,
+          85,
+          85,
+          85,
+          85
+        ],
+        "enteredStar": 6,
+        "clearStar": 8,
+        "bossStar": 8,
+        "startGold": 40840,
+        "endGold": 7534620,
+        "medianTownGold": 52345.0,
+        "minTownGold": 33725,
+        "grossBattleGold": 671800,
+        "townOperations": {
+          "shop": 238200,
+          "enhance": 302920,
+          "habitat": 11000,
+          "sales": 0,
+          "claims": 27500
+        },
+        "paidEffectGold": 50700,
+        "effectCounts": {
+          "discovery": 2,
+          "precise": 3,
+          "rarity": 20,
+          "enchant": 3
+        },
+        "grossAwardedPartyXp": 164526,
+        "grossAwardedPartyAp": 9072,
+        "gearDrawn": 367,
+        "gearBanked": 367,
+        "gearRetention": 1.0,
+        "gearDismantled": 307,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 644,
+          "equipment_stone_": 3,
+          "imprint_stone_": 3,
+          "star_luck_": 20
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 230,
+          "enhancement_stone_": 1678,
+          "equipment_stone_": 530,
+          "imprint_stone_": 600,
+          "star_luck_": 59
+        },
+        "itemUse": {
+          "hi_revive_salts": 24,
+          "x_potion": 65,
+          "ether": 4,
+          "hi_potion": 6,
+          "hi_ether": 31,
+          "mana_m": 2
+        },
+        "discoveredFirst": 28,
+        "discoveredLast": 30,
+        "regionsFirst": 5,
+        "regionsLast": 6
+      },
+      "7": {
+        "firstEntryTrip": 146,
+        "previousBattles": 515,
+        "previousQuestions": 6151,
+        "firstOutcome": "clear",
+        "firstWeapons": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "trips": 47,
+        "outcomes": {
+          "clear": 43,
+          "loss": 4
+        },
+        "actualWipes": 4,
+        "battles": 183,
+        "wins": 179,
+        "questions": 2369,
+        "correct": 2132,
+        "entryLv": [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        "lastLv": [
+          82,
+          82,
+          82,
+          82,
+          82,
+          82
+        ],
+        "enteredStar": 7,
+        "clearStar": 8,
+        "bossStar": 8,
+        "startGold": 49405,
+        "endGold": 1171570,
+        "medianTownGold": 138590,
+        "minTownGold": 12895,
+        "grossBattleGold": 2022020,
+        "townOperations": {
+          "shop": 586600,
+          "enhance": 885185,
+          "habitat": 8000,
+          "sales": 0,
+          "claims": 40000
+        },
+        "paidEffectGold": 145500,
+        "effectCounts": {
+          "rarity": 40,
+          "precise": 2,
+          "enchant": 19
+        },
+        "grossAwardedPartyXp": 142134,
+        "grossAwardedPartyAp": 13344,
+        "gearDrawn": 553,
+        "gearBanked": 530,
+        "gearRetention": 0.9584086799276673,
+        "gearDismantled": 496,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 1194,
+          "equipment_stone_": 2,
+          "imprint_stone_": 19,
+          "star_luck_": 40
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 127,
+          "enhancement_stone_": 5,
+          "equipment_stone_": 292,
+          "imprint_stone_": 359,
+          "star_luck_": 5
+        },
+        "itemUse": {
+          "hi_revive_salts": 72,
+          "x_potion": 171,
+          "hi_ether": 13,
+          "hi_potion": 1,
+          "vital_m": 2
+        },
+        "discoveredFirst": 28,
+        "discoveredLast": 28,
+        "regionsFirst": 5,
+        "regionsLast": 5
+      },
+      "8": {
+        "firstEntryTrip": 174,
+        "previousBattles": 632,
+        "previousQuestions": 7633,
+        "firstOutcome": "loss",
+        "firstWeapons": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "trips": 114,
+        "outcomes": {
+          "loss": 9,
+          "clear": 105
+        },
+        "actualWipes": 9,
+        "battles": 798,
+        "wins": 789,
+        "questions": 12311,
+        "correct": 11041,
+        "entryLv": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "lastLv": [
+          85,
+          85,
+          85,
+          85,
+          85,
+          85
+        ],
+        "enteredStar": 8,
+        "clearStar": 8,
+        "bossStar": 8,
+        "startGold": 123670,
+        "endGold": 7638120,
+        "medianTownGold": 2639590.0,
+        "minTownGold": 50870,
+        "grossBattleGold": 12755870,
+        "townOperations": {
+          "shop": 1894600,
+          "enhance": 2547925,
+          "habitat": 13000,
+          "sales": 0,
+          "claims": 65000
+        },
+        "paidEffectGold": 450200,
+        "effectCounts": {
+          "enchant": 83,
+          "precise": 3,
+          "rarity": 109
+        },
+        "grossAwardedPartyXp": 282534,
+        "grossAwardedPartyAp": 78948,
+        "gearDrawn": 2006,
+        "gearBanked": 1857,
+        "gearRetention": 0.9257228315054835,
+        "gearDismantled": 1926,
+        "materialSpent": {
+          "adventure_jewel_": 0,
+          "enhancement_stone_": 2265,
+          "equipment_stone_": 3,
+          "imprint_stone_": 83,
+          "star_luck_": 109
+        },
+        "lastMaterialHeld": {
+          "adventure_jewel_": 233,
+          "enhancement_stone_": 1701,
+          "equipment_stone_": 531,
+          "imprint_stone_": 604,
+          "star_luck_": 58
+        },
+        "itemUse": {
+          "x_potion": 684,
+          "hi_revive_salts": 266,
+          "vital_m": 8,
+          "hi_ether": 277,
+          "mana_m": 44,
+          "hi_potion": 8
+        },
+        "discoveredFirst": 28,
+        "discoveredLast": 30,
+        "regionsFirst": 5,
+        "regionsLast": 6
+      }
+    },
+    "last60": {
+      "trips": 60,
+      "outcomes": {
+        "clear": 60
+      },
+      "actualWipes": 0,
+      "battles": 413,
+      "wins": 413,
+      "questions": 5797,
+      "correct": 5238,
+      "entryLv": [
+        84,
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "lastLv": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "enteredStar": 8,
+      "clearStar": 8,
+      "bossStar": 8,
+      "startGold": 2514645,
+      "endGold": 7638120,
+      "medianTownGold": 5070360.0,
+      "minTownGold": 2598740,
+      "grossBattleGold": 6653620,
+      "townOperations": {
+        "shop": 792600,
+        "enhance": 521595,
+        "habitat": 12000,
+        "sales": 0,
+        "claims": 58500
+      },
+      "paidEffectGold": 262450,
+      "effectCounts": {
+        "rarity": 58,
+        "enchant": 59,
+        "discovery": 1
+      },
+      "grossAwardedPartyXp": 13980,
+      "grossAwardedPartyAp": 42408,
+      "gearDrawn": 1052,
+      "gearBanked": 1052,
+      "gearRetention": 1.0,
+      "gearDismantled": 1054,
+      "materialSpent": {
+        "adventure_jewel_": 0,
+        "enhancement_stone_": 391,
+        "equipment_stone_": 0,
+        "imprint_stone_": 59,
+        "star_luck_": 58
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 233,
+        "enhancement_stone_": 1701,
+        "equipment_stone_": 531,
+        "imprint_stone_": 604,
+        "star_luck_": 58
+      },
+      "itemUse": {
+        "x_potion": 291,
+        "hi_ether": 80,
+        "mana_m": 4,
+        "hi_revive_salts": 95,
+        "hi_potion": 8
+      },
+      "discoveredFirst": 28,
+      "discoveredLast": 30,
+      "regionsFirst": 5,
+      "regionsLast": 6
+    },
+    "postFork": {
+      "trips": 15,
+      "outcomes": {
+        "clear": 15
+      },
+      "actualWipes": 0,
+      "battles": 98,
+      "wins": 98,
+      "questions": 1355,
+      "correct": 1213,
+      "entryLv": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "lastLv": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "enteredStar": 8,
+      "clearStar": 8,
+      "bossStar": 8,
+      "startGold": 6407030,
+      "endGold": 7638120,
+      "medianTownGold": 7084760,
+      "minTownGold": 6401380,
+      "grossBattleGold": 1513520,
+      "townOperations": {
+        "shop": 144600,
+        "enhance": 70380,
+        "habitat": 12000,
+        "sales": 0,
+        "claims": 6500
+      },
+      "paidEffectGold": 61950,
+      "effectCounts": {
+        "enchant": 15,
+        "rarity": 13,
+        "discovery": 1
+      },
+      "grossAwardedPartyXp": 0,
+      "grossAwardedPartyAp": 10008,
+      "gearDrawn": 248,
+      "gearBanked": 248,
+      "gearRetention": 1.0,
+      "gearDismantled": 251,
+      "materialSpent": {
+        "adventure_jewel_": 0,
+        "enhancement_stone_": 68,
+        "equipment_stone_": 0,
+        "imprint_stone_": 15,
+        "star_luck_": 13
+      },
+      "lastMaterialHeld": {
+        "adventure_jewel_": 233,
+        "enhancement_stone_": 1701,
+        "equipment_stone_": 531,
+        "imprint_stone_": 604,
+        "star_luck_": 58
+      },
+      "itemUse": {
+        "x_potion": 59,
+        "hi_potion": 8,
+        "hi_revive_salts": 21
+      },
+      "discoveredFirst": 29,
+      "discoveredLast": 30,
+      "regionsFirst": 6,
+      "regionsLast": 6,
+      "baselineDiscovered": 28,
+      "baselineRegions": 5,
+      "baselineClearStar": 8
+    }
+  }
+]
