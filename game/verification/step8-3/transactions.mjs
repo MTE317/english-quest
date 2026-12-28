@@ -5,7 +5,7 @@ import {gunzipSync} from 'node:zlib';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {jobMaterials} from '../../js/job-materials.js';
 import {availableJobs,changeJobAndRecommend,jobSkills,learnBlock,learnSkill,learnedSkillLevel,skillMaxLevel,upgradeSkillBlock,upgradeSkill} from '../../js/growth.js';
-import {reenchantSlot,singleSlotOptions,reroll,qualityCrystalBlockReason,enhanceQuote,enhance,canBrew,brew,brewMaterials} from '../../js/workshop.js';
+import {reenchantSlot,singleSlotOptions,reroll,qualityCrystalBlockReason,enhanceQuote,enhance,canBrew,brew,brewMaterials} from '../legacy-adventure-v3/workshop.js';
 import {availableStones} from '../../js/workshop-materials.js';
 import {JOB_ROLES} from '../../js/recommendation-roles.js';
 import {rngFor} from '../../../sim/balance.mjs';

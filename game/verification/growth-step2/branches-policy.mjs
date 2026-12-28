@@ -1,7 +1,7 @@
 // Verification only: use the public workshop and battle APIs, not granted stock.
 import { enemyIntent } from '../../js/battle.js';
 import { maxHp } from '../../js/character.js';
-import { availableAlchemyRecipes, brew, canBrew } from '../../js/workshop.js';
+import { availableAlchemyRecipes, brew, canBrew } from '../legacy-adventure-v3/workshop.js';
 
 const tally=(obj,key,n=1)=>{obj[key]=(obj[key]??0)+n;};
 export const OPTIONAL_SITES=Object.freeze({

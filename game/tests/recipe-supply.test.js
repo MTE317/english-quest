@@ -8,7 +8,7 @@ import { makeEncounter } from '../js/encounter.js';
 import { snapshotRewardProfile } from '../js/monster-rewards.js';
 import { convertMaterials, essenceConversionTarget } from '../js/essences.js';
 import { parseMaterialNeed, matchesNeed } from '../js/town.js';
-import { canBrew, brew, canCraft, craft, craftAccess } from '../js/workshop.js';
+import { canBrew, brew, canCraft, craft, craftAccess } from '../verification/legacy-adventure-v3/workshop.js';
 import { readJson } from './helpers.js';
 
 const old=loadData({adventureV4:false, rules:'legacy', worldLayout:'map5'});

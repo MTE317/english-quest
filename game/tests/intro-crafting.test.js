@@ -9,7 +9,7 @@ import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
 import { rollIntroGathering } from '../js/intro-crafting.js';
 import { rollMonsterMaterials } from '../js/monster-material-drops.js';
 import { isRecipeUnlocked, queueRecipeUnlockNotice } from '../js/recipe-unlocks.js';
-import { craftAccess, canCraft, craft } from '../js/workshop.js';
+import { craftAccess, canCraft, craft } from '../verification/legacy-adventure-v3/workshop.js';
 import { knownCraftMaterialSources } from '../verification/legacy-adventure-v3/craft-material-sources.js';
 import { GameSession } from '../js/save.js';
 import { startRun, startNextBattle, afterBattle, returnToTown, chooseWorldExit } from '../js/dungeon.js';

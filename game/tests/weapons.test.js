@@ -8,7 +8,7 @@ import { canEquip, makeGear, computeStats } from '../js/character.js';
 import { createBattle, makeEnemy, setPending, resolvePending } from '../js/battle.js';
 import { masterBuff } from '../js/job-combat.js';
 import { rollBattleLoot } from '../js/loot.js';
-import { craft } from '../js/workshop.js';
+import { craft } from '../verification/legacy-adventure-v3/workshop.js';
 import { readCsv, readJson } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>

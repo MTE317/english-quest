@@ -7,7 +7,7 @@ import { parseAmounts } from '../js/csv.js';
 import { gearDropPool } from '../js/gear-drop-rules.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { rollStrongEnemyGear } from '../js/loot.js';
-import { canCraft, craft, craftAccess, enchant, enchantFamilies } from '../js/workshop.js';
+import { canCraft, craft, craftAccess, enchant, enchantFamilies } from '../verification/legacy-adventure-v3/workshop.js';
 import { installWorldEnemyRedesign } from '../js/world-enemy-redesign.js';
 import { exitChoices } from '../js/world-journey.js';
 import { readJson } from './helpers.js';

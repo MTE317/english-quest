@@ -6,7 +6,7 @@ import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { withEngineSkillFixtures, equippedGame } from './combat-fixtures.js';
 import { makeGear, maxHp, maxMp, computeStats } from '../js/character.js';
 import { createBattle, makeEnemy, setPending, resolvePending, nextTurn, enemyIntent, skillMp, fleeRate, actionOptions, rand } from '../js/battle.js';
-import { enchantFamilies, enchantCandidates, enchant } from '../js/workshop.js';
+import { enchantFamilies, enchantCandidates, enchant } from '../verification/legacy-adventure-v3/workshop.js';
 import { describeEffect } from '../js/equipment-effects.js';
 import { readCsv, readJson } from './helpers.js';
 

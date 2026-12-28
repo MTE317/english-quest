@@ -5,7 +5,7 @@ import { dataPath } from './helpers.js';
 import { loadGameData } from '../js/gamedata.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { itemShopStock, buyItem } from '../js/town.js';
-import { availableAlchemyRecipes } from '../js/workshop.js';
+import { availableAlchemyRecipes } from '../verification/legacy-adventure-v3/workshop.js';
 import { worldEntries } from '../js/world-journey.js';
 
 test('ブラウザの読込経路で現行地図と帰還の羽の初期配布・店売りを確認する', async t => {

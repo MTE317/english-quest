@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame } from '../js/game-state.js';
-import { craft, craftAccess, enchant, enchantFamilies, enchantCandidates } from '../js/workshop.js';
+import { craft, craftAccess, enchant, enchantFamilies, enchantCandidates } from '../verification/legacy-adventure-v3/workshop.js';
 import { armorAcquisitionDefinition } from '../js/individual-equipment.js';
 import { rollAffixes, affixVariants } from '../js/loot.js';
 import { gearEffects, maxHp, maxMp, makeGear } from '../js/character.js';

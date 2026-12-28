@@ -4,7 +4,7 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { dropRefreshPool, rollDropRefreshGearSet, rollExtraNamedGear } from '../js/drop-refresh.js';
-import { enchantDefinition, reforgeQuote, reforge } from '../js/workshop.js';
+import { enchantDefinition, reforgeQuote, reforge } from '../verification/legacy-adventure-v3/workshop.js';
 import { MemoryStorage, seededRng } from './helpers.js';
 import { withEnchantUI } from './enchant-view-helpers.js';
 

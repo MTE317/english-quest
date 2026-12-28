@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { buildGameData } from '../../js/gamedata.js';
-import { craft,craftAccess,craftNeeds,enhanceQuote } from '../../js/workshop.js?v=regional-craft-quality-1';
+import { craft,craftAccess,craftNeeds,enhanceQuote } from '../legacy-adventure-v3/workshop.js?v=regional-craft-quality-1';
 import { enchantCost } from '../../js/enchantment-roll.js?v=crafted-redesign-1';
 import { matchesNeed,sellPrice } from '../../js/town.js?v=return-rank-1';
 import { createNewGame,defaultPartySpecs } from '../../js/game-state.js';

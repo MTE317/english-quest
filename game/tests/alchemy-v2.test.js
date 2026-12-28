@@ -2,7 +2,7 @@ import { SAVE_KEY } from '../js/save-format.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {alchemyCatalog,alchemyApplies,alchemyGuardTargets,alchemyCategory,putAlchemyEffect,alchemyEffect,tickAlchemyEffects,stochasticExtra,rewardForAlchemyRun,selectAlchemyExpedition,applyAlchemyExpedition,monsterLurePatternWeight} from '../js/alchemy-v2.js';
-import {brewMaterials,brew,canBrew} from '../js/workshop.js';
+import {brewMaterials,brew,canBrew} from '../verification/legacy-adventure-v3/workshop.js';
 import {dropIncenseWeight} from '../js/drop-refresh-incense.js';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs,normalizeSessionGame} from '../js/game-state.js';

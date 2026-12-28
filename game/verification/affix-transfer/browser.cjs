@@ -12,7 +12,7 @@ const assert = require('node:assert/strict');
   const { GameSession } = await import('../../js/save.js');
   const { MemoryStorage } = await import('../../tests/helpers.js');
   const { TRANSFER_CRYSTAL_ID } = await import('../../js/rarity-items.js');
-  const { affixTransferQuote } = await import('../../js/workshop.js');
+  const { affixTransferQuote } = await import('../legacy-adventure-v3/workshop.js');
   const data = await loadLiveData(), game = createNewGame(data,defaultPartySpecs(data));
   game.gold = 20000;
   game.storage.gear = [];

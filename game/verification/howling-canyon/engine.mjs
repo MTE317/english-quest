@@ -9,7 +9,7 @@ import {startRun,startNextBattle,afterBattle,resolveLoot,returnToTown,allowedDun
 import {nextTurn,setPending,resolvePending,prepareQuizAction,battleRewards} from '../../js/battle.js';
 import {maxHp,maxMp,weaponPower,spellPower,armorPieceValue,gearDef,canEquip,equipFromStorage,computeStats} from '../../js/character.js';
 import {stayInn,revive,buyItem,calendarOf} from '../../js/town.js';
-import {canCraft,craft} from '../../js/workshop.js';
+import {canCraft,craft} from '../legacy-adventure-v3/workshop.js';
 const repo=new URL('../../../',import.meta.url).pathname,data=loadData(),N=Number(process.env.SEEDS??16),preparedLevel=Number(process.env.PREPARED_LEVEL??4),sha=execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim();
 export function fingerprint(){const h=createHash('sha256');for(const f of execFileSync('git',['ls-files','game/js','data'],{cwd:repo,encoding:'utf8'}).trim().split('\n'))h.update(f+'\0').update(readFileSync(repo+'/'+f));return h.digest('hex');}
 const hash=fingerprint(),ids=['windward_plain','sunlit_forest','mossy_cave','goblin_quarry','ruined_fort','misty_marsh'],seasons=['spring','summer','autumn','winter'],accuracies=[.65,.8,.95];

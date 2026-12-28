@@ -2,7 +2,7 @@ import { canEquip, computeStats, equipmentAttackPreview, gearDef, SLOTS, slotAcc
 import { equipmentWeight } from '../../js/equipment-weight.js';
 import { skillWeaponBlock } from '../../js/growth.js';
 import { returnItems } from '../../js/dungeon.js';
-import { availableAlchemyRecipes, brew, canBrew, enhanceQuote } from '../../js/workshop.js';
+import { availableAlchemyRecipes, brew, canBrew, enhanceQuote } from '../legacy-adventure-v3/workshop.js';
 import { availableStones } from '../../js/workshop-materials.js';
 
 const round = n => Math.round(n*1000)/1000;

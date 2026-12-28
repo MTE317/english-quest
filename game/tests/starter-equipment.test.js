@@ -11,7 +11,7 @@ import { goldScale } from '../js/gold.js';
 import { GameSession } from '../js/save.js';
 import { actionOptions, createBattle, makeEnemy, nextTurn, setPending } from '../js/battle.js';
 import { returnAfterDefeat, returnToTown, startRun } from '../js/dungeon.js';
-import { enchant, enhanceQuote } from '../js/workshop.js';
+import { enchant, enhanceQuote } from '../verification/legacy-adventure-v3/workshop.js';
 import { gearDropPool } from '../js/gear-drop-rules.js';
 
 const data = realGameData({ world: 'map2' });

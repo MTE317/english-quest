@@ -8,7 +8,7 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8812';
  const {MemoryStorage,seededRng}=await import('../../tests/helpers.js');
  const {createNewGame,defaultPartySpecs}=await import('../../js/game-state.js');
  const {rollOrdinaryBattleGear,dropRefreshPool}=await import('../../js/drop-refresh.js');
- const {enchantDefinition}=await import('../../js/workshop.js');
+ const {enchantDefinition}=await import('../legacy-adventure-v3/workshop.js');
  const {SAVE_KEY,SAVE_V4_KEY}=await import('../../js/storage.js');
  const rng=seededRng(0x8676f701), storage=new MemoryStorage(), session=new GameSession({storage});
  const game=createNewGame(data,defaultPartySpecs(data));

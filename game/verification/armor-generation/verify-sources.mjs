@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { loadData } from '../../../sim/balance.mjs';
 import { auditRecipes } from '../recipe-economy/audit.mjs';
-import { craftAccess } from '../../js/workshop.js';
+import { craftAccess } from '../legacy-adventure-v3/workshop.js';
 
 const data = loadData({ worldLayout: 'map5', armorPreview: true });
 const publicRecipes = [...data.armorEquipment.recipes.values()].filter(row => row.status === 'public');

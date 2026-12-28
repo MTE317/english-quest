@@ -8,7 +8,7 @@ import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js
 import {computeStats,makeGear} from '../js/character.js';
 import {makeEncounter} from '../js/encounter.js';
 import {rollBattleLoot} from '../js/loot.js';
-import {craft,canCraft,enhanceQuote,enchant,bulkDismantleYield,dismantle} from '../js/workshop.js';
+import {craft,canCraft,enhanceQuote,enchant,bulkDismantleYield,dismantle} from '../verification/legacy-adventure-v3/workshop.js';
 import {rollDropRefreshGearSet} from '../js/drop-refresh.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,chooseWorldBounty} from '../js/dungeon.js';
 import {GameSession} from '../js/save.js';

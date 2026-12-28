@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseEffects } from '../js/gamedata.js';
 import { rollSet, uniqueCandidates, rerollValue, numericEffect } from '../js/enchantment-roll.js';
-import { enchant, reroll, craft } from '../js/workshop.js';
+import { enchant, reroll, craft } from '../verification/legacy-adventure-v3/workshop.js';
 
 const read = path => readFileSync(fileURLToPath(new URL('../../data/' + path, import.meta.url)), 'utf8')
   .replace(/^\uFEFF/, '').trim().split(/\r?\n/);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
-import { brew, canBrew, canCraft, craft } from '../js/workshop.js';
+import { brew, canBrew, canCraft, craft } from '../verification/legacy-adventure-v3/workshop.js';
 import { parseAmounts } from '../js/csv.js';
 import { realGameData, seededRng } from './helpers.js';
 import { loadData } from '../../sim/balance.mjs';

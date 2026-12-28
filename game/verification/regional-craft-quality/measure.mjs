@@ -6,7 +6,7 @@ import { equipFromStorage, gearDef, maxHp, maxMp } from '../../js/character.js';
 import { equipBlock, equipSkill, jobSkills, learnBlock, learnSkill } from '../../js/growth.js';
 import { parseAmounts } from '../../js/csv.js';
 import { makeEncounter } from '../../js/encounter.js';
-import { craft, craftAccess } from '../../js/workshop.js';
+import { craft, craftAccess } from '../legacy-adventure-v3/workshop.js';
 import { fight, rngFor } from '../../../sim/balance.mjs';
 
 const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, path]) =>

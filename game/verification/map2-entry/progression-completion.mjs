@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { loadData, rngFor, chooseAction, prepareNextBattle, sourceFingerprint } from '../../../sim/balance.mjs';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { buyGear, buyItem, revive, stayInn, gearShopStock, reviveCost, sellGear } from '../../js/town.js';
-import { canCraft, craft } from '../../js/workshop.js';
+import { canCraft, craft } from '../legacy-adventure-v3/workshop.js';
 import { learnSkill, equipSkill, learnBlock, equipBlock, upgradeSkillBlock, upgradeSkill } from '../../js/growth.js';
 import { GameSession } from '../../js/save.js';
 import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPendingLoot, surveyWorldExit, chooseWorldExit, returnToTown, useItemOutsideBattle } from '../../js/dungeon.js';

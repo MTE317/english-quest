@@ -14,7 +14,7 @@ import {rngFor} from '../../../sim/balance.mjs';
 import {maxHp,maxMp,equipRecommended,equipmentRequiredLevel} from '../../js/character.js';
 import {jobSkills,learnBlock,learnAndEquipSkill,upgradeSkillBlock,upgradeSkill,changeJobAndRecommend,jobChangeFee} from '../../js/growth.js';
 import {availableStones} from '../../js/workshop-materials.js';
-import {enhanceQuote,enhance,dismantle,canBrew,brew,promotionQuote,promoteGearRarity,reforgeQuote,reforge} from '../../js/workshop.js';
+import {enhanceQuote,enhance,dismantle,canBrew,brew,promotionQuote,promoteGearRarity,reforgeQuote,reforge} from '../legacy-adventure-v3/workshop.js';
 import {QUALITY_CRYSTALS,PROMOTION_CRYSTAL_ID} from '../../js/rarity-items.js';
 import {RARITY_FIRST_IDS} from '../../js/rarity-first.js';
 import {autoRecover} from '../../js/auto-recovery.js';

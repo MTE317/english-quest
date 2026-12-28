@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {data,csv,put,write,rngFor,family,stats} from './common.mjs';
 import {P,pool,draw,drawUnique,value,prefers} from './model.mjs';
-import {enchantFamilies} from '../../../game/js/workshop.js';
+import {enchantFamilies} from '../../../game/verification/legacy-adventure-v3/workshop.js';
 const uniqueN=Number(process.env.EQ_UNIQUE_N??1000),trialN=Number(process.env.EQ_EXTRA_N??100000);
 const u=JSON.parse(readFileSync(new URL('./unique-pools.json',import.meta.url))),rows=[],rng=rngFor(20261207);
 for(const e of u){const ids=Object.keys(e.proposedUniquePool);assert.equal(ids.length,4,e.id);assert(!ids.some(id=>id in e.fixed),e.id);const lengths=[],counts={};

@@ -9,7 +9,7 @@ import { rollBattleLoot } from '../js/loot.js';
 import { affixV2CommonBasis, commonAffixV2Preview, affixV2Sample, AFFIX_V2 } from '../js/affix-rulebook-v2.js';
 import { baseStat, computeStats, gearDef, makeGear } from '../js/character.js';
 import { equipmentEffectRows, equipmentProjection } from '../js/equipment-picker-model.js';
-import { enchant, enchantCandidates, reroll } from '../js/workshop.js';
+import { enchant, enchantCandidates, reroll } from '../verification/legacy-adventure-v3/workshop.js';
 import { ENCHANT_POWDER_ID } from '../js/workshop-materials.js';
 
 const data = await loadLiveData({adventureV4:false});

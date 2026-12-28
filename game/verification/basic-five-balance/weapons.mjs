@@ -5,7 +5,7 @@ import {maxHp,maxMp,equipFromStorage} from '../../js/character.js';
 import {learnSkill,equipSkill,equipBlock} from '../../js/growth.js';
 import {createBattle,makeEnemy,setPending,resolvePending,nextTurn,skillMp} from '../../js/battle.js';
 import {rollBattleLoot} from '../../js/loot.js';
-import {craft} from '../../js/workshop.js';
+import {craft} from '../legacy-adventure-v3/workshop.js';
 import {parseAmounts} from '../../js/csv.js';
 const data=loadData(),fingerprint=sourceFingerprint(),runs=32;
 const named={warrior:'steel_sword',knight:'craft_riposte_hammer',black_mage:'craft_siphon_tome',white_mage:'craft_staff_s2',

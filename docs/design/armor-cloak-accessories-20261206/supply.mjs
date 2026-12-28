@@ -4,7 +4,7 @@ import {makeEncounter,planWorldBounty,makeWorldBountyOffer} from '../../../game/
 import {gearDropCount,isStrongGearEnemy,gearDropProfile,STRONG_RARITY_WEIGHTS} from '../../../game/js/gear-drop-rules.js';
 import {rollBattleLoot} from '../../../game/js/loot.js';
 import {sellPrice} from '../../../game/js/town.js';
-import {dismantlePowder} from '../../../game/js/workshop.js';
+import {dismantlePowder} from '../../../game/verification/legacy-adventure-v3/workshop.js';
 import {dismantleFragment,dismantleFragmentCount} from '../../../game/js/workshop-materials.js';
 import {roundGold} from '../../../game/js/gold.js';
 

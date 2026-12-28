@@ -8,7 +8,7 @@ import { dropRefreshNamed,dropRefreshPool,dropRefreshRole,rollDropRefreshGear } 
 import { rollBattleLoot } from '../js/loot.js';
 import { NAMED_BALANCE } from '../js/named-drop-balance.js';
 import { definitionForInstance } from '../js/individual-equipment.js';
-import { canCraft,craft,enchant } from '../js/workshop.js';
+import { canCraft,craft,enchant } from '../verification/legacy-adventure-v3/workshop.js';
 import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
 import {v3AdventureRaw,  MemoryStorage,readJson,seededRng } from './helpers.js';
 

@@ -4,7 +4,7 @@ import { realGameData, MemoryStorage } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { startRun, startNextBattle, travelWorldExit, useIncense } from '../js/dungeon.js';
-import { brew, canBrew, availableAlchemyRecipes } from '../js/workshop.js';
+import { brew, canBrew, availableAlchemyRecipes } from '../verification/legacy-adventure-v3/workshop.js';
 import { stealableIds, stolenItem } from '../js/battle.js';
 import { installDropRefreshIncense, dropIncenseWeight, dropIncenseChoices, dropIncenseLabel } from '../js/drop-refresh-incense.js';
 

@@ -7,7 +7,7 @@ import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { conversionPreview, convertMaterials, essenceStage, essenceWeight } from '../js/essences.js';
 import { essenceExchangeLimit, exchangeEssences } from '../js/essence-exchange.js';
 import { parseMaterialNeed } from '../js/town.js';
-import { canCraft, craft, brew, enchant } from '../js/workshop.js';
+import { canCraft, craft, brew, enchant } from '../verification/legacy-adventure-v3/workshop.js';
 import { makeGear } from '../js/character.js';
 import { rollCommon } from '../js/enchantment-roll.js';
 import { createBattle, makeEnemy, setPending, resolvePending } from '../js/battle.js';

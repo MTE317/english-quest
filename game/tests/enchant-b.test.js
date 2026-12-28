@@ -9,7 +9,7 @@ import { effectFamily, focusCandidates, commonAffixV2Preview, ON_HIT_AFFIX_GENER
 import { RARITY_FIRST_IDS } from '../js/rarity-first.js';
 import { enchantCost } from '../js/enchantment-roll.js';
 import { enchant, enchantDefinition, reforgeQuote, reforge, reenchantSlot, singleSlotOptions,
-  promoteGearRarity, reroll, transferAffix, affixTransferOptions } from '../js/workshop.js';
+  promoteGearRarity, reroll, transferAffix, affixTransferOptions } from '../verification/legacy-adventure-v3/workshop.js';
 
 const data = await loadLiveData({adventureV4:false});
 const beast = 'essence_v2_beast_dragon_1', dragon = 'TYPE_BONUS:dragon';

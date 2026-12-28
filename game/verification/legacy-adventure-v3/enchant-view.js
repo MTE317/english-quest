@@ -13,7 +13,7 @@ import {
   enchant, enchantFamilies, reroll, qualityCrystalBlockReason, singleSlotOptions, reenchantSlot,
   promotionQuote, promoteGearRarity, reforgeQuote, reforge, transferSourceBlockReason,
   transferableAffixKeys, affixTransferOptions, affixTransferQuote, transferAffix,
-} from '../../js/workshop.js?v=step9-debug-cleanup-1';
+} from './workshop.js?v=step9-debug-cleanup-1';
 import { equipmentAffixRating } from '../../js/ui/equipment-effect-display.js?v=step9-debug-cleanup-1';
 import { equipmentIcon } from '../../js/ui/equipment-icons.js?v=step9-debug-cleanup-1';
 import { spriteIcon } from '../../js/ui/item-icons.js?v=step9-debug-cleanup-1';

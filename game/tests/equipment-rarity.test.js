@@ -5,7 +5,7 @@ import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { aptitudeMul, gearDef, makeGear, weaponPower, gearEffects } from '../js/character.js';
 import { equipmentTier } from '../js/equipment-scaling.js';
 import { rollAffixes, rollGearDrop } from '../js/loot.js';
-import { craft, enchant, reroll } from '../js/workshop.js';
+import { craft, enchant, reroll } from '../verification/legacy-adventure-v3/workshop.js';
 
 const data = realGameData();
 const fresh = () => createNewGame(data, defaultPartySpecs(data));

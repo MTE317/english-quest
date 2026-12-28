@@ -4,7 +4,7 @@ import { gearDef, maxHp, maxMp } from '../../js/character.js';
 import { availableJobs, changeJobAndRecommend, equipBlock, equipSkill, jobChangeFee, jobSkills,
   learnBlock, learnAndEquipSkill, learnedSkillLevel, upgradeSkill, upgradeSkillBlock } from '../../js/growth.js';
 import { goldJobUnlockFee, unlockJob } from '../../js/temple.js';
-import { availableAlchemyRecipes, brew, canBrew, canCraft, craft } from '../../js/workshop.js';
+import { availableAlchemyRecipes, brew, canBrew, canCraft, craft } from '../legacy-adventure-v3/workshop.js';
 
 export const growthCases = Object.fromEntries(['beginner','standard','expert'].map(profile => [profile,{
   profile, rate:.8, hours:0, incense:false, craft:profile!=='beginner', jobs:false, recovery:true, supply:true,

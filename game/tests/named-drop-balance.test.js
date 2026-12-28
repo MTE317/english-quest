@@ -15,7 +15,7 @@ import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { MemoryStorage } from './helpers.js';
 import { startRun } from '../js/dungeon.js';
-import { enchant, reroll } from '../js/workshop.js';
+import { enchant, reroll } from '../verification/legacy-adventure-v3/workshop.js';
 import { dropRefreshMonsterInfo, dropRefreshMonsterDropText } from '../js/ui/drop-refresh-catalog.js';
 import { catalogEquipmentDetails } from '../js/ui/equipment-catalog-view.js';
 

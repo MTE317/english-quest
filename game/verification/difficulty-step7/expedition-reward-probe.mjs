@@ -6,7 +6,8 @@ import { loadLiveData } from '../difficulty-design/live-data.mjs';
 import { readSnapshots } from '../difficulty-step5/replay.mjs';
 import { formations } from '../star-winrate/measure.mjs';
 import { rollBattleLoot } from '../../js/loot.js';
-import { brew,canBrew } from '../../js/workshop.js';
+const oldWorkshop = await import('../../js/workshop.js');
+const { brew,canBrew } = oldWorkshop.brew ? oldWorkshop : await import('../legacy-adventure-v3/workshop.js');
 import { applyAlchemyExpedition,selectAlchemyExpedition } from '../../js/alchemy-v2.js';
 import { rngFor } from '../../../sim/balance.mjs';
 

@@ -8,7 +8,7 @@ import { definitionForInstance, individualDefinition, individualRecipe, installI
 import { gearDef, gearEffects, makeGear } from '../js/character.js';
 import { gearDropPool, gearDropCount } from '../js/gear-drop-rules.js';
 import { rollGearDrop, rollStrongEnemyGear } from '../js/loot.js';
-import { canCraft, craft, craftAccess, enchant } from '../js/workshop.js';
+import { canCraft, craft, craftAccess, enchant } from '../verification/legacy-adventure-v3/workshop.js';
 import { weaponHandsForGeneration } from '../js/equipment-rulebook.js';
 import { monsterLootSummary } from '../js/monster-rewards.js';
 import { essenceConversionTarget } from '../js/essences.js';

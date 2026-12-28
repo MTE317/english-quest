@@ -6,7 +6,7 @@ import {createNewGame} from '../../js/game-state.js';
 import {maxHp,maxMp,equipFromStorage,gainXp} from '../../js/character.js';
 import {learnSkill,equipSkill,equipBlock,isLearned} from '../../js/growth.js';
 import {gearShopStock,buyGear,buyItem} from '../../js/town.js';
-import {craft} from '../../js/workshop.js';
+import {craft} from '../legacy-adventure-v3/workshop.js';
 import {createBattle,nextTurn,actionOptions,prepareQuizAction,setPending,resolvePending,finishBattle,battleRewards,skillMp} from '../../js/battle.js';
 import {makeEncounter} from '../../js/encounter.js';
 import {recoverAfterBattle} from '../../js/dungeon.js';

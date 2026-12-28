@@ -10,7 +10,7 @@ import { commonAffixV2Candidates, affixV2CommonBasis, affixV2Sample, effectFamil
 import { rarityFirstQuality } from '../js/rarity-first.js';
 import { affixDisplayRating } from '../js/affix-display-rating.js';
 import { TRANSFER_CRYSTAL_ID, AFFIX_TRANSFER_GOLD } from '../js/rarity-items.js';
-import { affixTransferOptions, affixTransferQuote, transferAffix, transferableAffixKeys, enchant, reroll, promoteGearRarity } from '../js/workshop.js';
+import { affixTransferOptions, affixTransferQuote, transferAffix, transferableAffixKeys, enchant, reroll, promoteGearRarity } from '../verification/legacy-adventure-v3/workshop.js';
 import { stackSellStock, sellStack } from '../js/shop-selling.js';
 import { withEnchantUI } from './enchant-view-helpers.js';
 import { materialIconKey } from '../js/ui/item-icons.js';

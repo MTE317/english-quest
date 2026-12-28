@@ -1,6 +1,6 @@
 import { gearDef } from '../../js/character.js';
 import { actionOptions } from '../../js/battle.js';
-import { brew, canBrew, dismantle, enhance, enhanceQuote, enchant, availableAlchemyRecipes } from '../../js/workshop.js';
+import { brew, canBrew, dismantle, enhance, enhanceQuote, enchant, availableAlchemyRecipes } from '../legacy-adventure-v3/workshop.js';
 import { enchantCost } from '../../js/enchantment-roll.js';
 import { ENCHANT_POWDER_ID, enchantPowderCost, stonePayment, availableStones, dismantleFragment } from '../../js/workshop-materials.js';
 import { conversionPreview, convertMaterials } from '../../js/essences.js';

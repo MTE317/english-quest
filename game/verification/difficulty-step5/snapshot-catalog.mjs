@@ -4,7 +4,7 @@ import { equipmentWeight } from '../../js/equipment-weight.js';
 import { availableJobs, changeJobAndRecommend, equipBlock, equipSkill, jobChangeFee, jobSkills, learnBlock, learnSkill, unequipSkill } from '../../js/growth.js';
 import { availableStones, ENCHANT_POWDER_ID, enchantPowderCost } from '../../js/workshop-materials.js';
 import { rerollBlockReason, enchantCost } from '../../js/enchantment-roll.js';
-import { availableAlchemyRecipes, canBrew, brew, enhance, enhanceQuote, reroll } from '../../js/workshop.js';
+import { availableAlchemyRecipes, canBrew, brew, enhance, enhanceQuote, reroll } from '../legacy-adventure-v3/workshop.js';
 import { defaultPartySpecs } from '../../js/game-state.js';
 
 const compositions={

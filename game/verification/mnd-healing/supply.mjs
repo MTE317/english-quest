@@ -1,7 +1,7 @@
 import { buildGameData } from '../../js/gamedata.js';
 import { loadRaw, measureSupply } from '../monster-materials-v2/supply.mjs';
 import { readJson } from '../../tests/helpers.js';
-import { craftAccess, craftNeeds } from '../../js/workshop.js';
+import { craftAccess, craftNeeds } from '../legacy-adventure-v3/workshop.js';
 import { matchesNeed } from '../../js/town.js';
 import { aptitudeMul } from '../../js/character.js';
 

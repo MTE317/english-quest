@@ -9,7 +9,7 @@ import { definitionForInstance } from '../js/individual-equipment.js';
 import { rollBattleLoot } from '../js/loot.js';
 import { NAMED_DROP_GENERATION } from '../js/drop-refresh-named.js';
 import { dropRefreshPool } from '../js/drop-refresh.js';
-import { enchant, reroll } from '../js/workshop.js';
+import { enchant, reroll } from '../verification/legacy-adventure-v3/workshop.js';
 import { dropRefreshMonsterDropText, dropRefreshMonsterInfo } from '../js/ui/drop-refresh-catalog.js';
 
 const data = await loadLiveData();
