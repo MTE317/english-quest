@@ -91,10 +91,10 @@ test('全★の報酬表、素材の重複と数量、等級下限、追加AP',(
     assert.deepEqual(weights.slice(0,3),[0,0,0]);
     assert.equal(ap,[50,75,100,125,150,175,200,220,240,260,280,300][star-1]);
     const publicRows=crystalRows(data,star);
-    assert.equal(publicRows.length,1);
-    assert.equal(publicRows[0].chance,1);
-    assert.equal(publicRows[0].detail,'×2');
-    assert.match(publicRows[0].name,/星運の魔晶石/);
+    assert.equal(publicRows.length,3);
+    assert.ok(Math.abs(publicRows.reduce((n,r)=>n+r.chance,0)-1)<1e-9);
+    for (const row of publicRows){assert.equal(row.detail,'2回抽選');assert.match(row.name,/星運の魔晶石/);}
+    assert.deepEqual(publicRows.map(r=>r.name),['下級','中級','上級'].map(g=>'星運の魔晶石（'+g+'）'));
     const mats={};
     addRareCrystals(star,mats,()=>0);
     addRareCrystals(star,mats,()=>.99999);

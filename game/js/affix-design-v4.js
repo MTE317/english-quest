@@ -1,5 +1,6 @@
 // Pure generation-4 common-affix engine. No existing equipment, fixed/named
 // drops, saved gear or combat handlers are mutated by this module.
+import { stoneFocusChance } from './adventure-stones-v3.js';
 import { ADVENTURE_DESIGN_V4 as design } from './adventure-design-v4-data.js';
 import { RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
 
@@ -127,7 +128,7 @@ function themedDraw(rows,theme,slot,rng){
 
 // Only passed common minted gear may get a site or paid focus. Named/rare
 // exclusive drops are intentionally left to their own existing issuance path.
-export function rollCommonAffixesV4(def,rarity,rng,{profile=null,focusId=null,isCommon=true,excludedFamilies=[]}={}) {
+export function rollCommonAffixesV4(def,rarity,rng,{profile=null,focusId=null,focusGrade=null,isCommon=true,excludedFamilies=[]}={}) {
   if(!isCommon)throw Error('固有専用枠には共通抽選を適用できません。');
   const count=affixSlotCountV4(rarity),affixes={},origins={};
   let pool=affixV4Candidates(def,excludedFamilies);
@@ -139,7 +140,7 @@ export function rollCommonAffixesV4(def,rarity,rng,{profile=null,focusId=null,is
     let selected=null;
     if(i===0){
       const focused=focusId&&pool.find(row=>row.id===focusId);
-      if(focused&&rng()<affixFocusChanceV4(profile, focusId, rarity))selected=focused;
+      if(focused&&rng()<(Number.isInteger(focusGrade)?stoneFocusChance(focusGrade,profile?.theme===design.families[design.targets[focusId].family].theme):affixFocusChanceV4(profile, focusId, rarity)))selected=focused;
       if(!selected&&profile&&pool.some(row=>row.theme===profile.theme)&&rng()<.4)
         selected=themedDraw(pool,profile.theme,category(def.slot),rng);
     }

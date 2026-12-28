@@ -18,7 +18,7 @@ import {essenceGradeId,essenceGrade} from '../js/essence-grades.js?v=essence-ref
 import {refreshEssenceRow} from '../js/drop-refresh-materials.js?v=step9-debug-cleanup-1';
 import {materialsForEnemy} from '../js/loot.js';
 
-const data=await loadLiveData();
+const data=await loadLiveData({adventureStonesV3:false});
 data.balance.loot_refresh.adventureV4={enabled:true};
 installAdventureRewardsV4(data);
 const site='map1_grassland';

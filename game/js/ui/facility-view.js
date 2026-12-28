@@ -376,7 +376,7 @@ export function workshopView(data, g, act, rng, selection) {
 
   function showDismantleResult({ count, rewards }) {
     // 魔晶石は当選した分だけ先頭に。強化石は★順でまとめる。
-    const crystal = id => id.startsWith('rarity_crystal_')||id.startsWith('star_luck_crystal_');
+    const crystal = id => id.startsWith('rarity_crystal_')||id.startsWith('star_luck_')||id.startsWith('equipment_stone_')||id.startsWith('imprint_stone_');
     rewards.sort(([a], [b]) => Number(crystal(b)) - Number(crystal(a)) || a.localeCompare(b, 'ja', { numeric: true }));
     dialogContent('分解完了', [
       el('p', { class: 'dismantle-total' }, '装備', el('strong', {}, count), '個を分解しました'),

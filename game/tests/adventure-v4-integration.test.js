@@ -8,7 +8,7 @@ import { gearDef, gearEffects, affixSum, makeGear } from '../js/character.js';
 import { affixSlotCountV4, dungeonProfileV4, isAffixV4Gear } from '../js/affix-design-v4.js';
 import { makeEnemy, createBattle, tryV4SkillProc } from '../js/battle.js';
 import { promotionQuote, qualityCrystalBlockReason } from '../js/workshop.js';
-const data=await loadLiveData(),fresh=()=>createNewGame(data,defaultPartySpecs(data));
+const data=await loadLiveData({adventureStonesV3:false}),fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const rng=(seed=77)=>()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
 const nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
 const old={worldVersion:2,dropRarityGeneration:1,dropLineupGeneration:data.dropRefreshRoleIdentityVersion,

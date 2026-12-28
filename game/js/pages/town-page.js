@@ -157,7 +157,7 @@ function guild() {
     }), achievements,
     habitat: () => guildHabitatView(data, session.game, undefined, habitatSelection,
       id => act(game => buyGuildHabitat(data, game, id) ? 'ダンジョン情報を購入しました。' : 'すでに購入済みです。'),
-      key => act(game => '調査報酬：' + claimHabitatReward(data, game, key)
+      (key, choice) => act(game => '調査報酬：' + claimHabitatReward(data, game, key, choice)
         .map(item => item.id === 'gold' ? item.count.toLocaleString('ja-JP') + ' G' : item.name + ' ×' + item.count).join('、') + 'を受け取りました。' +
         (key === EXPLORATION_REWARD ? '探索の心得がパーティー全員に有効になりました。' : ''))),
   }[guildTab];

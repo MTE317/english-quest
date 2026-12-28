@@ -73,5 +73,7 @@ test('public live loader activates V4 and retires alchemy and powder',async()=>{
  assert.equal(game.adventureDesignVersion,4);
  assert.equal(data.alchemyRecipes.length,0);
  assert.equal(data.materials.has('enchant_powder'),false);
- assert.equal(data.materials.has('star_luck_crystal_1'),true);
+ assert.equal(data.materials.has('star_luck_crystal_1'),false);
+ assert.equal(data.materials.has('star_luck_low'),true);
+ assert.equal(game.adventureStoneVersion,3);
 });

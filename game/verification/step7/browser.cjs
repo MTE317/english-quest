@@ -74,7 +74,8 @@ const saveKey='englishQuest.save.v5',learningKey='englishQuest.learning.v2';
     await inject(null);await retry.click();await result.waitFor();
     assert.equal(await daily(),2);assert.equal((await state()).run.battle.learningRewards.answers,2);
     console.log('PASS battle question, learning and combat save failure/retry/reload');
-    // The retained menu is static: it must not load game masters or touch storage.
+    // The town-only debug actions must be unavailable during a live expedition.
+    // Loading the guarded module is allowed; it must not load masters or touch storage.
     const other=await context.newPage();other.on('pageerror',e=>errors.push(e.message));
     await page.evaluate(()=>{
       localStorage.setItem('englishQuest.dev.englishQuest.save.v5','retired-dev-save');
@@ -88,8 +89,9 @@ const saveKey='englishQuest.save.v5',learningKey='englishQuest.learning.v2';
     await other.goto(base+'/game/debug.html');
     await other.getByRole('heading',{name:'開発用メニュー'}).waitFor();
     assert.equal(await other.getByRole('link',{name:'セーブの確認・初期化'}).getAttribute('href'),'save.html');
-    assert.equal(await other.locator('button,script').count(),0);
-    assert.ok(menuRequests.every(path=>!path.endsWith('.js')&&!path.startsWith('/data/')));
+    await other.getByText('冒険中は操作できません。町に戻ってから使用してください。',{exact:true}).waitFor();
+    assert.equal(await other.locator('button').count(),0);
+    assert.ok(menuRequests.every(path=>!path.startsWith('/data/')));
     assert.deepEqual(await storageSnapshot(other),beforeMenu);
     other.off('request',capture);
     await other.goto(base+'/game/records.html');

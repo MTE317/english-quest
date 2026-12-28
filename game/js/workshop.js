@@ -1,3 +1,4 @@
+import { stoneV3Active, stoneSalvageRolls, pickStone } from './adventure-stones-v3.js';
 import { enhancementMana, manaPlan } from './mana.js?v=step9-debug-cleanup-1';
 import { samePayment } from './material-payment.js?v=step9-debug-cleanup-1';
 import { rarityFirstGear, rarityFirstQuality, validRarityWeights, rarityFirstTier, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
@@ -336,8 +337,9 @@ function disposeGear(data, game, gears, rng) {
   for (const [id,qty] of Object.entries(quote.stones ?? {})) add(id,qty);
   for (const [id, qty] of Object.entries(quote.craftRefund ?? {})) add(id, qty);
   // 見積やキャンセルでは抽選しない。単品も一括も対象1点ごとに1回だけ判定。
-  for (const { id, chance } of crystalRolls) {
+  for (const { id:fixed, chance, choices } of crystalRolls) {
     if (rng() < chance) {
+      const id=choices?pickStone(choices,rng):fixed;
       add(id, 1);
       const crystals = quote.crystals ??= {};
       crystals[id] = (crystals[id] ?? 0) + 1;
@@ -388,7 +390,8 @@ export function bulkDismantleYield(data, gears) {
       const v4=affixV4Active(data)||isAffixV4Gear(gear);
       const crystal = v4?starLuckCrystalId(star):crystalByRarity.get(rarity);
       const chance = v4?STAR_LUCK_DISMANTLE_CHANCE[rarity]:data.balance.equipment_economy.dismantle?.crystalChance?.[rarity];
-      if (crystal && chance > 0 && data.materials.has(crystal)) {
+      if(stoneV3Active(data))crystalRolls.push(...stoneSalvageRolls(definitionForInstance(data,gear),gear,rarity));
+      else if (crystal && chance > 0 && data.materials.has(crystal)) {
         crystalRolls.push({ id: crystal, chance });
       }
     } else if (!starStoneActive(data) || star!==0) {
@@ -425,8 +428,8 @@ export function dismantleRewardLines({ fragments, powder, craftRefund, stones, c
     ...Object.entries(crystals ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + 'を' + qty + '個')]
     .filter(Boolean);
   const chances = new Map();
-  for (const { id, chance } of crystalRolls ?? []) {
-    const label = (data?.materials.get(id)?.name ?? id) + ' ' + (chance * 100) + '%';
+  for (const { id, chance, choices } of crystalRolls ?? []) {
+    const label = (choices?choices.map(([key])=>data?.materials.get(key)?.name??key).join(' または '):(data?.materials.get(id)?.name ?? id)) + ' ' + Math.round(chance*1000)/10 + '%';
     chances.set(label, (chances.get(label) ?? 0) + 1);
   }
   const preview = [...chances].map(([label, count]) => count === 1 ? label : label + '×' + count + '回');

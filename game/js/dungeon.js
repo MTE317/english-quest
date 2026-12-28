@@ -1,3 +1,4 @@
+import { stoneV3Active, rollClearStones, STONE_V3 } from './adventure-stones-v3.js';
 import { activeDungeonLootGeneration } from './dungeon-loot-profile.js';
 import { queueArenaUnlockNotice } from './arena-jobs.js?v=champion-combat-2';
 import { addRareEncounter, rareSpeciesEnabled } from './rare-species.js';
@@ -157,6 +158,7 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   if(run.affixDesignVersion===AFFIX_DESIGN_V4&&run.adventureSiteV4!==node.id){
     run.adventureSiteV4=node.id;
     run.adventureEffectsV4=[];
+    delete run.stoneFirstClear;
     run.adventureLockedSlotsV4=[];
     for(const [slot,x] of Object.entries(run.incense??{}))
       if(!incenseMatchesStar(x,node.rank))delete run.incense[slot];
@@ -345,6 +347,9 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   if(v4&&(dropIncenseId||bountyLure||[alchemySelection,resistanceIncense,incenseSelection].some(x=>x&&Object.values(x).some(Boolean))))
     throw Error('旧方式のお香は使用できません。');
   const ctx=v4?adventureContextV4(data,session.game,dungeonId):null;
+  const firstStoneChoice=adventureQuote?.firstStoneChoice;
+  if(firstStoneChoice&&(!ctx?.stoneV3||ctx.cleared||!STONE_V3.kindsByStar[node.rank].includes(firstStoneChoice.kind)||!Object.hasOwn(STONE_V3.imprintNames,firstStoneChoice.family)))
+    throw Error('初踏破報酬の指定が不正です。');
   const quote=v4?quoteAdventureEffectsV4(session.game,ctx,selection,adventureQuoteOptions):null;
   if(v4&&quote.gold+fee>session.game.gold)throw Error('遠征費と追加効果の合計ゴールドが不足しています。');
   if(v4&&selection.length&&!adventureQuote)throw Error('出発前に消費素材を確認してください。');
@@ -380,9 +385,11 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     run.overlevelDungeonXpRates = data.balance.rewards.overlevel_dungeon_xp?.slice();
     const horizonBudget=horizonAllowance(data,game); if(horizonBudget)run.horizonMpBudget=horizonBudget;
     if(v4){
+      run.adventureStonesV3=stoneV3Active(data);
       const effects=commitAdventurePaymentV4(game,run,adventureContextV4(data,game,dungeonId),selection,adventureQuote??quote,adventureQuoteOptions);
       run.adventureSiteV4=dungeonId;
       run.adventureEffectsV4=effects.filter(e=>!isAdventureCombatV4(e));
+      if(firstStoneChoice)run.stoneFirstClear={...firstStoneChoice};
       run.adventureLockedSlotsV4=[];
       run.incense={};
       effects.forEach((e,i)=>{
@@ -921,6 +928,13 @@ export function afterBattle(data, session, updateTown) {
       const goldBonus = Math.max(0, ...survivors.map((m) => memberMods(data, m).gold ?? 0));
       loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run });
       const star=data.dungeons.get(run.dungeonId).rank;
+      const last=run.floor===runFloorCount(data,run)&&run.battleIndex+1>=runFloorRow(data,run).battles;
+      if(run.adventureStonesV3&&last&&b.encounterKind!=='bounty'){
+        const reward=rollClearStones(run.dungeonId,star,!(g.cleared?.[run.dungeonId]>0),run.adventureEffectsV4,seededRng(run),run.stoneFirstClear);
+        for(const [id,count] of Object.entries(reward)){
+          const row=loot.materials.find(m=>m.id===id);if(row)row.count+=count;else loot.materials.push({id,count});
+        }
+      }
       if(run.affixDesignVersion!==AFFIX_DESIGN_V4&&rewardForAlchemyRun(run,star,'stone')){
         run.alchemyStoneWins=(run.alchemyStoneWins??0)+1;
         if(run.alchemyStoneWins%3===0)loot.materials.push({id:starStoneId(star),count:1});

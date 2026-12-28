@@ -1,3 +1,4 @@
+import { stoneV3Active, luckStone, STONE_V3 } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { starLuckCrystalId } from './adventure-effects-v4.js';
 import { QUALITY_CRYSTALS, TRANSFER_CRYSTAL_ID, PROMOTION_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
@@ -37,6 +38,7 @@ export function addRareCrystals(star,mats,rng) {
 }
 
 export function crystalRows(data,star) {
+  if(stoneV3Active(data))return [0,1,2].map(g=>({name:data.materials.get(luckStone(g)).name,detail:'2回抽選',chance:STONE_V3.grade[star<=2?0:star<=4?1:star<=8?2:3][5][g]/100}));
   if(affixV4Active(data))return [{name:data.materials.get(starLuckCrystalId(star)).name,detail:'×2',chance:1}];
   return rareRewards(star).crystal.map((weight,i)=>({
     name:data.materials.get(materials[i]).name, detail:'×'+counts[i], chance:weight/100,

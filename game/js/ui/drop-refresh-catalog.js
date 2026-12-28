@@ -1,3 +1,4 @@
+import { stoneV3Active, siteStoneSources, siteStoneProfile, enemyStoneProfile, STONE_V3, STONE_ROLES, GRADE_NAMES } from '../adventure-stones-v3.js';
 import { affixV4Active, dungeonProfileV4, dungeonGearWeightV4, V4_THEME_NAMES } from '../affix-design-v4.js';
 import { BOUNTY_NAMED_EPIC_RATE } from '../named-drop-balance.js?v=named-balance-1';
 import { DUNGEON_LOOT_CATEGORIES, dungeonLootProfile, dungeonLootCategoryWeight, dungeonThemeLabel } from '../dungeon-loot-profile.js';
@@ -28,6 +29,7 @@ export function dropRefreshSiteInfo(data, dungeonId) {
   for (const { category, weight } of pool) totals.set(category, (totals.get(category) ?? 0) + weight*(v4?dungeonGearWeightV4(profile,category):dungeonLootCategoryWeight(profile,category)));
   const sum = [...totals.values()].reduce((a,b) => a+b,0);
   return {
+    dungeonId,
     star, floors:node.battles,
     ...(profile&&v4?{tendency:{v4:true,category:profile.category?CATEGORY_LABELS[profile.category]:'特になし（共通比率）',categoryKey:profile.category,primary:V4_THEME_NAMES[profile.theme],primaryKey:'family:'+profile.theme,chance:profile.affixChance}}:profile?{tendency:{category:profile.category?CATEGORY_LABELS[profile.category]:'特になし（共通比率）',
       categoryKey:profile.category, primary:dungeonThemeLabel(data,profile.primary), secondary:dungeonThemeLabel(data,profile.secondary),
@@ -173,6 +175,41 @@ export function lootThemeChip(key,label,priority) {
 export function lootCategoryIcon(key) { return spriteIcon(CATEGORY_SPRITES[key]); }
 
 // Same actual-rate display in purchased habitat and the searchable loot catalog.
+export function stoneSiteInfo(data,id){
+  if(!stoneV3Active(data))return null;
+  const p=siteStoneProfile(id),src=siteStoneSources(id);if(!p||!src)return null;
+  return {p,src};
+}
+export function stoneProfileView(data,id,monster=false){
+  if(!stoneV3Active(data))return null;
+  const p=monster?enemyStoneProfile(id):siteStoneProfile(id);
+  if(!p)return null;
+  const fmt=(pairs,names)=>pairs.map(([k,w])=>names[k]+' '+fmtRate(w)).join(' ／ ');
+  const src=monster?null:siteStoneSources(id);
+  const n=monster?null:worldNodes(data).find(n=>n.id===id);
+  const star=n?siteRank(data,n):0, band=star<=2?0:star<=4?1:star<=8?2:3;
+  const roles=['通常敵','強敵','中ボス','ボス','賞金首','希少種'];
+  const gradeText=i=>STONE_V3.grade[band][i].map((w,g)=>GRADE_NAMES[g]+' '+w+'%').join('／');
+  const odds=star?el('details',{},el('summary',{},'勝利時の抽選率・等級'),
+    ...roles.map((label,i)=>el('div',{class:'site-loot-caption small'},
+      el('strong',{},label+'：'),
+      '装備 '+fmtRate(STONE_V3.battleRates.equip[i])+'／刻印 '+fmtRate(STONE_V3.battleRates.imprint[i])+(i===4?'（2個）':'')+
+      '／星運 '+(i===5?'魔晶石型のみ2個確定':fmtRate(STONE_V3.battleRates.luck[i])+(i===4?'（2個）':'')),
+      el('p',{class:'small muted'},gradeText(i)))),
+    el('p',{class:'small muted'},'通常戦は勝利ごとに最上位の敵区分を1回抽選。希少種は別枠。刻印石・星運の等級比率は当選後に適用。')):null;
+  return el('div',{class:'site-loot-affixes'},
+    el('h5',{},monster?'冒険素材（敵固有候補）':'冒険素材のドロップ傾向'),
+    el('p',{},'装備魔石：'+fmt(p.equip,STONE_V3.equipNames)),
+    el('p',{},'刻印石：'+fmt(p.imprint,STONE_V3.imprintNames)),
+    el('p',{class:'small muted'},monster?'戦闘当選後の敵固有素材候補の内訳。実際の敵・地点抽選と等級抽選は別。':'戦闘当選後の地点素材候補の内訳。装備は30%、刻印は20%が地点由来。踏破報酬にも適用。'),
+    src?el('details',{},el('summary',{},'設計上の産地期待値（敵・地点合算）'),
+      el('p',{class:'small muted'},'討伐・踏破できた場合の1周あたりの平均。分解・初踏破・図鑑報酬なし。'),
+      el('strong',{},'装備魔石'),
+      ...src.equip.map(([k,v])=>el('div',{class:'site-loot-caption small'},STONE_V3.equipNames[k]+' '+v.toFixed(3)+'個')),
+      el('strong',{},'刻印石'),
+      ...src.imprint.map(([k,v])=>el('div',{class:'site-loot-caption small'},STONE_V3.imprintNames[k]+' '+v.toFixed(3)+'個'))):null,
+    odds,monster?null:el('p',{class:'small muted'},'星運の魔晶石：下級・中級・上級。勝利時の抽選・魔晶石型希少種・装備分解・図鑑報酬で入手。'));
+}
 export function showSiteDropRates(info, data) {
   if (!info) return null;
   const {tendency} = info;
@@ -206,6 +243,7 @@ export function showSiteDropRates(info, data) {
       el('div',{class:'site-loot-themes'},
         lootThemeChip(tendency.primaryKey,tendency.primary,tendency.v4?null:'主テーマ'),
         tendency.v4?null:lootThemeChip(tendency.secondaryKey,tendency.secondary,'副テーマ'))) : null,
+    stoneProfileView(data,info.dungeonId),
     details.length ? el('details',{class:'site-loot-rules'},
       el('summary',{},'詳しい抽選仕様'),details) : null);
 }

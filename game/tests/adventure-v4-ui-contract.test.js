@@ -17,6 +17,7 @@ globalThis.fetch=async url=>{
   if(String(url).endsWith('/balance.json')){
     const json=JSON.parse(text.replace(/^\uFEFF/,''));
     json.loot_refresh.adventureV4={enabled:true};
+    json.loot_refresh.adventureStonesV3=false;
     text=JSON.stringify(json);
   }
   return new Response(text);
