@@ -19,6 +19,17 @@ const key = 'englishQuest.save.v5';
           window.testAudioPlayers = [];
           window.bgmStarts = [];
           window.entranceReveals = [];
+          // 大量のゲーム素材を読み込むとResource Timingの既定バッファが埋まるため、
+          // 実際のHTMLImageElement.decodeの成功を直接観測する。
+          window.decodedEntranceArt = new Set();
+          const nativeDecode = HTMLImageElement.prototype.decode;
+          HTMLImageElement.prototype.decode = function() {
+            const src = this.src;
+            return nativeDecode.call(this).then(result => {
+              if (this.naturalWidth > 0) decodedEntranceArt.add(src);
+              return result;
+            });
+          };
           window.readEntranceLayout = () => {
             const rect = selector => {
               const r = document.querySelector(selector).getBoundingClientRect();
@@ -53,8 +64,8 @@ const key = 'englishQuest.save.v5';
               statusReady: allies.every(ally => ally.querySelector('.pixel-portrait') && ally.querySelector('.battle-unit-name') &&
                 ['hp','mp','ultimate'].every(kind => ally.querySelector('.battle-resource.'+kind+' .battle-meter'))),
               locked, names, layout: readEntranceLayout(),
-              // 実際のCSSアトラスもフェード開始前に読み込まれていることを確認する。
-              commandArt: performance.getEntriesByType('resource').some(entry => /\/assets\/battle-commands\.png(?:\?|$)/.test(entry.name) && entry.responseEnd > 0),
+              // 実際のCSSアトラスもフェード開始前にデコード済みであることを確認する。
+              commandArt: [...decodedEntranceArt].some(url => /\/assets\/battle-commands\.png(?:\?|$)/.test(url)),
               bgm: bgmStarts.length,
             });
             // inert中はDOMを直接押しても初回の学習問題を開始しない。
@@ -117,7 +128,7 @@ const key = 'englishQuest.save.v5';
         assert.equal(reveal.locked, true, '演出中はコマンド操作をロック');
         assert.deepEqual(reveal.names, ['attack','guard','skill','ultimate','item','flee'],
           '暗転解除時に実際の6コマンドが揃う');
-        assert.equal(reveal.commandArt, true, 'コマンド画像アトラスの取得がフェード前に完了する');
+        assert.equal(reveal.commandArt, true, 'コマンド画像アトラスのデコードがフェード前に完了する');
         assert.equal(reveal.round, 0, '暗転中は戦闘進行を始めない');
         assert.equal(reveal.turn, null);
         assert.equal(reveal.bgm, 0, '暗転中はBGMを開始しない');
