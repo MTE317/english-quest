@@ -3,7 +3,7 @@ import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { intrinsicEffectDisplays } from '../equipment-effects.js?v=rarity-release-1';
 import { affixDisplayRating } from '../affix-display-rating.js?v=ultimate-rarity-2';
 import { gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { aptitudeGrade, aptitudeMul, gearFixedEffects } from '../character.js?v=battle-step3-1';
+import { aptitudeGrade, aptitudeMul, gearFixedEffects } from '../character.js?v=perf-step8-1';
 
 export function equipmentEffectLine({ label, amount, note }, { fixed = false, prefix = '', hideLabel = false, original, rating } = {}) {
   const detail = [note, original == null ? '' : `元の数値 ${original}`].filter(Boolean).join(' ／ ');

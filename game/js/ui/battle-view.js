@@ -1,4 +1,4 @@
-import { openSkillDetails } from './skill-details.js?v=battle-step3-1';
+import { openSkillDetails } from './skill-details.js?v=perf-step8-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
 import { readCombatFormula } from '../combat-formula.js';
@@ -13,23 +13,23 @@ import { battleCheckpoint } from '../battle-checkpoint.js';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=step9-debug-cleanup-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=final-bgm-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=battle-step3-1';
-import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=battle-step3-1';
-import { maxHp, maxMp } from '../character.js?v=battle-step3-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=perf-step8-1';
+import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=perf-step8-1';
+import { maxHp, maxMp } from '../character.js?v=perf-step8-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=observed-actions-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
-import { battleEnemyDetail } from './battle-enemy-detail.js?v=town-step5-1';
-import { affinityView } from './enemy-affinity-view.js?v=town-step5-1';
+import { battleEnemyDetail } from './battle-enemy-detail.js?v=perf-step8-1';
+import { affinityView } from './enemy-affinity-view.js?v=perf-step8-1';
 import { startBattleMusic } from '../battle-music.js?v=final-bgm-1';
 import { afterDungeonEntrance } from './dungeon-entrance.js?v=battle-entrance-art-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=victory-overlay-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
-import { ultimateGauge } from './skill-presentation.js?v=battle-step3-1';
-import { skillIcon } from './skill-icons.js?v=battle-step3-1';
+import { ultimateGauge } from './skill-presentation.js?v=perf-step8-1';
+import { skillIcon } from './skill-icons.js?v=perf-step8-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=battle-step3-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=perf-step8-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=step9-debug-cleanup-1';
 import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-tactics-map5-1';
 
@@ -451,6 +451,9 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const hits = Array.isArray(previousHits) ? [...previousHits, ...nextHits] : nextHits;
     return checkpoint(async () => {
       if (b.result) {
+        stopQuestionFit?.();
+        stopQuestionFit = null;
+        cancelAnimationFrame(panelFocusFrame);
         if (hits.length || enemyActions.length) {
           drawField(null);
           panel.inert = true;

@@ -2,15 +2,15 @@ import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { luckStone } from '../adventure-stones-v3.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=material-detail-1';
-import { loadGameData } from '../gamedata.js?v=load-assets-step6-1';
+import { loadGameData } from '../gamedata.js?v=perf-step8-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=town-step5-1';
+import { normalizeSessionGame } from '../game-state.js?v=perf-step8-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
-  studyBuckets, bucketStart, studyRewardLabel, studyMaterialKinds, studyMaterialRange, studyGradeWeights } from '../study-journal.js?v=town-step5-1';
+  studyBuckets, bucketStart, studyRewardLabel, studyMaterialKinds, studyMaterialRange, studyGradeWeights } from '../study-journal.js?v=perf-step8-1';
 
 const view = document.getElementById('view');
 const session = new GameSession({storage:safeStorage()});
@@ -186,9 +186,9 @@ function draw() {
   if (!session.game?.party) { render(view, el('p', {}, '先にパーティーを作成してください。'), el('a', { href: 'party.html', class: 'btn' }, 'パーティーを作る')); return; }
   if (session.inDungeon || session.readOnly) { render(view, el('p', {}, session.inDungeon ? '町に帰ってから学習を記録できます。' : 'このセーブは読み取り専用です。'), el('a', { href: session.inDungeon ? 'dungeon.html' : 'index.html', class: 'btn' }, '戻る')); return; }
   const entries = journalOf(session.game).entries;
-  const status = journalStatus(session.game, config, data);
-  const cards = [['累計', status.total], ['今日', studyBuckets(entries, 'day', localDate(), 1)[0].minutes],
-    ['今週', studyBuckets(entries, 'week', localDate(), 1)[0].minutes], ['今月', studyBuckets(entries, 'month', localDate(), 1)[0].minutes]];
+  const status = activeTab === 'gacha' ? journalStatus(session.game, config, data) : null;
+  const cards = activeTab === 'journal' ? [['累計', entries.reduce((sum, row) => sum + row.minutes, 0)], ['今日', studyBuckets(entries, 'day', localDate(), 1)[0].minutes],
+    ['今週', studyBuckets(entries, 'week', localDate(), 1)[0].minutes], ['今月', studyBuckets(entries, 'month', localDate(), 1)[0].minutes]] : [];
   render(view, el('div', { class: 'study-journal' },
     el('p', { class: 'muted' }, '現実で学んだ時間を、冒険の力に。'),
     message ? el('p', { class: isError ? 'panel error' : 'panel', role: isError ? 'alert' : 'status' }, message) : null,
@@ -204,6 +204,7 @@ function draw() {
 (async () => {
   try {
     if (showBlockedSave(view, session)) return;
+    if (!session.game && !session.run) { draw(); return; }
     const [gd, rewards] = await Promise.all([loadGameData(), loadJson('study_rewards.json')]);
     data = gd; config = rewards.data;
     if (session.game && !session.readOnly && !session.inDungeon) normalizeSessionGame(data, session);

@@ -4,29 +4,29 @@ import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { equipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { availableAp } from '../ap.js?v=step9-save-1';
-import { baseStat, STAT_LABEL } from '../character.js?v=battle-step3-1';
+import { baseStat, STAT_LABEL } from '../character.js?v=perf-step8-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=load-assets-step6-1';
+import { loadGameData } from '../gamedata.js?v=perf-step8-1';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=town-step5-1';
-import { seededRng } from '../dungeon.js?v=town-step5-1';
-import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, skillWeaponBlock } from '../growth.js?v=battle-step3-1';
+import { normalizeSessionGame } from '../game-state.js?v=perf-step8-1';
+import { seededRng } from '../dungeon.js?v=perf-step8-1';
+import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, skillWeaponBlock } from '../growth.js?v=perf-step8-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=town-step5-1';
+import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=perf-step8-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=material-detail-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=town-step5-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=perf-step8-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=town-step5-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=town-step5-1';
-import { lootCatalogView } from '../ui/loot-catalog-view.js?v=town-step5-1';
-import { claimHabitatReward } from '../guild-habitat-rewards.js?v=town-step5-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=perf-step8-1';
+import { lootCatalogView } from '../ui/loot-catalog-view.js?v=perf-step8-1';
+import { claimHabitatReward } from '../guild-habitat-rewards.js?v=perf-step8-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';
 import { portraitIcon } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=town-step5-1';
+import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=perf-step8-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=step9-debug-cleanup-1';
-import { recoverTownParty } from '../town-recovery.js?v=battle-step3-1';
+import { recoverTownParty } from '../town-recovery.js?v=perf-step8-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
@@ -332,7 +332,9 @@ function draw() {
     facility.show());
 }
 
-function refresh() {
+async function refresh() {
+  if (blockedSaveMessage(session) || (!session.game && !session.run)) { draw(); return; }
+  data ??= await loadGameData();
   if (session.game && !session.readOnly) {
     normalizeSessionGame(data, session);
     if (session.inDungeon || session.store.isCurrent()) session.save();
@@ -353,14 +355,13 @@ function refresh() {
       history.replaceState(null, '', url);
     }
     if (blockedSaveMessage(session)) { draw(); return; }
-    data = await loadGameData();
-    refresh();
+    await refresh();
     if (location.hash === '#job-payment') document.getElementById('job-payment')?.scrollIntoView({block:'nearest'});
     window.addEventListener('pageshow', (event) => {
       if (!event.persisted) return;
       session.load();
       flash = null;
-      refresh();
+      refresh().catch(error => render(view, el('p', { class: 'error' }, `読み込みに失敗：${error.message}`)));
     });
   } catch (e) {
     render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`), session.loadStatus === 'unsupported' ? el('a', {class:'btn', href:'save.html'}, 'セーブ管理へ') : null);

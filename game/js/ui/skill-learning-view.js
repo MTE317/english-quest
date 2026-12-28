@@ -1,15 +1,15 @@
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { availableAp } from '../ap.js?v=step9-save-1';
 import { capacity, usedCapacity, isJobMastered, isLearned, skillMaxLevel, effectiveSkill,
-  refreshUltimateTraining } from '../growth.js?v=battle-step3-1';
-import { skillMp } from '../battle.js?v=battle-step3-1';
+  refreshUltimateTraining } from '../growth.js?v=perf-step8-1';
+import { skillMp } from '../battle.js?v=perf-step8-1';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
-import { replaceSkills, saveLoadout } from '../skill-loadout.js?v=battle-step3-1';
-import { learningCatalog, learningEntry, filterLearning, trainSkill } from '../skill-learning.js?v=battle-step3-1';
-import { skillLoadoutKind, equippedSkillIds, skillWeaponText, prerequisiteText } from './skill-presentation.js?v=battle-step3-1';
-import { skillIcon } from './skill-icons.js?v=battle-step3-1';
-import { skillUpgradeView } from './skill-upgrade.js?v=battle-step3-1';
-import { popup, exchange, loadoutCategory } from './skill-loadout-view.js?v=battle-step3-1';
+import { replaceSkills, saveLoadout } from '../skill-loadout.js?v=perf-step8-1';
+import { learningCatalog, learningEntry, filterLearning, trainSkill } from '../skill-learning.js?v=perf-step8-1';
+import { skillLoadoutKind, equippedSkillIds, skillWeaponText, prerequisiteText } from './skill-presentation.js?v=perf-step8-1';
+import { skillIcon } from './skill-icons.js?v=perf-step8-1';
+import { skillUpgradeView } from './skill-upgrade.js?v=perf-step8-1';
+import { popup, exchange, loadoutCategory } from './skill-loadout-view.js?v=perf-step8-1';
 
 const kinds = { actions: 'アクティブ', passives: 'パッシブ', ultimate: '奥義' };
 const mobile = () => window.matchMedia('(max-width: 759px)').matches;

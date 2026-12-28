@@ -1,5 +1,5 @@
-import { effectiveSkill, learnedSkillLevel, skillMaxLevel } from '../growth.js?v=battle-step3-1';
-import { skillMp } from '../battle.js?v=battle-step3-1';
+import { effectiveSkill, learnedSkillLevel, skillMaxLevel } from '../growth.js?v=perf-step8-1';
+import { skillMp } from '../battle.js?v=perf-step8-1';
 import { upgradeLabels } from './skill-upgrade-labels.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 

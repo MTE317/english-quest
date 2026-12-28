@@ -29,6 +29,7 @@
 | 現実の学習記録・素材ガチャ | [学習日誌](study-journal.md) |
 | 冒険の4択・日次上限・忘却曲線 | [冒険の単語学習](adventure-learning.md) · [教材](../../data/learning/v1/README.md) |
 | STEP7：UI・学習・保存と負荷検証 | [検証手順](../../game/verification/step7/README.md) |
+| STEP8：テストプレイ前の軽量化 | [現行の処理・計測条件](current-release.md#step8テストプレイ前の軽量化) |
 | 現行v5保存契約 | [現行形式のみ・現行学習履歴の保護](current-release.md#保存契約) |
 | セーブ・旧遠征と個体の互換（履歴） | [保存と旧処理の棚卸し履歴](current-rules-save-audit.md) · [統合装備の移行記録](integrated-rules-release.md) |
 

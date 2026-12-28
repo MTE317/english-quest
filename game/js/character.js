@@ -4,7 +4,7 @@ import { skillRefreshJobGrades, skillRefreshVersion } from './skill-refresh.js';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { rarityFirstGear, RARITY_FIRST_IDS } from './rarity-first.js?v=ultimate-rarity-2';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=gear12-1';
-import { AFFIX_V4_STACK_LIMITS, isAffixV4Gear, memberHasAffixV4, groupAffixForStatusV4 } from './affix-design-v4.js';
+import { AFFIX_V4_STACK_LIMITS, isAffixV4Gear, groupAffixForStatusV4 } from './affix-design-v4.js';
 import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { design, equippedProficiency } from './f2.js';
@@ -16,7 +16,7 @@ import { shieldRecommendationBonus, skillEquipmentBlock } from './skill-equipmen
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { accessoryEnhancementProfile, ceilEquipmentValue, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
   equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=rarity-release-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock, jobSkills } from './growth.js?v=battle-step3-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock, jobSkills } from './growth.js?v=perf-step8-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;
@@ -199,23 +199,42 @@ export function gearEffects(gear, def = null, data = null, member = null) {
   return out;
 }
 
-export function affixSum(member, key, data, { includeFixed = true } = {}) {
-  let v = 0;
+function resolveGearEffects(data, member, gear, includeFixed) {
+  const def = data ? definitionForInstance(data, gear) : null;
+  return gearEffects(gear, includeFixed || gear.effectSchema===AFFIX_V2 ? def : null, data, member);
+}
+function statusAffixValue(gear, effects, key, family, target) {
+  return isAffixV4Gear(gear)&&target&&['STATUS_RES','VS_STATUS'].includes(family)
+    ? groupAffixForStatusV4(effects,family,target) : effects[key]??0;
+}
+function cappedAffixTotal(v, hasV4, family, target) {
+  if (!hasV4) return v;
+  const cap = family==='STATUS_RES'&&!target ? AFFIX_V4_STACK_LIMITS.ALL_STATUS_RES : AFFIX_V4_STACK_LIMITS[family];
+  return cap===undefined ? v : Math.min(v,cap);
+}
+// Reuse resolved effects only within a synchronous stats calculation. Equipment,
+// enhancement, job and master mutations must be visible on the very next call.
+function affixReader(member, data) {
+  const gear = Object.values(member.equip ?? {}).filter(Boolean);
+  const hasV4 = gear.some(isAffixV4Gear);
+  const byFixed = new Map();
+  return (key, {includeFixed=true}={}) => {
+    if (!byFixed.has(includeFixed)) byFixed.set(includeFixed, gear.map(g => [g, resolveGearEffects(data, member, g, includeFixed)]));
+    const [family,target] = key.split(':');
+    let v = 0;
+    for (const [g,effects] of byFixed.get(includeFixed)) v += statusAffixValue(g,effects,key,family,target);
+    return cappedAffixTotal(v,hasV4,family,target);
+  };
+}
+
+export function affixSum(member, key, data, {includeFixed=true}={}) {
+  const [family,target] = key.split(':');
+  let v = 0, hasV4 = false;
   for (const gear of Object.values(member.equip ?? {})) if (gear) {
-    const def=data ? definitionForInstance(data,gear):null;
-    const effects=gearEffects(gear, includeFixed || gear.effectSchema===AFFIX_V2 ? def : null, data, member);
-    const [family,target]=key.split(':');
-    v += isAffixV4Gear(gear)&&target&&['STATUS_RES','VS_STATUS'].includes(family)
-      ? groupAffixForStatusV4(effects,family,target) : effects[key]??0;
+    hasV4 ||= isAffixV4Gear(gear);
+    v += statusAffixValue(gear,resolveGearEffects(data,member,gear,includeFixed),key,family,target);
   }
-  if(memberHasAffixV4(member)){
-    const [family,target]=key.split(':');
-    // ALL_STATUS_RES has the existing runtime alias STATUS_RES.
-    const cap=family==='STATUS_RES'&&!target?AFFIX_V4_STACK_LIMITS.ALL_STATUS_RES
-      : AFFIX_V4_STACK_LIMITS[family];
-    if(cap!==undefined)v=Math.min(v,cap);
-  }
-  return v;
+  return cappedAffixTotal(v,hasV4,family,target);
 }
 
 /** レベルとジョブだけで決まる能力値（装備なし） */
@@ -252,16 +271,22 @@ function persistHpFactor(data, member) {
   return Math.max(0.1, f);
 }
 
-export function maxHp(data, member, generation = memberCombatGeneration(data, member)) {
-  const mods = memberMods(data, member);
-  return Math.max(1, Math.round((baseStat(data, member, 'hp', generation) + (memberArmorStats(data, member).hp ?? 0) + affixSum(member, 'HP', data, { includeFixed:false })) * persistHpFactor(data, member) * (1 + (mods.hp ?? 0))));
+function hpWith(data, member, generation, armor, mods, affix) {
+  return Math.max(1, Math.round((baseStat(data, member, 'hp', generation) + (armor.hp ?? 0) + affix('HP', {includeFixed:false})) * persistHpFactor(data, member) * (1 + (mods.hp ?? 0))));
 }
-export function maxMp(data, member, generation = memberCombatGeneration(data, member)) {
-  const mods = memberMods(data, member);
+function mpWith(data, member, generation, armor, mods, affix) {
   const gear = member.equip?.weapon;
   const rules = stagedWeaponBalance(data, data.equipment.get(gear?.id)?.kind, generation, individualWeaponRules(data,member));
   const bonus = rules?.mpFromSpell ? spellPower(data, member, gear, generation) * rules.mpFromSpell : 0;
-  return Math.max(0, Math.round((baseStat(data, member, 'mp', generation) + (memberArmorStats(data, member).mp ?? 0) + affixSum(member, 'MP', data, { includeFixed:false }) + bonus) * (1 + (mods.mp ?? 0))));
+  return Math.max(0, Math.round((baseStat(data, member, 'mp', generation) + (armor.mp ?? 0) + affix('MP', {includeFixed:false}) + bonus) * (1 + (mods.mp ?? 0))));
+}
+export function maxHp(data, member, generation = memberCombatGeneration(data, member)) {
+  const affix = affixReader(member, data);
+  return hpWith(data, member, generation, memberArmorStats(data, member), memberMods(data, member, affix), affix);
+}
+export function maxMp(data, member, generation = memberCombatGeneration(data, member)) {
+  const affix = affixReader(member, data);
+  return mpWith(data, member, generation, memberArmorStats(data, member), memberMods(data, member, affix), affix);
 }
 
 function accessoryBase(data, gear, def) {
@@ -553,14 +578,16 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   const out = {};
   const stats = playerStatKeys(generation, Boolean(activeHealingGeneration(data)));
   const armorBase = memberArmorStats(data, member);
+  const affix = affixReader(member, data);
+  const mods = memberMods(data, member, affix);
   const mainDef = member.equip.weapon ? gearDef(data, member.equip.weapon) : null;
   for (const s of stats) {
     const base = baseStat(data, member, s, generation);
     const equipmentBonus = s === 'mnd' ? (mainDef?.intrinsicEffects?.MND ?? 0) + equippedRandomMnd(data, member, base)
-      : affixSum(member, s.toUpperCase(), data, { includeFixed:s==='dex' });
+      : affix(s.toUpperCase(), { includeFixed:s==='dex' });
     out[s] = base + (armorBase[s] ?? 0) + equipmentBonus;
   }
-  out.hp = maxHp(data, member, generation);
+  out.hp = hpWith(data, member, generation, armorBase, mods, affix);
 
   const balance = generation === DEX_COMBAT ? data.combatRulebook.weaponBalance : null;
   let armorSpd = 0;
@@ -600,16 +627,15 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   } else out.spd += armorSpd / ARMOR_SLOTS.length + (wt?.spdMod ?? 0);
 
   // パッシブ・共通ツリー・ジョブを極めたボーナス（%）
-  const mods = memberMods(data, member);
   for (const s of stats) if (s !== 'hp' && s !== 'mp') out[s] = Math.round(out[s] * (1 + (mods[s] ?? 0)));
-  out.mp = maxMp(data, member, generation);
+  out.mp = mpWith(data, member, generation, armorBase, mods, affix);
   out.attack = weaponPower(data, member, member.equip.weapon, generation);
   out.offhandAttack = weaponPower(data, member, offhandWeapon(data, member), generation);
   const env = { LUK: out.luk, SPD: out.spd, Lv: member.lv, crit_bonus: balance || individualWeaponRules(data,member) ? 0 : wt?.critBonus ?? 0, armor_evasion: armorEva / ARMOR_SLOTS.length };
   // 装備の効果（CRT・EVA・STATUS_RES は % の値）
-  out.crit = evaluate(formula(data, 'crit'), env) + affixSum(member, 'CRT', data, { includeFixed:false }) / 100 + (mods.crt ?? 0);
-  out.evasion = evaluate(formula(data, 'evasion'), env) + affixSum(member, 'EVA', data, { includeFixed:false }) / 100 + (mods.eva ?? 0);
-  out.statusResist = evaluate(formula(data, 'status_resist'), env) + affixSum(member, 'STATUS_RES', data, { includeFixed:false }) / 100 + (mods.sres ?? 0);
+  out.crit = evaluate(formula(data, 'crit'), env) + affix('CRT', { includeFixed:false }) / 100 + (mods.crt ?? 0);
+  out.evasion = evaluate(formula(data, 'evasion'), env) + affix('EVA', { includeFixed:false }) / 100 + (mods.eva ?? 0);
+  out.statusResist = evaluate(formula(data, 'status_resist'), env) + affix('STATUS_RES', { includeFixed:false }) / 100 + (mods.sres ?? 0);
   const caps = data.balance.battle_formulas ?? {};
   out.crit = Math.max(0, Math.min(caps.crit_cap ?? 0.85, out.crit));
   out.evasion = Math.max(0, Math.min(caps.evasion_cap ?? 0.6, out.evasion));

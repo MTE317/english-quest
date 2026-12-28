@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { allyStatusSusceptibilities, STATUS_SUSCEPTIBILITY } from '../status-susceptibility.js?v=battle-step3-1';
+import { allyStatusSusceptibilities, STATUS_SUSCEPTIBILITY } from '../status-susceptibility.js?v=perf-step8-1';
 
 export function statusSusceptibilityPanel(data, game, index) {
   const rows = allyStatusSusceptibilities(data, game, index);

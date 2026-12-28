@@ -12,7 +12,7 @@ import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=step
 import { refreshSkillAvailable, skillRefreshVersion } from './skill-refresh.js';
 // 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
-import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, equipmentRequiredLevel, SLOTS } from './character.js?v=battle-step3-1';
+import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, equipmentRequiredLevel, SLOTS } from './character.js?v=perf-step8-1';
 
 export const GROWTH_FORMULAS = Object.freeze({
   action_capacity: 10, // 通常スキルの枠（スキルの cost の合計。sim の cap_a）
@@ -365,7 +365,7 @@ function add(out, mods) {
  */
 
 
-export function memberMods(data, member) {
+export function memberMods(data, member, affix = (key, options) => affixSum(member, key, data, options)) {
   const out = {};
   if (!data.skills) return out;
   for (const id of member.loadout?.passives ?? []) {
@@ -380,8 +380,8 @@ export function memberMods(data, member) {
     }
   }
   if (!data.commonPassivesRetired) add(out, commonMods(data, member));
-  out.regen = (out.regen ?? 0) + affixSum(member, 'REGEN', data, {includeFixed:false}) / 100;
-  if (affixSum(member, 'ENDURE', data, {includeFixed:false}) > 0) out.endure = 1;
+  out.regen = (out.regen ?? 0) + affix('REGEN', {includeFixed:false}) / 100;
+  if (affix('ENDURE', {includeFixed:false}) > 0) out.endure = 1;
   // マスター状態は実績用。装着枠の外から常時能力を加算しない。
   return out;
 }
