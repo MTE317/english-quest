@@ -1,3 +1,4 @@
+import { materialCleanupActive } from '../material-cleanup.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import {essenceRefreshActive,essenceGradeNames,studyEssenceWeights} from '../essence-grades.js?v=essence-refresh-1';
 import {starStoneActive} from '../workshop-materials.js?v=step9-debug-cleanup-1';
@@ -10,7 +11,7 @@ import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
-  studyBuckets, bucketStart, studyRewardLabel, studyStoneWeights } from '../study-journal.js?v=step9-debug-cleanup-1';
+  studyBuckets, bucketStart, studyRewardLabel, studyStoneWeights, studyMaterialKinds, studyMaterialRange, studyGradeWeights } from '../study-journal.js?v=step9-debug-cleanup-1';
 
 const view = document.getElementById('view');
 const session = new GameSession({storage:safeStorage()});
@@ -97,7 +98,7 @@ function chartPanel(entries) {
     buckets.every(row => !row.minutes) ? el('p', { class: 'muted' }, 'この期間の記録はまだありません。最初の学びを記録しましょう。') : null);
 }
 function rewardPanel(status) {
-  const kinds = [['stone', '強化石'], ['powder', 'エンチャント粉'], ['essence', 'エッセンス']];
+  const kinds = studyMaterialKinds(data);
   const rank = status.rank;
   const table = config.ranks[rank];
   return el('section', { class: 'panel study-card' }, el('h2', {}, `素材ガチャ：${status.available}回`),
@@ -113,12 +114,18 @@ function rewardPanel(status) {
           return `${reward.name} ×${reward.count}を獲得しました。`;
         }, () => {}, () => showReward(reward));
       },
-    }, el('strong', {}, label), el('small', {}, `${table.base[kind]}〜${table.base[kind] * 5}個`), el('span', {}, '1回引く')))),
+    }, el('strong', {}, label), el('small', {}, studyMaterialRange(data,table,kind)), el('span', {}, '1回引く')))),
     el('details', {}, el('summary', {}, '抽選確率を見る'),
       el('p', {}, config.tiers.map(tier => `${tier.name} ${tier.weight}%（数量×${tier.multiplier}）`).join(' ／ ')),
       el('p', {}, '強化石：' + studyStoneWeights(data,table).map((weight, i) => weight ? `${starStoneActive(data)?'★'+(i+1):'第'+(i+1)+'段階'} ${weight}%` : null).filter(Boolean).join(' ／ ')),
-      el('p', {}, 'エッセンス：' + studyEssenceWeights(data,table).map((weight, i) => `${essenceRefreshActive(data)?'エッセンス'+essenceGradeNames[i]:data.essences.stages[i].name} ${weight}%`).join(' ／ ')),
-      el('p', {}, `エッセンスの系統は全${data.essences.families.length}種類から均等に抽選します。等級と数量は別々に抽選します。`)),
+      materialCleanupActive(data)?[
+        el('p',{},'装備魔石：報酬★で入手可能な装備種から均等に抽選。刻印石は全34系統から均等に抽選。'),
+        el('p',{},'装備魔石・刻印石の数量は最大3個。星運の魔晶石は常に1個。'),
+        ...[['imprint','刻印石'],['luck','星運の魔晶石']].map(([kind,label])=>el('p',{},label+'：'+studyGradeWeights(rank,kind).map((w,i)=>['下級','中級','上級'][i]+' '+w+'%').join(' ／ ')))
+      ]:[
+        el('p', {}, 'エッセンス：' + studyEssenceWeights(data,table).map((weight, i) => `${essenceRefreshActive(data)?'エッセンス'+essenceGradeNames[i]:data.essences.stages[i].name} ${weight}%`).join(' ／ ')),
+        el('p', {}, `エッセンスの系統は全${data.essences.families.length}種類から均等に抽選します。等級と数量は別々に抽選します。`)
+      ]),
     journalOf(session.game).draws.length ? el('details', {}, el('summary', {}, '最近の獲得素材'),
       journalOf(session.game).draws.slice(-10).reverse().map(row => el('p', { class: 'small' },
         `${new Date(row.at).toLocaleString('ja-JP')} ／ ${row.name} ×${row.count}（${studyRewardLabel(row.rank)}・${row.tier}）`))) : null);

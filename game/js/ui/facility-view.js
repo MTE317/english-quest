@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "../material-cleanup.js";
 import { isAffixV4Gear } from '../affix-design-v4.js';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
@@ -134,6 +135,11 @@ function essenceExchangeView(data, g, act, essences, owned) {
 }
 
 export function itemShopWithWorkbench(data, game, selection, act) {
+  if(materialCleanupActive(data)){
+    const trade=selection.trade??={};
+    if(!['buy','sell'].includes(trade.mode))trade.mode=['buy','sell'].includes(selection.mode)?selection.mode:'buy';
+    return el('section',{class:'shop-view item-shop-services','aria-label':'道具屋の施設'},itemShopView(data,game,trade,act));
+  }
   const tabs = [['shop','道具屋'],
     ['essence','エッセンス交換']];
   const deck = el('section', { class: 'shop-view item-shop-services', 'aria-label': '道具屋の施設' });

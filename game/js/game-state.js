@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "./material-cleanup.js";
 import { stoneV3Active } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { RETIRED_ADVENTURE_MATERIALS_V4 } from './adventure-rewards-v4.js';
@@ -58,6 +59,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     goldVersion: goldVersion(data),
     ...(affixV4Active(data)?{adventureDesignVersion:4}:{}),
     ...(stoneV3Active(data)?{adventureStoneVersion:3}:{}),
+    ...(materialCleanupActive(data)?{materialCleanupVersion:1}:{}),
     nextUid: 1,
     ...(introTrialActive(data)?{introEquipmentTrial:INTRO_EQUIPMENT_V1,equipmentWeightGeneration:WEIGHT_C,...(data.introEquipmentTrial.decor&&{cloakAccessoryTrial:INTRO_EQUIPMENT_V1}),...(data.introEquipmentTrial.maxStar>1&&{introEquipmentTrialMaxStar:data.introEquipmentTrial.maxStar})}:{}),
     ...(data.skillRefresh ? { skillRefreshVersion: data.skillRefresh.version } : {}),
@@ -160,6 +162,7 @@ function assertGameProgress(data, game, run) {
           || state.party.some(m => m.apVersion !== 1 || !Number.isFinite(m.ap))) {
         throw Error('現行v5の進行形式ではありません。セーブ管理から初期化してください。');
       }
+      if(materialCleanupActive(data)&&(state.materialCleanupVersion!==1||Object.keys(state.storage?.materials??{}).some(id=>!data.materials.has(id))))throw Error('素材整理後の新規セーブが必要です。セーブ管理から初期化してください。');
       if(stoneV3Active(data)&&state.adventureStoneVersion!==3)throw Error('冒険素材の新方式ではセーブの初期化が必要です。セーブ管理から初期化してください。');
       if(affixV4Active(data)&&state.adventureDesignVersion!==4)throw Error('新しい装備厳選方式ではセーブの初期化が必要です。セーブ管理から初期化してください。');
       const last = state.worldJourney?.lastDeparture;

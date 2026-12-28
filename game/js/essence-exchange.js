@@ -1,7 +1,8 @@
+import { materialCleanupActive } from "./material-cleanup.js";
 import {essenceRefreshActive} from './essence-grades.js?v=essence-refresh-1';
-export const essenceExchangeCost=data=>essenceRefreshActive(data)?3:data.essences?.exchangeCost;
+export const essenceExchangeCost=data=>materialCleanupActive(data)?null:essenceRefreshActive(data)?3:data.essences?.exchangeCost;
 export function canExchangeEssence(data,source,target){
-  if(!source||!target||source.id===target.id)return false;
+  if(materialCleanupActive(data)||!source||!target||source.id===target.id)return false;
   if(!essenceRefreshActive(data))return source.essenceStage===target.essenceStage;
   if(source.essenceGradeVersion!==target.essenceGradeVersion)return false;
   return source.essenceStage===target.essenceStage ||

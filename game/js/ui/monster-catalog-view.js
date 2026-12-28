@@ -9,7 +9,7 @@ import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups 
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
 import { expeditionBattleAp } from '../battle.js?v=step9-debug-cleanup-1';
 import { affinityView } from './enemy-affinity-view.js?v=step9-debug-cleanup-1';
-import { monsterSpriteUrl } from './enemy-sprite.js?v=step9-debug-cleanup-1';
+import { monsterSpriteUrl } from './enemy-sprite.js?v=battle-entrance-art-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 
 import { observedMonsterActions } from '../monster-knowledge.js?v=observed-actions-1';

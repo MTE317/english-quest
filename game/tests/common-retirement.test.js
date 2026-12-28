@@ -110,7 +110,7 @@ test('魔力の余韻は黒魔道士で習得し、継承・装着して生存�
   assert.equal(m.mp,0);
 });
 
-test('森境の旧道の全観測を受領した時点で探索の心得が有効。旧受取済みでも一度分のみ', () => {
+test('森境の旧道は図鑑報酬を維持し、廃止した探索の心得は発動しない', () => {
   const game=fresh();
   assert.equal(EXPLORATION_REWARD,'site:map1_old_road:observe');
   assert.equal(explorationBonus(game),0);
@@ -120,10 +120,10 @@ test('森境の旧道の全観測を受領した時点で探索の心得が有�
   game.catalog={monsters:[...data.monsters.keys()]};
   assert.equal(explorationBonus(game),0);
   claimHabitatReward(data,game,EXPLORATION_REWARD);
-  assert.equal(explorationBonus(game),.05);
+  assert.equal(explorationBonus(game),0);
   assert.throws(()=>claimHabitatReward(data,game,EXPLORATION_REWARD),/受取済/);
   game.habitatRewardClaims.push(EXPLORATION_REWARD);
-  assert.equal(explorationBonus(game),.05);
+  assert.equal(explorationBonus(game),0);
 });
 
 function victory(seed, claims) {
@@ -142,14 +142,10 @@ function victory(seed, claims) {
     other:loot.materials.filter(x=>!data.essenceDefs.has(x.id))};
 }
 
-test('現行ダンジョンの勝利精算で探索の心得の恩恵がエッセンスに限定される',()=>{
-  for(let seed=1;seed<=300;seed++){
-    const {essence:plain,...a}=victory(seed,[]);
-    const {essence:bonus,...b}=victory(seed,[EXPLORATION_REWARD]);
-    if (bonus.length>plain.length) {
-      assert.deepEqual(a,b);
-      return;
-    }
+test('現行ダンジョンの勝利精算ではエッセンスも廃止済みの探索補正もない',()=>{
+  for(let seed=1;seed<=16;seed++){
+    const a=victory(seed,[]),b=victory(seed,[EXPLORATION_REWARD]);
+    assert.deepEqual(a.essence,[]);
+    assert.deepEqual(a,b);
   }
-  assert.fail('エッセンス増加を確認できない');
 });

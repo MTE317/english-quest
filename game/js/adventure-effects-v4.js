@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "./material-cleanup.js";
 // V4 direct-expedition payment engine. The caller must commit the returned state
 // together with expedition creation; quoting never mutates or consumes inventory.
 import { stoneV3Active, stoneOptions, stoneEffectCost, stoneGrade, STONE_V3 } from './adventure-stones-v3.js';
@@ -26,7 +27,7 @@ export function adventureContextV4(data,game,siteId) {
   const node=data.worldRoutes.nodes.find(n=>n.id===siteId&&!n.pending);
   need(node,'遠征先が存在しません。');
   const pool=dropRefreshPool(data,node.rank).flatMap(row=>row.defs.map(def=>({category:row.category,kind:row.kind,def})));
-  return {star:node.rank,siteId,pool,stoneV3:stoneV3Active(data),cleared:(game.cleared?.[siteId]??0)>0,
+  return {star:node.rank,siteId,pool,stoneV3:stoneV3Active(data),materialCleanup:materialCleanupActive(data),cleared:(game.cleared?.[siteId]??0)>0,
     hasBounty:!node.bounties||node.bounties.length>0};
 }
 export function adventureBand(star) {
@@ -82,7 +83,7 @@ function validateSearch(entry,rows,v3=false) {
 }
 
 function normalizedSelection(selection,context) {
-  const {star,siteId,pool,cleared=false,hasBounty=false,stoneV3=false}=context;
+  const {star,siteId,pool,cleared=false,hasBounty=false,stoneV3=false,materialCleanup=false}=context;
   const band=adventureBand(star);
   need(design.sites[siteId]?.[0]===star,'遠征先が不正です。');
   need(Array.isArray(pool)&&pool.length>0,'共通装備候補がありません。');
@@ -91,6 +92,7 @@ function normalizedSelection(selection,context) {
   for(const entry of selection){
     need(entry&&own(price,entry.key),'冒険追加効果が不正です。');
     const {key,essence}=entry;
+    if(materialCleanup)need(key!=='essence_gain'&&essence===undefined,'廃止された冒険追加効果・素材です。');
     const target=entry.target&&typeof entry.target==='object'?{category:entry.target.category,
       ...(entry.target.kind===undefined?{}:{kind:entry.target.kind}),...(entry.target.part===undefined?{}:{part:entry.target.part})}:entry.target;
     if(['rarity','bounty','monster','essence_gain'].includes(key))need(target===undefined,'この効果に対象指定はありません。');
@@ -107,7 +109,7 @@ function normalizedSelection(selection,context) {
       if(key==='offense')need(['physical','magic','weakness'].includes(target),'攻勢の対象が不正です。');
       if(key==='status_guard')need(own(design.statusGroups,target),'状態異常結界の対象が不正です。');
       if(key==='element_guard')need(own(design.otherEffects.element_guard,target),'属性結界の対象が不正です。');
-      options=key==='element_guard'?design.otherEffects.element_guard[target]:design.otherEffects[key];
+      options=materialCleanup?[]:key==='element_guard'?design.otherEffects.element_guard[target]:design.otherEffects[key];
     }
     let stones=null;
     if(stoneV3&&['search','precise','enchant','rarity'].includes(key)){
@@ -178,7 +180,7 @@ export function quoteAdventureEffectsV4(game,context,selection,{reserve={}}={}) 
     need(id,'対応する装備魔石・刻印石・星運の魔晶石が不足しています。');
     add(materialPayment,id,1);return id;
   });
-  const assigned=assignEssences(entries,stock,reserve,essenceGrade(star));
+  const assigned=context.materialCleanup?{used:{},chosen:entries.map(()=>null)}:assignEssences(entries,stock,reserve,essenceGrade(star));
   for(const [id,count] of Object.entries(assigned.used))add(materialPayment,id,count);
   const warnings=Object.keys(materialPayment).filter(id=>(stock[id]??0)-materialPayment[id]<(reserve[id]??0));
   return {siteId:context.siteId,star,gold:golden,materials:materialPayment,warnings,

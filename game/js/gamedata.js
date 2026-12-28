@@ -1,3 +1,4 @@
+import { installMaterialCleanup } from './material-cleanup.js';
 import { installWorldDifficulty } from './world-difficulty.js';
 import { installWorldEconomy } from './world-economy.js';
 import { validateDungeonLootProfiles } from './dungeon-loot-profile.js';
@@ -386,7 +387,7 @@ export function buildGameData(raw) {
       current.dropTables = new Map([...current.dropTables].filter(([id]) => ids.has(id)));
       current.dungeonFloors = current.dungeonFloors.filter(row => ids.has(row.dungeonId));
     }
-    return installAdventureRewardsV4(current);
+    return installMaterialCleanup(installAdventureRewardsV4(current));
   }
   return live;
 }

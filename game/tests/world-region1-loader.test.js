@@ -28,11 +28,11 @@ test('ブラウザの読込経路で現行地図と帰還の羽の初期配布�
   assert.equal(game.items.return_feather, 1);
   assert.equal(itemShopStock(data,game).find(({item})=>item.id==='return_feather').price,5000);
   assert.equal(availableAlchemyRecipes(data,game).some(row=>row.result==='return_feather'),false);
-  game.storage.materials={mana_star_1:1,essence_life_1:1};
+  game.storage.materials={mana_star_1:1,equipment_stone_sword:1};
   game.gold=4999;assert.throws(()=>buyItem(data,game,'return_feather'),/お金/);
   game.gold++;assert.equal(buyItem(data,game,'return_feather'),1);
   assert.equal(game.gold,0);assert.equal(game.items.return_feather,2);
-  assert.deepEqual(game.storage.materials,{mana_star_1:1,essence_life_1:1});
+  assert.deepEqual(game.storage.materials,{mana_star_1:1,equipment_stone_sword:1});
   normalizeGame(data,game);assert.equal(game.items.return_feather,2);
   game.items.return_feather=9;game.gold=10000;
   assert.equal(buyItem(data,game,'return_feather',2),2);

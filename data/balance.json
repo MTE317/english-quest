@@ -1500,6 +1500,7 @@
   },
   "loot_refresh": {
     "adventureStonesV3": true,
+    "materialCleanupV1": true,
     "adventureV4": {"enabled": true},
     "dungeonProfiles": {
       "generation": 1, "categoryMultipliers": {"weapon":1.5,"armor":1.5,"shield":2,"cloak":1.8,"accessory":1.5},

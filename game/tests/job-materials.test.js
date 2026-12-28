@@ -8,7 +8,7 @@ import { changeJobAndRecommend, changeJob, jobChangeFee } from '../js/growth.js'
 import { GameSession } from '../js/save.js';
 import { MemoryStorage } from './helpers.js';
 
-const data = await loadLiveData();
+const data = await loadLiveData({materialCleanup:false});
 const base = createNewGame(data, defaultPartySpecs(data));
 base.gold = 10000;
 for (const tier of JOB_ARENA_TIERS) grantArenaJobs(data, base, tier.id);

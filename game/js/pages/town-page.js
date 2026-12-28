@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "../material-cleanup.js";
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=step9-debug-cleanup-1';
@@ -71,7 +72,7 @@ const facilityCards = [
   { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
   { id: 'workshop', name: '工房', icon: 'workshop', detail: '装備の強化・分解',
     show: () => workshopView(data, session.game, act, rng, workshopSelection) },
-  { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・エッセンス交換', show: items },
+  { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却', show: items },
   { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝利で転職先が増える' },
   { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
 ];
@@ -159,7 +160,7 @@ function guild() {
       id => act(game => buyGuildHabitat(data, game, id) ? 'ダンジョン情報を購入しました。' : 'すでに購入済みです。'),
       (key, choice) => act(game => '調査報酬：' + claimHabitatReward(data, game, key, choice)
         .map(item => item.id === 'gold' ? item.count.toLocaleString('ja-JP') + ' G' : item.name + ' ×' + item.count).join('、') + 'を受け取りました。' +
-        (key === EXPLORATION_REWARD ? '探索の心得がパーティー全員に有効になりました。' : ''))),
+        (!materialCleanupActive(data) && key === EXPLORATION_REWARD ? '探索の心得がパーティー全員に有効になりました。' : ''))),
   }[guildTab];
   return [sectionTabs({ id: 'guild-tab', label: 'ギルドの窓口', tabs: guildTabs, active: guildTab,
     panelId: 'guild-content', onSelect: select }),
@@ -257,7 +258,7 @@ function temple() {
     });
   } }, current ? '現在のジョブ' : `このジョブに転職する（${feeLabel}）`);
   const exchangeUrl = 'index.html?facility=items&tab=essence&member=' + templeMember + '&job=' + encodeURIComponent(templeJob);
-  const paymentView = !current && selected
+  const paymentView = !materialCleanupActive(data)&&!current && selected
     ? jobPaymentView(data, g, member, selected.id, fee, exchangeUrl, submit, choice) : null;
   if (choice.manaId) submit.textContent = 'このジョブに転職する（' + feeLabel + '＋素材）';
   const detail = selected ? el('section', { id: 'job-payment', class: 'shop-detail temple-job-detail', 'aria-label': '選んだジョブ' },
@@ -276,7 +277,7 @@ function temple() {
   return [
     el('h2', {}, '転職する仲間'),
     chooseMember,
-    el('p', { class: 'muted small' }, '仲間ごとに各職の初回は500 G、経験済みの職は無料です。', el('a', { href: 'challenge.html' }, '闘技場'), 'で増えた職には初回のみ魔素とエッセンスも必要です。習得スキル・セット済みスキル・APは残ります。'),
+    materialCleanupActive(data)?el('p',{class:'muted small'},'転職は無料です。',el('a',{href:'challenge.html'},'闘技場'),'で解放したジョブを選べます。習得スキル・セット済みスキル・APは残ります。'):el('p', { class: 'muted small' }, '仲間ごとに各職の初回は500 G、経験済みの職は無料です。', el('a', { href: 'challenge.html' }, '闘技場'), 'で増えた職には初回のみ魔素とエッセンスも必要です。習得スキル・セット済みスキル・APは残ります。'),
     el('div', { class: 'shop-layout temple-job-layout' }, grid, detail),
   ];
 }

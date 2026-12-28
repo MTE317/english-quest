@@ -1,3 +1,4 @@
+import { materialCleanupActive } from "./material-cleanup.js";
 import { installIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { armorAcquisitionDefinition, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=gear12-1';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
@@ -14,6 +15,7 @@ function publishedCraftRecipe(data, recipe) {
 
 /** 公開済み装備の制作経路を返す。通常制作はレシピを持たない。 */
 export function craftAccess(data, def) {
+  if(materialCleanupActive(data))return null;
   const access = previousCraftAccess(data,def);
   const revised = data.materialCraftRecipes?.get(def?.id);
   if (!access || !revised) return access;

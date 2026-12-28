@@ -1,3 +1,4 @@
+import { materialCleanupActive, CLEANUP_GOLD_BY_STAR } from './material-cleanup.js';
 // Published economic contract: no route-template income multipliers or old ranks.
 import { currentEncounterRole } from './enemy-placement-role.js';
 import { roundEquipmentGold } from './gold.js?v=skill-growth-2';
@@ -15,7 +16,8 @@ export function worldBattleGoldBudget(data, star, enemies) {
   const cfg = data.balance.world_economy;
   const roles = eligible.map(e => cfg.roleWeights[currentEncounterRole(data,e)]);
   return worldReferenceGold(data,star) / cfg.referenceBattles
-    * (1 + cfg.extraEnemyWeight * (eligible.length - 2)) * Math.max(...roles);
+    * (1 + cfg.extraEnemyWeight * (eligible.length - 2)) * Math.max(...roles)
+    * (materialCleanupActive(data)?CLEANUP_GOLD_BY_STAR[star-1]:1);
 }
 export function worldEnemyGold(data, star, enemy, enemies) {
   if (enemy.rare) return 0;
