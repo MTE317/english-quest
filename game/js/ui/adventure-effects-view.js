@@ -1,7 +1,7 @@
 import { materialASite } from '../material-economy-a.js';
 import { stoneV3Active, STONE_V3, stoneGrade, stoneFocusChance, siteStoneProfile, GRADE_NAMES } from '../adventure-stones-v3.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { button, note, openSheet } from './expedition-ui.js?v=step9-debug-cleanup-1';
+import { button, note, openSheet } from './expedition-ui.js?v=material-icons-a-1';
 import { ADVENTURE_DESIGN_V4 as design } from '../adventure-design-v4-data.js';
 import { AFFIX_V4_GROUP_NAMES, V4_THEME_NAMES, affixV4Candidates, dungeonProfileV4 } from '../affix-design-v4.js';
 import { adventureContextV4, adventureRequirementsV4, quoteAdventureEffectsV4, adventureSearchMatches,
@@ -12,7 +12,7 @@ import { essenceGrade, essenceGradeId } from '../essence-grades.js?v=essence-ref
 import { manaMaterialId } from '../drop-refresh-materials.js?v=step9-debug-cleanup-1';
 import { DUNGEON_LOOT_CATEGORIES as categories } from '../dungeon-loot-profile.js';
 import { jobMaterials } from '../job-materials.js?v=step9-debug-cleanup-1';
-import { materialIcon, spriteIcon } from './item-icons.js?v=step9-debug-cleanup-1';
+import { materialIcon, spriteIcon } from './item-icons.js?v=material-icons-a-1';
 
 const labels={search:'装備探索',precise:'装備探索',enchant:'エンチャント指定',rarity:'レアリティ上昇',
   bounty:'賞金首探索',monster:'魔物探索',essence_gain:'エッセンス収集',offense:'攻勢',
@@ -25,6 +25,12 @@ const effectGroups = [
 const effectSprites = {
   search: 'accessory', precise: 'accessory', enchant: 'essence', rarity: 'stone', essence_gain: 'essence',
   bounty: 'dagger', monster: 'dagger', offense: 'sword', element_guard: 'shield', status_guard: 'cure',
+};
+// In the current material economy each effect uses one of the approved shared material families.
+const materialEffectSprites = {
+  search:'equipment-magic-stone', precise:'equipment-magic-stone', enchant:'imprint-stone',
+  rarity:'star-luck-crystal', bounty:'adventure-jewel', offense:'adventure-jewel',
+  element_guard:'adventure-jewel', status_guard:'adventure-jewel',
 };
 const armor={heavy:'重装',medium:'中装',light:'軽装'},parts={head:'頭',body:'胴',arm:'腕'};
 const kinds={small_shield:'小盾',great_shield:'大盾',buckler:'小盾',round_shield:'円盾',kite_shield:'凧盾',tower_shield:'大盾',ring:'指輪',bracelet:'腕輪',necklace:'首飾り',charm:'お守り',small:'小盾',large:'大盾',shield:'盾'};
@@ -65,7 +71,7 @@ function effectInfo(data, ctx, entry, state, action = '') {
   const target = entry?.target === undefined ? '' : targetLabel(data, entry.key, entry.target);
   return [
     el('span', { class: 'adventure-v4-icon', 'data-tone': group?.tone, 'aria-hidden': 'true' },
-      entry ? spriteIcon(effectSprites[entry.key]) : '+'),
+      entry ? spriteIcon((ctx.materialEconomyA&&materialEffectSprites[entry.key])||effectSprites[entry.key]) : '+'),
     el('span', { class: 'adventure-v4-copy' },
       el('strong', {}, entry ? labels[entry.key] : '空き枠', target ? el('span', {class:'adventure-v4-target'}, ` ／ ${target}`) : null),
       entry && state?.tone !== 'inactive' ? el('small', {}, detail(ctx, entry, state?.tone !== 'active')) : null),
@@ -137,7 +143,11 @@ function quotePreview(data,game,ctx,selection,{departure=false}={}){
     !quote&&manaCost?materialLine(manaIds[0],`魔素（★${lo}〜${hi}）`,manaCost,manaStock):null,
     ...(!quote?(requirements??[]).filter(r=>r.jewel).map(r=>materialLine(r.jewel.id,matName(data,r.jewel.id),r.jewel.count,stock[r.jewel.id]??0)):[]),
     !quote&&crystal?materialLine(crystalId,matName(data,crystalId),crystal,stock[crystalId]??0):null,
-    ...(!quote?(requirements??[]).filter(r=>r.stones?.length).map(r=>note(entryLabel(data,r)+'：'+r.stones.map(id=>matName(data,id)+'（'+(stock[id]??0)+'個）').join(' または ')+' ×1')):[]),
+    ...(!quote?(requirements??[]).filter(r=>r.stones?.length).map(r=>{
+      const label=entryLabel(data,r)+'：'+r.stones.map(id=>matName(data,id)+'（'+(stock[id]??0)+'個）').join(' または ')+' ×1';
+      return ctx.materialEconomyA?el('div',{class:'ex-line adventure-v4-material'},
+        materialIcon(r.stones[0]),el('span',{},label)):note(label);
+    }):[]),
     ...(!quote?(requirements??[]).filter(r=>r.options.length).map(r=>note(entryLabel(data,r)+'：'+r.options.map(f=>{const id=essenceGradeId(f,essenceGrade(ctx.star));return matName(data,id)+'（'+(stock[id]??0)+'個）';}).join(' または ')+' ×1')):[]),
     ...(quote?Object.entries(quote.materials).map(([id,n])=>materialLine(id,matName(data,id),n,stock[id]??0)):[]),
     manaCost&&manaStock-manaCost<12?note('装備強化用の魔素が12個未満になります。'):null,
@@ -207,7 +217,9 @@ export function departureAdventureV4(data,session,node,state,onChange){
     const select=(label,key,choices,names)=>el('label',{class:'adventure-v4-control'},label,
       el('select',{class:'select','aria-label':label,onchange:e=>{state.firstStoneChoice={...firstStoneChoice,[key]:e.target.value};onChange();}},
       choices.map(id=>el('option',{value:id,selected:firstStoneChoice[key]===id},names[id]))));
-    firstPanel=el('details',{class:'adventure-v4-payment'},el('summary',{},'初踏破報酬：'+STONE_V3.equipNames[kind]+'の魔石・'+STONE_V3.imprintNames[family]+'の下級刻印石'),
+    firstPanel=el('details',{class:'adventure-v4-payment'},el('summary',{},'初踏破報酬：',
+      ctx.materialEconomyA?spriteIcon('equipment-magic-stone'):null,STONE_V3.equipNames[kind]+'の魔石・',
+      ctx.materialEconomyA?spriteIcon('imprint-stone'):null,STONE_V3.imprintNames[family]+'の下級刻印石'),
       select('装備魔石','kind',kinds,STONE_V3.equipNames),
       select('刻印石','family',families,STONE_V3.imprintNames));
   }

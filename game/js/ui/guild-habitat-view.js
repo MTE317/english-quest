@@ -4,17 +4,25 @@ import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { regionName, worldNode } from '../world-journey.js?v=d-route-1';
 import { enemySpriteUrl } from './enemy-sprite.js?v=battle-entrance-art-1';
-import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=step9-debug-cleanup-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=step9-debug-cleanup-1';
+import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=material-icons-a-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=material-icons-a-1';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=current-battle-2';
+import { materialIcon } from './item-icons.js?v=material-icons-a-1';
 import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
 
 function rewardRow(data, reward, onClaim, unit) {
   const ready = reward.complete && !reward.claimed;
-  const choice=ready&&reward.choices?.length?el('select',{class:'select','aria-label':reward.label+'の報酬素材'},
+  const materialLabel=(id,count)=>[materialIcon(data.materials.get(id),id),el('span',{},(data.materials.get(id)?.name??id)+' ×'+count)];
+  const choicePreview=el('span',{class:'habitat-material-label'});
+  const choice=ready&&reward.choices?.length?el('select',{class:'select','aria-label':reward.label+'の報酬素材',
+    onchange:e=>render(choicePreview,...materialLabel(e.target.value,1))},
     reward.choices.map(id=>el('option',{value:id,selected:Object.hasOwn(reward.materials,id)},data.materials.get(id)?.name??id))):null;
+  if(choice){
+    const initial=reward.choices.find(id=>Object.hasOwn(reward.materials,id))??reward.choices[0];
+    render(choicePreview,...materialLabel(initial,1));
+  }
   const status = reward.claimed ? '受取済' : ready ? '受け取る' : '未達成';
   return el('li', { class: 'habitat-reward-row' + (ready ? ' reward-ready' : '') + (reward.claimed ? ' reward-received' : '') },
     el('div', { class: 'habitat-reward-main' },
@@ -23,9 +31,9 @@ function rewardRow(data, reward, onClaim, unit) {
         el('small', {}, reward.current + '/' + reward.total + (reward.label === 'ボス初討伐' ? '' : unit))),
       el('progress', { max: reward.total, value: reward.current, 'aria-label': reward.label + 'の進捗' }),
       el('div', { class: 'habitat-reward-items' }, [
-        ...Object.entries(reward.materials).map(([id, count]) =>
-          el('span', {}, (data.materials.get(id)?.name ?? id) + ' ×' + count)),
-        ...(choice?[choice]:[]),
+        ...Object.entries(reward.materials).filter(([id])=>!choice||!reward.choices.includes(id)).map(([id, count]) =>
+          el('span',{class:'habitat-material-label'},...materialLabel(id,count))),
+        ...(choice?[choicePreview,choice]:[]),
         ...(reward.gold ? [el('span', {}, yen(reward.gold))] : []),
       ]),
       !materialCleanupActive(data)&&reward.key === EXPLORATION_REWARD ? el('p', { class: 'small' }, affixV4Active(data)?EXPLORATION_TEXT.replace('・粉',''):EXPLORATION_TEXT) : null),
