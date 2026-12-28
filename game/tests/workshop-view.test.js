@@ -487,8 +487,15 @@ test('素材経済Aの公開画面に調合・再付与・交換・旧レシピ�
   },current);
 });
 
-test('現行工房は古い強化確認ボタンから同一装備を二重に強化しない', async () => {
-  const current=await loadLiveData();
+test('現行工房は古い強化確認ボタンから同一装備を二重に強化しない', async t => {
+  // Historical fixture tests share the loader cache. Use an independent public instance.
+  t.mock.method(globalThis,'fetch',async url=>{
+    try { return new Response(await readFile(new URL(url))); }
+    catch(e) { if(e.code==='ENOENT') return new Response(null,{status:404}); throw e; }
+  });
+  const {loadGameData: uncachedLoader}=await import('../js/gamedata.js?profile=material-public-stale-confirmation');
+  const current=await uncachedLoader();
+  assert.equal(current.materialCleanupVersion,2);
   fixture(({game,gear,view,button,calls})=>{
     game.gold=1e8;
     game.storage.materials.enhancement_stone_star_1=100;
