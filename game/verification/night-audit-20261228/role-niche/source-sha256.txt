@@ -1,0 +1,3 @@
+33d233e0fb98ffce89ca1bc5b3e797dd95720ab42ad11829e0ed21e0106f0382  game/verification/nightly-20261228/role-screen-niche.mjs
+786931160882b81c283543fb390a0f27e1ca461341f7a564d0acc60863eef0ad  game/verification/difficulty-step5/replay-combat.mjs
+43a7041668d8a18dfade0cba2c8a6d47b249b2ab4aae4cb5223a480261da07c7  game/verification/champion-arena/memoize.mjs

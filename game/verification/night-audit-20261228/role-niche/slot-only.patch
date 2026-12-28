@@ -1,0 +1,17 @@
+--- /tmp/eq-role-niche-final/role-screen-original.mjs	2026-12-29 01:29:07.030955647 +0900
++++ /tmp/eq-role-niche-final/role-screen-niche.mjs	2026-12-29 01:29:07.094863269 +0900
+@@ -34,6 +34,14 @@
+ const roster=['warrior','knight','thief','black_mage','white_mage','bard'],roleNames=['physical','defense','utility','magic','healing','support'];
+ const slotByJob=Object.fromEntries(groups.flatMap((js,i)=>js.map(j=>[j,i])));
+ assert.deepEqual([...d.jobs.map(j=>j.id)].sort(),Object.keys(slotByJob).sort());
++// Verification-only analytical insertion: preserve real healer/knight where the
++// niche job is intended to complement, not replace it. Baselines unchanged.
++const slotsOverride=JSON.parse(process.env.SLOT_OVERRIDE??'{}');
++for(const [job,slot] of Object.entries(slotsOverride)){
++ assert(job in slotByJob && !roster.includes(job) && Number.isInteger(slot) && slot>=0&&slot<roster.length,job);
++ slotByJob[job]=slot;
++}
++
+ const star=+(process.env.STAR??6),lv=(star-1)*10+5,AP=+(process.env.AP??2300),rarity=+(process.env.RARITY??2),enh=+(process.env.ENH??3),draws=+(process.env.DRAWS??4),salt=+(process.env.SALT??92851),acc=+(process.env.ACC??1),policy=process.env.POLICY??'role';
+ const scenarios=process.env.SCENARIOS?process.env.SCENARIOS.split(',').map(x=>{const [site,role]=x.split(':');return{site,role};}):[{site:'map5_ancient_city_heart',role:'normal'},{site:'map5_central_elevator',role:'boss'},{site:'map10_frozen_lake',role:'boss'}];
+ const candidates=(process.env.JOBS?new Set(process.env.JOBS.split(',')):new Set(d.jobs.map(j=>j.id)));

@@ -56,3 +56,13 @@ EQ13_PASSIVE_CONTEXTS=6 EQ13_SKILL_IDS='<IDをカンマ区切り>' node game/ver
 
 ### 最後の9技能（再現確認 21:47 JST）
 [専用passive発動検証](../night-audit-passives/README.md) に残9技能16 endpointの実発動・native recovery証拠を追加。作業機再プロビジョニングで当初ローカル生データが消失したため、既存公開ベースと保存済み検証コードを用いて再構築・再計測し、16条件すべて同じ結果を得た。統合集計 **850/850 ID、1,568/1,568 初回・最大Lv endpoint（901アクティブ・奥義、667passive）で効果観測**。すべての3,698育成段階で効果を発動したという意味ではない。また特殊条件の全組合せや全性能の妥当性は別課題。
+
+## 最終成果
+- [朝の総合報告 SUMMARY.md](SUMMARY.md) — ネタバレなしの結論・優先対応・試遊可否・根拠。
+- [73項目の最終台帳](checklist.csv) — 16合格、48要改善/検証不足、6不合格、3人間実測未検証。修正候補は未マージのため現行公開判定と混同しない。
+- [41独立開始・終端付き自然進行](natural-cohort/README.md) — 全正答率の集計、★別AP/資源/累積出題/保持率、打切り理由、図、再現手順、原本位置。50職自然解放を前提にしない。
+- [全850技能3,698レベル](skill-level-effect-coverage.md) と [全144装備効果](../night-audit-affix/README.md) — 全個別効果の現行実行証跡。ただし全組合せ性能の網羅ではない。
+- [全698公開敵・2,051技名条件](enemy-catalog-action-smoke.md) — 452合法編成実戦＋条件補完。全位相/出現先の確率推定とは区別。
+- [全50職の追加測定](role-strengthen/ROLE_STRENGTHEN_REPORT.md) と [専門職の配置比較](role-niche/ROLE_NICHE_REPORT.md) — 適切な役割・AIの検証を先に行い、強さを一律変更しない。
+- [装備保持・既存耐性有料対策・転職の対照](earned-interventions/README.md)、[経済10系列subset](postgame-economy/README.md)、[終盤実取得UI](../night-audit-browser/late-earned/README.md)。
+- [公開64アセットの直接照合](public-byte-check.md) — 最新mainと実公開内容64/64一致、読み取りのみ。
