@@ -3,6 +3,150 @@
   "groups": [
     {
       "accuracy": 1.0,
+      "n_independent": 8,
+      "map20_clear": 6,
+      "battle_censored": 2,
+      "regional12": 8,
+      "observed_clear_fraction": 0.75,
+      "wilson95_within_cap": [
+        0.40927543031017727,
+        0.9285207872478887
+      ],
+      "observed_exposure": {
+        "battles": {
+          "n": 8,
+          "median": 1258.0,
+          "min": 1012.0,
+          "max": 1605.0
+        },
+        "questions": {
+          "n": 8,
+          "median": 16548.5,
+          "min": 12582.0,
+          "max": 22060.0
+        },
+        "actual_wipe_true": {
+          "n": 8,
+          "median": 115.0,
+          "min": 73.0,
+          "max": 170.0
+        },
+        "trips": {
+          "n": 8,
+          "median": 304.0,
+          "min": 242.0,
+          "max": 393.0
+        },
+        "end_level": {
+          "n": 8,
+          "median": 115.0,
+          "min": 113.0,
+          "max": 120.0
+        },
+        "end_gold": {
+          "n": 8,
+          "median": 3818125.0,
+          "min": 2542710.0,
+          "max": 13608180.0
+        },
+        "drawn_gear": {
+          "n": 8,
+          "median": 3294.5,
+          "min": 2731.0,
+          "max": 4274.0
+        },
+        "banked_gear": {
+          "n": 8,
+          "median": 2225.0,
+          "min": 1948.0,
+          "max": 2872.0
+        },
+        "learning_mastered_current": {
+          "n": 8,
+          "median": 529.0,
+          "min": 220.0,
+          "max": 750.0
+        }
+      },
+      "clear_only": {
+        "battles": {
+          "n": 6,
+          "median": 1124.0,
+          "min": 1012.0,
+          "max": 1397.0
+        },
+        "questions": {
+          "n": 6,
+          "median": 15116.5,
+          "min": 12582.0,
+          "max": 17923.0
+        },
+        "actual_wipe_true": {
+          "n": 6,
+          "median": 107.5,
+          "min": 73.0,
+          "max": 162.0
+        },
+        "trips": {
+          "n": 6,
+          "median": 274.0,
+          "min": 242.0,
+          "max": 338.0
+        },
+        "end_level": {
+          "n": 6,
+          "median": 115.0,
+          "min": 113.0,
+          "max": 120.0
+        },
+        "end_gold": {
+          "n": 6,
+          "median": 3789040.0,
+          "min": 2542710.0,
+          "max": 13608180.0
+        },
+        "drawn_gear": {
+          "n": 6,
+          "median": 2996.5,
+          "min": 2731.0,
+          "max": 3870.0
+        },
+        "banked_gear": {
+          "n": 6,
+          "median": 2214.5,
+          "min": 1948.0,
+          "max": 2872.0
+        },
+        "learning_mastered_current": {
+          "n": 6,
+          "median": 471.5,
+          "min": 220.0,
+          "max": 604.0
+        }
+      },
+      "clear_only_answer_hours_at_30s": {
+        "n": 6,
+        "median": 125.97083333333333,
+        "min": 104.85,
+        "max": 149.35833333333332
+      },
+      "seed_labels": [
+        "discovery-frontier-holdout-i",
+        "discovery-frontier-holdout-q",
+        "discovery-frontier-holdout-j",
+        "discovery-frontier-holdout-r",
+        "discovery-frontier-holdout-k",
+        "discovery-frontier-holdout-s",
+        "discovery-frontier-holdout-l",
+        "discovery-frontier-holdout-t"
+      ],
+      "cap_series": [
+        "natural-i-final",
+        "natural-q-final"
+      ]
+    },
+    {
+      "accuracy": 0.9,
       "n_independent": 7,
       "map20_clear": 5,
       "battle_censored": 2,
@@ -15,262 +159,119 @@
       "observed_exposure": {
         "battles": {
           "n": 7,
-          "median": 1387.0,
-          "min": 1012.0,
-          "max": 1605.0
-        },
-        "questions": {
-          "n": 7,
-          "median": 17680.0,
-          "min": 12582.0,
-          "max": 22060.0
-        },
-        "actual_wipe_true": {
-          "n": 7,
-          "median": 121.0,
-          "min": 87.0,
-          "max": 170.0
-        },
-        "trips": {
-          "n": 7,
-          "median": 328.0,
-          "min": 242.0,
-          "max": 393.0
-        },
-        "end_level": {
-          "n": 7,
-          "median": 115.0,
-          "min": 113.0,
-          "max": 120.0
-        },
-        "end_gold": {
-          "n": 7,
-          "median": 3832910.0,
-          "min": 2542710.0,
-          "max": 13608180.0
-        },
-        "drawn_gear": {
-          "n": 7,
-          "median": 3582.0,
-          "min": 2731.0,
-          "max": 4274.0
-        },
-        "banked_gear": {
-          "n": 7,
-          "median": 2221.0,
-          "min": 1948.0,
-          "max": 2872.0
-        },
-        "learning_mastered_current": {
-          "n": 7,
-          "median": 560.0,
-          "min": 224.0,
-          "max": 750.0
-        }
-      },
-      "clear_only": {
-        "battles": {
-          "n": 5,
-          "median": 1129.0,
-          "min": 1012.0,
-          "max": 1397.0
-        },
-        "questions": {
-          "n": 5,
-          "median": 15417.0,
-          "min": 12582.0,
-          "max": 17923.0
-        },
-        "actual_wipe_true": {
-          "n": 5,
-          "median": 109.0,
-          "min": 87.0,
-          "max": 162.0
-        },
-        "trips": {
-          "n": 5,
-          "median": 280.0,
-          "min": 242.0,
-          "max": 338.0
-        },
-        "end_level": {
-          "n": 5,
-          "median": 115.0,
-          "min": 113.0,
-          "max": 120.0
-        },
-        "end_gold": {
-          "n": 5,
-          "median": 3803340.0,
-          "min": 2542710.0,
-          "max": 13608180.0
-        },
-        "drawn_gear": {
-          "n": 5,
-          "median": 3007.0,
-          "min": 2731.0,
-          "max": 3870.0
-        },
-        "banked_gear": {
-          "n": 5,
-          "median": 2208.0,
-          "min": 1948.0,
-          "max": 2872.0
-        },
-        "learning_mastered_current": {
-          "n": 5,
-          "median": 498.0,
-          "min": 224.0,
-          "max": 604.0
-        }
-      },
-      "clear_only_answer_hours_at_30s": {
-        "n": 5,
-        "median": 128.475,
-        "min": 104.85,
-        "max": 149.35833333333332
-      },
-      "seed_labels": [
-        "discovery-frontier-holdout-i",
-        "discovery-frontier-holdout-q",
-        "discovery-frontier-holdout-j",
-        "discovery-frontier-holdout-r",
-        "discovery-frontier-holdout-k",
-        "discovery-frontier-holdout-s",
-        "discovery-frontier-holdout-l"
-      ],
-      "cap_series": [
-        "natural-i-final",
-        "natural-q-final"
-      ]
-    },
-    {
-      "accuracy": 0.9,
-      "n_independent": 6,
-      "map20_clear": 4,
-      "battle_censored": 2,
-      "regional12": 6,
-      "observed_clear_fraction": 0.6666666666666666,
-      "wilson95_within_cap": [
-        0.29999331513839955,
-        0.9032285888942164
-      ],
-      "observed_exposure": {
-        "battles": {
-          "n": 6,
-          "median": 1516.5,
-          "min": 1269.0,
+          "median": 1483.0,
+          "min": 1080.0,
           "max": 1606.0
         },
         "questions": {
-          "n": 6,
-          "median": 20629.5,
-          "min": 17151.0,
+          "n": 7,
+          "median": 20335.0,
+          "min": 14776.0,
           "max": 23536.0
         },
         "actual_wipe_true": {
-          "n": 6,
-          "median": 155.0,
-          "min": 125.0,
+          "n": 7,
+          "median": 153.0,
+          "min": 112.0,
           "max": 226.0
         },
         "trips": {
-          "n": 6,
-          "median": 360.5,
-          "min": 303.0,
+          "n": 7,
+          "median": 353.0,
+          "min": 274.0,
           "max": 387.0
         },
         "end_level": {
-          "n": 6,
+          "n": 7,
           "median": 120.0,
           "min": 114.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 6,
-          "median": 3066187.5,
+          "n": 7,
+          "median": 2426880.0,
           "min": 1663975.0,
           "max": 11179880.0
         },
         "drawn_gear": {
-          "n": 6,
-          "median": 3928.0,
-          "min": 3295.0,
+          "n": 7,
+          "median": 3886.0,
+          "min": 2893.0,
           "max": 4298.0
         },
         "banked_gear": {
-          "n": 6,
-          "median": 2403.0,
+          "n": 7,
+          "median": 2207.0,
           "min": 2020.0,
           "max": 3209.0
         },
         "learning_mastered_current": {
-          "n": 6,
-          "median": 367.5,
+          "n": 7,
+          "median": 362.0,
           "min": 348.0,
           "max": 409.0
         }
       },
       "clear_only": {
         "battles": {
-          "n": 4,
-          "median": 1410.5,
-          "min": 1269.0,
+          "n": 5,
+          "median": 1338.0,
+          "min": 1080.0,
           "max": 1550.0
         },
         "questions": {
-          "n": 4,
-          "median": 19310.5,
-          "min": 17151.0,
+          "n": 5,
+          "median": 18286.0,
+          "min": 14776.0,
           "max": 20924.0
         },
         "actual_wipe_true": {
-          "n": 4,
-          "median": 155.0,
-          "min": 141.0,
+          "n": 5,
+          "median": 153.0,
+          "min": 112.0,
           "max": 226.0
         },
         "trips": {
-          "n": 4,
-          "median": 343.5,
-          "min": 303.0,
+          "n": 5,
+          "median": 334.0,
+          "min": 274.0,
           "max": 387.0
         },
         "end_level": {
-          "n": 4,
-          "median": 118.5,
+          "n": 5,
+          "median": 117.0,
           "min": 114.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 4,
-          "median": 2233162.5,
+          "n": 5,
+          "median": 2418450.0,
           "min": 1663975.0,
           "max": 3713925.0
         },
         "drawn_gear": {
-          "n": 4,
-          "median": 3691.0,
-          "min": 3295.0,
+          "n": 5,
+          "median": 3496.0,
+          "min": 2893.0,
           "max": 3970.0
         },
         "banked_gear": {
-          "n": 4,
-          "median": 2131.0,
+          "n": 5,
+          "median": 2059.0,
           "min": 2020.0,
           "max": 2599.0
         },
         "learning_mastered_current": {
-          "n": 4,
-          "median": 355.0,
+          "n": 5,
+          "median": 358.0,
           "min": 348.0,
           "max": 387.0
         }
       },
       "clear_only_answer_hours_at_30s": {
-        "n": 4,
-        "median": 160.92083333333335,
-        "min": 142.925,
+        "n": 5,
+        "median": 152.38333333333333,
+        "min": 123.13333333333334,
         "max": 174.36666666666667
       },
       "seed_labels": [
@@ -279,7 +280,8 @@
         "exploration-discovery90-c",
         "exploration-discovery90-d",
         "economy-discovery90-d",
-        "exploration-discovery90-e"
+        "exploration-discovery90-e",
+        "economy-discovery90-e"
       ],
       "cap_series": [
         "exploration-90-d",
@@ -430,67 +432,67 @@
     },
     {
       "accuracy": 0.7,
-      "n_independent": 8,
+      "n_independent": 9,
       "map20_clear": 2,
-      "battle_censored": 6,
+      "battle_censored": 7,
       "regional12": 2,
-      "observed_clear_fraction": 0.25,
+      "observed_clear_fraction": 0.2222222222222222,
       "wilson95_within_cap": [
-        0.07147921275211133,
-        0.5907245696898228
+        0.06322510711784873,
+        0.5474110308930027
       ],
       "observed_exposure": {
         "battles": {
-          "n": 8,
-          "median": 1601.5,
+          "n": 9,
+          "median": 1602.0,
           "min": 1320.0,
           "max": 1604.0
         },
         "questions": {
-          "n": 8,
-          "median": 22900.5,
+          "n": 9,
+          "median": 23040.0,
           "min": 20131.0,
           "max": 24675.0
         },
         "actual_wipe_true": {
-          "n": 8,
-          "median": 203.5,
+          "n": 9,
+          "median": 206.0,
           "min": 159.0,
           "max": 239.0
         },
         "trips": {
-          "n": 8,
-          "median": 404.5,
+          "n": 9,
+          "median": 397.0,
           "min": 325.0,
           "max": 418.0
         },
         "end_level": {
-          "n": 8,
-          "median": 95.5,
+          "n": 9,
+          "median": 96.0,
           "min": 94.0,
           "max": 120.0
         },
         "end_gold": {
-          "n": 8,
-          "median": 723342.5,
+          "n": 9,
+          "median": 1326095.0,
           "min": 10250.0,
-          "max": 1780250.0
+          "max": 2440420.0
         },
         "drawn_gear": {
-          "n": 8,
-          "median": 4064.5,
+          "n": 9,
+          "median": 4077.0,
           "min": 3459.0,
           "max": 4165.0
         },
         "banked_gear": {
-          "n": 8,
-          "median": 2448.5,
+          "n": 9,
+          "median": 2437.0,
           "min": 1988.0,
           "max": 2707.0
         },
         "learning_mastered_current": {
-          "n": 8,
-          "median": 495.5,
+          "n": 9,
+          "median": 492.0,
           "min": 448.0,
           "max": 529.0
         }
@@ -565,7 +567,8 @@
         "browser-discovery70-d",
         "browser-discovery70-e",
         "70-frontier-holdout-k",
-        "combat-discovery70-g"
+        "combat-discovery70-g",
+        "browser-discovery70-f"
       ],
       "cap_series": [
         "combat-70-c",
@@ -573,7 +576,8 @@
         "browser-70-d",
         "browser-70-e",
         "runtime-k-final",
-        "combat-70-g"
+        "combat-70-g",
+        "browser-70-f"
       ]
     }
   ]

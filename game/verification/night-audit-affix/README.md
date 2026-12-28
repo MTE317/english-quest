@@ -44,3 +44,25 @@ node game/verification/night-audit-affix/remaining-effects-v4.mjs 128 > remainin
 - Aggregate prior 66 action/profile IDs and 28 direct-reader IDs plus these 50 action IDs = all 144 with a measured endpoint. 108 actual-action IDs (58 previous + 50 supplemental), eight profile-only elemental IDs, 28 stat/resistance direct-reader IDs. This is not full coverage of all multi-affix combinations, all targets, natural roll values, bosses, or interaction conditions. JSONL contains per-ID counts, concrete paired examples, explicit sample sizes, and deterministic seed reconstruction from the script.
 
 The initial README scope above is historical for the first probe. These supplemental results replace the previous claim of 32 reader-only and 18 pre-resistance-only IDs; no further gameplay defect was demonstrated in the selected action fixtures.
+
+## Additional elemental and incoming-status action coverage (December 29, 00:39 JST)
+
+```sh
+node game/verification/night-audit-affix/element-resistance-actions-v4.mjs 128 > element-resistance-pairs-v4.jsonl
+```
+
+- All 11 elemental resistance IDs reduced matching incoming HP damage in 128/128 controlled pairs each and left the unrelated element unchanged, no deaths. This is an actual single enemy action, not the prior multiplier-only test.
+- All 8 added-element IDs were exercised in both a one-hand and a two-hand legal V4 gear fixture, 128 pairs per affinity condition. Actual added contribution on neutral/weak targets, 8%/12% profile values, immune added element leaves the original physical damage unchanged. No blocked actions.
+- All 20 individual status IDs represented by the four status-resistance groups were exercised through an enemy action, with the group affix, all-status resistance affix, and unrelated-group controls, 128 pairs per status/condition. Every status had fewer actual inflictions with both matching group and all-status resistance, no inverse paired infliction, unrelated status unchanged, no deaths. The fixture explicitly asserts a single enemy action and snapshots before the target's next turn so immediately consumed control effects are not miscounted as failed application.
+- 33,280 additional actual action resolutions (not battles): 11×128×4 + 8×2×3×128×2 + 20×128×6. Added to the earlier 50-ID and original probes, 132/144 IDs have actual action endpoints and the remaining 12 are ordinary ability stat readers. Full simultaneous builds and every authored enemy action remain outside this isolated coverage.
+
+## Remaining ordinary stat-affix action endpoints (December 29, 00:42 JST)
+
+```sh
+node game/verification/night-audit-affix/stat-actions-v4.mjs 256 > stat-action-pairs-v4.jsonl
+node game/verification/night-audit-affix/stat-actions-v4.mjs 2048 LUK > luk-flee-action-pairs-v4.jsonl
+```
+
+All 12 remaining stat-affix IDs were measured in current native battle actions with one legal origin-value effect changed. Each increases the matching actual battle stat. HP preserves more HP after the same direct attack; MP leaves more MP after a skill; STR/DEX/MAG increase damage, MND increases real healing, DEF/RES reduce damage. Each of those eight moves the intended outcome in 256/256 matched actions. SPD advances the ally before the enemy in 132→224/256, CRT increases damage on 18/256, EVA decreases enemy hits 234→210/256. LUK increases the actual escape chance 52.85%→53.26%; the first 256 pairs had identical escape counts, so the LUK-only sample was extended to 2048 pairs, 1067→1076 escapes, nine paired improvements and zero paired worsening. The first 256 are a subset of the extended sample, not another independent sample.
+
+10,240 additional action resolutions including that repeated initial LUK subset. Together with the 35,840 and 33,280 supplemental resolutions above, all 144 effect IDs now have at least one real game-engine action endpoint showing the intended effect, with finite valid V4 legal-value specimens. No additional gameplay change or new defects established in this isolated verification. Probability examples, role coverage, all interactions and natural acquisition remain separate.
