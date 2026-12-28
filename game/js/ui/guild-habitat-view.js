@@ -4,10 +4,10 @@ import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=dungeon-info-icons-1';
 import { regionName, worldNode } from '../world-journey.js?v=d-route-1';
 import { enemySpriteUrl } from './enemy-sprite.js?v=battle-entrance-art-1';
-import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=battle-step3-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=battle-step3-1';
+import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=material-detail-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=material-detail-1';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=battle-step3-1';
-import { materialIcon } from './item-icons.js?v=material-icons-a-1';
+import { materialIcon } from './item-icons.js?v=material-detail-1';
 import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;

@@ -1,5 +1,5 @@
 import { materialAActive, materialASite, jewelId } from '../material-economy-a.js';
-import { stoneV3Active, siteStoneSources, siteStoneProfile, enemyStoneProfile, STONE_V3 } from '../adventure-stones-v3.js';
+import { stoneV3Active, siteStoneSources, siteStoneProfile, enemyStoneProfile, STONE_V3, equipStone, imprintStone } from '../adventure-stones-v3.js';
 import { affixV4Active, dungeonProfileV4, dungeonGearWeightV4, V4_THEME_NAMES } from '../affix-design-v4.js';
 import { BOUNTY_NAMED_EPIC_RATE } from '../named-drop-balance.js?v=named-balance-1';
 import { DUNGEON_LOOT_CATEGORIES, dungeonLootProfile, dungeonLootCategoryWeight, dungeonThemeLabel } from '../dungeon-loot-profile.js';
@@ -8,7 +8,7 @@ import { namedDropRate } from '../drop-refresh-named.js?v=gear12-1';
 import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=ultimate-rarity-2';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { spriteIcon } from './item-icons.js?v=material-icons-a-1';
+import { spriteIcon, materialIconKey } from './item-icons.js?v=material-detail-1';
 import { statusIconId } from './effect-icons.js?v=step9-debug-cleanup-1';
 import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=battle-step3-1';
 import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=step9-debug-cleanup-1';
@@ -181,7 +181,7 @@ export function stoneSiteInfo(data,id){
   const p=siteStoneProfile(id),src=siteStoneSources(id);if(!p||!src)return null;
   return {p,src};
 }
-function materialTendencyGroup(title,pairs,names,suffix,materialSprite) {
+function materialTendencyGroup(title,pairs,names,suffix,materialSprite,materialId) {
   const total=pairs.reduce((sum,[,weight])=>sum+weight,0);
   const ordered=pairs.filter(([,weight])=>weight>0).sort((a,b)=>b[1]-a[1]);
   return el('section',{class:'site-material-group','aria-label':title+'の内訳'},
@@ -189,7 +189,7 @@ function materialTendencyGroup(title,pairs,names,suffix,materialSprite) {
     el('ul',{class:'site-material-list'},ordered.map(([key,weight])=>{
       const rate=weight/total, label=(names[key]??key)+suffix;
       return el('li',{class:'site-material-row'+(weight===ordered[0][1]?' is-primary':''),'data-material-family':key},
-        spriteIcon(materialSprite,'site-material-icon'),
+        spriteIcon(materialIconKey(materialId(key)),'site-material-icon'),
         el('div',{class:'site-material-row-body'},
           el('div',{class:'site-material-row-heading'},el('span',{},label),el('strong',{},fmtRate(rate))),
           el('progress',{max:100,value:rate*100,'aria-label':label+'の内訳 '+fmtRate(rate)})));
@@ -201,11 +201,11 @@ function materialTendencyView(data,p,jewel=null,legacy=false) {
     el('h5',{},'冒険素材のドロップ傾向'),
     el('p',{class:'site-loot-caption small muted'},legacy?'割合は地点由来の素材候補の内訳です。':'割合は各素材種別の入手時の内訳です。'),
     el('div',{class:'site-material-grid'},
-      materialTendencyGroup('装備魔石',p.equip,STONE_V3.equipNames,'の魔石','equipment-magic-stone'),
-      materialTendencyGroup('刻印石',p.imprint,STONE_V3.imprintNames,'の刻印石','imprint-stone')),
+      materialTendencyGroup('装備魔石',p.equip,STONE_V3.equipNames,'の魔石','equipment-magic-stone',equipStone),
+      materialTendencyGroup('刻印石',p.imprint,STONE_V3.imprintNames,'の刻印石','imprint-stone',key=>imprintStone(key,0))),
     el('div',{class:'site-material-extras'},
       jewel ? el('div',{class:'site-material-extra','data-material-id':jewel},
-        spriteIcon('adventure-jewel','site-material-icon'),
+        spriteIcon(materialIconKey(jewel),'site-material-icon'),
         el('div',{},el('small',{},'地点の宝珠'),el('strong',{},data.materials.get(jewel)?.name??'宝珠'))) : null,
       el('div',{class:'site-material-extra'},
         spriteIcon('star-luck-crystal','site-material-icon'),

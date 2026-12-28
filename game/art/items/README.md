@@ -6,18 +6,10 @@ Each sprite uses at most 13 opaque colors. Alpha is strictly 0 or 255; transpare
 
 The list in `game/js/ui/item-icons.js` remains authoritative. The gold potion is resurrection and the feather is the generic utility icon.
 
-## Approved JRPG material sprites — design A
+## Approved detailed JRPG material sprites
 
-`material-icons.png` is the **approved top row** of the three-design JRPG material sample, not the discarded PR #924 sprites. The five cells are shared by every current material subtype and grade:
+The transparent 320×288 RGBA atlas packs 89 native 32×32 cells (10 columns × 9 rows, last cell unused). All 85 new designs are pixel-identical to the approved `EnglishQuest_Material_Icons_Review.zip` individual sprites: 27 equipment stones + one neutral category icon, 34 imprint families (three grades share each image), 20 jewels and three star-luck grades. Four previous approved images remain: generic imprint, jewel and star-luck categories, and enhancement stone (all 12 stars).
 
-| Cell | Key | Current IDs | Design |
-| --- | --- | ---: | --- |
-| 0 | equipment-magic-stone | 27 | Teal mineral |
-| 1 | imprint-stone | 102 | Purple engraved tablet |
-| 2 | adventure-jewel | 20 | Red sphere |
-| 3 | star-luck-crystal | 3 | Gold crystal |
-| 4 | enhancement-stone | 12 | Blue crystal cluster |
+`material-icons-manifest.json` records each cell in row-major order, its approved ID, corresponding live IDs and raw RGBA SHA-256. Atlas pixel SHA-256: `4c2f0e6fefc1e3e340b5ae312d3b5de0608c8c258a7939ec9f783b749347e89c`. The image is 152,686 bytes. No recoloring, resampling or palette conversion was applied when packing.
 
-The original five images were isolated from the approved image's first row (source 1619×971), alpha-trimmed, nearest-neighbor resized within 28×28 and individually centered on transparent 32×32 cells. Each sprite uses at most 32 opaque colors; alpha is strictly 0 or 255 and transparent pixels are zeroed. The compact, 160×32 RGBA PNG uses 5 cells and is 3,283 bytes. Pixel SHA-256: `ce13118ff100ff6ca43d50954b3f58bb6c14a2eba56203572648197381c25630`.
-
-`MATERIAL_SPRITES` is authoritative in `game/js/ui/item-icons.js`. The original 45 equipment/consumable cells and comparison-only legacy material fallback remain unchanged; all 164 current material IDs are mapped to the five approved sprites. Material names, grades, balance, rewards, costs and save data are unaffected.
+`MATERIAL_SPRITES` in `game/js/ui/item-icons.js` uses the same order. Actual materials resolve to their specific illustration, while unspecified category/grade previews keep generic art. Legacy fallbacks and the original 45 equipment/consumable cells remain unchanged. Material names, grades, balance, rewards, costs and save data are unaffected.

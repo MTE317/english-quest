@@ -2,7 +2,7 @@ import { openSkillDetails } from './skill-details.js?v=battle-step3-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
 import { readCombatFormula } from '../combat-formula.js';
-import { itemIcon } from './item-icons.js?v=material-icons-a-1';
+import { itemIcon } from './item-icons.js?v=material-detail-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 import { skillCuresPetrify } from '../skill-cure-targets.js';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
