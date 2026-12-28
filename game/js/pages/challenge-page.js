@@ -108,7 +108,7 @@ function endBattle(result){
   if(session.run.battle?.result!=='win')throw Error('戦闘はまだ終わっていません。');
   session.endBattle((game,run)=>{
     finishBattle(data,game,run.battle);
-    recordMonsterDefeats(game,run.battle.enemies);
+    recordMonsterDefeats(game,run.battle.enemies,{won:true});
     // 通常遠征の経験値・AP・ドロップ精算は呼ばない。
   });
   try{completeArena();}catch(error){message=error.message;render(view,el('p',{role:'alert'},message),button('精算を再試行',()=>draw()));}
