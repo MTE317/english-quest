@@ -16,10 +16,10 @@ export function encounterMonsters(game, enemies) {
   }
 }
 
-/** 戦闘を終えた時点で倒れていた個体だけを、種別ごとに数える。 */
-export function recordMonsterDefeats(game, enemies) {
+/** HP0の個体を数える。勝利時は石化による行動不能も討伐に含む。 */
+export function recordMonsterDefeats(game, enemies, {won=false}={}) {
   const defeats = ((game.catalog ??= {}).defeats ??= {});
-  for (const enemy of enemies) if (enemy.monsterId && enemy.hp <= 0) {
+  for (const enemy of enemies) if (enemy.monsterId && (enemy.hp <= 0 || (won && enemy.statuses?.petrify))) {
     if (enemy.fled) {
       const escaped=game.catalog.rareEscapes??={};
       escaped[enemy.monsterId]=(escaped[enemy.monsterId]??0)+1;

@@ -920,7 +920,7 @@ export function afterBattle(data, session, updateTown) {
     delete run.guildPoints;
     delete run.rankUps;
     if (b.result === 'win') {
-      recordMonsterDefeats(g, b.enemies);
+      recordMonsterDefeats(g, b.enemies, {won:true});
       if (!publicDiscoveryExpedition(recipeData) && run.worldVersion === 2 && run.worldLayout === recipeData.recipeUnlocks?.layout && !run.training)
         recordRecipeVictory(recipeData, g, b.enemies);
       const r = battleRewards(data, g, b, {
