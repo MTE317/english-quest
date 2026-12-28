@@ -2996,6 +2996,7 @@
   },
   "battle_formulas": {
     "boss_status_mul": 0.75,
+    "boss_taunt_mul": 0.95,
     "boss_control_mul": 0.45,
     "boss_dot_mul": 0.65,
     "boss_status_immune": [

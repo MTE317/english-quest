@@ -99,6 +99,7 @@ export const BATTLE_FORMULAS = Object.freeze({
   turn_rand: [0.9, 1.1],
   taunt_weight: 4,
   boss_status_mul: 0.75, // 毒・出血・弱体化をボス攻略にも使えるようにする
+  boss_taunt_mul: 0.95, // 挑発は行動を封じず、タンクに攻撃を誘導する
   boss_control_mul: 0.45,
   boss_dot_mul: 0.65,
   boss_status_immune: ['petrify', 'doom'],
@@ -218,7 +219,9 @@ export function allyStatusChance(data, game, b, i, id, rate, stats = battleStats
 // 一時的な行動阻害ガードやボス補正を適用する前の基礎相性。
 export function enemyStatusTier(data, enemy, id) {
   if (enemy.boss && f(data, 'boss_status_immune').includes(id)) return '×';
-  return enemy.statusAffinity?.[id] ?? '〇';
+  const tier = enemy.statusAffinity?.[id] ?? '〇';
+  // ボスの挑発耐性・無効を撤廃。弱点は残し、上限で調整する。
+  return enemy.boss && id === 'taunt' && ['△', '×'].includes(tier) ? '〇' : tier;
 }
 
 /** 敵側の状態異常・能力弱体の共通付与率。 */
@@ -228,7 +231,8 @@ export function enemyStatusChance(data, enemy, round, id, rate, control = false)
   let p = rate * (STATUS_TIERS[tier] ?? 1);
   if (enemy.rare && id==='bind' && tier==='〇') p*=.75;
   if (enemy.boss) {
-    if (control) {
+    if (id === 'taunt') p *= f(data, 'boss_taunt_mul');
+    else if (control) {
       if ((enemy.controlGuardUntil ?? 0) >= round && enemy.controlGuardUntil > 0) return 0;
       p *= f(data, 'boss_control_mul') * 0.5 ** (enemy.statusHits?.[id] ?? 0);
     } else p *= f(data, 'boss_status_mul');
@@ -1224,7 +1228,7 @@ function jesterLureBlock(data,b,skill,target) {
   if (!historicalSkill(data,skill) || skill.id!=='jester_A09' || battleCombatGeneration(data,b)!==DEX_COMBAT) return '';
   const enemy=b.enemies[target];
   if (!enemyCanAct(enemy??{hp:0})) return '生存している敵を選んでください';
-  if (enemy.statusAffinity?.taunt==='×'||enemy.boss&&f(data,'boss_status_immune').includes('taunt'))
+  if (enemyStatusTier(data,enemy,'taunt')==='×')
     return '囮の誘導が効かない敵';
   return '';
 }
@@ -4861,7 +4865,7 @@ function industryScan(data,game,b,index,mode) {
     log(b,`${enemy.name}の弱点：${labels([...new Set([...(enemy.strongWeak??[]),...enemy.weak])])}／耐性：${labels(enemy.resist)}／無効：${labels(enemy.immune??[])}`);
   }
   if(mode==='both'||mode==='statuses'){
-    const labels=Object.entries(enemy.statusAffinity??{}).filter(([,tier])=>tier!=='〇')
+    const labels=Object.keys(enemy.statusAffinity??{}).map(id=>[id,enemyStatusTier(data,enemy,id)]).filter(([,tier])=>tier!=='〇')
       .map(([id,tier])=>`${data.statusEffects.get(id)?.name??id}${tier}`).join('・')||'なし';
     learnMonsterStates(game,enemy);
     log(b,`${enemy.name}の異常耐性：${labels}`);
