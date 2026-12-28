@@ -1,0 +1,534 @@
+[
+  {
+    "site": "06",
+    "star": 1,
+    "noBounty": 0.21454079999999998,
+    "whenBounty": 0.14991999999999994,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.20937113599999999
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.16413657599999995
+      }
+    ],
+    "rareDeltaPoints": -4.523456000000003
+  },
+  {
+    "site": "13",
+    "star": 1,
+    "noBounty": 0.27737753600000004,
+    "whenBounty": 0.21679786666666664,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27253116245333336
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23012539392
+      }
+    ],
+    "rareDeltaPoints": -4.240576853333336
+  },
+  {
+    "site": "05",
+    "star": 2,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "17",
+    "star": 2,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "19",
+    "star": 3,
+    "noBounty": 0.22131199999999995,
+    "whenBounty": 0.15359999999999996,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.21589503999999995
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.16849663999999998
+      }
+    ],
+    "rareDeltaPoints": -4.739839999999998
+  },
+  {
+    "site": "22",
+    "star": 3,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "23",
+    "star": 3,
+    "noBounty": 0.13640894438400009,
+    "whenBounty": 0.10415865600000007,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.13382892131328009
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.11125371944448008
+      }
+    ],
+    "rareDeltaPoints": -2.257520186880001
+  },
+  {
+    "site": "24",
+    "star": 4,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "25",
+    "star": 4,
+    "noBounty": 0.22131199999999995,
+    "whenBounty": 0.15359999999999996,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.21589503999999995
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.16849663999999998
+      }
+    ],
+    "rareDeltaPoints": -4.739839999999998
+  },
+  {
+    "site": "28",
+    "star": 4,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "31",
+    "star": 5,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "32",
+    "star": 5,
+    "noBounty": 0.26972488826880003,
+    "whenBounty": 0.2195634995200001,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.26571197716889605
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.2305990050447361
+      }
+    ],
+    "rareDeltaPoints": -3.5112972124159954
+  },
+  {
+    "site": "34",
+    "star": 5,
+    "noBounty": 0.15359999999999996,
+    "whenBounty": 0.07999999999999996,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.14771199999999995
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.09619199999999997
+      }
+    ],
+    "rareDeltaPoints": -5.151999999999998
+  },
+  {
+    "site": "39",
+    "star": 5,
+    "noBounty": 0.34091847679999987,
+    "whenBounty": 0.2836070399999999,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.3363335618559999
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.2962155560959999
+      }
+    ],
+    "rareDeltaPoints": -4.011800575999996
+  },
+  {
+    "site": "42",
+    "star": 6,
+    "noBounty": 0.22131199999999995,
+    "whenBounty": 0.15359999999999996,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.21589503999999995
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.16849663999999998
+      }
+    ],
+    "rareDeltaPoints": -4.739839999999998
+  },
+  {
+    "site": "43",
+    "star": 6,
+    "noBounty": 0.34091847679999987,
+    "whenBounty": 0.2836070399999999,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.3363335618559999
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.2962155560959999
+      }
+    ],
+    "rareDeltaPoints": -4.011800575999996
+  },
+  {
+    "site": "45",
+    "star": 7,
+    "noBounty": 0.4593856500823418,
+    "whenBounty": 0.4159309097691678,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.4559092708572879
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.4254909526380661
+      }
+    ],
+    "rareDeltaPoints": -3.0418318219221807
+  },
+  {
+    "site": "46",
+    "star": 4,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "52",
+    "star": 4,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "62",
+    "star": 3,
+    "noBounty": 0.22131199999999995,
+    "whenBounty": 0.15359999999999996,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.21589503999999995
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.16849663999999998
+      }
+    ],
+    "rareDeltaPoints": -4.739839999999998
+  },
+  {
+    "site": "65",
+    "star": 7,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "74",
+    "star": 5,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "85",
+    "star": 6,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "101",
+    "star": 7,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "109",
+    "star": 12,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "111",
+    "star": 11,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "114",
+    "star": 12,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  },
+  {
+    "site": "117",
+    "star": 12,
+    "noBounty": 0.2836070399999999,
+    "whenBounty": 0.22131199999999995,
+    "arms": [
+      {
+        "lure": 0,
+        "bountyProbability": 0.08,
+        "rareProbability": 0.27862343679999996
+      },
+      {
+        "lure": 70,
+        "bountyProbability": 0.7799999999999999,
+        "rareProbability": 0.23501690879999995
+      }
+    ],
+    "rareDeltaPoints": -4.3606528
+  }
+]
