@@ -559,6 +559,7 @@ body:has(.guild-view) {
 
 /* Guild enchantment reference: compact category selector, bounded list and
    readable detail panel on small screens. */
+.catalog-view > .district-switch { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .enchant-catalog .enchant-catalog-themes { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .enchant-catalog-family { margin-top: .55rem; }
 .enchant-catalog-choice { display: grid; gap: .2rem; min-width: 0; font-size: .85rem; color: var(--muted); }
@@ -575,12 +576,13 @@ body:has(.guild-view) {
 .enchant-catalog-title h2 { margin: 0; font-size: 1.15rem; }
 .enchant-catalog-slots { display: flex; flex-wrap: wrap; gap: .3rem; }
 .enchant-catalog-slots span { border: 1px solid var(--line); padding: .15rem .4rem; border-radius: 4px; font-size: .85rem; }
-.enchant-catalog-ranges { margin-top: .35rem; }
+.enchant-catalog-ranges { grid-template-columns: 1fr; margin-top: .35rem; }
 .enchant-catalog-ranges > div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: .3rem; }
-.enchant-catalog-ranges dd { text-align: right; font-variant-numeric: tabular-nums; }
+.enchant-catalog-ranges dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .enchant-catalog-amount { display: block; }
 .quest-ui .enchant-catalog-site { display: block; width: 100%; text-align: left; margin: .3rem 0 0; min-height: 44px; }
 @media (min-width: 651px) {
+  .catalog-view > .district-switch { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .enchant-catalog-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; }
   .enchant-catalog-list { grid-template-columns: 1fr; max-height: 34rem; }
 }
