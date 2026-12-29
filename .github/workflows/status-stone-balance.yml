@@ -1,0 +1,35 @@
+name: Status stone balance
+on:
+  push:
+    branches: [codex/status-stones-19-balance]
+    paths:
+      - 'game/verification/status-stones/compare.mjs'
+      - 'game/js/magic-stone-master-data.js'
+      - '.github/workflows/status-stone-balance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [1, 4, 7, 10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Matched encounters
+        env:
+          FROM: ${{ matrix.start }}
+          OUT: fights.jsonl
+        run: TO=$((FROM+2)) node game/verification/status-stones/compare.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fights-${{ matrix.start }}
+          path: fights.jsonl
