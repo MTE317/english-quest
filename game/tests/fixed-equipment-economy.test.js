@@ -7,7 +7,7 @@ import {magicStoneCatalog} from '../js/magic-stone-catalog.js';
 import {guildMaterialA} from '../js/material-economy-a.js';
 import {MATERIAL_A_SITES} from '../js/material-economy-a-data.js';
 import {STONE_V3} from '../js/adventure-stones-v3.js';
-import {fixedExplorationId,fixedQualityMaterialId} from '../js/fixed-equipment-acquisition.js';
+import {magicSiteImprints} from '../js/magic-stone-economy.js';
 const c=buildFixedEquipmentCatalog(await Promise.all(FIXED_EQUIPMENT_FILES.map(async p=>JSON.parse(await readFile(new URL('../../data/'+p,import.meta.url),'utf8')))));
 const base=[144,288,456,660,900,1200,1620,2160,2880,3840,5160,6840];
 const d={fixedEquipmentCatalog:c,balance:{equipment_economy:{sale:{baseByStar:base}}},materials:new Map(FIXED_CATALYST_MATERIALS.map(x=>[x.id,x]))};
@@ -46,25 +46,28 @@ test('16 species, two excluded species and mixed types use one draw per eligible
     assert.deepEqual(rollCatalysts([enemy],()=>rate),{});
   }
 });
-test('all guild material reward keys use fixed same-band controls; old pools remain unchanged',()=>{
+test('all guild material rewards use site imprints and mean-star cores; old pools remain unchanged',()=>{
   const nodes=Object.entries(MATERIAL_A_SITES).map(([id,s])=>({id,rank:s.star,region:Number(/^map(\d+)_/.exec(id)?.[1]??0)}));
   let count=0;
   for(const [alias,[e,im,luck]] of Object.entries(STONE_V3.guild)){
     const key=alias==='world:first5'?'world:map1-5:complete':alias==='world:all20'?'world:map1-20:complete':alias;
     const [scope,id]=key.split(':');const site=MATERIAL_A_SITES[id];
-    const star=site?.star??Math.max(...nodes.filter(n=>scope==='map'?n.region===Number(id):n.region<=(id==='map1-5'?5:20)).map(n=>n.rank));
     const opts={fixedEquipment:true,nodes}, r=guildMaterialA(key,{},undefined,opts);
-    assert.equal(r.materials[fixedQualityMaterialId(star)]??0,luck.length,key);
-    assert.ok(Object.keys(r.materials).every(k=>!k.startsWith('equipment_stone_')),key);
-    assert.ok(r.choices.every(k=>!k.startsWith('equipment_stone_')),key);
+    assert.deepEqual(r.choices,[]);
     if(site){
-      if(e<0){
-        assert.ok(r.choices.includes(fixedExplorationId(star)),key);
-        assert.equal(guildMaterialA(key,{},fixedExplorationId(star),opts).materials[fixedExplorationId(star)],1,key);
-        assert.throws(()=>guildMaterialA(key,{},'equipment_stone_sword',opts));
-        assert.ok(guildMaterialA(key).choices.some(k=>k.startsWith('equipment_stone_')),key);
-      }else assert.equal(r.materials[fixedExplorationId(star)]??0,e,key);
-    }else assert.ok(!Object.keys(r.materials).some(k=>k.startsWith('exploration_crystal_')),key);
+      const ids=magicSiteImprints(id);
+      assert.ok(Object.keys(r.materials).every(k=>ids.includes(k)));
+      assert.equal(Object.values(r.materials).reduce((a,b)=>a+b),im.length||1);
+      assert.throws(()=>guildMaterialA(key,{},ids[0],opts));
+      const rare=ids.at(-1),stock=Object.fromEntries(ids.slice(0,-1).map(k=>[k,5]));
+      assert.equal(guildMaterialA(key,stock,undefined,opts).materials[rare],im.length||1);
+      if(e<0)assert.ok(guildMaterialA(key).choices.some(k=>k.startsWith('equipment_stone_')));
+    }else if(scope==='map'&&key.endsWith(':complete')){
+      const grade=[1,2,3,8].includes(+id)?'low':+id<14?'mid':'high';
+      assert.deepEqual(r.materials,{['ms_core_'+grade]:{low:2,mid:6,high:10}[grade]});
+    }else if(scope==='map'){
+      assert.equal(Object.values(r.materials).reduce((a,b)=>a+b),key.endsWith(':boss')?3:2);
+    }
     count++;
   }
   assert.equal(count,370);

@@ -255,7 +255,7 @@ function recoveryButtons(result) {
     }, { class: 'auto-recovery', disabled: session.readOnly }));
   return [controls, el('div', { class: 'ex-tools' },
     button([itemIcon('heal_hp'), '道具'], () => showFieldItems(data, session, refresh), { 'aria-label': '道具を使う' }),
-    button([incense.icon, '追加効果'], incense.open), fieldReturnButtons(run)), incense.panel];
+    incense.open?button([incense.icon, '追加効果'], incense.open):null, fieldReturnButtons(run)), incense.panel];
 }
 
 function advanceButton(result) {

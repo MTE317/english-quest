@@ -4,7 +4,6 @@ import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js';
 import {makeFixedEquipmentGear} from '../js/fixed-equipment.js';
 import {fixedCatalystId,FIXED_CATALYST_MATERIALS} from '../js/fixed-equipment-economy.js';
-import {fixedExplorationId,fixedQualityMaterialId} from '../js/fixed-equipment-acquisition.js';
 import {sellPrice,sellGear} from '../js/town.js';
 import {bulkSellTargets,bulkSellQuote,sellGearMany} from '../js/bulk-gear-selling.js';
 import {bulkDismantleTargets,bulkDismantleYield,dismantle,dismantleMany,enhance,enhanceQuote} from '../js/workshop.js';
@@ -60,24 +59,25 @@ test('fixed workshop cannot dismantle, sell still works and existing catalyst st
     assert.throws(()=>normalizeGame(d,broken),/廃止済み/);
   }
 });
-test('all 123 sites, 20 regions, 370 real claim pathways replace equip stones and preserve exactly-once claims',()=>{
+test('all 123 sites, 20 regions, 372 real claim pathways replace equip stones and preserve exactly-once claims',()=>{
   const g=fresh(), nodes=d.worldRoutes.nodes.filter(n=>!n.pending);
   g.worldJourney.seen=nodes.map(n=>n.key);g.habitatPurchases=nodes.map(n=>n.id);
   const monsters=catalogMonsters(d).map(m=>m.id);
   g.catalog={monsters,defeats:Object.fromEntries(monsters.map(id=>[id,5]))};
   g.cleared=Object.fromEntries(nodes.map(n=>[n.id,1]));
-  const r=habitatRewardState(d,g);assert.equal(r.rows.length,370);
+  const r=habitatRewardState(d,g);assert.equal(r.rows.length,372);
   for(const row of r.rows){
     assert.equal(row.complete,true,row.key);
-    const [scope,id]=row.key.split(':');
-    const covered=nodes.filter(n=>scope==='site'?n.id===id:scope==='map'?Number(n.region??1)===Number(id):Number(n.region??1)<=(id==='map1-5'?5:20));
-    const star=Math.max(...covered.map(n=>n.rank));
-    assert.ok(Object.keys(row.materials).every(k=>!k.startsWith('equipment_stone_')));
-    const choice=row.choices?.includes(fixedExplorationId(star))?fixedExplorationId(star):undefined;
-    if(choice)assert.throws(()=>claimHabitatReward(d,g,row.key,'equipment_stone_sword'));
-    const actual=claimHabitatReward(d,g,row.key,choice);
-    assert.ok(actual.every(x=>!x.id.startsWith('equipment_stone_')&&(!x.id.startsWith('star_luck_')||x.id===fixedQualityMaterialId(star))));
+    assert.deepEqual(row.choices,[]);
+    assert.ok(Object.keys(row.materials).length>0);
+    assert.throws(()=>claimHabitatReward(d,g,row.key,'equipment_stone_sword'));
+    const actual=claimHabitatReward(d,g,row.key);
+    assert.ok(actual.every(x=>x.id==='gold'||/^ms_(core|imprint)_/.test(x.id)));
     assert.throws(()=>claimHabitatReward(d,g,row.key),/受取済/);
   }
+  const stock=g.storage.materials;
+  assert.deepEqual(['low','mid','high'].map(k=>stock['ms_core_'+k]),[8,69,160]);
+  assert.equal(Object.entries(stock).filter(([k])=>k.startsWith('ms_imprint_')).reduce((s,[,v])=>s+v,0),531);
+  assert.deepEqual(r.milestones.map(x=>x.total),[5,10,15,20]);
   assert.ok(habitatRewardState(d,g).rows.every(row=>row.claimed));
 });

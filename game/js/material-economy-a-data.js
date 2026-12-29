@@ -766,7 +766,7 @@ export const MATERIAL_A_SITES = {
         30
       ]
     ],
-    "jewel": "ward:water"
+    "jewel": "ward:wind"
   },
   "map4_thundercrest": {
     "star": 5,
@@ -2038,7 +2038,7 @@ export const MATERIAL_A_SITES = {
         30
       ]
     ],
-    "jewel": "ward:wind"
+    "jewel": "ward:water"
   },
   "map13_still_corridor": {
     "star": 7,
@@ -3031,7 +3031,8 @@ export const MATERIAL_A_CONFIG = {
   "clear": {
     "equipment": 0.4,
     "imprint": 0.5,
-    "jewel": 0.2,
+    "jewel": 0.3,
+    "bountyJewel": 0.5,
     "firstEquip": 1,
     "firstImprintLow": 1,
     "firstJewelExtra": 0,

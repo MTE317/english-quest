@@ -1,7 +1,7 @@
 import { hasGuildHabitat } from '../guild-habitat.js?v=town-step5-1';
 import { catalystSources, CATALYST_CHANCE } from '../fixed-equipment-economy.js';
 import { currentMonsterRole } from '../enemy-placement-role.js';
-import { magicUniqueSource } from '../magic-stone-economy.js';
+import { magicUniqueSource, magicSiteImprints } from '../magic-stone-economy.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { fixedSiteLootView } from './fixed-loot-view.js?v=magic-stone-b6-1';
 import { stoneV3Active, luckStone } from '../adventure-stones-v3.js';
@@ -81,6 +81,10 @@ function rareDetail(data,game,monster,dungeonId) {
     if (e?.monsterId!==id) return [];
     const {weights,ap}=rareRewards(e.star);
     const prize=e.rare.reward==='ap' ? note('対象の仲間ごとに ＋'+ap+' AP') :
+      fixedEquipmentRun(game) ? (e.rare.reward==='crystal'
+        ? [note('この地点の刻印石を3個（独立抽選・重複あり）'),
+           magicSiteImprints(site).map(mid=>el('div',{},materialIcon(data.materials.get(mid),mid),data.materials.get(mid).name))]
+        : note('同じ★の装備を3点（ボスと同じ品質抽選）')) :
       e.rare.reward==='crystal' ? [note('独立に2回抽選（重複あり）'),dropRows(crystalRows(data,e.star).map((row,i)=>({...row,id:stoneV3Active(data)?luckStone(i):undefined})))] :
       [note('同★の共通装備を3点。各枠エピック以上。'),
         dropRows(['エピック','レジェンダリー','アーティファクト','オリジン']
@@ -88,7 +92,7 @@ function rareDetail(data,game,monster,dungeonId) {
     return [section('★'+e.star+' '+data.dungeons.get(site).name,
       known.hp ? pairs([['Lv',e.lv],['HP',e.hp]]) : locked('hp'),
       known.stats ? pairs([['MP',e.mp],['攻撃',e.str],['魔力',e.mag],['防御',e.def],['魔防',e.res],['素早さ',e.spd]]) : locked('stats'),
-      el('h4',{},'討伐報酬'),known.drops?[prize,stoneProfileView(data,id,true)]:locked('drops'))];
+      el('h4',{},'討伐報酬'),known.drops?[prize,fixedEquipmentRun(game)?null:stoneProfileView(data,id,true)]:locked('drops'))];
   });
   return [
     el('header',{},catalogPortrait(monster,64),el('div',{},el('h2',{},monster.name),

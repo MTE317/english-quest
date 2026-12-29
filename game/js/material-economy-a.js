@@ -1,7 +1,6 @@
 import { advancePreviousMagicBattleImprint,advancePreviousMagicUnique,advancePreviousMagicClearImprint } from './magic-stone-reward-rng-compat.js';
 import { rollCatalysts } from './fixed-equipment-economy.js';
 import { magicCoreId, rollMagicUniqueMaterials, magicSiteImprints, pickMagicSiteImprint, rollMagicClearCores } from './magic-stone-economy.js';
-import { fixedVictoryRole, rollFixedControlMaterials, rollFixedClearExploration, fixedExplorationId, fixedQualityMaterialId } from './fixed-equipment-acquisition.js';
 import { MATERIAL_A_SITES as sites, MATERIAL_A_JEWELS as jewels, MATERIAL_A_CONFIG as C } from './material-economy-a-data.js';
 import { equipStone, imprintStone, luckStone, STONE_V3, pickStone } from './adventure-stones-v3.js';
 export { C as MATERIAL_A_CONFIG };
@@ -44,9 +43,11 @@ export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=nu
   }
   if(!fixedEquipment&&rare?.reward==='crystal')for(let i=0;i<2;i++)add(out,luckStone(luckGrade(star,5,rng)));
   if(fixedEquipment){
-    for(const [id,count] of Object.entries(rollFixedControlMaterials(star,fixedVictoryRole(enemies.map(e=>e.role)),rng,{rareCrystal:rare?.reward==='crystal'})))add(out,id,count);
+    // Keep the expedition RNG position stable for catalysts and subsequent encounters.
+    if(role>=0){rng();rng();}
     if(magicRng!==rng)advancePreviousMagicUnique(rng,star,enemies);
     for(const [id,count] of Object.entries(rollMagicUniqueMaterials(star,enemies,magicRng)))add(out,id,count);
+    if(rare?.reward==='crystal')for(let i=0;i<3;i++)add(out,pickMagicSiteImprint(site,magicRng));
     for(const [id,count] of Object.entries(rollCatalysts(enemies,rng)))add(out,id,count);
   }
   return out;
@@ -59,7 +60,8 @@ export function rollClearMaterialA(site,star,first,rng,choice,multiplier=1,{fixe
   if(!fixedEquipment&&rng()<C.clear.equipment)add(out,equipStone(pickStone(p.equip,rng)));
   if(fixedEquipment&&magicRng!==rng)advancePreviousMagicClearImprint(rng,multiplier);
   if(!fixedEquipment&&rng()<C.clear.imprint){const family=pickStone(p.imprint,rng);add(out,imprintStone(family,imprintGrade(star,1,rng)));}
-  if(rng()<C.clear.jewel*multiplier)add(out,jewelId(p.jewel));
+  const clearRate=p.jewel==='bounty'?C.clear.bountyJewel:C.clear.jewel;
+  if(rng()<clearRate*multiplier)add(out,jewelId(p.jewel));
   if(first){
     if(!fixedEquipment){
       if(choice&&!validFirstMaterialChoice(site,choice))throw Error('この地点の初踏破素材を選択してください。');
@@ -72,32 +74,65 @@ export function rollClearMaterialA(site,star,first,rng,choice,multiplier=1,{fixe
     for(let i=0;i<(first?2:1);i++)add(out,pickMagicSiteImprint(site,magicRng));
     const cores=rollMagicClearCores(star,first,magicRng);
     if(cores)add(out,magicCoreId(star),cores);
-    for(const [id,count] of Object.entries(rollFixedClearExploration(star,first,rng)))add(out,id,count);
+    rng(); // Retain the former clear draw position.
   }
   return out;
 }
+// Ties follow the authored site order. Include this grant in each subsequent pick.
+function leastOwnedImprints(ids,stock,count){
+  const materials={};
+  if(!ids.length)throw Error('対象の刻印石がありません。');
+  const owned=id=>(stock[id]??0)+(materials[id]??0);
+  for(let i=0;i<count;i++)add(materials,ids.reduce((a,b)=>owned(b)<owned(a)?b:a));
+  return materials;
+}
+
+export const GUILD_MILESTONES=Object.freeze({
+  5:{ms_core_mid:15},10:{ms_core_high:15},15:{ms_core_high:25},20:{ms_core_high:50}
+});
+
+function fixedGuildMaterials(key,stock,nodes){
+  const [scope,id,stage]=key.split(':');
+  if(scope==='world'&&stage==='complete'){
+    const milestone=GUILD_MILESTONES[/^map1-(5|10|15|20)$/.exec(id)?.[1]];
+    return milestone?{...milestone}:null;
+  }
+  if(scope==='site'&&sites[id]){
+    const count={observe:1,boss:1,complete:2}[stage];
+    if(!count||!STONE_V3.guild[key])return null;
+    return leastOwnedImprints(magicSiteImprints(id),stock,count);
+  }
+  if(scope!=='map'||!STONE_V3.guild[key])return null;
+  const covered=nodes.filter(n=>!n.pending&&Number(n.region??1)===Number(id));
+  if(!covered.length)return null;
+  if(stage==='complete'){
+    const star=Math.round(covered.reduce((sum,n)=>sum+n.rank,0)/covered.length);
+    return {[magicCoreId(star)]:star<=4?2:star<=8?6:10};
+  }
+  const ids=[...new Set(covered.flatMap(n=>magicSiteImprints(n.id)))];
+  return leastOwnedImprints(ids,stock,stage==='observe'?2:3);
+}
+
 export function guildMaterialA(key,stock={},choice,{fixedEquipment=false,nodes=[]}={}){
+  if(fixedEquipment){
+    if(choice!==undefined)throw Error('この調査報酬では選べない素材です。');
+    const materials=fixedGuildMaterials(key,stock,nodes);
+    return materials?{materials,choices:[]}:null;
+  }
   const p=STONE_V3.guild[({'world:map1-5:complete':'world:first5','world:map1-20:complete':'world:all20'})[key]??key];
   if(!p)return null;
   const [scope,id]=key.split(':'),site=scope==='site'?sites[id]:null;
   const [e,im,l]=p, out={};
-  let star=site?.star;
-  if(fixedEquipment&&!site){
-    const covered=nodes.filter(n=>!n.pending&&(scope==='map'?Number(n.region??1)===Number(id):
-      scope==='world'&&Number(n.region??1)<=(id==='map1-5'?5:20)));
-    star=Math.max(0,...covered.map(n=>n.rank));
-    if(!Number.isInteger(star)||star<1||star>12)throw Error('調査報酬の★帯が不正です。');
-  }
-  const choices=site&&e<0?[...(fixedEquipment?[fixedExplorationId(star)]:site.equip.map(([k])=>equipStone(k))),...(fixedEquipment?magicSiteImprints(id):site.imprint.map(([f])=>imprintStone(f,0)))]:[];
+  const choices=site&&e<0?[...site.equip.map(([k])=>equipStone(k)),...site.imprint.map(([f])=>imprintStone(f,0))]:[];
   const least=ids=>ids.reduce((best,k)=>(stock[k]??0)+(out[k]??0)<(stock[best]??0)+(out[best]??0)?k:best,ids[0]);
   if(choice!==undefined&&!choices.includes(choice))throw Error('この調査報酬では選べない素材です。');
   if(site){
     if(e<0)add(out,choice??least(choices));
     else{
-      for(let i=0;i<e;i++)add(out,fixedEquipment?fixedExplorationId(star):least(site.equip.map(([k])=>equipStone(k))));
-      for(const g of im)add(out,least(fixedEquipment?magicSiteImprints(id):site.imprint.map(([f])=>imprintStone(f,Math.min(g,site.star<=4?0:site.star<=8?1:2)))));
+      for(let i=0;i<e;i++)add(out,least(site.equip.map(([k])=>equipStone(k))));
+      for(const g of im)add(out,least(site.imprint.map(([f])=>imprintStone(f,Math.min(g,site.star<=4?0:site.star<=8?1:2)))));
     }
   }
-  for(const g of l)add(out,fixedEquipment?fixedQualityMaterialId(star):luckStone(g));
+  for(const g of l)add(out,luckStone(g));
   return {materials:out,choices};
 }

@@ -425,7 +425,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       run.incense={};
       effects.forEach((e,i)=>{
         const slot=ADVENTURE_SLOTS_V4[i];
-        if(isAdventureCombatV4(e))run.incense[slot]=adventureCombatEntryV4(e,node.rank);
+        if(isAdventureCombatV4(e))run.incense[slot]=adventureCombatEntryV4(e,node.rank,fixedEquipmentRun(run)?dungeonId:undefined);
         else run.adventureLockedSlotsV4.push(slot);
       });
     }else applyDropIncense(game, run, dropIncense);
@@ -752,9 +752,12 @@ export function incenseChoice(data,item,target,star) {
 }
 
 // 旧v5遠征の element/status を空き枠に対応させる。閲覧のみでは保存を書き換えない。
+export function incenseActive(run,entry) {
+  return entry?.untilClear ? entry.untilClear===run.dungeonId && !run.cleared : entry?.battles>0;
+}
 export function combatIncenseSlots(run) {
   const result={};
-  for(const slot of COMBAT_INCENSE_SLOTS)if(run?.incense?.[slot]?.battles>0)result[slot]=run.incense[slot];
+  for(const slot of COMBAT_INCENSE_SLOTS)if(incenseActive(run,run?.incense?.[slot]))result[slot]=run.incense[slot];
   for(const slot of ['element','status']){
     const entry=run?.incense?.[slot],free=COMBAT_INCENSE_SLOTS.find(k=>!result[k]);
     if(entry?.battles>0&&free)result[free]=entry;
@@ -765,7 +768,7 @@ export function incenseMatchesStar(entry,star) {
   return entry.minStar==null||star==null||(star>=entry.minStar&&star<=entry.maxStar);
 }
 function activeIncense(run,star) {
-  return Object.values(run?.incense??{}).filter(x=>x.battles>0&&incenseMatchesStar(x,star));
+  return Object.values(run?.incense??{}).filter(x=>incenseActive(run,x)&&incenseMatchesStar(x,star));
 }
 function chooseCombatSlot(current,choice,requested,locked={}) {
   const same=COMBAT_INCENSE_SLOTS.find(k=>current[k]&&incenseExclusive(current[k])===incenseExclusive(choice));
@@ -794,6 +797,7 @@ export function useIncense(data, session, itemId, target, requestedSlot) {
 
 export function updateAdventureCombatV4(data,session,slot,entry,expected,options){
   const check=(run)=>{
+    if(fixedEquipmentRun(run)||fixedEquipmentRun(session.game))throw Error('追加効果は出発前にのみ選択できます。');
     if(run?.affixDesignVersion!==AFFIX_DESIGN_V4||run.battle||run.pendingLoot?.length||!(publicDiscoveryExpedition(data)?run.state==='ready':['ready','return_point'].includes(run.state)))
       throw Error('戦闘の合間にのみ追加効果を変更できます。');
     if(!ADVENTURE_SLOTS_V4.includes(slot)||run.adventureLockedSlotsV4?.includes(slot)||!isAdventureCombatV4(entry))
@@ -832,13 +836,14 @@ export function incenseBuffs(run,star) {
 /** 現行効果の一覧。異なる★帯に移っても残り戦闘数は通常どおり消費する。 */
 export function incenseLines(data, run) {
   const star=data.dungeons.get(run?.dungeonId)?.rank;
-  return Object.values(run?.incense ?? {}).filter(x=>x.battles>0)
-    .map(x=>`${x.adventureV4?(x.key.startsWith('odmg:')?'攻勢':x.key.startsWith('eres:')?(data.elements.get(x.target)?.name??x.target)+'結界':(AFFIX_V4_GROUP_NAMES[x.target]??x.target)+'結界'):(data.items.get(x.itemId)?.name ?? x.itemId)}：残り${x.battles}戦${incenseMatchesStar(x,star)?'':'（対象外）'}`);
+  return Object.values(run?.incense ?? {}).filter(x=>incenseActive(run,x))
+    .map(x=>`${x.adventureV4?(x.key.startsWith('odmg:')?'攻勢':x.key.startsWith('eres:')?(data.elements.get(x.target)?.name??x.target)+'結界':(AFFIX_V4_GROUP_NAMES[x.target]??x.target)+'結界'):(data.items.get(x.itemId)?.name ?? x.itemId)}：${x.untilClear?"踏破まで":"残り"+x.battles+"戦"}${incenseMatchesStar(x,star)?'':'（対象外）'}`);
 }
 
 /** 戦闘が1つ終わったら（勝利・逃走）香の残りを1減らす。 */
 function spendIncense(run) {
   for (const [slot, x] of Object.entries(run.incense ?? {})) {
+    if(x.untilClear)continue;
     x.battles -= 1;
     if (x.battles <= 0) delete run.incense[slot];
   }

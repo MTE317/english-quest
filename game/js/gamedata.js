@@ -685,11 +685,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         const {buildFixedHpMpTable} = await import('./fixed-equipment-combat.js?v=fixed-equipment-combat-v1');
         data.fixedEquipmentCatalog = await loadFixedEquipmentCatalog();
         data.fixedEquipmentPublicRelease = fixedEquipmentPublicRelease;
-        // Staged loader only. Definitions are required for saved rewards and
-        // material display; the public loader retains the existing economy.
-        const {FIXED_CONTROL_MATERIALS}=await import('./fixed-equipment-acquisition.js');
         data.materials=new Map(data.materials);
-        for(const row of FIXED_CONTROL_MATERIALS)data.materials.set(row.id,row);
         const {FIXED_CATALYST_MATERIALS}=await import('./fixed-equipment-economy.js');
         for(const row of FIXED_CATALYST_MATERIALS)if(!data.materials.has(row.id))data.materials.set(row.id,row);
         const {installMagicStoneEconomy}=await import('./magic-stone-economy.js');

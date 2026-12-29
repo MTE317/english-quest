@@ -115,6 +115,8 @@ function rewardPanel(status) {
         }, () => {}, () => showReward(reward));
       },
     }, el('strong', {}, kind==='luck'?spriteIcon('star-luck-crystal'):null,label), el('small', {}, studyMaterialRange(data,table,kind,rank)), el('span', {}, '1回引く')))),
+    data.magicStoneRecipesV1 ? el('details',{},el('summary',{},'報酬の内訳'),
+      el('p',{},'ゴールドは報酬★の基準収入の10%。刻印石は同じ★で入手できる種類から均等に1個抽選します。')) :
     el('details', {}, el('summary', {}, '抽選確率を見る'),
       el('p',{},'ゴールド：報酬★の基準収入の10%。星運の魔晶石は1個。'),
       el('p',{},'星運の魔晶石：',studyGradeWeights(rank,'luck').map((w,i)=>el('span',{},i?' ／ ':null,materialIcon(luckStone(i)),['下級','中級','上級'][i]+' '+w+'%')))),

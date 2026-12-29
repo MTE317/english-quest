@@ -5,7 +5,6 @@ import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { materialASite, jewelId } from '../material-economy-a.js';
 import { dungeonProfileV4 } from '../affix-design-v4.js';
 import { FIXED_DROP_CATEGORIES,FIXED_SITE_MULTIPLIERS } from '../fixed-equipment-drops.js?v=fixed-equipment-v1';
-import { fixedExplorationId, fixedQualityMaterialId } from '../fixed-equipment-acquisition.js';
 import { guildHabitatOffers } from '../guild-habitat.js?v=town-step5-1';
 const label={weapon:'武器',armor:'防具',shield:'盾',cloak:'マント',accessory:'アクセサリー'};
 const note=text=>el('p',{class:'small muted'},text);
@@ -15,7 +14,7 @@ export function fixedSiteLootView(data,id){
   const weight=Object.entries(FIXED_DROP_CATEGORIES).map(([k,v])=>[k,v*(k===favored?FIXED_SITE_MULTIPLIERS[k]:1)]);
   const sum=weight.reduce((n,[,v])=>n+v,0);
   const catalysts=new Set((node.habitat??[]).flatMap(h=>catalystSources(data.monsters.get(h.id)?.types)));
-  const sources=[...catalysts,fixedExplorationId(node.rank),fixedQualityMaterialId(node.rank),magicCoreId(node.rank),jewelId(site.jewel),
+  const sources=[...catalysts,magicCoreId(node.rank),jewelId(site.jewel),
     ...magicSiteImprints(id)];
   return el('section',{class:'panel'},el('h4',{},'装備・素材の傾向'),note('★'+node.rank+' ／ '+ (favored?label[favored]+'が出やすい':'共通比率')),
     weight.map(([k,v])=>note(label[k]+' '+Math.round(v/sum*100)+'%')),

@@ -1,6 +1,4 @@
-import { BASE_DROP_COUNT } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
-import { currentMonsterRole } from './enemy-placement-role.js';
-import { fixedEquipmentRun, FIXED_CONTROL_KEYS, fixedControlRequirement } from './fixed-equipment-acquisition.js';
+import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
 import { EXPLORATION_FEES, hasExplorationMonsters } from './exploration-effects.js';
 import { hasDiscoveryBoost } from './world-discovery.js?v=exploration-3';
 import { materialAActive, jewelPayment } from './material-economy-a.js';
@@ -27,24 +25,13 @@ const integer = n => Number.isSafeInteger(n)&&n>=0;
 const own = (o,k) => Object.hasOwn(o,k);
 const need = (condition,message) => { if(!condition) throw Error(message); };
 const add = (o,k,n) => { if(n) o[k]=(o[k]??0)+n; };
-// Build from the actual public pool, so a caller cannot accidentally include
-// an unavailable weapon subtype or a named-only definition in a quote.
+// Only legacy quotes require the equipment pool.
 export function adventureContextV4(data,game,siteId) {
   const node=data.worldRoutes.nodes.find(n=>n.id===siteId&&!n.pending);
   need(node,'遠征先が存在しません。');
   const fixed=fixedEquipmentRun(game);
-  const fixedCatalog=fixed?data.fixedEquipmentCatalog:null;
-  if(fixed&&!fixedCatalog)throw Error('固定装備のマスターが未読込です。');
-  const pool=fixed?fixedCatalog.atStar(node.rank).map(r=>({category:r.category,kind:r.subtype,def:{slot:r.slot,armorWeight:r.subtype}}))
-    :dropRefreshPool(data,node.rank).flatMap(row=>row.defs.map(def=>({category:row.category,kind:row.kind,def})));
-  const plannedBattles=fixed?data.dungeonFloors.filter(r=>r.dungeonId===siteId).reduce((n,r)=>n+r.battles,0):undefined;
-  // One roll per fixed fight, including dual bosses. Optional bounties never raise the quote.
-  const expectedGear=fixed?Object.values(node.fixedBattles??{}).reduce((count,battle)=>{
-    const role=currentMonsterRole(data,battle.boss)==='midboss'?'midboss':'boss';
-    return count+BASE_DROP_COUNT[role]-BASE_DROP_COUNT.normal;
-  },plannedBattles*BASE_DROP_COUNT.normal):0;
-  return {star:node.rank,siteId,pool,...(fixed?{fixedEquipment:true,fixedCatalog,plannedBattles,expectedGear,
-    baseSale:data.balance.equipment_economy.sale.baseByStar[node.rank-1]}:{}),stoneV3:stoneV3Active(data),materialCleanup:materialCleanupActive(data),materialEconomyA:materialAActive(data),cleared:(game.cleared?.[siteId]??0)>0,
+  const pool=fixed?[]:dropRefreshPool(data,node.rank).flatMap(row=>row.defs.map(def=>({category:row.category,kind:row.kind,def})));
+  return {star:node.rank,siteId,pool,fixedEquipment:fixed,stoneV3:stoneV3Active(data),materialCleanup:materialCleanupActive(data),materialEconomyA:materialAActive(data),cleared:(game.cleared?.[siteId]??0)>0,
     hasMonster:materialAActive(data)&&hasExplorationMonsters(data,game,siteId), hasDiscovery:materialAActive(data)&&hasDiscoveryBoost(data,game,node),
     hasBounty:!node.bounties||node.bounties.length>0};
 }
@@ -104,13 +91,13 @@ function normalizedSelection(selection,context) {
   const {star,siteId,pool,cleared=false,hasBounty=false,hasMonster=false,hasDiscovery=false,stoneV3=false,materialCleanup=false,materialEconomyA=false}=context;
   const band=adventureBand(star);
   need(design.sites[siteId]?.[0]===star,'遠征先が不正です。');
-  need(Array.isArray(pool)&&pool.length>0,'共通装備候補がありません。');
+  if(!context.fixedEquipment)need(Array.isArray(pool)&&pool.length>0,'共通装備候補がありません。');
   need(Array.isArray(selection)&&selection.length<=3,'冒険追加効果は3枠までです。');
   const unique=new Set(),result=[];
   for(const entry of selection){
-    need(entry&&(own(price,entry.key)||context.fixedEquipment&&FIXED_CONTROL_KEYS.includes(entry.key)),'冒険追加効果が不正です。');
+    need(entry&&own(price,entry.key),'冒険追加効果が不正です。');
     const {key,essence}=entry;
-    if(context.fixedEquipment)need(!['enchant','rarity','essence_gain'].includes(key),'廃止された冒険追加効果です。');
+    if(context.fixedEquipment)need(['monster','discovery','bounty',...ADVENTURE_COMBAT_KEYS_V4].includes(key),'廃止された冒険追加効果です。');
     if(materialCleanup)need(key!=='essence_gain'&&essence===undefined,'廃止された冒険追加効果・素材です。');
     if(key==='discovery')need(materialEconomyA&&hasDiscovery,'この地点には発見率を上げられる道がありません。');
     if(materialEconomyA&&key==='monster')need(hasMonster,'この地点には未遭遇・未討伐の対象がいません。');
@@ -119,12 +106,6 @@ function normalizedSelection(selection,context) {
     if(['rarity','bounty','monster','discovery','essence_gain'].includes(key))need(target===undefined,'この効果に対象指定はありません。');
     const exclusive=['search','precise'].includes(key)?'search':(['element_guard','status_guard'].includes(key)?key+':'+target:key);
     need(!unique.has(exclusive),'同じ冒険追加効果を重複して選択できません。');unique.add(exclusive);
-    if(context.fixedEquipment&&FIXED_CONTROL_KEYS.includes(key)){
-      const requirement=fixedControlRequirement(context.fixedCatalog,context,entry);
-      result.push({key,...(target===undefined?{}:{target}),options:[],mana:0,crystal:0,gold:requirement.gold,
-        ...(requirement.material?{fixedPayment:requirement.material}:{})});
-      continue;
-    }
     let options=[],mana=1,crystal=0;
     if(key==='search'||key==='precise'){validateSearch(entry,pool,stoneV3);mana=band===0?1:2;}
     else if(key==='enchant'){
@@ -208,11 +189,6 @@ export function quoteAdventureEffectsV4(game,context,selection,{reserve={}}={}) 
     need((stock[e.jewel.id]??0)>=(materialPayment[e.jewel.id]??0)+e.jewel.count,'対応する宝珠が不足しています。');
     add(materialPayment,e.jewel.id,e.jewel.count);
   }
-  for(const e of entries)if(e.fixedPayment){
-    const {id,count}=e.fixedPayment;
-    need((stock[id]??0)>=(materialPayment[id]??0)+count,'探索の結晶・星運の魔晶石が不足しています。');
-    add(materialPayment,id,count);
-  }
   const paidStones=entries.map(e=>{
     if(!e.stones)return null;
     const id=e.stones.find(id=>(stock[id]??0)>(materialPayment[id]??0));
@@ -240,8 +216,7 @@ export function payAdventureEffectsV4(game,context,selection,expected,options) {
   return {game:{...game,gold:game.gold-actual.gold,storage:{...game.storage,materials}},effects:actual.slots};
 }
 
-// Effects are purchased for this site only. Combat slots use the existing
-// three-battle counter; expedition-only effects cannot be replaced in the field.
+// New departures bind combat bonuses to the selected dungeon. Legacy counters stay readable.
 export const ADVENTURE_COMBAT_KEYS_V4=Object.freeze(['offense','element_guard','status_guard']);
 export const isAdventureCombatV4=entry=>ADVENTURE_COMBAT_KEYS_V4.includes(entry?.key);
 export const ADVENTURE_SLOTS_V4=Object.freeze(['combat','combat2','combat3']);
@@ -249,12 +224,12 @@ export function activeAdventureEffectsV4(run,siteId){
   return run?.affixDesignVersion===4&&run.adventureSiteV4===siteId ? run.adventureEffectsV4??[] : [];
 }
 export const adventureEffectV4=(run,siteId,key)=>activeAdventureEffectsV4(run,siteId).find(e=>e.key===key);
-export function adventureCombatEntryV4(entry,star){
+export function adventureCombatEntryV4(entry,star,siteId){
   const [minStar,maxStar]=bands[adventureBand(star)];
   const type=entry.key==='offense'?'odmg':entry.key==='element_guard'?'eres':'sresv4';
   const target=entry.target==='weakness'&&entry.key==='offense'?'weak':entry.target;
   const value=entry.key==='offense'?(target==='weak'?.20:.15):entry.key==='element_guard'?.30:.40;
-  return {key:type+':'+target,value,target,minStar,maxStar,battles:3,adventureV4:true};
+  return {key:type+':'+target,value,target,minStar,maxStar,...(siteId?{untilClear:siteId}:{battles:3}),adventureV4:true};
 }
 export function adventureCombatBuffsV4(entry){
   if(!entry.key.startsWith('sresv4:'))return [[entry.key,[entry.value,9999]]];

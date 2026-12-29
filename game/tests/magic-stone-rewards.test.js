@@ -17,6 +17,21 @@ const count=(out,prefix)=>Object.entries(out).filter(([id])=>id.startsWith(prefi
 const seq=values=>{let i=0;const r=()=>values[i++]??assert.fail('unexpected draw');r.count=()=>i;return r;};
 const opts=magicRng=>({fixedEquipment:true,magicRng});
 const no=()=>.999999, yes=()=>0;
+test('rare imprint bonus adds exactly three independent local picks only on defeat',async()=>{
+ const {makeRare,rareDefeat}=await import('../js/rare-species.js');
+ let sites=0;
+ for(const n of data.worldRoutes.nodes){
+   const rare=makeRare(n.id);
+   if(rare?.rare.reward!=='crystal')continue;
+   sites++;
+   const ids=magicSiteImprints(n.id);
+   const foe={role:'normal',types:[]};
+   const reward=enemy=>rollBattleMaterialA(n.id,n.rank,[foe],no,{...opts(seq([.999,0,0,.999])),rare:rareDefeat([enemy])?.rare});
+   assert.deepEqual(reward({...rare,hp:0}),{[ids[0]]:2,[ids.at(-1)]:1});
+   assert.deepEqual(reward({...rare,hp:0,fled:true}),{});
+ }
+ assert.equal(sites,21);
+});
 test('B-1 core first clear exactly 1 without draw, repeat boundary, ten-clear expectation',()=>{
  for(let star=1;star<=12;star++){
   const [chance,quantity]=MAGIC_CORE_REPEAT_RATES[(star-1)>>2];
@@ -172,9 +187,7 @@ test('B-7 compatibility cursor matches former shared-stream reward schedule, nev
   // pre-change rates/window fixture; former magic goods are NOT added.
   if(rng()<oldRates[index]*multiplier){rng();if(role==='bounty')rng();}
   if(rng()<config.jewel[index]*multiplier&&!(role==='bounty'&&materialASite(grass).jewel==='bounty'))expected[id]=1;
-  // Old fixed control draw probabilities were unchanged.
-  if(rng()<[.22,.38,.58,.8,1][index])expected['exploration_crystal_'+['low','mid','high'][(star-1)>>2]]=1;
-  if(rng()<[.05,.08,.25,.40,.35][index])expected['star_luck_'+['low','mid','high'][(star-1)>>2]]=role==='bounty'?2:1;
+  rng();rng(); // Retired control materials consume only their prior RNG positions.
   for(const [lo,hi] of oldWindows.values())if(star>=lo&&star<=hi)rng();
   if(rng()<[.12,.20,.30,.45,.60][index])expected.ms_catalyst_assault=1;
   const out=rollBattleMaterialA(grass,star,enemies,seededRng(state),{...opts(yes),multiplier});
