@@ -12,6 +12,7 @@ import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=ra
 import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=perf-step8-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=equipment-ui2-1';
+import { groupIdenticalGear, rewardBreakdown } from './reward-summary.js';
 import { equipmentDetails } from './town-shops.js?v=perf-step8-1';
 
 function resource(label, value, max) {
@@ -64,16 +65,16 @@ function iconGrid(entries, label) {
       el('span', { class: 'result-item-count' }, entry.countLabel ?? ('×' + entry.count)))));
 }
 export function createLootIcons(data, loot, gearName, game) {
-  const gear = loot.gear ?? [], clearMaterials=loot.clearMaterials??[], materials = (loot.materials ?? []).map(m=>({...m,count:m.count-(clearMaterials.find(x=>x.id===m.id)?.count??0)})).filter(m=>m.count>0);
+  const {gear,clearMaterials,materials}=rewardBreakdown(loot);
   if (!gear.length && !materials.length && !clearMaterials.length) return el('p', { class: 'victory-empty' }, 'なし');
   const detail = el('section', { class: 'victory-loot-detail', 'aria-label': '獲得装備の性能', 'aria-live': 'polite' },
     el('p', { class: 'muted small' }, '装備のアイコンを選ぶと性能を表示します。'));
   const buttons = [];
-  const gearTiles = lootGearGroups(gear).flatMap(({ rarity, items }) => items.map(item => {
+  const gearTiles = lootGearGroups(gear).flatMap(({ rarity, items }) => groupIdenticalGear(items).map(({item,count}) => {
     const def = definitionForInstance(data, item);
     const name = def ? `${def.name}${item.enh > 0 ? ` +${item.enh}` : ''}` : gearName(item);
     const button = el('button', { type: 'button', class: 'result-icon-tile', 'data-rarity': rarity,
-      'aria-label': `${name}、${gearRarityLabel(data, rarity)}の性能`, title: gearRarityLabel(data, rarity), 'aria-pressed': 'false', onclick: () => {
+      'aria-label': `${name}、${gearRarityLabel(data, rarity)}の性能（${count}個）`, title: gearRarityLabel(data, rarity), 'aria-pressed': 'false', onclick: () => {
         for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
         if (!def) {
           render(detail, el('h4', {}, name), el('p', {class:'muted small'}, 'この装備の性能を表示できません。'));
@@ -84,6 +85,7 @@ export function createLootIcons(data, loot, gearName, game) {
         const fixed = fixedEffectDisplays(data, def).map(effect => equipmentEffectLine(effect, { fixed: true }));
         const effects = modern ? equipmentEffectRows(data,member,item) : [];
         render(detail, el('h4', {}, name),
+          count>1?el('p',{class:'small muted'},'同性能 '+count+'個'):null,
           el('p', {}, `${gearRarityLabel(data, rarity)} ／ ★${def.star}${item.enh ? ` ／ 強化 +${item.enh}` : ''}`),
           modern ? el('div', { class:'small' },
             equipmentBaseRows(data,member,item).map(({label,value})=>equipmentEffectLine({label,amount:String(value)})),
@@ -101,14 +103,15 @@ export function createLootIcons(data, loot, gearName, game) {
       } },
       el('span', { class: 'result-item-icon', 'aria-hidden': 'true' }, equipmentIcon(def, data) ?? uiIcon('gear')),
       el('span', { class: 'result-item-name' }, name),
-      el('span', { class: 'result-item-count rarity-star' }, '★' + (def?.star ?? '?')));
+      el('span', { class: 'result-item-count rarity-star' }, '★' + (def?.star ?? '?') + ' ／ ×' + count));
     buttons.push(button);
     return el('li', {}, button);
   }));
   return el('div', { class: 'victory-loot-groups' },
-    gear.length ? el('p', { class: 'victory-loot-total' }, `装備 ${gear.length}個（レアリティが高い順）`) : null,
+    gear.length ? el('p', { class: 'victory-loot-total' }, `装備 ${gear.length}個・${gearTiles.length}枠（同性能を集約）`) : null,
     el('div', { class: 'victory-loot-box' },
       gear.length ? el('ul', { class: 'result-icon-grid', 'aria-label': '獲得装備一覧' }, gearTiles) : null,
+      materials.length ? el('h4',{},'獲得素材'):null,
       materials.length ? iconGrid([...materials].sort((a,b)=>Number(isRarityCrystal(b.id))-Number(isRarityCrystal(a.id))).map(({ id, count }) => ({
         name: data.materials.get(id)?.name ?? id, count, icon: () => materialIcon(data.materials.get(id), id),
         rarity: id === PROMOTION_CRYSTAL_ID ? 'origin' : id === TRANSFER_CRYSTAL_ID ? 'legendary' : QUALITY_CRYSTALS[id],
@@ -124,12 +127,13 @@ export function createLootIcons(data, loot, gearName, game) {
  */
 export function createVictoryView({ data, game, dungeon, party, result, backpack, totalGold, gearName, floorLabel, actions, primaryActions = [], status, dock, extras = [] }) {
   const { loot, growth } = result;
+  const totals=rewardBreakdown(loot);
 
   return el('div', { class: `victory-screen scene-${expeditionBattleScene(dungeon.id)}` },
     el('header', { class: 'victory-header' },
       el('p', {}, dungeon.name, floorLabel ? `　${floorLabel}` : null),
       el('h2', { tabindex: '-1' }, '勝利！'),
-      el('strong', {}, `＋${loot.gold} G　装備 ×${loot.gear?.length ?? 0}　素材 ×${(loot.materials ?? []).reduce((n, item) => n + item.count, 0)}`)),
+      el('strong', {}, `＋${loot.gold} G　装備 ×${totals.gearCount}　素材 ×${totals.materialCount}`)),
     primaryActions.length ? el('div', { class: 'victory-primary-actions' }, primaryActions) : null,
     el('section', { class: 'victory-rewards', 'aria-labelledby': 'victory-rewards-title' },
       el('div', { class: 'victory-rewards-head' },
@@ -137,9 +141,9 @@ export function createVictoryView({ data, game, dungeon, party, result, backpack
         el('div', { class: 'victory-gold' }, el('span', {}, 'ゴールド'), el('strong', {}, `+${loot.gold}`))),
       el('div', { class: 'victory-drops-title' }, 'ドロップ品'),
       createLootIcons(data, loot, gearName, game),
-      loot.gathered?.length ? el('div', {},
+      totals.gathered.length ? el('div', {},
         el('div', { class: 'victory-drops-title' }, '探索で発見'),
-        createLootIcons(data, {materials:loot.gathered}, gearName, game)) : null),
+        createLootIcons(data, {materials:totals.gathered}, gearName, game)) : null),
     el('div', { class: 'victory-actions' }, actions),
     el('div', { class: 'victory-expedition' },
       el('span', {}, `拾った物 ${backpack}`),

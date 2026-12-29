@@ -1,5 +1,5 @@
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
-import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=perf-step8-1';
+import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=equipment-ui5-1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=perf-step8-1';
@@ -21,7 +21,8 @@ import {
 import { backpackSummary } from '../loot.js?v=perf-step8-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=perf-step8-1';
 import { createBattleView } from '../ui/battle-view.js?v=battle-entrance-layout-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=perf-step8-1';
+import { rewardBreakdown } from '../ui/reward-summary.js';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=equipment-ui5-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=perf-step8-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=town-step5-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -196,11 +197,13 @@ let useItems = loadSettings().fieldRecoveryItems !== false;
 function confirmReturn(run, id) {
   const cleared = !id && run.state === 'cleared';
   const pack = summary(run);
+  const totals=rewardBreakdown(pack);
   const sheet = openSheet('町に帰りますか？');
   sheet.show([
     cleared ? null : el('p', {},
       `${data.items.get(id).name}を1個使います（残り${session.game.items[id] - 1}個）。この地点の攻略は途中で終了します。`),
-    el('h3', {}, '持ち帰る戦利品'), el('strong', {}, pack.gold + ' G'),
+    el('h3', {}, '持ち帰る戦利品'), el('p',{class:'return-reward-summary'},
+      el('strong',{},pack.gold.toLocaleString('ja-JP')+' G'),el('span',{},'装備 '+totals.gearCount+'個'),el('span',{},'素材 '+totals.materialCount+'個')),
     createLootIcons(data, pack, gearName, session.game),
   ], [button('探索に戻る', sheet.close), button(cleared ? '町へ戻る' : '使って帰還', () => {
     if (advancing || session.readOnly || run !== session.run || run.battle) return;
@@ -350,6 +353,7 @@ function summary(run) {
 }
 
 function showReturned(pack) {
+  const totals=rewardBreakdown(pack);
   setSceneMusic('town');
   const heading = document.querySelector('.page-heading');
   heading.className = 'bar page-heading scene-town';
@@ -362,7 +366,9 @@ function showReturned(pack) {
       el('button', { type: 'button', onclick: () => { showDeparture(); window.scrollTo(0, 0); } }, '冒険先一覧へ')),
     previousButton(session.game),
     el('div', { class: 'panel small' },
-      el('div', {}, `稼いだお金：${pack.gold}`),
+      el('h2',{},'遠征精算完了'),
+      el('p',{class:'return-reward-summary'},el('strong',{},pack.gold.toLocaleString('ja-JP')+' G'),
+        el('span',{},'装備 '+totals.gearCount+'個'),el('span',{},'素材 '+totals.materialCount+'個')),
       pack.gear?.length ? [
         el('h3', {}, '持ち帰った装備'),
         createLootIcons(data, { gear: pack.gear }, gearName, session.game),

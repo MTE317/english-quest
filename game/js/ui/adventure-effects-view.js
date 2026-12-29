@@ -111,10 +111,10 @@ function quotePreview(data,game,ctx,selection,{departure=false}={}){
   const fee = departure ? data.worldRoutes.expeditionFee : 0;
   const formatGold = amount => amount.toLocaleString() + ' G';
   const materialLine = (id, name, cost, owned) => el('div', { class: 'ex-line adventure-v4-material' },
-    materialIcon(data.materials.get(id), id), el('span', {}, name), el('strong', {}, `必要 ${cost} ／ 所持 ${owned}`));
+    materialIcon(data.materials.get(id), id), el('span', {}, name), el('strong', {class:owned<cost?'error':null}, `必要 ${cost} ／ 所持 ${owned}`,owned<cost?'（不足 '+(cost-owned)+'）':null));
   const lines=[
     gold === undefined ? null : el('div', { class: 'adventure-v4-total' },
-      el('span', {}, departure ? '出発時の合計' : '追加効果費用'), el('strong', {}, formatGold(fee + gold))),
+      el('span', {}, departure ? '出発時の合計' : '追加効果費用'), el('strong', {class:game.gold<fee+gold?'error':null}, formatGold(fee + gold),game.gold<fee+gold?'（不足 '+formatGold(fee+gold-game.gold)+'）':null)),
     note([departure ? `遠征費 ${formatGold(fee)}` : null,
       departure && gold !== undefined && gold > 0 ? `追加効果 ${formatGold(gold)}` : null,
       `所持 ${formatGold(game.gold)}`].filter(Boolean).join(' ／ ')),
@@ -202,7 +202,7 @@ export function departureAdventureV4(data,session,node,state,onChange){
         const next=[...entries];if(e){next[i]=e;state.adventureSelection=next.filter(Boolean);}else{next.splice(i,1);state.adventureSelection=next;}onChange();
       });},{class:'adventure-v4-row',disabled:session.readOnly,
         'aria-label':`追加効果 枠${i+1} ${entry?entryLabel(data,entry)+'を変更':'空き枠に追加'}`});
-    })),preview.view,firstPanel);
+    })),note('報酬・探索・戦闘から最大3枠。素材とゴールドは出発時に消費します。'),preview.view,firstPanel);
   return {panel,quote:preview.quote,options:preview.options,selection:entries};
 }
 export function fieldAdventureV4(data,session,refresh){
