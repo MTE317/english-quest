@@ -25,17 +25,13 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8784';
    await page.goto(base+'/game/party.html');
    await page.getByRole('button',{name:'1人目・アルス・戦士'}).click();
    await page.getByRole('button',{name:'装備',exact:true}).click();
-   const target=page.getByRole('combobox',{name:'おまかせ装備の対象★'});
-   assert.equal(await target.inputValue(),'');
-   await target.selectOption('3');
-   assert.equal(await target.inputValue(),'3');
+   assert.equal(await page.getByRole('combobox',{name:'おまかせ装備の対象★'}).count(),0);
    const snapshot=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('englishQuest.save.v5')));
    const before=await snapshot();
    await page.getByRole('button',{name:'おまかせ装備',exact:true}).click();
    const dialog=page.getByRole('dialog');
    await dialog.waitFor({timeout:10000}).catch(async e=>{ throw Error(e.message+'\n'+(await page.locator('body').innerText()).slice(-1200)+'\n'+errors.join('；')); });
-   assert.match(await dialog.innerText(),/対象★3/);
-   assert.match(await dialog.innerText(),/直接攻撃補正/);
+   assert.doesNotMatch(await dialog.innerText(),/対象★/);
    await dialog.getByRole('button',{name:'キャンセル',exact:true}).click();
    assert.deepEqual((await snapshot()).game.party,before.game.party);
    assert.deepEqual((await snapshot()).game.storage,before.game.storage);
@@ -55,7 +51,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8784';
    assert.equal(post.gold,prior.gold);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    assert.deepEqual(errors,[]);
-   console.log(width+'px: 対象★・確認/キャンセル/適用・道具屋・エッセンス交換・調合台廃止を確認');
+   console.log(width+'px: ★自動判定・確認/キャンセル/適用・道具屋・エッセンス交換・調合台廃止を確認');
    await page.close();
   }
  }finally{await browser.close();}

@@ -62,7 +62,6 @@ let data;
 const learningStates = new Map();
 const storageSelection = {};
 const equipmentSelection = new Map();
-let requestedRecommendationStar;
 let requestedRecommendationMode = 'equipment';
 const partyNavigation = document.getElementById('party-navigation');
 let partyTab = new URLSearchParams(location.search).get('tab') === 'storage' ? 'storage' : 'members';
@@ -402,8 +401,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
     reason && skill.job === m.job && skill.kind !== 'passive');
   const offWeapon = skillAvailability.filter(({ skill, reason }) =>
     !reason && skill.job === m.job && skill.kind !== 'passive' && equippedProficiency(data, m, skill) < 1);
-  const lastTargetStar = journeyTargetStar(data, session.game, session.run?.dungeonId);
-  const targetStar = requestedRecommendationStar === undefined ? lastTargetStar : requestedRecommendationStar;
+  const targetStar = journeyTargetStar(data, session.game, session.run?.dungeonId);
   function recommendEquipment(prioritizeJobSkills = false, source) {
     recommendationError.textContent = '';
     const focusAfter = () => view.querySelector('[data-recommend-equipment]');
@@ -486,16 +484,6 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
       el('button', { type: 'button', disabled: session.inDungeon || session.readOnly,
         'aria-haspopup': 'dialog', 'data-recommend-equipment': 'true',
         onclick: event => recommendEquipment(false, event.currentTarget) }, 'おまかせ装備')),
-    weighted ? el('label', { class: 'small' }, 'おまかせ装備の対象★ ',
-      el('select', { class: 'select', 'aria-label': 'おまかせ装備の対象★', disabled: session.inDungeon || session.readOnly,
-        onchange: event => {
-          requestedRecommendationStar = event.target.value === '' ? null : Number(event.target.value);
-          showMember(index, 'equipment', null, { scroll: false });
-          view.querySelector('select[aria-label="おまかせ装備の対象★"]')?.focus({preventScroll:true});
-        } },
-        el('option', { value: '', selected: targetStar == null }, 'Lvから推定'),
-        Array.from({length:12},(_,i)=>el('option',{value:String(i+1), selected:targetStar===i+1},
-          '★'+(i+1)+(lastTargetStar===i+1?'（前回の行先）':''))))) : null,
     fixedEquipmentRun(session.game)?el('div',{class:'small muted','aria-label':'魔石容量'},
       '使用容量 '+equippedMagicStones(session.game,m.id).reduce((n,stone)=>n+(magicStoneCatalog.item(stone.itemId)?.cost??0),0)+' / '+magicStoneCapacity(m.lv),
       nextMagicStoneCapacityLevel(m.lv)!==null?' ／ 次の容量増加：Lv'+nextMagicStoneCapacityLevel(m.lv):''):null,
