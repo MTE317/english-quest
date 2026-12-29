@@ -1,7 +1,7 @@
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { canResumePublicRun } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=perf-step8-1';
+import { normalizeGame } from '../game-state.js?v=perf-step8-1';
 // セーブの確認と通常画面への移動。仮戦闘・仮の報酬付与は廃止。
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
 import { LearningStore } from '../storage.js?v=step9-debug-cleanup-1';
@@ -19,10 +19,14 @@ const fmt = (ms) => (ms ? new Date(ms).toLocaleString('ja-JP') : '—');
 
 function summary() {
   const g = session.game;
-  const mats = Object.entries(g.storage?.materials ?? {}).map(([id, n]) => `${id}×${n}`).join('、') || 'なし';
+  const mats = Object.entries(g.storage?.materials ?? {}).filter(([,n]) => Number.isSafeInteger(n) && n > 0);
+  const count = mats.reduce((sum,[,n]) => sum+n,0);
   return el('div', { class: 'panel small' },
-    el('div', {}, `お金：${g.gold}`),
-    el('div', {}, `素材：${mats}`),
+    el('div', {}, `お金：${Number(g.gold).toLocaleString('ja-JP')} G`),
+    el('div', {}, `素材：${mats.length}種類・${count.toLocaleString('ja-JP')}個`),
+    mats.length ? el('details', {},
+      el('summary', {}, '所持素材の内訳'),
+      el('ul', {}, mats.map(([id,n]) => el('li', {}, `${data.materials.get(id)?.name ?? id} ×${n.toLocaleString('ja-JP')}`)))) : null,
     el('div', {}, `所持品の装備：${g.storage?.gear?.length ?? 0}個`),
     el('div', {}, `レベル：${(g.party ?? []).map((m) => `${m.name} Lv${m.lv}`).join('、')}`),
   );
@@ -82,8 +86,12 @@ function draw() {
     // 廃止・無効遠征は確認するだけで書き換えない。削除は明示操作で保存する。
     const run = session.run;
     if (session.game && !session.readOnly && (!run || canResumePublicRun(run))) {
-      try { normalizeSessionGame(data, session); session.save(); }
-      catch (error) { progressError = error.message; }
+      try {
+        // Validate a copy; normal town entry can adopt its rules transactionally.
+        // Merely inspecting a save neither migrates it nor changes savedAt.
+        const snapshot = structuredClone(session.state);
+        normalizeGame(data, snapshot.game, snapshot.run);
+      } catch (error) { progressError = error.message; }
     }
     draw();
   } catch (e) {
