@@ -1,4 +1,4 @@
-// B-5.2 — offensive effects only. B-5.3/4 own status, pursuit and resource effects.
+// Magic stone combat: root ownership, static skill guard and runtime conditions.
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import { magicStoneGuard } from './magic-stone-skill-guards.js';
 import { expeditionMagicStoneSnapshot, validateMagicStoneLoadout } from './magic-stone-state.js';
@@ -53,7 +53,7 @@ export function magicStoneDirectRoot(b,member,actor,skill,{primary=false,reactio
   const rules=skill?.effect?.rules??{},tags=skill?.effect?.tags??[];
   if(rules.proxy_attack||rules.companion_attack||rules.nature_forecast||rules.horizon_release||rules.horizon_pet_strike||
     tags.some(t=>['trap','reaction','followup'].includes(t)))return null;
-  const modes=new Set(['A','R','B','W','F','K','C12','C8','C50','M','MX']);
+  const modes=new Set(['A','R','B','W','F','K','C12','C8','C50','M','MX','Q','T','T0','DP']);
   const stones=root.stonesSnapshot.map(x=>magicStoneCatalog.item(x.itemId)).filter(def=>def&&modes.has(magicStoneGuard(root.originSkillId,def.effectId)));
   return stones.length?{...root,stones}:null;
 }
@@ -98,7 +98,7 @@ export function convertMagicStoneParts(root,{elements,elementShares,basicShares,
   return {elements:[...source.keys()],shares:source,converted:true,matching:null};
 }
 
-export function stoneComponentBonus(root,plan,{el,enemyTypes,weak,base,kind,selectedNormal,offhand}){
+export function stoneComponentBonus(root,plan,{el,enemyTypes,weak,base,kind,selectedNormal,offhand,targetStableId}){
   let add=plan.matching?.el===el?plan.matching.rate:0;
   for(const def of root.stones){
     const id=def.effectId,mode=magicStoneGuard(root.originSkillId,id);
@@ -107,7 +107,8 @@ export function stoneComponentBonus(root,plan,{el,enemyTypes,weak,base,kind,sele
     const attack=mode==='B'&&(id==='atk_normal'&&selectedNormal||
       id==='atk_weapon_skill'&&!selectedNormal&&base==='weapon'||
       id==='atk_magic'&&!selectedNormal&&base==='mag'&&kind==='mag');
-    if(physical||race||attack||mode==='W'&&id==='atk_weak'&&weak)add+=pct(def.value);
+    const pursuit=mode==='Q'&&PURSUIT[id]?.some(status=>root.startStatusesByTarget[targetStableId]?.includes(status));
+    if(physical||race||attack||pursuit||mode==='W'&&id==='atk_weak'&&weak)add+=pct(def.value);
   }
   return Math.min(.35,Math.max(0,add));
 }
@@ -121,4 +122,42 @@ export function stoneCritical(root,critical,original){
 }
 export function stoneLimitedDamage(d0,d1){
   return d0>0?Math.max(0,Math.min(d1,1.5*d0)):0;
+}
+
+const PURSUIT={
+  pursuit_dot:['poison','toxic','burn','bleed'],
+  pursuit_lock:['sleep','paralysis','freeze','stun'],
+  pursuit_limit:['bind','fear','silence','seal','blind','confusion','charm'],
+  pursuit_weak:['curse','weaken']
+};
+export const DOT_IDS=new Set(['poison','toxic','burn','bleed']);
+export function rootStoneValue(b,actor,skillId,id,modes) {
+  const root=b?.magicStoneRoot;
+  if (!root || root.actor!==actor || b.voluntaryActor!==actor || root.originSkillId!==skillId) return 0;
+  const item=root.stonesSnapshot.map(r=>magicStoneCatalog.item(r.itemId)).find(s=>s?.effectId===id);
+  return item&&modes.includes(magicStoneGuard(root.originSkillId,id))?item.value:0;
+}
+export function loadoutStoneValue(b,member,skill,id,modes){
+  const slot=b?.magicStoneLoadouts?.find(r=>r.memberId===member.id);
+  const item=slot?.stones.map(r=>magicStoneCatalog.item(r.itemId)).find(s=>s?.effectId===id);
+  return item&&modes.includes(magicStoneGuard(skill.id,id))?item.value:0;
+}
+// Root-level one-shot proc selection: never retarget a dead selected target.
+export function stoneProcAttempt(b,skill){
+  const root=b.magicStoneRoot;
+  if(!root||root.procAttempted||root.ultimate||root.cm!==1||!root.positiveDirectHits.length)return null;
+  root.procAttempted=true;
+  const def=root.stonesSnapshot.map(r=>magicStoneCatalog.item(r.itemId)).find(s=>s?.exclusive==='proc');
+  if(!def||!['T','T0'].includes(magicStoneGuard(root.originSkillId,def.effectId)))return null;
+  const targetId=skill?.effect?.tgt==='random'
+    ? root.positiveDirectHits.find(hit=>b.enemies.some(e=>e.magicStoneTargetId===hit.targetStableId&&e.hp>0&&!e.retired&&!e.statuses?.petrify))?.targetStableId
+    : root.primaryTargetId;
+  const target=b.enemies.findIndex(e=>e.magicStoneTargetId===targetId);
+  if(target<0||!root.positiveDirectHits.some(hit=>hit.targetStableId===targetId))return null;
+  const e=b.enemies[target],id=def.effectId.slice(5);
+  if(e.hp<=0||e.retired||e.statuses?.petrify||e.statuses?.[id]||
+    root.startStatusesByTarget[targetId]?.includes(id)||
+    id==='poison'&&(e.statuses?.toxic||root.startStatusesByTarget[targetId]?.includes('toxic'))||
+    root.intrinsicRolls.some(r=>r.targetStableId===targetId&&r.statusId===id))return null;
+  return {target,id,rate:def.value/100};
 }
