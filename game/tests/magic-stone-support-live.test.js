@@ -1,10 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
-import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
+import {createNewGame,defaultPartySpecs,normalizeSessionGame} from '../js/game-state.js';
 import {maxHp,maxMp} from '../js/character.js';
 import {createBattle,makeEnemy,setPending,resolvePending,skillMp} from '../js/battle.js';
 import {emptyMagicStoneState,expeditionMagicStoneSnapshot} from '../js/magic-stone-state.js';
+import {GameSession} from '../js/save.js';
+import {MemoryStorage} from './helpers.js';
+import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,INHERITANCE_GATE_VERSION} from '../js/arena-jobs.js';
+import {activeOnHitStacking} from '../js/on-hit-status.js';
+import {activeEnemyConceptRevision} from '../js/enemy-concepts.js';
+import {pinEnemyActionCounts} from '../js/enemy-action-order.js';
 import {magicStoneCatalog} from '../js/magic-stone-catalog.js';
 import {stoneProcAttempt,stoneComponentBonus} from '../js/magic-stone-combat.js';
 
@@ -97,4 +103,36 @@ test('native authored shield gets stronger without exceeding shared max HP',()=>
   }
   const [old]=run([]),[value,hp]=run(['gem_all_support_shield_low']);
   assert.ok(old>0);assert.ok(value>old);assert.ok(value<=hp*.5);
+});
+
+test('fixed gear arena departure stone snapshot survives native save/reopen',()=>{
+  const storage=new MemoryStorage(),session=new GameSession({storage});
+  const g=fixture(0,['gem_all_support_mp_low']).game;
+  assert.ok(session.startNew(g));
+  session.enterDungeon({challenge:'arena',jobArenaVersion:JOB_ARENA_VERSION,jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,
+    inheritanceGateVersion:INHERITANCE_GATE_VERSION,arenaTier:'job_arena_1',questionPool:['dummy'],stoneId:'00',
+    onHitStackingGeneration:activeOnHitStacking(d)},(run,game)=>{
+      run.fixedEquipmentSchema=game.fixedEquipmentSchema;
+      pinEnemyActionCounts(d,run);run.enemyConceptRevision=activeEnemyConceptRevision(d);
+    });
+  const run=session.run,b=createBattle(d,session.game,{enemies:[makeEnemy(d,'job_trial_v2_1',{lv:5,boss:true})],
+    seed:1080,canFlee:true,healingRulesGeneration:run.healingRulesGeneration??0,onHitStackingGeneration:run.onHitStackingGeneration??0,
+    expeditionStoneSnapshot:run.expeditionStoneSnapshot??null});
+  assert.ok(b.magicStoneLoadouts);session.setBattle(b);
+  const restored=new GameSession({storage});normalizeSessionGame(d,restored);
+  assert.deepEqual(restored.run.battle.magicStoneLoadouts,b.magicStoneLoadouts);
+  assert.deepEqual(restored.run.expeditionStoneSnapshot,run.expeditionStoneSnapshot);
+});
+test('all 16 proc families across ranks obey one-shot and intrinsic-roll suppression',()=>{
+  const defs=magicStoneCatalog.listItems().filter(x=>x.group==='blade'&&x.exclusive==='proc');
+  assert.equal(defs.length,48);
+  for(const def of defs){
+    const root={originSkillId:'NORMAL',cm:1,ultimate:false,primaryTargetId:'e',stonesSnapshot:[{itemId:def.itemId}],
+      positiveDirectHits:[{targetStableId:'e',damage:1}],intrinsicRolls:[],startStatusesByTarget:{e:[]}};
+    const b={magicStoneRoot:root,enemies:[{magicStoneTargetId:'e',hp:1,statuses:{}}]};
+    assert.deepEqual(stoneProcAttempt(b,null),{target:0,id:def.target,rate:def.value/100});
+    assert.equal(stoneProcAttempt(b,null),null);
+    root.procAttempted=false;root.intrinsicRolls=[{targetStableId:'e',statusId:def.target}];
+    assert.equal(stoneProcAttempt(b,null),null);
+  }
 });

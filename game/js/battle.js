@@ -3108,7 +3108,8 @@ function resolveStoneProc(data,game,b,actor,skill){
   if(stoneProc){
     const {target,id,rate}=stoneProc,enemy=b.enemies[target];
     const st=data.statusEffects.get(id);
-    if(st&&chance(b,enemyStatusChance(data,enemy,b.round,id,rate,CONTROL_KINDS.has(st.kind))))
+    const probability=st?enemyStatusChance(data,enemy,b.round,id,rate,CONTROL_KINDS.has(st.kind)):0;
+    if(probability>0&&chance(b,probability))
       applyLandedEnemyStatus(data,b,target,id,stoneDotSource(data,game,b,actor,id,1,{proc:true}));
   }
 }
