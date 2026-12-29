@@ -1,3 +1,4 @@
+import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';
 import { openSkillDetails } from './skill-details.js?v=perf-step8-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
@@ -102,6 +103,12 @@ function jobEffectSection(skill, effect) {
     || skill?.kind === 'ally_buff' && skill.effect?.tgt === 'all') return JOB_EFFECT_SECTIONS.party;
   return JOB_EFFECT_SECTIONS.ongoing;
 }
+function adventureEffectText(data,x) {
+  const attack=x.key.startsWith('odmg:');
+  const name=attack ? {physical:'物理ダメージ',magic:'魔法ダメージ',weak:'弱点ダメージ'}[x.target]
+    : (x.key.startsWith('eres:')?data.elements.get(x.target)?.name:AFFIX_V4_GROUP_NAMES[x.target])+'耐性';
+  return name+' +'+Math.round(x.value*100)+(attack?'%':'pt')+'（踏破まで）';
+}
 function buffText(data, key, value) {
   const down = key.startsWith('down:');
   const name = down ? key.slice(5) : key;
@@ -136,7 +143,7 @@ export function allyEffectEntries(data, game, battle, index) {
   if(member.hp>0 && guard?.through>=battle.round)
     special.push(entry(`防御：被害-${Math.round(guard.cut*100)}%${guard.statusCut?'・異常／弱体付与率-'+Math.round(guard.statusCut*100)+'%':''}（${roundDurationLabel(guard.through,battle.round)}）`,buffIconId('cut',guard.cut)));
   if (member.hp > 0) for (const x of battle.incense ?? []) party.push(entry(
-    `${data.items.get(x.itemId)?.name ?? x.itemId}：${buffText(data, x.key, x.value)}（残り${x.battles}戦）`));
+    x.untilClear ? adventureEffectText(data,x) : `${data.items.get(x.itemId)?.name ?? x.itemId}：${buffText(data, x.key, x.value)}（残り${x.battles}戦）`));
   if(member.hp>0 && battle.field?.remaining>0 && game.party[battle.field.source]?.hp>0)
     party.push(entry(`${data.elements.get(battle.field.element)?.name??battle.field.element}の場：直接ダメージ +${Math.round(battle.field.rate*100)}%（${game.party[battle.field.source].name}・残り${battle.field.remaining}行動）`));
   const groups = { [JOB_EFFECT_SECTIONS.party]: party, [JOB_EFFECT_SECTIONS.ongoing]: ongoing, [JOB_EFFECT_SECTIONS.special]: special };

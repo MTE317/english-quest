@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js';
 import {FIXED_EQUIPMENT_SCHEMA} from '../js/fixed-equipment.js';
-import {fixedEquipmentRun,fixedExplorationId,fixedQualityMaterialId,fixedDropSite} from '../js/fixed-equipment-acquisition.js';
+import {fixedEquipmentRun,fixedDropSite} from '../js/fixed-equipment-acquisition.js';
 import {equipmentWeight} from '../js/equipment-weight.js';
 import {adventureContextV4,quoteAdventureEffectsV4,payAdventureEffectsV4} from '../js/adventure-effects-v4.js';
+import {jewelPayment} from '../js/material-economy-a.js';
 import {dungeonProfileV4} from '../js/affix-design-v4.js';
 import {rollBattleLoot} from '../js/loot.js';
 import {makeEnemy} from '../js/battle.js';
-import {startRun,startNextBattle,afterBattle,seededRng} from '../js/dungeon.js';
+import {chooseWorldBounty,startRun,startNextBattle,afterBattle,seededRng,updateAdventureCombatV4,incenseBuffs,flushPendingLoot} from '../js/dungeon.js';
 import {GameSession} from '../js/save.js';
 import {worldEntries} from '../js/world-journey.js';
 const d=await loadLiveData({includeFixedEquipmentCatalog:true}), c=d.fixedEquipmentCatalog;
@@ -24,28 +25,27 @@ test('opt-in starter is 17 quality-zero pieces, legal weight; old game stays old
   assert.equal(normalizeGame(d,g),g);
   assert.ok(!fixedEquipmentRun(createNewGame(d,defaultPartySpecs(d))));
 });
-test('all public sites quote exact three-slot control payments and reject stale, wrong-band or old controls',()=>{
+const selection3=[{key:'offense',target:'physical'},{key:'element_guard',target:'fire'},{key:'status_guard',target:'lock'}];
+const supply=star=>Object.fromEntries(selection3.map(({key,target})=>{
+  const {id,count}=jewelPayment(star,key,target);return [id,count];
+}));
+test('all public sites charge the three jewels once and reject obsolete and stale choices',()=>{
   const g=fresh();g.gold=99999999;
-  for(const s of d.worldRoutes.nodes.filter(n=>!n.pending)){
-    g.cleared[s.id]=1;
-    const ctx=adventureContextV4(d,g,s.id), exploration=fixedExplorationId(s.rank),quality=fixedQualityMaterialId(s.rank);
-    g.storage.materials={[exploration]:4,[quality]:1};
-    const entries=[{key:'precise',target:{category:'armor',kind:'heavy',part:'body'}},{key:'quantity'},{key:'quality'}];
-    const q=quoteAdventureEffectsV4(g,ctx,entries);
-    const fixed=Object.values(s.fixedBattles);
-    const expected=(s.battles-fixed.length)*1.25+fixed.reduce((v,f)=>v+(f.label==='中ボス'?2:3),0);
-    assert.equal(ctx.expectedGear,expected,s.id);
-    assert.equal(quoteAdventureEffectsV4(g,ctx,[{key:'quantity'}]).gold,
-      Math.ceil(d.balance.equipment_economy.sale.baseByStar[s.rank-1]*expected*3/50)*10,s.id);
-    assert.deepEqual(q.materials,{[exploration]:4,[quality]:1},s.id);
-    const paid=payAdventureEffectsV4(g,ctx,entries,q);assert.deepEqual(paid.game.storage.materials,{});
+  for(const site of d.worldRoutes.nodes.filter(n=>!n.pending)){
+    const ctx=adventureContextV4(d,g,site.id);
+    g.storage.materials=supply(site.rank);
+    const q=quoteAdventureEffectsV4(g,ctx,selection3);
+    assert.deepEqual(q.materials,g.storage.materials);
+    assert.equal(q.gold,3*[110,220,390,720,1200,1620,2820,4080,6000,7800,14100,18300][site.rank-1]);
+    const paid=payAdventureEffectsV4(g,ctx,selection3,q);
+    assert.deepEqual(paid.game.storage.materials,{});
     assert.equal(paid.game.gold,g.gold-q.gold);
-    assert.throws(()=>payAdventureEffectsV4(g,ctx,entries,{...q,gold:q.gold+10}),/変わりました/);
-    assert.throws(()=>quoteAdventureEffectsV4(g,ctx,[...entries,{key:'search',target:{category:'weapon'}}]),/3枠/);
-    assert.throws(()=>quoteAdventureEffectsV4(g,ctx,[{key:'rarity'}]),/廃止/);
-    assert.throws(()=>quoteAdventureEffectsV4(g,{...ctx,cleared:false},[{key:'quality'}]),/踏破済み/);
-    const wrong=s.rank<=4?fixedExplorationId(5):fixedExplorationId(1);
-    assert.throws(()=>quoteAdventureEffectsV4({...g,storage:{materials:{[wrong]:99}}},ctx,[{key:'quantity'}]),/不足/);
+    assert.throws(()=>payAdventureEffectsV4(g,ctx,selection3,{...q,gold:q.gold+1}),/変わりました/);
+    for(const key of ['search','precise','quantity','quality','enchant','rarity'])
+      assert.throws(()=>quoteAdventureEffectsV4(g,ctx,[{key}]),/廃止|不正/);
+    assert.throws(()=>quoteAdventureEffectsV4(g,ctx,[...selection3,{key:'discovery'}]),/3枠/);
+    assert.throws(()=>quoteAdventureEffectsV4(g,ctx,[selection3[0],{key:'offense',target:'magic'}]),/重複/);
+    assert.throws(()=>quoteAdventureEffectsV4({...g,storage:{materials:{}}},ctx,selection3),/不足/);
   }
 });
 test('real reward assembly: identical material and gold stream with or without equipment control; exact UID count',()=>{
@@ -59,10 +59,10 @@ test('real reward assembly: identical material and gold stream with or without e
     const loot=rollBattleLoot(d,game,site.id,1,[structuredClone(enemy)],seededRng({rng:123}),{
       ruleSnapshot:{...original,adventureEffectsV4:boost?[{key:'quantity'},{key:'quality'}]:[]},equipmentRng:seededRng({rng:1})});
     assert.equal(game.nextUid,n+loot.gear.length);
-    assert.ok(loot.gear.length>=1&&loot.gear.length<=(boost?4:2)&&loot.gear.every(x=>x.equipmentSchema===FIXED_EQUIPMENT_SCHEMA&&!('affixes'in x)&&!('rarity'in x)));
+    assert.ok(loot.gear.length>=1&&loot.gear.length<=2&&loot.gear.every(x=>x.equipmentSchema===FIXED_EQUIPMENT_SCHEMA&&!('affixes'in x)&&!('rarity'in x)));
     return loot;
   };
-  const a=run(false),b=run(true);assert.equal(a.gold,b.gold);assert.deepEqual(a.materials,b.materials);
+  const a=run(false),b=run(true);assert.deepEqual(a.gear,b.gear);assert.equal(a.gold,b.gold);assert.deepEqual(a.materials,b.materials);
   assert.ok(a.materials.every(x=>!x.id.startsWith('equipment_stone_')));
 });
 test('settled victory: only defeated enemies contribute to catalysts, including petrification',()=>{
@@ -79,14 +79,14 @@ test('settled victory: only defeated enemies contribute to catalysts, including 
 });
 test('actual departure, victorious settlement, reload and no duplicate payout',()=>{
   const mem=storage(),session=new GameSession({storage:mem});const g=fresh();
-  g.gold=1000000;g.storage.materials[fixedExplorationId(1)]=3;
+  g.gold=1000000;g.storage.materials=supply(1);
   const site=worldEntries(d,g,d.worldRoutes.startStone).find(n=>n.id==='map1_grassland')??worldEntries(d,g,d.worldRoutes.startStone).find(n=>n.rank===1&&!n.bounties?.length);
   assert.ok(site);
-  const selection=[{key:'quantity'}];
+  const selection=selection3;
   const quote=quoteAdventureEffectsV4(g,adventureContextV4(d,g,site.id),selection);
   assert.ok(session.startNew(g));
   startRun(d,session,{dungeonId:site.id,seed:1234,quizState:{},adventureSelection:selection,adventureQuote:quote});
-  assert.ok(fixedEquipmentRun(session.run));assert.equal(session.game.storage.materials[fixedExplorationId(1)],undefined);
+  assert.ok(fixedEquipmentRun(session.run));assert.deepEqual(session.game.storage.materials,{});
   const startingUid=session.game.nextUid;
   startNextBattle(d,session);
   assert.ok(session.run.battle);
@@ -109,6 +109,36 @@ test('actual departure, victorious settlement, reload and no duplicate payout',(
   assert.equal(reload.game.nextUid,startingUid+count);
   assert.throws(()=>afterBattle(d,reload),/戦闘はまだ終わっていません/);
   assert.equal(reload.game.nextUid,startingUid+count);
+});
+test('three bonuses survive escape, reload, the fourth fight and boss, then end on clear',()=>{
+  const site=d.worldRoutes.nodes.find(n=>n.battles>=4&&n.fixedBattles?.[n.battles]);
+  const stone=d.worldRoutes.stones.find(st=>st.region===(site.region??1));
+  const mem=storage(),g=fresh();
+  if(!g.worldJourney.stones.includes(stone.id))g.worldJourney.stones.push(stone.id);
+  if(!g.worldJourney.seen.includes(site.key))g.worldJourney.seen.push(site.key);
+  g.gold=1000000;g.storage.materials=supply(site.rank);
+  let s=new GameSession({storage:mem});assert.ok(s.startNew(g));
+  const q=quoteAdventureEffectsV4(g,adventureContextV4(d,g,site.id),selection3);
+  startRun(d,s,{worldStoneId:stone.id,dungeonId:site.id,seed:48312,adventureSelection:selection3,adventureQuote:q});
+  for(let i=0;i<=site.battles;i++){
+    const state=structuredClone(s.state);
+    assert.throws(()=>updateAdventureCombatV4(d,s,'combat',selection3[0],q),/出発前/);
+    assert.deepEqual(s.state,state);
+    startNextBattle(d,s);
+    if(s.run.state==='bounty_choice')chooseWorldBounty(d,s,'skip',s.run.bountyEncounter.instanceId);
+    const b=s.run.battle;
+    assert.equal(b.incenseBuffs['odmg:physical'][0],.15);
+    assert.equal(b.incenseBuffs['eres:fire'][0],.30);
+    assert.equal(b.incenseBuffs['sresv4:sleep'][0],.40);
+    if(i===0)b.result='fled';
+    else{b.enemies.forEach(e=>e.hp=0);b.result='win';}
+    afterBattle(d,s);
+    if(s.run.pendingLoot?.length)flushPendingLoot(d,s);
+    s=new GameSession({storage:mem});
+    assert.equal(s.loadStatus,'ok');
+  }
+  assert.ok(s.run.cleared);
+  assert.deepEqual(incenseBuffs(s.run,site.rank),{});
 });
 test('matched release smoke across 12 stars: sampled equipment, gold and full-resource fights',async ()=>{
   const {compareDrops}=await import('../verification/drop-b/paired.mjs');

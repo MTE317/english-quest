@@ -151,8 +151,8 @@ test('現行生息画面で未達成・受取可能・受取済を表示し、MA
   const rendered = render();
   assert.match(rendered.text, /ダンジョンの調査報酬/);
   assert.match(rendered.text, /リュミナ平原の調査報酬/);
-  assert.match(rendered.text, /最初の5地域の達成報酬/);
-  assert.match(rendered.text, /全20地域の達成報酬/);
+  assert.match(rendered.text, /最初の5地域の図鑑完成/);
+  assert.match(rendered.text, /全20地域の図鑑完成/);
   assert.doesNotMatch(rendered.text, /調査費還元|調査還元/);
   assert.ok(rendered.all().some(n => n.text === habitatPrice(data,noBoss.id).toLocaleString('ja-JP') + ' G'));
   assert.doesNotMatch(rendered.text, /MAP|ワールドストーン/);

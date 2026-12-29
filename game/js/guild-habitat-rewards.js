@@ -1,6 +1,6 @@
-import { MAGIC_IMPRINT_MATERIALS, isRetiredFixedMaterial } from './magic-stone-economy.js';
-import { fixedEquipmentRun, FIXED_CONTROL_MATERIALS } from './fixed-equipment-acquisition.js';
-import { materialAActive, guildMaterialA } from './material-economy-a.js';
+import { MAGIC_IMPRINT_MATERIALS, MAGIC_CORE_MATERIALS } from './magic-stone-economy.js';
+import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
+import { materialAActive, guildMaterialA, GUILD_MILESTONES } from './material-economy-a.js';
 import { stoneV3Active, STONE_MATERIALS, guildStoneReward, guildStoneChoices } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js?v=perf-step8-1';
@@ -47,7 +47,7 @@ const MAP_LABELS = { observe: '全観測', boss: '全ボス討伐', complete: '�
 export function habitatRewardsActive(data) {
   return data.seasonCalendarRetired === true && data.balance?.loot_refresh?.active === true
     && data.worldRoutes?.version === 2
-    && (affixV4Active(data)?(stoneV3Active(data)?(data.magicStoneRecipesV1?[...STONE_MATERIALS.filter(row=>!isRetiredFixedMaterial(row.id)),...MAGIC_IMPRINT_MATERIALS,...FIXED_CONTROL_MATERIALS]:STONE_MATERIALS):STAR_LUCK_MATERIALS).every(row=>data.materials?.has(row.id)):RARITY_CRYSTAL_IDS.every(id => data.materials?.has(id)));
+    && (affixV4Active(data)?(stoneV3Active(data)?(data.magicStoneRecipesV1?[...MAGIC_CORE_MATERIALS,...MAGIC_IMPRINT_MATERIALS]:STONE_MATERIALS):STAR_LUCK_MATERIALS).every(row=>data.materials?.has(row.id)):RARITY_CRYSTAL_IDS.every(id => data.materials?.has(id)));
 }
 
 // Only an actual final fixed boss counts; mid-bosses and roaming bounties
@@ -82,7 +82,7 @@ export function habitatCompletionMultiplier(rank) {
 // Use precisely the existing purchased habitat list and shared monster
 // unlock function. No new encounter/defeat counters, and no hidden IDs in UI.
 export function habitatRewardState(data, game) {
-  const result = { sites: new Map(), regions: new Map(), world: null, worldAll: null, rows: [] };
+  const result = { sites: new Map(), regions: new Map(), world: null, worldAll: null, milestones: [], rows: [] };
   if (!habitatRewardsActive(data)) return result;
   const claimed = new Set(Array.isArray(game.habitatRewardClaims) ? game.habitatRewardClaims : []);
   const nodes = data.worldRoutes.nodes.filter(n => !n.pending && REGION_IDS.includes(Number(n.region ?? 1))
@@ -151,11 +151,19 @@ export function habitatRewardState(data, game) {
       regionComplete.filter(Boolean).length, ORIGINAL_REGIONS.length, { [PROMOTION_CRYSTAL_ID]: 1 });
     result.rows.push(result.world);
   }
+  if (current && fixedEquipmentRun(game)) {
+    for(const limit of [10,15]){
+      if(!GUILD_MILESTONES[limit]||!REGION_IDS.slice(0,limit).every(region=>result.regions.has(region)))continue;
+      const count=REGION_IDS.slice(0,limit).filter(region=>result.regions.get(region).at(-1).complete).length;
+      result.rows.push(stageRow('world:map1-'+limit+':complete','最初の'+limit+'地域の図鑑完成',count,limit,{}));
+    }
+  }
   if (allRegionComplete.length === REGION_IDS.length) {
     result.worldAll = stageRow('world:map1-20:complete', '全20地域の図鑑完成',
       allRegionComplete.filter(Boolean).length, REGION_IDS.length, { [PROMOTION_CRYSTAL_ID]: 3 });
     result.rows.push(result.worldAll);
   }
+  result.milestones=result.rows.filter(row=>row.key.startsWith("world:"));
   if(!current&&affixV4Active(data))for(const stage of result.rows){
     if(!Object.keys(stage.materials).length)continue; // gold-only corrections
     const [scope,id,type]=stage.key.split(':');
@@ -196,7 +204,7 @@ export function claimHabitatReward(data, game, key, choice) {
   const additions = Object.entries(selected).map(([id, count]) => {
     const material = data.materials.get(id);
     const before = stock[id] ?? 0;
-    const validCrystal = fixedEquipmentRun(game)?(FIXED_CONTROL_MATERIALS.some(row=>row.id===id)||STONE_MATERIALS.some(row=>row.id===id&&row.stoneType==='luck')||MAGIC_IMPRINT_MATERIALS.some(row=>row.id===id)) : affixV4Active(data) ? (stoneV3Active(data)?STONE_MATERIALS:STAR_LUCK_MATERIALS).some(row => row.id === id) : RARITY_CRYSTAL_IDS.includes(id);
+    const validCrystal = fixedEquipmentRun(game)?(MAGIC_CORE_MATERIALS.some(row=>row.id===id)||MAGIC_IMPRINT_MATERIALS.some(row=>row.id===id)) : affixV4Active(data) ? (stoneV3Active(data)?STONE_MATERIALS:STAR_LUCK_MATERIALS).some(row => row.id === id) : RARITY_CRYSTAL_IDS.includes(id);
     if (!material || !validCrystal || !Number.isSafeInteger(count) || count <= 0
       || !Number.isSafeInteger(before) || before < 0 || !Number.isSafeInteger(before + count))
       throw new Error('調査報酬の素材設定または所持数が不正です。');

@@ -1,3 +1,4 @@
+import { materialASite,jewelId } from '../material-economy-a.js';
 import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js';
 import { catalystSources } from '../fixed-equipment-economy.js';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
@@ -12,7 +13,7 @@ import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=perf-step8-1
 import { materialIcon } from './item-icons.js?v=magic-stone-b6-1';
 import { guildHabitatOffers,hasGuildHabitat } from '../guild-habitat.js?v=town-step5-1';
 
-const kindName={common:'通常素材',rare:'希少素材',season_rare:'希少素材',boss:'ボス素材',rarity_crystal:'魔晶石',essence:'エッセンス',material:'素材',magic_core:'魔石原石',magic_imprint:'刻印石',magic_unique:'敵固有素材',magic_catalyst:'武器触媒'};
+const kindName={jewel:'宝珠',common:'通常素材',rare:'希少素材',season_rare:'希少素材',boss:'ボス素材',rarity_crystal:'魔晶石',essence:'エッセンス',material:'素材',magic_core:'魔石原石',magic_imprint:'刻印石',magic_unique:'敵固有素材',magic_catalyst:'武器触媒'};
 const materialKind=def=>kindName[def.stoneType]??(def.id?.startsWith('ms_catalyst_')?'武器触媒':kindName[def.kind])??'その他の素材';
 // The existing acquisition history and already unlocked bestiary drop rows are
 // the only disclosure boundaries. Never enumerate undiscovered master names.
@@ -46,7 +47,8 @@ export function materialCatalogRows(data,game) {
   if(fixedEquipmentRun(game))for(const offer of guildHabitatOffers(data,game).filter(o=>o.purchased)){
     const site=data.worldRoutes.nodes.find(n=>n.id===offer.id);
     if(!site)continue;
-    for(const id of [magicCoreId(site.rank),...magicSiteImprints(site.id)]){
+    const jewel=materialASite(site.id)?.jewel;
+    for(const id of [magicCoreId(site.rank),...magicSiteImprints(site.id),...(jewel?[jewelId(jewel)]:[])]){
       const row=ensure(id);if(!row)continue;
       if(!row.sources.some(s=>s.siteId===site.id))row.sources.push({siteId:site.id,siteName:offer.name,star:site.rank,monsterName:'地点報酬'});
     }

@@ -14,6 +14,11 @@ export function magicSiteImprints(siteId){
     return id;
   });
 }
+export function magicStarImprints(data,star) {
+  const ids=new Set(data.worldRoutes.nodes.filter(n=>!n.pending&&n.rank===star).flatMap(n=>magicSiteImprints(n.id)));
+  if(!ids.size)throw Error('対象★の刻印石がありません。');
+  return [...ids];
+}
 export function pickMagicSiteImprint(siteId,rng){
   const ids=magicSiteImprints(siteId);
   if(!ids.length)throw Error('地点の刻印石候補がありません。');
@@ -59,5 +64,5 @@ export async function installMagicStoneEconomy(data){
  return data;
 }
 const activeMagicMaterialIds=new Set([...MAGIC_IMPRINT_MATERIALS,...MAGIC_UNIQUE_MATERIALS].map(row=>row.id));
-export const isRetiredFixedMaterial=id=>/^(equipment_stone_|imprint_stone_|enhancement_stone_star_)/.test(id)
+export const isRetiredFixedMaterial=id=>/^(?:exploration_crystal|star_luck)_(?:low|mid|high)$/.test(id)||/^(equipment_stone_|imprint_stone_|enhancement_stone_star_)/.test(id)
   ||/^(ms_imprint_|ms_unique_)/.test(id)&&!activeMagicMaterialIds.has(id);

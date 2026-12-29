@@ -59,7 +59,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     const rows = rewardState.regions.get(Number(state.region));
     if (!rows) { render(regionPanel); return; }
     const region = state.region;
-    const ready = [...rows, ...[rewardState.world, rewardState.worldAll].filter(Boolean)].filter(r => r.complete && !r.claimed).length;
+    const ready = [...rows, ...rewardState.milestones].filter(r => r.complete && !r.claimed).length;
     const open = state.rewardMapOpen?.[region] ?? ready > 0;
     render(regionPanel, el('details', { class: 'habitat-reward-details', open,
       ontoggle: event => { (state.rewardMapOpen ??= {})[region] = event.currentTarget.open; } },
@@ -67,8 +67,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
         ready ? el('span', { class: 'habitat-reward-badge' }, '受取可能 ' + ready + '件') : null),
       el('p', { class: 'small muted' }, '購入済みのダンジョン情報で達成した地点が集計対象です。'),
       rewardGroup(data, rows, onClaim, regionName(data, region) + 'の達成報酬'),
-      rewardState.world ? rewardGroup(data, [rewardState.world], onClaim, '最初の5地域の達成報酬', '地域') : null,
-      rewardState.worldAll ? rewardGroup(data, [rewardState.worldAll], onClaim, '全20地域の達成報酬', '地域') : null));
+      rewardState.milestones.length ? rewardGroup(data, rewardState.milestones, onClaim, '地域図鑑の累計達成報酬', '地域') : null));
   }
   const regionOf = offer => String(worldNode(data, offer.id)?.region ?? 1);
   const regions = [...new Set(offers.map(regionOf))].sort((a, b) => Number(a) - Number(b));

@@ -55,11 +55,34 @@ test('固定装備の公開遠征は同一保存チェックポイントから�
 });
 
 // Preview recipes/master are complete only after the approved B5.5 integration.
-test('新素材285種の開発用取得に旧強化・刻印石を混ぜない',async()=>{
+test('旧結晶を持つ既存セーブを読み込める。学習日記と覇者報酬は対象★の刻印石だけを配る',async()=>{
+  const {magicStarImprints}=await import('../js/magic-stone-economy.js');
+  const {recordStudy,drawStudyReward,studyMaterialKinds}=await import('../js/study-journal.js');
+  const {readJson}=await import('./helpers.js');
+  const game=initial(),storage=new MemoryStorage(),s=new GameSession({storage});
+  game.storage.materials={star_luck_low:5,exploration_crystal_high:2};
+  assert.ok(s.startNew(game));
+  const resumed=new GameSession({storage});normalizeSessionGame(data,resumed);
+  assert.deepEqual(resumed.game.storage.materials,game.storage.materials);
+  assert.deepEqual(studyMaterialKinds(data).map(x=>x[0]),['gold','imprint']);
+  const cfg=readJson('study_rewards.json');
+  recordStudy(game,cfg,{date:'2026-12-06',category:'英会話',minutes:60},'2026-12-06',data);
+  assert.throws(()=>drawStudyReward(game,data,cfg,'luck'));
+  const reward=drawStudyReward(game,data,cfg,'imprint',()=>0);
+  assert.equal(reward.count,1);
+  assert.ok(magicStarImprints(data,1).includes(reward.id));
+  for(let rank=1;rank<=12;rank++){
+    const {materials}=data.championArenaRewards.get('champion_arena_'+rank);
+    assert.ok(Object.keys(materials).every(id=>magicStarImprints(data,rank).includes(id)));
+    assert.equal(Object.values(materials).reduce((a,b)=>a+b),rank===12?6:3);
+  }
+});
+test('新素材279種の開発用取得に旧強化・刻印石を混ぜない',async()=>{
   const {debugMaterialIds,applyTownDebugAction}=await import('../js/town-debug-actions.js');
-  assert.equal(data.materials.size,285);assert.ok(data.magicStoneRecipesV1.complete);
+  assert.equal(data.materials.size,279);assert.ok(data.magicStoneRecipesV1.complete);
   const normal=debugMaterialIds(data,'normal'),rare=debugMaterialIds(data,'rare');
-  assert.equal(normal.length,73);assert.equal(rare.length,212);assert.equal(new Set([...normal,...rare]).size,285);
+  assert.ok([...data.materials.keys()].every(id=>!/^(star_luck_|exploration_crystal_)/.test(id)));
+  assert.equal(normal.length,73);assert.equal(rare.length,206);assert.equal(new Set([...normal,...rare]).size,279);
   const storage=new MemoryStorage(),s=new GameSession({storage});assert.ok(s.startNew(initial()));
   applyTownDebugAction(data,s,'materials');applyTownDebugAction(data,s,'rare');
   const r=new GameSession({storage});normalizeSessionGame(data,r);
