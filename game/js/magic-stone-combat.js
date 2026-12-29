@@ -1,7 +1,7 @@
 // Magic stone combat: root ownership, static skill guard and runtime conditions.
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import { magicStoneGuard } from './magic-stone-skill-guards.js';
-import { expeditionMagicStoneSnapshot, validateMagicStoneLoadout } from './magic-stone-state.js';
+import { expeditionMagicStoneSnapshot, validateMagicStoneLoadout, retiredLureRank } from './magic-stone-state.js';
 import { normalizeAttackElements, isPhysicalElement } from './combat-formula.js';
 
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -22,7 +22,7 @@ export function magicStoneBattleLoadouts(game,snapshot,{star,groupFor,knownRaces
     for(const row of snapshot.members){
       if(!row.stones.length)continue;
       const member=game.party.find(m=>m.id===row.memberId), group=groupFor(member);
-      validateMagicStoneLoadout(row.stones,{star,group,knownRaces});
+      validateMagicStoneLoadout(row.stones.filter(s=>!retiredLureRank(s.itemId)),{star,group,knownRaces});
       rows.push({...structuredClone(row),mainGroup:group});
     }
     return rows.length?rows:null;

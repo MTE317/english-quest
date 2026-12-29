@@ -15,8 +15,8 @@ import {quoteTownMagicStoneCraft,executeTownMagicStoneCommand} from '../js/magic
 import {stackSellPrice} from '../js/shop-selling.js';
 const data=await loadLiveData({includeFixedEquipmentCatalog:true});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
-test('all 693 approved recipe items, V3 source rows, all source materials registered and non-saleable',()=>{
- assert.equal(MAGIC_STONE_RECIPES.length,693);assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,74);
+test('all 735 approved recipe items, V3 source rows, all source materials registered and non-saleable',()=>{
+ assert.equal(MAGIC_STONE_RECIPES.length,735);assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,74);
  assert.equal(data.magicStoneRecipesV1.complete,true);
  assert.equal([...data.materials.keys()].filter(isRetiredFixedMaterial).length,0);
  for(const item of magicStoneCatalog.listItems()){

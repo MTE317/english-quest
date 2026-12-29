@@ -28,7 +28,10 @@ export function stoneItems(spec) {
       }
     }
   }
-  if(effectIds.size!==63||items.length!==693)throw Error('魔石カタログの件数が不正です');
+  // Archived design previews still consume B4. Live projections use the 19-family update.
+  const archived=effectIds.has('taunt');
+  if(effectIds.size!==(archived?63:65)||items.length!==(archived?693:735)||
+    ['proc_taunt','proc_curse','proc_doom'].some(id=>effectIds.has(id)===archived))throw Error('魔石カタログの件数が不正です');
   return items;
 }
 export function capacityAt(spec,progress) {

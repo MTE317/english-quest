@@ -1,0 +1,66 @@
+name: Status stone balance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Matched encounters
+        env:
+          FROM: ${{ matrix.start }}
+          OUT: fights.jsonl
+        run: TO=$FROM node game/verification/status-stones/compare.mjs
+      - uses: actions/checkout@v5
+        with:
+          ref: b0c3d753f5ba06269f643f03055edc8bf39a5fc0
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            game
+            sim
+      - name: Original encounters
+        env:
+          FROM: ${{ matrix.start }}
+          TO: ${{ matrix.start }}
+        run: |
+          mkdir -p baseline/game/verification/status-stones
+          cp game/verification/status-stones/compare.mjs baseline/game/verification/status-stones/
+          OUT=original.jsonl node baseline/game/verification/status-stones/compare.mjs
+      - name: Additional paired status families
+        if: matrix.start >= 3
+        env:
+          FROM: ${{ matrix.start }}
+          TO: ${{ matrix.start }}
+          SEEDS: 2
+          EXTRA: 1
+        run: |
+          OUT=extra-old.jsonl node baseline/game/verification/status-stones/compare.mjs
+          OUT=extra-new.jsonl node game/verification/status-stones/compare.mjs
+      - name: Matched early-level boss fights
+        env:
+          FROM: ${{ matrix.start }}
+          TO: ${{ matrix.start }}
+          STRESS: 1
+          ACCURACY: '0.9'
+          SEEDS: 2
+        run: |
+          OUT=early-old.jsonl node baseline/game/verification/status-stones/compare.mjs
+          OUT=early-new.jsonl node game/verification/status-stones/compare.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fights-${{ matrix.start }}
+          path: '*.jsonl'

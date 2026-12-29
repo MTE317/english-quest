@@ -3124,6 +3124,11 @@ function stoneDotSource(data,game,b,actor,id,potency,{intrinsic=false,proc=false
   return {actor,potency:potency*(1+garden)+delta,stoneDot:{base:potency,bonus:delta}};
 }
 
+// 呪術は従来の技能固有16種だけ。追加付与の新3種には波及させない。
+function canAmplifyIntrinsicStatus(id) {
+  return !['taunt','curse','doom'].includes(id) && Boolean(magicStoneCatalog.effect('proc_'+id));
+}
+
 function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit = true, intrinsic = false) {
   const member = game.party[actor];
   const mods = memberMods(data, member);
@@ -3132,9 +3137,8 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const sourceSkill=data.skills.get(b.allies[actor]?.advancedAction?.skillId);
   const root=b.magicStoneRoot;
   if(intrinsic&&root?.actor===actor&&root.originSkillId===sourceSkill?.id)root.intrinsicRolls.push({targetStableId:b.enemies[target]?.magicStoneTargetId,statusId:id});
-  const stoneRate=intrinsic&&magicStoneCatalog.effect('proc_'+id)?rootStoneValue(b,actor,sourceSkill?.id,'status_rate',['S']):0;
-  const stoneTaunt=intrinsic&&id==='taunt'?rootStoneValue(b,actor,sourceSkill?.id,'taunt',['U']):0;
-  const base = [status[0], playerAuthoredRate(id,status[1]*(1+stoneRate/100)+stoneTaunt/100,sourceSkill) + (allowPursuit ? pursuitStatusBonus(data, game, b, actor, target, id) : 0)];
+  const stoneRate=intrinsic&&canAmplifyIntrinsicStatus(id)?rootStoneValue(b,actor,sourceSkill?.id,'status_rate',['S']):0;
+  const base = [status[0], playerAuthoredRate(id,status[1]*(1+stoneRate/100),sourceSkill) + (allowPursuit ? pursuitStatusBonus(data, game, b, actor, target, id) : 0)];
   const danceCharm=base?.[0]==='charm' && b.allies[actor]?.advancedAction?.skillId==='dancer_A03'
     ? ruleNumber(data,member,'charm_bonus') : 0;
   const actionSkill=data.skills.get(b.allies[actor]?.advancedAction?.skillId);
@@ -3151,7 +3155,7 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const trick=['blind','confusion'].includes(id)?stagecraftValue(stagecraft,'trickRate'):id==='taunt'?stagecraftValue(stagecraft,'lureRate'):0;
   const old=Boolean(b.enemies[target]?.statuses[id]);
   const authoredRate=supportStatusRate(data,member,id,base[1]*(1+trick));
-  const applied=inflictEnemy(data, b, target, [base[0], Math.min(stoneTaunt?1:.95,authoredRate+danceCharm)], cm,
+  const applied=inflictEnemy(data, b, target, [base[0], Math.min(.95,authoredRate+danceCharm)], cm,
     (mods.stat_rate ?? 0) + skillRate + ruleNumber(data,member,'tactics_status_rate') + (targetId==='bind'?ruleNumber(data,member,'soul_bind_rate'):0) + (actionSkill?.effect?.tags?.includes('magic')?ruleNumber(data,member,'industry_status_rate'):0)
        + (targetId==='stun'?ruleNumber(data,member,'industry_stun_rate'):0) + arcanaStatus + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
     stoneDotSource(data,game,b,actor,targetId,1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0) + arcanaDot
@@ -3370,7 +3374,7 @@ function natureContext(data,game,b,i,cm=1,skill=null){
       const root=b.magicStoneRoot;
       const authored=root?.originSkillId===skill?.id;
       if(authored)root.intrinsicRolls.push({targetStableId:b.enemies[target]?.magicStoneTargetId,statusId:key});
-      const bonus=authored&&magicStoneCatalog.effect('proc_'+key)?rootStoneValue(b,i,skill.id,'status_rate',['S'])/100:0;
+      const bonus=authored&&canAmplifyIntrinsicStatus(key)?rootStoneValue(b,i,skill.id,'status_rate',['S'])/100:0;
       const applied=inflictEnemy(data,b,target,[status,rate*(1+bonus)],multiplier,0,stoneDotSource(data,game,b,i,key,1,{intrinsic:authored}));
       if(applied&&b.enemies[target].statuses[status])b.enemies[target].statuses[status].turns=enemyStatusDuration(status,b.enemies[target].boss,true,turns);
       return applied;
@@ -3383,7 +3387,7 @@ function natureContext(data,game,b,i,cm=1,skill=null){
       hitEnemy(data,game,b,i,target,result.damage,{...result,primaryAction:!snapshot});
       if(result.landed&&result.damage>0&&status){const root=b.magicStoneRoot,authored=!snapshot&&root?.originSkillId===skill?.id;
         if(authored)root.intrinsicRolls.push({targetStableId:b.enemies[target]?.magicStoneTargetId,statusId:status.id});
-        const bonus=authored?rootStoneValue(b,i,skill.id,'status_rate',['S'])/100:0;
+        const bonus=authored&&canAmplifyIntrinsicStatus(status.id)?rootStoneValue(b,i,skill.id,'status_rate',['S'])/100:0;
         const applied=inflictEnemy(data,b,target,[status.id,status.rate*(1+bonus)],cm,0,stoneDotSource(data,game,b,i,status.id,1,{intrinsic:authored}));
         if(applied)b.enemies[target].statuses[status.id].turns=enemyStatusDuration(status.id,b.enemies[target].boss,true,status.turns);}
       return result;
@@ -4351,7 +4355,7 @@ function applyCommandSkillRules(data,game,b,actor,skill,target,cm,action,living)
       ally.decoyRepaired=true;}
     if(rule.smoke_evasion)for(const t of living)grantMasterEffect(b,t,skill.id,{values:{eva:rule.smoke_evasion*cm},remaining:1,source:actor});
     if(rule.decoy_lure)b.enemies[target].decoyLure={owner:actor,rate:Math.min(.90,(rule.decoy_lure+
-      ruleNumber(data,member,'lure_bonus')+rootStoneValue(b,actor,skill.id,'taunt',['L'])/100)*cm),remaining:1};
+      ruleNumber(data,member,'lure_bonus'))*cm),remaining:1};
     if(rule.decoy_ultimate)putDecoy(data,game,b,actor,action.secondaryTarget,1.30*cm);
   }
   if(skill.job==='gambler'&&rule.insurance)ally.insurance={rate:rule.insurance,remaining:2,grantedClock:b.actionClock};

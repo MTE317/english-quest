@@ -15,13 +15,32 @@ def outputs(root):
     rows = dict(line.split('\t') for line in lines)
     if effects != design['matrixEffects'] or len(rows) != 851 or len(lines) != 851:
         raise ValueError('B4 guard table mismatch')
+    patch = json.loads((docs / 'status-stones.json').read_text(encoding='utf-8'))
+    kept = [e for e in master['effects'] if e['id'] != 'taunt']
+    template = next(e for e in kept if e['id'] == 'proc_poison')
+    index = next(i for i, e in enumerate(kept) if e['id'] == 'pursuit_dot')
+    kept[index:index] = [dict(template, id='proc_'+key, target=key,
+                               name=v['name'], unlock_star=v['star'])
+                         for key, v in patch['add'].items()]
+    master['effects'] = kept
+    for effect in kept:
+        if effect.get('exclusive') == 'proc':
+            effect['values'] = patch['rates'][effect['target']]
+    # B4 T/T0 share the direct attack gate. Same-status suppression uses
+    # the actual target's intrinsic rolls in stoneProcAttempt.
+    columns = {key: i for i, key in enumerate(effects)}
+    effects = [e['id'] for e in kept]
+    proc = [i for k, i in columns.items() if k.startswith('proc_')]
+    for skill, codes in rows.items():
+        mode = 'N' if any(codes[i] == 'N' for i in proc) else codes[proc[0]]
+        rows[skill] = ''.join(codes[columns[k]] if k in columns else mode for k in effects)
     js = root / 'game/js'
     return {
         js / 'magic-stone-master-data.js':
-            '// Generated from the approved V2 candidate. Do not edit values independently.\n'
+            '// Generated from the V2 candidate + status-stones.json. Do not edit values independently.\n'
             + 'export const MAGIC_STONE_MASTER = ' + json.dumps(master, ensure_ascii=False, indent=2) + ';\n',
         js / 'magic-stone-skill-guard-data.js':
-            '// Generated from B-4 skill-guard.tsv; NORMAL is the separate normal attack row.\n'
+            '// Generated from B-4 skill-guard.tsv + status-stones.json; NORMAL is the separate normal attack row.\n'
             + 'export const GUARD_EFFECTS = ' + json.dumps(effects, separators=(',', ':')) + ';\n'
             + 'export const GUARD_CODES = ' + json.dumps(design['modeDecode'], separators=(',', ':')) + ';\n'
             + 'export const GUARD_ROWS = {\n'

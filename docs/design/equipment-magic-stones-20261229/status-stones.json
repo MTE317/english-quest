@@ -1,0 +1,40 @@
+{
+  "rates": {
+    "poison": [35, 60, 90],
+    "burn": [30, 55, 80],
+    "bleed": [30, 55, 85],
+    "bind": [40, 65, 90],
+    "blind": [25, 45, 70],
+    "toxic": [20, 40, 65],
+    "weaken": [40, 65, 90],
+    "fear": [15, 30, 50],
+    "silence": [25, 45, 70],
+    "seal": [25, 45, 70],
+    "sleep": [20, 35, 55],
+    "freeze": [20, 35, 55],
+    "paralysis": [12, 25, 40],
+    "stun": [15, 30, 45],
+    "confusion": [12, 25, 40],
+    "charm": [10, 20, 35],
+    "taunt": [35, 60, 90],
+    "curse": [35, 60, 85],
+    "doom": [10, 20, 35]
+  },
+  "add": {
+    "taunt": {
+      "name": "挑発",
+      "star": 1,
+      "recipe": "bind"
+    },
+    "curse": {
+      "name": "呪い",
+      "star": 4,
+      "recipe": "blind"
+    },
+    "doom": {
+      "name": "死の宣告",
+      "star": 5,
+      "recipe": "charm"
+    }
+  }
+}

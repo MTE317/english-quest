@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { magicStoneCatalog, buildMagicStoneCatalog, magicStoneCapacity, loadMagicStoneSkillGuards } from '../js/magic-stone-catalog.js';
 import { magicStoneGuard, isKnownMagicStoneSkill } from '../js/magic-stone-skill-guards.js';
-import { emptyMagicStoneState, magicStoneProgressStar, magicStoneInventoryView, validateMagicStoneLoadout,
+import {magicStoneBattleLoadouts} from '../js/magic-stone-combat.js';
+import {returnRetiredLures, expeditionMagicStoneSnapshot, emptyMagicStoneState, magicStoneProgressStar, magicStoneInventoryView, validateMagicStoneLoadout,
   assertMagicStoneState, readMagicStoneState, MAGIC_STONE_TOWN_TX } from '../js/magic-stone-state.js';
 import { createMagicStoneRecipeCatalog, planMagicStoneCommand, quoteMagicStoneCraft,
   previewMagicStoneChange } from '../js/magic-stone-transactions.js';
@@ -13,6 +14,7 @@ import { SAVE_KEY } from '../js/save-format.js';
 const docs=new URL('../../docs/design/equipment-magic-stones-20261229/',import.meta.url);
 const design=JSON.parse(readFileSync(new URL('stone-integration-b4/integration.json',docs),'utf8'));
 const master=JSON.parse(readFileSync(new URL('magic-stone-candidate.json',docs),'utf8'));
+const patch=JSON.parse(readFileSync(new URL('status-stones.json',docs),'utf8'));
 const id=(g,e,r='low')=>`gem_${g}_${e}_${r}`;
 const fire=id('blade','elem_fire'),ice=id('blade','elem_ice'),mp=id('all','support_mp'),heal=id('all','support_heal'),
   dragon=id('blade','race_dragon');
@@ -45,15 +47,22 @@ function cmd(g,type,fields={},requestId='req:'+String(readMagicStoneState(g).rev
 const craft=(g,itemId,qty=1,ctx=context())=>planMagicStoneCommand(g,ctx,cmd(g,'craft',{itemId,recipeIndex:0,qty})).nextGame;
 const equip=(g,uid,memberId='m1',slotIndex=0,ctx=context())=>planMagicStoneCommand(g,ctx,cmd(g,'equip',{uid,memberId,slotIndex})).nextGame;
 
-test('approved V2 master exact; 693 IDs, ranks, groups, immutable values',()=>{
-  assert.deepEqual(magicStoneCatalog.master,master);
-  assert.equal(magicStoneCatalog.listEffects().length,63);
+test('status revision; 735 IDs, ranks, groups, immutable values',()=>{
+  const live=magicStoneCatalog.listEffects();
+  assert.deepEqual(live.filter(e=>e.exclusive!=='proc'),master.effects.filter(e=>e.exclusive!=='proc'&&e.id!=='taunt'));
+  assert.equal(magicStoneCatalog.effect('taunt'),null);
+  assert.equal(live.filter(e=>e.exclusive==='proc').length,19);
+  for(const e of live.filter(e=>e.exclusive==='proc')){
+    assert.deepEqual(e.values,patch.rates[e.target]);
+    assert.equal(e.unlock_star,patch.add[e.target]?.star??master.effects.find(m=>m.id===e.id).unlock_star);
+  }
+  assert.equal(magicStoneCatalog.listEffects().length,65);
   const items=magicStoneCatalog.listItems();
-  assert.equal(items.length,693);assert.equal(new Set(items.map(x=>x.itemId)).size,693);
-  assert.equal(items.filter(x=>x.group==='all').length,63);
-  assert.equal(items.filter(x=>x.group!=='all').length,630);
+  assert.equal(items.length,735);assert.equal(new Set(items.map(x=>x.itemId)).size,735);
+  assert.equal(items.filter(x=>x.group==='all').length,60);
+  assert.equal(items.filter(x=>x.group!=='all').length,675);
   for(const item of items) {
-    const effect=master.effects.find(e=>e.id===item.effectId),rank=master.ranks.find(r=>r.id===item.rank);
+    const effect=live.find(e=>e.id===item.effectId),rank=master.ranks.find(r=>r.id===item.rank);
     assert.equal(item.value,effect.values[rank.cost-1]);
     assert.equal(item.unlockStar,Math.max(rank.min_star,effect.unlock_star));
     assert.equal(item.itemId,id(item.group,item.effectId,item.rank));
@@ -61,10 +70,10 @@ test('approved V2 master exact; 693 IDs, ranks, groups, immutable values',()=>{
   }
   for(const [g,spec] of Object.entries(master.group_map))for(const kind of spec.weapons)assert.equal(magicStoneCatalog.weaponGroup(kind),g);
   assert.equal(magicStoneCatalog.weaponGroup(null),null);
-  const corrupted=structuredClone(master);corrupted.effects[0].id=corrupted.effects[1].id;
+  const corrupted=structuredClone(magicStoneCatalog.master);corrupted.effects[0].id=corrupted.effects[1].id;
   assert.throws(()=>buildMagicStoneCatalog(corrupted),/不正/);
 });
-test('all 850x63 guards + NORMAL exactly reproduce approved B4 matrix; unknown fails closed',async()=>{
+test('all 850x65 guards + NORMAL preserve B4 and new direct attack restrictions; unknown fails closed',async()=>{
   assert.equal((await loadMagicStoneSkillGuards()).magicStoneGuard,magicStoneGuard);
   const [header,...lines]=readFileSync(new URL('stone-integration-b4/skill-guard.tsv',docs),'utf8').trimEnd().split('\n');
   const effects=header.split('\t')[1].split('|');
@@ -72,16 +81,22 @@ test('all 850x63 guards + NORMAL exactly reproduce approved B4 matrix; unknown f
   let passives=0,normal=0,active=0,ultimate=0;
   for(const line of lines){
     const [skill,codes]=line.split('\t');assert.ok(isKnownMagicStoneSkill(skill));
+    for(const added of Object.keys(patch.add)){
+      const mode=magicStoneGuard(skill,'proc_'+added);
+      const old=magicStoneGuard(skill,'proc_poison');
+      assert.equal(mode,old==='T0'?'T':old,skill);
+    }
     const [isPassive,isUltimate,isActive]=['-P','-U','-A'].map(x=>skill.includes(x));
     passives+=Number(isPassive);ultimate+=Number(isUltimate);active+=Number(isActive);normal+=Number(skill==='NORMAL');
     for(const [column,effect] of effects.entries()){
+      if(effect==='taunt'){assert.equal(magicStoneGuard(skill,effect),'N');continue;}
       const expected=design.modeDecode[codes[column]];
       assert.equal(magicStoneGuard(skill,effect),expected);
       if(isPassive)assert.equal(expected,'P');
     }
   }
   assert.deepEqual([passives,ultimate,active,normal],[339,50,461,1]);
-  for(const correction of design.B2Corrections)assert.equal(magicStoneGuard(correction.skill_id,correction.effect_id),correction.after);
+  for(const correction of design.B2Corrections)if(correction.effect_id!=='taunt')assert.equal(magicStoneGuard(correction.skill_id,correction.effect_id),correction.after);
   assert.equal(magicStoneGuard('__proto__','elem_fire'),'N');
   assert.equal(magicStoneGuard('NORMAL','unknown'),'N');
 });
@@ -108,7 +123,7 @@ test('all items x progress stars x weapon groups: rank, group and unlock boundar
 test('craft quote, fixture recipes, alt option, currency, no mixed recipes, positive safe quantity, no auto-equip',()=>{
   const g=baseGame(),ctx=context();
   assert.throws(()=>quoteMagicStoneCraft(g,{...ctx,recipes:null},{itemId:fire,recipeIndex:0,qty:1}),/まだ解禁/);
-  assert.throws(()=>createMagicStoneRecipeCatalog([{itemId:fire,gold:500,options:[[{id:material,qty:2}]]}]),/693/);
+  assert.throws(()=>createMagicStoneRecipeCatalog([{itemId:fire,gold:500,options:[[{id:material,qty:2}]]}]),/735/);
   const before=structuredClone(g);
   const quote=quoteMagicStoneCraft(g,ctx,{itemId:fire,recipeIndex:1,qty:2});
   assert.deepEqual([quote.gold,quote.materials[0].id,quote.materials[0].qty],[1000,alt,6]);
@@ -217,4 +232,26 @@ test('corruption, future schema, unknown item quarantine, old v5 omitted state u
   const broken=reopen(storage);assert.equal(broken.loadStatus,'broken');assert.equal(storage.getItem(SAVE_KEY),raw);
   const legacy=baseGame();delete legacy.magicStoneV1;const fresh=new MemoryStorage(),old=reopen(fresh);
   old.startNew(legacy);assert.equal(Object.hasOwn(reopen(fresh).game,'magicStoneV1'),false);
+});
+
+test('retired lure keeps an old expedition readable and returns to town as an unequipped taunt stone once',()=>{
+  const mem=new MemoryStorage(),s=reopen(mem);
+  const game=baseGame();
+  game.magicStoneV1.nextUid=3;
+  game.magicStoneV1.instances=[
+    {uid:'ms:1',itemId:'gem_all_taunt_mid',ownerMemberId:'m1',slotIndex:1},
+    {uid:'ms:2',itemId:'gem_blade_proc_poison_low',ownerMemberId:'m1',slotIndex:0}
+  ];
+  s.startNew(game);
+  s.enterDungeon({dungeonId:'site',worldVersion:2},()=>{});
+  const resumed=reopen(mem);
+  assert.equal(resumed.loadStatus,'ok');
+  const snapshot=resumed.run.expeditionStoneSnapshot;
+  assert.deepEqual(snapshot.members[0].stones[1],{uid:'ms:1',itemId:'gem_all_taunt_mid',effectId:'taunt',rank:'mid',group:'all',slotIndex:1});
+  assert.equal(magicStoneBattleLoadouts(resumed.game,snapshot,{star:5,groupFor:()=>'blade'})?.length,1);
+  resumed.wipe();
+  returnRetiredLures(resumed.game,()=> 'sword');
+  returnRetiredLures(resumed.game,()=> 'axe');
+  assert.deepEqual(resumed.game.magicStoneV1.instances[0],{uid:'ms:1',itemId:'gem_blade_proc_taunt_mid',ownerMemberId:null,slotIndex:null});
+  assert.equal(expeditionMagicStoneSnapshot(resumed.game).members[0].stones.length,1);
 });

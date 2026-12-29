@@ -161,9 +161,12 @@ test('another tab changes the save before confirmation: authoritative transactio
   assert.equal(session.game.gold,2000);assert.equal(JSON.stringify([...storage.m]),saved);
 });
 
-test('UI7 display projections match every official B5.1 runtime item and capacity boundary',()=>{
+test('UI7 display projections match every official runtime item and capacity boundary',()=>{
   const planned=stoneItems(magicStoneCatalog.master);
-  assert.equal(planned.length,693);
+  assert.equal(planned.length,735);
+  assert.equal(planned.length,magicStoneCatalog.listItems().length);
+  assert.equal(planned.filter(i=>i.exclusive==='proc').length,285);
+  assert.ok(!planned.some(i=>i.effectId==='taunt'));
   for(const item of planned) {
     const real=magicStoneCatalog.item(item.id);assert.ok(real,item.id);
     assert.deepEqual(
