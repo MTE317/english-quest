@@ -1,0 +1,18 @@
+.ui5{max-width:680px;margin:auto;padding:12px;min-width:0}
+.ui5 nav{display:flex;gap:5px;margin-bottom:12px}.ui5 nav button{flex:1;min-width:0}
+.ui5 [aria-pressed=true]{border:2px solid #e0ba65}
+.ui5 .panel{min-width:0;margin:8px 0;padding:12px}
+.ui5 label{display:block;margin:4px 0}
+.ui5 select{width:100%;min-width:0}
+.ui5 .ui5-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ui5 .ui5-slot{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:8px}
+.ui5 .ui5-slot-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ui5 .ui5-slot-head button{min-height:40px}
+.ui5 .ui5-cost{display:grid;gap:4px}
+.ui5 .ui5-cost-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.ui5 .ui5-reward-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.ui5 .result-icon-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+.ui5 .result-icon-tile{width:100%}
+.ui5 .quality{color:var(--accent);font-weight:bold}
+.ui5 .ui5-status{margin:4px 0}
+.ui5 input[type=number]{width:100%;min-width:0}

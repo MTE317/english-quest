@@ -268,3 +268,9 @@ body:has(.victory-screen) { background: #10171e; }
 }
 .carry-return { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; }
 .carry-return button { margin: 0; min-height: 44px; }
+
+/* Compact reward counts in victory, confirmation and the final receipt. */
+.result-item-count { white-space:normal;overflow-wrap:anywhere; }
+.victory-loot-box h4 {margin:.45rem 0 .2rem;font-size:.85rem;}
+.return-reward-summary {display:flex;flex-wrap:wrap;gap:.35rem .85rem;align-items:baseline;font-variant-numeric:tabular-nums;margin:.35rem 0 .6rem;}
+.return-reward-summary strong {color:var(--result-gold,var(--accent));font-size:1.1rem;}
