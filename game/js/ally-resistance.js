@@ -2,7 +2,7 @@
 export const ALLY_RESISTANCE = Object.freeze([
   { symbol:'×', label:'大弱点', kind:'vulnerable', hint:'25%以上増加' },
   { symbol:'▲', label:'弱点', kind:'weak', hint:'10%以上増加' },
-  { symbol:'', label:'標準', kind:'normal', hint:'無印' },
+  { symbol:'-', label:'標準', kind:'normal', hint:'増加10%未満・軽減25%未満' },
   { symbol:'○', label:'耐性', kind:'resist', hint:'25%以上軽減' },
   { symbol:'◎', label:'強耐性', kind:'strong', hint:'50%以上軽減' },
   { symbol:'★', label:'完全無効', kind:'immune', hint:'100%軽減' },

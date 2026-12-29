@@ -33,8 +33,8 @@ import {
 import {
   availableJobs, effectiveSkill, skillWeaponBlock,
 } from '../growth.js?v=perf-step8-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=ally-symbols-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ally-symbols-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=ally-symbols-2';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ally-symbols-2';
 import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 

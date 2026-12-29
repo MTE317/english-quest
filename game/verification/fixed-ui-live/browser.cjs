@@ -152,8 +152,8 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
     const {loadGameData}=await import('./js/gamedata.js?v=perf-step8-1');
     const {createNewGame,defaultPartySpecs}=await import('./js/game-state.js?v=perf-step8-1');
     const {makeFixedEquipmentGear}=await import('./js/fixed-equipment.js');
-    const {elementResistancePanel}=await import('./js/ui/element-resistance.js?v=ally-symbols-1');
-    const {statusSusceptibilityPanel}=await import('./js/ui/status-susceptibility.js?v=ally-symbols-1');
+    const {elementResistancePanel}=await import('./js/ui/element-resistance.js?v=ally-symbols-2');
+    const {statusSusceptibilityPanel}=await import('./js/ui/status-susceptibility.js?v=ally-symbols-2');
     const data=await loadGameData({includeFixedEquipmentCatalog:true});
     const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
     game.party[0].lv=120;
@@ -163,14 +163,17 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   });
   assert.equal(await page.locator('.ally-legend li').count(),12);
   const fire=page.locator('.element-resistance .status-susceptibility-item').filter({hasText:'炎'});
-  assert.equal(await fire.locator('dd').innerText(),'');
+  assert.equal(await fire.locator('dd').innerText(),'-');
   assert.equal(await fire.locator('dd').getAttribute('aria-label'),'標準');
+  const normalStatuses=page.locator('.status-susceptibility dd[aria-label="標準"]');
+  assert.ok(await normalStatuses.count());
+  assert.ok((await normalStatuses.allTextContents()).every(text=>text==='-'));
   const poison=page.locator('.status-susceptibility-item').filter({has:page.getByText('毒',{exact:true})});
   assert.equal(await poison.locator('dd').innerText(),'○');
   assert.equal(await poison.locator('dd').getAttribute('aria-label'),'耐性');
   for(const panel of ['.element-resistance','.status-susceptibility']){
     assert.doesNotMatch(await page.locator(panel).innerText(),/[0-9%％]/);
-    assert.equal(await page.locator(panel+' .ally-legend .ally-mark').allTextContents().then(m=>m.join('')),'×▲○◎★');
+    assert.equal(await page.locator(panel+' .ally-legend .ally-mark').allTextContents().then(m=>m.join('')),'×▲-○◎★');
   }
   await overflow();
   // Real candidate dialogs with a separate, unsaved party. Check visible changes,
@@ -197,7 +200,8 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
       assert.match(shown,/×0\.98/);
       assert.match(shown,/×0\.80/);
       assert.match(shown,/×1\.08/);
-      assert.equal(await panel.locator('table[data-resist="element"] .ally-mark').count(),0);
+      const marks=await panel.locator('table[data-resist="element"] .ally-mark').allTextContents();
+      assert.ok(marks.length && marks.every(text=>text==='-'));
     }else{
       assert.match(shown,/毒/);
       assert.ok(await panel.locator('table[data-resist="status"] .status-grade-resist').count());

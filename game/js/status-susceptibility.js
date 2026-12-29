@@ -2,8 +2,8 @@
 import { allyStatusChance } from './battle.js?v=perf-step8-1';
 import { computeStats } from './character.js?v=perf-step8-1';
 
-import { allyResistanceGrade as susceptibilityGrade } from './ally-resistance.js';
-export { ALLY_RESISTANCE as STATUS_SUSCEPTIBILITY } from './ally-resistance.js';
+import { allyResistanceGrade as susceptibilityGrade } from './ally-resistance.js?v=ally-symbols-2';
+export { ALLY_RESISTANCE as STATUS_SUSCEPTIBILITY } from './ally-resistance.js?v=ally-symbols-2';
 export { susceptibilityGrade };
 
 export function allyStatusSusceptibilities(data, game, index) {
