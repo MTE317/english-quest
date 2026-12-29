@@ -1,0 +1,29 @@
+{
+  "preShimOldNew": {
+    "paired": 738,
+    "enemyIds": 34,
+    "earnedGold": 8,
+    "banked": 738,
+    "gearSignature": 0,
+    "nonMagicMaterialMatches": 48,
+    "magicMaterialMatches": 0
+  },
+  "dedicatedStream": {
+    "paired": 246,
+    "enemyIds": 246,
+    "earnedGold": 246,
+    "banked": 246,
+    "gearSignature": 246,
+    "nonMagicMaterialMatches": 246,
+    "magicMaterialMatches": 0
+  },
+  "postShimOldNew": {
+    "paired": 738,
+    "enemyIds": 738,
+    "earnedGold": 738,
+    "banked": 738,
+    "gearSignature": 738,
+    "nonMagicMaterialMatches": 738,
+    "magicMaterialMatches": 0
+  }
+}

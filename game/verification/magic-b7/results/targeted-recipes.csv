@@ -1,0 +1,196 @@
+source,grade,group,qty,n,success,within10,within10Pct,censored,meanLowerBound,medianLowerBound,p90LowerBound,shortages,gold
+old-economy,low,all,1,12,12,12,100.0,0,3,3.0,4,{},27307.5
+old-economy,low,all,6,12,12,5,41.67,0,10.917,11.0,13,{},119963.333
+old-economy,low,all,12,12,12,0,0.0,0,18.917,19.0,20,{},217816.25
+old-economy,low,blade,1,12,12,12,100.0,0,3.5,3.0,5,{},44825
+old-economy,low,blade,6,12,12,4,33.33,0,11.417,11.0,12,{},119873.333
+old-economy,low,blade,12,12,12,0,0.0,0,27.167,27.0,31,{},262954.583
+old-economy,low,assault,1,12,12,11,91.67,0,3.75,3.0,4,{},57805.833
+old-economy,low,assault,6,12,12,3,25.0,0,12.167,11.0,16,{},149124.583
+old-economy,low,assault,12,12,12,0,0.0,0,18.333,18.0,22,{},232414.583
+old-economy,low,reach,1,12,12,12,100.0,0,3.083,2.5,5,{},51285.417
+old-economy,low,reach,6,12,12,9,75.0,0,8.75,9.0,11,{},169934.583
+old-economy,low,reach,12,12,12,0,0.0,0,15.833,15.5,19,{},323024.583
+old-economy,low,ranged,1,12,12,12,100.0,0,6.417,6.0,7,{},83694.167
+old-economy,low,ranged,6,12,12,4,33.33,0,11.917,12.0,15,{},200668.333
+old-economy,low,ranged,12,12,12,0,0.0,0,20,19.0,27,{},358470
+old-economy,low,focus,1,12,12,12,100.0,0,3.5,3.0,6,{},50642.5
+old-economy,low,focus,6,12,12,9,75.0,0,9.417,9.0,11,{},194492.917
+old-economy,low,focus,12,12,12,0,0.0,0,18.167,17.5,23,{},380519.583
+old-economy,low,ALL,1,72,72,71,98.61,0,3.875,3.0,6,{},52593.403
+old-economy,low,ALL,6,72,72,34,47.22,0,10.764,11.0,14,{},159009.514
+old-economy,low,ALL,12,72,72,0,0.0,0,19.736,19.0,27,{},295866.597
+old-economy,mid,all,1,12,12,12,100.0,0,4.75,5.0,5,{},159201.667
+old-economy,mid,all,6,12,12,0,0.0,0,28.167,29.0,30,{},1057184.583
+old-economy,mid,all,12,12,12,0,0.0,0,53,51.5,59,{},1949370.833
+old-economy,mid,blade,1,12,12,12,100.0,0,6.167,6.0,7,{},264186.667
+old-economy,mid,blade,6,12,12,0,0.0,0,33,32.5,38,{},1341445.833
+old-economy,mid,blade,12,12,11,0,0.0,1,70.75,71.5,75,"{""unique"": 1}",2871435.833
+old-economy,mid,assault,1,12,12,11,91.67,0,7.25,7.0,9,{},279249.167
+old-economy,mid,assault,6,12,12,0,0.0,0,37.667,38.0,40,{},1352202.083
+old-economy,mid,assault,12,12,10,0,0.0,2,74.75,75.5,81,"{""unique"": 2}",2716926.25
+old-economy,mid,reach,1,12,12,11,91.67,0,6.417,6.0,7,{},238435
+old-economy,mid,reach,6,12,12,0,0.0,0,34.167,34.0,39,{},1519565.833
+old-economy,mid,reach,12,12,12,0,0.0,0,69.417,68.5,76,{},3108606.25
+old-economy,mid,ranged,1,12,12,12,100.0,0,5.75,6.0,8,{},227372.917
+old-economy,mid,ranged,6,12,12,0,0.0,0,34.75,36.0,41,{},1246224.167
+old-economy,mid,ranged,12,12,12,0,0.0,0,67.75,68.0,72,{},2441739.583
+old-economy,mid,focus,1,12,12,10,83.33,0,8.083,8.5,12,{},307260.833
+old-economy,mid,focus,6,12,12,0,0.0,0,34.333,33.5,41,{},1114356.25
+old-economy,mid,focus,12,12,12,0,0.0,0,65.167,65.5,69,{},2042146.667
+old-economy,mid,ALL,1,72,72,68,94.44,0,6.403,6.0,9,{},245951.042
+old-economy,mid,ALL,6,72,72,0,0.0,0,33.681,33.5,40,{},1271829.792
+old-economy,mid,ALL,12,72,69,0,0.0,3,66.806,68.0,77,"{""unique"": 3}",2521704.236
+old-economy,high,all,1,12,10,2,16.67,2,30.5,23.0,81,"{""unique"": 2}",6199325.417
+old-economy,high,all,6,12,0,0,0.0,12,81,81.0,81,"{""unique"": 12}",16129120
+old-economy,high,all,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 12}",15803840.833
+old-economy,high,blade,1,12,12,12,100.0,0,8.25,8.0,9,{},2192816.25
+old-economy,high,blade,6,12,12,0,0.0,0,55.083,53.0,69,{},17001185
+old-economy,high,blade,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 12}",32198007.917
+old-economy,high,assault,1,12,12,9,75.0,0,9.583,8.5,14,{},2147681.25
+old-economy,high,assault,6,12,12,0,0.0,0,55.75,55.5,64,{},11913670.417
+old-economy,high,assault,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 12}",19250315.417
+old-economy,high,reach,1,12,12,8,66.67,0,9.917,9.5,12,{},1847314.583
+old-economy,high,reach,6,12,12,0,0.0,0,57.333,54.0,70,{},10475313.75
+old-economy,high,reach,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 12}",15921665.833
+old-economy,high,ranged,1,12,12,9,75.0,0,9.75,8.0,12,{},1810649.583
+old-economy,high,ranged,6,12,12,0,0.0,0,54.667,56.0,59,{},9830147.083
+old-economy,high,ranged,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 12}",15833780
+old-economy,high,focus,1,12,12,10,83.33,0,8.917,8.0,11,{},1756067.917
+old-economy,high,focus,6,12,12,0,0.0,0,48.75,48.0,50,{},9462565
+old-economy,high,focus,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 8}",15771346.25
+old-economy,high,ALL,1,72,70,50,69.44,2,12.819,9.0,22,"{""unique"": 2}",2658975.833
+old-economy,high,ALL,6,72,60,0,0.0,12,58.764,54.0,81,"{""unique"": 12}",12468666.875
+old-economy,high,ALL,12,72,0,0,0.0,72,81,81.0,81,"{""core"": 72, ""unique"": 68}",19129826.042
+new-economy,low,all,1,12,12,12,100.0,0,5.333,5.0,6,{},75187.917
+new-economy,low,all,6,12,12,0,0.0,0,33.75,34.0,35,{},530157.5
+new-economy,low,all,12,12,12,0,0.0,0,70.083,69.5,74,{},1037759.583
+new-economy,low,blade,1,12,12,12,100.0,0,5.417,5.0,7,{},77037.917
+new-economy,low,blade,6,12,12,0,0.0,0,36.75,37.0,39,{},490289.583
+new-economy,low,blade,12,12,10,0,0.0,2,73.667,73.0,81,"{""core"": 2}",936816.25
+new-economy,low,assault,1,12,12,12,100.0,0,4.917,5.0,6,{},51325
+new-economy,low,assault,6,12,12,0,0.0,0,37.75,37.0,41,{},480345.833
+new-economy,low,assault,12,12,8,0,0.0,4,78,78.5,81,"{""core"": 4}",957863.333
+new-economy,low,reach,1,12,12,12,100.0,0,5.5,5.0,6,{},59063.75
+new-economy,low,reach,6,12,12,0,0.0,0,37.167,36.0,40,{},487472.917
+new-economy,low,reach,12,12,12,0,0.0,0,73,72.5,76,{},984148.75
+new-economy,low,ranged,1,12,12,12,100.0,0,5.583,5.0,7,{},44807.917
+new-economy,low,ranged,6,12,12,0,0.0,0,32.917,33.0,36,{},347476.25
+new-economy,low,ranged,12,12,12,0,0.0,0,66.5,66.0,72,{},623569.167
+new-economy,low,focus,1,12,12,11,91.67,0,6.5,6.0,8,{},72022.083
+new-economy,low,focus,6,12,12,0,0.0,0,36.917,36.5,39,{},495104.167
+new-economy,low,focus,12,12,10,0,0.0,2,75.417,74.0,81,"{""core"": 2}",953053.75
+new-economy,low,ALL,1,72,72,71,98.61,0,5.542,5.0,7,{},63240.764
+new-economy,low,ALL,6,72,72,0,0.0,0,35.875,36.0,39,{},471807.708
+new-economy,low,ALL,12,72,64,0,0.0,8,72.778,72.5,81,"{""core"": 8}",915535.139
+new-economy,mid,all,1,12,12,1,8.33,0,12.667,12.5,15,{},589140
+new-economy,mid,all,6,12,12,0,0.0,0,48,48.0,52,{},2160737.917
+new-economy,mid,all,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12}",3630982.083
+new-economy,mid,blade,1,12,12,2,16.67,0,11.917,12.0,13,{},582506.667
+new-economy,mid,blade,6,12,12,0,0.0,0,54.583,54.0,60,{},2434091.667
+new-economy,mid,blade,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 1}",3067163.75
+new-economy,mid,assault,1,12,12,6,50.0,0,10.25,10.5,11,{},473499.167
+new-economy,mid,assault,6,12,12,0,0.0,0,51.833,51.5,56,{},2039957.917
+new-economy,mid,assault,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 5}",2813034.167
+new-economy,mid,reach,1,12,12,1,8.33,0,12.417,12.5,14,{},549141.25
+new-economy,mid,reach,6,12,12,0,0.0,0,53.583,54.0,60,{},1944302.5
+new-economy,mid,reach,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""catalyst"": 3, ""unique"": 3}",2717481.25
+new-economy,mid,ranged,1,12,12,3,25.0,0,12.167,12.0,15,{},533692.917
+new-economy,mid,ranged,6,12,12,0,0.0,0,54.167,52.5,63,{},2069920
+new-economy,mid,ranged,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12}",2569900.833
+new-economy,mid,focus,1,12,12,0,0.0,0,12.833,12.5,16,{},584990.833
+new-economy,mid,focus,6,12,12,0,0.0,0,61,61.5,67,{},2866918.75
+new-economy,mid,focus,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 1}",3113808.333
+new-economy,mid,ALL,1,72,72,13,18.06,0,12.042,12.0,15,{},552161.806
+new-economy,mid,ALL,6,72,72,0,0.0,0,53.861,53.0,62,{},2252654.792
+new-economy,mid,ALL,12,72,0,0,0.0,72,81,81.0,81,"{""core"": 72, ""unique"": 10, ""catalyst"": 3}",2985395.069
+new-economy,high,all,1,12,12,0,0.0,0,14.5,14.5,17,{},2147679.583
+new-economy,high,all,6,12,11,0,0.0,1,70.417,70.0,79,"{""unique"": 1}",9766863.75
+new-economy,high,all,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 12}",7066473.75
+new-economy,high,blade,1,12,12,0,0.0,0,14.25,14.0,16,{},2014336.667
+new-economy,high,blade,6,12,7,0,0.0,5,77.583,78.5,81,"{""unique"": 5}",9592871.25
+new-economy,high,blade,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 15}",6824301.25
+new-economy,high,assault,1,12,12,1,8.33,0,15.167,14.0,22,{},2087165.417
+new-economy,high,assault,6,12,5,0,0.0,7,76.667,81.0,81,"{""unique"": 7}",8541565
+new-economy,high,assault,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 11, ""unique"": 24, ""catalyst"": 1}",7629643.75
+new-economy,high,reach,1,12,12,0,0.0,0,14.667,15.0,17,{},3284891.25
+new-economy,high,reach,6,12,12,0,0.0,0,61,61.5,68,{},10718085
+new-economy,high,reach,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""imprint"": 12, ""catalyst"": 5, ""unique"": 2}",17162444.167
+new-economy,high,ranged,1,12,12,0,0.0,0,15.083,14.5,19,{},2398222.917
+new-economy,high,ranged,6,12,6,0,0.0,6,76.75,79.5,81,"{""core"": 1, ""unique"": 5}",11743058.333
+new-economy,high,ranged,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""imprint"": 7, ""catalyst"": 9, ""unique"": 12}",6481287.5
+new-economy,high,focus,1,12,12,0,0.0,0,15.083,14.5,18,{},3769860.833
+new-economy,high,focus,6,12,11,0,0.0,1,66.75,68.5,73,"{""core"": 1, ""unique"": 1}",18726014.583
+new-economy,high,focus,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""imprint"": 9, ""unique"": 13, ""catalyst"": 5}",34528410.833
+new-economy,high,ALL,1,72,72,1,1.39,0,14.792,14.5,18,{},2617026.111
+new-economy,high,ALL,6,72,52,0,0.0,20,71.528,72.0,81,"{""unique"": 19, ""core"": 2}",11514742.986
+new-economy,high,ALL,12,72,0,0,0.0,72,81,81.0,81,"{""core"": 71, ""unique"": 78, ""catalyst"": 20, ""imprint"": 28}",13282093.542
+final-economy,low,all,1,12,12,12,100.0,0,4.667,5.0,5,{},64826.25
+final-economy,low,all,6,12,12,0,0.0,0,27.917,28.0,30,{},393333.333
+final-economy,low,all,12,12,12,0,0.0,0,58.833,58.5,63,{},861975.417
+final-economy,low,blade,1,12,12,12,100.0,0,5.167,5.0,6,{},44262.917
+final-economy,low,blade,6,12,12,0,0.0,0,32.083,33.0,34,{},362069.583
+final-economy,low,blade,12,12,12,0,0.0,0,63.083,63.0,64,{},706647.917
+final-economy,low,assault,1,12,12,11,91.67,0,6,5.0,8,{},41182.5
+final-economy,low,assault,6,12,12,0,0.0,0,34.417,34.5,39,{},351715.417
+final-economy,low,assault,12,12,12,0,0.0,0,65.583,66.5,68,{},743460.417
+final-economy,low,reach,1,12,12,12,100.0,0,5,5.0,5,{},48978.75
+final-economy,low,reach,6,12,12,0,0.0,0,35.833,36.5,40,{},381136.25
+final-economy,low,reach,12,12,12,0,0.0,0,69,67.5,76,{},810014.167
+final-economy,low,ranged,1,12,12,12,100.0,0,5.333,5.0,6,{},51997.083
+final-economy,low,ranged,6,12,12,0,0.0,0,29.167,28.0,34,{},368306.667
+final-economy,low,ranged,12,12,12,0,0.0,0,56.5,56.0,61,{},749712.917
+final-economy,low,focus,1,12,12,12,100.0,0,6.167,6.0,8,{},69923.333
+final-economy,low,focus,6,12,12,0,0.0,0,38.167,37.0,40,{},374697.5
+final-economy,low,focus,12,12,12,0,0.0,0,73.167,74.0,75,{},772497.083
+final-economy,low,ALL,1,72,72,71,98.61,0,5.389,5.0,6,{},53528.472
+final-economy,low,ALL,6,72,72,0,0.0,0,32.931,33.0,38,{},371876.458
+final-economy,low,ALL,12,72,72,0,0.0,0,64.361,64.0,74,{},774051.319
+final-economy,mid,all,1,12,12,4,33.33,0,10.833,11.0,12,{},472465
+final-economy,mid,all,6,12,12,0,0.0,0,45.25,45.5,48,{},1805901.25
+final-economy,mid,all,12,12,1,0,0.0,11,80.833,81.0,81,"{""core"": 11}",3063644.167
+final-economy,mid,blade,1,12,12,3,25.0,0,11.25,11.0,13,{},454495.417
+final-economy,mid,blade,6,12,12,0,0.0,0,48.25,47.5,52,{},1959427.917
+final-economy,mid,blade,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12}",3336854.583
+final-economy,mid,assault,1,12,12,2,16.67,0,11.5,11.0,14,{},414149.167
+final-economy,mid,assault,6,12,12,0,0.0,0,43.833,44.5,47,{},1213935.417
+final-economy,mid,assault,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 2}",2039752.917
+final-economy,mid,reach,1,12,12,1,8.33,0,11,11.0,12,{},411897.917
+final-economy,mid,reach,6,12,12,0,0.0,0,44.917,44.0,48,{},1355095.833
+final-economy,mid,reach,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12}",2215252.5
+final-economy,mid,ranged,1,12,12,0,0.0,0,12.083,12.0,14,{},442599.167
+final-economy,mid,ranged,6,12,12,0,0.0,0,47.75,46.0,50,{},1646145
+final-economy,mid,ranged,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12}",2685650
+final-economy,mid,focus,1,12,12,1,8.33,0,13.583,13.0,15,{},450512.917
+final-economy,mid,focus,6,12,12,0,0.0,0,59.667,60.0,66,{},2397934.167
+final-economy,mid,focus,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 9}",2601797.917
+final-economy,mid,ALL,1,72,72,11,15.28,0,11.708,11.0,14,{},441019.931
+final-economy,mid,ALL,6,72,72,0,0.0,0,48.278,46.5,58,{},1729739.931
+final-economy,mid,ALL,12,72,1,0,0.0,71,80.972,81.0,81,"{""core"": 71, ""unique"": 11}",2657158.681
+final-economy,high,all,1,12,12,0,0.0,0,13.917,13.5,15,{},2489463.75
+final-economy,high,all,6,12,12,0,0.0,0,55.917,56.0,59,{},7315275.833
+final-economy,high,all,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""imprint"": 5, ""unique"": 2}",10933652.5
+final-economy,high,blade,1,12,12,1,8.33,0,13.583,13.5,16,{},2294699.583
+final-economy,high,blade,6,12,12,0,0.0,0,54.75,53.5,62,{},8024850.417
+final-economy,high,blade,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 12, ""imprint"": 1}",10422760.833
+final-economy,high,assault,1,12,12,1,8.33,0,13.083,13.0,15,{},1757820
+final-economy,high,assault,6,12,12,0,0.0,0,63.083,64.5,67,{},6982232.083
+final-economy,high,assault,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""imprint"": 3, ""unique"": 18}",6614981.25
+final-economy,high,reach,1,12,7,0,0.0,5,52.333,47.0,81,"{""unique"": 5}",10414321.25
+final-economy,high,reach,6,12,0,0,0.0,12,81,81.0,81,"{""unique"": 12}",11217542.083
+final-economy,high,reach,12,12,0,0,0.0,12,81,81.0,81,"{""imprint"": 12, ""catalyst"": 9, ""unique"": 12}",7095095.833
+final-economy,high,ranged,1,12,12,0,0.0,0,16.25,16.5,20,{},2522079.167
+final-economy,high,ranged,6,12,12,0,0.0,0,58.75,58.0,67,{},8865638.333
+final-economy,high,ranged,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 11, ""unique"": 12, ""imprint"": 6}",11025159.167
+final-economy,high,focus,1,12,12,0,0.0,0,16.25,15.5,20,{},2161299.583
+final-economy,high,focus,6,12,9,0,0.0,3,71.75,71.0,81,"{""unique"": 3, ""core"": 1}",7338500.833
+final-economy,high,focus,12,12,0,0,0.0,12,81,81.0,81,"{""core"": 12, ""unique"": 27}",11316719.583
+final-economy,high,ALL,1,72,67,2,2.78,5,20.903,15.0,36,"{""unique"": 5}",3606613.889
+final-economy,high,ALL,6,72,57,0,0.0,15,64.208,61.5,81,"{""unique"": 15, ""core"": 1}",8290673.264
+final-economy,high,ALL,12,72,0,0,0.0,72,81,81.0,81,"{""core"": 59, ""unique"": 83, ""imprint"": 27, ""catalyst"": 9}",9568061.528
+final-rare-target,high,reach,1,50,50,12,24.0,0,13.04,12.5,16,{},1566409.5
+final-rare-target,high,reach,6,50,44,0,0.0,6,69.9,69.5,81,"{""unique"": 6}",7213312.2
+final-rare-target,high,reach,12,50,0,0,0.0,50,81,81.0,81,"{""imprint"": 50, ""catalyst"": 40, ""unique"": 50, ""core"": 8}",7093333.7
+final-rare-target,high,ALL,1,50,50,12,24.0,0,13.04,12.5,16,{},1566409.5
+final-rare-target,high,ALL,6,50,44,0,0.0,6,69.9,69.5,81,"{""unique"": 6}",7213312.2
+final-rare-target,high,ALL,12,50,0,0,0.0,50,81,81.0,81,"{""imprint"": 50, ""catalyst"": 40, ""unique"": 50, ""core"": 8}",7093333.7

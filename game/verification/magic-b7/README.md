@@ -1,0 +1,41 @@
+# 魔石 B-7 実測（開発者向け証跡）
+
+基準は旧 main b264c0f45ad07fbcf770f4a0c3f8dc019eba07f0（#995）。統合候補b12d4e7aの時点で旧一般乱数系列への変化を検出したため、報酬担当が互換用乱数消費を分離した b56e1889 で再計測。以降のB8表示・allowlist変更は性能変更ではなく、本ファイルの測定コミットには含まない。
+
+## 実行経路・固定条件
+
+- settle.mjs：全123地点に対し、初回/周回各3独立seed（旧b264、新b56の738対応）。実際のGameSession/startRun/startNextBattle/afterBattle/flushPendingLoot/returnToTown・売却関数を使用。戦闘は強制勝利なので、**全勝を条件とする報酬検証**であり自然攻略の勝率ではない。装備売却70%／30%を別々の複製で行う。初期Gは出発条件用の合成値で、差分だけを集計。魔石素材は無料配布しない。
+- RNG独立試験：魔石報酬RNGのみ変えた新b12の246対応、他のRNGは同じ。魔石払い出しを変えた後も敵編成、G、装備個体の銘柄と品質、非魔石素材が一致するか検証。さらにb264→b56同一seed・同一敵の再現を確認。
+- economy.mjs：実際に精算した遠征サンプルを使い、再サンプリング。10周均等に選ぶ同★遠征、初回メイン全踏破だけを繋ぐ条件付き進行、欲しい素材を狙う経験的ルート選択の3種類。初期在庫0、売却Gは実測、無料配布なし。作れるレシピを順に実際の見積・取引で消費、同じ在庫を二重計上しない。グローバルな最大制作数の証明ではなく、合法な貪欲方策の実行可能下限。メイン条件付き進行は発見率・戦闘敗北を省略しており自然進行と異なる。
+- 各★・70/30%売却50系列、主ルート条件付きも50系列。代表18品（炎5武器系統×3等級、共通治癒×3等級）を1/6/12個ずつ12系列、80周で打切。下位帯への戻りを許し、制作等級の上限★までの地点のみ。平均/中央値/P90は未達を81周とおいた下限（81が真の達成時間とは言わない）。固有素材は3試行×初回/周回の実測再サンプリングで希少源を取りこぼし得る。取得不能と解釈しない。
+- 追加効果は現行処理のまま。参考10周は周回済み地点で大分類6/詳細4、数量2、品質1、攻勢1（別々の周を含む）、3枠比較は詳細＋数量＋品質。条件付きで必要追加効果素材を既保有として、実際の見積・支払経路を通す。追加効果素材の初期保有は自然進行データから除外。補給・蘇生・情報・道具代は条件付き勝利試算では含めない。自然進行では実際の支出を記録。
+- battle.mjs：旧エンジンの基準6人・同一Lv・AP・技能・固定装備+1を凍結し、通常/ボス/賞金首の実編成を各★各1、回答100/90/80%、実エンジンstandard AI、同じseedで比較。装備は合法な人工fixture（自然取得とは区別）。stock条件の魔石は精算で獲得した素材・Gだけを用い、実際のquote/craft/equipを行う。各★の独立fixtureで、過去のメイン初回＋同★再踏破在庫を使用。none条件は装着なし。同一シードで敵編成を照合し、欠損ペアは除外。上級＋中級／下級5個の容量5境界は別の人工素材fixtureによる実際の制作と装着。戦闘性能の試験で取得可能性の証明ではない。
+- campaign.mjs：従来の自然進行ハーネスを再利用。セーブを新規作成、英語学習実データ・実戦・実ドロップ・現行AP/売却/補給/制作を利用。固定装備の分解を無効化した現行base、追加効果なし、通常方策、6人。変更後は制作進行★制約を外す。checkpointを残し長期継続可能。他の検証に使った人工資源はここに不使用。
+
+## 実行例
+
+```sh
+dir=game/verification/magic-b7
+# 旧/候補それぞれのcheckoutで実行する
+SAMPLES=3 node $dir/settle.mjs > settlement.jsonl
+SAMPLES=1 MAGIC_RNG_SALT=123456 node $dir/settle.mjs > salt.jsonl
+SAMPLES=10 FIRSTS=repeat EFFECT_PROFILE=reference node $dir/settle.mjs > paid-effects.jsonl
+NEW=1 STUDIES=50 TARGET_STUDIES=12 TARGET_LIMIT=80 node $dir/economy.mjs settlement.jsonl > economy.jsonl
+# 旧側で作成したfixtureを新側で再使用する
+STOCK=old-settlement.jsonl OUT=old-battle.jsonl FIXTURE_OUT=fixtures.jsonl node $dir/battle.mjs $(seq 1 12)
+NEW=1 STOCK=new-settlement.jsonl OUT=new-battle.jsonl FIXTURE_INPUT=fixtures.jsonl node $dir/battle.mjs $(seq 1 12)
+NEW=1 STOCK=new-settlement.jsonl OUT=upper.jsonl FIXTURE_INPUT=fixtures.jsonl MODES=upper-pair,upper-five node $dir/battle.mjs 12
+FIXED_RELEASE=1 NEW_MAGIC=1 EFFECTS=none STOP_TARGET=map20-main PROFILE=standard MAX_TRIPS=30 MAX_BATTLES=180 CHECKPOINT=progress.json node $dir/campaign.mjs 1 magicB7A > natural.jsonl
+python $dir/summarize.py raw-output-directory summary-directory
+python $dir/bundle.py raw-output-directory results-directory
+```
+
+現行実行済みのファイル名、件数、基準コミットは results/manifest.json。継続中のファイルは完全なJSONL行だけを保存する。戦闘比較、条件付き成功遠征、再サンプリングによる推計、自然進行を混同しない。ユーザーへの報告に敵名・ダンジョン名・攻略情報は含めない。
+
+## 未測定
+自然進行★12全ルート完了、全職・全装備・全魔石の個別戦闘、全レシピを狙った長期自然収集は未測定。レシピ/データ/個別保存・容量回帰テストは別工程の成果を参照。ゲームの実際の勝敗、確率偏り、経済収束は条件付き試算だけから断定しない。
+
+希少素材の外れ値追試は SITE で開発者用の対象地点IDを指定し、SAMPLES=100 FIRSTS=repeat SALT=98271 で独立周回を精算した。既存の全地点精算ファイルへ追加して、NEW=1 ONLY_TARGET=1 TARGET_ITEM=（対象品ID） TARGET_STUDIES=50 TARGET_LIMIT=80 で該当1レシピだけ再推計。全18品の比較に混ぜない。
+
+自然進行の長期継続：MAX_TRIPS=300 MAX_BATTLES=1800 に変更し、同一CHECKPOINT、同じシード・条件で続行。途中の完全行を保存し、summaryがない場合は作業中又は中断のため完了とみなさない。native-progress.csv ではなく natural-progress.csv に★別訪問・未訪問を記録する。
+並行の装備推薦刷新（#999）について：b56e1889の自然進行ハーネスはこの測定コミットの推薦処理に従う。#999の別版推薦を適用した場合の装備選択・自然成長は別の方策となり、本結果でそのまま保証しない。固定装備・固定スキル・固定シードの単戦比較では推薦結果を旧fixtureとして凍結しているため、戦闘式の比較と自然進行への影響を分けている。
