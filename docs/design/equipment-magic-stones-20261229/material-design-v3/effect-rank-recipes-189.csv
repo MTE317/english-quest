@@ -1,0 +1,190 @@
+﻿effect_id,effect_name,category,scope,rank,capacity_cost,unlock_star,earliest_source_star_lower_bound,primary_source_star_lower_bound,rank_core_id,rank_core_name,rank_core_qty,imprint_family,imprint_name,imprint_qty,weapon_catalyst_qty,gold,primary_unique_recipe,alt_unique_recipes,unique_recipes_json,unique_sites,potency,unit,special_unlock
+elem_fire,炎,魔法属性,専用,low,1,1,3,3,ms_core_low,下級魔石原石,1,element:fire,魔導・炎の刻印石,1,1,500,なし,,[[]],,12,%,
+elem_fire,炎,魔法属性,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,element:fire,魔導・炎の刻印石,3,2,15000,イグネルの炎竜鱗×3,,"[[{""id"":""ms_unique_mid_map4_flame_ignel"",""qty"":3}]]",イグネルの炎竜鱗：★5 灼熱の登山道,25,%,
+elem_fire,炎,魔法属性,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,element:fire,魔導・炎の刻印石,5,3,100000,イグニアの焔章×2,ベリガナの焦蝕角×1,"[[{""id"":""ms_unique_high_map14_ignia"",""qty"":2}],[{""id"":""ms_unique_high_map15_beligana"",""qty"":1}]]",イグニアの焔章：★9 三環の記録殿 / ベリガナの焦蝕角：★9 焦蝕の実験場,40,%,
+elem_ice,氷,魔法属性,専用,low,1,1,3,3,ms_core_low,下級魔石原石,1,element:ice,魔導・氷の刻印石,1,1,500,なし,,[[]],,12,%,
+elem_ice,氷,魔法属性,専用,mid,2,5,5,7,ms_core_mid,中級魔石原石,3,element:ice,魔導・氷の刻印石,3,2,15000,シュレイの氷霊晶×3,クリュムの冷却核×2,"[[{""id"":""ms_unique_mid_map6_shurei"",""qty"":3}],[{""id"":""ms_unique_mid_eq3_coolant_slime"",""qty"":2}]]",シュレイの氷霊晶：★7 霜晶の鉱窟 / クリュムの冷却核：★5 熔晶の洞穴 / ★6 氷鏡の湖,25,%,
+elem_ice,氷,魔法属性,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,element:ice,魔導・氷の刻印石,5,3,100000,グラシアの氷章×2,セイランの吹雪霊晶×2,"[[{""id"":""ms_unique_high_map14_glacia"",""qty"":2}],[{""id"":""ms_unique_high_map6_seiran"",""qty"":2}]]",グラシアの氷章：★9 三環の記録殿 / セイランの吹雪霊晶：★9 吹雪の双関,40,%,
+elem_wind,風,魔法属性,専用,low,1,1,1,1,ms_core_low,下級魔石原石,1,element:wind,魔導・風の刻印石,1,1,500,なし,,[[]],,12,%,
+elem_wind,風,魔法属性,専用,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,element:wind,魔導・風の刻印石,3,2,15000,エリュアの風切羽×3,,"[[{""id"":""ms_unique_mid_map9_elyua"",""qty"":3}]]",エリュアの風切羽：★6 翼群の浮島,25,%,
+elem_wind,風,魔法属性,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,element:wind,魔導・風の刻印石,5,3,100000,アエリオンの天風逆鱗×2,,"[[{""id"":""ms_unique_high_map12_aerion"",""qty"":2}]]",アエリオンの天風逆鱗：★10 天風の竜峰,40,%,
+elem_earth,土,魔法属性,専用,low,1,1,2,2,ms_core_low,下級魔石原石,1,element:earth,魔導・土の刻印石,1,1,500,なし,,[[]],,12,%,
+elem_earth,土,魔法属性,専用,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,element:earth,魔導・土の刻印石,3,2,15000,トルグの峡岩骨×2,ガルムの石晶盾核×3,"[[{""id"":""ms_unique_mid_map12_torg"",""qty"":2}],[{""id"":""ms_unique_mid_map8_garm"",""qty"":3}]]",トルグの峡岩骨：★6 風蝕の岩門 / ガルムの石晶盾核：★8 塩晶の地層宮,25,%,
+elem_earth,土,魔法属性,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,element:earth,魔導・土の刻印石,5,3,100000,ガイロスの古巨骨×2,,"[[{""id"":""ms_unique_high_map12_gairos"",""qty"":2}]]",ガイロスの古巨骨：★9 古巨人の集落,40,%,
+elem_thunder,雷,魔法属性,専用,low,1,1,3,3,ms_core_low,下級魔石原石,1,element:thunder,魔導・雷の刻印石,1,1,500,なし,,[[]],,12,%,
+elem_thunder,雷,魔法属性,専用,mid,2,5,5,6,ms_core_mid,中級魔石原石,3,element:thunder,魔導・雷の刻印石,3,2,15000,ドライエンの嵐鱗×3,ヴォルティスの雷機軸×3,"[[{""id"":""ms_unique_mid_map4_sky_draen"",""qty"":3}],[{""id"":""ms_unique_mid_map5_trans_voltis"",""qty"":3}]]",ドライエンの嵐鱗：★6 天蓋の祭壇 / ヴォルティスの雷機軸：★5 自律機関区 / ★5 地下搬送路 / ★6 中枢昇降塔,25,%,
+elem_thunder,雷,魔法属性,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,element:thunder,魔導・雷の刻印石,5,3,100000,トニアの雷章×2,トネリオの雷竜逆鱗×2 OR オルネシアの虚星核×2,"[[{""id"":""ms_unique_high_map14_tonia"",""qty"":2}],[{""id"":""ms_unique_high_map13_tonerio"",""qty"":2}],[{""id"":""ms_unique_high_map20_ornesia"",""qty"":2}]]",トニアの雷章：★9 三環の記録殿 / トネリオの雷竜逆鱗：★9 断時の関門 / オルネシアの虚星核：★12 虚星の深奥,40,%,
+elem_water,水,魔法属性,専用,low,1,1,2,2,ms_core_low,下級魔石原石,1,element:water,魔導・水の刻印石,1,1,500,なし,,[[]],,12,%,
+elem_water,水,魔法属性,専用,mid,2,5,5,7,ms_core_mid,中級魔石原石,3,element:water,魔導・水の刻印石,3,2,15000,潮猟の牙×3,ヒュラムの脈水嚢×2,"[[{""id"":""ms_unique_mid_map9_varik"",""qty"":3}],[{""id"":""ms_unique_mid_map11_hyrum"",""qty"":2}]]",潮猟の牙：★7 潮賊の隠れ港 / ヒュラムの脈水嚢：★5 脈動の外殻 / ★7 脈水の洞道,25,%,
+elem_water,水,魔法属性,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,element:water,魔導・水の刻印石,5,3,100000,セントラの融合水核×2,アルゴンの渦牙×2 + スピノルの貫穿核×1,"[[{""id"":""ms_unique_high_map11_centra"",""qty"":2}],[{""id"":""ms_unique_high_map9_argon"",""qty"":2},{""id"":""ms_unique_high_map9_spinor"",""qty"":1}]]",セントラの融合水核：★10 生命の培養殿 / アルゴンの渦牙：★10 穿潮の闘殿 / スピノルの貫穿核：★10 穿潮の闘殿,40,%,
+elem_light,光,魔法属性,専用,low,1,1,3,3,ms_core_low,下級魔石原石,1,element:light,魔導・光の刻印石,1,1,500,なし,,[[]],,12,%,
+elem_light,光,魔法属性,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,element:light,魔導・光の刻印石,3,2,15000,ルミエルの聖羽×2,,"[[{""id"":""ms_unique_mid_map4_cloud_lumiel"",""qty"":2}]]",ルミエルの聖羽：★5 雲上の尾根 / ★5 星降る泉,25,%,
+elem_light,光,魔法属性,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,element:light,魔導・光の刻印石,5,3,100000,ルミアードの光竜逆鱗×2,エルドリスの禁書晶×2,"[[{""id"":""ms_unique_high_map14_lumiard"",""qty"":2}],[{""id"":""ms_unique_high_map14_eldris"",""qty"":2}]]",ルミアードの光竜逆鱗：★9 光文の聖廊 / エルドリスの禁書晶：★10 禁書の深庫,40,%,
+elem_dark,闇,魔法属性,専用,low,1,1,2,2,ms_core_low,下級魔石原石,1,element:dark,魔導・闇の刻印石,1,1,500,なし,,[[]],,12,%,
+elem_dark,闇,魔法属性,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,element:dark,魔導・闇の刻印石,3,2,15000,嘆きの霊紋×3,,"[[{""id"":""ms_unique_mid_map1_castle_wraith"",""qty"":3}]]",嘆きの霊紋：★5 荊冠の古城,25,%,
+elem_dark,闇,魔法属性,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,element:dark,魔導・闇の刻印石,5,3,100000,ノクタリスの闇竜逆鱗×2,ゾルマディアの滅界角×2,"[[{""id"":""ms_unique_high_map16_noctalis"",""qty"":2}],[{""id"":""ms_unique_high_map18_zolmadia"",""qty"":2}]]",ノクタリスの闇竜逆鱗：★9 逆影の竜底 / ゾルマディアの滅界角：★12 終焉の祭殿,40,%,
+phys_slash,斬撃,物理属性強化,共通,low,1,1,2,2,ms_core_low,下級魔石原石,1,element:slash,魔導・斬撃の刻印石,2,0,500,なし,,[[]],,5,%,
+phys_slash,斬撃,物理属性強化,共通,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,element:slash,魔導・斬撃の刻印石,4,0,15000,骨騎士の剣片×3,,"[[{""id"":""ms_unique_mid_m04_007"",""qty"":3}]]",骨騎士の剣片：★5 荊冠の古城,10,%,
+phys_slash,斬撃,物理属性強化,共通,high,3,9,10,10,ms_core_high,上級魔石原石,8,element:slash,魔導・斬撃の刻印石,6,0,100000,セイヴァンの武王刃×2,ドルヴェの墓刃片×2 OR レグヴァの戦将刃×2,"[[{""id"":""ms_unique_high_map10_seivan"",""qty"":2}],[{""id"":""ms_unique_high_map18_dolve"",""qty"":2}],[{""id"":""ms_unique_high_map19_regva"",""qty"":2}]]",セイヴァンの武王刃：★10 裂鏡の剣殿 / ドルヴェの墓刃片：★11 亡骸の軍墓 / レグヴァの戦将刃：★12 四刃の戦砦,16,%,
+phys_pierce,刺突,物理属性強化,共通,low,1,1,1,1,ms_core_low,下級魔石原石,1,element:pierce,魔導・刺突の刻印石,2,0,500,なし,,[[]],,5,%,
+phys_pierce,刺突,物理属性強化,共通,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,element:pierce,魔導・刺突の刻印石,4,0,15000,ヴォルティスの雷機軸×3,,"[[{""id"":""ms_unique_mid_map5_trans_voltis"",""qty"":3}]]",ヴォルティスの雷機軸：★5 自律機関区 / ★5 地下搬送路 / ★6 中枢昇降塔,10,%,
+phys_pierce,刺突,物理属性強化,共通,high,3,9,10,10,ms_core_high,上級魔石原石,8,element:pierce,魔導・刺突の刻印石,6,0,100000,スピノルの貫穿核×2,,"[[{""id"":""ms_unique_high_map9_spinor"",""qty"":2}]]",スピノルの貫穿核：★10 穿潮の闘殿,16,%,
+phys_blunt,打撃,物理属性強化,共通,low,1,1,3,3,ms_core_low,下級魔石原石,1,element:blunt,魔導・打撃の刻印石,2,0,500,なし,,[[]],,5,%,
+phys_blunt,打撃,物理属性強化,共通,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,element:blunt,魔導・打撃の刻印石,4,0,15000,ブルクの合金拳×3,,"[[{""id"":""ms_unique_mid_map5_alloy_bruk"",""qty"":3}]]",ブルクの合金拳：★5 合金の貯蔵庫,10,%,
+phys_blunt,打撃,物理属性強化,共通,high,3,9,9,10,ms_core_high,上級魔石原石,8,element:blunt,魔導・打撃の刻印石,6,0,100000,ドルガンの武王槌×2,ガイロスの古巨骨×2,"[[{""id"":""ms_unique_high_map6_dorgan"",""qty"":2}],[{""id"":""ms_unique_high_map12_gairos"",""qty"":2}]]",ドルガンの武王槌：★10 砕氷の闘殿 / ガイロスの古巨骨：★9 古巨人の集落,16,%,
+race_amorphous,不定形狩り,種族特効,専用,low,1,1,1,1,ms_core_low,下級魔石原石,1,race:amorphous,討伐・不定形の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_amorphous,不定形狩り,種族特効,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,race:amorphous,討伐・不定形の刻印石,3,2,15000,溶泥の火核×3,,"[[{""id"":""ms_unique_mid_map5_foundry_riol"",""qty"":3}]]",溶泥の火核：★5 廃棄された工廠 / ★5 脈動の外殻,17,%,対象種族の図鑑登録または購入済み生息情報
+race_amorphous,不定形狩り,種族特効,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,race:amorphous,討伐・不定形の刻印石,5,3,100000,クロミルの毒菌核×2,,"[[{""id"":""ms_unique_high_map7_kromil"",""qty"":2}]]",クロミルの毒菌核：★10 菌糸の大迷宮,27,%,対象種族の図鑑登録または購入済み生息情報
+race_beast,獣狩り,種族特効,専用,low,1,1,2,2,ms_core_low,下級魔石原石,1,race:beast,討伐・獣の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_beast,獣狩り,種族特効,専用,mid,2,5,7,7,ms_core_mid,中級魔石原石,3,race:beast,討伐・獣の刻印石,3,2,15000,潮猟の牙×3,,"[[{""id"":""ms_unique_mid_map9_varik"",""qty"":3}]]",潮猟の牙：★7 潮賊の隠れ港,17,%,対象種族の図鑑登録または購入済み生息情報
+race_beast,獣狩り,種族特効,専用,high,3,9,11,11,ms_core_high,上級魔石原石,8,race:beast,討伐・獣の刻印石,5,3,100000,ヴァルガルの原初牙×2,フェルナードの永霜角×1,"[[{""id"":""ms_unique_high_map17_valgar"",""qty"":2}],[{""id"":""ms_unique_high_map17_fernard"",""qty"":1}]]",ヴァルガルの原初牙：★11 万獣の原 / フェルナードの永霜角：★12 永霜の原野,27,%,対象種族の図鑑登録または購入済み生息情報
+race_humanoid,人型狩り,種族特効,専用,low,1,1,1,1,ms_core_low,下級魔石原石,1,race:humanoid,討伐・人型の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_humanoid,人型狩り,種族特効,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,race:humanoid,討伐・人型の刻印石,3,2,15000,ブルクの合金拳×3,,"[[{""id"":""ms_unique_mid_map5_alloy_bruk"",""qty"":3}]]",ブルクの合金拳：★5 合金の貯蔵庫,17,%,対象種族の図鑑登録または購入済み生息情報
+race_humanoid,人型狩り,種族特効,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,race:humanoid,討伐・人型の刻印石,5,3,100000,セイヴァンの武王刃×2,レグヴァの戦将刃×2 OR ガルヴィスの不滅紋×1,"[[{""id"":""ms_unique_high_map10_seivan"",""qty"":2}],[{""id"":""ms_unique_high_map19_regva"",""qty"":2}],[{""id"":""ms_unique_high_map19_galvis"",""qty"":1}]]",セイヴァンの武王刃：★10 裂鏡の剣殿 / レグヴァの戦将刃：★12 四刃の戦砦 / ガルヴィスの不滅紋：★12 不滅兵の陣地,27,%,対象種族の図鑑登録または購入済み生息情報
+race_bird,鳥狩り,種族特効,専用,low,1,1,1,1,ms_core_low,下級魔石原石,1,race:bird,討伐・鳥の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_bird,鳥狩り,種族特効,専用,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,race:bird,討伐・鳥の刻印石,3,2,15000,エリュアの風切羽×3,,"[[{""id"":""ms_unique_mid_map9_elyua"",""qty"":3}]]",エリュアの風切羽：★6 翼群の浮島,17,%,対象種族の図鑑登録または購入済み生息情報
+race_bird,鳥狩り,種族特効,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,race:bird,討伐・鳥の刻印石,5,3,100000,リヴェルの氷冠羽×2,,"[[{""id"":""ms_unique_high_map6_rivel"",""qty"":2}]]",リヴェルの氷冠羽：★9 吹雪の双関,27,%,対象種族の図鑑登録または購入済み生息情報
+race_insect,虫狩り,種族特効,専用,low,1,1,1,1,ms_core_low,下級魔石原石,1,race:insect,討伐・虫の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_insect,虫狩り,種族特効,専用,mid,2,5,7,7,ms_core_mid,中級魔石原石,3,race:insect,討伐・虫の刻印石,3,2,15000,ソルマの菌殻×3,,"[[{""id"":""ms_unique_mid_map7_solma"",""qty"":3}]]",ソルマの菌殻：★7 千蟲の巣窟,17,%,対象種族の図鑑登録または購入済み生息情報
+race_insect,虫狩り,種族特効,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,race:insect,討伐・虫の刻印石,5,3,100000,ヴェルドナの炉心殻×2,アラクノの虚星殻×2,"[[{""id"":""ms_unique_high_map15_verdona"",""qty"":2}],[{""id"":""ms_unique_high_map20_arachno"",""qty"":2}]]",ヴェルドナの炉心殻：★10 紅蓮の錬窯 / アラクノの虚星殻：★12 虚星の深奥,27,%,対象種族の図鑑登録または購入済み生息情報
+race_spirit,精霊狩り,種族特効,専用,low,1,1,2,2,ms_core_low,下級魔石原石,1,race:spirit,討伐・精霊の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_spirit,精霊狩り,種族特効,専用,mid,2,5,7,7,ms_core_mid,中級魔石原石,3,race:spirit,討伐・精霊の刻印石,3,2,15000,シュレイの氷霊晶×3,,"[[{""id"":""ms_unique_mid_map6_shurei"",""qty"":3}]]",シュレイの氷霊晶：★7 霜晶の鉱窟,17,%,対象種族の図鑑登録または購入済み生息情報
+race_spirit,精霊狩り,種族特効,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,race:spirit,討伐・精霊の刻印石,5,3,100000,セイランの吹雪霊晶×2,イグニアの焔章×2 OR グラシアの氷章×2 OR トニアの雷章×2,"[[{""id"":""ms_unique_high_map6_seiran"",""qty"":2}],[{""id"":""ms_unique_high_map14_ignia"",""qty"":2}],[{""id"":""ms_unique_high_map14_glacia"",""qty"":2}],[{""id"":""ms_unique_high_map14_tonia"",""qty"":2}]]",セイランの吹雪霊晶：★9 吹雪の双関 / イグニアの焔章：★9 三環の記録殿 / グラシアの氷章：★9 三環の記録殿 / トニアの雷章：★9 三環の記録殿,27,%,対象種族の図鑑登録または購入済み生息情報
+race_plant,植物狩り,種族特効,専用,low,1,1,1,1,ms_core_low,下級魔石原石,1,race:plant,討伐・植物の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_plant,植物狩り,種族特効,専用,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,race:plant,討伐・植物の刻印石,3,2,15000,ガルディラの血根×3,,"[[{""id"":""ms_unique_mid_map11_galdira"",""qty"":3}]]",ガルディラの血根：★6 血脈の回廊,17,%,対象種族の図鑑登録または購入済み生息情報
+race_plant,植物狩り,種族特効,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,race:plant,討伐・植物の刻印石,5,3,100000,ミコラードの猛菌冠×2,,"[[{""id"":""ms_unique_high_map7_micolard"",""qty"":2}]]",ミコラードの猛菌冠：★10 菌糸の大迷宮,27,%,対象種族の図鑑登録または購入済み生息情報
+race_undead,アンデッド狩り,種族特効,専用,low,1,1,2,2,ms_core_low,下級魔石原石,1,race:undead,討伐・アンデッドの刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_undead,アンデッド狩り,種族特効,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,race:undead,討伐・アンデッドの刻印石,3,2,15000,骨騎士の剣片×3,,"[[{""id"":""ms_unique_mid_m04_007"",""qty"":3}]]",骨騎士の剣片：★5 荊冠の古城,17,%,対象種族の図鑑登録または購入済み生息情報
+race_undead,アンデッド狩り,種族特効,専用,high,3,9,11,11,ms_core_high,上級魔石原石,8,race:undead,討伐・アンデッドの刻印石,5,3,100000,ザルヴァンの黒冠核×2,ドルヴェの墓刃片×2 OR モルグナの骸盾片×2,"[[{""id"":""ms_unique_high_map18_zalvan"",""qty"":2}],[{""id"":""ms_unique_high_map18_dolve"",""qty"":2}],[{""id"":""ms_unique_high_map18_morgna"",""qty"":2}]]",ザルヴァンの黒冠核：★11 亡骸の軍墓 / ドルヴェの墓刃片：★11 亡骸の軍墓 / モルグナの骸盾片：★11 亡骸の軍墓,27,%,対象種族の図鑑登録または購入済み生息情報
+race_golem,ゴーレム狩り,種族特効,専用,low,1,1,1,1,ms_core_low,下級魔石原石,1,race:golem,討伐・ゴーレムの刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_golem,ゴーレム狩り,種族特効,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,race:golem,討伐・ゴーレムの刻印石,3,2,15000,ヴォルクの熔晶核×3,ガルムの石晶盾核×3,"[[{""id"":""ms_unique_mid_map4_melt_volk"",""qty"":3}],[{""id"":""ms_unique_mid_map8_garm"",""qty"":3}]]",ヴォルクの熔晶核：★5 熔晶の洞穴 / ★5 合金の貯蔵庫 / ★6 風蝕の岩門 / ガルムの石晶盾核：★8 塩晶の地層宮,17,%,対象種族の図鑑登録または購入済み生息情報
+race_golem,ゴーレム狩り,種族特効,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,race:golem,討伐・ゴーレムの刻印石,5,3,100000,スピノルの貫穿核×2,,"[[{""id"":""ms_unique_high_map9_spinor"",""qty"":2}]]",スピノルの貫穿核：★10 穿潮の闘殿,27,%,対象種族の図鑑登録または購入済み生息情報
+race_ghost,幽霊狩り,種族特効,専用,low,1,1,2,2,ms_core_low,下級魔石原石,1,race:ghost,討伐・幽霊の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_ghost,幽霊狩り,種族特効,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,race:ghost,討伐・幽霊の刻印石,3,2,15000,嘆きの霊紋×3,,"[[{""id"":""ms_unique_mid_map1_castle_wraith"",""qty"":3}]]",嘆きの霊紋：★5 荊冠の古城,17,%,対象種族の図鑑登録または購入済み生息情報
+race_ghost,幽霊狩り,種族特効,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,race:ghost,討伐・幽霊の刻印石,5,3,100000,ヴァレインの氷刻紋×2,,"[[{""id"":""ms_unique_high_map13_valein"",""qty"":2}]]",ヴァレインの氷刻紋：★9 断時の関門,27,%,対象種族の図鑑登録または購入済み生息情報
+race_giant,巨人狩り,種族特効,専用,low,1,1,1,1,ms_core_low,下級魔石原石,1,race:giant,討伐・巨人の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_giant,巨人狩り,種族特効,専用,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,race:giant,討伐・巨人の刻印石,3,2,15000,トルグの峡岩骨×2,,"[[{""id"":""ms_unique_mid_map12_torg"",""qty"":2}]]",トルグの峡岩骨：★6 風蝕の岩門,17,%,対象種族の図鑑登録または購入済み生息情報
+race_giant,巨人狩り,種族特効,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,race:giant,討伐・巨人の刻印石,5,3,100000,ガイロスの古巨骨×2,,"[[{""id"":""ms_unique_high_map12_gairos"",""qty"":2}]]",ガイロスの古巨骨：★9 古巨人の集落,27,%,対象種族の図鑑登録または購入済み生息情報
+race_aquatic,水棲狩り,種族特効,専用,low,1,1,3,3,ms_core_low,下級魔石原石,1,race:aquatic,討伐・水棲の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_aquatic,水棲狩り,種族特効,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,race:aquatic,討伐・水棲の刻印石,3,2,15000,モレイの毒牙×3,,"[[{""id"":""ms_unique_mid_map3_trench_moray"",""qty"":3}]]",モレイの毒牙：★5 深淵の海溝 / ★5 脈動の外殻,17,%,対象種族の図鑑登録または購入済み生息情報
+race_aquatic,水棲狩り,種族特効,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,race:aquatic,討伐・水棲の刻印石,5,3,100000,アルゴンの渦牙×2 + スピノルの貫穿核×1,,"[[{""id"":""ms_unique_high_map9_argon"",""qty"":2},{""id"":""ms_unique_high_map9_spinor"",""qty"":1}]]",アルゴンの渦牙：★10 穿潮の闘殿 / スピノルの貫穿核：★10 穿潮の闘殿,27,%,対象種族の図鑑登録または購入済み生息情報
+race_demon,悪魔狩り,種族特効,専用,low,1,1,1,1,ms_core_low,下級魔石原石,1,race:demon,討伐・悪魔の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_demon,悪魔狩り,種族特効,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,race:demon,討伐・悪魔の刻印石,3,2,15000,フラムの焔角×2,,"[[{""id"":""ms_unique_mid_eq3_flame_demon"",""qty"":2}]]",フラムの焔角：★5 灼熱の登山道,17,%,対象種族の図鑑登録または購入済み生息情報
+race_demon,悪魔狩り,種族特効,専用,high,3,9,9,12,ms_core_high,上級魔石原石,8,race:demon,討伐・悪魔の刻印石,5,3,100000,ゾルマディアの滅界角×2,ベリガナの焦蝕角×1,"[[{""id"":""ms_unique_high_map18_zolmadia"",""qty"":2}],[{""id"":""ms_unique_high_map15_beligana"",""qty"":1}]]",ゾルマディアの滅界角：★12 終焉の祭殿 / ベリガナの焦蝕角：★9 焦蝕の実験場,27,%,対象種族の図鑑登録または購入済み生息情報
+race_machine,機械狩り,種族特効,専用,low,1,1,2,2,ms_core_low,下級魔石原石,1,race:machine,討伐・機械の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_machine,機械狩り,種族特効,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,race:machine,討伐・機械の刻印石,3,2,15000,ヴォルティスの雷機軸×3,,"[[{""id"":""ms_unique_mid_map5_trans_voltis"",""qty"":3}]]",ヴォルティスの雷機軸：★5 自律機関区 / ★5 地下搬送路 / ★6 中枢昇降塔,17,%,対象種族の図鑑登録または購入済み生息情報
+race_machine,機械狩り,種族特効,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,race:machine,討伐・機械の刻印石,5,3,100000,アクシオンの中枢核×2,,"[[{""id"":""ms_unique_high_map15_axion"",""qty"":2}]]",アクシオンの中枢核：★9 自律兵器工房,27,%,対象種族の図鑑登録または購入済み生息情報
+race_fairy,妖精狩り,種族特効,専用,low,1,1,2,2,ms_core_low,下級魔石原石,1,race:fairy,討伐・妖精の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_fairy,妖精狩り,種族特効,専用,mid,2,5,7,7,ms_core_mid,中級魔石原石,3,race:fairy,討伐・妖精の刻印石,3,2,15000,ミラシェの惑粉×2,,"[[{""id"":""ms_unique_mid_map7_milache"",""qty"":2}]]",ミラシェの惑粉：★7 夢胞子の花園,17,%,対象種族の図鑑登録または購入済み生息情報
+race_fairy,妖精狩り,種族特効,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,race:fairy,討伐・妖精の刻印石,5,3,100000,エルフィーネの光冠×2,,"[[{""id"":""ms_unique_high_map10_elphine"",""qty"":2}]]",エルフィーネの光冠：★9 光鏡の妖精郷,27,%,対象種族の図鑑登録または購入済み生息情報
+race_dragon,竜狩り,種族特効,専用,low,1,1,2,2,ms_core_low,下級魔石原石,1,race:dragon,討伐・竜の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_dragon,竜狩り,種族特効,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,race:dragon,討伐・竜の刻印石,3,2,15000,イグネルの炎竜鱗×3,,"[[{""id"":""ms_unique_mid_map4_flame_ignel"",""qty"":3}]]",イグネルの炎竜鱗：★5 灼熱の登山道,17,%,対象種族の図鑑登録または購入済み生息情報
+race_dragon,竜狩り,種族特効,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,race:dragon,討伐・竜の刻印石,5,3,100000,トネリオの雷竜逆鱗×2,アエリオンの天風逆鱗×2 OR ルミアードの光竜逆鱗×2 OR ノクタリスの闇竜逆鱗×2,"[[{""id"":""ms_unique_high_map13_tonerio"",""qty"":2}],[{""id"":""ms_unique_high_map12_aerion"",""qty"":2}],[{""id"":""ms_unique_high_map14_lumiard"",""qty"":2}],[{""id"":""ms_unique_high_map16_noctalis"",""qty"":2}]]",トネリオの雷竜逆鱗：★9 断時の関門 / アエリオンの天風逆鱗：★10 天風の竜峰 / ルミアードの光竜逆鱗：★9 光文の聖廊 / ノクタリスの闇竜逆鱗：★9 逆影の竜底,27,%,対象種族の図鑑登録または購入済み生息情報
+race_aberration,異形狩り,種族特効,専用,low,1,1,1,1,ms_core_low,下級魔石原石,1,race:aberration,討伐・異形の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_aberration,異形狩り,種族特効,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,race:aberration,討伐・異形の刻印石,3,2,15000,ネブラの暗黒膜×3,,"[[{""id"":""ms_unique_mid_map3_trench_nevra"",""qty"":3}]]",ネブラの暗黒膜：★5 深淵の海溝,17,%,対象種族の図鑑登録または購入済み生息情報
+race_aberration,異形狩り,種族特効,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,race:aberration,討伐・異形の刻印石,5,3,100000,ガルゼアの裏界核×2,オルネシアの虚星核×2 OR ゼノーヴァの異星顎×1,"[[{""id"":""ms_unique_high_map16_galzea"",""qty"":2}],[{""id"":""ms_unique_high_map20_ornesia"",""qty"":2}],[{""id"":""ms_unique_high_map20_xenova"",""qty"":1}]]",ガルゼアの裏界核：★10 地殻の反転門 / オルネシアの虚星核：★12 虚星の深奥 / ゼノーヴァの異星顎：★11 異形の星巣,27,%,対象種族の図鑑登録または購入済み生息情報
+race_divine_beast,神獣狩り,種族特効,専用,low,1,1,3,3,ms_core_low,下級魔石原石,1,race:divine_beast,討伐・神獣の刻印石,1,1,500,なし,,[[]],,8,%,対象種族の図鑑登録または購入済み生息情報
+race_divine_beast,神獣狩り,種族特効,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,race:divine_beast,討伐・神獣の刻印石,3,2,15000,ルミエルの聖羽×2,,"[[{""id"":""ms_unique_mid_map4_cloud_lumiel"",""qty"":2}]]",ルミエルの聖羽：★5 雲上の尾根 / ★5 星降る泉,17,%,対象種族の図鑑登録または購入済み生息情報
+race_divine_beast,神獣狩り,種族特効,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,race:divine_beast,討伐・神獣の刻印石,5,3,100000,エルドリスの禁書晶×2,アレグリアの聖角×1,"[[{""id"":""ms_unique_high_map14_eldris"",""qty"":2}],[{""id"":""ms_unique_high_map17_alegria"",""qty"":1}]]",エルドリスの禁書晶：★10 禁書の深庫 / アレグリアの聖角：★11 神獣の苑,27,%,対象種族の図鑑登録または購入済み生息情報
+proc_poison,毒,状態異常付与,専用,low,1,1,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,7,%,
+proc_poison,毒,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,モレイの毒牙×3,,"[[{""id"":""ms_unique_mid_map3_trench_moray"",""qty"":3}]]",モレイの毒牙：★5 深淵の海溝 / ★5 脈動の外殻,14,%,
+proc_poison,毒,状態異常付与,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,クロミルの毒菌核×2,,"[[{""id"":""ms_unique_high_map7_kromil"",""qty"":2}]]",クロミルの毒菌核：★10 菌糸の大迷宮,23,%,
+proc_burn,火傷,状態異常付与,専用,low,1,1,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,6,%,
+proc_burn,火傷,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,フラムの焔角×2,,"[[{""id"":""ms_unique_mid_eq3_flame_demon"",""qty"":2}]]",フラムの焔角：★5 灼熱の登山道,12,%,
+proc_burn,火傷,状態異常付与,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,イグニアの焔章×2,ベリガナの焦蝕角×1,"[[{""id"":""ms_unique_high_map14_ignia"",""qty"":2}],[{""id"":""ms_unique_high_map15_beligana"",""qty"":1}]]",イグニアの焔章：★9 三環の記録殿 / ベリガナの焦蝕角：★9 焦蝕の実験場,19,%,
+proc_bleed,出血,状態異常付与,専用,low,1,1,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,6,%,
+proc_bleed,出血,状態異常付与,専用,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,ガルディラの血根×3,,"[[{""id"":""ms_unique_mid_map11_galdira"",""qty"":3}]]",ガルディラの血根：★6 血脈の回廊,11,%,
+proc_bleed,出血,状態異常付与,専用,high,3,9,10,11,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,ドルヴェの墓刃片×2,セイヴァンの武王刃×2,"[[{""id"":""ms_unique_high_map18_dolve"",""qty"":2}],[{""id"":""ms_unique_high_map10_seivan"",""qty"":2}]]",ドルヴェの墓刃片：★11 亡骸の軍墓 / セイヴァンの武王刃：★10 裂鏡の剣殿,17,%,
+proc_bind,束縛,状態異常付与,専用,low,1,1,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,6,%,
+proc_bind,束縛,状態異常付与,専用,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,グロスの束筋×3,,"[[{""id"":""ms_unique_mid_map11_gross"",""qty"":3}]]",グロスの束筋：★6 血脈の回廊,11,%,
+proc_bind,束縛,状態異常付与,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,ヴァレインの氷刻紋×2,,"[[{""id"":""ms_unique_high_map13_valein"",""qty"":2}]]",ヴァレインの氷刻紋：★9 断時の関門,17,%,
+proc_blind,暗闇,状態異常付与,専用,low,1,1,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,5,%,
+proc_blind,暗闇,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,ネブラの暗黒膜×3,,"[[{""id"":""ms_unique_mid_map3_trench_nevra"",""qty"":3}]]",ネブラの暗黒膜：★5 深淵の海溝,10,%,
+proc_blind,暗闇,状態異常付与,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,ノクタリスの闇竜逆鱗×2,ゾルマディアの滅界角×2,"[[{""id"":""ms_unique_high_map16_noctalis"",""qty"":2}],[{""id"":""ms_unique_high_map18_zolmadia"",""qty"":2}]]",ノクタリスの闇竜逆鱗：★9 逆影の竜底 / ゾルマディアの滅界角：★12 終焉の祭殿,16,%,
+proc_toxic,猛毒,状態異常付与,専用,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,4,%,
+proc_toxic,猛毒,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,溶泥の火核×3,,"[[{""id"":""ms_unique_mid_map5_foundry_riol"",""qty"":3}]]",溶泥の火核：★5 廃棄された工廠 / ★5 脈動の外殻,8,%,
+proc_toxic,猛毒,状態異常付与,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,ミコラードの猛菌冠×2,,"[[{""id"":""ms_unique_high_map7_micolard"",""qty"":2}]]",ミコラードの猛菌冠：★10 菌糸の大迷宮,12,%,
+proc_weaken,魔力漏出,状態異常付与,専用,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,5,%,
+proc_weaken,魔力漏出,状態異常付与,専用,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,ヴォルドの魔蝕核×3,,"[[{""id"":""ms_unique_mid_map5_core_vohld"",""qty"":3}]]",ヴォルドの魔蝕核：★6 古代都市の心臓,10,%,
+proc_weaken,魔力漏出,状態異常付与,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,ヴィラの漏蝕針×2 + アクシオンの中枢核×1,,"[[{""id"":""ms_unique_high_map15_vila"",""qty"":2},{""id"":""ms_unique_high_map15_axion"",""qty"":1}]]",ヴィラの漏蝕針：★9 焦蝕の実験場 / アクシオンの中枢核：★9 自律兵器工房,16,%,
+proc_fear,恐怖,状態異常付与,専用,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,3,%,
+proc_fear,恐怖,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,嘆きの霊紋×3,,"[[{""id"":""ms_unique_mid_map1_castle_wraith"",""qty"":3}]]",嘆きの霊紋：★5 荊冠の古城,6,%,
+proc_fear,恐怖,状態異常付与,専用,high,3,9,9,12,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,ゾルマディアの滅界角×2,ノクタリスの闇竜逆鱗×2,"[[{""id"":""ms_unique_high_map18_zolmadia"",""qty"":2}],[{""id"":""ms_unique_high_map16_noctalis"",""qty"":2}]]",ゾルマディアの滅界角：★12 終焉の祭殿 / ノクタリスの闇竜逆鱗：★9 逆影の竜底,9,%,
+proc_silence,沈黙,状態異常付与,専用,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,4,%,
+proc_silence,沈黙,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,メルクの黙晶×3,,"[[{""id"":""ms_unique_mid_map3_trench_meruk"",""qty"":3}]]",メルクの黙晶：★5 深淵の海溝,8,%,
+proc_silence,沈黙,状態異常付与,専用,high,3,9,10,12,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,エルムダの終灯晶×2,エルドリスの禁書晶×2,"[[{""id"":""ms_unique_high_map18_elmuda"",""qty"":2}],[{""id"":""ms_unique_high_map14_eldris"",""qty"":2}]]",エルムダの終灯晶：★12 終焉の祭殿 / エルドリスの禁書晶：★10 禁書の深庫,12,%,
+proc_seal,封印,状態異常付与,専用,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,4,%,
+proc_seal,封印,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,シヴラの封印片×2,,"[[{""id"":""ms_unique_mid_map5_seal_shivra"",""qty"":2}]]",シヴラの封印片：★5 封印回廊 / ★6 侵蝕実験棟,8,%,
+proc_seal,封印,状態異常付与,専用,high,3,9,10,10,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,エルドリスの禁書晶×2,,"[[{""id"":""ms_unique_high_map14_eldris"",""qty"":2}]]",エルドリスの禁書晶：★10 禁書の深庫,12,%,
+proc_sleep,睡眠,状態異常付与,専用,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,3,%,
+proc_sleep,睡眠,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,ラティネの夢胞子×2,,"[[{""id"":""ms_unique_mid_map7_ratine"",""qty"":2}]]",ラティネの夢胞子：★5 風胞の広場 / ★7 夢胞子の花園,6,%,
+proc_sleep,睡眠,状態異常付与,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,ヴァレインの氷刻紋×2,,"[[{""id"":""ms_unique_high_map13_valein"",""qty"":2}]]",ヴァレインの氷刻紋：★9 断時の関門,10,%,
+proc_freeze,凍結,状態異常付与,専用,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,3,%,
+proc_freeze,凍結,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,クリュムの冷却核×2,,"[[{""id"":""ms_unique_mid_eq3_coolant_slime"",""qty"":2}]]",クリュムの冷却核：★5 熔晶の洞穴 / ★6 氷鏡の湖,6,%,
+proc_freeze,凍結,状態異常付与,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,セイランの吹雪霊晶×2,グラシアの氷章×2,"[[{""id"":""ms_unique_high_map6_seiran"",""qty"":2}],[{""id"":""ms_unique_high_map14_glacia"",""qty"":2}]]",セイランの吹雪霊晶：★9 吹雪の双関 / グラシアの氷章：★9 三環の記録殿,10,%,
+proc_paralysis,麻痺,状態異常付与,専用,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,3,%,
+proc_paralysis,麻痺,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,ヴォルテンの痺電鱗×2,,"[[{""id"":""ms_unique_mid_map4_ridge_volten"",""qty"":2}]]",ヴォルテンの痺電鱗：★5 雷鳴の稜線,5,%,
+proc_paralysis,麻痺,状態異常付与,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,トネリオの雷竜逆鱗×2,トニアの雷章×2,"[[{""id"":""ms_unique_high_map13_tonerio"",""qty"":2}],[{""id"":""ms_unique_high_map14_tonia"",""qty"":2}]]",トネリオの雷竜逆鱗：★9 断時の関門 / トニアの雷章：★9 三環の記録殿,8,%,
+proc_stun,スタン,状態異常付与,専用,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,3,%,
+proc_stun,スタン,状態異常付与,専用,mid,2,5,7,7,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,トレモの震動歯車×1,,"[[{""id"":""ms_unique_mid_map13_tremo"",""qty"":1}]]",トレモの震動歯車：★7 止刻の回廊,5,%,
+proc_stun,スタン,状態異常付与,専用,high,3,9,9,10,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,ドルガンの武王槌×2,ガイロスの古巨骨×2,"[[{""id"":""ms_unique_high_map6_dorgan"",""qty"":2}],[{""id"":""ms_unique_high_map12_gairos"",""qty"":2}]]",ドルガンの武王槌：★10 砕氷の闘殿 / ガイロスの古巨骨：★9 古巨人の集落,8,%,
+proc_confusion,混乱,状態異常付与,専用,low,1,5,5,5,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,3,%,
+proc_confusion,混乱,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,ミレクの惑影片×3,,"[[{""id"":""ms_unique_mid_map10_mirek"",""qty"":3}]]",ミレクの惑影片：★5 幻影の回廊 / ★7 黒鏡の礼拝堂,5,%,
+proc_confusion,混乱,状態異常付与,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,エルフィーネの光冠×2,,"[[{""id"":""ms_unique_high_map10_elphine"",""qty"":2}]]",エルフィーネの光冠：★9 光鏡の妖精郷,8,%,
+proc_charm,魅了,状態異常付与,専用,low,1,5,5,5,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,1,1,500,なし,,[[]],,2,%,
+proc_charm,魅了,状態異常付与,専用,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,3,2,15000,ルミナの魅鏡片×1,,"[[{""id"":""ms_unique_mid_map10_lumina"",""qty"":1}]]",ルミナの魅鏡片：★5 幻影の回廊,4,%,
+proc_charm,魅了,状態異常付与,専用,high,3,9,9,9,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,5,3,100000,エルフィーネの光冠×2,,"[[{""id"":""ms_unique_high_map10_elphine"",""qty"":2}]]",エルフィーネの光冠：★9 光鏡の妖精郷,7,%,
+pursuit_dot,蝕傷,状態異常戦術,共通,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,2,0,500,なし,,[[]],,5,%,
+pursuit_dot,蝕傷,状態異常戦術,共通,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,4,0,15000,溶泥の火核×3,,"[[{""id"":""ms_unique_mid_map5_foundry_riol"",""qty"":3}]]",溶泥の火核：★5 廃棄された工廠 / ★5 脈動の外殻,11,%,
+pursuit_dot,蝕傷,状態異常戦術,共通,high,3,9,10,10,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,6,0,100000,ミコラードの猛菌冠×2,,"[[{""id"":""ms_unique_high_map7_micolard"",""qty"":2}]]",ミコラードの猛菌冠：★10 菌糸の大迷宮,17,%,
+pursuit_lock,封動,状態異常戦術,共通,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,2,0,500,なし,,[[]],,5,%,
+pursuit_lock,封動,状態異常戦術,共通,mid,2,5,7,7,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,4,0,15000,トレモの震動歯車×1,,"[[{""id"":""ms_unique_mid_map13_tremo"",""qty"":1}]]",トレモの震動歯車：★7 止刻の回廊,11,%,
+pursuit_lock,封動,状態異常戦術,共通,high,3,9,9,9,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,6,0,100000,グラシアの氷章×2,ヴァレインの氷刻紋×2,"[[{""id"":""ms_unique_high_map14_glacia"",""qty"":2}],[{""id"":""ms_unique_high_map13_valein"",""qty"":2}]]",グラシアの氷章：★9 三環の記録殿 / ヴァレインの氷刻紋：★9 断時の関門,17,%,
+pursuit_limit,妨害,状態異常戦術,共通,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,2,0,500,なし,,[[]],,5,%,
+pursuit_limit,妨害,状態異常戦術,共通,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,4,0,15000,シヴラの封印片×2,,"[[{""id"":""ms_unique_mid_map5_seal_shivra"",""qty"":2}]]",シヴラの封印片：★5 封印回廊 / ★6 侵蝕実験棟,11,%,
+pursuit_limit,妨害,状態異常戦術,共通,high,3,9,10,12,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,6,0,100000,エルムダの終灯晶×2,エルドリスの禁書晶×2,"[[{""id"":""ms_unique_high_map18_elmuda"",""qty"":2}],[{""id"":""ms_unique_high_map14_eldris"",""qty"":2}]]",エルムダの終灯晶：★12 終焉の祭殿 / エルドリスの禁書晶：★10 禁書の深庫,17,%,
+pursuit_weak,衰弱,状態異常戦術,共通,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,2,0,500,なし,,[[]],,6,%,
+pursuit_weak,衰弱,状態異常戦術,共通,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,4,0,15000,ヴォルドの魔蝕核×3,,"[[{""id"":""ms_unique_mid_map5_core_vohld"",""qty"":3}]]",ヴォルドの魔蝕核：★6 古代都市の心臓,13,%,
+pursuit_weak,衰弱,状態異常戦術,共通,high,3,9,9,9,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,6,0,100000,ヴィラの漏蝕針×2 + アクシオンの中枢核×1,,"[[{""id"":""ms_unique_high_map15_vila"",""qty"":2},{""id"":""ms_unique_high_map15_axion"",""qty"":1}]]",ヴィラの漏蝕針：★9 焦蝕の実験場 / アクシオンの中枢核：★9 自律兵器工房,20,%,
+status_rate,呪術,状態異常戦術,共通,low,1,1,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,2,0,500,なし,,[[]],,6,%,
+status_rate,呪術,状態異常戦術,共通,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,4,0,15000,呪像の呪紋×2,,"[[{""id"":""ms_unique_mid_cursed_idol"",""qty"":2}]]",呪像の呪紋：★5 荊冠の古城,13,%,
+status_rate,呪術,状態異常戦術,共通,high,3,9,10,10,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,6,0,100000,エルドリスの禁書晶×2,,"[[{""id"":""ms_unique_high_map14_eldris"",""qty"":2}]]",エルドリスの禁書晶：★10 禁書の深庫,21,%,
+dot_power,侵蝕,状態異常戦術,共通,low,1,3,3,3,ms_core_low,下級魔石原石,1,curse,呪縛の刻印石,2,0,500,なし,,[[]],,7,%,
+dot_power,侵蝕,状態異常戦術,共通,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,curse,呪縛の刻印石,4,0,15000,ネブラの暗黒膜×3,,"[[{""id"":""ms_unique_mid_map3_trench_nevra"",""qty"":3}]]",ネブラの暗黒膜：★5 深淵の海溝,15,%,
+dot_power,侵蝕,状態異常戦術,共通,high,3,9,10,10,ms_core_high,上級魔石原石,8,curse,呪縛の刻印石,6,0,100000,クロミルの毒菌核×2,,"[[{""id"":""ms_unique_high_map7_kromil"",""qty"":2}]]",クロミルの毒菌核：★10 菌糸の大迷宮,24,%,
+taunt,誘引,状態異常戦術,共通,low,1,1,1,1,ms_core_low,下級魔石原石,1,guard,守護の刻印石,2,0,500,なし,,[[]],,3,pt,
+taunt,誘引,状態異常戦術,共通,mid,2,5,7,7,ms_core_mid,中級魔石原石,3,guard,守護の刻印石,4,0,15000,ソルマの菌殻×3,,"[[{""id"":""ms_unique_mid_map7_solma"",""qty"":3}]]",ソルマの菌殻：★7 千蟲の巣窟,6,pt,
+taunt,誘引,状態異常戦術,共通,high,3,9,9,11,ms_core_high,上級魔石原石,8,guard,守護の刻印石,6,0,100000,モルグナの骸盾片×2,グラシアの氷章×2,"[[{""id"":""ms_unique_high_map18_morgna"",""qty"":2}],[{""id"":""ms_unique_high_map14_glacia"",""qty"":2}]]",モルグナの骸盾片：★11 亡骸の軍墓 / グラシアの氷章：★9 三環の記録殿,10,pt,
+atk_normal,猛撃,攻撃戦術,共通,low,1,1,1,1,ms_core_low,下級魔石原石,1,warrior,武勇の刻印石,2,0,500,なし,,[[]],,5,%,
+atk_normal,猛撃,攻撃戦術,共通,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,warrior,武勇の刻印石,4,0,15000,ヴォルクの熔晶核×3,ガルムの石晶盾核×3,"[[{""id"":""ms_unique_mid_map4_melt_volk"",""qty"":3}],[{""id"":""ms_unique_mid_map8_garm"",""qty"":3}]]",ヴォルクの熔晶核：★5 熔晶の洞穴 / ★5 合金の貯蔵庫 / ★6 風蝕の岩門 / ガルムの石晶盾核：★8 塩晶の地層宮,11,%,
+atk_normal,猛撃,攻撃戦術,共通,high,3,9,9,10,ms_core_high,上級魔石原石,8,warrior,武勇の刻印石,6,0,100000,ドルガンの武王槌×2,ガイロスの古巨骨×2,"[[{""id"":""ms_unique_high_map6_dorgan"",""qty"":2}],[{""id"":""ms_unique_high_map12_gairos"",""qty"":2}]]",ドルガンの武王槌：★10 砕氷の闘殿 / ガイロスの古巨骨：★9 古巨人の集落,17,%,
+atk_weapon_skill,武技,攻撃戦術,共通,low,1,1,1,1,ms_core_low,下級魔石原石,1,warrior,武勇の刻印石,2,0,500,なし,,[[]],,4,%,
+atk_weapon_skill,武技,攻撃戦術,共通,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,warrior,武勇の刻印石,4,0,15000,ブルクの合金拳×3,,"[[{""id"":""ms_unique_mid_map5_alloy_bruk"",""qty"":3}]]",ブルクの合金拳：★5 合金の貯蔵庫,8,%,
+atk_weapon_skill,武技,攻撃戦術,共通,high,3,9,10,10,ms_core_high,上級魔石原石,8,warrior,武勇の刻印石,6,0,100000,セイヴァンの武王刃×2,ドルヴェの墓刃片×2 OR レグヴァの戦将刃×2,"[[{""id"":""ms_unique_high_map10_seivan"",""qty"":2}],[{""id"":""ms_unique_high_map18_dolve"",""qty"":2}],[{""id"":""ms_unique_high_map19_regva"",""qty"":2}]]",セイヴァンの武王刃：★10 裂鏡の剣殿 / ドルヴェの墓刃片：★11 亡骸の軍墓 / レグヴァの戦将刃：★12 四刃の戦砦,13,%,
+atk_magic,魔術,攻撃戦術,共通,low,1,1,3,3,ms_core_low,下級魔石原石,1,spell,術式の刻印石,2,0,500,なし,,[[]],,3,%,
+atk_magic,魔術,攻撃戦術,共通,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,spell,術式の刻印石,4,0,15000,ドライエンの嵐鱗×3,,"[[{""id"":""ms_unique_mid_map4_sky_draen"",""qty"":3}]]",ドライエンの嵐鱗：★6 天蓋の祭壇,7,%,
+atk_magic,魔術,攻撃戦術,共通,high,3,9,9,9,ms_core_high,上級魔石原石,8,spell,術式の刻印石,6,0,100000,トニアの雷章×2,アクシオンの中枢核×2,"[[{""id"":""ms_unique_high_map14_tonia"",""qty"":2}],[{""id"":""ms_unique_high_map15_axion"",""qty"":2}]]",トニアの雷章：★9 三環の記録殿 / アクシオンの中枢核：★9 自律兵器工房,11,%,
+atk_weak,弱点,攻撃戦術,共通,low,1,3,3,3,ms_core_low,下級魔石原石,1,warrior,武勇の刻印石,2,0,500,なし,,[[]],,5,%,
+atk_weak,弱点,攻撃戦術,共通,mid,2,5,7,7,ms_core_mid,中級魔石原石,3,warrior,武勇の刻印石,4,0,15000,ミラシェの惑粉×2,,"[[{""id"":""ms_unique_mid_map7_milache"",""qty"":2}]]",ミラシェの惑粉：★7 夢胞子の花園,11,%,
+atk_weak,弱点,攻撃戦術,共通,high,3,9,10,10,ms_core_high,上級魔石原石,8,warrior,武勇の刻印石,6,0,100000,ガルゼアの裏界核×2,オルネシアの虚星核×2,"[[{""id"":""ms_unique_high_map16_galzea"",""qty"":2}],[{""id"":""ms_unique_high_map20_ornesia"",""qty"":2}]]",ガルゼアの裏界核：★10 地殻の反転門 / オルネシアの虚星核：★12 虚星の深奥,17,%,
+atk_def_pierce,破甲,攻撃戦術,共通,low,1,3,3,3,ms_core_low,下級魔石原石,1,warrior,武勇の刻印石,2,0,500,なし,,[[]],,5,pt,
+atk_def_pierce,破甲,攻撃戦術,共通,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,warrior,武勇の刻印石,4,0,15000,グロスの束筋×3,,"[[{""id"":""ms_unique_mid_map11_gross"",""qty"":3}]]",グロスの束筋：★6 血脈の回廊,10,pt,
+atk_def_pierce,破甲,攻撃戦術,共通,high,3,9,10,10,ms_core_high,上級魔石原石,8,warrior,武勇の刻印石,6,0,100000,スピノルの貫穿核×2,,"[[{""id"":""ms_unique_high_map9_spinor"",""qty"":2}]]",スピノルの貫穿核：★10 穿潮の闘殿,16,pt,
+atk_res_pierce,破魔,攻撃戦術,共通,low,1,3,3,3,ms_core_low,下級魔石原石,1,spell,術式の刻印石,2,0,500,なし,,[[]],,5,pt,
+atk_res_pierce,破魔,攻撃戦術,共通,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,spell,術式の刻印石,4,0,15000,メルクの黙晶×3,,"[[{""id"":""ms_unique_mid_map3_trench_meruk"",""qty"":3}]]",メルクの黙晶：★5 深淵の海溝,10,pt,
+atk_res_pierce,破魔,攻撃戦術,共通,high,3,9,10,10,ms_core_high,上級魔石原石,8,spell,術式の刻印石,6,0,100000,エルドリスの禁書晶×2,,"[[{""id"":""ms_unique_high_map14_eldris"",""qty"":2}]]",エルドリスの禁書晶：★10 禁書の深庫,16,pt,
+atk_crit,会心,攻撃戦術,共通,low,1,3,3,3,ms_core_low,下級魔石原石,1,warrior,武勇の刻印石,2,0,500,なし,,[[]],,0.08,倍率,
+atk_crit,会心,攻撃戦術,共通,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,warrior,武勇の刻印石,4,0,15000,エリュアの風切羽×3,,"[[{""id"":""ms_unique_mid_map9_elyua"",""qty"":3}]]",エリュアの風切羽：★6 翼群の浮島,0.17,倍率,
+atk_crit,会心,攻撃戦術,共通,high,3,9,10,11,ms_core_high,上級魔石原石,8,warrior,武勇の刻印石,6,0,100000,ドルヴェの墓刃片×2,セイヴァンの武王刃×2 OR レグヴァの戦将刃×2,"[[{""id"":""ms_unique_high_map18_dolve"",""qty"":2}],[{""id"":""ms_unique_high_map10_seivan"",""qty"":2}],[{""id"":""ms_unique_high_map19_regva"",""qty"":2}]]",ドルヴェの墓刃片：★11 亡骸の軍墓 / セイヴァンの武王刃：★10 裂鏡の剣殿 / レグヴァの戦将刃：★12 四刃の戦砦,0.27,倍率,
+support_heal,治癒,回復・支援,共通,low,1,1,1,1,ms_core_low,下級魔石原石,1,bless,祝福の刻印石,2,0,500,なし,,[[]],,5,%,
+support_heal,治癒,回復・支援,共通,mid,2,5,5,6,ms_core_mid,中級魔石原石,3,bless,祝福の刻印石,4,0,15000,アルバルの風癒羽×2,ルミエルの聖羽×2,"[[{""id"":""ms_unique_mid_map9_albar"",""qty"":2}],[{""id"":""ms_unique_mid_map4_cloud_lumiel"",""qty"":2}]]",アルバルの風癒羽：★6 翼群の浮島 / ルミエルの聖羽：★5 雲上の尾根 / ★5 星降る泉,11,%,
+support_heal,治癒,回復・支援,共通,high,3,9,9,9,ms_core_high,上級魔石原石,8,bless,祝福の刻印石,6,0,100000,ティエルの光冠花粉×2 + エルフィーネの光冠×1,イルメラの源樹核×2,"[[{""id"":""ms_unique_high_map10_tiel"",""qty"":2},{""id"":""ms_unique_high_map10_elphine"",""qty"":1}],[{""id"":""ms_unique_high_map17_ilmera"",""qty"":2}]]",ティエルの光冠花粉：★9 光鏡の妖精郷 / エルフィーネの光冠：★9 光鏡の妖精郷 / イルメラの源樹核：★12 生命の根源樹,17,%,
+support_buff,鼓舞,回復・支援,共通,low,1,1,1,1,ms_core_low,下級魔石原石,1,bless,祝福の刻印石,2,0,500,なし,,[[]],,4,%,
+support_buff,鼓舞,回復・支援,共通,mid,2,5,5,5,ms_core_mid,中級魔石原石,3,bless,祝福の刻印石,4,0,15000,ルミナの魅鏡片×1,,"[[{""id"":""ms_unique_mid_map10_lumina"",""qty"":1}]]",ルミナの魅鏡片：★5 幻影の回廊,8,%,
+support_buff,鼓舞,回復・支援,共通,high,3,9,9,9,ms_core_high,上級魔石原石,8,bless,祝福の刻印石,6,0,100000,エルフィーネの光冠×2,,"[[{""id"":""ms_unique_high_map10_elphine"",""qty"":2}]]",エルフィーネの光冠：★9 光鏡の妖精郷,13,%,
+support_shield,守護,回復・支援,共通,low,1,1,1,1,ms_core_low,下級魔石原石,1,guard,守護の刻印石,2,0,500,なし,,[[]],,5,%,
+support_shield,守護,回復・支援,共通,mid,2,5,7,7,ms_core_mid,中級魔石原石,3,guard,守護の刻印石,4,0,15000,ソルマの菌殻×3,,"[[{""id"":""ms_unique_mid_map7_solma"",""qty"":3}]]",ソルマの菌殻：★7 千蟲の巣窟,11,%,
+support_shield,守護,回復・支援,共通,high,3,9,9,12,ms_core_high,上級魔石原石,8,guard,守護の刻印石,6,0,100000,イルメラの源樹核×2,アクシオンの中枢核×2 OR グラシアの氷章×2 OR モルグナの骸盾片×2,"[[{""id"":""ms_unique_high_map17_ilmera"",""qty"":2}],[{""id"":""ms_unique_high_map15_axion"",""qty"":2}],[{""id"":""ms_unique_high_map14_glacia"",""qty"":2}],[{""id"":""ms_unique_high_map18_morgna"",""qty"":2}]]",イルメラの源樹核：★12 生命の根源樹 / アクシオンの中枢核：★9 自律兵器工房 / グラシアの氷章：★9 三環の記録殿 / モルグナの骸盾片：★11 亡骸の軍墓,17,%,
+support_mp,節魔,回復・支援,共通,low,1,1,1,1,ms_core_low,下級魔石原石,1,bless,祝福の刻印石,2,0,500,なし,,[[]],,5,pt,
+support_mp,節魔,回復・支援,共通,mid,2,5,6,6,ms_core_mid,中級魔石原石,3,bless,祝福の刻印石,4,0,15000,ナクセルの回路晶×3,,"[[{""id"":""ms_unique_mid_map5_core_naxel"",""qty"":3}]]",ナクセルの回路晶：★6 古代都市の心臓,10,pt,
+support_mp,節魔,回復・支援,共通,high,3,9,9,9,ms_core_high,上級魔石原石,8,bless,祝福の刻印石,6,0,100000,アクシオンの中枢核×2,トニアの雷章×2,"[[{""id"":""ms_unique_high_map15_axion"",""qty"":2}],[{""id"":""ms_unique_high_map14_tonia"",""qty"":2}]]",アクシオンの中枢核：★9 自律兵器工房 / トニアの雷章：★9 三環の記録殿,16,pt,

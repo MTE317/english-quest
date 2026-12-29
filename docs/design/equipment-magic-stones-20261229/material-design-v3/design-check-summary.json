@@ -1,0 +1,135 @@
+{
+  "materials": 74,
+  "mid": 34,
+  "high": 40,
+  "drop_locations": 86,
+  "regions": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "sites": 59,
+  "effects": 63,
+  "rank_recipes": 189,
+  "item_recipes": 693,
+  "recipe_options": 893,
+  "material_role_counts": {
+    "mid_normal": 28,
+    "mid_strong": 6,
+    "high_midboss": 7,
+    "high_boss": 25,
+    "high_normal": 3,
+    "high_bounty": 5
+  },
+  "scope": {
+    "専用": 126,
+    "共通": 63
+  },
+  "ranks": {
+    "low": 231,
+    "mid": 231,
+    "high": 231
+  },
+  "late": {
+    "low": {
+      "1": 18,
+      "2": 11,
+      "3": 32,
+      "5": 2
+    },
+    "mid": {
+      "5": 41,
+      "6": 13,
+      "7": 9
+    },
+    "high": {
+      "9": 35,
+      "10": 26,
+      "11": 2
+    }
+  },
+  "indexes": {
+    "low": {
+      "primary_material_index": [
+        0,
+        0,
+        0
+      ],
+      "rune_clears_index": [
+        0.57,
+        0.85,
+        1.99
+      ],
+      "concurrent_best_case_index": [
+        1,
+        1,
+        1.99
+      ],
+      "separate_material_and_rune_index": [
+        1,
+        1,
+        1.99
+      ]
+    },
+    "mid": {
+      "primary_material_index": [
+        2.22,
+        4.67,
+        6.67
+      ],
+      "rune_clears_index": [
+        1.58,
+        1.81,
+        5.3
+      ],
+      "concurrent_best_case_index": [
+        3,
+        4.67,
+        6.67
+      ],
+      "separate_material_and_rune_index": [
+        3.88,
+        6.54,
+        10.43
+      ]
+    },
+    "high": {
+      "primary_material_index": [
+        2.86,
+        2.86,
+        7.94
+      ],
+      "rune_clears_index": [
+        2.2,
+        2.75,
+        7.92
+      ],
+      "concurrent_best_case_index": [
+        8,
+        8,
+        8
+      ],
+      "separate_material_and_rune_index": [
+        8,
+        8,
+        11.26
+      ]
+    }
+  }
+}
