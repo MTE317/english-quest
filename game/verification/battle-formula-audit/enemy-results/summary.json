@@ -1,0 +1,136 @@
+{
+  "baseCommit": "0dd5835dd67ca409977f7208fdbe636a65068643",
+  "phaseACommit": "fb79a86330992cd1e9ff7eb74cd3d82a9de81814",
+  "candidateScope": "answer-gate, interrupted charge, enemy highestAttack support selector only",
+  "matchedRaw": true,
+  "sha256": [
+    "0a7ce7feeb91848c458078b7f81d564617c8d8bd79f4603fbe6af554fe743fcc",
+    "0a7ce7feeb91848c458078b7f81d564617c8d8bd79f4603fbe6af554fe743fcc"
+  ],
+  "totalQuestions": 15968,
+  "totalEnemyActions": 4848,
+  "summary": {
+    "type": "summary",
+    "catalogIds": 698,
+    "sourceCoverage": 698,
+    "formations": 452,
+    "desired": 698,
+    "tested": 698,
+    "activeWithAnnouncedAction": 698,
+    "withoutAction": [],
+    "failed": 0,
+    "declaredNames": 2051,
+    "declaredObserved": 1738,
+    "observedNames": 1839,
+    "scope": "fixed public equipment +3 test fixtures, guard-only 6-round cap, legal source formations, not natural acquisition/difficulty/all conditions coverage"
+  },
+  "byStar": {
+    "1": {
+      "formations": 24,
+      "questions": 852,
+      "enemyActions": 375,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 42
+    },
+    "2": {
+      "formations": 20,
+      "questions": 708,
+      "enemyActions": 222,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 31
+    },
+    "3": {
+      "formations": 34,
+      "questions": 1186,
+      "enemyActions": 428,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 50
+    },
+    "4": {
+      "formations": 41,
+      "questions": 1454,
+      "enemyActions": 442,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 61
+    },
+    "5": {
+      "formations": 48,
+      "questions": 1714,
+      "enemyActions": 579,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 75
+    },
+    "6": {
+      "formations": 37,
+      "questions": 1292,
+      "enemyActions": 406,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 59
+    },
+    "7": {
+      "formations": 47,
+      "questions": 1642,
+      "enemyActions": 466,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 72
+    },
+    "8": {
+      "formations": 46,
+      "questions": 1628,
+      "enemyActions": 450,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 72
+    },
+    "9": {
+      "formations": 38,
+      "questions": 1345,
+      "enemyActions": 384,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 62
+    },
+    "10": {
+      "formations": 46,
+      "questions": 1639,
+      "enemyActions": 390,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 63
+    },
+    "11": {
+      "formations": 31,
+      "questions": 1084,
+      "enemyActions": 328,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 53
+    },
+    "12": {
+      "formations": 40,
+      "questions": 1424,
+      "enemyActions": 378,
+      "blocked": 0,
+      "errors": 0,
+      "ids": 60
+    }
+  },
+  "authoredProfiles": {
+    "activeIds": 698,
+    "version2": 686,
+    "rare": 12,
+    "attackChargeDefinitions": 1929,
+    "physicalFlagNonPhysicalElement": 374,
+    "magicFlagPhysicalElement": 14,
+    "noneElement": 146,
+    "multiElement": 0,
+    "missingElement": 0
+  }
+}

@@ -17,7 +17,7 @@ export function advanceRedesignPhase(enemy) {
   enemy.redesignPhase=phase;
   return true;
 }
-export function redesignChoices(data,game,b,index,eligible,maxHp) {
+export function redesignChoices(data,game,b,index,eligible,maxHp,enemyAttackValue=u=>Math.max(u.str,u.mag)) {
   const enemy=b.enemies[index], friends=b.enemies.flatMap((u,i)=>i!==index&&active(u)?[i]:[]);
   const allyRatio=i=>game.party[i].hp/maxHp(data,game.party[i]), enemyRatio=i=>b.enemies[i].hp/b.enemies[i].maxHp;
   const clock=b.redesignPlayerActions??0;
@@ -45,7 +45,9 @@ export function redesignChoices(data,game,b,index,eligible,maxHp) {
           &&(skill.kind!=='heal'||!Object.keys(u.statuses??{}).some(id=>data.statusEffects.get(id)?.kind==='noheal'))
           &&(skill.kind!=='cover'||!b.enemies.some(x=>x.redesignCover?.target===i&&active(x)));
       });
-      targets.sort((a,c)=>enemyRatio(a)-enemyRatio(c)||a-c);
+      if(skill.selector==='highestAttack')
+        targets.sort((a,c)=>enemyAttackValue(b.enemies[c])-enemyAttackValue(b.enemies[a])||a-c);
+      else targets.sort((a,c)=>enemyRatio(a)-enemyRatio(c)||a-c);
       return targets.length?[{skill,friend:targets[0]}]:[];
     }
     let targets=eligible.filter(i=>{

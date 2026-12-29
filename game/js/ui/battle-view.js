@@ -4,6 +4,7 @@ import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
 import { readCombatFormula } from '../combat-formula.js';
 import { itemIcon } from './item-icons.js?v=material-detail-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
+import { usesSkillRefresh } from '../skill-refresh.js';
 import { skillCuresPetrify } from '../skill-cure-targets.js';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
 import { battleEnemyArt, prepareEntranceEnemyArt } from './enemy-sprite.js?v=battle-entrance-art-1';
@@ -263,9 +264,25 @@ export function allyEffectEntries(data, game, battle, index) {
   if(member.hp>0 && ally.seeds?.length)ongoing.push(entry(`種：${ally.seeds.map(s=>`成長${s.growth}/3・残り${s.remaining}行動`).join('／')}`));
   if(member.hp>0 && ally.beast)ongoing.push(entry(`獣化${duration(ally.beast.remaining)}`));
   if(member.hp>0 && ally.forecasts?.length)ongoing.push(entry(`予兆：${ally.forecasts.map(f=>`${f.name} 残り${f.remaining}行動`).join('／')}`));
-  if(member.hp>0 && member.job==='sage')ongoing.push(entry(`術式記憶：${ally.sageMemory?`${data.elements.get(ally.sageMemory.element)?.name??ally.sageMemory.element}・Lv${ally.sageMemory.level}`:'なし'}`));
-  if(member.hp>0 && member.job==='saint')ongoing.push(entry(`奇跡 ${ally.saintMiracles??0}/3`));
-  if(member.hp>0 && member.job==='overlord')ongoing.push(entry(`覇気 ${ally.overlordHaki??0}/3`));
+  // The refreshed legendary jobs no longer read the historical miracle/haki
+  // resources or the old elemental memory object. Show the actual V2 state,
+  // including when the relevant skill has been inherited by another job.
+  const refreshedSovereign=usesSkillRefresh(data,member)&&member.skillRefreshVersion>=15;
+  if(member.hp>0 && refreshedSovereign) {
+    const equipped=[...(member.loadout?.actions??[]),...(member.loadout?.passives??[]),...(Array.isArray(member.loadout?.ultimate)?member.loadout.ultimate:[])];
+    const hasHistory=member.job==='sage'||equipped.some(id=>{
+      const r=data.skills.get(id)?.effect?.rules;
+      return r?.sovereign?.combine||r?.sovereign?.alternating||r?.sovereign_passive?.historyResist||r?.sovereign_passive?.alternating||r?.sovereign_passive?.paidMpRefund;
+    });
+    if(hasHistory)ongoing.push(entry(`直前の自発攻撃魔法：${ally.sovereignLastMagic?.map(id=>data.elements.get(id)?.name??id).join('・')||'なし'}`));
+    if(ally.sovereignNextElement)special.push(entry(`術式転換：次の攻撃魔法を${data.elements.get(ally.sovereignNextElement)?.name??ally.sovereignNextElement}属性に変更`));
+    if(member.job==='overlord'||equipped.includes('V2-overlord-A09'))
+      ongoing.push(entry(`味方の攻撃回数 ${ally.sovereignFormation??0}/5`));
+  } else {
+    if(member.hp>0 && member.job==='sage')ongoing.push(entry(`術式記憶：${ally.sageMemory?`${data.elements.get(ally.sageMemory.element)?.name??ally.sageMemory.element}・Lv${ally.sageMemory.level}`:'なし'}`));
+    if(member.hp>0 && member.job==='saint')ongoing.push(entry(`奇跡 ${ally.saintMiracles??0}/3`));
+    if(member.hp>0 && member.job==='overlord')ongoing.push(entry(`覇気 ${ally.overlordHaki??0}/3`));
+  }
   if(member.hp>0 && ally.sageWard)ongoing.push(entry(`術式の防護：${data.elements.get(ally.sageWard.element)?.name??ally.sageWard.element}${duration(ally.sageWard.remaining)}`));
   if(member.hp>0 && ally.saintWard)ongoing.push(entry(`命の護符${duration(ally.saintWard.remaining)}`));
   if(member.hp>0 && ally.overlordMarch)ongoing.push(entry(`進軍の支援：残り${ally.overlordMarch.uses}回${duration(ally.overlordMarch.remaining)}`));
