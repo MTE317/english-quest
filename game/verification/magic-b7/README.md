@@ -38,7 +38,7 @@ python $dir/bundle.py raw-output-directory results-directory
 希少素材の外れ値追試は SITE で開発者用の対象地点IDを指定し、SAMPLES=100 FIRSTS=repeat SALT=98271 で独立周回を精算した。既存の全地点精算ファイルへ追加して、NEW=1 ONLY_TARGET=1 TARGET_ITEM=（対象品ID） TARGET_STUDIES=50 TARGET_LIMIT=80 で該当1レシピだけ再推計。全18品の比較に混ぜない。
 
 自然進行の長期継続：MAX_TRIPS=300 MAX_BATTLES=1800 に変更し、同一CHECKPOINT、同じシード・条件で続行。途中の完全行を保存し、summaryがない場合は作業中又は中断のため完了とみなさない。native-progress.csv ではなく natural-progress.csv に★別訪問・未訪問を記録する。
-並行の装備推薦刷新（#999）について：b56e1889の自然進行ハーネスはこの測定コミットの推薦処理に従う。#999の別版推薦を適用した場合の装備選択・自然成長は別の方策となり、本結果でそのまま保証しない。固定装備・固定スキル・固定シードの単戦比較では推薦結果を旧fixtureとして凍結しているため、戦闘式の比較と自然進行への影響を分けている。
+並行の装備推薦刷新（#999）について：b56e1889の character.equipRecommended は新 recommendAutoLoadout に固定装備推薦を委譲しており、B5で個人Lv容量に対応していることをコード上で確認。自然進行ハーネスはこの測定コミットの実推薦処理に従う。固定装備・固定スキル・固定シードの単戦比較では推薦結果を旧fixtureとして凍結し、戦闘式の比較と自然進行における推薦の影響を分けている。
 
 ### 自然進行の検証方法バグと明示的な方策分岐
 

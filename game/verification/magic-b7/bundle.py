@@ -4,7 +4,7 @@ import json,gzip,sys,subprocess
 from pathlib import Path
 src=Path(sys.argv[1]);dst=Path(sys.argv[2]);dst.mkdir(parents=True,exist_ok=True)
 counts={}
-names=['old-settle-b264','old-rng-settle','new-settle','final-settle','rng-0','rng-1','old-economy','new-economy','final-economy','old-battle','old-battle-upper','new-battle-low','new-battle-mid','final-battle-low','final-battle-mid','final-battle-upper','final-battle-12','frozen-all-fixtures','old-natural-100','new-natural-100','final-natural-100','final-natural-long','new-effects-reference','new-effects-3slot','final-effects-reference','final-effects-3slot','final-lowstar-decay','final-rare-route','final-rare-target','earned-boss-final','capped-diagnosis','repaired-diagnosis','fresh-repaired','repaired-natural']
+names=['old-settle-b264','old-rng-settle','new-settle','final-settle','rng-0','rng-1','old-economy','new-economy','final-economy','old-battle','old-battle-upper','new-battle-low','new-battle-mid','final-battle-low','final-battle-mid','final-battle-upper','final-battle-12','frozen-all-fixtures','old-natural-100','new-natural-100','final-natural-100','final-natural-long','new-effects-reference','new-effects-3slot','final-effects-reference','final-effects-3slot','final-lowstar-decay','final-rare-route','final-rare-target','earned-boss-final','capped-diagnosis','repaired-diagnosis','fresh-repaired','repaired-natural','repaired-mid-diagnosis','180-natural-diagnosis','180-earned-boss','180-earned-route','final-long-diagnosis']
 for n in names:
  f=src/(n+'.jsonl')
  if not f.exists():continue
@@ -16,7 +16,7 @@ for n in names:
    if i!=len(lines)-1:raise
  counts[n]=len(rows)
  (dst/(n+'.jsonl.gz')).write_bytes(gzip.compress(('\n'.join(rows)+'\n').encode(),mtime=0))
-for n in ['old-natural-100','new-natural-100','final-natural-100','earned-boss','capped-final','repaired-natural','fresh-repaired']:
+for n in ['old-natural-100','new-natural-100','final-natural-100','earned-boss','capped-final','repaired-natural','fresh-repaired','repaired-mid','180-natural','final-long']:
  f=src/(n+'.checkpoint.json')
  if f.exists():(dst/(n+'.checkpoint.json.gz')).write_bytes(gzip.compress(f.read_bytes(),mtime=0))
 f=src/'earned-boss-checkpoint.json'

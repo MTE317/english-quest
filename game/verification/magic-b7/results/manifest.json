@@ -34,8 +34,13 @@
     "earned-boss-final": 13,
     "capped-diagnosis": 1,
     "repaired-diagnosis": 1,
-    "fresh-repaired": 34,
-    "repaired-natural": 13
+    "fresh-repaired": 41,
+    "repaired-natural": 182,
+    "repaired-mid-diagnosis": 1,
+    "180-natural-diagnosis": 1,
+    "180-earned-boss": 13,
+    "180-earned-route": 9,
+    "final-long-diagnosis": 1
   },
   "note": "All saved data from synthetic or fresh simulation states. No user save. Post-shim later UI/allowlist changes excluded from these measured engine versions."
 }
