@@ -24,7 +24,7 @@ const saveKey = 'englishQuest.save.v5';
         const {loadGameData} = await import('./js/gamedata.js?v=step7-load-1');
         const {GameSession} = await import('./js/save.js');
         const {createNewGame, defaultPartySpecs} = await import('./js/game-state.js');
-        const data = await loadGameData();
+        const data = await loadGameData({fixedEquipmentPublicRelease:true});
         const game = createNewGame(data, defaultPartySpecs(data));
         game.party.forEach((member, i) => { member.lv = levels[i]; });
         if (!new GameSession().startNew(game)) throw Error('fixture save failed');

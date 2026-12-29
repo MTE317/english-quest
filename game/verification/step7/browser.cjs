@@ -15,7 +15,7 @@ const saveKey='englishQuest.save.v5',learningKey='englishQuest.learning.v2';
       const {GameSession}=await import('./js/save.js');
       const {createNewGame,defaultPartySpecs}=await import('./js/game-state.js');
       const {startRun,startNextBattle}=await import('./js/dungeon.js');
-      const data=await loadGameData(),s=new GameSession();
+      const data=await loadGameData({fixedEquipmentPublicRelease:true}),s=new GameSession();
       assertSession(s.startNew(createNewGame(data,defaultPartySpecs(data))));
       startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',seed:48312,quizState:{}});
       startNextBattle(data,s);

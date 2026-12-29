@@ -563,8 +563,9 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWor
 
 const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false, includeFixedEquipmentCatalog = false } = {}) {
-  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures, includeFixedEquipmentCatalog]);
+export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false, includeFixedEquipmentCatalog = false, fixedEquipmentPublicRelease = false } = {}) {
+  if (fixedEquipmentPublicRelease) includeFixedEquipmentCatalog = true;
+  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures, includeFixedEquipmentCatalog, fixedEquipmentPublicRelease]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
       // 公開版は★1〜7の個別表と★8〜12の統合表。旧試遊は指定した範囲だけ読む。
@@ -683,6 +684,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         const {rollFixedEquipmentDrops} = await import('./fixed-equipment-drops.js?v=fixed-equipment-v1');
         const {buildFixedHpMpTable} = await import('./fixed-equipment-combat.js?v=fixed-equipment-combat-v1');
         data.fixedEquipmentCatalog = await loadFixedEquipmentCatalog();
+        data.fixedEquipmentPublicRelease = fixedEquipmentPublicRelease;
         // Staged loader only. Definitions are required for saved rewards and
         // material display; the public loader retains the existing economy.
         const {FIXED_CONTROL_MATERIALS}=await import('./fixed-equipment-acquisition.js');

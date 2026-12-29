@@ -1,6 +1,6 @@
-import { loadGameData } from '../gamedata.js?v=perf-step8-1';
+import { loadGameData } from '../gamedata.js?v=fixed-release-1';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=perf-step8-1';
+import { normalizeSessionGame } from '../game-state.js?v=fixed-release-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { DEBUG_ACTIONS, applyTownDebugAction, debugMaterialIds } from '../town-debug-actions.js?v=perf-step8-1';
 
@@ -47,7 +47,7 @@ function draw() {
 (async () => {
   try {
     if (session.loadStatus === 'ok' && !session.readOnly && !session.inDungeon && session.game?.party?.length) {
-      data = await loadGameData();
+      data = await loadGameData({fixedEquipmentPublicRelease:true});
       normalizeSessionGame(data,session);
     }
     draw();

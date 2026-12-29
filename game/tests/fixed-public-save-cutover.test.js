@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
+import {createNewGame, defaultPartySpecs, normalizeSessionGame} from '../js/game-state.js';
+import {fixedEquipmentRun} from '../js/fixed-equipment-acquisition.js';
+import {GameSession} from '../js/save.js';
+import {MemoryStorage} from './helpers.js';
+import {SAVE_KEY} from '../js/save-format.js';
+import {LEARNING_KEY} from '../js/storage.js';
+import {startRun,startNextBattle} from '../js/dungeon.js';
+const legacy=await loadLiveData();
+const data=await loadLiveData({fixedEquipmentPublicRelease:true});
+const initial=()=>createNewGame(data,defaultPartySpecs(data));
+
+test('新公開装備の初期化は全基本職を固定装備+0だけで開始する',()=>{
+  assert.equal(data.fixedEquipmentPublicRelease,true);
+  assert.equal(legacy.fixedEquipmentPublicRelease,undefined);
+  const jobs=data.jobs.filter(j=>j.tier==='base');
+  assert.equal(jobs.length,8);
+  for(const job of jobs){
+    const party=defaultPartySpecs(data).map(x=>({...x,job:job.id}));
+    const g=createNewGame(data,party);
+    assert.ok(fixedEquipmentRun(g));
+    assert.deepEqual(g.storage.gear,[]);
+    const gear=g.party.flatMap(m=>Object.values(m.equip).filter(Boolean));
+    assert.ok(gear.every(x=>x.quality===0&&data.fixedEquipmentCatalog.get(x.id)));
+    assert.equal(new Set(gear.map(x=>x.uid)).size,gear.length);
+    assert.ok(g.party.every(m=>m.lv===1&&Number.isFinite(m.hp)&&m.hp>0&&Number.isFinite(m.mp)));
+  }
+  assert.throws(()=>createNewGame(data,defaultPartySpecs(data),{fixedEquipment:false}),/初期化/);
+});
+
+test('旧装備v5セーブは自動変更せず、明示初期化後も学習記録を保持する',()=>{
+  const store=new MemoryStorage(),s=new GameSession({storage:store});
+  const learning=JSON.stringify({v:2,words:{one:[1,2,3,4,1,0,1,1,1]}});
+  const journal={version:1,entries:[{id:1,date:'2026-12-29',category:'other',minutes:30}],ticketRanks:[],draws:[],nextId:2};
+  const chants={records:{x:{s:2}},daily:{}};
+  store.setItem(LEARNING_KEY,learning);
+  assert.ok(s.startNew({...createNewGame(legacy,defaultPartySpecs(legacy)),studyJournal:journal,chants}));
+  const raw=store.getItem(SAVE_KEY), before=structuredClone(s.state);
+  assert.throws(()=>normalizeSessionGame(data,s),/初期化/);
+  assert.equal(s.save(),false);assert.deepEqual(s.state,before);assert.equal(store.getItem(SAVE_KEY),raw);
+  assert.ok(s.deleteSave());
+  const next=new GameSession({storage:store});assert.ok(next.startNew(initial()));
+  const reopened=new GameSession({storage:store});normalizeSessionGame(data,reopened);
+  assert.ok(fixedEquipmentRun(reopened.game));assert.deepEqual(reopened.game.studyJournal,journal);assert.deepEqual(reopened.game.chants,chants);assert.equal(store.getItem(LEARNING_KEY),learning);
+});
+
+test('固定装備の公開遠征は同一保存チェックポイントから再開される',()=>{
+  const store=new MemoryStorage(),s=new GameSession({storage:store});assert.ok(s.startNew(initial()));
+  startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',seed:117});startNextBattle(data,s);
+  assert.ok(fixedEquipmentRun(s.run));assert.ok(fixedEquipmentRun(s.run.snapshot));assert.ok(s.save());
+  const restored=new GameSession({storage:store});normalizeSessionGame(data,restored);
+  assert.deepEqual(restored.run.battle,s.run.battle);assert.deepEqual(restored.game.party,s.game.party);
+});
+
+// Preview recipes/master are complete only after the approved B5.5 integration.
+test('新素材142種の開発用取得に旧強化・刻印石を混ぜない',async()=>{
+  const {debugMaterialIds,applyTownDebugAction}=await import('../js/town-debug-actions.js');
+  assert.equal(data.materials.size,142);assert.ok(data.magicStoneRecipesV1.complete);
+  const normal=debugMaterialIds(data,'normal'),rare=debugMaterialIds(data,'rare');
+  assert.equal(normal.length,42);assert.equal(rare.length,100);assert.equal(new Set([...normal,...rare]).size,142);
+  const storage=new MemoryStorage(),s=new GameSession({storage});assert.ok(s.startNew(initial()));
+  applyTownDebugAction(data,s,'materials');applyTownDebugAction(data,s,'rare');
+  const r=new GameSession({storage});normalizeSessionGame(data,r);
+  assert.ok(normal.every(id=>r.game.storage.materials[id]===100));assert.ok(rare.every(id=>r.game.storage.materials[id]===10));
+});
+
+test('不正な固定装備UID・旧付与・未登録素材は原本を変更せず拒否する',()=>{
+  for(const mutate of [
+    g=>g.storage.gear.push(structuredClone(g.party[0].equip.weapon)),
+    g=>{g.party[0].equip.weapon.affixes={STR:99};},
+    g=>{g.storage.materials.imprint_stone_warrior_low=1;},
+    g=>{delete g.magicStoneV1;}
+  ]){
+    const storage=new MemoryStorage(),s=new GameSession({storage});const g=initial();mutate(g);assert.ok(s.startNew(g));
+    const raw=storage.getItem(SAVE_KEY);assert.throws(()=>normalizeSessionGame(data,s),/不正|混在|初期化/);assert.equal(s.save(),false);assert.equal(storage.getItem(SAVE_KEY),raw);
+  }
+});

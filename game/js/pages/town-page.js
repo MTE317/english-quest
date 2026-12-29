@@ -10,9 +10,9 @@ import { availableAp } from '../ap.js?v=step9-save-1';
 import { baseStat, STAT_LABEL } from '../character.js?v=perf-step8-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=perf-step8-1';
+import { loadGameData } from '../gamedata.js?v=fixed-release-1';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=perf-step8-1';
+import { normalizeSessionGame } from '../game-state.js?v=fixed-release-1';
 import { seededRng } from '../dungeon.js?v=perf-step8-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, skillWeaponBlock } from '../growth.js?v=perf-step8-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
@@ -346,7 +346,7 @@ function draw() {
 
 async function refresh() {
   if (blockedSaveMessage(session) || (!session.game && !session.run)) { draw(); return; }
-  data ??= await loadGameData({includeFixedEquipmentCatalog:fixedEquipmentRun(session.game)});
+  data ??= await loadGameData({fixedEquipmentPublicRelease:true});
   if (session.game && !session.readOnly) {
     normalizeSessionGame(data, session);
     if (session.inDungeon || session.store.isCurrent()) session.save();

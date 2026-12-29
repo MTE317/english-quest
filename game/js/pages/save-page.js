@@ -1,11 +1,11 @@
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { canResumePublicRun } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { normalizeGame } from '../game-state.js?v=perf-step8-1';
+import { normalizeGame } from '../game-state.js?v=fixed-release-1';
 // セーブの確認と通常画面への移動。仮戦闘・仮の報酬付与は廃止。
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
 import { LearningStore } from '../storage.js?v=step9-debug-cleanup-1';
-import { loadGameData } from '../gamedata.js?v=perf-step8-1';
+import { loadGameData } from '../gamedata.js?v=fixed-release-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 
 const view = document.getElementById('view');
@@ -82,7 +82,7 @@ function draw() {
   try {
     if (showBlockedSave(view, session, {management:true})) return;
     if (!session.game && !session.run) { draw(); return; }
-    data = await loadGameData();
+    data = await loadGameData({fixedEquipmentPublicRelease:true});
     // 廃止・無効遠征は確認するだけで書き換えない。削除は明示操作で保存する。
     const run = session.run;
     if (session.game && !session.readOnly && (!run || canResumePublicRun(run))) {

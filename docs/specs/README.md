@@ -1,5 +1,7 @@
 # English Quest 現行仕様索引
 
+2026-12-29の装備・魔石の現行仕様：[固定装備・魔石の公開仕様](fixed-equipment-magic-stone-release.md)。旧装備強化、旧刻印、旧エンチャントは履歴。
+
 現行仕様の要約と今回の整理範囲は [現行リリース仕様](current-release.md)（V4の装備厳選・冒険追加効果への切替、STEP9とSTEP1〜7の公開処理整理・総合確認を含む）を参照。現在の取得方式は[戦闘報酬](drop-rewards.md)、神殿の無料転職・町の費用は[町と職](town-facilities-11.md)を正本とする。[旧セーブ処理の棚卸し](current-rules-save-audit.md)と[2026-12-08の記録](../verification/current-spec-audit-20261208.md)は時点付きの履歴。
 
 ## 現行仕様

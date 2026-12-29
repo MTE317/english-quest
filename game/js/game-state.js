@@ -21,7 +21,7 @@ import { migrateRecipeProgress } from './recipe-unlocks.js?v=gear12-1';
 import { normalizeAp } from './ap.js?v=step9-save-1';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
-import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=perf-step8-1';
+import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand, gearDef } from './character.js?v=perf-step8-1';
 import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=perf-step8-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=town-recovery-1';
@@ -52,7 +52,7 @@ export function defaultPartySpecs(data) {
  * @param options partySize は過去の比較用編成を読み込む場合だけ明示する。画面は常に PARTY_SIZE を使う。
  * 最初のお金と日付は data にまだないので、balance.json の new_game があればそれを使う（docs/requests.md で依頼中）
  */
-export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE, fixedEquipment = false } = {}) {
+export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE, fixedEquipment = data.fixedEquipmentPublicRelease === true } = {}) {
   if (!Array.isArray(partySpecs) || partySpecs.length !== partySize) throw new Error(`パーティーは${partySize}人`);
   if (arenaJobsActive(data) && partySpecs.some(s=>data.jobsById.get(s.job)?.tier!=='base')) throw Error('初期ジョブのみ選択できます。');
   const start = data.balance.new_game ?? {};
@@ -92,10 +92,13 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE, fixedE
     if (!data.currentSkillCatalogOnly) game.jobMasterVersion = JOB_MASTER_VERSION;
     game.notices = ['初期装備を身につけています。技能画面でAPを使って技能を修得し、装備を新しくしたいときは鍛冶を利用しましょう。'];
   }
-  issueStartingEquipment(data, game);
   if (data.currentBattleOnly) initializeCurrentBattleRules(game);
-  const prepared=normalizeGame(data, game, null, { expandParty: partySize === PARTY_SIZE });
-  return fixedEquipment?issueFixedStartingEquipment(data,prepared):prepared;
+  if (fixedEquipment) {
+    issueFixedStartingEquipment(data, game);
+  } else {
+    issueStartingEquipment(data, game);
+  }
+  return normalizeGame(data, game, null, { expandParty: partySize === PARTY_SIZE });
 }
 
 /**
@@ -150,7 +153,20 @@ function assertCurrentBattleRules(game, run) {
 }
 
 function assertGameProgress(data, game, run) {
-  if(fixedEquipmentRun(game)){assertFixedParty(data,game,run);if(run?.snapshot)assertFixedParty(data,run.snapshot);}
+  if (data.fixedEquipmentPublicRelease && !fixedEquipmentRun(game))
+    throw Error('新しい装備・魔石の仕様に対応していません。セーブ管理からゲーム進行を初期化してください（学習記録は保持されます）。');
+  if(fixedEquipmentRun(game)){
+    assertFixedParty(data,game,run);if(run?.snapshot)assertFixedParty(data,run.snapshot);
+    if(data.fixedEquipmentPublicRelease) {
+      for(const state of [game,run?.snapshot].filter(Boolean)){
+        if(!state.magicStoneV1||!Number.isSafeInteger(state.nextUid)||state.nextUid<1)throw Error('新装備・魔石の保存形式が不正です。');
+        const gear=[...state.party.flatMap(m=>Object.values(m.equip??{})),...(state.storage?.gear??[]),...(state===game?run?.backpack?.gear??[]:[])].filter(Boolean);
+        if(gear.some(g=>!Number.isSafeInteger(g.uid)||g.uid<1||g.uid>=state.nextUid||['enh','rarity','affixes','innateAffixes'].some(key=>Object.hasOwn(g,key)))||new Set(gear.map(g=>g.uid)).size!==gear.length)throw Error('新装備の識別子または旧装備の保存項目が不正です。');
+        for(const stock of [state.storage?.materials,...(state===game?[run?.backpack?.materials]:[])].filter(Boolean))
+          if(Object.entries(stock).some(([id,n])=>!data.materials.has(id)||!Number.isSafeInteger(n)||n<0))throw Error('新素材の保存情報が不正です。');
+      }
+    }
+  }
   else if(fixedEquipmentRun(run))throw Error('新旧遠征の混在はできません。');
   assertCurrentWorldProgress(data, game, run);
   if (data.currentSkillCatalogOnly) {
@@ -367,8 +383,8 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
       game.notices.push(`${member.name}のサブ装備を所持品に戻しました。新しい持ち方では併用できません。`);
       continue;
     }
-    if (reconcileOffhand(data, game, member) && data.equipment.get(sub.id)?.slot === 'weapon') {
-      game.notices.push(`${member.name}のサブ武器「${data.equipment.get(sub.id).name}」を所持品に戻しました。二刀流には対応パッシブの習得とセットが必要です。`);
+    if (reconcileOffhand(data, game, member) && sub && gearDef(data, sub)?.slot === 'weapon') {
+      game.notices.push(`${member.name}のサブ武器「${gearDef(data, sub).name}」を所持品に戻しました。二刀流には対応パッシブの習得とセットが必要です。`);
     }
   }
   // 入場時の写しも返還済みにし、全滅で旧能力が復活したり二重返還されたりしないようにする。
