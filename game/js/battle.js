@@ -3216,7 +3216,7 @@ function applyLandedEnemyStatus(data,b,e,name,source={}) {
       potency: source.stoneDot?source.potency:Math.max(current?.potency ?? 1, source.potency ?? 1),
       ...(source.stoneDot?{stoneDot:source.stoneDot}:{}),
       ...(current?.preserved && {preserved:true}),
-      ...(current?.arcanaAmplified && !source.stoneDot && {arcanaAmplified:true}) };
+      ...(current?.arcanaAmplified && {arcanaAmplified:true}) };
     if (enemy.boss && control) enemy.controlGuardUntil = b.round + 1;
     if (st.kind === 'maxhp_down') {
       enemy.baseMaxHp ??= enemy.maxHp;
