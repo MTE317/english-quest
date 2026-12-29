@@ -18,8 +18,7 @@ export function knownMagicStoneRaces(data,game) {
 export function magicStoneContext(data,game) {
   return {
     star:magicStoneProgressStar(data,game),knownRaces:knownMagicStoneRaces(data,game),
-    // #959 is not merged. Only an installed, complete catalog may activate
-    // production craft; there is no fallback from design or fixture data.
+    // A complete catalog installed by the fixed equipment loader activates craft.
     recipes:data.magicStoneRecipesV1?.complete===true?data.magicStoneRecipesV1:null,
     weaponGroup:m=>m?.equip?.weapon?magicStoneCatalog.weaponGroup(gearDef(data,m.equip.weapon).kind):null,
     swapWeapon:(draft,m,uid)=>uid===null?unequip(data,draft,m,'weapon'):equipFromStorage(data,draft,m,'weapon',uid),

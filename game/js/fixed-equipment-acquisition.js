@@ -4,7 +4,7 @@ import { FIXED_DROP_CATEGORIES, FIXED_ROLE_QUALITY, fixedDropDistribution, rollF
 
 export const fixedEquipmentRun = state => state?.fixedEquipmentSchema===FIXED_EQUIPMENT_SCHEMA;
 // Retired equipment-specific materials cannot enter a new fixed save.
-export const retiredFixedEquipmentMaterial = id => /^(equipment_stone_|enhancement_stone_|mana_star_|rarity_crystal_|rarity_transfer_crystal$|rarity_promotion_crystal$|enchant_powder$|star_luck_crystal_)/.test(id);
+export const retiredFixedEquipmentMaterial = id => /^(equipment_stone_|imprint_stone_|enhancement_stone_|mana_star_|rarity_crystal_|rarity_transfer_crystal$|rarity_promotion_crystal$|enchant_powder$|star_luck_crystal_)/.test(id);
 export const FIXED_CONTROL_KEYS=Object.freeze(['search','precise','quantity','quality']);
 const grades=['low','mid','high'], gradeNames=['下級','中級','上級'];
 const baseIncome=[1800,3600,6500,12000,20000,27000,47000,68000,100000,130000,235000,305000];
