@@ -4,6 +4,7 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
 const key = 'englishQuest.save.v5';
 
 (async()=>{
+  const {materialIconKey}=await import('../../js/ui/item-icons.js');
   const packaged=process.env.CHROMIUM_PATH?null:require('@sparticuz/chromium').default;
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??await packaged.executablePath(),args:packaged?.args??['--no-sandbox']});
   try {
@@ -53,7 +54,7 @@ const key = 'englishQuest.save.v5';
       await tab('素材ガチャ').click();
       await available(3);
       assert.equal(await page.locator('.study-gacha').count(),2);
-      const gold=page.locator('#study-gacha-gold'),luck=page.locator('#study-gacha-luck');
+      const gold=page.locator('#study-gacha-gold'),imprint=page.locator('#study-gacha-imprint');
       await gold.waitFor();
       const expected=Number((await gold.locator('small').innerText()).replace(/[^0-9]/g,''));
       assert.ok(expected>0);
@@ -73,13 +74,15 @@ const key = 'englishQuest.save.v5';
       await page.reload();
       await available(2);
       assert.equal((await state()).game.gold,before.gold+expected);
-      await luck.click();
+      assert.equal(await page.locator('#study-gacha-luck').count(),0);
+      await imprint.click();
       const materialDialog=page.getByRole('dialog',{name:'素材を獲得！'});
       await materialDialog.waitFor();
       const prize=(await state()).game.studyJournal.draws.at(-1);
-      assert.match(prize.id,/^star_luck_(low|mid|high)$/);
+      assert.equal(prize.kind,'imprint');
+      assert.match(prize.id,/^ms_imprint_/);
       assert.equal(prize.count,1);
-      assert.equal(await materialDialog.locator('[data-item-icon]').getAttribute('data-item-icon'),prize.id);
+      assert.equal(await materialDialog.locator('[data-item-icon]').getAttribute('data-item-icon'),materialIconKey(prize.id));
       assert.equal((await state()).game.storage.materials[prize.id],(before.storage.materials[prize.id]??0)+1);
       await page.keyboard.press('Escape');
       await materialDialog.waitFor({state:'detached'});
