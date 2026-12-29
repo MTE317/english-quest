@@ -37,6 +37,8 @@
 
 ## 設計案と履歴
 
+- **新規設計案（未実装）**：[装備ドロップ・品質・魔石の再設計（2026-12-29）](../design/equipment-magic-stones-20261229/README.md) — 全装備ドロップ、+0〜+3品質、16武器種・5グループ、魔石3ランク・容量制（全63効果・693品）。現行仕様には未反映。
+
 - **V4以前（履歴）**：[旧調合](alchemy.md)・[旧再付与・移植](equipment-crafting.md)。V4の現行仕様より優先しない。
 
 - [旧実装整理台帳](../design/legacy-retirement-audit-20261219.md) · [第4弾：旧容量・仕様書整理](../design/legacy-cleanup-backpack-20261219.md) · [第5弾：公開・旧比較マスターの分離](../design/legacy-cleanup-masters-20261219.md)

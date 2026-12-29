@@ -1,0 +1,17 @@
+﻿weapon_id,name,group_id,group
+sword,剣,blade,刀剣系
+greatsword,大剣,blade,刀剣系
+katana,刀,blade,刀剣系
+dagger,短剣,blade,刀剣系
+axe,斧,assault,強襲系
+spear,槍,reach,間合い系
+bow,弓,ranged,射撃系
+hammer,鎚,assault,強襲系
+fist,拳,assault,強襲系
+staff,杖,focus,術具系
+tome,魔導書,focus,術具系
+instrument,楽器,focus,術具系
+gun,銃,ranged,射撃系
+whip,鞭,reach,間合い系
+scythe,鎌,reach,間合い系
+fan,扇,focus,術具系
