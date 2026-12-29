@@ -17,7 +17,7 @@ function details(r,full){
  if(tab==='equipment')return [title,el('p',{},'★'+r.star+' ／ '+r.category),
   el('h3',{},'品質別の基礎性能'),el('div',{class:'quality'},Array.from({length:4},(_,i)=>el('article',{},el('strong',{},'+'+i),r.quality_base[i]?desc(r.quality_base[i]):el('p',{class:'muted'},'未確認')))),
   el('h3',{},'固定特性'),desc(r.fixed),el('p',{class:'small muted'},'入手先はA3確定データとの接続後に表示します。')];
- if(tab==='magic')return [title,el('p',{},r.category+' ／ '+r.effect),el('div',{class:'quality'},r.variants.filter(v=>(!rank||v.rank===rank)&&(!group||v.group===group)).map(v=>el('article',{},el('strong',{},v.rankName+'・'+v.groupName),el('p',{},v.value+r.unit+' ／ 容量 '+v.cost),el('p',{class:'small'},'基礎解禁目安 ★'+v.minStar)))),r.note?el('p',{class:'small muted'},r.note):null,el('p',{class:'small muted'},'制作条件・固有解禁は工房の設計を参照。')];
+ if(tab==='magic')return [title,el('p',{},r.category+' ／ '+r.effect),el('div',{class:'quality'},r.variants.filter(v=>(!rank||v.rank===rank)&&(!group||v.group===group)).map(v=>el('article',{},el('strong',{},v.rankName+'・'+v.groupName),el('p',{},v.description+' ／ 容量 '+v.cost),el('p',{class:'small'},'基礎解禁 ★'+v.minStar+(v.special?' ／ '+v.special:''))))),el('p',{class:'small muted'},'制作条件・固有解禁は工房の設計を参照。')];
  if(tab==='materials')return [title,el('p',{},(tierName[r.tier]??r.tier)+' ／ '+(full?'設計候補':r.collected?'入手済み':'入手先判明')),el('h3',{},'判明した入手先'),sourceList(r.sources)];
  return [title,el('h3',{},'判明した素材'),sourceList(r.sources,tab)];
 }

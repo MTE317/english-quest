@@ -6,10 +6,10 @@ const fmt=n=>n.toLocaleString('ja-JP'),gold=n=>fmt(n)+' G';
 const groups={blade:'刀剣系',assault:'強襲系',reach:'間合い系',ranged:'射撃系',focus:'術具系',all:'共通'};
 const spec=await fetch('../../equipment-magic-stones-20261229/magic-stone-candidate.json').then(r=>{if(!r.ok)throw Error('魔石設計を取得できません');return r.json()});
 let catalog=buildRecipeCatalog(spec,await fetch('sample-recipes.json').then(r=>r.json()));
-let mode='craft',filters={},selected,route=0,state,gear,chosen=new Set(),full=false;
+let mode='craft',filters={},selected,route=0,amount=1,state,gear,chosen=new Set(),full=false;
 const say=text=>{$('notice').textContent=text;};
 function initial(){
-  state={progress:9,gold:180000,materials:{},owned:{},specialUnlocked:()=>false,readOnly:false};
+  state={progress:9,gold:180000,materials:{},owned:{},knownSpecies:new Set(),readOnly:false};
   for(const item of catalog)for(const r of item.routes)for(const m of r)if(m.type!=='unique')state.materials[m.id]=m.type==='core'?12:20;
   // B案の代替レシピ：主経路が不足、別経路だけを満たすサンプル。
   state.materials.ms_unique_high_map14_ignia=1;state.materials.ms_unique_high_map15_beligana=1;
@@ -19,7 +19,7 @@ function initial(){
     {id:'w3',name:'試作の剣',kind:'weapon',icon:'sword',group:'blade',star:5,quality:3,locked:true,qty:3,price:9000},
     {id:'w4',name:'試作の大剣',kind:'weapon',icon:'greatsword',group:'blade',star:6,quality:2,equipped:true,qty:2,price:7500},
     {id:'a1',name:'試作の防具',kind:'armor',star:5,quality:2,price:7200}];
-  filters={};selected=undefined;route=0;chosen.clear();$('progress').value='9';draw();
+  filters={};selected=undefined;route=0;chosen.clear();amount=1;$('progress').value='9';$('species').checked=false;$('expedition').checked=false;$('progress').disabled=false;$('species').disabled=false;draw();
 }
 const disclosure={materialKnown:()=>false,siteKnown:()=>false,enemyKnown:()=>false};
 function select(label,opts,value,change){return el('label',{},label,el('select',{'aria-label':label,onchange:e=>change(e.target.value)},opts.map(([id,name])=>el('option',{value:id,selected:id===value},name))));}
@@ -31,7 +31,7 @@ function confirm(title,body,action){
 function craftView(){
   const page=recipePage(catalog,filters,state);
   const item=page.entries.find(i=>i.id===selected)??page.entries[0];
-  if(item?.id!==selected){selected=item?.id;route=0;}
+  if(item?.id!==selected){selected=item?.id;route=0;amount=1;}
   const options=(key,label)=>[['',label],...[...new Map(catalog.map(i=>[i[key],i[key+'Label']??i[key]]))]];
   const search=el('input',{type:'search','aria-label':'魔石制作の名前検索',value:filters.query??'',placeholder:'名前で検索',onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();changeFilters({query:search.value});}}});
   const controls=el('div',{class:'ui3-filters'},el('label',{},'名前',search),button('検索',()=>changeFilters({query:search.value})),
@@ -44,7 +44,7 @@ function craftView(){
     el('div',{class:'ui3-cards'},page.entries.map(i=>button([el('strong',{},i.name),el('small',{},i.category+' ／ 容量 '+i.cost),el('small',{},i.routes.some((_,n)=>recipeQuote(i,n,state).available)?'制作可能': '条件未達')],()=>{selected=i.id;route=0;draw();document.querySelector('.ui3-detail')?.scrollIntoView({block:'nearest'});},false,{'aria-pressed':i===item,'data-recipe':i.id}))),
     page.pages>1?el('div',{class:'ui3-pager'},button('前へ',()=>{filters.page=page.page-1;selected=undefined;draw();},page.page===0),el('span',{},(page.page+1)+' / '+page.pages),button('次へ',()=>{filters.page=page.page+1;selected=undefined;draw();},page.page===page.pages-1)):null);
   if(!item)return [list,el('p',{},'条件に合う魔石はありません。')];
-  const quote=recipeQuote(item,route,state);
+  const quote=recipeQuote(item,route,state,amount);
   const materialRow=m=>{
     const shown=visibleMaterial(m,disclosure);
     return el('li',{class:'ui3-material'},el('span',{},shown.name,shown.locations.map(loc=>el('small',{},loc.site+' ／ '+loc.enemy)),m.type==='unique'&&!shown.locations.length?el('small',{},'入手先未確認'):null),
@@ -53,15 +53,18 @@ function craftView(){
   const detail=el('section',{class:'panel ui3-detail','aria-label':'制作詳細'},el('h2',{},item.name),el('p',{},item.description+' ／ 容量 '+item.cost+' ／ 所持 '+(state.owned[item.id]??0)+'個'),
     el('p',{class:'small muted'},'解禁 ★'+item.unlock+(item.special?' ／ '+item.special:'')),
     item.routes.length>1?el('div',{class:'district-switch',role:'group','aria-label':'代替レシピ'},item.routes.map((_,i)=>button('レシピ '+(i+1),()=>{route=i;draw();},false,{'aria-pressed':i===route}))):null,
+    el('label',{},'制作個数',el('input',{type:'number',min:1,max:999,step:1,value:amount,'aria-label':'制作個数',
+      onchange:e=>{const next=Number(e.target.value);amount=Number.isSafeInteger(next)&&next>=1&&next<=999?next:1;draw();}})),
+    el('p',{class:'small muted'},'このレシピで制作可能：'+quote.maxAmount+'個'),
     el('h3',{},'必要素材'),el('ul',{class:'ui3-materials'},quote.materials.map(materialRow)),el('p',{},'制作費 '+gold(quote.cost)+' ／ 制作後 '+(state.gold>=quote.cost?gold(state.gold-quote.cost):'不足')),
     el('p',{class:quote.available?'good':'error'},quote.available?'制作可能':quote.reasons.join(' ／ ')),
-    button('魔石を1個制作',()=>confirm('制作の確認',[el('p',{},item.name+' ×1 ／ '+gold(quote.cost)),el('ul',{class:'ui3-materials'},quote.materials.map(materialRow))],()=>{
-      say(craftFixture(item,route,state,quote)?item.name+'を1個制作しました。':'条件が変わったため制作できません。');draw();
+    button('魔石を'+amount+'個制作',()=>confirm('制作の確認',[el('p',{},item.name+' ×'+amount+' ／ '+gold(quote.cost)),el('ul',{class:'ui3-materials'},quote.materials.map(materialRow))],()=>{
+      say(craftFixture(item,route,state,quote)?item.name+'を'+quote.amount+'個制作しました。':'条件が変わったため制作できません。');draw();
     }),!quote.available,{class:'primary'}));
   return [list,detail];
 }
 function gearView(){
-  const salvage=mode==='salvage',allowed=g=>!g.locked&&!g.equipped&&(!salvage||g.kind==='weapon');
+  const salvage=mode==='salvage',allowed=g=>!state.readOnly&&!g.locked&&!g.equipped&&(!salvage||g.kind==='weapon');
   const rows=gear.filter(g=>!salvage||g.kind==='weapon');
   const targets=rows.filter(g=>chosen.has(g.id)&&allowed(g));
   const yields=new Map();
@@ -86,7 +89,9 @@ function draw(){
   render(root,...(mode==='craft'?craftView():gearView()));
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.tab;chosen.clear();say('');draw();}));
-$('progress').addEventListener('change',e=>{state.progress=Number(e.target.value);draw();});
+$('progress').addEventListener('change',e=>{if(!state.readOnly){state.progress=Number(e.target.value);draw();}});
+$('species').addEventListener('change',()=>{state.knownSpecies=$('species').checked?new Set(spec.effects.filter(x=>x.exclusive==='race').map(x=>x.target)):new Set();draw();});
+$('expedition').addEventListener('change',()=>{state.readOnly=$('expedition').checked;$('progress').disabled=state.readOnly;$('species').disabled=state.readOnly;draw();});
 $('reset').addEventListener('click',()=>{initial();say('試作を初期化しました。');});
 $('import').addEventListener('change',async e=>{try{
   if(!e.target.files[0])return;const next=buildRecipeCatalog(spec,JSON.parse(await e.target.files[0].text()));

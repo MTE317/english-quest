@@ -7,6 +7,7 @@
 <nav class="district-switch" aria-label="施設"><button data-tab="craft">魔石制作</button><button data-tab="salvage">武器分解</button><button data-tab="sell">道具屋・売却</button></nav>
 <div class="ui3-toolbar"><label>攻略到達★ <select id="progress"><option value="1">★1</option><option value="5">★5</option><option value="9" selected>★9</option><option value="12">★12</option></select></label><strong id="gold"></strong>
 <button id="reset" type="button">試作を初期化</button></div>
+<div class="small"><label><input type="checkbox" id="species"> 種族情報を確認済み（試作）</label> <label><input type="checkbox" id="expedition"> 遠征中（操作不可）</label></div>
 <section class="ui3-import"><label>全品設計JSONを読み込む <input type="file" id="import" accept=".json,application/json"></label><p id="data-status" role="status"></p></section>
 <div id="view"></div><p id="notice" role="status"></p>
 <dialog id="confirmation" class="shop-confirm" aria-labelledby="confirm-title"></dialog>

@@ -1,5 +1,7 @@
 import { catalogNameMatches } from '../../../../game/js/ui/catalog-search.js';
 
+import {stoneItems} from '../ui7/stone-display-contract.mjs';
+
 const array=(v,label)=>{if(!Array.isArray(v))throw new Error(label+'が不正です');return v;};
 function unique(rows,key,label){const ids=new Set();for(const row of rows){if(typeof row[key]!=='string'||!row[key]||ids.has(row[key]))throw new Error(label+'のIDが不正です');ids.add(row[key]);}return ids;}
 function stats(v){return v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(Number.isFinite);}
@@ -11,10 +13,9 @@ export function equipmentModels(doc){
   return rows;
 }
 export function magicEffects(spec){
-  const rows=array(spec.effects,'魔石');unique(rows,'id','魔石');const groups=Object.entries(spec.group_map),ranks=array(spec.ranks,'等級');
-  return rows.map(row=>({...row,variants:(row.group_specific?groups:[['all',{name:'共通'}]]).flatMap(([group,entry])=>ranks.map((rank,i)=>(
-    {id:'gem_'+group+'_'+row.id+'_'+rank.id,group,groupName:entry.name,rank:rank.id,rankName:rank.name,
-      value:row.values[i],cost:rank.cost,minStar:Math.max(rank.min_star,row.unlock_star)})))}));
+  const rows=array(spec.effects,'魔石'),items=stoneItems(spec);
+  return rows.map(row=>({...row,variants:items.filter(item=>item.effectId===row.id)
+    .map(item=>({...item,groupName:item.groupLabel,rankName:item.rankLabel}))}));
 }
 export function materialSources(doc){
   const rows=array(doc.material_catalog,'素材'),ids=unique(rows,'id','素材'),sources=array(doc.source_rows,'入手先');
