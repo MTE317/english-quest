@@ -294,6 +294,23 @@ export class GameSession {
     return result;
   }
 
+  // Staged UI consumers use the dedicated, lazy town API. No crafting UI or
+  // production recipe catalog is enabled by this release.
+  async quoteMagicStoneCraft(data, command) {
+    const { quoteTownMagicStoneCraft } = await import('./magic-stone-town.js');
+    return quoteTownMagicStoneCraft(this, data, command);
+  }
+
+  async previewMagicStoneChange(data, command) {
+    const { previewTownMagicStoneChange } = await import('./magic-stone-town.js');
+    return previewTownMagicStoneChange(this, data, command);
+  }
+
+  async executeMagicStoneCommand(data, command) {
+    const { executeTownMagicStoneCommand } = await import('./magic-stone-town.js');
+    return executeTownMagicStoneCommand(this, data, command);
+  }
+
   /** ダンジョンに入る。入る直前の game を写しておく */
   enterDungeon({ dungeonId, stoneId, ...rest } = {}, initialize) {
     this.#need();
