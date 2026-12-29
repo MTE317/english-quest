@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "policy": "fresh_start_keep_learning",
+  "entries": [
+    {
+      "group": "party",
+      "path": "game/js/pages/party-page.js",
+      "anchors": [
+        "gearRarity",
+        "gearRarityLabel"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "装備個体の品質・魔石表示へ置換。職業・ステータス・技能は維持。"
+    },
+    {
+      "group": "picker",
+      "path": "game/js/ui/equipment-picker.js",
+      "anchors": [
+        "gear.enh",
+        "equipmentPicker"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "現行の強化値表示と評価を品質・魔石対応へ。スロット・二刀流制約を維持。"
+    },
+    {
+      "group": "picker",
+      "path": "game/js/equipment-picker-model.js",
+      "anchors": [
+        "rarityLabel",
+        "equipmentEffectRows"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "比較・性能行を新個体モデルに接続。"
+    },
+    {
+      "group": "storage",
+      "path": "game/js/ui/storage-view.js",
+      "anchors": [
+        "enh_desc",
+        "entry.gear.affixes"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "強化値・付与表示を品質・魔石に変更。ロック・ページング維持。"
+    },
+    {
+      "group": "recommended",
+      "path": "game/js/ui/recommended-equipment-dialog.js",
+      "anchors": [
+        "gear.enh",
+        "rarityOf"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "品質と魔石評価へ接続。自動装備の確認・取り消しを維持。"
+    },
+    {
+      "group": "workshop",
+      "path": "game/js/ui/facility-view.js",
+      "anchors": [
+        "stonePriorityControl",
+        "gearOptions",
+        "confirmDismantle"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "旧強化を品質上昇へ。消費設定を削除、分解確認・保護は維持。魔石制作の実決済を接続。"
+    },
+    {
+      "group": "workshop",
+      "path": "game/js/workshop-materials.js",
+      "anchors": [
+        "starStonePlan",
+        "stonePriority"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "旧強化石を正式廃止後に除去。現行石は新仕様まで維持。"
+    },
+    {
+      "group": "catalog",
+      "path": "game/js/ui/equipment-catalog-view.js",
+      "anchors": [
+        "未強化・ランダム付与なし"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "新品質同銘柄・入手登録へ変更。"
+    },
+    {
+      "group": "enchant",
+      "path": "game/js/ui/enchant-catalog-view.js",
+      "anchors": [
+        "enchantCatalogView",
+        "対応する刻印石"
+      ],
+      "decision": "remove_at_cutover",
+      "note": "魔石図鑑へ置換後、旧専用モジュールを除去。"
+    },
+    {
+      "group": "town",
+      "path": "game/js/pages/town-page.js",
+      "anchors": [
+        "enchantCatalogView",
+        "エンチャント図鑑",
+        "装備の強化・分解"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "旧図鑑タブ・選択状態・施設説明を切替。既存町導線・旧施設URLの安全な転送は残す。"
+    },
+    {
+      "group": "loot",
+      "path": "game/js/ui/loot-catalog-view.js",
+      "anchors": [
+        "エンチャント傾向",
+        "themeGroupNames"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "新装備産地・素材へ。購入済みデータの開示を維持。"
+    },
+    {
+      "group": "loot",
+      "path": "game/js/ui/guild-habitat-view.js",
+      "anchors": [
+        "guildHabitatView"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "旧刻印・エンチャント傾向を新ドロップ配置へ。"
+    },
+    {
+      "group": "monster",
+      "path": "game/js/ui/monster-catalog-view.js",
+      "anchors": [
+        "revealedMonsterEssenceIds",
+        "catalogDropNotes"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "固有素材の獲得・討伐開示へ接続。"
+    },
+    {
+      "group": "adventure",
+      "path": "game/js/ui/adventure-effects-view.js",
+      "anchors": [
+        "エンチャント指定",
+        "レアリティ上昇",
+        "departureAdventureV4",
+        "fieldAdventureV4"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "新ドロップ追加効果へ。同枠制限、前払い、効果更新維持。"
+    },
+    {
+      "group": "reward",
+      "path": "game/js/ui/victory-view.js",
+      "anchors": [
+        "gearRarity",
+        "item.affixes",
+        "createLootIcons"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "新品質・魔石／新素材表示。実確定報酬と帰還を維持。"
+    },
+    {
+      "group": "reward",
+      "path": "game/js/ui/reward-summary.js",
+      "anchors": [
+        "groupIdenticalGear",
+        "aggregateRewardMaterials"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "新同銘柄・同品質の集約判定へ。素材集約と二重計上防止維持。"
+    },
+    {
+      "group": "debug",
+      "path": "game/js/town-debug-actions.js",
+      "anchors": [
+        "debugMaterialIds",
+        "starStoneActive"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "新マスターの付与可能素材へ更新。デバッグページ以外への依存禁止。"
+    },
+    {
+      "group": "save",
+      "path": "game/js/game-state.js",
+      "anchors": [
+        "normalizeSessionGame",
+        "normalizeGame"
+      ],
+      "decision": "replace_at_cutover",
+      "note": "旧装備変換・移行を新規開始前提で見直す。新規ゲームの正規化・検証は維持。"
+    },
+    {
+      "group": "save",
+      "path": "game/js/save.js",
+      "anchors": [
+        "deleteSave()",
+        "blockProgressSave"
+      ],
+      "decision": "preserve",
+      "note": "旧進行の無断上書き禁止、明示初期化と学習記録保護。"
+    },
+    {
+      "group": "save",
+      "path": "game/js/pages/save-page.js",
+      "anchors": [
+        "normalizeGame(data, snapshot.game, snapshot.run)",
+        "session.deleteSave()"
+      ],
+      "decision": "preserve",
+      "note": "読み取り専用確認・確認後初期化を維持。セーブ世代は正式切替で指定。"
+    },
+    {
+      "group": "learning",
+      "path": "game/js/pages/records-page.js",
+      "anchors": [
+        "LearningStore",
+        "音の設定",
+        "ダンジョンの出題設定"
+      ],
+      "decision": "preserve",
+      "note": "学習・SRS・音声・設定とセーブ入口を維持。"
+    },
+    {
+      "group": "learning",
+      "path": "game/js/storage.js",
+      "anchors": [
+        "LearningStore",
+        "loadSettings",
+        "saveSettings"
+      ],
+      "decision": "preserve",
+      "note": "学習・設定保護。旧stonePriorityのみ不要なら無視/除去。"
+    },
+    {
+      "group": "effects",
+      "path": "game/js/ui/equipment-effect-display.js",
+      "anchors": [
+        "equipmentEffectLine",
+        "intrinsicEffectLines"
+      ],
+      "decision": "preserve",
+      "note": "共通性能表示を維持し新魔石対応。旧付与評価のみ見直す。"
+    },
+    {
+      "group": "effects",
+      "path": "game/js/ui/equipment-icons.js",
+      "anchors": [
+        "equipmentIcon",
+        "armorIcon"
+      ],
+      "decision": "preserve",
+      "note": "装備グラフィックの共通部。"
+    },
+    {
+      "group": "effects",
+      "path": "game/js/ui/skill-upgrade-labels.js",
+      "anchors": [
+        "upgradeLabels"
+      ],
+      "decision": "preserve",
+      "note": "技能強化は装備強化ではない。"
+    },
+    {
+      "group": "effects",
+      "path": "game/js/ui/game-shell.js",
+      "anchors": [
+        "installGameShell"
+      ],
+      "decision": "preserve",
+      "note": "共通導線。"
+    },
+    {
+      "group": "adventure",
+      "path": "game/js/ui/current-run-view.js",
+      "anchors": [
+        "canResumePublicRun"
+      ],
+      "decision": "preserve",
+      "note": "旧遠征拒否、新遠征再開判定を維持。"
+    },
+    {
+      "group": "catalog",
+      "path": "game/js/ui/material-catalog-view.js",
+      "anchors": [
+        "materialCatalogRows",
+        "filterMaterialCatalog"
+      ],
+      "decision": "preserve",
+      "note": "マスター・入手開示を新素材に接続。"
+    },
+    {
+      "group": "payment",
+      "path": "game/js/material-payment.js",
+      "anchors": [
+        "tierPayment",
+        "samePayment"
+      ],
+      "decision": "preserve",
+      "note": "強化専用設定を廃止しても他の消費判定が残るか確認してから削除。"
+    },
+    {
+      "group": "css",
+      "path": "game/css/enchant.css",
+      "anchors": [
+        ".ec-modal",
+        ".ec-danger"
+      ],
+      "decision": "preserve",
+      "note": "旧編集専用CSSはUI6で削除済み。分解モーダルの共通スタイルは残し、切替時に名前整理を検討。"
+    }
+  ]
+}
