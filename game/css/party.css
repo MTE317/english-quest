@@ -391,14 +391,16 @@
 .aptitude-radar-label { fill: #f3eee5; font-size: 13px; font-weight: 700; }
 
 /* 状態異常ごとのかかりやすさ */
-.status-susceptibility-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
-.status-susceptibility-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border: 1px solid var(--line, #41506b); border-radius: 6px; }
-.status-susceptibility-item dt { overflow-wrap: anywhere; }
-.status-susceptibility-item dd { margin: 0; font-size: 1.3rem; font-weight: bold; flex-shrink: 0; }
-.status-grade-weak { color: #ff9292; }
-.status-grade-normal { color: #ddd; }
-.status-grade-resist { color: #8edfc3; }
-.status-grade-immune { color: #ffd573; }
+.status-susceptibility-grid {
+  display:grid; gap:8px; margin:12px 0;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%, 9.5rem), 1fr));
+}
+.status-susceptibility-item {
+  display:flex; align-items:center; justify-content:space-between; gap:.35rem;
+  padding:.5rem; border:1px solid var(--line, #41506b); border-radius:6px;
+}
+.status-susceptibility-item dt { overflow-wrap:anywhere; font-size:.9rem; }
+.status-susceptibility-item dd { margin:0; text-align:right; }
 
 /* 装備枠の下で現在の装備・倉庫・比較を続けて表示する。 */
 .equipment-picker { margin-top: 16px; min-width: 0; }
@@ -412,7 +414,6 @@
 .equipment-picker .equipment-items { width: 100%; box-sizing: border-box; }
 
 .element-resistance h4 { margin: 12px 0 0; }
-.element-resistance-multiplier { display: block; font-size: .7rem; font-weight: normal; color: var(--muted); }
 
 /* 装備中の詳細、絞り込み、24件ページ、比較ダイアログ。 */
 .equipment-base-facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0; }

@@ -2,17 +2,9 @@
 import { allyStatusChance } from './battle.js?v=perf-step8-1';
 import { computeStats } from './character.js?v=perf-step8-1';
 
-export const STATUS_SUSCEPTIBILITY = Object.freeze([
-  { symbol: '▲', label: 'かかりやすい', kind: 'weak' },
-  { symbol: '○', label: '普通', kind: 'normal' },
-  { symbol: '◎', label: 'かかりにくい', kind: 'resist' },
-  { symbol: '★', label: '完全ガード', kind: 'immune' },
-]);
-
-export function susceptibilityGrade(multiplier) {
-  const index = multiplier <= 0 ? 3 : multiplier > 1 ? 0 : multiplier <= .75 ? 2 : 1;
-  return STATUS_SUSCEPTIBILITY[index];
-}
+import { allyResistanceGrade as susceptibilityGrade } from './ally-resistance.js';
+export { ALLY_RESISTANCE as STATUS_SUSCEPTIBILITY } from './ally-resistance.js';
+export { susceptibilityGrade };
 
 export function allyStatusSusceptibilities(data, game, index) {
   // 通常時の一覧。戦闘中の一時的な強化・弱体は含めない。
