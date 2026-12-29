@@ -1,4 +1,4 @@
-import { fixedVictoryRole, rollFixedControlMaterials, rollFixedClearExploration } from './fixed-equipment-acquisition.js';
+import { fixedVictoryRole, rollFixedControlMaterials, rollFixedClearExploration, fixedExplorationId, fixedQualityMaterialId } from './fixed-equipment-acquisition.js';
 import { MATERIAL_A_SITES as sites, MATERIAL_A_JEWELS as jewels, MATERIAL_A_CONFIG as C } from './material-economy-a-data.js';
 import { equipStone, imprintStone, luckStone, STONE_V3, pickStone } from './adventure-stones-v3.js';
 export { C as MATERIAL_A_CONFIG };
@@ -53,21 +53,28 @@ export function rollClearMaterialA(site,star,first,rng,choice,multiplier=1,{fixe
   if(fixedEquipment)for(const [id,count] of Object.entries(rollFixedClearExploration(star,first,rng)))add(out,id,count);
   return out;
 }
-export function guildMaterialA(key,stock={},choice){
+export function guildMaterialA(key,stock={},choice,{fixedEquipment=false,nodes=[]}={}){
   const p=STONE_V3.guild[({'world:map1-5:complete':'world:first5','world:map1-20:complete':'world:all20'})[key]??key];
   if(!p)return null;
   const [scope,id]=key.split(':'),site=scope==='site'?sites[id]:null;
   const [e,im,l]=p, out={};
-  const choices=site&&e<0?[...site.equip.map(([k])=>equipStone(k)),...site.imprint.map(([f])=>imprintStone(f,0))]:[];
+  let star=site?.star;
+  if(fixedEquipment&&!site){
+    const covered=nodes.filter(n=>!n.pending&&(scope==='map'?Number(n.region??1)===Number(id):
+      scope==='world'&&Number(n.region??1)<=(id==='map1-5'?5:20)));
+    star=Math.max(0,...covered.map(n=>n.rank));
+    if(!Number.isInteger(star)||star<1||star>12)throw Error('調査報酬の★帯が不正です。');
+  }
+  const choices=site&&e<0?[...(fixedEquipment?[fixedExplorationId(star)]:site.equip.map(([k])=>equipStone(k))),...site.imprint.map(([f])=>imprintStone(f,0))]:[];
   const least=ids=>ids.reduce((best,k)=>(stock[k]??0)+(out[k]??0)<(stock[best]??0)+(out[best]??0)?k:best,ids[0]);
   if(choice!==undefined&&!choices.includes(choice))throw Error('この調査報酬では選べない素材です。');
   if(site){
     if(e<0)add(out,choice??least(choices));
     else{
-      for(let i=0;i<e;i++)add(out,least(site.equip.map(([k])=>equipStone(k))));
+      for(let i=0;i<e;i++)add(out,fixedEquipment?fixedExplorationId(star):least(site.equip.map(([k])=>equipStone(k))));
       for(const g of im)add(out,least(site.imprint.map(([f])=>imprintStone(f,Math.min(g,site.star<=4?0:site.star<=8?1:2)))));
     }
   }
-  for(const g of l)add(out,luckStone(g));
+  for(const g of l)add(out,fixedEquipment?fixedQualityMaterialId(star):luckStone(g));
   return {materials:out,choices};
 }

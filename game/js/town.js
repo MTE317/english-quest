@@ -1,3 +1,5 @@
+import { isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
+import { fixedGearSaleRaw, validateGearEconomyGeneration } from './fixed-equipment-economy.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { roundGold, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 // 町の基本：暦・各施設・取引。
@@ -56,6 +58,7 @@ export function buyItem(data, game, itemId, count = 1) {
 
 /** 所持装備を売る値段 */
 export function sellPrice(data, gear) {
+  if(isFixedEquipmentGear(gear))return roundEquipmentGold(fixedGearSaleRaw(data,gear));
   const def = gearDef(data, gear);
   const sale = data.balance?.equipment_economy?.sale;
   if (sale) {
@@ -75,6 +78,7 @@ export function sellGear(data, game, uid) {
   const i = game.storage.gear.findIndex((g) => g.uid === uid);
   if (i < 0) throw new Error('所持品にない');
   const gear = game.storage.gear[i];
+  validateGearEconomyGeneration(game,gear);
   if (gear.locked) throw new Error('保護された装備は売却できません。');
   if (game.storage.gear.filter(item => item.uid === uid).length !== 1) throw new Error('装備の識別情報が不正です。');
   const p = sellPrice(data, gear);

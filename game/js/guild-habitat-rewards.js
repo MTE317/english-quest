@@ -1,3 +1,4 @@
+import { fixedEquipmentRun, FIXED_CONTROL_MATERIALS } from './fixed-equipment-acquisition.js';
 import { materialAActive, guildMaterialA } from './material-economy-a.js';
 import { stoneV3Active, STONE_MATERIALS, guildStoneReward, guildStoneChoices } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
@@ -91,7 +92,7 @@ export function habitatRewardState(data, game) {
   // 現行Aでは旧魔晶石の仮報酬を経由しない。金額補正・受取キーは共通。
   const stageRow = (key,label,progress,total,legacyMaterials) => {
     if (!current) return row(claimed,key,label,progress,total,legacyMaterials);
-    const reward = guildMaterialA(key,game.storage?.materials);
+    const reward = guildMaterialA(key,game.storage?.materials,undefined,{fixedEquipment:fixedEquipmentRun(game),nodes});
     if (!reward) throw Error('現行調査報酬の設定がありません。');
     return {...row(claimed,key,label,progress,total,reward.materials),choices:reward.choices};
   };
@@ -188,13 +189,13 @@ export function claimHabitatReward(data, game, key, choice) {
   const stock = game.storage?.materials;
   if (!stock || typeof stock !== 'object' || Array.isArray(stock))
     throw new Error('素材の所持情報が不正です。');
-  const selected=choice!==undefined&&stoneV3Active(data)?(materialAActive(data)?guildMaterialA(key,stock,choice)?.materials:guildStoneReward(key,stock,choice)):reward.materials;
+  const selected=choice!==undefined&&stoneV3Active(data)?(materialAActive(data)?guildMaterialA(key,stock,choice,{fixedEquipment:fixedEquipmentRun(game),nodes:data.worldRoutes.nodes})?.materials:guildStoneReward(key,stock,choice)):reward.materials;
   if(!selected)throw Error('調査報酬が不正です。');
   if(choice!==undefined&&(!reward.choices?.includes(choice)))throw Error('選択できない調査報酬です。');
   const additions = Object.entries(selected).map(([id, count]) => {
     const material = data.materials.get(id);
     const before = stock[id] ?? 0;
-    const validCrystal = affixV4Active(data) ? (stoneV3Active(data)?STONE_MATERIALS:STAR_LUCK_MATERIALS).some(row => row.id === id) : RARITY_CRYSTAL_IDS.includes(id);
+    const validCrystal = fixedEquipmentRun(game)?(FIXED_CONTROL_MATERIALS.some(row=>row.id===id)||STONE_MATERIALS.some(row=>row.id===id&&['imprint','luck'].includes(row.stoneType))) : affixV4Active(data) ? (stoneV3Active(data)?STONE_MATERIALS:STAR_LUCK_MATERIALS).some(row => row.id === id) : RARITY_CRYSTAL_IDS.includes(id);
     if (!material || !validCrystal || !Number.isSafeInteger(count) || count <= 0
       || !Number.isSafeInteger(before) || before < 0 || !Number.isSafeInteger(before + count))
       throw new Error('調査報酬の素材設定または所持数が不正です。');
