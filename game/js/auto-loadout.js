@@ -5,46 +5,31 @@ import { isFixedEquipmentGear, fixedEquipmentPerformance } from './fixed-equipme
 import { equipmentWeight, definitionWeight } from './equipment-weight.js?v=gear12-1';
 import { skillWeaponBlock } from './growth.js?v=perf-step8-1';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
-import { equippedMagicStones, readMagicStoneState, validateMagicStoneLoadout } from './magic-stone-state.js';
-import { magicStoneCatalog, magicStoneCapacity, MAGIC_STONE_SLOTS } from './magic-stone-catalog.js';
+import { equippedMagicStones } from './magic-stone-state.js';
+import { magicStoneCatalog } from './magic-stone-catalog.js';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { makeAutoEvaluator } from './recommendation-evaluator.js';
+import { makeAutoEvaluator } from './recommendation-evaluator.js?v=gear-only-1';
 
 const keyUid = x => x?.uid ?? null;
-const sameGear = (a,b) => SLOTS.every(s=>keyUid(a[s])===keyUid(b[s]));
-const stoneKey = a => a.map(s=>s.uid+':'+s.slotIndex).sort().join(',');
-const ids = rows => rows.map(s=>s.uid).sort().join(',');
 const compareUid = (a,b) => String(a?.uid??'').localeCompare(String(b?.uid??''),'en',{numeric:true});
 const scoreOrder=(a,b)=>b.priority-a.priority||b.score-a.score||a.change-b.change||a.key.localeCompare(b.key);
 const epsilon=1e-8;
 const better=(a,b)=>!b||a.priority>b.priority||a.priority===b.priority&&(a.score>b.score+epsilon||Math.abs(a.score-b.score)<=epsilon&&a.change<b.change);
 const groupFor=(data,equip)=>equip.weapon?magicStoneCatalog.weaponGroup(gearDef(data,equip.weapon).kind):null;
-const stableSlots = (stones, current, memberId) => {
-  const remaining=new Map(stones.map(s=>[s.uid,s])),out=[],occupied=new Set();
-  for(const old of current) if(remaining.has(old.uid)){
-    out.push({...remaining.get(old.uid),ownerMemberId:memberId,slotIndex:old.slotIndex});
-    remaining.delete(old.uid);occupied.add(old.slotIndex);
-  }
-  for(const s of [...remaining.values()].sort(compareUid)){
-    const slotIndex=Array.from({length:MAGIC_STONE_SLOTS},(_,i)=>i).find(i=>!occupied.has(i));
-    if(slotIndex===undefined)throw Error('魔石の枠が不足しています。');
-    occupied.add(slotIndex);out.push({...s,ownerMemberId:memberId,slotIndex});
-  }
-  return out.sort((a,b)=>a.slotIndex-b.slotIndex);
-};
 
-/** @returns {{equip,stones,score,beforeScore,changedGear,changedStones,evaluations}} */
+/** Only equipment is selected. Never propose a change to stone ownership or slots. */
 export function recommendAutoLoadout(data,game,member,{
-  mode='equipment',targetStar=null,prioritizeJobSkills=false,forJobChange=false,wide=false
+  mode='equipment',prioritizeJobSkills=false,forJobChange=false,wide=false
 }={}){
-  if(!['equipment','stones','both'].includes(mode))throw Error('おまかせの種類が不正です。');
-  if(targetStar!==null&&(!Number.isInteger(targetStar)||targetStar<1||targetStar>12))throw Error('対象★が不正です。');
-  const original={...member.equip},originalStones=equippedMagicStones(game,member.id);
-  const stoneLocks=new Set(member.magicStoneLocks??[]);
-  const equipmentLocks=member.equipmentLocks??{};
-  const lockedStones=originalStones.filter(s=>stoneLocks.has(s.uid));
-  const capacity=magicStoneCapacity(member.lv);
-  const evaluate=makeAutoEvaluator(data,game,structuredClone(member),{targetStar,forJobChange});
+  if(mode!=='equipment')throw Error('おまかせは装備のみ対応しています。');
+  const original={...member.equip},equipmentLocks=member.equipmentLocks??{};
+  // The ordinary save transaction cannot detach dedicated stones. Only this
+  // compatibility constraint affects eligibility, never the equipment score.
+  const dedicated=equippedMagicStones(game,member.id)
+    .map(s=>magicStoneCatalog.item(s.itemId)?.group).filter(group=>group!=='all');
+  const compatible=weapon=>!dedicated.length || (weapon && dedicated.every(
+    group=>group && group===groupFor(data,{weapon})));
+  const evaluate=makeAutoEvaluator(data,game,structuredClone(member),{forJobChange});
   const probe=structuredClone(member);
   const skills=[...new Set([...(member.loadout?.actions??[]),...(member.loadout?.passives??[]),...equippedUltimateIds(member)])].map(id=>data.skills.get(id)).filter(Boolean);
   const protectedSkills=forJobChange?[]:skills.filter(s=>!skillWeaponBlock(data,member,s)&&(!prioritizeJobSkills||s.job===member.job));
@@ -73,7 +58,7 @@ export function recommendAutoLoadout(data,game,member,{
     return false;
   };
   const slots=Object.fromEntries(SLOTS.map(s=>{
-    if(mode==='stones'||equipmentLocks[s])return [s,[original[s]??null]];
+    if(equipmentLocks[s])return [s,[original[s]??null]];
     const seen=new Map(),current=original[s];
     const eligible=new Set(gearPool.filter(g=>slotAcceptsGear(s,defs.get(g.uid))&&(member.lv>=equipmentRequiredLevel(defs.get(g.uid),data)||g.uid===current?.uid)).map(g=>g.uid));
     for(const g of gearPool){
@@ -86,26 +71,6 @@ export function recommendAutoLoadout(data,game,member,{
     }
     return [s,[...new Map([current??null,null,...[...seen.values()].flat()].map(g=>[keyUid(g),g])).values()]];
   }));
-  const stoneAvailable=[...originalStones,...readMagicStoneState(game).instances.filter(s=>s.ownerMemberId===null)].sort(compareUid);
-  const stoneDefs=new Map(stoneAvailable.map(s=>[s.uid,magicStoneCatalog.item(s.itemId)]));
-  const availableFor=group=>{
-    const seen=new Map();
-    for(const s of [...originalStones,...stoneAvailable]){
-      const d=stoneDefs.get(s.uid);
-      if(!d||d.group!=='all'&&d.group!==group)continue;
-      if(!seen.has(s.itemId)||stoneLocks.has(s.uid))seen.set(s.itemId,s);
-    }
-    return [...seen.values()];
-  };
-  const stoneLegality=new Map();
-  const legalStones=(equip,stones)=>{
-    if(mode==='equipment'&&stoneKey(stones)!==stoneKey(originalStones))return false;
-    if(lockedStones.some(s=>!stones.some(t=>t.uid===s.uid&&t.slotIndex===s.slotIndex)))return false;
-    const group=groupFor(data,equip),key=group+'|'+stoneKey(stones);
-    if(stoneLegality.has(key))return stoneLegality.get(key);
-    let result=true;try{validateMagicStoneLoadout(stones,{level:member.lv,group});}catch{result=false;}
-    stoneLegality.set(key,result);return result;
-  };
   const gearKey=equip=>SLOTS.map(s=>keyUid(equip[s])??'-').join('/');
   const gearLegality=new Map(),priorities=new Map();
   const checkGear=equip=>{
@@ -113,7 +78,7 @@ export function recommendAutoLoadout(data,game,member,{
     const uids=new Set();
     for(const s of SLOTS){
       const g=equip[s];
-      if((mode==='stones'||equipmentLocks[s])&&keyUid(g)!==keyUid(original[s]))return false;
+      if(equipmentLocks[s]&&keyUid(g)!==keyUid(original[s]))return false;
       if(!g)continue;
       if(uids.has(g.uid)||!canUseSlot(data,probe,s,g,original).ok)return false;
       uids.add(g.uid);
@@ -125,198 +90,128 @@ export function recommendAutoLoadout(data,game,member,{
     const result=checkGear(equip);gearLegality.set(key,result);return result;
   };
   const scores=new Map();let evaluations=0;
-  const row=(equip,stones,{validate=true}={})=>{
-    if(validate&&(!legalGear(equip)||!legalStones(equip,stones)))return null;
+  const row=(equip,{validate=true}={})=>{
+    if(!compatible(equip.weapon)||(validate&&!legalGear(equip)))return null;
     probe.equip=equip;
-    const gearId=gearKey(equip),key=gearId+'|'+ids(stones);
+    const key=gearKey(equip);
     let value=scores.get(key);
-    if(value===undefined){value=evaluate(probe,stones);evaluations++;scores.set(key,value);}
+    if(value===undefined){value=evaluate(probe);evaluations++;scores.set(key,value);}
     if(!Number.isFinite(value))return null;
-    if(!priorities.has(gearId))priorities.set(gearId,preferredSkills.filter(s=>!skillWeaponBlock(data,probe,s)).length);
-    const priority=priorities.get(gearId);
-    const change=SLOTS.filter(s=>keyUid(equip[s])!==keyUid(original[s])).length+originalStones.filter(s=>!stones.some(t=>t.uid===s.uid&&t.slotIndex===s.slotIndex)).length+stones.filter(s=>!originalStones.some(t=>t.uid===s.uid&&t.slotIndex===s.slotIndex)).length;
-    return {equip,stones,score:value,priority,change,key};
+    if(!priorities.has(key))priorities.set(key,preferredSkills.filter(s=>!skillWeaponBlock(data,probe,s)).length);
+    const priority=priorities.get(key);
+    const change=SLOTS.filter(s=>keyUid(equip[s])!==keyUid(original[s])).length;
+    return {equip,score:value,priority,change,key};
   };
-  let best=row(original,originalStones);
+  let best=row(original);
   const beforeScore=best?.score??null;
-  const consider=(equip,stones)=>{const r=row(equip,stones);if(r&&better(r,best))best=r;return r;};
-  // Search stone subsets with the actual capacity, unique effect and exclusive-group rules.
-  // Each cost bucket keeps alternatives, preserving current slots and locked IDs.
-  const stoneSearch=(equip,incumbent)=>{
-    if(mode==='equipment')return legalStones(equip,originalStones)?row(equip,originalStones):null;
-    const base=stableSlots(lockedStones,originalStones,member.id);
-    if(!legalStones(equip,base))return null;
-    const baseRow=row(equip,base);
-    if(!baseRow)return null;
-    let winner=baseRow;
-    if(legalStones(equip,incumbent)){
-      const r=row(equip,incumbent);if(r&&better(r,winner))winner=r;
-    }
-    const candidates=availableFor(groupFor(data,equip)).filter(s=>!stoneLocks.has(s.uid));
-    if(base.length>=MAGIC_STONE_SLOTS)return winner;
-    const ranked=[];
-    for(const s of candidates){
-      const stones=stableSlots([...base,s],originalStones,member.id),r=row(equip,stones);
-      if(r)ranked.push({s,r});
-    }
-    ranked.sort((a,b)=>scoreOrder(a.r,b.r));
-    const buckets=new Map();
-    for(const v of ranked){
-      const d=stoneDefs.get(v.s.uid),k=d.cost+':'+(d.exclusive??'ordinary');
-      const list=buckets.get(k)??[];
-      if(list.length<(wide?8:2))list.push(v.s);
-      buckets.set(k,list);
-    }
-    const shortlist=[...new Map([...ranked.slice(0,wide?60:8).map(v=>v.s),...buckets.values()].flat().map(s=>[s.uid,s])).values()];
-    let frontier=[baseRow],visited=new Set([baseRow.key]);
-    for(let step=0;step<capacity;step++){
-      const next=new Map();
-      for(const parent of frontier)for(const s of shortlist){
-        if(parent.stones.length>=MAGIC_STONE_SLOTS||parent.stones.some(t=>t.uid===s.uid))continue;
-        const stones=stableSlots([...parent.stones,s],originalStones,member.id),r=row(equip,stones);
-        if(!r||visited.has(r.key))continue;
-        visited.add(r.key);if(better(r,winner))winner=r;
-        const cost=stones.reduce((v,t)=>v+(stoneDefs.get(t.uid)?.cost??0),0);
-        if(cost>=capacity)continue;
-        const a=next.get(cost)??[];a.push(r);next.set(cost,a);
+  const consider=equip=>{const r=row(equip);if(r&&better(r,best))best=r;};
+
+  const baseline=best?.equip??original;
+  // Keep the strongest representatives per weight, weapon type and accessory
+  // series. Distinct weight classes are not collapsed to only a top item.
+  const shortlistCache=new Map();
+  const shortlist=(slot,base)=>{
+    const cacheKey=slot+'|'+gearKey(base);
+    if(shortlistCache.has(cacheKey))return shortlistCache.get(cacheKey);
+    const groups=new Map();
+    for(const g of slots[slot]){
+      const equip={...base,[slot]:g};
+      if(slot==='weapon'&&equip.offhand&&!canUseSlot(data,{...probe,equip},'offhand',equip.offhand,original).ok){
+        if(equipmentLocks.offhand)continue;equip.offhand=null;
       }
-      frontier=[...next.values()].flatMap(a=>a.sort(scoreOrder).slice(0,wide?16:3));
-      if(!frontier.length)break;
+      if(slot==='offhand'&&g&&!canUseSlot(data,{...probe,equip},slot,g,original).ok)continue;
+      if(slot.startsWith('accessory')&&g){
+        const other=slot==='accessory1'?'accessory2':'accessory1',old=equip[other];
+        if(old&&defs.get(old.uid)?.series===defs.get(g.uid)?.series){
+          if(equipmentLocks[other])continue;
+          equip[other]=null;
+        }
+      }
+      // Score a representative without prematurely rejecting overweight or
+      // conflicting accessory candidates; final full-kit checks remain strict.
+      if(Object.values(equip).filter(Boolean).length!==new Set(Object.values(equip).filter(Boolean).map(x=>x.uid)).size)continue;
+      const r=row(equip,{validate:false});if(!r)continue;
+      const d=g&&defs.get(g.uid);
+      const k=slot==='weapon'||slot==='offhand'?String(weight(g))+':'+(d?.kind??'none')+':'+(d?weaponHands(data,d,member.equipmentRulesGeneration):0):
+        slot.startsWith('accessory')?(d?.series??'none'):String(weight(g));
+      const a=groups.get(k)??[];a.push({gear:g,r});a.sort((x,y)=>scoreOrder(x.r,y.r));if(a.length>(wide?3:1))a.pop();groups.set(k,a);
     }
-    return winner;
-  };
-  if(mode==='stones'){
-    const r=stoneSearch(original,originalStones);
-    if(r&&better(r,best))best=r;
-  }else{
-    // For a changed weapon group in joint mode, keep compatible current stones
-    // and re-optimize candidate hands. The locked UID set always survives.
-    const compatible=(equip,stones)=>{
-      if(mode==='equipment')return originalStones;
-      const group=groupFor(data,equip);
-      return stones.filter(s=>stoneLocks.has(s.uid)||stoneDefs.get(s.uid)?.group==='all'||stoneDefs.get(s.uid)?.group===group);
-    };
-    const baseline=best?.equip??original;
-    // Keep the strongest representatives per weight, weapon type and accessory
-    // series. Distinct weight classes are not collapsed to only a top item.
-    const shortlistCache=new Map();
-    const shortlist=(slot,base,stones)=>{
-      const cacheKey=slot+'|'+SLOTS.map(s=>keyUid(base[s])??'-').join('/')+'|'+ids(stones);
-      if(shortlistCache.has(cacheKey))return shortlistCache.get(cacheKey);
+    const ranked=[...groups.values()].flat().sort((x,y)=>scoreOrder(x.r,y.r));
+    // Retain every represented weight for armor/weapon; accessory pool is
+    // capped by rank because its weight is zero; include current slots.
+    let picked=ranked;
+    if(!wide&&(slot==='weapon'||slot==='offhand')){
       const groups=new Map();
-      for(const g of slots[slot]){
-        const equip={...base,[slot]:g};
-        if(slot==='weapon'&&equip.offhand&&!canUseSlot(data,{...probe,equip},'offhand',equip.offhand,original).ok){
-          if(equipmentLocks.offhand)continue;equip.offhand=null;
-        }
-        if(slot==='offhand'&&g&&!canUseSlot(data,{...probe,equip},slot,g,original).ok)continue;
-        if(slot.startsWith('accessory')&&g){
-          const other=slot==='accessory1'?'accessory2':'accessory1',old=equip[other];
-          if(old&&defs.get(old.uid)?.series===defs.get(g.uid)?.series){
-            if(equipmentLocks[other])continue;
-            equip[other]=null;
-          }
-        }
-        let useStones=compatible(equip,stones);
-        // Score a representative without prematurely rejecting overweight or
-        // conflicting accessory candidates; final full-kit checks remain strict.
-        if(!legalStones(equip,useStones))continue;
-        if(Object.values(equip).filter(Boolean).length!==new Set(Object.values(equip).filter(Boolean).map(x=>x.uid)).size)continue;
-        const r=row(equip,useStones,{validate:false});if(!r)continue;
-        const d=g&&defs.get(g.uid);
-        const k=slot==='weapon'||slot==='offhand'?String(weight(g))+':'+(d?.kind??'none')+':'+(d?weaponHands(data,d,member.equipmentRulesGeneration):0):
-          slot.startsWith('accessory')?(d?.series??'none'):String(weight(g));
-        const a=groups.get(k)??[];a.push({gear:g,r});a.sort((x,y)=>scoreOrder(x.r,y.r));if(a.length>(wide?3:1))a.pop();groups.set(k,a);
+      for(const v of ranked){
+        const d=v.gear&&defs.get(v.gear.uid);
+        // Preserve weapon groups, hand count and weight options, plus the
+        // strongest general candidates. Offhand preserves the shield types.
+        const k=slot==='weapon'?(d?magicStoneCatalog.weaponGroup(d.kind):'none')+':'+(d?weaponHands(data,d,member.equipmentRulesGeneration):0):
+           String(weight(v.gear))+':'+(d?.slot==='shield'?'shield':'weapon');
+        if(!groups.has(k))groups.set(k,v);
       }
-      const ranked=[...groups.values()].flat().sort((x,y)=>scoreOrder(x.r,y.r));
-      // Retain every represented weight for armor/weapon; accessory pool is
-      // capped by rank because its weight is zero; include current slots.
-      let picked=ranked;
-      if(!wide&&(slot==='weapon'||slot==='offhand')){
-        const groups=new Map();
-        for(const v of ranked){
-          const d=v.gear&&defs.get(v.gear.uid);
-          // Preserve weapon groups, hand count and weight options, plus the
-          // strongest general candidates. Offhand preserves the shield types.
-          const k=slot==='weapon'?(d?magicStoneCatalog.weaponGroup(d.kind):'none')+':'+(d?weaponHands(data,d,member.equipmentRulesGeneration):0):
-             String(weight(v.gear))+':'+(d?.slot==='shield'?'shield':'weapon');
-          if(!groups.has(k))groups.set(k,v);
-        }
-        picked=[...new Map([...ranked.slice(0,slot==='weapon'?6:3),...groups.values()].map(v=>[keyUid(v.gear),v])).values()];
-      }
-      const bound=slot.startsWith('accessory')?(wide?32:7):slot==='cloak'?(wide?20:4):Infinity;
-      const result=[...new Map([original[slot]??null,base[slot]??null,...picked.slice(0,bound).map(g=>g.gear)].map(g=>[keyUid(g),g])).values()];
-      shortlistCache.set(cacheKey,result);return result;
-    };
-    const baseStones=best?.stones??originalStones;
-    const mains=shortlist('weapon',baseline,baseStones);
-    // Screen hand pairs and retain best several per weapon group. In joint
-    // mode every group represented in inventory gets its own stone search.
-    const handRows=new Map();
-        for(const weapon of mains){
-      const partial={...baseline,weapon,offhand:null};
-      const localOff=shortlist('offhand',partial,compatible(partial,baseStones));
-      for(const offhand of localOff){
-        const equip={...partial,offhand};
-        probe.equip=equip;
-        if(offhand&&!canUseSlot(data,probe,'offhand',offhand,original).ok)continue;
-        if(weapon&&offhand&&weapon.uid===offhand.uid)continue;
-        if(equipmentLocks.weapon&&keyUid(weapon)!==keyUid(original.weapon)||equipmentLocks.offhand&&keyUid(offhand)!==keyUid(original.offhand))continue;
-        if(protectedSkills.some(s=>skillWeaponBlock(data,probe,s)))continue;
-        const stones=compatible(equip,baseStones);if(!legalStones(equip,stones))continue;
-        const r=row(equip,stones,{validate:false});if(!r)continue;
-        if(legalGear(equip)&&better(r,best))best=r;
-        const k=groupFor(data,equip)??'none',a=handRows.get(k)??[];
-        a.push(r);a.sort(scoreOrder);if(a.length>(wide?3:1))a.pop();handRows.set(k,a);
-      }
+      picked=[...new Map([...ranked.slice(0,slot==='weapon'?6:3),...groups.values()].map(v=>[keyUid(v.gear),v])).values()];
     }
-    if(mode==='both')for(const r of [...handRows.values()].flat()){
-      const adjusted=stoneSearch(r.equip,r.stones);
-      if(adjusted&&better(adjusted,best))best=adjusted;
-    }
-    // A weight-bucket beam over armor preserves a cheaper armor combination
-    // even if a single swap cannot fit under the cap. Start from hand screens
-    // plus current best and include accessories afterwards.
-    const seeds=[best,...[...handRows.values()].flat()].filter(Boolean).sort(scoreOrder).slice(0,wide?12:2);
-    for(const seed of seeds){
-      const armorSlots=['head','body','arm'];
-      const options=Object.fromEntries(armorSlots.map(s=>[s,shortlist(s,seed.equip,seed.stones)]));
-      const base={...seed.equip,...Object.fromEntries(armorSlots.map(s=>[s,null]))};
-      let beam=[{equip:base,score:seed.score,priority:seed.priority,change:seed.change,key:seed.key}];
-      for(const slot of armorSlots){
-        const buckets=new Map();
-        for(const parent of beam)for(const gear of options[slot]){
-          const equip={...parent.equip,[slot]:gear};
-          if(equipmentLocks[slot]&&keyUid(gear)!==keyUid(original[slot]))continue;
-          const total=Object.values(equip).reduce((v,g)=>v+weight(g),0);if(total>cap)continue;
-          const r=row(equip,seed.stones,{validate:false});if(!r)continue;
-          const a=buckets.get(total)??[];a.push(r);a.sort(scoreOrder);if(a.length>(wide?8:1))a.pop();buckets.set(total,a);
-        }
-        beam=[...buckets.values()].flat();
-      }
-      for(const r of beam)consider(r.equip,seed.stones);
-    }
-    // Joint accessory pair (series exclusion) plus exact coordinate descent.
-    // Strict improvement and current-kit tie rule ensure stable common cases.
-    if(best){
-      const initial=best;
-      const a=shortlist('accessory1',initial.equip,initial.stones),b=shortlist('accessory2',initial.equip,initial.stones);
-      for(const x of a)for(const y of b)consider({...initial.equip,accessory1:x,accessory2:y},initial.stones);
-      for(let pass=0;pass<(wide?5:2);pass++){
-        const previous=best;
-        for(const slot of ['head','body','arm','cloak','accessory1','accessory2']){
-          const start=best;
-          for(const gear of shortlist(slot,start.equip,start.stones))consider({...start.equip,[slot]:gear},start.stones);
-        }
-        if(mode==='both'){
-          const adjusted=stoneSearch(best.equip,best.stones);if(adjusted&&better(adjusted,best))best=adjusted;
-        }
-        if(best.key===previous.key)break;
-      }
+    const bound=slot.startsWith('accessory')?(wide?32:7):slot==='cloak'?(wide?20:4):Infinity;
+    const result=[...new Map([original[slot]??null,base[slot]??null,...picked.slice(0,bound).map(g=>g.gear)].map(g=>[keyUid(g),g])).values()];
+    shortlistCache.set(cacheKey,result);return result;
+  };
+  const mains=shortlist('weapon',baseline);
+  // Screen hand pairs and retain alternatives per weapon group.
+  const handRows=new Map();
+  for(const weapon of mains){
+    const partial={...baseline,weapon,offhand:null};
+    const localOff=shortlist('offhand',partial);
+    for(const offhand of localOff){
+      const equip={...partial,offhand};
+      probe.equip=equip;
+      if(offhand&&!canUseSlot(data,probe,'offhand',offhand,original).ok)continue;
+      if(weapon&&offhand&&weapon.uid===offhand.uid)continue;
+      if(equipmentLocks.weapon&&keyUid(weapon)!==keyUid(original.weapon)||equipmentLocks.offhand&&keyUid(offhand)!==keyUid(original.offhand))continue;
+      if(protectedSkills.some(s=>skillWeaponBlock(data,probe,s)))continue;
+      const r=row(equip,{validate:false});if(!r)continue;
+      if(legalGear(equip)&&better(r,best))best=r;
+      const k=groupFor(data,equip)??'none',a=handRows.get(k)??[];
+      a.push(r);a.sort(scoreOrder);if(a.length>(wide?3:1))a.pop();handRows.set(k,a);
     }
   }
-  if(!best)throw Error('固定枠・装備条件・魔石条件を保った構成がありません。');
-  return {equip:{...best.equip},stones:best.stones.map(s=>({...s})),score:best.score,beforeScore,
-    changedGear:SLOTS.filter(s=>keyUid(best.equip[s])!==keyUid(original[s])).length,
-    changedStones:stoneKey(best.stones)!==stoneKey(originalStones),evaluations};
+  // A weight-bucket beam over armor preserves a cheaper armor combination
+  // even if a single swap cannot fit under the cap. Start from hand screens
+  // plus current best and include accessories afterwards.
+  const seeds=[best,...[...handRows.values()].flat()].filter(Boolean).sort(scoreOrder).slice(0,wide?12:2);
+  for(const seed of seeds){
+    const armorSlots=['head','body','arm'];
+    const options=Object.fromEntries(armorSlots.map(s=>[s,shortlist(s,seed.equip)]));
+    const base={...seed.equip,...Object.fromEntries(armorSlots.map(s=>[s,null]))};
+    let beam=[{equip:base,score:seed.score,priority:seed.priority,change:seed.change,key:seed.key}];
+    for(const slot of armorSlots){
+      const buckets=new Map();
+      for(const parent of beam)for(const gear of options[slot]){
+        const equip={...parent.equip,[slot]:gear};
+        if(equipmentLocks[slot]&&keyUid(gear)!==keyUid(original[slot]))continue;
+        const total=Object.values(equip).reduce((v,g)=>v+weight(g),0);if(total>cap)continue;
+        const r=row(equip,{validate:false});if(!r)continue;
+        const a=buckets.get(total)??[];a.push(r);a.sort(scoreOrder);if(a.length>(wide?8:1))a.pop();buckets.set(total,a);
+      }
+      beam=[...buckets.values()].flat();
+    }
+    for(const r of beam)consider(r.equip);
+  }
+  // Joint accessory pair (series exclusion) plus exact coordinate descent.
+  // Strict improvement and current-kit tie rule ensure stable common cases.
+  if(best){
+    const initial=best;
+    const a=shortlist('accessory1',initial.equip),b=shortlist('accessory2',initial.equip);
+    for(const x of a)for(const y of b)consider({...initial.equip,accessory1:x,accessory2:y});
+    for(let pass=0;pass<(wide?5:2);pass++){
+      const previous=best;
+      for(const slot of ['head','body','arm','cloak','accessory1','accessory2']){
+        const start=best;
+        for(const gear of shortlist(slot,start.equip))consider({...start.equip,[slot]:gear});
+      }
+      if(best.key===previous.key)break;
+    }
+  }
+  if(!best)throw Error('固定枠と装備条件を満たす構成がありません。');
+  return {equip:{...best.equip},score:best.score,beforeScore,changedGear:best.change,evaluations};
 }

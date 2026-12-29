@@ -530,13 +530,10 @@
 .skill-improved { color: #84ebba; }
 .skill-comparison .small { font-size: .76rem; }
 
-/* Recommendation mode and individual locks stay usable on a narrow phone. */
-.auto-loadout-controls { margin:8px 0 12px; padding:10px; border:1px solid var(--line); border-radius:6px; min-width:0; }
-.auto-loadout-mode { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); align-items:center; gap:8px; }
-.auto-loadout-mode select { width:100%; min-width:0; }
-.auto-loadout-locks { margin-top:8px; }
-.auto-loadout-locks summary { cursor:pointer; padding:8px 0; }
-.auto-loadout-locks h4 { margin:12px 0 4px; font-size:.84rem; }
+/* Individual equipment locks stay usable on a narrow phone. */
+.auto-loadout-locks { margin:4px 0 8px; min-width:0; }
+.auto-loadout-locks summary { cursor:pointer; padding:10px 0; font-size:.88rem; }
+.auto-loadout-locks[open] summary { margin-bottom:4px; }
 .auto-loadout-lock-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
 .auto-loadout-lock { display:flex; align-items:center; gap:6px; padding:6px; border:1px solid var(--line); border-radius:4px; min-height:40px; overflow-wrap:anywhere; }
 .auto-loadout-lock input { flex:none; width:1.1rem; height:1.1rem; }

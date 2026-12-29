@@ -31,7 +31,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8784';
    await page.getByRole('button',{name:'おまかせ装備',exact:true}).click();
    const dialog=page.getByRole('dialog');
    await dialog.waitFor({timeout:10000}).catch(async e=>{ throw Error(e.message+'\n'+(await page.locator('body').innerText()).slice(-1200)+'\n'+errors.join('；')); });
-   assert.doesNotMatch(await dialog.innerText(),/対象★/);
+   assert.match(await dialog.innerText(),/対象★3/);
    await dialog.getByRole('button',{name:'キャンセル',exact:true}).click();
    assert.deepEqual((await snapshot()).game.party,before.game.party);
    assert.deepEqual((await snapshot()).game.storage,before.game.storage);

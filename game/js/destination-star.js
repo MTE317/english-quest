@@ -9,6 +9,11 @@ export function journeyTargetStar(data, game, currentDungeonId = null) {
     ?? validDestinationStar(data, game.worldJourney?.lastDeparture?.dungeonId);
 }
 
+// おまかせ装備は行先やパーティー平均にかかわらず本人のLvだけで判定する。
+export function equipmentTargetStar(member) {
+  return Math.max(1, Math.min(12, Math.ceil(member.lv / 10)));
+}
+
 export function levelTargetStar(game) {
   const levels = (game.party ?? []).map(member => member.lv).filter(Number.isFinite);
   return Math.max(1, Math.min(12, Math.ceil((levels.reduce((a,b)=>a+b,0) / (levels.length || 1)) / 10)));
