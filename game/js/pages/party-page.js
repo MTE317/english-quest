@@ -11,12 +11,12 @@ import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dial
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=perf-step8-1';
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=perf-step8-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=perf-step8-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=equipment-ui2-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=equipment-ui2-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
-import { storageView } from '../ui/storage-view.js?v=perf-step8-1';
+import { storageView } from '../ui/storage-view.js?v=equipment-ui2-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=perf-step8-1';
@@ -574,14 +574,16 @@ function showSlot(index, slot, container, refresh) {
   const key = `${member.id}:${slot}`;
   if (!equipmentSelection.has(key)) equipmentSelection.set(key, {});
   render(container, equipmentPicker({ data, game: session.game, member, slot, state: equipmentSelection.get(key),
-    readOnly: session.inDungeon,
+    readOnly: session.inDungeon || session.readOnly,
     onEquip: uid => {
       if (session.inDungeon) throw new Error('ダンジョンの中では装備を変えられません。');
+      if (session.readOnly) throw new Error('読み取り専用のセーブでは装備を変えられません。');
       updateParty(game => equipFromStorage(data, game, game.party[index], slot, uid));
       refresh();
     },
     onUnequip: () => {
       if (session.inDungeon) throw new Error('ダンジョンの中では装備を変えられません。');
+      if (session.readOnly) throw new Error('読み取り専用のセーブでは装備を変えられません。');
       updateParty(game => unequip(data, game, game.party[index], slot));
       refresh();
     },

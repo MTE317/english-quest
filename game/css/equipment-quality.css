@@ -1,0 +1,21 @@
+/* 正式採用前の表示部品。UI-2プレビューだけで読み込む。 */
+.quality-gear-heading { display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0; overflow-wrap:anywhere; }
+.quality-gear-mark { display:flex; align-items:center; flex-wrap:wrap; gap:6px; color:var(--accent); font-weight:700; }
+.quality-gear-mark span:last-child { border:1px solid var(--line); border-radius:5px; padding:0 5px; color:var(--text); }
+.quality-comparison-head { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.quality-comparison-head h3 { font-size:.9rem; margin:0 0 6px; color:var(--muted); }
+.quality-comparison-head > div { padding:8px; border:1px solid var(--line); border-radius:8px; min-width:0; }
+.quality-results .shop-slot { min-width:0; overflow-wrap:anywhere; }
+.quality-results .shop-grid { max-height:none; overflow:visible; grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr)); }
+.quality-capacity { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.quality-capacity strong { margin-right:6px; }
+.quality-capacity span { color:var(--muted); }
+.quality-capacity .used { color:var(--accent); }
+.magic-stone-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; }
+.magic-stone-row p { margin:4px 0; overflow-wrap:anywhere; }
+.magic-stone-row button { min-width:70px; padding:8px; margin:0; }
+@media(max-width:350px) { .magic-stone-row { grid-template-columns:minmax(0,1fr); } .magic-stone-row button { width:100%; } }
+
+.quality-stone-placeholder { display:inline-block; width:32px;height:32px;flex:0 0 32px;background:url('../art/items/material-icons.png') 0 0/320px 288px;image-rendering:pixelated; }
+.quality-comparison-head .gain,.quality-gear-heading .gain { color:var(--good); }
+.quality-results .quality-gear-heading { align-items:center; }

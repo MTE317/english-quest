@@ -6,7 +6,7 @@ import { weaponCategoryFeature } from '../individual-equipment.js?v=gear12-1';
 import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
-  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=perf-step8-1';
+  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=equipment-ui2-1';
 
 const title = (data,gear) => gear ? gearDef(data,gear).name+(gear.enh ? ` +${gear.enh}`:'') : '未装備';
 const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear), data) ?? uiIcon('gear') : uiIcon('gear');
@@ -138,7 +138,8 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
   }
   function drawPage(focus=false) {
     const p=equipmentPage(entries,state); state.page=p.page;
-    summary.textContent=p.total?`${p.total}件中 ${p.start+1}〜${p.start+p.entries.length}件`:'条件に合う装備がありません。';
+    summary.textContent=p.total?`全${entries.length}件 ／ 該当${p.total}件 ／ ${p.start+1}〜${p.start+p.entries.length}件を表示`:
+      entries.length?'条件に合う装備がありません。':'この枠の所持装備がありません。';
     render(grid,p.entries.map(entry=>{
       const base=equipmentBaseRows(data,member,entry.gear);
       const button=el('button',{type:'button',class:'shop-slot','data-rarity':entry.rarity,'data-gear-uid':entry.gear.uid,
@@ -153,9 +154,11 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
       return button;
     }));
     render(nav,
+      el('button',{type:'button',disabled:p.page===0,'data-equipment-page':'first',onclick:()=>{state.page=0;drawPage(true);}},'最初'),
       el('button',{type:'button',disabled:p.page===0,'data-equipment-page':'prev',onclick:()=>{state.page--;drawPage(true);}},'前へ'),
       el('span',{},`${p.page+1} / ${p.pages}`),
-      el('button',{type:'button',disabled:p.page+1===p.pages,'data-equipment-page':'next',onclick:()=>{state.page++;drawPage(true);}},'次へ'));
+      el('button',{type:'button',disabled:p.page+1===p.pages,'data-equipment-page':'next',onclick:()=>{state.page++;drawPage(true);}},'次へ'),
+      el('button',{type:'button',disabled:p.page+1===p.pages,'data-equipment-page':'last',onclick:()=>{state.page=p.pages-1;drawPage(true);}},'最後'));
     if(focus)grid.focus({preventScroll:true});
   }
   function selectFilter(key,label,options) {
@@ -170,13 +173,28 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
     types.push([state.type,label]);
   }
   state.sort ||= 'type';
-  render(controls,
+  const stars = [...new Set(entries.map(e=>e.def.star).filter(Number.isFinite))].sort((a,b)=>a-b);
+  if (state.star && !stars.some(n=>String(n)===String(state.star))) stars.push(Number(state.star));
+  function drawControls() {
+    render(controls,
+    el('label',{class:'equipment-search'},'名前検索',el('input',{type:'search',value:state.query??'',
+      'aria-label':'装備の名前検索',placeholder:'名前の一部を入力',
+      oninput:e=>{state.query=e.target.value;state.page=0;drawPage();}})),
+    selectFilter('star','装備の★',[['','すべて'],...stars.sort((a,b)=>a-b).map(n=>[String(n),'★'+n])]),
     selectFilter('type',slot==='weapon'?'武器種類':'装備種類',[['','すべて'],...types]),
     ['weapon','offhand'].includes(slot)?selectFilter('hands','持ち方',[['','すべて'],['1','片手'],['2','両手']]):null,
     selectFilter('rarity','レアリティ',[['','すべて'],...data.rarityTable.map(r=>[r.id,r.name]),['unique',rarityLabel(data, 'unique')]]),
     selectFilter('sort','並び替え',[['type','種類順'],['rarity','レアリティ順'],['star','★順'],['recent','入手順（新しい順）']]),
     el('label',{class:'equipment-unavailable-toggle'},el('input',{type:'checkbox',checked:!!state.showUnavailable,
-      onchange:event=>{state.showUnavailable=event.target.checked;state.page=0;drawPage();}}),'装備不可も表示'));
+      onchange:event=>{state.showUnavailable=event.target.checked;state.page=0;drawPage();}}),'装備不可も表示'),
+    el('button',{type:'button',class:'equipment-reset',
+      onclick:()=>{
+        for(const key of ['query','star','type','hands','rarity','showUnavailable','selected']) delete state[key];
+        state.page=0;drawControls();drawPage();
+        controls.querySelector?.('.equipment-reset')?.focus({preventScroll:true});
+      }},'絞り込み解除'));
+  }
+  drawControls();
   render(results,summary,grid,nav);
   render(root,el('h2',{},`${SLOT_LABEL[slot]}の装備`),currentCard(data,member,current,()=>{
     try { onUnequip(); } catch(e) {message.textContent=e.message;}
