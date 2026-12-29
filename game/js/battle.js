@@ -577,7 +577,7 @@ function endRound(data, game, b, onEnemyAction) {
     if(!charge||charge.round>b.round)continue;
     delete enemy.redesignCharge;
     if(checkEnd(game,b))break;
-    if(!enemyCanAct(enemy)||chargeForbidden(enemy,charge.skill)) {log(b, `${enemy.name}の構えが崩れた`);continue;}
+    if(!enemyCanAct(enemy)) {log(b, `${enemy.name}の構えが崩れた`);continue;}
     enemyTurn(data,game,b,i,onEnemyAction,charge);
   }
   // Fixed accessory recovery only on completed rounds of a still-active battle.
@@ -1793,7 +1793,7 @@ export function resolvePending(data, game, b, correct) {
     a.advancedAction.selectedNormal=true;
     const beast=a.beast?{id:'druid_beast_attack',kind:'attack',elements:['blunt'],effect:{master:true,base:'phys',element:'blunt',m:.75,rules:{nature_beast:true,nature_normal_attack:true}}}:null;
     const thrift=horizonThrift(data,m);
-    doAttack(data, game, b, i, beast, act.target,cm*(1-(thrift?.penalty??0)), { selectedNormal:true });
+    doAttack(data, game, b, i, beast, act.target,cm*(1-(thrift?.penalty??0)), { selectedNormal:true, correctAnswer:correct });
     if (correct) {
       const max = maxMp(data, m);
       const recovery = Math.min(max - m.mp, Math.ceil(max * (data.balance.mp_rules?.normal_attack_regen_rate ?? 0)));
@@ -2120,10 +2120,23 @@ export function skillAffinityTargets(data, game, battle, actor, action, indices)
       unknownChoice = true;
       return 1;
     };
-    const { elements, elementShares } = attackProfile(data, member, ally, enemy, skill, false, knownRate, formula);
-    // Don't reveal any partial classification: all contributing elements must be known.
+    const profile = attackProfile(data, member, ally, enemy, skill, false, knownRate, formula);
+    // A preview borrows the persisted departure loadout, without creating an
+    // action root in the live battle. Respect the same guards and conversion
+    // inputs as the actual direct attack; matching-only stones leave affinity unchanged.
+    const previewBattle = formula && battle.magicStoneLoadouts ? {
+      ...battle, voluntaryActor: actor,
+      magicStoneRoot: action.type === 'landing' && !ally.landingReady?.magicStoneRoot ? null :
+        startMagicStoneRoot(battle,member,actor,skill,1,index,{normal:Boolean(normal),landing:action.type==='landing'?ally.landingReady?.magicStoneRoot??null:null})
+    } : null;
+    const root = previewBattle ? magicStoneDirectRoot(previewBattle,member,actor,skill,{primary:true,selectedNormal:Boolean(normal)}) : null;
+    const plan = root ? stoneAttackPlan(data,member,ally,skill,profile,root) : null;
+    const elements = plan?.elements ?? profile.elements;
+    const shares = plan?.shares ?? profile.elementShares;
+    // Don't reveal any partial classification: all contributing elements,
+    // including newly converted ones, must be known before displaying a grade.
     if (formula && (unknownChoice || elements.some(id => id !== 'none' && !known.has(id)))) continue;
-    const affinity = formula ? splitAffinityLabel(affinityAverage(elements, knownRate, elementShares))
+    const affinity = formula ? splitAffinityLabel(affinityAverage(elements, knownRate, shares))
       : hitEffectiveness(attackElementMultiplier(elements, knownRate, skill));
     if (affinity !== 'normal') affinities.set(index, affinity);
   }
@@ -2165,6 +2178,17 @@ function experimentalAttackReference(data, member, ally, stats, {weapon,wt,base}
 function attackElementMultiplier(elements, rate, skill) {
   const multiplier = elements.length ? Math.max(...elements.map(rate)) : 1;
   return skill?.effect.noresist && multiplier > 0 ? Math.max(1, multiplier) : multiplier;
+}
+
+// Keep target-affinity preview and damage execution on the same conversion path.
+function stoneAttackPlan(data,member,ally,skill,profile,root,{offhand=false}={}) {
+  const { weapon, elements, elementShares, basicShares, base, kind } = profile;
+  const fixedElements=design(skill)?.fixed??skill?.effect.rules?.sea_fixed??industryRule(skill)?.elements??
+    (skill?.effect.element&&skill.effect.element!=='best'?[skill.effect.element,...(skill.effect.rules?.secondary_element??[])]:[]);
+  return convertMagicStoneParts(root,{elements,elementShares,basicShares,base,kind,
+    fixedElements,temporary:Boolean(ally.imbue||allySeaEnchant(ally)),offhand,
+    legacyElement:!basicShares&&Object.keys(weapon?battleGearEffects(data,member,weapon):{}).some(key=>key.startsWith('ELEMENT:')),
+    actualMixed:Boolean(ally.advancedAction?.sovereignCast?.switched||elements.some(el=>!root.authoredSkillElements.includes(el)))});
 }
 
 /**
@@ -2226,14 +2250,10 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     ||Object.values(a.masterEffects??{}).some(effect=>effect.industryWeak>0);
   const formula = seaSkillFormula(b,skill)??(industryWeakActive?{...seaC50,affinityMode:'split'}:null);
   const split = formula && formula.affinityMode !== 'legacy';
-  const { weapon, wt, base, kind, elements: els, elementShares, basicShares, imbued, seaShared } = attackProfile(data, m, a, enemy, skill, offhand, undefined, split ? formula : null);
+  const profile = attackProfile(data, m, a, enemy, skill, offhand, undefined, split ? formula : null);
+  const { weapon, wt, base, kind, elements: els, elementShares, basicShares, imbued, seaShared } = profile;
   const stoneRoot=split?magicStoneDirectRoot(b,m,i,skill,{primary:stonePrimary,reaction,selectedNormal}):null;
-  const fixedElements=stoneRoot?(design(skill)?.fixed??skill?.effect.rules?.sea_fixed??industryRule(skill)?.elements??
-    (skill?.effect.element&&skill.effect.element!=='best'?[skill.effect.element,...(skill.effect.rules?.secondary_element??[])]:[])):[];
-  const stonePlan=stoneRoot?convertMagicStoneParts(stoneRoot,{elements:els,elementShares,basicShares,base,kind,
-    fixedElements,temporary:Boolean(a.imbue||allySeaEnchant(a)),offhand,
-    legacyElement:!basicShares&&Object.keys(weapon?battleGearEffects(data,m,weapon):{}).some(key=>key.startsWith('ELEMENT:')),
-    actualMixed:Boolean(a.advancedAction?.sovereignCast?.switched||els.some(el=>!stoneRoot.authoredSkillElements.includes(el)))}):null;
+  const stonePlan=stoneRoot?stoneAttackPlan(data,m,a,skill,profile,stoneRoot,{offhand}):null;
   const resolvedEls=stonePlan?.elements??els,resolvedShares=stonePlan?.shares??elementShares;
   if(base==='weapon')cm*=proficiency(design(skill),wt?.name);
   const generation = battleCombatGeneration(data, b);
@@ -2597,7 +2617,7 @@ function describeHit({ crits, em, misses, effectiveness }) {
   return [crits ? '会心！' : '', label, misses ? 'はずれた…' : ''].join('');
 }
 
-function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = false, spentMp = 0, selectedTargets = null, secondaryTarget = null, selectedNormal = false } = {}) {
+function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = false, spentMp = 0, selectedTargets = null, secondaryTarget = null, selectedNormal = false, correctAnswer = false } = {}) {
   const m = game.party[i];
   const a = b.allies[i];
   if (a.advancedAction) a.advancedAction.executed = true;
@@ -2657,7 +2677,9 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     if (dealt <= 0) return;
     actualDamage += dealt;
     const weakMp = ruleNumber(data, m, 'normal_weak_mp');
-    if (!skill && primary && cm === 1 && (hit.effectiveness ? ['weak','strongWeak'].includes(hit.effectiveness) : hit.em > 1) && weakMp > 0 && !weakMpGranted) {
+    // 正誤を威力係数から推測しない。徹底節約で威力が下がっても正答であり、
+    // 混乱による質問なしの攻撃は cm=1 でも正答ではない。
+    if (!skill && primary && selectedNormal && correctAnswer && (hit.effectiveness ? ['weak','strongWeak'].includes(hit.effectiveness) : hit.em > 1) && weakMp > 0 && !weakMpGranted) {
       grantMp(Math.ceil(maxMp(data, m) * weakMp), '弱点を捉えた！');
       weakMpGranted = true;
     }
@@ -2716,7 +2738,9 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     if(a.strategistUltimate?.damage)delete a.strategistUltimate.damage;
     if(a.winCrit && (!skill||skill.job==='gambler'&&(!skill.effect.rules?.gamble||!a.advancedAction?.gambleRisk)))delete a.winCrit;
     for(const hit of primaryHits)if(a.analysisMarks?.[hit.target])delete a.analysisMarks[hit.target];
-    let followupUsed=specialistFollowups(data,game,b,i,skill,cm,primaryTarget,secondaryTarget,primaryHits);
+    // The ordinary follow-up already spent the voluntary action's shared slot.
+    // Do not let specialist/party/familiar reactions claim it a second time.
+    let followupUsed=extraHitGranted||specialistFollowups(data,game,b,i,skill,cm,primaryTarget,secondaryTarget,primaryHits);
     if(usesSkillRefresh(data,m)&&m.skillRefreshVersion>=15&&b.voluntaryActor===i&&(selectedNormal||sovereignWeapon(skill))){
       const target=primaryHits.find(x=>x.damage>0&&b.enemies[x.target]?.hp>0)?.target;
       if(!followupUsed&&target!=null)for(let j=0;j<game.party.length;j++){
@@ -3110,7 +3134,7 @@ function resolveStoneProc(data,game,b,actor,skill){
     const st=data.statusEffects.get(id);
     const probability=st?enemyStatusChance(data,enemy,b.round,id,rate,CONTROL_KINDS.has(st.kind)):0;
     if(probability>0&&chance(b,probability))
-      applyLandedEnemyStatus(data,b,target,id,stoneDotSource(data,game,b,actor,id,1,{proc:true}));
+      applyLandedEnemyStatus(data,game,b,target,id,stoneDotSource(data,game,b,actor,id,1,{proc:true}));
   }
 }
 
@@ -3120,8 +3144,14 @@ function stoneDotSource(data,game,b,actor,id,potency,{intrinsic=false,proc=false
   if(proc){ const m=game.party[actor];potency=1+Math.min(f(data,'dot_power_cap'),(memberMods(data,m).dot_power??0)+(['poison','toxic'].includes(id)?ruleNumber(data,m,'arcana_poison_dot'):0));}
   const delta=Math.min(rootStoneValue(b,actor,root.originSkillId,'dot_power',proc?['DP','D']:['D'])/100,Math.max(0,2-potency));
   if(!delta)return {actor,potency};
-  const garden=id!=='bleed'&&game.party[actor]?.skillRefreshVersion>=9?gardenValue(passiveRules(data,game.party[actor]),'dotPower'):0;
+  const garden=game.party[actor]?.skillRefreshVersion>=9?gardenValue(passiveRules(data,game.party[actor]),'dotPower'):0;
   return {actor,potency:potency*(1+garden)+delta,stoneDot:{base:potency,bonus:delta}};
+}
+
+// 毒・猛毒・火傷・出血に共通。魔石の確定威力には自然系倍率も既に含む。
+function enemyDotPotency(data,game,state){
+  return (state.potency ?? 1) * (state.stoneDot ? 1
+    : 1 + (game.party[state.actor]?.skillRefreshVersion>=9 ? gardenValue(passiveRules(data,game.party[state.actor]),'dotPower') : 0));
 }
 
 // 呪術は従来の技能固有16種だけ。追加付与の新3種には波及させない。
@@ -3155,7 +3185,7 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const trick=['blind','confusion'].includes(id)?stagecraftValue(stagecraft,'trickRate'):id==='taunt'?stagecraftValue(stagecraft,'lureRate'):0;
   const old=Boolean(b.enemies[target]?.statuses[id]);
   const authoredRate=supportStatusRate(data,member,id,base[1]*(1+trick));
-  const applied=inflictEnemy(data, b, target, [base[0], Math.min(.95,authoredRate+danceCharm)], cm,
+  const applied=inflictEnemy(data, game, b, target, [base[0], Math.min(.95,authoredRate+danceCharm)], cm,
     (mods.stat_rate ?? 0) + skillRate + ruleNumber(data,member,'tactics_status_rate') + (targetId==='bind'?ruleNumber(data,member,'soul_bind_rate'):0) + (actionSkill?.effect?.tags?.includes('magic')?ruleNumber(data,member,'industry_status_rate'):0)
        + (targetId==='stun'?ruleNumber(data,member,'industry_stun_rate'):0) + arcanaStatus + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
     stoneDotSource(data,game,b,actor,targetId,1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0) + arcanaDot
@@ -3182,7 +3212,7 @@ function spreadPoison(data, game, b, actor, defeated) {
 }
 
 /** 敵に状態異常をかける。継続ダメージと行動封じを別々に調整する。 */
-function inflictEnemy(data, b, e, [name, rate], cm, statRate = 0, source = {}) {
+function inflictEnemy(data, game, b, e, [name, rate], cm, statRate = 0, source = {}) {
   const enemy = b.enemies[e];
   enemy.statusHits ??= {};
   const alias = STATUS_ALIASES[name];
@@ -3193,10 +3223,10 @@ function inflictEnemy(data, b, e, [name, rate], cm, statRate = 0, source = {}) {
   if (key === 'poison' && enemy.statuses.toxic) return false;
   const p = enemyStatusChance(data, enemy, b.round, key, statusBaseRateFor(data,key,rate) * cm * (1 + statRate), control);
   if (!chance(b, p)) { log(b, `${enemy.name}には効かなかった`); return false; }
-  return applyLandedEnemyStatus(data,b,e,name,source);
+  return applyLandedEnemyStatus(data,game,b,e,name,source);
 }
 
-function applyLandedEnemyStatus(data,b,e,name,source={}) {
+function applyLandedEnemyStatus(data,game,b,e,name,source={}) {
   const enemy=b.enemies[e],alias=STATUS_ALIASES[name];
   const st=data.statusByName.get(name)??data.statusEffects.get(name);
   if(!st&&!alias)return false;
@@ -3211,13 +3241,16 @@ function applyLandedEnemyStatus(data,b,e,name,source={}) {
   } else if (st) {
     if(st.id==='toxic')delete enemy.statuses.poison;
     const current = enemy.statuses[st.id];
-    if(DOT_IDS.has(st.id)&&(source.stoneDot||current?.stoneDot)){
-      const old=current?.potency??0,next=source.potency??1;
-      if(current&&(next<old||next===old&&source.actor!==current.actor))return false;
+    const stoneComparison=DOT_IDS.has(st.id)&&(source.stoneDot||current?.stoneDot);
+    if(stoneComparison&&current){
+      // 侵蝕付きは自然系倍率まで確定済み。通常の威力は実行時倍率なので、
+      // 保存値をそのまま比較すると実効威力が低い付与で置き換わる。
+      const old=enemyDotPotency(data,game,current),next=enemyDotPotency(data,game,source);
+      if(next<old||next===old&&source.actor!==current.actor)return false;
     }
     enemy.statuses[st.id] = { turns: enemyStatusDuration(st.id, enemy.boss, control, st.turns),
       n: current?.n ?? 1, actor: source.actor,
-      potency: source.stoneDot?source.potency:Math.max(current?.potency ?? 1, source.potency ?? 1),
+      potency: stoneComparison?source.potency??1:Math.max(current?.potency ?? 1, source.potency ?? 1),
       ...(source.stoneDot?{stoneDot:source.stoneDot}:{}),
       ...(current?.preserved && {preserved:true}),
       ...(current?.arcanaAmplified && {arcanaAmplified:true}) };
@@ -3256,7 +3289,7 @@ export function tryV4SkillProc(data,game,b,actor,skill,cm,primaryTarget,hits) {
   if(!selected)return false;
   const potency=1+Math.min(f(data,'dot_power_cap'),(memberMods(data,member).dot_power??0)
     +(battleAffix(data,member,'DOT_POWER')+battleAffix(data,member,'DOT_POWER:'+selected))/100);
-  return applyLandedEnemyStatus(data,b,target,selected,{actor,potency});
+  return applyLandedEnemyStatus(data,game,b,target,selected,{actor,potency});
 }
 
 /** 弱い強化で強い強化を上書きしたり、弱い技で強い効果だけを延長しない。 */
@@ -3276,7 +3309,11 @@ function basicJobHealing(data, game, b, actor, target, amount, shieldRate = 0) {
   const p=passiveRules(data,caster),low=recipient.hp<=maxHp(data,recipient)*.30;
   const sovereign=sovereignValue(p,'heal')+(game.party.some(m=>m.hp<=0)?sovereignValue(p,'healDown'):0)
     +(low?sovereignValue(p,'healLow'):0);
-  const excess=Math.max(0,amount+recipient.hp-maxHp(data,recipient));
+  // An overheal barrier is a secondary result of a legal healing action, not
+  // a direct protection skill. Use the live HP ceiling so temporary extra HP
+  // is healed first rather than counted a second time as surplus.
+  const excess=recipient.hp>0&&!has(b.allies[target],'noheal',data)
+    ? Math.max(0,amount+recipient.hp-battleMaxHp(data,game,b,target)) : 0;
   const conversion = excess && ruleNumber(data, caster, 'f2Overheal');
   if (conversion) {
     const key = 'staff:' + actor;
@@ -3375,7 +3412,7 @@ function natureContext(data,game,b,i,cm=1,skill=null){
       const authored=root?.originSkillId===skill?.id;
       if(authored)root.intrinsicRolls.push({targetStableId:b.enemies[target]?.magicStoneTargetId,statusId:key});
       const bonus=authored&&canAmplifyIntrinsicStatus(key)?rootStoneValue(b,i,skill.id,'status_rate',['S'])/100:0;
-      const applied=inflictEnemy(data,b,target,[status,rate*(1+bonus)],multiplier,0,stoneDotSource(data,game,b,i,key,1,{intrinsic:authored}));
+      const applied=inflictEnemy(data,game,b,target,[status,rate*(1+bonus)],multiplier,0,stoneDotSource(data,game,b,i,key,1,{intrinsic:authored}));
       if(applied&&b.enemies[target].statuses[status])b.enemies[target].statuses[status].turns=enemyStatusDuration(status,b.enemies[target].boss,true,turns);
       return applied;
     },
@@ -3388,7 +3425,7 @@ function natureContext(data,game,b,i,cm=1,skill=null){
       if(result.landed&&result.damage>0&&status){const root=b.magicStoneRoot,authored=!snapshot&&root?.originSkillId===skill?.id;
         if(authored)root.intrinsicRolls.push({targetStableId:b.enemies[target]?.magicStoneTargetId,statusId:status.id});
         const bonus=authored&&canAmplifyIntrinsicStatus(status.id)?rootStoneValue(b,i,skill.id,'status_rate',['S'])/100:0;
-        const applied=inflictEnemy(data,b,target,[status.id,status.rate*(1+bonus)],cm,0,stoneDotSource(data,game,b,i,status.id,1,{intrinsic:authored}));
+        const applied=inflictEnemy(data,game,b,target,[status.id,status.rate*(1+bonus)],cm,0,stoneDotSource(data,game,b,i,status.id,1,{intrinsic:authored}));
         if(applied)b.enemies[target].statuses[status.id].turns=enemyStatusDuration(status.id,b.enemies[target].boss,true,status.turns);}
       return result;
     },
@@ -4982,7 +5019,7 @@ function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physic
         effective=enemy.hp<before;
       }else{
         const id=mark.status.id,existed=Boolean(enemy.statuses[id]);
-        const applied=inflictEnemy(data,b,index,[id,mark.status.rate],mark.cm,mark.statRate??0,{actor});
+        const applied=inflictEnemy(data,game,b,index,[id,mark.status.rate],mark.cm,mark.statRate??0,{actor});
         if(applied&&enemy.statuses[id])
           enemy.statuses[id].turns=enemy.boss&&CONTROL_KINDS.has(data.statusEffects.get(id)?.kind)
             ?Math.min(1,mark.status.turns):mark.status.turns;
@@ -5217,7 +5254,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     if (START_DOT.has(st?.kind) && !roundEffects.startDots?.includes(id)) {
       (roundEffects.startDots ??= []).push(id);
       const desired = Math.round(enemy.maxHp * statusValueFor(data,id,'enemy') * (enemy.boss ? f(data, 'boss_dot_mul') : 1)
-        * (id==='toxic' ? Math.min(3,state.n??1) : 1) * (state.potency ?? 1) * (state.stoneDot?1:1 + (game.party[state.actor]?.skillRefreshVersion>=9 ? gardenValue(passiveRules(data,game.party[state.actor]),'dotPower') : 0)));
+        * (id==='toxic' ? Math.min(3,state.n??1) : 1) * enemyDotPotency(data,game,state));
       const dealt = Math.min(enemy.hp, dotRoom, desired);
       if (dealt > 0) recordHit(b, 'enemy', e, dealt, state.actor == null ? undefined : { side: 'ally', i: state.actor });
       enemy.hp = Math.max(0, enemy.hp - dealt);
@@ -5264,7 +5301,40 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     return;
   }
 
+  // An interrupted charge still owns this round's action opportunity.
+  // Apply the ordinary start/finish effects; only the offensive execution is cancelled.
+  if (charge && chargeForbidden(enemy,charge.skill)) {
+    cancelCharge();
+    finish();
+    return;
+  }
+
+  // 希少種にも通常の行動時ダメージを適用する。拘束で行動しない場合はここへ達しない。
+  const applyBleed=()=>{
+    const bleed = data.statusEffects.get(statusOfKind(enemy, 'dot_on_action', data));
+    if (bleed && !roundEffects.bleed) {
+      roundEffects.bleed = true;
+      const state = enemy.statuses[bleed.id];
+      const damage = Math.min(enemy.hp, dotRoom, Math.max(1, Math.round(enemy.maxHp * statusValueFor(data,bleed.id,'enemy') * enemyDotPotency(data,game,state)
+        * (enemy.boss ? f(data, 'boss_dot_mul') : 1))));
+      if (damage > 0) {
+        enemy.hp -= damage;
+        recordHit(b, 'enemy', e, damage, state.actor == null ? undefined : { side:'ally', i:state.actor });
+        log(b, `${enemy.name}は出血で ${damage}のダメージ`);
+      }
+      roundEffects.dotRoom = dotRoom-damage;
+      if(gardenMarkPresent) enemy.gardenDotRoom=dotRoom-damage;
+      const owner = game.party[state.actor];
+      if (enemy.hp === 0 && owner) {
+        owner.mp = Math.min(maxMp(data, owner), owner.mp + (memberMods(data, owner).kill_mp ?? 0));
+        spreadPoison(data, game, b, state.actor, enemy);
+      }
+    }
+  };
+
   if (enemy.rare) {
+    applyBleed();
+    if (enemy.hp<=0) { finish(); return; }
     const action=rareTurn(enemy,p=>chance(b,p));
     const rareKind = {
       '逃げ出した！':'escape', '傷を癒やした！':'heal', '身をひるがえした！':'buff',
@@ -5286,25 +5356,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     finish();
     return;
   }
-  const bleed = data.statusEffects.get(statusOfKind(enemy, 'dot_on_action', data));
-  if (bleed && !roundEffects.bleed) {
-    roundEffects.bleed = true;
-    const state = enemy.statuses[bleed.id];
-    const damage = Math.min(enemy.hp, dotRoom, Math.max(1, Math.round(enemy.maxHp * statusValueFor(data,bleed.id,'enemy') * (state.potency ?? 1)
-      * (enemy.boss ? f(data, 'boss_dot_mul') : 1))));
-    if (damage > 0) {
-      enemy.hp -= damage;
-      recordHit(b, 'enemy', e, damage);
-      log(b, `${enemy.name}は出血で ${damage}のダメージ`);
-    }
-    roundEffects.dotRoom = dotRoom-damage;
-    if(gardenMarkPresent) enemy.gardenDotRoom=dotRoom-damage;
-    const owner = game.party[state.actor];
-    if (enemy.hp === 0 && owner) {
-      owner.mp = Math.min(maxMp(data, owner), owner.mp + (memberMods(data, owner).kill_mp ?? 0));
-      spreadPoison(data, game, b, state.actor, enemy);
-    }
-  }
+  applyBleed();
   let forcedMagic=false;
   if (forced && enemy.hp > 0) {
     const target = pick(b, forcedTargets);
@@ -5332,7 +5384,13 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   if (multi && intent.sweep) enemy.sweepUsedRound = b.round;
   const eligibleV2=alive.filter(i=>(enemy.sureHit||!isAirborne(b,i))&&!b.allies[i].statuses?.petrify);
   if (redesigned && advanceRedesignPhase(enemy)) log(b,`${enemy.name}の戦い方が変わった`);
-  const options=redesigned&&!charge?redesignChoices(data,game,b,e,eligibleV2,maxHp):[];
+  // highestAttack on a friendly enemy target uses its actual current attack
+  // stats, just as targeting a player does, not its HP ratio.
+  const enemyAttackValue = unit => Math.max(...['str','mag'].map(key=>unit[key]
+    * statModifier(data,bval(unit.buffs??{},key),enemyStatDebuff(data,unit,key)
+      + (key==='str'&&unit.statuses.burn ? BURN_STR_DOWN.enemy : 0),unit.boss)
+    * (unit.statuses.fear ? .8 : 1)));
+  const options=redesigned&&!charge?redesignChoices(data,game,b,e,eligibleV2,maxHp,enemyAttackValue):[];
   const priority=options.filter(x=>x.skill.priority>0&&(!x.skill.priorityOnce||!enemy.redesignPrioritiesUsed?.[x.skill.id])).sort((a,c)=>a.skill.priority-c.skill.priority)[0];
   const weightedOptions=options.filter(x=>x.skill.weight>0);
   const selected=priority??(weightedOptions.length?weighted(b,weightedOptions,x=>x.skill.weight):null);
