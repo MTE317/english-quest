@@ -9,8 +9,10 @@ import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, indi
 import { AFFIX_V4_STACK_LIMITS, isAffixV4Gear, groupAffixForStatusV4 } from './affix-design-v4.js';
 import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
+import {equippedMagicStones} from './magic-stone-state.js';
+import {magicStoneCatalog} from './magic-stone-catalog.js';
 import { design, equippedProficiency } from './f2.js';
-import { roleScore, skillProfile } from './recommendation-roles.js';
+import { roleScore, skillProfile, fixedRecommendationBonus } from './recommendation-roles.js';
 import { shieldRecommendationBonus, skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 // パーティのキャラ：能力値・装備8枠・レベル。
 // 式は data/balance.json から読む。balance.json に式として書かれていないもの（説明の文だけのもの）は、
@@ -107,7 +109,7 @@ function canUseSlot(data, member, slot, gear, existing = member.equip) {
   const def = gearDef(data, gear);
   if(isFixedEquipmentGear(gear)){
     if(Object.entries(existing??{}).some(([s,g])=>s!==slot&&g&&!isFixedEquipmentGear(g)))return {ok:false,reason:'新旧装備は混在できません'};
-    if(def.slot==='accessory'&&Object.entries(existing??{}).some(([s,g])=>s!==slot&&isFixedEquipmentGear(g)&&gearDef(data,g).series===def.series))return {ok:false,reason:'同じアクセサリー系列は重複装着できません'};
+    if(def.slot==='accessory'&&Object.entries(member.equip??{}).some(([s,g])=>s!==slot&&isFixedEquipmentGear(g)&&gearDef(data,g).series===def.series))return {ok:false,reason:'同じアクセサリー系列は重複装着できません'};
   }else if(usesFixedEquipment(member))return {ok:false,reason:'新装備世代には旧装備を装着できません'};
   if (!slotAcceptsGear(slot, def)) return { ok: false, reason: `${SLOT_LABEL[slot]}の枠にはつけられない` };
   const required = equipmentRequiredLevel(def, data);
@@ -804,7 +806,7 @@ function makeRoleEvaluator(data, member, skills, targetStar) {
   const hands = new Map(), gearValues = new Map(), gearStars = new Map();
   return () => {
     const {weapon,offhand} = member.equip;
-    const key = (weapon?.uid ?? '') + '/' + (offhand?.id ?? '');
+    const key = (weapon?.uid ?? '') + '/' + (offhand?.uid ?? '');
     if (!hands.has(key)) {
       const ready = skills.map(s=>effectiveSkill(data,member,s)).filter(s=>!skillEquipmentBlock(data,member,s));
       const kind = isFixedEquipmentGear(weapon)?gearDef(data,weapon).kind:data.equipment.get(weapon?.id)?.kind;
@@ -817,13 +819,19 @@ function makeRoleEvaluator(data, member, skills, targetStar) {
         },
         profile: skillProfile(ready, kind ?? 'none', data.weaponTypes.get(kind)?.name),
         shield: shieldRecommendationBonus(data,member,ready),
-        weapon: data.weaponTypes.get(kind),
+        weapon: fixedBattleWeaponType(data,weapon,data.weaponTypes.get(kind)),
         element: weapon && gearDef(data,weapon).addedElement,
         scythe: ready.some(s=>usesFixedEquipment(member)?fixedScytheSpellEligible(s):s.effect.rules?.scythe_spell),
       });
     }
     const context = hands.get(key);
     const effects = Object.create(null);
+    const fixed = usesFixedEquipment(member) ? fixedLoadout(data,member) : null;
+    if (fixed) {
+      for (const [id,v] of Object.entries(fixed.element)) effects['ELEM_RES:'+id]=v;
+      for (const [id,v] of Object.entries(fixed.status)) effects['STATUS_RES:'+id]=v;
+      effects.HIT=fixed.hit;
+    }
     for (const gear of Object.values(member.equip)) {
       if (!gear) continue;
       if (!gearValues.has(gear)) gearValues.set(gear,Object.entries(gearEffects(gear,gearDef(data,gear),data,member)));
@@ -832,7 +840,7 @@ function makeRoleEvaluator(data, member, skills, targetStar) {
       }
     }
     const st = computeStats(data,member);
-    return context.shield + roleScore(data,member,st,equipmentAttackPreview(data,member,st),
+    return context.shield + (fixed ? fixedRecommendationBonus(member,st,fixed) : 0) + roleScore(data,member,st,equipmentAttackPreview(data,member,st),
       context,effects,context.scythe ? scytheSpellPower(data,member) : 0,
       qigong=>commonWeaponSupport(data,member,weapon,{discipline:qigong?'qigong':null}));
   };
@@ -901,7 +909,9 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
   const original = { ...member.equip };
   const pool = [...new Map([...Object.values(original), ...game.storage.gear]
     .filter(Boolean).map(gear => [gear.uid, gear])).values()];
-  const locks = member.equipmentLocks ?? {};
+  const locks = { ...(member.equipmentLocks ?? {}) };
+  // The ordinary recommendation transaction must never silently detach weapon-specific stones.
+  if (usesFixedEquipment(member) && equippedMagicStones(game,member.id).some(s=>magicStoneCatalog.item(s.itemId)?.group!=='all')) locks.weapon=true;
   const availability = equipmentSkillAvailability(data, probe);
   const currentSkills = availability.filter(({ skill }) => skill.job === member.job).map(({ skill }) => skill);
   // 初めて就く職にも装備を選べるよう、その職の各経路の最初の攻撃・回復・全体強化技能を
@@ -964,7 +974,7 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
   const candidates = slot => locks[slot] ? [original[slot]]
     : [best[slot], null, ...pool.filter(gear => {
       const def = gearDef(data, gear);
-      return slotAcceptsGear(slot, def) && (member.lv >= equipmentRequiredLevel(def, data) || original[slot]?.uid === gear.uid);
+      return (!usesFixedEquipment(member)||isFixedEquipmentGear(gear)) && slotAcceptsGear(slot, def) && (member.lv >= equipmentRequiredLevel(def, data) || original[slot]?.uid === gear.uid);
     })];
   if (usesEquipmentWeight(member)) {
     // Beam by budget, so a lighter slot can unlock another slot's upgrade.
@@ -986,6 +996,19 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
         const kind = def.kind ?? def.armorWeight ?? '';
         const hands = weaponHands(data, def, member.equipmentRulesGeneration) ?? '';
         probe.equip = { ...original, [slot]: gear };
+        if (usesFixedEquipment(member)) {
+          // Score a legal representative, never a transient two-handed+shield or duplicate loadout.
+          if (slot==='weapon'&&probe.equip.offhand&&!canUseSlot(data,probe,'offhand',probe.equip.offhand,original).ok) probe.equip.offhand=null;
+          if (Object.entries(probe.equip).some(([s,g])=>s!==slot&&g?.uid===gear.uid)) continue;
+          if (!canUseSlot(data,probe,slot,gear,original).ok) {
+            // An offhand candidate may become legal with another main weapon. Do not discard it.
+            if(slot!=='offhand')continue;
+            probe.equip={...original,weapon:null,offhand:null};
+            const compatible=pool.find(w=>{if(!isFixedEquipmentGear(w)||gearDef(data,w).slot!=='weapon'||w.uid===gear.uid)return false;probe.equip.weapon=w;return canUseSlot(data,probe,'offhand',gear,original).ok;});
+            if(!compatible)continue;
+            probe.equip.offhand=gear;
+          }
+        }
         const key = `${weightOf(gear)}:${kind}:${hands}`;
         const rows = groups.get(key) ?? [];
         rows.push({ gear, score:evaluate() });
