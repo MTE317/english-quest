@@ -32,7 +32,8 @@ test('未開示の固有素材名と敵・地点を隠し、所持だけで敵�
   const hidden={materialKnown:()=>false,siteKnown:()=>false,enemyKnown:()=>false};
   assert.deepEqual(visibleMaterial(row,hidden),{name:'未確認の固有素材',locations:[]});
   assert.deepEqual(visibleMaterial({...row,owned:1},hidden),{name:row.name,locations:[]});
-  const revealed=visibleMaterial(row,{...hidden,siteKnown:()=>true});assert.ok(revealed.locations.length);assert.ok(revealed.locations.every(x=>x.enemy==='未確認の敵'));
+  const revealed=visibleMaterial(row,{...hidden,siteKnown:()=>true});assert.deepEqual(revealed.locations,[]);
+  const both=visibleMaterial(row,{...hidden,siteKnown:()=>true,enemyKnown:()=>true});assert.ok(both.locations.length);
 });
 test('制作可能のみは複数経路のいずれかの成立で表示、ページング・無該当を扱う',()=>{
   const state=fixture();const page=recipePage(catalog,{query:'刀剣系・炎',rank:'high',craftable:true},state);

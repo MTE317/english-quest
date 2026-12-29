@@ -1,0 +1,42 @@
+name: UI7 integrated design and save browser
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'docs/design/equipment-ui-20261229/**'
+      - 'docs/design/equipment-magic-stones-20261229/stone-integration-b4/**'
+      - 'docs/design/equipment-magic-stones-20261229/magic-stone-candidate.json'
+      - 'game/tests/equipment-ui7.test.js'
+      - 'game/verification/equipment-ui7/**'
+      - 'game/js/save*.js'
+      - 'game/js/pages/save-page.js'
+      - '.github/workflows/equipment-ui7-browser.yml'
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify shared design and A2 quality data
+        run: |
+          python3 docs/design/equipment-magic-stones-20261229/stone-integration-b4/verify.py
+          python3 docs/design/equipment-ui-20261229/ui5/project-a4.py --check
+          unzip -p docs/design/equipment-magic-stones-20261229/drop-quality-a2-a4/a2/evidence.zip quality-a2-candidate.json > "$RUNNER_TEMP/ui7-a2.json"
+          UI7_A2_JSON="$RUNNER_TEMP/ui7-a2.json" node --test game/tests/equipment-ui7.test.js
+          node --test docs/design/equipment-ui-20261229/preview.test.cjs game/tests/equipment-ui6.test.js
+      - name: Install Chromium test dependencies
+        run: npm install --prefix "$RUNNER_TEMP/eq-ui7" --no-audit --no-fund playwright-core@1.65.2 @sparticuz/chromium@158.0.0
+      - name: Verify all preview screens against unchanged game save
+        shell: bash
+        run: |
+          python3 -m http.server 8770 --bind 127.0.0.1 > "$RUNNER_TEMP/eq-ui7-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8770/game/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/eq-ui7/node_modules" node game/verification/equipment-ui7/browser.cjs
