@@ -1,4 +1,5 @@
-import { recommendAutoLoadout } from './auto-loadout.js?v=auto-loadout-1';
+import { recommendAutoLoadout } from './auto-loadout.js?v=gear-only-1';
+import { equipmentTargetStar } from './destination-star.js?v=gear-only-1';
 import {isFixedEquipmentGear,fixedEquipmentPerformance} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {usesFixedEquipment,fixedLoadout,fixedResistance,fixedHpMpBonus,fixedPenalty,fixedWeaponAbility,fixedCommonWeaponPower,fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,fixedScytheSpellEligible} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
@@ -907,7 +908,7 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
   const probe = structuredClone(member);
   const original = { ...member.equip };
   if (usesFixedEquipment(member)) {
-    const result=recommendAutoLoadout(data,game,member,{mode:'equipment',targetStar,prioritizeJobSkills,forJobChange});
+    const result=recommendAutoLoadout(data,game,member,{prioritizeJobSkills,forJobChange});
     const pool=[...new Map([...Object.values(original),...game.storage.gear].filter(Boolean).map(g=>[g.uid,g])).values()];
     const equipped=new Set(Object.values(result.equip).filter(Boolean).map(g=>g.uid));
     game.storage.gear=pool.filter(g=>!equipped.has(g.uid));
@@ -947,7 +948,7 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
   let best = { ...original };
   probe.equip = best;
   const evaluate = modern
-    ? makeRoleEvaluator(data,probe,evaluationSkills,targetStar)
+    ? makeRoleEvaluator(data,probe,evaluationSkills,equipmentTargetStar(member))
     : () => legacyRecommendationScore(data,probe,profile) + shieldRecommendationBonus(data,probe,skills);
   const enabledPriority = () => {
     if (!preferredSkills.length) return 0;

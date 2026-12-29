@@ -31,7 +31,8 @@ const d=await loadLiveData({fixedEquipmentPublicRelease:true});
 assert(d.currentBattleOnly&&d.fixedEquipmentPublicRelease&&d.fixedEquipmentCatalog);
 const stars=process.argv.slice(2).map(Number);
 assert(stars.length&&stars.every(s=>Number.isInteger(s)&&s>=1&&s<=12));
-const draws=+(process.env.DRAWS??1),salt=+(process.env.SALT??11004),out=process.env.OUT,mode=process.env.MODE??'both';
+const draws=+(process.env.DRAWS??1),salt=+(process.env.SALT??11004),out=process.env.OUT,mode='equipment';
+if(process.env.MODE&&process.env.MODE!==mode)throw Error('Only equipment recommendations are supported.');
 const profiles=(process.env.INVENTORIES??'standard').split(',');
 const locks=(process.env.LOCKS??'0').split(',').map(Number);
 const accuracies=(process.env.ACCURACIES??'1,.9,.8').split(',').map(Number);
@@ -116,17 +117,17 @@ function fixture(base,star,id,profile,locked){
   const group=catalog.weaponGroup(gearDef(d,m.equip.weapon).kind);
   const item=catalog.item(attached?'gem_'+group+'_elem_fire_low':'gem_'+group+'_atk_normal_low');
   if(item&&item.unlockStar<=star)stone(item.itemId,m.id,0);
-  // Bias half the candidates toward the initially held weapon group; keep alternate-group choices for joint search.
+  // Keep inventory variation so the checks cover unchanged ownership.
   const eligible=catalog.unlockedItems(star,new Set()), local=shuffle(eligible.filter(i=>i.group==='all'||i.group===group),rng), mixed=shuffle(eligible,rng);
   for(let i=0;i<stonesN;i++){const list=i%2?mixed:local;stone(list[Math.floor(i/2)%list.length].itemId);}
  }
- if(locked){m.equipmentLocks={body:true,weapon:false};m.magicStoneLocks=equippedMagicStones(g,m.id).slice(0,1).map(s=>s.uid);}
+ if(locked)m.equipmentLocks={body:true,weapon:false};
  assertMagicStoneState(g);
  return {g,slot,profile,locked,job:id,star,pressure,attached,legalJobAt:legalJobAt(star,id)};
 }
 function available(m){const ids=[...new Set([...(m.loadout.actions??[]),...(m.loadout.passives??[]),...equippedUltimateIds(m)].filter(Boolean))];return {enabled:ids.filter(id=>!skillWeaponBlock(d,m,d.skills.get(id))),total:ids.length};}
 function capture(g,slot){
- const m=g.party[slot],group=catalog.weaponGroup(gearDef(d,m.equip.weapon).kind),stones=equippedMagicStones(g,m.id),v=validateMagicStoneLoadout(stones,{star:magicStoneProgressStar(d,g),group});
+ const m=g.party[slot],group=m.equip.weapon?catalog.weaponGroup(gearDef(d,m.equip.weapon).kind):null,stones=equippedMagicStones(g,m.id),v=validateMagicStoneLoadout(stones,{level:m.lv,group});
  return {equip:Object.fromEntries(Object.entries(m.equip).map(([k,e])=>[k,e?{id:e.id,quality:e.quality,uid:e.uid}:null])),stones,stats:computeStats(d,m),weight:equipmentWeight(d,m),stoneCapacity:v,skills:available(m)};
 }
 const inventoryIds=g=>[...g.storage.gear,...g.party.flatMap(m=>Object.values(m.equip).filter(Boolean))].map(x=>x.uid).sort((a,b)=>a-b);
@@ -135,47 +136,32 @@ function applyPlan(g,m,plan){
  const used=new Set(Object.values(plan.equip).filter(Boolean).map(x=>x.uid));
  assert(Object.values(plan.equip).filter(Boolean).every(x=>pool.some(p=>p.uid===x.uid)));
  m.equip=structuredClone(plan.equip);g.storage.gear=pool.filter(x=>!used.has(x.uid));
- const stones=plan.stones??[];
- for(const s of g.magicStoneV1.instances)if(s.ownerMemberId===m.id){s.ownerMemberId=null;s.slotIndex=null;}
- for(const [i,s] of stones.entries()){const uid=typeof s==='string'?s:s.uid,owned=g.magicStoneV1.instances.find(x=>x.uid===uid);assert(owned&&owned.ownerMemberId===null);owned.ownerMemberId=m.id;owned.slotIndex=typeof s==='string'?i:s.slotIndex??i;}
 }
 function exactSmall(g,m,f){
- // Deliberately bounded exact search: sparse pool/empty stone loadout, or fixed equipment
- // and the standard stone pool. Exhaustive across the actual owned candidate instances.
- const original=m.equip,oldStones=equippedMagicStones(g,m.id),stoneLocks=m.magicStoneLocks??[], protectedIds=available(m).enabled;
+ // Exhaustive gear comparison on a bounded inventory.
+ const original=m.equip,protectedIds=available(m).enabled;
  const allIds=[...new Set([...(m.loadout.actions??[]),...equippedUltimateIds(m)])];
  const priorityIds=allIds.filter(id=>!protectedIds.includes(id)&&d.skills.get(id)?.job===m.job);
- const evaluator=exactEvaluator(d,g,structuredClone(m),{targetStar:f.star}),beforeScore=evaluator(m,oldStones);
+ const evaluator=exactEvaluator(d,g,structuredClone(m)),beforeScore=evaluator(m);
  let best=null,evaluations=0,checks=0;
- function consider(equip,stones){
+ function consider(equip){
   const probe={...m,equip};checks++;
   if(!equipmentWeight(d,probe).ok)return;
   const used=Object.values(equip).filter(Boolean).map(e=>e.uid);if(new Set(used).size!==used.length)return;
   if(Object.entries(equip).some(([s,e])=>e&&!canEquip(d,probe,s,e).ok))return;
   if(protectedIds.some(id=>skillWeaponBlock(d,probe,d.skills.get(id))))return;
-  const group=equip.weapon?catalog.weaponGroup(gearDef(d,equip.weapon).kind):null;
-  try{validateMagicStoneLoadout(stones,{star:f.star,group});}catch{return;}
-  if(!stoneLocks.every(uid=>stones.some(s=>s.uid===uid)))return;
-  const priority=priorityIds.filter(id=>!skillWeaponBlock(d,probe,d.skills.get(id))).length,score=evaluator(probe,stones);evaluations++;
-  const edits=SLOTS.filter(s=>equip[s]?.uid!==original[s]?.uid).length+stones.filter(s=>!oldStones.some(o=>o.uid===s.uid)).length+oldStones.filter(s=>!stones.some(o=>o.uid===s.uid)).length;
-  if(!best||priority>best.priority||priority===best.priority&&(score>best.score+1e-8||Math.abs(score-best.score)<=1e-8&&edits<best.edits))best={equip:{...equip},stones:structuredClone(stones),score,priority,edits};
+  const priority=priorityIds.filter(id=>!skillWeaponBlock(d,probe,d.skills.get(id))).length,score=evaluator(probe);evaluations++;
+  const edits=SLOTS.filter(s=>equip[s]?.uid!==original[s]?.uid).length;
+  if(!best||priority>best.priority||priority===best.priority&&(score>best.score+1e-8||Math.abs(score-best.score)<=1e-8&&edits<best.edits))best={equip:{...equip},score,priority,edits};
  }
- if(mode==='stones'){
-   const pool=[...oldStones,...g.magicStoneV1.instances.filter(s=>s.ownerMemberId===null)];assert(pool.length<=13,'exact stone fixture capped at13');
-   for(let bits=0;bits<2**pool.length;bits++){
-    const picked=pool.filter((_,i)=>bits&(1<<i));if(picked.length>4)continue;
-    const assigned=picked.filter(s=>s.ownerMemberId===m.id).map(s=>({...s})),used=new Set(assigned.map(s=>s.slotIndex));
-    for(const s of picked.filter(s=>s.ownerMemberId!==m.id)){let i=[0,1,2,3].find(i=>!used.has(i));used.add(i);assigned.push({...s,ownerMemberId:m.id,slotIndex:i});}
-    consider(original,assigned);
-   }
- }else{
+ {
    assert.equal(f.profile,'sparse','exact gear fixture must use sparse 8 gear pool');
-   assert.equal(oldStones.length,0);
+   assert.equal(equippedMagicStones(g,m.id).length,0);
    const pool=[...Object.values(original).filter(Boolean),...g.storage.gear];
    const candidates=Object.fromEntries(SLOTS.map(s=>[s,m.equipmentLocks?.[s]?[original[s]??null]:[null,...pool.filter(e=>slotAcceptsGear(s,gearDef(d,e)))]]));
    const combinations=SLOTS.reduce((n,s)=>n*candidates[s].length,1);assert(combinations<=1000000,'exact fixture too large '+combinations);
    const walk=(i,equip,used)=>{
-    if(i===SLOTS.length){consider(equip,[]);return;}
+    if(i===SLOTS.length){consider(equip);return;}
     const s=SLOTS[i];for(const e of candidates[s]){if(e&&used.has(e.uid))continue;
       const next={...equip,[s]:e},u=new Set(used);if(e)u.add(e.uid);
       if(!equipmentWeight(d,m,next).ok)continue;
@@ -188,20 +174,20 @@ function exactSmall(g,m,f){
 function recommend(f,variant){
  const g=structuredClone(f.g),m=g.party[f.slot],before=capture(g,f.slot),t0=performance.now(),cpu0=process.cpuUsage(),frozen=JSON.stringify(g);
  let scores=null;
- if(variant==='old'){if(mode!=='stones')old(d,g,m,{targetStar:f.star});}
+ if(variant==='old')old(d,g,m);
  else{
-  const p=variant==='exact'?exactSmall(g,m,f):solver(d,g,m,{mode,targetStar:f.star,wide:variant==='wide'});
+  const p=variant==='exact'?exactSmall(g,m,f):solver(d,g,m,{wide:variant==='wide'});
   assert.equal(JSON.stringify(g),frozen,'solver mutated source fixture');
   scores={before:p.beforeScore,after:p.score,evaluations:p.evaluations};applyPlan(g,m,p);
  }
  const elapsed=performance.now()-t0,cpu=process.cpuUsage(cpu0),elapsedCpu=(cpu.user+cpu.system)/1000;
  const after=capture(g,f.slot);
  assert.deepEqual(inventoryIds(g),inventoryIds(f.g),'inventory loss or duplication');
- assert.deepEqual(g.magicStoneV1.instances.map(x=>x.uid).sort(),f.g.magicStoneV1.instances.map(x=>x.uid).sort());
+ assert.deepEqual(g.magicStoneV1,f.g.magicStoneV1);
  assertMagicStoneState(g);
  assert(after.weight.ok);
  for(const [s,e] of Object.entries(m.equip))if(e){assert(isFixedEquipmentGear(e)&&canEquip(d,m,s,e).ok&&m.lv>=equipmentRequiredLevel(gearDef(d,e),d));}
- if(f.locked){assert.equal(after.equip.body?.uid,before.equip.body?.uid); for(const uid of m.magicStoneLocks??[])assert(after.stones.some(s=>s.uid===uid));}
+ if(f.locked)assert.equal(after.equip.body?.uid,before.equip.body?.uid);
  m.hp=maxHp(d,m);m.mp=maxMp(d,m);
  return {g,row:{star:f.star,job:f.job,slot:f.slot,profile:f.profile,locked:f.locked,pressure:f.pressure,attached:f.attached,legalJobAt:f.legalJobAt,variant,mode,elapsed,elapsedCpu,scores,before,after,gearN:f.g.storage.gear.length,stoneN:f.g.magicStoneV1.instances.length}};
 }

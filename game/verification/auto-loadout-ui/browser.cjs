@@ -7,7 +7,7 @@ const key='englishQuest.save.v5';
  const packaged=process.env.CHROMIUM_PATH?null:require('@sparticuz/chromium').default;
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??await packaged.executablePath(),args:packaged?.args??['--no-sandbox']});
  try {
-  for(const width of [320,390,1280]) for(const mode of ['equipment','stones','both']) {
+  for(const width of [320,390,1280]) {
    const ctx=await browser.newContext({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500});
    const page=await ctx.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
@@ -21,7 +21,7 @@ const key='englishQuest.save.v5';
     const data=await loadGameData({includeFixedEquipmentCatalog:true});
     const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
     const member=game.party[0], weapon=member.equip.weapon;
-    member.lv=20; // capacity 2 allows fixed + loose lower-rank stone in this fixture
+    member.lv=20;
     const type=data.fixedEquipmentCatalog.get(weapon.id).subtype;
     const group=magicStoneCatalog.weaponGroup(type);
     const upgrade=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,weapon.id,3);
@@ -41,22 +41,22 @@ const key='englishQuest.save.v5';
    const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
    await page.goto(base+'/game/party.html');
    await page.getByRole('button',{name:'装備',exact:true}).click();
-   const modeChoice=page.getByLabel('おまかせ装備の変更対象',{exact:true});
-   await modeChoice.selectOption(mode);
+   await page.locator('.auto-loadout-locks').waitFor();
+   assert.equal(await page.getByLabel('おまかせ装備の変更対象').count(),0);
+   assert.doesNotMatch(await page.locator('#view').innerText(),/魔石|使用容量|変更対象|おまかせ装備の対象★/);
    await page.locator('.auto-loadout-locks summary').click();
-   // An explicitly fixed stone must remain, even under a joint optimization.
-   const stoneLock=page.locator('.auto-loadout-lock').filter({hasText:'毒の魔石'}).locator('input');
-   await stoneLock.check();
+   assert.equal(await page.locator('.auto-loadout-lock input').count(),8);
+   assert.doesNotMatch(await page.locator('.auto-loadout-locks').innerText(),/魔石/);
    const armorLock=page.locator('.auto-loadout-lock').filter({hasText:/^体：/}).locator('input').first();
    await armorLock.check();
    const before=await game();
-   assert.deepEqual(before.party[0].magicStoneLocks,['ms:1']);
+   assert.match(await page.locator('.auto-loadout-locks summary').innerText(),/1枠/);
    assert.equal(before.party[0].equipmentLocks.body,true);
    await page.getByRole('button',{name:'おまかせ装備',exact:true}).click();
    const dialog=page.locator('dialog.recommendation-dialog[open]');
    await dialog.waitFor();
-   assert.match(await dialog.innerText(),mode==='equipment'?/装備のみ/:mode==='stones'?/魔石のみ/:/装備と魔石/);
-   assert.match(await dialog.innerText(),/魔石容量/);
+   assert.doesNotMatch(await dialog.innerText(),/魔石|変更対象|装備のみ/);
+   assert.match(await dialog.innerText(),/対象★2（Lvから推定）/);
    assert.equal(await dialog.getByText('装着中スキルの使用可否（装備条件）',{exact:true}).count(),1);
    await dialog.getByRole('button',{name:'キャンセル'}).click();
    await dialog.waitFor({state:'detached'});
@@ -67,17 +67,12 @@ const key='englishQuest.save.v5';
    assert.ok(await dialog.evaluate(el=>{
      const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;
    }));
-   await dialog.getByRole('button',{name:mode==='stones'?'この魔石に変更する':mode==='both'?'この装備・魔石に変更する':'この装備に変更する',exact:true}).click();
+   await dialog.getByRole('button',{name:'この装備に変更する',exact:true}).click();
    await dialog.getByRole('heading',{name:'おまかせ装備の結果'}).waitFor();
    const after=await game();
-   assert.deepEqual(after.party[0].magicStoneLocks,['ms:1']);
-   const stone1=after.magicStoneV1.instances.find(s=>s.uid==='ms:1');
-   assert.equal(stone1.ownerMemberId,fixture.memberId);
-   assert.equal(stone1.slotIndex,0);
-   if(mode==='equipment')assert.deepEqual(after.magicStoneV1.instances,before.magicStoneV1.instances);
-   else assert.equal(after.magicStoneV1.instances.find(s=>s.uid==='ms:2').ownerMemberId,fixture.memberId);
-   if(mode==='stones')assert.deepEqual(after.party[0].equip,before.party[0].equip);
-   else assert.equal(after.party[0].equip.weapon.uid,fixture.upgradeUid);
+   assert.doesNotMatch(await dialog.innerText(),/魔石|変更対象/);
+   assert.deepEqual(after.magicStoneV1,before.magicStoneV1);
+   assert.equal(after.party[0].equip.weapon.uid,fixture.upgradeUid);
    assert.equal(after.party[0].equip.body.uid,fixture.bodyUid);
    assert.ok(after.storage.gear.some(g=>g.uid===fixture.bodyUpgradeUid));
    assert.equal(after.gold,before.gold);
@@ -87,11 +82,11 @@ const key='englishQuest.save.v5';
    await page.reload();
    await page.getByRole('button',{name:'装備',exact:true}).click();
    await page.locator('.auto-loadout-locks summary').click();
-   assert.ok(await stoneLock.isChecked());
+   assert.deepEqual((await game()).magicStoneV1,before.magicStoneV1);
    assert.ok(await armorLock.isChecked());
    assert.ok(await overflow());
    assert.deepEqual(errors,[]);
-   console.log('auto loadout '+mode+' '+width+'px: cancel, confirm, lock, reload OK');
+   console.log('equipment only '+width+'px: cancel, confirm, lock, reload OK');
    await ctx.close();
   }
  }finally{await browser.close();}

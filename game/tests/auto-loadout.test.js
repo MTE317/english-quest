@@ -8,7 +8,7 @@ import {previewRecommendedLoadout} from '../js/recommendation-transaction.js';
 import {magicStoneCatalog} from '../js/magic-stone-catalog.js';
 import {equipmentWeight} from '../js/equipment-weight.js';
 import {SLOTS,gearDef} from '../js/character.js';
-import {equippedMagicStones,emptyMagicStoneState} from '../js/magic-stone-state.js';
+import {emptyMagicStoneState} from '../js/magic-stone-state.js';
 import {skillWeaponBlock} from '../js/growth.js';
 const data=await loadLiveData({includeFixedEquipmentCatalog:true});
 function fixture(){
@@ -27,53 +27,55 @@ function fixture(){
   m.magicStoneLocks=['ms:1'];m.equipmentLocks={body:true};
   return {g,m,upgrade,body,group};
 }
-function spec(m,r,mode){
+function spec(m,r){
   const equipment=Object.fromEntries(SLOTS.map(s=>[s,r.equip[s]?.uid??null]));
-  const stoneUids=Array(5).fill(null);for(const stone of r.stones)stoneUids[stone.slotIndex]=stone.uid;
-  return {memberId:m.id,equipment,stoneUids,mode};
+  return {memberId:m.id,equipment};
 }
-for(const mode of ['equipment','stones','both'])test('pure recommendation, valid owner/locks and idempotency '+mode,()=>{
+test('pure equipment search preserves owners and locks, including after repeated use',()=>{
   const {g,m,group}=fixture(),before=structuredClone(g);
-  const r=recommendAutoLoadout(data,g,m,{mode,targetStar:3}),again=recommendAutoLoadout(data,g,m,{mode,targetStar:3});
+  const r=recommendAutoLoadout(data,g,m),again=recommendAutoLoadout(data,g,m);
   assert.deepEqual(r,again);assert.deepEqual(g,before);
   assert.equal(r.equip.body.uid,m.equip.body.uid);
-  assert.equal(r.stones.find(s=>s.uid==='ms:1')?.slotIndex,0);
-  assert.ok(!r.stones.some(s=>s.uid==='ms:3'));
+  assert.ok(!Object.hasOwn(r,'stones'));
   assert.equal(magicStoneCatalog.weaponGroup(gearDef(data,r.equip.weapon).kind),group);
-  if(mode==='equipment')assert.deepEqual(r.stones,equippedMagicStones(g,m.id));
-  if(mode==='stones')assert.deepEqual(r.equip,m.equip);
-  const {draft}=previewRecommendedLoadout(data,g,spec(m,r,mode));
+  const {draft}=previewRecommendedLoadout(data,g,spec(m,r));
+  assert.deepEqual(draft.magicStoneV1,before.magicStoneV1);
   assert.deepEqual(draft.storage.materials,g.storage.materials);assert.equal(draft.gold,g.gold);
   assert.ok(equipmentWeight(data,draft.party[0]).ok);
-  const next=recommendAutoLoadout(data,draft,draft.party[0],{mode,targetStar:3});
-  assert.equal(next.changedGear,0);assert.equal(next.changedStones,false);
+  const next=recommendAutoLoadout(data,draft,draft.party[0]);
+  assert.equal(next.changedGear,0);
   assert.ok(r.score>=r.beforeScore);
 });
 test('currently usable set skills are not disabled by optimization',()=>{
  const {g,m}=fixture();m.learned=['V2-warrior-A01'];m.loadout={actions:['V2-warrior-A01'],passives:[],ultimate:[]};
  const s=data.skills.get('V2-warrior-A01');assert.equal(skillWeaponBlock(data,m,s),'');
- const r=recommendAutoLoadout(data,g,m,{mode:'both',targetStar:3});
+ const r=recommendAutoLoadout(data,g,m);
  assert.equal(skillWeaponBlock(data,{...m,equip:r.equip},s),'');
 });
 test('solver ignores illegally high-level and foreign-owned gear',()=>{
  const {g,m}=fixture();m.lv=1;
- const r=recommendAutoLoadout(data,g,m,{mode:'both',targetStar:3});
+ const r=recommendAutoLoadout(data,g,m);
  assert.ok(Object.values(r.equip).filter(Boolean).every(x=>gearDef(data,x).star===1));
  const other=new Set(g.party.slice(1).flatMap(x=>Object.values(x.equip).filter(Boolean).map(y=>y.uid)));
  assert.ok(Object.values(r.equip).filter(Boolean).every(x=>!other.has(x.uid)));
 });
 
-test('LV120 stone recommendation and transaction use five distinct low effects',()=>{
-  const {g,m,group}=fixture();
-  m.lv=120;m.magicStoneLocks=[];
-  const defs=['proc_poison','atk_normal','atk_def_pierce','atk_crit','phys_slash'].map(effectId=>
-    magicStoneCatalog.listItems().find(s=>s.effectId===effectId&&s.rank==='low'&&(s.group===group||s.group==='all')));
-  assert.ok(defs.every(Boolean));
-  g.magicStoneV1={...emptyMagicStoneState(),nextUid:6,instances:defs.map((d,i)=>({uid:'ms:'+(1+i),itemId:d.itemId,ownerMemberId:null,slotIndex:null}))};
-  const proposal=recommendAutoLoadout(data,g,m,{mode:'stones',targetStar:1});
-  assert.equal(proposal.stones.length,5);
-  assert.deepEqual(proposal.stones.map(s=>s.slotIndex),[0,1,2,3,4]);
-  const {draft}=previewRecommendedLoadout(data,g,spec(m,proposal,'stones'));
-  assert.equal(equippedMagicStones(draft,m.id).length,5);
-  assert.equal(g.magicStoneV1.instances.every(x=>x.ownerMemberId===null),true);
+test('previous destinations, explicit star overrides and available stones leave the same score and kit',()=>{
+  const {g,m}=fixture();
+  delete m.magicStoneLocks;
+  g.magicStoneV1=emptyMagicStoneState();
+  const expected=recommendAutoLoadout(data,g,m);
+  for(const rank of [1,12]){
+    const node=data.worldRoutes.nodes.find(n=>!n.pending&&n.rank===rank);
+    g.worldJourney.lastDeparture={dungeonId:node.id};
+    assert.deepEqual(recommendAutoLoadout(data,g,m,{targetStar:rank}),expected);
+  }
+  const common=magicStoneCatalog.listItems().find(s=>s.group==='all'&&s.effectId==='atk_normal'&&s.rank==='low');
+  g.magicStoneV1.nextUid=3;
+  g.magicStoneV1.instances=[
+    {uid:'ms:1',itemId:common.itemId,ownerMemberId:m.id,slotIndex:0},
+    {uid:'ms:2',itemId:common.itemId,ownerMemberId:null,slotIndex:null}
+  ];
+  assert.deepEqual(recommendAutoLoadout(data,g,m),expected);
+  for(const mode of ['both','stones'])assert.throws(()=>recommendAutoLoadout(data,g,m,{mode}),/装備のみ/);
 });
