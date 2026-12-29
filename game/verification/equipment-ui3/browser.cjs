@@ -52,7 +52,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8770';
       const search=page.getByLabel('商品の名前検索');
       await search.waitFor();const gameBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('englishQuest.save.v5')).game);
       await search.fill('存在しない商品');await btn('検索').click();
-      assert.match(await page.locator('.shop-view').innerText(),/該当0件/);
+      assert.match(await page.getByRole('region',{name:'ショップ',exact:true}).innerText(),/該当0件/);
       await btn('絞り込み解除').click();assert.ok(await page.locator('.shop-slot').count()>0);await overflow();
       const gameAfter=await page.evaluate(()=>JSON.parse(localStorage.getItem('englishQuest.save.v5')).game);
       assert.deepEqual(gameAfter,gameBefore);
