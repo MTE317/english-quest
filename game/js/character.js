@@ -1,4 +1,4 @@
-import { recommendAutoLoadout } from './auto-loadout.js';
+import { recommendAutoLoadout } from './auto-loadout.js?v=auto-loadout-1';
 import {isFixedEquipmentGear,fixedEquipmentPerformance} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {usesFixedEquipment,fixedLoadout,fixedResistance,fixedHpMpBonus,fixedPenalty,fixedWeaponAbility,fixedCommonWeaponPower,fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,fixedScytheSpellEligible} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';

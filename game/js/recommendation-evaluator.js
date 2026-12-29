@@ -1,6 +1,6 @@
 // Equipment recommendation only: deterministic neutral-enemy approximation.
 // Never simulates or modifies combat, learned skills, inventory, or quest state.
-import { computeStats, equipmentAttackPreview, commonWeaponSupport, attackSpellPower } from './character.js';
+import { computeStats, equipmentAttackPreview, commonWeaponSupport, attackSpellPower } from './character.js?v=perf-step8-1';
 import { effectiveSkill, jobSkills, isLearned, memberMods } from './growth.js?v=perf-step8-1';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
@@ -11,7 +11,7 @@ import { magicStoneCatalog } from './magic-stone-catalog.js';
 import { magicStoneGuard } from './magic-stone-skill-guards.js';
 import { convertMagicStoneParts, stoneComponentBonus, stonePenetration, stoneCritical, DOT_IDS } from './magic-stone-combat.js';
 import { armorStarFactor, weaponStarFactor } from './early-encounter-balance.js';
-import { attackProfile, skillMp } from './battle.js';
+import { attackProfile, skillMp } from './battle.js?v=perf-step8-1';
 import { design, proficiency } from './f2.js';
 
 const FORMULA = {mode:'split', equipmentElements:'C50'};

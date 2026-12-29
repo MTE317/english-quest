@@ -1,14 +1,14 @@
 /** Fixed equipment recommendation. Search is a preview only: all source items,
  * resources, members, and save receipts remain untouched. */
-import { SLOTS, gearDef, slotAcceptsGear, equipmentRequiredLevel, canUseSlot } from './character.js';
-import { isFixedEquipmentGear, fixedEquipmentPerformance } from './fixed-equipment.js';
-import { equipmentWeight, definitionWeight } from './equipment-weight.js';
-import { skillWeaponBlock } from './growth.js';
-import { equippedUltimateIds } from './ultimate-slots.js';
+import { SLOTS, gearDef, slotAcceptsGear, equipmentRequiredLevel, canUseSlot } from './character.js?v=perf-step8-1';
+import { isFixedEquipmentGear, fixedEquipmentPerformance } from './fixed-equipment.js?v=fixed-equipment-v1';
+import { equipmentWeight, definitionWeight } from './equipment-weight.js?v=gear12-1';
+import { skillWeaponBlock } from './growth.js?v=perf-step8-1';
+import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { equippedMagicStones, readMagicStoneState, validateMagicStoneLoadout } from './magic-stone-state.js';
 import { magicStoneCatalog, magicStoneCapacity } from './magic-stone-catalog.js';
 import { magicStoneContext } from './magic-stone-town.js';
-import { weaponHands } from './dual-wield.js';
+import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { makeAutoEvaluator } from './recommendation-evaluator.js';
 
 const keyUid = x => x?.uid ?? null;

@@ -7,7 +7,7 @@ import {isFixedEquipmentGear} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {readMagicStoneState,assertMagicStoneState,equippedMagicStones,validateMagicStoneLoadout,MAGIC_STONE_TOWN_TX} from './magic-stone-state.js';
 import {magicStoneContext} from './magic-stone-town.js';
 import {planMagicStoneCommand} from './magic-stone-transactions.js';
-import {recoverTownParty} from './town-recovery.js';
+import {recoverTownParty} from './town-recovery.js?v=perf-step8-1';
 
 const fail=message=>{throw new Error(message);};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);

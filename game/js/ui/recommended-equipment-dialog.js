@@ -1,6 +1,6 @@
 import { equippedMagicStones, magicStoneProgressStar } from '../magic-stone-state.js';
 import { magicStoneCatalog, magicStoneCapacity } from '../magic-stone-catalog.js';
-import { compareResistances, resistancePanel } from './gear-resistances.js?v=auto-loadout-1';
+import { compareResistances, resistancePanel } from './gear-resistances.js?v=ally-grades-1';
 import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { fixedDisplayName } from './fixed-gear-card.js?v=gear-rates-1';
 import { isFixedEquipmentGear } from '../fixed-equipment.js?v=fixed-equipment-v1';
