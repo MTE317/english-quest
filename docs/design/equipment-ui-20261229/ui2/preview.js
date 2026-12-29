@@ -1,6 +1,6 @@
 // #957の設計JSONだけを使う独立UI。A-2の844銘柄・品質の正式数値はまだ接続しない。
 import { el,render } from '../../../../game/js/dom.js';
-import { qualityEquipmentView,qualityComparisonView,magicStoneEquipmentView,magicStoneInventoryView } from '../../../../game/js/ui/equipment-quality-view.js';
+import { qualityEquipmentView,qualityComparisonView,magicStoneEquipmentView,magicStoneInventoryView } from './equipment-quality-view.mjs';
 const view=document.querySelector('#view');
 const message=document.querySelector('#message');
 const say=text=>{message.textContent=text;};

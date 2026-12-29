@@ -11,8 +11,6 @@ on:
       - 'game/css/records.css'
       - 'game/verification/study-journal/**'
       - 'game/verification/equipment-ui2/**'
-      - 'game/js/ui/equipment-quality-view.js'
-      - 'game/css/equipment-quality.css'
       - 'docs/design/equipment-ui-20261229/ui2/**'
       - '.github/workflows/final-step7-browser.yml'
 jobs:

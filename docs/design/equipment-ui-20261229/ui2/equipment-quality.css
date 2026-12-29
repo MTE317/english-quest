@@ -16,6 +16,6 @@
 .magic-stone-row button { min-width:70px; padding:8px; margin:0; }
 @media(max-width:350px) { .magic-stone-row { grid-template-columns:minmax(0,1fr); } .magic-stone-row button { width:100%; } }
 
-.quality-stone-placeholder { display:inline-block; width:32px;height:32px;flex:0 0 32px;background:url('../art/items/material-icons.png') 0 0/320px 288px;image-rendering:pixelated; }
+.quality-stone-placeholder { display:inline-block; width:32px;height:32px;flex:0 0 32px;background:url('../../../../game/art/items/material-icons.png') 0 0/320px 288px;image-rendering:pixelated; }
 .quality-comparison-head .gain,.quality-gear-heading .gain { color:var(--good); }
 .quality-results .quality-gear-heading { align-items:center; }

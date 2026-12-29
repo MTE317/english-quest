@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { qualityLabel,qualityEquipmentPage,qualityEquipmentView,qualityComparisonView,magicStoneEquipmentView } from '../js/ui/equipment-quality-view.js';
+import { qualityLabel,qualityEquipmentPage,qualityEquipmentView,qualityComparisonView,magicStoneEquipmentView } from '../../docs/design/equipment-ui-20261229/ui2/equipment-quality-view.mjs';
 
 class Element {
   constructor(tag,text=''){this.tag=tag;this.text=text;this.attrs={};this.children=[];this.events={};}
@@ -117,7 +117,7 @@ test('実際の63系統693候補で絞り込み・ページ・6人の選択・�
 }));
 
 test('所持魔石には未装着数・装着中数を分け、48件ずつ閲覧する',async()=>{
-  const {magicStoneInventoryView}=await import('../js/ui/equipment-quality-view.js');
+  const {magicStoneInventoryView}=await import('../../docs/design/equipment-ui-20261229/ui2/equipment-quality-view.mjs');
   fixture(()=>{
     const stock=stoneCatalog.map((s,i)=>({...s,owned:i===0?0:1,equippedCount:i===0?1:0}));
     const unused={...stock[1],id:'unused',name:'未所持',owned:0,equippedCount:0};

@@ -1,6 +1,6 @@
 // 新仕様UIの表示専用契約。正式な装備/魔石エンジンとは未接続。
 // 呼び出し元が開示済みの行・実性能・装備可否を渡す。旧 enh/rarity は品質に変換しない。
-import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
+import { el, render } from '../../../../game/js/dom.js?v=step9-debug-cleanup-1';
 
 export const QUALITY_VALUES = Object.freeze([0, 1, 2, 3]);
 export const QUALITY_PAGE_SIZE = 24;
