@@ -7,7 +7,7 @@ import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { effectDisplay } from '../equipment-effects.js?v=rarity-release-1';
 import { gearAffixValue } from '../character.js?v=perf-step8-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=perf-step8-1';
-import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=gear12-1';
+import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=equipment-ui2-1';
 
 // 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。
 export function storageView(data, game, state, { onProtect } = {}) {
@@ -139,6 +139,7 @@ export function storageView(data, game, state, { onProtect } = {}) {
           selectControl('レアリティ','rarity',[['','すべて'],...rarities]),
           selectControl('装備部位','slot',[['','すべて'],...slots],()=>{filter.subtype='';drawSubtype();}),
           subtypeHost,
+          selectControl('保護状態','protection',[['','すべて'],['locked','保護中'],['unlocked','未保護']]),
         ]:null,
         el('label',{class:'storage-filter'},'並べ替え',
           el('select',{class:'select','aria-label':'所持品の並べ替え',onchange:e=>{state.sorts[mode]=sort=e.target.value;refresh();}},

@@ -36,7 +36,8 @@ export function filterStorage(entries, filter = {}) {
     && (!filter.star || String(e.rank) === String(filter.star))
     && (!filter.rarity || e.rarity === filter.rarity)
     && (!filter.slot || e.slot === filter.slot)
-    && (!filter.subtype || e.subtype === filter.subtype));
+    && (!filter.subtype || e.subtype === filter.subtype)
+    && (!filter.protection || (Boolean(e.gear) && (filter.protection === 'locked' ? e.gear.locked === true : !e.gear.locked))));
 }
 export function sortStorage(entries, sort) {
   return [...entries].sort((a,b) => {

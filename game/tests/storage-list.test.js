@@ -78,13 +78,19 @@ test('実際の所持品ビューは48カードだけを生成し、ページ移
     assert.match(detail.textContent,/STR \+2/);
     assert.match(detail.textContent,/会心率 \+1\.3%/);
 
-    const game=makeGame(1000),before=structuredClone(game),state={mode:'gear'};
+    const game=makeGame(1000); game.storage.gear[0].locked=true;
+    const before=structuredClone(game),state={mode:'gear'};
     const root=storageView(data,game,state);
     const cards=()=>nodes(root).filter(n=>n.attrs.class==='shop-slot');
     const find=(key,val)=>nodes(root).find(n=>n.attrs[key]===val);
     assert.equal(cards().length,48);
     assert.ok(cards().every(n=>n.attrs['data-rarity'] && !/コモン|レア|ユニーク/.test(n.textContent)));
     assert.ok(cards().every(n=>n.attrs.title));
+    find('aria-label','保護状態').change('locked');assert.equal(cards().length,1);
+    assert.match(cards()[0].textContent,/保護中/);
+    find('aria-label','保護状態').change('unlocked');assert.equal(cards().length,48);
+    assert.ok(cards().every(c=>!c.textContent.includes('保護中')));
+    find('aria-label','保護状態').change('');
     find('data-storage-page','next').click();assert.equal(state.pages.gear,1);assert.equal(cards().length,48);
     find('aria-label','装備部位').change('shield');
     assert.equal(state.pages.gear,0);assert.ok(cards().every(n=>n.attrs['aria-label'].includes('鉄の盾')));

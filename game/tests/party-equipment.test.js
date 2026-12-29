@@ -103,6 +103,14 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     assert.doesNotMatch(one(picker, hasClass('equipment-current')).textContent, /装備性能は強化込み|武器特性：/,
       '削除済みの補足を復活させず、装備中の詳細を描画できる');
     const grid = one(picker, hasClass('storage-grid'));
+    const search=one(picker,n=>n.getAttribute('aria-label')==='装備の名前検索');
+    search.events.input({target:{value:'該当しない装備'}});
+    assert.equal(grid.children.length,0);
+    assert.match(picker.textContent,/条件に合う装備がありません/);
+    one(picker,buttonText('絞り込み解除')).click();
+    assert.equal(grid.children.length,1);
+    assert.ok(one(picker,n=>n.getAttribute('aria-label')==='装備の★'));
+    assert.ok(one(picker,n=>n.getAttribute('data-equipment-page')==='first'));
     assert.ok(grid.children[0].getAttribute('data-rarity'));
     assert.match(one(grid, hasClass('rarity-star')).textContent, /^★\d+$/);
     assert.doesNotMatch(grid.children[0].textContent, /コモン|アンコモン|レジェンダリー|オリジン/);
@@ -141,6 +149,13 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     one(view, hasClass('equipment-slots')).children[0].children[0].click();
     assert.equal(one(view, hasClass('equipment-picker')).hidden, false, '冒険中も詳細は読める');
     assert.equal(one(view, buttonText('外して所持品へ')).getAttribute('disabled'), '', '冒険中の装備変更禁止を維持する');
+    session.inDungeon = false;
+    session.readOnly = true;
+    context.showMember(0, 'equipment');
+    one(view,hasClass('equipment-slots')).children[0].children[0].click();
+    assert.equal(one(view,buttonText('外して所持品へ')).getAttribute('disabled'),'');
+    session.readOnly = false;
+    session.inDungeon = true;
     member.mastery = { sword: 300 };
     member.equip.weapon.enchants = [{ stat: 'MAG', value: 3 }];
     const beforeAbilities = JSON.stringify(game);

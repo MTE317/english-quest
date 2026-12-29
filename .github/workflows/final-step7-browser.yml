@@ -10,6 +10,8 @@ on:
       - 'game/css/study-journal.css'
       - 'game/css/records.css'
       - 'game/verification/study-journal/**'
+      - 'game/verification/equipment-ui2/**'
+      - 'docs/design/equipment-ui-20261229/ui2/**'
       - '.github/workflows/final-step7-browser.yml'
 jobs:
   browser:
@@ -33,3 +35,4 @@ jobs:
             sleep 1
           done
           NODE_PATH="$RUNNER_TEMP/eq-final-step7/node_modules" node game/verification/study-journal/browser-smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-final-step7/node_modules" node game/verification/equipment-ui2/browser.cjs

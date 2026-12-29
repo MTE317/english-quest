@@ -27,6 +27,19 @@ test('種類・持ち方・レアリティで絞り込み、同名個体を消�
   assert.equal(equipmentPage(entries,{...state,page:50}).entries.length,7);
   assert.deepEqual(game,before);
 });
+test('装備名検索と★を既存フィルターと同時に適用し、個体を変更しない',()=>{
+  const {data,game,member,add}=fixture();
+  member.lv=100;
+  const a=add('sword_t1',{rarity:'rare'}), b=add('sword_t3',{rarity:'rare'});
+  add('bow_t1',{rarity:'rare'});
+  const entries=equipmentEntries(data,game,member,'weapon'),before=structuredClone(game);
+  const row=entries.find(e=>e.gear.uid===b.uid);
+  const result=equipmentPage(entries,{query:'  '+row.def.name+'  ',star:String(row.def.star),rarity:'rare',showUnavailable:true});
+  assert.deepEqual(result.entries.map(e=>e.gear.uid),[b.uid]);
+  assert.equal(equipmentPage(entries,{query:'存在しない装備'}).total,0);
+  assert.ok(equipmentPage(entries,{star:String(entries.find(e=>e.gear.uid===a.uid).def.star),showUnavailable:true}).total>=1);
+  assert.deepEqual(game,before);
+});
 test('サブ候補の盾3種類と二刀流不可の武器を分け、装備不可も閲覧できる',()=>{
   const {data,game,member,add}=fixture();
   add('sword_t1');
