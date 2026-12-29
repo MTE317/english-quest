@@ -1,3 +1,4 @@
+import { isFixedEquipmentGear } from '../js/fixed-equipment.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -14,7 +15,7 @@ const statCode = model.slice(model.indexOf('const attackRows ='), model.indexOf(
 const uiCode = ui.slice(ui.indexOf('const deltaText =')).replace('export function ', 'function ');
 const pageCode = page.slice(page.indexOf('  function recommendEquipment('), page.indexOf('  render(view,', page.indexOf('  function recommendEquipment(')));
 
-const statContext = () => vm.createContext({
+const statContext = () => vm.createContext({isFixedEquipmentGear,
   computeStats: (_data, member) => ({ ...member.stats }),
   equipmentAttackPreview: (_data, member) => ({ ...member.attack }),
   DEX_COMBAT: 'dex', memberCombatGeneration: () => 'dex',

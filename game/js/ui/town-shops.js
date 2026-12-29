@@ -1,3 +1,5 @@
+import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
+import { fixedDisposalView } from './new-equipment-view.js';
 import { usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=material-detail-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
@@ -131,7 +133,7 @@ function sellingCatalog(data, game, act, state) {
       };
     }
 
-    const selling = game.storage.gear.map((gear) => {
+    const selling = (fixedEquipmentRun(game)?[]:game.storage.gear).map((gear) => {
       const def = gearDef(data, gear);
       const price = sellPrice(data, gear);
       return {
@@ -162,7 +164,7 @@ function sellingCatalog(data, game, act, state) {
   }
   return {
     id: 'sell', label: '売る', get entries() { return getEntries(); },
-    extra: () => bulkSellingPanel(data, game, state, act),
+    extra: () => fixedEquipmentRun(game)?fixedDisposalView(data,game,state.fixedSale??={},act,'sell'):bulkSellingPanel(data, game, state, act),
     categories: [...gearCategories, { id: 'materials', label: '素材' }, { id: 'items', label: '道具' }],
     priceLabel: '売却単価', empty: '売却できる装備・素材・道具がありません。',
   };

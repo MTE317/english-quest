@@ -1,3 +1,4 @@
+import { fixedEquipmentRun } from '../js/fixed-equipment-acquisition.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -80,7 +81,7 @@ test('売却候補には所持中の素材・道具をすべて含め、0個は�
 test('道具屋の売却に素材・道具のカテゴリと1個・5個・全部の確認操作を用意する', () => {
   const source = readFileSync(new URL('../js/ui/town-shops.js', import.meta.url), 'utf8');
   const game = fresh(), uiData = { ...data, weaponTypes: new Map(), armorWeights: new Map(), rarityTable: [] };
-  const context = vm.createContext({
+  const context = vm.createContext({fixedEquipmentRun,
     stackSellStock, sellStack, itemShopStock: () => [], shopView: (_state, catalogs) => catalogs,
     uiIcon: id => id, stars: rank => '★' + rank, goldText: amount => amount + ' G',
     itemCategories: [], gearCategories: [{ id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' }],

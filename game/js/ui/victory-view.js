@@ -1,3 +1,6 @@
+import { isFixedEquipmentGear } from '../fixed-equipment.js?v=fixed-equipment-v1';
+import { fixedGearView } from './fixed-equipment-bridge.js';
+import { fixedGearDetails } from './new-equipment-view.js';
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, isRarityCrystal } from '../rarity-items.js?v=affix-transfer-1';
 import { materialIcon } from './item-icons.js?v=material-detail-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
@@ -72,10 +75,12 @@ export function createLootIcons(data, loot, gearName, game) {
   const buttons = [];
   const gearTiles = lootGearGroups(gear).flatMap(({ rarity, items }) => groupIdenticalGear(items).map(({item,count}) => {
     const def = definitionForInstance(data, item);
-    const name = def ? `${def.name}${item.enh > 0 ? ` +${item.enh}` : ''}` : gearName(item);
+    const isFixed=isFixedEquipmentGear(item);
+    const name = isFixed?def.name+' +'+item.quality: def ? `${def.name}${item.enh > 0 ? ` +${item.enh}` : ''}` : gearName(item);
     const button = el('button', { type: 'button', class: 'result-icon-tile', 'data-rarity': rarity,
-      'aria-label': `${name}、${gearRarityLabel(data, rarity)}の性能（${count}個）`, title: gearRarityLabel(data, rarity), 'aria-pressed': 'false', onclick: () => {
+      'aria-label': `${name}、${(isFixed?'品質 +'+item.quality:gearRarityLabel(data, rarity))}の性能（${count}個）`, title: isFixed?'品質 +'+item.quality:gearRarityLabel(data,rarity), 'aria-pressed': 'false', onclick: () => {
         for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+        if(isFixed){render(detail,el('h4',{},name),fixedGearDetails(fixedGearView(data,item)));return;}
         if (!def) {
           render(detail, el('h4', {}, name), el('p', {class:'muted small'}, 'この装備の性能を表示できません。'));
           return;

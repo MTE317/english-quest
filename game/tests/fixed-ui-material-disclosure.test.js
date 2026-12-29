@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
+import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
+import {MAGIC_STONE_UNIQUE_MATERIALS} from '../js/magic-stone-unique-data.js';
+import {magicMaterialLabel,revealedUniqueMaterialSites} from '../js/ui/magic-material-disclosure.js';
+import {materialCatalogRows} from '../js/ui/material-catalog-view.js';
+const data=await loadLiveData({includeFixedEquipmentCatalog:true});
+test('unique recipe labels and material sources respect both enemy drop knowledge and known eligible sites',()=>{
+ const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
+ const row=MAGIC_STONE_UNIQUE_MATERIALS.find(r=>r.sites.some(id=>data.worldRoutes.nodes.some(n=>n.id===id&&n.rank>=r.minStar&&n.rank<=r.maxStar&&n.habitat?.some(h=>h.id===r.enemyId))));
+ const node=data.worldRoutes.nodes.find(n=>row.sites.includes(n.id)&&n.rank>=row.minStar&&n.rank<=row.maxStar&&n.habitat?.some(h=>h.id===row.enemyId));
+ assert.equal(magicMaterialLabel(data,game,row.id),'未確認の固有素材');
+ assert.equal(revealedUniqueMaterialSites(data,game,row.id).length,0);
+ game.catalog={monsters:[row.enemyId],defeats:{[row.enemyId]:5}};
+ assert.equal(revealedUniqueMaterialSites(data,game,row.id).length,0);
+ game.catalog.encounterSites??={};game.catalog.encounterSites[row.enemyId]={[node.id]:[1]};
+ assert.equal(magicMaterialLabel(data,game,row.id),row.name);
+ assert.deepEqual(revealedUniqueMaterialSites(data,game,row.id).map(x=>x.id),[node.id]);
+ assert.deepEqual(materialCatalogRows(data,game).find(x=>x.id===row.id).sources.map(x=>x.siteId),[node.id]);
+ delete game.catalog.encounterSites[row.enemyId];game.catalog.defeats[row.enemyId]=0;
+ game.storage.materials[row.id]=1;
+ assert.equal(magicMaterialLabel(data,game,row.id),row.name);
+ assert.deepEqual(revealedUniqueMaterialSites(data,game,row.id),[]);
+});
