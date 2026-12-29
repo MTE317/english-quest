@@ -1,0 +1,78 @@
+/* Workshop and member equipment share the same selectable stone tiles. */
+.stone-ui, .stone-ui .panel, .stone-ui .stone-costs > div { min-width:0; }
+.stone-ui .panel { padding:12px; margin:10px 0; }
+.stone-ui :is(h3,h4), .stone-dialog :is(h3,h4) { margin:0; }
+.stone-ui small, .stone-dialog small { display:block; font-size:.76rem; }
+.stone-line, .stone-check, .stone-pager, .stone-qty, .stone-success {
+  display:flex; gap:6px; align-items:center; justify-content:space-between;
+}
+.stone-line { flex-wrap:wrap; }
+.stone-ui .stone-check { font-size:.8rem; cursor:pointer; min-height:34px; margin:0; }
+.stone-check input[type=checkbox] { width:17px; height:17px; min-height:0; margin:0; accent-color:#efc274; }
+.stone-ui select { background:#101c30; color:#edf4ff; border:1px solid #465978; min-height:40px; min-width:0; padding:5px 3px; border-radius:5px; font-size:.8rem; }
+.stone-filters { display:grid; grid-template-columns:1.22fr .95fr 1.12fr; gap:5px; margin-top:6px; }
+.stone-grid, .stone-slots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:10px; }
+.stone-slots { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.stone-ui button.stone-tile, .stone-ui .stone-slots button {
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:7px 1px; min-height:87px; margin:0; gap:3px; min-width:0; white-space:normal; overflow-wrap:anywhere;
+  color:#ecf4ff; font-size:.78rem; line-height:1.22; background:#0f192b; border:1px solid #41526c; border-radius:6px;
+}
+.stone-ui .stone-slots button { min-height:60px; font-size:.7rem; }
+.stone-ui :is(.stone-tile,.stone-slots button)[aria-pressed=true] {
+  background:linear-gradient(145deg,#513c27,#302922); color:#ffdc94; border-color:#ffd281; box-shadow:inset 0 0 0 1px #b88642;
+}
+.stone-tile strong { color:inherit; font-size:.78rem; }
+.stone-ui .stone-tile small { font-size:.66rem; letter-spacing:-.025em; }
+.stone-rank,.stone-count { position:absolute; font-size:.65rem; color:#b6d8ef; top:3px; left:4px; z-index:1; }
+.stone-rank.mid { color:#d4b5ff; }
+.stone-count { inset:3px 4px auto auto; }
+.stone-owner,.stone-rank.high,.stone-overview h4,.stone-success a,.stone-costs strong { color:#ffda92; }
+.stone-ok { color:#80e1bf; }
+.stone-crystal {
+  display:inline-block; width:35px; height:39px; flex:none; position:relative;
+  clip-path:polygon(49% 0,78% 10%,100% 36%,85% 75%,48% 100%,14% 82%,0 43%,18% 15%);
+  background:conic-gradient(from 30deg,hsl(var(--h) 95% 76%),hsl(var(--h) 86% 38%) 17%,
+    hsl(var(--h) 96% 60%) 17% 30%,hsl(var(--h) 87% 31%) 30% 46%,hsl(var(--h) 90% 57%) 46% 63%,
+    hsl(var(--h) 91% 79%) 63% 80%,hsl(var(--h) 91% 47%) 80%);
+}
+.stone-crystal::before { content:""; position:absolute; inset:24%; background:linear-gradient(130deg,#fff9,transparent 45%),hsl(var(--h) 90% 53%); clip-path:polygon(32% 0,95% 10%,100% 66%,40% 100%,0 55%); }
+.stone-crystal::after { content:"✦"; position:absolute; color:white; font-size:16px; left:17%; top:10%; }
+.stone-slots .stone-crystal { width:26px; height:29px; }
+.stone-tile.unavailable .stone-crystal { filter:grayscale(.5) brightness(.72); }
+.stone-pager { justify-content:center; margin-top:10px; }
+.stone-ui .stone-pager select { width:auto; text-align:center; }
+.stone-ui .stone-pager button { font-size:1.25rem; padding:0 16px; line-height:1; }
+.stone-ui .stone-detail { border-color:#917247; }
+.stone-overview { scroll-margin:76px 0 90px; display:flex; align-items:center; gap:16px; padding:4px 3px 13px; border-bottom:1px solid #43546c; margin-bottom:12px; overflow-wrap:anywhere; font-size:.88rem; }
+.stone-overview .stone-crystal { width:53px; height:61px; }
+.stone-overview h4 { font:bold 1.18rem/1.65 serif; }
+.stone-costs ul { list-style:none; padding:0; margin:4px 0 10px; }
+.stone-costs li { display:flex; align-items:center; gap:6px; padding:6px 0; border-bottom:1px solid #394960; font-size:.8rem; }
+.stone-material { flex:1; min-width:0; overflow-wrap:anywhere; }
+.stone-recipe > select { width:100%; margin-bottom:14px; }
+.stone-costs .stone-line + .stone-line { margin-top:10px; }
+.stone-ui .stone-qty button { white-space:nowrap; width:auto; font-size:.85rem; padding:5px 9px; min-width:34px; min-height:38px; }
+.stone-ui .stone-qty button:last-child { min-width:52px; }
+.stone-qty output { min-width:24px; text-align:center; }
+.stone-ui button.stone-action,.stone-dialog button.stone-action { width:100%; margin-top:12px; min-height:45px; background:linear-gradient(#ffe2a2,#e6aa4c); color:#34230f; font-weight:bold; border:1px solid #ffda8d; box-shadow:inset 0 0 0 2px #b47c39; }
+.stone-ui .stone-action:disabled { background:#39465a; border-color:#53617a; color:#c1cde0; opacity:1; box-shadow:none; }
+.stone-success { flex-wrap:wrap; font-size:.86rem; }
+.stone-meter { display:flex; gap:5px; margin:7px 0 12px; }
+.stone-meter i { flex:1; height:7px; border:1px solid #526481; border-radius:3px; background:#0e192b; }
+.stone-meter .used { background:#f6cc81; border-color:#ffe2a1; }
+.stone-dialog { color:#edf3ff; width:min(92vw,400px); max-height:90dvh; padding:16px; background:#18263d; border:1px solid #b2945d; border-radius:10px; overflow-wrap:anywhere; }
+.stone-dialog::backdrop { background:#040a16c9; }
+.stone-dialog h3 { color:#ffdc9c; margin-bottom:12px; }
+.stone-dialog .stone-line button { flex:1; min-width:0; padding:8px 4px; margin:0; font-size:.86rem; }
+.stone-move { display:grid; grid-template-columns:1fr auto 1fr; gap:7px; align-items:center; padding:12px 3px; background:#101a2c; border:1px solid #41516b; text-align:center; }
+@media (max-width:370px) {
+  .stone-ui .panel { padding:8px; }
+  .stone-grid,.stone-slots { gap:4px; }
+  .stone-ui .stone-tile small { font-size:.6rem; }
+  .stone-ui select { font-size:.73rem; }
+}
+@media (min-width:761px) {
+  .stone-grid { grid-template-columns:repeat(8,minmax(0,1fr)); }
+  .stone-costs { display:grid; grid-template-columns:1.1fr 1fr; gap:24px; align-items:center; }
+}
