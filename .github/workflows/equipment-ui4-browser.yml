@@ -1,0 +1,38 @@
+name: UI4 guild catalog browser
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'game/js/ui/*catalog*.js'
+      - 'game/js/ui/guild-habitat-view.js'
+      - 'game/js/pages/town-page.js'
+      - 'game/css/town.css'
+      - 'docs/design/equipment-ui-20261229/ui4/**'
+      - 'game/verification/equipment-ui4/**'
+      - '.github/workflows/equipment-ui4-browser.yml'
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and load published A2 dataset
+        run: |
+          unzip -p docs/design/equipment-magic-stones-20261229/drop-quality-a2-a4/a2/evidence.zip quality-a2-candidate.json > "$RUNNER_TEMP/ui4-a2.json"
+          UI4_A2_JSON="$RUNNER_TEMP/ui4-a2.json" node --test game/tests/guild-ui4.test.js
+      - name: Install Chromium test dependencies
+        run: npm install --prefix "$RUNNER_TEMP/eq-ui4" --no-audit --no-fund playwright-core@1.65.2 @sparticuz/chromium@158.0.0
+      - name: Verify guild catalog and previews
+        shell: bash
+        run: |
+          python3 -m http.server 8770 --bind 127.0.0.1 > "$RUNNER_TEMP/eq-ui4-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8770/game/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/eq-ui4/node_modules" node game/verification/equipment-ui4/browser.cjs
