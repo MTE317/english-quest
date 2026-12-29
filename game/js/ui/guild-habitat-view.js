@@ -2,7 +2,6 @@ import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { fixedSiteLootView } from './fixed-loot-view.js';
 import { materialCleanupActive } from "../material-cleanup.js";
 import { affixV4Active } from '../affix-design-v4.js';
-import { catalogNameMatches,catalogSearch } from './catalog-search.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=town-step5-1';
 import { regionName, worldNode } from '../world-journey.js?v=d-route-1';
@@ -81,7 +80,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     state.region = event.target.value; fillDungeons();
   } }, regions.map(region => el('option', { value: region, selected: region === state.region }, regionName(data, region))));
   function fillDungeons() {
-    const available = offers.filter(offer => regionOf(offer) === state.region && catalogNameMatches(offer.name,state.query)
+    const available = offers.filter(offer => regionOf(offer) === state.region
       && (!state.purchaseStatus || (state.purchaseStatus==='purchased')===offer.purchased));
     matchCount.textContent='該当 '+available.length+'地点';
     const id = available.find(offer => offer.id === state.dungeon)?.id ?? available[0]?.id;
@@ -149,6 +148,6 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
   return el('section', {class:'panel guild-habitat','aria-labelledby':'guild-habitat-title'},
     el('h3', {id:'guild-habitat-title'}, 'ダンジョン情報'),
     offers.length ? [el('div', { class: 'guild-habitat-selectors' },
-      el('label', {}, '調査する地域', regionSelect),catalogSearch('ダンジョン情報の名前検索',state,fillDungeons),purchaseFilter,
+      el('label', {}, '調査する地域', regionSelect),purchaseFilter,
       el('label', {}, 'ダンジョン', dungeonSelect),matchCount), regionPanel, panel] : el('p',{},'購入できるダンジョンはまだありません。'));
 }

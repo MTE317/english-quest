@@ -177,9 +177,6 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
   if (state.star && !stars.some(n=>String(n)===String(state.star))) stars.push(Number(state.star));
   function drawControls() {
     render(controls,
-    el('label',{class:'equipment-search'},'名前検索',el('input',{type:'search',value:state.query??'',
-      'aria-label':'装備の名前検索',placeholder:'名前の一部を入力',
-      oninput:e=>{state.query=e.target.value;state.page=0;drawPage();}})),
     selectFilter('star','装備の★',[['','すべて'],...stars.sort((a,b)=>a-b).map(n=>[String(n),'★'+n])]),
     selectFilter('type',slot==='weapon'?'武器種類':'装備種類',[['','すべて'],...types]),
     ['weapon','offhand'].includes(slot)?selectFilter('hands','持ち方',[['','すべて'],['1','片手'],['2','両手']]):null,
@@ -189,7 +186,7 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
       onchange:event=>{state.showUnavailable=event.target.checked;state.page=0;drawPage();}}),'装備不可も表示'),
     el('button',{type:'button',class:'equipment-reset',
       onclick:()=>{
-        for(const key of ['query','star','type','hands','rarity','showUnavailable','selected']) delete state[key];
+        for(const key of ['star','type','hands','rarity','showUnavailable','selected']) delete state[key];
         state.page=0;drawControls();drawPage();
         controls.querySelector?.('.equipment-reset')?.focus({preventScroll:true});
       }},'絞り込み解除'));

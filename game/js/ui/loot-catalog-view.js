@@ -1,4 +1,3 @@
-import { catalogNameMatches,catalogSearch } from './catalog-search.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { DUNGEON_LOOT_CATEGORIES } from '../dungeon-loot-profile.js';
 import { guildHabitatOffers } from '../guild-habitat.js?v=town-step5-1';
@@ -33,8 +32,8 @@ export function lootCatalogThemeOptions(rows) {
   })).filter(group=>group.options.length);
 }
 
-export function filterLootCatalogRows(rows, {star=ALL,category=ALL,theme=ALL,query='',region=ALL}={}) {
-  return rows.filter(({info,name,region:regionId})=>catalogNameMatches(name,query)&&(region===ALL||String(regionId)===String(region))&&(star===ALL||String(info.star)===String(star))
+export function filterLootCatalogRows(rows, {star=ALL,category=ALL,theme=ALL,region=ALL}={}) {
+  return rows.filter(({info,region:regionId})=>(region===ALL||String(regionId)===String(region))&&(star===ALL||String(info.star)===String(star))
     && (category===ALL||(category==='none'?!info.tendency.categoryKey:info.tendency.categoryKey===category))
     && (theme===ALL||info.tendency.primaryKey===theme||info.tendency.secondaryKey===theme))
     .sort((a,b)=>theme===ALL?0:Number(b.info.tendency.primaryKey===theme)-Number(a.info.tendency.primaryKey===theme));
@@ -52,7 +51,7 @@ export function lootCatalogView(data,game,state,onHabitat) {
   const rows=lootCatalogRows(data,game);
   if(!rows.length) return el('section',{class:'loot-catalog','aria-label':'戦利品図鑑'},
     el('h3',{},'戦利品図鑑'),
-    el('p',{class:'muted'},'購入済みのダンジョン情報がありません。ダンジョン情報を購入すると、装備やエンチャントの傾向を検索できます。'),
+    el('p',{class:'muted'},'購入済みのダンジョン情報がありません。ダンジョン情報を購入すると、装備やエンチャントの傾向を確認できます。'),
     onHabitat ? el('button',{type:'button',class:'primary',onclick:()=>onHabitat()},'ダンジョン情報へ') : null);
   const stars=[...new Set(rows.map(row=>row.info.star))].sort((a,b)=>a-b).map(star=>({value:String(star),label:'★'+star}));
   const categories=Object.entries(DUNGEON_LOOT_CATEGORIES).map(([value,label])=>({value,label}));
@@ -64,7 +63,7 @@ export function lootCatalogView(data,game,state,onHabitat) {
   if(!exists(state.theme,themes.flatMap(group=>group.options))) state.theme=ALL;
   if(!exists(state.region,regions))state.region=ALL;
   const count=el('p',{class:'loot-catalog-count small muted','aria-live':'polite'});
-  const list=el('div',{class:'loot-catalog-results','aria-label':'検索結果'});
+  const list=el('div',{class:'loot-catalog-results','aria-label':'ダンジョン一覧'});
   const update=(key,value)=>{state[key]=value;draw();};
   function draw(focusId) {
     const visible=filterLootCatalogRows(rows,state);
@@ -102,5 +101,5 @@ export function lootCatalogView(data,game,state,onHabitat) {
     choice('エンチャント傾向',state.theme,[allOption,...themes],v=>update('theme',v)));
   draw();
   return el('section',{class:'loot-catalog','aria-label':'戦利品図鑑'},
-    el('h3',{},'装備厳選先を探す'),catalogSearch('戦利品図鑑のダンジョン名検索',state,draw),filters,count,list);
+    el('h3',{},'装備厳選先を探す'),filters,count,list);
 }

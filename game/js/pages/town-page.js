@@ -159,7 +159,7 @@ function guild() {
   };
   const content = {
     catalog: () => catalog(id=>{
-      if(id){habitatSelection.query='';habitatSelection.purchaseStatus='';habitatSelection.dungeon=id;habitatSelection.region=String(data.worldRoutes.nodes.find(node=>node.id===id)?.region??1);}
+      if(id){habitatSelection.purchaseStatus='';habitatSelection.dungeon=id;habitatSelection.region=String(data.worldRoutes.nodes.find(node=>node.id===id)?.region??1);}
       select('habitat');
     }), achievements,
     habitat: () => guildHabitatView(data, session.game, undefined, habitatSelection,

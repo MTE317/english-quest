@@ -153,9 +153,8 @@
 
 /* Shop / workshop catalogue filters are display only; bulk transactions quote separately. */
 .facility-filters { display:grid; gap:6px; margin:8px 0; min-width:0; }
-.facility-search { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; }
 .facility-selects { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr)); gap:6px; }
 .facility-selects label { display:grid; gap:3px; color:var(--muted); font-size:.8rem; min-width:0; }
-.facility-filters input,.facility-filters select { width:100%; min-width:0; box-sizing:border-box; }
+.facility-filters select { width:100%; min-width:0; box-sizing:border-box; }
 .quest-ui .facility-filters button { width:auto; margin:0; min-height:40px; }
 .quest-ui .facility-reset { justify-self:end; }

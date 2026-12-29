@@ -5,7 +5,6 @@ export const STORAGE_PAGE_SIZE = 48;
 export const STORAGE_SLOTS = [['weapon','武器'],['shield','盾'],['head','頭'],['body','体'],['arm','腕'],['cloak','マント'],['accessory','装飾品']];
 const slotNames = new Map(STORAGE_SLOTS);
 const collator = new Intl.Collator('ja', { numeric: true });
-const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase().trim();
 export function storageEntries(data, game, mode) {
   if (mode === 'gear') {
     const rarityIds = data.rarityTable.map(r => r.id);
@@ -16,7 +15,7 @@ export function storageEntries(data, game, mode) {
       const typeName = data.weaponTypes?.get(subtype)?.name ?? data.shieldTypes?.get(subtype)?.name
         ?? data.armorWeights?.get(subtype)?.name ?? ({ring:'指輪',necklace:'首飾り',bracelet:'腕輪',charm:'お守り'})[subtype] ?? subtype ?? '';
       const name = (def?.name ?? gear.id) + (gear.enh > 0 ? ' +' + gear.enh : '');
-      return { id: String(gear.uid ?? 'legacy:'+index), name, search: normalize(name), owned: 1, rank: Number(def?.star ?? 0),
+      return { id: String(gear.uid ?? 'legacy:'+index), name, owned: 1, rank: Number(def?.star ?? 0),
         rarity, rarityOrder: rarityIds.indexOf(rarity), def, gear, index, slot, subtype: subtype ?? '', typeName,
         enhanced: Number(gear.enh ?? 0), description: [gearRarityLabel(data, rarity), def ? '★'+def.star : '',
           slotNames.get(slot), typeName].filter(Boolean).join(' ／ ') };
@@ -26,14 +25,12 @@ export function storageEntries(data, game, mode) {
   const catalog = mode === 'materials' ? data.materials : data.items;
   return Object.entries(stock ?? {}).filter(([,n])=>n>0).map(([id,owned],index) => {
     const def = catalog.get(id), name = def?.name ?? id;
-    return { id, name, search: normalize(name), owned, index, rank: mode === 'materials' ? Number(def?.rank ?? 0) : 0,
+    return { id, name, owned, index, rank: mode === 'materials' ? Number(def?.rank ?? 0) : 0,
       def, description: mode === 'materials' ? (def?.kind === 'rarity_crystal' ? (def.stoneType?def.description:def.id.startsWith('star_luck_crystal_')?'★'+def.minStar+'〜'+def.maxStar+'・踏破済み地点のレアリティ上昇に使用（売却不可）':'★共通・工房で使用する希少素材（売却不可）') : '★'+(def?.rank ?? 1)) : def?.description ?? '' };
   });
 }
 export function filterStorage(entries, filter = {}) {
-  const query = normalize(filter.query);
-  return entries.filter(e => (!query || e.search.includes(query))
-    && (!filter.star || String(e.rank) === String(filter.star))
+  return entries.filter(e => (!filter.star || String(e.rank) === String(filter.star))
     && (!filter.rarity || e.rarity === filter.rarity)
     && (!filter.slot || e.slot === filter.slot)
     && (!filter.subtype || e.subtype === filter.subtype)

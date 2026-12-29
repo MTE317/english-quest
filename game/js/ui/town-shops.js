@@ -213,7 +213,7 @@ function bulkSellingPanel(data, game, state, act) {
   const details = el('details', { class: 'panel small bulk-dismantle', open: Boolean(state.bulkSellOpen),
     ontoggle: e => { state.bulkSellOpen = e.target.open; } },
     el('summary', {}, 'まとめて売却'),
-    el('p', { class: 'muted' }, '所持品の装備から★とレアリティを選んでまとめて売却します。装備中・保護中は対象外です。一覧の検索条件とは別に指定します。'),
+    el('p', { class: 'muted' }, '所持品の装備から★とレアリティを選んでまとめて売却します。装備中・保護中は対象外です。一覧の絞り込み条件とは別に指定します。'),
     el('fieldset', { class: 'bulk-group' }, el('legend', {}, '★'),
       stars.map(star => chip('★' + star, filter.stars.includes(star), e => select('stars', 'bulkSellStars', star, e.target.checked)))),
     el('fieldset', { class: 'bulk-group' }, el('legend', {}, 'レアリティ'),

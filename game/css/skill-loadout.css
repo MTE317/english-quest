@@ -50,7 +50,7 @@
 .ls-notice,.ls-alert { position: sticky; top: 6px; z-index: 2; background: #122a36; color: #94ebd0; padding: 7px 10px; border: 1px solid currentColor; }
 .ls-alert { color: var(--bad); background: #382837; }
 .ls-empty { color: var(--muted); text-align: center; padding: 24px 8px; }
-.ls-filters { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; }
+.ls-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .ls-filters > * { width: 100%; min-width: 0; font: inherit; font-size: 16px; min-height: 42px; border: 1px solid var(--line); padding: 5px; background: #102036; color: var(--text); }
 .ls-checks { display: flex; gap: 3px 13px; flex-wrap: wrap; margin-top: 4px; }
 .ls-checks label { display: flex; align-items: center; gap: 4px; min-height: 36px; font-size: 13px; }
@@ -65,8 +65,6 @@ body:has(.loadout-dialog[open]) { overflow: hidden; }
 @media (max-width: 759px) {
   .ls-body { display: block; }
   .ls-detail { display: none; }
-  .ls-filters { grid-template-columns: 1fr 1fr; }
-  .ls-filters input { grid-column: 1/-1; }
   .ls-checks { column-gap: 8px; }
   .ls-checks label,.ls-row button:not(.ls-pick) { font-size: 12px; }
   .ls-row { gap: 4px; padding: 4px; }

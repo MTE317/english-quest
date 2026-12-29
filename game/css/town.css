@@ -517,7 +517,6 @@ body:has(.guild-view) {
 /* Monster catalog filters: only disclosed data, paged on small screens. */
 .monster-catalog .catalog-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:.5rem;align-items:end;margin-bottom:.5rem}
 .monster-catalog .catalog-filters label{min-width:0}
-.monster-catalog .catalog-filters input[type=search]{width:100%;box-sizing:border-box}
 
 /* 町ホームは背景を元の高さに戻し、スマホでは8施設を固定タブの手前に収める。 */
 .quest-ui .scene-header.town-home-hero {
@@ -587,14 +586,8 @@ body:has(.guild-view) {
   .enchant-catalog-list { grid-template-columns: 1fr; max-height: 34rem; }
 }
 
-/* Catalog searches do not expose locked identities or change collection data. */
-.catalog-search { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin:6px 0;min-width:0; }
-.catalog-search input { width:100%;min-width:0;box-sizing:border-box;min-height:40px; }
-.quest-ui .catalog-search button { width:auto;margin:0;min-height:40px;padding:5px 8px; }
-.monster-catalog .catalog-search { grid-column:1/-1; }
 .material-catalog-filters { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:6px;align-items:center;margin:6px 0; }
 .material-catalog-filters label { min-width:0; }
 .material-catalog-filters select { width:100%;min-width:0; }
 @media(min-width:700px) { .catalog-view > .district-switch { grid-template-columns:repeat(5,minmax(0,1fr)); } }
-.guild-habitat-selectors .catalog-search { grid-column:1/-1; }
 @media(min-width:700px) { .loot-catalog-filters { grid-template-columns:repeat(4,minmax(0,1fr)); } }
