@@ -25,7 +25,11 @@ export function compareDrops(d,{full=process.env.DROP_B_FULL==='1',onRow=()=>{}}
    const skills=jobSkills(d,m.job,m).sort((a,b)=>priority(a)-priority(b)||a.apToLearn-b.apToLearn||a.id.localeCompare(b.id));
    for(let i=0;i<500;i++){const learn=skills.find(s=>!learnBlock(d,m,s));if(learn){learnAndEquipSkill(d,m,learn.id);continue;}const upgrade=skills.find(s=>!upgradeSkillBlock(d,m,s));if(upgrade){upgradeSkill(d,m,upgrade.id);continue;}break;}
   }
-  const arms=[true,false].map(previous=>({previous,g:createNewGame(d,defaultPartySpecs(d),{fixedEquipment:true})}));
+  const arms=[true,false].map(previous=>{
+    const g=createNewGame(d,defaultPartySpecs(d),{fixedEquipment:true});
+    const starters=new Set(g.party.flatMap(m=>Object.values(m.equip).filter(Boolean).map(x=>x.uid)));
+    return {previous,g,starters};
+  });
   const rows=[];
   for(let star=1;star<=12;star++){
     const sites=d.worldRoutes.nodes.filter(n=>!n.pending&&n.rank===star);
@@ -42,8 +46,8 @@ export function compareDrops(d,{full=process.env.DROP_B_FULL==='1',onRow=()=>{}}
         if(!fixed)sampled=true;
       }
     }
-    for(const {previous,g} of arms){
-      const result={star,previous,gear:0,gold:0,sale:0,catalysts:0,weapons:0,field:[0,0],fixed:[0,0]};
+    for(const {previous,g,starters} of arms){
+      const result={star,previous,gear:0,gold:0,sale:0,catalysts:0,byGroup:{},weapons:0,field:[0,0],fixed:[0,0]};
       for(const {n,i,seed,enemies} of fights){
         const site=fixedDropSite(star,n.id,dungeonProfileV4(n.id)?.category??null);
         if(previous)delete site.revision;
@@ -53,7 +57,11 @@ export function compareDrops(d,{full=process.env.DROP_B_FULL==='1',onRow=()=>{}}
         g.storage.gear.push(...loot.gear);
         result.gear+=loot.gear.length;
         result.gold+=loot.gold;
-        for(const m of loot.materials)if(m.id.startsWith('ms_catalyst_'))result.catalysts+=m.count;
+        for(const m of loot.materials)if(m.id.startsWith('ms_catalyst_')){
+          const group=m.id.slice('ms_catalyst_'.length);
+          result.byGroup[group]=(result.byGroup[group]??0)+m.count;
+          result.catalysts+=m.count;
+        }
       }
       for(const m of g.party){
         m.lv=star*10-5;
@@ -68,7 +76,7 @@ export function compareDrops(d,{full=process.env.DROP_B_FULL==='1',onRow=()=>{}}
       g.storage.gear=g.storage.gear.filter(x=>{
         const model=d.fixedEquipmentCatalog.get(x.id);
         if(model.star>star||x.locked)return true;
-        if(!previous||model.category!=='weapon')result.sale+=sellPrice(d,x);
+        if(!starters.has(x.uid)&&(!previous||model.category!=='weapon'))result.sale+=sellPrice(d,x);
         return false;
       });
       for(const {play,seed,enemies,fixed} of fights){

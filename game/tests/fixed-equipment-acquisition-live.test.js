@@ -121,9 +121,13 @@ test('matched release smoke across 12 stars: sampled equipment, gold and full-re
     assert.equal(current.gold,old.gold);
     assert.ok(current.gear<old.gear&&current.gear>0);
     assert.equal(old.catalysts,0);
-    assert.ok(Number.isFinite(current.sale));
+    assert.equal(current.star,i/2+1);
+    assert.equal(old.star,current.star);
+    assert.ok(Number.isSafeInteger(current.sale)&&current.sale>=0);
+    assert.ok(current.field[1]>0&&current.fixed[1]>0);
     assert.equal(current.field[1],old.field[1]);
     assert.equal(current.fixed[1],old.fixed[1]);
   }
-  assert.ok(rows.some(r=>r.catalysts>0));
+  const groups=new Set(rows.flatMap(row=>Object.keys(row.byGroup)));
+  assert.deepEqual([...groups].sort(),['assault','blade','focus','ranged','reach']);
 });
