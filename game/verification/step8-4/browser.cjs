@@ -31,12 +31,13 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8784';
    await page.getByRole('button',{name:'おまかせ装備',exact:true}).click();
    const dialog=page.getByRole('dialog');
    await dialog.waitFor({timeout:10000}).catch(async e=>{ throw Error(e.message+'\n'+(await page.locator('body').innerText()).slice(-1200)+'\n'+errors.join('；')); });
-   assert.match(await dialog.innerText(),/対象★3/);
+   assert.doesNotMatch(await dialog.innerText(),/対象★|Lvから推定|直接攻撃補正|被ダメージ補正|★不足|補正悪化|回復魔法の威力には攻撃補正/);
    await dialog.getByRole('button',{name:'キャンセル',exact:true}).click();
    assert.deepEqual((await snapshot()).game.party,before.game.party);
    assert.deepEqual((await snapshot()).game.storage,before.game.storage);
    await page.getByRole('button',{name:'おまかせ装備',exact:true}).click();
    await dialog.getByRole('button',{name:'この装備に変更する'}).click();
+   assert.doesNotMatch(await dialog.innerText(),/対象★|Lvから推定|直接攻撃補正|被ダメージ補正|★不足|補正悪化|回復魔法の威力には攻撃補正/);
    await dialog.getByRole('button',{name:'閉じる',exact:true}).click();
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await page.goto(base+'/game/index.html?facility=items');
@@ -51,7 +52,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8784';
    assert.equal(post.gold,prior.gold);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    assert.deepEqual(errors,[]);
-   console.log(width+'px: ★自動判定・確認/キャンセル/適用・道具屋・エッセンス交換・調合台廃止を確認');
+   console.log(width+'px: ★補正非表示・確認/キャンセル/適用・道具屋・エッセンス交換・調合台廃止を確認');
    await page.close();
   }
  }finally{await browser.close();}
