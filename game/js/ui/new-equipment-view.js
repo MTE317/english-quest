@@ -1,3 +1,4 @@
+import { magicMaterialLabel,revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,fixedSpecialLines } from './fixed-equipment-bridge.js';
 import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js';
@@ -92,7 +93,7 @@ export function magicStoneView(data,session,state,{catalogOnly=false,refresh=()=
       return el('details',{},el('summary',{},i.name+' ／ '+i.value+' '+i.unit),note('容量 '+i.cost+' ／ 解禁★'+i.unlockStar),
         !catalogOnly&&(recipe?recipe.options.map((option,index)=>{
           const enough=session.game.gold>=recipe.gold&&option.every(m=>(session.game.storage.materials[m.id]??0)>=m.qty);
-          return el('div',{class:'panel'},note(recipe.gold+' G'),option.map(m=>note((data.materials.get(m.id)?.name??m.id)+' '+(session.game.storage.materials[m.id]??0)+' / '+m.qty)),
+          return el('div',{class:'panel'},note(recipe.gold+' G'),option.map(m=>note(magicMaterialLabel(data,session.game,m.id)+' '+(session.game.storage.materials[m.id]??0)+' / '+m.qty+revealedUniqueMaterialSites(data,session.game,m.id).map(site=>' ／ '+site.name+'・'+site.enemyName).join(''))),
             button('制作する',()=>command('craft',{itemId:i.itemId,recipeIndex:index,qty:1},i.name+'を1個制作しますか？'),!stock.editable||!enough));
         }):note('制作レシピ未登録')));};
     const free=member&&[0,1,2,3].find(i=>!member.slots.some(s=>s.slotIndex===i));

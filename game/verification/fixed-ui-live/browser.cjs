@@ -22,16 +22,19 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
    const gear=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,old.id,3);
    const protectedGear=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,old.id,1);
    protectedGear.locked=true;
-   game.storage.gear.push(gear,protectedGear);
+   const saleGear=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,old.id,2);
+   game.storage.gear.push(gear,protectedGear,saleGear);
+   const {sellPrice}=await import('./js/town.js');
    const {magicStoneCatalog}=await import('./js/magic-stone-catalog.js');
    const gem=magicStoneCatalog.listItems().find(i=>i.unlockStar===1&&i.group==='all'&&i.exclusive!=='race');
    const recipe=data.magicStoneRecipesV1?.get(gem.itemId);
+   if(!recipe)throw Error('正式魔石レシピがありません');
    if(recipe){game.gold=Math.max(game.gold,recipe.gold+500);for(const {id,qty} of recipe.options[0])game.storage.materials[id]=qty;}
    else{game.magicStoneV1.instances.push({uid:'ms:1',itemId:gem.itemId,ownerMemberId:null,slotIndex:null});game.magicStoneV1.nextUid=2;}
    const s=new GameSession();
    if(!s.startNew(game))throw Error('fixture save failed');
    localStorage.setItem(learning,JSON.stringify({v:2,words:{test:[0,1,1,1,1,1,1,1,1]}}));
-   return {newUid:gear.uid,protectedUid:protectedGear.uid,oldUid:old.uid,gem:gem.name,hasRecipe:!!recipe};
+   return {newUid:gear.uid,protectedUid:protectedGear.uid,oldUid:old.uid,saleUid:saleGear.uid,saleGold:sellPrice(data,saleGear),gem:gem.name,hasRecipe:!!recipe,recipeGold:recipe.gold,recipeMaterials:recipe.options[0]};
   },{learning});
   const state=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).game,key);
   const overflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+'px overflow');
@@ -50,8 +53,12 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   if(seed.hasRecipe){
     await page.getByLabel('魔石検索').fill(seed.gem);await page.getByLabel('魔石検索').press('Tab');
     await page.locator('details').filter({hasText:seed.gem}).first().locator('summary').click();
+    const before=await state();
     await page.getByRole('button',{name:'制作する'}).first().click();
     await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).game.magicStoneV1.instances.length>0,key);
+    const crafted=await state();assert.equal(crafted.gold,before.gold-seed.recipeGold);
+    for(const {id,qty} of seed.recipeMaterials)assert.equal(crafted.storage.materials[id]??0,before.storage.materials[id]-qty);
+    assert.equal(crafted.magicStoneV1.instances.length,1);
   }
   await page.getByRole('button',{name:'装着する',exact:true}).first().click();
   await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).game.magicStoneV1.instances.some(s=>s.ownerMemberId),key);
@@ -61,11 +68,20 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   assert.equal((await state()).storage.gear.find(g=>g.uid===seed.protectedUid).locked,true);
   assert.ok(await page.getByRole('button',{name:'分解',exact:true}).count()>=1);
   // A single surplus item is dismantled through the real transaction. Protected and equipped items remain.
+  await page.getByLabel('処分対象品質').selectOption('0');
   await page.getByRole('button',{name:'分解',exact:true}).first().click();
   await page.waitForFunction(({key,uid})=>!JSON.parse(localStorage.getItem(key)).game.storage.gear.some(g=>g.uid===uid),{key,uid:seed.oldUid});
   assert.equal((await state()).storage.gear.find(g=>g.uid===seed.protectedUid).locked,true);
   assert.equal((await state()).party[0].equip.weapon.uid,seed.newUid);
   await page.reload();await page.getByRole('heading',{name:'魔石制作・装着'}).waitFor();
+  await page.goto(base+'/game/index.html?facility=items&tab=sell');
+  await page.getByRole('heading',{name:'装備売却'}).waitFor();
+  const beforeSale=await state();
+  await page.getByLabel('処分対象品質').selectOption('2');
+  await page.getByRole('button',{name:'売却',exact:true}).first().click();
+  await page.waitForFunction(({key,uid})=>!JSON.parse(localStorage.getItem(key)).game.storage.gear.some(g=>g.uid===uid),{key,uid:seed.saleUid});
+  const sold=await state();assert.equal(sold.gold,beforeSale.gold+seed.saleGold);assert.equal(sold.storage.gear.find(g=>g.uid===seed.protectedUid).locked,true);
+  await overflow();
   const retained=await page.evaluate(learning=>JSON.parse(localStorage.getItem(learning)).words.test,learning);assert.ok(retained);
   assert.deepEqual(errors,[]);
   console.log('fixed live '+width+'px '+(seed.hasRecipe?'craft':'fixture stone')+' equip/unequip, protected disposal and reload OK');

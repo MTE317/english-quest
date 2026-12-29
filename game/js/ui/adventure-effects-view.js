@@ -1,3 +1,4 @@
+import { magicImprintId,magicCoreId } from '../magic-stone-economy.js';
 import { FIXED_CATEGORY_MULTIPLIERS,FIXED_PRECISE_MULTIPLIERS,FIXED_ARMOR_PART_MULTIPLIER } from '../fixed-equipment-drops.js?v=fixed-equipment-v1';
 import { materialASite, jewelFamily, jewelId } from '../material-economy-a.js';
 import { STONE_V3, stoneGrade, stoneFocusChance, equipStone, imprintStone, stoneFamily } from '../adventure-stones-v3.js';
@@ -184,7 +185,7 @@ export function departureAdventureV4(data,session,node,state,onChange){
     const family=families.includes(state.firstStoneChoice?.family)?state.firstStoneChoice.family:families[0];
     const firstStoneChoice={family};
     if(preview.quote)preview.quote.firstStoneChoice=firstStoneChoice;
-    firstPanel=el('details',{class:'adventure-v4-payment'},el('summary',{},'初踏破報酬：魔石制作素材'),el('label',{},'選ぶ刻印素材',el('select',{class:'select','aria-label':'刻印素材',onchange:e=>{state.firstStoneChoice={family:e.target.value};onChange();}},families.map(id=>el('option',{value:id,selected:id===family},data.materials.get('ms_imprint_'+id.replace(':','_'))?.name??STONE_V3.imprintNames[id]??id)))));
+    firstPanel=el('details',{class:'adventure-v4-payment'},el('summary',{},'初踏破報酬：'+matName(data,magicCoreId(ctx.star))+'・刻印素材'),el('label',{},'選ぶ刻印素材',el('select',{class:'select','aria-label':'刻印素材',onchange:e=>{state.firstStoneChoice={family:e.target.value};onChange();}},families.map(id=>el('option',{value:id,selected:id===family},data.materials.get(magicImprintId(id))?.name??STONE_V3.imprintNames[id]??id)))));
   }
   if(!ctx.cleared&&!ctx.fixedEquipment){
     const profile=materialASite(node.id);

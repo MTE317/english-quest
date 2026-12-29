@@ -1,3 +1,5 @@
+import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
+import { revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { catalogNameMatches,catalogSearch } from './catalog-search.js';
@@ -33,6 +35,7 @@ export function materialCatalogRows(data,game) {
       }
     }
   }
+  if(fixedEquipmentRun(game))for(const {id} of MAGIC_STONE_UNIQUE_MATERIALS){const sites=revealedUniqueMaterialSites(data,game,id);if(!sites.length)continue;const row=ensure(id);if(!row)continue;for(const site of sites)row.sources.push({siteId:site.id,siteName:site.name,star:site.star,monsterId:site.enemyId,monsterName:site.enemyName});}
   return [...rows.values()].sort((a,b)=>Number(b.collected)-Number(a.collected)||a.rank-b.rank||a.name.localeCompare(b.name,'ja'));
 }
 export function filterMaterialCatalog(rows,state={}) {
