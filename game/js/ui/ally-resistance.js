@@ -1,14 +1,14 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { ALLY_RESISTANCE } from '../ally-resistance.js';
+import { ALLY_RESISTANCE } from '../ally-resistance.js?v=ally-symbols-2';
 
 function mark(grade) {
-  return grade.symbol && el('span', {class:'ally-mark status-grade-' + grade.kind, 'aria-hidden':'true'}, grade.symbol);
+  return el('span', {class:'ally-mark status-grade-' + grade.kind, 'aria-hidden':'true'}, grade.symbol);
 }
 
 export function resistanceLegend({showThresholds = false} = {}) {
   return el('ul', {class:'ally-legend', 'aria-label':'耐性の目安'}, ALLY_RESISTANCE.map(grade =>
     el('li', {},
-      el('strong', {}, mark(grade), grade.label, !showThresholds && !grade.symbol && '（無印）'),
+      el('strong', {}, mark(grade), grade.label),
       showThresholds && el('small', {}, grade.hint))));
 }
 

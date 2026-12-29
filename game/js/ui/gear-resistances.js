@@ -1,10 +1,10 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { allyElementResistances } from '../element-resistance.js?v=ally-grades-1';
-import { allyStatusSusceptibilities } from '../status-susceptibility.js?v=ally-grades-1';
+import { allyElementResistances } from '../element-resistance.js?v=ally-symbols-2';
+import { allyStatusSusceptibilities } from '../status-susceptibility.js?v=ally-symbols-2';
 import { fixedLoadout } from '../fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 
-import { resistanceValue } from '../ally-resistance.js';
-import { resistanceReading, resistanceLegend } from './ally-resistance.js?v=ally-symbols-1';
+import { resistanceValue } from '../ally-resistance.js?v=ally-symbols-2';
+import { resistanceReading, resistanceLegend } from './ally-resistance.js?v=ally-symbols-2';
 
 // Thresholds for the equipment-only annotation. The actual amounts and grades
 // always come from the same capped calculations used on the ability screen.
