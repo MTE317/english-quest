@@ -4,7 +4,7 @@ import { allyStatusSusceptibilities } from '../status-susceptibility.js?v=ally-g
 import { fixedLoadout } from '../fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 
 import { resistanceValue } from '../ally-resistance.js';
-import { resistanceReading, resistanceLegend } from './ally-resistance.js';
+import { resistanceReading, resistanceLegend } from './ally-resistance.js?v=ally-symbols-1';
 
 // Thresholds for the equipment-only annotation. The actual amounts and grades
 // always come from the same capped calculations used on the ability screen.
@@ -73,6 +73,6 @@ export function resistancePanel(comparisons) {
   return el('section',{class:'fg-resistances','aria-label':'耐性の比較'},
     tables.some(Boolean) && el('h4',{},'耐性の変化'), tables,
     hidden.some(Boolean) && el('details',{},el('summary',{},'変化しない耐性を見る'),hidden),
-    el('details',{},el('summary',{},'耐性記号の見方'),resistanceLegend()),
+    el('details',{},el('summary',{},'耐性記号の見方'),resistanceLegend({showThresholds:true})),
     el('p',{class:'small muted'},'通常時の値です。パッシブと仲間の常時支援を含み、戦闘中の一時効果は除きます。'));
 }
