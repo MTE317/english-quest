@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        start: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        start: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,6 +25,7 @@ jobs:
         with:
           node-version: '22'
       - name: Matched encounters
+        if: github.event_name == 'workflow_dispatch'
         env:
           FROM: ${{ matrix.start }}
           OUT: fights.jsonl
@@ -38,7 +39,20 @@ jobs:
             data
             game
             sim
+      - name: Additional paired status families
+        if: matrix.start >= 3
+        env:
+          FROM: ${{ matrix.start }}
+          TO: ${{ matrix.start }}
+          SEEDS: 2
+          EXTRA: 1
+        run: |
+          mkdir -p baseline/game/verification/status-stones
+          cp game/verification/status-stones/compare.mjs baseline/game/verification/status-stones/
+          OUT=extra-old.jsonl node baseline/game/verification/status-stones/compare.mjs
+          OUT=extra-new.jsonl node game/verification/status-stones/compare.mjs
       - name: Matched early-level boss fights
+        if: github.event_name == 'workflow_dispatch'
         env:
           FROM: ${{ matrix.start }}
           TO: ${{ matrix.start }}

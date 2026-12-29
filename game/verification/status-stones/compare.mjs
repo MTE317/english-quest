@@ -16,6 +16,7 @@ import {rngFor} from '../../../sim/balance.mjs';
 const d=await loadLiveData({fixedEquipmentPublicRelease:true});
 const legacy=!!catalog.effect('taunt');
 const count=Number(process.env.SEEDS??3);
+const extra=process.env.EXTRA==='1';
 const stress=process.env.STRESS==='1';
 const accuracy=Number(process.env.ACCURACY??1);
 const file=process.env.OUT;
@@ -56,6 +57,7 @@ function kit(g,star,mode){
   const status=star<3?common:['poison','burn','bleed','silence','seal','paralysis'];
   const loadouts={
     attack, status,
+    extra:['toxic','weaken','sleep','burn','confusion','charm'],
     mixed:[attack[0],legacy?'taunt':'proc_taunt','poison','support_heal','blind',attack[5]],
     special:['poison','proc_taunt','curse','burn','doom','bleed'],
     control:['stun','paralysis','silence','seal','fear','freeze'],
@@ -76,7 +78,7 @@ function kit(g,star,mode){
 
 for(let star=Number(process.env.FROM??1);star<=Number(process.env.TO??12);star++){
   const base=prepare(star);
-  const modes=stress?['attack','status','mixed']:legacy?['attack','status','mixed']:['attack','status','mixed','special',...(star>=3?['control','stun']:[])];
+  const modes=extra?['extra']:stress?['attack','status','mixed']:legacy?['attack','status','mixed']:['attack','status','mixed','special',...(star>=3?['control','stun']:[])];
   const teams=modes.map(mode=>[mode,kit(structuredClone(base),star,mode)]);
   const nodes=d.worldRoutes.nodes.filter(n=>!n.pending&&n.rank===star);
   const rows=[];
@@ -117,6 +119,6 @@ for(let star=Number(process.env.FROM??1);star<=Number(process.env.TO??12);star++
     const k=r[2]+'_'+r[1];events[k]??={};
     for(const [id,n] of Object.entries(r[14]))events[k][id]=(events[k][id]??0)+n;
   }
-  console.log('EVENTS19 '+JSON.stringify({star,legacy,stress,events}));
-  console.log('STONE19 '+JSON.stringify({star,legacy,stress,result}));
+  console.log('EVENTS19 '+JSON.stringify({star,legacy,stress,extra,events}));
+  console.log('STONE19 '+JSON.stringify({star,legacy,stress,extra,result}));
 }
