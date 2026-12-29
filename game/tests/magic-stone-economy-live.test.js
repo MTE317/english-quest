@@ -4,6 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
+import {quoteMagicStoneCraft} from '../js/magic-stone-transactions.js';
+import {validateMagicStoneLoadout} from '../js/magic-stone-state.js';
 import {magicStoneCatalog} from '../js/magic-stone-catalog.js';
 import {MAGIC_STONE_RECIPES} from '../js/magic-stone-recipe-data.js';
 import {MAGIC_STONE_UNIQUE_MATERIALS} from '../js/magic-stone-unique-data.js';
@@ -88,4 +90,38 @@ test('two actual fixed expeditions award exactly one core per clear and retain d
  // Grassland's plant imprint is deliberately not automatically unlocked: its
  // target species is encountered on later sites. The separate transaction
  // test proves craft when an eligible recipe and resources are available.
+});
+
+test('catalog, real recipe quotes and equip agree on 19 families across ★1–12 and all weapons',()=>{
+ const additions=[
+  ['毒','火傷','出血','束縛','暗闇','挑発'],
+  ['睡眠','スタン','沈黙','魔力漏出'],
+  ['猛毒','凍結','麻痺','封印'],
+  ['恐怖','呪い','混乱'],
+  ['魅了','死の宣告']
+ ];
+ const g=fresh();
+ const knownRaces=new Set();
+ const items=magicStoneCatalog.listItems().filter(i=>i.exclusive==='proc');
+ assert.equal(items.length,285);
+ for(let star=1;star<=12;star++){
+  const unlocked=new Set(additions.slice(0,star).flat());
+  const listed=magicStoneCatalog.unlockedItems(star,knownRaces).filter(i=>i.exclusive==='proc');
+  const visible=new Set(listed.map(i=>i.itemId));
+  assert.deepEqual(new Set(listed.map(i=>magicStoneCatalog.effect(i.effectId).name)),unlocked);
+  assert.equal(visible.size,unlocked.size*5*(star<5?1:star<9?2:3));
+  for(const i of items){
+   const allowed=unlocked.has(magicStoneCatalog.effect(i.effectId).name)&&star>=({low:1,mid:5,high:9})[i.rank];
+   const quote=()=>quoteMagicStoneCraft(g,{star,knownRaces,recipes:data.magicStoneRecipesV1},{itemId:i.itemId,qty:1,recipeIndex:0});
+   const equip=()=>validateMagicStoneLoadout([{uid:'ms:1',itemId:i.itemId,slotIndex:0}],{star,group:i.group});
+   assert.equal(visible.has(i.itemId),allowed,i.itemId);
+   if(allowed){
+    assert.equal(quote().gold,[500,15000,100000][i.cost-1]);
+    assert.equal(equip().used,i.cost);
+   }else{
+    assert.throws(quote,/解禁/);
+    assert.throws(equip,/解禁/);
+   }
+  }
+ }
 });

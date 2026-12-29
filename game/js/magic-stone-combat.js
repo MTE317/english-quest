@@ -22,7 +22,7 @@ export function magicStoneBattleLoadouts(game,snapshot,{star,groupFor,knownRaces
     for(const row of snapshot.members){
       if(!row.stones.length)continue;
       const member=game.party.find(m=>m.id===row.memberId), group=groupFor(member);
-      validateMagicStoneLoadout(row.stones.filter(s=>!retiredLureRank(s.itemId)),{star,group,knownRaces});
+      validateMagicStoneLoadout(row.stones.filter(s=>!retiredLureRank(s.itemId)),{star,group,knownRaces,savedExpedition:true});
       rows.push({...structuredClone(row),mainGroup:group});
     }
     return rows.length?rows:null;
