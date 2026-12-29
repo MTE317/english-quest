@@ -43,6 +43,10 @@ def outputs(root):
     for skill, codes in rows.items():
         mode = 'N' if any(codes[i] == 'N' for i in proc) else codes[proc[0]]
         rows[skill] = ''.join(codes[columns[k]] if k in columns else mode for k in effects)
+    # The historical B4 design stays intact; the approved B5 personal-level
+    # capacity table supersedes its progression-star schedule at runtime.
+    master['capacity'] = [{'min_level': level, 'capacity': capacity}
+                          for level, capacity in [(1,1),(20,2),(40,3),(80,4),(120,5)]]
     js = root / 'game/js'
     return {
         js / 'magic-stone-master-data.js':

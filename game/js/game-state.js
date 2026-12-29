@@ -1,7 +1,8 @@
+import { priorMagicMaterialId } from './magic-stone-retired-materials.js';
 import { fixedEquipmentRun, assertFixedParty } from './fixed-equipment-acquisition.js';
 import { issueFixedStartingEquipment } from './fixed-equipment-starter.js';
 import { materialCleanupActive } from "./material-cleanup.js";
-import { emptyMagicStoneState, returnRetiredLures, returnEarlyFear, magicStoneProgressStar } from './magic-stone-state.js';
+import { emptyMagicStoneState, returnRetiredLures } from './magic-stone-state.js';
 import { stoneV3Active } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { RETIRED_ADVENTURE_MATERIALS_V4 } from './adventure-rewards-v4.js?v=perf-step8-1';
@@ -163,7 +164,7 @@ function assertGameProgress(data, game, run) {
         const gear=[...state.party.flatMap(m=>Object.values(m.equip??{})),...(state.storage?.gear??[]),...(state===game?run?.backpack?.gear??[]:[])].filter(Boolean);
         if(gear.some(g=>!Number.isSafeInteger(g.uid)||g.uid<1||g.uid>=state.nextUid||['enh','rarity','affixes','innateAffixes'].some(key=>Object.hasOwn(g,key)))||new Set(gear.map(g=>g.uid)).size!==gear.length)throw Error('新装備の識別子または旧装備の保存項目が不正です。');
         for(const stock of [state.storage?.materials,...(state===game?[run?.backpack?.materials]:[])].filter(Boolean))
-          if(Object.entries(stock).some(([id,n])=>!data.materials.has(id)||!Number.isSafeInteger(n)||n<0))throw Error('新素材の保存情報が不正です。');
+          if(Object.entries(stock).some(([id,n])=>(!data.materials.has(id)&&!priorMagicMaterialId(id))||!Number.isSafeInteger(n)||n<0))throw Error('新素材の保存情報が不正です。');
       }
     }
   }
@@ -185,7 +186,7 @@ function assertGameProgress(data, game, run) {
           || state.party.some(m => m.apVersion !== 1 || !Number.isFinite(m.ap))) {
         throw Error('現行v5の進行形式ではありません。セーブ管理から初期化してください。');
       }
-      if(materialCleanupActive(data)&&(state.materialCleanupVersion!==data.materialCleanupVersion||Object.keys(state.storage?.materials??{}).some(id=>!data.materials.has(id))))throw Error('素材整理後の新規セーブが必要です。セーブ管理から初期化してください。');
+      if(materialCleanupActive(data)&&(state.materialCleanupVersion!==data.materialCleanupVersion||Object.keys(state.storage?.materials??{}).some(id=>!data.materials.has(id)&&!(fixedEquipmentRun(state)&&priorMagicMaterialId(id)))))throw Error('素材整理後の新規セーブが必要です。セーブ管理から初期化してください。');
       if(stoneV3Active(data)&&state.adventureStoneVersion!==3)throw Error('冒険素材の新方式ではセーブの初期化が必要です。セーブ管理から初期化してください。');
       if(affixV4Active(data)&&state.adventureDesignVersion!==4)throw Error('新しい装備厳選方式ではセーブの初期化が必要です。セーブ管理から初期化してください。');
       const last = state.worldJourney?.lastDeparture;
@@ -460,7 +461,6 @@ export function normalizeSessionGame(data, session) {
       normalizeGame(data, pending.game, pending.run);
       if(!pending.run && !session.readOnly && data.fixedEquipmentPublicRelease) {
         returnRetiredLures(pending.game,gear=>gearDef(data,gear)?.kind);
-        returnEarlyFear(pending.game,magicStoneProgressStar(data,pending.game));
       }
       session.state = pending;
       return session.game;

@@ -140,6 +140,14 @@ export function materialIconKey(material, fallbackId = '') {
   if (MATERIAL_SPRITES.includes(id)) return id;
   const imprint = id.replace(/_(low|mid|high)$/, '');
   if (id.startsWith('imprint_stone_') && MATERIAL_SPRITES.includes(imprint)) return imprint;
+  if (id.startsWith('ms_core_') || id.startsWith('ms_catalyst_')) return 'equipment-magic-stone';
+  if (id.startsWith('ms_imprint_')) {
+    // Reuse approved element/race artwork where a matching effect exists.
+    const family=id.slice('ms_imprint_'.length);
+    const candidate='imprint_stone_'+family.replace(/^elem_/,'element_').replace(/^phys_/,'element_');
+    return MATERIAL_SPRITES.includes(candidate)?candidate:'imprint-stone';
+  }
+  if (id.startsWith('ms_unique_')) return 'material';
   if (id.startsWith('equipment_stone_')) return 'equipment-magic-stone';
   if (id.startsWith('imprint_stone_')) return 'imprint-stone';
   if (id.startsWith('adventure_jewel_')) return 'adventure-jewel';

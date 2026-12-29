@@ -1,5 +1,5 @@
-import { equippedMagicStones, magicStoneProgressStar } from '../magic-stone-state.js';
-import { magicStoneCatalog, magicStoneCapacity } from '../magic-stone-catalog.js';
+import { equippedMagicStones } from '../magic-stone-state.js';
+import { magicStoneCatalog, magicStoneCapacity, MAGIC_STONE_SLOTS } from '../magic-stone-catalog.js';
 import { compareResistances, resistancePanel } from './gear-resistances.js?v=ally-grades-1';
 import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { fixedDisplayName } from './fixed-gear-card.js?v=gear-rates-1';
@@ -36,14 +36,14 @@ function gearName(data, gear) {
 
 function stoneChanges(data,game,afterGame,memberId) {
   const old=equippedMagicStones(game,memberId), next=equippedMagicStones(afterGame,memberId);
-  const capacity=magicStoneCapacity(magicStoneProgressStar(data,game));
+  const capacity=magicStoneCapacity(game.party.find(m=>m.id===memberId).lv);
   const used=stones=>stones.reduce((n,s)=>n+(magicStoneCatalog.item(s.itemId)?.cost??0),0);
   const label=stone=>{
     if(!stone)return '未装着';
     const def=magicStoneCatalog.item(stone.itemId);
     return def?def.name+'（容量 '+def.cost+'・効果量 '+def.value+def.unit+'）':'不明な魔石';
   };
-  const rows=Array.from({length:4},(_,slot)=>({
+  const rows=Array.from({length:MAGIC_STONE_SLOTS},(_,slot)=>({
     slot,from:old.find(s=>s.slotIndex===slot),to:next.find(s=>s.slotIndex===slot),
   })).filter(row=>row.from?.uid!==row.to?.uid);
   return [el('h3',{},'魔石の変更'),el('p',{class:'recommendation-weight'},'魔石容量：'+used(old)+' / '+capacity+' → '+used(next)+' / '+capacity),

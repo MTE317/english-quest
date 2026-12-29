@@ -19,7 +19,7 @@
 import { safeStorage, writeStorage, reportStorageError } from './storage.js?v=step9-debug-cleanup-1';
 import { SAVE_KEY, SAVE_VERSION } from './save-format.js?v=save-v5-1';
 import { assertMagicStoneSave, assertOrdinaryMagicStoneMutation, expeditionMagicStoneSnapshot,
-  hasMagicStoneInstances, MAGIC_STONE_TOWN_TX } from './magic-stone-state.js';
+  hasMagicStoneInstances, MAGIC_STONE_TOWN_TX, assertMagicStoneDeparture } from './magic-stone-state.js';
 
 export { SAVE_VERSION };
 // 旧セーブ確認画面で作られた仮戦闘は実遠征ではない。取り消し以外の操作は提供しない。
@@ -316,6 +316,8 @@ export class GameSession {
     this.#need();
     if (this.state.run) throw new Error('すでにダンジョンの中にいる');
     if (!this.store.isCurrent()) throw new Error('別の画面で更新されました。再読み込みしてから出発してください。');
+    // Capacity migrations preserve equipped items; require explicit town repair before a new run.
+    if(Object.hasOwn(this.game,'magicStoneV1'))assertMagicStoneDeparture(this.game);
     const savedAt = this.state.savedAt;
     this.state.run = {
       dungeonId,

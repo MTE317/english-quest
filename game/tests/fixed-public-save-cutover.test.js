@@ -55,11 +55,11 @@ test('固定装備の公開遠征は同一保存チェックポイントから�
 });
 
 // Preview recipes/master are complete only after the approved B5.5 integration.
-test('新素材142種の開発用取得に旧強化・刻印石を混ぜない',async()=>{
+test('新素材285種の開発用取得に旧強化・刻印石を混ぜない',async()=>{
   const {debugMaterialIds,applyTownDebugAction}=await import('../js/town-debug-actions.js');
-  assert.equal(data.materials.size,142);assert.ok(data.magicStoneRecipesV1.complete);
+  assert.equal(data.materials.size,285);assert.ok(data.magicStoneRecipesV1.complete);
   const normal=debugMaterialIds(data,'normal'),rare=debugMaterialIds(data,'rare');
-  assert.equal(normal.length,42);assert.equal(rare.length,100);assert.equal(new Set([...normal,...rare]).size,142);
+  assert.equal(normal.length,73);assert.equal(rare.length,212);assert.equal(new Set([...normal,...rare]).size,285);
   const storage=new MemoryStorage(),s=new GameSession({storage});assert.ok(s.startNew(initial()));
   applyTownDebugAction(data,s,'materials');applyTownDebugAction(data,s,'rare');
   const r=new GameSession({storage});normalizeSessionGame(data,r);

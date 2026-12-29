@@ -51,8 +51,8 @@ test('physical/race/type/weak bonuses select real component and raw weakness; th
   approx(stonePenetration(p,true,.8),.8);approx(stoneCritical(p,true,2.9),3);approx(stoneCritical(p,false,1),1);
   approx(stoneLimitedDamage(200,1000),300);approx(stoneLimitedDamage(200,250),250);approx(stoneLimitedDamage(0,1000),0);
 });
-test('departure ledger equality, star, group, ownership, immutable root and explicit direct packet',()=>{
-  const game={party:[{id:'m1',equip:{weapon:{id:'sword',uid:1}}}],magicStoneV1:emptyMagicStoneState()};
+test('departure ledger equality, personal level, group, ownership, immutable root and explicit direct packet',()=>{
+  const game={party:[{id:'m1',lv:1,equip:{weapon:{id:'sword',uid:1}}}],magicStoneV1:emptyMagicStoneState()};
   game.magicStoneV1={...game.magicStoneV1,nextUid:2,instances:[{uid:'ms:1',itemId:'gem_blade_elem_fire_low',ownerMemberId:'m1',slotIndex:0}]};
   const snapshot=expeditionMagicStoneSnapshot(game);
   const context={star:1,groupFor:()=> 'blade',knownRaces:new Set()};

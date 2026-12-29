@@ -1,4 +1,4 @@
-import { magicCoreId } from './magic-stone-economy.js';
+import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js';
 import { fixedEquipmentRun, assertFixedParty, fixedDropSite } from './fixed-equipment-acquisition.js';
 import { dungeonProfileV4 } from './affix-design-v4.js';
 import { materialAActive, jewelMultiplier, rollClearMaterialA, validFirstMaterialChoice } from './material-economy-a.js';
@@ -391,7 +391,8 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   if(v4&&(dropIncenseId||bountyLure||[alchemySelection,resistanceIncense,incenseSelection].some(x=>x&&Object.values(x).some(Boolean))))
     throw Error('旧方式のお香は使用できません。');
   const ctx=v4?adventureContextV4(data,session.game,dungeonId):null;
-  const firstStoneChoice=adventureQuote?.firstStoneChoice;
+  // Fixed equipment has automatic imprint rewards. Any stale UI choice is ignored.
+  const firstStoneChoice=fixedEquipmentRun(session.game)?undefined:adventureQuote?.firstStoneChoice;
   if(firstStoneChoice&&(!ctx?.stoneV3||ctx.cleared||(materialAActive(data)?!validFirstMaterialChoice(node.id,firstStoneChoice,{fixedEquipment:fixedEquipmentRun(session.game)}):!STONE_V3.kindsByStar[node.rank].includes(firstStoneChoice.kind)||!Object.hasOwn(STONE_V3.imprintNames,firstStoneChoice.family))))
     throw Error('初踏破報酬の指定が不正です。');
   const quote=v4?quoteAdventureEffectsV4(session.game,ctx,selection,adventureQuoteOptions):null;
@@ -406,6 +407,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     if(fixedEquipmentRun(game)){
       run.fixedEquipmentSchema=game.fixedEquipmentSchema;
       run.fixedEquipmentRng=Math.imul((seed>>>0)^0xa9e2041d,0x9e3779b1)>>>0;
+      run.magicStoneRewardRng=Math.imul((seed>>>0)^0x715cb9e3,0x9e3779b1)>>>0;
     }
     pinEnemyStatPreview(data,run);
     pinEnemyActionCounts(data,run);
@@ -964,20 +966,22 @@ export function afterBattle(data, session, updateTown) {
       const dropBonus = materialCleanupActive(data)?0:partyDropBonus + Math.max(0, ...survivors.map((m) => (memberMods(data, m).drop ?? 0) + (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'DROP'):equipmentRate(data,m,'DROP'))));
       const goldBonus = Math.max(0, ...survivors.map((m) => memberMods(data, m).gold ?? 0));
       if(fixedEquipmentRun(run)&&(!Number.isSafeInteger(run.fixedEquipmentRng)||run.fixedEquipmentRng<0||run.fixedEquipmentRng>0xffffffff))throw Error('固定装備の乱数状態が不正です。');
-      loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run, ...(fixedEquipmentRun(run)?{equipmentRng:seededRng(run,'fixedEquipmentRng')}:{} ) });
+      // Resume older fixed saves deterministically without consuming their encounter stream.
+      if(fixedEquipmentRun(run)&&run.magicStoneRewardRng===undefined)
+        run.magicStoneRewardRng=Math.imul((run.rng>>>0)^0x715cb9e3,0x9e3779b1)>>>0;
+      if(fixedEquipmentRun(run)&&(!Number.isSafeInteger(run.magicStoneRewardRng)||run.magicStoneRewardRng<0||run.magicStoneRewardRng>0xffffffff))throw Error('魔石素材の乱数状態が不正です。');
+      const magicRng=fixedEquipmentRun(run)?seededRng(run,'magicStoneRewardRng'):undefined;
+      loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run, ...(fixedEquipmentRun(run)?{equipmentRng:seededRng(run,'fixedEquipmentRng'),magicRng}:{} ) });
       const star=data.dungeons.get(run.dungeonId).rank;
       // One bonus roll per expedition, only if the bounty itself was defeated.
-      if(fixedEquipmentRun(run)&&!run.magicStoneBountyCoreRolled&&b.enemies.some(e=>e.bounty&&!e.fled&&(e.hp<=0||e.statuses?.petrify))){
-        run.magicStoneBountyCoreRolled=true;
-        if(seededRng(run)()<.5){
-          const id=magicCoreId(star), row=loot.materials.find(m=>m.id===id);
-          if(row)row.count++;else loot.materials.push({id,count:1});
-        }
+      if(fixedEquipmentRun(run)&&rollMagicBountyCore(run,b.enemies,magicRng,seededRng(run))){
+        const id=magicCoreId(star), row=loot.materials.find(m=>m.id===id);
+        if(row)row.count++;else loot.materials.push({id,count:1});
       }
       const last=run.floor===runFloorCount(data,run)&&run.battleIndex+1>=runFloorRow(data,run).battles;
       if(run.adventureStonesV3&&last&&(materialAActive(data)||b.encounterKind!=='bounty')){
         const first=!(g.cleared?.[run.dungeonId]>0);
-        const reward=materialAActive(data)?rollClearMaterialA(run.dungeonId,star,first,seededRng(run),run.stoneFirstClear,run.jewelDropMultiplier??1,{fixedEquipment:fixedEquipmentRun(run)}):rollClearStones(run.dungeonId,star,first,run.adventureEffectsV4,seededRng(run),run.stoneFirstClear);
+        const reward=materialAActive(data)?rollClearMaterialA(run.dungeonId,star,first,seededRng(run),run.stoneFirstClear,run.jewelDropMultiplier??1,{fixedEquipment:fixedEquipmentRun(run),magicRng}):rollClearStones(run.dungeonId,star,first,run.adventureEffectsV4,seededRng(run),run.stoneFirstClear);
         if(materialAActive(data))loot.clearMaterials=Object.entries(reward).map(([id,count])=>({id,count}));
         for(const [id,count] of Object.entries(reward)){
           const row=loot.materials.find(m=>m.id===id);if(row)row.count+=count;else loot.materials.push({id,count});

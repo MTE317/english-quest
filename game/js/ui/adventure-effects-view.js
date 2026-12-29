@@ -1,4 +1,4 @@
-import { magicImprintId,magicCoreId } from '../magic-stone-economy.js';
+import { magicCoreId } from '../magic-stone-economy.js';
 import { FIXED_QUANTITY_EXTRA_CHANCE,FIXED_CATEGORY_MULTIPLIERS,FIXED_PRECISE_MULTIPLIERS,FIXED_ARMOR_PART_MULTIPLIER } from '../fixed-equipment-drops.js?v=fixed-equipment-v1';
 import { materialASite, jewelFamily, jewelId } from '../material-economy-a.js';
 import { STONE_V3, stoneGrade, stoneFocusChance, equipStone, imprintStone, stoneFamily } from '../adventure-stones-v3.js';
@@ -11,7 +11,7 @@ import { adventureContextV4, adventureRequirementsV4, quoteAdventureEffectsV4, a
 import { incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=perf-step8-1';
 import { effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { DUNGEON_LOOT_CATEGORIES as categories } from '../dungeon-loot-profile.js';
-import { materialIcon, materialIconKey, spriteIcon } from './item-icons.js?v=material-detail-1';
+import { materialIcon, materialIconKey, spriteIcon } from './item-icons.js?v=magic-stone-b6-1';
 
 const labels={search:'装備大分類探索',quantity:'装備数量上昇',quality:'装備品質上昇',precise:'装備探索',enchant:'エンチャント指定',rarity:'レアリティ上昇',
   monster:'魔物探索',discovery:'ダンジョン探索',bounty:'賞金首探索',offense:'攻勢',
@@ -186,12 +186,10 @@ export function departureAdventureV4(data,session,node,state,onChange){
   const preview=quotePreview(data,session.game,ctx,entries,{departure:true});
   const last=session.game.worldJourney?.lastDeparture?.adventureSelection;
   let firstPanel=null;
-  if(!ctx.cleared&&ctx.fixedEquipment){
-    const families=materialASite(node.id).imprint.map(([id])=>id);
-    const family=families.includes(state.firstStoneChoice?.family)?state.firstStoneChoice.family:families[0];
-    const firstStoneChoice={family};
-    if(preview.quote)preview.quote.firstStoneChoice=firstStoneChoice;
-    firstPanel=el('details',{class:'adventure-v4-payment'},el('summary',{},'初踏破報酬：'+matName(data,magicCoreId(ctx.star))+'・刻印素材'),el('label',{},'選ぶ刻印素材',el('select',{class:'select','aria-label':'刻印素材',onchange:e=>{state.firstStoneChoice={family:e.target.value};onChange();}},families.map(id=>el('option',{value:id,selected:id===family},data.materials.get(magicImprintId(id))?.name??STONE_V3.imprintNames[id]??id)))));
+  if(ctx.fixedEquipment){
+    firstPanel=note(ctx.cleared
+      ?'踏破報酬：刻印石1個確定、原石は抽選。'
+      :'初踏破報酬：'+matName(data,magicCoreId(ctx.star))+'1個・刻印石2個確定（自動抽選）。');
   }
   if(!ctx.cleared&&!ctx.fixedEquipment){
     const profile=materialASite(node.id);

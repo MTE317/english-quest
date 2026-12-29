@@ -1,8 +1,6 @@
 import { magicStoneBattleLoadouts, startMagicStoneRoot, magicStoneDirectRoot, convertMagicStoneParts,
   stoneComponentBonus, stonePenetration, stoneCritical, stoneLimitedDamage, rootStoneValue, loadoutStoneValue, stoneProcAttempt, DOT_IDS } from './magic-stone-combat.js';
-import { magicStoneProgressStar } from './magic-stone-state.js';
 import { magicStoneCatalog } from './magic-stone-catalog.js';
-import { knownMagicStoneRaces } from './magic-stone-town.js';
 import {isFixedEquipmentGear} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,usesFixedEquipment,fixedLoadout,isFixedPersonalDirect,fixedDirectDamageBonus,fixedIncomingDamageMultiplier,fixedRoundRestoration,spendFixedPhoenix} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { delayOpeningEscape, rareHit, rareTurn, rareDefeat } from './rare-species.js';
@@ -367,9 +365,7 @@ const carriesBetweenBattles = (data, id, state) => id !== 'stun' && id !== 'taun
 export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration, onHitStackingGeneration = activeOnHitStacking(data), horizonMpBudget = null, fixedPhoenixUsed = null, expeditionStoneSnapshot = null } = {}) {
   for (const enemy of enemies) reassessEnemyProfile(enemy, data.monsters.get(enemy.monsterId)?.rank);
   const magicStoneLoadouts=expeditionStoneSnapshot?.members?.some(row=>row.stones?.length)
-    ? magicStoneBattleLoadouts(game,expeditionStoneSnapshot,{star:magicStoneProgressStar(data,game),
-      groupFor:m=>m?.equip?.weapon?magicStoneCatalog.weaponGroup(gearDef(data,m.equip.weapon).kind):null,
-      knownRaces:knownMagicStoneRaces(data,game)}) : null;
+    ? magicStoneBattleLoadouts(game,expeditionStoneSnapshot,{groupFor:m=>m?.equip?.weapon?magicStoneCatalog.weaponGroup(gearDef(data,m.equip.weapon).kind):null}) : null;
   if(magicStoneLoadouts)enemies.forEach((enemy,index)=>{enemy.magicStoneTargetId=`enemy:${index+1}`;});
   encounterMonsters(game, enemies);
   const b = {

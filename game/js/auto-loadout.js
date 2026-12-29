@@ -6,8 +6,7 @@ import { equipmentWeight, definitionWeight } from './equipment-weight.js?v=gear1
 import { skillWeaponBlock } from './growth.js?v=perf-step8-1';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { equippedMagicStones, readMagicStoneState, validateMagicStoneLoadout } from './magic-stone-state.js';
-import { magicStoneCatalog, magicStoneCapacity } from './magic-stone-catalog.js';
-import { magicStoneContext } from './magic-stone-town.js';
+import { magicStoneCatalog, magicStoneCapacity, MAGIC_STONE_SLOTS } from './magic-stone-catalog.js';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { makeAutoEvaluator } from './recommendation-evaluator.js';
 
@@ -27,7 +26,7 @@ const stableSlots = (stones, current, memberId) => {
     remaining.delete(old.uid);occupied.add(old.slotIndex);
   }
   for(const s of [...remaining.values()].sort(compareUid)){
-    const slotIndex=[0,1,2,3].find(i=>!occupied.has(i));
+    const slotIndex=Array.from({length:MAGIC_STONE_SLOTS},(_,i)=>i).find(i=>!occupied.has(i));
     if(slotIndex===undefined)throw Error('魔石の枠が不足しています。');
     occupied.add(slotIndex);out.push({...s,ownerMemberId:memberId,slotIndex});
   }
@@ -44,7 +43,7 @@ export function recommendAutoLoadout(data,game,member,{
   const stoneLocks=new Set(member.magicStoneLocks??[]);
   const equipmentLocks=member.equipmentLocks??{};
   const lockedStones=originalStones.filter(s=>stoneLocks.has(s.uid));
-  const context=magicStoneContext(data,game),capacity=magicStoneCapacity(context.star);
+  const capacity=magicStoneCapacity(member.lv);
   const evaluate=makeAutoEvaluator(data,game,structuredClone(member),{targetStar,forJobChange});
   const probe=structuredClone(member);
   const skills=[...new Set([...(member.loadout?.actions??[]),...(member.loadout?.passives??[]),...equippedUltimateIds(member)])].map(id=>data.skills.get(id)).filter(Boolean);
@@ -93,7 +92,7 @@ export function recommendAutoLoadout(data,game,member,{
     const seen=new Map();
     for(const s of [...originalStones,...stoneAvailable]){
       const d=stoneDefs.get(s.uid);
-      if(!d||d.group!=='all'&&d.group!==group||d.unlockStar>context.star||d.exclusive==='race'&&!context.knownRaces.has(d.target))continue;
+      if(!d||d.group!=='all'&&d.group!==group)continue;
       if(!seen.has(s.itemId)||stoneLocks.has(s.uid))seen.set(s.itemId,s);
     }
     return [...seen.values()];
@@ -104,7 +103,7 @@ export function recommendAutoLoadout(data,game,member,{
     if(lockedStones.some(s=>!stones.some(t=>t.uid===s.uid&&t.slotIndex===s.slotIndex)))return false;
     const group=groupFor(data,equip),key=group+'|'+stoneKey(stones);
     if(stoneLegality.has(key))return stoneLegality.get(key);
-    let result=true;try{validateMagicStoneLoadout(stones,{star:context.star,knownRaces:context.knownRaces,group});}catch{result=false;}
+    let result=true;try{validateMagicStoneLoadout(stones,{level:member.lv,group});}catch{result=false;}
     stoneLegality.set(key,result);return result;
   };
   const gearKey=equip=>SLOTS.map(s=>keyUid(equip[s])??'-').join('/');
@@ -154,7 +153,7 @@ export function recommendAutoLoadout(data,game,member,{
       const r=row(equip,incumbent);if(r&&better(r,winner))winner=r;
     }
     const candidates=availableFor(groupFor(data,equip)).filter(s=>!stoneLocks.has(s.uid));
-    if(base.length>=4)return winner;
+    if(base.length>=MAGIC_STONE_SLOTS)return winner;
     const ranked=[];
     for(const s of candidates){
       const stones=stableSlots([...base,s],originalStones,member.id),r=row(equip,stones);
@@ -173,7 +172,7 @@ export function recommendAutoLoadout(data,game,member,{
     for(let step=0;step<capacity;step++){
       const next=new Map();
       for(const parent of frontier)for(const s of shortlist){
-        if(parent.stones.length>=4||parent.stones.some(t=>t.uid===s.uid))continue;
+        if(parent.stones.length>=MAGIC_STONE_SLOTS||parent.stones.some(t=>t.uid===s.uid))continue;
         const stones=stableSlots([...parent.stones,s],originalStones,member.id),r=row(equip,stones);
         if(!r||visited.has(r.key))continue;
         visited.add(r.key);if(better(r,winner))winner=r;

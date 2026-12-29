@@ -1,21 +1,49 @@
-// Material integration for the fixed equipment generation. Rates are the B V3
-// approved candidates (B4 corrects unavailable source rows), not new balance.
+// B-1〜3: magic-stone materials use their own live source tables and reward rules.
 import { MAGIC_STONE_UNIQUE_MATERIALS } from './magic-stone-unique-data.js';
-import { STONE_V3 } from './adventure-stones-v3.js';
+import { MAGIC_STONE_IMPRINTS, MAGIC_STONE_SITE_IMPRINTS } from './magic-stone-imprint-data.js';
 export const magicImprintId=family=>'ms_imprint_'+family.replace(':','_');
 const bands=['low','mid','high'], ranks=['下級','中級','上級'];
 export const magicCoreId=star=>'ms_core_'+bands[Math.floor((star-1)/4)];
 const material=(id,name,rank,description,stoneType)=>Object.freeze({id,name,rank,kind:'magic_stone_material',sellable:false,description,stoneType});
-export const MAGIC_IMPRINT_MATERIALS=Object.freeze(Object.entries(STONE_V3.imprintNames).map(([family,name])=>material(magicImprintId(family),name+'の刻印石',1,'魔石制作に使用（売却不可）','magic_imprint')));
-export const MAGIC_CORE_MATERIALS=Object.freeze(bands.map((band,i)=>material('ms_core_'+band,ranks[i]+'魔石原石',i+1,'該当★帯の踏破で入手。魔石制作に使用（売却不可）','magic_core')));
-export const MAGIC_UNIQUE_MATERIALS=Object.freeze(MAGIC_STONE_UNIQUE_MATERIALS.map(row=>material(row.id,row.name,row.tier==='mid'?2:3,'敵固有の魔石制作素材（売却不可）','magic_unique')));
+export const MAGIC_IMPRINT_MATERIALS=Object.freeze(MAGIC_STONE_IMPRINTS.map(row=>material(row.id,row.name,1,'魔石制作に使用（売却不可）','magic_imprint')));
+const imprintByEffect=new Map(MAGIC_STONE_IMPRINTS.map(row=>[row.effectId,row.id]));
+export function magicSiteImprints(siteId){
+  return (MAGIC_STONE_SITE_IMPRINTS[siteId]??[]).map(effectId=>{
+    const id=imprintByEffect.get(effectId);
+    if(!id)throw Error('刻印石の効果IDが不正です。');
+    return id;
+  });
+}
+export function pickMagicSiteImprint(siteId,rng){
+  const ids=magicSiteImprints(siteId);
+  if(!ids.length)throw Error('地点の刻印石候補がありません。');
+  return ids[Math.floor(rng()*ids.length)];
+}
+export const MAGIC_CORE_REPEAT_RATES=Object.freeze([[.5,1],[.4,4],[.3,9]].map(Object.freeze));
+// The first clear always awards exactly one core, without a repeat draw.
+export function rollMagicClearCores(star,first,rng){
+  if(first)return 1;
+  const [chance,count]=MAGIC_CORE_REPEAT_RATES[Math.floor((star-1)/4)];
+  return rng()<chance?count:0;
+}
+// Uses the expedition clone while settling a victory. The attempted flag is
+// written even when the independent bounty-core roll fails.
+export function rollMagicBountyCore(run,enemies,rng,previousRng=null){
+  if(run.magicStoneBountyCoreRolled||!enemies.some(e=>e.bounty&&!e.fled&&(e.hp<=0||e.statuses?.petrify)))return 0;
+  run.magicStoneBountyCoreRolled=true;
+  // Preserve the previous expedition RNG position; it never pays a core.
+  if(previousRng&&previousRng!==rng)previousRng();
+  return rng()<.5?1:0;
+}
+export const MAGIC_CORE_MATERIALS=Object.freeze(bands.map((band,i)=>material('ms_core_'+band,ranks[i]+'魔石原石',i+1,'該当★帯の踏破・賞金首討伐で入手。魔石制作に使用（売却不可）','magic_core')));
+export const MAGIC_UNIQUE_MATERIALS=Object.freeze(MAGIC_STONE_UNIQUE_MATERIALS.map(row=>material(row.id,row.name,bands.indexOf(row.tier)+1,'敵固有の魔石制作素材（売却不可）','magic_unique')));
 const uniqueByEnemy=new Map(MAGIC_STONE_UNIQUE_MATERIALS.map(row=>[row.enemyId,row]));
-export const magicUniqueSource=(enemyId,star)=>{const row=uniqueByEnemy.get(enemyId);return row&&star>=row.minStar&&star<=row.maxStar?row:null;};
+export const magicUniqueSource=enemyId=>uniqueByEnemy.get(enemyId)??null;
 export function rollMagicUniqueMaterials(star,enemies,rng){
  const result={},seen=new Set();
  for(const enemy of enemies){
-  if(seen.has(enemy.id))continue;seen.add(enemy.id);
-  const row=magicUniqueSource(enemy.id,star);
+  if(enemy.fled||enemy.hp>0&&!enemy.statuses?.petrify||seen.has(enemy.id))continue;seen.add(enemy.id);
+  const row=magicUniqueSource(enemy.id);
   if(row&&rng()<row.chance)result[row.id]=1;
  }
  return result;
@@ -30,4 +58,6 @@ export async function installMagicStoneEconomy(data){
  data.magicStoneRecipesV1=recipes;
  return data;
 }
-export const isRetiredFixedMaterial=id=>/^(equipment_stone_|imprint_stone_|enhancement_stone_star_)/.test(id);
+const activeMagicMaterialIds=new Set([...MAGIC_IMPRINT_MATERIALS,...MAGIC_UNIQUE_MATERIALS].map(row=>row.id));
+export const isRetiredFixedMaterial=id=>/^(equipment_stone_|imprint_stone_|enhancement_stone_star_)/.test(id)
+  ||/^(ms_imprint_|ms_unique_)/.test(id)&&!activeMagicMaterialIds.has(id);

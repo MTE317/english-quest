@@ -5,6 +5,7 @@ import {equipmentWeight} from './equipment-weight.js?v=gear12-1';
 import {fixedEquipmentRun} from './fixed-equipment-acquisition.js';
 import {isFixedEquipmentGear} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {readMagicStoneState,assertMagicStoneState,equippedMagicStones,validateMagicStoneLoadout,MAGIC_STONE_TOWN_TX} from './magic-stone-state.js';
+import { MAGIC_STONE_SLOTS } from './magic-stone-catalog.js';
 import {magicStoneContext} from './magic-stone-town.js';
 import {planMagicStoneCommand} from './magic-stone-transactions.js';
 import {recoverTownParty} from './town-recovery.js?v=perf-step8-1';
@@ -16,7 +17,7 @@ const validMode=mode=>['equipment','stones','both'].includes(mode);
 const memberById=(game,id)=>game.party?.find(m=>m.id===id)??fail('仲間がいません。');
 const gearUids=member=>Object.fromEntries(SLOTS.map(s=>[s,member.equip?.[s]?.uid??null]));
 const stoneUids=(game,memberId)=>{
-  const ids=Array(4).fill(null);
+  const ids=Array(MAGIC_STONE_SLOTS).fill(null);
   for(const row of equippedMagicStones(game,memberId))ids[row.slotIndex]=row.uid;
   return ids;
 };
@@ -79,7 +80,7 @@ export function previewRecommendedLoadout(data,game,{memberId,equipment,stoneUid
   const desiredGear=equipment??oldGear,desiredStones=requestedStones??oldStones;
   if(mode==='stones'&&!same(SLOTS.map(s=>desiredGear[s]),SLOTS.map(s=>oldGear[s])))fail('魔石のみの推薦で装備を変更できません。');
   if(mode==='equipment'&&!same(desiredStones,oldStones))fail('装備のみの推薦で魔石を変更できません。');
-  if(!Array.isArray(desiredStones)||desiredStones.length!==4)fail('魔石の枠が不正です。');
+  if(!Array.isArray(desiredStones)||desiredStones.length!==MAGIC_STONE_SLOTS)fail('魔石の枠が不正です。');
   let draft=structuredClone(game);
   const proposed=memberById(draft,memberId);
   applyGear(data,draft,proposed,desiredGear);
@@ -94,7 +95,7 @@ export function previewRecommendedLoadout(data,game,{memberId,equipment,stoneUid
     }).nextGame;
   }else{
     validateMagicStoneLoadout(equippedMagicStones(draft,memberId),{
-      star:context.star,group:context.weaponGroup(proposed),knownRaces:context.knownRaces,
+      level:proposed.lv,group:context.weaponGroup(proposed),
     });
   }
   // Match the existing town equipment-change recovery, within the same atomic save.

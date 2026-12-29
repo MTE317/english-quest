@@ -12,7 +12,7 @@ class MemoryStorage {
   setItem(k,v){this.m.set(k,String(v));}
   removeItem(k){this.m.delete(k);}
 }
-const fixtureGame=()=>({gold:2000,party:[{id:'m1',equip:{weapon:{uid:1,id:'test_sword'}}},{id:'m2',equip:{weapon:null}}],
+const fixtureGame=()=>({gold:2000,party:[{id:'m1',lv:1,equip:{weapon:{uid:1,id:'test_sword'}}},{id:'m2',lv:1,equip:{weapon:null}}],
   storage:{gear:[],materials:{ms_core_low:10}},magicStoneV1:emptyMagicStoneState(),
   catalog:{monsters:['test_dragon']}});
 const fixtureData=()=>({equipment:new Map([['test_sword',{id:'test_sword',slot:'weapon',kind:'sword'}]]),

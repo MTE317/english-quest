@@ -1,7 +1,7 @@
 // Magic stone combat: root ownership, static skill guard and runtime conditions.
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import { magicStoneGuard } from './magic-stone-skill-guards.js';
-import { expeditionMagicStoneSnapshot, validateMagicStoneLoadout, retiredLureRank } from './magic-stone-state.js';
+import { expeditionMagicStoneSnapshot, validateMagicStoneLoadout, validateLegacyExpeditionMagicStoneLoadout, MAGIC_STONE_CAPACITY_RULES, retiredLureRank } from './magic-stone-state.js';
 import { normalizeAttackElements, isPhysicalElement } from './combat-formula.js';
 
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -14,15 +14,19 @@ const rate=(root,id,mode)=>{
 
 // Only the persisted departure loadout is authoritative; do not infer a loadout
 // from current inventory or accept caller-supplied effect values.
-export function magicStoneBattleLoadouts(game,snapshot,{star,groupFor,knownRaces}){
+export function magicStoneBattleLoadouts(game,snapshot,{groupFor}){
   if(!snapshot?.members?.some(row=>row.stones?.length))return null;
   try {
-    if(!same(snapshot,expeditionMagicStoneSnapshot(game)))return null;
+    const legacy=snapshot.capacityRules===undefined;
+    if(!legacy&&snapshot.capacityRules!==MAGIC_STONE_CAPACITY_RULES)return null;
+    if(!same(snapshot,expeditionMagicStoneSnapshot(game,{legacy})))return null;
     const rows=[];
     for(const row of snapshot.members){
       if(!row.stones.length)continue;
       const member=game.party.find(m=>m.id===row.memberId), group=groupFor(member);
-      validateMagicStoneLoadout(row.stones.filter(s=>!retiredLureRank(s.itemId)),{star,group,knownRaces,savedExpedition:true});
+      const stones=row.stones.filter(s=>!retiredLureRank(s.itemId));
+      if(legacy)validateLegacyExpeditionMagicStoneLoadout(stones,{group});
+      else validateMagicStoneLoadout(stones,{level:member.lv,group});
       rows.push({...structuredClone(row),mainGroup:group});
     }
     return rows.length?rows:null;
