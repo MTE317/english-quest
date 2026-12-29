@@ -1,6 +1,7 @@
 // Matched smoke test of the release economy. One clear per site, not a campaign:
-// grant the sampled rewards first, then replay one field fight per site and all
-// fixed encounters at full resources. Do not claim win-rate targets from this sample.
+// Grant the sampled rewards first. Smoke: one field and one fixed encounter per
+// star, if available. DROP_B_FULL=1: one field per site and all fixed encounters.
+// Both start at full resources. Do not claim campaign win rates from this sample.
 import assert from 'node:assert/strict';
 import {runBattle,seedFor} from '../step2-simulation/replay-combat.mjs';
 import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
@@ -15,7 +16,7 @@ import {dungeonProfileV4} from '../../js/affix-design-v4.js';
 import {rollBattleLoot} from '../../js/loot.js';
 import {sellPrice} from '../../js/town.js';
 
-export function compareDrops(d) {
+export function compareDrops(d,{full=process.env.DROP_B_FULL==='1',onRow=()=>{}}={}) {
   // Match the standard AP priority used by verification/status-stones.
   const pref={warrior:['attack','self_buff','passive'],knight:['ally_buff','party_buff','attack','passive'],thief:['attack','status','debuff','passive'],white_mage:['heal','heal_all','cure','cure_all','revive','passive'],bard:['party_buff','ally_buff','cure','attack','passive'],black_mage:['attack','passive','debuff']};
   function train(m){
@@ -28,14 +29,16 @@ export function compareDrops(d) {
   const rows=[];
   for(let star=1;star<=12;star++){
     const sites=d.worldRoutes.nodes.filter(n=>!n.pending&&n.rank===star);
-    const fights=[];
+    const fights=[], selected=new Set();
     for(const n of sites){
       let sampled=false;
       for(let i=1;i<=n.battles;i++){
         const fixed=!!floorRow(d,n.id,i).worldFixedEncounter;
         const seed=seedFor('equipment-B',n.id,i);
         const enemies=makeEncounter(d,n.id,i,rngFor(seed));
-        fights.push({n,i,seed,enemies,play:fixed||!sampled,fixed});
+        const play=full?(fixed||!sampled):!selected.has(fixed);
+        selected.add(fixed);
+        fights.push({n,i,seed,enemies,play,fixed});
         if(!fixed)sampled=true;
       }
     }
@@ -77,6 +80,7 @@ export function compareDrops(d) {
         record[0]+=Number(out.outcome==='win');record[1]++;
       }
       rows.push(result);
+      onRow(result);
     }
   }
   return rows;

@@ -60,7 +60,13 @@ function targetLabel(data,key,target){
 }
 function entryLabel(data,e){return labels[e.key]+(e.target===undefined?'':'：'+targetLabel(data,e.key,e.target));}
 function detail(ctx,e,showDuration=true){
-  if(ctx.fixedEquipment){if(e.key==='search')return '抽選重み ×'+FIXED_CATEGORY_MULTIPLIERS[e.target.category];if(e.key==='precise')return '抽選重み ×'+(e.target.part?FIXED_ARMOR_PART_MULTIPLIER:FIXED_PRECISE_MULTIPLIERS[e.target.category]);if(e.key==='quantity')return '基本ドロップ1個ごとに'+Math.round(FIXED_QUANTITY_EXTRA_CHANCE*100)+'%で装備を1個追加';if(e.key==='quality')return '同じ★の抽選重み ＋2は2倍、＋3は3倍（踏破済み限定）';}
+  if(ctx.fixedEquipment){
+    if(e.key==='search')return '抽選重み ×'+FIXED_CATEGORY_MULTIPLIERS[e.target.category];
+    if(ctx.previousDrops&&['precise','quantity','quality'].includes(e.key))return '出発時の抽選条件を適用中';
+    if(e.key==='precise')return '抽選重み ×'+(e.target.part?FIXED_ARMOR_PART_MULTIPLIER:FIXED_PRECISE_MULTIPLIERS[e.target.category]);
+    if(e.key==='quantity')return '基本ドロップ1個ごとに'+Math.round(FIXED_QUANTITY_EXTRA_CHANCE*100)+'%で装備を1個追加';
+    if(e.key==='quality')return '同じ★の抽選重み ＋2は2倍、＋3は3倍（踏破済み限定）';
+  }
   if(e.key==='precise')return '対象の抽選重み ×'+adventureSearchMultiplier(e.target,e.key==='precise');
   if(e.key==='enchant'){
     const matched=dungeonProfileV4(ctx.siteId)?.theme===design.families[design.targets[e.target].family].theme;
@@ -222,6 +228,7 @@ export function departureAdventureV4(data,session,node,state,onChange){
 }
 export function fieldAdventureV4(data,session,refresh){
   const run=session.run,ctx=adventureContextV4(data,session.game,run.dungeonId);
+  if(ctx.fixedEquipment)ctx.previousDrops=run.fixedEquipmentDropSite?.revision==null;
   const locked=run.adventureLockedSlotsV4??[];
   const slots = ADVENTURE_SLOTS_V4.map(slot => {
     const fixed = run.adventureEffectsV4?.[locked.indexOf(slot)];

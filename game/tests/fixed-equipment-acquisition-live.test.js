@@ -110,10 +110,11 @@ test('actual departure, victorious settlement, reload and no duplicate payout',(
   assert.throws(()=>afterBattle(d,reload),/戦闘はまだ終わっていません/);
   assert.equal(reload.game.nextUid,startingUid+count);
 });
-test('matched release smoke across 12 stars: sampled equipment, gold and full-resource fights',async t=>{
+test('matched release smoke across 12 stars: sampled equipment, gold and full-resource fights',async ()=>{
   const {compareDrops}=await import('../verification/drop-b/paired.mjs');
-  const rows=compareDrops(await loadLiveData({fixedEquipmentPublicRelease:true}));
-  for(const row of rows)t.diagnostic('DROP_B '+JSON.stringify(row));
+  const rows=compareDrops(await loadLiveData({fixedEquipmentPublicRelease:true}),{
+    onRow:row=>console.log('DROP_B '+JSON.stringify(row)),
+  });
   assert.equal(rows.length,24);
   for(let i=0;i<rows.length;i+=2){
     const old=rows[i],current=rows[i+1];
