@@ -3,7 +3,7 @@ import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { ENCHANT_CATALOG_SLOTS, ENCHANT_CATALOG_THEMES, enchantCatalogRows, enchantCatalogRanges,
   enchantCatalogNotes, enchantCatalogMaterials, enchantCatalogSites } from '../enchant-catalog.js?v=perf-step8-1';
 import { materialIcon } from './item-icons.js?v=material-detail-1';
-import { lootCatalogRows } from './loot-catalog-view.js?v=perf-step8-1';
+import { lootCatalogRows } from './loot-catalog-view.js?v=equipment-ui4-1';
 
 const note = text=>el('p',{class:'small muted catalog-note'},text);
 const section = (title,...children)=>el('section',{class:'catalog-section'},el('h3',{},title),children);
