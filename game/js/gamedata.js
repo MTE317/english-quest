@@ -563,8 +563,8 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWor
 
 const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false } = {}) {
-  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures]);
+export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false, includeFixedEquipmentCatalog = false } = {}) {
+  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures, includeFixedEquipmentCatalog]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
       // 公開版は★1〜7の個別表と★8〜12の統合表。旧試遊は指定した範囲だけ読む。
@@ -673,6 +673,14 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         || data.equipmentRules?.activeHandsGeneration !== 1 || data.equipmentRules?.activeAffixGeneration !== 2
         || data.equipmentRules?.activeArmorGeneration !== 1 || data.balance.equipment_weight?.enabled !== true)) {
         throw Error('現行の戦闘・装備規則を構成できません');
+      }
+      // A6 staging: the approved fixed catalog may be loaded beside the legacy
+      // catalog, never inserted into data.equipment (many non-weapon IDs overlap).
+      // Until acquisition, character traits, UI and save rules ship together,
+      // public gameplay does not request this option.
+      if (includeFixedEquipmentCatalog) {
+        const {loadFixedEquipmentCatalog} = await import('./fixed-equipment.js?v=fixed-equipment-v1');
+        data.fixedEquipmentCatalog = await loadFixedEquipmentCatalog();
       }
       return validateEnemyActionCounts(installChampionArena(installArenaJobs(data, arena.data), champions.data));
     })();

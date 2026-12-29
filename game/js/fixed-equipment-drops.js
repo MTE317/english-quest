@@ -1,0 +1,121 @@
+// A3/A4 acquisition kernel for the fixed catalog.
+// Only the victory settlement adapter may call this after confirming a win.
+// No monster/material/gold/UID/inventory or adventure-payment mutations here.
+import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar } from './fixed-equipment.js';
+
+export const FIXED_DROP_CATEGORIES=Object.freeze({weapon:40,armor:30,shield:5,cloak:10,accessory:15});
+export const FIXED_SITE_MULTIPLIERS=Object.freeze({weapon:2,armor:2,shield:4,cloak:3,accessory:3});
+export const FIXED_CATEGORY_MULTIPLIERS=Object.freeze({weapon:2,armor:2,shield:5,cloak:5,accessory:3});
+export const FIXED_PRECISE_MULTIPLIERS=Object.freeze({weapon:15,armor:7,shield:10,accessory:12});
+export const FIXED_ARMOR_PART_MULTIPLIER=12;
+export const FIXED_UPPER_STAR_CHANCE=0.1;
+export const FIXED_QUANTITY_EXTRA_CHANCE=0.25;
+const freezeRows=rows=>Object.freeze(Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,Object.freeze(v)])));
+export const FIXED_ROLE_QUALITY=freezeRows({
+  normal:[.65,.25,.08,.02], strong:[.55,.30,.12,.03], midboss:[.35,.42,.18,.05],
+  boss:[.20,.45,.28,.07], bounty:[.10,.40,.38,.12],
+});
+export const FIXED_QUALITY_MULTIPLIERS=Object.freeze([[1,1.10,1.40,1.80],[1,1.10,1.55,2.10],[1,1.15,1.70,2.50]].map(Object.freeze));
+const roles=new Set(Object.keys(FIXED_ROLE_QUALITY));
+const categories=new Set(Object.keys(FIXED_DROP_CATEGORIES));
+const isRole=role=>roles.has(role);
+const requireRole=role=>{if(!isRole(role)) throw new RangeError('固定装備の戦闘区分が不正です');};
+const groupOf=row=>row.category==='armor'?`${row.subtype}:${row.slot}`:row.subtype;
+function uniform(rng) {
+  if(typeof rng!=='function') throw new TypeError('rngが必要です');
+  const v=rng();
+  if(!Number.isFinite(v)||v<0||v>=1) throw new RangeError('rngは[0,1)を返す必要があります');
+  return v;
+}
+function selectWeighted(rows,rng) {
+  const total=rows.reduce((s,row)=>s+row.weight,0);
+  let draw=uniform(rng)*total;
+  for(const row of rows) {
+    if(draw<row.weight) return row.value;
+    draw-=row.weight;
+  }
+  return rows.at(-1).value; // floating-point roundoff only
+}
+function requireCatalog(catalog) {
+  if(catalog?.schema!==FIXED_EQUIPMENT_SCHEMA || typeof catalog.atStar!=='function') throw new TypeError('新固定装備マスターが必要です');
+}
+function matches(row,focus) {
+  return row.category===focus.category && (focus.mode==='category'
+    || (row.subtype===focus.subtype && (focus.slot===undefined||row.slot===focus.slot)));
+}
+function validateFocus(catalog,star,focus) {
+  if(focus==null) return null;
+  if(!categories.has(focus.category)||!['category','precise'].includes(focus.mode)) throw new Error('絞り込み区分が不正です');
+  if(focus.mode==='category'&&(focus.subtype!==undefined||focus.slot!==undefined)) throw new Error('カテゴリ指定に詳細条件があります');
+  if(focus.mode==='precise'&&(focus.category==='cloak'||typeof focus.subtype!=='string'
+    || (focus.slot!==undefined&&(focus.category!=='armor'||!['head','body','arm'].includes(focus.slot))))) throw new Error('詳細指定が不正です');
+  if(!catalog.atStar(star).some(row=>matches(row,focus))) throw new Error('現★に絞り込み対象がありません');
+  return {mode:focus.mode,category:focus.category,subtype:focus.subtype,slot:focus.slot};
+}
+function normalizeRows(catalog,rollStar,siteCategory,focus) {
+  const rows=catalog.atStar(rollStar), groups=new Map(), distinct=new Map();
+  for(const row of rows) {
+    const group=groupOf(row), key=`${row.category}:${group}`;
+    groups.set(key,(groups.get(key)??0)+1);
+    if(!distinct.has(row.category)) distinct.set(row.category,new Set());
+    distinct.get(row.category).add(group);
+  }
+  // A valid precise target may not exist in the *next* tier; don't force an
+  // ineligible model and don't reroll the star. Fall back to site-only weights.
+  const effective=focus&&rows.some(row=>matches(row,focus))?focus:null;
+  const weighted=rows.map(row=>{
+    let weight=FIXED_DROP_CATEGORIES[row.category]/distinct.get(row.category).size/groups.get(`${row.category}:${groupOf(row)}`);
+    if(siteCategory===row.category) weight*=FIXED_SITE_MULTIPLIERS[row.category];
+    if(effective&&matches(row,effective)) {
+      weight*=effective.mode==='category'?FIXED_CATEGORY_MULTIPLIERS[row.category]
+        : effective.slot!==undefined?FIXED_ARMOR_PART_MULTIPLIER:FIXED_PRECISE_MULTIPLIERS[row.category];
+    }
+    return {value:row.id,weight};
+  });
+  const total=weighted.reduce((a,v)=>a+v.weight,0);
+  return weighted.map(({value,weight})=>({value,weight:weight/total}));
+}
+
+/** Distribution of model IDs conditional on the selected drop star.
+ * The requested focus is always validated against the expedition's own star. */
+export function fixedDropDistribution(catalog, expeditionStar, rollStar=expeditionStar, {siteCategory=null,focus=null}={}) {
+  requireCatalog(catalog); validateEquipmentStar(expeditionStar);validateEquipmentStar(rollStar);
+  if(rollStar!==expeditionStar && rollStar!==expeditionStar+1) throw new RangeError('装備ドロップ★が不正です');
+  if(siteCategory!==null&&!categories.has(siteCategory)) throw new Error('地点カテゴリが不正です');
+  const permitted=validateFocus(catalog,expeditionStar,focus);
+  return normalizeRows(catalog,rollStar,siteCategory,permitted).map(({value,weight})=>({id:value,probability:weight}));
+}
+
+export function fixedQualityDistribution(star,role,boost=false) {
+  validateEquipmentStar(star);requireRole(role);
+  if(typeof boost!=='boolean') throw new TypeError('品質効果は真偽値です');
+  const weights=FIXED_ROLE_QUALITY[role].map((v,q)=>v*(boost?FIXED_QUALITY_MULTIPLIERS[Math.floor((star-1)/4)][q]:1));
+  const sum=weights.reduce((a,v)=>a+v,0);
+  return weights.map(v=>v/sum);
+}
+
+/** Highest-priority battle role is passed from the future reward adapter.
+ * quantity/quality are already-paid snapshot options, not purchase APIs.
+ * The function returns immutable-value descriptors; mint exactly once at settlement. */
+export function rollFixedEquipmentDrops(catalog,{star,role,siteCategory=null,focus=null,quantity=false,quality=false},rng=Math.random) {
+  requireCatalog(catalog);validateEquipmentStar(star);requireRole(role);
+  if(typeof quantity!=='boolean'||typeof quality!=='boolean') throw new TypeError('ドロップ効果は真偽値です');
+  if(siteCategory!==null&&!categories.has(siteCategory)) throw new Error('地点カテゴリが不正です');
+  focus=validateFocus(catalog,star,focus);
+  const same=normalizeRows(catalog,star,siteCategory,focus);
+  const upper=star<12?normalizeRows(catalog,star+1,siteCategory,focus):null;
+  const qualityRows=fixedQualityDistribution(star,role,quality).map((weight,value)=>({weight,value}));
+  const count=role==='bounty'?6:role==='boss'?5:role==='midboss'?4:
+    selectWeighted([{value:2,weight:1},{value:3,weight:2},{value:4,weight:1}],rng);
+  const descriptors=[];
+  function rollOne(){
+    const next=upper!==null&&uniform(rng)<FIXED_UPPER_STAR_CHANCE;
+    const id=selectWeighted(next?upper:same,rng);
+    descriptors.push({id,quality:next?0:selectWeighted(qualityRows,rng)});
+  }
+  for(let i=0;i<count;i++){
+    rollOne();
+    if(quantity&&uniform(rng)<FIXED_QUANTITY_EXTRA_CHANCE) rollOne();
+  }
+  return descriptors;
+}
