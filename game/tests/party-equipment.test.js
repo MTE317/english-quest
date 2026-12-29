@@ -82,7 +82,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     const context = vm.createContext({fixedEquipmentRun,
       weaponHands, recoverTownParty, ...weight, ...character, ...combat, gearRarity, gearRarityLabel, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
       data, session, view, window, structuredClone, equipmentPicker, equipmentEffectContent, equipmentEffectRows, equipmentSelection: new Map(),
-      journeyTargetStar, requestedRecommendationStar: undefined,
+      journeyTargetStar,
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
       jobAptitudeChart: () => el('div', {}, '適性グラフ'),
@@ -91,6 +91,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     });
     vm.runInContext(code, context);
     context.showMember(0, 'equipment');
+    assert.doesNotMatch(view.textContent, /おまかせ装備の対象★|Lvから推定/);
     const slots = one(view, hasClass('equipment-slots'));
     const weaponButton = slots.children[0].children[0];
     assert.equal(one(view, hasClass('equipment-picker')).hidden, true);
