@@ -118,7 +118,7 @@ const key = 'englishQuest.save.v5';
       });
       await check('workshop-no-gear-crafting-or-dismantling', async () => {
         await go('index.html?facility=workshop');
-        await page.getByRole('heading',{name:'魔石制作・装着',exact:true}).waitFor();
+        await page.getByRole('heading',{name:'魔石制作',exact:true}).waitFor();
         // #995 retired dismantling. Do not resurrect a paid/material-yield
         // gear operation just to satisfy this older browser check.
         assert.equal(await page.getByRole('heading',{name:'武器分解',exact:true}).count(),0);

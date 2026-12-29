@@ -1,6 +1,7 @@
+import { stoneWorkshop } from '../ui/stone-view.js?v=stone-grid-1';
 import { fixedLootCatalogView } from '../ui/fixed-loot-view.js?v=magic-stone-b6-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedCatalogView, magicStoneView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=equipment-names-magic-1';
+import { fixedCatalogView, magicStoneCatalogView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-grid-1';
 import { blockedSaveMessage } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
@@ -76,8 +77,8 @@ const facilityCards = [
   { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
   { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
   { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
-  { id: 'workshop', name: '工房', icon: 'workshop', detail: fixedEquipmentRun(session.game)?'魔石の制作・装着':'装備の強化・分解',
-    show: () => fixedEquipmentRun(session.game)?[magicStoneView(data,session,workshopSelection,{refresh:draw})]:workshopView(data, session.game, act, rng, workshopSelection) },
+  { id: 'workshop', name: '工房', icon: 'workshop', detail: fixedEquipmentRun(session.game)?'魔石の制作':'装備の強化・分解',
+    show: () => fixedEquipmentRun(session.game)?[stoneWorkshop(data,session,workshopSelection,draw)]:workshopView(data, session.game, act, rng, workshopSelection) },
   { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却', show: items },
   { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝利で転職先が増える' },
   { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
@@ -301,7 +302,7 @@ function catalog(onHabitat) {
     for (const button of nav.children) button.setAttribute('aria-pressed', String(button.dataset.catalog === id));
     render(content, id === 'monsters'
       ? monsterCatalogView(data, session.game, monsterCatalogSelection)
-      : id === 'enchant' ? (fixedEquipmentRun(session.game)?magicStoneView(data,session,enchantCatalogSelection,{catalogOnly:true}):enchantCatalogView(data, session.game, enchantCatalogSelection, onHabitat))
+      : id === 'enchant' ? (fixedEquipmentRun(session.game)?magicStoneCatalogView(data,session,enchantCatalogSelection):enchantCatalogView(data, session.game, enchantCatalogSelection, onHabitat))
       : id === 'materials' ? materialCatalogView(data,session.game,materialCatalogSelection,onHabitat)
       : id === 'loot' ? (fixedEquipmentRun(session.game)?fixedLootCatalogView(data,session.game,lootCatalogSelection,onHabitat):lootCatalogView(data, session.game, lootCatalogSelection, onHabitat))
       : (fixedEquipmentRun(session.game)?fixedCatalogView(data,session.game,equipmentCatalogSelection):equipmentCatalogView(data, session.game, equipmentCatalogSelection)));

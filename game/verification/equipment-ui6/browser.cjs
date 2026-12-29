@@ -34,7 +34,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8770';
       await page.getByRole('heading',{name:'ダンジョンの出題設定'}).waitFor();
       assert.equal((await settings()).stonePriority,'same');await overflow();
       await go('index.html?facility=workshop');
-      await page.getByRole('heading',{name:'魔石制作・装着',exact:true}).waitFor();
+      await page.getByRole('heading',{name:'魔石制作',exact:true}).waitFor();
       assert.equal(await page.getByRole('heading',{name:'武器分解',exact:true}).count(),0);
       assert.equal(await page.getByRole('button',{name:/分解/}).count(),0);
       assert.equal(await page.getByText('強化石の消費設定',{exact:true}).count(),0);

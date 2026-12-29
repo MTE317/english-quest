@@ -1,10 +1,11 @@
+import { stoneEquipment } from '../ui/stone-view.js?v=stone-grid-1';
 import { autoLoadoutControls } from '../ui/auto-loadout-controls.js?v=gear-only-1';
 import { recommendAutoLoadout } from '../auto-loadout.js?v=gear-only-1';
 import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommendation-transaction.js?v=gear-only-1';
 import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=ally-grades-1';
 import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed-gear-card.js?v=equipment-names-magic-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=equipment-names-magic-1';
+import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-grid-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
@@ -305,10 +306,25 @@ function jobAptitudeChart(job, generation, member) {
   return el('figure', { class: 'job-aptitude-figure' }, chart);
 }
 
-function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true, abilityMode = 'stats' } = {}) {
+function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true, abilityMode = 'stats', stones = null } = {}) {
   if (tab === 'skills') return showSkills(index);
   const scrollY = window.scrollY;
   const m = session.game.party[index];
+  const fixedEquipmentTab = tab === 'equipment' && fixedEquipmentRun(session.game);
+  const gearTabs = fixedEquipmentTab && el('div', { class:'member-skill-tabs stone-tabs', role:'group', 'aria-label':'装備のメニュー' },
+    ['武具','魔石'].map((label,i)=>el('button',{type:'button','aria-pressed':String(Boolean(stones)===Boolean(i)),
+      onclick:()=>{
+        if(Boolean(stones)===Boolean(i))return;
+        showMember(index,'equipment',null,{scroll:false,stones:i?{}:null});
+        view.querySelector('.stone-tabs [aria-pressed="true"]')?.focus({preventScroll:true});
+      }},label)));
+  if(fixedEquipmentTab && stones){
+    const open=(i,state)=>showMember(i,'equipment',null,{scroll:false,stones:state});
+    render(view,memberNavigation(index,tab,next=>open(next,{only:stones.only,itemId:stones.selectedItem})),gearTabs,
+      stoneEquipment(data,session,m,stones,()=>open(index,stones)));
+    window.scrollTo(0,scroll?0:scrollY);
+    return;
+  }
   const equipmentPanel = el('section', { class: 'equipment-picker', id: 'equipment-picker', hidden: true });
   const slotButtons = new Map();
   const sharedWeapon = !m.equip.offhand && m.equip.weapon &&
@@ -467,6 +483,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
   render(view,
     memberNavigation(index, tab, tab === 'equipment' ? undefined : next =>
       showMember(next, tab, null, { abilityMode })),
+    gearTabs,
     tab === 'equipment' ? [
     el('div', { class: 'member-gear-tools' },
       weight ? el('span', { class: weight.ok ? 'small' : 'equipment-warning' },
@@ -623,7 +640,15 @@ function showSlot(index, slot, container, refresh) {
     data = await loadGameData({fixedEquipmentPublicRelease:true});
     if (session.game?.party && !session.readOnly) { normalizeSessionGame(data, session); session.save(); }
     if (session.hasSave && session.game?.party) {
-      if (partyTab === 'storage') showStorage(); else showParty();
+      const url = new URL(location.href);
+      const itemId = url.searchParams.get('stone');
+      if (itemId && fixedEquipmentRun(session.game)) {
+        url.searchParams.delete('stone');
+        history.replaceState(null, '', url);
+        partyTab='members';
+        renderPartyTabs();
+        showMember(0,'equipment',null,{stones:{itemId}});
+      } else if (partyTab === 'storage') showStorage(); else showParty();
     }
     else showCreate();
   } catch (e) {
