@@ -53,7 +53,8 @@ function start(tier){
   const horizonMpBudget=horizonAllowance(data,session.game);
   session.enterDungeon({challenge:'arena',jobArenaVersion:JOB_ARENA_VERSION,...(champion?{championArenaVersion:CHAMPION_ARENA_VERSION}:{jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,inheritanceGateVersion:INHERITANCE_GATE_VERSION}),arenaTier:tier.id,label:champion?tier.name:JOB_ARENA_NAME+' '+tier.name,
     questionPool:shuffle(pool),stoneId:lex.wordsById.get(pool[0]).stoneId,
-    onHitStackingGeneration:activeOnHitStacking(data),...(horizonMpBudget&&{horizonMpBudget})}, run=>{
+    onHitStackingGeneration:activeOnHitStacking(data),...(horizonMpBudget&&{horizonMpBudget})}, (run,game)=>{
+    if(game.fixedEquipmentSchema)run.fixedEquipmentSchema=game.fixedEquipmentSchema;
     pinEnemyActionCounts(data,run);
     run.enemyConceptRevision=activeEnemyConceptRevision(data);
   });
@@ -66,7 +67,7 @@ function startBattle(){
   applyEnemyConcepts(run,enemies);
   session.setBattle(createBattle(data,session.game,{enemies,canFlee:true,
     healingRulesGeneration:run.healingRulesGeneration??0,onHitStackingGeneration:run.onHitStackingGeneration??0,
-    horizonMpBudget:run.horizonMpBudget??null}));
+    horizonMpBudget:run.horizonMpBudget??null,expeditionStoneSnapshot:run.expeditionStoneSnapshot??null}));
   draw({freshBattle:true});
 }
 function completeArena(){

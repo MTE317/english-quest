@@ -1,3 +1,4 @@
+import {rootStoneValue} from './magic-stone-combat.js';
 import { sovereignWeapon } from './sovereign-skill-refresh.js?v=retired-runtime-1';
 import { RACE_PASSIVE_CAP } from './f2.js';
 import { tauntTarget } from './status-balance.js';
@@ -289,6 +290,12 @@ export function masterCutBonus(data, game, b, actor, magic, enemy = null, attack
 export function grantMasterEffect(b, target, key, effect) {
   const effects = (b.allies[target].masterEffects ??= {});
   const old = effects[key];
+  const root=b.magicStoneRoot;
+  // Explicit matching active skill, not a passive's or another member's effect.
+  const rate=root&&effect.values&&effect.source===root.actor&&effect.skillId===root.originSkillId
+    ?rootStoneValue(b,root.actor,root.originSkillId,'support_buff',['G'])/100:0;
+  if(rate)effect={...effect,values:Object.fromEntries(Object.entries(effect.values).map(([key,value])=>
+    [key,value>0&&['hp','mp','str','dex','mag','mnd','def','res','spd','luk'].includes(key)?value*(1+rate):value]))};
   const next = { grantedClock: b.actionClock ?? 0, ...effect, remaining: Number.isFinite(effect.remaining) ? Math.max(1, effect.remaining) : 1 };
   const through=masterRoundThrough(b,key,next);
   if(through!==null)Object.assign(next,roundState(b,through));

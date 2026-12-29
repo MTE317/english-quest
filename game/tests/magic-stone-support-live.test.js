@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
+import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
+import {maxHp,maxMp} from '../js/character.js';
+import {createBattle,makeEnemy,setPending,resolvePending,skillMp} from '../js/battle.js';
+import {emptyMagicStoneState,expeditionMagicStoneSnapshot} from '../js/magic-stone-state.js';
+import {magicStoneCatalog} from '../js/magic-stone-catalog.js';
+import {stoneProcAttempt,stoneComponentBonus} from '../js/magic-stone-combat.js';
+
+const d=await loadLiveData({includeFixedEquipmentCatalog:true});
+const spell='V2-white_mage-A01',song='V2-bard-A01';
+function fixture(actor,items=[],seed=200,progress=1) {
+  const game=createNewGame(d,defaultPartySpecs(d),{fixedEquipment:true}),member=game.party[actor];
+  if(progress>1){const n=d.worldRoutes.nodes.find(n=>n.rank===progress&&d.worldDiscovery.kindByKey[n.key]==='main');game.worldJourney.seen.push(n.key);const stone=d.worldRoutes.stones.find(x=>(x.region??1)===(n.region??1));if(!game.worldJourney.stones.includes(stone.id))game.worldJourney.stones.push(stone.id);}
+  member.lv=25; member.hp=maxHp(d,member);member.mp=maxMp(d,member);
+  game.magicStoneV1={...emptyMagicStoneState(),nextUid:items.length+1,
+    instances:items.map((itemId,i)=>({uid:'ms:'+(i+1),itemId,ownerMemberId:member.id,slotIndex:i}))};
+  const enemy=Object.assign(makeEnemy(d,'goblin',{lv:1}),{hp:100000,maxHp:100000,def:0,res:0,evasion:0,statusAffinity:{}});
+  const b=createBattle(d,game,{enemies:[enemy],seed,expeditionStoneSnapshot:expeditionMagicStoneSnapshot(game)});
+  assert.equal(Boolean(b.magicStoneLoadouts),Boolean(items.length));
+  return {game,member,b,actor};
+}
+function act(f,skill,target,correct=true) {
+  if(skill){f.member.learned=[skill];f.member.loadout={actions:[skill],passives:[],ultimate:[]};}
+  f.b.round=1;f.b.turn={side:'ally',i:f.actor,bleedProcessed:true};
+  setPending(f.b,skill?{type:'skill',skillId:skill,target}:{type:'attack',target},{});
+  const result=resolvePending(d,f.game,f.b,correct);
+  assert.ok(!result.blocked,result.blocked);
+  assert.equal(f.b.magicStoneRoot,undefined);
+}
+test('normal proc-only loadout attaches poison via actual battle; incorrect answer and immune targets never apply',()=>{
+  let hits=0;
+  for(let seed=1;seed<=30;seed++){
+    const f=fixture(0,['gem_blade_proc_poison_low'],seed);
+    f.b.enemies[0].statusAffinity.poison='◎';
+    act(f,null,0); if(f.b.enemies[0].statuses.poison)hits++;
+    assert.ok((f.b.enemies[0].statusHits.poison??0)<=1);
+    assert.deepEqual(JSON.parse(JSON.stringify(f.b)).enemies[0].statuses,f.b.enemies[0].statuses);
+    const wrong=fixture(0,['gem_blade_proc_poison_low'],seed);act(wrong,null,0,false);
+    assert.equal(wrong.b.enemies[0].statuses.poison,undefined);
+    const immune=fixture(0,['gem_blade_proc_poison_low'],seed);
+    immune.b.enemies[0].statusAffinity.poison='×';act(immune,null,0);
+    assert.equal(immune.b.enemies[0].statuses.poison,undefined);
+  }
+  assert.ok(hits>0);
+});
+test('positive HP proc gating, no repeated or replaced intrinsic roll; pursuit uses action-start state',()=>{
+  const e={magicStoneTargetId:'e',hp:10,statuses:{}}, e2={magicStoneTargetId:'e2',hp:10,statuses:{}};
+  const root={originSkillId:'NORMAL',cm:1,ultimate:false,primaryTargetId:'e',stonesSnapshot:[{itemId:'gem_blade_proc_poison_low'}],
+    positiveDirectHits:[{targetStableId:'e',damage:3}],intrinsicRolls:[],startStatusesByTarget:{e:[],e2:[]},procAttempted:false};
+  const b={magicStoneRoot:root,enemies:[e,e2]};
+  assert.equal(stoneProcAttempt(b,null).target,0);
+  assert.equal(stoneProcAttempt(b,null),null);
+  root.procAttempted=false;root.intrinsicRolls=[{targetStableId:'e',statusId:'poison'}];assert.equal(stoneProcAttempt(b,null),null);
+  root.procAttempted=false;root.intrinsicRolls=[];e.hp=0;root.positiveDirectHits.push({targetStableId:'e2',damage:2});assert.equal(stoneProcAttempt(b,null),null);
+  const r={originSkillId:'NORMAL',stones:[magicStoneCatalog.item('gem_all_pursuit_dot_low')],startStatusesByTarget:{e:['poison'],e2:[]}};
+  const opts={el:'slash',enemyTypes:[],weak:false,base:'weapon',kind:'phys',selectedNormal:true};
+  assert.equal(stoneComponentBonus(r,{}, {...opts,targetStableId:'e'}),.05);
+  assert.equal(stoneComponentBonus(r,{}, {...opts,targetStableId:'e2'}),0);
+});
+test('native heal and MP quote/settlement use same loadout; native buff amplitude only',()=>{
+  const a=fixture(3),b=fixture(3,['gem_all_support_heal_low','gem_all_support_mp_low']);
+  a.game.party[0].lv=25;b.game.party[0].lv=25;a.game.party[0].hp=1;b.game.party[0].hp=1;
+  const skill=d.skills.get(spell);
+  const old=skillMp(d,a.member,skill,{battle:a.b,actor:3}),quoted=skillMp(d,b.member,skill,{battle:b.b,actor:3});
+  const before=b.member.mp;
+  assert.ok(quoted<=old);assert.ok(quoted>0);
+  act(a,spell,0);act(b,spell,0);
+  assert.ok(b.game.party[0].hp>a.game.party[0].hp,[a.game.party[0].hp,b.game.party[0].hp]);
+  assert.equal(before-b.member.mp,quoted);
+  const c=fixture(4),e=fixture(4,['gem_all_support_buff_low']);
+  act(c,song,0);act(e,song,0);
+  const cb=c.b.allies[0].masterEffects[song],eb=e.b.allies[0].masterEffects[song];
+  assert.ok(cb&&eb);
+  assert.ok(Object.keys(cb.values).some(k=>eb.values[k]>cb.values[k]),JSON.stringify({cb,eb}));
+  assert.equal(eb.remaining,cb.remaining);
+});
+
+test('native intrinsic burn applies snapped DOT potency and intrinsic rate without changing unrelated passive effects',()=>{
+  let landed=0;
+  for(let seed=1;seed<=16;seed++){
+    const a=fixture(5,[],seed,3),b=fixture(5,['gem_all_dot_power_low','gem_all_status_rate_low'],seed,3);
+    act(a,'V2-black_mage-A04',0);act(b,'V2-black_mage-A04',0);
+    const old=a.b.enemies[0].statuses.burn,next=b.b.enemies[0].statuses.burn;
+    if(old&&next){landed++;assert.ok(next.potency>old.potency);assert.equal(next.stoneDot.bonus,.07);}
+    if(next)assert.equal(next.actor,5);
+  }
+  assert.ok(landed>0);
+});
+test('native authored shield gets stronger without exceeding shared max HP',()=>{
+  function run(items){
+    const f=fixture(1,items);f.member.job='paladin';f.member.visitedJobs.push('paladin');
+    f.game.party[0].lv=25;f.game.party[0].hp=maxHp(d,f.game.party[0]);
+    act(f,'V2-paladin-A02',0);
+    return [f.b.allies[0].masterEffects.blessing?.shield??0,maxHp(d,f.game.party[0])];
+  }
+  const [old]=run([]),[value,hp]=run(['gem_all_support_shield_low']);
+  assert.ok(old>0);assert.ok(value>old);assert.ok(value<=hp*.5);
+});
