@@ -1,0 +1,35 @@
+name: UI3 workshop and shop browser
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'game/js/ui/facility-catalog-filter.js'
+      - 'game/js/ui/facility-view.js'
+      - 'game/js/ui/shop-view.js'
+      - 'game/js/ui/town-shops.js'
+      - 'game/css/shop.css'
+      - 'docs/design/equipment-ui-20261229/ui3/**'
+      - 'game/verification/equipment-ui3/**'
+      - '.github/workflows/equipment-ui3-browser.yml'
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test dependencies
+        run: npm install --prefix "$RUNNER_TEMP/eq-ui3" --no-audit --no-fund playwright-core@1.65.2 @sparticuz/chromium@158.0.0
+      - name: Verify workshop, shop and magic stone prototype
+        shell: bash
+        run: |
+          python3 -m http.server 8770 --bind 127.0.0.1 > "$RUNNER_TEMP/eq-ui3-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8770/game/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/eq-ui3/node_modules" node game/verification/equipment-ui3/browser.cjs

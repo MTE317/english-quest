@@ -4,6 +4,7 @@ import { materialIcon } from './item-icons.js?v=material-detail-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=equipment-ui2-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
+import { facilityFilters, filterFacilityEntries, FACILITY_STATUSES } from './facility-catalog-filter.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=equipment-ui2-1';
@@ -172,7 +173,15 @@ export function workshopView(data, g, act, rng, selection) {
       render(deck, switcher, picker.controls, equippedGearView(picker));
       return;
     }
-    const entries = picker ? g.storage.gear.map(item => ({ item })) : (gearList ??= gearEntries());
+    const source = picker ? g.storage.gear.map(item => ({ item, location:'所持品' })) : (gearList ??= gearEntries());
+    const base = source.map(row => {
+      const def = definitionForInstance(data,row.item);
+      return {...row, name:(def?.name??row.item.id)+(row.item.enh>0?' +'+row.item.enh:''),
+        star:Number(def?.star), status:row.location==='所持品'?(row.item.locked?'locked':'stored'):'equipped'};
+    });
+    const filters = selection.catalogFilters ??= {};
+    const filter = filters[selection.tab] ?? {};
+    const entries = filterFacilityEntries(base, filter);
     if (selection.gearPage == null && selection.gear != null) {
       // 最初に詳細から来た場合、指定した個体があるページを開く。
       const index = entries.findIndex(({item}) => item.uid === selection.gear);
@@ -185,8 +194,12 @@ export function workshopView(data, g, act, rng, selection) {
     if (selection.tab === 'dismantle' && bulkPanel === undefined) bulkPanel = bulkDismantlePanel();
     if (picker) picker.state.stored = gear?.uid;
     render(deck, switcher, picker?.controls, selection.tab === 'dismantle' ? [bulkPanel, dialog] : null,
-      page.pages > 1 ? el('p', { class: 'small muted', 'aria-live': 'polite' },
-        `全${entries.length}件 ／ ${page.start + 1}〜${page.end}件`) : null,
+      facilityFilters(base, filter, { label:'工房の装備', statuses:FACILITY_STATUSES, onChange:(next,focus)=>{
+        filters[selection.tab]=next; selection.gearPage=0; selection.gear=undefined; redraw();
+        deck.querySelector(focus)?.focus({preventScroll:true});
+      }}),
+      el('p', { class: 'small muted', 'aria-live': 'polite' },
+        `全${base.length}件 ／ 該当${entries.length}件${entries.length?' ／ '+(page.start+1)+'〜'+page.end+'件':''}`),
       catalogPagination(page, '工房の装備ページ', (n, focus) => { selection.gearPage = n; redraw(focus); }),
       iconCatalog(page.entries.map(({ item, location }) => {
         const def = definitionForInstance(data, item);
@@ -199,7 +212,7 @@ export function workshopView(data, g, act, rng, selection) {
         return { id: String(item.uid), name: `${title}${item.enh > 0 ? ' +' + item.enh : ''}`,
           rarity, rarityName, caption, icon: () => equipmentIcon(def, data) ?? uiIcon('gear') };
       }), gear ? String(gear.uid) : '', id => { selection.gear = page.entries.find(({ item }) => String(item.uid) === id)?.item.uid; },
-      gear ? gearOptions(gear) : [], '対象の装備がありません。'));
+      gear ? gearOptions(gear) : [], base.length?'条件に合う装備がありません。':'対象の装備がありません。'));
     if (picker) {
       const grid = deck.querySelector('.workshop-grid');
       const selected = grid?.querySelector('[aria-pressed="true"]');
@@ -319,7 +332,7 @@ export function workshopView(data, g, act, rng, selection) {
         `${targets.length}個をまとめて分解`));
     return el('section', { class: 'panel small dismantle-panel' },
       el('strong', {}, 'まとめて分解'),
-      el('p', { class: 'muted' }, '装備中・保護中の装備は残ります。'),
+      el('p', { class: 'muted' }, '装備中・保護中の装備は残ります。一覧の検索条件とは別に指定します。'),
       el('button', { class: 'dismantle-all', 'aria-haspopup': 'dialog', disabled: !all.length,
         onclick: () => confirmDismantle(all, { all: true }) }, `すべて分解（${all.length}個）`),
       all.length ? el('p', { class: 'small' }, '全ページ・全レアリティ（強化済みを含む）') : el('p', {}, '分解できる装備はありません。'),

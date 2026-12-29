@@ -10,7 +10,7 @@ try {
   });
   const groupNames={...Object.fromEntries(Object.entries(spec.group_map).map(([id,g])=>[id,g.name])),common:'共通'};
   const stones=spec.effects.flatMap(effect=>(effect.group_specific?Object.keys(spec.group_map):['common']).flatMap(group=>spec.ranks.map((rank,i)=>({
-    id:'gem_'+group+'_'+effect.id+'_'+rank.id, effectId:effect.id, name:rank.name+'・'+groupNames[group]+'・'+effect.name+'の魔石',
+    id:'gem_'+(group==='common'?'all':group)+'_'+effect.id+'_'+rank.id, effectId:effect.id, name:rank.name+'・'+(group==='common'?'':groupNames[group]+'・')+effect.name+'の魔石',
     rank:rank.id,rankLabel:rank.name,group,groupLabel:groupNames[group],category:effect.category,
     cost:rank.cost, minStar:Math.max(effect.unlock_star,rank.min_star),exclusive:effect.exclusive??'',
     effect:effect.effect+' '+effect.values[i]+effect.unit,
