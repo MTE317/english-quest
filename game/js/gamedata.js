@@ -688,6 +688,8 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         const {FIXED_CONTROL_MATERIALS}=await import('./fixed-equipment-acquisition.js');
         data.materials=new Map(data.materials);
         for(const row of FIXED_CONTROL_MATERIALS)data.materials.set(row.id,row);
+        const {FIXED_CATALYST_MATERIALS}=await import('./fixed-equipment-economy.js');
+        for(const row of FIXED_CATALYST_MATERIALS)if(!data.materials.has(row.id))data.materials.set(row.id,row);
 
         data.fixedEquipmentHpMp = buildFixedHpMpTable((await loadJson('fixed_equipment_hpmp_v1.json')).data);
         if(data.jobs.some(j=>!data.fixedEquipmentHpMp[j.id])) throw Error('新装備ジョブHPMP未定義');
