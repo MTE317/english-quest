@@ -7,13 +7,13 @@ import {horizonAllowance} from '../horizon-skill-refresh.js?v=perf-step8-1';
 import {assertExpeditionWeight} from '../equipment-weight.js?v=gear12-1';
 import {activeOnHitStacking} from '../on-hit-status.js?v=status-after-mnd-1';
 import {recoverTownParty} from '../town-recovery.js?v=perf-step8-1';
-import {loadGameData} from '../gamedata.js?v=perf-step8-1';
+import {loadGameData} from '../gamedata.js?v=fixed-release-1';
 import {loadJson} from '../data.js?v=skill-growth-2';
 import {loadWordCatalog} from '../learning-catalog.js?v=step7-word-only-1';
 import {Scheduler} from '../srs.js?v=adventure-learning-1';
 import {LearningStore} from '../storage.js?v=step9-debug-cleanup-1';
 import {GameSession} from '../save.js?v=step9-debug-cleanup-1';
-import {normalizeSessionGame} from '../game-state.js?v=perf-step8-1';
+import {normalizeSessionGame} from '../game-state.js?v=fixed-release-1';
 import {createBattle,makeEnemy,finishBattle} from '../battle.js?v=perf-step8-1';
 import {partyCanAct} from '../character.js?v=perf-step8-1';
 import {arenaReviewWords} from '../study.js?v=retired-runtime-1';
@@ -138,7 +138,7 @@ function draw({keepBattleMusic=false,freshBattle=false}={}){
 (async()=>{
   if(showBlockedSave(view,session))return;
   if(!session.game&&!session.run){draw();return;}
-  const [gd,learning,srs]=await Promise.all([loadGameData(),loadWordCatalog(),loadJson('srs.json')]);
+  const [gd,learning,srs]=await Promise.all([loadGameData({fixedEquipmentPublicRelease:true}),loadWordCatalog(),loadJson('srs.json')]);
   data=gd;lex=learning.lexicon;scheduler=new Scheduler(srs.data);
   if(session.game&&!session.readOnly){
     normalizeSessionGame(data,session);session.save();

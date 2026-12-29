@@ -21,9 +21,9 @@ import { setStoredGearProtection } from '../storage-list.js?v=equipment-ui2-1';
 import { storageView } from '../ui/storage-view.js?v=equipment-ui2-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=perf-step8-1';
+import { loadGameData } from '../gamedata.js?v=fixed-release-1';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=perf-step8-1';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=fixed-release-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap,
@@ -600,7 +600,7 @@ function showSlot(index, slot, container, refresh) {
 (async () => {
   try {
     if (showBlockedSave(view, session)) return;
-    data = await loadGameData({includeFixedEquipmentCatalog:fixedEquipmentRun(session.game)});
+    data = await loadGameData({fixedEquipmentPublicRelease:true});
     if (session.game?.party && !session.readOnly) { normalizeSessionGame(data, session); session.save(); }
     if (session.hasSave && session.game?.party) {
       if (partyTab === 'storage') showStorage(); else showParty();

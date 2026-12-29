@@ -27,10 +27,16 @@ import {autoRecover} from '../../js/auto-recovery.js';
 import {recoverTownParty} from '../../js/town-recovery.js';
 import {buyGuildHabitat,habitatPrice,hasGuildHabitat} from '../../js/guild-habitat.js';
 import {habitatRewardState,claimHabitatReward} from '../../js/guild-habitat-rewards.js';
+import {magicStoneCatalog} from '../../js/magic-stone-catalog.js';
+import {readMagicStoneState,equippedMagicStones} from '../../js/magic-stone-state.js';
+import {magicStoneContext,quoteTownMagicStoneCraft,executeTownMagicStoneCommand} from '../../js/magic-stone-town.js';
+import {fixedEquipmentRun} from '../../js/fixed-equipment-acquisition.js';
 import {RARITY_FIRST_IDS} from '../../js/rarity-first.js';
 import {runBattle,seedFor,useInterBattleItems,emptyCost} from './replay-combat.mjs';
 import {rngFor,prepareNextBattle} from '../../../sim/balance.mjs';
-const d=await loadLiveData();
+const fixedRelease=process.env.FIXED_RELEASE==='1';
+const d=await loadLiveData(fixedRelease?{fixedEquipmentPublicRelease:true}:{});
+if(fixedRelease)assert(d.magicStoneRecipesV1?.complete,'正式な魔石レシピが必要です');
 assert(materialAActive(d));
 assert(d.worldDiscovery);
 const lex=(await loadLiveLearning()).lexicon;
@@ -61,8 +67,8 @@ const recommendationEvery=p.recommendEvery,retryDecay=p.retryDecay;
 const earlyAdvanceMargin=0,repeatClearedRank=false;
 const effectMode=process.env.EFFECTS??'standard';
 assert(['standard','none'].includes(effectMode));
-const recoveryPolicy=p.nativeRecovery?'native':'threshold',routePrep=p.routePrep,stopTarget='map20-main';
-const config={runnerSHA,engineTrees,accuracy,seedTag,profile,effectMode,maxQuestionsPerBattle};
+const recoveryPolicy=p.nativeRecovery?'native':'threshold',routePrep=p.routePrep,stopTarget=fixedRelease?'first-regional-3':'map20-main';
+const config={runnerSHA,engineTrees,accuracy,seedTag,profile,effectMode,maxQuestionsPerBattle,...(fixedRelease?{fixedRelease:true}:{})};
 const learnClock=()=>Date.UTC(2026,0,1,3)+Math.floor(totals.questions/180)*86400000+(totals.questions%180)*30000;
 assert(accuracy>0&&accuracy<=1&&Number.isInteger(limit)&&limit>0);
 class Storage{m=new Map();getItem(k){return this.m.get(k)??null;}setItem(k,v){this.m.set(k,String(v));}removeItem(k){this.m.delete(k);}}
@@ -86,10 +92,12 @@ const learned=()=>({introduced:learnStore.introducedIds().size,mastered:learnSto
 function assertCurrent(g){
  assert.equal(g.adventureDesignVersion,4);assert.equal(g.materialCleanupVersion,2);
  assert.equal(g.worldJourney.discoveryVersion,1);assert.equal(g.party.length,6);
+ if(fixedRelease){assert(fixedEquipmentRun(g));assert([...g.storage.gear,...g.party.flatMap(m=>Object.values(m.equip).filter(Boolean))].every(item=>Number.isInteger(item.quality)&&item.quality>=0&&item.quality<=3&&d.fixedEquipmentCatalog.get(item.id)));}
  assert(Number.isSafeInteger(g.gold)&&g.gold>=0);
  for(const [id,count] of Object.entries(g.storage.materials)){
   assert(!/^(mana_star_|essence_|enchant_powder)/.test(id),'retired material '+id);
   assert(Number.isSafeInteger(count)&&count>=0,id);
+  if(fixedRelease)assert(d.materials.has(id),'未登録素材: '+id);
  }
  for(const m of g.party){assert(Number.isSafeInteger(m.ap)&&m.ap>=0); for(const item of Object.values(m.equip))if(item) assert(equipmentRequiredLevel(gearDef(d,item),d)<=m.lv);}
 }
@@ -117,7 +125,7 @@ function score(m,slot,gear){
  // Preserve starting weapon family so the learned loadout stays usable.
  if(slot==='weapon'&&def.kind!==preferredKind[m.job])return -Infinity;
  if(slot==='offhand'&&def.slot!=='shield')return -Infinity;
- const value=rank(gear)*100+ri*7+(gear.enh??0)*4;
+ const value=rank(gear)*100+(fixedRelease?(gear.quality??0)*7:ri*7+(gear.enh??0)*4);
  const bonus=Object.entries(gear.affixes??{}).reduce((n,[key,v])=>n+(['STR','MAG','MND','DEX','HP','DEF','RES','SPD','MP','CRT'].includes(key)?1:0)*Math.sqrt(Math.abs(Number(v)||0)),0);
  return value+bonus;
 }
@@ -155,18 +163,19 @@ function clearBag(g,star,rng){
  }
  const kept=new Set();
  for(const group of groups.values()){
-  group.sort((a,b)=>RARITY_FIRST_IDS.indexOf(b.rarity)-RARITY_FIRST_IDS.indexOf(a.rarity)||(b.enh??0)-(a.enh??0)||String(a.uid).localeCompare(String(b.uid)));
+  group.sort((a,b)=>(fixedRelease?(b.quality??0)-(a.quality??0):RARITY_FIRST_IDS.indexOf(b.rarity)-RARITY_FIRST_IDS.indexOf(a.rarity)||(b.enh??0)-(a.enh??0))||String(a.uid).localeCompare(String(b.uid)));
   const def=gearDef(d,group[0]);
   const useful=prepared||def.slot!=='weapon'||Object.values(preferredKind).includes(def.kind);
   for(const gear of group.slice(0,useful&&rank(group[0])>=Math.max(1,star-1)?p.keep:0))kept.add(gear.uid);
  }
  for(const gear of [...g.storage.gear]){
   if(kept.has(gear.uid))continue;
-  if(g.gold<(prepared?Math.max(5000,star*2300):Math.max(1500,star*1000))&&rng()<.6){const old=g.gold;sellGear(d,g,gear.uid);inc('sales',g.gold-old);}
+  if((fixedRelease&&gearDef(d,gear).slot!=='weapon')||g.gold<(prepared?Math.max(5000,star*2300):Math.max(1500,star*1000))&&rng()<.6){const old=g.gold;sellGear(d,g,gear.uid);inc('sales',g.gold-old);}
   else {const before={...g.storage.materials};dismantle(d,g,gear,rng);inc('dismantled',1);for(const [id,n] of Object.entries(diff(before,g.storage.materials)))if(n>0)add(totals.dismantleMaterials??={},id,n);}
  }
 }
 function enhanceGear(g,star,rng){
+ if(fixedRelease)return;
  // Work in two rounds, prioritizing weapons, then armor; use profile caps and
  // reserve, and only earned materials.
  const desired=star>=5?p.enhanceLate:p.enhanceEarly, reserve=Math.max(1000,Math.round(g.gold*p.enhanceReserve));
@@ -178,6 +187,30 @@ function enhanceGear(g,star,rng){
    const before={...g.storage.materials},gold=g.gold;
    try{enhance(d,g,gear,rng);inc('enhancements',1);inc('enhance',gold-g.gold);recordSpend(before,g.storage.materials);}
    catch(e){if(!/足り|不足|必要|上限/.test(e.message))throw e;}
+  }
+ }
+}
+// In the fixed-release smoke, craft at most one earned common stone per trip.
+// Common stones do not create a dedicated weapon-change constraint for the
+// baseline recommendation policy. Dedicated stones are separately UI-tested.
+function craftEarnedStone(){
+ if(!fixedRelease)return;
+ assert(session.save());
+ const g=session.game, ctx=magicStoneContext(d,g), before=materials(), oldGold=g.gold;
+ for(const m of g.party){
+  if(equippedMagicStones(g,m.id).length)continue;
+  for(const item of magicStoneCatalog.listItems().filter(x=>x.group==='all'&&x.cost===1&&x.unlockStar<=ctx.star)){
+   const recipe=ctx.recipes.get(item.itemId);if(!recipe)continue;
+   for(let i=0;i<recipe.options.length;i++){
+    const q=quoteTownMagicStoneCraft(session,d,{itemId:item.itemId,recipeIndex:i,qty:1});
+    if(!q.affordable||g.gold-q.gold<Math.max(2000,g.gold*.5))continue;
+    const n=readMagicStoneState(session.game).revision;
+    executeTownMagicStoneCommand(session,d,{type:'craft',itemId:item.itemId,recipeIndex:i,qty:1,requestId:`smoke-craft-${n}`,expectedRevision:n});
+    const created=readMagicStoneState(session.game).instances.find(x=>x.itemId===item.itemId&&x.ownerMemberId===null);
+    assert(created,'制作した魔石の現物がありません');
+    executeTownMagicStoneCommand(session,d,{type:'equip',uid:created.uid,memberId:m.id,slotIndex:0,requestId:`smoke-equip-${n}`,expectedRevision:n+1});
+    add(totals,'magicCrafted',1);add(totals,'magicSpend',oldGold-session.game.gold);recordSpend(before,materials());return;
+   }
   }
  }
 }
@@ -216,7 +249,7 @@ function siteChoice(g){
  // Discover from only known accessible sites. Choose a 1-star-higher route
  // once earned level and weapons can support it; don't automatically farm
  // back to an obsolete XP band if a valuable earlier clear is available.
- const rankCap=Math.max(1,Math.min(12,maxClear+1,Math.floor((avg+4)/10)+1,equipped[1]+1));
+ const rankCap=Math.max(1,Math.min(fixedRelease?3:12,maxClear+1,Math.floor((avg+4)/10)+1,equipped[1]+1));
  const now={seen:g.worldJourney.seen.length,regions:g.worldJourney.stones.length,clear:maxClear};
  if(!discoveryProgress||now.seen>discoveryProgress.seen||now.regions>discoveryProgress.regions||now.clear>discoveryProgress.clear)discoveryProgress={...now,trip};
  const eligible=accessible.filter(x=>x.node.rank<=rankCap);
@@ -297,8 +330,8 @@ function selection(g,node){
  if(tough)desired.push({key:'offense',target:'physical'});
  if(kind&&(rank(weakest.equip.weapon)<node.rank||RARITY_FIRST_IDS.indexOf(weakest.equip.weapon?.rarity??'common')<2))desired.push({key:'precise',target:{category:'weapon',kind}});
  else desired.push({key:'search',target:{category:'weapon'}});
- if(g.cleared?.[node.id]>0)desired.push({key:'rarity'});
- desired.push({key:'enchant',target:weakest.job==='black_mage'?'MAG':weakest.job==='white_mage'?'MND':weakest.job==='thief'?'DEX':'STR'});
+ if(g.cleared?.[node.id]>0)desired.push({key:fixedRelease?'quality':'rarity'});
+ if(!fixedRelease)desired.push({key:'enchant',target:weakest.job==='black_mage'?'MAG':weakest.job==='white_mage'?'MND':weakest.job==='thief'?'DEX':'STR'});
  let chosen=[],quote=quoteAdventureEffectsV4(g,ctx,[]);
  for(const entry of desired){
   if(chosen.length===p.slots)break;
@@ -335,16 +368,17 @@ function refreshBossEffect(){
 function persist(){assert(learnStore.flush());assert.equal(totalLearning(),totals.questions);assertCurrent(session.game);if(checkpoint){const tmp=`${checkpoint}.tmp`;writeFileSync(tmp,JSON.stringify({baselineSHA:SHA,config,trip,losses,cooldowns,last,totals,discoveryProgress,learning:[...learnStorage.m],game:session.game}));renameSync(tmp,checkpoint);}}
 function status(){
  const g=session.game;const reached=Math.max(0,...d.worldRoutes.nodes.filter(n=>g.cleared?.[n.id]>0).map(n=>n.rank));
- return {reached,endgameMainCleared:Boolean(g.cleared?.map20_void_core),finalBossStar:Math.max(0,...d.worldRoutes.nodes.filter(n=>finalBoss(n)&&g.cleared?.[n.id]>0).map(n=>n.rank)),earnedParty:g.party.map(m=>({job:m.job,lv:m.lv,xp:m.xp,ap:m.ap,equipped:Object.fromEntries(Object.entries(m.equip).map(([k,v])=>[k,v?{star:rank(v),rarity:v.rarity,enh:v.enh}:null])),actions:m.loadout.actions,passives:m.loadout.passives,ultimate:m.loadout.ultimate})),...learned(),lvs:g.party.map(m=>m.lv),gold:g.gold,weapon:g.party.map(m=>({star:rank(m.equip.weapon),rarity:m.equip.weapon?.rarity,enh:m.equip.weapon?.enh})),materials:materials(),discovered:g.worldJourney.seen.length,regions:g.worldJourney.stones.length};
+ return {reached,endgameMainCleared:Boolean(g.cleared?.map20_void_core),finalBossStar:Math.max(0,...d.worldRoutes.nodes.filter(n=>finalBoss(n)&&g.cleared?.[n.id]>0).map(n=>n.rank)),earnedParty:g.party.map(m=>({job:m.job,lv:m.lv,xp:m.xp,ap:m.ap,equipped:Object.fromEntries(Object.entries(m.equip).map(([k,v])=>[k,v?{star:rank(v),rarity:v.rarity,enh:v.enh,quality:v.quality}:null])),actions:m.loadout.actions,passives:m.loadout.passives,ultimate:m.loadout.ultimate})),...learned(),lvs:g.party.map(m=>m.lv),gold:g.gold,weapon:g.party.map(m=>({star:rank(m.equip.weapon),rarity:m.equip.weapon?.rarity,enh:m.equip.weapon?.enh,quality:m.equip.weapon?.quality})),materials:materials(),discovered:g.worldJourney.seen.length,regions:g.worldJourney.stones.length};
 }
 const startWall=Date.now();
 for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_core;){
- const g=session.game,rng=rngFor(seedFor('campaign-policy',seedTag,trip));
+ let g=session.game;const rng=rngFor(seedFor('campaign-policy',seedTag,trip));
  const firstTotals=structuredClone(totals),firstGold=g.gold, firstMat=materials(),firstAp=g.party.reduce((n,m)=>n+m.ap,0),firstLv=g.party.map(m=>m.lv),firstGear=g.party.map(m=>rank(m.equip.weapon)),firstInventory=g.storage.gear.length;
  const apStart=g.party.reduce((n,m)=>n+m.ap,0);
  g.party.forEach(train);add(totals,'apSpend',apStart-g.party.reduce((n,m)=>n+m.ap,0));equip(g);
  const {stone,node}=siteChoice(g);const star=node.rank;
  clearBag(g,star,rng);
+ craftEarnedStone();g=session.game;
  const clearedStar=Math.max(0,...d.worldRoutes.nodes.filter(n=>g.cleared?.[n.id]>0).map(n=>n.rank));
  let scoutPlan=star>clearedStar&&needsScout(g,star);
  if(!(g.items.return_feather>0)){
@@ -451,6 +485,6 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
  const s=status();
  console.log(JSON.stringify({type:'trip',baselineSHA:SHA,runnerSHA,retreatCause,seedTag,effectMode,profile,recoveryPolicy,routePrep,stopTarget,branchLineage,trip,accuracy,policy,tactics,progression,recommendationEvery,earlyAdvanceMargin,repeatClearedRank,retryDecay,routePolicy:'discovery-frontier',discoveryProgress,site:node.id,star,outcome,q,correct,battles,won,maxBattle,lootGold,spentEffects:quote.gold+fieldGold,fieldGold,effects:[...chosen.map(e=>e.key),...(fieldGold?['offense_refresh']:[])],diagnostics,startGold:firstGold,startAp:firstAp,startLvs:firstLv,startWeaponStars:firstGear,startGearStock:firstInventory,endGearStock:session.game.storage.gear.length,goldDelta:s.gold-firstGold,awardedXp:(totals.awardedXp??0)-(firstTotals.awardedXp??0),awardedAp:(totals.awardedAp??0)-(firstTotals.awardedAp??0),wiped,retainedGear,drawnGear:totals.gearLoot-firstTotals.gearLoot,dismantledGear:totals.dismantled-firstTotals.dismantled,materialLoot:diff(firstTotals.materialLoot,totals.materialLoot),materialSpend:diff(firstTotals.materialSpend,totals.materialSpend),dismantleMaterials:diff(firstTotals.dismantleMaterials??{},totals.dismantleMaterials??{}),spentTown:{shop:totals.shop-firstTotals.shop,enhance:totals.enhance-firstTotals.enhance,habitat:totals.habitat-firstTotals.habitat,sales:totals.sales-firstTotals.sales,claims:totals.claims-firstTotals.claims},itemUse:used,materialDelta:matDelta,...s}));
  persist();
- if(stopTarget==='map20-main'?s.endgameMainCleared:s.finalBossStar===12)break;
+ if(stopTarget==='map20-main'?s.endgameMainCleared:s.finalBossStar>=(fixedRelease?3:12))break;
 }
-console.log(JSON.stringify({type:'summary',baselineSHA:SHA,runnerSHA,config,effectMode,profile,recoveryPolicy,routePrep,stopTarget,branchLineage,elapsedSeconds:(Date.now()-startWall)/1000,accuracy,seedTag,policy,tactics,retryDecay,routePolicy:'discovery-frontier',discoveryProgress,trip,...status(),totals,anyStar12BossClear:status().finalBossStar===12,complete:status().endgameMainCleared,cutoff:stopTarget==='map20-main'&&status().endgameMainCleared?'map20_main_clear':stopTarget==='first-regional-12'&&status().finalBossStar===12?'first_star12_regional_boss':totals.battles>=maxBattles?'battle_limit':'trip_limit'}));
+console.log(JSON.stringify({type:'summary',baselineSHA:SHA,runnerSHA,config,effectMode,profile,recoveryPolicy,routePrep,stopTarget,branchLineage,elapsedSeconds:(Date.now()-startWall)/1000,accuracy,seedTag,policy,tactics,retryDecay,routePolicy:'discovery-frontier',discoveryProgress,trip,...status(),totals,anyStar12BossClear:status().finalBossStar===12,complete:fixedRelease?status().finalBossStar>=3:status().endgameMainCleared,cutoff:fixedRelease&&status().finalBossStar>=3?'first_star3_regional_boss':stopTarget==='map20-main'&&status().endgameMainCleared?'map20_main_clear':stopTarget==='first-regional-12'&&status().finalBossStar===12?'first_star12_regional_boss':totals.battles>=maxBattles?'battle_limit':'trip_limit'}));

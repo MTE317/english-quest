@@ -18,6 +18,11 @@ export const DEBUG_ACTIONS = Object.freeze([
 // monster components, old essence grades, old workshop stones or enchant powder.
 export function debugMaterialIds(data, group) {
   if (group !== 'normal' && group !== 'rare') throw Error('素材区分が不正です。');
+  if (data.fixedEquipmentPublicRelease || data.magicStoneRecipesV1?.complete) {
+    return [...data.materials.values()].filter(m => group === 'rare'
+      ? m.kind === 'rarity_crystal' && ['exploration','jewel','luck'].includes(m.stoneType) || m.stoneType === 'magic_unique' || /^star_luck_(low|mid|high)$/.test(m.id)
+      : m.kind === 'magic_stone_material' && m.stoneType !== 'magic_unique').map(m=>m.id);
+  }
   return [...data.materials.values()].filter(m => group === 'rare'
     ? m.kind === 'rarity_crystal'
     : m.kind === 'mana'

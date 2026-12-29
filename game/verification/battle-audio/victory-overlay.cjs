@@ -68,7 +68,7 @@ const saveKey = 'englishQuest.save.v5';
         const {createNewGame,defaultPartySpecs}=await import('/game/js/game-state.js');
         const {GameSession}=await import('/game/js/save.js');
         const {startRun,startNextBattle,runFloorCount,runFloorRow}=await import('/game/js/dungeon.js');
-        const data=await loadGameData(), session=new GameSession();
+        const data=await loadGameData({fixedEquipmentPublicRelease:true}), session=new GameSession();
         if (!session.startNew(createNewGame(data,defaultPartySpecs(data)))) throw Error('fixture setup failed');
         const node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
         const worldStoneId=data.worldRoutes.stones.find(s=>s.region===(node.region??1)).id;

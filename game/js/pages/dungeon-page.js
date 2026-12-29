@@ -5,14 +5,14 @@ import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=perf-step8-1';
 import { itemIcon } from '../ui/item-icons.js?v=material-detail-1';
 // 現行遠征：発見済み地点から出発 → 戦闘 → 踏破・発見結果 → 町へ
-import { loadGameData } from '../gamedata.js?v=perf-step8-1';
+import { loadGameData } from '../gamedata.js?v=fixed-release-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, loadSettings, saveSettings } from '../storage.js?v=step9-debug-cleanup-1';
 import { QuestionPicker } from '../picker.js?v=step9-debug-cleanup-1';
 import { BattleSettlementSaveError, GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=perf-step8-1';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=fixed-release-1';
 import {
   allowedStones, startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown,
   runFloorCount,
@@ -456,7 +456,7 @@ function battleView({ freshBattle = false } = {}) {
     }
     if (!session.game && !session.run) { showDeparture(); return; }
     const [gd, srsFile, catalog] = await Promise.all([
-      loadGameData(), loadJson('srs.json'), loadWordCatalog(),
+      loadGameData({fixedEquipmentPublicRelease:true}), loadJson('srs.json'), loadWordCatalog(),
     ]);
     data = gd;
     srs = srsFile.data;

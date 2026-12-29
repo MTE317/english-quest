@@ -101,7 +101,7 @@ const key = 'englishQuest.save.v5';
           const { loadGameData } = await import('/game/js/gamedata.js?v=expedition-save-1');
           const { createNewGame, defaultPartySpecs } = await import('/game/js/game-state.js?v=expedition-save-1');
           const { GameSession } = await import('/game/js/save.js?v=expedition-save-1');
-          const data = await loadGameData();
+          const data = await loadGameData({fixedEquipmentPublicRelease:true});
           const game = createNewGame(data, defaultPartySpecs(data));
           const stone = data.worldRoutes.stones.find(stone => stone.region === region);
           const node = data.worldRoutes.nodes.find(node => node.key === stone.entries[0]);

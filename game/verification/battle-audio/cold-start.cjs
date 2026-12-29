@@ -71,7 +71,7 @@ const learningKey = 'englishQuest.learning.v2';
         const { createNewGame, defaultPartySpecs } = await import('/game/js/game-state.js');
         const { GameSession } = await import('/game/js/save.js');
         const { startRun, startNextBattle } = await import('/game/js/dungeon.js');
-        const data = await loadGameData();
+        const data = await loadGameData({fixedEquipmentPublicRelease:true});
         const session = new GameSession();
         assertStart(session.startNew(createNewGame(data, defaultPartySpecs(data))));
         const node = data.worldRoutes.nodes.find(n => n.id === 'map1_grassland');

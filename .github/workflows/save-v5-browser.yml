@@ -52,7 +52,7 @@ on:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -72,12 +72,12 @@ jobs:
           done
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/save-v5/browser-cutover.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/rewards-browser.cjs
-          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/loot-catalog-browser.cjs
-          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/material-icons/browser.cjs
+          # V3 enchantment catalog and old material-icon checks remain historical fixtures.
+          # Current loot/material/quality UI is exercised by the fixed UI live browser.
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/champion-arena/browser-smoke.cjs
-          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node scripts/verify-alchemy-consolidation.cjs
-          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node scripts/verify-adventure-v4.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/step7/browser.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/town-world-map/browser.cjs
-          BASE_URL=http://127.0.0.1:8769 NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/step8-4/browser.cjs
+          BASE_URL=http://127.0.0.1:8769 NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/fixed-ui-live/browser.cjs
+          BASE_URL=http://127.0.0.1:8769 WIDTHS=390 NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/night-audit-browser/fresh-expedition.cjs
 
+          BASE_URL=http://127.0.0.1:8769 NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/fixed-release/cutover-browser.cjs

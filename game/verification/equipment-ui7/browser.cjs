@@ -21,7 +21,7 @@ const preview=base+'/docs/design/equipment-ui-20261229/';
     const {loadGameData}=await import('/game/js/gamedata.js?v=perf-step8-1');
     const {createNewGame,defaultPartySpecs}=await import('/game/js/game-state.js?v=perf-step8-1');
     const {GameSession}=await import('/game/js/save.js?v=step9-debug-cleanup-1');
-    const data=await loadGameData(),game=createNewGame(data,defaultPartySpecs(data));
+    const data=await loadGameData({fixedEquipmentPublicRelease:true}),game=createNewGame(data,defaultPartySpecs(data));
     const gold=game.gold;
     game.gold=987654;
     const session=new GameSession();

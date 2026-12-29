@@ -2,10 +2,10 @@ import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { luckStone } from '../adventure-stones-v3.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=material-detail-1';
-import { loadGameData } from '../gamedata.js?v=perf-step8-1';
+import { loadGameData } from '../gamedata.js?v=fixed-release-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
-import { normalizeSessionGame } from '../game-state.js?v=perf-step8-1';
+import { normalizeSessionGame } from '../game-state.js?v=fixed-release-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
@@ -205,7 +205,7 @@ function draw() {
   try {
     if (showBlockedSave(view, session)) return;
     if (!session.game && !session.run) { draw(); return; }
-    const [gd, rewards] = await Promise.all([loadGameData(), loadJson('study_rewards.json')]);
+    const [gd, rewards] = await Promise.all([loadGameData({fixedEquipmentPublicRelease:true}), loadJson('study_rewards.json')]);
     data = gd; config = rewards.data;
     if (session.game && !session.readOnly && !session.inDungeon) normalizeSessionGame(data, session);
     draw();

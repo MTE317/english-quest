@@ -15,7 +15,7 @@ const key='englishQuest.save.v5';
       const {gold}=await page.evaluate(async()=>{
         const [{loadGameData},{createNewGame,defaultPartySpecs},{GameSession},{loadLearningCatalog},{LearningStore}]=await Promise.all([
           import('/game/js/gamedata.js?v=champion-combat-2'),import('/game/js/game-state.js?v=current-battle-2'),import('/game/js/save.js?v=current-cleanup-1'),import('/game/js/learning-catalog.js?v=battle-vocabulary-examples-2'),import('/game/js/storage.js?v=adventure-learning-1')]);
-        const data=await loadGameData(),g=createNewGame(data,defaultPartySpecs(data));
+        const data=await loadGameData({fixedEquipmentPublicRelease:true}),g=createNewGame(data,defaultPartySpecs(data));
         // First render an untouched new player. The gate is added after verifying locked state.
         const s=new GameSession();if(!s.startNew(g))throw Error('fixture write failed');
         const lex=(await loadLearningCatalog()).lexicon,store=new LearningStore();
