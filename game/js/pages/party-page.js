@@ -1,7 +1,7 @@
 import { fixedGearView } from '../ui/fixed-equipment-bridge.js';
 import { fixedGearDetails, fixedDisplayName } from '../ui/fixed-gear-card.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js';
+import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js?v=gear-popup-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { journeyTargetStar } from '../destination-star.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';

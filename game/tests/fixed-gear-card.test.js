@@ -14,7 +14,11 @@ const gear = (id, quality=1, uid=1) => ({id,uid,quality,equipmentSchema:FIXED_EQ
 class TestNode {
   constructor(text='') { this.text=text; this.attrs={}; this.children=[]; }
   setAttribute(k,v) { this.attrs[k]=String(v); }
-  addEventListener(k,fn) { this[k]=fn; }
+  addEventListener(k,fn) { this['on'+k]=fn; }
+  click() { this.onclick(); }
+  showModal() { this.open=true; }
+  close() { this.open=false; this.onclose(); }
+  remove() { document.body.children=document.body.children.filter(n=>n!==this); }
   append(...nodes) { this.children.push(...nodes); }
   replaceChildren(...nodes) { this.children=nodes; }
   get textContent() { return this.text+this.children.map(n=>n.textContent).join(''); }
@@ -27,7 +31,7 @@ test('全装備の品質別詳細は装備枠と同じアイコンを使い、�
   const old = {Node:globalThis.Node,document:globalThis.document};
   t.after(()=>Object.assign(globalThis,old));
   globalThis.Node=TestNode;
-  globalThis.document={createElement:()=>new TestNode(),createTextNode:text=>new TestNode(text)};
+  globalThis.document={body:new TestNode(),createElement:()=>new TestNode(),createTextNode:text=>new TestNode(text)};
   const seen=new Set();
   for(const model of data.fixedEquipmentCatalog.models){
     for(let q=0;q<4;q++){
@@ -48,19 +52,47 @@ test('全装備の品質別詳細は装備枠と同じアイコンを使い、�
 
   const fan=gear('weapon_fan_1h_s1'), charm=gear('acc_stat_mp_s1',0,2);
   const loot=createLootIcons(data,{gear:[fan,charm,{...fan,uid:3}]});
-  const buttons=loot.find(n=>n.attrs['aria-pressed']);
+  const tiles = root => root.find(n=>n.attrs['aria-haspopup']==='dialog');
+  const buttons=tiles(loot);
   assert.equal(buttons.length,2);
-  assert.equal(buttons[0].attrs['aria-pressed'],'true');
   assert.match(buttons[0].textContent,/×2/);
-  assert.match(loot.textContent,/扇（片手）.*武器威力39魔法・回復補助26.*無属性.*行動速度\+10%/);
-  buttons[1].click();
-  assert.equal(buttons[0].attrs['aria-pressed'],'false');
-  assert.match(loot.textContent,/護符.*最大MP10/);
-  assert.deepEqual(icons(loot),['fan','accessory','accessory']);
+  assert.doesNotMatch(loot.textContent,/武器威力|最大MP/);
+  assert.equal(document.body.children.length,0);
+  const inspect=tile=>{
+    tile.click();
+    assert.equal(document.body.children.length,1);
+    const dialog=document.body.children[0];
+    assert.ok(dialog.open);
+    return dialog;
+  };
+  const first=inspect(buttons[0]);
+  assert.match(first.textContent,/扇（片手）.*武器威力39魔法・回復補助26.*無属性.*行動速度\+10%/);
+  assert.deepEqual(icons(first),['fan']);
+  first.close();
+  const second=inspect(buttons[1]);
+  assert.match(second.textContent,/護符.*最大MP10/);
+  assert.deepEqual(icons(second),['accessory']);
+  second.close();
+  assert.deepEqual(icons(loot),['fan','accessory']);
   const game={storage:{gear:[fan]},party:[],catalog:{gear:[fan.id]}};
-  assert.deepEqual(icons(fixedStorageView(data,game,{})),['fan']);
+  const storage=fixedStorageView(data,game,{});
+  assert.deepEqual(icons(storage),['fan']);
+  const lockedView=inspect(tiles(storage)[0]);
+  assert.doesNotMatch(lockedView.textContent,/保護する|保護解除/);
+  lockedView.close();
+  const calls=[];
+  game.storage.gear.push({...fan,uid:99});
+  const editable=fixedStorageView(data,game,{},(...args)=>calls.push(args));
+  const copy=inspect(tiles(editable)[1]);
+  assert.equal(calls.length,0);
+  copy.find(n=>n.onclick && n.textContent==='保護する')[0].click();
+  assert.deepEqual(calls,[[99,true]]);
+  assert.equal(document.body.children.length,0);
   const catalog=fixedCatalogView(data,game,{});
   assert.deepEqual(icons(catalog),['fan']);
-  assert.match(catalog.textContent,/品質\+0\+1\+2\+3武器威力32394552/);
+  assert.equal(tiles(catalog).length,1);
+  const guide=inspect(tiles(catalog)[0]);
+  assert.match(guide.textContent,/品質\+0\+1\+2\+3武器威力32394552/);
+  guide.close();
   assert.doesNotMatch(catalog.textContent,/魔力の護符/);
 });
