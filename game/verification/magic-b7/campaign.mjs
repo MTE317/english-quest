@@ -68,7 +68,8 @@ const earlyAdvanceMargin=0,repeatClearedRank=false;
 const effectMode=process.env.EFFECTS??'standard';
 assert(['standard','none'].includes(effectMode));
 const recoveryPolicy=p.nativeRecovery?'native':'threshold',routePrep=p.routePrep,stopTarget=process.env.STOP_TARGET??(fixedRelease?'first-regional-3':'map20-main');
-const config={runnerSHA,engineTrees,accuracy,seedTag,profile,effectMode,maxQuestionsPerBattle,...(fixedRelease?{fixedRelease:true}:{})};
+const routeCap=stopTarget==='first-regional-3'?3:12;
+const config={runnerSHA,routeCap,engineTrees,accuracy,seedTag,profile,effectMode,maxQuestionsPerBattle,...(fixedRelease?{fixedRelease:true}:{})};
 const learnClock=()=>Date.UTC(2026,0,1,3)+Math.floor(totals.questions/180)*86400000+(totals.questions%180)*30000;
 assert(accuracy>0&&accuracy<=1&&Number.isInteger(limit)&&limit>0);
 class Storage{m=new Map();getItem(k){return this.m.get(k)??null;}setItem(k,v){this.m.set(k,String(v));}removeItem(k){this.m.delete(k);}}
@@ -79,10 +80,16 @@ let discoveryProgress=null;const discoveryStallTrips=p.stallTrips;
 let trip=0,losses={},cooldowns={},last={},jobProbe=null,branchLineage=null,totals={battles:0,wins:0,defeats:0,retreats:0,clears:0,questions:0,correct:0,lootGold:0,shop:0,enhance:0,effects:0,habitat:0,claims:0,sales:0,gearLoot:0,dismantled:0,enhancements:0,paidEffects:0,materialLoot:{},materialSpend:{},materialDelta:{},itemUse:{},effectCounts:{}};
 if(checkpoint&&existsSync(checkpoint)){
  const saved=JSON.parse(readFileSync(checkpoint,'utf8'));
- assert.deepEqual(saved.config,config,'checkpoint policy, accuracy, seed or runner mismatch');
+ const capRepair=process.env.ROUTE_CAP_REPAIR==='1';
+ if(capRepair){
+  assert.equal(saved.config.routeCap,undefined,'route-cap repair only accepts the prior capped harness');
+  const {runnerSHA:oldRunner,...oldComparable}=saved.config;
+  const {runnerSHA:newRunner,routeCap:newCap,...newComparable}=config;
+  assert.equal(newCap,12);assert.deepEqual(oldComparable,newComparable,'non-cap policy changed in repair');
+ }else assert.deepEqual(saved.config,config,'checkpoint policy, accuracy, seed or runner mismatch');
  assert.equal(saved.baselineSHA,SHA,'checkpoint engine mismatch');
  ({trip,losses,cooldowns,last,totals,discoveryProgress}=saved);
- jobProbe=null;branchLineage=null;
+ jobProbe=null;branchLineage=capRepair?{fromTrip:saved.trip,oldRunner:saved.config.runnerSHA,newRunner:config.runnerSHA,change:'verification-only hardcoded rankCap 3 repaired to 12'}:saved.branchLineage??null;
  assert(session.startNew(saved.game));learnStorage.m=new Map(saved.learning);
 }else assert(session.startNew(createNewGame(d,defaultPartySpecs(d))));
 learnStore=new SingleWriterLearningStore(learnStorage);
@@ -249,7 +256,7 @@ function siteChoice(g){
  // Discover from only known accessible sites. Choose a 1-star-higher route
  // once earned level and weapons can support it; don't automatically farm
  // back to an obsolete XP band if a valuable earlier clear is available.
- const rankCap=Math.max(1,Math.min(fixedRelease?3:12,maxClear+1,Math.floor((avg+4)/10)+1,equipped[1]+1));
+ const rankCap=Math.max(1,Math.min(routeCap,maxClear+1,Math.floor((avg+4)/10)+1,equipped[1]+1));
  const now={seen:g.worldJourney.seen.length,regions:g.worldJourney.stones.length,clear:maxClear};
  if(!discoveryProgress||now.seen>discoveryProgress.seen||now.regions>discoveryProgress.regions||now.clear>discoveryProgress.clear)discoveryProgress={...now,trip};
  const eligible=accessible.filter(x=>x.node.rank<=rankCap);

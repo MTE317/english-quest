@@ -39,3 +39,14 @@ python $dir/bundle.py raw-output-directory results-directory
 
 自然進行の長期継続：MAX_TRIPS=300 MAX_BATTLES=1800 に変更し、同一CHECKPOINT、同じシード・条件で続行。途中の完全行を保存し、summaryがない場合は作業中又は中断のため完了とみなさない。native-progress.csv ではなく natural-progress.csv に★別訪問・未訪問を記録する。
 並行の装備推薦刷新（#999）について：b56e1889の自然進行ハーネスはこの測定コミットの推薦処理に従う。#999の別版推薦を適用した場合の装備選択・自然成長は別の方策となり、本結果でそのまま保証しない。固定装備・固定スキル・固定シードの単戦比較では推薦結果を旧fixtureとして凍結しているため、戦闘式の比較と自然進行への影響を分けている。
+
+### 自然進行の検証方法バグと明示的な方策分岐
+
+元の固定装備公開時スモークには rankCap = Math.min(fixedRelease ? 3 : 12, …) が残っており、STOP_TARGETを全MAPにしても★4以降への出発を選ばない。これはゲーム仕様ではない。元の測定ソースを campaign-capped.mjs に保存（当時runner SHA256 6cca039eed3fe960d649486e3e946c3f04f8c921875025f7cacb983c885）。再現するには独立した元commitのcheckoutでそのファイルを campaign.mjs にコピーする。
+
+修正版は全MAPを測る条件では探索★制限の上限を12とし、既存のLv・既得装備・到達★・発見・資金・再挑戦方策はそのまま。旧実験119遠征で停止・checkpointを保存し、新ファイルへ複製して明示的にROUTE_CAP_REPAIR=1で同じシード/設定を継続。runnerの違いと修正理由をログに出し、他の設定が一致しなければ再開を拒否する。ゲーム本体や所持素材を変更しない。
+
+    cp capped-final.checkpoint.json repaired-natural.checkpoint.json
+    FIXED_RELEASE=1 NEW_MAGIC=1 EFFECTS=none STOP_TARGET=map20-main PROFILE=standard MAX_TRIPS=300 MAX_BATTLES=1800 ROUTE_CAP_REPAIR=1 CHECKPOINT=repaired-natural.checkpoint.json node game/verification/magic-b7/campaign.mjs 1 magicB7A > repaired-natural.jsonl
+
+修正版runnerで新規開始した短期独立系列も保存する。旧の「★3まで」に限定されたデータと、修正後の自然進行分岐を区別。checkpointを改変せず追加検証に利用した。別の戦闘診断は earned-boss.mjs にて実取得checkpointの複製を用い、同じ著作済みボスの独立4乱数で満タン/60%MP/実素材による追加制作を比較した。ゲームや敵の性能は変更しない。

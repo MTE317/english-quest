@@ -92,7 +92,7 @@ for label,a,b in [('pre-shim',old,new),('post-shim',old,final)]:
 write('paired-battles-detail',detail)
 write('paired-battles',battle)
 natural=[]
-for name,names in [('old',['old-natural-100']),('pre-shim',['new-natural-100']),('post-shim',['final-natural-100','final-natural-long'])]:
+for name,names in [('old',['old-natural-100']),('pre-shim',['new-natural-100']),('post-shim-capped',['final-natural-100','final-natural-long']),('cap-repaired-branch',['final-natural-100','final-natural-long','repaired-natural']),('cap-repaired-fresh',['fresh-repaired'])]:
  rows={}
  for n in names:
   for x in read(n):

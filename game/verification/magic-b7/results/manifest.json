@@ -23,14 +23,19 @@
     "old-natural-100": 31,
     "new-natural-100": 31,
     "final-natural-100": 31,
-    "final-natural-long": 41,
+    "final-natural-long": 89,
     "new-effects-reference": 2460,
     "new-effects-3slot": 492,
     "final-effects-reference": 1230,
     "final-effects-3slot": 246,
     "final-lowstar-decay": 288,
     "final-rare-route": 100,
-    "final-rare-target": 150
+    "final-rare-target": 150,
+    "earned-boss-final": 13,
+    "capped-diagnosis": 1,
+    "repaired-diagnosis": 1,
+    "fresh-repaired": 34,
+    "repaired-natural": 13
   },
   "note": "All saved data from synthetic or fresh simulation states. No user save. Post-shim later UI/allowlist changes excluded from these measured engine versions."
 }
