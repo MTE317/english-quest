@@ -1,0 +1,14 @@
+.ui9-targets { display:grid; gap:8px; min-width:0; }
+.ui9-targets label { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.ui9-targets select { min-width:0; max-width:100%; }
+.ui9-details { display:grid; gap:6px; }
+.ui9-details ul { padding-left:1.3em; margin:0; overflow-wrap:anywhere; }
+.ui9-details h3 { margin:.25em 0; }
+.ui9-compare { min-width:0; overflow-wrap:anywhere; }
+.ui9-compare table { width:100%; table-layout:fixed; }
+.ui9-compare th:first-child { width:42%; }
+.ui9-compare td { padding:5px 4px; }
+.ui9-compare td small { display:block; }
+.ui9-compare .equipment-compare-table th { white-space:normal; }
+.ui9-compare .equipment-compare-table td.gain { color:var(--good); }
+.ui9-compare .equipment-compare-table td.loss { color:var(--bad); }

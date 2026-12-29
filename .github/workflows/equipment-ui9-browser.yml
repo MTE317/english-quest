@@ -1,0 +1,39 @@
+name: UI9 fixed equipment runtime comparison
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'docs/design/equipment-ui-20261229/ui9/**'
+      - 'docs/design/equipment-ui-20261229/ui2/equipment-quality-view.mjs'
+      - 'game/tests/equipment-ui9-bridge.test.js'
+      - 'game/verification/equipment-ui9/**'
+      - 'game/js/fixed-equipment*.js'
+      - 'game/js/magic-stone-state.js'
+      - 'game/js/character.js'
+      - 'game/js/equipment-weight.js'
+      - 'data/fixed_equipment_v1/**'
+      - '.github/workflows/equipment-ui9-browser.yml'
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify runtime projections
+        run: node --test game/tests/equipment-ui9-bridge.test.js
+      - name: Install Chromium test dependencies
+        run: npm install --prefix "$RUNNER_TEMP/eq-ui9" --no-audit --no-fund playwright-core@1.65.2 @sparticuz/chromium@158.0.0
+      - name: Verify non-public comparison in browser
+        shell: bash
+        run: |
+          python3 -m http.server 8779 --bind 127.0.0.1 > "$RUNNER_TEMP/eq-ui9-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8779/game/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/eq-ui9/node_modules" node game/verification/equipment-ui9/browser.cjs
