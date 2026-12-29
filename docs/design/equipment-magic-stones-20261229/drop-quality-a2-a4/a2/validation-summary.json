@@ -1,0 +1,179 @@
+{
+  "models": 844,
+  "series": 100,
+  "quality_configurations": 3376,
+  "category_counts": {
+    "武器": 260,
+    "防具": 162,
+    "盾": 60,
+    "マント": 129,
+    "アクセサリー": 233
+  },
+  "star12_models": 100,
+  "star12_quality_configurations": 400,
+  "v3_pr": 958,
+  "v3_commit": "2b12a59a27939812dee7c83074ec0eef53abeab3",
+  "source_blob_shas": {
+    "weapon": "f9749c85d44fa737ccb2176ef7bc1b2d1066ffcd",
+    "defense_decor": "094ed4df65479564545f1a52113c8aef0cad3b00"
+  },
+  "v3_nonweapon_ties": 71,
+  "a2_ties": 0,
+  "a2_q0_adjustment_count": 15,
+  "integer_floor_count": 51,
+  "integer_floor_by_star_group": {
+    "star12": 1,
+    "two_star_spacing": 50
+  },
+  "next_existing_comparisons": 744,
+  "quality3_equals_next_whole_base": 50,
+  "quality3_exceeds_next_existing": 0,
+  "fixed_characteristics_mismatch": 0,
+  "star12_gain_stats": [
+    {
+      "category": "武器",
+      "stat": "weapon",
+      "count": 22,
+      "min_gain_pct": 16.85,
+      "median_gain_pct": 16.93,
+      "max_gain_pct": 17.01
+    },
+    {
+      "category": "武器",
+      "stat": "spell",
+      "count": 6,
+      "min_gain_pct": 7.04,
+      "median_gain_pct": 7.28,
+      "max_gain_pct": 7.48
+    },
+    {
+      "category": "武器",
+      "stat": "scythe_spell",
+      "count": 1,
+      "min_gain_pct": 7.24,
+      "median_gain_pct": 7.24,
+      "max_gain_pct": 7.24
+    },
+    {
+      "category": "武器",
+      "stat": "mp",
+      "count": 2,
+      "min_gain_pct": 7.27,
+      "median_gain_pct": 8.18,
+      "max_gain_pct": 9.09
+    },
+    {
+      "category": "武器",
+      "stat": "mnd",
+      "count": 2,
+      "min_gain_pct": 7.69,
+      "median_gain_pct": 9.4,
+      "max_gain_pct": 11.11
+    },
+    {
+      "category": "防具",
+      "stat": "def",
+      "count": 18,
+      "min_gain_pct": 8.62,
+      "median_gain_pct": 9.6,
+      "max_gain_pct": 10.34
+    },
+    {
+      "category": "防具",
+      "stat": "res",
+      "count": 18,
+      "min_gain_pct": 9.09,
+      "median_gain_pct": 9.82,
+      "max_gain_pct": 11.21
+    },
+    {
+      "category": "盾",
+      "stat": "def",
+      "count": 7,
+      "min_gain_pct": 9.59,
+      "median_gain_pct": 9.88,
+      "max_gain_pct": 10.17
+    },
+    {
+      "category": "盾",
+      "stat": "res",
+      "count": 7,
+      "min_gain_pct": 8.7,
+      "median_gain_pct": 10.0,
+      "max_gain_pct": 11.24
+    },
+    {
+      "category": "マント",
+      "stat": "res",
+      "count": 21,
+      "min_gain_pct": 7.32,
+      "median_gain_pct": 9.38,
+      "max_gain_pct": 10.34
+    },
+    {
+      "category": "アクセサリー",
+      "stat": "hp",
+      "count": 20,
+      "min_gain_pct": 11.72,
+      "median_gain_pct": 11.72,
+      "max_gain_pct": 11.99
+    },
+    {
+      "category": "アクセサリー",
+      "stat": "mp",
+      "count": 3,
+      "min_gain_pct": 11.32,
+      "median_gain_pct": 12.27,
+      "max_gain_pct": 12.5
+    },
+    {
+      "category": "アクセサリー",
+      "stat": "str",
+      "count": 2,
+      "min_gain_pct": 13.11,
+      "median_gain_pct": 13.33,
+      "max_gain_pct": 13.55
+    },
+    {
+      "category": "アクセサリー",
+      "stat": "dex",
+      "count": 1,
+      "min_gain_pct": 13.11,
+      "median_gain_pct": 13.11,
+      "max_gain_pct": 13.11
+    },
+    {
+      "category": "アクセサリー",
+      "stat": "mag",
+      "count": 2,
+      "min_gain_pct": 13.11,
+      "median_gain_pct": 13.17,
+      "max_gain_pct": 13.23
+    },
+    {
+      "category": "アクセサリー",
+      "stat": "mnd",
+      "count": 1,
+      "min_gain_pct": 12.66,
+      "median_gain_pct": 12.66,
+      "max_gain_pct": 12.66
+    },
+    {
+      "category": "アクセサリー",
+      "stat": "spd",
+      "count": 2,
+      "min_gain_pct": 13.08,
+      "median_gain_pct": 13.1,
+      "max_gain_pct": 13.11
+    },
+    {
+      "category": "アクセサリー",
+      "stat": "luk",
+      "count": 1,
+      "min_gain_pct": 12.66,
+      "median_gain_pct": 12.66,
+      "max_gain_pct": 12.66
+    }
+  ],
+  "test_scope": "データ静的整合性のみ。戦闘/ドロップ性能・セーブ/UI/API未実装・未検証"
+}
