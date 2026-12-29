@@ -3,12 +3,15 @@
 import argparse
 import hashlib
 import json
+import re
+import unicodedata
 from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/design/equipment-magic-stones-20261229/drop-quality-a2-a4/a2/evidence.zip"
 TARGET = ROOT / "data/fixed_equipment_v1"
+NAMES = TARGET / "names.json"
 SHA256 = "c6b4f3d1578f9e6d2643215659733b62d998988ed8da63ed69763684fab3f7d7"
 CATS = {"武器":"weapon", "防具":"armor", "盾":"shield", "マント":"cloak", "アクセサリー":"accessory"}
 COUNTS = {"weapon":260,"armor":162,"shield":60,"cloak":129,"accessory":233}
@@ -39,6 +42,30 @@ def project(row):
                 subtype=subtype(row, cat), legacySourceId=row["source_v3_id"],
                 qualityBase=row["quality_base"], fixed=row["fixed"])
 
+def apply_names(rows, overlay):
+    """Approved A2 remains the sole source for every field except display name."""
+    if overlay.get("schema") != "fixed-equipment-names-v1" or not isinstance(overlay.get("names"), dict):
+        raise ValueError("Invalid fixed equipment naming manifest")
+    names = overlay["names"]
+    ids = {row["id"] for row in rows}
+    if set(names) != ids:
+        raise ValueError(f"Names must cover every fixed model exactly: missing={sorted(ids-set(names))}, extra={sorted(set(names)-ids)}")
+    seen = {}
+    for row in rows:
+        name = names[row["id"]]
+        if (not isinstance(name, str) or not 2 <= len(name) <= 12 or name != name.strip()
+                or any(unicodedata.category(ch).startswith("C") for ch in name)
+                or re.search(r"[（(][12１２]手[）)]|[+＋][0-3０-３]$", name)):
+            raise ValueError(f"Invalid display name: {row['id']} {name!r}")
+        normalized = unicodedata.normalize("NFKC", name).casefold()
+        if normalized in seen:
+            raise ValueError(f"Duplicate display name {name}: {seen[normalized]} / {row['id']}")
+        seen[normalized] = row["id"]
+    # In particular, subtype() for accessories uses the original A2 names.
+    # Localized renaming must never reclassify a ring, bracelet, necklace, etc.
+    return [{**row, "name": names[row["id"]]} for row in rows]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -51,6 +78,7 @@ def main():
     rows = [project(row) for row in src["models"]]
     assert len(rows) == len({row["id"] for row in rows}) == 844
     assert len({row["series"] for row in rows}) == 100
+    rows = apply_names(rows, json.loads(NAMES.read_text(encoding="utf-8")))
     for category, n in COUNTS.items():
         group = [row for row in rows if row["category"] == category]
         assert len(group) == n

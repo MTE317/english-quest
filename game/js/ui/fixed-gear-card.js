@@ -10,13 +10,19 @@ const labels = {
 const signed = n => (n > 0 ? '+' : '') + Number(n.toFixed(2));
 const span = (cls, ...content) => el('span', { class:cls }, ...content);
 
-export const fixedDisplayName = name => name.replace('（1手）','（片手）').replace('（2手）','（両手）');
+export const fixedDisplayName = name => name.replace(/（[12]手）/g, '');
+// Handedness is a property of the equipment, not part of its proper name.
+export function fixedHandsLabel(g) {
+  if (g.slot !== 'weapon') return '';
+  const hands = (g.fixed ?? g.fixedTraits)?.hands;
+  return hands === 1 ? '片手' : hands === 2 ? '両手' : '';
+}
 export function fixedGearIcon(g) {
   return g.slot === 'weapon' ? weaponIcon(g.type, g.fixed.hands) : armorIcon(g.slot, g.type, g.type);
 }
 
 function gearType(g) {
-  if (g.slot === 'weapon') return g.fixed.dual_eligible ? '二刀流対応' : null;
+  if (g.slot === 'weapon') return [g.typeLabel, fixedHandsLabel(g), g.fixed.dual_eligible && '二刀流対応'].filter(Boolean).join('・');
   return g.category === 'armor' ? g.typeLabel + '・' + g.slotLabel : g.typeLabel;
 }
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { FIXED_EQUIPMENT_SCHEMA } from '../js/fixed-equipment.js';
 import { fixedGearView } from '../js/ui/fixed-equipment-bridge.js';
-import { fixedGearDetails } from '../js/ui/fixed-gear-card.js';
+import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../js/ui/fixed-gear-card.js';
 import { equipmentIconKey } from '../js/ui/equipment-icons.js';
 import { fixedGearDefinition } from '../js/fixed-equipment-combat.js';
 import { createLootIcons } from '../js/ui/victory-view.js';
@@ -37,6 +37,10 @@ test('全装備の品質別詳細は装備枠と同じアイコンを使い、�
     for(let q=0;q<4;q++){
       const item=gear(model.id,q);
       const panel=details(item);
+      if(model.slot==='weapon'){
+        assert.equal(fixedHandsLabel(fixedGearView(data,item)),model.fixed.hands===1?'片手':'両手');
+        assert.ok(panel.textContent.includes(model.fixed.hands===1?'片手':'両手'));
+      }
       const key=equipmentIconKey(fixedGearDefinition(data,item),data);
       assert.ok(key,model.id);
       assert.deepEqual(icons(panel),[key],model.id);
@@ -71,11 +75,16 @@ test('全装備の品質別詳細は装備枠と同じアイコンを使い、�
     return dialog;
   };
   const first=inspect(buttons[0]);
-  assert.match(first.textContent,/扇（片手）.*武器威力39魔法・回復補助26.*無属性.*行動速度\+10%/);
+  assert.ok(first.textContent.includes(fixedDisplayName(fixedGearView(data,fan).name)));
+  assert.match(first.textContent,/片手.*武器威力39魔法・回復補助26.*無属性.*行動速度\+10%/);
+  assert.match(buttons[0].textContent,/片手/);
+  assert.match(buttons[0].attrs['aria-label'],/片手/);
   assert.deepEqual(icons(first),['fan']);
   first.close();
   const second=inspect(buttons[1]);
-  assert.match(second.textContent,/護符.*最大MP10/);
+  assert.ok(second.textContent.includes(fixedGearView(data,charm).name));
+  assert.match(second.textContent,/最大MP10/);
+  assert.doesNotMatch(second.textContent,/片手|両手/);
   assert.deepEqual(icons(second),['accessory']);
   second.close();
   assert.deepEqual(icons(loot),['fan','accessory']);
@@ -99,5 +108,5 @@ test('全装備の品質別詳細は装備枠と同じアイコンを使い、�
   const guide=inspect(tiles(catalog)[0]);
   assert.match(guide.textContent,/品質\+0\+1\+2\+3武器威力32394552/);
   guide.close();
-  assert.doesNotMatch(catalog.textContent,/魔力の護符/);
+  assert.ok(!catalog.textContent.includes(fixedGearView(data,charm).name));
 });

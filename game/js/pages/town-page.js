@@ -1,6 +1,6 @@
 import { fixedLootCatalogView } from '../ui/fixed-loot-view.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedCatalogView, magicStoneView, confirmStoneOperation, fixedDisposalView } from '../ui/new-equipment-view.js?v=ally-grades-1';
+import { fixedCatalogView, magicStoneView, confirmStoneOperation, fixedDisposalView } from '../ui/new-equipment-view.js?v=equipment-names-1';
 import { blockedSaveMessage } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
@@ -16,7 +16,7 @@ import { normalizeSessionGame } from '../game-state.js?v=fixed-release-1';
 import { seededRng } from '../dungeon.js?v=perf-step8-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, skillWeaponBlock } from '../growth.js?v=perf-step8-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=ally-grades-1';
+import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=equipment-names-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=material-detail-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=equipment-ui4-1';
