@@ -31,7 +31,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8770';
       await btn('ダンジョン').click();assert.equal(await list.getByRole('button').count(),1);
       await full.check();assert.ok(await list.getByRole('button').count()>1);
       await overflow();assert.deepEqual(await page.evaluate(()=>Object.entries(localStorage)),[]);
-      // Current game remains on its old economy. Search must not mutate the save.
+      // Actual fixed catalog: filters and undiscovered entries must not mutate the save.
       await page.goto(base+'/game/index.html');
       await page.getByRole('link',{name:/パーティーを作る/}).click();
       await btn('この6人で冒険をはじめる').click();
@@ -39,10 +39,16 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8770';
       await page.goto(base+'/game/index.html?facility=guild&tab=catalog');
       await btn('装備図鑑').click();
       const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('englishQuest.save.v5')).game);
-      for(const [tab,label] of [['装備図鑑','装備図鑑の名前検索'],['エンチャント図鑑','エンチャント図鑑の名前検索'],['素材図鑑','素材図鑑の名前検索'],['モンスター図鑑','モンスター図鑑の名前検索']]){
+      const equipmentStar=page.getByLabel('装備の★');await equipmentStar.waitFor();
+      await equipmentStar.selectOption('2');await page.getByText(/0 \/ [0-9]+ 入手済み/).waitFor();await overflow();
+      await btn('魔石図鑑').click();const magic=page.getByRole('region',{name:'魔石図鑑',exact:true});
+      const magicSearch=magic.getByLabel('魔石検索');await magicSearch.fill('存在しない名前');await magicSearch.press('Tab');await magic.getByText('0件',{exact:true}).waitFor();
+      await magic.getByLabel('魔石検索').fill('');await magic.getByLabel('魔石検索').press('Tab');await magic.locator('details').first().waitFor();await overflow();
+      for(const [tab,label] of [['素材図鑑','素材図鑑の名前検索'],['モンスター図鑑','モンスター図鑑の名前検索']]){
         await btn(tab).click();const search=page.getByLabel(label);await search.waitFor();
         await search.fill('存在しない名前');await btn('検索を解除').click();assert.equal(await search.inputValue(),'');await overflow();
       }
+      assert.equal(await btn('エンチャント図鑑').count(),0);
       await btn('戦利品図鑑').click();await page.getByText('購入済みのダンジョン情報がありません',{exact:false}).waitFor();
       await page.locator('#guild-tab-habitat').click();
       const dungeonSearch=page.getByLabel('ダンジョン情報の名前検索');

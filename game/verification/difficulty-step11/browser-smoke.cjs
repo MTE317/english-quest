@@ -40,13 +40,16 @@ const key = 'englishQuest.save.v5';
         const { game } = await state();
         assert.equal(game.gold, 10000);
         assert.equal(game.party.length, 6);
-        for (const member of game.party) {
+        const hands=await page.evaluate(async ids=>{const {loadGameData}=await import('/game/js/gamedata.js?v=fixed-release-1');const d=await loadGameData({fixedEquipmentPublicRelease:true});return ids.map(id=>d.fixedEquipmentCatalog.get(id).fixed.hands);},game.party.map(m=>m.equip.weapon.id));
+        assert.ok(game.fixedEquipmentSchema);
+        for (const [i,member] of game.party.entries()) {
           const { weapon, body, offhand } = member.equip;
           assert.equal(member.ap, 20);
           assert.ok(weapon && body);
-          const twoHanded = weapon.id === 'tome_t2';
-          assert.equal(offhand?.id, twoHanded ? undefined : 'shield_t1');
+          const twoHanded = hands[i]===2;
+          assert.equal(offhand?.id, twoHanded ? undefined : 'shield_s1');
           assert.equal(Object.values(member.equip).filter(Boolean).length, twoHanded ? 2 : 3);
+          assert.ok(Object.values(member.equip).filter(Boolean).every(g=>g.quality===0&&g.equipmentSchema===game.fixedEquipmentSchema));
         }
         await overflow();
       });
@@ -115,10 +118,11 @@ const key = 'englishQuest.save.v5';
       });
       await check('workshop-no-gear-crafting', async () => {
         await go('index.html?facility=workshop');
-        await button('装備強化').waitFor();
-        assert.equal(await button('制作').count(), 0);
+        await page.getByRole('heading',{name:'魔石制作・装着',exact:true}).waitFor();
+        await page.getByRole('heading',{name:'武器分解',exact:true}).waitFor();
+        assert.equal(await button('装備強化').count(),0);
         assert.equal(await button('エンチャント').count(),0);
-        await button('分解').click();
+        assert.equal(await button('制作').count(),0);
         await overflow();
       });
       await check('temple-and-party', async () => {
