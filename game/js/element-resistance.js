@@ -1,8 +1,8 @@
 // 通常時の属性耐性。戦闘と同じ属性ダメージ補正を表示する。
 import { allyElementMultiplier } from './battle.js?v=perf-step8-1';
 
-import { allyResistanceGrade as elementResistanceGrade } from './ally-resistance.js';
-export { ALLY_RESISTANCE as ELEMENT_RESISTANCE } from './ally-resistance.js';
+import { allyResistanceGrade as elementResistanceGrade } from './ally-resistance.js?v=ally-symbols-2';
+export { ALLY_RESISTANCE as ELEMENT_RESISTANCE } from './ally-resistance.js?v=ally-symbols-2';
 export { elementResistanceGrade };
 
 export function allyElementResistances(data, game, index) {

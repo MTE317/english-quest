@@ -1,6 +1,6 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { allyStatusSusceptibilities } from '../status-susceptibility.js?v=ally-grades-1';
-import { resistanceGrid, resistanceLegend } from './ally-resistance.js?v=ally-symbols-1';
+import { allyStatusSusceptibilities } from '../status-susceptibility.js?v=ally-symbols-2';
+import { resistanceGrid, resistanceLegend } from './ally-resistance.js?v=ally-symbols-2';
 
 export function statusSusceptibilityPanel(data, game, index) {
   const rows = allyStatusSusceptibilities(data, game, index);
