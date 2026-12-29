@@ -1,0 +1,10 @@
+mode,star,job,profile,locked,pressure,variant,legalJobAt,eligibleSkills,skillSlots,lostSkills,gearChanges,loadoutChanges,weightUtil,stoneUtil,elapsed,elapsedCpu,score,wideScore,exactScore,scoreRatio,exactRatio
+both,1,warrior,standard,0,True,old,True,3,3,0,8,0,0.762,0.0,597.285183,,,139.01617914178865,,,
+both,1,warrior,standard,0,True,new,True,3,3,0,8,1,0.619,1.0,801.2724330000001,,139.01617914178865,139.01617914178865,,1.0,
+both,1,warrior,standard,0,True,wide,True,3,3,0,8,1,0.619,1.0,1079.0936310000016,,139.01617914178865,139.01617914178865,,1.0,
+both,6,warrior,standard,0,True,old,True,7,7,0,8,0,0.571,0.0,344.27491900000314,,,804.7230007101061,,,
+both,6,warrior,standard,0,True,new,True,7,7,0,8,1,0.619,1.0,736.0760870000013,,804.7230007101061,804.7230007101061,,1.0,
+both,6,warrior,standard,0,True,wide,True,7,7,0,8,1,0.619,1.0,1317.7409379999954,,804.7230007101061,804.7230007101061,,1.0,
+both,12,warrior,standard,0,True,old,True,7,7,0,5,0,0.714,0.0,307.1174630000023,,,1752.4399157093883,,,
+both,12,warrior,standard,0,True,new,True,7,7,0,6,1,0.524,0.75,471.98450500000035,,1752.4399157093883,1752.4399157093883,,1.0,
+both,12,warrior,standard,0,True,wide,True,7,7,0,6,1,0.524,0.75,445.1861499999941,,1752.4399157093883,1752.4399157093883,,1.0,

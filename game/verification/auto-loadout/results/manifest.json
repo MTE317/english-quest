@@ -1,0 +1,38 @@
+{
+  "base": "6ec9204a6fbbe004a0498bd195995d2203d71d43",
+  "finalRecommendationCodeSHA256": {
+    "auto-loadout.js": "68760d6ff1494406d62725ba60c2ea43fdb947f14fab8d5f2b8266300bb4f380",
+    "recommendation-evaluator.js": "a02159eac77c37ff9cf136dd66d195d8060f6ba0fb84fd266bb11a1b60a21814",
+    "recommendation-roles.js": "5a147dbafb787e2d0a321a89273c5747bec2f667b712ce6dde395bfa15b2a522",
+    "character.js": "bb9f214d1edf200b7596bb590893f6170d399f9348139a73dd1987b6b80e5772"
+  },
+  "node": "v24.24.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpuCount": 9,
+  "seedSalt": 11004,
+  "pressureSalt": 22111,
+  "notes": [
+    "Native battle engine at base; recommendation code only frozen from final candidate.",
+    "Synthetic fixtures, no natural-progression claims.",
+    "Final stage pressure and additional load/CPU runs may be subset of planned combination.",
+    "Wall-clock includes parallel CPU contention; process CPU time additionally recorded in dedicated load probes."
+  ],
+  "candidateBCodeSHA256": {
+    "auto-loadout.js": "dd784b8c5fa0696cecc505b06aaaf8cf7448d35f54f650fbb085a29dd5a2f5f2",
+    "recommendation-evaluator.js": "a02159eac77c37ff9cf136dd66d195d8060f6ba0fb84fd266bb11a1b60a21814",
+    "recommendation-roles.js": "5a147dbafb787e2d0a321a89273c5747bec2f667b712ce6dde395bfa15b2a522",
+    "character.js": "bb9f214d1edf200b7596bb590893f6170d399f9348139a73dd1987b6b80e5772"
+  },
+  "savedCounts": {
+    "all": 1800,
+    "battle": 711,
+    "pressure": 48,
+    "load": 144,
+    "exact": 3,
+    "cpu": 24,
+    "B-pressure": 16,
+    "B-cpu": 24,
+    "B-attached": 72,
+    "B-all": 600
+  }
+}

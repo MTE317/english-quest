@@ -116,13 +116,63 @@ const key = 'englishQuest.save.v5';
         assert.equal(after.items.potion, (before.items.potion ?? 0) + 1);
         assert.equal(await modal.count(), 0);
       });
-      await check('workshop-no-gear-crafting', async () => {
+      await check('workshop-no-gear-crafting-or-dismantling', async () => {
         await go('index.html?facility=workshop');
         await page.getByRole('heading',{name:'魔石制作・装着',exact:true}).waitFor();
-        await page.getByRole('heading',{name:'武器分解',exact:true}).waitFor();
+        // #995 retired dismantling. Do not resurrect a paid/material-yield
+        // gear operation just to satisfy this older browser check.
+        assert.equal(await page.getByRole('heading',{name:'武器分解',exact:true}).count(),0);
+        assert.equal(await button(/分解/,false).count(),0);
         assert.equal(await button('装備強化').count(),0);
         assert.equal(await button('エンチャント').count(),0);
         assert.equal(await button('制作').count(),0);
+        await overflow();
+      });
+      await check('fixed-gear-sale-cancel-confirm-and-ownership', async () => {
+        // Isolated earned-item transaction fixture; not natural acquisition.
+        const fixture=await page.evaluate(async()=>{
+          const {loadGameData}=await import('/game/js/gamedata.js?v=fixed-release-1');
+          const {GameSession}=await import('/game/js/save.js?v=step9-debug-cleanup-1');
+          const {makeFixedEquipmentGear}=await import('/game/js/fixed-equipment.js');
+          const {sellPrice}=await import('/game/js/town.js');
+          const data=await loadGameData({fixedEquipmentPublicRelease:true});
+          const session=new GameSession();
+          return session.transactTown(game=>{
+            const model=game.party[0].equip.weapon.id;
+            const sale=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,model,3);
+            const protectedGear=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,model,0);
+            protectedGear.locked=true;
+            game.storage.gear.push(sale,protectedGear);
+            return {saleUid:sale.uid,protectedUid:protectedGear.uid,price:sellPrice(data,sale)};
+          });
+        });
+        await go('index.html?facility=items&tab=sell');
+        await page.getByRole('heading',{name:'装備売却',exact:true}).waitFor();
+        const before=(await state()).game;
+        const target=page.locator('.fg-tile').filter({hasText:' +3'}).first();
+        await target.click();
+        const detail=page.locator('dialog.fg-dialog[open]');
+        await detail.waitFor();
+        assert.match(await detail.innerText(),new RegExp('売却額：\\s*'+fixture.price+' G'));
+        page.once('dialog',d=>d.dismiss());
+        await detail.getByRole('button',{name:'売却',exact:true}).click();
+        // Cancellation leaves the item and every resource untouched.
+        assert.deepEqual((await state()).game,before);
+        await detail.getByRole('button',{name:'閉じる',exact:true}).click();
+        await target.click();
+        page.once('dialog',d=>d.accept());
+        await detail.getByRole('button',{name:'売却',exact:true}).click();
+        await page.waitForFunction(([k,uid])=>!JSON.parse(localStorage.getItem(k)).game.storage.gear.some(g=>g.uid===uid),[key,fixture.saleUid]);
+        const after=(await state()).game;
+        assert.equal(after.gold,before.gold+fixture.price);
+        assert.deepEqual(after.storage.materials,before.storage.materials);
+        assert.deepEqual(after.party.map(m=>m.equip),before.party.map(m=>m.equip));
+        assert.deepEqual(after.storage.gear,before.storage.gear.filter(g=>g.uid!==fixture.saleUid));
+        assert.equal(after.storage.gear.find(g=>g.uid===fixture.protectedUid).locked,true);
+        await page.reload();
+        await page.getByRole('heading',{name:'装備売却',exact:true}).waitFor();
+        assert.deepEqual((await state()).game.storage.gear,after.storage.gear);
+        assert.equal((await state()).game.gold,after.gold);
         await overflow();
       });
       await check('temple-and-party', async () => {
