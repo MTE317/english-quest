@@ -84,3 +84,7 @@ export function magicStoneCapacity(star) {
   if (!Number.isInteger(star)||star<1||star>12) throw new Error('進行★が不正です。');
   return star>=9?4:star>=5?3:2;
 }
+
+/** Public lazy entry point for the future combat dispatcher. Do not add the
+ * 850-row table to the town/boot path before a consumer asks for it. */
+export const loadMagicStoneSkillGuards = () => import('./magic-stone-skill-guards.js');
