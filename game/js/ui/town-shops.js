@@ -164,7 +164,7 @@ function sellingCatalog(data, game, act, state) {
   }
   return {
     id: 'sell', label: '売る', get entries() { return getEntries(); },
-    extra: () => fixedEquipmentRun(game)?fixedDisposalView(data,game,state.fixedSale??={},act,'sell'):bulkSellingPanel(data, game, state, act),
+    extra: () => fixedEquipmentRun(game)?fixedDisposalView(data,game,state.fixedSale??={},act):bulkSellingPanel(data, game, state, act),
     categories: [...gearCategories, { id: 'materials', label: '素材' }, { id: 'items', label: '道具' }],
     priceLabel: '売却単価', empty: '売却できる装備・素材・道具がありません。',
   };

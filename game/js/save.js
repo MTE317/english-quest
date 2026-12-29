@@ -274,7 +274,7 @@ export class GameSession {
   }
 
   /** 町の取引だけを仮コピーで処理し、保存できた場合にだけ画面の状態を確定。 */
-  transactTown(fn, capability) {
+  transactTown(fn, capability, validationContext) {
     this.#need();
     if (this.inDungeon) throw new Error('遠征中は町で取引できません。');
     if (this.readOnly) throw new Error('このセーブは読み取り専用です。');
@@ -284,7 +284,7 @@ export class GameSession {
     check();
     const pending = { ...this.state, game: clone(this.game) };
     const result = fn(pending.game);
-    if (capability !== MAGIC_STONE_TOWN_TX) assertOrdinaryMagicStoneMutation(this.game,pending.game);
+    if (capability !== MAGIC_STONE_TOWN_TX) assertOrdinaryMagicStoneMutation(this.game,pending.game,validationContext);
     pending.savedAt = this.now();
     check();
     if (!this.store.write(pending)) {

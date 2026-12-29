@@ -163,3 +163,26 @@ export function fixedRecommendationBonus(member,st,loadout) {
     + mana*(s.end_round_mp_flat??0)
     + guard*baseline*(s.lethal_survival_hp?0.1:0),0);
 }
+
+// Set skills, not merely job identity, determine the marginal role weights.
+// Repeated similar skills are a bounded signal; ultimate-only evidence is weak.
+export function rolePriorities(job,skills) {
+  const weights=[...roles[JOB_ROLES[job]??'fighter']];
+  const categories=new Set();
+  for(const s of skills) {
+    if(s.kind==='passive'||s.isFinal)continue;
+    if(attackKinds.has(s.kind))categories.add('attack');
+    if(['heal','heal_all','revive'].includes(s.kind)||s.effect?.rules?.heal_frac)categories.add('heal');
+    if(s.effect?.rules?.shield||s.effect?.shield||s.effect?.rules?.guard||s.effect?.rules?.cover||s.effect?.rules?.taunt||s.effect?.rules?.arcana_barrier||s.effect?.rules?.discipline_party_barrier)categories.add('guard');
+    if(s.effect?.st?.[0]||s.kind==='debuff')categories.add('control');
+    if(s.kind==='party_buff'||s.kind==='buff')categories.add('support');
+    if(s.mp>0)categories.add('mana');
+  }
+  if(categories.has('attack'))weights[0]=Math.max(weights[0],.7);
+  if(categories.has('heal'))weights[1]=Math.max(weights[1],.8);
+  if(categories.has('guard'))weights[2]=Math.max(weights[2],.7);
+  if(categories.has('control'))weights[5]=Math.max(weights[5],.7);
+  if(categories.has('support'))weights[3]=Math.max(weights[3],.75);
+  if(categories.has('mana'))weights[4]=Math.max(weights[4],.14);
+  return weights;
+}

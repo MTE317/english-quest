@@ -1,3 +1,7 @@
+import { autoLoadoutControls } from '../ui/auto-loadout-controls.js?v=auto-loadout-1';
+import { recommendAutoLoadout } from '../auto-loadout.js?v=auto-loadout-1';
+import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommendation-transaction.js?v=auto-loadout-1';
+import { equippedMagicStones } from '../magic-stone-state.js';
 import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=ally-grades-1';
 import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed-gear-card.js?v=equipment-names-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
@@ -11,7 +15,7 @@ import { learningView } from '../ui/skill-learning-view.js?v=perf-step8-1';
 import { learningState } from '../skill-learning.js?v=perf-step8-1';
 import { openSkillDetails } from '../ui/skill-details.js?v=perf-step8-1';
 import { loadoutView } from '../ui/skill-loadout-view.js?v=perf-step8-1';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=equipment-names-1';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=equipment-names-auto-loadout-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=perf-step8-1';
@@ -33,8 +37,8 @@ import {
 import {
   availableJobs, effectiveSkill, skillWeaponBlock,
 } from '../growth.js?v=perf-step8-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=ally-symbols-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ally-symbols-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=ally-symbols-2';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ally-symbols-2';
 import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 
@@ -58,6 +62,7 @@ const learningStates = new Map();
 const storageSelection = {};
 const equipmentSelection = new Map();
 let requestedRecommendationStar;
+let requestedRecommendationMode = 'equipment';
 const partyNavigation = document.getElementById('party-navigation');
 let partyTab = new URLSearchParams(location.search).get('tab') === 'storage' ? 'storage' : 'members';
 
@@ -402,6 +407,33 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
     recommendationError.textContent = '';
     const focusAfter = () => view.querySelector('[data-recommend-equipment]');
     try {
+      if(m.equipmentSchema==='fixed-equipment-v1') {
+        // All preview operations are pure and use the latest saved lock choices.
+        const beforeGame=session.game, before=structuredClone(beforeGame.party[index]);
+        const mode=requestedRecommendationMode;
+        const result=recommendAutoLoadout(data,beforeGame,before,{mode,targetStar,prioritizeJobSkills});
+        const equipment=Object.fromEntries(SLOTS.map(slot=>[slot,result.equip[slot]?.uid??null]));
+        const stoneUids=Array.from({length:4},(_,i)=>result.stones.find(stone=>stone.ownerMemberId===before.id&&stone.slotIndex===i)?.uid??null);
+        const gearChanged=SLOTS.some(slot=>equipment[slot] !== (before.equip[slot]?.uid??null));
+        const previousStones=equippedMagicStones(beforeGame,before.id);
+        const stonesChanged=stoneUids.some((uid,i)=>uid !== (previousStones.find(stone=>stone.slotIndex===i)?.uid??null));
+        if(!gearChanged&&!stonesChanged) {
+          recommendationError.textContent='条件に合う改善候補がないため、現在の装備・魔石を維持します。';
+          return;
+        }
+        const preview=previewRecommendedLoadout(data,beforeGame,{memberId:before.id,equipment,stoneUids,mode});
+        const candidate=preview.draft.party[index];
+        const priorReasons=new Map(skillStatuses(structuredClone(before)).map(({skill,reason})=>[skill.id,reason]));
+        const statuses=skillStatuses(structuredClone(candidate));
+        const changedSkills=statuses.filter(({skill,reason})=>priorReasons.has(skill.id)&&Boolean(priorReasons.get(skill.id))!==Boolean(reason));
+        const skillChecks=statuses.map(({skill,reason})=>({name:skill.name,before:priorReasons.get(skill.id)||'使用可能',after:reason||'使用可能'}));
+        const enabled=changedSkills.filter(({reason})=>!reason).map(({skill})=>skill.name);
+        const blocked=changedSkills.filter(({reason})=>reason).map(({skill,reason})=>skill.name+'（'+reason+'）');
+        openRecommendedEquipmentDialog({data,game:beforeGame,afterGame:preview.draft,before,after:candidate,enabled,blocked,source,focusAfter,targetStar,mode,skillChecks,
+          onApply:()=>commitRecommendedLoadout(session,data,preview),
+          onApplied:()=>showMember(index,'equipment',null,{scroll:false})});
+        return;
+      }
       const before = structuredClone(m);
       if (weighted) {
         const after = structuredClone(session.game);
@@ -463,6 +495,9 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         el('option', { value: '', selected: targetStar == null }, 'Lvから推定'),
         Array.from({length:12},(_,i)=>el('option',{value:String(i+1), selected:targetStar===i+1},
           '★'+(i+1)+(lastTargetStar===i+1?'（前回の行先）':''))))) : null,
+    fixedEquipmentRun(session.game)?autoLoadoutControls({data,session,memberId:m.id,mode:requestedRecommendationMode,
+      disabled:session.inDungeon||session.readOnly,onMode:mode=>{requestedRecommendationMode=mode;},
+      onError:message=>{recommendationError.textContent=message;}}):null,
     blockedJobSkills.length ? el('p', { class: 'equipment-warning small' },
       `現在の装備で使えない現職の技能：${blockedJobSkills.map(({ skill, reason }) => `${skill.name}（${reason}）`).join('、')}`) : null,
     offWeapon.length ? el('p', { class: 'small' },

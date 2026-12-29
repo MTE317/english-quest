@@ -1,0 +1,2 @@
+mode,profile,locked,variant,n,mean,p50,p90,max,targetMs,within,lostSkillTotal,scoreMeanRatio
+both,standard,0,new,600,200.036,193.897,275.135,752.2495900000001,1000,600,0,

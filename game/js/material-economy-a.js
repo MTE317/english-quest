@@ -1,3 +1,4 @@
+import { rollCatalysts } from './fixed-equipment-economy.js';
 import { magicImprintId, magicCoreId, rollMagicUniqueMaterials } from './magic-stone-economy.js';
 import { fixedVictoryRole, rollFixedControlMaterials, rollFixedClearExploration, fixedExplorationId, fixedQualityMaterialId } from './fixed-equipment-acquisition.js';
 import { MATERIAL_A_SITES as sites, MATERIAL_A_JEWELS as jewels, MATERIAL_A_CONFIG as C } from './material-economy-a-data.js';
@@ -37,6 +38,7 @@ export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=nu
   if(fixedEquipment){
     for(const [id,count] of Object.entries(rollFixedControlMaterials(star,fixedVictoryRole(enemies.map(e=>e.role)),rng,{rareCrystal:rare?.reward==='crystal'})))add(out,id,count);
     for(const [id,count] of Object.entries(rollMagicUniqueMaterials(star,enemies,rng)))add(out,id,count);
+    for(const [id,count] of Object.entries(rollCatalysts(enemies,rng)))add(out,id,count);
   }
   return out;
 }

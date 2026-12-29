@@ -1,0 +1,109 @@
+{
+  "recommendationPairs": {
+    "n": 24,
+    "speedA": 1176.1827,
+    "speedB": 676.3257,
+    "cpuA": 1128.8763,
+    "cpuB": 635.6234,
+    "meanScoreBoverA": 1.0,
+    "minScoreBoverA": 1.0,
+    "newLostSkills": 0
+  },
+  "recommendationByMode": {
+    "both/large/0": {
+      "n": 3,
+      "speedA": 1430.1152,
+      "speedB": 696.0101,
+      "cpuA": 1620.6843,
+      "cpuB": 711.307,
+      "meanScoreBoverA": 1.0,
+      "minScoreBoverA": 1.0,
+      "newLostSkills": 0
+    },
+    "both/large/1": {
+      "n": 3,
+      "speedA": 863.5641,
+      "speedB": 683.5594,
+      "cpuA": 954.0533,
+      "cpuB": 714.8947,
+      "meanScoreBoverA": 1.0,
+      "minScoreBoverA": 1.0,
+      "newLostSkills": 0
+    },
+    "both/rich/0": {
+      "n": 3,
+      "speedA": 1440.0263,
+      "speedB": 1140.4391,
+      "cpuA": 1699.445,
+      "cpuB": 1053.1563,
+      "meanScoreBoverA": 1.0,
+      "minScoreBoverA": 1.0,
+      "newLostSkills": 0
+    },
+    "both/rich/1": {
+      "n": 3,
+      "speedA": 783.5289,
+      "speedB": 539.6338,
+      "cpuA": 890.4187,
+      "cpuB": 502.9417,
+      "meanScoreBoverA": 1.0,
+      "minScoreBoverA": 1.0,
+      "newLostSkills": 0
+    },
+    "equipment/large/0": {
+      "n": 3,
+      "speedA": 1563.405,
+      "speedB": 692.7318,
+      "cpuA": 1215.2177,
+      "cpuB": 589.651,
+      "meanScoreBoverA": 1.0,
+      "minScoreBoverA": 1.0,
+      "newLostSkills": 0
+    },
+    "equipment/large/1": {
+      "n": 3,
+      "speedA": 1143.8579,
+      "speedB": 538.0647,
+      "cpuA": 902.2047,
+      "cpuB": 458.294,
+      "meanScoreBoverA": 1.0,
+      "minScoreBoverA": 1.0,
+      "newLostSkills": 0
+    },
+    "equipment/rich/0": {
+      "n": 3,
+      "speedA": 1302.862,
+      "speedB": 684.3531,
+      "cpuA": 1017.5107,
+      "cpuB": 635.2633,
+      "meanScoreBoverA": 1.0,
+      "minScoreBoverA": 1.0,
+      "newLostSkills": 0
+    },
+    "equipment/rich/1": {
+      "n": 3,
+      "speedA": 882.1021,
+      "speedB": 435.8137,
+      "cpuA": 731.4763,
+      "cpuB": 419.4793,
+      "meanScoreBoverA": 1.0,
+      "minScoreBoverA": 1.0,
+      "newLostSkills": 0
+    }
+  },
+  "battle": {
+    "n": 0,
+    "winsA": 0,
+    "winsB": 0,
+    "onlyA": 0,
+    "onlyB": 0,
+    "questionsA": null,
+    "questionsB": null,
+    "incomingA": null,
+    "incomingB": null,
+    "mpA": null,
+    "mpB": null
+  },
+  "unmatchedA": 0,
+  "unmatchedB": 0
+}

@@ -37,16 +37,16 @@ test('same accessory series cannot be equipped twice, even across alternative qu
  assert.equal(new Set(acc).size,acc.length);assert.deepEqual(allUIDs(g),before);
  assert.doesNotThrow(()=>normalizeGame(data,structuredClone(g)));
 });
-test('recommendation leaves main weapon untouched when a dedicated magic stone requires explicit confirmation',()=>{
+test('recommendation allows same-group upgrade and retains dedicated magic stone',()=>{
  const g=fresh(),m=g.party[0],old=m.equip.weapon;
  const group=magicStoneCatalog.weaponGroup(gearDef(data,old).kind);
  const item=magicStoneCatalog.listItems().find(x=>x.group===group);
  g.magicStoneV1={...emptyMagicStoneState(),nextUid:2,instances:[{uid:'ms:1',itemId:item.itemId,ownerMemberId:m.id,slotIndex:0}]};
- grant(g,old.id,3);
+ const better=grant(g,old.id,3);
  const before=structuredClone(g);
  equipRecommended(data,g,m);
- assert.equal(m.equip.weapon.uid,old.uid);
- assert.doesNotThrow(()=>assertOrdinaryMagicStoneMutation(before,g));
+ assert.equal(m.equip.weapon.uid,better.uid);
+ assert.doesNotThrow(()=>assertOrdinaryMagicStoneMutation(before,g,{weaponGroup:member=>member.equip.weapon?magicStoneCatalog.weaponGroup(gearDef(data,member.equip.weapon).kind):null}));
 });
 test('all 50 jobs can evaluate legal fixed equipment with real stats and preserve UID ownership',()=>{
  for(const job of data.jobs) {

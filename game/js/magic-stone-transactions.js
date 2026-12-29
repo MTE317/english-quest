@@ -1,6 +1,6 @@
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import { assertMagicStoneState, readMagicStoneState, emptyMagicStoneState, equippedMagicStones,
-  validateMagicStoneLoadout, incompatibleMagicStoneUids, validRequestId } from './magic-stone-state.js';
+  validateMagicStoneLoadout, incompatibleMagicStoneUids, validRequestId, clearMagicStoneLock } from './magic-stone-state.js';
 const fail = message => { throw new Error(message); };
 const safe = n => Number.isSafeInteger(n);
 const record = v => v!==null && typeof v==='object' && !Array.isArray(v);
@@ -78,7 +78,7 @@ function validateMember(game,m,context) {
   return validateMagicStoneLoadout(equippedMagicStones(game,m.id),
     {star:context.star,group:context.weaponGroup(m),knownRaces:context.knownRaces});
 }
-function release(s) {s.ownerMemberId=null;s.slotIndex=null;}
+function release(game,s) {clearMagicStoneLock(game,s.ownerMemberId,s.uid);s.ownerMemberId=null;s.slotIndex=null;}
 function checkConfirmation(uids,confirmed) {
   if(!Array.isArray(confirmed)||confirmed.some(uid=>typeof uid!=='string')||
      new Set(confirmed).size!==confirmed.length||!same([...confirmed].sort(),uids))
@@ -89,6 +89,7 @@ const FIELDS={
   unequip:['uid'],transfer:['uid','from','to','slotIndex'],
   swapWeapon:['memberId','weaponUid','confirmedReturnUids'],
   changeJob:['memberId','jobId','materials','confirmedReturnUids'],
+  replaceLoadout:['memberId','stoneUids'],
 };
 function payload(cmd) {
   if(!record(cmd)||!Object.hasOwn(FIELDS,cmd.type)||!validRequestId(cmd.requestId)||
@@ -154,6 +155,7 @@ export function planMagicStoneCommand(game,context,cmd) {
     if(cmd.type==='equip'&&item.ownerMemberId!==null)fail('魔石はすでに装着されています。');
     if(cmd.type==='transfer'&&(typeof cmd.from!=='string'||item.ownerMemberId!==cmd.from||cmd.from===cmd.to))
       fail('魔石の移動元が不正です。');
+    if(cmd.type==='transfer')clearMagicStoneLock(draft,item.ownerMemberId,item.uid);
     item.ownerMemberId=target.id;item.slotIndex=cmd.slotIndex;
     validateMember(draft,target,context);
     result={...result,uid:item.uid,memberId:target.id,slotIndex:cmd.slotIndex};
@@ -161,12 +163,39 @@ export function planMagicStoneCommand(game,context,cmd) {
     const item=instance(s,cmd.uid);
     if(item.ownerMemberId===null)fail('魔石は装着されていません。');
     // Quarantined or no-longer-eligible stones can always be returned safely.
-    release(item);result={...result,uid:item.uid};
+    release(draft,item);result={...result,uid:item.uid};
+  } else if(cmd.type==='replaceLoadout') {
+    const m=member(draft,cmd.memberId),ids=cmd.stoneUids;
+    if(!Array.isArray(ids)||ids.length!==4||ids.some(uid=>uid!==null&&typeof uid!=='string'))
+      fail('魔石の枠が不正です。');
+    const selected=ids.filter(uid=>uid!==null);
+    if(new Set(selected).size!==selected.length)fail('魔石が重複しています。');
+    // A fixed UID must stay in its original slot. In-use stones belonging to
+    // other party members are never part of the automatic allocation pool.
+    for(const row of equippedMagicStones(draft,m.id)) {
+      if(m.magicStoneLocks?.includes(row.uid)&&ids[row.slotIndex]!==row.uid)
+        fail('固定した魔石は変更できません。');
+    }
+    for(const uid of selected) {
+      const row=instance(s,uid);
+      if(row.ownerMemberId!==null&&row.ownerMemberId!==m.id)
+        fail('他の仲間の装着魔石は変更できません。');
+    }
+    const released=[];
+    for(const row of equippedMagicStones(draft,m.id))if(!selected.includes(row.uid)) {
+      release(draft,row);released.push(row.uid);
+    }
+    for(const [slotIndex,uid] of ids.entries())if(uid!==null) {
+      const row=instance(s,uid);
+      row.ownerMemberId=m.id;row.slotIndex=slotIndex;
+    }
+    validateMember(draft,m,context);
+    result={...result,memberId:m.id,stoneUids:[...ids],returned:released.sort()};
   } else {
     const change=previewMagicStoneChange(game,context,cmd);
     checkConfirmation(change.returnUids,cmd.confirmedReturnUids);
     draft=change.draft;draft.magicStoneV1??=emptyMagicStoneState();s=draft.magicStoneV1;
-    for(const uid of change.returnUids)release(instance(s,uid));
+    for(const uid of change.returnUids)release(draft,instance(s,uid));
     validateMember(draft,member(draft,cmd.memberId),context);
     result={...result,memberId:cmd.memberId,returned:change.returnUids,group:change.group};
   }

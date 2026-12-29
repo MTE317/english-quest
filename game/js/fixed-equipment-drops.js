@@ -1,4 +1,3 @@
-// A3/A4 acquisition kernel for the fixed catalog.
 // Only the victory settlement adapter may call this after confirming a win.
 // No monster/material/gold/UID/inventory or adventure-payment mutations here.
 import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar } from './fixed-equipment.js?v=fixed-equipment-v1';
@@ -6,16 +5,20 @@ import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar } from './fixed-equipment
 export const FIXED_DROP_CATEGORIES=Object.freeze({weapon:40,armor:30,shield:5,cloak:10,accessory:15});
 export const FIXED_SITE_MULTIPLIERS=Object.freeze({weapon:2,armor:2,shield:4,cloak:3,accessory:3});
 export const FIXED_CATEGORY_MULTIPLIERS=Object.freeze({weapon:2,armor:2,shield:5,cloak:5,accessory:3});
-export const FIXED_PRECISE_MULTIPLIERS=Object.freeze({weapon:15,armor:7,shield:10,accessory:12});
-export const FIXED_ARMOR_PART_MULTIPLIER=12;
+export const FIXED_PRECISE_MULTIPLIERS=Object.freeze({weapon:20,armor:9,shield:12,accessory:12});
+export const FIXED_ARMOR_PART_MULTIPLIER=15;
 export const FIXED_UPPER_STAR_CHANCE=0.1;
-export const FIXED_QUANTITY_EXTRA_CHANCE=0.25;
+export const FIXED_QUANTITY_EXTRA_CHANCE=0.40;
+export const BASE_DROP_COUNT=Object.freeze({normal:1.25,strong:1.25,midboss:2,boss:3,bounty:4});
 const freezeRows=rows=>Object.freeze(Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,Object.freeze(v)])));
 export const FIXED_ROLE_QUALITY=freezeRows({
   normal:[.65,.25,.08,.02], strong:[.55,.30,.12,.03], midboss:[.35,.42,.18,.05],
   boss:[.20,.45,.28,.07], bounty:[.10,.40,.38,.12],
 });
-export const FIXED_QUALITY_MULTIPLIERS=Object.freeze([[1,1.10,1.40,1.80],[1,1.10,1.55,2.10],[1,1.15,1.70,2.50]].map(Object.freeze));
+export const FIXED_QUALITY_MULTIPLIERS=Object.freeze([1,1,2,3]);
+// Existing paid expeditions without a revision keep their original draws until return.
+const oldPrecision={weapon:15,armor:7,shield:10,accessory:12};
+const oldQuality=[[1,1.10,1.40,1.80],[1,1.10,1.55,2.10],[1,1.15,1.70,2.50]];
 const roles=new Set(Object.keys(FIXED_ROLE_QUALITY));
 const categories=new Set(Object.keys(FIXED_DROP_CATEGORIES));
 const isRole=role=>roles.has(role);
@@ -52,7 +55,7 @@ function validateFocus(catalog,star,focus) {
   if(!catalog.atStar(star).some(row=>matches(row,focus))) throw new Error('現★に絞り込み対象がありません');
   return {mode:focus.mode,category:focus.category,subtype:focus.subtype,slot:focus.slot};
 }
-function normalizeRows(catalog,rollStar,siteCategory,focus) {
+function normalizeRows(catalog,rollStar,siteCategory,focus,previous=false) {
   const rows=catalog.atStar(rollStar), groups=new Map(), distinct=new Map();
   for(const row of rows) {
     const group=groupOf(row), key=`${row.category}:${group}`;
@@ -68,7 +71,8 @@ function normalizeRows(catalog,rollStar,siteCategory,focus) {
     if(siteCategory===row.category) weight*=FIXED_SITE_MULTIPLIERS[row.category];
     if(effective&&matches(row,effective)) {
       weight*=effective.mode==='category'?FIXED_CATEGORY_MULTIPLIERS[row.category]
-        : effective.slot!==undefined?FIXED_ARMOR_PART_MULTIPLIER:FIXED_PRECISE_MULTIPLIERS[row.category];
+        : effective.slot!==undefined?(previous?12:FIXED_ARMOR_PART_MULTIPLIER)
+        : (previous?oldPrecision:FIXED_PRECISE_MULTIPLIERS)[row.category];
     }
     return {value:row.id,weight};
   });
@@ -86,27 +90,30 @@ export function fixedDropDistribution(catalog, expeditionStar, rollStar=expediti
   return normalizeRows(catalog,rollStar,siteCategory,permitted).map(({value,weight})=>({id:value,probability:weight}));
 }
 
-export function fixedQualityDistribution(star,role,boost=false) {
+export function fixedQualityDistribution(star,role,boost=false,previous=false) {
   validateEquipmentStar(star);requireRole(role);
   if(typeof boost!=='boolean') throw new TypeError('品質効果は真偽値です');
-  const weights=FIXED_ROLE_QUALITY[role].map((v,q)=>v*(boost?FIXED_QUALITY_MULTIPLIERS[Math.floor((star-1)/4)][q]:1));
+  const multipliers=previous?oldQuality[Math.floor((star-1)/4)]:FIXED_QUALITY_MULTIPLIERS;
+  const weights=FIXED_ROLE_QUALITY[role].map((v,q)=>v*(boost?multipliers[q]:1));
   const sum=weights.reduce((a,v)=>a+v,0);
   return weights.map(v=>v/sum);
 }
 
-/** Highest-priority battle role is passed from the future reward adapter.
+/** Highest-priority battle role is passed by victory settlement.
  * quantity/quality are already-paid snapshot options, not purchase APIs.
  * The function returns immutable-value descriptors; mint exactly once at settlement. */
-export function rollFixedEquipmentDrops(catalog,{star,role,siteCategory=null,focus=null,quantity=false,quality=false},rng=Math.random) {
+export function rollFixedEquipmentDrops(catalog,{star,role,siteCategory=null,focus=null,quantity=false,quality=false,previous=false},rng=Math.random) {
   requireCatalog(catalog);validateEquipmentStar(star);requireRole(role);
   if(typeof quantity!=='boolean'||typeof quality!=='boolean') throw new TypeError('ドロップ効果は真偽値です');
   if(siteCategory!==null&&!categories.has(siteCategory)) throw new Error('地点カテゴリが不正です');
   focus=validateFocus(catalog,star,focus);
-  const same=normalizeRows(catalog,star,siteCategory,focus);
-  const upper=star<12?normalizeRows(catalog,star+1,siteCategory,focus):null;
-  const qualityRows=fixedQualityDistribution(star,role,quality).map((weight,value)=>({weight,value}));
-  const count=role==='bounty'?6:role==='boss'?5:role==='midboss'?4:
-    selectWeighted([{value:2,weight:1},{value:3,weight:2},{value:4,weight:1}],rng);
+  const same=normalizeRows(catalog,star,siteCategory,focus,previous);
+  const upper=star<12?normalizeRows(catalog,star+1,siteCategory,focus,previous):null;
+  const qualityRows=fixedQualityDistribution(star,role,quality,previous).map((weight,value)=>({weight,value}));
+  const base=BASE_DROP_COUNT[role];
+  const count=previous
+    ? (Number.isInteger(base)?base+2:selectWeighted([{value:2,weight:1},{value:3,weight:2},{value:4,weight:1}],rng))
+    : (Number.isInteger(base)?base:1+Number(uniform(rng)>=2-base));
   const descriptors=[];
   function rollOne(){
     const next=upper!==null&&uniform(rng)<FIXED_UPPER_STAR_CHANCE;
@@ -115,7 +122,7 @@ export function rollFixedEquipmentDrops(catalog,{star,role,siteCategory=null,foc
   }
   for(let i=0;i<count;i++){
     rollOne();
-    if(quantity&&uniform(rng)<FIXED_QUANTITY_EXTRA_CHANCE) rollOne();
+    if(quantity&&uniform(rng)<(previous?0.25:FIXED_QUANTITY_EXTRA_CHANCE)) rollOne();
   }
   return descriptors;
 }

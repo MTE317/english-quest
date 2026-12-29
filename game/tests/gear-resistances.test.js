@@ -47,15 +47,15 @@ function passive(game,index,mod) {
   return db;
 }
 
-test('無印の範囲内の増減・取り外しを実際の装備後の能力と比較する',()=>{
+test('標準の範囲内の増減・取り外しを実際の装備後の能力と比較する',()=>{
   const {game,member,mint,preview}=setup();
   member.equip.cloak=mint('cloak_travel_s1');
   const result=preview('cloak','cloak_fire_s2');
   assert.equal(row(result,'fire').from.effect,'2%軽減');
   assert.equal(row(result,'fire').to.effect,'20%軽減');
-  assert.equal(row(result,'fire').to.symbol,'');
+  assert.equal(row(result,'fire').to.symbol,'-');
   assert.equal(row(result,'fire').to.rate,'×0.80');
-  assert.equal(row(result,'ice').to.symbol,'');
+  assert.equal(row(result,'ice').to.symbol,'-');
   assert.equal(row(result,'ice').to.rate,'×1.08');
   assert.equal(row(result,'fire').tone,'gain');
   assert.equal(row(result,'ice').to.effect,'8%増加');
@@ -93,7 +93,7 @@ test('支援者の行動可否・被ダメージ上限・装備上限で変化�
 test('毒耐性は基礎値込みで判定し、装備上限・完全ガードを区別する',()=>{
   const {game,member,mint,preview}=setup();
   const poison=row(preview('accessory1','acc_status_venom_s2'),'poison');
-  assert.equal(poison.from.symbol,'');
+  assert.equal(poison.from.symbol,'-');
   assert.equal(poison.to.symbol,'○');
   member.equip.cloak=mint('cloak_status_dot_s12');
   const cap=row(preview('accessory1','acc_status_venom_s12'),'poison');

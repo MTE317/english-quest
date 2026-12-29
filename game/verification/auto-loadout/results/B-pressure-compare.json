@@ -1,0 +1,39 @@
+{
+  "recommendationPairs": {
+    "n": 3,
+    "speedA": 669.7777,
+    "speedB": 211.7361,
+    "cpuA": null,
+    "cpuB": 259.1493,
+    "meanScoreBoverA": 1.0,
+    "minScoreBoverA": 1.0,
+    "newLostSkills": 0
+  },
+  "recommendationByMode": {
+    "both/standard/0": {
+      "n": 3,
+      "speedA": 669.7777,
+      "speedB": 211.7361,
+      "cpuA": null,
+      "cpuB": 259.1493,
+      "meanScoreBoverA": 1.0,
+      "minScoreBoverA": 1.0,
+      "newLostSkills": 0
+    }
+  },
+  "battle": {
+    "n": 13,
+    "winsA": 8,
+    "winsB": 8,
+    "onlyA": 0,
+    "onlyB": 0,
+    "questionsA": 62.6923,
+    "questionsB": 62.6923,
+    "incomingA": 10417.7692,
+    "incomingB": 10417.7692,
+    "mpA": 735.4615,
+    "mpB": 735.4615
+  },
+  "unmatchedA": 0,
+  "unmatchedB": 0
+}

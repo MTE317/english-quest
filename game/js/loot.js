@@ -316,7 +316,10 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     }
     if(stoneV3){
       // Survival is not a reward exclusion when petrification won the battle.
-      const defeated=enemies.filter(e=>!e.fled&&(e.hp==null||e.hp<=0||e.statuses?.petrify)).map(e=>({id:e.monsterId,role:dropRefreshRole(data,e)}));
+      const defeated=enemies.filter(e=>!e.fled&&(e.hp==null||e.hp<=0||e.statuses?.petrify)).map(e=>({
+        id:e.monsterId,role:dropRefreshRole(data,e),
+        types:fixed&&ruleSnapshot.fixedEquipmentDropSite?.revision===2?data.monsters.get(e.monsterId)?.types:undefined,
+      }));
       const rare=special?{id:special.monsterId,reward:special.rare.reward}:null;
       for(const [id,count] of Object.entries(materialAActive(data)?rollBattleMaterialA(dungeonId,star,defeated,rng,{rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed}):rollBattleStones(dungeonId,star,defeated,rng,rare)))mats[id]=(mats[id]??0)+count;
     }else if(ranked){

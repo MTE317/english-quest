@@ -16,7 +16,7 @@ test('fixed catalog opt-in is distinct from public generation, and legacy loot r
   assert.deepEqual([...staging.equipment.keys()],[...publicData.equipment.keys()]);
   for(let star=1;star<=12;star++){
     const draws=staging.previewFixedEquipmentDrops({star,role:"boss"},seededRng(star));
-    assert.equal(draws.length,5);
+    assert.equal(draws.length,3);
     assert.ok(draws.every(d=>staging.fixedEquipmentCatalog.get(d.id)));
     const loot=data=>{
       const game=createNewGame(data,defaultPartySpecs(data));

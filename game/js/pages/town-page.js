@@ -1,6 +1,6 @@
 import { fixedLootCatalogView } from '../ui/fixed-loot-view.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedCatalogView, magicStoneView, confirmStoneOperation, fixedDisposalView } from '../ui/new-equipment-view.js?v=equipment-names-1';
+import { fixedCatalogView, magicStoneView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=equipment-names-1';
 import { blockedSaveMessage } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
@@ -76,8 +76,8 @@ const facilityCards = [
   { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
   { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
   { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
-  { id: 'workshop', name: '工房', icon: 'workshop', detail: fixedEquipmentRun(session.game)?'装備・魔石の管理':'装備の強化・分解',
-    show: () => fixedEquipmentRun(session.game)?[magicStoneView(data,session,workshopSelection,{refresh:draw}),fixedDisposalView(data,session.game,workshopSelection.disposal??={},act,'dismantle')]:workshopView(data, session.game, act, rng, workshopSelection) },
+  { id: 'workshop', name: '工房', icon: 'workshop', detail: fixedEquipmentRun(session.game)?'魔石の制作・装着':'装備の強化・分解',
+    show: () => fixedEquipmentRun(session.game)?[magicStoneView(data,session,workshopSelection,{refresh:draw})]:workshopView(data, session.game, act, rng, workshopSelection) },
   { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却', show: items },
   { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝利で転職先が増える' },
   { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },

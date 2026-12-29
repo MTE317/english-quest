@@ -1,6 +1,6 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { allyElementResistances } from '../element-resistance.js?v=ally-grades-1';
-import { resistanceGrid, resistanceLegend } from './ally-resistance.js?v=ally-symbols-1';
+import { allyElementResistances } from '../element-resistance.js?v=ally-symbols-2';
+import { resistanceGrid, resistanceLegend } from './ally-resistance.js?v=ally-symbols-2';
 
 export function elementResistancePanel(data, game, index) {
   const rows = allyElementResistances(data, game, index);

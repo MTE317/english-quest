@@ -1,4 +1,3 @@
-// A6-2c: staged victory and adventure control contract. No public switch.
 import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar, isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { FIXED_DROP_CATEGORIES, FIXED_ROLE_QUALITY, fixedDropDistribution, rollFixedEquipmentDrops } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
 
@@ -38,7 +37,7 @@ export function fixedControlFocus(entry) {
     throw Error('詳細探索の対象が不正です。');
   return {mode:'precise',category:t.category,subtype:t.kind,...(t.part===undefined?{}:{slot:t.part})};
 }
-export function fixedControlRequirement(catalog,{star,plannedBattles,cleared},entry) {
+export function fixedControlRequirement(catalog,{star,plannedBattles,cleared,baseSale,expectedGear},entry) {
   validateEquipmentStar(star);
   if(!Number.isSafeInteger(plannedBattles)||plannedBattles<1)throw Error('予定戦闘数が不正です。');
   if(!FIXED_CONTROL_KEYS.includes(entry?.key)||entry.stone!==undefined||entry.essence!==undefined)throw Error('固定装備の追加効果が不正です。');
@@ -54,16 +53,22 @@ export function fixedControlRequirement(catalog,{star,plannedBattles,cleared},en
     if(key==='quality'){
       if(!cleared)throw Error('品質上昇は踏破済みの地点で使用できます。');
       material={id:fixedQualityMaterialId(star),count:1};
-    }else material={id:fixedExplorationId(star),count:3};
+    }else {
+      if(!Number.isSafeInteger(baseSale)||baseSale<1||!Number.isSafeInteger(expectedGear*4)
+        ||expectedGear<plannedBattles||expectedGear>plannedBattles*3)throw Error('数量上昇の基準額が不正です。');
+      // 60% of expected +0 sales, rounded up to 10 G. Work in quarter-items.
+      const gold=Math.ceil(baseSale*(expectedGear*4)*3/200)*10;
+      return {gold,material:{id:fixedExplorationId(star),count:3}};
+    }
   }
-  const coefficient={search:.02,precise:.06,quantity:.08,quality:.10}[key];
+  const coefficient={search:.02,precise:.06,quality:.10}[key];
   const gold=Math.max(10,Math.round(baseIncome[star-1]*coefficient*plannedBattles/50)*10);
   return {gold,material};
 }
 export function fixedDropSite(star,siteId,category=null) {
   validateEquipmentStar(star);
   if(typeof siteId!=='string'||!siteId||category!==null&&!Object.hasOwn(FIXED_DROP_CATEGORIES,category))throw Error('固定装備の地点が不正です。');
-  return {star,siteId,category};
+  return {star,siteId,category,revision:2};
 }
 export function fixedDropOptionsForRun(run,siteId,star,role) {
   const p=run?.fixedEquipmentDropSite;
@@ -73,7 +78,7 @@ export function fixedDropOptionsForRun(run,siteId,star,role) {
   const search=effects.filter(e=>e.key==='search'||e.key==='precise');
   if(search.length>1||effects.filter(e=>e.key==='quantity').length>1||effects.filter(e=>e.key==='quality').length>1)
     throw Error('固定装備の効果が重複しています。');
-  return {star,role,siteCategory:p.category,focus:search.length?fixedControlFocus(search[0]):null,
+  return {star,role,previous:p.revision==null,siteCategory:p.category,focus:search.length?fixedControlFocus(search[0]):null,
     quantity:effects.some(e=>e.key==='quantity'),quality:effects.some(e=>e.key==='quality')};
 }
 // These rolls stay in the independent material stream, never equipment RNG.

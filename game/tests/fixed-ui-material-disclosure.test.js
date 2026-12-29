@@ -23,3 +23,11 @@ test('unique recipe labels and material sources respect both enemy drop knowledg
  assert.equal(magicMaterialLabel(data,game,row.id),row.name);
  assert.deepEqual(revealedUniqueMaterialSites(data,game,row.id),[]);
 });
+test('catalyst sources require known drops and a revealed site',()=>{
+  const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
+  game.catalog={monsters:['slime'],defeats:{slime:4},encounterSites:{slime:{map1_grassland:[1]}}};
+  const row=()=>materialCatalogRows(data,game).find(r=>r.id==='ms_catalyst_blade');
+  assert.equal(row(),undefined);
+  game.catalog.defeats.slime=5;
+  assert.deepEqual(row().sources.map(s=>s.siteId),['map1_grassland']);
+});
