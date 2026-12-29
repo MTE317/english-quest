@@ -9,23 +9,46 @@ import {validateMagicStoneLoadout} from '../js/magic-stone-state.js';
 import {magicStoneCatalog} from '../js/magic-stone-catalog.js';
 import {MAGIC_STONE_RECIPES} from '../js/magic-stone-recipe-data.js';
 import {MAGIC_STONE_UNIQUE_MATERIALS} from '../js/magic-stone-unique-data.js';
-import {magicImprintId,magicCoreId,rollMagicUniqueMaterials,isRetiredFixedMaterial} from '../js/magic-stone-economy.js';
-import {rollBattleMaterialA,rollClearMaterialA,materialASite} from '../js/material-economy-a.js';
+import {magicSiteImprints,magicCoreId,rollMagicUniqueMaterials,isRetiredFixedMaterial} from '../js/magic-stone-economy.js';
+import {rollBattleMaterialA,rollClearMaterialA} from '../js/material-economy-a.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {quoteTownMagicStoneCraft,executeTownMagicStoneCommand} from '../js/magic-stone-town.js';
 import {stackSellPrice} from '../js/shop-selling.js';
 const data=await loadLiveData({includeFixedEquipmentCatalog:true});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
-test('all 735 approved recipe items, V3 source rows, all source materials registered and non-saleable',()=>{
- assert.equal(MAGIC_STONE_RECIPES.length,735);assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,74);
+test('all 735 approved recipe items, 186 live unique sources, all source materials registered and non-saleable',()=>{
+ assert.equal(MAGIC_STONE_RECIPES.length,735);assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,186);
  assert.equal(data.magicStoneRecipesV1.complete,true);
  assert.equal([...data.materials.keys()].filter(isRetiredFixedMaterial).length,0);
  for(const item of magicStoneCatalog.listItems()){
-  const row=data.magicStoneRecipesV1.get(item.itemId);assert.equal(row.gold,[500,15000,100000][item.cost-1]);
-  for(const opt of row.options)for(const m of opt){assert.ok(data.materials.has(m.id));assert.throws(()=>stackSellPrice(data,'material',m.id),/売却できません/);}
+  const row=data.magicStoneRecipesV1.get(item.itemId),rank=item.cost,bands=['low','mid','high'].slice(0,rank);
+  assert.equal(row.gold,[1500,20000,100000][rank-1]);
+  const uniqueMap=new Map(MAGIC_STONE_UNIQUE_MATERIALS.map(m=>[m.id,m]));
+  const coreId='ms_core_'+item.rank,imprintId='ms_imprint_'+item.effectId,catalystId='ms_catalyst_'+item.group;
+  const materialFor=(option,id)=>option.find(m=>m.id===id)?.qty??0;
+  const primary=row.options[0],primaryUnique=primary.filter(m=>uniqueMap.has(m.id));
+  assert.equal(primaryUnique.length,rank);
+  assert.ok(primaryUnique.every(m=>uniqueMap.get(m.id).role!=='bounty'),item.itemId);
+  for(const [optionIndex,opt] of row.options.entries()){
+   assert.equal(materialFor(opt,coreId),[5,15,25][rank-1]);
+   assert.equal(materialFor(opt,imprintId),rank);
+   assert.equal(materialFor(opt,catalystId),item.group==='all'?0:rank);
+   const unique=opt.filter(m=>uniqueMap.has(m.id));
+   assert.equal(unique.length,rank);
+   assert.deepEqual(unique.map(m=>uniqueMap.get(m.id).tier).sort(),[...bands].sort());
+   assert.ok(unique.every(m=>m.qty===1));
+   assert.equal(opt.length,rank+2+(item.group==='all'?0:1));
+   const bounty=unique.filter(m=>uniqueMap.get(m.id).role==='bounty');
+   assert.ok(bounty.length<=1&&(!bounty.length||rank>=2));
+   if(optionIndex>0){
+    assert.equal(bounty.length,1);
+    const primaryIds=new Set(primaryUnique.map(m=>m.id));
+    assert.equal(unique.filter(m=>!primaryIds.has(m.id)).length,1, item.itemId);
+   }
+   for(const m of opt){assert.ok(data.materials.has(m.id));assert.throws(()=>stackSellPrice(data,'material',m.id),/売却できません/);}
+  }
  }
- assert.ok(data.magicStoneRecipesV1.get('gem_blade_race_demon_mid').options[0].some(m=>m.id==='ms_unique_mid_eq3_flame_demon'));
  // #969's 20-row overlay is conditional on missing live encounters.
  for(const [site,id] of [['map4_scorching_ascent','eq3_flame_demon'],['map4_meltcrystal_cavern','eq3_coolant_slime']]){
    const node=data.worldRoutes.nodes.find(n=>n.id===site);let seen=false;
@@ -33,45 +56,47 @@ test('all 735 approved recipe items, V3 source rows, all source materials regist
    assert.ok(seen,id);
  }
 });
-test('all 123 real sites clear provides correct core and ungraded first imprint, not retired material',()=>{
+test('all 123 sites grant fixed clear imprints and correct first/repeat core amounts',()=>{
  for(const node of data.worldRoutes.nodes.filter(n=>!n.pending)){
-  const p=materialASite(node.id);assert.ok(p,node.id);const family=p.imprint[0][0];
+  const ids=magicSiteImprints(node.id);assert.ok(ids.length>=5&&ids.length<=6,node.id);
   for(const first of [true,false]){
-   const rewards=rollClearMaterialA(node.id,node.rank,first,()=>0,{family},.25,{fixedEquipment:true});
-   assert.equal(rewards[magicCoreId(node.rank)],1);assert.equal(rewards[magicImprintId(family)],first?2:1);
+   const rewards=rollClearMaterialA(node.id,node.rank,first,()=>0,undefined,.25,{fixedEquipment:true});
+   assert.equal(rewards[magicCoreId(node.rank)],first?1:[1,4,9][Math.floor((node.rank-1)/4)]);
+   assert.equal(rewards[ids[0]],first?2:1);
    assert.ok(Object.keys(rewards).every(id=>data.materials.has(id)&&!isRetiredFixedMaterial(id)));
   }
  }
 });
-test('unique source roll one per enemy/material, exact tier and probability, no role override',()=>{
+test('unique source roll one per ID, no star cutoff and exact probability',()=>{
  for(const r of MAGIC_STONE_UNIQUE_MATERIALS){
-  assert.ok(data.monsters.has(r.enemyId),r.id);const enemy={id:r.enemyId,role:'boss'};
+  assert.ok(data.monsters.has(r.enemyId),r.id);const enemy={id:r.enemyId,role:r.role,hp:0};
   assert.deepEqual(rollMagicUniqueMaterials(r.minStar,[enemy,enemy],()=>0),{[r.id]:1});
-  assert.deepEqual(rollMagicUniqueMaterials(r.minStar-1,[enemy],()=>0),{});
-  assert.deepEqual(rollMagicUniqueMaterials(r.maxStar+1,[enemy],()=>0),{});
-  if(r.chance<1)assert.deepEqual(rollMagicUniqueMaterials(r.minStar,[enemy],()=>r.chance),{});
+  assert.deepEqual(rollMagicUniqueMaterials(1,[enemy],()=>0),{[r.id]:1});
+  assert.deepEqual(rollMagicUniqueMaterials(12,[enemy],()=>0),{[r.id]:1});
+  assert.deepEqual(rollMagicUniqueMaterials(r.minStar,[enemy],()=>r.chance),{});
   const site=r.sites[0];const s=data.worldRoutes.nodes.find(n=>n.id===site);assert.ok(s,site);
-  assert.ok(rollBattleMaterialA(site,s.rank,[{id:r.enemyId,role:r.role}],()=>0,{fixedEquipment:true})[r.id]===1,r.id);
+  assert.ok(rollBattleMaterialA(site,s.rank,[enemy],()=>0,{fixedEquipment:true})[r.id]===1,r.id);
  }
 });
 test('real town recipe quote, payment, rollback and reload idempotency',()=>{
  const itemId='gem_blade_elem_fire_low',g=fresh(),row=data.magicStoneRecipesV1.get(itemId);
  g.gold=5000;for(const m of row.options[0])g.storage.materials[m.id]=m.qty;
  const mem=new MemoryStorage(),session=new GameSession({storage:mem});assert.ok(session.startNew(g));
- const cmd={type:'craft',itemId,recipeIndex:0,qty:1,expectedRevision:0,requestId:'test:real-recipe'};
- assert.equal(quoteTownMagicStoneCraft(session,data,cmd).affordable,true);
+ const request={type:'craft',itemId,recipeIndex:0,qty:1,expectedRevision:0,requestId:'test:real-recipe'};
+ const quote=quoteTownMagicStoneCraft(session,data,request),cmd={...request,quoteToken:quote.quoteToken};
+ assert.equal(quote.affordable,true);assert.equal(quote.gold,1500);
+ assert.deepEqual(quote.payments.map(({id,qty})=>({id,qty})),row.options[0]);
  const before=structuredClone(session.state),write=session.store.write;session.store.write=()=>false;
  assert.throws(()=>executeTownMagicStoneCommand(session,data,cmd),/保存/);assert.deepEqual(session.state,before);session.store.write=write;
  assert.deepEqual(executeTownMagicStoneCommand(session,data,cmd).uids,['ms:1']);
- const next=new GameSession({storage:mem});assert.deepEqual(executeTownMagicStoneCommand(next,data,cmd).uids,['ms:1']);assert.equal(next.game.gold,4500);assert.deepEqual(next.game.storage.materials,{});
+ const next=new GameSession({storage:mem});assert.deepEqual(executeTownMagicStoneCommand(next,data,cmd).uids,['ms:1']);assert.equal(next.game.gold,3500);assert.deepEqual(next.game.storage.materials,{});
 });
-test('two actual fixed expeditions award exactly one core per clear and retain earned materials',async()=>{
+test('two actual fixed expeditions apply correct clear core/imprints and retain earned materials',async()=>{
  const {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,chooseWorldBounty}=await import('../js/dungeon.js');
-
  const node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');const g=fresh(),mem=new MemoryStorage(),s=new GameSession({storage:mem});assert.ok(s.startNew(g));
- const family=materialASite(node.id).imprint[0][0];
+ let expectedCores=0;
  for(let n=0;n<2;n++){
-  startRun(data,s,{dungeonId:node.id,seed:112+n,firstStoneChoice:n===0?{family}:undefined});
+  startRun(data,s,{dungeonId:node.id,seed:112+n});
   let final=null;
   for(let step=0;s.run&&step<40;step++){
    flushPendingLoot(data,s);
@@ -81,17 +106,21 @@ test('two actual fixed expeditions award exactly one core per clear and retain e
    if(!s.run.battle)continue;
    s.run.battle.enemies.forEach(e=>e.hp=0);s.run.battle.result='win';const r=afterBattle(data,s);if(r.loot.clearMaterials)final=r.loot.clearMaterials;
   }
-  assert.equal(s.run,null);assert.equal(s.game.storage.materials.ms_core_low,n+1);assert.equal(final.find(m=>m.id==='ms_core_low').count,1);
+  assert.equal(s.run,null);
+  const cores=final.find(m=>m.id==='ms_core_low')?.count??0;
+  if(n===0)assert.equal(cores,1);else assert.ok([0,1].includes(cores));
+  expectedCores+=cores;
+  assert.equal(s.game.storage.materials.ms_core_low,expectedCores);
+  const imprints=final.filter(m=>m.id.startsWith('ms_imprint_'));
+  assert.equal(imprints.reduce((n,m)=>n+m.count,0),n===0?2:1);
+  assert.ok(imprints.every(m=>magicSiteImprints(node.id).includes(m.id)));
   assert.ok(Object.keys(s.game.storage.materials).every(id=>data.materials.has(id)&&!isRetiredFixedMaterial(id)));
-  assert.equal(new GameSession({storage:mem}).game.storage.materials.ms_core_low,n+1);
+  assert.equal(new GameSession({storage:mem}).game.storage.materials.ms_core_low,expectedCores);
  }
  assert.deepEqual(new GameSession({storage:mem}).game.storage.materials,s.game.storage.materials);
- // Grassland's plant imprint is deliberately not automatically unlocked: its
- // target species is encountered on later sites. The separate transaction
- // test proves craft when an eligible recipe and resources are available.
 });
 
-test('catalog, real recipe quotes and equip agree on 19 families across ★1–12 and all weapons',()=>{
+test('all 19 status families and 285 items can be crafted without progress or species unlock; equip uses personal level and weapon group',()=>{
  const additions=[
   ['毒','火傷','出血','束縛','暗闇','挑発'],
   ['睡眠','スタン','沈黙','魔力漏出'],
@@ -99,28 +128,26 @@ test('catalog, real recipe quotes and equip agree on 19 families across ★1–1
   ['恐怖','呪い','混乱'],
   ['魅了','死の宣告']
  ];
- const g=fresh();
- const knownRaces=new Set();
+ const g=fresh(),knownRaces=new Set();
  const items=magicStoneCatalog.listItems().filter(i=>i.exclusive==='proc');
  assert.equal(items.length,285);
+ assert.deepEqual(new Set(items.map(i=>magicStoneCatalog.effect(i.effectId).name)),new Set(additions.flat()));
+ assert.equal(magicStoneCatalog.unlockedItems().length,735);
  for(let star=1;star<=12;star++){
-  const unlocked=new Set(additions.slice(0,star).flat());
-  const listed=magicStoneCatalog.unlockedItems(star,knownRaces).filter(i=>i.exclusive==='proc');
-  const visible=new Set(listed.map(i=>i.itemId));
-  assert.deepEqual(new Set(listed.map(i=>magicStoneCatalog.effect(i.effectId).name)),unlocked);
-  assert.equal(visible.size,unlocked.size*5*(star<5?1:star<9?2:3));
   for(const i of items){
-   const allowed=unlocked.has(magicStoneCatalog.effect(i.effectId).name)&&star>=({low:1,mid:5,high:9})[i.rank];
-   const quote=()=>quoteMagicStoneCraft(g,{star,knownRaces,recipes:data.magicStoneRecipesV1},{itemId:i.itemId,qty:1,recipeIndex:0});
-   const equip=()=>validateMagicStoneLoadout([{uid:'ms:1',itemId:i.itemId,slotIndex:0}],{star,group:i.group});
-   assert.equal(visible.has(i.itemId),allowed,i.itemId);
-   if(allowed){
-    assert.equal(quote().gold,[500,15000,100000][i.cost-1]);
-    assert.equal(equip().used,i.cost);
-   }else{
-    assert.throws(quote,/解禁/);
-    assert.throws(equip,/解禁/);
-   }
+   const quote=quoteMagicStoneCraft(g,{star,knownRaces,recipes:data.magicStoneRecipesV1},{itemId:i.itemId,qty:1,recipeIndex:0});
+   assert.equal(quote.gold,[1500,20000,100000][i.cost-1],i.itemId);
+   assert.equal(quote.affordable,false); // no artificial grants or unlock tests
   }
+ }
+ for(const i of items){
+  const loadout=[{uid:'ms:1',itemId:i.itemId,slotIndex:0}];
+  for(const level of [1,19,20,39,40,79,80,119,120]){
+   const capacity=level<20?1:level<40?2:level<80?3:level<120?4:5;
+   const equip=()=>validateMagicStoneLoadout(loadout,{level,group:i.group});
+   if(i.cost<=capacity)assert.equal(equip().used,i.cost,i.itemId);
+   else assert.throws(equip,/容量/);
+  }
+  assert.throws(()=>validateMagicStoneLoadout(loadout,{level:120,group:null}),/グループ/);
  }
 });

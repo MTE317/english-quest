@@ -2,8 +2,11 @@ import { resistancePanel } from './gear-resistances.js?v=ally-grades-1';
 import { magicMaterialLabel,revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemoval } from './fixed-equipment-bridge.js?v=ally-grades-1';
-import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js';
-import { magicStoneCatalog } from '../magic-stone-catalog.js';
+import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js?v=magic-stone-b6-1';
+import { magicStoneCatalog, MAGIC_STONE_SLOTS } from '../magic-stone-catalog.js';
+import { validateMagicStoneLoadout,readMagicStoneState } from '../magic-stone-state.js';
+import { quoteMagicStoneCraft } from '../magic-stone-transactions.js';
+import { materialIcon,spriteIcon } from './item-icons.js?v=magic-stone-b6-1';
 import { magicStoneContext } from '../magic-stone-town.js';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedDisplayName } from './fixed-gear-card.js?v=gear-rates-1';
@@ -32,16 +35,17 @@ function comparisonTable({rows,resistances},title='装備後の変化') {
     unchanged.length > 0 && el('details',{},el('summary',{},'変化しない能力を見る'),table(unchanged))];
 }
 const pendingSessions=new WeakSet();
-export async function confirmStoneOperation(session,data,type,fields,describe,refresh,onError=error=>alert(error.message)){
+export async function confirmStoneOperation(session,data,type,fields,describe,refresh,onError=error=>alert(error.message),expectedQuoteToken=null){
   if(pendingSessions.has(session))return false;pendingSessions.add(session);
   const bridge=createTownStoneBridge(session,data);
   try{
     const v=await bridge.prepare(type,fields);
+    if(expectedQuoteToken!==null&&v.quote?.quoteToken!==expectedQuoteToken)throw Error('見積内容が変わりました。画面を更新して確認し直してください。');
     const uids=v.change?.returnUids??[];
     const state=readTownStoneView(session,data);
     const names=state.members.flatMap(m=>m.slots).filter(s=>uids.includes(s.uid)).map(s=>s.definition?.name??s.uid);
     if(!v.canConfirm)throw Error('必要な素材またはゴールドが不足しています。');
-    if(!confirm(describe+(names.length?'\n所持品へ戻す魔石：'+names.join('、'):''))){bridge.cancel();return false;}
+    if(!confirm((typeof describe==='function'?describe(v.quote):describe)+(names.length?'\n所持品へ戻す魔石：'+names.join('、'):''))){bridge.cancel();return false;}
     await bridge.confirm(v,uids);
     refresh();
     return true;
@@ -76,11 +80,20 @@ export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUneq
 export function fixedStorageView(data,game,state,onProtect){
   const root=el('section',{class:'panel'});
   const draw=()=>{const gear=game.storage.gear.map(g=>fixedGearView(data,g)).sort((a,b)=>b.star-a.star||b.quality-a.quality);
+    const materials=Object.entries(game.storage.materials??{}).filter(([,n])=>n>0);
+    const retired=materials.filter(([id])=>!data.materials.has(id)&&/^(ms_imprint_|ms_unique_)/.test(id));
+    const stones=new Map();
+    for(const item of readMagicStoneState(game).instances.filter(stone=>stone.ownerMemberId===null)){
+      const label=magicStoneCatalog.item(item.itemId)?.name??'未対応の魔石（装着不可）';
+      stones.set(label,(stones.get(label)??0)+1);
+    }
     render(root,
       ...gearPage(draw,gear,state,g=>gearTile(data,g,{inspect:()=>({
         action:onProtect && {label:g.locked?'保護解除':'保護する',run:()=>onProtect(g.uid,!g.locked)},
       })})),
-      el('h3',{},'素材'),Object.entries(game.storage.materials??{}).filter(([,n])=>n>0).map(([id,n])=>note((data.materials.get(id)?.name??id)+' ×'+n)),
+      el('h3',{},'素材'),materials.filter(([id])=>!retired.some(([old])=>old===id)).map(([id,n])=>el('div',{class:'ms-owned-row'},materialIcon(data.materials.get(id),id),note((data.materials.get(id)?.name??'未対応の素材')+' ×'+n))),
+      retired.length?el('div',{class:'ms-owned-row'},spriteIcon('material'),note('旧素材（新レシピ対象外・売却不可） '+retired.length+'種 ／ 合計 '+retired.reduce((sum,[,n])=>sum+n,0)+'個。所持数は保持しています。')):null,
+      el('h3',{},'所持魔石'),[...stones].map(([name,n])=>el('div',{class:'ms-owned-row'},spriteIcon('equipment-magic-stone'),note(name+' ×'+n))),
       el('h3',{},'道具'),Object.entries(game.items??{}).filter(([,n])=>n>0).map(([id,n])=>note((data.items.get(id)?.name??id)+' ×'+n)));};
   draw();return root;
 }
@@ -96,34 +109,106 @@ export function fixedCatalogView(data,game,state){
       }));};
   draw();return root;
 }
+function materialRow(data,game,id,text) {
+  const label=magicMaterialLabel(data,game,id);
+  return el('li',{class:'ms-material-row'},materialIcon(data.materials.get(id),id),
+    el('div',{},el('strong',{},label),el('span',{},text),
+      revealedUniqueMaterialSites(data,game,id).map(site=>el('small',{},site.name+'・'+site.enemyName))));
+}
+function craftQuotePanel(data,game,quote) {
+  return [note('制作可能数：'+quote.maxCraftable+'個（他の素材・Gも含む）'),
+    note('必要G '+quote.gold.toLocaleString('ja-JP')+' ／ 所持G '+quote.goldOwned.toLocaleString('ja-JP')+' ／ 不足G '+Math.max(0,quote.gold-quote.goldOwned).toLocaleString('ja-JP')),
+    el('h5',{},'必要素材'),el('ul',{class:'ms-material-list'},quote.materials.map(m=>materialRow(data,game,m.id,
+      '必要 '+m.qty+' ／ 所持 '+m.owned+(m.ownedActual!==undefined&&m.ownedActual!==m.owned?'相当（現物 '+m.ownedActual+'）':'')+' ／ 不足 '+m.missing))),
+    el('h5',{},'実際に消費する素材'),el('ul',{class:'ms-material-list'},quote.payments.map(m=>materialRow(data,game,m.id,'消費 '+m.qty+' ／ 所持 '+m.owned+' ／ 不足 '+m.missing))),
+    quote.conversion&&note('下位原石を必要な分だけ優先使用します（3下級→1中級、5中級→1上級。無料）。')];
+}
+function craftRecipeDetails(data,session,context,item,recipe,stock,refresh) {
+  const panel=el('div',{class:'ms-recipe-detail'});
+  const quantity=el('input',{type:'number',min:1,max:1000,value:1,step:1,inputmode:'numeric','aria-label':'制作数',oninput:draw});
+  const route=select(recipe.options.map((_,i)=>[i,i===0?'主材料':'代替材料 '+i]),0,draw,'制作経路');
+  const body=el('div',{class:'ms-quote'});
+  function draw(){
+    const qty=Number(quantity.value),recipeIndex=Number(route.value);
+    if(!Number.isInteger(qty)||qty<1||qty>1000){render(body,note('制作数は1〜1000個で指定してください。'));return;}
+    try {
+      const quote=quoteMagicStoneCraft(session.game,context,{itemId:item.itemId,recipeIndex,qty});
+      render(body,craftQuotePanel(data,session.game,quote),button('制作する',()=>
+        confirmStoneOperation(session,data,'craft',{itemId:item.itemId,recipeIndex,qty},q=>
+          item.name+'を'+qty+'個制作しますか？\n必要G：'+q.gold+'\n'+q.payments.map(m=>magicMaterialLabel(data,session.game,m.id)+' ×'+m.qty).join('\n'),refresh,undefined,quote.quoteToken),
+        !stock.editable||!quote.affordable));
+    } catch(error){render(body,el('p',{class:'error'},error.message));}
+  }
+  panel.append(row('制作経路',route),row('制作数',quantity),body);draw();return panel;
+}
+function equipReason(member,actual,stone,free) {
+  if(free===undefined)return '装着枠が空いていません。';
+  if(member.hasUnknown)return '不明な魔石を先に解除してください。';
+  if(!stone.definition)return '不明な魔石は装着できません。';
+  if(stone.ownerMemberId===member.memberId)return 'すでに装着中です。';
+  try {
+    validateMagicStoneLoadout([...member.slots,{...stone,ownerMemberId:member.memberId,slotIndex:free}],{
+      level:actual.lv,group:member.weaponGroup,
+    });
+    return '';
+  } catch(error){return error.message;}
+}
 export function magicStoneView(data,session,state,{catalogOnly=false,refresh=()=>{}}={}){
-  const root=el('section',{class:'panel','aria-label':catalogOnly?'魔石図鑑':'魔石'}); const context=magicStoneContext(data,session.game);
+  const root=el('section',{class:'panel','aria-label':catalogOnly?'魔石図鑑':'魔石'});
   const draw=()=>{
-    const stock=readTownStoneView(session,data),member=stock.members.find(m=>m.memberId===(state.member??stock.members[0]?.memberId))??stock.members[0];
+    const context=magicStoneContext(data,session.game),stock=readTownStoneView(session,data);
+    const member=stock.members.find(m=>m.memberId===(state.member??stock.members[0]?.memberId))??stock.members[0];
     state.member=member?.memberId;const actual=session.game.party.find(m=>m.id===state.member);
     const command=(type,fields,label)=>confirmStoneOperation(session,data,type,fields,label,refresh);
-    const items=magicStoneCatalog.unlockedItems(stock.star,context.knownRaces)
-      .filter(i=>(!state.group||i.group===state.group));
-    const recipeSection=i=>{const recipe=context.recipes?.get(i.itemId);
-      return el('details',{},el('summary',{},i.name+' ／ '+i.value+' '+i.unit),note('容量 '+i.cost+' ／ 解禁★'+i.unlockStar),
+    // 制作・装着は進行★や種族遭遇に依存しない。固有素材の未確認情報だけ表示側で隠す。
+    const items=magicStoneCatalog.listItems().filter(i=>(!state.group||i.group===state.group)&&(!state.rank||i.rank===state.rank));
+    const recipeSection=i=>{
+      const recipe=context.recipes?.get(i.itemId),details=el('details',{class:'ms-recipe'},el('summary',{},
+        spriteIcon('equipment-magic-stone'),el('span',{},i.name+' ／ '+i.value+' '+i.unit)),note('消費容量 '+i.cost),
+        !catalogOnly&&i.cost>member.capacity&&note('制作可能でも、'+actual.name+'の現在の最大容量では装着できません。'),
+        !catalogOnly&&i.cost<=member.capacity&&i.cost+member.usedKnownCapacity>member.capacity&&note('装着には現在の魔石の解除が必要です。'),
         i.exclusive==='proc'&&note('正答した通常攻撃・対象の直接攻撃で追加付与。主対象に1行動1回まで。表示は耐性・ボス補正前。'+
-          ({taunt:'単体攻撃を自分に引き付ける。',curse:'HP回復を防ぐ。',doom:'3巡で戦闘不能。ボスには無効。'}[i.target]??'')),
-        !catalogOnly&&(recipe?recipe.options.map((option,index)=>{
-          const enough=session.game.gold>=recipe.gold&&option.every(m=>(session.game.storage.materials[m.id]??0)>=m.qty);
-          return el('div',{class:'panel'},note(recipe.gold+' G'),option.map(m=>note(magicMaterialLabel(data,session.game,m.id)+' '+(session.game.storage.materials[m.id]??0)+' / '+m.qty+(m.id.startsWith('ms_catalyst_')?' ／ '+data.materials.get(m.id).description:'')+revealedUniqueMaterialSites(data,session.game,m.id).map(site=>' ／ '+site.name+'・'+site.enemyName).join(''))),
-            button('制作する',()=>command('craft',{itemId:i.itemId,recipeIndex:index,qty:1},i.name+'を1個制作しますか？'),!stock.editable||!enough));
-        }):note('制作レシピ未登録')));};
-    const free=member&&[0,1,2,3].find(i=>!member.slots.some(s=>s.slotIndex===i));
+          ({taunt:'単体攻撃を自分に引き付ける。',curse:'HP回復を防ぐ。',doom:'3巡で戦闘不能。ボスには無効。'}[i.target]??'')));
+      let opened=false;
+      details.addEventListener('toggle',()=>{
+        if(!details.open||opened)return;
+        opened=true;
+        if(!recipe){details.append(note('制作レシピ未登録'));return;}
+        if(catalogOnly){
+          details.append(note('制作費 '+recipe.gold.toLocaleString('ja-JP')+' G'),...recipe.options.map((option,index)=>
+            el('div',{},el('h5',{},index===0?'主材料':'代替材料 '+index),
+              el('ul',{class:'ms-material-list'},option.map(m=>materialRow(data,session.game,m.id,'必要 '+m.qty))))));
+        }else details.append(craftRecipeDetails(data,session,context,i,recipe,stock,refresh));
+      });
+      return details;
+    };
+    const free=member&&Array.from({length:MAGIC_STONE_SLOTS},(_,i)=>i).find(i=>!member.slots.some(s=>s.slotIndex===i));
+    const stoneRow=(s,from=null)=>{
+      const reason=equipReason(member,actual,s,free), label=from?(s.definition?.name??'不明な魔石')+'を移動':'装着する';
+      return el('div',{class:'ms-owned-row'},spriteIcon('equipment-magic-stone'),el('div',{},note(s.definition?.name??'不明な魔石'),
+        note('消費容量 '+(s.definition?.cost??'不明')),reason&&note(reason),
+        button(label,()=>command(from?'transfer':'equip',from?{uid:s.uid,from:from.memberId,to:state.member,slotIndex:free}:{uid:s.uid,memberId:state.member,slotIndex:free},actual.name+'に装着しますか？'),!stock.editable||!!reason)));
+    };
     render(root,el('h3',{},catalogOnly?'魔石図鑑':'魔石制作・装着'),
       !catalogOnly?[
         row('仲間',select(session.game.party.map(m=>[m.id,m.name]),state.member,v=>{state.member=v;draw();},'魔石の装着先')),
         note(actual?.name+' ／ 使用容量 '+member.usedKnownCapacity+' / '+member.capacity),
-        el('h4',{},'装着中'),member.slots.map(s=>el('div',{},note(s.definition?.name??'不明な魔石'),
-          button('解除する',()=>command('unequip',{uid:s.uid},'魔石を解除しますか？'),!stock.editable))),
-        el('h4',{},'所持魔石'),stock.inventory.map(s=>el('div',{},note(s.definition.name+(s.definition.unlockStar>stock.star?'（★'+s.definition.unlockStar+'で装着可能）':'')),button('装着する',()=>command('equip',{uid:s.uid,memberId:state.member,slotIndex:free},actual.name+'に装着しますか？'),!stock.editable||s.definition.unlockStar>stock.star||free===undefined||(s.definition.group!=='all'&&s.definition.group!==member.weaponGroup)||member.usedKnownCapacity+s.definition.cost>member.capacity))),
-        stock.members.filter(m=>m!==member).flatMap(m=>m.slots.map(s=>button((s.definition?.name??'不明な魔石')+'を移動',()=>command('transfer',{uid:s.uid,from:m.memberId,to:state.member,slotIndex:free},actual.name+'に移動しますか？'),!stock.editable||free===undefined)))
+        member.nextCapacityLevel!==null&&note('次の容量増加：Lv'+member.nextCapacityLevel),
+        member.usedKnownCapacity>member.capacity&&el('p',{class:'error'},'容量を超えています。魔石を解除してください。'),
+        note('制作条件と装着条件は別です。容量・主武器・重複条件を満たさない魔石でも制作できます。'),
+        el('details',{class:'ms-recipe-help'},el('summary',{},'魔石の集め方・装着容量'),
+          note('原石は踏破・賞金首の報酬、刻印石は戦闘・踏破、固有素材と触媒は対応する敵の討伐から入手します。判明した入手先は素材図鑑・ギルドで確認できます。'),
+          note('下位原石は制作時に必要な分だけ自動変換します。下級3個→中級1個、中級5個→上級1個。'),
+          note('本人のLv1・20・40・80・120で最大容量が1・2・3・4・5になります。下級は1、中級は2、上級は3容量を消費します。')),
+        el('h4',{},'装着中'),member.slots.map(s=>el('div',{class:'ms-owned-row'},spriteIcon('equipment-magic-stone'),el('div',{},
+          note(s.definition?.name??'不明な魔石'),note('消費容量 '+(s.definition?.cost??'不明')),
+          button('解除する',()=>command('unequip',{uid:s.uid},'魔石を解除しますか？'),!stock.editable)))),
+        el('h4',{},'所持魔石'),stock.inventory.map(s=>stoneRow(s)),
+        stock.quarantined.length?note('未対応の魔石 '+stock.quarantined.length+'個（装着不可・所持数は保持）'):null,
+        stock.members.filter(m=>m!==member).flatMap(m=>m.slots.map(s=>stoneRow(s,m)))
       ]:null,
       row('武器系統',select([['','すべて'],['all','共通'],...Object.entries(magicStoneCatalog.master.group_map).map(([id,g])=>[id,g.name])],state.group??'',v=>{state.group=v;state.page=0;draw();},'武器系統')),
+      row('等級',select([['','すべて'],['low','下級'],['mid','中級'],['high','上級']],state.rank??'',v=>{state.rank=v;state.page=0;draw();},'魔石の等級')),
       ...listPage(draw,items,state,recipeSection));
   };draw();return root;
 }

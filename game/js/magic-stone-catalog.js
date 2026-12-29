@@ -40,7 +40,7 @@ export function buildMagicStoneCatalog(source) {
       fail('魔石ランクが不正です。');
     ranks.set(rank.id, rank);
   }
-  if (JSON.stringify(master.capacity) !== JSON.stringify([{min_star:1,capacity:2},{min_star:5,capacity:3},{min_star:9,capacity:4}]))
+  if (JSON.stringify(master.capacity) !== JSON.stringify([{min_level:1,capacity:1},{min_level:20,capacity:2},{min_level:40,capacity:3},{min_level:80,capacity:4},{min_level:120,capacity:5}]))
     fail('魔石容量が不正です。');
   for (const effect of master.effects) {
     if (!effect || typeof effect.id !== 'string' || !token.test(effect.id) || effects.has(effect.id) ||
@@ -75,16 +75,25 @@ export function buildMagicStoneCatalog(source) {
     master, weaponGroup:kind=>weaponGroups.get(kind)??null,
     item:id=>items.get(id)??null, effect:id=>effects.get(id)??null,
     listItems:()=>[...items.values()],
-    unlockedItems:(star,knownRaces)=>[...items.values()].filter(i=>
-      i.unlockStar<=star && (i.exclusive!=='race'||knownRaces.has(i.target))),
+    // Historical unlockStar is acquisition metadata only. Craft/fit permissions
+    // do not depend on story progression or known species.
+    unlockedItems:()=>[...items.values()],
     listEffects:()=>[...effects.values()],
   });
 }
 
 export const magicStoneCatalog = buildMagicStoneCatalog(MAGIC_STONE_MASTER);
-export function magicStoneCapacity(star) {
-  if (!Number.isInteger(star)||star<1||star>12) throw new Error('進行★が不正です。');
-  return star>=9?4:star>=5?3:2;
+export const MAGIC_STONE_SLOTS = 5;
+function checkLevel(level) {
+  if (!Number.isInteger(level)||level<1||level>120) throw new Error('装着する本人のLvが不正です。');
+}
+export function magicStoneCapacity(level) {
+  checkLevel(level);
+  return magicStoneCatalog.master.capacity.filter(row=>level>=row.min_level).at(-1).capacity;
+}
+export function nextMagicStoneCapacityLevel(level) {
+  checkLevel(level);
+  return magicStoneCatalog.master.capacity.find(row=>row.min_level>level)?.min_level??null;
 }
 
 /** Public lazy entry point for the future combat dispatcher. Do not add the

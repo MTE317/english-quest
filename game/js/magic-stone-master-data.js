@@ -66,16 +66,24 @@ export const MAGIC_STONE_MASTER = {
   ],
   "capacity": [
     {
-      "min_star": 1,
+      "min_level": 1,
+      "capacity": 1
+    },
+    {
+      "min_level": 20,
       "capacity": 2
     },
     {
-      "min_star": 5,
+      "min_level": 40,
       "capacity": 3
     },
     {
-      "min_star": 9,
+      "min_level": 80,
       "capacity": 4
+    },
+    {
+      "min_level": 120,
+      "capacity": 5
     }
   ],
   "effects": [

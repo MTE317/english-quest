@@ -29,7 +29,7 @@ function fixture(){
 }
 function spec(m,r,mode){
   const equipment=Object.fromEntries(SLOTS.map(s=>[s,r.equip[s]?.uid??null]));
-  const stoneUids=Array(4).fill(null);for(const stone of r.stones)stoneUids[stone.slotIndex]=stone.uid;
+  const stoneUids=Array(5).fill(null);for(const stone of r.stones)stoneUids[stone.slotIndex]=stone.uid;
   return {memberId:m.id,equipment,stoneUids,mode};
 }
 for(const mode of ['equipment','stones','both'])test('pure recommendation, valid owner/locks and idempotency '+mode,()=>{
@@ -61,4 +61,19 @@ test('solver ignores illegally high-level and foreign-owned gear',()=>{
  assert.ok(Object.values(r.equip).filter(Boolean).every(x=>gearDef(data,x).star===1));
  const other=new Set(g.party.slice(1).flatMap(x=>Object.values(x.equip).filter(Boolean).map(y=>y.uid)));
  assert.ok(Object.values(r.equip).filter(Boolean).every(x=>!other.has(x.uid)));
+});
+
+test('LV120 stone recommendation and transaction use five distinct low effects',()=>{
+  const {g,m,group}=fixture();
+  m.lv=120;m.magicStoneLocks=[];
+  const defs=['proc_poison','atk_normal','atk_def_pierce','atk_crit','phys_slash'].map(effectId=>
+    magicStoneCatalog.listItems().find(s=>s.effectId===effectId&&s.rank==='low'&&(s.group===group||s.group==='all')));
+  assert.ok(defs.every(Boolean));
+  g.magicStoneV1={...emptyMagicStoneState(),nextUid:6,instances:defs.map((d,i)=>({uid:'ms:'+(1+i),itemId:d.itemId,ownerMemberId:null,slotIndex:null}))};
+  const proposal=recommendAutoLoadout(data,g,m,{mode:'stones',targetStar:1});
+  assert.equal(proposal.stones.length,5);
+  assert.deepEqual(proposal.stones.map(s=>s.slotIndex),[0,1,2,3,4]);
+  const {draft}=previewRecommendedLoadout(data,g,spec(m,proposal,'stones'));
+  assert.equal(equippedMagicStones(draft,m.id).length,5);
+  assert.equal(g.magicStoneV1.instances.every(x=>x.ownerMemberId===null),true);
 });

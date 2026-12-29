@@ -8,6 +8,8 @@ on:
       - 'game/tests/magic-stone-*.test.js'
       - 'tools/generate_magic_stone_foundation_v1.py'
       - 'tools/generate_magic_stone_recipe_v1.py'
+      - 'tools/verify_magic_stone_live_placement.mjs'
+      - 'docs/design/magic-stone-production-20261229/**'
       - 'docs/design/equipment-magic-stones-20261229/status-stones.json'
       - 'docs/design/equipment-magic-stones-20261229/magic-stone-candidate.json'
       - 'docs/design/equipment-magic-stones-20261229/stone-integration-b4/**'
@@ -25,8 +27,8 @@ jobs:
       - name: Check generated master and skill guard data
         run: |
           python3 tools/generate_magic_stone_foundation_v1.py --check
-          python3 tools/generate_magic_stone_recipe_v1.py
-          git diff --exit-code -- game/js/magic-stone-recipe-data.js game/js/magic-stone-unique-data.js
+          node tools/verify_magic_stone_live_placement.mjs
+          python3 tools/generate_magic_stone_recipe_v1.py --check
       - name: Magic stone foundation and town integration
         run: node --test game/tests/magic-stone-foundation.test.js game/tests/magic-stone-town.test.js game/tests/magic-stone-support-live.test.js game/tests/magic-stone-economy-live.test.js
       - name: Existing save regression
