@@ -64,7 +64,7 @@ function ensureAction(data,g,b,options,action) {
   return action;
 }
 
-export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null,onAction=null,onStatusEnter=null,beforeResolve=null}={}) {
+export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null,onAction=null,onStatusEnter=null,beforeResolve=null,onHit=null}={}) {
   const answers=rngFor(seed^0x5f3759df);
   const cost=emptyCost(), advanced=profile!=='beginner', expert=profile==='advanced'||profile==='completionist';
   const entry=remaining(data,g,b);
@@ -79,6 +79,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
     const statuses=onStatusEnter?[b.allies,b.enemies].map(side=>side.map(unit=>new Set(Object.keys(unit.statuses??{})))):null;
     let result;
     for (const hit of collectBattleHits(b,()=>{result=fn();})) {
+      onHit?.(hit);
       if (hit.target.side!=='enemy'||hit.source?.side!=='ally')continue;
       if (['weak','strongWeak'].includes(hit.effectiveness))cost.weaknessHits++;
       if (['resist','immune'].includes(hit.effectiveness))cost.resistedHits++;

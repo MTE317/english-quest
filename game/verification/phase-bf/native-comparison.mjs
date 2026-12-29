@@ -1,0 +1,171 @@
+// Phase C/F: matched public native-engine battles. Synthetic legal loadouts,
+// not natural progression, not player saves. No gameplay values edited.
+import assert from 'node:assert/strict';
+import {appendFileSync,readFileSync,existsSync} from 'node:fs';
+import {loadLiveData} from '../difficulty-design/live-data.mjs';
+import {runBattle,seedFor} from '../step2-simulation/replay-combat.mjs';
+import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
+import {maxHp,maxMp,computeStats,gearDef,equipRecommended,equipmentRequiredLevel,canEquip} from '../../js/character.js';
+import {equipmentWeight} from '../../js/equipment-weight.js';
+import {jobSkills,learnBlock,learnAndEquipSkill,upgradeSkillBlock,upgradeSkill,capacity,usedCapacity} from '../../js/growth.js';
+import {mintFixedEquipmentBatch,isFixedEquipmentGear} from '../../js/fixed-equipment.js';
+import {makeEncounter,makeWorldBountyOffer,floorRow} from '../../js/encounter.js';
+import {createBattle} from '../../js/battle.js';
+import {activeWorldEnemyCombatRules,applyScopedBossBasicAttacks} from '../../js/dungeon.js';
+import {applyEnemyTacticsForRun} from '../../js/enemy-tactics-rollout.js';
+import {currentEncounterRole} from '../../js/enemy-placement-role.js';
+import {emptyMagicStoneState,expeditionMagicStoneSnapshot,magicStoneProgressStar,validateMagicStoneLoadout} from '../../js/magic-stone-state.js';
+import {magicStoneCatalog as catalog} from '../../js/magic-stone-catalog.js';
+import {horizonAllowance} from '../../js/horizon-skill-refresh.js';
+import {rngFor} from '../../../sim/balance.mjs';
+
+const d=await loadLiveData({fixedEquipmentPublicRelease:true});
+assert(d.currentBattleOnly && d.fixedEquipmentPublicRelease && d.fixedEquipmentCatalog);
+const stars=process.argv.slice(2).map(Number);
+assert(stars.length&&stars.every(s=>Number.isInteger(s)&&s>=1&&s<=12));
+const draws=+(process.env.DRAWS??4), mode=process.env.MODE??'matched', out=process.env.OUT;
+assert(Number.isInteger(draws)&&draws>0 && (out||process.env.FIXTURES_ONLY==='1'));
+assert(['matched','roles','pressure'].includes(mode));
+const modes=mode==='matched'?['balanced']:mode==='pressure'?['pressure']:['none','physical','magic','defense','healing','status'];
+const accuracies=(process.env.ACCURACIES??'1,.9,.8').split(',').map(Number);
+assert(accuracies.every(a=>Number.isFinite(a)&&a>0&&a<=1));
+const pref={warrior:['attack','self_buff','passive'],knight:['ally_buff','party_buff','attack','passive'],thief:['attack','status','debuff','passive'],white_mage:['heal','heal_all','cure','cure_all','revive','passive'],bard:['party_buff','ally_buff','cure','attack','passive'],black_mage:['attack','passive','debuff']};
+function train(m){
+ const p=pref[m.job]??['attack','heal','passive'];
+ const priority=s=>s.isFinal?100:(p.includes(s.kind)?p.indexOf(s.kind)*5:30)+Math.min(4,s.stage??0);
+ const skills=jobSkills(d,m.job,m).sort((a,b)=>priority(a)-priority(b)||a.apToLearn-b.apToLearn||a.id.localeCompare(b.id));
+ for(let i=0;i<500;i++){
+  const learn=skills.find(s=>!learnBlock(d,m,s));if(learn){learnAndEquipSkill(d,m,learn.id);continue;}
+  const upgrade=skills.find(s=>!upgradeSkillBlock(d,m,s));if(upgrade){upgradeSkill(d,m,upgrade.id);continue;}break;
+ }
+ const max=capacity(d,m),used=usedCapacity(d,m);assert(used.actions<=max.actions&&used.passives<=max.passives);
+}
+function prepare(star){
+  const g=createNewGame(d,defaultPartySpecs(d),{fixedEquipment:true});
+  g.worldJourney.stones=d.worldRoutes.stones.filter(s=>s.entries?.every(k=>(d.worldRoutes.nodes.find(n=>n.key===k)?.rank??1)<=star)).map(s=>s.id);
+  g.worldJourney.seen=d.worldRoutes.nodes.filter(n=>n.rank<=star&&!n.pending).map(n=>n.key);
+  assert.equal(magicStoneProgressStar(d,g),star);
+  const gearStar=mode==='pressure'?Math.max(1,star-1):star;
+  const models=d.fixedEquipmentCatalog.atStar(gearStar);
+  // Midband same-star gear and nonzero AP, not stage S0 or natural-earned.
+  for(const m of g.party){
+    m.lv=mode==='pressure'?star*10-9:star*10-5;m.ap=star*(mode==='pressure'?40:250);train(m);
+    // Reset recommendation candidates per member: independently allocated real items, distinct minted UIDs.
+    g.storage.gear=mintFixedEquipmentBatch(d.fixedEquipmentCatalog,g,
+      models.flatMap(x=>Array.from({length:x.category==='accessory'?2:1},()=>({id:x.id,quality:mode==='pressure'?0:1}))));
+    equipRecommended(d,g,m,{targetStar:gearStar});assert(m.equip.weapon);
+    for(const [slot,x] of Object.entries(m.equip))if(x){assert(isFixedEquipmentGear(x));const def=gearDef(d,x);assert(m.lv>=equipmentRequiredLevel(def,d));assert(canEquip(d,m,slot,x).ok,`${star}:${m.job}:${slot}`);}
+    assert(equipmentWeight(d,m)?.ok);m.hp=maxHp(d,m);m.mp=maxMp(d,m);
+  }
+  const uids=g.party.flatMap(m=>Object.values(m.equip).filter(Boolean).map(e=>e.uid));assert.equal(new Set(uids).size,uids.length);
+  g.storage.gear=[];
+  // Keep the game's finite initial consumables; no additional free consumables.
+  return g;
+}
+// Same roster, AP, skills, quality and gear across role variants. Slots are
+// filled with a same-rank pair (upper ★ uses one high rank and one low rank).
+// The mode alters only magic stones. Non-role slots use neutral fixed choices.
+function stoneIds(mode,star,i){
+ const common=['proc_poison','proc_burn','proc_bleed','proc_bind','proc_blind','proc_burn'];
+ const balanced=[['atk_weapon_skill','atk_normal'],['proc_taunt','support_shield'],['proc_bleed','status_rate'],['support_heal','support_mp'],['support_buff','support_heal'],['atk_magic','support_mp']];
+ const physical=[['atk_weapon_skill','atk_normal'],['atk_weapon_skill','atk_normal'],['atk_weapon_skill','atk_normal'],...balanced.slice(3)];
+ const magic=[...balanced.slice(0,3),['atk_magic','support_mp'],['atk_magic','support_mp'],['atk_magic','elem_fire']];
+ const defense=[['support_shield','support_buff'],['proc_taunt','support_shield'],['support_buff','support_mp'],['support_shield','support_heal'],['support_shield','support_buff'],['support_shield','support_mp']];
+ const healing=[['support_heal','support_mp'],['support_heal','support_shield'],['support_heal','support_mp'],['support_heal','support_mp'],['support_heal','support_buff'],['support_heal','support_mp']];
+ const status=[[common[0],'status_rate'],['proc_taunt','status_rate'],[star>=3?'proc_paralysis':common[2],'status_rate'],[star>=2?'proc_sleep':common[3],'status_rate'],[star>=3?'proc_seal':common[4],'status_rate'],[star>=4?'proc_curse':common[5],'status_rate']];
+ if(mode==='none')return [];
+ return {balanced,pressure:balanced,physical,magic,defense,healing,status}[mode][i].map(id=>{assert(catalog.effect(id),id);return id;});
+}
+function kit(g,star,mode){
+ const rank=star<5?'low':star<9?'mid':'high', stones=emptyMagicStoneState();
+ g.party.forEach((m,i)=>{
+  const group=catalog.weaponGroup(gearDef(d,m.equip.weapon).kind);
+  stoneIds(mode,star,i).forEach((effect,index)=>{
+   const def=catalog.effect(effect), itemId=['gem',def.group_specific?group:'all',effect,mode==='pressure'?'low':index===0?rank:'low'].join('_');
+   assert(catalog.item(itemId)?.unlockStar<=star,itemId);
+   stones.instances.push({uid:'ms:'+stones.nextUid++,itemId,ownerMemberId:m.id,slotIndex:index});
+  });
+  validateMagicStoneLoadout(stones.instances.filter(x=>x.ownerMemberId===m.id),{star,group});
+ });
+ g.magicStoneV1=stones;
+ return g;
+}
+function snapshot(team){return team.party.map(m=>({job:m.job,lv:m.lv,apRemaining:m.ap,stats:computeStats(d,m),gear:Object.fromEntries(Object.entries(m.equip).filter(([,g])=>g).map(([s,g])=>[s,{id:g.id,quality:g.quality,star:gearDef(d,g).star}])),weight:equipmentWeight(d,m),loadout:m.loadout,learned:m.learned,stones:team.magicStoneV1.instances.filter(x=>x.ownerMemberId===m.id).map(x=>x.itemId)}));}
+const roles=['normal','strong','midboss','boss','bounty'];
+function roleOf(foes){return roles[Math.max(...foes.map(e=>roles.indexOf(currentEncounterRole(d,e))))];}
+function roster(star){
+ const result=[];
+ const nodes=d.worldRoutes.nodes.filter(n=>!n.pending&&n.rank===star).sort((a,b)=>a.id.localeCompare(b.id));
+ for(const n of nodes){
+  const rows=d.dungeonFloors.filter(x=>x.dungeonId===n.id).sort((a,b)=>a.floor-b.floor);
+  const ordinary=rows.filter(x=>x.worldEncounter?.formation&&!x.worldFixedEncounter);
+  const fixed=rows.filter(x=>x.worldFixedEncounter);
+  // One authored normal formation draw per node and seed; category of actual draw is retained.
+  for(let i=0;i<draws;i++){
+   if(ordinary.length){
+    const row=ordinary[i%ordinary.length];
+    const seed=seedFor('phaseBF',n.id,row.floor,i,'field');
+    const enemies=makeEncounter(d,n.id,row.floor,rngFor(seed));result.push({n,row,seed,trial:i,enemies,role:roleOf(enemies)});
+   }
+   for(const row of fixed){
+    const seed=seedFor('phaseBF',n.id,row.floor,i,'fixed');
+    const enemies=makeEncounter(d,n.id,row.floor,rngFor(seed));result.push({n,row,seed,trial:i,enemies,role:roleOf(enemies)});
+   }
+   for(const option of n.bounties??[]){
+    const row=floorRow(d,n.id,option.floors[i%option.floors.length]);
+    const seed=seedFor('phaseBF',n.id,row.floor,i,'bounty',option.id);
+    const enemies=makeWorldBountyOffer(d,n.id,row,option,'all',rngFor(seed)).enemies;
+    result.push({n,row,seed,trial:i,enemies,role:roleOf(enemies)});
+   }
+  }
+ }
+ return result;
+}
+function selectedForRoles(rows){
+ // Deterministic stratified subset of up to 2 distinct sites per class and trial.
+ const pick=[];
+ for(const role of process.env.ROLE_SCOPE==='primary'?['normal','boss','bounty']:roles){
+  const candidates=rows.filter(r=>r.role===role), sites=[...new Set(candidates.map(r=>r.n.id))];
+  const maxSites=+(process.env.ROLE_SITES??2);assert([1,2].includes(maxSites));
+  const selectedSites=maxSites===1?sites.slice(0,1):sites.length<=2?sites:[sites[0],sites.at(-1)];
+  for(const trial of new Set(candidates.map(r=>r.trial))){
+   for(const site of selectedSites){const row=candidates.find(r=>r.trial===trial&&r.n.id===site);if(row)pick.push(row);}
+  }
+ }
+ return pick;
+}
+const fixtures=process.env.FIXTURE_INPUT?new Map(readFileSync(process.env.FIXTURE_INPUT,'utf8').trim().split('\n').map(line=>{const x=JSON.parse(line);return [`${x.star}/${x.mode}`,x.game];})):null;
+const resumeKey=(r)=>[r.star,r.mode,r.accuracy,r.site,r.floor,r.seed].join('/');
+const completed=process.env.RESUME==='1'&&existsSync(out)?new Set(readFileSync(out,'utf8').trim().split('\n').filter(Boolean).map(line=>resumeKey(JSON.parse(line)))):new Set();
+for(const star of stars){
+ const missing=modes.some(m=>!fixtures?.has(`${star}/${m}`));
+ const base=missing&&(!fixtures||process.env.FIXTURE_ALLOW_MISSING==='1')?prepare(star):null;const teams=new Map(modes.map(m=>{
+   const frozen=fixtures?.get(`${star}/${m}`);
+   const team=frozen?structuredClone(frozen):base?kit(structuredClone(base),star,m):null;
+   assert(team,`missing frozen fixture ${star}/${m}`);
+   for(const p of team.party){p.hp=maxHp(d,p);p.mp=maxMp(d,p);assert(equipmentWeight(d,p).ok);}
+   return [m,team];
+ }));
+ const authored=roster(star), cases=mode==='matched'&&process.env.REPRESENTATIVE!=='1'?authored:selectedForRoles(authored);
+ for(const [m,g] of teams){if(process.env.KITS)appendFileSync(process.env.KITS,JSON.stringify({star,mode:m,fixture:snapshot(g)})+'\n');if(process.env.FIXTURE_OUTPUT)appendFileSync(process.env.FIXTURE_OUTPUT,JSON.stringify({star,mode:m,game:g})+'\n');}
+ if(process.env.FIXTURES_ONLY==='1')continue;
+ let done=0;
+ for(const cell of cases){
+  for(const [m,team] of teams) for(const accuracy of accuracies){
+   const k=resumeKey({star,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed});if(completed.has(k))continue;
+   const g=structuredClone(team), enemies=structuredClone(cell.enemies);
+   const context={...activeWorldEnemyCombatRules(d),dungeonId:cell.n.id,floor:cell.row.floor};
+   applyEnemyTacticsForRun(context,enemies);applyScopedBossBasicAttacks(context,enemies);
+   const b=createBattle(d,g,{enemies,seed:cell.seed,firstBattle:true,canFlee:false,horizonMpBudget:horizonAllowance(d,g)??null,expeditionStoneSnapshot:expeditionMagicStoneSnapshot(g)});
+   if(m!=='none')assert.equal(b.magicStoneLoadouts?.length,6);
+   let incoming=0, outgoing=0, incomingEnemy=0, actionCounts={};
+   const r=runBattle(d,g,b,cell.seed,accuracy,'standard',{maxQuestions:300,
+    onHit:hit=>{if(hit.target?.side==='ally'){incoming+=hit.damage??0;if(hit.source?.side==='enemy')incomingEnemy+=hit.damage??0;}else if(hit.target?.side==='enemy'&&hit.source?.side==='ally')outgoing+=hit.damage??0;},
+    onAction:e=>{if(!e.blocked){const k=e.type==='skill'?d.skills.get(e.skillId)?.kind??'skill':e.type;actionCounts[k]=(actionCounts[k]??0)+1;}}
+   });
+   const row={star,role:cell.role,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed,trial:cell.trial,formation:cell.enemies[0].formationId??null,enemies:cell.enemies.map(e=>e.monsterId),...r,incoming,incomingEnemy,outgoing,actionCounts};
+   appendFileSync(out,JSON.stringify(row)+'\n');done++;
+  }
+ }
+ console.log(JSON.stringify({star,mode,cases:cases.length,trials:done,roles:Object.fromEntries(roles.map(r=>[r,cases.filter(c=>c.role===r).length]))}));
+}
