@@ -142,7 +142,7 @@ let cachedCatalog;
 /** Browser release loader, deliberately opt-in while the new rules are staged. */
 export function loadFixedEquipmentCatalog() {
   if (!cachedCatalog) {
-    cachedCatalog=import('./data.js?v=fixed-equipment-v1').then(({loadJson})=>
+    cachedCatalog=import('./data.js?v=skill-growth-2').then(({loadJson})=>
       Promise.all(FIXED_EQUIPMENT_FILES.map(async file=>(await loadJson(file)).data))
     ).then(buildFixedEquipmentCatalog);
     cachedCatalog.catch(()=>{cachedCatalog=undefined;});

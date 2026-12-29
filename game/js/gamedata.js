@@ -680,7 +680,11 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       // public gameplay does not request this option.
       if (includeFixedEquipmentCatalog) {
         const {loadFixedEquipmentCatalog} = await import('./fixed-equipment.js?v=fixed-equipment-v1');
+        const {rollFixedEquipmentDrops} = await import('./fixed-equipment-drops.js?v=fixed-equipment-v1');
         data.fixedEquipmentCatalog = await loadFixedEquipmentCatalog();
+        // Explicit preview API: descriptors only, never persisted or rewarded here.
+        data.previewFixedEquipmentDrops = (options, rng) =>
+          rollFixedEquipmentDrops(data.fixedEquipmentCatalog, options, rng);
       }
       return validateEnemyActionCounts(installChampionArena(installArenaJobs(data, arena.data), champions.data));
     })();

@@ -9,11 +9,15 @@ import {seededRng} from './helpers.js';
 test('fixed catalog opt-in is distinct from public generation, and legacy loot remains identical',async()=>{
   const publicData=await loadLiveData();
   assert.equal(publicData.fixedEquipmentCatalog,undefined);
+  assert.equal(publicData.previewFixedEquipmentDrops,undefined);
   const staging=await loadLiveData({includeFixedEquipmentCatalog:true});
   assert.notStrictEqual(staging,publicData);
   assert.equal(staging.fixedEquipmentCatalog.size,844);
   assert.deepEqual([...staging.equipment.keys()],[...publicData.equipment.keys()]);
   for(let star=1;star<=12;star++){
+    const draws=staging.previewFixedEquipmentDrops({star,role:"boss"},seededRng(star));
+    assert.equal(draws.length,5);
+    assert.ok(draws.every(d=>staging.fixedEquipmentCatalog.get(d.id)));
     const loot=data=>{
       const game=createNewGame(data,defaultPartySpecs(data));
       return rollOrdinaryBattleGear(data,game,star,seededRng(star),()=>1,

@@ -1,7 +1,7 @@
 // A3/A4 acquisition kernel for the fixed catalog.
 // Only the victory settlement adapter may call this after confirming a win.
 // No monster/material/gold/UID/inventory or adventure-payment mutations here.
-import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar } from './fixed-equipment.js';
+import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar } from './fixed-equipment.js?v=fixed-equipment-v1';
 
 export const FIXED_DROP_CATEGORIES=Object.freeze({weapon:40,armor:30,shield:5,cloak:10,accessory:15});
 export const FIXED_SITE_MULTIPLIERS=Object.freeze({weapon:2,armor:2,shield:4,cloak:3,accessory:3});
