@@ -1,11 +1,5 @@
 name: Status stone balance
 on:
-  push:
-    branches: [codex/status-stones-19-balance]
-    paths:
-      - 'game/verification/status-stones/compare.mjs'
-      - 'game/js/magic-stone-master-data.js'
-      - '.github/workflows/status-stone-balance.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,21 +10,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        start: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        start: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - name: Matched encounters
-        if: github.event_name == 'workflow_dispatch'
         env:
           FROM: ${{ matrix.start }}
           OUT: fights.jsonl
         run: TO=$FROM node game/verification/status-stones/compare.mjs
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: b0c3d753f5ba06269f643f03055edc8bf39a5fc0
           path: baseline
@@ -39,6 +32,14 @@ jobs:
             data
             game
             sim
+      - name: Original encounters
+        env:
+          FROM: ${{ matrix.start }}
+          TO: ${{ matrix.start }}
+        run: |
+          mkdir -p baseline/game/verification/status-stones
+          cp game/verification/status-stones/compare.mjs baseline/game/verification/status-stones/
+          OUT=original.jsonl node baseline/game/verification/status-stones/compare.mjs
       - name: Additional paired status families
         if: matrix.start >= 3
         env:
@@ -47,12 +48,9 @@ jobs:
           SEEDS: 2
           EXTRA: 1
         run: |
-          mkdir -p baseline/game/verification/status-stones
-          cp game/verification/status-stones/compare.mjs baseline/game/verification/status-stones/
           OUT=extra-old.jsonl node baseline/game/verification/status-stones/compare.mjs
           OUT=extra-new.jsonl node game/verification/status-stones/compare.mjs
       - name: Matched early-level boss fights
-        if: github.event_name == 'workflow_dispatch'
         env:
           FROM: ${{ matrix.start }}
           TO: ${{ matrix.start }}
@@ -60,8 +58,6 @@ jobs:
           ACCURACY: '0.9'
           SEEDS: 2
         run: |
-          mkdir -p baseline/game/verification/status-stones
-          cp game/verification/status-stones/compare.mjs baseline/game/verification/status-stones/
           OUT=early-old.jsonl node baseline/game/verification/status-stones/compare.mjs
           OUT=early-new.jsonl node game/verification/status-stones/compare.mjs
       - uses: actions/upload-artifact@v4
