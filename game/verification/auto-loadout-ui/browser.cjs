@@ -43,7 +43,14 @@ const key='englishQuest.save.v5';
    await page.getByRole('button',{name:'装備',exact:true}).click();
    await page.locator('.auto-loadout-locks').waitFor();
    assert.equal(await page.getByLabel('おまかせ装備の変更対象').count(),0);
-   assert.doesNotMatch(await page.locator('#view').innerText(),/魔石|使用容量|変更対象|おまかせ装備の対象★/);
+   const tabs=page.getByRole('group',{name:'装備のメニュー'});
+   assert.deepEqual(await tabs.getByRole('button').allTextContents(),['武具','魔石']);
+   assert.equal(await tabs.getByRole('button',{name:'武具'}).getAttribute('aria-pressed'),'true');
+   assert.doesNotMatch(await page.locator('#view').evaluate(view=>{
+     const copy=view.cloneNode(true);
+     copy.querySelector('.stone-tabs').remove();
+     return copy.textContent;
+   }),/魔石|使用容量|変更対象|おまかせ装備の対象★/);
    await page.locator('.auto-loadout-locks summary').click();
    assert.equal(await page.locator('.auto-loadout-lock input').count(),8);
    assert.doesNotMatch(await page.locator('.auto-loadout-locks').innerText(),/魔石/);
