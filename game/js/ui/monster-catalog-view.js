@@ -1,3 +1,5 @@
+import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
+import { fixedSiteLootView } from './fixed-loot-view.js';
 import { stoneV3Active, luckStone } from '../adventure-stones-v3.js';
 import { materialIcon } from './item-icons.js?v=material-detail-1';
 import { makeRare } from '../rare-species.js';
@@ -183,11 +185,11 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
           : note('基礎報酬の記録なし'),
         known.stats && battleAp != null ? note('APは敵の中で最も高い区分を1戦につき1回付与。戦闘不能・石化中の仲間は対象外です。') : null,
         known.stats && (exp != null || reward) ? note('基礎経験値は遠征補正前。各仲間のLv・装備・回答条件によって実際の獲得量は変動。') : null),
-      section('ドロップアイテム',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
-        known.drops&&rr?note('敵1体あたりの基礎ドロップ率（戦闘報酬は別）。'):null,
-        known.drops&&rr?catalogDropNotes(data,dropInfo,rr).map(note):null),
-      known.drops&&!monster.arenaOnly?stoneProfileView(data,monster.id,true):null,
-      section('固有装備',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別の固有装備は未確認です。'):dropRows(namedRows)),
+      section('ドロップアイテム',fixedEquipmentRun(game)&&!monster.arenaOnly&&known.drops&&site?fixedSiteLootView(data,site.id):monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
+        !fixedEquipmentRun(game)&&known.drops&&rr?note('敵1体あたりの基礎ドロップ率（戦闘報酬は別）。'):null,
+        !fixedEquipmentRun(game)&&known.drops&&rr?catalogDropNotes(data,dropInfo,rr).map(note):null),
+      !fixedEquipmentRun(game)&&known.drops&&!monster.arenaOnly?stoneProfileView(data,monster.id,true):null,
+      fixedEquipmentRun(game)?null:section('固有装備',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別の固有装備は未確認です。'):dropRows(namedRows)),
       known.drops&&!refresh&&loot?section('通常素材の変換先',revealedEssenceDrops(data,game,monster,loot).filter(r=>r.material).map(({material,essence})=>note(material.name+' → '+essence.name))):null
     );
   }

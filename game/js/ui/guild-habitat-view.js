@@ -1,3 +1,5 @@
+import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
+import { fixedSiteLootView } from './fixed-loot-view.js';
 import { materialCleanupActive } from "../material-cleanup.js";
 import { affixV4Active } from '../affix-design-v4.js';
 import { catalogNameMatches,catalogSearch } from './catalog-search.js';
@@ -100,7 +102,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     const dropInfo = dropRefreshSiteInfo(data,id);
     if (!offer.purchased) {
       render(panel, heading, offer.price === null ? el('p', {}, '販売準備中です。')
-        : [el('p', {}, `買い切り ${yen(offer.price)}。生息モンスター・全階数・${dropInfo ? '入手装備の★・出やすい装備・素材・付きやすい効果' : '討伐レシピの進捗'}を確認できます。未遭遇の敵は「？？？」で表示します。`),
+        : [el('p', {}, `買い切り ${yen(offer.price)}。生息モンスター・全階数・${dropInfo ? '入手装備の★・出やすい装備・素材' : '討伐レシピの進捗'}を確認できます。未遭遇の敵は「？？？」で表示します。`),
           rewardState.regions.size ? el('p', {class:'small muted'}, '全モンスター観測：' + yen(offer.price) + '／全図鑑完成：購入額の3〜5倍') : null,
           el('button', {type:'button', class:'primary', disabled:game.gold<offer.price, onclick:()=>onBuy(id)},
             `ダンジョン情報を購入する（${yen(offer.price)}）`),
@@ -137,7 +139,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     render(panel, heading,
       dropInfo ? null : el('p', {class:'habitat-summary'}, el('strong', {}, `全${floors}階`),
         el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
-      showSiteDropRates(dropInfo,data),
+      fixedEquipmentRun(game)?fixedSiteLootView(data,id):showSiteDropRates(dropInfo,data),
       siteRewards && !Object.hasOwn(game.habitatPurchasePrices ?? {}, id)
         ? el('p', {class:'small muted'}, '購入額の記録がない場合、現在の販売価格を報酬の基準にします。') : null,
       siteRewards ? rewardGroup(data, siteRewards, onClaim, 'ダンジョンの調査報酬', '種') : null,
