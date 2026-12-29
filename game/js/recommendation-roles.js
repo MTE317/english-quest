@@ -111,7 +111,7 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
   const heal = preview.heal * (healing || (role==='healer' ? 1 : 0));
   // 対象★が未指定のときは従来のLv推定・評価幅。指定時は戦闘係数を使う。
   const band = context.targetStar ?? Math.ceil(member.lv/10);
-  const star = slot => context.targetStar != null && context.starForGear
+  const star = slot => context.starForGear
     ? context.starForGear(member.equip[slot]) : data.equipment.get(member.equip[slot]?.id)?.star ?? 1;
   const weaponFactor = weaponStarFactor(band,star('weapon'));
   const armorFactor = armorStarFactor(band,star('body'),star('head'),star('arm'));
@@ -149,4 +149,17 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
     + speed*st.spd*(1+rate('FIRST_SPD')*.4) + st.luk*.08
     + mana*st.mp*(1+rate('MP_SAVE')+rate('MP_ON_HIT')*2+rate('CRIT_MP')*st.crit*2)
     + (20+6*member.lv)*(utility + support*(role==='support' ? 1 : .5));
+}
+
+// Score authored, bounded special effects conservatively, using role priorities.
+// Conditional survival and pulse effects are not treated as always-on bonuses.
+export function fixedRecommendationBonus(member,st,loadout) {
+  const [offense,,guard,,mana] = roles[JOB_ROLES[member.job] ?? 'fighter'];
+  const baseline = 20+6*member.lv;
+  return loadout.specials.reduce((sum,s)=>sum
+    + offense*baseline*(s.direct_damage_add_pct??0)/100*(s.hp_lte_pct==null?1:.25)
+    + guard*(st.hp/5+st.def+st.res)*(-(s.incoming_direct_damage_pct??0))/100
+    + guard*st.hp/5*(s.end_round_hp_pct??0)/100
+    + mana*(s.end_round_mp_flat??0)
+    + guard*baseline*(s.lethal_survival_hp?0.1:0),0);
 }
