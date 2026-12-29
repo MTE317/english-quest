@@ -1,3 +1,4 @@
+import { isFixedEquipmentGear } from '../fixed-equipment.js';
 import { weaponStarFactor, armorStarFactor } from '../early-encounter-balance.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { SLOTS, SLOT_LABEL, gearDef } from '../character.js?v=perf-step8-1';
@@ -24,6 +25,7 @@ function statsTable(rows) {
 function gearName(data, gear) {
   if (!gear) return '未装備';
   const def = gearDef(data, gear);
+  if(isFixedEquipmentGear(gear))return def.name+' +'+gear.quality+'（★'+def.star+'）';
   return def.name + (gear.enh ? ' +' + gear.enh : '') + '（★' + def.star + '・' + rarityLabel(data, rarityOf(gear)) + '）';
 }
 

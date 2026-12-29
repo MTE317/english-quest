@@ -1,3 +1,5 @@
+import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
+import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { journeyTargetStar } from '../destination-star.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
@@ -85,7 +87,7 @@ function renderPartyTabs() {
 function showStorage() {
   partyTab = 'storage';
   renderPartyTabs();
-  render(view, el('h2', { class: 'chapter-title' }, '所持品'), storageView(data, session.game, storageSelection, {
+  render(view, el('h2', { class: 'chapter-title' }, '所持品'), (fixedEquipmentRun(session.game) ? fixedStorageView(data,session.game,storageSelection,session.inDungeon||session.readOnly?null:(uid,locked)=>{session.transactTown(g=>setStoredGearProtection(g,uid,locked));showStorage();}) : storageView(data, session.game, storageSelection, {
     onProtect: session.inDungeon || session.readOnly ? null : (uid,locked) => {
       try {
         session.transactTown(game=>setStoredGearProtection(game,uid,locked));
@@ -93,7 +95,7 @@ function showStorage() {
         view.querySelector('[data-gear-protection]')?.focus({preventScroll:true});
       } catch(error) { alert(error.message); }
     },
-  }));
+  })));
 }
 
 const pct = (x) => `${Math.round(x * 1000) / 10}%`;
@@ -191,7 +193,7 @@ function showParty() {
 function gearLabel(gear, member) {
   const def = gearDef(data, gear);
   const apt = usesEquipmentWeight(member) ? null : aptitudeGrade(data, member.job, def);
-  const enh = gear.enh ? `+${gear.enh}` : '';
+  const enh = fixedEquipmentRun(session.game) ? ' +'+gear.quality : gear.enh ? `+${gear.enh}` : '';
   return `${def.name}${enh}（★${def.star}${apt ? `・適正${apt}` : usesEquipmentWeight(member) ? `・重量${definitionWeight(data,def)}` : ''}）`;
 }
 
@@ -348,7 +350,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
           el('ul', {}, rows.map(row => el('li', {}, equipmentEffectContent(data, row)))))];
       });
       return el('section', { class: 'panel ability-effects' },
-        el('h3', {}, 'エンチャント・付与効果'),
+        el('h3', {}, fixedEquipmentRun(session.game)?'装備の固定効果':'エンチャント・付与効果'),
         groups.length ? groups : el('p', { class: 'small muted' }, '付与効果なし'));
     }
     function selectMode(mode) {
@@ -466,8 +468,8 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         const source = equipmentSlot(slot);
         const gear = m.equip[source];
         const def = gear ? gearDef(data, gear) : null;
-        const rarity = gear ? gearRarity(gear) : null;
-        const rarityName = gear ? gearRarityLabel(data, rarity) : null;
+        const rarity = gear && !fixedEquipmentRun(session.game) ? gearRarity(gear) : null;
+        const rarityName = gear ? (fixedEquipmentRun(session.game)?'品質 +'+gear.quality:gearRarityLabel(data, rarity)) : null;
         const name = source !== slot ? `【両手持ち】${gearLabel(gear, m)}` : gear ? gearLabel(gear, m) : '未装備';
         const icon = equipmentIcon(def, data) ?? armorIcon(slot);
         const button = el('button', { type: 'button',
@@ -482,6 +484,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         return el('li', {}, button);
       })),
     equipmentPanel,
+    fixedEquipmentRun(session.game)?el('a',{class:'btn',href:'index.html?facility=workshop'},'工房で魔石を装着・制作'):null,
     shieldSkillStatus(m),
     ] : abilityPanel());
   if (tab === 'equipment' && selectedSlot) selectSlot(selectedSlot);
@@ -573,6 +576,10 @@ function showSlot(index, slot, container, refresh) {
   const member = session.game.party[index];
   const key = `${member.id}:${slot}`;
   if (!equipmentSelection.has(key)) equipmentSelection.set(key, {});
+  if(fixedEquipmentRun(session.game)){
+    const operate=(uid)=>slot==='weapon'?confirmStoneOperation(session,data,'swapWeapon',{memberId:member.id,weaponUid:uid},uid===null?'主武器を外しますか？':'主武器を変更しますか？',refresh):(()=>{try{updateParty(g=>uid===null?unequip(data,g,g.party[index],slot):equipFromStorage(data,g,g.party[index],slot,uid));refresh();}catch(e){alert(e.message);}})();
+    render(container,fixedPicker({data,game:session.game,member,slot,state:equipmentSelection.get(key),readOnly:session.inDungeon||session.readOnly,onEquip:operate,onUnequip:()=>operate(null)}));return;
+  }
   render(container, equipmentPicker({ data, game: session.game, member, slot, state: equipmentSelection.get(key),
     readOnly: session.inDungeon || session.readOnly,
     onEquip: uid => {
@@ -593,7 +600,7 @@ function showSlot(index, slot, container, refresh) {
 (async () => {
   try {
     if (showBlockedSave(view, session)) return;
-    data = await loadGameData();
+    data = await loadGameData({includeFixedEquipmentCatalog:fixedEquipmentRun(session.game)});
     if (session.game?.party && !session.readOnly) { normalizeSessionGame(data, session); session.save(); }
     if (session.hasSave && session.game?.party) {
       if (partyTab === 'storage') showStorage(); else showParty();

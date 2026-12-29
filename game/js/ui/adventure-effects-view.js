@@ -1,3 +1,4 @@
+import { FIXED_CATEGORY_MULTIPLIERS,FIXED_PRECISE_MULTIPLIERS,FIXED_ARMOR_PART_MULTIPLIER } from '../fixed-equipment-drops.js';
 import { materialASite, jewelFamily, jewelId } from '../material-economy-a.js';
 import { STONE_V3, stoneGrade, stoneFocusChance, equipStone, imprintStone, stoneFamily } from '../adventure-stones-v3.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
@@ -11,7 +12,7 @@ import { effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { DUNGEON_LOOT_CATEGORIES as categories } from '../dungeon-loot-profile.js';
 import { materialIcon, materialIconKey, spriteIcon } from './item-icons.js?v=material-detail-1';
 
-const labels={precise:'装備探索',enchant:'エンチャント指定',rarity:'レアリティ上昇',
+const labels={search:'装備大分類探索',quantity:'装備数量上昇',quality:'装備品質上昇',precise:'装備探索',enchant:'エンチャント指定',rarity:'レアリティ上昇',
   monster:'魔物探索',discovery:'ダンジョン探索',bounty:'賞金首探索',offense:'攻勢',
   element_guard:'属性結界',status_guard:'状態異常結界'};
 const effectGroups = [
@@ -20,7 +21,7 @@ const effectGroups = [
   { name: '戦闘', tone: 'combat', keys: ADVENTURE_COMBAT_KEYS_V4 },
 ];
 // Use generic category art until the concrete material is known.
-const materialEffectSprites = {
+const materialEffectSprites = {search:'equipment-magic-stone',quantity:'equipment-magic-stone',quality:'star-luck-crystal',
   precise:'equipment-magic-stone', enchant:'imprint-stone',
   rarity:'star-luck-crystal', bounty:'adventure-jewel', offense:'adventure-jewel',
   element_guard:'adventure-jewel', status_guard:'adventure-jewel',
@@ -29,7 +30,7 @@ export function effectMaterialSprite(entry, paidStoneId) {
   if (!entry) return null;
   const stone = entry.stone ?? entry.stoneId ?? paidStoneId;
   if (stone) return materialIconKey(stone);
-  if (entry.key === 'precise' && entry.target?.kind) return materialIconKey(equipStone(entry.target.kind));
+  if (entry.key === 'precise' && entry.target?.kind && !['small_shield','great_shield','shield'].includes(entry.target.kind)) return materialIconKey(equipStone(entry.target.kind));
   if (entry.key === 'enchant' && stoneFamily(entry.target)) return materialIconKey(imprintStone(stoneFamily(entry.target),0));
   const family = jewelFamily(entry.key,entry.target);
   if (family && (entry.key === 'bounty' || entry.target !== undefined)) return materialIconKey(jewelId(family));
@@ -42,12 +43,13 @@ const rawStock=game=>game.storage?.materials??{};
 const stringKey=x=>JSON.stringify(x);
 const matName=(data,id)=>data.materials.get(id)?.name??id;
 function targetLabel(data,key,target){
+  if(key==='search')return ({weapon:'武器',armor:'防具',shield:'盾',cloak:'マント',accessory:'アクセサリー'})[target.category];
   if(key==='precise'){
     const {category,kind,part}=target;
     if(category==='cloak'&&kind)return categories[category];
     const name=category==='cloak'?'マント':category==='weapon'?data.weaponTypes.get(kind)?.name:
       category==='armor'?armor[kind]:kinds[kind];
-    return [categories[category],kind?(name??kind):null,part?parts[part]:null].filter(Boolean).join('・');
+    return [categories[category]??({shield:'盾',cloak:'マント'})[category],kind?(name??kind):null,part?parts[part]:null].filter(Boolean).join('・');
   }
   if(key==='enchant')return effectLabel(data,target,{v4:true});
   if(key==='offense')return offensive[target];
@@ -57,6 +59,7 @@ function targetLabel(data,key,target){
 }
 function entryLabel(data,e){return labels[e.key]+(e.target===undefined?'':'：'+targetLabel(data,e.key,e.target));}
 function detail(ctx,e,showDuration=true){
+  if(ctx.fixedEquipment){if(e.key==='search')return '抽選重み ×'+FIXED_CATEGORY_MULTIPLIERS[e.target.category];if(e.key==='precise')return '抽選重み ×'+(e.target.part?FIXED_ARMOR_PART_MULTIPLIER:FIXED_PRECISE_MULTIPLIERS[e.target.category]);if(e.key==='quantity')return '装備の追加抽選 +25%';if(e.key==='quality')return '高品質の抽選重み上昇・踏破済み限定';}
   if(e.key==='precise')return '対象の抽選重み ×'+adventureSearchMultiplier(e.target,e.key==='precise');
   if(e.key==='enchant'){
     const matched=dungeonProfileV4(ctx.siteId)?.theme===design.families[design.targets[e.target].family].theme;
@@ -67,7 +70,7 @@ function detail(ctx,e,showDuration=true){
   return showDuration && ADVENTURE_COMBAT_KEYS_V4.includes(e.key) ? `${value}・3戦` : value;
 }
 function effectInfo(data, ctx, entry, state, action = '', paidStoneId) {
-  const group = effectGroups.find(({ keys }) => keys.includes(entry?.key));
+  const group = (ctx.fixedEquipment?fixedGroups:effectGroups).find(({ keys }) => keys.includes(entry?.key));
   const target = entry?.target === undefined ? '' : targetLabel(data, entry.key, entry.target);
   return [
     el('span', { class: 'adventure-v4-icon', 'data-tone': group?.tone, 'aria-hidden': 'true' },
@@ -80,7 +83,10 @@ function effectInfo(data, ctx, entry, state, action = '', paidStoneId) {
       action ? el('span', { class: 'adventure-v4-action' }, action) : null) : null,
   ];
 }
+const fixedGroups=[{name:'報酬',tone:'loot',keys:['search','precise','quantity','quality']},...effectGroups.slice(1)];
 function options(data,ctx,key,others){
+  if(ctx.fixedEquipment&&key==='search')return [...new Set(ctx.pool.map(r=>r.category))].map(category=>({category}));
+  if(ctx.fixedEquipment&&key==='precise'){const map=new Map();for(const r of ctx.pool){if(r.category==='cloak')continue;const target={category:r.category,kind:r.kind};map.set(stringKey(target),target);if(r.category==='armor'){const t={...target,part:r.def.slot};map.set(stringKey(t),t);}}return [...map.values()];}
   if(key==='precise'){
     const rows=ctx.pool, unique=new Map();
     for(const row of rows){
@@ -118,6 +124,7 @@ function quotePreview(data,game,ctx,selection,{departure=false}={}){
     note([departure ? `遠征費 ${formatGold(fee)}` : null,
       departure && gold !== undefined && gold > 0 ? `追加効果 ${formatGold(gold)}` : null,
       `所持 ${formatGold(game.gold)}`].filter(Boolean).join(' ／ ')),
+    ...(!quote?(requirements??[]).filter(r=>r.fixedPayment).map(r=>materialLine(r.fixedPayment.id,matName(data,r.fixedPayment.id),r.fixedPayment.count,stock[r.fixedPayment.id]??0)):[]),
     ...(!quote?(requirements??[]).filter(r=>r.jewel).map(r=>materialLine(r.jewel.id,matName(data,r.jewel.id),r.jewel.count,stock[r.jewel.id]??0)):[]),
     ...(!quote?(requirements??[]).filter(r=>r.stones?.length).map(r=>{
       const label=entryLabel(data,r)+'：'+r.stones.map(id=>matName(data,id)+'（'+(stock[id]??0)+'個）').join(' または ')+' ×1';
@@ -149,7 +156,7 @@ function editEffect(data,game,ctx,others,initial,apply,{field=false,overwrite=fa
       return choices.length ? [el('optgroup',{label:name},choices)] : [];
     }):targets.map(chooseTarget);
     const chooseEffect = k => el('option', { value: k, selected: k === key }, labels[k]);
-    const effectOptions = field ? ADVENTURE_COMBAT_KEYS_V4.map(chooseEffect) : effectGroups.map(({ name, keys }) =>
+    const effectOptions = field ? ADVENTURE_COMBAT_KEYS_V4.map(chooseEffect) : (ctx.fixedEquipment?fixedGroups:effectGroups).map(({ name, keys }) =>
       el('optgroup', { label: name }, keys.map(chooseEffect)));
     sheet.show([el('label',{class:'adventure-v4-control'},'効果',el('select',{class:'select','aria-label':'追加効果の種類',onchange:e=>{key=e.target.value;target=undefined;stone=undefined;draw();}},
       effectOptions)),
@@ -172,7 +179,14 @@ export function departureAdventureV4(data,session,node,state,onChange){
   const preview=quotePreview(data,session.game,ctx,entries,{departure:true});
   const last=session.game.worldJourney?.lastDeparture?.adventureSelection;
   let firstPanel=null;
-  if(!ctx.cleared){
+  if(!ctx.cleared&&ctx.fixedEquipment){
+    const families=materialASite(node.id).imprint.map(([id])=>id);
+    const family=families.includes(state.firstStoneChoice?.family)?state.firstStoneChoice.family:families[0];
+    const firstStoneChoice={family};
+    if(preview.quote)preview.quote.firstStoneChoice=firstStoneChoice;
+    firstPanel=el('details',{class:'adventure-v4-payment'},el('summary',{},'初踏破報酬：魔石制作素材'),el('label',{},'選ぶ刻印素材',el('select',{class:'select','aria-label':'刻印素材',onchange:e=>{state.firstStoneChoice={family:e.target.value};onChange();}},families.map(id=>el('option',{value:id,selected:id===family},data.materials.get('ms_imprint_'+id.replace(':','_'))?.name??STONE_V3.imprintNames[id]??id)))));
+  }
+  if(!ctx.cleared&&!ctx.fixedEquipment){
     const profile=materialASite(node.id);
     const kinds=profile.equip.map(([id])=>id);
     const families=profile.imprint.map(([id])=>id);
@@ -193,10 +207,10 @@ export function departureAdventureV4(data,session,node,state,onChange){
   const panel=el('section',{class:'ex-box ex-stack adventure-v4','aria-label':'冒険追加効果'},
     el('div',{class:'ex-title'},el('h3',{},el('span',{class:'ex-burner','aria-hidden':'true'}),'冒険追加効果',
       el('small',{class:'adventure-v4-count'},`${entries.length} / ${ADVENTURE_SLOTS_V4.length}`)),
-      last?.length?button('前回の設定',()=>{state.adventureSelection=structuredClone(last).filter(e=>e.key!=='monster'||ctx.hasMonster).filter(e=>e.key!=='discovery'||ctx.hasDiscovery);onChange();},{class:'ex-link',disabled:session.readOnly}):null),
+      last?.length?button('前回の設定',()=>{state.adventureSelection=structuredClone(last).filter(e=>!ctx.fixedEquipment||!['rarity','enchant'].includes(e.key)).filter(e=>e.key!=='monster'||ctx.hasMonster).filter(e=>e.key!=='discovery'||ctx.hasDiscovery);onChange();},{class:'ex-link',disabled:session.readOnly}):null),
     el('div',{class:'adventure-v4-slots'},ADVENTURE_SLOTS_V4.map((_,i)=>{
       const entry = entries[i];
-      const kind = effectGroups.find(({keys})=>keys.includes(entry?.key));
+      const kind = (ctx.fixedEquipment?fixedGroups:effectGroups).find(({keys})=>keys.includes(entry?.key));
       return button(effectInfo(data,ctx,entry,kind?{label:kind.name,tone:kind.tone}:null,entry?'変更 ›':'追加 ›',preview.quote?.slots[i]?.stoneId),
       ()=>{const others=entries.filter((_,j)=>j!==i);editEffect(data,session.game,ctx,others,entry,e=>{
         const next=[...entries];if(e){next[i]=e;state.adventureSelection=next.filter(Boolean);}else{next.splice(i,1);state.adventureSelection=next;}onChange();
