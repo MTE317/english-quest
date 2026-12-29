@@ -1,3 +1,5 @@
+import { BASE_DROP_COUNT } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
+import { currentMonsterRole } from './enemy-placement-role.js';
 import { fixedEquipmentRun, FIXED_CONTROL_KEYS, fixedControlRequirement } from './fixed-equipment-acquisition.js';
 import { EXPLORATION_FEES, hasExplorationMonsters } from './exploration-effects.js';
 import { hasDiscoveryBoost } from './world-discovery.js?v=exploration-3';
@@ -36,7 +38,13 @@ export function adventureContextV4(data,game,siteId) {
   const pool=fixed?fixedCatalog.atStar(node.rank).map(r=>({category:r.category,kind:r.subtype,def:{slot:r.slot,armorWeight:r.subtype}}))
     :dropRefreshPool(data,node.rank).flatMap(row=>row.defs.map(def=>({category:row.category,kind:row.kind,def})));
   const plannedBattles=fixed?data.dungeonFloors.filter(r=>r.dungeonId===siteId).reduce((n,r)=>n+r.battles,0):undefined;
-  return {star:node.rank,siteId,pool,...(fixed?{fixedEquipment:true,fixedCatalog,plannedBattles}:{}),stoneV3:stoneV3Active(data),materialCleanup:materialCleanupActive(data),materialEconomyA:materialAActive(data),cleared:(game.cleared?.[siteId]??0)>0,
+  // One roll per fixed fight, including dual bosses. Optional bounties never raise the quote.
+  const expectedGear=fixed?Object.values(node.fixedBattles??{}).reduce((count,battle)=>{
+    const role=currentMonsterRole(data,battle.boss)==='midboss'?'midboss':'boss';
+    return count+BASE_DROP_COUNT[role]-BASE_DROP_COUNT.normal;
+  },plannedBattles*BASE_DROP_COUNT.normal):0;
+  return {star:node.rank,siteId,pool,...(fixed?{fixedEquipment:true,fixedCatalog,plannedBattles,expectedGear,
+    baseSale:data.balance.equipment_economy.sale.baseByStar[node.rank-1]}:{}),stoneV3:stoneV3Active(data),materialCleanup:materialCleanupActive(data),materialEconomyA:materialAActive(data),cleared:(game.cleared?.[siteId]??0)>0,
     hasMonster:materialAActive(data)&&hasExplorationMonsters(data,game,siteId), hasDiscovery:materialAActive(data)&&hasDiscoveryBoost(data,game,node),
     hasBounty:!node.bounties||node.bounties.length>0};
 }

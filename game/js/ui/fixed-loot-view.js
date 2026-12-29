@@ -1,3 +1,4 @@
+import { catalystSources } from '../fixed-equipment-economy.js';
 import { magicCoreId,magicImprintId } from '../magic-stone-economy.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { materialASite, jewelId } from '../material-economy-a.js';
@@ -12,11 +13,12 @@ export function fixedSiteLootView(data,id){
   const favored=dungeonProfileV4(id)?.category;
   const weight=Object.entries(FIXED_DROP_CATEGORIES).map(([k,v])=>[k,v*(k===favored?FIXED_SITE_MULTIPLIERS[k]:1)]);
   const sum=weight.reduce((n,[,v])=>n+v,0);
-  const sources=[fixedExplorationId(node.rank),fixedQualityMaterialId(node.rank),magicCoreId(node.rank),jewelId(site.jewel),
+  const catalysts=new Set((node.habitat??[]).flatMap(h=>catalystSources(data.monsters.get(h.id)?.types)));
+  const sources=[...catalysts,fixedExplorationId(node.rank),fixedQualityMaterialId(node.rank),magicCoreId(node.rank),jewelId(site.jewel),
     ...site.imprint.map(([family])=>magicImprintId(family))];
   return el('section',{class:'panel'},el('h4',{},'装備・素材の傾向'),note('★'+node.rank+' ／ '+ (favored?label[favored]+'が出やすい':'共通比率')),
     weight.map(([k,v])=>note(label[k]+' '+Math.round(v/sum*100)+'%')),
-    note('装備品質 +0〜+3、上位★の追加抽選あり'),el('h4',{},'入手機会のある素材'),
+    note(node.rank<12?'装備品質 +0〜+3。10%で次の★の装備（+0）':'装備品質 +0〜+3'),el('h4',{},'入手機会のある素材'),
     sources.filter(mid=>data.materials.has(mid)).map(mid=>note(data.materials.get(mid).name)));
 }
 export function fixedLootCatalogView(data,game,state,onHabitat){

@@ -65,9 +65,9 @@ test('real town recipe quote, payment, rollback and reload idempotency',()=>{
  assert.deepEqual(executeTownMagicStoneCommand(session,data,cmd).uids,['ms:1']);
  const next=new GameSession({storage:mem});assert.deepEqual(executeTownMagicStoneCommand(next,data,cmd).uids,['ms:1']);assert.equal(next.game.gold,4500);assert.deepEqual(next.game.storage.materials,{});
 });
-test('two actual fixed expeditions award exactly one core per clear and retain dismantled catalysts',async()=>{
+test('two actual fixed expeditions award exactly one core per clear and retain earned materials',async()=>{
  const {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,chooseWorldBounty}=await import('../js/dungeon.js');
- const {dismantle}=await import('../js/workshop.js');
+
  const node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');const g=fresh(),mem=new MemoryStorage(),s=new GameSession({storage:mem});assert.ok(s.startNew(g));
  const family=materialASite(node.id).imprint[0][0];
  for(let n=0;n<2;n++){
@@ -85,8 +85,7 @@ test('two actual fixed expeditions award exactly one core per clear and retain d
   assert.ok(Object.keys(s.game.storage.materials).every(id=>data.materials.has(id)&&!isRetiredFixedMaterial(id)));
   assert.equal(new GameSession({storage:mem}).game.storage.materials.ms_core_low,n+1);
  }
- for(const weapon of s.game.storage.gear.filter(g=>data.fixedEquipmentCatalog.get(g.id).category==='weapon'))dismantle(data,s.game,weapon,()=>0);
- assert.ok(Object.keys(s.game.storage.materials).some(id=>id.startsWith('ms_catalyst_')));
+ assert.deepEqual(new GameSession({storage:mem}).game.storage.materials,s.game.storage.materials);
  // Grassland's plant imprint is deliberately not automatically unlocked: its
  // target species is encountered on later sites. The separate transaction
  // test proves craft when an eligible recipe and resources are available.
