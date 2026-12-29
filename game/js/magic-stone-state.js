@@ -1,0 +1,184 @@
+import { magicStoneCatalog, magicStoneCapacity } from './magic-stone-catalog.js';
+
+export const MAGIC_STONE_SCHEMA = 1;
+// Only the dedicated command adapter uses this capability. Old gear/UI writes
+// stay on ordinary transactTown and cannot silently change a dedicated loadout.
+export const MAGIC_STONE_TOWN_TX = Symbol('magic-stone-town-transaction');
+const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const safe = n => Number.isSafeInteger(n);
+const err = message => { throw new Error(message); };
+const uidNumber = uid => {
+  if (typeof uid !== 'string' || !/^ms:[1-9][0-9]*$/.test(uid)) return null;
+  const n=Number(uid.slice(3)); return safe(n)&&n>0?n:null;
+};
+export const emptyMagicStoneState = () => ({schemaVersion:MAGIC_STONE_SCHEMA,nextUid:1,revision:0,instances:[],receipts:[]});
+export const readMagicStoneState = game => game?.magicStoneV1 ?? emptyMagicStoneState();
+export const equippedMagicStones = (game,memberId) =>
+  readMagicStoneState(game).instances.filter(s=>s.ownerMemberId===memberId).sort((a,b)=>a.slotIndex-b.slotIndex);
+const same = (a,b) => JSON.stringify(a)===JSON.stringify(b);
+const weaponRef = member => {
+  const w=member?.equip?.weapon;
+  return w?{uid:w.uid,id:w.id}:null;
+};
+
+export function assertMagicStoneState(game) {
+  if (!Object.hasOwn(game??{},'magicStoneV1')) return;
+  const s=game.magicStoneV1;
+  if (!record(s)||s.schemaVersion!==MAGIC_STONE_SCHEMA||!safe(s.nextUid)||s.nextUid<1||
+      !safe(s.revision)||s.revision<0||!Array.isArray(s.instances)||!Array.isArray(s.receipts))
+    err('魔石の保存形式が不正または未対応です。');
+  const members=new Set(), slots=new Set(), uids=new Set(), requestIds=new Set(), assigned=new Map();
+  for(const m of game.party??[]) {
+    if(typeof m.id!=='string'||members.has(m.id)) err('仲間の識別情報が不正です。');
+    members.add(m.id);
+  }
+  for(const item of s.instances) {
+    const n=uidNumber(item?.uid);
+    if (!record(item)||n===null||n>=s.nextUid||uids.has(item.uid)||
+      typeof item.itemId!=='string'||!item.itemId||item.itemId.length>150)
+      err('魔石の識別情報が不正です。');
+    uids.add(item.uid);
+    if(item.ownerMemberId===null) {
+      if(item.slotIndex!==null) err('未装着魔石の枠が不正です。');
+    } else {
+      if(typeof item.ownerMemberId!=='string'||!members.has(item.ownerMemberId)||
+        !Number.isInteger(item.slotIndex)||item.slotIndex<0||item.slotIndex>3)
+        err('魔石の装着先が不正です。');
+      const key=JSON.stringify([item.ownerMemberId,item.slotIndex]);
+      if(slots.has(key))err('魔石の装着枠が重複しています。');
+      slots.add(key);
+      const def=magicStoneCatalog.item(item.itemId);
+      if(def){
+        const owner=assigned.get(item.ownerMemberId)??{effects:new Set(),exclusive:new Set(),group:null,cost:0};
+        if(owner.effects.has(def.effectId)||(def.exclusive&&owner.exclusive.has(def.exclusive))||
+          (def.group!=='all'&&owner.group&&owner.group!==def.group))
+          err('魔石の保存された装着構成が不正です。');
+        owner.effects.add(def.effectId);
+        if(def.exclusive)owner.exclusive.add(def.exclusive);
+        if(def.group!=='all')owner.group=def.group;
+        owner.cost+=def.cost;
+        if(owner.cost>4)err('魔石容量を超えた保存情報です。');
+        assigned.set(item.ownerMemberId,owner);
+      }
+    }
+  }
+  if(s.receipts.length!==s.revision)err('魔石の取引記録が欠けています。');
+  for(const [index,receipt] of s.receipts.entries()) {
+    if(!record(receipt)||!validRequestId(receipt.requestId)||requestIds.has(receipt.requestId)||
+      typeof receipt.fingerprint!=='string'||!record(receipt.result)||
+      !safe(receipt.result.revision)||receipt.result.revision!==index+1)
+      err('魔石の取引記録が不正です。');
+    requestIds.add(receipt.requestId);
+  }
+  // Unknown item IDs are intentionally retained, never auto-deleted or applied.
+}
+export function validRequestId(value) {
+  return typeof value==='string' && /^[A-Za-z0-9:_-]{1,128}$/.test(value);
+}
+export function magicStoneProgressStar(data,game) {
+  // The public D-route distinguishes main / sub / hidden. Only main route nodes
+  // reachable from legitimately unlocked region stones count. Do not use gear/Lv.
+  const routes=data.worldRoutes, kinds=data.worldDiscovery?.kindByKey;
+  const journey=game.worldJourney;
+  if(!routes||!kinds||!journey)return 1;
+  const open=new Set(journey.stones??[]), seen=new Set(journey.seen??[]);
+  const stones=routes.stones.filter(s=>open.has(s.id));
+  const regions=new Set(stones.map(s=>s.region??1));
+  const entries=new Set(stones.flatMap(s=>s.entries??[]));
+  return Math.max(1,...routes.nodes.filter(n=>!n.pending && kinds[n.key]==='main' &&
+    regions.has(n.region??1) && (entries.has(n.key)||seen.has(n.key)) &&
+    Number.isInteger(n.rank)&&n.rank>=1&&n.rank<=12).map(n=>n.rank));
+}
+export function magicStoneInventoryView(game) {
+  assertMagicStoneState(game);
+  const totals=new Map(), quarantined=[];
+  for(const instance of readMagicStoneState(game).instances) {
+    const def=magicStoneCatalog.item(instance.itemId);
+    if(!def){quarantined.push({...instance});continue;}
+    const row=totals.get(def.itemId)??{itemId:def.itemId,loose:0,equipped:[]};
+    if(instance.ownerMemberId===null)row.loose++;
+    else row.equipped.push({uid:instance.uid,memberId:instance.ownerMemberId,slotIndex:instance.slotIndex});
+    totals.set(def.itemId,row);
+  }
+  return {rows:[...totals.values()],quarantined};
+}
+export function validateMagicStoneLoadout(instances,{star,group,knownRaces=new Set()}) {
+  const effectIds=new Set(),exclusive=new Set(),slots=new Set(),uids=new Set();
+  let used=0;
+  const capacity=magicStoneCapacity(star);
+  for(const instance of instances) {
+    if(uids.has(instance.uid)||!Number.isInteger(instance.slotIndex)||instance.slotIndex<0||instance.slotIndex>3||slots.has(instance.slotIndex))
+      err('魔石または枠が重複しています。');
+    uids.add(instance.uid);slots.add(instance.slotIndex);
+    const def=magicStoneCatalog.item(instance.itemId);
+    if(!def)err('未対応の魔石が装着されています。');
+    if(def.group!=='all'&&def.group!==group)err('主武器グループが一致しません。');
+    if(def.unlockStar>star)err('魔石はまだ解禁されていません。');
+    if(def.exclusive==='race'&&!knownRaces.has(def.target))err('該当種族の情報が未解禁です。');
+    if(effectIds.has(def.effectId))err('同じ魔石効果は重複装着できません。');
+    effectIds.add(def.effectId);
+    if(def.exclusive) {
+      if(exclusive.has(def.exclusive))err('排他グループの魔石は1個までです。');
+      exclusive.add(def.exclusive);
+    }
+    used+=def.cost;
+    if(used>capacity)err('魔石容量を超えています。');
+  }
+  return {used,capacity};
+}
+export function incompatibleMagicStoneUids(game,memberId,newGroup) {
+  return equippedMagicStones(game,memberId).filter(s=>{
+    const def=magicStoneCatalog.item(s.itemId);
+    return !def || (def.group!=='all'&&def.group!==newGroup);
+  }).map(s=>s.uid).sort();
+}
+
+/** Frozen expedition projection; mainWeaponRef is resolved with the same gear
+ * definition when B-5.2 consumes the snapshot, not from the live weapon. */
+export function expeditionMagicStoneSnapshot(game) {
+  assertMagicStoneState(game);
+  return {
+    schemaVersion: MAGIC_STONE_SCHEMA,
+    members:(game.party??[]).map(m=>({memberId:m.id,mainWeaponRef:weaponRef(m),
+      stones:equippedMagicStones(game,m.id).flatMap(s=>{
+        const def=magicStoneCatalog.item(s.itemId);
+        return def?[{uid:s.uid,itemId:s.itemId,effectId:def.effectId,rank:def.rank,group:def.group,slotIndex:s.slotIndex}]:[];
+      })})),
+  };
+}
+export function hasMagicStoneInstances(game) {
+  return !!game?.magicStoneV1?.instances?.length;
+}
+export function assertOrdinaryMagicStoneMutation(before,after) {
+  if(!same(before?.magicStoneV1,after?.magicStoneV1))err('魔石の変更は専用の町取引で行ってください。');
+  if(!hasMagicStoneInstances(before))return;
+  for(const member of before.party??[]) {
+    const dedicated=equippedMagicStones(before,member.id).some(s=>{
+      const def=magicStoneCatalog.item(s.itemId);
+      return !def||def.group!=='all';
+    });
+    if(dedicated&&!same(weaponRef(member),weaponRef(after.party?.find(m=>m.id===member.id))))
+      err('専用魔石の返却内容を確認してから主武器を変更してください。');
+  }
+}
+export function assertMagicStoneSave(data) {
+  assertMagicStoneState(data.game);
+  if(!data.run)return;
+  if(data.run.snapshot)assertMagicStoneState(data.run.snapshot);
+  const stored=data.run.expeditionStoneSnapshot;
+  if(!stored) {
+    if(hasMagicStoneInstances(data.game)||hasMagicStoneInstances(data.run.snapshot))
+      err('遠征中の魔石スナップショットがありません。');
+    return;
+  }
+  if(!data.run.snapshot||!same(readMagicStoneState(data.run.snapshot),readMagicStoneState(data.game))||
+    !same(stored,expeditionMagicStoneSnapshot(data.run.snapshot)))
+    err('遠征中の魔石保存情報が一致しません。');
+  // Do not permit equipped weapon swaps or ownership changes mid-expedition.
+  if(hasMagicStoneInstances(data.game)) {
+    for(const row of stored.members) {
+      const member=data.game.party?.find(m=>m.id===row.memberId);
+      if(!member||!same(row.mainWeaponRef,weaponRef(member))) err('遠征中の主武器が変わっています。');
+    }
+  }
+}
