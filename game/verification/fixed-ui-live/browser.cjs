@@ -151,18 +151,26 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
     const {loadGameData}=await import('./js/gamedata.js?v=perf-step8-1');
     const {createNewGame,defaultPartySpecs}=await import('./js/game-state.js?v=perf-step8-1');
     const {makeFixedEquipmentGear}=await import('./js/fixed-equipment.js');
-    const {elementResistancePanel}=await import('./js/ui/element-resistance.js?v=ally-grades-1');
-    const {statusSusceptibilityPanel}=await import('./js/ui/status-susceptibility.js?v=ally-grades-1');
+    const {elementResistancePanel}=await import('./js/ui/element-resistance.js?v=ally-symbols-1');
+    const {statusSusceptibilityPanel}=await import('./js/ui/status-susceptibility.js?v=ally-symbols-1');
     const data=await loadGameData({includeFixedEquipmentCatalog:true});
     const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
+    game.party[0].lv=120;
     game.party[0].equip.cloak=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,'cloak_travel_s1',0);
+    game.party[0].equip.accessory1=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,'acc_status_venom_s2',0);
     document.querySelector('#view').replaceChildren(elementResistancePanel(data,game,0),statusSusceptibilityPanel(data,game,0));
   });
   assert.equal(await page.locator('.ally-legend li').count(),12);
   const fire=page.locator('.element-resistance .status-susceptibility-item').filter({hasText:'炎'});
-  assert.equal(await fire.locator('.ally-rate').innerText(),'×0.98');
-  assert.equal(await fire.locator('.ally-mark').count(),0);
-  assert.ok(await page.locator('.status-susceptibility .ally-rate').count());
+  assert.equal(await fire.locator('dd').innerText(),'');
+  assert.equal(await fire.locator('dd').getAttribute('aria-label'),'標準');
+  const poison=page.locator('.status-susceptibility-item').filter({has:page.getByText('毒',{exact:true})});
+  assert.equal(await poison.locator('dd').innerText(),'○');
+  assert.equal(await poison.locator('dd').getAttribute('aria-label'),'耐性');
+  for(const panel of ['.element-resistance','.status-susceptibility']){
+    assert.doesNotMatch(await page.locator(panel).innerText(),/[0-9%％]/);
+    assert.equal(await page.locator(panel+' .ally-legend .ally-mark').allTextContents().then(m=>m.join('')),'×▲○◎★');
+  }
   await overflow();
   // Real candidate dialogs with a separate, unsaved party. Check visible changes,
   // unchanged rows and the same-symbol change from +2 to +20 on small screens.

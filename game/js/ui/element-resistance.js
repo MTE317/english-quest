@@ -1,13 +1,12 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { allyElementResistances } from '../element-resistance.js?v=ally-grades-1';
-import { resistanceGrid, resistanceLegend } from './ally-resistance.js';
+import { resistanceGrid, resistanceLegend } from './ally-resistance.js?v=ally-symbols-1';
 
 export function elementResistancePanel(data, game, index) {
   const rows = allyElementResistances(data, game, index);
   const categories = [...new Set(rows.map(row => row.category))];
   return el('section', { class: 'panel element-resistance', 'aria-label': '属性耐性' },
     el('h3', {}, '属性耐性'),
-    el('p', {class:'small muted'}, '各属性から受けるダメージの倍率です。'),
     resistanceLegend(),
     categories.map(category => el('div', {},
       el('h4', {}, category),
