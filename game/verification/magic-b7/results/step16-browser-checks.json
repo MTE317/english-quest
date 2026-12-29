@@ -1,0 +1,236 @@
+[
+  {
+    "width": 1280,
+    "height": 900,
+    "mobile": false,
+    "checks": [
+      {
+        "name": "new-game",
+        "ok": true
+      },
+      {
+        "name": "unpaid-dungeon-information",
+        "ok": true
+      },
+      {
+        "name": "guild-once-reload",
+        "ok": true
+      },
+      {
+        "name": "shop-direct-adventure-cutover",
+        "ok": true
+      },
+      {
+        "name": "shop-purchase-modal",
+        "ok": true
+      },
+      {
+        "name": "workshop-no-gear-crafting-or-dismantling",
+        "ok": true
+      },
+      {
+        "name": "fixed-gear-sale-cancel-confirm-and-ownership",
+        "ok": true
+      },
+      {
+        "name": "temple-and-party",
+        "ok": true
+      },
+      {
+        "name": "records-and-journal",
+        "ok": true
+      },
+      {
+        "name": "region-name-and-map",
+        "ok": true
+      },
+      {
+        "name": "quiz-and-save-reload",
+        "ok": true
+      },
+      {
+        "name": "battle-reward-and-feather-return",
+        "ok": true
+      },
+      {
+        "name": "cleared-victory-priority",
+        "ok": true
+      },
+      {
+        "name": "map-and-art-6",
+        "ok": true
+      },
+      {
+        "name": "map-and-art-7",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "failedResponses": [],
+    "carry": {
+      "checkedAfterReload": true,
+      "victoryOrder": true
+    },
+    "expedition": {
+      "answered": 11,
+      "gearBanked": 1,
+      "gold": 380
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mobile": true,
+    "checks": [
+      {
+        "name": "new-game",
+        "ok": true
+      },
+      {
+        "name": "unpaid-dungeon-information",
+        "ok": true
+      },
+      {
+        "name": "guild-once-reload",
+        "ok": true
+      },
+      {
+        "name": "shop-direct-adventure-cutover",
+        "ok": true
+      },
+      {
+        "name": "shop-purchase-modal",
+        "ok": true
+      },
+      {
+        "name": "workshop-no-gear-crafting-or-dismantling",
+        "ok": true
+      },
+      {
+        "name": "fixed-gear-sale-cancel-confirm-and-ownership",
+        "ok": true
+      },
+      {
+        "name": "temple-and-party",
+        "ok": true
+      },
+      {
+        "name": "records-and-journal",
+        "ok": true
+      },
+      {
+        "name": "region-name-and-map",
+        "ok": true
+      },
+      {
+        "name": "quiz-and-save-reload",
+        "ok": true
+      },
+      {
+        "name": "battle-reward-and-feather-return",
+        "ok": true
+      },
+      {
+        "name": "cleared-victory-priority",
+        "ok": true
+      },
+      {
+        "name": "map-and-art-6",
+        "ok": true
+      },
+      {
+        "name": "map-and-art-7",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "failedResponses": [],
+    "carry": {
+      "checkedAfterReload": true,
+      "victoryOrder": true
+    },
+    "expedition": {
+      "answered": 10,
+      "gearBanked": 2,
+      "gold": 440
+    }
+  },
+  {
+    "width": 320,
+    "height": 800,
+    "mobile": true,
+    "checks": [
+      {
+        "name": "new-game",
+        "ok": true
+      },
+      {
+        "name": "unpaid-dungeon-information",
+        "ok": true
+      },
+      {
+        "name": "guild-once-reload",
+        "ok": true
+      },
+      {
+        "name": "shop-direct-adventure-cutover",
+        "ok": true
+      },
+      {
+        "name": "shop-purchase-modal",
+        "ok": true
+      },
+      {
+        "name": "workshop-no-gear-crafting-or-dismantling",
+        "ok": true
+      },
+      {
+        "name": "fixed-gear-sale-cancel-confirm-and-ownership",
+        "ok": true
+      },
+      {
+        "name": "temple-and-party",
+        "ok": true
+      },
+      {
+        "name": "records-and-journal",
+        "ok": true
+      },
+      {
+        "name": "region-name-and-map",
+        "ok": true
+      },
+      {
+        "name": "quiz-and-save-reload",
+        "ok": true
+      },
+      {
+        "name": "battle-reward-and-feather-return",
+        "ok": true
+      },
+      {
+        "name": "cleared-victory-priority",
+        "ok": true
+      },
+      {
+        "name": "map-and-art-6",
+        "ok": true
+      },
+      {
+        "name": "map-and-art-7",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "failedResponses": [],
+    "carry": {
+      "checkedAfterReload": true,
+      "victoryOrder": true
+    },
+    "expedition": {
+      "answered": 12,
+      "gearBanked": 1,
+      "gold": 460
+    }
+  }
+]
