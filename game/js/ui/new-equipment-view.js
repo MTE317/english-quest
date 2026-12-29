@@ -5,18 +5,20 @@ import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
 import { magicStoneContext } from '../magic-stone-town.js';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
-import { fixedGearDetails, fixedGearHeading, fixedDisplayName } from './fixed-gear-card.js';
+import { fixedDisplayName } from './fixed-gear-card.js';
+import { gearTile } from './fixed-gear-dialog.js';
 const button=(label,onclick,disabled=false)=>el('button',{type:'button',onclick,disabled},label);
 const matchesGear=(g,query='')=>g.name.includes(query)||fixedDisplayName(g.name).includes(query)||g.typeLabel.includes(query);
 const quality=g=>fixedDisplayName(g.name)+' +'+g.quality+'（★'+g.star+'）';
 const note=text=>el('p',{class:'small muted'},text);
 const row=(label,content)=>el('label',{},label,content);
 const select=(options,value,change,label)=>el('select',{class:'select','aria-label':label,onchange:e=>change(e.target.value)},options.map(([id,text])=>el('option',{value:id,selected:String(id)===String(value)},text)));
-function listPage(root,rows,state,drawRow){
+function listPage(root,rows,state,drawRow,grid=false){
   const pages=Math.max(1,Math.ceil(rows.length/24));state.page=Math.min(Math.max(0,state.page??0),pages-1);
-  const out=el('div',{class:'fixed-ui-page'},rows.slice(state.page*24,(state.page+1)*24).map(drawRow));
-  return [note(rows.length+'件'),out,el('div',{},button('前へ',()=>{state.page--;root();},state.page===0),' '+(state.page+1)+' / '+pages+' ',button('次へ',()=>{state.page++;root();},state.page+1>=pages))];
+  const out=el('div',{class:grid?'fixed-ui-page fg-grid':'fixed-ui-page'},rows.slice(state.page*24,(state.page+1)*24).map(drawRow));
+  return [note(rows.length+'件'),out,!grid||pages>1 ? el('div',{class:grid?'fg-pages':null},button('前へ',()=>{state.page--;root();},state.page===0),' '+(state.page+1)+' / '+pages+' ',button('次へ',()=>{state.page++;root();},state.page+1>=pages)) : null];
 }
+const gearPage=(draw,rows,state,drawRow)=>listPage(draw,rows,state,drawRow,true);
 function comparisonTable(rows) {
   if (!rows.length) return null;
   const changed = rows.filter(r => r.delta);
@@ -48,28 +50,33 @@ export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUneq
   const draw=()=>{
     const entries=options.filter(g=>matchesGear(g,state.query)).sort((a,b)=>b.star-a.star||b.quality-a.quality||a.uid-b.uid);
     const current=member.equip[slot]&&fixedGearView(data,member.equip[slot]);
-    const selected=options.find(g=>g.uid===state.uid);
-    const compare=selected&&compareFixedEquipment(data,game,member.id,slot,selected.uid);
-    render(root,el('h3',{},'装備変更'),current ? el('details',{class:'fg-entry'},el('summary',{},'装備中',fixedGearHeading(current)),
-        fixedGearDetails(data,current,{heading:false})) : note('未装備'),
+    const candidate = g => gearTile(data,g,{inspect:()=>{
+      const compare=compareFixedEquipment(data,game,member.id,slot,g.uid);
+      return {
+        extra:[
+          compare.reason && el('p',{class:'error'},compare.reason),
+          comparisonTable(compare.rows),
+          ...compare.gearReturns.map(r=>note('取り外す装備：'+quality(r))),
+          ...compare.stoneReturns.map(r=>note('返却する魔石：'+r.name)),
+        ],
+        action:{label:'装備する',disabled:readOnly||!compare.candidate.available,run:()=>onEquip(g.uid)},
+      };
+    }});
+    render(root,el('h3',{},'装備変更'),
+      current ? [note('装備中'),gearTile(data,current,{current:true,inspect:()=>({
+        action:{label:'装備を外す',disabled:readOnly,run:onUnequip},
+      })})] : note('未装備'),
       row('検索',el('input',{type:'search',value:state.query??'',onchange:e=>{state.query=e.target.value;state.page=0;draw();}})),
-      ...listPage(draw,entries,state,g=>el('button',{type:'button',class:'fg-option',
-        'aria-pressed':String(g.uid===state.uid),onclick:()=>{state.uid=g.uid;draw();}},
-        fixedGearHeading(g),!g.available && el('span',{class:'fg-down'},g.reason))),
-      selected?el('section',{class:'panel'},fixedGearDetails(data,selected),
-        compare.reason?el('p',{class:'error'},compare.reason):null,
-        comparisonTable(compare.rows),
-        ...compare.gearReturns.map(r=>note('取り外す装備：'+quality(r))),...compare.stoneReturns.map(r=>note('返却する魔石：'+r.name)),
-        button('装備する',()=>onEquip(selected.uid),readOnly||!selected.available)):null,
-      current?button('装備を外す',onUnequip,readOnly):null);
+      ...gearPage(draw,entries,state,candidate));
   };draw();return root;
 }
 export function fixedStorageView(data,game,state,onProtect){
   const root=el('section',{class:'panel'});
   const draw=()=>{const gear=game.storage.gear.map(g=>fixedGearView(data,g)).filter(g=>matchesGear(g,state.query)).sort((a,b)=>b.star-a.star||b.quality-a.quality);
     render(root,row('装備検索',el('input',{type:'search',value:state.query??'',onchange:e=>{state.query=e.target.value;state.page=0;draw();}})),
-      ...listPage(draw,gear,state,g=>el('details',{class:'fg-entry'},el('summary',{},fixedGearHeading(g)),fixedGearDetails(data,g,{heading:false}),
-        onProtect?button(g.locked?'保護解除':'保護する',()=>onProtect(g.uid,!g.locked)):null)),
+      ...gearPage(draw,gear,state,g=>gearTile(data,g,{inspect:()=>({
+        action:onProtect && {label:g.locked?'保護解除':'保護する',run:()=>onProtect(g.uid,!g.locked)},
+      })})),
       el('h3',{},'素材'),Object.entries(game.storage.materials??{}).filter(([,n])=>n>0).map(([id,n])=>note((data.materials.get(id)?.name??id)+' ×'+n)),
       el('h3',{},'道具'),Object.entries(game.items??{}).filter(([,n])=>n>0).map(([id,n])=>note((data.items.get(id)?.name??id)+' ×'+n)));};
   draw();return root;
@@ -79,11 +86,10 @@ export function fixedCatalogView(data,game,state){
   const draw=()=>{const all=data.fixedEquipmentCatalog.models.filter(g=>g.star===Number(state.star??1));
     render(root,row('★',select(Array.from({length:12},(_,i)=>[i+1,'★'+(i+1)]),state.star??1,v=>{state.star=v;state.page=0;draw();},'装備の★')),
       note(all.filter(g=>known.has(g.id)).length+' / '+all.length+' 入手済み'),
-      ...listPage(draw,all,state,g=>{
-        if(!known.has(g.id))return note('未入手');
-        const versions=[0,1,2,3].map(quality=>fixedGearView(data,{id:g.id,uid:1,quality,equipmentSchema:FIXED_EQUIPMENT_SCHEMA}));
-        return el('details',{class:'fg-entry'},el('summary',{},fixedGearHeading(versions[0],{catalog:true})),
-          fixedGearDetails(data,versions[0],{heading:false,versions}));
+      ...gearPage(draw,all,state,g=>{
+        if(!known.has(g.id))return el('span',{class:'fg-unknown'},'未入手');
+        const version=quality=>fixedGearView(data,{id:g.id,uid:1,quality,equipmentSchema:FIXED_EQUIPMENT_SCHEMA});
+        return gearTile(data,version(0),{catalog:true,inspect:()=>({versions:[0,1,2,3].map(version)})});
       }));};
   draw();return root;
 }
@@ -137,11 +143,17 @@ export function fixedDisposalView(data,game,state,act,mode){
         if(!confirm(targets.length+'個を処分しますか？\n'+summary))return;
         act(g=>destroying?dismantleMany(data,g,filter,{...quote,uids:targets.map(x=>x.uid)}):'売却：'+sellGearMany(data,g,filter,quote).total+' G');
       },targets.length===0),
-      ...listPage(draw,targets,state,g=>{const v=fixedGearView(data,g);return el('div',{class:'fg-sale'},
-          el('details',{class:'fg-entry'},el('summary',{},fixedGearHeading(v)),fixedGearDetails(data,v,{heading:false})),
-          button(destroying?'分解':'売却',()=>{
-        const q=destroying?bulkDismantleText(bulkDismantleYield(data,[g]),data):sellPrice(data,g)+' G';
-        if(confirm(quality(v)+'を処分しますか？\n'+q))act(draft=>destroying?dismantle(data,draft,draft.storage.gear.find(x=>x.uid===g.uid)):'売却：'+sellGear(data,draft,g.uid)+' G');
-      }));}));
+      ...gearPage(draw,targets,state,g=>{
+        const v=fixedGearView(data,g);
+        return gearTile(data,v,{inspect:()=>{
+          const q=destroying?bulkDismantleText(bulkDismantleYield(data,[g]),data):sellPrice(data,g)+' G';
+          return {
+            extra:el('p',{},destroying?'分解で入手：':'売却額：',q),
+            action:{label:destroying?'分解':'売却',destructive:true,
+              confirm:()=>confirm(quality(v)+'を処分しますか？\n'+q),
+              run:()=>act(draft=>destroying?dismantle(data,draft,draft.storage.gear.find(x=>x.uid===g.uid)):'売却：'+sellGear(data,draft,g.uid)+' G')},
+          };
+        }});
+      }));
   };draw();return root;
 }
