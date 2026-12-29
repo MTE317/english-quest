@@ -1,0 +1,13 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Quest UI-3 工房・道具屋</title>
+<link rel="stylesheet" href="../../../../game/css/style.css"><link rel="stylesheet" href="../../../../game/css/pixel-ui.css">
+<link rel="stylesheet" href="../../../../game/css/shop.css"><link rel="stylesheet" href="preview.css"></head>
+<body class="quest-ui" data-page="town"><main class="app">
+<h1>工房・道具屋</h1><p class="small muted">設計確認用。所持数・お金・分解・売却は仮データ。本体やセーブを変更しません。</p>
+<nav class="district-switch" aria-label="施設"><button data-tab="craft">魔石制作</button><button data-tab="salvage">武器分解</button><button data-tab="sell">道具屋・売却</button></nav>
+<div class="ui3-toolbar"><label>攻略到達★ <select id="progress"><option value="1">★1</option><option value="5">★5</option><option value="9" selected>★9</option><option value="12">★12</option></select></label><strong id="gold"></strong>
+<button id="reset" type="button">試作を初期化</button></div>
+<section class="ui3-import"><label>全品設計JSONを読み込む <input type="file" id="import" accept=".json,application/json"></label><p id="data-status" role="status"></p></section>
+<div id="view"></div><p id="notice" role="status"></p>
+<dialog id="confirmation" class="shop-confirm" aria-labelledby="confirm-title"></dialog>
+<a href="../ui2/preview.html">装備・魔石装着UIへ</a></main><script type="module" src="preview.mjs"></script></body></html>

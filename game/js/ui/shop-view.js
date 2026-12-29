@@ -1,5 +1,6 @@
 import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
+import { facilityFilters, filterFacilityEntries, FACILITY_STATUSES } from './facility-catalog-filter.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 
 export const goldText = (price) => `${price.toLocaleString('ja-JP')} G`;
@@ -46,7 +47,7 @@ export function shopView(state, catalogs) {
   function draw(focusOption, focusPage) {
     const catalog = catalogs.find(({ id }) => id === state.mode) ?? catalogs[0];
     const tabs = catalogs.length > 1 ? switcher('取引', catalogs, catalog.id, (id) => {
-      Object.assign(state, { mode: id, category: 'all', item: undefined, page: 0 });
+      Object.assign(state, { mode: id, category: 'all', item: undefined, page: 0, filter: {} });
       draw(id);
     }) : null;
     if (catalog.content) {
@@ -64,7 +65,9 @@ export function shopView(state, catalogs) {
     const key = `${catalog.id}:${category}`;
     if (!filteredByView.has(key)) filteredByView.set(key, category === 'all' ? catalog.entries
       : catalog.entries.filter(entry => entry.category === category));
-    const all = filteredByView.get(key);
+    const base = filteredByView.get(key);
+    const filter = state.filter ?? {};
+    const all = filterFacilityEntries(base, filter);
     const page = storagePage(all, state.page ?? 0);
     const entries = page.entries;
     const selected = entries.find(({ id }) => id === state.item) ?? entries[0];
@@ -109,13 +112,18 @@ export function shopView(state, catalogs) {
       categories.length > 1 ? switcher('商品カテゴリ', categories, category, (id) => {
         state.category = id;
         state.page = 0;
+        state.filter = {};
         draw(id);
       }) : null,
-      page.pages > 1 ? el('p', { class: 'small muted', 'aria-live': 'polite' },
-        `全${all.length}件 ／ ${page.start + 1}〜${page.end}件`) : null,
+      facilityFilters(base, filter, { label:'商品', statuses:FACILITY_STATUSES, onChange:(next,focus)=>{
+        state.filter=next; state.page=0; state.item=undefined; draw();
+        content.querySelector(focus)?.focus({preventScroll:true});
+      }}),
+      el('p', { class: 'small muted', 'aria-live': 'polite' },
+        `全${base.length}件 ／ 該当${all.length}件${all.length?' ／ '+(page.start+1)+'〜'+page.end+'件':''}`),
       catalogPagination(page, '商品ページ', (n, focus) => { state.page = n; draw(null, focus); }),
       selected ? el('div', { class: 'shop-layout' }, grid, detail)
-        : el('p', { class: 'shop-detail' }, catalog.empty));
+        : el('p', { class: 'shop-detail' }, base.length ? '条件に合う商品がありません。' : catalog.empty));
     if (focusOption) content.querySelector(`[data-shop-option="${focusOption}"]`)?.focus({ preventScroll: true });
     if (focusPage) (content.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`) ?? grid).focus({ preventScroll: true });
   }

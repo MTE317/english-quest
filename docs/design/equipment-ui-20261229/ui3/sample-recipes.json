@@ -1,0 +1,246 @@
+{
+  "status": "sample_from_unmerged_pr_959_v3",
+  "source_commit": "813f15ad47b5e6d5c4ac7bea464fdca5d55df68b",
+  "material_catalog": [
+    {
+      "id": "ms_unique_mid_map4_flame_ignel",
+      "name": "イグネルの炎竜鱗"
+    },
+    {
+      "id": "ms_unique_mid_map5_core_naxel",
+      "name": "ナクセルの回路晶"
+    },
+    {
+      "id": "ms_unique_high_map15_beligana",
+      "name": "ベリガナの焦蝕角"
+    },
+    {
+      "id": "ms_unique_high_map15_axion",
+      "name": "アクシオンの中枢核"
+    },
+    {
+      "id": "ms_unique_high_map14_ignia",
+      "name": "イグニアの焔章"
+    },
+    {
+      "id": "ms_unique_high_map14_tonia",
+      "name": "トニアの雷章"
+    }
+  ],
+  "source_rows": [
+    {
+      "material_id": "ms_unique_mid_map4_flame_ignel",
+      "enemy_id": "map4_flame_ignel",
+      "enemy_name": "イグネル",
+      "dungeon_id": "map4_scorching_ascent",
+      "dungeon_name": "灼熱の登山道"
+    },
+    {
+      "material_id": "ms_unique_mid_map5_core_naxel",
+      "enemy_id": "map5_core_naxel",
+      "enemy_name": "ナクセル",
+      "dungeon_id": "map5_ancient_city_heart",
+      "dungeon_name": "古代都市の心臓"
+    },
+    {
+      "material_id": "ms_unique_high_map15_beligana",
+      "enemy_id": "map15_beligana",
+      "enemy_name": "焦蝕のベリガナ",
+      "dungeon_id": "map15_scorched_lab",
+      "dungeon_name": "焦蝕の実験場"
+    },
+    {
+      "material_id": "ms_unique_high_map15_axion",
+      "enemy_id": "map15_axion",
+      "enemy_name": "自律兵器の中枢アクシオン",
+      "dungeon_id": "map15_automaton_works",
+      "dungeon_name": "自律兵器工房"
+    },
+    {
+      "material_id": "ms_unique_high_map14_ignia",
+      "enemy_id": "map14_ignia",
+      "enemy_name": "三位一体の守護者・焔章イグニア",
+      "dungeon_id": "map14_three_rings",
+      "dungeon_name": "三環の記録殿"
+    },
+    {
+      "material_id": "ms_unique_high_map14_tonia",
+      "enemy_id": "map14_tonia",
+      "enemy_name": "三位一体の守護者・雷章トニア",
+      "dungeon_id": "map14_three_rings",
+      "dungeon_name": "三環の記録殿"
+    }
+  ],
+  "effect_rank_recipes": [
+    {
+      "effect_id": "elem_fire",
+      "rank": "low",
+      "rank_core_name": "下級魔石原石",
+      "imprint_name": "魔導・炎の刻印石",
+      "special_unlock": ""
+    },
+    {
+      "effect_id": "elem_fire",
+      "rank": "mid",
+      "rank_core_name": "中級魔石原石",
+      "imprint_name": "魔導・炎の刻印石",
+      "special_unlock": ""
+    },
+    {
+      "effect_id": "elem_fire",
+      "rank": "high",
+      "rank_core_name": "上級魔石原石",
+      "imprint_name": "魔導・炎の刻印石",
+      "special_unlock": ""
+    },
+    {
+      "effect_id": "support_mp",
+      "rank": "low",
+      "rank_core_name": "下級魔石原石",
+      "imprint_name": "祝福の刻印石",
+      "special_unlock": ""
+    },
+    {
+      "effect_id": "support_mp",
+      "rank": "mid",
+      "rank_core_name": "中級魔石原石",
+      "imprint_name": "祝福の刻印石",
+      "special_unlock": ""
+    },
+    {
+      "effect_id": "support_mp",
+      "rank": "high",
+      "rank_core_name": "上級魔石原石",
+      "imprint_name": "祝福の刻印石",
+      "special_unlock": ""
+    }
+  ],
+  "item_recipes": [
+    {
+      "item_id": "gem_blade_elem_fire_low",
+      "item_name": "下級・刀剣系・炎の魔石",
+      "effect_id": "elem_fire",
+      "group": "blade",
+      "rank": "low",
+      "capacity_cost": 1,
+      "unlock_star": 1,
+      "core": "ms_core_low",
+      "imprint_family": "element:fire",
+      "catalyst_id": "ms_catalyst_blade",
+      "gold": 500,
+      "all_recipes_json": "[[{\"id\":\"ms_core_low\",\"qty\":1},{\"id\":\"ms_imprint_element_fire\",\"qty\":1},{\"id\":\"ms_catalyst_blade\",\"qty\":1}]]"
+    },
+    {
+      "item_id": "gem_blade_elem_fire_mid",
+      "item_name": "中級・刀剣系・炎の魔石",
+      "effect_id": "elem_fire",
+      "group": "blade",
+      "rank": "mid",
+      "capacity_cost": 2,
+      "unlock_star": 5,
+      "core": "ms_core_mid",
+      "imprint_family": "element:fire",
+      "catalyst_id": "ms_catalyst_blade",
+      "gold": 15000,
+      "all_recipes_json": "[[{\"id\":\"ms_core_mid\",\"qty\":3},{\"id\":\"ms_imprint_element_fire\",\"qty\":3},{\"id\":\"ms_catalyst_blade\",\"qty\":2},{\"id\":\"ms_unique_mid_map4_flame_ignel\",\"qty\":3}]]"
+    },
+    {
+      "item_id": "gem_blade_elem_fire_high",
+      "item_name": "上級・刀剣系・炎の魔石",
+      "effect_id": "elem_fire",
+      "group": "blade",
+      "rank": "high",
+      "capacity_cost": 3,
+      "unlock_star": 9,
+      "core": "ms_core_high",
+      "imprint_family": "element:fire",
+      "catalyst_id": "ms_catalyst_blade",
+      "gold": 100000,
+      "all_recipes_json": "[[{\"id\":\"ms_core_high\",\"qty\":8},{\"id\":\"ms_imprint_element_fire\",\"qty\":5},{\"id\":\"ms_catalyst_blade\",\"qty\":3},{\"id\":\"ms_unique_high_map14_ignia\",\"qty\":2}],[{\"id\":\"ms_core_high\",\"qty\":8},{\"id\":\"ms_imprint_element_fire\",\"qty\":5},{\"id\":\"ms_catalyst_blade\",\"qty\":3},{\"id\":\"ms_unique_high_map15_beligana\",\"qty\":1}]]"
+    },
+    {
+      "item_id": "gem_focus_elem_fire_low",
+      "item_name": "下級・術具系・炎の魔石",
+      "effect_id": "elem_fire",
+      "group": "focus",
+      "rank": "low",
+      "capacity_cost": 1,
+      "unlock_star": 1,
+      "core": "ms_core_low",
+      "imprint_family": "element:fire",
+      "catalyst_id": "ms_catalyst_focus",
+      "gold": 500,
+      "all_recipes_json": "[[{\"id\":\"ms_core_low\",\"qty\":1},{\"id\":\"ms_imprint_element_fire\",\"qty\":1},{\"id\":\"ms_catalyst_focus\",\"qty\":1}]]"
+    },
+    {
+      "item_id": "gem_focus_elem_fire_mid",
+      "item_name": "中級・術具系・炎の魔石",
+      "effect_id": "elem_fire",
+      "group": "focus",
+      "rank": "mid",
+      "capacity_cost": 2,
+      "unlock_star": 5,
+      "core": "ms_core_mid",
+      "imprint_family": "element:fire",
+      "catalyst_id": "ms_catalyst_focus",
+      "gold": 15000,
+      "all_recipes_json": "[[{\"id\":\"ms_core_mid\",\"qty\":3},{\"id\":\"ms_imprint_element_fire\",\"qty\":3},{\"id\":\"ms_catalyst_focus\",\"qty\":2},{\"id\":\"ms_unique_mid_map4_flame_ignel\",\"qty\":3}]]"
+    },
+    {
+      "item_id": "gem_focus_elem_fire_high",
+      "item_name": "上級・術具系・炎の魔石",
+      "effect_id": "elem_fire",
+      "group": "focus",
+      "rank": "high",
+      "capacity_cost": 3,
+      "unlock_star": 9,
+      "core": "ms_core_high",
+      "imprint_family": "element:fire",
+      "catalyst_id": "ms_catalyst_focus",
+      "gold": 100000,
+      "all_recipes_json": "[[{\"id\":\"ms_core_high\",\"qty\":8},{\"id\":\"ms_imprint_element_fire\",\"qty\":5},{\"id\":\"ms_catalyst_focus\",\"qty\":3},{\"id\":\"ms_unique_high_map14_ignia\",\"qty\":2}],[{\"id\":\"ms_core_high\",\"qty\":8},{\"id\":\"ms_imprint_element_fire\",\"qty\":5},{\"id\":\"ms_catalyst_focus\",\"qty\":3},{\"id\":\"ms_unique_high_map15_beligana\",\"qty\":1}]]"
+    },
+    {
+      "item_id": "gem_all_support_mp_low",
+      "item_name": "下級・節魔の魔石",
+      "effect_id": "support_mp",
+      "group": "all",
+      "rank": "low",
+      "capacity_cost": 1,
+      "unlock_star": 1,
+      "core": "ms_core_low",
+      "imprint_family": "bless",
+      "catalyst_id": "",
+      "gold": 500,
+      "all_recipes_json": "[[{\"id\":\"ms_core_low\",\"qty\":1},{\"id\":\"ms_imprint_bless\",\"qty\":2}]]"
+    },
+    {
+      "item_id": "gem_all_support_mp_mid",
+      "item_name": "中級・節魔の魔石",
+      "effect_id": "support_mp",
+      "group": "all",
+      "rank": "mid",
+      "capacity_cost": 2,
+      "unlock_star": 5,
+      "core": "ms_core_mid",
+      "imprint_family": "bless",
+      "catalyst_id": "",
+      "gold": 15000,
+      "all_recipes_json": "[[{\"id\":\"ms_core_mid\",\"qty\":3},{\"id\":\"ms_imprint_bless\",\"qty\":4},{\"id\":\"ms_unique_mid_map5_core_naxel\",\"qty\":3}]]"
+    },
+    {
+      "item_id": "gem_all_support_mp_high",
+      "item_name": "上級・節魔の魔石",
+      "effect_id": "support_mp",
+      "group": "all",
+      "rank": "high",
+      "capacity_cost": 3,
+      "unlock_star": 9,
+      "core": "ms_core_high",
+      "imprint_family": "bless",
+      "catalyst_id": "",
+      "gold": 100000,
+      "all_recipes_json": "[[{\"id\":\"ms_core_high\",\"qty\":8},{\"id\":\"ms_imprint_bless\",\"qty\":6},{\"id\":\"ms_unique_high_map15_axion\",\"qty\":2}],[{\"id\":\"ms_core_high\",\"qty\":8},{\"id\":\"ms_imprint_bless\",\"qty\":6},{\"id\":\"ms_unique_high_map14_tonia\",\"qty\":2}]]"
+    }
+  ]
+}

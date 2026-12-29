@@ -122,7 +122,7 @@ function sellingCatalog(data, game, act, state) {
       const rarityId = gearRarity(gear);
       const rarity = gearRarityLabel(data, rarityId);
       return {
-        id, price, rarity: rarityId, rarityName: rarity, name: gearName(def, gear), owned: owned.get(def.id) ?? 0,
+        id, price, star:Number(star), status:gear.locked?'locked':'stored', rarity: rarityId, rarityName: rarity, name: gearName(def, gear), owned: owned.get(def.id) ?? 0,
         icon: () => equipmentIcon(def, data) ?? uiIcon('gear'),
         category: def.slot === 'weapon' || def.slot === 'accessory' ? def.slot : 'armor',
         description: [stars(star), kind, rarity, gear.locked?'保護中':null].filter(Boolean).join(' ／ '),
@@ -146,7 +146,7 @@ function sellingCatalog(data, game, act, state) {
       const material = kind === 'material';
       const materialKind = { common: '通常素材', rare: 'まれな素材', season_rare: 'まれな素材', boss: 'ボス素材', essence: 'エッセンス' }[def.kind] ?? '素材';
       return {
-        id: `${kind}:${id}`, name: def.name, owned, price,
+        id: `${kind}:${id}`, name: def.name, owned, price, star:material?Number(def.rank):undefined,
         category: material ? 'materials' : 'items',
         icon: () => material ? materialIcon(def, id) : itemIcon(def),
         description: material ? `${stars(def.rank)} ／ ${materialKind}` : def.description,
@@ -211,7 +211,7 @@ function bulkSellingPanel(data, game, state, act) {
   const details = el('details', { class: 'panel small bulk-dismantle', open: Boolean(state.bulkSellOpen),
     ontoggle: e => { state.bulkSellOpen = e.target.open; } },
     el('summary', {}, 'まとめて売却'),
-    el('p', { class: 'muted' }, '所持品の装備から★とレアリティを選んでまとめて売却します。装備中は対象外です。'),
+    el('p', { class: 'muted' }, '所持品の装備から★とレアリティを選んでまとめて売却します。装備中・保護中は対象外です。一覧の検索条件とは別に指定します。'),
     el('fieldset', { class: 'bulk-group' }, el('legend', {}, '★'),
       stars.map(star => chip('★' + star, filter.stars.includes(star), e => select('stars', 'bulkSellStars', star, e.target.checked)))),
     el('fieldset', { class: 'bulk-group' }, el('legend', {}, 'レアリティ'),
