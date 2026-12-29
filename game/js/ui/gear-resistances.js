@@ -19,14 +19,15 @@ function contributionChanged(before, after, field, id) {
 
 // Use private party snapshots: evaluating passive skills can normalize loadouts.
 // This also accounts for the loss of a shield when switching to a two-handed weapon.
-export function compareResistances(data, game, before, after) {
+export function compareResistances(data, game, before, after, afterGame=game) {
   const index = game.party.findIndex(m => m.id === before.id);
   if (index < 0 || before.id !== after.id) throw Error('耐性の比較対象が一致しません。');
-  const snapshot = member => {
-    const party = structuredClone(game.party.map((m,i) => i === index ? member : m));
-    return { game:{...game,party}, load:fixedLoadout(data,party[index]) };
+  const snapshot = (member,source) => {
+    if(source.party[index]?.id!==member.id)throw Error('耐性の比較対象が一致しません。');
+    const party = structuredClone(source.party.map((m,i) => i === index ? member : m));
+    return { game:{...source,party}, load:fixedLoadout(data,party[index]) };
   };
-  const a = snapshot(before), b = snapshot(after);
+  const a = snapshot(before,game), b = snapshot(after,afterGame);
   const caps = data.balance.battle_formulas;
   return groups.map(({key,title,read,gearCap,field}) => {
     const previous = new Map(read(data,a.game,index).map(row => [row.id,row]));

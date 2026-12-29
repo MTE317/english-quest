@@ -1,0 +1,16 @@
+{
+  "sha": "6ec9204a6fbbe004a0498bd195995d2203d71d43",
+  "jobs": 50,
+  "skills": 850,
+  "active": 461,
+  "passive": 339,
+  "ultimate": 50,
+  "stoneFamilies": 65,
+  "stoneItems": 735,
+  "guardCells": 55315,
+  "profileCaptured": 362,
+  "statModCapture": 43,
+  "notExplicit": 445,
+  "withDynamicRules": 609,
+  "withStoneGuard": 500
+}

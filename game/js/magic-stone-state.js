@@ -21,8 +21,19 @@ const weaponRef = member => {
   return w?{uid:w.uid,id:w.id}:null;
 };
 
+export function clearMagicStoneLock(game,memberId,uid) {
+  const member=game.party?.find(m=>m.id===memberId);
+  if(!member?.magicStoneLocks?.includes(uid))return;
+  const left=member.magicStoneLocks.filter(id=>id!==uid);
+  if(left.length)member.magicStoneLocks=left;else delete member.magicStoneLocks;
+}
+
 export function assertMagicStoneState(game) {
-  if (!Object.hasOwn(game??{},'magicStoneV1')) return;
+  if (!Object.hasOwn(game??{},'magicStoneV1')) {
+    if(game?.party?.some(m=>m.magicStoneLocks!==undefined&&(!Array.isArray(m.magicStoneLocks)||m.magicStoneLocks.length)))
+      err('魔石の固定情報が不正です。');
+    return;
+  }
   const s=game.magicStoneV1;
   if (!record(s)||s.schemaVersion!==MAGIC_STONE_SCHEMA||!safe(s.nextUid)||s.nextUid<1||
       !safe(s.revision)||s.revision<0||!Array.isArray(s.instances)||!Array.isArray(s.receipts))
@@ -61,6 +72,14 @@ export function assertMagicStoneState(game) {
         assigned.set(item.ownerMemberId,owner);
       }
     }
+  }
+  // Locking is a recommendation preference, not a separate ownership table.
+  // Only an actually fitted instance may be locked by this member.
+  for(const member of game.party??[])if(member.magicStoneLocks!==undefined) {
+    const locks=member.magicStoneLocks;
+    if(!Array.isArray(locks)||new Set(locks).size!==locks.length||
+      locks.some(uid=>!s.instances.some(i=>i.uid===uid&&i.ownerMemberId===member.id)))
+      err('魔石の固定情報が不正です。');
   }
   if(s.receipts.length!==s.revision)err('魔石の取引記録が欠けています。');
   for(const [index,receipt] of s.receipts.entries()) {
@@ -109,6 +128,7 @@ const priorFear = (def,star) => star===3 && def?.effectId==='proc_fear' && def.r
 export function returnEarlyFear(game,star) {
   for(const s of game.magicStoneV1?.instances??[]) {
     if(s.ownerMemberId!==null && priorFear(magicStoneCatalog.item(s.itemId),star)){
+      clearMagicStoneLock(game,s.ownerMemberId,s.uid);
       s.ownerMemberId=null;
       s.slotIndex=null;
     }
@@ -161,6 +181,7 @@ export function returnRetiredLures(game,weaponKind) {
     const group=groupFor(owner)??game.party.map(groupFor).find(Boolean)??'blade';
     s.itemId='gem_'+group+'_proc_taunt_'+rank;
     // Do not redirect attacks or conflict with another proc without player choice.
+    clearMagicStoneLock(game,s.ownerMemberId,s.uid);
     s.ownerMemberId=null;
     s.slotIndex=null;
   }
@@ -183,16 +204,21 @@ export function expeditionMagicStoneSnapshot(game) {
 export function hasMagicStoneInstances(game) {
   return !!game?.magicStoneV1?.instances?.length;
 }
-export function assertOrdinaryMagicStoneMutation(before,after) {
+export function assertOrdinaryMagicStoneMutation(before,after,{weaponGroup}={}) {
   if(!same(before?.magicStoneV1,after?.magicStoneV1))err('魔石の変更は専用の町取引で行ってください。');
   if(!hasMagicStoneInstances(before))return;
   for(const member of before.party??[]) {
-    const dedicated=equippedMagicStones(before,member.id).some(s=>{
-      const def=magicStoneCatalog.item(s.itemId);
-      return !def||def.group!=='all';
-    });
-    if(dedicated&&!same(weaponRef(member),weaponRef(after.party?.find(m=>m.id===member.id))))
-      err('専用魔石の返却内容を確認してから主武器を変更してください。');
+    const dedicated=equippedMagicStones(before,member.id).map(s=>magicStoneCatalog.item(s.itemId))
+      .filter(def=>!def||def.group!=='all');
+    const next=after.party?.find(m=>m.id===member.id);
+    if(!dedicated.length||same(weaponRef(member),weaponRef(next)))continue;
+    // A caller may resolve the actual gear catalog. Without that context,
+    // remain conservative: never infer a weapon group from a saved UID or ID.
+    if(typeof weaponGroup==='function'&&next) {
+      const oldGroup=weaponGroup(member),newGroup=weaponGroup(next);
+      if(oldGroup&&oldGroup===newGroup&&dedicated.every(def=>def?.group===newGroup))continue;
+    }
+    err('専用魔石の返却内容を確認してから主武器を変更してください。');
   }
 }
 export function assertMagicStoneSave(data) {

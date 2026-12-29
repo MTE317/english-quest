@@ -1,3 +1,4 @@
+import { recommendAutoLoadout } from './auto-loadout.js';
 import {isFixedEquipmentGear,fixedEquipmentPerformance} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {usesFixedEquipment,fixedLoadout,fixedResistance,fixedHpMpBonus,fixedPenalty,fixedWeaponAbility,fixedCommonWeaponPower,fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,fixedScytheSpellEligible} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
@@ -9,8 +10,6 @@ import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, indi
 import { AFFIX_V4_STACK_LIMITS, isAffixV4Gear, groupAffixForStatusV4 } from './affix-design-v4.js';
 import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
-import {equippedMagicStones} from './magic-stone-state.js';
-import {magicStoneCatalog} from './magic-stone-catalog.js';
 import { design, equippedProficiency } from './f2.js';
 import { roleScore, skillProfile, fixedRecommendationBonus } from './recommendation-roles.js';
 import { shieldRecommendationBonus, skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
@@ -105,7 +104,7 @@ export function equipmentRequiredLevel(def, data) {
 }
 
 /** 適性と主・サブの手の占有を含む装備判定。 */
-function canUseSlot(data, member, slot, gear, existing = member.equip) {
+export function canUseSlot(data, member, slot, gear, existing = member.equip) {
   const def = gearDef(data, gear);
   if(isFixedEquipmentGear(gear)){
     if(Object.entries(existing??{}).some(([s,g])=>s!==slot&&g&&!isFixedEquipmentGear(g)))return {ok:false,reason:'新旧装備は混在できません'};
@@ -907,11 +906,18 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
   // 評価中のパッシブ正規化などで実セーブを書き換えない。
   const probe = structuredClone(member);
   const original = { ...member.equip };
+  if (usesFixedEquipment(member)) {
+    const result=recommendAutoLoadout(data,game,member,{mode:'equipment',targetStar,prioritizeJobSkills,forJobChange});
+    const pool=[...new Map([...Object.values(original),...game.storage.gear].filter(Boolean).map(g=>[g.uid,g])).values()];
+    const equipped=new Set(Object.values(result.equip).filter(Boolean).map(g=>g.uid));
+    game.storage.gear=pool.filter(g=>!equipped.has(g.uid));
+    member.equip=result.equip;
+    clampHpMp(data,member);
+    return SLOTS.filter(slot=>member.equip[slot]?.uid!==before[slot]?.uid).length;
+  }
   const pool = [...new Map([...Object.values(original), ...game.storage.gear]
     .filter(Boolean).map(gear => [gear.uid, gear])).values()];
   const locks = { ...(member.equipmentLocks ?? {}) };
-  // The ordinary recommendation transaction must never silently detach weapon-specific stones.
-  if (usesFixedEquipment(member) && equippedMagicStones(game,member.id).some(s=>magicStoneCatalog.item(s.itemId)?.group!=='all')) locks.weapon=true;
   const availability = equipmentSkillAvailability(data, probe);
   const currentSkills = availability.filter(({ skill }) => skill.job === member.job).map(({ skill }) => skill);
   // 初めて就く職にも装備を選べるよう、その職の各経路の最初の攻撃・回復・全体強化技能を

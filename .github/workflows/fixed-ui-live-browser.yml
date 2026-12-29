@@ -7,6 +7,9 @@ on:
       - 'docs/design/equipment-ui-20261229/ui2/equipment-quality-view.mjs'
       - 'game/tests/equipment-ui9-bridge.test.js'
       - 'game/verification/fixed-ui-live/**'
+      - 'game/verification/auto-loadout-ui/**'
+      - 'game/js/auto-loadout.js'
+      - 'game/js/recommendation-*.js'
       - 'game/js/pages/**'
       - 'game/js/ui/**'
       - 'game/js/fixed-equipment*.js'
@@ -40,3 +43,4 @@ jobs:
             sleep 1
           done
           NODE_PATH="$RUNNER_TEMP/eq-ui9/node_modules" node game/verification/fixed-ui-live/browser.cjs
+          NODE_PATH="$RUNNER_TEMP/eq-ui9/node_modules" node game/verification/auto-loadout-ui/browser.cjs
