@@ -63,7 +63,7 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   await page.waitForFunction(({key,uid})=>JSON.parse(localStorage.getItem(key)).game.party[0].equip.weapon.uid===uid,{key,uid:seed.newUid});
   await overflow();
   await page.goto(base+'/game/party.html?tab=storage');
-  await page.getByText('装備検索',{exact:true}).waitFor();
+  await page.locator('.fixed-ui-page .fg-tile').first().waitFor();assert.equal(await page.locator('input[type=search]').count(),0);
   const inventory=page.locator('.fixed-ui-page .fg-tile');
   assert.equal(await detail.count(),0);
   const locked=inventory.filter({hasText:'保護中'}).first();
@@ -79,7 +79,8 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   await page.goto(base+'/game/index.html?facility=workshop');
   await page.getByRole('heading',{name:'魔石制作・装着'}).waitFor();
   if(seed.hasRecipe){
-    await page.getByLabel('魔石検索').fill(seed.gem);await page.getByLabel('魔石検索').press('Tab');
+    assert.equal(await page.locator('input[type=search]').count(),0);
+    await page.getByLabel('武器系統',{exact:true}).selectOption('all');
     await page.locator('details').filter({hasText:seed.gem}).first().locator('summary').click();
     const before=await state();
     await page.getByRole('button',{name:'制作する'}).first().click();

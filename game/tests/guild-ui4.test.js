@@ -5,7 +5,6 @@ import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
 import {materialCatalogRows,filterMaterialCatalog} from '../js/ui/material-catalog-view.js';
 import {lootCatalogRows,filterLootCatalogRows} from '../js/ui/loot-catalog-view.js';
-import {catalogNameMatches} from '../js/ui/catalog-search.js';
 import {dropRefreshMonsterInfo} from '../js/ui/drop-refresh-catalog.js';
 import {equipmentModels,magicEffects,materialSources,projectEquipment,projectMaterials,projectMagic,sourceGroups,searchRows} from '../../docs/design/equipment-ui-20261229/ui4/catalog-model.mjs';
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)));
@@ -21,7 +20,6 @@ test('品質図鑑の品質4段階・匿名未確認・正規化検索',()=>{
   assert.equal(visible.length,1);assert.equal(visible[0].quality_base.length,2);
   assert.equal(visible[0].quality_rule,undefined);
   assert.equal(searchRows(visible,gear[1].name).length,gear[0].name.includes(gear[1].name)?1:0);
-  assert.ok(catalogNameMatches('ＡＢＣ　斧','abc'));
   assert.equal(projectEquipment(gear,{},true).length,15);
   assert.throws(()=>equipmentModels({models:[gear[0],gear[0]]}));
 });
@@ -62,15 +60,15 @@ test('現行素材図鑑は未入手未判明を列挙しない・消費済み�
   const snapshot=structuredClone(game),r5=materialCatalogRows(data,game);
   const result=r5.find(r=>r.id===candidate.id);
   assert.ok(result.sources.some(s=>s.siteId===site.id&&s.monsterId===monster.id));
-  assert.ok(filterMaterialCatalog(r5,{query:result.name,collectedOnly:true}).some(r=>r.id===candidate.id));
-  assert.deepEqual(filterMaterialCatalog(r5,{query:'存在しない素材'}),[]);
+  assert.ok(filterMaterialCatalog(r5,{collectedOnly:true}).some(r=>r.id===candidate.id));
+  assert.deepEqual(filterMaterialCatalog(r5,{rank:'-1'}),[]);
   assert.deepEqual(game,snapshot);
 });
-test('戦利品図鑑の名前と地域検索は購入済みの地点だけ',()=>{
+test('戦利品図鑑の地域絞り込みは購入済みの地点だけ',()=>{
   const g=fresh();g.worldJourney.seen=data.worldRoutes.nodes.map(n=>n.key);g.habitatPurchases=['map1_grassland'];
   const rows=lootCatalogRows(data,g);assert.equal(rows.length,1);
-  assert.equal(filterLootCatalogRows(rows,{query:rows[0].name}).length,1);
-  assert.equal(filterLootCatalogRows(rows,{query:'存在しない地点'}).length,0);
+  assert.equal(filterLootCatalogRows(rows,{region:rows[0].region}).length,1);
+  assert.equal(filterLootCatalogRows(rows,{region:'-1'}).length,0);
 });
 if(process.env.UI4_A2_JSON)test('A2全844型3376品質の実データを検証',()=>{
   const fullGear=equipmentModels(JSON.parse(readFileSync(process.env.UI4_A2_JSON)));

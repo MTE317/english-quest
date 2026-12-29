@@ -42,17 +42,16 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8770';
       const equipmentStar=page.getByLabel('装備の★');await equipmentStar.waitFor();
       await equipmentStar.selectOption('2');await page.getByText(/0 \/ [0-9]+ 入手済み/).waitFor();await overflow();
       await btn('魔石図鑑').click();const magic=page.getByRole('region',{name:'魔石図鑑',exact:true});
-      const magicSearch=magic.getByLabel('魔石検索');await magicSearch.fill('存在しない名前');await magicSearch.press('Tab');await magic.getByText('0件',{exact:true}).waitFor();
-      await magic.getByLabel('魔石検索').fill('');await magic.getByLabel('魔石検索').press('Tab');await magic.locator('details').first().waitFor();await overflow();
-      for(const [tab,label] of [['素材図鑑','素材図鑑の名前検索'],['モンスター図鑑','モンスター図鑑の名前検索']]){
-        await btn(tab).click();const search=page.getByLabel(label);await search.waitFor();
-        await search.fill('存在しない名前');await btn('検索を解除').click();assert.equal(await search.inputValue(),'');await overflow();
+      await magic.waitFor();assert.equal(await page.locator('input[type=search]').count(),0);
+      await magic.locator('details').first().waitFor();await overflow();
+      for(const tab of ['素材図鑑','モンスター図鑑']){
+        await btn(tab).click();
+        assert.equal(await page.locator('input[type=search]').count(),0);await overflow();
       }
       assert.equal(await btn('エンチャント図鑑').count(),0);
       await btn('戦利品図鑑').click();await page.getByText('購入済みのダンジョン情報がありません',{exact:false}).waitFor();
       await page.locator('#guild-tab-habitat').click();
-      const dungeonSearch=page.getByLabel('ダンジョン情報の名前検索');
-      if(await dungeonSearch.count()){await dungeonSearch.fill('存在しない地点');assert.match(await page.locator('.guild-habitat-panel').innerText(),/条件に合うダンジョンがありません/);await btn('検索を解除').click();}
+      assert.equal(await page.locator('input[type=search]').count(),0);
       await overflow();
       assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('englishQuest.save.v5')).game),before);
       assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
