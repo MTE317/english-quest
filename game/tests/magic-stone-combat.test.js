@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { magicStoneCatalog } from '../js/magic-stone-catalog.js';
+import { emptyMagicStoneState, expeditionMagicStoneSnapshot } from '../js/magic-stone-state.js';
+import { magicStoneBattleLoadouts, startMagicStoneRoot, magicStoneDirectRoot, convertMagicStoneParts,
+  stoneComponentBonus, stonePenetration, stoneCritical, stoneLimitedDamage } from '../js/magic-stone-combat.js';
+
+const stone=id=>{const item=magicStoneCatalog.item(id);assert.ok(item,id);return item;};
+const fire=stone('gem_blade_elem_fire_high');
+const root=(id,...stones)=>({originSkillId:id,stones});
+const approx=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-10,`${actual} != ${expected}`);
+const total=plan=>[...plan.shares.values()].reduce((a,b)=>a+b,0);
+const convert=(r,fields={})=>convertMagicStoneParts(r,{elements:['slash'],base:'weapon',kind:'phys',...fields});
+
+test('C12, C8 and C50 conserve shares, including overlapping authored and weapon attributes',()=>{
+  const normal=convert(root('NORMAL',fire));
+  approx(normal.shares.get('slash'),.6);approx(normal.shares.get('fire'),.4);approx(total(normal),1);
+  const physical=convert(root('V2-warrior-A01',fire));
+  approx(physical.shares.get('fire'),.27);approx(total(physical),1);
+  const mixed=convert(root('V2-dragoon-U01',fire),{fixedElements:['slash'],
+    elementShares:new Map([['slash',.75],['pierce',.25]]),elements:['slash','pierce']});
+  approx(mixed.shares.get('fire'),.2);approx(mixed.shares.get('slash'),.65);approx(mixed.shares.get('pierce'),.15);approx(total(mixed),1);
+  for(const rank of ['low','mid','high']){
+    const item=stone('gem_blade_elem_fire_'+rank);
+    const untyped=convert(root('NORMAL',item),{elements:['none']});
+    approx(untyped.shares.get('fire'),item.value/100);approx(total(untyped),1);
+  }
+});
+test('temporary enchant, fixed magic, MX, passive/unknown and other-hand conversion exclusions',()=>{
+  for(const flags of [{temporary:true},{legacyElement:true},{offhand:true}])
+    assert.equal(convert(root('NORMAL',fire),flags).converted,false);
+  for(const id of ['V2-warrior-P01','unknown','V2-astrologer-A01'])
+    assert.equal(convert(root(id,fire)).converted,false);
+  const matching=convert(root('V2-black_mage-A01',fire),{base:'mag',kind:'mag',elements:['fire']});
+  assert.equal(matching.converted,false);approx(matching.matching.rate,.16);
+  assert.equal(convert(root('V2-black_mage-A01',fire),{base:'mag',kind:'mag',elements:['ice']}).matching,null);
+  const mx=root('V2-alchemist-A02',stone('gem_blade_elem_wind_high'));
+  assert.equal(convert(mx,{base:'mag',kind:'mag',elements:['wind']}).matching,null);
+  approx(convert(mx,{base:'mag',kind:'mag',elements:['wind'],actualMixed:true}).matching.rate,.16);
+});
+test('physical/race/type/weak bonuses select real component and raw weakness; three caps and zero',()=>{
+  const r=root('NORMAL',stone('gem_all_phys_slash_high'),stone('gem_blade_race_dragon_high'),
+    stone('gem_all_atk_normal_high'),stone('gem_all_atk_weak_high'));
+  const component={el:'slash',enemyTypes:['dragon','beast'],weak:true,base:'weapon',kind:'phys',selectedNormal:true};
+  // Deliberately illegal over-cap configuration to prove the defensive limit.
+  approx(stoneComponentBonus(r,{},component),.35);
+  approx(stoneComponentBonus(r,{}, {...component,el:'fire',enemyTypes:[],weak:false}),.17);
+  approx(stoneComponentBonus(r,{}, {...component,el:'fire',enemyTypes:[],weak:false,selectedNormal:false}),0);
+  const p=root('NORMAL',stone('gem_all_atk_def_pierce_high'),stone('gem_all_atk_res_pierce_high'),stone('gem_all_atk_crit_high'));
+  approx(stonePenetration(p,true,.6),.7);approx(stonePenetration(p,false,.85),.9);
+  approx(stonePenetration(p,true,.8),.8);approx(stoneCritical(p,true,2.9),3);approx(stoneCritical(p,false,1),1);
+  approx(stoneLimitedDamage(200,1000),300);approx(stoneLimitedDamage(200,250),250);approx(stoneLimitedDamage(0,1000),0);
+});
+test('departure ledger equality, star, group, ownership, immutable root and explicit direct packet',()=>{
+  const game={party:[{id:'m1',equip:{weapon:{id:'sword',uid:1}}}],magicStoneV1:emptyMagicStoneState()};
+  game.magicStoneV1={...game.magicStoneV1,nextUid:2,instances:[{uid:'ms:1',itemId:'gem_blade_elem_fire_low',ownerMemberId:'m1',slotIndex:0}]};
+  const snapshot=expeditionMagicStoneSnapshot(game);
+  const context={star:1,groupFor:()=> 'blade',knownRaces:new Set()};
+  const rows=magicStoneBattleLoadouts(game,snapshot,context);assert.ok(rows);
+  assert.equal(magicStoneBattleLoadouts(game,null,context),null);
+  assert.equal(magicStoneBattleLoadouts(game,snapshot,{...context,groupFor:()=> 'reach'}),null);
+  const tampered=structuredClone(snapshot);tampered.members[0].stones[0].itemId='gem_blade_elem_fire_high';
+  assert.equal(magicStoneBattleLoadouts(game,tampered,context),null);
+  const b={actionClock:31,magicStoneLoadouts:rows,enemies:[{magicStoneTargetId:'enemy:1',statuses:{burn:{turns:2}}}],voluntaryActor:0};
+  const m=game.party[0];b.magicStoneRoot=startMagicStoneRoot(b,m,0,null,1,0,{normal:true});
+  assert.equal(b.magicStoneRoot.primaryTargetId,'enemy:1');
+  assert.deepEqual(b.magicStoneRoot.startStatusesByTarget,{'enemy:1':['burn']});
+  const opts={primary:true,selectedNormal:true};
+  assert.ok(magicStoneDirectRoot(b,m,0,null,opts));
+  assert.equal(magicStoneDirectRoot(b,m,0,null,{selectedNormal:true}),null);
+  assert.equal(magicStoneDirectRoot(b,m,0,null,{...opts,reaction:true}),null);
+  assert.equal(magicStoneDirectRoot(b,m,1,null,opts),null);
+  assert.equal(magicStoneDirectRoot(b,m,0,null,{primary:true}),null);
+  snapshot.members[0].stones.length=0;assert.equal(b.magicStoneRoot.stonesSnapshot.length,1);
+  const jump={id:'V2-dragoon-A02',level:3,elements:['pierce']};
+  const first=startMagicStoneRoot(b,m,0,jump,.6,0);
+  b.actionClock++;b.enemies[0].statuses={freeze:{turns:1}};
+  const landed=startMagicStoneRoot(b,m,0,jump,.6,0,{landing:JSON.parse(JSON.stringify(first))});
+  assert.equal(landed.rootId,first.rootId);assert.equal(landed.skillLv,3);assert.equal(landed.cm,.6);
+  assert.deepEqual(landed.startStatusesByTarget,{'enemy:1':['freeze']});
+});

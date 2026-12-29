@@ -1,0 +1,18 @@
+name: Magic Stone Offensive Combat B-5.2
+on:
+  pull_request:
+    paths:
+      - 'game/js/magic-stone-*.js'
+      - 'game/js/battle.js'
+      - 'game/js/dungeon.js'
+      - 'game/tests/magic-stone-*.test.js'
+      - '.github/workflows/magic-stone-combat-b52.yml'
+jobs:
+  offense:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test game/tests/magic-stone-combat.test.js game/tests/magic-stone-combat-live.test.js
