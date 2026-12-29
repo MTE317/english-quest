@@ -1,3 +1,4 @@
+import {runtimeEquipmentDefinition} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import {catalog} from './f2-data.js';
 export const RACE_PASSIVE_CAP = 0.50;
 export const design=s=>s?.f2Plan?catalog[s.id]:undefined;
@@ -136,6 +137,6 @@ export function arrowBonus(enemy,round,el){
 
 // 装備候補と実際の戦闘で同じ得意武器判定を使う。
 export function equippedProficiency(data, member, skill) {
-  const kind = data.equipment.get(member.equip.weapon?.id)?.kind;
+  const kind = runtimeEquipmentDefinition(data,member.equip.weapon)?.kind;
   return proficiency(design(skill), data.weaponTypes.get(kind)?.name);
 }

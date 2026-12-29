@@ -1,5 +1,5 @@
 import {isFixedEquipmentGear,fixedEquipmentPerformance} from './fixed-equipment.js?v=fixed-equipment-v1';
-import {usesFixedEquipment,fixedLoadout,fixedResistance,fixedHpMpBonus,fixedPenalty,fixedWeaponAbility} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
+import {usesFixedEquipment,fixedLoadout,fixedResistance,fixedHpMpBonus,fixedPenalty,fixedWeaponAbility,fixedCommonWeaponPower,fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,fixedScytheSpellEligible} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import {introArmor} from './intro-equipment-trial.js?v=gear12-1';
 import { skillRefreshJobGrades, skillRefreshVersion } from './skill-refresh.js';
@@ -526,6 +526,7 @@ export function commonWeaponSupport(data, member, gear, {discipline} = {}) {
   const def = gearDef(data, gear);
   if (def.slot !== 'weapon' || (!usesEquipmentWeight(member) && !['S','A','B'].includes(aptitudeGrade(data, member.job, def)))) return 0;
   if (discipline === 'qigong' && !['fist','staff','spear','hammer','whip'].includes(def.kind)) return 0;
+  if(isFixedEquipmentGear(gear))return fixedCommonWeaponPower(data,gear);
   const tier = equipmentTier(data, def.star);
   if (def.star < 1) return 0;
   const base = { weapon: tier.weaponBase * equipmentBaseMultiplier(data, def, gear) };
@@ -536,7 +537,7 @@ export function commonWeaponSupport(data, member, gear, {discipline} = {}) {
 
 export function dexWeaponReference(data, member, gear, stats, { magicMultiplier = 1, hybridMagRate = 0, mods } = {}) {
   const def = gear ? gearDef(data, gear) : null;
-  const type = def?.slot === 'weapon' ? data.weaponTypes.get(def.kind) : null;
+  const type = def?.slot === 'weapon' ? fixedBattleWeaponType(data,gear,data.weaponTypes.get(def.kind)) : null;
   mods ??= memberMods(data, member);
   const magic = type?.attackStat === 'mag';
   return {
@@ -552,6 +553,12 @@ export function spellPower(data, member, gear = member.equip?.weapon, generation
   const def = gearDef(data, gear);
   if (!(data.basicJobRules?.spell_equipment?.types ?? ['staff', 'tome', 'instrument', 'fan']).includes(def.kind)) return 0;
   return equipmentPerformance(data, member, gear, generation, { includeAptitude, def }).base.spell ?? 0;
+}
+/** Skill-aware spell support. Old explicit scythe flags remain unchanged. */
+export function attackSpellPower(data, member, skill, generation = memberCombatGeneration(data, member)) {
+  const weapon=member.equip?.weapon;
+  const scythe=isFixedEquipmentGear(weapon)?fixedScytheSpellEligible(skill):skill?.effect?.rules?.scythe_spell;
+  return spellPower(data,member,weapon,generation)+(scythe?scytheSpellPower(data,member):0);
 }
 /** MNDは現在のジョブとLvから算出。回復補助には主武器だけを使う。 */
 export function mndHealingBase(data, mnd, weaponBonus) {
@@ -759,7 +766,7 @@ function recommendationProfile(data, member, skills) {
     if (skill.kind === 'heal') { magical++; healing++; }
   }
   return { magic: magical / (physical + magical), healing: healing > 0,
-    scythe: skills.some(skill => skill.effect?.rules?.scythe_spell),
+    scythe: skills.some(skill => usesFixedEquipment(member)?fixedScytheSpellEligible(skill):skill.effect?.rules?.scythe_spell),
     tank: /護衛|防御|かばう/.test(job.role ?? '') };
 }
 
@@ -770,7 +777,7 @@ function recommendationProfile(data, member, skills) {
 export function equipmentAttackPreview(data, member, stats = computeStats(data, member)) {
   if (memberCombatGeneration(data, member) !== DEX_COMBAT) return {};
   const weapon = member.equip.weapon;
-  const gearType = weapon && data.weaponTypes.get(gearDef(data, weapon).kind);
+  const gearType = weapon && fixedBattleWeaponType(data,weapon,data.weaponTypes.get(gearDef(data, weapon).kind));
   const mods = memberMods(data, member);
   const ref = (gear, hybridMagRate = 0) => {
     const row = dexWeaponReference(data, member, gear, stats, { hybridMagRate, mods });
@@ -778,7 +785,7 @@ export function equipmentAttackPreview(data, member, stats = computeStats(data, 
   };
   const weaponBase = ref(weapon);
   const sub = offhandWeapon(data, member);
-  const staged = stagedWeaponBalance(data, gearType?.id, DEX_COMBAT, individualWeaponRules(data,member));
+  const staged = isFixedEquipmentGear(weapon)?FIXED_BATTLE_WEAPON_RULES:stagedWeaponBalance(data, gearType?.id, DEX_COMBAT, individualWeaponRules(data,member));
   const normalHits = gearType?.id === 'fist' && mods.fist ? mods.fist * 2
     : (staged?.hits ?? [1]).reduce((sum, hit) => sum + hit, 0);
   const normal = weaponBase * normalHits * (mods.normal_damage == null ? 1 : 1 + mods.normal_damage);
@@ -800,7 +807,7 @@ function makeRoleEvaluator(data, member, skills, targetStar) {
     const key = (weapon?.uid ?? '') + '/' + (offhand?.id ?? '');
     if (!hands.has(key)) {
       const ready = skills.map(s=>effectiveSkill(data,member,s)).filter(s=>!skillEquipmentBlock(data,member,s));
-      const kind = data.equipment.get(weapon?.id)?.kind;
+      const kind = isFixedEquipmentGear(weapon)?gearDef(data,weapon).kind:data.equipment.get(weapon?.id)?.kind;
       hands.set(key, {
         targetStar,
         starForGear: gear => {
@@ -812,7 +819,7 @@ function makeRoleEvaluator(data, member, skills, targetStar) {
         shield: shieldRecommendationBonus(data,member,ready),
         weapon: data.weaponTypes.get(kind),
         element: weapon && gearDef(data,weapon).addedElement,
-        scythe: ready.some(s=>s.effect.rules?.scythe_spell),
+        scythe: ready.some(s=>usesFixedEquipment(member)?fixedScytheSpellEligible(s):s.effect.rules?.scythe_spell),
       });
     }
     const context = hands.get(key);

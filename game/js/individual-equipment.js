@@ -13,7 +13,7 @@ export const individualWeaponRules = (data, subject) =>
   subject?.individualWeaponRules === true && usesIndividualEquipment(data, AFFIX_V2);
 const noCategoryTraits=Object.freeze({});
 export const weaponCategoryTraits = (data, type, subject) =>
-  individualWeaponRules(data,subject)?noCategoryTraits:type?.traits??noCategoryTraits;
+  (type?.fixedReference||individualWeaponRules(data,subject))?noCategoryTraits:type?.traits??noCategoryTraits;
 export const weaponCategoryFeature = (data, type, subject) =>
   individualWeaponRules(data,subject)?'系統共通の追加効果なし。個別装備と技能の効果が適用されます。':type?.feature??'なし';
 

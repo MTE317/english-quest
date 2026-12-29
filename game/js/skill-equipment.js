@@ -1,9 +1,10 @@
+import {runtimeEquipmentDefinition} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 // 装備条件は習得・セットを制限しない。発動・表示・おすすめで共有する。
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 export const SHIELD_NAMES = Object.freeze({small_shield:'小盾',shield:'盾',great_shield:'大盾'});
 export function equippedShieldType(data, member) {
-  const main = data.equipment?.get(member.equip?.weapon?.id);
-  const sub = data.equipment?.get(member.equip?.offhand?.id);
+  const main = runtimeEquipmentDefinition(data,member.equip?.weapon);
+  const sub = runtimeEquipmentDefinition(data,member.equip?.offhand);
   return weaponHands(data,main,member.equipmentRulesGeneration) === 1 && sub?.slot === 'shield' && SHIELD_NAMES[sub.kind] ? sub.kind : null;
 }
 export function shieldConditionText(skill) {
@@ -14,10 +15,10 @@ export function shieldConditionText(skill) {
 export function skillEquipmentBlock(data, member, skill) {
   const effect = skill?.effect ?? {};
   const types = effect.offhand_types;
-  if (effect.rules?.requires_shield && data.equipment?.get(member.equip?.offhand?.id)?.slot !== 'shield') return '盾の装備が必要';
+  if (effect.rules?.requires_shield && runtimeEquipmentDefinition(data,member.equip?.offhand)?.slot !== 'shield') return '盾の装備が必要';
   if (types?.length && !types.includes(equippedShieldType(data,member))) return `${shieldConditionText(skill)}が必要`;
   const allowed = effect.weapons?.length ? effect.weapons : effect.require_weapon ? [effect.require_weapon] : [];
-  const kind = data.equipment?.get(member.equip?.weapon?.id)?.kind ?? 'unarmed';
+  const kind = runtimeEquipmentDefinition(data,member.equip?.weapon)?.kind ?? 'unarmed';
   if (!allowed.length || allowed.includes(kind) || kind === 'unarmed' && allowed.includes('none')) return '';
   return `${allowed.map(id=>['none','unarmed'].includes(id)?'素手':data.weaponTypes?.get(id)?.name??id).join('・')}が必要`;
 }
