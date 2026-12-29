@@ -683,6 +683,12 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         const {rollFixedEquipmentDrops} = await import('./fixed-equipment-drops.js?v=fixed-equipment-v1');
         const {buildFixedHpMpTable} = await import('./fixed-equipment-combat.js?v=fixed-equipment-combat-v1');
         data.fixedEquipmentCatalog = await loadFixedEquipmentCatalog();
+        // Staged loader only. Definitions are required for saved rewards and
+        // material display; the public loader retains the existing economy.
+        const {FIXED_CONTROL_MATERIALS}=await import('./fixed-equipment-acquisition.js');
+        data.materials=new Map(data.materials);
+        for(const row of FIXED_CONTROL_MATERIALS)data.materials.set(row.id,row);
+
         data.fixedEquipmentHpMp = buildFixedHpMpTable((await loadJson('fixed_equipment_hpmp_v1.json')).data);
         if(data.jobs.some(j=>!data.fixedEquipmentHpMp[j.id])) throw Error('新装備ジョブHPMP未定義');
         // Explicit preview API: descriptors only, never persisted or rewarded here.
