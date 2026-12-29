@@ -2,7 +2,7 @@ import { equippedMagicStones } from '../magic-stone-state.js';
 import { magicStoneCatalog, magicStoneCapacity, MAGIC_STONE_SLOTS } from '../magic-stone-catalog.js';
 import { compareResistances, resistancePanel } from './gear-resistances.js?v=ally-grades-1';
 import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
-import { fixedDisplayName } from './fixed-gear-card.js?v=gear-rates-1';
+import { fixedDisplayName, fixedHandsLabel } from './fixed-gear-card.js?v=equipment-names-magic-1';
 import { isFixedEquipmentGear } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { weaponStarFactor, armorStarFactor } from '../early-encounter-balance.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -30,7 +30,7 @@ function statsTable(rows) {
 function gearName(data, gear) {
   if (!gear) return '未装備';
   const def = gearDef(data, gear);
-  if(isFixedEquipmentGear(gear))return fixedDisplayName(def.name)+' +'+gear.quality+'（★'+def.star+'）';
+  if(isFixedEquipmentGear(gear))return fixedDisplayName(def.name)+' +'+gear.quality+'（★'+def.star+(fixedHandsLabel(def)?'・'+fixedHandsLabel(def):'')+'）';
   return def.name + (gear.enh ? ' +' + gear.enh : '') + '（★' + def.star + '・' + rarityLabel(data, rarityOf(gear)) + '）';
 }
 

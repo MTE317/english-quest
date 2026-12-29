@@ -4,9 +4,9 @@ import { recommendAutoLoadout } from '../auto-loadout.js?v=auto-loadout-1';
 import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommendation-transaction.js?v=auto-loadout-1';
 import { equippedMagicStones } from '../magic-stone-state.js';
 import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=ally-grades-1';
-import { fixedGearDetails, fixedDisplayName } from '../ui/fixed-gear-card.js?v=gear-rates-1';
+import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed-gear-card.js?v=equipment-names-magic-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js?v=magic-stone-b6-1';
+import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js?v=equipment-names-magic-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { journeyTargetStar } from '../destination-star.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
@@ -16,7 +16,7 @@ import { learningView } from '../ui/skill-learning-view.js?v=perf-step8-1';
 import { learningState } from '../skill-learning.js?v=perf-step8-1';
 import { openSkillDetails } from '../ui/skill-details.js?v=perf-step8-1';
 import { loadoutView } from '../ui/skill-loadout-view.js?v=perf-step8-1';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=magic-stone-b6-1';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=equipment-names-magic-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=perf-step8-1';
@@ -200,7 +200,7 @@ function showParty() {
 // ---------------- 1人の詳しい画面 ----------------
 function gearLabel(gear, member) {
   const def = gearDef(data, gear);
-  if (fixedEquipmentRun(session.game)) return fixedDisplayName(def.name) + ' +' + gear.quality + '（★' + def.star + '・重量' + def.fixedTraits.weight + '）';
+  if (fixedEquipmentRun(session.game)) return fixedDisplayName(def.name) + ' +' + gear.quality + '（★' + def.star + (fixedHandsLabel(def) ? '・' + fixedHandsLabel(def) : '') + '・重量' + def.fixedTraits.weight + '）';
   const apt = usesEquipmentWeight(member) ? null : aptitudeGrade(data, member.job, def);
   const enh = gear.enh ? `+${gear.enh}` : '';
   return `${def.name}${enh}（★${def.star}${apt ? `・適正${apt}` : usesEquipmentWeight(member) ? `・重量${definitionWeight(data,def)}` : ''}）`;

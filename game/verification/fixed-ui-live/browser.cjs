@@ -58,9 +58,11 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   await page.locator('.fixed-ui-page button').filter({hasText:' +3'}).first().click();
   await checkDialog();
   assert.ok((await detail.innerText()).includes('装備後の変化'));
+  assert.match(await detail.innerText(),/片手|両手/);
   assert.equal((await state()).party[0].equip.weapon.uid,seed.oldUid);
   await detail.getByRole('button',{name:'装備する',exact:true}).click();
   await page.waitForFunction(({key,uid})=>JSON.parse(localStorage.getItem(key)).game.party[0].equip.weapon.uid===uid,{key,uid:seed.newUid});
+  assert.match(await page.locator('.equipment-slots button').first().innerText(),/片手|両手/);
   await overflow();
   await page.goto(base+'/game/party.html?tab=storage');
   await page.locator('.fixed-ui-page .fg-tile').first().waitFor();assert.equal(await page.locator('input[type=search]').count(),0);
@@ -117,6 +119,17 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   const sold=await state();assert.equal(sold.gold,beforeSale.gold+seed.saleGold);assert.equal(sold.storage.gear.find(g=>g.uid===seed.protectedUid).locked,true);
   await overflow();
   const retained=await page.evaluate(learning=>JSON.parse(localStorage.getItem(learning)).words.test,learning);assert.ok(retained);
+  await page.goto(base+'/game/index.html?facility=catalog');
+  await page.getByRole('button',{name:'装備図鑑',exact:true}).click();
+  const knownWeapon=page.locator('.fg-tile').filter({hasText:/片手|両手/}).first();
+  await knownWeapon.waitFor();
+  assert.match(await knownWeapon.innerText(),/片手|両手/);
+  await knownWeapon.click();
+  await detail.waitFor();
+  assert.ok(await detail.locator('.fg-versions').count());
+  assert.match(await detail.innerText(),/片手|両手/);
+  await closeDetail();
+  await overflow();
   // Render real settled loot in isolation without changing the player's save.
   await page.addStyleTag({url:base+'/game/css/victory.css'});
   await page.evaluate(async()=>{
@@ -134,6 +147,7 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   assert.equal(await detail.count(),0);
   assert.equal(await page.locator('.victory-loot-detail').count(),0);
   const drops=page.locator('.fg-loot button');
+  assert.match(await drops.first().innerText(),/片手/);
   assert.ok(await drops.evaluateAll(list=>list[0].offsetTop===list[1].offsetTop));
   for(const [i,icon,label] of [[0,'fan','無属性'],[1,'accessory','最大MP'],[2,'light-head','物理防御'],[3,'cloak','光ダメージ']]){
     await drops.nth(i).click();
@@ -215,6 +229,32 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
     assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await closeDetail();
   }
+  await page.evaluate(async()=>{
+    const {loadGameData}=await import('./js/gamedata.js?v=perf-step8-1');
+    const {fixedGearView}=await import('./js/ui/fixed-equipment-bridge.js');
+    const {gearTile}=await import('./js/ui/fixed-gear-dialog.js');
+    const {FIXED_EQUIPMENT_SCHEMA}=await import('./js/fixed-equipment.js');
+    const data=await loadGameData({includeFixedEquipmentCatalog:true});
+    const grid=document.createElement('div');
+    grid.className='fg-grid';
+    for(const [uid,id,name] of [[1,'weapon_fan_1h_s1','風わたる白銀の舞扇'],[2,'weapon_bow_2h_s1','蒼天を渡る銀翼の長弓']]){
+      const g=fixedGearView(data,{id,uid,quality:0,equipmentSchema:FIXED_EQUIPMENT_SCHEMA});
+      grid.append(gearTile(data,{...g,name}));
+    }
+    document.querySelector('#view').replaceChildren(grid);
+  });
+  const renamed=page.locator('.fg-grid .fg-tile');
+  for(const [i,hand,name] of [[0,'片手','風わたる白銀の舞扇'],[1,'両手','蒼天を渡る銀翼の長弓']]){
+    assert.equal(await renamed.nth(i).locator('.fg-name').innerText(),name);
+    assert.equal(await renamed.nth(i).locator('.fg-hands').innerText(),hand);
+    assert.ok((await renamed.nth(i).getAttribute('aria-label')).includes(hand));
+    await renamed.nth(i).click();
+    await checkDialog();
+    assert.ok((await detail.innerText()).includes(hand));
+    assert.ok((await detail.innerText()).includes(name));
+    await closeDetail();
+  }
+  await overflow();
   assert.deepEqual(errors,[]);
   console.log('fixed live '+width+'px '+(seed.hasRecipe?'craft':'fixture stone')+' equip/unequip, protected disposal and reload OK');
   await ctx.close();

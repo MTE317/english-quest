@@ -68,6 +68,7 @@
 .fg-sprite { display:grid; place-items:center; position:relative; width:100%; }
 .fg-stack { position:absolute; bottom:0; right:0; padding:0 3px; background:#091324e6; color:var(--accent); border-radius:4px; }
 .fg-name { overflow-wrap:anywhere; max-width:100%; text-wrap:balance; }
+.fg-hands { font-size:.71rem; color:var(--muted); white-space:nowrap; }
 .fg-protected { color:var(--rune); }
 .fg-current { padding:.55rem; }
 .fg-pages { display:flex; align-items:center; gap:.75rem; white-space:nowrap; }
