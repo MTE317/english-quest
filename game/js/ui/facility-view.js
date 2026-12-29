@@ -14,9 +14,7 @@ import { itemShopView } from './town-shops.js?v=perf-step8-1';
 import { enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText } from '../workshop.js?v=perf-step8-1';
 import { effectDisplay, effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=perf-step8-1';
-import { starStoneActive, starStonePlan } from '../workshop-materials.js?v=step9-debug-cleanup-1';
-import { MATERIAL_PRIORITIES, materialPriority } from '../material-payment.js?v=step9-debug-cleanup-1';
-import { loadSettings, saveSettings } from '../storage.js?v=step9-debug-cleanup-1';
+import { starStonePlan } from '../workshop-materials.js?v=step9-debug-cleanup-1';
 import { armorIcon, equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
@@ -156,38 +154,6 @@ export function workshopView(data, g, act, rng, selection) {
         gear ? gearOptions(gear) : '対象の装備がありません。'));
   }
 
-  // The setting belongs to the current star-stone enhancement engine only.
-  // Reading the control does not save anything; changing it refreshes the quote.
-  function stonePriorityControl() {
-    const status = el('p', { class:'small error', role:'status' });
-    const select = el('select', {
-      class:'select', 'aria-label':'強化石の消費優先順位',
-      onchange:event => {
-        const value = event.target.value;
-        if (!MATERIAL_PRIORITIES.some(([id]) => id === value)) return;
-        const before = materialPriority('stonePriority');
-        if (value === before) return;
-        saveSettings({ ...loadSettings(), stonePriority:value });
-        if (materialPriority('stonePriority') !== value) {
-          event.target.value = before;
-          status.textContent = '設定を保存できませんでした。';
-          return;
-        }
-        selection.stoneSettingsOpen = true;
-        redraw();
-        deck.querySelector('[aria-label="強化石の消費優先順位"]')?.focus({preventScroll:true});
-      },
-    }, MATERIAL_PRIORITIES.map(([id,label]) => el('option', {
-      value:id, selected:materialPriority('stonePriority') === id,
-    },label)));
-    return el('details', {class:'panel small', open:selection.stoneSettingsOpen === true,
-      ontoggle:event => { selection.stoneSettingsOpen = event.target.open; }},
-      el('summary', {}, '強化石の消費設定'),
-      el('label', {class:'small'}, '消費優先順位', select),
-      el('p', {class:'muted small'}, '下級優先は低い★から、同級優先は必要な★から使用。同級のみでは下級素材を使いません。上級素材は自動消費しません。'),
-      status);
-  }
-
   function redraw(focusPage) {
     const tabs = [ ['gear', '装備強化'], ['dismantle', '分解']];
     if (!tabs.some(([id]) => id === selection.tab)) selection.tab = tabs[0][0];
@@ -203,9 +169,8 @@ export function workshopView(data, g, act, rng, selection) {
         },
       }, title)));
     const picker = usesPicker() ? gearPicker() : null;
-    const payment = picker && starStoneActive(data) ? stonePriorityControl() : null;
     if (picker?.member) {
-      render(deck, switcher, picker.controls, payment, equippedGearView(picker));
+      render(deck, switcher, picker.controls, equippedGearView(picker));
       return;
     }
     const source = picker ? g.storage.gear.map(item => ({ item, location:'所持品' })) : (gearList ??= gearEntries());
@@ -228,7 +193,7 @@ export function workshopView(data, g, act, rng, selection) {
     selection.gear = gear?.uid;
     if (selection.tab === 'dismantle' && bulkPanel === undefined) bulkPanel = bulkDismantlePanel();
     if (picker) picker.state.stored = gear?.uid;
-    render(deck, switcher, picker?.controls, payment, selection.tab === 'dismantle' ? [bulkPanel, dialog] : null,
+    render(deck, switcher, picker?.controls, selection.tab === 'dismantle' ? [bulkPanel, dialog] : null,
       facilityFilters(base, filter, { label:'工房の装備', statuses:FACILITY_STATUSES, onChange:(next,focus)=>{
         filters[selection.tab]=next; selection.gearPage=0; selection.gear=undefined; redraw();
         deck.querySelector(focus)?.focus({preventScroll:true});

@@ -681,7 +681,10 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       if (includeFixedEquipmentCatalog) {
         const {loadFixedEquipmentCatalog} = await import('./fixed-equipment.js?v=fixed-equipment-v1');
         const {rollFixedEquipmentDrops} = await import('./fixed-equipment-drops.js?v=fixed-equipment-v1');
+        const {buildFixedHpMpTable} = await import('./fixed-equipment-combat.js?v=fixed-equipment-combat-v1');
         data.fixedEquipmentCatalog = await loadFixedEquipmentCatalog();
+        data.fixedEquipmentHpMp = buildFixedHpMpTable((await loadJson('fixed_equipment_hpmp_v1.json')).data);
+        if(data.jobs.some(j=>!data.fixedEquipmentHpMp[j.id])) throw Error('新装備ジョブHPMP未定義');
         // Explicit preview API: descriptors only, never persisted or rewarded here.
         data.previewFixedEquipmentDrops = (options, rng) =>
           rollFixedEquipmentDrops(data.fixedEquipmentCatalog, options, rng);

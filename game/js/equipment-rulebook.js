@@ -28,6 +28,7 @@ export function installEquipmentRulebook(data, config) {
 
 export function weaponHandsForGeneration(data, def, generation = activeHandsGeneration(data)) {
   if (def?.slot !== 'weapon') return undefined;
+  if(def.equipmentSchema==='fixed-equipment-v1')return def.fixedTraits.hands;
   return data.equipmentRules?.handsGenerations?.[generation]?.[def.id]
     ?? (generation>0 ? data.individualEquipment?.definitions.get(def.id)?.individualHands : undefined)
     ?? data.weaponTypes.get(def.kind)?.hands;

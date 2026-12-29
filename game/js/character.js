@@ -1,3 +1,5 @@
+import {isFixedEquipmentGear,fixedEquipmentPerformance} from './fixed-equipment.js?v=fixed-equipment-v1';
+import {usesFixedEquipment,fixedLoadout,fixedResistance,fixedHpMpBonus,fixedPenalty,fixedWeaponAbility} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import {introArmor} from './intro-equipment-trial.js?v=gear12-1';
 import { skillRefreshJobGrades, skillRefreshVersion } from './skill-refresh.js';
@@ -103,6 +105,10 @@ export function equipmentRequiredLevel(def, data) {
 /** 適性と主・サブの手の占有を含む装備判定。 */
 function canUseSlot(data, member, slot, gear, existing = member.equip) {
   const def = gearDef(data, gear);
+  if(isFixedEquipmentGear(gear)){
+    if(Object.entries(existing??{}).some(([s,g])=>s!==slot&&g&&!isFixedEquipmentGear(g)))return {ok:false,reason:'新旧装備は混在できません'};
+    if(def.slot==='accessory'&&Object.entries(existing??{}).some(([s,g])=>s!==slot&&isFixedEquipmentGear(g)&&gearDef(data,g).series===def.series))return {ok:false,reason:'同じアクセサリー系列は重複装着できません'};
+  }else if(usesFixedEquipment(member))return {ok:false,reason:'新装備世代には旧装備を装着できません'};
   if (!slotAcceptsGear(slot, def)) return { ok: false, reason: `${SLOT_LABEL[slot]}の枠にはつけられない` };
   const required = equipmentRequiredLevel(def, data);
   // Existing saved equipment keeps working in the same member's slot.
@@ -110,7 +116,7 @@ function canUseSlot(data, member, slot, gear, existing = member.equip) {
     return { ok: false, reason: `必要Lv${required}（現在Lv${member.lv}）` };
   if (!usesEquipmentWeight(member) && aptitudeMul(data, member.job, def) == null) return { ok: false, reason: 'このジョブでは装備できない（適正×）' };
   if (slot === 'offhand') {
-    const main = data.equipment.get(member.equip?.weapon?.id);
+    const main = isFixedEquipmentGear(member.equip?.weapon)?gearDef(data,member.equip.weapon):data.equipment.get(member.equip?.weapon?.id);
     const wt = main?.slot === 'weapon' && data.weaponTypes.get(main.kind);
     if (!wt) return { ok: false, reason: '先に武器の枠に装備する' };
     if (def.slot === 'shield' && weaponHands(data, main, member.equipmentRulesGeneration) !== 1) return { ok: false, reason: '盾は片手武器とだけ併用できる' };
@@ -138,12 +144,12 @@ export function canEquip(data, member, slot, gear) {
 
 export function offhandWeapon(data, member) {
   const gear = member.equip?.offhand;
-  return gear && data.equipment.get(gear.id)?.slot === 'weapon' && canUseSlot(data, member, 'offhand', gear).ok ? gear : null;
+  return gear && (isFixedEquipmentGear(gear)?gearDef(data,gear):data.equipment.get(gear.id))?.slot === 'weapon' && canUseSlot(data, member, 'offhand', gear).ok ? gear : null;
 }
 
 export function reconcileOffhand(data, game, member) {
   const gear = member.equip?.offhand;
-  if (!gear || !data.equipment.has(gear.id) || canUseSlot(data, member, 'offhand', gear).ok) return false;
+  if (!gear || (!isFixedEquipmentGear(gear)&&!data.equipment.has(gear.id)) || canUseSlot(data, member, 'offhand', gear).ok) return false;
   unequip(data, game, member, 'offhand');
   return true;
 }
@@ -181,6 +187,7 @@ export function legacyEnchantTotals(gear) {
 }
 
 export function gearEffects(gear, def = null, data = null, member = null) {
+  if(isFixedEquipmentGear(gear))return {}; // fixed traits are read exactly once through the new loadout
   const out = {};
   const modern = gear.effectSchema === AFFIX_V2 && data?.affixV2;
   for (const [key, value] of Object.entries(gear.affixes ?? {})) {
@@ -215,6 +222,7 @@ function cappedAffixTotal(v, hasV4, family, target) {
 // Reuse resolved effects only within a synchronous stats calculation. Equipment,
 // enhancement, job and master mutations must be visible on the very next call.
 function affixReader(member, data) {
+  if(usesFixedEquipment(member)){const loadout=fixedLoadout(data,member);return key=>fixedResistance(loadout,key);}
   const gear = Object.values(member.equip ?? {}).filter(Boolean);
   const hasV4 = gear.some(isAffixV4Gear);
   const byFixed = new Map();
@@ -228,6 +236,7 @@ function affixReader(member, data) {
 }
 
 export function affixSum(member, key, data, {includeFixed=true}={}) {
+  if(usesFixedEquipment(member))return fixedResistance(fixedLoadout(data,member),key);
   const [family,target] = key.split(':');
   let v = 0, hasV4 = false;
   for (const gear of Object.values(member.equip ?? {})) if (gear) {
@@ -281,10 +290,12 @@ function mpWith(data, member, generation, armor, mods, affix) {
   return Math.max(0, Math.round((baseStat(data, member, 'mp', generation) + (armor.mp ?? 0) + affix('MP', {includeFixed:false}) + bonus) * (1 + (mods.mp ?? 0))));
 }
 export function maxHp(data, member, generation = memberCombatGeneration(data, member)) {
+  if(usesFixedEquipment(member))return computeFixedStats(data,member,generation).hp;
   const affix = affixReader(member, data);
   return hpWith(data, member, generation, memberArmorStats(data, member), memberMods(data, member, affix), affix);
 }
 export function maxMp(data, member, generation = memberCombatGeneration(data, member)) {
+  if(usesFixedEquipment(member))return computeFixedStats(data,member,generation).mp;
   const affix = affixReader(member, data);
   return mpWith(data, member, generation, memberArmorStats(data, member), memberMods(data, member, affix), affix);
 }
@@ -445,6 +456,7 @@ function rarityFirstPerformance(data,gear,def,base,fixed) {
 /** 基礎値と固定効果を一緒に評価し、同じ装備に最低上昇を重ねない。 */
 export function equipmentPerformance(data, member, gear, generation = memberCombatGeneration(data, member),
   { includeAptitude = true, def = gearDef(data, gear) } = {}) {
+  if(isFixedEquipmentGear(gear))return fixedEquipmentPerformance(data.fixedEquipmentCatalog,gear);
   const base = rawEquipmentBase(data, member, gear, def, generation, includeAptitude);
   const fixed = def.intrinsicEffects ?? {};
   if(rarityFirstGear(gear)) return rarityFirstPerformance(data,gear,def,base,fixed);
@@ -465,6 +477,7 @@ export function equipmentPerformance(data, member, gear, generation = memberComb
 }
 
 export function gearFixedEffects(data, gear, def, member = null) {
+  if(isFixedEquipmentGear(gear))return {};
   const fixed = def?.intrinsicEffects ?? {};
   if (!data || !gear.enh || !Object.keys(fixed).some(isFlatEquipmentEffect)) return fixed;
   return equipmentPerformance(data, member, gear, undefined, { def }).fixed;
@@ -473,6 +486,7 @@ export function gearFixedEffects(data, gear, def, member = null) {
 /** 個別防具とアクセサリーをキャラクターの能力に足す。 */
 export function individualArmorBaseStats(data, gear, member = null) {
   if (!gear) return null;
+  if(isFixedEquipmentGear(gear))return fixedEquipmentPerformance(data.fixedEquipmentCatalog,gear).base;
   const authored = gear.armorRulesGeneration === ARMOR_DEFINITION_V1 || introArmor(gear,gearDef(data,gear));
   if (!authored && data.equipment.get(gear.id)?.slot !== 'accessory') return null;
   const def = gearDef(data, gear);
@@ -526,7 +540,7 @@ export function dexWeaponReference(data, member, gear, stats, { magicMultiplier 
   mods ??= memberMods(data, member);
   const magic = type?.attackStat === 'mag';
   return {
-    ability: weaponAbilityContribution(data, stats, type) * (magic ? magicMultiplier : 1)
+    ability: (isFixedEquipmentGear(gear)?fixedWeaponAbility(stats,fixedEquipmentPerformance(data.fixedEquipmentCatalog,gear)):weaponAbilityContribution(data, stats, type)) * (magic ? magicMultiplier : 1)
       + (magic ? 0 : stats.mag * ((mods.mag2phys ?? 0) + hybridMagRate)),
     power: weaponPower(data, member, gear, DEX_COMBAT) + stats.mag * (mods.mag_to_atk ?? 0),
   };
@@ -573,8 +587,35 @@ export function scytheSpellPower(data, member) {
   return equipmentPerformance(data, member, gear).base.scytheSpell;
 }
 
+/** Fixed generation: one calculation for field and battle, with no legacy multipliers. */
+function computeFixedStats(data,member,generation) {
+  const loadout=fixedLoadout(data,member);
+  const {base,rows,penalty}=loadout;
+  const transfer=fixedHpMpBonus(data.fixedEquipmentHpMp,member.job,member.lv);
+  const mods=memberMods(data,member,key=>fixedResistance(loadout,key));
+  const stats=playerStatKeys(generation,Boolean(activeHealingGeneration(data)));
+  const out={};
+  const speed=data.combatRulebook.weaponBalance.speed;
+  for(const key of stats){
+    const underlying=baseStat(data,member,key,generation)+(base[key]??0)+(transfer[key]??0);
+    const rate=key==='spd'?Math.max(speed.equipmentFloor,Math.min(speed.equipmentCeiling,1+loadout.spd/100)):1;
+    const persist=key==='hp'?persistHpFactor(data,member):1;
+    out[key]=fixedPenalty(Math.round(underlying*rate*persist*(1+(mods[key]??0))),penalty[key],key==='mp'?0:1);
+  }
+  out.attack=rows.weapon?.base.weapon??0;
+  out.offhandAttack=rows.offhand?.category==='weapon'?(rows.offhand.base.weapon??0):0;
+  const env={LUK:out.luk,SPD:out.spd,Lv:member.lv,crit_bonus:0,armor_evasion:0};
+  const caps=data.balance.battle_formulas??{};
+  const clampRate=(n,max)=>Math.max(0,Math.min(max,n));
+  out.crit=clampRate(evaluate(formula(data,'crit'),env)+loadout.crit/100+(mods.crt??0),caps.crit_cap??.85);
+  out.evasion=clampRate(evaluate(formula(data,'evasion'),env)+loadout.eva/100+(mods.eva??0),caps.evasion_cap??.6);
+  out.statusResist=clampRate(evaluate(formula(data,'status_resist'),env)+(mods.sres??0),caps.status_resist_cap??1);
+  return out;
+}
+
 /** 装備・ジョブ・レベルを合わせた能力値と、派生の値 */
 export function computeStats(data, member, generation = memberCombatGeneration(data, member)) {
+  if(usesFixedEquipment(member))return computeFixedStats(data,member,generation);
   const out = {};
   const stats = playerStatKeys(generation, Boolean(activeHealingGeneration(data)));
   const armorBase = memberArmorStats(data, member);

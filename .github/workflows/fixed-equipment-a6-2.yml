@@ -1,0 +1,27 @@
+name: Fixed equipment A6-2
+on:
+  pull_request:
+    paths:
+      - 'game/js/fixed-equipment*.js'
+      - 'game/js/character.js'
+      - 'game/js/equipment-weight.js'
+      - 'game/js/equipment-rulebook.js'
+      - 'game/js/dual-wield.js'
+      - 'game/js/individual-equipment.js'
+      - 'game/js/gamedata.js'
+      - 'game/tests/fixed-equipment-combat*.test.js'
+      - 'data/fixed_equipment_hpmp_v1.json'
+      - 'tools/generate_fixed_equipment_hpmp.py'
+      - '.github/workflows/fixed-equipment-a6-2.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 tools/generate_fixed_equipment_hpmp.py --check
+      - run: node --test game/tests/fixed-equipment-combat.test.js game/tests/fixed-equipment-combat-live.test.js

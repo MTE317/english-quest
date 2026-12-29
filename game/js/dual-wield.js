@@ -26,7 +26,7 @@ export function dualWieldCheck(data, member, main, sub) {
   if (weaponHands(data, main, member.equipmentRulesGeneration) !== 1 || weaponHands(data, sub, member.equipmentRulesGeneration) !== 1) {
     return { ok: false, reason: '二刀流には両方とも片手武器が必要' };
   }
-  if ([main, sub].some(def => !DUAL_WIELD_TYPES.includes(def.kind) || !data.weaponTypes.get(def.kind)?.dualWield)) {
+  if ([main, sub].some(def => !DUAL_WIELD_TYPES.includes(def.kind) || !(def.equipmentSchema==='fixed-equipment-v1'?def.fixedTraits.dual_eligible:data.weaponTypes.get(def.kind)?.dualWield))) {
     return { ok: false, reason: 'この武器は二刀流に対応していない' };
   }
   const allowed = dualWieldTypes(data, member);
