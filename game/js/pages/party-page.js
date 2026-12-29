@@ -6,7 +6,6 @@ import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=equipment-names-magic-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
-import { equipmentTargetStar } from '../destination-star.js?v=gear-only-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
@@ -14,7 +13,7 @@ import { learningView } from '../ui/skill-learning-view.js?v=perf-step8-1';
 import { learningState } from '../skill-learning.js?v=perf-step8-1';
 import { openSkillDetails } from '../ui/skill-details.js?v=perf-step8-1';
 import { loadoutView } from '../ui/skill-loadout-view.js?v=perf-step8-1';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=gear-only-1';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=gear-summary-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=perf-step8-1';
@@ -398,7 +397,6 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
     reason && skill.job === m.job && skill.kind !== 'passive');
   const offWeapon = skillAvailability.filter(({ skill, reason }) =>
     !reason && skill.job === m.job && skill.kind !== 'passive' && equippedProficiency(data, m, skill) < 1);
-  const targetStar = tab === 'equipment' ? equipmentTargetStar(m) : null;
   function recommendEquipment(prioritizeJobSkills = false, source) {
     recommendationError.textContent = '';
     const focusAfter = () => view.querySelector('[data-recommend-equipment]');
@@ -420,7 +418,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         const skillChecks=statuses.map(({skill,reason})=>({name:skill.name,before:priorReasons.get(skill.id)||'使用可能',after:reason||'使用可能'}));
         const enabled=changedSkills.filter(({reason})=>!reason).map(({skill})=>skill.name);
         const blocked=changedSkills.filter(({reason})=>reason).map(({skill,reason})=>skill.name+'（'+reason+'）');
-        openRecommendedEquipmentDialog({data,game:beforeGame,afterGame:preview.draft,before,after:candidate,enabled,blocked,source,focusAfter,targetStar,skillChecks,
+        openRecommendedEquipmentDialog({data,game:beforeGame,afterGame:preview.draft,before,after:candidate,enabled,blocked,source,focusAfter,skillChecks,
           onApply:()=>commitRecommendedLoadout(session,data,preview),
           onApplied:()=>showMember(index,'equipment',null,{scroll:false})});
         return;
@@ -429,7 +427,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
       if (weighted) {
         const after = structuredClone(session.game);
         const candidate = after.party[index];
-        equipRecommended(data, after, candidate, { prioritizeJobSkills, targetStar });
+        equipRecommended(data, after, candidate, { prioritizeJobSkills });
         const changes = SLOTS.filter(slot => candidate.equip[slot]?.uid !== m.equip[slot]?.uid);
         const priorReasons = new Map(skillAvailability.map(({ skill, reason }) => [skill.id, reason]));
         const changedSkills = skillStatuses(candidate).filter(({ skill, reason }) =>
@@ -446,7 +444,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
           return;
         }
         const blocked = changedSkills.filter(({ reason }) => reason).map(({ skill, reason }) => `${skill.name}（${reason}）`);
-        openRecommendedEquipmentDialog({ data, game:session.game, before, after: candidate, enabled, blocked, source, focusAfter, targetStar,
+        openRecommendedEquipmentDialog({ data, game:session.game, before, after: candidate, enabled, blocked, source, focusAfter,
           onApply: () => {
             updateParty(game => {
               game.party[index] = candidate;

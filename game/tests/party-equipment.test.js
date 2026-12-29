@@ -1,5 +1,4 @@
 import { fixedEquipmentRun } from '../js/fixed-equipment-acquisition.js';
-import { equipmentTargetStar } from '../js/destination-star.js';
 import { weaponHands } from '../js/dual-wield.js';
 import { loadoutView } from '../js/ui/skill-loadout-view.js';
 import { ultimateSlotLimit } from '../js/ultimate-slots.js';
@@ -82,7 +81,6 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     const context = vm.createContext({fixedEquipmentRun,
       weaponHands, recoverTownParty, ...weight, ...character, ...combat, gearRarity, gearRarityLabel, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
       data, session, view, window, structuredClone, equipmentPicker, equipmentEffectContent, equipmentEffectRows, equipmentSelection: new Map(),
-      equipmentTargetStar,
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
       jobAptitudeChart: () => el('div', {}, '適性グラフ'),
