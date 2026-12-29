@@ -1,0 +1,25 @@
+name: Fixed equipment A6-2b
+on:
+  pull_request:
+    paths:
+      - 'game/js/fixed-equipment*.js'
+      - 'game/js/battle.js'
+      - 'game/js/character.js'
+      - 'game/js/dungeon.js'
+      - 'game/js/combat-rulebook.js'
+      - 'game/js/individual-equipment.js'
+      - 'game/js/f2.js'
+      - 'game/js/skill-equipment.js'
+      - 'game/tests/fixed-equipment-battle*.test.js'
+      - '.github/workflows/fixed-equipment-a6-2b.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test game/tests/fixed-equipment-battle.test.js game/tests/fixed-equipment-battle-live.test.js

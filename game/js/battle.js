@@ -1,3 +1,5 @@
+import {isFixedEquipmentGear} from './fixed-equipment.js?v=fixed-equipment-v1';
+import {fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,usesFixedEquipment,fixedLoadout,isFixedPersonalDirect,fixedDirectDamageBonus,fixedIncomingDamageMultiplier,fixedRoundRestoration,spendFixedPhoenix} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { delayOpeningEscape, rareHit, rareTurn, rareDefeat } from './rare-species.js';
 import { rareRewards } from './rare-rewards.js?v=perf-step8-1';
 import {design,skillKey as f2,weaponProfile,proficiency,arrowBonus} from './f2.js';
@@ -64,7 +66,7 @@ import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplie
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
   civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=perf-step8-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=perf-step8-1';
+import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, attackSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=perf-step8-1';
 import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=perf-step8-1';
 import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities, learnMonsterAction } from './monster-knowledge.js?v=observed-actions-1';
@@ -138,7 +140,9 @@ export const BATTLE_FORMULAS = Object.freeze({
 });
 
 /** 武器種ごとの特性は data/weapon_types.csv の traits_json に集約する。 */
-const weaponTraits = (data, gear, subject) => weaponCategoryTraits(data, gear && data.weaponTypes.get(gearDef(data, gear).kind), subject);
+const battleWeaponType = (data,gear) => gear ? fixedBattleWeaponType(data,gear,data.weaponTypes.get(gearDef(data,gear).kind)) : null;
+const weaponTraits = (data, gear, subject) => weaponCategoryTraits(data, battleWeaponType(data,gear), subject);
+const equippedSpecials = (data,member) => usesFixedEquipment(member)?fixedLoadout(data,member).specials:[];
 
 /** スキルの st にある名前で、status_effects.csv にないもの（sim と同じ扱い） */
 // Keep legacy intrinsic lookup semantics. V2 always resolves the same final instance values as the field UI.
@@ -355,7 +359,7 @@ const carriesBetweenBattles = (data, id, state) => id !== 'stun' && id !== 'taun
  * @param enemies makeEnemy で作った敵の配列
  * @param seed 乱数の種（整数）
  */
-export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration, onHitStackingGeneration = activeOnHitStacking(data), horizonMpBudget = null } = {}) {
+export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration, onHitStackingGeneration = activeOnHitStacking(data), horizonMpBudget = null, fixedPhoenixUsed = null } = {}) {
   for (const enemy of enemies) reassessEnemyProfile(enemy, data.monsters.get(enemy.monsterId)?.rank);
   encounterMonsters(game, enemies);
   const b = {
@@ -368,6 +372,7 @@ export function createBattle(data, game, { enemies, seed = Date.now(), canFlee =
     ...(onHitStackingGeneration === ON_HIT_STACKING_GENERATION ? { onHitStackingGeneration } : {}),
     ...(individualWeaponRules(data,game) ? { individualWeaponRules:true } : {}),
     ...(usesMndHealing(data, { healingRulesGeneration }) ? { healingRulesGeneration } : {}),
+    ...(fixedPhoenixUsed&&game.party.some(usesFixedEquipment)?{fixedPhoenixUsed:structuredClone(fixedPhoenixUsed)}:{}),
     v: 1, rng: seed >>> 0, round: 0, queue: [], turn: null, result: null, canFlee, firstBattle,
     allies: game.party.map((m) => ({
       statuses: Object.fromEntries((m.persist ?? []).filter(id => carriesBetweenBattles(data, id, m.persistState?.[id])).map((id) => [id, { turns: data.statusEffects.get(id).turns, n: 1, ...m.persistState?.[id],
@@ -563,6 +568,25 @@ function endRound(data, game, b, onEnemyAction) {
     if(checkEnd(game,b))break;
     if(!enemyCanAct(enemy)||chargeForbidden(enemy,charge.skill)) {log(b, `${enemy.name}の構えが崩れた`);continue;}
     enemyTurn(data,game,b,i,onEnemyAction,charge);
+  }
+  // Fixed accessory recovery only on completed rounds of a still-active battle.
+  if(!b.result&&b.enemies.some(enemyCanAct)&&game.party.some((_,i)=>canAct(game,b,i))){
+    for(const [i,m] of game.party.entries()){
+      const a=b.allies[i];
+      if(!usesFixedEquipment(m)||!canAct(game,b,i)||a.fixedLastPulseRound===b.round)continue;
+      const maximum=battleMaxHp(data,game,b,i);
+      const pulse=fixedRoundRestoration(equippedSpecials(data,m),b.round,maximum);
+      if(!pulse.hp&&!pulse.mp)continue;
+      a.fixedLastPulseRound=b.round;
+      if(pulse.hp&&!has(a,'noheal',data)){
+        const amount=Math.max(0,Math.min(pulse.hp,maximum-m.hp));
+        if(amount){m.hp+=amount;recordRecovery(b,'ally',i,amount);log(b,`${m.name}の再生の指輪でHPが${amount}回復`);}
+      }
+      if(pulse.mp){
+        const amount=deliverBattleMp(b,{kind:'generation',recipient:m,maximum:maxMp(data,m),request:pulse.mp});
+        if(amount)log(b,`${m.name}の魔泉の護符でMPが${amount}回復`);
+      }
+    }
   }
   tick(b.partyBuffs);
   for (const a of b.allies) tick(a.buffs);
@@ -788,6 +812,7 @@ function f2Ward(data,game,b,m,i,caster){
 }
 function damageAlly(data, game, b, i, amount, prefix, source) {
   const m = game.party[i];
+  const wasAlive=m.hp>0;
   const self=b.allies[i],attacker=source?.side==='enemy'?b.enemies[source.i]:null;
   if(source?.direct&&attacker){
     amount*=1-Math.max(self.f2Cut??0,attacker.f2Cut??0);
@@ -795,6 +820,7 @@ function damageAlly(data, game, b, i, amount, prefix, source) {
     if(self.masterCounter?.f2Guard){amount*=.80;delete self.masterCounter.f2Guard;}
   }
   if(!source?.direct&&Object.values(self.masterEffects).some(v=>v.f2==='V2-ascetic-A04'))amount*=.5;
+  amount*=fixedIncomingDamageMultiplier(equippedSpecials(data,m),source?.side==='enemy'&&source?.direct===true);
   let dmg = Math.max(1, Math.round(amount));
   if (source?.side === 'enemy') {
     const shields=Object.values(self.masterEffects).filter(v=>v.shield>0&&v.f2Analyzed&&attacker&&industryAnalyzed(data,game,attacker));
@@ -854,6 +880,9 @@ function damageAlly(data, game, b, i, amount, prefix, source) {
     f2Ward(data,game,b,m,i,savior);b.f2Rescued=true;m.hp=1;log(b,m.name+'は不屈の灯に救われた');return;
   }
   if(m.hp<=0&&finalBeforeFatal(data,game,b,i,source)){log(b,`${m.name}は命の護符で踏みとどまった！`);return;}
+  if(wasAlive&&m.hp<=0&&spendFixedPhoenix(equippedSpecials(data,m),b.fixedPhoenixUsed,m.id)){
+    m.hp=1;log(b,`${m.name}は不死鳥の護符で踏みとどまった！`);return;
+  }
   if (m.hp <= 0) {finalOnKO(data,game,b,i,source);koAlly(game, b, i);}
 }
 function koAlly(game, b, i) {
@@ -1773,7 +1802,7 @@ export function resolvePending(data, game, b, correct) {
     }
     const kill=soActual.sovereignKill;
     const rally=kill?sovereignValue(ownPassives,'killRally'):0;
-    const weaponType=data.equipment.get(game.party[i].equip?.weapon?.id)?.kind;
+    const weaponType=battleWeaponType(data,game.party[i].equip?.weapon)?.id;
     if(act.type==='attack'&&correct&&soActual.actualDamage>0&&data.weaponTypes.get(weaponType)?.attackStat==='mag'){
       const maximum=maxMp(data,m),request=Math.floor(maximum*sovereignValue(ownPassives,'magicWeaponMp'));
       if(request>0)deliverBattleMp(b,{kind:'generation',recipient:m,maximum,request});
@@ -1943,7 +1972,7 @@ export function attackProfile(data, member, ally, enemy, skill, offhand = false,
   const weapon = offhand ? member.equip.offhand : member.equip.weapon;
   const wdef = weapon ? gearDef(data, weapon) : null;
   const base = skill?.effect.base ?? 'weapon';
-  const wt = base !== 'def' && wdef ? data.weaponTypes.get(wdef.kind) : null;
+  const wt = base !== 'def' && wdef ? battleWeaponType(data,weapon) : null;
   const kind = base === 'weapon'
     ? wt?.attackStat === 'mag' && !skill?.effect.rules?.force_physical_weapon ? 'mag' : 'phys'
     : ['phys', 'def', 'dex'].includes(base) ? 'phys' : 'mag';
@@ -2098,8 +2127,7 @@ function experimentalAttackReference(data, member, ally, stats, {weapon,wt,base}
   let value = 0;
   if (rate > 0) {
     if (type === 'weapon') value = actualWeaponPower ?? weaponPower(data,member,weapon,generation);
-    if (type === 'spell') value = rules?.nature_snapshot?.spell ?? spellPower(data,member,member.equip.weapon,generation)
-      + (rules?.scythe_spell ? scytheSpellPower(data,member) : 0);
+    if (type === 'spell') value = rules?.nature_snapshot?.spell ?? attackSpellPower(data,member,skill,generation);
     if (type === 'common') value = commonWeaponSupport(data,member,member.equip.weapon,{discipline:qigong?'qigong':null});
   }
   return attackReference(profile, current, ['weapon','spell','common'].includes(type) ? {[type]:value} : {}) + (rules?.companion_attack ? Math.floor(maxHp(data,member,generation)*.08) : 0);
@@ -2173,7 +2201,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if(base==='weapon')cm*=proficiency(design(skill),wt?.name);
   const generation = battleCombatGeneration(data, b);
   const baseOnly=individualWeaponRules(data,b);
-  const staged = stagedWeaponBalance(data, wt?.id, generation,baseOnly);
+  const staged = isFixedEquipmentGear(weapon)?FIXED_BATTLE_WEAPON_RULES:stagedWeaponBalance(data, wt?.id, generation,baseOnly);
   const traits = base === 'def' ? {} : weaponCategoryTraits(data,wt,b);
   const wdef=weapon?gearDef(data,weapon):null;
   const mods = memberMods(data, m);
@@ -2213,7 +2241,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
       + st.mag*(skill?.effect.rules?.hybrid_mag_rate??0)
     : st.mag * ((staged && wt?.id === 'tome') || (skill?.effect.master && base !== 'weapon') ? 1 : traits.mag_mul ?? 1) * (1 + bval(a.buffs, 'magb')))
     + (skill?.effect.rules?.companion_attack ? Math.floor(maxHp(data,m)*.08) : 0));
-  const wpow = base === 'def' || base === 'dex' ? 0 : skill?.effect.rules?.nature_snapshot?.spell ?? (qigong ? 0 : skill && (base === 'mag'||skill.effect.rules?.nature_beast) ? spellPower(data, m, m.equip.weapon, generation) + (skill.effect.rules?.scythe_spell?scytheSpellPower(data,m):0)
+  const wpow = base === 'def' || base === 'dex' ? 0 : skill?.effect.rules?.nature_snapshot?.spell ?? (qigong ? 0 : skill && (base === 'mag'||skill.effect.rules?.nature_beast) ? attackSpellPower(data,m,skill,generation)
     : dexWeapon?.power ?? (weaponPower(data, m, weapon, generation) + st.mag * (mods.mag_to_atk ?? 0)));
   const bard = !data.basicJobRules && game.party.find((x, j) => x.job === 'bard' && canAct(game, b, j));
   const song = bard ? data.balance.battle.bard_song + (weaponTraits(data, bard.equip.weapon, b).song_bonus ?? 0) : 0;
@@ -2222,6 +2250,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   // パッシブ：武器・属性・種別へのダメージ、ピンチのときのダメージ
   let pm = 1;
   const modernAffixes=affixBattleV2(data,b);
+  const accessories=equippedSpecials(data,m);
+  const fixedDirect=isFixedPersonalDirect(skill,{voluntary:direct,reaction,selectedNormal});
+  const fixedBonus=fixedDirect&&accessories.length?fixedDirectDamageBonus(accessories,m.hp,maxHp(data,m)):0;
   // Opt-in C50/Affix V2 trial: only the existing ELEM_DMG reader is
   // classified here. Passives, fields and weakness effects stay on their old paths.
   const separateEquipmentElement = split && modernAffixes
@@ -2281,13 +2312,13 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const bestType=Math.min(memberHasAffixV4(m)?AFFIX_V4_STACK_LIMITS.TYPE_BONUS/100:affixBattleLimit(data,'maxTypePct'),Math.max(0,...typeDamage));
     const bestElement=Math.min(affixBattleLimit(data,'maxTypePct'),elementDamage);
     const specific=directBonus ? cappedEquipmentRate(data,m,directBonus) : 0;
-    const commonAffix = bestStatus+bestType+specific+actionBonus;
+    const commonAffix = bestStatus+bestType+specific+actionBonus+fixedBonus;
     const directCap = affixBattleLimit(data,'directDamagePct');
     elementalAffixHeadroom = Math.max(0, directCap - commonAffix);
     pm += Math.min(directCap, commonAffix + (split ? 0 : bestElement))
       + Math.min(f(data,'status_damage_cap'),skillStatusDamage);
   } else {
-    pm += debuffedDamage + Math.min(f(data,'status_damage_cap'),statusRates.reduce((sum,v)=>sum+v,legacyDown)+skillStatusDamage) + actionBonus;
+    pm += debuffedDamage + Math.min(f(data,'status_damage_cap'),statusRates.reduce((sum,v)=>sum+v,legacyDown)+skillStatusDamage) + actionBonus + fixedBonus;
   }
   if (base === 'weapon' && traits.vs_status && enemy.statuses[traits.vs_status.id]) pm += (traits.vs_status.mul ?? 1) - 1;
   if (!skill) pm += mods.normal_damage ?? 0;
@@ -2374,7 +2405,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   };
   const critBase = st.crit + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
-  const accuracy = ruleNumber(data,m,'f2Hit')+(wt?.id==='gun'?ruleNumber(data,m,'f2GunHit'):0)+alchemyEffect(a,'hit') + (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
+  const accuracy = ruleNumber(data,m,'f2Hit')+(wt?.id==='gun'?ruleNumber(data,m,'f2GunHit'):0)+alchemyEffect(a,'hit') + (usesFixedEquipment(m)?battleAffix(data,m,'HIT')/100:modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
     + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
@@ -2503,11 +2534,11 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   if (a.advancedAction) a.advancedAction.executed = true;
   const kind = skill ? (skill.effect.rules?.nature_normal_attack||skill.effect.jump_landing?'enemy':targetKind(data, { type: 'skill', skillId: skill.id }, m)) : 'enemy';
   const mainDef = m.equip.weapon ? gearDef(data, m.equip.weapon) : null;
-  const wt = mainDef ? data.weaponTypes.get(mainDef.kind) : null;
+  const wt = mainDef ? battleWeaponType(data,m.equip.weapon) : null;
   const generation = battleCombatGeneration(data, b);
   const baseOnly=individualWeaponRules(data,b);
   const traits=weaponCategoryTraits(data,wt,b);
-  const stagedWeapon = stagedWeaponBalance(data, wt?.id, generation,baseOnly);
+  const stagedWeapon = isFixedEquipmentGear(m.equip.weapon)?FIXED_BATTLE_WEAPON_RULES:stagedWeaponBalance(data, wt?.id, generation,baseOnly);
   const normalAll = stagedWeapon?.normalAll ?? traits.normal_all_mul ?? 0;
   const weaponAll = normalAll > 0 ? memberMods(data, m).whip ?? normalAll : 0;
   const allMul = !skill ? Math.max(weaponAll, battleAffix(data,m, 'NORMAL_ALL') / 100) || null : null;

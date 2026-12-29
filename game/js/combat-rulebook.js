@@ -109,7 +109,7 @@ export function playerStatKeys(generation, includeMnd = false) {
 /** Unrounded ability contribution shared across combat, previews and recommendations. No weapon P here. */
 export function weaponAbilityContribution(data, stats, weaponType) {
   if (!weaponType) return stats.str; // unarmed remains STR
-  const weights = data.combatRulebook.weaponWeights.get(weaponType.id);
+  const weights = weaponType.fixedReference ?? data.combatRulebook.weaponWeights.get(weaponType.id);
   if (!weights) throw new Error(`戦闘規則の武器依存率がない: ${weaponType.id}`);
   const weighted = WEAPON_STATS.reduce((sum, key) => sum + stats[key] * weights[key], 0);
   // #279 supersedes the provisional book 1.10 trait and gun's old STR multiplier.

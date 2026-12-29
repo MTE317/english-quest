@@ -91,3 +91,81 @@ export function fixedWeaponAbility(stats,profile) {
   const t=profile.fixed;
   return stats.str*t.str_ref+stats.dex*t.dex_ref+stats.mag*t.mag_ref;
 }
+
+// A6-2b: a per-instance, rather than per-kind, weapon view. Existing names and
+// skill proficiency identities stay intact; legacy automatic traits do not.
+export function runtimeEquipmentDefinition(data,gear) {
+  return isFixedEquipmentGear(gear)?fixedGearDefinition(data,gear):data.equipment?.get(gear?.id);
+}
+export function fixedBattleWeaponType(data,gear,legacyType=null) {
+  if(!isFixedEquipmentGear(gear))return legacyType;
+  const p=fixedEquipmentPerformance(data.fixedEquipmentCatalog,gear);
+  if(p.category!=='weapon')return null;
+  const t=p.fixed, kind=data.weaponTypes.get(p.subtype);
+  if(!kind)throw Error('武器種が不正です：'+p.subtype);
+  return {...kind,attackStat:t.mag_ref>0?'mag':'str',elements:t.native_element.split('|'),
+    hands:t.hands,dualWield:t.dual_eligible,traits:{},hits:[1],defPierce:0,
+    fixedReference:{str:t.str_ref,dex:t.dex_ref,mag:t.mag_ref}};
+}
+export const FIXED_BATTLE_WEAPON_RULES=Object.freeze({pierce:0,accuracy:0,crit:0,hits:Object.freeze([1]),normalAll:0});
+export function fixedCommonWeaponPower(data,gear) {
+  const p=fixedEquipmentPerformance(data.fixedEquipmentCatalog,gear);
+  // Shared reference is the standard one-handed sword of the same star and
+  // quality. Never double-scale a two-handed weapon or use its physical power.
+  const basis=data.fixedEquipmentCatalog.get('weapon_sword_1h_s'+p.star);
+  if(!basis)throw Error('共通威力基準が未設定です');
+  return basis.qualityBase[p.quality].weapon;
+}
+// Explicit personal magical attack IDs from the approved witch/necromancer
+// designs. Familiar commands, summons, status-only skills and healing excluded.
+const SCYTHE_MAGIC=new Set([
+  'V2-witch-A01','V2-witch-A03','V2-witch-A06','V2-witch-A08','V2-witch-A09',
+  'V2-necromancer-A01','V2-necromancer-A03','V2-necromancer-A04','V2-necromancer-A05','V2-necromancer-A09','V2-necromancer-U01',
+]);
+export const FIXED_SCYTHE_MAGIC_IDS=Object.freeze([...SCYTHE_MAGIC]);
+export function fixedScytheSpellEligible(skill) {
+  const e=skill?.effect,r=e?.rules??{};
+  return skill?.kind==='attack'&&e?.base==='mag'&&
+    !r.nature_snapshot&&!r.nature_beast&&!r.proxy_attack&&!r.refresh_familiar_command&&
+    !r.companion_attack&&!(e.tags??[]).some(t=>['reaction','trap','followup'].includes(t))&&
+    SCYTHE_MAGIC.has(skill.id);
+}
+
+// B4 ledger: 13 explicit indirect skills, including attack-shaped commands
+// with no proxy flag. Astrology releases are also excluded.
+export const FIXED_INDIRECT_ATTACK_IDS=Object.freeze([
+  'V2-beastmaster-A03','V2-beastmaster-A04','V2-beastmaster-A09','V2-hunter-A07',
+  'V2-jester-A08','V2-machinist-A02','V2-machinist-A06','V2-machinist-A09','V2-machinist-U01',
+  'V2-puppeteer-A02','V2-puppeteer-A06','V2-strategist-A04','V2-witch-A05',
+  'V2-astrologer-A01','V2-astrologer-A09','V2-astrologer-U01']);
+const INDIRECT_ATTACKS=new Set(FIXED_INDIRECT_ATTACK_IDS);
+// Accessory specials use the same fixed loadout and never read legacy affixes.
+export function isFixedPersonalDirect(skill,{voluntary=false,reaction=false,selectedNormal=false}={}) {
+  if(!voluntary||reaction)return false;
+  if(!skill)return selectedNormal;
+  const e=skill.effect??{},r=e.rules??{};
+  return skill.kind==='attack'&&!INDIRECT_ATTACKS.has(skill.id)&&!(e.tags??[]).some(t=>['reaction','trap','followup'].includes(t))
+    && !['proxy_attack','companion_attack','nature_beast','nature_snapshot','nature_forecast',
+      'refresh_familiar_command','horizon_pet_strike','horizon_release'].some(k=>r[k]);
+}
+export function fixedDirectDamageBonus(specials,hp,maximum) {
+  if(!(maximum>0))return 0;
+  return Math.min(.35,specials.reduce((sum,s)=>sum+(
+    s.hp_lte_pct==null||hp*100<=maximum*s.hp_lte_pct?(s.direct_damage_add_pct??0)/100:0),0));
+}
+export function fixedIncomingDamageMultiplier(specials,direct) {
+  return direct?1+specials.reduce((sum,s)=>sum+(s.incoming_direct_damage_pct??0)/100,0):1;
+}
+export function fixedRoundRestoration(specials,round,maximum) {
+  if(!Number.isSafeInteger(round)||round<1)return {hp:0,mp:0};
+  return specials.reduce((a,s)=>round<=s.max_round_pulses_per_battle?
+    {hp:a.hp+Math.floor(maximum*(s.end_round_hp_pct??0)/100),mp:a.mp+(s.end_round_mp_flat??0)}:a,{hp:0,mp:0});
+}
+// Caller invokes only for numerical damage after other survival effects failed.
+// The same ledger is snapshotted inside battle and committed back to the run.
+export function spendFixedPhoenix(specials,ledger,memberId) {
+  if(!ledger||typeof memberId!=='string'||!memberId||Object.hasOwn(ledger,memberId)||
+    !specials.some(s=>s.lethal_survival_hp===1&&s.max_per_expedition_per_member===1&&s.exclude_instant_death))return false;
+  Object.defineProperty(ledger,memberId,{value:true,enumerable:true,writable:true,configurable:true});
+  return true;
+}

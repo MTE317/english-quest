@@ -701,7 +701,7 @@ function prepareNextBattle(data, run, game) {
   if (!bountyFight && !retryBoss && !bounty && !isBossBattle(data,run)) {
     addRareEncounter(run,enemies,e=>dropRefreshRole(data,e),seededRng(run,'rareRng'));
   }
-  const battle = createBattle(data, game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0, horizonMpBudget:run.horizonMpBudget??null });
+  const battle = createBattle(data, game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0, horizonMpBudget:run.horizonMpBudget??null, fixedPhoenixUsed:run.training?null:run.fixedPhoenixUsed??{} });
   if (!run.levelBasedXp&&approach?.experienceSites?.includes(run.dungeonId)&&
      Number.isFinite(approach.experienceMultiplier)&&approach.experienceMultiplier>1&&approach.experienceMultiplier<=2)
     battle.forestGateExperienceMultiplier=approach.experienceMultiplier;
@@ -920,6 +920,7 @@ export function afterBattle(data, session, updateTown) {
     const b = run.battle;
     if(!publicDiscoveryExpedition(recipeData))migrateRecipeProgress(recipeData, g);
     finishBattle(data, g, b);
+    if(b.fixedPhoenixUsed)run.fixedPhoenixUsed=structuredClone(b.fixedPhoenixUsed);
     spendIncense(run);
     delete run.guildPoints;
     delete run.rankUps;
