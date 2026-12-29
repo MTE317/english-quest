@@ -1,0 +1,4 @@
+mode,star,job,profile,locked,pressure,variant,legalJobAt,eligibleSkills,skillSlots,lostSkills,gearChanges,loadoutChanges,weightUtil,stoneUtil,elapsed,elapsedCpu,score,wideScore,exactScore,scoreRatio,exactRatio
+both,1,warrior,standard,0,True,new,True,3,3,0,8,1,0.619,1.0,150.5811209999997,229.257,139.01617914178865,,,,
+both,6,warrior,standard,0,True,new,True,7,7,0,8,1,0.619,1.0,260.7732619999997,304.797,804.7230007101061,,,,
+both,12,warrior,standard,0,True,new,True,7,7,0,6,1,0.524,0.75,223.85390000000007,243.394,1752.4399157093883,,,,

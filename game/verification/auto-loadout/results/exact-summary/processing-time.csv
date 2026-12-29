@@ -1,0 +1,4 @@
+mode,profile,locked,variant,n,mean,p50,p90,max,targetMs,within,lostSkillTotal,scoreMeanRatio
+equipment,sparse,0,exact,1,20310.859,20310.859,20310.859,20310.859338,300,0,0,1.006
+equipment,sparse,0,new,1,687.774,687.774,687.774,687.7737950000001,300,0,0,1.0
+equipment,sparse,0,wide,1,657.592,657.592,657.592,657.5916210000005,300,0,0,1.0
