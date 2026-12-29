@@ -1,7 +1,7 @@
-import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=gear-rates-1';
+import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=ally-grades-1';
 import { fixedGearDetails, fixedDisplayName } from '../ui/fixed-gear-card.js?v=gear-rates-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js?v=gear-rates-1';
+import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js?v=ally-grades-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { journeyTargetStar } from '../destination-star.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
@@ -11,7 +11,7 @@ import { learningView } from '../ui/skill-learning-view.js?v=perf-step8-1';
 import { learningState } from '../skill-learning.js?v=perf-step8-1';
 import { openSkillDetails } from '../ui/skill-details.js?v=perf-step8-1';
 import { loadoutView } from '../ui/skill-loadout-view.js?v=perf-step8-1';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=gear-rates-1';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=ally-grades-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=perf-step8-1';
@@ -33,8 +33,8 @@ import {
 import {
   availableJobs, effectiveSkill, skillWeaponBlock,
 } from '../growth.js?v=perf-step8-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=perf-step8-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=perf-step8-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=ally-grades-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ally-grades-1';
 import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 

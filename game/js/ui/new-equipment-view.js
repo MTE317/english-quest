@@ -1,7 +1,7 @@
-import { resistancePanel } from './gear-resistances.js';
+import { resistancePanel } from './gear-resistances.js?v=ally-grades-1';
 import { magicMaterialLabel,revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
-import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemoval } from './fixed-equipment-bridge.js?v=gear-rates-1';
+import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemoval } from './fixed-equipment-bridge.js?v=ally-grades-1';
 import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js';
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
 import { magicStoneContext } from '../magic-stone-town.js';
