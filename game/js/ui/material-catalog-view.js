@@ -1,3 +1,4 @@
+import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js';
 import { catalystSources } from '../fixed-equipment-economy.js';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
 import { revealedUniqueMaterialSites } from './magic-material-disclosure.js';
@@ -8,18 +9,21 @@ import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup
 import { catalogMonster,monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
 import { catalogSites } from '../monster-catalog-details.js?v=perf-step8-1';
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=perf-step8-1';
-import { materialIcon } from './item-icons.js?v=material-detail-1';
-import { guildHabitatOffers } from '../guild-habitat.js?v=town-step5-1';
+import { materialIcon } from './item-icons.js?v=magic-stone-b6-1';
+import { guildHabitatOffers,hasGuildHabitat } from '../guild-habitat.js?v=town-step5-1';
 
-const kindName={common:'通常素材',rare:'希少素材',season_rare:'希少素材',boss:'ボス素材',rarity_crystal:'魔晶石',essence:'エッセンス',material:'素材'};
-const materialKind=def=>kindName[def.kind]??'その他の素材';
+const kindName={common:'通常素材',rare:'希少素材',season_rare:'希少素材',boss:'ボス素材',rarity_crystal:'魔晶石',essence:'エッセンス',material:'素材',magic_core:'魔石原石',magic_imprint:'刻印石',magic_unique:'敵固有素材',magic_catalyst:'武器触媒'};
+const materialKind=def=>kindName[def.stoneType]??(def.id?.startsWith('ms_catalyst_')?'武器触媒':kindName[def.kind])??'その他の素材';
 // The existing acquisition history and already unlocked bestiary drop rows are
 // the only disclosure boundaries. Never enumerate undiscovered master names.
 export function materialCatalogRows(data,game) {
   const owned=game.storage?.materials??{}, known=game.discoveredMaterials??{}, rows=new Map();
   const ensure=id=>{
     const def=data.materials.get(id); if(!def)return null;
-    if(!rows.has(id))rows.set(id,{id,name:def.name,kind:materialKind(def),rank:Number(def.rank)||0,owned:owned[id]??0,
+    const fixedMagic=/^ms_(?:core|imprint|unique|catalyst)_/.test(id);
+    const band=/^ms_(?:core|unique)_(low|mid|high)(?:_|$)/.exec(id)?.[1];
+    if(!rows.has(id))rows.set(id,{id,name:def.name,kind:materialKind(def),rank:fixedMagic?0:Number(def.rank)||0,
+      grade:band?{low:'下級',mid:'中級',high:'上級'}[band]:null,owned:owned[id]??0,
       collected:known[id]===true||(owned[id]??0)>0,def,sources:[]});
     return rows.get(id);
   };
@@ -28,6 +32,7 @@ export function materialCatalogRows(data,game) {
     const monster=catalogMonster(data,id);
     if(!monster||monster.isRare||monster.arenaOnly||!monsterUnlocks(monster,game.catalog?.defeats?.[id]??0).drops)continue;
     for(const site of catalogSites(data,game,monster)) {
+      if(fixedEquipmentRun(game)&&!site.observed&&!hasGuildHabitat(game,site.id))continue;
       const drops=fixedEquipmentRun(game)?catalystSources(monster.types).map(id=>({id})):dropRefreshMonsterInfo(data,game,monster,site.id)?.rewards?.find(r=>r.star===site.star)?.materials??[];
       for(const drop of drops) {
         const row=ensure(drop.id);if(!row)continue;
@@ -36,6 +41,16 @@ export function materialCatalogRows(data,game) {
     }
   }
   if(fixedEquipmentRun(game))for(const {id} of MAGIC_STONE_UNIQUE_MATERIALS){const sites=revealedUniqueMaterialSites(data,game,id);if(!sites.length)continue;const row=ensure(id);if(!row)continue;for(const site of sites)row.sources.push({siteId:site.id,siteName:site.name,star:site.star,monsterId:site.enemyId,monsterName:site.enemyName});}
+  // A purchased site explains its independent site rewards without exposing
+  // any hidden encounter. Known/owned material names alone do not reveal sites.
+  if(fixedEquipmentRun(game))for(const offer of guildHabitatOffers(data,game).filter(o=>o.purchased)){
+    const site=data.worldRoutes.nodes.find(n=>n.id===offer.id);
+    if(!site)continue;
+    for(const id of [magicCoreId(site.rank),...magicSiteImprints(site.id)]){
+      const row=ensure(id);if(!row)continue;
+      if(!row.sources.some(s=>s.siteId===site.id))row.sources.push({siteId:site.id,siteName:offer.name,star:site.rank,monsterName:'地点報酬'});
+    }
+  }
   return [...rows.values()].sort((a,b)=>Number(b.collected)-Number(a.collected)||a.rank-b.rank||a.name.localeCompare(b.name,'ja'));
 }
 export function filterMaterialCatalog(rows,state={}) {
@@ -64,13 +79,13 @@ export function materialCatalogView(data,game,state,onHabitat) {
       materialIcon(row.def,row.id),el('span',{class:'shop-slot-name'},row.name),el('small',{},row.collected?'所持 '+row.owned:'未入手'))));
     if(!selected){render(detail,el('p',{class:'muted'},rows.length?'条件に合う素材がありません。':'素材を入手するか、モンスター図鑑のドロップ情報を解放すると表示されます。'));return;}
     render(detail,el('header',{},materialIcon(selected.def,selected.id),el('h2',{},selected.name)),
-      el('p',{class:'small muted'},[selected.rank?'★'+selected.rank:'',selected.kind,selected.collected?'入手済み':'入手先判明'].filter(Boolean).join(' ／ ')),
+      el('p',{class:'small muted'},[selected.grade??(selected.rank?'★'+selected.rank:''),selected.kind,selected.collected?'入手済み':'入手先判明'].filter(Boolean).join(' ／ ')),
       selected.id.startsWith('ms_catalyst_')?el('p',{},selected.def.description):null,
-      el('p',{},'所持 '+selected.owned+'個'),el('h3',{},'判明した敵・入手先'),
+      el('p',{},'所持 '+selected.owned+'個'),el('h3',{},'判明した入手先'),
       selected.sources.length?el('ul',{class:'catalog-action-list'},selected.sources.map(source=>el('li',{},
         el('strong',{},source.monsterName),onHabitat&&roots.has(source.siteId)?
           el('button',{type:'button',class:'ghost',onclick:()=>onHabitat(source.siteId)},'★'+source.star+' '+source.siteName):el('span',{},'★'+source.star+' '+source.siteName)))):
-        el('p',{class:'small muted'},'図鑑から確認できる敵ドロップはありません。'));
+        el('p',{class:'small muted'},'確認済みの入手先はありません。'));
   }
   const controls=el('div',{class:'catalog-filters material-catalog-filters'},
     ranks.length?choice('素材の★','rank',ranks.map(n=>[String(n),'★'+n])):null,

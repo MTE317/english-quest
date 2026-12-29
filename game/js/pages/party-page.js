@@ -1,11 +1,12 @@
+import { magicStoneCatalog,magicStoneCapacity,nextMagicStoneCapacityLevel,MAGIC_STONE_SLOTS } from '../magic-stone-catalog.js';
 import { autoLoadoutControls } from '../ui/auto-loadout-controls.js?v=auto-loadout-1';
 import { recommendAutoLoadout } from '../auto-loadout.js?v=auto-loadout-1';
 import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommendation-transaction.js?v=auto-loadout-1';
 import { equippedMagicStones } from '../magic-stone-state.js';
 import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=ally-grades-1';
-import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed-gear-card.js?v=equipment-names-1';
+import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed-gear-card.js?v=equipment-names-magic-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js?v=equipment-names-1';
+import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js?v=equipment-names-magic-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { journeyTargetStar } from '../destination-star.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
@@ -15,7 +16,7 @@ import { learningView } from '../ui/skill-learning-view.js?v=perf-step8-1';
 import { learningState } from '../skill-learning.js?v=perf-step8-1';
 import { openSkillDetails } from '../ui/skill-details.js?v=perf-step8-1';
 import { loadoutView } from '../ui/skill-loadout-view.js?v=perf-step8-1';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=equipment-names-auto-loadout-1';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=equipment-names-magic-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=perf-step8-1';
@@ -413,7 +414,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         const mode=requestedRecommendationMode;
         const result=recommendAutoLoadout(data,beforeGame,before,{mode,targetStar,prioritizeJobSkills});
         const equipment=Object.fromEntries(SLOTS.map(slot=>[slot,result.equip[slot]?.uid??null]));
-        const stoneUids=Array.from({length:4},(_,i)=>result.stones.find(stone=>stone.ownerMemberId===before.id&&stone.slotIndex===i)?.uid??null);
+        const stoneUids=Array.from({length:MAGIC_STONE_SLOTS},(_,i)=>result.stones.find(stone=>stone.ownerMemberId===before.id&&stone.slotIndex===i)?.uid??null);
         const gearChanged=SLOTS.some(slot=>equipment[slot] !== (before.equip[slot]?.uid??null));
         const previousStones=equippedMagicStones(beforeGame,before.id);
         const stonesChanged=stoneUids.some((uid,i)=>uid !== (previousStones.find(stone=>stone.slotIndex===i)?.uid??null));
@@ -495,6 +496,9 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         el('option', { value: '', selected: targetStar == null }, 'Lvから推定'),
         Array.from({length:12},(_,i)=>el('option',{value:String(i+1), selected:targetStar===i+1},
           '★'+(i+1)+(lastTargetStar===i+1?'（前回の行先）':''))))) : null,
+    fixedEquipmentRun(session.game)?el('div',{class:'small muted','aria-label':'魔石容量'},
+      '使用容量 '+equippedMagicStones(session.game,m.id).reduce((n,stone)=>n+(magicStoneCatalog.item(stone.itemId)?.cost??0),0)+' / '+magicStoneCapacity(m.lv),
+      nextMagicStoneCapacityLevel(m.lv)!==null?' ／ 次の容量増加：Lv'+nextMagicStoneCapacityLevel(m.lv):''):null,
     fixedEquipmentRun(session.game)?autoLoadoutControls({data,session,memberId:m.id,mode:requestedRecommendationMode,
       disabled:session.inDungeon||session.readOnly,onMode:mode=>{requestedRecommendationMode=mode;},
       onError:message=>{recommendationError.textContent=message;}}):null,

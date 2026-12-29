@@ -21,7 +21,7 @@ class MemoryStorage {
 }
 function setup(){
   const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
-  const m=game.party[0];
+  const m=game.party[0];m.lv=20;
   const group=magicStoneCatalog.weaponGroup(gearDef(data,m.equip.weapon).kind);
   const dedicated=magicStoneCatalog.listItems().find(x=>x.group===group&&x.unlockStar===1&&x.cost===1);
   const common=magicStoneCatalog.listItems().find(x=>x.group==='all'&&x.unlockStar===1&&x.cost===1);
@@ -37,7 +37,7 @@ const ids=m=>Object.fromEntries(SLOTS.map(s=>[s,m.equip[s]?.uid??null]));
 function grant(g,id,quality=0){const gear=makeFixedEquipmentGear(c,g,id,quality);g.storage.gear.push(gear);return gear;}
 const gearUids=g=>[...g.storage.gear,...g.party.flatMap(m=>Object.values(m.equip).filter(Boolean))].map(g=>g.uid).sort((a,b)=>a-b);
 const open=(game,storage=new MemoryStorage())=>{const s=new GameSession({storage});assert.ok(s.startNew(game));return s;};
-const proposal=(g,m,fields={})=>({memberId:m.id,mode:'both',equipment:ids(m),stoneUids:['ms:1',null,null,null],...fields});
+const proposal=(g,m,fields={})=>({memberId:m.id,mode:'both',equipment:ids(m),stoneUids:['ms:1',null,null,null,null],...fields});
 
 test('equipment-only swaps same-group weapon without moving locked stone; stored protection remains sale-only',()=>{
   const {game,m}=setup(),better=grant(game,m.equip.weapon.id,3);
@@ -61,14 +61,14 @@ test('equipment-only swaps same-group weapon without moving locked stone; stored
 test('stone-only and both recommendation retain individual lock slot and reject other member stones',()=>{
   const {game,m}=setup();
   m.magicStoneLocks=['ms:1'];
-  const locked=proposal(game,m,{mode:'stones',stoneUids:['ms:1','ms:2',null,null]});
+  const locked=proposal(game,m,{mode:'stones',stoneUids:['ms:1','ms:2',null,null,null]});
   const p=previewRecommendedLoadout(data,game,locked);
   assert.deepEqual(p.draft.party[0].equip,m.equip);
   assert.equal(p.draft.magicStoneV1.revision,1);
   assert.deepEqual(equippedMagicStones(p.draft,m.id).map(s=>s.uid),['ms:1','ms:2']);
-  assert.throws(()=>previewRecommendedLoadout(data,game,{...locked,stoneUids:[null,'ms:1',null,null]}),/固定/);
-  assert.throws(()=>previewRecommendedLoadout(data,game,{...locked,stoneUids:['ms:1','ms:3',null,null]}),/他の仲間/);
-  assert.throws(()=>previewRecommendedLoadout(data,game,{...locked,stoneUids:['ms:1','ms:1',null,null]}),/重複/);
+  assert.throws(()=>previewRecommendedLoadout(data,game,{...locked,stoneUids:[null,'ms:1',null,null,null]}),/固定/);
+  assert.throws(()=>previewRecommendedLoadout(data,game,{...locked,stoneUids:['ms:1','ms:3',null,null,null]}),/他の仲間/);
+  assert.throws(()=>previewRecommendedLoadout(data,game,{...locked,stoneUids:['ms:1','ms:1',null,null,null]}),/重複/);
   assert.throws(()=>previewRecommendedLoadout(data,game,{...locked,lockedStoneUids:[]}),/固定内容/);
   assert.throws(()=>previewRecommendedLoadout(data,game,{...locked,mode:'equipment'}),/装備のみ/);
   const session=open(game);
@@ -86,7 +86,7 @@ test('joint recommendation evaluates new weapon group and releases incompatible 
   const gear=grant(game,alternate.id,1);
   const desired={...ids(m),weapon:gear.uid,offhand:null};
   assert.throws(()=>previewRecommendedLoadout(data,game,proposal(game,m,{mode:'equipment',equipment:desired})),/グループ/);
-  const p=previewRecommendedLoadout(data,game,proposal(game,m,{equipment:desired,stoneUids:[null,'ms:2',null,null]}));
+  const p=previewRecommendedLoadout(data,game,proposal(game,m,{equipment:desired,stoneUids:[null,'ms:2',null,null,null]}));
   assert.equal(p.draft.party[0].equip.weapon.uid,gear.uid);
   assert.equal(readMagicStoneState(p.draft).instances.find(x=>x.uid==='ms:1').ownerMemberId,null);
   assert.equal(readMagicStoneState(p.draft).instances.find(x=>x.uid==='ms:2').ownerMemberId,m.id);
@@ -116,7 +116,7 @@ test('exact final gear validation blocks tampering, excessive level, locked slot
 test('commit revalidates instead of trusting the dialog snapshot; stale ownership and storage failure are atomic',()=>{
   const {game,m}=setup(),better=grant(game,m.equip.weapon.id,3);
   const storage=new MemoryStorage(),session=open(game,storage);
-  const p=previewRecommendedLoadout(data,session.game,proposal(game,m,{equipment:{...ids(m),weapon:better.uid},stoneUids:['ms:1','ms:2',null,null]}));
+  const p=previewRecommendedLoadout(data,session.game,proposal(game,m,{equipment:{...ids(m),weapon:better.uid},stoneUids:['ms:1','ms:2',null,null,null]}));
   const before=structuredClone(session.game),raw=storage.getItem(SAVE_KEY);
   p.draft.gold=1;p.draft.storage.gear=[]; // untrusted preview display
   storage.fail=true;
@@ -131,10 +131,10 @@ test('commit revalidates instead of trusting the dialog snapshot; stale ownershi
   const reload=new GameSession({storage});
   assert.deepEqual(reload.game,session.game);
   assert.throws(()=>commitRecommendedLoadout(session,data,p),/状態が変わ/);
-  const changedPlan=previewRecommendedLoadout(data,session.game,proposal(game,session.game.party[0],{stoneUids:['ms:1','ms:2',null,null]}));
+  const changedPlan=previewRecommendedLoadout(data,session.game,proposal(game,session.game.party[0],{stoneUids:['ms:1','ms:2',null,null,null]}));
   changedPlan.plan.stoneUids=[null,'ms:2',null,null];
   assert.throws(()=>commitRecommendedLoadout(session,data,changedPlan),/候補を確認/);
-  const p2=previewRecommendedLoadout(data,session.game,proposal(game,session.game.party[0],{stoneUids:['ms:1','ms:2',null,null]}));
+  const p2=previewRecommendedLoadout(data,session.game,proposal(game,session.game.party[0],{stoneUids:['ms:1','ms:2',null,null,null]}));
   reload.transactTown(g=>{g.gold+=1});
   assert.throws(()=>commitRecommendedLoadout(session,data,p2),/別の画面/);
 });
@@ -173,11 +173,11 @@ test('final layout enforces weight and magic stone capacity; no intermediate equ
   const parts={...ids(bard)};
   const heavy=(slot)=>c.atStar(12).find(x=>x.slot===slot&&x.subtype==='heavy');
   for(const slot of ['head','body','arm'])parts[slot]=grant(game,heavy(slot).id).uid;
-  const p={memberId:bard.id,mode:'equipment',equipment:parts,stoneUids:[null,null,null,null]};
+  const p={memberId:bard.id,mode:'equipment',equipment:parts,stoneUids:[null,null,null,null,null]};
   assert.throws(()=>previewRecommendedLoadout(data,game,p),/装備重量/);
   const additional=magicStoneCatalog.listItems().find(x=>(x.group===group||x.group==='all')&&x.unlockStar===1&&x.cost===1&&!game.magicStoneV1.instances.some(y=>magicStoneCatalog.item(y.itemId).effectId===x.effectId)&&!x.exclusive);
   assert.ok(additional);
   game.magicStoneV1.instances.push({uid:'ms:4',itemId:additional.itemId,ownerMemberId:null,slotIndex:null});
   game.magicStoneV1.nextUid=5;
-  assert.throws(()=>previewRecommendedLoadout(data,game,proposal(game,m,{mode:'stones',stoneUids:['ms:1','ms:2','ms:4',null]})),/容量/);
+  assert.throws(()=>previewRecommendedLoadout(data,game,proposal(game,m,{mode:'stones',stoneUids:['ms:1','ms:2','ms:4',null,null]})),/容量/);
 });

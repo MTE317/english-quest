@@ -1,6 +1,7 @@
-import { magicStoneCatalog, magicStoneCapacity } from './magic-stone-catalog.js';
+import { magicStoneCatalog, magicStoneCapacity, MAGIC_STONE_SLOTS } from './magic-stone-catalog.js';
 
 export const MAGIC_STONE_SCHEMA = 1;
+export const MAGIC_STONE_CAPACITY_RULES = 'personal-level-v1';
 // Only the dedicated command adapter uses this capability. Old gear/UI writes
 // stay on ordinary transactTown and cannot silently change a dedicated loadout.
 export const MAGIC_STONE_TOWN_TX = Symbol('magic-stone-town-transaction');
@@ -53,7 +54,7 @@ export function assertMagicStoneState(game) {
       if(item.slotIndex!==null) err('未装着魔石の枠が不正です。');
     } else {
       if(typeof item.ownerMemberId!=='string'||!members.has(item.ownerMemberId)||
-        !Number.isInteger(item.slotIndex)||item.slotIndex<0||item.slotIndex>3)
+        !Number.isInteger(item.slotIndex)||item.slotIndex<0||item.slotIndex>=MAGIC_STONE_SLOTS)
         err('魔石の装着先が不正です。');
       const key=JSON.stringify([item.ownerMemberId,item.slotIndex]);
       if(slots.has(key))err('魔石の装着枠が重複しています。');
@@ -68,7 +69,7 @@ export function assertMagicStoneState(game) {
         if(def.exclusive)owner.exclusive.add(def.exclusive);
         if(def.group!=='all')owner.group=def.group;
         owner.cost+=def.cost;
-        if(owner.cost>4)err('魔石容量を超えた保存情報です。');
+        if(owner.cost>MAGIC_STONE_SLOTS)err('魔石容量を超えた保存情報です。');
         assigned.set(item.ownerMemberId,owner);
       }
     }
@@ -121,33 +122,25 @@ export function magicStoneInventoryView(game) {
   }
   return {rows:[...totals.values()],quarantined};
 }
-// Only low fear moved later. A snapshot saved before the change may still
-// contain it at ★3. This exception never authorizes a new town equip.
-const priorFear = (def,star) => star===3 && def?.effectId==='proc_fear' && def.rank==='low';
-
-export function returnEarlyFear(game,star) {
-  for(const s of game.magicStoneV1?.instances??[]) {
-    if(s.ownerMemberId!==null && priorFear(magicStoneCatalog.item(s.itemId),star)){
-      clearMagicStoneLock(game,s.ownerMemberId,s.uid);
-      s.ownerMemberId=null;
-      s.slotIndex=null;
-    }
-  }
+// Capacity is per-character for all new transactions. Legacy expedition
+// snapshots alone retain the old maximum so an in-progress expedition can
+// finish unchanged. Town over-capacity saves remain readable and repairable.
+export function validateMagicStoneLoadout(instances,{level,group}) {
+  return validateLoadoutAtCapacity(instances,group,magicStoneCapacity(level));
 }
-
-export function validateMagicStoneLoadout(instances,{star,group,knownRaces=new Set(),savedExpedition=false}) {
+export function validateLegacyExpeditionMagicStoneLoadout(instances,{group}) {
+  return validateLoadoutAtCapacity(instances,group,4);
+}
+function validateLoadoutAtCapacity(instances,group,capacity) {
   const effectIds=new Set(),exclusive=new Set(),slots=new Set(),uids=new Set();
   let used=0;
-  const capacity=magicStoneCapacity(star);
   for(const instance of instances) {
-    if(uids.has(instance.uid)||!Number.isInteger(instance.slotIndex)||instance.slotIndex<0||instance.slotIndex>3||slots.has(instance.slotIndex))
+    if(uids.has(instance.uid)||!Number.isInteger(instance.slotIndex)||instance.slotIndex<0||instance.slotIndex>=MAGIC_STONE_SLOTS||slots.has(instance.slotIndex))
       err('魔石または枠が重複しています。');
     uids.add(instance.uid);slots.add(instance.slotIndex);
     const def=magicStoneCatalog.item(instance.itemId);
     if(!def)err('未対応の魔石が装着されています。');
     if(def.group!=='all'&&def.group!==group)err('主武器グループが一致しません。');
-    if(def.unlockStar>star && !(savedExpedition && priorFear(def,star)))err('魔石はまだ解禁されていません。');
-    if(def.exclusive==='race'&&!knownRaces.has(def.target))err('該当種族の情報が未解禁です。');
     if(effectIds.has(def.effectId))err('同じ魔石効果は重複装着できません。');
     effectIds.add(def.effectId);
     if(def.exclusive) {
@@ -187,12 +180,26 @@ export function returnRetiredLures(game,weaponKind) {
   }
 }
 
+/** Do not mutate migrated saves or revoke their equipped stones silently.
+ * Block entering NEW expeditions until every over-capacity member is fixed.
+ * Unknown/retired IDs are preserved but cannot grant a known item's effects. */
+export function assertMagicStoneDeparture(game) {
+  assertMagicStoneState(game);
+  for(const member of game.party??[]) {
+    const used=equippedMagicStones(game,member.id).reduce((sum,s)=>sum+(magicStoneCatalog.item(s.itemId)?.cost??0),0);
+    if(!used)continue;
+    const capacity=magicStoneCapacity(member.lv);
+    if(used>capacity)err(member.name+'の魔石容量が超過しています（'+used+'/'+capacity+'）。町で魔石を外してください。');
+  }
+}
+
 /** Frozen expedition projection; mainWeaponRef is resolved with the same gear
  * definition when B-5.2 consumes the snapshot, not from the live weapon. */
-export function expeditionMagicStoneSnapshot(game) {
+export function expeditionMagicStoneSnapshot(game,{legacy=false}={}) {
   assertMagicStoneState(game);
   return {
     schemaVersion: MAGIC_STONE_SCHEMA,
+    ...(legacy?{}:{capacityRules:MAGIC_STONE_CAPACITY_RULES}),
     members:(game.party??[]).map(m=>({memberId:m.id,mainWeaponRef:weaponRef(m),
       stones:equippedMagicStones(game,m.id).flatMap(s=>{
         const rank=retiredLureRank(s.itemId);
@@ -251,9 +258,12 @@ export function assertMagicStoneSave(data) {
       err('遠征中の魔石スナップショットがありません。');
     return;
   }
+  const legacy=stored.capacityRules===undefined;
+  if(!legacy&&stored.capacityRules!==MAGIC_STONE_CAPACITY_RULES)err('遠征の魔石容量仕様が不正です。');
   if(!data.run.snapshot||!same(readMagicStoneState(data.run.snapshot),readMagicStoneState(data.game))||
-    !same(stored,expeditionMagicStoneSnapshot(data.run.snapshot)))
+    !same(stored,expeditionMagicStoneSnapshot(data.run.snapshot,{legacy})))
     err('遠征中の魔石保存情報が一致しません。');
+  if(!legacy)assertMagicStoneDeparture(data.run.snapshot);
   // Do not permit equipped weapon swaps or ownership changes mid-expedition.
   if(hasMagicStoneInstances(data.game)) {
     for(const row of stored.members) {

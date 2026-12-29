@@ -21,6 +21,7 @@ const key='englishQuest.save.v5';
     const data=await loadGameData({includeFixedEquipmentCatalog:true});
     const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
     const member=game.party[0], weapon=member.equip.weapon;
+    member.lv=20; // capacity 2 allows fixed + loose lower-rank stone in this fixture
     const type=data.fixedEquipmentCatalog.get(weapon.id).subtype;
     const group=magicStoneCatalog.weaponGroup(type);
     const upgrade=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,weapon.id,3);

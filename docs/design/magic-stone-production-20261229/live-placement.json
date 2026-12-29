@@ -1,0 +1,3452 @@
+{
+  "sites": [
+    {
+      "siteId": "map1_grassland",
+      "star": 1,
+      "kind": "main"
+    },
+    {
+      "siteId": "map1_well",
+      "star": 1,
+      "kind": "main"
+    },
+    {
+      "siteId": "map1_woods",
+      "star": 1,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map1_old_road",
+      "star": 1,
+      "kind": "main"
+    },
+    {
+      "siteId": "map1_hill",
+      "star": 1,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map1_highway",
+      "star": 1,
+      "kind": "main"
+    },
+    {
+      "siteId": "map1_field",
+      "star": 1,
+      "kind": "main"
+    },
+    {
+      "siteId": "map1_valley",
+      "star": 3,
+      "kind": "main"
+    },
+    {
+      "siteId": "map1_castle",
+      "star": 5,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map2_sluice_ruins",
+      "star": 2,
+      "kind": "main"
+    },
+    {
+      "siteId": "map2_old_catacombs",
+      "star": 2,
+      "kind": "main"
+    },
+    {
+      "siteId": "map2_white_quarry",
+      "star": 2,
+      "kind": "main"
+    },
+    {
+      "siteId": "map2_misty_marsh",
+      "star": 2,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map2_stoneguard_pass",
+      "star": 2,
+      "kind": "main"
+    },
+    {
+      "siteId": "map2_blue_crystal_cave",
+      "star": 2,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map2_sealed_reservoir",
+      "star": 4,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map2_windward_trail",
+      "star": 3,
+      "kind": "main"
+    },
+    {
+      "siteId": "map2_forest_king_gate",
+      "star": 3,
+      "kind": "main"
+    },
+    {
+      "siteId": "map3_wave_shore",
+      "star": 3,
+      "kind": "main"
+    },
+    {
+      "siteId": "map3_coral_shoals",
+      "star": 3,
+      "kind": "main"
+    },
+    {
+      "siteId": "map3_seabreeze_cliffs",
+      "star": 3,
+      "kind": "main"
+    },
+    {
+      "siteId": "map3_surfsong_cave",
+      "star": 3,
+      "kind": "main"
+    },
+    {
+      "siteId": "map3_pearl_cove",
+      "star": 3,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map3_drowned_quarter",
+      "star": 4,
+      "kind": "main"
+    },
+    {
+      "siteId": "map3_moontide_altar",
+      "star": 4,
+      "kind": "main"
+    },
+    {
+      "siteId": "map3_ocean_palace",
+      "star": 4,
+      "kind": "main"
+    },
+    {
+      "siteId": "map3_abyssal_trench",
+      "star": 5,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map4_ash_foothills",
+      "star": 4,
+      "kind": "main"
+    },
+    {
+      "siteId": "map4_obsidian_crags",
+      "star": 4,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map4_scorching_ascent",
+      "star": 5,
+      "kind": "main"
+    },
+    {
+      "siteId": "map4_cloudcrest_ridge",
+      "star": 5,
+      "kind": "main"
+    },
+    {
+      "siteId": "map4_meltcrystal_cavern",
+      "star": 5,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map4_thundercrest",
+      "star": 5,
+      "kind": "main"
+    },
+    {
+      "siteId": "map4_starfall_spring",
+      "star": 5,
+      "kind": "main"
+    },
+    {
+      "siteId": "map4_firmament_altar",
+      "star": 6,
+      "kind": "main"
+    },
+    {
+      "siteId": "map4_primeval_dragon_den",
+      "star": 6,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map5_transport",
+      "star": 5,
+      "kind": "main"
+    },
+    {
+      "siteId": "map5_abandoned_foundry",
+      "star": 5,
+      "kind": "main"
+    },
+    {
+      "siteId": "map5_autonomous_district",
+      "star": 5,
+      "kind": "main"
+    },
+    {
+      "siteId": "map5_sealed_corridor",
+      "star": 5,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map5_alloy_vault",
+      "star": 5,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map5_central_elevator",
+      "star": 6,
+      "kind": "main"
+    },
+    {
+      "siteId": "map5_corrosion_lab",
+      "star": 6,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map5_ancient_city_heart",
+      "star": 6,
+      "kind": "main"
+    },
+    {
+      "siteId": "map5_sector_zero",
+      "star": 7,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map6_glacier_trail",
+      "star": 4,
+      "kind": "main"
+    },
+    {
+      "siteId": "map6_azure_cave",
+      "star": 6,
+      "kind": "main"
+    },
+    {
+      "siteId": "map6_crystal_mine",
+      "star": 7,
+      "kind": "main"
+    },
+    {
+      "siteId": "map6_white_ravine",
+      "star": 8,
+      "kind": "main"
+    },
+    {
+      "siteId": "map6_blizzard_gates",
+      "star": 9,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map6_ice_arena",
+      "star": 10,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map7_spore_woods",
+      "star": 4,
+      "kind": "main"
+    },
+    {
+      "siteId": "map7_wind_glade",
+      "star": 5,
+      "kind": "main"
+    },
+    {
+      "siteId": "map7_dream_garden",
+      "star": 7,
+      "kind": "main"
+    },
+    {
+      "siteId": "map7_insect_nest",
+      "star": 7,
+      "kind": "main"
+    },
+    {
+      "siteId": "map7_slime_cavern",
+      "star": 8,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map7_mycelium_maze",
+      "star": 10,
+      "kind": "main"
+    },
+    {
+      "siteId": "map8_salt_plain",
+      "star": 2,
+      "kind": "main"
+    },
+    {
+      "siteId": "map8_ghost_inn",
+      "star": 3,
+      "kind": "main"
+    },
+    {
+      "siteId": "map8_salt_crypt",
+      "star": 4,
+      "kind": "main"
+    },
+    {
+      "siteId": "map8_crystal_palace",
+      "star": 8,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map9_drift_beach",
+      "star": 3,
+      "kind": "main"
+    },
+    {
+      "siteId": "map9_tidal_canal",
+      "star": 4,
+      "kind": "main"
+    },
+    {
+      "siteId": "map9_sky_isles",
+      "star": 6,
+      "kind": "main"
+    },
+    {
+      "siteId": "map9_pirate_haven",
+      "star": 7,
+      "kind": "main"
+    },
+    {
+      "siteId": "map9_dragon_reef",
+      "star": 8,
+      "kind": "main"
+    },
+    {
+      "siteId": "map9_spear_hall",
+      "star": 10,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map10_hall_of_echoes",
+      "star": 5,
+      "kind": "main"
+    },
+    {
+      "siteId": "map10_frozen_lake",
+      "star": 6,
+      "kind": "main"
+    },
+    {
+      "siteId": "map10_black_chapel",
+      "star": 7,
+      "kind": "main"
+    },
+    {
+      "siteId": "map10_twin_temple",
+      "star": 8,
+      "kind": "main"
+    },
+    {
+      "siteId": "map10_fairy_grove",
+      "star": 9,
+      "kind": "main"
+    },
+    {
+      "siteId": "map10_sword_palace",
+      "star": 10,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map11_pulsing_shell",
+      "star": 5,
+      "kind": "main"
+    },
+    {
+      "siteId": "map11_vein_corridor",
+      "star": 6,
+      "kind": "main"
+    },
+    {
+      "siteId": "map11_tidal_tunnel",
+      "star": 7,
+      "kind": "main"
+    },
+    {
+      "siteId": "map11_predator_house",
+      "star": 8,
+      "kind": "main"
+    },
+    {
+      "siteId": "map11_magic_wall",
+      "star": 9,
+      "kind": "sub"
+    },
+    {
+      "siteId": "map11_genesis_chamber",
+      "star": 10,
+      "kind": "main"
+    },
+    {
+      "siteId": "map12_wind_gate",
+      "star": 6,
+      "kind": "main"
+    },
+    {
+      "siteId": "map12_lightning_pass",
+      "star": 7,
+      "kind": "main"
+    },
+    {
+      "siteId": "map12_hollow_cliffs",
+      "star": 8,
+      "kind": "main"
+    },
+    {
+      "siteId": "map12_titan_village",
+      "star": 9,
+      "kind": "main"
+    },
+    {
+      "siteId": "map12_dragon_peak",
+      "star": 10,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map13_lost_ruins",
+      "star": 6,
+      "kind": "main"
+    },
+    {
+      "siteId": "map13_still_corridor",
+      "star": 7,
+      "kind": "main"
+    },
+    {
+      "siteId": "map13_twin_clocktower",
+      "star": 8,
+      "kind": "main"
+    },
+    {
+      "siteId": "map13_rift_gate",
+      "star": 9,
+      "kind": "main"
+    },
+    {
+      "siteId": "map13_eternal_gap",
+      "star": 10,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map14_archive_court",
+      "star": 7,
+      "kind": "main"
+    },
+    {
+      "siteId": "map14_silent_shelves",
+      "star": 8,
+      "kind": "main"
+    },
+    {
+      "siteId": "map14_warded_hall",
+      "star": 8,
+      "kind": "main"
+    },
+    {
+      "siteId": "map14_radiant_gallery",
+      "star": 9,
+      "kind": "main"
+    },
+    {
+      "siteId": "map14_three_rings",
+      "star": 9,
+      "kind": "main"
+    },
+    {
+      "siteId": "map14_forbidden_vault",
+      "star": 10,
+      "kind": "main"
+    },
+    {
+      "siteId": "map15_mutant_waste",
+      "star": 7,
+      "kind": "main"
+    },
+    {
+      "siteId": "map15_earth_forge",
+      "star": 8,
+      "kind": "main"
+    },
+    {
+      "siteId": "map15_scorched_lab",
+      "star": 9,
+      "kind": "main"
+    },
+    {
+      "siteId": "map15_automaton_works",
+      "star": 9,
+      "kind": "main"
+    },
+    {
+      "siteId": "map15_crimson_kiln",
+      "star": 10,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map16_inverted_mesa",
+      "star": 7,
+      "kind": "main"
+    },
+    {
+      "siteId": "map16_stone_gate",
+      "star": 8,
+      "kind": "main"
+    },
+    {
+      "siteId": "map16_falling_steps",
+      "star": 9,
+      "kind": "main"
+    },
+    {
+      "siteId": "map16_shadow_depths",
+      "star": 9,
+      "kind": "main"
+    },
+    {
+      "siteId": "map16_reversal_gate",
+      "star": 10,
+      "kind": "main"
+    },
+    {
+      "siteId": "map17_sacred_garden",
+      "star": 11,
+      "kind": "main"
+    },
+    {
+      "siteId": "map17_wild_plains",
+      "star": 11,
+      "kind": "main"
+    },
+    {
+      "siteId": "map17_primeval_woods",
+      "star": 11,
+      "kind": "main"
+    },
+    {
+      "siteId": "map17_frost_field",
+      "star": 12,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map17_origin_tree",
+      "star": 12,
+      "kind": "main"
+    },
+    {
+      "siteId": "map18_dead_wastes",
+      "star": 11,
+      "kind": "main"
+    },
+    {
+      "siteId": "map18_army_graves",
+      "star": 11,
+      "kind": "main"
+    },
+    {
+      "siteId": "map18_final_marker",
+      "star": 11,
+      "kind": "main"
+    },
+    {
+      "siteId": "map18_demon_keep",
+      "star": 12,
+      "kind": "hidden"
+    },
+    {
+      "siteId": "map18_end_sanctum",
+      "star": 12,
+      "kind": "main"
+    },
+    {
+      "siteId": "map19_iron_field",
+      "star": 11,
+      "kind": "main"
+    },
+    {
+      "siteId": "map19_immortal_camp",
+      "star": 12,
+      "kind": "main"
+    },
+    {
+      "siteId": "map19_blade_fort",
+      "star": 12,
+      "kind": "main"
+    },
+    {
+      "siteId": "map19_last_arena",
+      "star": 12,
+      "kind": "main"
+    },
+    {
+      "siteId": "map20_stardust_drift",
+      "star": 11,
+      "kind": "main"
+    },
+    {
+      "siteId": "map20_alien_nest",
+      "star": 11,
+      "kind": "main"
+    },
+    {
+      "siteId": "map20_void_core",
+      "star": 12,
+      "kind": "main"
+    },
+    {
+      "siteId": "map20_dragon_expanses",
+      "star": 12,
+      "kind": "hidden"
+    }
+  ],
+  "uniqueSources": [
+    {
+      "enemyId": "map1_bounty_almiraj",
+      "role": "bounty",
+      "sites": [
+        "map1_grassland",
+        "map1_woods"
+      ],
+      "firstStar": 1,
+      "name": "アルミラージ",
+      "types": [
+        "beast"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map1_well_keeper",
+      "role": "midboss",
+      "sites": [
+        "map1_well"
+      ],
+      "firstStar": 1,
+      "name": "井守のグラム",
+      "types": [
+        "humanoid"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map1_old_road_knight",
+      "role": "boss",
+      "sites": [
+        "map1_old_road"
+      ],
+      "firstStar": 1,
+      "name": "朽門の騎士",
+      "types": [
+        "golem"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map1_bounty_oberon",
+      "role": "bounty",
+      "sites": [
+        "map1_hill",
+        "map1_field"
+      ],
+      "firstStar": 1,
+      "name": "オベロン",
+      "types": [
+        "fairy"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map1_bounty_grimgar",
+      "role": "bounty",
+      "sites": [
+        "map1_valley"
+      ],
+      "firstStar": 3,
+      "name": "グリムガル",
+      "types": [
+        "beast"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map1_castle_mordred",
+      "role": "midboss",
+      "sites": [
+        "map1_castle"
+      ],
+      "firstStar": 5,
+      "name": "モルドレッド",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map1_castle_lord",
+      "role": "boss",
+      "sites": [
+        "map1_castle"
+      ],
+      "firstStar": 5,
+      "name": "荊冠王",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map2_catacombs_verm",
+      "role": "midboss",
+      "sites": [
+        "map2_old_catacombs"
+      ],
+      "firstStar": 2,
+      "name": "骨鐘のヴェルム",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map2_catacombs_nox",
+      "role": "boss",
+      "sites": [
+        "map2_old_catacombs"
+      ],
+      "firstStar": 2,
+      "name": "冥燭のノクス",
+      "types": [
+        "ghost"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map2_bounty_morvan",
+      "role": "bounty",
+      "sites": [
+        "map2_old_catacombs"
+      ],
+      "firstStar": 2,
+      "name": "墓灯のモルヴァン",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "wandering_armor",
+      "role": "bounty",
+      "sites": [
+        "map2_old_catacombs"
+      ],
+      "firstStar": 2,
+      "name": "レヴナント",
+      "types": [
+        "ghost",
+        "humanoid"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map2_bounty_gald",
+      "role": "bounty",
+      "sites": [
+        "map2_white_quarry",
+        "map2_blue_crystal_cave"
+      ],
+      "firstStar": 2,
+      "name": "晶殻のガルド",
+      "types": [
+        "golem"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map2_pass_grondel",
+      "role": "boss",
+      "sites": [
+        "map2_stoneguard_pass"
+      ],
+      "firstStar": 2,
+      "name": "グランドル",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map2_bounty_naglas",
+      "role": "bounty",
+      "sites": [
+        "map2_sealed_reservoir"
+      ],
+      "firstStar": 4,
+      "name": "底渦のナグラス",
+      "types": [
+        "aquatic"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map2_trail_valstorm",
+      "role": "boss",
+      "sites": [
+        "map2_windward_trail"
+      ],
+      "firstStar": 3,
+      "name": "ヴァルストーム",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map2_bounty_aerok",
+      "role": "bounty",
+      "sites": [
+        "map2_windward_trail"
+      ],
+      "firstStar": 3,
+      "name": "裂風のアエロク",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map2_gate_bulk",
+      "role": "midboss",
+      "sites": [
+        "map2_forest_king_gate"
+      ],
+      "firstStar": 3,
+      "name": "樹門のバルク",
+      "types": [
+        "golem"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map2_gate_sylvan",
+      "role": "boss",
+      "sites": [
+        "map2_forest_king_gate"
+      ],
+      "firstStar": 3,
+      "name": "森王シルヴァン",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "thunderbird",
+      "role": "bounty",
+      "sites": [
+        "map2_forest_king_gate"
+      ],
+      "firstStar": 3,
+      "name": "サンダーバード",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map3_bounty_barl",
+      "role": "bounty",
+      "sites": [
+        "map3_wave_shore",
+        "map3_pearl_cove"
+      ],
+      "firstStar": 3,
+      "name": "潮牙のバルル",
+      "types": [
+        "aquatic"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map3_coral_shelka",
+      "role": "boss",
+      "sites": [
+        "map3_coral_shoals"
+      ],
+      "firstStar": 3,
+      "name": "珊瑚甲のシェルカ",
+      "types": [
+        "aquatic",
+        "amorphous"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map3_bounty_caelum",
+      "role": "bounty",
+      "sites": [
+        "map3_seabreeze_cliffs",
+        "map3_surfsong_cave"
+      ],
+      "firstStar": 3,
+      "name": "潮翼のカエルム",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map3_city_zalk",
+      "role": "midboss",
+      "sites": [
+        "map3_drowned_quarter"
+      ],
+      "firstStar": 4,
+      "name": "沈門のザルク",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map3_city_neris",
+      "role": "boss",
+      "sites": [
+        "map3_drowned_quarter"
+      ],
+      "firstStar": 4,
+      "name": "沈都のネリス",
+      "types": [
+        "undead",
+        "ghost"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map3_bounty_delgis",
+      "role": "bounty",
+      "sites": [
+        "map3_drowned_quarter",
+        "map3_moontide_altar"
+      ],
+      "firstStar": 4,
+      "name": "沈鐘のデルギス",
+      "types": [
+        "ghost"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "eq3_moon_guard",
+      "role": "normal",
+      "sites": [
+        "map3_moontide_altar"
+      ],
+      "firstStar": 4,
+      "name": "セラフィ",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map3_altar_selene",
+      "role": "boss",
+      "sites": [
+        "map3_moontide_altar"
+      ],
+      "firstStar": 4,
+      "name": "月潮のセレーネ",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map3_palace_triton",
+      "role": "midboss",
+      "sites": [
+        "map3_ocean_palace"
+      ],
+      "firstStar": 4,
+      "name": "潮門のトリトン",
+      "types": [
+        "aquatic",
+        "spirit"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map3_palace_neptos",
+      "role": "boss",
+      "sites": [
+        "map3_ocean_palace"
+      ],
+      "firstStar": 4,
+      "name": "海王ネプトス",
+      "types": [
+        "aquatic",
+        "spirit"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map3_trench_meruk",
+      "role": "normal",
+      "sites": [
+        "map3_abyssal_trench"
+      ],
+      "firstStar": 5,
+      "name": "メルク",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map3_trench_moray",
+      "role": "normal",
+      "sites": [
+        "map3_abyssal_trench",
+        "map11_pulsing_shell"
+      ],
+      "firstStar": 5,
+      "name": "モレイ",
+      "types": [
+        "aquatic",
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map3_trench_nevra",
+      "role": "normal",
+      "sites": [
+        "map3_abyssal_trench"
+      ],
+      "firstStar": 5,
+      "name": "ネブラ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map3_bounty_morla",
+      "role": "bounty",
+      "sites": [
+        "map3_abyssal_trench"
+      ],
+      "firstStar": 5,
+      "name": "深淵のモルラ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map4_bounty_ashkarn",
+      "role": "bounty",
+      "sites": [
+        "map4_ash_foothills",
+        "map4_scorching_ascent"
+      ],
+      "firstStar": 4,
+      "name": "灰翼のアシュカン",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map4_bounty_obsidurn",
+      "role": "bounty",
+      "sites": [
+        "map4_obsidian_crags",
+        "map4_meltcrystal_cavern"
+      ],
+      "firstStar": 4,
+      "name": "黒晶のオブシルン",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map4_cloud_lumiel",
+      "role": "normal",
+      "sites": [
+        "map4_cloudcrest_ridge",
+        "map4_starfall_spring"
+      ],
+      "firstStar": 5,
+      "name": "ルミエル",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map4_cloud_zeon",
+      "role": "normal",
+      "sites": [
+        "map4_cloudcrest_ridge",
+        "map4_starfall_spring"
+      ],
+      "firstStar": 5,
+      "name": "ゼオン",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map4_bounty_stellar",
+      "role": "bounty",
+      "sites": [
+        "map4_cloudcrest_ridge",
+        "map4_starfall_spring"
+      ],
+      "firstStar": 5,
+      "name": "星爪のステラヴ",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map4_ridge_zaig",
+      "role": "boss",
+      "sites": [
+        "map4_thundercrest"
+      ],
+      "firstStar": 5,
+      "name": "雷角のザイグ",
+      "types": [
+        "dragon",
+        "giant"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map4_spring_aster",
+      "role": "boss",
+      "sites": [
+        "map4_starfall_spring"
+      ],
+      "firstStar": 5,
+      "name": "星泉のアステル",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map4_sky_aurion",
+      "role": "normal",
+      "sites": [
+        "map4_firmament_altar"
+      ],
+      "firstStar": 6,
+      "name": "アウリオン",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map4_sky_solfer",
+      "role": "normal",
+      "sites": [
+        "map4_firmament_altar"
+      ],
+      "firstStar": 6,
+      "name": "ソルフェ",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map4_canopy_orion",
+      "role": "midboss",
+      "sites": [
+        "map4_firmament_altar"
+      ],
+      "firstStar": 6,
+      "name": "星門のオリオン",
+      "types": [
+        "divine_beast",
+        "golem"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map4_canopy_caeloth",
+      "role": "boss",
+      "sites": [
+        "map4_firmament_altar"
+      ],
+      "firstStar": 6,
+      "name": "天蓋主カエロス",
+      "types": [
+        "divine_beast",
+        "dragon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map4_den_baruk",
+      "role": "midboss",
+      "sites": [
+        "map4_primeval_dragon_den"
+      ],
+      "firstStar": 6,
+      "name": "灰竜バルーク",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map4_den_ryuzan",
+      "role": "boss",
+      "sites": [
+        "map4_primeval_dragon_den"
+      ],
+      "firstStar": 6,
+      "name": "原竜リュザン",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map4_bounty_kaized",
+      "role": "bounty",
+      "sites": [
+        "map4_primeval_dragon_den"
+      ],
+      "firstStar": 6,
+      "name": "炉喰いのカイゼド",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map5_bounty_gearwulf",
+      "role": "bounty",
+      "sites": [
+        "map5_transport",
+        "map5_alloy_vault"
+      ],
+      "firstStar": 5,
+      "name": "歯輪獣ギアヴルフ",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map5_foundry_bastion",
+      "role": "boss",
+      "sites": [
+        "map5_abandoned_foundry"
+      ],
+      "firstStar": 5,
+      "name": "炉心機バスティオン",
+      "types": [
+        "machine",
+        "amorphous"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map5_bounty_voldrant",
+      "role": "bounty",
+      "sites": [
+        "map5_autonomous_district",
+        "map5_central_elevator"
+      ],
+      "firstStar": 5,
+      "name": "自律王ヴォルドラント",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map5_seal_shivra",
+      "role": "normal",
+      "sites": [
+        "map5_sealed_corridor",
+        "map5_corrosion_lab"
+      ],
+      "firstStar": 5,
+      "name": "シヴラ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map5_seal_gramus",
+      "role": "midboss",
+      "sites": [
+        "map5_sealed_corridor"
+      ],
+      "firstStar": 5,
+      "name": "封門のグラムス",
+      "types": [
+        "demon",
+        "undead"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map5_bounty_asmod",
+      "role": "bounty",
+      "sites": [
+        "map5_sealed_corridor",
+        "map5_corrosion_lab"
+      ],
+      "firstStar": 5,
+      "name": "侵蝕のアスモド",
+      "types": [
+        "demon"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map5_tower_arkon",
+      "role": "boss",
+      "sites": [
+        "map5_central_elevator"
+      ],
+      "firstStar": 6,
+      "name": "昇降機アーコン",
+      "types": [
+        "machine",
+        "golem"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map5_lab_noedra",
+      "role": "normal",
+      "sites": [
+        "map5_corrosion_lab"
+      ],
+      "firstStar": 6,
+      "name": "ノエドラ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map5_core_vohld",
+      "role": "normal",
+      "sites": [
+        "map5_ancient_city_heart"
+      ],
+      "firstStar": 6,
+      "name": "ヴォルド",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map5_core_vertig",
+      "role": "midboss",
+      "sites": [
+        "map5_ancient_city_heart"
+      ],
+      "firstStar": 6,
+      "name": "城核のヴェルティグ",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map5_core_lumegis",
+      "role": "boss",
+      "sites": [
+        "map5_ancient_city_heart"
+      ],
+      "firstStar": 6,
+      "name": "都心核ルメギス",
+      "types": [
+        "machine",
+        "aberration"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map5_null_eyris",
+      "role": "normal",
+      "sites": [
+        "map5_sector_zero"
+      ],
+      "firstStar": 7,
+      "name": "エイリス",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map5_null_orthez",
+      "role": "midboss",
+      "sites": [
+        "map5_sector_zero"
+      ],
+      "firstStar": 7,
+      "name": "封骸オルテス",
+      "types": [
+        "aberration",
+        "undead"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map5_null_zenrak",
+      "role": "normal",
+      "sites": [
+        "map5_sector_zero"
+      ],
+      "firstStar": 7,
+      "name": "ゼンラク",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map5_null_azravel",
+      "role": "boss",
+      "sites": [
+        "map5_sector_zero"
+      ],
+      "firstStar": 7,
+      "name": "零号アズラヴェル",
+      "types": [
+        "aberration",
+        "demon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map5_bounty_nullox",
+      "role": "bounty",
+      "sites": [
+        "map5_sector_zero"
+      ],
+      "firstStar": 7,
+      "name": "零界のヌロクス",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map6_valro",
+      "role": "bounty",
+      "sites": [
+        "map6_glacier_trail"
+      ],
+      "firstStar": 4,
+      "name": "氷牙のヴァルロ",
+      "types": [
+        "beast"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map6_gracil",
+      "role": "boss",
+      "sites": [
+        "map6_azure_cave"
+      ],
+      "firstStar": 6,
+      "name": "氷竜グラシル",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map6_guld",
+      "role": "bounty",
+      "sites": [
+        "map6_white_ravine"
+      ],
+      "firstStar": 8,
+      "name": "白嶽王グルド",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map6_seiran",
+      "role": "midboss",
+      "sites": [
+        "map6_blizzard_gates"
+      ],
+      "firstStar": 9,
+      "name": "吹雪霊セイラン",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map6_rivel",
+      "role": "boss",
+      "sites": [
+        "map6_blizzard_gates"
+      ],
+      "firstStar": 9,
+      "name": "氷冠鳥リヴェル",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map6_dorgan",
+      "role": "boss",
+      "sites": [
+        "map6_ice_arena"
+      ],
+      "firstStar": 10,
+      "name": "打撃武王ドルガン",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map7_ragam",
+      "role": "bounty",
+      "sites": [
+        "map7_spore_woods"
+      ],
+      "firstStar": 4,
+      "name": "胞殻のラガム",
+      "types": [
+        "insect"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map7_tirne",
+      "role": "boss",
+      "sites": [
+        "map7_wind_glade"
+      ],
+      "firstStar": 5,
+      "name": "風胞の女王ティルネ",
+      "types": [
+        "fairy"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map7_faremia",
+      "role": "bounty",
+      "sites": [
+        "map7_dream_garden"
+      ],
+      "firstStar": 7,
+      "name": "夢羽のファレミア",
+      "types": [
+        "fairy"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map7_velgaza",
+      "role": "boss",
+      "sites": [
+        "map7_insect_nest"
+      ],
+      "firstStar": 7,
+      "name": "蟲皇ヴェルガザ",
+      "types": [
+        "insect"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map7_molzea",
+      "role": "boss",
+      "sites": [
+        "map7_slime_cavern"
+      ],
+      "firstStar": 8,
+      "name": "粘菌核モルゼア",
+      "types": [
+        "amorphous"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map7_kromil",
+      "role": "midboss",
+      "sites": [
+        "map7_mycelium_maze"
+      ],
+      "firstStar": 10,
+      "name": "毒菌核クロミル",
+      "types": [
+        "amorphous"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map7_micolard",
+      "role": "boss",
+      "sites": [
+        "map7_mycelium_maze"
+      ],
+      "firstStar": 10,
+      "name": "菌糸王ミコラード",
+      "types": [
+        "plant"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map8_forno",
+      "role": "bounty",
+      "sites": [
+        "map8_ghost_inn"
+      ],
+      "firstStar": 3,
+      "name": "塩宿の主フォルノ",
+      "types": [
+        "ghost"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map8_salvan",
+      "role": "boss",
+      "sites": [
+        "map8_salt_crypt"
+      ],
+      "firstStar": 4,
+      "name": "塩骸の群王サルヴァン",
+      "types": [
+        "ghost"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map8_cavalry",
+      "role": "midboss",
+      "sites": [
+        "map8_crystal_palace"
+      ],
+      "firstStar": 8,
+      "name": "晶塩の埋葬騎兵",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map8_terragal",
+      "role": "boss",
+      "sites": [
+        "map8_crystal_palace"
+      ],
+      "firstStar": 8,
+      "name": "土竜テラガル",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map9_calvi",
+      "role": "bounty",
+      "sites": [
+        "map9_drift_beach"
+      ],
+      "firstStar": 3,
+      "name": "漂羽のカルヴィ",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map9_ecrio",
+      "role": "boss",
+      "sites": [
+        "map9_tidal_canal"
+      ],
+      "firstStar": 4,
+      "name": "潮甲主エクリオ",
+      "types": [
+        "aquatic"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map9_reivo",
+      "role": "bounty",
+      "sites": [
+        "map9_pirate_haven"
+      ],
+      "firstStar": 7,
+      "name": "潮賊頭レイヴォ",
+      "types": [
+        "humanoid"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map9_aldo",
+      "role": "midboss",
+      "sites": [
+        "map9_dragon_reef"
+      ],
+      "firstStar": 8,
+      "name": "渦礁の槍魚アルド",
+      "types": [
+        "aquatic"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map9_aqueris",
+      "role": "boss",
+      "sites": [
+        "map9_dragon_reef"
+      ],
+      "firstStar": 8,
+      "name": "水竜アクエリス",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map9_spinor",
+      "role": "boss",
+      "sites": [
+        "map9_spear_hall"
+      ],
+      "firstStar": 10,
+      "name": "刺突武王スピノル",
+      "types": [
+        "golem"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map10_vilmi",
+      "role": "bounty",
+      "sites": [
+        "map10_hall_of_echoes"
+      ],
+      "firstStar": 5,
+      "name": "鏡膜核ヴィルミ",
+      "types": [
+        "amorphous"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map10_glichet",
+      "role": "boss",
+      "sites": [
+        "map10_frozen_lake"
+      ],
+      "firstStar": 6,
+      "name": "氷映の大核グリシェ",
+      "types": [
+        "amorphous"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map10_zelna",
+      "role": "strong",
+      "sites": [
+        "map10_black_chapel"
+      ],
+      "firstStar": 7,
+      "name": "虚面のゼルナ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
+      "enemyId": "map10_negrad",
+      "role": "boss",
+      "sites": [
+        "map10_black_chapel"
+      ],
+      "firstStar": 7,
+      "name": "黒鏡侯ネグラド",
+      "types": [
+        "demon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map10_luciam",
+      "role": "boss",
+      "sites": [
+        "map10_twin_temple"
+      ],
+      "firstStar": 8,
+      "name": "鏡像の双守護者・正影ルシアム",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map10_noxiam",
+      "role": "boss",
+      "sites": [
+        "map10_twin_temple"
+      ],
+      "firstStar": 8,
+      "name": "鏡像の双守護者・反影ノクシアム",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map10_elphine",
+      "role": "boss",
+      "sites": [
+        "map10_fairy_grove"
+      ],
+      "firstStar": 9,
+      "name": "妖精王エルフィーネ",
+      "types": [
+        "fairy"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map10_fiora",
+      "role": "midboss",
+      "sites": [
+        "map10_sword_palace"
+      ],
+      "firstStar": 10,
+      "name": "剣映のフィオラ",
+      "types": [
+        "fairy"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map10_seivan",
+      "role": "boss",
+      "sites": [
+        "map10_sword_palace"
+      ],
+      "firstStar": 10,
+      "name": "斬撃武王セイヴァン",
+      "types": [
+        "humanoid"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map11_grave",
+      "role": "bounty",
+      "sites": [
+        "map11_pulsing_shell"
+      ],
+      "firstStar": 5,
+      "name": "外殻蟹グラーヴ",
+      "types": [
+        "aquatic"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map11_gross",
+      "role": "normal",
+      "sites": [
+        "map11_vein_corridor"
+      ],
+      "firstStar": 6,
+      "name": "束肉のグロス",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map11_luvora",
+      "role": "boss",
+      "sites": [
+        "map11_tidal_tunnel"
+      ],
+      "firstStar": 7,
+      "name": "脈水の主ルヴォラ",
+      "types": [
+        "aquatic"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map11_gloria",
+      "role": "bounty",
+      "sites": [
+        "map11_predator_house"
+      ],
+      "firstStar": 8,
+      "name": "捕食花グロリア",
+      "types": [
+        "plant"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map11_nerek",
+      "role": "normal",
+      "sites": [
+        "map11_magic_wall",
+        "map11_genesis_chamber"
+      ],
+      "firstStar": 9,
+      "name": "隔膜のネレク",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map11_milga",
+      "role": "normal",
+      "sites": [
+        "map11_magic_wall",
+        "map11_genesis_chamber"
+      ],
+      "firstStar": 9,
+      "name": "逆鱗のミルガ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map11_gilza",
+      "role": "normal",
+      "sites": [
+        "map11_magic_wall",
+        "map11_genesis_chamber"
+      ],
+      "firstStar": 9,
+      "name": "融肉のギルザ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map11_rugmea",
+      "role": "normal",
+      "sites": [
+        "map11_genesis_chamber"
+      ],
+      "firstStar": 10,
+      "name": "双生のルグメア",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map11_meltina",
+      "role": "midboss",
+      "sites": [
+        "map11_genesis_chamber"
+      ],
+      "firstStar": 10,
+      "name": "培養花メルティナ",
+      "types": [
+        "plant"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map11_centra",
+      "role": "boss",
+      "sites": [
+        "map11_genesis_chamber"
+      ],
+      "firstStar": 10,
+      "name": "生命の融合母体セントラ",
+      "types": [
+        "amorphous"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map12_baldona",
+      "role": "bounty",
+      "sites": [
+        "map12_wind_gate"
+      ],
+      "firstStar": 6,
+      "name": "風蝕巨像バルドナ",
+      "types": [
+        "golem"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map12_barava",
+      "role": "midboss",
+      "sites": [
+        "map12_lightning_pass"
+      ],
+      "firstStar": 7,
+      "name": "峡風獣バラヴァ",
+      "types": [
+        "beast"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map12_volnia",
+      "role": "boss",
+      "sites": [
+        "map12_lightning_pass"
+      ],
+      "firstStar": 7,
+      "name": "雷峰鳥ヴォルニア",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map12_askaro",
+      "role": "bounty",
+      "sites": [
+        "map12_hollow_cliffs"
+      ],
+      "firstStar": 8,
+      "name": "雷嶺のアスカロ",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map12_gairos",
+      "role": "boss",
+      "sites": [
+        "map12_titan_village"
+      ],
+      "firstStar": 9,
+      "name": "最古の巨人ガイロス",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map12_aerion",
+      "role": "boss",
+      "sites": [
+        "map12_dragon_peak"
+      ],
+      "firstStar": 10,
+      "name": "風竜アエリオン",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map13_chronom",
+      "role": "bounty",
+      "sites": [
+        "map13_lost_ruins"
+      ],
+      "firstStar": 6,
+      "name": "古時計兵クロノム",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map13_enros",
+      "role": "boss",
+      "sites": [
+        "map13_still_corridor"
+      ],
+      "firstStar": 7,
+      "name": "止刻侯エンロス",
+      "types": [
+        "ghost"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map13_orve",
+      "role": "normal",
+      "sites": [
+        "map13_twin_clocktower",
+        "map13_eternal_gap"
+      ],
+      "firstStar": 8,
+      "name": "裂時のオルヴェ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map13_procros",
+      "role": "boss",
+      "sites": [
+        "map13_twin_clocktower"
+      ],
+      "firstStar": 8,
+      "name": "時の双対者・進時機プロクロス",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map13_retrocros",
+      "role": "boss",
+      "sites": [
+        "map13_twin_clocktower"
+      ],
+      "firstStar": 8,
+      "name": "時の双対者・逆時機リトクロス",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map13_valein",
+      "role": "midboss",
+      "sites": [
+        "map13_rift_gate"
+      ],
+      "firstStar": 9,
+      "name": "氷刻の公ヴァレイン",
+      "types": [
+        "ghost"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map13_tonerio",
+      "role": "boss",
+      "sites": [
+        "map13_rift_gate"
+      ],
+      "firstStar": 9,
+      "name": "雷竜トネリオ",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map13_nerik",
+      "role": "normal",
+      "sites": [
+        "map13_eternal_gap"
+      ],
+      "firstStar": 10,
+      "name": "永刻のネリク",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map13_orvas",
+      "role": "bounty",
+      "sites": [
+        "map13_eternal_gap"
+      ],
+      "firstStar": 10,
+      "name": "永刻の狩人オルヴァス",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map14_lufelis",
+      "role": "bounty",
+      "sites": [
+        "map14_archive_court"
+      ],
+      "firstStar": 7,
+      "name": "書護獣ルフェリス",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map14_maldia",
+      "role": "bounty",
+      "sites": [
+        "map14_warded_hall"
+      ],
+      "firstStar": 8,
+      "name": "結界霊マルディア",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map14_lumiard",
+      "role": "boss",
+      "sites": [
+        "map14_radiant_gallery"
+      ],
+      "firstStar": 9,
+      "name": "光竜ルミアード",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map14_ignia",
+      "role": "boss",
+      "sites": [
+        "map14_three_rings"
+      ],
+      "firstStar": 9,
+      "name": "三位一体の守護者・焔章イグニア",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map14_glacia",
+      "role": "boss",
+      "sites": [
+        "map14_three_rings"
+      ],
+      "firstStar": 9,
+      "name": "三位一体の守護者・氷章グラシア",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map14_tonia",
+      "role": "boss",
+      "sites": [
+        "map14_three_rings"
+      ],
+      "firstStar": 9,
+      "name": "三位一体の守護者・雷章トニア",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map14_eldora",
+      "role": "normal",
+      "sites": [
+        "map14_forbidden_vault"
+      ],
+      "firstStar": 10,
+      "name": "詞頁のエルドラ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map14_garone",
+      "role": "midboss",
+      "sites": [
+        "map14_forbidden_vault"
+      ],
+      "firstStar": 10,
+      "name": "禁庫機ガローネ",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map14_eldris",
+      "role": "boss",
+      "sites": [
+        "map14_forbidden_vault"
+      ],
+      "firstStar": 10,
+      "name": "禁書獣エルドリス",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map15_carva",
+      "role": "boss",
+      "sites": [
+        "map15_mutant_waste"
+      ],
+      "firstStar": 7,
+      "name": "錬甲皇カーヴァ",
+      "types": [
+        "insect"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map15_zorken",
+      "role": "boss",
+      "sites": [
+        "map15_earth_forge"
+      ],
+      "firstStar": 8,
+      "name": "地炉侯ゾルケン",
+      "types": [
+        "demon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map15_beligana",
+      "role": "bounty",
+      "sites": [
+        "map15_scorched_lab"
+      ],
+      "firstStar": 9,
+      "name": "焦蝕のベリガナ",
+      "types": [
+        "demon"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map15_axion",
+      "role": "boss",
+      "sites": [
+        "map15_automaton_works"
+      ],
+      "firstStar": 9,
+      "name": "自律兵器の中枢アクシオン",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map15_verdona",
+      "role": "midboss",
+      "sites": [
+        "map15_crimson_kiln"
+      ],
+      "firstStar": 10,
+      "name": "炉殻虫ヴェルドナ",
+      "types": [
+        "insect"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map15_ignelard",
+      "role": "boss",
+      "sites": [
+        "map15_crimson_kiln"
+      ],
+      "firstStar": 10,
+      "name": "炎竜イグネラード",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map16_gargano",
+      "role": "bounty",
+      "sites": [
+        "map16_inverted_mesa"
+      ],
+      "firstStar": 7,
+      "name": "逆地竜ガルガノ",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map16_balkran",
+      "role": "boss",
+      "sites": [
+        "map16_stone_gate"
+      ],
+      "firstStar": 8,
+      "name": "地殻衛兵バルクラン",
+      "types": [
+        "golem"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map16_dolvan",
+      "role": "boss",
+      "sites": [
+        "map16_falling_steps"
+      ],
+      "firstStar": 9,
+      "name": "落鎚巨兵ドルヴァン",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map16_garek",
+      "role": "normal",
+      "sites": [
+        "map16_shadow_depths"
+      ],
+      "firstStar": 9,
+      "name": "裏層のガレク",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map16_egra",
+      "role": "normal",
+      "sites": [
+        "map16_shadow_depths"
+      ],
+      "firstStar": 9,
+      "name": "深影のエグラ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map16_noctalis",
+      "role": "boss",
+      "sites": [
+        "map16_shadow_depths"
+      ],
+      "firstStar": 9,
+      "name": "闇竜ノクタリス",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map16_egne",
+      "role": "strong",
+      "sites": [
+        "map16_reversal_gate"
+      ],
+      "firstStar": 10,
+      "name": "反転のエグネ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
+      "enemyId": "map16_regna",
+      "role": "midboss",
+      "sites": [
+        "map16_reversal_gate"
+      ],
+      "firstStar": 10,
+      "name": "反天獣レグナ",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map16_galzea",
+      "role": "boss",
+      "sites": [
+        "map16_reversal_gate"
+      ],
+      "firstStar": 10,
+      "name": "裏界の門守ガルゼア",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map17_oren",
+      "role": "normal",
+      "sites": [
+        "map17_sacred_garden"
+      ],
+      "firstStar": 11,
+      "name": "暁角のオーレン",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map17_gratia",
+      "role": "normal",
+      "sites": [
+        "map17_sacred_garden"
+      ],
+      "firstStar": 11,
+      "name": "根守のグラティア",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map17_arcelis",
+      "role": "normal",
+      "sites": [
+        "map17_sacred_garden",
+        "map17_frost_field"
+      ],
+      "firstStar": 11,
+      "name": "氷紋のアルセリス",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map17_elgaia",
+      "role": "normal",
+      "sites": [
+        "map17_sacred_garden",
+        "map17_origin_tree"
+      ],
+      "firstStar": 11,
+      "name": "金角のエルガイア",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map17_ceres",
+      "role": "normal",
+      "sites": [
+        "map17_sacred_garden",
+        "map17_frost_field"
+      ],
+      "firstStar": 11,
+      "name": "霜翼のセレス",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map17_ilva",
+      "role": "normal",
+      "sites": [
+        "map17_sacred_garden"
+      ],
+      "firstStar": 11,
+      "name": "源泉のイルヴァ",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map17_alegria",
+      "role": "bounty",
+      "sites": [
+        "map17_sacred_garden"
+      ],
+      "firstStar": 11,
+      "name": "聖角獣アレグリア",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map17_valgar",
+      "role": "boss",
+      "sites": [
+        "map17_wild_plains"
+      ],
+      "firstStar": 11,
+      "name": "原初獣王ヴァルガル",
+      "types": [
+        "beast"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map17_rayel",
+      "role": "normal",
+      "sites": [
+        "map17_frost_field"
+      ],
+      "firstStar": 12,
+      "name": "氷冠のレイエル",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map17_fernard",
+      "role": "bounty",
+      "sites": [
+        "map17_frost_field"
+      ],
+      "firstStar": 12,
+      "name": "永霜王フェルナード",
+      "types": [
+        "beast"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map17_ragnia",
+      "role": "normal",
+      "sites": [
+        "map17_origin_tree"
+      ],
+      "firstStar": 12,
+      "name": "創生のラグニア",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map17_ilmera",
+      "role": "midboss",
+      "sites": [
+        "map17_origin_tree"
+      ],
+      "firstStar": 12,
+      "name": "源樹の守護核イルメラ",
+      "types": [
+        "plant"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map17_arcelion",
+      "role": "boss",
+      "sites": [
+        "map17_origin_tree"
+      ],
+      "firstStar": 12,
+      "name": "創生獣アルセリオン",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map18_rigva",
+      "role": "bounty",
+      "sites": [
+        "map18_dead_wastes"
+      ],
+      "firstStar": 11,
+      "name": "曠野の亡将リグヴァ",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map18_zalvan",
+      "role": "boss",
+      "sites": [
+        "map18_army_graves"
+      ],
+      "firstStar": 11,
+      "name": "終焉の群体・黒冠ザルヴァン",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map18_dolve",
+      "role": "boss",
+      "sites": [
+        "map18_army_graves"
+      ],
+      "firstStar": 11,
+      "name": "終焉の群体・墓刃ドルヴェ",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map18_morgna",
+      "role": "boss",
+      "sites": [
+        "map18_army_graves"
+      ],
+      "firstStar": 11,
+      "name": "終焉の群体・骸盾モルグナ",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map18_vernas",
+      "role": "bounty",
+      "sites": [
+        "map18_demon_keep"
+      ],
+      "firstStar": 12,
+      "name": "城郭侯ヴェルナス",
+      "types": [
+        "demon"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map18_olmea",
+      "role": "normal",
+      "sites": [
+        "map18_end_sanctum"
+      ],
+      "firstStar": 12,
+      "name": "終灯のオルメア",
+      "types": [
+        "divine_beast"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map18_elmuda",
+      "role": "midboss",
+      "sites": [
+        "map18_end_sanctum"
+      ],
+      "firstStar": 12,
+      "name": "終灯の公エルムダ",
+      "types": [
+        "ghost"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map18_lunax",
+      "role": "normal",
+      "sites": [
+        "map18_end_sanctum"
+      ],
+      "firstStar": 12,
+      "name": "冥星のルナクス",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map18_zolmadia",
+      "role": "boss",
+      "sites": [
+        "map18_end_sanctum"
+      ],
+      "firstStar": 12,
+      "name": "滅界公ゾルマディア",
+      "types": [
+        "demon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map19_galvis",
+      "role": "bounty",
+      "sites": [
+        "map19_immortal_camp"
+      ],
+      "firstStar": 12,
+      "name": "不滅の戦士ガルヴィス",
+      "types": [
+        "humanoid"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map19_regva",
+      "role": "boss",
+      "sites": [
+        "map19_blade_fort"
+      ],
+      "firstStar": 12,
+      "name": "四方の戦将・剣将レグヴァ",
+      "types": [
+        "humanoid"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map19_sein",
+      "role": "boss",
+      "sites": [
+        "map19_blade_fort"
+      ],
+      "firstStar": 12,
+      "name": "四方の戦将・槍将セイン",
+      "types": [
+        "humanoid"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map19_dolk",
+      "role": "boss",
+      "sites": [
+        "map19_blade_fort"
+      ],
+      "firstStar": 12,
+      "name": "四方の戦将・槌将ドルク",
+      "types": [
+        "humanoid"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map19_verdi",
+      "role": "boss",
+      "sites": [
+        "map19_blade_fort"
+      ],
+      "firstStar": 12,
+      "name": "四方の戦将・旗将ヴェルディ",
+      "types": [
+        "humanoid"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map19_balzark",
+      "role": "midboss",
+      "sites": [
+        "map19_last_arena"
+      ],
+      "firstStar": 12,
+      "name": "巨戦将バルザーク",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map19_arvel",
+      "role": "boss",
+      "sites": [
+        "map19_last_arena"
+      ],
+      "firstStar": 12,
+      "name": "戦王アーヴェル",
+      "types": [
+        "humanoid"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map20_egul",
+      "role": "normal",
+      "sites": [
+        "map20_stardust_drift",
+        "map20_alien_nest"
+      ],
+      "firstStar": 11,
+      "name": "星胞のエグル",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map20_zelnak",
+      "role": "normal",
+      "sites": [
+        "map20_stardust_drift",
+        "map20_alien_nest"
+      ],
+      "firstStar": 11,
+      "name": "異孔のゼルナク",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map20_grasel",
+      "role": "normal",
+      "sites": [
+        "map20_alien_nest"
+      ],
+      "firstStar": 11,
+      "name": "星殻のグラセル",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map20_nexa",
+      "role": "normal",
+      "sites": [
+        "map20_alien_nest"
+      ],
+      "firstStar": 11,
+      "name": "虚線のネクサ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map20_balgoa",
+      "role": "normal",
+      "sites": [
+        "map20_alien_nest",
+        "map20_void_core"
+      ],
+      "firstStar": 11,
+      "name": "層眼のバルゴア",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map20_molvi",
+      "role": "strong",
+      "sites": [
+        "map20_alien_nest"
+      ],
+      "firstStar": 11,
+      "name": "異星のモルヴィ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
+      "enemyId": "map20_xenova",
+      "role": "bounty",
+      "sites": [
+        "map20_alien_nest"
+      ],
+      "firstStar": 11,
+      "name": "異星喰らいゼノーヴァ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "bounty"
+      ]
+    },
+    {
+      "enemyId": "map20_orva",
+      "role": "normal",
+      "sites": [
+        "map20_void_core"
+      ],
+      "firstStar": 12,
+      "name": "恐星のオルヴァ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map20_nemedis",
+      "role": "normal",
+      "sites": [
+        "map20_void_core"
+      ],
+      "firstStar": 12,
+      "name": "歪声のネメディス",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map20_arachno",
+      "role": "midboss",
+      "sites": [
+        "map20_void_core"
+      ],
+      "firstStar": 12,
+      "name": "虚星虫アラクノ",
+      "types": [
+        "insect"
+      ],
+      "multipleRoles": [
+        "midboss"
+      ]
+    },
+    {
+      "enemyId": "map20_nocte",
+      "role": "normal",
+      "sites": [
+        "map20_void_core"
+      ],
+      "firstStar": 12,
+      "name": "虚声のノクテ",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map20_ornesia",
+      "role": "boss",
+      "sites": [
+        "map20_void_core"
+      ],
+      "firstStar": 12,
+      "name": "虚星核オルネシア",
+      "types": [
+        "aberration"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    },
+    {
+      "enemyId": "map20_elnagis",
+      "role": "boss",
+      "sites": [
+        "map20_dragon_expanses"
+      ],
+      "firstStar": 12,
+      "name": "無属性竜エルナギス",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "boss"
+      ]
+    }
+  ]
+}

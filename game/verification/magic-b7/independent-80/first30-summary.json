@@ -1,0 +1,24 @@
+{
+  "trips": 30,
+  "battles": 94,
+  "wins": 82,
+  "questions": 1020,
+  "correct": 805,
+  "clears": 16,
+  "losses": 12,
+  "retreats": 2,
+  "magicCrafted": 1,
+  "magicSpend": 1500,
+  "highestCleared": 1,
+  "highestAttempted": 2,
+  "lvs": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "gold": 2735,
+  "checkpoint": "continued beyond 30, final checkpoint separate"
+}

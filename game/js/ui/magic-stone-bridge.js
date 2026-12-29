@@ -1,6 +1,6 @@
 // Staged UI bridge for B5.1. Never imported by the currently public pages.
 // All eligibility, prices and effects come from the runtime, not preview fixtures.
-import { magicStoneCatalog, magicStoneCapacity } from '../magic-stone-catalog.js';
+import { magicStoneCatalog, magicStoneCapacity, nextMagicStoneCapacityLevel } from '../magic-stone-catalog.js';
 import { assertMagicStoneState, readMagicStoneState } from '../magic-stone-state.js';
 import { magicStoneContext } from '../magic-stone-town.js';
 import { planMagicStoneCommand } from '../magic-stone-transactions.js';
@@ -29,14 +29,14 @@ export function readTownStoneView(session,data) {
     uid:row.uid,itemId:row.itemId,ownerMemberId:row.ownerMemberId,slotIndex:row.slotIndex,
     definition:magicStoneCatalog.item(row.itemId),
   }));
-  const capacity=magicStoneCapacity(context.star);
+
   return {
     editable: !session.inDungeon && !session.readOnly,
-    revision:state.revision,star:context.star,capacity,
+    revision:state.revision,star:context.star,
     recipesInstalled:context.recipes!==null,
     members:game.party.map(member=>{
       const slots=instances.filter(s=>s.ownerMemberId===member.id).sort((a,b)=>a.slotIndex-b.slotIndex);
-      return {memberId:member.id,weaponGroup:context.weaponGroup(member),capacity,
+      return {memberId:member.id,weaponGroup:context.weaponGroup(member),capacity:magicStoneCapacity(member.lv),nextCapacityLevel:nextMagicStoneCapacityLevel(member.lv),
         usedKnownCapacity:slots.reduce((n,s)=>n+(s.definition?.cost??0),0),
         hasUnknown:slots.some(s=>!s.definition),slots};
     }),
@@ -72,6 +72,7 @@ export function createTownStoneBridge(session,data,{newRequestId=()=>globalThis.
     let quote=null, change=null, result=null;
     if(type==='craft') {
       quote=await session.quoteMagicStoneCraft(data,command);
+      command.quoteToken=quote.quoteToken;
     } else if(type==='swapWeapon'||type==='changeJob') {
       change=await session.previewMagicStoneChange(data,command);
       if(change.revision!==revision)throw new Error('魔石の在庫が変わっています。確認し直してください。');

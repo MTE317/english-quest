@@ -7,7 +7,7 @@ import { magicStoneCatalog, magicStoneCapacity } from '../js/magic-stone-catalog
 import { emptyMagicStoneState } from '../js/magic-stone-state.js';
 import { createMagicStoneRecipeCatalog } from '../js/magic-stone-transactions.js';
 import { stoneItems, capacityAt } from '../../docs/design/equipment-ui-20261229/ui7/stone-display-contract.mjs';
-import { createTownStoneBridge, readTownStoneView } from '../../docs/design/equipment-ui-20261229/ui8/town-bridge.mjs';
+import { createTownStoneBridge, readTownStoneView } from '../js/ui/magic-stone-bridge.js';
 
 class MemoryStorage {
   m=new Map();
@@ -20,7 +20,7 @@ const craft=(itemId,qty=1,recipeIndex=0)=>({itemId,qty,recipeIndex});
 function fixture({recipes=true}={}) {
   const storage=new MemoryStorage(),session=new GameSession({storage});
   assert.ok(session.startNew({gold:2000,party:[
-    {id:'m1',equip:{weapon:{uid:1,id:'test_sword'}}},{id:'m2',equip:{weapon:null}}],
+    {id:'m1',lv:20,equip:{weapon:{uid:1,id:'test_sword'}}},{id:'m2',lv:20,equip:{weapon:null}}],
     storage:{gear:[],materials:{ms_core_low:10,ms_core_alt:3}},
     magicStoneV1:emptyMagicStoneState(),catalog:{monsters:['test_dragon']}}));
   const data={equipment:new Map([['test_sword',{id:'test_sword',slot:'weapon',kind:'sword'}]]),
@@ -42,7 +42,7 @@ test('production craft remains unavailable; read-only projection does not save',
   const {session,storage,data,bridge}=fixture({recipes:false});
   const before=state(session),stored=JSON.stringify([...storage.m]),view=bridge.read();
   assert.equal(view.recipesInstalled,false);
-  assert.equal(view.capacity,2);
+  assert.deepEqual(view.members.map(m=>m.capacity),[2,2]);
   assert.deepEqual(view.members.map(m=>m.weaponGroup),['blade',null]);
   assert.deepEqual(view.inventory,[]);
   await assert.rejects(bridge.prepare('craft',craft(fire)),/まだ解禁/);
@@ -52,7 +52,8 @@ test('production craft remains unavailable; read-only projection does not save',
 });
 test('actual quote, alternative materials and UID inventory; double-click writes once',async()=>{
   const {session,storage,bridge}=fixture(),view=await bridge.prepare('craft',craft(common,1,1));
-  assert.deepEqual(view.quote.materials,[{id:'ms_core_alt',qty:2,owned:3}]);
+  assert.deepEqual(view.quote.materials,[{id:'ms_core_alt',qty:2,owned:3,ownedActual:3,missing:0}]);
+  assert.deepEqual(view.quote.payments,[{id:'ms_core_alt',qty:2,owned:3,missing:0}]);
   assert.equal(view.quote.gold,500);assert.equal(view.canConfirm,true);
   assert.equal(session.game.gold,2000);
   // Mutating display DTO cannot change the authoritative command.
@@ -125,7 +126,7 @@ test('read-only and in-expedition UI cannot prepare or confirm; unknown stones s
 test('real six-member game: weapon removal previews exact return UIDs, preserves common stone and commits only with explicit confirmation',async()=>{
   const data=realGameData(),storage=new MemoryStorage(),session=new GameSession({storage});
   const game=createNewGame(data,defaultPartySpecs(data));
-  game.gold=2000;game.storage.materials.ms_core_low=5;
+  game.gold=2000;game.storage.materials.ms_core_low=5;game.party.forEach(m=>m.lv=20);
   assert.ok(session.startNew(game));
   data.magicStoneRecipesV1=createMagicStoneRecipeCatalog(magicStoneCatalog.listItems().map(item=>({
     itemId:item.itemId,gold:500,options:[[{id:'ms_core_low',qty:1}]],
@@ -174,5 +175,5 @@ test('UI7 display projections match every official runtime item and capacity bou
       [real.name,real.group,real.effectId,real.rank,real.cost,real.unlockStar,real.value,real.unit,real.exclusive??'',real.exclusive==='race'?real.target:null],
       item.id);
   }
-  for(let star=1;star<=12;star++)assert.equal(capacityAt(magicStoneCatalog.master,star),magicStoneCapacity(star));
+  for(let lv=1;lv<=120;lv++)assert.equal(magicStoneCatalog.master.capacity.filter(r=>r.min_level<=lv).at(-1).capacity,magicStoneCapacity(lv));
 });

@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { fixedDisplayName, fixedHandsLabel, fixedGearDetails, fixedGearHeading, fixedGearIcon } from './fixed-gear-card.js?v=equipment-names-1';
+import { fixedDisplayName, fixedHandsLabel, fixedGearDetails, fixedGearHeading, fixedGearIcon } from './fixed-gear-card.js?v=equipment-names-magic-1';
 
 // Construct the detailed comparison only when the player opens a particular item.
 export function gearTile(data, gear, { count=1, catalog=false, current=false, inspect } = {}) {

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { magicStoneCatalog, buildMagicStoneCatalog, magicStoneCapacity, loadMagicStoneSkillGuards } from '../js/magic-stone-catalog.js';
+import { magicStoneCatalog, buildMagicStoneCatalog, magicStoneCapacity, nextMagicStoneCapacityLevel, loadMagicStoneSkillGuards } from '../js/magic-stone-catalog.js';
 import { magicStoneGuard, isKnownMagicStoneSkill } from '../js/magic-stone-skill-guards.js';
 import {magicStoneBattleLoadouts} from '../js/magic-stone-combat.js';
-import {returnEarlyFear, returnRetiredLures, expeditionMagicStoneSnapshot, emptyMagicStoneState, magicStoneProgressStar, magicStoneInventoryView, validateMagicStoneLoadout,
+import {returnRetiredLures, expeditionMagicStoneSnapshot, emptyMagicStoneState, magicStoneProgressStar, magicStoneInventoryView, validateMagicStoneLoadout,
   assertMagicStoneState, readMagicStoneState, MAGIC_STONE_TOWN_TX } from '../js/magic-stone-state.js';
 import { createMagicStoneRecipeCatalog, planMagicStoneCommand, quoteMagicStoneCraft,
   previewMagicStoneChange } from '../js/magic-stone-transactions.js';
@@ -23,7 +23,7 @@ const recipes=createMagicStoneRecipeCatalog([fire,ice,mp,heal,dragon,id('blade',
   itemId,gold:500,options:[[{id:material,qty:2}],[{id:alt,qty:3}]]
 })),{complete:false});
 const baseGame=()=>({gold:10000,party:[
-  {id:'m1',equip:{weapon:{uid:1,id:'sword'}}}, {id:'m2',equip:{weapon:{uid:2,id:'sword'}}}],
+  {id:'m1',name:'m1',lv:20,equip:{weapon:{uid:1,id:'sword'}}}, {id:'m2',name:'m2',lv:20,equip:{weapon:{uid:2,id:'sword'}}}],
   storage:{gear:[{uid:3,id:'axe'},{uid:4,id:'sword'}],materials:{[material]:100,[alt]:100}},
   magicStoneV1:emptyMagicStoneState()});
 const context=(star=12,knownRaces=new Set(['dragon']))=>({
@@ -109,15 +109,17 @@ test('main progression: entries, seen main nodes, no hidden/sub/pending/locked r
   assert.equal(magicStoneProgressStar(data,game),1);
   game.worldJourney.seen.push('b');assert.equal(magicStoneProgressStar(data,game),5);
   game.worldJourney.stones.push('s2');assert.equal(magicStoneProgressStar(data,game),9);
-  for(let i=1;i<=12;i++)assert.equal(magicStoneCapacity(i),i<5?2:i<9?3:4);
+  assert.equal(magicStoneCapacity(120),5);
 });
-test('all items x progress stars x weapon groups: rank, group and unlock boundaries',()=>{
-  const races=new Set(master.effects.filter(e=>e.exclusive==='race').map(e=>e.target));
-  for(const item of magicStoneCatalog.listItems())for(let star=1;star<=12;star++)for(const group of [...Object.keys(master.group_map),null]){
-    const valid=item.unlockStar<=star&&item.cost<=magicStoneCapacity(star)&&(item.group==='all'||item.group===group);
-    const loadout=[{uid:'ms:1',itemId:item.itemId,slotIndex:0}];
-    if(valid)assert.equal(validateMagicStoneLoadout(loadout,{star,group,knownRaces:races}).used,item.cost);
-    else assert.throws(()=>validateMagicStoneLoadout(loadout,{star,group,knownRaces:races}));
+test('all items x personal level boundary x weapon groups, irrespective of progression or race knowledge',()=>{
+  const levels=[1,19,20,39,40,79,80,119,120];
+  assert.deepEqual(levels.map(magicStoneCapacity),[1,1,2,2,3,3,4,4,5]);
+  assert.deepEqual(levels.map(nextMagicStoneCapacityLevel),[20,20,40,40,80,80,120,120,null]);
+  for(const item of magicStoneCatalog.listItems())for(const level of levels)for(const group of [...Object.keys(master.group_map),null]){
+    const valid=item.cost<=magicStoneCapacity(level)&&(item.group==='all'||item.group===group);
+    const loadout=[{uid:'ms:1',itemId:item.itemId,slotIndex:4}];
+    if(valid)assert.equal(validateMagicStoneLoadout(loadout,{level,group}).used,item.cost);
+    else assert.throws(()=>validateMagicStoneLoadout(loadout,{level,group}));
   }
 });
 test('craft quote, fixture recipes, alt option, currency, no mixed recipes, positive safe quantity, no auto-equip',()=>{
@@ -135,7 +137,7 @@ test('craft quote, fixture recipes, alt option, currency, no mixed recipes, posi
   assert.throws(()=>quoteMagicStoneCraft(g,ctx,{itemId:fire,recipeIndex:2,qty:1}));
   const poor={...g,gold:499},low=structuredClone(g);low.storage.materials[material]=1;low.storage.materials[alt]=100;
   for(const x of [poor,low])assert.throws(()=>planMagicStoneCommand(x,ctx,cmd(x,'craft',{itemId:fire,recipeIndex:0,qty:1})),/足りません/);
-  assert.throws(()=>craft(g,dragon,1,context(12,new Set())),/未解禁/);
+  assert.doesNotThrow(()=>craft(g,dragon,1,context(1,new Set())));
 });
 test('uid ownership, duplicate effect/rank/exclusivity, slot/cap, rank and group, free transfer',()=>{
   let g=craft(baseGame(),fire,2);g=craft(g,ice);g=craft(g,mp);g=craft(g,heal);
@@ -155,7 +157,9 @@ test('uid ownership, duplicate effect/rank/exclusivity, slot/cap, rank and group
   assert.equal(g.magicStoneV1.instances[0].ownerMemberId,null);
   assert.equal(magicStoneInventoryView(g).rows.find(r=>r.itemId===fire).loose,2);
   const high=craft(baseGame(),id('blade','elem_fire','high'));
-  assert.throws(()=>equip(high,'ms:1','m1',0,context(8)),/解禁/);
+  assert.throws(()=>equip(high,'ms:1','m1',0,context(8)),/容量/);
+  high.party[0].lv=40;
+  assert.equal(equip(high,'ms:1','m1',4,context(1)).magicStoneV1.instances[0].slotIndex,4);
   const other=structuredClone(g);other.party[0].equip.weapon={uid:3,id:'axe'};
   assert.throws(()=>equip(other,'ms:1'),/グループ/);
 });
@@ -256,25 +260,71 @@ test('retired lure keeps an old expedition readable and returns to town as an un
   assert.equal(expeditionMagicStoneSnapshot(resumed.game).members[0].stones.length,1);
 });
 
-test('★3 fear already worn survives expedition, returns intact in town and unlocks again at ★4',()=>{
-  const g=baseGame();
-  g.magicStoneV1.nextUid=3;
+test('old fear timing no longer detaches or gates the same owned stone',()=>{
+  let g=baseGame();
+  g.magicStoneV1.nextUid=2;
   const itemId='gem_blade_proc_fear_low';
-  g.magicStoneV1.instances=[
-    {uid:'ms:1',itemId,ownerMemberId:'m1',slotIndex:0},
-    {uid:'ms:2',itemId:fire,ownerMemberId:'m2',slotIndex:0}
-  ];
+  g.magicStoneV1.instances=[{uid:'ms:1',itemId,ownerMemberId:'m1',slotIndex:0}];
   const snap=expeditionMagicStoneSnapshot(g);
-  const rows=magicStoneBattleLoadouts(g,snap,{star:3,groupFor:()=>'blade'});
-  assert.equal(rows?.length,2);
-  assert.equal(rows[0].stones[0].itemId,itemId);
-  assert.equal(magicStoneBattleLoadouts(g,snap,{star:2,groupFor:()=>'blade'}),null);
-  const unlocked=structuredClone(g);
-  returnEarlyFear(unlocked,4);
-  assert.deepEqual(unlocked,g);
-  returnEarlyFear(g,3);
-  assert.deepEqual(g.magicStoneV1.instances[0],{uid:'ms:1',itemId,ownerMemberId:null,slotIndex:null});
-  assert.equal(g.magicStoneV1.instances[1].ownerMemberId,'m2');
-  assert.throws(()=>equip(g,'ms:1','m1',0,context(3)),/解禁/);
-  assert.equal(equip(g,'ms:1','m1',0,context(4)).magicStoneV1.instances[0].ownerMemberId,'m1');
+  for(const star of [1,3,4,12]){
+    assert.equal(magicStoneBattleLoadouts(g,snap,{star,groupFor:()=>'blade'})?.length,1);
+  }
+  g=planMagicStoneCommand(g,context(1),cmd(g,'unequip',{uid:'ms:1'})).nextGame;
+  assert.equal(equip(g,'ms:1','m1',4,context(1)).magicStoneV1.instances[0].ownerMemberId,'m1');
+});
+
+test('personal capacity fifth slot, progression-independent rank/race, distinct member levels and transfer',()=>{
+  let g=baseGame();g.party[0].lv=120;g.party[1].lv=19;
+  const items=['gem_all_atk_normal_low','gem_all_atk_crit_low','gem_all_phys_slash_low','gem_all_support_mp_low','gem_all_support_heal_low'];
+  g.magicStoneV1.nextUid=items.length+1;
+  g.magicStoneV1.instances=items.map((itemId,i)=>({uid:'ms:'+(i+1),itemId,ownerMemberId:null,slotIndex:null}));
+  assert.throws(()=>equip(g,'ms:1','m1',5,context(12)),/枠/);
+  for(let i=0;i<5;i++)g=equip(g,'ms:'+(i+1),'m1',i,context(1,new Set()));
+  assert.equal(g.magicStoneV1.instances.filter(s=>s.ownerMemberId==='m1').length,5);
+  g=planMagicStoneCommand(g,context(1,new Set()),cmd(g,'transfer',{uid:'ms:1',from:'m1',to:'m2',slotIndex:4})).nextGame;
+  assert.equal(g.magicStoneV1.instances[0].ownerMemberId,'m2');
+  const before=structuredClone(g);
+  assert.throws(()=>planMagicStoneCommand(g,context(1),cmd(g,'transfer',{uid:'ms:2',from:'m1',to:'m2',slotIndex:0})),/容量/);
+  assert.deepEqual(g,before);
+  g.party[1].lv=20;
+  assert.equal(planMagicStoneCommand(g,context(1),cmd(g,'transfer',{uid:'ms:2',from:'m1',to:'m2',slotIndex:0})).nextGame.magicStoneV1.instances[1].ownerMemberId,'m2');
+
+  const loadout=(items)=>items.map((itemId,i)=>({uid:'ms:'+(i+1),itemId,slotIndex:i}));
+  const high='gem_blade_race_divine_beast_high',mid='gem_all_support_mp_mid',otherHigh='gem_all_support_heal_high';
+  assert.throws(()=>validateMagicStoneLoadout(loadout([high]),{level:39,group:'blade'}),/容量/);
+  assert.equal(validateMagicStoneLoadout(loadout([high]),{level:40,group:'blade'}).used,3);
+  assert.equal(validateMagicStoneLoadout(loadout([mid,'gem_all_support_heal_mid']),{level:80,group:'blade'}).used,4);
+  assert.equal(validateMagicStoneLoadout(loadout([high,mid]),{level:120,group:'blade'}).used,5);
+  assert.throws(()=>validateMagicStoneLoadout(loadout([high,otherHigh]),{level:120,group:'blade'}),/容量/);
+});
+
+test('existing over-capacity town save is retained exactly; departure blocks until manually repaired',()=>{
+  const g=baseGame();g.party[0].lv=19;
+  g.magicStoneV1.nextUid=3;g.magicStoneV1.instances=[{uid:'ms:1',itemId:fire,ownerMemberId:'m1',slotIndex:0},{uid:'ms:2',itemId:mp,ownerMemberId:'m1',slotIndex:1}];
+  const mem=new MemoryStorage(),session=reopen(mem);
+  assert.ok(session.startNew(g));const before=structuredClone(session.game),raw=mem.getItem(SAVE_KEY);
+  assert.throws(()=>session.enterDungeon({dungeonId:'site'},()=>{}),/m1.*魔石容量.*2\/1/);
+  assert.equal(session.run,null);assert.deepEqual(session.game,before);assert.equal(mem.getItem(SAVE_KEY),raw);
+  const re=reopen(mem);assert.deepEqual(re.game.magicStoneV1,before.magicStoneV1);
+  // The command applies the repair explicitly; no UID or count is lost.
+  re.transactTown(game=>Object.assign(game,planMagicStoneCommand(game,context(),cmd(game,'unequip',{uid:'ms:2'})).nextGame),MAGIC_STONE_TOWN_TX);
+  assert.equal(re.game.magicStoneV1.instances[1].ownerMemberId,null);assert.equal(re.game.magicStoneV1.instances.length,2);
+  re.enterDungeon({dungeonId:'site'},()=>{});assert.equal(re.run.expeditionStoneSnapshot.capacityRules,'personal-level-v1');
+});
+
+test('legacy already-departed over-capacity snapshot remains playable; later Lv changes do not change identity',()=>{
+  const g=baseGame();g.magicStoneV1.nextUid=3;
+  g.magicStoneV1.instances=[{uid:'ms:1',itemId:fire,ownerMemberId:'m1',slotIndex:0},{uid:'ms:2',itemId:mp,ownerMemberId:'m1',slotIndex:1}];
+  const mem=new MemoryStorage(),session=reopen(mem);assert.ok(session.startNew(g));
+  session.enterDungeon({dungeonId:'site'},()=>{});
+  const old=JSON.parse(mem.getItem(SAVE_KEY));
+  delete old.run.expeditionStoneSnapshot.capacityRules;old.run.snapshot.party[0].lv=19;old.game.party[0].lv=19;
+  mem.setItem(SAVE_KEY,JSON.stringify(old));
+  const resumed=reopen(mem);assert.equal(resumed.loadStatus,'ok');
+  assert.equal(magicStoneBattleLoadouts(resumed.game,resumed.run.expeditionStoneSnapshot,{groupFor:()=>'blade'})?.length,1);
+  resumed.game.party[0].lv=20;
+  assert.equal(magicStoneBattleLoadouts(resumed.game,resumed.run.expeditionStoneSnapshot,{groupFor:()=>'blade'})?.length,1);
+  resumed.wipe();
+  assert.equal(resumed.game.magicStoneV1.instances.length,2);
+  assert.equal(resumed.game.magicStoneV1.instances[1].ownerMemberId,'m1');
 });

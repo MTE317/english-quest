@@ -251,7 +251,7 @@ export function rollStrongEnemyGear(data,game,enemy,rng,generation=0,armorGenera
  * 1回の戦闘に勝ったときの報酬
  * @returns { gold, materials: [{id,count}], gear: [gear] }
  */
-export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dropBonus = 0, route = null, affixGeneration = game.affixRulesGeneration ?? 0, ruleSnapshot = game, equipmentRng = null } = {}) {
+export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dropBonus = 0, route = null, affixGeneration = game.affixRulesGeneration ?? 0, ruleSnapshot = game, equipmentRng = null, magicRng = rng } = {}) {
   const fixed=fixedEquipmentRun(ruleSnapshot);
   if(fixed){assertFixedParty(data,game,ruleSnapshot);if(typeof equipmentRng!=='function'||equipmentRng===rng)throw Error('装備専用の乱数が必要です。');}
   else if(fixedEquipmentRun(game))throw Error('固定装備の遠征スナップショットがありません。');
@@ -321,7 +321,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
         types:fixed&&ruleSnapshot.fixedEquipmentDropSite?.revision===2?data.monsters.get(e.monsterId)?.types:undefined,
       }));
       const rare=special?{id:special.monsterId,reward:special.rare.reward}:null;
-      for(const [id,count] of Object.entries(materialAActive(data)?rollBattleMaterialA(dungeonId,star,defeated,rng,{rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed}):rollBattleStones(dungeonId,star,defeated,rng,rare)))mats[id]=(mats[id]??0)+count;
+      for(const [id,count] of Object.entries(materialAActive(data)?rollBattleMaterialA(dungeonId,star,defeated,rng,{rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed,magicRng}):rollBattleStones(dungeonId,star,defeated,rng,rare)))mats[id]=(mats[id]??0)+count;
     }else if(ranked){
       const ids=rollRarityCrystals(ruleSnapshot,enemies.map(e=>dropRefreshRole(data,e)),rng);
       if(v4)for(const [id,count] of Object.entries(convertStarLuckDrops(star,ids)))mats[id]=(mats[id]??0)+count;

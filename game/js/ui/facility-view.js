@@ -1,6 +1,6 @@
 import { isAffixV4Gear } from '../affix-design-v4.js';
 import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
-import { materialIcon } from './item-icons.js?v=material-detail-1';
+import { materialIcon } from './item-icons.js?v=magic-stone-b6-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=equipment-ui2-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
@@ -10,7 +10,7 @@ import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-re
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=equipment-ui2-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, SLOTS, SLOT_LABEL } from '../character.js?v=perf-step8-1';
-import { itemShopView } from './town-shops.js?v=equipment-names-1';
+import { itemShopView } from './town-shops.js?v=equipment-names-magic-1';
 import { enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, dismantleRewardLines, bulkDismantleText } from '../workshop.js?v=perf-step8-1';
 import { effectDisplay, effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=perf-step8-1';

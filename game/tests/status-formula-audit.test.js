@@ -43,7 +43,7 @@ function attack(f,skill=null,correct=true){
   assert.equal(resolvePending(data,f.g,f.b,correct).blocked,undefined);
 }
 
-test('phase B/C: 285 status stones × 12 stars validate rank/unlock; all affinity, immunity and boss control boundaries',()=>{
+test('phase B/C: 285 status stones × 12 levels validate personal capacity; all affinity, immunity and boss control boundaries',()=>{
   const proc=magicStoneCatalog.listItems().filter(s=>s.exclusive==='proc');
   assert.equal(proc.length,285);
   const control=new Set(['sleep','freeze','stun','paralysis','petrify','confusion','charm']);
@@ -51,9 +51,10 @@ test('phase B/C: 285 status stones × 12 stars validate rank/unlock; all affinit
   for(const item of proc){
     const inst={uid:'ms:1',itemId:item.itemId,slotIndex:0};
     for(let star=1;star<=12;star++){
-      if(star<item.unlockStar)
-        assert.throws(()=>validateMagicStoneLoadout([inst],{star,group:item.group}),/解禁/);
-      else assert.equal(validateMagicStoneLoadout([inst],{star,group:item.group}).used,item.cost);
+      const level=star*10;
+      if(level < (item.cost===1?1:item.cost===2?20:40))
+        assert.throws(()=>validateMagicStoneLoadout([inst],{level,group:item.group}),/容量/);
+      else assert.equal(validateMagicStoneLoadout([inst],{level,group:item.group}).used,item.cost);
       for(const [tier,mul] of Object.entries(STATUS_TIERS))for(const boss of [false,true])for(const blocked of [false,true]){
         const id=item.target,isControl=control.has(id),enemy={boss,statusAffinity:{[id]:tier},
           statusHits:{[id]:blocked?1:0},controlGuardUntil:blocked?2:0};
