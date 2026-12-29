@@ -1,5 +1,6 @@
+import { compareResistances, resistancePanel } from './gear-resistances.js';
 import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
-import { fixedDisplayName } from './fixed-gear-card.js';
+import { fixedDisplayName } from './fixed-gear-card.js?v=gear-rates-1';
 import { isFixedEquipmentGear } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { weaponStarFactor, armorStarFactor } from '../early-encounter-balance.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -9,7 +10,7 @@ import { equipmentStatChanges, rarityOf, rarityLabel } from '../equipment-picker
 
 const deltaText = row => {
   const delta = Math.round((row.to - row.from) * 100) / 100;
-  return (delta > 0 ? '+' : '') + delta + (row.unit === '%' ? 'pt' : '');
+  return (delta > 0 ? '+' : '') + delta + row.unit;
 };
 const tone = row => row.to > row.from ? 'gain' : 'loss';
 
@@ -31,7 +32,7 @@ function gearName(data, gear) {
   return def.name + (gear.enh ? ' +' + gear.enh : '') + '（★' + def.star + '・' + rarityLabel(data, rarityOf(gear)) + '）';
 }
 
-function summaryContent(data, before, after, enabled, blocked, targetStar) {
+function summaryContent(data, before, after, enabled, blocked, targetStar, game) {
   const star = (member, slot) => member.equip[slot] ? gearDef(data, member.equip[slot]).star : 1;
   const factors = member => ({
     weapon: weaponStarFactor(targetStar, star(member, 'weapon')),
@@ -58,6 +59,8 @@ function summaryContent(data, before, after, enabled, blocked, targetStar) {
       el('strong', {}, '使えなくなる技能'), el('ul', {}, blocked.map(name => el('li', {}, name)))) : null,
     el('h3', {}, 'ステータスの変化'),
     statsTable(rows),
+    game && before.equipmentSchema==='fixed-equipment-v1' ?
+      resistancePanel(compareResistances(data,game,before,after)) : null,
     afterWeight ? el('p', { class: afterWeight.ok ? 'recommendation-weight' : 'equipment-warning' },
       el('strong', {}, '装備重量'), '：' + weightLabel(beforeWeight) + ' → ' + weightLabel(afterWeight)) : null,
     enabled.length ? el('p', { class: 'gain small' }, '使えるようになる技能：' + enabled.join('、')) : null,
@@ -75,7 +78,7 @@ function summaryContent(data, before, after, enabled, blocked, targetStar) {
 }
 
 /** おまかせ装備の候補を確認し、確定できた場合のみ結果に切り替える。 */
-export function openRecommendedEquipmentDialog({ data, before, after, enabled = [], blocked = [], source, focusAfter, onApply, onApplied, targetStar = null }) {
+export function openRecommendedEquipmentDialog({ data, game, before, after, enabled = [], blocked = [], source, focusAfter, onApply, onApplied, targetStar = null }) {
   const scroll = { x: window.scrollX, y: window.scrollY };
   const oldOverflow = document.documentElement.style.overflow;
   let restored = false;
@@ -92,7 +95,7 @@ export function openRecommendedEquipmentDialog({ data, before, after, enabled = 
   const heading = el('h2', { id: 'recommendation-result-title' }, onApply ? 'おまかせ装備の確認' : 'おまかせ装備の結果');
   const error = el('p', { class: 'error small', role: 'alert' });
   const body = el('div', { class: 'equipment-dialog-body recommendation-body' },
-    summaryContent(data, before, after, enabled, blocked, targetStar), error);
+    summaryContent(data, before, after, enabled, blocked, targetStar, game), error);
   const closeButton = el('button', { type: 'button', onclick: close }, onApply ? 'キャンセル' : '閉じる');
   const applyButton = onApply ? el('button', { type: 'button', class: 'primary', onclick: () => {
     applyButton.setAttribute('disabled', '');
@@ -105,7 +108,7 @@ export function openRecommendedEquipmentDialog({ data, before, after, enabled = 
       return;
     }
     heading.textContent = 'おまかせ装備の結果';
-    render(body, summaryContent(data, before, actual, enabled, blocked, targetStar));
+    render(body, summaryContent(data, before, actual, enabled, blocked, targetStar, game));
     body.scrollTop = 0;
     closeButton.textContent = '閉じる';
     render(actions, closeButton);

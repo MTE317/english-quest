@@ -100,7 +100,7 @@ test('候補確認・キャンセル・保存失敗・適用結果・スクロ�
     assert.match(dialog.textContent, /対象★3/);
     assert.match(dialog.textContent, /直接攻撃補正/);
     assert.match(dialog.textContent, /最大HP100124\+24/);
-    assert.match(dialog.textContent, /7\.5%9\.2%\+1\.7pt/);
+    assert.match(dialog.textContent, /7\.5%9\.2%\+1\.7%/);
     assert.match(dialog.textContent, /DEF1512-3/);
     assert.ok(all(dialog).some(node => node.textContent === '-3' && node.className === 'loss'));
     assert.ok(all(dialog).some(node => node.textContent === '+24' && node.className === 'gain'));

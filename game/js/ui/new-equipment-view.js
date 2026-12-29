@@ -1,12 +1,13 @@
+import { resistancePanel } from './gear-resistances.js';
 import { magicMaterialLabel,revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
-import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment } from './fixed-equipment-bridge.js';
+import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemoval } from './fixed-equipment-bridge.js?v=gear-rates-1';
 import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js';
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
 import { magicStoneContext } from '../magic-stone-town.js';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
-import { fixedDisplayName } from './fixed-gear-card.js';
-import { gearTile } from './fixed-gear-dialog.js';
+import { fixedDisplayName } from './fixed-gear-card.js?v=gear-rates-1';
+import { gearTile } from './fixed-gear-dialog.js?v=gear-rates-1';
 const button=(label,onclick,disabled=false)=>el('button',{type:'button',onclick,disabled},label);
 const matchesGear=(g,query='')=>g.name.includes(query)||fixedDisplayName(g.name).includes(query)||g.typeLabel.includes(query);
 const quality=g=>fixedDisplayName(g.name)+' +'+g.quality+'（★'+g.star+'）';
@@ -19,15 +20,17 @@ function listPage(root,rows,state,drawRow,grid=false){
   return [note(rows.length+'件'),out,!grid||pages>1 ? el('div',{class:grid?'fg-pages':null},button('前へ',()=>{state.page--;root();},state.page===0),' '+(state.page+1)+' / '+pages+' ',button('次へ',()=>{state.page++;root();},state.page+1>=pages)) : null];
 }
 const gearPage=(draw,rows,state,drawRow)=>listPage(draw,rows,state,drawRow,true);
-function comparisonTable(rows) {
+function comparisonTable({rows,resistances},title='装備後の変化') {
   if (!rows.length) return null;
-  const changed = rows.filter(r => r.delta);
+  const changed = rows.filter(r => r.delta || r.limit);
+  const unchanged = rows.filter(r => !r.delta && !r.limit);
   const table = items => el('div', {class:'fg-scroll'}, el('table', {class:'fg-compare'},
     el('thead', {}, el('tr', {}, ['能力','現在','変更後','差'].map(v=>el('th',{},v)))),
     el('tbody', {}, items.map(r=>el('tr',{},el('th',{scope:'row'},r.label),el('td',{},r.from),
-      el('td',{},r.to),el('td',{class:r.tone},r.delta))))));
-  return [el('h4',{},'装備後の変化'), changed.length ? table(changed) : note('数値の変化はありません。'),
-    changed.length < rows.length && el('details',{},el('summary',{},'変化しない能力も見る'),table(rows.filter(r=>!r.delta)))];
+      el('td',{class:r.tone},r.to,r.limit && el('small',{class:'fg-limit'},r.limit)),el('td',{class:r.tone},r.delta))))));
+  return [el('h4',{},title), changed.length ? table(changed) : note('基本能力の変化はありません。'),
+    resistancePanel(resistances),
+    unchanged.length > 0 && el('details',{},el('summary',{},'変化しない能力を見る'),table(unchanged))];
 }
 const pendingSessions=new WeakSet();
 export async function confirmStoneOperation(session,data,type,fields,describe,refresh,onError=error=>alert(error.message)){
@@ -55,7 +58,8 @@ export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUneq
       return {
         extra:[
           compare.reason && el('p',{class:'error'},compare.reason),
-          comparisonTable(compare.rows),
+          slot==='offhand' && g.slot==='weapon' && note('サブ武器の速度・命中率・会心率の補正は加算されません。'),
+          comparisonTable(compare),
           ...compare.gearReturns.map(r=>note('取り外す装備：'+quality(r))),
           ...compare.stoneReturns.map(r=>note('返却する魔石：'+r.name)),
         ],
@@ -64,6 +68,7 @@ export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUneq
     }});
     render(root,el('h3',{},'装備変更'),
       current ? [note('装備中'),gearTile(data,current,{current:true,inspect:()=>({
+        extra:comparisonTable(previewRemoval(data,game,member.id,slot),'外した場合の変化'),
         action:{label:'装備を外す',disabled:readOnly,run:onUnequip},
       })})] : note('未装備'),
       row('検索',el('input',{type:'search',value:state.query??'',onchange:e=>{state.query=e.target.value;state.page=0;draw();}})),

@@ -1,7 +1,7 @@
-import { fixedGearView } from '../ui/fixed-equipment-bridge.js';
-import { fixedGearDetails, fixedDisplayName } from '../ui/fixed-gear-card.js';
+import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=gear-rates-1';
+import { fixedGearDetails, fixedDisplayName } from '../ui/fixed-gear-card.js?v=gear-rates-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js?v=gear-popup-1';
+import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js?v=gear-rates-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { journeyTargetStar } from '../destination-star.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
@@ -11,7 +11,7 @@ import { learningView } from '../ui/skill-learning-view.js?v=perf-step8-1';
 import { learningState } from '../skill-learning.js?v=perf-step8-1';
 import { openSkillDetails } from '../ui/skill-details.js?v=perf-step8-1';
 import { loadoutView } from '../ui/skill-loadout-view.js?v=perf-step8-1';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=perf-step8-1';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=gear-rates-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=perf-step8-1';
@@ -423,7 +423,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
           return;
         }
         const blocked = changedSkills.filter(({ reason }) => reason).map(({ skill, reason }) => `${skill.name}（${reason}）`);
-        openRecommendedEquipmentDialog({ data, before, after: candidate, enabled, blocked, source, focusAfter, targetStar,
+        openRecommendedEquipmentDialog({ data, game:session.game, before, after: candidate, enabled, blocked, source, focusAfter, targetStar,
           onApply: () => {
             updateParty(game => {
               game.party[index] = candidate;

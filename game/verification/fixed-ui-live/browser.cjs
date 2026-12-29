@@ -133,14 +133,50 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   assert.equal(await page.locator('.victory-loot-detail').count(),0);
   const drops=page.locator('.fg-loot button');
   assert.ok(await drops.evaluateAll(list=>list[0].offsetTop===list[1].offsetTop));
-  for(const [i,icon,label] of [[0,'fan','無属性'],[1,'accessory','最大MP'],[2,'light-head','物理防御'],[3,'cloak','弱点']]){
+  for(const [i,icon,label] of [[0,'fan','無属性'],[1,'accessory','最大MP'],[2,'light-head','物理防御'],[3,'cloak','光ダメージ']]){
     await drops.nth(i).click();
     await checkDialog();
     assert.equal(await detail.locator('[data-item-icon]').getAttribute('data-item-icon'),icon);
     assert.ok((await detail.innerText()).includes(label));
+    assert.doesNotMatch(await detail.innerText(),/\dpt/);
     assert.ok(await detail.locator('.item-pixel-icon').evaluate(el=>getComputedStyle(el).backgroundImage.includes('item-icons.png')&&el.clientWidth===32));
     await closeDetail();
     await overflow();
+  }
+  // Real candidate dialogs with a separate, unsaved party. Check visible changes,
+  // unchanged rows and the same-symbol change from +2 to +20 on small screens.
+  for (const [slot,id] of [['cloak','cloak_fire_s2'],['accessory1','acc_status_venom_s2']]) {
+    await page.evaluate(async ({slot,id})=>{
+      const {loadGameData}=await import('./js/gamedata.js?v=perf-step8-1');
+      const {createNewGame,defaultPartySpecs}=await import('./js/game-state.js?v=perf-step8-1');
+      const {makeFixedEquipmentGear}=await import('./js/fixed-equipment.js');
+      const {fixedPicker}=await import('./js/ui/new-equipment-view.js');
+      const data=await loadGameData({includeFixedEquipmentCatalog:true});
+      const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
+      const member=game.party[0];
+      member.lv=120;
+      member.equip.cloak=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,'cloak_travel_s1',0);
+      game.storage.gear=[makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,id,0)];
+      document.querySelector('#view').replaceChildren(fixedPicker({data,game,member,slot,state:{},readOnly:true}));
+    },{slot,id});
+    await inventory.first().click();
+    await checkDialog();
+    const panel=detail.locator('.fg-resistances');
+    const shown=await panel.innerText();
+    if(slot==='cloak'){
+      assert.match(shown,/◎ 2%軽減/);
+      assert.match(shown,/◎ 20%軽減/);
+      assert.match(shown,/▲ 8%増加/);
+    }else{
+      assert.match(shown,/毒/);
+      assert.match(shown,/◎/);
+    }
+    assert.doesNotMatch(await detail.innerText(),/\dpt/);
+    assert.ok(await detail.getByRole('button',{name:'装備する'}).isDisabled());
+    assert.ok(await panel.locator('details:not([open])').count());
+    await panel.locator('summary').click();
+    assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await closeDetail();
   }
   assert.deepEqual(errors,[]);
   console.log('fixed live '+width+'px '+(seed.hasRecipe?'craft':'fixture stone')+' equip/unequip, protected disposal and reload OK');

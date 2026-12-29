@@ -41,13 +41,18 @@ test('全装備の品質別詳細は装備枠と同じアイコンを使い、�
       assert.ok(key,model.id);
       assert.deepEqual(icons(panel),[key],model.id);
       seen.add(key);
-      assert.doesNotMatch(panel.textContent,/undefined|NaN|none|[a-z]{3,}|[12]手/);
+      assert.doesNotMatch(panel.textContent,/undefined|NaN|none|[a-z]{3,}|[12]手|pt/);
       if(model.fixed.tradeoff)assert.ok(!panel.textContent.includes(model.fixed.tradeoff));
       for(const value of Object.values(model.qualityBase[q]))assert.ok(panel.textContent.includes(String(value)));
     }
   }
   assert.equal(seen.size,36);
-  assert.match(details(gear('cloak_null_s8')).textContent,/属性耐性無属性 \+22pt弱点光 -12pt/);
+  assert.match(details(gear('cloak_null_s8')).textContent,/無属性ダメージ22%軽減光ダメージ12%増加/);
+  assert.match(details(gear('cloak_fire_s2')).textContent,/炎ダメージ20%軽減氷ダメージ8%増加/);
+  assert.match(details(gear('acc_status_venom_s2')).textContent,/毒・猛毒の付与率30%軽減/);
+  assert.match(details(gear('weapon_katana_1h_s1')).textContent,/会心率\+5%/);
+  assert.match(details(gear('weapon_bow_2h_s1')).textContent,/命中率\+6%/);
+  assert.match(details(gear('small_shield_s1')).textContent,/回避率\+2%/);
   assert.match(details(gear('acc_special_fury_s4')).textContent,/ダメージ \+6%.*受けるダメージ \+10%/);
 
   const fan=gear('weapon_fan_1h_s1'), charm=gear('acc_stat_mp_s1',0,2);
