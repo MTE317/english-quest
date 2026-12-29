@@ -16,16 +16,17 @@ import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=perf-step8-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=material-detail-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=perf-step8-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=equipment-ui4-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=town-step5-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=perf-step8-1';
-import { lootCatalogView } from '../ui/loot-catalog-view.js?v=perf-step8-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=equipment-ui4-1';
+import { lootCatalogView } from '../ui/loot-catalog-view.js?v=equipment-ui4-1';
 import { claimHabitatReward } from '../guild-habitat-rewards.js?v=perf-step8-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';
 import { portraitIcon } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=perf-step8-1';
-import { enchantCatalogView } from '../ui/enchant-catalog-view.js?v=perf-step8-1';
+import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=equipment-ui4-1';
+import { materialCatalogView } from '../ui/material-catalog-view.js';
+import { enchantCatalogView } from '../ui/enchant-catalog-view.js?v=equipment-ui4-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=step9-debug-cleanup-1';
 import { recoverTownParty } from '../town-recovery.js?v=perf-step8-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
@@ -47,6 +48,7 @@ const monsterCatalogSelection = {};
 const equipmentCatalogSelection = {};
 const enchantCatalogSelection = {};
 const lootCatalogSelection = {};
+const materialCatalogSelection = {};
 const habitatSelection = {};
 
 const pageParams = new URLSearchParams(window.location.search);
@@ -154,7 +156,7 @@ function guild() {
   };
   const content = {
     catalog: () => catalog(id=>{
-      if(id){habitatSelection.dungeon=id;habitatSelection.region=String(data.worldRoutes.nodes.find(node=>node.id===id)?.region??1);}
+      if(id){habitatSelection.query='';habitatSelection.purchaseStatus='';habitatSelection.dungeon=id;habitatSelection.region=String(data.worldRoutes.nodes.find(node=>node.id===id)?.region??1);}
       select('habitat');
     }), achievements,
     habitat: () => guildHabitatView(data, session.game, undefined, habitatSelection,
@@ -284,6 +286,7 @@ function catalog(onHabitat) {
     ['monsters', 'モンスター図鑑'],
     ['items', '装備図鑑'],
     ['enchant','エンチャント図鑑'],
+    ['materials','素材図鑑'],
     ['loot','戦利品図鑑'],
   ];
   if(!tabs.some(([key])=>key===catalogTab))catalogTab=tabs[0][0];
@@ -295,6 +298,7 @@ function catalog(onHabitat) {
     render(content, id === 'monsters'
       ? monsterCatalogView(data, session.game, monsterCatalogSelection)
       : id === 'enchant' ? enchantCatalogView(data, session.game, enchantCatalogSelection, onHabitat)
+      : id === 'materials' ? materialCatalogView(data,session.game,materialCatalogSelection,onHabitat)
       : id === 'loot' ? lootCatalogView(data, session.game, lootCatalogSelection, onHabitat)
       : equipmentCatalogView(data, session.game, equipmentCatalogSelection));
   }

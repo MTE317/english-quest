@@ -1,0 +1,1309 @@
+{
+  "version": "equipment-quality-a2-design-proposal",
+  "models": [
+    {
+      "id": "weapon_axe_1h_s1",
+      "name": "斧（1手）",
+      "category": "武器",
+      "slot": "weapon",
+      "series": "weapon_axe_1h",
+      "star": 1,
+      "required_lv_reference": 1,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": null,
+      "source_v3_id": "axe_t2",
+      "v3_base": {
+        "weapon": 49
+      },
+      "base": {
+        "weapon": 49
+      },
+      "quality_base": [
+        {
+          "weapon": 49
+        },
+        {
+          "weapon": 59
+        },
+        {
+          "weapon": 69
+        },
+        {
+          "weapon": 80
+        }
+      ],
+      "quality_scaled_stats": [
+        "weapon"
+      ],
+      "fixed": {
+        "type": "axe",
+        "hands": 1,
+        "weight": 4,
+        "spd_pct": -10,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 1,
+        "dex_ref": 0,
+        "mag_ref": 0,
+        "native_element": "slash",
+        "dual_eligible": true
+      },
+      "quality_rule": {
+        "reference": "next_virtual_star",
+        "reference_star": 2,
+        "reference_base": {
+          "weapon": 83
+        },
+        "raw_gap": {
+          "weapon": 34
+        },
+        "budget": {
+          "weapon": 34
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": 2,
+        "actual_next_base": {
+          "weapon": 83
+        },
+        "quality3_limit": {
+          "weapon": 83
+        }
+      },
+      "v3_quality_base": null
+    },
+    {
+      "id": "weapon_axe_1h_s6",
+      "name": "斧（1手）",
+      "category": "武器",
+      "slot": "weapon",
+      "series": "weapon_axe_1h",
+      "star": 6,
+      "required_lv_reference": 50,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": null,
+      "source_v3_id": "axe_t12",
+      "v3_base": {
+        "weapon": 321
+      },
+      "base": {
+        "weapon": 321
+      },
+      "quality_base": [
+        {
+          "weapon": 321
+        },
+        {
+          "weapon": 352
+        },
+        {
+          "weapon": 382
+        },
+        {
+          "weapon": 413
+        }
+      ],
+      "quality_scaled_stats": [
+        "weapon"
+      ],
+      "fixed": {
+        "type": "axe",
+        "hands": 1,
+        "weight": 4,
+        "spd_pct": -10,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 1,
+        "dex_ref": 0,
+        "mag_ref": 0,
+        "native_element": "slash",
+        "dual_eligible": true
+      },
+      "quality_rule": {
+        "reference": "next_virtual_star",
+        "reference_star": 7,
+        "reference_base": {
+          "weapon": 423
+        },
+        "raw_gap": {
+          "weapon": 102
+        },
+        "budget": {
+          "weapon": 102
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": 7,
+        "actual_next_base": {
+          "weapon": 423
+        },
+        "quality3_limit": {
+          "weapon": 423
+        }
+      },
+      "v3_quality_base": null
+    },
+    {
+      "id": "weapon_axe_1h_s12",
+      "name": "斧（1手）",
+      "category": "武器",
+      "slot": "weapon",
+      "series": "weapon_axe_1h",
+      "star": 12,
+      "required_lv_reference": 110,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": null,
+      "source_v3_id": "axe_t24",
+      "v3_base": {
+        "weapon": 1374
+      },
+      "base": {
+        "weapon": 1374
+      },
+      "quality_base": [
+        {
+          "weapon": 1374
+        },
+        {
+          "weapon": 1451
+        },
+        {
+          "weapon": 1529
+        },
+        {
+          "weapon": 1606
+        }
+      ],
+      "quality_scaled_stats": [
+        "weapon"
+      ],
+      "fixed": {
+        "type": "axe",
+        "hands": 1,
+        "weight": 4,
+        "spd_pct": -10,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 1,
+        "dex_ref": 0,
+        "mag_ref": 0,
+        "native_element": "slash",
+        "dual_eligible": true
+      },
+      "quality_rule": {
+        "reference": "previous_virtual_star",
+        "reference_star": 11,
+        "reference_base": {
+          "weapon": 1116
+        },
+        "raw_gap": {
+          "weapon": 258
+        },
+        "budget": {
+          "weapon": 258
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": null,
+        "actual_next_base": null,
+        "quality3_limit": {
+          "weapon": 1632
+        }
+      },
+      "v3_quality_base": null
+    },
+    {
+      "id": "heavy_arm_s1",
+      "name": "旅人・板金腕甲",
+      "category": "防具",
+      "slot": "arm",
+      "series": "heavy_arm",
+      "star": 1,
+      "required_lv_reference": 1,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵・強敵",
+      "source_v3_id": "heavy_arm_s1",
+      "v3_base": {
+        "def": 10,
+        "res": 4
+      },
+      "base": {
+        "def": 10,
+        "res": 4
+      },
+      "quality_base": [
+        {
+          "def": 10,
+          "res": 4
+        },
+        {
+          "def": 12,
+          "res": 5
+        },
+        {
+          "def": 14,
+          "res": 6
+        },
+        {
+          "def": 16,
+          "res": 7
+        }
+      ],
+      "quality_scaled_stats": [
+        "def",
+        "res"
+      ],
+      "fixed": {
+        "group": "heavy",
+        "kind": "standard",
+        "weight": 4,
+        "spd_pct": -5.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {},
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "軽装はRES/機動性、重装はDEF、中装は均衡。HP・MPなし"
+      },
+      "quality_rule": {
+        "reference": "next_virtual_star",
+        "reference_star": 2,
+        "reference_base": {
+          "def": 17,
+          "res": 7
+        },
+        "raw_gap": {
+          "def": 7,
+          "res": 3
+        },
+        "budget": {
+          "def": 7,
+          "res": 3
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": 2,
+        "actual_next_base": {
+          "def": 17,
+          "res": 7
+        },
+        "quality3_limit": {
+          "def": 17,
+          "res": 7
+        }
+      },
+      "v3_quality_base": [
+        {
+          "def": 10,
+          "res": 4
+        },
+        {
+          "def": 12,
+          "res": 5
+        },
+        {
+          "def": 14,
+          "res": 6
+        },
+        {
+          "def": 16,
+          "res": 7
+        }
+      ]
+    },
+    {
+      "id": "heavy_arm_s6",
+      "name": "黒鋼・板金腕甲",
+      "category": "防具",
+      "slot": "arm",
+      "series": "heavy_arm",
+      "star": 6,
+      "required_lv_reference": 50,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵・強敵",
+      "source_v3_id": "heavy_arm_s6",
+      "v3_base": {
+        "def": 49,
+        "res": 19
+      },
+      "base": {
+        "def": 49,
+        "res": 19
+      },
+      "quality_base": [
+        {
+          "def": 49,
+          "res": 19
+        },
+        {
+          "def": 52,
+          "res": 20
+        },
+        {
+          "def": 55,
+          "res": 21
+        },
+        {
+          "def": 58,
+          "res": 22
+        }
+      ],
+      "quality_scaled_stats": [
+        "def",
+        "res"
+      ],
+      "fixed": {
+        "group": "heavy",
+        "kind": "standard",
+        "weight": 4,
+        "spd_pct": -5.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {},
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "軽装はRES/機動性、重装はDEF、中装は均衡。HP・MPなし"
+      },
+      "quality_rule": {
+        "reference": "next_virtual_star",
+        "reference_star": 7,
+        "reference_base": {
+          "def": 59,
+          "res": 22
+        },
+        "raw_gap": {
+          "def": 10,
+          "res": 3
+        },
+        "budget": {
+          "def": 10,
+          "res": 3
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": 7,
+        "actual_next_base": {
+          "def": 59,
+          "res": 22
+        },
+        "quality3_limit": {
+          "def": 59,
+          "res": 22
+        }
+      },
+      "v3_quality_base": [
+        {
+          "def": 49,
+          "res": 19
+        },
+        {
+          "def": 52,
+          "res": 20
+        },
+        {
+          "def": 55,
+          "res": 21
+        },
+        {
+          "def": 58,
+          "res": 22
+        }
+      ]
+    },
+    {
+      "id": "heavy_arm_s12",
+      "name": "永劫・板金腕甲",
+      "category": "防具",
+      "slot": "arm",
+      "series": "heavy_arm",
+      "star": 12,
+      "required_lv_reference": 110,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵・強敵",
+      "source_v3_id": "heavy_arm_s12",
+      "v3_base": {
+        "def": 116,
+        "res": 44
+      },
+      "base": {
+        "def": 116,
+        "res": 44
+      },
+      "quality_base": [
+        {
+          "def": 116,
+          "res": 44
+        },
+        {
+          "def": 120,
+          "res": 45
+        },
+        {
+          "def": 124,
+          "res": 46
+        },
+        {
+          "def": 128,
+          "res": 48
+        }
+      ],
+      "quality_scaled_stats": [
+        "def",
+        "res"
+      ],
+      "fixed": {
+        "group": "heavy",
+        "kind": "standard",
+        "weight": 4,
+        "spd_pct": -5.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {},
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "軽装はRES/機動性、重装はDEF、中装は均衡。HP・MPなし"
+      },
+      "quality_rule": {
+        "reference": "previous_virtual_star",
+        "reference_star": 11,
+        "reference_base": {
+          "def": 103,
+          "res": 40
+        },
+        "raw_gap": {
+          "def": 13,
+          "res": 4
+        },
+        "budget": {
+          "def": 13,
+          "res": 4
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": null,
+        "actual_next_base": null,
+        "quality3_limit": {
+          "def": 129,
+          "res": 48
+        }
+      },
+      "v3_quality_base": [
+        {
+          "def": 116,
+          "res": 44
+        },
+        {
+          "def": 120,
+          "res": 45
+        },
+        {
+          "def": 124,
+          "res": 46
+        },
+        {
+          "def": 128,
+          "res": 48
+        }
+      ]
+    },
+    {
+      "id": "great_shield_s1",
+      "name": "旅人・大盾",
+      "category": "盾",
+      "slot": "shield",
+      "series": "great_shield",
+      "star": 1,
+      "required_lv_reference": 1,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵・強敵",
+      "source_v3_id": "great_shield_s1",
+      "v3_base": {
+        "def": 14,
+        "res": 4
+      },
+      "base": {
+        "def": 14,
+        "res": 4
+      },
+      "quality_base": [
+        {
+          "def": 14,
+          "res": 4
+        },
+        {
+          "def": 17,
+          "res": 4
+        },
+        {
+          "def": 20,
+          "res": 4
+        },
+        {
+          "def": 23,
+          "res": 4
+        }
+      ],
+      "quality_scaled_stats": [
+        "def",
+        "res"
+      ],
+      "fixed": {
+        "group": "great_shield",
+        "kind": "standard",
+        "weight": 5,
+        "spd_pct": -10.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {},
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "大盾はDEFに優れるが重量・速度、標準盾はRES、小盾は機動性"
+      },
+      "quality_rule": {
+        "reference": "next_virtual_star",
+        "reference_star": 2,
+        "reference_base": {
+          "def": 24,
+          "res": 4
+        },
+        "raw_gap": {
+          "def": 10,
+          "res": 0
+        },
+        "budget": {
+          "def": 10,
+          "res": 0
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": 2,
+        "actual_next_base": {
+          "def": 24,
+          "res": 4
+        },
+        "quality3_limit": {
+          "def": 24,
+          "res": 4
+        }
+      },
+      "v3_quality_base": [
+        {
+          "def": 14,
+          "res": 4
+        },
+        {
+          "def": 17,
+          "res": 4
+        },
+        {
+          "def": 20,
+          "res": 4
+        },
+        {
+          "def": 23,
+          "res": 4
+        }
+      ]
+    },
+    {
+      "id": "great_shield_s6",
+      "name": "黒鋼・大盾",
+      "category": "盾",
+      "slot": "shield",
+      "series": "great_shield",
+      "star": 6,
+      "required_lv_reference": 50,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵・強敵",
+      "source_v3_id": "great_shield_s6",
+      "v3_base": {
+        "def": 74,
+        "res": 10
+      },
+      "base": {
+        "def": 74,
+        "res": 10
+      },
+      "quality_base": [
+        {
+          "def": 74,
+          "res": 10
+        },
+        {
+          "def": 78,
+          "res": 11
+        },
+        {
+          "def": 82,
+          "res": 11
+        },
+        {
+          "def": 86,
+          "res": 12
+        }
+      ],
+      "quality_scaled_stats": [
+        "def",
+        "res"
+      ],
+      "fixed": {
+        "group": "great_shield",
+        "kind": "standard",
+        "weight": 5,
+        "spd_pct": -10.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {},
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "大盾はDEFに優れるが重量・速度、標準盾はRES、小盾は機動性"
+      },
+      "quality_rule": {
+        "reference": "next_virtual_star",
+        "reference_star": 7,
+        "reference_base": {
+          "def": 87,
+          "res": 12
+        },
+        "raw_gap": {
+          "def": 13,
+          "res": 2
+        },
+        "budget": {
+          "def": 13,
+          "res": 2
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": 7,
+        "actual_next_base": {
+          "def": 87,
+          "res": 12
+        },
+        "quality3_limit": {
+          "def": 87,
+          "res": 12
+        }
+      },
+      "v3_quality_base": [
+        {
+          "def": 74,
+          "res": 10
+        },
+        {
+          "def": 78,
+          "res": 11
+        },
+        {
+          "def": 82,
+          "res": 11
+        },
+        {
+          "def": 86,
+          "res": 12
+        }
+      ]
+    },
+    {
+      "id": "great_shield_s12",
+      "name": "永劫・大盾",
+      "category": "盾",
+      "slot": "shield",
+      "series": "great_shield",
+      "star": 12,
+      "required_lv_reference": 110,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵・強敵",
+      "source_v3_id": "great_shield_s12",
+      "v3_base": {
+        "def": 172,
+        "res": 23
+      },
+      "base": {
+        "def": 172,
+        "res": 23
+      },
+      "quality_base": [
+        {
+          "def": 172,
+          "res": 23
+        },
+        {
+          "def": 178,
+          "res": 24
+        },
+        {
+          "def": 183,
+          "res": 24
+        },
+        {
+          "def": 189,
+          "res": 25
+        }
+      ],
+      "quality_scaled_stats": [
+        "def",
+        "res"
+      ],
+      "fixed": {
+        "group": "great_shield",
+        "kind": "standard",
+        "weight": 5,
+        "spd_pct": -10.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {},
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "大盾はDEFに優れるが重量・速度、標準盾はRES、小盾は機動性"
+      },
+      "quality_rule": {
+        "reference": "previous_virtual_star",
+        "reference_star": 11,
+        "reference_base": {
+          "def": 153,
+          "res": 21
+        },
+        "raw_gap": {
+          "def": 19,
+          "res": 2
+        },
+        "budget": {
+          "def": 19,
+          "res": 2
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": null,
+        "actual_next_base": null,
+        "quality3_limit": {
+          "def": 191,
+          "res": 25
+        }
+      },
+      "v3_quality_base": [
+        {
+          "def": 172,
+          "res": 23
+        },
+        {
+          "def": 178,
+          "res": 24
+        },
+        {
+          "def": 183,
+          "res": 24
+        },
+        {
+          "def": 189,
+          "res": 25
+        }
+      ]
+    },
+    {
+      "id": "cloak_travel_s1",
+      "name": "旅人・旅守のマント",
+      "category": "マント",
+      "slot": "cloak",
+      "series": "cloak_travel",
+      "star": 1,
+      "required_lv_reference": 1,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵",
+      "source_v3_id": "cloak_travel_s1",
+      "v3_base": {
+        "res": 7
+      },
+      "base": {
+        "res": 6
+      },
+      "quality_base": [
+        {
+          "res": 6
+        },
+        {
+          "res": 7
+        },
+        {
+          "res": 8
+        },
+        {
+          "res": 9
+        }
+      ],
+      "quality_scaled_stats": [
+        "res"
+      ],
+      "fixed": {
+        "group": "cloak",
+        "kind": "cloak_balanced",
+        "weight": 0,
+        "spd_pct": 0.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {
+          "slash": 2,
+          "pierce": 2,
+          "blunt": 2,
+          "fire": 2,
+          "ice": 2,
+          "wind": 2,
+          "earth": 2,
+          "thunder": 2,
+          "water": 2,
+          "light": 2,
+          "dark": 2
+        },
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "11属性の小耐性。高耐性や状態対策に弱い"
+      },
+      "quality_rule": {
+        "reference": "next_virtual_star",
+        "reference_star": 2,
+        "reference_base": {
+          "res": 9
+        },
+        "raw_gap": {
+          "res": 3
+        },
+        "budget": {
+          "res": 3
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": 2,
+        "actual_next_base": {
+          "res": 9
+        },
+        "quality3_limit": {
+          "res": 9
+        }
+      },
+      "v3_quality_base": [
+        {
+          "res": 7
+        },
+        {
+          "res": 8
+        },
+        {
+          "res": 8
+        },
+        {
+          "res": 9
+        }
+      ]
+    },
+    {
+      "id": "cloak_blunt_s6",
+      "name": "黒鋼・打撃護のマント",
+      "category": "マント",
+      "slot": "cloak",
+      "series": "cloak_blunt",
+      "star": 6,
+      "required_lv_reference": 50,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵・強敵",
+      "source_v3_id": "cloak_blunt_s6",
+      "v3_base": {
+        "res": 17
+      },
+      "base": {
+        "res": 17
+      },
+      "quality_base": [
+        {
+          "res": 17
+        },
+        {
+          "res": 18
+        },
+        {
+          "res": 19
+        },
+        {
+          "res": 20
+        }
+      ],
+      "quality_scaled_stats": [
+        "res"
+      ],
+      "fixed": {
+        "group": "cloak",
+        "kind": "cloak_single",
+        "weight": 0,
+        "spd_pct": 0.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {
+          "blunt": 30,
+          "pierce": -15
+        },
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "単一属性に大きな耐性を得る代わりに異属性に弱く、RESも低め"
+      },
+      "quality_rule": {
+        "reference": "next_virtual_star",
+        "reference_star": 7,
+        "reference_base": {
+          "res": 19
+        },
+        "raw_gap": {
+          "res": 2
+        },
+        "budget": {
+          "res": 3
+        },
+        "minimum_integer_budget": true,
+        "actual_next_star": 8,
+        "actual_next_base": {
+          "res": 21
+        },
+        "quality3_limit": {
+          "res": 20
+        }
+      },
+      "v3_quality_base": [
+        {
+          "res": 17
+        },
+        {
+          "res": 18
+        },
+        {
+          "res": 18
+        },
+        {
+          "res": 19
+        }
+      ]
+    },
+    {
+      "id": "cloak_astral_s12",
+      "name": "永劫・四極の外套",
+      "category": "マント",
+      "slot": "cloak",
+      "series": "cloak_astral",
+      "star": 12,
+      "required_lv_reference": 110,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵・強敵",
+      "source_v3_id": "cloak_astral_s12",
+      "v3_base": {
+        "res": 33
+      },
+      "base": {
+        "res": 33
+      },
+      "quality_base": [
+        {
+          "res": 33
+        },
+        {
+          "res": 34
+        },
+        {
+          "res": 35
+        },
+        {
+          "res": 36
+        }
+      ],
+      "quality_scaled_stats": [
+        "res"
+      ],
+      "fixed": {
+        "group": "cloak",
+        "kind": "cloak_multi",
+        "weight": 0,
+        "spd_pct": 0.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {
+          "fire": 20,
+          "ice": 20,
+          "light": 20,
+          "dark": 20
+        },
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "4属性に強いが単一耐性型より1属性あたり低い。対象外の耐性なし"
+      },
+      "quality_rule": {
+        "reference": "previous_virtual_star",
+        "reference_star": 11,
+        "reference_base": {
+          "res": 30
+        },
+        "raw_gap": {
+          "res": 3
+        },
+        "budget": {
+          "res": 3
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": null,
+        "actual_next_base": null,
+        "quality3_limit": {
+          "res": 36
+        }
+      },
+      "v3_quality_base": [
+        {
+          "res": 33
+        },
+        {
+          "res": 34
+        },
+        {
+          "res": 35
+        },
+        {
+          "res": 36
+        }
+      ]
+    },
+    {
+      "id": "acc_stat_dex_s1",
+      "name": "旅人・技巧の腕輪",
+      "category": "アクセサリー",
+      "slot": "accessory",
+      "series": "acc_stat_dex",
+      "star": 1,
+      "required_lv_reference": 1,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵",
+      "source_v3_id": "acc_stat_dex_s1",
+      "v3_base": {
+        "dex": 7
+      },
+      "base": {
+        "dex": 7
+      },
+      "quality_base": [
+        {
+          "dex": 7
+        },
+        {
+          "dex": 8
+        },
+        {
+          "dex": 9
+        },
+        {
+          "dex": 11
+        }
+      ],
+      "quality_scaled_stats": [
+        "dex"
+      ],
+      "fixed": {
+        "group": "accessory",
+        "kind": "acc_stat",
+        "weight": 0,
+        "spd_pct": 0.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {},
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "能力1種に集中、耐性・特殊効果なし"
+      },
+      "quality_rule": {
+        "reference": "next_virtual_star",
+        "reference_star": 2,
+        "reference_base": {
+          "dex": 11
+        },
+        "raw_gap": {
+          "dex": 4
+        },
+        "budget": {
+          "dex": 4
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": 2,
+        "actual_next_base": {
+          "dex": 11
+        },
+        "quality3_limit": {
+          "dex": 11
+        }
+      },
+      "v3_quality_base": [
+        {
+          "dex": 7
+        },
+        {
+          "dex": 8
+        },
+        {
+          "dex": 9
+        },
+        {
+          "dex": 11
+        }
+      ]
+    },
+    {
+      "id": "acc_res_blade_s6",
+      "name": "黒鋼・刃除けの宝珠",
+      "category": "アクセサリー",
+      "slot": "accessory",
+      "series": "acc_res_blade",
+      "star": 6,
+      "required_lv_reference": 50,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵・強敵",
+      "source_v3_id": "acc_res_blade_s6",
+      "v3_base": {
+        "hp": 46
+      },
+      "base": {
+        "hp": 46
+      },
+      "quality_base": [
+        {
+          "hp": 46
+        },
+        {
+          "hp": 49
+        },
+        {
+          "hp": 51
+        },
+        {
+          "hp": 54
+        }
+      ],
+      "quality_scaled_stats": [
+        "hp"
+      ],
+      "fixed": {
+        "group": "accessory",
+        "kind": "acc_res",
+        "weight": 0,
+        "spd_pct": 0.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {
+          "slash": 14,
+          "pierce": 14
+        },
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "2属性を守る。HPは生命の首飾りより大幅に低い"
+      },
+      "quality_rule": {
+        "reference": "next_virtual_star",
+        "reference_star": 7,
+        "reference_base": {
+          "hp": 55
+        },
+        "raw_gap": {
+          "hp": 9
+        },
+        "budget": {
+          "hp": 9
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": 8,
+        "actual_next_base": {
+          "hp": 67
+        },
+        "quality3_limit": {
+          "hp": 55
+        }
+      },
+      "v3_quality_base": [
+        {
+          "hp": 46
+        },
+        {
+          "hp": 49
+        },
+        {
+          "hp": 51
+        },
+        {
+          "hp": 54
+        }
+      ]
+    },
+    {
+      "id": "acc_res_blade_s12",
+      "name": "永劫・刃除けの宝珠",
+      "category": "アクセサリー",
+      "slot": "accessory",
+      "series": "acc_res_blade",
+      "star": 12,
+      "required_lv_reference": 110,
+      "drop_scope": "same_star_common_pool_proposal",
+      "v3_legacy_drop_candidate": "通常敵・強敵",
+      "source_v3_id": "acc_res_blade_s12",
+      "v3_base": {
+        "hp": 128
+      },
+      "base": {
+        "hp": 128
+      },
+      "quality_base": [
+        {
+          "hp": 128
+        },
+        {
+          "hp": 133
+        },
+        {
+          "hp": 138
+        },
+        {
+          "hp": 143
+        }
+      ],
+      "quality_scaled_stats": [
+        "hp"
+      ],
+      "fixed": {
+        "group": "accessory",
+        "kind": "acc_res",
+        "weight": 0,
+        "spd_pct": 0.0,
+        "eva_pp": 0.0,
+        "element_resist_pp": {
+          "slash": 22,
+          "pierce": 22
+        },
+        "status_resist_pp": {},
+        "stat_penalty_pct": {},
+        "special": {},
+        "tradeoff": "2属性を守る。HPは生命の首飾りより大幅に低い"
+      },
+      "quality_rule": {
+        "reference": "previous_virtual_star",
+        "reference_star": 11,
+        "reference_base": {
+          "hp": 111
+        },
+        "raw_gap": {
+          "hp": 17
+        },
+        "budget": {
+          "hp": 17
+        },
+        "minimum_integer_budget": false,
+        "actual_next_star": null,
+        "actual_next_base": null,
+        "quality3_limit": {
+          "hp": 145
+        }
+      },
+      "v3_quality_base": [
+        {
+          "hp": 128
+        },
+        {
+          "hp": 133
+        },
+        {
+          "hp": 138
+        },
+        {
+          "hp": 143
+        }
+      ]
+    }
+  ]
+}

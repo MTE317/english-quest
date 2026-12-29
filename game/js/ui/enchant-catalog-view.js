@@ -1,8 +1,9 @@
+import { catalogNameMatches,catalogSearch } from './catalog-search.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { ENCHANT_CATALOG_SLOTS, ENCHANT_CATALOG_THEMES, enchantCatalogRows, enchantCatalogRanges,
   enchantCatalogNotes, enchantCatalogMaterials, enchantCatalogSites } from '../enchant-catalog.js?v=perf-step8-1';
 import { materialIcon } from './item-icons.js?v=material-detail-1';
-import { lootCatalogRows } from './loot-catalog-view.js?v=perf-step8-1';
+import { lootCatalogRows } from './loot-catalog-view.js?v=equipment-ui4-1';
 
 const note = text=>el('p',{class:'small muted catalog-note'},text);
 const section = (title,...children)=>el('section',{class:'catalog-section'},el('h3',{},title),children);
@@ -48,7 +49,7 @@ export function enchantCatalogView(data, game, state, onHabitat) {
     for(const button of tabs.children)button.setAttribute('aria-pressed',String(button.getAttribute('data-theme')===state.theme));
     render(familyControl,choice('系統',state.family,[{value:'all',label:'すべて'},...families.map(([value,label])=>({value,label}))],
       value=>{state.family=value;state.selected=null;draw('family');}));
-    const visible=themed.filter(row=>state.family==='all'||row.family===state.family);
+    const visible=themed.filter(row=>(state.family==='all'||row.family===state.family)&&catalogNameMatches(row.label,state.query));
     count.textContent=visible.length+' / '+rows.length+' 種類';
     const entry=visible.find(row=>row.id===state.selected)??visible[0];
     render(list,visible.map(row=>el('button',{type:'button',class:'enchant-catalog-item','data-enchant':row.id,
@@ -63,6 +64,6 @@ export function enchantCatalogView(data, game, state, onHabitat) {
     onclick:()=>{state.theme=theme.id;state.family='all';state.selected=null;draw();}},
     theme.label,el('small',{},rows.filter(row=>row.theme===theme.id).length+'種類')));
   draw();
-  return el('section',{class:'gear-catalog enchant-catalog','aria-label':'エンチャント図鑑'},tabs,familyControl,count,
+  return el('section',{class:'gear-catalog enchant-catalog','aria-label':'エンチャント図鑑'},tabs,catalogSearch('エンチャント図鑑の名前検索',state,()=>{state.selected=null;draw();}),familyControl,count,
     el('div',{class:'enchant-catalog-layout'},list,detail));
 }

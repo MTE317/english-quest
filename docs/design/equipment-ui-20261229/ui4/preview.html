@@ -1,0 +1,12 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Quest UI-4 ギルド図鑑</title>
+<link rel="stylesheet" href="../../../../game/css/style.css"><link rel="stylesheet" href="../../../../game/css/pixel-ui.css"><link rel="stylesheet" href="../../../../game/css/shop.css"><link rel="stylesheet" href="preview.css"></head>
+<body class="quest-ui" data-page="town"><main class="app"><h1>ギルド図鑑</h1>
+<p class="small muted">設計試作。冒険記録は確認用の例で、本体・セーブには反映しません。</p>
+<nav aria-label="図鑑" class="ui4-tabs"><button data-tab="equipment">装備</button><button data-tab="magic">魔石</button><button data-tab="materials">素材</button><button data-tab="enemy">モンスター</button><button data-tab="site">ダンジョン</button></nav>
+<label><input type="checkbox" id="full"> 設計全開示（ネタバレあり）</label>
+<details><summary>設計JSONの読み込み</summary><label>A2 装備品質 <input id="equipment-file" type="file" accept=".json,application/json"></label><label>B 固有素材 <input id="material-file" type="file" accept=".json,application/json"></label></details>
+<p id="status" role="status"></p>
+<div class="ui4-filters"><label>名前検索 <input id="query" type="search"></label><label id="category-label">分類 <select id="category"></select></label><label id="group-label">武器系統 <select id="group"></select></label><label id="rank-label">★・等級 <select id="rank"></select></label></div>
+<p id="count" aria-live="polite"></p><div id="paging"></div><div class="ui4-layout"><section aria-label="図鑑一覧" id="list"></section><section aria-label="図鑑詳細" id="detail"></section></div>
+<a href="../ui3/preview.html">工房・道具屋UIへ</a></main><script type="module" src="preview.mjs"></script></body></html>

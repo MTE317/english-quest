@@ -1,0 +1,77 @@
+import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
+import { catalogNameMatches,catalogSearch } from './catalog-search.js';
+import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
+import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
+import { catalogMonster,monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
+import { catalogSites } from '../monster-catalog-details.js?v=perf-step8-1';
+import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=perf-step8-1';
+import { materialIcon } from './item-icons.js?v=material-detail-1';
+import { guildHabitatOffers } from '../guild-habitat.js?v=town-step5-1';
+
+const kindName={common:'通常素材',rare:'希少素材',season_rare:'希少素材',boss:'ボス素材',rarity_crystal:'魔晶石',essence:'エッセンス',material:'素材'};
+const materialKind=def=>kindName[def.kind]??'その他の素材';
+// The existing acquisition history and already unlocked bestiary drop rows are
+// the only disclosure boundaries. Never enumerate undiscovered master names.
+export function materialCatalogRows(data,game) {
+  const owned=game.storage?.materials??{}, known=game.discoveredMaterials??{}, rows=new Map();
+  const ensure=id=>{
+    const def=data.materials.get(id); if(!def)return null;
+    if(!rows.has(id))rows.set(id,{id,name:def.name,kind:materialKind(def),rank:Number(def.rank)||0,owned:owned[id]??0,
+      collected:known[id]===true||(owned[id]??0)>0,def,sources:[]});
+    return rows.get(id);
+  };
+  for(const id of new Set([...Object.keys(known).filter(id=>known[id]===true),...Object.keys(owned).filter(id=>owned[id]>0)]))ensure(id);
+  for(const id of new Set(game.catalog?.monsters??[])) {
+    const monster=catalogMonster(data,id);
+    if(!monster||monster.isRare||monster.arenaOnly||!monsterUnlocks(monster,game.catalog?.defeats?.[id]??0).drops)continue;
+    for(const site of catalogSites(data,game,monster)) {
+      const drops=dropRefreshMonsterInfo(data,game,monster,site.id)?.rewards?.find(r=>r.star===site.star)?.materials??[];
+      for(const drop of drops) {
+        const row=ensure(drop.id);if(!row)continue;
+        if(!row.sources.some(s=>s.siteId===site.id&&s.monsterId===id))row.sources.push({siteId:site.id,siteName:site.name,star:site.star,monsterId:id,monsterName:monster.name});
+      }
+    }
+  }
+  return [...rows.values()].sort((a,b)=>Number(b.collected)-Number(a.collected)||a.rank-b.rank||a.name.localeCompare(b.name,'ja'));
+}
+export function filterMaterialCatalog(rows,state={}) {
+  return rows.filter(row=>catalogNameMatches(row.name,state.query)&&(!state.rank||String(row.rank)===String(state.rank))
+    &&(!state.kind||row.kind===state.kind)&&(!state.collectedOnly||row.collected));
+}
+export function materialCatalogView(data,game,state,onHabitat) {
+  const rows=materialCatalogRows(data,game);
+  const roots=new Set(guildHabitatOffers(data,game).map(o=>o.id));
+  const ranks=[...new Set(rows.map(r=>r.rank).filter(n=>n>0))].sort((a,b)=>a-b);
+  const kinds=[...new Set(rows.map(r=>r.kind))].sort((a,b)=>a.localeCompare(b,'ja'));
+  if(!ranks.includes(Number(state.rank)))state.rank='';
+  if(!kinds.includes(state.kind))state.kind='';
+  const list=el('div',{class:'shop-grid',role:'group','aria-label':'素材一覧'}), detail=el('section',{class:'shop-detail','aria-label':'素材の詳細'}),
+    pages=el('div'),count=el('p',{class:'small muted','aria-live':'polite'});
+  const filter=(key,value)=>{state[key]=value;state.page=0;draw();};
+  const choice=(label,key,opts)=>el('label',{},label,el('select',{'aria-label':label,onchange:e=>filter(key,e.target.value)},
+    [['','すべて'],...opts].map(([value,name])=>el('option',{value,selected:value===(state[key]??'')},name))));
+  function draw(){
+    const matched=filterMaterialCatalog(rows,state),page=storagePage(matched,state.page??0);state.page=page.page;
+    const selected=page.entries.find(row=>row.id===state.selected)??page.entries[0];
+    state.selected=selected?.id??null;
+    count.textContent='判明 '+rows.length+'種 ／ 入手済み '+rows.filter(r=>r.collected).length+'種 ／ 該当 '+matched.length+'種';
+    render(pages,catalogPagination(page,'素材図鑑のページ',n=>{state.page=n;draw();}));
+    render(list,page.entries.map(row=>el('button',{type:'button',class:'shop-slot','aria-pressed':String(row===selected),onclick:()=>{state.selected=row.id;draw();}},
+      materialIcon(row.def,row.id),el('span',{class:'shop-slot-name'},row.name),el('small',{},row.collected?'所持 '+row.owned:'未入手'))));
+    if(!selected){render(detail,el('p',{class:'muted'},rows.length?'条件に合う素材がありません。':'素材を入手するか、モンスター図鑑のドロップ情報を解放すると表示されます。'));return;}
+    render(detail,el('header',{},materialIcon(selected.def,selected.id),el('h2',{},selected.name)),
+      el('p',{class:'small muted'},[selected.rank?'★'+selected.rank:'',selected.kind,selected.collected?'入手済み':'入手先判明'].filter(Boolean).join(' ／ ')),
+      el('p',{},'所持 '+selected.owned+'個'),el('h3',{},'判明した敵・入手先'),
+      selected.sources.length?el('ul',{class:'catalog-action-list'},selected.sources.map(source=>el('li',{},
+        el('strong',{},source.monsterName),onHabitat&&roots.has(source.siteId)?
+          el('button',{type:'button',class:'ghost',onclick:()=>onHabitat(source.siteId)},'★'+source.star+' '+source.siteName):el('span',{},'★'+source.star+' '+source.siteName)))):
+        el('p',{class:'small muted'},'図鑑から確認できる敵ドロップはありません。'));
+  }
+  const controls=el('div',{class:'catalog-filters material-catalog-filters'},
+    ranks.length?choice('素材の★','rank',ranks.map(n=>[String(n),'★'+n])):null,
+    kinds.length?choice('素材の種類','kind',kinds.map(k=>[k,k])):null,
+    el('label',{},el('input',{type:'checkbox',checked:state.collectedOnly,onchange:e=>filter('collectedOnly',e.target.checked)}),'入手済みのみ'));
+  draw();
+  return el('section',{class:'gear-catalog material-catalog','aria-label':'素材図鑑'},
+    catalogSearch('素材図鑑の名前検索',state,()=>{state.page=0;draw();}),controls,count,pages,el('div',{class:'shop-layout'},list,detail));
+}
