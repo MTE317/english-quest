@@ -15,6 +15,8 @@ import { attackProfile, skillMp } from './battle.js?v=perf-step8-1';
 import { design, proficiency } from './f2.js';
 
 const FORMULA = {mode:'split', equipmentElements:'C50'};
+const GEAR_SLOTS=['accessory1','accessory2','arm','body','cloak','head','offhand','weapon'];
+const modelKey=g=>g?g.id+':'+g.quality:'-';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const average=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:0;
 const max=xs=>Math.max(0,...xs);
@@ -93,7 +95,8 @@ function rootPlan(stones,skill,ap,offhand=false) {
 
 function oneAttack(row,stones,profile,mp) {
   const {skill,ap,raw,starFactor,passives,stats,hit,defense,offhand,personal}=row;
-  const {id,root,plan,parts}=rootPlan(personal?stones:[],skill,ap,offhand);
+  const original=row.originalPlan;
+  const {id,root,plan,parts}=personal&&stones.length?rootPlan(stones,skill,ap,offhand):original;
   const status=skillStatus(skill);
   const intrinsicNormal=!skill?passives.map(p=>p.effect?.rules?.normal_hit_status).filter(Boolean):[];
   const statusSet=new Set(profile.statuses);
@@ -106,7 +109,7 @@ function oneAttack(row,stones,profile,mp) {
   const critFactor=1+crit*(critValue-1);
   const baselineCrit=1+crit*(critBase-1);
   let result=0,unstoned=0;
-  const original=rootPlan([],skill,ap,offhand), e=skill?.effect??{};
+  const e=skill?.effect??{};
   const calc=(component,el,share,stone)=> {
     const physical=isPhysicalElement(el);
     const originalPierce=physical?clamp(e.defign??0,0,.9):0;
@@ -193,38 +196,64 @@ export function makeAutoEvaluator(data,game,member,{targetStar,forJobChange=fals
   const actions=baseSkills.filter(s=>s.kind!=='passive');
   const weights=rolePriorities(member.job,actions),[offense,restore,guard,speed,mana,control]=weights;
   const states=new Set((game.party??[]).flatMap(m=>originals(data,m).map(skillStatus)).filter(Boolean));
-  const loads=new Map();
+  const loads=new Map(), handCache=new Map();
   const star=targetStar??Math.ceil(member.lv/10);
   function inspect(m) {
     const load=fixedLoadout(data,m), stats=computeStats(data,m), preview=equipmentAttackPreview(data,m,stats);
-    const wt=fixedBattleWeaponType(data,m.equip?.weapon);
-    const ready=baseSkills.map(s=>effectiveSkill(data,m,s)).filter(s=>!skillEquipmentBlock(data,m,s));
-    const passives=ready.filter(s=>s.kind==='passive');
-    const statuses=new Set([...states,...ready.map(skillStatus).filter(Boolean)]);
-    const mods=memberMods(data,m,k=>fixedResistance(load,k));
+    // Resolved skill levels and shield bonuses, weapon applicability and the
+    // fixed weapon attack profile depend on the hands, not body/accessory gear.
+    // Fixed equipment provides no REGEN/ENDURE affix inputs to memberMods.
+    const handKey=modelKey(m.equip?.weapon)+'/'+modelKey(m.equip?.offhand);
+    let hands=handCache.get(handKey);
+    if(!hands){
+      const wt=fixedBattleWeaponType(data,m.equip?.weapon);
+      const ready=baseSkills.map(s=>effectiveSkill(data,m,s)).filter(s=>!skillEquipmentBlock(data,m,s));
+      const passives=ready.filter(s=>s.kind==='passive');
+      const statuses=new Set([...states,...ready.map(skillStatus).filter(Boolean)]);
+      const mods=memberMods(data,m,k=>fixedResistance(load,k));
+      const actionRows=new Map(ready.filter(s=>attacks.has(s.kind)).map(skill=>{
+        const ap=attackProfile(data,m,{},null,skill,false,()=>1,FORMULA);
+        return [skill.id,{ap,originalPlan:rootPlan([],skill,ap,false)}];
+      }));
+      const normalRows=[false,...(load.rows.offhand?.category==='weapon'?[true]:[])].map(offhand=>{
+        const ap=attackProfile(data,m,{},null,null,offhand,()=>1,FORMULA);
+        return {ap,offhand,originalPlan:rootPlan([],null,ap,offhand)};
+      });
+      hands={wt,ready,passives,statuses,mods,actionRows,normalRows,mpCache:new Map()};
+      if(handCache.size>4096)handCache.clear();
+      handCache.set(handKey,hands);
+    }
+    const {wt,ready,passives,statuses,mods}=hands;
     const baseline=20+6*m.lv, defense=50+4*m.lv;
     const critBase=clamp((data.balance.battle.crit_mult??1.5)+(mods.crit_dmg??0)+(mods.crit_damage??0),1,3);
-    const mpProfiles=new Map(ready.filter(s=>s.kind!=='passive').map(s=>{
-      const mpBase=s.isFinal?0:(s.mp??0)*(1+(data.balance.mp_rules?.skill_mp_per_lv??0)*(m.lv-1));
-      return [s.id,{cost:s.isFinal?0:skillMp(data,m,s),mpBase,mpFloor:Math.ceil(mpBase*.50)}];
-    }));
+    // The field MP cost can read maxMP (the low-MP passive condition). Key by
+    // its exact value as well as current MP; no battle context is supplied.
+    const mpKey=stats.mp+':'+m.mp;
+    let mpProfiles=hands.mpCache.get(mpKey);
+    if(!mpProfiles){
+      mpProfiles=new Map(ready.filter(s=>s.kind!=='passive').map(s=>{
+        const mpBase=s.isFinal?0:(s.mp??0)*(1+(data.balance.mp_rules?.skill_mp_per_lv??0)*(m.lv-1));
+        return [s.id,{cost:s.isFinal?0:skillMp(data,m,s),mpBase,mpFloor:Math.ceil(mpBase*.50)}];
+      }));
+      if(hands.mpCache.size>256)hands.mpCache.clear();
+      hands.mpCache.set(mpKey,mpProfiles);
+    }
     const hit=clamp(.87+load.hit/100+(mods.accuracy??0),.1,1);
     const currentSpecials=load.specials;
     const directFactor=skill=>isFixedPersonalDirect(skill,{voluntary:true,selectedNormal:!skill})?
       1+fixedDirectDamageBonus(currentSpecials,stats.hp,stats.hp)*.75+fixedDirectDamageBonus(currentSpecials,stats.hp*.25,stats.hp)*.25:1;
-    const normal=(offhand=false)=>{
-      const ap=attackProfile(data,m,{},null,null,offhand,()=>1,FORMULA);
-      return {skill:null,ap,raw:(offhand?preview.subNormal:preview.normal)*directFactor(null),
+    const normal=({ap,offhand,originalPlan})=>{
+      return {skill:null,ap,originalPlan,raw:(offhand?preview.subNormal:preview.normal)*directFactor(null),
         starFactor:weaponStarFactor(star,(offhand?load.rows.offhand:load.rows.weapon)?.star??1),passives,stats,hit,defense,critBase,mpBase:0,mpFloor:0,cost:0,offhand,personal:true};
     };
-    const normalRows=[normal(),...(load.rows.offhand?.category==='weapon'?[normal(true)]:[])];
+    const normalRows=hands.normalRows.map(normal);
     const attackRows=[];
     for(const skill of ready.filter(s=>attacks.has(s.kind))) {
-      const ap=attackProfile(data,m,{},null,skill,false,()=>1,FORMULA), e=skill.effect??{};
+      const {ap,originalPlan}=hands.actionRows.get(skill.id), e=skill.effect??{};
       const raw=actionReference(data,m,stats,preview,skill,ap)*(e.m??1)*(e.hits??[1]).reduce((a,b)=>a+b,0)
         *(ap.base==='weapon'?proficiency(design(skill),ap.wt?.name):1)*directFactor(skill);
       const hitSkill=clamp(hit+(e.accuracy??0)+(e.rules?.accuracy??0),.1,1);
-      attackRows.push({skill,ap,raw:raw*(e.tgt==='all'?1.35:1)*(skill.kind==='jump'?.65:1),starFactor:weaponStarFactor(star,load.rows.weapon?.star??1),
+      attackRows.push({skill,ap,originalPlan,raw:raw*(e.tgt==='all'?1.35:1)*(skill.kind==='jump'?.65:1),starFactor:weaponStarFactor(star,load.rows.weapon?.star??1),
         passives,stats,hit:hitSkill,defense,critBase,...mpProfiles.get(skill.id),offhand:false,personal:isFixedPersonalDirect(skill,{voluntary:true})||skill.kind==='jump'});
     }
     const armor=armorStarFactor(star,load.rows.body?.star??1,load.rows.head?.star??1,load.rows.arm?.star??1);
@@ -247,13 +276,17 @@ export function makeAutoEvaluator(data,game,member,{targetStar,forJobChange=fals
     const recovery=clamp((mods.lifesteal??0)+(mods.attack_heal??0)+rules.reduce((a,r)=>a+(r.normal_lifesteal??0)*.5+(r.lifesteal_bonus??0)*.1,0),0,.4);
     const passiveOffense=1+(reaction?.3*stats.evasion*(1+(mods.counter_power??0)):0);
     const fixedScore=guard*(durability+extra)+speed*stats.spd+stats.luk*.08+mana*(stats.mp+pulsedMp*4);
-    return {stats,preview,wt,ready,statuses,baseline,normalRows,attackRows,fixedScore,recovery,passiveOffense,mpProfiles};
+    return {stats,preview,wt,ready,statuses,baseline,normalRows,attackRows,fixedScore,recovery,passiveOffense,mpProfiles,scoreCache:new Map()};
   }
   return (candidate,instances=[])=>{
-    const key=Object.entries(candidate.equip??{}).sort(([a],[b])=>a.localeCompare(b)).map(([slot,g])=>slot+'='+(g?g.uid+':'+g.id+':'+(g.quality??''):'-')).join('|');
+    const key=GEAR_SLOTS.map(slot=>modelKey(candidate.equip?.[slot])).join('|');
     let p=loads.get(key);
     if(!p){p=inspect(candidate);if(loads.size>8192)loads.clear();loads.set(key,p);}
     const stones=eligibleStones(instances,p.wt);
+    // Evaluator depends on accepted item definitions and order, not the stone
+    // instance UID. UID/slot legality and tie breaks remain in the solver.
+    const stoneKey=stones.map(s=>s.itemId).join('|');
+    if(p.scoreCache.has(stoneKey))return p.scoreCache.get(stoneKey);
     const normal=p.normalRows.map(row=>oneAttack(row,stones,p,p.stats.mp));
     const active=p.attackRows.map(row=>oneAttack(row,stones,p,p.stats.mp));
     const n=normal.reduce((a,x)=>a+x.value,0);
@@ -266,7 +299,10 @@ export function makeAutoEvaluator(data,game,member,{targetStar,forJobChange=fals
     const shieldValue=max(nonAttack.map(x=>x.shield));
     const buffValue=max(nonAttack.map(x=>x.buff));
     const other=max(nonAttack.map(x=>x.util));
-    return p.fixedScore+offense*attack*p.passiveOffense+guard*attack*p.recovery*.5
+    const score=p.fixedScore+offense*attack*p.passiveOffense+guard*attack*p.recovery*.5
       +restore*healingValue+guard*shieldValue+control*(p.baseline*.5*utility+other)+buffValue*(restore+control)/2;
+    if(p.scoreCache.size>256)p.scoreCache.clear();
+    p.scoreCache.set(stoneKey,score);
+    return score;
   };
 }

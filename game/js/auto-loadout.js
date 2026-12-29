@@ -165,10 +165,10 @@ export function recommendAutoLoadout(data,game,member,{
     for(const v of ranked){
       const d=stoneDefs.get(v.s.uid),k=d.cost+':'+(d.exclusive??'ordinary');
       const list=buckets.get(k)??[];
-      if(list.length<(wide?8:3))list.push(v.s);
+      if(list.length<(wide?8:2))list.push(v.s);
       buckets.set(k,list);
     }
-    const shortlist=[...new Map([...ranked.slice(0,wide?60:12).map(v=>v.s),...buckets.values()].flat().map(s=>[s.uid,s])).values()];
+    const shortlist=[...new Map([...ranked.slice(0,wide?60:8).map(v=>v.s),...buckets.values()].flat().map(s=>[s.uid,s])).values()];
     let frontier=[baseRow],visited=new Set([baseRow.key]);
     for(let step=0;step<capacity;step++){
       const next=new Map();
@@ -181,7 +181,7 @@ export function recommendAutoLoadout(data,game,member,{
         if(cost>=capacity)continue;
         const a=next.get(cost)??[];a.push(r);next.set(cost,a);
       }
-      frontier=[...next.values()].flatMap(a=>a.sort(scoreOrder).slice(0,wide?16:4));
+      frontier=[...next.values()].flatMap(a=>a.sort(scoreOrder).slice(0,wide?16:3));
       if(!frontier.length)break;
     }
     return winner;
@@ -232,8 +232,21 @@ export function recommendAutoLoadout(data,game,member,{
       const ranked=[...groups.values()].flat().sort((x,y)=>scoreOrder(x.r,y.r));
       // Retain every represented weight for armor/weapon; accessory pool is
       // capped by rank because its weight is zero; include current slots.
-      const bound=slot.startsWith('accessory')?(wide?32:10):slot==='cloak'?(wide?20:6):Infinity;
-      const result=[...new Map([original[slot]??null,base[slot]??null,...ranked.slice(0,bound).map(g=>g.gear)].map(g=>[keyUid(g),g])).values()];
+      let picked=ranked;
+      if(!wide&&(slot==='weapon'||slot==='offhand')){
+        const groups=new Map();
+        for(const v of ranked){
+          const d=v.gear&&defs.get(v.gear.uid);
+          // Preserve weapon groups, hand count and weight options, plus the
+          // strongest general candidates. Offhand preserves the shield types.
+          const k=slot==='weapon'?(d?magicStoneCatalog.weaponGroup(d.kind):'none')+':'+(d?weaponHands(data,d,member.equipmentRulesGeneration):0):
+             String(weight(v.gear))+':'+(d?.slot==='shield'?'shield':'weapon');
+          if(!groups.has(k))groups.set(k,v);
+        }
+        picked=[...new Map([...ranked.slice(0,slot==='weapon'?6:3),...groups.values()].map(v=>[keyUid(v.gear),v])).values()];
+      }
+      const bound=slot.startsWith('accessory')?(wide?32:7):slot==='cloak'?(wide?20:4):Infinity;
+      const result=[...new Map([original[slot]??null,base[slot]??null,...picked.slice(0,bound).map(g=>g.gear)].map(g=>[keyUid(g),g])).values()];
       shortlistCache.set(cacheKey,result);return result;
     };
     const baseStones=best?.stones??originalStones;
@@ -265,7 +278,7 @@ export function recommendAutoLoadout(data,game,member,{
     // A weight-bucket beam over armor preserves a cheaper armor combination
     // even if a single swap cannot fit under the cap. Start from hand screens
     // plus current best and include accessories afterwards.
-    const seeds=[best,...[...handRows.values()].flat()].filter(Boolean).sort(scoreOrder).slice(0,wide?12:4);
+    const seeds=[best,...[...handRows.values()].flat()].filter(Boolean).sort(scoreOrder).slice(0,wide?12:2);
     for(const seed of seeds){
       const armorSlots=['head','body','arm'];
       const options=Object.fromEntries(armorSlots.map(s=>[s,shortlist(s,seed.equip,seed.stones)]));
@@ -278,7 +291,7 @@ export function recommendAutoLoadout(data,game,member,{
           if(equipmentLocks[slot]&&keyUid(gear)!==keyUid(original[slot]))continue;
           const total=Object.values(equip).reduce((v,g)=>v+weight(g),0);if(total>cap)continue;
           const r=row(equip,seed.stones,{validate:false});if(!r)continue;
-          const a=buckets.get(total)??[];a.push(r);a.sort(scoreOrder);if(a.length>(wide?8:2))a.pop();buckets.set(total,a);
+          const a=buckets.get(total)??[];a.push(r);a.sort(scoreOrder);if(a.length>(wide?8:1))a.pop();buckets.set(total,a);
         }
         beam=[...buckets.values()].flat();
       }
@@ -290,7 +303,7 @@ export function recommendAutoLoadout(data,game,member,{
       const initial=best;
       const a=shortlist('accessory1',initial.equip,initial.stones),b=shortlist('accessory2',initial.equip,initial.stones);
       for(const x of a)for(const y of b)consider({...initial.equip,accessory1:x,accessory2:y},initial.stones);
-      for(let pass=0;pass<(wide?5:3);pass++){
+      for(let pass=0;pass<(wide?5:2);pass++){
         const previous=best;
         for(const slot of ['head','body','arm','cloak','accessory1','accessory2']){
           const start=best;
