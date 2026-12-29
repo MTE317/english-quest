@@ -1,3 +1,5 @@
+import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
+import { fixedDisplayName } from './fixed-gear-card.js';
 import { isFixedEquipmentGear } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { weaponStarFactor, armorStarFactor } from '../early-encounter-balance.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -25,7 +27,7 @@ function statsTable(rows) {
 function gearName(data, gear) {
   if (!gear) return '未装備';
   const def = gearDef(data, gear);
-  if(isFixedEquipmentGear(gear))return def.name+' +'+gear.quality+'（★'+def.star+'）';
+  if(isFixedEquipmentGear(gear))return fixedDisplayName(def.name)+' +'+gear.quality+'（★'+def.star+'）';
   return def.name + (gear.enh ? ' +' + gear.enh : '') + '（★' + def.star + '・' + rarityLabel(data, rarityOf(gear)) + '）';
 }
 
@@ -63,9 +65,10 @@ function summaryContent(data, before, after, enabled, blocked, targetStar) {
       el('h3', {}, '変更装備'),
       el('ul', { class: 'recommendation-gear-list' }, changes.map(slot => {
         const from = gearName(data, before.equip[slot]), to = gearName(data, after.equip[slot]);
+        const icon = gear => isFixedEquipmentGear(gear) ? equipmentIcon(gearDef(data,gear),data) : null;
         return el('li', {}, el('strong', {}, SLOT_LABEL[slot]), el('div', {},
-          el('span', { class: 'muted' }, from), el('span', { class: 'recommendation-arrow', 'aria-hidden': 'true' }, '→'),
-          el('span', {}, to + (from === to ? '（別個体）' : ''))));
+          el('span', { class: 'muted' }, icon(before.equip[slot]), from), el('span', { class: 'recommendation-arrow', 'aria-hidden': 'true' }, '→'),
+          el('span', {}, icon(after.equip[slot]), to + (from === to ? '（別個体）' : ''))));
       })),
     ] : null,
   ];

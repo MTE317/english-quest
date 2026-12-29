@@ -1,0 +1,85 @@
+import { el } from '../dom.js?v=step9-debug-cleanup-1';
+import { armorIcon } from './equipment-icons.js?v=material-detail-1';
+import { weaponIcon } from './weapon-icons.js?v=material-detail-1';
+
+const labels = {
+  weapon:'武器威力', spell:'魔法・回復補助', scytheSpell:'鎌の専用魔法補助',
+  hp:'最大HP', mp:'最大MP', str:'筋力', dex:'器用さ', mag:'魔力', mnd:'精神',
+  def:'物理防御', res:'魔法防御', spd:'行動速度', luk:'運',
+};
+const signed = n => (n > 0 ? '+' : '') + Number(n.toFixed(2));
+const span = (cls, ...content) => el('span', { class:cls }, ...content);
+
+export const fixedDisplayName = name => name.replace('（1手）','（片手）').replace('（2手）','（両手）');
+export function fixedGearIcon(g) {
+  return g.slot === 'weapon' ? weaponIcon(g.type, g.fixed.hands) : armorIcon(g.slot, g.type, g.type);
+}
+
+function gearType(g) {
+  if (g.slot === 'weapon') return g.fixed.dual_eligible ? '二刀流対応' : null;
+  return g.category === 'armor' ? g.typeLabel + '・' + g.slotLabel : g.typeLabel;
+}
+
+export function fixedGearHeading(g, { catalog = false, count = 1, compact = false } = {}) {
+  const meta = [gearType(g), '必要Lv ' + g.requiredLevel, '重量 ' + g.fixed.weight];
+  if (g.locked) meta.push('保護中');
+  return span('fg-heading', span('fg-art', fixedGearIcon(g)),
+    span('fg-copy',
+      span('fg-title', span('fg-star', '★' + g.star), el('strong', {}, fixedDisplayName(g.name)),
+        !catalog && span('fg-quality', '品質 +' + g.quality), count > 1 && span('fg-count', '×' + count)),
+      !compact && span('fg-meta', meta.filter(Boolean).map(t => el('span', {}, t)))));
+}
+
+function attribute(data, key) {
+  if (key === 'none') return '無属性';
+  return data.elements.get(key).name;
+}
+
+// Group only equal values. Different weaknesses or resistance amounts stay distinct.
+function resistances(values, name, label) {
+  const groups = new Map();
+  for (const [key, value] of Object.entries(values ?? {})) {
+    if (!value) continue;
+    if (!groups.has(value)) groups.set(value, []);
+    groups.get(value).push(name(key));
+  }
+  return [...groups].map(([value, names]) =>
+    [value < 0 ? '弱点' : label, names.join('・') + ' ' + signed(value) + 'pt', value]);
+}
+
+function traits(data, g) {
+  const f = g.fixed, rows = [];
+  if (f.native_element) {
+    rows.push(['攻撃属性', f.native_element.split('|').map(k => attribute(data,k)).join('・')]);
+    const refs = ['str','dex','mag'].filter(k => f[k + '_ref'] > 0)
+      .map(k => labels[k] + ' ' + Math.round(f[k + '_ref'] * 100) + '%');
+    if (refs.length) rows.push(['威力に影響', refs.join(' ＋ ')]);
+  }
+  for (const [key,n,unit] of [['行動速度',f.spd_pct,'%'],['命中率',f.hit_pp,'pt'],
+    ['会心率',f.crit_pp,'pt'],['回避率',f.eva_pp,'pt']]) {
+    if (n) rows.push([key, signed(n) + unit, n]);
+  }
+  rows.push(...resistances(f.element_resist_pp, k => attribute(data,k), '属性耐性'),
+    ...resistances(f.status_resist_pp, k => k === 'death' ? '即死' : data.statusEffects.get(k).name, '状態耐性'));
+  for (const [key,n] of Object.entries(f.stat_penalty_pct ?? {})) {
+    if (n) rows.push([labels[key], signed(n) + '%', n]);
+  }
+  return rows;
+}
+
+// The catalog shares all traits across qualities. Show only the changing base values four times.
+export function fixedGearDetails(data, g, { heading = true, versions, count } = {}) {
+  const rows = traits(data,g);
+  const stats = Object.keys(g.base);
+  return el('div', { class:'fg-details' },
+    heading && fixedGearHeading(g, { count }),
+    versions ? el('div', { class:'fg-scroll' }, el('table', { class:'fg-versions' },
+      el('thead', {}, el('tr', {}, el('th', {}, '品質'), versions.map(v => el('th', {}, '+' + v.quality)))),
+      el('tbody', {}, stats.map(key => el('tr', {}, el('th', { scope:'row' }, labels[key]),
+        versions.map(v => el('td', {}, v.base[key])))))))
+    : el('dl', { class:'fg-stats' }, stats.map(key => el('div', {},
+        el('dt', {}, labels[key]), el('dd', {}, g.base[key])))),
+    rows.length > 0 && el('dl', { class:'fg-traits' }, rows.map(([key,text,value]) =>
+      el('div', {}, el('dt', {}, key), el('dd', { class:value > 0 ? 'fg-up' : value < 0 ? 'fg-down' : '' }, text)))),
+    g.specialLines?.map(line => el('div', { class:'fg-special' }, line)));
+}

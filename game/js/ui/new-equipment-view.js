@@ -1,13 +1,14 @@
 import { magicMaterialLabel,revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
-import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,fixedSpecialLines } from './fixed-equipment-bridge.js';
+import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment } from './fixed-equipment-bridge.js';
 import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js';
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
 import { magicStoneContext } from '../magic-stone-town.js';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
-import { STAT_LABEL } from '../character.js?v=perf-step8-1';
+import { fixedGearDetails, fixedGearHeading, fixedDisplayName } from './fixed-gear-card.js';
 const button=(label,onclick,disabled=false)=>el('button',{type:'button',onclick,disabled},label);
-const quality=g=>g.name+' +'+g.quality+'（★'+g.star+'）';
+const matchesGear=(g,query='')=>g.name.includes(query)||fixedDisplayName(g.name).includes(query)||g.typeLabel.includes(query);
+const quality=g=>fixedDisplayName(g.name)+' +'+g.quality+'（★'+g.star+'）';
 const note=text=>el('p',{class:'small muted'},text);
 const row=(label,content)=>el('label',{},label,content);
 const select=(options,value,change,label)=>el('select',{class:'select','aria-label':label,onchange:e=>change(e.target.value)},options.map(([id,text])=>el('option',{value:id,selected:String(id)===String(value)},text)));
@@ -16,18 +17,15 @@ function listPage(root,rows,state,drawRow){
   const out=el('div',{class:'fixed-ui-page'},rows.slice(state.page*24,(state.page+1)*24).map(drawRow));
   return [note(rows.length+'件'),out,el('div',{},button('前へ',()=>{state.page--;root();},state.page===0),' '+(state.page+1)+' / '+pages+' ',button('次へ',()=>{state.page++;root();},state.page+1>=pages))];
 }
-const attrNames={slash:'斬',pierce:'突',blunt:'打',fire:'炎',ice:'氷',wind:'風',earth:'土',thunder:'雷',water:'水',light:'光',dark:'闇'};
-const powerName={weapon:'武器威力',spell:'術装備補助',scytheSpell:'鎌術の術装備補助'};
-export function fixedGearDetails(g){
-  const f=g.fixed??{}, signed=v=>(v>0?'+':'')+v;
-  return [note('品質 +'+g.quality+' ／ 必要Lv'+g.requiredLevel+' ／ '+g.typeLabel),
-    el('dl',{class:'catalog-pairs'},Object.entries(g.base).map(([k,v])=>el('div',{},el('dt',{},powerName[k]??STAT_LABEL[k]??k),el('dd',{},String(v))))),
-    note('重量 '+(f.weight??0)+(f.hands?' ／ '+f.hands+'手':'')+(f.native_element?' ／ '+(attrNames[f.native_element]??f.native_element):'')),
-    ...[['速度',f.spd_pct,'%'],['命中',f.hit_pp,'pt'],['会心',f.crit_pp,'pt'],['回避',f.eva_pp,'pt']].filter(([,v])=>v).map(([k,v,u])=>note(k+' '+signed(v)+u)),
-    ...Object.entries(f.element_resist_pp??{}).map(([k,v])=>note((attrNames[k]??k)+'属性耐性 '+signed(v)+'pt')),
-    ...Object.entries(f.status_resist_pp??{}).map(([k,v])=>note(k+'状態耐性 '+signed(v)+'pt')),
-    ...Object.entries(f.stat_penalty_pct??{}).map(([k,v])=>note((STAT_LABEL[k]??k)+' '+signed(v)+'%')),
-    ...fixedSpecialLines(f.special??{}).map(note),f.tradeoff?note(f.tradeoff):null];
+function comparisonTable(rows) {
+  if (!rows.length) return null;
+  const changed = rows.filter(r => r.delta);
+  const table = items => el('div', {class:'fg-scroll'}, el('table', {class:'fg-compare'},
+    el('thead', {}, el('tr', {}, ['能力','現在','変更後','差'].map(v=>el('th',{},v)))),
+    el('tbody', {}, items.map(r=>el('tr',{},el('th',{scope:'row'},r.label),el('td',{},r.from),
+      el('td',{},r.to),el('td',{class:r.tone},r.delta))))));
+  return [el('h4',{},'装備後の変化'), changed.length ? table(changed) : note('数値の変化はありません。'),
+    changed.length < rows.length && el('details',{},el('summary',{},'変化しない能力も見る'),table(rows.filter(r=>!r.delta)))];
 }
 const pendingSessions=new WeakSet();
 export async function confirmStoneOperation(session,data,type,fields,describe,refresh,onError=error=>alert(error.message)){
@@ -48,16 +46,19 @@ export async function confirmStoneOperation(session,data,type,fields,describe,re
 export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUnequip}){
   const root=el('section',{class:'panel'}), options=fixedInventoryForSlot(data,game,member.id,slot).entries;
   const draw=()=>{
-    const entries=options.filter(g=>g.name.includes(state.query??'')).sort((a,b)=>b.star-a.star||b.quality-a.quality||a.uid-b.uid);
+    const entries=options.filter(g=>matchesGear(g,state.query)).sort((a,b)=>b.star-a.star||b.quality-a.quality||a.uid-b.uid);
     const current=member.equip[slot]&&fixedGearView(data,member.equip[slot]);
     const selected=options.find(g=>g.uid===state.uid);
     const compare=selected&&compareFixedEquipment(data,game,member.id,slot,selected.uid);
-    render(root,el('h3',{},'装備変更'),current?note('現在：'+quality(current)):note('未装備'),
+    render(root,el('h3',{},'装備変更'),current ? el('details',{class:'fg-entry'},el('summary',{},'装備中',fixedGearHeading(current)),
+        fixedGearDetails(data,current,{heading:false})) : note('未装備'),
       row('検索',el('input',{type:'search',value:state.query??'',onchange:e=>{state.query=e.target.value;state.page=0;draw();}})),
-      ...listPage(draw,entries,state,g=>button(quality(g)+(g.available?'':' ／ '+g.reason),()=>{state.uid=g.uid;draw();})),
-      selected?el('section',{class:'panel'},el('h4',{},quality(selected)),fixedGearDetails(selected),
+      ...listPage(draw,entries,state,g=>el('button',{type:'button',class:'fg-option',
+        'aria-pressed':String(g.uid===state.uid),onclick:()=>{state.uid=g.uid;draw();}},
+        fixedGearHeading(g),!g.available && el('span',{class:'fg-down'},g.reason))),
+      selected?el('section',{class:'panel'},fixedGearDetails(data,selected),
         compare.reason?el('p',{class:'error'},compare.reason):null,
-        el('table',{},el('tbody',{},compare.rows.map(r=>el('tr',{},el('th',{},r.label),el('td',{},r.from),el('td',{},r.to),el('td',{class:r.tone},r.delta))))),
+        comparisonTable(compare.rows),
         ...compare.gearReturns.map(r=>note('取り外す装備：'+quality(r))),...compare.stoneReturns.map(r=>note('返却する魔石：'+r.name)),
         button('装備する',()=>onEquip(selected.uid),readOnly||!selected.available)):null,
       current?button('装備を外す',onUnequip,readOnly):null);
@@ -65,9 +66,9 @@ export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUneq
 }
 export function fixedStorageView(data,game,state,onProtect){
   const root=el('section',{class:'panel'});
-  const draw=()=>{const gear=game.storage.gear.map(g=>fixedGearView(data,g)).filter(g=>g.name.includes(state.query??'')).sort((a,b)=>b.star-a.star||b.quality-a.quality);
+  const draw=()=>{const gear=game.storage.gear.map(g=>fixedGearView(data,g)).filter(g=>matchesGear(g,state.query)).sort((a,b)=>b.star-a.star||b.quality-a.quality);
     render(root,row('装備検索',el('input',{type:'search',value:state.query??'',onchange:e=>{state.query=e.target.value;state.page=0;draw();}})),
-      ...listPage(draw,gear,state,g=>el('details',{},el('summary',{},quality(g)+(g.locked?'・保護中':'')),fixedGearDetails(g),
+      ...listPage(draw,gear,state,g=>el('details',{class:'fg-entry'},el('summary',{},fixedGearHeading(g)),fixedGearDetails(data,g,{heading:false}),
         onProtect?button(g.locked?'保護解除':'保護する',()=>onProtect(g.uid,!g.locked)):null)),
       el('h3',{},'素材'),Object.entries(game.storage.materials??{}).filter(([,n])=>n>0).map(([id,n])=>note((data.materials.get(id)?.name??id)+' ×'+n)),
       el('h3',{},'道具'),Object.entries(game.items??{}).filter(([,n])=>n>0).map(([id,n])=>note((data.items.get(id)?.name??id)+' ×'+n)));};
@@ -78,7 +79,12 @@ export function fixedCatalogView(data,game,state){
   const draw=()=>{const all=data.fixedEquipmentCatalog.models.filter(g=>g.star===Number(state.star??1));
     render(root,row('★',select(Array.from({length:12},(_,i)=>[i+1,'★'+(i+1)]),state.star??1,v=>{state.star=v;state.page=0;draw();},'装備の★')),
       note(all.filter(g=>known.has(g.id)).length+' / '+all.length+' 入手済み'),
-      ...listPage(draw,all,state,g=>known.has(g.id)?el('details',{},el('summary',{},g.name),[0,1,2,3].map(q=>fixedGearDetails(fixedGearView(data,{id:g.id,uid:1,quality:q,equipmentSchema:FIXED_EQUIPMENT_SCHEMA})))):note('未入手')));};
+      ...listPage(draw,all,state,g=>{
+        if(!known.has(g.id))return note('未入手');
+        const versions=[0,1,2,3].map(quality=>fixedGearView(data,{id:g.id,uid:1,quality,equipmentSchema:FIXED_EQUIPMENT_SCHEMA}));
+        return el('details',{class:'fg-entry'},el('summary',{},fixedGearHeading(versions[0],{catalog:true})),
+          fixedGearDetails(data,versions[0],{heading:false,versions}));
+      }));};
   draw();return root;
 }
 export function magicStoneView(data,session,state,{catalogOnly=false,refresh=()=>{}}={}){
@@ -131,7 +137,9 @@ export function fixedDisposalView(data,game,state,act,mode){
         if(!confirm(targets.length+'個を処分しますか？\n'+summary))return;
         act(g=>destroying?dismantleMany(data,g,filter,{...quote,uids:targets.map(x=>x.uid)}):'売却：'+sellGearMany(data,g,filter,quote).total+' G');
       },targets.length===0),
-      ...listPage(draw,targets,state,g=>{const v=fixedGearView(data,g);return el('div',{},note(quality(v)),button(destroying?'分解':'売却',()=>{
+      ...listPage(draw,targets,state,g=>{const v=fixedGearView(data,g);return el('div',{class:'fg-sale'},
+          el('details',{class:'fg-entry'},el('summary',{},fixedGearHeading(v)),fixedGearDetails(data,v,{heading:false})),
+          button(destroying?'分解':'売却',()=>{
         const q=destroying?bulkDismantleText(bulkDismantleYield(data,[g]),data):sellPrice(data,g)+' G';
         if(confirm(quality(v)+'を処分しますか？\n'+q))act(draft=>destroying?dismantle(data,draft,draft.storage.gear.find(x=>x.uid===g.uid)):'売却：'+sellGear(data,draft,g.uid)+' G');
       }));}));

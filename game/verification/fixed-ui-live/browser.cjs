@@ -83,6 +83,28 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   const sold=await state();assert.equal(sold.gold,beforeSale.gold+seed.saleGold);assert.equal(sold.storage.gear.find(g=>g.uid===seed.protectedUid).locked,true);
   await overflow();
   const retained=await page.evaluate(learning=>JSON.parse(localStorage.getItem(learning)).words.test,learning);assert.ok(retained);
+  // Render real settled loot in isolation without changing the player's save.
+  await page.addStyleTag({url:base+'/game/css/victory.css'});
+  await page.evaluate(async()=>{
+    const {loadGameData}=await import('./js/gamedata.js?v=perf-step8-1');
+    const {FIXED_EQUIPMENT_SCHEMA}=await import('./js/fixed-equipment.js');
+    const {createLootIcons}=await import('./js/ui/victory-view.js');
+    const data=await loadGameData({includeFixedEquipmentCatalog:true});
+    const gear=['weapon_fan_1h_s1','acc_stat_mp_s1','light_head_s1','cloak_null_s8'].map((id,i)=>
+      ({id,quality:i===0?1:0,uid:i+1,equipmentSchema:FIXED_EQUIPMENT_SCHEMA}));
+    const panel=document.createElement('section');
+    panel.className='victory-screen';
+    panel.append(createLootIcons(data,{gear}));
+    document.querySelector('#view').replaceChildren(panel);
+  });
+  const detail=page.locator('.victory-loot-detail');
+  for(const [i,icon,label] of [[0,'fan','無属性'],[1,'accessory','最大MP'],[2,'light-head','物理防御'],[3,'cloak','弱点']]){
+    if(i)await page.locator('.fg-loot button').nth(i).click();
+    assert.equal(await detail.locator('[data-item-icon]').getAttribute('data-item-icon'),icon);
+    assert.ok((await detail.innerText()).includes(label));
+    assert.ok(await detail.locator('.item-pixel-icon').evaluate(el=>getComputedStyle(el).backgroundImage.includes('item-icons.png')&&el.clientWidth===32));
+    await overflow();
+  }
   assert.deepEqual(errors,[]);
   console.log('fixed live '+width+'px '+(seed.hasRecipe?'craft':'fixture stone')+' equip/unequip, protected disposal and reload OK');
   await ctx.close();

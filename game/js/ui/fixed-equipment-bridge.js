@@ -36,7 +36,7 @@ export function fixedGearView(data,gear) {
     id:gear.uid,uid:gear.uid,modelId:p.id,name:p.name,star:p.star,quality:p.quality,
     slot:p.slot,slotLabel:slotLabels[p.slot]??p.slot,type:p.subtype,typeLabel:typeLabel(data,p),
     category:p.category,series:p.series,requiredLevel:p.requiredLevel,locked:gear.locked===true,
-    base:{...p.base},fixed:structuredClone(p.fixed),
+    base:{...p.base},fixed:structuredClone(p.fixed),specialLines:fixedSpecialLines(p.fixed.special??{}),
   };
 }
 export function fixedInventoryForSlot(data,game,memberId,slot) {
@@ -80,8 +80,8 @@ function memberSnapshot(data,member){
 
 export function fixedSpecialLines(s) {
   const lines=[];
-  if(s.direct_damage_add_pct!=null)lines.push((s.hp_lte_pct!=null?'HP '+s.hp_lte_pct+'% 以下で':'')+'自発的な直接攻撃の与ダメージ +'+s.direct_damage_add_pct+'%（合算上限35%）');
-  if(s.incoming_direct_damage_pct!=null)lines.push('直接攻撃の被ダメージ '+(s.incoming_direct_damage_pct>0?'+':'')+s.incoming_direct_damage_pct+'%');
+  if(s.direct_damage_add_pct!=null)lines.push((s.hp_lte_pct!=null?'HP '+s.hp_lte_pct+'% 以下で':'')+'自分から直接攻撃したときのダメージ +'+s.direct_damage_add_pct+'%（合算上限35%）');
+  if(s.incoming_direct_damage_pct!=null)lines.push('直接攻撃で受けるダメージ '+(s.incoming_direct_damage_pct>0?'+':'')+s.incoming_direct_damage_pct+'%');
   if(s.end_round_hp_pct!=null||s.end_round_mp_flat!=null){
     const values=[s.end_round_hp_pct!=null?'最大HPの'+s.end_round_hp_pct+'%':null,s.end_round_mp_flat!=null?'MP '+s.end_round_mp_flat:null].filter(Boolean);
     lines.push('ラウンド終了時 '+values.join('・')+' 回復（戦闘中最大'+s.max_round_pulses_per_battle+'回）');

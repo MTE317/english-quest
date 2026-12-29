@@ -1,0 +1,71 @@
+/* Fixed equipment uses the existing 32px item atlas and scene palette. */
+.fg-heading {
+  display:flex; align-items:center; gap:.6rem; width:100%; min-width:0;
+  line-height:1.45; text-align:left; color:var(--text);
+}
+.fg-art {
+  display:grid; place-items:center; flex:0 0 42px; height:42px;
+  border:1px solid var(--line); border-radius:8px;
+  background:radial-gradient(circle,#334763,#101d30 85%);
+}
+.fg-copy { min-width:0; flex:1; }
+.fg-title, .fg-meta { display:flex; flex-wrap:wrap; align-items:center; gap:.15rem .5rem; }
+.fg-title { font-size:.9rem; }
+.fg-title strong { overflow-wrap:anywhere; }
+.fg-star, .fg-count { color:var(--accent); font-weight:bold; white-space:nowrap; }
+.fg-quality {
+  padding:1px 6px; border-radius:4px; color:var(--rune);
+  background:#09172780; font-size:.76rem; white-space:nowrap;
+}
+.fg-meta { color:var(--muted); margin-top:.2rem; font-size:.78rem; }
+.fg-meta span { white-space:nowrap; }
+.fg-details { display:grid; min-width:0; gap:.55rem; font-size:.85rem; }
+.fg-details dl, .fg-details dd { margin:0; }
+.fg-stats {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap:.4rem;
+}
+.fg-stats > div, .fg-traits > div {
+  display:flex; justify-content:space-between; align-items:baseline; gap:.4rem;
+}
+.fg-stats > div {
+  padding:.35rem .6rem; background:#09172777; border-radius:6px; flex-wrap:wrap;
+}
+.fg-details dt { color:var(--muted); font-size:.8rem; }
+.fg-details dd { text-align:right; font-variant-numeric:tabular-nums; }
+.fg-stats dd { font-size:1.05rem; color:var(--accent); font-weight:bold; }
+.fg-traits > div { padding:.2rem 0; }
+.fg-traits > div + div { border-top:1px solid var(--line); }
+.fg-traits dt { flex-shrink:0; }
+.fg-traits dd { overflow-wrap:anywhere; text-wrap:pretty; }
+.fg-up, .fg-compare .gain { color:var(--good); }
+.fg-down, .fg-compare .loss { color:var(--bad); }
+.fg-special { padding-left:.65rem; border-left:2px solid var(--accent); }
+.fg-option, .fg-entry {
+  display:block; padding:.5rem; margin:.45rem 0; text-align:left;
+  border-radius:8px; background:var(--panel-2); border:1px solid var(--line);
+}
+.fg-option[aria-pressed="true"], .fg-entry[open] { border-color:var(--accent); }
+.fg-option .fg-down { display:block; margin-top:.25rem; font-size:.78rem; }
+.fg-entry > summary { display:flex; align-items:center; gap:.35rem; font-size:.78rem; cursor:pointer; }
+.fg-entry > summary::-webkit-details-marker { display:none; }
+.fg-entry > summary::after { content:'＋'; margin-left:auto; color:var(--accent); }
+.fg-entry[open] > summary::after { content:'−'; }
+.fg-entry[open] > summary { margin-bottom:.5rem; }
+.fg-entry > summary .fg-heading { flex:1; }
+.fg-sale { display:flex; gap:.4rem; align-items:start; }
+.fg-sale > details { flex:1; min-width:0; }
+.fg-sale > button { width:auto; padding-inline:.55rem; }
+.fg-scroll { overflow-x:auto; min-width:0; max-width:100%; }
+.fg-scroll table { width:100%; font-variant-numeric:tabular-nums; }
+.fg-scroll th, .fg-scroll td { padding:.35rem .25rem; text-align:right; position:static; }
+.fg-scroll th:first-child { white-space:normal; text-align:left; }
+.fg-rewards .victory-loot-box { max-height:none; overflow:visible; }
+.fg-rewards .fg-loot {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  max-height:15rem; overflow-y:auto; padding:4px; margin:0;
+}
+.fg-loot button.fg-option { display:flex; justify-content:center; padding:.4rem; }
+.fg-loot .fg-art { flex-basis:36px; height:36px; }
+.fg-loot .fg-title { gap:.15rem .35rem; font-size:.82rem; }
+.fg-rewards .victory-loot-detail { margin-top:.6rem; background:#09172744; }
+.fg-rewards .victory-loot-box h4 { margin-top:.75rem; }
