@@ -1,5 +1,5 @@
 import { isFixedEquipmentGear } from '../fixed-equipment.js?v=fixed-equipment-v1';
-import { fixedGearView } from './fixed-equipment-bridge.js?v=gear-rates-1';
+import { fixedGearView } from './fixed-equipment-bridge.js?v=ally-grades-1';
 import { gearTile } from './fixed-gear-dialog.js?v=gear-rates-1';
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, isRarityCrystal } from '../rarity-items.js?v=affix-transfer-1';
 import { materialIcon } from './item-icons.js?v=material-detail-1';
@@ -16,7 +16,7 @@ import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-di
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=equipment-ui2-1';
 import { groupIdenticalGear, rewardBreakdown } from './reward-summary.js';
-import { equipmentDetails } from './town-shops.js?v=gear-rates-1';
+import { equipmentDetails } from './town-shops.js?v=ally-grades-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
