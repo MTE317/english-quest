@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {analyze,validateCell,renderReport,BASE,RUNNER} from '../verification/step3-diagnostics/analyze.mjs';
+import {analyze,validateCell,renderReport,BASE,RUNNER,weaponPenaltyShare,requiredGearLevel,RULES} from '../verification/step3-diagnostics/analyze.mjs';
 
 // Synthetic structure only; never reported as a measured campaign.
 function cell({seed='long-a',profile='standard',accuracy=.9,wins=4,battles=10,clears=1,drawn=12,retained=2,goldDelta=-4000}={}){
@@ -66,4 +66,23 @@ test('STEP3 derives AP and weapon updates from matching raw trips only',async()=
  const d=deriveRaw(r,[raw]);assert.equal(d.available,true);assert.equal(d.byStar[1].impliedApSpend,60);assert.equal(d.byStar[1].weaponStarUpgrades,1);
  assert.equal(deriveRaw(r,[{...raw,seedTag:'different'}]).available,false);
  assert.equal(deriveRaw(r,[{...raw,earnedParty:Array.from({length:6},()=>({ap:40}))}]).byStar[1].negativeApReconciliation,1);
+});
+
+test('STEP3 distinguishes intentional one-star progression from actual 2+ weapon penalty',()=>{
+ assert.equal(requiredGearLevel(1),1);assert.equal(requiredGearLevel(4),30);assert.equal(requiredGearLevel(10),90);
+ assert.equal(weaponPenaltyShare(4,[3,3,3,3,3,3]),0);
+ assert.equal(weaponPenaltyShare(4,[2,2,2,3,3,3]),.5);
+ assert.equal(weaponPenaltyShare(4,[2,3]),null);
+ assert.equal(RULES.weapon_gap({trips:8,entryWeaponCoverage:0,entryWeaponPenaltyShare:0}),false);
+ assert.equal(RULES.weapon_gap({trips:8,entryWeaponPenaltyShare:.5}),true);
+ assert.equal(RULES.weapon_gap({trips:8,entryWeaponPenaltyShare:null}),false);
+});
+test('STEP3 splits raw pre-unlock vs eligible visits without crediting the split as causal',async()=>{
+ const {deriveRaw}=await import('../verification/step3-diagnostics/analyze.mjs');
+ const r=cell();r.trip=2;r.totals.battles=2;r.totals.questions=20;
+ const row=(trip,lv,weapon,outcome)=>({type:'trip',trip,baselineSHA:BASE,runnerSHA:RUNNER,profile:r.profile,seedTag:r.seed,accuracy:r.accuracy,star:4,battles:1,q:10,startLvs:Array(6).fill(lv),weapon:Array.from({length:6},()=>({star:weapon})),site:'example',outcome,wiped:outcome==='loss',diagnostics:[{role:'boss',outcome:outcome==='loss'?'loss':'win'}],discovered:2,regions:1,reached:3,goldDelta:100});
+ const x=deriveRaw(r,[row(1,26,2,'loss'),row(2,30,3,'clear')]);assert.equal(x.available,true);
+ assert.deepEqual(x.byStar[4].belowGearLevel,{trips:1,wipes:1,bossBattles:1,bossWins:0});
+ assert.deepEqual(x.byStar[4].atGearLevel,{trips:1,wipes:0,bossBattles:1,bossWins:1});
+ assert.equal(x.byStar[4].weaponPenaltyObserved,2);assert.equal(x.byStar[4].weaponPenaltyTrips,1);
 });

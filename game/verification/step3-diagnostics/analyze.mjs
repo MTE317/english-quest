@@ -11,6 +11,13 @@ export const ACCURACIES=[1,.9,.8,.7];
 export const SEEDS=['long-a','long-b'];
 const CAP=new Set(['trip_limit','battle_limit','wall_time_limit']);
 const ROLES=['normal','strong','midboss','boss','bounty'];
+// Pinned engine early-encounter-balance.js factors [1,1,.45,.20,.05].
+// One-star differences are normal progression, not a gap multiplier.
+export const requiredGearLevel=star=>Math.max(1,(Number(star)-1)*10);
+export function weaponPenaltyShare(star,weapons){
+ if(!Array.isArray(weapons)||weapons.length!==6||!weapons.every(n=>Number.isInteger(n)&&n>=1))return null;
+ return Number(star)>=2?weapons.filter(n=>Number(star)-n>=2).length/6:0;
+}
 const ratio=(n,d)=>d>0?n/d:null;
 const median=xs=>{const a=xs.filter(Number.isFinite).sort((a,b)=>a-b);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null;};
 const sum=(xs,k)=>xs.reduce((n,x)=>n+x[k],0);
@@ -75,13 +82,27 @@ export function deriveRaw(row,trace){
  check(sum(trips,'battles')===row.totals.battles&&sum(trips,'q')===row.totals.questions,'raw battle/question reconciliation');
  const byStar={};
  for(const r of trips){
-  const s=byStar[r.star]??={apObserved:0,impliedApSpend:0,negativeApReconciliation:0,weaponStarUpgrades:0,weaponObserved:0,gearStockEnd:null};
+  const s=byStar[r.star]??={apObserved:0,impliedApSpend:0,negativeApReconciliation:0,weaponStarUpgrades:0,weaponObserved:0,gearStockEnd:null,weaponPenaltyObserved:0,weaponPenaltyTrips:0,weaponPenaltyWipes:0,
+    levelGateObserved:0,belowGearLevel:{trips:0,wipes:0,bossBattles:0,bossWins:0},atGearLevel:{trips:0,wipes:0,bossBattles:0,bossWins:0}};
   if(integer(r.startAp)&&integer(r.awardedAp)&&Array.isArray(r.earnedParty)&&r.earnedParty.length===6&&r.earnedParty.every(m=>integer(m.ap))){
    const cost=r.startAp+r.awardedAp-sum(r.earnedParty,'ap');s.apObserved++;
    if(cost<0)s.negativeApReconciliation++;else s.impliedApSpend+=cost;
   }
   if(Array.isArray(r.startWeaponStars)&&r.startWeaponStars.length===6&&Array.isArray(r.weapon)&&r.weapon.length===6){
    s.weaponObserved++;s.weaponStarUpgrades+=r.weapon.filter((w,i)=>w.star>r.startWeaponStars[i]).length;
+  }
+  // Equipped stars at settlement are a proxy for gear used in the expedition.
+  const penaltyShare=weaponPenaltyShare(r.star,r.weapon?.map(w=>w?.star));
+  if(penaltyShare!=null){
+   s.weaponPenaltyObserved++;
+   if(penaltyShare>=.5){s.weaponPenaltyTrips++;s.weaponPenaltyWipes+=Number(Boolean(r.wiped));}
+  }
+  if(Array.isArray(r.startLvs)&&r.startLvs.length===6&&r.startLvs.every(integer)&&Array.isArray(r.diagnostics)){
+   const bucket=Math.min(...r.startLvs)<requiredGearLevel(r.star)?s.belowGearLevel:s.atGearLevel;
+   s.levelGateObserved++;bucket.trips++;bucket.wipes+=Number(Boolean(r.wiped));
+   for(const b of r.diagnostics)if(['boss','midboss'].includes(b.role)){
+    bucket.bossBattles++;bucket.bossWins+=Number(b.outcome==='win');
+   }
   }
   s.gearStockEnd=r.endGearStock??null;
  }
@@ -124,6 +145,8 @@ function starMetric(row,star){
   bossBattles:boss.battles+mid.battles,bossWinRate:ratio(boss.wins+mid.wins,boss.battles+mid.battles),
   questions:s.questions,questionsPerTrip:ratio(s.questions,s.trips),questionsPerBattle:ratio(s.questions,s.battles),actualAccuracy:ratio(s.correct,s.questions),
   drawnGear:s.drawnGear,retainedGear:s.retainedGear,retention,entryWeaponCoverage:entry.length===6?entry.filter(x=>x>=Number(star)).length/6:null,
+  entryWeaponPenaltyShare:weaponPenaltyShare(star,entry),
+  entryBelowGearLevel:s.firstAttempt.levels?.length===6?Math.min(...s.firstAttempt.levels)<requiredGearLevel(star):null,
   goldDelta:s.goldDelta,goldPerTrip:ratio(s.goldDelta,s.trips),startGold:Number.isFinite(startGold)?startGold:null,lastGold:s.lastParty?.gold??null,
   awardedAp:s.awardedAp,awardedXp:s.awardedXp,lastPartyAp:s.lastParty?.ap??null,spentEffects:s.spentEffects,town:s.town,materials:s.materials,materialLoot:s.materialLoot,materialSpend:s.materialSpend,itemUse:s.itemUse,
   roleResults:Object.fromEntries(Object.entries(s.roles).map(([role,x])=>[role,{...x,winRate:ratio(x.wins,x.battles)}]))};
@@ -136,7 +159,9 @@ export const RULES={
  loss_of_loot:m=>m.drawnGear>=10&&m.retention!=null&&m.retention<.35,
  wipe_pressure:m=>m.trips>=5&&m.wipeRate>=.45,
  gold_drain:m=>m.trips>=5&&m.goldDelta<0&&m.startGold>0&&-m.goldDelta>=m.startGold*.25,
- weapon_gap:m=>m.trips>=5&&m.entryWeaponCoverage!=null&&m.entryWeaponCoverage<.5,
+ // 2+ star gap only; first attempt is a pre-equipment proxy.
+ weapon_gap:m=>m.trips>=5&&m.entryWeaponPenaltyShare!=null&&m.entryWeaponPenaltyShare>=.5,
+ early_entry_pressure:m=>m.raw?.levelGateObserved===m.trips&&m.raw.belowGearLevel.trips>=5&&ratio(m.raw.belowGearLevel.wipes,m.raw.belowGearLevel.trips)>=.45,
  progression_stall:m=>m.trips>=12&&!m.cleared
 };
 
@@ -166,9 +191,12 @@ export function analyze(input,{baseline=BASE,runner=RUNNER,seeds=SEEDS,raw=new M
     return {...m,raw:detail?.available?detail.byStar[star]??null:null};
    }).filter(Boolean);
    const metrics={};
-   for(const k of ['trips','battleWinRate','clearRate','wipeRate','returnRate','normalWinRate','bossWinRate','questions','questionsPerTrip','questionsPerBattle','firstClearQuestions','retention','entryWeaponCoverage','goldDelta','goldPerTrip','awardedAp','spentEffects'])metrics[k]=metric(ms,m=>m[k]);
+   for(const k of ['trips','battleWinRate','clearRate','wipeRate','returnRate','normalWinRate','bossWinRate','questions','questionsPerTrip','questionsPerBattle','firstClearQuestions','retention','entryWeaponCoverage','entryWeaponPenaltyShare','goldDelta','goldPerTrip','awardedAp','spentEffects'])metrics[k]=metric(ms,m=>m[k]);
    metrics.impliedApSpend=metric(ms,m=>m.raw&&m.raw.apObserved===m.trips&&m.raw.negativeApReconciliation===0?m.raw.impliedApSpend:null);
    metrics.weaponStarUpgrades=metric(ms,m=>m.raw&&m.raw.weaponObserved===m.trips?m.raw.weaponStarUpgrades:null);
+   metrics.belowGearLevelWipeRate=metric(ms,m=>m.raw?.levelGateObserved===m.trips?ratio(m.raw.belowGearLevel.wipes,m.raw.belowGearLevel.trips):null);
+   metrics.atGearLevelWipeRate=metric(ms,m=>m.raw?.levelGateObserved===m.trips?ratio(m.raw.atGearLevel.wipes,m.raw.atGearLevel.trips):null);
+   metrics.weaponPenaltyTripRate=metric(ms,m=>m.raw?.weaponPenaltyObserved===m.trips?ratio(m.raw.weaponPenaltyTrips,m.trips):null);
    stars.push({profile,accuracy,star,expected:seeds.length,valid:rows.length,attempted:ms.length,cleared:ms.filter(m=>m.cleared).length,metrics,observations:ms});
    for(const [rule,predicate] of Object.entries(RULES)){
     const hits=ms.filter(predicate).map(m=>m.seed);
@@ -190,7 +218,7 @@ export function analyze(input,{baseline=BASE,runner=RUNNER,seeds=SEEDS,raw=new M
    })});
  }
  return {baseline,runner,seeds,expected:expected.size,received:cells.size,valid:valid.length,missing,invalid,readyForReview:valid.length===expected.size,
-  cohorts,stars,flags,pairs,rawCoverage:valid.map(r=>({seed:r.seed,profile:r.profile,accuracy:r.accuracy,...(raw.get(id(r.seed,r.profile,r.accuracy))??{available:false,errors:['raw artifacts not supplied']})})),notes:['Capped observations are not losses or clears. Invalid cells are excluded from gameplay metrics.','Seed-level medians; repeated trips/battles are dependent. Two seeds are a screen, not statistical confirmation.','Later entrants are selected survivors. No causal or numerical tuning decision is automatic.','AP spending and weapon-star updates require complete matching raw trip traces; missing or negative AP reconciliation is unknown.']};
+  cohorts,stars,flags,pairs,rawCoverage:valid.map(r=>({seed:r.seed,profile:r.profile,accuracy:r.accuracy,...(raw.get(id(r.seed,r.profile,r.accuracy))??{available:false,errors:['raw artifacts not supplied']})})),notes:['Capped observations are not losses or clears. Invalid cells are excluded from gameplay metrics.','Seed-level medians; repeated trips/battles are dependent. Two seeds are a screen, not statistical confirmation.','Later entrants are selected survivors. No causal or numerical tuning decision is automatic.','AP spending and weapon-star updates require complete matching raw trip traces; missing or negative AP reconciliation is unknown.','One-star shortfall is not a gear-gap multiplier. Two-star share is a pre-equip/settlement proxy; level split is descriptive, not a causal experiment.']};
 }
 export function renderReport(r){
  const out=['# STEP3 diagnostic screening','',`Pinned checkout: ${r.baseline}; runner: ${r.runner}`,`Received ${r.received}/${r.expected}; valid ${r.valid}; missing ${r.missing.length}; invalid ${r.invalid.length}.`,r.readyForReview?'All expected cells have valid observations; caps remain censored.':'**Incomplete evidence: do not tune from this report.**','','| Profile | Accuracy | Valid / expected | MAP20 clears | Capped | ★12 reached | Clear questions median (n) |','|---|---:|---:|---:|---:|---:|---:|'];
@@ -205,7 +233,7 @@ export function writeReport(report,out){
  fs.mkdirSync(out,{recursive:false});
  fs.writeFileSync(path.join(out,'diagnostics.json'),JSON.stringify(report,null,2)+'\n');
  fs.writeFileSync(path.join(out,'report.md'),renderReport(report));
- const keys=['trips','battleWinRate','clearRate','wipeRate','returnRate','normalWinRate','bossWinRate','questions','firstClearQuestions','retention','entryWeaponCoverage','goldDelta','goldPerTrip','awardedAp','spentEffects','impliedApSpend','weaponStarUpgrades'];
+ const keys=['trips','battleWinRate','clearRate','wipeRate','returnRate','normalWinRate','bossWinRate','questions','firstClearQuestions','retention','entryWeaponCoverage','entryWeaponPenaltyShare','goldDelta','goldPerTrip','awardedAp','spentEffects','impliedApSpend','weaponStarUpgrades','belowGearLevelWipeRate','atGearLevelWipeRate','weaponPenaltyTripRate'];
  const headers=['profile','accuracy','star','expected','valid','attempted','cleared',...keys.flatMap(k=>[k+'_median',k+'_n'])];
  const csv=[headers.join(','),...report.stars.map(s=>[s.profile,s.accuracy,s.star,s.expected,s.valid,s.attempted,s.cleared,...keys.flatMap(k=>[s.metrics[k].median??'',s.metrics[k].n])].join(','))];
  fs.writeFileSync(path.join(out,'by-star.csv'),csv.join('\n')+'\n');
