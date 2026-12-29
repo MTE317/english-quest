@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { magicStoneCatalog, buildMagicStoneCatalog, magicStoneCapacity } from '../js/magic-stone-catalog.js';
+import { magicStoneCatalog, buildMagicStoneCatalog, magicStoneCapacity, loadMagicStoneSkillGuards } from '../js/magic-stone-catalog.js';
 import { magicStoneGuard, isKnownMagicStoneSkill } from '../js/magic-stone-skill-guards.js';
 import { emptyMagicStoneState, magicStoneProgressStar, magicStoneInventoryView, validateMagicStoneLoadout,
   assertMagicStoneState, readMagicStoneState, MAGIC_STONE_TOWN_TX } from '../js/magic-stone-state.js';
@@ -64,7 +64,8 @@ test('approved V2 master exact; 693 IDs, ranks, groups, immutable values',()=>{
   const corrupted=structuredClone(master);corrupted.effects[0].id=corrupted.effects[1].id;
   assert.throws(()=>buildMagicStoneCatalog(corrupted),/不正/);
 });
-test('all 850x63 guards + NORMAL exactly reproduce approved B4 matrix; unknown fails closed',()=>{
+test('all 850x63 guards + NORMAL exactly reproduce approved B4 matrix; unknown fails closed',async()=>{
+  assert.equal((await loadMagicStoneSkillGuards()).magicStoneGuard,magicStoneGuard);
   const [header,...lines]=readFileSync(new URL('stone-integration-b4/skill-guard.tsv',docs),'utf8').trimEnd().split('\n');
   const effects=header.split('\t')[1].split('|');
   assert.equal(lines.length,851);assert.equal(effects.length,63);
