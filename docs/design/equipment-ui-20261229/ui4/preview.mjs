@@ -1,10 +1,10 @@
 import {el,render} from '../../../../game/js/dom.js?v=step9-debug-cleanup-1';
-import {equipmentModels,magicEffects,materialSources,projectEquipment,projectMagic,projectMaterials,sourceGroups,searchRows} from './catalog-model.mjs';
+import {equipmentModels,magicEffects,materialSources,projectEquipment,projectMagic,projectMaterials,sourceGroups} from './catalog-model.mjs';
 const get=async url=>{const response=await fetch(url);if(!response.ok)throw Error('設計データを読み込めません');return response.json();};
 let gear=equipmentModels(await get('./sample-equipment.json')),materials=materialSources(await get('./sample-materials.json'));
 const magic=magicEffects(await get('../../equipment-magic-stones-20261229/magic-stone-candidate.json'));
 const $=id=>document.getElementById(id);
-let tab='equipment',page=0,selected=null,category='',rank='',group='',query='';
+let tab='equipment',page=0,selected=null,category='',rank='',group='';
 const gearRecord=()=>Object.fromEntries(gear.filter(x=>x.star<=6).slice(0,6).map((r,i)=>[r.id,i%4]));
 const history=()=>({materials:new Set(materials.rows.slice(0,2).map(r=>r.id)),enemies:new Set(materials.sources.slice(0,1).map(r=>r.enemy_id)),sites:new Set(materials.sources.slice(0,1).map(r=>r.dungeon_id))});
 const statNames={weapon:'武器威力',hp:'HP',mp:'MP',str:'STR',vit:'VIT',dex:'DEX',agi:'AGI',int:'INT',mnd:'MND',spd:'SPD',def:'防御',mdef:'魔防',weight:'重量',hands:'手数',native_element:'固有属性',spd_pct:'速度補正（%）',hit_pp:'命中補正（pt）',crit_pp:'会心補正（pt）'};
@@ -32,7 +32,7 @@ function draw(){
  const groups=tab==='magic'?[...new Map(rows.flatMap(r=>r.variants.map(v=>[v.group,v.groupName]))).entries()]:[];
  $('group-label').hidden=!groups.length;group=options($('group'),groups,group);
  category=options($('category'),categories,category);rank=options($('rank'),ranks,rank);
- const list=searchRows(rows,query).filter(r=>(!category||r.category===category)&&(!rank||tab==='magic'||String(r.star??r.tier)===rank)&&(!group||r.variants?.some(v=>v.group===group)));
+ const list=rows.filter(r=>(!category||r.category===category)&&(!rank||tab==='magic'||String(r.star??r.tier)===rank)&&(!group||r.variants?.some(v=>v.group===group)));
  const pages=Math.max(1,Math.ceil(list.length/24));page=Math.max(0,Math.min(pages-1,page));const entries=list.slice(page*24,page*24+24);
  selected=entries.some(r=>r.id===selected)?selected:entries[0]?.id;
  $('count').textContent='判明 '+rows.length+'件 ／ 該当 '+list.length+'件'+(full?'（設計全開示）':'');
@@ -40,10 +40,8 @@ function draw(){
  render($('list'),entries.map(r=>el('button',{type:'button','aria-pressed':String(r.id===selected),onclick:()=>{selected=r.id;draw();}},r.star?'★'+r.star+' ':'' ,r.name,tab==='equipment'?' +'+r.highest:'')));
  render($('detail'),details(entries.find(r=>r.id===selected),full));
 }
-function reset(){page=0;selected=null;category='';rank='';group='';query='';$('query').value='';draw();}
+function reset(){page=0;selected=null;category='';rank='';group='';draw();}
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;for(const other of document.querySelectorAll('[data-tab]'))other.setAttribute('aria-pressed',String(other===b));reset();};
-$('query').oninput=e=>{if(!e.isComposing){query=e.target.value;page=0;draw();}};
-$('query').oncompositionend=e=>{query=e.target.value;page=0;draw();};
 $('category').onchange=e=>{category=e.target.value;page=0;draw();};
 $('group').onchange=e=>{group=e.target.value;page=0;draw();};
 $('rank').onchange=e=>{rank=e.target.value;page=0;draw();};

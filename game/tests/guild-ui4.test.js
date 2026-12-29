@@ -6,7 +6,7 @@ import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
 import {materialCatalogRows,filterMaterialCatalog} from '../js/ui/material-catalog-view.js';
 import {lootCatalogRows,filterLootCatalogRows} from '../js/ui/loot-catalog-view.js';
 import {dropRefreshMonsterInfo} from '../js/ui/drop-refresh-catalog.js';
-import {equipmentModels,magicEffects,materialSources,projectEquipment,projectMaterials,projectMagic,sourceGroups,searchRows} from '../../docs/design/equipment-ui-20261229/ui4/catalog-model.mjs';
+import {equipmentModels,magicEffects,materialSources,projectEquipment,projectMaterials,projectMagic,sourceGroups} from '../../docs/design/equipment-ui-20261229/ui4/catalog-model.mjs';
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)));
 const data=await loadLiveData({adventureV4:false});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
@@ -14,12 +14,11 @@ const root='../../docs/design/equipment-ui-20261229/';
 const gear=equipmentModels(read(root+'ui4/sample-equipment.json'));
 const magic=magicEffects(read('../../docs/design/equipment-magic-stones-20261229/magic-stone-candidate.json'));
 const material=materialSources(read(root+'ui4/sample-materials.json'));
-test('品質図鑑の品質4段階・匿名未確認・正規化検索',()=>{
+test('品質図鑑の品質4段階・匿名未確認',()=>{
   assert.equal(gear.length,15);
   const visible=projectEquipment(gear,{[gear[0].id]:1});
   assert.equal(visible.length,1);assert.equal(visible[0].quality_base.length,2);
   assert.equal(visible[0].quality_rule,undefined);
-  assert.equal(searchRows(visible,gear[1].name).length,gear[0].name.includes(gear[1].name)?1:0);
   assert.equal(projectEquipment(gear,{},true).length,15);
   assert.throws(()=>equipmentModels({models:[gear[0],gear[0]]}));
 });
