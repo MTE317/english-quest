@@ -1,3 +1,4 @@
+import { fixedEquipmentRun } from '../js/fixed-equipment-acquisition.js';
 import { journeyTargetStar } from '../js/destination-star.js';
 import { weaponHands } from '../js/dual-wield.js';
 import { loadoutView } from '../js/ui/skill-loadout-view.js';
@@ -78,7 +79,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
       section('function shieldSkillStatus(', '// ---------------- スキル装備・取り外し'),
       section('const attackPreviewLabels', '(async () => {'),
     ].join('\n');
-    const context = vm.createContext({
+    const context = vm.createContext({fixedEquipmentRun,
       weaponHands, recoverTownParty, ...weight, ...character, ...combat, gearRarity, gearRarityLabel, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
       data, session, view, window, structuredClone, equipmentPicker, equipmentEffectContent, equipmentEffectRows, equipmentSelection: new Map(),
       journeyTargetStar, requestedRecommendationStar: undefined,
@@ -247,7 +248,7 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     const view=el('main'),session={game,inDungeon:false,update(fn){fn(game);},transactTown(fn){return fn(game);}};
     const source=readFileSync(new URL('../js/pages/party-page.js',import.meta.url),'utf8');
     const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
-    const context=vm.createContext({
+    const context=vm.createContext({fixedEquipmentRun,
       loadoutView, recoverTownParty, ultimateSlotLimit, ...weight, ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
       skillSummary,data,session,view,structuredClone,equipmentPicker,
       equipmentSelection:new Map([[`${member.id}:offhand`,{showUnavailable:true}]]),
@@ -298,7 +299,7 @@ test('盾の装備・能力パネルはセット済みの有効/無効と盾条�
     member.equip.weapon=character.makeGear(game,'sword_t1');
     const source=readFileSync(new URL('../js/pages/party-page.js',import.meta.url),'utf8');
     const code=source.slice(source.indexOf('function shieldSkillStatus('),source.indexOf('// ---------------- スキル装備・取り外し'));
-    const context=vm.createContext({data,el,...growth,skillSummary});vm.runInContext(code,context);
+    const context=vm.createContext({fixedEquipmentRun,data,el,...growth,skillSummary});vm.runInContext(code,context);
     assert.match(context.shieldSkillStatus(member).textContent,/攻守一体：セット済み・効果無効（盾が必要）/);
     member.equip.offhand=character.makeGear(game,'shield_t1');
     assert.match(context.shieldSkillStatus(member).textContent,/攻守一体：有効/);

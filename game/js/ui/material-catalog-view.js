@@ -1,3 +1,4 @@
+import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { catalogNameMatches,catalogSearch } from './catalog-search.js';
 import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
@@ -21,7 +22,7 @@ export function materialCatalogRows(data,game) {
     return rows.get(id);
   };
   for(const id of new Set([...Object.keys(known).filter(id=>known[id]===true),...Object.keys(owned).filter(id=>owned[id]>0)]))ensure(id);
-  for(const id of new Set(game.catalog?.monsters??[])) {
+  for(const id of new Set(fixedEquipmentRun(game)?[]:game.catalog?.monsters??[])) {
     const monster=catalogMonster(data,id);
     if(!monster||monster.isRare||monster.arenaOnly||!monsterUnlocks(monster,game.catalog?.defeats?.[id]??0).drops)continue;
     for(const site of catalogSites(data,game,monster)) {

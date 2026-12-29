@@ -1,3 +1,4 @@
+import { fixedEquipmentRun } from '../js/fixed-equipment-acquisition.js';
 import { weaponHands } from '../js/dual-wield.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,8 +19,8 @@ const names = ['コモン', 'アンコモン', 'レア', 'エピック', 'レジ
 function render(equipment) {
   const selected = [], buttons = new Map();
   const data = { equipmentRules: { handsGenerations: { 1: { tome: 2 } } }, rarityTable: ids.slice(0, 7).map((id, i) => ({ id, name: names[i] })) };
-  const context = vm.createContext({
-    data, weaponHands, SLOTS: slots, SLOT_LABEL: Object.fromEntries(slots.map(s => [s, s])),
+  const context = vm.createContext({fixedEquipmentRun,
+    session:{game:{}},data, weaponHands, SLOTS: slots, SLOT_LABEL: Object.fromEntries(slots.map(s => [s, s])),
     m: { equip: equipment, equipmentRulesGeneration: 1 }, gearRarity, gearRarityLabel,
     gearDef: (_data, gear) => ({ id: gear.id, slot: gear.slot }),
     gearLabel: gear => gear.id,

@@ -1,3 +1,6 @@
+import { fixedLootCatalogView } from '../ui/fixed-loot-view.js';
+import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
+import { fixedCatalogView, magicStoneView, confirmStoneOperation, fixedDisposalView } from '../ui/new-equipment-view.js';
 import { blockedSaveMessage } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
@@ -73,8 +76,8 @@ const facilityCards = [
   { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
   { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
   { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
-  { id: 'workshop', name: '工房', icon: 'workshop', detail: '装備の強化・分解',
-    show: () => workshopView(data, session.game, act, rng, workshopSelection) },
+  { id: 'workshop', name: '工房', icon: 'workshop', detail: fixedEquipmentRun(session.game)?'装備・魔石の管理':'装備の強化・分解',
+    show: () => fixedEquipmentRun(session.game)?[magicStoneView(data,session,workshopSelection,{refresh:draw}),fixedDisposalView(data,session.game,workshopSelection.disposal??={},act,'dismantle')]:workshopView(data, session.game, act, rng, workshopSelection) },
   { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却', show: items },
   { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝利で転職先が増える' },
   { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
@@ -247,6 +250,7 @@ function temple() {
     const index = templeMember;
     const costs = feeLabel;
     if (!confirm(`${member.name}を${selected.name}に転職しますか？（${costs}）\n全装備を外して固定枠を解除し、新しいジョブのおまかせ装備を実行します。${levelWarning ? '\n'+levelWarning : ''}`)) return;
+    if(fixedEquipmentRun(g)){confirmStoneOperation(session,data,'changeJob',{memberId:member.id,jobId:selected.id},'転職して装備を変更しますか？',draw);return;}
     act(gg => {
       changeJobAndRecommend(data, gg, index, selected.id);
       const changed = gg.party[index];
@@ -285,7 +289,7 @@ function catalog(onHabitat) {
   const tabs = [
     ['monsters', 'モンスター図鑑'],
     ['items', '装備図鑑'],
-    ['enchant','エンチャント図鑑'],
+    ['enchant',fixedEquipmentRun(session.game)?'魔石図鑑':'エンチャント図鑑'],
     ['materials','素材図鑑'],
     ['loot','戦利品図鑑'],
   ];
@@ -297,10 +301,10 @@ function catalog(onHabitat) {
     for (const button of nav.children) button.setAttribute('aria-pressed', String(button.dataset.catalog === id));
     render(content, id === 'monsters'
       ? monsterCatalogView(data, session.game, monsterCatalogSelection)
-      : id === 'enchant' ? enchantCatalogView(data, session.game, enchantCatalogSelection, onHabitat)
+      : id === 'enchant' ? (fixedEquipmentRun(session.game)?magicStoneView(data,session,enchantCatalogSelection,{catalogOnly:true}):enchantCatalogView(data, session.game, enchantCatalogSelection, onHabitat))
       : id === 'materials' ? materialCatalogView(data,session.game,materialCatalogSelection,onHabitat)
-      : id === 'loot' ? lootCatalogView(data, session.game, lootCatalogSelection, onHabitat)
-      : equipmentCatalogView(data, session.game, equipmentCatalogSelection));
+      : id === 'loot' ? (fixedEquipmentRun(session.game)?fixedLootCatalogView(data,session.game,lootCatalogSelection,onHabitat):lootCatalogView(data, session.game, lootCatalogSelection, onHabitat))
+      : (fixedEquipmentRun(session.game)?fixedCatalogView(data,session.game,equipmentCatalogSelection):equipmentCatalogView(data, session.game, equipmentCatalogSelection)));
   }
   for (const [id, label] of tabs) {
     nav.append(el('button', {
@@ -342,7 +346,7 @@ function draw() {
 
 async function refresh() {
   if (blockedSaveMessage(session) || (!session.game && !session.run)) { draw(); return; }
-  data ??= await loadGameData();
+  data ??= await loadGameData({includeFixedEquipmentCatalog:fixedEquipmentRun(session.game)});
   if (session.game && !session.readOnly) {
     normalizeSessionGame(data, session);
     if (session.inDungeon || session.store.isCurrent()) session.save();
