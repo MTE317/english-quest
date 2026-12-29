@@ -131,9 +131,6 @@ export function storageView(data, game, state, { onProtect } = {}) {
         drawSubtype();
       }
       render(controls,
-        el('label',{class:'storage-filter storage-search'},'名前検索',
-          el('input',{type:'search',value:filter.query??'',placeholder:'名前の一部を入力','aria-label':'名前検索',
-            oninput:e=>{filter.query=e.target.value;refresh();}})),
         mode==='gear'?[
           selectControl('★','star',[['','すべて'],...stars.map(n=>[String(n),'★'+n])]),
           selectControl('レアリティ','rarity',[['','すべて'],...rarities]),
@@ -144,9 +141,9 @@ export function storageView(data, game, state, { onProtect } = {}) {
         el('label',{class:'storage-filter'},'並べ替え',
           el('select',{class:'select','aria-label':'所持品の並べ替え',onchange:e=>{state.sorts[mode]=sort=e.target.value;refresh();}},
             options.map(([id,title])=>option(id,title,sort)))),
-        el('button',{type:'button',class:'storage-reset',onclick:()=>{
+        mode==='gear' ? el('button',{type:'button',class:'storage-reset',onclick:()=>{
           for(const key of Object.keys(filter)) delete filter[key];drawControls();refresh();
-        }},'絞り込み解除'));
+        }},'絞り込み解除') : null);
     }
     const tabs=el('div',{class:'district-switch storage-tabs',role:'group','aria-label':'所持品の種類'},
       modes.map(m=>el('button',{type:'button','data-storage-tab':m.id,'aria-pressed':String(mode===m.id),

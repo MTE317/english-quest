@@ -367,7 +367,7 @@ export function workshopView(data, g, act, rng, selection) {
         `${targets.length}個をまとめて分解`));
     return el('section', { class: 'panel small dismantle-panel' },
       el('strong', {}, 'まとめて分解'),
-      el('p', { class: 'muted' }, '装備中・保護中の装備は残ります。一覧の検索条件とは別に指定します。'),
+      el('p', { class: 'muted' }, '装備中・保護中の装備は残ります。一覧の絞り込み条件とは別に指定します。'),
       el('button', { class: 'dismantle-all', 'aria-haspopup': 'dialog', disabled: !all.length,
         onclick: () => confirmDismantle(all, { all: true }) }, `すべて分解（${all.length}個）`),
       all.length ? el('p', { class: 'small' }, '全ページ・全レアリティ（強化済みを含む）') : el('p', {}, '分解できる装備はありません。'),

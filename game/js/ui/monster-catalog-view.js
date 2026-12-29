@@ -15,7 +15,6 @@ import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWi
 import { expeditionBattleAp } from '../battle.js?v=perf-step8-1';
 import { affinityView } from './enemy-affinity-view.js?v=perf-step8-1';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=battle-entrance-art-1';
-import { catalogNameMatches,catalogSearch,normalCatalogName } from './catalog-search.js';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 
 import { observedMonsterActions } from '../monster-knowledge.js?v=observed-actions-1';
@@ -238,13 +237,11 @@ export function monsterCatalogView(data, game, state) {
     render(panel, monsterCatalogDetail(data, game, monster));
   }
   function draw() {
-    const query=normalCatalogName(state.query);
     // Known entries first, followed by anonymous placeholders. The known-only
     // filters never reveal undiscovered regions, names or drops.
     const visible=[...discovered,...monsters.filter(m=>!encountered.has(m.id))].filter(m=>{
       const seen=encountered.has(m.id);
-      if((state.discoveredOnly||query||state.essence||state.star||state.region)&&!seen)return false;
-      if(query&&!catalogNameMatches(m.name,query))return false;
+      if((state.discoveredOnly||state.essence||state.star||state.region)&&!seen)return false;
       if(state.essence&&!discoveredEssences.get(m.id)?.has(state.essence))return false;
       if((state.star||state.region)&&!knownSites.get(m.id)?.some(n=>
         (!state.star||n.rank===Number(state.star))&&(!state.region||(n.region??1)===Number(state.region))))return false;
@@ -278,7 +275,6 @@ export function monsterCatalogView(data, game, state) {
     el('select',{class:'select',onchange:e=>filter(key,e.target.value)},
       el('option',{value:''},'すべて'),options.map(({value,label})=>el('option',{value,selected:state[key]===String(value)},label))));
   const controls=el('div',{class:'catalog-filters'},
-    catalogSearch('モンスター図鑑の名前検索',state,()=>{state.page=0;draw();}),
     el('label',{class:'small'},el('input',{type:'checkbox',checked:state.discoveredOnly,onchange:e=>filter('discoveredOnly',e.target.checked)}),'発見済みのみ'),
     stars.length?selectFilter('star','★',stars.map(n=>({value:String(n),label:'★'+n}))):null,
     regions.length?selectFilter('region','地域',regions.map(n=>({value:String(n),label:'MAP '+n}))):null,

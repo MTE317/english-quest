@@ -9,7 +9,6 @@ import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-
 import { fixedDisplayName } from './fixed-gear-card.js?v=gear-rates-1';
 import { gearTile } from './fixed-gear-dialog.js?v=gear-rates-1';
 const button=(label,onclick,disabled=false)=>el('button',{type:'button',onclick,disabled},label);
-const matchesGear=(g,query='')=>g.name.includes(query)||fixedDisplayName(g.name).includes(query)||g.typeLabel.includes(query);
 const quality=g=>fixedDisplayName(g.name)+' +'+g.quality+'（★'+g.star+'）';
 const note=text=>el('p',{class:'small muted'},text);
 const row=(label,content)=>el('label',{},label,content);
@@ -51,7 +50,7 @@ export async function confirmStoneOperation(session,data,type,fields,describe,re
 export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUnequip}){
   const root=el('section',{class:'panel'}), options=fixedInventoryForSlot(data,game,member.id,slot).entries;
   const draw=()=>{
-    const entries=options.filter(g=>matchesGear(g,state.query)).sort((a,b)=>b.star-a.star||b.quality-a.quality||a.uid-b.uid);
+    const entries=[...options].sort((a,b)=>b.star-a.star||b.quality-a.quality||a.uid-b.uid);
     const current=member.equip[slot]&&fixedGearView(data,member.equip[slot]);
     const candidate = g => gearTile(data,g,{inspect:()=>{
       const compare=compareFixedEquipment(data,game,member.id,slot,g.uid);
@@ -71,14 +70,13 @@ export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUneq
         extra:comparisonTable(previewRemoval(data,game,member.id,slot),'外した場合の変化'),
         action:{label:'装備を外す',disabled:readOnly,run:onUnequip},
       })})] : note('未装備'),
-      row('検索',el('input',{type:'search',value:state.query??'',onchange:e=>{state.query=e.target.value;state.page=0;draw();}})),
       ...gearPage(draw,entries,state,candidate));
   };draw();return root;
 }
 export function fixedStorageView(data,game,state,onProtect){
   const root=el('section',{class:'panel'});
-  const draw=()=>{const gear=game.storage.gear.map(g=>fixedGearView(data,g)).filter(g=>matchesGear(g,state.query)).sort((a,b)=>b.star-a.star||b.quality-a.quality);
-    render(root,row('装備検索',el('input',{type:'search',value:state.query??'',onchange:e=>{state.query=e.target.value;state.page=0;draw();}})),
+  const draw=()=>{const gear=game.storage.gear.map(g=>fixedGearView(data,g)).sort((a,b)=>b.star-a.star||b.quality-a.quality);
+    render(root,
       ...gearPage(draw,gear,state,g=>gearTile(data,g,{inspect:()=>({
         action:onProtect && {label:g.locked?'保護解除':'保護する',run:()=>onProtect(g.uid,!g.locked)},
       })})),
@@ -105,7 +103,7 @@ export function magicStoneView(data,session,state,{catalogOnly=false,refresh=()=
     state.member=member?.memberId;const actual=session.game.party.find(m=>m.id===state.member);
     const command=(type,fields,label)=>confirmStoneOperation(session,data,type,fields,label,refresh);
     const items=magicStoneCatalog.unlockedItems(stock.star,context.knownRaces)
-      .filter(i=>(i.name.includes(state.query??''))&&(!state.group||i.group===state.group));
+      .filter(i=>(!state.group||i.group===state.group));
     const recipeSection=i=>{const recipe=context.recipes?.get(i.itemId);
       return el('details',{},el('summary',{},i.name+' ／ '+i.value+' '+i.unit),note('容量 '+i.cost+' ／ 解禁★'+i.unlockStar),
         i.exclusive==='proc'&&note('正答した通常攻撃・対象の直接攻撃で追加付与。主対象に1行動1回まで。表示は耐性・ボス補正前。'+
@@ -125,7 +123,6 @@ export function magicStoneView(data,session,state,{catalogOnly=false,refresh=()=
         el('h4',{},'所持魔石'),stock.inventory.map(s=>el('div',{},note(s.definition.name+(s.definition.unlockStar>stock.star?'（★'+s.definition.unlockStar+'で装着可能）':'')),button('装着する',()=>command('equip',{uid:s.uid,memberId:state.member,slotIndex:free},actual.name+'に装着しますか？'),!stock.editable||s.definition.unlockStar>stock.star||free===undefined||(s.definition.group!=='all'&&s.definition.group!==member.weaponGroup)||member.usedKnownCapacity+s.definition.cost>member.capacity))),
         stock.members.filter(m=>m!==member).flatMap(m=>m.slots.map(s=>button((s.definition?.name??'不明な魔石')+'を移動',()=>command('transfer',{uid:s.uid,from:m.memberId,to:state.member,slotIndex:free},actual.name+'に移動しますか？'),!stock.editable||free===undefined)))
       ]:null,
-      row('魔石検索',el('input',{type:'search',value:state.query??'',onchange:e=>{state.query=e.target.value;state.page=0;draw();}})),
       row('武器系統',select([['','すべて'],['all','共通'],...Object.entries(magicStoneCatalog.master.group_map).map(([id,g])=>[id,g.name])],state.group??'',v=>{state.group=v;state.page=0;draw();},'武器系統')),
       ...listPage(draw,items,state,recipeSection));
   };draw();return root;

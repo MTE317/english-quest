@@ -104,8 +104,9 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     assert.doesNotMatch(one(picker, hasClass('equipment-current')).textContent, /装備性能は強化込み|武器特性：/,
       '削除済みの補足を復活させず、装備中の詳細を描画できる');
     const grid = one(picker, hasClass('storage-grid'));
-    const search=one(picker,n=>n.getAttribute('aria-label')==='装備の名前検索');
-    search.events.input({target:{value:'該当しない装備'}});
+    assert.equal(all(picker,n=>n.getAttribute('type')==='search').length,0);
+    const rarityFilter=one(picker,n=>n.getAttribute('aria-label')==='レアリティ');
+    rarityFilter.value='unique';rarityFilter.events.change();
     assert.equal(grid.children.length,0);
     assert.match(picker.textContent,/条件に合う装備がありません/);
     one(picker,buttonText('絞り込み解除')).click();

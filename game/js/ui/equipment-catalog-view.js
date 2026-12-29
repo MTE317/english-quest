@@ -1,4 +1,3 @@
-import { catalogNameMatches,catalogSearch,normalCatalogName } from './catalog-search.js';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -104,8 +103,7 @@ export function equipmentCatalogView(data, game, state) {
     render(summary,
       el('progress', {max:entries.length,value:count(entries),'aria-label':'★'+state.star+'の収集状況'}),
       el('span', {}, '共通 '+progress(common)+'　固有 '+progress(named)));
-    const matched = entries.filter(row => row.category === state.category && (!state.collectedOnly || row.collected)
-      && (!normalCatalogName(state.query) || (row.collected && catalogNameMatches(record(row).variants[0].item.name,state.query))))
+    const matched = entries.filter(row => row.category === state.category && (!state.collectedOnly || row.collected))
       .sort((a,b) => Number(b.collected) - Number(a.collected));
     const page=storagePage(matched,state.page??0); state.page=page.page;
     const visible=page.entries;
@@ -132,12 +130,12 @@ export function equipmentCatalogView(data, game, state) {
     }));
     grid.scrollTop = 0;
     if (selected) select(selected);
-    else {state.selected=null;render(panel,note(normalCatalogName(state.query)?'条件に合う入手済み装備がありません。':'★'+state.star+'の'+categories[state.category]+'はまだ入手していません。'));}
+    else {state.selected=null;render(panel,note('★'+state.star+'の'+categories[state.category]+'はまだ入手していません。'));}
     grid.hidden = !visible.length;
   }
   draw();
   return el('section', {class:'gear-catalog'}, stars,summary,tabs,
     el('div', {class:'gear-filter'}, note('帰還時に図鑑に登録'),filter),
-    catalogSearch('装備図鑑の名前検索',state,()=>{state.page=0;draw();}),resultCount,pages,
+    resultCount,pages,
     el('div', {class:'shop-layout'}, grid,panel));
 }

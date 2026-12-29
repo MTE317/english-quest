@@ -15,7 +15,6 @@ export const EQUIPMENT_PAGE_SIZE = 24;
 const rarityOrder = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'origin'];
 const collator = new Intl.Collator('ja', { numeric: true });
 const round = n => Math.round(n * 100) / 100;
-const normalizeSearch = value => String(value ?? '').normalize('NFKC').toLowerCase().trim();
 export const rarityOf = gearRarity;
 export const rarityLabel = gearRarityLabel;
 export function equipmentType(data, def) {
@@ -33,11 +32,9 @@ export function equipmentEntries(data, game, member, slot) {
   });
 }
 export function equipmentPage(entries, state = {}) {
-  const query = normalizeSearch(state.query);
   const filtered = entries.filter(e => (state.showUnavailable || e.check.ok) && (!state.type || e.subtype === state.type)
     && (!state.hands || e.hands === state.hands) && (!state.rarity || e.rarity === state.rarity)
-    && (!state.star || String(e.def.star) === String(state.star))
-    && (!query || normalizeSearch(e.def.name).includes(query)));
+    && (!state.star || String(e.def.star) === String(state.star)));
   filtered.sort((a,b) => {
     const sort = state.sort || 'type';
     const main = sort === 'rarity' ? rarityOrder.indexOf(b.rarity)-rarityOrder.indexOf(a.rarity)

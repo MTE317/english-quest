@@ -17,7 +17,7 @@ const makeGame=(count=10000)=>({storage:{gear:Array.from({length:count},(_,i)=>(
 test('1万個の個体を複合条件で絞り込み、保存順・個体データを変更しない',()=>{
   const game=makeGame(),before=structuredClone(game),all=storageEntries(data,game,'gear');
   assert.equal(all.length,10000);
-  const filtered=filterStorage(all,{star:'1',rarity:'rare',slot:'weapon',subtype:'sword',query:'鉄の剣'});
+  const filtered=filterStorage(all,{star:'1',rarity:'rare',slot:'weapon',subtype:'sword'});
   assert.ok(filtered.length>0);
   assert.ok(filtered.every(e=>e.rank===1&&e.rarity==='rare'&&e.subtype==='sword'));
   assert.equal(filterStorage(all,{slot:'shield',subtype:'sword'}).length,0);
@@ -64,7 +64,7 @@ class Element {
   input(value){this.events.input?.({target:{value}});}
 }
 const nodes=n=>[n,...n.children.flatMap(nodes)];
-test('実際の所持品ビューは48カードだけを生成し、ページ移動・絞り込み・検索が機能する',()=>{
+test('実際の所持品ビューは48カードだけを生成し、ページ移動・絞り込みが機能する',()=>{
   const saved={document:globalThis.document,Node:globalThis.Node};
   Object.assign(globalThis,{Node:Element,document:{createElement:t=>new Element(t),createTextNode:s=>new Element('',String(s))}});
   try{
@@ -94,9 +94,7 @@ test('実際の所持品ビューは48カードだけを生成し、ページ移
     find('data-storage-page','next').click();assert.equal(state.pages.gear,1);assert.equal(cards().length,48);
     find('aria-label','装備部位').change('shield');
     assert.equal(state.pages.gear,0);assert.ok(cards().every(n=>n.attrs['aria-label'].includes('鉄の盾')));
-    const search=find('aria-label','名前検索');search.input('存在しない名前');assert.equal(cards().length,0);
-    assert.match(root.textContent,/条件に合う所持品がありません/);
-    search.input('鉄');assert.equal(cards().length,48);
+    assert.doesNotMatch(root.textContent,/名前検索/);
     cards()[2].click();assert.equal(cards().filter(n=>n.attrs['aria-pressed']==='true').length,1);
     assert.deepEqual(game,before);
   }finally{Object.assign(globalThis,saved);}

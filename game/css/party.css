@@ -422,9 +422,7 @@
 .equipment-effect-list li { margin: 5px 0; overflow-wrap: anywhere; }
 .equipment-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .equipment-filters label { display: grid; gap: 4px; min-width: 0; font-size: .85rem; }
-.equipment-filters select, .equipment-filters input[type=search] { width: 100%; min-width: 0; box-sizing: border-box; }
-.equipment-filters .equipment-search { grid-column: 1 / -1; }
-.equipment-filters input[type=search] { min-height: 44px; padding: 8px; font: inherit; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; }
+.equipment-filters select { width: 100%; min-width: 0; box-sizing: border-box; }
 .equipment-filters .equipment-reset { grid-column: 1 / -1; margin: 0; }
 .equipment-filters .equipment-unavailable-toggle { display: flex; align-items: center; grid-column: 1 / -1; gap: 8px; }
 .equipment-unavailable-toggle input { width: 18px; height: 18px; margin: 0; }

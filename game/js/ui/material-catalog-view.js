@@ -2,7 +2,6 @@ import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
 import { revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
-import { catalogNameMatches,catalogSearch } from './catalog-search.js';
 import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 import { catalogMonster,monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
@@ -39,7 +38,7 @@ export function materialCatalogRows(data,game) {
   return [...rows.values()].sort((a,b)=>Number(b.collected)-Number(a.collected)||a.rank-b.rank||a.name.localeCompare(b.name,'ja'));
 }
 export function filterMaterialCatalog(rows,state={}) {
-  return rows.filter(row=>catalogNameMatches(row.name,state.query)&&(!state.rank||String(row.rank)===String(state.rank))
+  return rows.filter(row=>(!state.rank||String(row.rank)===String(state.rank))
     &&(!state.kind||row.kind===state.kind)&&(!state.collectedOnly||row.collected));
 }
 export function materialCatalogView(data,game,state,onHabitat) {
@@ -77,5 +76,5 @@ export function materialCatalogView(data,game,state,onHabitat) {
     el('label',{},el('input',{type:'checkbox',checked:state.collectedOnly,onchange:e=>filter('collectedOnly',e.target.checked)}),'入手済みのみ'));
   draw();
   return el('section',{class:'gear-catalog material-catalog','aria-label':'素材図鑑'},
-    catalogSearch('素材図鑑の名前検索',state,()=>{state.page=0;draw();}),controls,count,pages,el('div',{class:'shop-layout'},list,detail));
+    controls,count,pages,el('div',{class:'shop-layout'},list,detail));
 }

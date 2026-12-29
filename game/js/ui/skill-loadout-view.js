@@ -19,7 +19,7 @@ const small = text => el('small', {}, text);
 export function loadoutCategory(skill, summary) {
   if (skill.isFinal) return skillCategory({ ...skill, isFinal: false });
   if (skill.kind !== 'passive') return skill.kind === 'jump' ? '攻撃' : skillCategory(skill);
-  // 複合効果は一覧で一つの主分類に寄せる。検索は効果文全体を対象にする。
+  // 複合効果は一覧で一つの主分類に寄せる。
   const text = skill.name + summary;
   if (/探索|獲得|ドロップ|逃走|報酬|宝箱|二刀流|調査/.test(text)) return '特殊・探索';
   if (/回復|消費MP|MP消費|蘇生|治療|吸収|節約/.test(text)) return '回復・MP';
@@ -104,9 +104,7 @@ function filterControls(filters, entries, jobName, swapping, change) {
   const flags = [['usable', '使用可能のみ'], ['hide', '装備中を除外'], ['fits', swapping ? '交換可能のみ' : '空き容量内']];
   return [
     el('div', { class: 'ls-filters' },
-      select('job', '全ジョブ', jobs), select('category', '全分類', categories),
-      el('input', { type: 'search', value: filters.query ?? '', placeholder: 'スキル名・効果で検索',
-        'aria-label': 'スキル名・効果で検索', oninput: e => change('query', e.target.value) })),
+      select('job', '全ジョブ', jobs), select('category', '全分類', categories)),
     el('div', { class: 'ls-checks' }, flags.map(([key, text]) => {
       const forced = key === 'hide' && swapping;
       return el('label', {}, el('input', { type: 'checkbox', checked: forced || filters[key], disabled: forced,
@@ -253,10 +251,8 @@ export function loadoutView(data, session, index, state, { detailsButton, jobNam
       return node;
     }
     function paint() {
-      const query = filters.query?.trim().toLowerCase();
       const items = learned ? entries.filter(s =>
         (!filters.job || filters.job === s.job) && (!filters.category || filters.category === s.category)
-        && (!query || [s.name, jobName(s.job), s.summary].join(' ').toLowerCase().includes(query))
         && (!filters.usable || !s.reason) && (!(outgoing || filters.hide) || !s.equipped)
         && (!filters.fits || (!s.equipped && cost(s) <= available))) : ids.map(id => byId.get(id)).filter(Boolean);
       const selected = items.find(s => s.id === state.selected) ?? items[0];

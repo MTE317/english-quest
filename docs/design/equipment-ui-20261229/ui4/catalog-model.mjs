@@ -1,4 +1,3 @@
-import { catalogNameMatches } from '../../../../game/js/ui/catalog-search.js';
 
 import {stoneItems} from '../ui7/stone-display-contract.mjs';
 
@@ -24,7 +23,7 @@ export function materialSources(doc){
   return {rows,sources};
 }
 // Project first, filter second. Unknown master names and source identities never
-// participate in adventure-mode search, select options or rendered details.
+// participate in adventure-mode select options or rendered details.
 export function projectEquipment(rows,record,full=false){
   return rows.filter(r=>full||Object.hasOwn(record,r.id)).map(r=>{
     const highest=full?3:record[r.id];
@@ -51,4 +50,3 @@ export function sourceGroups(rows,key){
   }
   return [...groups.values()];
 }
-export function searchRows(rows,query){return rows.filter(r=>catalogNameMatches(r.name,query));}
