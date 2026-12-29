@@ -166,6 +166,26 @@ export function assertMagicStoneSave(data) {
   if(!data.run)return;
   if(data.run.snapshot)assertMagicStoneState(data.run.snapshot);
   const stored=data.run.expeditionStoneSnapshot;
+  const battle=data.run.battle;
+  if(battle?.magicStoneRoot)err('処理中の魔石行動は保存できません。');
+  if(battle?.magicStoneLoadouts){
+    if(!stored||!Array.isArray(battle.magicStoneLoadouts))err('戦闘の魔石情報が不正です。');
+    const expected=stored.members.filter(row=>row.stones.length);
+    const rows=battle.magicStoneLoadouts;
+    if(rows.length!==expected.length||rows.some(({memberId,mainWeaponRef,stones},i)=>
+      !same({memberId,mainWeaponRef,stones},expected[i])))
+      err('戦闘の魔石が遠征時の装着情報と一致しません。');
+    const targets=battle.enemies?.map(e=>e.magicStoneTargetId)??[];
+    if(targets.some(id=>typeof id!=='string'||!id)||new Set(targets).size!==targets.length)
+      err('戦闘の魔石対象IDが不正です。');
+    for(const [index,ally] of (battle.allies??[]).entries()){
+      const jump=ally.jump??ally.landingReady,root=jump?.magicStoneRoot;
+      if(!root)continue;
+      const member=data.game.party[index],row=rows.find(r=>r.memberId===member?.id);
+      if(!row||root.actorId!==member.id||root.actor!==index||root.originSkillId!==jump.skill.id||
+        !same(root.stonesSnapshot,row.stones))err('着地の魔石行動が不正です。');
+    }
+  }
   if(!stored) {
     if(hasMagicStoneInstances(data.game)||hasMagicStoneInstances(data.run.snapshot))
       err('遠征中の魔石スナップショットがありません。');
