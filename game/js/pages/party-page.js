@@ -1,3 +1,5 @@
+import { fixedGearView } from '../ui/fixed-equipment-bridge.js';
+import { fixedGearDetails, fixedDisplayName } from '../ui/fixed-gear-card.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { fixedPicker, fixedStorageView, confirmStoneOperation, magicStoneView } from '../ui/new-equipment-view.js';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
@@ -192,8 +194,9 @@ function showParty() {
 // ---------------- 1人の詳しい画面 ----------------
 function gearLabel(gear, member) {
   const def = gearDef(data, gear);
+  if (fixedEquipmentRun(session.game)) return fixedDisplayName(def.name) + ' +' + gear.quality + '（★' + def.star + '・重量' + def.fixedTraits.weight + '）';
   const apt = usesEquipmentWeight(member) ? null : aptitudeGrade(data, member.job, def);
-  const enh = fixedEquipmentRun(session.game) ? ' +'+gear.quality : gear.enh ? `+${gear.enh}` : '';
+  const enh = gear.enh ? `+${gear.enh}` : '';
   return `${def.name}${enh}（★${def.star}${apt ? `・適正${apt}` : usesEquipmentWeight(member) ? `・重量${definitionWeight(data,def)}` : ''}）`;
 }
 
@@ -343,6 +346,10 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
       const groups = SLOTS.flatMap(slot => {
         const gear = m.equip[slot];
         if (!gear) return [];
+        if (fixedEquipmentRun(session.game)) {
+          return [el('div', { class: 'ability-effect-group' }, el('h4', {}, SLOT_LABEL[slot]),
+            fixedGearDetails(data, fixedGearView(data, gear)))];
+        }
         const rows = equipmentEffectRows(data, m, gear);
         if (!rows.length) return [];
         return [el('div', { class: 'ability-effect-group' },

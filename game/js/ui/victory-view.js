@@ -1,6 +1,6 @@
 import { isFixedEquipmentGear } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedGearView } from './fixed-equipment-bridge.js';
-import { fixedGearDetails } from './new-equipment-view.js';
+import { fixedGearDetails, fixedGearHeading, fixedDisplayName } from './fixed-gear-card.js';
 import { QUALITY_CRYSTALS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID, isRarityCrystal } from '../rarity-items.js?v=affix-transfer-1';
 import { materialIcon } from './item-icons.js?v=material-detail-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
@@ -76,11 +76,12 @@ export function createLootIcons(data, loot, gearName, game) {
   const gearTiles = lootGearGroups(gear).flatMap(({ rarity, items }) => groupIdenticalGear(items).map(({item,count}) => {
     const def = definitionForInstance(data, item);
     const isFixed=isFixedEquipmentGear(item);
-    const name = isFixed?def.name+' +'+item.quality: def ? `${def.name}${item.enh > 0 ? ` +${item.enh}` : ''}` : gearName(item);
-    const button = el('button', { type: 'button', class: 'result-icon-tile', 'data-rarity': rarity,
-      'aria-label': `${name}、${(isFixed?'品質 +'+item.quality:gearRarityLabel(data, rarity))}の性能（${count}個）`, title: isFixed?'品質 +'+item.quality:gearRarityLabel(data,rarity), 'aria-pressed': 'false', onclick: () => {
+    const view = isFixed ? fixedGearView(data, item) : null;
+    const name = isFixed ? fixedDisplayName(def.name) : def ? `${def.name}${item.enh > 0 ? ` +${item.enh}` : ''}` : gearName(item);
+    const button = el('button', { type: 'button', class: isFixed ? 'result-icon-tile fg-option' : 'result-icon-tile', 'data-rarity': isFixed ? null : rarity,
+      'aria-label': `${name}、${(isFixed?'★'+view.star+'、品質 +'+item.quality:gearRarityLabel(data, rarity))}の性能（${count}個）`, title: isFixed?'品質 +'+item.quality:gearRarityLabel(data,rarity), 'aria-pressed': 'false', onclick: () => {
         for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
-        if(isFixed){render(detail,el('h4',{},name),fixedGearDetails(fixedGearView(data,item)));return;}
+        if(isFixed){render(detail,fixedGearDetails(data,view,{count}));return;}
         if (!def) {
           render(detail, el('h4', {}, name), el('p', {class:'muted small'}, 'この装備の性能を表示できません。'));
           return;
@@ -106,16 +107,20 @@ export function createLootIcons(data, loot, gearName, game) {
         const firstComparison = detail.querySelector('details');
         if (firstComparison) firstComparison.open = true;
       } },
+      isFixed ? fixedGearHeading(view, {count, compact:true}) : [
       el('span', { class: 'result-item-icon', 'aria-hidden': 'true' }, equipmentIcon(def, data) ?? uiIcon('gear')),
       el('span', { class: 'result-item-name' }, name),
-      el('span', { class: 'result-item-count rarity-star' }, '★' + (def?.star ?? '?') + ' ／ ×' + count));
+      el('span', { class: 'result-item-count rarity-star' }, '★' + (def?.star ?? '?') + ' ／ ×' + count)]);
     buttons.push(button);
     return el('li', {}, button);
   }));
-  return el('div', { class: 'victory-loot-groups' },
+  const fixedLoot = gear.length > 0 && gear.every(isFixedEquipmentGear);
+  if (fixedLoot) buttons[0].click();
+  return el('div', { class: fixedLoot ? 'victory-loot-groups fg-rewards' : 'victory-loot-groups' },
     gear.length ? el('p', { class: 'victory-loot-total' }, `装備 ${gear.length}個・${gearTiles.length}枠（同性能を集約）`) : null,
     el('div', { class: 'victory-loot-box' },
-      gear.length ? el('ul', { class: 'result-icon-grid', 'aria-label': '獲得装備一覧' }, gearTiles) : null,
+      gear.length ? el('ul', { class: fixedLoot ? 'result-icon-grid fg-loot' : 'result-icon-grid', 'aria-label': '獲得装備一覧' }, gearTiles) : null,
+      fixedLoot ? detail : null,
       materials.length ? el('h4',{},'獲得素材'):null,
       materials.length ? iconGrid([...materials].sort((a,b)=>Number(isRarityCrystal(b.id))-Number(isRarityCrystal(a.id))).map(({ id, count }) => ({
         name: data.materials.get(id)?.name ?? id, count, icon: () => materialIcon(data.materials.get(id), id),
@@ -123,7 +128,7 @@ export function createLootIcons(data, loot, gearName, game) {
       })), '獲得素材一覧') : null,
       clearMaterials.length?el('h4',{},'踏破報酬'):null,
       clearMaterials.length?iconGrid(clearMaterials.map(({id,count})=>({name:data.materials.get(id)?.name??id,count,icon:()=>materialIcon(data.materials.get(id),id)})),'踏破報酬一覧'):null),
-    gear.length ? detail : null);
+    gear.length && !fixedLoot ? detail : null);
 }
 
 /**
