@@ -123,9 +123,9 @@ test('fixed gear arena departure stone snapshot survives native save/reopen',()=
   assert.deepEqual(restored.run.battle.magicStoneLoadouts,b.magicStoneLoadouts);
   assert.deepEqual(restored.run.expeditionStoneSnapshot,run.expeditionStoneSnapshot);
 });
-test('all 16 proc families across ranks obey one-shot and intrinsic-roll suppression',()=>{
+test('all 19 proc families across ranks obey one-shot and intrinsic-roll suppression',()=>{
   const defs=magicStoneCatalog.listItems().filter(x=>x.group==='blade'&&x.exclusive==='proc');
-  assert.equal(defs.length,48);
+  assert.equal(defs.length,57);
   for(const def of defs){
     const root={originSkillId:'NORMAL',cm:1,ultimate:false,primaryTargetId:'e',stonesSnapshot:[{itemId:def.itemId}],
       positiveDirectHits:[{targetStableId:'e',damage:1}],intrinsicRolls:[],startStatusesByTarget:{e:[]}};
@@ -134,5 +134,31 @@ test('all 16 proc families across ranks obey one-shot and intrinsic-roll suppres
     assert.equal(stoneProcAttempt(b,null),null);
     root.procAttempted=false;root.intrinsicRolls=[{targetStableId:'e',statusId:def.target}];
     assert.equal(stoneProcAttempt(b,null),null);
+  }
+});
+
+test('attack stones apply taunt to the attacker, curse and doom to the enemy, with boss doom immunity',()=>{
+  for(const [key,star] of [['taunt',1],['curse',4],['doom',5]]){
+    let seen=false;
+    for(let seed=1;seed<=60;seed++){
+      const f=fixture(0,['gem_blade_proc_'+key+'_low'],seed,star);
+      const e=f.b.enemies[0];
+      e.statusAffinity[key]='★';
+      act(f,null,0);
+      if(e.statuses[key]){
+        assert.equal(e.statuses[key].actor,0);
+        assert.equal(e.statuses[key].turns,d.statusEffects.get(key).turns);
+        seen=true;
+        break;
+      }
+    }
+    assert.ok(seen,key);
+  }
+  for(let seed=1;seed<=12;seed++){
+    const f=fixture(0,['gem_blade_proc_doom_low'],seed,5);
+    f.b.enemies[0].boss=true;
+    f.b.enemies[0].statusAffinity.doom='★';
+    act(f,null,0);
+    assert.equal(f.b.enemies[0].statuses.doom,undefined);
   }
 });

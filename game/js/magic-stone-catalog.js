@@ -1,7 +1,6 @@
 import { MAGIC_STONE_MASTER } from './magic-stone-master-data.js';
 
 // All runtime item IDs and display values are projections of this one master.
-// Recipes are deliberately independent and disabled until the source PR is adopted.
 const fail = message => { throw new Error(message); };
 const deepFreeze = value => {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -13,14 +12,14 @@ const deepFreeze = value => {
 const token = /^[a-z][a-z0-9_]*$/;
 const GROUPS = ['blade','assault','reach','ranged','focus'];
 const RANKS = ['low','mid','high'];
-const EXCLUSIVE_COUNTS = { element:8, race:18, proc:16, pursuit:4 };
+const EXCLUSIVE_COUNTS = { element:8, race:18, proc:19, pursuit:4 };
 const expectedWeapons = [
   'sword','greatsword','katana','dagger','axe','hammer','fist','spear','scythe','whip',
   'bow','gun','staff','tome','instrument','fan',
 ];
 export function buildMagicStoneCatalog(source) {
   const master = structuredClone(source);
-  if (master?.version !== 2 || !Array.isArray(master.effects) || master.effects.length !== 63 ||
+  if (master?.version !== 2 || !Array.isArray(master.effects) || master.effects.length !== 65 ||
       !Array.isArray(master.ranks) || master.ranks.length !== 3 ||
       !master.group_map || Object.keys(master.group_map).length !== 5)
     fail('魔石マスターの形式が不正です。');
@@ -68,7 +67,7 @@ export function buildMagicStoneCatalog(source) {
       }
     }
   }
-  if (items.size!==693 || [...effects.values()].filter(e=>e.group_specific).length!==42 ||
+  if (items.size!==735 || [...effects.values()].filter(e=>e.group_specific).length!==45 ||
       Object.entries(EXCLUSIVE_COUNTS).some(([g,n])=>exclusives[g]!==n))
     fail('魔石の品数または排他グループが不正です。');
   deepFreeze(master);

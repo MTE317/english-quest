@@ -1,4 +1,4 @@
-// Generated from the approved V2 candidate. Do not edit values independently.
+// Generated from the V2 candidate + status-stones.json. Do not edit values independently.
 export const MAGIC_STONE_MASTER = {
   "version": 2,
   "group_map": {
@@ -673,9 +673,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        7,
-        14,
-        23
+        35,
+        60,
+        90
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -690,9 +690,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        6,
-        12,
-        19
+        30,
+        55,
+        80
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -707,9 +707,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        6,
-        11,
-        17
+        30,
+        55,
+        85
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -724,9 +724,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        6,
-        11,
-        17
+        40,
+        65,
+        90
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -741,9 +741,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        5,
-        10,
-        16
+        25,
+        45,
+        70
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -758,9 +758,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        4,
-        8,
-        12
+        20,
+        40,
+        65
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -775,9 +775,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        5,
-        10,
-        16
+        40,
+        65,
+        90
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -792,9 +792,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        3,
-        6,
-        9
+        15,
+        30,
+        50
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -809,9 +809,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        4,
-        8,
-        12
+        25,
+        45,
+        70
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -826,9 +826,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        4,
-        8,
-        12
+        25,
+        45,
+        70
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -843,9 +843,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        3,
-        6,
-        10
+        20,
+        35,
+        55
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -860,9 +860,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        3,
-        6,
-        10
+        20,
+        35,
+        55
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -877,9 +877,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        3,
-        5,
-        8
+        12,
+        25,
+        40
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -894,9 +894,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        3,
-        5,
-        8
+        15,
+        30,
+        45
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -911,9 +911,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        3,
-        5,
-        8
+        12,
+        25,
+        40
       ],
       "unit": "%",
       "unlock_star": 5,
@@ -928,14 +928,65 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        2,
-        4,
-        7
+        10,
+        20,
+        35
       ],
       "unit": "%",
       "unlock_star": 5,
       "group_specific": true,
       "target": "charm",
+      "exclusive": "proc",
+      "note": "正答時の自発直接攻撃、主対象・1行動1回。"
+    },
+    {
+      "id": "proc_taunt",
+      "name": "挑発",
+      "category": "状態異常付与",
+      "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
+      "values": [
+        35,
+        60,
+        90
+      ],
+      "unit": "%",
+      "unlock_star": 1,
+      "group_specific": true,
+      "target": "taunt",
+      "exclusive": "proc",
+      "note": "正答時の自発直接攻撃、主対象・1行動1回。"
+    },
+    {
+      "id": "proc_curse",
+      "name": "呪い",
+      "category": "状態異常付与",
+      "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
+      "values": [
+        35,
+        60,
+        85
+      ],
+      "unit": "%",
+      "unlock_star": 4,
+      "group_specific": true,
+      "target": "curse",
+      "exclusive": "proc",
+      "note": "正答時の自発直接攻撃、主対象・1行動1回。"
+    },
+    {
+      "id": "proc_doom",
+      "name": "死の宣告",
+      "category": "状態異常付与",
+      "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
+      "values": [
+        10,
+        20,
+        35
+      ],
+      "unit": "%",
+      "unlock_star": 5,
+      "group_specific": true,
+      "target": "doom",
       "exclusive": "proc",
       "note": "正答時の自発直接攻撃、主対象・1行動1回。"
     },
@@ -1057,21 +1108,6 @@ export const MAGIC_STONE_MASTER = {
       "unlock_star": 3,
       "group_specific": false,
       "note": "自身の技能・魔石由来。既存の同時DOT上限を維持。"
-    },
-    {
-      "id": "taunt",
-      "name": "誘引",
-      "category": "状態異常戦術",
-      "effect": "技能固有の挑発基礎付与率へのポイント加算",
-      "values": [
-        3,
-        6,
-        10
-      ],
-      "unit": "pt",
-      "unlock_star": 1,
-      "group_specific": false,
-      "note": "耐性・ボス補正・最終付与上限は現行維持。"
     },
     {
       "id": "atk_normal",

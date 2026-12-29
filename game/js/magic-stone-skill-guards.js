@@ -1,9 +1,9 @@
 import { GUARD_CODES, GUARD_EFFECTS, GUARD_ROWS } from './magic-stone-skill-guard-data.js';
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 const index=new Map(GUARD_EFFECTS.map((id,i)=>[id,i]));
-if(index.size!==63 || GUARD_EFFECTS.some(id=>!magicStoneCatalog.effect(id)) ||
+if(index.size!==65 || GUARD_EFFECTS.some(id=>!magicStoneCatalog.effect(id)) ||
   Object.keys(GUARD_ROWS).length!==851 || !Object.hasOwn(GUARD_ROWS,'NORMAL') ||
-  Object.values(GUARD_ROWS).some(row=>row.length!==63 || [...row].some(code=>!Object.hasOwn(GUARD_CODES,code))))
+  Object.values(GUARD_ROWS).some(row=>row.length!==65 || [...row].some(code=>!Object.hasOwn(GUARD_CODES,code))))
   throw new Error('魔石技能判定表が不正です。');
 
 /** A static eligibility mode is NOT runtime permission. B-5.2+ validates the actual packet. */

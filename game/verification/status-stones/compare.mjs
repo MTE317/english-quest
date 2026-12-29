@@ -16,6 +16,7 @@ import {rngFor} from '../../../sim/balance.mjs';
 const d=await loadLiveData({fixedEquipmentPublicRelease:true});
 const legacy=!!catalog.effect('taunt');
 const count=Number(process.env.SEEDS??3);
+const stress=process.env.STRESS==='1';
 const accuracy=Number(process.env.ACCURACY??1);
 const file=process.env.OUT;
 const pref={warrior:['attack','self_buff','passive'],knight:['ally_buff','party_buff','attack','passive'],thief:['attack','status','debuff','passive'],white_mage:['heal','heal_all','cure','cure_all','revive','passive'],bard:['party_buff','ally_buff','cure','attack','passive'],black_mage:['attack','passive','debuff']};
@@ -34,11 +35,11 @@ function prepare(star){
   assert.equal(magicStoneProgressStar(d,g),star);
   const models=d.fixedEquipmentCatalog.atStar(star);
   for(const m of g.party){
-    m.lv=star*10-5;
-    m.ap=star*250;
+    m.lv=star*10-(stress?9:5);
+    m.ap=star*(stress?40:250);
     train(m);
     g.storage.gear=mintFixedEquipmentBatch(d.fixedEquipmentCatalog,g,
-      models.flatMap(x=>Array.from({length:x.category==='accessory'?2:1},()=>({id:x.id,quality:1}))));
+      models.flatMap(x=>Array.from({length:x.category==='accessory'?2:1},()=>({id:x.id,quality:stress?0:1}))));
     equipRecommended(d,g,m,{targetStar:star});
     assert(m.equip.weapon);
     m.hp=maxHp(d,m);m.mp=maxMp(d,m);
@@ -75,7 +76,7 @@ function kit(g,star,mode){
 
 for(let star=Number(process.env.FROM??1);star<=Number(process.env.TO??12);star++){
   const base=prepare(star);
-  const modes=legacy?['attack','status','mixed']:['attack','status','mixed','special',...(star>=3?['control','stun']:[])];
+  const modes=stress?['attack','status','mixed']:legacy?['attack','status','mixed']:['attack','status','mixed','special',...(star>=3?['control','stun']:[])];
   const teams=modes.map(mode=>[mode,kit(structuredClone(base),star,mode)]);
   const nodes=d.worldRoutes.nodes.filter(n=>!n.pending&&n.rank===star);
   const rows=[];
@@ -85,7 +86,7 @@ for(let star=Number(process.env.FROM??1);star<=Number(process.env.TO??12);star++
     const bosses=floors.filter(r=>r.worldFixedEncounter?.boss);
     for(let s=0;s<count;s++){
       const trials=[...bosses];
-      if(field.length)trials.push(field[s%field.length]);
+      if(field.length&&!stress)trials.push(field[s%field.length]);
       for(const r of trials){
         const seed=seedFor('status19',n.id,r.floor,s);
         const enemies=makeEncounter(d,n.id,r.floor,rngFor(seed));
@@ -111,5 +112,11 @@ for(let star=Number(process.env.FROM??1);star<=Number(process.env.TO??12);star++
     const sum=f=>a.reduce((t,x)=>t+f(x),0);
     result[mode+'_'+type]=[a.length,sum(x=>+(x[6]==='win')),sum(x=>x[7]),sum(x=>x[8]),Math.round(sum(x=>100*x[9]/x[10])),sum(x=>x[11]),sum(x=>x[12]),sum(x=>x[13]),sum(x=>+(x[6]==='timeout')),sum(x=>x[15])];
   }
-  console.log('STONE19 '+JSON.stringify({star,legacy,result}));
+  const events={};
+  for(const r of rows){
+    const k=r[2]+'_'+r[1];events[k]??={};
+    for(const [id,n] of Object.entries(r[14]))events[k][id]=(events[k][id]??0)+n;
+  }
+  console.log('EVENTS19 '+JSON.stringify({star,legacy,stress,events}));
+  console.log('STONE19 '+JSON.stringify({star,legacy,stress,result}));
 }
