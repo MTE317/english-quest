@@ -1,3 +1,4 @@
+import { fixedVictoryRole, rollFixedControlMaterials, rollFixedClearExploration } from './fixed-equipment-acquisition.js';
 import { MATERIAL_A_SITES as sites, MATERIAL_A_JEWELS as jewels, MATERIAL_A_CONFIG as C } from './material-economy-a-data.js';
 import { equipStone, imprintStone, luckStone, STONE_V3, pickStone } from './adventure-stones-v3.js';
 export { C as MATERIAL_A_CONFIG };
@@ -19,35 +20,37 @@ const add=(out,id,n=1)=>{out[id]=(out[id]??0)+n;};
 const grade=(weights,rng)=>pickStone(weights.map((w,i)=>[i,w]),rng);
 const imprintGrade=(star,role,rng)=>grade(C.imprintGrade[star<=4?0:star<=8?1:2][role],rng);
 const luckGrade=(star,role,rng)=>grade(C.oldLuckGrade[star<=2?0:star<=4?1:star<=8?2:3][role],rng);
-export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=null,multiplier=1}={}){
+export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=null,multiplier=1,fixedEquipment=false}={}){
   const p=sites[site], out={};if(!p)return out;
   const role=Math.max(-1,...enemies.map(e=>C.roleOrder.indexOf(e.role)));
   if(role>=0){
-    if(rng()<C.perBattle.equipment[role])add(out,equipStone(pickStone(p.equip,rng)));
+    if(!fixedEquipment&&rng()<C.perBattle.equipment[role])add(out,equipStone(pickStone(p.equip,rng)));
     if(rng()<C.perBattle.imprint[role])for(let i=0;i<C.perBattle.imprintQuantity[role];i++){
       const family=pickStone(p.imprint,rng);
       if(family!=='race:'+rareType)add(out,imprintStone(family,imprintGrade(star,role,rng)));
     }
     if(rng()<C.perBattle.jewel[role]*multiplier&&!(role===4&&p.jewel==='bounty'))add(out,jewelId(p.jewel));
-    if(rng()<C.oldLuckRates[role])for(let i=0;i<(role===4?2:1);i++)add(out,luckStone(luckGrade(star,role,rng)));
+    if(!fixedEquipment&&rng()<C.oldLuckRates[role])for(let i=0;i<(role===4?2:1);i++)add(out,luckStone(luckGrade(star,role,rng)));
   }
-  if(rare?.reward==='crystal')for(let i=0;i<2;i++)add(out,luckStone(luckGrade(star,5,rng)));
+  if(!fixedEquipment&&rare?.reward==='crystal')for(let i=0;i<2;i++)add(out,luckStone(luckGrade(star,5,rng)));
+  if(fixedEquipment)for(const [id,count] of Object.entries(rollFixedControlMaterials(star,fixedVictoryRole(enemies.map(e=>e.role)),rng,{rareCrystal:rare?.reward==='crystal'})))add(out,id,count);
   return out;
 }
-export function validFirstMaterialChoice(site,choice){
-  const p=sites[site];return !!p&&p.equip.some(([id])=>id===choice?.kind)&&p.imprint.some(([id])=>id===choice?.family);
+export function validFirstMaterialChoice(site,choice,{fixedEquipment=false}={}){
+  const p=sites[site];return !!p&&(fixedEquipment?choice?.kind===undefined:p.equip.some(([id])=>id===choice?.kind))&&p.imprint.some(([id])=>id===choice?.family);
 }
-export function rollClearMaterialA(site,star,first,rng,choice,multiplier=1){
+export function rollClearMaterialA(site,star,first,rng,choice,multiplier=1,{fixedEquipment=false}={}){
   const p=sites[site],out={};if(!p)return out;
-  if(rng()<C.clear.equipment)add(out,equipStone(pickStone(p.equip,rng)));
+  if(!fixedEquipment&&rng()<C.clear.equipment)add(out,equipStone(pickStone(p.equip,rng)));
   if(rng()<C.clear.imprint)add(out,imprintStone(pickStone(p.imprint,rng),imprintGrade(star,1,rng)));
   if(rng()<C.clear.jewel*multiplier)add(out,jewelId(p.jewel));
   if(first){
-    if(choice&&!validFirstMaterialChoice(site,choice))throw Error('この地点の初踏破素材を選択してください。');
-    add(out,equipStone(choice?.kind??p.equip[0][0]));
+    if(choice&&!validFirstMaterialChoice(site,choice,{fixedEquipment}))throw Error('この地点の初踏破素材を選択してください。');
+    if(!fixedEquipment)add(out,equipStone(choice?.kind??p.equip[0][0]));
     add(out,imprintStone(choice?.family??p.imprint[0][0],0));
     if(site===C.clear.tutorialOnly.siteId)add(out,jewelId(C.clear.tutorialOnly.jewel),C.clear.tutorialOnly.count);
   }
+  if(fixedEquipment)for(const [id,count] of Object.entries(rollFixedClearExploration(star,first,rng)))add(out,id,count);
   return out;
 }
 export function guildMaterialA(key,stock={},choice){

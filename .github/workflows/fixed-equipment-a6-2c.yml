@@ -1,0 +1,24 @@
+name: Fixed equipment A6-2c
+on:
+  pull_request:
+    paths:
+      - 'game/js/fixed-equipment*.js'
+      - 'game/js/loot.js'
+      - 'game/js/dungeon.js'
+      - 'game/js/adventure-effects-v4.js'
+      - 'game/js/material-economy-a.js'
+      - 'game/js/game-state.js'
+      - 'game/js/gamedata.js'
+      - 'game/tests/fixed-equipment-acquisition*.test.js'
+      - '.github/workflows/fixed-equipment-a6-2c.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test game/tests/fixed-equipment-acquisition.test.js game/tests/fixed-equipment-acquisition-live.test.js

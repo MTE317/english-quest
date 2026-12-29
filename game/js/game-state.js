@@ -1,3 +1,5 @@
+import { fixedEquipmentRun, assertFixedParty } from './fixed-equipment-acquisition.js';
+import { issueFixedStartingEquipment } from './fixed-equipment-starter.js';
 import { materialCleanupActive } from "./material-cleanup.js";
 import { emptyMagicStoneState } from './magic-stone-state.js';
 import { stoneV3Active } from './adventure-stones-v3.js';
@@ -50,7 +52,7 @@ export function defaultPartySpecs(data) {
  * @param options partySize は過去の比較用編成を読み込む場合だけ明示する。画面は常に PARTY_SIZE を使う。
  * 最初のお金と日付は data にまだないので、balance.json の new_game があればそれを使う（docs/requests.md で依頼中）
  */
-export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {}) {
+export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE, fixedEquipment = false } = {}) {
   if (!Array.isArray(partySpecs) || partySpecs.length !== partySize) throw new Error(`パーティーは${partySize}人`);
   if (arenaJobsActive(data) && partySpecs.some(s=>data.jobsById.get(s.job)?.tier!=='base')) throw Error('初期ジョブのみ選択できます。');
   const start = data.balance.new_game ?? {};
@@ -92,7 +94,8 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
   }
   issueStartingEquipment(data, game);
   if (data.currentBattleOnly) initializeCurrentBattleRules(game);
-  return normalizeGame(data, game, null, { expandParty: partySize === PARTY_SIZE });
+  const prepared=normalizeGame(data, game, null, { expandParty: partySize === PARTY_SIZE });
+  return fixedEquipment?issueFixedStartingEquipment(data,prepared):prepared;
 }
 
 /**
@@ -147,6 +150,8 @@ function assertCurrentBattleRules(game, run) {
 }
 
 function assertGameProgress(data, game, run) {
+  if(fixedEquipmentRun(game)){assertFixedParty(data,game,run);if(run?.snapshot)assertFixedParty(data,run.snapshot);}
+  else if(fixedEquipmentRun(run))throw Error('新旧遠征の混在はできません。');
   assertCurrentWorldProgress(data, game, run);
   if (data.currentSkillCatalogOnly) {
     // v5の現行セーブを維持する。刷新前の進行を旧技能なしで変換・補償はしない。

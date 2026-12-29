@@ -1,3 +1,5 @@
+import { fixedEquipmentRun, assertFixedParty, fixedDropSite } from './fixed-equipment-acquisition.js';
+import { dungeonProfileV4 } from './affix-design-v4.js';
 import { materialAActive, jewelMultiplier, rollClearMaterialA, validFirstMaterialChoice } from './material-economy-a.js';
 import { materialCleanupActive } from "./material-cleanup.js";
 import { stoneV3Active, rollClearStones, STONE_V3 } from './adventure-stones-v3.js';
@@ -92,6 +94,7 @@ export function allowedStones(lex) {
  * @param quizState QuestionPicker の toState()（出題の状態）
  */
 export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions }) {
+  if(fixedEquipmentRun(session.game)){assertFixedParty(data,session.game);if(!publicDiscoveryExpedition(data)||!worldNode(data,dungeonId))throw Error('固定装備の遠征対象外です。');}
   if(publicDiscoveryExpedition(data)&&!worldNode(data,dungeonId))throw Error('この冒険先はまだ発見していません。');
   assertExpeditionWeight(data, session.game, session.run);
   recoverTownParty(data, session.game, session.run);
@@ -171,6 +174,7 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
       if(!incenseMatchesStar(x,node.rank))delete run.incense[slot];
   }
   if(materialAActive(data))run.jewelDropMultiplier=jewelMultiplier(data,game,node.rank);
+  if(fixedEquipmentRun(run))run.fixedEquipmentDropSite=fixedDropSite(node.rank,node.id,dungeonProfileV4(node.id)?.category??null);
   run.dungeonId = node.id;
   run.floor = 1;
   run.battleIndex = 0;
@@ -387,7 +391,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     throw Error('旧方式のお香は使用できません。');
   const ctx=v4?adventureContextV4(data,session.game,dungeonId):null;
   const firstStoneChoice=adventureQuote?.firstStoneChoice;
-  if(firstStoneChoice&&(!ctx?.stoneV3||ctx.cleared||(materialAActive(data)?!validFirstMaterialChoice(node.id,firstStoneChoice):!STONE_V3.kindsByStar[node.rank].includes(firstStoneChoice.kind)||!Object.hasOwn(STONE_V3.imprintNames,firstStoneChoice.family))))
+  if(firstStoneChoice&&(!ctx?.stoneV3||ctx.cleared||(materialAActive(data)?!validFirstMaterialChoice(node.id,firstStoneChoice,{fixedEquipment:fixedEquipmentRun(session.game)}):!STONE_V3.kindsByStar[node.rank].includes(firstStoneChoice.kind)||!Object.hasOwn(STONE_V3.imprintNames,firstStoneChoice.family))))
     throw Error('初踏破報酬の指定が不正です。');
   const quote=v4?quoteAdventureEffectsV4(session.game,ctx,selection,adventureQuoteOptions):null;
   if(v4&&quote.gold+fee>session.game.gold)throw Error('遠征費と追加効果の合計ゴールドが不足しています。');
@@ -398,6 +402,10 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   const legacy=v4?null:prepareLegacyDeparture(data,session,node,{bountyLure,dropIncenseId,alchemySelection,resistanceIncense,incenseSelection});
   const {shared,alchemy,guards=[],dropIncense}=legacy??{};
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
+    if(fixedEquipmentRun(game)){
+      run.fixedEquipmentSchema=game.fixedEquipmentSchema;
+      run.fixedEquipmentRng=Math.imul((seed>>>0)^0xa9e2041d,0x9e3779b1)>>>0;
+    }
     pinEnemyStatPreview(data,run);
     pinEnemyActionCounts(data,run);
     run.levelBasedXp = usesLevelBasedExpeditionXp(data, dungeonId);
@@ -954,12 +962,13 @@ export function afterBattle(data, session, updateTown) {
       const partyDropBonus = !materialCleanupActive(data)&&!run.training && run.worldVersion === 2 ? explorationBonus(g) : 0;
       const dropBonus = materialCleanupActive(data)?0:partyDropBonus + Math.max(0, ...survivors.map((m) => (memberMods(data, m).drop ?? 0) + (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'DROP'):equipmentRate(data,m,'DROP'))));
       const goldBonus = Math.max(0, ...survivors.map((m) => memberMods(data, m).gold ?? 0));
-      loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run });
+      if(fixedEquipmentRun(run)&&(!Number.isSafeInteger(run.fixedEquipmentRng)||run.fixedEquipmentRng<0||run.fixedEquipmentRng>0xffffffff))throw Error('固定装備の乱数状態が不正です。');
+      loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run, ...(fixedEquipmentRun(run)?{equipmentRng:seededRng(run,'fixedEquipmentRng')}:{} ) });
       const star=data.dungeons.get(run.dungeonId).rank;
       const last=run.floor===runFloorCount(data,run)&&run.battleIndex+1>=runFloorRow(data,run).battles;
       if(run.adventureStonesV3&&last&&(materialAActive(data)||b.encounterKind!=='bounty')){
         const first=!(g.cleared?.[run.dungeonId]>0);
-        const reward=materialAActive(data)?rollClearMaterialA(run.dungeonId,star,first,seededRng(run),run.stoneFirstClear,run.jewelDropMultiplier??1):rollClearStones(run.dungeonId,star,first,run.adventureEffectsV4,seededRng(run),run.stoneFirstClear);
+        const reward=materialAActive(data)?rollClearMaterialA(run.dungeonId,star,first,seededRng(run),run.stoneFirstClear,run.jewelDropMultiplier??1,{fixedEquipment:fixedEquipmentRun(run)}):rollClearStones(run.dungeonId,star,first,run.adventureEffectsV4,seededRng(run),run.stoneFirstClear);
         if(materialAActive(data))loot.clearMaterials=Object.entries(reward).map(([id,count])=>({id,count}));
         for(const [id,count] of Object.entries(reward)){
           const row=loot.materials.find(m=>m.id===id);if(row)row.count+=count;else loot.materials.push({id,count});
