@@ -133,6 +133,26 @@ export function incompatibleMagicStoneUids(game,memberId,newGroup) {
   }).map(s=>s.uid).sort();
 }
 
+// Keep the exact identity in already-saved expeditions. A retired stone
+// has no catalog entry, so it cannot grant effects, be made or equipped.
+export function retiredLureRank(itemId) {
+  return /^gem_all_taunt_(low|mid|high)$/.exec(itemId)?.[1]??null;
+}
+
+export function returnRetiredLures(game,weaponKind) {
+  for(const s of game.magicStoneV1?.instances??[]) {
+    const rank=retiredLureRank(s.itemId);
+    if(!rank)continue;
+    const owner=game.party.find(m=>m.id===s.ownerMemberId);
+    const groupFor=m=>m?.equip?.weapon?magicStoneCatalog.weaponGroup(weaponKind(m.equip.weapon)):null;
+    const group=groupFor(owner)??game.party.map(groupFor).find(Boolean)??'blade';
+    s.itemId='gem_'+group+'_proc_taunt_'+rank;
+    // Do not redirect attacks or conflict with another proc without player choice.
+    s.ownerMemberId=null;
+    s.slotIndex=null;
+  }
+}
+
 /** Frozen expedition projection; mainWeaponRef is resolved with the same gear
  * definition when B-5.2 consumes the snapshot, not from the live weapon. */
 export function expeditionMagicStoneSnapshot(game) {
@@ -141,7 +161,8 @@ export function expeditionMagicStoneSnapshot(game) {
     schemaVersion: MAGIC_STONE_SCHEMA,
     members:(game.party??[]).map(m=>({memberId:m.id,mainWeaponRef:weaponRef(m),
       stones:equippedMagicStones(game,m.id).flatMap(s=>{
-        const def=magicStoneCatalog.item(s.itemId);
+        const rank=retiredLureRank(s.itemId);
+        const def=rank?{effectId:'taunt',rank,group:'all'}:magicStoneCatalog.item(s.itemId);
         return def?[{uid:s.uid,itemId:s.itemId,effectId:def.effectId,rank:def.rank,group:def.group,slotIndex:s.slotIndex}]:[];
       })})),
   };

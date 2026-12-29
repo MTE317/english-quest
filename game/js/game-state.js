@@ -1,7 +1,7 @@
 import { fixedEquipmentRun, assertFixedParty } from './fixed-equipment-acquisition.js';
 import { issueFixedStartingEquipment } from './fixed-equipment-starter.js';
 import { materialCleanupActive } from "./material-cleanup.js";
-import { emptyMagicStoneState } from './magic-stone-state.js';
+import { emptyMagicStoneState, returnRetiredLures } from './magic-stone-state.js';
 import { stoneV3Active } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { RETIRED_ADVENTURE_MATERIALS_V4 } from './adventure-rewards-v4.js?v=perf-step8-1';
@@ -458,6 +458,8 @@ export function normalizeSessionGame(data, session) {
     try {
       const pending = structuredClone(session.state);
       normalizeGame(data, pending.game, pending.run);
+      if(!pending.run && !session.readOnly && data.fixedEquipmentPublicRelease)
+        returnRetiredLures(pending.game,gear=>gearDef(data,gear)?.kind);
       session.state = pending;
       return session.game;
     } catch (error) {

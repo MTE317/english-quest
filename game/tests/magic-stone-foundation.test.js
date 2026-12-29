@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { magicStoneCatalog, buildMagicStoneCatalog, magicStoneCapacity, loadMagicStoneSkillGuards } from '../js/magic-stone-catalog.js';
 import { magicStoneGuard, isKnownMagicStoneSkill } from '../js/magic-stone-skill-guards.js';
-import { emptyMagicStoneState, magicStoneProgressStar, magicStoneInventoryView, validateMagicStoneLoadout,
+import {magicStoneBattleLoadouts} from '../js/magic-stone-combat.js';
+import {returnRetiredLures, expeditionMagicStoneSnapshot, emptyMagicStoneState, magicStoneProgressStar, magicStoneInventoryView, validateMagicStoneLoadout,
   assertMagicStoneState, readMagicStoneState, MAGIC_STONE_TOWN_TX } from '../js/magic-stone-state.js';
 import { createMagicStoneRecipeCatalog, planMagicStoneCommand, quoteMagicStoneCraft,
   previewMagicStoneChange } from '../js/magic-stone-transactions.js';
@@ -231,4 +232,26 @@ test('corruption, future schema, unknown item quarantine, old v5 omitted state u
   const broken=reopen(storage);assert.equal(broken.loadStatus,'broken');assert.equal(storage.getItem(SAVE_KEY),raw);
   const legacy=baseGame();delete legacy.magicStoneV1;const fresh=new MemoryStorage(),old=reopen(fresh);
   old.startNew(legacy);assert.equal(Object.hasOwn(reopen(fresh).game,'magicStoneV1'),false);
+});
+
+test('retired lure keeps an old expedition readable and returns to town as an unequipped taunt stone once',()=>{
+  const mem=new MemoryStorage(),s=reopen(mem);
+  const game=baseGame();
+  game.magicStoneV1.nextUid=3;
+  game.magicStoneV1.instances=[
+    {uid:'ms:1',itemId:'gem_all_taunt_mid',ownerMemberId:'m1',slotIndex:1},
+    {uid:'ms:2',itemId:'gem_blade_proc_poison_low',ownerMemberId:'m1',slotIndex:0}
+  ];
+  s.startNew(game);
+  s.enterDungeon({dungeonId:'site',worldVersion:2},()=>{});
+  const resumed=reopen(mem);
+  assert.equal(resumed.loadStatus,'ok');
+  const snapshot=resumed.run.expeditionStoneSnapshot;
+  assert.deepEqual(snapshot.members[0].stones[1],{uid:'ms:1',itemId:'gem_all_taunt_mid',effectId:'taunt',rank:'mid',group:'all',slotIndex:1});
+  assert.equal(magicStoneBattleLoadouts(resumed.game,snapshot,{star:5,groupFor:()=>'blade'})?.length,1);
+  resumed.wipe();
+  returnRetiredLures(resumed.game,()=> 'sword');
+  returnRetiredLures(resumed.game,()=> 'axe');
+  assert.deepEqual(resumed.game.magicStoneV1.instances[0],{uid:'ms:1',itemId:'gem_blade_proc_taunt_mid',ownerMemberId:null,slotIndex:null});
+  assert.equal(expeditionMagicStoneSnapshot(resumed.game).members[0].stones.length,1);
 });
