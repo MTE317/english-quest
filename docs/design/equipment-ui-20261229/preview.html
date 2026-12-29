@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Quest 装備・魔石 UI 試作</title>
+<link rel="stylesheet" href="../../../game/css/style.css">
+<link rel="stylesheet" href="preview.css">
+<script defer src="preview.js"></script>
+</head>
+<body>
+<main class="app prototype">
+  <header class="preview-header">
+    <span class="eyebrow">ENGLISH QUEST / UI試作</span>
+    <h1 id="screen-title">パーティー</h1>
+    <p class="small muted">設計確認用・ゲーム本体やセーブには反映しません。</p>
+    <div class="status-line"><label for="progress">攻略到達</label><select id="progress"><option value="1">★1</option><option value="5" selected>★5</option><option value="9">★9</option><option value="12">★12</option></select><span id="gold"></span></div>
+  </header>
+  <nav class="preview-tabs" aria-label="試作画面">
+    <button type="button" data-screen="equip" aria-pressed="true">魔石装着</button>
+    <button type="button" data-screen="craft" aria-pressed="false">魔石制作</button>
+    <button type="button" data-screen="gear" aria-pressed="false">装備比較</button>
+  </nav>
+  <section id="content" aria-labelledby="screen-title"></section>
+  <p class="notice" role="status" id="notice"></p>
+  <button type="button" id="reset" class="ghost">試作をリセット</button>
+</main>
+</body>
+</html>

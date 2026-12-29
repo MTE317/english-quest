@@ -1,0 +1,45 @@
+.prototype { max-width:520px; padding:12px 12px 28px; }
+.preview-header { background:linear-gradient(100deg,#182326f0,#1c2529b3),url('../../../game/art/town.webp') center/cover; border:1px solid var(--line); border-radius:12px; padding:16px; }
+.preview-header h1 { margin:3px 0; font-size:1.45rem; line-height:1.3; }
+.eyebrow { color:var(--accent); font-size:.75rem; letter-spacing:.06em; }
+.preview-header p { margin:4px 0 12px; }
+.status-line { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:.9rem; }
+.status-line span { margin-left:auto; font-weight:700; color:var(--accent); }
+.prototype select { max-width:100%; min-height:44px; background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px; font:inherit; }
+.preview-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:12px 0; }
+.preview-tabs button { margin:0; padding:6px; font-size:.9rem; }
+.prototype button[aria-pressed=true] { border-color:var(--accent); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+.members { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.members button { margin:0; min-height:64px; padding:6px 3px; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:.82rem; }
+.members img { width:32px; height:32px; object-fit:contain; image-rendering:pixelated; }
+.members small { color:var(--muted); font-size:.72rem; }
+.row-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+.row-head h2,.panel h2 { margin:0 0 6px; }
+.row-head h3 { margin:0; }
+.capacity { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin:8px 0; }
+.capacity span { display:block; border:1px solid var(--line); border-radius:5px; min-height:15px; background:#141d21; }
+.capacity .used { background:#bc8b4c; border-color:#f3cc8d; }
+.capacity .locked { opacity:.32; }
+.stone-list { display:grid; gap:7px; }
+.stone-row { display:grid; grid-template-columns:34px minmax(0,1fr) auto; align-items:center; gap:8px; background:#19252b; border:1px solid var(--line); border-radius:8px; padding:9px; }
+.stone-row img,.stone-icon { width:32px; height:32px; object-fit:contain; image-rendering:pixelated; }
+.stone-row strong,.stone-row small { display:block; overflow-wrap:anywhere; }
+.stone-row small { color:var(--muted); line-height:1.4; }
+.stone-row button { width:auto; min-width:70px; margin:0; padding:6px; font-size:.82rem; }
+.stone-icon { background-image:url('../../../game/art/items/material-icons.png'); background-position:0 0; background-size:320px 288px; }
+.filters { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
+.filters label { display:flex; flex-direction:column; color:var(--muted); font-size:.83rem; min-width:0; }
+.recipe-list { list-style:none; padding:0; margin:0; }
+.recipe-list li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; border-bottom:1px solid var(--line); padding:8px 0; font-size:.9rem; }
+.recipe-list small { display:block; color:var(--muted); font-size:.75rem; }
+.good { color:var(--good); }
+.notice { margin:12px 0; color:var(--accent); min-height:1.4em; }
+.comparison { border-collapse:collapse; width:100%; table-layout:fixed; font-size:.85rem; }
+.comparison th,.comparison td { padding:7px 3px; border-bottom:1px solid var(--line); text-align:right; word-break:break-word; }
+.comparison th:first-child,.comparison td:first-child { text-align:left; }
+.comparison th { font-size:.8rem; color:var(--muted); font-weight:normal; }
+.quality-options { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+.quality-options button { padding:6px 3px; margin:0; }
+.quality-title { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.quality-title img { width:32px;height:32px;object-fit:contain;image-rendering:pixelated; }
+@media(max-width:350px) { .prototype { padding:8px; } .stone-row { grid-template-columns:32px minmax(0,1fr); } .stone-row button { grid-column:2; width:100%; } }
