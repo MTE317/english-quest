@@ -1,3 +1,6 @@
+import {fixedEquipmentRun} from './fixed-equipment-acquisition.js';
+import {equippedMagicStones} from './magic-stone-state.js';
+import {magicStoneCatalog} from './magic-stone-catalog.js';
 import { materialCleanupActive } from "./material-cleanup.js";
 import {resolveF2} from './f2.js';
 import { equippedUltimateIds, ultimateSlotLimit } from './ultimate-slots.js?v=ultimate-rarity-2';
@@ -491,12 +494,18 @@ export function changeJobAndRecommend(data, game, index, jobId, materials) {
   const draft = structuredClone(game);
   const member = draft.party[index];
   const { hp, mp } = member;
-  const returned = SLOTS.map(slot => member.equip[slot]).filter(Boolean);
+  // A dedicated magic stone requires an explicit return transaction, so job
+  // change must keep its exact main weapon or require the player to detach it.
+  const keepWeapon=fixedEquipmentRun(draft)&&equippedMagicStones(draft,member.id)
+    .some(s=>magicStoneCatalog.item(s.itemId)?.group!=='all') ? member.equip.weapon : null;
+  const returned = SLOTS.map(slot => member.equip[slot]).filter(g=>g&&g!==keepWeapon);
   const pool = [...draft.storage.gear, ...returned];
   if (new Set(pool.map(gear => gear.uid)).size !== pool.length)
     throw new Error('装備の識別情報が重複しています。');
   draft.storage.gear = pool;
-  member.equip = Object.fromEntries(SLOTS.map(slot => [slot, null]));
+  member.equip = Object.fromEntries(SLOTS.map(slot => [slot, slot==='weapon'?keepWeapon:null]));
+  if (keepWeapon && equipmentWeight(data,member,member.equip,jobId)?.ok===false)
+    throw Error('転職先の重量上限を超える主武器です。先に専用魔石を外してください。');
   delete member.equipmentLocks; // 枠の固定だけ解除。装備個体の保護は維持。
   const fee = changeJob(data, draft, index, jobId, {materials});
   // 一時的に裸になったことでHP/MPを余計に減らさない。最後の構成でだけ上限を適用。
@@ -509,7 +518,8 @@ export function changeJobAndRecommend(data, game, index, jobId, materials) {
   member.mp = Math.min(mp, maxMp(data, member));
   const after = [...draft.storage.gear, ...SLOTS.map(slot => member.equip[slot]).filter(Boolean)];
   const ids = new Set(after.map(gear => gear.uid));
-  if (after.length !== pool.length || ids.size !== pool.length || pool.some(gear => !ids.has(gear.uid)))
+  const before=[...pool,...(keepWeapon?[keepWeapon]:[])];
+  if (after.length !== before.length || ids.size !== before.length || before.some(gear => !ids.has(gear.uid)))
     throw new Error('装備の移動を確認できません。');
   game.party[index] = member;
   game.storage.gear = draft.storage.gear;

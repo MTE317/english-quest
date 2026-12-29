@@ -1,5 +1,5 @@
 import { ensureLoadout, equipSkill } from './growth.js?v=perf-step8-1';
-import { reconcileOffhand } from './character.js?v=perf-step8-1';
+import { reconcileOffhand, gearDef } from './character.js?v=perf-step8-1';
 import { recoverTownParty } from './town-recovery.js?v=perf-step8-1';
 
 // 戦闘の actionSkills / ultimateSkills が読む配列だけを並び替える。
@@ -31,7 +31,7 @@ export function replaceSkills(data, game, member, kind, remove, incoming = null)
   member.loadout = draft.loadout;
   const sub = member.equip?.offhand;
   if (kind === 'passives' && reconcileOffhand(data, game, member)) {
-    return `${data.equipment.get(sub.id).name}を所持品に戻しました（二刀流の条件を満たさなくなったため）。`;
+    return `${gearDef(data,sub).name}を所持品に戻しました（二刀流の条件を満たさなくなったため）。`;
   }
   return '';
 }
