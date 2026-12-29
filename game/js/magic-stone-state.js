@@ -102,7 +102,20 @@ export function magicStoneInventoryView(game) {
   }
   return {rows:[...totals.values()],quarantined};
 }
-export function validateMagicStoneLoadout(instances,{star,group,knownRaces=new Set()}) {
+// Only low fear moved later. A snapshot saved before the change may still
+// contain it at ★3. This exception never authorizes a new town equip.
+const priorFear = (def,star) => star===3 && def?.effectId==='proc_fear' && def.rank==='low';
+
+export function returnEarlyFear(game,star) {
+  for(const s of game.magicStoneV1?.instances??[]) {
+    if(s.ownerMemberId!==null && priorFear(magicStoneCatalog.item(s.itemId),star)){
+      s.ownerMemberId=null;
+      s.slotIndex=null;
+    }
+  }
+}
+
+export function validateMagicStoneLoadout(instances,{star,group,knownRaces=new Set(),savedExpedition=false}) {
   const effectIds=new Set(),exclusive=new Set(),slots=new Set(),uids=new Set();
   let used=0;
   const capacity=magicStoneCapacity(star);
@@ -113,7 +126,7 @@ export function validateMagicStoneLoadout(instances,{star,group,knownRaces=new S
     const def=magicStoneCatalog.item(instance.itemId);
     if(!def)err('未対応の魔石が装着されています。');
     if(def.group!=='all'&&def.group!==group)err('主武器グループが一致しません。');
-    if(def.unlockStar>star)err('魔石はまだ解禁されていません。');
+    if(def.unlockStar>star && !(savedExpedition && priorFear(def,star)))err('魔石はまだ解禁されていません。');
     if(def.exclusive==='race'&&!knownRaces.has(def.target))err('該当種族の情報が未解禁です。');
     if(effectIds.has(def.effectId))err('同じ魔石効果は重複装着できません。');
     effectIds.add(def.effectId);

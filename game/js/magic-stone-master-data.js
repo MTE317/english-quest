@@ -780,7 +780,7 @@ export const MAGIC_STONE_MASTER = {
         90
       ],
       "unit": "%",
-      "unlock_star": 3,
+      "unlock_star": 2,
       "group_specific": true,
       "target": "weaken",
       "exclusive": "proc",
@@ -797,7 +797,7 @@ export const MAGIC_STONE_MASTER = {
         50
       ],
       "unit": "%",
-      "unlock_star": 3,
+      "unlock_star": 4,
       "group_specific": true,
       "target": "fear",
       "exclusive": "proc",
@@ -814,7 +814,7 @@ export const MAGIC_STONE_MASTER = {
         70
       ],
       "unit": "%",
-      "unlock_star": 3,
+      "unlock_star": 2,
       "group_specific": true,
       "target": "silence",
       "exclusive": "proc",
@@ -848,7 +848,7 @@ export const MAGIC_STONE_MASTER = {
         55
       ],
       "unit": "%",
-      "unlock_star": 3,
+      "unlock_star": 2,
       "group_specific": true,
       "target": "sleep",
       "exclusive": "proc",
@@ -899,7 +899,7 @@ export const MAGIC_STONE_MASTER = {
         45
       ],
       "unit": "%",
-      "unlock_star": 3,
+      "unlock_star": 2,
       "group_specific": true,
       "target": "stun",
       "exclusive": "proc",
@@ -916,7 +916,7 @@ export const MAGIC_STONE_MASTER = {
         40
       ],
       "unit": "%",
-      "unlock_star": 5,
+      "unlock_star": 4,
       "group_specific": true,
       "target": "confusion",
       "exclusive": "proc",

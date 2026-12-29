@@ -74,7 +74,10 @@ export function buildMagicStoneCatalog(source) {
   return Object.freeze({
     master, weaponGroup:kind=>weaponGroups.get(kind)??null,
     item:id=>items.get(id)??null, effect:id=>effects.get(id)??null,
-    listItems:()=>[...items.values()], listEffects:()=>[...effects.values()],
+    listItems:()=>[...items.values()],
+    unlockedItems:(star,knownRaces)=>[...items.values()].filter(i=>
+      i.unlockStar<=star && (i.exclusive!=='race'||knownRaces.has(i.target))),
+    listEffects:()=>[...effects.values()],
   });
 }
 

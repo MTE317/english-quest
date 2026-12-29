@@ -20,20 +20,24 @@
     "curse": [35, 60, 85],
     "doom": [10, 20, 35]
   },
+  "unlock": {
+    "1": ["poison", "burn", "bleed", "bind", "blind", "taunt"],
+    "2": ["sleep", "stun", "silence", "weaken"],
+    "3": ["toxic", "freeze", "paralysis", "seal"],
+    "4": ["fear", "curse", "confusion"],
+    "5": ["charm", "doom"]
+  },
   "add": {
     "taunt": {
       "name": "挑発",
-      "star": 1,
       "recipe": "bind"
     },
     "curse": {
       "name": "呪い",
-      "star": 4,
       "recipe": "blind"
     },
     "doom": {
       "name": "死の宣告",
-      "star": 5,
       "recipe": "charm"
     }
   }

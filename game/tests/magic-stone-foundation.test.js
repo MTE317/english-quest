@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { magicStoneCatalog, buildMagicStoneCatalog, magicStoneCapacity, loadMagicStoneSkillGuards } from '../js/magic-stone-catalog.js';
 import { magicStoneGuard, isKnownMagicStoneSkill } from '../js/magic-stone-skill-guards.js';
 import {magicStoneBattleLoadouts} from '../js/magic-stone-combat.js';
-import {returnRetiredLures, expeditionMagicStoneSnapshot, emptyMagicStoneState, magicStoneProgressStar, magicStoneInventoryView, validateMagicStoneLoadout,
+import {returnEarlyFear, returnRetiredLures, expeditionMagicStoneSnapshot, emptyMagicStoneState, magicStoneProgressStar, magicStoneInventoryView, validateMagicStoneLoadout,
   assertMagicStoneState, readMagicStoneState, MAGIC_STONE_TOWN_TX } from '../js/magic-stone-state.js';
 import { createMagicStoneRecipeCatalog, planMagicStoneCommand, quoteMagicStoneCraft,
   previewMagicStoneChange } from '../js/magic-stone-transactions.js';
@@ -54,7 +54,7 @@ test('status revision; 735 IDs, ranks, groups, immutable values',()=>{
   assert.equal(live.filter(e=>e.exclusive==='proc').length,19);
   for(const e of live.filter(e=>e.exclusive==='proc')){
     assert.deepEqual(e.values,patch.rates[e.target]);
-    assert.equal(e.unlock_star,patch.add[e.target]?.star??master.effects.find(m=>m.id===e.id).unlock_star);
+    assert.ok(patch.unlock[e.unlock_star].includes(e.target));
   }
   assert.equal(magicStoneCatalog.listEffects().length,65);
   const items=magicStoneCatalog.listItems();
@@ -254,4 +254,27 @@ test('retired lure keeps an old expedition readable and returns to town as an un
   returnRetiredLures(resumed.game,()=> 'axe');
   assert.deepEqual(resumed.game.magicStoneV1.instances[0],{uid:'ms:1',itemId:'gem_blade_proc_taunt_mid',ownerMemberId:null,slotIndex:null});
   assert.equal(expeditionMagicStoneSnapshot(resumed.game).members[0].stones.length,1);
+});
+
+test('★3 fear already worn survives expedition, returns intact in town and unlocks again at ★4',()=>{
+  const g=baseGame();
+  g.magicStoneV1.nextUid=3;
+  const itemId='gem_blade_proc_fear_low';
+  g.magicStoneV1.instances=[
+    {uid:'ms:1',itemId,ownerMemberId:'m1',slotIndex:0},
+    {uid:'ms:2',itemId:fire,ownerMemberId:'m2',slotIndex:0}
+  ];
+  const snap=expeditionMagicStoneSnapshot(g);
+  const rows=magicStoneBattleLoadouts(g,snap,{star:3,groupFor:()=>'blade'});
+  assert.equal(rows?.length,2);
+  assert.equal(rows[0].stones[0].itemId,itemId);
+  assert.equal(magicStoneBattleLoadouts(g,snap,{star:2,groupFor:()=>'blade'}),null);
+  const unlocked=structuredClone(g);
+  returnEarlyFear(unlocked,4);
+  assert.deepEqual(unlocked,g);
+  returnEarlyFear(g,3);
+  assert.deepEqual(g.magicStoneV1.instances[0],{uid:'ms:1',itemId,ownerMemberId:null,slotIndex:null});
+  assert.equal(g.magicStoneV1.instances[1].ownerMemberId,'m2');
+  assert.throws(()=>equip(g,'ms:1','m1',0,context(3)),/解禁/);
+  assert.equal(equip(g,'ms:1','m1',0,context(4)).magicStoneV1.instances[0].ownerMemberId,'m1');
 });

@@ -20,11 +20,20 @@ def outputs(root):
     template = next(e for e in kept if e['id'] == 'proc_poison')
     index = next(i for i, e in enumerate(kept) if e['id'] == 'pursuit_dot')
     kept[index:index] = [dict(template, id='proc_'+key, target=key,
-                               name=v['name'], unlock_star=v['star'])
+                               name=v['name'])
                          for key, v in patch['add'].items()]
     master['effects'] = kept
+    unlock = {}
+    for star, targets in patch['unlock'].items():
+        for target in targets:
+            if target in unlock or int(star) not in range(1, 6):
+                raise ValueError(f'Invalid status unlock: {target} at {star}')
+            unlock[target] = int(star)
+    if set(unlock) != {e['target'] for e in kept if e.get('exclusive') == 'proc'}:
+        raise ValueError('Status unlock schedule does not match proc families')
     for effect in kept:
         if effect.get('exclusive') == 'proc':
+            effect['unlock_star'] = unlock[effect['target']]
             effect['values'] = patch['rates'][effect['target']]
     # B4 T/T0 share the direct attack gate. Same-status suppression uses
     # the actual target's intrinsic rolls in stoneProcAttempt.

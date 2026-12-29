@@ -87,7 +87,7 @@ export function magicStoneView(data,session,state,{catalogOnly=false,refresh=()=
     const stock=readTownStoneView(session,data),member=stock.members.find(m=>m.memberId===(state.member??stock.members[0]?.memberId))??stock.members[0];
     state.member=member?.memberId;const actual=session.game.party.find(m=>m.id===state.member);
     const command=(type,fields,label)=>confirmStoneOperation(session,data,type,fields,label,refresh);
-    const items=magicStoneCatalog.listItems().filter(i=>i.unlockStar<=stock.star&&(i.exclusive!=='race'||context.knownRaces.has(i.target)))
+    const items=magicStoneCatalog.unlockedItems(stock.star,context.knownRaces)
       .filter(i=>(i.name.includes(state.query??''))&&(!state.group||i.group===state.group));
     const recipeSection=i=>{const recipe=context.recipes?.get(i.itemId);
       return el('details',{},el('summary',{},i.name+' ／ '+i.value+' '+i.unit),note('容量 '+i.cost+' ／ 解禁★'+i.unlockStar),
@@ -105,7 +105,7 @@ export function magicStoneView(data,session,state,{catalogOnly=false,refresh=()=
         note(actual?.name+' ／ 使用容量 '+member.usedKnownCapacity+' / '+member.capacity),
         el('h4',{},'装着中'),member.slots.map(s=>el('div',{},note(s.definition?.name??'不明な魔石'),
           button('解除する',()=>command('unequip',{uid:s.uid},'魔石を解除しますか？'),!stock.editable))),
-        el('h4',{},'所持魔石'),stock.inventory.map(s=>el('div',{},note(s.definition.name),button('装着する',()=>command('equip',{uid:s.uid,memberId:state.member,slotIndex:free},actual.name+'に装着しますか？'),!stock.editable||free===undefined||(s.definition.group!=='all'&&s.definition.group!==member.weaponGroup)||member.usedKnownCapacity+s.definition.cost>member.capacity))),
+        el('h4',{},'所持魔石'),stock.inventory.map(s=>el('div',{},note(s.definition.name+(s.definition.unlockStar>stock.star?'（★'+s.definition.unlockStar+'で装着可能）':'')),button('装着する',()=>command('equip',{uid:s.uid,memberId:state.member,slotIndex:free},actual.name+'に装着しますか？'),!stock.editable||s.definition.unlockStar>stock.star||free===undefined||(s.definition.group!=='all'&&s.definition.group!==member.weaponGroup)||member.usedKnownCapacity+s.definition.cost>member.capacity))),
         stock.members.filter(m=>m!==member).flatMap(m=>m.slots.map(s=>button((s.definition?.name??'不明な魔石')+'を移動',()=>command('transfer',{uid:s.uid,from:m.memberId,to:state.member,slotIndex:free},actual.name+'に移動しますか？'),!stock.editable||free===undefined)))
       ]:null,
       row('魔石検索',el('input',{type:'search',value:state.query??'',onchange:e=>{state.query=e.target.value;state.page=0;draw();}})),
