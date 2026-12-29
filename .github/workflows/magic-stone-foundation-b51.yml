@@ -1,0 +1,28 @@
+name: B5.1 magic stone foundation
+on:
+  pull_request:
+    paths:
+      - 'game/js/magic-stone-*.js'
+      - 'game/js/save.js'
+      - 'game/js/game-state.js'
+      - 'game/tests/magic-stone-*.test.js'
+      - 'tools/generate_magic_stone_foundation_v1.py'
+      - 'docs/design/equipment-magic-stones-20261229/magic-stone-candidate.json'
+      - 'docs/design/equipment-magic-stones-20261229/stone-integration-b4/**'
+      - '.github/workflows/magic-stone-foundation-b51.yml'
+  workflow_dispatch:
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check generated master and skill guard data
+        run: python3 tools/generate_magic_stone_foundation_v1.py --check
+      - name: Magic stone foundation and town integration
+        run: node --test game/tests/magic-stone-foundation.test.js game/tests/magic-stone-town.test.js
+      - name: Existing save regression
+        run: node --test game/tests/save.test.js

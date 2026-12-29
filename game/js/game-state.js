@@ -1,4 +1,5 @@
 import { materialCleanupActive } from "./material-cleanup.js";
+import { emptyMagicStoneState } from './magic-stone-state.js';
 import { stoneV3Active } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { RETIRED_ADVENTURE_MATERIALS_V4 } from './adventure-rewards-v4.js?v=perf-step8-1';
@@ -66,6 +67,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     ...(armorDefinitionActive(data) ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
     party: [],
     storage: { gear: [], materials: {} },
+    magicStoneV1: emptyMagicStoneState(),
     items: { ...(start.items ?? {}) },
     introRouteVersion: 1,
     ...(!data.currentSkillCatalogOnly ? { contentUpdates: { build36: true, dualWield: true } } : {}),

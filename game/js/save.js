@@ -18,6 +18,8 @@
 // - 全員倒れたら、画面に出す前に wipe() を呼ぶ（その場で保存される）
 import { safeStorage, writeStorage, reportStorageError } from './storage.js?v=step9-debug-cleanup-1';
 import { SAVE_KEY, SAVE_VERSION } from './save-format.js?v=save-v5-1';
+import { assertMagicStoneSave, assertOrdinaryMagicStoneMutation, expeditionMagicStoneSnapshot,
+  hasMagicStoneInstances, MAGIC_STONE_TOWN_TX } from './magic-stone-state.js';
 
 export { SAVE_VERSION };
 // 旧セーブ確認画面で作られた仮戦闘は実遠征ではない。取り消し以外の操作は提供しない。
@@ -136,6 +138,7 @@ export class SaveStore {
         (data.run.snapshot!=null&&!hasGameShape(data.run.snapshot)))))
         throw new Error('セーブの進み具合または遠征の形式が不正です。');
       restorePackedSnapshot(data);
+      assertMagicStoneSave(data);
       this.lastVersion=SAVE_VERSION;
       return {status:'ok',data};
     } catch(e) {
@@ -147,6 +150,8 @@ export class SaveStore {
   // 現行形式の書込みに旧世代の判定や移行控えは不要。
   write(data) {
     if(data.version!==SAVE_VERSION||!this.isCurrent()||this.lastVersion>SAVE_VERSION) return false;
+    try { assertMagicStoneSave(data); }
+    catch(error) { reportStorageError('magic-stone-save',error); return false; }
     const raw=serializeSave(data);
     if(!writeStorage(this.storage,SAVE_KEY,raw,'save')) return false;
     this.lastRaw=raw;
@@ -263,12 +268,13 @@ export class GameSession {
   update(fn) {
     this.#need();
     if (this.inDungeon) return this.updateRun((_, game) => fn(game));
+    if (hasMagicStoneInstances(this.game)) return this.transactTown(fn);
     fn(this.state.game);
     this.save();
   }
 
   /** 町の取引だけを仮コピーで処理し、保存できた場合にだけ画面の状態を確定。 */
-  transactTown(fn) {
+  transactTown(fn, capability) {
     this.#need();
     if (this.inDungeon) throw new Error('遠征中は町で取引できません。');
     if (this.readOnly) throw new Error('このセーブは読み取り専用です。');
@@ -278,6 +284,7 @@ export class GameSession {
     check();
     const pending = { ...this.state, game: clone(this.game) };
     const result = fn(pending.game);
+    if (capability !== MAGIC_STONE_TOWN_TX) assertOrdinaryMagicStoneMutation(this.game,pending.game);
     pending.savedAt = this.now();
     check();
     if (!this.store.write(pending)) {
@@ -285,6 +292,23 @@ export class GameSession {
     }
     this.state = pending;
     return result;
+  }
+
+  // Staged UI consumers use the dedicated, lazy town API. No crafting UI or
+  // production recipe catalog is enabled by this release.
+  async quoteMagicStoneCraft(data, command) {
+    const { quoteTownMagicStoneCraft } = await import('./magic-stone-town.js');
+    return quoteTownMagicStoneCraft(this, data, command);
+  }
+
+  async previewMagicStoneChange(data, command) {
+    const { previewTownMagicStoneChange } = await import('./magic-stone-town.js');
+    return previewTownMagicStoneChange(this, data, command);
+  }
+
+  async executeMagicStoneCommand(data, command) {
+    const { executeTownMagicStoneCommand } = await import('./magic-stone-town.js');
+    return executeTownMagicStoneCommand(this, data, command);
   }
 
   /** ダンジョンに入る。入る直前の game を写しておく */
@@ -312,6 +336,7 @@ export class GameSession {
       battlesDone: 0,
       enteredAt: this.now(),
       snapshot: clone(this.state.game),
+      ...(Object.hasOwn(this.game,'magicStoneV1') ? {expeditionStoneSnapshot:expeditionMagicStoneSnapshot(this.game)} : {}),
       acquiredItems: {},
       battle: null,
     };
@@ -338,7 +363,7 @@ export class GameSession {
     const current = this.state;
     // Historical comparison runs intentionally retain their battle-start checkpoint.
     // All live (world v2 / arena) updates, and all between-battle operations, commit together.
-    if (current.run.battle && !current.run.battle.result && current.run.worldVersion !== 2 && current.run.jobArenaVersion !== 1) {
+    if (!hasMagicStoneInstances(current.game) && current.run.battle && !current.run.battle.result && current.run.worldVersion !== 2 && current.run.jobArenaVersion !== 1) {
       const result = fn(current.run, current.game);
       this.save();
       return result;
@@ -398,6 +423,7 @@ export class GameSession {
     if (!this.store.isCurrent()) throw new Error('別の画面で更新されました。再読み込みしてから帰還してください。');
     const settled = { ...this.state, game: clone(this.game), run: null, savedAt: this.now() };
     fn?.(settled.game, { ...this.run, backpack: clone(this.run.backpack) });
+    assertOrdinaryMagicStoneMutation(this.game,settled.game);
     if (!this.store.write(settled)) throw new Error('保存できなかったため帰還を取り消しました。遠征の戦利品はまだ精算していません。');
     this.state = settled;
   }
@@ -454,6 +480,7 @@ export class GameSession {
   }
 
   #settleDefeat(game, lastWipe) {
+    assertOrdinaryMagicStoneMutation(this.game,game);
     if(this.run.worldVersion !== 2 && this.run.jobArenaVersion !== 1 && !isRetiredTrialRun(this.run)) {
       Object.assign(this.state, {game, run:null, lastWipe});
       this.save();
