@@ -1,8 +1,9 @@
-// Non-public UI9 adapter. The fixed-generation catalog and character engine
+import { compareResistances } from './gear-resistances.js';
+// The fixed-generation catalog and character engine
 // are the only authority. No migration, minting, persistence, or live mutation.
 import { FIXED_EQUIPMENT_SCHEMA,isFixedEquipmentGear,fixedEquipmentPerformance } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedLoadout } from '../fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
-import { SLOTS,SLOT_LABEL,STAT_LABEL,canEquip,equipFromStorage,computeStats,equipmentAttackPreview,scytheSpellPower,slotAcceptsGear } from '../character.js?v=perf-step8-1';
+import { SLOTS,SLOT_LABEL,STAT_LABEL,canEquip,equipFromStorage,unequip,computeStats,equipmentAttackPreview,scytheSpellPower,slotAcceptsGear } from '../character.js?v=perf-step8-1';
 import { equipmentWeight } from '../equipment-weight.js?v=gear12-1';
 import { assertMagicStoneState,incompatibleMagicStoneUids,readMagicStoneState } from '../magic-stone-state.js';
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
@@ -66,8 +67,6 @@ function comparisonRow(label,from,to,{unit='',higher=true,neutral=false}={}){
 const mapRows=(data,label,a,b,name,options={})=>[...new Set([...Object.keys(a),...Object.keys(b)])]
   .filter(key=>(a[key]??0)!==0||(b[key]??0)!==0)
   .map(key=>comparisonRow(label+name(data,key),a[key]??0,b[key]??0,options));
-const elementName=(d,key)=>d.elements?.get(key)?.name??key;
-const statusName=(d,key)=>d.statusEffects?.get(key)?.name??key;
 const statName=(d,key)=>STAT_LABEL[key]??key;
 function memberSnapshot(data,member){
   const load=fixedLoadout(data,member),stats=computeStats(data,member);
@@ -100,7 +99,7 @@ export function compareFixedEquipment(data,game,memberId,slot,uid){
   const gear=game.storage.gear.find(g=>g.uid===uid);
   if(!gear||!isFixedEquipmentGear(gear))throw Error('新装備の所持品にその現物がありません。');
   const candidate=fixedGearView(data,gear),current=member.equip[slot]?fixedGearView(data,member.equip[slot]):null;
-  const before=memberSnapshot(data,member),check=canEquip(data,member,slot,gear);
+  const before=memberSnapshot(data,structuredClone(member)),check=canEquip(data,member,slot,gear);
   const result={current,candidate:{...candidate,available:check.ok,reason:check.reason},reason:check.reason,rows:[],gearReturns:[],stoneReturns:[],
     currentSpecials:before.load.specials.flatMap(s=>fixedSpecialLines(s)),candidateSpecials:[]};
   if(!check.ok)return result;
@@ -117,19 +116,38 @@ export function compareFixedEquipment(data,game,memberId,slot,uid){
       return {uid,name:magicStoneCatalog.item(s.itemId)?.name??'未対応の魔石'};
     });
   }
+  result.rows=statRows(data,before,after);
+  result.resistances=compareResistances(data,game,member,next);
+  result.candidateSpecials=after.load.specials.flatMap(s=>fixedSpecialLines(s));
+  return result;
+}
+
+export function previewRemoval(data,game,memberId,slot) {
+  const member=getMember(game,memberId);
+  const copy=structuredClone(game), next=getMember(copy,memberId);
+  const before=memberSnapshot(data,next);
+  unequip(data,copy,next,slot);
+  return {rows:statRows(data,before,memberSnapshot(data,next)),
+    resistances:compareResistances(data,game,member,next)};
+}
+
+function statRows(data,before,after){
   const a=before.stats,b=after.stats;
-  result.rows=[
+  const caps=data.balance.battle_formulas;
+  const rate=(key,label,cap)=>{
+    const row=comparisonRow(label,a[key]*100,b[key]*100,{unit:'%'});
+    if(b[key]>=cap)row.limit='上限到達';
+    return row;
+  };
+  return [
     ...Object.keys(STAT_LABEL).filter(k=>Number.isFinite(a[k])&&Number.isFinite(b[k])).map(k=>comparisonRow(STAT_LABEL[k],a[k],b[k])),
     comparisonRow('主武器威力',a.attack,b.attack),comparisonRow('サブ武器威力',a.offhandAttack,b.offhandAttack),
-    ...[['crit','会心率'],['evasion','回避率'],['statusResist','基礎状態耐性率']].map(([key,label])=>comparisonRow(label,a[key]*100,b[key]*100,{unit:'%'})),
+    rate('crit','会心率',caps.crit_cap), rate('evasion','回避率',caps.evasion_cap),
+    rate('statusResist','基礎状態耐性率',caps.status_resist_cap),
     comparisonRow('重量',before.weight.total,after.weight.total,{higher:false}),
     comparisonRow('重量上限',before.weight.cap,after.weight.cap,{neutral:true}),
     ...[['normal','通常攻撃参考値'],['subNormal','サブ攻撃参考値'],['spell','魔法参考値'],['heal','回復参考値'],['scytheSpell','鎌術専用術力']].filter(([k])=>Number.isFinite(before.attack[k])&&Number.isFinite(after.attack[k])).map(([k,l])=>comparisonRow(l,before.attack[k],after.attack[k])),
-    comparisonRow('装備命中補正',before.load.hit,after.load.hit,{unit:'pt'}),
-    ...mapRows(data,'属性耐性：',before.load.element,after.load.element,elementName,{unit:'pt'}),
-    ...mapRows(data,'状態耐性：',before.load.status,after.load.status,statusName,{unit:'pt'}),
+    comparisonRow('命中率補正',before.load.hit,after.load.hit,{unit:'%'}),
     ...mapRows(data,'能力ペナルティ：',before.load.penalty,after.load.penalty,statName,{unit:'%'}),
   ];
-  result.candidateSpecials=after.load.specials.flatMap(s=>fixedSpecialLines(s));
-  return result;
 }

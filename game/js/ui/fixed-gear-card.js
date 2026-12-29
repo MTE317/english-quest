@@ -36,15 +36,17 @@ function attribute(data, key) {
 }
 
 // Group only equal values. Different weaknesses or resistance amounts stay distinct.
-function resistances(values, name, label) {
+function resistances(values, name, status=false) {
   const groups = new Map();
   for (const [key, value] of Object.entries(values ?? {})) {
     if (!value) continue;
     if (!groups.has(value)) groups.set(value, []);
     groups.get(value).push(name(key));
   }
-  return [...groups].map(([value, names]) =>
-    [value < 0 ? '弱点' : label, names.join('・') + ' ' + signed(value) + 'pt', value]);
+  return [...groups].map(([value, names]) => {
+    const subject = names.join('・') + (status ? 'の付与率' : 'ダメージ');
+    return [subject, Math.abs(value) + '%' + (value < 0 ? '増加' : '軽減'), value];
+  });
 }
 
 function traits(data, g) {
@@ -55,12 +57,11 @@ function traits(data, g) {
       .map(k => labels[k] + ' ' + Math.round(f[k + '_ref'] * 100) + '%');
     if (refs.length) rows.push(['威力に影響', refs.join(' ＋ ')]);
   }
-  for (const [key,n,unit] of [['行動速度',f.spd_pct,'%'],['命中率',f.hit_pp,'pt'],
-    ['会心率',f.crit_pp,'pt'],['回避率',f.eva_pp,'pt']]) {
-    if (n) rows.push([key, signed(n) + unit, n]);
+  for (const [key,n] of [['行動速度',f.spd_pct],['命中率',f.hit_pp],['会心率',f.crit_pp],['回避率',f.eva_pp]]) {
+    if (n) rows.push([key, signed(n) + '%', n]);
   }
-  rows.push(...resistances(f.element_resist_pp, k => attribute(data,k), '属性耐性'),
-    ...resistances(f.status_resist_pp, k => k === 'death' ? '即死' : data.statusEffects.get(k).name, '状態耐性'));
+  rows.push(...resistances(f.element_resist_pp, k => attribute(data,k)),
+    ...resistances(f.status_resist_pp, k => k === 'death' ? '即死' : data.statusEffects.get(k).name, true));
   for (const [key,n] of Object.entries(f.stat_penalty_pct ?? {})) {
     if (n) rows.push([labels[key], signed(n) + '%', n]);
   }
