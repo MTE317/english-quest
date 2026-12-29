@@ -1,0 +1,25 @@
+name: Fixed equipment A6-1
+on:
+  pull_request:
+    paths:
+      - 'data/fixed_equipment_v1/**'
+      - 'game/js/fixed-equipment*.js'
+      - 'game/js/gamedata.js'
+      - 'game/tests/fixed-equipment-*.test.js'
+      - 'tools/generate_fixed_equipment_v1.py'
+      - 'docs/design/equipment-magic-stones-20261229/drop-quality-a2-a4/**'
+      - '.github/workflows/fixed-equipment-a6-1.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check exact A2 projection
+        run: python3 tools/generate_fixed_equipment_v1.py --check
+      - name: Catalog, quality, draw kernel, live-loader regression
+        run: node --test game/tests/fixed-equipment-v1.test.js game/tests/fixed-equipment-live-loader.test.js
