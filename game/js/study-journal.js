@@ -1,3 +1,4 @@
+import { fixedEquipmentRun, fixedQualityMaterialId } from './fixed-equipment-acquisition.js';
 import { materialAActive, MATERIAL_A_CONFIG } from './material-economy-a.js';
 import { materialCleanupActive } from './material-cleanup.js';
 import { STONE_V3, equipStone, imprintStone, luckStone } from './adventure-stones-v3.js';
@@ -98,13 +99,13 @@ export function drawStudyReward(game, data, config, kind, rng = Math.random) {
   if(materialAActive(data)) {
     // ゴールドは固定、魔晶石は等級抽選1回のみ。廃止された個数倍率は参照しない。
     const gold=kind==='gold';
-    const id=gold?'gold':luckStone(weighted(studyGradeWeights(status.rank,'luck'),rng));
+    const id=gold?'gold':(fixedEquipmentRun(game)?fixedQualityMaterialId(ticketStar(status.rank)):luckStone(weighted(studyGradeWeights(status.rank,'luck'),rng)));
     const count=gold?studyGoldReward(status.rank):1;
     const name=gold?'ゴールド':data.materials.get(id)?.name;
     const before=gold?game.gold:(game.storage.materials[id]??0);
     if (!name||!Number.isSafeInteger(count)||count<=0||!Number.isSafeInteger(before)||before<0||!Number.isSafeInteger(before+count))
       throw Error('学習報酬または所持数が不正です。');
-    const result={id,name,count,tier:gold?'固定':'等級抽選',rank:status.rank,kind,at:new Date().toISOString()};
+    const result={id,name,count,tier:gold||fixedEquipmentRun(game)?'固定':'等級抽選',rank:status.rank,kind,at:new Date().toISOString()};
     if(gold)game.gold=before+count;else game.storage.materials[id]=before+count;
     game.studyJournal.draws.push(result);
     return result;

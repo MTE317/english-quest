@@ -1,3 +1,4 @@
+import { magicCoreId } from './magic-stone-economy.js';
 import { fixedEquipmentRun, assertFixedParty, fixedDropSite } from './fixed-equipment-acquisition.js';
 import { dungeonProfileV4 } from './affix-design-v4.js';
 import { materialAActive, jewelMultiplier, rollClearMaterialA, validFirstMaterialChoice } from './material-economy-a.js';
@@ -965,6 +966,14 @@ export function afterBattle(data, session, updateTown) {
       if(fixedEquipmentRun(run)&&(!Number.isSafeInteger(run.fixedEquipmentRng)||run.fixedEquipmentRng<0||run.fixedEquipmentRng>0xffffffff))throw Error('固定装備の乱数状態が不正です。');
       loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run, ...(fixedEquipmentRun(run)?{equipmentRng:seededRng(run,'fixedEquipmentRng')}:{} ) });
       const star=data.dungeons.get(run.dungeonId).rank;
+      // One bonus roll per expedition, only if the bounty itself was defeated.
+      if(fixedEquipmentRun(run)&&!run.magicStoneBountyCoreRolled&&b.enemies.some(e=>e.bounty&&!e.fled&&(e.hp<=0||e.statuses?.petrify))){
+        run.magicStoneBountyCoreRolled=true;
+        if(seededRng(run)()<.5){
+          const id=magicCoreId(star), row=loot.materials.find(m=>m.id===id);
+          if(row)row.count++;else loot.materials.push({id,count:1});
+        }
+      }
       const last=run.floor===runFloorCount(data,run)&&run.battleIndex+1>=runFloorRow(data,run).battles;
       if(run.adventureStonesV3&&last&&(materialAActive(data)||b.encounterKind!=='bounty')){
         const first=!(g.cleared?.[run.dungeonId]>0);

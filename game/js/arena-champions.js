@@ -1,3 +1,4 @@
+import { fixedQualityMaterialId } from './fixed-equipment-acquisition.js';
 import { materialAActive } from './material-economy-a.js';
 import { stoneV3Active, luckStone } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
@@ -37,7 +38,7 @@ export function installChampionArena(data,config) {
       !row.reward.materials||Object.keys(row.reward.materials).length===0||
       Object.entries(row.reward.materials).some(([id,count])=>!RARITY_CRYSTAL_IDS.includes(id)||
         (!affixV4Active(data)&&!data.materials.has(id))||!Number.isSafeInteger(count)||count<=0))throw Error('覇者への挑戦の報酬・行動設定が不正です。');
-    const reward=materialAActive(data)?{gold:row.reward.gold,materials:championLuckReward(tier)}:structuredClone(row.reward);
+    const reward=materialAActive(data)?{gold:row.reward.gold,materials:data.magicStoneRecipesV1?{[fixedQualityMaterialId(tier.rank)]:tier.rank===12?6:3}:championLuckReward(tier)}:structuredClone(row.reward);
     if(materialAActive(data)&&Object.keys(reward.materials).some(id=>!data.materials.has(id)))
       throw Error('現行覇者報酬の素材がありません。');
     rewards.set(tier.id,reward);

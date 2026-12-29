@@ -1,3 +1,4 @@
+import { MAGIC_IMPRINT_MATERIALS, isRetiredFixedMaterial } from './magic-stone-economy.js';
 import { fixedEquipmentRun, FIXED_CONTROL_MATERIALS } from './fixed-equipment-acquisition.js';
 import { materialAActive, guildMaterialA } from './material-economy-a.js';
 import { stoneV3Active, STONE_MATERIALS, guildStoneReward, guildStoneChoices } from './adventure-stones-v3.js';
@@ -46,7 +47,7 @@ const MAP_LABELS = { observe: '全観測', boss: '全ボス討伐', complete: '�
 export function habitatRewardsActive(data) {
   return data.seasonCalendarRetired === true && data.balance?.loot_refresh?.active === true
     && data.worldRoutes?.version === 2
-    && (affixV4Active(data)?(stoneV3Active(data)?STONE_MATERIALS:STAR_LUCK_MATERIALS).every(row=>data.materials?.has(row.id)):RARITY_CRYSTAL_IDS.every(id => data.materials?.has(id)));
+    && (affixV4Active(data)?(stoneV3Active(data)?(data.magicStoneRecipesV1?[...STONE_MATERIALS.filter(row=>!isRetiredFixedMaterial(row.id)),...MAGIC_IMPRINT_MATERIALS,...FIXED_CONTROL_MATERIALS]:STONE_MATERIALS):STAR_LUCK_MATERIALS).every(row=>data.materials?.has(row.id)):RARITY_CRYSTAL_IDS.every(id => data.materials?.has(id)));
 }
 
 // Only an actual final fixed boss counts; mid-bosses and roaming bounties
@@ -195,7 +196,7 @@ export function claimHabitatReward(data, game, key, choice) {
   const additions = Object.entries(selected).map(([id, count]) => {
     const material = data.materials.get(id);
     const before = stock[id] ?? 0;
-    const validCrystal = fixedEquipmentRun(game)?(FIXED_CONTROL_MATERIALS.some(row=>row.id===id)||STONE_MATERIALS.some(row=>row.id===id&&['imprint','luck'].includes(row.stoneType))) : affixV4Active(data) ? (stoneV3Active(data)?STONE_MATERIALS:STAR_LUCK_MATERIALS).some(row => row.id === id) : RARITY_CRYSTAL_IDS.includes(id);
+    const validCrystal = fixedEquipmentRun(game)?(FIXED_CONTROL_MATERIALS.some(row=>row.id===id)||STONE_MATERIALS.some(row=>row.id===id&&row.stoneType==='luck')||MAGIC_IMPRINT_MATERIALS.some(row=>row.id===id)) : affixV4Active(data) ? (stoneV3Active(data)?STONE_MATERIALS:STAR_LUCK_MATERIALS).some(row => row.id === id) : RARITY_CRYSTAL_IDS.includes(id);
     if (!material || !validCrystal || !Number.isSafeInteger(count) || count <= 0
       || !Number.isSafeInteger(before) || before < 0 || !Number.isSafeInteger(before + count))
       throw new Error('調査報酬の素材設定または所持数が不正です。');
