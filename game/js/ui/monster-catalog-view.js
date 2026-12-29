@@ -1,3 +1,5 @@
+import { catalystSources, CATALYST_CHANCE } from '../fixed-equipment-economy.js';
+import { currentMonsterRole } from '../enemy-placement-role.js';
 import { magicUniqueSource } from '../magic-stone-economy.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { fixedSiteLootView } from './fixed-loot-view.js';
@@ -185,7 +187,10 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
           : note('基礎報酬の記録なし'),
         known.stats && battleAp != null ? note('APは敵の中で最も高い区分を1戦につき1回付与。戦闘不能・石化中の仲間は対象外です。') : null,
         known.stats && (exp != null || reward) ? note('基礎経験値は遠征補正前。各仲間のLv・装備・回答条件によって実際の獲得量は変動。') : null),
-      section('ドロップアイテム',fixedEquipmentRun(game)&&!monster.arenaOnly&&known.drops&&site?[fixedSiteLootView(data,site.id),...(()=>{const unique=magicUniqueSource(monster.id,site.star);return unique&&unique.sites.includes(site.id)?[note('敵固有素材：'+unique.name+'（'+pct(unique.chance)+'）')]:[];})()]:monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
+      section('ドロップアイテム',fixedEquipmentRun(game)&&!monster.arenaOnly&&known.drops&&site?[fixedSiteLootView(data,site.id),
+          ...(monster.isRare?[]:catalystSources(monster.types)).map(id=>
+            note(data.materials.get(id).name+'（'+pct(CATALYST_CHANCE[currentMonsterRole(data,monster.id)])+'・同系統は1戦1回）')),
+          ...(()=>{const unique=magicUniqueSource(monster.id,site.star);return unique&&unique.sites.includes(site.id)?[note('敵固有素材：'+unique.name+'（'+pct(unique.chance)+'）')]:[];})()]:monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
         !fixedEquipmentRun(game)&&known.drops&&rr?note('敵1体あたりの基礎ドロップ率（戦闘報酬は別）。'):null,
         !fixedEquipmentRun(game)&&known.drops&&rr?catalogDropNotes(data,dropInfo,rr).map(note):null),
       !fixedEquipmentRun(game)&&known.drops&&!monster.arenaOnly?stoneProfileView(data,monster.id,true):null,

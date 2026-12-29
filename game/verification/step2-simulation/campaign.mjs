@@ -170,7 +170,7 @@ function clearBag(g,star,rng){
  }
  for(const gear of [...g.storage.gear]){
   if(kept.has(gear.uid))continue;
-  if((fixedRelease&&gearDef(d,gear).slot!=='weapon')||g.gold<(prepared?Math.max(5000,star*2300):Math.max(1500,star*1000))&&rng()<.6){const old=g.gold;sellGear(d,g,gear.uid);inc('sales',g.gold-old);}
+  if(fixedRelease||g.gold<(prepared?Math.max(5000,star*2300):Math.max(1500,star*1000))&&rng()<.6){const old=g.gold;sellGear(d,g,gear.uid);inc('sales',g.gold-old);}
   else {const before={...g.storage.materials};dismantle(d,g,gear,rng);inc('dismantled',1);for(const [id,n] of Object.entries(diff(before,g.storage.materials)))if(n>0)add(totals.dismantleMaterials??={},id,n);}
  }
 }

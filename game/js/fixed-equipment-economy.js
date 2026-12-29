@@ -1,9 +1,6 @@
-// A6-2d: fixed equipment economy. No random salvage, no enhancement refunds.
 import { fixedEquipmentPerformance, isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
 
-// B3/B5 contract: one catalyst per surplus weapon, irrespective of star,
-// quality or hands. The mapping is also checked against the magic-stone master.
 const groups = Object.freeze({
   blade: ['刀剣系', ['sword','greatsword','katana','dagger']],
   assault: ['強襲系', ['axe','hammer','fist']],
@@ -11,9 +8,40 @@ const groups = Object.freeze({
   ranged: ['射撃系', ['bow','gun']],
   focus: ['術具系', ['staff','tome','instrument','fan']],
 });
+// Every catalyst is shared across all equipment stars. Recipe IDs stay unchanged.
+const species={
+  blade:['humanoid','undead','amorphous','demon'],
+  assault:['beast','giant','golem'],
+  reach:['plant','aquatic','dragon'],
+  ranged:['bird','insect','machine'],
+  focus:['spirit','ghost','fairy'],
+};
+const sourceNames={blade:'人型・アンデッド・不定形・悪魔',assault:'獣・巨人・ゴーレム',
+  reach:'植物・水棲・竜',ranged:'鳥・虫・機械',focus:'精霊・幽霊・妖精'};
+export const CATALYST_CHANCE=Object.freeze({normal:.12,strong:.20,midboss:.30,boss:.45,bounty:.60});
+
+export function catalystSources(types=[]) {
+  if(types.includes('divine_beast')||types.includes('aberration'))return [];
+  return Object.keys(species).filter(key=>species[key].some(t=>types.includes(t)))
+    .map(key=>'ms_catalyst_'+key);
+}
+
+// Roll once per represented group. An unrelated boss cannot raise another group's chance.
+export function rollCatalysts(defeated,rng) {
+  const chances=new Map(), rewards={};
+  for(const {types,role} of defeated){
+    if(!types?.length)continue;
+    if(!Object.hasOwn(CATALYST_CHANCE,role))throw Error('触媒の敵区分が不正です。');
+    for(const id of catalystSources(types))
+      chances.set(id,Math.max(chances.get(id)??0,CATALYST_CHANCE[role]));
+  }
+  for(const id of [...chances.keys()].sort())if(rng()<chances.get(id))rewards[id]=1;
+  return rewards;
+}
+
 export const FIXED_CATALYST_MATERIALS = Object.freeze(Object.entries(groups).map(([group,[name]]) =>
   Object.freeze({id:'ms_catalyst_'+group,name:name+'の触媒',kind:'magic_stone_material',rank:1,
-    sellable:false,description:'武器分解で1個入手。魔石制作に使用（売却不可）'})));
+    sellable:false,description:sourceNames[group]+'の討伐で入手。全★共通・売却不可'})));
 export const fixedCatalystId = kind => {
   const group=Object.keys(groups).find(g=>groups[g][1].includes(kind));
   if(!group)throw Error('武器の触媒グループが不正です。');
@@ -28,38 +56,4 @@ export function fixedGearSaleRaw(data,gear){
 }
 export function validateGearEconomyGeneration(game,gear){
   if(fixedEquipmentRun(game)!==isFixedEquipmentGear(gear))throw Error('新旧装備を混在して処分できません。');
-}
-export function fixedDismantleQuote(data,gears){
-  const catalysts={};
-  for(const gear of gears){
-    const def=fixedEquipmentPerformance(data.fixedEquipmentCatalog,gear);
-    if(def.category!=='weapon')throw Error('武器以外は分解できません。売却してください。');
-    const id=fixedCatalystId(def.subtype);
-    if(!data.materials.has(id))throw Error('魔石触媒が未登録です。');
-    catalysts[id]=(catalysts[id]??0)+1;
-  }
-  return {count:gears.length,fragments:{},powder:0,catalysts};
-}
-export function fixedDismantle(data,game,gears){
-  if(!fixedEquipmentRun(game))throw Error('固定装備専用セーブが必要です。');
-  const selected=new Set(gears), uids=new Set(gears.map(g=>g.uid));
-  if(!gears.length||selected.size!==gears.length||uids.size!==gears.length||
-      [...uids].some(id=>!Number.isSafeInteger(id)||id<1))throw Error('装備の識別情報が不正です。');
-  const equipped=new Set((game.party??[]).flatMap(m=>Object.values(m.equip??{}).filter(Boolean).map(g=>g.uid)));
-  const retained=[];
-  for(const gear of game.storage.gear){
-    if(!uids.has(gear.uid)){retained.push(gear);continue;}
-    if(!selected.delete(gear)||equipped.has(gear.uid)||gear.locked)throw Error('分解できる武器を所持品に入れてください。');
-  }
-  if(selected.size)throw Error('分解できる武器を所持品に入れてください。');
-  const quote=fixedDismantleQuote(data,gears);
-  const materials={...game.storage.materials};
-  for(const [id,n] of Object.entries(quote.catalysts)){
-    const prev=materials[id]??0;
-    if(!Number.isSafeInteger(prev)||prev<0||!Number.isSafeInteger(prev+n))throw Error('素材の所持数が不正です。');
-    materials[id]=prev+n;
-  }
-  game.storage.gear=retained;
-  game.storage.materials=materials;
-  return quote;
 }

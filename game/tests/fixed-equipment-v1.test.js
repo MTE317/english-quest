@@ -101,13 +101,14 @@ test('mint produces stable serializable identities and consumes UIDs only after 
   assert.throws(()=>mintFixedEquipmentBatch(catalog,{nextUid:Number.MAX_SAFE_INTEGER},[{id,quality:0}]),/UID/);
 });
 
-test('runtime drop constants exactly match reviewed A4 data',()=>{
+test('B keeps base distributions and upgrades the three paid controls',()=>{
   for(const [actual,key] of [[FIXED_DROP_CATEGORIES,'base_category_weight'],[FIXED_SITE_MULTIPLIERS,'siteMultiplier'],
-    [FIXED_CATEGORY_MULTIPLIERS,'categoryMultiplier'],[FIXED_ROLE_QUALITY,'base_quality'],[FIXED_QUALITY_MULTIPLIERS,'qualityWeightMultipliers']])
+    [FIXED_CATEGORY_MULTIPLIERS,'categoryMultiplier'],[FIXED_ROLE_QUALITY,'base_quality']])
     assert.deepEqual(actual,a4[key]);
-  for(const [cat,v] of Object.entries(FIXED_PRECISE_MULTIPLIERS)) assert.equal(v,a4.preciseMultiplier[cat]);
-  assert.equal(FIXED_QUANTITY_EXTRA_CHANCE,a4.quantity_extra_probability);
-  assert.equal(FIXED_ARMOR_PART_MULTIPLIER,a4.precise_armor_part_multiplier);
+  assert.deepEqual(FIXED_PRECISE_MULTIPLIERS,{weapon:20,armor:9,shield:12,accessory:12});
+  assert.deepEqual(FIXED_QUALITY_MULTIPLIERS,[1,1,2,3]);
+  assert.equal(FIXED_QUANTITY_EXTRA_CHANCE,.40);
+  assert.equal(FIXED_ARMOR_PART_MULTIPLIER,15);
 });
 
 test('every star: normal distribution sums to one, categories exact, subtype groups and models uniform',()=>{
@@ -125,17 +126,17 @@ test('every star: normal distribution sums to one, categories exact, subtype gro
   }
 });
 
-test('site and focus weights compose, detailed armor replaces ×7 with ×12 and invalid targets rejected',()=>{
+test('site and focus weights compose, detailed armor replaces ×9 with ×15 and invalid targets rejected',()=>{
   const sword=r=>catalog.get(r.id).subtype==='sword';
   const no=fixedDropDistribution(catalog,3,3,{siteCategory:'weapon'});
   close(sum(no.filter(sword),x=>x.probability),.03571428571428571);
   const yes=fixedDropDistribution(catalog,3,3,{siteCategory:'weapon',focus:{mode:'precise',category:'weapon',subtype:'sword'}});
-  close(sum(yes.filter(sword),x=>x.probability),.35714285714285715);
+  close(sum(yes.filter(sword),x=>x.probability),20/47);
   const head=r=>catalog.get(r.id).category==='armor'&&catalog.get(r.id).subtype==='heavy'&&catalog.get(r.id).slot==='head';
   const untreated=fixedDropDistribution(catalog,12);
   const w=sum(untreated.filter(head),x=>x.probability);
   const target=fixedDropDistribution(catalog,12,12,{focus:{mode:'precise',category:'armor',subtype:'heavy',slot:'head'}});
-  close(sum(target.filter(head),x=>x.probability),w*12/(1+11*w));
+  close(sum(target.filter(head),x=>x.probability),w*15/(1+14*w));
   assert.throws(()=>fixedDropDistribution(catalog,1,2,{focus:{mode:'precise',category:'weapon',subtype:'gun'}}),/現★/);
   assert.throws(()=>fixedDropDistribution(catalog,1,1,{focus:{mode:'precise',category:'cloak',subtype:'cloak'}}),/詳細/);
   assert.throws(()=>fixedDropDistribution(catalog,1,3),/ドロップ★/);
@@ -147,8 +148,8 @@ test('quality normalized by band and role, count limits and upper star always +0
     close(sum(normal),1);normal.forEach((p,i)=>close(p,FIXED_ROLE_QUALITY[role][i]));
     const boosted=fixedQualityDistribution(star,role,true);
     close(sum(boosted),1);assert.ok(boosted[3]>normal[3]);
-    const min=role==='normal'||role==='strong'?2:role==='midboss'?4:role==='boss'?5:6;
-    const max=role==='normal'||role==='strong'?4:min;
+    const min=role==='normal'||role==='strong'?1:role==='midboss'?2:role==='boss'?3:4;
+    const max=role==='normal'||role==='strong'?2:min;
     const low=rollFixedEquipmentDrops(catalog,{star,role},()=>0);
     assert.equal(low.length,min);
     for(const d of low){assert.equal(catalog.get(d.id).star,Math.min(12,star+1));assert.equal(d.quality,0);}
@@ -161,7 +162,17 @@ test('quality normalized by band and role, count limits and upper star always +0
   assert.throws(()=>rollFixedEquipmentDrops(catalog,{star:1,role:'unknown'},()=>0),/区分/);
 });
 
-test('seeded smoke: higher star around 10%, extra count around 25%, quality independent of model',()=>{
+test('ordinary count threshold, independent non-recursive extra draws, band-independent quality',()=>{
+  for(const role of ['normal','strong']){
+    for(const [r,count] of [[0,1],[.749999,1],[.75,2],[.999999,2]])
+      assert.equal(rollFixedEquipmentDrops(catalog,{star:1,role},()=>r).length,count);
+    for(const [r,count] of [[.399999,2],[.40,1]])
+      assert.equal(rollFixedEquipmentDrops(catalog,{star:12,role,quantity:true},()=>r).length,count);
+  }
+  for(let star=1;star<=12;star++)close(fixedQualityDistribution(star,'normal',true)[3],.06/1.12);
+});
+
+test('seeded smoke: higher star around 10%, extra count around 40%, quality independent of model',()=>{
   let seed=381;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;};
   let total=0,upper=0,same=0,q3=0;
   for(let i=0;i<3000;i++){
@@ -171,7 +182,7 @@ test('seeded smoke: higher star around 10%, extra count around 25%, quality inde
       else{same++;if(d.quality===3)q3++;}
     }
   }
-  near(total/3000,6.25,.08);near(upper/total,.1,.012);
+  near(total/3000,4.2,.08);near(upper/total,.1,.012);
   near(q3/same,fixedQualityDistribution(8,'boss',true)[3],.014);
 });
 

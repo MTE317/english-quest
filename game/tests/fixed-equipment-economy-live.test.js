@@ -40,20 +40,18 @@ test('fixed single/bulk sale actual rounded rates, quality filters, locks, stale
   assert.deepEqual(g.storage.gear,[locked,excluded]);
   const price=sellPrice(d,excluded);assert.equal(sellGear(d,g,excluded.uid),price);
 });
-test('real workshop: only weapon, exact fixed catalyst yield, pre-confirmation, sale exclusion and saved stock',()=>{
-  const g=fresh(), a=put(g,weapon,0), b=put(g,weapon,2), x=put(g,armor,2), locked=put(g,weapon,0);
-  locked.locked=true;const id=fixedCatalystId(weapon.subtype);
+test('fixed workshop cannot dismantle, sell still works and existing catalyst stock survives reload',()=>{
+  const g=fresh(), a=put(g,weapon,0), id=fixedCatalystId(weapon.subtype);
+  g.storage.materials[id]=2;
   assert.ok(FIXED_CATALYST_MATERIALS.every(m=>d.materials.has(m.id)));
-  assert.deepEqual(bulkDismantleTargets(d,g,filter),[a,b]);
-  const quote={...bulkDismantleYield(d,[a,b]),uids:[a.uid,b.uid]};
   const before=structuredClone(g);
-  assert.throws(()=>dismantleMany(d,g,filter),/確認/);
-  assert.throws(()=>dismantleMany(d,g,filter,{...quote,catalysts:{[id]:3}}),/変わりました/);
-  assert.throws(()=>dismantle(d,g,x),/武器以外/);
-  assert.throws(()=>dismantle(d,g,locked),/分解できる/);
+  assert.deepEqual(bulkDismantleTargets(d,g,{all:true}),[]);
+  assert.throws(()=>bulkDismantleYield(d,[a]),/分解できません/);
+  assert.throws(()=>dismantleMany(d,g,filter),/条件/);
+  assert.throws(()=>dismantle(d,g,a),/分解できません/);
   assert.deepEqual(g,before);
-  assert.match(dismantleMany(d,g,filter,quote,()=>{throw Error('unexpected RNG');}),/触媒/);
-  assert.deepEqual(g.storage.gear,[x,locked]);assert.equal(g.storage.materials[id],2);assert.equal(g.gold,before.gold);
+  assert.equal(sellGear(d,g,a.uid),sellPrice(d,a));
+  assert.equal(g.storage.materials[id],2);
   assert.throws(()=>stackSellPrice(d,'material',id),/売却できません/);
   assert.ok(!stackSellStock(d,g).some(row=>row.id===id));
   assert.equal(normalizeGame(d,structuredClone(g)).storage.materials[id],2);

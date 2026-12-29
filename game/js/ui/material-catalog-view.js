@@ -1,3 +1,4 @@
+import { catalystSources } from '../fixed-equipment-economy.js';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
 import { revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
@@ -23,11 +24,11 @@ export function materialCatalogRows(data,game) {
     return rows.get(id);
   };
   for(const id of new Set([...Object.keys(known).filter(id=>known[id]===true),...Object.keys(owned).filter(id=>owned[id]>0)]))ensure(id);
-  for(const id of new Set(fixedEquipmentRun(game)?[]:game.catalog?.monsters??[])) {
+  for(const id of new Set(game.catalog?.monsters??[])) {
     const monster=catalogMonster(data,id);
     if(!monster||monster.isRare||monster.arenaOnly||!monsterUnlocks(monster,game.catalog?.defeats?.[id]??0).drops)continue;
     for(const site of catalogSites(data,game,monster)) {
-      const drops=dropRefreshMonsterInfo(data,game,monster,site.id)?.rewards?.find(r=>r.star===site.star)?.materials??[];
+      const drops=fixedEquipmentRun(game)?catalystSources(monster.types).map(id=>({id})):dropRefreshMonsterInfo(data,game,monster,site.id)?.rewards?.find(r=>r.star===site.star)?.materials??[];
       for(const drop of drops) {
         const row=ensure(drop.id);if(!row)continue;
         if(!row.sources.some(s=>s.siteId===site.id&&s.monsterId===id))row.sources.push({siteId:site.id,siteName:site.name,star:site.star,monsterId:id,monsterName:monster.name});
@@ -64,6 +65,7 @@ export function materialCatalogView(data,game,state,onHabitat) {
     if(!selected){render(detail,el('p',{class:'muted'},rows.length?'条件に合う素材がありません。':'素材を入手するか、モンスター図鑑のドロップ情報を解放すると表示されます。'));return;}
     render(detail,el('header',{},materialIcon(selected.def,selected.id),el('h2',{},selected.name)),
       el('p',{class:'small muted'},[selected.rank?'★'+selected.rank:'',selected.kind,selected.collected?'入手済み':'入手先判明'].filter(Boolean).join(' ／ ')),
+      selected.id.startsWith('ms_catalyst_')?el('p',{},selected.def.description):null,
       el('p',{},'所持 '+selected.owned+'個'),el('h3',{},'判明した敵・入手先'),
       selected.sources.length?el('ul',{class:'catalog-action-list'},selected.sources.map(source=>el('li',{},
         el('strong',{},source.monsterName),onHabitat&&roots.has(source.siteId)?

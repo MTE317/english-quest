@@ -13,10 +13,15 @@ test('all 12 stars: costs and exact band; invalid focus and unvisited quality re
     const requests=[
       [{key:'search',target:{category:'cloak'}},.02,null],
       [{key:'precise',target:{category:'armor',kind:'heavy',part:'body'}},.06,{id:fixedExplorationId(star),count:1}],
-      [{key:'quantity'},.08,{id:fixedExplorationId(star),count:3}],
+
       [{key:'quality'},.10,{id:fixedQualityMaterialId(star),count:1}]];
     for(const [entry,fee,material] of requests)assert.deepEqual(fixedControlRequirement(catalog,p,entry),{
       gold:Math.max(10,Math.round(income[star-1]*fee*battles/50)*10),material});
+    const baseSale=[144,288,456,660,900,1200,1620,2160,2880,3840,5160,6840][star-1];
+    for(const expectedGear of [battles*1.25,(battles-2)*1.25+2+3]){
+      assert.deepEqual(fixedControlRequirement(catalog,{...p,baseSale,expectedGear},{key:'quantity'}),{
+        gold:Math.ceil(baseSale*expectedGear*3/50)*10,material:{id:fixedExplorationId(star),count:3}});
+    }
     assert.throws(()=>fixedControlRequirement(catalog,ctx(star,5,false),{key:'quality'}),/踏破済み/);
     assert.throws(()=>fixedControlRequirement(catalog,p,{key:'precise',target:{category:'cloak',kind:'cloak'}}),/詳細探索/);
   }
@@ -29,7 +34,9 @@ test('highest defeated enemy role: drops once per victory; next star +0; rare ex
     const run={fixedEquipmentSchema:FIXED_EQUIPMENT_SCHEMA,fixedEquipmentDropSite:fixedDropSite(star,'x','weapon'),adventureSiteV4:'x',
       adventureEffectsV4:[{key:'quantity'},{key:'quality'},{key:'precise',target:{category:'weapon',kind:'sword'}}]};
     const roll=seeded(star), ordinary=fixedVictoryEquipmentDescriptors(catalog,run,'x',star,'boss',roll);
-    assert.ok(ordinary.length>=5&&ordinary.length<=10);
+    assert.ok(ordinary.length>=3&&ordinary.length<=6);
+    const legacy={...run,fixedEquipmentDropSite:{star,siteId:'x',category:'weapon'},adventureEffectsV4:[]};
+    assert.equal(fixedVictoryEquipmentDescriptors(catalog,legacy,'x',star,'boss',roll).length,5);
     for(const g of ordinary){
       const s=catalog.get(g.id).star;assert.ok(s===star||s===star+1);if(s!==star)assert.equal(g.quality,0);
     }

@@ -110,7 +110,7 @@ export function magicStoneView(data,session,state,{catalogOnly=false,refresh=()=
           ({taunt:'単体攻撃を自分に引き付ける。',curse:'HP回復を防ぐ。',doom:'3巡で戦闘不能。ボスには無効。'}[i.target]??'')),
         !catalogOnly&&(recipe?recipe.options.map((option,index)=>{
           const enough=session.game.gold>=recipe.gold&&option.every(m=>(session.game.storage.materials[m.id]??0)>=m.qty);
-          return el('div',{class:'panel'},note(recipe.gold+' G'),option.map(m=>note(magicMaterialLabel(data,session.game,m.id)+' '+(session.game.storage.materials[m.id]??0)+' / '+m.qty+revealedUniqueMaterialSites(data,session.game,m.id).map(site=>' ／ '+site.name+'・'+site.enemyName).join(''))),
+          return el('div',{class:'panel'},note(recipe.gold+' G'),option.map(m=>note(magicMaterialLabel(data,session.game,m.id)+' '+(session.game.storage.materials[m.id]??0)+' / '+m.qty+(m.id.startsWith('ms_catalyst_')?' ／ '+data.materials.get(m.id).description:'')+revealedUniqueMaterialSites(data,session.game,m.id).map(site=>' ／ '+site.name+'・'+site.enemyName).join(''))),
             button('制作する',()=>command('craft',{itemId:i.itemId,recipeIndex:index,qty:1},i.name+'を1個制作しますか？'),!stock.editable||!enough));
         }):note('制作レシピ未登録')));};
     const free=member&&[0,1,2,3].find(i=>!member.slots.some(s=>s.slotIndex===i));
@@ -130,30 +130,29 @@ export function magicStoneView(data,session,state,{catalogOnly=false,refresh=()=
 
 import { sellGear, sellPrice } from '../town.js?v=perf-step8-1';
 import { bulkSellQuote, bulkSellTargets, sellGearMany } from '../bulk-gear-selling.js?v=perf-step8-1';
-import { dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText } from '../workshop.js?v=perf-step8-1';
-export function fixedDisposalView(data,game,state,act,mode){
-  const root=el('section',{class:'panel'}), destroying=mode==='dismantle';
+export function fixedDisposalView(data,game,state,act){
+  const root=el('section',{class:'panel'});
   const draw=()=>{
     const filter={stars:state.star?[Number(state.star)]:Array.from({length:12},(_,i)=>i+1),qualities:state.quality!==undefined&&state.quality!==''?[Number(state.quality)]:[0,1,2,3]};
-    const targets=destroying?bulkDismantleTargets(data,game,filter):bulkSellTargets(data,game,filter);
-    const quote=destroying?bulkDismantleYield(data,targets):bulkSellQuote(data,targets);
-    const summary=destroying?bulkDismantleText(quote,data):quote.total+' G';
-    render(root,el('h3',{},destroying?'武器分解':'装備売却'),note('装備中・保護中は対象外。'+(destroying?'武器以外は道具屋で売却できます。':'')),
+    const targets=bulkSellTargets(data,game,filter);
+    const quote=bulkSellQuote(data,targets);
+    const summary=quote.total+' G';
+    render(root,el('h3',{},'装備売却'),note('武器・防具などを売却できます。装備中・保護中は対象外です。'),
       row('★',select([['','すべて'],...Array.from({length:12},(_,i)=>[i+1,'★'+(i+1)])],state.star??'',v=>{state.star=v;state.page=0;draw();},'処分対象★')),
       row('品質',select([['','すべて'],...[0,1,2,3].map(i=>[i,'+'+i])],state.quality??'',v=>{state.quality=v;state.page=0;draw();},'処分対象品質')),
-      button('選択条件で一括'+(destroying?'分解':'売却')+'（'+targets.length+'個）',()=>{
-        if(!confirm(targets.length+'個を処分しますか？\n'+summary))return;
-        act(g=>destroying?dismantleMany(data,g,filter,{...quote,uids:targets.map(x=>x.uid)}):'売却：'+sellGearMany(data,g,filter,quote).total+' G');
+      button('選択条件で一括売却（'+targets.length+'個）',()=>{
+        if(!confirm(targets.length+'個を売却しますか？\n'+summary))return;
+        act(g=>'売却：'+sellGearMany(data,g,filter,quote).total+' G');
       },targets.length===0),
       ...gearPage(draw,targets,state,g=>{
         const v=fixedGearView(data,g);
         return gearTile(data,v,{inspect:()=>{
-          const q=destroying?bulkDismantleText(bulkDismantleYield(data,[g]),data):sellPrice(data,g)+' G';
+          const q=sellPrice(data,g)+' G';
           return {
-            extra:el('p',{},destroying?'分解で入手：':'売却額：',q),
-            action:{label:destroying?'分解':'売却',destructive:true,
-              confirm:()=>confirm(quality(v)+'を処分しますか？\n'+q),
-              run:()=>act(draft=>destroying?dismantle(data,draft,draft.storage.gear.find(x=>x.uid===g.uid)):'売却：'+sellGear(data,draft,g.uid)+' G')},
+            extra:el('p',{},'売却額：',q),
+            action:{label:'売却',destructive:true,
+              confirm:()=>confirm(quality(v)+'を売却しますか？\n'+q),
+              run:()=>act(draft=>'売却：'+sellGear(data,draft,g.uid)+' G')},
           };
         }});
       }));
