@@ -33,7 +33,7 @@ test('real town adapter: actual weapon definition, known species, production cra
   assert.throws(()=>executeTownMagicStoneCommand(session,data,cmd),/まだ解禁/);
   assert.equal(session.game.gold,2000);assert.equal(session.game.magicStoneV1.instances.length,0);
 });
-test('real town adapter transaction + save integration with explicit complete synthetic test recipe catalog',()=>{
+test('real town adapter transaction + save integration with explicit complete synthetic test recipe catalog',async()=>{
   const storage=new MemoryStorage(),session=new GameSession({storage});
   assert.ok(session.startNew(fixtureGame()));
   const data=fixtureData();
@@ -43,7 +43,8 @@ test('real town adapter transaction + save integration with explicit complete sy
   })));
   const c=command(session,'craft',{itemId,recipeIndex:0,qty:1},'craft:fire');
   assert.equal(quoteTownMagicStoneCraft(session,data,c).affordable,true);
-  assert.deepEqual(executeTownMagicStoneCommand(session,data,c).uids,['ms:1']);
+  assert.equal((await session.quoteMagicStoneCraft(data,c)).affordable,true);
+  assert.deepEqual((await session.executeMagicStoneCommand(data,c)).uids,['ms:1']);
   assert.throws(()=>executeTownMagicStoneCommand(session,data,command(session,'equip',{uid:'ms:1',memberId:'m2',slotIndex:0},'equip:wrong')),/グループ/);
   executeTownMagicStoneCommand(session,data,command(session,'equip',{uid:'ms:1',memberId:'m1',slotIndex:0},'equip:ok'));
   executeTownMagicStoneCommand(session,data,command(session,'craft',{itemId:commonId,recipeIndex:0,qty:1},'craft:common'));
