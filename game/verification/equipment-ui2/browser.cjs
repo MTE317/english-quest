@@ -42,7 +42,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8769';
       await compare.getByRole('button',{name:'この装備に替える',exact:true}).click();
       await top('魔石').click();
       assert.match(await capacity().innerText(),/0 \/ 3/);
-      assert.match(await row.innerText(),/武器系統が不適合/);
+      assert.match(await row.innerText(),/主武器の系統が不適合/);
       assert.ok(await row.getByRole('button',{name:'装着',exact:true}).isDisabled());
       await page.getByLabel('攻略到達★').selectOption('9');
       assert.match(await capacity().innerText(),/0 \/ 4/);
