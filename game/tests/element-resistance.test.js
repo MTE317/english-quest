@@ -9,8 +9,8 @@ const data = realGameData();
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const rowFor = (game, id) => allyElementResistances(data, game, 0).find(row => row.id === id);
 
-test('属性耐性の記号は弱点・標準・小さな耐性・無効を区別する', () => {
-  for (const [value, symbol] of [[1.5, '▲'], [1, '○'], [.99, '◎'], [.2, '◎'], [0, '★']])
+test('属性耐性は通常を無印とし、強耐性と完全無効を区別する', () => {
+  for (const [value, symbol] of [[1.25,'×'], [1.1,'▲'], [1,''], [.98,''], [.75,'○'], [.5,'◎'], [.2,'◎'], [0,'★']])
     assert.equal(elementResistanceGrade(value).symbol, symbol);
 });
 
@@ -19,7 +19,7 @@ test('物理3種類・魔法9属性を表示し、装備なしでは標準にな
   assert.equal(rows.length, data.elements.size);
   assert.equal(rows.filter(row => row.category === '物理').length, 3);
   assert.equal(rows.filter(row => row.category === '魔法').length, 9);
-  assert.ok(rows.every(row => row.symbol === '○' && row.multiplier === 1));
+  assert.ok(rows.every(row => row.symbol === '' && row.multiplier === 1));
 });
 
 test('装備・エンチャントの属性耐性を個別に反映し、取り外すと標準に戻る', () => {
@@ -27,12 +27,13 @@ test('装備・エンチャントの属性耐性を個別に反映し、取り�
   member.equip.accessory1 = { enh: 0, affixes: { 'ELEM_RES:fire': 20, 'ELEM_RES:slash': 10 },
     enchants: [{ stat: 'ELEM_RES:ice', value: 35 }] };
   assert.equal(rowFor(game, 'fire').multiplier, .8);
-  assert.equal(rowFor(game, 'fire').symbol, '◎');
+  assert.equal(rowFor(game, 'fire').symbol, '');
   assert.equal(rowFor(game, 'slash').multiplier, .9);
   assert.equal(rowFor(game, 'ice').multiplier, .65);
-  assert.equal(rowFor(game, 'water').symbol, '○');
+  assert.equal(rowFor(game, 'ice').symbol, '○');
+  assert.equal(rowFor(game, 'water').symbol, '');
   member.equip.accessory1 = null;
-  assert.equal(rowFor(game, 'fire').symbol, '○');
+  assert.equal(rowFor(game, 'fire').symbol, '');
 });
 
 test('戦闘と同じ耐性上限を反映し、上限80%を完全無効と表示しない', () => {
@@ -57,8 +58,8 @@ test('常時支援は行動可能な仲間の分だけを反映し、一時的�
     assert.ok(Math.abs(allyElementMultiplier(data, game, battle, 0, 'fire', true) - .65) < 1e-12);
     assert.ok(Math.abs(rowFor(game, 'fire').multiplier - .85) < 1e-12);
     supporter.hp = 0;
-    assert.equal(rowFor(game, 'fire').symbol, '○');
+    assert.equal(rowFor(game, 'fire').symbol, '');
     supporter.hp = 10; supporter.persist = ['petrify'];
-    assert.equal(rowFor(game, 'fire').symbol, '○');
+    assert.equal(rowFor(game, 'fire').symbol, '');
   } finally { data.skills.delete(id); }
 });

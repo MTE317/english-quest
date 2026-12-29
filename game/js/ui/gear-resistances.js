@@ -1,7 +1,10 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { allyElementResistances } from '../element-resistance.js?v=perf-step8-1';
-import { allyStatusSusceptibilities } from '../status-susceptibility.js?v=perf-step8-1';
+import { allyElementResistances } from '../element-resistance.js?v=ally-grades-1';
+import { allyStatusSusceptibilities } from '../status-susceptibility.js?v=ally-grades-1';
 import { fixedLoadout } from '../fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
+
+import { resistanceValue } from '../ally-resistance.js';
+import { resistanceReading, resistanceLegend } from './ally-resistance.js';
 
 // Thresholds for the equipment-only annotation. The actual amounts and grades
 // always come from the same capped calculations used on the ability screen.
@@ -9,17 +12,6 @@ const groups = [
   { key:'element', title:'属性ダメージ', read:allyElementResistances, gearCap:60, field:'element_resist_pp' },
   { key:'status', title:'状態異常の付与率', read:allyStatusSusceptibilities, gearCap:75, field:'status_resist_pp' },
 ];
-const percent = n => Number((n * 100).toFixed(2));
-function describe(row) {
-  if (row.multiplier === 0) return '★ 無効';
-  if (row.multiplier === 1) return '○ 等倍';
-  const amount = percent(Math.abs(1 - row.multiplier));
-  // Do not round partial resistance across a grade boundary.
-  const text = amount === 0 ? '0.01%未満' : row.symbol==='○' && amount===25 ? '25%未満'
-    : amount===100 && row.multiplier>0 && row.multiplier<1 ? '100%未満' : amount+'%';
-  return row.symbol + ' ' + text + (row.multiplier < 1 ? '軽減' : '増加');
-}
-
 function contributionChanged(before, after, field, id) {
   return Object.keys(after.rows).some(slot =>
     (after.rows[slot].fixed[field]?.[id] ?? 0) !== (before.rows[slot]?.fixed[field]?.[id] ?? 0));
@@ -40,8 +32,8 @@ export function compareResistances(data, game, before, after) {
     const previous = new Map(read(data,a.game,index).map(row => [row.id,row]));
     const rows = read(data,b.game,index).map(next => {
       const old = previous.get(next.id);
-      const from = describe(old), to = describe(next);
-      const changed = from !== to;
+      const from = resistanceValue(old.multiplier), to = resistanceValue(next.multiplier);
+      const changed = from.rate !== to.rate;
       const totalCap = key === 'element' ? caps.element_resist_cap : caps.status_resist_cap;
       const capped = next.multiplier <= 1 - totalCap + 1e-10;
       const gearCapped = b.load[key][next.id] >= gearCap;
@@ -60,7 +52,7 @@ function resistanceTable(group, rows) {
   // A single LUK change can affect every ailment. Coalesce identical outcomes.
   const lines = new Map();
   for (const r of rows) {
-    const key = [r.from,r.to,r.limit].join('|');
+    const key = [r.from.rate,r.to.rate,r.limit].join('|');
     if (!lines.has(key)) lines.set(key,{...r,names:[]});
     lines.get(key).names.push(r.label);
   }
@@ -69,8 +61,8 @@ function resistanceTable(group, rows) {
     el('thead',{},el('tr',{},[group.key==='element'?'属性':'状態異常','現在','変更後'].map(t=>el('th',{scope:'col'},t)))),
     el('tbody',{},[...lines.values()].map(r=>el('tr',{},
       el('th',{scope:'row'},r.names.join('・')),
-      el('td',{},r.from),
-      el('td',{class:r.tone},r.to,r.limit && el('small',{class:'fg-limit'},r.limit))))));
+      el('td',{},resistanceReading(r.from)),
+      el('td',{class:r.tone},resistanceReading(r.to),r.limit && el('small',{class:'fg-limit'},r.limit))))));
 }
 
 export function resistancePanel(comparisons) {
@@ -81,5 +73,6 @@ export function resistancePanel(comparisons) {
   return el('section',{class:'fg-resistances','aria-label':'耐性の比較'},
     tables.some(Boolean) && el('h4',{},'耐性の変化'), tables,
     hidden.some(Boolean) && el('details',{},el('summary',{},'変化しない耐性を見る'),hidden),
+    el('details',{},el('summary',{},'耐性記号の見方'),resistanceLegend()),
     el('p',{class:'small muted'},'通常時の値です。パッシブと仲間の常時支援を含み、戦闘中の一時効果は除きます。'));
 }

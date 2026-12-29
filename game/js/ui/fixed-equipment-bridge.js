@@ -1,4 +1,4 @@
-import { compareResistances } from './gear-resistances.js';
+import { compareResistances } from './gear-resistances.js?v=ally-grades-1';
 // The fixed-generation catalog and character engine
 // are the only authority. No migration, minting, persistence, or live mutation.
 import { FIXED_EQUIPMENT_SCHEMA,isFixedEquipmentGear,fixedEquipmentPerformance } from '../fixed-equipment.js?v=fixed-equipment-v1';

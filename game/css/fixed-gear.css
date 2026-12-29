@@ -110,3 +110,26 @@ html:has(.fg-dialog[open]) { overflow:hidden; }
 .fg-resistances .fg-resist td { text-wrap:balance; }
 .fg-limit { display:block; color:var(--accent); font-size:.72rem; white-space:normal; }
 .fg-resistances .small { font-size:.75rem; margin:.35rem 0; }
+
+/* 能力画面と装備比較で同じ記号・色・倍率を使う。 */
+.ally-legend {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 5.6rem),1fr));
+  list-style:none; padding:0; margin:.6rem 0; gap:.3rem;
+}
+.ally-legend li {
+  display:grid; text-align:center; align-content:center; padding:.35rem .1rem;
+  background:var(--panel-2); border-radius:5px; font-size:.8rem;
+}
+.ally-legend small, .ally-reading small { display:block; font-size:.74rem; color:var(--muted); }
+.ally-reading { display:inline-block; font-variant-numeric:tabular-nums; }
+.ally-rate { font-size:.85rem; font-weight:700; }
+.ally-mark {
+  display:inline-grid; place-items:center; font-size:1rem; line-height:1.2;
+  min-width:1.2em; margin-right:.15em; border-radius:.25em; background:#0c1526;
+}
+.status-grade-vulnerable { color:#ff8383; }
+.status-grade-weak { color:#ffb46c; }
+.status-grade-resist { color:#8ee5b4; }
+.status-grade-strong { color:#88c9ff; }
+.status-grade-immune { color:#ffd573; }
+.fg-resistances .ally-reading small { color:inherit; font-weight:normal; }

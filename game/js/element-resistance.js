@@ -1,16 +1,9 @@
 // 通常時の属性耐性。戦闘と同じ属性ダメージ補正を表示する。
 import { allyElementMultiplier } from './battle.js?v=perf-step8-1';
 
-export const ELEMENT_RESISTANCE = Object.freeze([
-  { symbol: '▲', label: '弱点', kind: 'weak' },
-  { symbol: '○', label: '標準', kind: 'normal' },
-  { symbol: '◎', label: '耐性', kind: 'resist' },
-  { symbol: '★', label: '無効', kind: 'immune' },
-]);
-
-export function elementResistanceGrade(multiplier) {
-  return ELEMENT_RESISTANCE[multiplier <= 0 ? 3 : multiplier > 1 ? 0 : multiplier < 1 ? 2 : 1];
-}
+import { allyResistanceGrade as elementResistanceGrade } from './ally-resistance.js';
+export { ALLY_RESISTANCE as ELEMENT_RESISTANCE } from './ally-resistance.js';
+export { elementResistanceGrade };
 
 export function allyElementResistances(data, game, index) {
   const battle = {

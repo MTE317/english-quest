@@ -144,6 +144,26 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
     await closeDetail();
     await overflow();
   }
+  // Inspect the actual ability panels on a fresh unsaved party.
+  await page.goto(base+'/game/party.html');
+  await page.waitForSelector('#view button');
+  await page.evaluate(async ()=>{
+    const {loadGameData}=await import('./js/gamedata.js?v=perf-step8-1');
+    const {createNewGame,defaultPartySpecs}=await import('./js/game-state.js?v=perf-step8-1');
+    const {makeFixedEquipmentGear}=await import('./js/fixed-equipment.js');
+    const {elementResistancePanel}=await import('./js/ui/element-resistance.js?v=ally-grades-1');
+    const {statusSusceptibilityPanel}=await import('./js/ui/status-susceptibility.js?v=ally-grades-1');
+    const data=await loadGameData({includeFixedEquipmentCatalog:true});
+    const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
+    game.party[0].equip.cloak=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,'cloak_travel_s1',0);
+    document.querySelector('#view').replaceChildren(elementResistancePanel(data,game,0),statusSusceptibilityPanel(data,game,0));
+  });
+  assert.equal(await page.locator('.ally-legend li').count(),12);
+  const fire=page.locator('.element-resistance .status-susceptibility-item').filter({hasText:'炎'});
+  assert.equal(await fire.locator('.ally-rate').innerText(),'×0.98');
+  assert.equal(await fire.locator('.ally-mark').count(),0);
+  assert.ok(await page.locator('.status-susceptibility .ally-rate').count());
+  await overflow();
   // Real candidate dialogs with a separate, unsaved party. Check visible changes,
   // unchanged rows and the same-symbol change from +2 to +20 on small screens.
   for (const [slot,id] of [['cloak','cloak_fire_s2'],['accessory1','acc_status_venom_s2']]) {
@@ -165,17 +185,20 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
     const panel=detail.locator('.fg-resistances');
     const shown=await panel.innerText();
     if(slot==='cloak'){
-      assert.match(shown,/◎ 2%軽減/);
-      assert.match(shown,/◎ 20%軽減/);
-      assert.match(shown,/▲ 8%増加/);
+      assert.match(shown,/×0\.98/);
+      assert.match(shown,/×0\.80/);
+      assert.match(shown,/×1\.08/);
+      assert.equal(await panel.locator('table[data-resist="element"] .ally-mark').count(),0);
     }else{
       assert.match(shown,/毒/);
-      assert.match(shown,/◎/);
+      assert.ok(await panel.locator('table[data-resist="status"] .status-grade-resist').count());
     }
     assert.doesNotMatch(await detail.innerText(),/\dpt/);
     assert.ok(await detail.getByRole('button',{name:'装備する'}).isDisabled());
     assert.ok(await panel.locator('details:not([open])').count());
-    await panel.locator('summary').click();
+    await panel.getByText('変化しない耐性を見る',{exact:true}).click();
+    await panel.getByText('耐性記号の見方',{exact:true}).click();
+    assert.equal(await panel.locator('.ally-legend li').count(),6);
     assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await closeDetail();
   }
