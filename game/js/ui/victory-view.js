@@ -11,7 +11,7 @@ import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=perf-step8-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=perf-step8-1';
+import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=equipment-ui2-1';
 import { equipmentDetails } from './town-shops.js?v=perf-step8-1';
 
 function resource(label, value, max) {

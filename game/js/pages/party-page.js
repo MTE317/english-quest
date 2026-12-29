@@ -15,7 +15,7 @@ import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.
 import { equipmentEffectRows } from '../equipment-picker-model.js?v=equipment-ui2-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
-import { setStoredGearProtection } from '../storage-list.js?v=gear12-1';
+import { setStoredGearProtection } from '../storage-list.js?v=equipment-ui2-1';
 import { storageView } from '../ui/storage-view.js?v=equipment-ui2-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
