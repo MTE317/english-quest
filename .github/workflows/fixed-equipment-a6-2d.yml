@@ -1,0 +1,25 @@
+name: Fixed equipment A6-2d economy
+on:
+  pull_request:
+    paths:
+      - 'game/js/fixed-equipment*.js'
+      - 'game/js/town.js'
+      - 'game/js/shop-selling.js'
+      - 'game/js/bulk-gear-selling.js'
+      - 'game/js/workshop.js'
+      - 'game/js/material-economy-a.js'
+      - 'game/js/guild-habitat-rewards.js'
+      - 'game/js/gamedata.js'
+      - 'game/tests/fixed-equipment-economy*.test.js'
+      - '.github/workflows/fixed-equipment-a6-2d.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test game/tests/fixed-equipment-economy.test.js game/tests/fixed-equipment-economy-live.test.js

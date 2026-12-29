@@ -1,3 +1,6 @@
+import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
+import { isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
+import { fixedDismantle, fixedDismantleQuote } from './fixed-equipment-economy.js';
 // 公開工房：装備強化・分解のみ。旧制作・調合・エンチャント操作は検証専用。
 import { materialAActive } from './material-economy-a.js';
 import { stoneV3Active, stoneSalvageRolls, pickStone } from './adventure-stones-v3.js';
@@ -42,6 +45,7 @@ function enhanceBasicMaterials(data, game, def, target) {
 }
 
 export function enhanceQuote(data, game, gear) {
+  if(fixedEquipmentRun(game)||isFixedEquipmentGear(gear))return {unlocked:false,reason:'固定装備は強化できません。'};
   const def = definitionForInstance(data, gear);
   if (!def) return null;
   if (!equipmentPerformance(data, game, gear, undefined, { def, includeAptitude: false }).canEnhance) {
@@ -120,6 +124,8 @@ function equippedGearUids(game) {
 const crystalByRarity = new Map(Object.entries(QUALITY_CRYSTALS).map(([id, rarity]) => [rarity, id]));
 
 function disposeGear(data, game, gears, rng) {
+  if(fixedEquipmentRun(game))return fixedDismantle(data,game,gears);
+  if(gears.some(isFixedEquipmentGear))throw Error('新旧装備を混在して分解できません。');
   const storage = game.storage.gear;
   const selected = new Set(gears);
   const uids = new Set(gears.map(gear => gear.uid));
@@ -170,10 +176,17 @@ export function dismantle(data, game, gear, rng = Math.random) {
 }
 
 /** まとめて分解の対象：全件指定は強化済みも含む。装備中・保護中はどの条件でも除外。 */
-export function bulkDismantleTargets(data, game, { all = false, stars = [], rarities = [], includeEnhanced = false } = {}) {
+export function bulkDismantleTargets(data, game, { all = false, stars = [], rarities = [], qualities = [], includeEnhanced = false } = {}) {
   const starSet = new Set(stars.map(Number)), raritySet = new Set(rarities);
   const equipped = equippedGearUids(game);
+  const fixed=fixedEquipmentRun(game), qualitySet=new Set(qualities);
   return (game.storage?.gear ?? []).filter((gear) => {
+    if(fixed!==isFixedEquipmentGear(gear))return false;
+    if(fixed){
+      const def=data.fixedEquipmentCatalog?.get(gear.id);
+      return def?.category==='weapon'&&!gear.locked&&!equipped.has(gear.uid)
+        &&(all===true||starSet.has(def.star)&&qualitySet.has(gear.quality));
+    }
     const def = data.equipment.get(gear.id);
     if (!def || gear.locked || equipped.has(gear.uid)) return false;
     if (all === true) return true;
@@ -185,6 +198,7 @@ export function bulkDismantleTargets(data, game, { all = false, stars = [], rari
 
 /** 分解の確定報酬と魔晶石の抽選条件。乱数は消費しない。 */
 export function bulkDismantleYield(data, gears) {
+  if(gears.some(isFixedEquipmentGear))return fixedDismantleQuote(data,gears);
   const fragments = {};
   const stones = {};
   const craftRefund = {};
@@ -233,10 +247,11 @@ export function bulkDismantleYield(data, gears) {
     ...(crystalRolls.length ? {crystalRolls} : {}) };
 }
 
-export function dismantleRewardLines({ fragments, powder, craftRefund, stones, crystalRolls, crystals }, data) {
+export function dismantleRewardLines({ fragments, powder, craftRefund, stones, crystalRolls, crystals, catalysts }, data) {
   const rewards = [...STAR_STONES.filter(({id})=>stones?.[id]).map(({id,name})=>`${name}を${stones[id]}個`), ...STONE_STAGES.filter(({name}) => fragments[name]).map(({name}) => `${name}の欠片${fragments[name]}個`),
     powder ? `エンチャント粉${powder}個` : null,
     ...Object.entries(craftRefund ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + qty + '個'),
+    ...Object.entries(catalysts ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + 'を' + qty + '個'),
     ...Object.entries(crystals ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + 'を' + qty + '個')]
     .filter(Boolean);
   const chances = new Map();
@@ -256,14 +271,15 @@ export function bulkDismantleText(result, data) {
 export function dismantleMany(data, game, filter, expected = null, rng = Math.random) {
   const targets = bulkDismantleTargets(data, game, filter);
   if (!targets.length) throw new Error('条件に合う装備がありません。');
+  if(fixedEquipmentRun(game)&&!expected)throw Error('分解の報酬を確認してください。');
   if (expected) {
     const now = bulkDismantleYield(data, targets);
     const uids = new Set(expected.uids);
-    if (uids.size !== targets.length || targets.some(gear => !uids.has(gear.uid))
+    if (uids.size !== targets.length || expected.uids.length!==targets.length || targets.some(gear => !uids.has(gear.uid))
       || now.powder !== expected.powder || STONE_STAGES.some(({name}) =>
         (now.fragments[name] ?? 0) !== (expected.fragments[name] ?? 0))
       || JSON.stringify(now.crystalRolls) !== JSON.stringify(expected.crystalRolls)
-      || !samePayment(now.craftRefund, expected.craftRefund) || !samePayment(now.stones, expected.stones)) {
+      || !samePayment(now.craftRefund, expected.craftRefund) || !samePayment(now.stones, expected.stones) || !samePayment(now.catalysts, expected.catalysts)) {
       throw new Error('分解の対象か報酬が変わりました。もう一度確認してください。');
     }
   }

@@ -292,9 +292,9 @@ export function grantMasterEffect(b, target, key, effect) {
   const old = effects[key];
   const root=b.magicStoneRoot;
   // Explicit matching active skill, not a passive's or another member's effect.
-  const rate=root&&effect.values&&effect.source===root.actor&&effect.skillId===root.originSkillId
+  const rate=root&&(effect.values||effect.gardenHp)&&effect.source===root.actor&&(effect.skillId??key)===root.originSkillId
     ?rootStoneValue(b,root.actor,root.originSkillId,'support_buff',['G'])/100:0;
-  if(rate)effect={...effect,values:Object.fromEntries(Object.entries(effect.values).map(([key,value])=>
+  if(rate)effect={...effect,...(effect.gardenHp>0?{gardenHp:effect.gardenHp*(1+rate)}:{}),values:Object.fromEntries(Object.entries(effect.values??{}).map(([key,value])=>
     [key,value>0&&['hp','mp','str','dex','mag','mnd','def','res','spd','luk'].includes(key)?value*(1+rate):value]))};
   const next = { grantedClock: b.actionClock ?? 0, ...effect, remaining: Number.isFinite(effect.remaining) ? Math.max(1, effect.remaining) : 1 };
   const through=masterRoundThrough(b,key,next);
@@ -853,7 +853,7 @@ export function grantBlessing(data, game, b, actor, target, skill, stats, cm) {
   const rule=skill.effect.rules.blessing, formula=data.basicJobRules.protection;
   const base=Math.floor(formula.base+formula.per_level*game.party[actor].lv+formula.stat_scale*stats.res);
   const shield = receivedShieldAmount(data, game, b, target, 'blessing',
-    generatedShieldAmount(data, b, game.party[actor], base * rule.m * cm * (1 + ruleNumber(data, game.party[actor], 'protection_power'))));
+    generatedShieldAmount(data, b, game.party[actor], base * rule.m * cm * (1 + ruleNumber(data, game.party[actor], 'protection_power')),{allowStone:!rule.refresh}));
   const old=b.allies[target].masterEffects.blessing;
   if(rule.refresh) {
     if(!old?.shield)return;

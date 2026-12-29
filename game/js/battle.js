@@ -2628,6 +2628,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   let actualDamage = 0;
   let weakMpGranted = false;
   let primaryTarget=b.enemies[target]?.hp>0?target:livingEnemies(b)[0];const primaryHits=[];
+  if(b.magicStoneRoot?.actor===i)b.magicStoneRoot.primaryTargetId=b.enemies[primaryTarget]?.magicStoneTargetId??null;
   // 基礎の通常正解MP回復とは別の装備・追加効果枠。
   const modernAffixes=affixBattleV2(data,b);
   const extraRoom=Math.ceil(maxMp(data,m)*(modernAffixes ? affixBattleLimit(data,'bonusMpPct') : f(data,'bonus_mp_action_cap')));
@@ -3557,7 +3558,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     shield:(t,scale,magic)=>{const raw=(10+.5*m.lv+battleStats(data,game,b,i).res)*scale*cm;
       const amount=receivedShieldAmount(data,game,b,t,s.id,generatedShieldAmount(data,b,m,raw));
       if(amount>0)grantMasterEffect(b,t,s.id,{shield:amount,...(magic&&{shieldScope:{scope:'magic'}}),remaining:3,source:i,skillId:s.id});},
-    status:(t,id,rate)=>{if(!inflictByActor(data,game,b,i,t,[id,rate],cm))return;
+    status:(t,id,rate)=>{if(!inflictByActor(data,game,b,i,t,[id,rate],cm,true,true))return;
       b.enemies[t].statuses[id].turns=enemyStatusDuration(id,b.enemies[t].boss,false,3);
       if(id==='doom')b.enemies[t].statuses[id].soulTargetCountdown=true;},
   });}
@@ -3589,7 +3590,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       const proxy={...s,elements:element?[element]:s.elements,effect:{...s.effect,base,m:power,element,st:status,status_turns:status?2:undefined}};
       const r=attackDamage(data,game,b,i,t,proxy,cm,{stonePrimary:true});r.damage=Math.max(0,Math.round(r.damage*finalMultiplier));
       hitEnemy(data,game,b,i,t,r.damage,{...r,primaryAction:true});
-      if(r.landed&&r.damage>0&&status)applyAttackStatuses(data,game,b,i,t,proxy.effect,cm);
+      if(r.landed&&r.damage>0&&status)applyAttackStatuses(data,game,b,i,t,proxy.effect,cm,Boolean(r.stonePacket));
       return r;
     },
   });}
@@ -3875,7 +3876,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     healing:power=>scaledDirectHealing(data,game,b,i,s,power,cm),
     heal:(j,amount)=>{const healed=healAlly(data,game,b,j,receivedSpellHealing(data,b,game.party[j],garden.meal ? receivedMealHealing(data,game.party[j],amount) : amount));
       a.advancedAction.disciplineHeal=(a.advancedAction.disciplineHeal??0)+healed;return healed;},
-    status:(j,id,rate,turns)=>applyAttackStatuses(data,game,b,i,j,{st:[id,rate],status_turns:turns,f2:no},cm),
+    status:(j,id,rate,turns)=>applyAttackStatuses(data,game,b,i,j,{st:[id,rate],status_turns:turns,f2:no},cm,true),
     roll:(j,rate)=>chance(b,enemyStatusChance(data,b.enemies[j],b.round,'statdown',rate*cm)),
   });
   if (e.master) applyMasterSkillRules(data, game, b, i, s, target, cm, action);

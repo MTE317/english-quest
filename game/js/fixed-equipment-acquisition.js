@@ -3,6 +3,8 @@ import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar, isFixedEquipmentGear } f
 import { FIXED_DROP_CATEGORIES, FIXED_ROLE_QUALITY, fixedDropDistribution, rollFixedEquipmentDrops } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
 
 export const fixedEquipmentRun = state => state?.fixedEquipmentSchema===FIXED_EQUIPMENT_SCHEMA;
+// Retired equipment-specific materials cannot enter a new fixed save.
+export const retiredFixedEquipmentMaterial = id => /^(equipment_stone_|enhancement_stone_|mana_star_|rarity_crystal_|rarity_transfer_crystal$|rarity_promotion_crystal$|enchant_powder$|star_luck_crystal_)/.test(id);
 export const FIXED_CONTROL_KEYS=Object.freeze(['search','precise','quantity','quality']);
 const grades=['low','mid','high'], gradeNames=['下級','中級','上級'];
 const baseIncome=[1800,3600,6500,12000,20000,27000,47000,68000,100000,130000,235000,305000];
@@ -113,6 +115,8 @@ export function assertFixedParty(data,game,run=null) {
     throw Error('固定装備のマスターが未読込です。');
   if(game.party.some(m=>m.equipmentSchema!==FIXED_EQUIPMENT_SCHEMA))throw Error('新旧装備の混在はできません。');
   if(run&&!fixedEquipmentRun(run))throw Error('新旧遠征の混在はできません。');
+  for(const stock of [game.storage?.materials,run?.backpack?.materials].filter(Boolean))
+    if(Object.keys(stock).some(retiredFixedEquipmentMaterial))throw Error('廃止済みの装備素材が混在しています。');
   const gear=[...game.party.flatMap(m=>Object.values(m.equip??{})),...(game.storage?.gear??[]),...(run?.backpack?.gear??[])].filter(Boolean);
   if(gear.some(g=>!isFixedEquipmentGear(g)||!data.fixedEquipmentCatalog.get(g.id)||!Number.isInteger(g.quality)||g.quality<0||g.quality>3))
     throw Error('新旧装備の混在または不正な品質です。');

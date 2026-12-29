@@ -1,12 +1,20 @@
+import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
+import { isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { gearRarity } from './equipment-scaling.js?v=rarity-release-1';
 import { sellPrice } from './town.js?v=perf-step8-1';
 
 /** 所持品のみ。★・レアリティの両方が一致し、装備中と保護対象を除く。 */
-export function bulkSellTargets(data, game, { stars = [], rarities = [], includeEnhanced = false } = {}) {
+export function bulkSellTargets(data, game, { stars = [], rarities = [], qualities = [], includeEnhanced = false } = {}) {
   const starSet = new Set(stars.map(Number)), raritySet = new Set(rarities);
   const equipped = new Set((game.party ?? []).flatMap(member =>
     Object.values(member.equip ?? {}).filter(Boolean).map(gear => gear.uid)));
+  const fixed=fixedEquipmentRun(game), qualitySet=new Set(qualities);
   return (game.storage?.gear ?? []).filter(gear => {
+    if(fixed!==isFixedEquipmentGear(gear))return false;
+    if(fixed){
+      const def=data.fixedEquipmentCatalog?.get(gear.id);
+      return def && !equipped.has(gear.uid)&&!gear.locked&&starSet.has(def.star)&&qualitySet.has(gear.quality);
+    }
     const def = data.equipment.get(gear.id);
     return def && !equipped.has(gear.uid) && !gear.locked
       && starSet.has(Number(def.star)) && raritySet.has(gearRarity(gear))
@@ -35,6 +43,7 @@ export function sellGearMany(data, game, filter, expected) {
   const result = bulkSellQuote(data, targets);
   if (!result.count) throw new Error('条件に合う装備がありません。');
   const selected = new Set(result.uids);
+  if(game.storage.gear.filter(gear=>selected.has(gear.uid)).length!==result.count)throw Error('装備の識別情報が不正です。');
   if (!expected || result.total !== expected.total || result.count !== expected.count
     || !Array.isArray(expected.uids) || expected.uids.length !== result.count
     || new Set(expected.uids).size !== result.count || expected.uids.some(uid => !selected.has(uid))) {
