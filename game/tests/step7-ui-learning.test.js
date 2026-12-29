@@ -124,7 +124,7 @@ test('賞金首の固有装備当選時レアリティを説明し、廃止し�
   assert.ok(found>0);
 });
 
-test('図鑑は最大48枠ずつ表示し、未発見の名前を検索しても開示しない',()=>{
+test('図鑑は最大48枠ずつ表示し、未発見の名前を開示せず発見済みに絞れる',()=>{
   class MockNode {
     constructor(tag,text=''){this.tag=tag;this.text=text;this.children=[];this.attrs={};this.events={};}
     append(...n){this.children.push(...n);}replaceChildren(...n){this.children=n;}
@@ -144,8 +144,9 @@ test('図鑑は最大48枠ずつ表示し、未発見の名前を検索しても
     all().find(n=>n.attrs['data-catalog-page']==='next').events.click();
     assert.equal(state.page,1);assert.ok(slots().every(n=>n.attrs.disabled===''));
     const hidden=catalogMonsters(data).find(m=>m.id!=='slime'&&m.name!==data.monsters.get('slime').name);
-    all().find(n=>n.attrs.type==='search').events.input({target:{value:hidden.name}});
-    assert.equal(slots().length,0);assert.doesNotMatch(root.textContent,new RegExp(hidden.name));
+    assert.ok(!all().some(n=>n.attrs.type==='search'));
+    all().find(n=>n.attrs.type==='checkbox').events.change({target:{checked:true}});
+    assert.equal(slots().length,1);assert.doesNotMatch(root.textContent,new RegExp(hidden.name));
   }finally{Object.assign(globalThis,old);}
 });
 
