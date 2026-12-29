@@ -1,0 +1,4106 @@
+{
+ "version": "A4-proposal-v1",
+ "source": {
+  "balance_sha": "2bc92e224965f03b3b4d78154f43bbb0085b8d60",
+  "material_a_sha": "8a049f72f47da0b50ac54701445a9586cd553fcb",
+  "stones_sha": "0085f6d615ae245889aebc92983af84b2e0eacf7",
+  "effects_sha": "5faf56bd2b42416da7f48e82f5f9c921fa2fa193",
+  "loot_sha": "cb50003ee02a46cd788e7fccbe9fad9a0d3169d9"
+ },
+ "starBands": [
+  [
+   1,
+   4
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   9,
+   12
+  ]
+ ],
+ "material_ids": {
+  "search": [
+   "adventure_search_low",
+   "adventure_search_mid",
+   "adventure_search_high"
+  ],
+  "quality": [
+   "star_luck_low",
+   "star_luck_mid",
+   "star_luck_high"
+  ]
+ },
+ "reference_gold": [
+  1800,
+  3600,
+  6500,
+  12000,
+  20000,
+  27000,
+  47000,
+  68000,
+  100000,
+  130000,
+  235000,
+  305000
+ ],
+ "cost_rate": {
+  "category": 0.02,
+  "precise": 0.06,
+  "quantity": 0.08,
+  "quality": 0.1
+ },
+ "planned_battle_fee_scale": "L/5, nearest 10, minimum 10",
+ "cost_by_star": [
+  {
+   "star": 1,
+   "grade": "下級",
+   "reference_gold_5": 1800,
+   "category_gold": 40,
+   "precise_stones": 1,
+   "precise_gold": 110,
+   "quantity_stones": 3,
+   "quantity_gold": 140,
+   "quality_stones": 1,
+   "quality_gold": 180,
+   "full3_gold": 430,
+   "old_equip": 140,
+   "old_cloak": 110,
+   "old_imprint": 90,
+   "old_luck": 130
+  },
+  {
+   "star": 2,
+   "grade": "下級",
+   "reference_gold_5": 3600,
+   "category_gold": 70,
+   "precise_stones": 1,
+   "precise_gold": 220,
+   "quantity_stones": 3,
+   "quantity_gold": 290,
+   "quality_stones": 1,
+   "quality_gold": 360,
+   "full3_gold": 870,
+   "old_equip": 250,
+   "old_cloak": 180,
+   "old_imprint": 150,
+   "old_luck": 200
+  },
+  {
+   "star": 3,
+   "grade": "下級",
+   "reference_gold_5": 6500,
+   "category_gold": 130,
+   "precise_stones": 1,
+   "precise_gold": 390,
+   "quantity_stones": 3,
+   "quantity_gold": 520,
+   "quality_stones": 1,
+   "quality_gold": 650,
+   "full3_gold": 1560,
+   "old_equip": 520,
+   "old_cloak": 390,
+   "old_imprint": 330,
+   "old_luck": 460
+  },
+  {
+   "star": 4,
+   "grade": "下級",
+   "reference_gold_5": 12000,
+   "category_gold": 240,
+   "precise_stones": 1,
+   "precise_gold": 720,
+   "quantity_stones": 3,
+   "quantity_gold": 960,
+   "quality_stones": 1,
+   "quality_gold": 1200,
+   "full3_gold": 2880,
+   "old_equip": 960,
+   "old_cloak": 700,
+   "old_imprint": 600,
+   "old_luck": 800
+  },
+  {
+   "star": 5,
+   "grade": "中級",
+   "reference_gold_5": 20000,
+   "category_gold": 400,
+   "precise_stones": 1,
+   "precise_gold": 1200,
+   "quantity_stones": 3,
+   "quantity_gold": 1600,
+   "quality_stones": 1,
+   "quality_gold": 2000,
+   "full3_gold": 4800,
+   "old_equip": 1600,
+   "old_cloak": 1200,
+   "old_imprint": 1000,
+   "old_luck": 1400
+  },
+  {
+   "star": 6,
+   "grade": "中級",
+   "reference_gold_5": 27000,
+   "category_gold": 540,
+   "precise_stones": 1,
+   "precise_gold": 1620,
+   "quantity_stones": 3,
+   "quantity_gold": 2160,
+   "quality_stones": 1,
+   "quality_gold": 2700,
+   "full3_gold": 6480,
+   "old_equip": 2150,
+   "old_cloak": 1600,
+   "old_imprint": 1350,
+   "old_luck": 1900
+  },
+  {
+   "star": 7,
+   "grade": "中級",
+   "reference_gold_5": 47000,
+   "category_gold": 940,
+   "precise_stones": 1,
+   "precise_gold": 2820,
+   "quantity_stones": 3,
+   "quantity_gold": 3760,
+   "quality_stones": 1,
+   "quality_gold": 4700,
+   "full3_gold": 11280,
+   "old_equip": 3750,
+   "old_cloak": 2200,
+   "old_imprint": 2000,
+   "old_luck": 2500
+  },
+  {
+   "star": 8,
+   "grade": "中級",
+   "reference_gold_5": 68000,
+   "category_gold": 1360,
+   "precise_stones": 1,
+   "precise_gold": 4080,
+   "quantity_stones": 3,
+   "quantity_gold": 5440,
+   "quality_stones": 1,
+   "quality_gold": 6800,
+   "full3_gold": 16320,
+   "old_equip": 3900,
+   "old_cloak": 2200,
+   "old_imprint": 2000,
+   "old_luck": 2500
+  },
+  {
+   "star": 9,
+   "grade": "上級",
+   "reference_gold_5": 100000,
+   "category_gold": 2000,
+   "precise_stones": 1,
+   "precise_gold": 6000,
+   "quantity_stones": 3,
+   "quantity_gold": 8000,
+   "quality_stones": 1,
+   "quality_gold": 10000,
+   "full3_gold": 24000,
+   "old_equip": 8000,
+   "old_cloak": 6000,
+   "old_imprint": 5000,
+   "old_luck": 7000
+  },
+  {
+   "star": 10,
+   "grade": "上級",
+   "reference_gold_5": 130000,
+   "category_gold": 2600,
+   "precise_stones": 1,
+   "precise_gold": 7800,
+   "quantity_stones": 3,
+   "quantity_gold": 10400,
+   "quality_stones": 1,
+   "quality_gold": 13000,
+   "full3_gold": 31200,
+   "old_equip": 10400,
+   "old_cloak": 7500,
+   "old_imprint": 6500,
+   "old_luck": 8500
+  },
+  {
+   "star": 11,
+   "grade": "上級",
+   "reference_gold_5": 235000,
+   "category_gold": 4700,
+   "precise_stones": 1,
+   "precise_gold": 14100,
+   "quantity_stones": 3,
+   "quantity_gold": 18800,
+   "quality_stones": 1,
+   "quality_gold": 23500,
+   "full3_gold": 56400,
+   "old_equip": 14000,
+   "old_cloak": 7500,
+   "old_imprint": 7500,
+   "old_luck": 8500
+  },
+  {
+   "star": 12,
+   "grade": "上級",
+   "reference_gold_5": 305000,
+   "category_gold": 6100,
+   "precise_stones": 1,
+   "precise_gold": 18300,
+   "quantity_stones": 3,
+   "quantity_gold": 24400,
+   "quality_stones": 1,
+   "quality_gold": 30500,
+   "full3_gold": 73200,
+   "old_equip": 14000,
+   "old_cloak": 7500,
+   "old_imprint": 7500,
+   "old_luck": 8500
+  }
+ ],
+ "base_category_weight": {
+  "weapon": 40,
+  "armor": 30,
+  "shield": 5,
+  "cloak": 10,
+  "accessory": 15
+ },
+ "siteMultiplier": {
+  "weapon": 2,
+  "armor": 2,
+  "shield": 4,
+  "cloak": 3,
+  "accessory": 3
+ },
+ "categoryMultiplier": {
+  "weapon": 2,
+  "armor": 2,
+  "shield": 5,
+  "cloak": 5,
+  "accessory": 3
+ },
+ "preciseMultiplier": {
+  "weapon": 15,
+  "armor": 7,
+  "shield": 10,
+  "cloak": 5,
+  "accessory": 12
+ },
+ "qualityWeightMultipliers": [
+  [
+   1,
+   1.1,
+   1.4,
+   1.8
+  ],
+  [
+   1,
+   1.1,
+   1.55,
+   2.1
+  ],
+  [
+   1,
+   1.15,
+   1.7,
+   2.5
+  ]
+ ],
+ "base_quality": {
+  "normal": [
+   0.65,
+   0.25,
+   0.08,
+   0.02
+  ],
+  "strong": [
+   0.55,
+   0.3,
+   0.12,
+   0.03
+  ],
+  "midboss": [
+   0.35,
+   0.42,
+   0.18,
+   0.05
+  ],
+  "boss": [
+   0.2,
+   0.45,
+   0.28,
+   0.07
+  ],
+  "bounty": [
+   0.1,
+   0.4,
+   0.38,
+   0.12
+  ]
+ },
+ "quantity_extra_probability": 0.25,
+ "quantity_stone_cost": 3,
+ "precise_stone_cost": 1,
+ "quality_stone_cost": 1,
+ "precise_armor_part_multiplier": 12,
+ "precise_cloak_disabled": true,
+ "searchSupply": {
+  "normal": 0.22,
+  "strong": 0.38,
+  "midboss": 0.58,
+  "boss": 0.8,
+  "bounty": 1.0,
+  "clear": 0.4,
+  "firstClear": 1
+ },
+ "qualitySupply": {
+  "normal": 0.05,
+  "strong": 0.08,
+  "midboss": 0.25,
+  "boss": 0.4,
+  "bounty": 0.35,
+  "bounty_qty": 2,
+  "rare_crystal_reward_qty": 2
+ },
+ "old_retired_equipment_materials": [
+  "equipment_stone_sword",
+  "equipment_stone_greatsword",
+  "equipment_stone_katana",
+  "equipment_stone_dagger",
+  "equipment_stone_axe",
+  "equipment_stone_spear",
+  "equipment_stone_bow",
+  "equipment_stone_hammer",
+  "equipment_stone_fist",
+  "equipment_stone_staff",
+  "equipment_stone_tome",
+  "equipment_stone_instrument",
+  "equipment_stone_gun",
+  "equipment_stone_whip",
+  "equipment_stone_scythe",
+  "equipment_stone_fan",
+  "equipment_stone_light",
+  "equipment_stone_medium",
+  "equipment_stone_heavy",
+  "equipment_stone_small_shield",
+  "equipment_stone_shield",
+  "equipment_stone_great_shield",
+  "equipment_stone_cloak",
+  "equipment_stone_ring",
+  "equipment_stone_bracelet",
+  "equipment_stone_necklace",
+  "equipment_stone_charm"
+ ],
+ "first_clear_quality": false,
+ "quality_only_cleared": true,
+ "grade_fixed_by_star": true,
+ "search_and_precise_exclusive": true,
+ "slots": 3,
+ "search_salvage": false,
+ "quality_salvage": false,
+ "magicStoneIndependent": true,
+ "guild_rewards": [
+  {
+   "key": "site:map1_grassland:observe",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_grassland:complete",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_well:observe",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_well:complete",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_woods:observe",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_woods:complete",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_old_road:observe",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_old_road:boss",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_old_road:complete",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_hill:observe",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_hill:complete",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_highway:observe",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_highway:complete",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_field:observe",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_field:complete",
+   "reference_star": 1,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_old_catacombs:observe",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_old_catacombs:boss",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_old_catacombs:complete",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_stoneguard_pass:observe",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_stoneguard_pass:boss",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_stoneguard_pass:complete",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_white_quarry:observe",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_white_quarry:complete",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_sluice_ruins:observe",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_sluice_ruins:complete",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_misty_marsh:observe",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_misty_marsh:complete",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_blue_crystal_cave:observe",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_blue_crystal_cave:complete",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map8_salt_plain:observe",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map8_salt_plain:complete",
+   "reference_star": 2,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_windward_trail:observe",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_windward_trail:boss",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_windward_trail:complete",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_forest_king_gate:observe",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_forest_king_gate:boss",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_forest_king_gate:complete",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_valley:observe",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_valley:complete",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_wave_shore:observe",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_wave_shore:complete",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_coral_shoals:observe",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_coral_shoals:boss",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_coral_shoals:complete",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_seabreeze_cliffs:observe",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_seabreeze_cliffs:complete",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_surfsong_cave:observe",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_surfsong_cave:complete",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_pearl_cove:observe",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_pearl_cove:complete",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map8_ghost_inn:observe",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map8_ghost_inn:complete",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_drift_beach:observe",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_drift_beach:complete",
+   "reference_star": 3,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_sealed_reservoir:observe",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map2_sealed_reservoir:complete",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_drowned_quarter:observe",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_drowned_quarter:boss",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_drowned_quarter:complete",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_moontide_altar:observe",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_moontide_altar:boss",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_moontide_altar:complete",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_ocean_palace:observe",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_ocean_palace:boss",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_ocean_palace:complete",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_ash_foothills:observe",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_ash_foothills:complete",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_obsidian_crags:observe",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_obsidian_crags:complete",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_glacier_trail:observe",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_glacier_trail:complete",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_spore_woods:observe",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_spore_woods:complete",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map8_salt_crypt:observe",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map8_salt_crypt:boss",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map8_salt_crypt:complete",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_tidal_canal:observe",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_tidal_canal:boss",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_tidal_canal:complete",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_castle:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_castle:boss",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map1_castle:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_abyssal_trench:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map3_abyssal_trench:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_scorching_ascent:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_scorching_ascent:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_cloudcrest_ridge:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_cloudcrest_ridge:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_meltcrystal_cavern:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_meltcrystal_cavern:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_thundercrest:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_thundercrest:boss",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_thundercrest:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_starfall_spring:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_starfall_spring:boss",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_starfall_spring:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_transport:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_transport:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_abandoned_foundry:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_abandoned_foundry:boss",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_abandoned_foundry:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_autonomous_district:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_autonomous_district:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_sealed_corridor:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_sealed_corridor:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_alloy_vault:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_alloy_vault:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_wind_glade:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_wind_glade:boss",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_wind_glade:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_hall_of_echoes:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_hall_of_echoes:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_pulsing_shell:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_pulsing_shell:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_firmament_altar:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_firmament_altar:boss",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_firmament_altar:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_primeval_dragon_den:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_primeval_dragon_den:boss",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map4_primeval_dragon_den:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_central_elevator:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_central_elevator:boss",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_central_elevator:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_corrosion_lab:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_corrosion_lab:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_ancient_city_heart:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_ancient_city_heart:boss",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_ancient_city_heart:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_azure_cave:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_azure_cave:boss",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_azure_cave:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_sky_isles:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_sky_isles:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_frozen_lake:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_frozen_lake:boss",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_frozen_lake:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_vein_corridor:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_vein_corridor:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_wind_gate:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_wind_gate:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_lost_ruins:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_lost_ruins:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_sector_zero:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_sector_zero:boss",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map5_sector_zero:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_crystal_mine:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_crystal_mine:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_dream_garden:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_dream_garden:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_insect_nest:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_insect_nest:boss",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_insect_nest:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_pirate_haven:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_pirate_haven:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_black_chapel:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_black_chapel:boss",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_black_chapel:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_tidal_tunnel:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_tidal_tunnel:boss",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_tidal_tunnel:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_lightning_pass:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_lightning_pass:boss",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_lightning_pass:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_still_corridor:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_still_corridor:boss",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_still_corridor:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_archive_court:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_archive_court:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_mutant_waste:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_mutant_waste:boss",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_mutant_waste:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_inverted_mesa:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_inverted_mesa:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_white_ravine:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_white_ravine:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_slime_cavern:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_slime_cavern:boss",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_slime_cavern:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map8_crystal_palace:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map8_crystal_palace:boss",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map8_crystal_palace:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_dragon_reef:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_dragon_reef:boss",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_dragon_reef:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_twin_temple:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_twin_temple:boss",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_twin_temple:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_predator_house:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_predator_house:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_hollow_cliffs:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_hollow_cliffs:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_twin_clocktower:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_twin_clocktower:boss",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_twin_clocktower:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_silent_shelves:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_silent_shelves:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_warded_hall:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_warded_hall:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_earth_forge:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_earth_forge:boss",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_earth_forge:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_stone_gate:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_stone_gate:boss",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_stone_gate:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_blizzard_gates:observe",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_blizzard_gates:boss",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_blizzard_gates:complete",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_fairy_grove:observe",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_fairy_grove:boss",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_fairy_grove:complete",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_magic_wall:observe",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_magic_wall:complete",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_titan_village:observe",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_titan_village:boss",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_titan_village:complete",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_rift_gate:observe",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_rift_gate:boss",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_rift_gate:complete",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_radiant_gallery:observe",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_radiant_gallery:boss",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_radiant_gallery:complete",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_three_rings:observe",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_three_rings:boss",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_three_rings:complete",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_scorched_lab:observe",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_scorched_lab:complete",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_automaton_works:observe",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_automaton_works:boss",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_automaton_works:complete",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_falling_steps:observe",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_falling_steps:boss",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_falling_steps:complete",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_shadow_depths:observe",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_shadow_depths:boss",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_shadow_depths:complete",
+   "reference_star": 9,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_ice_arena:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_ice_arena:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map6_ice_arena:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_mycelium_maze:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_mycelium_maze:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map7_mycelium_maze:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_spear_hall:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_spear_hall:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map9_spear_hall:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_sword_palace:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_sword_palace:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map10_sword_palace:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_genesis_chamber:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_genesis_chamber:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map11_genesis_chamber:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_dragon_peak:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_dragon_peak:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map12_dragon_peak:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_eternal_gap:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map13_eternal_gap:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_forbidden_vault:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_forbidden_vault:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map14_forbidden_vault:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_crimson_kiln:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_crimson_kiln:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map15_crimson_kiln:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_reversal_gate:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_reversal_gate:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map16_reversal_gate:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_sacred_garden:observe",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_sacred_garden:complete",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_wild_plains:observe",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_wild_plains:boss",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_wild_plains:complete",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_primeval_woods:observe",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_primeval_woods:complete",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_dead_wastes:observe",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_dead_wastes:complete",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_army_graves:observe",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_army_graves:boss",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_army_graves:complete",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_final_marker:observe",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_final_marker:complete",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map19_iron_field:observe",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map19_iron_field:complete",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map20_stardust_drift:observe",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map20_stardust_drift:complete",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map20_alien_nest:observe",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map20_alien_nest:complete",
+   "reference_star": 11,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_frost_field:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_frost_field:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_origin_tree:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_origin_tree:boss",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map17_origin_tree:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_demon_keep:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_demon_keep:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_end_sanctum:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_end_sanctum:boss",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map18_end_sanctum:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map19_immortal_camp:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map19_immortal_camp:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map19_blade_fort:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map19_blade_fort:boss",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map19_blade_fort:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map19_last_arena:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map19_last_arena:boss",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map19_last_arena:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map20_void_core:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map20_void_core:boss",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map20_void_core:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map20_dragon_expanses:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 1,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map20_dragon_expanses:boss",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "site:map20_dragon_expanses:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 1,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "B案へ継承・等級廃止、現行有効分のみ"
+  },
+  {
+   "key": "map:1:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:1:boss",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:1:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:2:observe",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:2:boss",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:2:complete",
+   "reference_star": 4,
+   "grade": "low",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_low",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:8:observe",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:8:boss",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:8:complete",
+   "reference_star": 8,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:3:observe",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:3:boss",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:3:complete",
+   "reference_star": 5,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:9:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:9:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:9:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:4:observe",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:4:boss",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:4:complete",
+   "reference_star": 6,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:6:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:6:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:6:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:7:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:7:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:7:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:5:observe",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:5:boss",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:5:complete",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:10:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:10:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:10:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:11:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:11:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:11:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:12:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:12:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:12:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:13:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:13:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:13:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:14:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:14:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:14:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:15:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:15:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:15:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:16:observe",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:16:boss",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:16:complete",
+   "reference_star": 10,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:17:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:17:boss",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:17:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:18:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:18:boss",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:18:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:19:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:19:boss",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:19:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:20:observe",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 0,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:20:boss",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 1,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "map:20:complete",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "world:first5",
+   "reference_star": 7,
+   "grade": "mid",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 2,
+   "luck_id": "star_luck_mid",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  },
+  {
+   "key": "world:all20",
+   "reference_star": 12,
+   "grade": "high",
+   "search_choice_if_observe": 0,
+   "search_qty": 0,
+   "luck_qty": 5,
+   "luck_id": "star_luck_high",
+   "imprint_policy": "現行の実出力なし（別途B案）"
+  }
+ ]
+}

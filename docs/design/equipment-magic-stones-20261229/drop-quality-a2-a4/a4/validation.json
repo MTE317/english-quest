@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "prices": 12,
+  "quality_rows": 240,
+  "sites": 123,
+  "targets": 324,
+  "models": 844,
+  "guild_keys": 370,
+  "simulation_rows": 156,
+  "journeys": 9100,
+  "star_segments": 109200,
+  "armor_part_rows": 108,
+  "scope": "candidate integrity and analytical probabilities; not game execution or CI"
+}
