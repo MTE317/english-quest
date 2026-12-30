@@ -1,0 +1,69 @@
+warrior [
+  [ 'weapon', 'weapon_sword_1h_v6_3_s3', 3, 'weapon_sword_1h_v6_3_s3' ],
+  [ 'offhand', 'shield_s3', 3, 'shield_s3' ],
+  [ 'head', 'medium_head_s3', 3, 'medium_head_s3' ],
+  [ 'body', 'hybrid_mail_s3', 3, 'medium_body_s3' ],
+  [ 'arm', 'medium_arm_s3', 3, 'medium_arm_s3' ],
+  [ 'accessory1', 'acc_stat_mp_s3', 3, 'acc_stat_mp_s3' ],
+  [ 'accessory2', 'acc_stat_str_s3', 3, 'acc_stat_str_s3' ],
+  [ 'cloak', 'cloak_astral_s3', 3, 'cloak_astral_s3' ]
+]
+knight [
+  [ 'weapon', 'weapon_sword_1h_v6_6_s3', 3, 'weapon_sword_1h_v6_6_s3' ],
+  [ 'offhand', 'great_shield_s3', 3, 'great_shield_s3' ],
+  [ 'head', 'medium_head_s3', 3, 'medium_head_s3' ],
+  [ 'body', 'hybrid_mail_s3', 3, 'hybrid_mail_s3' ],
+  [ 'arm', 'heavy_arm_s3', 3, 'medium_arm_s3' ],
+  [ 'accessory1', 'acc_trade_hp_s3', 3, 'acc_status_seal_s3' ],
+  [ 'accessory2', 'acc_status_wake_s3', 3, 'acc_status_wake_s3' ],
+  [ 'cloak', 'cloak_astral_s3', 3, 'cloak_astral_s3' ]
+]
+thief [
+  [
+    'weapon',
+    'weapon_dagger_1h_v6_1_s3',
+    3,
+    'weapon_dagger_1h_v6_1_s3'
+  ],
+  [ 'offhand', 'small_shield_s3', 3, 'small_shield_s3' ],
+  [ 'head', 'light_head_s3', 3, 'light_head_s3' ],
+  [ 'body', 'light_body_s3', 3, 'light_body_s3' ],
+  [ 'arm', 'light_arm_s3', 3, 'light_arm_s3' ],
+  [ 'accessory1', 'acc_stat_spd_s3', 3, 'acc_stat_spd_s3' ],
+  [ 'accessory2', 'acc_stat_mp_s3', 3, 'acc_stat_mp_s3' ],
+  [ 'cloak', 'cloak_travel_s3', 3, 'cloak_astral_s3' ]
+]
+white_mage [
+  [ 'weapon', 'weapon_staff_2h_v6_2_s3', 3, 'weapon_staff_2h_v6_2_s3' ],
+  [ 'head', 'ward_hood_s3', 3, 'medium_head_s3' ],
+  [ 'body', 'hybrid_mail_s3', 3, 'hybrid_mail_s3' ],
+  [ 'arm', 'medium_arm_s3', 3, 'medium_arm_s3' ],
+  [ 'accessory1', 'acc_stat_mp_s3', 3, 'acc_stat_mp_s3' ],
+  [ 'accessory2', 'acc_stat_mnd_s3', 3, 'acc_stat_mnd_s3' ],
+  [ 'cloak', 'cloak_astral_s3', 3, 'cloak_astral_s3' ]
+]
+bard [
+  [
+    'weapon',
+    'weapon_dagger_1h_v6_1_s3',
+    3,
+    'weapon_dagger_1h_v6_1_s3'
+  ],
+  [ 'offhand', 'shield_s3', 3, 'small_shield_s3' ],
+  [ 'head', 'light_head_s3', 3, 'light_head_s3' ],
+  [ 'body', 'light_body_s3', 3, 'light_body_s3' ],
+  [ 'arm', 'light_arm_s3', 3, 'light_arm_s3' ],
+  [ 'accessory1', 'acc_stat_spd_s3', 3, 'acc_stat_spd_s3' ],
+  [ 'accessory2', 'acc_stat_mp_s3', 3, 'acc_stat_mp_s3' ],
+  [ 'cloak', 'cloak_travel_s3', 3, 'cloak_astral_s3' ]
+]
+black_mage [
+  [ 'weapon', 'weapon_staff_1h_v6_2_s3', 3, 'weapon_staff_1h_v6_2_s3' ],
+  [ 'offhand', 'shield_s3', 3, 'shield_s3' ],
+  [ 'head', 'light_head_s3', 3, 'light_head_s3' ],
+  [ 'body', 'light_body_s3', 3, 'light_body_s3' ],
+  [ 'arm', 'light_arm_s3', 3, 'light_arm_s3' ],
+  [ 'accessory1', 'acc_trade_mag_s3', 3, 'acc_trade_mag_s3' ],
+  [ 'accessory2', 'acc_stat_mp_s3', 3, 'acc_stat_mag_s3' ],
+  [ 'cloak', 'cloak_astral_s3', 3, 'cloak_astral_s3' ]
+]
