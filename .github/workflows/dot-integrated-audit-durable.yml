@@ -23,7 +23,7 @@ jobs:
           - {name: natural-standard-80, type: campaign, accuracy: '.8', tag: c, profile: standard, effect: none, bounty: all, candidate: 'no'}
           - {name: natural-advanced-100, type: campaign, accuracy: '1', tag: a, profile: advanced, effect: standard, bounty: safe, candidate: 'yes'}
     env:
-      RESULTS: ${{ runner.temp }}/audit
+      RESULTS: /tmp/eq-integrated-audit
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
