@@ -57,8 +57,9 @@ if(process.env.BASE_SHA)assert.equal(process.env.BASE_SHA,SHA,'checkout differs 
 const enginePaths=['data','game/js','sim','game/verification/difficulty-design','game/verification/step8-natural'];
 assert.equal(execFileSync('git',['status','--porcelain','--',...enginePaths],{cwd:repoRoot,encoding:'utf8'}).trim(),'','production or shared verification dependencies modified');
 const engineTrees=Object.fromEntries(enginePaths.map(path=>[path,execFileSync('git',['rev-parse','HEAD:'+path],{cwd:repoRoot,encoding:'utf8'}).trim()]));
+const runnerFiles=['game/verification/magic-b7/campaign.mjs','game/verification/magic-b7/public-campaign-policy.mjs','game/verification/step2-simulation/replay-combat.mjs','game/verification/step2-simulation/policy.mjs'];
 const policyHash=createHash('sha256');
-for(const file of ['campaign.mjs','public-campaign-policy.mjs','../step2-simulation/replay-combat.mjs','../step2-simulation/policy.mjs'])policyHash.update(readFileSync(new URL(file,import.meta.url)));
+for(const file of runnerFiles)policyHash.update(readFileSync(new URL('../../../'+file,import.meta.url)));
 const runnerSHA=policyHash.digest('hex');
 const accuracy=Number(process.argv[2]??1),seedTag=process.argv[3]??'a';
 const profile=process.env.PROFILE??'standard',p=getPolicy(profile);
@@ -112,7 +113,7 @@ if(checkpoint&&existsSync(checkpoint)){
   const oldSHA=saved.baselineSHA;
   assert.equal(execFileSync('git',['rev-parse','--verify',oldSHA+'^{commit}'],{cwd:repoRoot,encoding:'utf8'}).trim(),oldSHA);
   const oldHash=createHash('sha256');
-  for(const file of ['game/verification/magic-b7/campaign.mjs','game/verification/step2-simulation/replay-combat.mjs','game/verification/step2-simulation/policy.mjs'])
+  for(const file of runnerFiles)
    oldHash.update(execFileSync('git',['show',oldSHA+':'+file],{cwd:repoRoot,maxBuffer:64*1024*1024}));
   assert.equal(oldHash.digest('hex'),saved.config.runnerSHA,'source runner hash mismatch');
   for(const [key,tree] of Object.entries(engineTrees))
