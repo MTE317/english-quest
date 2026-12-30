@@ -14,8 +14,7 @@ const canonical = value => {
 const same = (a,b) => JSON.stringify(a)===JSON.stringify(b);
 const recipeCatalogs = new WeakSet();
 
-/** Approved recipe source is separate from the effects master. In B-5.1 no
- * production recipe data is installed; partial catalogs are test fixtures only. */
+/** 制作レシピは効果マスターとは別に検証し、部分的な登録はテスト用に限定する。 */
 export function createMagicStoneRecipeCatalog(rows,{complete=true}={}) {
   if(!Array.isArray(rows))fail('制作レシピが不正です。');
   const map=new Map();
@@ -106,7 +105,6 @@ const FIELDS={
   unequip:['uid'],transfer:['uid','from','to','slotIndex'],
   swapWeapon:['memberId','weaponUid','confirmedReturnUids'],
   changeJob:['memberId','jobId','materials','confirmedReturnUids'],
-  replaceLoadout:['memberId','stoneUids'],
 };
 function payload(cmd) {
   if(!record(cmd)||!Object.hasOwn(FIELDS,cmd.type)||!validRequestId(cmd.requestId)||
@@ -184,33 +182,6 @@ export function planMagicStoneCommand(game,context,cmd) {
     if(item.ownerMemberId===null)fail('魔石は装着されていません。');
     // Quarantined or no-longer-eligible stones can always be returned safely.
     release(draft,item);result={...result,uid:item.uid};
-  } else if(cmd.type==='replaceLoadout') {
-    const m=member(draft,cmd.memberId),ids=cmd.stoneUids;
-    if(!Array.isArray(ids)||ids.length!==MAGIC_STONE_SLOTS||ids.some(uid=>uid!==null&&typeof uid!=='string'))
-      fail('魔石の枠が不正です。');
-    const selected=ids.filter(uid=>uid!==null);
-    if(new Set(selected).size!==selected.length)fail('魔石が重複しています。');
-    // A fixed UID must stay in its original slot. In-use stones belonging to
-    // other party members are never part of the automatic allocation pool.
-    for(const row of equippedMagicStones(draft,m.id)) {
-      if(m.magicStoneLocks?.includes(row.uid)&&ids[row.slotIndex]!==row.uid)
-        fail('固定した魔石は変更できません。');
-    }
-    for(const uid of selected) {
-      const row=instance(s,uid);
-      if(row.ownerMemberId!==null&&row.ownerMemberId!==m.id)
-        fail('他の仲間の装着魔石は変更できません。');
-    }
-    const released=[];
-    for(const row of equippedMagicStones(draft,m.id))if(!selected.includes(row.uid)) {
-      release(draft,row);released.push(row.uid);
-    }
-    for(const [slotIndex,uid] of ids.entries())if(uid!==null) {
-      const row=instance(s,uid);
-      row.ownerMemberId=m.id;row.slotIndex=slotIndex;
-    }
-    validateMember(draft,m,context);
-    result={...result,memberId:m.id,stoneUids:[...ids],returned:released.sort()};
   } else {
     const change=previewMagicStoneChange(game,context,cmd);
     checkConfirmation(change.returnUids,cmd.confirmedReturnUids);

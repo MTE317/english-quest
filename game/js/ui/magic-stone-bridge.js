@@ -1,5 +1,4 @@
-// Staged UI bridge for B5.1. Never imported by the currently public pages.
-// All eligibility, prices and effects come from the runtime, not preview fixtures.
+// 工房とパーティー画面の見積もり・確定には同じ町取引の判定を使う。
 import { magicStoneCatalog, magicStoneCapacity, nextMagicStoneCapacityLevel } from '../magic-stone-catalog.js';
 import { assertMagicStoneState, readMagicStoneState } from '../magic-stone-state.js';
 import { magicStoneContext } from '../magic-stone-town.js';

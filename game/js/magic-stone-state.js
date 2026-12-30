@@ -183,13 +183,21 @@ export function returnRetiredLures(game,weaponKind) {
 /** Do not mutate migrated saves or revoke their equipped stones silently.
  * Block entering NEW expeditions until every over-capacity member is fixed.
  * Unknown/retired IDs are preserved but cannot grant a known item's effects. */
-export function assertMagicStoneDeparture(game) {
+export function assertMagicStoneDeparture(game, weaponKind) {
   assertMagicStoneState(game);
   for(const member of game.party??[]) {
-    const used=equippedMagicStones(game,member.id).reduce((sum,s)=>sum+(magicStoneCatalog.item(s.itemId)?.cost??0),0);
+    const stones=equippedMagicStones(game,member.id).map(s=>magicStoneCatalog.item(s.itemId)).filter(Boolean);
+    const used=stones.reduce((sum,s)=>sum+s.cost,0);
     if(!used)continue;
     const capacity=magicStoneCapacity(member.lv);
     if(used>capacity)err(member.name+'の魔石容量が超過しています（'+used+'/'+capacity+'）。町で魔石を外してください。');
+    // 新規出発時だけ主武器をマスターで解決する。進行中の遠征は出発時の記録を維持する。
+    if(weaponKind && stones.some(s=>s.group!=='all')) {
+      const weapon=member.equip?.weapon;
+      const group=weapon?magicStoneCatalog.weaponGroup(weaponKind(weapon)):null;
+      if(stones.some(s=>s.group!=='all' && s.group!==group))
+        err(member.name+'の主武器に合わない専用魔石があります。町で魔石を外すか、主武器を変更してください。');
+    }
   }
 }
 

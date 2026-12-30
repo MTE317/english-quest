@@ -209,6 +209,7 @@ export class GameSession {
 
   load() {
     this.store.validateProgress = null;
+    this.magicStoneWeaponKind = null;
     const r = this.store.read();
     this.loadStatus = r.status;
     this.loadError = r.error ?? null;
@@ -297,8 +298,7 @@ export class GameSession {
     return result;
   }
 
-  // Staged UI consumers use the dedicated, lazy town API. No crafting UI or
-  // production recipe catalog is enabled by this release.
+  // 工房・装着・転職の取引処理は町から必要になったときに読み込む。
   async quoteMagicStoneCraft(data, command) {
     const { quoteTownMagicStoneCraft } = await import('./magic-stone-town.js');
     return quoteTownMagicStoneCraft(this, data, command);
@@ -320,7 +320,7 @@ export class GameSession {
     if (this.state.run) throw new Error('すでにダンジョンの中にいる');
     if (!this.store.isCurrent()) throw new Error('別の画面で更新されました。再読み込みしてから出発してください。');
     // Capacity migrations preserve equipped items; require explicit town repair before a new run.
-    if(Object.hasOwn(this.game,'magicStoneV1'))assertMagicStoneDeparture(this.game);
+    if(Object.hasOwn(this.game,'magicStoneV1'))assertMagicStoneDeparture(this.game,this.magicStoneWeaponKind);
     const savedAt = this.state.savedAt;
     this.state.run = {
       dungeonId,

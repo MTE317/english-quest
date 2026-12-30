@@ -5,6 +5,6 @@
   "description": "ビルドは不要。このファイルは node --test でテストを動かすためだけにある",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "test:public": "node --test tests/public-release.test.js tests/public-progress.test.js tests/fixed-public-save-cutover.test.js tests/fixed-equipment-live-loader.test.js tests/legacy-master-separation.test.js tests/fixed-public-rewards.test.js tests/fixed-public-equipment.test.js tests/fixed-gear-card.test.js tests/stone-view.test.js"
+    "test:public": "node --test tests/public-release.test.js tests/public-progress.test.js tests/fixed-public-save-cutover.test.js tests/fixed-equipment-live-loader.test.js tests/legacy-master-separation.test.js tests/fixed-public-rewards.test.js tests/fixed-public-equipment.test.js tests/fixed-public-stones.test.js tests/fixed-gear-card.test.js tests/stone-view.test.js"
   }
 }
