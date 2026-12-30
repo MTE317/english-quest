@@ -1,0 +1,5 @@
+star,role,n,wins,avgHpBeforeFraction,avgMpBeforeFraction,avgAnswers,avgRounds,sumKO,sumBlocked
+9,boss,288,217,0.9896,0.87,37.47,7.56,1616,0
+9,midboss,81,76,0.9986,0.96,27.02,5.42,348,0
+9,normal,849,849,1.0,0.94,8.9,1.79,122,0
+9,strong,138,138,1.0,0.94,15.06,3.01,211,0

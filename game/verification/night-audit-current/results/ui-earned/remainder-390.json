@@ -1,0 +1,47 @@
+{
+  "width": 390,
+  "hash": "1e9c8f6b24f4411739921b4127fe013168ad1690c5dbd703cc898cd39569929f",
+  "checkpointTrip": 64,
+  "checkpointGold": 24725,
+  "level": 22,
+  "earnedGear": 53,
+  "earnedStones": 2,
+  "checks": [
+    {
+      "name": "workshop earned-only affordability and craft",
+      "ok": true,
+      "details": {
+        "cost": 1500,
+        "crafted": "gem_blade_elem_earth_low"
+      }
+    },
+    {
+      "name": "earned gear sale",
+      "ok": true,
+      "details": {
+        "gold": 160
+      }
+    },
+    {
+      "name": "temple job screen without unearned unlock",
+      "ok": true,
+      "details": {
+        "advancedJobs": [],
+        "visited": "warrior"
+      }
+    },
+    {
+      "name": "guild screen",
+      "ok": true
+    },
+    {
+      "name": "study diary and exact learning checkpoint persistence",
+      "ok": true
+    },
+    {
+      "name": "save management and reload preserved earned transactions",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

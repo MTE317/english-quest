@@ -1,0 +1,29 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+// Run only from the frozen actual-engine checkout. Replace the path below with the checkout root and the /tmp/eq-artifacts paths with the decompressed evidence directory.
+import {loadPublicGameData} from '/tmp/eq-harness-2/game/verification/difficulty-design/live-data.mjs';
+import {mintFixedEquipmentBatch,fixedEquipmentPerformance} from '/tmp/eq-harness-2/game/js/fixed-equipment.js';
+import {gearDef,canEquip,maxHp,maxMp} from '/tmp/eq-harness-2/game/js/character.js';
+import {equipmentWeight} from '/tmp/eq-harness-2/game/js/equipment-weight.js';
+import {magicStoneCatalog as catalog} from '/tmp/eq-harness-2/game/js/magic-stone-catalog.js';
+import {validateMagicStoneLoadout} from '/tmp/eq-harness-2/game/js/magic-stone-state.js';
+const d=await loadPublicGameData(),rows=fs.readFileSync('/tmp/eq-artifacts/missing-weapons-fixtures.jsonl','utf8').trim().split('\n').map(JSON.parse);
+for(const [job,kind,mode] of [['black_mage','tome','balanced'],['archaeologist','whip','archaeologist']]){
+ const g=structuredClone(rows.find(x=>x.mode===mode).game),m=g.party.find(x=>x.job===job);
+ let selected;
+ const old=m.equip;
+ const candidates=d.fixedEquipmentCatalog.atStar(6).filter(x=>x.subtype===kind);
+ for(const def of candidates){
+  const [item]=mintFixedEquipmentBatch(d.fixedEquipmentCatalog,g,[{id:def.id,quality:1}]);
+  m.equip={...old,weapon:item};if(def.fixed.hands===2)m.equip.offhand=null;
+  if(canEquip(d,m,'weapon',item).ok&&equipmentWeight(d,m).ok){selected=item;break;}
+ }
+ assert(selected,kind);
+ const group=catalog.weaponGroup(gearDef(d,selected).kind);
+ for(const s of g.magicStoneV1.instances.filter(x=>x.ownerMemberId===m.id)){
+  const it=catalog.item(s.itemId);if(it.group!=='all'){const replacement=catalog.item(`gem_${group}_${it.effectId}_${it.rank}`);assert(replacement);s.itemId=replacement.itemId;}
+ }
+ validateMagicStoneLoadout(g.magicStoneV1.instances.filter(x=>x.ownerMemberId===m.id),{level:m.lv,group});
+ m.hp=maxHp(d,m);m.mp=maxMp(d,m);console.log(job,kind,selected.id,equipmentWeight(d,m).ok);
+ fs.writeFileSync('/tmp/eq-artifacts/'+kind+'-fixture.jsonl',JSON.stringify({star:6,mode:'balanced',game:g})+'\n');
+}

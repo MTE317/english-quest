@@ -1,0 +1,99 @@
+{
+  "commonN": 33,
+  "firstDifference": 4,
+  "first33": {
+    "all": {
+      "n": 33,
+      "outcomes": {
+        "clear": 18,
+        "loss": 15
+      },
+      "wipes": 15,
+      "battles": 104,
+      "wins": 89,
+      "questions": 1215,
+      "maxAttempted": 2,
+      "reached": 2,
+      "finalBossStar": 1,
+      "lv": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "gold": 3935,
+      "equippedWeapons": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        3
+      ],
+      "apAwarded": 6516,
+      "apSpent": 6380,
+      "dropped": 122,
+      "retained": 80,
+      "battleOutcomesByRole": {
+        "normal:win": 84,
+        "midboss:loss": 4,
+        "normal:loss": 7,
+        "bounty:loss": 2,
+        "midboss:win": 3,
+        "boss:loss": 2,
+        "boss:win": 2
+      },
+      "bountyChoices": null,
+      "returnMaterials": 113
+    },
+    "skip": {
+      "n": 33,
+      "outcomes": {
+        "clear": 21,
+        "loss": 12
+      },
+      "wipes": 12,
+      "battles": 100,
+      "wins": 88,
+      "questions": 1156,
+      "maxAttempted": 2,
+      "reached": 1,
+      "finalBossStar": 1,
+      "lv": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "gold": 4540,
+      "equippedWeapons": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "apAwarded": 6672,
+      "apSpent": 6460,
+      "dropped": 125,
+      "retained": 98,
+      "battleOutcomesByRole": {
+        "normal:win": 81,
+        "midboss:loss": 4,
+        "normal:loss": 7,
+        "midboss:win": 2,
+        "boss:loss": 1,
+        "boss:win": 5
+      },
+      "bountyChoices": {
+        "skip": 3
+      },
+      "returnMaterials": 109
+    }
+  }
+}

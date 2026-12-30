@@ -1,0 +1,59 @@
+{
+  "trip": 800,
+  "avg": 95,
+  "maxClear": 9,
+  "equipped": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "rankCap": 10,
+  "rank9MaxEnemyLv": 90,
+  "rank10Accessible": [
+    {
+      "id": "map7_mycelium_maze",
+      "rank": 10,
+      "mean": 94.91666666666667,
+      "highest": 100,
+      "target": 100,
+      "boss": true,
+      "cooldown": 0,
+      "failures": 0
+    },
+    {
+      "id": "map11_genesis_chamber",
+      "rank": 10,
+      "mean": 95.66666666666667,
+      "highest": 100,
+      "target": 100,
+      "boss": true,
+      "cooldown": 0,
+      "failures": 0
+    },
+    {
+      "id": "map14_forbidden_vault",
+      "rank": 10,
+      "mean": 95.08333333333333,
+      "highest": 100,
+      "target": 100,
+      "boss": true,
+      "cooldown": 0,
+      "failures": 0
+    },
+    {
+      "id": "map16_reversal_gate",
+      "rank": 10,
+      "mean": 98.75,
+      "highest": 100,
+      "target": 100,
+      "boss": true,
+      "cooldown": 0,
+      "failures": 0
+    }
+  ],
+  "ready": true,
+  "xpRule": "経験値 × max(0, 1 - 0.25 × max(0, (自分のLv - 敵のLv) - 1))。敵より2レベル高いと減り始め、5レベル高いと0"
+}

@@ -1,0 +1,3 @@
+game/js/magic-stone-combat.js
+game/js/magic-stone-skill-guard-data-v885.js
+game/js/magic-stone-skill-guards.js

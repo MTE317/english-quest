@@ -1,0 +1,53 @@
+{
+  "width": 390,
+  "hash": "1e9c8f6b24f4411739921b4127fe013168ad1690c5dbd703cc898cd39569929f",
+  "checkpointTrip": 64,
+  "checkpointGold": 24725,
+  "level": 22,
+  "earnedGear": 53,
+  "earnedStones": 2,
+  "checks": [
+    {
+      "name": "earned save loads and skill screen",
+      "ok": true,
+      "details": {
+        "ap": 168
+      }
+    },
+    {
+      "name": "earned gear recommendation cancel then confirm",
+      "ok": true,
+      "details": {
+        "changed": [
+          "head"
+        ]
+      }
+    },
+    {
+      "name": "earned stone move and remove/equip",
+      "ok": true,
+      "details": {
+        "uid": "ms:1"
+      }
+    },
+    {
+      "name": "earned inventory inspect",
+      "ok": false,
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '所持品', exact: true })\u001b[22m\n",
+      "body": "✦\nEnglish Quest\n町\nパーティー\n工房\nワールドマップ\n町に戻る\nパーティー\n仲間\n所持品\nアルス\nリタ\nバルト\nコレット\nオーウェン\nシェラ\nバルト\n盗賊\nLv 22\n所持AP　98\nスキル\n装備\n能力\n武具\n魔石\n使用容量 1 / 2\n次の容量増加　Lv.40\n装着中\n選択して解除\n節魔\n＋\n＋\n＋\n＋\n所持魔石\n1件\n装着可能のみ\n下\n⇄\n打撃\nリタ装備中\n下級　共通　消費容量 1\n打撃の魔石\n一致属性成分ダメージ +5%\nリタ装備中\nバルト　容量 1 → 2 / 2\n装着する"
+    },
+    {
+      "name": "workshop earned-only affordability and craft",
+      "ok": false,
+      "error": "locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('制作可能のみ')\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"checkbox\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n",
+      "body": "✦\nEnglish Quest\n町\nパーティー\n工房\nワールドマップ\n町に戻る\n工房\n\n魔石の制作\n\n所持金\n24,725 G\n魔石制作\n66件\n制作可能のみ\n全武器系統\n共通\n刀剣系＋共通\n強襲系＋共通\n間合い系＋共通\n射撃系＋共通\n術具系＋共通\n全等級\n下級\n中級\n上級\n全効果\n魔法属性\n物理属性強化\n種族特効\n状態異常付与\n状態異常戦術\n攻撃戦術\n回復・支援\n下\n×0\n炎\n刀剣 素材不足\n下\n×0\n氷\n刀剣 素材不足\n下\n×0\n風\n刀剣 素材不足\n下\n×0\n土\n刀剣 制作可\n下\n×0\n雷\n刀剣 制作可\n下\n×0\n水\n刀剣 素材不足\n下\n×0\n光\n刀剣 素材不足\n下\n×0\n闇\n刀剣 素材不足\n‹\n1 / 9\n2 / 9\n3 / 9\n4 / 9\n5 / 9\n6 / 9\n7 / 9\n8 / 9\n9 / 9\n›\n下級　刀剣系　消費容量 1\n炎の魔石\n武器属性の20%を炎に変換\n固定物理は13%変換。武器技・固定魔法が元から持つ同属性の部分は威力 +5%。変換分は強化対象外。\n必要素材\n所持 / 必要\n下級魔石原石\n7 / 5\n炎の刻印石\n6 / 1\n刀剣系の触媒\n13 / 1\n未確認の固有素材\nあと1　0 / 1\n制作数\n最大 0 個\n−\n1\n＋\nMAX\n制作費\n所持 24,725 G\n1,500 G\n素材が不足しています\n魔石の集め方・装着容量\n継承の試練 解放！\n\n★1級に挑戦できるようになりました。\n\n閉じる"
+    },
+    {
+      "name": "earned gear sale",
+      "ok": false,
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.fixed-ui-page .fg-tile').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"fg-tile\" aria-haspopup=\"dialog\" aria-label=\"木綿の手袋、★1、品質 +1の詳細\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, ena",
+      "body": "✦\nEnglish Quest\n町\nパーティー\n工房\nワールドマップ\n町に戻る\n道具屋\n\n道具の購入・所持品の売却\n\n所持金\n24,725 G\n買う\n売る\n装備売却\n\n武器・防具などを売却できます。装備中・保護中は対象外です。\n\n★\nすべて\n★1\n★2\n★3\n★4\n★5\n★6\n★7\n★8\n★9\n★10\n★11\n★12\n品質\nすべて\n+0\n+1\n+2\n+3\n選択条件で一括売却（53個）\n\n53件\n\n★1\n+1\n木綿の手袋\n★2\n+1\n紅白貝合わせ\n★3\n+0\n野鼠の牙\n片手\n★2\n+0\n青銅のガントレット\n★2\n+0\n重ね革まもり\n★3\n+0\nスティレット\n片手\n★2\n+1\n魔術の手引き\n両手\n★2\n+2\n藪払いの短剣\n片手\n★2\n+1\n柳の細剣\n片手\n★2\n+2\n鋼梁の大剣\n両手\n★2\n+0\n関所の長盾\n★2\n+1\n竹骨の舞扇\n片手\n★2\n+0\n幅広の長剣\n両手\n★2\n+0\n朝告げの笛\n片手\n★2\n+0\n銅鋲の拳具\n両手\n★2\n+0\n灯守の鎌\n両手\n★2\n+0\n街道の拳銃\n片手\n★3\n+0\n鉄輪の手甲\n両手\n★2\n+1\n麦刈りの鎌\n両手\n★3\n+0\n三角穂の長槍\n両手\n★2\n+0\n竹割丸\n両手\n★2\n+0\n祭囃子の扇\n片手\n★2\n+1\n鉄の細剣\n片手\n★2\n+0\n鋼梁の大剣\n両手\n前へ\n1 / 3\n次へ\nすべて\n道具\n\n全7件 ／ 該当7件 ／ 1〜7件\n\n毒消し\n×2\n気付け草\n×1\n帰還の羽\n×1\n回復薬\n×3\n気付け薬\n×2\nしびれ取り\n×1\nのど薬\n×1\n毒消し\n\n毒・猛毒を治す\n\n売却単価\n50 G\n所持数\n2個\n1個売る\n全部売る（2個）\n継承の試練 解放！\n\n★1"
+    }
+  ],
+  "errors": []
+}

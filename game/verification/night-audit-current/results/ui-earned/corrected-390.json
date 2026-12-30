@@ -1,0 +1,20 @@
+{
+  "width": 390,
+  "hash": "1e9c8f6b24f4411739921b4127fe013168ad1690c5dbd703cc898cd39569929f",
+  "checkpointTrip": 64,
+  "checkpointGold": 24725,
+  "level": 22,
+  "earnedGear": 53,
+  "earnedStones": 2,
+  "checks": [
+    {
+      "name": "earned inventory inspect",
+      "ok": true
+    },
+    {
+      "name": "save management and reload preserved earned transactions",
+      "ok": true
+    }
+  ],
+  "errors": []
+}
