@@ -111,7 +111,8 @@ test('踏破前後の再開・帰還・売却を通じて確定した装備と�
   const equipmentFocus={mode:'precise',category:'armor',subtype:'light',slot:'arm'};
   startRun(data,session,{dungeonId:'map1_grassland',seed:42,equipmentFocus});
   const active=reload();
-  assert.deepEqual(active.run.fixedEquipmentDropSite.focus,equipmentFocus);
+  assert.equal(active.run.equipmentFocus,undefined);
+  assert.equal(active.run.fixedEquipmentDropSite.focus,undefined);
   for(let i=0;i<25&&active.run.state!=='cleared';i++) {
     startNextBattle(data,active);
     if(active.run.state==='bounty_choice')chooseWorldBounty(data,active,'skip',active.run.bountyEncounter.instanceId);

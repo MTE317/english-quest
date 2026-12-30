@@ -7,7 +7,7 @@ import { ADVENTURE_DESIGN_V4 as design } from '../adventure-design-v4-data.js';
 import { AFFIX_V4_GROUP_NAMES, V4_THEME_NAMES, affixV4Candidates, dungeonProfileV4 } from '../affix-design-v4.js';
 import { adventureContextV4, adventureRequirementsV4, quoteAdventureEffectsV4, adventureSearchMatches,
   adventureSearchMultiplier, ADVENTURE_SLOTS_V4, ADVENTURE_COMBAT_KEYS_V4 } from '../adventure-effects-v4.js?v=enemy-redesign-runtime-3';
-import { incenseActive, incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=enemy-redesign-runtime-3';
+import { incenseActive, incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=random-equipment-drop-1';
 import { effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { DUNGEON_LOOT_CATEGORIES as categories } from '../dungeon-loot-profile.js';
 import { materialIcon, materialIconKey, spriteIcon } from './item-icons.js?v=unique-materials-1';

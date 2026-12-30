@@ -60,7 +60,7 @@ async function checkAllJobDetails(page, warrior, state) {
     }
     return count;
   }, jobs);
-  assert.equal(checked, 885);
+  assert.equal(checked, 895); // STEP0–4 adds ten normal skills (PR #1045).
   assert.deepEqual((await state()).game.party[0], before);
   return checked;
 }
