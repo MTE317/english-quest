@@ -36,7 +36,12 @@ test('公開JSは現行HTMLから到達し、旧交換モジュール・旧訓�
       stack.push(target);
     }
   }
-  assert.deepEqual((await files(resolve(gameRoot,'js'))).filter(path=>!seen.has(path)),[]);
+  // The previous guard data URL intentionally remains available for browser sessions
+  // that loaded the preceding release's module graph before a deployment.
+  // New HTML must reach the updated table; no other orphan JS is allowed.
+  const cachedGuardData=resolve(gameRoot,'js/magic-stone-skill-guard-data.js');
+  assert.ok(seen.has(resolve(gameRoot,'js/magic-stone-skill-guard-data-v885.js')));
+  assert.deepEqual((await files(resolve(gameRoot,'js'))).filter(path=>!seen.has(path)),[cachedGuardData]);
   const records=await readFile(resolve(gameRoot,'records.html'),'utf8');
   assert.match(records,/css\/records\.css/);
   const css=await readFile(resolve(gameRoot,'css/records.css'),'utf8');
