@@ -60,7 +60,7 @@ async function checkAllJobDetails(page, warrior, state) {
     }
     return count;
   }, jobs);
-  assert.equal(checked, 850);
+  assert.equal(checked, 885);
   assert.deepEqual((await state()).game.party[0], before);
   return checked;
 }
