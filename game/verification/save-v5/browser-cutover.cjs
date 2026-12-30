@@ -223,11 +223,60 @@ async function checkMemberNavigation(page) {
   assert.deepEqual(await layout(), start);
 }
 
+async function checkTemple(browser, width) {
+  const context = await browser.newContext({viewport:{width,height:844}, isMobile:width<500, hasTouch:width<500});
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(50000);
+    const prompts = [], errors = [];
+    let accept = false;
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('dialog', dialog => {
+      prompts.push(dialog.message());
+      return accept ? dialog.accept() : dialog.dismiss();
+    });
+    const game = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)).game, key);
+    const gearIds = g => [...g.storage.gear, ...g.party.flatMap(m => Object.values(m.equip).filter(Boolean))]
+      .map(item => item.uid).sort((a,b) => a-b);
+    await page.goto(base+'/game/index.html');
+    await page.getByRole('link',{name:/パーティーを作る/}).click();
+    await page.getByRole('button',{name:'この6人で冒険をはじめる'}).click();
+    await page.waitForURL('**/game/index.html');
+    await page.goto(base+'/game/index.html?facility=temple&member=0&job=knight');
+    const job = page.getByRole('button',{name:/^このジョブに転職する/});
+    await job.waitFor();
+    const before = await game();
+    assert.equal(before.party[0].job, 'warrior');
+    await Promise.all([page.waitForEvent('dialog'), job.click()]);
+    assert.equal(prompts.length, 1);
+    assert.match(prompts[0], /騎士に転職.*無料[\s\S]*固定.*おまかせ装備/);
+    assert.deepEqual(await game(), before);
+
+    accept = true;
+    await job.evaluate(button => { button.click(); button.click(); });
+    await page.waitForFunction(k => JSON.parse(localStorage.getItem(k)).game.party[0].job === 'knight', key);
+    await page.reload();
+    await page.getByRole('button',{name:'現在のジョブ', exact:true}).waitFor();
+    const after = await game();
+    assert.deepEqual(prompts, [prompts[0],prompts[0]]);
+    assert.equal(after.party[0].job, 'knight');
+    assert.equal(after.gold, before.gold);
+    assert.equal(after.party[0].ap, before.party[0].ap);
+    assert.equal(after.magicStoneV1.revision, before.magicStoneV1.revision+1);
+    assert.deepEqual(gearIds(after), gearIds(before));
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({width, temple:'pass'}));
+  } finally {
+    await context.close();
+  }
+}
+
 (async()=>{
   const packaged=process.env.CHROMIUM_PATH ? null : require('@sparticuz/chromium').default;
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH ?? await packaged.executablePath(),args:packaged?.args ?? ['--no-sandbox']});
   try {
     for(const width of [390,1280]){
+      await checkTemple(browser, width);
       const context=await browser.newContext({viewport:{width,height:844},isMobile:width<500,hasTouch:width<500});
       const page=await context.newPage(),errors=[];
       page.on('pageerror',e=>errors.push(e.message));

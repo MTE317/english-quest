@@ -247,11 +247,14 @@ function temple() {
     }));
   const levelWarnings = !current && selected ? jobChangeEquipmentLevelWarnings(data, member) : [];
   const levelWarning = levelWarnings.length ? `必要Lvに達していないため、転職後は次の装備を付け直せません：${levelWarnings.map(({name,required})=>`${name}（Lv${required}）`).join('、')}` : '';
+  const equipmentNotice = '装備枠の固定を解除し、新しいジョブでおまかせ装備を実行します。';
   const submit = el('button', { class: 'primary', disabled: current || !selected, onclick: () => {
     const index = templeMember;
-    const costs = feeLabel;
-    if (!confirm(`${member.name}を${selected.name}に転職しますか？（${costs}）\n全装備を外して固定枠を解除し、新しいジョブのおまかせ装備を実行します。${levelWarning ? '\n'+levelWarning : ''}`)) return;
-    if(fixedEquipmentRun(g)){confirmStoneOperation(session,data,'changeJob',{memberId:member.id,jobId:selected.id},'転職して装備を変更しますか？',draw);return;}
+    const message = `${member.name}を${selected.name}に転職しますか？（${feeLabel}）\n${equipmentNotice}${levelWarning ? '\n'+levelWarning : ''}`;
+    if (fixedEquipmentRun(g)) {
+      return confirmStoneOperation(session, data, 'changeJob', {memberId:member.id, jobId:selected.id}, message, draw);
+    }
+    if (!confirm(message)) return;
     act(gg => {
       changeJobAndRecommend(data, gg, index, selected.id);
       const changed = gg.party[index];
@@ -269,7 +272,7 @@ function temple() {
     selected.weakness ? el('p', { class: 'small muted' }, `苦手：${selected.weakness}`) : null,
     el('p', {}, `${member.name}：${data.jobsById.get(member.job).name} → ${selected.name}`),
     el('p', { class: 'small' }, `残りAP（全ジョブ共通）：${availableAp(data, member)}`),
-    !current ? el('p', { class: 'small muted' }, '転職時にすべての装備を外し、装備枠の固定を解除して、新しいジョブに適した装備へ自動で変更します。') : null,
+    !current ? el('p', { class: 'small muted' }, equipmentNotice) : null,
     levelWarning ? el('p', { class: 'small' }, levelWarning) : null,
     submit,
     templeJobStats(member, selected)) : null;
