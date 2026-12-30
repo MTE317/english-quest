@@ -101,7 +101,7 @@ test('3職の詳細、AP、天響の大合唱の既存IDと4能力強化を維�
   const s=scene();
   for(const id of [mage,pirate,bard]){
     const skill=data.skills.get(id);
-    assert.equal(skill.apToLearn,300);
+    assert.equal(skill.apToLearn,150);
     assert.equal(skill.mp,0);
     const details=skillDetails(data,s.game.party[0],skill);
     if(id===mage)assert(details.rows.some(r=>r.label.includes('大弱点')&&r.value==='+10%'));
