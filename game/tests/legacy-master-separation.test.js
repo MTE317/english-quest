@@ -88,7 +88,7 @@ test('旧ルート用ファイルがなくても現行ワールドと比較用�
 test('固定装備の公開版は廃止した抽選・強化表に依存せず、必須表の失敗後は再試行できる', async t => {
   const fetched = new Set();
   let count = 0, bytes = 0;
-  let missingHpMp = true;
+  let missingHpMp = false;
   t.mock.method(globalThis, 'fetch', async input => {
     const url = new URL(input);
     assert.ok(url.href.startsWith(root.href), url.href);
@@ -104,12 +104,17 @@ test('固定装備の公開版は廃止した抽選・強化表に依存せず�
   });
   const { loadGameData } = await import('../js/gamedata.js?fixed-public-masters');
   const profile = {fixedEquipmentPublicRelease:true};
-  await assert.rejects(loadGameData(profile), /fixed_equipment_hpmp_v1\.json.*HTTP 404/);
-  missingHpMp = false;
-  count = bytes = 0;
   const data = await loadGameData(profile);
   assert.strictEqual(data, await loadGameData(profile));
   t.diagnostic(JSON.stringify({publicMasterRequests:count, uncompressedBytes:bytes}));
+  // 固定装備カタログのキャッシュが効く再試行と、上の初回取得の実測を分ける。
+  const { loadGameData: retry } = await import('../js/gamedata.js?fixed-hpmp-retry');
+  missingHpMp = true;
+  await assert.rejects(retry(profile), /fixed_equipment_hpmp_v1\.json.*HTTP 404/);
+  missingHpMp = false;
+  const recovered = await retry(profile);
+  assert.deepEqual(recovered.fixedEquipmentHpMp,data.fixedEquipmentHpMp);
+  assert.strictEqual(recovered,await retry(profile));
   assert.deepEqual([...fetched].filter(file => blocked(file) || archivedRolls.includes(file)), []);
   assert.ok(!fetched.has('alchemy_recipes.csv'));
   assert.equal(data.fixedEquipmentCatalog.size, 1457);

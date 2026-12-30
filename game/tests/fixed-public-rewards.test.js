@@ -14,8 +14,8 @@ const oldFields = {
   onHitAffixGeneration: 1, ordinaryRarityWeights: [...data.balance.loot_refresh.rarityFirst.ordinaryWeights],
 };
 
-function depart() {
-  const session = new GameSession({storage:new MemoryStorage()});
+function depart(storage = new MemoryStorage()) {
+  const session = new GameSession({storage});
   assert.ok(session.startNew(createNewGame(data, defaultPartySpecs(data))));
   startRun(data, session, {dungeonId:'map1_grassland', worldStoneId:data.worldRoutes.startStone, seed:117});
   return session;
@@ -36,7 +36,8 @@ function settle(session, enemies, oldSave = false) {
 }
 
 test('固定装備の新規遠征は旧抽選値を保存しない。既存遠征に値が残っても報酬・乱数・UIDは一致する', () => {
-  const session = depart();
+  const storage = new MemoryStorage();
+  const session = depart(storage);
   for (const key of Object.keys(oldFields)) assert.ok(!Object.hasOwn(session.run,key),key);
   assert.equal(session.run.affixDesignVersion,4);
   assert.equal(session.run.dropRarityGeneration,1);
@@ -45,7 +46,7 @@ test('固定装備の新規遠征は旧抽選値を保存しない。既存遠�
   const expected = settle(session, [defeated]);
   Object.assign(session.run, oldFields);
   assert.ok(session.save());
-  const loaded = new GameSession({storage:session.storage});
+  const loaded = new GameSession({storage});
   assert.equal(loaded.loadStatus,'ok');
   normalizeSessionGame(data,loaded);
   assert.deepEqual(settle(loaded,[defeated],true), expected);
