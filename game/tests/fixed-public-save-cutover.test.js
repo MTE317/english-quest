@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame, defaultPartySpecs, normalizeSessionGame} from '../js/game-state.js';
 import {fixedEquipmentRun} from '../js/fixed-equipment-acquisition.js';
+import {makeFixedEquipmentGear} from '../js/fixed-equipment.js';
+import {unequip} from '../js/character.js';
+import {sellGear} from '../js/town.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {SAVE_KEY} from '../js/save-format.js';
@@ -23,11 +26,49 @@ test('新公開装備の初期化は全基本職を固定装備+0だけで開始
     assert.ok(fixedEquipmentRun(g));
     assert.deepEqual(g.storage.gear,[]);
     const gear=g.party.flatMap(m=>Object.values(m.equip).filter(Boolean));
+    assert.deepEqual(g.catalog?.gear,[...new Set(gear.map(x=>x.id))]);
     assert.ok(gear.every(x=>x.quality===0&&data.fixedEquipmentCatalog.get(x.id)));
     assert.equal(new Set(gear.map(x=>x.uid)).size,gear.length);
     assert.ok(g.party.every(m=>m.lv===1&&Number.isFinite(m.hp)&&m.hp>0&&Number.isFinite(m.mp)));
   }
   assert.throws(()=>createNewGame(data,defaultPartySpecs(data),{fixedEquipment:false}),/初期化/);
+});
+
+test('初期装備を外して売却し、再読込しても図鑑の入手済み装備は減らない',()=>{
+  const game=initial(), member=game.party[0], sword=member.equip.weapon;
+  const ids=[...new Set(game.party.flatMap(m=>Object.values(m.equip).filter(Boolean).map(g=>g.id)))];
+  unequip(data,game,member,'weapon');
+  assert.deepEqual(game.catalog?.gear,ids);
+  sellGear(data,game,sword.uid);
+  const storage=new MemoryStorage();
+  assert.ok(new GameSession({storage}).startNew(game));
+  const loaded=new GameSession({storage});
+  normalizeSessionGame(data,loaded);
+  assert.deepEqual(loaded.game.catalog.gear,ids);
+});
+
+test('既存セーブの装備中・所持中の品だけを入手履歴に補い、遠征中の戦利品は除外する',()=>{
+  const game=initial(), member=game.party[0], sword=member.equip.weapon;
+  unequip(data,game,member,'weapon');
+  const previous='cloak_fire_s2';
+  game.catalog={gear:[previous]};
+  const storage=new MemoryStorage(), session=new GameSession({storage});
+  assert.ok(session.startNew(game));
+  startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:117});
+  const loot=makeFixedEquipmentGear(data.fixedEquipmentCatalog,session.game,'acc_stat_mp_s1');
+  session.run.backpack.gear.push(loot);
+  assert.ok(session.save());
+  const loaded=new GameSession({storage});
+  normalizeSessionGame(data,loaded);
+  const expected=new Set([previous,sword.id,...game.party.flatMap(m=>Object.values(m.equip).filter(Boolean).map(g=>g.id))]);
+  assert.ok(!expected.has(loot.id));
+  for(const state of [loaded.game,loaded.run.snapshot]){
+    assert.deepEqual(new Set(state.catalog.gear),expected);
+    assert.equal(state.catalog.gear.length,expected.size);
+  }
+  const before=[...loaded.game.catalog.gear];
+  normalizeSessionGame(data,loaded);
+  assert.deepEqual(loaded.game.catalog.gear,before);
 });
 
 test('旧装備v5セーブは自動変更せず、明示初期化後も学習記録を保持する',()=>{

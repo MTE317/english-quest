@@ -101,7 +101,7 @@ export function fixedStorageView(data,game,state,onProtect){
   draw();return root;
 }
 export function fixedCatalogView(data,game,state){
-  const root=el('section',{class:'panel'}), known=new Set([...(game.catalog?.gear??[]),...game.party.flatMap(m=>Object.values(m.equip??{}).filter(Boolean).map(g=>g.id))]);
+  const root=el('section',{class:'panel'}), known=new Set(game.catalog?.gear??[]);
   const draw=()=>{
     const star=Number(state.star??1);
     const filter=equipmentFocusView(data,star,state,draw);
