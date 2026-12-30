@@ -106,7 +106,6 @@ export function recommendAutoLoadout(data,game,member,{
   const beforeScore=best?.score??null;
   const consider=equip=>{const r=row(equip);if(r&&better(r,best))best=r;};
 
-  const baseline=best?.equip??original;
   // Keep the strongest representatives per weight, weapon type and accessory
   // series. Distinct weight classes are not collapsed to only a top item.
   const shortlistCache=new Map();
@@ -156,61 +155,67 @@ export function recommendAutoLoadout(data,game,member,{
     const result=[...new Map([original[slot]??null,base[slot]??null,...picked.slice(0,bound).map(g=>g.gear)].map(g=>[keyUid(g),g])).values()];
     shortlistCache.set(cacheKey,result);return result;
   };
-  const mains=shortlist('weapon',baseline);
-  // Screen hand pairs and retain alternatives per weapon group.
-  const handRows=new Map();
-  for(const weapon of mains){
-    const partial={...baseline,weapon,offhand:null};
-    const localOff=shortlist('offhand',partial);
-    for(const offhand of localOff){
-      const equip={...partial,offhand};
-      probe.equip=equip;
-      if(offhand&&!canUseSlot(data,probe,'offhand',offhand,original).ok)continue;
-      if(weapon&&offhand&&weapon.uid===offhand.uid)continue;
-      if(equipmentLocks.weapon&&keyUid(weapon)!==keyUid(original.weapon)||equipmentLocks.offhand&&keyUid(offhand)!==keyUid(original.offhand))continue;
-      if(protectedSkills.some(s=>skillWeaponBlock(data,probe,s)))continue;
-      const r=row(equip,{validate:false});if(!r)continue;
-      if(legalGear(equip)&&better(r,best))best=r;
-      const k=groupFor(data,equip)??'none',a=handRows.get(k)??[];
-      a.push(r);a.sort(scoreOrder);if(a.length>(wide?3:1))a.pop();handRows.set(k,a);
-    }
-  }
-  // A weight-bucket beam over armor preserves a cheaper armor combination
-  // even if a single swap cannot fit under the cap. Start from hand screens
-  // plus current best and include accessories afterwards.
-  const seeds=[best,...[...handRows.values()].flat()].filter(Boolean).sort(scoreOrder).slice(0,wide?12:2);
-  for(const seed of seeds){
-    const armorSlots=['head','body','arm'];
-    const options=Object.fromEntries(armorSlots.map(s=>[s,shortlist(s,seed.equip)]));
-    const base={...seed.equip,...Object.fromEntries(armorSlots.map(s=>[s,null]))};
-    let beam=[{equip:base,score:seed.score,priority:seed.priority,change:seed.change,key:seed.key}];
-    for(const slot of armorSlots){
-      const buckets=new Map();
-      for(const parent of beam)for(const gear of options[slot]){
-        const equip={...parent.equip,[slot]:gear};
-        if(equipmentLocks[slot]&&keyUid(gear)!==keyUid(original[slot]))continue;
-        const total=Object.values(equip).reduce((v,g)=>v+weight(g),0);if(total>cap)continue;
+  // Armor and accessories can change which hand pair fits and scores best.
+  // Reuse the caches for a second pass with the completed kit.
+  for(let fit=0;fit<2;fit++){
+    const baseline=best?.equip??original;
+    const mains=shortlist('weapon',baseline);
+    // Screen hand pairs and retain alternatives per weapon group.
+    const handRows=new Map();
+    for(const weapon of mains){
+      const partial={...baseline,weapon,offhand:null};
+      const localOff=shortlist('offhand',partial);
+      for(const offhand of localOff){
+        const equip={...partial,offhand};
+        probe.equip=equip;
+        if(offhand&&!canUseSlot(data,probe,'offhand',offhand,original).ok)continue;
+        if(weapon&&offhand&&weapon.uid===offhand.uid)continue;
+        if(equipmentLocks.weapon&&keyUid(weapon)!==keyUid(original.weapon)||equipmentLocks.offhand&&keyUid(offhand)!==keyUid(original.offhand))continue;
+        if(protectedSkills.some(s=>skillWeaponBlock(data,probe,s)))continue;
         const r=row(equip,{validate:false});if(!r)continue;
-        const a=buckets.get(total)??[];a.push(r);a.sort(scoreOrder);if(a.length>(wide?8:1))a.pop();buckets.set(total,a);
+        if(legalGear(equip)&&better(r,best))best=r;
+        const k=groupFor(data,equip)??'none',a=handRows.get(k)??[];
+        a.push(r);a.sort(scoreOrder);if(a.length>(wide?3:1))a.pop();handRows.set(k,a);
       }
-      beam=[...buckets.values()].flat();
     }
-    for(const r of beam)consider(r.equip);
-  }
-  // Joint accessory pair (series exclusion) plus exact coordinate descent.
-  // Strict improvement and current-kit tie rule ensure stable common cases.
-  if(best){
-    const initial=best;
-    const a=shortlist('accessory1',initial.equip),b=shortlist('accessory2',initial.equip);
-    for(const x of a)for(const y of b)consider({...initial.equip,accessory1:x,accessory2:y});
-    for(let pass=0;pass<(wide?5:2);pass++){
-      const previous=best;
-      for(const slot of ['head','body','arm','cloak','accessory1','accessory2']){
-        const start=best;
-        for(const gear of shortlist(slot,start.equip))consider({...start.equip,[slot]:gear});
+    // A weight-bucket beam over armor preserves a cheaper armor combination
+    // even if a single swap cannot fit under the cap. Start from hand screens
+    // plus current best and include accessories afterwards.
+    const seeds=[best,...[...handRows.values()].flat()].filter(Boolean).sort(scoreOrder).slice(0,wide?12:2);
+    for(const seed of seeds){
+      const armorSlots=['head','body','arm'];
+      const options=Object.fromEntries(armorSlots.map(s=>[s,shortlist(s,seed.equip)]));
+      const base={...seed.equip,...Object.fromEntries(armorSlots.map(s=>[s,null]))};
+      let beam=[{equip:base,score:seed.score,priority:seed.priority,change:seed.change,key:seed.key}];
+      for(const slot of armorSlots){
+        const buckets=new Map();
+        for(const parent of beam)for(const gear of options[slot]){
+          const equip={...parent.equip,[slot]:gear};
+          if(equipmentLocks[slot]&&keyUid(gear)!==keyUid(original[slot]))continue;
+          const total=Object.values(equip).reduce((v,g)=>v+weight(g),0);if(total>cap)continue;
+          const r=row(equip,{validate:false});if(!r)continue;
+          const a=buckets.get(total)??[];a.push(r);a.sort(scoreOrder);if(a.length>(wide?8:1))a.pop();buckets.set(total,a);
+        }
+        beam=[...buckets.values()].flat();
       }
-      if(best.key===previous.key)break;
+      for(const r of beam)consider(r.equip);
     }
+    // Joint accessory pair (series exclusion) plus exact coordinate descent.
+    // Strict improvement and current-kit tie rule ensure stable common cases.
+    if(best){
+      const initial=best;
+      const a=shortlist('accessory1',initial.equip),b=shortlist('accessory2',initial.equip);
+      for(const x of a)for(const y of b)consider({...initial.equip,accessory1:x,accessory2:y});
+      for(let pass=0;pass<(wide?5:2);pass++){
+        const previous=best;
+        for(const slot of ['head','body','arm','cloak','accessory1','accessory2']){
+          const start=best;
+          for(const gear of shortlist(slot,start.equip))consider({...start.equip,[slot]:gear});
+        }
+        if(best.key===previous.key)break;
+      }
+    }
+    if (!best || best.equip===baseline) break;
   }
   if(!best)throw Error('固定枠と装備条件を満たす構成がありません。');
   return {equip:{...best.equip},score:best.score,beforeScore,changedGear:best.change,evaluations};

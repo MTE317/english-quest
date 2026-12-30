@@ -24,19 +24,19 @@ const fixture=fn=>{
   Object.assign(globalThis,{Node:Element,document:{createElement:t=>new Element(t),createTextNode:s=>new Element('',String(s))}});
   try{fn();}finally{Object.assign(globalThis,previous);}
 };
-const makeGear=()=>Array.from({length:844},(_,i)=>[0,1,2,3].map(q=>({
+const makeGear=()=>Array.from({length:1401},(_,i)=>[0,1,2,3].map(q=>({
   id:i+'-'+q,name:'テスト装備 '+i,star:i%12+1,quality:q,slot:i%2?'body':'weapon',slotLabel:i%2?'防具':'武器',
   type:i%2?'heavy':'sword',typeLabel:i%2?'重装':'剣',available:i%3!==0,reason:i%3===0?'必要Lv不足':'',locked:i%5===0,
 }))).flat();
-test('844銘柄×4品質の3376候補を個体単位で欠落・重複なく24/48件表示する',()=>{
+test('1401銘柄×4品質の5604候補を個体単位で欠落・重複なく24/48件表示する',()=>{
   const entries=makeGear(),before=structuredClone(entries);
   // 旧enh値や未知品質は+0への暗黙変換をしない。
   entries.push({id:'old',name:'旧品',star:1,enh:3},{id:'bad',name:'無効',star:1,quality:4});
   for(const pageSize of [24,48]){
     const first=qualityEquipmentPage(entries,{},pageSize);
-    assert.equal(first.total,3376);
+    assert.equal(first.total,5604);
     const all=Array.from({length:first.pages},(_,page)=>qualityEquipmentPage(entries,{page},pageSize).entries).flat();
-    assert.equal(all.length,3376);assert.equal(new Set(all.map(e=>e.id)).size,3376);
+    assert.equal(all.length,5604);assert.equal(new Set(all.map(e=>e.id)).size,5604);
     assert.equal(qualityEquipmentPage(entries,{page:99999},pageSize).page,first.pages-1);
   }
   assert.deepEqual(entries.slice(0,-2),before);

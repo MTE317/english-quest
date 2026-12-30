@@ -99,9 +99,9 @@ export function slotAcceptsGear(slot, def) {
   return SLOT_KIND[slot] === def.slot || (slot === 'offhand' && def.slot === 'shield');
 }
 
-/** Required equipment level: ★1 starts at Lv1; higher tiers unlock at multiples of ten. */
+/** Only legacy gear uses star-based level requirements. */
 export function equipmentRequiredLevel(def, data) {
-  return data?.balance?.equipment_level_requirements === false ? 1 : Math.max(1, (def.star - 1) * 10);
+  return def.fixedTraits || data?.balance?.equipment_level_requirements === false ? 1 : Math.max(1, (def.star - 1) * 10);
 }
 
 /** 適性と主・サブの手の占有を含む装備判定。 */
@@ -597,7 +597,7 @@ export function scytheSpellPower(data, member) {
 }
 
 /** Fixed generation: one calculation for field and battle, with no legacy multipliers. */
-function computeFixedStats(data,member,generation) {
+function computeFixedStats(data,member,generation,excludeSeriesCrit) {
   const loadout=fixedLoadout(data,member);
   const {base,rows,penalty}=loadout;
   const transfer=fixedHpMpBonus(data.fixedEquipmentHpMp,member.job,member.lv);
@@ -616,15 +616,15 @@ function computeFixedStats(data,member,generation) {
   const env={LUK:out.luk,SPD:out.spd,Lv:member.lv,crit_bonus:0,armor_evasion:0};
   const caps=data.balance.battle_formulas??{};
   const clampRate=(n,max)=>Math.max(0,Math.min(max,n));
-  out.crit=clampRate(evaluate(formula(data,'crit'),env)+loadout.crit/100+(mods.crt??0),caps.crit_cap??.85);
+  out.crit=clampRate(evaluate(formula(data,'crit'),env)+(loadout.crit-(excludeSeriesCrit ? rows.weapon?.fixed.crit_bonus_pp??0 : 0))/100+(mods.crt??0),caps.crit_cap??.85);
   out.evasion=clampRate(evaluate(formula(data,'evasion'),env)+loadout.eva/100+(mods.eva??0),caps.evasion_cap??.6);
   out.statusResist=clampRate(evaluate(formula(data,'status_resist'),env)+(mods.sres??0),caps.status_resist_cap??1);
   return out;
 }
 
 /** 装備・ジョブ・レベルを合わせた能力値と、派生の値 */
-export function computeStats(data, member, generation = memberCombatGeneration(data, member)) {
-  if(usesFixedEquipment(member))return computeFixedStats(data,member,generation);
+export function computeStats(data, member, generation = memberCombatGeneration(data, member), excludeSeriesCrit = false) {
+  if(usesFixedEquipment(member))return computeFixedStats(data,member,generation,excludeSeriesCrit);
   const out = {};
   const stats = playerStatKeys(generation, Boolean(activeHealingGeneration(data)));
   const armorBase = memberArmorStats(data, member);
@@ -830,7 +830,8 @@ function makeRoleEvaluator(data, member, skills, targetStar) {
     if (fixed) {
       for (const [id,v] of Object.entries(fixed.element)) effects['ELEM_RES:'+id]=v;
       for (const [id,v] of Object.entries(fixed.status)) effects['STATUS_RES:'+id]=v;
-      effects.HIT=fixed.hit;
+      context.mainTraits = fixed.rows.weapon?.fixed;
+      context.subTraits = fixed.rows.offhand?.category === 'weapon' ? fixed.rows.offhand.fixed : null;
     }
     for (const gear of Object.values(member.equip)) {
       if (!gear) continue;

@@ -27,7 +27,7 @@ function gearType(g) {
 }
 
 export function fixedGearHeading(g, { catalog = false, count = 1, compact = false } = {}) {
-  const meta = [gearType(g), '必要Lv ' + g.requiredLevel, '重量 ' + g.fixed.weight];
+  const meta = [gearType(g), g.slot === 'weapon' && (g.fixed.series_name ?? '標準'), '重量 ' + g.fixed.weight];
   if (g.locked) meta.push('保護中');
   return span('fg-heading', span('fg-art', fixedGearIcon(g)),
     span('fg-copy',
@@ -65,6 +65,14 @@ function traits(data, g) {
   }
   for (const [key,n] of [['行動速度',f.spd_pct],['命中率',f.hit_pp],['会心率',f.crit_pp],['回避率',f.eva_pp]]) {
     if (n) rows.push([key, signed(n) + '%', n]);
+  }
+  if (g.slot === 'weapon') {
+    const spread = f.variance_pct ?? 5;
+    rows.push(['威力の振れ幅', spread ? '±' + spread + '%' : '固定']);
+    if (f.hit_pp < 0) rows.push(['命中上限', (100 + f.hit_pp / 2) + '%']);
+    if (f.normal_all_pct) {
+      rows.push(['通常攻撃', '敵全体に各65%（合計最大165%）'], ['状態異常魔石', '各対象に通常の30%の確率']);
+    }
   }
   rows.push(...resistances(f.element_resist_pp, k => attribute(data,k)),
     ...resistances(f.status_resist_pp, k => k === 'death' ? '即死' : data.statusEffects.get(k).name, true));

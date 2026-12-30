@@ -10,26 +10,26 @@ import {qualityEquipmentPage} from '../../docs/design/equipment-ui-20261229/ui2/
 const data=await loadLiveData({includeFixedEquipmentCatalog:true});
 const fixture=()=>createUi9Fixture(data);
 const find=(game,predicate)=>game.storage.gear.find(g=>predicate(data.fixedEquipmentCatalog.get(g.id),g));
-test('all 844 models ×4 qualities use actual fixed catalog, unique physical IDs and exact base/fixed values',()=>{
-  const game=fixture();assert.equal(game.storage.gear.length,3376);const ids=new Set();
+test('all 1401 models ×4 qualities use actual fixed catalog, unique physical IDs and exact base/fixed values',()=>{
+  const game=fixture();assert.equal(game.storage.gear.length,5604);const ids=new Set();
   for(const gear of game.storage.gear){
     const row=fixedGearView(data,gear),model=data.fixedEquipmentCatalog.get(gear.id);
     assert.equal(row.id,gear.uid);assert.equal(row.modelId,model.id);assert.equal(row.quality,gear.quality);
-    assert.equal(row.requiredLevel,model.requiredLevel);assert.equal(row.fixed.weight,model.fixed.weight);
+    assert.equal(row.requiredLevel,1);assert.equal(row.fixed.weight,model.fixed.weight);
     assert.deepEqual(row.base,Object.fromEntries(Object.entries(model.qualityBase[gear.quality]).map(([k,v])=>[k==='scythe_spell'?'scytheSpell':k,v])));
     assert.deepEqual(row.fixed,model.fixed);assert.equal(row.locked,gear.locked===true);ids.add(row.uid);
   }
-  assert.equal(ids.size,3376);
+  assert.equal(ids.size,5604);
 });
 test('candidate filtering is real canEquip, distinguishes protected copies, uses real level and UID',()=>{
   const game=fixture(),m=game.party[0];m.lv=1;
   const entries=fixedInventoryForSlot(data,game,m.id,'weapon').entries;
-  assert.equal(entries.length,1040);
+  assert.equal(entries.length,3268);
   for(const row of entries){
     const check=canEquip(data,m,'weapon',game.storage.gear.find(g=>g.uid===row.uid));
     assert.equal(row.available,check.ok);assert.equal(row.reason,check.reason);
   }
-  assert.ok(entries.some(r=>r.star===12&&!r.available&&r.reason.includes('必要Lv')));
+  assert.ok(entries.some(r=>r.star===12&&r.available));
   const page=qualityEquipmentPage(entries,{star:1,quality:3,protection:'locked'});
   assert.ok(page.total>0);assert.ok(page.entries.every(r=>r.quality===3&&r.locked));
 });
@@ -81,15 +81,16 @@ test('old or unknown inventory is isolated; invalid generation and duplicate UID
   game.storage.gear.push({...sample});
   assert.throws(()=>fixedInventoryForSlot(data,game,m.id,'weapon'),/重複/);
 });
-test('same accessory series, level and overweight refusals remain runtime decisions',()=>{
+test('high-star gear is usable at Lv1 while duplicate accessory and overweight restrictions remain',()=>{
   const game=fixture(),m=game.party[0];
   const accessory=find(game,(r,x)=>r.category==='accessory'&&r.star===1&&x.quality===0);
   const c=data.fixedEquipmentCatalog.get(accessory.id);
   m.equip.accessory1=makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,c.id,1);
   const blocked=compareFixedEquipment(data,game,m.id,'accessory2',accessory.uid);
   assert.match(blocked.reason,/重複/);assert.equal(blocked.rows.length,0);
-  m.lv=1;const high=find(game,(r,x)=>r.category==='weapon'&&r.star===12&&x.quality===0);
-  assert.match(compareFixedEquipment(data,game,m.id,'weapon',high.uid).reason,/必要Lv/);
+  m.lv=1;const high=find(game,(r,x)=>r.subtype==='sword'&&r.star===12&&x.quality===0);
+  assert.ok(canEquip(data,m,'weapon',high).ok);
+  assert.ok(compareFixedEquipment(data,game,m.id,'weapon',high.uid).rows.length>0);
   const mage=game.party.find(r=>r.job==='black_mage');
   for(const slot of ['body','head','arm']){
     const heaviest=game.storage.gear.filter(g=>data.fixedEquipmentCatalog.get(g.id)?.slot===slot&&canEquip(data,mage,slot,g).ok)

@@ -1,5 +1,7 @@
+import { enemyAccuracy } from './enemy-accuracy-v6.js';
+import { effectiveEvasion, sweepMultiplier, weaponAccuracy } from './weapon-combat-v6.js';
 import { magicStoneBattleLoadouts, startMagicStoneRoot, magicStoneDirectRoot, convertMagicStoneParts,
-  stoneComponentBonus, stoneAccuracy, recordStoneLock, stonePenetration, stoneCritical, stoneLimitedDamage, rootStoneValue, loadoutStoneValue, stoneProcAttempt, DOT_IDS } from './magic-stone-combat.js';
+  stoneComponentBonus, stoneAccuracy, recordStoneLock, stonePenetration, stoneCritical, stoneLimitedDamage, rootStoneValue, loadoutStoneValue, stoneProcAttempts, DOT_IDS } from './magic-stone-combat.js';
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import {isFixedEquipmentGear} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,usesFixedEquipment,fixedLoadout,isFixedPersonalDirect,fixedDirectDamageBonus,fixedIncomingDamageMultiplier,fixedRoundRestoration,spendFixedPhoenix} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
@@ -311,7 +313,8 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false 
     types: m.types, weak: m.weak, resist: m.resist, strongWeak: m.strongWeak, immune: m.immune, magicRate: m.magicRate,
     status: m.status, statusRate: m.statusRate,
     attackElement: m.attackElement,
-    evasion: 0, regen: 0,
+    ...(data.fixedEquipmentPublicRelease && !m.arenaOnly
+      ? enemyAccuracy(monsterId, star, dungeonId) : { evasion: 0 }), regen: 0,
     hp: maxHpV, maxHp: maxHpV, str: atk, mag: atk,
     def: evaluate(f(data, 'enemy_def'), env), res: evaluate(f(data, 'enemy_res'), env), spd: evaluate(E.spd, env),
     statuses: {}, debuffs: {}, statusHits: {}, revealed: false, controlGuardUntil: 0,
@@ -469,9 +472,9 @@ function partyPassive(data, game, b, key) {
   return Math.max(0, ...game.party.map((m, index) => canAct(game, b, index) ? memberMods(data, m)[key] ?? 0 : 0));
 }
 
-export function battleStats(data, game, b, i) {
+export function battleStats(data, game, b, i, excludeSeriesCrit = false) {
   const m = game.party[i];
-  const st = computeStats(data, m, battleCombatGeneration(data, b));
+  const st = computeStats(data, m, battleCombatGeneration(data, b), excludeSeriesCrit);
   const a = b.allies[i];
   const down = Boolean(a.statuses.statdown);
   for (const k of [...playerAbilityKeys(data, b), ...(a.alchemyEffects?.luk ? ['luk'] : [])]) {
@@ -1583,7 +1586,11 @@ export function actionOptions(data, game, b, i) {
 /** 行動の対象の選び方：'enemy'（敵1体）/ 'enemies'（敵全体）/ 'ally'（味方1人）/ 'ko_ally'（倒れた味方）/ 'allies' / 'self' / 'none' */
 export function targetKind(data, action, member = null, battle = null) {
   if (action.type === 'item' && data.items.get(action.itemId)?.effect === 'escape') return 'none';
-  if (action.type === 'attack') return 'enemy';
+  if (action.type === 'attack') {
+    const main = member?.equip?.weapon;
+    return isFixedEquipmentGear(main) && !battle?.allies?.[battle?.turn?.i]?.beast
+      && gearDef(data,main).fixedTraits.normal_all_pct ? 'enemies' : 'enemy';
+  }
   if (action.type === 'landing') return 'enemy';
   if (action.type === 'flee' || action.type === 'redesignGuard') return 'none';
   if (action.type === 'item') {
@@ -2195,7 +2202,8 @@ function stoneAttackPlan(data,member,ally,skill,profile,root,{offhand=false}={})
 function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionBonus = 0, reaction = false, selectedNormal = false, stonePrimary = false } = {}) {
   const m = game.party[i];
   const a = b.allies[i];
-  const st = battleStats(data, game, b, i);
+  // Remove the main-hand series bonus before the stat cap. Apply only the striking hand below.
+  const st = battleStats(data, game, b, i, true);
   const enemy = b.enemies[e];
   const j=f2(skill), direct=b.voluntaryActor===i&&!reaction&&!masterTags(skill).some(t=>['reaction','trap','followup'].includes(t))&&!skill?.effect?.rules?.companion_attack;
   const parts={},unacted=enemy.lastOpportunityRound!==b.round;
@@ -2380,7 +2388,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   // acting player's own attack may claim these bonuses, never a reaction.
   if (usesSkillRefresh(data,m) && b.voluntaryActor===i && a.advancedAction?.executed && !reaction && (selectedNormal||weaponSkill(skill))) {
     if (a.hitWeaponNext>0) pm+=a.hitWeaponNext;
-    if (!offhand && (!skill||!['all','random'].includes(skill.effect.tgt)) && hits.length===1 &&
+    if (!offhand && (!skill ? !wdef?.fixedTraits?.normal_all_pct : !['all','random'].includes(skill.effect.tgt)) && hits.length===1 &&
         wdef && weaponHands(data,wdef,m.equipmentRulesGeneration)===2) pm+=ruleNumber(data,m,'two_handed_single');
   }
   if (selectedNormal && !reaction) {
@@ -2458,9 +2466,10 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
       + (weakness && field && directMagic(skill) ? ruleNumber(data,m,'field_weak_magic') : 0)
       + (field && enemy.weak.includes(el) ? mods.weak_wew ?? 0 : 0);
   };
-  const critBase = st.crit + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
+  const fixedStrike = base === 'weapon' && !qigong ? wdef?.fixedTraits : null;
+  const critBase = st.crit + (fixedStrike?.crit_bonus_pp ?? 0) / 100 + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
-  const accuracy = ruleNumber(data,m,'f2Hit')+(wt?.id==='gun'?ruleNumber(data,m,'f2GunHit'):0)+alchemyEffect(a,'hit') + (usesFixedEquipment(m)?battleAffix(data,m,'HIT')/100:modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
+  const accuracy = ruleNumber(data,m,'f2Hit')+(wt?.id==='gun'?ruleNumber(data,m,'f2GunHit'):0)+alchemyEffect(a,'hit') + (usesFixedEquipment(m)?0:modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
     + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const aim = stoneAccuracy(stoneRoot,base,kind);
   const accuracyCap = base==='weapon' && !qigong ? staged?.accuracyCap ?? 1 : 1;
@@ -2471,11 +2480,16 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   let total = 0, unstonedTotal = 0;
   let crits = 0;
   let misses = 0;
+  const hitRate = usesFixedEquipment(m)
+    ? weaponAccuracy(enemy, kind==='phys' && blind, fixedStrike?.hit_pp ?? 0, accuracy + analyzed + aim - refreshPenalty)
+    : null;
+  const spread = fixedStrike?.variance_pct;
   const stagecraftBuild=m.skillRefreshVersion>=12&&!reaction&&directStagecraftAttack(skill)?passiveRules(data,m):[];
   for (const h of hits) {
     const hpBefore=Math.max(0,enemy.hp-Math.round(total));
     if (hpBefore<=0) break;
-    const hit = j==='V2-gambler-A01'&&a.f2LostBet&&!blind?true:accuracy+analyzed !== 0 || aimRoll || refreshPenalty>0 || accuracyCap<1
+    const hit = j==='V2-gambler-A01'&&a.f2LostBet&&!blind?true:
+      hitRate != null ? hitRate >= 1 || chance(b, hitRate) : accuracy+analyzed !== 0 || aimRoll || refreshPenalty>0 || accuracyCap<1
       ? chance(b, Math.max(0, Math.min(1, accuracyCap, (1-(kind==='phys'&&blind?statusValueFor(data,blind,'ally')*(traits.blind_miss_mul??1):0))
         *(1-(enemy.statuses.bind?0:enemy.evasion??0))+accuracy+analyzed+aim-refreshPenalty)))
       : !(kind === 'phys' && blind && chance(b, statusValueFor(data,blind,'ally') * (traits.blind_miss_mul ?? 1)))
@@ -2488,7 +2502,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
         + (mods.crit_damage ?? 0) + battleAffix(data,m, 'CRIT_DMG') / 100
         + (selectedNormal&&!reaction ? ruleNumber(data,m,'selected_normal_crit') : 0)
         + stagecraftValue(stagecraftBuild,'criticalDamage')) : 1-stagecraftValue(stagecraftBuild,'nonCriticalCut');
-    const variance = between(b, f(data, 'ally_rand'));
+    const variance = spread == null ? between(b, f(data, 'ally_rand'))
+      : spread === 0 ? 1 : between(b, [1 - spread/100, 1 + spread/100]);
     const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore,{reaction})
       + (!split ? els.reduce((sum,el)=>sum+arcanaElementPart(data,m,skill,el),0)/Math.max(1,els.length):0);
     let extra=0;
@@ -2632,7 +2647,9 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   const stagedWeapon = isFixedEquipmentGear(m.equip.weapon)?FIXED_BATTLE_WEAPON_RULES:stagedWeaponBalance(data, wt?.id, generation,baseOnly);
   const normalAll = stagedWeapon?.normalAll ?? traits.normal_all_mul ?? 0;
   const weaponAll = normalAll > 0 ? memberMods(data, m).whip ?? normalAll : 0;
-  const allMul = !skill ? Math.max(weaponAll, battleAffix(data,m, 'NORMAL_ALL') / 100) || null : null;
+  const sweep = selectedNormal && !skill && mainDef?.fixedTraits?.normal_all_pct;
+  const sweepTargets = sweep ? livingEnemies(b) : null;
+  const allMul = sweep ? sweepMultiplier(sweep, sweepTargets.length) : !skill ? Math.max(weaponAll, battleAffix(data,m, 'NORMAL_ALL') / 100) || null : null;
   if (!skill) log(b, `${m.name}の攻撃！`);
   // 初撃は命中や正誤にかかわらず一行動で消費。全体・連打・二刀目には同じ倍率を渡す。
   const firstBonus = a.firstAttackUsed ? 0 : Math.min(f(data, 'first_hit_cap'), Math.max(0, battleAffix(data,m, 'FIRST_HIT') / 100));
@@ -2649,7 +2666,9 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   let absorbedHp = 0;
   let actualDamage = 0;
   let weakMpGranted = false;
-  let primaryTarget=b.enemies[target]?.hp>0?target:livingEnemies(b)[0];const primaryHits=[];
+  let primaryTarget = sweep ? sweepTargets[0] : b.enemies[target]?.hp > 0 ? target : livingEnemies(b)[0];
+  const primaryHits = [];
+  if (sweep && b.magicStoneRoot?.actor === i) b.magicStoneRoot.sweepingNormal = true;
   if(b.magicStoneRoot?.actor===i)b.magicStoneRoot.primaryTargetId=b.enemies[primaryTarget]?.magicStoneTargetId??null;
   // 基礎の通常正解MP回復とは別の装備・追加効果枠。
   const modernAffixes=affixBattleV2(data,b);
@@ -2827,7 +2846,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     finishAttack();
     return;
   }
-  const targets = (allMul ? livingEnemies(b) : selectedTargets ?? attackTargets(b, kind, target)).slice(0,skill?.effect.target_limit??b.enemies.length);
+  const targets = (allMul ? sweepTargets ?? livingEnemies(b) : selectedTargets ?? attackTargets(b, kind, target)).slice(0,skill?.effect.target_limit??b.enemies.length);
   if(b.horizonActionActor===i&&a.advancedAction)a.advancedAction.horizonMultiTargets=new Set(targets).size;
   if (a.advancedAction && (selectedNormal||weaponSkill(skill)) && targets.some(j=>b.enemies[j]&&enemyCanAct(b.enemies[j]))) a.advancedAction.attackLegal=true;
   if(kind==='enemy'&&!allMul&&targets.length===1){const requested=targets[0],protector=redesignCoverFor(b,requested);
@@ -3130,11 +3149,11 @@ function applyAttackStatuses(data, game, b, actor, target, effect, cm, intrinsic
 }
 
 function resolveStoneProc(data,game,b,actor,skill){
-  const stoneProc=stoneProcAttempt(b,skill);
-  if(stoneProc){
+  for(const stoneProc of stoneProcAttempts(b,skill)){
     const {target,id,rate}=stoneProc,enemy=b.enemies[target];
     const st=data.statusEffects.get(id);
-    const probability=st?enemyStatusChance(data,enemy,b.round,id,rate,CONTROL_KINDS.has(st.kind)):0;
+    const finalRate=st?enemyStatusChance(data,enemy,b.round,id,rate,CONTROL_KINDS.has(st.kind)):0;
+    const probability=finalRate*(b.magicStoneRoot.sweepingNormal ? .30 : 1);
     if(probability>0&&chance(b,probability))
       applyLandedEnemyStatus(data,game,b,target,id,stoneStatusSource(data,game,b,actor,id,1,{proc:true}));
   }
@@ -5583,7 +5602,8 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     if (shadow.substitute) {log(b,`${target.name}は影替わりで攻撃を防いだ`);continue;}
     if (!sureHit && !magic && enemy.statuses.blind && chance(b, statusValueFor(data,'blind','enemy'))) { log(b, `${enemy.name}の攻撃ははずれた`); continue; }
     for(const [k,v] of Object.entries(ta.masterEffects))if(v.f2==='V2-assassin-A07')delete ta.masterEffects[k];
-    if (!sureHit && !has(ta, 'noevade_noflee', data) && chance(b, Math.min(f(data, 'evasion_cap'), ts.evasion + (ta.decoy?.hp>0?ruleNumber(data,target,'f2Decoy'):0) + targetedEvasion(b, t, e) + shadow.evasion + tacticsEvasion(b,t,e)))) {
+    if (!sureHit && !has(ta, 'noevade_noflee', data) && chance(b, effectiveEvasion(ts.evasion + (ta.decoy?.hp>0?ruleNumber(data,target,'f2Decoy'):0) + targetedEvasion(b, t, e) + shadow.evasion + tacticsEvasion(b,t,e),
+        magic ? 0 : enemy.physicalHit ?? 0, f(data, 'evasion_cap')))) {
       log(b, `${target.name}はひらりとかわした`);
       recordEvasion(b, t);
       const retaliation = Math.min(f(data, 'evade_counter_cap'), battleAffix(data,target, 'EVA_COUNTER') / 100);

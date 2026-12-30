@@ -28,15 +28,15 @@ try{
         const p=compareFixedEquipment(data,game,memberId,slot,uid);
         const c=p.candidate;
         const native=c.fixed.native_element?.split('|').map(id=>data.elements.get(id)?.name??id).join('／');
-        const intrinsic=[ '必要Lv '+c.requiredLevel,'重量 '+c.fixed.weight,
+        const intrinsic=[ c.fixed.series_name,'重量 '+c.fixed.weight,
           ...(c.fixed.hands?['持ち方 '+c.fixed.hands+'手','固有属性 '+native]:[]),
           ...Object.entries(c.base).map(([key,value])=>({weapon:'武器威力',spell:'術力',scytheSpell:'鎌術専用術力'}[key]??key.toUpperCase())+' '+value),
-          ...fixedSpecialLines(c.fixed.special??{}) ];
+          ...fixedSpecialLines(c.fixed.special??{}) ].filter(Boolean);
         render(comparison,lines('候補の固定性能',intrinsic),
           qualityComparisonView({current:p.current,candidate:c,rows:p.rows,returns:p.stoneReturns,reason:p.reason,readOnly:true}),
           lines('交換時に所持品へ戻る装備',p.gearReturns.map(g=>SLOT_LABEL[g.equipSlot]+'：'+labelFor(g))),
           lines('現在の特殊効果',p.currentSpecials),lines('交換後の特殊効果',p.candidateSpecials),
-          p.rows.length?el('p',{class:'small muted'},'攻撃・魔法・回復は対象や乱数を含まない参考値です。魔石の戦闘効果は未実装です。'):null);
+          p.rows.length?el('p',{class:'small muted'},'攻撃・魔法・回復は対象や乱数を含まない参考値です。魔石の戦闘効果は含みません。'):null);
       }catch(e){message.textContent=e.message;render(comparison);}
     };
     render(view,quarantine.length?el('p',{class:'small muted'},'比較対象外 '+quarantine.length+'個'):null,

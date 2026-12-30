@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile, readdir} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {dirname, resolve} from 'node:path';
+import {dirname, resolve, sep} from 'node:path';
 
 const gameRoot = fileURLToPath(new URL('../', import.meta.url));
 const dataRoot = new URL('../../data/', import.meta.url);
@@ -31,7 +31,7 @@ test('公開JSは現行HTMLから到達し、旧交換モジュール・旧訓�
     if(path.endsWith('.html')) assert.doesNotMatch(source,/training\.css/);
     for(const m of [...source.matchAll(moduleRef),...source.matchAll(scriptRef)]) {
       const target=resolve(dirname(path),m[1]);
-      assert.ok(target.startsWith(resolve(gameRoot,'js')+'/'),target);
+      assert.ok(target.startsWith(resolve(gameRoot,'js')+sep),target);
       assert.ok(existsSync(target),target);
       stack.push(target);
     }

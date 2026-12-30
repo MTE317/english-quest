@@ -21,10 +21,10 @@ const sum=(a,fn=x=>x)=>a.reduce((s,x)=>s+fn(x),0);
 const item=(id,q)=>({equipmentSchema:FIXED_EQUIPMENT_SCHEMA,id,quality:q});
 const near=(a,b,eps)=>assert.ok(Math.abs(a-b)<=eps,`${a} outside ${b} ± ${eps}`);
 
-test('all 844 models, 100 series and 3376 qualities resolve the projected integers without legacy scaling',()=>{
-  assert.equal(catalog.size,844);
-  assert.equal(new Set(catalog.models.map(m=>m.series)).size,100);
-  assert.equal(catalog.atStar(12).length,100);
+test('all 1401 models, 179 series and 5604 qualities resolve the projected integers without legacy scaling',()=>{
+  assert.equal(catalog.size,1401);
+  assert.equal(new Set(catalog.models.map(m=>m.series)).size,179);
+  assert.equal(catalog.atStar(12).length,179);
   for(const [cat,count] of Object.entries(FIXED_EQUIPMENT_COUNTS)) assert.equal(catalog.models.filter(m=>m.category===cat).length,count);
   let count=0;
   for(const m of catalog.models) for(let q=0;q<=3;q++){
@@ -34,12 +34,12 @@ test('all 844 models, 100 series and 3376 qualities resolve the projected intege
     assert.deepEqual(result.base,Object.fromEntries(Object.entries(m.qualityBase[q]).map(([k,v])=>[k==='scythe_spell'?'scytheSpell':k,v])));
     assert.deepEqual(result.fixed,m.fixed);
     assert.equal(result.star,m.star);
-    assert.equal(result.requiredLevel,Math.max(1,(m.star-1)*10));
+    assert.equal(result.requiredLevel,1);
     assert.equal(result.canEnhance,false);
     assert.equal(fixedEquipmentName(catalog,gear),m.name+(q?` +${q}`:''));
     count++;
   }
-  assert.equal(count,3376);
+  assert.equal(count,5604);
 });
 
 test('★12 reaches every series and +3 never exceeds later real same-series +0',()=>{
@@ -200,6 +200,6 @@ test('browser catalog loader rejects partial fetch and retries; default load exp
     await assert.rejects(loadFixedEquipmentCatalog(),/404/);
     fail=false;fetched=[];
     const [a,b]=await Promise.all([loadFixedEquipmentCatalog(),loadFixedEquipmentCatalog()]);
-    assert.strictEqual(a,b);assert.equal(a.size,844);assert.equal(fetched.length,5);
+    assert.strictEqual(a,b);assert.equal(a.size,1401);assert.equal(fetched.length,5);
   }finally{globalThis.fetch=old;}
 });

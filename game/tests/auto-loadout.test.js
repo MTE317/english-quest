@@ -52,10 +52,11 @@ test('currently usable set skills are not disabled by optimization',()=>{
  const r=recommendAutoLoadout(data,g,m);
  assert.equal(skillWeaponBlock(data,{...m,equip:r.equip},s),'');
 });
-test('solver ignores illegally high-level and foreign-owned gear',()=>{
+test('solver accepts higher-star drops at Lv1 and ignores foreign-owned gear',()=>{
  const {g,m}=fixture();m.lv=1;
  const r=recommendAutoLoadout(data,g,m);
- assert.ok(Object.values(r.equip).filter(Boolean).every(x=>gearDef(data,x).star===1));
+ assert.ok(Object.values(r.equip).filter(Boolean).some(x=>gearDef(data,x).star===3));
+ assert.ok(equipmentWeight(data,{...m,equip:r.equip}).ok);
  const other=new Set(g.party.slice(1).flatMap(x=>Object.values(x.equip).filter(Boolean).map(y=>y.uid)));
  assert.ok(Object.values(r.equip).filter(Boolean).every(x=>!other.has(x.uid)));
 });

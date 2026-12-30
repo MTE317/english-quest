@@ -12,7 +12,7 @@ const packs=FIXED_EQUIPMENT_FILES.map(file=>json('../../data/'+file));
 const names=json('../../data/fixed_equipment_v1/names.json');
 const ledger=json('../../docs/design/equipment-naming-20261229/catalog.json');
 const oldNames=new Map(ledger.models.map(x=>[x.id,x.oldName]));
-const oldPacks=packs.map(p=>({...p,models:p.models.map(m=>({...m,name:oldNames.get(m.id)}))}));
+const oldPacks=packs.map(p=>({...p,models:p.models.map(m=>({...m,name:oldNames.get(m.id)??m.name}))}));
 const current=buildFixedEquipmentCatalog(packs), previous=buildFixedEquipmentCatalog(oldPacks);
 // Exact JSON serialization after omitting the sole mutable display field,
 // measured before the rename, at ebc22e1651359cae207cc56cd7292a8fb79c4072.
@@ -32,9 +32,9 @@ test('rename every fixed equipment model without changing any non-name field or 
   assert.equal(ledger.models.length,844);
   assert.equal(oldNames.size,844);
   assert.deepEqual(Object.keys(names.names).sort(),current.models.map(x=>x.id).sort());
-  assert.equal(new Set(Object.values(names.names).map(v=>v.normalize('NFKC').toLocaleLowerCase('ja'))).size,844);
+  assert.equal(new Set(Object.values(names.names).map(v=>v.normalize('NFKC').toLocaleLowerCase('ja'))).size,1401);
   for(const pack of packs){
-    assert.equal(hash({...pack,models:pack.models.map(stripName)}),originalNonNameHash[pack.category],pack.category);
+    assert.equal(hash({...pack,models:pack.models.filter(m=>oldNames.has(m.id)).map(stripName)}),originalNonNameHash[pack.category],pack.category);
   }
   const game={nextUid:1},data={balance:json('../../data/balance.json')};
   for(const model of current.models){

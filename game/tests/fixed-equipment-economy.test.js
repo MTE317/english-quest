@@ -13,7 +13,7 @@ const base=[144,288,456,660,900,1200,1620,2160,2880,3840,5160,6840];
 const d={fixedEquipmentCatalog:c,balance:{equipment_economy:{sale:{baseByStar:base}}},materials:new Map(FIXED_CATALYST_MATERIALS.map(x=>[x.id,x]))};
 const fresh=()=>({fixedEquipmentSchema:FIXED_EQUIPMENT_SCHEMA,nextUid:1,gold:1234,party:[],storage:{gear:[],materials:{}}});
 const put=(g,model,q)=>{const x=makeFixedEquipmentGear(c,g,model.id,q);g.storage.gear.push(x);return x;};
-test('all 844×4 fixed prices, only star and quality; every weapon maps to actual B catalog group',()=>{
+test('all 1401×4 fixed prices, only star and quality; every weapon maps to actual B catalog group',()=>{
   const g=fresh();
   for(const model of c.models)for(let q=0;q<4;q++){
     const x=makeFixedEquipmentGear(c,g,model.id,q);

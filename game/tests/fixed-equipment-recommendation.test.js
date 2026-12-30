@@ -19,7 +19,7 @@ test('fixed recommended kit scores real quality; invalid two-handed + shield pro
  const ids=allUIDs(game),before=computeStats(data,m);
  assert.doesNotThrow(()=>equipRecommended(data,game,m,{targetStar:1}));
  assert.ok(equipmentWeight(data,m).ok);
- assert.ok(gearDef(data,m.equip.weapon).star===1);
+ assert.equal(gearDef(data,m.equip.weapon).star,2,'a higher-star drop can be equipped immediately');
  assert.ok(computeStats(data,m).attack>=before.attack);
  assert.deepEqual(allUIDs(game),ids);
  assert.doesNotThrow(()=>normalizeGame(data,structuredClone(game)));

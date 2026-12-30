@@ -159,15 +159,25 @@ export function loadoutStoneValue(b,member,skill,id,modes){
   return item&&modes.includes(magicStoneGuard(skill.id,id))?item.value:0;
 }
 // Root-level one-shot proc selection: never retarget a dead selected target.
-export function stoneProcAttempt(b,skill){
+export function stoneProcAttempts(b,skill){
   const root=b.magicStoneRoot;
-  if(!root||root.procAttempted||root.ultimate||root.cm!==1||!root.positiveDirectHits.length)return null;
+  if(!root||root.procAttempted||root.ultimate||root.cm!==1||!root.positiveDirectHits.length)return [];
   root.procAttempted=true;
   const def=root.stonesSnapshot.map(r=>magicStoneCatalog.item(r.itemId)).find(s=>s?.exclusive==='proc');
-  if(!def||!['T','T0'].includes(magicStoneGuard(root.originSkillId,def.effectId)))return null;
+  if(!def||!['T','T0'].includes(magicStoneGuard(root.originSkillId,def.effectId)))return [];
   const targetId=skill?.effect?.tgt==='random'
     ? root.positiveDirectHits.find(hit=>b.enemies.some(e=>e.magicStoneTargetId===hit.targetStableId&&e.hp>0&&!e.retired&&!e.statuses?.petrify))?.targetStableId
     : root.primaryTargetId;
+  const ids = root.sweepingNormal && !skill
+    ? new Set(root.positiveDirectHits.map(hit=>hit.targetStableId)) : [targetId];
+  return Array.from(ids,id=>eligibleProc(b,root,def,id)).filter(Boolean);
+}
+
+export function stoneProcAttempt(b,skill){
+  return stoneProcAttempts(b,skill)[0] ?? null;
+}
+
+function eligibleProc(b,root,def,targetId){
   const target=b.enemies.findIndex(e=>e.magicStoneTargetId===targetId);
   if(target<0||!root.positiveDirectHits.some(hit=>hit.targetStableId===targetId))return null;
   const e=b.enemies[target],id=def.effectId.slice(5);

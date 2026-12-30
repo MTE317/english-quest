@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Project reviewed A2 evidence to compact runtime assets; --check for CI."""
+"""Project reviewed A2 evidence and V6 weapon series to compact runtime assets; --check for CI."""
 import argparse
 import hashlib
 import json
@@ -14,7 +14,7 @@ TARGET = ROOT / "data/fixed_equipment_v1"
 NAMES = TARGET / "names.json"
 SHA256 = "c6b4f3d1578f9e6d2643215659733b62d998988ed8da63ed69763684fab3f7d7"
 CATS = {"武器":"weapon", "防具":"armor", "盾":"shield", "マント":"cloak", "アクセサリー":"accessory"}
-COUNTS = {"weapon":260,"armor":162,"shield":60,"cloak":129,"accessory":233}
+COUNTS = {"weapon":817,"armor":162,"shield":60,"cloak":129,"accessory":233}
 
 def subtype(row, cat):
     fixed = row["fixed"]
@@ -66,6 +66,43 @@ def apply_names(rows, overlay):
     return [{**row, "name": names[row["id"]]} for row in rows]
 
 
+def weapon_variants(rows):
+    # V6 uses the same star and quality of an A2 weapon. Extra stats have
+    # separate source curves, not a percentage of the weapon's attack.
+    bases = {(row["series"], row["star"]): row for row in rows}
+    sources = {"def": "shield", "res": "light_body", "hp": "acc_stat_hp", "mp": "acc_stat_mp"}
+    stats = {"weapon": "w", "spell": "p", "scythe_spell": "k", "mnd": "m", "mp": "b"}
+    traits = {"weight": "t", "spd_pct": "s", "hit_pp": "h", "crit_pp": "c"}
+    variants = json.loads((TARGET / "weapon_series_v6.json").read_text(encoding="utf-8"))
+
+    def scale(value, percent):
+        return max(1, (value * percent + 50) // 100)
+
+    for variant in variants:
+        a = variant["adjust"]
+        series = f'{variant["base"]}_v6_{variant["index"]}'
+        for star in variant["stars"]:
+            base = bases[variant["base"], star]
+            fixed = dict(base["fixed"])
+            for key, code in traits.items():
+                fixed[key] += a.get(code, 0)
+            fixed.update(series_name=variant["name"], variance_pct=a.get("v", 5))
+            if "c" in a:
+                fixed.update(crit_bonus_pp=a["c"])
+            if "all" in a:
+                fixed.update(hands=2, dual_eligible=False, normal_all_pct=a["all"])
+            if "ev" in a:
+                fixed.update(eva_pp=a["ev"])
+            qualities = []
+            for q, profile in enumerate(base["qualityBase"]):
+                values = {k: scale(v, 100 + a.get(stats[k], 0)) for k, v in profile.items()}
+                for key, source in sources.items():
+                    if key in a:
+                        values[key] = scale(bases[source, star]["qualityBase"][q][key], a[key])
+                qualities.append(values)
+            yield dict(base, id=f"{series}_s{star}", series=series, fixed=fixed, qualityBase=qualities)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -78,6 +115,9 @@ def main():
     rows = [project(row) for row in src["models"]]
     assert len(rows) == len({row["id"] for row in rows}) == 844
     assert len({row["series"] for row in rows}) == 100
+    rows += list(weapon_variants(rows))
+    assert len(rows) == len({row["id"] for row in rows}) == 1401
+    assert len({row["series"] for row in rows}) == 179
     rows = apply_names(rows, json.loads(NAMES.read_text(encoding="utf-8")))
     for category, n in COUNTS.items():
         group = [row for row in rows if row["category"] == category]
