@@ -1,19 +1,44 @@
 // Fresh disposable Chromium context; use only public UI, read saved state for assertions/answer key.
-// No fixture injection. Default 100% accuracy, stop if 80 questions reached.
+// No save or battle injection. Answer correctly, stop each run at 80 questions.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright-core');
 const {performance}=require('node:perf_hooks');
 const base=process.env.BASE_URL||'http://127.0.0.1:8769';
 const key='englishQuest.save.v5', learn='englishQuest.learning.v2';
+// The same starter party can either clear or meet a bounty and wipe. Exercise
+// both outcomes without changing the party, rewards, combat or saved state.
+const scenarios = [
+  { departureSeed: 117, outcome: 'clear-return' },
+  { departureSeed: 1967580961, outcome: 'wipe-return' },
+];
+
+async function seedDeparture(button, seed) {
+  // dungeon-page derives its seed from Date.now() XOR a random uint32.
+  // Scope both inputs to the synchronous departure handler of this one click.
+  await button.evaluate((element, seed) => {
+    const now = Date.now, random = Math.random;
+    element.addEventListener('click', () => {
+      const time = now();
+      Date.now = () => time;
+      Math.random = () => ((time ^ seed) >>> 0) / 2 ** 32;
+    }, { capture: true, once: true });
+    element.addEventListener('click', () => {
+      Date.now = now;
+      Math.random = random;
+    }, { once: true });
+  }, seed);
+}
 (async()=>{
  const packaged=process.env.CHROMIUM_PATH?null:require('@sparticuz/chromium').default;
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??await packaged.executablePath(),args:[...(packaged?.args??['--no-sandbox']),'--autoplay-policy=no-user-gesture-required']});
  try{
- for(const width of (process.env.WIDTHS||'320,390,1280').split(',').map(Number)){
+ for(const width of (process.env.WIDTHS||'320,390,1280').split(',').map(Number))
+ for(const {departureSeed, outcome} of scenarios){
    const context=await browser.newContext({viewport:{width,height:844},isMobile:width<500,hasTouch:width<500});
    await context.addInitScript(()=>performance.setResourceTimingBufferSize(3000));
    const page=await context.newPage();page.setDefaultTimeout(35000);
    let errors=[],loads=[],timings={},resourceSnapshots={},answers=0,winScreens=0,returned=false,seed=null,firstAnswerId=null;
+   let wiped=false, sawBounty=false;
    page.on('pageerror',e=>errors.push(e.message));
    page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400&&!r.url().endsWith('/favicon.ico')) loads.push([new URL(r.url()).pathname,r.status()]);});
    const state=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
@@ -40,6 +65,7 @@ const key='englishQuest.save.v5', learn='englishQuest.learning.v2';
     await page.getByRole('combobox',{name:'冒険する地域'}).waitFor();timings.openJourney=elapsed(start);resourceSnapshots.journey=await resources();
     // first naturally available dungeon
     await page.getByRole('button',{name:/川沿いの草原/}).click(); await named('出発する').waitFor();await checkOverflow();
+    await seedDeparture(named('出発する'), departureSeed);
     start=performance.now(); await named('出発する').click();await page.locator('.battle-screen').waitFor();timings.departToBattle=elapsed(start);
     await page.waitForFunction(()=>document.querySelector('.battle-controls')&&!document.querySelector('.battle-controls').inert&&document.querySelector('.battle-party .battle-ally.active'));
     timings.departToEnabled=elapsed(start);resourceSnapshots.battle=await resources();
@@ -49,13 +75,41 @@ const key='englishQuest.save.v5', learn='englishQuest.learning.v2';
     const win=page.locator('.victory-screen');
     const alive=async loc=>await loc.isVisible();
     while(answers<80){
-      await page.waitForFunction(()=>document.querySelector('.victory-screen,.battle-answers,.battle-next')||
+      await page.waitForFunction(()=>document.querySelector('.victory-screen,.battle-controls:not([inert]) .battle-answers,.battle-controls:not([inert]) .battle-next')||
         document.querySelector('.battle-commands .battle-command')&&!document.querySelector('.battle-controls').inert||
         document.querySelector('#view h2')?.textContent.includes('全滅'));
+      if(await alive(page.getByRole('heading',{name:'パーティーは全滅した…',exact:true}))){
+        assert.equal(outcome,'wipe-return','unexpected defeat on the clear route');
+        assert.ok(sawBounty);
+        assert.equal(winScreens,2);
+        const defeated=await state();
+        assert.equal(defeated.run,null);
+        assert.equal(defeated.lastWipe.dungeonId,'map1_grassland');
+        assert.equal(defeated.lastWipe.battlesDone,winScreens);
+        assert.equal(defeated.game.gold,town.game.gold);
+        assert.deepEqual(defeated.game.storage.gear,town.game.storage.gear);
+        assert.deepEqual(defeated.game.party.map(m=>[m.hp,m.mp]),town.game.party.map(m=>[m.hp,m.mp]));
+        assert.equal(await daily(),answers);
+        await page.getByRole('link',{name:'町へ',exact:true}).click();
+        await page.locator('#facility-list').waitFor();
+        const first=await state();
+        assert.equal(first.run,null);
+        assert.deepEqual(first.lastWipe,defeated.lastWipe);
+        assert.equal(first.game.gold,defeated.game.gold);
+        assert.deepEqual(first.game.storage,defeated.game.storage);
+        await page.reload();await page.locator('#facility-list').waitFor();
+        const second=await state();
+        assert.deepEqual(second.game,first.game);
+        assert.deepEqual(second.lastWipe,first.lastWipe);
+        assert.equal(await daily(),answers);
+        wiped=true;
+        break;
+      }
       if(await alive(win)){
         winScreens++;
         const s=await state();
         if(s.run.cleared){
+          assert.equal(outcome,'clear-return','expected to exercise the bounty wipe');
           const beforeGold=s.game.gold;
           const expected=s.run.earned?.gold??null;
           const keptUids=(s.run.backpack?.gear??[]).map(x=>x.uid);
@@ -80,12 +134,19 @@ const key='englishQuest.save.v5', learn='englishQuest.learning.v2';
         await attack.waitFor();
         continue;
       }
-      if(await alive(next)){await next.click();continue;}
+      if(await alive(next)){
+        await next.click();
+        // A terminal enemy action leaves the old result inert during its animation.
+        await next.waitFor({state:'hidden'});
+        continue;
+      }
       if(!await alive(choices.first())){
         if(!await alive(attack)){break;}
         start=performance.now();await attack.click();await target.or(choices.first()).first().waitFor();if(await alive(target))await target.click();await choices.first().waitFor();if(answers===0)timings.commandToFirstPrompt=elapsed(start);
       }
-      let q=(await state()).run.battle.pending.question;assert.equal(await choices.count(),4);
+      const battle=(await state()).run.battle;
+      if(battle.encounterKind==='bounty')sawBounty=true;
+      let q=battle.pending.question;assert.equal(await choices.count(),4);
       if(answers===0){
         firstAnswerId=q.answerId;const saved=q;
         start=performance.now();await page.reload();await choices.first().waitFor();timings.pendingReloadToPrompt=elapsed(start);
@@ -97,9 +158,10 @@ const key='englishQuest.save.v5', learn='englishQuest.learning.v2';
     }
     assert.deepEqual(errors,[]);assert.deepEqual(loads,[]);
     const end=await state();const bytes=await page.evaluate(({key,learn})=>({save:(localStorage.getItem(key)||'').length,learn:(localStorage.getItem(learn)||'').length}),{key,learn});
-    console.log(JSON.stringify({width,status:returned?'clear-return':(end.run?.state??'not-in-expedition'),answers,winScreens,seed,timings,resourceSnapshots,bytes,firstAnswerId}));
-    assert.ok(returned,'starter expedition did not complete within80 answers');
-  }catch(error){console.error(JSON.stringify({width,answers,winScreens,seed,timings,resourceSnapshots,errors,loads,body:(await page.locator('body').innerText({timeout:1000}).catch(()=>'(unavailable)')).slice(0,800)}));throw error}
+    console.log(JSON.stringify({width,departureSeed,status:returned?'clear-return':wiped?'wipe-return':(end.run?.state??'not-in-expedition'),answers,winScreens,seed,timings,resourceSnapshots,bytes,firstAnswerId}));
+    if(outcome==='clear-return')assert.ok(returned,'starter expedition did not complete within80 answers');
+    else assert.ok(wiped,'bounty defeat was not restored within 80 answers');
+  }catch(error){console.error(JSON.stringify({width,departureSeed,outcome,answers,winScreens,seed,timings,resourceSnapshots,errors,loads,body:(await page.locator('body').innerText({timeout:1000}).catch(()=>'(unavailable)')).slice(0,800)}));throw error}
   finally{await context.close();}
  }
  }finally{await browser.close()}
