@@ -1,3 +1,8 @@
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadPublicGameData} from '../verification/difficulty-design/live-data.mjs';
@@ -47,4 +52,25 @@ test('遠征の打切を保持し、欠落・出題数の不一致・別版の�
   const report=xs=>summarizeTrips(xs,'A',.9);
   assert.equal(report([trip,end]).complete,false);
   for(const xs of [[trip],[{...trip,q:4},end],[{...trip,baselineSHA:'X'},end]])assert.throws(()=>report(xs));
+});
+
+test('単戦検証にも新規遠征の敵行動版と通常敵の技が反映される',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'eq-integration-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const out=join(dir,'battles.jsonl');
+  const script=fileURLToPath(new URL('../verification/phase-bf/native-comparison.mjs',import.meta.url));
+  const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>
+    /^(PATH|SystemRoot|HOME|TEMP|TMP|TMPDIR|USERPROFILE|LANG|PATHEXT|ComSpec)$/i.test(k)));
+  execFileSync(process.execPath,[script,'1'],{env:{...env,OUT:out,MODE:'matched',
+    DRAWS:'1',REPRESENTATIVE:'1',ROLE_SITES:'1',ACCURACIES:rates.join(',')}});
+  const rows=readFileSync(out,'utf8').trim().split(/\r?\n/).map(line=>JSON.parse(line));
+  const report=summarizeBattles(rows,[1],['balanced']);
+  assert.deepEqual(report.anomalies,[]);
+  assert(rows.every(r=>r.enemyBehaviorRevision===1));
+  const ordinary=rows.filter(r=>r.role==='normal');
+  assert.equal(ordinary.length,rates.length);
+  for(const row of ordinary){
+    assert(row.ordinaryProfiles.length>0);
+    assert(row.ordinaryProfiles.every(id=>row.enemies.includes(id)));
+  }
 });

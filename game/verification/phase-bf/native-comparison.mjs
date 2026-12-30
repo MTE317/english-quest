@@ -18,6 +18,7 @@ import {mintFixedEquipmentBatch,isFixedEquipmentGear} from '../../js/fixed-equip
 import {makeEncounter,makeWorldBountyOffer,floorRow} from '../../js/encounter.js';
 import {createBattle} from '../../js/battle.js';
 import {startRun,activeWorldEnemyCombatRules,applyScopedBossBasicAttacks} from '../../js/dungeon.js';
+import {applyEnemyBehaviors} from '../../js/enemy-redesign-runtime.js';
 import {applyEnemyTacticsForRun} from '../../js/enemy-tactics-rollout.js';
 import {currentEncounterRole} from '../../js/enemy-placement-role.js';
 import {emptyMagicStoneState,expeditionMagicStoneSnapshot,magicStoneProgressStar,validateMagicStoneLoadout} from '../../js/magic-stone-state.js';
@@ -33,6 +34,7 @@ session.startNew(createNewGame(d,defaultPartySpecs(d)));
 startRun(d,session,{dungeonId:'map1_grassland',stoneId:'00',seed:117});
 const departure=session.run;
 assert.equal(departure.enemyProfileRevision,1);
+assert.equal(departure.enemyBehaviorRevision,1);
 function siteData(node) {
  const run={...structuredClone(departure),dungeonId:node.id};
  pinEnemyStatsForSite(d,run,node);
@@ -188,8 +190,12 @@ for(const star of stars){
    const k=resumeKey({star,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed});if(completed.has(k))continue;
    const g=structuredClone(team), enemies=structuredClone(cell.enemies);
    const data=siteData(cell.n);
-   const context={...activeWorldEnemyCombatRules(d),enemyProfileRevision:data.enemyProfileRevision,dungeonId:cell.n.id,floor:cell.row.floor};
-   applyEnemyTacticsForRun(context,enemies);applyScopedBossBasicAttacks(context,enemies);
+   const context={...activeWorldEnemyCombatRules(d),enemyProfileRevision:data.enemyProfileRevision,
+     enemyBehaviorRevision:departure.enemyBehaviorRevision,dungeonId:cell.n.id,floor:cell.row.floor};
+   applyEnemyTacticsForRun(context,enemies);
+   applyEnemyBehaviors(context,enemies,star);
+   applyScopedBossBasicAttacks(context,enemies);
+   const ordinaryProfiles=enemies.filter(e=>e.skillProfile?.redesignOrdinary).map(e=>e.monsterId);
    const b=createBattle(data,g,{enemies,healingRulesGeneration:departure.healingRulesGeneration,onHitStackingGeneration:departure.onHitStackingGeneration,seed:cell.seed,firstBattle:true,canFlee:false,horizonMpBudget:horizonAllowance(d,g)??null,expeditionStoneSnapshot:expeditionMagicStoneSnapshot(g)});
    if(m!=='none')assert.equal(b.magicStoneLoadouts?.length,6);
    let incoming=0, outgoing=0, incomingEnemy=0, actionCounts={};
@@ -197,7 +203,8 @@ for(const star of stars){
     onHit:hit=>{if(hit.target?.side==='ally'){incoming+=hit.damage??0;if(hit.source?.side==='enemy')incomingEnemy+=hit.damage??0;}else if(hit.target?.side==='enemy'&&hit.source?.side==='ally')outgoing+=hit.damage??0;},
     onAction:e=>{if(!e.blocked){const k=e.type==='skill'?d.skills.get(e.skillId)?.kind??'skill':e.type;actionCounts[k]=(actionCounts[k]??0)+1;}}
    });
-   const row={star,enemyProfileRevision:data.enemyProfileRevision,role:cell.role,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed,trial:cell.trial,formation:cell.enemies[0].formationId??null,enemies:cell.enemies.map(e=>e.monsterId),...r,incoming,incomingEnemy,outgoing,actionCounts};
+   const row={star,enemyProfileRevision:data.enemyProfileRevision,enemyBehaviorRevision:context.enemyBehaviorRevision,
+     ordinaryProfiles,role:cell.role,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed,trial:cell.trial,formation:cell.enemies[0].formationId??null,enemies:cell.enemies.map(e=>e.monsterId),...r,incoming,incomingEnemy,outgoing,actionCounts};
    appendFileSync(out,JSON.stringify(row)+'\n');done++;
   }
  }
