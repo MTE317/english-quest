@@ -47,19 +47,26 @@ function cmd(g,type,fields={},requestId='req:'+String(readMagicStoneState(g).rev
 const craft=(g,itemId,qty=1,ctx=context())=>planMagicStoneCommand(g,ctx,cmd(g,'craft',{itemId,recipeIndex:0,qty})).nextGame;
 const equip=(g,uid,memberId='m1',slotIndex=0,ctx=context())=>planMagicStoneCommand(g,ctx,cmd(g,'equip',{uid,memberId,slotIndex})).nextGame;
 
-test('status revision; 735 IDs, ranks, groups, immutable values',()=>{
+test('status revision; 738 IDs, ranks, groups, immutable values',()=>{
   const live=magicStoneCatalog.listEffects();
-  assert.deepEqual(live.filter(e=>e.exclusive!=='proc'),master.effects.filter(e=>e.exclusive!=='proc'&&e.id!=='taunt'));
+  const revision=JSON.parse(readFileSync(new URL('../magic-stone-production-20261229/stone-revision.json',docs),'utf8'));
+  const expected=structuredClone(master.effects.filter(e=>e.exclusive!=='proc'&&e.id!=='taunt'));
+  for(const e of expected){
+    if(revision.values[e.id])e.values=revision.values[e.id];
+    if(e.exclusive==='element')e.fixed_magic_bonus=[5,11,17];
+    if(e.id==='pursuit_lock')e.effect=revision.lockEffect;
+  }
+  assert.deepEqual(live.filter(e=>e.exclusive!=='proc'),[...expected,revision.aim]);
   assert.equal(magicStoneCatalog.effect('taunt'),null);
   assert.equal(live.filter(e=>e.exclusive==='proc').length,19);
   for(const e of live.filter(e=>e.exclusive==='proc')){
     assert.deepEqual(e.values,patch.rates[e.target]);
     assert.ok(patch.unlock[e.unlock_star].includes(e.target));
   }
-  assert.equal(magicStoneCatalog.listEffects().length,65);
+  assert.equal(magicStoneCatalog.listEffects().length,66);
   const items=magicStoneCatalog.listItems();
-  assert.equal(items.length,735);assert.equal(new Set(items.map(x=>x.itemId)).size,735);
-  assert.equal(items.filter(x=>x.group==='all').length,60);
+  assert.equal(items.length,738);assert.equal(new Set(items.map(x=>x.itemId)).size,738);
+  assert.equal(items.filter(x=>x.group==='all').length,63);
   assert.equal(items.filter(x=>x.group!=='all').length,675);
   for(const item of items) {
     const effect=live.find(e=>e.id===item.effectId),rank=master.ranks.find(r=>r.id===item.rank);
@@ -73,9 +80,9 @@ test('status revision; 735 IDs, ranks, groups, immutable values',()=>{
   const corrupted=structuredClone(magicStoneCatalog.master);corrupted.effects[0].id=corrupted.effects[1].id;
   assert.throws(()=>buildMagicStoneCatalog(corrupted),/不正/);
 });
-test('all 850x65 guards + NORMAL preserve B4 and new direct attack restrictions; unknown fails closed',async()=>{
+test('all 850x66 guards + NORMAL preserve B4 and new direct attack restrictions; unknown fails closed',async()=>{
   assert.equal((await loadMagicStoneSkillGuards()).magicStoneGuard,magicStoneGuard);
-  const [header,...lines]=readFileSync(new URL('stone-integration-b4/skill-guard.tsv',docs),'utf8').trimEnd().split('\n');
+  const [header,...lines]=readFileSync(new URL('stone-integration-b4/skill-guard.tsv',docs),'utf8').trimEnd().split(/\r?\n/);
   const effects=header.split('\t')[1].split('|');
   assert.equal(lines.length,851);assert.equal(effects.length,63);
   let passives=0,normal=0,active=0,ultimate=0;
@@ -86,6 +93,9 @@ test('all 850x65 guards + NORMAL preserve B4 and new direct attack restrictions;
       const old=magicStoneGuard(skill,'proc_poison');
       assert.equal(mode,old==='T0'?'T':old,skill);
     }
+    const aim=magicStoneGuard(skill,'atk_hit');
+    const candidate=magicStoneGuard(skill,'race_beast')==='R'&&magicStoneGuard(skill,'atk_magic')!=='B';
+    assert.equal(aim,candidate?'HIT':skill.includes('-P')?'P':'N',skill);
     const [isPassive,isUltimate,isActive]=['-P','-U','-A'].map(x=>skill.includes(x));
     passives+=Number(isPassive);ultimate+=Number(isUltimate);active+=Number(isActive);normal+=Number(skill==='NORMAL');
     for(const [column,effect] of effects.entries()){
@@ -125,7 +135,7 @@ test('all items x personal level boundary x weapon groups, irrespective of progr
 test('craft quote, fixture recipes, alt option, currency, no mixed recipes, positive safe quantity, no auto-equip',()=>{
   const g=baseGame(),ctx=context();
   assert.throws(()=>quoteMagicStoneCraft(g,{...ctx,recipes:null},{itemId:fire,recipeIndex:0,qty:1}),/まだ解禁/);
-  assert.throws(()=>createMagicStoneRecipeCatalog([{itemId:fire,gold:500,options:[[{id:material,qty:2}]]}]),/735/);
+  assert.throws(()=>createMagicStoneRecipeCatalog([{itemId:fire,gold:500,options:[[{id:material,qty:2}]]}]),/738/);
   const before=structuredClone(g);
   const quote=quoteMagicStoneCraft(g,ctx,{itemId:fire,recipeIndex:1,qty:2});
   assert.deepEqual([quote.gold,quote.materials[0].id,quote.materials[0].qty],[1000,alt,6]);

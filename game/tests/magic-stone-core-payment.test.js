@@ -120,11 +120,11 @@ test('real GameSession write failure rollback and re-open retry with idempotent 
   assert.equal(reopened.game.magicStoneV1.instances.length,1);
 });
 
-test('all 735 actual recipe IDs and every option: exact, each one short, 1G short, batches, no duplicate settlement',()=>{
+test('all 738 actual recipe IDs and every option: exact, each one short, 1G short, batches, no duplicate settlement',()=>{
   const recipes=createMagicStoneRecipeCatalog(MAGIC_STONE_RECIPES);
   const context=ctx(recipes);
-  assert.equal(MAGIC_STONE_RECIPES.length,735);
-  assert.equal(magicStoneCatalog.listItems().length,735);
+  assert.equal(MAGIC_STONE_RECIPES.length,738);
+  assert.equal(magicStoneCatalog.listItems().length,738);
   let options=0,missing=0,lowerOnly=0;
   for(const row of MAGIC_STONE_RECIPES)for(const [index,option] of row.options.entries()){
     options++;
@@ -162,5 +162,5 @@ test('all 735 actual recipe IDs and every option: exact, each one short, 1G shor
       assert.deepEqual(convertedResult.nextGame.storage.materials,{[low]:1});
     }
   }
-  console.log('B1 actual recipes/option paths/material shortage paths/lower-only paths:',735,options,missing,lowerOnly);
+  console.log('B1 actual recipes/option paths/material shortage paths/lower-only paths:',738,options,missing,lowerOnly);
 });

@@ -33,7 +33,7 @@ export function createMagicStoneRecipeCatalog(rows,{complete=true}={}) {
     });
     map.set(row.itemId,Object.freeze({itemId:row.itemId,gold:row.gold,options:Object.freeze(opts)}));
   }
-  if(complete&&map.size!==735)fail('制作レシピ735品が揃っていません。');
+  if(complete&&map.size!==magicStoneCatalog.listItems().length)fail('制作レシピ738品が揃っていません。');
   const catalog=Object.freeze({complete,get:id=>map.get(id)??null});
   recipeCatalogs.add(catalog);
   return catalog;

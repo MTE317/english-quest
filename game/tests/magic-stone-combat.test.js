@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { magicStoneCatalog } from '../js/magic-stone-catalog.js';
 import { emptyMagicStoneState, expeditionMagicStoneSnapshot } from '../js/magic-stone-state.js';
 import { magicStoneBattleLoadouts, startMagicStoneRoot, magicStoneDirectRoot, convertMagicStoneParts,
-  stoneComponentBonus, stonePenetration, stoneCritical, stoneLimitedDamage } from '../js/magic-stone-combat.js';
+  stoneAccuracy, recordStoneLock, stoneComponentBonus, stonePenetration, stoneCritical, stoneLimitedDamage } from '../js/magic-stone-combat.js';
 
 const stone=id=>{const item=magicStoneCatalog.item(id);assert.ok(item,id);return item;};
 const fire=stone('gem_blade_elem_fire_high');
@@ -32,11 +32,11 @@ test('temporary enchant, fixed magic, MX, passive/unknown and other-hand convers
   for(const id of ['V2-warrior-P01','unknown','V2-astrologer-A01'])
     assert.equal(convert(root(id,fire)).converted,false);
   const matching=convert(root('V2-black_mage-A01',fire),{base:'mag',kind:'mag',elements:['fire']});
-  assert.equal(matching.converted,false);approx(matching.matching.rate,.16);
+  assert.equal(matching.converted,false);approx(matching.matching.rate,.17);
   assert.equal(convert(root('V2-black_mage-A01',fire),{base:'mag',kind:'mag',elements:['ice']}).matching,null);
   const mx=root('V2-alchemist-A02',stone('gem_blade_elem_wind_high'));
   assert.equal(convert(mx,{base:'mag',kind:'mag',elements:['wind']}).matching,null);
-  approx(convert(mx,{base:'mag',kind:'mag',elements:['wind'],actualMixed:true}).matching.rate,.16);
+  approx(convert(mx,{base:'mag',kind:'mag',elements:['wind'],actualMixed:true}).matching.rate,.17);
 });
 test('physical/race/type/weak bonuses select real component and raw weakness; three caps and zero',()=>{
   const r=root('NORMAL',stone('gem_all_phys_slash_high'),stone('gem_blade_race_dragon_high'),
@@ -44,7 +44,7 @@ test('physical/race/type/weak bonuses select real component and raw weakness; th
   const component={el:'slash',enemyTypes:['dragon','beast'],weak:true,base:'weapon',kind:'phys',selectedNormal:true};
   // Deliberately illegal over-cap configuration to prove the defensive limit.
   approx(stoneComponentBonus(r,{},component),.35);
-  approx(stoneComponentBonus(r,{}, {...component,el:'fire',enemyTypes:[],weak:false}),.17);
+  approx(stoneComponentBonus(r,{}, {...component,el:'fire',enemyTypes:[],weak:false}),.18);
   approx(stoneComponentBonus(r,{}, {...component,el:'fire',enemyTypes:[],weak:false,selectedNormal:false}),0);
   const p=root('NORMAL',stone('gem_all_atk_def_pierce_high'),stone('gem_all_atk_res_pierce_high'),stone('gem_all_atk_crit_high'));
   approx(stonePenetration(p,true,.6),.7);approx(stonePenetration(p,false,.85),.9);
@@ -78,4 +78,47 @@ test('departure ledger equality, personal level, group, ownership, immutable roo
   const landed=startMagicStoneRoot(b,m,0,jump,.6,0,{landing:JSON.parse(JSON.stringify(first))});
   assert.equal(landed.rootId,first.rootId);assert.equal(landed.skillLv,3);assert.equal(landed.cm,.6);
   assert.deepEqual(landed.startStatusesByTarget,{'enemy:1':['freeze']});
+});
+
+test('照準 adds percentage points to eligible direct attacks only',()=>{
+  for (const [grade,bonus] of [['low',.05],['mid',.11],['high',.18]]) {
+    const item=stone('gem_all_atk_hit_'+grade);
+    for(const [id,base,kind] of [['NORMAL','weapon','mag'],['V2-warrior-A01','weapon','phys'],
+      ['V2-knight-A03','def','phys'],['V2-ninja-A06','dex','phys']])
+      approx(stoneAccuracy(root(id,item),base,kind),bonus);
+    for(const id of ['V2-black_mage-A01','V2-warrior-P01','unknown'])
+      assert.equal(stoneAccuracy(root(id,item),'weapon','phys'),0);
+    assert.equal(stoneAccuracy(root('V2-warrior-A01',item),'mag','mag'),0);
+    assert.equal(stoneAccuracy(null,'weapon','phys'),0);
+  }
+});
+
+test('封動 snapshots the individual target once, retains a successful break through next round only',()=>{
+  const item=stone('gem_all_pursuit_lock_high'),m={id:'m'};
+  const enemy={magicStoneTargetId:'A',hp:5,statuses:{}};
+  const b={enemies:[enemy,{...enemy,magicStoneTargetId:'B',statuses:{}}],round:2,
+    magicStoneLoadouts:[{memberId:m.id,stones:[{itemId:item.itemId}]}]};
+  const snapshot=()=>({...startMagicStoneRoot(b,m,0,null,1,0,{normal:true}),stones:[item]});
+  const bonus=(r,id='A')=>stoneComponentBonus(r,{}, {el:'slash',targetStableId:id,enemyTypes:[]});
+  for(const id of ['sleep','freeze','paralysis','stun']){
+    b.round=2;enemy.statuses={};delete enemy.stoneLockUntil;
+    const before=snapshot();
+    recordStoneLock(enemy,id,2);
+    assert.equal(bonus(before),0);
+    const follow=snapshot();
+    assert.equal(bonus(follow),.27);
+    assert.equal(bonus(follow,'B'),0);
+    assert.deepEqual(follow.startStatusesByTarget.A,[]);
+    b.round=3;
+    assert.equal(bonus(snapshot()),.27);
+    recordStoneLock(enemy,'charm',3);
+    b.round=4;
+    assert.equal(bonus(snapshot()),0);
+    enemy.statuses={[id]:{turns:1}};
+    assert.equal(bonus(snapshot()),.27);
+    recordStoneLock(enemy,id,4);
+    assert.equal(bonus(snapshot()),.27);
+    enemy.statuses={};
+    assert.equal(bonus(snapshot()),.27);
+  }
 });

@@ -392,6 +392,12 @@
       "name": "節魔",
       "weaponSpecific": false,
       "firstImprintStar": 1
+    },
+    {
+      "effectId": "atk_hit",
+      "name": "照準",
+      "weaponSpecific": false,
+      "firstImprintStar": 1
     }
   ],
   "sites": [
@@ -441,7 +447,8 @@
         "proc_taunt",
         "atk_normal",
         "atk_magic",
-        "support_heal"
+        "support_heal",
+        "atk_hit"
       ]
     },
     {
@@ -525,7 +532,8 @@
         "elem_water",
         "elem_light",
         "elem_dark",
-        "elem_wind"
+        "elem_wind",
+        "atk_hit"
       ]
     },
     {
@@ -633,7 +641,8 @@
         "atk_res_pierce",
         "atk_crit",
         "proc_toxic",
-        "proc_freeze"
+        "proc_freeze",
+        "atk_hit"
       ]
     },
     {
@@ -766,7 +775,8 @@
         "race_golem",
         "proc_toxic",
         "status_rate",
-        "race_divine_beast"
+        "race_divine_beast",
+        "atk_hit"
       ]
     },
     {
@@ -902,7 +912,8 @@
         "proc_bleed",
         "proc_blind",
         "elem_thunder",
-        "proc_weaken"
+        "proc_weaken",
+        "atk_hit"
       ]
     },
     {
@@ -1048,7 +1059,8 @@
         "support_buff",
         "proc_freeze",
         "atk_def_pierce",
-        "phys_blunt"
+        "phys_blunt",
+        "atk_hit"
       ]
     },
     {
@@ -1255,7 +1267,8 @@
         "proc_toxic",
         "elem_dark",
         "race_machine",
-        "race_demon"
+        "race_demon",
+        "atk_hit"
       ]
     },
     {
@@ -1604,7 +1617,8 @@
         "proc_freeze",
         "proc_paralysis",
         "status_rate",
-        "atk_def_pierce"
+        "atk_def_pierce",
+        "atk_hit"
       ]
     },
     {
@@ -1667,7 +1681,8 @@
         "proc_sleep",
         "pursuit_limit",
         "race_aberration",
-        "race_amorphous"
+        "race_amorphous",
+        "atk_hit"
       ]
     },
     {
@@ -1890,7 +1905,8 @@
         "atk_weapon_skill",
         "pursuit_lock",
         "proc_fear",
-        "proc_confusion"
+        "proc_confusion",
+        "atk_hit"
       ]
     },
     {
@@ -4601,7 +4617,9 @@
         "bandIndex": 0,
         "bountyEnemyId": "map1_bounty_oberon"
       },
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map11_rugmea",
+      "earliestOptionStar": 10
     },
     {
       "itemId": "gem_all_phys_pierce_low",
@@ -4695,7 +4713,9 @@
         "bandIndex": 2,
         "bountyEnemyId": "map18_rigva"
       },
-      "imprintAndPrimaryFirstStar": 11
+      "imprintAndPrimaryFirstStar": 11,
+      "earlyHighEnemyId": "map13_nerik",
+      "earliestOptionStar": 10
     },
     {
       "itemId": "gem_blade_race_amorphous_low",
@@ -4744,7 +4764,9 @@
         "bandIndex": 2,
         "bountyEnemyId": "map17_alegria"
       },
-      "imprintAndPrimaryFirstStar": 11
+      "imprintAndPrimaryFirstStar": 11,
+      "earlyHighEnemyId": "map11_nerek",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_assault_race_amorphous_low",
@@ -4789,7 +4811,9 @@
         "map4_sky_aurion",
         "map20_nexa"
       ],
-      "imprintAndPrimaryFirstStar": 11
+      "imprintAndPrimaryFirstStar": 11,
+      "earlyHighEnemyId": "map11_milga",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_reach_race_amorphous_low",
@@ -4834,7 +4858,9 @@
         "map5_lab_noedra",
         "map20_balgoa"
       ],
-      "imprintAndPrimaryFirstStar": 11
+      "imprintAndPrimaryFirstStar": 11,
+      "earlyHighEnemyId": "map16_garek",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_ranged_race_amorphous_low",
@@ -4879,7 +4905,9 @@
         "map11_gross",
         "map20_molvi"
       ],
-      "imprintAndPrimaryFirstStar": 11
+      "imprintAndPrimaryFirstStar": 11,
+      "earlyHighEnemyId": "map13_valein",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_focus_race_amorphous_low",
@@ -4924,7 +4952,9 @@
         "map4_canopy_orion",
         "map20_zelnak"
       ],
-      "imprintAndPrimaryFirstStar": 11
+      "imprintAndPrimaryFirstStar": 11,
+      "earlyHighEnemyId": "map11_gilza",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_blade_race_beast_low",
@@ -4977,7 +5007,9 @@
         "bandIndex": 0,
         "bountyEnemyId": "map6_valro"
       },
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map12_aerion",
+      "earliestOptionStar": 10
     },
     {
       "itemId": "gem_assault_race_beast_low",
@@ -5022,7 +5054,9 @@
         "map5_core_vohld",
         "map17_ilmera"
       ],
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map14_garone",
+      "earliestOptionStar": 10
     },
     {
       "itemId": "gem_reach_race_beast_low",
@@ -5067,7 +5101,9 @@
         "map4_sky_solfer",
         "map17_arcelion"
       ],
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map14_eldris",
+      "earliestOptionStar": 10
     },
     {
       "itemId": "gem_ranged_race_beast_low",
@@ -5112,7 +5148,9 @@
         "map4_den_baruk",
         "map17_ragnia"
       ],
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map14_eldora",
+      "earliestOptionStar": 10
     },
     {
       "itemId": "gem_focus_race_beast_low",
@@ -5157,7 +5195,9 @@
         "map5_core_vertig",
         "map18_elmuda"
       ],
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map15_verdona",
+      "earliestOptionStar": 10
     },
     {
       "itemId": "gem_blade_race_humanoid_low",
@@ -8910,7 +8950,9 @@
         "bandIndex": 1,
         "bountyEnemyId": "map5_bounty_asmod"
       },
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map6_rivel",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_assault_race_aquatic_low",
@@ -8955,7 +8997,9 @@
         "map5_seal_gramus",
         "map17_rayel"
       ],
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map11_milga",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_reach_race_aquatic_low",
@@ -9000,7 +9044,9 @@
         "map5_seal_shivra",
         "map20_orva"
       ],
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map16_egra",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_ranged_race_aquatic_low",
@@ -9045,7 +9091,9 @@
         "map4_ridge_zaig",
         "map20_nemedis"
       ],
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map11_gilza",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_focus_race_aquatic_low",
@@ -9090,7 +9138,9 @@
         "map4_spring_aster",
         "map20_nocte"
       ],
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map11_nerek",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_blade_proc_weaken_low",
@@ -10190,7 +10240,9 @@
         "bandIndex": 0,
         "bountyEnemyId": "map2_bounty_aerok"
       },
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map6_seiran",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_assault_race_spirit_low",
@@ -10243,7 +10295,9 @@
         "bandIndex": 0,
         "bountyEnemyId": "map7_ragam"
       },
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map12_gairos",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_reach_race_spirit_low",
@@ -10292,7 +10346,9 @@
         "bandIndex": 2,
         "bountyEnemyId": "map19_galvis"
       },
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map13_valein",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_ranged_race_spirit_low",
@@ -10337,7 +10393,9 @@
         "map3_trench_meruk",
         "map17_arcelion"
       ],
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map16_dolvan",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_focus_race_spirit_low",
@@ -10382,7 +10440,9 @@
         "map3_trench_nevra",
         "map17_ragnia"
       ],
-      "imprintAndPrimaryFirstStar": 12
+      "imprintAndPrimaryFirstStar": 12,
+      "earlyHighEnemyId": "map16_garek",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_blade_race_golem_low",
@@ -10893,7 +10953,9 @@
         "bandIndex": 0,
         "bountyEnemyId": "map8_forno"
       },
-      "imprintAndPrimaryFirstStar": 11
+      "imprintAndPrimaryFirstStar": 11,
+      "earlyHighEnemyId": "map10_elphine",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_assault_race_machine_low",
@@ -10938,7 +11000,9 @@
         "map13_enros",
         "map20_egul"
       ],
-      "imprintAndPrimaryFirstStar": 11
+      "imprintAndPrimaryFirstStar": 11,
+      "earlyHighEnemyId": "map16_egra",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_reach_race_machine_low",
@@ -10983,7 +11047,9 @@
         "map15_carva",
         "map17_valgar"
       ],
-      "imprintAndPrimaryFirstStar": 11
+      "imprintAndPrimaryFirstStar": 11,
+      "earlyHighEnemyId": "map14_lumiard",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_ranged_race_machine_low",
@@ -11028,7 +11094,9 @@
         "map5_null_orthez",
         "map18_zalvan"
       ],
-      "imprintAndPrimaryFirstStar": 11
+      "imprintAndPrimaryFirstStar": 11,
+      "earlyHighEnemyId": "map16_noctalis",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_focus_race_machine_low",
@@ -11073,7 +11141,9 @@
         "map5_null_azravel",
         "map18_dolve"
       ],
-      "imprintAndPrimaryFirstStar": 11
+      "imprintAndPrimaryFirstStar": 11,
+      "earlyHighEnemyId": "map13_tonerio",
+      "earliestOptionStar": 9
     },
     {
       "itemId": "gem_blade_proc_toxic_low",
@@ -14962,6 +15032,51 @@
         "map20_molvi"
       ],
       "imprintAndPrimaryFirstStar": 11
+    },
+    {
+      "itemId": "gem_all_atk_hit_low",
+      "effectId": "atk_hit",
+      "group": "all",
+      "tier": "low",
+      "core": 5,
+      "imprint": 1,
+      "catalyst": 0,
+      "gold": 1500,
+      "primaryEnemyIdsByBand": [
+        "map1_old_road_knight"
+      ],
+      "imprintAndPrimaryFirstStar": 1
+    },
+    {
+      "itemId": "gem_all_atk_hit_mid",
+      "effectId": "atk_hit",
+      "group": "all",
+      "tier": "mid",
+      "core": 15,
+      "imprint": 2,
+      "catalyst": 0,
+      "gold": 20000,
+      "primaryEnemyIdsByBand": [
+        "map1_old_road_knight",
+        "map4_cloud_lumiel"
+      ],
+      "imprintAndPrimaryFirstStar": 5
+    },
+    {
+      "itemId": "gem_all_atk_hit_high",
+      "effectId": "atk_hit",
+      "group": "all",
+      "tier": "high",
+      "core": 25,
+      "imprint": 3,
+      "catalyst": 0,
+      "gold": 100000,
+      "primaryEnemyIdsByBand": [
+        "map1_old_road_knight",
+        "map4_cloud_lumiel",
+        "map15_axion"
+      ],
+      "imprintAndPrimaryFirstStar": 9
     }
   ]
 }

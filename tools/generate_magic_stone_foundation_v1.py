@@ -22,6 +22,14 @@ def outputs(root):
     kept[index:index] = [dict(template, id='proc_'+key, target=key,
                                name=v['name'])
                          for key, v in patch['add'].items()]
+    revision = json.loads((docs.parent / 'magic-stone-production-20261229/stone-revision.json').read_text(encoding='utf-8'))
+    for effect in kept:
+        if effect['id'] in revision['values']:
+            effect['values'] = revision['values'][effect['id']]
+        if effect.get('exclusive') == 'element':
+            effect['fixed_magic_bonus'] = revision['fixedMagicBonus']
+        if effect['id'] == 'pursuit_lock':
+            effect['effect'] = revision['lockEffect']
     master['effects'] = kept
     unlock = {}
     for star, targets in patch['unlock'].items():
@@ -43,6 +51,16 @@ def outputs(root):
     for skill, codes in rows.items():
         mode = 'N' if any(codes[i] == 'N' for i in proc) else codes[proc[0]]
         rows[skill] = ''.join(codes[columns[k]] if k in columns else mode for k in effects)
+    # Direct non-spell candidates only. The actual packet must still be
+    # weapon-based or physical, including special physical skill bases.
+    decode = design['modeDecode']
+    decode['R'] = 'HIT'
+    for skill, codes in rows.items():
+        direct = decode[codes[effects.index('race_beast')]] == 'R'
+        spell = decode[codes[effects.index('atk_magic')]] == 'B'
+        rows[skill] += 'R' if direct and not spell else ('J' if '-P' in skill else 'I')
+    kept.append(revision['aim'])
+    effects.append(revision['aim']['id'])
     # The historical B4 design stays intact; the approved B5 personal-level
     # capacity table supersedes its progression-star schedule at runtime.
     master['capacity'] = [{'min_level': level, 'capacity': capacity}
@@ -50,10 +68,10 @@ def outputs(root):
     js = root / 'game/js'
     return {
         js / 'magic-stone-master-data.js':
-            '// Generated from the V2 candidate + status-stones.json. Do not edit values independently.\n'
+            '// Generated from the V2 candidate + status-stones.json + stone-revision.json. Do not edit values independently.\n'
             + 'export const MAGIC_STONE_MASTER = ' + json.dumps(master, ensure_ascii=False, indent=2) + ';\n',
         js / 'magic-stone-skill-guard-data.js':
-            '// Generated from B-4 skill-guard.tsv + status-stones.json; NORMAL is the separate normal attack row.\n'
+            '// Generated from B-4 skill-guard.tsv + status-stones.json + stone-revision.json; NORMAL is the separate normal attack row.\n'
             + 'export const GUARD_EFFECTS = ' + json.dumps(effects, separators=(',', ':')) + ';\n'
             + 'export const GUARD_CODES = ' + json.dumps(design['modeDecode'], separators=(',', ':')) + ';\n'
             + 'export const GUARD_ROWS = {\n'

@@ -41,7 +41,7 @@ test('all 123 purchased site panels list exact current imprint candidates and co
     assert.ok(names.includes(data.materials.get(magicCoreId(site.rank)).name),site.id);
     assert.ok(materialRows.every(n=>n.all().some(x=>x.attrs['data-item-icon'])),site.id);
   }
-  assert.equal(total,650);
+  assert.equal(total,660);
 });
 
 test('first clear UI no longer requires a stone choice; effect quote and three slots unchanged',t=>{

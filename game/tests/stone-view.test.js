@@ -10,12 +10,12 @@ const data=await loadLiveData({fixedEquipmentPublicRelease:true});
 const start=()=>createNewGame(data,defaultPartySpecs(data));
 const slash='gem_all_phys_slash_high';
 
-test('工房は全735品・全経路を対象にし、装着容量や主武器で制作を制限しない',()=>{
+test('工房は全738品・全経路を対象にし、装着容量や主武器で制作を制限しない',()=>{
   const game=start(), context=magicStoneContext(data,game);
   const before=structuredClone(game);
   const all=recipeRows(game,context,{});
-  assert.equal(all.length,735);
-  assert.equal(all.reduce((n,row)=>n+row.paths.length,0),817);
+  assert.equal(all.length,738);
+  assert.equal(all.reduce((n,row)=>n+row.paths.length,0),847);
   for(const {x} of all){
     const [text,extra]=stoneEffectText(x);
     assert.ok(text.includes(String(x.value)));
@@ -23,13 +23,13 @@ test('工房は全735品・全経路を対象にし、装着容量や主武器�
   }
   assert.deepEqual(game,before);
   const rows=recipeRows(game,context,{group:'blade',rank:'low'});
-  assert.equal(rows.length,65);
+  assert.equal(rows.length,66);
   assert.ok(rows.every(({x})=>x.rank==='low'&&['blade','all'].includes(x.group)));
   const recipe=context.recipes.get(slash);
   game.gold=recipe.gold*2;
   for(const m of recipe.options[1])game.storage.materials[m.id]=2*m.qty;
   const state={group:'all',rank:'high',category:'物理属性強化',only:true};
-  assert.deepEqual(recipeRows(game,context,state).map(r=>[r.key,r.paths]),[[slash,[0,2]]]);
+  assert.deepEqual(recipeRows(game,context,state).map(r=>[r.key,r.paths]),[[slash,[0,2,0]]]);
   game.gold=recipe.gold-1;
   assert.equal(recipeRows(game,context,state).length,0);
 });
