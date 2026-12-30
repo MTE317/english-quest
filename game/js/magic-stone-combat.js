@@ -79,6 +79,7 @@ export function convertMagicStoneParts(root,{elements,elementShares,basicShares,
     return {...unchanged,matching:{el,rate:pct(stone.fixedMagicBonus)}};
   if(base!=='weapon'||temporary||legacyElement||!['C12','C8','C50'].includes(mode))return unchanged;
   const source=weights(elements,basicShares??elementShares), eligible=new Map(source);
+  let matching=null;
   if(mode==='C50'){
     const fixed=normalizeAttackElements(fixedElements).filter(x=>x!=='none');
     if(!fixed.length)return unchanged;
@@ -88,6 +89,8 @@ export function convertMagicStoneParts(root,{elements,elementShares,basicShares,
       eligible.set(x,Math.max(0,n));
     }
     if(Math.abs([...eligible.values()].reduce((a,v)=>a+v,0)-.5)>nearZero)return unchanged;
+    // Keep the original share separate even when conversion merges both sources.
+    if(fixed.includes(el))matching={el,rate:pct(stone.fixedMagicBonus),authoredShare:.5/fixed.length};
   }else if(mode==='C8'){
     for(const x of eligible.keys())if(!isPhysicalElement(x))eligible.set(x,0);
   }
@@ -99,13 +102,14 @@ export function convertMagicStoneParts(root,{elements,elementShares,basicShares,
     const delta=v*fraction;
     source.set(id,source.get(id)-delta);moved+=delta;
   }
-  if(moved<=nearZero)return unchanged;
-  plus(source,el,moved);
-  return {elements:[...source.keys()],shares:source,converted:true,matching:null};
+  if(moved>nearZero)plus(source,el,moved);
+  if(matching)matching.fraction=matching.authoredShare/source.get(el);
+  if(moved<=nearZero)return {...unchanged,matching};
+  return {elements:[...source.keys()],shares:source,converted:true,matching};
 }
 
 export function stoneComponentBonus(root,plan,{el,enemyTypes,weak,base,kind,selectedNormal,offhand,targetStableId}){
-  let add=plan.matching?.el===el?plan.matching.rate:0;
+  let add=0;
   for(const def of root.stones){
     const id=def.effectId,mode=magicStoneGuard(root.originSkillId,id);
     const physical=mode==='A'&&id===`phys_${el}`&&isPhysicalElement(el);
@@ -117,7 +121,11 @@ export function stoneComponentBonus(root,plan,{el,enemyTypes,weak,base,kind,sele
       id==='pursuit_lock'&&root.recentLocks?.includes(targetStableId));
     if(physical||race||attack||pursuit||mode==='W'&&id==='atk_weak'&&weak)add+=pct(def.value);
   }
-  return Math.min(.35,Math.max(0,add));
+  const common=Math.min(.35,Math.max(0,add));
+  const match=plan.matching;
+  if(match?.el!==el)return common;
+  // Cap the authored portion before weighting it back into the merged element.
+  return common+Math.min(.35-common,match.rate)*(match.fraction??1);
 }
 export function stoneAccuracy(root,base,kind) {
   if (!root || (base!=='weapon' && kind!=='phys')) return 0;
@@ -158,16 +166,46 @@ export function loadoutStoneValue(b,member,skill,id,modes){
   const item=slot?.stones.map(r=>magicStoneCatalog.item(r.itemId)).find(s=>s?.effectId===id);
   return item&&modes.includes(magicStoneGuard(skill.id,id))?item.value:0;
 }
+function pendingProc(root){
+  if(!root||root.procAttempted||root.ultimate||root.cm!==1||!root.positiveDirectHits.length)return null;
+  const def=root.stonesSnapshot.map(r=>magicStoneCatalog.item(r.itemId)).find(s=>s?.exclusive==='proc');
+  return def&&['T','T0'].includes(magicStoneGuard(root.originSkillId,def.effectId))?def:null;
+}
+
+function procTargetId(b,root,skill){
+  return skill?.effect?.tgt==='random'
+    ? root.positiveDirectHits.find(hit=>b.enemies.some(e=>e.magicStoneTargetId===hit.targetStableId&&e.hp>0&&!e.retired&&!e.statuses?.petrify))?.targetStableId
+    : root.primaryTargetId;
+}
+
+// Called before recording the intrinsic roll. Consume the stone on the attempt,
+// including a failed roll. Conditional riders (e.g. beast fear) remain separate.
+export function takeMatchingProcRate(b,actor,skill,target,id){
+  const root=b.magicStoneRoot;
+  if(!root||root.actor!==actor||b.voluntaryActor!==actor||root.originSkillId!==skill?.id||
+    skill.effect?.st?.[0]!==id)return 0;
+  const def=pendingProc(root);
+  if(!def||def.target!==id||magicStoneGuard(skill.id,def.effectId)!=='T0')return 0;
+  const targetId=procTargetId(b,root,skill);
+  if(b.enemies[target]?.magicStoneTargetId!==targetId)return 0;
+  const attempt=eligibleProc(b,root,def,targetId);
+  if(!attempt)return 0;
+  root.procAttempted=true;
+  return attempt.rate;
+}
+
+// S may exceed one before resistances. Preserve that existing surplus.
+export function combineStoneStatusRate(skillRate,stoneRate){
+  return skillRate+Math.max(0,1-skillRate)*stoneRate;
+}
+
 // Root-level one-shot proc selection: never retarget a dead selected target.
 export function stoneProcAttempts(b,skill){
   const root=b.magicStoneRoot;
-  if(!root||root.procAttempted||root.ultimate||root.cm!==1||!root.positiveDirectHits.length)return [];
+  const def=pendingProc(root);
+  if(!def)return [];
   root.procAttempted=true;
-  const def=root.stonesSnapshot.map(r=>magicStoneCatalog.item(r.itemId)).find(s=>s?.exclusive==='proc');
-  if(!def||!['T','T0'].includes(magicStoneGuard(root.originSkillId,def.effectId)))return [];
-  const targetId=skill?.effect?.tgt==='random'
-    ? root.positiveDirectHits.find(hit=>b.enemies.some(e=>e.magicStoneTargetId===hit.targetStableId&&e.hp>0&&!e.retired&&!e.statuses?.petrify))?.targetStableId
-    : root.primaryTargetId;
+  const targetId=procTargetId(b,root,skill);
   const ids = root.sweepingNormal && !skill
     ? new Set(root.positiveDirectHits.map(hit=>hit.targetStableId)) : [targetId];
   return Array.from(ids,id=>eligibleProc(b,root,def,id)).filter(Boolean);
