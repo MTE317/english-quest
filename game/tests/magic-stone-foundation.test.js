@@ -53,7 +53,11 @@ test('status revision; 738 IDs, ranks, groups, immutable values',()=>{
   const expected=structuredClone(master.effects.filter(e=>e.exclusive!=='proc'&&e.id!=='taunt'));
   for(const e of expected){
     if(revision.values[e.id])e.values=revision.values[e.id];
-    if(e.exclusive==='element')e.fixed_magic_bonus=[5,11,17];
+    if(e.exclusive==='element'){
+      e.values=revision.weaponConversion;
+      e.fixed_physical=revision.fixedPhysicalConversion;
+      e.fixed_magic_bonus=revision.fixedMagicBonus;
+    }
     if(e.id==='pursuit_lock')e.effect=revision.lockEffect;
   }
   assert.deepEqual(live.filter(e=>e.exclusive!=='proc'),[...expected,revision.aim]);

@@ -13,13 +13,26 @@ const total=plan=>[...plan.shares.values()].reduce((a,b)=>a+b,0);
 const convert=(r,fields={})=>convertMagicStoneParts(r,{elements:['slash'],base:'weapon',kind:'phys',...fields});
 
 test('C12, C8 and C50 conserve shares, including overlapping authored and weapon attributes',()=>{
-  const normal=convert(root('NORMAL',fire));
-  approx(normal.shares.get('slash'),.6);approx(normal.shares.get('fire'),.4);approx(total(normal),1);
-  const physical=convert(root('V2-warrior-A01',fire));
-  approx(physical.shares.get('fire'),.27);approx(total(physical),1);
-  const mixed=convert(root('V2-dragoon-U01',fire),{fixedElements:['slash'],
-    elementShares:new Map([['slash',.75],['pierce',.25]]),elements:['slash','pierce']});
-  approx(mixed.shares.get('fire'),.2);approx(mixed.shares.get('slash'),.65);approx(mixed.shares.get('pierce'),.15);approx(total(mixed),1);
+  // C12 and C8 are stable guard identifiers. The catalog supplies the rates.
+  const rates={low:[.20,.13,.05],mid:[.40,.27,.11],high:[.60,.40,.17]};
+  const items=magicStoneCatalog.listItems().filter(x=>x.exclusive==='element');
+  assert.equal(items.length,8*5*3);
+  for(const item of items){
+    const [weapon,physical,magic]=rates[item.rank], el=item.target;
+    for(const [id,rate] of [['NORMAL',weapon],['V2-berserker-A04',weapon],['V2-warrior-A01',physical]]){
+      const plan=convert(root(id,item));
+      approx(plan.shares.get('slash'),1-rate);
+      approx(plan.shares.get(el),rate);
+      approx(total(plan),1);
+    }
+    const mixed=convert(root('V2-dragoon-U01',item),{fixedElements:['slash'],
+      elementShares:new Map([['slash',.75],['pierce',.25]]),elements:['slash','pierce']});
+    approx(mixed.shares.get(el),weapon/2);
+    approx(mixed.shares.get('slash'),.5+.25*(1-weapon));
+    approx(mixed.shares.get('pierce'),.25*(1-weapon));
+    approx(total(mixed),1);
+    approx(item.fixedMagicBonus/100,magic);
+  }
   for(const rank of ['low','mid','high']){
     const item=stone('gem_blade_elem_fire_'+rank);
     const untyped=convert(root('NORMAL',item),{elements:['none']});
