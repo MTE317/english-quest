@@ -1,3 +1,4 @@
+import { expansionLabels } from './skill-upgrade.js?v=perf-step8-1';
 import { skillConditions } from './skill-conditions.js';
 import {design, RACE_PASSIVE_CAP} from '../f2.js';
 import { jobEffectRows } from './job-effect-rows.js?v=perf-step8-1';
@@ -55,7 +56,26 @@ export function skillDetails(data, member, skill, battle = null) {
   if (skill.isFinal) add('発動条件', '奥義ゲージ満タン');
   if (e.defign) add('防御無視率', percent(e.defign));
   change('会心率', e.crt, 'pt');
-  change('命中率', e.accuracy, 'pt');
+  if(typeof r.expansion==='number'){
+    const v=r.expansion;
+    add(expansionLabels[current.job],current.job==='thief'?('+'+v+'pt'):
+      ['gambler','white_mage','paladin'].includes(current.job)?multiplier(v):percent(v));
+  }else if(r.expansion&&current.kind==='passive'){
+    const fixed={monk:'通常攻撃1回',dark_knight:'軽減25% ／ 回復量−25%',astrologer:'追加MP2 ／ HP50%以下・90%以上',alchemist:'複合強化＋30%'};
+    add('固有効果',fixed[current.job]);
+  }
+  if(r.thirdPower)add('反復三段階',multiplier(r.thirdPower));
+  if(r.sleepPower)add('睡眠時の威力',multiplier(r.sleepPower));
+  if(e.hitPoints)add('命中補正',e.hitPoints.map(v=>(v>0?'＋':v===0?'±':'')+v+'pt').join(' ／ '));
+  else change('命中率', e.accuracy, 'pt');
+  if(current.id==='V2-gunner-A09')add('未行動時の威力',multiplier(e.m*r.skill_multiplier_when.m)+'（同条件は最大のみ）');
+  if(current.id==='V2-warrior-A01'&&current.level===5)add('強振','2.10倍・命中−12pt・基本MP8');
+  if(current.id==='V2-ninja-A02'&&r.substitute?.save)add('影替わりで回避後','直後の風遁・霧遁のMP−20%');
+  if(current.id==='V2-sword_saint-U01')add('反復3回', '7.00倍・反復を消費');
+  if(current.id==='V2-overlord-A09'&&battle?.turn?.side==='ally'){
+    const a=battle.allies[battle.turn.i];
+    add('味方の攻撃', (a.sovereignFormation??0)+'回 ／ 今巡の他の攻撃者 '+battle.allies.filter(x=>x!==a&&x.attackedRound===battle.round).length+'人');
+  }
   statChanges(e.mod);
   if (e.mod?.mp_regen) add('ダンジョン勝利時（生存時）', '自分の最大MPの' + percent(e.mod.mp_regen) + 'を回復');
   statChanges(e.buff);

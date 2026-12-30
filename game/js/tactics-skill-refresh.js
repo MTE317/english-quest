@@ -33,7 +33,7 @@ export function tacticsOffense(b,actor,target,skill,weapon,rate,{reaction=false}
   }
   for (const e of effects(b,actor)) {
     if (aim && gun(skill,weapon)) {accuracy+=e.tacticsAim??0;crit+=e.tacticsAim??0;}
-    if (aim && harmful(enemy)) crit+=e.tacticsStatusCrit??0;
+    if (aim && harmful(enemy) && e.tacticsStatusCrit) {crit+=e.tacticsStatusCrit;accuracy+=.08;}
     if (aim) damage+=e.tacticsDamage??0;
     if (aim && !skill?.isFinal) {
       damage+=e.tacticsDecisive??0;

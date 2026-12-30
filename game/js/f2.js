@@ -1,13 +1,65 @@
 import {runtimeEquipmentDefinition} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
-import {catalog} from './f2-data.js';
+import {catalog, jobGrades} from './f2-data.js';
 export const RACE_PASSIVE_CAP = 0.50;
 export const design=s=>s?.f2Plan?catalog[s.id]:undefined;
 export const skillKey = skill => design(skill) ? skill.id : undefined;
+// Additional actions use the same level, AP, equipment and save IDs as the other V2 skills.
+const supportKinds = {
+  white_mage:'heal', paladin:'ally_buff', ascetic:'self_buff', onmyoji:'debuff',
+  shrine_maiden:'cure', druid:'heal', dancer:'ally_buff', strategist:'ally_buff',
+  apothecary:'utility', saint:'revive',
+};
+const attackElements = {
+  black_mage:['thunder'], witch:['ice'], shrine_maiden:['light'], demon_lord:['dark','fire'],
+  puppeteer:['none'], machinist:['blunt'],
+};
+const curves = {
+  knight:[.10,.15,.20], thief:[6,9,12], white_mage:[1.8,2,2.2,2.5,2.8], bard:[.15,.2,.25],
+  paladin:[.6,.75,.9], warrior_monk:[.02,.03,.04], ascetic:[.4,.5,.6], executioner:[.1,.15,.2],
+  pirate:[.15,.2,.25], onmyoji:[.4,.45,.5], dancer:[.2,.25,.3], gambler:[1.15,1.20,1.25],
+  apothecary:[.5,.6,.7], saint:[.65,.75,.85], overlord:[.04,.06,.08],
+};
+function installExpandedSkills(data) {
+  const stats = 'hp mp str dex mag mnd def res spd luk'.split(' ');
+  const {jobs,grades,ultimate}=data.skillRefresh;
+  Object.assign(ultimate,{minimumAp:80,minimumSkills:3});
+  for (const [job,row] of Object.entries(jobGrades)) {
+    if (!jobs.has(job)) continue;
+    const values=row.split(' ');
+    grades[job]=Object.fromEntries(stats.map((key,i)=>[key,values[i]]));
+  }
+  for (const [id,p] of Object.entries(catalog)) {
+    if (!p.extra) continue;
+    const [,job,code]=id.split('-');
+    if (!jobs.has(job)) continue;
+    const kind=code.startsWith('P')?'passive':p.power?'attack':supportKinds[job];
+    const elements=kind==='attack'?attackElements[job]??[]:[];
+    const device=['puppeteer','machinist'].includes(job);
+    const effect={master:true,retuned:true,prerequisites:[],description:p.detail,levels:p.up.map(()=>({effect:{}})),
+      tags:kind==='passive'?['passive']:['active',p.fav?'weapon':device?'physical':'magic']};
+    if (kind==='attack') {
+      effect.base=p.fav?'weapon':device?'phys':'mag';
+      effect.m=p.power[0];
+      if(elements.length===1)effect.element=elements[0];
+      if(device)effect.rules={no_weapon_power:true};
+      if(job==='machinist')effect.hits=[1/3,1/3,1/3];
+      if(job==='shrine_maiden')Object.assign(effect,{tgt:'all',target_limit:4,select_targets:true,allow_partial_targets:true});
+    }
+    if(kind==='self_buff')effect.tgt='self';
+    if(kind==='cure')effect.rules={cure_statuses:['sleep','paralysis','confusion'],cure_limit:1};
+    data.skills.set(id,{id,job,kind,isFinal:false,elements,skillRefreshVersion:jobs.get(job),effect,
+      path:kind==='passive'?'パッシブ':'通常技能',stage:2});
+  }
+}
 export function installF2(data) {
+  installExpandedSkills(data);
   for (const s of data.skills.values()){
     const p=catalog[s.id];
     if(!p)continue;
     Object.assign(s,{f2Plan:true,name:p.name,apToLearn:p.ap,cost:p.cost,mp:p.mp[0]});
+    s.effect.optional_mastery=!!p.optional;
+    if(p.core)s.coreOrder=p.core;
+    if(s.id==='V2-ninja-A02')s.effect.levels=[{effect:{}}];
     s.effect.levels=s.effect.levels.map((v,k)=>({...v,ap:p.up[k],mp:p.mp[k+1]}));
     if(p.open){delete s.effect.require_weapon; delete s.effect.weapons;}
     if(p.detail)s.effect.description=p.detail;
@@ -105,6 +157,18 @@ export function resolveF2(s,level){
   if(j==='V2-druid-P02')r.garden_passive={...r.garden_passive,elementMagic:[.2,.22,.24,.26,.3][k]};
   if(j==='V2-machinist-P05')r.industry_machine_weak=[.30,.33,.36,.39,.45][k];
   if(j==='V2-dark_knight-P05')r.weapon_element_damage={...r.weapon_element_damage,rate:[.30,.33,.36,.39,.45][k]};
+  if(p.hit) {
+    delete r.accuracy;
+    delete e.accuracy;
+    e.hitPoints=p.hit;
+  }
+  if(p.extra){
+    r.expansion=curves[s.job]?.[k]??true;
+    if(j==='V2-assassin-A90')r.sleepPower=[1.4,1.54,1.68,1.82,2.10][k];
+    if(j==='V2-sword_saint-A90')r.thirdPower=[2.8,3.08,3.36,3.64,4.20][k];
+  }
+  if(j==='V2-gunner-A09'||p.name==='速射')r.skill_multiplier_when={when:'target_unacted',m:[1.3,1.375,1.45,1.525,1.6][k]};
+  if(j==='V2-ninja-A02'&&k===1)r.substitute={...r.substitute,save:.20};
   if(!Object.keys(r).length)delete e.rules;
   return {...s,mp:p.mp[k],effect:e};
 }

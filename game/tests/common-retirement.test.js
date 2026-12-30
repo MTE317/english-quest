@@ -87,7 +87,7 @@ test('魔力の余韻は黒魔道士で習得し、継承・装着して生存�
   assert.equal(m.job,'black_mage');
   const master={...m,learned:jobSkills(data,m.job,m).filter(a=>a.id!==s.id).map(a=>a.id)};
   assert.ok(isJobMastered(data,master,m.job));
-  m.ap=70;
+  m.ap=60;
   learnSkill(data,m,s.id);
   assert.equal(m.ap,0);
   m.mp=0;

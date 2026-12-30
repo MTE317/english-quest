@@ -17,7 +17,7 @@ import { battleCheckpoint } from '../battle-checkpoint.js';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=step9-debug-cleanup-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=final-bgm-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=perf-step8-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, expandedChoices, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=perf-step8-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=perf-step8-1';
 import { maxHp, maxMp } from '../character.js?v=perf-step8-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -883,7 +883,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           const costs = [isUltimate ? `EX ${entry.gauge}/${entry.max}` : '', `消費MP ${battleMp(entry.skill)}`,
             entry.hpCost ? `HP ${entry.hpCost}` : ''].filter(Boolean).join('・');
           const detail = [skillSummary(data, skill, skill.level, b), entry.reason].filter(Boolean).join(' ／ ');
-          const use = listChoice(skill.name + level, costs, detail, () => chooseSkill(entry), entry.reason, skillIcon(data, skill, member));
+          const title=['V2-white_mage-A10','V2-white_mage-A13'].includes(skill.id)?'特殊治療・'+skill.name:skill.name;
+          const use = listChoice(title + level, costs, detail, () => chooseSkill(entry), entry.reason, skillIcon(data, skill, member));
           if (!data.jobsById?.has(skill.job)) return use;
           return el('div', { class: 'battle-skill-row' }, use,
             el('button', { type: 'button', 'aria-label': skill.name + 'の詳細', 'aria-haspopup': 'dialog',
@@ -951,6 +952,16 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       return showPanel(`${skill.name}の対象`,[el('div',{class:'battle-action-list'},entry.natureChoices.map(resource=>
         listChoice(resource.label,'',null,()=>chooseBoost({...selected,resourceIndex:resource.index},resource.targetReasons))))],{back});
     };
+    const options=expandedChoices(data,g,b,b.turn.i,effectiveSkill(data,g.party[b.turn.i],skill));
+    if(options){
+      if(!options.length)return showCommand(sub,'選べる対象がいません。');
+      return showPanel(skill.name,[el('div',{class:'battle-action-list'},options.map(o=>{
+        const next={...action,...o.fields};
+        const needed=o.cost+(o.fields.variant==='split'?1:0);
+        return listChoice(o.label,'MP '+o.cost,null,()=>o.complete?ask(next):chooseResource(next),
+          g.party[b.turn.i].mp<needed?'MPが足りない':'');
+      }))],{back});
+    }
     if(skill.effect.rules?.industry?.repair){
       const names={machine:'機械',puppet:'人形',companion:'相棒'};
       const list=b.allies.flatMap((ally,t)=>Object.keys(names).filter(k=>g.party[t].hp>0&&ally[k]?.remaining>0&&ally[k].hp>0&&ally[k].hp<ally[k].maxHp)

@@ -54,7 +54,7 @@ test('全職の強化前後に変化を表示し、実際のAP支出・戦闘MP�
     assert.equal(upgradePreview(data,m,s),null);
     assert.deepEqual(s,source);
   }
-  assert.equal(count,2848);
+  assert.equal(count,2933);
 });
 
 test('Lv1比と付与率は別に表示。消費MPはキャラLvと装着中のパッシブを反映', () => {
@@ -83,6 +83,7 @@ function scenario(s, level=1, passive=null) {
   const b=createBattle(data,g,{enemies:[enemy],seed:41});
   b.queue=[{side:'ally',i:0}]; nextTurn(data,g,b);
   m.ultimateGauge=100; m.mp=500; m.hp=500;
+  if(s.id==='V2-machinist-A90')b.allies[0].machine={industry:true,hp:100,maxHp:100,remaining:3,mode:'attack',modeBonus:0,base:100};
   function cast(target=0) {
     setPending(b,{type:'skill',skillId:s.id,target},null);
     assert.equal(resolvePending(data,g,b,true)?.blocked,undefined,s.id);
@@ -109,7 +110,7 @@ test('清めの光・浄化の雨の低燃費化と各人の治療数を戦闘�
 
 test('全連撃と奥義に連撃の極意・闘気暴走が効き、HPの支払いは技ごとに1回', () => {
   const multi=skills.filter(s=>s.effect.hits?.length>1);
-  assert.equal(multi.length,8);
+  assert.equal(multi.length,9);
   for (const s of [...multi,lookup('warrior-A01')]) {
     const base=scenario(s).cast();
     const improved=scenario(s,1,lookup('monk-P06')).cast();
@@ -176,7 +177,7 @@ test('延長パッシブはLv2から最大MPを増やし、Lv3の強化ととも
 
 test('全50職の詳細は本人の発動時の性能だけを表示し、未習得・習得済みともに保存情報を変更しない', () => {
   assert.equal(new Set(skills.map(s => s.job)).size, 50);
-  assert.equal(skills.length, 850);
+  assert.equal(skills.length, 885);
   const initial = fresh().party[0];
   for (const s of skills) {
     let previous;
@@ -214,7 +215,7 @@ test('基礎威力・連撃・装備とパッシブ補正後の消費MPを数値
   const member = fresh().party[0];
   const attack = lookup('warrior-A01'), save = lookup('warrior-P01');
   const values = skill => Object.fromEntries(skillDetails(data, member, skill).rows.map(r => [r.label, r.value]));
-  const affinity={ '属性の扱い':'物理固定・斬撃','得意武器':'剣・大剣・斧 100% ／ その他 90%'};
+  const affinity={ '命中補正':'±0pt', '属性の扱い':'物理固定・斬撃','得意武器':'剣・大剣・斧 100% ／ その他 90%'};
   assert.deepEqual(values(attack), { 基礎威力:'1.2倍', 消費MP:'5', ...affinity });
   member.lv = 10;
   member.learned = [attack.id,save.id];
@@ -238,7 +239,7 @@ test('能力値の増減・確率の加算幅・条件付き効果・代償の�
   assert.equal(values('眠り薬').睡眠の基本付与率, '60%');
   assert.equal(values('盾打ち')['状態異常補正後（耐性なし）'], '45%');
   assert.equal(values('闘気暴走').HP消費, '最大HPの5%');
-  assert.equal(values('報復の一撃').護衛直後の基礎威力, '2倍');
+  assert.equal(values('報復の一撃').護衛直後の基礎威力, '2.07倍');
   assert.equal(values('再生の聖域')['継続回復（1回分）'], '0.4倍');
 });
 

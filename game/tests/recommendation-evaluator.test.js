@@ -46,7 +46,7 @@ test('real fixed gear quality and star deficit produce finite and comparable sco
   const high={...member,equip:{...member.equip,weapon:makeFixedEquipmentGear(data.fixedEquipmentCatalog,game,'weapon_sword_1h_s3',0)}};
   assert.ok(evaluate(high)>evaluate(member));
 });
-test('all fifty live jobs and all 850 current catalog skills score finite without state writes',()=>{
+test('all fifty live jobs and all 885 current catalog skills score finite without state writes',()=>{
   const {game,member}=fixture();
   let total=0;
   for(const s of data.skills.values()){
@@ -55,5 +55,5 @@ test('all fifty live jobs and all 850 current catalog skills score finite withou
     const before=structuredClone(m), score=makeAutoEvaluator(data,game,m)(m);
     assert.ok(Number.isFinite(score),s.id);assert.deepEqual(m,before,s.id);total++;
   }
-  assert.equal(total,850);
+  assert.equal(total,885);
 });

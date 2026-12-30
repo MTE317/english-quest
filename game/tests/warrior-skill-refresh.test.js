@@ -83,11 +83,11 @@ test('ordinary AP purchases train the warrior ultimate and it remains equipped a
   const member = warrior(game);
   const actor = game.party.indexOf(member);
   const ultimate = preview.skills.get(id('U01'));
-  member.ap = 390;
-  for (const suffix of ['A01', 'A03', 'P02']) learnSkill(preview, member, id(suffix));
+  member.ap = 420;
+  for (const suffix of ['A01', 'A03', 'P03']) learnSkill(preview, member, id(suffix));
   assert.match(learnBlock(preview, member, ultimate), /AP 40\/80/);
   for (let level = 1; level < 3; level++) upgradeSkill(preview, member, id('A01'));
-  assert.match(prerequisiteText(preview, member, ultimate), /AP 90\/80/);
+  assert.match(prerequisiteText(preview, member, ultimate), /AP 120\/80/);
   assert.equal(learnBlock(preview, member, ultimate), '');
   learnSkill(preview, member, ultimate.id);
   assert.equal(member.ap, 0);

@@ -37,17 +37,21 @@ const capacity = rows => sum(rows, '容量')
   - Number(['解呪', '石化解除'].every(name => rows.includes(byName.get(name))));
 const inc = { 1: [], 2: [100], 3: [80, 420], 5: [20, 60, 140, 280] };
 assert.deepEqual(['行動','パッシブ','奥義'].map(k => count(skills, '種別', k)), [482,350,50]);
-assert.deepEqual(skills.filter(s => s.由来 === '既存').map(s => s.ID).sort(), Object.keys(catalog).sort());
-
+const live = Object.entries(catalog);
+const byTitle = new Map(live.map(([id, v]) => [v.name, id]));
+assert.deepEqual(skills.filter(s => s.由来 === '既存').map(s => s.ID).sort(),
+  live.filter(([, v]) => !v.extra).map(([id]) => id).sort());
+assert.deepEqual(live.filter(([id]) => id.endsWith('-A91')).map(([, v]) => v.name).sort(),
+  ['天雷の針', '氷葬', '祓いの光輪'].sort());
+assert.equal(live.length, 885);
 for (const s of skills) {
-  const current = catalog[s.ID];
-  if (current) {
-    assert.equal(Number(s.旧初回), current.ap, s.ID);
-    assert.equal(Number(s.旧最大累計), current.ap + current.up.reduce((a,b) => a+b, 0), s.ID);
-    assert.equal(s.名称, s.ID === 'V2-thief-P06' ? '通常攻撃・毒' : current.name, s.ID);
-  } else {
-    assert(s.由来 === '新規' && !s.旧初回 && !s.旧最大累計, s.ID);
-  }
+  const id = s.由来 === '既存' ? s.ID : byTitle.get(s.名称);
+  const current = catalog[id];
+  assert.equal(current.name, s.名称, s.ID);
+  assert.equal(current.ap, Number(s.新初回), s.ID);
+  assert.equal(current.cost, Number(s.容量), s.ID);
+  assert.deepEqual(current.up, inc[s.段階数], s.ID);
+  if (s.由来 === '新規') assert(current.extra && !s.旧初回 && !s.旧最大累計, s.ID);
   const expected = s.主力順 ? (Number(s.主力順) <= 2 ? 10 : 20)
     : s.種別 === '奥義' ? 300 : s.名称.startsWith('二刀流') ? 120 : (1 + Number(s.容量)) * 20;
   assert.equal(Number(s.新初回), expected, s.ID);
@@ -65,7 +69,7 @@ for (const [kind, rows] of [['攻撃',table('attacks',217)], ['支援等',table(
     assert.equal(s.名称, r.技 ?? r.技名 ?? r.提案名, r.ID);
     if (kind === 'パッシブ') {
       assert.equal(s.容量, r.新容量, r.ID);
-      assert.equal(Number(r.旧容量), catalog[r.ID].cost, r.ID);
+      assert.equal(Number(r.新容量), catalog[r.ID].cost, r.ID);
     } else {
       assert.equal(s.基本MP案, r.新基本MP ?? r.試案基本MP, r.ID);
       if (kind === '攻撃') assert.equal(s.命中補正案pt, r.新命中pt, r.ID);
@@ -112,4 +116,4 @@ for (const j of jobs) {
       ap(set.filter(s => !main.includes(s)))], [+b.初回AP, +b.最大AP, +b.自職通常分, +b.継承初回, +b.主力から追加], tag);
   }
 }
-console.log('OK  50 jobs / 882 skills / 43 decisions / 150 builds');
+console.log('OK  50 jobs / 882 planned skills + 3 additional attacks / 43 decisions / 150 builds');

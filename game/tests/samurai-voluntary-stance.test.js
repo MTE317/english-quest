@@ -42,7 +42,7 @@ function play({neutralStep=false,talent=false,seed=2027,evasion=0,seq=['A01','A0
 test('構えの転機は構えを切り替えた次の直接攻撃に一度だけ効く',()=>{
  for(const attack of ['A08','attack']){
   const seq=['A01','A02',attack,attack];
-  const before=play({seq}),after=play({seq,talent:true});
+  const before=play({seq,seed:1}),after=play({seq,seed:1,talent:true});
   assert.equal(after[1].queued,true);
   assert.ok(after[2].damage>before[2].damage);
   assert.equal(after[2].queued,false);

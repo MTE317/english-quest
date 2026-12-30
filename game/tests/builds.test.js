@@ -180,6 +180,7 @@ test('毒・猛毒・出血の重ね掛けは割合上限内で、継続ダメ�
   enemyAct(ctx);
   assert.equal(100000 - ctx.enemy.hp, Math.round(100000 * (data.balance.battle_formulas?.dot_tick_cap ?? .12)));
   ctx.enemy.hp = 1;
+  ctx.battle.round++; // 継続被害の上限は次の巡でリセットされる
   ctx.member.mastery = { scythe: 90 };
   enemyAct(ctx);
   assert.equal(ctx.enemy.hp, 0);

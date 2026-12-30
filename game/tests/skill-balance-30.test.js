@@ -10,46 +10,46 @@ import { skillDetails } from '../js/ui/skill-details.js';
 
 const data = await loadLiveData();
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
-// 承認されたB案の固定期待値。実装カタログから生成しない。
+// 50職再設計後の固定期待値。実装カタログから生成しない。
 const expected = [
-  ["V2-hunter-A05",40,[25,55,135,265],[6,6,6,6,6],null],
-  ["V2-gunner-A04",40,[25,55,135,265],[8,8,8,8,8],null],
-  ["V2-warrior-A02",70,[30,70,160,320],[12,12,12,12,12],null],
-  ["V2-thief-A06",40,[],[5],null],
-  ["V2-gunner-A06",70,[30,70,160,320],[4,4,4,4,4],null],
-  ["V2-samurai-A07",40,[25,55,135,265],[3,3,3,3,3],null],
-  ["V2-knight-P05",120,[25,45,65,95],[0,0,0,0,0],null],
-  ["V2-gunner-A07",120,[35,85,200,400],[16,16,16,16,16],[1.0,1.1,1.2,1.3,1.5]],
-  ["V2-warrior-P08",70,[30,70,160,320],[0,0,0,0,0],null],
-  ["V2-white_mage-A12",70,[30,70,160,320],[7,7,7,7,7],null],
-  ["V2-summoner-A06",70,[30,70,160,320],[7,7,7,7,7],null],
-  ["V2-apothecary-A09",70,[30,70,160,320],[4,4,4,4,4],null],
-  ["V2-summoner-A03",70,[30,70,160,320],[22,22,22,22,22],null],
-  ["V2-warrior-P03",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-thief-P02",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-hunter-P01",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-black_mage-P03",120,[35,85,200,300],[0,0,0,0,0],null],
-  ["V2-samurai-P04",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-samurai-P07",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-dark_knight-P07",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-assassin-P03",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-assassin-P06",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-gunner-P04",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-pirate-P03",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-astrologer-P05",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-astrologer-P06",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-alchemist-P04",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-machinist-P07",70,[30,70,160,240],[0,0,0,0,0],null],
-  ["V2-archaeologist-P02",120,[35,85,200,300],[0,0,0,0,0],null],
-  ["V2-archaeologist-P04",70,[30,70,160,240],[0,0,0,0,0],null],
+  ["V2-hunter-A05",60,[20,60,140,280],[6,6,6,6,6],null],
+  ["V2-gunner-A04",20,[20,60,140,280],[8,8,8,8,8],null],
+  ["V2-warrior-A02",80,[20,60,140,280],[12,12,12,12,12],null],
+  ["V2-thief-A06",60,[],[5],null],
+  ["V2-gunner-A06",60,[20,60,140,280],[4,4,4,4,4],null],
+  ["V2-samurai-A07",60,[20,60,140,280],[3,3,3,3,3],null],
+  ["V2-knight-P05",100,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-gunner-A07",80,[20,60,140,280],[13,13,13,13,13],[1.05,1.155,1.26,1.365,1.575]],
+  ["V2-warrior-P08",60,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-white_mage-A12",60,[20,60,140,280],[7,7,7,7,7],null],
+  ["V2-summoner-A06",60,[20,60,140,280],[7,7,7,7,7],null],
+  ["V2-apothecary-A09",60,[20,60,140,280],[4,4,4,4,4],null],
+  ["V2-summoner-A03",80,[20,60,140,280],[18,18,18,18,18],null],
+  ["V2-warrior-P03",20,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-thief-P02",80,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-hunter-P01",20,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-black_mage-P03",80,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-samurai-P04",20,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-samurai-P07",80,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-dark_knight-P07",60,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-assassin-P03",60,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-assassin-P06",60,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-gunner-P04",60,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-pirate-P03",20,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-astrologer-P05",60,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-astrologer-P06",60,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-alchemist-P04",60,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-machinist-P07",80,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-archaeologist-P02",80,[20,60,140,280],[0,0,0,0,0],null],
+  ["V2-archaeologist-P04",60,[20,60,140,280],[0,0,0,0,0],null],
 ];
 
 test('承認30件の全段階のAP・MP・威力および実際のAP消費を保証する', () => {
   assert.equal(expected.length, 30);
   assert.equal(new Set(expected.map(r=>r[0])).size, 30);
   const skills = [...data.skills.values()];
-  assert.equal(skills.length, 850);
-  assert.equal(skills.reduce((sum,s)=>sum+s.apToLearn+s.effect.levels.reduce((a,l)=>a+l.ap,0),0),461000);
+  assert.equal(skills.length, 885);
+  assert.equal(skills.reduce((sum,s)=>sum+s.apToLearn+s.effect.levels.reduce((a,l)=>a+l.ap,0),0),431700);
   for (const [id,ap,up,mp,power] of expected) {
     const s=data.skills.get(id), member=fresh().party[0];
     assert.equal(s.apToLearn,ap,id);

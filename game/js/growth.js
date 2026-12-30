@@ -237,9 +237,10 @@ function normalizeLoadout(data, member) {
     }
     const key = isPassive(skill) ? 'passives' : 'actions';
     const list = key === 'passives' ? passives : actions;
-    if (!list.includes(id) && used[key] + skill.cost <= cap[key]) {
+    const cost=slotCost(list,skill);
+    if (!list.includes(id) && !conflict(list,id) && used[key] + cost <= cap[key]) {
       list.push(id);
-      used[key] += skill.cost;
+      used[key] += cost;
     }
   }
   member.loadout = { actions, passives, ultimate };
@@ -253,6 +254,14 @@ export function ensureLoadout(data, member) {
   for (const s of jobSkills(data, member.job, member)) if (isLearned(member, s) && !equipBlock(data, member, s)) equipSkill(data, member, s.id);
   return member.loadout;
 }
+const sharedCures = ['V2-white_mage-A10','V2-white_mage-A13'];
+function slotCost(ids,s) {
+  return sharedCures.includes(s?.id)&&ids.some(id=>sharedCures.includes(id)) ? 0 : s?.cost??0;
+}
+function conflict(ids,id) {
+  const pair=['V2-alchemist-P01','V2-alchemist-P90'];
+  return pair.includes(id)&&ids.some(x=>pair.includes(x)&&x!==id);
+}
 export function capacity(data, member) {
   if (data.commonPassivesRetired) return { actions: 15, passives: 15 };
   const m = commonMods(data, member);
@@ -264,7 +273,7 @@ export function capacity(data, member) {
 }
 export function usedCapacity(data, member) {
   const lo = normalizeLoadout(data, member);
-  const sum = (ids) => ids.reduce((a, id) => a + (data.skills.get(id)?.cost ?? 0), 0);
+  const sum = (ids) => ids.reduce((a,id,i)=>a+slotCost(ids.slice(0,i),data.skills.get(id)),0);
   return { actions: sum(lo.actions), passives: sum(lo.passives) };
 }
 /** 枠につけられるか → 理由 */
@@ -282,7 +291,8 @@ export function equipBlock(data, member, skill) {
   const cap = capacity(data, member);
   const used = usedCapacity(data, member);
   const key = isPassive(skill) ? 'passives' : 'actions';
-  if (used[key] + skill.cost > cap[key]) return `枠が足りない（${used[key]} + ${skill.cost} > ${cap[key]}）`;
+  if(conflict(list,skill.id))return '安定反応と安定配合は同時に装備できません';
+  if (used[key] + slotCost(list,skill) > cap[key]) return `枠が足りない（${used[key]} + ${skill.cost} > ${cap[key]}）`;
   return '';
 }
 export function equipSkill(data, member, skillId) {
