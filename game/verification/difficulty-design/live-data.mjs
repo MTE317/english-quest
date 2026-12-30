@@ -1,13 +1,19 @@
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {loadGameData} from '../../js/gamedata.js';
-import {loadLearningCatalog} from '../../js/learning-catalog.js';
+import {loadLearningCatalog, loadWordCatalog} from '../../js/learning-catalog.js';
+import {loadJson} from '../../js/data.js';
 
-// Same table assembly and publish-flag decisions as the web client. Only file
-// transport is replaced; no network or localStorage are used. Historical
-// comparisons must explicitly opt into legacyBattleFixtures (or the relevant
-// legacy catalog flag); the default loads the public v5-only data.
-async function withDataFiles(load, adventureV4, adventureStonesV3, materialCleanup, materialEconomyA) {
+// Different profiles replace the same global fetch. Serialize their scopes,
+// leaving requests inside one profile parallel. A failed load must not block retries.
+let fileQueue = Promise.resolve();
+function withDataFiles(load, ...flags) {
+  const result = fileQueue.then(() => readDataFiles(load, ...flags));
+  fileQueue = result.then(() => undefined, () => undefined);
+  return result;
+}
+
+async function readDataFiles(load, adventureV4, adventureStonesV3, materialCleanup, materialEconomyA) {
   const old = globalThis.fetch;
   globalThis.fetch = async input => {
     const url = new URL(input);
@@ -32,5 +38,16 @@ async function withDataFiles(load, adventureV4, adventureStonesV3, materialClean
   finally { globalThis.fetch = old; }
 }
 
+// Public release. Do not override balance flags or the new-game equipment mode.
+const publicGame = () => loadGameData({fixedEquipmentPublicRelease:true});
+export const loadPublicGameData = () => withDataFiles(publicGame);
+export const loadPublicAdventureData = () => withDataFiles(async () => {
+  const [data, srs, catalog] = await Promise.all([publicGame(), loadJson('srs.json'), loadWordCatalog()]);
+  return {data, srs:srs.data, catalog};
+});
+
+// Historical comparisons depend on these defaults. Without explicit options
+// loadLiveData() uses the pre-fixed equipment profile, and loadLiveLearning()
+// includes phrases and chunks. Neither is the public adventure entry point.
 export const loadLiveData = ({adventureV4,adventureStonesV3,materialCleanup,materialEconomyA,...options}={}) => withDataFiles(() => loadGameData(options),adventureV4,adventureStonesV3,materialCleanup,materialEconomyA);
 export const loadLiveLearning = () => withDataFiles(loadLearningCatalog);

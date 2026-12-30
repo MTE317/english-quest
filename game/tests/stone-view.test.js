@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
+import { loadPublicGameData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { magicStoneContext } from '../js/magic-stone-town.js';
 import { readTownStoneView } from '../js/ui/magic-stone-bridge.js';
 import { inventoryRows, recipeRows, stoneEffectText, stoneEquipment } from '../js/ui/stone-view.js';
 
-const data=await loadLiveData({fixedEquipmentPublicRelease:true});
+const data=await loadPublicGameData();
 const start=()=>createNewGame(data,defaultPartySpecs(data));
 const slash='gem_all_phys_slash_high';
 

@@ -88,6 +88,10 @@ python3 -m http.server 8000
 
 ## テスト
 
+リポジトリ直下で `npm --prefix game run test:public` を実行すると、公開設定のマスター、装備・魔石の画面部品、現行セーブ、新規6人での草原初戦と帰還を重点確認できる。初戦は単語4択に正答して通常攻撃で進める。回答直後の再読込と勝利精算の保存失敗を挟み、学習と戦利品が重複しないことも確認する。保存先はテスト専用のメモリ。ブラウザの描画は別途確認する。
+
+新しい検証では [live-data.mjs](verification/difficulty-design/live-data.mjs) の `loadPublicGameData()` を使う。冒険画面と同じゲームデータ・単語・復習設定が必要なら `loadPublicAdventureData()` を使う。引数なしの `loadLiveData()` は固定装備導入前の比較用、`loadLiveLearning()` は英作文・チャンクを含む全教材用。CIの `npm test` は公開版の重点項目と過去仕様の検証の両方を実行する。
+
 ### 廃止済み依頼・銀行の整理
 
 `data/quest_chains.csv` は見出しだけの空ファイルだったため削除した。現行クライアントではロード・移行・精算しない。セーブ初期化はプレイヤーが必要に応じて行う。学習履歴は削除しない。
