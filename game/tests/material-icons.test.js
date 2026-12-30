@@ -94,6 +94,22 @@ function dom(t){
   t.after(()=>{globalThis.document=oldDoc;globalThis.Node=oldNode;});
 }
 const icons=node=>node.all().map(n=>n.attrs['data-item-icon']).filter(Boolean);
+test('公開版の魔石原石は等級別に表示し、触媒は既存アイコンを維持する',async t=>{
+  dom(t);
+  const live=await loadLiveData({fixedEquipmentPublicRelease:true});
+  const atlas=readFileSync(new URL('../art/items/magic-cores.png',import.meta.url));
+  assert.deepEqual([atlas.readUInt32BE(16),atlas.readUInt32BE(20)],[96,32]);
+  for(const [index,id] of ['ms_core_low','ms_core_mid','ms_core_high'].entries()){
+    const def=live.materials.get(id);
+    assert.equal(materialIconKey(def),id);
+    assert.equal(materialIconKey(null,id),id);
+    const icon=materialIcon(def);
+    assert.equal(icon.attrs['data-item-icon'],id);
+    assert.ok(icon.attrs.style.includes('magic-cores.png'));
+    assert.ok(icon.attrs.style.endsWith('background-position:'+(-32*index)+'px 0px;'));
+  }
+  assert.equal(materialIconKey('ms_catalyst_blade'),'equipment-magic-stone');
+});
 test('rendering uses the correct detailed atlas and coordinates while preserving every original item sprite',t=>{
   dom(t);
   for(const [i,key] of MATERIAL_SPRITES.entries()){
