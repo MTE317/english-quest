@@ -61,6 +61,15 @@ const LEGACY_EQUIPMENT_FILES = Object.freeze({ kokuinSlots: 'legacy/kokuin_slots
 // 全地域の旧制作を比較する場合のみ。部分地図のGAME_FILES契約には追加しない。
 export const LEGACY_OPTIONAL_EQUIPMENT_FILES = Object.freeze({ recipeUnlocks: 'legacy/recipe_unlocks.json' });
 
+// 旧装備・試遊の抽選と強化専用。公開版の戦闘でも使う装備基準値や付与上限は FILES に残す。
+const LEGACY_WORKSHOP_FILES = Object.freeze({
+  legacyEquipmentAffixes: 'equipment_affix_legacy.json',
+  affixes: 'affixes.csv',
+  enhanceRates: 'enhance_rates.csv',
+  enchantOverrides: 'enchant_overrides.csv',
+  enchantSources: 'enchant_sources.csv',
+});
+
 const FILES = {
   balance: 'balance.json',
   worldDifficulty: 'world_difficulty.json',
@@ -106,7 +115,6 @@ const FILES = {
   armorEquipment: 'armor_equipment_v1.json',
   introEquipmentTrial: 'intro_equipment_trial.json',
   affixMaterialsV2: 'affix_material_preferences_v2.json',
-  legacyEquipmentAffixes: 'equipment_affix_legacy.json',
   shields: 'shields.json',
   equipmentTiers: 'equipment_tiers.csv',
   icons: 'appearance_icons.csv',
@@ -136,16 +144,12 @@ const FILES = {
   worldSourceTemplates: 'world_source_templates.json',
   economy: 'economy_by_rank.csv',
   materials: 'materials.csv',
-  affixes: 'affixes.csv',
   uniques: 'uniques.csv',
   facilities: 'facilities.csv',
   jobMastery: 'job_mastery.csv',
   jobUnlocks: 'job_unlocks.csv',
   recipes: 'recipes.csv',
   alchemyRecipes: 'alchemy_recipes.csv',
-  enhanceRates: 'enhance_rates.csv',
-  enchantOverrides: 'enchant_overrides.csv',
-  enchantSources: 'enchant_sources.csv',
   facilityRanks: 'facility_ranks.csv',
 };
 
@@ -478,7 +482,9 @@ function buildBattleData(raw) {
       shopDiscount: toNumber(r.shop_discount, 0), perk: r.perk,
     })),
   } : {};
-  if (loot.materials && raw.enhanceRates?.length) {
+  // 旧報酬定義の参照検証に必要な素材ID。強化率表を読まない固定装備版でも
+  // この段階では登録し、現行の所持・報酬対象は installMaterialCleanup で確定する。
+  if (loot.materials && (raw.fixedEquipmentOnly || raw.enhanceRates?.length)) {
     for (const stone of STONE_STAGES) loot.materials.set(stone.id,
       { id: stone.id, name: stone.name, rank: stone.minFacility, kind: 'workshop' });
     loot.materials.set(ENCHANT_POWDER_ID,
@@ -587,7 +593,8 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         const f = name.endsWith('.json') ? (await loadJson(name)).data : (await loadCsv(name)).rows;
         return [key, f];
       };
-      const masters = new Map(Object.entries(FILES)
+      const masterFiles = fixedEquipmentPublicRelease ? FILES : {...FILES, ...LEGACY_WORKSHOP_FILES};
+      const masters = new Map(Object.entries(masterFiles)
         .filter(([key]) => key !== 'introEquipmentTrial' && key !== 'alchemyRecipes' && key !== 'jobMastery')
         .map(entry => [entry[0], readMaster(entry)]));
       // MAP5 の存在確認後、他の大きなマスターの完了を待たず現行世界の依存表を取得する。
@@ -648,6 +655,15 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       raw.currentBattleOnly = publishEquipment && !legacyBattleFixtures && !legacyWorldFixtures
         && !legacyCalendarFixtures && !legacyEquipmentFixtures && !legacySkillFixtures
         && raw.currentEquipmentOnly && raw.currentSkillCatalogOnly;
+      // 公開フラグだけで比較用の旧戦闘・素材プロファイルを切り捨てない。
+      if (fixedEquipmentPublicRelease) {
+        if (materialAConfigured(raw)) {
+          raw.fixedEquipmentOnly = true;
+          raw.affixes = [];
+        } else {
+          Object.assign(raw, Object.fromEntries(await Promise.all(Object.entries(LEGACY_WORKSHOP_FILES).map(readMaster))));
+        }
+      }
       // Only historical profiles need the retired crafting recipes. The equipment
       // identities still use the map1 crafting definition master above.
       if (raw.worldEnemyRedesign && !materialAConfigured(raw)) {
@@ -675,10 +691,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         || data.equipmentRules?.activeArmorGeneration !== 1 || data.balance.equipment_weight?.enabled !== true)) {
         throw Error('現行の戦闘・装備規則を構成できません');
       }
-      // A6 staging: the approved fixed catalog may be loaded beside the legacy
-      // catalog, never inserted into data.equipment (many non-weapon IDs overlap).
-      // Until acquisition, character traits, UI and save rules ship together,
-      // public gameplay does not request this option.
+      // 公開版と明示プレビューの固定装備は、IDが一部重なる旧装備と別の辞書で管理する。
       if (includeFixedEquipmentCatalog) {
         const {loadFixedEquipmentCatalog} = await import('./fixed-equipment.js?v=fixed-equipment-v1');
         const {rollFixedEquipmentDrops} = await import('./fixed-equipment-drops.js?v=fixed-equipment-v1');
@@ -719,5 +732,5 @@ export const LEGACY_COMPARISON_FILES = Object.freeze({
 });
 // 公開ロードの必須表と、検証用に追加する旧表を区別する。
 // GAME_FILES は既存比較・生成スクリプトの入力契約として維持する。
-export const PUBLIC_CORE_FILES = Object.freeze(Object.fromEntries(Object.entries(FILES).filter(([key]) => key !== 'jobMastery')));
-export const GAME_FILES = { ...FILES, ...EQUIPMENT_TRIAL_FILES, ...LEGACY_COMPARISON_FILES };
+export const PUBLIC_CORE_FILES = Object.freeze(Object.fromEntries(Object.entries(FILES).filter(([key]) => key !== 'jobMastery' && key !== 'alchemyRecipes')));
+export const GAME_FILES = { ...FILES, ...LEGACY_WORKSHOP_FILES, ...EQUIPMENT_TRIAL_FILES, ...LEGACY_COMPARISON_FILES };

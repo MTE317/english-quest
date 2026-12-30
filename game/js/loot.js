@@ -280,6 +280,32 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     const ranked=rarityFirstForRun(data,ruleSnapshot);
     const v4=ranked&&affixV4ForRun(data,ruleSnapshot);
     const stoneV3=v4&&stoneV3Active(data)&&(!ruleSnapshot?.worldVersion||ruleSnapshot.adventureStonesV3===true);
+    function awardStones() {
+      // 石化勝利は生存中でも撃破扱い。逃走した敵は素材・装備のどちらからも除く。
+      const defeated=enemies.filter(e=>!e.fled&&(e.hp==null||e.hp<=0||e.statuses?.petrify)).map(e=>({
+        id:e.monsterId,role:dropRefreshRole(data,e),
+        types:fixed&&ruleSnapshot.fixedEquipmentDropSite?.revision>=2?data.monsters.get(e.monsterId)?.types:undefined,
+      }));
+      const rare=special?{id:special.monsterId,reward:special.rare.reward}:null;
+      const drops = materialAActive(data)
+        ? rollBattleMaterialA(dungeonId,star,defeated,rng,{
+            rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed,magicRng,
+          })
+        : rollBattleStones(dungeonId,star,defeated,rng,rare);
+      for (const [id,count] of Object.entries(drops)) mats[id]=(mats[id]??0)+count;
+      return defeated;
+    }
+    const rewards = () => ({gold,materials:Object.entries(mats).map(([id,count])=>({id,count})),gear});
+    if (fixed) {
+      if (!stoneV3 || !materialAActive(data)) throw Error('固定装備の素材経済が未設定です。');
+      const defeated = awardStones();
+      const role = fixedVictoryRole(defeated.map(e=>e.role));
+      const descriptors = fixedVictoryEquipmentDescriptors(data.fixedEquipmentCatalog,ruleSnapshot,dungeonId,star,role,equipmentRng,
+        {rareEquipment:special?.rare.reward==='equipment'});
+      gear.push(...mintFixedEquipmentBatch(data.fixedEquipmentCatalog,game,descriptors));
+      return rewards();
+    }
+    // 旧抽選は装備 → 素材 → 希少種・ボスラッシュ追加分の乱数順を維持する。
     if(!v4&&essenceRefreshActive(data)&&enemies.length) mats.enchant_powder=refreshBattlePowder(data,enemies.map(e=>dropRefreshRole(data,e)));
     const powderReward=!v4&&rewardForAlchemyRun(ruleSnapshot,star,'powder');
     if(!v4&&rewardForAlchemyRun(ruleSnapshot,star,'mana')&&mats['mana_star_'+star])mats['mana_star_'+star]+=stochasticExtra(mats['mana_star_'+star],.5,rng);
@@ -305,23 +331,14 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       mndGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.mndAffixGeneration??0) : (randomMndActive(data)?MND_AFFIX_GENERATION:0),
       onHitGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.onHitAffixGeneration??0) : (randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0),
     };
-    if(fixed&&(!stoneV3||!materialAActive(data)))throw Error('固定装備の素材経済が未設定です。');
-    if(!fixed){
     if(ranked&&ordinary)gear.push(...rollOrdinaryBattleGear(data,game,star,rng,weight,generations));
     else for (const enemy of enemies) gear.push(...rollDropRefreshGearSet(data,game,enemy,star,rng,weight,ranked,true,generations));
     if (ranked) for (const enemy of enemies) {
       const named=rollExtraNamedGear(data,game,enemy,star,rng,generations);
       if (named) gear.push(named);
     }
-    }
     if(stoneV3){
-      // Survival is not a reward exclusion when petrification won the battle.
-      const defeated=enemies.filter(e=>!e.fled&&(e.hp==null||e.hp<=0||e.statuses?.petrify)).map(e=>({
-        id:e.monsterId,role:dropRefreshRole(data,e),
-        types:fixed&&ruleSnapshot.fixedEquipmentDropSite?.revision>=2?data.monsters.get(e.monsterId)?.types:undefined,
-      }));
-      const rare=special?{id:special.monsterId,reward:special.rare.reward}:null;
-      for(const [id,count] of Object.entries(materialAActive(data)?rollBattleMaterialA(dungeonId,star,defeated,rng,{rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed,magicRng}):rollBattleStones(dungeonId,star,defeated,rng,rare)))mats[id]=(mats[id]??0)+count;
+      awardStones();
     }else if(ranked){
       const ids=rollRarityCrystals(ruleSnapshot,enemies.map(e=>dropRefreshRole(data,e)),rng);
       if(v4)for(const [id,count] of Object.entries(convertStarLuckDrops(star,ids)))mats[id]=(mats[id]??0)+count;
@@ -331,22 +348,16 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       if(v4){const id=starLuckCrystalId(star);mats[id]=(mats[id]??0)+2;}
       else addRareCrystals(star,mats,rng);
     }
-    if (!fixed&&special?.rare.reward==='equipment') {
+    if (special?.rare.reward==='equipment') {
       gear.push(...rollRareGear(data,game,star,rng,weight,generations,rareRewards(star).weights));
     }
-    const rush=!fixed && ranked && !ordinary && bossRushCommon(data,site);
+    const rush=ranked && !ordinary && bossRushCommon(data,site);
     if (rush && rush.star===star) {
       const roles=enemies.map(enemy=>dropRefreshRole(data,enemy));
       const count=roles.includes('boss') ? rush.boss : roles.includes('midboss') ? rush.midboss : 0;
       if(count)gear.push(...rollOrdinaryBattleGear(data,game,star,rng,weight,generations,count));
     }
-    if(fixed){
-      const defeated=enemies.filter(e=>!e.fled&&(e.hp==null||e.hp<=0||e.statuses?.petrify));
-      const role=fixedVictoryRole(defeated.map(e=>dropRefreshRole(data,e)));
-      const descriptors=fixedVictoryEquipmentDescriptors(data.fixedEquipmentCatalog,ruleSnapshot,dungeonId,star,role,equipmentRng,{rareEquipment:special?.rare.reward==='equipment'});
-      gear.push(...mintFixedEquipmentBatch(data.fixedEquipmentCatalog,game,descriptors));
-    }
-    return {gold,materials:Object.entries(mats).map(([id,count])=>({id,count})),gear};
+    return rewards();
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId) || usesMap1Loot(data, ruleSnapshot, dungeonId) || usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) {
     const gathered = enemies.length ? rollIntroGathering(data, ruleSnapshot, dungeonId, rng) : [];

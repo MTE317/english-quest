@@ -12,6 +12,8 @@ const legacyOnly = [
     'arena_job_bosses.json', 'inn_rooms.csv'].map(name => 'legacy/'+name),
 ];
 
+const archivedRolls = ['affixes.csv', 'equipment_affix_legacy.json', 'enchant_sources.csv', 'enchant_overrides.csv', 'enhance_rates.csv'];
+
 const removed = ['quest_chains.csv', 'extra_game_data.json'];
 const oldPaths = [...legacyOnly.map(file => file.slice('legacy/'.length)), ...removed];
 const blocked = file => file.startsWith('legacy/') || oldPaths.includes(file);
@@ -34,12 +36,17 @@ test('旧マスターをlegacyへ移し、現行一覧と旧ルートの参照�
     assert.equal(GAME_FILES[key], file);
   }
   // 旧名でも現行マスターの組立に必要なデータは保持する。
-  for (const file of ['economy_by_rank.csv', 'facility_ranks.csv', 'equipment_affix_legacy.json', 'enchant_sources.csv', 'enchant_overrides.csv']) {
+  for (const file of ['economy_by_rank.csv', 'facility_ranks.csv']) {
     assert.ok(Object.values(PUBLIC_CORE_FILES).includes(file), file);
+  }
+  for (const file of archivedRolls) {
+    assert.ok(!Object.values(PUBLIC_CORE_FILES).includes(file), file);
+    assert.ok(Object.values(GAME_FILES).includes(file), file);
+    assert.ok((await readFile(new URL(file, root))).length > 0, file);
   }
 });
 
-test('旧ファイルが存在しない公開環境でも現行ゲームを構成し旧マスターを要求しない', async t => {
+test('旧ルート用ファイルがなくても現行ワールドと比較用の旧装備を構成できる', async t => {
   const fetched = [];
   t.mock.method(globalThis, 'fetch', async input => {
     const url = new URL(input);
@@ -54,10 +61,11 @@ test('旧ファイルが存在しない公開環境でも現行ゲームを構�
       throw error;
     }
   });
-  // 別インスタンスでキャッシュに依存せず実際の公開ローダーを実行する。
+  // 固定装備を指定しない比較プロファイル。キャッシュのないローダーで旧抽選表も照合する。
   const { loadGameData } = await import('../js/gamedata.js?legacy-master-separation');
   const data = await loadGameData();
   assert.deepEqual(fetched.filter(blocked), []);
+  for (const file of archivedRolls) assert.ok(fetched.includes(file), file);
   assert.ok(fetched.includes('arena_job_bosses_v2.json'));
   assert.equal(data.jobs.length, 50);
   assert.equal(data.ranks.length, 0);
@@ -75,4 +83,53 @@ test('旧ファイルが存在しない公開環境でも現行ゲームを構�
   assert.equal(data.currentEquipmentOnly,true);
   assert.equal(data.kokuinSlots.length,0);
   assert.equal(data.recipeUnlocks,undefined);
+});
+
+test('固定装備の公開版は廃止した抽選・強化表に依存せず、必須表の失敗後は再試行できる', async t => {
+  const fetched = new Set();
+  let count = 0, bytes = 0;
+  let missingHpMp = false;
+  t.mock.method(globalThis, 'fetch', async input => {
+    const url = new URL(input);
+    assert.ok(url.href.startsWith(root.href), url.href);
+    const file = decodeURIComponent(url.pathname.slice(root.pathname.length));
+    fetched.add(file);
+    if (blocked(file) || archivedRolls.includes(file) || (missingHpMp && file === 'fixed_equipment_hpmp_v1.json')) {
+      return new Response(null, { status: 404 });
+    }
+    const body = await readFile(url);
+    count++;
+    bytes += body.length;
+    return new Response(body);
+  });
+  const { loadGameData } = await import('../js/gamedata.js?fixed-public-masters');
+  const profile = {fixedEquipmentPublicRelease:true};
+  const data = await loadGameData(profile);
+  assert.strictEqual(data, await loadGameData(profile));
+  t.diagnostic(JSON.stringify({publicMasterRequests:count, uncompressedBytes:bytes}));
+  // 固定装備カタログのキャッシュが効く再試行と、上の初回取得の実測を分ける。
+  const { loadGameData: retry } = await import('../js/gamedata.js?fixed-hpmp-retry');
+  missingHpMp = true;
+  await assert.rejects(retry(profile), /fixed_equipment_hpmp_v1\.json.*HTTP 404/);
+  missingHpMp = false;
+  const recovered = await retry(profile);
+  assert.deepEqual(recovered.fixedEquipmentHpMp,data.fixedEquipmentHpMp);
+  assert.strictEqual(recovered,await retry(profile));
+  assert.deepEqual([...fetched].filter(file => blocked(file) || archivedRolls.includes(file)), []);
+  assert.ok(!fetched.has('alchemy_recipes.csv'));
+  assert.equal(data.fixedEquipmentCatalog.size, 1457);
+  assert.equal(data.materials.size, 280);
+  assert.equal(data.dungeons.size, 123);
+  assert.equal(data.affixes.length, 0);
+  assert.equal(data.enhanceRates.length, 0);
+  assert.equal(data.enchantOverrides.length, 0);
+  assert.equal(data.enchantSources.length, 0);
+  assert.equal(data.legacyEquipmentAffixes, undefined);
+  const { MAGIC_STONE_RECIPES } = await import('../js/magic-stone-recipe-data.js');
+  assert.equal(MAGIC_STONE_RECIPES.length, 738);
+  for (const {itemId, gold, options} of MAGIC_STONE_RECIPES) {
+    const recipe = data.magicStoneRecipesV1.get(itemId);
+    assert.equal(recipe.gold, gold);
+    assert.deepEqual(recipe.options, options);
+  }
 });

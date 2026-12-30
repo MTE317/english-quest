@@ -460,7 +460,8 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       game.items.bounty_lure -= 1;
       if (!game.items.bounty_lure) delete game.items.bounty_lure;
     }
-    Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
+    const ranked = rarityFirstActive(data);
+    Object.assign(run, { dropRarityGeneration:ranked?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision,
       ...(rareSpeciesEnabled(data)
         ? {rareVersion:1,rareRng:Math.imul((seed>>>0)^0xa175d3b9,0x9e3779b1)>>>0} : {}),
@@ -468,12 +469,16 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       ...(data.worldDiscovery ? {worldDiscoveryVersion:data.worldDiscovery.version,
         discoveryRng:Math.imul((seed>>>0) ^ 0x4d2c6df9, 0x9e3779b1)>>>0} : {}),
       ...activeWorldEnemyCombatRules(data),
-      ...(rarityFirstActive(data) ? {...(!current?{rarityCrystalDrops:crystalDropSnapshot(data),dungeonLootGeneration:activeDungeonLootGeneration(data)}:{}),dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
+      // 現行の素材報酬も参照する世代は残し、旧装備だけの抽選条件は旧遠征に限る。
+      ...(ranked && v4 ? {affixDesignVersion:AFFIX_DESIGN_V4} : {}),
+      ...(ranked && !current ? {rarityCrystalDrops:crystalDropSnapshot(data),dungeonLootGeneration:activeDungeonLootGeneration(data)} : {}),
+      ...(ranked && !fixedEquipmentRun(run) ? {
+        dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
-        ...(v4?{affixDesignVersion:AFFIX_DESIGN_V4}:{}),
         mndAffixGeneration:randomMndActive(data)?MND_AFFIX_GENERATION:0,
         onHitAffixGeneration:randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0,
-        ordinaryRarityWeights:[...(data.balance.loot_refresh.rarityFirst.ordinaryWeights ?? data.balance.loot_refresh.rarityFirst.weights)]} : {}),
+        ordinaryRarityWeights:[...(data.balance.loot_refresh.rarityFirst.ordinaryWeights ?? data.balance.loot_refresh.rarityFirst.weights)],
+      } : {}),
       ...(!current&&data.monsterMaterialDrops ? { monsterMaterialDropVersion: data.monsterMaterialDrops.version } : {}),
       ...(!current&&data.introCrafting ? { introCraftingVersion: data.introCrafting.version } : {}),
       ...(!current&&data.map1Crafting ? { map1CraftingVersion: data.map1Crafting.version } : {}),
