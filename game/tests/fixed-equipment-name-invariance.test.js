@@ -10,7 +10,7 @@ import { sellPrice } from '../js/town.js';
 
 const exceptName = ({name,...rest})=>rest;
 
-test('装備名だけを更新しても全1401件・品質4段階の性能、売値、初期6人の能力は不変', async()=>{
+test('装備名だけを更新しても全1457件・品質4段階の性能、売値、初期6人の能力は不変', async()=>{
   const data=await loadLiveData({fixedEquipmentPublicRelease:true});
   const packs=await Promise.all(FIXED_EQUIPMENT_FILES.map(async file=>
     JSON.parse(await readFile(new URL('../../data/'+file,import.meta.url),'utf8'))));
@@ -28,7 +28,7 @@ test('装備名だけを更新しても全1401件・品質4段階の性能、売
     assert.equal(sellPrice(changed,item),sellPrice(data,item),model.id);
     compared++;
   }
-  assert.equal(compared,5604);
+  assert.equal(compared,5828);
   const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
   assert.equal(game.party.length,6);
   for(const m of game.party) assert.deepEqual(computeStats(changed,structuredClone(m)),computeStats(data,structuredClone(m)),m.job);

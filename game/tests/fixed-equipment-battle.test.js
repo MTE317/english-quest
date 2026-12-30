@@ -41,7 +41,7 @@ test('accessory tradeoffs, HP threshold, per-battle recovery and expedition surv
   assert.equal(fixedIncomingDamageMultiplier(fury,true),1.18);
   assert.equal(fixedIncomingDamageMultiplier(fury,false),1);
   const regen=special('regen','mpregen');
-  for(const r of [1,2,3])assert.deepEqual(fixedRoundRestoration(regen,r,1000),{hp:50,mp:10});
+  for(const r of [1,2,3])assert.deepEqual(fixedRoundRestoration(regen,r,1000),{hp:40,mp:10});
   assert.deepEqual(fixedRoundRestoration(regen,4,1000),{hp:0,mp:0});
   assert.deepEqual(fixedRoundRestoration(regen,0,1000),{hp:0,mp:0});
   const p=special('phoenix'), ledger={};

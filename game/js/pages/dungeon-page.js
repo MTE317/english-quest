@@ -1,3 +1,4 @@
+import { equipmentFocusView } from '../ui/equipment-focus.js';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=magic-stone-b6-1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
@@ -95,7 +96,11 @@ function previousButton(game) {
 }
 
 function prepare(stoneId, dungeonId) {
-  if(journeySelection.dungeonId!==dungeonId)journeySelection.adventureSelection=[];
+  if(journeySelection.dungeonId!==dungeonId){
+    journeySelection.adventureSelection=[];
+    const last=session.game.worldJourney?.lastDeparture;
+    journeySelection.equipmentFocus=last?.dungeonId===dungeonId?last.equipmentFocus??null:null;
+  }
   Object.assign(journeySelection, { stoneId, dungeonId });
   showJourneyDeparture();
   window.scrollTo(0, 0);
@@ -139,7 +144,7 @@ function showJourneyDeparture(message) {
       const incense = {adventureSelection:adventure.selection,adventureQuote:adventure.quote,adventureQuoteOptions:adventure.options};
       startRun(data, session, { dungeonId: node.id, worldStoneId: state.stoneId, stoneId: state.lessonId,
         quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0,
-        ...incense });
+        equipmentFocus:state.equipmentFocus,...incense });
       syncNavigation();
       Object.assign(state, { dungeonId: null, adventureSelection: [] });
       await playDungeonEntrance(node.name, () => showRun());
@@ -153,6 +158,7 @@ function showJourneyDeparture(message) {
     el('div', { class: 'ex-title' }, el('strong', {}, stone.regionName ?? stone.name, purchased ? '　★' + node.rank : null),
       button('行き先変更 ›', () => prepare(stone.id, null), { class: 'ex-link' })),
     el('label', { class: 'ex-box ex-lesson' }, '学習する教材', lessonSelect),
+    game.fixedEquipmentSchema&&data.fixedEquipmentCatalog?equipmentFocusView(data,node.rank,state):null,
     adventure.panel,
     partyStatus(data, game.party, partyPanel, { preparing: true }), supplies(data, session),
     el('div', { class: 'ex-dock' }, depart)));

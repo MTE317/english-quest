@@ -132,7 +132,7 @@ export function recommendAutoLoadout(data,game,member,{
       const r=row(equip,{validate:false});if(!r)continue;
       const d=g&&defs.get(g.uid);
       const k=slot==='weapon'||slot==='offhand'?String(weight(g))+':'+(d?.kind??'none')+':'+(d?weaponHands(data,d,member.equipmentRulesGeneration):0):
-        slot.startsWith('accessory')?(d?.series??'none'):String(weight(g));
+        slot.startsWith('accessory')||slot==='cloak'?(d?.series??'none'):String(weight(g));
       const a=groups.get(k)??[];a.push({gear:g,r});a.sort((x,y)=>scoreOrder(x.r,y.r));if(a.length>(wide?3:1))a.pop();groups.set(k,a);
     }
     const ranked=[...groups.values()].flat().sort((x,y)=>scoreOrder(x.r,y.r));
@@ -152,7 +152,15 @@ export function recommendAutoLoadout(data,game,member,{
       picked=[...new Map([...ranked.slice(0,slot==='weapon'?6:3),...groups.values()].map(v=>[keyUid(v.gear),v])).values()];
     }
     const bound=slot.startsWith('accessory')?(wide?32:7):slot==='cloak'?(wide?20:4):Infinity;
-    const result=[...new Map([original[slot]??null,base[slot]??null,...picked.slice(0,bound).map(g=>g.gear)].map(g=>[keyUid(g),g])).values()];
+    // Zero-weight pieces can have very different utility after other slots
+    // change (especially speed/evasion caps). Keep each effect's best option.
+    const effects=new Map();
+    if(Number.isFinite(bound))for(const {gear} of ranked){
+      if(!gear)continue;
+      const kind=performanceByUid.get(gear.uid).fixed.kind;
+      if(!effects.has(kind))effects.set(kind,gear);
+    }
+    const result=[...new Map([original[slot]??null,base[slot]??null,...picked.slice(0,bound).map(g=>g.gear),...effects.values()].map(g=>[keyUid(g),g])).values()];
     shortlistCache.set(cacheKey,result);return result;
   };
   // Armor and accessories can change which hand pair fits and scores best.

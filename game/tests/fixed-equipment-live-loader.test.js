@@ -12,7 +12,7 @@ test('fixed catalog opt-in is distinct from public generation, and legacy loot r
   assert.equal(publicData.previewFixedEquipmentDrops,undefined);
   const staging=await loadLiveData({includeFixedEquipmentCatalog:true});
   assert.notStrictEqual(staging,publicData);
-  assert.equal(staging.fixedEquipmentCatalog.size,1401);
+  assert.equal(staging.fixedEquipmentCatalog.size,1457);
   assert.deepEqual([...staging.equipment.keys()],[...publicData.equipment.keys()]);
   for(let star=1;star<=12;star++){
     const draws=staging.previewFixedEquipmentDrops({star,role:"boss"},seededRng(star));

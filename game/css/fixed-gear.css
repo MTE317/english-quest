@@ -149,3 +149,7 @@ html:has(.fg-dialog[open]) { overflow:hidden; }
 .ms-material-row small { color:var(--muted); }
 .ms-owned-row .small { margin:4px 0; }
 .ms-quote h5 { margin:8px 0 4px; }
+
+.equipment-focus { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr)); margin-block:.65rem; }
+.equipment-focus > strong, .equipment-focus > small { grid-column:1/-1; }
+.equipment-focus > select { min-width:0; width:100%; }

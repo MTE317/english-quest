@@ -17,19 +17,20 @@ export function fixedVictoryRole(defeatedRoles) {
 export function fixedDropSite(star,siteId,category=null) {
   validateEquipmentStar(star);
   if(typeof siteId!=='string'||!siteId||category!==null&&!Object.hasOwn(FIXED_DROP_CATEGORIES,category))throw Error('固定装備の地点が不正です。');
-  return {star,siteId,category,revision:2};
+  return {star,siteId,category,revision:3};
 }
 export function fixedDropOptionsForRun(run,siteId,star,role) {
   const p=run?.fixedEquipmentDropSite;
   if(!fixedEquipmentRun(run)||p?.siteId!==siteId||p.star!==star)throw Error('固定装備の遠征スナップショットが不正です。');
   fixedDropSite(star,siteId,p.category);
-  return {star,role,previous:p.revision==null,siteCategory:p.category};
+  return {star,role,previous:p.revision==null,siteCategory:p.category,
+    oldPool:p.revision!==3,focus:p.revision===3?p.focus??null:null};
 }
 // Preserve the existing rare-equipment encounter's three extra items. A4 did
 // not finalize this special reward; staged conservative choice = boss quality,
 // same-star generic pool, no site, focus, quantity or quality boost.
-export function rollFixedRareEquipment(catalog,star,rng) {
-  const models=fixedDropDistribution(catalog,star), weights=FIXED_ROLE_QUALITY.boss;
+export function rollFixedRareEquipment(catalog,star,rng,oldPool=false) {
+  const models=fixedDropDistribution(catalog,star,star,{oldPool}), weights=FIXED_ROLE_QUALITY.boss;
   const pick=(rows,weight)=>{
     let draw=rng();
     if(!Number.isFinite(draw)||draw<0||draw>=1)throw Error('装備抽選乱数が不正です。');
@@ -41,7 +42,7 @@ export function rollFixedRareEquipment(catalog,star,rng) {
 export function fixedVictoryEquipmentDescriptors(catalog,run,siteId,star,role,rng,{rareEquipment=false}={}) {
   const options=fixedDropOptionsForRun(run,siteId,star,role);
   return [...(role===null?[]:rollFixedEquipmentDrops(catalog,options,rng)),
-    ...(rareEquipment?rollFixedRareEquipment(catalog,star,rng):[])];
+    ...(rareEquipment?rollFixedRareEquipment(catalog,star,rng,options.oldPool):[])];
 }
 export function assertFixedParty(data,game,run=null) {
   if(!fixedEquipmentRun(game))throw Error('固定装備専用の新規セーブが必要です。');

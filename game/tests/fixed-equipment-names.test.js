@@ -1,3 +1,4 @@
+import {focusSubtype} from '../js/fixed-equipment-focus.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,16 +15,13 @@ const ledger=json('../../docs/design/equipment-naming-20261229/catalog.json');
 const oldNames=new Map(ledger.models.map(x=>[x.id,x.oldName]));
 const oldPacks=packs.map(p=>({...p,models:p.models.map(m=>({...m,name:oldNames.get(m.id)??m.name}))}));
 const current=buildFixedEquipmentCatalog(packs), previous=buildFixedEquipmentCatalog(oldPacks);
-// Exact JSON serialization after omitting the sole mutable display field,
-// measured before the rename, at ebc22e1651359cae207cc56cd7292a8fb79c4072.
-// A subsequent *intentional* equipment stat redesign must explicitly replace
-// this snapshot, never weaken the name-only migration check silently.
+// STEP7 intentionally changes defensive stats. Pin every model except its display name.
 const originalNonNameHash={
-  weapon:'a7b3b971f1af3fb25f5aca931970d40581f4ebdfbcb1a0540aededddfe622241',
-  armor:'869134a2aa9bc056763a65f79e4467fa6c1b8f325b5af5e231a7bba4e456aa94',
-  shield:'b51cb6c021060a3555023637e49bd32cba51547a919c5709e4a5f019a1f78379',
-  cloak:'61b15824c41f191d35fc4a8e35982c421bfe30d5e55d39e3c34a90f4837ed728',
-  accessory:'4c9d09e2e4262049316faaf176c38df997d650aecdc0038a70107213edbd0288',
+  weapon:'08880f8c6ba28442b97606a8f7e2c596b11cf77388213c0ed4fc3e3d270615be',
+  armor:'e6ca4e58d3598d84e678b38054b5e3014be6aabab1e8e253738a5064dd1c0b81',
+  shield:'e3e0d0767d6572fd3e7883587104b02a090403d928a01640cd32f0302fd78442',
+  cloak:'10d019d178916c580c87a01fbc485c260c627209e9d59b71e102fcd6e36baf9b',
+  accessory:'6fbccafd1f43ef5173fc1e14eb2db34400545b9a1a57441bea45a881467b0f44',
 };
 const stripName=({name:_,...rest})=>rest;
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -32,9 +30,9 @@ test('rename every fixed equipment model without changing any non-name field or 
   assert.equal(ledger.models.length,844);
   assert.equal(oldNames.size,844);
   assert.deepEqual(Object.keys(names.names).sort(),current.models.map(x=>x.id).sort());
-  assert.equal(new Set(Object.values(names.names).map(v=>v.normalize('NFKC').toLocaleLowerCase('ja'))).size,1401);
+  assert.equal(new Set(Object.values(names.names).map(v=>v.normalize('NFKC').toLocaleLowerCase('ja'))).size,1457);
   for(const pack of packs){
-    assert.equal(hash({...pack,models:pack.models.filter(m=>oldNames.has(m.id)).map(stripName)}),originalNonNameHash[pack.category],pack.category);
+    assert.equal(hash({...pack,models:pack.models.map(stripName)}),originalNonNameHash[pack.category],pack.category);
   }
   const game={nextUid:1},data={balance:json('../../data/balance.json')};
   for(const model of current.models){
@@ -62,9 +60,9 @@ test('name-only revision preserves drop distributions, legal focus, and same-see
     const unique=new Map();
     for(const m of current.atStar(star)){
       unique.set('category:'+m.category,{mode:'category',category:m.category});
-      if(m.category==='cloak')continue;
-      unique.set(`precise:${m.category}:${m.subtype}`,{mode:'precise',category:m.category,subtype:m.subtype});
-      if(m.category==='armor')unique.set(`precise:armor:${m.subtype}:${m.slot}`,{mode:'precise',category:m.category,subtype:m.subtype,slot:m.slot});
+      const subtype=focusSubtype(m);
+      unique.set(`precise:${m.category}:${subtype}`,{mode:'precise',category:m.category,subtype});
+      if(m.category==='armor')unique.set(`precise:armor:${m.subtype}:${m.slot}`,{mode:'precise',category:m.category,subtype,slot:m.slot});
     }
     focuses.push(...unique.values());
     for(const siteCategory of categories){

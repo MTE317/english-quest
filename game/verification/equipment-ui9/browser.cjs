@@ -52,7 +52,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8779';
       assert.ok(await list.locator('.shop-slot').count()>0);
       await page.getByLabel('検証レベル').selectOption('110');
       await page.getByLabel('比較する枠').selectOption('cloak');
-      assert.match(await list.innerText(),/全516件/);
+      assert.match(await list.innerText(),/全564件/);
       await overflow();
       const untouched=await page.evaluate(()=>({
         save:localStorage['englishQuest.save.v5'],learning:localStorage['englishQuest.learning.v2'],

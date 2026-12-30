@@ -1,3 +1,4 @@
+import { FOCUS_LABELS,focusSubtype } from '../fixed-equipment-focus.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { armorIcon } from './equipment-icons.js?v=material-detail-1';
 import { weaponIcon } from './weapon-icons.js?v=material-detail-1';
@@ -23,6 +24,7 @@ export function fixedGearIcon(g) {
 
 function gearType(g) {
   if (g.slot === 'weapon') return [g.typeLabel, fixedHandsLabel(g), g.fixed.dual_eligible && '二刀流対応'].filter(Boolean).join('・');
+  if(g.category==='cloak'||g.category==='accessory')return [g.typeLabel,FOCUS_LABELS[focusSubtype(g)]].filter(Boolean).join('・');
   return g.category === 'armor' ? g.typeLabel + '・' + g.slotLabel : g.typeLabel;
 }
 

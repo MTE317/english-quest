@@ -21,10 +21,10 @@ const sum=(a,fn=x=>x)=>a.reduce((s,x)=>s+fn(x),0);
 const item=(id,q)=>({equipmentSchema:FIXED_EQUIPMENT_SCHEMA,id,quality:q});
 const near=(a,b,eps)=>assert.ok(Math.abs(a-b)<=eps,`${a} outside ${b} ± ${eps}`);
 
-test('all 1401 models, 179 series and 5604 qualities resolve the projected integers without legacy scaling',()=>{
-  assert.equal(catalog.size,1401);
-  assert.equal(new Set(catalog.models.map(m=>m.series)).size,179);
-  assert.equal(catalog.atStar(12).length,179);
+test('all 1457 models, 188 series and 5828 qualities resolve the projected integers without legacy scaling',()=>{
+  assert.equal(catalog.size,1457);
+  assert.equal(new Set(catalog.models.map(m=>m.series)).size,188);
+  assert.equal(catalog.atStar(12).length,188);
   for(const [cat,count] of Object.entries(FIXED_EQUIPMENT_COUNTS)) assert.equal(catalog.models.filter(m=>m.category===cat).length,count);
   let count=0;
   for(const m of catalog.models) for(let q=0;q<=3;q++){
@@ -39,7 +39,7 @@ test('all 1401 models, 179 series and 5604 qualities resolve the projected integ
     assert.equal(fixedEquipmentName(catalog,gear),m.name+(q?` +${q}`:''));
     count++;
   }
-  assert.equal(count,5604);
+  assert.equal(count,5828);
 });
 
 test('★12 reaches every series and +3 never exceeds later real same-series +0',()=>{
@@ -105,7 +105,7 @@ test('B keeps base distributions and upgrades the three paid controls',()=>{
   for(const [actual,key] of [[FIXED_DROP_CATEGORIES,'base_category_weight'],[FIXED_SITE_MULTIPLIERS,'siteMultiplier'],
     [FIXED_CATEGORY_MULTIPLIERS,'categoryMultiplier'],[FIXED_ROLE_QUALITY,'base_quality']])
     assert.deepEqual(actual,a4[key]);
-  assert.deepEqual(FIXED_PRECISE_MULTIPLIERS,{weapon:20,armor:9,shield:12,accessory:12});
+  assert.deepEqual(FIXED_PRECISE_MULTIPLIERS,{weapon:20,armor:9,shield:12,cloak:12,accessory:12});
   assert.deepEqual(FIXED_QUALITY_MULTIPLIERS,[1,1,2,3]);
   assert.equal(FIXED_QUANTITY_EXTRA_CHANCE,.40);
   assert.equal(FIXED_ARMOR_PART_MULTIPLIER,15);
@@ -118,7 +118,7 @@ test('every star: normal distribution sums to one, categories exact, subtype gro
     for(const [cat,v] of Object.entries(FIXED_DROP_CATEGORIES)){
       const list=rows.filter(r=>catalog.get(r.id).category===cat);close(sum(list,r=>r.probability),v/100);
       const groups=new Map();
-      for(const r of list){const m=catalog.get(r.id);const group=cat==='armor'?m.subtype+':'+m.slot:m.subtype;
+      for(const r of list){const m=catalog.get(r.id);const group=cat==='armor'?m.subtype+':'+m.slot:cat==='accessory'?'all':m.subtype;
         if(!groups.has(group))groups.set(group,[]);groups.get(group).push(r.probability);}
       for(const weights of groups.values()){close(sum(weights),v/100/groups.size);
         for(const w of weights)close(w,weights[0]);}
@@ -200,6 +200,37 @@ test('browser catalog loader rejects partial fetch and retries; default load exp
     await assert.rejects(loadFixedEquipmentCatalog(),/404/);
     fail=false;fetched=[];
     const [a,b]=await Promise.all([loadFixedEquipmentCatalog(),loadFixedEquipmentCatalog()]);
-    assert.strictEqual(a,b);assert.equal(a.size,1401);assert.equal(fetched.length,5);
+    assert.strictEqual(a,b);assert.equal(a.size,1457);assert.equal(fetched.length,5);
   }finally{globalThis.fetch=old;}
+});
+
+test('STEP7: all 640 defense items have a reachable precise target at the designed weight',()=>{
+  const cape={cloak_fast:'mobility',cloak_dodge:'mobility',cloak_balanced:'mobility',
+    cloak_single:'single',cloak_null:'single',cloak_multi:'multi',cloak_status:'status'};
+  const counts={armor:0,shield:0,cloak:0,accessory:0};
+  let oldCount=0;
+  for(let star=1;star<=12;star++){
+    const base=fixedDropDistribution(catalog,star);
+    oldCount+=fixedDropDistribution(catalog,star,star,{oldPool:true}).length;
+    const groups=new Map();
+    for(const r of base){
+      const m=catalog.get(r.id),category=m.category;
+      if(category==='weapon')continue;
+      counts[category]++;
+      const subtype=category==='cloak'?cape[m.fixed.kind]:category==='accessory'?m.fixed.kind:m.subtype;
+      assert.ok(subtype,m.id);
+      const key=JSON.stringify({mode:'precise',category,subtype,...(category==='armor'?{slot:m.slot}:{})});
+      if(!groups.has(key))groups.set(key,new Set());
+      groups.get(key).add(m.id);
+    }
+    for(const [key,targets] of groups){
+      const focus=JSON.parse(key);
+      const mult=focus.slot?15:12;
+      const denominator=1+(mult-1)*sum(base.filter(r=>targets.has(r.id)),r=>r.probability);
+      const result=new Map(fixedDropDistribution(catalog,star,star,{focus}).map(r=>[r.id,r.probability]));
+      for(const r of base)close(result.get(r.id),r.probability*(targets.has(r.id)?mult:1)/denominator);
+    }
+  }
+  assert.deepEqual(counts,{armor:200,shield:60,cloak:141,accessory:239});
+  assert.equal(oldCount,1401);
 });
