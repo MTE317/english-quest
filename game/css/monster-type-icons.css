@@ -1,0 +1,17 @@
+.catalog-monster-title, .catalog-monster-title .catalog-types {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.catalog-monster-title { flex-wrap: wrap; gap: 6px; overflow-wrap: anywhere; }
+.catalog-monster-title .catalog-types { flex: none; }
+.catalog-monster-title .catalog-type {
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: url('../art/items/monster-types.png') no-repeat;
+  background-size: 600% 300%;
+  image-rendering: pixelated;
+}
+.enemy-detail-header .catalog-monster-title { justify-content: center; }
