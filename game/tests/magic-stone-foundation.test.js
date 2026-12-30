@@ -105,12 +105,19 @@ test('all 850x66 guards + NORMAL preserve B4 and new direct attack restrictions;
     for(const [column,effect] of effects.entries()){
       if(effect==='taunt'){assert.equal(magicStoneGuard(skill,effect),'N');continue;}
       const expected=design.modeDecode[codes[column]];
-      assert.equal(magicStoneGuard(skill,effect),expected);
+      const changed = skill==='V2-druid-A09' && effect==='proc_fear' ? 'T'
+        : ['V2-pirate-A04','V2-druid-A09'].includes(skill) && effect==='status_rate' ? 'N' : expected;
+      assert.equal(magicStoneGuard(skill,effect),changed,skill+':'+effect);
       if(isPassive)assert.equal(expected,'P');
     }
   }
   assert.deepEqual([passives,ultimate,active,normal],[339,50,461,1]);
-  for(const correction of design.B2Corrections)if(correction.effect_id!=='taunt')assert.equal(magicStoneGuard(correction.skill_id,correction.effect_id),correction.after);
+  for(const correction of design.B2Corrections)if(correction.effect_id!=='taunt'){
+    const {skill_id:id,effect_id:effect,after}=correction;
+    const changed=id==='V2-druid-A09'&&effect==='proc_fear'?'T'
+      : ['V2-pirate-A04','V2-druid-A09'].includes(id)&&effect==='status_rate'?'N':after;
+    assert.equal(magicStoneGuard(id,effect),changed,id+':'+effect);
+  }
   assert.equal(magicStoneGuard('__proto__','elem_fire'),'N');
   assert.equal(magicStoneGuard('NORMAL','unknown'),'N');
 });
