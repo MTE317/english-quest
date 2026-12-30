@@ -9,11 +9,22 @@ import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-prev
 // Do not present discovered locations as historical encounters.
 export function catalogSites(data, game, monster, dungeonId) {
   const recorded=game.catalog?.encounterSites?.[monster.id] ?? {};
+  const hasHistory=Object.keys(recorded).length>0;
   const discovered=new Set([...(game.worldJourney?.seen??[]),...(game.worldJourney?.visited??[])]);
-  return (data.worldRoutes?.nodes??[]).filter(n=>!n.pending &&
-    (n.habitat??[]).some(h=>h.id===monster.id) &&
-    (dungeonId ? n.id===dungeonId : Object.hasOwn(recorded,n.id) ||
-      (!Object.keys(recorded).length && (discovered.has(n.key)||game.cleared?.[n.id]>0))))
+  return matchingSites(data,monster,recorded,n=>dungeonId ? n.id===dungeonId :
+    Object.hasOwn(recorded,n.id)||(!hasHistory&&(discovered.has(n.key)||game.cleared?.[n.id]>0)));
+}
+
+// 素材の候補には遭遇地点に加えて発見済みの地点も含める。購入・討伐条件は表示側で判定する。
+export function knownHabitatSites(data,game,monster) {
+  const recorded=game.catalog?.encounterSites?.[monster.id] ?? {};
+  const seen=new Set(game.worldJourney?.seen??[]);
+  return matchingSites(data,monster,recorded,n=>Object.hasOwn(recorded,n.id)||seen.has(n.key));
+}
+
+function matchingSites(data,monster,recorded,include) {
+  return (data.worldRoutes?.nodes??[]).filter(n=>!n.pending && include(n) &&
+    (n.habitat??[]).some(h=>h.id===monster.id))
     .map(n=>({id:n.id,name:data.dungeons.get(n.id)?.name??n.name??n.id,
       star:data.dungeons.get(n.id)?.rank??n.rank, observed:Object.hasOwn(recorded,n.id),
       floors:recorded[n.id]??[]}))

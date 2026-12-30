@@ -473,13 +473,17 @@ export class GameSession {
     const { run } = this.state;
     const town = clone(run.snapshot);
     Object.assign(town,learningCarry(game));
-    if (game.catalog) town.catalog = {
-      ...town.catalog,
-      monsters: game.catalog.monsters ?? [], affinities: game.catalog.affinities ?? {},
-      defeats: game.catalog.defeats ?? {}, sightings: game.catalog.sightings ?? {},
-      ...(game.catalog.observedActions ? { observedActions: clone(game.catalog.observedActions) } : {}),
-      ...(game.catalog.recipeProgress ? { recipeProgress: clone(game.catalog.recipeProgress) } : {}),
-    };
+    if (game.catalog) {
+      // 遭遇・討伐の記録は残す。装備の入手履歴は出発前のままにする。
+      town.catalog = {
+        ...town.catalog,
+        monsters: clone(game.catalog.monsters ?? []), affinities: clone(game.catalog.affinities ?? {}),
+        defeats: clone(game.catalog.defeats ?? {}), sightings: clone(game.catalog.sightings ?? {}),
+      };
+      for (const key of ['encounterSites', 'rareEncounters', 'rareEscapes', 'observedActions', 'recipeProgress']) {
+        if (game.catalog[key] != null) town.catalog[key] = clone(game.catalog[key]);
+      }
+    }
     fn?.(town);
     this.#settleDefeat(town, this.state.lastWipe);
   }
