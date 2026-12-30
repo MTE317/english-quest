@@ -150,6 +150,8 @@ export class SaveStore {
   // 現行形式の書込みに旧世代の判定や移行控えは不要。
   write(data) {
     if(data.version!==SAVE_VERSION||!this.isCurrent()||this.lastVersion>SAVE_VERSION) return false;
+    try { this.validateProgress?.(data.game, data.run); }
+    catch (error) { reportStorageError('progress-save', error); return false; }
     try { assertMagicStoneSave(data); }
     catch(error) { reportStorageError('magic-stone-save',error); return false; }
     const raw=serializeSave(data);
@@ -206,6 +208,7 @@ export class GameSession {
   }
 
   load() {
+    this.store.validateProgress = null;
     const r = this.store.read();
     this.loadStatus = r.status;
     this.loadError = r.error ?? null;
@@ -507,7 +510,11 @@ export class GameSession {
 
   /** 閉じるとき・裏に回ったときにも保存する */
   installAutoSave(target = globalThis) {
-    const handler = () => { this.save(); };
+    const handler = () => {
+      // 公開版はマスター取得中の離脱で未検査の正本を書き戻さない。
+      if (this.game?.fixedEquipmentSchema && !this.store.validateProgress) return;
+      this.save();
+    };
     const onVisibility = () => { if (target.document?.visibilityState === 'hidden') handler(); };
     target.addEventListener?.('pagehide', handler);
     target.document?.addEventListener?.('visibilitychange', onVisibility);

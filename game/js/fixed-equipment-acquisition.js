@@ -1,5 +1,7 @@
 import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar, isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { FIXED_DROP_CATEGORIES, FIXED_ROLE_QUALITY, fixedDropDistribution, rollFixedEquipmentDrops } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
+import { matchesDropFocus } from './fixed-equipment-focus.js';
+import { dungeonProfileV4 } from './affix-design-v4.js';
 
 export const fixedEquipmentRun = state => state?.fixedEquipmentSchema===FIXED_EQUIPMENT_SCHEMA;
 // Retired equipment-specific materials cannot enter a new fixed save.
@@ -16,8 +18,23 @@ export function fixedVictoryRole(defeatedRoles) {
 }
 export function fixedDropSite(star,siteId,category=null) {
   validateEquipmentStar(star);
-  if(typeof siteId!=='string'||!siteId||category!==null&&!Object.hasOwn(FIXED_DROP_CATEGORIES,category))throw Error('固定装備の地点が不正です。');
+  if(typeof siteId!=='string'||!siteId||category!==null&&(typeof category!=='string'||!Object.hasOwn(FIXED_DROP_CATEGORIES,category)))throw Error('固定装備の地点が不正です。');
   return {star,siteId,category,revision:3};
+}
+// 出発時と復元時で、地点を移ると絞り込みの対象がなくなる場合も同じ扱いにする。
+export function fixedSiteForNode(catalog, star, siteId, focus) {
+  const site = fixedDropSite(star, siteId, dungeonProfileV4(siteId)?.category ?? null);
+  if (focus && catalog.atStar(star).some(row => matchesDropFocus(row, focus))) site.focus = focus;
+  return site;
+}
+
+const validRng = value => Number.isSafeInteger(value) && value >= 0 && value <= 0xffffffff;
+export function assertFixedRewardRng(run) {
+  if (!validRng(run.rng)) throw Error('遠征の乱数状態が不正です。');
+  if (!validRng(run.fixedEquipmentRng)) throw Error('固定装備の乱数状態が不正です。');
+  // 抽選世代3は出発時に必ず魔石素材の専用乱数を持つ。導入前の遠征だけ従来の補完を許す。
+  if (run.magicStoneRewardRng === undefined && run.fixedEquipmentDropSite?.revision !== 3) return;
+  if (!validRng(run.magicStoneRewardRng)) throw Error('魔石素材の乱数状態が不正です。');
 }
 export function fixedDropOptionsForRun(run,siteId,star,role) {
   const p=run?.fixedEquipmentDropSite;
@@ -52,7 +69,10 @@ export function assertFixedParty(data,game,run=null) {
   if(run&&!fixedEquipmentRun(run))throw Error('新旧遠征の混在はできません。');
   for(const stock of [game.storage?.materials,run?.backpack?.materials].filter(Boolean))
     if(Object.keys(stock).some(retiredFixedEquipmentMaterial))throw Error('廃止済みの装備素材が混在しています。');
-  const gear=[...game.party.flatMap(m=>Object.values(m.equip??{})),...(game.storage?.gear??[]),...(run?.backpack?.gear??[])].filter(Boolean);
+  // 装備中の空き枠だけを除く。所持品・遠征袋の空要素は破損として扱う。
+  const equipped = game.party.flatMap(m => Object.values(m.equip ?? {})).filter(g => g != null);
+  const gear = [...equipped, ...(game.storage?.gear ?? []), ...(run?.backpack?.gear ?? [])];
   if(gear.some(g=>!isFixedEquipmentGear(g)||!data.fixedEquipmentCatalog.get(g.id)||!Number.isInteger(g.quality)||g.quality<0||g.quality>3))
     throw Error('新旧装備の混在または不正な品質です。');
+  return gear;
 }

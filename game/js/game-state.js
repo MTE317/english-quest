@@ -1,5 +1,6 @@
 import { priorMagicMaterialId } from './magic-stone-retired-materials.js';
 import { fixedEquipmentRun, assertFixedParty } from './fixed-equipment-acquisition.js';
+import { assertPublicProgress } from './public-progress.js';
 import { issueFixedStartingEquipment } from './fixed-equipment-starter.js';
 import { materialCleanupActive } from "./material-cleanup.js";
 import { emptyMagicStoneState, returnRetiredLures } from './magic-stone-state.js';
@@ -156,19 +157,12 @@ function assertCurrentBattleRules(game, run) {
 function assertGameProgress(data, game, run) {
   if (data.fixedEquipmentPublicRelease && !fixedEquipmentRun(game))
     throw Error('新しい装備・魔石の仕様に対応していません。セーブ管理からゲーム進行を初期化してください（学習記録は保持されます）。');
-  if(fixedEquipmentRun(game)){
-    assertFixedParty(data,game,run);if(run?.snapshot)assertFixedParty(data,run.snapshot);
-    if(data.fixedEquipmentPublicRelease) {
-      for(const state of [game,run?.snapshot].filter(Boolean)){
-        if(!state.magicStoneV1||!Number.isSafeInteger(state.nextUid)||state.nextUid<1)throw Error('新装備・魔石の保存形式が不正です。');
-        const gear=[...state.party.flatMap(m=>Object.values(m.equip??{})),...(state.storage?.gear??[]),...(state===game?run?.backpack?.gear??[]:[])].filter(Boolean);
-        if(gear.some(g=>!Number.isSafeInteger(g.uid)||g.uid<1||g.uid>=state.nextUid||['enh','rarity','affixes','innateAffixes'].some(key=>Object.hasOwn(g,key)))||new Set(gear.map(g=>g.uid)).size!==gear.length)throw Error('新装備の識別子または旧装備の保存項目が不正です。');
-        for(const stock of [state.storage?.materials,...(state===game?[run?.backpack?.materials]:[])].filter(Boolean))
-          if(Object.entries(stock).some(([id,n])=>(!data.materials.has(id)&&!priorMagicMaterialId(id))||!Number.isSafeInteger(n)||n<0))throw Error('新素材の保存情報が不正です。');
-      }
-    }
-  }
-  else if(fixedEquipmentRun(run))throw Error('新旧遠征の混在はできません。');
+  if (data.fixedEquipmentPublicRelease) {
+    assertPublicProgress(data, game, run);
+  } else if (fixedEquipmentRun(game)) {
+    assertFixedParty(data, game, run);
+    if (run?.snapshot) assertFixedParty(data, run.snapshot);
+  } else if (fixedEquipmentRun(run)) throw Error('新旧遠征の混在はできません。');
   assertCurrentWorldProgress(data, game, run);
   if (data.currentSkillCatalogOnly) {
     // v5の現行セーブを維持する。刷新前の進行を旧技能なしで変換・補償はしない。
@@ -448,6 +442,9 @@ export function normalizeSessionGame(data, session) {
     catch (error) {
       session.blockProgressSave(error);
       throw error;
+    }
+    if (data.fixedEquipmentPublicRelease) {
+      session.store.validateProgress = (game, run) => assertPublicProgress(data, game, run);
     }
   }
   if (!session.run && session.game && !session.readOnly && ((data.balance.equipment_weight?.enabled === true

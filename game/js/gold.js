@@ -2,6 +2,17 @@
 export const goldScale = data => data.balance.gold_economy?.scale ?? 1;
 export const goldVersion = data => data.balance.gold_economy?.version ?? 0;
 
+export function assertItemCounts(items) {
+  if (!items || typeof items !== 'object' || Array.isArray(items)
+      || Object.values(items).some(n => !Number.isSafeInteger(n) || n < 0))
+    throw Error('道具の所持数が不正です。');
+}
+
+export function assertShopBalances(game) {
+  if (!Number.isSafeInteger(game.gold) || game.gold < 0) throw Error('所持金が不正です。');
+  assertItemCounts(game.items);
+}
+
 // 装備経済は既に表示Gで管理。旧10倍換算や通常の丸めを重ねない。
 export const roundEquipmentGold = amount => Math.max(5, Math.round(amount / 5) * 5);
 

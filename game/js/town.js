@@ -1,7 +1,7 @@
 import { isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedGearSaleRaw, validateGearEconomyGeneration } from './fixed-equipment-economy.js';
 import { affixV4Active } from './affix-design-v4.js';
-import { roundGold, roundEquipmentGold } from './gold.js?v=skill-growth-2';
+import { roundGold, roundEquipmentGold, assertShopBalances } from './gold.js?v=skill-growth-2';
 // 町の基本：暦・各施設・取引。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
@@ -42,10 +42,12 @@ export function buyItem(data, game, itemId, count = 1) {
   if(!Number.isSafeInteger(count)||count<1)throw Error('購入数が不正です');
   const e = itemShopStock(data, game).find((x) => x.item.id === itemId);
   if (!e) throw new Error('売っていない');
+  assertShopBalances(game);
   const room = Math.min(count, Math.floor(game.gold / e.price));
   if (room <= 0) throw new Error('お金が足りない');
-  const left = unlimitedShopItem(data,itemId) ? 0 : addItem(game, itemId, room);
-  if(unlimitedShopItem(data,itemId)){
+  const unlimited = unlimitedShopItem(data, itemId);
+  const left = unlimited ? 0 : addItem(game, itemId, room);
+  if (unlimited) {
     const total=(game.items[itemId]??0)+room;
     if(!Number.isSafeInteger(total))throw Error('所持数が不正です');
     game.items[itemId]=total;

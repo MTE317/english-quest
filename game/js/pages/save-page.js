@@ -52,7 +52,8 @@ function draw() {
   }
 
   if (progressError) {
-    parts.push(el('p', {class:'error'}, progressError));
+    parts.push(el('p', {class:'error', role:'alert'}, progressError),
+      el('p', {class:'small'}, '進行を再開できないため、元のセーブを保持しています。別の画面で保存した場合は、読み込み直してください。'));
   } else if (!session.inDungeon) {
     parts.push(el('a', { class: 'btn primary', href: 'index.html' }, '町へ'));
   } else if (!canResumePublicRun(session.run)) {

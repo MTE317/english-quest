@@ -1,8 +1,6 @@
-import { matchesDropFocus } from './fixed-equipment-focus.js';
 import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js';
 import { validateFocus } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
-import { fixedEquipmentRun, assertFixedParty, fixedDropSite } from './fixed-equipment-acquisition.js';
-import { dungeonProfileV4 } from './affix-design-v4.js';
+import { fixedEquipmentRun, assertFixedParty, fixedSiteForNode, assertFixedRewardRng } from './fixed-equipment-acquisition.js';
 import { materialAActive, jewelMultiplier, rollClearMaterialA, validFirstMaterialChoice } from './material-economy-a.js';
 import { materialCleanupActive } from "./material-cleanup.js";
 import { stoneV3Active, rollClearStones, STONE_V3 } from './adventure-stones-v3.js';
@@ -179,11 +177,8 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   if(materialAActive(data))run.jewelDropMultiplier=jewelMultiplier(data,game,node.rank);
   if(fixedEquipmentRun(run)){
     const previous=run.fixedEquipmentDropSite;
-    const site=fixedDropSite(node.rank,node.id,dungeonProfileV4(node.id)?.category??null);
+    const site=fixedSiteForNode(data.fixedEquipmentCatalog,node.rank,node.id,run.equipmentFocus);
     if(previous)site.revision=previous.revision;
-    if(run.equipmentFocus&&data.fixedEquipmentCatalog.atStar(node.rank).some(row=>matchesDropFocus(row,run.equipmentFocus))){
-      site.focus=run.equipmentFocus;
-    }
     run.fixedEquipmentDropSite=site;
   }
   run.dungeonId = node.id;
@@ -983,11 +978,10 @@ export function afterBattle(data, session, updateTown) {
       const partyDropBonus = !materialCleanupActive(data)&&!run.training && run.worldVersion === 2 ? explorationBonus(g) : 0;
       const dropBonus = materialCleanupActive(data)?0:partyDropBonus + Math.max(0, ...survivors.map((m) => (memberMods(data, m).drop ?? 0) + (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'DROP'):equipmentRate(data,m,'DROP'))));
       const goldBonus = Math.max(0, ...survivors.map((m) => memberMods(data, m).gold ?? 0));
-      if(fixedEquipmentRun(run)&&(!Number.isSafeInteger(run.fixedEquipmentRng)||run.fixedEquipmentRng<0||run.fixedEquipmentRng>0xffffffff))throw Error('固定装備の乱数状態が不正です。');
+      if (fixedEquipmentRun(run)) assertFixedRewardRng(run);
       // Resume older fixed saves deterministically without consuming their encounter stream.
       if(fixedEquipmentRun(run)&&run.magicStoneRewardRng===undefined)
         run.magicStoneRewardRng=Math.imul((run.rng>>>0)^0x715cb9e3,0x9e3779b1)>>>0;
-      if(fixedEquipmentRun(run)&&(!Number.isSafeInteger(run.magicStoneRewardRng)||run.magicStoneRewardRng<0||run.magicStoneRewardRng>0xffffffff))throw Error('魔石素材の乱数状態が不正です。');
       const magicRng=fixedEquipmentRun(run)?seededRng(run,'magicStoneRewardRng'):undefined;
       loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run, ...(fixedEquipmentRun(run)?{equipmentRng:seededRng(run,'fixedEquipmentRng'),magicRng}:{} ) });
       const star=data.dungeons.get(run.dungeonId).rank;
