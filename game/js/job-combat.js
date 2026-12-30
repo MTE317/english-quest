@@ -880,14 +880,19 @@ function expireBlessing(data, game, b, target, effect) {
   grantMasterEffect(b,target,'paladin_P03',{values:{cut:bonus.cut},remaining:bonus.turns,source:effect.source});
 }
 /** 敵1行動の全対象・全打撃後に反応させるため、破壊記録だけを残す。 */
-export function absorbMasterShields(b, target, damage, source, notify) {
+export function absorbMasterShields(b, target, damage, source, notify, analyzed = false) {
   const shields=Object.entries(b.allies[target].masterEffects??{}).filter(([,effect])=>effect.shield>0)
     .sort(([ak,a],[bk,c])=>a.remaining-c.remaining || (a.createdClock??a.grantedClock)-(c.createdClock??c.grantedClock)||ak.localeCompare(bk));
   for (const [key,effect] of shields) {
-    const absorbed=Math.min(absorbScopedShield(effect,source,damage),effect.shield);
+    // 遺物の障壁は分析済みの敵に対してのみ強化。吸収可能量を整数にし、
+    // 部分吸収時は元の単位で消費してから丸め、未消費分の二重丸めを避ける。
+    const scale=effect.f2Analyzed && analyzed ? 1.30 / .85 : 1;
+    const capacity=scale===1 ? effect.shield : Math.round(effect.shield*scale);
+    const absorbed=Math.min(absorbScopedShield(effect,source,damage),capacity);
     if(absorbed<=0)continue;
     spendShieldParts(effect,source,absorbed);
-    effect.shield-=absorbed; damage-=absorbed;
+    effect.shield=scale===1 ? effect.shield-absorbed : Math.round(effect.shield-absorbed/scale);
+    damage-=absorbed;
     notify(absorbed);
     if (effect.shield<=0) {
       delete b.allies[target].masterEffects[key];
