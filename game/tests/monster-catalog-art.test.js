@@ -74,8 +74,18 @@ test('発見済みの画像を一覧と詳細に表示し、未発見の画像�
   for (const m of sample) {
     const book = {monsters:[m.id], defeats:{[m.id]:1}};
     const all = descendants(monsterCatalogView(data, {catalog:book}, {}));
-    assert.deepEqual(types(all), [...m.types,...m.types], m.name);
+    assert.deepEqual(types(all), m.types, m.name);
+    const title = all.find(n=>n.className==='catalog-monster-title');
+    assert.equal(title.children[0].textContent, m.name);
+    assert.deepEqual(types(descendants(title.children[1])), m.types);
+    const site = data.worldRoutes.nodes.find(n=>n.habitat?.some(entry=>entry.id===m.id));
+    if (site) {
+      const [header] = monsterCatalogDetail(data, {catalog:book}, m, {showKind:false, dungeonId:site.id});
+      const heading = descendants(header).find(n=>n.tag==='h2');
+      assert.deepEqual(types(descendants(heading)), m.types);
+    }
     const button = all.find(n=>n.attrs['aria-pressed']==='true' && n.tag==='button');
+    assert.deepEqual(types(descendants(button)), []);
     for (const n of all.filter(n=>n.attrs['data-monster-type'])) {
       assert.ok(button.attrs['aria-label'].includes(n.attrs.title));
       positions.add(n.attrs.style);
