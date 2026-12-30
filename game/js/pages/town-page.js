@@ -1,7 +1,7 @@
-import { stoneWorkshop } from '../ui/stone-view.js?v=stone-grid-1';
+import { stoneWorkshop } from '../ui/stone-view.js?v=stone-art-1';
 import { fixedLootCatalogView } from '../ui/fixed-loot-view.js?v=magic-stone-b6-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedCatalogView, magicStoneCatalogView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-grid-1';
+import { fixedCatalogView, magicStoneCatalogView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-art-1';
 import { blockedSaveMessage } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';

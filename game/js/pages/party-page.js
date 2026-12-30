@@ -1,11 +1,11 @@
-import { stoneEquipment } from '../ui/stone-view.js?v=stone-grid-1';
+import { stoneEquipment } from '../ui/stone-view.js?v=stone-art-1';
 import { autoLoadoutControls } from '../ui/auto-loadout-controls.js?v=gear-only-1';
 import { recommendAutoLoadout } from '../auto-loadout.js?v=gear-only-1';
 import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommendation-transaction.js?v=gear-only-1';
 import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=ally-grades-1';
 import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed-gear-card.js?v=equipment-names-magic-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-grid-1';
+import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-art-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';

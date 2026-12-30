@@ -30,22 +30,19 @@
 .stone-owner,.stone-rank.high,.stone-overview h4,.stone-success a,.stone-costs strong { color:#ffda92; }
 .stone-ok { color:#80e1bf; }
 .stone-crystal {
-  display:inline-block; width:35px; height:39px; flex:none; position:relative;
-  clip-path:polygon(49% 0,78% 10%,100% 36%,85% 75%,48% 100%,14% 82%,0 43%,18% 15%);
-  background:conic-gradient(from 30deg,hsl(var(--h) 95% 76%),hsl(var(--h) 86% 38%) 17%,
-    hsl(var(--h) 96% 60%) 17% 30%,hsl(var(--h) 87% 31%) 30% 46%,hsl(var(--h) 90% 57%) 46% 63%,
-    hsl(var(--h) 91% 79%) 63% 80%,hsl(var(--h) 91% 47%) 80%);
+  display:inline-block; width:32px; height:32px; flex:none; vertical-align:middle;
+  background-image:url('../art/items/magic-stones.png');
+  background-repeat:no-repeat; background-size:1100% 600%;
 }
-.stone-crystal::before { content:""; position:absolute; inset:24%; background:linear-gradient(130deg,#fff9,transparent 45%),hsl(var(--h) 90% 53%); clip-path:polygon(32% 0,95% 10%,100% 66%,40% 100%,0 55%); }
-.stone-crystal::after { content:"✦"; position:absolute; color:white; font-size:16px; left:17%; top:10%; }
-.stone-slots .stone-crystal { width:26px; height:29px; }
+.stone-grid .stone-crystal { width:38px; height:38px; }
+.stone-slots .stone-crystal { width:28px; height:28px; }
 .stone-tile.unavailable .stone-crystal { filter:grayscale(.5) brightness(.72); }
 .stone-pager { justify-content:center; margin-top:10px; }
 .stone-ui .stone-pager select { width:auto; text-align:center; }
 .stone-ui .stone-pager button { font-size:1.25rem; padding:0 16px; line-height:1; }
 .stone-ui .stone-detail { border-color:#917247; }
 .stone-overview { scroll-margin:76px 0 90px; display:flex; align-items:center; gap:16px; padding:4px 3px 13px; border-bottom:1px solid #43546c; margin-bottom:12px; overflow-wrap:anywhere; font-size:.88rem; }
-.stone-overview .stone-crystal { width:53px; height:61px; }
+.stone-overview .stone-crystal { width:56px; height:56px; }
 .stone-overview h4 { font:bold 1.18rem/1.65 serif; }
 .stone-costs ul { list-style:none; padding:0; margin:4px 0 10px; }
 .stone-costs li { display:flex; align-items:center; gap:6px; padding:6px 0; border-bottom:1px solid #394960; font-size:.8rem; }

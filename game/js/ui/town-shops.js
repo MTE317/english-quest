@@ -1,5 +1,5 @@
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedDisposalView } from './new-equipment-view.js?v=stone-grid-1';
+import { fixedDisposalView } from './new-equipment-view.js?v=stone-art-1';
 import { usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=magic-stone-b6-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';

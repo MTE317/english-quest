@@ -73,6 +73,9 @@ test('遠征中・読み取り専用は所持品と装備中の閲覧だけを�
   for(const flags of [{inDungeon:true},{readOnly:true},{}]){
     for(const [i,state] of [[0,{}],[1,{slot:0}]]){
       const view=stoneEquipment(data,{game,...flags},game.party[i],state,()=>{});
+      const icons=view.all().filter(n=>n.className==='stone-crystal');
+      assert.ok(icons.length>=2);
+      assert.ok(icons.every(n=>n.attrs['data-stone-effect']==='phys_slash'));
       const action=view.all().find(n=>n.className==='stone-action');
       assert.ok(action);
       assert.equal('disabled' in action.attrs,!!(flags.inDungeon||flags.readOnly));
