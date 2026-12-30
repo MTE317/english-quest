@@ -348,7 +348,7 @@ export function enemyDisplayOrders(enemies) {
 // 希少種の区別は発光と図鑑に任せ、戦闘画面の頭上には逃走時だけ文字を出す。
 export function battleEnemyMark(enemy) {
   if (enemy.rare) return enemy.fled ? '逃走' : '';
-  return [enemy.boss ? '👑' : '', enemy.eliteId ? '◆' : ''].filter(Boolean).join(' ');
+  return enemy.eliteId ? '◆' : '';
 }
 
 export function upcomingBattleActors(data, game, battle) {
@@ -714,7 +714,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           el('span', { class: 'battle-skill-affinity', 'data-affinity': affinity }, affinityLabel)) : art,
         targetable ? null : el('span', { class: 'battle-inspect', 'aria-hidden': 'true' }, '図鑑'),
         el('span', { class: 'battle-unit-name' }, enemy.name),
-        mark ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.rare ? null : enemy.eliteId ? 'エリート（保存済みの戦闘）' : 'ボス' }, mark) : null,
+        mark ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.rare ? null : 'エリート（保存済みの戦闘）' }, mark) : null,
         visible.hp ? resource('HP', enemy.hp, enemy.maxHp, 'hp') : null,
         visible.mp && enemy.maxMp != null ? resource('MP', enemy.mp, enemy.maxMp, 'mp') : null,
         enemy.tactics ? el('span', { class: 'battle-intent' }, ENEMY_TACTIC_NAMES[enemy.tactics]) : null,
