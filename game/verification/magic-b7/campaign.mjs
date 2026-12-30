@@ -2,7 +2,7 @@
 // settlement, earned AP, purchased consumables and stock-only gear operations.
 // No level, gear, unlock or material injection. Policy is deterministic and
 // imperfect, not an optimal playthrough. Fixed starting party throughout.
-import {publicDepartureSelection,publicEquipmentFocus,campaignStopSatisfied,observedArenaGates} from './public-campaign-policy.mjs';
+import {publicDepartureSelection,publicEquipmentFocus,campaignStopSatisfied,observedArenaGates,bountyDecision} from './public-campaign-policy.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -82,8 +82,11 @@ const recoveryPolicy=p.nativeRecovery?'native':'threshold',routePrep=p.routePrep
 assert(['map20-main','first-regional-3','first-regional-12'].includes(stopTarget));
 const focusMode=process.env.FOCUS??(fixedRelease?'auto':'none');
 assert(['auto','none'].includes(focusMode)&&(!fixedRelease?focusMode==='none':true));
-const routeCap=stopTarget==='first-regional-3'?3:12;
-const config={...(adventure?{words:lex.words.length,publicCampaign:true}:{}),runnerSHA,routeCap,engineTrees,accuracy,seedTag,profile,effectMode,focusMode,stopTarget,maxQuestionsPerBattle,...(fixedRelease?{fixedRelease:true}:{})};
+const routeCap=Number(process.env.ROUTE_CAP??(stopTarget==='first-regional-3'?3:12));
+assert(Number.isInteger(routeCap)&&routeCap>=1&&routeCap<=12);
+const bountyPolicy=process.env.BOUNTY_POLICY??'all';
+assert(['all','skip','safe'].includes(bountyPolicy));
+const config={...(adventure?{words:lex.words.length,publicCampaign:true}:{}),runnerSHA,routeCap,engineTrees,accuracy,seedTag,profile,effectMode,focusMode,bountyPolicy,stopTarget,maxQuestionsPerBattle,...(fixedRelease?{fixedRelease:true}:{})};
 const learnClock=()=>Date.UTC(2026,0,1,3)+Math.floor(totals.questions/180)*86400000+(totals.questions%180)*30000;
 assert(accuracy>0&&accuracy<=1&&Number.isInteger(limit)&&limit>0);
 class Storage{m=new Map();getItem(k){return this.m.get(k)??null;}setItem(k,v){this.m.set(k,String(v));}removeItem(k){this.m.delete(k);}}
@@ -440,12 +443,20 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
  if(fixedRelease)assert.deepEqual(session.run.equipmentFocus??null,focus);
  inc('effects',quote.gold);inc('paidEffects',chosen.length);recordSpend(before,materials());for(const e of chosen)add(totals.effectCounts,e.key,1);
  add(totals,'departureFees',d.worldRoutes.expeditionFee);
- let q=0,correct=0,won=0,battles=0,outcome='incomplete',wiped=null,retainedGear=0,lootGold=0,used={},maxBattle=0,fieldGold=0,diagnostics=[],retreatCause=null;
+ let q=0,correct=0,won=0,battles=0,outcome='incomplete',wiped=null,retainedGear=0,lootGold=0,used={},maxBattle=0,fieldGold=0,diagnostics=[],bountyChoices=[],retreatCause=null;
  while(session.run){
   if(session.run.state==='cleared'){retainedGear=session.run.backpack?.gear?.length??0;returnToTown(d,session);outcome='clear';inc('clears',1);break;}
   if(session.run.state==='loot'){flushPendingLoot(d,session);continue;}
   if(session.run.state==='return_point'){continueRun(session);continue;}
-  if(session.run.state==='bounty_choice'){add(totals,'bountyChallenges',1);chooseWorldBounty(d,session,'challenge',session.run.bountyEncounter.instanceId);continue;}
+  if(session.run.state==='bounty_choice'){
+   const party=session.game.party.map(m=>({hpRatio:m.hp/maxHp(d,m),mpRatio:m.mp/Math.max(1,maxMp(d,m)),
+    weaponStar:rank(m.equip.weapon),bodyStar:rank(m.equip.body),disabled:(m.persist??[]).includes('petrify')}));
+   const decision=bountyDecision(bountyPolicy,{star,party});
+   bountyChoices.push({floor:session.run.floor,battlesDone:session.run.battlesDone,...decision,party});
+   add(totals,'bountyOffers',1);
+   add(totals,decision.choice==='challenge'?'bountyChallenges':'bountySkips',1);
+   chooseWorldBounty(d,session,decision.choice,session.run.bountyEncounter.instanceId);continue;
+  }
   assert.equal(session.run.state,'ready');
   // A planned scouting expedition legitimately banks earned higher-star gear
   // before a frontier boss using a purchased return feather. Bounded per star;
@@ -537,8 +548,8 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
  const apRetained=finalAp-firstAp+apSpent;
  const apRolledBack=awardedAp-apRetained;
  assert(apRetained>=0&&apRolledBack>=0,'AP収支が一致しません');
- console.log(JSON.stringify({type:'trip',baselineSHA:SHA,runnerSHA,retreatCause,seedTag,effectMode,profile,recoveryPolicy,routePrep,stopTarget,branchLineage,trip,accuracy,policy,tactics,progression,recommendationEvery,earlyAdvanceMargin,repeatClearedRank,retryDecay,routePolicy:'discovery-frontier',discoveryProgress,site:node.id,star,outcome,q,correct,battles,won,maxBattle,lootGold,spentEffects:quote.gold+fieldGold,fieldGold,focus,focusMode,departureFee:d.worldRoutes.expeditionFee,apSpent,apRetained,apRolledBack,effects:[...chosen.map(e=>e.key),...(fieldGold?['offense_refresh']:[])],diagnostics,startGold:firstGold,startAp:firstAp,startLvs:firstLv,startWeaponStars:firstGear,startGearStock:firstInventory,endGearStock:session.game.storage.gear.length,goldDelta:s.gold-firstGold,awardedXp:(totals.awardedXp??0)-(firstTotals.awardedXp??0),awardedAp,wiped,retainedGear,returnedMaterials,drawnGear:totals.gearLoot-firstTotals.gearLoot,dismantledGear:totals.dismantled-firstTotals.dismantled,materialLoot:diff(firstTotals.materialLoot,totals.materialLoot),materialSpend:diff(firstTotals.materialSpend,totals.materialSpend),dismantleMaterials:diff(firstTotals.dismantleMaterials??{},totals.dismantleMaterials??{}),spentTown:{shop:totals.shop-firstTotals.shop,enhance:totals.enhance-firstTotals.enhance,habitat:totals.habitat-firstTotals.habitat,sales:totals.sales-firstTotals.sales,claims:totals.claims-firstTotals.claims,magicSpend:(totals.magicSpend??0)-(firstTotals.magicSpend??0),magicCrafted:(totals.magicCrafted??0)-(firstTotals.magicCrafted??0)},itemUse:used,materialDelta:matDelta,...s}));
+ console.log(JSON.stringify({type:'trip',baselineSHA:SHA,runnerSHA,retreatCause,bountyPolicy,bountyChoices,seedTag,effectMode,profile,recoveryPolicy,routePrep,stopTarget,branchLineage,trip,accuracy,policy,tactics,progression,recommendationEvery,earlyAdvanceMargin,repeatClearedRank,retryDecay,routePolicy:'discovery-frontier',discoveryProgress,site:node.id,star,outcome,q,correct,battles,won,maxBattle,lootGold,spentEffects:quote.gold+fieldGold,fieldGold,focus,focusMode,departureFee:d.worldRoutes.expeditionFee,apSpent,apRetained,apRolledBack,effects:[...chosen.map(e=>e.key),...(fieldGold?['offense_refresh']:[])],diagnostics,startGold:firstGold,startAp:firstAp,startLvs:firstLv,startWeaponStars:firstGear,startGearStock:firstInventory,endGearStock:session.game.storage.gear.length,goldDelta:s.gold-firstGold,awardedXp:(totals.awardedXp??0)-(firstTotals.awardedXp??0),awardedAp,wiped,retainedGear,returnedMaterials,drawnGear:totals.gearLoot-firstTotals.gearLoot,dismantledGear:totals.dismantled-firstTotals.dismantled,materialLoot:diff(firstTotals.materialLoot,totals.materialLoot),materialSpend:diff(firstTotals.materialSpend,totals.materialSpend),dismantleMaterials:diff(firstTotals.dismantleMaterials??{},totals.dismantleMaterials??{}),spentTown:{shop:totals.shop-firstTotals.shop,enhance:totals.enhance-firstTotals.enhance,habitat:totals.habitat-firstTotals.habitat,sales:totals.sales-firstTotals.sales,claims:totals.claims-firstTotals.claims,magicSpend:(totals.magicSpend??0)-(firstTotals.magicSpend??0),magicCrafted:(totals.magicCrafted??0)-(firstTotals.magicCrafted??0)},itemUse:used,materialDelta:matDelta,...s}));
  persist();
  if(campaignStopSatisfied(s,stopTarget))break;
 }
-console.log(JSON.stringify({type:'summary',baselineSHA:SHA,runnerSHA,config,effectMode,profile,recoveryPolicy,routePrep,stopTarget,branchLineage,elapsedSeconds:(Date.now()-startWall)/1000,accuracy,seedTag,policy,tactics,retryDecay,routePolicy:'discovery-frontier',discoveryProgress,trip,...status(),totals,anyStar12BossClear:status().finalBossStar===12,complete:campaignStopSatisfied(status(),stopTarget),cutoff:stopTarget==='first-regional-3'&&status().finalBossStar>=3?'first_star3_regional_boss':stopTarget==='map20-main'&&status().endgameMainCleared?'map20_main_clear':stopTarget==='first-regional-12'&&status().finalBossStar===12?'first_star12_regional_boss':totals.battles>=maxBattles?'battle_limit':'trip_limit'}));
+console.log(JSON.stringify({type:'summary',baselineSHA:SHA,runnerSHA,config,bountyPolicy,effectMode,profile,recoveryPolicy,routePrep,stopTarget,branchLineage,elapsedSeconds:(Date.now()-startWall)/1000,accuracy,seedTag,policy,tactics,retryDecay,routePolicy:'discovery-frontier',discoveryProgress,trip,...status(),totals,anyStar12BossClear:status().finalBossStar===12,complete:campaignStopSatisfied(status(),stopTarget),cutoff:stopTarget==='first-regional-3'&&status().finalBossStar>=3?'first_star3_regional_boss':stopTarget==='map20-main'&&status().endgameMainCleared?'map20_main_clear':stopTarget==='first-regional-12'&&status().finalBossStar===12?'first_star12_regional_boss':totals.battles>=maxBattles?'battle_limit':'trip_limit'}));

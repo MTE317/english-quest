@@ -56,3 +56,22 @@ export function observedArenaGates(data,game){
     return (gate.bossDefeated??gate.available)?[{id:tier.id,gate}]:[];
   });
 }
+
+// Explicit optional-fight policy. Only inspect party state visible to the
+// player and the destination ★; no enemy identity, stats or roll lookahead.
+export function bountyDecision(mode,{star,party}){
+  assert(['all','skip','safe'].includes(mode));
+  assert(party.length===6);
+  if(mode==='all')return {choice:'challenge',reason:'all'};
+  if(mode==='skip')return {choice:'skip',reason:'always_skip'};
+  const checks=[
+    [party.some(m=>m.hpRatio<=0||m.disabled),'not_all_acting'],
+    [party.some(m=>m.hpRatio<.65),'member_hp'],
+    [party.reduce((n,m)=>n+m.hpRatio,0)/party.length<.85,'party_hp'],
+    [party.reduce((n,m)=>n+m.mpRatio,0)/party.length<.60,'party_mp'],
+    [party.filter(m=>m.weaponStar>=star).length<4,'weapon_star'],
+    [party.filter(m=>m.bodyStar>=Math.max(1,star-1)).length<4,'body_star'],
+  ];
+  const reason=checks.find(([bad])=>bad)?.[1];
+  return reason?{choice:'skip',reason}:{choice:'challenge',reason:'prepared'};
+}

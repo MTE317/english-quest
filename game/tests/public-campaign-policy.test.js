@@ -7,7 +7,7 @@ import {MemoryStorage} from './helpers.js';
 import {startRun,updateAdventureCombatV4} from '../js/dungeon.js';
 import {adventureContextV4,quoteAdventureEffectsV4} from '../js/adventure-effects-v4.js';
 import {jewelPayment} from '../js/material-economy-a.js';
-import {publicEquipmentFocus,publicDepartureSelection,campaignStopSatisfied,observedArenaGates} from '../verification/magic-b7/public-campaign-policy.mjs';
+import {publicEquipmentFocus,publicDepartureSelection,campaignStopSatisfied,observedArenaGates,bountyDecision} from '../verification/magic-b7/public-campaign-policy.mjs';
 import {JOB_ARENA_TIERS} from '../js/arena-jobs.js';
 import {matchesDropFocus} from '../js/fixed-equipment-focus.js';
 
@@ -85,4 +85,24 @@ test('闘技場の保存対象は実際の前提踏破を使い、前階級の�
  assert.equal(second.gate.available,false);
  assert(observed.some(x=>x.id==='champion_arena_2'&&x.gate.available));
  assert.deepEqual(g.unlockedJobs,before);
+});
+
+test('賞金首の選択方策は自分の装備・消耗だけを見て事前に確定する',()=>{
+ const party=Array.from({length:6},()=>({hpRatio:1,mpRatio:1,weaponStar:2,bodyStar:1,disabled:false}));
+ const decide=(mode='safe')=>bountyDecision(mode,{star:2,party});
+ assert.equal(decide().choice,'challenge');
+ assert.equal(decide('skip').choice,'skip');
+ party[2].hpRatio=.1;
+ assert.equal(decide().reason,'member_hp');
+ assert.equal(decide('all').choice,'challenge');
+ party[2].hpRatio=1;
+ for(const p of party)p.mpRatio=.5;
+ assert.equal(decide().reason,'party_mp');
+ for(const p of party)p.mpRatio=1;
+ for(const p of party.slice(0,3))p.weaponStar=1;
+ assert.equal(decide().reason,'weapon_star');
+ for(const p of party)p.weaponStar=2;
+ for(const p of party.slice(0,3))p.bodyStar=0;
+ assert.equal(decide().reason,'body_star');
+ assert.throws(()=>decide('unknown'));
 });

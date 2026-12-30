@@ -86,6 +86,10 @@ function prepare(star,jobId=null,control=null,roster=null){
   for(const [index,m] of g.party.entries()){
     if(control&&index!==slot){g.party[index]=structuredClone(control.party[index]);continue;}
     m.lv=mode==='pressure'?star*10-9:star*10-5;m.ap=star*(mode==='pressure'?40:250);train(m,roster?partyBuildFor(m.job)?.pref??null:null);
+    // A controlled all-at-star arm must not include free starter gear in its
+    // recommendation candidate set. Current recommendations legitimately keep
+    // unique/special low-star items in ordinary unrestricted play.
+    if(mode==='gear'||mode==='parties'){m.equip={};m.equipmentLocks={};}
     // Reset recommendation candidates per member: independently allocated real items, distinct minted UIDs.
     g.storage.gear=mintFixedEquipmentBatch(d.fixedEquipmentCatalog,g,
       models.flatMap(x=>Array.from({length:x.category==='accessory'?2:1},()=>({id:x.id,quality:mode==='pressure'?0:1}))));
@@ -178,6 +182,11 @@ function selectedForRoles(rows){
 }
 const fixtures=process.env.FIXTURE_INPUT?new Map(readFileSync(process.env.FIXTURE_INPUT,'utf8').trim().split('\n').map(line=>{const x=JSON.parse(line);return [`${x.star}/${x.mode}`,x.game];})):null;
 const resumeKey=(r)=>[r.star,r.mode,r.accuracy,r.site,r.floor,r.seed].join('/');
+// A fixed-case recheck isolates affected rows after a reproducible bug fix.
+// Keep it separate from the full-run aggregate; never treat a targeted subset
+// as a natural prevalence or win-rate estimate.
+const onlyCases=process.env.ONLY_CASES?new Set(readFileSync(process.env.ONLY_CASES,'utf8').trim().split('\n').filter(Boolean).map(l=>resumeKey(JSON.parse(l)))):null;
+const seenOnly=new Set();
 const completed=process.env.RESUME==='1'&&existsSync(out)?new Map(readFileSync(out,'utf8').trim().split('\n').filter(Boolean).map(line=>{
  const row=JSON.parse(line);
  assert.equal(row.enemyProfileRevision,departure.enemyProfileRevision);
@@ -210,7 +219,7 @@ for(const star of stars){
  let done=0;
  for(const cell of cases){
   for(const [m,team] of teams) for(const accuracy of accuracies){
-   const k=resumeKey({star,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed});if(completed.has(k)){
+   const k=resumeKey({star,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed});if(onlyCases&&!onlyCases.has(k))continue;if(onlyCases)seenOnly.add(k);if(completed.has(k)){
      if(comparisons)assert.deepEqual(completed.get(k).gearComparison,comparisons.get(m),'異なる装備比較fixtureの結果には追記できません');
      if(partyComparisons)assert.deepEqual(completed.get(k).partyComparison,partyComparisons.get(m),'異なる編成fixtureの結果には追記できません');
      continue;
@@ -266,3 +275,5 @@ for(const star of stars){
  }
  console.log(JSON.stringify({star,mode,cases:cases.length,trials:done,roles:Object.fromEntries(roles.map(r=>[r,cases.filter(c=>c.role===r).length]))}));
 }
+
+if(onlyCases&&process.env.FIXTURES_ONLY!=='1')assert.deepEqual([...seenOnly].sort(),[...onlyCases].sort(),'selected recheck cases missing');
