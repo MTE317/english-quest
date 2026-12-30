@@ -29,7 +29,6 @@
 .town-card:active { background: #3b443f; }
 .town-card-icon { color: var(--accent); font-size: 1.12rem; text-align: center; }
 .town-card strong { display: block; font-size: .95rem; }
-.town-card-detail { display: block; margin-top: 3px; color: var(--muted); font-size: .78rem; }
 
 .town-actions {
   display: flex;
@@ -147,7 +146,6 @@ body:has(.guild-view) {
   .quest-ui #facility-list .town-card { min-height: 92px; padding: 8px 3px; gap: 4px; }
   .quest-ui #facility-list .town-card-icon { width: 32px; height: 36px; }
   .quest-ui #facility-list .town-card strong { font-size: .75rem; line-height: 1.4; text-wrap: balance; }
-  .quest-ui #facility-list .town-card-detail { display: none; }
 }
 
 /* 工房の3窓口を共通のアイコン一覧と詳細で操作する。 */

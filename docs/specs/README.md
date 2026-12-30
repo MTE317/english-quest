@@ -1,8 +1,8 @@
 # English Quest 現行仕様索引
 
-2026-12-29の装備・魔石の現行仕様：[固定装備・魔石の公開仕様](fixed-equipment-magic-stone-release.md)。旧装備強化、旧刻印、旧エンチャントは履歴。
+2026-12-31時点の装備・魔石の現行仕様：[固定装備・魔石の公開仕様](fixed-equipment-magic-stone-release.md)。旧装備強化、旧刻印、旧エンチャントは履歴。
 
-現行仕様の要約と今回の整理範囲は [現行リリース仕様](current-release.md)（V4の装備厳選・冒険追加効果への切替、STEP9とSTEP1〜7の公開処理整理・総合確認を含む）を参照。現在の取得方式は[戦闘報酬](drop-rewards.md)、神殿の無料転職・町の費用は[町と職](town-facilities-11.md)を正本とする。[旧セーブ処理の棚卸し](current-rules-save-audit.md)と[2026-12-08の記録](../verification/current-spec-audit-20261208.md)は時点付きの履歴。
+現行仕様の要約と今回の整理範囲は [現行リリース仕様](current-release.md)（固定装備・魔石、現行保存契約、旧仕様の履歴を区分）を参照。現在の取得方式は[戦闘報酬](drop-rewards.md)、神殿の無料転職・町の費用は[町と職](town-facilities-11.md)を正本とする。[旧セーブ処理の棚卸し](current-rules-save-audit.md)と[2026-12-08の記録](../verification/current-spec-audit-20261208.md)は時点付きの履歴。
 
 ## 現行仕様
 
@@ -13,12 +13,12 @@
 | 1遠征1地点、踏破後の発見と地域解放、戦利品、帰還 | [地域名と遠征画面](dungeon-flow-ui.md) · [旧地図整理](../design/legacy-cleanup-world-20261219.md) |
 | 全20地域の戦闘BGM・音量・ループ・再生位置 | [BGMの仕様と検証](../../game/audio/README.md) ・ [戦闘BGMの選択](dungeon-flow-ui.md#戦闘bgm) |
 | 全滅の損失・町の完全回復・宿屋廃止 | [全滅と町の回復](town-recovery.md) |
-| 素材経済A・実際の産地・宝珠消費 | [現行仕様](material-economy-a.md) |
-| 冒険追加効果・素材の直接消費・共通3枠 | [V4現行リリース](current-release.md#装備厳選と冒険追加効果素材経済a) · [STEP5d検証](../adventure-effects-v4-step5d.md) |
-| 戦闘報酬・地点別ドロップと付与傾向・賞金首の固有装備・魔素・V4装備探索 | [ドロップ仕様](drop-rewards.md) · [ダンジョン情報・戦利品図鑑](guild-habitat-information.md) |
-| 装備のドロップ時付与・43系統・レアリティ別数値・強化・分解（再付与なし） | [V4現行リリース](current-release.md#装備厳選と冒険追加効果素材経済a) |
+| 現行の素材280種類・魔石制作・宝珠 | [固定装備・魔石の公開仕様](fixed-equipment-magic-stone-release.md) · [旧素材経済Aの履歴](material-economy-a.md) |
+| 冒険追加効果・素材の直接消費・共通3枠 | [現行リリース](current-release.md) · [探索系追加効果](material-economy-a.md#探索系追加効果復活追加) · [固定装備の無料絞り込み](fixed-equipment-magic-stone-release.md) |
+| 戦闘報酬・固定装備品質・素材・無料絞り込み | [ドロップ仕様](drop-rewards.md) · [ダンジョン情報・戦利品図鑑](guild-habitat-information.md) |
+| 固定装備＋0〜＋3・魔石・装備比較・おまかせ | [現行装備仕様](fixed-equipment-magic-stone-release.md) · [装備比較](equipment-selection.md) |
 | 廃止済みエッセンス（履歴） | [素材とエッセンス（旧仕様）](../essence-materials.md) |
-| 分解、強化石の還元と魔晶石の追加抽選 | [装備分解](stone-fragments.md) |
+| 廃止済みの分解・強化石・魔晶石（履歴） | [旧装備分解](stone-fragments.md) |
 | 精神力と回復・回復装備 | [MNDと回復](mnd-healing.md) |
 | ★1〜12の敵能力・装備差・必要XP | [戦闘と育成](combat-and-jobs.md#配置別の敵能力と装備差) |
 | 敵ドット絵の制作・検査 | [制作基準D](../../game/assets/enemies/STYLE.md) |
@@ -39,14 +39,16 @@
 
 ## 設計案と履歴
 
-- [敵の再設計 STEP1〜3とSTEP4への引き継ぎ](../design/enemy-redesign-20261230/README.md)　未実装。全669種の比較表と通常編成・ボス戦の設計。
+- [2026-12-31 旧仕様・不要コード整理台帳](../design/legacy-cleanup-20261231.md)（現行の保全条件、未参照処理の削除、残る比較資産）。
 
-- [ジョブ50職・スキル882件の再設計案（STEP2-7-1）](../design/job-skills/README.md)　ゲーム未反映。重量上限は維持し、重量系パッシブは追加しない。
+- [敵の再設計](../design/enemy-redesign-20261230/README.md) は #1035・#1037・#1038 で公開統合済み。[実装台帳](../design/enemy-redesign-20261230/implementation-progress.md) と [統合監査](../design/integration-final-audit-20261230-results.md) を優先。個別の全発動条件の網羅を意味しない。
 
-- **新規設計案（未実装）**：[装備ドロップ・品質・魔石の再設計（2026-12-29）](../design/equipment-magic-stones-20261229/README.md) — 全装備ドロップ、+0〜+3品質、16武器種・5グループ、魔石3ランク・容量制（全63効果・693品）。現行仕様には未反映。
-- **UI先行設計（未実装）**：[装備・魔石 UI試作と旧画面置換計画](../design/equipment-ui-20261229/README.md) — 装着・制作・品質比較の独立試作。現行ゲームとは未接続。
+- [ジョブ50職のスキル再設計](../design/job-skills/README.md) は #1034 にて885技能に反映。#1041で追加35技能の魔石適用表を更新。設計台帳882件は当時の比較資料。
 
-- **V4以前（履歴）**：[旧調合](alchemy.md)・[旧再付与・移植](equipment-crafting.md)。V4の現行仕様より優先しない。
+- **設計履歴（実装済み、後続変更あり）**：[装備ドロップ・品質・魔石の再設計（2026-12-29）](../design/equipment-magic-stones-20261229/README.md)。初期案の63効果・693品ではなく、[公開仕様](fixed-equipment-magic-stone-release.md) の66効果・738品を使用。
+- **UI設計履歴**：[装備・魔石 UI試作と旧画面置換計画](../design/equipment-ui-20261229/README.md)。現行の工房・パーティー・図鑑へ反映済み。試作単体と公開UIは区別。
+
+- **V4以前（履歴）**：[旧調合](alchemy.md)・[旧再付与・移植](equipment-crafting.md)。固定装備・魔石の現行仕様より優先しない。
 
 - [旧実装整理台帳](../design/legacy-retirement-audit-20261219.md) · [第4弾：旧容量・仕様書整理](../design/legacy-cleanup-backpack-20261219.md) · [第5弾：公開・旧比較マスターの分離](../design/legacy-cleanup-masters-20261219.md)
 
