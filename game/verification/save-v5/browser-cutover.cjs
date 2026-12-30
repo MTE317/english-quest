@@ -404,15 +404,15 @@ async function checkTemple(browser, width) {
       // 初期20APから習得に10APを支払う。残り10APでは強化できない。
       assert.equal(beforePreview.ap,20);
       assert.equal((await state()).game.party[0].ap,10);
-      assert.match(await detail.locator('.sl-pay').innerText(),/あと5 AP/);
-      assert.equal(await page.locator('.sl-row.selected .sl-price .error').first().textContent(), '15 AP');
-      assert.match(await page.locator('.sl-row.selected .sl-price').textContent(), /あと5 AP/);
+      assert.match(await detail.locator('.sl-pay').innerText(),/あと10 AP/);
+      assert.equal(await page.locator('.sl-row.selected .sl-price .error').first().textContent(), '20 AP');
+      assert.match(await page.locator('.sl-row.selected .sl-price').textContent(), /あと10 AP/);
       assert.ok(await detail.getByRole('button',{name:/Lv2へ強化/}).isDisabled());
       // テスト用セーブだけに不足分を加え、必要額ちょうどで強化と再読込を確認する。
       await page.evaluate(async () => {
         const { GameSession } = await import('./js/save.js?v=current-cleanup-1');
         const session = new GameSession();
-        session.game.party[0].ap += 5;
+        session.game.party[0].ap += 10;
         session.save();
       });
       await page.reload();
@@ -420,8 +420,8 @@ async function checkTemple(browser, width) {
       await selectLearned();
       await comparison.waitFor();
       const ap=(await state()).game.party[0].ap;
-      assert.equal(ap,15);
-      await detail.getByRole('button',{name:/Lv2へ強化（AP 15）/}).click();
+      assert.equal(ap,20);
+      await detail.getByRole('button',{name:/Lv2へ強化（AP 20）/}).click();
       await detail.getByRole('heading',{name:/剛断ち Lv2/}).waitFor();
       await page.reload();
       await warrior.waitFor();
