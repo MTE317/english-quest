@@ -7,7 +7,10 @@ import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../js/ui/fi
 import { equipmentIconKey } from '../js/ui/equipment-icons.js';
 import { fixedGearDefinition } from '../js/fixed-equipment-combat.js';
 import { createLootIcons } from '../js/ui/victory-view.js';
-import { fixedCatalogView, fixedStorageView } from '../js/ui/new-equipment-view.js';
+import { fixedCatalogView, fixedStorageView, magicStoneCatalogView } from '../js/ui/new-equipment-view.js';
+import { stoneEffectText } from '../js/ui/stone-view.js';
+import { magicStoneCatalog } from '../js/magic-stone-catalog.js';
+import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 
 const data = await loadPublicGameData();
 const gear = (id, quality=1, uid=1) => ({id,uid,quality,equipmentSchema:FIXED_EQUIPMENT_SCHEMA});
@@ -26,6 +29,27 @@ class TestNode {
 }
 const icons = root => root.find(n=>n.attrs['data-item-icon']).map(n=>n.attrs['data-item-icon']);
 const details = item => fixedGearDetails(data,fixedGearView(data,item));
+
+test('工房・図鑑と全体通常攻撃の武器詳細は状態異常の判定対象と補正後の倍率を共有する', t => {
+  const old = {Node:globalThis.Node,document:globalThis.document};
+  t.after(()=>Object.assign(globalThis,old));
+  globalThis.Node=TestNode;
+  globalThis.document={body:new TestNode(),createElement:()=>new TestNode(),createTextNode:text=>new TestNode(text)};
+  const game = createNewGame(data, defaultPartySpecs(data));
+  const items = magicStoneCatalog.listItems();
+  const notes = items.filter(i=>i.exclusive==='proc').map(i=>stoneEffectText(i)[1]);
+  assert.ok(notes.length);
+  for (const note of notes) {
+    assert.match(note, /主対象.*1回/);
+    assert.match(note, /全体通常攻撃.*各対象.*補正後.*30%/);
+  }
+  const pages = Array.from({length:Math.ceil(items.length/24)}, (_,page) =>
+    magicStoneCatalogView(data, {game}, {page}).textContent).join('');
+  for (const note of new Set(notes)) assert.ok(pages.includes(note), note);
+  const weapons = data.fixedEquipmentCatalog.models.filter(m=>m.fixed.normal_all_pct);
+  assert.ok(weapons.length);
+  for (const m of weapons) assert.match(details(gear(m.id)).textContent, /各対象.*補正後.*30%/);
+});
 
 test('全装備の品質別詳細は装備枠と同じアイコンを使い、内部名や設計メモを出さない', t=>{
   const old = {Node:globalThis.Node,document:globalThis.document};

@@ -1,6 +1,7 @@
 import { equipmentFocusView } from './equipment-focus.js';
 import { matchesDropFocus } from '../fixed-equipment-focus.js';
 import { magicStoneIcon } from './magic-stone-icon.js';
+import { stoneProcText } from './stone-proc-text.js';
 import { resistancePanel } from './gear-resistances.js?v=ally-grades-1';
 import { magicMaterialLabel,revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -129,8 +130,7 @@ export function magicStoneCatalogView(data,session,state){
     const recipeSection=i=>{
       const recipe=context.recipes?.get(i.itemId),details=el('details',{class:'ms-recipe'},el('summary',{},
         magicStoneIcon(i),el('span',{},i.name+' ／ '+i.value+' '+i.unit)),note('消費容量 '+i.cost),
-        i.exclusive==='proc'&&note('正答した通常攻撃・対象の直接攻撃で追加付与。主対象に1行動1回まで。表示は耐性・ボス補正前。'+
-          ({taunt:'単体攻撃を自分に引き付ける。',curse:'HP回復を防ぐ。',doom:'3巡で戦闘不能。ボスには無効。'}[i.target]??'')));
+        i.exclusive==='proc'&&note(stoneProcText(i.target)));
       let opened=false;
       details.addEventListener('toggle',()=>{
         if(!details.open||opened)return;

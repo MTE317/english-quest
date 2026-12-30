@@ -29,6 +29,7 @@ import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 import { loadGameData } from '../gamedata.js?v=fixed-release-1';
 import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
 import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=fixed-release-1';
+import { startingShield } from '../fixed-equipment-starter.js';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap,
@@ -171,7 +172,7 @@ function showCreate() {
     el('section', { class: 'recruit-screen' },
       el('h2', { class: 'chapter-title' }, `${specs.length}人のパーティーを作る`),
       el('p', { class: 'muted' }, '仲間を選ぶと、名前・ジョブ・見た目を変更できます。この編成のまま出発もできます。'),
-      el('p', { class: 'small muted' }, `全員が★1の武器と胴装備を身につけて出発します。片手武器の仲間には銅の盾も支給します。技能は未修得です。各自のAP ${data.basicJobRules?.starting_ap ?? 30}で技能を覚え、支度金 ${data.balance.new_game?.gold ?? 0} G は道具や鍛冶などに使えます。`),
+    el('p', { class: 'small muted' }, `全員が★1の武器と胴装備を身につけて出発します。片手武器の仲間には「${startingShield(data).name}」も支給します。技能は未修得です。各自のAP ${data.basicJobRules.starting_ap}で技能を覚え、支度金 ${data.balance.new_game.gold} G は道具の購入や工房での魔石制作に使えます。`),
       roster, editor,
       el('button', { class: 'primary', onclick: () => {
         if ((session.hasSave || session.loadStatus === 'broken') &&
