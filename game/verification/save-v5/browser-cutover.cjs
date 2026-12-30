@@ -242,6 +242,9 @@ async function checkMemberNavigation(page) {
       },{old,legacy,studyJournal,chants,learning,settings});
       await page.reload();
       await page.getByRole('link',{name:/パーティーを作る/}).click();
+      const guide = await page.getByText(/全員が★1の武器と胴装備/).innerText();
+      assert.match(guide,/鉄縁丸盾.*AP 20.*10000 G.*魔石制作/);
+      assert.doesNotMatch(guide,/銅の盾|鍛冶/);
       await page.getByRole('button',{name:'この6人で冒険をはじめる'}).click();
       await page.waitForURL('**/game/index.html');
       const state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);

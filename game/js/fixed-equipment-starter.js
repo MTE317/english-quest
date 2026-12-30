@@ -3,8 +3,9 @@ import { fixedEquipmentRun, assertFixedParty } from './fixed-equipment-acquisiti
 import { equipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { maxHp,maxMp } from './character.js?v=perf-step8-1';
 
-// Explicit new-game-only staging. A3 assumed one main weapon and one body plus
-// ordinary shield for one-handed starters, not a full set. Knight uses spear.
+export const startingShield = data => data.fixedEquipmentCatalog.get('shield_s1');
+
+// 初期装備の支給は新規開始時のみ。騎士には槍を支給する。
 export function issueFixedStartingEquipment(data,game) {
   if(fixedEquipmentRun(game)||game.party.some(m=>m.lv!==1)||game.storage.gear.length)
     throw Error('固定装備の初期配布は新規作成時のみです。');
@@ -18,7 +19,7 @@ export function issueFixedStartingEquipment(data,game) {
     const body=catalog.get(job.startArmorWeight+'_body_s1');
     if(!weapon||!body)throw Error('固定初期装備が不正です：'+m.job);
     const slots={weapon,body};
-    if(weapon.fixed.hands===1)slots.offhand=catalog.get('shield_s1');
+    if(weapon.fixed.hands===1)slots.offhand=startingShield(data);
     const equip=Object.fromEntries(Object.entries(slots).map(([slot,r],i)=>[slot,{id:r.id,quality:0,uid:i+1,equipmentSchema:FIXED_EQUIPMENT_SCHEMA}]));
     const preview={...m,equipmentSchema:FIXED_EQUIPMENT_SCHEMA,equip};
     const weight=equipmentWeight(data,preview);

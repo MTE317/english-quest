@@ -8,7 +8,10 @@ import { isFixedEquipmentGear } from '../js/fixed-equipment.js';
 import { fixedEquipmentRun } from '../js/fixed-equipment-acquisition.js';
 import { magicStoneCatalog } from '../js/magic-stone-catalog.js';
 import { startRun, startNextBattle, afterBattle, returnToTown } from '../js/dungeon.js';
-import { nextTurn, setPending, resolvePending } from '../js/battle.js';
+import { nextTurn, setPending, resolvePending, collectBattleHits, createBattle, makeEnemy } from '../js/battle.js';
+import { maxHp, maxMp } from '../js/character.js';
+import { expeditionMagicStoneSnapshot } from '../js/magic-stone-state.js';
+import { skillDetails } from '../js/ui/skill-details.js';
 import { QuestionPicker } from '../js/picker.js';
 import { DIRECTION, makePracticeQuestion } from '../js/quiz.js';
 import { LearningStore, withLearningLock } from '../js/storage.js';
@@ -48,6 +51,57 @@ test('公開版のデータで固定装備・魔石・全地域・冒険用の�
   assert.equal(catalog.lexicon.words.length, 1600);
   assert.equal(catalog.phrases.length, 0);
   assert.equal(catalog.chunks.length, 0);
+});
+
+test('新規編成の基本8職は初期AP・支度金と片手武器への盾支給が説明どおり', () => {
+  const jobs = data.jobs.filter(j => j.tier === 'base');
+  assert.equal(jobs.length, 8);
+  for (const job of jobs) {
+    const specs = defaultPartySpecs(data);
+    specs[0].job = job.id;
+    const game = createNewGame(data, specs);
+    const m = game.party[0];
+    assert.equal(m.ap, data.basicJobRules.starting_ap);
+    assert.equal(game.gold, data.balance.new_game.gold);
+    const weapon = data.fixedEquipmentCatalog.get(m.equip.weapon.id);
+    assert.equal(m.equip.offhand?.id, weapon.fixed.hands === 1 ? 'shield_s1' : undefined);
+  }
+});
+
+test('全技能の条件と説明から旧装備の付与文言を除く', () => {
+  const m = createNewGame(data, defaultPartySpecs(data)).party[0];
+  for (const skill of data.skills.values()) {
+    const detail = skillDetails(data, { ...m, job: skill.job }, skill);
+    assert.doesNotMatch(JSON.stringify([detail, skill.effect.description]), /エンチャント/, skill.id);
+    if (skill.id === 'V2-hunter-P08') assert.match(detail.extra.join(''), /魔石.*変換.*追撃しない/);
+  }
+});
+
+test('狩人の弱点追撃は魔石で変換した炎だけが弱点の場合は発動せず、元の突属性で判定する', () => {
+  const passive = 'V2-hunter-P08';
+  for (const weak of [[], ['pierce'], ['fire'], ['pierce','fire']]) {
+    const specs = defaultPartySpecs(data);
+    specs[0].job = 'hunter';
+    const game = createNewGame(data, specs);
+    const m = game.party[0];
+    m.lv = 30;
+    m.learned = [passive];
+    m.loadout = { actions: [], passives: [passive] };
+    m.hp = maxHp(data, m);
+    m.mp = maxMp(data, m);
+    game.magicStoneV1.nextUid = 2;
+    game.magicStoneV1.instances = [{ uid:'ms:1', itemId:'gem_ranged_elem_fire_low', ownerMemberId:m.id, slotIndex:0 }];
+    const enemy = Object.assign(makeEnemy(data, 'goblin', { lv:1 }), {
+      hp:100000, maxHp:100000, def:0, res:0, evasion:0, weak, resist:[], strongWeak:[], immune:[],
+    });
+    const b = createBattle(data, game, { enemies:[enemy], seed:110, expeditionStoneSnapshot:expeditionMagicStoneSnapshot(game) });
+    b.round = 1;
+    b.turn = { side:'ally', i:0, bleedProcessed:true };
+    setPending(b, { type:'attack', target:0 }, {});
+    const hits = collectBattleHits(b, () => resolvePending(data, game, b, true));
+    assert.equal(hits.filter(h => h.target.side === 'enemy' && h.damage > 0).length, weak.includes('pierce') ? 2 : 1);
+    assert.equal(b.log.some(line => line.includes('追加攻撃！')), weak.includes('pierce'));
+  }
 });
 
 function reopen(storage) {

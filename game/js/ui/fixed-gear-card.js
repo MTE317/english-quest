@@ -1,4 +1,5 @@
 import { FOCUS_LABELS,focusSubtype } from '../fixed-equipment-focus.js';
+import { sweepingProcText } from './stone-effect-text.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { armorIcon } from './equipment-icons.js?v=material-detail-1';
 import { weaponIcon } from './weapon-icons.js?v=material-detail-1';
@@ -73,7 +74,7 @@ function traits(data, g) {
     rows.push(['威力の振れ幅', spread ? '±' + spread + '%' : '固定']);
     if (f.hit_pp < 0) rows.push(['命中上限', (100 + f.hit_pp / 2) + '%']);
     if (f.normal_all_pct) {
-      rows.push(['通常攻撃', '敵全体に各65%（合計最大165%）'], ['状態異常魔石', '各対象に通常の30%の確率']);
+      rows.push(['通常攻撃', '敵全体に各65%（合計最大165%）'], ['状態異常魔石', sweepingProcText]);
     }
   }
   rows.push(...resistances(f.element_resist_pp, k => attribute(data,k)),
