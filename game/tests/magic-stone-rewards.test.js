@@ -92,8 +92,8 @@ test('B-2 highest role once, independent picks & retained low-star decay not app
  assert.deepEqual(nonMagic(a),nonMagic(b));assert.equal(regular.count(),other.count());
  assert.equal(a[jewelId(materialASite(grass).jewel)],1);
 });
-test('B-3 186 unique material IDs use deterministic individual draws; same ID duplicate and alive/fled excluded',()=>{
- assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,186);
+test('B-3 233 unique material IDs use deterministic individual draws; same ID duplicate and alive/fled excluded',()=>{
+ assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,233);
  const classes={};
  for(const row of MAGIC_STONE_UNIQUE_MATERIALS){
   classes[row.role]=(classes[row.role]??0)+1;
@@ -104,7 +104,7 @@ test('B-3 186 unique material IDs use deterministic individual draws; same ID du
   assert.deepEqual(rollMagicUniqueMaterials(6,[{...e,hp:100,statuses:{petrify:{turns:99}}}],yes),{[row.id]:1});
   assert.ok(data.materials.has(row.id));
  }
- assert.deepEqual(classes,{bounty:45,midboss:26,boss:71,normal:41,strong:3});
+ assert.deepEqual(classes,{bounty:45,midboss:26,boss:71,normal:64,strong:27});
  const [first,second]=MAGIC_STONE_UNIQUE_MATERIALS.filter(r=>r.role==='boss');
  const enemies=[first,second,first].map(r=>({id:r.enemyId,role:r.role,hp:0}));
  assert.deepEqual(rollMagicUniqueMaterials(12,enemies,seq([0,0])),{[first.id]:1,[second.id]:1});

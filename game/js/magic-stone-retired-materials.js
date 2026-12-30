@@ -29,6 +29,8 @@ export const PRIOR_MAGIC_MATERIAL_IDS=Object.freeze([
   "ms_unique_mid_map4_ridge_volten","ms_unique_mid_map4_sky_draen","ms_unique_mid_map5_alloy_bruk","ms_unique_mid_map5_core_naxel",
   "ms_unique_mid_map5_core_vohld","ms_unique_mid_map5_foundry_riol","ms_unique_mid_map5_seal_shivra","ms_unique_mid_map5_trans_voltis",
   "ms_unique_mid_map6_shurei","ms_unique_mid_map7_milache","ms_unique_mid_map7_ratine","ms_unique_mid_map7_solma",
+  // D案で廃止された既存の下級固有素材（所持数のみ維持）。
+  "ms_unique_low_eq3_moon_guard",
   "ms_unique_mid_map8_garm","ms_unique_mid_map9_albar","ms_unique_mid_map9_elyua","ms_unique_mid_map9_varik",
 ]);
 const priorIds=new Set(PRIOR_MAGIC_MATERIAL_IDS);

@@ -14,11 +14,12 @@ const data=await loadLiveData({fixedEquipmentPublicRelease:true});
 const old=PRIOR_MAGIC_MATERIAL_IDS.filter(id=>!data.materials.has(id));
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 
-test('allowlist is restricted to 108 actual former materials; removed stock is not a drop, recipe or shop material',()=>{
+test('allowlist is restricted to 109 actual former materials; removed stock is not a drop, recipe or shop material',()=>{
   assert.equal(PRIOR_MAGIC_MATERIAL_IDS.filter(id=>id.startsWith('ms_imprint_')).length,34);
-  assert.equal(PRIOR_MAGIC_MATERIAL_IDS.filter(id=>id.startsWith('ms_unique_')).length,74);
-  assert.equal(new Set(PRIOR_MAGIC_MATERIAL_IDS).size,108);
+  assert.equal(PRIOR_MAGIC_MATERIAL_IDS.filter(id=>id.startsWith('ms_unique_')).length,75);
+  assert.equal(new Set(PRIOR_MAGIC_MATERIAL_IDS).size,109);
   assert.ok(old.includes('ms_imprint_warrior'));
+  assert.ok(old.includes('ms_unique_low_eq3_moon_guard'));
   assert.ok(!priorMagicMaterialId('ms_imprint_never_existed'));
   const game=fresh();
   for(const id of old)game.storage.materials[id]=3;
