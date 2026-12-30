@@ -2,7 +2,13 @@
 // not natural progression, not player saves. No gameplay values edited.
 import assert from 'node:assert/strict';
 import {appendFileSync,readFileSync,existsSync} from 'node:fs';
-import {loadLiveData} from '../difficulty-design/live-data.mjs';
+import {GameSession} from '../../js/save.js';
+import {MemoryStorage} from '../../tests/helpers.js';
+import {substitutes,substitute} from '../integration/jobs.mjs';
+import {worldDataForRun} from '../../js/world-journey.js';
+import {pinEnemyStatsForSite} from '../../js/encounter-stat-preview.js';
+import {applyFormationChanges} from '../../js/enemy-profile-v1.js';
+import {loadPublicGameData} from '../difficulty-design/live-data.mjs';
 import {runBattle,seedFor} from '../step2-simulation/replay-combat.mjs';
 import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {maxHp,maxMp,computeStats,gearDef,equipRecommended,equipmentRequiredLevel,canEquip} from '../../js/character.js';
@@ -11,22 +17,38 @@ import {jobSkills,learnBlock,learnAndEquipSkill,upgradeSkillBlock,upgradeSkill,c
 import {mintFixedEquipmentBatch,isFixedEquipmentGear} from '../../js/fixed-equipment.js';
 import {makeEncounter,makeWorldBountyOffer,floorRow} from '../../js/encounter.js';
 import {createBattle} from '../../js/battle.js';
-import {activeWorldEnemyCombatRules,applyScopedBossBasicAttacks} from '../../js/dungeon.js';
+import {startRun,activeWorldEnemyCombatRules,applyScopedBossBasicAttacks} from '../../js/dungeon.js';
 import {applyEnemyTacticsForRun} from '../../js/enemy-tactics-rollout.js';
 import {currentEncounterRole} from '../../js/enemy-placement-role.js';
 import {emptyMagicStoneState,expeditionMagicStoneSnapshot,magicStoneProgressStar,validateMagicStoneLoadout} from '../../js/magic-stone-state.js';
-import {magicStoneCatalog as catalog} from '../../js/magic-stone-catalog.js';
+import {magicStoneCatalog as catalog,magicStoneCapacity} from '../../js/magic-stone-catalog.js';
 import {horizonAllowance} from '../../js/horizon-skill-refresh.js';
 import {rngFor} from '../../../sim/balance.mjs';
 
-const d=await loadLiveData({fixedEquipmentPublicRelease:true});
+const d=await loadPublicGameData();
+// Capture the release's departure versions once. These are isolated full-HP
+// encounters; never use an old expedition or a player's save as the template.
+const session=new GameSession({storage:new MemoryStorage()});
+session.startNew(createNewGame(d,defaultPartySpecs(d)));
+startRun(d,session,{dungeonId:'map1_grassland',stoneId:'00',seed:117});
+const departure=session.run;
+assert.equal(departure.enemyProfileRevision,1);
+function siteData(node) {
+ const run={...structuredClone(departure),dungeonId:node.id};
+ pinEnemyStatsForSite(d,run,node);
+ const data=worldDataForRun(d,run);
+ assert.equal(data.enemyProfileRevision,run.enemyProfileRevision);
+ return data;
+}
 assert(d.currentBattleOnly && d.fixedEquipmentPublicRelease && d.fixedEquipmentCatalog);
 const stars=process.argv.slice(2).map(Number);
 assert(stars.length&&stars.every(s=>Number.isInteger(s)&&s>=1&&s<=12));
 const draws=+(process.env.DRAWS??4), mode=process.env.MODE??'matched', out=process.env.OUT;
 assert(Number.isInteger(draws)&&draws>0 && (out||process.env.FIXTURES_ONLY==='1'));
-assert(['matched','roles','pressure'].includes(mode));
-const modes=mode==='matched'?['balanced']:mode==='pressure'?['pressure']:['none','physical','magic','defense','healing','status'];
+assert(['matched','roles','pressure','jobs'].includes(mode));
+const jobIds=mode==='jobs'?substitutes(d,defaultPartySpecs(d)):[];
+if(process.env.PROBE_JOB)assert(jobIds.includes(process.env.PROBE_JOB));
+const modes=mode==='jobs'?['balanced',...(process.env.PROBE_JOB?[process.env.PROBE_JOB]:jobIds)]:mode==='matched'?['balanced']:mode==='pressure'?['pressure']:['none','physical','magic','defense','healing','status'];
 const accuracies=(process.env.ACCURACIES??'1,.9,.8').split(',').map(Number);
 assert(accuracies.every(a=>Number.isFinite(a)&&a>0&&a<=1));
 const pref={warrior:['attack','self_buff','passive'],knight:['ally_buff','party_buff','attack','passive'],thief:['attack','status','debuff','passive'],white_mage:['heal','heal_all','cure','cure_all','revive','passive'],bard:['party_buff','ally_buff','cure','attack','passive'],black_mage:['attack','passive','debuff']};
@@ -40,15 +62,18 @@ function train(m){
  }
  const max=capacity(d,m),used=usedCapacity(d,m);assert(used.actions<=max.actions&&used.passives<=max.passives);
 }
-function prepare(star){
+function prepare(star,jobId=null,control=null){
   const g=createNewGame(d,defaultPartySpecs(d),{fixedEquipment:true});
+  const slot=jobId?substitute(d,g,jobId):null;
+  if(control)g.nextUid=control.nextUid;
   g.worldJourney.stones=d.worldRoutes.stones.filter(s=>s.entries?.every(k=>(d.worldRoutes.nodes.find(n=>n.key===k)?.rank??1)<=star)).map(s=>s.id);
   g.worldJourney.seen=d.worldRoutes.nodes.filter(n=>n.rank<=star&&!n.pending).map(n=>n.key);
   assert.equal(magicStoneProgressStar(d,g),star);
   const gearStar=mode==='pressure'?Math.max(1,star-1):star;
   const models=d.fixedEquipmentCatalog.atStar(gearStar);
   // Midband same-star gear and nonzero AP, not stage S0 or natural-earned.
-  for(const m of g.party){
+  for(const [index,m] of g.party.entries()){
+    if(control&&index!==slot){g.party[index]=structuredClone(control.party[index]);continue;}
     m.lv=mode==='pressure'?star*10-9:star*10-5;m.ap=star*(mode==='pressure'?40:250);train(m);
     // Reset recommendation candidates per member: independently allocated real items, distinct minted UIDs.
     g.storage.gear=mintFixedEquipmentBatch(d.fixedEquipmentCatalog,g,
@@ -63,7 +88,7 @@ function prepare(star){
   return g;
 }
 // Same roster, AP, skills, quality and gear across role variants. Slots are
-// filled with a same-rank pair (upper ★ uses one high rank and one low rank).
+// filled in priority order, up to the current member's capacity.
 // The mode alters only magic stones. Non-role slots use neutral fixed choices.
 function stoneIds(mode,star,i){
  const common=['proc_poison','proc_burn','proc_bleed','proc_bind','proc_blind','proc_burn'];
@@ -80,12 +105,16 @@ function kit(g,star,mode){
  const rank=star<5?'low':star<9?'mid':'high', stones=emptyMagicStoneState();
  g.party.forEach((m,i)=>{
   const group=catalog.weaponGroup(gearDef(d,m.equip.weapon).kind);
+  let remaining=magicStoneCapacity(m.lv);
   stoneIds(mode,star,i).forEach((effect,index)=>{
    const def=catalog.effect(effect), itemId=['gem',def.group_specific?group:'all',effect,mode==='pressure'?'low':index===0?rank:'low'].join('_');
-   assert(catalog.item(itemId)?.unlockStar<=star,itemId);
+   const item=catalog.item(itemId);
+   assert(item,itemId);
+   if(item.cost>remaining)return;
+   remaining-=item.cost;
    stones.instances.push({uid:'ms:'+stones.nextUid++,itemId,ownerMemberId:m.id,slotIndex:index});
   });
-  validateMagicStoneLoadout(stones.instances.filter(x=>x.ownerMemberId===m.id),{star,group});
+  validateMagicStoneLoadout(stones.instances.filter(x=>x.ownerMemberId===m.id),{level:m.lv,group});
  });
  g.magicStoneV1=stones;
  return g;
@@ -97,7 +126,9 @@ function roster(star){
  const result=[];
  const nodes=d.worldRoutes.nodes.filter(n=>!n.pending&&n.rank===star).sort((a,b)=>a.id.localeCompare(b.id));
  for(const n of nodes){
-  const rows=d.dungeonFloors.filter(x=>x.dungeonId===n.id).sort((a,b)=>a.floor-b.floor);
+  const data=siteData(n);
+  const rows=structuredClone(d.dungeonFloors.filter(x=>x.dungeonId===n.id)).sort((a,b)=>a.floor-b.floor);
+  rows.forEach(applyFormationChanges);
   const ordinary=rows.filter(x=>x.worldEncounter?.formation&&!x.worldFixedEncounter);
   const fixed=rows.filter(x=>x.worldFixedEncounter);
   // One authored normal formation draw per node and seed; category of actual draw is retained.
@@ -105,16 +136,16 @@ function roster(star){
    if(ordinary.length){
     const row=ordinary[i%ordinary.length];
     const seed=seedFor('phaseBF',n.id,row.floor,i,'field');
-    const enemies=makeEncounter(d,n.id,row.floor,rngFor(seed));result.push({n,row,seed,trial:i,enemies,role:roleOf(enemies)});
+    const enemies=makeEncounter(data,n.id,row.floor,rngFor(seed),{rowOverride:row});result.push({n,row,seed,trial:i,enemies,role:roleOf(enemies)});
    }
    for(const row of fixed){
     const seed=seedFor('phaseBF',n.id,row.floor,i,'fixed');
-    const enemies=makeEncounter(d,n.id,row.floor,rngFor(seed));result.push({n,row,seed,trial:i,enemies,role:roleOf(enemies)});
+    const enemies=makeEncounter(data,n.id,row.floor,rngFor(seed),{rowOverride:row});result.push({n,row,seed,trial:i,enemies,role:roleOf(enemies)});
    }
    for(const option of n.bounties??[]){
     const row=floorRow(d,n.id,option.floors[i%option.floors.length]);
     const seed=seedFor('phaseBF',n.id,row.floor,i,'bounty',option.id);
-    const enemies=makeWorldBountyOffer(d,n.id,row,option,'all',rngFor(seed)).enemies;
+    const enemies=makeWorldBountyOffer(data,n.id,row,option,'all',rngFor(seed)).enemies;
     result.push({n,row,seed,trial:i,enemies,role:roleOf(enemies)});
    }
   }
@@ -141,7 +172,9 @@ for(const star of stars){
  const missing=modes.some(m=>!fixtures?.has(`${star}/${m}`));
  const base=missing&&(!fixtures||process.env.FIXTURE_ALLOW_MISSING==='1')?prepare(star):null;const teams=new Map(modes.map(m=>{
    const frozen=fixtures?.get(`${star}/${m}`);
-   const team=frozen?structuredClone(frozen):base?kit(structuredClone(base),star,m):null;
+   const team=frozen?structuredClone(frozen):!base?null:
+     mode==='jobs'&&m!=='balanced'?kit(prepare(star,m,base),star,'balanced'):
+     kit(structuredClone(base),star,m);
    assert(team,`missing frozen fixture ${star}/${m}`);
    for(const p of team.party){p.hp=maxHp(d,p);p.mp=maxMp(d,p);assert(equipmentWeight(d,p).ok);}
    return [m,team];
@@ -154,16 +187,17 @@ for(const star of stars){
   for(const [m,team] of teams) for(const accuracy of accuracies){
    const k=resumeKey({star,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed});if(completed.has(k))continue;
    const g=structuredClone(team), enemies=structuredClone(cell.enemies);
-   const context={...activeWorldEnemyCombatRules(d),dungeonId:cell.n.id,floor:cell.row.floor};
+   const data=siteData(cell.n);
+   const context={...activeWorldEnemyCombatRules(d),enemyProfileRevision:data.enemyProfileRevision,dungeonId:cell.n.id,floor:cell.row.floor};
    applyEnemyTacticsForRun(context,enemies);applyScopedBossBasicAttacks(context,enemies);
-   const b=createBattle(d,g,{enemies,seed:cell.seed,firstBattle:true,canFlee:false,horizonMpBudget:horizonAllowance(d,g)??null,expeditionStoneSnapshot:expeditionMagicStoneSnapshot(g)});
+   const b=createBattle(data,g,{enemies,healingRulesGeneration:departure.healingRulesGeneration,onHitStackingGeneration:departure.onHitStackingGeneration,seed:cell.seed,firstBattle:true,canFlee:false,horizonMpBudget:horizonAllowance(d,g)??null,expeditionStoneSnapshot:expeditionMagicStoneSnapshot(g)});
    if(m!=='none')assert.equal(b.magicStoneLoadouts?.length,6);
    let incoming=0, outgoing=0, incomingEnemy=0, actionCounts={};
-   const r=runBattle(d,g,b,cell.seed,accuracy,'standard',{maxQuestions:300,
+   const r=runBattle(data,g,b,cell.seed,accuracy,'standard',{maxQuestions:300,
     onHit:hit=>{if(hit.target?.side==='ally'){incoming+=hit.damage??0;if(hit.source?.side==='enemy')incomingEnemy+=hit.damage??0;}else if(hit.target?.side==='enemy'&&hit.source?.side==='ally')outgoing+=hit.damage??0;},
     onAction:e=>{if(!e.blocked){const k=e.type==='skill'?d.skills.get(e.skillId)?.kind??'skill':e.type;actionCounts[k]=(actionCounts[k]??0)+1;}}
    });
-   const row={star,role:cell.role,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed,trial:cell.trial,formation:cell.enemies[0].formationId??null,enemies:cell.enemies.map(e=>e.monsterId),...r,incoming,incomingEnemy,outgoing,actionCounts};
+   const row={star,enemyProfileRevision:data.enemyProfileRevision,role:cell.role,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed,trial:cell.trial,formation:cell.enemies[0].formationId??null,enemies:cell.enemies.map(e=>e.monsterId),...r,incoming,incomingEnemy,outgoing,actionCounts};
    appendFileSync(out,JSON.stringify(row)+'\n');done++;
   }
  }

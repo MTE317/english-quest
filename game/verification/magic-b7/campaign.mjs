@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {getPolicy,ACCURACIES,retryPenalty,retreatReason,canBuyFeather,shouldPrioritizeDiscovery} from '../step2-simulation/policy.mjs';
 import assert from 'node:assert/strict';
 import {writeFileSync,readFileSync,existsSync,renameSync} from 'node:fs';
-import {loadLiveData,loadLiveLearning} from '../difficulty-design/live-data.mjs';
+import {loadLiveData,loadLiveLearning,loadPublicAdventureData} from '../difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {GameSession} from '../../js/save.js';
 import {worldEntries,worldDataForRun} from '../../js/world-journey.js';
@@ -35,12 +35,17 @@ import {RARITY_FIRST_IDS} from '../../js/rarity-first.js';
 import {runBattle,seedFor,useInterBattleItems,emptyCost} from '../step2-simulation/replay-combat.mjs';
 import {rngFor,prepareNextBattle} from '../../../sim/balance.mjs';
 const fixedRelease=process.env.FIXED_RELEASE==='1';
-const d=await loadLiveData(fixedRelease?{fixedEquipmentPublicRelease:true}:{});
+const adventure=process.env.PUBLIC_CAMPAIGN==='1'?await loadPublicAdventureData():null;
+if(adventure){
+ assert(fixedRelease && process.env.NEW_MAGIC==='1');
+ assert.deepEqual(adventure.catalog.activeLearningTypes,['words']);
+}
+const d=adventure?.data??await loadLiveData(fixedRelease?{fixedEquipmentPublicRelease:true}:{});
 if(fixedRelease)assert(d.magicStoneRecipesV1?.complete,'正式な魔石レシピが必要です');
 assert(materialAActive(d));
 assert(d.worldDiscovery);
-const lex=(await loadLiveLearning()).lexicon;
-const scheduler=new Scheduler(JSON.parse(readFileSync(new URL('../../../data/srs.json',import.meta.url),'utf8')));
+const lex=adventure?.catalog.lexicon??(await loadLiveLearning()).lexicon;
+const scheduler=new Scheduler(adventure?.srs??JSON.parse(readFileSync(new URL('../../../data/srs.json',import.meta.url),'utf8')));
 const repoRoot=fileURLToPath(new URL('../../../',import.meta.url));
 const SHA=execFileSync('git',['rev-parse','HEAD'],{cwd:repoRoot,encoding:'utf8'}).trim();
 if(process.env.BASE_SHA)assert.equal(process.env.BASE_SHA,SHA,'checkout differs from requested SHA');
@@ -69,7 +74,7 @@ const effectMode=process.env.EFFECTS??'standard';
 assert(['standard','none'].includes(effectMode));
 const recoveryPolicy=p.nativeRecovery?'native':'threshold',routePrep=p.routePrep,stopTarget=process.env.STOP_TARGET??(fixedRelease?'first-regional-3':'map20-main');
 const routeCap=stopTarget==='first-regional-3'?3:12;
-const config={runnerSHA,routeCap,engineTrees,accuracy,seedTag,profile,effectMode,maxQuestionsPerBattle,...(fixedRelease?{fixedRelease:true}:{})};
+const config={...(adventure?{words:lex.words.length,publicCampaign:true}:{}),runnerSHA,routeCap,engineTrees,accuracy,seedTag,profile,effectMode,maxQuestionsPerBattle,...(fixedRelease?{fixedRelease:true}:{})};
 const learnClock=()=>Date.UTC(2026,0,1,3)+Math.floor(totals.questions/180)*86400000+(totals.questions%180)*30000;
 assert(accuracy>0&&accuracy<=1&&Number.isInteger(limit)&&limit>0);
 class Storage{m=new Map();getItem(k){return this.m.get(k)??null;}setItem(k,v){this.m.set(k,String(v));}removeItem(k){this.m.delete(k);}}
@@ -443,6 +448,7 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
   if(!session.run.battle){fieldGold+=refreshBossEffect();startNextBattle(d,session);}
   if(session.run.state==='bounty_choice')continue;
   const battle=session.run.battle,bd=worldDataForRun(d,session.run);
+  if(adventure)assert.equal(bd.enemyProfileRevision,1);
   assert(battle);
   const battleSeed=seedFor(seed,battles,battle.enemies.map(e=>e.monsterId).join(','));
   const picker=new QuestionPicker({lex,store:learnStore,scheduler,stoneId:session.run.stoneId,nowMs:learnClock(),state:session.run.quiz});
