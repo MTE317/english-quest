@@ -65,7 +65,7 @@ test('旧AP形式は変換せず、現行の遠征・全滅では育成済みAP�
 
 test('16から15への変更で超えた技能だけを外し、強化Lv・奥義・習得を保持する', () => {
   const game=fresh(), m=game.party[0];
-  const actions=jobSkills(data,'monk',m).filter(s=>!s.isFinal && s.kind!=='passive').map(s=>s.id);
+  const actions=jobSkills(data,'monk',m).filter(s=>!s.isFinal && s.kind!=='passive' && s.id!=='V2-monk-A92').map(s=>s.id);
   const passives=jobSkills(data,'warrior',m).filter(s=>s.kind==='passive').map(s=>s.id);
   for(const ids of [actions,passives]) assert.equal(ids.reduce((v,id)=>v+data.skills.get(id).cost,0),16);
   const ultimate=['V2-warrior-U01'];

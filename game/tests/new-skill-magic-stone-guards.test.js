@@ -6,7 +6,7 @@ import {loadPublicGameData} from '../verification/difficulty-design/live-data.mj
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
 import {maxHp,maxMp,gearDef} from '../js/character.js';
 import {changeJob,jobWeightPlan,learnAndEquipSkill,effectiveSkill} from '../js/growth.js';
-import {createBattle,makeEnemy,setPending,resolvePending,skillMp} from '../js/battle.js';
+import {createBattle,makeEnemy,setPending,resolvePending,skillMp,battleStats} from '../js/battle.js';
 import {emptyMagicStoneState,expeditionMagicStoneSnapshot} from '../js/magic-stone-state.js';
 import {magicStoneCatalog as stones} from '../js/magic-stone-catalog.js';
 import {GUARD_ROWS,GUARD_EFFECTS} from '../js/magic-stone-skill-guard-data-v895.js';
@@ -190,4 +190,33 @@ test('氷砕撃は凍結中の敵に追加威力を得て凍結を解除する',
     }
   }
   assert(landed>0);
+});
+
+test('再配置した魔力漏出と防御低下は選択対象だけに作用する',()=>{
+  let leaks=0,down=0;
+  for(const seed of [110,111,112,113,114,115]){
+    const ghost=fixture('V2-necromancer-A06',{seed});
+    ghost.b.allies[ghost.actor].soul=1;
+    act(ghost);
+    if(ghost.b.enemies[0].statuses.weaken){leaks++;assert.equal(ghost.b.enemies[0].statuses.weaken.turns,3);}
+    assert.equal(ghost.b.enemies[0].statuses.bind,undefined);
+    const shot=fixture('V2-pirate-A04',{seed,count:5});
+    act(shot,{targets:[0,1,2,3]});
+    for(const enemy of shot.b.enemies.slice(0,4)){
+      const debuff=enemy.masterDebuffs?.[shot.id+':def'];
+      if(debuff)down++;
+      assert.equal(enemy.statuses.fear,undefined);
+    }
+    assert.equal(shot.b.enemies[4].masterDebuffs?.[shot.id+':def'],undefined);
+  }
+  assert(leaks>0);assert(down>0);
+});
+test('幸運の札の運上昇を実際の会心率と異常耐性にも反映する',()=>{
+  const f=fixture('V2-gambler-A09');
+  const before=battleStats(data,f.game,f.b,f.actor);
+  act(f,{target:f.actor});
+  const after=battleStats(data,f.game,f.b,f.actor);
+  assert(after.luk>before.luk);
+  assert(after.crit>before.crit);
+  assert(after.statusResist>before.statusResist);
 });

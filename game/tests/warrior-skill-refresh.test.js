@@ -42,7 +42,7 @@ test('the playtest catalog and common capacity are selected only for new playtes
 
   const game = newGame(preview);
   const member = warrior(game);
-  assert.deepEqual(jobSkills(preview, 'warrior', member).map(skill => skill.id).sort(), raw.warriorSkillRefresh.skills.map(skill => skill.id).sort());
+  assert.deepEqual(jobSkills(preview, 'warrior', member).map(skill => skill.id).sort(), [...raw.warriorSkillRefresh.skills.map(skill => skill.id), id('A92')].sort());
   assert.deepEqual(capacity(preview, member), { actions: 15, passives: 15 });
   assert.equal(learnBlock(preview, member, preview.skills.get('warrior_A01')), 'そのスキルはない');
   assert.throws(() => normalizeGame(released, game), /刷新技能の試遊設定/);
