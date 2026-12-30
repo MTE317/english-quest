@@ -39,7 +39,7 @@ import {
 } from '../growth.js?v=enemy-redesign-runtime-3';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=enemy-redesign-runtime-3';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=enemy-redesign-runtime-3';
-import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 
 import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=enemy-redesign-runtime-3';
@@ -47,7 +47,6 @@ import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
-import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';
 import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=material-detail-1';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { skillRefreshJobGrades } from '../skill-refresh.js';

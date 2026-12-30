@@ -1,7 +1,6 @@
 // B-1〜3: magic-stone materials use their own live source tables and reward rules.
 import { MAGIC_STONE_UNIQUE_MATERIALS } from './magic-stone-unique-data.js';
 import { MAGIC_STONE_IMPRINTS, MAGIC_STONE_SITE_IMPRINTS } from './magic-stone-imprint-data.js';
-export const magicImprintId=family=>'ms_imprint_'+family.replace(':','_');
 const bands=['low','mid','high'], ranks=['下級','中級','上級'];
 export const magicCoreId=star=>'ms_core_'+bands[Math.floor((star-1)/4)];
 const material=(id,name,rank,description,stoneType)=>Object.freeze({id,name,rank,kind:'magic_stone_material',sellable:false,description,stoneType});

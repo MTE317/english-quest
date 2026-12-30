@@ -1,5 +1,5 @@
 import { materialAActive, materialASite, jewelId } from '../material-economy-a.js';
-import { stoneV3Active, siteStoneSources, siteStoneProfile, enemyStoneProfile, STONE_V3, equipStone, imprintStone } from '../adventure-stones-v3.js';
+import { stoneV3Active, siteStoneProfile, enemyStoneProfile, STONE_V3, equipStone, imprintStone } from '../adventure-stones-v3.js';
 import { affixV4Active, dungeonProfileV4, dungeonGearWeightV4, V4_THEME_NAMES } from '../affix-design-v4.js';
 import { BOUNTY_NAMED_EPIC_RATE } from '../named-drop-balance.js?v=named-balance-1';
 import { DUNGEON_LOOT_CATEGORIES, dungeonLootProfile, dungeonLootCategoryWeight, dungeonThemeLabel } from '../dungeon-loot-profile.js';
@@ -175,12 +175,6 @@ export function lootThemeChip(key,label,priority) {
 
 export function lootCategoryIcon(key) { return spriteIcon(CATEGORY_SPRITES[key]); }
 
-// Same actual-rate display in purchased habitat and the searchable loot catalog.
-export function stoneSiteInfo(data,id){
-  if(!stoneV3Active(data))return null;
-  const p=siteStoneProfile(id),src=siteStoneSources(id);if(!p||!src)return null;
-  return {p,src};
-}
 function materialTendencyGroup(title,pairs,names,suffix,materialSprite,materialId) {
   const total=pairs.reduce((sum,[,weight])=>sum+weight,0);
   const ordered=pairs.filter(([,weight])=>weight>0).sort((a,b)=>b[1]-a[1]);

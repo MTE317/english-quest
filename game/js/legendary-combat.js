@@ -148,7 +148,6 @@ export function runLegendary(data,g,b,i,s,target,cm,action,ctx){
      if(id==='demon_lord_A09'&&a.demonForm&&--a.demonForm.remaining<=0)delete a.demonForm;
    }
  }else if(id.startsWith('sword_saint_')){
-   const stage=a.swordChainId===id?a.swordChainStage??0:0;
    if(id==='sword_saint_A04'){
      ctx.healRaw(i,Math.floor(maxHp(data,m)*value([.08,.10,.12],L)));
      if(modern)grantMasterEffect(b,i,id,{values:{cut:.05},remaining:1,source:i,skillId:id});

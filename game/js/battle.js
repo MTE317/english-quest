@@ -8,13 +8,13 @@ import {individualExtraPolicy,beginIndividualExtraOpportunity,recordIndividualEx
 import {bossChoicePolicy,individualChoicePolicy,recordBossChoice,recordRedesignEnemyHit,recordRedesignPlayerHit,
  finishBossChoice,bossIncomingDefenseRate,bossRecordDirectPlayerHit,finishBossPlayerAction,invalidateBossOpportunity,bossChargeResolutionSkill,bossRecordEnemyTargets,bossRecordAllyRecovery,bossChargeResolutionTargets,bossFirstSlotCharge,recordBossEnemyStatus,reconcileBossStatusEnds,bossChainTargets} from './enemy-redesign-bosses.js?v=enemy-redesign-runtime-3';
 import {initEnemySpecial,specialCanQueue,specialRoundStart,specialBeforeEnemyTurn,specialBeforeHit,specialOnHpLoss,settleEnemySpecials,
-  specialActionChoice,performEnemySpecial,cancelEnemySpecialPending,specialAttackModifiers,spendSpecialAttackModifier,
+  specialActionChoice,performEnemySpecial,cancelEnemySpecialPending,
   specialDamageAffinity,classifyEnemyDamage,settleEnemyAbsorption,accumulateEnemyReflection,flushEnemyReflection,
   ensureSpecialAttackPath,specialStealable,specialRewardEnemies,specialSkillAvailable,specialSkillVariant,specialSkillPerformed,specialCoverFor,endSpecialCover,markSpecialParry,markSpecialDamageSeen,specialChargeResolved} from './enemy-redesign-special.js?v=enemy-redesign-runtime-3';
 import {initEnemyPassives,passiveStat,passiveBeforeRound,passiveBeforeEnemyAction,passiveAttackMultiplier,
   passiveEnemyAttackHit,passiveDamageFactor,passiveLimitLethal,passiveTrackHit,passiveEndAction,
   passiveBeforeStatusChance,passiveStatusAttempted,passiveStatusApplied,passiveStatusEnded,
-  passiveCoverTarget,passiveCoverFactor,passiveCovered,passiveEnemyPriority,passiveAfterEnemySkill,passiveEnemyEvaded,passiveExtraSlot,passiveEnemySkillAllowed,passiveForcedChoice,passiveEnemyActionBlocked,passiveEnemySkillVariant,passiveEnemyTarget,passiveEndRound,passiveActionCount,passiveSlotSkill} from './enemy-redesign-passives.js?v=enemy-redesign-runtime-3';
+  passiveCoverTarget,passiveCoverFactor,passiveEnemyPriority,passiveAfterEnemySkill,passiveEnemyEvaded,passiveExtraSlot,passiveEnemySkillAllowed,passiveForcedChoice,passiveEnemyActionBlocked,passiveEnemySkillVariant,passiveEnemyTarget,passiveEndRound,passiveActionCount,passiveSlotSkill} from './enemy-redesign-passives.js?v=enemy-redesign-runtime-3';
 import {applyEnemyProfile} from './enemy-profile-v1.js';
 import { enemyAccuracy } from './enemy-accuracy-v6.js';
 import { effectiveEvasion, sweepMultiplier, weaponAccuracy } from './weapon-combat-v6.js';
@@ -93,12 +93,12 @@ import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference
 import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=enemy-redesign-runtime-3';
 import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities, learnMonsterAction, learnMonsterPassive, enemyAffinityDiscovery } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
-import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
+import { masterTags, weaponSkill, songSkill, passiveRules, ruleNumber, matchesTag,
   masterRegenAmount, applySongFinale, scopeMatches, masterCondition, grantProtection, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
   masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity, finishMasterRoundEffects,
   masterCoverTarget, onMasterCover, hpPayment, spendHpPayment, ownedBlessing, advancedSkillBlock, advancedTargetBlock, payAdvancedCosts,
   masterShieldRoom, receivedShieldAmount, LIFE_BARRIER, receivedMealHealing, grantBlessing, absorbMasterShields, resolveBrokenBlessings,
-  activeDuel, tacticalDefIgnore, prepareDuelAttack, targetedEvasion, readGuardCut, finishReadGuards,
+  tacticalDefIgnore, prepareDuelAttack, targetedEvasion, readGuardCut, finishReadGuards,
   consumeStatusPreparation, clearDefeatedTacticalTargets, resetTacticalState, duelVictory, noteDuelHit, applyTacticalRules,
   directMagic, cloneCount, snapshotCloneDefense, cloneDefense, specialistAccuracy, specialistCrit,
   notePrimaryKill, recordSelfSupport, applySpecialistRules,

@@ -35,21 +35,6 @@ export function loadFile(name) {
   return name.toLowerCase().endsWith('.json') ? loadJson(name) : loadCsv(name);
 }
 
-/**
- * いくつかのファイルをまとめて読む。1つ失敗してもほかは読む。
- * → { files: { 名前: 結果 }, failures: { 名前: エラーメッセージ } }
- */
-export async function loadFiles(names) {
-  const results = await Promise.allSettled(names.map(loadFile));
-  const files = {};
-  const failures = {};
-  results.forEach((r, i) => {
-    if (r.status === 'fulfilled') files[names[i]] = r.value;
-    else failures[names[i]] = r.reason?.message ?? String(r.reason);
-  });
-  return { files, failures };
-}
-
 /** 別管理のコンテンツはファイルが存在する公開環境だけで読み込む。 */
 export async function loadOptional(name) {
   try { return await loadFile(name); }
