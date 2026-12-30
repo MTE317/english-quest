@@ -2,7 +2,6 @@ import {specialRewardEnemies} from './enemy-redesign-special.js?v=enemy-redesign
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
 import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js';
-import { validateFocus } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
 import { fixedEquipmentRun, assertFixedParty, fixedSiteForNode, assertFixedRewardRng } from './fixed-equipment-acquisition.js';
 import { materialAActive, jewelMultiplier, rollClearMaterialA, validFirstMaterialChoice } from './material-economy-a.js';
 import { materialCleanupActive } from "./material-cleanup.js";
@@ -97,12 +96,12 @@ export function allowedStones(lex) {
  * 遠征を始める：入る前の状態を写してから、日数を使う
  * @param quizState QuestionPicker の toState()（出題の状態）
  */
-export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions, equipmentFocus }) {
+export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions }) {
   if(fixedEquipmentRun(session.game)){assertFixedParty(data,session.game);if(!publicDiscoveryExpedition(data)||!worldNode(data,dungeonId))throw Error('固定装備の遠征対象外です。');}
   if(publicDiscoveryExpedition(data)&&!worldNode(data,dungeonId))throw Error('この冒険先はまだ発見していません。');
   assertExpeditionWeight(data, session.game, session.run);
   recoverTownParty(data, session.game, session.run);
-  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions, equipmentFocus });
+  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions });
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const dg = data.dungeons.get(dungeonId);
   if (!dg) throw new Error(`ダンジョン ${dungeonId} がない`);
@@ -387,15 +386,13 @@ function prepareLegacyDeparture(data,session,node,{bountyLure,dropIncenseId,alch
   return {shared,alchemy,guards,dropIncense};
 }
 
-function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions, equipmentFocus }) {
+function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions }) {
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const v4=affixV4Active(data);
   const preflight=v4?structuredClone(session.game):session.game;
   ensureWorldJourney(data,preflight);
   const node = worldEntries(data, preflight, worldStoneId).find(n => n.id === dungeonId);
   if (!node) throw new Error('この転移石から出発できる入口ではありません');
-  const focus=fixedEquipmentRun(session.game)
-    ?validateFocus(data.fixedEquipmentCatalog,node.rank,equipmentFocus):null;
   const fee = data.worldRoutes.expeditionFee;
   if (session.game.gold < fee) throw new Error('遠征費が足りません');
   if(!v4&&(adventureSelection?.length||adventureQuote))throw Error('冒険追加効果はまだ利用できません。');
@@ -418,7 +415,6 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     if(fixedEquipmentRun(game)){
       run.fixedEquipmentSchema=game.fixedEquipmentSchema;
-      if(focus)run.equipmentFocus=focus;
       run.fixedEquipmentRng=Math.imul((seed>>>0)^0xa9e2041d,0x9e3779b1)>>>0;
       run.magicStoneRewardRng=Math.imul((seed>>>0)^0x715cb9e3,0x9e3779b1)>>>0;
     }
@@ -457,7 +453,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     for (const [slot, choice] of guards) burnIncense(data, run, game, typeof choice==='string'?choice:choice.id, choice.target,slot,node.rank);
     // 入口とお香は出発時の一度だけ記録する。分岐や途中の焚き直しでは更新しない。
     const map=ensureWorldJourney(data,game);
-    map.lastDeparture = { worldStoneId, dungeonId, ...(focus?{equipmentFocus:focus}:{}), ...(v4?{adventureSelection:structuredClone(selection)}:shared
+    map.lastDeparture = { worldStoneId, dungeonId, ...(v4?{adventureSelection:structuredClone(selection)}:shared
       ? {slots:Object.fromEntries(Object.entries(shared).map(([k,v])=>[k,{id:v.id,target:v.target}]))}
       : {alchemy:structuredClone(alchemySelection ?? {}),resistance:Object.fromEntries(guards)}) };
     game.gold -= fee;

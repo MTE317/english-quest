@@ -77,20 +77,26 @@ test('settled victory: only defeated enemies contribute to catalysts, including 
   assert.deepEqual(earn({fled:true}),[]);
   assert.deepEqual(earn({hp:1}),[]);
 });
-test('actual departure, victorious settlement, reload and no duplicate payout',()=>{
+test('actual departure ignores retired equipment focus, settles victory, reloads and does not pay twice',()=>{
   const mem=storage(),session=new GameSession({storage:mem});const g=fresh();
   g.gold=1000000;g.storage.materials=supply(1);
   const site=worldEntries(d,g,d.worldRoutes.startStone).find(n=>n.id==='map1_grassland')??worldEntries(d,g,d.worldRoutes.startStone).find(n=>n.rank===1&&!n.bounties?.length);
   assert.ok(site);
   const selection=selection3;
   const quote=quoteAdventureEffectsV4(g,adventureContextV4(d,g,site.id),selection);
+  const equipmentFocus={mode:'precise',category:'weapon',subtype:'sword'};
+  g.worldJourney.lastDeparture={worldStoneId:d.worldRoutes.startStone,dungeonId:site.id,equipmentFocus};
   assert.ok(session.startNew(g));
-  const equipmentFocus={mode:'precise',category:'accessory',subtype:'acc_stat'};
   const options={dungeonId:site.id,seed:1234,quizState:{},adventureSelection:selection,adventureQuote:quote};
-  assert.throws(()=>startRun(d,session,{...options,equipmentFocus:{...equipmentFocus,subtype:'invalid'}}),/現★/);
-  assert.equal(session.inDungeon,false);
+  const baseline=new GameSession({storage:storage()});
+  assert.ok(baseline.startNew(structuredClone(g)));
+  startRun(d,baseline,options);
   startRun(d,session,{...options,equipmentFocus});
-  assert.deepEqual(session.run.fixedEquipmentDropSite.focus,equipmentFocus);
+  assert.deepEqual(session.run.fixedEquipmentDropSite,baseline.run.fixedEquipmentDropSite);
+  assert.equal(session.run.fixedEquipmentRng,baseline.run.fixedEquipmentRng);
+  assert.equal(session.run.equipmentFocus,undefined);
+  assert.equal(session.run.fixedEquipmentDropSite.focus,undefined);
+  assert.equal(session.game.worldJourney.lastDeparture.equipmentFocus,undefined);
   assert.ok(fixedEquipmentRun(session.run));assert.deepEqual(session.game.storage.materials,{});
   const startingUid=session.game.nextUid;
   startNextBattle(d,session);
@@ -110,8 +116,9 @@ test('actual departure, victorious settlement, reload and no duplicate payout',(
   assert.equal(session.game.nextUid,startingUid+count);
   const reload=new GameSession({storage:mem});
   assert.equal(reload.run.fixedEquipmentDropSite.revision,3);
-  assert.deepEqual(reload.run.fixedEquipmentDropSite.focus,equipmentFocus);
-  assert.deepEqual(reload.game.worldJourney.lastDeparture.equipmentFocus,equipmentFocus);
+  assert.equal(reload.run.equipmentFocus,undefined);
+  assert.equal(reload.run.fixedEquipmentDropSite.focus,undefined);
+  assert.equal(reload.game.worldJourney.lastDeparture.equipmentFocus,undefined);
   assert.equal(reload.loadStatus,'ok');assert.equal(reload.run.backpack.gear.length,count);
   assert.equal(reload.game.nextUid,startingUid+count);
   assert.throws(()=>afterBattle(d,reload),/戦闘はまだ終わっていません/);

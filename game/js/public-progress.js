@@ -39,7 +39,7 @@ function assertDropState(data, run) {
   if (!star) throw Error('固定装備の遠征地点が不正です。');
   const { siteCategory, focus } = fixedDropOptionsForRun(run, run.dungeonId, star);
   const revision = run.fixedEquipmentDropSite.revision;
-  // 進行中の旧遠征は出発当時の抽選を維持。現在の地点補正・絞り込みで上書きしない。
+  // 進行中の旧遠征は出発当時の抽選を維持。現在の地点補正で上書きしない。絞り込みは廃止前に開始した遠征のみ復元する。
   if (revision == null || revision === 1 || revision === 2) return;
   if (revision !== 3) throw Error('固定装備の抽選世代が不正です。');
   const catalog = data.fixedEquipmentCatalog;
