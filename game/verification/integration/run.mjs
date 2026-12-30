@@ -8,6 +8,7 @@ import {loadPublicAdventureData} from '../difficulty-design/live-data.mjs';
 import {magicStoneCatalog} from '../../js/magic-stone-catalog.js';
 import {defaultPartySpecs} from '../../js/game-state.js';
 import {substitutes} from './jobs.mjs';
+import {pinEnemyBehaviorRelease} from '../../js/enemy-redesign-runtime.js';
 import {rates,summarizeBattles,summarizeTrips} from './summary.mjs';
 
 const [stage,output,count,star,job] = process.argv.slice(2);
@@ -26,7 +27,8 @@ const sites = d.worldRoutes.nodes.filter(n=>!n.pending);
 const gems = magicStoneCatalog.listItems();
 const jobs = substitutes(d,defaultPartySpecs(d));
 if(job)assert(jobs.includes(job),job);
-const manifest = {job,star:star?+star:undefined,sha,node:process.version,stage,limit,rates,jobs:d.jobs.length,
+const enemyRelease={};pinEnemyBehaviorRelease(enemyRelease);
+const manifest = {...enemyRelease,job,star:star?+star:undefined,sha,node:process.version,stage,limit,rates,jobs:d.jobs.length,
   skills:d.skills.size,sites:sites.length,gear:d.fixedEquipmentCatalog.models.length,
   gems:gems.length,recipes:gems.reduce((n,g)=>n+d.magicStoneRecipesV1.get(g.itemId).options.length,0),
   words:catalog.lexicon.words.length};
@@ -57,7 +59,8 @@ if (smoke || stage==='campaign') {
   for (const tag of (smoke ? ['a'] : ['a','b','c'])) for (const accuracy of (smoke ? [.9] : rates)) {
     const path = join(out,'campaign-'+tag+'-'+accuracy+'.jsonl');
     run('magic-b7/campaign.mjs',[accuracy,tag],{BASE_SHA:sha,PUBLIC_CAMPAIGN:'1',FIXED_RELEASE:'1',
-      NEW_MAGIC:'1',MAX_TRIPS:String(smoke?2:limit),STOP_TARGET:'map20-main',EFFECTS:'none'},path);
+      NEW_MAGIC:'1',MAX_TRIPS:String(smoke?2:limit),STOP_TARGET:'map20-main',EFFECTS:'none',FOCUS:'auto',
+      ...(!smoke?{CHECKPOINT:join(out,'checkpoint-'+tag+'-'+accuracy+'.json'),ARENA_CHECKPOINT_DIR:join(out,'arena-checkpoints-'+tag+'-'+accuracy)}:{})},path);
     const result = summarizeTrips(read(path),sha,accuracy);
     trips.push(result);
     console.log(result);

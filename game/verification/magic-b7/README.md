@@ -50,3 +50,28 @@ python $dir/bundle.py raw-output-directory results-directory
     FIXED_RELEASE=1 NEW_MAGIC=1 EFFECTS=none STOP_TARGET=map20-main PROFILE=standard MAX_TRIPS=300 MAX_BATTLES=1800 ROUTE_CAP_REPAIR=1 CHECKPOINT=repaired-natural.checkpoint.json node game/verification/magic-b7/campaign.mjs 1 magicB7A > repaired-natural.jsonl
 
 修正版runnerで新規開始した短期独立系列も保存する。旧の「★3まで」に限定されたデータと、修正後の自然進行分岐を区別。checkpointを改変せず追加検証に利用した。別の戦闘診断は earned-boss.mjs にて実取得checkpointの複製を用い、同じ著作済みボスの独立4乱数で満タン/60%MP/実素材による追加制作を比較した。ゲームや敵の性能は変更しない。
+
+### 現行公開版の自然進行再測定
+
+以前の保存済み結果は再計算しない。新規系列を作る。
+
+```sh
+PUBLIC_CAMPAIGN=1 FIXED_RELEASE=1 NEW_MAGIC=1 EFFECTS=none FOCUS=auto \
+  STOP_TARGET=map20-main MAX_TRIPS=220 CHECKPOINT=/tmp/campaign-new.json \
+  ARENA_CHECKPOINT_DIR=/tmp/campaign-new-gates \
+  node game/verification/magic-b7/campaign.mjs .9 seedA > /tmp/campaign-new.jsonl
+```
+
+`FOCUS=auto` は弱い武器を無料で絞る条件（当★で非法なら武器カテゴリ）。`FOCUS=none` は絞り込みなし。
+有償効果は `EFFECTS=none` と `standard` で独立比較する。standard は現行の探索/戦闘効果だけを
+実在庫・予算・1～3枠で選ぶ（発見、攻勢、魔物、賞金首の順。不要・不足時は選ばない）。
+新仕様で廃止された有償装備絞り込み、品質指定、途中購入は実行しない。
+戦闘のAP獲得は実報酬から計上し、AP支出・持ち帰ったAP・巻戻しによる差を分離する。
+素材の抽選量と町に戻った実数も区別する。発動拒否は技能使用件数に含めない。
+
+自然系列は初期6人固定。闘技場・転職を行ったと扱わない。
+オプションのゲート保存は、実際に指定地点を踏破・条件成立した最初の観測時点で
+`job_arena_N-first-observed-gate.json` / `champion_arena_N-first-observed-gate.json` を作成する。
+初期の前階級未制覇の記録も含むため、別の闘技場検証では現行入場条件を再確認し、
+前階級は同じ保存状態から実際に勝利する必要がある。ゲーム資産・学習データはすべて
+シミュレーター専用。プレイヤーのセーブは使用しない。

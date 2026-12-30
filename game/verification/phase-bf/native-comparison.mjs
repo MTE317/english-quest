@@ -17,12 +17,14 @@ import {jobSkills,learnBlock,learnAndEquipSkill,upgradeSkillBlock,upgradeSkill,c
 import {mintFixedEquipmentBatch,isFixedEquipmentGear} from '../../js/fixed-equipment.js';
 import {makeEncounter,makeWorldBountyOffer,floorRow} from '../../js/encounter.js';
 import {createBattle} from '../../js/battle.js';
-import {startRun,activeWorldEnemyCombatRules,applyScopedBossBasicAttacks} from '../../js/dungeon.js';
+import {startRun,applyScopedBossBasicAttacks} from '../../js/dungeon.js';
 import {applyEnemyBehaviors} from '../../js/enemy-redesign-runtime.js';
 import {applyEnemyTacticsForRun} from '../../js/enemy-tactics-rollout.js';
 import {currentEncounterRole} from '../../js/enemy-placement-role.js';
 import {emptyMagicStoneState,expeditionMagicStoneSnapshot,magicStoneProgressStar,validateMagicStoneLoadout} from '../../js/magic-stone-state.js';
 import {magicStoneCatalog as catalog,magicStoneCapacity} from '../../js/magic-stone-catalog.js';
+import {partyModes,partyRoster,partyBuildFor,assignPartyJobs,validatePartyFixture} from './party-comparison.mjs';
+import {gearModes,buildGearVariant,validateGearTeam} from './gear-comparison.mjs';
 import {horizonAllowance} from '../../js/horizon-skill-refresh.js';
 import {rngFor} from '../../../sim/balance.mjs';
 
@@ -35,6 +37,8 @@ startRun(d,session,{dungeonId:'map1_grassland',stoneId:'00',seed:117});
 const departure=session.run;
 assert.equal(departure.enemyProfileRevision,1);
 assert.equal(departure.enemyBehaviorRevision,1);
+assert.equal(departure.enemyBossRevision,1);
+assert(departure.enemyBossReleaseIds.length && departure.enemyIndividualReleaseIds.length);
 function siteData(node) {
  const run={...structuredClone(departure),dungeonId:node.id};
  pinEnemyStatsForSite(d,run,node);
@@ -47,15 +51,19 @@ const stars=process.argv.slice(2).map(Number);
 assert(stars.length&&stars.every(s=>Number.isInteger(s)&&s>=1&&s<=12));
 const draws=+(process.env.DRAWS??4), mode=process.env.MODE??'matched', out=process.env.OUT;
 assert(Number.isInteger(draws)&&draws>0 && (out||process.env.FIXTURES_ONLY==='1'));
-assert(['matched','roles','pressure','jobs'].includes(mode));
+assert(['matched','roles','pressure','jobs','gear','parties'].includes(mode));
 const jobIds=mode==='jobs'?substitutes(d,defaultPartySpecs(d)):[];
 if(process.env.PROBE_JOB)assert(jobIds.includes(process.env.PROBE_JOB));
-const modes=mode==='jobs'?['balanced',...(process.env.PROBE_JOB?[process.env.PROBE_JOB]:jobIds)]:mode==='matched'?['balanced']:mode==='pressure'?['pressure']:['none','physical','magic','defense','healing','status'];
+const customParty=process.env.PARTY_JOBS?.split(',').map(s=>s.trim())??null;
+if(customParty)assert(mode==='parties','PARTY_JOBS requires MODE=parties');
+const partyArms=mode==='parties'?(customParty?['balanced','custom']:partyModes):[];
+const partyRosters=new Map(partyArms.map(m=>[m,partyRoster(d,defaultPartySpecs(d),m,customParty)]));
+const modes=mode==='parties'?partyArms:mode==='gear'?gearModes:mode==='jobs'?['balanced',...(process.env.PROBE_JOB?[process.env.PROBE_JOB]:jobIds)]:mode==='matched'?['balanced']:mode==='pressure'?['pressure']:['none','physical','magic','defense','healing','status'];
 const accuracies=(process.env.ACCURACIES??'1,.9,.8').split(',').map(Number);
 assert(accuracies.every(a=>Number.isFinite(a)&&a>0&&a<=1));
 const pref={warrior:['attack','self_buff','passive'],knight:['ally_buff','party_buff','attack','passive'],thief:['attack','status','debuff','passive'],white_mage:['heal','heal_all','cure','cure_all','revive','passive'],bard:['party_buff','ally_buff','cure','attack','passive'],black_mage:['attack','passive','debuff']};
-function train(m){
- const p=pref[m.job]??['attack','heal','passive'];
+function train(m,rolePref=null){
+ const p=rolePref??pref[m.job]??['attack','heal','passive'];
  const priority=s=>s.isFinal?100:(p.includes(s.kind)?p.indexOf(s.kind)*5:30)+Math.min(4,s.stage??0);
  const skills=jobSkills(d,m.job,m).sort((a,b)=>priority(a)-priority(b)||a.apToLearn-b.apToLearn||a.id.localeCompare(b.id));
  for(let i=0;i<500;i++){
@@ -64,9 +72,10 @@ function train(m){
  }
  const max=capacity(d,m),used=usedCapacity(d,m);assert(used.actions<=max.actions&&used.passives<=max.passives);
 }
-function prepare(star,jobId=null,control=null){
+function prepare(star,jobId=null,control=null,roster=null){
   const g=createNewGame(d,defaultPartySpecs(d),{fixedEquipment:true});
   const slot=jobId?substitute(d,g,jobId):null;
+  if(roster)assignPartyJobs(d,g,roster);
   if(control)g.nextUid=control.nextUid;
   g.worldJourney.stones=d.worldRoutes.stones.filter(s=>s.entries?.every(k=>(d.worldRoutes.nodes.find(n=>n.key===k)?.rank??1)<=star)).map(s=>s.id);
   g.worldJourney.seen=d.worldRoutes.nodes.filter(n=>n.rank<=star&&!n.pending).map(n=>n.key);
@@ -76,7 +85,11 @@ function prepare(star,jobId=null,control=null){
   // Midband same-star gear and nonzero AP, not stage S0 or natural-earned.
   for(const [index,m] of g.party.entries()){
     if(control&&index!==slot){g.party[index]=structuredClone(control.party[index]);continue;}
-    m.lv=mode==='pressure'?star*10-9:star*10-5;m.ap=star*(mode==='pressure'?40:250);train(m);
+    m.lv=mode==='pressure'?star*10-9:star*10-5;m.ap=star*(mode==='pressure'?40:250);train(m,roster?partyBuildFor(m.job)?.pref??null:null);
+    // A controlled all-at-star arm must not include free starter gear in its
+    // recommendation candidate set. Current recommendations legitimately keep
+    // unique/special low-star items in ordinary unrestricted play.
+    if(mode==='gear'||mode==='parties'){m.equip={};m.equipmentLocks={};}
     // Reset recommendation candidates per member: independently allocated real items, distinct minted UIDs.
     g.storage.gear=mintFixedEquipmentBatch(d.fixedEquipmentCatalog,g,
       models.flatMap(x=>Array.from({length:x.category==='accessory'?2:1},()=>({id:x.id,quality:mode==='pressure'?0:1}))));
@@ -103,12 +116,12 @@ function stoneIds(mode,star,i){
  if(mode==='none')return [];
  return {balanced,pressure:balanced,physical,magic,defense,healing,status}[mode][i].map(id=>{assert(catalog.effect(id),id);return id;});
 }
-function kit(g,star,mode){
+function kit(g,star,mode,party=false){
  const rank=star<5?'low':star<9?'mid':'high', stones=emptyMagicStoneState();
  g.party.forEach((m,i)=>{
   const group=catalog.weaponGroup(gearDef(d,m.equip.weapon).kind);
   let remaining=magicStoneCapacity(m.lv);
-  stoneIds(mode,star,i).forEach((effect,index)=>{
+  (party?(partyBuildFor(m.job)?.stones??['support_mp','support_buff']):stoneIds(mode,star,i)).forEach((effect,index)=>{
    const def=catalog.effect(effect), itemId=['gem',def.group_specific?group:'all',effect,mode==='pressure'?'low':index===0?rank:'low'].join('_');
    const item=catalog.item(itemId);
    assert(item,itemId);
@@ -121,7 +134,7 @@ function kit(g,star,mode){
  g.magicStoneV1=stones;
  return g;
 }
-function snapshot(team){return team.party.map(m=>({job:m.job,lv:m.lv,apRemaining:m.ap,stats:computeStats(d,m),gear:Object.fromEntries(Object.entries(m.equip).filter(([,g])=>g).map(([s,g])=>[s,{id:g.id,quality:g.quality,star:gearDef(d,g).star}])),weight:equipmentWeight(d,m),loadout:m.loadout,learned:m.learned,stones:team.magicStoneV1.instances.filter(x=>x.ownerMemberId===m.id).map(x=>x.itemId)}));}
+function snapshot(team){return team.party.map(m=>({job:m.job,lv:m.lv,apRemaining:m.ap,stats:computeStats(d,m),gear:Object.fromEntries(Object.entries(m.equip).filter(([,g])=>g).map(([s,g])=>[s,{id:g.id,quality:g.quality,star:gearDef(d,g).star}])),weight:equipmentWeight(d,m),loadout:m.loadout,learned:m.learned,skillLevels:m.skillLevels??{},stones:team.magicStoneV1.instances.filter(x=>x.ownerMemberId===m.id).map(x=>x.itemId)}));}
 const roles=['normal','strong','midboss','boss','bounty'];
 function roleOf(foes){return roles[Math.max(...foes.map(e=>roles.indexOf(currentEncounterRole(d,e))))];}
 function roster(star){
@@ -169,44 +182,98 @@ function selectedForRoles(rows){
 }
 const fixtures=process.env.FIXTURE_INPUT?new Map(readFileSync(process.env.FIXTURE_INPUT,'utf8').trim().split('\n').map(line=>{const x=JSON.parse(line);return [`${x.star}/${x.mode}`,x.game];})):null;
 const resumeKey=(r)=>[r.star,r.mode,r.accuracy,r.site,r.floor,r.seed].join('/');
-const completed=process.env.RESUME==='1'&&existsSync(out)?new Set(readFileSync(out,'utf8').trim().split('\n').filter(Boolean).map(line=>resumeKey(JSON.parse(line)))):new Set();
+// A fixed-case recheck isolates affected rows after a reproducible bug fix.
+// Keep it separate from the full-run aggregate; never treat a targeted subset
+// as a natural prevalence or win-rate estimate.
+const onlyCases=process.env.ONLY_CASES?new Set(readFileSync(process.env.ONLY_CASES,'utf8').trim().split('\n').filter(Boolean).map(l=>resumeKey(JSON.parse(l)))):null;
+const seenOnly=new Set();
+const completed=process.env.RESUME==='1'&&existsSync(out)?new Map(readFileSync(out,'utf8').trim().split('\n').filter(Boolean).map(line=>{
+ const row=JSON.parse(line);
+ assert.equal(row.enemyProfileRevision,departure.enemyProfileRevision);
+ assert.equal(row.enemyBehaviorRevision,departure.enemyBehaviorRevision);
+ assert.equal(row.enemyBossRevision,departure.enemyBossRevision,'旧版の単戦結果には追記できません');
+ assert.deepEqual(row.enemyBossReleaseIds,departure.enemyBossReleaseIds);
+ assert.deepEqual(row.enemyIndividualReleaseIds,departure.enemyIndividualReleaseIds);
+ assert(Array.isArray(row.bossPlacements)&&Array.isArray(row.individualPlacements));
+ return [resumeKey(row),row];
+})):new Map();
 for(const star of stars){
  const missing=modes.some(m=>!fixtures?.has(`${star}/${m}`));
- const base=missing&&(!fixtures||process.env.FIXTURE_ALLOW_MISSING==='1')?prepare(star):null;const teams=new Map(modes.map(m=>{
+ const base=missing&&(!fixtures||process.env.FIXTURE_ALLOW_MISSING==='1')?prepare(star):null;
+ const gearBase=mode==='gear'?(fixtures?.get(`${star}/standard`)??(base?kit(structuredClone(base),star,'balanced'):null)):null;
+ const teams=new Map(modes.map(m=>{
    const frozen=fixtures?.get(`${star}/${m}`);
-   const team=frozen?structuredClone(frozen):!base?null:
+   const team=frozen?structuredClone(frozen):mode==='gear'?(gearBase?buildGearVariant(d,gearBase,star,m):null):!base?null:
+     mode==='parties'&&m!=='balanced'?kit(prepare(star,null,null,partyRosters.get(m)),star,'balanced',true):
      mode==='jobs'&&m!=='balanced'?kit(prepare(star,m,base),star,'balanced'):
      kit(structuredClone(base),star,m);
    assert(team,`missing frozen fixture ${star}/${m}`);
    for(const p of team.party){p.hp=maxHp(d,p);p.mp=maxMp(d,p);assert(equipmentWeight(d,p).ok);}
    return [m,team];
  }));
+ const comparisons=mode==='gear'?new Map([...teams].map(([m,g])=>[m,validateGearTeam(d,g,star,m,teams.get('standard'))])):null;
+ const partyComparisons=mode==='parties'?new Map([...teams].map(([m,g])=>[m,validatePartyFixture(d,g,star,partyRosters.get(m))])):null;
  const authored=roster(star), cases=mode==='matched'&&process.env.REPRESENTATIVE!=='1'?authored:selectedForRoles(authored);
- for(const [m,g] of teams){if(process.env.KITS)appendFileSync(process.env.KITS,JSON.stringify({star,mode:m,fixture:snapshot(g)})+'\n');if(process.env.FIXTURE_OUTPUT)appendFileSync(process.env.FIXTURE_OUTPUT,JSON.stringify({star,mode:m,game:g})+'\n');}
+ for(const [m,g] of teams){if(process.env.KITS)appendFileSync(process.env.KITS,JSON.stringify({star,mode:m,fixture:snapshot(g),...(comparisons?{gearComparison:comparisons.get(m)}:{}),...(partyComparisons?{partyComparison:partyComparisons.get(m)}:{})})+'\n');if(process.env.FIXTURE_OUTPUT)appendFileSync(process.env.FIXTURE_OUTPUT,JSON.stringify({star,mode:m,game:g})+'\n');}
  if(process.env.FIXTURES_ONLY==='1')continue;
  let done=0;
  for(const cell of cases){
   for(const [m,team] of teams) for(const accuracy of accuracies){
-   const k=resumeKey({star,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed});if(completed.has(k))continue;
+   const k=resumeKey({star,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed});if(onlyCases&&!onlyCases.has(k))continue;if(onlyCases)seenOnly.add(k);if(completed.has(k)){
+     if(comparisons)assert.deepEqual(completed.get(k).gearComparison,comparisons.get(m),'異なる装備比較fixtureの結果には追記できません');
+     if(partyComparisons)assert.deepEqual(completed.get(k).partyComparison,partyComparisons.get(m),'異なる編成fixtureの結果には追記できません');
+     continue;
+   }
    const g=structuredClone(team), enemies=structuredClone(cell.enemies);
    const data=siteData(cell.n);
-   const context={...activeWorldEnemyCombatRules(d),enemyProfileRevision:data.enemyProfileRevision,
-     enemyBehaviorRevision:departure.enemyBehaviorRevision,dungeonId:cell.n.id,floor:cell.row.floor};
+   const context={...departure,enemyProfileRevision:data.enemyProfileRevision,
+     dungeonId:cell.n.id,floor:cell.row.floor};
    applyEnemyTacticsForRun(context,enemies);
    applyEnemyBehaviors(context,enemies,star);
    applyScopedBossBasicAttacks(context,enemies);
-   const ordinaryProfiles=enemies.filter(e=>e.skillProfile?.redesignOrdinary).map(e=>e.monsterId);
    const b=createBattle(data,g,{enemies,healingRulesGeneration:departure.healingRulesGeneration,onHitStackingGeneration:departure.onHitStackingGeneration,seed:cell.seed,firstBattle:true,canFlee:false,horizonMpBudget:horizonAllowance(d,g)??null,expeditionStoneSnapshot:expeditionMagicStoneSnapshot(g)});
+   const ordinaryProfiles=b.enemies.filter(e=>e.skillProfile?.redesignOrdinary).map(e=>e.monsterId);
+   const bossPlacements=b.enemies.filter(e=>e.redesignBossPlacement).map(e=>({monsterId:e.monsterId,id:e.redesignBossPlacement}));
+   const individualPlacements=b.enemies.filter(e=>e.redesignIndividual).map(e=>({monsterId:e.monsterId,id:e.redesignIndividual}));
+   assert(bossPlacements.every(e=>context.enemyBossReleaseIds.includes(e.id)));
+   assert(individualPlacements.every(e=>context.enemyIndividualReleaseIds.includes(e.id)));
    if(m!=='none')assert.equal(b.magicStoneLoadouts?.length,6);
-   let incoming=0, outgoing=0, incomingEnemy=0, actionCounts={};
+   let incoming=0, outgoing=0, incomingEnemy=0, actionCounts={},skillUseCounts={},verifiedSkillUseCounts={};
+   const slotTelemetry=g.party.map((member,slot)=>({slot,job:member.job,actionCounts:{},skillUseCounts:{},verifiedSkillUseCounts:{},incoming:0,incomingEnemy:0,outgoing:0}));
+   const bump=(counts,key)=>{counts[key]=(counts[key]??0)+1;};
    const r=runBattle(data,g,b,cell.seed,accuracy,'standard',{maxQuestions:300,
-    onHit:hit=>{if(hit.target?.side==='ally'){incoming+=hit.damage??0;if(hit.source?.side==='enemy')incomingEnemy+=hit.damage??0;}else if(hit.target?.side==='enemy'&&hit.source?.side==='ally')outgoing+=hit.damage??0;},
-    onAction:e=>{if(!e.blocked){const k=e.type==='skill'?d.skills.get(e.skillId)?.kind??'skill':e.type;actionCounts[k]=(actionCounts[k]??0)+1;}}
+    onHit:hit=>{
+     const amount=hit.damage??0;
+     if(hit.target?.side==='ally'){
+       incoming+=amount;const target=slotTelemetry[hit.target.i];
+       if(target)target.incoming+=amount;
+       if(hit.source?.side==='enemy'){incomingEnemy+=amount;if(target)target.incomingEnemy+=amount;}
+     }else if(hit.target?.side==='enemy'&&hit.source?.side==='ally'){
+       outgoing+=amount;const owner=slotTelemetry[hit.source.i];if(owner)owner.outgoing+=amount;
+     }
+    },
+    onAction:e=>{
+     if(e.blocked)return;
+     const k=e.type==='skill'?d.skills.get(e.skillId)?.kind??'skill':e.type,slot=slotTelemetry[e.slot];
+     bump(actionCounts,k);if(slot)bump(slot.actionCounts,k);
+     if(e.type==='skill'&&e.skillId){
+       bump(skillUseCounts,e.skillId);if(slot)bump(slot.skillUseCounts,e.skillId);
+       if(e.verifiedExecution){bump(verifiedSkillUseCounts,e.skillId);if(slot)bump(slot.verifiedSkillUseCounts,e.skillId);}
+     }
+    }
    });
+   assert(slotTelemetry.reduce((n,s)=>n+s.outgoing,0)<=outgoing);
+   assert(slotTelemetry.reduce((n,s)=>n+s.incoming,0)<=incoming);
+   assert(slotTelemetry.reduce((n,s)=>n+s.incomingEnemy,0)<=incomingEnemy);
+   assert.equal(slotTelemetry.reduce((n,s)=>n+Object.values(s.actionCounts).reduce((a,v)=>a+v,0),0),r.questions-r.blocked);
    const row={star,enemyProfileRevision:data.enemyProfileRevision,enemyBehaviorRevision:context.enemyBehaviorRevision,
-     ordinaryProfiles,role:cell.role,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed,trial:cell.trial,formation:cell.enemies[0].formationId??null,enemies:cell.enemies.map(e=>e.monsterId),...r,incoming,incomingEnemy,outgoing,actionCounts};
+     enemyBossRevision:context.enemyBossRevision,bossPlacements,individualPlacements,
+     enemyBossReleaseIds:context.enemyBossReleaseIds,enemyIndividualReleaseIds:context.enemyIndividualReleaseIds,
+     ordinaryProfiles,...(comparisons?{gearComparison:comparisons.get(m)}:{}),...(partyComparisons?{partyComparison:partyComparisons.get(m)}:{}),role:cell.role,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed,trial:cell.trial,formation:cell.enemies[0].formationId??null,enemies:cell.enemies.map(e=>e.monsterId),...r,incoming,incomingEnemy,outgoing,actionCounts,skillUseCounts,verifiedSkillUseCounts,slotTelemetry};
    appendFileSync(out,JSON.stringify(row)+'\n');done++;
   }
  }
  console.log(JSON.stringify({star,mode,cases:cases.length,trials:done,roles:Object.fromEntries(roles.map(r=>[r,cases.filter(c=>c.role===r).length]))}));
 }
+
+if(onlyCases&&process.env.FIXTURES_ONLY!=='1')assert.deepEqual([...seenOnly].sort(),[...onlyCases].sort(),'selected recheck cases missing');

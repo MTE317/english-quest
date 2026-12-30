@@ -37,3 +37,20 @@ node game/verification/integration/run.mjs campaign ../eq-progress 220
 3. まず通常戦の★1〜3で約90%、★4〜7で約70%という従来の目安と見比べる。人工編成の少数試行で合否を決めない。差が目立つ地点だけ追加抽選し、同じ敵と乱数で再現する。抽選回数を増やすと最初の試行も再出力されるため旧結果に追記しない。
 4. `progress.json` と `campaign-*.jsonl` で未達を含め、最初の足止め地点、到達Lv・AP、装備更新、残金、魔石制作数、出題数を照合する。単戦との差が大きければ道中の消耗、技能習得、装備入手の順に切り分ける。S②・S③の数値は改定前の参考値とする。
 5. 実機でのテンポ・可読性と操作負担は別に確認する。再現した問題と調整候補を分け、機械計測だけでゲーム数値を変更しない。
+
+### 敵再設計の公開範囲を固定する (基準 #1037)
+
+- 単戦は新規遠征の出発時スナップショットを使用し、`enemyBossRevision`、
+  `enemyBossReleaseIds`、`enemyIndividualReleaseIds` と戦闘生成後に
+  実際に適用された配置IDを生データに残す。公開範囲外の候補データは旧挙動のまま測定する。
+  旧版の単戦JSONLへの追記・異なる公開集合の混合は禁止。
+- 62df7be時点の公開集合はボス61配置ID・個別44識別ID。全設計配置が公開済みという意味ではない。
+  試行による実観測IDは集計の `observedBossPlacements` / `observedIndividualPlacements` に記録する。
+- 対象選択は戦闘画面・実行時の判定を利用する。石化敵を除外、対応治療先を維持し、
+  追加選択型の技能は利用可能な選択肢から確定する。素材・資源・品物の選択を要する一部技能は依然として
+  自動方策の対象外であり、装着・発動しないことを技能自体の弱さと区別する。
+- 再開前に `node --test game/tests/integration-matrix.test.js`。
+  全体の小規模動作確認は、コミット固定後に
+  `node game/verification/integration/run.mjs smoke NEW_DIR`。
+  その後、battle / roles / jobs / pressure / campaign を独立した出力先で実行する。
+  全公開範囲確定前の測定は暫定値とし、旧データ・異なるコミットと混同しない。
