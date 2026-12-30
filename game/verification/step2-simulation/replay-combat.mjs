@@ -1,6 +1,8 @@
 // STEP2 policy replay; adapted from the historical night-audit replay. No player or enemy values are created or tuned here.
-import { actionOptions, battleMaxHp, collectBattleHits, enemyIntent, nextTurn, prepareQuizAction, resolvePending, setPending, targetKind } from '../../js/battle.js';
+import { actionOptions, battleMaxHp, collectBattleHits, enemyIntent, nextTurn, prepareQuizAction, resolvePending, setPending, targetKind, enemyCanAct, forcedTauntTarget, expandedChoices } from '../../js/battle.js';
 import {choiceAllowed} from './policy.mjs';
+import { effectiveSkill } from '../../js/growth.js';
+import { skillCuresPetrify } from '../../js/skill-cure-targets.js';
 import { maxMp } from '../../js/character.js';
 import { useItemOutsideBattle } from '../../js/dungeon.js';
 import { chooseAction, rngFor } from '../../../sim/balance.mjs';
@@ -37,26 +39,50 @@ export function combinedCost(to,from) {
   for(const [k,n] of Object.entries(from.itemCounts??{}))to.itemCounts[k]=(to.itemCounts[k]??0)+n;
 }
 
-const firstLive=b=>b.enemies.findIndex(e=>e.hp>0);
+const firstLive=b=>b.enemies.findIndex(enemyCanAct);
 const inputNeedsSelection=x=>Boolean(x?.itemChoices?.length||x?.civicItems?.length||x?.natureChoices?.length);
-function ensureAction(data,g,b,options,action) {
-  if(action.type==='attack'||action.type==='landing')return {...action,target:b.enemies[action.target]?.hp>0?action.target:firstLive(b)};
-  if(action.type!=='skill'&&action.type!=='item')return action;
+export function ensureAction(data,g,b,options,action) {
   const i=b.turn.i;
+  const forced=forcedTauntTarget(data,b,i,action,g.party[i]);
+  const live=j=>b.enemies[j]&&enemyCanAct(b.enemies[j]);
+  if(action.type==='attack'||action.type==='landing'){
+    const target=forced??(live(action.target)?action.target:firstLive(b));
+    return live(target)?{...action,target}:null;
+  }
+  if(action.type!=='skill'&&action.type!=='item')return action;
   const skill=action.type==='skill'?[...options.skills,...(options.ultimates??(options.ultimate?[options.ultimate]:[]))].find(x=>x.skill.id===action.skillId):null;
   if(action.type==='skill'&&!choiceAllowed(skill))return null;
   if(action.type==='item'&&!choiceAllowed(options.items.find(x=>x.item.id===action.itemId)))return null;
+  const resolved=skill?effectiveSkill(data,g.party[i],skill.skill):null;
+  const expanded=resolved?expandedChoices(data,g,b,i,resolved):null;
+  if(expanded){
+    const affordable=expanded.filter(o=>o.cost+(o.fields.variant==='split'?1:0)<=g.party[i].mp);
+    const choice=affordable.find(o=>o.fields.target===action.target&&!o.fields.variant)??affordable.find(o=>!o.fields.variant)??affordable[0];
+    if(!choice)return null;
+    action={...action,...choice.fields};
+    // Complete choices have the same validated fields as the browser.
+    if(choice.complete && (forced==null||choice.fields.target===forced))return action;
+    if(choice.complete)return null;
+  }
   if(skill?.elements?.length&&!skill.elements.includes(action.element)) {
-    action={...action,element:skill.elements.find(el=>b.enemies.some(e=>e.hp>0&&(e.weak?.includes(el)||e.strongWeak?.includes(el))))??skill.elements[0]};
+    action={...action,element:skill.elements.find(el=>b.enemies.some(e=>enemyCanAct(e)&&(e.weak?.includes(el)||e.strongWeak?.includes(el))))??skill.elements[0]};
   }
   const kind=targetKind(data,action,g.party[i],b);
-  if(kind==='enemy') {
-    const valid=j=>b.enemies[j]?.hp>0&&!skill?.targetReasons?.[j];
+  if(kind==='enemy'||kind==='enemies') {
+    const valid=j=>live(j)&&!skill?.targetReasons?.[j]&&(forced==null||j===forced);
+    if(resolved?.effect.select_targets){
+      const indices=b.enemies.flatMap((_,j)=>valid(j)?[j]:[]);
+      const target=valid(action.target)?action.target:indices[0];
+      const targets=[target,...indices.filter(j=>j!==target)].slice(0,resolved.effect.target_limit);
+      return indices.length?{...action,target,targets}:null;
+    }
     const j=valid(action.target)?action.target:b.enemies.findIndex((_,j)=>valid(j));
     return j>=0?{...action,target:j}:null;
   }
   if(kind==='ally'||kind==='ko_ally') {
-    const valid=j=>g.party[j]&&!skill?.allyTargetReasons?.[j]&&(kind==='ally'?g.party[j].hp>0&&!b.allies[j].statuses.petrify:g.party[j].hp<=0);
+    const valid=j=>g.party[j]&&!skill?.allyTargetReasons?.[j]&&(kind==='ally'
+      ?g.party[j].hp>0&&(!resolved?.effect.master||!b.allies[j].statuses.petrify||skillCuresPetrify(data,resolved))
+      :g.party[j].hp<=0&&!b.allies[j].statuses?.petrify);
     const fallback=g.party.map((m,j)=>({j,ratio:m.hp/battleMaxHp(data,g,b,j)})).filter(x=>valid(x.j)).sort((a,z)=>a.ratio-z.ratio||a.j-z.j)[0]?.j??-1;
     const j=valid(action.target)?action.target:fallback;
     return j>=0?{...action,target:j}:null;
@@ -125,7 +151,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
       const ultimate=ensureAction(data,g,b,options,{type:'skill',skillId:attackUltimate.skill.id,target:b.enemies.findIndex(e=>e.hp>0&&e.boss)});
       if(ultimate)action=ultimate;
     }
-    action=ensureAction(data,g,b,options,action)??{type:'attack',target:firstLive(b)};
+    action=ensureAction(data,g,b,options,action)??ensureAction(data,g,b,options,{type:'attack',target:firstLive(b)})??{type:'redesignGuard'};
     // Opt-in STEP6 controlled policy tests. Ordinary STEP5 calls use the unchanged action above.
     if(priorityDiagnostic?.guardOpening&&b.round===1&&b.enemies.some(e=>e.boss&&!e.bounty)&&['attack','skill'].includes(action.type)){
       const skill=action.skillId&&data.skills.get(action.skillId);

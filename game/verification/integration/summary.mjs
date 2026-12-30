@@ -6,15 +6,26 @@ const average = (xs, key) => xs.reduce((a, r) => a + r[key], 0) / xs.length;
 
 export function summarizeBattles(rows, stars, modes, sites) {
   const seen = new Map(), groups = new Map(), covered = new Set();
+  let releaseSignature;
   for (const r of rows) {
     assert(stars.includes(r.star) && roles.includes(r.role) && modes.includes(r.mode));
     assert.equal(r.enemyProfileRevision, 1);
+    assert.equal(r.enemyBehaviorRevision,1);
+    assert.equal(r.enemyBossRevision,1);
+    assert(r.enemyBossReleaseIds?.length && r.enemyIndividualReleaseIds?.length);
+    const release=JSON.stringify([r.enemyBossReleaseIds,r.enemyIndividualReleaseIds]);
+    releaseSignature ??= release;
+    assert.equal(release,releaseSignature,'敵の公開版不一致');
+    for(const [profiles,ids] of [[r.bossPlacements,r.enemyBossReleaseIds],[r.individualPlacements,r.enemyIndividualReleaseIds]]){
+      assert(Array.isArray(profiles));
+      assert(profiles.every(p=>r.enemies.includes(p.monsterId)&&ids.includes(p.id)));
+    }
     assert(rates.includes(r.accuracy) && ['win', 'loss', 'timeout'].includes(r.outcome));
     for (const key of ['questions','rounds','correct','mpSpent','incoming','knockouts','blocked'])
       assert(Number.isFinite(r[key]) && r[key] >= 0, key);
     assert(r.questions >= r.correct);
     const id = [r.site,r.floor,r.trial,r.seed].join('/');
-    const signature = JSON.stringify([r.star,r.role,r.formation,r.enemies]);
+    const signature = JSON.stringify([r.star,r.role,r.formation,r.enemies,r.ordinaryProfiles,r.bossPlacements,r.individualPlacements]);
     if (!seen.has(id)) seen.set(id, {signature, pairs:new Set()});
     const cell = seen.get(id), pair = [r.mode,r.accuracy].join('/');
     assert.equal(cell.signature, signature, '編成不一致 ' + id);
@@ -43,6 +54,8 @@ export function summarizeBattles(rows, stars, modes, sites) {
       incoming:mean('incoming'),knockouts:mean('knockouts')});
   }
   return {battles:rows.length, sites:covered.size, cells,
+    observedBossPlacements:[...new Set(rows.flatMap(r=>r.bossPlacements.map(p=>p.id)))].sort(),
+    observedIndividualPlacements:[...new Set(rows.flatMap(r=>r.individualPlacements.map(p=>p.id)))].sort(),
     anomalies:rows.filter(r=>r.outcome==='timeout'||r.blocked>0)};
 }
 
@@ -69,6 +82,9 @@ export function summarizeTrips(rows, sha, accuracy) {
   assert.equal(sum('battles'),last.totals.battles);
   return {accuracy,seed:last.seedTag,trips:trips.length,complete:last.complete,cutoff:last.cutoff,
     finalBossStar:last.finalBossStar,levels:last.lvs,gold:last.gold,ap:sum('awardedAp'),
+    // AP awarded during battles is not necessarily retained after rollback.
+    ...(trips.every(t=>Number.isFinite(t.apRetained)&&Number.isFinite(t.apSpent)&&Number.isFinite(t.apRolledBack))?
+      {apRetained:sum('apRetained'),apSpent:sum('apSpent'),apRolledBack:sum('apRolledBack')}:{}),
     xp:sum('awardedXp'),questions:sum('q'),correct:sum('correct'),battles:sum('battles'),
     drops:sum('drawnGear'),crafted:last.totals.magicCrafted??0,craftCost:last.totals.magicSpend??0};
 }
