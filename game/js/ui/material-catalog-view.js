@@ -8,7 +8,7 @@ import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 import { catalogMonster,monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
-import { catalogSites } from '../monster-catalog-details.js?v=perf-step8-1';
+import { catalogSites,knownHabitatSites } from '../monster-catalog-details.js?v=perf-step8-1';
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=perf-step8-1';
 import { materialIcon } from './item-icons.js?v=magic-stone-b6-1';
 import { guildHabitatOffers,hasGuildHabitat } from '../guild-habitat.js?v=town-step5-1';
@@ -29,10 +29,11 @@ export function materialCatalogRows(data,game) {
     return rows.get(id);
   };
   for(const id of new Set([...Object.keys(known).filter(id=>known[id]===true),...Object.keys(owned).filter(id=>owned[id]>0)]))ensure(id);
+  const sitesFor=fixedEquipmentRun(game)?knownHabitatSites:catalogSites;
   for(const id of new Set(game.catalog?.monsters??[])) {
     const monster=catalogMonster(data,id);
     if(!monster||monster.isRare||monster.arenaOnly||!monsterUnlocks(monster,game.catalog?.defeats?.[id]??0).drops)continue;
-    for(const site of catalogSites(data,game,monster)) {
+    for(const site of sitesFor(data,game,monster)) {
       if(fixedEquipmentRun(game)&&!site.observed&&!hasGuildHabitat(game,site.id))continue;
       const drops=fixedEquipmentRun(game)?catalystSources(monster.types).map(id=>({id})):dropRefreshMonsterInfo(data,game,monster,site.id)?.rewards?.find(r=>r.star===site.star)?.materials??[];
       for(const drop of drops) {
