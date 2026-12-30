@@ -38,6 +38,10 @@ export function stoneEffectText(x) {
     '正答時の通常攻撃・対象の直接攻撃で主対象に1行動1回。耐性・ボス補正前。'+
     ({taunt:'単体攻撃を自分に引き付ける。',curse:'HP回復を防ぐ。',doom:'3巡で戦闘不能。ボスには無効。'}[x.target]??'')];
   if(x.exclusive==='race')return [f.name.replace(/狩り$/,'')+'への直接ダメージ +'+amount];
+  if(f.id==='pursuit_lock')return ['拘束した敵への直接ダメージ +'+amount,
+    '睡眠・凍結・麻痺・スタン中、または味方が付与した次の巡まで有効。解除後も有効。攻撃開始時に判定。'];
+  if(f.id==='atk_hit')return ['命中率 +'+amount,
+    '通常攻撃と、命中判定のある武器依存・物理の直接攻撃スキルに適用。武器の命中上限まで。'];
   const targets=f.targets?.map(t=>effects.find(e=>e.exclusive==='proc'&&e.target===t)?.name??'能力低下');
   return [f.effect.split('（')[0].replace(/(への|の)?(ポイント)?加算$/,'')+' +'+amount,
     targets?'対象　'+targets.join('・'):f.note];

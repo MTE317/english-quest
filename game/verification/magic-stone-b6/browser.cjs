@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright-core');
 const base=process.env.BASE_URL??'http://127.0.0.1:8789',key='englishQuest.save.v5';
-const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_atk_magic_low','gem_all_support_heal_low','gem_all_support_buff_low'];
+const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_atk_magic_low','gem_all_support_heal_low','gem_all_atk_hit_low'];
 (async()=>{
  const packaged=process.env.CHROMIUM_PATH?null:require('@sparticuz/chromium').default;
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??await packaged.executablePath(),args:packaged?.args??['--no-sandbox']});
@@ -44,7 +44,7 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
      if(!new GameSession().startNew(game))throw Error('fixture save failed');
      return {name:item.name,unknown:data.materials.get(unknown.id).name,ids:game.party.map(m=>m.id),lowNames:lowIds.map(id=>magicStoneCatalog.item(id).name),icons};
    },lowIds);
-   assert.deepEqual(fixture.icons,{imprints:65,unique:186,complete:true});
+   assert.deepEqual(fixture.icons,{imprints:66,unique:186,complete:true});
    const game=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).game,key);
    const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
    await page.goto(base+'/game/index.html?facility=workshop');
@@ -62,6 +62,7 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    const detail=page.locator('.stone-detail');
    await page.locator('[data-item="gem_all_phys_slash_high"]').click();
    assert.match(await detail.innerText(),/斬撃の魔石/);
+   assert.equal(await detail.getByLabel('制作経路').locator('option').count(),3);
    await detail.getByLabel('制作経路').selectOption('0');
    assert.match(await detail.innerText(),/未確認の固有素材/);
    assert.ok(!(await detail.innerText()).includes(fixture.unknown));

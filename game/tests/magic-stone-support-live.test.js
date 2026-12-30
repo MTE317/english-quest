@@ -12,6 +12,7 @@ import {activeOnHitStacking} from '../js/on-hit-status.js';
 import {activeEnemyConceptRevision} from '../js/enemy-concepts.js';
 import {pinEnemyActionCounts} from '../js/enemy-action-order.js';
 import {magicStoneCatalog} from '../js/magic-stone-catalog.js';
+import {redesignChoices} from '../js/enemy-actions-v2.js';
 import {stoneProcAttempt,stoneComponentBonus} from '../js/magic-stone-combat.js';
 
 const d=await loadLiveData({includeFixedEquipmentCatalog:true});
@@ -62,7 +63,7 @@ test('positive HP proc gating, no repeated or replaced intrinsic roll; pursuit u
   root.procAttempted=false;root.intrinsicRolls=[];e.hp=0;root.positiveDirectHits.push({targetStableId:'e2',damage:2});assert.equal(stoneProcAttempt(b,null),null);
   const r={originSkillId:'NORMAL',stones:[magicStoneCatalog.item('gem_all_pursuit_dot_low')],startStatusesByTarget:{e:['poison'],e2:[]}};
   const opts={el:'slash',enemyTypes:[],weak:false,base:'weapon',kind:'phys',selectedNormal:true};
-  assert.equal(stoneComponentBonus(r,{}, {...opts,targetStableId:'e'}),.05);
+  assert.equal(stoneComponentBonus(r,{}, {...opts,targetStableId:'e'}),.06);
   assert.equal(stoneComponentBonus(r,{}, {...opts,targetStableId:'e2'}),0);
 });
 test('native heal and MP quote/settlement use same loadout; native buff amplitude only',()=>{
@@ -165,10 +166,10 @@ test('attack stones apply taunt to the attacker, curse and doom to the enemy, wi
 
 test('all 19 proc rates against neutral enemies, boss multipliers, caps and lockout',()=>{
   const rates={
-    poison:[35,60,90],burn:[30,55,80],bleed:[30,55,85],toxic:[20,40,65],
+    poison:[35,60,90],burn:[30,55,80],bleed:[35,60,90],toxic:[20,40,65],
     bind:[40,65,90],weaken:[40,65,90],curse:[35,60,85],blind:[25,45,70],
     silence:[25,45,70],seal:[25,45,70],fear:[15,30,50],sleep:[20,35,55],
-    freeze:[20,35,55],stun:[15,30,45],paralysis:[12,25,40],confusion:[12,25,40],
+    freeze:[20,35,55],stun:[20,35,50],paralysis:[12,25,40],confusion:[15,30,50],
     charm:[10,20,35],doom:[10,20,35],taunt:[35,60,90]
   };
   const items=magicStoneCatalog.listItems().filter(def=>def.exclusive==='proc');
@@ -189,5 +190,81 @@ test('all 19 proc rates against neutral enemies, boss multipliers, caps and lock
       assert.equal(enemyStatusChance(d,enemy,2,id,p,true),0);
       assert.equal(enemyStatusChance(d,enemy,3,id,p,true),expected/2);
     }
+  }
+});
+
+test('照準 turns misses into hits in the real selected normal attack path',()=>{
+  let recovered=0;
+  for(let seed=1;seed<=40;seed++){
+    const plain=fixture(0,[],seed),aim=fixture(0,['gem_all_atk_hit_mid'],seed);
+    for(const f of [plain,aim]){ f.b.enemies[0].evasion=.11;act(f,null,0); }
+    if(plain.b.enemies[0].hp===100000)recovered++;
+    assert.ok(aim.b.enemies[0].hp<100000);
+  }
+  assert.ok(recovered>0);
+});
+
+test('封動 records successful skill or stone applications only, even when the caster has no stones',()=>{
+  for(const useSkill of [false,true]){
+    let successes=0;
+    for(let seed=1;seed<=20;seed++){
+      const f=fixture(0,useSkill?['gem_all_pursuit_lock_low']:['gem_blade_proc_sleep_low','gem_all_pursuit_lock_low'],seed);
+      const target=f.b.enemies[0],key=useSkill?'freeze':'sleep';
+      target.statusAffinity[key]=seed%2?'◎':'×';
+      if(useSkill){f.actor=5;f.member=f.game.party[5];f.member.lv=25;f.member.mp=maxMp(d,f.member);}
+      act(f,useSkill?'V2-black_mage-A05':null,0);
+      if(target.statuses[key]){
+        assert.equal(target.stoneLockUntil,2);
+        successes++;
+      }else assert.equal(target.stoneLockUntil,undefined);
+    }
+    assert.ok(successes>0);
+  }
+});
+
+test('沈黙時の単体物理攻撃は対象の29体にのみ追加。通常時の基本技を維持',()=>{
+  const ids=["map7_tirne",
+    "map7_kromil",
+    "map7_micolard",
+    "map8_salvan",
+    "map8_terragal",
+    "map9_aqueris",
+    "map10_glichet",
+    "map10_negrad",
+    "map10_noxiam",
+    "map10_elphine",
+    "map11_luvora",
+    "map11_meltina",
+    "map12_volnia",
+    "map12_aerion",
+    "map13_enros",
+    "map13_valein",
+    "map13_tonerio",
+    "map14_lumiard",
+    "map14_ignia",
+    "map14_eldris",
+    "map15_zorken",
+    "map15_axion",
+    "map15_ignelard",
+    "map16_noctalis",
+    "map17_arcelion",
+    "map18_zalvan",
+    "map18_elmuda",
+    "map20_ornesia",
+    "map20_elnagis"];
+  const revised=[...d.monsters.values()].filter(m=>m.skillProfile?.skills[0]?.silenceFallback?.mp===0);
+  assert.deepEqual(revised.map(m=>m.id).sort(),ids.sort());
+  const f=fixture(0);
+  for(const m of revised){
+    const enemy=makeEnemy(d,m.id,{lv:1});
+    assert.ok(enemy.boss);
+    const basic=enemy.skillProfile.skills[0];
+    assert.ok(basic.basic&&basic.magic);
+    enemy.statuses={silence:{turns:1}};
+    const choices=redesignChoices(d,f.game,{...f.b,enemies:[enemy],round:1},0,[0],maxHp);
+    assert.equal(choices.length,1,m.id);
+    const {skill}=choices[0];
+    assert.deepEqual([skill.name,skill.magic,skill.targets,skill.power,skill.mp,skill.ailments,skill.status],
+      ['体当たり',false,1,.75,0,undefined,undefined],m.id);
   }
 });

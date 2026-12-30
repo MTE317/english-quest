@@ -42,6 +42,11 @@ function addMonster(data, id, cfg, icon) {
   const skills = actions.map((a,i) => ({...a, id:id+'_'+a.id, basic:i===0, magic:a.type==='magic',
     ...(a.kind==='heal' ? {rate:a.rate ?? a.effect?.maxHpRate} : {}),
     ...(a.ailments?.length ? {status:a.ailments[0].id,statusRate:a.ailments[0].rate} : {})}));
+  // 魔法しか持たない追加地域のボスにも、沈黙中は単体の基本攻撃を残す。
+  // 明示された代替技と、物理行動を持つ個体の抽選は維持する。
+  if ((role === 'boss' || role === 'midboss') && skills.every(s => s.magic)) {
+    skills[0].silenceFallback ??= {id:'strike',name:'体当たり',kind:'attack',element:'blunt',power:0.75,targets:1,mp:0};
+  }
   if (skills.some(a => a.kind === 'heal' && !(a.rate > 0 && a.rate <= 1))) {
     throw Error('追加地域の回復率が不正です：' + id);
   }

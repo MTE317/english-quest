@@ -17,8 +17,8 @@ import {quoteTownMagicStoneCraft,executeTownMagicStoneCommand} from '../js/magic
 import {stackSellPrice} from '../js/shop-selling.js';
 const data=await loadLiveData({includeFixedEquipmentCatalog:true});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
-test('all 735 approved recipe items, 186 live unique sources, all source materials registered and non-saleable',()=>{
- assert.equal(MAGIC_STONE_RECIPES.length,735);assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,186);
+test('all 738 approved recipe items, 186 live unique sources, all source materials registered and non-saleable',()=>{
+ assert.equal(MAGIC_STONE_RECIPES.length,738);assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,186);
  assert.equal(data.magicStoneRecipesV1.complete,true);
  assert.equal([...data.materials.keys()].filter(isRetiredFixedMaterial).length,0);
  for(const item of magicStoneCatalog.listItems()){
@@ -42,7 +42,12 @@ test('all 735 approved recipe items, 186 live unique sources, all source materia
    const bounty=unique.filter(m=>uniqueMap.get(m.id).role==='bounty');
    assert.ok(bounty.length<=1&&(!bounty.length||rank>=2));
    if(optionIndex>0){
-    assert.equal(bounty.length,1);
+    if(!bounty.length){
+     assert.equal(rank,3);
+     const early=uniqueMap.get(unique[2].id);
+     assert.equal(early.minStar,['race_beast','phys_slash','phys_blunt'].includes(item.effectId)?10:9);
+     assert.deepEqual(unique.slice(0,2),primaryUnique.slice(0,2));
+    }
     const primaryIds=new Set(primaryUnique.map(m=>m.id));
     assert.equal(unique.filter(m=>!primaryIds.has(m.id)).length,1, item.itemId);
    }
@@ -132,7 +137,7 @@ test('all 19 status families and 285 items can be crafted without progress or sp
  const items=magicStoneCatalog.listItems().filter(i=>i.exclusive==='proc');
  assert.equal(items.length,285);
  assert.deepEqual(new Set(items.map(i=>magicStoneCatalog.effect(i.effectId).name)),new Set(additions.flat()));
- assert.equal(magicStoneCatalog.unlockedItems().length,735);
+ assert.equal(magicStoneCatalog.unlockedItems().length,738);
  for(let star=1;star<=12;star++){
   for(const i of items){
    const quote=quoteMagicStoneCraft(g,{star,knownRaces,recipes:data.magicStoneRecipesV1},{itemId:i.itemId,qty:1,recipeIndex:0});

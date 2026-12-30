@@ -1,5 +1,5 @@
 import { magicStoneBattleLoadouts, startMagicStoneRoot, magicStoneDirectRoot, convertMagicStoneParts,
-  stoneComponentBonus, stonePenetration, stoneCritical, stoneLimitedDamage, rootStoneValue, loadoutStoneValue, stoneProcAttempt, DOT_IDS } from './magic-stone-combat.js';
+  stoneComponentBonus, stoneAccuracy, recordStoneLock, stonePenetration, stoneCritical, stoneLimitedDamage, rootStoneValue, loadoutStoneValue, stoneProcAttempt, DOT_IDS } from './magic-stone-combat.js';
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import {isFixedEquipmentGear} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,usesFixedEquipment,fixedLoadout,isFixedPersonalDirect,fixedDirectDamageBonus,fixedIncomingDamageMultiplier,fixedRoundRestoration,spendFixedPhoenix} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
@@ -520,6 +520,7 @@ const enemyStatDebuff = (data, enemy, key) => Math.min(enemy.boss ? 0.3 : f(data
 
 function startRound(data, game, b) {
   b.round += 1;
+  for(const enemy of b.enemies)if(enemy.stoneLockUntil<b.round)delete enemy.stoneLockUntil;
   if(b.allies.some(industryMachine))industryMachineRound(data,game,b);
   for(const q of b.gardenMealQueue??[]) if(q.round===b.round && canAct(game,b,q.actor))
     for(const [i,m] of game.party.entries()) if(m.hp>0&&!isPetrified(b,i)) healAlly(data,game,b,i,receivedMealHealing(data,m,q.amount));
@@ -2461,6 +2462,10 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const blind = statusOfKind(a, 'blind', data);
   const accuracy = ruleNumber(data,m,'f2Hit')+(wt?.id==='gun'?ruleNumber(data,m,'f2GunHit'):0)+alchemyEffect(a,'hit') + (usesFixedEquipment(m)?battleAffix(data,m,'HIT')/100:modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
     + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
+  const aim = stoneAccuracy(stoneRoot,base,kind);
+  const accuracyCap = base==='weapon' && !qigong ? staged?.accuracyCap ?? 1 : 1;
+  // Preserve the no-roll path (and RNG sequence) when Aim cannot affect a guaranteed hit.
+  const aimRoll = aim>0 && (kind==='phys' && blind || !enemy.statuses.bind && enemy.evasion>0);
   const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
   let total = 0, unstonedTotal = 0;
@@ -2470,9 +2475,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   for (const h of hits) {
     const hpBefore=Math.max(0,enemy.hp-Math.round(total));
     if (hpBefore<=0) break;
-    const hit = j==='V2-gambler-A01'&&a.f2LostBet&&!blind?true:accuracy+analyzed > 0 || refreshPenalty>0
-      ? chance(b, Math.min(1, (1-(kind==='phys'&&blind?statusValueFor(data,blind,'ally')*(traits.blind_miss_mul??1):0))
-        *(1-(enemy.statuses.bind?0:enemy.evasion??0))+accuracy+analyzed-refreshPenalty))
+    const hit = j==='V2-gambler-A01'&&a.f2LostBet&&!blind?true:accuracy+analyzed !== 0 || aimRoll || refreshPenalty>0 || accuracyCap<1
+      ? chance(b, Math.max(0, Math.min(1, accuracyCap, (1-(kind==='phys'&&blind?statusValueFor(data,blind,'ally')*(traits.blind_miss_mul??1):0))
+        *(1-(enemy.statuses.bind?0:enemy.evasion??0))+accuracy+analyzed+aim-refreshPenalty)))
       : !(kind === 'phys' && blind && chance(b, statusValueFor(data,blind,'ally') * (traits.blind_miss_mul ?? 1)))
         && !(!enemy.statuses.bind && enemy.evasion > 0 && chance(b, enemy.evasion));
     if (!hit) { misses += 1; continue; }
@@ -2567,6 +2572,7 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
   if(i!=null&&game.party[i])finalOnHit(data,game,b,i,damage,primaryAction);
   if(!playerReaction&&i!=null&&game.party[i])legendaryOnHit(data,game,b,i,e,{landed,em:effectiveness && !['weak','strongWeak'].includes(effectiveness) ? 1 : em},b.allies[i]?.advancedAction?.skillId ? data.skills.get(b.allies[i].advancedAction.skillId) : null,damage);
   if(i!=null&&game.party[i])civicOnHit(data,game,b,i,e,primaryAction);
+  if (enemy.hp <= 0) delete enemy.stoneLockUntil;
   if (wasAlive && enemy.hp <= 0 && game.party[i]) {
     const m = game.party[i];
     notePrimaryKill(b,i,e,primaryAction);
@@ -2812,7 +2818,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
       hitEnemy(data, game, b, i, e, r.damage, { ...r, prefix: describeHit(r), primaryAction: true });
       primaryHits.push({target:e,damage:Math.max(0,before-b.enemies[e].hp),elements:r.authoredElements??r.elements,killed:before>0&&b.enemies[e].hp<=0});
       if (!statusTargets.has(e) && (!skill.effect.status_once_action || statusTargets.size === 0)) {
-        if (r.landed && r.damage > 0) applyAttackStatuses(data, game, b, i, e, skill.effect, cm,b.magicStoneRoot?.originSkillId===skill.id&&!skill.effect.rules?.proxy_attack&&!skill.effect.rules?.companion_attack&&!masterTags(skill).some(t=>['reaction','trap','followup'].includes(t)));
+        if (r.landed && r.damage > 0) applyAttackStatuses(data, game, b, i, e, skill.effect, cm,(!b.magicStoneRoot||b.magicStoneRoot.originSkillId===skill.id)&&!skill.effect.rules?.proxy_attack&&!skill.effect.rules?.companion_attack&&!masterTags(skill).some(t=>['reaction','trap','followup'].includes(t)));
         applyMasterAttackAfter(data, game, b, i, e, skill, cm, { ...r, dealt: Math.max(0,before-b.enemies[e].hp) });
         statusTargets.add(e);
       }
@@ -2909,7 +2915,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
       }
     }
     if (skill && r.landed && r.damage > 0) {
-      applyAttackStatuses(data, game, b, i, e, skill.effect, cm,b.magicStoneRoot?.originSkillId===skill.id&&!skill.effect.rules?.proxy_attack&&!skill.effect.rules?.companion_attack&&!masterTags(skill).some(t=>['reaction','trap','followup'].includes(t)));
+      applyAttackStatuses(data, game, b, i, e, skill.effect, cm,(!b.magicStoneRoot||b.magicStoneRoot.originSkillId===skill.id)&&!skill.effect.rules?.proxy_attack&&!skill.effect.rules?.companion_attack&&!masterTags(skill).some(t=>['reaction','trap','followup'].includes(t)));
       if(skill.effect.rules?.horizon_pet_strike)horizonPetFear(data,game,b,i,e,cm);
     }
     if (skill) applyMasterAttackAfter(data, game, b, i, e, skill, cm, { ...r, dealt });
@@ -3130,13 +3136,14 @@ function resolveStoneProc(data,game,b,actor,skill){
     const st=data.statusEffects.get(id);
     const probability=st?enemyStatusChance(data,enemy,b.round,id,rate,CONTROL_KINDS.has(st.kind)):0;
     if(probability>0&&chance(b,probability))
-      applyLandedEnemyStatus(data,game,b,target,id,stoneDotSource(data,game,b,actor,id,1,{proc:true}));
+      applyLandedEnemyStatus(data,game,b,target,id,stoneStatusSource(data,game,b,actor,id,1,{proc:true}));
   }
 }
 
-function stoneDotSource(data,game,b,actor,id,potency,{intrinsic=false,proc=false}={}){
+function stoneStatusSource(data,game,b,actor,id,potency,{intrinsic=false,proc=false}={}){
   const root=b.magicStoneRoot;
-  if(!DOT_IDS.has(id)||!root||!intrinsic&&!proc)return {actor,potency};
+  if(!DOT_IDS.has(id))return {actor,potency,lockSource:intrinsic||proc};
+  if(!root||!intrinsic&&!proc)return {actor,potency};
   if(proc){ const m=game.party[actor];potency=1+Math.min(f(data,'dot_power_cap'),(memberMods(data,m).dot_power??0)+(['poison','toxic'].includes(id)?ruleNumber(data,m,'arcana_poison_dot'):0));}
   const delta=Math.min(rootStoneValue(b,actor,root.originSkillId,'dot_power',proc?['DP','D']:['D'])/100,Math.max(0,2-potency));
   if(!delta)return {actor,potency};
@@ -3184,7 +3191,7 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const applied=inflictEnemy(data, game, b, target, [base[0], Math.min(.95,authoredRate+danceCharm)], cm,
     (mods.stat_rate ?? 0) + skillRate + ruleNumber(data,member,'tactics_status_rate') + (targetId==='bind'?ruleNumber(data,member,'soul_bind_rate'):0) + (actionSkill?.effect?.tags?.includes('magic')?ruleNumber(data,member,'industry_status_rate'):0)
        + (targetId==='stun'?ruleNumber(data,member,'industry_stun_rate'):0) + arcanaStatus + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
-    stoneDotSource(data,game,b,actor,targetId,1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0) + arcanaDot
+    stoneStatusSource(data,game,b,actor,targetId,1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0) + arcanaDot
       + (battleAffix(data,member, 'DOT_POWER') + battleAffix(data,member, `DOT_POWER:${targetId}`)) / 100),{intrinsic}));
   const a=b.allies[actor], state=a.advancedAction, evasion=stagecraftValue(stagecraft,'trickEvasion');
   if(applied&&!old&&evasion&&state?.executed&&!state.stagecraftEvasionUsed&&['blind','confusion','taunt','bind'].includes(id)){
@@ -3250,6 +3257,7 @@ function applyLandedEnemyStatus(data,game,b,e,name,source={}) {
       ...(source.stoneDot?{stoneDot:source.stoneDot}:{}),
       ...(current?.preserved && {preserved:true}),
       ...(current?.arcanaAmplified && {arcanaAmplified:true}) };
+    if (source.lockSource) recordStoneLock(enemy,st.id,b.round);
     if (enemy.boss && control) enemy.controlGuardUntil = b.round + 1;
     if (st.kind === 'maxhp_down') {
       enemy.baseMaxHp ??= enemy.maxHp;
@@ -3408,7 +3416,7 @@ function natureContext(data,game,b,i,cm=1,skill=null){
       const authored=root?.originSkillId===skill?.id;
       if(authored)root.intrinsicRolls.push({targetStableId:b.enemies[target]?.magicStoneTargetId,statusId:key});
       const bonus=authored&&canAmplifyIntrinsicStatus(key)?rootStoneValue(b,i,skill.id,'status_rate',['S'])/100:0;
-      const applied=inflictEnemy(data,game,b,target,[status,rate*(1+bonus)],multiplier,0,stoneDotSource(data,game,b,i,key,1,{intrinsic:authored}));
+      const applied=inflictEnemy(data,game,b,target,[status,rate*(1+bonus)],multiplier,0,stoneStatusSource(data,game,b,i,key,1,{intrinsic:authored||!root}));
       if(applied&&b.enemies[target].statuses[status])b.enemies[target].statuses[status].turns=enemyStatusDuration(status,b.enemies[target].boss,true,turns);
       return applied;
     },
@@ -3421,7 +3429,7 @@ function natureContext(data,game,b,i,cm=1,skill=null){
       if(result.landed&&result.damage>0&&status){const root=b.magicStoneRoot,authored=!snapshot&&root?.originSkillId===skill?.id;
         if(authored)root.intrinsicRolls.push({targetStableId:b.enemies[target]?.magicStoneTargetId,statusId:status.id});
         const bonus=authored&&canAmplifyIntrinsicStatus(status.id)?rootStoneValue(b,i,skill.id,'status_rate',['S'])/100:0;
-        const applied=inflictEnemy(data,game,b,target,[status.id,status.rate*(1+bonus)],cm,0,stoneDotSource(data,game,b,i,status.id,1,{intrinsic:authored}));
+        const applied=inflictEnemy(data,game,b,target,[status.id,status.rate*(1+bonus)],cm,0,stoneStatusSource(data,game,b,i,status.id,1,{intrinsic:authored||(!snapshot&&!root)}));
         if(applied)b.enemies[target].statuses[status.id].turns=enemyStatusDuration(status.id,b.enemies[target].boss,true,status.turns);}
       return result;
     },
@@ -3900,7 +3908,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     healing:power=>scaledDirectHealing(data,game,b,i,s,power,cm),
     shield:(j,power,turns)=>grantProtection(data,game,b,i,j,s,{stat:'res',m:power,turns},battleStats(data,game,b,i),cm),
     status:(j,id,rate,turns)=>{
-      const success=inflictByActor(data,game,b,i,j,[id,rate],cm);
+      const success=inflictByActor(data,game,b,i,j,[id,rate],cm,true,true);
       if(success&&b.enemies[j].statuses[id])b.enemies[j].statuses[id].turns=enemyStatusDuration(id,b.enemies[j].boss,CONTROL_KINDS.has(data.statusEffects.get(id)?.kind),turns);
       return success;
     },
@@ -5803,6 +5811,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
  * 戦闘間では状態IDと残りターン・段階を保存する。一時効果は戦闘オブジェクト内だけに置く。
  */
 export function finishBattle(data, game, b) {
+  for (const enemy of b.enemies) delete enemy.stoneLockUntil;
   game.party.forEach((m, i) => {
     const ally = b.allies[i];
     m.persist = Object.keys(ally.statuses).filter(id => carriesBetweenBattles(data, id, ally.statuses[id]));

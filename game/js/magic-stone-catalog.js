@@ -19,7 +19,7 @@ const expectedWeapons = [
 ];
 export function buildMagicStoneCatalog(source) {
   const master = structuredClone(source);
-  if (master?.version !== 2 || !Array.isArray(master.effects) || master.effects.length !== 65 ||
+  if (master?.version !== 2 || !Array.isArray(master.effects) || master.effects.length !== 66 ||
       !Array.isArray(master.ranks) || master.ranks.length !== 3 ||
       !master.group_map || Object.keys(master.group_map).length !== 5)
     fail('魔石マスターの形式が不正です。');
@@ -67,7 +67,7 @@ export function buildMagicStoneCatalog(source) {
       }
     }
   }
-  if (items.size!==735 || [...effects.values()].filter(e=>e.group_specific).length!==45 ||
+  if (items.size!==738 || [...effects.values()].filter(e=>e.group_specific).length!==45 ||
       Object.entries(EXCLUSIVE_COUNTS).some(([g,n])=>exclusives[g]!==n))
     fail('魔石の品数または排他グループが不正です。');
   deepFreeze(master);

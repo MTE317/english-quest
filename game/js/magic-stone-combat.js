@@ -45,6 +45,8 @@ export function startMagicStoneRoot(b,member,actor,skill,cm,primaryTarget,{norma
     stonesSnapshot:structuredClone(landing?.stonesSnapshot??row.stones),
     authoredSkillElements:[...(skill?.elements??[])],primaryTargetId:b.enemies[primaryTarget]?.magicStoneTargetId??null,
     startStatusesByTarget:Object.fromEntries(b.enemies.map(e=>[e.magicStoneTargetId,Object.keys(e.statuses??{})])),
+    // Kept separate from real statuses: no extra turn denial or other status bonuses.
+    recentLocks:b.enemies.filter(e=>e.hp>0&&!e.retired&&e.stoneLockUntil>=b.round).map(e=>e.magicStoneTargetId),
     intrinsicRolls:[],positiveDirectHits:[],procAttempted:false,resourceTxId:rootId,packetCount:0};
 }
 
@@ -57,7 +59,7 @@ export function magicStoneDirectRoot(b,member,actor,skill,{primary=false,reactio
   const rules=skill?.effect?.rules??{},tags=skill?.effect?.tags??[];
   if(rules.proxy_attack||rules.companion_attack||rules.nature_forecast||rules.horizon_release||rules.horizon_pet_strike||
     tags.some(t=>['trap','reaction','followup'].includes(t)))return null;
-  const modes=new Set(['A','R','B','W','F','K','C12','C8','C50','M','MX','Q','T','T0','DP']);
+  const modes=new Set(['HIT','A','R','B','W','F','K','C12','C8','C50','M','MX','Q','T','T0','DP']);
   const stones=root.stonesSnapshot.map(x=>magicStoneCatalog.item(x.itemId)).filter(def=>def&&modes.has(magicStoneGuard(root.originSkillId,def.effectId)));
   return stones.length?{...root,stones}:null;
 }
@@ -111,11 +113,17 @@ export function stoneComponentBonus(root,plan,{el,enemyTypes,weak,base,kind,sele
     const attack=mode==='B'&&(id==='atk_normal'&&selectedNormal||
       id==='atk_weapon_skill'&&!selectedNormal&&base==='weapon'||
       id==='atk_magic'&&!selectedNormal&&base==='mag'&&kind==='mag');
-    const pursuit=mode==='Q'&&PURSUIT[id]?.some(status=>root.startStatusesByTarget[targetStableId]?.includes(status));
+    const pursuit=mode==='Q'&&(PURSUIT[id]?.some(status=>root.startStatusesByTarget[targetStableId]?.includes(status))||
+      id==='pursuit_lock'&&root.recentLocks?.includes(targetStableId));
     if(physical||race||attack||pursuit||mode==='W'&&id==='atk_weak'&&weak)add+=pct(def.value);
   }
   return Math.min(.35,Math.max(0,add));
 }
+export function stoneAccuracy(root,base,kind) {
+  if (!root || (base!=='weapon' && kind!=='phys')) return 0;
+  return pct(rate(root,'atk_hit','HIT'));
+}
+
 export function stonePenetration(root,physical,original){
   const value=rate(root,physical?'atk_def_pierce':'atk_res_pierce','F');
   // An existing innate value above the new stone cap is preserved, not nerfed.
@@ -134,6 +142,10 @@ const PURSUIT={
   pursuit_limit:['bind','fear','silence','seal','blind','confusion','charm'],
   pursuit_weak:['curse','weaken']
 };
+export function recordStoneLock(enemy,id,round) {
+  if (enemy.magicStoneTargetId && enemy.hp>0 && !enemy.retired && PURSUIT.pursuit_lock.includes(id))
+    enemy.stoneLockUntil=round+1;
+}
 export const DOT_IDS=new Set(['poison','toxic','burn','bleed']);
 export function rootStoneValue(b,actor,skillId,id,modes) {
   const root=b?.magicStoneRoot;

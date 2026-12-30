@@ -34,6 +34,7 @@ test('fixed weapon actual selected normal: same seeded roll, real element resist
   for(let seed=100;seed<112;seed++){
     const baseline=run({seed});
     const power=run({seed,items:[attack]});
+    assert.deepEqual(run({seed,items:['gem_all_atk_hit_mid']}),baseline);
     assert.deepEqual(run({seed,items:[attack],snapshot:false}),baseline);
     assert.equal(baseline.rng,power.rng);assert.equal(baseline.mp,power.mp);
     plain+=baseline.damage;boosted+=power.damage;

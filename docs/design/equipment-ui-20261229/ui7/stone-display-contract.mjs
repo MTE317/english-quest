@@ -30,7 +30,7 @@ export function stoneItems(spec) {
   }
   // Archived design previews still consume B4. Live projections use the 19-family update.
   const archived=effectIds.has('taunt');
-  if(effectIds.size!==(archived?63:65)||items.length!==(archived?693:735)||
+  if(effectIds.size!==(archived?63:66)||items.length!==(archived?693:738)||
     ['proc_taunt','proc_curse','proc_doom'].some(id=>effectIds.has(id)===archived))throw Error('魔石カタログの件数が不正です');
   return items;
 }

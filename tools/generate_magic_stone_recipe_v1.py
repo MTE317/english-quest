@@ -114,12 +114,31 @@ def outputs():
     for r in recipes:
         r['primaryEnemyIdsByBand'][0]=picks[(r['effectId'],r['group'])]
         r['imprintAndPrimaryFirstStar']=max(effects[r['effectId']]['firstImprintStar'],*(uniques[id]['firstStar'] for id in r['primaryEnemyIdsByBand']))
-    # Complete validation across all 735 including alternative band.
-    assert collections.Counter(len(s['imprintEffectIds']) for s in sites)=={5:88,6:35}
+    # Apply the revision after the seeded optimizer so the 65 original
+    # families keep their locations, materials and paid option indices.
+    revision=read('stone-revision.json')
+    aim=revision['aim']
+    effects[aim['id']]=dict(effectId=aim['id'],name=aim['name'],weaponSpecific=False,firstImprintStar=1)
+    where[aim['id']]=set(revision['aimSites'])
+    early[aim['id']]={s for s in where[aim['id']] if site_meta[s]['star']==1 and site_meta[s]['kind']=='main'}
+    for site in revision['aimSites']:
+        site_meta[site]['imprintEffectIds'].append(aim['id'])
+    for i,tier in enumerate(bands):
+        ids=revision['aimMaterials'][:i+1]
+        star=max(uniques[k]['firstStar'] for k in ids)
+        assert star==1+4*i
+        recipes.append(dict(itemId='gem_all_atk_hit_'+tier,effectId='atk_hit',group='all',tier=tier,
+                            core=(5,15,25)[i],imprint=i+1,catalyst=0,gold=(1500,20000,100000)[i],
+                            primaryEnemyIdsByBand=ids,imprintAndPrimaryFirstStar=star))
+    assert len(effects)==66
+    replacements=revision['earlyHigh']
+    assert len(replacements)==27 and set(replacements)<={r['itemId'] for r in recipes}
+    early_used=collections.defaultdict(set)
+    assert collections.Counter(len(s['imprintEffectIds']) for s in sites)=={5:78,6:45}
     assert all(len(set(s['imprintEffectIds']))==len(s['imprintEffectIds']) for s in sites)
     assert all(len(where[e])==10 and where[e]&early[e] and min(site_meta[s]['star'] for s in where[e])==effects[e]['firstImprintStar'] for e in effects)
-    assert len(recipes)==len({r['itemId'] for r in recipes})==735
-    assert collections.Counter(r['tier'] for r in recipes)==dict.fromkeys(bands,245)
+    assert len(recipes)==len({r['itemId'] for r in recipes})==738
+    assert collections.Counter(r['tier'] for r in recipes)==dict.fromkeys(bands,246)
     primary_use=set(); alt_use=set(); rank_primary=collections.defaultdict(list)
     generated=[]
     for r in recipes:
@@ -143,10 +162,20 @@ def outputs():
             assert n>0 and 0<=i<=n and uniques[id]['role']=='bounty' and band(uniques[id]['firstStar'])==i
             alt_use.add(id);other=required.copy();other[i]={'id':'ms_unique_'+bands[i]+'_'+id,'qty':1}
             options.append(common+other)
+        if r['itemId'] in replacements:
+            enemy=replacements[r['itemId']]
+            key=r['effectId']
+            star=10 if key in ('phys_slash','phys_blunt','race_beast') else 9
+            assert n==2 and uniques[enemy]['firstStar']==star and uniques[enemy]['role']!='bounty'
+            assert enemy not in early_used[key] and star<r['imprintAndPrimaryFirstStar']
+            early_used[key].add(enemy)
+            r['earlyHighEnemyId']=enemy
+            r['earliestOptionStar']=star
+            options.append(common+required[:2]+[{'id':'ms_unique_high_'+enemy,'qty':1}])
         generated.append({'itemId':r['itemId'],'gold':r['gold'],'options':options})
     assert all(len(ids)==len(set(ids)) for ids in rank_primary.values())
     assert len(primary_use)==141 and len(alt_use)==45 and primary_use|alt_use==set(uniques)
-    assert sum(len(r['primaryEnemyIdsByBand']) for r in recipes)==1470
+    assert sum(len(r['primaryEnemyIdsByBand']) for r in recipes)==1476
     # Keep existing approved names where the old material actually maps to
     # this enemy; generate otherwise distinct readable, spoiler-gated names.
     old=ROOT/'docs/design/equipment-magic-stones-20261229/material-design-v3/magic-stone-material-candidate.json'
@@ -170,16 +199,16 @@ def outputs():
       'sites':len(sites),'imprintSlots':sum(len(s['imprintEffectIds']) for s in sites),
       'uniqueMaterials':len(materials),'uniqueRoleCounts':dict(collections.Counter(u['role'] for u in materials)),
       'uniqueTierCounts':dict(collections.Counter(u['tier'] for u in materials)),
-      'recipes':len(recipes),'primarySlots':1470,'primaryUniqueUsed':len(primary_use),'alternativeBountyUsed':len(alt_use),
-      'alternativeCount':sum('alternative' in r for r in recipes),
+      'recipes':len(recipes),'primarySlots':1476,'primaryUniqueUsed':len(primary_use),'alternativeBountyUsed':len(alt_use),
+      'earlyHighCount':len(replacements),'alternativeCount':sum('alternative' in r for r in recipes),
       'acceptedImprintSwaps':accepted,'sameSiteOverlapBefore':before,'sameSiteOverlapAfter':after,
       'firstStarCountsBefore':{b:dict(sorted(collections.Counter(r['imprintAndPrimaryFirstStar'] for r in source['recipes'] if r['tier']==b).items())) for b in bands},
-      'firstStarCountsAfter':{b:dict(sorted(collections.Counter(r['imprintAndPrimaryFirstStar'] for r in recipes if r['tier']==b).items())) for b in bands},
-      'lowGroupFirstStarAfter':{g:dict(sorted(collections.Counter(r['imprintAndPrimaryFirstStar'] for r in recipes if r['tier']=='low' and r['group']==g).items())) for g in groups+['all']},
+      'firstStarCountsAfter':{b:dict(sorted(collections.Counter(r.get('earliestOptionStar',r['imprintAndPrimaryFirstStar']) for r in recipes if r['tier']==b).items())) for b in bands},
+      'lowGroupFirstStarAfter':{g:dict(sorted(collections.Counter(r.get('earliestOptionStar',r['imprintAndPrimaryFirstStar']) for r in recipes if r['tier']=='low' and r['group']==g).items())) for g in groups+['all']},
       'caveat':'同地点の候補重複・初出★の構造検証のみ。確率ドロップ・G・触媒・解放経路・実周回数は実戦検証が必要。',
     }
     # Retain both the candidate and the fully resolved design for review.
-    resolved={**source,'sites':sites,'recipes':recipes}
+    resolved={**source,'effects':list(effects.values()),'sites':sites,'recipes':recipes}
     return {
       ROOT/'game/js/magic-stone-recipe-data.js':'// Generated by tools/generate_magic_stone_recipe_v1.py (production B-4).\nexport const MAGIC_STONE_RECIPES='+write_json(generated)+';\n',
       ROOT/'game/js/magic-stone-unique-data.js':'// Generated by tools/generate_magic_stone_recipe_v1.py (live B-3).\nexport const MAGIC_STONE_UNIQUE_MATERIALS='+write_json(materials)+';\n',
@@ -194,5 +223,5 @@ def main():
         if args.check:
             if path.read_text(encoding='utf-8')!=content:raise SystemExit('Generated source differs: '+str(path))
         else:path.write_text(content,encoding='utf-8')
-    print('Magic stone production source verified: 65 effects / 650 slots / 186 uniques / 735 recipes.')
+    print('Magic stone production source verified: 66 effects / 660 slots / 186 uniques / 738 recipes.')
 if __name__=='__main__':main()

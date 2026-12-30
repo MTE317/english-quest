@@ -164,7 +164,7 @@ test('another tab changes the save before confirmation: authoritative transactio
 
 test('UI7 display projections match every official runtime item and capacity boundary',()=>{
   const planned=stoneItems(magicStoneCatalog.master);
-  assert.equal(planned.length,735);
+  assert.equal(planned.length,738);
   assert.equal(planned.length,magicStoneCatalog.listItems().length);
   assert.equal(planned.filter(i=>i.exclusive==='proc').length,285);
   assert.ok(!planned.some(i=>i.effectId==='taunt'));

@@ -41,7 +41,7 @@ test('B-1 core first clear exactly 1 without draw, repeat boundary, ten-clear ex
   assert.ok(Math.abs(10*chance*quantity-[5,16,27][(star-1)>>2])<1e-8);
  }
 });
-test('B-2 all 123 sites offer 5–6 unique candidates, 650 slots, each ID ten sites and no retired ID',()=>{
+test('B-2 all 123 sites offer 5–6 unique candidates, 660 slots, each ID ten sites and no retired ID',()=>{
  const histogram={};let slots=0;
  const sites=data.worldRoutes.nodes.filter(n=>!n.pending);
  assert.equal(sites.length,123);
@@ -63,7 +63,7 @@ test('B-2 all 123 sites offer 5–6 unique candidates, 650 slots, each ID ten si
    if(r)assert.ok([...r.choices,...Object.keys(r.materials)].filter(k=>k.startsWith('ms_imprint_')).every(k=>ids.includes(k)));
   }
  }
- assert.equal(slots,650);assert.equal(Object.keys(histogram).length,65);
+ assert.equal(slots,660);assert.equal(Object.keys(histogram).length,66);
  assert.ok(Object.values(histogram).every(n=>n===10));
 });
 test('B-2 highest role once, independent picks & retained low-star decay not applied to clear',()=>{

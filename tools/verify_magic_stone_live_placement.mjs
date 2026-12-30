@@ -44,7 +44,7 @@ assert.equal(actual.sites.length,123);assert.equal(uniqueSources.length,186);
 assert.ok(uniqueSources.every(s=>s.multipleRoles.length===1));
 if(process.argv.includes('--write'))fs.writeFileSync(path,JSON.stringify(actual,null,2));
 else assert.deepEqual(actual,JSON.parse(fs.readFileSync(path,'utf8')));
-const candidate=JSON.parse(fs.readFileSync(new URL('candidate.json',root),'utf8'));
+const candidate=JSON.parse(fs.readFileSync(new URL('resolved.json',root),'utf8'));
 assert.deepEqual(new Set(candidate.recipes.map(x=>x.itemId)),new Set(magicStoneCatalog.listItems().map(x=>x.itemId)));
 for(const e of candidate.effects){const live=magicStoneCatalog.effect(e.effectId);assert.ok(live);assert.equal(live.group_specific,e.weaponSpecific);assert.equal(live.name,e.name);}
-console.log('Verified 123 live sites, 186 eligible enemy IDs, 735 items, 65 effects.');
+console.log('Verified 123 live sites, 186 eligible enemy IDs, 738 items, 66 effects.');

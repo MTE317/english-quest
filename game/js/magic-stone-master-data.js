@@ -1,4 +1,4 @@
-// Generated from the V2 candidate + status-stones.json. Do not edit values independently.
+// Generated from the V2 candidate + status-stones.json + stone-revision.json. Do not edit values independently.
 export const MAGIC_STONE_MASTER = {
   "version": 2,
   "group_map": {
@@ -108,8 +108,8 @@ export const MAGIC_STONE_MASTER = {
       ],
       "fixed_magic_bonus": [
         5,
-        10,
-        16
+        11,
+        17
       ],
       "exclusive": "element",
       "note": "固定物理の変換率は別列。固定魔法は一致属性成分強化。1攻撃で変換と一致魔法強化を重複させない。"
@@ -135,8 +135,8 @@ export const MAGIC_STONE_MASTER = {
       ],
       "fixed_magic_bonus": [
         5,
-        10,
-        16
+        11,
+        17
       ],
       "exclusive": "element",
       "note": "固定物理の変換率は別列。固定魔法は一致属性成分強化。1攻撃で変換と一致魔法強化を重複させない。"
@@ -162,8 +162,8 @@ export const MAGIC_STONE_MASTER = {
       ],
       "fixed_magic_bonus": [
         5,
-        10,
-        16
+        11,
+        17
       ],
       "exclusive": "element",
       "note": "固定物理の変換率は別列。固定魔法は一致属性成分強化。1攻撃で変換と一致魔法強化を重複させない。"
@@ -189,8 +189,8 @@ export const MAGIC_STONE_MASTER = {
       ],
       "fixed_magic_bonus": [
         5,
-        10,
-        16
+        11,
+        17
       ],
       "exclusive": "element",
       "note": "固定物理の変換率は別列。固定魔法は一致属性成分強化。1攻撃で変換と一致魔法強化を重複させない。"
@@ -216,8 +216,8 @@ export const MAGIC_STONE_MASTER = {
       ],
       "fixed_magic_bonus": [
         5,
-        10,
-        16
+        11,
+        17
       ],
       "exclusive": "element",
       "note": "固定物理の変換率は別列。固定魔法は一致属性成分強化。1攻撃で変換と一致魔法強化を重複させない。"
@@ -243,8 +243,8 @@ export const MAGIC_STONE_MASTER = {
       ],
       "fixed_magic_bonus": [
         5,
-        10,
-        16
+        11,
+        17
       ],
       "exclusive": "element",
       "note": "固定物理の変換率は別列。固定魔法は一致属性成分強化。1攻撃で変換と一致魔法強化を重複させない。"
@@ -270,8 +270,8 @@ export const MAGIC_STONE_MASTER = {
       ],
       "fixed_magic_bonus": [
         5,
-        10,
-        16
+        11,
+        17
       ],
       "exclusive": "element",
       "note": "固定物理の変換率は別列。固定魔法は一致属性成分強化。1攻撃で変換と一致魔法強化を重複させない。"
@@ -297,8 +297,8 @@ export const MAGIC_STONE_MASTER = {
       ],
       "fixed_magic_bonus": [
         5,
-        10,
-        16
+        11,
+        17
       ],
       "exclusive": "element",
       "note": "固定物理の変換率は別列。固定魔法は一致属性成分強化。1攻撃で変換と一致魔法強化を重複させない。"
@@ -310,8 +310,8 @@ export const MAGIC_STONE_MASTER = {
       "effect": "一致属性成分ダメージ加算",
       "values": [
         5,
-        10,
-        16
+        11,
+        17
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -326,8 +326,8 @@ export const MAGIC_STONE_MASTER = {
       "effect": "一致属性成分ダメージ加算",
       "values": [
         5,
-        10,
-        16
+        11,
+        17
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -342,8 +342,8 @@ export const MAGIC_STONE_MASTER = {
       "effect": "一致属性成分ダメージ加算",
       "values": [
         5,
-        10,
-        16
+        11,
+        17
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -715,9 +715,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        30,
-        55,
-        85
+        35,
+        60,
+        90
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -902,9 +902,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        15,
-        30,
-        45
+        20,
+        35,
+        50
       ],
       "unit": "%",
       "unlock_star": 2,
@@ -919,9 +919,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常付与",
       "effect": "追加付与基礎率（個別調整済み、耐性・ボス補正前）",
       "values": [
-        12,
-        25,
-        40
+        15,
+        30,
+        50
       ],
       "unit": "%",
       "unlock_star": 4,
@@ -1004,9 +1004,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常戦術",
       "effect": "対象状態が行動開始時にある敵への直接ダメージ加算",
       "values": [
-        5,
-        11,
-        17
+        6,
+        13,
+        21
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -1024,11 +1024,11 @@ export const MAGIC_STONE_MASTER = {
       "id": "pursuit_lock",
       "name": "封動",
       "category": "状態異常戦術",
-      "effect": "対象状態が行動開始時にある敵への直接ダメージ加算",
+      "effect": "行動開始時に対象の拘束中、または前巡以降に拘束付与に成功した敵への直接ダメージ加算",
       "values": [
-        5,
-        11,
-        17
+        8,
+        17,
+        27
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -1048,9 +1048,9 @@ export const MAGIC_STONE_MASTER = {
       "category": "状態異常戦術",
       "effect": "対象状態が行動開始時にある敵への直接ダメージ加算",
       "values": [
-        5,
-        11,
-        17
+        6,
+        13,
+        21
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -1075,7 +1075,7 @@ export const MAGIC_STONE_MASTER = {
       "values": [
         6,
         13,
-        20
+        21
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -1125,7 +1125,7 @@ export const MAGIC_STONE_MASTER = {
       "values": [
         5,
         11,
-        17
+        18
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -1139,8 +1139,8 @@ export const MAGIC_STONE_MASTER = {
       "effect": "武器依存攻撃スキルの直接ダメージ加算",
       "values": [
         4,
-        8,
-        13
+        9,
+        14
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -1155,7 +1155,7 @@ export const MAGIC_STONE_MASTER = {
       "values": [
         3,
         7,
-        11
+        12
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -1170,7 +1170,7 @@ export const MAGIC_STONE_MASTER = {
       "values": [
         5,
         11,
-        17
+        18
       ],
       "unit": "%",
       "unlock_star": 3,
@@ -1230,7 +1230,7 @@ export const MAGIC_STONE_MASTER = {
       "values": [
         5,
         11,
-        17
+        18
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -1243,8 +1243,8 @@ export const MAGIC_STONE_MASTER = {
       "effect": "味方対象の能動能力上昇バフの数値効果加算",
       "values": [
         4,
-        8,
-        13
+        9,
+        14
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -1258,7 +1258,7 @@ export const MAGIC_STONE_MASTER = {
       "values": [
         5,
         11,
-        17
+        18
       ],
       "unit": "%",
       "unlock_star": 1,
@@ -1271,12 +1271,27 @@ export const MAGIC_STONE_MASTER = {
       "effect": "スキルMP節約率への加算（既存集計・上限・丸め維持）",
       "values": [
         5,
-        10,
-        16
+        11,
+        18
       ],
       "unit": "pt",
       "unlock_star": 1,
       "group_specific": false
+    },
+    {
+      "name": "照準",
+      "id": "atk_hit",
+      "values": [
+        5,
+        11,
+        18
+      ],
+      "unit": "pt",
+      "category": "攻撃戦術",
+      "group_specific": false,
+      "effect": "通常攻撃・武器依存・物理の直接攻撃の命中率加算",
+      "unlock_star": 1,
+      "note": "命中判定のある攻撃に適用。武器の命中上限まで。"
     }
   ],
   "rules": {
