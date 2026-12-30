@@ -16,7 +16,7 @@ export function createUi9Fixture(data){
     m.equip={weapon:make(one(row=>row.subtype==='sword'&&row.fixed.hands===1)),offhand:null,head:null,body:null,arm:null,cloak:null,accessory1:null,accessory2:null};
     if(i===0)m.equip.offhand=make(one(row=>row.category==='shield'&&row.subtype==='small_shield'));
   }
-  // All 844 models, each quality, with real unique UIDs. No actual drop claims.
+  // All fixed models, each quality, with real unique UIDs. No actual drop claims.
   for(const model of models)for(const quality of [0,1,2,3]){
     const gear=make(model,quality);
     if(model.category==='weapon'&&quality===3)gear.locked=true;
