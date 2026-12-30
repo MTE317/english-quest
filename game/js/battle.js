@@ -2464,6 +2464,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const aim = stoneAccuracy(stoneRoot,base,kind);
   const accuracyCap = base==='weapon' && !qigong ? staged?.accuracyCap ?? 1 : 1;
+  // Preserve the no-roll path (and RNG sequence) when Aim cannot affect a guaranteed hit.
+  const aimRoll = aim>0 && (kind==='phys' && blind || !enemy.statuses.bind && enemy.evasion>0);
   const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
   let total = 0, unstonedTotal = 0;
@@ -2473,7 +2475,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   for (const h of hits) {
     const hpBefore=Math.max(0,enemy.hp-Math.round(total));
     if (hpBefore<=0) break;
-    const hit = j==='V2-gambler-A01'&&a.f2LostBet&&!blind?true:accuracy+analyzed !== 0 || aim>0 || refreshPenalty>0 || accuracyCap<1
+    const hit = j==='V2-gambler-A01'&&a.f2LostBet&&!blind?true:accuracy+analyzed !== 0 || aimRoll || refreshPenalty>0 || accuracyCap<1
       ? chance(b, Math.max(0, Math.min(1, accuracyCap, (1-(kind==='phys'&&blind?statusValueFor(data,blind,'ally')*(traits.blind_miss_mul??1):0))
         *(1-(enemy.statuses.bind?0:enemy.evasion??0))+accuracy+analyzed+aim-refreshPenalty)))
       : !(kind === 'phys' && blind && chance(b, statusValueFor(data,blind,'ally') * (traits.blind_miss_mul ?? 1)))
@@ -3134,11 +3136,11 @@ function resolveStoneProc(data,game,b,actor,skill){
     const st=data.statusEffects.get(id);
     const probability=st?enemyStatusChance(data,enemy,b.round,id,rate,CONTROL_KINDS.has(st.kind)):0;
     if(probability>0&&chance(b,probability))
-      applyLandedEnemyStatus(data,game,b,target,id,stoneDotSource(data,game,b,actor,id,1,{proc:true}));
+      applyLandedEnemyStatus(data,game,b,target,id,stoneStatusSource(data,game,b,actor,id,1,{proc:true}));
   }
 }
 
-function stoneDotSource(data,game,b,actor,id,potency,{intrinsic=false,proc=false}={}){
+function stoneStatusSource(data,game,b,actor,id,potency,{intrinsic=false,proc=false}={}){
   const root=b.magicStoneRoot;
   if(!DOT_IDS.has(id))return {actor,potency,lockSource:intrinsic||proc};
   if(!root||!intrinsic&&!proc)return {actor,potency};
@@ -3189,7 +3191,7 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const applied=inflictEnemy(data, game, b, target, [base[0], Math.min(.95,authoredRate+danceCharm)], cm,
     (mods.stat_rate ?? 0) + skillRate + ruleNumber(data,member,'tactics_status_rate') + (targetId==='bind'?ruleNumber(data,member,'soul_bind_rate'):0) + (actionSkill?.effect?.tags?.includes('magic')?ruleNumber(data,member,'industry_status_rate'):0)
        + (targetId==='stun'?ruleNumber(data,member,'industry_stun_rate'):0) + arcanaStatus + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
-    stoneDotSource(data,game,b,actor,targetId,1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0) + arcanaDot
+    stoneStatusSource(data,game,b,actor,targetId,1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0) + arcanaDot
       + (battleAffix(data,member, 'DOT_POWER') + battleAffix(data,member, `DOT_POWER:${targetId}`)) / 100),{intrinsic}));
   const a=b.allies[actor], state=a.advancedAction, evasion=stagecraftValue(stagecraft,'trickEvasion');
   if(applied&&!old&&evasion&&state?.executed&&!state.stagecraftEvasionUsed&&['blind','confusion','taunt','bind'].includes(id)){
@@ -3414,7 +3416,7 @@ function natureContext(data,game,b,i,cm=1,skill=null){
       const authored=root?.originSkillId===skill?.id;
       if(authored)root.intrinsicRolls.push({targetStableId:b.enemies[target]?.magicStoneTargetId,statusId:key});
       const bonus=authored&&canAmplifyIntrinsicStatus(key)?rootStoneValue(b,i,skill.id,'status_rate',['S'])/100:0;
-      const applied=inflictEnemy(data,game,b,target,[status,rate*(1+bonus)],multiplier,0,stoneDotSource(data,game,b,i,key,1,{intrinsic:authored||!root}));
+      const applied=inflictEnemy(data,game,b,target,[status,rate*(1+bonus)],multiplier,0,stoneStatusSource(data,game,b,i,key,1,{intrinsic:authored||!root}));
       if(applied&&b.enemies[target].statuses[status])b.enemies[target].statuses[status].turns=enemyStatusDuration(status,b.enemies[target].boss,true,turns);
       return applied;
     },
@@ -3427,7 +3429,7 @@ function natureContext(data,game,b,i,cm=1,skill=null){
       if(result.landed&&result.damage>0&&status){const root=b.magicStoneRoot,authored=!snapshot&&root?.originSkillId===skill?.id;
         if(authored)root.intrinsicRolls.push({targetStableId:b.enemies[target]?.magicStoneTargetId,statusId:status.id});
         const bonus=authored&&canAmplifyIntrinsicStatus(status.id)?rootStoneValue(b,i,skill.id,'status_rate',['S'])/100:0;
-        const applied=inflictEnemy(data,game,b,target,[status.id,status.rate*(1+bonus)],cm,0,stoneDotSource(data,game,b,i,status.id,1,{intrinsic:authored||(!snapshot&&!root)}));
+        const applied=inflictEnemy(data,game,b,target,[status.id,status.rate*(1+bonus)],cm,0,stoneStatusSource(data,game,b,i,status.id,1,{intrinsic:authored||(!snapshot&&!root)}));
         if(applied)b.enemies[target].statuses[status.id].turns=enemyStatusDuration(status.id,b.enemies[target].boss,true,status.turns);}
       return result;
     },
