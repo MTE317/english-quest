@@ -1,0 +1,73 @@
+// 公開版の読込・保存で共用。戦利品を引き直したり、異常な在庫を空にしたりしない。
+import { assertFixedParty, assertFixedRewardRng, fixedDropOptionsForRun, fixedSiteForNode } from './fixed-equipment-acquisition.js';
+import { validateFocus } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
+import { priorMagicMaterialId } from './magic-stone-retired-materials.js';
+import { assertItemCounts, assertShopBalances } from './gold.js?v=skill-growth-2';
+import { computeStats } from './character.js?v=perf-step8-1';
+import { gardenMaxHp } from './garden-skill-refresh.js?v=player-support-1';
+
+const validCount = n => Number.isSafeInteger(n) && n >= 0;
+const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+function assertStock(data, stock) {
+  if (!record(stock) || !Array.isArray(stock.gear)) throw Error('所持装備の保存形式が不正です。');
+  if (!record(stock.materials) || Object.entries(stock.materials).some(([id, n]) =>
+    (!data.materials.has(id) && !priorMagicMaterialId(id)) || !validCount(n)))
+    throw Error('新素材の保存情報が不正です。');
+}
+
+function assertHoldings(data, game, run = null) {
+  assertShopBalances(game);
+  assertStock(data, game.storage);
+  if (run && !run.challenge) assertStock(data, run.backpack);
+  const gear = assertFixedParty(data, game, run);
+  if (!game.magicStoneV1 || !Number.isSafeInteger(game.nextUid) || game.nextUid < 1)
+    throw Error('新装備・魔石の保存形式が不正です。');
+  const seen = new Set();
+  for (const g of gear) {
+    if (!Number.isSafeInteger(g.uid) || g.uid < 1 || g.uid >= game.nextUid || seen.has(g.uid)
+        || ['enh', 'rarity', 'affixes', 'innateAffixes'].some(key => Object.hasOwn(g, key)))
+      throw Error('新装備の識別子または旧装備の保存項目が不正です。');
+    seen.add(g.uid);
+  }
+}
+
+function assertDropState(data, run) {
+  assertFixedRewardRng(run);
+  const star = data.dungeons.get(run.dungeonId)?.rank;
+  if (!star) throw Error('固定装備の遠征地点が不正です。');
+  const { siteCategory, focus } = fixedDropOptionsForRun(run, run.dungeonId, star);
+  const revision = run.fixedEquipmentDropSite.revision;
+  // 進行中の旧遠征は出発当時の抽選を維持。現在の地点補正・絞り込みで上書きしない。
+  if (revision == null || revision === 1 || revision === 2) return;
+  if (revision !== 3) throw Error('固定装備の抽選世代が不正です。');
+  const catalog = data.fixedEquipmentCatalog;
+  const departureStar = data.dungeons.get(run.adventureSiteV4)?.rank ?? star;
+  const selected = validateFocus(catalog, departureStar, run.equipmentFocus);
+  const expected = fixedSiteForNode(catalog, star, run.dungeonId, selected);
+  if (siteCategory !== expected.category) throw Error('固定装備の地点補正が一致しません。');
+  const actual = validateFocus(catalog, star, focus);
+  if (['mode', 'category', 'subtype', 'slot'].some(key => expected.focus?.[key] !== actual?.[key]))
+    throw Error('固定装備の絞り込みが一致しません。');
+}
+
+function assertResources(data, game, battle) {
+  for (const [index, member] of game.party.entries()) {
+    // 固定装備のHP・MPは同じ計算で得られる。戦闘中の一時補正は復元用の写しには適用しない。
+    const base = computeStats(data, member);
+    const hp = gardenMaxHp(base.hp, battle?.allies?.[index]);
+    if (!validCount(member.hp) || !validCount(hp) || member.hp > hp) throw Error('遠征中のHPが不正です。');
+    if (!validCount(member.mp) || !validCount(base.mp) || member.mp > base.mp) throw Error('遠征中のMPが不正です。');
+  }
+}
+
+export function assertPublicProgress(data, game, run) {
+  assertHoldings(data, game, run);
+  if (!run) return; // 町のHP・MPは装備変更後も既存の全回復処理が管理する。
+  if (!run.snapshot) throw Error('遠征前の復元データがありません。');
+  assertHoldings(data, run.snapshot);
+  assertItemCounts(run.acquiredItems);
+  if (!run.challenge) assertDropState(data, run);
+  assertResources(data, game, run.battle);
+  assertResources(data, run.snapshot, null);
+}
