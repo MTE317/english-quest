@@ -1,6 +1,6 @@
 import { priorMagicMaterialId } from './magic-stone-retired-materials.js';
 import { fixedEquipmentRun, assertFixedParty } from './fixed-equipment-acquisition.js';
-import { assertPublicProgress } from './public-progress.js';
+import { assertPublicProgress, assertPublicSave } from './public-progress.js';
 import { issueFixedStartingEquipment } from './fixed-equipment-starter.js';
 import { materialCleanupActive } from "./material-cleanup.js";
 import { emptyMagicStoneState, returnRetiredLures } from './magic-stone-state.js';
@@ -444,7 +444,7 @@ export function normalizeSessionGame(data, session) {
       throw error;
     }
     if (data.fixedEquipmentPublicRelease) {
-      session.store.validateProgress = (game, run) => assertPublicProgress(data, game, run);
+      session.store.validateProgress = (game, run) => assertPublicSave(data, game, run);
     }
   }
   if (!session.run && session.game && !session.readOnly && ((data.balance.equipment_weight?.enabled === true
