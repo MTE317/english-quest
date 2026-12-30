@@ -1,7 +1,7 @@
 import { enemyAccuracy } from './enemy-accuracy-v6.js';
 import { effectiveEvasion, sweepMultiplier, weaponAccuracy } from './weapon-combat-v6.js';
 import { magicStoneBattleLoadouts, startMagicStoneRoot, magicStoneDirectRoot, convertMagicStoneParts,
-  stoneComponentBonus, stoneAccuracy, recordStoneLock, stonePenetration, stoneCritical, stoneLimitedDamage, rootStoneValue, loadoutStoneValue, stoneProcAttempts, DOT_IDS } from './magic-stone-combat.js';
+  stoneComponentBonus, stoneAccuracy, recordStoneLock, stonePenetration, stoneCritical, stoneLimitedDamage, rootStoneValue, loadoutStoneValue, stoneProcAttempts, takeMatchingProcRate, combineStoneStatusRate, DOT_IDS } from './magic-stone-combat.js';
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import {isFixedEquipmentGear} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,usesFixedEquipment,fixedLoadout,isFixedPersonalDirect,fixedDirectDamageBonus,fixedIncomingDamageMultiplier,fixedRoundRestoration,spendFixedPhoenix} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
@@ -3188,6 +3188,7 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const targetId = data.statusEffects.has(id) ? id : 'statdown';
   const sourceSkill=data.skills.get(b.allies[actor]?.advancedAction?.skillId);
   const root=b.magicStoneRoot;
+  const matchRate=intrinsic?takeMatchingProcRate(b,actor,sourceSkill,target,id):0;
   if(intrinsic&&root?.actor===actor&&root.originSkillId===sourceSkill?.id)root.intrinsicRolls.push({targetStableId:b.enemies[target]?.magicStoneTargetId,statusId:id});
   const stoneRate=intrinsic&&canAmplifyIntrinsicStatus(id)?rootStoneValue(b,actor,sourceSkill?.id,'status_rate',['S']):0;
   const base = [status[0], playerAuthoredRate(id,status[1]*(1+stoneRate/100),sourceSkill) + (allowPursuit ? pursuitStatusBonus(data, game, b, actor, target, id) : 0)];
@@ -3211,7 +3212,7 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
     (mods.stat_rate ?? 0) + skillRate + ruleNumber(data,member,'tactics_status_rate') + (targetId==='bind'?ruleNumber(data,member,'soul_bind_rate'):0) + (actionSkill?.effect?.tags?.includes('magic')?ruleNumber(data,member,'industry_status_rate'):0)
        + (targetId==='stun'?ruleNumber(data,member,'industry_stun_rate'):0) + arcanaStatus + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
     stoneStatusSource(data,game,b,actor,targetId,1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0) + arcanaDot
-      + (battleAffix(data,member, 'DOT_POWER') + battleAffix(data,member, `DOT_POWER:${targetId}`)) / 100),{intrinsic}));
+      + (battleAffix(data,member, 'DOT_POWER') + battleAffix(data,member, `DOT_POWER:${targetId}`)) / 100),{intrinsic}),matchRate);
   const a=b.allies[actor], state=a.advancedAction, evasion=stagecraftValue(stagecraft,'trickEvasion');
   if(applied&&!old&&evasion&&state?.executed&&!state.stagecraftEvasionUsed&&['blind','confusion','taunt','bind'].includes(id)){
     state.stagecraftEvasionUsed=true;
@@ -3234,7 +3235,7 @@ function spreadPoison(data, game, b, actor, defeated) {
 }
 
 /** 敵に状態異常をかける。継続ダメージと行動封じを別々に調整する。 */
-function inflictEnemy(data, game, b, e, [name, rate], cm, statRate = 0, source = {}) {
+function inflictEnemy(data, game, b, e, [name, rate], cm, statRate = 0, source = {}, matchRate = 0) {
   const enemy = b.enemies[e];
   enemy.statusHits ??= {};
   const alias = STATUS_ALIASES[name];
@@ -3243,7 +3244,9 @@ function inflictEnemy(data, game, b, e, [name, rate], cm, statRate = 0, source =
   const key = st?.id ?? 'statdown';
   const control = Boolean(st && CONTROL_KINDS.has(st.kind));
   if (key === 'poison' && enemy.statuses.toxic) return false;
-  const p = enemyStatusChance(data, enemy, b.round, key, statusBaseRateFor(data,key,rate) * cm * (1 + statRate), control);
+  // Apply skill-specific adjustments first. Resistances and boss limits run once.
+  const skillRate = statusBaseRateFor(data,key,rate) * cm * (1 + statRate);
+  const p = enemyStatusChance(data, enemy, b.round, key, combineStoneStatusRate(skillRate,matchRate), control);
   if (!chance(b, p)) { log(b, `${enemy.name}には効かなかった`); return false; }
   return applyLandedEnemyStatus(data,game,b,e,name,source);
 }
